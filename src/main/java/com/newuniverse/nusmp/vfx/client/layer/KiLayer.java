@@ -82,13 +82,14 @@ public class KiLayer extends AbstractVfxLayer {
     @Override
     public Set<VfxShape> shapes() {
         return EnumSet.of(VfxShape.KI_BLAST, VfxShape.KI_BEAM, VfxShape.KI_CHARGE, VfxShape.KI_SPHERE, VfxShape.KI_SHOCKWAVE, VfxShape.KI_AFTERIMAGE, VfxShape.KI_RUSH,
-                VfxShape.KI_STRIKE, VfxShape.KI_BARRIER, VfxShape.KI_DEFLECT, VfxShape.KI_BIND, VfxShape.KI_DRAGON, VfxShape.KI_TRANSFER);
+                VfxShape.KI_STRIKE, VfxShape.KI_BARRIER, VfxShape.KI_DEFLECT, VfxShape.KI_BIND, VfxShape.KI_DRAGON, VfxShape.KI_TRANSFER, VfxShape.KI_TRAIL);
     }
 
     @Override
     public int defaultDuration(VfxShape s) {
         return switch (s) {
             case KI_BLAST, KI_AFTERIMAGE, KI_STRIKE -> 12;
+            case KI_TRAIL -> com.newuniverse.nusmp.vfx.KiBlastMath.TRAIL_TICKS;
             case KI_BEAM -> 30;
             case KI_CHARGE -> 14;
             case KI_SPHERE, KI_BARRIER -> 24;
@@ -127,6 +128,10 @@ public class KiLayer extends AbstractVfxLayer {
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (KiVfx.classic()) return;
         if (inst.payload.followEntity() >= 0 && Float.isNaN(inst.followYaw(ctx))) return;        // the followed creature is gone (died, left): the effect ends with it
+        if (KiVfx.blast2()) {                                                                // 5.12.0: the redone Ki Blast / Rapid Barrage / Flight Trail (saiyan.kiBlast2, docs/saiyan_ki_blast_trail.md)
+            if (inst.shape == VfxShape.KI_BLAST) { KiBlastFx.blast(inst, ctx, buf); return; }
+            if (inst.shape == VfxShape.KI_TRAIL) { KiBlastFx.trail(inst, ctx, buf); return; }
+        } else if (inst.shape == VfxShape.KI_TRAIL) return;                                   // the trail is new in 5.12.0: with the setting off there is none, as before
         if (RobloxFx.draw(inst, ctx, buf)) return;                                          // 4.x Roblox-style toolkit (vfx.robloxStyle, docs/vfx_roblox_pass.md); false with the setting off: the effect below is the old one
         switch (inst.shape) {
             case KI_BLAST -> blast(inst, ctx, buf);

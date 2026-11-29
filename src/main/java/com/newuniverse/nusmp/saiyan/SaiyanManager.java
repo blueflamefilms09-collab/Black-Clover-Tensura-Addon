@@ -42,6 +42,8 @@ public final class SaiyanManager {
         boolean applied;
         // ---- 3.65.0: Ki Flight
         boolean flying;
+        /** 5.12.0: where the flight trail last looked (NaN = not flying); see {@link SaiyanFlight#trailTick}. */
+        double tx = Double.NaN, ty, tz;
         int groundSecs, hoverSecs, flightTier = -1;
         long burstUntil = -1, safeFallUntil = -1;
         // ---- 3.65.0: senses and suppression
@@ -93,6 +95,8 @@ public final class SaiyanManager {
         Run r = runOf(p);
         long now = p.level().getGameTime();
         if ((p.tickCount % 20) == 0) second(p, s, r, now);
+        if (r.flying) SaiyanFlight.trailTick(p, r, now);
+        else if (!Double.isNaN(r.tx)) r.tx = Double.NaN;
         if (r.charging) GokuAbilities.chargeTick(p, s, r, now);
         if (r.tech.gathering) SaiyanTechniques.gatherTick(p, s, r, now);
         if (r.tech.bombFlying) SaiyanTechniques.flightTick(p, s, r, now);

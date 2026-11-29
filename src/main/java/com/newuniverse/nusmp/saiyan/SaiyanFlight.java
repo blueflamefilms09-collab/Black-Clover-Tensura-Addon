@@ -138,6 +138,25 @@ final class SaiyanFlight {
         }
     }
 
+    /**
+     * 5.12.0: the flight trail. Every {@link com.newuniverse.nusmp.vfx.KiBlastMath#TRAIL_EVERY} ticks while flying: when the flyer has moved at least 0.8 blocks (and not 14: a teleport leaves no streak) since
+     * the last look, one KI_TRAIL piece goes out from there to here through the usual effect budget (5 small packets a second at most per flyer, players within 96 blocks only). Per-player state is
+     * the three doubles of its Run, reset when the flight ends.
+     */
+    static void trailTick(ServerPlayer p, SaiyanManager.Run r, long now) {
+        if (!com.newuniverse.nusmp.vfx.KiBlastMath.trailTick(p.tickCount) || !SaiyanConfig.flightTrail()) return;
+        net.minecraft.world.phys.Vec3 cur = p.position().add(0.0, p.getBbHeight() * 0.5, 0.0);
+        if (Double.isNaN(r.tx)) {
+            r.tx = cur.x; r.ty = cur.y; r.tz = cur.z;
+            return;
+        }
+        net.minecraft.world.phys.Vec3 prev = new net.minecraft.world.phys.Vec3(r.tx, r.ty, r.tz);
+        r.tx = cur.x; r.ty = cur.y; r.tz = cur.z;
+        if (!com.newuniverse.nusmp.vfx.KiBlastMath.trailWanted(prev.distanceTo(cur))) return;
+        SaiyanKiFx.send(p.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.KI_TRAIL, prev, cur, SaiyanKiFx.kiColor(p, SaiyanKiFx.BASE, true),
+                com.newuniverse.nusmp.vfx.KiBlastMath.TRAIL_TICKS, com.newuniverse.nusmp.vfx.KiBlastMath.trailPower(now <= r.burstUntil));
+    }
+
     /** The burst dash (Master only): a short, very fast push along the look direction, with afterimages. */
     static boolean burst(ServerPlayer p, SaiyanState s, SaiyanManager.Run r, long now) {
         if (!r.flying) return false;

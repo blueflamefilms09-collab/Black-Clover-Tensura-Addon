@@ -61,7 +61,10 @@ final class SaiyanKiFx {
             send(level, s, at, at.add(0, 0, 4), BASE, 10, 1f);
             sent++;
         }
-        if (sent != 13) return com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result.fail("expected the 13 KI_ shapes, found " + sent);
-        return com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result.ok("ki colours (base, form, Kamehameha red in a red form, gold kept) and the 13 Ki shapes sent through VfxSpawn");
+        if (sent != 14) return com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result.fail("expected the 14 KI_ shapes, found " + sent);
+        if (com.newuniverse.nusmp.vfx.KiBlastMath.maxBlastQuads(8) > 100 || com.newuniverse.nusmp.vfx.KiBlastMath.maxTrailQuadsPerFlyer() > 200 || !com.newuniverse.nusmp.vfx.KiBlastMath.trailWanted(2.0)
+                || com.newuniverse.nusmp.vfx.KiBlastMath.trailWanted(0.1) || com.newuniverse.nusmp.vfx.KiBlastMath.trailWanted(40.0))
+            return com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result.fail("the ki blast / trail budgets moved");
+        return com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result.ok("ki colours (base, form, Kamehameha red in a red form, gold kept) and the 14 Ki shapes sent through VfxSpawn, blast and trail budgets in range");
     }
 }

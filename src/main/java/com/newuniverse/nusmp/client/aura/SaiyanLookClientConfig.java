@@ -20,7 +20,7 @@ public final class SaiyanLookClientConfig {
     public static final ModConfigSpec.BooleanValue LOOKS, ARMOUR, CHARGE_UP, FULL_DETAIL, CHARGE_ANIM, HAIR, TAIL3D, MONKEY_TAIL, TAIL_WRAP, TAIL_ALL_FORMS, STRAND_HAIR, AURA_SHELL;
     private static volatile boolean looks = true, armour = true, chargeUp = true, full = true, chargeAnim = true, hair = true, tail3d = true, monkeyTail = true, tailWrap = false, tailAllForms = false, strandHair = true, auraShell = true;
     /** saiyan.classicVfx (default false): mirrored into the pure switch {@code KiVfx.classic()} the Ki layer reads. */
-    public static final ModConfigSpec.BooleanValue CLASSIC_VFX;
+    public static final ModConfigSpec.BooleanValue CLASSIC_VFX, KI_BLAST2;
     /** saiyan.autoArmour (default false): a form draws the cosmetic battle armour by itself (the old look). false: the armour is the craftable Saiyan alloy set, worn from the inventory. */
     public static final ModConfigSpec.BooleanValue AUTO_ARMOUR;
     private static volatile boolean autoArmour = false;
@@ -52,6 +52,8 @@ public final class SaiyanLookClientConfig {
                 .define("strandHair", true);
         AURA_SHELL = b.comment("true (default, 5.11.0): a transformed Saiyan is wrapped in the animated flame silhouette of the anime (two layers, eight frames). false: the older soft column of light. Looks only.")
                 .define("auraShell", true);
+        KI_BLAST2 = b.comment("true (default, 5.12.0): Ki Blast, Rapid Barrage and the Flight Trail are drawn in the redone layered look (muzzle flash and ring, pulsing orb with swirl, streak and ghosts, shock ring and sparks; a ribbon with speed lines behind a flying Saiyan). false: the older Ki Blast look and no trail. Looks only.")
+                .define("kiBlast2", true);
         CLASSIC_VFX = b.comment("true: the Saiyan techniques (Ki Blast, Kamehameha, Spirit Bomb, Instant Transmission, Dragon Fist, ...) show only their old particles. false: the anime Ki effects are drawn too (beams, orbs, shock rings, the golden dragon). Looks only.")
                 .define("classicVfx", false);
         AUTO_ARMOUR = b.comment("true: a transformed Saiyan is drawn in the cosmetic battle armour by itself (the look of 3.69.0 to 4.1.0, needs saiyan.armour too). false (default): a form hands out no armour; wear the craftable Saiyan alloy set instead. A worn alloy set always replaces the cosmetic one. Looks only.")
@@ -88,10 +90,12 @@ public final class SaiyanLookClientConfig {
             monkeyTail = MONKEY_TAIL.get(); tailWrap = TAIL_WRAP.get(); tailAllForms = TAIL_ALL_FORMS.get(); strandHair = STRAND_HAIR.get(); auraShell = AURA_SHELL.get();
             com.newuniverse.nusmp.vfx.client.layer.KiVfx.setClassic(CLASSIC_VFX.get());
             autoArmour = AUTO_ARMOUR.get();
+            com.newuniverse.nusmp.vfx.client.layer.KiVfx.setBlast2(KI_BLAST2.get());
         } catch (IllegalStateException unloaded) {
             looks = true; armour = true; chargeUp = true; full = true; chargeAnim = true; hair = true; tail3d = true; monkeyTail = true; tailWrap = false; tailAllForms = false; strandHair = true; auraShell = true;
             com.newuniverse.nusmp.vfx.client.layer.KiVfx.setClassic(false);
             autoArmour = false;
+            com.newuniverse.nusmp.vfx.client.layer.KiVfx.setBlast2(true);
         }
     }
 }

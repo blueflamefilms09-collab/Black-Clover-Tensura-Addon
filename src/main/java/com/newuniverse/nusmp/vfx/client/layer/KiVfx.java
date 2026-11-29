@@ -17,6 +17,13 @@ public final class KiVfx {
     /** true: the Saiyan techniques show only the old particles of 3.66-3.89 (the server still sends them); the Ki layer draws nothing. A client setting, looks only. */
     private static volatile boolean classic = false;
 
+    /** true (default, 5.12.0): Ki Blast, Rapid Barrage and the Flight Trail are drawn by the redone {@code KiBlastFx}; false: the older Ki look (the toolkit or the 3.x shapes), no trail. Client setting {@code saiyan.kiBlast2}. */
+    private static volatile boolean blast2 = true;
+
+    public static boolean blast2() { return blast2; }
+
+    public static void setBlast2(boolean on) { blast2 = on; }
+
     public static boolean classic() { return classic; }
 
     public static void setClassic(boolean on) { classic = on; }

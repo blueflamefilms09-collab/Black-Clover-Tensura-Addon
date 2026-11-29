@@ -563,7 +563,10 @@ public enum VfxShape {
     MAGI_AURA,
     MAGI_RUKH,
     MAGI_EXTREME,
-    MAGI_PHASE;
+    MAGI_PHASE,
+    // ---- Saiyan Flight Trail (5.12.0, docs/saiyan_ki_blast_trail.md), appended after MAGI_PHASE, drawn by KiLayer (KiBlastFx): one piece of the ki ribbon from -> to (the flyer's last and present place), power 1, or 2 on a burst dash.
+    // The server sends one piece every 4 ticks while a Saiyan flies and has moved (server setting saiyan flight.trail); the client setting saiyan.kiBlast2 = false draws nothing for it.
+    KI_TRAIL;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

@@ -17,7 +17,7 @@ public final class SaiyanConfig {
     private static final ModConfigSpec.IntValue MIN_VICTIM_AGE, REPEAT_LIMIT, REPEAT_WINDOW, BLAST_COOLDOWN, BARRAGE_COOLDOWN, BARRAGE_RAYS, AWAKEN_SECONDS, BLAST_STAMINA_X10;
 
     // ---- 3.65.0: Stage 2 (flight, senses, passives), the Goku path and the forms
-    private static final ModConfigSpec.BooleanValue FLIGHT_ON, ZENKAI_ON, GOKU_ON, FORMS_ON;
+    private static final ModConfigSpec.BooleanValue FLIGHT_TRAIL, FLIGHT_ON, ZENKAI_ON, GOKU_ON, FORMS_ON;
     private static final ModConfigSpec.DoubleValue FLIGHT_SPEED, FLIGHT_KI, FLIGHT_START, BURST_COST, BURST_STAMINA, BURST_SPEED, SENSE_RADIUS, SENSE_COST, SUPPRESS_COST,
             REFLEX_BASE, REFLEX_MAX, REFLEX_STAMINA, ADAPT_MAX, ZENKAI_NEAR, ZENKAI_RECOVER, ZENKAI_RATIO, ZENKAI_GAIN, ZENKAI_DECAY, TRAIN_SCALE,
             AWAKEN_BP, HARD_RATIO, KAME_DAMAGE, KAME_RANGE, KAME_COST, KAME_CHARGE, KAME_CHARGE_KI, RSP_DAMAGE, RSP_COST, RSP_STAMINA, FORM_DAMAGE, FORM_DRAIN;
@@ -102,6 +102,7 @@ public final class SaiyanConfig {
         // ------------------------------------------------------------ 3.65.0: Ki Flight
         b.push("flight");
         FLIGHT_ON = b.comment("Ki Flight (key G). false = no Saiyan can fly with Ki.").define("enabled", true);
+        FLIGHT_TRAIL = b.comment("5.12.0: a flying Saiyan leaves the ki trail (one small effect packet every 4 ticks while it moves, sent to players within 96 blocks through the effect budget). false = no trail packets at all. Looks only.").define("trail", true);
         FLIGHT_SPEED = b.comment("Multiplier on the flying speed of every tier (creative flight is 0.05; the result is cut at 0.30). 1 = the tiers as designed.").defineInRange("speedScale", 1.0, 0.0, 3.0);
         FLIGHT_KI = b.comment("Multiplier on the Ki flight costs per second.").defineInRange("kiScale", 1.0, 0.0, 10.0);
         FLIGHT_START = b.comment("Ki cost of taking off, in percent of the maximum.").defineInRange("startCostPercent", 1.0, 0.0, 100.0);
@@ -315,6 +316,7 @@ public final class SaiyanConfig {
 
     // ------------------------------------------------------------------ 3.65.0 getters (each clamped again on read)
     public static boolean flightEnabled() { return on(FLIGHT_ON, true); }
+    public static boolean flightTrail() { return on(FLIGHT_TRAIL, true); }
     public static double flightSpeedScale() { return num(FLIGHT_SPEED, 1.0, 0, 3); }
     public static double flightKiScale() { return num(FLIGHT_KI, 1.0, 0, 10); }
     public static double flightStart() { return num(FLIGHT_START, 1.0, 0, 100); }
