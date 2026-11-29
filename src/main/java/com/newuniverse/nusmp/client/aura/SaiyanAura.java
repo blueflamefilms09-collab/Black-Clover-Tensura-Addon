@@ -8,6 +8,7 @@ import com.newuniverse.nusmp.client.aura.WaterAuraRig.Piece;
 import com.newuniverse.nusmp.client.prop.PropDraw;
 import com.newuniverse.nusmp.client.prop.SealDraw;
 import com.newuniverse.nusmp.perf.PerfProbe;
+import com.newuniverse.nusmp.saiyan.AuraShell;
 import com.newuniverse.nusmp.saiyan.SaiyanLook;
 import com.newuniverse.nusmp.saiyan.armor.SaiyanArmorSet;
 import net.minecraft.resources.ResourceLocation;
@@ -38,7 +39,7 @@ public final class SaiyanAura {
     private static final float FEET = 1.5f;
     private static final int FB = PropDraw.FULL_BRIGHT, WHITE = 0xFFFFFF;
 
-    private static ResourceLocation flame, bolt, ring, eye, fur, tail, crack, pillar, streak, chip, spark, burstTex;
+    private static ResourceLocation shellTex, flame, bolt, ring, eye, fur, tail, crack, pillar, streak, chip, spark, burstTex;
     private static final float[] TMP = new float[7];
 
     /** The armour pieces, in draw order (tools/gen_saiyan_armor_geo.py). The delays and fly-in directions are the Djinn full equip's, like the other armours. */
@@ -55,6 +56,7 @@ public final class SaiyanAura {
 
     /** Called once by AuraRegistry on the client. */
     public static void register() {
+        shellTex = AuraRender.tex("particle/saiyan_aura_shell");
         flame = AuraRender.tex("particle/saiyan_flame");
         bolt = AuraRender.tex("particle/saiyan_bolt");
         ring = AuraRender.tex("particle/saiyan_ring");
@@ -120,9 +122,16 @@ public final class SaiyanAura {
         // the aura trembles with the effort while the power gathers and for a moment after the burst (0 in the steady state)
         float shk = SaiyanLookClientConfig.chargeUp() ? SaiyanLook.shake(t) * 0.07f : 0f;
         // the body haze: one tall soft column of the form's colour behind the flames, so the aura has a silhouette
-        VertexConsumer hz = c.buffers().getBuffer(AuraRender.additive(pillar));
-        float hh = (k.auraH() + 0.5f) * 0.5f * grow;
-        upright(pose, hz, shk * Mth.sin(age * 2.9f), FEET - hh, shk * Mth.cos(age * 3.3f), 0.85f, hh, SealDraw.argb(0.26f * f * pulse, k.glow()));
+        if (SaiyanLookClientConfig.auraShell()) {                                  // 5.11.0: the flame silhouette of the anime, two layers turning against each other (one far away); false: the soft column below
+            VertexConsumer sv = c.buffers().getBuffer(AuraRender.additive(shellTex));
+            float sh = AuraShell.height(k.auraH(), grow) * 0.5f, sx = shk * Mth.sin(age * 2.9f), sz = shk * Mth.cos(age * 3.3f);
+            if (!far) shell(pose, sv, sx, FEET - sh * 1.15f, sz, AuraShell.halfWidth(sh * 2f) * 1.15f, sh * 1.15f, AuraShell.frame(age, 1), SealDraw.argb(0.45f * f * pulse, k.glow()));
+            shell(pose, sv, sx, FEET - sh, sz, AuraShell.halfWidth(sh * 2f), sh, AuraShell.frame(age, 0), SealDraw.argb(0.8f * f * pulse, k.glow()));
+        } else {
+            VertexConsumer hz = c.buffers().getBuffer(AuraRender.additive(pillar));
+            float hh = (k.auraH() + 0.5f) * 0.5f * grow;
+            upright(pose, hz, shk * Mth.sin(age * 2.9f), FEET - hh, shk * Mth.cos(age * 3.3f), 0.85f, hh, SealDraw.argb(0.26f * f * pulse, k.glow()));
+        }
         VertexConsumer vc = c.buffers().getBuffer(AuraRender.additive(flame));
         for (int i = 0; i < n; i++) {
             float a = i * Mth.TWO_PI / n + age * 0.012f * (i % 2 == 0 ? 1f : -1f) + SaiyanLook.hash(i) * 0.5f;
@@ -299,6 +308,15 @@ public final class SaiyanAura {
         float[] k = SealDraw.CAM;
         SealDraw.plane(pose, vc, cx, cy, cz, (k[0] * co + k[3] * si) * hw, (k[1] * co + k[4] * si) * hw, (k[2] * co + k[5] * si) * hw,
                 (-k[0] * si + k[3] * co) * hh, (-k[1] * si + k[4] * co) * hh, (-k[2] * si + k[5] * co) * hh, false, argb, light);
+    }
+
+    /** One frame of the aura shell: stands upright like {@link #upright}, shows rows {@code v0..v1} of the stacked sheet; the sheet's top is the sky. */
+    private static void shell(PoseStack pose, VertexConsumer vc, float cx, float cy, float cz, float hw, float hh, int frame, int argb) {
+        float[] k = SealDraw.CAM;
+        float rx = k[0], rz = k[2], l = Mth.sqrt(rx * rx + rz * rz);
+        if (l < 1e-4f) { rx = 1f; rz = 0f; l = 1f; }
+        rx = rx / l * hw; rz = rz / l * hw;
+        PropDraw.quad(pose, vc, cx - rx, cy + hh, cz - rz, cx + rx, cy + hh, cz + rz, cx + rx, cy - hh, cz + rz, cx - rx, cy - hh, cz - rz, 0f, AuraShell.v0(frame), 1f, AuraShell.v1(frame), argb, FB);
     }
 
     /** A sprite that stands upright (its width follows the camera sideways, its height is the world's), centred on c; the image's top is the sky. */

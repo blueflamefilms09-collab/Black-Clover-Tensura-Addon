@@ -99,6 +99,13 @@ public final class SaiyanLookSelfTests {
                 }
             }
         }
+        for (com.newuniverse.nusmp.arc.goku.GokuLadder.Step st : com.newuniverse.nusmp.arc.goku.GokuLadder.STEPS) {        // 5.10.0: every step of the Goku boss has a hair
+            SaiyanHair.Hair bh = SaiyanHair.bossHair(st.id());
+            if (bh == null || SaiyanHair.shapeIndex(bh.shape()) < 0) return Result.fail("the Goku boss step " + st.id() + " has no strand hair");
+        }
+        for (float age = 0f; age <= 400f; age += 3f) {                                      // 5.11.0: the aura shell frames stay on the sheet
+            for (int l = 0; l < 2; l++) { int fr = AuraShell.frame(age, l); if (fr < 0 || fr >= AuraShell.FRAMES || AuraShell.v1(fr) > 1f) return Result.fail("aura shell frame " + fr + " is off the sheet"); }
+        }
         for (float age = 0f; age <= 400f; age += 1.5f) {
             for (int i = 0; i < StrandHair.MAX_STRANDS; i++) for (int k = 0; k < StrandHair.MAX_SEGS; k++) {
                 float x = StrandHair.swayX(i, k, age, 1f, 3f), z = StrandHair.swayZ(i, k, age, 3f);

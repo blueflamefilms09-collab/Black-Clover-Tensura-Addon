@@ -259,7 +259,7 @@ public final class SaiyanLook {
     public static int quads(Look k, boolean far) {
         int flames = Math.min(k.flames(), MAX_FLAMES), bolts = Math.min(k.bolts(), MAX_BOLTS);
         if (far) return flames / 2 + 1 + (k.eyeGlow() ? 2 : 0) + 2 + MAX_STREAKS / 2 + 2 + 2 + 2 + 1 + MAX_WIND / 2;
-        return flames + 1 + bolts + (k.eyeGlow() ? 4 : 0) + 2 + (k.hasFur() ? 72 : 0) + (k.tail() ? 12 : 0) + MAX_CHIPS + MAX_STREAKS + 2 + 2 + 4 + 2 + 2 + MAX_WIND;
+        return flames + AuraShell.MAX_QUADS + bolts + (k.eyeGlow() ? 4 : 0) + 2 + (k.hasFur() ? 72 : 0) + (k.tail() ? 12 : 0) + MAX_CHIPS + MAX_STREAKS + 2 + 2 + 4 + 2 + 2 + MAX_WIND;
     }
 
     private static float smooth(float x) { x = clamp01(x); return x * x * (3f - 2f * x); }

@@ -114,4 +114,17 @@ class SaiyanHairTest {
         assertEquals(NoelleFormRules.Lod.NONE, NoelleFormRules.budgeted(NoelleFormRules.Lod.FAR, 0, 0, NoelleFormRules.MAX_FAR_PER_FRAME));
         assertTrue(NoelleFormRules.MAX_FULL_PER_FRAME == 4 && NoelleFormRules.MAX_FAR_PER_FRAME == 6);
     }
+
+    @Test
+    void everyGokuBossStepHasAHairAndTheTableOfPlayersIsUntouched() {
+        for (com.newuniverse.nusmp.arc.goku.GokuLadder.Step st : com.newuniverse.nusmp.arc.goku.GokuLadder.STEPS) {
+            SaiyanHair.Hair h = SaiyanHair.bossHair(st.id());
+            org.junit.jupiter.api.Assertions.assertNotNull(h, st.id());
+            org.junit.jupiter.api.Assertions.assertTrue(SaiyanHair.shapeIndex(h.shape()) >= 0, st.id());
+        }
+        org.junit.jupiter.api.Assertions.assertEquals("base", SaiyanHair.bossHair("base").shape());
+        org.junit.jupiter.api.Assertions.assertEquals(SaiyanHair.of("true_ultra_instinct"), SaiyanHair.bossHair("mastered_ultra_instinct"));
+        org.junit.jupiter.api.Assertions.assertNull(SaiyanHair.bossHair("nonsense"));
+        org.junit.jupiter.api.Assertions.assertNull(SaiyanHair.of("base"), "a player in Base keeps the skin's own hair");
+    }
 }

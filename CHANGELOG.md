@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.10.0] — The Goku boss wears the new strand hair; the Saiyan aura becomes the wrap-around flame
+
+Owner request: the hair redesign must apply to the Goku boss as well.
+
+- NEW: `client/playermodel/GsHairLayer` draws the strand hair of 5.9.0 on the Goku boss's player-model body, one hair per step of his ladder (Base black, Super Saiyan and 2 gold, the long Super Saiyan 3 mane, God red, Blue, Blue Kaio-ken, the silver Ultra Instinct forms, Mastered Ultra Instinct). `SaiyanHair.bossHair` maps a ladder step to a hair: the players' table plus Base (his own black spiky hair, no glow) and Mastered (the True Ultra Instinct hair).
+- Same settings as the players: `saiyan.hair` and `saiyan.strandHair` (client). Off = the painted skin hair he had before. KEPT: his skins, his aura layer, the ladder, every number of the fight; nothing was removed.
+- Worst case (rule 11): no server work, no packet. One boss draws one hair: at most 150 cubes (900 quads) + the same for the glow inside 24 blocks, the light copy (at most 64 cubes, no glow) to 48 blocks, nothing beyond, nothing while he is invisible. Nothing allocated per frame in the layer.
+- NEW tests: `SaiyanHairTest.everyGokuBossStepHasAHairAndTheTableOfPlayersIsUntouched`, a source-scan test of the layer, and the CI self-test `saiyan.hair.strands` now checks every step of the ladder.
+- NEW (owner: "fully redo the VFX, it is just basic particles"): the **aura shell**, the wrap-around flame silhouette of the anime behind every transformed Saiyan. `saiyan_aura_shell.png` (8 animated frames of a tall flame outline with a bright rim, jagged tongues that move frame to frame and sparks, made by `tools/gen_saiyan_aura_shell.py`, our own generator) is drawn as two upright camera-facing layers (one in the far copy) tinted with the form's glow colour, growing with the power-up and trembling at the burst (`saiyan/AuraShell`, pure and tested). **REPLACED** (only while the new client setting `saiyan.auraShell` is on, default on): the soft one-quad column of light. **KEPT:** the flame tongues, bolts, ground ring, eyes, the charge-up and every particle the server sends; `saiyan.auraShell=false` restores the soft column.
+- Worst case for the shell: 2 quads per transformed player (1 beyond 32 blocks), inside the existing `SaiyanLook.MAX_QUADS` budget (the quad count now books the 2 shell quads), nothing allocated per frame. `docs/saiyan_hair/previews/aura_shell_sheet.png` is a **mock-up** of the eight frames tinted gold and blue, not a game screenshot.
+- Still basic: the techniques' server particles (Ki Blast, barrage, flight trails) keep the Ki layer of 5.1.0; I did not redo them in this release. Say which effects you mean and I will go through them in order.
+- Not seen in a game: how the strands sit on his painted head (the skin keeps its own hair texture under them) and whether the hair should be scaled with his size.
+
 ## [5.9.0] — Saiyan hair remade as strands (method learned from the Tensura: Xenos addon)
 
 Owner request: "use this [Tensura: Xenos] link to remake the Dragon Ball Saiyan race I have ... download that mod itself and look how the hair is made." I downloaded the addon and read how its hair is built (docs/saiyan_hair.md, section "Strand hair", and `docs/saiyan_hair/xenos_study.md`). Its licence is All Rights Reserved, so only the method was taken: **no model, texture, number or line of code of it is in this mod.**

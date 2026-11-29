@@ -123,6 +123,7 @@ class PerfSourceScanTest {
             "vfx/client/VfxVertexBuffer.java", "vfx/client/VfxManager.java", "vfx/client/FxRenderer.java", "client/geo/GeoDraw.java", "client/aura/PlayerAuraLayer.java",
             "client/aura/AuraRender.java", "client/relics/RelicWornLayer.java", "client/relics/HumanoidRelicLayer.java", "client/labyrinth/foundry/FoundryRenderer.java",
             "client/remodel/AbyssalRenderer.java", "client/thread/ThreadTrapRenderer.java", "client/grimoire/GrimoireFloatClient.java", "client/grimoire/GrimoireRevampFx.java", "client/relics/djinn/DjinnArmorLayer.java", "client/devil/DevilFormLayer.java", "client/devil/DevilNpcRenderer.java", "client/devil/WegLayer.java",
+            "client/playermodel/GsHairLayer.java",   // the Goku boss's strand hair (5.10.0): no location built per frame
             "client/aura/StrandHairModel.java",      // the strand hair (5.9.0): trees baked once per shape, a static texture, no location built per frame
             "client/aura/SaiyanHairDraw.java",       // the Saiyan hair and 3D tail (docs/saiyan_hair.md): meshes made once on first use, no location built in its frame methods
             "vfx/client/layer/WindMcLayer.java",        // the Wind pixel look: its textures are static finals, its frame methods build no location

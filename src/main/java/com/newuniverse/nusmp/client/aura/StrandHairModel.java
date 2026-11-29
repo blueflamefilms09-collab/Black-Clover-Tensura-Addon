@@ -12,6 +12,7 @@ import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
 import net.minecraft.client.renderer.LightTexture;
+import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
@@ -31,7 +32,7 @@ import java.util.List;
  * cube; no list, array or matrix is made per frame (the vanilla part renderer makes one short-lived rotation per bent part, like every vanilla model). Render thread only; the trees are dropped when the renderers
  * are made again (a resource reload).
  */
-final class StrandHairModel {
+public final class StrandHairModel {
     private StrandHairModel() {}
 
     private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/saiyan_strand_hair.png");
@@ -92,8 +93,12 @@ final class StrandHairModel {
      * {@code glow}: also the additive pass; {@code sc}: the growth scale of {@link SaiyanHair#scale}; {@code glowArgb}: glow colour with its strength as alpha (0 = none).
      */
     static void draw(AuraContext c, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb) {
+        draw(c.pose(), c.buffers(), c.model().head, c.age(), c.limbSwingAmount(), shape, full, glow, sc, loose, light, tintRgb, glowArgb);
+    }
+
+    /** The same on any posed humanoid head (the Goku boss's player-model body uses it, {@code GsHairLayer}); {@code ps} is the layer's pose stack. */
+    public static void draw(PoseStack ps, MultiBufferSource buffers, ModelPart head, float age, float run, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb) {
         Built b = get(shape, !full);
-        float age = c.age(), run = c.limbSwingAmount();
         for (int i = 0; i < b.chains.length; i++) {
             ModelPart[] ch = b.chains[i];
             StrandHair.Strand s = b.strands[i];
@@ -102,18 +107,17 @@ final class StrandHairModel {
                 ch[k].zRot = StrandHair.swayZ(i, k, age, loose);
             }
         }
-        PoseStack ps = c.pose();
         ps.pushPose();
-        c.model().head.translateAndRotate(ps);
+        head.translateAndRotate(ps);
         if (sc != 1f) {                                                  // the hair grows in at the flash, from the crown
             ps.translate(0f, -0.5f, 0f);
             ps.scale(sc, sc, sc);
             ps.translate(0f, 0.5f, 0f);
         }
-        VertexConsumer vc = c.buffers().getBuffer(RenderType.entityCutoutNoCull(TEX));
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityCutoutNoCull(TEX));
         b.root.render(ps, vc, light, OverlayTexture.NO_OVERLAY, 0xFF000000 | (tintRgb & 0xFFFFFF));
         if (glow && (glowArgb >>> 24) > 2) {
-            VertexConsumer g = c.buffers().getBuffer(SafeAdditive.additive(TEX));
+            VertexConsumer g = buffers.getBuffer(SafeAdditive.additive(TEX));
             b.root.render(ps, g, LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, glowArgb);
         }
         ps.popPose();

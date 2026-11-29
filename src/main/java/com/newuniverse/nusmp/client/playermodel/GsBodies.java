@@ -78,7 +78,7 @@ public final class GsBodies {
         @Override public void pose(ArcBoss e, float partial, PoseState p) { base.pose(e, partial, p); }
 
         @Override
-        public void layers(PlayerModelRenderer.Body<ArcBoss> body, EntityRendererProvider.Context ctx) { body.addLayer(new GsAuraLayer(body)); }
+        public void layers(PlayerModelRenderer.Body<ArcBoss> body, EntityRendererProvider.Context ctx) { body.addLayer(new GsAuraLayer(body)); body.addLayer(new GsHairLayer(body)); }
     }
 
     // ================================================================================================ Sinbad

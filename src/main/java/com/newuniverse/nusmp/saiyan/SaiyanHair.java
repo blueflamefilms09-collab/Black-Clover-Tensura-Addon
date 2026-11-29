@@ -85,6 +85,17 @@ public final class SaiyanHair {
         return null;
     }
 
+    private static final Hair BOSS_BASE = new Hair("base", "base", 0x1A1418, 0, 0f, false);
+
+    /**
+     * The hair of a Goku boss ladder step (5.10.0): the same table as the players' forms, plus Base (his own black spiky hair, no glow, which a player keeps as the skin's) and Mastered Ultra Instinct
+     * (the True Ultra Instinct hair). Null for an id that has none.
+     */
+    public static Hair bossHair(String stepId) {
+        if ("base".equals(stepId)) return BOSS_BASE;
+        return of("mastered_ultra_instinct".equals(stepId) ? "true_ultra_instinct" : stepId);
+    }
+
     public static java.util.List<Hair> all() { return java.util.Collections.unmodifiableList(TABLE); }
 
     /** The index of a shape in {@link #SHAPES}, or -1. */

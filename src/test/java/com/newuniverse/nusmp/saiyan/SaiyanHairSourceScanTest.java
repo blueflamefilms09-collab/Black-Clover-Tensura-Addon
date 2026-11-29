@@ -79,9 +79,11 @@ class SaiyanHairSourceScanTest {
     void theStrandHairPainterIsBoundedWiredBehindItsSwitchAndKeepsTheOldMesh() throws IOException {
         String m = read(MAIN + "client/aura/StrandHairModel.java");
         assertFalse(m.contains("Minecraft.getInstance"), "the camera comes through the aura context");
-        String b = code(body(m, "static void draw("));
-        assertFalse(b.contains("new "), "the per-frame draw allocates no list, array or matrix");
-        assertFalse(b.contains("ResourceLocation"), "no location built per frame (the texture is a static final)");
+        for (String sig : new String[] {"static void draw(AuraContext", "public static void draw(PoseStack"}) {
+            String b = code(body(m, sig));
+            assertFalse(b.contains("new "), sig + " allocates no list, array or matrix per frame");
+            assertFalse(b.contains("ResourceLocation"), sig + " builds no location per frame (the texture is a static final)");
+        }
         assertTrue(m.contains("LayerDefinition.create(") && m.contains("bakeRoot()") && m.contains("head.translateAndRotate("), "baked once per shape, drawn on the head part");
         assertTrue(m.contains("StrandHair.swayX(") && m.contains("StrandHair.swayZ("), "the joints sway through the pure formulas");
         String d = read(MAIN + "client/aura/SaiyanHairDraw.java");
@@ -90,5 +92,16 @@ class SaiyanHairSourceScanTest {
         String c = read(MAIN + "client/aura/SaiyanLookClientConfig.java");
         assertTrue(c.contains(".define(\"strandHair\", true)") && c.contains("strandHair = STRAND_HAIR.get()"), "saiyan.strandHair defaults on and is mirrored");
         assertTrue(read(MAIN + "saiyan/SaiyanLookSelfTests.java").contains("\"saiyan.hair.strands\""), "its self-test is registered under the saiyan.hair prefix of the smoke list");
+    }
+
+    @Test
+    void theGokuBossWearsTheStrandHairThroughItsOwnLayerBehindTheSameSettings() throws IOException {
+        String l = read(MAIN + "client/playermodel/GsHairLayer.java");
+        assertTrue(l.contains("SaiyanLookClientConfig.hair()") && l.contains("SaiyanLookClientConfig.strandHair()"), "the players' two settings switch it");
+        assertTrue(l.contains("SaiyanHair.bossHair(") && l.contains("StrandHairModel.draw("), "one hair per ladder step through the shared painter");
+        assertTrue(l.contains("e.isInvisible()") && l.contains("FAR2") && l.contains("FULL2"), "hidden when invisible, culled and level-of-detail by distance");
+        assertFalse(code(body(l, "public void render(")).contains("new "), "nothing allocated per frame");
+        assertTrue(read(MAIN + "client/playermodel/GsBodies.java").contains("new GsHairLayer(body)"), "added to the Goku body");
+        assertTrue(read("src/test/java/com/newuniverse/nusmp/perf/PerfSourceScanTest.java").contains("client/playermodel/GsHairLayer.java"), "a hot render file");
     }
 }
