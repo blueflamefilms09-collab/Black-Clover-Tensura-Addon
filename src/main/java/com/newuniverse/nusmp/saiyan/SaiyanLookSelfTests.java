@@ -20,6 +20,7 @@ public final class SaiyanLookSelfTests {
         registered = true;
         SelfTests.register("saiyan.look.rules", SaiyanLookSelfTests::rules);
         SelfTests.register("saiyan.hair.rules", SaiyanLookSelfTests::hair);                   // docs/saiyan_hair.md: the hair table and the sway / growth maths
+        SelfTests.register("saiyan.hair.strands", SaiyanLookSelfTests::strands);              // 5.9.0, docs/saiyan_hair.md "Strand hair": the strand layouts stay inside their budgets
     }
 
     private static Result rules(MinecraftServer server) {
@@ -80,5 +81,30 @@ public final class SaiyanLookSelfTests {
         if (!SaiyanHair.TAIL_MONKEY.equals(SaiyanHair.tailId(true, false)) || !SaiyanHair.TAIL_WRAP.equals(SaiyanHair.tailId(true, true)) || !SaiyanHair.TAIL.equals(SaiyanHair.tailId(false, true))
                 || SaiyanHair.monkeyTint(0) != 0xFFFFFF || SaiyanHair.monkeyTint(0xC02020) == 0xC02020) return Result.fail("the monkey tail choice or tint is wrong");     // docs/body_parts_pass.md
         return Result.ok(SaiyanForms.ALL.size() + " forms have a hair of " + SaiyanHair.SHAPES.length + " shapes, growth and sway stay bounded, the distance levels step full / far / none");
+    }
+
+    /** The strand hair (5.9.0): every shape, full and far, stays inside the strand and cube budgets with finite cubes, and the sway never leaves its bound (rule 11). */
+    private static Result strands(MinecraftServer server) {
+        int worst = 0;
+        for (String shape : SaiyanHair.SHAPES) {
+            for (boolean far : new boolean[] {false, true}) {
+                java.util.List<StrandHair.Strand> l = StrandHair.layout(shape, far);
+                int cubes = StrandHair.cubeCount(l);
+                if (l.isEmpty() || l.size() > StrandHair.MAX_STRANDS) return Result.fail(shape + (far ? " (far)" : "") + ": " + l.size() + " strands");
+                if (cubes > (far ? StrandHair.MAX_FAR_CUBES : StrandHair.MAX_CUBES)) return Result.fail(shape + (far ? " (far)" : "") + ": " + cubes + " cubes is over the budget");
+                worst = Math.max(worst, cubes);
+                for (StrandHair.Strand s : l) {
+                    if (s.segs() < 1 || s.segs() > StrandHair.MAX_SEGS) return Result.fail(shape + ": a strand has " + s.segs() + " cubes");
+                    for (float[] c : StrandHair.cubes(s)) for (float v : c) if (Float.isNaN(v) || Math.abs(v) > 60f) return Result.fail(shape + ": a strand cube left the head's reach");
+                }
+            }
+        }
+        for (float age = 0f; age <= 400f; age += 1.5f) {
+            for (int i = 0; i < StrandHair.MAX_STRANDS; i++) for (int k = 0; k < StrandHair.MAX_SEGS; k++) {
+                float x = StrandHair.swayX(i, k, age, 1f, 3f), z = StrandHair.swayZ(i, k, age, 3f);
+                if (Float.isNaN(x + z) || Math.abs(x) > 1.2f || Math.abs(z) > 0.6f) return Result.fail("strand sway " + i + "/" + k + " left its bound at age " + age);
+            }
+        }
+        return Result.ok(SaiyanHair.SHAPES.length + " strand shapes, full and far, inside " + StrandHair.MAX_STRANDS + " strands / " + StrandHair.MAX_CUBES + " cubes (worst " + worst + "), sway bounded");
     }
 }

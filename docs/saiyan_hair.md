@@ -89,6 +89,24 @@ head); in the tail mesh `tail`, `wing_l`, `wing_r` are the root, middle and tip 
 
 Rebuild: `python3 -B tools/blender/saiyan_hair.py [--only ss,tail] [--trial DIR] [--quick] [--no-previews]` (about 12 minutes for all eight on four cores).
 
+## Strand hair (5.9.0, replaces the fixed mesh hair while `saiyan.strandHair` is on)
+
+**Why.** Owner request: remake the Saiyan race's hair after looking at how the Tensura: Xenos addon builds its hair. Studied from the downloaded jar (method only; the addon is All Rights Reserved, so nothing of it is copied, see `docs/saiyan_hair/xenos_study.md`).
+
+**What it is.** A scalp plus strands grouped by region. Every strand is 3 to 5 tapered cubes nested in one another (cube `k` sits at the top of cube `k-1`), the root leaning away from the head by `lean` degrees and every following joint bending by `curl` more, so the strand follows an arc; a negative curl bends the tip back up like a flame.
+
+**Where it lives.**
+* `saiyan/StrandHair` (pure, tested): `layout(shape, far)` writes the strands of each of the seven shapes (`base, ss, ss2, ss3, ss4, god, ui`) from small formulas (`crown`, `ring`, `sides`); `cubes(strand)` and `tip(strand)` walk the same chain the painter builds (used by the tests and the preview); `swayX` / `swayZ` give each joint's sway.
+* `client/aura/StrandHairModel`: bakes one `ModelPart` tree per shape and detail level on first use (dropped when the renderers are made again), sets the joint angles each frame, draws on `head.translateAndRotate`, tint pass (`entityCutoutNoCull`) and, in the full copy within 24 blocks, the additive glow pass.
+* `client/aura/SaiyanHairDraw`: unchanged distance levels and crowd budget; `saiyan.strandHair` picks strands (default) or the older Blender mesh hair.
+* Skin: `textures/entity/saiyan_strand_hair.png` (64x80 neutral grey, one 16-row band per cube of a strand, root darkest), from `tools/gen_saiyan_strand_hair.py`; the form's tint is multiplied in.
+
+**Cube counts (full / far budget 150 / 64).** base 36, ss 77, ss2 113, ss3 115, ss4 109, god 63, ui 103.
+
+**Cost (rule 11).** No server work, no packet. Client per player: at most 150 cubes = 900 quads (+ 900 for the glow within 24 blocks), far copy at most 64 cubes and no glow; at most 4 full + 6 far players per frame, nothing beyond 48 blocks or in first person. Worst frame: 4 x 1800 + 6 x 384 = about 9,500 quads. Joint update: two float writes per cube.
+
+**Not seen in a game.** The strand count, length and sway amounts are set by eye from the mock-up (`previews/strand_hair_sheet.png`, drawn by `tools/saiyan_strand/preview.py`, not a game screenshot); tune the numbers in `StrandHair.layout`. Not made in Blender or Blockbench (not runnable here): cube parts built in code.
+
 ## Previews (rendered in Blender, in `docs/saiyan_hair/previews/`)
 
 * `hair_<shape>.png` for `base`, `ss`, `ss2`, `ss3`, `ss4`, `god`, `ui`: front, side and back (each sheet shows the shape in the colour of the first form that wears it).

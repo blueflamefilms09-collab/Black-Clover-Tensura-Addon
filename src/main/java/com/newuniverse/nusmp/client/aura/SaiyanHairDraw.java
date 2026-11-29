@@ -45,7 +45,7 @@ final class SaiyanHairDraw {
 
     /** Mod bus, client: a resource reload makes the renderers again, so the meshes are read again; the crowd budget starts again every frame. */
     static void init(IEventBus modBus) {
-        modBus.addListener((EntityRenderersEvent.AddLayers e) -> { hair = new BossMeshDraw[SaiyanHair.SHAPES.length]; tails = new BossMeshDraw[3]; });
+        modBus.addListener((EntityRenderersEvent.AddLayers e) -> { hair = new BossMeshDraw[SaiyanHair.SHAPES.length]; tails = new BossMeshDraw[3]; StrandHairModel.reset(); });
         NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) { full = 0; far = 0; } });
     }
 
@@ -85,11 +85,18 @@ final class SaiyanHairDraw {
             RIG.run = c.limbSwingAmount();
             RIG.sc = SaiyanHair.scale(g);
             PoseStack pose = c.pose();
+            boolean strands = wantHair && SaiyanLookClientConfig.strandHair();                       // 5.9.0: the hair as strand chains on the head part; off: the old Blender mesh hair
+            if (strands) {
+                int litLight = h.lit() ? LightTexture.pack(Math.max(LightTexture.block(c.light()), 11), LightTexture.sky(c.light())) : c.light();
+                boolean full = lod == NoelleFormRules.Lod.STANDARD;
+                int a = Math.min(255, (int) (h.glowK() * g * 255f + 0.5f));
+                StrandHairModel.draw(c, SaiyanHair.shapeIndex(h.shape()), full, full && d2 < FULL_D2 * 1.44, RIG.sc, SaiyanHair.loose(h.shape()), litLight, h.tint(), (a << 24) | (h.glow() & 0xFFFFFF));
+            }
             pose.pushPose();
             pose.translate(0f, 1.501f, 0f);
             pose.mulPose(FLIP);
             boolean drew = false;
-            if (wantHair) {
+            if (wantHair && !strands) {
                 BossMeshDraw m = hairMesh(SaiyanHair.shapeIndex(h.shape()));
                 RIG.onBody = false;
                 RIG.loose = SaiyanHair.loose(h.shape());

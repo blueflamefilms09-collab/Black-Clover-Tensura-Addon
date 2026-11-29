@@ -74,4 +74,21 @@ class SaiyanHairSourceScanTest {
         assertTrue(read(".github/workflows/smoke.yml").contains("saiyan.look,saiyan.hair,"), "saiyan.hair is expected by the smoke test");
         assertTrue(read("src/test/java/com/newuniverse/nusmp/perf/PerfSourceScanTest.java").contains("client/aura/SaiyanHairDraw.java"), "a hot render file: no location built in its frame methods");
     }
+
+    @Test
+    void theStrandHairPainterIsBoundedWiredBehindItsSwitchAndKeepsTheOldMesh() throws IOException {
+        String m = read(MAIN + "client/aura/StrandHairModel.java");
+        assertFalse(m.contains("Minecraft.getInstance"), "the camera comes through the aura context");
+        String b = code(body(m, "static void draw("));
+        assertFalse(b.contains("new "), "the per-frame draw allocates no list, array or matrix");
+        assertFalse(b.contains("ResourceLocation"), "no location built per frame (the texture is a static final)");
+        assertTrue(m.contains("LayerDefinition.create(") && m.contains("bakeRoot()") && m.contains("head.translateAndRotate("), "baked once per shape, drawn on the head part");
+        assertTrue(m.contains("StrandHair.swayX(") && m.contains("StrandHair.swayZ("), "the joints sway through the pure formulas");
+        String d = read(MAIN + "client/aura/SaiyanHairDraw.java");
+        assertTrue(d.contains("SaiyanLookClientConfig.strandHair()") && d.contains("StrandHairModel.draw(") && d.contains("wantHair && !strands"), "strands behind saiyan.strandHair, the Blender mesh hair kept for false");
+        assertTrue(d.contains("StrandHairModel.reset()"), "the baked trees are dropped with the renderers");
+        String c = read(MAIN + "client/aura/SaiyanLookClientConfig.java");
+        assertTrue(c.contains(".define(\"strandHair\", true)") && c.contains("strandHair = STRAND_HAIR.get()"), "saiyan.strandHair defaults on and is mirrored");
+        assertTrue(read(MAIN + "saiyan/SaiyanLookSelfTests.java").contains("\"saiyan.hair.strands\""), "its self-test is registered under the saiyan.hair prefix of the smoke list");
+    }
 }
