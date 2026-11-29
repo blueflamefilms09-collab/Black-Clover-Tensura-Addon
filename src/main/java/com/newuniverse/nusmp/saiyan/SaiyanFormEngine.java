@@ -230,7 +230,8 @@ final class SaiyanFormEngine {
             if (s.unlock(f.id())) {
                 r.dirty = true;
                 msg(p, "form_unlocked", f, false);
-                p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.0f);
+                if (SaiyanPhaseConfig.evolutionFx()) SaiyanEvolutionFx.form(p, f, s.progress(), SaiyanConfig.formMinBp(f));       // 5.11.0: the title, the burst and the next steps
+                else p.serverLevel().playSound(null, p.getX(), p.getY(), p.getZ(), SoundEvents.PLAYER_LEVELUP, SoundSource.PLAYERS, 0.6f, 1.0f);
             }
         }
     }

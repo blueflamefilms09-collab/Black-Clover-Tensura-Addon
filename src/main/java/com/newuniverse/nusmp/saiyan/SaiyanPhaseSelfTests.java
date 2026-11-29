@@ -82,6 +82,10 @@ public final class SaiyanPhaseSelfTests {
         SaiyanState back = SaiyanTag.fromTag(SaiyanTag.toTag(s));
         if (back.raceStage != SaiyanRaceRules.DIVINE || back.gravitySecs != 0) return Result.fail("the race stage was not saved");
         if (SaiyanTag.fromTag(new net.minecraft.nbt.CompoundTag()).raceStage != 0) return Result.fail("an old save does not read as stage 0");
+        for (SaiyanForms.Form f : SaiyanForms.ALL) {                                                  // 5.11.0: every form with a parent is listed as a next step of that parent
+            if (f.parent() != null && !SaiyanForms.childrenOf(f.parent()).contains(f)) return Result.fail(f.id() + " is not listed as an evolution of " + f.parent());
+        }
+        if (SaiyanForms.childrenOf("super_saiyan").isEmpty() || !SaiyanForms.childrenOf(null).isEmpty()) return Result.fail("the evolution chain of Super Saiyan is wrong");
         return Result.ok("stages rise with their requirements, never fall, and survive a save (an old save reads as 0); realRace on this server = " + SaiyanPhaseConfig.realRace());
     }
 

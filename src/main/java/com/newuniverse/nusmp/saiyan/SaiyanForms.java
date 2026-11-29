@@ -76,6 +76,13 @@ public final class SaiyanForms {
         return null;
     }
 
+    /** The forms that evolve out of {@code id} (it is their parent or second parent): what a Saiyan can aim for next (5.11.0). Empty for an unknown id or the end of a branch. */
+    public static List<Form> childrenOf(String id) {
+        List<Form> out = new ArrayList<>(3);
+        if (id != null) for (Form x : ALL) if (id.equals(x.parent()) || id.equals(x.parent2())) out.add(x);
+        return out;
+    }
+
     /** The index of a form in {@link #ALL} (+1; 0 = Base) for the packet. */
     public static int code(String id) {
         for (int i = 0; i < ALL.size(); i++) if (ALL.get(i).id().equals(id)) return i + 1;

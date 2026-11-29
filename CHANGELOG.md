@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.11.0] — Saiyan evolutions are real: the race stages are on, and every evolution is an event
+
+Owner request: do the forms as actual evolutions you have to go up to. Read first: the forms were already earned (Battle Power, Zenkai, training, mastery of the form before) and the race already had four stages, but the stages were switched **off** by default and an evolution was one chat line. Details in `docs/saiyan_evolutions.md`.
+
+- REPLACED (default only): `phase.race.realRace` is now on by default; false restores the old behaviour. A server that already has the config file keeps its old value: set `realRace = true` in `nusmp-saiyan-phase2-server.toml`. The test that pinned the old default was changed on purpose.
+- NEW (setting `phase.race.evolutionFx`, default on): a title, thunder, a burst of motes in the form's colour and a "Next evolutions: ..." line (the forms that evolve out of the new one and what they still need) at every new form and every new race stage. `SaiyanForms.childrenOf`, `SaiyanEvolutionFx`; lang keys appended. false = the old chat line and sound.
+- KEPT: every requirement number, the form table, mastery, stage rules and buffs, commands.
+- Worst case: once per evolution of one player: 3 title packets, 2 sounds, one mote burst through the Fx budgets; nothing per tick; nothing stored.
+- NEW tests: `SaiyanFormsTest.theEvolutionChainListsWhatComesNext`, `SaiyanEvolutionSourceScanTest`, and the self-test `db.phase2.race` now checks the chain.
+- Not done: a story trial per form; the Great Ape forms (earlier decision). Not seen in a game. Not a copy of the Xenos addon: its files are All Rights Reserved, so only ideas (growth as earned stages, an awakening moment) were taken.
+
 ## [5.10.0] — The Goku boss wears the new strand hair; the Saiyan aura becomes the wrap-around flame
 
 Owner request: the hair redesign must apply to the Goku boss as well.

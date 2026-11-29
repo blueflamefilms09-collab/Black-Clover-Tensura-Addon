@@ -43,6 +43,7 @@ final class SaiyanRace {
             s.raceStage = stage;
             r.dirty = true;
             p.displayClientMessage(Component.translatable("anime_multiverse.saiyan.msg.race_stage", Component.translatable(SaiyanRaceRules.nameKey(stage))), false);
+            if (SaiyanPhaseConfig.evolutionFx()) SaiyanEvolutionFx.stage(p, stage);                      // 5.11.0
         }
         SaiyanRaceRules.Bonus bonus = SaiyanRaceRules.bonus(stage, SaiyanPhaseConfig.raceScale());
         if (SaiyanRaceLink.enabled() && SaiyanRaceLink.holdsRace(p)) bonus = SaiyanRaceRules.minus(bonus, SaiyanRaceRules.bonus(SaiyanRaceRules.SAIYAN, 1.0));          // the real Tensura race already gives the stage 1 numbers: not twice

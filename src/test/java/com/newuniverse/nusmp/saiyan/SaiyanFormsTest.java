@@ -204,4 +204,15 @@ class SaiyanFormsTest {
         assertEquals("", SaiyanForms.norm(null));
         assertEquals(16, SaiyanForms.byIdMap().size());
     }
+
+    @Test
+    void theEvolutionChainListsWhatComesNext() {
+        java.util.List<SaiyanForms.Form> next = SaiyanForms.childrenOf("super_saiyan");
+        org.junit.jupiter.api.Assertions.assertTrue(next.contains(SaiyanForms.SUPER_SAIYAN_2) && next.contains(SaiyanForms.SUPER_SAIYAN_FULL_POWER));
+        org.junit.jupiter.api.Assertions.assertTrue(SaiyanForms.childrenOf("super_saiyan_blue").contains(SaiyanForms.ULTRA_INSTINCT_SIGN));
+        org.junit.jupiter.api.Assertions.assertTrue(SaiyanForms.childrenOf("kaioken").contains(SaiyanForms.SUPER_SAIYAN_BLUE_KAIOKEN), "the second parent counts");
+        org.junit.jupiter.api.Assertions.assertTrue(SaiyanForms.childrenOf("true_ultra_instinct").isEmpty(), "the end of a branch");
+        org.junit.jupiter.api.Assertions.assertTrue(SaiyanForms.childrenOf(null).isEmpty() && SaiyanForms.childrenOf("nope").isEmpty());
+        for (SaiyanForms.Form f : SaiyanForms.ALL) if (f.parent() != null) org.junit.jupiter.api.Assertions.assertTrue(SaiyanForms.childrenOf(f.parent()).contains(f), f.id());
+    }
 }

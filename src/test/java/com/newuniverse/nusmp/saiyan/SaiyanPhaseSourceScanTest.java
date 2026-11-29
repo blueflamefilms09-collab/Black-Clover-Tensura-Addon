@@ -46,8 +46,9 @@ class SaiyanPhaseSourceScanTest {
     @Test
     void everyOwnerDecisionIsAServerSwitchThatIsOffByDefault() throws IOException {
         String c = read(DIR + "SaiyanPhaseConfig.java");
-        for (String k : List.of("kaiokenExtraStages", "apeForms", "ritualUsesExistencePoints", "branchKey", "blockAwakening", "realRace"))
+        for (String k : List.of("kaiokenExtraStages", "apeForms", "ritualUsesExistencePoints", "branchKey", "blockAwakening"))
             assertTrue(c.contains("define(\"" + k + "\", false)"), k + " must default to off (the safest answer of the plan)");
+        assertTrue(c.contains("define(\"realRace\", true)"), "5.11.0 (owner): the race stages are on by default, a server switch that can be turned off");
         assertTrue(read(DIR + "SaiyanBoot.java").contains("ModConfig.Type.SERVER, SaiyanPhaseConfig.SPEC, \"nusmp-saiyan-phase2-server.toml\""), "the settings are SERVER settings in a file of their own");
         assertFalse(c.contains("ModConfig.Type.CLIENT"));
     }
