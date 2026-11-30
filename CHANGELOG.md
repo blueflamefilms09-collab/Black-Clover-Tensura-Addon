@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.12.2] — Saiyan forms line-up preview (tooling and docs only)
+
+Owner asked to see what the new hair and the forms look like.
+
+- NEW (tooling, no game change): `tools/saiyan_strand/lineup.py` draws all 17 forms in one sheet from the real strand-hair layout (`StrandHair.cubes`), the real `saiyan_aura_shell.png` tinted per form, the eye colours and the SS4 fur and tail; the sheet is `docs/saiyan_hair/previews/forms_lineup.png` (a MOCK-UP: flat shading, a block body, no glow bloom, no armour, not an in-game screenshot).
+- KEPT: the whole mod, unchanged; the jar differs from 5.12.1 only by its version.
+- Not seen in a game.
+
 ## [5.12.1] — Ki Blast / Barrage / Flight Trail: smoother rings, a thicker trail (from the first preview renders)
 
 Owner asked to see the new looks. The headless renders of the real layer code (`python tools/vfx_preview/preview.py ki_blast ki_barrage ki_trail ki_trail_burst`, before/after scenes `ki_blast_old`, `ki_barrage_old`) showed two flaws in 5.12.0, fixed here (a patch: looks only, no new content).
