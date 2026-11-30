@@ -21,9 +21,9 @@ import org.joml.Vector3f;
  *   <li><b>Rapid Barrage</b> (KI_BLAST, power 2 to 8): the same orb smaller (0.75) and lighter (streak and ghosts), fired 1.2 ticks apart with a little spread; each lands with a flash and sparks, the last
  *       one with the ring, so a volley reads as a rattle of hits that ends in one bigger one.</li>
  *   <li><b>Flight Trail</b> (KI_TRAIL, power 1 or 2 = burst dash): the server sends one piece every 4 ticks while a Saiyan flies and has moved; a piece is a tapered ribbon (saturated) with a hot core
- *       from where the flyer was to where it is, three speed lines sliding back round it and two glows that fade over 14 ticks; a burst piece adds a flash and an expanding ring.</li>
+ *       from where the flyer was to where it is, three speed lines sliding back round it and a glow at the head that fade over 14 ticks; a burst piece adds a flash and an expanding ring.</li>
  * </ul>
- * <b>Worst case (rule 11)</b>: {@link KiBlastMath#maxBlastQuads} (25 for one shot, 66 for eight orbs) and {@link KiBlastMath#TRAIL_QUADS} / {@link KiBlastMath#TRAIL_BURST_QUADS} per trail piece, always under
+ * <b>Worst case (rule 11)</b>: {@link KiBlastMath#maxBlastQuads} (35 for one shot, 76 for eight orbs) and {@link KiBlastMath#TRAIL_QUADS} / {@link KiBlastMath#TRAIL_BURST_QUADS} per trail piece, always under
  * the engine's cap of 100 quads per effect (every ring and ribbon also checks {@code hasBudget}). Every loop is a constant or a {@code ctx.seg} of at most 8. The per-frame allocation is the short-lived
  * pose vectors of every layer; nothing is kept between frames, so nothing has to be cleaned up on logout, death or a change of dimension. Every random comes from the effect's seed, so every client sees the same
  * picture. Render thread only.
@@ -52,10 +52,10 @@ final class KiBlastFx {
         buf.billboard(ctx, KiLayer.FLASH, VfxBlend.ADD, c, size, rot, al(hot(col, 0.8f), alpha));
     }
 
-    /** A flat ring facing {@code normal}: {@code ctx.seg(8, 4)} quads at most. */
-    private static void ring(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f at, Vector3f normal, float inner, float outer, int col, float alpha) {
+    /** A flat ring facing {@code normal}: {@code ctx.seg(segs, 6)} quads at most ({@link KiBlastMath#RING_SEGS} for the big ones, {@link KiBlastMath#MUZZLE_RING_SEGS} for the muzzle). */
+    private static void ring(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f at, Vector3f normal, float inner, float outer, int col, float alpha, int segs) {
         if (alpha <= 0.01f) return;
-        buf.ring(KiLayer.RING, VfxBlend.ADD, VfxPose.facing(at, normal), inner, outer, ctx.seg(8, 4), 2, 0, al(hot(col, 0.5f), alpha));
+        buf.ring(KiLayer.RING, VfxBlend.ADD, VfxPose.facing(at, normal), inner, outer, ctx.seg(segs, 6), 2, 0, al(hot(col, 0.5f), alpha));
     }
 
     // ------------------------------------------------------------------ KI_BLAST
@@ -73,7 +73,7 @@ final class KiBlastFx {
         if (age < 4f) {                                                                 // the muzzle: a flash and a ring opening round the hand
             float k = 1f - age / 4f;
             flash(ctx, buf, a, (0.8f + age * 0.3f) * (volley ? 0.85f : 1f), age * 0.5f, col, k);
-            ring(ctx, buf, a, aim, 0.15f + age * 0.18f, 0.3f + age * 0.3f, col, 0.8f * k);
+            ring(ctx, buf, a, aim, 0.15f + age * 0.18f, 0.3f + age * 0.3f, col, 0.8f * k, KiBlastMath.MUZZLE_RING_SEGS);
         }
         for (int i = 0; i < n; i++) {
             Vector3f end = new Vector3f(b).add((r.nextFloat() - 0.5f) * 2 * spread, (r.nextFloat() - 0.5f) * 1.2f * spread, (r.nextFloat() - 0.5f) * 2 * spread);
@@ -123,10 +123,10 @@ final class KiBlastFx {
             buf.billboard(ctx, KiLayer.SPARK, VfxBlend.ADD, new Vector3f(d).mul((0.3f + 1.4f * e) * sc).add(end), 0.34f * f * sc + 0.05f, rot + p * 3f, al(hot(col, 0.6f), f));
         }
         if (!volley) {
-            ring(ctx, buf, end, back, (0.3f + 1.2f * e) * 0.7f, 0.3f + 1.5f * e, col, 0.85f * f);
+            ring(ctx, buf, end, back, (0.3f + 1.2f * e) * 0.7f, 0.3f + 1.5f * e, col, 0.85f * f, KiBlastMath.RING_SEGS);
             buf.billboard(ctx, KiLayer.DUST, VfxBlend.ALPHA, end, 0.7f + 1.6f * e, rot, al(0xFFC8BCA8, 0.35f * f));
         } else if (last) {
-            ring(ctx, buf, end, back, (0.25f + 1.0f * e) * 0.7f, 0.25f + 1.2f * e, col, 0.85f * f);
+            ring(ctx, buf, end, back, (0.25f + 1.0f * e) * 0.7f, 0.25f + 1.2f * e, col, 0.85f * f, KiBlastMath.RING_SEGS);
         }
     }
 
@@ -144,8 +144,8 @@ final class KiBlastFx {
         Vector3f tail = new Vector3f(dir).mul(-0.25f * len).add(a);                       // a little overlap with the piece before, so the ribbon has no gaps
         float w = KiBlastMath.trailWidth(burst, life);
         float k = life * life;                                                            // brightness falls faster than the width, so the tail goes out thin
-        buf.beam(ctx, KiLayer.BEAM, VfxBlend.ALPHA, tail, b, w * 0.35f, w, 2, -age * 0.15f, al(col, 0.05f), al(col, 0.7f * life));
-        buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, tail, b, w * 0.15f, w * 0.45f, 2, -age * 0.25f, al(hot(col, 0.7f), 0.05f), al(hot(col, 0.9f), 0.95f * k));
+        buf.beam(ctx, KiLayer.BEAM, VfxBlend.ALPHA, tail, b, w * 0.3f, w, 2, -age * 0.15f, al(col, 0.1f), al(col, 0.9f * life));
+        buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, tail, b, w * 0.12f, w * 0.5f, 2, -age * 0.25f, al(hot(col, 0.7f), 0.1f), al(hot(col, 0.9f), 1f * Math.max(k, 0.25f * life)));
 
         Vector3f side = new Vector3f(dir).cross(0, 1, 0);                                  // the speed lines round the axis
         if (side.lengthSquared() < 1e-4f) side.set(1, 0, 0);
@@ -157,16 +157,14 @@ final class KiBlastFx {
             Vector3f o = new Vector3f(side).mul(Mth.cos(ang) * off).add(new Vector3f(up).mul(Mth.sin(ang) * off));
             Vector3f p0 = new Vector3f(dir).mul(len * (0.2f + 0.5f * ph) - len * 0.6f).add(b).add(o);
             Vector3f p1 = new Vector3f(dir).mul(len * 0.7f).add(p0);
-            buf.beam(ctx, KiLayer.STREAK, VfxBlend.ADD, p0, p1, 0.02f, 0.07f, 1, 0, al(col, 0f), al(hot(col, 0.6f), 0.7f * k));
+            buf.beam(ctx, KiLayer.STREAK, VfxBlend.ADD, p0, p1, 0.04f, 0.14f, 1, 0, al(col, 0f), al(hot(col, 0.6f), 0.85f * Math.max(k, 0.3f * life)));
         }
-        Vector3f mid = new Vector3f(a).lerp(b, 0.5f);
-        buf.billboard(ctx, KiLayer.HALO, VfxBlend.ADD, mid, w * 3.2f, 0, al(col, 0.35f * life));
-        buf.billboard(ctx, KiLayer.HALO, VfxBlend.ADD, b, w * 3.8f, 0, al(hot(col, 0.3f), 0.4f * life));
+        buf.billboard(ctx, KiLayer.HALO, VfxBlend.ADD, b, w * 2.6f, 0, al(hot(col, 0.3f), 0.35f * life));                  // one soft glow at the head (no beads along the ribbon)
 
         if (burst && age < 8f) {                                                           // the burst dash: a flash and a ring opening behind the flyer
             float f = 1f - age / 8f, e = VfxAnim.easeOutCubic(Mth.clamp(age / 8f, 0f, 1f));
             buf.billboard(ctx, KiLayer.FLASH, VfxBlend.ADD, b, 1.2f + 0.8f * e, age * 0.3f, al(hot(col, 0.8f), 0.8f * f));
-            ring(ctx, buf, b, dir, 0.4f + 1.4f * e, 0.6f + 1.8f * e, col, 0.8f * f);
+            ring(ctx, buf, b, dir, 0.3f + 0.7f * e, 0.45f + 1.0f * e, col, 0.8f * f, KiBlastMath.RING_SEGS);
         }
     }
 }

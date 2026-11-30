@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.12.1] — Ki Blast / Barrage / Flight Trail: smoother rings, a thicker trail (from the first preview renders)
+
+Owner asked to see the new looks. The headless renders of the real layer code (`python tools/vfx_preview/preview.py ki_blast ki_barrage ki_trail ki_trail_burst`, before/after scenes `ki_blast_old`, `ki_barrage_old`) showed two flaws in 5.12.0, fixed here (a patch: looks only, no new content).
+
+- FIXED: the shock rings and the burst ring were visibly 8-sided; the big rings now have 16 segments, the muzzle ring 10.
+- FIXED: the Flight Trail read as a thin beaded line: the ribbon is wider (0.7 blocks, burst 0.9), the speed lines longer and brighter, the beads along the ribbon are gone (one soft glow at the head), the burst ring is smaller.
+- NEW (tooling): the preview harness knows the redone look (`KiBlastMath` is copied, `--blast2 0` draws the older look for before pictures), scenes `ki_blast_old`, `ki_barrage_old`, `ki_trail`, `ki_trail_burst`; the sheet is `docs/previews/ki_blast_trail_5_12_1.png`.
+- Worst case (rule 11), re-counted: a Ki Blast is at most 35 quads (one orb) and 76 (eight orbs), a trail piece 8 quads (burst 25), at most 57 quads of trail for one flyer; packets unchanged (5 a second per moving flyer). `KiBlastMathTest` pins the new numbers.
+- KEPT: everything else of 5.12.0, its settings and the old looks.
+- Not seen in a game; the preview is a headless rasteriser (no world lighting, no depth against blocks).
+
 ## [5.12.0] — Ki Blast, Rapid Barrage and the Flight Trail redone
 
 Owner request: redo Key Blast (Ki Blast), Barrage and Flight Trails. Read first: Ki Blast and Rapid Barrage are the same effect (one shape, KI_BLAST: power 1 = one orb, 2 to 8 = a volley), drawn before by the Roblox-style toolkit or the 3.x cel shapes; the Saiyan flight had NO continuous trail at all (only a few motes at the burst dash). Compared with what exists: Blast and Barrage are REPLACEMENTS (the old looks stay behind a setting), the Flight Trail is NEW.

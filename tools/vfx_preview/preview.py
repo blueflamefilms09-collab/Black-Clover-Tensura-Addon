@@ -97,6 +97,7 @@ def build(layers):
     if not any(l.split(".")[-1] == "WaterBcLayer" for l in layers):        # WaterBcFrame names WaterBcLayer, so the layer (and the two it hands V1 back to) is always compiled
         layers = list(layers) + ["WaterBcLayer"]
     layers = list(layers) + [x for x in ("WaterFxLayer", "WaterMagicLayer") if x not in layers]
+    shutil.copy(os.path.join(VFX, "KiBlastMath.java"), pkg)                # 5.12.0: the pure numbers of the redone Ki Blast / Barrage / Flight Trail (KiBlastFx reads them)
     shutil.copy(os.path.join(VFX, "RobloxMath.java"), pkg)                 # the Roblox-style toolkit (docs/vfx_roblox_pass.md): the pure maths + switch, the primitives and the ten effects the old layers hand over to
     for name in ("RobloxStyle.java", "RobloxFx.java"):
         shutil.copy(os.path.join(VFX, "client", name), os.path.join(pkg, "client"))
@@ -340,6 +341,8 @@ def run_java(scene, classes, out_json):
         args += ["--star-style", scene["star_style"]]
     if scene.get("reduced"):
         args += ["--reduced", "1"]
+    if scene.get("blast2") is not None:                    # 5.12.0: 1 (default) the redone Ki Blast / Trail, 0 = the older look (the before picture)
+        args += ["--blast2", "1" if scene["blast2"] else "0"]
     if scene.get("roblox") is not None:                    # the Roblox-style toolkit: 1 (default) or 0 = the old effect (the before picture)
         args += ["--roblox", "1" if scene["roblox"] else "0"]
     subprocess.run(args, check=True)

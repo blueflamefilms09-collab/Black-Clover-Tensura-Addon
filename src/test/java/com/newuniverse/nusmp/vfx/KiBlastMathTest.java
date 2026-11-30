@@ -25,8 +25,8 @@ class KiBlastMathTest {
     @Test
     void aBlastNeverPassesTheEngineCapAtAnyVolleySize() {
         for (int n = 1; n <= 8; n++) assertTrue(KiBlastMath.maxBlastQuads(n) <= 100, "volley " + n);
-        assertEquals(25, KiBlastMath.maxBlastQuads(1));
-        assertEquals(66, KiBlastMath.maxBlastQuads(8));
+        assertEquals(35, KiBlastMath.maxBlastQuads(1));
+        assertEquals(76, KiBlastMath.maxBlastQuads(8));
         assertTrue(KiBlastMath.maxBlastQuads(8) > KiBlastMath.maxBlastQuads(2));
         assertEquals(KiBlastMath.maxBlastQuads(8), KiBlastMath.maxBlastQuads(99), "more than eight orbs are cut to eight");
     }
@@ -60,7 +60,7 @@ class KiBlastMathTest {
         assertTrue(KiBlastMath.trailTick(0) && KiBlastMath.trailTick(4) && !KiBlastMath.trailTick(3));
         assertEquals(5, KiBlastMath.LIVE_PIECES, "pieces alive at once for one flyer");
         assertTrue(KiBlastMath.TRAIL_BURST_QUADS <= 100 && KiBlastMath.TRAIL_QUADS < KiBlastMath.TRAIL_BURST_QUADS);
-        assertEquals(4 * 9 + 18, KiBlastMath.maxTrailQuadsPerFlyer());
+        assertEquals(4 * 8 + 25, KiBlastMath.maxTrailQuadsPerFlyer());
         assertTrue(KiBlastMath.maxTrailQuadsPerFlyer() <= 100, "one flyer's whole trail stays under one effect's cap of quads");
         assertEquals(2f, KiBlastMath.trailPower(true));
         assertEquals(1f, KiBlastMath.trailPower(false));
