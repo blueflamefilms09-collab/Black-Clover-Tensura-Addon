@@ -244,6 +244,15 @@ final class LootSelfTests {
         for (String want : new String[]{"goblin_ear_ward", "shadowsteel_ingot", "bone_arrow", "drakescale_vest", "mana_elixir", "orc_tusk_ring", "bone_lance", "slime_jelly_pudding"}) if (!results.contains(want)) missing.add(want);
         if (!missing.isEmpty()) return "recipes missing for " + missing + " (the recipe manager knows " + results.size() + " loot results)";
         if (results.size() < 30) return "only " + results.size() + " loot recipes loaded";
+        // 5.13.0: every meal and elixir of the roster is craftable now (they are replaced by coins in the drops)
+        for (LootRoster.FoodDef f : LootRoster.get().foods()) if (!results.contains(f.id())) missing.add(f.id());
+        if (!missing.isEmpty()) return "foods without a recipe: " + missing;
+        // and a rolled food pays coins when the setting is on (or keeps the item when Tensura's coins are missing)
+        net.minecraft.world.item.Item food = LootItems.get(LootRoster.get().foods().get(0).id());
+        List<ItemStack> sink = new ArrayList<>();
+        LootDrops.stacks(sink, List.of(new KillLoot.Drop(LootRoster.get().foods().get(0).id(), LootTables.Kind.FOOD, 1, null, 0L)), 5, true);
+        boolean coins = com.newuniverse.nusmp.elite.hub.CoinWallet.available();
+        if (sink.isEmpty() || (coins == sink.get(0).is(food))) return "a rolled food should " + (coins ? "pay coins" : "stay the item") + " but gave " + sink;
         return null;
     }
 }

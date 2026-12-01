@@ -86,7 +86,7 @@ public final class LootDrops {
         Dice dice = context.getRandom()::nextDouble;
         int depth = depthOf(level, mob);
         KillLoot.Input in = new KillLoot.Input(familyOf(mob), depth, BalanceLaw.isBoss(mob), context.getLuck());
-        return stacks(loot, KillLoot.roll(dice, in, tables(), LootConfig.rates()), depth);
+        return stacks(loot, KillLoot.roll(dice, in, tables(), LootConfig.rates()), depth, LootConfig.get(LootConfig.EXTRAS_AS_COINS));
     }
 
     private static volatile LootTables tables;
@@ -98,11 +98,20 @@ public final class LootDrops {
     }
 
     /** Turns drops into stacks (skipping items that do not exist and items already in the loot) and appends them. */
-    static int stacks(List<ItemStack> loot, List<KillLoot.Drop> drops, int depth) {
+    static int stacks(List<ItemStack> loot, List<KillLoot.Drop> drops, int depth) { return stacks(loot, drops, depth, false); }
+
+    /** As {@link #stacks(List, List, int)}; with {@code asCoins} a finished food or piece of gear pays Tensura coins instead ({@link ExtraDropRules}), kept as the item when the coins do not exist. */
+    static int stacks(List<ItemStack> loot, List<KillLoot.Drop> drops, int depth, boolean asCoins) {
         int n = 0;
+        long coins = 0L;
+        int band = LootBand.of(depth);
         for (KillLoot.Drop d : drops) {
             Item item = LootItems.get(d.id());
             if (item == null || has(loot, item)) continue;
+            if (asCoins && ExtraDropRules.replaced(d.kind()) && com.newuniverse.nusmp.elite.hub.CoinWallet.available()) {
+                coins += ExtraDropRules.coins(d.kind(), band, d.rarity());
+                continue;
+            }
             ItemStack stack;
             if (d.kind() == LootTables.Kind.GEAR && item instanceof LootGear g) {
                 stack = GearStacks.create(item, GearStacks.roll(g, d.rarity() == null ? LootRarity.COMMON : d.rarity(), d.seed(), depth));
@@ -113,6 +122,7 @@ public final class LootDrops {
             loot.add(stack);
             n++;
         }
+        if (coins > 0) for (ItemStack c : com.newuniverse.nusmp.elite.hub.CoinWallet.stacksFor(coins)) { loot.add(c); n++; }
         return n;
     }
 

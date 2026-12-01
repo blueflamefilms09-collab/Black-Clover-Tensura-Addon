@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.13.0] — Extra drops: every meal and elixir is craftable, finished drops pay Tensura coins
+
+Owner: "a lot of extra drop items ... either add them to crafting recipes, or get rid of the drops and use regular Tensura drops, like coins."
+
+- NEW: 19 crafting recipes (`recipe/loot_<id>.json`) for every meal, tonic and elixir of the dungeon loot roster that had no recipe (dungeon ration stew, goblin-ear jerky, hardtack, mandrake stew, mushroom skewer, wyvern steak, honey cake, sorbet, cave soup, cutlet, hearth bread, trail mix, stone biscuit, greater mana elixir, aura tonic, wisp draught, starlit nectar, sage's elixir, bulwark tonic), made from the monster parts that still drop.
+- NEW: server setting `[loot] extrasAsCoins` (default true, `nusmp-labyrinth-loot-server.toml`): a roll that would leave a finished meal, elixir or piece of pre-rolled gear pays Tensura coins instead (`labyrinth/loot/ExtraDropRules`, paid as one amount in the best coin mix). The monster parts keep dropping.
+- REPLACED (drops only, with the setting on): the finished food / gear / trinket drops of the anime loot modifier, including a boss's guaranteed gear and tonic. The items stay registered, craftable and sellable; worlds and saves are unchanged. `extrasAsCoins=false` restores the old drops.
+- KEPT: monster parts, the boss trophies (Trophy Plate recipes), Lucifero's armour, relics, Beast Will / Mana Cores, Socket Cores, the Luck armour roll, every chest table, the Tensura coin drops.
+- Tests: `ExtraDropRulesTest` (pure values, every roster food has a recipe), self-test `loot.functional` extended (recipes for every food, a rolled food pays coins).
+- Worst case: no new entity, packet or tick work; a kill pays at most 4 coin stacks, in place of the stacks it would have dropped. See `docs/drops_extras_to_recipes_and_coins.md`.
+- Not seen in a game.
+
 ## [5.12.2] — Saiyan forms line-up preview (tooling and docs only)
 
 Owner asked to see what the new hair and the forms look like.

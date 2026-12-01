@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class LootConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, OURS_OUTSIDE, SELL, CRITS, TRINKETS;
+    public static final ModConfigSpec.BooleanValue ENABLED, OURS_OUTSIDE, SELL, CRITS, TRINKETS, EXTRAS_AS_COINS;
     public static final ModConfigSpec.DoubleValue DROP_RATE, GEAR_RATE, FOOD_RATE, BOSS_BONUS, SELL_FACTOR;
     /** 1.107.0: Luck-scaled loot (section {@code [luck]}). */
     public static final ModConfigSpec.BooleanValue LUCK_COUNTS, LUCK_COINS, LUCK_ARMOUR;
@@ -42,6 +42,8 @@ public final class LootConfig {
                 .define("criticalChanceLines", true);
         TRINKETS = b.comment("Rings, amulets, charms, belts and cloaks of the loot apply their stat lines while worn in a Curios slot (or held in the off hand without Curios).")
                 .define("trinketsApply", true);
+        EXTRAS_AS_COINS = b.comment("5.13.0: a roll that would leave a finished meal, elixir or piece of pre-rolled gear pays Tensura coins instead (those items are crafted from the monster parts now; the parts still drop). false = the old drops.")
+                .define("extrasAsCoins", true);
         b.pop();
 
         b.push("luck");
