@@ -32,6 +32,10 @@ public final class SafeRegistry {
     public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<ModCompatProcessor>> MOD_COMPAT =
             PROCESSORS.register("mod_compat", () -> (StructureProcessorType<ModCompatProcessor>) () -> ModCompatProcessor.CODEC);
 
+    /** {@code anime_multiverse:declutter}: 5.14.0, the simpler rooms (see {@link com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor}). */
+    public static final DeferredHolder<StructureProcessorType<?>, StructureProcessorType<com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor>> DECLUTTER =
+            PROCESSORS.register("declutter", () -> (StructureProcessorType<com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor>) () -> com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor.CODEC);
+
     public static final DeferredRegister<AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(NeoForgeRegistries.ATTACHMENT_TYPES, NUSMP.MODID);
     /** {@code anime_multiverse:mega_rest}: the player's resting state (see {@link RestState}); a default state is not saved, and it does not survive death. */
     public static final DeferredHolder<AttachmentType<?>, AttachmentType<RestState>> REST_STATE =

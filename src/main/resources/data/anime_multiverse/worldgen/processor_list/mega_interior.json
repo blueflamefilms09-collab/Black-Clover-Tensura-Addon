@@ -1,6 +1,9 @@
 {
   "processors": [
     {
+      "processor_type": "anime_multiverse:declutter"
+    },
+    {
       "processor_type": "anime_multiverse:region_theme"
     },
     {

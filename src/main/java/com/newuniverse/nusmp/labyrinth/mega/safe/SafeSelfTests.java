@@ -70,6 +70,7 @@ final class SafeSelfTests {
         SelfTests.register("safe.regen_throttle", SafeSelfTests::regenThrottle);
         SelfTests.register("safe.processor", SafeSelfTests::processor);
         SelfTests.register("safe.processor_list", SafeSelfTests::processorList);
+        SelfTests.register("safe.declutter", SafeSelfTests::declutter);                  // 5.14.0: the simpler rooms
         SelfTests.register("safe.compat_data", SafeSelfTests::compatData);
     }
 
@@ -536,5 +537,32 @@ final class SafeSelfTests {
         if (seen < 2) return SelfTests.Result.fail("the data reload found " + seen + " compat file(s) under data/<ns>/mega/compat, expected at least the two that ship");
         CompatTable t = CompatLoader.table();
         return SelfTests.Result.ok(seen + " compat files found, " + CompatLoader.filesUsed() + " used (their mod is loaded); live hints: " + (t.isEmpty() ? "none (no compat mod installed)" : t.hints()));
+    }
+
+    // ---------------------------------------------------------------- safe.declutter (5.14.0)
+    private static SelfTests.Result declutter(MinecraftServer server) {
+        Ctx c = ctx(server);
+        com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor proc = new com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor();
+        StructurePlaceSettings none = new StructurePlaceSettings();
+        BlockPos at = new BlockPos(11, 70, 11);
+        StructureTemplate.StructureBlockInfo shelf = new StructureTemplate.StructureBlockInfo(at, Blocks.CHISELED_BOOKSHELF.defaultBlockState(), new net.minecraft.nbt.CompoundTag());
+        StructureTemplate.StructureBlockInfo barrel = new StructureTemplate.StructureBlockInfo(at, Blocks.BARREL.defaultBlockState(), null);
+        StructureTemplate.StructureBlockInfo gate = new StructureTemplate.StructureBlockInfo(at, Blocks.STONE.defaultBlockState(), null);
+        // outside the generator nothing changes
+        if (proc.processBlock(c.level, at, at, shelf, shelf, none) != shelf) return SelfTests.Result.fail("the declutter processor changed a block outside the generator");
+        java.util.function.Function<StructureTemplate.StructureBlockInfo, StructureTemplate.StructureBlockInfo> in = info ->
+                RegionContext.call(c.sector, Map.<BlockPos, Marker>of(), () -> proc.processBlock(c.level, at, at, info, info, none));
+        if (!in.apply(shelf).state().is(Blocks.BOOKSHELF)) return SelfTests.Result.fail("a chiseled bookshelf was not turned into a plain bookshelf: " + in.apply(shelf).state());
+        if (!in.apply(barrel).state().isAir()) return SelfTests.Result.fail("an empty barrel was placed: " + in.apply(barrel).state());
+        if (in.apply(gate) != gate) return SelfTests.Result.fail("plain stone was touched");
+        // a barrel a rest marker names stays
+        Marker m = new Marker(MarkerKind.FURNITURE, at.above(), Map.of("as", "storage"));
+        if (RegionContext.call(c.sector, Map.of(at.above(), m), () -> proc.processBlock(c.level, at, at, barrel, barrel, none)) != barrel) return SelfTests.Result.fail("a marked barrel was removed");
+        // the processor is registered, round-trips and is the first of mega_interior
+        if (SafeRegistry.DECLUTTER.get().codec() != com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor.CODEC) return SelfTests.Result.fail("the registered type does not use DeclutterProcessor.CODEC");
+        Registry<StructureProcessorList> lists = c.level.registryAccess().registryOrThrow(Registries.PROCESSOR_LIST);
+        StructureProcessorList list = lists.getOptional(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "mega_interior")).orElse(null);
+        if (list == null || list.list().isEmpty() || !(list.list().get(0) instanceof com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterProcessor)) return SelfTests.Result.fail("mega_interior does not start with anime_multiverse:declutter");
+        return SelfTests.Result.ok("declutter: bookshelf -> plain, empty barrel -> nothing, marked barrel and other blocks kept, nothing outside the generator, first in mega_interior");
     }
 }

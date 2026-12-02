@@ -1,5 +1,20 @@
 # Changelog
 
+## [5.14.0] — Mega-Dungeon declutter: simpler rooms, far fewer saved block entities
+
+Owner: "declutter my dungeon dimension, don't make it as detailed, it takes a lot of storage on our server; don't use so many doors, light sources and entity blocks that aren't used, there are so many chests and barrels with nothing in them."
+
+- NEW: processor `anime_multiverse:declutter` (first in the `mega_interior` list, so every room of the Mega-Dungeon goes through it while it is built; `labyrinth/mega/declutter/`). Pure rules `DeclutterRules`, config `nusmp-labyrinth-mega-declutter-server.toml`.
+  - Empty chests, barrels and shulker boxes (no items, no loot table, no rest marker) are not placed; chiseled bookshelves become plain bookshelves; unused furnaces, blast furnaces, smokers, dispensers become plain wall; lecterns, decorated pots and flower pots are not placed.
+  - Lights, doors, trapdoors, chains and decoration are thinned by a fixed position hash (shares in the config: lights 40%, doors 34%, trapdoors 25%, chains 50%, cobwebs / vines / carpets / banners / skulls 30%); a removed full light block becomes wall, a door is kept or lost as a whole, a kept lantern always keeps its chain.
+  - Cracked deepslate / stone bricks and tiles become the plain block (fewer block kinds per chunk section, a smaller save).
+- REPLACED (new floors only, with the setting on): the detailed rooms. The 706 template files are unchanged on disk. `enabled=false` gives the old rooms back. Floors already generated are saved blocks and do not change.
+- KEPT: the Gatekeeper doors and every block of this mod, chests with a loot table (284 of 284), furniture a rest marker names (hearths, seats, beds), puzzle and mechanic props (placed by code), the rift pockets, the hub.
+- Measured on the real templates (`DeclutterTemplatesTest`): block entities 5,755 -> 332, empty containers 2,056 -> 0, sea lanterns 25,251 -> 10,502, lanterns 14,246 -> 6,040, chains 115,648 -> 63,356, iron doors 120 -> 40, trapdoors 3,096 -> 885, cobwebs 8,305 -> 2,438.
+- Tests: `DeclutterRulesTest` (rules, shares, door halves, lantern/chain), `DeclutterTemplatesTest` (real templates), self-test `safe.declutter`. See `docs/labyrinth/mega_declutter.md`.
+- Worst case: one set lookup per block while a room is built, no tick work, no packets; never adds a block or a block entity.
+- Not seen in a game.
+
 ## [5.13.0] — Extra drops: every meal and elixir is craftable, finished drops pay Tensura coins
 
 Owner: "a lot of extra drop items ... either add them to crafting recipes, or get rid of the drops and use regular Tensura drops, like coins."
