@@ -21,7 +21,7 @@ public enum VfxShape {
     SPATIAL_RIFT,            // spinning rift disc at 'from'
     MIRROR_PANE,             // glowing pane at 'from' facing 'to'
     THREAD_LINE,             // thin glowing line from -> to
-    SPIRIT_AURA,             // spirit spirals orbiting the caster (Spirit Dive, devil, reinforcement)
+    SPIRIT_AURA,             // a rising flame-tongue aura round the caster in its colour (Spirit Dive, devil, reinforcement); 3.77.0: was orbiting spirals
     MANA_CHARGE,             // mana motes converging into the caster while chanting
     SPELL_CARD,              // floating spell card with the grimoire's icon (seed = magic ordinal)
     WEAPON_CONSTRUCTS,       // spectral swords / axes / shields orbiting the caster
@@ -192,7 +192,381 @@ public enum VfxShape {
     DARK_BLACK_HOLE,         // Black Hole: a black sphere with a violet accretion ring at 'from'; power = radius; pulls motes inward
     DARK_BLACK_MOON,         // Black Moon: a black moon overhead at 'from' with a violet corona and falling dark motes; power = radius
     DARK_THRUST,             // Death Thrust: a spear of darkness from 'from' to 'to' with a shock cone at the tip; power = size
-    DARK_IAI;                // Iai Slash: one bright cut line from 'from' to 'to' with black afterimage and a sheath flash; power = size
+    DARK_IAI,                // Iai Slash: one bright cut line from 'from' to 'to' with black afterimage and a sheath flash; power = size
+    // 0.62: distinct visual identities for Star, Sand, and Mist Magic (append-only network ids)
+    STAR_MAGIC,              // starlight projectiles and constellations from 'from' to 'to'
+    SAND_MAGIC,              // rolling grains, dust veils and cutting grit from 'from' to 'to'
+    MIST_MAGIC,              // layered drifting vapor and soft water-light from 'from' to 'to'
+    LEGION_BOARD,             // toggleable upright checkerboard and chess sprites following the summoned grimoire's owner
+    // 0.89: shared layered spell families for the newly covered wiki attributes; each book supplies its own palette.
+    WIKI_MAGIC_CAST, WIKI_MAGIC_FIELD, WIKI_MAGIC_BURST,
+    // 1.16.0: a wizard's own spells (BornMagicLayer): the payload's colour is the first parent's, the seed's high 32 bits the second parent's, its low byte a style
+    BORN_BEAM,               // a lance / orb / corkscrew from 'from' to 'to' (style bit 3 = orb, bit 4 = corkscrew); power = size
+    BORN_NOVA,               // a two-colour circle, a shock ring and thrown motes at 'from'; power = radius
+    BORN_WAVE,               // rings alternating the two colours racing out from 'from' towards 'to'
+    BORN_RAIN,               // a bolt falling from 'from' to 'to' with a ring, motes and a flash where it lands; power = size
+    // 1.27.0: the held cast key (CastHoldLayer): ONE circle follows the caster for the whole hold instead of a new circle every few ticks (anim.CastHold)
+    MAGIC_CIRCLE_HOLD,       // start / charge step / keep-alive of the hold circle (follows the caster); duration = how long it lives without news; power = size
+    MAGIC_CIRCLE_HOLD_END,   // the key was released: the hold circle stays for the wind-up and fades; duration = wind-up + fade
+    // 1.27.0 merged-magic shapes: RETIRED in 1.93.0 (the merge generator was removed); the constants stay so the ordinals of the shapes after them never move
+    // magic's key (core.magic.merge.MergedKeys), which the client resolves to the synced definition (parents, palette, weights).
+    MERGED_CAST,             // a bolt / trail from 'from' to 'to': one strand of motes per parent in the parent's colour, a blended core; power = size
+    MERGED_FIELD,            // a zone at 'from' (power = radius / 3): counter-turning rune rings, one per parent, joined by a blended ring
+    MERGED_BURST,            // an impact at 'from': a shock ring that changes colour from parent to parent, sparks alternating the palette
+    MERGED_AURA,             // the caster's casting stance (follows): all parents' circles stacked under the feet, motes rising in the palette; power = size
+    // 1.35.0: the Zogratis bosses' own effects (ZogratisGravityLayer / ZogratisBloodLayer / ZogratisSpaceLayer / ZogratisDivineLayer). seed bit 0 = the
+    // telegraph form (thin, dim, no flash) of a shape that also has a strike form; the meaning of from / to / power is in each layer's javadoc.
+    GRAVITY_WELL,            // Dante: a well of warped space on the ground at 'from': rings crowd inward, motes fall in; power = radius
+    GRAVITY_IMPACT,          // Dante: a crushing blow at 'from': a warped-space shock ring, ground cracks, a dust ring; power = radius
+    GRAVITY_LANES,           // Dante: a lane of compressing chevrons from 'from' to 'to' (rock swords, spikes, pull lines); power = width
+    GRAVITY_SINGULARITY,     // Dante: a black sphere with a lensing halo over 'from' that swells and collapses; power = radius
+    GRAVITY_AURA,            // Dante: the heat and weight round the followed body (Body Surge, a charged fist); power = size
+    BLOOD_CRESCENT,          // Vanica: a scythe crescent of blood round 'from' facing 'to'; power = radius
+    BLOOD_LANCE,             // Vanica: a lance of blood from 'from' to 'to' (telegraph: a thin dashed aim line and a sigil at the tail); power = width
+    BLOOD_SIGIL,             // Vanica: a thorny crimson sigil on the ground at 'from', thorns rising at the end; power = radius
+    BLOOD_ARCS,              // Vanica: crimson arcs of blood leaping from 'from' to 'to' (whip, dash trail, bonds); power = size
+    BLOOD_DOWNPOUR,          // Vanica: a column of blood falling on 'from' and splashing; power = radius
+    SPACE_CRACK,             // Zenon: a pane of cracked space at 'from' facing 'to' (seed bit 1 = lying on the ground); power = size
+    SPACE_TEAR,              // Zenon: a slit torn in space from 'from' to 'to', its rim glowing, shards at the ends; power = width
+    SPACE_RINGGATE,          // Zenon: a spinning portal ring at 'from' facing 'to'; power = radius
+    SPACE_SHATTER,           // Zenon: space shatters at 'from': glass shards burst out and a ring runs; power = radius
+    DIVINE_PILLAR,           // Lucius: a pillar of light with halo rings at 'from'; colour gold, or purple for the soul form; power = radius
+    DIVINE_HALO,             // Lucius: a halo and feather blades behind the followed body; power = size
+    SOUL_VORTEX,             // Lucius: soul wisps spiralling in to 'from'; power = radius
+    DIVINE_RAY,              // Lucius: a beam of light from 'from' to 'to' (telegraph: thin; strike: wide with a flash at the end); power = width
+    DIVINE_SIGIL,            // Lucius: a holy sigil on the ground at 'from', turning; power = radius
+    // 1.35.0 boss VFX (agent b2): ChronoLayers of the floor, relic and Avatar bosses (DevilBossLayer / StoneBossLayer / TideBossLayer / OrderBossLayer)
+    BOSS_DEVIL_SIGIL, BOSS_DEVIL_CHAINS, BOSS_DEVIL_CRACKS, BOSS_DEVIL_BRAND,
+    BOSS_STONE_RING, BOSS_STONE_COLUMN, BOSS_STONE_TRAIL, BOSS_STONE_FISSURE,
+    BOSS_TIDE_VORTEX, BOSS_TIDE_SPOUT, BOSS_TIDE_SWEEP, BOSS_TIDE_RING,
+    BOSS_ORDER_SIGIL, BOSS_ORDER_GRID, BOSS_ORDER_BEAM, BOSS_ORDER_LEDGER,
+    // 1.35.0 boss VFX (agent b3): Zagred, the Blood-Red Commander and the Juggernaut (ZagredBossLayer / CommanderBossLayer / JuggernautBossLayer)
+    ZAGRED_INK_BARS, ZAGRED_GLYPH_RING, ZAGRED_RULE_STONE, ZAGRED_TEXT_CORRUPT, ZAGRED_REWRITE_STRIKE,
+    CMD_BANNERS, CMD_CHAINS, CMD_VAULT_LIGHT, CMD_CRIMSON_STRIKE,
+    JUG_ASH_PULSE, JUG_ANTIBODY_RING,
+    // 1.42.0: Lucius's final arc (LuciusCoreGemLayer)
+    LUCIUS_CORE_GEM,
+    // 1.44.0: the exclusive casters (Vanessa, Kahono, Rades, Kiato)
+    ROUGE_FATE_TAP,       // Rouge's tap: red thread burst round the saved ally
+    THREAD_COCOON,        // Arresting Dark Weave: a thread cocoon round the bound target
+    THREAD_TRAP_LINE,     // a faint tripwire thread between trap nodes
+    THREAD_SKIN,          // Mana Skin: a thread skin on the caster
+    SONG_NOTES,           // Kahono: notes rising from the followed singer; power = size
+    SONG_RING,            // Kahono: a sound ring on the ground running out to radius = power
+    CORPSE_RAISE,         // a soul ripped up out of the ground at 'from' (a body rising); power = size
+    CORPSE_PACT,          // the pact sigil round the followed caster (seed bit 0 = the short flash form); power = size
+    BUTOH_DANCE_RIPPLE,   // Kiato: ripples under the dancer's feet
+    BUTOH_AFTERIMAGE,     // Kiato: an ink after-image of the dancer
+    // 1.93.0: the earth family (Sandstone, Rock, Red Ochre, Stone, Earth, Mineral): one layer (EarthFamilyLayer), the magic is read from the colour (vfx.EarthFxStyle)
+    EARTHFAM_CAST,        // a charge at 'from' and a thrown body (chunks, grains, shards, pigment) flying to 'to'; power = size
+    EARTHFAM_ZONE,        // a ground sigil with a rising rim and the magic's debris, radius = power
+    EARTHFAM_BURST,       // an impact: flash, ring, the magic's debris flying out, a lingering afterglow; power = scale
+    //     // the gem on the chest of the followed body while the core is exposed: a pulsing diamond, a halo and rising motes; power = size
+    // 1.93.0: the rebuilt wiki magics, three effects each (the meaning of from / to / power is in each <Name>Layer's javadoc): FX1 cast, FX2 zone, FX3 impact
+    SHAKUDO_FX1, SHAKUDO_FX2, SHAKUDO_FX3,
+    SCALE_FX1, SCALE_FX2, SCALE_FX3,
+    SPIKE_FX1, SPIKE_FX2, SPIKE_FX3,
+    NAIL_FX1, NAIL_FX2, NAIL_FX3,
+    HAIR_FX1, HAIR_FX2, HAIR_FX3,      // the gem on the chest of the followed body while the core is exposed: a pulsing diamond, a halo and rising motes; power = size
+    // 1.93.0 magic rebuild (Song, Sound, Soul, Soul Corpse, Memory): FX1 = cast / projectile, FX2 = zone / field, FX3 = impact / signature (the shape protocol of docs/attribute_authoring_guide.md section 4)
+    SONG_FX1, SONG_FX2, SONG_FX3,
+    SOUND_FX1, SOUND_FX2, SOUND_FX3,
+    SOUL_FX1, SOUL_FX2, SOUL_FX3,
+    SOUL_CORPSE_FX1, SOUL_CORPSE_FX2, SOUL_CORPSE_FX3,
+    MEMORY_FX1, MEMORY_FX2, MEMORY_FX3,      // the gem on the chest of the followed body while the core is exposed: a pulsing diamond, a halo and rising motes; power = size
+    // 1.93.0 rebuild: Smoke, Snow, Wing, Vortex, Air and Ash Magic (<NAME>_FX1 cast / projectile, _FX2 zone (power = radius, drawn 1.5x), _FX3 impact; layers vfx/client/layer/<Name>Layer)
+    SMOKE_FX1, SMOKE_FX2, SMOKE_FX3,
+    SNOW_FX1, SNOW_FX2, SNOW_FX3,
+    WING_FX1, WING_FX2, WING_FX3,
+    VORTEX_FX1, VORTEX_FX2, VORTEX_FX3,
+    AIR_FX1, AIR_FX2, AIR_FX3,
+    ASH_FX1, ASH_FX2, ASH_FX3,
+    // 1.93.0 magic rebuild: the own effects of Spatial, Mirror and Permeation Magic (Gravity and Slash already had their FX1..3 slots); cast / field / burst by the shape protocol of the authoring guide
+    SPATIAL_FX1, SPATIAL_FX2, SPATIAL_FX3,
+    MIRROR_FX1, MIRROR_FX2, MIRROR_FX3,
+    PERMEATION_FX1, PERMEATION_FX2, PERMEATION_FX3,
+    // 1.93.0 magic rebuild (appended): the own effect triples of Transmutation, Recombination and Modification (Mercury's MERCURY_FX1..3 exist above)
+    TRANSMUTATION_FX1, TRANSMUTATION_FX2, TRANSMUTATION_FX3,
+    RECOMBINATION_FX1, RECOMBINATION_FX2, RECOMBINATION_FX3,
+    MODIFICATION_FX1, MODIFICATION_FX2, MODIFICATION_FX3,     // Kiato: an ink after-image of the dancer      // the gem on the chest of the followed body while the core is exposed: a pulsing diamond, a halo and rising motes; power = size
+    // 1.93.0 (Water / Dark / Lightning / Flame rebuild): CAST = a travelling effect from 'from' to 'to', ZONE = a field at 'from' (power = radius), BURST = an impact at 'from' (client.layer.WaterFxLayer ...)
+    WATERFX_CAST,
+    WATERFX_ZONE,
+    WATERFX_BURST,
+    DARKFX_CAST,
+    DARKFX_ZONE,
+    DARKFX_BURST,
+    LIGHTNINGFX_CAST,
+    LIGHTNINGFX_ZONE,
+    LIGHTNINGFX_BURST,
+    FLAMEFX_CAST,
+    FLAMEFX_ZONE,
+    FLAMEFX_BURST,     // Kiato: an ink after-image of the dancer      // the gem on the chest of the followed body while the core is exposed: a pulsing diamond, a halo and rising motes; power = size
+    // 1.93.0 nature-magic rebuild (vfx.client.layer.TreeLayer, VineLayer, PlantLayer, PoisonPlantLayer, MudLayer, MucusLayer): the shape protocol of the attribute guide for each magic.
+    // FX1 = cast / projectile (from = origin, to = target, power = size), FX2 = zone (from = centre on the ground, power = RADIUS), FX3 = impact / signature (from = centre, to = direction hint, power = scale)
+    TREE_FX1,
+    TREE_FX2,
+    TREE_FX3,
+    VINE_FX1,
+    VINE_FX2,
+    VINE_FX3,
+    PLANT_FX1,
+    PLANT_FX2,
+    PLANT_FX3,
+    POISON_PLANT_FX1,
+    POISON_PLANT_FX2,
+    POISON_PLANT_FX3,
+    MUD_FX1,
+    MUD_FX2,
+    MUD_FX3,
+    MUCUS_FX1,
+    MUCUS_FX2,
+    MUCUS_FX3,
+    // 1.99.0 Mana Zone (vfx.client.layer.ManaZoneLayer). Protocol: to.x = ticks already elapsed since the start tick (the radius is computed from it, so a refresh does not restart the growth),
+    // to.y = style (ManaZoneGeometry.STYLE_*), to.z = growth ticks, power = the radius cap, seed = the zone's serial; SHELL = the sphere of ambient mana + its glow, GROUND = rings, footholds, motes, flow lines;
+    // BURST: to.x = 0 opening pulse, 1 collapse finisher; BUBBLE = a pressurised protective space (from = centre, power = radius); GRAND_ZONE_ENV = the weather and scenery of a Grand Magic Zone round the viewer
+    // (to.y = theme, to.z = effect mask, power = 0..1 intensity, colour = the zone's tint)
+    MANA_ZONE_SHELL,
+    MANA_ZONE_GROUND,
+    MANA_ZONE_BURST,
+    MANA_ZONE_BUBBLE,
+    GRAND_ZONE_ENV,
+    // 1.102.0 visual upgrade (vfx.client.layer.UpgradeSignatureLayer): the signature effect of an act of an upgraded weapon. The packet's seed carries the signature id of (item, act) in its upper 32 bits
+    // (relics.upgrade.UpgradeItems); from = the caster (the effect follows him), to = the point he looks at; the recipe is read from assets/anime_multiverse/visual_upgrade/<item>.json
+    UPGRADE_SIGNATURE,
+    // 1.110.0 (vfx.client.layer.DeckSummonLayer): the card summon of the Deck of Many Things from the worn duel disk; the seed carries the card, the zone and the alignment (vfx.deck.DeckSummonGeometry.pack); follows the player
+    DECK_SUMMON,
+    // Storm Magic of the Stormcaller Staff (vfx.client.layer.StormLayer). The seed carries the weather parts and the spell (fairytail.storm.StormMath.packSeed); every position in time is a function of (seed, age).
+    // STORM_CLOUD: from = ground centre at the start, to = at the end of the drift, power = radius: the dark cloud deck, the funnel, the eye. STORM_FALL: the same arguments: rain curtains, hail, gust rings.
+    // STORM_BOLT: from = the cloud, to = the mark: one forked bolt. STORM_FRONT: from = start of the line, to = its far end, power = half width: a gale front or a storm surge. STORM_CANCEL: ends the storm of that seed early.
+    STORM_CLOUD,
+    STORM_FALL,
+    STORM_BOLT,
+    STORM_FRONT,
+    STORM_CANCEL,
+    // The Mana Method rune (vfx.client.layer.RuneWritingLayer): rune symbols WRITTEN in the air by a pen, rings of them, circle lines, lightning (mana.method.RuneGlyphLayout). Sent locally by the client holder
+    // when the one rune packet arrives, never over the network: from = the rune's centre, to = centre + the caster's look, color = the element's tint, seed = the packed RuneSpec, duration = charge + 10 ticks
+    RUNE_WRITING,
+    // Star Magic nodes (vfx.client.layer.StarMagicLayer, docs/vfx_remake/star_ingame.md); the seed carries a flag the layer reads. STAR_NODE: from = the hand, to = the star, seed 0 = a star forming (comet + ground sigil);
+    // STAR_LINK: one constellation line from -> to (seed = the line's index in the loop); STAR_CONJ: Conjunction, from = where the mage left, to = where they arrive; STAR_PANE: a pane hit (seed 0) or its breaking (seed 1) at
+    // from, the pane centred on to; STAR_LANCE: the spear of light of Quartile Hasta from -> to (power = width); STAR_WHIP: one leg of the whip (seed = its index 0..4, so the ribbon tapers along the legs);
+    // STAR_DOME: Black Neverland round from, power = radius. STAR_MAGIC stays the old shape of every other page.
+    STAR_NODE,
+    STAR_LINK,
+    STAR_CONJ,
+    STAR_PANE,
+    STAR_LANCE,
+    STAR_WHIP,
+    STAR_DOME,
+    // Sandalphon, Lord of Judgment (Veldanava, vfx.client.layer.JudgmentLayer): cold white-gold light, pale steel, thin black cracks, ticking clock / stutter motifs, a cross of light. All six are appended in this order
+    // (ordinals go over the network). JUDGMENT_BULLET: from -> to, one needle shot (power = width, ~12 ticks). JUDGMENT_SIGIL: at from (the marked creature's feet), a rotating seal with a hovering blade glyph (power = size, up to 600 ticks).
+    // JUDGMENT_EDICT: at from, a flat wave that sweeps out to radius power (~30) in ~20 ticks (~24 ticks). JUDGMENT_CLEAVE: from = the caster (at the height of the sweep), to = a point ~5 ahead, power = reach (~10 ticks).
+    // JUDGMENT_FIELD: at from, a ground field of radius power (~8), up to 240 ticks. JUDGMENT_CROSS: Final Judgment, at from (the target): the cross of light, charge then detonation (60-70 ticks, power = size ~2).
+    JUDGMENT_BULLET,
+    JUDGMENT_SIGIL,
+    JUDGMENT_EDICT,
+    JUDGMENT_CLEAVE,
+    JUDGMENT_FIELD,
+    JUDGMENT_CROSS,
+    // Israfil, Lord of Trials (Veldanava, vfx.client.layer.TrialLayer): deep indigo and midnight teal, cyan-white edges, brass accents; maze lines, coordinate ticks, folded-space shards, a trumpet and its sound rings, ghostly
+    // afterimages. All six are appended in this order (ordinals go over the network); the colour of the packet is ignored (the palette is the layer's own).
+    // TRIAL_LABYRINTH: Dimensional Labyrinth, sent FOLLOWING the trapped creature: from = its centre (the floor is drawn 0.9 below), power = cage radius (~4.5), 160 ticks. A ring of maze-patterned panes that re-shuffles every 20 ticks.
+    // TRIAL_GRAVITY: Weight of Sins, sent FOLLOWING the target: from = its feet, power = size (~1.5), 40 ticks (the crush): a coordinate plate comes down on a dark disc, light streaks and chains sink, the ground cracks, a thud ring ends it.
+    // TRIAL_COLLAPSE: Spatial Collapse, sent at a point: from = the ground point, to = from + (0,1,0), power = implosion radius (~6.5), 120 ticks: shards and rings are pulled in, a pinch flash and shock ring, then a lingering Nihility Collapse field.
+    // TRIAL_SHIFT: Coordinate Shift: from = where the caster was, to = where they arrive (1-48 blocks apart), power = 1, 14 ticks: a flipping coordinate ring at both ends, a dashed folded line and swapped afterimages.
+    // TRIAL_TRUMPET: The Grand Trumpet, sent at the caster: from = its centre, power = radius (100 in game), 50 ticks: a horn of light rays, sound rings reaching the radius in ~30 ticks, shattering glass shards, a screen shake.
+    // TRIAL_RIFT: Rift Walk, sent FOLLOWING the player while it is held (re-sent by the server): from = its centre, power = 1, 100 ticks: a ghostly intangible look of rift lines, feet rings and afterimages.
+    TRIAL_LABYRINTH,
+    TRIAL_GRAVITY,
+    TRIAL_COLLAPSE,
+    TRIAL_SHIFT,
+    TRIAL_TRUMPET,
+    TRIAL_RIFT,
+    // Jibril, Lord of Rigor (Veldanava, vfx.client.layer.JibrilLayer): white and warm gold light, pale sky-blue shadow, small rose-white accents; halos, law glyphs, chains of light, feathers, wings, a pillar from the sky.
+    // All eight are appended in this order (ordinals go over the network); the colour of the packet is ignored (the palette is the layer's own).
+    // JIBRIL_COMMAND: Absolute Command, sent FOLLOWING the target: from = its centre, power = size (~1.5 = the target's width x 1.6), 100 ticks: a halt glyph (an open palm in a halo) over its head, chains of light lock the limbs, a lock ring on the floor.
+    // JIBRIL_JUDGMENT: Judgment of Heaven, sent at a point: from = the ground point under the target, to = from + (0,1,0), power = pillar radius (~2.5), 40 ticks: a column of divine light from the sky (64+ blocks high) pierces the ground, halos slide down it, a ground burst ring, flash and camera shake.
+    // JIBRIL_PURGE: Heavenly Purge, sent at the caster: from = its centre, power = radius (50 in game), 36 ticks: holy wave rings sweep out to the radius on the ground and as a dome, feathers and motes rise, a cleansing sparkle.
+    // JIBRIL_SHACKLES: Holy Shackles, sent FOLLOWING the target: from = its centre, to = the caster's chest (where the stolen buffs flow), power = size (~1.5), 60 ticks: rings of chain wrap the target and lock shut, then streams of gold sparks flow from the target to `to`.
+    // JIBRIL_WORD: Word of Law, sent FOLLOWING the caster: from = its centre, power = reach (~1.8), 12-16 ticks (the parry window): a law glyph disc stands in front of the caster (in its facing), runes ring it, a thin bright edge flashes at the start.
+    // JIBRIL_REFLECT: the parry lands, sent at the caster: from = the caster's centre, to = the attacker's centre (1-48 blocks), power = 1, 14 ticks: a flash and parry ring at `from`, then three bright beams of reflected light run to `to`, a burst at `to`.
+    // JIBRIL_KINGDOM: Kingdom of God, sent FOLLOWING the caster and re-sent by the server every 80 ticks while held: from = its centre, power = radius (50 in game), 100 ticks (fades in over 12 ticks and out over 12): a sanctuary dome edge on the ground, a ring of tall light curtains, a floor seal of concentric rings, drifting feathers, a halo over the caster.
+    // JIBRIL_WINGS: Wings of Revelation, sent FOLLOWING the player and re-sent every 80 ticks while the toggle is on and the player is in the air: from = its centre, power = span scale (1.0 = about 3 blocks per wing), 100 ticks: two pairs of feathered wings of light behind the body (behind the facing of the followed entity), a halo over the head, loose feathers.
+    JIBRIL_COMMAND,
+    JIBRIL_JUDGMENT,
+    JIBRIL_PURGE,
+    JIBRIL_SHACKLES,
+    JIBRIL_WORD,
+    JIBRIL_REFLECT,
+    JIBRIL_KINGDOM,
+    JIBRIL_WINGS,
+    // Solomon, Lord of Sorcery (Veldanava, vfx.client.layer.SolomonLayer): deep indigo and violet night, antique gold, parchment white, and a small prismatic accent for the six elements (flame orange, tide blue, wind green, earth amber, storm yellow, frost cyan);
+    // grimoires with turning pages, hexagrams and Solomon's seals, magic circles of nested runic rings, chains of linked circles, tall pillars of elemental light. It shares nothing with the white-gold Jibril set or the steel Sandalphon set; the colour of the packet is ignored (the palette is the layer's own).
+    // All nine are appended in this order (ordinals go over the network).
+    // SOLOMON_COPY: Grand Spell Copy, sent at the caster: from = the caster's centre, to = the centre of whoever cast the copied spell (1-40 blocks; the same as from when the spell is cast from the Grimoire), power = 1, 30 ticks: a scanning ring and glyph lines read the spell at `to`, streams of runes run to the caster and write themselves onto a floating page that closes into the Grimoire.
+    // SOLOMON_CONVERGENCE: Arcane Convergence, sent at the caster: from = its centre, power = radius (30 in game), 30 ticks: a wide ring on the floor closes in while motes, runes and light streams of every element run in from the whole radius and sink into the caster; a final flash and a mana ring.
+    // SOLOMON_REALM: Realm of Magic, sent FOLLOWING the caster and re-sent every 80 ticks while held: from = its centre, power = radius (40 in game), 100 ticks (fades in over 12 and out over 12): a dome edge of runes on the ground, a floor seal of nested rings and a hexagram, floating pages and rune lines, a crown of circles over the caster.
+    // SOLOMON_CHAIN: Spell Chain, sent at the caster: from = its centre, to = a point 6-12 blocks ahead along its look direction, power = 1, 24 ticks: three magic circles of three different elements open one behind the other along the line from `from` to `to`, linked by a light chain, and fire in rapid order with a flash each.
+    // SOLOMON_ERASURE: Mana Zone Erasure, sent at the caster: from = its centre, power = radius (40 in game), 30 ticks: a hexagram seal on the floor, then a wave sweeps out to the radius and everything it passes un-writes itself (glyph fragments and rune dust dissolve), a dome of three rings, a void-white flash.
+    // SOLOMON_MARK: the mark of the 72 Pillars, sent FOLLOWING the marked target: from = its centre, power = size (~1.5), 40 ticks: a hexagram seal closes on the ground under it and a ring of six small circles (one per element) spins round it.
+    // SOLOMON_PILLAR: The 72 Pillars on one marked target, sent at the ground point under the target: from = that point, power = the spread radius (~6), 120 ticks, seed = SolomonRules.packSeed (the low 16 bits name how many of the 72 pillars this target gets, 1-72, usually 9-24; the client works out when, where and in which element each one falls with pillarSpawnTick / pillarOffset / pillarElement, the same functions the server lands its impacts with): tall pillars of elemental light (flame, tide, wind, earth, storm, frost, light, dark) fall one after another at scattered points inside the radius, each with a ground ring, a burst, and a crater scar that fades; camera shake on the early ones.
+    // SOLOMON_SKIN: Mana Skin saved a life, sent at the wearer: from = its centre, power = size (~1.5), 16 ticks: a violet-gold shell snaps on over the body, cracks with light and drinks the blow as motes, then fades.
+    // SOLOMON_ABSORB: Elemental Sovereignty took an elemental projectile, sent at the projectile: from = the projectile's position, to = the wearer's chest, power = 1, 14 ticks: a small colour-tinted spark is pulled through a thin curved line into the wearer and a ring closes on the wearer's chest.
+    SOLOMON_COPY,
+    SOLOMON_CONVERGENCE,
+    SOLOMON_REALM,
+    SOLOMON_CHAIN,
+    SOLOMON_ERASURE,
+    SOLOMON_MARK,
+    SOLOMON_PILLAR,
+    SOLOMON_SKIN,
+    // HERCULES_LEAP: Earth-Shattering Tremor take-off, sent at the caster's feet: from = its feet, to = the point the leap is aimed at (up to 24 blocks ahead; the same as from for a straight jump), power = 1, 16 ticks: a ring of dust and bronze shards blown out of the ground, a short upward shock column, speed lines that trail the rising body.
+    // HERCULES_TREMOR: Earth-Shattering Tremor landing, sent at the ground point of the landing: from = that point, power = radius (14 in game), 44 ticks: a crater press, three shock rings that run out over the ground to the radius, cracks that radiate and glow gold, slabs of rock lifted and falling back, a column of dust; camera shake.
+    // HERCULES_INVICTUS: Invictus, sent FOLLOWING the caster and re-sent every 80 ticks for the ten seconds it lasts: from = its centre, power = size (~1.6), 100 ticks (fades in over 10 and out over 10): a laurel crown of gold over the head, a flame-like aura of bronze and gold along the body, motes of embers.
+    // HERCULES_GRIP: Titan's Grip, sent at the caster: from = its centre, to = the centre of the creature that is pulled (1-40 blocks), power = 1, 24 ticks: a huge bronze hand of light opens round the target, closes on it, and heavy force chains of gold run from it to the caster with a pull of speed lines along the line.
+    // HERCULES_THROW: Devastating Throw, sent at the thrown creature or the lifted block: from = where it is hurled from, to = the point it lands (up to 40 blocks away), power = 1, 30 ticks: a hurled streak with a cone of shock and torn-up dust along the flight, and a heavy burst of rock and light where it lands.
+    // HERCULES_ROAR: Battle Roar, sent at the caster: from = its centre, power = radius (30 in game), 36 ticks: a lion's roar drawn as three thick rings that run out to the radius with a bronze dome behind them, laurel leaves torn from the caster and blown outward, the ground ringing; camera shake.
+    // HERCULES_STRIKE: World-Breaking Strike, sent at the caster: from = its centre, to = the point of the punch, 4-8 blocks ahead along its look direction, power = 1, 44 ticks: the whole body winds up into one giant fist of gold and bronze, the punch lands and the air itself cracks like glass (a web of bright cracks in a disc facing the caster), shards of space fly out, a white-gold flash and a shock ring; camera shake.
+    // HERCULES_SHOCKWAVE: God of Strength, sent at the point a heavy blow lands: from = that point, power = radius (3 in game), 12 ticks: a flat ring of dust and light with a few stones thrown up. Cheap; the server sends at most one per player every 6 ticks.
+    // HERCULES_BODY: Adamantine Body turned a blow aside, sent at the wearer: from = its centre, power = size (~1.5), 12 ticks: bronze plates flash on the body for an instant and ring out, with sparks. At most one every 10 ticks per wearer.
+    // HERCULES_MOMENTUM: Unstoppable Momentum has grown to the next stage, sent FOLLOWING the runner: from = its centre, power = stage (1, 2 or 3), 40 ticks: speed lines and a trail of afterimages behind the body, a wind ring at the feet; the higher the stage, the more lines.
+    SOLOMON_ABSORB,
+    HERCULES_LEAP,
+    HERCULES_TREMOR,
+    HERCULES_INVICTUS,
+    HERCULES_GRIP,
+    HERCULES_THROW,
+    HERCULES_ROAR,
+    HERCULES_STRIKE,
+    HERCULES_SHOCKWAVE,
+    HERCULES_BODY,
+    HERCULES_MOMENTUM,
+    // 3.29.0 unique Ultimate effects (one per 3.28.0 skill book Ultimate), sent at the caster by the debt_burst art: from = to = the caster's feet, power = the burst radius (12-13), ~20 ticks.
+    ULT_IRON_DRAGON,
+    ULT_SATAN_CORE,
+    ULT_ALL_CRUSH,
+    ULT_GREAT_FLOOD,
+    ULT_MONARCH_SHADOWS,
+    ULT_CHAIRMAN_STAND,
+    ULT_DEVOURING_SHADOW,
+    ULT_FINAL_DOSE,
+    ULT_DISASTER_FLOODS,
+    ULT_THOUSAND_ELF,
+    // 3.48.5 Nen (Hunter x Hunter): the aura of Ten/Zetsu/Ren/Ken/Ko/Vow (power = kind), the En sphere, Gyo, the hatsu impact and the emission bolt.
+    NEN_AURA,
+    NEN_EN,
+    NEN_GYO,
+    NEN_IMPACT,
+    NEN_BEAM,
+    // 3.57.0 Nen rework (NenArtLayer, docs/nen_rework.md), appended after the 3.48.5 shapes, which stay (nenVfxV2 = false draws those):
+    // NEN_FLOW the aura of a window, follows the caster (power = kind 0 Ten, 1 Zetsu, 2 Ren, 3 Ken, 4 Ko, 5 Vow, 6 Shu, 7 Ryu, + a charge fraction for Ko); NEN_BURST the Ren burst and generic hit (power = size);
+    // NEN_SENSE the En sphere (power = radius, + 0.5 on a refresh); NEN_EYES Gyo (follows); NEN_FIST the Enhancement fist from -> to (power = 1 + charge); NEN_BULLET an aura bullet / stolen buff from -> to;
+    // NEN_SURGE Transmutation (power = 1 + nature 0 electric 1 gum 2 rubber, + radius / 10 for rubber); NEN_LINK a conjured chain from -> to; NEN_NEEDLE the Manipulation needle and strings from -> to; NEN_DOMAIN the Specialization field (follows, power = radius).
+    NEN_FLOW,
+    NEN_BURST,
+    NEN_SENSE,
+    NEN_EYES,
+    NEN_FIST,
+    NEN_BULLET,
+    NEN_SURGE,
+    NEN_LINK,
+    NEN_NEEDLE,
+    NEN_DOMAIN,
+    // Dragon Ball Ki look (KiLayer, docs/vfx_remake/ki_dragonball.md), appended after NEN_DOMAIN: the Saiyan techniques (saiyan/) send these; the client setting saiyan.classicVfx draws nothing for them.
+    // KI_BLAST orbs from -> to (power = how many, 1 = Ki Blast, 2-8 = a Rapid Barrage volley); KI_BEAM the Kamehameha from -> to (power = half-width); KI_CHARGE the sphere at the hands (power = charge 0-1, re-sent);
+    // KI_SPHERE the Spirit Bomb (from = to: gathering over the head, power = radius; from != to: flying, lands at the end); KI_SHOCKWAVE flash + ground ring + dust (power = radius); KI_AFTERIMAGE Instant Transmission at from (to = the other end);
+    // KI_RUSH the Meteor Combination round a foe (power = hits); KI_STRIKE Rock / Scissors / Paper from -> to (power = 1, 2, 3); KI_BARRIER the dome (power = radius, + 5 on a refresh); KI_DEFLECT the spin (power = radius);
+    // KI_BIND God Bind rings (power = body height); KI_DRAGON the Dragon Fist dragon (power = body height); KI_TRANSFER the Energy Transfer stream from -> to.
+    KI_BLAST,
+    KI_BEAM,
+    KI_CHARGE,
+    KI_SPHERE,
+    KI_SHOCKWAVE,
+    KI_AFTERIMAGE,
+    KI_RUSH,
+    KI_STRIKE,
+    KI_BARRIER,
+    KI_DEFLECT,
+    KI_BIND,
+    KI_DRAGON,
+    KI_TRANSFER,
+    // Black Sword Greed (Berserk of Gluttony) and the devil hits (GreedLayer + GreedDevilHits, docs/vfx_remake/greed_devils.md), appended after KI_TRANSFER: sent by greed/GreedFx and devil/DevilHitFx;
+    // the client settings greed.classicVfx / devil.classicVfx (nusmp-greed-devil-vfx-client.toml) draw nothing for them.
+    // GREED_SLASH ink crescents with a crimson edge (power = cuts; from = to: a storm of cuts round from; from -> to more than 4 apart: the cuts fly to `to`); GREED_LANCE the black-red streak from -> to
+    // (power = half-width; 0.6 and up: black lightning coils round it); GREED_FLAME black flames in a cone from -> to (from = to: a ring of flames round from, power = radius); GREED_THREADS taut crimson threads
+    // from -> to (power = how many); GREED_REAP the scythe's reaping arc round from (power = radius); GREED_DOME the dome of black scales round from (power = radius; 10 + radius: Reflection Fortress bursts);
+    // GREED_MAW the hungry void at from devouring, souls streaming to `to` (power = victim height); GREED_LIGHTNING black lightning from -> to (from = to: crackling round from, power = radius);
+    // GREED_AWAKEN black lightning over the wielder's body and two red eye glints (from = the feet, follows; power = form + 1, 9 = a new tier);
+    // DEVIL_HIT a devil's combat hit in its world's anime style (from = the target's chest, to = the attacker's chest, power = DevilWorld ordinal + 1).
+    GREED_SLASH,
+    GREED_LANCE,
+    GREED_FLAME,
+    GREED_THREADS,
+    GREED_REAP,
+    GREED_DOME,
+    GREED_MAW,
+    GREED_LIGHTNING,
+    GREED_AWAKEN,
+    DEVIL_HIT,
+    // VFX wave 3: the Tensura-style Unique / Ultimate skills in their anime look (SkillAnimeLayer, docs/vfx_remake/skill_anime.md), appended after DEVIL_HIT: sent by skill/SkillAnimeFx only;
+    // the client setting skills.classicVfx (nusmp-skill-anime-vfx-client.toml) draws nothing for them. The power of GATE / ARGONAUT / HOLY_FIRE carries a mode in steps of 20 (SkillAnimeVfx.mode).
+    // SKILL_GATE Gate of Babylon: golden ripple gates (mode 0: count gates behind from fire weapons at `to`; 1: 20 + radius, gates over from rain weapons down on `to`; 2: Enkidu's chains bind `to`;
+    // 3: Ea's crimson spiral from -> to); SKILL_FIREBOLT the instant zigzag fire-lightning bolt from -> to (power = width); SKILL_ARGONAUT the bell light (mode 0: the chime of charge = power,
+    // follows; 1: 20 + charge, the white sweep from -> to; 2: 40 + charge, the hero's beam from -> to); SKILL_FROST Wynn Fimbulvetr's frost circle, ice spikes and blizzard round from (power = radius);
+    // SKILL_HOLY_FIRE sacred fire (mode 0: Hestia's hearth pillar at from, power = radius; 1: 20 + radius, Rea Laevateinn's flame pillars erupting round from); SKILL_ALLURE Freya's silver allure
+    // round from (power = radius); SKILL_SCREW All Fiction's giant screws (from -> to: one screw driven into `to`; from = to: power screws slam down round from); SKILL_WINGS (unused since the Black Wings skill was removed; the entry stays so the
+    // ordinals after it do not move) was Black Wings on the back of the followed player (from = the feet, power = span); SKILL_SIGIL a smaller skill's signature at from (power = style + 1, SkillAnimeVfx.SIGIL_STYLES; the from -> to distance = radius).
+    SKILL_GATE,
+    SKILL_FIREBOLT,
+    SKILL_ARGONAUT,
+    SKILL_FROST,
+    SKILL_HOLY_FIRE,
+    SKILL_ALLURE,
+    SKILL_SCREW,
+    SKILL_WINGS,
+    SKILL_SIGIL,
+    // ===== VFX wave 4 block (SkillAnimeLayer2, docs/vfx_remake/skill_anime_wave4.md): appended after SKILL_SIGIL, sent by skill/SkillAnimeFx2 only; the client setting skills.classicVfx2
+    // (nusmp-skill-anime-vfx-client.toml) draws nothing for them. Other families may be appended after ANIME2_GRIMOIRE, keep this block together and do not reorder it.
+    // ANIME2_SKILL a skill's signature at from (power = style + 1, SkillAnimeVfx2.SKILL_STYLES; the from -> to distance = radius or direction, see the style): Liaris Freese, Hati, Hawk Eye, Spirit Card,
+    // summon cards, Shishou, the Gate's Armour / Vimana / King / Elixir, the Devil's Kick, The Almighty, The Visionary.
+    // ANIME2_BEAST a Beast Will move (power = family * 20 + element + 0.5 for a finisher; family = SkillAnimeVfx2.BEAST_FAMILIES, element = SkillAnimeVfx2.ELEMENTS; from -> to = the move's line or area).
+    // ANIME2_HERO a hero weapon technique (power = motif * 20 + 1 for an ultimate; motif = SkillAnimeVfx2.HERO_MOTIFS; from = the wielder's chest, to = the aim; the colour is the weapon's).
+    // ANIME2_GRIMOIRE a grimoire attribute spell (power = attribute * 20 + phase * 8 + scale; attribute = SkillAnimeVfx2.GRIMOIRE_STYLES; phase 0 = the cast, from = the caster's feet, 1 = the impact at from).
+    ANIME2_SKILL,
+    ANIME2_BEAST,
+    ANIME2_HERO,
+    ANIME2_GRIMOIRE,
+    // ---- Dragon Ball rework (Giant Ki Avatar), appended after SKILL_SIGIL: a translucent silver Ki giant that follows the player (from = the feet, power = its height in blocks, duration = how long it stands).
+    // Drawn by vfx.client.layer.GiantAvatarLayer; sent by saiyan.SaiyanTechniques4. Other workers append their shapes after this block.
+    GIANT_AVATAR,
+    // ---- Berserk of Gluttony weapons (docs/sin_weapons_abilities.md), appended after GIANT_AVATAR: ONE shape for the Black Axe of Sloth, Gunblade of Envy, Spear of Vanity, Chakrams and the Seifort Holy Sword, sent by
+    // sinweapons.SinFx, drawn by vfx.client.layer.SinWeaponLayer. power = weapon * 8 + style + 1 (sinweapons.SinVfx: weapon = SinRules.Kind ordinal, style 0 technique, 1 and 2 the extra techniques, 3 a plain hit,
+    // 4 the passive, 5 Covet's thread); from = the wielder's chest (areas: centre, lines: the hand), to = the aim (areas: = from). The client setting sinweapons.classicVfx draws nothing for it.
+    SIN_WEAPON,
+    // ---- Hero weapon projectiles (docs/heroweapon/flat_parts.md), appended after GIANT_AVATAR; drawn by vfx.client.layer.HeroProjectileLayer, sent by the Legendary Bow and Spear (heroweapon/weapon/bow, spear) in place of
+    // STAR_MAGIC (one packet each, as before). HERO_ARROW a solid 3D arrow flying from -> to on a glow trail (power = size); HERO_SPEAR a solid 3D spear tip flying from -> to (power = size).
+    // The client setting visual.heroSolidParts = false draws the old STAR_MAGIC streak instead. Other workers append their shapes after this block.
+    HERO_ARROW,
+    HERO_SPEAR,
+    // ---- Lords of the Mortal Sins (docs/berserk_weapons_remake.md), appended after HERO_SPEAR: ONE shape per weapon, drawn by vfx.client.layer.LordLayer, sent by lords.LordFx only. power = sin * 16 + style + 1 + radius / 40
+    // (lords.LordVfxCodes: style 0..2 the three arts, 3 the Lord's decree, 4 the strained state that follows the wielder, 5 a mastery level-up, 6 a hit flash, 7 Greed's Half-Starved awakening); from = the wielder's hand or feet,
+    // to = the aim (areas: = from). The client setting lords.classicVfx draws nothing for them. Other workers append their shapes after this block.
+    LORD_SLOTH,
+    LORD_ENVY,
+    LORD_VANITY,
+    LORD_HOLY,
+    LORD_GREED,
+    // ---- Magi (docs/boss_sinbad_phases.md), appended after LORD_GREED: drawn by vfx.client.layer.MagoiLayer, sent by the Sinbad boss and by the player's Djinn (relics.djinn.DjinnFx). MAGI_EQUIP the Djinn Equip forging
+    // (from = the feet, follows, power = body height scale); MAGI_AURA the Magoi aura (follows); MAGI_RUKH a flock of Rukh from -> to (power = size); MAGI_EXTREME the Extreme Magic (from = to = the centre on the ground,
+    // power = radius); MAGI_PHASE the break of a phase (from = the body centre). The colour is the Djinn's. The server settings sinbad_boss.magiVfx and djinn.magiVfx = false send none of them. Other workers append after this block.
+    MAGI_EQUIP,
+    MAGI_AURA,
+    MAGI_RUKH,
+    MAGI_EXTREME,
+    MAGI_PHASE,
+    // ---- Saiyan Flight Trail (5.12.0, docs/saiyan_ki_blast_trail.md), appended after MAGI_PHASE, drawn by KiLayer (KiBlastFx): one piece of the ki ribbon from -> to (the flyer's last and present place), power 1, or 2 on a burst dash.
+    // The server sends one piece every 4 ticks while a Saiyan flies and has moved (server setting saiyan flight.trail); the client setting saiyan.kiBlast2 = false draws nothing for it.
+    KI_TRAIL;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

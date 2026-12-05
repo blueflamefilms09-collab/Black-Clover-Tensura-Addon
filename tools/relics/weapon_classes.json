@@ -1,0 +1,1084 @@
+{
+  "_doc": "The reviewed class of every weapon / item with a baked mesh (docs/weapon_scale_orientation.md). State meshes (bianca_pull1, needler_charged, marids_valor_liquid ...) use their base id. Edit the class here, then run: python tools/relics/audit_weapon_scale.py --write",
+  "classes": {
+    "dagger": {
+      "min": 0.45,
+      "max": 0.7,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "shortsword": {
+      "min": 1.0,
+      "max": 1.3,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "longsword": {
+      "min": 1.4,
+      "max": 1.8,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "rapier": {
+      "min": 1.0,
+      "max": 1.3,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "katana": {
+      "min": 1.4,
+      "max": 1.8,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "sabre": {
+      "min": 1.0,
+      "max": 1.3,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "dadao": {
+      "min": 1.8,
+      "max": 2.4,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "greatsword": {
+      "min": 2.2,
+      "max": 3.0,
+      "head_min": 0.0,
+      "grip": 0.22
+    },
+    "handaxe": {
+      "min": 1.1,
+      "max": 1.4,
+      "head_min": 0.5,
+      "grip": 0.25
+    },
+    "battleaxe": {
+      "min": 1.6,
+      "max": 2.0,
+      "head_min": 0.75,
+      "grip": 0.25
+    },
+    "greataxe": {
+      "min": 2.4,
+      "max": 3.0,
+      "head_min": 1.1,
+      "grip": 0.28
+    },
+    "crescent": {
+      "min": 1.6,
+      "max": 2.0,
+      "head_min": 0.75,
+      "grip": 0.25
+    },
+    "scythe": {
+      "min": 2.0,
+      "max": 2.6,
+      "head_min": 0.6,
+      "grip": 0.3
+    },
+    "cleaver": {
+      "min": 0.9,
+      "max": 1.2,
+      "head_min": 0.45,
+      "grip": 0.25
+    },
+    "spear": {
+      "min": 2.8,
+      "max": 3.6,
+      "head_min": 0.0,
+      "grip": 0.33
+    },
+    "glaive": {
+      "min": 2.8,
+      "max": 3.6,
+      "head_min": 0.0,
+      "grip": 0.33
+    },
+    "trident": {
+      "min": 2.8,
+      "max": 3.6,
+      "head_min": 0.0,
+      "grip": 0.33
+    },
+    "staff": {
+      "min": 2.0,
+      "max": 2.6,
+      "head_min": 0.0,
+      "grip": 0.4
+    },
+    "whip": {
+      "min": 1.6,
+      "max": 2.4,
+      "head_min": 0.0,
+      "grip": 0.15
+    },
+    "coilwhip": {
+      "min": 1.1,
+      "max": 1.7,
+      "head_min": 0.0,
+      "grip": 0.15
+    },
+    "crossbow": {
+      "min": 1.0,
+      "max": 1.2,
+      "head_min": 0.0,
+      "grip": 0.5
+    },
+    "bow": {
+      "min": 1.3,
+      "max": 1.6,
+      "head_min": 0.0,
+      "grip": 0.5
+    },
+    "hammer": {
+      "min": 1.3,
+      "max": 1.8,
+      "head_min": 0.5,
+      "grip": 0.25
+    },
+    "greathammer": {
+      "min": 2.2,
+      "max": 2.8,
+      "head_min": 0.9,
+      "grip": 0.28
+    },
+    "mace": {
+      "min": 1.3,
+      "max": 1.8,
+      "head_min": 0.5,
+      "grip": 0.25
+    },
+    "club": {
+      "min": 1.3,
+      "max": 1.8,
+      "head_min": 0.0,
+      "grip": 0.25
+    },
+    "wand": {
+      "min": 0.8,
+      "max": 1.2,
+      "head_min": 0.0,
+      "grip": 0.2
+    },
+    "shield": {
+      "min": 0.9,
+      "max": 1.2,
+      "head_min": 0.0,
+      "grip": 0.5
+    },
+    "item": {
+      "min": 0.0,
+      "max": 9.0,
+      "head_min": 0.0,
+      "grip": 0.5
+    },
+    "handitem": {
+      "min": 0.5,
+      "max": 0.9,
+      "head_min": 0.0,
+      "grip": 0.5
+    }
+  },
+  "item_min_extent": 0.5,
+  "excluded": {},
+  "weapons": {
+    "amulet_of_the_juggernauts_blindness": {
+      "class": "handitem"
+    },
+    "anti_bird_charm": {
+      "class": "handitem"
+    },
+    "astralaria": {
+      "class": "battleaxe"
+    },
+    "astralis_the_eye_of_the_universe": {
+      "class": "staff"
+    },
+    "axe_of_the_crimson_saint": {
+      "class": "battleaxe"
+    },
+    "axe_of_the_exile": {
+      "class": "handaxe"
+    },
+    "bianca": {
+      "class": "crossbow"
+    },
+    "bloodbound_katana": {
+      "class": "katana"
+    },
+    "bolt_thrower": {
+      "class": "crossbow"
+    },
+    "bond_thread": {
+      "class": "handitem"
+    },
+    "book_of_mispells": {
+      "class": "handitem"
+    },
+    "bottle_blade": {
+      "class": "shortsword"
+    },
+    "brooch_pin": {
+      "class": "dagger"
+    },
+    "buster_sword": {
+      "class": "greatsword"
+    },
+    "butcher_cleaver": {
+      "class": "cleaver"
+    },
+    "caesars_gladius": {
+      "class": "shortsword"
+    },
+    "catstaff": {
+      "class": "staff"
+    },
+    "circlet_of_quickened_thought": {
+      "class": "handitem"
+    },
+    "magnas_soul_bat": {
+      "class": "club"
+    },
+    "shishou": {
+      "class": "longsword"
+    },
+    "club_of_rot": {
+      "class": "club"
+    },
+    "communication_magic_device": {
+      "class": "handitem"
+    },
+    "contingency_plan": {
+      "class": "dagger"
+    },
+    "corpse_eater": {
+      "class": "katana"
+    },
+    "crossbow_of_swift_death": {
+      "class": "crossbow"
+    },
+    "cyclone_rapier": {
+      "class": "rapier"
+    },
+    "dagger_of_betrayal": {
+      "class": "dagger"
+    },
+    "dead_blade": {
+      "class": "glaive"
+    },
+    "deliverance": {
+      "class": "longsword"
+    },
+    "demon_destroyer_sword": {
+      "class": "greatsword"
+    },
+    "demon_dweller_sword": {
+      "class": "greatsword"
+    },
+    "demon_slasher_katana": {
+      "class": "katana"
+    },
+    "devil_bound_sheath": {
+      "class": "handitem"
+    },
+    "devil_contract": {
+      "class": "handitem"
+    },
+    "devil_contract_book": {
+      "class": "handitem"
+    },
+    "disintegration_dagger": {
+      "class": "dagger"
+    },
+    "doom_hammer": {
+      "class": "hammer"
+    },
+    "dragon_tooth_blade_red": {
+      "class": "katana"
+    },
+    "dream_glass": {
+      "class": "greatsword"
+    },
+    "druidic_blade": {
+      "class": "shortsword"
+    },
+    "duality_blade": {
+      "class": "shortsword"
+    },
+    "elsdocia": {
+      "class": "greatsword"
+    },
+    "encircled_blade": {
+      "class": "shortsword"
+    },
+    "eschaton": {
+      "class": "rapier"
+    },
+    "flamecutter": {
+      "class": "longsword"
+    },
+    "fortune_die": {
+      "class": "handitem"
+    },
+    "frostfang": {
+      "class": "battleaxe"
+    },
+    "gamblers_grimoire_page": {
+      "class": "handitem"
+    },
+    "gauches_hand_mirror": {
+      "class": "handitem"
+    },
+    "giant_jawblade": {
+      "class": "greatsword"
+    },
+    "glutton_chalice": {
+      "class": "handitem"
+    },
+    "grimoire_chain": {
+      "class": "handitem"
+    },
+    "hand_of_providence": {
+      "class": "handitem"
+    },
+    "heart_of_the_flame": {
+      "class": "greatsword"
+    },
+    "humbling_longsword": {
+      "class": "longsword"
+    },
+    "hunger": {
+      "class": "greataxe"
+    },
+    "hyperborean_crossbow": {
+      "class": "crossbow"
+    },
+    "jade_xiphos": {
+      "class": "shortsword"
+    },
+    "junglethorn_whip": {
+      "class": "coilwhip"
+    },
+    "krakeblade": {
+      "class": "greatsword"
+    },
+    "last_word": {
+      "class": "shortsword"
+    },
+    "leviathan_axe": {
+      "class": "handaxe"
+    },
+    "licht_destroyer_sword": {
+      "class": "greatsword"
+    },
+    "licht_dweller_sword": {
+      "class": "greatsword"
+    },
+    "liquid_sword": {
+      "class": "longsword"
+    },
+    "magebane_longsword": {
+      "class": "longsword"
+    },
+    "magebane_shield": {
+      "class": "shield"
+    },
+    "magic_tool_bow": {
+      "class": "crossbow"
+    },
+    "magic_tool_spear": {
+      "class": "spear"
+    },
+    "magic_tool_sword": {
+      "class": "longsword"
+    },
+    "mana_method_rune_stone": {
+      "class": "handitem"
+    },
+    "marids_valor": {
+      "class": "sabre"
+    },
+    "miasma_infused_katana": {
+      "class": "katana"
+    },
+    "mountainguards_greataxe": {
+      "class": "greataxe"
+    },
+    "needler": {
+      "class": "crossbow"
+    },
+    "null_blade": {
+      "class": "greatsword"
+    },
+    "otherworld_trident": {
+      "class": "trident"
+    },
+    "palladion": {
+      "class": "longsword"
+    },
+    "permafrost_sabre": {
+      "class": "sabre"
+    },
+    "prism_blade": {
+      "class": "longsword"
+    },
+    "quicklings_ivy": {
+      "class": "rapier"
+    },
+    "rainbow_rapier": {
+      "class": "rapier"
+    },
+    "random_axe_of_charity": {
+      "class": "handaxe"
+    },
+    "recovery_salve": {
+      "class": "handitem"
+    },
+    "returning_hand_axe": {
+      "class": "handaxe"
+    },
+    "rimeheart_runeblade": {
+      "class": "greatsword"
+    },
+    "rune_splitter": {
+      "class": "battleaxe"
+    },
+    "severing_greatsword": {
+      "class": "greatsword"
+    },
+    "shadow_burn": {
+      "class": "greatsword"
+    },
+    "shroud_of_margins": {
+      "class": "handitem"
+    },
+    "sidras_swearing_sword": {
+      "class": "shortsword"
+    },
+    "sorrows_edge": {
+      "class": "crescent"
+    },
+    "soul_shatter_blade": {
+      "class": "greatsword"
+    },
+    "spell_forged_rapier": {
+      "class": "rapier"
+    },
+    "spirit_charm": {
+      "class": "handitem"
+    },
+    "spotlight": {
+      "class": "shortsword"
+    },
+    "staff_of_moonlight": {
+      "class": "staff"
+    },
+    "stegosaurus_greatsword": {
+      "class": "greatsword"
+    },
+    "sword_crystal": {
+      "class": "shortsword"
+    },
+    "the_dagger_of_many_daggers": {
+      "class": "dagger"
+    },
+    "the_dragons_truth": {
+      "class": "handitem"
+    },
+    "the_lumberjack": {
+      "class": "battleaxe"
+    },
+    "the_stabshroom": {
+      "class": "dagger"
+    },
+    "thornblight": {
+      "class": "handaxe"
+    },
+    "thundercleave": {
+      "class": "greatsword"
+    },
+    "time_bender_dadao": {
+      "class": "dadao"
+    },
+    "tripolar_sword": {
+      "class": "longsword"
+    },
+    "twin_hook_swords": {
+      "class": "shortsword"
+    },
+    "twin_swords_of_deflection": {
+      "class": "shortsword"
+    },
+    "unicorn_dagger": {
+      "class": "dagger"
+    },
+    "viola_of_moonlit_spirits": {
+      "class": "handitem"
+    },
+    "viper_whip": {
+      "class": "coilwhip"
+    },
+    "wand_of_bubbles": {
+      "class": "wand"
+    },
+    "warmages_longsword": {
+      "class": "longsword"
+    },
+    "wavebreaker": {
+      "class": "longsword"
+    },
+    "weapon_of_resurgence": {
+      "class": "longsword"
+    },
+    "whirling_blades": {
+      "class": "sabre"
+    },
+    "white_whip_of_welting": {
+      "class": "whip"
+    },
+    "windcutter": {
+      "class": "longsword"
+    },
+    "written_consent": {
+      "class": "handitem"
+    },
+    "elsdocia_legacy": {
+      "class": "greatsword"
+    },
+    "aegis_of_the_abyss": "shield",
+    "celestial_support": "shield",
+    "heros_shield": "shield",
+    "thunder_shield": "shield",
+    "demon_shovel": "club",
+    "divine_mercy": "bow",
+    "the_dragons_spirit": "bow",
+    "the_reaver": "bow",
+    "embrasure": "bow",
+    "dragoons_halberd": "glaive",
+    "overprotective_halberd": "glaive",
+    "silver_wind_mountain_glaive": "glaive",
+    "phoenix_flame": "glaive",
+    "ravens_wing": "glaive",
+    "sun_gift": "glaive",
+    "dreamcore_woven_wand": "wand",
+    "lich_wand": "wand",
+    "wand_o_wisp": "wand",
+    "wand_of_spider_summoning": "wand",
+    "efreetis_kusarigama": "scythe",
+    "the_last_horseman": "scythe",
+    "ilmare_gin_the_starlight_silver": "katana",
+    "katana_of_carnage": "katana",
+    "katana_of_the_crimson_shogun": "katana",
+    "lightworkers_scepter": "club",
+    "mjolnir": "hammer",
+    "the_legacy": "hammer",
+    "the_librarians_maul": "hammer",
+    "time_hammer": "hammer",
+    "vanguard_hammer": "hammer",
+    "willbreaker": "hammer",
+    "paradox": "staff",
+    "lokis_scepter": "staff",
+    "scepter_of_the_double_moon": "staff",
+    "serpant_head_staff": "staff",
+    "staff_of_blood_magic": "staff",
+    "staff_of_ember_visions": "staff",
+    "staff_of_the_apprentice": "staff",
+    "superlunary_staff": "staff",
+    "the_bifrost": "staff",
+    "windwheel_staff": "staff",
+    "primal_chaos": "rapier",
+    "rift_breaker": "spear",
+    "scimitar_of_the_seasons": "sabre",
+    "spider_sword": "sabre",
+    "stick_of_youth": "club",
+    "warlute": "crossbow",
+    "zogratis_hourglass": "handitem",
+    "mana_core": "handitem",
+    "chronicle_sigil": "handitem",
+    "legendary_shield": "shield",
+    "legendary_sword": "longsword",
+    "legendary_spear": "spear",
+    "legendary_bow": "bow",
+    "legendary_bow_curse": "bow",
+    "vassal_axe": "battleaxe",
+    "vassal_claw": "shortsword",
+    "vassal_gauntlet": "handitem",
+    "vassal_hammer": "hammer",
+    "vassal_projectile": "dagger",
+    "vassal_staff": "staff",
+    "vassal_whip": "coilwhip",
+    "vassal_book": "handitem",
+    "vassal_carriage": "handitem",
+    "vassal_fan": "handitem",
+    "vassal_katana": "katana",
+    "vassal_scythe": "scythe",
+    "vassal_mirror": "shield",
+    "vassal_harpoon": "staff",
+    "vassal_chain": "whip",
+    "vassal_instrument": "wand",
+    "vassal_sewing_set": "rapier",
+    "vorpal_sword": {
+      "class": "longsword"
+    },
+    "holy_avenger": {
+      "class": "longsword"
+    },
+    "luck_blade": {
+      "class": "shortsword"
+    },
+    "frostbrand": {
+      "class": "sabre"
+    },
+    "dragon_slayer": {
+      "class": "greatsword"
+    },
+    "sunsword": {
+      "class": "longsword"
+    },
+    "crimson_lions_flame_lance": {
+      "class": "spear"
+    },
+    "silver_eagles_galewing_bow": {
+      "class": "bow"
+    },
+    "starlight_whip": {
+      "class": "whip"
+    },
+    "fairy_heart_gauntlets": {
+      "class": "dagger"
+    },
+    "noon_cleaver": {
+      "class": "greataxe"
+    },
+    "calamity_scythe": {
+      "class": "scythe"
+    },
+    "staff_of_the_magi": {
+      "class": "staff"
+    },
+    "hammer_of_thunderbolts": {
+      "class": "hammer"
+    },
+    "kusanagi_the_grass_cutter": {
+      "class": "katana"
+    },
+    "gungnir_the_unerring": {
+      "class": "spear"
+    },
+    "leviathans_crown_trident": {
+      "class": "trident"
+    },
+    "wizard_kings_vow": {
+      "class": "rapier"
+    },
+    "wand_of_the_wisdom_king": {
+      "class": "wand"
+    },
+    "dragon_force_twin_fangs": {
+      "class": "dagger"
+    },
+    "calamity_wave_aegis": {
+      "class": "shield"
+    },
+    "hellblaze_the_demon_sin": {
+      "class": "longsword"
+    },
+    "minotaur_kings_labrys": {
+      "class": "battleaxe"
+    },
+    "dawnpiercer_crossbow": {
+      "class": "crossbow"
+    },
+    "blackrazor": {
+      "class": "greatsword"
+    },
+    "gae_bolg_heartseeker": {
+      "class": "spear"
+    },
+    "starforged_aeon_bow": {
+      "class": "bow"
+    },
+    "primordial_hearth_blade": {
+      "class": "dagger"
+    },
+    "void_origin_katana": {
+      "class": "katana"
+    },
+    "fairy_glitter_gauntlets": {
+      "class": "dagger"
+    },
+    "cardinal_halo_chakram": {
+      "class": "handaxe"
+    },
+    "magic_emperors_black_halberd": {
+      "class": "glaive"
+    },
+    "starsplitter_hammer": {
+      "class": "hammer"
+    },
+    "sword_of_the_first_dawn": {
+      "class": "longsword"
+    },
+    "tidebreaker_chakram": {
+      "class": "handaxe"
+    },
+    "goblin_fang_dagger": {
+      "class": "dagger"
+    },
+    "delvers_longsword": {
+      "class": "longsword"
+    },
+    "bone_lance": {
+      "class": "spear"
+    },
+    "orc_cleaver": {
+      "class": "battleaxe"
+    },
+    "shadowsteel_katana": {
+      "class": "katana"
+    },
+    "drakefang_greatsword": {
+      "class": "greatsword"
+    },
+    "stormcaller_staff": {
+      "class": "staff"
+    },
+    "spirit_of_zephyr": {
+      "class": "longsword"
+    },
+    "spirit_of_boreas": {
+      "class": "bow"
+    },
+    "valkyrie_drill_lance": {
+      "class": "spear"
+    },
+    "wisp_staff": {
+      "class": "staff"
+    },
+    "golem_maul": {
+      "class": "hammer"
+    },
+    "goblin_ear_ward": {
+      "class": "handitem"
+    },
+    "orc_tusk_ring": {
+      "class": "handitem"
+    },
+    "lich_dust_pendant": {
+      "class": "handitem"
+    },
+    "wisp_lantern": {
+      "class": "handitem"
+    },
+    "golem_core_belt": {
+      "class": "handitem"
+    },
+    "wraith_cloak": {
+      "class": "handitem"
+    },
+    "cultist_sigil_ring": {
+      "class": "handitem"
+    },
+    "tide_pearl_amulet": {
+      "class": "handitem"
+    },
+    "thornmothers_briar_bow": {
+      "class": "bow"
+    },
+    "broodqueens_stinger": {
+      "class": "dagger"
+    },
+    "anheteps_sunscourge": {
+      "class": "whip"
+    },
+    "ignareths_forge_hammer": {
+      "class": "hammer"
+    },
+    "rimeheart_greatblade": {
+      "class": "greatsword"
+    },
+    "deepwatch_harpoon": {
+      "class": "spear"
+    },
+    "sanguine_wardens_cleaver": {
+      "class": "cleaver"
+    },
+    "valkarins_stormlance": {
+      "class": "spear"
+    },
+    "orials_starfall_staff": {
+      "class": "staff"
+    },
+    "chronarchs_pendulum_sabre": {
+      "class": "sabre"
+    },
+    "reflected_kings_mirrorblade": {
+      "class": "longsword"
+    },
+    "aurliels_seraph_halberd": {
+      "class": "glaive"
+    },
+    "nekrathuls_pact_scythe": {
+      "class": "scythe"
+    },
+    "apprentices_training_sword": {
+      "class": "longsword"
+    },
+    "gate_scavengers_knife": {
+      "class": "dagger"
+    },
+    "adventurers_handaxe": {
+      "class": "handaxe"
+    },
+    "lizardman_scouts_spear": {
+      "class": "spear"
+    },
+    "hedge_wizards_oak_staff": {
+      "class": "staff"
+    },
+    "silvered_shortsword": {
+      "class": "shortsword"
+    },
+    "hakurou_school_practice_katana": {
+      "class": "katana"
+    },
+    "familia_smiths_mace": {
+      "class": "hammer"
+    },
+    "orc_tusk_cleaver": {
+      "class": "shortsword"
+    },
+    "direwolf_fang_spear": {
+      "class": "spear"
+    },
+    "delvers_pickaxe": {
+      "class": "handaxe"
+    },
+    "dungeon_cooks_ladle": {
+      "class": "hammer"
+    },
+    "selection_hopefuls_bokken": {
+      "class": "katana"
+    },
+    "genin_academy_kunai": {
+      "class": "dagger"
+    },
+    "east_blue_cutlass": {
+      "class": "sabre"
+    },
+    "axel_frontier_club": {
+      "class": "club"
+    },
+    "apprentice_birch_wand": {
+      "class": "wand"
+    },
+    "hunter_exam_machete": {
+      "class": "cleaver"
+    },
+    "moonfang_zangetsu": {
+      "class": "greatsword"
+    },
+    "ruyi_power_pole": {
+      "class": "staff"
+    },
+    "ackerman_twin_blades": {
+      "class": "dagger"
+    },
+    "arashs_stella_bow": {
+      "class": "bow"
+    },
+    "hylian_hero_shield": {
+      "class": "shield"
+    },
+    "rems_morning_star": {
+      "class": "club"
+    },
+    "explosion_wizards_staff": {
+      "class": "staff"
+    },
+    "anneal_blade": {
+      "class": "shortsword"
+    },
+    "thorn_princess_stiletto": {
+      "class": "dagger"
+    },
+    "millennium_rod": {
+      "class": "staff"
+    },
+    "ea_sword_of_rupture": {
+      "class": "longsword"
+    },
+    "requiem_stand_arrow": {
+      "class": "dagger"
+    },
+    "core_e_standard": "handitem",
+    "core_e_beast": "handitem",
+    "core_e_ancient": "handitem",
+    "core_d_standard": "handitem",
+    "core_d_beast": "handitem",
+    "core_d_ancient": "handitem",
+    "core_c_standard": "handitem",
+    "core_c_beast": "handitem",
+    "core_c_ancient": "handitem",
+    "core_b_standard": "handitem",
+    "core_b_beast": "handitem",
+    "core_b_ancient": "handitem",
+    "core_a_standard": "handitem",
+    "core_a_beast": "handitem",
+    "core_a_ancient": "handitem",
+    "core_aa_standard": "handitem",
+    "core_aa_beast": "handitem",
+    "core_aa_ancient": "handitem",
+    "core_s_standard": "handitem",
+    "core_s_beast": "handitem",
+    "core_s_ancient": "handitem",
+    "core_ss_standard": "handitem",
+    "core_ss_beast": "handitem",
+    "core_ss_ancient": "handitem",
+    "beast_will_core": "handitem",
+    "trophy_meliodas": "handitem",
+    "trophy_escanor": "handitem",
+    "trophy_ban": "handitem",
+    "trophy_diane": "handitem",
+    "trophy_king": "handitem",
+    "trophy_gowther": "handitem",
+    "trophy_merlin": "handitem",
+    "trophy_fana": "handitem",
+    "trophy_rhya": "handitem",
+    "trophy_rades_spirito": "handitem",
+    "trophy_patolli": "handitem",
+    "trophy_heath_grice": "handitem",
+    "trophy_lotus_whomalt": "handitem",
+    "trophy_mars": "handitem",
+    "trophy_revchi_salik": "handitem",
+    "trophy_vetto": "handitem",
+    "trophy_minotaur": "handitem",
+    "trophy_black_goliath": "handitem",
+    "trophy_amphisbaena": "handitem",
+    "trophy_udaeus": "handitem",
+    "trophy_morris_libardirt": "handitem",
+    "trophy_lucifero": "handitem",
+    "trophy_vanica": "handitem",
+    "black_sword_greed": "longsword",
+    "black_sword_greed_bow": "bow",
+    "black_sword_greed_scythe": "scythe",
+    "black_sword_greed_shield": "shield",
+    "black_sword_greed_staff": "staff",
+    "black_sword_greed_gauntlets": "handitem",
+    "black_sword_greed_spear": "spear",
+    "black_sword_greed_dual_blades": "shortsword",
+    "black_sword_greed_gauntlets_left": "handitem",
+    "black_axe_of_sloth": "battleaxe",
+    "black_gunblade_of_envy": "longsword",
+    "black_spear_of_vanity": "spear",
+    "black_chakrams": "handitem",
+    "seifort_holy_sword": "longsword",
+    "black_axe_of_sloth_titan": "greataxe",
+    "black_axe_of_sloth_chains": "battleaxe",
+    "black_gunblade_of_envy_rifle": "greatsword",
+    "black_gunblade_of_envy_coil": "longsword",
+    "black_spear_of_vanity_mirror": "spear",
+    "black_spear_of_vanity_peacock": "spear",
+    "seifort_holy_sword_radiant": "longsword",
+    "seifort_holy_sword_sent": "greatsword",
+    "legendary_shield__slime_shield": "shield",
+    "legendary_sword__phoenix_sword": "longsword",
+    "vassal_scythe__demon_dragon_scythe": "scythe",
+    "djinn_weapon_belial_scythe": "scythe",
+    "legendary_sword__assassin_sword": "longsword",
+    "legendary_sword__flash_sword": "longsword",
+    "legendary_sword__hundred_sword": "longsword",
+    "legendary_sword__meteor_sword": "longsword",
+    "legendary_sword__spirit_tortoise_sword": "longsword",
+    "legendary_sword__thunder_god_sword": "longsword",
+    "legendary_sword__tortoise_carapace_sword": "longsword",
+    "legendary_sword__wind_king_katana": "longsword",
+    "legendary_bow__arrow_shower": "bow",
+    "legendary_bow__bind_arrow": "bow",
+    "legendary_bow__bird_hunting": "bow",
+    "legendary_bow__eagle_piercer": "bow",
+    "legendary_bow__frozen_rain": "bow",
+    "legendary_bow__hunters_bow": "bow",
+    "legendary_bow__meteor_bow": "bow",
+    "legendary_bow__sagittarius": "bow",
+    "legendary_bow__scouts_bow": "bow",
+    "legendary_spear__bruenack": "spear",
+    "legendary_spear__chaos_spear": "spear",
+    "legendary_spear__clockwork_spear": "spear",
+    "legendary_spear__dragon_minute_hand": "spear",
+    "legendary_spear__filolial_spear": "spear",
+    "legendary_spear__hunters_spear": "spear",
+    "legendary_spear__meteor_spear": "spear",
+    "legendary_spear__portal_spear": "spear",
+    "legendary_spear__triaina": "spear",
+    "legendary_shield__chimera_viper_shield": "shield",
+    "legendary_shield__egg_shield": "shield",
+    "legendary_shield__leaf_shield": "shield",
+    "legendary_shield__light_metal_shield": "shield",
+    "legendary_shield__needle_shield": "shield",
+    "legendary_shield__orange_balloon_shield": "shield",
+    "legendary_shield__soul_eater_shield": "shield",
+    "legendary_shield__zombie_shield": "shield",
+    "hellblaze_the_demon_sin__katana": "longsword",
+    "hellblaze_the_demon_sin__saya": "item",
+    "vassal_instrument__grilled_fish_horn": "wand",
+    "vassal_instrument__guitar": "wand",
+    "vassal_instrument__humming_fairy_lyre": "wand",
+    "vassal_instrument__instrument_zero": "wand",
+    "vassal_katana__sakura_stone_katana": "katana",
+    "vassal_katana__siderite_katana": "katana",
+    "vassal_katana__soul_eater_katana": "katana",
+    "vassal_katana__white_tiger_katana": "katana",
+    "vassal_mirror__envious_glass": "shield",
+    "vassal_mirror__green_eyed_mirror": "shield",
+    "vassal_mirror__hetsu_kagami": "shield",
+    "vassal_mirror__mirror_of_envy": "shield",
+    "vassal_mirror__white_tiger_clone_mirror": "shield",
+    "vassal_mirror__yata_mirror": "shield",
+    "vassal_projectile__chakram": "dagger",
+    "vassal_projectile__hatchet": "dagger",
+    "vassal_projectile__kunai": "dagger",
+    "vassal_projectile__over_custom_arsenal": "dagger",
+    "vassal_scythe__demon_elephant_scythe": "scythe",
+    "vassal_scythe__scythe_zero": "scythe",
+    "vassal_scythe__small_scythe": "scythe",
+    "vassal_sewing_set__ariadnes_thread": "rapier",
+    "vassal_sewing_set__silk_thread_set": "rapier",
+    "vassal_sewing_set__spider_wire_set": "rapier",
+    "vassal_staff__archmage_staff": "staff",
+    "vassal_staff__focus_staff": "staff",
+    "vassal_staff__mirror_staff": "staff",
+    "vassal_staff__rune_staff": "staff",
+    "vassal_whip__hourglass_whip": "coilwhip",
+    "vassal_whip__morning_star_whip": "coilwhip",
+    "vassal_whip__storm_whip": "coilwhip",
+    "vassal_whip__vine_whip": "coilwhip",
+    "vassal_axe__curse_axe": "battleaxe",
+    "vassal_axe__pipe_axe": "battleaxe",
+    "vassal_axe__shine_axe": "battleaxe",
+    "vassal_axe__timber_axe": "battleaxe",
+    "vassal_book__animal_needle_book": "handitem",
+    "vassal_book__library_tome": "handitem",
+    "vassal_book__pipe_book": "handitem",
+    "vassal_book__revised_edition": "handitem",
+    "vassal_carriage__filolial_carriage": "handitem",
+    "vassal_carriage__hourglass_sand_carriage": "handitem",
+    "vassal_carriage__queens_chariot": "handitem",
+    "vassal_carriage__war_carriage": "handitem",
+    "vassal_chain__drowsy_chain": "whip",
+    "vassal_chain__hydra_chain": "whip",
+    "vassal_chain__idle_chain": "whip",
+    "vassal_chain__long_afternoon": "whip",
+    "vassal_chain__orochi_chain": "whip",
+    "vassal_chain__tempered_chain": "whip"
+  },
+  "_excluded_was": {
+    "elsdocia": "rebuilt by the Elsdocia agent",
+    "twin_hook_swords": "dual-wield pair (pair agent)",
+    "twin_swords_of_deflection": "dual-wield pair (pair agent)",
+    "whirling_blades": "dual-wield pair (pair agent)"
+  }
+}

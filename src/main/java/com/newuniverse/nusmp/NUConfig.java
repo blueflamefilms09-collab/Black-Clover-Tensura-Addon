@@ -17,13 +17,6 @@ public final class NUConfig {
     // Grimoire look (0.20)
     public static final ModConfigSpec.BooleanValue GRIMOIRE_UNIQUE_LOOKS;
 
-    // Faith
-    public static final ModConfigSpec.ConfigValue<List<? extends String>> BESTOWABLE_SKILLS;
-    public static final ModConfigSpec.IntValue BESTOW_FAITH_COST;
-    public static final ModConfigSpec.IntValue BESTOW_COOLDOWN;
-    public static final ModConfigSpec.DoubleValue PRAY_MAGICULE_COST;
-    public static final ModConfigSpec.IntValue PRAY_COOLDOWN;
-
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
     public static final ModConfigSpec.DoubleValue FIREBOLT_MAGICULE_COST;
@@ -31,6 +24,8 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue ARGONAUT_DAMAGE_PER_CHARGE;
     public static final ModConfigSpec.DoubleValue ARGONAUT_MAGICULE_PER_CHARGE;
     public static final ModConfigSpec.IntValue ARGONAUT_COOLDOWN;
+    public static final ModConfigSpec.BooleanValue ARGONAUT_FIREBOLT_MERGE;
+    public static final ModConfigSpec.BooleanValue ARGONAUT_WIKI_CANON;
     public static final ModConfigSpec.DoubleValue LIARIS_CHANCE;
     public static final ModConfigSpec.IntValue LIARIS_MASTERY_PER_KILL;
     public static final ModConfigSpec.DoubleValue AIRIEL_MAGICULE_COST;
@@ -49,7 +44,6 @@ public final class NUConfig {
     // God-tier
     public static final ModConfigSpec.BooleanValue GOD_TIER_AFFECTS_PLAYERS;
     public static final ModConfigSpec.DoubleValue BOSS_HEALTH_THRESHOLD;
-    public static final ModConfigSpec.DoubleValue INSTANT_DEATH_BOSS_SHARE;
     public static final ModConfigSpec.DoubleValue ALMIGHTY_DODGE_CHANCE;
 
     // Black Clover grimoires
@@ -63,10 +57,36 @@ public final class NUConfig {
     public static final ModConfigSpec.IntValue WEIGHT_CLOVER, WEIGHT_SPADE, WEIGHT_HEART, WEIGHT_DIAMOND;
     public static final ModConfigSpec.BooleanValue ALLOW_FORBIDDEN_START;
     public static final ModConfigSpec.DoubleValue BAL_MOB_DAMAGE_MULT;
+    public static final ModConfigSpec.BooleanValue EP_NEEDS_MASTERY;                     // the EP part of addon damage grows in with the skill's mastery (balance.EpMastery); false = the old damage
+    public static final ModConfigSpec.BooleanValue LATE_GAME_SCALING;                    // 3.90: mod damage grows with the caster's max magicule (balance.LateGameScaling); false = the old damage
+    public static final ModConfigSpec.DoubleValue LATE_GAME_BASELINE, LATE_GAME_CAP, GRIMOIRE_DAMAGE_MULT, LEAF_FOUR, LEAF_FIVE, LEAF_BLACK, LEAF_GOD, COST_FOUR, COST_FIVE, COST_BLACK, COST_GOD;
+    public static final ModConfigSpec.BooleanValue LEAF_POWER;
+    public static final ModConfigSpec.BooleanValue CANON_LEAVES;                           // canon leaves (docs/grimoire_canon_leaves.md): meaning text, luck cover, devil-bound five-leaf, level matters; false = the 4.84.2 behaviour
+    public static final ModConfigSpec.DoubleValue CANON_LUCK_CHANCE, CANON_LUCK_MULT, CANON_DEVIL_SHARE, CANON_OVERREACH, CANON_MASTERY;
+    public static final ModConfigSpec.BooleanValue GRIMOIRE_SLOT_INVENTORY;                // docs/grimoire_slot_rework.md: the Grimoire Slot is a slot in the inventory screen (E); false = the old separate window
     public static final ModConfigSpec.BooleanValue GRIEF;
     public static final ModConfigSpec.BooleanValue WORLD_TREE_PERMANENT;   // 0.45
+    public static final ModConfigSpec.BooleanValue WEAPON_DRAINS_TARGET;     // 1.113.0: Elsdocia and the Demon Dweller take magicules from whoever they hit (the old behaviour); default false = they only charge
+    public static final ModConfigSpec.BooleanValue LIGHT_BONE_JA;           // 1.99.0: Light and Bone Magic after the Black Clover wiki (book.LightBoneJa); false = the old pages
+    public static final ModConfigSpec.BooleanValue BOSS_GLOBAL_BUFFS;                    // 1.25.0: Mod Boss Global Buff Engine
+    public static final ModConfigSpec.DoubleValue BOSS_BUFF_MULTIPLIER;
+    // 1.99.0: the armour policy (book.ArmourPolicy): how strong the worn armours and forms are and what they cost
+    public static final ModConfigSpec.DoubleValue ARMOUR_UPKEEP_SCALE, ARMOUR_BONUS_SCALE, DIVE_ABSORB_SCALE;
+    public static final ModConfigSpec.IntValue DEVIL_FORM_LIMIT_SECONDS, DEVIL_FORM_AFTERMATH_SECONDS;
     public static final ModConfigSpec.BooleanValue ZAGRED_BOSS_ENABLED, KOTODAMA_BOSS_REWARD;   // 0.47
     public static final ModConfigSpec.BooleanValue ANTI_MAGIC_EVENT_ONLY;                       // 0.48
+    public static final ModConfigSpec.BooleanValue NEN_ENABLED, ALL_FICTION_REBUILT, NEN_VFX;          // 3.46.0
+    public static final ModConfigSpec.BooleanValue NEN_VFX_V2;          // 3.57.0
+    public static final ModConfigSpec.BooleanValue STARTER_WIKI;                                                                // 4.78.0: new players start with the Wiki book
+    public static final ModConfigSpec.BooleanValue GATE_ENABLED, KI_ENABLED, DB_ENABLED;                  // 3.47.0, 3.56.0
+    public static final ModConfigSpec.BooleanValue BEAST_SKILLS_ENABLED, BEAST_SKILL_GRANT_ON_MASTERY;   // 3.59.0
+    public static final ModConfigSpec.BooleanValue ENGRAVING_LOCK;                                       // engravings are locked to their weapon (item.EngravingLock)
+    public static final ModConfigSpec.BooleanValue WEAPON_SKILLS;                                        // weapon skills (docs/weapon_skills.md): SERVER setting weaponSkills
+    public static final ModConfigSpec.BooleanValue DB_LEGACY_SKILLS;                                     // Dragon Ball rework phase 1
+    public static final ModConfigSpec.BooleanValue SHINRA_CANON;                                         // Shinra canon pass (docs/shinra_rework.md, Fire Force wiki)
+    public static final ModConfigSpec.BooleanValue SHINRA_REWORK;                                        // Shinra rework (docs/shinra_rework.md)
+    public static final ModConfigSpec.BooleanValue TRANSFORM_RESET_ON_DEATH;                                                // transformations.resetOnDeath (core.xform.TransformGuard, docs/transformation_fixes.md)
+    public static final ModConfigSpec.BooleanValue ALL_FICTION_GOD, ALL_FICTION_CANON;                                      // All Fiction god-class rework (docs/all_fiction_rework.md)
     public static final ModConfigSpec.IntValue PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT;   // 0.48
     // Magic gear
     public static final ModConfigSpec.DoubleValue GEAR_REGEN_JUNIOR, GEAR_REGEN_SENIOR, GEAR_SPADE_REGEN_PENALTY, GEAR_CONDUCTION_DAMAGE;
@@ -74,6 +94,20 @@ public final class NUConfig {
             GEAR_DIAMOND_COOLDOWN, GEAR_SPADE_DAMAGE, GEAR_DEVIL_DAMAGE, GEAR_DEVIL_GRACE, GEAR_FORTUNE_SUCCESS, GEAR_FORTUNE_CRACK;
     // Forbidden magic
     public static final ModConfigSpec.DoubleValue FORBIDDEN_HP_PRICE, FORBIDDEN_MAXHP_PRICE, FORBIDDEN_MANA_TAX;
+    public static final ModConfigSpec.BooleanValue TENSURA_SKILL_DAMAGE_SOURCE;   // guide P1 #2 (skill.SkillDamage)
+    public static final ModConfigSpec.BooleanValue GF_CAST_EVENT, GF_DIRTY_ON_CHANGE;   // guide P2 #6 (book.GrimoireCastEvent), P3 #14 (GrimoireBook.onHeld, AntiMagic.setAmp)
+    // The Ultimate classes (skill.rules.UltimateClass, docs/ultimate_classes.md): one value per class and column, plus the switches that restore the old behaviour
+    private static final int UC_N = com.newuniverse.nusmp.skill.rules.UltimateClass.values().length;
+    public static final ModConfigSpec.DoubleValue[] UC_EP_CAP = new ModConfigSpec.DoubleValue[UC_N], UC_COST_PCT = new ModConfigSpec.DoubleValue[UC_N],
+            UC_COST_REF = new ModConfigSpec.DoubleValue[UC_N], UC_KILL_BELOW = new ModConfigSpec.DoubleValue[UC_N], UC_SHRED_BELOW = new ModConfigSpec.DoubleValue[UC_N];
+    public static final ModConfigSpec.IntValue[] UC_MAX_MASTERY = new ModConfigSpec.IntValue[UC_N];
+    public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE;
+    public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
+    // Summoner rework (docs/summoner_rework.md): Allen's Hawk Eye, Spirit Card, Strengthening and Synthesis folded into the Summoner
+    public static final ModConfigSpec.BooleanValue SUMMONER_REWORK;
+    public static final ModConfigSpec.DoubleValue SUMMONER_MASTERY_PERCENT;
+    public static final ModConfigSpec.BooleanValue SUMMONER_CANON;
+    public static final ModConfigSpec.BooleanValue SUMMONER_CREATURES;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -85,16 +119,6 @@ public final class NUConfig {
         SUMMON_COOLDOWN = b.comment("Cooldown after summoning (same unit Tensura uses for skill cooldowns, believed to be ticks: 20 = 1 second).").defineInRange("cooldown", 100, 0, 1_000_000);
         b.pop();
 
-        b.push("faith");
-        BESTOWABLE_SKILLS = b.comment("Skills that Bestow can grant (one random skill the target doesn't have).",
-                        "Find IDs in game: type '/tensura edit <you> ability grant ' and press Tab.")
-                .defineListAllowEmpty("bestowableSkills", List.of("tensura:magic_sense", "tensura:sage"), () -> "tensura:", o -> o instanceof String);
-        BESTOW_FAITH_COST = b.comment("Faith points spent per bestowal.").defineInRange("bestowFaithCost", 10, 0, 1_000_000);
-        BESTOW_COOLDOWN = b.comment("Cooldown after bestowing (ticks: 12000 = 10 minutes).").defineInRange("bestowCooldown", 12000, 0, 10_000_000);
-        PRAY_MAGICULE_COST = b.comment("Magicules spent to gain 1 Faith with Pray.").defineInRange("prayMagiculeCost", 1000.0, 0.0, 1.0E9);
-        PRAY_COOLDOWN = b.comment("Cooldown after praying (ticks).").defineInRange("prayCooldown", 200, 0, 1_000_000);
-        b.pop();
-
         b.push("danmachi");
         FIREBOLT_DAMAGE = b.comment("Firebolt damage (doubled when mastered).").defineInRange("fireboltDamage", 8.0, 0.0, 10000.0);
         FIREBOLT_MAGICULE_COST = b.defineInRange("fireboltMagiculeCost", 100.0, 0.0, 1.0E9);
@@ -102,6 +126,12 @@ public final class NUConfig {
         ARGONAUT_DAMAGE_PER_CHARGE = b.comment("Damage per charge level (max 5 charges, x1.5 when mastered).").defineInRange("argonautDamagePerCharge", 8.0, 0.0, 10000.0);
         ARGONAUT_MAGICULE_PER_CHARGE = b.defineInRange("argonautMagiculePerCharge", 200.0, 0.0, 1.0E9);
         ARGONAUT_COOLDOWN = b.comment("Cooldown after release (ticks).").defineInRange("argonautCooldown", 200, 0, 1_000_000);
+        ARGONAUT_FIREBOLT_MERGE = b.comment("Firebolt is a mode of Argonaut (docs/argonaut_rework.md): Argonaut and Hero's Argonaut gain a rapid-cast Firebolt mode, a charged release carries fire, and a Firebolt holder is moved to Argonaut at login.",
+                "false = the old DanMachi: Firebolt is its own skill, Argonaut has only the charged strike, nothing is migrated (holders migrated earlier get Firebolt back at their next login).")
+                .define("argonautFireboltMerge", true);
+        ARGONAUT_WIKI_CANON = b.comment("Argonaut follows the DanMachi wiki (docs/argonaut_rework.md section 3): two more modes (Charged Firebolt, Argo Vesta), the charge costs stamina as well as magicules, a hit breaks a charge, and only Argo Vesta and the Afterglow beam burn what they hit.",
+                "false = Argonaut as it was in 4.4.0 (the plain charged strike burns, no extra modes, no stamina cost, a hit does not break the charge). Needs argonautFireboltMerge.")
+                .define("argonautWikiCanon", true);
         LIARIS_CHANCE = b.comment("Chance per kill that Liaris Freese grows your skills (0.0 - 1.0).").defineInRange("liarisChance", 0.5, 0.0, 1.0);
         LIARIS_MASTERY_PER_KILL = b.comment("Mastery points added to each of your skills when it triggers.").defineInRange("liarisMasteryPerKill", 1, 0, 1000);
         AIRIEL_MAGICULE_COST = b.defineInRange("airielMagiculeCost", 300.0, 0.0, 1.0E9);
@@ -121,9 +151,8 @@ public final class NUConfig {
         b.pop();
 
         b.push("god_tier");
-        GOD_TIER_AFFECTS_PLAYERS = b.comment("Can Instant Death / All Fiction / Hollow Purple instantly kill or erase PLAYERS? If false, players take a share of max health instead.").define("affectsPlayers", false);
+        GOD_TIER_AFFECTS_PLAYERS = b.comment("Can All Fiction instantly kill or erase PLAYERS? If false, players take a share of max health instead.").define("affectsPlayers", false);
         BOSS_HEALTH_THRESHOLD = b.comment("Anything with at least this much max health (or tagged c:bosses) counts as a boss and can't be instantly killed.").defineInRange("bossHealthThreshold", 300.0, 1.0, 1.0E9);
-        INSTANT_DEATH_BOSS_SHARE = b.comment("Share of max health Instant Death removes from bosses (0.3 = 30%).").defineInRange("instantDeathBossShare", 0.3, 0.0, 1.0);
         ALMIGHTY_DODGE_CHANCE = b.comment("Chance The Almighty makes an attack never happen (x1.5 when mastered).").defineInRange("almightyDodgeChance", 0.2, 0.0, 1.0);
         b.pop();
 
@@ -155,7 +184,40 @@ public final class NUConfig {
         SPELL_COOLDOWN_PERCENT = b.comment("0.48 pacing: grimoire page and magic weapon cooldowns, % of their listed length (60 = 40% shorter).")
                 .defineInRange("spellCooldownPercent", 60, 1, 1000);
         BAL_MOB_DAMAGE_MULT = b.comment("Balance law: multiplier on addon spell damage vs mobs (players: see pvpHitCapPercent).").defineInRange("mobDamageMultiplier", 1.0, 0.0, 10.0);
+        EP_NEEDS_MASTERY = b.comment("EP scaling needs mastery: the EP part of an addon hit grows with the casting skill's mastery (x1 with none, the full EP scale once mastered). false = the old damage, the full EP scale at any mastery.")
+                .define("epNeedsMastery", true);
+        LATE_GAME_SCALING = b.comment("Late-game scaling: every addon hit a player deals through the balance law grows with that player's max magicule (x1 at the baseline, +1.25 per tenfold above it, at most lateGameScalingCap). false = the old damage.")
+                .define("lateGameScaling", true);
+        LATE_GAME_BASELINE = b.comment("Late-game scaling: the max magicule at which the factor is x1 (below it, x1 too).").defineInRange("lateGameScalingBaseline", 10_000.0, 1.0, 1.0E12);
+        LATE_GAME_CAP = b.comment("Late-game scaling: the largest factor (reached at baseline x 10,000 with the defaults). 1 = no scaling.").defineInRange("lateGameScalingCap", 6.0, 1.0, 100.0);
+        GRIMOIRE_DAMAGE_MULT = b.comment("Grimoire spell damage multiplier (every page that hits through GrimoireBook.hurt), on top of the late-game scaling. 1.0 = the old damage.")
+                .defineInRange("grimoireDamageMultiplier", 1.75, 0.0, 10.0);
+        LEAF_POWER = b.comment("Leaf power (docs/grimoire_leaf_power.md): the cover of a grimoire now changes its spell power a lot, like in the anime (a three-leaf is the baseline, a four-leaf is far stronger, a five-leaf far stronger again). false = the old covers, only 1.00 to 1.15.")
+                .define("leafPower", true);
+        LEAF_FOUR = b.comment("Leaf power: spell power multiplier of the tier-4 covers (Four-Leaf, Double Spade, Two-Heart, Five-Sided Diamond). Three-leaf and the other tier-3 covers are x1.").defineInRange("leafPowerFour", 2.5, 1.0, 50.0);
+        LEAF_FIVE = b.comment("Leaf power: spell power multiplier of the five-leaf and the Triple Spade.").defineInRange("leafPowerFive", 6.0, 1.0, 50.0);
+        LEAF_BLACK = b.comment("Leaf power: spell power multiplier of the Black Magic cover.").defineInRange("leafPowerBlack", 10.0, 1.0, 100.0);
+        LEAF_GOD = b.comment("Leaf power: spell power multiplier of the God-Tier cover.").defineInRange("leafPowerGod", 14.0, 1.0, 100.0);
+        COST_FOUR = b.comment("Leaf cost: a higher cover asks more mana per spell, so the power has a price (docs/grimoire_leaf_power.md). Tier-4 covers. Three-leaf and the other tier-3 covers are x1. Needs leafPower.").defineInRange("leafCostFour", 1.6, 1.0, 20.0);
+        COST_FIVE = b.comment("Leaf cost: the five-leaf and the Triple Spade.").defineInRange("leafCostFive", 2.5, 1.0, 20.0);
+        COST_BLACK = b.comment("Leaf cost: the Black Magic cover.").defineInRange("leafCostBlack", 3.2, 1.0, 20.0);
+        COST_GOD = b.comment("Leaf cost: the God-Tier cover.").defineInRange("leafCostGod", 3.8, 1.0, 20.0);
+        CANON_LEAVES = b.comment("Canon leaves (docs/grimoire_canon_leaves.md): the covers mean what they mean in Black Clover. Four-leaf and five-sided diamond are luck covers, the five-leaf is devil-bound (it is no longer given by the altar or the ceremony; despair, devil contracts and admin commands still give it) and carries the devil's price, and the level of the wielder matters. false = exactly the behaviour of 4.84.2.")
+                .define("canonLeaves", true);
+        CANON_LUCK_CHANCE = b.comment("Canon leaves: chance (0-1) that a spell hit of a luck cover (Four-Leaf, Five-Sided Diamond) is a lucky hit. 0 = never. Needs canonLeaves.").defineInRange("luckChance", 0.06, 0.0, 1.0);
+        CANON_LUCK_MULT = b.comment("Canon leaves: damage multiplier of a lucky hit.").defineInRange("luckMult", 1.5, 1.0, 10.0);
+        CANON_DEVIL_SHARE = b.comment("Canon leaves: the share (0-0.5) of the wielder's max mana the devil of a five-leaf or higher cover holds (not the God-Tier). Done as extra cost per spell, 1/(1-share). 0 = off. A cast that leaves the wielder under 15% mana also costs 2% of max health, at most once a second, never lethal.").defineInRange("devilMaxManaShare", 0.10, 0.0, 0.5);
+        CANON_OVERREACH = b.comment("Canon leaves: the most (factor) the mana cost rises when the cover is above the wielder's level (EP band). 1 = off.").defineInRange("overreachMaxCost", 1.5, 1.0, 3.0);
+        CANON_MASTERY = b.comment("Canon leaves: the most (0.12 = +12%) a lower cover gains in damage when the wielder is far above its level. 0 = off.").defineInRange("masteryMaxBonus", 0.12, 0.0, 1.0);
         GRIMOIRE_UNIQUE_LOOKS = b.comment("Each owner's grimoire gets its own cosmetic variation (cover, trim metal, thickness, clasp, colour drift). Off = every grimoire of a type looks identical.").define("uniqueLooks", true);
+        GRIMOIRE_SLOT_INVENTORY = b.comment("Grimoire Slot (docs/grimoire_slot_rework.md): the slot is drawn and used inside the player's own inventory screen (E), next to the offhand, with a gold frame; the key, the status-screen button and /multiverse slot open the inventory screen. false = exactly the old separate Grimoire Slot window. Clients learn this at login.")
+                .define("grimoireSlotInventory", true);
+        b.pop();
+
+        b.push("magic");
+        WEAPON_DRAINS_TARGET = b.comment("Elsdocia and the Demon Dweller used to take a share of the TARGET's magicules on every hit (2 percent and 1.5 percent of its maximum). false (default) = they still charge from hits (the charge their techniques use) but take nothing from the target, player or mob. true = the old drain.").define("weaponsDrainTargetMagicule", false);
+        LIGHT_BONE_JA = b.comment("Light Magic and Bone Magic follow the Black Clover wiki spell lists (the remake): Light gets the Bright Judgment Whip, Heaven-Splitting Flash, Arrows of Judgment, Lamp of Avior and the Absolute Monarch of Divine Brilliance, Bone gets Bone Bullets, Eternal Fangs, Demon Sword Dainsleif and Spatial Rupture.",
+                "false = the old pages of both books (every old page id stays either way).").define("lightBoneJa", true);
         b.pop();
 
         b.push("magic_gear");
@@ -182,8 +244,140 @@ public final class NUConfig {
         FORBIDDEN_MANA_TAX = b.comment("Devil contract 'mana' price: permanent extra grimoire cost (0.15 = +15%).").defineInRange("manaTax", 0.15, 0.0, 10.0);
         b.pop();
 
+        b.push("bosses");
+        BOSS_GLOBAL_BUFFS = b.comment("Mod Boss Global Buff Engine: permanent Tensura barriers, regeneration and theme skills on this mod's bosses only.").define("globalBuffs", true);
+        BOSS_BUFF_MULTIPLIER = b.comment("Scales the engine's effect levels and Lucius's damage cuts (0 turns them off, 1 = as designed).").defineInRange("buffMultiplier", 1.0, 0.0, 3.0);
+        b.pop();
+
+        b.push("armour");
+        ARMOUR_UPKEEP_SCALE = b.comment("Multiplies the magicule a worn armour or form costs every second (0 = free).").defineInRange("upkeepScale", 1.0, 0.0, 10.0);
+        ARMOUR_BONUS_SCALE = b.comment("Multiplies the stat bonuses of a worn armour or form (damage cut, attack, speed).").defineInRange("bonusScale", 1.0, 0.0, 3.0);
+        DIVE_ABSORB_SCALE = b.comment("Multiplies the ambient mana a Spirit Dive takes in every second (0 = none, the dive then only drains).").defineInRange("diveAbsorbScale", 1.0, 0.0, 5.0);
+        DEVIL_FORM_LIMIT_SECONDS = b.comment("Devil Union (the Anti-Magic Black Form): the strict time limit in seconds, then the form shatters (default 5 minutes).").defineInRange("devilFormLimitSeconds", 300, 20, 36000);
+        DEVIL_FORM_AFTERMATH_SECONDS = b.comment("How long the user is incapacitated by muscle pain after the limit broke the union (slowness, weakness, mining fatigue; never hunger). 0 = none.")
+                .defineInRange("devilFormAftermathSeconds", 1800, 0, 86400);
+        b.pop();
+
+        b.push("ultimates_3_46");
+        NEN_ENABLED = b.comment("Nen (Hunter x Hunter Ultimate, 3.46.0). false = the skill stays registered but every mode refuses and its damage hooks do nothing.").define("nenEnabled", true);
+        NEN_VFX = b.comment("Nen's own effects (3.48.5: flowing aura, En sphere, Gyo eyes, hatsu impact and bolt). false = the particle puffs Nen had before.").define("nenVfx", true);
+        NEN_VFX_V2 = b.comment("Nen's remade effects (3.57.0: layered flame aura, Ren burst, En lattice sphere, Gyo eyes, fist, homing bullets, chains, needle, field). false = the 3.48.5 look (nenVfx must be true for either).").define("nenVfxV2", true);
+        ALL_FICTION_REBUILT = b.comment("All Fiction rebuild (3.46.0, ten modes). false = the old two modes only (Undo and Fiction) and the old death-refusal; the new modes refuse.").define("allFictionRebuilt", true);
+        b.pop();
+
+        b.push("starter");
+        STARTER_WIKI = b.comment("A player who joins this world for the first time is given the Multiverse Wiki book once (right-click opens the Codex on its Wiki tab). false = no starting book (the book can still be crafted).").define("starterWiki", true);
+        b.pop();
+
+        b.push("ultimates_3_47");
+        GATE_ENABLED = b.comment("Gate of Babylon (Fate Ultimate, 3.47.0). false = the skill stays registered but every mode refuses and its damage hook does nothing.").define("gateEnabled", true);
+        KI_ENABLED = b.comment("Ki (Dragon Ball Ultimate, 3.47.0). false = the skill stays registered but every mode refuses and its damage hook does nothing.").define("kiEnabled", true);
+        DB_ENABLED = b.comment("The 15 Dragon Ball skills (3.56.0). false = they stay registered but every mode refuses and the passives do nothing.").define("dragonBallEnabled", true);
+        BEAST_SKILLS_ENABLED = b.comment("The 54 Beast Will skills (3.59.0, a Unique and an Ultimate for each of the 27 wills). false = they stay registered but every mode refuses, the passives do nothing and they do not evolve.").define("beastSkillsEnabled", true);
+        ENGRAVING_LOCK = b.comment("Engravings of this mod's weapons are locked to the weapon: the grindstone and any other stripping cannot take them off (they are put back), and the anvil will not use an engraved weapon to move its enchantments to another item. false = the old behaviour (they can be stripped and moved).").define("engravingLock", true);
+        BEAST_SKILL_GRANT_ON_MASTERY = b.comment("Mastering a Beast Will to 100 % grants the Unique skill of that beast once (3.59.0). false = the skills come only from the admin command or /tensura edit.").define("beastSkillGrantOnMastery", true);
+        DB_LEGACY_SKILLS = b.comment("Dragon Ball rework, phase 1. The 15 old Dragon Ball skills (30 ids, 3.56.0) are REMOVED by default: false = no command, no evolution, no use, and they are taken from players at login (the ids stay registered so old worlds load). true = the old behaviour (dragonBallEnabled still applies).").define("dragonBallLegacySkills", false);
+        SHINRA_REWORK = b.comment("Shinra rework (docs/shinra_rework.md). true = Hell Walker is the Shinra Kusakabe skill (the dash, kick and Rapid-Man Kick on the wheel, the devil's grin and Adolla Link under low health, fire immunity), Devil's Footprints is folded into it at login and Hell Walker evolves into Adolla Burst. false = the old behaviour: Hell Walker is only the toggle, no wheel, no folding, Hell Walker evolves into Hell Conqueror.").define("shinraRework", true);
+        SHINRA_CANON = b.comment("Shinra canon pass (docs/shinra_rework.md). true = the Shinra skill follows the Fire Force wiki: Rapid, Hellfire (Corna), Adolla Link and Adolla Grace join the wheel (unlocked by tier), Rapid boosts the Rapid-Man Kick, the low-health passive is Hysterical Strength (blue flames) and the Devil's Grin is only a look. false = the first rework (shinraRework) exactly as shipped. Needs shinraRework.").define("shinraCanon", true);
+        b.pop();
+
+        b.push("weapon_skills");
+        WEAPON_SKILLS = b.comment("The Vassal weapons, the Djinn Equip and the Beast Will as normal skills of the skill list and the skill wheel (docs/weapon_skills.md), so their separate keys are not needed. They are granted when you bond a Vassal weapon, bind or are lent a Djinn, or absorb a Beast Will. false = no new skill is granted and the skills already held refuse every mode; the old keys work either way.").define("weaponSkills", true);
+        b.pop();
+
+        b.push("guide_fixes");
+        TENSURA_SKILL_DAMAGE_SOURCE = b.comment("Rebuilt skills (Gate of Babylon, Ki, Nen, Adolla, Firebolt, the chant Ultimates ...) hit through Tensura's skill damage source, so Tensura resistances, nullifications and skill kill credit apply. false = the old vanilla magic / player-attack sources. The damage amount and the PvP cap are the same either way.")
+                .define("tensuraSkillDamageSource", true);
+        GF_CAST_EVENT = b.comment("Guide P2 #6: a grimoire cast posts a cancellable GrimoireCastEvent.Pre before it is paid and a GrimoireCastEvent.Post after it, and the features that follow a cast (quests, relics, character flair, Solomon's cast log ...) listen to the Post event. false = the old direct calls in GrimoireBook.castPage, no event is posted.")
+                .define("grimoireCastEvent", true);
+        GF_DIRTY_ON_CHANGE = b.comment("Guide P3 #14: a held grimoire page and Anti-Magic Power mark the skill dirty (a sync to the client) only when a value changed. false = the old behaviour (every held tick, every set).")
+                .define("markDirtyOnlyOnChange", true);
+        b.pop();
+
+        b.push("ultimateClasses");
+        UC_FLAT_COSTS = b.comment("The addon skills (Gate of Babylon, Nen, Ki, The Visionary, Firebolt ...) pay through Tensura (getMagiculeCost + EnergyHelper.isOutOfEnergy) at a price that grows with max magicule. true = the old flat price, written straight to the magicule pool.")
+                .define("flatCosts", false);
+        UC_CLASS_MASTERY = b.comment("A classified Ultimate takes its class's maxMastery points to master (existing mastery is moved at the same fraction at login). false = Tensura's own Ultimate mastery.").define("classMastery", true);
+        UC_MASTERED_TIER = b.comment("A mastered classified Ultimate reads the ULTIMATE_MASTERED tier (its mastered numbers and the x1.2 mastery bonus). false = the old tier (always ULTIMATE).").define("masteredTier", true);
+        UC_MILESTONES = b.comment("Mastery milestones of a classified Ultimate: 25 % range x1.2, 50 % second effect, 75 % cost x0.8 and cooldown x0.75, 100 % mastered; each announced once. false = none.").define("milestones", true);
+        UC_CLASS_DAMAGE = b.comment("A classified hit scales with the class-capped EP scaling times the late-game factor, at most epCap x lateGameShare (BalanceLaw.damage with a class). false = the unclassified scaling.").define("classDamage", true);
+        UC_LATE_SHARE = b.comment("Combined cap of a classified hit: epScale(class) x late-game factor is at most epCap x this (3 = x24 Lord, x30 King, x36 God / Dragon; the unclassified top is x72).")
+                .defineInRange("lateGameShare", 3.0, 1.0, 6.0);
+        UC_PLAIN_COST_PCT = b.comment("Unclassified addon skills (Uniques, Extras): a cast whose flat price is plainCostReference costs this % of max magicule late game (never below its flat price). 0 = flat prices.")
+                .defineInRange("plainCostPercent", 1.0, 0.0, 50.0);
+        UC_PLAIN_COST_REF = b.comment("Unclassified addon skills: the flat price that maps to plainCostPercent.").defineInRange("plainCostReference", 1_000.0, 1.0, 1.0E9);
+        for (com.newuniverse.nusmp.skill.rules.UltimateClass c : com.newuniverse.nusmp.skill.rules.UltimateClass.values()) {
+            int i = c.ordinal();
+            b.push(c.key());
+            UC_EP_CAP[i] = b.comment("Damage ceiling of the EP scaling for this class (1 to 12).").defineInRange("epCap", c.epCap, 1.0, com.newuniverse.nusmp.skill.rules.UltimateClass.EP_CAP_MAX);
+            UC_COST_PCT[i] = b.comment("Late game, a cast whose flat price is costReference costs this % of max magicule.").defineInRange("costPercent", c.costPct, 0.0, 50.0);
+            UC_COST_REF[i] = b.comment("The flat price that maps to costPercent (every cast keeps its own flat price as the floor).").defineInRange("costReference", c.costRef, 1.0, 1.0E9);
+            UC_MAX_MASTERY[i] = b.comment("Mastery points to master a skill of this class.").defineInRange("maxMastery", c.maxMastery, 100, 1_000_000);
+            UC_KILL_BELOW[i] = b.comment("EP-ratio instakill gate (fraction of the caster's EP; never bosses or players); 0 = none.").defineInRange("killBelow", c.killBelow, 0.0, 0.95);
+            UC_SHRED_BELOW[i] = b.comment("EP-ratio HP / MP shred gate (fraction of the caster's EP); 0 = none.").defineInRange("shredBelow", c.shredBelow, 0.0, 0.95);
+            b.pop();
+        }
+        b.pop();
+
+        b.push("summonerRework");
+        SUMMONER_REWORK = b.comment("Summoner rework: Allen's Hawk Eye, Spirit Card, Strengthening and Synthesis are modes / passives of the Summoner, opened by its mastery (Bird Card 15 %, Strengthening 30 %, Synthesis 45 %, Spirit Card 60 %, stat reflection 75 %); the Summoner of Beginnings has them all. The old Hawk Eye and Spirit Card skills are carried into the Summoner at login. false = the old Summoner (Beast Card, Stone Card, Recall; Legion and Wraith for the Lord) and the old Hawk Eye / Spirit Card toggles.")
+                .define("summonerRework", true);
+        SUMMONER_MASTERY_PERCENT = b.comment("Summoner rework: percent of the maximum mastery one card cast earns (so the modes open after a playable number of casts; 0.5 = about 200 casts to master). Ignored when summonerRework is false (then a cast earns one point, as before).")
+                .defineInRange("summonerMasteryPercent", 0.5, 0.0, 5.0);
+        SUMMONER_CANON = b.comment("Summoner canon pass (Hell Mode wiki): modes open with Allen's Summoning levels (Insect and Beast 1, Synthesis and Bird 2, Strengthening and Grass 3, Stone and Storage 4, Fish 5, Awakening and Spirit 6, Dragon and Deputize 7), the Insect, Fish, Spirit, Dragon, Angel, Awakening, Deputize and Storage modes exist, Strengthening stays on the summon, cards are named Beast H / Wally, the owner always takes the buffs of the summons he keeps. false = the 4.5.0 Summoner (nine modes, guessed unlock order). Needs summonerRework.")
+                .define("summonerCanon", true);
+        SUMMONER_CREATURES = b.comment("Summoner creatures (4.106.0, docs/summoner_creatures.md): the cards call the Hell Mode creatures (Hayate, Cerorin, Rocanel, Mira, Ellie, Okiyosan) as custom GeckoLib models instead of a vanilla wolf, iron golem or vex, and the Insect, Fish, Spirit, Dragon, Angel, Bird and Grass casts show their creature (Hatch, Genbu, Ellie, Dradra, Merus, Tsubame, Solarin) for a few seconds. The Unique's creatures are Soldier-grade, the Ultimate's twice as strong. false = the vanilla creatures of 4.105.0 and no performers. Applies to creatures called after the change.")
+                .define("summonerCreatures", true);
+        b.push("ultimates_fiction_god");
+        ALL_FICTION_GOD = b.comment("All Fiction god-class rework (sixteen modes: Deny Skill, Overwrite Rule, Reversal, Mass Fiction, Nothing Sticks, Rewrite Time, the Retcon passive) and Book Maker's lead-in modes (Equalize, Glimpse of the Fiction). false = the ten-mode All Fiction and the two-mode Book Maker of 3.46.0 (needs allFictionRebuilt for All Fiction).").define("allFictionGod", true);
+        ALL_FICTION_CANON = b.comment("All Fiction / Book Maker canon pass (Medaka Box wiki, docs/all_fiction_rework.md): All Fiction cannot erase another Minus (a player holding Book Maker or any Ultimate), Undo and Erase Effects refuse when there is nothing to erase, new modes Erase Presence and April Fiction (a timed erase); Book Maker's screw does almost no damage and drags the target's attack and armour down toward yours for a few seconds, plus the mastered mode Leg Eating Forest. false = the guess-era behaviour of allFictionGod (needs allFictionGod).").define("allFictionCanon", true);
+        b.pop();
+
+        b.push("transformations");
+        TRANSFORM_RESET_ON_DEATH = b.comment("Every transformation, form, mode armour and look of a player ends when the player dies and nothing resumes in the new body (core.xform.TransformGuard: persistent form flags, form modifiers, the render layers and the form skills' own switches are cleared on death and again on respawn).",
+                        "false = the old behaviour exactly: the guard does nothing, each system keeps what it did on its own.")
+                .define("resetOnDeath", true);
+        b.pop();
+
         SPEC = b.build();
     }
 
     private NUConfig() {}
+
+    // ------------------------------------------------------------------ Ultimate classes (guarded: the default before the SERVER config is loaded, e.g. on a client menu)
+    private static <T> T live(ModConfigSpec.ConfigValue<T> v) {
+        try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
+    }
+
+    /** The All Fiction god-class modes and Book Maker's lead-in modes (default on before the SERVER config is loaded, as the rebuild is). */
+    public static boolean allFictionGod() { return live(ALL_FICTION_GOD); }
+    /** transformations.resetOnDeath: forms end on death and nothing resumes (default on, also before the SERVER config is loaded). */
+    public static boolean transformResetOnDeath() { return live(TRANSFORM_RESET_ON_DEATH); }
+    /** The Medaka Box canon pass on top of the god-class modes (default on before the SERVER config is loaded). */
+    public static boolean allFictionCanon() { return live(ALL_FICTION_CANON); }
+
+    public static boolean shinraRework() { return live(SHINRA_REWORK); }
+    public static boolean shinraCanon() { return live(SHINRA_REWORK) && live(SHINRA_CANON); }
+    public static boolean summonerRework() { return live(SUMMONER_REWORK); }
+    public static boolean summonerCreatures() { return live(SUMMONER_CREATURES) && live(SUMMONER_REWORK); }
+    public static boolean summonerCanon() { return live(SUMMONER_CANON) && live(SUMMONER_REWORK); }
+    public static double summonerMasteryPercent() { return Math.max(0.0, Math.min(5.0, live(SUMMONER_MASTERY_PERCENT))); }
+    /** The Grimoire Slot lives in the inventory screen (default on, also before the SERVER config is loaded). */
+    public static boolean grimoireSlotInventory() { return live(GRIMOIRE_SLOT_INVENTORY); }
+    public static boolean gfCastEvent() { return live(GF_CAST_EVENT); }
+    public static boolean gfDirtyOnChange() { return live(GF_DIRTY_ON_CHANGE); }
+    public static boolean ucFlatCosts() { return live(UC_FLAT_COSTS); }
+    public static boolean ucClassMastery() { return live(UC_CLASS_MASTERY); }
+    public static boolean ucMasteredTier() { return live(UC_MASTERED_TIER); }
+    public static boolean ucMilestones() { return live(UC_MILESTONES); }
+    public static boolean ucClassDamage() { return live(UC_CLASS_DAMAGE); }
+    public static double ucLateShare() { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampLateShare(live(UC_LATE_SHARE)); }
+    public static double ucPlainCostPct() { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampCostPct(live(UC_PLAIN_COST_PCT)); }
+    public static double ucPlainCostRef() { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampCostRef(live(UC_PLAIN_COST_REF)); }
+    public static double ucEpCap(com.newuniverse.nusmp.skill.rules.UltimateClass c) { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampEpCap(live(UC_EP_CAP[c.ordinal()])); }
+    public static double ucCostPct(com.newuniverse.nusmp.skill.rules.UltimateClass c) { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampCostPct(live(UC_COST_PCT[c.ordinal()])); }
+    public static double ucCostRef(com.newuniverse.nusmp.skill.rules.UltimateClass c) { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampCostRef(live(UC_COST_REF[c.ordinal()])); }
+    public static int ucMaxMastery(com.newuniverse.nusmp.skill.rules.UltimateClass c) { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampMaxMastery(live(UC_MAX_MASTERY[c.ordinal()])); }
+    public static double ucKillBelow(com.newuniverse.nusmp.skill.rules.UltimateClass c) { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampRatio(live(UC_KILL_BELOW[c.ordinal()])); }
+    public static double ucShredBelow(com.newuniverse.nusmp.skill.rules.UltimateClass c) { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampRatio(live(UC_SHRED_BELOW[c.ordinal()])); }
 }

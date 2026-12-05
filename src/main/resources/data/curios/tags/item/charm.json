@@ -1,0 +1,1036 @@
+{
+  "replace": false,
+  "values": [
+    "anime_multiverse:brooch_pin",
+    {
+      "id": "anime_multiverse:holy_chains",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pact_of_the_deck",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:phantom_steps",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sand_of_the_pocket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_tome_of_wait_thats_illegal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:alabaster_white_runechalk",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_colding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_devouring",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_golding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_holding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_kittens",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_molding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_realistic_capacity",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_scolding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bag_of_unfolding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bags_of_transferrence",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:coin_of_draconic_luck",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:coin_of_fortune",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:crystal_dragon",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:defenders_dial",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dragon_satchel",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:drow_sunscreen",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dryads_wedding_band",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:elephant_of_the_room",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:fast_travel_beads",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:fury_of_the_fallen",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:holy_handgrenade",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:jar_of_bats",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lifes_emergency",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:madama_cupcake",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:martels_magical_bag_of_candy",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:mirror_of_spell_reflection",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:old_masters_spellbook",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:paralyzing_perfume",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:plastic_sheriff_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:portable_god",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:satchel_of_unmet_needs",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shared_pouches_of_transfer",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:simple_blue_runechalk",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:snugglable_doll",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:spellbook_of_concentration",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:strange_idol",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_devils_due",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_lovers_divide",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_pocket_campsite",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:tiny_orbit",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:urn_of_black_pudding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wallet_of_the_slayer",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:weaversong",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_dante",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_vanica",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_zenon",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_lucius",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_devil_avatar",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_goliath",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:charter_grimoire_charybdis_spawn",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:bewitching_lyre",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:deck_of_many_things",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:eye_of_the_deep_one",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:horn_of_leroy",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:instant_cooking_pot",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lucky_egg",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lumpy",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:monster_compass",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:official_looking_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:orb_of_plagues",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:orb_of_the_dryad",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pocket_time",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_endless_rage",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_memories",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_power",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_regeneration",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_rock_eating",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_the_game",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rose_petal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:silver_tongued_lyre",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:soup_spoon_of_improbability",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:spirit_lantern",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_forgotten_ring",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_mind_stone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_power_stone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_reality_stone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_soul_stone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_space_stone_or_the_tesseract",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_time_stone_or_the_eye_of_agamotto",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:warrens_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:witchs_ring",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ring_of_the_mimic",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:echidnas_tea_set",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:gospel_of_the_mansion",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pocket_watch_of_return",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rogues_insignia",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shard_of_the_witch_factor",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cartridge_of_the_gate",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cradle_of_desire",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:curse_repelling_vessel",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cursed_womb_death_painting",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:delvers_lantern",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:gae_bolg_spear_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:holy_grail_fragment",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hunter_license_insignia",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:noble_phantasm_token",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:osiriss_reed_scepter_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:prison_realm_cube",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:reverse_cursed_technique_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rule_breaker_dagger_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:seal_of_the_sealed_god",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:servant_summoning_circle_chalk",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:star_compass",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sukunas_finger",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sukunas_twenty_fingers",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ten_shadows_seal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:thoths_tablet",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:unlimited_blade_works_brooch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:gate_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pocket_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:return_crystal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rift_compass",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:chimeras_spice_rack",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cooks_dungeon_pot",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:crystal_of_resurrection",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:great_tomb_sigil",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:grimoire_of_flower_fields",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:heiters_brandy_flask",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:heros_statue_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:himmels_sword_sheath_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hitogamis_dice_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hobgoblins_rice_bowl",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hunters_association_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hunters_gate_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:instant_dungeon_compass",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:kamishs_fang_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:knights_appetite_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:land_of_souls_lantern",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:magic_of_the_soul_compass",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:nanahoshis_phone_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:perugiuss_ancient_tower_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rubedo_thread_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rune_of_the_system",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:salamanders_warming_stone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:scroll_case_of_the_tenth_tier",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:series_ancient_grimoire",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:witchs_ladle_of_stirring",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:axis_cult_holy_symbol",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:baams_night_wire_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:behelit_egg",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:demon_kings_army_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:floor_guardians_seal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:gammas_merchant_ledger",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:kazumas_adventurer_card",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lighthouses_guide_lantern",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:megumins_staff_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:moon_tower_black_sigil",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:philosophers_stone_shard",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pucks_fairy_dust_pouch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:regulars_test_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sacred_spring_water_flask",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:state_alchemists_silver_watch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:tower_guides_ledger",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:truths_gate_fragment",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:zetas_beast_tail_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:administrators_authority_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:adventurers_guild_card_of_akiba",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:aincrad_floor_clear_medal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:asunas_cooking_skill_ladle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:crystal_of_corridor",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:floor_boss_room_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:healers_crystal_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:minoris_healers_staff_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:raid_boss_drop_medal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:round_table_council_seal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:teleport_crystal",
+      "required": false
+    },
+    "anime_multiverse:goblin_ear_ward",
+    "anime_multiverse:wisp_lantern",
+    {
+      "id": "anime_multiverse:archivists_starbound_codex",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ashen_forgeheart",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:orrery_of_drowned_hours",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:reliquary_seedheart",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:vaultmakers_pocketwatch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:beatrices_doll_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:caravan_water_flask",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:compass_of_true_north",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:elf_village_herb_pouch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:everburning_torch_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:familia_emblem_pin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:filo_feather_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:four_leaf_squires_pin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:happys_fish_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hi_potion_vial_bandolier",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:kobold_miners_lamp",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:little_slime_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:quiet_mages_flower_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:spirit_whisper_bell",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wanderers_waystone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:aincrad_teleport_crystal_chip",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:aladdins_flute_replica",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:boar_hat_tavern_token",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:capsule_case_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:card_sleeve_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:chunin_exam_scroll_case_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cracked_mana_crystal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:crimson_tassel_of_axel",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:delvers_brass_lamp",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dungeon_cooks_ladle_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dwargon_smiths_hammer_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dwargon_vault_key_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:goblin_slayers_tooth_tally",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:grand_line_berry_purse_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:half_senzu_bean_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hell_butterfly_pin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hobgoblin_warband_token",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hotbar_potion_pouch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hunter_exam_number_tag",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:jujutsu_high_warding_strip",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lacrima_spark_lamp",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lizardman_marsh_scale_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:orario_delvers_compass",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:orc_disaster_tusk_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:priests_poultice_kit_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:roxys_water_pearl",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shadow_garden_cipher_coin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shinobi_smoke_pellet_pouch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:soul_candy_pill_case",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:spare_mana_gem",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:starwolf_fang_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:state_alchemists_pocket_watch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:survey_corps_signal_flare_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:capsule_corp_capsule_case",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:command_spell_ink_vial",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cooked_mandrake_sprig",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cursed_talisman_strip",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dungeon_key_fragment",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:elder_lich_apprentice_bone_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:explosion_fan_club_pin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:final_selection_wisteria_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:grimoire_page_scrap",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hearth_warm_pocket_stone",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hero_course_pass_tag",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:himmels_statue_pebble",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:linas_fireball_tassel",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:log_pose_keychain",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:merchants_weighing_coin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:millennium_puzzle_replica",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:nen_water_divination_cup",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ninja_tool_pouch_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:roxys_water_drop_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:soul_reaper_academy_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:subarus_track_jacket_zipper",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:telekinesis_club_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wave_fragment_sliver",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:flower_field_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:greed_island_binder",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:kuriboh_plush_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pochita_pull_cord_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:requiem_ladybug_brooch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:greed_island_original_binder",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hogyoku_of_the_crystal_dissolution",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:millennium_scale",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wisteria_incense_sachet",
+      "required": false
+    }
+  ]
+}

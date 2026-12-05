@@ -49,5 +49,54 @@ final class PropPainterRegistry {
         SlashPropPainter.register();
         CompassPropPainter.register();
         MercuryPropPainter.register();
+        SandPropPainter.register();
+        RecombinationPropPainter.register();
+        com.newuniverse.nusmp.client.shadow.ShadowPackPainter.register();
+        EarthPropPainter.register();         // 1.93.0: Earth / Rock / Stone / Sandstone / Red Ochre / Mineral constructs
+        ShakudoPropPainter.register();       // 1.93.0: the rebuilt wiki magics
+        ScalePropPainter.register();
+        ScaleBalancePainter.register();      // Scale casting: the floating balance scale
+        SpikePropPainter.register();
+        NailPropPainter.register();
+        HairPropPainter.register();
+        SongRebuildPropPainter.register();       // 1.93.0: Song, Sound, Soul, Soul Corpse and Memory
+        SoundRebuildPropPainter.register();
+        SoulRebuildPropPainter.register();
+        SoulCorpseRebuildPropPainter.register();
+        MemoryRebuildPropPainter.register();
+        SmokePropPainter.register();         // 1.93.0: the rebuilt summons of Smoke, Snow, Wing, Vortex, Air and Ash
+        AshPropPainter.register();
+        AirPropPainter.register();
+        VortexPropPainter.register();
+        WingPropPainter.register();
+        SnowPropPainter.register();
+        SpatialPropPainter.register();       // 1.93.0 magic rebuild
+        MirrorPropPainter.register();
+        PermeationPropPainter.register();
+        TransmutationPropPainter.register(); // 1.93.0 magic rebuild
+        ModificationPropPainter.register();
+        WaterPropPainter.register();             // 1.93.0: Water / Dark / Lightning / Flame summons
+        DarkPropPainter.register();
+        LightningPropPainter.register();
+        FlamePropPainter.register();
+        LightJaPropPainter.register();       // 1.99.0: Light and Bone Magic after the Black Clover wiki
+        BoneJaPropPainter.register();
+        TreePropPainter.register();          // 1.93.0 nature-magic rebuild: the props of Tree, Vine, Plant, Poison Plant, Mud and Mucus Magic
+        VinePropPainter.register();
+        PlantPropPainter.register();
+        PoisonPlantPropPainter.register();
+        MudPropPainter.register();
+        MucusPropPainter.register();
+        FireCastPropPainter.register();      // fire casting: the ball, the spiral, the Salamander and its dragon form
+        SylphPropPainter.register();      // the Sylph: Yuno's wind Spirit Lord, small and powered
+        SpiritSpacePropPainter.register();      // Spirit of Space: the orb, the wisp-dragon, the portal rings
+        UndinePropPainter.register();        // Undine: the companion and the full form
+        SpiritLightPropPainter.register();   // Spirit of Light: the lion cub, the seraph, the beam, the pulse ring
+
+        SpiritDarkPropPainter.register();    // Spirit of Darkness: the companion and the powered form
+
+        GnomePropPainter.register();      // the Gnome: the stone companion and the full-size giant
+        StarPropPainter.register();           // Star Magic: the placed stars and the Quartile Scutum pane
+
     }
 }

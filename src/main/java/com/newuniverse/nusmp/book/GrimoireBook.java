@@ -34,7 +34,7 @@ import java.util.List;
 
 /**
  * A grimoire = a Tensura UNIQUE skill (gold name, Unique list). The book item is only the key.
- * Hold the Tensura skill key to chant (20 ticks, 8 when mastered), release to cast. Cost goes
+ * Select a page and release the Tensura skill key to cast immediately. Cost goes
  * through getMagiculeCost + EnergyHelper.isOutOfEnergy, damage through createSource with Tensura
  * damage types, cooldowns through instance.setCoolDown(cooldown, mode) only after a successful cast.
  *
@@ -46,10 +46,12 @@ public abstract class GrimoireBook extends Skill {
     public final MagicType magic;
     public final int color;
     private final ResourceLocation icon;
-    private List<BookPage> all;
+    /** Guide P3 #17: the page list is built completely, then published through ONE volatile field, so the client and server threads of a single-player game never see a half built or mixed list. */
+    private record PageCache(int version, boolean fifteen, boolean ultimate, List<BookPage> pages) {}
+    private volatile PageCache cache;
 
     protected GrimoireBook(MagicType magic, int color) {
-        this(magic, color, ResourceLocation.fromNamespaceAndPath("nusmp", "textures/skill/grimoire/" + magic.name().toLowerCase() + ".png"));
+        this(magic, color, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/grimoire/" + magic.name().toLowerCase() + ".png"));
     }
 
     protected GrimoireBook(MagicType magic, int color, ResourceLocation icon) {
@@ -64,8 +66,33 @@ public abstract class GrimoireBook extends Skill {
         super(type);
         this.magic = magic;
         this.color = color;
-        this.icon = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/skill/grimoire/" + magic.name().toLowerCase() + ".png");
+        this.icon = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/grimoire/" + magic.name().toLowerCase() + ".png");
     }
+
+    // ---------------------------------------------------------------- 1.27.0: what a book calls itself (a merged book answers dynamically)
+    /** The magic this book casts RIGHT NOW: its fixed magic (the retired merged-magic skills answer a placeholder). */
+    public MagicType magicNow() { return magic; }
+
+    /** The id the fault guard and the profile registry know this book by: "FLAME", or "merged:flame+water" for a merged book. */
+    public String magicId() { return magic.name(); }
+
+    /** How the book names its magic in messages and chants. */
+    public String magicLabel() { return magic.displayName; }
+
+    /** The glow colour of this book's chant circle (a merged book blends its parents'). */
+    public int colorNow() { return color; }
+
+    /** 1.27.0: changes whenever the book's family pages change (a merged book whose definition changed); fixed for every other book, so their page list is built once. */
+    protected int pagesVersion() { return 0; }
+
+    /** 1.27.0: does this book get the universal pages (Devil Union, Summon, Store / Draw Weapon, Mana Strike / Zone, the wizard's spells)? Not the Forbidden book, not a merged book. */
+    protected boolean universalPages() { return !(this instanceof ForbiddenBook); }
+
+    /** 1.27.0: whose floating grimoire flips its pages when the player switches spell (null = any). */
+    protected MagicType summonMagic() { return this instanceof ForbiddenBook ? null : magic; }
+
+    /** Does learning this book hand over a physical grimoire item? (Not for a merged book: its parents' grimoires stay the keys.) */
+    protected boolean givesGrimoireItem() { return !(this instanceof ForbiddenBook); }
 
     /** The family's own pages, mode order (mode 0 = starter). */
     protected abstract List<BookPage> familyPages();
@@ -79,50 +106,106 @@ public abstract class GrimoireBook extends Skill {
 
     // ---------------------------------------------------------------- pages / modes
     public final List<BookPage> pages() {
-        if (all == null) {
-            List<BookPage> l = new ArrayList<>(familyPages());
+        int version = pagesVersion();
+        boolean fifteen = com.newuniverse.nusmp.book.pages15.Pages15.enabled();
+        boolean ultimate = com.newuniverse.nusmp.ultimate.UltimatePages.enabled();      // Ultimate Magic (ultimate.enabled): a book list is rebuilt when the setting flips
+        PageCache c = cache;
+        if (c == null || version != c.version() || fifteen != c.fifteen() || ultimate != c.ultimate()) {
+            List<BookPage> l = new ArrayList<>(familyAll());
             if (spiritElement() != null) {
                 l.add(BookPage.signature("spirit_dive", "Spirit Dive", GrimoireBook::spiritDive).withCooldown(0));
-                l.add(BookPage.signature("spirit_channeling", "Spirit Channeling", GrimoireBook::channel));
+                l.add(BookPage.signature("spirit_channeling", "Spirit Burst", GrimoireBook::channel));
             }
-            if (!(this instanceof ForbiddenBook)) l.add(BookPage.signature("devil_union", "Devil Union", GrimoireBook::devilUnion));
+            if (universalPages()) l.add(BookPage.signature("devil_union", "Devil Union", GrimoireBook::devilUnion));
             // base ability, last so every existing page keeps its mode number: free, instant, no chant
-            if (!(this instanceof ForbiddenBook)) l.add(new BookPage(SUMMON_ID, "Summon Grimoire", "Summon Grimoire", 0, 0, 0, (b, i, p, m) -> true));
-            if (!(this instanceof ForbiddenBook)) {                                 // 0.54: as in the show, a weapon goes back into the book and comes out again
+            if (universalPages()) l.add(new BookPage(SUMMON_ID, "Summon Grimoire", "Summon Grimoire", 0, 0, 0, (b, i, p, m) -> true));
+            if (universalPages()) {                                                 // 0.54: as in the show, a weapon goes back into the book and comes out again
                 l.add(new BookPage(STORE_ID, "Store Weapon", "Store Weapon", 0, 0, 0, (b, i, p, m) -> true));
                 l.add(new BookPage(DRAW_ID, "Draw Weapon", "Draw Weapon", 0, 0, 0, (b, i, p, m) -> true));
+                // 1.5.0: every magic is a combat magic: raw mana as a bolt, and the Mana Zone (appended last, so no mode number moves)
+                l.add(new BookPage(STRIKE_ID, "Mana Strike", "Mana Strike", 5, 100, 40, (b, i, p, m) -> com.newuniverse.nusmp.mana.ManaLaw.manaStrike(b, p)));
+                l.add(new BookPage(ZONE_ID, "Mana Zone", "Mana Zone", 0, 0, 0, (b, i, p, m) -> true));
+                l.addAll(SignatureSpell.pages());                                       // 1.16.0: the wizard's own spells, appended last
+                l.add(com.newuniverse.nusmp.mana.zone.ManaZoneActions.volleyPage());     // 1.99.0: the Mana Zone's offence and its pressurised space, appended after everything (late-game gate: see usable)
+                l.add(com.newuniverse.nusmp.mana.zone.ManaZoneActions.spacePage());
+                l.add(com.newuniverse.nusmp.mana.zone.TrueMagic.page());                 // 1.99.0: True Magic (Mana Method): the real element from a rune array, natural attributes only, same late-game gate
+                l.addAll(com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.pages());   // 3.0.0: the spirit control pages (Summon / Release, Combat Mode, the spirit's abilities), appended after everything; hidden unless a spirit of this magic answers the player
+                l.addAll(com.newuniverse.nusmp.mana.method.ManaMethodPages.pages());       // Mana Method: the Mana Method pages (Flame, Water, Wind, Earth and True Magic Rune), appended after the spirit pages; late-game gate, see usable
             }
-            all = l;
+            c = new PageCache(version, fifteen, ultimate, l);
+            cache = c;
         }
-        return all;
+        return c.pages();
     }
 
-    public int familyCount() { return familyPages().size(); }
+    public int familyCount() { return familyAll().size(); }
+
+    private record FamilyCache(List<BookPage> base, boolean fifteen, boolean ultimate, List<BookPage> all) {}
+    private volatile FamilyCache family;
+    /** The family's pages followed by the pages the character spell sets of the squad captains / Spade / Heart / Diamond / Seabed append to this book (book.CharacterPagesRest; the same list when none). */
+    private List<BookPage> familyAll() {
+        List<BookPage> f = familyPages();
+        boolean fifteen = com.newuniverse.nusmp.book.pages15.Pages15.enabled();      // server setting magic.pagesFifteen: false = the old lists
+        boolean ultimate = com.newuniverse.nusmp.ultimate.UltimatePages.enabled();
+        FamilyCache fc = family;
+        if (fc != null && fc.base() == f && fc.fifteen() == fifteen && fc.ultimate() == ultimate) return fc.all();
+        if (getRegistryName() == null) return f;
+        List<BookPage> built = com.newuniverse.nusmp.ultimate.UltimatePages.append(getRegistryName().getPath(), com.newuniverse.nusmp.book.pages15.Pages15.append(getRegistryName().getPath(), BasicPages.append(getRegistryName().getPath(), CharacterPagesRest.append(getRegistryName().getPath(), f))));      // Ultimate Magic (ultimate.UltimatePages): the Ultimate is the very last family page of its book; basic grimoires (docs/magic/basic_grimoires.md): the generic anime pages go next to last; the "15 spells for every grimoire" pages (book.pages15) go last of all
+        family = new FamilyCache(f, fifteen, ultimate, built);
+        return built;
+    }
 
     /**
      * Anything besides mastery, rank and race that a page waits for before it can open (0.34): character spells, Charmy's
      * Cotton / Food half. Null = nothing; otherwise who or what it waits for, shown to the player once.
      */
     public String pageBlock(ServerPlayer p, ManasSkillInstance inst, int mode) {
-        return CharacterSpells.block(this, page(mode), p);
+        String ultimateBlock = com.newuniverse.nusmp.ultimate.UltimatePages.block(this, page(mode), p, inst);      // Ultimate Magic: the late-game gate of its page
+        if (ultimateBlock != null) return ultimateBlock;
+        String block = CharacterSpells.block(this, page(mode), p);
+        return block != null ? block : com.newuniverse.nusmp.star.StarPages.block(this, page(mode), p);      // Star nodes: the new Star pages wait for the Grinberryall heir (docs/vfx_remake/star_ingame.md)
     }
     public BookPage page(int mode) { return mode >= 0 && mode < pages().size() ? pages().get(mode) : null; }
     private boolean isDive(int mode) { return page(mode) != null && (page(mode).id().equals("spirit_dive") || page(mode).id().equals("spirit_channeling")); }
-    private boolean isChannel(int mode) { return page(mode) != null && page(mode).id().equals("spirit_channeling"); }
     private boolean isUnion(int mode) { return page(mode) != null && page(mode).id().equals("devil_union"); }
     public static final String SUMMON_ID = "summon_grimoire";
     private boolean isSummon(int mode) { return page(mode) != null && page(mode).id().equals(SUMMON_ID); }
     /** 0.54: the last two pages of every grimoire: put the weapon in your hand back into the book, and draw a stored one (anim.WeaponStore). */
     public static final String STORE_ID = "store_weapon", DRAW_ID = "draw_weapon";
     private boolean isStore(int mode) { return page(mode) != null && page(mode).id().equals(STORE_ID); }
+    /** 1.5.0: the universal pages (mana.ManaLaw). */
+    public static final String STRIKE_ID = "mana_strike", ZONE_ID = "mana_zone";
+    private boolean isManaZone(int mode) { return page(mode) != null && page(mode).id().equals(ZONE_ID); }
+    /** 1.99.0: the Mana Zone page and the two pages that need it are LATE-GAME: not selectable, listed or castable until the gate (mana.zone.ManaZoneGate) is open. */
+    private boolean isZoneGated(int mode) {
+        BookPage pg = page(mode);
+        return pg != null && (pg.id().equals(ZONE_ID) || pg.id().equals(com.newuniverse.nusmp.mana.zone.ManaZoneActions.VOLLEY_ID) || pg.id().equals(com.newuniverse.nusmp.mana.zone.ManaZoneActions.SPACE_ID)
+                || pg.id().equals(com.newuniverse.nusmp.mana.zone.TrueMagic.ID));
+    }
+    /** The five Mana Method pages (mana.method.ManaMethodPages). */
+    private boolean isMethodPage(int mode) { return page(mode) != null && com.newuniverse.nusmp.mana.method.ManaMethodPages.isPage(page(mode).id()); }
+    /** 3.0.0: the two toggle pages of the spirit control plane (Summon / Release Spirit, Combat Mode) act on the key press; the ability pages are ordinary casts. */
+    private boolean isSpiritToggle(int mode) { return page(mode) != null && com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.isInstant(page(mode).id()); }
+    private boolean isSpiritPage(int mode) { return page(mode) != null && com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.isPage(page(mode).id()); }
     private boolean isDrawWeapon(int mode) { return page(mode) != null && page(mode).id().equals(DRAW_ID); }
-    /** Pages that act on the key press itself (no chant, no cost, no cooldown). */
-    private boolean instant(int mode) { return isSummon(mode) || isStore(mode) || isDrawWeapon(mode); }
+    /** Pages that act on the key press itself without magicule cost or a cooldown. */
+    private boolean instant(int mode) {
+        return isSummon(mode) || isStore(mode) || isDrawWeapon(mode) || isManaZone(mode) || isSpiritToggle(mode)
+                || this instanceof LegionBook && page(mode) != null && page(mode).id().equals(LegionBook.CHESSBOARD_ID);
+    }
 
-    public static boolean isUnlocked(ManasSkillInstance i, int mode) { return mode == 0 || (i.getOrCreateTag().getInt("Unlocked") & (1 << mode)) != 0; }
+    public static boolean isUnlocked(ManasSkillInstance i, int mode) {
+        return (mode == 0 || PageBits.has(i.getOrCreateTag(), PageBits.UNLOCKED, mode)) && !com.newuniverse.nusmp.charset.CharacterSets.hidden(i, mode);      // character spell sets: a page the bound character never used (or a signature spell, in the basic book) is not in the grimoire
+    }
 
     public static void unlock(ManasSkillInstance i, int mode) {
-        i.getOrCreateTag().putInt("Unlocked", i.getOrCreateTag().getInt("Unlocked") | (1 << mode));
+        PageBits.set(i.getOrCreateTag(), PageBits.UNLOCKED, mode);      // 64 bits: modes 32-63 live in "Unlocked2" (book.UnlockMask), so a 33rd page never aliases the first
+        i.markDirty();
+    }
+
+    /** Closes a page again (the devil's seal, a forbidden death): clears its bit in both ints. */
+    public static void relock(ManasSkillInstance i, int mode) {
+        PageBits.clear(i.getOrCreateTag(), PageBits.UNLOCKED, mode);
         i.markDirty();
     }
 
@@ -131,12 +214,21 @@ public abstract class GrimoireBook extends Skill {
         if (mode < familyCount()) return isUnlocked(i, mode);
         if (isDive(mode)) return e instanceof ServerPlayer p ? spiritGateOpen(p) : true;
         if (isUnion(mode)) return cover(i).isForbidden();
+        if (isMethodPage(mode)) return com.newuniverse.nusmp.mana.method.ManaMethodPages.usable(this, i, e, page(mode).id());      // Mana Method: the Mana Method pages: 3.8.0 the server setting manaMethod.access (mastery of this grimoire / the Rune State / the Mana Zone gate) and the user's own element; manaMethod.enabled
+        if (isZoneGated(mode)) return com.newuniverse.nusmp.mana.zone.ManaZoneManager.gateOpenFor(e);      // 1.99.0: before the instant-page rule below, which used to make the Mana Zone open to everyone
+        if (isSpiritPage(mode)) return com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.usable(this, i, e, page(mode).id());      // 3.0.0: shown only while a spirit of this book's magic answers the player (asked after the Mana Zone gate)
         if (instant(mode)) return true;
+        if (page(mode) != null && page(mode).id().equals(STRIKE_ID)) return true;      // 1.5.0: Mana Strike, in every grimoire
+        if (page(mode) != null && SignatureSpell.isSig(page(mode).id()))                // 1.16.0: the Signature Spell for every wizard, the born spells for a fused book
+            return page(mode).id().equals(SignatureSpell.SIG_ID) || SignatureSpell.fused(i);
         return false;
     }
 
     @Override public ResourceLocation getSkillIcon() { return icon; }
     @Override public int getModes(ManasSkillInstance instance) { return pages().size(); }
+
+    /** The instance names itself with the bound character in front of the magic ("Rades Spirito's Soul Corpse Magic"): see {@link GrimoireSkillInstance}. */
+    @Override public io.github.manasmods.tensura.ability.TensuraSkillInstance createDefaultInstance() { return new GrimoireSkillInstance(this); }
 
     @Override
     public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) {
@@ -147,7 +239,7 @@ public abstract class GrimoireBook extends Skill {
             if (usable(instance, entity, m)) { next = m; break; }
         }
         // switching spells while the grimoire is summoned flips its pages (server tells everyone watching)
-        if (next != mode && entity instanceof ServerPlayer sp) GrimoireSummon.onSpellSwitch(sp, this instanceof ForbiddenBook ? null : magic, reverse);
+        if (next != mode && entity instanceof ServerPlayer sp) GrimoireSummon.onSpellSwitch(sp, summonMagic(), reverse);
         return next;
     }
 
@@ -157,9 +249,12 @@ public abstract class GrimoireBook extends Skill {
     public Component getModeName(ManasSkillInstance instance, int mode) {
         BookPage p = page(mode);
         if (p == null) return Component.literal("?");
+        if (com.newuniverse.nusmp.charset.CharacterSets.hidden(instance, mode)) return Component.literal("-").withStyle(ChatFormatting.DARK_GRAY);      // character spell sets: not a page of this grimoire at all
         if (mode < familyCount() && !isUnlocked(instance, mode)) return Component.literal("Sealed Page").withStyle(ChatFormatting.DARK_GRAY);
+        if (mode >= familyCount() && !usable(instance, null, mode)) return Component.literal(com.newuniverse.nusmp.core.discovery.DiscoveryRules.QUESTION).withStyle(ChatFormatting.DARK_GRAY);   // 1.27.0: a base page that cannot be used yet stays hidden
         int cd = instance.getCoolDown(mode);   // ManasCore cooldowns are in seconds
-        return Component.literal(cd > 0 ? p.name() + " (" + cd + "s)" : p.name());
+        String shown = isSpiritPage(mode) ? com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.label(instance, p) : SignatureSpell.pageName(instance, p);      // 3.0.0: the spirit pages name themselves from the instance's SpiritUi tag                           // 1.16.0: a signature page shows the wizard's own spell name
+        return Component.literal(cd > 0 ? shown + " (" + cd + "s)" : shown);
     }
 
     // ---------------------------------------------------------------- cost & cast loop
@@ -167,93 +262,171 @@ public abstract class GrimoireBook extends Skill {
     public double getMagiculeCost(LivingEntity entity, ManasSkillInstance instance, int mode) {
         BookPage p = page(mode);
         if (p == null) return 0;
-        double c = BalanceLaw.cost(entity, p.costPercent(), p.costFloor()) * cover(instance).cost;
-        if (p.costPercent() <= 0 && p.costFloor() <= 0) return 0;                       // e.g. Anti-Magic costs nothing
-        if (instance.getOrCreateTag().getBoolean("ManaZone")) c *= 1.5;                   // Mana Zone costs more
-        if (cover(instance).kingdom == com.newuniverse.nusmp.blackclover.Kingdom.HEART && p.costPercent() >= 20) c *= 0.85; // Mana Method
-        if (entity instanceof ServerPlayer sp) c *= com.newuniverse.nusmp.item.MagicGear.costMult(sp) * (1 + ForbiddenMagic.manaTax(sp));
+        double pct = p.costPercent(), floor = p.costFloor();
+        if (com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.isAbilityPage(p.id())) { double[] sc = com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.cost(this, entity, p.id()); pct = sc[0]; floor = sc[1]; }      // 3.0.0: an ability page asks the price of the spirit's ability
+        double c = BalanceLaw.cost(entity, pct, floor) * cover(instance).cost * com.newuniverse.nusmp.grimoire.GrimoireLeafPower.costFactor(cover(instance)) * com.newuniverse.nusmp.grimoire.CanonLeaves.costFactor(cover(instance), entity);      // 4.84.0: a higher cover asks more mana; canon leaves: the level overreach and the devil's share (x1 when off)
+        if (pct <= 0 && floor <= 0) return 0;                       // e.g. Anti-Magic costs nothing
+        if (cover(instance).kingdom == com.newuniverse.nusmp.blackclover.Kingdom.HEART && pct >= 20) c *= 0.85; // Mana Method
+        if (entity instanceof ServerPlayer sp) c *= com.newuniverse.nusmp.item.MagicGear.costMult(sp) * (1 + ForbiddenMagic.manaTax(sp)) * com.newuniverse.nusmp.mana.ManaLaw.costMult(sp);   // 1.5.0
+        if (entity instanceof ServerPlayer mp && com.newuniverse.nusmp.mana.method.ManaMethodPages.isPage(p.id())) c *= com.newuniverse.nusmp.mana.method.ManaMethodPages.costFactor(mp, p.id(), mode);      // 3.6.0: a Mana Method page costs by the charge of the release that is being cast
+        if (entity instanceof ServerPlayer solomon) c = com.newuniverse.nusmp.entity.veldanava.skills.SolomonHooks.spellCost(solomon, c);      // 3.18.0: Solomon's Realm of Magic (free) and mastered Infinite Grimoire (half); unchanged for everyone else
         return c;
     }
 
     @Override public int getMaxHeldTime(ManasSkillInstance instance, LivingEntity entity) { return 200; }
 
-    public int castTicks(ManasSkillInstance i, LivingEntity e) { return i.isMastered(e) ? CAST_TICKS_MASTERED : CAST_TICKS; }
+    public int castTicks(ManasSkillInstance i, LivingEntity e) { return com.newuniverse.nusmp.entity.veldanava.skills.SolomonHooks.chantTicks(e, i.isMastered(e) ? CAST_TICKS_MASTERED : CAST_TICKS); }      // 3.18.0: Solomon's Infinite Grimoire / Realm of Magic shorten the chant (the base number for everyone else)
 
-    /** Summon Grimoire acts on the key press itself (no chant). Every other page is chanted in onHeld / cast in onRelease. */
+    /** Utility pages act on press; spell pages wait for release so the cast fires only after the key is let go. */
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int keyNumber, int mode) {
-        if (!instant(mode)) { super.onPressed(instance, entity, keyNumber, mode); return; }
         if (!(entity instanceof ServerPlayer p)) return;
-        if (isSummon(mode)) GrimoireSummon.toggle(p, this);
-        else if (isStore(mode)) com.newuniverse.nusmp.anim.WeaponStore.store(p, this, instance);
-        else com.newuniverse.nusmp.anim.WeaponStore.draw(p, this, instance);
+        if (!instant(mode)) {
+            instance.getOrCreateTag().putInt("ChargeMode", mode);
+            instance.getOrCreateTag().putInt("PressMode", mode + 1);      // 4.29.2: the page the key went down on (+1, 0 = none): scrolling to another page while the key is held must not cast on release
+            instance.getOrCreateTag().putInt("ChargeTicks", 0);
+            instance.markDirty();
+            if (CastHoldFx.pressed(instance, p.level().getGameTime()) && com.newuniverse.nusmp.firecast.FireCasting.chants(this, p, mode)) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.anim.CastAnim.CHANT);   // 1.27.0: a repeated press does not replay the chant (the fire styles: Mereoleona does not chant)
+        }
+        if (isSummon(mode)) { GrimoireSummon.toggle(p, this); return; }
+        if (isSpiritToggle(mode)) { com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.press(p, this, instance, page(mode).id()); return; }      // 3.0.0: Summon / Release Spirit and Combat Mode
+        if (isStore(mode)) { com.newuniverse.nusmp.anim.WeaponStore.store(p, this, instance); return; }
+        if (isDrawWeapon(mode)) { com.newuniverse.nusmp.anim.WeaponStore.draw(p, this, instance); return; }
+        if (isManaZone(mode)) {
+            boolean wasOn = com.newuniverse.nusmp.mana.ManaLaw.zoneActive(p);
+            if (com.newuniverse.nusmp.mana.ManaLaw.toggleZone(p) && !wasOn) com.newuniverse.nusmp.entity.zogratis.LuciusCapabilities.onManaZone(p);      // 1.45.0: switching the zone ON is a massive channel to the god-tier Lucius
+            return;
+        }
+        if (instant(mode)) {
+            if (this instanceof LegionBook && page(mode) != null && page(mode).id().equals(LegionBook.CHESSBOARD_ID))
+                LegionArts.toggleChessboard(p);
+            return;
+        }
     }
 
     @Override
     public boolean onHeld(ManasSkillInstance instance, LivingEntity entity, int heldTicks, int mode) {
         if (!(entity instanceof ServerPlayer p) || instant(mode)) return true;
-        int need = castTicks(instance, entity);
-        BookPage page = page(mode);
-        if (page == null) return true;
-        if (isChannel(mode)) {   // Spirit Channeling: a 0-100% gauge and an aura that grows and pulls
-            int gauge = Math.min(100, heldTicks);
-            if (usable(instance, entity, mode)) com.newuniverse.nusmp.multiverse.MasteryPages.onChanneling(p, instance, heldTicks);   // channeling trains mastery
-            if (heldTicks % 5 == 0) p.displayClientMessage(Component.literal("Spirit Channeling " + gauge + "%"
-                    + (gauge >= 100 ? "  CATACLYSM" : gauge >= 50 ? "  Spirit Nova" : gauge >= 25 ? "  Overdrive" : "")).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), true);
-            if (heldTicks % 10 == 0 && usable(instance, entity, mode)) {
-                double r = 2 + 6 * gauge / 100.0;
-                for (LivingEntity t : around(p, p.position(), r)) {
-                    t.setDeltaMovement(p.position().subtract(t.position()).normalize().scale(0.25));
-                    t.hurtMarked = true;
-                    hurt(instance, p, t, mode, 1.5f);
-                }
-                spiritFx(p, VfxShape.FX_SPIRIT_AURA, p.position(), p.position(), (float) (0.6 + gauge / 100.0), true);
-            }
-            return true;
-        }
-        if (heldTicks == 1) {
-            com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.anim.CastAnim.CHANT);          // 0.54: the chant pose
-            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.MANA_CHARGE, p, p.position().add(0, 1, 0), color, need * 2, 1f);
-            // 0.27: the floating spell card in front of the face is no longer shown (owner's request); the shape stays registered
-        }
-        if (heldTicks == need * 2 && !instance.getOrCreateTag().getBoolean("ManaZone")) {
-            instance.getOrCreateTag().putBoolean("ManaZone", true);
-            p.displayClientMessage(Component.literal("Mana Zone! " + page.name() + " overcharged (+25% size, +50% cost)").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), true);
-            VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.WIND_RING, p, p.position().add(0, 1, 0), color, 20, 1.2f);
-            com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.anim.CastAnim.MANA_ZONE);       // 0.54: the overcharge stance
-        } else if (heldTicks % 4 == 0 && heldTicks <= need) {
-            int pct = Math.min(100, heldTicks * 100 / need);
-            p.displayClientMessage(Component.literal("[" + stage(instance) + "] Chanting " + page.name() + "... " + pct + "%").withStyle(ChatFormatting.LIGHT_PURPLE), true);
-        }
+        int charge = Math.min(castTicks(instance, p), Math.max(0, heldTicks));
+        var held = instance.getOrCreateTag();
+        boolean changed = held.getInt("ChargeMode") != mode || held.getInt("ChargeTicks") != charge;      // guide P3 #14: a full charge held on sends nothing
+        held.putInt("ChargeMode", mode);
+        held.putInt("ChargeTicks", charge);
+        if (changed || !com.newuniverse.nusmp.NUConfig.gfDirtyOnChange()) instance.markDirty();
+        // 1.27.0: one continuous hold circle (start once, grow with the charge, keep-alive) instead of a new circle every 4 ticks; none for a page that cannot be cast
+        CastHoldFx.held(instance, p, colorNow(), charge, castTicks(instance, p), castReady(instance, p, mode));
+        if (magic == MagicType.SCALE) com.newuniverse.nusmp.scalecast.ScaleCastKit.onHeld(p);      // Scale casting: the Scale stays out while a page is held
+        if (com.newuniverse.nusmp.entity.zogratis.LuciusCapabilities.fightOn())          // 1.45.0: a heavy page held long enough is a massive channel to the god-tier Lucius
+            com.newuniverse.nusmp.entity.zogratis.LuciusCapabilities.onGrimoireHold(p, page(mode), charge, castTicks(instance, p), castReady(instance, p, mode));
+        com.newuniverse.nusmp.firecast.FireCasting.held(this, instance, p, heldTicks, mode);      // fire casting: Leopold's spiral winds while the key is held (nothing for every other caster)
+        if (isMethodPage(mode)) com.newuniverse.nusmp.mana.method.RuneHold.onHeld(this, instance, p, heldTicks, mode);      // 3.5.0: the Mana Method measures the hold (hold-to-charge)
         return true;
     }
 
     @Override
     public void onRelease(ManasSkillInstance instance, LivingEntity entity, int heldTicks, int keyNumber, int mode) {
         if (!(entity instanceof ServerPlayer player) || instant(mode)) return;
+        int pressed = instance.getOrCreateTag().getInt("PressMode");
+        instance.getOrCreateTag().putInt("PressMode", 0);
+        if (pressed != 0 && pressed - 1 != mode) {                                     // 4.29.2: the wheel changed the page during the hold: that release only ends the hold, it is not a cast
+            instance.getOrCreateTag().putInt("ChargeTicks", 0);
+            instance.markDirty();
+            CastHoldFx.released(instance, player, colorNow(), false, 0, 0f);
+            return;
+        }
+        if (com.newuniverse.nusmp.firecast.FireCasting.release(this, instance, player, heldTicks, mode)) return;      // fire casting: Mereoleona readies the page (the fists release it); Leopold fixes his spiral level
+        long now = player.level().getGameTime();
+        long pendingUntil = instance.getOrCreateTag().getLong("PendingCastUntil");
+        int charge = Math.min(castTicks(instance, player), Math.max(0, heldTicks));
+        float chargePower = charge / (float) castTicks(instance, player);
+        int windup = instance.isMastered(player) ? 4 : 7;
+        // 1.27.0: the hold circle ends (or a tap gets its one release circle) even when an earlier cast is still winding up; none for a page that cannot be cast
+        CastHoldFx.released(instance, player, colorNow(), pendingUntil <= now && castReady(instance, player, mode), windup, chargePower);
+        if (com.newuniverse.nusmp.entity.zogratis.LuciusCapabilities.fightOn())          // 1.45.0: releasing a heavy page that was held long enough is a launched devastating attack
+            com.newuniverse.nusmp.entity.zogratis.LuciusCapabilities.onGrimoireRelease(player, page(mode), charge, castTicks(instance, player), castReady(instance, player, mode));
+        if (pendingUntil > now) return;
+        if (isMethodPage(mode)) com.newuniverse.nusmp.mana.method.RuneHold.onRelease(this, instance, player, mode, heldTicks);      // 3.5.0: the Mana Method keeps the charge of this release for the cast that follows
+        long castAt = now + windup;
+        instance.getOrCreateTag().putLong("PendingCastUntil", castAt);
+        instance.getOrCreateTag().putFloat("MagicBuildUp", chargePower);
+        instance.getOrCreateTag().putLong("MagicBuildUpUntil", castAt + 60);
+        instance.getOrCreateTag().putInt("ChargeTicks", 0);
+        instance.markDirty();
+        com.newuniverse.nusmp.anim.CastAnim.play(player, com.newuniverse.nusmp.anim.CastAnim.CHANT);        // (the client ignores it while the chant already plays)
+        SpellRuntime.later(player.serverLevel(), windup, () -> {
+            if (instance.getOrCreateTag().getLong("PendingCastUntil") != castAt) return;
+            instance.getOrCreateTag().putLong("PendingCastUntil", 0);
+            instance.markDirty();
+            com.newuniverse.nusmp.anim.CastAnim.stop(player);
+            if (player.isAlive()) castPage(instance, player, mode);
+        });
+    }
+
+    /** 1.27.0: whether castPage would get past its checks right now (no side effects): the circles of a held key are only shown for a page that can be cast. */
+    private boolean castReady(ManasSkillInstance instance, ServerPlayer player, int mode) {
+        return castReadyBase(instance, player, mode) && com.newuniverse.nusmp.firecast.FireCasting.ready(this, player, mode);      // fire casting: no hold circle for a page the style would refuse (Magna without the bat, Mereoleona's fists)
+    }
+
+    private boolean castReadyBase(ManasSkillInstance instance, ServerPlayer player, int mode) {
+        BookPage p = page(mode);
+        if (p == null) return false;
+        if (com.newuniverse.nusmp.entity.zogratis.SpellSeal.sealed(player) || !usable(instance, player, mode) || !holdingBook(player)) return false;
+        if (p.weaponTag() != null && !com.newuniverse.nusmp.item.WeaponMagicHelper.holdsAny(player, p.weaponTag())) return false;
+        if (player.getPersistentData().getLong("nusmp_sealed_until") > player.level().getGameTime()) return false;
+        return !instance.onCoolDown(mode);
+    }
+
+    /** Fire casting: whether the page could be cast right now (the hold's check), for the styles in {@code firecast}. */
+    public boolean chargeReady(ManasSkillInstance instance, ServerPlayer player, int mode) { return castReadyBase(instance, player, mode); }
+
+    /** Fire casting: casts the page the way a key release does (cost, cooldown, mastery, animation), for a style that releases it itself (Mereoleona's finisher punch). */
+    public void castFromStyle(ManasSkillInstance instance, ServerPlayer player, int mode) { castPage(instance, player, mode); }
+
+    private void castPage(ManasSkillInstance instance, ServerPlayer player, int mode) {
         BookPage p = page(mode);
         if (p == null) return;
-        if (heldTicks < castTicks(instance, entity)) { fail(player, "The chant broke off."); instance.getOrCreateTag().putBoolean("ManaZone", false); return; }   // fail() plays the flinch
-        instance.getOrCreateTag().putInt("HeldTicks", heldTicks);
-        if (!usable(instance, entity, mode)) { fail(player, "That page is still sealed."); return; }
-        if (!holdingBook(player)) { fail(player, "Your pages are sealed shut. Summon your " + magic.displayName + " grimoire first (Summon Grimoire)."); return; }
+        if (com.newuniverse.nusmp.entity.zogratis.SpellSeal.sealed(player)) { fail(player, com.newuniverse.nusmp.entity.zogratis.SpellSeal.MESSAGE); return; }   // 1.20.0: Spatial Mana Domination
+        if (!usable(instance, player, mode)) { fail(player, "That page is still sealed."); return; }
+        if (!holdingBook(player)) { fail(player, "Your pages are sealed shut. Summon your " + magicLabel() + " grimoire first (Summon Grimoire)."); return; }
+        if (p.weaponTag() != null && !com.newuniverse.nusmp.item.WeaponMagicHelper.holdsAny(player, p.weaponTag())) {
+            fail(player, "You must hold the required weapon to cast " + p.name() + ".");
+            return;
+        }
         if (player.getPersistentData().getLong("nusmp_sealed_until") > player.level().getGameTime()) { fail(player, "Your grimoire has been sealed!"); return; }
+        String styleRefusal = com.newuniverse.nusmp.firecast.FireCasting.refuse(this, player, mode);      // fire casting: Magna needs his bat (nothing for every other caster)
+        if (styleRefusal != null) { fail(player, styleRefusal); return; }
+        if (ArmourCast.beforeCast(player, this, instance, p.id())) return;      // 1.99.0: the armour page of a worn armour only takes it off (free, no cooldown, no spell)
         if (instance.onCoolDown(mode)) { fail(player, p.name() + " is recharging (" + instance.getCoolDown(mode) + "s)."); return; }
-        if (EnergyHelper.isOutOfEnergy(entity, instance, mode)) return;   // Tensura checks and spends
-        if (!p.cast().cast(this, instance, player, mode)) { com.newuniverse.nusmp.anim.CastAnim.play(player, com.newuniverse.nusmp.anim.CastAnim.FAIL); return; }
-        com.newuniverse.nusmp.anim.CastAnim.play(player, com.newuniverse.nusmp.anim.CastAnim.releaseFor(p));   // 0.54: the release body animation
+        // 1.27.0: a magic whose code faulted is on a short recovery cooldown (checked BEFORE any mana is spent), and its cast runs
+        // inside SafeCast: an exception in one magic's spell or effect code can not crash the server tick (core.magic.profile.SafeCast)
+        long gameTime = player.level().getGameTime();
+        if (com.newuniverse.nusmp.core.magic.profile.SafeCast.blocked(magicId(), gameTime)) {
+            fail(player, magicLabel() + " is recovering (" + (com.newuniverse.nusmp.core.magic.profile.SafeCast.ticksLeft(magicId(), gameTime) + 19) / 20 + "s).");
+            return;
+        }
+        instance.getOrCreateTag().putBoolean("ManaZone", false);
+        if (com.newuniverse.nusmp.NUConfig.gfCastEvent() && net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new GrimoireCastEvent.Pre(this, player, instance, p, mode)).isCanceled()) return;      // guide P2 #6: a listener may refuse the cast before it is paid
+        if (EnergyHelper.isOutOfEnergy(player, instance, mode)) return;
+        com.newuniverse.nusmp.labyrinth.mega.flow.FlowCasts.beforeCast(player, magicId(), p.id());      // 1.55.0: the Rukh flow: this tick's damage comes from this page
+        // Mana Zone upgrade: with a zone open and an aim sent, ZoneCast.around casts the page from the zone, at the aimed point (the plain cast when there is none)
+        if (!com.newuniverse.nusmp.core.magic.profile.SafeCast.run(magicId(), gameTime, player, () -> com.newuniverse.nusmp.mana.zone.ZoneCast.around(player, mode, p.id(), () -> com.newuniverse.nusmp.sylph.SylphCasting.run(this, p, player, mode, () -> com.newuniverse.nusmp.undine.UndineCasting.run(this, p, instance, player, mode))))) { com.newuniverse.nusmp.anim.CastAnim.play(player, com.newuniverse.nusmp.anim.CastAnim.FAIL); return; }
+        ArmourCast.afterCast(player, this, instance, p.id(), mode);      // 1.99.0: only an armour page equips; every other page leaves the armour layer alone (book.ArmourPolicy)
+        MagicType castMagic = magicNow();
+        if (castMagic == MagicType.SCALE) com.newuniverse.nusmp.scalecast.ScaleCastKit.onCast(player);      // Scale casting (docs/magic/scale_casting.md): the floating Scale weighs the foe, the weighing animation starts
+        String clip = castMagic == MagicType.KEY ? com.newuniverse.nusmp.anim.CastAnim.KEY_TURN
+                : castMagic == MagicType.DICE || castMagic == MagicType.GAME ? com.newuniverse.nusmp.anim.CastAnim.DICE_TOSS
+                : com.newuniverse.nusmp.ultimate.UltimateManager.pageClip(player, p.id(), com.newuniverse.nusmp.anim.CastAnim.releaseFor(p));      // Ultimate Magic: the cast that just began keeps the wind-up pose of the caster's kingdom
+        String styledClip = com.newuniverse.nusmp.firecast.FireCasting.releaseClip(this, player, mode, clip);      // fire casting: the style's own release clip (the bat swing started at the toss)
+        if (styledClip != null) com.newuniverse.nusmp.anim.CastAnim.play(player, styledClip);
         shout(player, p.incantation());
         if (p.cooldown() > 0) {
-            int ticks = (int) (p.cooldown() * com.newuniverse.nusmp.item.MagicGear.cooldownMult(player) * com.newuniverse.nusmp.NUGameRules.spellCooldown(player.level()));   // 0.48: 40% shorter by default
+            int ticks = (int) (p.cooldown() * com.newuniverse.nusmp.mana.ManaLaw.cooldownMult(player) * com.newuniverse.nusmp.item.MagicGear.cooldownMult(player) * com.newuniverse.nusmp.NUGameRules.spellCooldown(player.level()));   // 0.48: 40% shorter by default
             instance.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(ticks), mode);
         }
-        addMasteryPoint(instance, entity);
-        instance.getOrCreateTag().putInt("LastMode", mode);
-        instance.getOrCreateTag().putBoolean("ManaZone", false);
-        com.newuniverse.nusmp.item.MagicGear.onCast(player);
-        com.newuniverse.nusmp.multiverse.SecretQuests.onCast(player);              // 0.39: secret quest progress
-        DreamWorld.onCast(player, magic);                                         // 0.41: Spatial / Time / Anti-Magic / Dream tear a dream open
-        MirrorWorks.echo(player);                                                 // 0.42: Real Doubles cast with you
+        addMasteryPoint(instance, player);
+        com.newuniverse.nusmp.grimoire.CanonLeaves.afterCast(player, cover(instance));      // canon leaves: a five-leaf or higher cover's devil takes a little health when the cast leaves the mana low
+        if (com.newuniverse.nusmp.NUConfig.gfCastEvent()) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new GrimoireCastEvent.Post(this, player, instance, p, mode));      // guide P2 #6: the features that follow a cast listen (GrimoireCastListeners)
+        else GrimoireCastListeners.afterCast(this, player, instance, p, mode);      // the old direct calls (SERVER guide_fixes.grimoireCastEvent = false)
         exhaustion(player);
         instance.markDirty();
     }
@@ -265,7 +438,12 @@ public abstract class GrimoireBook extends Skill {
     /** Spirit Dive makes this book's spells 20% bigger. */
     public static float size(ManasSkillInstance i, LivingEntity e) {
         float s = e.level().getGameTime() < i.getOrCreateTag().getLong("DiveUntil") ? 1.2f : 1f;
-        return i.getOrCreateTag().getBoolean("ManaZone") ? s * 1.25f : s;   // Mana Zone: overcharged chant
+        return s * buildUpMultiplier(i, e) * (float) com.newuniverse.nusmp.firecast.FireCasting.sizeMult(e);      // fire casting: Leopold's charged spiral (1 for every other caster)
+    }
+
+    private static float buildUpMultiplier(ManasSkillInstance instance, LivingEntity entity) {
+        if (entity.level().getGameTime() > instance.getOrCreateTag().getLong("MagicBuildUpUntil")) return 1f;
+        return 1f + Math.max(0f, Math.min(1f, instance.getOrCreateTag().getFloat("MagicBuildUp"))) * 0.2f;
     }
     public static boolean inUnion(ManasSkillInstance i, LivingEntity e) { return inDevilState(e); }
 
@@ -285,16 +463,40 @@ public abstract class GrimoireBook extends Skill {
     /** 0.45: {@link #hurt} through a chosen Tensura damage type (Dice elements, Light), same multipliers. */
     public void hurtAs(ManasSkillInstance i, ServerPlayer caster, LivingEntity target, int mode, float raw, ResourceKey<DamageType> type) {
         if (target == caster || target.isAlliedTo(caster)) return;
-        float r = raw * (float) cover(i).damage * (inUnion(i, caster) ? 1.1f : 1f)
-                * (float) com.newuniverse.nusmp.item.MagicGear.damageMult(caster, magic);
+        float dealt = pageDamage(i, caster, target, mode, raw);
+        target.hurt(createSource(i, caster, type, mode), dealt);
+    }
+
+    /**
+     * Guide P2 #7: the one multiplier block of {@link #hurtAs} and {@link #hurtDirect} (they used to carry identical copies): the cover, Devil Union, the build-up, fire casting, a worn armour of this
+     * magic, the magic gear, the Dark / Shadow bonus against devils, the grimoire buff, then the balance law and its caps. Remembers the hit for Copy Memory. The amount is unchanged.
+     */
+    private float pageDamage(ManasSkillInstance i, ServerPlayer caster, LivingEntity target, int mode, float raw) {
+        float r = raw * (float) cover(i).damage * (float) com.newuniverse.nusmp.grimoire.GrimoireLeafPower.factor(cover(i)) * (inUnion(i, caster) ? 1.1f : 1f)     // 4.83.0: leaf power, the cover changes the power a lot
+                * buildUpMultiplier(i, caster) * (float) com.newuniverse.nusmp.firecast.FireCasting.damageMult(caster)      // fire casting: Leopold's charged spiral (1 for every other caster)
+                * ArmourState.spellBoost(caster, magic)                                       // 1.99.0: a worn armour of this magic lends the spell half of its attack bonus (it never equips)
+                * (float) com.newuniverse.nusmp.item.MagicGear.damageMult(caster, magic)
+                * (float) com.newuniverse.nusmp.grimoire.CanonLeaves.hitFactor(cover(i), caster);      // canon leaves: the luck cover's lucky hit and the mastery bonus (x1 when off)
         // Dark Magic is Arcane Stage: strong against devils and devil-tainted mages.
         if ((magic == MagicType.DARK || magic == MagicType.SHADOW) && (inDevilState(target)
                 || (target instanceof ServerPlayer tp && GrimoirePages.grimoireOf(tp).map(g -> cover(g).isForbidden()).orElse(false)))) r *= 1.25f;
+        r *= BalanceLaw.grimoireMult();      // 3.90: the grimoire buff (SERVER grimoireDamageMultiplier); the late-game scaling comes once, inside BalanceLaw.damage
         com.newuniverse.nusmp.blackclover.CopyMemory.remember(target, this, mode);
-        target.hurt(createSource(i, caster, type, mode), BalanceLaw.damage(caster, target, r, masteryFrac(i)));
+        return BalanceLaw.damage(caster, target, r, masteryFrac(i));
+    }
+
+    /**
+     * 3.5.0 (Mana Method, True Magic): {@link #hurtAs} through a ready-made damage source (a vanilla physical / environmental type attributed to the caster) instead of a Tensura magic type.
+     * The multipliers and the balance law's caps are the same as {@link #hurtAs}; only the damage type differs. Returns whether the target took the damage.
+     */
+    public boolean hurtDirect(ManasSkillInstance i, ServerPlayer caster, LivingEntity target, int mode, float raw, net.minecraft.world.damagesource.DamageSource source) {
+        if (target == caster || target.isAlliedTo(caster)) return false;
+        return target.hurt(source, pageDamage(i, caster, target, mode, raw));
     }
 
     public static LivingEntity target(ServerPlayer p, double range) {
+        LivingEntity zoneTarget = com.newuniverse.nusmp.mana.zone.ZoneCast.targetOverride(p);      // Mana Zone upgrade: the foe the caster aimed at inside the zone
+        if (zoneTarget != null) return zoneTarget;
         Vec3 start = p.getEyePosition(), end = start.add(p.getViewVector(1f).scale(range));
         HitResult wall = p.level().clip(new net.minecraft.world.level.ClipContext(start, end,
                 net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
@@ -305,7 +507,10 @@ public abstract class GrimoireBook extends Skill {
     }
 
     /** Point under the crosshair (block hit or max range). */
-    public static Vec3 aim(ServerPlayer p, double range) { return p.pick(range, 1f, false).getLocation(); }
+    public static Vec3 aim(ServerPlayer p, double range) {
+        Vec3 zoneAim = com.newuniverse.nusmp.mana.zone.ZoneCast.aimOverride(p);      // Mana Zone upgrade: the point aimed at inside the zone
+        return zoneAim != null ? zoneAim : p.pick(range, 1f, false).getLocation();
+    }
 
     public static List<LivingEntity> around(ServerPlayer p, Vec3 c, double r) {
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r),
@@ -314,6 +519,7 @@ public abstract class GrimoireBook extends Skill {
 
     /** Entities within 'width' of the segment a->b. */
     public static List<LivingEntity> along(ServerPlayer p, Vec3 a, Vec3 b, double width) {
+        a = com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, a);      // Mana Zone upgrade: a beam that starts at the hand starts at the zone-cast origin
         List<LivingEntity> out = new ArrayList<>();
         Vec3 ab = b.subtract(a);
         double len2 = Math.max(1e-6, ab.lengthSqr());
@@ -335,7 +541,7 @@ public abstract class GrimoireBook extends Skill {
 
     // ---------------------------------------------------------------- VFX helpers
     public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
-        VfxSpawn.send(p.serverLevel(), shape, from, to, color, ticks, power);
+        VfxSpawn.send(p.serverLevel(), shape, com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power);      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
     }
 
     /** Spinning magic circle under the caster in this book's color (every cast). */
@@ -365,16 +571,25 @@ public abstract class GrimoireBook extends Skill {
         Element el = spiritElement();
         if (el == null) return false;
         var spirit = TensuraStorages.getSpiritFrom(p);
-        if (spirit == null || spirit.getSpiritLevel(el) != SpiritualMagic.SpiritLevel.LORD) return false;
+        if (SpiritDiveConfig.requireLord() && (spirit == null || spirit.getSpiritLevel(el) != SpiritualMagic.SpiritLevel.LORD)) return false;   // 4.99.0: the Lord level is only required with spiritDive.requireLordLevel
         var owner = SpiritSlots.get(p.getServer()).owner(spiritName());
         return owner == null || owner.equals(p.getUUID());
     }
 
     /** 0.38: the transformation armour this book's Spirit Dive puts on (null = none): Sylph's wind, Salamander's fire. */
     public com.newuniverse.nusmp.blackclover.ModeArmor.Mode diveArmor() {
+        if (SpiritDivePieces.LOOK) return null;                    // 1.99.0: the four dives draw Aura.SPIRIT_DIVE (client.aura.SpiritDiveAura); the older overlays below stay registered
         if (this instanceof WindBook) return com.newuniverse.nusmp.blackclover.ModeArmor.Mode.WIND_SPIRIT_DIVE;
         if (this instanceof FireBook) return com.newuniverse.nusmp.blackclover.ModeArmor.Mode.FIRE_SPIRIT_DIVE;
+        if (this instanceof WaterBook) return com.newuniverse.nusmp.blackclover.ModeArmor.Mode.VALKYRIE;       // 1.99.0: Noelle's Valkyrie plates and avian water wings are Undine's dive
         return null;
+    }
+
+    /** 1.99.0: the mode number of the Spirit Dive page of this book, or -1. */
+    private int diveIndex() {
+        List<BookPage> l = pages();
+        for (int k = 0; k < l.size(); k++) if (SpiritDiveForm.PAGE.equals(l.get(k).id())) return k;
+        return -1;
     }
 
     private static boolean spiritDive(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
@@ -383,10 +598,12 @@ public abstract class GrimoireBook extends Skill {
             i.getOrCreateTag().putLong("DiveUntil", now);
             i.setCoolDown(60, mode);                                   // seconds
             if (b.diveArmor() != null) com.newuniverse.nusmp.blackclover.ModeArmor.stop(p, b.diveArmor());
+            SpiritDiveForm.end(p, b);                                  // 1.99.0: the form's stats and its look go with the dive
             return false;
         }
         if (!SpiritBond.willAnswer(p)) { fail(p, b.spiritName() + " will not answer you. Earn back its trust."); return false; }
         SpiritSlots slots = SpiritSlots.get(p.getServer());
+        if (!p.getUUID().equals(slots.owner(b.spiritName())) && com.newuniverse.nusmp.relics.djinn.Bonds.refuse(p, com.newuniverse.nusmp.relics.djinn.Bonds.Kind.SPIRIT, "a spirit bond")) return false;   // 1.24.0: one bond
         if (slots.owner(b.spiritName()) == null && !com.newuniverse.nusmp.item.MagicGear.consumeSpiritCharm(p)) {
             fail(p, "You need a Spirit Charm to reach " + b.spiritName() + " the first time.");
             return false;
@@ -400,7 +617,8 @@ public abstract class GrimoireBook extends Skill {
         SpiritBond.heavyUse(p);
         i.getOrCreateTag().putLong("DiveUntil", now + 160);
         if (b.diveArmor() != null) com.newuniverse.nusmp.blackclover.ModeArmor.start(p, b.diveArmor(), 160);   // 0.38: the Spirit Dive armour overlay
-        i.setCoolDown(8 + 60, mode);                                  // seconds: 8 s dive + 60 s spirit lock
+        SpiritDiveForm.begin(p, b, i);                                // 1.99.0: the dive is a FORM (stats, ambient intake, held while the upkeep is paid; book.ArmourPolicy)
+        i.setCoolDown(3, mode);                                       // seconds: long enough not to end the dive by accident; the 60 s spirit lock starts when the dive ends (recast or upkeep failure)
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SPIRIT_AURA, p, p.position().add(0, 1, 0), b.color, 160, 1.0F);
         p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(p.getName().getString() + " dives with " + b.spiritName() + "!")
                 .withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD), false);
@@ -411,8 +629,7 @@ public abstract class GrimoireBook extends Skill {
     /** Spirit Channeling release: 25%+ Overdrive dash, 50%+ Spirit Nova, 100% Spirit Sovereign's Cataclysm. */
     private static boolean channel(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         if (!SpiritBond.willAnswer(p)) { fail(p, b.spiritName() + " will not answer you."); return false; }
-        int gauge = Math.min(100, i.getOrCreateTag().getInt("HeldTicks"));
-        if (gauge < 25) { fail(p, "The spirit energy disperses (" + gauge + "%)."); return false; }
+        int gauge = 50;
         SpiritBond.heavyUse(p);
         net.minecraft.world.phys.Vec3 eye = p.getEyePosition(), from = p.position();
         if (gauge < 50) {          // Elemental Overdrive: a dash cloaked in the element
@@ -437,7 +654,7 @@ public abstract class GrimoireBook extends Skill {
             i.getOrCreateTag().putLong("CataclysmUntil", p.level().getGameTime() + 120);
             p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED, 120, 2));
             com.newuniverse.nusmp.blackclover.TimedModifiers.apply(p, net.minecraft.world.entity.ai.attributes.Attributes.KNOCKBACK_RESISTANCE,
-                    ResourceLocation.fromNamespaceAndPath("nusmp", "cataclysm_kb"), 1.0, 120);
+                    ResourceLocation.fromNamespaceAndPath("anime_multiverse", "cataclysm_kb"), 1.0, 120);
             b.spiritFx(p, VfxShape.FX_SPIRIT_CATACLYSM, from, from, 1.2f, true);
             SpellRuntime.zone(p.serverLevel(), 120, 10, age -> {
                 for (LivingEntity t : around(p, p.position(), 4 * size(i, p))) b.hurt(i, p, t, mode, 6f);
@@ -449,8 +666,10 @@ public abstract class GrimoireBook extends Skill {
     }
 
     private static boolean devilUnion(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        if (p.hasEffect(com.newuniverse.nusmp.entity.zogratis.ZogratisEffects.PURIFIED)) { fail(p, "Lucius's Soul Purge has stripped your devil's power for now."); return false; }   // 1.20.0
         startDevilState(p, 160);
         p.getPersistentData().putString("nusmp_devil_src", "union");
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "devil.union");
         p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(p.getName().getString() + " has entered Devil Union.")
                 .withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.DEVIL_CIRCLE, p, p.position().add(0, 1, 0), 0xFFB01010, 40, 2.0F);
@@ -476,12 +695,19 @@ public abstract class GrimoireBook extends Skill {
         long last = stamp.getLong("SecondAt");
         if (last <= now && now - last < 20) return;
         stamp.putLong("SecondAt", now);
+        if (this instanceof LegionBook) LegionArts.updateChessboard(i, p);
         // Spirit Dive upkeep: magicule each second; ends if the Lord contract is lost.
-        if (now < i.getOrCreateTag().getLong("DiveUntil")) {
-            if (!spiritGateOpen(p) || !drain(p, EnergyHelper.getMaxMagicule(p) * 0.02)) {
+        if (now < i.getOrCreateTag().getLong("DiveUntil") && !com.newuniverse.nusmp.relics.Severance.isSevered(p)) {      // 1.45.0: severed, the upkeep waits (nothing is drained, nothing ends)
+            SpiritDiveUpkeep.Verdict verdict = diveVerdict(p);      // one decision (book.SpiritDiveUpkeep): the gate, then the pay (a creative player pays nothing)
+            if (verdict != SpiritDiveUpkeep.Verdict.HOLD) {
+                org.slf4j.LoggerFactory.getLogger("anime_multiverse").info("anime_multiverse spirit dive ended: {} ({}, creative={})", verdict.reason(), p.getGameProfile().getName(), p.isCreative());
                 i.getOrCreateTag().putLong("DiveUntil", now);
                 if (diveArmor() != null) com.newuniverse.nusmp.blackclover.ModeArmor.stop(p, diveArmor());
+                SpiritDiveForm.end(p, this);
+                if (diveIndex() >= 0) i.setCoolDown(60, diveIndex());     // 1.99.0: the spirit lock starts when the dive ends
                 fail(p, "The spirit slips away.");
+            } else {
+                SpiritDiveForm.second(p, this, i, now);                    // 1.99.0: the ambient intake, and the dive held while the upkeep is paid
             }
         }
         // Devil Union: HP drain; at the price floor it ends and you're stunned 2 s.
@@ -495,6 +721,7 @@ public abstract class GrimoireBook extends Skill {
             }
         }
         manaSense(p);
+        com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.sync(this, i, p);      // 3.0.0: the SpiritUi tag that names the spirit pages (only a change is written)
         tickBook(i, p);
     }
 
@@ -502,11 +729,35 @@ public abstract class GrimoireBook extends Skill {
     protected void tickBook(ManasSkillInstance i, ServerPlayer p) {}
 
     /** Every second: each grimoire book the player has gets its upkeep (see {@link #second}). */
+    private static final com.newuniverse.nusmp.perf.PerfProbe.Section PROBE_S_BOOK_GRIMOIRE = com.newuniverse.nusmp.perf.PerfProbe.section("s.book.grimoire");   // 1.99.0: performance probe (off by default: one flag read)
+
     public static void onPlayerTick(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
-        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 3) return;
+        long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
+        try {
+            onPlayerTick0(e);
+        } finally {
+            com.newuniverse.nusmp.perf.PerfProbe.end(PROBE_S_BOOK_GRIMOIRE, t0);
+        }
+    }
+
+    private static void onPlayerTick0(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p)) return;
         var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        if (p.tickCount % 10 == 3) {
+            skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.BOOK_LEGION.getId())
+                    .ifPresent(i -> LegionArts.updateChessboard(i, p));
+        }
+        if (p.tickCount % 20 != 3) return;
         for (var h : com.newuniverse.nusmp.skill.NUSkills.BOOKS)
             skills.getSkill(h.getId()).ifPresent(i -> { if (i.getSkill() instanceof GrimoireBook b) b.second(i, p); });
+    }
+
+    /** The upkeep of this second: HOLD (the magicules are paid) or the reason the dive ends. */
+    private SpiritDiveUpkeep.Verdict diveVerdict(ServerPlayer p) {
+        if (!spiritGateOpen(p)) return SpiritDiveUpkeep.Verdict.GATE_CLOSED;
+        double need = SpiritDiveUpkeep.cost(EnergyHelper.getMaxMagicule(p));
+        if (p.isCreative() || need <= 0.0) return SpiritDiveUpkeep.Verdict.HOLD;
+        return drain(p, need) ? SpiritDiveUpkeep.Verdict.HOLD : SpiritDiveUpkeep.Verdict.NO_MAGICULE;
     }
 
     private static boolean drain(ServerPlayer p, double amount) {
@@ -525,16 +776,7 @@ public abstract class GrimoireBook extends Skill {
     }
 
     /** Spending your mana to nearly nothing exhausts you (Black Clover: empty mana = collapse). */
-    private static void exhaustion(ServerPlayer p) {
-        var ex = TensuraStorages.getExistenceFrom(p);
-        if (ex == null) return;
-        if (ex.getMagicule() < EnergyHelper.getMaxMagicule(p) * 0.05) {
-            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
-            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WEAKNESS, 100, 1));
-            p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DIG_SLOWDOWN, 100, 1));
-            p.displayClientMessage(Component.literal("Your mana is spent. Exhaustion takes you.").withStyle(ChatFormatting.GRAY), true);
-        }
-    }
+    private static void exhaustion(ServerPlayer p) { com.newuniverse.nusmp.mana.ManaLaw.exhaust(p); }   // 1.5.0: mana is life force (mana.ManaLaw)
 
     /** Mana Skin: while you hold at least half your magicule, incoming damage is reduced 10%. */
     @Override
@@ -578,7 +820,7 @@ public abstract class GrimoireBook extends Skill {
     @Override
     public void onLearnSkill(ManasSkillInstance instance, LivingEntity entity) {
         super.onLearnSkill(instance, entity);
-        if (entity instanceof ServerPlayer p && !(this instanceof ForbiddenBook)) GrimoireKeeper.ensureGrimoire(p, this, instance);
+        if (entity instanceof ServerPlayer p && givesGrimoireItem()) GrimoireKeeper.ensureGrimoire(p, this, instance);
     }
 
     // ---------------------------------------------------------------- misc
@@ -587,7 +829,7 @@ public abstract class GrimoireBook extends Skill {
      * it on the hotbar, is not enough. The Anti-Magic exception: the Anti-Magic Lord's Black Form toggle and the demon swords work
      * without a summoned book (they are the swords drawn from it), but the Anti-Magic book's pages still need it out.
      */
-    private boolean holdingBook(ServerPlayer p) {
+    protected boolean holdingBook(ServerPlayer p) {
         return GrimoireSummon.isFloating(p, this instanceof ForbiddenBook ? null : magic);
     }
 
@@ -597,7 +839,8 @@ public abstract class GrimoireBook extends Skill {
     }
 
     private void shout(ServerPlayer p, String incantation) {
-        Component line = Component.literal(magic.displayName + ": " + incantation + "!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+        String label = com.newuniverse.nusmp.grimoire.CanonNaming.named(CanonSkillSync.canonOf(p, magic.name()), magicLabel());     // the character's name in front of the magic
+        Component line = Component.literal(label + ": " + incantation + "!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
         for (ServerPlayer other : p.serverLevel().players()) if (other.distanceToSqr(p) < 32 * 32) other.displayClientMessage(line, true);
     }
 

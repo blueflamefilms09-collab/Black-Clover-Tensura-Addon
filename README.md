@@ -1,55 +1,55 @@
-# Multiverse of Anime in Tensura
+# Anime Multiverse (Multiverse of Anime in Tensura)
 
-(internal mod id: `nusmp` - kept so existing skills and saves keep working)
+(mod id: `anime_multiverse`; up to 3.83.9 it was `nusmp` - old worlds, skills and commands still work, see CHANGELOG 3.84.0)
 
 Custom Tensura: Reincarnated skills for NeoForge 1.21.1.
 
 | Skill | ID | Modes |
 |---|---|---|
-| Summoner (Allen / Hell Mode) | `nusmp:summoner` | Beast Card, Stone Card, Recall |
-| Faith (skill bestowal) | `nusmp:faith` | Bestow, Pray, Check Faith |
-| Firebolt (Bell, DanMachi) | `nusmp:firebolt` | Instant lightning-fire bolt |
-| Argonaut (Bell, DanMachi) | `nusmp:argonaut` | HOLD to charge (bell chimes, up to 5), release to strike |
-| Liaris Freese (Bell, DanMachi) | `nusmp:liaris_freese` | Passive: kills can raise mastery of all your skills |
-| Airiel (Ais, DanMachi) | `nusmp:airiel` | Tempest (wind buff), Wind Dash |
-| Hestia (god) | `nusmp:hestia` | Heal + bless nearby allies |
-| Freya (god) | `nusmp:freya` | Charm: mobs drop aggro, enemies dazed |
-| Hephaestus (god) | `nusmp:hephaestus` | Repair held item (+ armor when mastered) |
-| Loki (god) | `nusmp:loki` | Vanish + blink forward |
-| Wynn Fimbulvetr (magic) | `nusmp:wynn_fimbulvetr` | 3-chant ice blizzard at target |
-| Rea Laevateinn (magic) | `nusmp:rea_laevateinn` | 3-chant flame pillars around you |
-| Arcs Ray (magic) | `nusmp:arcs_ray` | 1-chant piercing light beam |
-| Futsunomitama (magic) | `nusmp:futsunomitama` | 2-chant gravity field |
-| Uchide no Kozuchi (magic) | `nusmp:uchide_no_kozuchi` | 3-chant Level Boost on an ally |
+| Summoner (Allen / Hell Mode) | `anime_multiverse:summoner` | Beast Card, Stone Card, Recall |
+| Firebolt (Bell, DanMachi) | `anime_multiverse:firebolt` | Instant lightning-fire bolt |
+| Argonaut (Bell, DanMachi) | `anime_multiverse:argonaut` | HOLD to charge (bell chimes, up to 5), release to strike |
+| Liaris Freese (Bell, DanMachi) | `anime_multiverse:liaris_freese` | Passive: kills can raise mastery of all your skills |
+| Airiel (Ais, DanMachi) | `anime_multiverse:airiel` | Tempest (wind buff), Wind Dash |
+| Hestia (god) | `anime_multiverse:hestia` | Heal + bless nearby allies |
+| Freya (god) | `anime_multiverse:freya` | Charm: mobs drop aggro, enemies dazed |
+| Hephaestus (god) | `anime_multiverse:hephaestus` | Repair held item (+ armor when mastered) |
+| Loki (god) | `anime_multiverse:loki` | Vanish + blink forward |
+| Wynn Fimbulvetr (magic) | `anime_multiverse:wynn_fimbulvetr` | Instant ice blizzard at target |
+| Rea Laevateinn (magic) | `anime_multiverse:rea_laevateinn` | Chanted: flame pillars around you |
+| Arcs Ray (magic) | `anime_multiverse:arcs_ray` | Chanted: piercing light beam |
+| Futsunomitama (magic) | `anime_multiverse:futsunomitama` | Chanted: gravity field |
+| Uchide no Kozuchi (magic) | `anime_multiverse:uchide_no_kozuchi` | Chanted: Level Boost on an ally |
 
-| Hell Walker | `nusmp:hell_walker` | Toggle: more damage the lower your health |
-| Hawk Eye (Allen) | `nusmp:hawk_eye` | Toggle: night vision + hostile mobs glow |
-| Spirit Card (Allen) | `nusmp:spirit_card` | Toggle: healing aura for nearby players |
-| Unbreakable Will | `nusmp:unbreakable_will` | Passive: survive a killing blow (long cooldown) |
-| Hati (Bete, DanMachi) | `nusmp:hati` | Passive: absorb fire/lightning/magic into Strength |
+| Hell Walker | `anime_multiverse:hell_walker` | Toggle: more damage the lower your health |
+| Hawk Eye (Allen) | `anime_multiverse:hawk_eye` | Toggle: night vision + hostile mobs glow |
+| Spirit Card (Allen) | `anime_multiverse:spirit_card` | Toggle: healing aura for nearby players |
+| Unbreakable Will | `anime_multiverse:unbreakable_will` | Passive: survive a killing blow (long cooldown) |
+| Hati (Bete, DanMachi) | `anime_multiverse:hati` | Passive: absorb fire/lightning/magic into Strength |
 
 ## Ultimate evolutions
-Master the Unique skill and it evolves automatically (checked every 5 seconds). Faith points carry over.
+Master the Unique skill and it evolves automatically (checked every 5 seconds).
 
 | Unique | Evolves into | Ultimate ID |
 |---|---|---|
-| Summoner | Lord of Summons | `nusmp:lord_of_summons` |
-| Faith | Goddess of Faith | `nusmp:goddess_of_faith` |
-| Argonaut | Hero's Argonaut | `nusmp:heros_argonaut` |
-| Hell Walker | Hell Conqueror | `nusmp:hell_conqueror` |
-| Unbreakable Will | Immortal Will | `nusmp:immortal_will` |
-| Devil's Footprints (Fire Force) | Adolla Burst | `nusmp:adolla_burst` |
-| Book Maker (Medaka Box) | All Fiction | `nusmp:all_fiction` |
-| Six Eyes (JJK) | Limitless | `nusmp:limitless` |
-| Gold Experience (JoJo) | Gold Experience Requiem | `nusmp:gold_experience_requiem` |
-| Vector Manipulation (Railgun) | Black Wings | `nusmp:black_wings` |
+| Summoner | Lord of Summons | `anime_multiverse:lord_of_summons` |
+| Argonaut | Bell Cranel, Hero Argonaut | `anime_multiverse:heros_argonaut` |
+| Hell Walker | Hell Conqueror | `anime_multiverse:hell_conqueror` |
+| Unbreakable Will | Immortal Will | `anime_multiverse:immortal_will` |
+| Devil's Footprints (Fire Force) | Adolla Burst | `anime_multiverse:adolla_burst` |
+| Book Maker (Medaka Box) | All Fiction | `anime_multiverse:all_fiction` |
 
-Standalone Ultimates (grant only): `nusmp:instant_death`, `nusmp:the_almighty`, `nusmp:the_visionary`.
-God-tier balance: config `[god_tier]` (affectsPlayers, bossHealthThreshold, instantDeathBossShare, almightyDodgeChance).
+Standalone Ultimates (grant only): `anime_multiverse:the_almighty`, `anime_multiverse:the_visionary`. (3.44.0 removed Six Eyes / Limitless, Gold Experience / Requiem, Vector Manipulation and Instant Death; Black Wings was removed later, see `docs/black_wings_removed.md`.)
+God-tier balance: config `[god_tier]` (affectsPlayers, bossHealthThreshold, almightyDodgeChance).
+Beast Will (3.45.0): `anime_multiverse:beast_will_core` (rare drop of rank A+ beasts, or a beast's own offer) binds a Dragon, Shadow Panther, Elderwood Guardian or Lion Will; keys `[` `]` `;` `\` `=`; commands `/beastwill ...`; server config `nusmp-beastwill-server.toml`; see `docs/beastwill.md`.
+Nen (3.46.0): Hunter x Hunter Ultimate with ten modes (Ten, Zetsu, Ren, Gyo, En, Ken, Ko, Hatsu Enhancement, Hatsu Emission, Vow and Limitation); grant with `/tensura edit <player> ability grant anime_multiverse:nen`; server setting `ultimates_3_46.nenEnabled`. All Fiction was rebuilt to ten modes (Undo, Fiction, Annul Damage, Rewind Step, Erase Effects, Nullify Strike, Unmake, Share the Fiction, Stand Up, World Fiction); `ultimates_3_46.allFictionRebuilt = false` brings back the old two. Docs: `docs/skills/nen_allfiction.md`.
+Gate of Babylon (3.47.0): Fate Ultimate with ten modes (Gate, Volley, Rain, Chains of Heaven, Golden Armour, Vimana, King's Aura, Gae Bolg, Ea, Elixir); grant with `/tensura edit <player> ability grant anime_multiverse:gate_of_babylon`; server setting `ultimates_3_47.gateEnabled`. Ki (3.47.0): Dragon Ball Ultimate with ten modes (Ki Blast, Kamehameha, Instant Transmission, Solar Flare, Afterimage, Super Saiyan, Spirit Bomb, Kaioken, Ultra Instinct, Ki Sense); grant with `/tensura edit <player> ability grant anime_multiverse:ki`; server setting `ultimates_3_47.kiEnabled`. Docs: `docs/skills/gate_ki.md`.
+
+Devil Contract (3.48.0): tiers from the contract price (`/devilpact accept tax|seal|maxhp|eye_left|eye_right|half`), the key `N` lets the devil in or pushes it back (assimilation 0 to 100 %, scaling magicule drain, horns from 20 %, wings and flight from 50 %), a strict five minute Devil Union at 100 % with a 24 in-game hour lock, lasting sacrifices (half the maximum health, a lost eye); `/devil status`, server setting file `nusmp-devil-server.toml`. Docs: `docs/devil_contract.md`.
 
 Config `[ultimate_evolution]`: enabled, minimumEP, replacesBase.
 
-Chanted magics: use **Chant** mode until the chant is complete, then switch to **Cast**. Mastery shortens the chant by one line.
+The DanMachi spells are chanted: hold the skill key, a line finishes every 14 ticks (6 when mastered), release after the last line to cast; releasing early breaks the chant at no cost. Every skill, mode and number is in `docs/skills/rebuild.md`.
 
 ## Build
 
@@ -60,15 +60,14 @@ Chanted magics: use **Chant** mode until the chant is complete, then switch to *
    - Windows: `gradlew.bat build`
    - Mac/Linux: `./gradlew build`
    The first build downloads Minecraft, NeoForge and Tensura, so it takes a while.
-3. The mod jar is in `build/libs/multiverse-of-anime-0.99.0.jar`.
+3. The mod jar is in `build/libs/multiverse-of-anime-5.15.0.jar`.
 
 ## Install
 Put the jar in the `mods` folder of the **server and every player's client**.
 
 ## Use
-- Give skills: `/tensura edit <player> ability grant nusmp:summoner` (or `nusmp:faith`)
-- Faith admin: `/nusmp faith get|set|add <player> [amount]`
-- Settings: `world/serverconfig/nusmp-server.toml` (costs, cooldowns, max summons, bestowable skill list)
+- Give skills: `/tensura edit <player> ability grant anime_multiverse:summoner`
+- Settings: `world/serverconfig/nusmp-server.toml` (costs, cooldowns, max summons)
 
 ## Notes
 - Hook signatures verified against Tensura 2.0.1.3 and ManasCore source (1.21.1).
@@ -81,7 +80,7 @@ Put the jar in the `mods` folder of the **server and every player's client**.
 - The grimoire is bound to its owner; if lost, using Grimoire Magic summons it back.
 - Skill modes: Bullet, Burst, Ward, Cataclysm (four-leaf or mastered), Devil Union (five-leaf).
 - Despair: a four-leaf owner has a small chance on death for their grimoire to darken into a five-leaf.
-- Admin: `/nusmp grimoire info|roll|give|reset <player>` (give takes 3, 4 or 5 leaves).
+- Admin: `/anime_multiverse grimoire info|roll|give|reset <player>` (give takes 3, 4 or 5 leaves).
 
 ## Look & creative tab
 - Grimoires use Tensura's 3D grimoire model in your hand, and a custom icon (cover color per magic type, clover per leaf count) in inventories, on the ground and in item frames.
@@ -92,28 +91,28 @@ Custom immediate-mode renderer (no vanilla particles): `com.newuniverse.nusmp.vf
 - Server: `VfxSpawn.send(level, VfxShape.X, from, to, color, duration, power)` (or `sendFollowing` to stick to an entity).
 - Client: `VfxManager` + one layer per magic family (`MagicCircleLayer`, `FlameMagicLayer`, `WindMagicLayer`).
 - Max 400 vertices per effect. Particles: All = full, Decreased = half detail, Minimal = vanilla dust only.
-- Defaults per effect: `assets/nusmp/vfx/effects.json`. Textures: `assets/nusmp/textures/vfx/`.
-- Test: `/nusmp vfx <shape> [power]` (ops).
+- Defaults per effect: `assets/anime_multiverse/vfx/effects.json`. Textures: `assets/anime_multiverse/textures/vfx/`.
+- Test: `/anime_multiverse vfx <shape> [power]` (ops).
 - Adding a magic type: add a shape at the END of VfxShape, write a layer extending AbstractVfxLayer, register it in VfxManager.
 
 ## Grimoires: kingdoms, covers, pages (0.11)
 - Acceptance rolls a kingdom (Clover 40 / Spade 20 / Heart 20 / Diamond 20) and a tier; the kingdom decides the cover.
 - Covers: three/four/five-leaf, spade/double/triple spade, heart/two-heart/cracked heart, diamond/five-sided/cracked diamond. Each changes spell power and cost.
 - Pages open by mastery only (0.24: the old kill rolls are gone; see "0.24" below).
-- Time Magic pages: Chrono Stasis (starter), Chrono Stasis Grigora, Time Acceleration, Time Reversal, Stolen Time.
-- Admin: `/multiverse grimoire ...` (the old `/nusmp grimoire setcover|page|info|give|roll|reset` stays as a hidden admin alias).
+- Time Magic pages: Chrono Stasis (starter), Chrono Stasis Grigora, Time Acceleration, Time Reversal, Stolen Time, Chrono Anastasis, Hourglass Step, Borrowed Future, Pendulum Ward, Age Breaker, Moment Reprise and Hourglass Storm.
+- Admin: `/multiverse grimoire ...` (the old `/anime_multiverse grimoire setcover|page|info|give|roll|reset` stays as a hidden admin alias).
 
 ## Grimoires as Tensura Unique skills (0.13)
-- Every ported family is ONE Unique skill (`nusmp:book_<family>`), pages are modes. Summon the grimoire (0.24: it must be out), hold the skill key to chant (1 s, 0.4 s mastered), release to cast.
+- Every ported family is ONE Unique skill (`anime_multiverse:book_<family>`), pages are modes. Summon the grimoire (0.24: it must be out), hold the skill key to chant (1 s, 0.4 s mastered), release to cast.
 - Families: time, fire, water, wind, earth, light, dark, spatial, lightning, steel, mirror, thread, plant, sealing, gravity, ice, mercury.
 - Cooldown tiers: starter 4 s, mid 8 s, zone 15 s, signature 30 s, daily one in-game day. Cooldown shows in the mode name.
 - Spirit Dive (fire/water/wind/earth, Tensura Spirit Lord + free spirit slot), Devil Union (five-leaf/triple spade).
-- Admin: `/nusmp grimoire spirit release <Salamander|Undine|Sylph|Gnome>`.
+- Admin: `/anime_multiverse grimoire spirit release <Salamander|Undine|Sylph|Gnome>`.
 - Unported magic types (explosion, magma, mist, star, storm, sand, sword, shadow, poison, reinforcement, beast, bone, blood, creation, copy, illusion, dream, anti-magic) still use the legacy grimoire skill.
 
 ## 0.14
 - Cooldowns are in SECONDS (ManasCore ticks them once per second) - everything was 20x too long before; fixed.
-- Learning any grimoire book (acceptance, /nusmp, /tensura grant) now hands over the matching grimoire; if another mod deletes the book skill while you own the grimoire, it is re-taught.
+- Learning any grimoire book (acceptance, /anime_multiverse, /tensura grant) now hands over the matching grimoire; if another mod deletes the book skill while you own the grimoire, it is re-taught.
 - All 35 magic types are Unique books now. Mana rules: Mana Zone (chant twice as long), Mana Skin, exhaustion at low mana, Magic Stages, mana sensing for wind-derived mages, Mana Method for Heart.
 - New VFX: Spirit Dive aura, mana charge, spell cards, weapon constructs.
 - Magic gear: 11 robes, 10 relics, magic tool sword/spear/bow. Forbidden Magic via the Devil Contract (`/devilpact accept <maxhp|seal|tax>`).
@@ -122,22 +121,22 @@ Custom immediate-mode renderer (no vanilla particles): `com.newuniverse.nusmp.vf
 - Robes are real 3D GeckoLib armor (my own models): robe / mantle / coat / simple / devil shapes with hoods, hats, horns, robe skirts and a swaying cape. Each set is 4 pieces (hood, robe, leggings, boots); the robe carries the bonus, the full set adds +50%.
 - Iron's-style shaded icons for all gear.
 - Swords: Demon Slasher Katana, Miasma-Infused Katana, Spell-Forged Rapier, Severing Greatsword (right-click techniques).
-- Anti-Magic Spirit Lord (Unique): AMP pool, physique, Black Form; Demon-Slayer / Dweller / Destroyer swords bound to the owner. Awakened by mastering the Anti-Magic grimoire or `/nusmp grimoire awaken_anti <player>`.
+- Anti-Magic Spirit Lord (Unique): AMP pool, physique, Black Form; Demon-Slayer / Dweller / Destroyer swords bound to the owner. Awakened by mastering the Anti-Magic grimoire or `/anime_multiverse grimoire awaken_anti <player>`.
 
 ## Spirit Lord companions
 - Once a spirit chooses you (Spirit Dive), sneak-use a Spirit Charm to call your Spirit Lord: Salamander, Undine, Sylph or Gnome. Anti-Magic Spirit Lords call the Black Devil.
 - Uses Tensura's own spirit models/animations by reference (`tensura:geo/entity/...`); nothing from Tensura is copied into this jar.
-- Admin: `/nusmp grimoire spirit_lord <player> <salamander|undine|sylph|gnome|black_devil>` (run again to dismiss).
+- Admin: `/anime_multiverse grimoire spirit_lord <player> <salamander|undine|sylph|gnome|black_devil>` (run again to dismiss).
 
 ## 0.17
 - Grimoire Altar block; super-rare Grimoire Towers (altar + loot chest at the top) and rare Library Ruins in the overworld.
 - Spirit bond: 50 personality traits, Trust 0-100 from what you do, daily Over-Pull strain, Incarnation at 100 Trust (rename a Spirit Charm = True Name).
 - Spirit Channeling page on Fire/Water/Wind/Earth books (hold: 25% Overdrive, 50% Spirit Nova, 100% Cataclysm).
 - Updated 3D demon sword models.
-- Admin: `/nusmp grimoire spirit_info <player>`, `/nusmp grimoire spirit_trust <player> <amount>`.
+- Admin: `/anime_multiverse grimoire spirit_info <player>`, `/anime_multiverse grimoire spirit_trust <player> <amount>`.
 
 ## 0.18 - spec-driven VFX (vfx.fx)
-- Effects are pure-Java specs (phases in ticks, pieces, 3-6 colour palette, cues), built once and animated; rendered with the nusmp:fx shader.
+- Effects are pure-Java specs (phases in ticks, pieces, 3-6 colour palette, cues), built once and animated; rendered with the anime_multiverse:fx shader.
 - `gradle build` runs `EffectRulesTest`: budget 400/200 vertices, whole quads, life/phase containment, soft in/out, palette, vocabulary, jitter/stagger, 3D bursts, <=64 draws, flash<=1.8, flicker<=0.35, light shake, cues on phase starts. A failing effect blocks the jar.
 - First batch: lightning_arc (Chain Lightning), fire_eruption (Calderos), water_crash (Sea Dragon's Roar), wind_gust (Gust Lane), earth_spikes (Earth Spikes).
 
@@ -146,7 +145,7 @@ Custom immediate-mode renderer (no vanilla particles): `com.newuniverse.nusmp.vf
 - New Grimoire Altar pedestal model and top texture.
 
 ## 0.20 - procedural 3D grimoires
-Replaced in 0.21 by the art-based grimoire below (the procedural look, its 33 textures, the 420 old 2D variant models and the `/nusmp grimoire look` / `lookseed` commands were removed at the owner's request). Old worlds still load: the old `nusmp:appearance` data is accepted and dropped the first time the server sees the stack.
+Replaced in 0.21 by the art-based grimoire below (the procedural look, its 33 textures, the 420 old 2D variant models and the `/anime_multiverse grimoire look` / `lookseed` commands were removed at the owner's request). Old worlds still load: the old `anime_multiverse:appearance` data is accepted and dropped the first time the server sees the stack.
 
 ## 0.21 - grimoires after the Black Clover art
 Every grimoire is a 3D book built after the reference art: thick leather boards, a cream page block, a banded spine, a raised double gold frame, a corner / border ornament stamped on both covers, a raised medallion with the emblem (clover or suit) on the front and a rosette on the back. Pages and emblem glow only while the book is held.
@@ -170,7 +169,7 @@ Drawn after the anime by `vfx/client/layer/TimeMagicLayer.java` (textures from `
 - **Chrono Anastasis** (new page, appended after Stolen Time so the other pages keep their numbers): a blue-violet clock face 12 blocks wide (16 mastered) opens over the spot you look at, with its hands sweeping backwards and gold light raining down. Under it, broken blocks from the last minute are rewound, you and your allies (every player when nobody is on a team) heal 25% of max health and are put out if burning, and enemy projectiles in the air are uncast. Cooldown 60 s.
 - **Time Acceleration**: a dial at your feet with racing hands and two numeral ribbons whirling forwards. **Time Reversal**: a dial whose hands and ribbon run backwards.
 - **Passive, Time Sense** (always on with the Time book): enemy projectiles within 4 blocks (6 mastered) that are flying at you get caught in a small stasis bubble and lose 60% of their speed, once each, at most 3 every 2 ticks. 3 s after you are hurt, 20% (35% mastered) of the damage taken in that window is rewound (healed, at most 4 hearts), shown by a rewinding dial at your feet; then it rests for 10 s.
-- Test: `/nusmp vfx time_stasis|time_clock|time_rewind|time_accel [power]`.
+- Test: `/anime_multiverse vfx time_stasis|time_clock|time_rewind|time_accel [power]`.
 
 ## Summon Grimoire (base ability of every grimoire)
 - Every grimoire book has a new last mode, **Summon Grimoire**: free, instant (no chant). Press the ability key while your grimoire is in its **Grimoire Slot**: it floats up from your right hip to the front of your right hand (12-tick ease, a small arc), glows, and starts its idle bob. It counts as held, so you cast with your hands free.
@@ -194,29 +193,260 @@ Drawn after the anime by `vfx/client/layer/TimeMagicLayer.java` (textures from `
 - `docs/skill_icon_prompts.md`: the brief's three image-generator prompts (Midjourney / DALL-E) for every magic, each naming the file it would replace, if you want hand-painted icons instead.
 - Sneaking alone does not stow it (only sneak + the ability key), so sneaking (and Grigora's sneak-to-spare-players) still works while it floats.
 
+`node tools/gen_grimoire_icons.mjs` creates the distinct skill-menu icons for the newer wiki attributes using Node.js only; existing art is preserved unless `--force` is passed.
+
+## 0.90.0 - Legion render crash and player-sized Zagred
+
+- Fixed the Legion chessboard and chess-piece models reusing render buffers after switching render types, which caused a client crash while rendering the board.
+- Scaled Zagred's existing detailed model to player height while keeping his horns, wings, claws, and tail; reduced the oversized shadow.
+
+## 0.91.0 - Wizard King's legacy blade and grimoire finish
+
+- Added Elsdocia as a modeled God-Tier sword: it absorbs magic on hit, stores up to 1,000 charge, and releases it in a spatial rift; the sneak technique requires a summoned Key Magic grimoire and drains more magic.
+- Added the `Legacy of the Wizard Kings` Tensura engraving, applied with Elsdocia's other engravings when the sword enters a player's inventory.
+- Added magic-specific grimoire cover sigils for the newly added wiki attributes and textured both sides of loose page flips.
+- Added held spell buildup to grimoire magic; releasing the skill starts the cast windup, and a fully charged spell gains up to 20% size and damage.
+- Brought Zagred close to player height and shortened his arm/forearm and leg proportions while preserving his horns, wings, claws, and tail.
+
+## 0.95.0 - Riven Remake raised ceiling
+
+- Riven now has four health phases, 1,200 base health plus 400 per additional arena player (capped at four), without phase-change healing. Movement speed rises 10% per phase; lethal casts have 0.7–1.4 second telegraphs and cast speed rises by 8% per phase.
+- Riven's hits use the requested damage bands: phases I–IV normal 12–18 / 22–34 / 34–48 / 48–64 and signature 22 / 42 / 62 / 85. New signature entries: Page Tear, Severance Aria, Island Fall, Maw of the Rift and Final Page; their tells and hit effects use the existing VFX layers. Phase IV signature hits are separated by at least four seconds.
+- Phase transition invulnerability lasts 1.5 seconds; anti-magic interrupts casting, staggers for 0.8 seconds and shortens a live null window. Added named phase II physical/magic null windows, phase III spatial-source null and phase IV rotating physical/magic null.
+- Tensura EP is initialized at 300,000,000 through EnergyHelper / ExistenceStorage, its normal magicule pool is kept topped up, and Tensura's `no_max_ep_plunder` entity tag excludes Riven from EP plunder rewards. His existence is marked to skip EP drops.
+- The boredom portal from 0.94.0 remains enabled.
+- Not implemented or verified in-game: the full 15-move attack list, partial resistance bypass, Gold Ring null, Unwritten Ending, Rewrite Round, the exact 60-second rift pull and all requested shader-specific boss visuals. EP display, magicule scaling, and no-plunder behavior use Tensura APIs/tags but have not been exercised in a running game.
+
+## 0.97.0 - Riven signature/VFX audit
+
+- Added executable Eldritch Verse (three bolts with the third eight ticks after the first), phase-II Hexblade Waltz (three timed swings and a one-point reduction of Tensura's multilayer-barrier modifier), and made Shadow Step's afterimage repeat Page Tear at half signature damage.
+- Signature casts now layer a dark arc-rune ground tell with Riven's violet-tinted Zagred-aura shader pass; signature hits use the Dark Slash shader and Barrier impact layer. Maw of the Rift uses the existing Demon Void shader on a floor disk, with the existing textured vortex fallback when that optional shader is unavailable.
+- Soul Note now records damage actually removed from Riven's health/absorption, rather than the pre-mitigation incoming amount.
+- Partial resistance bypass remains blocked: Tensura 2.0.1.0's `ResistSkill.isResistanceBypass` treats `tensura$getResistanceBypassLevel()` as a boolean threshold (`>= 1.0`), while `onTakenDamage` applies the configured resistance multiplier as a binary result. No supported partial reduction hook was found; using full bypass would violate the null/resistance rules.
+- `anime_multiverse:story_rift` is not registered in the worktree or reachable history, so the existing arena-local pull is retained. Rewrite Round still replays Riven's last cast because this combat path does not expose dependable player codex-skill attribution. Riven's current Bard relic drop remains; the historical `RivenPassives` implementation is not compatible with the current boss architecture.
+
+## 0.98.0 - Marquis Remake v2 foundation
+
+- Rebranded the existing `anime_multiverse:riven_remake` entity in-game as Marquis Remake without changing its save ID, 1,200 + 400-per-player health scaling, 300-million Tensura EP setup, no-plunder tag, or boredom portal.
+- Phase II now begins at 20 seconds or 75% HP, phase III at 60 seconds, and phase IV at 25% HP. Phase transitions remain sequential and retain the 1.5-second phase-change window. Phase-II/III combat-type rolls use the requested 12s/8s cadence and show their type and selected page on the custom bar.
+- Combat rolls draw from validated Black Clover Anime Skill Codex pages; anti-magic/Nihility burns the selected page. Added the phase-I New Order weapon-speed effect, Gearshift Low/Top, Fa Jin charge/release, arena-bounded Compress for players, and an Evil Eye healing block on its marked target.
+- Added one 12-second, boss-owned story-avatar construct per unlocked phase; The Creator is one-use in phase IV and suppresses healing for eight seconds among nearby arena entities. Anti-magic breaks an active avatar.
+- Still incomplete: the sheet/skin overlay model and exact supplied Minecraft skin, full distinct movesets for all ten avatars, arbitrary-block/construct Compress with restoration, warmup orders for mod/Tensura spells, a random registered grimoire *book* cast through a boss-safe SpellRuntime path, and the requested loot table/cosmetic items. `anime_multiverse:story_rift` is not registered; the existing 60-second arena-local pull remains. No in-game render/combat session was available for verification.
+
+## 0.99.0 - Marquis visual, book draw, avatars, and loot
+
+- Replaced the phase-I body with original Minecraft-scale pixel geometry/textures reflecting the supplied skin reference (brown hair, blue sweatshirt, white crest, gray trousers, white shoes). Phase II fades the coat overlay in during the existing phase clip; phase III adds gold-ring/electric particles; phase IV keeps the skin and coat and layers the existing page wings/crown over them.
+- Combat-type rolls now select an actual registered `CanonBook` cover for the floating grimoire and show its owner on the boss bar, while the existing validated Black Clover codex skill remains the boss's cast. This is a visual book draw, not player-grimoire SpellRuntime casting.
+- Avatar selection now branches on tank/healer/flyer/caster/nullification reads. Zeus has a geared punch, Beerus a bounded damaging burst, Madoka removes one harmful boss effect and one beneficial target effect, Anti-Spiral fires a line hit, Lord of Nightmares creates a bounded healing-denial field, Arceus accelerates Marquis, and Zeno can dismiss one nearby owned construct. Each special has a short VFX tell; the existing 12-second/one-avatar ownership limit remains. Truth and Kami Tenchi are not implemented as distinct mechanics.
+- Added entity loot tables at both the requested Marquis name and the preserved `anime_multiverse:riven_remake` registry key. Real entity death drops the existing bard relic, a story page, and a crest-cape token; a cracked crown vanity has an 8% roll. The cape is currently an inventory cosmetic token, not a wearable/rendered cape.
+- Still incomplete: Page Edge/Bull Brand engravings and a single-use rift key are absent because those enchantments and `anime_multiverse:story_rift` are not registered. A boss-safe arbitrary book spell path is also unavailable: SpellRuntime's projectile owner is a `ServerPlayer`; the boss continues to cast its validated codex skill. New Order still implements weapon slowdown and Gearshift only; there is no reliable cast-warmup event hook for the two-cast slow rule. Ground-is-stone is not implemented. Only six avatar translations have special mechanics; Truth, Kami Tenchi, the Creator's distinct visual, and several requested combat interactions remain incomplete. No in-game client render/combat verification was run.
+
+## 1.30.0 - Weapon size and orientation, pairs, worn relic models, tiers, sockets, boss DPS cap, Elsdocia
+See `CHANGELOG.md` (1.30.0) and `docs/weapon_scale_orientation.md`, `docs/relic_pairs.md`, `docs/relic_visuals.md`, `docs/relic_tiers_and_scaling.md`, `docs/relic_sockets_and_evolution.md`, `docs/boss_dps_budget.md`, `docs/elsdocia_rebuild.md`.
+
+## 1.27.0 - Merged magic, magic framework, anime GUI, discovery, cast-hold fix
+See `CHANGELOG.md` (1.27.0) and `docs/magic_merge.md`, `docs/magic_framework.md`, `docs/gui_theme.md`, `docs/discovery.md`, `docs/wiki_magic_vfx.md`.
+
+## 1.25.0 - Boss overhaul, Charter Grimoires, 161 more relics, unique and Dark Djinn
+See `CHANGELOG.md` (1.25.0), `docs/boss_overhaul.md` and `docs/relics_of_many_worlds_part2.md`. Mod-boss global buffs and a stronger Lucius, seven Charter Grimoires with a once-per-world first-kill drop lock, an animated boss bar, worn renderers for Dante's crown, Zenon's ring and the Artifact Mimic, real relic bows and crossbows, a boots slot, 158 new relics in 12 waves, a Djinn that survives its owner's death, a distinct look for every Djinn and the Dark Djinn.
+
+## 1.24.0 - Relics of Many Worlds and the Djinn
+
+See `CHANGELOG.md` (1.24.0) and `docs/relics_of_many_worlds.md`. Seven Tensura grades, 70 new relics and the 16 you had remade onto one system, the Order that keeps each relic unique, and the 12 Magi Djinn with render-layer armor.
+
+## 1.23.0 - The floor arenas: Goliath's Pit and the Charybdis Basin
+
+See `CHANGELOG.md` (1.23.0) and `docs/living_dungeon.md` section 10. Floors A and B of the Sentient Dungeon get their bosses.
+
+## 1.22.0 - The Sentient Dungeon: wall births, the immune system, Magic Stones, two relic slots, the Blood-Red Commander, the Devil Avatar
+
+See `CHANGELOG.md` (1.22.0) and `docs/living_dungeon.md` section 9. The Dungeon now births its creatures from its own walls, defends itself with a Juggernaut, and its dead turn to ash and leave Magic Stones. Server switch: `dungeon.sentient` (on by default).
+
+## 1.21.0 - The Variable Core: four zones, hidden vaults, delving gear, five Relics and the Treasury Collapse
+
+See `CHANGELOG.md` (1.21.0) and `docs/living_dungeon.md` section 8. The deepest floor of the Living Dungeon now builds one of four zones per core cell (Monarch's Vault, Underworld Gate, Tempest Mirage, Golden City); hidden vaults and Descent Gates; the Ki-Resonance Lantern and the Anti-Bird Compass; organ extraction; the Treasury's five Relics; and the Treasury Collapse. Maw portals now manifest as stone towers, ruins or isolated gates.
+
+## 1.20.0 - The Zogratis bosses: Dante, Vanica, Zenon and Lucius
+
+See `CHANGELOG.md` (1.20.0) and `docs/zogratis_bosses.md`.
+
+## 1.19.0 - The Living Dungeon, polish: real Tensura mobs, Ice and Fire compatibility, unbreakable blocks, the Golden City, sky and sounds
+
+See `CHANGELOG.md` (1.19.0).
+
+## 1.18.0 - The Living Dungeon: the food web, carcasses, the Butcher Cleaver and cooking
+
+See `CHANGELOG.md` (1.18.0).
+
+## 1.17.0 - The Living Dungeon: the dimension, its ecosystem, its hazards and the Dungeon Maw
+
+See `CHANGELOG.md` (1.17.0) and `docs/living_dungeon.md`.
+
+## 1.16.0 - Every magic at the tower, fused grimoires, born magic, a signature for every wizard
+
+See `CHANGELOG.md` (1.16.0).
+
+## 1.15.0 - A real Magebane Shield, Curios slots for the weapons, questionnaire blur fixed
+
+See `CHANGELOG.md` (1.15.0).
+
+## 1.14.0 - The Convergence is removed
+
+See `CHANGELOG.md` (1.14.0).
+
+## 1.13.0 - Wizard path ignores the Convergence
+
+See `CHANGELOG.md` (1.13.0).
+
+## 1.12.0 - The Tower Wizard model
+
+See `CHANGELOG.md` (1.12.0).
+
+## 1.11.0 - The wizard's library, hints, one menu, social class
+
+See `CHANGELOG.md` (1.11.0).
+
+## 1.10.0 - Costs through Tensura; flat resistances
+
+See `CHANGELOG.md` (1.10.0).
+
+## 1.9.0 - Tensura attributes for kingdom and blood
+
+See `CHANGELOG.md` (1.9.0).
+
+## 1.8.0 - The Wizard King awakens through Tensura
+
+See `CHANGELOG.md` (1.8.0).
+
+## 1.7.0 - The Wizard King
+
+See `CHANGELOG.md` (1.7.0).
+
+## 1.6.0 - The Tower Wizard
+
+See `CHANGELOG.md` (1.6.0) and `docs/mana_system.md`.
+
+## 1.5.0 - The mana system of the video, no bad draws
+
+See `CHANGELOG.md` (1.5.0) and `docs/mana_system.md`.
+
+## 1.3.0 - Riven removed, eight reference weapons, hi-res skins, real sizes
+
+See `CHANGELOG.md` (1.3.0).
+
+## 1.2.0 - Compiled build of the merged lines; Elsdocia grand; boss spawn grace; wrapped tooltips
+
+See `CHANGELOG.md` (1.2.0) and `docs/version_gap_1.2.md`. The 1.1.0 line did not compile (a wrong `Lighting` import in the Codex); it does now. Elsdocia is remade after your reference (bronze-gold clover section, shattered-crystal blade) at twice the in-hand size. The boss spawn protection is stronger. Long weapon descriptions wrap. Nothing was run in game.
+
+## 1.1.0 - Reference weapons, boss drops, the Codex, the Spirit Lords' bodies, Elsdocia remade (built on 1.0.0)
+
+Ported onto the 1.0.0 line from the 0.100-0.102 work. **Nothing in this version has been compiled or run in game**: the session that wrote it could not reach `maven.neoforged.net`. Build with `gradlew.bat build` and report errors.
+
+- **New weapons** (3D in-hand model, glow layer, inventory icon, Tensura engravings, right-click technique, sneak-click second technique, full-swing strike; logic in `item/ReferenceWeapons.java`, models by `tools/gen_weapon_models.py`, icons by `tools/gen_reference_weapon_icons.py`): Quickling's Ivy (rooting poison ivy), Magebane Longsword (buff strip, caster jam), Prism Blade (blinding flash, seven-colour beam), Thundercleave (thunder arc, thunderstorm, arcing hits), Bloodbound Katana (Blood Charges, Bloodflare, Crimson Reaping), Permafrost Sabre + Cyclone Rapier (the Boreal Blades; hold both for Boreal Fusion).
+- **Elsdocia remade (replacement):** a long straight azure crystal blade with a cyan core, light motes and a gold clover above a gold guard; new sprite (old one kept as `textures/item/elsdocia_v099.png`).
+- **Boss drops:** the Black Bull Bard Relic is now usable (sneak-use: Bardic Inspiration); new **Story Page** (Rewrite: cleanse + heal 40%, a Marquis/Riven drop) and **Gale Feather** (Sylph: Gale Leap; `entities/wind_spirit_lord.json`). Marquis/Riven now have a 60-tick spawn grace (damage and deaths are blocked and logged) in case something kills it on spawn.
+- **The Codex** (`client/ui`) replaces the Multiverse Status screen everywhere it opened: an open book with a page-turn animation, mouse-wheel scrolling, tabs, your own figure in random poses (standing, sitting, bowing, casting, floating, meditating, victory, salute, on guard) beside the magic this mod has given you, plus Status, Weapons, Relics, Bestiary, Spirit Lords and Guide pages. Add a page with `CodexPages.register`.
+- **Spirit Lords:** the four exclusive Black Clover lords get true bodies from the reference art (`entity/ElementalSpiritLordEntity`, `client/ElementalSpiritRenderer`, `tools/gen_spirit_lords.py`): Salamander (winged fire dragon), Undine (woman of water), Sylph (green fairy), Gnome (stone giant). One mage per element. The Tensura-style spirits stay small floating orbs; without a Black Clover bond the Spirit Charm calls one (use: pick the element, sneak-use: call). See `docs/spirit_lords.md`.
+- Version note: the git tag `v1.1.0` already exists on an unrelated older commit; this version is untagged.
+
+## 1.0.0 - Marquis New Order and avatar mechanics
+
+- New Order now chooses one bounded rule from target analysis: halve a melee weapon's attack speed for six seconds, apply Gearshift Low to a kiter, delay the next two anime_multiverse grimoire release warmups by 50% for a caster, or give Marquis Gearshift Top. Slow-page state lasts eight seconds and expires/clears after two grimoire casts. The cast hook is `GrimoireBook.onRelease`; this does not affect Tensura skill casts.
+- Avatar selection now uses the phase tier and ThreatScan: Zeus/Truth/Beerus/Madoka in phase II; Anti-Spiral/Arceus/Grand Zeno/Lord of Nightmares/Kami Tenchi in phase III; The Creator remains the once-only phase-IV summon. Truth mirrors capped damage to the last player who hit Marquis, Zeno removes one owned construct or safely compresses an Evil-Eye-marked player for three seconds, and Kami Tenchi suppresses elytra flight nearby and prevents the next phase-change i-frames while present. Avatar tints and Creator's book-shaped body distinguish them visually.
+- Still incomplete: Ground-is-stone, New Order slow for Tensura casts, the full requested native combat translations for every avatar (especially Arceus's weakest-element judgment), and exact custom equipment cosmetics/engraving rewards. The rift key and `anime_multiverse:story_rift` cannot be implemented safely because that dimension is not registered. Random CanonBook covers are displayed, but the boss's actual cast remains a separate validated codex skill; no player-owned grimoire cast has been fabricated.
+
+## 0.96.0 - Riven attack roster continuation
+
+- Added executable native attacks for Bull Ward (absorption shield and break shockwave), Soul Note (returns damage dealt by its marked player after five seconds), Legion Knight (construct spawn and position swap), Discord (42 damage plus two-second silence if its tell completes), Gold Ring (three-second magic null and delayed arena strike), Two Moons (second sky strike delayed ten ticks), Doom Gate (pull then close slash), Unwritten Ending (1.5-second untargetable window and 85-damage reappearance strike), Audience Collapse (25 story charge and 48 + 8 per additional living player), Crown Break (four non-tracking, block-occluded normal-damage shard rays), and one-use Rewrite Round.
+- Phase II's Discord unlock is phase-gated. Phase IV signatures are separated by 80 ticks; Audience Collapse and Final Page are separated by 120 ticks. Anti-magic can shorten/cancel active invulnerability and cancels a pending Rewrite Round startup. Rewrite use persists when the boss is saved and reloaded.
+- Fixed an Audience Collapse charge double-spend and kept Crown Break shards on the normal damage band. Added focused checks for the attack roster, phase unlocks, party damage formula, signature spacing, and normal Crown Break classification.
+- Incomplete/unverified: Rewrite Round currently replays Riven's last cast, not a player spell that hit him; the damage-source API does not expose a reliable codex skill identity in this combat path. The 60-second pull is centered on the local arena, not an actual `anime_multiverse:story_rift` dimension (no such dimension is registered in the current repo/history). The historical `RivenPassives` suite from commit `848f9de` is not integrated in this newer boss architecture; current boss-bound Tensura marker skills are granted and stripped on death, but are not themselves active passives. Signature resistance bypass and shader-specific boss VFX remain unimplemented; resistance bypass was not added without a safe Tensura API path. Runtime/in-game behavior has not been exercised.
+
+## 0.94.0 - Riven Remake, the Black Bulls' Bard; generated grimoire designs; wiki VFX scale fixes
+
+- **New boss: Riven Remake** (`/anime_multiverse riven summon`, op level 2; spawn egg in the creative tab). An adaptive bard boss: every `replanTicks` (40) he scans his target (gear, armour, anti-magic / Nihility, grimoire magic, Tensura barrier and immunity skills, flying, mounted) and scores every skill of the Anime Skill Codex against it, commits to the best plan for up to four seconds and replans at once when the target changes gear, raises a barrier or pops anti-magic. Damage that does nothing teaches him to stop using that kind. Plans are logged at debug. Phases: I The Black Bulls' Bard, II Fictional Remake (70%, Story Manifestation constructs), III Final Form (30%, lethal skills x1.5, a tier up, two-skill chains). The quirk: a player with anti-magic, Nihility or a raised guard resists his rewrite (silence, slow, soul bond, song debuffs) unless he spends story charge. Health scales with players (`baseHealth` 600, `perPlayerHealth` 200), constructs +1 per extra player up to 4.
+- **Anime Skill Codex** (`data/anime_multiverse/skills/codex/*.json`, 38 skills: his own bard kit plus Black Clover, Tensura, DanMachi, Fire Force, Jujutsu Kaisen, JoJo and a generic pool). A skill is data only: a name, numbers and sandbox primitives (`SkillSandbox`); anything unknown is rejected at load. `/anime_multiverse riven research <anime> <ability>` (off by default, `enableResearch`) runs off-thread against a configured https endpoint, never a private address, and only writes a candidate JSON into `config/anime_multiverse/codex-inbox/`; `/anime_multiverse riven accept <file>` moves it into the live codex. With no endpoint it just tells the op to drop a JSON file in the inbox. `config/nusmp-riven.toml` holds the settings.
+- **Model, animations and boss bar.** A player-proportioned geo model (messy black hair, violet-blue eyes, black high-collar coat with silver filigree and the Black Bull skull, coat tails) with 18 clips (idle, walk, talk, cast_grimoire, cast_song, eldritch_blast, shadow_step, manifest weapon / shield, soul_bond, three sword combos, hit, stagger, phase2, final_form, death); Final Form swaps to a model of the same entity with page-wings and a bull-skull crown. His five-leaf-styled grimoire floats on his left. The boss bar is a custom overlay (crown, name, phase subtitle, violet-blue fill with a travelling lightning shimmer, a Black Bull skull that cracks at 70% and 30%, the casting skill typing on, a story-charge pip row from phase II, HP number and phase numeral); vanilla's bar for him is hidden. Assets come from `java tools/GenRiven.java`.
+- **Generated grimoire designs.** Magics without a hand-made palette (all 30 wiki attributes fell back to one brown cover, gold trim and white glow) now get a cover, glow, metal and frame-stud pattern generated from their name (`GrimoireDesignGenerator`): stable per magic, visibly distinct, hand-made books unchanged.
+- **Wiki-magic VFX fixes.** Fields and bursts were drawn at a third of their real radius (callers pass radius / 3); bolts drew a beam from the caster to the tip instead of a short tail and never finished for short effects; the guard aura was sized for the old scale. Bone and Sand no longer auto-spawn the shared construct wall props on every construct-shaped spell (Recombination keeps its walls).
+
+## 0.92.0
+
+- Version bump with a first `GrimoireDesignGenerator` stub (superseded by 0.94.0).
+
+## 0.89.0 - Missing Black Clover attributes and Unique-skill icons
+
+- Added standalone grimoires for Air, Hair, Memory, Mineral, Modification, Mucus, Mud, Nail, Permeation, Poison Plant, Red Ochre, Rock, Sandstone, Scale, Shakudo, Skin, Smoke, Snow, Song, Soul Corpse, Soul, Sound, Spike, Switching, Tongue, Tree, Stone, Vine, Vortex, and Wing Magic. Each has a distinct palette, five typed spell pages, and a Unique-skill menu entry.
+- Added a shared layered VFX renderer for those attributes with visual families for wind, vines, stone/crystal, fluid, soul/space, snow, sound, and transformation effects.
+- Added a dependency-free Node.js generator for their distinct Tensura Unique-skill icons.
+- Imitation Magic is already represented by Copy Magic; the wiki's True-element attributes are upgrades of existing elemental magics and were not duplicated as standalone types.
+
 ## 0.24 - the brief: art-pack covers, slot-only grimoire, summon to cast, mastery-only pages
 - **Covers from the art pack.** Every grimoire's covers now wear one of the owner's cover designs (`tools/art/covers`, `tools/gen_cover_art_textures.py`): the design's background shading tinted to the magic's colour, its ornament in the art's own colours, glowing while the book is held. Three-Leaf (blue, gold filigree), Four-Leaf (green, gilded vines), Five-Leaf (royal flourishes), Spade (crown of spears), Triple Spade (arcane wheels), Heart (cloud swirls), Two-Heart (sea serpent), Diamond (stained crystal), and the two new top tiers **Black Magic** (black book, blood-red burst, blood-red metal) and **God-Tier** (ivory and gold, golden sunburst, white-gold glow). Only Asta's tattered book and Karna's straps keep their own look. The procedural 0.21 ornaments (filigree, ornate, wheels, lattice, floral, stars, plain) are gone.
 - **Rarity ladder** at the ceremony / altar: Three-Leaf -> Four-Leaf / kingdom covers -> Five-Leaf -> Black Magic (Anti-Magic, the devil Liebe; `weightBlack` 0.5) / God-Tier (`weightGod` 0.1).
 - **Starter attributes**: a grimoire chooses Fire, Water, Wind or Earth (config `starterMagics`, narrowed to your soul family when it can be); Anti-Magic comes with the Black Magic cover or an empty soul. Every other magic stays in the mod (canon books, admin grants).
 - **Grimoire Slot only.** A bound grimoire always lives in the Grimoire Slot (anything bound in your inventory, hotbar or offhand moves in by itself); it hangs dormant at your hip. Holding it or selecting it on the hotbar does nothing.
 - **Cast only when summoned.** Press **G** ("Summon / Stow Grimoire", rebindable) or use the Summon Grimoire page: the book floats from your hip to your right hand and bobs; **shift + G** stows it. Every page needs the book out. *Anti-Magic exception:* the Anti-Magic Lord's Black Form toggle and the demon swords work without a summoned book (they are the swords drawn from it); the Anti-Magic book's own pages still need it out.
-- **Pages by mastery only.** Kill rolls, the kill counter, `/nusmp grimoire addkills` and their configs were removed; Liaris Freese no longer feeds grimoire mastery from kills. A page opens when mastery >= its cost (the larger of its place in the book and its spell cost: cost% / 35), its rank / race gate passes and a slot is free (slots 6 -> 12, +4 with a spirit or devil contract, cap 16).
+- **Pages by mastery only.** Kill rolls, the kill counter, `/anime_multiverse grimoire addkills` and their configs were removed; Liaris Freese no longer feeds grimoire mastery from kills. A page opens when mastery >= its cost (the larger of its place in the book and its spell cost: cost% / 35), its rank / race gate passes and a slot is free (slots 6 -> 12, +4 with a spirit or devil contract, cap 16).
 - **Anti-Magic kit**: new pages **Black Hurricane** (a whirling field that drags foes in and strips their magic) and **Black Form** (30 s of strength, speed, resistance and jump, with an anti-magic burst); mastering the Anti-Magic Lord now also grants the **Demon-Slasher** katana next to Demon-Dweller and Demon-Destroyer.
 - **Altar**: a bound mage prays or trains with the grimoire in their slot (no need to hold it). A player who is not eligible no longer gets the old random roll there.
-- **Player text**: no message tells players to use `/nusmp`, none names another mod; the creative tab is called "Multiverse". Squads without the team mod say so plainly ("team support is not installed").
+- **Player text**: no message tells players to use `/anime_multiverse`, none names another mod; the creative tab is called "Multiverse". Squads without the team mod say so plainly ("team support is not installed").
 
-## 0.61 - Riven Remake passives, boss-bound skills and engravings
-New (nothing replaced, nothing removed):
-- Tensura intrinsics granted through ManasCore by phase (11 / 7 / 3), skipped and logged once if an id is missing; resistances only reduce (hard floor, no nullification).
-- The ten exclusive `nusmp:riven_*` passives (Fictional Remake, Audience, Counter Author, Unbelieved, Emotional High, Soul Bond, Page Memory, Jack of All Trades, Unwritten Ending, Black Bulls' Bard), boss-bound: his skill storage is stripped before death so plunder returns nothing (logged).
-- `RivenEngravings` (+ 7 manifested weapon items), config `phase2Passives`, `phase3Passives`, `engravingDropStripped`, gold story-rift and arena ring particles.
-- Not done yet: Legion, Key, Mirror and Painting constructs, Bardic Inspiration aura, Tensura barrier check for Unbelieved beyond the scan, 3D models for the weapons (they use a placeholder icon).
+## 0.62.0 - Instant casting, identity VFX, and stored Key Magic
 
-## 0.60 - Riven Remake, the Black Bulls' Bard (boss) and the Anime Skill Codex
-- **New: the Riven Remake boss** (`entity/riven`). `/multiverse boss riven`, `/nusmp riven summon` or the spawn egg. He threat-scans his target (gear, anti-magic, Tensura barriers and resistances read soft through ManasCore, the last 8 hit outcomes) every 10 ticks, builds a scored kill plan from the codex and commits to it for `replanTicks`. Phase 2 (70%): Story Manifestation and a story-charge row. Phase 3 (30%): Final Form texture, every skill one tier up, lethal plans x1.5, two skills may chain. Anti-magic staggers him and forces a replan; anti-magic or a Tensura barrier resists his rewrite unless he spends 25 story charge. +health per extra player (config).
-- **New: the Anime Skill Codex** (`data/nusmp/riven_codex/*.json`, 32 skills: first-party kit, Black Clover, Tensura, DanMachi, Fire Force, Jujutsu Kaisen, JoJo, a generic pool). Data only: every skill is checked against the primitive allow-list (`SkillSandbox`) and an unknown primitive is rejected at load. Ops can add skills with `/nusmp riven accept <file>` (inbox `config/nusmp/codex-inbox/`); `/nusmp riven research` is off by default, runs off-thread and only writes validated candidates.
-- **New: model, 19 animation clips, Final Form texture, animated boss bar** (`tools/gen_riven_remake.py`, `client/riven`). Config: `config/nusmp-riven.toml`.
-- **Replacement: the bored-portal teleport is no longer on Zagred** (it was added there in 0.59 by mistake); Zagred is as in 0.58. Not done yet: manifested constructs are wards (absorption), not their own entities; the boss's lines are chat lines, not sounds with subtitles; the Better Combat weapon file; the Tensura race read.
+- Changed: grimoire spells and crossover chant skills resolve when the ability key is released; holding the key does not cast early. Existing grimoire page ids remain in place.
+- New: Star, Sand, and Mist have dedicated layered VFX; Slash has distinct cast, impact, and reaping effects. Bone and Blood spells now route through their existing attribute layers.
+- New: Key Magic collects physical Magic Keys for Janus Abigail's extra gates; legacy stored-charge data is still read. Key pages use a key-turn cast pose.
+- New: Legion has an appended chessboard toggle page, and Dice/Game grimoires use a looping dice-fiddle idle pose while summoned.
+- Fixed: cast poses no longer rotate the torso root independently of the limbs, avoiding the visible body split.
+- Existing: Key gate and Recombination construct visuals continue using their dedicated layers and summon implementations.
+- The repository has no standalone Steal Magic type; stealing remains part of Key Magic.
+- Build status: `gradlew.bat build` succeeded; in-game visual checks are still pending.
+
+## 0.82.0 - Modeled magic constructs and robe upgrades
+
+- New: Bone Spear/Ossuary, Sand Spear/Sandstorm, Slash Wave/Death Scythe, Recombination constructs, and Legion's soldiers/Gehenna Game board now use 3D model props and layered materials.
+- Improved: junior and senior Magic Knight robes have a raised collar, shoulder mantle, tailored waist trim, and split coat tails; all existing robe items and set effects are preserved.
+- Fixed: Legion's toggleable board refreshes independently of slow upkeep, its modeled pieces follow their soldier positions, and the board prop appears with Gehenna Game.
+- Existing: Star, Bone, Blood, Sand, Mist, Recombination, Slash, and Key rune designs are generated with magic-specific palettes and glyphs.
+- Note: there is no standalone Steal Magic attribute; stealing remains a Key Magic mechanic. In-game appearance and multiplayer rendering still need runtime verification.
+- Build status: `gradlew.bat build` succeeded; in-game visual verification is still pending.
+
+## 0.83.0 - Key textures, safe prop rendering, and release casting
+
+- Fixed modeled magic props acquiring render buffers in an order that could crash the client when rendering Sand Magic.
+- Added the physical Magic Key texture to the item atlas, and changed orbiting Key Magic visuals to smaller, fully textured Great Keys.
+- Grimoire spells, crossover chant spells, and Firebolt now fire when the ability key is released rather than on press.
+
+## 0.84.0 - Legion skill-menu toggle
+- Legion Magic can now be toggled from the Tensura Unique-skill menu; the existing appended grimoire page uses the same toggle callbacks.
+- The Legion render-buffer fix is included; the supplied crash log shows the game was still loading the older `0.82.0` jar.
+
+## 0.85.0 - Zagred true-form detail and voice
+- Added layered rib and spine anatomy, facial contours, horn and arm spurs, wing spars, and a defined tail spade to Zagred's existing model.
+- Added processed synthetic voice lines for spell words, combat attacks, healing, Overwrite, and phase changes, with subtitles.
+
+## 0.86.0 - Bone Magic textures and armor
+- Fixed Bone Magic modeled props using a nonexistent vanilla bone-block texture; props now use the bone block's actual side texture.
+- Added Bone Armor as a timed player render layer with textured rib plates, a spine, arm guards, shin plates, and a subtle magic glow.
+
+## 0.88.0 - Zagred's louder, expanded battle voice
+
+- Added over 50 original context-specific Zagred battle lines for Kotodama spells, phase changes, magic casts, adaptation, barrier breaks, lances, and defeat; the existing synthetic vocal clips accompany the lines.
+- Increased Zagred's voice mix from 1.35x to 2.4x while retaining slight pitch variation and the existing sound cooldown to avoid constant overlapping playback.
+- Rescaled Zagred's detailed devil body to player height and hitbox while retaining his horns, wings, claws, ribs, and tail; his open five-leaf grimoire now hovers and moves with his casting animation.
+
+## 0.87.0 - Legion chessboard and Anti-Magic weapon passives
+- Rebuilt Legion's board toggle as a following 3D chessboard and Gehenna Game as a circular, crimson-rimmed platform with a full modeled army; pieces distinguish pawns, rooks, knights, bishops, queens, and kings.
+- Reduced Legion's repeat/ambient VFX while retaining spell impacts and queen signatures.
+- Added a custom Anti-Magic Tensura engraving to the Anti-Magic swords. Anti-Magic-only passives now include projectile reflection, Demon-Dweller magic absorption and charged release, and the Demon-Destroyer / Slasher enchantment-stripping effects.
+- Black Divider briefly enlarges the Demon-Slayer and extends reach for Anti-Magic users.
+- Added a short post-release casting wind-up (4 ticks when mastered, 7 otherwise); spells still only begin after key release. Suppressed incidental Bone/Sand construct props on non-construct casts; Recombination constructs remain unchanged.
+
+## 0.61.0 - Julius Time Magic expansion and client crash fix
+
+- New: six appended Time Magic pages, preserving all previous page indices; the added spells use the existing balance, time-stop and VFX systems.
+- Fixed: floating grimoire page rendering now reacquires the active render buffer when switching textures, preventing the reported `BufferBuilder: Not building!` client crash.
 
 ## 0.58 - Every new magic has a real grimoire; Ice and Dark VFX, sounds, summons
 
@@ -348,7 +578,7 @@ New (nothing replaced, nothing removed):
   - Old Lords migrate automatically.
   - Anti-Magic is now event only: an op gives it with `/multiverse event antimagic <player>`.
   - **New:** a new Anti-Magic icon.
-- **New: gamerules** for the per-world switches: `/gamerule nusmp...`. Examples: `nusmpZagredBoss`, `nusmpAntiMagicEventOnly`, `nusmpPvpHitCapPercent`, `nusmpSpellCooldownPercent`.
+- **New: gamerules** for the per-world switches: `/gamerule anime_multiverse...`. Examples: `nusmpZagredBoss`, `nusmpAntiMagicEventOnly`, `nusmpPvpHitCapPercent`, `nusmpSpellCooldownPercent`.
 - **Fixes:**
   - Charmy's Cotton/Food pages no longer stay sealed.
   - World Tree trees are taken back fully, even after a restart.
@@ -424,7 +654,7 @@ New (nothing replaced, nothing removed):
 - **Shaders and Blender:** labPBR specular maps let Photon shine the wet paint. A Blender builder for the palette & brush (`tools/blender/build_palette_brush.py`) has a preview at `docs/blender/previews/palette_brush.png`.
 
 ## 0.43 - Better Combat compatibility
-- **New: Better Combat support.** With [Better Combat](https://modrinth.com/mod/better-combat) installed, every Black Clover sword gets combo swings, attack hitboxes and dual wielding. The files are in `data/nusmp/weapon_attributes`. Without Better Combat nothing changes: the files are just ignored, and the dependency is optional.
+- **New: Better Combat support.** With [Better Combat](https://modrinth.com/mod/better-combat) installed, every Black Clover sword gets combo swings, attack hitboxes and dual wielding. The files are in `data/anime_multiverse/weapon_attributes`. Without Better Combat nothing changes: the files are just ignored, and the dependency is optional.
   - **Asta's and Licht's blades** (Demon-Slasher, Demon-Slayer, Demon-Dweller, Demon-Destroyer and Licht's two) are one-handed, so you can dual-wield them as in canon. The big blades reach further.
   - **Rimeheart Runeblade** is one-handed, so its "second magic sword in the off hand" bonus works with Better Combat's dual wielding.
   - **Other weapons:** the Miasma-Infused Katana uses the two-handed katana set (Yami's style), the Spell-Forged Rapier the rapier set, the Severing Greatsword the claymore set, and the magic tool sword and spear the sword and spear sets.
@@ -433,7 +663,7 @@ New (nothing replaced, nothing removed):
 ## 0.42 - Mirror Magic overhaul (Gauche Adlai)
 - **Real mirrors:** every Mirror spell now summons an ornate silver mirror. Frames come in five shapes (oval, arch, round, gothic crest and diamond), with glass, a flickering violet mana corona, distortion ripples and an edge glow.
 - **Replacements:** Reflect Refrain, Real Double, Reflect Ray and Full Reflection (page ids are kept).
-  - **Real Double:** doubles are now real, living mirror clones (`nusmp:mirror_double`). Each wears your mirrored skin and holds your weapon.
+  - **Real Double:** doubles are now real, living mirror clones (`anime_multiverse:mirror_double`). Each wears your mirrored skin and holds your weapon.
     - **Cost:** each double costs a tenth of your max magicules, with aura making up any shortfall.
     - **Combat:** doubles fight beside you, echo every spell you cast and pull enemies off you. 35% of the blows aimed at you land on a double.
     - **Trading places:** sneak-cast to swap places with a double.
@@ -446,7 +676,7 @@ New (nothing replaced, nothing removed):
 - Guide with Blender and shader notes: `docs/mirror_spec.md`.
 
 ## 0.41 - Dream Magic's pocket dimension, Painting Magic
-- **Replacement: Dream World and Glamour World** no longer only debuff a field. They pull their targets into a real pocket dimension, `nusmp:dream`: a pastel arena under an iridescent dome with a starry sky.
+- **Replacement: Dream World and Glamour World** no longer only debuff a field. They pull their targets into a real pocket dimension, `anime_multiverse:dream`: a pastel arena under an iridescent dome with a starry sky.
   - **Manifestation:** inside, the caster's words become solid (bear, feast, fire, ice, cage, stars, wall, sleep). Dorothy also reads minds: what dreamers say can be turned against them.
   - **Exhaustion:** a dream load wears each dreamer's mind down until it breaks.
   - **Breakout:** heavy combined damage, teleporting, or casting Spatial, Time, Anti-Magic or Dream Magic shatters the dream.
@@ -575,7 +805,7 @@ New pages (appended; Time Magic VFX untouched, new effects built to the same sta
 - Page ids are unchanged where a page was replaced, so unlocked pages and mastery carry over. Concept spec for every weapon (classification, visuals, abilities, Blender breakdown): `docs/weapons_spec.md`.
 
 ## Creative grimoires no longer overwrite yours
-- Right-clicking an unbound (creative-tab) grimoire when you already have one now does nothing and keeps the item; reset first with `/nusmp grimoire reset <player>`. Binding also keeps the clicked book's cover (it used to fall back to the default cover).
+- Right-clicking an unbound (creative-tab) grimoire when you already have one now does nothing and keeps the item; reset first with `/anime_multiverse grimoire reset <player>`. Binding also keeps the clicked book's cover (it used to fall back to the default cover).
 
 ## Fire, Water, Wind and Earth spell visuals (after the anime / wiki)
 Layers in `vfx/client/layer/` (`FireSpellLayer`, `WaterSpellLayer`, `WindSpellLayer`, `EarthSpellLayer`, shared `ElementFx`), textures from `tools/gen_element_vfx_textures.py`. Old effects are kept; these books now use the new ones:
@@ -583,11 +813,11 @@ Layers in `vfx/client/layer/` (`FireSpellLayer`, `WaterSpellLayer`, `WindSpellLa
 - **Water**: Sea Dragon's Roar = a water dragon with a sinuous body flying to the target, splash crown on impact; Sea Dragon's Cradle = a whirling water sphere ringed by watery globs that follows you.
 - **Wind**: Gust Lane = Swallow's Gale (swallows made of wind, streaks, rolling rings); Spirit Storm = a green-white tornado around you.
 - **Earth**: Earth Spikes = 3D stone spikes erupting one after another; Earth Wall = cracks, dust and rubble along the wall; Mother Earth Split = a racing crack with stone slabs heaving up.
-- Test any of them: `/nusmp vfx fire_lion|fire_spear|fire_pillar|fire_burst|water_dragon|water_cradle|water_burst|wind_tornado|wind_gale|stone_spikes|earth_rise|earth_fissure [power]`.
+- Test any of them: `/anime_multiverse vfx fire_lion|fire_spear|fire_pillar|fire_burst|water_dragon|water_cradle|water_burst|wind_tornado|wind_gale|stone_spikes|earth_rise|earth_fissure [power]`.
 - Preview without the game: `python tools/vfx_preview/preview.py [scene...]` compiles the real layer code against small stubs and renders the frames to `build/vfx_preview/` (scenes in `tools/vfx_preview/scenes.json`).
 
 ## Multiverse systems (commands under `/multiverse`)
-Server config: `world/serverconfig/nusmp-multiverse-server.toml`; client config: `config/nusmp-multiverse-client.toml`. The old `/nusmp` commands still work.
+Server config: `world/serverconfig/nusmp-multiverse-server.toml`; client config: `config/nusmp-multiverse-client.toml`. The old `/anime_multiverse` commands still work.
 
 **Grimoire Acceptance Ceremony**
 - Once a year (real-world March by default, or `/multiverse ceremony start|stop`) grimoires choose every eligible player who comes within 48 blocks of a Grimoire Tower. Eligible = no grimoire yet.

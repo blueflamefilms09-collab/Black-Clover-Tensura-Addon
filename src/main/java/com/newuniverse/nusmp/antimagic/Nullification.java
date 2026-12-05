@@ -47,7 +47,7 @@ public final class Nullification {
 
     private static int jam(LivingEntity t, int seconds, float chance, float misfire, boolean ultimateOnly) {
         Skills skills;
-        try { skills = SkillAPI.getSkillsFrom(t); } catch (Throwable noSkills) { return 0; }
+        try { skills = SkillAPI.getSkillsFrom(t); } catch (RuntimeException | LinkageError noSkills) { return 0; }
         if (skills == null) return 0;
         int n = 0;
         for (ManasSkillInstance i : new ArrayList<>(skills.getLearnedSkills())) {
@@ -78,10 +78,10 @@ public final class Nullification {
     /**
      * Shatters magic constructs within r of c: Tensura barriers, jails and area spells (boss arena walls are spared), spell
      * projectiles, barrier effects, and barrier skills toggled on. What belongs to 'by' or its allies is left alone.
-     * Returns how many things broke.
+     * Star Magic stars and Quartile Scutum panes inside are dispelled with a chance ({@code star.dispelChance}). Returns how many things broke.
      */
     public static int shatterBarriers(ServerLevel level, Vec3 c, double r, LivingEntity by) {
-        int n = 0;
+        int n = com.newuniverse.nusmp.star.StarDispel.onDispel(level, c, r, by);        // Star Magic nodes: a star or pane inside may break (server chance star.dispelChance; a no-op while none exists)
         AABB box = new AABB(c, c).inflate(r);
         for (Entity e : level.getEntities((Entity) null, box, e -> !(e instanceof LivingEntity) && e.isAlive() && e.position().distanceToSqr(c) <= r * r)) {
             String cls = e.getClass().getName();
@@ -106,7 +106,7 @@ public final class Nullification {
     /** Toggles off every barrier skill of 't' (Multilayer Barrier, Ranged Barrier, ...). */
     static int barrierSkillsOff(LivingEntity t) {
         Skills skills;
-        try { skills = SkillAPI.getSkillsFrom(t); } catch (Throwable noSkills) { return 0; }
+        try { skills = SkillAPI.getSkillsFrom(t); } catch (RuntimeException | LinkageError noSkills) { return 0; }
         if (skills == null) return 0;
         int n = 0;
         for (ManasSkillInstance i : new ArrayList<>(skills.getLearnedSkills())) {
@@ -135,11 +135,11 @@ public final class Nullification {
     public static boolean playerSide(LivingEntity t) {
         if (t instanceof Player) return true;
         if (t instanceof OwnableEntity o && o.getOwnerUUID() != null) return true;
-        try { return io.github.manasmods.tensura.storage.ep.ExistenceStorage.isSummon(t); } catch (Throwable ignored) { return false; }
+        try { return io.github.manasmods.tensura.storage.ep.ExistenceStorage.isSummon(t); } catch (RuntimeException | LinkageError ignored) { return false; }
     }
 
     /** Max EP, 0 without Tensura data. */
     public static double maxEP(LivingEntity e) {
-        try { return EnergyHelper.getMaxEP(e); } catch (Throwable ignored) { return 0; }
+        try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError ignored) { return 0; }
     }
 }

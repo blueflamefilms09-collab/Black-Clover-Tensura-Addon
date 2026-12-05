@@ -8,16 +8,18 @@ import com.newuniverse.nusmp.blackclover.GrimoireItem;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.core.magic.grimoire.GrimoireCarry;
 import com.newuniverse.nusmp.core.magic.grimoire.GrimoireShelfLayout;
+import com.newuniverse.nusmp.entity.ZagredBossEntity;
+import com.newuniverse.nusmp.grimoire.CanonBook;
 import com.newuniverse.nusmp.grimoire.GrimoireBookPlan;
+import com.newuniverse.nusmp.grimoire.GrimoireRevampConfig;
+import com.newuniverse.nusmp.grimoire.GrimoireRevampMath;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -41,6 +43,9 @@ import java.util.HashSet;
 import java.util.Iterator;
 import java.util.Map;
 import java.util.Set;
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
+import com.newuniverse.nusmp.particle.fx.FxTone;
 
 /**
  * Draws carried grimoires (0.22):
@@ -60,8 +65,33 @@ import java.util.Set;
  * Everything is computed every frame from game time + partial tick; no entities, nothing ticked over the network.
  */
 public final class GrimoireFloatClient {
-    private static final ResourceLocation LEAF = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/item/grimoire_book/page_leaf.png");
-    private static final ResourceLocation LEAF_TATTERED = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/item/grimoire_book/page_leaf_tattered.png");
+    private static ItemStack zagredBook = ItemStack.EMPTY;
+
+    private static final ResourceLocation LEAF = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/item/grimoire_book/page_leaf.png");
+    private static final ResourceLocation LEAF_TATTERED = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/item/grimoire_book/page_leaf_tattered.png");
+    /**
+     * 1.99.0 (performance pass): the rune texture of each magic, found once per resource reload. It used to be worked out for every floating grimoire on every frame: a lower-cased name, two string
+     * concatenations, a location, and a question to the resource manager ("is there a _rune_ring file?"), which walks the resource packs.
+     */
+    private static final ResourceLocation[] RUNE_TEXTURES = new ResourceLocation[MagicType.values().length];
+    private static int runeEpoch = -1;
+
+    static ResourceLocation runeTexture(ItemStack stack) {
+        MagicType magic = MagicType.byName(GrimoireItem.data(stack).getString("Magic"));
+        int epoch = com.newuniverse.nusmp.perf.PerfEpoch.get();
+        if (epoch != runeEpoch) {
+            java.util.Arrays.fill(RUNE_TEXTURES, null);
+            runeEpoch = epoch;
+        }
+        ResourceLocation cached = RUNE_TEXTURES[magic.ordinal()];
+        if (cached != null) return cached;
+        String id = magic.name().toLowerCase(java.util.Locale.ROOT);
+        ResourceLocation ring = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/magic_runes/" + id + "_rune_ring.png");
+        ResourceLocation found = Minecraft.getInstance().getResourceManager().getResource(ring).isPresent() ? ring
+                : ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/magic_runes/" + id + ".png");
+        RUNE_TEXTURES[magic.ordinal()] = found;
+        return found;
+    }
 
     private static final class Entry {
         ItemStack stack;
@@ -85,14 +115,23 @@ public final class GrimoireFloatClient {
     private static final Map<Integer, ItemStack> HIP = new HashMap<>();
     /** Page flips by entity id: {start game time, reverse ? 1 : 0}. */
     private static final Map<Integer, long[]> FLIPS = new HashMap<>();
+    /** Smoothed crouch amount by entity id: {amount 0..1, game time of the last update} (5.8.1; one two-float array per owner, dropped with the owner). */
+    private static final Map<Integer, float[]> SNEAK = new HashMap<>();
     private static final RandomSource RNG = RandomSource.create();
+    /** Cheap classic-model copies of the stacks of distant owners (revamp level of detail), by stack identity; bounded and cleared on logout. */
+    private static final Map<ItemStack, ItemStack> LOD = new java.util.IdentityHashMap<>();
+
+    private static ItemStack lod(ItemStack stack) {
+        if (LOD.size() > 96) LOD.clear();
+        return LOD.computeIfAbsent(stack, GrimoireItem::withClassicView);
+    }
 
     private GrimoireFloatClient() {}
 
     public static void init() {
         NeoForge.EVENT_BUS.addListener(GrimoireFloatClient::onRender);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { FLOATING.clear(); HIP.clear(); FLIPS.clear(); });
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); LOD.clear(); GrimoireRevampFx.clear(); });
     }
 
     /** The local view of a player's Grimoire Slot (EMPTY if unknown). */
@@ -129,7 +168,7 @@ public final class GrimoireFloatClient {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) { FLOATING.clear(); HIP.clear(); FLIPS.clear(); return; }
+        if (mc.level == null) { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); LOD.clear(); GrimoireRevampFx.clear(); return; }
         long now = mc.level.getGameTime();
         Iterator<Map.Entry<Integer, Entry>> it = FLOATING.entrySet().iterator();
         while (it.hasNext()) {
@@ -139,12 +178,15 @@ public final class GrimoireFloatClient {
             if (ent == null || !ent.isAlive() || (e.vanishAt >= 0 && now - e.vanishAt > GrimoireCarry.CLOSE_TICKS + GrimoireCarry.TRAVEL_TICKS + 1)) it.remove();
         }
         FLIPS.entrySet().removeIf(f -> now - f.getValue()[0] > GrimoireCarry.flipDuration() + 2);
-        if (now % 40 == 0) HIP.keySet().removeIf(id -> mc.level.getEntity(id) == null);
+        if (now % 40 == 0) {
+            HIP.keySet().removeIf(id -> mc.level.getEntity(id) == null);
+            SNEAK.keySet().removeIf(id -> !HIP.containsKey(id) && !FLOATING.containsKey(id));
+        }
     }
 
     // ---------------------------------------------------------------- rendering
     private static void onRender(RenderLevelStageEvent event) {
-        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES || (FLOATING.isEmpty() && HIP.isEmpty())) return;
+        if (event.getStage() != RenderLevelStageEvent.Stage.AFTER_PARTICLES) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
         float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
@@ -160,6 +202,8 @@ public final class GrimoireFloatClient {
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
         PoseStack pose = new PoseStack();
 
+        renderZagredBook(mc, buffers, pose, cam, partial);
+
         Set<Integer> ids = new HashSet<>(HIP.keySet());
         ids.addAll(FLOATING.keySet());
         for (int id : ids) {
@@ -167,6 +211,7 @@ public final class GrimoireFloatClient {
             Entry e = FLOATING.get(id);
             ItemStack hipStack = HIP.getOrDefault(id, ItemStack.EMPTY);
             boolean sneak = owner.isCrouching();
+            float sn = sneakAmount(id, sneak, mc.level.getGameTime() + partial);     // 5.8.1: 0..1, glides instead of jumping when shift is pressed
             boolean self = firstPerson && owner == mc.getCameraEntity();
 
             GrimoireCarry.Pose p;
@@ -178,7 +223,7 @@ public final class GrimoireFloatClient {
             if (e != null && e.vanishAt < 0) {
                 age = now - e.start;
                 arrived = GrimoireCarry.travel(age);
-                p = GrimoireCarry.trip(true, age, sneak);
+                p = GrimoireCarry.trip(true, age, sn);
                 step = GrimoireCarry.openStep(age);
                 stack = e.view(step);
             } else if (e != null) {
@@ -186,19 +231,23 @@ public final class GrimoireFloatClient {
                 step = GrimoireCarry.closeStep(back);
                 if (step > 0) {                              // closing up in front of the hand first
                     arrived = 1;
-                    p = sneak ? GrimoireCarry.HAND_SNEAK : GrimoireCarry.HAND;
+                    p = GrimoireCarry.hand(sn);
                     age = now - e.start;
                 } else {
                     arrived = 0;
-                    p = GrimoireCarry.trip(false, back - GrimoireCarry.CLOSE_TICKS, sneak);
+                    p = GrimoireCarry.trip(false, back - GrimoireCarry.CLOSE_TICKS, sn);
                 }
                 stack = e.view(step);
             } else {
                 if (hipStack.isEmpty() || self) continue;
                 arrived = 0;
-                p = sneak ? GrimoireCarry.HIP_SNEAK : GrimoireCarry.HIP;
+                p = GrimoireCarry.hip(sn);
                 stack = hipStack;
             }
+            // revamp level of detail: 24-64 blocks away the owner's book is the cheap classic model with no effects, further it is not drawn (docs/grimoire_revamp.md)
+            GrimoireRevampMath.Tier tier = self ? GrimoireRevampMath.Tier.FULL : GrimoireRevampMath.tier(owner.distanceToSqr(cam));
+            if (tier == GrimoireRevampMath.Tier.CULL) continue;
+            if (tier == GrimoireRevampMath.Tier.LOD) stack = lod(stack);
             // with nothing in the slot (book lost while out) the stowed book fades instead of landing at the hip
             float fade = e != null && e.vanishAt >= 0 && hipStack.isEmpty() ? 1f - GrimoireCarry.travel(back - GrimoireCarry.CLOSE_TICKS) : 1f;
             float bob = GrimoireShelfLayout.bob(0, age, arrived);
@@ -223,11 +272,13 @@ public final class GrimoireFloatClient {
             } else {
                 double yaw = Math.toRadians(Mth.rotLerp(partial, owner.yBodyRotO, owner.yBodyRot));
                 Vec3 fwd = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw)), right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
-                Vec3 at = owner.getPosition(partial).add(right.scale(p.right())).add(fwd.scale(p.forward())).add(0, p.up() + bob, 0);
+                Vec3 at = julius(stack)
+                        ? owner.getPosition(partial).add(fwd.scale(-0.42)).add(0, owner.getBbHeight() + 0.28 + bob, 0)
+                        : owner.getPosition(partial).add(right.scale(p.right())).add(fwd.scale(p.forward())).add(0, p.up() + bob, 0);
                 pose.translate(at.x - cam.x, at.y - cam.y, at.z - cam.z);
-                pose.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(yaw) + p.yaw() + sway));
-                pose.mulPose(Axis.XP.rotationDegrees(p.pitch()));
-                pose.mulPose(Axis.ZP.rotationDegrees(p.roll()));
+                pose.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(yaw) + (julius(stack) ? 0f : p.yaw()) + sway));
+                pose.mulPose(Axis.XP.rotationDegrees(julius(stack) ? 0f : p.pitch()));
+                pose.mulPose(Axis.ZP.rotationDegrees(julius(stack) ? 0f : p.roll()));
                 float s = p.scale() * fade;
                 if (s <= 0.01f) { pose.popPose(); continue; }
                 pose.scale(s, s, s);
@@ -243,12 +294,13 @@ public final class GrimoireFloatClient {
                 }
                 juliusCylinder(pose, buffers, now, arrived, step, light);   // 0.38: no page flip, his pages never need turning
                 pose.popPose();
-                if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sneak, null, lightAt(owner, partial));
+                if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sn, null, lightAt(owner, partial));
                 continue;
             }
             if (arrived >= 1f) {
                 // summoned: the in-hand context makes the model glow; step > 0 draws the open V
                 mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND, light, OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, id);
+                if (tier == GrimoireRevampMath.Tier.FULL) GrimoireRevampFx.draw(mc, pose, buffers, cam, id, stack, step, now);      // the revamp's glow halo, rune ring and particles (nothing with visual.classicGrimoires)
             } else {
                 // dormant or travelling: same placement as the in-hand transform, without the glow
                 pose.pushPose();
@@ -260,15 +312,50 @@ public final class GrimoireFloatClient {
             }
             if (flip != null && step == GrimoireCarry.OPEN_STEPS) pages(pose, buffers, cam, stack, now - flip[0], flip[1] == 1, light);
             pose.popPose();
-            if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sneak, strapTop, lightAt(owner, partial));
+            if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sn, strapTop, lightAt(owner, partial));
         }
         buffers.endBatch();
         modelView.popMatrix();
         RenderSystem.applyModelViewMatrix();
     }
 
+    /** The owner's smoothed crouch amount (0 standing .. 1 crouching); with {@code visual.smoothSneak} off it is the plain yes / no of before 5.8.1. Called once per owner per frame. */
+    private static float sneakAmount(int id, boolean sneak, float now) {
+        if (!GrimoireRevampConfig.smoothSneak()) return sneak ? 1f : 0f;
+        float[] s = SNEAK.get(id);
+        if (s == null) { SNEAK.put(id, new float[]{sneak ? 1f : 0f, now}); return sneak ? 1f : 0f; }
+        s[0] = GrimoireCarry.sneakStep(s[0], sneak, now - s[1]);
+        s[1] = now;
+        return s[0];
+    }
+
+    private static void renderZagredBook(Minecraft mc, MultiBufferSource.BufferSource buffers, PoseStack pose, Vec3 camera, float partial) {
+        for (var entity : mc.level.entitiesForRendering()) {
+            if (!(entity instanceof ZagredBossEntity zagred) || !zagred.isAlive() || zagred.isInvisible()
+                    || zagred.distanceToSqr(camera) > 96 * 96) continue;
+            if (zagredBook.isEmpty())
+                zagredBook = GrimoireItem.withOpenView(GrimoireItem.createCanon(CanonBook.ZAGRED), GrimoireCarry.OPEN_STEPS);
+
+            float age = zagred.tickCount + partial;
+            boolean casting = zagred.clientState() == ZagredBossEntity.STATE_CASTING;
+            double yaw = Math.toRadians(Mth.rotLerp(partial, zagred.yBodyRotO, zagred.yBodyRot));
+            Vec3 forward = new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
+            Vec3 right = new Vec3(-Math.cos(yaw), 0, -Math.sin(yaw));
+            Vec3 at = zagred.getPosition(partial).add(forward.scale(-0.4)).add(right.scale(0.28))
+                    .add(0, zagred.getBbHeight() + 0.08 + Mth.sin(age * 0.09f) * 0.045f, 0);
+            pose.pushPose();
+            pose.translate(at.x - camera.x, at.y - camera.y, at.z - camera.z);
+            pose.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(yaw) + Mth.sin(age * 0.05f) * 3f));
+            pose.mulPose(Axis.ZP.rotationDegrees(casting ? Mth.sin(age * 0.3f) * 7f : Mth.sin(age * 0.04f) * 2f));
+            pose.scale(0.85f, 0.85f, 0.85f);
+            mc.getItemRenderer().renderStatic(zagredBook, ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,
+                    LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, zagred.getId());
+            pose.popPose();
+        }
+    }
+
     /** The grimoire model's third-person right-hand display transform (models/item/grimoire.json), then the item renderer's centring. */
-    private static void handTransform(PoseStack pose) {
+    static void handTransform(PoseStack pose) {
         pose.translate(0f, 3f / 16f, 1.5f / 16f);
         pose.scale(0.7f, 0.7f, 0.7f);
         pose.translate(-0.5f, -0.5f, -0.5f);
@@ -280,8 +367,8 @@ public final class GrimoireFloatClient {
     }
 
     // ---------------------------------------------------------------- 0.35: Julius's coverless grimoire, the holster harness
-    private static final ResourceLocation HARNESS_LEATHER = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/grimoire_harness_leather.png");
-    private static final ResourceLocation HARNESS_BRASS = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/grimoire_harness_brass.png");
+    private static final ResourceLocation HARNESS_LEATHER = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/grimoire_harness_leather.png");
+    private static final ResourceLocation HARNESS_BRASS = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/grimoire_harness_brass.png");
 
     /**
      * Julius Novachrono's canon Time grimoire is drawn as the coverless page drum of the anime (the only grimoire in the Clover
@@ -293,7 +380,7 @@ public final class GrimoireFloatClient {
         return "julius".equalsIgnoreCase(d.getString("Canon"));         // 0.38: Julius's book only again; other Time grimoires are books
     }
 
-    private static final ResourceLocation DRUM_EDGE = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/item/grimoire_book/drum_edge.png");
+    private static final ResourceLocation DRUM_EDGE = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/item/grimoire_book/drum_edge.png");
 
     /**
      * The Time grimoire's page drum (0.37, after the owner's screenshot): a solid cylinder of cream pages packed edge to edge from
@@ -363,12 +450,12 @@ public final class GrimoireFloatClient {
      * The belt: a leather band round the owner's waist with a brass buckle in front, and the hanging strap from the right hip to
      * the book. Drawn on top of the player like a cosmetic layer, so it never takes an armour slot. World space, camera-relative.
      */
-    private static void belt(MultiBufferSource buffers, Player owner, float partial, Vec3 cam, boolean sneak, Vector3f strapTop, int light) {
+    private static void belt(MultiBufferSource buffers, Player owner, float partial, Vec3 cam, float sneak, Vector3f strapTop, int light) {
         PoseStack.Pose last = new PoseStack().last();
         double yaw = Math.toRadians(Mth.rotLerp(partial, owner.yBodyRotO, owner.yBodyRot));
         Vector3f fwd = new Vector3f((float) -Math.sin(yaw), 0, (float) Math.cos(yaw)), right = new Vector3f((float) -Math.cos(yaw), 0, (float) -Math.sin(yaw));
         Vec3 pos = owner.getPosition(partial).subtract(cam);
-        Vector3f c = new Vector3f((float) pos.x, (float) pos.y + (sneak ? 0.62f : 0.78f), (float) pos.z);
+        Vector3f c = new Vector3f((float) pos.x, (float) pos.y + Mth.lerp(sneak, 0.78f, 0.62f), (float) pos.z);
         float hw = 0.27f, hd = 0.155f, hh = 0.05f;
         VertexConsumer leather = buffers.getBuffer(RenderType.entityCutoutNoCull(HARNESS_LEATHER));
         float[][] corners = {{-1, 1}, {1, 1}, {1, -1}, {-1, -1}};          // (side, front) round the waist: front, right, back, left
@@ -432,7 +519,8 @@ public final class GrimoireFloatClient {
      */
     private static void pages(PoseStack pose, MultiBufferSource buffers, Vec3 cam, ItemStack stack, float age, boolean reverse, int light) {
         Style style = style(stack);
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(style == Style.ANTI ? LEAF_TATTERED : LEAF));
+        RenderType pageType = RenderType.entityCutoutNoCull(style == Style.ANTI ? LEAF_TATTERED : LEAF);
+        RenderType runeType = RenderType.entityTranslucent(runeTexture(stack));
         int[] tint = switch (style) {
             case ANTI -> new int[]{120, 104, 108};
             case EMBER -> new int[]{255, 226, 196};
@@ -455,8 +543,11 @@ public final class GrimoireFloatClient {
             float x1 = x0 + Mth.cos(a1) * half + jx, z1 = z0 + Mth.sin(a1) * half + jz;
             float x2 = x1 + Mth.cos(a2) * half, z2 = z1 + Mth.sin(a2) * half;
             int a = (int) (alpha * (style == Style.ANTI ? 230 : 245));
-            strip(vc, pose.last(), x0, z0, x1, z1, y0, y1, 0f, 0.5f, tint, a, light);
-            strip(vc, pose.last(), x1, z1, x2, z2, y0, y1, 0.5f, 1f, tint, a, light);
+            // BufferSource may flush the previously selected RenderType when switching texture.
+            strip(buffers.getBuffer(pageType), pose.last(), x0, z0, x1, z1, y0, y1, 0f, 0.5f, tint, a, light);
+            strip(buffers.getBuffer(pageType), pose.last(), x1, z1, x2, z2, y0, y1, 0.5f, 1f, tint, a, light);
+            strip(buffers.getBuffer(runeType), pose.last(), x0, z0, x1, z1, y0, y1, 0f, 0.5f, tint, a, light);
+            strip(buffers.getBuffer(runeType), pose.last(), x1, z1, x2, z2, y0, y1, 0.5f, 1f, tint, a, light);
             if (RNG.nextFloat() < 0.4f) particle(pose.last().pose(), cam, style, x2, (y0 + y1) * 0.5f + (RNG.nextFloat() - 0.5f) * 10f, z2);
         }
         pose.popPose();
@@ -469,18 +560,18 @@ public final class GrimoireFloatClient {
         float len = Mth.sqrt(nx * nx + nz * nz);
         if (len < 1e-4f) return;
         nx /= len; nz /= len;
-        vertex(vc, last, xa, y1, za, u0, 0f, c, a, light, nx, nz);
-        vertex(vc, last, xa, y0, za, u0, 1f, c, a, light, nx, nz);
-        vertex(vc, last, xb, y0, zb, u1, 1f, c, a, light, nx, nz);
-        vertex(vc, last, xb, y1, zb, u1, 0f, c, a, light, nx, nz);
+        for (int side = 0; side < 2; side++) {
+            float normal = side == 0 ? 1f : -1f;
+            vertex(vc, last, xa, y1, za, u0, 0f, c, a, light, nx * normal, nz * normal);
+            vertex(vc, last, xb, y1, zb, u1, 0f, c, a, light, nx * normal, nz * normal);
+            vertex(vc, last, xb, y0, zb, u1, 1f, c, a, light, nx * normal, nz * normal);
+            vertex(vc, last, xa, y0, za, u0, 1f, c, a, light, nx * normal, nz * normal);
+        }
     }
 
     private static void vertex(VertexConsumer vc, PoseStack.Pose last, float x, float y, float z, float u, float v, int[] c, int a, int light, float nx, float nz) {
         vc.addVertex(last, x, y, z).setColor(c[0], c[1], c[2], a).setUv(u, v).setOverlay(OverlayTexture.NO_OVERLAY).setLight(light).setNormal(last, nx, 0f, nz);
     }
-
-    private static final DustParticleOptions RED_SPARK = new DustParticleOptions(new Vector3f(0.75f, 0.06f, 0.1f), 0.7f);
-    private static final DustParticleOptions EARTH_DUST = new DustParticleOptions(new Vector3f(0.55f, 0.42f, 0.26f), 0.8f);
 
     /** A particle at a point of the page's free edge (model units, transformed to the world). */
     private static void particle(Matrix4f m, Vec3 cam, Style style, float x, float y, float z) {
@@ -488,16 +579,16 @@ public final class GrimoireFloatClient {
         if (mc.level == null) return;
         Vector4f v = m.transform(new Vector4f(x, y, z, 1f));
         double wx = cam.x + v.x(), wy = cam.y + v.y(), wz = cam.z + v.z();
-        ParticleOptions type;
+        FxTone type;
         double vy = 0;
         switch (style) {
-            case ANTI -> { type = RNG.nextBoolean() ? ParticleTypes.SMOKE : RED_SPARK; vy = 0.01; }
-            case EMBER -> { type = RNG.nextInt(4) == 0 ? ParticleTypes.FLAME : ParticleTypes.SMALL_FLAME; vy = 0.02; }
-            case DROPLET -> type = RNG.nextInt(3) == 0 ? ParticleTypes.SPLASH : ParticleTypes.FALLING_WATER;
-            case GUST -> { type = ParticleTypes.CLOUD; vy = 0.01; }
-            case DUST -> type = EARTH_DUST;
+            case ANTI -> { type = FxTone.DARK; vy = 0.01; }
+            case EMBER -> { type = FxTone.LIGHT; vy = 0.02; }
+            case DROPLET -> type = FxTone.LIGHT;
+            case GUST -> { type = FxTone.LIGHT; vy = 0.01; }
+            case DUST -> type = FxTone.DARK;                                    // earth dust: the dull flock
             default -> { return; }                                                 // plain parchment: just the rustle
         }
-        mc.level.addParticle(type, wx, wy, wz, (RNG.nextFloat() - 0.5f) * 0.02, vy, (RNG.nextFloat() - 0.5f) * 0.02);
+        Fx.spray(mc.level, FxThemes.SKILL_GRIMOIRE, type, wx, wy, wz, 1, (RNG.nextFloat() - 0.5f) * 0.02, vy, (RNG.nextFloat() - 0.5f) * 0.02, 1.0);
     }
 }

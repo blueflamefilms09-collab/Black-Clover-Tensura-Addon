@@ -82,12 +82,14 @@ public final class ForbiddenMagic {
     public static double manaTax(Player p) { return data(p).getDouble("nusmp_mana_tax"); }
 
     // ---------------------------------------------------------------- contract
-    /** Price: "maxhp" (-2 hearts permanently), "seal" (a random page sealed for good), or "tax" (+15% cost on all grimoire magic). */
+    /** Price: "maxhp" (-2 hearts permanently), "seal" (a random page sealed for good), or "tax" (+15% cost on all grimoire magic). 3.48.0 adds "half" (half the maximum health for good), "eye_left" and "eye_right" (a lost eye). */
     public static boolean bind(ServerPlayer p, String price) {
+        if (com.newuniverse.nusmp.relics.djinn.Bonds.refuse(p, com.newuniverse.nusmp.relics.djinn.Bonds.Kind.DEVIL, "a devil contract")) return false;   // 1.24.0: one bond, a Spirit, a Devil or a Djinn
         var g = GrimoirePages.grimoireOf(p);
         if (g.isEmpty()) { GrimoireBook.fail(p, "You need a grimoire to bargain with."); return false; }
         if (devilOf(p) != null) { GrimoireBook.fail(p, "A devil already lives in your grimoire."); return false; }
         ManasSkillInstance inst = g.get();
+        if (com.newuniverse.nusmp.devil.phase2.Phase2.pactTaken(p, PactDevil.forMagic(GrimoirePages.magicOf(inst)).name())) return false;        // phase 2 (setting, off by default): a grimoire pact devil with a holder is not bound again; checked before the price is paid
         CompoundTag d = data(p);
         switch (price) {
             case "maxhp" -> {
@@ -99,13 +101,14 @@ public final class ForbiddenMagic {
                 if (inst.getSkill() instanceof GrimoireBook b) {
                     for (int m = b.familyCount() - 1; m >= 1; m--) {
                         if (GrimoireBook.isUnlocked(inst, m)) {
-                            inst.getOrCreateTag().putInt("Unlocked", inst.getOrCreateTag().getInt("Unlocked") & ~(1 << m));
+                            GrimoireBook.relock(inst, m);
                             p.displayClientMessage(Component.literal("The devil seals " + b.page(m).name() + " forever.").withStyle(ChatFormatting.DARK_RED), false);
                             break;
                         }
                     }
                 }
             }
+            case "half", "eye_left", "eye_right" -> { /* 3.48.0: the new prices add no old price; com.newuniverse.nusmp.devil.DevilContracts.grant records them below */ }
             default -> d.putDouble("nusmp_mana_tax", d.getDouble("nusmp_mana_tax") + NUConfig.FORBIDDEN_MANA_TAX.get());
         }
         save(p, d);
@@ -114,6 +117,7 @@ public final class ForbiddenMagic {
         Pacts pacts = Pacts.get(p.getServer());
         pacts.pacts.put(p.getUUID(), devil.name());
         pacts.setDirty();
+        com.newuniverse.nusmp.devil.phase2.Phase2.pactClaim(p, devil.name());                                          // phase 2 (setting): this player now holds that pact devil
         // The cover darkens: Spade -> triple spade, everyone else -> five-leaf.
         GrimoireCover dark = GrimoirePages.coverOf(inst).kingdom == Kingdom.SPADE ? GrimoireCover.TRIPLE_SPADE : GrimoireCover.FIVE_LEAF;
         inst.getOrCreateTag().putString("Cover", dark.name());
@@ -129,11 +133,13 @@ public final class ForbiddenMagic {
         GrimoireBook.unlock(fb, 1);
         SkillAPI.getSkillsFrom(p).learnSkill(fb, Component.literal("Forbidden pages bleed into your grimoire.").withStyle(ChatFormatting.DARK_RED));
         subtitle(p, Component.literal(p.getName().getString() + " has bound " + devil.displayName + ", " + devil.title + "."));
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "spirit.contract", "devil");
+        com.newuniverse.nusmp.devil.DevilContracts.grant(p, price, magic.name());                                       // 3.48.0: the Devil Contract system: tier from the price, attribute from the magic
         return true;
     }
 
-    private static final ResourceLocation MAXHP_ID = ResourceLocation.fromNamespaceAndPath("nusmp", "devil_price_hp");
-    private static final ResourceLocation REWIND_ID = ResourceLocation.fromNamespaceAndPath("nusmp", "rewind_price_hp");
+    private static final ResourceLocation MAXHP_ID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "devil_price_hp");
+    private static final ResourceLocation REWIND_ID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "rewind_price_hp");
 
     static void applyMaxHpPrice(ServerPlayer p, double hp) {
         var a = p.getAttribute(Attributes.MAX_HEALTH);
@@ -213,6 +219,7 @@ public final class ForbiddenMagic {
             q.addLast(p.position());
             while (q.size() > 5) q.removeFirst();
         }
+        HISTORY.keySet().removeIf(id -> e.getServer().getPlayerList().getPlayer(id) == null);        // 4.80.1: a player who left takes their history with them
     }
 
     /** Where this player stood ~4 seconds ago. */

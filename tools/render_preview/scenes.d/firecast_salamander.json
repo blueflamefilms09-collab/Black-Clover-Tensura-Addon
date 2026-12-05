@@ -1,0 +1,287 @@
+{
+ "firecast_salamander_idle": {
+  "kind": "geo",
+  "model": "firecast_salamander",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   520
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "head close 3/4",
+    "yaw": 40,
+    "pitch": 8,
+    "target": [
+     0,
+     0.55,
+     1.5
+    ],
+    "dist": 2.4
+   },
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 12,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 5,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.4
+   },
+   {
+    "name": "from the front",
+    "yaw": 0,
+    "pitch": 8,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.0
+   },
+   {
+    "name": "back 3/4",
+    "yaw": 150,
+    "pitch": 14,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.4
+   }
+  ]
+ },
+ "firecast_salamander_perch": {
+  "kind": "geo",
+  "model": "firecast_salamander",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   560,
+   520
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "perch",
+  "views": [
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 12,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 5,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.4
+   }
+  ]
+ },
+ "firecast_salamander_fly": {
+  "kind": "geo",
+  "model": "firecast_salamander",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0,
+   5
+  ],
+  "tile": [
+   400,
+   340
+  ],
+  "floor": false,
+  "figure": false,
+  "expect": [],
+  "anim": "fly",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 8,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 6.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 5,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 6.0
+   }
+  ]
+ },
+ "firecast_salamander_breathe": {
+  "kind": "geo",
+  "model": "firecast_salamander",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0,
+   7,
+   11,
+   16,
+   24
+  ],
+  "tile": [
+   380,
+   340
+  ],
+  "floor": false,
+  "figure": false,
+  "expect": [],
+  "anim": "breathe",
+  "views": [
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 5,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.6
+   }
+  ]
+ },
+ "firecast_salamander_lod": {
+  "kind": "geo",
+  "model": "firecast_salamander_lod1",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   520
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "perch",
+  "views": [
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 12,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 5,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.4
+   }
+  ]
+ },
+ "firecast_salamander_lod2": {
+  "kind": "geo",
+  "model": "firecast_salamander_lod2",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "00000000",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   520
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "perch",
+  "views": [
+   {
+    "name": "front 3/4",
+    "yaw": 35,
+    "pitch": 12,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.0
+   },
+   {
+    "name": "side (right)",
+    "yaw": -90,
+    "pitch": 5,
+    "target": [
+     0,
+     0.95,
+     0.3
+    ],
+    "dist": 5.4
+   }
+  ]
+ }
+}

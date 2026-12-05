@@ -91,12 +91,18 @@ public final class GrimoireSummon {
         p.displayClientMessage(Component.literal("Your grimoire answers. (sneak + ability key to stow it)").withStyle(ChatFormatting.GOLD), true);
         PaintStudio.onSummon(p, book.magic);                                                    // 0.44: a Painting grimoire brings its palette & brush
         if (book.magic == MagicType.KOTODAMA) KotodamaWords.aura(p);                           // 0.47: the corrupted purple-black aura
+        if (book.magic == MagicType.DICE || book.magic == MagicType.GAME)
+            com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.anim.CastAnim.DICE_FIDDLE);
+        com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "grimoire.opened", book.magic.name().toLowerCase(java.util.Locale.ROOT));
     }
 
     public static void dismiss(ServerPlayer p, boolean effects) {
-        if (FLOATING.remove(p.getUUID()) == null) return;
+        State state = FLOATING.remove(p.getUUID());
+        if (state == null) return;
         broadcast(p, ItemStack.EMPTY);
         PaintStudio.onDismiss(p);                                                               // 0.44: the palette & brush dissolve
+        if (state.magic == MagicType.DICE || state.magic == MagicType.GAME)
+            com.newuniverse.nusmp.anim.CastAnim.stop(p);
         if (effects) {
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PUT, SoundSource.PLAYERS, 0.9f, 1.0f);
             p.displayClientMessage(Component.literal("Your grimoire returns to your side.").withStyle(ChatFormatting.GRAY), true);
@@ -157,7 +163,7 @@ public final class GrimoireSummon {
     // ---------------------------------------------------------------- network
     /** Player {@code entityId}'s floating grimoire; an empty stack means it was put away. */
     public record FloatPayload(int entityId, ItemStack stack) implements CustomPacketPayload {
-        public static final Type<FloatPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("nusmp", "grimoire_float"));
+        public static final Type<FloatPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_float"));
         public static final StreamCodec<RegistryFriendlyByteBuf, FloatPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, FloatPayload::entityId,
                 ItemStack.OPTIONAL_STREAM_CODEC, FloatPayload::stack,
@@ -168,7 +174,7 @@ public final class GrimoireSummon {
 
     /** Player {@code entityId} switched spells while their grimoire is out: play the page flip ({@code reverse} = flip backwards). */
     public record FlipPayload(int entityId, boolean reverse) implements CustomPacketPayload {
-        public static final Type<FlipPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("nusmp", "grimoire_flip"));
+        public static final Type<FlipPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_flip"));
         public static final StreamCodec<RegistryFriendlyByteBuf, FlipPayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, FlipPayload::entityId,
                 ByteBufCodecs.BOOL, FlipPayload::reverse,
@@ -179,7 +185,7 @@ public final class GrimoireSummon {
 
     /** The "Summon Grimoire" key (client): summon your book from its slot, or stow it ({@code stow} = shift was held). */
     public record KeyPayload(boolean stow) implements CustomPacketPayload {
-        public static final Type<KeyPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("nusmp", "grimoire_summon_key"));
+        public static final Type<KeyPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_summon_key"));
         public static final StreamCodec<RegistryFriendlyByteBuf, KeyPayload> STREAM_CODEC = StreamCodec.composite(ByteBufCodecs.BOOL, KeyPayload::stow, KeyPayload::new);
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }

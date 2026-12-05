@@ -44,7 +44,12 @@ JARS = {
 }
 
 REAL_BASE = ["client/prop/PropDraw.java", "client/prop/PropPainter.java", "client/prop/MagicPropRenderer.java", "client/aura/AuraPainter.java",
-             "client/aura/AuraContext.java", "client/aura/AuraRender.java", "client/aura/PlayerAuraLayer.java", "aura/Aura.java", "prop/PropKind.java"]
+             "client/aura/AuraContext.java", "client/aura/LazyBuffers.java", "client/aura/AuraRender.java", "client/aura/PlayerAuraLayer.java", "aura/Aura.java", "prop/PropKind.java",
+             "client/aura/EquipAnimation.java",                                   # 1.93.0: the Djinn-style forge-in / shatter-out the armour painters share
+             "prop/EarthConstruct.java", "vfx/EarthFxStyle.java",                 # 1.93.0: pure tables the earth-family painters read (prop param word, effect palette)
+             "client/prop/SealDraw.java",                                         # 1.93.0: the shared billboard / ribbon / flat-sigil helpers (also used by WikiAura)
+             "client/aura/WaterAuraRig.java", "client/prop/WaterPropDraw.java",
+             "perf/RlCache.java", "perf/BoundedCache.java", "perf/PerfMath.java", "perf/PerfSettings.java", "perf/PerfProbe.java", "perf/VfxQuality.java", "perf/RollingStat.java"]   # 1.99.0: the pure perf classes AuraRender / PlayerAuraLayer now call (SafeAdditive and AdditiveTypes are stubs)   # 1.93.0: the rig of the Water / Dark / Lightning / Flame armour pieces
 REAL_GEO = ["client/geo/GeoModelData.java", "client/geo/GeoAnim.java", "client/geo/GeoDraw.java", "client/geo/GeoSpec.java", "client/geo/GeoModels.java"]
 
 BUDGET_VERTICES = 6000
@@ -180,6 +185,10 @@ def build(scenes, need_geo):
             files.append(os.path.join(HERE, "examples", ex + ".java"))
         for dep in sc.get("exampleFiles", []):
             files.append(os.path.join(HERE, "examples", dep))
+        for real in sc.get("realFiles", []):                                     # 1.99.0: real mod sources (relative to src/main/java/com/newuniverse/nusmp) an example needs
+            files.append(os.path.join(SRC, real.replace("/", os.sep)))
+    real_rel = {os.path.relpath(f, SRC).replace(os.sep, "/") for f in files if f.startswith(SRC)}                   # a stub of a class the real sources already provide would be a duplicate class
+    files = [f for f in files if not (f.startswith(os.path.join(HERE, "stubs")) and os.path.relpath(f, os.path.join(HERE, "stubs", "com", "newuniverse", "nusmp")).replace(os.sep, "/") in real_rel)]
     files = sorted(set(files))
     missing = [f for f in files if not os.path.isfile(f)]
     if missing:
@@ -222,7 +231,7 @@ def run_java(classes, joml, gson, job, tag):
         json.dump({"scenes": job, "modAssets": MOD_ASSETS, "previewDir": HERE}, f)
     if os.path.isfile(meta):
         os.remove(meta)
-    cp = os.pathsep.join([classes, joml] + ([gson] if gson else []))
+    cp = os.pathsep.join([classes, joml] + ([gson] if gson else []) + [os.path.join(ROOT, "src", "main", "resources")])        # 4.x: the Wind remake reads its meshes (assets/anime_multiverse/sdw3_meshes) from the class path
     r = subprocess.run(["java", "-Xmx1g", "-Xss8m", "-XX:+UseSerialGC", "-XX:TieredStopAtLevel=1", "-cp", cp, "Preview", jobfile, meta, bindir],
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=600)
     out = "\n".join(l for l in r.stdout.decode("utf-8", "replace").splitlines() if "Picked up" not in l)
@@ -281,19 +290,19 @@ def prepare_geo(s):
         errs.append("argb / glow must be hex ARGB such as FFFFFFFF (%s)" % e)
     m = s.get("model")
     if not m:
-        return errs + ['a geo scene needs "model": "<key>_<name>" (assets/nusmp/geo/entity/<key>_<name>.geo.json) or a full path like "nusmp:geo/armor/robe.geo.json"']
+        return errs + ['a geo scene needs "model": "<key>_<name>" (assets/anime_multiverse/geo/entity/<key>_<name>.geo.json) or a full path like "anime_multiverse:geo/armor/robe.geo.json"']
     if re.fullmatch(r"[A-Za-z0-9]+_[A-Za-z0-9_]+", m):
         key, _, name = m.partition("_")
         s["modelKey"], s["modelName"] = key, name
-        model_rl = "nusmp:geo/entity/%s.geo.json" % m
+        model_rl = "anime_multiverse:geo/entity/%s.geo.json" % m
     else:
-        model_rl = m if ":" in m else "nusmp:" + m
+        model_rl = m if ":" in m else "anime_multiverse:" + m
         s["modelRl"] = model_rl
         tex = s.get("texture")
         if not tex:
-            errs.append('a geo scene with a full model path needs "texture" (e.g. "nusmp:textures/armor/black_bull_robe.png")')
+            errs.append('a geo scene with a full model path needs "texture" (e.g. "anime_multiverse:textures/armor/black_bull_robe.png")')
         else:
-            tex_rl = tex if ":" in tex else "nusmp:" + tex
+            tex_rl = tex if ":" in tex else "anime_multiverse:" + tex
             s["textureRl"] = tex_rl
             base = tex_rl[:-4] if tex_rl.endswith(".png") else tex_rl
             s["glowRl"] = s.get("glowTexture") or base + "_glow.png"
@@ -302,10 +311,10 @@ def prepare_geo(s):
         if anim == "none":
             anim = None
         elif not anim and mm:
-            cand = "nusmp:animations/%s.animation.json" % mm.group(1)
+            cand = "anime_multiverse:animations/%s.animation.json" % mm.group(1)
             anim = cand if find_asset(cand) else None
         if anim:
-            s["animationsRl"] = anim if ":" in anim else "nusmp:" + anim
+            s["animationsRl"] = anim if ":" in anim else "anime_multiverse:" + anim
     if not find_asset(model_rl):
         errs.append("model file not found: %s (looked in %s)" % (model_rl, "; ".join(os.path.relpath(p, ROOT) for p in texture_candidates(model_rl))))
     return errs
@@ -450,10 +459,10 @@ def texture_candidates(rl):
     if not path:
         ns, path = "minecraft", rl
     c = []
-    if ns == "nusmp":
-        c.append(os.path.join(MOD_ASSETS, "nusmp", path))
+    if ns == "anime_multiverse":
+        c.append(os.path.join(MOD_ASSETS, "anime_multiverse", path))
     c.append(os.path.join(HERE, "assets", ns, path))
-    if ns == "nusmp":
+    if ns == "anime_multiverse":
         c.append(os.path.join(HERE, "assets", path))
         c.append(os.path.join(HERE, "examples", path))
     return c
@@ -540,10 +549,14 @@ class View:
         self.k = (H / 2) / math.tan(math.radians(fov) / 2)
 
 
-def background(view, floor_on=True):
-    """Sky gradient, checker floor (1 block squares) and the floor's depth, for the whole tile."""
+def background(view, floor_on=True, mode=None):
+    """Sky gradient, checker floor (1 block squares) and the floor's depth, for the whole tile. `mode` "dark" / "bright" (scene key "bg", merge 2 previews) swaps the sky for a near black / near white one."""
     W, H, k = view.W, view.H, view.k
     top, horizon = np.array([0.40, 0.44, 0.52]), np.array([0.62, 0.64, 0.66])
+    if mode == "dark":
+        top, horizon = np.array([0.02, 0.03, 0.06]), np.array([0.05, 0.06, 0.09])
+    elif mode == "bright":
+        top, horizon = np.array([0.92, 0.95, 1.0]), np.array([0.98, 0.98, 0.98])
     yy, xx = np.mgrid[0:H, 0:W].astype(np.float64)
     dirs = view.f[None, None, :] * k + view.r[None, None, :] * (xx[..., None] + 0.5 - W / 2) - view.u[None, None, :] * (yy[..., None] + 0.5 - H / 2)
     dirs /= np.linalg.norm(dirs, axis=2, keepdims=True)
@@ -932,7 +945,7 @@ def draw_sheet(name, sc, sm, res, st, verbose):
     for r, vw in enumerate(views):
         view = View(vw["eye"], vw["target"], vw["fov"], W * ss, H * ss)
         key = r
-        bg_cache[key] = background(view, bool(sc.get("floor", True)))
+        bg_cache[key] = background(view, bool(sc.get("floor", True)), sc.get("bg"))
         for c, age in enumerate(ages):
             fr = frame_of(frames_idx[c][min(r, st["n_views"] - 1)])
             img = bg_cache[key][0].copy()
@@ -1050,7 +1063,7 @@ def main(argv):
             prepared[n] = s
     if not prepared:
         return 1
-    need_geo = any(s["kind"] == "geo" for s in prepared.values())
+    need_geo = any(s["kind"] in ("geo", "aura", "prop") for s in prepared.values())          # 1.93.0: aura and prop painters draw geo pieces too
     classes, joml, gson = build(prepared, need_geo)
     # pass 1: nominal cameras
     job = []

@@ -64,6 +64,15 @@ public class SpiritLordEntity extends TamableAnimal implements GeoEntity {
     private static final EntityDataAccessor<String> KIND = SynchedEntityData.defineId(SpiritLordEntity.class, EntityDataSerializers.STRING);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private int castCooldown = 40;
+    /** The entity event the server sends when the spirit casts, and the client tick it arrived at (the art-kit renderer shows the cast pose for a few ticks after it). */
+    static final byte EVENT_CAST = 100;
+    public int clientCastTick = -1000;
+
+    @Override
+    public void handleEntityEvent(byte id) {
+        if (id == EVENT_CAST) clientCastTick = tickCount;
+        else super.handleEntityEvent(id);
+    }
 
     public SpiritLordEntity(EntityType<? extends TamableAnimal> type, Level level) {
         super(type, level);
@@ -102,11 +111,14 @@ public class SpiritLordEntity extends TamableAnimal implements GeoEntity {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (com.newuniverse.nusmp.relics.Severance.isSevered(getOwner())) { setTarget(null); return; }     // 1.45.0: severed from its mage, it stands idle until the binding ends
+        if (com.newuniverse.nusmp.spiritcontrol.SpiritCombat.takesOver(getOwner())) return;                   // 3.0.0: combat mode on: the control plane casts for it (its mana and the owner's)
         LivingEntity t = getTarget();
         if (--castCooldown > 0 || t == null || !t.isAlive() || distanceToSqr(t) > 16 * 16 || !hasLineOfSight(t)) return;
         castCooldown = 60;
         Kind k = kind();
         triggerAnim("cast", "cast_" + k.name().toLowerCase());
+        level().broadcastEntityEvent(this, EVENT_CAST);                  // the art-kit renderer (client/remodel) plays its cast pose from this
         LivingEntity owner = getOwner();
         DamageSource src = owner != null ? damageSources().indirectMagic(this, owner) : damageSources().mobAttack(this);
         t.hurt(src, BalanceLaw.damage(t, 10f, 0.5));
@@ -115,7 +127,12 @@ public class SpiritLordEntity extends TamableAnimal implements GeoEntity {
             switch (k) {
                 case SALAMANDER -> { VfxSpawn.send(sl, VfxShape.FLAME_TRAIL, from, to, k.color, 14, 0.8f); t.igniteForSeconds(4); }
                 case UNDINE -> { VfxSpawn.send(sl, VfxShape.WATER_SPLASH, to, to, k.color, 18, 0.9f); t.clearFire(); }
-                case SYLPH -> { VfxSpawn.send(sl, VfxShape.WIND_SLASH, from, to, k.color, 14, 1f); t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0)); t.hurtMarked = true; }
+                case SYLPH -> {
+                    VfxSpawn.send(sl, VfxShape.WIND_SLASH, from, to, k.color, 14, 1f);
+                    t.setDeltaMovement(t.getDeltaMovement().add(0, 0.5, 0));
+                    t.hurtMarked = true;
+                    if (com.newuniverse.nusmp.sylph.SylphConfig.enabled()) com.newuniverse.nusmp.sylph.SylphSounds.play(sl, from.x, from.y, from.z, "gust");      // her own sound set, not the basic spirit's
+                }
                 case GNOME -> VfxSpawn.send(sl, VfxShape.EARTH_SPIKES, position(), t.position(), k.color, 18, 1.2f);
                 case BLACK_DEVIL -> VfxSpawn.send(sl, VfxShape.ANTI_MAGIC_SLASH, from, to, k.color, 16, 1.2f);
             }

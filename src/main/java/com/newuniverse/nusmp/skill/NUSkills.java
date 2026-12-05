@@ -10,13 +10,9 @@ public final class NUSkills {
     public static final DeferredRegister<ManasSkill> SKILLS =
             DeferredRegister.create(SkillAPI.getSkillRegistryKey(), NUSMP.MODID);
 
-    /** Grant in game with: /tensura edit <player> ability grant nusmp:summoner */
+    /** Grant in game with: /tensura edit <player> ability grant anime_multiverse:summoner */
     public static final DeferredHolder<ManasSkill, SummonerSkill> SUMMONER =
             SKILLS.register("summoner", SummonerSkill::new);
-
-    /** Grant in game with: /tensura edit <player> ability grant nusmp:faith */
-    public static final DeferredHolder<ManasSkill, FaithSkill> FAITH =
-            SKILLS.register("faith", FaithSkill::new);
 
     // ---- DanMachi (Is It Wrong to Pick Up Girls in a Dungeon?) ----
     public static final DeferredHolder<ManasSkill, FireboltSkill> FIREBOLT =
@@ -50,43 +46,34 @@ public final class NUSkills {
 
     // ---- Ultimate evolutions (granted automatically on mastery, see SkillEvolution) ----
     public static final DeferredHolder<ManasSkill, LordOfSummonsSkill> LORD_OF_SUMMONS = SKILLS.register("lord_of_summons", LordOfSummonsSkill::new);
-    public static final DeferredHolder<ManasSkill, GoddessOfFaithSkill> GODDESS_OF_FAITH = SKILLS.register("goddess_of_faith", GoddessOfFaithSkill::new);
     public static final DeferredHolder<ManasSkill, HerosArgonautSkill> HEROS_ARGONAUT = SKILLS.register("heros_argonaut", HerosArgonautSkill::new);
     public static final DeferredHolder<ManasSkill, HellConquerorSkill> HELL_CONQUEROR = SKILLS.register("hell_conqueror", HellConquerorSkill::new);
     public static final DeferredHolder<ManasSkill, ImmortalWillSkill> IMMORTAL_WILL = SKILLS.register("immortal_will", ImmortalWillSkill::new);
 
-    // ---- Fire Force / Medaka Box / JJK / JoJo / Railgun (Unique -> Ultimate) ----
+    // ---- Fire Force / Medaka Box / Railgun (Unique -> Ultimate); 3.44.0: Six Eyes, Limitless, Gold Experience (+Requiem) Vector Manipulation and Black Wings were removed (their ids live on as inert stubs, LegacySkills) ----
     public static final DeferredHolder<ManasSkill, DevilsFootprintsSkill> DEVILS_FOOTPRINTS = SKILLS.register("devils_footprints", DevilsFootprintsSkill::new);
     public static final DeferredHolder<ManasSkill, AdollaBurstSkill> ADOLLA_BURST = SKILLS.register("adolla_burst", AdollaBurstSkill::new);
     public static final DeferredHolder<ManasSkill, BookMakerSkill> BOOK_MAKER = SKILLS.register("book_maker", BookMakerSkill::new);
     public static final DeferredHolder<ManasSkill, AllFictionSkill> ALL_FICTION = SKILLS.register("all_fiction", AllFictionSkill::new);
-    public static final DeferredHolder<ManasSkill, SixEyesSkill> SIX_EYES = SKILLS.register("six_eyes", SixEyesSkill::new);
-    public static final DeferredHolder<ManasSkill, LimitlessSkill> LIMITLESS = SKILLS.register("limitless", LimitlessSkill::new);
-    public static final DeferredHolder<ManasSkill, GoldExperienceSkill> GOLD_EXPERIENCE = SKILLS.register("gold_experience", GoldExperienceSkill::new);
-    public static final DeferredHolder<ManasSkill, GoldExperienceRequiemSkill> GOLD_EXPERIENCE_REQUIEM = SKILLS.register("gold_experience_requiem", GoldExperienceRequiemSkill::new);
-    public static final DeferredHolder<ManasSkill, VectorManipulationSkill> VECTOR_MANIPULATION = SKILLS.register("vector_manipulation", VectorManipulationSkill::new);
-    public static final DeferredHolder<ManasSkill, BlackWingsSkill> BLACK_WINGS = SKILLS.register("black_wings", BlackWingsSkill::new);
 
-    // ---- Standalone god-tier Ultimates (admin/event rewards) ----
-    public static final DeferredHolder<ManasSkill, InstantDeathSkill> INSTANT_DEATH = SKILLS.register("instant_death", InstantDeathSkill::new);
+    // ---- Standalone god-tier Ultimates (admin/event rewards); 3.44.0: Instant Death was removed ----
     public static final DeferredHolder<ManasSkill, TheAlmightySkill> THE_ALMIGHTY = SKILLS.register("the_almighty", TheAlmightySkill::new);
     public static final DeferredHolder<ManasSkill, TheVisionarySkill> THE_VISIONARY = SKILLS.register("the_visionary", TheVisionarySkill::new);
+
+    // ---- 3.46.0: Hunter x Hunter (Ultimate; grant with /tensura edit <player> ability grant anime_multiverse:nen) ----
+    public static final DeferredHolder<ManasSkill, NenSkill> NEN = SKILLS.register("nen", NenSkill::new);
+    public static final DeferredHolder<ManasSkill, GateOfBabylonSkill> GATE_OF_BABYLON = SKILLS.register("gate_of_babylon", GateOfBabylonSkill::new);
+    public static final DeferredHolder<ManasSkill, KiSkill> KI = SKILLS.register("ki", KiSkill::new);
 
     // ---- Black Clover ----
     /** Granted automatically with a grimoire. Magic, leaves and devil are stored on the skill. */
     public static final DeferredHolder<ManasSkill, GrimoireMagicSkill> GRIMOIRE_MAGIC = SKILLS.register("grimoire_magic", () -> new GrimoireMagicSkill()); // legacy
-    /** One skill per magic type (nusmp:grimoire_flame, nusmp:grimoire_water, ...) so each has its own name and icon. */
+    /** One skill per magic type (anime_multiverse:grimoire_flame, anime_multiverse:grimoire_water, ...) so each has its own name and icon. */
     public static final java.util.Map<com.newuniverse.nusmp.blackclover.MagicType, DeferredHolder<ManasSkill, GrimoireMagicSkill>> GRIMOIRES = new java.util.EnumMap<>(com.newuniverse.nusmp.blackclover.MagicType.class);
     static {
         for (com.newuniverse.nusmp.blackclover.MagicType m : com.newuniverse.nusmp.blackclover.MagicType.values()) {
             GRIMOIRES.put(m, SKILLS.register("grimoire_" + m.name().toLowerCase(), () -> new GrimoireMagicSkill(m)));
         }
-    }
-
-    // ---- 0.61: Riven Remake's exclusive, boss-bound passives (no skill item, no plunder, no page drop) ----
-    public static final java.util.Map<String, DeferredHolder<ManasSkill, BossBoundSkill>> RIVEN_PASSIVES = new java.util.LinkedHashMap<>();
-    static {
-        for (String id : com.newuniverse.nusmp.entity.riven.RivenPassives.EXCLUSIVE) RIVEN_PASSIVES.put(id, SKILLS.register("riven_" + id, BossBoundSkill::new));
     }
 
     // ---- Grimoire pages: Time ----
@@ -181,16 +168,32 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_LEGION = book("book_legion", com.newuniverse.nusmp.book.LegionBook::new);
     // 0.47: Kotodama (Word Soul) Magic - creative only
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_KOTODAMA = book("book_kotodama", com.newuniverse.nusmp.book.KotodamaBook::new);
-    /** Anti-Magic Spirit Lord: awakened by mastering the Anti-Magic grimoire (or /nusmp grimoire awaken_anti). */
+    /** Remaining standalone wiki attributes share the generic, palette-specific spell family. */
+    public static final java.util.Map<com.newuniverse.nusmp.blackclover.MagicType,
+            DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook>> WIKI_ATTRIBUTE_BOOKS =
+            new java.util.EnumMap<>(com.newuniverse.nusmp.blackclover.MagicType.class);
+    static {
+        for (var magic : com.newuniverse.nusmp.book.WikiBooks.newAttributes()) {
+            WIKI_ATTRIBUTE_BOOKS.put(magic, book("book_" + magic.name().toLowerCase(),
+                    () -> com.newuniverse.nusmp.book.WikiBooks.attribute(magic)));
+        }
+    }
+    /** Anti-Magic Spirit Lord: awakened by mastering the Anti-Magic grimoire (or /anime_multiverse grimoire awaken_anti). */
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.antimagic.AntiMagicLordSkill> ANTI_MAGIC_LORD =
             SKILLS.register("anti_magic_spirit_lord", () -> new com.newuniverse.nusmp.antimagic.AntiMagicLordSkill());
+    /** 1.6.0: the Wizard King's own skill (only the holder of the crown has it; multiverse.WizardKing). */
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.multiverse.WizardKingSkill> WIZARD_KING =
+            SKILLS.register("wizard_king", () -> new com.newuniverse.nusmp.multiverse.WizardKingSkill());
     /** Spirit Lord (Unique): the non-grimoire path (multiverse.SpiritLordSkill). */
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.multiverse.SpiritLordSkill> SPIRIT_LORD =
             SKILLS.register("spirit_lord", () -> new com.newuniverse.nusmp.multiverse.SpiritLordSkill());
     /** Forbidden Magic: written by a devil contract (not a grimoire family). */
     public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook> BOOK_FORBIDDEN = book("forbidden_magic", com.newuniverse.nusmp.book.ForbiddenBook::new);
 
-    public static final java.util.List<DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook>> BOOKS = java.util.List.of(
+    public static final java.util.List<DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook>> BOOKS = allBooks();
+
+    private static java.util.List<DeferredHolder<ManasSkill, com.newuniverse.nusmp.book.GrimoireBook>> allBooks() {
+        var books = new java.util.ArrayList<>(java.util.List.of(
             BOOK_TIME, BOOK_FIRE, BOOK_WATER, BOOK_WIND, BOOK_EARTH, BOOK_LIGHT, BOOK_DARK, BOOK_SPATIAL, BOOK_LIGHTNING,
             BOOK_STEEL, BOOK_MIRROR, BOOK_THREAD, BOOK_PLANT, BOOK_SEALING, BOOK_GRAVITY, BOOK_ICE, BOOK_MERCURY,
             BOOK_SWORD, BOOK_EXPLOSION, BOOK_MAGMA, BOOK_MIST, BOOK_STAR, BOOK_STORM, BOOK_SAND, BOOK_SHADOW, BOOK_POISON,
@@ -201,7 +204,10 @@ public final class NUSkills {
             BOOK_DEMON_FIRE, BOOK_DEMON_ICE, BOOK_DEMON_LIGHT, BOOK_DEMON_WATER, BOOK_BARRIER, BOOK_KEY,
             BOOK_CHAIN, BOOK_BUTOH, BOOK_BRIAR, BOOK_CHERRY_BLOSSOM, BOOK_FUNGUS, BOOK_FOOD,
             BOOK_CRYSTAL, BOOK_CORUNDUM, BOOK_BRONZE, BOOK_COPPER, BOOK_IRON, BOOK_BLACK_OIL,
-            BOOK_GEL, BOOK_GLASS, BOOK_BUBBLE, BOOK_ICE_WEDGE, BOOK_LEGION);
+            BOOK_GEL, BOOK_GLASS, BOOK_BUBBLE, BOOK_ICE_WEDGE, BOOK_LEGION));
+        books.addAll(WIKI_ATTRIBUTE_BOOKS.values());
+        return java.util.List.copyOf(books);
+    }
 
     /** The Unique book for a magic type, or null if that family isn't ported yet. */
     public static com.newuniverse.nusmp.book.GrimoireBook bookFor(com.newuniverse.nusmp.blackclover.MagicType m) {
@@ -226,5 +232,67 @@ public final class NUSkills {
         return ids;
     }
 
+    /** The 64 retired merged-magic skill ids (anime_multiverse:merged_00..63), kept registered as inert placeholders so old saves load (core.magic.profile.RetiredMagic); forgotten at login. Registered LAST so the registry order of everything else is unchanged. */
+    public static final java.util.List<DeferredHolder<ManasSkill, com.newuniverse.nusmp.core.magic.profile.RetiredMagic.RetiredBook>> MERGED_BOOKS =
+            com.newuniverse.nusmp.core.magic.profile.RetiredMagic.registerAll(SKILLS);
+
+    /** Shishou, the Teacher (2.1.0): the talking sword's abilities as an Ultimate skill with modes, given to his wielder (shishou.ShishouGrantService). Registered last so the order of the older entries is unchanged. */
+    public static final DeferredHolder<ManasSkill, ShishouUltimateSkill> SHISHOU = SKILLS.register("shishou", ShishouUltimateSkill::new);
+
     private NUSkills() {}
+
+    // ---- 3.13.0: the Veldanava ultimate skills (the Will of the Creator's reward; each arrives in its own release) ----
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.entity.veldanava.skills.SandalphonSkill> SANDALPHON =
+            SKILLS.register("sandalphon", com.newuniverse.nusmp.entity.veldanava.skills.SandalphonSkill::new);
+
+    // ---- 3.14.0: Israfil, Lord of Trials (the second Veldanava ultimate skill) ----
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.entity.veldanava.skills.IsrafilSkill> ISRAFIL =
+            SKILLS.register("israfil", com.newuniverse.nusmp.entity.veldanava.skills.IsrafilSkill::new);
+
+    // ---- 3.15.0: Jibril, Lord of Rigor (the third Veldanava ultimate skill) ----
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.entity.veldanava.skills.JibrilSkill> JIBRIL =
+            SKILLS.register("jibril", com.newuniverse.nusmp.entity.veldanava.skills.JibrilSkill::new);
+
+    // ---- 3.18.0: Solomon, Lord of Sorcery (the fourth Veldanava ultimate skill) ----
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.entity.veldanava.skills.SolomonSkill> SOLOMON =
+            SKILLS.register("solomon", com.newuniverse.nusmp.entity.veldanava.skills.SolomonSkill::new);
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.entity.veldanava.skills.HerculesSkill> HERCULES =
+            SKILLS.register("hercules", com.newuniverse.nusmp.entity.veldanava.skills.HerculesSkill::new);
+
+    // ---- 3.56.0: the 15 Dragon Ball skill pairs (Unique -> Ultimate), registered last so the order of the older entries is unchanged ----
+    public static final int DRAGON_BALL = DbSkills.registerAll(SKILLS);
+
+    // ---- 3.58.0: the 27 Beast Will skill pairs (Unique -> Ultimate), after the Dragon Ball ones so no older order changes ----
+    public static final int BEAST_SKILLS = BeastSkills.registerAll(SKILLS);
+
+    // ---- 3.70.0: Adaptability (Unique, toggle): learns every kind of damage it survives. Grant: /multiverse adaptability give <player> (or /tensura edit <player> ability grant anime_multiverse:adaptability). Registered last so no older order changes ----
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.adaptability.AdaptabilitySkill> ADAPTABILITY =
+            SKILLS.register("adaptability", com.newuniverse.nusmp.adaptability.AdaptabilitySkill::new);
+
+    // ---- 3.85.0: Lord of Gluttonous Greed (Ultimate), the skill of the Black Sword Greed (greed package). Registered last so no older order changes ----
+    public static final DeferredHolder<ManasSkill, LordOfGluttonousGreedSkill> LORD_OF_GLUTTONOUS_GREED =
+            SKILLS.register("lord_of_gluttonous_greed", LordOfGluttonousGreedSkill::new);
+
+    // ---- the five Berserk weapon skills (Ultimate, one class SinWeaponSkill; given once when the weapon binds, sinweapons.SinSkillService). Registered last so no older order changes ----
+    public static final DeferredHolder<ManasSkill, SinWeaponSkill> LORD_OF_SLOTHFUL_WEIGHT =
+            SKILLS.register("lord_of_slothful_weight", () -> new SinWeaponSkill(com.newuniverse.nusmp.sinweapons.SinRules.Kind.SLOTH));
+    public static final DeferredHolder<ManasSkill, SinWeaponSkill> LORD_OF_GREEN_EYED_ENVY =
+            SKILLS.register("lord_of_green_eyed_envy", () -> new SinWeaponSkill(com.newuniverse.nusmp.sinweapons.SinRules.Kind.ENVY));
+    public static final DeferredHolder<ManasSkill, SinWeaponSkill> LORD_OF_EMPTY_VANITY =
+            SKILLS.register("lord_of_empty_vanity", () -> new SinWeaponSkill(com.newuniverse.nusmp.sinweapons.SinRules.Kind.VANITY));
+    public static final DeferredHolder<ManasSkill, SinWeaponSkill> LORD_OF_THE_TWIN_RINGS =
+            SKILLS.register("lord_of_the_twin_rings", () -> new SinWeaponSkill(com.newuniverse.nusmp.sinweapons.SinRules.Kind.CHAKRAMS));
+    public static final DeferredHolder<ManasSkill, SinWeaponSkill> SEIFORT_HOLY_JUDGEMENT =
+            SKILLS.register("seifort_holy_judgement", () -> new SinWeaponSkill(com.newuniverse.nusmp.sinweapons.SinRules.Kind.HOLY));
+
+    // ---- weapon skills (docs/weapon_skills.md): the ten Vassal weapon skills, the Djinn Equip skill and the Beast Will skill (12). Registered last so no older order changes ----
+    public static final int WEAPON_SKILLS = WeaponSkills.registerAll(SKILLS);
+
+    // ---- Double Magic (docs/devil_double_magic.md): Devil Magic (Ultimate) and Devil Bond (Intrinsic), both given by a devil contract (devil.dual.DevilSkillGrant). Registered last so no older order changes ----
+    public static final DeferredHolder<ManasSkill, DevilMagicSkill> DEVIL_MAGIC = SKILLS.register("devil_magic", DevilMagicSkill::new);
+    public static final DeferredHolder<ManasSkill, DevilBondSkill> DEVIL_BOND = SKILLS.register("devil_bond", DevilBondSkill::new);
+    // ---- Devil Awakening (docs/devil_mastery.md): the extra skill a devil contract gives, with its own mastery. Registered last ----
+    public static final DeferredHolder<ManasSkill, DevilAwakeningSkill> DEVIL_AWAKENING = SKILLS.register("devil_awakening", DevilAwakeningSkill::new);
+    // ---- 5.8.0: the unique skill torn from Kakashi's eye (arc/kakashi/KakashiEyeRip). Registered last ----
+    public static final DeferredHolder<ManasSkill, SharinganSkill> SHARINGAN = SKILLS.register("sharingan", SharinganSkill::new);
 }

@@ -26,20 +26,24 @@ public final class MultiverseConfig {
     // ranks & stars
     public static final ModConfigSpec.BooleanValue AUTO_PROMOTE;
     public static final ModConfigSpec.IntValue STARS_PER_CLASS;
+    /** 3.67.0: gold stars from missions (the questline advancements). */
+    public static final ModConfigSpec.BooleanValue MISSION_STARS;
+    public static final ModConfigSpec.IntValue MISSION_TASK, MISSION_GOAL, MISSION_CHALLENGE;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> MISSION_EXCLUDE;
+    /** 3.68.0: the Mission Board, conduct (black stars) and the Star Awards Festival. */
+    public static final ModConfigSpec.BooleanValue BOARD_ENABLED, CONDUCT_ENABLED, AWARDS_ENABLED;
+    public static final ModConfigSpec.IntValue BOARD_PER_DAY, BOARD_MINUTES, BOARD_REWARD_PERCENT, CONDUCT_VILLAGER, CONDUCT_SQUADMATE, CONDUCT_COOLDOWN, AWARDS_DAYS, AWARDS_FIRST, AWARDS_SECOND, AWARDS_THIRD;
     // squads
     public static final ModConfigSpec.ConfigValue<String> SQUAD_MIN_RANK_CREATE, SQUAD_MIN_RANK_JOIN;
     public static final ModConfigSpec.IntValue SQUAD_MAX_SIZE;
     public static final ModConfigSpec.BooleanValue SQUAD_CAPTAIN_PROMOTES_VICE, SQUAD_GOLD_FEEDS_SCORE, SQUAD_BLACK_REDUCES_SCORE, SQUAD_OFFLINE_COUNT;
     // spirit lord
-    // 0.39: The Convergence
-    public static final ModConfigSpec.BooleanValue CONVERGENCE_ENABLED, CONVERGENCE_AUTO_ADVANCE, CONVERGENCE_RUMOURS, CONVERGENCE_ANNOUNCE, GRIMOIRE_GUARD,
-            QUESTS_ENABLED, QUESTS_FTB_CHAPTER;
-    public static final ModConfigSpec.DoubleValue ANOMALY_CHANCE;
-    public static final ModConfigSpec.IntValue ANOMALY_PITY, KINGDOM_CLOVER, KINGDOM_DIAMOND, KINGDOM_HEART, KINGDOM_SPADE, DETECT_MINUTES, AWAKEN_MINUTES,
-            RUMOUR_MINUTES;
-    public static final ModConfigSpec.ConfigValue<List<? extends Integer>> STAGE_DAYS;
+    public static final ModConfigSpec.BooleanValue GRIMOIRE_GUARD, RESET_SCROLL_GUARD, RESET_SOUL_ONLY;
     public static final ModConfigSpec.DoubleValue SPIRIT_PHYSICAL_REDUCTION;
     public static final ModConfigSpec.BooleanValue SPIRIT_FALL_IMMUNE;
+    public static final ModConfigSpec.BooleanValue LETHAL_EXHAUSTION, CHOOSE_MAGIC, WIZARD_MODE, SUMMONS_NEED_BOTH, ALL_MAGICS, LONG_QUESTIONNAIRE;
+    public static final ModConfigSpec.IntValue SUMMONS_MIN_LEVEL, SUMMONS_MIN_MINUTES, WK_MIN_STARS, GRIMOIRE_MIN_EP, ANSWER_LIMIT_MINUTES;
+    public static final ModConfigSpec.DoubleValue DUAL_ATTRIBUTE_CHANCE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -61,9 +65,9 @@ public final class MultiverseConfig {
 
         b.push("pages");
         PAGE_SLOTS_FLOOR = b.defineInRange("slotsFloor", 6, 1, 64);
-        PAGE_SLOTS_CEILING = b.comment("Slots grow from the floor to this ceiling with mastery.").defineInRange("slotsCeiling", 12, 1, 64);
+        PAGE_SLOTS_CEILING = b.comment("Slots grow from the floor to this ceiling with mastery (15 since the '15 spells for every grimoire' release; a grimoire that can show more pages than this always gets at least that many).").defineInRange("slotsCeiling", 15, 1, 64);
         PAGE_SLOTS_CONTRACT_BONUS = b.comment("Extra slots with a spirit or devil contract.").defineInRange("slotsContractBonus", 4, 0, 64);
-        PAGE_SLOTS_CAP = b.defineInRange("slotsCap", 16, 1, 64);
+        PAGE_SLOTS_CAP = b.defineInRange("slotsCap", 19, 1, 64);
         PAGE_MASTERY_SCALE = b.comment("A page's mastery cost: the larger of its place in the book (k/n) and its spell cost (cost% / 35), times this.").defineInRange("masteryScale", 1.0, 0.05, 2.0);
         GATE_ZONE = b.comment("Minimum Magic Knight rank for zone pages (rank or rank:class, e.g. INTERMEDIATE:5).").define("gateZone", "INTERMEDIATE:5");
         GATE_SIGNATURE = b.comment("Minimum rank for signature (ultimate) pages.").define("gateSignature", "SENIOR:5");
@@ -81,6 +85,37 @@ public final class MultiverseConfig {
         STARS_PER_CLASS = b.defineInRange("starsPerClass", 10, 1, 10000);
         b.pop();
 
+        b.push("missions");
+        MISSION_STARS = b.comment("3.67.0: finishing a mission (any anime_multiverse: advancement shown in the advancement tree) gives gold stars, once per player per mission.").define("enabled", true);
+        MISSION_TASK = b.comment("Gold stars for a mission shown as a task.").defineInRange("starsTask", 1, 0, 100);
+        MISSION_GOAL = b.comment("Gold stars for a mission shown as a goal.").defineInRange("starsGoal", 2, 0, 100);
+        MISSION_CHALLENGE = b.comment("Gold stars for a mission shown as a challenge.").defineInRange("starsChallenge", 5, 0, 100);
+        MISSION_EXCLUDE = b.comment("Advancement paths (or folders, with a trailing slash) that give no stars, e.g. \"magic/\" or \"root\".")
+                .defineListAllowEmpty("exclude", List.of("root"), () -> "", o -> o instanceof String);
+        b.pop();
+
+        b.push("board");
+        BOARD_ENABLED = b.comment("3.68.0: the Magic Knight Mission Board (/multiverse mission): three offers a day, scaled to your rank; kills count by themselves; gold stars as the reward.").define("enabled", true);
+        BOARD_PER_DAY = b.comment("Missions one knight can finish per day (a day is 20 real minutes).").defineInRange("perDay", 5, 1, 100);
+        BOARD_MINUTES = b.comment("Real minutes a taken mission lasts.").defineInRange("minutes", 30, 1, 1440);
+        BOARD_REWARD_PERCENT = b.comment("Reward scale in percent (100 = one gold star per few kills, see docs/magic_knights.md).").defineInRange("rewardPercent", 100, 0, 1000);
+        b.pop();
+
+        b.push("conduct");
+        CONDUCT_ENABLED = b.comment("3.68.0: black stars for conduct unbecoming a Magic Knight.").define("enabled", true);
+        CONDUCT_VILLAGER = b.comment("Black stars for killing a villager or a wandering trader.").defineInRange("villagerBlackStars", 1, 0, 100);
+        CONDUCT_SQUADMATE = b.comment("Black stars for killing a member of your own squad.").defineInRange("squadmateBlackStars", 2, 0, 100);
+        CONDUCT_COOLDOWN = b.comment("Seconds between two black stars of this kind for one player (stops a pile-up).").defineInRange("cooldownSeconds", 60, 0, 86400);
+        b.pop();
+
+        b.push("awards");
+        AWARDS_ENABLED = b.comment("3.68.0: the Star Awards Festival: every N in-game days the standings are announced and the top three squads' online members get gold stars.").define("enabled", true);
+        AWARDS_DAYS = b.comment("In-game days between two festivals (24000 ticks each).").defineInRange("days", 28, 1, 3650);
+        AWARDS_FIRST = b.comment("Gold stars for each online member of the first squad.").defineInRange("first", 5, 0, 1000);
+        AWARDS_SECOND = b.defineInRange("second", 3, 0, 1000);
+        AWARDS_THIRD = b.defineInRange("third", 1, 0, 1000);
+        b.pop();
+
         b.push("squads");
         SQUAD_MIN_RANK_CREATE = b.define("minRankCreate", "INTERMEDIATE:5");
         SQUAD_MIN_RANK_JOIN = b.define("minRankJoin", "JUNIOR:5");
@@ -91,40 +126,34 @@ public final class MultiverseConfig {
         SQUAD_OFFLINE_COUNT = b.define("offlineMembersCount", true);
         b.pop();
 
-        b.comment("The Convergence (0.39): the world starts as pure Tensura; a few players are anomalies whose magic comes from the",
-                "Black Clover world, and the four kingdoms bleed in over the season (stages: SIGNS, FIRST_GRIMOIRE, CLOVER, DIAMOND, HEART, SPADE).")
-                .push("convergence");
-        CONVERGENCE_ENABLED = b.comment("On: only anomaly players can be chosen by a grimoire (by the world or an admin). Off: the old ceremony rules.")
-                .define("enabled", true);
-        ANOMALY_CHANCE = b.comment("Percent chance that a new player is a Black Clover-origin anomaly.").defineInRange("anomalyChance", 5.0, 0, 100);
-        ANOMALY_PITY = b.comment("Pity rule: if this many players in a row rolled Tensura, the next one is an anomaly (0 = off).")
-                .defineInRange("pityEvery", 20, 0, 100000);
-        KINGDOM_CLOVER = b.comment("Kingdom weights for anomalies (the kingdom picks the grimoire's covers).").defineInRange("weightClover", 50, 0, 1000);
-        KINGDOM_DIAMOND = b.defineInRange("weightDiamond", 20, 0, 1000);
-        KINGDOM_HEART = b.defineInRange("weightHeart", 20, 0, 1000);
-        KINGDOM_SPADE = b.defineInRange("weightSpade", 10, 0, 1000);
-        DETECT_MINUTES = b.comment("Minutes an anomaly plays before [Unknown Magic Detected].").defineInRange("detectMinutes", 10, 0, 100000);
-        AWAKEN_MINUTES = b.comment("Minutes an anomaly plays before the world gives them their grimoire (a Grimoire Tower or altar can be sooner).")
-                .defineInRange("awakenMinutes", 30, 0, 100000);
-        CONVERGENCE_AUTO_ADVANCE = b.comment("Advance the stages by themselves (admins can always use /multiverse convergence stage).")
-                .define("autoAdvance", true);
-        STAGE_DAYS = b.comment("Real days spent in FIRST_GRIMOIRE, CLOVER, DIAMOND and HEART before the next stage opens (auto advance).",
-                        "SIGNS -> FIRST_GRIMOIRE happens when the first anomaly receives a grimoire.")
-                .defineListAllowEmpty("stageDays", List.of(3, 7, 7, 7), () -> 7, o -> o instanceof Integer i && i >= 0);
-        CONVERGENCE_ANNOUNCE = b.comment("Announce grimoires and stages anonymously (\"The world has experienced an anomalous magical disturbance\").")
-                .define("announce", true);
-        CONVERGENCE_RUMOURS = b.comment("Players now and then overhear strange rumours (the first signs of the bleed).").define("rumours", true);
-        RUMOUR_MINUTES = b.comment("Average minutes between rumours per player.").defineInRange("rumourMinutes", 45, 1, 100000);
+        b.push("guard");
         GRIMOIRE_GUARD = b.comment("Grimoire skills cannot be copied, plundered, stolen or learned any other way than from the world or an admin",
-                "(/multiverse grimoire give | canon, the ceremony, an awakening). Anything else is cancelled or taken back.").define("grimoireGuard", true);
-        QUESTS_ENABLED = b.comment("Secret side quests for anomaly players.").define("secretQuests", true);
-        QUESTS_FTB_CHAPTER = b.comment("With FTB Quests installed, write the hidden 'Convergence' chapter into config/ftbquests/quests/chapters",
-                "(only if the file is missing; the quests complete through advancements, so they stay in step).").define("ftbQuestsChapter", true);
+                "(/multiverse grimoire give | canon, the ceremony, the Tower Wizard, an awakening). Anything else is cancelled or taken back.").define("grimoireGuard", true);
+        RESET_SCROLL_GUARD = b.comment("3.42.0: Tensura's Reset Scrolls (skill reset, full reset) cannot remove any skill of this mod (namespace anime_multiverse).",
+                "false = the scrolls reset them like any other skill. The admin command /tensura reset is never blocked.").define("resetScrollGuard", true);
+        RESET_SOUL_ONLY = b.comment("4.67.0: only the skills tied to the soul (the grimoires and their pages, the Spirit Lord skills, the devil contract's bond and Forbidden Magic) survive a Tensura Reset Scroll, and they are switched off by it.",
+                "Every other skill of this mod is reset like a Tensura skill. false = the 3.42.0 behaviour (every skill of this mod survives). Only has an effect while resetScrollGuard is true.").define("resetSoulOnly", true);
         b.pop();
 
         b.push("spirit_lord");
         SPIRIT_PHYSICAL_REDUCTION = b.comment("Physical damage reduction for Spirit Lords.").defineInRange("physicalReduction", 0.30, 0, 0.95);
         SPIRIT_FALL_IMMUNE = b.define("fallImmune", true);
+        b.pop();
+        b.push("mana");
+        LETHAL_EXHAUSTION = b.comment("Mana is life force: when true, burning every last drop of mana can kill. Default false: the collapse never kills by itself.").define("lethalExhaustion", false);
+        CHOOSE_MAGIC = b.comment("The Grimoire Acceptance Ceremony offers a choice of magics instead of rolling one (no magic is a bad draw: every grimoire has Mana Strike and Mana Zone).").define("chooseMagic", true);
+        b.pop();
+        b.push("wizard");
+        WIZARD_MODE = b.comment("Grimoires are claimed from the Tower Wizard: a summons arrives when you are old and grown enough, the wizard sets a questionnaire, and your grimoire floats to you. false = the older ceremony.").define("enabled", true);
+        ALL_MAGICS = b.comment("The questionnaire can give any magic attribute (Anti-Magic, Kotodama, Curse and the devil-only Demon magics aside). false = only the starterMagics of the ceremony (Fire, Water, Wind, Earth by default).").define("allMagics", true);
+        LONG_QUESTIONNAIRE = b.comment("The Tower Wizard asks the long questionnaire: about 30 questions in five parts (Nature, Hearth, Blood, Origin, Resolve) drawn from a bigger pool, and the leaf count (3 / 4 / 5) follows the six Resolve answers, so the answers matter more than luck. false = the old 12-question sheet and the old leaf rule, exactly.").define("longQuestionnaire", true);
+        ANSWER_LIMIT_MINUTES = b.comment("Minutes a player may take to answer the Tower Wizard's questions before the sheet is thrown away (4.89.1). 0 = no time limit (default): think as long as you like. 5 = the old limit of before 4.89.1. The wizard still asks you to stay near him.").defineInRange("answerLimitMinutes", 0, 0, 1440);
+        GRIMOIRE_MIN_EP = b.comment("Existence Points (Tensura EP) a player needs before a grimoire calls them: the summons, the altar and the tower all wait for it. 0 = no EP gate (the level / age rules below decide).").defineInRange("minEp", 20000, 0, 100000000);
+        SUMMONS_MIN_LEVEL = b.comment("Experience levels that earn the summons (0 = ignore levels).").defineInRange("minLevel", 5, 0, 1000);
+        SUMMONS_MIN_MINUTES = b.comment("Minutes of play time (the mage's age) that earn the summons (0 = ignore age).").defineInRange("minMinutes", 30, 0, 100000);
+        SUMMONS_NEED_BOTH = b.comment("true = both the level and the age are needed; false = either one is enough. With both set to 0 the summons comes at once.").define("needBoth", false);
+        WK_MIN_STARS = b.comment("Net stars a Grand Magic Knight needs to stand for the Wizard King's crown (one holder on the server; more stars than the holder takes it).").defineInRange("wizardKingMinStars", 100, 0, 100000);
+        DUAL_ATTRIBUTE_CHANCE = b.comment("When two magic attributes are nearly tied in the questionnaire, the chance the mage gets both (a second grimoire).").defineInRange("dualAttributeChance", 0.5, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
     }

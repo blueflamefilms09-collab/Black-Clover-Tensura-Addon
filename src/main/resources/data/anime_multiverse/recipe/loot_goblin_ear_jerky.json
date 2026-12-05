@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "anime_multiverse:goblin_ear"
+    },
+    {
+      "item": "anime_multiverse:goblin_ear"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:goblin_ear_jerky",
+    "count": 2
+  }
+}

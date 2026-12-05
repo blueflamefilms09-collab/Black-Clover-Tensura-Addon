@@ -24,7 +24,7 @@ import java.util.Set;
  *   <li>mastery: page k of n needs mastery >= k/n of the bar (x the configured scale);</li>
  *   <li>gates: the page's minimum Magic Knight rank (zone pages Intermediate, signature pages Senior by default, per-page overrides
  *       in the config) and, if set, an allowed race;</li>
- *   <li>a free slot: 6 at first, growing to 12 with mastery, +4 with a spirit or devil contract, never above 16.</li>
+ *   <li>a free slot: 6 at first, growing to 15 (or to the number of pages the grimoire can show, if more) with mastery, +4 with a spirit or devil contract, never above 19 (old config files: 12 / 16).</li>
  * </ol>
  * Pages are checked in order every 2 seconds; a page that is gated is skipped and the next one may still open.
  * Mastery comes from successful casts (as before), altar training, Spirit Channeling time and gold stars from missions.
@@ -34,10 +34,9 @@ public final class MasteryPages {
 
     /** Page slots for this grimoire right now. */
     public static int slots(ServerPlayer p, ManasSkillInstance inst, GrimoireBook book) {
-        int floor = MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_FLOOR), ceil = Math.max(floor, MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_CEILING));
-        int s = floor + (int) Math.floor(book.masteryFrac(inst) * (ceil - floor));
-        if (hasContract(p, inst)) s += MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_CONTRACT_BONUS);
-        return Math.min(s, MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_CAP));
+        int visible = com.newuniverse.nusmp.charset.CharacterSets.visibleCount(inst, book);
+        return PageSlots.slots(MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_FLOOR), MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_CEILING), MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_CONTRACT_BONUS),
+                MultiverseConfig.get(MultiverseConfig.PAGE_SLOTS_CAP), visible, book.masteryFrac(inst), hasContract(p, inst));      // 15 spells for every grimoire: the ceiling is never below the visible pages (multiverse.PageSlots)
     }
 
     /** Spirit contract (bonded spirit or Spirit Lord) or devil contract (five-leaf cover or a Forbidden Magic pact). */
@@ -56,6 +55,13 @@ public final class MasteryPages {
         double byPlace = (double) m / Math.max(1, n);
         double byCost = page == null ? 0 : Math.min(1.0, page.costPercent() / 35.0);
         return Math.min(1.0, Math.max(byPlace, byCost) * MultiverseConfig.get(MultiverseConfig.PAGE_MASTERY_SCALE));
+    }
+
+    /** What a page asks of the mastery bar: {@link #masteryCost} for most pages; the Soul Corpse summons are capped so they can be reached (corpse.SoulCorpseAccess). */
+    public static double needed(GrimoireBook book, BookPage page, int m, int n) {
+        double base = masteryCost(page, m, n);
+        if (book == null || page == null || book.getRegistryName() == null) return base;
+        return com.newuniverse.nusmp.corpse.SoulCorpseAccess.needed(book.getRegistryName().getPath(), page.id(), base, MultiverseConfig.get(MultiverseConfig.PAGE_MASTERY_SCALE));
     }
 
     // ---------------------------------------------------------------- gates
@@ -87,7 +93,8 @@ public final class MasteryPages {
             if (parts.length > 1) for (String r : parts[1].split("\\|")) { Race race = Race.byName(r.trim()); if (race != null) races.add(race); }
             return new Gate(step, races);
         }
-        String tier = page.costPercent() >= 35 ? MultiverseConfig.get(MultiverseConfig.GATE_SIGNATURE)
+        String tier = com.newuniverse.nusmp.corpse.SoulCorpseAccess.rankWaived(book.getRegistryName().getPath(), page.id()) ? ""      // Soul Corpse summons fix: these pages ask no rank (corpse.SoulCorpseAccess)
+                : page.costPercent() >= 35 ? MultiverseConfig.get(MultiverseConfig.GATE_SIGNATURE)
                 : page.costPercent() >= 20 ? MultiverseConfig.get(MultiverseConfig.GATE_ZONE) : "";
         return new Gate(Math.max(0, KnightRank.parseStep(tier)), EnumSet.noneOf(Race.class));
     }
@@ -103,12 +110,18 @@ public final class MasteryPages {
     /** Opens the first page whose mastery, gates and slot allow it. Returns its mode, or -1. */
     public static int tryUnlock(ServerPlayer p, ManasSkillInstance inst, GrimoireBook book) {
         int n = book.familyCount(), unlocked = 0;
-        for (int m = 0; m < n; m++) if (GrimoireBook.isUnlocked(inst, m)) unlocked++;
-        if (unlocked >= slots(p, inst, book)) return -1;
+        String bookPath = book.getRegistryName().getPath();
+        for (int m = 0; m < n; m++) if (GrimoireBook.isUnlocked(inst, m) && !com.newuniverse.nusmp.corpse.SoulCorpseAccess.slotFree(bookPath, book.page(m).id())) unlocked++;     // the Soul Corpse summons take no slot
+        if (book.masteryFrac(inst) >= 1.0) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "mastery.max", GrimoirePages.magicOf(inst).name().toLowerCase(java.util.Locale.ROOT));
+        boolean full = unlocked >= slots(p, inst, book);
+        if (full && !com.newuniverse.nusmp.corpse.SoulCorpseAccess.isBook(bookPath)) return -1;
         double mastery = book.masteryFrac(inst);
         for (int m = 1; m < n; m++) {
             BookPage page = book.page(m);
-            if (GrimoireBook.isUnlocked(inst, m) || mastery < masteryCost(page, m, n)) continue;
+            if (com.newuniverse.nusmp.charset.CharacterSets.hidden(inst, m) || GrimoireBook.isUnlocked(inst, m)) continue;      // character spell sets: a page that is not in this character's grimoire never opens
+            Boolean byCharacter = com.newuniverse.nusmp.charset.CharacterSets.opens(p, inst, book, m);      // the character's own acquisition rule (null = no set: the mastery order below)
+            if (byCharacter != null ? !byCharacter : mastery < needed(book, page, m, n)) continue;
+            if (full && !com.newuniverse.nusmp.corpse.SoulCorpseAccess.slotFree(bookPath, page.id())) continue;
             Gate gate = gate(book, page);
             if (!gate.passes(p)) {
                 remindGate(p, inst, m, page, gate.describe());
@@ -120,9 +133,10 @@ public final class MasteryPages {
                 continue;
             }
             GrimoireBook.unlock(inst, m);
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "page.unlocked", page.id());
             p.sendSystemMessage(Component.literal("Your mastery opens a new page: ").withStyle(ChatFormatting.GOLD)
                     .append(Component.literal(page.name()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
-            p.sendSystemMessage(Component.translatable("nusmp.page." + book.getRegistryName().getPath() + "." + page.id()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
+            p.sendSystemMessage(Component.translatable("anime_multiverse.page." + book.getRegistryName().getPath() + "." + page.id()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
             MultiverseSync.markDirty(p);
             return m;
@@ -133,11 +147,11 @@ public final class MasteryPages {
     /** Tells the player once per page (until it opens) what it waits for. */
     private static void remindGate(ServerPlayer p, ManasSkillInstance inst, int m, BookPage page, String what) {
         var tag = inst.getOrCreateTag();
-        int told = tag.getInt("GateTold");
-        if ((told & (1 << m)) != 0) return;
-        tag.putInt("GateTold", told | (1 << m));
+        if (com.newuniverse.nusmp.book.PageBits.has(tag, com.newuniverse.nusmp.book.PageBits.GATE_TOLD, m)) return;      // 64 bits (modes 32-63 in "GateTold2")
+        com.newuniverse.nusmp.book.PageBits.set(tag, com.newuniverse.nusmp.book.PageBits.GATE_TOLD, m);
         inst.markDirty();
-        p.sendSystemMessage(Component.literal("A page stirs (" + page.name() + "), but it will only open for: " + what + ".").withStyle(ChatFormatting.GRAY));
+        // 1.27.0 (discovery): a page that has not opened is not named yet
+        p.sendSystemMessage(Component.literal("A page stirs (" + com.newuniverse.nusmp.core.discovery.DiscoveryRules.QUESTION + "), but it will only open for: " + what + ".").withStyle(ChatFormatting.GRAY));
     }
 
     // ---------------------------------------------------------------- mastery sources besides casting

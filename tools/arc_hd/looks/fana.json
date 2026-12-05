@@ -1,0 +1,21 @@
+{
+ "id": "fana",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/fana.py",
+ "look": {
+  "skin": "fana",
+  "slim": true,
+  "scale": 0.928,
+  "glow": true,
+  "hair": "anime_long_open",
+  "hair_color": "#e0709c",
+  "extras": [
+   {
+    "model": "pmx_fana",
+    "texture": "pmx_fana",
+    "glow": true
+   }
+  ]
+ }
+}

@@ -48,6 +48,12 @@ public class GrimoireAltarBlock extends Block {
         if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResult.SUCCESS;
         com.newuniverse.nusmp.multiverse.WorldSites.record(com.newuniverse.nusmp.multiverse.WorldSites.Kind.TOWER, level.dimension(), pos);
         // Missed the ceremony? Any altar accepts an eligible mage (a grimoire always answers here).
+        if (com.newuniverse.nusmp.multiverse.Ceremony.isEligible(p) && com.newuniverse.nusmp.multiverse.MultiverseConfig.get(com.newuniverse.nusmp.multiverse.MultiverseConfig.WIZARD_MODE)) {
+            glow(p, pos, 0xFFFFD86B, 1.0f);
+            com.newuniverse.nusmp.wizard.WizardSystem.ensureWizard(p.serverLevel(), pos);                   // 1.6.0: the Tower Wizard hands out grimoires
+            p.displayClientMessage(Component.literal("Speak to the Tower Wizard. Bring your summons.").withStyle(ChatFormatting.GOLD), true);
+            return InteractionResult.CONSUME;
+        }
         if (com.newuniverse.nusmp.multiverse.Ceremony.isEligible(p)) {
             glow(p, pos, 0xFFFFD86B, 1.4f);
             com.newuniverse.nusmp.multiverse.Ceremony.choose(p, "a Grimoire Altar");
@@ -56,6 +62,10 @@ public class GrimoireAltarBlock extends Block {
         // a bound mage prays with the grimoire in their Grimoire Slot (sneak: training)
         ItemStack slotted = com.newuniverse.nusmp.blackclover.GrimoireSlot.get(p);
         if (GrimoireItem.isOwnedBy(slotted, p.getUUID())) { pray(p, level, pos); return InteractionResult.CONSUME; }
+        if (!com.newuniverse.nusmp.multiverse.Ceremony.hasEnoughEp(p) && GrimoirePages.grimoireOf(p).isEmpty()) {
+            p.displayClientMessage(Component.literal("Your soul is still too small for a grimoire (" + com.newuniverse.nusmp.multiverse.MultiverseConfig.get(com.newuniverse.nusmp.multiverse.MultiverseConfig.GRIMOIRE_MIN_EP) + " EP).").withStyle(ChatFormatting.GRAY), true);
+            return InteractionResult.CONSUME;
+        }
         p.displayClientMessage(Component.literal(GrimoireAcceptance.hasRolled(p) ? "Your fate is already written."
                 : "No grimoire answers you yet. Ask about the next Grimoire Acceptance Ceremony.").withStyle(ChatFormatting.GRAY), true);
         glow(p, pos, 0xFF8CFFC2, 0.8f);
