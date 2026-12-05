@@ -33,6 +33,13 @@ public final class RobloxMath {
 
     public static void setEnabled(boolean on) { enabled = on; }
 
+    /** 5.15.0: true (default) draws the lightning spear's hit with the layered flipbook (4 quads) and a short camera shake; false keeps the 5.14 drawing (core + one flip-burst). Looks only. */
+    private static volatile boolean layered = true;
+
+    public static boolean layered() { return layered; }
+
+    public static void setLayered(boolean on) { layered = on; }
+
     /** The shapes the toolkit redraws (each keeps its old drawing in its own layer, selectable by the setting). Order is the doc's. */
     public static final VfxShape[] SHAPES = {VfxShape.MAGIC_CIRCLE_EXPLOSION, VfxShape.KI_BEAM, VfxShape.KI_SHOCKWAVE, VfxShape.KI_BLAST, VfxShape.LIGHTNING_SPEAR, VfxShape.EARTH_SPIKES,
             VfxShape.ANTI_MAGIC_SLASH, VfxShape.WIND_TORNADO, VfxShape.ICE_FX3, VfxShape.WATER_BURST};

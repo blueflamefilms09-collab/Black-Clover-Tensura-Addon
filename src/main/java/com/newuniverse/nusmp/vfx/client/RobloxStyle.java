@@ -29,6 +29,10 @@ public final class RobloxStyle {
     public static final ResourceLocation SWOOSH = t("swoosh"), BOLT = t("bolt"), SWIRL = t("swirl"), RING = t("ring"), DECAL = t("decal_ring"), GLOW = t("glow"), STREAK = t("streak"),
             FLIP_BURST = t("flip_burst"), FLIP_FIRE = t("flip_fire"), ROCK = t("rock");
 
+    /** 5.15.0: the layered lightning flipbook (tools/vfx_flipbook/gen_lightning.py), 4 white sheets of 4x4 cells, drawn together by {@link #layeredStrike}. */
+    public static final ResourceLocation LFB_GLOW = VfxTextures.byName("lfb_lightning_glow"), LFB_RIM = VfxTextures.byName("lfb_lightning_rim"),
+            LFB_MID = VfxTextures.byName("lfb_lightning_mid"), LFB_CORE = VfxTextures.byName("lfb_lightning_core");
+
     public static final int MAX_PATH = 18;
     /** The path a ribbon is drawn through: x, y, z per point, tail first. Filled by {@link #line}, {@link #jagged}, {@link #spiral} (or by hand). */
     public static final float[] PATH = new float[MAX_PATH * 3];
@@ -237,6 +241,15 @@ public final class RobloxStyle {
         float fr = crossfade && f + 1 < frames ? RobloxMath.flipBlend(t, frames) : 0f;
         cell(buf, ctx, tex, blend, cx, cy, cz, size, rot, f, fr > 0f ? VfxVertexBuffer.withAlpha(argb, 1f - fr) : argb);
         if (fr > 0.02f) cell(buf, ctx, tex, blend, cx, cy, cz, size, rot, f + 1, VfxVertexBuffer.withAlpha(argb, fr));
+    }
+
+    /** The layered lightning strike: glow, rim, mid and core flipbooks on the same frame, each tinted from {@code argb} (core stays white). 4 quads, no allocation. */
+    public static void layeredStrike(VfxVertexBuffer buf, VfxRenderContext ctx, float cx, float cy, float cz, float size, float rot, float t, int argb, float alpha) {
+        if (alpha <= 0.01f || size <= 0.001f) return;
+        flipbook(buf, ctx, LFB_GLOW, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(argb, 0.85f * alpha));
+        flipbook(buf, ctx, LFB_RIM, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.35f), alpha));
+        flipbook(buf, ctx, LFB_MID, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.7f), alpha));
+        flipbook(buf, ctx, LFB_CORE, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(0xFFFFFFFF, alpha));
     }
 
     private static void cell(VfxVertexBuffer buf, VfxRenderContext ctx, ResourceLocation tex, VfxBlend blend, float cx, float cy, float cz, float size, float rot, int frame, int col) {

@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.15.0] — Layered flipbook lightning in the game (batch 1 of the VFX redo)
+
+Owner: "All of my VFX", using the PhotoCraft method. PhotoCraft is now cloned and built in the session (`photocraft-cli`), but the sheets still come from `tools/vfx_flipbook/gen_lightning.py`. About 100 shapes / 200 layers / 1,941 textures exist, so the redo goes family by family (plan: `docs/vfx_flipbook/rollout_plan.md`).
+
+- NEW: `textures/particle/lfb_lightning_{glow,rim,mid,core}.png` (4x4 cells, 1024 px, 16 frames, 4 px empty margin per cell), `RobloxStyle.layeredStrike`, client setting `vfx.layeredFlipbooks` (default on) in `nusmp-roblox-vfx-client.toml`, test `LayeredFlipbookAssetTest`.
+- REPLACED (only while the setting is on): the lightning spear hit (core + one flip-burst) is now the 4-layer strike, each layer tinted from the spell colour (core white), plus a 6-tick camera shake on the first tick. KEPT: the old drawing behind the setting, the bolt ribbons and the fork.
+- Cost: 4 quads for the strike, one spark instead of two: still 18 quads for the lightning spear; no allocation; shake is client-only; no new packets.
+- Not included: hitstop (needs a server-side decision, not built), the other effects (planned in batches), Time Magic VFX (untouched).
+- Not seen in a game (checked by tests and CI only).
+
 ## [5.14.1] — Lightning flipbook pilot (tooling and docs only, no game change)
 
 Owner showed a method for making VFX in code as four white layers (glow, rim, mid, core) in a 4x4 flipbook, tinted in game, and asked to use it to fix the mod's VFX.

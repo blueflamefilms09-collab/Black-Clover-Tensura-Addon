@@ -242,9 +242,15 @@ public final class RobloxFx {
         randomDir(inst, step, R1);
         RobloxStyle.jagged(3, M[0], M[1], M[2], M[0] + (R1[0] * 0.6f + fx * 0.5f) * dist * 0.18f, M[1] + (R1[1] * 0.6f + fy * 0.5f) * dist * 0.18f, M[2] + (R1[2] * 0.6f + fz * 0.5f) * dist * 0.18f, dist * 0.02f, inst.seed, step + 5);
         RobloxStyle.swoosh(buf, ctx, RobloxStyle.BOLT, VfxBlend.ADD, RobloxStyle.PATH, 3, 0.22f * P, 0.05f * P, 1f, 0f, 1f, a(col, 0.8f * alpha), a(col, 0.4f * alpha));
-        RobloxStyle.coreShell(buf, ctx, B[0], B[1], B[2], 0.7f * P, col, core, alpha, false);
-        RobloxStyle.flipbook(buf, ctx, RobloxStyle.FLIP_BURST, VfxBlend.ADD, B[0], B[1], B[2], 1.6f * P, inst.seed, RobloxMath.phase(t, 0f, 0.55f), false, a(core, alpha));
-        for (int i = 0; i < 2; i++) {
+        boolean layered = RobloxMath.layered();
+        if (layered) {                                                                              // 5.15.0: glow + rim + mid + core flipbooks, 4 quads; a short shake on the first tick
+            RobloxStyle.layeredStrike(buf, ctx, B[0], B[1], B[2], 2.6f * P, (rnd(inst, 5, 5) - 0.5f) * 0.5f, RobloxMath.phase(t, 0f, 0.85f), col, 1f - RobloxMath.easeIn(t) * 0.6f);
+            if (inst.age() == 0) VfxShake.add(inst.to(ctx), 0.35f * P, 6);
+        } else {
+            RobloxStyle.coreShell(buf, ctx, B[0], B[1], B[2], 0.7f * P, col, core, alpha, false);
+            RobloxStyle.flipbook(buf, ctx, RobloxStyle.FLIP_BURST, VfxBlend.ADD, B[0], B[1], B[2], 1.6f * P, inst.seed, RobloxMath.phase(t, 0f, 0.55f), false, a(core, alpha));
+        }
+        for (int i = 0, sparks = layered ? 1 : 2; i < sparks; i++) {
             randomDir(inst, i + 20, R2);
             float d = P * (0.3f + 0.9f * RobloxMath.easeOut(t));
             RobloxStyle.streak(buf, B[0] + R2[0] * d, B[1] + R2[1] * d, B[2] + R2[2] * d, R2[0], R2[1], R2[2], 0.5f * P, 0.1f * P, a(core, alpha));

@@ -17,7 +17,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class RobloxStyleConfig {
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ROBLOX_STYLE;
+    private static final ModConfigSpec.BooleanValue ROBLOX_STYLE, LAYERED_FLIPBOOKS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -25,6 +25,8 @@ public final class RobloxStyleConfig {
         ROBLOX_STYLE = b.comment("Roblox-style effects: layered meshes with scrolling textures, shock rings and flip-book sprites instead of piles of flat sprites, for ten effects (Kamehameha, ki shockwave / blast, "
                         + "lightning spear, earth spikes, anti-magic slash, tornado, ice shatter, water burst, the grimoire circle explosion). false = the old drawing of all of them. Only changes what this client draws.")
                 .define("robloxStyle", true);
+        LAYERED_FLIPBOOKS = b.comment("Layered flipbook effects (glow, rim, mid and core sheets drawn together and tinted in game, with a short camera shake on the hit). Lightning spear first, more effects later. false = the older drawing.")
+                .define("layeredFlipbooks", true);
         b.pop();
         SPEC = b.build();
     }
@@ -45,8 +47,10 @@ public final class RobloxStyleConfig {
     static void apply() {
         try {
             RobloxMath.setEnabled(ROBLOX_STYLE.get());
+            RobloxMath.setLayered(LAYERED_FLIPBOOKS.get());
         } catch (IllegalStateException notLoaded) {
             RobloxMath.setEnabled(true);
+            RobloxMath.setLayered(true);
         }
     }
 }
