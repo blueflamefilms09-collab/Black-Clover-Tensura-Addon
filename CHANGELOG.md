@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.14.1] — Lightning flipbook pilot (tooling and docs only, no game change)
+
+Owner showed a method for making VFX in code as four white layers (glow, rim, mid, core) in a 4x4 flipbook, tinted in game, and asked to use it to fix the mod's VFX.
+
+- NEW (tooling, not wired into the game): `tools/vfx_flipbook/gen_lightning.py` draws an anime lightning strike in code (no image generator) as four white layer sheets, 4x4 frames of 256 px = 1024 px, nothing within 4 px of a cell edge (checked on the written pixels), plus a tinted preview. Output in `docs/vfx_flipbook/` (`lightning_glow|rim|mid|core.png`, `lightning_preview_sheet.png`, `lightning_preview_strip.png`).
+- NEW vs REPLACED: new. The mod's single-frame bolts (`arc_bolt`, `curse_bolt`, `bwspirit_bolt`) are untouched; nothing uses the flipbook yet, so the jar differs from 5.14.0 only by its version.
+- PhotoCraft (the tool in the video) could not be fetched in this session (access to its repository was not allowed), so the pilot uses Pillow and numpy, the same tools the mod's other texture generators use.
+- The Time Magic VFX are untouched.
+- Not seen in a game.
+
 ## [5.14.0] — Mega-Dungeon declutter: simpler rooms, far fewer saved block entities
 
 Owner: "declutter my dungeon dimension, don't make it as detailed, it takes a lot of storage on our server; don't use so many doors, light sources and entity blocks that aren't used, there are so many chests and barrels with nothing in them."
