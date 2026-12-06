@@ -246,13 +246,30 @@ public final class RobloxStyle {
         if (fr > 0.02f) cell(buf, ctx, tex, blend, cx, cy, cz, size, rot, f + 1, VfxVertexBuffer.withAlpha(argb, fr));
     }
 
-    private static final java.util.Map<String, ResourceLocation[]> FAMILY_TEX = new java.util.HashMap<>();
+    private static final ResourceLocation[] FAM_WATER = {VfxTextures.byName("lfb_water_glow"), VfxTextures.byName("lfb_water_rim"), VfxTextures.byName("lfb_water_mid"), VfxTextures.byName("lfb_water_core")};
+    private static final ResourceLocation[] FAM_WIND = {VfxTextures.byName("lfb_wind_glow"), VfxTextures.byName("lfb_wind_rim"), VfxTextures.byName("lfb_wind_mid"), VfxTextures.byName("lfb_wind_core")};
+    private static final ResourceLocation[] FAM_EARTH = {VfxTextures.byName("lfb_earth_glow"), VfxTextures.byName("lfb_earth_rim"), VfxTextures.byName("lfb_earth_mid"), VfxTextures.byName("lfb_earth_core")};
+    private static final ResourceLocation[] FAM_ICE = {VfxTextures.byName("lfb_ice_glow"), VfxTextures.byName("lfb_ice_rim"), VfxTextures.byName("lfb_ice_mid"), VfxTextures.byName("lfb_ice_core")};
+    private static final ResourceLocation[] FAM_DARK = {VfxTextures.byName("lfb_dark_glow"), VfxTextures.byName("lfb_dark_rim"), VfxTextures.byName("lfb_dark_mid"), VfxTextures.byName("lfb_dark_core")};
+    private static final ResourceLocation[] FAM_LIGHT = {VfxTextures.byName("lfb_light_glow"), VfxTextures.byName("lfb_light_rim"), VfxTextures.byName("lfb_light_mid"), VfxTextures.byName("lfb_light_core")};
+    private static final ResourceLocation[] FAM_NATURE = {VfxTextures.byName("lfb_nature_glow"), VfxTextures.byName("lfb_nature_rim"), VfxTextures.byName("lfb_nature_mid"), VfxTextures.byName("lfb_nature_core")};
+    private static final ResourceLocation[] FAM_SPACE = {VfxTextures.byName("lfb_space_glow"), VfxTextures.byName("lfb_space_rim"), VfxTextures.byName("lfb_space_mid"), VfxTextures.byName("lfb_space_core")};
+    private static final ResourceLocation[] FAM_SEAL = {VfxTextures.byName("lfb_seal_glow"), VfxTextures.byName("lfb_seal_rim"), VfxTextures.byName("lfb_seal_mid"), VfxTextures.byName("lfb_seal_core")};
+    private static final ResourceLocation[] FAM_FIRE = {LFB_FIRE_GLOW, LFB_FIRE_RIM, LFB_FIRE_MID, LFB_FIRE_CORE};
+    private static final ResourceLocation[] FAM_LIGHTNING = {LFB_GLOW, LFB_RIM, LFB_MID, LFB_CORE};
 
-    /** 5.18.0: the layered flipbook of any element family (lfb_&lt;family&gt;_glow/rim/mid/core): glow, rim, mid tinted, core near-white. 4 quads. */
+    private static ResourceLocation[] famTex(String fam) {
+        return switch (fam) {
+            case "water" -> FAM_WATER; case "wind" -> FAM_WIND; case "earth" -> FAM_EARTH; case "ice" -> FAM_ICE; case "dark" -> FAM_DARK;
+            case "light" -> FAM_LIGHT; case "nature" -> FAM_NATURE; case "space" -> FAM_SPACE; case "seal" -> FAM_SEAL; case "fire" -> FAM_FIRE;
+            default -> FAM_LIGHTNING;
+        };
+    }
+
+    /** 5.18.0: the layered flipbook of any element family (lfb_<family>_glow/rim/mid/core): glow, rim, mid tinted, core near-white. 4 quads (8 with the cross-fade). */
     public static void layeredFamily(VfxVertexBuffer buf, VfxRenderContext ctx, String fam, float cx, float cy, float cz, float size, float t, int argb, float alpha) {
         if (alpha <= 0.01f) return;
-        ResourceLocation[] tx = FAMILY_TEX.computeIfAbsent(fam, f -> new ResourceLocation[]{VfxTextures.byName("lfb_" + f + "_glow"), VfxTextures.byName("lfb_" + f + "_rim"),
-                VfxTextures.byName("lfb_" + f + "_mid"), VfxTextures.byName("lfb_" + f + "_core")});
+        ResourceLocation[] tx = famTex(fam);
         flipbook(buf, ctx, tx[0], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(argb, 0.9f * alpha));
         flipbook(buf, ctx, tx[1], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.3f), alpha));
         flipbook(buf, ctx, tx[2], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.6f), alpha));

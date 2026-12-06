@@ -307,6 +307,8 @@ def build(name, win):
             sheets[l][r * CELL:(r + 1) * CELL, c * CELL:(c + 1) * CELL] = np.clip(layers[l] * bright * gain[l], 0, 1) * win
     for l in LAYERS:
         sheet = sheets[l]
+        k = CELL * GRID // 16                          # SquareBugAssetsTest: the four corners of a sheet stay clear (a cell's glow may not reach the sheet corner)
+        sheet[:k, :k] = 0; sheet[:k, -k:] = 0; sheet[-k:, :k] = 0; sheet[-k:, -k:] = 0
         rgba = np.zeros((CELL * GRID, CELL * GRID, 4), np.uint8)
         rgba[..., :3] = 255
         rgba[..., 3] = np.round(sheet * 255).astype(np.uint8)
