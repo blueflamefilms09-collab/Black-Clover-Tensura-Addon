@@ -49,4 +49,12 @@ class LayeredFlipbookAssetTest {
         assertTrue(fx.contains("RobloxMath.layered()") && fx.contains("RobloxStyle.FLIP_BURST"), "the old drawing must stay behind the setting");
         assertTrue(RobloxMath.layered(), "default is on");
     }
+
+    @Test
+    void theLightningPillarUsesTheStrikeBehindTheSetting() throws IOException {
+        String src = Files.readString(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/layer/ArcaneSpellLayer.java"), StandardCharsets.UTF_8);
+        int i = src.indexOf("RobloxMath.layered()");
+        assertTrue(i > 0 && src.indexOf("RobloxStyle.layeredStrike", i) > i, "LIGHTNING_GOD must draw the layered strike only while the setting is on");
+        assertTrue(src.contains("VfxShake.add(inst.payload.from(), 1.3f, 14)"), "the pillar keeps its camera shake");
+    }
 }

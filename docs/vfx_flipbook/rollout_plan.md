@@ -7,7 +7,7 @@ Rules for every batch: one effect family per release, old drawing kept behind a 
 
 | Batch | Family (VfxShape groups) | State |
 |---|---|---|
-| 1 | Lightning: LIGHTNING_SPEAR hit (done 5.15.0); next FX_LIGHTNING_ARC, LIGHTNING_FIEND, LIGHTNING_GOD, GREED_LIGHTNING | started |
+| 1 | Lightning: LIGHTNING_SPEAR hit (done 5.15.0; Raikiri and Lightning Cutter use it), LIGHTNING_GOD pillar (done 5.16.0); next FX_LIGHTNING_ARC, LIGHTNING_FIEND, GREED_LIGHTNING | in progress |
 | 2 | Fire: FLAME_EXPLOSION, FIRE_BURST, FIRE_PILLAR, FIRE_SPIRAL, FIRE_WILD, FX_FIRE_ERUPTION | planned |
 | 3 | Water: WATER_SPLASH, WATER_BURST, WATER_CRASH, WATER_NEST | planned |
 | 4 | Wind: WIND_SLASH, WIND_GALE, FX_WIND_GUST, WIND_EMPEROR | planned |

@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.16.0] — Layered flipbook lightning, batch 1b: the lightning pillar
+
+Owner pasted the PhotoCraft prompt again with the effect name left blank, after "all of my VFX": continued the lightning family. Raikiri and the Lightning Cutter (Kakashi) already spawn the lightning spear, so they got the 5.15.0 strike; this release adds the pillar (Rising Salim, Kakashi's Purple Lightning and every cast of LIGHTNING_GOD).
+
+- REPLACED (only while `vfx.layeredFlipbooks` is on, the same client setting as 5.15.0): nothing is removed. NEW: the pillar now also stands inside the 4-layer strike (glow, rim, mid, core flipbooks tinted from the spell colour, core white) on the impact point. KEPT: the segmented bolt pillar, ground branches, shock ring, bloom, the white flash billboard, and the camera shake it already had (1.3 for 14 ticks, client-only, falls off with distance). Setting off = exactly the 5.15.1 drawing.
+- Cost: +4 quads per pillar (about 53 of the engine's 100); no allocation; no new packets; no entities.
+- Test: `LayeredFlipbookAssetTest` now also pins the pillar's strike behind the setting and its shake.
+- Not included: hitstop (it has to be decided on the server and would change fight timing; not built the night before the server start), the other lightning shapes (chain arc, Thunder Fiend, Greed lightning), and the other families. The Time Magic VFX are untouched.
+- Not seen in a game.
+
 ## [5.15.1] — Pre-launch check: loot self-test fixed
 
 Owner: "fine-tune everything, the server starts later tonight". Read the full server smoke log of 5.15.0 and compared the failing self-tests with the builds before it (5.12.2, 5.13.0, 5.14.0).

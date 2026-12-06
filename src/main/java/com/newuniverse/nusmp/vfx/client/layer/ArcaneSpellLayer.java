@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.RobloxMath;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.resources.ResourceLocation;
@@ -306,6 +307,10 @@ public class ArcaneSpellLayer extends AbstractVfxLayer {
         }
         VfxBloom.glow(ctx, buf, new Vector3f(g).add(0, 0.6f, 0), 2.2f * r, col, fade);
         buf.billboard(ctx, VfxTextures.GLOW, VfxBlend.ADD, new Vector3f(g).add(0, 1, 0), 7 * r * (1 - after), 0, VfxVertexBuffer.withAlpha(WHITE, (1 - after) * (1 - after)));
+        if (RobloxMath.layered()) {                                                                  // 5.16.0: the layered strike (glow, rim, mid, core flipbooks) standing on the impact, +4 quads
+            float size = Math.min(26f, 8f * r);
+            RobloxStyle.layeredStrike(buf, ctx, g.x, g.y + size * 0.45f, g.z, size, 0f, Mth.clamp(age / (inst.duration * 0.7f), 0f, 1f), col, fade);
+        }
     }
 
     // ------------------------------------------------------------------ Magic Convert
