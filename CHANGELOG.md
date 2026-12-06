@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.17.0] — Layered flipbook fire (batch 2, first effect): the fire burst, hero-tier quality
+
+Owner: "go ahead with fire next, show me before and after for each rework", then "you could do more since this was based on Roblox, upgrade it, make it higher quality". Before/after images were sent from the preview tool (real game drawing code) before this release.
+
+- NEW: `textures/particle/lfb_fire_{glow,rim,mid,core}.png`: 2048 px sheets (4x4 cells of 512 px, 16 frames, 8 px empty margin per cell, checked on the pixels) with flame tips that point upward, a rounder base, flame streaks inside the body and embers thrown off; `tools/vfx_flipbook/gen_fire.py`; `RobloxStyle.layeredFire` (cross-fades between frames, so the motion is smooth).
+- REPLACED (only while `vfx.layeredFlipbooks` is on): nothing is removed; the fire burst (FIRE_BURST: Wild Fire bursts, Fire Magic hits) now also has the layered fireball in its middle. KEPT: the flash, shock ring, hoop, crown of tongues, sparks and smoke; setting off = exactly the 5.16.0 drawing.
+- Cost: +8 quads (4 layers x 2 for the cross-fade): at most 276 of 400 vertices in the preview, 69 of the engine's 100 quads; no allocation; no packets; no entities. Memory: the four 2048 px sheets are about 64 MB of texture data once loaded (about 85 MB with mipmaps): that is why the big sheets are for hero impacts only; small effects stay at 1024 px.
+- FIXED (tooling): the VFX preview harness (`tools/vfx_preview/Preview.java`) no longer fails for scenes that do not include the Ki layer.
+- Not included: the fire pillar, flame explosion, spiral, lion and spear (next, with before/after images each), hitstop (server decision, not built). Time Magic VFX untouched. Not seen in a game; the preview is the game's own drawing code on a flat floor.
+
 ## [5.16.0] — Layered flipbook lightning, batch 1b: the lightning pillar
 
 Owner pasted the PhotoCraft prompt again with the effect name left blank, after "all of my VFX": continued the lightning family. Raikiri and the Lightning Cutter (Kakashi) already spawn the lightning spear, so they got the 5.15.0 strike; this release adds the pillar (Rising Salim, Kakashi's Purple Lightning and every cast of LIGHTNING_GOD).

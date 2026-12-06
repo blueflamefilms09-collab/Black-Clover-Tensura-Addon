@@ -34,7 +34,7 @@ public final class Preview {
         com.newuniverse.nusmp.vfx.FireV2.setReducedFlashes("1".equals(o.get("--reduced")));                          // the reduced-flashes option of the fire look
         com.newuniverse.nusmp.vfx.StarV2.setStyle(com.newuniverse.nusmp.vfx.StarV2.parse(o.get("--star-style")));    // the star V2 look (default) or V1, the old starlight beam
         com.newuniverse.nusmp.vfx.StarV2.setReducedFlashes("1".equals(o.get("--reduced")));                          // the reduced-flashes option of the star look
-        com.newuniverse.nusmp.vfx.client.layer.KiVfx.setBlast2(!"0".equals(o.get("--blast2")));                                 // 5.12.0: the redone Ki Blast / Flight Trail (default) or the older look
+        try { Class.forName("com.newuniverse.nusmp.vfx.client.layer.KiVfx").getMethod("setBlast2", boolean.class).invoke(null, !"0".equals(o.get("--blast2"))); } catch (ReflectiveOperationException ignored) { }   // only scenes that compile the Ki layer have it                                 // 5.12.0: the redone Ki Blast / Flight Trail (default) or the older look
         com.newuniverse.nusmp.vfx.RobloxMath.setEnabled(!"0".equals(o.get("--roblox")));                             // the Roblox-style toolkit (default on) or the old effects
         AbstractVfxLayer layer = (AbstractVfxLayer) Class.forName(o.get("--layer")).getDeclaredConstructor().newInstance();
         VfxShape shape = VfxShape.valueOf(o.get("--shape"));

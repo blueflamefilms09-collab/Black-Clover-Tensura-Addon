@@ -32,6 +32,9 @@ public final class RobloxStyle {
     /** 5.15.0: the layered lightning flipbook (tools/vfx_flipbook/gen_lightning.py), 4 white sheets of 4x4 cells, drawn together by {@link #layeredStrike}. */
     public static final ResourceLocation LFB_GLOW = VfxTextures.byName("lfb_lightning_glow"), LFB_RIM = VfxTextures.byName("lfb_lightning_rim"),
             LFB_MID = VfxTextures.byName("lfb_lightning_mid"), LFB_CORE = VfxTextures.byName("lfb_lightning_core");
+    /** 5.17.0: the layered fire burst flipbook (tools/vfx_flipbook/gen_fire.py), 2048 px hero-tier sheets (4x4 cells of 512 px), drawn by {@link #layeredFire}. */
+    public static final ResourceLocation LFB_FIRE_GLOW = VfxTextures.byName("lfb_fire_glow"), LFB_FIRE_RIM = VfxTextures.byName("lfb_fire_rim"),
+            LFB_FIRE_MID = VfxTextures.byName("lfb_fire_mid"), LFB_FIRE_CORE = VfxTextures.byName("lfb_fire_core");
 
     public static final int MAX_PATH = 18;
     /** The path a ribbon is drawn through: x, y, z per point, tail first. Filled by {@link #line}, {@link #jagged}, {@link #spiral} (or by hand). */
@@ -250,6 +253,15 @@ public final class RobloxStyle {
         flipbook(buf, ctx, LFB_RIM, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.35f), alpha));
         flipbook(buf, ctx, LFB_MID, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.7f), alpha));
         flipbook(buf, ctx, LFB_CORE, VfxBlend.ADD, cx, cy, cz, size, rot, t, false, VfxVertexBuffer.withAlpha(0xFFFFFFFF, alpha));
+    }
+
+    /** The layered fireball: glow, rim, mid and core flipbooks on the same frame, tinted from {@code argb} (core near white), cross-faded between frames so the motion is smooth. 8 quads, no allocation. */
+    public static void layeredFire(VfxVertexBuffer buf, VfxRenderContext ctx, float cx, float cy, float cz, float size, float t, int argb, float alpha) {
+        if (alpha <= 0.01f || size <= 0.001f) return;
+        flipbook(buf, ctx, LFB_FIRE_GLOW, VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(argb, 0.9f * alpha));
+        flipbook(buf, ctx, LFB_FIRE_RIM, VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.2f), alpha));
+        flipbook(buf, ctx, LFB_FIRE_MID, VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.55f), alpha));
+        flipbook(buf, ctx, LFB_FIRE_CORE, VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(0xFFFFF4DC, alpha));
     }
 
     private static void cell(VfxVertexBuffer buf, VfxRenderContext ctx, ResourceLocation tex, VfxBlend blend, float cx, float cy, float cz, float size, float rot, int frame, int col) {

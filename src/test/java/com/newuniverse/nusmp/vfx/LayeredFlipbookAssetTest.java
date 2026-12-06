@@ -57,4 +57,30 @@ class LayeredFlipbookAssetTest {
         assertTrue(i > 0 && src.indexOf("RobloxStyle.layeredStrike", i) > i, "LIGHTNING_GOD must draw the layered strike only while the setting is on");
         assertTrue(src.contains("VfxShake.add(inst.payload.from(), 1.3f, 14)"), "the pillar keeps its camera shake");
     }
+
+    @Test
+    void theFireBurstSheetsAreTheHeroTierWithTheirMargin() throws IOException {
+        for (String layer : LAYERS) {
+            File f = PARTICLE.resolve("lfb_fire_" + layer + ".png").toFile();
+            assertTrue(f.isFile(), "missing " + f);
+            BufferedImage img = ImageIO.read(f);
+            assertEquals(2048, img.getWidth());
+            assertEquals(2048, img.getHeight());
+            int cell = img.getWidth() / GRID, edge = 8, lit = 0;
+            for (int y = 0; y < img.getHeight(); y += 1) {
+                for (int x = 0; x < img.getWidth(); x += 1) {
+                    if ((img.getRGB(x, y) >>> 24) == 0) continue;
+                    lit++;
+                    int cx = x % cell, cy = y % cell;
+                    assertTrue(cx >= edge && cx < cell - edge && cy >= edge && cy < cell - edge, "fire " + layer + " draws within " + edge + " px of a cell edge at " + x + "," + y);
+                }
+            }
+            assertTrue(lit > 5000, "fire " + layer + " is nearly empty");
+        }
+        String src = Files.readString(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/layer/FireSpellLayer.java"), StandardCharsets.UTF_8);
+        int i = src.indexOf("RobloxMath.layered()");
+        assertTrue(i > 0 && src.indexOf("RobloxStyle.layeredFire", i) > i, "FIRE_BURST must draw the layered fireball only while the setting is on");
+        String style = Files.readString(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/RobloxStyle.java"), StandardCharsets.UTF_8);
+        for (String layer : LAYERS) assertTrue(style.contains("\"lfb_fire_" + layer + "\""), "RobloxStyle never loads fire " + layer);
+    }
 }
