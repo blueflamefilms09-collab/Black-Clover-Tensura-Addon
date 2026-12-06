@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.19.0] — Sigil of Release and Sigil of Ascension
+
+Owner: a craftable item that removes the Greed sword and the other weapons of its category, and a way to upgrade grimoires.
+
+- NEW: Sigil of Release (`rebirth/ReleaseSigilItem`): frees the user, and only the user, of the Sword of Greed and every sin weapon (skills removed, carried weapons deleted, Greed set free for the next wielder). Right-click warns, sneak + right-click within 15 s does it. Recipe: nether star, totem, diamond, 2 amethyst shards.
+- NEW: Sigil of Ascension (`rebirth/AscensionSigilItem`, pure ladder `GrimoireUpgrade.next`): raises the user's grimoire one cover rung (3 leaves -> 4 -> 5, spade -> double -> triple, heart -> two hearts, diamond -> five-sided); pages stay; used up only when the grimoire really rises. Recipe: nether star, diamond block, enchanted golden apple, 2 amethyst shards.
+- KEPT: Sigil of Rebirth (removes a grimoire completely) and the admin commands, unchanged.
+- Cost: one-off server work on a click, bounded by inventory size; no packets, no per-tick work. Not seen in a game; item textures are recolours of the Rebirth sigil. Self-test `rebirth.rules` extended (items, recipes, confirm window, ladder).
+
 ## [5.18.0] — Layered flipbooks for the element families (water, wind, earth, ice, dark, light, nature, space, seal)
 
 Owner: "do this rework for all magics". Nine new 1024 px sheet sets drawn in code (`tools/vfx_flipbook/gen_families.py`), one overlay that puts the right family on impact shapes.

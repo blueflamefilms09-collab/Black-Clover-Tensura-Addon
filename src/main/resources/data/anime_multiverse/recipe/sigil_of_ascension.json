@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    { "item": "minecraft:nether_star" },
+    { "item": "minecraft:diamond_block" },
+    { "item": "minecraft:enchanted_golden_apple" },
+    { "item": "minecraft:amethyst_shard" },
+    { "item": "minecraft:amethyst_shard" }
+  ],
+  "result": { "id": "anime_multiverse:sigil_of_ascension", "count": 1 }
+}

@@ -29,11 +29,13 @@ public final class RebirthSelfTests {
         List<String> bad = new ArrayList<>();
         rules(bad);
         state(bad);
-        for (String id : new String[]{"sigil_of_rebirth", "sigil_of_the_second_book"}) {
+        for (String id : new String[]{"sigil_of_rebirth", "sigil_of_the_second_book", "sigil_of_release", "sigil_of_ascension"}) {
             ResourceLocation rl = ResourceLocation.fromNamespaceAndPath("anime_multiverse", id);
             if (BuiltInRegistries.ITEM.getOptional(rl).isEmpty()) bad.add("no item " + id);
             if (server.getRecipeManager().byKey(rl).isEmpty()) bad.add("no recipe " + id);
         }
+        if (GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoireCover.THREE_LEAF) != com.newuniverse.nusmp.blackclover.GrimoireCover.FOUR_LEAF || GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoireCover.FIVE_LEAF) != null || GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoireCover.GOD_TIER) != null) bad.add("upgrade ladder");
+        if (!ReleaseSigilItem.confirmed(100, 200, true) || ReleaseSigilItem.confirmed(100, 200, false) || ReleaseSigilItem.confirmed(-1, 200, true) || ReleaseSigilItem.confirmed(100, 100 + ReleaseSigilItem.WINDOW_TICKS + 1, true)) bad.add("release confirm window");
         if (!bad.isEmpty()) return Result.fail(String.join("; ", bad.subList(0, Math.min(8, bad.size()))));
         return Result.ok("checks + cooldown + confirm window + marks + second-book magic (pure), confirm map bounded, both sigils and recipes registered; master switch default " + RebirthConfig.ENABLED.getDefault());
     }
