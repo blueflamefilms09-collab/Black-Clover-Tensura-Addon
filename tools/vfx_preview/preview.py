@@ -101,6 +101,8 @@ def build(layers):
     shutil.copy(os.path.join(VFX, "RobloxMath.java"), pkg)                 # the Roblox-style toolkit (docs/vfx_roblox_pass.md): the pure maths + switch, the primitives and the ten effects the old layers hand over to
     for name in ("RobloxStyle.java", "RobloxFx.java"):
         shutil.copy(os.path.join(VFX, "client", name), os.path.join(pkg, "client"))
+    shutil.copy(os.path.join(VFX, "LayeredFamilies.java"), pkg)             # 5.18.0: the pure shape -> element family rules the overlay reads
+    shutil.copy(os.path.join(VFX, "client", "LayeredOverlay.java"), os.path.join(pkg, "client"))
     shutil.copy(os.path.join(VFX, "HeroSolid.java"), pkg)                  # SolidParts.aim reads the pure hero-projectile maths (a pre-existing gap: the preview failed to compile without it)
     shutil.copy(os.path.join(VFX, "StarV2.java"), pkg)                     # Star V2: the pure rules (style switch, caps, reduced flashes, textures) StarMagicLayer reads
     shutil.copy(os.path.join(VFX, "FireV2.java"), pkg)                     # Fire V2: the pure rules (style switch, caps, flip-book, reduced flashes, tint choice) FireV2Layer reads

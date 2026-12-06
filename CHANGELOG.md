@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.18.0] — Layered flipbooks for the element families (water, wind, earth, ice, dark, light, nature, space, seal)
+
+Owner: "do this rework for all magics". Nine new 1024 px sheet sets drawn in code (`tools/vfx_flipbook/gen_families.py`), one overlay that puts the right family on impact shapes.
+
+- NEW: `textures/particle/lfb_<family>_{glow,rim,mid,core}.png` for water, wind, earth, ice, dark, light, nature, space, seal (4x4 cells, 16 frames, 4 px empty margin, checked by `LayeredFamiliesTest`). `vfx/LayeredFamilies` (pure: which shape gets which family, never TIME_/KI_), `client/LayeredOverlay` (drawn after the old layer in `VfxManager`), `RobloxStyle.layeredFamily`.
+- Wired impact shapes: WATER_BURST, WATERFX_BURST, MUCUS_FX3 (water); EARTHFAM_BURST, MUD_FX3 (earth); DARKFX_BURST (dark); TREE/VINE/PLANT/POISON_PLANT_FX3 (nature); GRAVITY_IMPACT (space); MANA_ZONE_BURST (seal); FLAME_EXPLOSION, FLAMEFX_BURST (fire sheet from 5.17.0); LIGHTNINGFX_BURST (lightning sheet).
+- KEPT: every old drawing; the overlay only adds on top, and `vfx.layeredFlipbooks` off = exactly 5.17.0. REPLACED: nothing.
+- Sheets for wind, ice and light are in the game but no shape uses them yet (no impact shape of those families exists; they are ready for the next skills).
+- Cost: +8 quads per overlay at most (4 layers x 2 for the cross-fade), inside the engine's 100-quad cap; no packets, no entities, no allocation per frame; camera shake only at age 0 (client). Memory: 36 sheets x 4 MB... about 16 MB per family once loaded, only loaded when first drawn.
+- Not included: hitstop (server decision), Time Magic untouched. Not seen in a game; previews are the game's own drawing code (`tools/vfx_preview/scenes.d/lfb_families.json`).
+
 ## [5.17.0] — Layered flipbook fire (batch 2, first effect): the fire burst, hero-tier quality
 
 Owner: "go ahead with fire next, show me before and after for each rework", then "you could do more since this was based on Roblox, upgrade it, make it higher quality". Before/after images were sent from the preview tool (real game drawing code) before this release.

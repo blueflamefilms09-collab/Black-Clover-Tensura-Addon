@@ -419,6 +419,7 @@ public final class VfxManager {
             long lt = PerfProbe.begin();
             try {
                 inst.layer.render(inst, ctx, buffer);
+                LayeredOverlay.draw(inst, ctx, buffer);                   // 5.18.0: element-family flipbook on top, behind vfx.layeredFlipbooks
             } catch (RuntimeException | LinkageError e) {           // 1.27.0: a layer that throws ends its effect (logged once per shape), the frame goes on
                 com.newuniverse.nusmp.core.magic.profile.SafeCast.clientFault("vfx:render:" + inst.shape.name(), e);
                 inst.expire();

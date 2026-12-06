@@ -246,6 +246,19 @@ public final class RobloxStyle {
         if (fr > 0.02f) cell(buf, ctx, tex, blend, cx, cy, cz, size, rot, f + 1, VfxVertexBuffer.withAlpha(argb, fr));
     }
 
+    private static final java.util.Map<String, ResourceLocation[]> FAMILY_TEX = new java.util.HashMap<>();
+
+    /** 5.18.0: the layered flipbook of any element family (lfb_&lt;family&gt;_glow/rim/mid/core): glow, rim, mid tinted, core near-white. 4 quads. */
+    public static void layeredFamily(VfxVertexBuffer buf, VfxRenderContext ctx, String fam, float cx, float cy, float cz, float size, float t, int argb, float alpha) {
+        if (alpha <= 0.01f) return;
+        ResourceLocation[] tx = FAMILY_TEX.computeIfAbsent(fam, f -> new ResourceLocation[]{VfxTextures.byName("lfb_" + f + "_glow"), VfxTextures.byName("lfb_" + f + "_rim"),
+                VfxTextures.byName("lfb_" + f + "_mid"), VfxTextures.byName("lfb_" + f + "_core")});
+        flipbook(buf, ctx, tx[0], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(argb, 0.9f * alpha));
+        flipbook(buf, ctx, tx[1], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.3f), alpha));
+        flipbook(buf, ctx, tx[2], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(VfxVertexBuffer.whiten(argb, 0.6f), alpha));
+        flipbook(buf, ctx, tx[3], VfxBlend.ADD, cx, cy, cz, size, 0f, t, true, VfxVertexBuffer.withAlpha(0xFFFFFFF0, alpha));
+    }
+
     /** The layered lightning strike: glow, rim, mid and core flipbooks on the same frame, each tinted from {@code argb} (core stays white). 4 quads, no allocation. */
     public static void layeredStrike(VfxVertexBuffer buf, VfxRenderContext ctx, float cx, float cy, float cz, float size, float rot, float t, int argb, float alpha) {
         if (alpha <= 0.01f || size <= 0.001f) return;

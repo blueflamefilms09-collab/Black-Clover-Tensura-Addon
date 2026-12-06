@@ -87,6 +87,7 @@ public final class Preview {
             buf.beginActivation(o.containsKey("--budget") ? Integer.parseInt(o.get("--budget")) : layer.vertexBudget(shape));
             com.newuniverse.nusmp.vfx.client.WaterBcFrame.plan(new ArrayList<>(), new double[0], new float[0], new boolean[0], 0, 40000);      // empties the water mesh buffer and the sprite allowance of the last frame
             layer.render(inst, ctx, buf);
+            com.newuniverse.nusmp.vfx.client.LayeredOverlay.draw(inst, ctx, buf);
             List<Object[]> quads = buf.drain();
             if (!firstFrame) sb.append(',');
             firstFrame = false;
