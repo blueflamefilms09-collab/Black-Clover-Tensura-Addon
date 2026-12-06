@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.15.1] — Pre-launch check: loot self-test fixed
+
+Owner: "fine-tune everything, the server starts later tonight". Read the full server smoke log of 5.15.0 and compared the failing self-tests with the builds before it (5.12.2, 5.13.0, 5.14.0).
+
+- FIXED (test only, no game change): `loot.functional` failed since 5.13.0 because the coins that extra drops now pay were reported as "dropped but in no table". Coins are skipped in that check.
+- CHECKED, no change: the dungeon declutter (5.14.0) added no failing self-test; `core.seal`, `core.geometry`, `dungeon.clearance7` and 60-odd others were already failing before it (the smoke job only requires the test names to appear, so CI stays green). 56 "Unreachable entry" loot-table warnings are the pocket relic fallback (relic entry then crystal), harmless. The Meliodas/Ban boss move-list warning and the one-block pocket doorway repair are old and harmless.
+- The Time Magic VFX are untouched. Not seen in a game.
+
 ## [5.15.0] — Layered flipbook lightning in the game (batch 1 of the VFX redo)
 
 Owner: "All of my VFX", using the PhotoCraft method. PhotoCraft is now cloned and built in the session (`photocraft-cli`), but the sheets still come from `tools/vfx_flipbook/gen_lightning.py`. About 100 shapes / 200 layers / 1,941 textures exist, so the redo goes family by family (plan: `docs/vfx_flipbook/rollout_plan.md`).

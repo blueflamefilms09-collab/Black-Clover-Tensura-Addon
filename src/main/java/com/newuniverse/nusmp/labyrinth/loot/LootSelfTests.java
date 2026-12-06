@@ -165,6 +165,7 @@ final class LootSelfTests {
         if (outside != 0) return "a vanilla zombie outside the dungeon dropped " + outside + " loot items";
         if (maxPer > LootConfig.get(LootConfig.MAX_PER_KILL)) return "a kill dropped " + maxPer + " items, over the cap";
         for (String id : seen) {
+            if (id.endsWith("_coin")) continue;                                                      // 5.13.0: extra drops pay Tensura coins on purpose; coins are not roster items
             LootTables.Kind k = LootDrops.tables().kindOf(id);
             if (k == null) return id + " dropped but is in no table";
         }
