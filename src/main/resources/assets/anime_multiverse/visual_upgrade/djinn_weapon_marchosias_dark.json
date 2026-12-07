@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_marchosias_dark_lod",
   "orbit_mesh": "up/djinn_weapon_marchosias_dark_orbit",
   "axis": {
-    "y0": -7.0,
-    "y1": 28.102,
-    "length_blocks": 1.771
+    "y0": -16.61,
+    "y1": 26.69,
+    "length_blocks": 1.622
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.35,
-    "wavelength": 26.4,
+    "wavelength": 31.8,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 22.98,
+      "radius": 21.96,
       "y_frac": 0.78,
       "speed": 0.05,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 903,
+    "body_quads": 2330,
     "orbit_instances": 6,
     "orbit_piece_quads": 10,
-    "lod_quads": 125
+    "lod_quads": 326
   }
 }

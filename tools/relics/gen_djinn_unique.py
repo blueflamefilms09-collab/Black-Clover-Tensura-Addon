@@ -267,6 +267,8 @@ def make_sheet(dj, outdir, refdir, panel=(300, 480)):
 
 
 def main(argv):
+    import djinn_weapon_detail
+    djinn_weapon_detail.install()                      # 5.25.0: the detail pass of the weapons
     ap = argparse.ArgumentParser()
     ap.add_argument("--djinn")
     ap.add_argument("--variant", choices=VARIANTS)

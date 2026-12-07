@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_glasya_labolas_dark_lod",
   "orbit_mesh": "up/djinn_weapon_glasya_labolas_dark_orbit",
   "axis": {
-    "y0": -20.61,
+    "y0": -22.22,
     "y1": 30.4,
-    "length_blocks": 2.3
+    "length_blocks": 2.188
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.15,
-    "wavelength": 48.6,
+    "wavelength": 50.2,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 20.08,
+      "radius": 22.0,
       "y_frac": 0.78,
       "speed": 0.03,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1159,
+    "body_quads": 2234,
     "orbit_instances": 6,
     "orbit_piece_quads": 20,
-    "lod_quads": 162
+    "lod_quads": 311
   }
 }

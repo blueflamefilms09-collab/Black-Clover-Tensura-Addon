@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_zepar_dark_lod",
   "orbit_mesh": "up/djinn_weapon_zepar_dark_orbit",
   "axis": {
-    "y0": -13.9,
+    "y0": -15.5,
     "y1": 41.6,
-    "length_blocks": 2.7
+    "length_blocks": 2.578
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.15,
-    "wavelength": 52.9,
+    "wavelength": 54.4,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 23.75,
+      "radius": 21.92,
       "y_frac": 0.78,
       "speed": 0.03,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1135,
+    "body_quads": 2203,
     "orbit_instances": 6,
     "orbit_piece_quads": 20,
-    "lod_quads": 157
+    "lod_quads": 308
   }
 }

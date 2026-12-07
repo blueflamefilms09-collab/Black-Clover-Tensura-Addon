@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.25.0] — Djinn weapons redesigned (detail pass, five reference signatures) and ability animations
+
+Owner: upgrade the Djinn weapon designs, add ability animations (weapon acts, Djinn magic, Extreme Magic).
+
+- NEW: a detail pass on all 36 Djinn weapons (light and dark): wrapped grips with a hand-guard, faceted pommels with a glow gem and tassels, rune bands, a crown of spikes and beads, a halo ring, ribbons, a tip gem; signature pieces for Amon, Vinea, Zagan, Paimon and Barbatos from the owner's reference sheet.
+- NEW: eight body animations (thrust, slash, spin, slam, raise, dash, Extreme Magic charge and release); each weapon act plays the one that fits it, the Djinn call plays a raised hand, the Extreme Magic gathers with both arms up and releases with a slam.
+- REPLACED: the weapon meshes, skins, icons and the armour atlases (shapes of the armour unchanged). KEPT: every old part, every number, engravings and Better Combat files; `DJINN_WEAPON_DETAIL=0` rebuilds the old weapons.
+- Cost: weapon 660 to 1400 quads per held weapon; one small packet per act. Details and honest notes in `docs/djinn_weapon_detail.md`. Not seen in a game; not made in Blender.
+
 ## [5.24.1] — fix: the Djinn gauntlet no longer overlaps the Djinn weapon in the hand
 
 Owner screenshot: the spiked gauntlet's fist was drawn through the grip of the held Djinn weapon (first and third person).

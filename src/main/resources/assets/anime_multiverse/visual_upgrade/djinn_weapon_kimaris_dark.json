@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_kimaris_dark_lod",
   "orbit_mesh": "up/djinn_weapon_kimaris_dark_orbit",
   "axis": {
-    "y0": -16.7,
+    "y0": -18.3,
     "y1": 62.0,
-    "length_blocks": 3.5
+    "length_blocks": 3.386
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.15,
-    "wavelength": 75.0,
+    "wavelength": 76.6,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 21.9,
+      "radius": 22.69,
       "y_frac": 0.78,
       "speed": 0.03,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1140,
+    "body_quads": 1922,
     "orbit_instances": 6,
     "orbit_piece_quads": 64,
-    "lod_quads": 158
+    "lod_quads": 268
   }
 }

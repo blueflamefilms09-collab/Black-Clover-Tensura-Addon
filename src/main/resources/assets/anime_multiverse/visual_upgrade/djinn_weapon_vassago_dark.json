@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_vassago_dark_lod",
   "orbit_mesh": "up/djinn_weapon_vassago_dark_orbit",
   "axis": {
-    "y0": -13.0,
+    "y0": -14.6,
     "y1": 42.89,
-    "length_blocks": 2.8
+    "length_blocks": 2.674
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.22,
-    "wavelength": 49.2,
+    "wavelength": 50.6,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 37.88,
+      "radius": 37.92,
       "y_frac": 0.78,
       "speed": 0.035,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1209,
+    "body_quads": 2127,
     "orbit_instances": 6,
     "orbit_piece_quads": 40,
-    "lod_quads": 166
+    "lod_quads": 296
   }
 }

@@ -46,10 +46,12 @@ def main():
                 p = os.path.join(d, piece + ".txt")
                 if need(p):
                     q = quads(p)
-                    if q == 0 or q >= 800:
+                    if q == 0 or q >= (2000 if piece == 'weapon' else 800):
                         bad.append(f"{pre}_{i}/{piece}: {q} quads")
             for f in os.listdir(d) if os.path.isdir(d) else []:
                 q = quads(os.path.join(d, f))
+                if f == "weapon.txt":
+                    continue                      # 5.25.0: the held weapon is its own item (WeaponRenderer); counted apart
                 tot += q * (5 if f == "tail_seg.txt" else 1)
             if not 2000 <= tot <= BUDGET:
                 bad.append(f"{pre}_{i}: {tot} quads in a Full Equip (2000 to {BUDGET})")

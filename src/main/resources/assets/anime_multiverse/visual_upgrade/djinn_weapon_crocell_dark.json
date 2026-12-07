@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_crocell_dark_lod",
   "orbit_mesh": "up/djinn_weapon_crocell_dark_orbit",
   "axis": {
-    "y0": -12.7,
-    "y1": 50.394,
-    "length_blocks": 3.258
+    "y0": -14.3,
+    "y1": 46.558,
+    "length_blocks": 2.925
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.22,
-    "wavelength": 55.5,
+    "wavelength": 53.6,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 20.07,
+      "radius": 19.53,
       "y_frac": 0.78,
       "speed": 0.035,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1373,
+    "body_quads": 2257,
     "orbit_instances": 6,
     "orbit_piece_quads": 15,
-    "lod_quads": 191
+    "lod_quads": 315
   }
 }

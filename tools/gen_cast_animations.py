@@ -421,6 +421,63 @@ def append_saiyan():
     print("appended", len(SAIYAN_CLIPS), "saiyan clips to", path)
 
 
+# ---- 5.25.0: the Djinn weapon acts, the Djinn magic and the Extreme Magic (relics.djinn.weapon.DjinnAnim picks the clip; DjinnWeaponActs and DjinnEngine play it) ----
+# One-shots on the right (main) arm; every first and last pose is near rest so the 3-tick fade in and the 6-tick fade out join the walk pose without a pop.
+def _story(story, step=0.05):
+    keys = []
+    length = story[-1][0]
+    for n in range(int(round(length / step)) + 1):
+        t = round(n * step, 2)
+        for (t0, p0), (t1, p1) in zip(story, story[1:]):
+            if t0 <= t <= t1:
+                k = _smooth((t - t0) / (t1 - t0))
+                keys.append((t, {b: (_lerp3(p0[b][0], p1[b][0], k), _lerp3(p0[b][1], p1[b][1], k)) for b in SAIYAN_BONES}))
+                break
+    return clip(length, False, keys)
+
+
+def djinn_clips():
+    z = (0, 0, 0)
+    return {
+        "djinn_thrust": _story([(0.00, _sp()), (0.20, _sp(body=((0, 14, 0), z), la=(10, 0, -12), ra=(-20, 0, 18), ll=(0, 0, 0), rl=(8, 0, 0))),
+                                (0.38, _sp(body=((6, -18, 0), (0, -0.4, 0)), la=(-30, 0, -22), ra=(-92, -6, 2), ll=(-10, 0, 0), rl=(10, 0, 0))),
+                                (0.70, _sp(body=((4, -10, 0), z), la=(-20, 0, -18), ra=(-86, -4, 2), ll=(-8, 0, 0), rl=(8, 0, 0))), (1.05, _sp())]),
+        "djinn_slash": _story([(0.00, _sp()), (0.22, _sp(body=((-4, 18, 0), z), la=(0, 0, -20), ra=(-150, 0, 24), ll=(0, 0, 0), rl=(0, 0, 0))),
+                               (0.40, _sp(body=((10, -26, 0), (0, -0.5, 0)), la=(-24, 0, -30), ra=(-46, -30, -10), ll=(-8, 0, 0), rl=(8, 0, 0))),
+                               (0.75, _sp(body=((6, -14, 0), z), la=(-10, 0, -20), ra=(-30, -20, 0))), (1.10, _sp())]),
+        "djinn_spin": _story([(0.00, _sp()), (0.15, _sp(body=((8, 0, 0), (0, -0.8, 0)), la=(0, 0, -60), ra=(0, 0, 60))),
+                              (0.45, _sp(body=((6, 180, 0), z), la=(-10, 0, -80), ra=(-10, 0, 80))), (0.75, _sp(body=((4, 360, 0), z), la=(-10, 0, -70), ra=(-10, 0, 70))),
+                              (1.05, _sp())]),
+        "djinn_slam": _story([(0.00, _sp()), (0.30, _sp(body=((-8, 0, 0), (0, 0.6, 0)), la=(-160, 0, -10), ra=(-160, 0, 10))),
+                              (0.46, _sp(body=((18, 0, 0), (0, -1.4, 0)), la=(-40, 0, -8), ra=(-40, 0, 8), ll=(-10, 0, 0), rl=(10, 0, 0))),
+                              (0.85, _sp(body=((14, 0, 0), (0, -1.2, 0)), la=(-34, 0, -8), ra=(-34, 0, 8), ll=(-10, 0, 0), rl=(10, 0, 0))), (1.25, _sp())]),
+        "djinn_raise": _story([(0.00, _sp()), (0.30, _sp(body=((-6, 0, 0), z), la=(-30, 0, -24), ra=(-150, 0, 12))),
+                               (0.65, _sp(body=((-8, 0, 0), (0, 0.4, 0)), la=(-40, 0, -34), ra=(-168, 0, 8))), (0.95, _sp(body=((6, 0, 0), z), la=(-20, 0, -16), ra=(-74, 0, 4))),
+                               (1.25, _sp())]),
+        "djinn_dash": _story([(0.00, _sp()), (0.18, _sp(body=((26, 0, 0), (0, -1.0, 0)), la=(30, 0, -20), ra=(30, 0, 20), ll=(-18, 0, 0), rl=(20, 0, 0))),
+                              (0.55, _sp(body=((30, 0, 0), (0, -1.2, 0)), la=(40, 0, -24), ra=(40, 0, 24), ll=(-22, 0, 0), rl=(24, 0, 0))), (0.90, _sp())]),
+        "djinn_extreme_charge": _story([(0.00, _sp()), (0.50, _sp(body=((-4, 0, 0), (0, 0.5, 0)), la=(-120, 0, -30), ra=(-120, 0, 30))),
+                                        (1.20, _sp(body=((-10, 0, 0), (0, 1.0, 0)), la=(-168, 0, -14), ra=(-168, 0, 14))), (2.00, _sp(body=((-12, 0, 0), (0, 1.2, 0)), la=(-172, 0, -10), ra=(-172, 0, 10)))]),
+        "djinn_extreme_release": _story([(0.00, _sp(body=((-12, 0, 0), (0, 1.2, 0)), la=(-172, 0, -10), ra=(-172, 0, 10))),
+                                         (0.25, _sp(body=((22, 0, 0), (0, -1.4, 0)), la=(-70, 0, -12), ra=(-70, 0, 12), ll=(-10, 0, 0), rl=(10, 0, 0))),
+                                         (0.80, _sp(body=((14, 0, 0), (0, -1.0, 0)), la=(-60, 0, -16), ra=(-60, 0, 16))), (1.30, _sp())]),
+    }
+
+
+DJINN_CLIPS = djinn_clips()
+CLIPS.update(DJINN_CLIPS)
+
+
+def append_djinn():
+    path = os.path.normpath(OUT)
+    with open(path) as f:
+        data = json.load(f)
+    data["animations"].update(DJINN_CLIPS)
+    with open(path, "w", newline="\n") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
+    print("appended", len(DJINN_CLIPS), "djinn clips to", path)
+
 
 def main():
     if "--append-dance" in sys.argv:
@@ -428,6 +485,9 @@ def main():
         return
     if "--append-fire" in sys.argv:
         append_fire()
+        return
+    if "--append-djinn" in sys.argv:
+        append_djinn()
         return
     if "--append-saiyan" in sys.argv:
         append_saiyan()

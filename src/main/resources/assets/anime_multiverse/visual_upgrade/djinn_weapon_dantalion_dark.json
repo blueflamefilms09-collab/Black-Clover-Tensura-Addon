@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_dantalion_dark_lod",
   "orbit_mesh": "up/djinn_weapon_dantalion_dark_orbit",
   "axis": {
-    "y0": -12.7,
-    "y1": 46.94,
-    "length_blocks": 2.8
+    "y0": -14.3,
+    "y1": 50.96,
+    "length_blocks": 2.858
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.25,
-    "wavelength": 43.7,
+    "wavelength": 47.9,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 19.12,
+      "radius": 23.69,
       "y_frac": 0.78,
       "speed": 0.04,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1141,
+    "body_quads": 2185,
     "orbit_instances": 6,
     "orbit_piece_quads": 24,
-    "lod_quads": 159
+    "lod_quads": 304
   }
 }

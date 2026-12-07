@@ -46,9 +46,9 @@ def roster():
         name, disp, title, aff, col, glow, form, hn, wg, tl, hl, ears = m.groups()
         out.append(dict(name=name, id=name.lower(), display=disp, title=title, affinity=aff, color=int(col, 16), glow=int(glow, 16), form=form,
                         look=dict(horns=hn, wings=wg, tail=tl, halo=hl, ears=(ears == "true"))))
-    if len(out) != 12:
-        raise SystemExit(f"expected 12 Djinn in {DJINN_JAVA}, parsed {len(out)}")
-    return out
+    if len(out) < 12:
+        raise SystemExit(f"expected at least 12 Djinn in {DJINN_JAVA}, parsed {len(out)}")
+    return out[:12]                         # the first twelve (Djinn.java lists 36 since 1.93.0; the other 24 are built by djinn36_build.py)
 
 
 def rgb(v):

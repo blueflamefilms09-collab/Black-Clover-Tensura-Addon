@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_gusion_dark_lod",
   "orbit_mesh": "up/djinn_weapon_gusion_dark_orbit",
   "axis": {
-    "y0": -24.3,
+    "y0": -25.9,
     "y1": 48.0,
-    "length_blocks": 2.9
+    "length_blocks": 2.797
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.22,
-    "wavelength": 63.6,
+    "wavelength": 65.0,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 18.5,
+      "radius": 21.53,
       "y_frac": 0.78,
       "speed": 0.035,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1566,
+    "body_quads": 2280,
     "orbit_instances": 6,
     "orbit_piece_quads": 15,
-    "lod_quads": 218
+    "lod_quads": 319
   }
 }

@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_vinea_dark_lod",
   "orbit_mesh": "up/djinn_weapon_vinea_dark_orbit",
   "axis": {
-    "y0": -12.2,
-    "y1": 49.0,
-    "length_blocks": 3.2
+    "y0": -13.8,
+    "y1": 53.426,
+    "length_blocks": 3.284
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.22,
-    "wavelength": 53.9,
+    "wavelength": 59.2,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 21.06,
+      "radius": 21.11,
       "y_frac": 0.78,
       "speed": 0.035,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1832,
+    "body_quads": 2065,
     "orbit_instances": 6,
     "orbit_piece_quads": 40,
-    "lod_quads": 256
+    "lod_quads": 289
   }
 }

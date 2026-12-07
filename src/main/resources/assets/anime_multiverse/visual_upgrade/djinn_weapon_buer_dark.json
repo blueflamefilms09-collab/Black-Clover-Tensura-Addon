@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_buer_dark_lod",
   "orbit_mesh": "up/djinn_weapon_buer_dark_orbit",
   "axis": {
-    "y0": -12.6,
-    "y1": 50.571,
-    "length_blocks": 3.084
+    "y0": -14.2,
+    "y1": 52.459,
+    "length_blocks": 3.034
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.18,
-    "wavelength": 51.0,
+    "wavelength": 53.8,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 22.05,
+      "radius": 24.11,
       "y_frac": 0.78,
       "speed": 0.03,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1532,
+    "body_quads": 2185,
     "orbit_instances": 6,
     "orbit_piece_quads": 20,
-    "lod_quads": 213
+    "lod_quads": 304
   }
 }

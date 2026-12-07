@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_furcas_dark_lod",
   "orbit_mesh": "up/djinn_weapon_furcas_dark_orbit",
   "axis": {
-    "y0": -16.4,
+    "y0": -18.0,
     "y1": 53.0,
-    "length_blocks": 3.4
+    "length_blocks": 3.275
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.45,
-    "wavelength": 45.8,
+    "wavelength": 46.9,
     "base": 0.18,
     "peak": 1.0
   },
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1456,
+    "body_quads": 2251,
     "orbit_instances": 6,
     "orbit_piece_quads": 15,
-    "lod_quads": 203
+    "lod_quads": 315
   }
 }

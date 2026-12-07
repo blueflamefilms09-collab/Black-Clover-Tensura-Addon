@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_zagan_dark_lod",
   "orbit_mesh": "up/djinn_weapon_zagan_dark_orbit",
   "axis": {
-    "y0": -12.6,
-    "y1": 48.316,
-    "length_blocks": 3.256
+    "y0": -21.3,
+    "y1": 42.34,
+    "length_blocks": 2.821
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.18,
-    "wavelength": 49.1,
+    "wavelength": 51.3,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 20.35,
+      "radius": 23.92,
       "y_frac": 0.78,
       "speed": 0.03,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1787,
+    "body_quads": 2254,
     "orbit_instances": 6,
     "orbit_piece_quads": 20,
-    "lod_quads": 250
+    "lod_quads": 312
   }
 }

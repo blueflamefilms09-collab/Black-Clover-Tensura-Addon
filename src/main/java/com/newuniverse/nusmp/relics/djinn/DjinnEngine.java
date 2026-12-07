@@ -424,6 +424,7 @@ public final class DjinnEngine {
             case DjinnPhaseRules.EXTREME -> beginExtreme(p, s, r, d, now);
             default -> { }
         }
+        if (target >= DjinnPhaseRules.LESSER && target <= DjinnPhaseRules.FULL && p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.relics.djinn.weapon.DjinnAnim.RAISE);   // 5.25.0: the call of the Djinn: a raised hand
         sync(p, s, r, now, true);
     }
 
@@ -724,6 +725,7 @@ public final class DjinnEngine {
         s.setExtremeReadyAt(now + DjinnPhaseRules.EXTREME_COOLDOWN);
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, DjinnPhaseRules.EXTREME_CHARGE + 4, 4, true, false));
         DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+        if (p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.relics.djinn.weapon.DjinnAnim.EXTREME_CHARGE);   // 5.25.0: both arms rise and the body gathers
         DjinnFx.magiExtreme(p.serverLevel(), r.centre, d);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 3.0f, 0.5f);
         DjinnFx.bar(p, 64, d.extreme().name(), d.glow());
@@ -741,6 +743,7 @@ public final class DjinnEngine {
         if (age < DjinnPhaseRules.EXTREME_CHARGE + (long) r.step * 4) return;
         DjinnMagic.fire(p, r, r.step);
         if (r.step == 0) {
+            if (p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(p, com.newuniverse.nusmp.relics.djinn.weapon.DjinnAnim.EXTREME_RELEASE);   // 5.25.0: the arms come down as it strikes
             r.pulse = 20;
             sync(p, s, r, now, true);
         }
@@ -760,6 +763,7 @@ public final class DjinnEngine {
         boolean struck = p.level().getGameTime() - r.chargeStart >= DjinnPhaseRules.EXTREME_CHARGE;
         r.charging = false;
         r.hits.clear();
+        if (p.connection != null) com.newuniverse.nusmp.anim.CastAnim.stop(p);                                                       // 5.25.0: the charge pose ends with the charge
         p.removeEffect(MobEffects.MOVEMENT_SLOWDOWN);
         if (refund && !struck) {
             Magoi.refund(p, r.paid);

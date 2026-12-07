@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_paimon_dark_lod",
   "orbit_mesh": "up/djinn_weapon_paimon_dark_orbit",
   "axis": {
-    "y0": -12.2,
-    "y1": 48.0,
-    "length_blocks": 3.2
+    "y0": -13.8,
+    "y1": 53.109,
+    "length_blocks": 3.319
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.45,
-    "wavelength": 39.7,
+    "wavelength": 44.2,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 21.7,
+      "radius": 24.82,
       "y_frac": 0.78,
       "speed": 0.06,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1088,
+    "body_quads": 2191,
     "orbit_instances": 6,
     "orbit_piece_quads": 20,
-    "lod_quads": 151
+    "lod_quads": 300
   }
 }

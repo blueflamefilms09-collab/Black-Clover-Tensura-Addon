@@ -108,6 +108,8 @@ def selected(arg):
 
 
 def main(argv=None):
+    import djinn_weapon_detail
+    djinn_weapon_detail.install()                      # 5.25.0: the detail pass of the weapons (DJINN_WEAPON_DETAIL=0 writes the old ones)
     ap = argparse.ArgumentParser()
     ap.add_argument("--djinn")
     ap.add_argument("--variant", choices=["u", "d"])

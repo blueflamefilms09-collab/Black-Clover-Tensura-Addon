@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_andromalius_dark_lod",
   "orbit_mesh": "up/djinn_weapon_andromalius_dark_orbit",
   "axis": {
-    "y0": -13.6,
-    "y1": 55.0,
-    "length_blocks": 3.2
+    "y0": -15.2,
+    "y1": 55.619,
+    "length_blocks": 3.108
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.55,
-    "wavelength": 40.2,
+    "wavelength": 41.5,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 16.7,
+      "radius": 19.5,
       "y_frac": 0.78,
       "speed": 0.07,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1142,
+    "body_quads": 2231,
     "orbit_instances": 6,
     "orbit_piece_quads": 24,
-    "lod_quads": 159
+    "lod_quads": 311
   }
 }

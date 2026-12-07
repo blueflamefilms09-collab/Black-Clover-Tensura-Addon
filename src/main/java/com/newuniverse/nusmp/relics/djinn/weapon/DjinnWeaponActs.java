@@ -181,6 +181,8 @@ public final class DjinnWeaponActs {
 
     private static void run(Ctx c) {
         String key = c.spec.act(c.act).key();
+        ActLibrary.Gen anim = ActLibrary.gen(key);
+        if (c.p.connection != null) com.newuniverse.nusmp.anim.CastAnim.play(c.p, DjinnAnim.forAct(key, anim == null ? null : anim.kind()));   // 5.25.0: the body clip of the act (one small packet, once per act)
         switch (key) {
             case "thunder_throw" -> thunderThrow(c);
             case "judgement_step" -> judgementStep(c);

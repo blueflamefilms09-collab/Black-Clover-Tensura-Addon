@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_balam_dark_lod",
   "orbit_mesh": "up/djinn_weapon_balam_dark_orbit",
   "axis": {
-    "y0": -12.7,
-    "y1": 58.0,
-    "length_blocks": 2.895
+    "y0": -14.3,
+    "y1": 60.51,
+    "length_blocks": 2.899
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.35,
-    "wavelength": 51.8,
+    "wavelength": 54.9,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 19.26,
+      "radius": 19.35,
       "y_frac": 0.78,
       "speed": 0.05,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1677,
+    "body_quads": 2250,
     "orbit_instances": 6,
     "orbit_piece_quads": 10,
-    "lod_quads": 232
+    "lod_quads": 314
   }
 }

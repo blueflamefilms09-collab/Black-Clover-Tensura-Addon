@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_shax_dark_lod",
   "orbit_mesh": "up/djinn_weapon_shax_dark_orbit",
   "axis": {
-    "y0": -24.34,
-    "y1": 30.142,
-    "length_blocks": 2.578
+    "y0": -27.95,
+    "y1": 35.96,
+    "length_blocks": 2.707
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.3,
-    "wavelength": 40.0,
+    "wavelength": 46.9,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 33.73,
+      "radius": 32.52,
       "y_frac": 0.78,
       "speed": 0.045,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 2305,
+    "body_quads": 2203,
     "orbit_instances": 6,
     "orbit_piece_quads": 20,
-    "lod_quads": 321
+    "lod_quads": 307
   }
 }

@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 21.69,
+      "radius": 17.9,
       "y_frac": 0.78,
       "speed": 0.04,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1239,
+    "body_quads": 2043,
     "orbit_instances": 6,
     "orbit_piece_quads": 24,
-    "lod_quads": 170
+    "lod_quads": 283
   }
 }

@@ -25,6 +25,8 @@ class DjinnUniqueAssetsTest {
             "greave_r", "crest", "wing_in_l", "wing_in_r", "wing_out_l", "wing_out_r", "weapon", "backdrop");
     /** The most lines (body + glow quads) a set may draw in a Full Equip, the tail counted five times as the layer draws it. */
     private static final int BUDGET = 5200;
+    /** 5.25.0: the detail pass made the held weapon a richer piece. It is drawn by WeaponRenderer (one item, 2000 quads at most) and the armour layer skips its own copy while the real weapon is in the hand, so it is counted apart from the armour budget. */
+    private static final int WEAPON_PIECE_MAX = 2000;
 
     private static Path set(Djinn d, String prefix) { return ASSETS.resolve("djinn").resolve(prefix + "_" + d.id()); }
 
@@ -53,7 +55,7 @@ class DjinnUniqueAssetsTest {
             quads++;
         }
         assertTrue(quads > 0, "empty piece " + f);
-        assertTrue(quads < 800, "a single piece stays light: " + f + " has " + quads);
+        assertTrue(quads < (f.getFileName().toString().equals("weapon.txt") ? WEAPON_PIECE_MAX : 800), "a single piece stays light: " + f + " has " + quads);
         return new float[]{quads, minY, maxY};
     }
 
@@ -62,6 +64,7 @@ class DjinnUniqueAssetsTest {
         try (var files = Files.list(dir)) {
             for (Path f : (Iterable<Path>) files::iterator) {
                 int n = (int) Files.readAllLines(f).stream().filter(s -> s.startsWith("qn")).count();
+                if (f.getFileName().toString().equals("weapon.txt")) continue;
                 total += f.getFileName().toString().equals("tail_seg.txt") ? n * 5 : n;
             }
         }

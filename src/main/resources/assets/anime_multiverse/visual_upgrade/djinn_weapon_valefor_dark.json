@@ -5,9 +5,9 @@
   "lod_mesh": "up/djinn_weapon_valefor_dark_lod",
   "orbit_mesh": "up/djinn_weapon_valefor_dark_orbit",
   "axis": {
-    "y0": -25.27,
-    "y1": 21.86,
-    "length_blocks": 2.3
+    "y0": -28.89,
+    "y1": 26.716,
+    "length_blocks": 2.421
   },
   "passes": [
     "body",
@@ -43,7 +43,7 @@
   },
   "veins": {
     "speed": 0.55,
-    "wavelength": 27.6,
+    "wavelength": 32.6,
     "base": 0.18,
     "peak": 1.0
   },
@@ -60,7 +60,7 @@
   "orbiters": [
     {
       "count": 6,
-      "radius": 19.95,
+      "radius": 22.24,
       "y_frac": 0.78,
       "speed": 0.07,
       "spin": 0.11,
@@ -146,9 +146,9 @@
     "particle_blocks": 32.0
   },
   "budget": {
-    "body_quads": 1488,
+    "body_quads": 2207,
     "orbit_instances": 6,
     "orbit_piece_quads": 24,
-    "lod_quads": 207
+    "lod_quads": 305
   }
 }
