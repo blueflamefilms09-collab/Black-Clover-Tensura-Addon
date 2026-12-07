@@ -995,9 +995,9 @@
   "class": "spear",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.0,
-  "y": 4.708,
-  "z": 0.0
+  "x": -0.215,
+  "y": 5.78,
+  "z": 0.82
  },
  "djinn_weapon_agares_dark": {
   "class": "spear",
@@ -1009,10 +1009,10 @@
  },
  "djinn_weapon_alloces": {
   "class": "longsword",
-  "fraction": 0.109,
+  "fraction": 0.125,
   "source": "handle",
-  "x": 0.0,
-  "y": -6.004,
+  "x": 0.1,
+  "y": -3.569,
   "z": 0.0
  },
  "djinn_weapon_alloces_dark": {
@@ -1025,10 +1025,10 @@
  },
  "djinn_weapon_amdusias": {
   "class": "rapier",
-  "fraction": 0.2,
-  "source": "class",
-  "x": 0.0,
-  "y": -1.76,
+  "fraction": 0.109,
+  "source": "handle",
+  "x": 1.315,
+  "y": -4.892,
   "z": 0.0
  },
  "djinn_weapon_amdusias_dark": {
@@ -1043,8 +1043,8 @@
   "class": "greatsword",
   "fraction": 0.094,
   "source": "handle",
-  "x": 0.0,
-  "y": -7.151,
+  "x": 0.1,
+  "y": -4.559,
   "z": 0.0
  },
  "djinn_weapon_amon_dark": {
@@ -1059,8 +1059,8 @@
   "class": "spear",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.0,
-  "y": 8.874,
+  "x": 0.105,
+  "y": 10.214,
   "z": 0.0
  },
  "djinn_weapon_andrealphus_dark": {
@@ -1075,9 +1075,9 @@
   "class": "spear",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.0,
-  "y": 7.966,
-  "z": 0.0
+  "x": 0.28,
+  "y": 9.038,
+  "z": -0.875
  },
  "djinn_weapon_andromalius_dark": {
   "class": "spear",
@@ -1091,8 +1091,8 @@
   "class": "spear",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.125,
-  "y": 6.534,
+  "x": 1.155,
+  "y": 8.135,
   "z": 0.0
  },
  "djinn_weapon_baal_dark": {
@@ -1105,10 +1105,10 @@
  },
  "djinn_weapon_bael": {
   "class": "greatsword",
-  "fraction": 0.102,
+  "fraction": 0.086,
   "source": "handle",
-  "x": 0.0,
-  "y": -7.543,
+  "x": 1.465,
+  "y": -6.602,
   "z": 0.0
  },
  "djinn_weapon_bael_dark": {
@@ -1124,7 +1124,7 @@
   "fraction": 0.33,
   "source": "class",
   "x": 0.0,
-  "y": 9.559,
+  "y": 10.631,
   "z": 0.0
  },
  "djinn_weapon_balam_dark": {
@@ -1140,7 +1140,7 @@
   "fraction": 0.5,
   "source": "class",
   "x": -0.6,
-  "y": -0.8,
+  "y": 0.0,
   "z": 0.0
  },
  "djinn_weapon_barbatos_dark": {
@@ -1153,10 +1153,10 @@
  },
  "djinn_weapon_belial": {
   "class": "greatsword",
-  "fraction": 0.172,
+  "fraction": 0.148,
   "source": "handle",
   "x": 0.0,
-  "y": -8.8,
+  "y": -9.216,
   "z": 0.0
  },
  "djinn_weapon_belial_dark": {
@@ -1179,8 +1179,8 @@
   "class": "glaive",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.0,
-  "y": -4.657,
+  "x": 0.1,
+  "y": -3.585,
   "z": 0.0
  },
  "djinn_weapon_bifron_dark": {
@@ -1195,9 +1195,9 @@
   "class": "staff",
   "fraction": 0.4,
   "source": "class",
-  "x": 0.0,
-  "y": 10.2,
-  "z": 0.0
+  "x": -0.84,
+  "y": 11.16,
+  "z": 0.01
  },
  "djinn_weapon_buer_dark": {
   "class": "staff",
@@ -1211,9 +1211,9 @@
   "class": "staff",
   "fraction": 0.4,
   "source": "class",
-  "x": 0.0,
-  "y": 10.84,
-  "z": 0.0
+  "x": -1.835,
+  "y": 11.8,
+  "z": 0.52
  },
  "djinn_weapon_camio_dark": {
   "class": "staff",
@@ -1228,7 +1228,7 @@
   "fraction": 0.4,
   "source": "class",
   "x": 0.0,
-  "y": 9.02,
+  "y": 9.98,
   "z": 0.0
  },
  "djinn_weapon_crocell_dark": {
@@ -1244,7 +1244,7 @@
   "fraction": 0.4,
   "source": "class",
   "x": 0.0,
-  "y": 10.196,
+  "y": 11.156,
   "z": 0.0
  },
  "djinn_weapon_dantalion_dark": {
@@ -1259,8 +1259,8 @@
   "class": "handitem",
   "fraction": 0.5,
   "source": "class",
-  "x": -0.925,
-  "y": 7.01,
+  "x": -1.28,
+  "y": 9.815,
   "z": 0.0
  },
  "djinn_weapon_decarabia_dark": {
@@ -1276,7 +1276,7 @@
   "fraction": 0.33,
   "source": "class",
   "x": 0.0,
-  "y": 8.398,
+  "y": 9.47,
   "z": 0.0
  },
  "djinn_weapon_focalor_dark": {
@@ -1291,8 +1291,8 @@
   "class": "glaive",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.0,
-  "y": 5.43,
+  "x": -0.11,
+  "y": 6.502,
   "z": 0.0
  },
  "djinn_weapon_furcas_dark": {
@@ -1307,8 +1307,8 @@
   "class": "club",
   "fraction": 0.25,
   "source": "class",
-  "x": 0.0,
-  "y": -0.562,
+  "x": 0.345,
+  "y": 0.638,
   "z": 0.0
  },
  "djinn_weapon_furfur_dark": {
@@ -1324,7 +1324,7 @@
   "fraction": 0.5,
   "source": "class",
   "x": 0.0,
-  "y": 4.09,
+  "y": 4.895,
   "z": 0.0
  },
  "djinn_weapon_glasya_labolas_dark": {
@@ -1337,10 +1337,10 @@
  },
  "djinn_weapon_gusion": {
   "class": "rapier",
-  "fraction": 0.2,
-  "source": "class",
-  "x": 0.0,
-  "y": -11.12,
+  "fraction": 0.164,
+  "source": "handle",
+  "x": 1.16,
+  "y": -12.438,
   "z": 0.0
  },
  "djinn_weapon_gusion_dark": {
@@ -1355,8 +1355,8 @@
   "class": "cleaver",
   "fraction": 0.15,
   "source": "override",
-  "x": -0.005,
-  "y": -10.418,
+  "x": -0.25,
+  "y": -9.05,
   "z": 0.0
  },
  "djinn_weapon_haagenti_dark": {
@@ -1372,7 +1372,7 @@
   "fraction": 0.33,
   "source": "class",
   "x": 0.0,
-  "y": 8.199,
+  "y": 9.271,
   "z": 0.0
  },
  "djinn_weapon_kimaris_dark": {
@@ -1388,7 +1388,7 @@
   "fraction": 0.5,
   "source": "class",
   "x": -0.345,
-  "y": 5.04,
+  "y": 9.845,
   "z": 0.0
  },
  "djinn_weapon_marchosias_dark": {
@@ -1403,8 +1403,8 @@
   "class": "mace",
   "fraction": 0.25,
   "source": "class",
-  "x": 0.0,
-  "y": 1.025,
+  "x": 0.11,
+  "y": 2.225,
   "z": 0.0
  },
  "djinn_weapon_murmur_dark": {
@@ -1420,7 +1420,7 @@
   "fraction": 0.33,
   "source": "class",
   "x": 0.0,
-  "y": 6.594,
+  "y": 7.666,
   "z": 0.0
  },
  "djinn_weapon_paimon_dark": {
@@ -1433,11 +1433,11 @@
  },
  "djinn_weapon_seere": {
   "class": "sabre",
-  "fraction": 0.06,
+  "fraction": 0.125,
   "source": "handle",
-  "x": 0.0,
-  "y": -26.736,
-  "z": 0.0
+  "x": 0.305,
+  "y": -20.858,
+  "z": 0.26
  },
  "djinn_weapon_seere_dark": {
   "class": "sabre",
@@ -1452,8 +1452,8 @@
   "fraction": 0.5,
   "source": "class",
   "x": -1.07,
-  "y": -1.845,
-  "z": 0.0
+  "y": -0.04,
+  "z": 0.425
  },
  "djinn_weapon_shax_dark": {
   "class": "handitem",
@@ -1467,7 +1467,7 @@
   "class": "bow",
   "fraction": 0.5,
   "source": "class",
-  "x": 0.495,
+  "x": 0.15,
   "y": 0.0,
   "z": 0.0
  },
@@ -1483,8 +1483,8 @@
   "class": "handitem",
   "fraction": 0.5,
   "source": "class",
-  "x": 0.575,
-  "y": -3.515,
+  "x": 1.31,
+  "y": -1.705,
   "z": 0.0
  },
  "djinn_weapon_valefor_dark": {
@@ -1499,8 +1499,8 @@
   "class": "glaive",
   "fraction": 0.33,
   "source": "class",
-  "x": 0.0,
-  "y": 4.372,
+  "x": -0.105,
+  "y": 5.444,
   "z": 0.0
  },
  "djinn_weapon_vassago_dark": {
@@ -1515,8 +1515,8 @@
   "class": "hammer",
   "fraction": 0.25,
   "source": "class",
-  "x": 0.0,
-  "y": -7.765,
+  "x": 0.125,
+  "y": -6.565,
   "z": 0.0
  },
  "djinn_weapon_vepar_dark": {
@@ -1532,7 +1532,7 @@
   "fraction": 0.33,
   "source": "class",
   "x": -0.34,
-  "y": 6.924,
+  "y": 7.996,
   "z": 0.0
  },
  "djinn_weapon_vinea_dark": {
@@ -1547,8 +1547,8 @@
   "class": "staff",
   "fraction": 0.4,
   "source": "class",
-  "x": 0.0,
-  "y": 3.108,
+  "x": 0.845,
+  "y": 8.328,
   "z": 0.0
  },
  "djinn_weapon_zagan_dark": {
@@ -1563,8 +1563,8 @@
   "class": "battleaxe",
   "fraction": 0.25,
   "source": "class",
-  "x": 0.0,
-  "y": -1.225,
+  "x": 0.155,
+  "y": -0.025,
   "z": 0.0
  },
  "djinn_weapon_zepar_dark": {

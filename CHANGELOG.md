@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.28.2] — the original Djinn weapons are back (the 5.25.0 detail pass is withdrawn)
+
+Owner: the new designs are not wanted; keep the originals, only upgrade the style, and make them different per Djinn.
+
+- REPLACED (owner request): the 5.25.0 detail pass is taken out of the game: every Djinn weapon mesh, skin, icon, item model and armour piece is back to what it was in 5.24.x. The generic halo, ribbons and spikes are gone.
+- KEPT: the weapon animations, the gauntlet fix, the dark upgraded meshes. The detail tool stays in `tools/relics/djinn_weapon_detail.py` but is OFF by default (`DJINN_WEAPON_DETAIL=1` turns it on); it is not used by the game.
+- NEXT: a per-Djinn style upgrade that keeps each original shape (shown to you as images before it ships).
+
 ## [5.28.1] — merged grimoire covers get a gilt seam
 
 - FIXED: on a merged grimoire the cut between the two parents' sigils could slice a glyph in half; a thin gilt seam now sits on the join (one extra quad per cover face). Nothing else changed.

@@ -3,6 +3,9 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.28.2
+- The original Djinn weapon designs are back. The 5.25.0 redesign was withdrawn; a per-Djinn style upgrade that keeps each original shape will come later.
+
 ## 5.28.1
 - Merged grimoire covers get a gilt seam between the two parents' designs.
 

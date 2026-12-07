@@ -19,7 +19,7 @@ import djinn_unique_arms as dua
 from djinn_unique import C, S, collar, spike, orb, ring_path, sweep_flat, pf_ribbon, curve, leaf
 from djinn_unique_heads import blade3
 
-ON = os.environ.get("DJINN_WEAPON_DETAIL", "1") != "0"
+ON = os.environ.get("DJINN_WEAPON_DETAIL", "0") != "0"
 _done = [False]
 
 
