@@ -3,6 +3,17 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.25.2
+- Fix: the dark Djinn weapons keep their upgraded models (nothing missing, same hand placement).
+
+## 5.25.1
+- Fix: restored the older upgraded dark Djinn meshes and glow textures that a rebuild had overwritten; refreshed grip data and render caps.
+
+## 5.25.0
+- Djinn weapons redesigned: all 36 light weapons get wrapped grips with hand-guards, glowing pommels with tassels, rune bands, spike crowns, halos, ribbons and tip gems; Amon, Vinea, Zagan, Paimon and Barbatos have their own signature pieces.
+- Weapon ability animations: thrust, slash, spin, slam, raise and dash for weapon acts; the Djinn call raises a hand; Extreme Magic gathers with both arms and releases with a slam.
+- Fix (5.24.1): the Djinn gauntlet no longer overlaps the weapon in your hand.
+
 ## 5.24.0
 - The Djinn panel now starts in the top-left corner instead of the middle-bottom of the screen. Top-right is a new choice, bottom positions are still available, and you can drag it anywhere with F9. Existing settings keep their position.
 - The panel shows Trust and Mastery as percentages, for example "Trust 40%  Mastery +8%" (each trust point gives +0.2% ability mastery gain).
