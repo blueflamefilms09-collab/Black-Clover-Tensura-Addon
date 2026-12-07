@@ -226,16 +226,16 @@ class SpiritDiveDjinnTest {
     // ------------------------------------------------------------------ budgets
     @Test
     void theCapsAreTheDjinnFullEquipsOwnNumbersAndTheWorstCaseIsBounded() {
-        assertEquals(4351, SpiritDiveDjinnPieces.DJINN_QUADS_MAX);
-        assertEquals(2856, SpiritDiveDjinnPieces.DJINN_QUADS_MIN);
+        assertEquals(4568, SpiritDiveDjinnPieces.DJINN_QUADS_MAX);
+        assertEquals(2930, SpiritDiveDjinnPieces.DJINN_QUADS_MIN);
         int c = SpiritDiveDjinnPieces.pieceVertexCap(true), s = SpiritDiveDjinnPieces.pieceVertexCap(false);
         assertTrue(c > s && s > 8000);
-        assertEquals(4351 * 4, SpiritDiveDjinnPieces.worstVertices(true, c), "the character dive at its cap is exactly the Djinn's largest set");
-        assertEquals(2856 * 4, SpiritDiveDjinnPieces.worstVertices(false, s), "the standard dive at its cap is exactly the Djinn's smallest set");
+        assertEquals(4568 * 4, SpiritDiveDjinnPieces.worstVertices(true, c), "the character dive at its cap is exactly the Djinn's largest set");
+        assertEquals(2930 * 4, SpiritDiveDjinnPieces.worstVertices(false, s), "the standard dive at its cap is exactly the Djinn's smallest set");
         // a crowd: three character dives and the rest standard
-        int crowd = SpiritDiveDjinnPieces.worstFrameVertices(4351 * 4, 2856 * 4, 20);
-        assertEquals(3 * 4351 * 4 + 17 * 2856 * 4, crowd);
-        assertEquals(4351 * 4 * 2, SpiritDiveDjinnPieces.worstFrameVertices(4351 * 4, 2856 * 4, 2) );
+        int crowd = SpiritDiveDjinnPieces.worstFrameVertices(4568 * 4, 2930 * 4, 20);
+        assertEquals(3 * 4568 * 4 + 17 * 2930 * 4, crowd);
+        assertEquals(4568 * 4 * 2, SpiritDiveDjinnPieces.worstFrameVertices(4568 * 4, 2930 * 4, 2) );
         assertEquals(576, SpiritDiveDjinnPieces.veinVertices());
         assertEquals(2, SpiritDiveDjinnPieces.flashRings(false));
         assertEquals(3, SpiritDiveDjinnPieces.flashRings(true));

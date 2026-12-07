@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.30.0] — every light Djinn weapon gets its own style; the Ice and Fire sirens are banned for good
+
+Owner: "go bolder ... upgrade the blocky designs ... make sure the weapons make sense"; "Why did you add back the sirens from Ice and Fire? ... never put back".
+
+- NEW: `tools/relics/djinn_weapon_style.py`: a per-Djinn motif table (scales, waves, feathers, flames, frost, gear, eyes, bolts, bells, horns, quillons, claws, thorns, chain, gild) applied to the LIGHT weapon of all 36 Djinn, with rounder orbs and spikes. Size, grip and shape of each weapon stay as before. Switch back with `DJINN_WEAPON_STYLE=0` and rebuild.
+- NEW: `BannedMobsTest` fails the build if `iceandfire:siren` appears anywhere in the data. The sirens were in two mob tags (dungeon tier 2 and mega aquatic) since the 3.84.0 id rename, not added in this session; both entries are removed.
+- REPLACED: the light meshes, skins, icons and the grip golden of the 36 Djinn weapons and their `u_*` sets; the blocky Haagenti blade and Zepar bits are rebuilt round.
+- KEPT: every dark weapon and dark set (untouched), the weapon shapes, sizes and engravings.
+- COST: light Djinn set quads grew; the Spirit Dive caps follow the measured numbers (max 4351 -> 4568 quads, min 2856 -> 2930), so the worst Dive frame is 4568 x 4 vertices per piece set, still bounded by the same budgets.
+- NOT SEEN IN A GAME: only software mesh previews were checked.
+
 ## [5.29.0] — relics work with Sophisticated Backpacks
 
 Owner: make the relics compatible with the Sophisticated Backpacks mod.

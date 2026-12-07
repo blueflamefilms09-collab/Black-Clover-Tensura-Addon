@@ -48,10 +48,6 @@
     {
       "id": "iceandfire:sea_serpent",
       "required": false
-    },
-    {
-      "id": "iceandfire:siren",
-      "required": false
     }
   ]
 }

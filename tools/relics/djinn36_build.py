@@ -109,6 +109,8 @@ def selected(arg):
 
 def main(argv=None):
     import djinn_weapon_detail
+    import djinn_weapon_style
+    djinn_weapon_style.install()                       # 5.30.0: the per-Djinn style of the light weapons
     djinn_weapon_detail.install()                      # 5.25.0: the detail pass of the weapons (DJINN_WEAPON_DETAIL=0 writes the old ones)
     ap = argparse.ArgumentParser()
     ap.add_argument("--djinn")

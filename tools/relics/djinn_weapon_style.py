@@ -1,7 +1,7 @@
 """djinn_weapon_style (5.29.0): the per-Djinn STYLE upgrade of the 36 Djinn weapons. It keeps every original weapon exactly as its builder makes it (shape, size,
 grip, head) and ADDS, in the Djinn's own materials, two or three small pieces chosen from that Djinn's lore (table STYLE): scale shingles for the sea Djinn, thunder
 veins for the storm ones, frost crystals, flame tongues, feathers, eyes, bells, horns, claws, thorns, chain links, gear teeth. Unlike the withdrawn 5.25.0 pass nothing
-is shared between all weapons: no halo, no crown, no ribbons on every one. Off by default: DJINN_WEAPON_STYLE=1 turns it on (the tools then write the styled weapons).
+is shared between all weapons: no halo, no crown, no ribbons on every one. On by default for the light weapons (the dark ones are untouched): DJINN_WEAPON_STYLE=0 makes the tools write the old weapons.
 
     install()   wraps the weapon builders (djinn_unique_arms.WEAPONS and djinn36_reg.SETS[name]["weapon"]); idempotent.
 """
@@ -15,7 +15,7 @@ import djinn_weapon_detail as dd
 from djinn_unique import C, S, collar, spike, orb, ring_path, sweep_flat, pf_ribbon, curve
 from djinn_unique_heads import blade3
 
-ON = os.environ.get("DJINN_WEAPON_STYLE", "0") != "0"
+ON = os.environ.get("DJINN_WEAPON_STYLE", "1") != "0"
 BOLD = 1.7                     # how much bigger than the first draft every added piece is (owner: "go bolder")
 _done = [False]
 
@@ -159,14 +159,14 @@ STYLE = {
 
 def _round_orb(part, center, r, sides=6):
     """A real sphere (the base orb is a six-sided blob): five bands, up to ten sides."""
-    prof = [(-r, 0.0), (-r * 0.8, r * 0.6), (-r * 0.4, r * 0.92), (0, r), (r * 0.4, r * 0.92), (r * 0.8, r * 0.6), (r, 0.0)]
-    return ml.lathe(part, "y", center, prof, sides=max(8, min(10, sides + 2)), caps=(False, False))
+    prof = [(-r, 0.0), (-r * 0.55, r * 0.85), (r * 0.55, r * 0.85), (r, 0.0)]
+    return ml.lathe(part, "y", center, prof, sides=8, caps=(False, False))
 
 
 def _round_spike(part, base, direction, length, r, sides=5):
     """A cone with six to eight sides instead of four or five (the weapons are small and held close to the eye)."""
     d = du.unit(direction)
-    return ml.loft(part, d, base, [(0, r, r), (length * 0.55, r * 0.55, r * 0.55), (length, 0.0, 0.0)], C(1.0, 7), caps=(False, False))
+    return ml.loft(part, d, base, [(0, r, r), (length, 0.0, 0.0)], C(1.0, 6), caps=(False, False))
 
 
 orb, spike = _round_orb, _round_spike            # the added pieces use the round versions too
@@ -187,7 +187,7 @@ def gild(k, tag, ymin, ymax, hy):
     spike(_p(k, f"{tag}_tipcap", "trim", smooth=0), (0, ymax - 4.5, 0), (0, 1.0, 0), 5.0, 1.1, 5)
 
 
-_REPL = {"S": lambda n: max(8, int(round(n * 0.9))), "orb": _round_orb, "spike": _round_spike}
+_REPL = {"S": lambda n: max(6, int(round(n * 0.7))), "orb": _round_orb, "spike": _round_spike}
 
 
 class _Round:
@@ -272,7 +272,7 @@ def style(k, name):
 
 def wrap(fn, name):
     def run(k):
-        if ON:
+        if ON and not getattr(k, 'dark', False):
             with _Round():
                 fn(k)
                 style(k, name)

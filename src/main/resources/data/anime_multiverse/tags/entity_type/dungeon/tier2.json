@@ -102,10 +102,6 @@
       "required": false
     },
     {
-      "id": "iceandfire:siren",
-      "required": false
-    },
-    {
       "id": "iceandfire:ghost",
       "required": false
     },
