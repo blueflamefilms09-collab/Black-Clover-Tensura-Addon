@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.31.1] — test fixes for the Ice and Fire removal (5.30.2 build was red)
+
+- FIXED: `FactionDataTest` still counted the removed Ice and Fire ids (the `banned` and `excluded` lists keep creatures OUT and stay in the data, so the test now skips them) and wanted 100 listed creatures; with 50 fewer it now wants 60. No game code changed.
+
 ## [5.31.0] — new moves and a coloured aura for the bosses of the hidden dungeons
 
 Owner: "give the bosses newer designs and different abilities".
