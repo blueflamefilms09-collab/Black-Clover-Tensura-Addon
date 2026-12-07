@@ -46,8 +46,7 @@ public final class RelicCommands {
                                         .executes(ctx -> give(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), StringArgumentType.getString(ctx, "id"))))))
                 .then(Commands.literal("attune").requires(s -> s.hasPermission(2))
                         .executes(ctx -> attune(ctx.getSource(), ctx.getSource().getPlayerOrException())))
-                .then(Commands.literal("unattune")
-                        .executes(ctx -> unattune(ctx.getSource(), ctx.getSource().getPlayerOrException())))
+                .then(unattuneNode("unattune"))
                 .then(Commands.literal("grade")
                         .executes(ctx -> grade(ctx.getSource(), ctx.getSource().getPlayerOrException())))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2))                  // 1.104.0: needs attunement?, attuned to whom, the damage factor in force
@@ -177,10 +176,37 @@ public final class RelicCommands {
         return lines.size();
     }
 
+    /**
+     * 5.32.0 (owner: "a way for players to unattune to weapons and relics and stuff"): {@code unattune} for everyone, as {@code /unattune} and {@code /multiverse relic unattune}. No argument: the relic in the main
+     * hand, else the one in the off hand. {@code all}: every relic attuned to the player that they carry (inventory, Curios), pairs together. {@code powers}: the meditation attunement (the same as {@code /meditate clear}).
+     * Letting go costs nothing and is safe: attuning again needs the five-second ritual. Server only; works on the player who typed it and on nobody else.
+     */
+    public static LiteralArgumentBuilder<CommandSourceStack> unattuneNode(String name) {
+        return Commands.literal(name)
+                .executes(ctx -> unattune(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                .then(Commands.literal("all").executes(ctx -> unattuneAll(ctx.getSource(), ctx.getSource().getPlayerOrException())))
+                .then(Commands.literal("powers").executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    com.newuniverse.nusmp.attune.AttuneService.clear(p);
+                    return ok(ctx.getSource(), "Your meditation attunement is cleared.");
+                }));
+    }
+
+    private static int unattuneAll(CommandSourceStack src, ServerPlayer p) {
+        int n = 0;
+        for (ItemStack s : RelicEngine.carriedStacks(p)) {
+            if (Relics.defOf(s) == null || Attune.owner(s) == null || !Attune.isMine(s, p)) continue;
+            Attune.release(p, s);
+            n++;
+        }
+        return n == 0 ? fail(src, "No relic you carry is attuned to you.") : ok(src, "You let go of " + n + " attuned relic" + (n == 1 ? "" : "s") + ".");
+    }
+
     private static int unattune(CommandSourceStack src, ServerPlayer p) {
         ItemStack held = p.getMainHandItem();
         RelicDef d = Relics.defOf(held);
-        if (d == null) return fail(src, "Hold a relic in the main hand.");
+        if (d == null) { held = p.getOffhandItem(); d = Relics.defOf(held); }                    // 5.32.0: the off hand counts too
+        if (d == null) return fail(src, "Hold a relic in a hand, or use /unattune all.");
         if (!Attune.isMine(held, p) || Attune.owner(held) == null) return fail(src, d.cardName() + " is not attuned to you.");
         Attune.release(p, held);
         return ok(src, "You let go of " + d.cardName() + ".");

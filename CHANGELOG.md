@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.32.0] — `/unattune`: players can let go of their attuned relics and powers
+
+Owner: "add a way for players to unattune to weapons and relics and stuff".
+
+- NEW: `/unattune` for every player (also `/multiverse relic unattune`): no argument lets go of the relic in the main hand, or the off hand if that is the one; `/unattune all` lets go of every relic attuned to you that you carry (inventory and Curios; a pair goes together); `/unattune powers` clears the meditation attunement of your Djinn, Beast Will and devil powers (the same as `/meditate clear`).
+- KEPT: the Unbinding Seal, `/meditate clear`, the five-second attune ritual (re-attuning is always possible and still takes the ritual), the 3-relic cap. It only works on yourself, on the server.
+- COST: none (a command; a scan of the player's own inventory when typed).
+- NOT DONE: a button in the meditation screen or the item tooltip; no gesture (sneak-hold) to release, because it would clash with the relics' own sneak techniques.
+- NOT SEEN IN A GAME.
+
 ## [5.31.1] — test fixes for the Ice and Fire removal (5.30.2 build was red)
 
 - FIXED: `FactionDataTest` still counted the removed Ice and Fire ids (the `banned` and `excluded` lists keep creatures OUT and stay in the data, so the test now skips them) and wanted 100 listed creatures; with 50 fewer it now wants 60. No game code changed.

@@ -87,6 +87,7 @@ public final class MultiverseCommands {
     public static void register(RegisterCommandsEvent event) {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("multiverse");
+        d.register(com.newuniverse.nusmp.relics.RelicCommands.unattuneNode("unattune"));                                   // 5.32.0: /unattune [all|powers] for every player
 
         // ---------------------------------------------------------------- grimoire
         root.then(Commands.literal("grimoire").requires(MultiverseCommands::admin)
