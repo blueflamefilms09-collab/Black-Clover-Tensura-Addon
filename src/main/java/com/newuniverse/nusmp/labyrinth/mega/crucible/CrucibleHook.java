@@ -79,8 +79,8 @@ public final class CrucibleHook {
         if (!ThemeConfig.get(ThemeConfig.CRUCIBLE_ENABLED)) return null;
         try {
             return pick(level, s, slots, slot, player);
-        } catch (RuntimeException e) {
-            LOG.warn("[anime_multiverse] mega crucible: a pick in sector {} failed: {}", s.id, e.toString());
+        } catch (RuntimeException | LinkageError | StackOverflowError e) {          // 5.28.4: a missing class of another mod or a runaway recursion in a relic hook must not take the server down
+            LOG.warn("[anime_multiverse] mega crucible: a pick in sector {} failed (the full trace follows)", s.id, e);
             return Boolean.FALSE;                                                   // fail closed: never fall through to the old pick with a preview in the pedestal
         }
     }

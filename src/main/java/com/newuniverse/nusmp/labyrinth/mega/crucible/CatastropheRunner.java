@@ -230,8 +230,8 @@ public final class CatastropheRunner {
                     case CrucibleRules.FLOOD -> flood(level, a, elapsed);
                     default -> spirit(level, s, a, elapsed, now);
                 };
-            } catch (RuntimeException e) {
-                LOG.warn("[anime_multiverse] mega crucible: the {} of sector {} failed and ends: {}", a.kind, a.sectorId, e.toString());
+            } catch (RuntimeException | LinkageError | StackOverflowError e) {
+                LOG.warn("[anime_multiverse] mega crucible: the {} of sector {} failed and ends (the full trace follows)", a.kind, a.sectorId, e);
                 done = true;
             }
             if (done) {

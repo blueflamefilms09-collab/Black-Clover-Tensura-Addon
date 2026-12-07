@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.28.4] — a failing vault pick can no longer take the server down (hardening; the real cause still needs the server log)
+
+Owner: picking the God relic (Shadow's Slime Cloak) in the Crucible vault crashed the server.
+
+- CHANGED: the Crucible pick and the vault catastrophe tick now also survive a missing class of another mod (`LinkageError`) and a runaway recursion (`StackOverflowError`), refuse the pick and log the FULL stack trace (it used to log one line without the trace).
+- NOT FIXED FOR SURE: the log sent was the client log; it shows the connection ending 0.1 s after the "Toxic magicules pour out of the floor" line and has no stack trace. If the server still dies, the server's `crash-reports/*.txt` or `logs/latest.log` names the real cause.
+- KEPT: everything else. Worst-case cost: none (two catch clauses).
+
 ## [5.28.3] — a Gemini / ChatGPT prompt for the icons of MY mod's skills
 
 - NEW: `docs/image_prompts_my_skills.md`: one style prompt plus the mod's own skills (id, name, what it does, read from the mod's lang file) to paste into Gemini or ChatGPT in batches of 8. It covers only this mod's skills, not Tensura's.
