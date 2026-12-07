@@ -49,7 +49,6 @@ public final class PocketWatchdog {
         }
         if (wrong > 0) out.add("the seal is " + (pk.sealOpen ? "standing though it was opened" : "broken though it was never opened") + " (" + wrong + " sampled blocks)");
         if (!pk.sealOpen && rt.switchPos != null && !level.getBlockState(rt.switchPos).is(Blocks.LEVER)) out.add("the seal lever is missing at " + rt.switchPos.toShortString());
-        if (!pk.sealOpen && rt.sigilChest != null && !level.getBlockState(rt.sigilChest).is(Blocks.CHEST)) out.add("the Sigil's chest is missing at " + rt.sigilChest.toShortString());
         for (BlockPos s : rt.signs) {
             if (!pk.sealOpen && !(level.getBlockState(s).getBlock() instanceof WallSignBlock)) {
                 out.add("a sign is missing at " + s.toShortString());

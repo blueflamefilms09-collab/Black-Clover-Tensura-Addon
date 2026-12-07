@@ -240,18 +240,18 @@ public final class PocketBuild {
                         if (e != null) level.setBlock(at.below(), PocketPalette.rune(e), FLAGS);
                     }
                     case PEDESTAL_PRIMARY -> {
-                        if (!level.getBlockState(at).is(VaultRegistry.PEDESTAL.get())) pedestal(level, at, "treasury", rt.seed ^ 0x51L);
+                        if (!repair && !level.getBlockState(at).is(VaultRegistry.PEDESTAL.get())) pedestal(level, at, "treasury", rt.seed ^ 0x51L);
                     }
                     case PEDESTAL_SECONDARY -> {
-                        if (!level.getBlockState(at).is(VaultRegistry.PEDESTAL.get())) pedestal(level, at, "secondary", rt.seed ^ 0x52L);
+                        if (!repair && !level.getBlockState(at).is(VaultRegistry.PEDESTAL.get())) pedestal(level, at, "secondary", rt.seed ^ 0x52L);
                     }
                     case CHEST_TREASURE -> {
                         long n = chestN++;
-                        if (!level.getBlockState(at).is(Blocks.CHEST)) chest(level, at, "chest", rt.seed + 0x100L + n);
+                        if (!repair && !level.getBlockState(at).is(Blocks.CHEST)) chest(level, at, "chest", rt.seed + 0x100L + n);
                     }
                     case CHEST_MINOR -> {
                         long n = chestN++;
-                        if (!level.getBlockState(at).is(Blocks.CHEST)) chest(level, at, "minor", rt.seed + 0x200L + n);
+                        if (!repair && !level.getBlockState(at).is(Blocks.CHEST)) chest(level, at, "minor", rt.seed + 0x200L + n);
                     }
                     case SWITCH -> {
                         if (!level.getBlockState(at).is(Blocks.LEVER))
@@ -262,7 +262,7 @@ public final class PocketBuild {
                         if (!(level.getBlockState(at).getBlock() instanceof WallSignBlock)) PocketSigns.place(level, at, PocketSigns.dir(f.tag().charAt(0)), f.tag().substring(2));
                     }
                     case LANTERN -> level.setBlock(at, Blocks.LANTERN.defaultBlockState(), FLAGS);
-                    case SIGIL_CHEST -> sigilChest(level, at, PocketSigns.dir(f.tag().charAt(0)));
+                    case SIGIL_CHEST -> { if (!repair) sigilChest(level, at, PocketSigns.dir(f.tag().charAt(0))); }
                     case EXIT_SHORTCUT -> openExit(level, at, rt.seed ^ 0x5C0FFL);
                     case EXIT_RIFT -> {
                         if (repair) openExit(level, at, rt.seed ^ 0x5DEECE66DL);                  // the first build opens it with the entry hall

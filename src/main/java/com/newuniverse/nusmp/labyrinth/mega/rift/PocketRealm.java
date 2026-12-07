@@ -48,7 +48,7 @@ public final class PocketRealm extends SavedData {
     private static final Logger LOG = LogUtils.getLogger();
     public static final String NAME = "nusmp_rift_pockets";
     /** Persistent data of a player inside a pocket: where they came from (dimension, position, rotation), and which slot. */
-    public static final String RETURN = "nusmp_pocket_return";
+    public static final String RETURN = "nusmp_pocket_return", ORIGIN = "nusmp_pocket_origin";
 
     /** One live pocket. */
     public static final class Pocket {
@@ -233,6 +233,7 @@ public final class PocketRealm extends SavedData {
             r.putInt("RY", rift.getBlockPos().getY());
             r.putInt("RZ", rift.getBlockPos().getZ());
             m.getPersistentData().put(RETURN, r);
+            m.getPersistentData().put(ORIGIN, r.copy());
             BlockPos e = pocket.entry;
             mega.getChunk(e.getX() >> 4, e.getZ() >> 4);
             move(m, mega, e.getX() + 0.5, e.getY(), e.getZ() + 0.5, -90f, 0f);
@@ -336,8 +337,11 @@ public final class PocketRealm extends SavedData {
     /** The exit: back to where the player came from; if that is gone, their waypoint; if that is gone too, Floor 0, and at the very last the labyrinth's own way out. */
     public static void leave(ServerLevel level, ServerPlayer p) {
         MinecraftServer server = p.getServer();
+        if (Labyrinth.inMega(p.level()) && RiftRules.slotAt(p.getX(), p.getZ()) < 0 && !p.getPersistentData().contains(RETURN)) return;   // already out of the realm (a second exit call): stay on the floor, never fall through to the lobby
         CompoundTag r = p.getPersistentData().getCompound(RETURN);
+        if (r.isEmpty()) r = p.getPersistentData().getCompound(ORIGIN);                          // the back-up copy of the way home
         p.getPersistentData().remove(RETURN);
+        p.getPersistentData().remove(ORIGIN);
         ServerLevel to = null;
         if (!r.isEmpty()) {
             var id = net.minecraft.resources.ResourceLocation.tryParse(r.getString("Dim"));

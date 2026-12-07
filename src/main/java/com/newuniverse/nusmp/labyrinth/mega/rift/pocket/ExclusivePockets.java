@@ -194,6 +194,7 @@ public final class ExclusivePockets {
                 r.putInt("RZ", riftPos.getZ());
             }
             m.getPersistentData().put(PocketRealm.RETURN, r);
+            m.getPersistentData().put(PocketRealm.ORIGIN, r.copy());
             mega.getChunk(at.getX() >> 4, at.getZ() >> 4);
             PocketRealm.move(m, mega, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, -90f, 0f);
             m.resetFallDistance();

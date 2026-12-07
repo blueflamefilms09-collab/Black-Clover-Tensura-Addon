@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.30.1] — hidden dungeons: chests no longer refill, the portal brings you back to your floor, death keeps your floor
+
+Owner: hidden-dungeon chests reloaded forever because of looters; the exit portal sent players to the lobby; after a death the dungeon portal started at floor 1.
+
+- FIXED: the repair pass of the hidden dungeons (old realms and the exclusive tombs) put a chest, a pedestal or the Sigil chest back whenever it was gone, so a looter who broke or took one got a fresh full one. Chests, pedestals and the Sigil chest are now set once, on the first build only; the watchdog no longer counts a missing chest as damage.
+- FIXED: the exit portal: the way home is now saved twice (`nusmp_pocket_return` and a back-up `nusmp_pocket_origin`), and a second exit call by a player who is already on the floor does nothing, instead of falling through to the lobby.
+- FIXED: death: the dungeon's memory of the player (deepest floor per road, the rest-anchor landing, the waypoint, the hub origins) is now copied to the new player on death, so the dungeon portal takes them to where they last were, not floor 1.
+- KEPT: everything else; the first build still places every chest and pedestal. Worst-case cost: none (a few NBT copies on death, no new ticking).
+- NOT SEEN IN A GAME: I could not reproduce the lobby bug here; the two causes above are the ones I found in the code. If it still happens, send the server log line around the portal use.
+- NOT DONE YET: the new boss designs and abilities (next).
+
 ## [5.30.0] — every light Djinn weapon gets its own style; the Ice and Fire sirens are banned for good
 
 Owner: "go bolder ... upgrade the blocky designs ... make sure the weapons make sense"; "Why did you add back the sirens from Ice and Fire? ... never put back".

@@ -161,7 +161,7 @@ final class PocketBuilder {
                     }
                     case ORDER -> set(level, at, PLATE_BLOCKS[Integer.parseInt(f.tag())].defaultBlockState());
                     case CHEST -> {
-                        if (!level.getBlockState(at).is(Blocks.CHEST)) {
+                        if (!repair && !level.getBlockState(at).is(Blocks.CHEST)) {              // a chest is set once: a repair never refills one that was looted or taken
                             int i = (f.z() + 2) / 2;
                             level.setBlock(at, Blocks.CHEST.defaultBlockState().setValue(ChestBlock.FACING, Direction.WEST), 2);
                             BlockEntity be = level.getBlockEntity(at);
@@ -233,7 +233,7 @@ final class PocketBuilder {
                     if (!level.getBlockState(at).is(Blocks.LEVER)) out.add("the release lever is missing at " + at.toShortString());
                 }
                 case CHEST -> {
-                    if (!level.getBlockState(at).is(Blocks.CHEST)) out.add("a chest is missing at " + at.toShortString());
+                    // chests are set once and never counted as missing: a looted or taken chest must not come back full
                 }
                 case EXIT, EXIT_VAULT -> {
                     if (!level.getBlockState(at).is(RiftRegistry.RIFT.get())) out.add("an exit rift is missing at " + at.toShortString());

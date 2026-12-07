@@ -229,10 +229,17 @@ public final class ExclusiveEvents {
     private static void onClone(PlayerEvent.Clone e) {
         CompoundTag from = e.getOriginal().getPersistentData(), to = e.getEntity().getPersistentData();
         if (from.contains(MegaRifts.PITY)) to.putInt(MegaRifts.PITY, from.getInt(MegaRifts.PITY));          // the pity of the rift table outlives a death
+        if (e.isWasDeath()) {                                                                                  // the dungeon's memory of the player outlives a death: the gate takes them to the deepest floor they reached, not to floor 1
+            for (String k : new String[]{com.newuniverse.nusmp.labyrinth.mega.travel.MegaTravel.LANDING_KEY, com.newuniverse.nusmp.labyrinth.mega.travel.MegaTravel.LANDING_HOLY,
+                    com.newuniverse.nusmp.labyrinth.mega.travel.MegaTravel.LANDING_ABYSSAL, com.newuniverse.nusmp.labyrinth.mega.rift.Waypoint.KEY,
+                    com.newuniverse.nusmp.labyrinth.mega.hub.HubKeys.ORIGIN, com.newuniverse.nusmp.labyrinth.mega.hub.HubKeys.LABYRINTH_ORIGIN})
+                if (from.contains(k) && !to.contains(k)) to.put(k, from.get(k).copy());
+        }
         if (!e.isWasDeath() || !from.getBoolean(ExclusivePockets.DIED)) return;
         to.putBoolean(ExclusivePockets.DIED, true);
         if (from.contains(ExclusivePockets.KEPT)) to.put(ExclusivePockets.KEPT, from.get(ExclusivePockets.KEPT).copy());
         if (from.contains(PocketRealm.RETURN)) to.put(PocketRealm.RETURN, from.getCompound(PocketRealm.RETURN).copy());
+        if (from.contains(PocketRealm.ORIGIN)) to.put(PocketRealm.ORIGIN, from.getCompound(PocketRealm.ORIGIN).copy());
     }
 
     private static void onRespawn(PlayerEvent.PlayerRespawnEvent e) {
