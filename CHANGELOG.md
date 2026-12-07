@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.31.0] — new moves and a coloured aura for the bosses of the hidden dungeons
+
+Owner: "give the bosses newer designs and different abilities".
+
+- NEW: the secret boss of every hidden realm and the master of every exclusive tomb now fights with its own moves: two of five (SHOCKWAVE ring you must jump, METEORS impact rings on the players, CHAINS that root and weaken, GRAVITY that pulls everyone in, SLASH a line through a foe), picked from the boss's own seed so two realms do not fight alike; a third move joins in its second phase and the pause shortens (11 s to 7 s). Every move is drawn on the floor for 2 seconds before it lands once.
+- NEW: a look for each boss: an aura ring at the feet and a crown of light, in a colour taken from its seed (`PocketBossMoves`, `PocketBossMovesRules`).
+- SETTING: `rift.bossMoves` (server config, default on); false = the old fights.
+- KEPT: every old boss ability, the D&D layer, loot and the leash. The boss bodies are the same 3D models.
+- NOT DONE: new 3D BODY models for the bosses. They need Blender/Blockbench, which cannot run in this session, so only the aura (particles) is new; say if you want the models as the next release. The floor bosses (Decennial) are untouched.
+- COST: per boss per second 24 particles; per cast (once in 7-11 s) at most 8 players hurt, 4 impact rings of 24 particles and one line or ring of 36; nothing is spawned, no block changes, state of at most 64 bosses.
+- TESTS: `PocketBossMovesRulesTest` (distinct stable sets, damage caps, slash geometry).
+- NOT SEEN IN A GAME.
+
 ## [5.30.2] — no Ice and Fire creature in the dungeon, at all
 
 Owner: "removing the chance for ice and fire mobs and spawning in there completely".

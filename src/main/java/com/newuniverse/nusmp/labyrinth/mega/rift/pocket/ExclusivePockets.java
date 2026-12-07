@@ -296,6 +296,7 @@ public final class ExclusivePockets {
         if (p.phase >= 1 && !p.relicTaken && relicGone(mega, rt)) relicTaken(mega, realm, p, rt, in, now);
         if (p.phase == 2 && rt.collapse == null) rt.collapse = new PocketCollapse(rt, p.collapseStart < 0 ? now : p.collapseStart);
         if (!p.bossDead && p.phase >= 1 && PocketBoss.sweep(mega, rt, p, in, now)) bossLost(mega, realm, p, rt, in);
+        if (!p.bossDead && p.phase == 1 && PocketRuntime.woken(p, rt.layout.bossId())) PocketBossMoves.tick(mega, PocketBoss.find(mega, rt), in, now, rt.seed);   // 5.31.0: the new moves
         if (p.phase == 2 && rt.collapse != null) {
             long left = rt.collapse.totalTicks() - rt.collapse.elapsed(now);
             int w = RiftRules.warnSeconds(left, rt.lastQuiet == 0 ? left + 20 : rt.lastQuiet);

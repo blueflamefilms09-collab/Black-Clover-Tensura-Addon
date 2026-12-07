@@ -410,6 +410,10 @@ public final class PocketRealm extends SavedData {
                     .withStyle(warn <= 10 ? ChatFormatting.RED : ChatFormatting.LIGHT_PURPLE), true);
             if (!in.isEmpty()) {
                 watchBoss(mega, p, now);
+                if (!p.bossDead && !p.exclusive()) {                                           // 5.31.0: the new moves of the realm's secret boss
+                    for (LabyrinthGuardianEntity b : mega.getEntitiesOfClass(LabyrinthGuardianEntity.class, PocketBuilder.bounds(p.slot), x -> x.isAlive() && x.getTags().contains(PocketBuilder.BOSS_TAG)))
+                        com.newuniverse.nusmp.labyrinth.mega.rift.pocket.PocketBossMoves.tick(mega, b, in, now, p.seed);
+                }
                 PocketSwitch.tick(mega, this, p, in, now);                                      // 1.101.0: the lever's cue and word, and the vault that opens by itself so nobody is stuck
                 if ((now / 20) % 5 == 0) keepWhole(mega, p, com.newuniverse.nusmp.labyrinth.mega.RegionTheme.GRAVITY);   // 1.101.0: the watchdog
             }

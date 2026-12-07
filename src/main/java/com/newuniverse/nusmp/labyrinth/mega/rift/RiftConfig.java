@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class RiftConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, POCKETS, WAYPOINT, ONE_VISIT;
+    public static final ModConfigSpec.BooleanValue ENABLED, POCKETS, WAYPOINT, ONE_VISIT, BOSS_MOVES;
     public static final ModConfigSpec.DoubleValue SHORTCUT_CHANCE, POCKET_CHANCE, BOSS_SHARE, DJINN_SEAL_CHANCE;
     /** 1.99.0 (the exclusive tombs): the mega-rare switches, the one-in-N, the pity, the depth and luck weights, the lifetimes, the cap, the build speed. */
     public static final ModConfigSpec.BooleanValue MEGA_ENABLED, MEGA_BROADCAST, KEEP_ITEMS, TRAPS_ON, GRAVITY_ON;
@@ -25,6 +25,7 @@ public final class RiftConfig {
         ENABLED = b.comment("Rifts open by themselves on the floors of the Mega-Dungeon (shortcut and pocket rifts). false = none open on their own (admins can still open them with /multiverse mega rift).")
                 .define("enabled", true);
         POCKETS = b.comment("Pocket rifts (an instanced hidden realm with a secret boss or a puzzle vault) may open. false = only shortcut rifts do.").define("pockets", true);
+        BOSS_MOVES = b.comment("The bosses of the hidden dungeons use their own moves (two of five from their seed, three in the second phase) and a coloured aura. false = the old fights.").define("bossMoves", true);
         WAYPOINT = b.comment("The last place a player stood in the dungeon is remembered, and the Return Crystal / Gate Key / Return Portal lead back to it.").define("waypoint", true);
         ONE_VISIT = b.comment("A pocket rift whose realm was cleared cannot be entered again once it collapsed (stops re-entering the same rift to refill its chests). false = the old behaviour.").define("oneVisit", true);
         DJINN_SEAL_CHANCE = b.comment("Chance that clearing a pocket rift (secret boss or puzzle) pays one Djinn Seal of a sleeping Djinn to a random player inside. One roll per cleared rift, and a rift can be cleared once. 0 = off.").defineInRange("djinnSealChance", 0.06, 0.0, 1.0);
