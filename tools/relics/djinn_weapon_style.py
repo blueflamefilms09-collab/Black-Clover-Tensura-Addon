@@ -1,0 +1,192 @@
+"""djinn_weapon_style (5.29.0): the per-Djinn STYLE upgrade of the 36 Djinn weapons. It keeps every original weapon exactly as its builder makes it (shape, size,
+grip, head) and ADDS, in the Djinn's own materials, two or three small pieces chosen from that Djinn's lore (table STYLE): scale shingles for the sea Djinn, thunder
+veins for the storm ones, frost crystals, flame tongues, feathers, eyes, bells, horns, claws, thorns, chain links, gear teeth. Unlike the withdrawn 5.25.0 pass nothing
+is shared between all weapons: no halo, no crown, no ribbons on every one. Off by default: DJINN_WEAPON_STYLE=1 turns it on (the tools then write the styled weapons).
+
+    install()   wraps the weapon builders (djinn_unique_arms.WEAPONS and djinn36_reg.SETS[name]["weapon"]); idempotent.
+"""
+import math
+import os
+
+import mesh_lib as ml
+import djinn_unique as du
+import djinn_unique_arms as dua
+import djinn_weapon_detail as dd
+from djinn_unique import C, S, collar, spike, orb, ring_path, sweep_flat, pf_ribbon, curve
+from djinn_unique_heads import blade3
+
+ON = os.environ.get("DJINN_WEAPON_STYLE", "0") != "0"
+_done = [False]
+
+
+def _p(k, nm, mat="plate", layer=0, smooth=40):
+    return k.part("weapon", "sty_" + nm, mat, layer=layer, smooth=smooth)
+
+
+def _ring_dirs(n, off=0.0):
+    return [(math.cos(a * 2 * math.pi / n + off), math.sin(a * 2 * math.pi / n + off)) for a in range(n)]
+
+
+def scales(k, tag, y0, y1, rs, rows=4, mat="plate"):
+    """Overlapping shingles down the haft: each row is a ring of small downward-leaning plates, the rows offset like fish scales."""
+    n = 6
+    for r in range(rows):
+        y = y0 + (y1 - y0) * r / max(1, rows - 1)
+        for j, (c, s) in enumerate(_ring_dirs(n, 0.5 * (r % 2))):
+            spike(_p(k, f"{tag}_sc{r}_{j}", mat if (r + j) % 2 == 0 else "trim", smooth=0), (c * (rs + 0.1), y, s * (rs + 0.1)), (c * 0.8, -0.55, s * 0.8), 2.3, 0.62, 4)
+
+
+def waves(k, tag, hy, rs, w=5.8):
+    """Two curling wave crests rising either side of the head's foot."""
+    for sgn in (-1, 1):
+        sweep_flat(_p(k, f"{tag}_wave_{sgn}", "plate"), curve([(sgn * 0.8, hy - 5.0, 0.0), (sgn * w, hy - 2.6, 0.0), (sgn * (w + 1.2), hy + 1.2, 0.0), (sgn * (w - 0.6), hy + 3.2, 0.0)], 5), 1.4, 0.55, pf_ribbon, (0, 0, 1))
+        orb(_p(k, f"{tag}_foam_{sgn}", "crystal", layer=2, smooth=0), (sgn * (w - 0.6), hy + 3.8, 0.0), 0.5, sides=5)
+
+
+def feathers(k, tag, hy, rs=1.0, n=3, mat="cloth", spread=3.4, length=9.0):
+    """Feathers hanging from the head's foot."""
+    for i in range(n):
+        sgn = -1 if i % 2 == 0 else 1
+        x = sgn * (1.0 + spread * (i // 2 + 0.5) * 0.7)
+        blade3(_p(k, f"{tag}_feather_{i}", mat), (x, hy - 1.0, 0.8), (sgn * 0.35, -1.0, 0.0), (sgn * 0.6, -1.0, 0.0), length - i * 1.2, 2.0, 0.35, wdir=(0, 0, 1), n=4)
+
+
+def flames(k, tag, hy, rs, n=5, r0=1.8):
+    """Flame tongues: a glowing ring of curled spikes round the head's foot."""
+    for j, (c, s) in enumerate(_ring_dirs(n)):
+        spike(_p(k, f"{tag}_flame_{j}", "crystal", layer=2, smooth=0), (c * (rs + r0), hy - 0.6, s * (rs + r0)), (c * 0.45, 1.0, s * 0.45), 3.6 + (j % 2) * 1.4, 0.55, 4)
+
+
+def frost(k, tag, hy, rs, n=6):
+    """Frost crystals: long glassy spikes fanned outward from the foot."""
+    for j, (c, s) in enumerate(_ring_dirs(n, 0.3)):
+        spike(_p(k, f"{tag}_ice_{j}", "crystal", layer=2, smooth=0), (c * (rs + 1.2), hy - 1.4, s * (rs + 1.2)), (c * 0.85, 0.55, s * 0.85), 4.0 + (j % 2) * 1.8, 0.5, 4)
+
+
+def gear(k, tag, y, rs, teeth=8, R=2.6):
+    """A toothed ring (a wheel, a cog) round the haft."""
+    collar(_p(k, f"{tag}_gear_hub", "trim"), y, rs + 1.4, 0.8, lip=0.25, sides=S(10), axis="y")
+    for j, (c, s) in enumerate(_ring_dirs(teeth)):
+        du.stud(_p(k, f"{tag}_gear_t{j}", "plate", smooth=0), (c * (rs + R), y, s * (rs + R)), 0.55, 0.9, (c, 0, s))
+
+
+def eyes(k, tag, ys, rs, mat="crystal"):
+    """Eyes: a glow gem set in a thin trim ring at each height, looking forward."""
+    for i, y in enumerate(ys):
+        dua.w_ring(k, y, rs + 0.45, f"sty_{tag}_eyering{i}", "trim", 0.5)
+        du.gem(_p(k, f"{tag}_eye{i}", mat, layer=2, smooth=0), (0, y, rs + 0.6), 0.55, long=1.7, sides=5, axis="x")
+
+
+def bolts(k, tag, y0, y1, rs, n=2):
+    """Thunder veins: thin glowing zigzag ribbons climbing the haft."""
+    for j in range(n):
+        a = j * math.pi + 0.8
+        c, s = math.cos(a), math.sin(a)
+        pts = []
+        for i in range(5):
+            y = y0 + (y1 - y0) * i / 4
+            off = (0.8 if i % 2 else -0.8)
+            pts.append((c * (rs + 0.45) - s * off, y, s * (rs + 0.45) + c * off))
+        sweep_flat(_p(k, f"{tag}_bolt_{j}", "crystal", layer=2, smooth=0), curve(pts, 5), 0.5, 0.18, pf_ribbon, (c, 0, s))
+
+
+def bells(k, tag, y, rs, n=4):
+    """A collar of hanging bells (or drum studs)."""
+    collar(_p(k, f"{tag}_bellring", "trim"), y, rs + 1.1, 0.7, lip=0.25, sides=S(10), axis="y")
+    for j, (c, s) in enumerate(_ring_dirs(n, 0.4)):
+        spike(_p(k, f"{tag}_bellcord_{j}", "cloth", smooth=0), (c * (rs + 1.2), y - 0.3, s * (rs + 1.2)), (c * 0.2, -1.0, s * 0.2), 2.0, 0.18, 4)
+        orb(_p(k, f"{tag}_bell_{j}", "trim", smooth=0), (c * (rs + 1.4), y - 2.7, s * (rs + 1.4)), 0.65, sides=5)
+
+
+def horns(k, tag, hy, rs, up=True, span=5.8):
+    """A pair of curved horns sweeping out of the head's foot."""
+    d = 1 if up else -1
+    for sgn in (-1, 1):
+        sweep_flat(_p(k, f"{tag}_horn_{sgn}", "trim"), curve([(sgn * 1.0, hy - 1.5, 0.0), (sgn * span, hy - 1.0, 0.0), (sgn * (span + 0.6), hy + 2.4 * d, 0.0), (sgn * (span - 1.4), hy + 5.2 * d, 0.0)], 5), 1.5, 0.6, pf_ribbon, (0, 0, 1))
+
+
+def claws(k, tag, hy, rs, n=4):
+    """Curved talons spreading from the foot."""
+    for j in range(n):
+        sgn = -1 if j % 2 == 0 else 1
+        x = sgn * (1.6 + (j // 2) * 1.6)
+        spike(_p(k, f"{tag}_claw_{j}", "trim", smooth=0), (x, hy - 2.0, 0.9), (sgn * 0.9, -0.9, 0.3), 3.6, 0.5, 4)
+
+
+def thorns(k, tag, y0, y1, rs, n=3):
+    """Thorns with a leaf each, spiralling up the haft."""
+    for j in range(n):
+        y = y0 + (y1 - y0) * j / max(1, n - 1)
+        a = j * 2.1
+        c, s = math.cos(a), math.sin(a)
+        spike(_p(k, f"{tag}_thorn_{j}", "trim", smooth=0), (c * rs, y, s * rs), (c, 0.3, s), 2.2, 0.38, 4)
+        spike(_p(k, f"{tag}_leaf_{j}", "cloth", smooth=0), (c * (rs + 0.4), y + 1.2, s * (rs + 0.4)), (c * 1.0, 0.9, s * 1.0), 3.2, 0.9, 4)
+
+
+def chain(k, tag, y, rs, n=3):
+    """Chain links hanging from a collar."""
+    collar(_p(k, f"{tag}_chaincol", "trim"), y, rs + 0.9, 0.6, lip=0.2, sides=S(10), axis="y")
+    for i in range(n):
+        sg = 1 if i % 2 == 0 else -1
+        du.sweep(_p(k, f"{tag}_link_{i}", "plate"), ring_path((sg * (rs + 1.7), y - 2.2 - i * 2.0, 0.0), 0.95, 0, 360, "xy", 8), C(0.2, S(4)))
+
+
+M = dict(scales=scales, waves=waves, feathers=feathers, flames=flames, frost=frost, gear=gear, eyes=eyes, bolts=bolts, bells=bells, horns=horns, claws=claws, thorns=thorns, chain=chain)
+
+# Djinn -> the pieces that tell its story. head=at the head's foot (hy), haft=down the haft, y=a height from the butt.
+STYLE = {
+    "BAAL": [("bolts", "haft"), ("eyes", "haft")], "AMON": [("flames", "head")], "VINEA": [("waves", "head"), ("scales", "haft")],
+    "FOCALOR": [("scales", "haft"), ("waves", "head")], "ZAGAN": [("thorns", "haft")], "ZEPAR": [("chain", "haft"), ("gear", "haft")],
+    "FURFUR": [("bolts", "haft"), ("bells", "haft")], "MARCHOSIAS": [("claws", "head"), ("flames", "head")], "SITRI": [("flames", "head")],
+    "BIFRON": [("chain", "haft"), ("flames", "head")], "PAIMON": [("bells", "haft"), ("feathers", "head")], "VASSAGO": [("chain", "haft"), ("eyes", "haft")],
+    "BAEL": [("horns", "head"), ("eyes", "haft")], "AGARES": [("scales", "haft"), ("waves", "head")], "VALEFOR": [("bolts", "haft"), ("claws", "head")],
+    "BARBATOS": [("thorns", "haft"), ("feathers", "head")], "GUSION": [("waves", "head"), ("eyes", "haft")], "VEPAR": [("scales", "haft"), ("waves", "head")],
+    "SHAX": [("feathers", "head")], "BUER": [("gear", "haft"), ("thorns", "haft")], "ANDREALPHUS": [("eyes", "haft"), ("feathers", "head")],
+    "KIMARIS": [("horns", "head"), ("chain", "haft")], "AMDUSIAS": [("bells", "haft"), ("horns", "head")], "BELIAL": [("flames", "head"), ("horns", "head")],
+    "DECARABIA": [("claws", "head"), ("scales", "haft")], "SEERE": [("feathers", "head"), ("bolts", "haft")], "DANTALION": [("eyes", "haft"), ("feathers", "head")],
+    "ANDROMALIUS": [("eyes", "haft"), ("bolts", "haft")], "GLASYA_LABOLAS": [("claws", "head"), ("chain", "haft")], "HAAGENTI": [("gear", "haft"), ("horns", "head")],
+    "CROCELL": [("frost", "head")], "FURCAS": [("frost", "head"), ("claws", "head")], "BALAM": [("flames", "head"), ("eyes", "haft")],
+    "ALLOCES": [("flames", "head"), ("horns", "head")], "CAMIO": [("feathers", "head"), ("claws", "head")], "MURMUR": [("bells", "haft"), ("chain", "haft")],
+}
+
+
+def style(k, name):
+    s = dd.scan(k)
+    if s is None or name.upper() not in STYLE:
+        return
+    ymin, ymax, hy, cx, cz, rs, covered = s
+    tag = name[:3].lower()
+    y0, y1 = ymin + 7.0, max(ymin + 9.0, hy - 6.0)
+    for i, (m, where) in enumerate(STYLE[name.upper()]):
+        t = f"{tag}{i}"
+        f = M[m]
+        if where == "head":
+            f(k, t, hy, rs)
+        elif m in ("scales", "bolts", "thorns"):
+            f(k, t, y0 + 2 * i, y1, rs)
+        elif m == "eyes":
+            f(k, t, [y0 + (y1 - y0) * q for q in (0.2, 0.55, 0.9)], rs)
+        else:
+            f(k, t, y0 + (y1 - y0) * (0.45 + 0.25 * i), rs)
+
+
+def wrap(fn, name):
+    def run(k):
+        fn(k)
+        if ON:
+            style(k, name)
+    run.__wrapped__ = fn
+    run.__name__ = getattr(fn, "__name__", "weapon") + "_styled"
+    return run
+
+
+def install():
+    if _done[0]:
+        return
+    _done[0] = True
+    for n in list(dua.WEAPONS):
+        dua.WEAPONS[n] = wrap(dua.WEAPONS[n], n)
+    import djinn36_reg
+    for n, fns in djinn36_reg.SETS.items():
+        if "weapon" in fns:
+            fns["weapon"] = wrap(fns["weapon"], n)
