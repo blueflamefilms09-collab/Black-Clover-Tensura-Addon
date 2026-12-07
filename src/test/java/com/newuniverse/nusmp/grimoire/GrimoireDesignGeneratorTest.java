@@ -76,6 +76,6 @@ class GrimoireDesignGeneratorTest {
         }
         assertTrue(withStuds > 10);
         assertEquals(GrimoireBookPlan.build(new BookLook.Key("THREE_LEAF", BookMotif.THREE_LEAF, false, false, 0, "FLAME")).size(),
-                GrimoireBookPlan.build(new BookLook.Key("THREE_LEAF", BookMotif.THREE_LEAF, false, false, 0, "")).size(), "hand-made books are untouched");
+                GrimoireBookPlan.build(new BookLook.Key("THREE_LEAF", BookMotif.THREE_LEAF, false, false, 0, "")).size() + 2, "hand-made books get no studs; since 5.27.0 they carry their own sigil (one quad per cover face) and nothing else");
     }
 }

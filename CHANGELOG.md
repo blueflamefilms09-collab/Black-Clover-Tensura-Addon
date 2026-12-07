@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.27.1] — fix: CI for 5.27.0
+
+- FIXED: the Sigil of Affinity recipe used a relic-class ingredient (now an amethyst shard); the hand-made-book test now expects the new sigil quads. Nothing else changed.
+
 ## [5.27.0] — grimoires: no more flicker, a sigil for every magic, merged covers, Sigil of Affinity
 
 Owner: the grimoire model flickers (page and book), books should all look different, a merged book should show both parents, and an item to choose your magic.
@@ -7,7 +11,7 @@ Owner: the grimoire model flickers (page and book), books should all look differ
 - FIXED: the flicker. The open book drew each face twice in the same plane (a reversed copy), the floating book's turning pages did the same, and the cover layers sat 0.015 to 0.045 model units apart, too close for the depth buffer. Now one quad per face, layers 0.12 apart, runes ride 0.12 above their page.
 - NEW: a cover sigil for every one of the 105 magics (75 new textures; the 30 wiki sigils are kept byte for byte), in three layouts and each magic's own colour and glyph, so books of different magics no longer look alike.
 - NEW: a merged grimoire (two attributes, or a born magic such as Ash) shows BOTH parents' sigils, one on each half of the cover, on the blended leather, next to the old filigree.
-- NEW: Sigil of Affinity (crafted: nether star, heart of the sea, two echo shards, enchanted golden apple, a grimoire page scrap). Click cycles through the magics the tower can give, sneak-click binds the chosen one: the grimoire is re-forged into it, same cover, levels and pages start again. Used up only when the grimoire changed.
+- NEW: Sigil of Affinity (crafted: nether star, heart of the sea, two echo shards, enchanted golden apple, an amethyst shard). Click cycles through the magics the tower can give, sneak-click binds the chosen one: the grimoire is re-forged into it, same cover, levels and pages start again. Used up only when the grimoire changed.
 - KEPT: every old texture and model, the filigree, the fusion tint. Cost: one extra quad layer per cover (a few quads), no per-frame work added; fewer quads on open books (the duplicate faces are gone). Not seen in a game: the flicker fix is from reading the geometry, so tell me if any remains.
 
 ## [5.26.0] — Genesis Core rework: skills forged into an Avatar are bound to the creator

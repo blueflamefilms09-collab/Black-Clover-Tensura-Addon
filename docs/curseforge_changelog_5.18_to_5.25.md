@@ -3,6 +3,9 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.27.1
+- Fix: Sigil of Affinity recipe (amethyst shard instead of a page scrap).
+
 ## 5.27.0
 - Grimoire flicker fixed (pages and book).
 - Every magic has its own cover sigil; merged grimoires show both parents' sigils on one cover.
