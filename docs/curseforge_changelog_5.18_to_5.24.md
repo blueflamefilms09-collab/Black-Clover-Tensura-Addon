@@ -1,0 +1,29 @@
+# Multiverse of Anime: changelog 5.18.0 to 5.24.1 (for CurseForge)
+
+## 5.24.1 (fix)
+- Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
+
+## 5.24.0
+- The Djinn panel now starts in the top-left corner instead of the middle-bottom of the screen. Top-right is a new choice, bottom positions are still available, and you can drag it anywhere with F9. Existing settings keep their position.
+- The panel shows Trust and Mastery as percentages, for example "Trust 40%  Mastery +8%" (each trust point gives +0.2% ability mastery gain).
+- New wiki entry: how Djinn trust and Spirit trust work.
+
+## 5.23.0
+- New: five Veldanava skill cards (Sandalphon, Israfil, Jibril, Solomon, Hercules). Very hard to get: a late-game recipe, the Mana Zone gate, 100 experience levels, a confirm click, and only one per life.
+- The rune spells (Mana Method, True Magic, Rune Field) are paused behind a setting until they are remade. Nothing was deleted.
+- The in-game wiki is easier to read: new Quick Start, "What is new", Veldanava and Rune entries.
+
+## 5.22.0
+- Skills level up faster: a new setting multiplies mastery gain for almost every skill in the mod (default 3x; 1.0 is the old speed). Devils keep their own setting.
+
+## 5.21.0
+- All config files now live in one folder: `config/nusmp/` (server files in `serverconfig/nusmp/` of each world). Names and values are unchanged. Old client files are moved automatically; copy edited values of old world server files by hand if you want to keep them.
+
+## 5.20.0
+- Layered effects now cover wind, ice, light, fire pillars and eruptions, and lightning arcs.
+
+## 5.19.0
+- New: Sigil of Release (frees you of the Sword of Greed and the other sin weapons) and Sigil of Ascension (raises your grimoire one cover rung). Both need a confirming sneak-click.
+
+## 5.18.0
+- New layered effect sheets for water, wind, earth, ice, dark, light, nature, space and seal magic, drawn on top of the old impacts. A client setting switches it off.
