@@ -3,6 +3,11 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.27.0
+- Grimoire flicker fixed (pages and book).
+- Every magic has its own cover sigil; merged grimoires show both parents' sigils on one cover.
+- New item: Sigil of Affinity. Click to pick a magic, sneak-click to re-forge your grimoire into it (levels reset, cover stays).
+
 ## 5.26.0
 - Genesis Core rework: the Unique/Ultimate skill you give an Avatar is now bound to you for good. You can no longer copy it onto yourself (no more making an NPC to farm skills). The Avatar still uses it. Setting `boundSkills` in the Soul Forge config switches this off.
 

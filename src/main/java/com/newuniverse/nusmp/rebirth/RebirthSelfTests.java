@@ -29,7 +29,7 @@ public final class RebirthSelfTests {
         List<String> bad = new ArrayList<>();
         rules(bad);
         state(bad);
-        for (String id : new String[]{"sigil_of_rebirth", "sigil_of_the_second_book", "sigil_of_release", "sigil_of_ascension", "card_of_sandalphon", "card_of_israfil", "card_of_jibril", "card_of_solomon", "card_of_hercules"}) {
+        for (String id : new String[]{"sigil_of_rebirth", "sigil_of_the_second_book", "sigil_of_release", "sigil_of_ascension", "sigil_of_affinity", "card_of_sandalphon", "card_of_israfil", "card_of_jibril", "card_of_solomon", "card_of_hercules"}) {
             ResourceLocation rl = ResourceLocation.fromNamespaceAndPath("anime_multiverse", id);
             if (BuiltInRegistries.ITEM.getOptional(rl).isEmpty()) bad.add("no item " + id);
             if (server.getRecipeManager().byKey(rl).isEmpty()) bad.add("no recipe " + id);

@@ -47,6 +47,29 @@ MAGICS = {
     "wing": ((230, 226, 244), "wind"),
 }
 
+# 5.27.0: a sigil for every other magic, so no two kinds of grimoire share a cover design (name: (colour, glyph, layout 0..2)).
+ALL_MAGICS = {
+    "flame": ((255, 120, 50), "flame", 0), "explosion": ((255, 190, 60), "sun", 1), "magma": ((230, 70, 30), "stone", 2), "water": ((70, 150, 255), "drops", 0),
+    "ice": ((170, 230, 255), "snow", 1), "mercury": ((200, 205, 215), "drops", 2), "mist": ((190, 205, 220), "smoke", 0), "wind": ((150, 235, 200), "wind", 1),
+    "star": ((255, 235, 120), "sun", 2), "storm": ((120, 150, 220), "spiral", 0), "earth": ((150, 110, 70), "stone", 1), "plant": ((90, 190, 80), "leaf", 2),
+    "sand": ((225, 195, 120), "dunes", 0), "light": ((255, 245, 170), "sun", 1), "lightning": ((255, 235, 80), "arrows", 2), "sword": ((200, 210, 225), "spikes", 0),
+    "dark": ((120, 80, 170), "skull", 1), "shadow": ((90, 80, 120), "smoke", 2), "poison": ((150, 210, 60), "drops", 0), "spatial": ((110, 130, 255), "portal", 1),
+    "mirror": ((210, 235, 245), "gem", 2), "gravity": ((140, 90, 200), "spiral", 0), "time": ((255, 215, 120), "gear", 1), "sealing": ((220, 90, 90), "shield", 2),
+    "reinforcement": ((235, 160, 80), "shield", 0), "beast": ((190, 130, 70), "spikes", 1), "bone": ((235, 230, 210), "skull", 2), "blood": ((200, 30, 50), "drops", 0),
+    "creation": ((255, 200, 140), "gem", 1), "copy": ((160, 210, 235), "eye", 2), "illusion": ((230, 140, 230), "eye", 0), "dream": ((170, 150, 250), "notes", 1),
+    "anti_magic": ((90, 90, 100), "spikes", 2), "steel": ((170, 180, 195), "gear", 0), "thread": ((250, 180, 200), "threads", 1), "transmutation": ((240, 190, 90), "arrows", 2),
+    "ash": ((150, 150, 155), "smoke", 0), "cotton": ((250, 245, 235), "snow", 1), "recombination": ((120, 220, 190), "arrows", 2), "painting": ((255, 140, 90), "dunes", 0),
+    "world_tree": ((110, 200, 90), "tree", 1), "dice": ((240, 240, 240), "gem", 2), "slash": ((210, 220, 240), "spikes", 1), "compass": ((255, 220, 130), "sun", 2),
+    "kotodama": ((250, 215, 150), "notes", 0), "game": ((120, 230, 160), "gear", 1), "demon_beast": ((190, 60, 70), "spikes", 2), "body": ((235, 185, 150), "shield", 0),
+    "eye": ((240, 200, 90), "eye", 1), "eyeball": ((240, 120, 120), "eye", 2), "curse": ((140, 60, 160), "skull", 0), "curse_warding": ((190, 150, 230), "shield", 1),
+    "demon_fire": ((230, 40, 60), "flame", 2), "demon_ice": ((110, 90, 220), "snow", 0), "demon_light": ((255, 230, 120), "sun", 1), "demon_water": ((40, 110, 170), "drops", 2),
+    "barrier": ((140, 210, 255), "shield", 0), "key": ((255, 215, 100), "portal", 1), "chain": ((165, 170, 180), "serpent", 2), "butoh": ((240, 120, 160), "notes", 0),
+    "briar": ((90, 140, 70), "spikes", 1), "cherry_blossom": ((255, 170, 200), "leaf", 2), "fungus": ((190, 160, 120), "drops", 0), "food": ((240, 170, 90), "sun", 1),
+    "crystal": ((150, 220, 245), "gem", 2), "corundum": ((220, 70, 120), "gem", 0), "bronze": ((190, 130, 70), "gear", 1), "copper": ((220, 130, 90), "gear", 2),
+    "iron": ((160, 165, 175), "gear", 0), "black_oil": ((60, 55, 70), "drops", 1), "gel": ((130, 230, 150), "drops", 2), "glass": ((200, 235, 245), "gem", 0),
+    "bubble": ((170, 225, 250), "drops", 1), "ice_wedge": ((140, 200, 240), "spikes", 2), "legion": ((200, 160, 100), "shield", 1),
+}
+
 
 def pt(x, y):
     return round(x * SCALE), round(y * SCALE)
@@ -153,7 +176,7 @@ def glyph(draw, kind, x, y, color, pale):
     image_points = None
 
 
-def generate(name, color, shape):
+def generate(name, color, shape, layout=0):
     image = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     primary = (*color, 245)
@@ -163,10 +186,16 @@ def generate(name, color, shape):
     line(draw, [(59, 7), (59, 73), (52, 73)], primary, 0.75)
     line(draw, [(5, 7), (12, 7)], primary, 0.75)
     line(draw, [(59, 7), (52, 7)], primary, 0.75)
-    glyph(draw, shape, 32, 16, primary, highlight)
-    glyph(draw, shape, 32, 64, primary, highlight)
-    glyph(draw, shape, 11, 40, highlight, primary)
-    glyph(draw, shape, 53, 40, highlight, primary)
+    if layout == 0:
+        spots = [(32, 16, primary, highlight), (32, 64, primary, highlight), (11, 40, highlight, primary), (53, 40, highlight, primary)]
+    elif layout == 1:                                       # four seals at the corners, a rail down the middle
+        spots = [(17, 22, primary, highlight), (47, 22, highlight, primary), (17, 58, highlight, primary), (47, 58, primary, highlight)]
+        line(draw, [(32, 8), (32, 14)], primary, 0.7)
+        line(draw, [(32, 66), (32, 72)], primary, 0.7)
+    else:                                                   # a column of three seals each side
+        spots = [(12, 22, primary, highlight), (12, 40, highlight, primary), (12, 58, primary, highlight), (52, 22, primary, highlight), (52, 40, highlight, primary), (52, 58, primary, highlight)]
+    for gx, gy, c1, c2 in spots:
+        glyph(draw, shape, gx, gy, c1, c2)
     line(draw, [(12, 16), (18, 22)], primary, 0.7)
     line(draw, [(52, 16), (46, 22)], primary, 0.7)
     line(draw, [(12, 64), (18, 58)], primary, 0.7)
@@ -178,7 +207,10 @@ def main():
     os.makedirs(OUT, exist_ok=True)
     for name, (color, shape) in MAGICS.items():
         generate(name, color, shape).save(os.path.join(OUT, f"magic_sigil_{name}.png"), optimize=True)
-    print(f"wrote {len(MAGICS)} magic-specific cover sigils")
+    for name, (color, shape, layout) in ALL_MAGICS.items():
+        if name in MAGICS: continue
+        generate(name, color, shape, layout).save(os.path.join(OUT, f"magic_sigil_{name}.png"), optimize=True)
+    print(f"wrote {len(MAGICS)} + {len(ALL_MAGICS)} magic-specific cover sigils")
 
 
 if __name__ == "__main__":

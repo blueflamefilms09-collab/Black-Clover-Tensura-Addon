@@ -69,7 +69,7 @@ public final class GrimoireBookPlan {
         design(out, Face.SOUTH, BX0, BY0, BX1, BY1, FRONT1, 1, key);
         box(out, 8 - MED, 8 - MED, FRONT1, 8 + MED, 8 + MED, FRONT1 + MED_H, "trim_metal", trim, false, false, new Face[]{Face.UP, Face.DOWN, Face.WEST, Face.EAST});
         quad(out, Face.SOUTH, 8 - MED, 8 - MED, 8 + MED, 8 + MED, FRONT1 + MED_H, "medallion", trim, false);
-        quad(out, Face.SOUTH, 8 - EMB, 8 - EMB, 8 + EMB, 8 + EMB, FRONT1 + MED_H + 0.02f, "emblem_" + key.emblem().toLowerCase(), BookLook.TINT_EMBLEM, held);
+        quad(out, Face.SOUTH, 8 - EMB, 8 - EMB, 8 + EMB, 8 + EMB, FRONT1 + MED_H + EMB_LIFT, "emblem_" + key.emblem().toLowerCase(), BookLook.TINT_EMBLEM, held);
 
         // back cover: the same frame and ornament, a small rosette
         if (!key.tattered()) frame(out, BACK0, -BAR_H, trim);
@@ -100,19 +100,41 @@ public final class GrimoireBookPlan {
      * design is two layers: its background shading tinted to the cover colour, then its ornament in the art's own colours, which
      * glows while the book is held. The canon specials (tattered, straps) are one trim-tinted overlay as before.
      */
+    /**
+     * 5.27.0: every magic has its own sigil on the cover. A merged grimoire (two attributes) wears the two parents' sigils, one on each half of the cover, over the
+     * blended leather, so it is a visible combination of the two and not just one of them.
+     */
+    private static void sigils(List<Quad> out, Face face, float x0, float y0, float x1, float y1, float z, int dir, BookLook.Key key) {
+        if (key.magic().isEmpty()) return;
+        String[] par = FusionDesign.parents(key.fusion());
+        float zz = z + dir * Z3;
+        if (par == null) {
+            quad(out, face, x0, y0, x1, y1, zz, "magic_sigil_" + key.magic().toLowerCase(java.util.Locale.ROOT), -1, key.held());
+            return;
+        }
+        float cx = (x0 + x1) / 2f;
+        boolean flip = dir < 0;                                   // seen from the back the halves swap sides
+        out.add(halfSigil(face, x0, y0, cx, y1, zz, par[0], flip ? 8 : 0, key.held()));
+        out.add(halfSigil(face, cx, y0, x1, y1, zz, par[1], flip ? 0 : 8, key.held()));
+    }
+
+    private static Quad halfSigil(Face face, float x0, float y0, float x1, float y1, float z, String magic, int u0, boolean glow) {
+        float[] pos = corners(face, x0, y0, z, x1, y1, z);
+        return new Quad(pos, new float[]{u0, 0, u0, 16, u0 + 8, 16, u0 + 8, 0}, "magic_sigil_" + magic.toLowerCase(java.util.Locale.ROOT), -1, glow, face);
+    }
+
+    /** 5.27.0: the cover layers sit this far apart (model units, 1/16 block). They were 0.015 / 0.03 / 0.045, so close that the depth buffer could not tell them apart at a distance and the cover flickered. */
+    static final float Z1 = 0.12f, Z2 = 0.24f, Z3 = 0.36f, EMB_LIFT = 0.12f;
+
     static void design(List<Quad> out, Face face, float x0, float y0, float x1, float y1, float z, int dir, BookLook.Key key) {
         BookMotif m = key.motif();
         if (m.isArt()) {
-            quad(out, face, x0, y0, x1, y1, z + dir * 0.015f, m.base(), BookLook.TINT_COVER, false);
-            quad(out, face, x0, y0, x1, y1, z + dir * 0.03f, m.texture(), -1, key.held());
+            quad(out, face, x0, y0, x1, y1, z + dir * Z1, m.base(), BookLook.TINT_COVER, false);
+            quad(out, face, x0, y0, x1, y1, z + dir * Z2, m.texture(), -1, key.held());
         } else {
-            quad(out, face, x0, y0, x1, y1, z + dir * 0.02f, m.texture(), BookLook.TINT_TRIM, false);
+            quad(out, face, x0, y0, x1, y1, z + dir * Z2, m.texture(), BookLook.TINT_TRIM, false);
         }
-        if (com.newuniverse.nusmp.book.WikiBooks.isNewAttribute(
-                com.newuniverse.nusmp.blackclover.MagicType.byName(key.magic()))) {
-            quad(out, face, x0, y0, x1, y1, z + dir * 0.045f,
-                    "magic_sigil_" + key.magic().toLowerCase(java.util.Locale.ROOT), -1, key.held());
-        }
+        sigils(out, face, x0, y0, x1, y1, z, dir, key);
         if (!key.magic().isEmpty() && !BookPalette.handMade(key.magic()) && !key.tattered())
             studs(out, GrimoireDesignGenerator.forMagic(key.magic()).studs(), x0, y0, x1, y1, z, dir);
         if (!key.tattered()) fusionFiligree(out, key, x0, y0, x1, y1, z, dir);
@@ -238,7 +260,7 @@ public final class GrimoireBookPlan {
             box(half, pa, PY0, cz - t - p, pb, PY1, cz - t, "pages", -1, held, true,
                     new Face[]{Face.UP, Face.DOWN, Face.NORTH, side > 0 ? Face.EAST : Face.WEST});
             // 0.36: glowing spell runes on the open pages while the book is held (cast state)
-            if (held) quad(half, Face.NORTH, pa + 0.5f, PY0 + 0.6f, pb - 0.5f, PY1 - 0.6f, cz - t - p - 0.03f, "page_runes", BookLook.TINT_TRIM, true);
+            if (held) quad(half, Face.NORTH, pa + 0.5f, PY0 + 0.6f, pb - 0.5f, PY1 - 0.6f, cz - t - p - 0.2f, "page_runes", BookLook.TINT_TRIM, true);
             if (!key.tattered()) {
                 float x0 = xa + BAR_INSET, x1 = xb - BAR_INSET, y0 = BY0 + BAR_INSET, y1 = BY1 - BAR_INSET, z0 = cz, z1 = cz + BAR_H;
                 box(half, x0, y0, z0, x0 + BAR, y1, z1, "trim_metal", trim, false, true, BAR_FACES_FRONT);
@@ -252,12 +274,11 @@ public final class GrimoireBookPlan {
             quad(half, Face.SOUTH, mx - med, my - med, mx + med, my + med, cz + MED_H, "medallion", trim, false);
             if (side > 0) {
                 float e = EMB * 0.8f;
-                quad(half, Face.SOUTH, mx - e, my - e, mx + e, my + e, cz + MED_H + 0.02f, "emblem_" + key.emblem().toLowerCase(), BookLook.TINT_EMBLEM, held);
+                quad(half, Face.SOUTH, mx - e, my - e, mx + e, my + e, cz + MED_H + EMB_LIFT, "emblem_" + key.emblem().toLowerCase(), BookLook.TINT_EMBLEM, held);
             }
             for (Quad q : half) {
                 Quad turned = turn(q, cx, cz, side * th);
                 out.add(turned);
-                out.add(backFace(turned));          // double-sided: no renderer or viewing angle can cull a half away (0.27)
             }
         }
         // the spine, bulging towards the onlookers, with three metal bands
@@ -300,7 +321,7 @@ public final class GrimoireBookPlan {
             t.add(m.texture());
             if (m.base() != null) t.add(m.base());
         }
-        for (com.newuniverse.nusmp.blackclover.MagicType magic : com.newuniverse.nusmp.book.WikiBooks.newAttributes())
+        for (com.newuniverse.nusmp.blackclover.MagicType magic : com.newuniverse.nusmp.blackclover.MagicType.values())     // 5.27.0: a sigil for every magic (was: only the wiki attributes)
             t.add("magic_sigil_" + magic.name().toLowerCase(java.util.Locale.ROOT));
         for (String e : new String[]{"three_leaf", "four_leaf", "five_leaf", "spade", "double_spade", "triple_spade",
                 "heart", "two_heart", "cracked_heart", "diamond", "five_sided", "cracked_diamond", "black_magic", "god_tier", "compat", "engraving"}) t.add("emblem_" + e);

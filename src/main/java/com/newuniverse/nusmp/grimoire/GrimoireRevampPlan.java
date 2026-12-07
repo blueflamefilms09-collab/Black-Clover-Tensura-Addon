@@ -133,13 +133,10 @@ public final class GrimoireRevampPlan {
             float[] pg = m.pages.get(side > 0 ? "open.pagesR" : "open.pagesL");
             if (key.held() && pg != null)                         // glowing spell runes on the open pages while the book is held (the cast state)
                 half.add(GrimoireBookPlan.quadOf(GrimoireBookPlan.Face.NORTH, pg[0] + 0.5f, GrimoireBookPlan.PY0 + 0.6f, pg[1] - 0.5f, GrimoireBookPlan.PY1 - 0.6f,
-                        pg[2] - 0.03f, "page_runes", BookLook.TINT_TRIM, true));
+                        pg[2] - 0.2f, "page_runes", BookLook.TINT_TRIM, true));
             for (GrimoireBookPlan.Quad q : half) body.add(GrimoireBookPlan.turn(q, cx, cz, side * th));
         }
-        for (GrimoireBookPlan.Quad q : body) {                    // double-sided: no viewing angle can cull a half away
-            out.add(q);
-            out.add(GrimoireBookPlan.backFace(q));
-        }
+        out.addAll(body);                                          // 5.27.0: one quad per face. The render type draws both sides; the extra reversed copy sat in the very same plane and fought the front face (the flickering pages)
         return Collections.unmodifiableList(out);
     }
 
@@ -148,7 +145,7 @@ public final class GrimoireRevampPlan {
         GrimoireBookPlan.design(out, dir > 0 ? GrimoireBookPlan.Face.SOUTH : GrimoireBookPlan.Face.NORTH, c.x0, c.y0, c.x1, c.y1, c.z, dir, key);
         if (!emblem) return;
         float e = GrimoireBookPlan.EMB * (c.x1 - c.x0 < 6f ? 0.8f : 1f);
-        out.add(GrimoireBookPlan.quadOf(GrimoireBookPlan.Face.SOUTH, c.cx - e, c.cy - e, c.cx + e, c.cy + e, c.dish + 0.02f, "emblem_" + key.emblem().toLowerCase(),
+        out.add(GrimoireBookPlan.quadOf(GrimoireBookPlan.Face.SOUTH, c.cx - e, c.cy - e, c.cx + e, c.cy + e, c.dish + GrimoireBookPlan.EMB_LIFT, "emblem_" + key.emblem().toLowerCase(),
                 BookLook.TINT_EMBLEM, key.held()));
     }
 

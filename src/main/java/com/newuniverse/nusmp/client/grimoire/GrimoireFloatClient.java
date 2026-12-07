@@ -546,27 +546,28 @@ public final class GrimoireFloatClient {
             // BufferSource may flush the previously selected RenderType when switching texture.
             strip(buffers.getBuffer(pageType), pose.last(), x0, z0, x1, z1, y0, y1, 0f, 0.5f, tint, a, light);
             strip(buffers.getBuffer(pageType), pose.last(), x1, z1, x2, z2, y0, y1, 0.5f, 1f, tint, a, light);
-            strip(buffers.getBuffer(runeType), pose.last(), x0, z0, x1, z1, y0, y1, 0f, 0.5f, tint, a, light);
-            strip(buffers.getBuffer(runeType), pose.last(), x1, z1, x2, z2, y0, y1, 0.5f, 1f, tint, a, light);
+            strip(buffers.getBuffer(runeType), pose.last(), x0, z0, x1, z1, y0, y1, 0f, 0.5f, tint, a, light, 0.12f);
+            strip(buffers.getBuffer(runeType), pose.last(), x1, z1, x2, z2, y0, y1, 0.5f, 1f, tint, a, light, 0.12f);
             if (RNG.nextFloat() < 0.4f) particle(pose.last().pose(), cam, style, x2, (y0 + y1) * 0.5f + (RNG.nextFloat() - 0.5f) * 10f, z2);
         }
         pose.popPose();
     }
 
-    /** One quad from edge (xa,za) to edge (xb,zb), y0..y1, both sides visible (entityTranslucent does not cull). */
+    /** One quad from edge (xa,za) to edge (xb,zb), y0..y1. The render types draw both sides, so it is ONE quad (5.27.0: it used to emit a second, reversed quad in the very same plane, which fought the first and made the pages flicker). {@code lift} moves it along its normal (the rune layer rides just above its page). */
     private static void strip(VertexConsumer vc, PoseStack.Pose last, float xa, float za, float xb, float zb, float y0, float y1,
-                              float u0, float u1, int[] c, int a, int light) {
+                              float u0, float u1, int[] c, int a, int light) { strip(vc, last, xa, za, xb, zb, y0, y1, u0, u1, c, a, light, 0f); }
+
+    private static void strip(VertexConsumer vc, PoseStack.Pose last, float xa, float za, float xb, float zb, float y0, float y1,
+                              float u0, float u1, int[] c, int a, int light, float lift) {
         float nx = -(zb - za), nz = xb - xa;
         float len = Mth.sqrt(nx * nx + nz * nz);
         if (len < 1e-4f) return;
         nx /= len; nz /= len;
-        for (int side = 0; side < 2; side++) {
-            float normal = side == 0 ? 1f : -1f;
-            vertex(vc, last, xa, y1, za, u0, 0f, c, a, light, nx * normal, nz * normal);
-            vertex(vc, last, xb, y1, zb, u1, 0f, c, a, light, nx * normal, nz * normal);
-            vertex(vc, last, xb, y0, zb, u1, 1f, c, a, light, nx * normal, nz * normal);
-            vertex(vc, last, xa, y0, za, u0, 1f, c, a, light, nx * normal, nz * normal);
-        }
+        float ox = nx * lift, oz = nz * lift;
+        vertex(vc, last, xa + ox, y1, za + oz, u0, 0f, c, a, light, nx, nz);
+        vertex(vc, last, xb + ox, y1, zb + oz, u1, 0f, c, a, light, nx, nz);
+        vertex(vc, last, xb + ox, y0, zb + oz, u1, 1f, c, a, light, nx, nz);
+        vertex(vc, last, xa + ox, y0, za + oz, u0, 1f, c, a, light, nx, nz);
     }
 
     private static void vertex(VertexConsumer vc, PoseStack.Pose last, float x, float y, float z, float u, float v, int[] c, int a, int light, float nx, float nz) {
