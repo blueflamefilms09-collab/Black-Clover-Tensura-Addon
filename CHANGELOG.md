@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.29.0] — relics work with Sophisticated Backpacks
+
+Owner: make the relics compatible with the Sophisticated Backpacks mod.
+
+- NEW: the Order's ledger now looks one level into Sophisticated Backpacks and Sophisticated Storage bags (through their item-handler capability, only for items of those two mods, at most 256 slots per bag). Before, a unique relic put in a backpack was invisible to the scanner: the ledger could count it lost, hand out a second copy, or miss a duplicate. Now a relic in a backpack counts as carried by its holder, a duplicate in a backpack is found, and taking a stamped/duplicate relic out of a bag works the same as for a shulker box or a bundle (a bag that refuses gets the relic put back).
+- KEPT: shulker boxes, bundles, every other container; a bag that cannot be read is skipped (never a crash).
+- NOT SEEN IN A GAME: this was written against NeoForge's item-handler API without the backpack mod in the build, so only CI compiled it. Worst-case cost: one capability lookup per backpack stack, up to 256 slots read per bag, inside the existing per-player scan budget (a bag counts as 1 + its stacks).
+
 ## [5.28.4] — a failing vault pick can no longer take the server down (hardening; the real cause still needs the server log)
 
 Owner: picking the God relic (Shadow's Slime Cloak) in the Crucible vault crashed the server.

@@ -278,6 +278,7 @@ final class RelicScanner {
         if (serial.equals(RelicSerial.get(s))) return true;
         for (ItemStack in : OrderNest.container(s)) if (in != self && serial.equals(RelicSerial.get(in))) return true;
         for (ItemStack in : OrderNest.bundle(s)) if (in != self && serial.equals(RelicSerial.get(in))) return true;
+        for (ItemStack in : OrderNest.handler(s)) if (in != self && serial.equals(RelicSerial.get(in))) return true;
         return false;
     }
 

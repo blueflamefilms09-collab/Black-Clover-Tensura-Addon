@@ -75,12 +75,15 @@ final class StackRefs {
     }
 
     /** A place inside the stack at 'parent': slot 'index' of its container component, or position 'index' of its bundle. */
-    static StackRef nested(StackRef parent, int index, boolean bundle) {
+    static StackRef nested(StackRef parent, int index, boolean bundle) { return nested(parent, index, bundle ? 1 : 0); }
+
+    /** kind: 0 container component, 1 bundle, 2 (5.29.0) a Sophisticated bag's item handler. */
+    static StackRef nested(StackRef parent, int index, int kind) {
         return new StackRef() {
             @Override
             public ItemStack get() {
                 ItemStack p = parent.get();
-                List<ItemStack> l = bundle ? OrderNest.bundle(p) : OrderNest.container(p);
+                List<ItemStack> l = kind == 1 ? OrderNest.bundle(p) : kind == 2 ? OrderNest.handler(p) : OrderNest.container(p);
                 return index >= 0 && index < l.size() ? l.get(index) : ItemStack.EMPTY;
             }
 
@@ -88,7 +91,7 @@ final class StackRefs {
             public void set(ItemStack s) {
                 ItemStack p = parent.get();
                 if (p.isEmpty()) return;
-                boolean done = bundle ? OrderNest.replaceInBundle(p, index, s) : OrderNest.replaceInContainer(p, index, s);
+                boolean done = kind == 1 ? OrderNest.replaceInBundle(p, index, s) : kind == 2 ? OrderNest.replaceInHandler(p, index, s) : OrderNest.replaceInContainer(p, index, s);
                 if (done) parent.changed();
             }
 
@@ -107,6 +110,8 @@ final class StackRefs {
         for (int i = c.size() - 1; i >= 0; i--) if (OrderRelics.uniqueId(c.get(i)) != null) out.add(nested(parent, i, false));
         List<ItemStack> b = OrderNest.bundle(p);
         for (int i = b.size() - 1; i >= 0; i--) if (OrderRelics.uniqueId(b.get(i)) != null) out.add(nested(parent, i, true));
+        List<ItemStack> h = OrderNest.handler(p);
+        for (int i = h.size() - 1; i >= 0; i--) if (OrderRelics.uniqueId(h.get(i)) != null) out.add(nested(parent, i, 2));
         return out;
     }
 
