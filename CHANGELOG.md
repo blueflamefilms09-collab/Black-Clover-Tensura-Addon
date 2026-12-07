@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.28.3] — a Gemini / ChatGPT prompt for the icons of MY mod's skills
+
+- NEW: `docs/image_prompts_my_skills.md`: one style prompt plus the mod's own skills (id, name, what it does, read from the mod's lang file) to paste into Gemini or ChatGPT in batches of 8. It covers only this mod's skills, not Tensura's.
+- REPLACED: nothing in the game. The generic skill-icon prompt in `docs/image_prompts_grimoires.md` is kept, but this file is the one to use for skills.
+- KEPT: everything else. Docs only; no code, assets or tests changed. Worst-case cost: none.
+
 ## [5.28.2] — the original Djinn weapons are back (the 5.25.0 detail pass is withdrawn)
 
 Owner: the new designs are not wanted; keep the originals, only upgrade the style, and make them different per Djinn.
