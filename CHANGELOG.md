@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.24.1] — fix: the Djinn gauntlet no longer overlaps the Djinn weapon in the hand
+
+Owner screenshot: the spiked gauntlet's fist was drawn through the grip of the held Djinn weapon (first and third person).
+
+- FIXED: while a real Djinn weapon is in the main hand, the gauntlet of that hand is not drawn (the vambrace, pauldron and the rest of the set stay); the other hand's gauntlet in a Full Equip is unchanged. `DjinnFirstPerson.GAUNTLET_YIELDS_TO_WEAPON = false` brings the old look back. Client draw only: fewer quads, no ticks, no packets.
+- Not included (queued by the owner after the fixes): the weapon redesigns, ability animations, form fine-tuning, the Djinn / Devil skill merge, new icons.
+- Not seen in a game.
+
 ## [5.24.0] — Djinn panel out of the middle of the screen, trust and mastery shown as percentages
 
 Owner: move the Djinn GUI so it is not in the middle of the screen and show the mastery percentage.

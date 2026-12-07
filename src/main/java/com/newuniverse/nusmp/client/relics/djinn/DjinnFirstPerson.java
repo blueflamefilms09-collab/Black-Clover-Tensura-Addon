@@ -27,6 +27,8 @@ public final class DjinnFirstPerson {
     private DjinnFirstPerson() {}
 
     public static final boolean ENABLED = true;
+    /** 5.25.0: false brings the old look back (the gauntlet's fist drawn over the Djinn weapon's grip). */
+    public static final boolean GAUNTLET_YIELDS_TO_WEAPON = true;
 
     private static boolean dressed(Snap s, HumanoidArm arm, HumanoidArm main) {
         return s.djinn() != null && (s.phase() >= 3 || (s.phase() >= 2 && arm == main));
@@ -86,7 +88,9 @@ public final class DjinnFirstPerson {
         float glow = 0.9f + 0.1f * Mth.sin((mc.level == null ? 0 : mc.level.getGameTime()) * 0.12f);
         boolean dark = s.dark();                                  // the Dark Djinn's black and gold arm; the unique look's own pieces; the shared rig as the fallback
         DjinnDraw.piece(pose, buffers, d, left ? Piece.VAMBRACE_L : Piece.VAMBRACE_R, dark, light, 1f, glow);
-        DjinnDraw.piece(pose, buffers, d, left ? Piece.GAUNTLET_L : Piece.GAUNTLET_R, dark, light, 1f, glow);
+        boolean holdsWeapon = GAUNTLET_YIELDS_TO_WEAPON && (left ? p.getMainArm() == HumanoidArm.LEFT : p.getMainArm() == HumanoidArm.RIGHT)
+                && p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
+        if (!holdsWeapon) DjinnDraw.piece(pose, buffers, d, left ? Piece.GAUNTLET_L : Piece.GAUNTLET_R, dark, light, 1f, glow);
         pose.popPose();
         part.xRot = ox;
         part.yRot = oy;

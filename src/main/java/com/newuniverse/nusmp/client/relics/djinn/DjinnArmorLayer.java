@@ -117,6 +117,9 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         Piece gauM = mainRight ? Piece.GAUNTLET_R : Piece.GAUNTLET_L, gauO = mainRight ? Piece.GAUNTLET_L : Piece.GAUNTLET_R;
         ModelPart armM = mainRight ? m.rightArm : m.leftArm, armO = mainRight ? m.leftArm : m.rightArm;
 
+        // 5.25.0: the gauntlet's fist sat inside the grip of the real Djinn weapon; while that weapon is in the hand the hand shows the weapon (the vambrace stays)
+        boolean realWeapon = p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
+        boolean yieldFist = realWeapon && DjinnFirstPerson.GAUNTLET_YIELDS_TO_WEAPON;
         // ---- head
         if (detail) part(pose, buffers, m.head, d, dark, Piece.CREST, s, 2, 0, 0f, -8f, -8f, light, now, glow);
         if (detail && DjinnLook.drawsEye(dark)) part(pose, buffers, m.head, d, dark, Piece.EYE, s, 2, 1, 0f, -8f, -10f, light, now, glow);
@@ -131,7 +134,7 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
         // ---- arms: main hand from the Half Equip, the other from the Maso
         part(pose, buffers, armM, d, dark, pauM, s, 2, 1, mainRight ? -14f : 14f, -4f, 0f, light, now, glow);
         part(pose, buffers, armM, d, dark, vamM, s, 2, 2, mainRight ? -12f : 12f, 2f, -6f, light, now, glow);
-        part(pose, buffers, armM, d, dark, gauM, s, 2, 3, mainRight ? -10f : 10f, 8f, -6f, light, now, glow);
+        if (!yieldFist) part(pose, buffers, armM, d, dark, gauM, s, 2, 3, mainRight ? -10f : 10f, 8f, -6f, light, now, glow);
         part(pose, buffers, armO, d, dark, pauO, s, 3, 3, mainRight ? 14f : -14f, -4f, 0f, light, now, glow);
         part(pose, buffers, armO, d, dark, vamO, s, 3, 4, mainRight ? 12f : -12f, 2f, -6f, light, now, glow);
         part(pose, buffers, armO, d, dark, gauO, s, 3, 5, mainRight ? 10f : -10f, 8f, -6f, light, now, glow);
@@ -150,7 +153,6 @@ public class DjinnArmorLayer extends RenderLayer<AbstractClientPlayer, PlayerMod
             backdrop(pose, buffers, m, d, dark, st, a, light, now, glow);
         }
         // ---- the weapon in hand (1.34.0: when the real temporary Djinn weapon is in the main hand it is drawn by WeaponRenderer, so the layer's own piece is skipped: no duplicate)
-        boolean realWeapon = p.getMainHandItem().getItem() instanceof com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponItem;
         if (realWeapon) { /* the item in the hand is the Djinn's weapon */ }
         else if (DjinnMeshes.setOf(d, dark) != DjinnLook.BASE) weapon(pose, buffers, p, m, d, dark, st, s, main, light, now, glow);
         else if (detail && !p.getMainHandItem().isEmpty()) sheath(pose, buffers, p, m, d, s, main, now);
