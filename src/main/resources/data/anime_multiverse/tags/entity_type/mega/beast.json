@@ -76,22 +76,6 @@
     {
       "id": "anime_multiverse:basilisk",
       "required": false
-    },
-    {
-      "id": "iceandfire:stymphalian_bird",
-      "required": false
-    },
-    {
-      "id": "iceandfire:amphithere",
-      "required": false
-    },
-    {
-      "id": "iceandfire:cockatrice",
-      "required": false
-    },
-    {
-      "id": "iceandfire:hydra",
-      "required": false
     }
   ]
 }

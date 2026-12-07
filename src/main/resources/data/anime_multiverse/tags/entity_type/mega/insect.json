@@ -44,30 +44,6 @@
     {
       "id": "tensura:evil_centipede",
       "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_worker",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_soldier",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_sentinel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_royal",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_queen",
-      "required": false
-    },
-    {
-      "id": "iceandfire:death_worm",
-      "required": false
     }
   ]
 }

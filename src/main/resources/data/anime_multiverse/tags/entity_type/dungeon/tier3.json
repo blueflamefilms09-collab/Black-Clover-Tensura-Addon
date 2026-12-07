@@ -48,34 +48,6 @@
     {
       "id": "tensura:sissie",
       "required": false
-    },
-    {
-      "id": "iceandfire:sea_serpent",
-      "required": false
-    },
-    {
-      "id": "iceandfire:cyclops",
-      "required": false
-    },
-    {
-      "id": "iceandfire:hydra",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_sentinel",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_queen",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dread_knight",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dread_lich",
-      "required": false
     }
   ]
 }

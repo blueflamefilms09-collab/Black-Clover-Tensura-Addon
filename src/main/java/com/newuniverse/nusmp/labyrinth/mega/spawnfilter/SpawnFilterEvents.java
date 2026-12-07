@@ -77,11 +77,13 @@ public final class SpawnFilterEvents {
         return parsed;
     }
 
+    private static final SpawnBlacklist ALWAYS = SpawnBlacklist.parse(SpawnBlacklist.ALWAYS);
+
     /** Is this entity type banned: on the config list or in the banned tag? */
     public static boolean isBanned(EntityType<?> type) {
         if (type == null) return false;
         ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
-        return type.is(BANNED) || (key != null && blacklist().matches(key.toString()));
+        return type.is(BANNED) || (key != null && (ALWAYS.matches(key.toString()) || blacklist().matches(key.toString())));
     }
 
     /** Is this an operator's spawn: a command or a spawn egg? */

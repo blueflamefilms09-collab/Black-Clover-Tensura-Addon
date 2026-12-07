@@ -17,6 +17,9 @@ public final class SpawnBlacklist {
     /** The shipped default: the Gorgon only. */
     public static final List<String> DEFAULT = List.of("iceandfire:gorgon");
 
+    /** 5.30.2 (owner): no Ice and Fire creature may be in the dungeon, whatever the config says: this list is always applied on top of the config list. */
+    public static final List<String> ALWAYS = List.of("iceandfire:*");
+
     private final Set<String> exact = new HashSet<>(), namespaces = new HashSet<>(), paths = new HashSet<>();
 
     private SpawnBlacklist() {}

@@ -17,6 +17,19 @@ class BannedMobsTest {
     private static final String[] BANNED = {"iceandfire:siren"};
 
     @Test
+    void noDungeonRosterNamesAnIceAndFireMob() throws IOException {
+        List<String> hits = new ArrayList<>();
+        for (String dir : new String[]{"dungeon", "mega"})
+            try (Stream<Path> files = Files.walk(Path.of("src/main/resources/data/anime_multiverse/tags/entity_type/" + dir))) {
+                for (Path f : (Iterable<Path>) files.filter(Files::isRegularFile)::iterator) {
+                    if (f.getFileName().toString().equals("banned.json") || f.getFileName().toString().equals("excluded.json")) continue;
+                    if (Files.readString(f, StandardCharsets.UTF_8).contains("iceandfire:")) hits.add(f.toString());
+                }
+            }
+        assertTrue(hits.isEmpty(), "Ice and Fire mobs are back in the dungeon rosters: " + hits);
+    }
+
+    @Test
     void noDataFileNamesABannedMob() throws IOException {
         List<String> hits = new ArrayList<>();
         try (Stream<Path> files = Files.walk(Path.of("src/main/resources/data"))) {

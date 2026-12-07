@@ -56,34 +56,6 @@
     {
       "id": "tensura:giant_salmon",
       "required": false
-    },
-    {
-      "id": "iceandfire:pixie",
-      "required": false
-    },
-    {
-      "id": "iceandfire:hippocampus",
-      "required": false
-    },
-    {
-      "id": "iceandfire:hippogryph",
-      "required": false
-    },
-    {
-      "id": "iceandfire:stymphalian_bird",
-      "required": false
-    },
-    {
-      "id": "iceandfire:death_worm",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_worker",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dread_thrall",
-      "required": false
     }
   ]
 }

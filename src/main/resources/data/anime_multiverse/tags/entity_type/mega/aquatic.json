@@ -40,14 +40,6 @@
     {
       "id": "tensura:spear_toro",
       "required": false
-    },
-    {
-      "id": "iceandfire:hippocampus",
-      "required": false
-    },
-    {
-      "id": "iceandfire:sea_serpent",
-      "required": false
     }
   ]
 }

@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.30.2] — no Ice and Fire creature in the dungeon, at all
+
+Owner: "removing the chance for ice and fire mobs and spawning in there completely".
+
+- CHANGED: every `iceandfire:` entry is removed from the dungeon rosters (`tags/entity_type/dungeon/tier1-3, grazers, legendary`) and the Mega-Dungeon's creature groups (`tags/entity_type/mega/*`): 50 entries.
+- NEW: the spawn filter now always bans the whole `iceandfire` namespace (`SpawnBlacklist.ALWAYS`), on top of the config list, so a creature of that mod that still arrives by another way (a spawner, another mod) is refused as it joins a dungeon level. An operator's command or egg still follows the existing admin-bypass setting.
+- KEPT: the `banned` and `excluded` tags (they only keep creatures out), the Beast Will dragon files (not dungeon spawns), the compat entry for the mod.
+- TESTS: `BannedMobsTest` now also fails if a dungeon or mega roster names an Ice and Fire mob; `FactionDataTest` now asserts there are none.
+- Worst-case cost: none (one extra string-set lookup per join).
+- NOT SEEN IN A GAME.
+
 ## [5.30.1] — hidden dungeons: chests no longer refill, the portal brings you back to your floor, death keeps your floor
 
 Owner: hidden-dungeon chests reloaded forever because of looters; the exit portal sent players to the lobby; after a death the dungeon portal started at floor 1.

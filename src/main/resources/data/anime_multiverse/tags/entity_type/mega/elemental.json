@@ -28,10 +28,6 @@
     {
       "id": "tensura:akash",
       "required": false
-    },
-    {
-      "id": "iceandfire:pixie",
-      "required": false
     }
   ]
 }

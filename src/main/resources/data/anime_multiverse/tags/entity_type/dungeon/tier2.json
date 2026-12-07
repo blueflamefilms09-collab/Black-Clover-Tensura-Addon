@@ -88,42 +88,6 @@
     {
       "id": "tensura:spear_toro",
       "required": false
-    },
-    {
-      "id": "iceandfire:troll",
-      "required": false
-    },
-    {
-      "id": "iceandfire:amphithere",
-      "required": false
-    },
-    {
-      "id": "iceandfire:cockatrice",
-      "required": false
-    },
-    {
-      "id": "iceandfire:ghost",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_soldier",
-      "required": false
-    },
-    {
-      "id": "iceandfire:myrmex_royal",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dread_ghoul",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dread_beast",
-      "required": false
-    },
-    {
-      "id": "iceandfire:dread_scuttler",
-      "required": false
     }
   ]
 }

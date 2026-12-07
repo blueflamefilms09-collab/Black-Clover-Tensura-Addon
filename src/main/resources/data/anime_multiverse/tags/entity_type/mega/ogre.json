@@ -14,14 +14,6 @@
       "required": false
     },
     {
-      "id": "iceandfire:troll",
-      "required": false
-    },
-    {
-      "id": "iceandfire:cyclops",
-      "required": false
-    },
-    {
       "id": "minecraft:ravager",
       "required": false
     },

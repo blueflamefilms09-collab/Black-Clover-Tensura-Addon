@@ -257,7 +257,7 @@ class FactionDataTest {
             for (Path f : (Iterable<Path>) files.filter(p -> p.toString().endsWith(".json"))::iterator)
                 for (String id : dungeonTag(f.getFileName().toString().replace(".json", ""))) if (id.startsWith("iceandfire:")) iceAndFire.add(id);
         }
-        assertTrue(iceAndFire.size() >= 20, "the Living Dungeon tags should hold the trusted Ice and Fire ids, found " + iceAndFire.size());
+        assertTrue(iceAndFire.isEmpty(), "5.30.2 (owner): the Living Dungeon tags must hold no Ice and Fire id, found " + iceAndFire);
         List<String> bad = new ArrayList<>();
         for (Map.Entry<String, List<String>> e : members().entrySet()) {
             for (String id : e.getValue()) {
