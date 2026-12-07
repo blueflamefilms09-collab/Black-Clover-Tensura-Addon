@@ -448,6 +448,7 @@ public class NUSMP {
         com.newuniverse.nusmp.relics.socket.SocketLoot.register(NeoForge.EVENT_BUS);
         com.newuniverse.nusmp.boss.BossHooks.register();
         com.newuniverse.nusmp.boss.rules.BossRulesHooks.register();                                        // 1.37.0: bosses never regenerate or use Unique/Ultimate skills
+        com.newuniverse.nusmp.avatar.ritual.BoundSkills.register();                                        // 5.26.0: skills forged into an Avatar are bound to the creator (no copying)
         com.newuniverse.nusmp.entity.zogratis.LuciusArcHooks.register();                                   // 1.42.0: Lucius final-arc hooks
         modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.god.LuciusGodConfig.SPEC, "nusmp/nusmp-lucius-god-server.toml");
         com.newuniverse.nusmp.entity.zogratis.LuciusBossEventHandler.register();                           // 1.45.0: Lucius god tier

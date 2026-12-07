@@ -3,6 +3,9 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.26.0
+- Genesis Core rework: the Unique/Ultimate skill you give an Avatar is now bound to you for good. You can no longer copy it onto yourself (no more making an NPC to farm skills). The Avatar still uses it. Setting `boundSkills` in the Soul Forge config switches this off.
+
 ## 5.25.3
 - Fix: the Tower Wizard no longer gives another grimoire to a player who stored theirs in a chest or the ender chest (an exploit that allowed unlimited grimoires).
 

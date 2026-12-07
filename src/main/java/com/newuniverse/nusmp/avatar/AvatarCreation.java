@@ -255,6 +255,7 @@ public final class AvatarCreation {
     private static boolean applyForge(ServerPlayer p, AvatarEntity a, ForgePlan plan, ForgeRules rules) {
         a.setMagicAptitudes(plan.aptitudes());
         a.setChosenSkills(plan.unique(), plan.ultimate());
+        com.newuniverse.nusmp.avatar.ritual.BoundSkills.bind(p, plan.unique(), plan.ultimate());
         a.setPermanentTax(plan.permanentTax());
         boolean awakened = plan.paidAwakening() || ForgeCosts.awakens(rules, LuckPoller.total(p), p.getRandom().nextInt(100) + 1);
         if (awakened) a.setPerk(AvatarUniqueSkill.generate(a.seeded()));

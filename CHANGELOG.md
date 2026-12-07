@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.26.0] — Genesis Core rework: skills forged into an Avatar are bound to the creator
+
+Owner: Genesis Cores are broken, you can make an NPC and copy its skills.
+
+- REPLACED (balance): the Unique / Ultimate skill a creator gives an Avatar in the Soul Forge is now BOUND to that creator for good (kept on the player, survives death). The creator can never unlock that same skill themselves, however it comes (copying, eating, a card, a book), so an Avatar is no longer a way to get skills. The Avatar keeps and uses its skill as before.
+- NEW setting `boundSkills` (Soul Forge server config, default true); `false` restores the old behaviour. KEPT: core recipe, drops, costs, taxes, every old Avatar.
+- Cost: one list read when a player unlocks a skill, nothing per tick, no packets. Not seen in a game; skills copied before this update stay with their owners (admins can remove them). Only the creator's own copy is blocked; another player copying a skill off someone's Avatar is not covered.
+
 ## [5.25.3] — fix: the Tower Wizard could give unlimited grimoires
 
 - FIXED: a player who stored their grimoire (ender chest, chest) and then spoke to the Tower Wizard again was given a new grimoire every time. The wizard, and the answer packet, now also refuse anyone who was accepted before; the rebirth Second Book rite and the admin reset still work. The check runs on the server only and costs one saved flag read per talk.

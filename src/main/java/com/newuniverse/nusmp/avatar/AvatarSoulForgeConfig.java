@@ -18,7 +18,7 @@ import java.util.Locale;
 public final class AvatarSoulForgeConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<String> CREATION_UI, CORE_USE;
-    public static final ModConfigSpec.BooleanValue CHOSEN_SKILLS_SECURE, EFFECTS;
+    public static final ModConfigSpec.BooleanValue CHOSEN_SKILLS_SECURE, EFFECTS, BOUND_SKILLS;
     public static final ModConfigSpec.IntValue MAX_APTITUDES, RITUAL_SECONDS, MAX_OPEN_MINUTES, BIRTH_TICKS, AWAKENING_EXTRA_CORES, APTITUDE_ROLLS,
             START_GAP_SECONDS, ROLL_GAP_MS, ACTION_GAP_MS, FINALIZE_GAP_MS;
     public static final ModConfigSpec.DoubleValue REACH, APTITUDE_TAX_SCALE, SKILL_TAX_SCALE, MAX_TOTAL_TAX_PERCENT, UPFRONT_FACTOR, AWAKENING_BASE,
@@ -50,6 +50,7 @@ public final class AvatarSoulForgeConfig {
         AWAKENING_TAX_PERCENT = b.comment("Permanent tax (percent of maximum magicule) of paying for a guaranteed awakening.").defineInRange("awakeningTaxPercent", 5.0, 0.0, 90.0);
         AWAKENING_EXTRA_CORES = b.comment("Genesis Cores a guaranteed awakening costs on top of the one the Avatar needs.").defineInRange("awakeningExtraCores", 1, 0, 8);
         CHOSEN_SKILLS_SECURE = b.comment("true: an Avatar given a Unique or Ultimate skill in the forge counts as holding one (the three-day betrayal roll is skipped).").define("chosenSkillsSecure", true);
+        BOUND_SKILLS = b.comment("true (default): the Unique / Ultimate skill a creator gives an Avatar in the forge is BOUND to that creator for good: the creator can never unlock the same skill themselves (so an Avatar is no longer a way to copy skills). false: the old behaviour.").define("boundSkills", true);
         EFFECTS = b.comment("Circle, beam, camera shake and sounds of the ritual. false keeps the mechanics and drops the spectacle.").define("effects", true);
         SIGIL_RADIUS = b.comment("Radius in blocks of the magic circle drawn on the ground.").defineInRange("sigilRadius", 4.5, 1.5, 12.0);
         SHAKE = b.comment("Strength of the camera shake at the moment of birth (0 = none).").defineInRange("birthShake", 1.0, 0.0, 4.0);
@@ -72,6 +73,8 @@ public final class AvatarSoulForgeConfig {
 
     /** True when the Genesis Core opens the creation on its own (the old way); the default is that it needs a Soul Forge. */
     public static boolean coreWorksAlone() { return "item".equals(get(CORE_USE).strip().toLowerCase(Locale.ROOT)); }
+
+    public static boolean boundSkills() { return get(BOUND_SKILLS); }
 
     public static int maxAptitudes() { return get(MAX_APTITUDES); }
     public static int chargeTicks() { return get(RITUAL_SECONDS) * 20; }
