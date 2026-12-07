@@ -17,7 +17,7 @@ The owner's words: the Beast Wills "look ass". The 3.61.0 / 3.62.0 cube forms we
 - `STYLE` (new table in `forms_gen.py`) picks these per will and sizes the signature feature: Dragon horns x1.45, wings x1.18 and taller spines; Lion mane x1.5 with a ruff and fur shoulders; Fenrir / Ridge-Wolf / Cu Sith / Cerberus ruffs and bigger manes; Minotaur horns x1.4 and a 12 percent broader chest with boulder shoulders; Pegasus wings x1.2; the Kitsune fans THREE tails; the sea wills wear fins; Nidhoggr bone ribs; the Shadow Panther and the Kitsune are sleek (no slab, no collar).
 
 ## The setting
-Client, `config/nusmp-beastwill-spirit-client.toml`: `beastwill.classicForms` (default false). true draws the forms exactly as they were before this pass. `flatSpirits` and `classicSpirits` still work as before.
+Client, `config/nusmp/nusmp-beastwill-spirit-client.toml`: `beastwill.classicForms` (default false). true draws the forms exactly as they were before this pass. `flatSpirits` and `classicSpirits` still work as before.
 
 How: before the re-export every form file was copied under the key `bwf_<stem>_v1` (221 models `bwf_<stem>_v1_arm_<piece>.geo.json`, 77 idle clips, 27 sheets and 27 glow maps). `BeastWillForms` builds its sets from `bwf_<stem>` or `bwf_<stem>_v1`, cached separately, so the switch works without a restart. The piece list of every stem is unchanged, so `BeastWillFormTable` serves both.
 

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.goku;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the settings of the Goku boss, {@code nusmp-goku-boss-server.toml}, section {@code [goku_boss]}. All of them change gameplay, so they are SERVER settings (rule 9). The strength
+ * Why: the settings of the Goku boss, {@code nusmp/nusmp-goku-boss-server.toml}, section {@code [goku_boss]}. All of them change gameplay, so they are SERVER settings (rule 9). The strength
  * of the fight comes from the difficulty preset and from the Tensura EP of the players near him ({@link GokuBossMath}); every number is documented in docs/goku_boss.md. Every value is a
  * plain {@code define} / {@code defineInRange} (never a list-validated one: it throws while the server is still loading) and every reader goes through {@link #get}, which answers the
  * default while the spec is not loaded yet.

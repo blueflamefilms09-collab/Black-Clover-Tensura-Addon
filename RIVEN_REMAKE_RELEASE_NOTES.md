@@ -72,7 +72,7 @@ Riven Remake is a new adaptive raid boss for the Multiverse mod (nusmp 0.91.0+),
 
 ## Configuration
 
-File: `config/nusmp-riven.toml`
+File: `config/nusmp/nusmp-riven.toml`
 
 | Setting | Default | Purpose |
 | --- | --- | --- |

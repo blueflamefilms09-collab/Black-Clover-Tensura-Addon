@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.djinn.tiny;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the Tiny Djinn (file {@code nusmp-djinn-tiny-client.toml}, registered by {@link TinyDjinnClient#init}). Under {@code [djinn]}:
+ * Client options of the Tiny Djinn (file {@code nusmp/nusmp-djinn-tiny-client.toml}, registered by {@link TinyDjinnClient#init}). Under {@code [djinn]}:
  * {@code tinyModel} (the figure on or off: off brings back the old translucent bust), {@code tinyMax} (the most figures drawn in one frame), {@code tinyNameTag},
  * {@code tinyTimerBar} and {@code tinyPortrait} (the head in the panel's circle). A value read before the config is loaded gives its default.
  */

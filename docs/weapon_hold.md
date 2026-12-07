@@ -18,7 +18,7 @@ line), LOW / CAMERA (first person). `HoldAuditTest` repeats the third-person num
 Old 4.44.x: 34 of 127 hero meshes flagged. Now: 0. Armour stand and item display use the same display block, so the same numbers apply; bow draw states (`_pull1..3`) are judged for FLOAT only.
 
 ## Switches (look only)
-Client config `models.holdFit` (`nusmp-heroweapon-client.toml`) or `-Danime_multiverse.weaponHold=off`: restores the 4.44.x placement (no form display, no hold move, no per-form fractions).
+Client config `models.holdFit` (`nusmp/nusmp-heroweapon-client.toml`) or `-Danime_multiverse.weaponHold=off`: restores the 4.44.x placement (no form display, no hold move, no per-form fractions).
 
 ## Worst-case cost
 Per hero mesh load: at most 60,000 surface samples, about 20 passes over them, two cached shifts (right, left). No packets, no per-frame work, no server code. The samples are dropped after the shifts are made.

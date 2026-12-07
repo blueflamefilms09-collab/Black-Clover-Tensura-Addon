@@ -24,7 +24,7 @@ base of a framework, `client/ui/move/`, and every custom GUI of the mod goes thr
 | `GuiMoveMath` (pure) | anchors, the 24 px clamp, snapping, scale limits, wheel and nudge, the order of the two sizes, mouse transform, migration of the old System offsets |
 | `GuiMoveLayout` (pure) | the text kept per element (`p=1;a=3;cx=0;cy=0;ox=12;oy=4;s=1.25;h=0`), forgiving parse, exact round trip |
 | `GuiMoveRegistry` (pure) | the list of elements (id, name, HUD or panel, default place, margin, size, source files) and the list of **fixed** GUIs with their reason |
-| `GuiMoveOptions` | CLIENT config `nusmp-gui-layout-client.toml`: one text per element under `[elements]`, plus `snap`, `showAll`, `showPanels`. Parsed once when the file loads or changes |
+| `GuiMoveOptions` | CLIENT config `nusmp/nusmp-gui-layout-client.toml`: one text per element under `[elements]`, plus `snap`, `showAll`, `showPanels`. Parsed once when the file loads or changes |
 | `GuiMove` | the API (below), the key, the commands, the layer and screen hooks used by `GuiScale` |
 | `GuiMoveScreen` | edit mode; flat dim, no blur; draws only while open |
 
@@ -88,10 +88,10 @@ The GUI Size entry `arts_bar` has no layer behind it anywhere in the mod, so it 
 
 ## NEW / REPLACED / KEPT
 
-* NEW: the whole framework, the edit mode, the key, `/anime_multiverse gui move|reset`, `nusmp-gui-layout-client.toml`, the Move GUIs button on the GUI Size screen, movability of every
+* NEW: the whole framework, the edit mode, the key, `/anime_multiverse gui move|reset`, `nusmp/nusmp-gui-layout-client.toml`, the Move GUIs button on the GUI Size screen, movability of every
   element in the table, hide switch per HUD element, `lang` fragment `tools/lang/gui_move.json`, tests, preview tool.
 * REPLACED: nothing was removed. The System window's place and size are now stored in the layout file (it is one of the elements); the old keys stay in
-  `nusmp-labyrinth-mega-system-client.toml` and are the fallback until the window is first placed, so every saved position still applies; Reset forgets them.
+  `nusmp/nusmp-labyrinth-mega-system-client.toml` and are the fallback until the window is first placed, so every saved position still applies; Reset forgets them.
   `GuiScale`'s five screen handlers and its layer hook were rewritten to go through the shared transform (same result when nothing was moved).
 * KEPT: GuiScale and its config, its sliders and entries; the Djinn `anchor` option, the Hero HUD x / y / scale, the curse bar x / y, the boss bar scale as the defaults;
   the System edit screen; every enum, id and registry order.

@@ -29,7 +29,7 @@ out of the glass (`MirrorLayer.step`).
 
 ## What changed
 
-* New client config **`visual.flatProps`** (file `config/nusmp-flatprops-client.toml`, CLIENT, default **false**).
+* New client config **`visual.flatProps`** (file `config/nusmp/nusmp-flatprops-client.toml`, CLIENT, default **false**).
   Off: the flat cut-outs are never drawn. On: the old look comes back exactly as it was. Nothing was deleted.
 * One gate for every layer: `VfxVertexBuffer` refuses any quad of a texture on the list `vfx/FlatProps.FLAT` while the
   switch is off (so it also covers any other builder's layer that names one of these sprites). The list and the

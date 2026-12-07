@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why (docs/visual/flat_props.md): {@code visual.flatProps} in {@code config/nusmp-flatprops-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the flat, pale, single-colour
+ * Why (docs/visual/flat_props.md): {@code visual.flatProps} in {@code config/nusmp/nusmp-flatprops-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the flat, pale, single-colour
  * cut-outs of swords, axes, shields and paper figures are never drawn; the spells that owned them draw solid models. On: the old cut-outs are drawn again, exactly as before. The value is mirrored into the
  * pure {@link FlatProps} switch when the file loads or reloads; the dedicated server never registers this config.
  *

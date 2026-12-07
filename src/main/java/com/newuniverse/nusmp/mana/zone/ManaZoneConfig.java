@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.mana.zone;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config of the Mana Zone and the Grand Magic Zones: {@code serverconfig/nusmp-mana-zone-server.toml}. The numbers of the technique itself live
+ * Server config of the Mana Zone and the Grand Magic Zones: {@code serverconfig/nusmp/nusmp-mana-zone-server.toml}. The numbers of the technique itself live
  * in {@code data/anime_multiverse/mana_zone.json} (datapack-overridable); this file holds the few switches an owner may want to turn without a datapack. The gate
  * strictness can only make the gate stricter than the shipped numbers or a little easier (never under the floors of {@link ManaZoneGate}).
  */

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.scalecast;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: Scale casting (docs/magic/scale_casting.md) has two looks-only switches, a CLIENT config ({@code config/nusmp-scale-casting-client.toml}, this machine only): {@code visual.scale3d}
+ * Why: Scale casting (docs/magic/scale_casting.md) has two looks-only switches, a CLIENT config ({@code config/nusmp/nusmp-scale-casting-client.toml}, this machine only): {@code visual.scale3d}
  * (default true) draws the floating 3D balance scale; false draws none of it (the server still runs the aura; only the picture is gone). {@code visual.scaleReadout} (default true) is the small
  * weight readout beside the Scale and the plate above the hotbar. Whether the aura exists at all is the SERVER config {@link ScaleCastConfig} ({@code magic.scaleCasting}). No gameplay depends
  * on anything here. Registered from the client HUD class.

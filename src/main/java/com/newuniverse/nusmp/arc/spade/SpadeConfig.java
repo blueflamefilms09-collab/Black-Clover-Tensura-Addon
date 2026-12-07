@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the owner and the server operators must be able to tune how hard the two bosses of the Spade Kingdom Raid lean on the players without editing code:
  * how long a forced kneel holds, whether the air really goes flat (no jumping, no gliding) or only slows, how forgiving the Bow's crouch check is, whether
- * Morris re-forms his body at all and how much it takes off, and a damage factor per boss. {@code nusmp-spade-server.toml}, section {@code [spade]}. Its own
+ * Morris re-forms his body at all and how much it takes off, and a damage factor per boss. {@code nusmp/nusmp-spade-server.toml}, section {@code [spade]}. Its own
  * file (not more keys in the arc config) because the two bosses ship as a pair and a server that finds the kneel too harsh changes one key here and
  * nothing else. Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server
  * is still loading) and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet. The Balance Law's three-second

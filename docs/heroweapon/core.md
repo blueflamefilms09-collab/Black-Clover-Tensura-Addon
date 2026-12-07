@@ -8,7 +8,7 @@ Why: the design fixed the shape of the system (21 weapons, one bond per player, 
 
 | | what |
 |---|---|
-| NEW | config `nusmp-heroweapon-server.toml` and `nusmp-heroweapon-client.toml`; the world register `nusmp_hero_registry.dat`; the loan glue (summon, dismiss, restore, shutdown, adoption, the container and cursor checks); the four payloads and the client copy of the bond; the dispatcher's cooldown book, payment receipt and key handling; the three restrictions and the experience rule; the HUD; the five keys; the tooltip; the base-stats and colour tables; the item tag `#anime_multiverse:hero_allowed`; three self-tests (`hero.bond`, `hero.use`, `hero.rules`); 10 unit-test classes (56 tests) |
+| NEW | config `nusmp/nusmp-heroweapon-server.toml` and `nusmp/nusmp-heroweapon-client.toml`; the world register `nusmp_hero_registry.dat`; the loan glue (summon, dismiss, restore, shutdown, adoption, the container and cursor checks); the four payloads and the client copy of the bond; the dispatcher's cooldown book, payment receipt and key handling; the three restrictions and the experience rule; the HUD; the five keys; the tooltip; the base-stats and colour tables; the item tag `#anime_multiverse:hero_allowed`; three self-tests (`hero.bond`, `hero.use`, `hero.rules`); 10 unit-test classes (56 tests) |
 | REPLACEMENT | the contract's stubs, with every public signature kept: `HeroWeaponItem`, `HeroItems` (registers the real item class), `HeroSummon` (now the door to the real loan, plus `stack(player)`), `HeroUse`, `HeroInterference`, `HeroXp`, `HeroCommand` (core nodes added, the forms, curse and gem nodes kept), `HeroCore`, `HeroClient` (the forms and curse calls kept) |
 | KEPT | everything else. The Djinn weapons' `WeaponLoan` is reused as it is; `MagicWeaponItem`, the Magebane Shield, `HeroKind`, `HeroBond(s)`, `HeroCtx`, `HeroForm`, `HeroSkill`, `HeroLogic(s)`, `HeroLevels`, `HeroComponents` are not touched. Three shared files got one small edit each (the renderer hook, the class-lookup suffix in Java and in its Python mirror; section 9) |
 
@@ -141,14 +141,14 @@ All of it is multiplied by `weaponExpMultiplier` and stops at `maxLevel`. The cu
 
 ## 9. Client: HUD, tooltip, model predicates, the curse look
 
-* **HUD** (`HeroHud`, layer `anime_multiverse:hero_hud`, above everything): bottom left, in the weapon's colour and the mod's panel theme: gem diamond, name, level, an experience bar; while the weapon is out also the active form and one row per technique (input, name, and a bar with the seconds left while it recharges); while away "Put away: press B"; a red line while repelled. Moved and scaled by `nusmp-heroweapon-client.toml`. It reads `ClientHeroBond` only. Its drawing and the key tick run inside `SafeCast.client`, so a fault is logged once and never reaches the frame. The curse system draws its own bar below it.
+* **HUD** (`HeroHud`, layer `anime_multiverse:hero_hud`, above everything): bottom left, in the weapon's colour and the mod's panel theme: gem diamond, name, level, an experience bar; while the weapon is out also the active form and one row per technique (input, name, and a bar with the seconds left while it recharges); while away "Put away: press B"; a red line while repelled. Moved and scaled by `nusmp/nusmp-heroweapon-client.toml`. It reads `ClientHeroBond` only. Its drawing and the key tick run inside `SafeCast.client`, so a fault is logged once and never reaches the frame. The curse system draws its own bar below it.
 * **`ClientHeroBond`** is the client's copy of the last `Sync` plus the cooldown bars. It imports nothing of the game's client, so the common tooltip may read it and a dedicated server never loads anything it cannot. The cooldown clock stops while a single-player game is paused. It is forgotten at logout.
 * **Model predicates.** `blocking` on the Legendary Shield (1 while the guard is up) and `pull` / `pulling` on the Legendary Bow, with vanilla's names and formulas, so an item model JSON may switch display transforms with an `overrides` entry. Bow `_pull` meshes are not wired (the mod's state-variant logic ignores bows that are not relics).
 * **The curse look.** The one edit in `client/WeaponRenderer.meshId`: a hero weapon whose stack says `look = curse` is drawn from the mesh `<id>_curse` (and its skins) when that mesh exists; otherwise it keeps the base look. The second edit, in `client/relics/item/WeaponClasses`, adds `curse` to `STATE_SUFFIX` so `<id>_curse` takes its base weapon's class and model info (the same rule as `_pull1`, `_charged`). The Python mirror `tools/relics/weapon_classes.py` has its own `STATE_SUFFIX`; it got the same token, so `test_weapon_scale.py` (35 tests, run: OK) and the shipped-mesh check treat a `<id>_curse` mesh as its base weapon. Both are edits outside the core's own files, made because the curse look cannot work without them; if the lead prefers, revert them and add the four `<id>_curse` entries to `weapon_classes.json` instead.
 
 ## 10. Config
 
-`nusmp-heroweapon-server.toml`, section `[heroweapon]`, a SERVER config (one per world, in the world's `serverconfig` folder). Registered inside `HeroCore.init`, so the shared start-up needs no line for it. Every value is a plain `define` / `defineInRange` (never `defineInList`) read through `HeroConfig.get`, which answers the default while the spec is not loaded (the way `DndConfig` does).
+`nusmp/nusmp-heroweapon-server.toml`, section `[heroweapon]`, a SERVER config (one per world, in the world's `serverconfig` folder). Registered inside `HeroCore.init`, so the shared start-up needs no line for it. Every value is a plain `define` / `defineInRange` (never `defineInList`) read through `HeroConfig.get`, which answers the default while the spec is not loaded (the way `DndConfig` does).
 
 | key | default | range | what |
 |---|---|---|---|
@@ -173,7 +173,7 @@ All of it is multiplied by `weaponExpMultiplier` and stops at `maxLevel`. The cu
 | `keySpacingTicks` | 4 | 0..40 | the server answers a press of the same key at most this often |
 | `showMessages` | true | | action-bar lines for the weapon |
 
-`nusmp-heroweapon-client.toml`, section `[hud]`: `show` true; `x` 6 (0..4000, pixels from the left); `y` 6 (0..4000, from the bottom); `scale` 1.0 (0.5..3.0).
+`nusmp/nusmp-heroweapon-client.toml`, section `[hud]`: `show` true; `x` 6 (0..4000, pixels from the left); `y` 6 (0..4000, from the bottom); `scale` 1.0 (0.5..3.0).
 
 ## 11. Commands (`/multiverse hero ...`)
 

@@ -20,7 +20,7 @@ The Black Clover wiki has **no Darkness spirit** (the four Great Spirits of Blac
 | Called by | the link key | the power key, only while linked; 15 s, then 60 s before it may come again; one per player, 6 on the server |
 | Own model, own sounds | yes (`spirit_dark_companion*`, `spirit.dark.*`) | yes (`spirit_dark_powered*`) |
 
-Keys (Controls > Multiverse of Anime, all rebindable): link or unlink `]`, Shadow Step `;`, call or dismiss the demon `'`. The defaults are guesses and may clash with a pack's keys. Only a player who holds **Dark Magic** (the Dark grimoire's skill, `book_dark`) may link; the server config `magic.spiritDark` (default true, `nusmp-spiritdark-server.toml`) switches the whole gameplay off (nothing can be linked, a linked spirit is dismissed at the next upkeep).
+Keys (Controls > Multiverse of Anime, all rebindable): link or unlink `]`, Shadow Step `;`, call or dismiss the demon `'`. The defaults are guesses and may clash with a pack's keys. Only a player who holds **Dark Magic** (the Dark grimoire's skill, `book_dark`) may link; the server config `magic.spiritDark` (default true, `nusmp/nusmp-spiritdark-server.toml`) switches the whole gameplay off (nothing can be linked, a linked spirit is dismissed at the next upkeep).
 
 ## 3. Mechanics (server decides; every number is a constant of `spiritdark/SpiritDarkRules`)
 

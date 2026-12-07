@@ -24,7 +24,7 @@ draws the pack palette textures with a white vertex colour. Any other colour (Ir
 
 ## 2. Setting
 
-CLIENT config `config/nusmp-wind-mc-client.toml`, key `vfx.element.wind = MC_C | V1`, default **MC_C**. **V1 = exactly the old code for all shapes**: `WindMcLayer` is registered after
+CLIENT config `config/nusmp/nusmp-wind-mc-client.toml`, key `vfx.element.wind = MC_C | V1`, default **MC_C**. **V1 = exactly the old code for all shapes**: `WindMcLayer` is registered after
 `WindMagicLayer` / `WindSpellLayer` (the manager keeps the last layer registered for a shape) and hands every call (render, default duration and colour, budget, spawn) back to the old layer that owned
 the shape; `FX_WIND_GUST` becomes a shape without a layer again (the manager falls back to dust, via the new `AbstractVfxLayer.handles`). Checked: the preview runs `WindMcLayer` with V1 and the old
 layers on the same scenes and the quads are identical (slash, emperor, gale, ring). The setting only changes what this client draws; the server never reads or registers it.

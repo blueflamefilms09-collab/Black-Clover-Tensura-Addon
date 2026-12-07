@@ -7,7 +7,7 @@ numbers, what is new and what replaces something, what was kept, the config, and
 
 It is built **on top of** the 1.42.0 final arc (`docs/lucius_arc.md`; read that first). Nothing of the entity, its registration or its
 1.42.0 code was rewritten: the god tier is hooks into `LuciusBoss` and `LuciusArcDirector`, a handful of pure classes in `boss/god`, and a
-few new classes in `entity/zogratis`. It sits behind **one master switch**, `luciusGodTier` (config `nusmp-lucius-god-server.toml`,
+few new classes in `entity/zogratis`. It sits behind **one master switch**, `luciusGodTier` (config `nusmp/nusmp-lucius-god-server.toml`,
 default **true**, needs `luciusAnimeArc`): with it off the fight is exactly the 1.42.0 one, and every mechanic below has a switch of its own.
 
 Nothing was run in Minecraft. See "Unverified in the game".
@@ -212,7 +212,7 @@ save and load), `LuciusArcDirector` (stage-driven act, the new steps, `startGodC
 `Worn`, `DjinnEngine`, `SpiritBond.willAnswer`, `SpiritLordSkill`, `SpiritLordEntity`, `GrimoireBook` (three calls and the dive upkeep), `ButohDance`,
 `ButohDash`, `ButohArts.ebbStep`, `RougeFateEvents` (one `DodgeEvents.record` each).
 
-## Config (`nusmp-lucius-god-server.toml`, section `luciusGod`)
+## Config (`nusmp/nusmp-lucius-god-server.toml`, section `luciusGod`)
 
 `luciusGodTier` (true, master), `luciusThreeStages`, `luciusVoiceLines`, `luciusHitCap`, `luciusHitCapPct` (2.0), `luciusTrueDamage`,
 `luciusTrueDamageScale` (1.0), `luciusMagiculeDrainFactor` (1.0), `luciusTimeDecay`, `luciusAuraRadius` (20), `luciusRelicEmp`, `luciusEmpSeconds` (10),

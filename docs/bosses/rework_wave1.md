@@ -7,9 +7,9 @@ Settings (each restores the old behaviour, rule 12):
 
 | Setting | File / side | Default | Off means |
 |---|---|---|---|
-| `bossRules.bossRework1Moves` | `nusmp-boss-rules-server.toml`, SERVER | `true` | the old move lists exactly (the appended rows are cut off at build time; no old index moves) |
-| `bossRules.bossRework1Vfx` | `nusmp-boss-rules-server.toml`, SERVER | `true` | Lucifero's old dust bursts, and no signature effect on the Black Goliath / Minotaur / Amphisbaena / tier signature moves |
-| `playermodel.goliathStoneModel` | `nusmp-playermodel-client.toml`, CLIENT | `true` | the Goliath is drawn as in 1.99.0 (the kit's stretched body when `dungeon` is on, else the art kit's) |
+| `bossRules.bossRework1Moves` | `nusmp/nusmp-boss-rules-server.toml`, SERVER | `true` | the old move lists exactly (the appended rows are cut off at build time; no old index moves) |
+| `bossRules.bossRework1Vfx` | `nusmp/nusmp-boss-rules-server.toml`, SERVER | `true` | Lucifero's old dust bursts, and no signature effect on the Black Goliath / Minotaur / Amphisbaena / tier signature moves |
+| `playermodel.goliathStoneModel` | `nusmp/nusmp-playermodel-client.toml`, CLIENT | `true` | the Goliath is drawn as in 1.99.0 (the kit's stretched body when `dungeon` is on, else the art kit's) |
 
 `bossRework1Vfx` only changes looks, but it is a server setting because the server decides which effect packet it sends (the same reason `nenVfxV2` is a server setting).
 

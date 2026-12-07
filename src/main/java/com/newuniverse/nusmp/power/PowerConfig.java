@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.power;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the 3.74.0 power raise changes gameplay, so it is a SERVER config of its own, {@code nusmp-power-server.toml}, section {@code [power]}: one factor per system (default 25, the owner's
+ * Why: the 3.74.0 power raise changes gameplay, so it is a SERVER config of its own, {@code nusmp/nusmp-power-server.toml}, section {@code [power]}: one factor per system (default 25, the owner's
  * number), what a boosted wielder takes, and the master switch that restores 3.73.0 exactly. Plain {@code define} / {@code defineInRange}; readers answer the default while the spec is not loaded.
  */
 public final class PowerConfig {
@@ -21,7 +21,7 @@ public final class PowerConfig {
                 .defineInRange("djinnFactor", 25.0, 1.0, 1000.0);
         BEAST_WILL = b.comment("Factor on every point of damage a player deals while a Beast Will phase is held (Acquire or Integrate). 1 = off.")
                 .defineInRange("beastWillFactor", 25.0, 1.0, 1000.0);
-        VASSAL = b.comment("Factor on every point of damage a wielder deals with a Seven Star or Vassal Weapon out (not the four Legendary Weapons; those have holyExtraFactor in nusmp-heroweapon-server.toml).",
+        VASSAL = b.comment("Factor on every point of damage a wielder deals with a Seven Star or Vassal Weapon out (not the four Legendary Weapons; those have holyExtraFactor in nusmp/nusmp-heroweapon-server.toml).",
                 "It multiplies on top of the hero weapon buff. 1 = off.")
                 .defineInRange("vassalFactor", 25.0, 1.0, 1000.0);
         LEGENDARY_MARGIN = b.comment("3.78.1: the four Legendary Weapons (Shield, Sword, Spear, Bow) always stay on top: a wielder with one out gets vassalFactor times this margin.",

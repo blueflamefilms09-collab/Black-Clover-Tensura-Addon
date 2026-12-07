@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.floors;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the floors and the Directional Lock, {@code world/serverconfig/nusmp-labyrinth-mega-floors-server.toml}, section {@code [floors]}.
+ * Why: server config of the floors and the Directional Lock, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-floors-server.toml}, section {@code [floors]}.
  * Its own file (the pattern of {@code MegaConfig} and {@code DndConfig}) so this builder's switches never share a spec with another builder's, and an
  * owner who dislikes the lock can turn it off without touching anything else of the Mega-Dungeon. Every value is a plain {@code define} /
  * {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through

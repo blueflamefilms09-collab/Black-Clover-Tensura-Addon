@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.elite.hub;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Hub economy (1.83.0, docs/elite/hub.md), {@code serverconfig/nusmp-elite-hub-server.toml}. Its own file, like every other system of the mod, so a server owner can
+ * Why: server config of the Hub economy (1.83.0, docs/elite/hub.md), {@code serverconfig/nusmp/nusmp-elite-hub-server.toml}. Its own file, like every other system of the mod, so a server owner can
  * switch the whole Hub economy off ({@code hub.enabled}) or change only what the dungeon pays and what the shops charge without touching another file. {@code economy.currency} is the
  * switch the owner asked for: {@code tensura_coins} (default) or {@code magic_stones} (the old behaviour; the stone items, ids and saves are untouched either way). Every value is a plain
  * {@code define} / {@code defineInRange} (never {@code defineInList}, which throws while the server is still loading) and every reader goes through {@link #get}, which answers the default while the

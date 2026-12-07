@@ -165,9 +165,9 @@ A player who steps off a stair into the pit of a descending stairwell lands on t
 
 | key | file / section | default | range | meaning |
 | --- | --- | --- | --- | --- |
-| `floors.perSector` | `nusmp-labyrinth-mega-floors-server.toml`, `[floors]` | 1 | 1..20 | floors per sector for a road that is being opened; 1 = the floor model, more = the old banding (`floors.perRegion` and `floors.banding` then apply) |
-| `mega.floorRooms` | `nusmp-labyrinth-mega-server.toml`, `[mega]` | 28 | 18..40 | rooms of an ordinary floor (a boss floor +8) |
-| `mega.maxSectors` | `nusmp-labyrinth-mega-server.toml`, `[mega]` | 1000 (was 500) | 1..10000 | the dungeon stops growing at this many sectors, now floors of both roads together; an existing config file that saved 500 keeps it |
+| `floors.perSector` | `nusmp/nusmp-labyrinth-mega-floors-server.toml`, `[floors]` | 1 | 1..20 | floors per sector for a road that is being opened; 1 = the floor model, more = the old banding (`floors.perRegion` and `floors.banding` then apply) |
+| `mega.floorRooms` | `nusmp/nusmp-labyrinth-mega-server.toml`, `[mega]` | 28 | 18..40 | rooms of an ordinary floor (a boss floor +8) |
+| `mega.maxSectors` | `nusmp/nusmp-labyrinth-mega-server.toml`, `[mega]` | 1000 (was 500) | 1..10000 | the dungeon stops growing at this many sectors, now floors of both roads together; an existing config file that saved 500 keeps it |
 | `stairMinWalk` | `data/anime_multiverse/mega/recipe/floor.json` | 4 | 0..60 | least doorways between the arrival stairs and the forward stairs |
 
 Unchanged and still read: `mega.expansion`, `mega.expandAfterVault` (boss floors), `mega.lastLanding`, `mega.maxPiecesPerSector`, `mega.assembleTries`, the floors lock keys.

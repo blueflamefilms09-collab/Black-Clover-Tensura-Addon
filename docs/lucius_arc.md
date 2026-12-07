@@ -5,7 +5,7 @@ lethal spell combinations, control of the field and relentless pressure, **not**
 document is the design: what every class is for and why it is built that way, the numbers, the owner's exceptions to the boss
 rules, what is new and what replaces something, and what has not been tried in the game.
 
-The whole rework sits behind one switch, `luciusAnimeArc` (server config `nusmp-boss-rules-server.toml`, default **true**). With it off
+The whole rework sits behind one switch, `luciusAnimeArc` (server config `nusmp/nusmp-boss-rules-server.toml`, default **true**). With it off
 the boss is exactly the 1.20 to 1.37 Lucius of `docs/zogratis_bosses.md` section 9 (his old precognition charges, the Gates refill,
 every move of the table). Nothing of the old code was deleted.
 

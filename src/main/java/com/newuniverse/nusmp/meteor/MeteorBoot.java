@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * The one place that wires the shared meteor into the game (one call from the mod constructor, docs/meteor_fall.md): the entity type, the server config
- * ({@code nusmp-meteor-server.toml}), the cleanup events, the self-test {@code meteor.fall}, and on a client the renderer and the look config ({@code nusmp-meteor-client.toml}).
+ * ({@code nusmp/nusmp-meteor-server.toml}), the cleanup events, the self-test {@code meteor.fall}, and on a client the renderer and the look config ({@code nusmp/nusmp-meteor-client.toml}).
  * Every handler returns at once when no meteor is in the air.
  */
 public final class MeteorBoot {

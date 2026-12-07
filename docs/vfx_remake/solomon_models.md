@@ -6,7 +6,7 @@ The Solomon ultimate keeps its nine `SOLOMON_*` shapes (nothing added, nothing r
 
 | | What |
 | --- | --- |
-| NEW | `SolomonModels` (pure geometry: 9 static meshes, the poser), `SolomonMeshDraw` (the drawer), `SolomonModelsConfig` (the CLIENT setting `visual.solomonModels`, file `nusmp-solomon-client.toml`), `textures/particle/solomon_model_atlas.png` (1024 x 1024, 39 material cells of 128 px) from `tools/gen_solomon_model_textures.py`, 23 preview scenes (`tools/vfx_preview/scenes.d/solomon_models.json`), `SolomonModelsTest`, this doc. |
+| NEW | `SolomonModels` (pure geometry: 9 static meshes, the poser), `SolomonMeshDraw` (the drawer), `SolomonModelsConfig` (the CLIENT setting `visual.solomonModels`, file `nusmp/nusmp-solomon-client.toml`), `textures/particle/solomon_model_atlas.png` (1024 x 1024, 39 material cells of 128 px) from `tools/gen_solomon_model_textures.py`, 23 preview scenes (`tools/vfx_preview/scenes.d/solomon_models.json`), `SolomonModelsTest`, this doc. |
 | REPLACED (only while the setting is on and the thing is near) | the flat PAGE / BOOK sheets of COPY and the book and drifting pages of REALM (become the 3D Grimoire), the flat chain strip of CHAIN (becomes 3D links and a sigil head), the flat hexagram-only look of MARK (a signet ring is added over the target), the flat rune sprite on one stream in five of CONVERGENCE (becomes a rune crystal), the falling-pillar light of PILLAR (a ring of six real pillars is added; the old light is kept but capped to 3 falling + 3 landing and 4 scars while the ring is drawn), and ERASURE (falling glass shards are added). |
 | KEPT | every older texture, every older draw call (they are the fallback), every duration, shape order, the 200-vertex budget of REALM, the pure `SolomonRules`, the server code, the Time Magic layer (untouched). With `solomonModels = false` the layer draws exactly what it drew before. |
 
@@ -33,7 +33,7 @@ How it is read in game:
 
 ## Setting
 
-`config/nusmp-solomon-client.toml`, `[visual] solomonModels = true` (CLIENT: it only changes how things look). Off = the flat sprites of the older versions. Mirrored into the pure `SolomonModels.enabled()`. Even with it on, a model is replaced by the flat sprite when the particle setting is at minimum (`ctx.detail < 0.5`), when it is further than 56 blocks (72 for the pillars) from the camera, or when it does not fit what is left of the activation budget.
+`config/nusmp/nusmp-solomon-client.toml`, `[visual] solomonModels = true` (CLIENT: it only changes how things look). Off = the flat sprites of the older versions. Mirrored into the pure `SolomonModels.enabled()`. Even with it on, a model is replaced by the flat sprite when the particle setting is at minimum (`ctx.detail < 0.5`), when it is further than 56 blocks (72 for the pillars) from the camera, or when it does not fit what is left of the activation budget.
 
 ## How it is drawn (and why it is cheap)
 

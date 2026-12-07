@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the one entry point of the core system (the bond sync, the loan of the weapon into the hand, the input handler and the dispatcher, the restrictions, the
- * experience rule, the item behaviour, the config {@code nusmp-heroweapon-server.toml}, the self-tests {@code hero.bond}, {@code hero.use}, {@code hero.rules}),
+ * experience rule, the item behaviour, the config {@code nusmp/nusmp-heroweapon-server.toml}, the self-tests {@code hero.bond}, {@code hero.use}, {@code hero.rules}),
  * called once from {@code HeroWeaponSystem.init} on both sides. It registers the core's own config file (so the shared start-up never needs a
  * {@code registerConfig} line for it), the four payloads on the mod bus, and the listeners of the bond, the loan, the fights and the restrictions on the game bus
  * (they ignore the client's copy of a player). Safe to call twice.

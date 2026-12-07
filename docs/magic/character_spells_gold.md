@@ -4,7 +4,7 @@ Owner request (phase 2): the character's grimoire shows the spells that characte
 
 Nothing here was seen in a game. What was run: the pure rules and the shipped files by JUnit (`charset.CharacterSetGoldTest` and the engine's own tests), the sources by scan tests, the type check against the API stubs. What the CI server smoke test will check in the real game: the self-test `magic.character_spells_gold`.
 
-The existing server switch `magic.characterSpellSets` (`nusmp-character-spells-server.toml`, default `true`) turns everything here back: `false` gives every grimoire the whole book and the mastery order, as before. The added pages stay locked to their character with the switch off.
+The existing server switch `magic.characterSpellSets` (`nusmp/nusmp-character-spells-server.toml`, default `true`) turns everything here back: `false` gives every grimoire the whole book and the mastery order, as before. The added pages stay locked to their character with the switch off.
 
 ## 1. NEW / REPLACED / KEPT
 

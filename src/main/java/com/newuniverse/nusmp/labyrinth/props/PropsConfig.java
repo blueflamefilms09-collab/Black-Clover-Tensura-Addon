@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.props;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the dungeon props, {@code nusmp-labyrinth-props-server.toml}, section {@code [props]}. Since the rooms were rebuilt (docs/labyrinth/rooms_rebuilt.md) the dungeon
+ * Why: server config of the dungeon props, {@code nusmp/nusmp-labyrinth-props-server.toml}, section {@code [props]}. Since the rooms were rebuilt (docs/labyrinth/rooms_rebuilt.md) the dungeon
  * places NO weapon racks and its armour stands are a rare prop instead of scenery: {@code armourStandRarity} is the chance, in percent, that a room where a stand makes sense (armoury,
  * barracks, guard post, training hall, treasure and vault rooms) holds ONE (0 = never; the stands the shipped templates carry are then dropped too), {@code armourStandFloorCap} the most a
  * floor may hold. The weapon rack itself (block, item, block entity, renderer, loot tables) stays registered and working, so racks in old worlds and racks a player crafts keep working; only

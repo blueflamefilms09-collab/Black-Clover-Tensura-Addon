@@ -20,7 +20,7 @@ The record (stacks, Severance hits, the immunity flag) lives in the skill instan
 
 ## Settings
 
-Server file `serverconfig/nusmp-adaptability-server.toml`, table `[adaptability]` (every number clamped again when read): `enabled`, `damage.damageReductionPerHit`, `damage.minimumDamageMultiplier`, `damage.maxStacksNormal`, `damage.maxStacksMastered`, `damage.severanceHitsForImmunity`, `learning.resistanceLearningMultiplier`, `learning.resistanceLearningMultiplierMastered`, `learning.globalMasteryIntervalTicks`, `learning.globalMasteryBonus`, `learning.globalMasteryBonusMastered`, `learning.maxSkillsPerPass`, `learning.adaptiveMasteryBaseBonus`, `learning.adaptiveMasteryMasteredBonus`, `learning.adaptiveMasteryMaxBonus`. `enabled = false` turns every effect off.
+Server file `serverconfig/nusmp/nusmp-adaptability-server.toml`, table `[adaptability]` (every number clamped again when read): `enabled`, `damage.damageReductionPerHit`, `damage.minimumDamageMultiplier`, `damage.maxStacksNormal`, `damage.maxStacksMastered`, `damage.severanceHitsForImmunity`, `learning.resistanceLearningMultiplier`, `learning.resistanceLearningMultiplierMastered`, `learning.globalMasteryIntervalTicks`, `learning.globalMasteryBonus`, `learning.globalMasteryBonusMastered`, `learning.maxSkillsPerPass`, `learning.adaptiveMasteryBaseBonus`, `learning.adaptiveMasteryMasteredBonus`, `learning.adaptiveMasteryMaxBonus`. `enabled = false` turns every effect off.
 
 ## Not in this release
 

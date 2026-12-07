@@ -61,7 +61,7 @@ over all 222 real templates, nearly all in low-ceilinged halls.
 
 ## 4. The switch
 
-`gen.clearance7` (server config `nusmp-labyrinth-mega-clearance-server.toml`, section `[gen]`), default `true`; `gen.clearance7Light` (default `true`): after a corridor or
+`gen.clearance7` (server config `nusmp/nusmp-labyrinth-mega-clearance-server.toml`, section `[gen]`), default `true`; `gen.clearance7Light` (default `true`): after a corridor or
 chamber was cut, invisible light blocks (level 12) every 4th block of its top row replace the hanging lanterns the cut removed, so the gloom clock still finds light.
 
 * The switch is read each time a piece is placed. A sector that is already finished is NOT changed by flipping it (turn it off, the cut doorways stay cut; turn it on,

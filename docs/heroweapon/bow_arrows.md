@@ -34,7 +34,7 @@ Cost of the choice: one new registered entity type (`anime_multiverse:hero_arrow
 - Client: `client/heroweapon/bow/HeroArrowRenderer` (vanilla arrow renderer plus the glow trail) and `BowArrowClient` (registration).
 - 13 arrow textures + `glow.png` (`textures/entity/bow_arrow/`, painted by `tools/gen_bow_arrow_textures.py`; preview sheet `docs/heroweapon/bow_arrows_previews/arrow_textures.png`).
 - Entity tag `data/minecraft/tags/entity_type/arrows.json`; lang key `entity.anime_multiverse.hero_arrow` (`tools/lang/bow_arrows.json`, merged with `tools/lang/merge_fragment.py`).
-- Server settings `[heroweapon.bow]`: `realArrows`, `maxArrowsPerPlayer`, `maxArrowsGlobal`, `magicShareScale` (file `nusmp-heroweapon-server.toml`).
+- Server settings `[heroweapon.bow]`: `realArrows`, `maxArrowsPerPlayer`, `maxArrowsGlobal`, `magicShareScale` (file `nusmp/nusmp-heroweapon-server.toml`).
 - Tests: `ArrowSplitTest`, `BowArrowFormsTest`, `BowArrowsSourceScanTest`; self-test `hero.bow.arrows`.
 
 **REPLACED (behaviour only, while `realArrows` is on; the old code is still in the files and runs when it is off)**
@@ -125,7 +125,7 @@ An armed arrow keeps the form's look and its magic share (the magic hit); the te
 - Arrow Squall: seven real arrows along the fan after the draw delay, 1.7 raw each.
 - Tradeoff: the old rain hit every foe in the circle for certain; real arrows can miss a foe that moves out from under them (the ring on the ground is still the warning).
 
-## Settings (server config `nusmp-heroweapon-server.toml`, section `[heroweapon.bow]`)
+## Settings (server config `nusmp/nusmp-heroweapon-server.toml`, section `[heroweapon.bow]`)
 
 | Key | Default | Meaning |
 |---|---|---|

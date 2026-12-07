@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Spirit of Darkness is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the server config
- * {@code nusmp-spiritdark-server.toml} ({@code magic.spiritDark}), the sound events (the synthesised cues and the spoken lines that exist), the game events and the CI self-test
+ * {@code nusmp/nusmp-spiritdark-server.toml} ({@code magic.spiritDark}), the sound events (the synthesised cues and the spoken lines that exist), the game events and the CI self-test
  * {@code magic.spirit_dark}. Safe to call twice. No keys since 3.0.0: the grimoire's spirit pages and /multiverse spirit call it (its handle is registered here). The prop painter is registered by the prop painter registry.
  */
 public final class SpiritDarkBoot {

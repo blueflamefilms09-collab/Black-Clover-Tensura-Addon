@@ -8,7 +8,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Why: where each player put each GUI is a taste, never the server's business, so it is a CLIENT config of its own, {@code nusmp-gui-layout-client.toml}: one short text per
+ * Why: where each player put each GUI is a taste, never the server's business, so it is a CLIENT config of its own, {@code nusmp/nusmp-gui-layout-client.toml}: one short text per
  * registered element in section {@code [elements]} (empty = never touched, see {@link GuiMoveLayout}) and the edit mode's own switches. The texts are parsed into the
  * elements ({@link Element#state}) ONCE, when the file loads or changes, so a frame never reads the config; a change made in edit mode updates the element at once and the
  * text, and the file is written when a drag ends or the screen closes, never per mouse move. Every reader answers its default while the file is not loaded yet (the first

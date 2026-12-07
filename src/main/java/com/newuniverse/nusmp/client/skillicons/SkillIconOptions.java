@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.skillicons;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the repainted skill icons: config/nusmp-skillicons-client.toml. {@code skillIcons.newStyle} (default true): the icons painted in the Tensura house style; false restores the icons of
+ * Client options of the repainted skill icons: config/nusmp/nusmp-skillicons-client.toml. {@code skillIcons.newStyle} (default true): the icons painted in the Tensura house style; false restores the icons of
  * 4.4.0 (textures/skill/classic/v440). {@code skillIcons.animate} (default true): the Ultimates play their short loop; false shows the still frame and nothing ticks. Both only change looks, so
  * they are CLIENT configs; the server never reads them.
  */

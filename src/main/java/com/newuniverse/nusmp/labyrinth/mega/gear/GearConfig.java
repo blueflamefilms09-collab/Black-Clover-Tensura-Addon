@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.gear;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the standard gear of the Mega-Dungeon, {@code world/serverconfig/nusmp-labyrinth-mega-gear-server.toml}, section {@code [gear]}.
+ * Why: server config of the standard gear of the Mega-Dungeon, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-gear-server.toml}, section {@code [gear]}.
  * Its own file (the pattern of {@code DndConfig}, {@code MegaConfig} and the faction layer's config) so this builder's switches never share a spec with
  * another builder's. These are the KNOBS of one server (how often each grade drops, how fast the mix shifts with depth, the Looting bonus, the ceiling of
  * the magic resistance); the SHAPES (curves, caps, items, enchantments) are data in {@code data/anime_multiverse/mega/gear/tables.json}. The defaults are read from

@@ -81,7 +81,7 @@ Anime-theme glass window built with the mod's toolkit (`UiPanel.panel / well / c
 
 | setting | file | type | default |
 |---|---|---|---|
-| `heroweapon.trackerShowNames` | `serverconfig/nusmp-heroweapon-server.toml` (the core's existing file, no new file, `ConfigFileNamesTest` unaffected) | server, boolean | `true` |
+| `heroweapon.trackerShowNames` | `serverconfig/nusmp/nusmp-heroweapon-server.toml` (the core's existing file, no new file, `ConfigFileNamesTest` unaffected) | server, boolean | `true` |
 
 It changes what the server sends (privacy), so it is a SERVER config, read through `HeroConfig.get` (default while not loaded). Nothing else is configurable: the gap (2 s), the refresh (10 s) and the caps are constants.
 

@@ -37,7 +37,7 @@ For every book the script rebuilds the list `GrimoireBook.familyAll()` returns a
 
 Visibility follows `charset.CharacterSetRegistry.hidden` (`charset/CharacterSetRegistry.java:100-110`): the BASIC grimoire hides every page after mode 0 that some character set marks `exclusive` or that
 `charset.BasicSignatures` reserves (the numbered Soul Corpse undead stay listed: `SoulCorpseAccess.alwaysListed`); a CHARACTER grimoire shows mode 0, the pages of his set and the pages reserved for him. Both are only in force while the
-server settings `magic.characterSpellSets` and `magic.basicBookHidesSignatures` (file `nusmp-character-spells-server.toml`) are true, which is the default.
+server settings `magic.characterSpellSets` and `magic.basicBookHidesSignatures` (file `nusmp/nusmp-character-spells-server.toml`) are true, which is the default.
 
 How it was verified (all offline):
 
@@ -70,7 +70,7 @@ The generated block shows every number; in words:
 ### 4.1 Page slots (`multiverse/MasteryPages.java`)
 
 * `MasteryPages.slots` (lines 36-41): `floor + floor(masteryFrac x (ceiling - floor))`, `+ contractBonus` with a spirit bond, a Spirit Lord skill, a five-leaf cover or a Forbidden pact (`hasContract`, 44-48), `min(..., cap)`.
-* Config (SERVER, file `nusmp-multiverse-server.toml`, section `[pages]`, `multiverse/MultiverseConfig.java:60-63`): `slotsFloor = 6` (1..64), `slotsCeiling = 12`, `slotsContractBonus = 4`, `slotsCap = 16`. So: **6 at the start,
+* Config (SERVER, file `nusmp/nusmp-multiverse-server.toml`, section `[pages]`, `multiverse/MultiverseConfig.java:60-63`): `slotsFloor = 6` (1..64), `slotsCeiling = 12`, `slotsContractBonus = 4`, `slotsCap = 16`. So: **6 at the start,
   12 at full mastery, 16 with a contract, 16 absolute.** Mode 0 and every open page count; only the Soul Corpse summons are slot-free (`SoulCorpseAccess.slotFree`).
 * `tryUnlock` (112-146): when the open pages reach the slots no further page opens (`full`, line 117-118); already open pages stay open. Pages are checked every 40 ticks (`p.tickCount % 40 == 7`, line 105), one page per check,
   in book order; a gated page is skipped and the next may still open.
@@ -157,7 +157,7 @@ through `GrimoireBook.getMagiculeCost` (`BalanceLaw.cost`, cover multiplier, `Ma
 
 | Limit | Where | Blocks | Proposed fix | Size |
 |---|---|---|---|---|
-| Page slots 6 -> 12, 16 with a contract | `MasteryPages.slots`, config `pages.slotsCeiling = 12`, `slotsCap = 16` | A 15-page grimoire can never have all pages open without a contract; with the contract 16 is just enough, a 19-page book is not | Defaults `slotsCeiling = 15`, `slotsCap = 19`; and because an existing `nusmp-multiverse-server.toml` keeps the old numbers, also let the code take `ceiling = max(configured ceiling, CharacterSets.visibleCount(inst, book))` and `cap = max(configured cap, ceiling + contractBonus)` | 3 lines in `MasteryPages.slots` |
+| Page slots 6 -> 12, 16 with a contract | `MasteryPages.slots`, config `pages.slotsCeiling = 12`, `slotsCap = 16` | A 15-page grimoire can never have all pages open without a contract; with the contract 16 is just enough, a 19-page book is not | Defaults `slotsCeiling = 15`, `slotsCap = 19`; and because an existing `nusmp/nusmp-multiverse-server.toml` keeps the old numbers, also let the code take `ceiling = max(configured ceiling, CharacterSets.visibleCount(inst, book))` and `cap = max(configured cap, ceiling + contractBonus)` | 3 lines in `MasteryPages.slots` |
 | Unlock mask = 32 family pages | `GrimoireBook.isUnlocked/unlock`, `GateTold` | **Fire needs 33** (24 + 9 shared pages) | A second int tag `Unlocked2` for modes 32-63 in `isUnlocked`, `unlock`, `ForbiddenMagic:103`, `ForbiddenBook:241`, `DiscoveryRules.unlockedModes`, `PageTier.mask`, `GateTold`; or, for Fire only, make some of its 18 hidden pages non-exclusive so fewer new pages are needed (owner decision, touches the character sets) | about 40 lines + tests |
 | Project budget 24 | 7 test assertions, `attribute_authoring_guide.md` | Wind 27, Painting 27, Dark 25 (and Fire 33) after the fix; every other book stays at or under 24 | Raise the assertions to 32 (and the guide), keep a 32 hard assertion | text only |
 | Armour policy `new_pages` | `ArmourPolicyTest` | every new page id fails the build until listed | list the ids (coordinator, one pass) | 1 line per magic |

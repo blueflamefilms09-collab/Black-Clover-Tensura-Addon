@@ -98,7 +98,7 @@ Almost every change has a setting that turns it off (server or client config), s
 ### 4.87.0: Rebirth
 - **Sigil of Rebirth:** erase your grimoire skills and your own grimoire items and go back to the Tower Wizard for a new magic type. Needs a second click to confirm.
 - **Sigil of the Second Book:** keep your first grimoire and take a second one of another magic type.
-- Own config file `nusmp-rebirth-server.toml` (cooldown, confirmation time, XP cost) and two crafting recipes.
+- Own config file `nusmp/nusmp-rebirth-server.toml` (cooldown, confirmation time, XP cost) and two crafting recipes.
 
 ### 4.86.0: Canon leaves, what each grimoire cover means
 - Every cover has a short meaning line in its tooltip and in the wizard result.
@@ -119,7 +119,7 @@ Almost every change has a setting that turns it off (server or client config), s
 - The Infinity Gauntlet and a new Nano Gauntlet hold up to six socketed stones with a synergy system.
 - A reworked Snap with a long cooldown and a toll, and a new staff that holds the Mind Stone.
 - New Vormir Altar block (off by default as a requirement).
-- Config `nusmp-stones-server.toml`, section `infinityStonesB`.
+- Config `nusmp/nusmp-stones-server.toml`, section `infinityStonesB`.
 
 ### 4.81.0: Grimoire revamp
 - A thicker 3D book made in Blender: layered cover, metal corners, rounded spine, ribbon, page block and a raised emblem plate per magic. Asta's tattered five-leaf has its own worn look.

@@ -188,7 +188,7 @@ At corruption 1000 the weapon takes over for **10 to 20 seconds** (a whole numbe
 
 ## 10. Config
 
-`nusmp-heroweapon-curse-server.toml` (registered in `CurseSystem.init`; every key a plain `define`/`defineInRange`, read through `CurseConfig.get`, which falls back to the default while the spec is not loaded;
+`nusmp/nusmp-heroweapon-curse-server.toml` (registered in `CurseSystem.init`; every key a plain `define`/`defineInRange`, read through `CurseConfig.get`, which falls back to the default while the spec is not loaded;
 the defaults are the `DEFAULT_` constants of `CurseTuning`, one source of truth with the tests). Section.key = default (range).
 
 | Key | Default | Range | Meaning |
@@ -230,7 +230,7 @@ the defaults are the `DEFAULT_` constants of `CurseTuning`, one source of truth 
 | `sins.gluttonyExhaust` `gluttonyFoodFloor` `gluttonyKillFood` `gluttonyKillHeal` `gluttonyBlocksXp` | 0.4 3 2 0.04 true | | Gluttony |
 | `sins.slothSlow` `slothAttackSlow` `slothLockTicks` | 0.20 0.15 30 | | Sloth |
 
-`nusmp-heroweapon-curse-client.toml` (each player): `curse.overlay`, `vignette`, `vignetteMax` (0.8, at most 0.92), `bar`, `barX` (6), `barBottom` (120: stacked just above the tallest the core's HUD panel gets, which sits at the bottom left: 92 pixels with five techniques listed, 103 with its repelled line too), `whispers`, `heartbeat`.
+`nusmp/nusmp-heroweapon-curse-client.toml` (each player): `curse.overlay`, `vignette`, `vignetteMax` (0.8, at most 0.92), `bar`, `barX` (6), `barBottom` (120: stacked just above the tallest the core's HUD panel gets, which sits at the bottom left: 92 pixels with five techniques listed, 103 with its repelled line too), `whispers`, `heartbeat`.
 
 ## 11. Commands (`/multiverse hero curse ...`, permission 2 unless said)
 

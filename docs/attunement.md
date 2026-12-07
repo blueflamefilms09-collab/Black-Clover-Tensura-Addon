@@ -3,7 +3,7 @@
 **Owner's ask (voice-typed, "James" = Djinns).** A meditation GUI to use several powers on top of each other (Djinns, Beast Wills, Devils, Spirits); these powers on par with King-class-or-above
 Ultimate skills in damage; powers whose elements clash (a fire Beast Will and an ice Djinn) reject each other.
 
-Code: `src/main/java/com/newuniverse/nusmp/attune/**` (common), `client/attune/**` (the screen). Config: `nusmp-attune-server.toml` (SERVER). Self-tests: `attune.rules`, `attune.player`
+Code: `src/main/java/com/newuniverse/nusmp/attune/**` (common), `client/attune/**` (the screen). Config: `nusmp/nusmp-attune-server.toml` (SERVER). Self-tests: `attune.rules`, `attune.player`
 (prefix `attune` on the smoke list). Tests: `AttuneRulesTest`, `AttuneSourceScanTest`. Lang: `tools/lang/attune.json` (merged into `en_us.json`).
 
 ## How a player uses it
@@ -74,7 +74,7 @@ The two hooks never multiply: `AttuneService.factor` aims at a total (`max` of t
 the blow (`PowerEvents.appliedFactor`, appended). Several powers out: the largest factor, never the product. Against a player the raised blow is held at the PvP hit cap (40 % of maximum health
 by default), never lowered below the blow itself.
 
-## Settings (`serverconfig/nusmp-attune-server.toml`, `[attune]`)
+## Settings (`serverconfig/nusmp/nusmp-attune-server.toml`, `[attune]`)
 
 `enabled` (true; **false = the old behaviour exactly**: `/meditate` only says it is off, no rejection, no suppression, no factor, no equip limit), `suppressClashes` (true), `slots` (2, 1 to 2; was 3, 1 to 4),
 `equipLimit` (true, 3.95.0; false = no limit, the 3.93.0 behaviour), `cooldownTicks` (600),

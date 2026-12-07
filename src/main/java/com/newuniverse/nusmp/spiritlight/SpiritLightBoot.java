@@ -6,7 +6,7 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Why: the Spirit of Light is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the server config {@code nusmp-spiritlight-server.toml}
+ * Why: the Spirit of Light is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the server config {@code nusmp/nusmp-spiritlight-server.toml}
  * ({@code magic.spiritLight}), its own sound events, the voice packet, its handle on the spirit control plane (no key since 3.0.0), the game events and the CI self-test {@code magic.spirit_light}. Safe to call twice. The client half (the voice player, the prop painters)
  * is {@code client.spiritlight.SpiritLightClient} and {@code client.prop.SpiritLightPropPainter}, called from the client block of the constructor and the prop painter registry.
  */

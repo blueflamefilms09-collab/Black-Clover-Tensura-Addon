@@ -128,8 +128,8 @@ comes back after a restart); inside the arena: allowed; carries `nusmp_arena_ok`
 
 ## Config
 
-`nusmp-lucius-arena-server.toml` (new, `ArenaConfig`; the lead registers it): `luciusArenaOnly` (true), `luciusArenaCooldownMinutes` (20, 1 to 1440).
-`nusmp-lucius-god-server.toml` (existing): new `luciusDifficulty` (0.8, 0.5 to 1.5); new defaults `luciusAuraRadius` 14, `luciusStarvationPctPerSec` 0.5, `luciusStarvationPulsePct` 3, `luciusMirrorPct` 3 (cap 25).
+`nusmp/nusmp-lucius-arena-server.toml` (new, `ArenaConfig`; the lead registers it): `luciusArenaOnly` (true), `luciusArenaCooldownMinutes` (20, 1 to 1440).
+`nusmp/nusmp-lucius-god-server.toml` (existing): new `luciusDifficulty` (0.8, 0.5 to 1.5); new defaults `luciusAuraRadius` 14, `luciusStarvationPctPerSec` 0.5, `luciusStarvationPulsePct` 3, `luciusMirrorPct` 3 (cap 25).
 
 ## Unverified in the game
 

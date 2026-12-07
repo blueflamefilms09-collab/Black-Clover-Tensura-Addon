@@ -7,7 +7,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 
 /**
  * Why: the one entry point of the map-mod compatibility (docs/compat/maps.md), so the mod class gains a single line. It registers the server config
- * ({@code nusmp-compat-maps-server.toml}), the FTB Chunks start-up check and the operators' login warning, the clearing of the rate limiter when a server stops, and the
+ * ({@code nusmp/nusmp-compat-maps-server.toml}), the FTB Chunks start-up check and the operators' login warning, the clearing of the rate limiter when a server stops, and the
  * self-test {@code compat.maps}. The client config is registered by the client part of the mod class. Soft by design: nothing here references a map mod's classes.
  */
 public final class MapsCompat {

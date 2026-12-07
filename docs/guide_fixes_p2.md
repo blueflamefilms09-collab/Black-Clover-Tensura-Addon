@@ -42,7 +42,7 @@ Numbers are the Part 0 §0.5 list (Part 4 §5 numbers them one higher from #7 on
 ## 4. Quenched (Tensura No Index): Telesma and Malice
 
 Checked: no Quenched / Tensura No Index jar, source or API is in the repo, the worktree, the gradle caches or the uploads (only `tools/compat/multiverse_x_tensura_no_index/` data and `known_ids.json`, which list items and entities). So no
-class of that mod is touched and nothing is hard-wired. The stub is replaced by a data-driven bridge (`labyrinth/mega/cores/QuenchedBridge`, rules in the pure `QuenchedRules`), SERVER file `nusmp-boss-cores-server.toml`, section `bossCores.quenched`:
+class of that mod is touched and nothing is hard-wired. The stub is replaced by a data-driven bridge (`labyrinth/mega/cores/QuenchedBridge`, rules in the pure `QuenchedRules`), SERVER file `nusmp/nusmp-boss-cores-server.toml`, section `bossCores.quenched`:
 
 | Setting | Default | Meaning |
 |---|---|---|
@@ -69,7 +69,7 @@ through `bl_lib.py`, then add them to the worn-model library and keep the vanill
 | `[ultimateClasses]` | `flatCosts` (existing) | false | true = the flat price for the NUSkill family AND the two legacy grimoire families |
 | `[guide_fixes]` | `grimoireCastEvent` | true | false = the old direct calls in `castPage`, no event |
 | `[guide_fixes]` | `markDirtyOnlyOnChange` | true | false = a sync every held tick / every AMP set |
-| `nusmp-boss-cores-server.toml` `[bossCores.quenched]` | `bridge`, `telesmaCommand`, `maliceCommand`, `telesmaPerEp`, `malicePerEp`, `maxPerKill` | off / blank / 0 / 1000 | the old stub (nothing happens) |
+| `nusmp/nusmp-boss-cores-server.toml` `[bossCores.quenched]` | `bridge`, `telesmaCommand`, `maliceCommand`, `telesmaPerEp`, `malicePerEp`, `maxPerKill` | off / blank / 0 / 1000 | the old stub (nothing happens) |
 
 ## Worst-case cost (rule 11)
 

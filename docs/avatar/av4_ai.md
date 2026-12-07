@@ -161,7 +161,7 @@ adds the Soul-Bond Lock (cancels the roll, cures a betrayal, restores Tensura's 
 `INameEvolution` is deliberately not implemented (its defaults are unknown and would evolve the Avatar a second time). **Native EP sharing:** `calculateCompanionEP` does not exist; the Avatar's EP lives in Tensura's `ExistenceStorage`
 (`EnergyHelper`), written from the D&D scores at creation and evolution, so Tensura reads it natively.
 
-## Config (own spec `nusmp-avatar-ai-server.toml`, section `avatar`; already registered in `NUSMP.java`)
+## Config (own spec `nusmp/nusmp-avatar-ai-server.toml`, section `avatar`; already registered in `NUSMP.java`)
 New keys of the rebuild (the older chatter / cast / Yandere keys are unchanged except `frenzyHealthBurnPerCast`, whose text now says what it does):
 | Key | Default | Meaning |
 |---|---|---|

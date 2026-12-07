@@ -88,7 +88,7 @@ Every relic has: its own full model (2 to 4 files), a LOD model, a held model, a
 * **Skins** `assets/anime_multiverse/textures/relic_worn/god/<id>.png` and `<id>_glow.png`: 8x8 cells of 64 texels; the material library is height-field lit (bevels, ambient occlusion, wear), tileable on a 48 texel period with a gutter; the albedo is grey and tinted by the relic's palette slots like the old atlas, the glow map is drawn additive in the glow colour.
 * **Catalog** `assets/anime_multiverse/visual_upgrade/catalog.txt`: `up <id> <pieces>` (worn), `lod <id> <pieces>`, `held <id> <pieces>`. The old `relic_worn/catalog.txt` is untouched, so the flag fallback is just not reading the new catalog.
 * **Effect tables** `assets/anime_multiverse/visual_upgrade/<id>.json`: ambient layers (kinds motes, ring, orbit, line, trail, ground) and act visuals. Read by `relics/upgrade/UpgradeFxData` (pure, tested), played by `client/relics/fx/UpgradeFxClient` (ambient) and `relics/upgrade/UpgradeActFx` (acts).
-* **Flag** `visual.upgrade` in `config/nusmp-visual-charms-client.toml` (default true; since the 1.106.0 merge the one switch of both upgrade slices, read through `RelicFxOptions.upgrade()`). Off: every relic returns to the 1.101 models, nothing new is drawn or spawned. Takes effect after a resource reload (F3+T) or relog.
+* **Flag** `visual.upgrade` in `config/nusmp/nusmp-visual-charms-client.toml` (default true; since the 1.106.0 merge the one switch of both upgrade slices, read through `RelicFxOptions.upgrade()`). Off: every relic returns to the 1.101 models, nothing new is drawn or spawned. Takes effect after a resource reload (F3+T) or relog.
 
 ## Performance guard (the 1.99.0 pass is not undone)
 

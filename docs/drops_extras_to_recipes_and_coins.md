@@ -17,7 +17,7 @@ Data drops (`boss_drops/*.json`: 23 bosses, `loot/roster.json`, `loot_table/**`,
 | relics, Beast Will / Mana / Socket cores, Luck armour roll, chest tables | drop | KEPT (not extras: separate systems; the owner may ask to change them) |
 
 ## The setting
-`nusmp-labyrinth-loot-server.toml`, `[loot] extrasAsCoins = true`. False restores the old drops. Value of one replaced roll in bronze coins (100 bronze = 1 silver): food `12 + 8 * band`, gear `(60 + 20 * band) * rarity sell factor`, band 0..20, see `ExtraDropRules`. If Tensura's coin items are missing the item drops as before.
+`nusmp/nusmp-labyrinth-loot-server.toml`, `[loot] extrasAsCoins = true`. False restores the old drops. Value of one replaced roll in bronze coins (100 bronze = 1 silver): food `12 + 8 * band`, gear `(60 + 20 * band) * rarity sell factor`, band 0..20, see `ExtraDropRules`. If Tensura's coin items are missing the item drops as before.
 
 ## Cost (rule 11)
 Server only, on a kill by a player that already rolled the table: no new entities beyond the existing stacks, at most 4 coin stacks per kill, no tick work, no packet.

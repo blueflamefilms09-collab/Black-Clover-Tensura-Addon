@@ -22,7 +22,7 @@ Trigger: state COMBAT, an eligible `ServerPlayer` target in the same level, 3 to
 
 ## Settings
 
-- `lightDeathNoteLethal` (SERVER config, `nusmp-arc-server.toml`, default true). False = the scene still plays but ends in a harmless joke.
+- `lightDeathNoteLethal` (SERVER config, `nusmp/nusmp-arc-server.toml`, default true). False = the scene still plays but ends in a harmless joke.
 - Existing: `tierBosses`, `tierBossMax`. Nothing is a client config (the cinematic has no switch of its own; it follows the normal client rules).
 
 ## Look and the skin swap path

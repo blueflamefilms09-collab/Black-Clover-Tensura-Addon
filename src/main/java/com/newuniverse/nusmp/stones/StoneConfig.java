@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: whether the Infinity Stone slot exists, what EP it asks for, how long a holder may be away and what happens to a stone at death change gameplay, so they are SERVER settings
- * ({@code nusmp-stones-server.toml}, registered by {@link StoneBoot}). {@code enabled = false} restores the Wave 30 stones exactly as they were (carried, no gate, no slot acts, no passives, no
+ * ({@code nusmp/nusmp-stones-server.toml}, registered by {@link StoneBoot}). {@code enabled = false} restores the Wave 30 stones exactly as they were (carried, no gate, no slot acts, no passives, no
  * container rule, no away rule).
  */
 public final class StoneConfig {

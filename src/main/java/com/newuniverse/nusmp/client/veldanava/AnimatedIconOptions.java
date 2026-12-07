@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.veldanava;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client option of the Ultimate skill icons: config/nusmp-icons-client.toml, key {@code icons.ultimateStyle}. ANIMATED (default): the new painted, animated icons everywhere (skill lists and the
+ * Client option of the Ultimate skill icons: config/nusmp/nusmp-icons-client.toml, key {@code icons.ultimateStyle}. ANIMATED (default): the new painted, animated icons everywhere (skill lists and the
  * Will of the Creator cards); STILL: the new art as one still frame, no ticking texture; CLASSIC: the pre-3.17.0 32 px sprites (Sandalphon, Israfil, Jibril; Solomon and Hercules had none, so they show the still).
  * It only changes how the icons look, so it is a CLIENT config; the server never reads it.
  */

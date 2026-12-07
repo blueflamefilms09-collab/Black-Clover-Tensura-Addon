@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 /**
  * Why: the pure half of the Black Sword Greed / devil-hit look ({@link GreedLayer}, {@link GreedDevilHits}): the texture list the generator ({@code tools/gen_greed_vfx_textures.py}) makes and the asset test
- * pins, and the two client switches {@code greed.classicVfx} / {@code devil.classicVfx} ({@code nusmp-greed-devil-vfx-client.toml}, mirrored here by {@code GreedVfxConfig}). No game type, so the asset test
+ * pins, and the two client switches {@code greed.classicVfx} / {@code devil.classicVfx} ({@code nusmp/nusmp-greed-devil-vfx-client.toml}, mirrored here by {@code GreedVfxConfig}). No game type, so the asset test
  * and the headless preview read it without Minecraft.
  */
 public final class GreedVfx {

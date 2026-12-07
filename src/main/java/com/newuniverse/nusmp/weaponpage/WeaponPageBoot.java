@@ -8,7 +8,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 /**
  * Why: the Weapon page of the Codex (docs/ui_weapon_page.md) is one small feature with one entry point, the single line the mod constructor calls: it registers the two packets, drops a player's page bookkeeping
  * at logout and everything at server stop, and registers the CI self-tests {@code weaponpage.rules} and {@code weaponpage.world}. It registers no config (the one setting, {@code weaponpage.show}, is a client
- * setting added to {@code nusmp-multiverse-client.toml}) and no tick handler. Safe to call twice. The client half is {@code client.weaponpage.WeaponPageClient}.
+ * setting added to {@code nusmp/nusmp-multiverse-client.toml}) and no tick handler. Safe to call twice. The client half is {@code client.weaponpage.WeaponPageClient}.
  */
 public final class WeaponPageBoot {
     private WeaponPageBoot() {}

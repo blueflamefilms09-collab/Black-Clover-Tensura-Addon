@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.eco;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the faction layer of the Mega-Dungeon (turf wars and faction drops), {@code world/serverconfig/nusmp-labyrinth-mega-eco-server.toml},
+ * Why: server config of the faction layer of the Mega-Dungeon (turf wars and faction drops), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-eco-server.toml},
  * section {@code [eco]}. Its own file (the pattern of {@code DndConfig} and {@code MegaConfig}) so this builder's switches never share a spec with
  * another builder's, and a server owner can turn the quarrels off without touching the economy. Every value is a plain {@code define} /
  * {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through

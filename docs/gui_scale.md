@@ -12,7 +12,7 @@ The screen has a global slider (50% to 200%, steps of 5%), "Fit to window", "HUD
 global value). Values apply at once and are saved when the screen closes. The preview on the right (shown when the window is wide enough) draws the
 box of the selected GUI at the asked and at the shown size inside a miniature window.
 
-## Config: `nusmp-gui-client.toml`
+## Config: `nusmp/nusmp-gui-client.toml`
 
 | key | meaning |
 |---|---|

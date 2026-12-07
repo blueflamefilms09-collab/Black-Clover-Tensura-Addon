@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: Soul Corpse Magic raises bodies, revives players and lasts for minutes, so every number that sets how much power it hands out
- * must be a server switch an admin can turn down without a rebuild. Own spec file ({@code nusmp-corpse-server.toml}, SERVER); the lead
+ * must be a server switch an admin can turn down without a rebuild. Own spec file ({@code nusmp/nusmp-corpse-server.toml}, SERVER); the lead
  * registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, CorpseConfig.SPEC, "nusmp/nusmp-corpse-server.toml")}. Plain
  * {@code define} / {@code defineInRange} only. Reads fall back to the defaults before the config is loaded (a spec value throws until
  * then), so the rules hold from the first tick.

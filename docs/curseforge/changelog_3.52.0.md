@@ -3,7 +3,7 @@
 This file covers everything since the last CurseForge upload (3.48.0): 3.49.0 to 3.52.0.
 
 **New**
-- 24 rank Mana Cores: ranks E, D, C, B, A, AA, S, SS, each as Standard, Beast and Ancient. Real 3D orbs in hand. Press = right-click, Crouch + Press = shift + right-click; passives work while the core is held. Drops from wild kills, pocket-rift clears and vaults. Admin: `/manacore give|list`, config `nusmp-manacore-server.toml`.
+- 24 rank Mana Cores: ranks E, D, C, B, A, AA, S, SS, each as Standard, Beast and Ancient. Real 3D orbs in hand. Press = right-click, Crouch + Press = shift + right-click; passives work while the core is held. Drops from wild kills, pocket-rift clears and vaults. Admin: `/manacore give|list`, config `nusmp/nusmp-manacore-server.toml`.
 - SS Ancient core "World Line Core / Dragon Fragment": World of Still Seconds (75,000 MP, 10 s freeze, players max 3 s, bosses 1 s) and Last Second of Creation (120,000 MP, 30 s countdown, 600 s cooldown).
 - All eight beast cores (E to SS) now use the Beast Will system (Acquire / Integrate, assimilation, mastery, strain). Four new wills: Ridge-Wolf, Crested Boar, Wind-Skimmer Raptor, Flame-Serpent (only from their cores). Beast cores A and up plug into it too, with a new Thunder-Fang Chimera will.
 - Beast Will page inside the Multiverse status menu: will, bars, abilities with cooldowns, Acquire / Integrate / Swap buttons. The absorb question opens inside the menu. No extra screens on your HUD.

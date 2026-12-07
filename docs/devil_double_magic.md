@@ -44,7 +44,7 @@ State: `DevilHolders` SavedData, one row per devil (holder UUID, since when, las
 
 A devil that is held can only be called by another player if one condition frees it:
 
-| condition | setting (`serverconfig/nusmp-devil-dual-server.toml`, `devilDual.oneOfOne.*`) | default |
+| condition | setting (`serverconfig/nusmp/nusmp-devil-dual-server.toml`, `devilDual.oneOfOne.*`) | default |
 |---|---|---|
 | Death lapse: the holder died and has not let the devil in again for N in-game hours | `graceHours` (0 = never lapses) | 72 |
 | Absent lapse: the holder was not on the server for N real days | `absentDays` (0 = never) | 30 |

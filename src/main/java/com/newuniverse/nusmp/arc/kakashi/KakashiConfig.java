@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.kakashi;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the settings of the Kakashi Hatake boss, {@code nusmp-kakashi-boss-server.toml}, section {@code [kakashi_boss]}. All of them change gameplay, so they are SERVER settings (rule 9).
+ * Why: the settings of the Kakashi Hatake boss, {@code nusmp/nusmp-kakashi-boss-server.toml}, section {@code [kakashi_boss]}. All of them change gameplay, so they are SERVER settings (rule 9).
  * Every value is a plain {@code define} / {@code defineInRange} and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet. The three "technique"
  * switches (Kamui, Susanoo, Sharingan copy) turn the strongest parts of his kit off one by one, so a server that finds him too hard can take them away without disabling him.
  */

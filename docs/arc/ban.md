@@ -102,7 +102,7 @@ Tensura damage (`heart_eat`, `energy_drain`, `water_elemental`).
 
 ## 5. Config and quest keys
 
-`[sdsa]` in `nusmp-arc-sdsa-server.toml`: `banFountain` true, `banFountainLives` 3 (1 to 3; 1 means he never rises), `banSnatchCapPercent` 30 (5 to 60). Quest hook keys:
+`[sdsa]` in `nusmp/nusmp-arc-sdsa-server.toml`: `banFountain` true, `banFountainLives` 3 (1 to 3; 1 means he never rises), `banSnatchCapPercent` 30 (5 to 60). Quest hook keys:
 `sds.fountain_cut` (the player's blow cut the Fountain during a window), `sds.snatch_retaken` (the player wrenched their strength back).
 
 ## 6. The model (art kit, `tools/arc/char_ban.py`)

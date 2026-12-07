@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.music;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: how the themed dungeon music sounds is a taste, not a rule of the game, so it is a CLIENT config ({@code nusmp-music-client.toml}, section {@code [music]}):
+ * Why: how the themed dungeon music sounds is a taste, not a rule of the game, so it is a CLIENT config ({@code nusmp/nusmp-music-client.toml}, section {@code [music]}):
  * {@code themed} is the master switch (off = the vanilla music plays as before and none of this runs), {@code themedVolume} scales the themed music on top of the vanilla
  * music volume slider (the tracks play in the MUSIC sound category, so the slider already applies; this is a second, mod-only knob), {@code fadeSeconds} and
  * {@code cooldownSeconds} shape the cross-fade ({@link com.newuniverse.nusmp.audio.music.MusicDirector.Params}), {@code stopVanilla} says whether the vanilla music is silenced while

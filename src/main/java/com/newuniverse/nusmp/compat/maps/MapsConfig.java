@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.compat.maps;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the server side of the map-mod compatibility, {@code world/serverconfig/nusmp-compat-maps-server.toml}, section {@code [compat.maps]}. Client independent: the server
+ * Why: the server side of the map-mod compatibility, {@code world/serverconfig/nusmp/nusmp-compat-maps-server.toml}, section {@code [compat.maps]}. Client independent: the server
  * cannot know which map mod a client has, so the only switches are whether it prints waypoint lines at all, in which formats, and how often. Every reader goes through
  * {@link #get}, which answers the default while the spec is not loaded (a unit test, the first ticks).
  */

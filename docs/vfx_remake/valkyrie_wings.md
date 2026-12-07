@@ -88,7 +88,7 @@ asymmetrically, ours are symmetric; the manga armour is segmented plate, ours re
   one captured `PoseStack.Pose` per bone (body, head, arms, legs, two wing hinges), pass by pass draw, a mirrored second copy of paired pieces; only wing vertices do per-frame maths.
 * **Hook.** `ModeArmorLayer.render0` already has `if (ModeArmorWindV2.active(mode))` before its `switch`: add the same line for `ModeArmor.Mode.VALKYRIE`; the old `ModeArmorLayer.valkyrie()` stays as CLASSIC.
   In the Spirit Dive, `SpiritDivePieces.WATER_VALKYRIE` / `WATER_SAINT` (`water:wing_*`, `helm`, `halo`, `saint_wing_*`) would be skipped through a `replacesAuraPieces`-style check while the layer is on.
-* **Settings (CLIENT config, `nusmp-modearmor-client.toml`, appended next to `windLook`).** `modeArmor.valkyrieLook` = `V2` or `CLASSIC` (CLASSIC restores the old overlay); `modeArmor.valkyrieForm` =
+* **Settings (CLIENT config, `nusmp/nusmp-modearmor-client.toml`, appended next to `windLook`).** `modeArmor.valkyrieLook` = `V2` or `CLASSIC` (CLASSIC restores the old overlay); `modeArmor.valkyrieForm` =
   `VALKYRIE` or `SAINT` (which look V2 draws; the server-side mode / form decides who wears it, a Saint dive could force SAINT). Only changes what this client draws (rule 9).
 * **First-person gauntlets (decision 4 = yes).** The entity layer is not drawn for the local player in first person. A client-only hook is needed: NeoForge `RenderArmEvent` (fired when the first-person
   arm is drawn; the name and signature must be checked against the NeoForge version at wiring) or `RenderHandEvent`, drawing only the right-arm pieces (`sleeve`, `shoulder`, `cuff`, `arm_veil`) with the event's

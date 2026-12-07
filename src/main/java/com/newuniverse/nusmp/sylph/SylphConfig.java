@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the Sylph applies ({@code magic.sylph}, default true; false = Yuno's wind pages leave the caster the old way, there is no link and no powered form, and the
  * exclusive Sylph Spirit Lord keeps the older fairy look) and how many Sylphs may exist across the whole server at once. These change gameplay, so they are SERVER settings (NeoForge sends a server
- * config to the clients, so the Spirit Lord's renderer reads the same switch). File: nusmp-sylph-server.toml (registered by {@link SylphBoot}).
+ * config to the clients, so the Spirit Lord's renderer reads the same switch). File: nusmp/nusmp-sylph-server.toml (registered by {@link SylphBoot}).
  */
 public final class SylphConfig {
     public static final ModConfigSpec SPEC;

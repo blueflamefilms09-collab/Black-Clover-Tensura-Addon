@@ -22,7 +22,7 @@ view" of "Space-Time Fracture Rift Engine". Lang fragment: `tools/lang/weapon_ra
 | KEPT | every template NBT file (not one was rewritten), the armour stands they carry (they are what the flag turns back on), the generator scripts (`mega_lib.armor_stand`), `SectorPlacer.clearDecor` (it still clears stands and frames on a repair), every existing rift look (the lens, the rim, the arcs, the glow, the mega-rare core: the shards and the parallax layers are drawn in addition) |
 
 Appended one-liners in shared files: `labyrinth/mega/MegaSystem.java` (two lines: `PropsRegistry.init` and `PropsRegistry.register`),
-`NUSMP.java` (one `registerConfig` line for `nusmp-labyrinth-props-server.toml`), `client/labyrinth/LabyrinthClient.java` (one line: `PropsClient.init`).
+`NUSMP.java` (one `registerConfig` line for `nusmp/nusmp-labyrinth-props-server.toml`), `client/labyrinth/LabyrinthClient.java` (one line: `PropsClient.init`).
 Edited in my own lane: `DimensionalRiftRenderer` (3 additions: the parallax call, the shards call, two locals for the camera), `MegaRiftRenderer` (1 call).
 Nothing in `labyrinth/mega/arch` or `labyrinth/mega/gen` was touched (there are no armour-stand entries in Java templates: they are NBT files, see below).
 

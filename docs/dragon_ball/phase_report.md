@@ -16,7 +16,7 @@ Version, CHANGELOG and push are left to the coordinator (as asked). Lang is in `
 
 ## NEW / REPLACED / KEPT (rule 5)
 
-NEW: `SaiyanNet2`, `SaiyanPhaseRules`, `SaiyanRaceRules`, `SaiyanRitualRules` (pure), `SaiyanPhaseConfig` (`nusmp-saiyan-phase2-server.toml`), `SaiyanTechniques4`, `SaiyanDamage`, `SaiyanRace`, `SaiyanRitual`,
+NEW: `SaiyanNet2`, `SaiyanPhaseRules`, `SaiyanRaceRules`, `SaiyanRitualRules` (pure), `SaiyanPhaseConfig` (`nusmp/nusmp-saiyan-phase2-server.toml`), `SaiyanTechniques4`, `SaiyanDamage`, `SaiyanRace`, `SaiyanRitual`,
 `SaiyanPhaseSelfTests` (`db.phase2.rules|race|player`, `saiyan.t3.rules|player`), `vfx/client/layer/GiantAvatarLayer`, `VfxShape.GIANT_AVATAR` (appended after `SKILL_SIGIL`), four client keys, `tools/lang/db_phase2.json`, tests `SaiyanPhaseRulesTest`, `SaiyanPhaseSourceScanTest`, this report.
 Smoke list: `db.phase2,saiyan.t3,` inserted right after `saiyan.kivfx,` in `.github/workflows/smoke.yml`.
 

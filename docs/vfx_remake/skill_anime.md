@@ -82,7 +82,7 @@ in the session network settings.
 
 ## The classic setting
 
-`config/nusmp-skill-anime-vfx-client.toml`, `skills.classicVfx`, CLIENT (looks only), default `false`. `true` makes the nine `SKILL_*` shapes draw nothing, so
+`config/nusmp/nusmp-skill-anime-vfx-client.toml`, `skills.classicVfx`, CLIENT (looks only), default `false`. `true` makes the nine `SKILL_*` shapes draw nothing, so
 the player sees exactly the 3.98.0 look. The server always sends both the new shapes and the old effects; nothing on the server was removed. The value is
 mirrored into `SkillAnimeVfx` when the file loads or reloads. `ConfigFileNamesTest` sees the new literal file name.
 

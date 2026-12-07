@@ -33,7 +33,7 @@ forge sound (`book/SpiritDiveForge`, `SpiritDiveSound`), the look option `look =
 
 ## 3. The look option and the tiers
 
-* `nusmp-spiritdive-client.toml`, `spiritDive.look = DJINN` (default), `V2` (the remake of 3.0.0, untouched) or `CLASSIC` (1.99, untouched). The old key `spiritDive.classicLook = true` still wins and means CLASSIC.
+* `nusmp/nusmp-spiritdive-client.toml`, `spiritDive.look = DJINN` (default), `V2` (the remake of 3.0.0, untouched) or `CLASSIC` (1.99, untouched). The old key `spiritDive.classicLook = true` still wins and means CLASSIC.
 * The server entry point is untouched: `GrimoireBook.spiritDive`, `SpiritDiveForm.look`, `gradeOf`, the style number (element + 4 * stage + 16 * grade), the server config `spiritDive.characterTier`. The grade picks the tier exactly as before
   (`SpiritDiveTier.gradeFor`, `CharacterSpells.characterOf`): Yuno's grimoire on Wind, Fuegoleon's on Fire, Noelle's on Water earn the character set; everyone else the standard set; Earth always the standard set.
 * The client draws the character set only for the nearest `SpiritDiveTier.CHARACTER_PER_FRAME` = 3 dives of a frame (`SpiritDiveFrame.admitCharacter`), within 48 blocks, and when `spiritDive.characterEffects` is on;
@@ -110,11 +110,11 @@ smallest **2856 quads = 11,424 vertices** (`u_marchosias`); the shared rigs go u
 
 | File | Key | Default | Effect |
 |---|---|---|---|
-| `nusmp-spiritdive-client.toml` (CLIENT) | `spiritDive.look` | `DJINN` | `DJINN`, `V2` or `CLASSIC` |
+| `nusmp/nusmp-spiritdive-client.toml` (CLIENT) | `spiritDive.look` | `DJINN` | `DJINN`, `V2` or `CLASSIC` |
 | | `spiritDive.classicLook` | false | kept from 3.0.0: true is CLASSIC and wins over `look` |
 | | `spiritDive.characterEffects` | true | false: every dive is drawn as the standard set |
 | | `spiritDive.particles` | true | the particle trail |
-| `nusmp-spiritdive-server.toml` (SERVER) | `spiritDive.forgeSound` | true | false: the dive is silent |
+| `nusmp/nusmp-spiritdive-server.toml` (SERVER) | `spiritDive.forgeSound` | true | false: the dive is silent |
 | | `spiritDive.characterTier`, `spiritDive.fuegoleonArm` | true | unchanged |
 
 ## 9. What each part is tested by

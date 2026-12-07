@@ -8,7 +8,7 @@ import java.util.Map;
 /**
  * Why: the server owner decides whether Shishou exists at all ({@code relic.shishouEnabled}, default true: false = nothing spawns, the item is inert, nothing is cast), whether he may speak
  * ({@code relic.shishouVoice}), how rare his natural appearance is, every number that changes combat, and a switch per skill ({@code [skills]}, default true). These change gameplay, so they are SERVER
- * settings. File: nusmp-shishou-server.toml (registered by {@link ShishouBoot}); nothing of Shishou changes only looks, so there is no client config.
+ * settings. File: nusmp/nusmp-shishou-server.toml (registered by {@link ShishouBoot}); nothing of Shishou changes only looks, so there is no client config.
  */
 public final class ShishouConfig {
     public static final ModConfigSpec SPEC;

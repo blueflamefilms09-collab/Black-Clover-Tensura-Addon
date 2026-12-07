@@ -182,7 +182,7 @@ The generic rooms (crypts, libraries, shrines, cisterns, labs, plazas, corridors
 ## 9. Server friendliness
 
 Everything is decided on the server at generation time. The new Java is common/server code (no client classes): `ServerSafetyTest` passes without a new entry in
-`docs/server_safe_allow.txt`. `gen.roomsRebuilt` changes gameplay (which structure is built) so it is a SERVER config in its own file `nusmp-labyrinth-mega-rooms-server.toml`;
+`docs/server_safe_allow.txt`. `gen.roomsRebuilt` changes gameplay (which structure is built) so it is a SERVER config in its own file `nusmp/nusmp-labyrinth-mega-rooms-server.toml`;
 the stand rarity and the cap are SERVER config keys of the props file. Per-sector state is keyed by the sector, per-piece state is a thread local scope set around one placement.
 
 ## 10. Tests and self-tests

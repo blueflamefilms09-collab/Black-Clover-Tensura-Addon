@@ -10,7 +10,7 @@ NEW (CLAUDE.md rule 5: nothing like it existed in the mod, so it is added next t
   `SinbadDjinn` (enum), `MagiCharacters` (roster entry, saga ALLIES, tier 3), `SinbadBosses` (registration + spawn gate),
   `SinbadBossConfig`, `SinbadBossEvents`, `SinbadBossCommand`, `SinbadBossSelfTests`.
 - Command `/multiverse sinbad_boss spawn [pos] | status | clear` (operators, level 2).
-- Server settings file `nusmp-sinbad-boss-server.toml`, section `[sinbad_boss]`: `enabled` (true) and `globalCap` (2, range 1..4).
+- Server settings file `nusmp/nusmp-sinbad-boss-server.toml`, section `[sinbad_boss]`: `enabled` (true) and `globalCap` (2, range 1..4).
 - Self-tests `sinbad.boss.data`, `sinbad.boss.spawn`, `sinbad.boss.cap` (smoke prefix `sinbad.boss`).
 - Pure tests `SinbadTableTest`, source-scan test `SinbadBossSourceScanTest`.
 - Lang key `entity.anime_multiverse.sinbad_boss` through the append-only fragment `tools/lang/sinbad_boss.json` and `tools/lang/merge_sinbad_boss.py`.
@@ -53,7 +53,7 @@ Passives: Magoi Manipulation (magic hits deal 75 percent), the "flow of destiny"
   server stop clears the live set; the locked spots, aim and equip are cleared when a fight ends (`onFightEnd`).
 - Caps: `globalCap` (default 2, up to 4) live Sinbads at a time and `enabled`, both checked in `SinbadBosses.gate(sl, at)`, which `ArcSpawner.summon` asks for the command, the egg and the arena.
   Arena clearance 24 blocks. The live set is a concurrent set of bosses, pruned on use.
-- Settings that change gameplay are SERVER config (`nusmp-sinbad-boss-server.toml`). There is no client setting.
+- Settings that change gameplay are SERVER config (`nusmp/nusmp-sinbad-boss-server.toml`). There is no client setting.
 - No client class is touched from common code (guarded by `SinbadBossSourceScanTest`).
 
 ## worst case (per Sinbad, bounded)
@@ -70,7 +70,7 @@ Passives: Magoi Manipulation (magic hits deal 75 percent), the "flow of destiny"
 
 ## Settings and smoke
 
-- `nusmp-sinbad-boss-server.toml`: `enabled`, `globalCap`.
+- `nusmp/nusmp-sinbad-boss-server.toml`: `enabled`, `globalCap`.
 - Smoke prefix to add to the CI list: `sinbad.boss` (keys `sinbad.boss.data`, `sinbad.boss.spawn`, `sinbad.boss.cap`).
 
 ## Names: wiki-sourced or invented

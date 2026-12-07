@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the Curse Series paints the player's own screen (a tint at the edges in the colour of the sin, a corruption bar, a whisper line, a heartbeat sound), and some
- * players find a tint tiring or want the bar somewhere else. This client-side file, {@code nusmp-heroweapon-curse-client.toml}, lets each player switch every part
+ * players find a tint tiring or want the bar somewhere else. This client-side file, {@code nusmp/nusmp-heroweapon-curse-client.toml}, lets each player switch every part
  * off and move the bar, without touching the server's rules. Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}) read through
  * {@link #get}, which answers the default while the file is not loaded yet.
  */

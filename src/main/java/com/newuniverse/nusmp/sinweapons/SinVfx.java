@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.sinweapons;
 /**
  * Why: the pure half of the Berserk weapon effects (docs/sin_weapons_abilities.md): what the ONE effect shape {@code VfxShape.SIN_WEAPON} carries and how the client reads it back. The server sends one packet per use
  * ({@link SinFx}); its power is {@code weapon * STYLES + style + 1} (a payload power of 0 would read as 1, so the +1), the layer ({@code vfx.client.layer.SinWeaponLayer}) decodes it here. No game type, so a test and the
- * headless preview read it without Minecraft. Also the client switch {@code classicVfx} (file {@code nusmp-sinweapons-vfx-client.toml}, mirrored by {@code vfx.client.SinWeaponVfxConfig}): true = the layer draws nothing.
+ * headless preview read it without Minecraft. Also the client switch {@code classicVfx} (file {@code nusmp/nusmp-sinweapons-vfx-client.toml}, mirrored by {@code vfx.client.SinWeaponVfxConfig}): true = the layer draws nothing.
  */
 public final class SinVfx {
     private SinVfx() {}

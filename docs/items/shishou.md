@@ -9,7 +9,7 @@ One sword per world. He starts as a wild flying sword that hunts and eats monste
 
 | | what |
 |---|---|
-| NEW | everything about Shishou: item `anime_multiverse:shishou`, entity `anime_multiverse:shishou`, effect `anime_multiverse:black_flame`, data components `shishou_owner`, `shishou_token`, `shishou_level`, the saved data `nusmp_shishou`, the 31-skill table, the keys H / J / K (REPLACED in 2.1.0 by the Tensura skill, see "Update 2.1.0"), the HUD, the command `/multiverse shishou ...` (2.1.0 adds `cast <ability>` and `throw` for the wielder), the 3D mesh and skins, the animation file and the far proxy model, the voice pipeline, the franchise `Reincarnated as a Sword` (2 engravings), the server config `nusmp-shishou-server.toml` |
+| NEW | everything about Shishou: item `anime_multiverse:shishou`, entity `anime_multiverse:shishou`, effect `anime_multiverse:black_flame`, data components `shishou_owner`, `shishou_token`, `shishou_level`, the saved data `nusmp_shishou`, the 31-skill table, the keys H / J / K (REPLACED in 2.1.0 by the Tensura skill, see "Update 2.1.0"), the HUD, the command `/multiverse shishou ...` (2.1.0 adds `cast <ability>` and `throw` for the wielder), the 3D mesh and skins, the animation file and the far proxy model, the voice pipeline, the franchise `Reincarnated as a Sword` (2 engravings), the server config `nusmp/nusmp-shishou-server.toml` |
 | REPLACED | nothing. No existing item, skill, model or page was swapped out or removed |
 | KEPT | everything else. Shared files only got appended lines (listed in the report): the mod constructor, the command root, the weapon renderer list, `WeaponEngravings`, the creative tab, `GuiMoveRegistry`, `VoiceCatalog`, the weapon-class tables, the Better Combat manifest, the franchise tables, the grip golden (regenerated) |
 
@@ -65,7 +65,7 @@ One sword per world. He starts as a wild flying sword that hunts and eats monste
 
 ## The 31 skills
 
-Every skill is decided on the server, has a SERVER config switch (`[skills]` in `nusmp-shishou-server.toml`, default on), uses the sword's mana, has a cooldown, and is capped. Absorbed skills have no level: Skill Eater steals them from monsters with a chance by monster (a bounded table: exact ids first, then keywords; `stealChancePercent` scales it).
+Every skill is decided on the server, has a SERVER config switch (`[skills]` in `nusmp/nusmp-shishou-server.toml`, default on), uses the sword's mana, has a cooldown, and is capped. Absorbed skills have no level: Skill Eater steals them from monsters with a chance by monster (a bounded table: exact ids first, then keywords; `stealChancePercent` scales it).
 
 | skill | kind | unlock | mana | cooldown (ticks) | effect |
 |---|---|---|---:|---:|---|
@@ -225,7 +225,7 @@ Changed existing tests: `ShishouProgressionTest` (the curve numbers 31 and 285 a
 - All state is decided on the server. The client draws and asks: one packet to the server (appraisal request: one id; the 2.0.0 key packet is gone, the skill system carries the presses), two to the client (state sync to the wielder only; the appraisal reply). Every packet validates its data and sender on the server and is rate limited per player.
 - Per-player state is keyed by UUID and dropped at logout, death, respawn, dimension change and server stop.
 - Common code names no client class (`ShishouSourceScanTest`); the client hooks are set by the client.
-- Config is one SERVER file, `nusmp-shishou-server.toml` (nothing of Shishou changes only looks, so no client config). Keys: `relic.shishouEnabled`, `relic.shishouVoice`, `relic.shishouFeed`, `wild.*` (2.1.0: `huntRadius`, `huntScanTicks`, `huntMaxExamined`, `chargeSpeedPercent`, `patrolToPlayers`), `progress.*` (`startLevel`, `expPercent`), `combat.*` (`damageScalePercent`), `minion.*`, `feed.*`, `skill.grantUltimateSkill`, `telepathy.*`, `sense.*`, `storage.rows`, `skills.<skill>`.
+- Config is one SERVER file, `nusmp/nusmp-shishou-server.toml` (nothing of Shishou changes only looks, so no client config). Keys: `relic.shishouEnabled`, `relic.shishouVoice`, `relic.shishouFeed`, `wild.*` (2.1.0: `huntRadius`, `huntScanTicks`, `huntMaxExamined`, `chargeSpeedPercent`, `patrolToPlayers`), `progress.*` (`startLevel`, `expPercent`), `combat.*` (`damageScalePercent`), `minion.*`, `feed.*`, `skill.grantUltimateSkill`, `telepathy.*`, `sense.*`, `storage.rows`, `skills.<skill>`.
 - The `/multiverse shishou` command: `spawn`, `status`, `reset`, `recover`, `level set <n>`, `skills`, `broadcast <true|false>`, `stomach auto <true|false>`.
 
 ## Worst-case cost (rule 11)

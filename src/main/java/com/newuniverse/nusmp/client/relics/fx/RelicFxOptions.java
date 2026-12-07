@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.fx;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the worn relic visuals: config/nusmp-relicfx-client.toml. {@code relicfx.quality} (low, medium, high) sets the vertex budget of the worn
+ * Client options of the worn relic visuals: config/nusmp/nusmp-relicfx-client.toml. {@code relicfx.quality} (low, medium, high) sets the vertex budget of the worn
  * models and their grade effects and how often the ambient particles spawn ({@link FxQuality}); {@code relicfx.particles} off stops the ambient particles
  * (the models and their glow stay); {@code relicfx.models} off hands every worn relic back to the old plain boxes; {@code relicfx.robeAnime} off wears the robe sets as the older lofted garments instead of the anime cloaks.
  * Registered once from the client section of the mod constructor:
@@ -76,7 +76,7 @@ public final class RelicFxOptions {
 
     /**
      * The one client switch {@code visual.upgrade} of the whole visual upgrade (default on; true when the config is not loaded): the God worn relics (1.102.0) and the Charms / Genesis
-     * relics (1.104.0) both read it, from {@code config/nusmp-visual-charms-client.toml} (the file the Charms slice released first). Off = every relic is worn and held as in 1.101.
+     * relics (1.104.0) both read it, from {@code config/nusmp/nusmp-visual-charms-client.toml} (the file the Charms slice released first). Off = every relic is worn and held as in 1.101.
      */
     public static boolean upgrade() { return com.newuniverse.nusmp.client.relics.vu.VuCharmsOptions.upgrade(); }
 

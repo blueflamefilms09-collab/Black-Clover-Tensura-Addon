@@ -7,7 +7,7 @@ Ranks Junior / Intermediate / Senior (classes 5th to 1st), Grand Magic Knight an
 Gold stars from missions (questline advancements, 1 / 2 / 5, once per player). See `docs/mission_stars.md`.
 
 ## What 3.68.0 adds (NEW)
-| Part | How it works | Settings (`nusmp-multiverse-server.toml`) |
+| Part | How it works | Settings (`nusmp/nusmp-multiverse-server.toml`) |
 |---|---|---|
 | **Mission Board** | `/multiverse mission` lists three offers a day (a day is 20 real minutes) out of four kinds (hostile creatures, the undead, spiders and other arthropods, raiders), scaled to your rank (15 percent more kills per rank step). `take <1-3>`, `status`, `abandon`. Your own kills count by themselves (not a player, not a tamed pet). Finishing pays gold stars (one per few kills) through the normal star path. One mission at a time, a time limit, a daily cap, no penalty for abandoning. | `[board]` `enabled`, `perDay` (5), `minutes` (30), `rewardPercent` (100) |
 | **Conduct** | Killing a villager or a wandering trader gives 1 black star, killing a member of your own squad gives 2; at most one such penalty per cool-down (60 s), so a rampage is not a pile-up. | `[conduct]` `enabled`, `villagerBlackStars`, `squadmateBlackStars`, `cooldownSeconds` |

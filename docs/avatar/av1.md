@@ -139,7 +139,7 @@ flag in `AvatarPlayerData`), afterwards `genesisCoreDropChance` (15%). Put strai
 rolls, which a global loot modifier cannot. Hand model: `tools/gen_avatar_assets.py` writes a 3D element model (a glowing core in a translucent shell with four orbit studs and a halo ring, emissive light data) used everywhere except
 the inventory, where the 16x16 sprite stays (`neoforge:separate_transforms`). The core is not a weapon, so it needs no engravings.
 
-## Config (`nusmp-avatar-server.toml`, section `avatar`)
+## Config (`nusmp/nusmp-avatar-server.toml`, section `avatar`)
 
 `enabled`, `maxAvatarsPerPlayer` (1), `outcomeTicks` (72000), `betrayalBase` (0.30), `soulBase` (0.25), `ordinaryBase` (0.45, informational: ordinary is always the remainder), `luckShiftPerPoint` (0.01), `luckShiftMax` (0.30),
 `luckBonusThreshold` (10), `namingMinEpBoost` (0.5), `namingMaxEpBoost` (2.0), `permanentTaxPercent` (10), `namingSleepSeconds` (180), `frenzyHealthBurnPerCast` (2.0, read by AV2), `genesisCoreDropChance` (0.15),

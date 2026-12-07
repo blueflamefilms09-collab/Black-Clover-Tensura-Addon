@@ -108,7 +108,7 @@ Rounds: (1) first mesh, camera too close, wings short and thin, petals as thorns
 * **Hook.** `ModeArmorLayer.render0` already has `if (ModeArmorWindV2.active(mode))` before its `switch`; add the same line for `ModeArmor.Mode.VALKYRIE` (`ModeArmorValkyrieV2.active(mode)`).
   `ModeArmorLayer.valkyrie()` stays as the CLASSIC look. The Spirit Dive path (`SpiritDivePieces.WATER_VALKYRIE`, `client.aura.WaterAura`) would use a `replacesAuraPieces`-style check (as
   `ModeArmorWindV2.replacesAuraPieces`) so the old `water:wing_*` / `water:helm` pieces are skipped while the new layer is on.
-* **Setting.** CLIENT config key `modeArmor.valkyrieLook` = `V2` or `CLASSIC` in `nusmp-modearmor-client.toml` (appended next to `windLook` / `windArms` in `ModeArmorWindV2Config`), mirrored into a volatile
+* **Setting.** CLIENT config key `modeArmor.valkyrieLook` = `V2` or `CLASSIC` in `nusmp/nusmp-modearmor-client.toml` (appended next to `windLook` / `windArms` in `ModeArmorWindV2Config`), mirrored into a volatile
   field like `ModeArmorWindV2.setLook`. CLASSIC restores the old overlay. It only changes what this client draws (rule 9).
 * **First person.** `ModeArmorLayer` is an entity render layer: it is not drawn for the local player in first person (it was not checked whether the classic overlay adds a hand hook; none was found in `render0`).
   Showing only the gauntlets in first person would need a hand-render hook, listed as an open point.

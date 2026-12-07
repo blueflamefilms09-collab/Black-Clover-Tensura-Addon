@@ -64,7 +64,7 @@ DefendVillagers (Heroic: a hostile going for a villager within 20 blocks becomes
 Tsundere protective bonus, the personality attack-speed modifier. All goals read the personality LIVE (registerGoals runs before the synced fields are set, and AV1 calls
 `install` several times).
 
-## Config (SERVER, `nusmp-avatar-ai-server.toml`, class `AvatarAiConfig`, plain define / defineInRange)
+## Config (SERVER, `nusmp/nusmp-avatar-ai-server.toml`, class `AvatarAiConfig`, plain define / defineInRange)
 `avatar.chatterEnabled`, `chatterRadius` (30), `chatterCooldownCombatStart` (20 s), `chatterCooldownCreatorLowHp` (15), `chatterCooldownSkillCast` (4), `chatterCooldownIdle` (90),
 `chatterCooldownFrenzy` (6), `chatterBudgetPerTick` (3), `castEnabled`, `castGapTicks` (60), `yandereJealousy`, `yandereLethal` (false), `yandereJealousRadius` (5),
 `yandereInterceptShare` (0.7), `yandereFrenzySeconds` (15), `yandereExhaustionSeconds` (6), `frenzyHealthBurnPerCast` (2.0), `frenzySpeedBonus` (0.3).

@@ -20,7 +20,7 @@ import net.neoforged.neoforge.event.tick.ServerTickEvent;
 import org.slf4j.Logger;
 
 /**
- * Why: the one entry point of the forms system (the data loader, the absorption, the Weapon Book packets, the config {@code nusmp-heroweapon-forms-server.toml}, the
+ * Why: the one entry point of the forms system (the data loader, the absorption, the Weapon Book packets, the config {@code nusmp/nusmp-heroweapon-forms-server.toml}, the
  * self-tests {@code hero.forms} and {@code hero.absorb}), called once from {@code HeroWeaponSystem.init} so the shared start-up never changes when this system
  * grows. It registers the reload listener for {@code data/anime_multiverse/hero/forms}, the packets, and the few events that keep the loadout true: on login, respawn, dimension
  * change and every data reload the attribute modifiers are brought up to date and the weapon's forms are sent to the client; a bind teaches the base form; a release

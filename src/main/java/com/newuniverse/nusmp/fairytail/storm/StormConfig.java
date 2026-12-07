@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.fairytail.storm;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of Storm Magic, {@code nusmp-storm-server.toml}, section {@code [storm]}. Everything here changes the game (rules, numbers, who is hurt), so it is a SERVER
+ * Why: server config of Storm Magic, {@code nusmp/nusmp-storm-server.toml}, section {@code [storm]}. Everything here changes the game (rules, numbers, who is hurt), so it is a SERVER
  * config, decided by the server and the same for every player; nothing about looks is here. Every reader goes through the static methods below, which answer the default while the
  * spec is not loaded yet (a unit test, the first ticks of a world) and never throw.
  */

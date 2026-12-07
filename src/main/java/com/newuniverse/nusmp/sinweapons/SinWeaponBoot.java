@@ -13,7 +13,7 @@ import java.util.function.Supplier;
 
 /**
  * Why: the five Berserk of Gluttony weapons (Black Axe of Sloth, Black Gunblade of Envy, Black Spear of Vanity, Black Chakrams, Seifort Holy Sword) are one small self-contained feature, so they have one entry point:
- * the single line the mod constructor calls. It registers the items on their own register, the server config {@code nusmp-sinweapons-server.toml} and the CI self-test {@code berserk.weapons}. They are in the
+ * the single line the mod constructor calls. It registers the items on their own register, the server config {@code nusmp/nusmp-sinweapons-server.toml} and the CI self-test {@code berserk.weapons}. They are in the
  * creative tab and nowhere else (no loot table, no recipe, no drop; an operator's /give, like the Black Sword Greed). Their 3D models are data ({@code weapon_meshes}), drawn by {@code client/WeaponRenderer}.
  * Safe to call twice.
  */

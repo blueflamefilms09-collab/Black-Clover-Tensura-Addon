@@ -13,7 +13,7 @@ The ideas follow the mod's own Final Hour arena (`docs/lucius_arena.md`, `docs/l
 
 `ArcWorldSystem.init(modEventBus, modContainer)` in the mod constructor, after `ArcSystem.init` and **before** `NUItems.ITEMS.register(modEventBus)` (the
 Chronicle Sigil goes on `NUItems.ITEMS`). It registers the seven older bosses (a no-op when `ArcCharacters.bootstrap()` already did, see section 2), the item, its own
-config file `nusmp-arc-world-server.toml` (no separate `registerConfig` line exists) and the game-bus handlers, and the self-tests `arcworld.*`.
+config file `nusmp/nusmp-arc-world-server.toml` (no separate `registerConfig` line exists) and the game-bus handlers, and the self-tests `arcworld.*`.
 Commands: `root.then(ArcWorldCommand.node())` beside `root.then(ArcCommand.node())` (Brigadier merges two `arc` literals under one parent).
 
 ## 2. The seven older bosses as characters (`arc/world/ExistingBosses`, `ExistingBossSpawner`)
@@ -129,7 +129,7 @@ The older bosses' deaths are heard last and only when nobody cancelled them: the
 credit and messages as the core gives. For every boss, arc or older, the saga reward is then settled: the first time a player's story shows a saga with every boss defeated it is marked paid FIRST and then given
 (Magic Stones of the dungeon and vanilla items, more for later sagas, plus a written book "Chronicle: <saga>" that names the bosses beaten), and `arc.saga_clear` is fired. The Charter Grimoire stays with `CharterEvents`.
 
-## 8. Config (`nusmp-arc-world-server.toml`, section `[arc]`; the core's `nusmp-arc-server.toml` keeps `storyGate`, `floorBosses`, `floorBossChance`)
+## 8. Config (`nusmp/nusmp-arc-world-server.toml`, section `[arc]`; the core's `nusmp/nusmp-arc-server.toml` keeps `storyGate`, `floorBosses`, `floorBossChance`)
 
 | key | default | meaning |
 |---|---|---|

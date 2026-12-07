@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.prop;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client option of the Recombination Magic anime look: config/nusmp-recomb-anime-client.toml, key {@code visual.recombAnime} (default true). On = the Raging Black Bull is drawn as the house-golem of the
+ * Client option of the Recombination Magic anime look: config/nusmp/nusmp-recomb-anime-client.toml, key {@code visual.recombAnime} (default true). On = the Raging Black Bull is drawn as the house-golem of the
  * anime (a humanoid of stacked houses with tower horns and brick fists) and the other constructs (rooms, the ring of boards, the drill) as houses and bricks, with dust and impact particles; off = every
  * construct is drawn exactly as before (the four-legged bull, the oak rooms, the boards, the mana drill: those models and painters stay in the mod). It only changes how things look on THIS machine; the server
  * decides everything else (hit box, ram, cannons). Registered once from the client section of the mod constructor:

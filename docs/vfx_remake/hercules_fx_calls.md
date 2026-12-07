@@ -56,6 +56,6 @@ New drawing only, the packets are the same; details, quad counts and the setting
 - HERCULES_INVICTUS: a 3D laurel crown (at most 24 quads) over the head and a 3D laurel ring (at most 16) on the floor, inside the same 200-vertex budget.
 - HERCULES_TREMOR: `power` is still the radius. A tremor of `power <= 10` (the server sends 9 for the aftershock, 14 ticks after the landing) is the lighter variant: half flash, one ring, one layer of cracks, no column of light, three chunks, a faint shake. A full tremor has up to eight 3D rock chunks and six ground fissures.
 - HERCULES_LEAP, ROAR, SHOCKWAVE: ground fissures (two quads each) and 3D rock chunks; BODY and MOMENTUM are unchanged.
-- Setting: CLIENT `visual.herculesModels` in `nusmp-hercules-client.toml` (default true); false = exactly the 3.19.0 sprites.
+- Setting: CLIENT `visual.herculesModels` in `nusmp/nusmp-hercules-client.toml` (default true); false = exactly the 3.19.0 sprites.
 - New worst case (quads, measured): LEAP 45, TREMOR 76 (34 for the aftershock), INVICTUS 50 (100 overlapping), GRIP 70, THROW 70, ROAR 63, STRIKE 70, SHOCKWAVE 24, BODY 20, MOMENTUM 17 / 26 / 36; all inside the 100-quad cap.
 - Preview scenes added: `hercules_throw_chunk` (power 2), `hercules_aftershock` (power 9), `hercules_grip_close`, `hercules_strike_close`, `hercules_throw_close`, `hercules_invictus_close`, `hercules_tremor_close`.

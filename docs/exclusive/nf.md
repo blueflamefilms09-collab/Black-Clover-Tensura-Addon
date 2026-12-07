@@ -16,7 +16,7 @@ Nothing here was run in game. Pure logic is unit-tested (ShadowLightTest, Shadow
 - Equus: +10 armor, +6 toughness, 40% off physical damage (`DamageClass`), knockback immune, -25% speed. Canis: +20% speed, +25% attack, 3-5 shadow wolves (EP scaled), spikes every 2 s on up to 4 enemies within 6. Felis: +30% speed, jump, night vision, 20% dodge (10% vs bosses), non-boss mobs beyond 8 blocks drop you, outline of living things within 24 for the wearer only (data packet setting the glow bit). Gallus: call and root through BalanceLaw.beginControl/controlTicks.
 - Unite Gallus also gets +15% speed, jump, safe fall.
 
-## Config (`nusmp-shadow-server.toml`)
+## Config (`nusmp/nusmp-shadow-server.toml`)
 shadowTravel.maxLight, travelRange, searchCap, followers, manaPerBlock, requireShadow; uniteModes.overlays, extrasOnOldPages, dodgeVsBoss, felisSight, packMax.
 
 ## Unverified / not done

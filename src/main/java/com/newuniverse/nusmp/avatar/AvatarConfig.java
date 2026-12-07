@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: every number of the Avatar system (outcome timer, outcome weights, naming surge, tax, drop chance, frenzy cost) is a balance decision the owner
- * wants to tune without a rebuild, and the whole system needs one off switch. Own spec file (nusmp-avatar-server.toml, SERVER); the lead registers it with
+ * wants to tune without a rebuild, and the whole system needs one off switch. Own spec file (nusmp/nusmp-avatar-server.toml, SERVER); the lead registers it with
  * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarConfig.SPEC, "nusmp/nusmp-avatar-server.toml")}. Plain define/defineInRange only. The static
  * accessors fall back to the defaults while the config is not loaded yet (unit tests, early access), so other builders can call them anywhere.
  */

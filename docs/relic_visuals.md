@@ -123,7 +123,7 @@ How a worn relic looks on a player (1.29.0). Code: `client/relics/RelicWornLayer
 
 Only the two best relics of a wearer get motes, rings and halo. Ambient particles (`RelicFxClient`) drift off every worn relic of RARE and up, themed by the catalog (`fx <id> <theme>`) or by the hue of the glow colour (`FxTheme.fromGlow`): ember, snow, spark, leaf, wisp, star, bee, petal.
 
-## Options (client, `config/nusmp-relicfx-client.toml`)
+## Options (client, `config/nusmp/nusmp-relicfx-client.toml`)
 `relicfx.quality` = low / medium (default) / high: the vertex budget per player in view (2400 / 4200 / 6000), which effects exist and how dense the particles are. `relicfx.particles` = false stops the ambient particles. `relicfx.models` = false returns Curios relics to the plain boxes (head and feet armour keep their models because their painted box is left clear).
 
 Budget rules (`WornBudget`): the models of the best grades are drawn while they fit, then their extras. Wearers 16 to 32 blocks away get the models alone; particles only for wearers within 32 blocks and in front of the camera, at most ten wearers and `particlesPerTick` particles per client tick.

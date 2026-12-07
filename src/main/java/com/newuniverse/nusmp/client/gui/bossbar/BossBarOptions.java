@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.gui.bossbar;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the animated boss bar: config/nusmp-bossbar-client.toml. {@code bossbar.animations} off hands every boss bar back to
+ * Client options of the animated boss bar: config/nusmp/nusmp-bossbar-client.toml. {@code bossbar.animations} off hands every boss bar back to
  * vanilla (nothing is cancelled, nothing is drawn by the mod); {@code bossbar.shake} off keeps the animated bar but without the shake,
  * glitch, flash and shatter (for people who dislike motion); {@code bossbar.percent} shows the health percentage above the bar.
  */

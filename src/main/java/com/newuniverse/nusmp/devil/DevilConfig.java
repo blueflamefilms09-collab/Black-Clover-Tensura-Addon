@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.devil;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the Devil Contract system ({@code serverconfig/nusmp-devil-server.toml}, 3.48.0). Everything here changes gameplay, so it is a server setting (rule 9); every value is
+ * Why: the SERVER settings of the Devil Contract system ({@code serverconfig/nusmp/nusmp-devil-server.toml}, 3.48.0). Everything here changes gameplay, so it is a server setting (rule 9); every value is
  * clamped again when it is read, so a hand-edited file can not go past a bound. {@code enabled = false} restores the game as it was before the feature: the key does nothing, no stat is added, the union can
  * not begin, a level in progress ends, and the new sacrifices (half health, a lost eye) stop having an effect (they stay on the record). What only changes looks (the markings, the horns and wings, the eye
  * shade) is a CLIENT setting: {@code client.devil.DevilClientConfig}.

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.sds;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the few rules of Meliodas, Escanor and Ban that a server owner may reasonably want to change without editing code, {@code nusmp-arc-sdsa-server.toml},
+ * Why: the few rules of Meliodas, Escanor and Ban that a server owner may reasonably want to change without editing code, {@code nusmp/nusmp-arc-sdsa-server.toml},
  * section {@code [sdsa]}: whether Meliodas has his Full Counter at all, how fast Escanor's sun runs during a fight and where it starts (the day cycle of the
  * game is twenty minutes, a boss fight a few, so the sun is sped up inside the fight; a server that wants the plain world clock sets the speed to 1), the floor of
  * his sun once the Gates are open, whether his heat burns, how many lives Ban's Fountain gives and how much of a player's strength one Snatch may hold. Its own

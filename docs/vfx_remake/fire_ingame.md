@@ -38,7 +38,7 @@ farther reach, thinner rim, lower wall of tongues, camera moved to the side; 3 a
 
 ## 3. Settings
 
-CLIENT config `config/nusmp-fire-v2-client.toml` (own file name, registered only on a client; the server never reads it and nothing is sent):
+CLIENT config `config/nusmp/nusmp-fire-v2-client.toml` (own file name, registered only on a client; the server never reads it and nothing is sent):
 
 * `vfx.element.fire = V2 | V1`, default **V2**. **V1 = exactly the old code for all eleven shapes**: `FireV2Layer` is registered after `FlameMagicLayer`, `FireSpellLayer` and `FlameFxLayer` (the manager keeps the
   last layer registered for a shape) and hands every call (render, default duration and colour, vertex budget, spawn shake) back to the old layer that owned the shape. Checked: the preview runs `FireV2Layer` with V1 and

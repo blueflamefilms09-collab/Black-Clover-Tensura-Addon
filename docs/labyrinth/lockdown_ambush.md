@@ -13,7 +13,7 @@ answers players who bypass a room. Everything lives in `labyrinth/mega/lockdown/
 | NEW | `LockdownDirector` (watches the players, decides, finds the doorways, spawns the wave, places the barriers), `LockdownWaves`, `OpeningScan`, `WaveCells` | `lockdown/` |
 | NEW | Room data flagging the challenge rooms: `data/anime_multiverse/mega/lockdown/rooms.json`, parsed by `LockdownTable`, held by `LockdownRooms` (reload listener, built-in minimum) | `lockdown/LockdownTable.java`, `LockdownRooms.java`, the json |
 | NEW | `DynamicAmbushDirector` + pure `AmbushRules`, `AmbushLedger`, `SpeedTracker`, `AmbushGeometry` | `lockdown/` |
-| NEW | `LockdownData` (saved set of cleared rooms), `LockdownConfig` (`nusmp-labyrinth-mega-lockdown-server.toml`), `LockdownText` + `tools/lang/lockdown.json`, `/multiverse mega lockdown ...` | `lockdown/`, `tools/lang/` |
+| NEW | `LockdownData` (saved set of cleared rooms), `LockdownConfig` (`nusmp/nusmp-labyrinth-mega-lockdown-server.toml`), `LockdownText` + `tools/lang/lockdown.json`, `/multiverse mega lockdown ...` | `lockdown/`, `tools/lang/` |
 | NEW | The block's art: `tools/gen_lockdown_assets.py` (amber diamond lattice, four animated frames), blockstate, model, item model | `tools/`, `assets/anime_multiverse/...` |
 | NEW | Self-test `dungeon.lockdown`, nine JUnit classes | `LockdownSelfTests.java`, `src/test/.../mega/lockdown/` |
 | EXTENDED (append-only) | `EncounterDirector.spawnAt(...)` and `liveNearParty(...)`: the Dungeon Master's own spawn with the cells given by the caller (the place search is skipped, everything else runs) | `mega/enc/EncounterDirector.java` |
@@ -91,7 +91,7 @@ sector, between ordinary rooms (4); escaping a lockdown (5). Heat cools 0.25 a s
 * **Monsters left behind count only if they are not after you.** Leading a chase out of a room is a tactic; walking past a room's idle monsters is a bypass.
 * **A teleport counts only between ordinary rooms of one floor.** Stairs join floors 48 blocks apart, `/dungeon unstuck` lands in a safe room, and the Hub is another dimension.
 
-## Configuration (`nusmp-labyrinth-mega-lockdown-server.toml`)
+## Configuration (`nusmp/nusmp-labyrinth-mega-lockdown-server.toml`)
 
 `[lockdown]`: `enabled`, `forCreative`, `roomData`, `entryInset`, `cooldownSeconds`, `wallDepth`, `openHeight`, `maxCells`, `maxPerOpening`, `maxOpenings`, `wavePauseTicks`.
 `[ambush]`: `enabled`, `leftLiveRoom`, `fastTravel`, `teleport`, `escapedLockdown`, `heatThreshold`, `heatDecayPerSecond`, `speedLimit`, `teleportBlocks`, `minLiveMobs`,

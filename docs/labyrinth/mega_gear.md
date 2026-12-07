@@ -260,7 +260,7 @@ ceiling of 40 is reached by a full average set and not exceeded by anyone: a hun
 | a full Rare set, no weapon | 34 | 66 |
 | a full Rare set, sword and shield | 44, held to 40 | 60 |
 
-## 8. Config (`nusmp-labyrinth-mega-gear-server.toml`, section `[gear]`)
+## 8. Config (`nusmp/nusmp-labyrinth-mega-gear-server.toml`, section `[gear]`)
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|
@@ -346,7 +346,7 @@ the old ceilings back: it fails at the deep treasure chest, as intended.
 ## 11. Hooks for the lead
 
 * **Nothing to register** for the component, the listeners, the reload listener and the self-tests: `MegaSystem` already calls `GearRegistry.init` and `register`.
-* **Config**: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.gear.GearConfig.SPEC, "nusmp-labyrinth-mega-gear-server.toml");`
+* **Config**: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.gear.GearConfig.SPEC, "nusmp/nusmp-labyrinth-mega-gear-server.toml");`
 * **Command**: attach `com.newuniverse.nusmp.labyrinth.mega.gear.GearRegistry.command()` under `/multiverse mega`.
 * **Lang**: merge `mgr.lang.json` (28 keys, `message.anime_multiverse.mega.mgr.*`) into `en_us.json`; the three keys added for the chest output are `cmd.roll.chest.head`, `cmd.roll.chest.grade`, `cmd.status.chest`.
 * **Loot modifier list (1.55.0, chests)**: `data/neoforge/loot_modifiers/global_loot_modifiers.json` already existed (entry `anime_multiverse:relic_chests`); this module appends `anime_multiverse:gear_chests` to

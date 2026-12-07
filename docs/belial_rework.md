@@ -46,7 +46,7 @@ players: Slowness 9 + Jump 128), is held at its spot every 4 ticks, cannot be hu
 * cleanup: end of the time, victim dies / is removed, victim or caster logs out, dimension change, server stop. A mob saved mid-exile carries `nusmp_belial_exile` in its persistent
   data; when it is loaded without a running exile its NoAI / NoGravity flags are given back.
 
-## Settings (SERVER, `nusmp-belial-server.toml`, section `belial`)
+## Settings (SERVER, `nusmp/nusmp-belial-server.toml`, section `belial`)
 
 * `belialCanon` (default true): off = the old Belial.
 * `exile` (default true): off = the exile act only severs.

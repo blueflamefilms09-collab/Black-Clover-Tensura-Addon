@@ -27,7 +27,7 @@ exactly what that leaves unverified. Every class, file and strategy below says W
 | "Theme relic pool prefers relics whose name has a theme keyword" (1.54.0 draft) | **REPLACED** | By the 1.55.0 rule that the CHOSEN relic decides the NEXT theme: the same keywords now map a relic to the theme it leads to (`RelicThemes`). |
 | `relics.gradeBias` in a theme file | RETIRED | A file that still has it loads without a warning; nothing reads it. |
 | Vault templates `vault/one_a`, `one_b`, `two_a`, `two_b`, `three_a`, `three_b` | NEW | `three_*` are the ones used (pool `vault_3`); `one_*` and `two_*` stay registered for a different `offerCount` / theme range. |
-| `ThemeConfig` (`nusmp-labyrinth-mega-theme-server.toml`, section `[theme]`) | NEW | |
+| `ThemeConfig` (`nusmp/nusmp-labyrinth-mega-theme-server.toml`, section `[theme]`) | NEW | |
 | Spire pedestals, creative-placed pedestals, the old Relic Pedestal behaviour | KEPT | The hook answers "not mine" for any pedestal that is not in a sector's saved pedestal list. |
 | `RelicExclusivity` rules of 1.35.0 (Labyrinth and Living Dungeon only) | KEPT | Extended by one branch for the Mega-Dungeon. |
 
@@ -259,7 +259,7 @@ candle on a slab, no lantern hanging from a top slab or a horizontal chain, no c
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 9. Config (`nusmp-labyrinth-mega-theme-server.toml`, section `[theme]`)
+## 9. Config (`nusmp/nusmp-labyrinth-mega-theme-server.toml`, section `[theme]`)
 
 | Key | Default | Meaning |
 |---|---|---|

@@ -44,7 +44,7 @@ public final class KakashiCommand {
         ArcSpawner.Result r = ArcSpawner.summon(sl, KakashiBoss.CHARACTER, pos, ctx.getSource().getRotation().y, List.of(), true);
         return switch (r.outcome()) {
             case SPAWNED -> ok(ctx, "Kakashi Hatake appears.");
-            case DISABLED -> fail(ctx, "The Kakashi boss is switched off (nusmp-kakashi-boss-server.toml: enabled).");
+            case DISABLED -> fail(ctx, "The Kakashi boss is switched off (nusmp/nusmp-kakashi-boss-server.toml: enabled).");
             case ALREADY_PRESENT -> fail(ctx, "Another Kakashi already stands within " + (int) KakashiBosses.ARENA_CLEARANCE + " blocks of there (one boss per arena).");
             case FAILED -> fail(ctx, "Kakashi could not be summoned: " + KakashiConfig.globalCap() + " of him already stand, or there is no room here.");
             default -> fail(ctx, "Kakashi could not be summoned (" + r.outcome() + ").");

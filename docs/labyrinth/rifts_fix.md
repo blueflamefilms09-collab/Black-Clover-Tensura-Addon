@@ -81,7 +81,7 @@ Old: `open <shortcut|pocket|return>`, `list`, `closeall`, `status`, `pocket list
 
 ## Config (unchanged; for tuning)
 
-`world/serverconfig/nusmp-labyrinth-mega-rift-server.toml`: `checkSeconds` 90, `shortcutChance` 0.18, `pocketChance` 0.06, `maxNear` 1, `riftSeconds` 240 (a pocket rift twice that), `pocketMinutes` 12. Roughly, a delver
+`world/serverconfig/nusmp/nusmp-labyrinth-mega-rift-server.toml`: `checkSeconds` 90, `shortcutChance` 0.18, `pocketChance` 0.06, `maxNear` 1, `riftSeconds` 240 (a pocket rift twice that), `pocketMinutes` 12. Roughly, a delver
 standing on floors sees a rift every 6 minutes. Raise `pocketChance` / lower `checkSeconds` for more.
 
 ## What was not verified

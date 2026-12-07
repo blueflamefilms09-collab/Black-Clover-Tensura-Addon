@@ -6,7 +6,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Why: server config of the dungeon mechanics library, {@code world/serverconfig/nusmp-labyrinth-mega-mechanics-server.toml}, section {@code [mechanics]}. Its own file (the
+ * Why: server config of the dungeon mechanics library, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-mechanics-server.toml}, section {@code [mechanics]}. Its own file (the
  * pattern of {@code HubConfig}) so no two builders edit one spec. Everything is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated
  * value throws while the server is still loading), and the blacklist is a comma-separated STRING for the same reason. Every reader goes through {@link #get}, which answers
  * the default while the spec is not loaded yet. {@code enabled = false} switches the whole layer off: the Director plans and fires nothing and the dungeon is exactly as it was.

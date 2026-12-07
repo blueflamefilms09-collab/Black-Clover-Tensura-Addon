@@ -336,7 +336,7 @@ The run prints how many items each rule decided (`--report --why` lists every it
 
 ## Files
 
-* `src/main/java/com/newuniverse/nusmp/franchise/`: `FranchiseData` (table, pure), `FranchiseMap` (item map, pure), `FranchiseRules` (the numbers and caps, pure), `FranchiseEngravings` (puts them on, tooltip line), `FranchiseEvents` (handlers, per-player state keyed by UUID, cleared on logout and server stop), `FranchiseMana`, `FranchiseConfig` (SERVER config `nusmp-franchise-server.toml`: `enabled`, `allies`, `aura`, `attackCapPercent`), `FranchiseBoot`, `FranchiseSelfTests`.
+* `src/main/java/com/newuniverse/nusmp/franchise/`: `FranchiseData` (table, pure), `FranchiseMap` (item map, pure), `FranchiseRules` (the numbers and caps, pure), `FranchiseEngravings` (puts them on, tooltip line), `FranchiseEvents` (handlers, per-player state keyed by UUID, cleared on logout and server stop), `FranchiseMana`, `FranchiseConfig` (SERVER config `nusmp/nusmp-franchise-server.toml`: `enabled`, `allies`, `aura`, `attackCapPercent`), `FranchiseBoot`, `FranchiseSelfTests`.
 * data: `data/anime_multiverse/enchantment/fr_*.json` (71), `data/tensura/tags/enchantment/engraving.json` (additions appended), `data/anime_multiverse/franchise/engravings.json`, `data/anime_multiverse/relics/franchise_map.json`.
 * tools: `tools/franchise/gen_engravings.py` (the table; writes the enchantments, the tag additions, the data file and the lang fragment), `tools/franchise/gen_doc.py` (this page), `tools/relics/franchise_map.py` and `tools/relics/franchise_overrides.json`.
 * lang fragment: `tools/lang/franchise_engravings.json` (names, descriptions `.desc`, `franchise.anime_multiverse.<id>`, `tooltip.anime_multiverse.franchise`).

@@ -4,7 +4,7 @@ import com.newuniverse.nusmp.client.companion.gs.CompanionStyle;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: what only changes LOOKS of the companion system is a client setting ({@code nusmp-companions-client.toml}): whether speech bubbles are drawn over heads. (What changes how the game plays is the server
+ * Why: what only changes LOOKS of the companion system is a client setting ({@code nusmp/nusmp-companions-client.toml}): whether speech bubbles are drawn over heads. (What changes how the game plays is the server
  * config {@code companions.*}.) A plain {@code define}, read through {@link #bubbles} which answers the default while the spec is not loaded yet.
  */
 public final class CompanionClientConfig {

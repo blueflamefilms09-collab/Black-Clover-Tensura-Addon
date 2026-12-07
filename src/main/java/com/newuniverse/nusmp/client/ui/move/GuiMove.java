@@ -43,7 +43,7 @@ import java.util.Map;
  * <p><b>Nothing moves unless the player moves it:</b> an element without a saved place is drawn exactly as before (the old GUI Size behaviour, bit for bit). A moved
  * element is drawn at {@code total = its own size x the GUI Size size} (one product, applied once, see {@link GuiMoveMath#total}) with its corner at the saved place.
  * Edit mode ({@link GuiMoveScreen}) is opened by the {@link #KEY} (default F9, rebindable under Controls) or {@code /anime_multiverse gui move}; {@code /anime_multiverse gui reset} puts every
- * GUI back. The saved layout is {@code nusmp-gui-layout-client.toml} ({@link GuiMoveOptions}), read once when it loads.
+ * GUI back. The saved layout is {@code nusmp/nusmp-gui-layout-client.toml} ({@link GuiMoveOptions}), read once when it loads.
  *
  * <p><b>Cost.</b> A frame costs one map lookup and a few field writes per visible element, plus the pose push of a moved one; nothing is allocated and no string is built.
  * Edit mode draws only while its screen is open.

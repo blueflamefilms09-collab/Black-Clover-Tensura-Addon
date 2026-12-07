@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.manacore;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the rank Mana Cores ({@code serverconfig/nusmp-manacore-server.toml}, 3.51.0). Every value changes gameplay, so all are server settings (rule 9) and each is clamped again when read.
+ * Why: the SERVER settings of the rank Mana Cores ({@code serverconfig/nusmp/nusmp-manacore-server.toml}, 3.51.0). Every value changes gameplay, so all are server settings (rule 9) and each is clamped again when read.
  * {@code enabled = false} restores the game as it was: no core drops, no passive or active works (the items stay in inventories).
  */
 public final class ManaCoreConfig {

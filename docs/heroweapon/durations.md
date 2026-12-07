@@ -6,7 +6,7 @@ value under 40 ticks has no status.
 
 ## Mechanism
 
-* One SERVER setting, `heroweapon.durationScale` in `nusmp-heroweapon-server.toml` (`[heroweapon]`): default **2.0**, range 0.25 to 6.0. **1.0 gives the old
+* One SERVER setting, `heroweapon.durationScale` in `nusmp/nusmp-heroweapon-server.toml` (`[heroweapon]`): default **2.0**, range 0.25 to 6.0. **1.0 gives the old
   numbers exactly** (the old constants are all kept; nothing was deleted or renamed).
 * One helper, `heroweapon/skill/Dur.java` (pure, no game types): `scale(ticks, factor)` clamps the factor to the range, rounds, keeps at least 1 tick (zero or less
   is returned as it is) and holds every result to a **hard cap of 20 minutes** (24000 ticks). `Dur.t` scales a length, `Dur.task` scales and then holds a

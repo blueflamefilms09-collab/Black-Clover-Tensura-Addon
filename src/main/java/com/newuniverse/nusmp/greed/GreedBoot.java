@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Black Sword Greed (Berserk of Gluttony) is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the eight form items, the two data components, the
- * attachment of the devoured stats, the server config {@code nusmp-greed-server.toml}, the two payloads, the events and the CI self-tests ({@code greed.rules}, {@code greed.world}, {@code greed.forms}). The Ultimate skill is
+ * attachment of the devoured stats, the server config {@code nusmp/nusmp-greed-server.toml}, the two payloads, the events and the CI self-tests ({@code greed.rules}, {@code greed.world}, {@code greed.forms}). The Ultimate skill is
  * registered with the others in {@code skill/NUSkills}. Safe to call twice. The client half is {@code client.greed.GreedClient}, called from the client block of the constructor; the weapon renderer lists
  * {@link GreedItems#renderables()}.
  */

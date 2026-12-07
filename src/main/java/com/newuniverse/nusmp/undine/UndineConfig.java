@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the Undine applies ({@code magic.undine}, default true; false = Noelle casts the Water grimoire the old generic way and the Spirit Lord of Water is drawn
  * and heard as before, nothing else changes) and how many of her may exist across the whole server at once. These change gameplay, so they are SERVER settings (NeoForge syncs a server config to
- * the clients, which is how the renderer knows). File: nusmp-undine-server.toml (registered by {@link UndineBoot}).
+ * the clients, which is how the renderer knows). File: nusmp/nusmp-undine-server.toml (registered by {@link UndineBoot}).
  */
 public final class UndineConfig {
     public static final ModConfigSpec SPEC;

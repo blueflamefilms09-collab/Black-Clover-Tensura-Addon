@@ -3,8 +3,8 @@ package com.newuniverse.nusmp.particle.fx;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the owner (and a server operator) must be able to switch the custom particles off and get the old look back: {@code nusmp-particles-client.toml} ({@code particles.custom}, this
- * machine only: client-spawned particles and the way server particles are shown) and {@code nusmp-particles-server.toml} ({@code particles.custom}, what the server sends). Both default to
+ * Why: the owner (and a server operator) must be able to switch the custom particles off and get the old look back: {@code nusmp/nusmp-particles-client.toml} ({@code particles.custom}, this
+ * machine only: client-spawned particles and the way server particles are shown) and {@code nusmp/nusmp-particles-server.toml} ({@code particles.custom}, what the server sends). Both default to
  * true. With a switch off, {@link Fx} spawns the old vanilla particle of the mapping instead of the custom one. Hot code reads the two volatile booleans, which {@link #apply} refreshes when a
  * file loads or changes (reading a config value before the file is loaded throws, so every read is guarded).
  */

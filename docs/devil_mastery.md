@@ -99,7 +99,7 @@ The full table with every canon line is `devil_kits.json` (regenerate: `python3 
 - **Not mapped** (could not be sourced): Zagred, Nacht's four devils (Gimodelo, Slotos, Walgner, Felis), Yuno and the spirit unions (these are spirits, not devils in this mod), Marx/Mars, and Julius's Time devil other than Astaroth. They are not in the devil roster of `WorldDevil`, so they have no kit. Nothing was invented for them.
 - `devil/dual/DevilSkillGrant`, `DevilMagic`, `DualRules` and `devil/phase2/*` were read and only touched where needed: `Phase2.joined` tells the mastery about the trial result; the ledger is read-only here.
 
-## Settings (server config `nusmp-devil-server.toml`)
+## Settings (server config `nusmp/nusmp-devil-server.toml`)
 
 `devil.legacyAssimilation` (false); `devil.mastery.enabled` (true), `startPercent` (10), `maxPercent` (100), `gainRate` (1.0, 0.1 to 10), `dailyCapMinutes` (360), `arts` (true), `passives` (true), `fusions` (true). They are gameplay, so they are SERVER settings. No new client setting (the existing HUD switch hides the panel).
 

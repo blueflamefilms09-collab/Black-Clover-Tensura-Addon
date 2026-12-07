@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the star nodes change what a Star mage can do and how much the server holds, so every switch and number is a SERVER setting (NeoForge syncs a server config to the clients). File
- * {@code nusmp-star-server.toml}, registered by {@link StarBoot}. Every value is clamped again by {@link StarRules} when it is read, so a hand-edited file cannot break a bound.
+ * {@code nusmp/nusmp-star-server.toml}, registered by {@link StarBoot}. Every value is clamped again by {@link StarRules} when it is read, so a hand-edited file cannot break a bound.
  *
  * <p>{@code star.nodes} (default true): false restores today's behaviour exactly: no star is placed, Conjunction is the 12-block dash, the Quartile Flagellum is the cone, the new pages are not in the book.
  * Changing it needs the grimoire lists rebuilt (a server restart); the casts follow it at once.

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.decennial;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Decennial bosses, {@code world/serverconfig/nusmp-labyrinth-mega-decennial-server.toml}, section {@code [decennial]}. Its own spec (the {@code GuardConfig} pattern) so a server owner
+ * Why: server config of the Decennial bosses, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-decennial-server.toml}, section {@code [decennial]}. Its own spec (the {@code GuardConfig} pattern) so a server owner
  * who finds the 200 bosses too much, or the halls too heavy to build, switches one part off in one small file, and nothing else in the dungeon changes: {@code enabled = false} gives the Guardian of 1.98.0
  * on every boss floor, {@code arenas = false} keeps the bosses but leaves the old hall, {@code seal = false} never closes the entry, {@code bossRelic = false} pays no relic. Only plain
  * {@code define} / {@code defineInRange}, and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet (the registries run before SERVER configs are read).

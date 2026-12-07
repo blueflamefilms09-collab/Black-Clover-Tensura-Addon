@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.voice;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: whether a player wants to HEAR the spoken lines, and how loud, is a taste, not a rule of the game, so it is a CLIENT config ({@code nusmp-voice-client.toml}, section
+ * Why: whether a player wants to HEAR the spoken lines, and how loud, is a taste, not a rule of the game, so it is a CLIENT config ({@code nusmp/nusmp-voice-client.toml}, section
  * {@code [voice]}): {@code enabled} is the master switch (off = no line is ever played; the text of every message is shown regardless) and {@code volume} scales the lines on top of the
  * Voice slider of the sound settings (the lines play in the VOICE category, so the slider already applies; this is a second, mod-only knob). Every reader answers its default while the
  * config is not loaded yet (the first frames, a unit test).

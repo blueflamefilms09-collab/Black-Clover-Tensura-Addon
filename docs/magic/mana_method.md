@@ -1,7 +1,7 @@
 # Mana Method (Magic Formula): rune constructs, Homing and Growth, True Magic blocks
 
 Builder `manamethod`. Spec: the owner's master prompt, section 1 (Mana Method). The audit that decided what is new is `docs/magic/manamethod_audit.md`.
-Self-test prefix for the smoke list: **`magic.mana_method`** (3.4.0: `magic.mana_method` and `.true_blocks`; 3.5.0 adds `.charge`, `.physical`, `.cage`, `.lightning`, `.air_step`, `.dash`, all under the same prefix, which `.github/workflows/smoke.yml` already lists). Server setting: `serverconfig/nusmp-mana-method-server.toml`.
+Self-test prefix for the smoke list: **`magic.mana_method`** (3.4.0: `magic.mana_method` and `.true_blocks`; 3.5.0 adds `.charge`, `.physical`, `.cage`, `.lightning`, `.air_step`, `.dash`, all under the same prefix, which `.github/workflows/smoke.yml` already lists). Server setting: `serverconfig/nusmp/nusmp-mana-method-server.toml`.
 3.5.0 (the sections called 3.5.0 below): hold to charge, the command filter, True Magic's physical hit, world and Anti-Magic answer, two mobility pages, and the canon check.
 3.6.0 (the sections called 3.6.0 below; self-tests `magic.mana_method.cost`, `magic.mana_method.lightning_charge`, `magic.mana_method.body` and `magic.mana_method.brush`, all under the existing smoke prefix `magic.mana_method`): the price follows the charge (a refused cast now costs nothing), True Lightning grows with the charge, and the two canon extras the owner asked for, the **Body Rune** (Gadjah) and the **Brush Rune** (Rill), as new pages appended last.
 
@@ -294,7 +294,7 @@ and any exact number (casting times, ranges, multipliers): the canon gives none,
 
 What is the author's, not canon: every number (the gifts, the durations, the radii, the caps, the cooldowns), "fires at the first foe that steps in" (the canon says runes written with paint, not that they are traps), and the chest-and-feet pictures of the Body Rune. **Not fetched at all:** the full text of the Gadjah, Rill, Potrof and Chapter 226 pages (summaries only), the episode 155 page itself, and every Japanese fandom page. Nothing here was contradicted by what could be read.
 
-## Settings (SERVER, `nusmp-mana-method-server.toml`)
+## Settings (SERVER, `nusmp/nusmp-mana-method-server.toml`)
 
 `manaMethod.enabled` (true; **false = the pages are unusable and everything is as before**), `maxPerCaster` (2, 1..4), `maxGlobal` (24, 4..64), `trueMagic.placeBlocks` (true),
 `trueMagic.placeFire` (true), `trueMagic.blockSeconds` (30, 5..300). Gameplay settings are server configs; there is no client setting (the drawing follows the existing effect quality).
@@ -405,7 +405,7 @@ What is the author's, not canon: every number (the gifts, the durations, the rad
 
 **3.4.0 and before**
 
-* **NEW**: the five pages; `mana/method/*` (rules, spec, generator, manager, true blocks, packet, config, self-tests, boot); `client/manamethod/RuneClient`; the packet `anime_multiverse:mana_method_rune`; `nusmp-mana-method-server.toml`; `tools/lang/mana_method.json`; the written rune: `RuneAlphabet`,
+* **NEW**: the five pages; `mana/method/*` (rules, spec, generator, manager, true blocks, packet, config, self-tests, boot); `client/manamethod/RuneClient`; the packet `anime_multiverse:mana_method_rune`; `nusmp/nusmp-mana-method-server.toml`; `tools/lang/mana_method.json`; the written rune: `RuneAlphabet`,
   `RuneGlyphLayout`, `vfx/client/layer/RuneWritingLayer`, the shape `RUNE_WRITING`, `AbstractVfxLayer.hardVertexCap` and `VfxVertexBuffer.beginActivation(limit, hardCap)`, the 9 textures, `tools/mana_method/` (texture generator, previews, reference frame), `tools/vfx_preview/scenes.d/mana_method.json`
   and an append-only block in `tools/vfx_preview/preview.py`; the previews listed above.
 * **REPLACED**: the dot-ring look (see "What was removed"); the earlier staged glyph looks (random sprites, then the staged hand-written rings) are now the one wired look.
@@ -472,7 +472,7 @@ Plain words first (rule 12). **What is built:** (A) who may use the Mana Method 
 **How it is read:** the server decides everything; the client only lists. The mastery and the element are read from the grimoire's skill instance, which the client already has (the same way the Signature Spell's `Fusion` tag is read on both sides), so PASSIVE and the element rule need **no packet**; TIMED needs one tiny packet to the player themselves so the menu knows the state is on.
 **What is not included:** the Mana Zone page, Omni Volley and Pressure Space keep the Mana Zone gate whatever `access` says (`GrimoireBook.isZoneGated` is untouched); `ManaZoneManager.gateOpenFor` is unchanged; no GUI code, no key, no new entity, no new block; the rune bolt, the sneak "both runes" and the True Magic page keep their element rules.
 
-### Settings (SERVER, `nusmp-mana-method-server.toml`, category `manaMethod`)
+### Settings (SERVER, `nusmp/nusmp-mana-method-server.toml`, category `manaMethod`)
 
 | Key | Default | Range | Meaning / what restores 3.7.0 |
 |---|---|---|---|

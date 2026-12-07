@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: {@code lords.classicVfx} in {@code config/nusmp-lords-vfx-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the Lord weapons (Black Axe of Sloth, Gunblade of Envy, Spear of
+ * Why: {@code lords.classicVfx} in {@code config/nusmp/nusmp-lords-vfx-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the Lord weapons (Black Axe of Sloth, Gunblade of Envy, Spear of
  * Vanity, Seifort) and the Black Sword Greed's Hunger of the Blade draw their own effect for every art, decree, state and level-up ({@code layer.LordLayer}). On: the layer draws nothing, so only the small particle puff
  * the old weapons also send is seen. The value is mirrored into the pure {@link LordVfxCodes} switch when the file loads or reloads; the dedicated server never registers this config.
  */

@@ -66,7 +66,7 @@ whenever the lease starts (the Salamander bond starts, or the Salamander comes o
 the hand's own camera basis for the billboards. The slim (Alex) arm is detected like the third person painter does (`WaterAuraRig.slim`: the arm pivot's y), the limb is scaled to 80 percent of its width
 and stays wide enough to cover the arm.
 
-**Settings** (client, `nusmp-spiritdive-client.toml`): `fuegoleonArm.look` = `DJINN` (default) | `V3` | `CLASSIC`, beside `fuegoleonArm.view`. V3 is the 3.0.0 arm (molten box model, flame sheets, a mane of
+**Settings** (client, `nusmp/nusmp-spiritdive-client.toml`): `fuegoleonArm.look` = `DJINN` (default) | `V3` | `CLASSIC`, beside `fuegoleonArm.view`. V3 is the 3.0.0 arm (molten box model, flame sheets, a mane of
 strands); CLASSIC is the plain molten model of 3.0.0 without sheets or mane (cheapest). A viewer who dislikes the new look changes one word. Nothing in the server config changed.
 
 **For the Spirit Dive builder:** `FuegoleonArmAura.drawsArm(AbstractClientPlayer p)` (public static) is true while this client draws the arm of `p` (lease running with a valid style, visible, the view not OFF),

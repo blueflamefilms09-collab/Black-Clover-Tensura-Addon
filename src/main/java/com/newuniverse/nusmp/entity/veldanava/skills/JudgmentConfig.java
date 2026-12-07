@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.entity.veldanava.skills;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config of the Veldanava ultimate skills: world/serverconfig/nusmp-veldanava-skills-server.toml. Everything here changes gameplay, so it is a SERVER setting; how the card screen
+ * Server config of the Veldanava ultimate skills: world/serverconfig/nusmp/nusmp-veldanava-skills-server.toml. Everything here changes gameplay, so it is a SERVER setting; how the card screen
  * looks is not configurable. Each call reads the default when the config is not loaded yet (a unit test, the first tick of a server).
  */
 public final class JudgmentConfig {

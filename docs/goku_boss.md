@@ -107,7 +107,7 @@ Examples with the defaults (preset overpowered, epWeight 0.6, epCap 8, perPlayer
 **During a fight he only ever grows:** a reading that falls (a strong player left) never lowers his health or damage; the reading is reset when a fight is lost or abandoned. When his maximum
 health changes he keeps the same share of the bar (no free heal, no instant loss), and the change does not count as damage or healing for the framework's budgets.
 
-## Settings: `nusmp-goku-boss-server.toml` (section `[goku_boss]`, server side)
+## Settings: `nusmp/nusmp-goku-boss-server.toml` (section `[goku_boss]`, server side)
 
 | Key | Default | Range | What it does |
 |---|---|---|---|
@@ -189,7 +189,7 @@ so the per-form hair and aura are the skin colour plus server-side particles.
 ## NEW / REPLACED / KEPT
 
 **NEW:** the whole `arc/goku` package (`GokuBoss`, `GokuLadder`, `GokuBossMath`, `GokuBossConfig`, `GokuFx`, `GokuMoves`, `GokuBosses`, `GokuBossEvents`, `GokuBossCommand`, `GokuBossSelfTests`); the
-settings file `nusmp-goku-boss-server.toml`; the command `/multiverse goku_boss`; ten skin files `arc_goku*.png`; `tools/goku_boss/gen_goku_skins.py`; the language key `entity.anime_multiverse.goku_boss`; three tests; this document; the
+settings file `nusmp/nusmp-goku-boss-server.toml`; the command `/multiverse goku_boss`; ten skin files `arc_goku*.png`; `tools/goku_boss/gen_goku_skins.py`; the language key `entity.anime_multiverse.goku_boss`; three tests; this document; the
 self-test prefix `goku.boss` in the smoke list.
 
 **REPLACED:** nothing. (Checked: the mod has the Saiyan forms for players and Goku abilities for players, but no Goku boss or NPC.)

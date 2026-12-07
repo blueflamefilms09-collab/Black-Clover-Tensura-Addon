@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.compat.maps;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: how much of the top-right corner a minimap takes is a taste of the player's screen, so it is a CLIENT config, {@code nusmp-compat-maps-client.toml}, section
+ * Why: how much of the top-right corner a minimap takes is a taste of the player's screen, so it is a CLIENT config, {@code nusmp/nusmp-compat-maps-client.toml}, section
  * {@code [compat.maps]}. Read by the client helper {@code MapHudAvoid}; the readers answer their defaults while the spec is not loaded.
  */
 public final class MapsClientConfig {

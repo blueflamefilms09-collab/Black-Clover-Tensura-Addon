@@ -34,7 +34,7 @@ the text sources do not give (hair and eye glow, the exact blade shapes) come fr
 
 | | What |
 |---|---|
-| **NEW** | the character tier and the remade standard tier of the four dives (`book/SpiritDiveTier`, the grade in bits 4-5 of the style number of `Aura.SPIRIT_DIVE`); 14 new geo pieces (`spiritdive_arm_wind_halo`, `wind_blades_l/r`, `wind_hair`, `fire_mane`, `fire_cape`, `fire_flames_l/r`, `flame_arm_r`, `water_ribbon_l/r`, `water_rings`, `water_train`, `earth_crown`); the procedural effects (`client/aura/SpiritDiveFx`); the sprites (`textures/aura/sdv_*`: light column, entry pillar, shockwave, four sigils, rune ring, flame sheet, wisp), the vein layers (`spirit2_<element>_veins`) and a warmer fire skin (`spirit2_fire_shell`); the particle trail (`client/aura/DiveParticles`, seven themes `spirit_dive.*`); Fuegoleon's flaming arm (`Aura.FUEGOLEON_ARM`, `book/FuegoleonArm`, `FuegoleonArmRules`, `client/aura/FuegoleonArmAura`, `FuegoleonArmFx`, `FireArmFirstPerson`); the server config `nusmp-spiritdive-server.toml` and the client config `nusmp-spiritdive-client.toml`; two self-tests; unit and scan tests; the generator kit (`tools/gen_spirit_dive_v2.py`, `sdv_lib.py`, `sdv_sprites.py`) and the preview sheet tool |
+| **NEW** | the character tier and the remade standard tier of the four dives (`book/SpiritDiveTier`, the grade in bits 4-5 of the style number of `Aura.SPIRIT_DIVE`); 14 new geo pieces (`spiritdive_arm_wind_halo`, `wind_blades_l/r`, `wind_hair`, `fire_mane`, `fire_cape`, `fire_flames_l/r`, `flame_arm_r`, `water_ribbon_l/r`, `water_rings`, `water_train`, `earth_crown`); the procedural effects (`client/aura/SpiritDiveFx`); the sprites (`textures/aura/sdv_*`: light column, entry pillar, shockwave, four sigils, rune ring, flame sheet, wisp), the vein layers (`spirit2_<element>_veins`) and a warmer fire skin (`spirit2_fire_shell`); the particle trail (`client/aura/DiveParticles`, seven themes `spirit_dive.*`); Fuegoleon's flaming arm (`Aura.FUEGOLEON_ARM`, `book/FuegoleonArm`, `FuegoleonArmRules`, `client/aura/FuegoleonArmAura`, `FuegoleonArmFx`, `FireArmFirstPerson`); the server config `nusmp/nusmp-spiritdive-server.toml` and the client config `nusmp/nusmp-spiritdive-client.toml`; two self-tests; unit and scan tests; the generator kit (`tools/gen_spirit_dive_v2.py`, `sdv_lib.py`, `sdv_sprites.py`) and the preview sheet tool |
 | **REPLACED** (the old one stays behind the client option `spiritDive.classicLook`) | the LOOK of the four dives: the heavy armour-like piece lists (greaves, claws, sleeves, the cross-hatched fire wings, the water wings and halo of the Valkyrie armour at the full stage ...) are no longer drawn by default; the lists of the remade look are `SpiritDivePieces.pieces(element, stage, grade)`; the old lists, painter passes, models and textures are all still there and `classicLook = true` draws exactly the 1.99 dive |
 | **KEPT** | how a dive is entered, left and paid (`GrimoireBook.spiritDive`, the gauge, the stats, the upkeep, the half and full stages, the upgrade): not touched; the style numbers of the standard tier are the same numbers as before (the grade bits are 0); every old model, texture, enum constant and page; the Time Magic VFX (not touched) |
 
@@ -86,7 +86,7 @@ behind it (a real refraction cannot be done with the mod's render types: it is a
 The flames leap during a cast and burn highest during the Fire dive. First person (`FireArmFirstPerson`): for an empty hand the arm is drawn inside the game's own arm draw (`RenderArmEvent`), for a hand
 that holds an item at the same hand pose the Djinn gauntlet uses (`RenderHandEvent`); only the RIGHT arm, only while the arm is on, nothing else of the hand is changed.
 
-**Settings.** Server: `spiritDive.fuegoleonArm` (default true). Client (`nusmp-spiritdive-client.toml`): `fuegoleonArm.view` = `OFF`, `FLARE` (only while casting, diving or with the Salamander out) or
+**Settings.** Server: `spiritDive.fuegoleonArm` (default true). Client (`nusmp/nusmp-spiritdive-client.toml`): `fuegoleonArm.view` = `OFF`, `FLARE` (only while casting, diving or with the Salamander out) or
 `ALWAYS` (default: also at rest, a quieter flame). Not for anyone whose grimoire is not Fuegoleon's: other Fire users get the standard Salamander look.
 
 **3.1: the default look of the arm is now the Djinn-style flame limb** (a sculpted limb of flame forged in piece by piece, `docs/magic/fuegoleon_arm_djinn.md`); the arm described in this section is kept as the client option `fuegoleonArm.look = V3` (and `CLASSIC` for the plain molten model).
@@ -95,9 +95,9 @@ that holds an item at the same hand pose the Djinn gauntlet uses (`RenderHandEve
 
 | File | Key | Default | Effect |
 |---|---|---|---|
-| `nusmp-spiritdive-server.toml` (SERVER) | `spiritDive.characterTier` | true | false: every dive is sent as the standard tier |
+| `nusmp/nusmp-spiritdive-server.toml` (SERVER) | `spiritDive.characterTier` | true | false: every dive is sent as the standard tier |
 | | `spiritDive.fuegoleonArm` | true | false: the arm is never turned on |
-| `nusmp-spiritdive-client.toml` (CLIENT) | `spiritDive.classicLook` | false | true: the 1.99 look, exactly as it was |
+| `nusmp/nusmp-spiritdive-client.toml` (CLIENT) | `spiritDive.classicLook` | false | true: the 1.99 look, exactly as it was |
 | | `spiritDive.characterEffects` | true | false: every dive is drawn as the standard tier |
 | | `spiritDive.particles` | true | the particle trail |
 | | `fuegoleonArm.view` | ALWAYS | OFF / FLARE / ALWAYS |

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.foundry;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Mob Foundry, {@code world/serverconfig/nusmp-labyrinth-mega-foundry-server.toml}, section {@code [foundry]}. Its own file (the pattern of
+ * Why: server config of the Mob Foundry, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-foundry-server.toml}, section {@code [foundry]}. Its own file (the pattern of
  * {@code HubConfig}, {@code RiftConfig}) so a server owner can retune or switch off the 400 custom mobs without touching the Dungeon Master's file. {@code weight} is the share
  * (percent) of the Dungeon Master's spawns that are replaced by a foundry mob of the floor's tier and road; the other spawns are the old tables, unchanged. Every value is a plain
  * {@code define} / {@code defineInRange} and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet.

@@ -95,7 +95,7 @@ public final class DjinnCommand {
     /**
      * {@code bind [main|off|slot <0-40>] [djinn]}: binds a Seal you carry to the vessel in a hand or an inventory slot with the normal price and trial. It reads the
      * inventory, so Better Combat's two-handed off-hand rule (or any other mod's click handling) cannot stop it. Players may use it unless
-     * {@code commandBind} is switched off in {@code nusmp-djinn-bind-server.toml}.
+     * {@code commandBind} is switched off in {@code nusmp/nusmp-djinn-bind-server.toml}.
      */
     private static LiteralArgumentBuilder<CommandSourceStack> bindNode() {
         return Commands.literal("bind")

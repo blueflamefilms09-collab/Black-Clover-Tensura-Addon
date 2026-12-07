@@ -21,7 +21,7 @@ nothing opened a seal around a player who was still inside).
 | `/dungeon floor`, `/dungeon status`, `/dungeon release`, `/dungeon unstuck [party]`, `/dungeon help`; `/multiverse mega system floor`, `/multiverse mega lock ...` | NEW |
 | The escape rules: `EscapeRules`, `UnstuckRules`, `LockCase`, `LockBook`, `LockRunes`, `MechLock`, `UnstuckService`, `SectorReach` | NEW |
 | `StairReach` (the flood fill) and its call in `SectorAudit` | NEW (the audit's old "unreachable rooms" check is KEPT) |
-| Configs `nusmp-labyrinth-mega-floorinfo-server.toml`, `nusmp-labyrinth-mega-lock-server.toml`, two keys in the client config | NEW |
+| Configs `nusmp/nusmp-labyrinth-mega-floorinfo-server.toml`, `nusmp/nusmp-labyrinth-mega-lock-server.toml`, two keys in the client config | NEW |
 | Self-tests `system.floor_info`, `lock.escape` | NEW |
 | The Sealed Archway's reset of an abandoned trial, the mechanics' "ends when the area is empty for five seconds", the Directional Lock, the Rift pocket's exit | KEPT, untouched; the new rules sit beside them |
 | Nothing was replaced and nothing was removed | |
@@ -97,8 +97,8 @@ mechanic going from waiting to active is not news (the report listed it), and a 
 * `/dungeon floor` (every player): the window and the chat lines. `/multiverse mega system floor [player]` (permission 2): the same for another player, printed to the operator.
 * Key `key.anime_multiverse.system_floor`, default period, category "Multiverse: System": asks the server again (so a mechanic that changed since is in it); pressed while the report is up it
   dismisses it.
-* Server `nusmp-labyrinth-mega-floorinfo-server.toml` `[floorinfo]`: `enabled`, `arriveCooldownSeconds`, `mechanicUpdates`, `updateCooldownSeconds`, `chatCopy`. Client
-  `nusmp-labyrinth-mega-system-client.toml` `[system]`: `floorCard`, `floorCardSeconds`.
+* Server `nusmp/nusmp-labyrinth-mega-floorinfo-server.toml` `[floorinfo]`: `enabled`, `arriveCooldownSeconds`, `mechanicUpdates`, `updateCooldownSeconds`, `chatCopy`. Client
+  `nusmp/nusmp-labyrinth-mega-system-client.toml` `[system]`: `floorCard`, `floorCardSeconds`.
 
 ### Files
 | File | What and why |
@@ -163,7 +163,7 @@ test does not apply. Creative players pay nothing. The cost is paid once, by the
 `/dungeon status` (sealed? by what, for how long, when the rune comes, when it opens at the latest), `/dungeon release` (open the seal you stand in once its rune is ready; for a
 player who cannot see the rune), `/dungeon help`. Operators: `/multiverse mega lock list | release [player] | unstuck <player> | cases | reach [sector]`.
 
-### Config (`nusmp-labyrinth-mega-lock-server.toml`, `[lock]`)
+### Config (`nusmp/nusmp-labyrinth-mega-lock-server.toml`, `[lock]`)
 `enabled`, `runes`, `trials`, `mechanics`, `absentSeconds` 10, `runeAfterSeconds` 60, `idleRuneSeconds` 15, `rescueMinutes` 5, `maxSealSeconds` 600, `bossMaxSeconds` 900,
 `unsolvableSeconds` 30, `unstuckCooldownSeconds` 300, `unstuckPartyCooldownSeconds` 600, `unstuckXpLevels` 3, `unstuckHostileRadius` 8. With `enabled = false` the dungeon is as it
 was before this update.

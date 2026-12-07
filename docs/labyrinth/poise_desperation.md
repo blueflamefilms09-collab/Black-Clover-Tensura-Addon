@@ -59,7 +59,7 @@ attacker's attack damage). No hunger or exhaustion is touched. No skill tree, no
   (`LivingChangeTargetEvent` cancelled) and cannot hurt one (`LivingIncomingDamageEvent` cancelled: arrows, blasts, abilities). Servants and pets of players are not "dungeon monsters": the dungeon
   still hunts them and they still fight it. The player is never part of the rule.
 
-## Config (`nusmp-labyrinth-mega-foundry-server.toml`, section `[foundry.poise]`; no new file to register)
+## Config (`nusmp/nusmp-labyrinth-mega-foundry-server.toml`, section `[foundry.poise]`; no new file to register)
 
 | Key | Default | Meaning |
 |-----|---------|---------|

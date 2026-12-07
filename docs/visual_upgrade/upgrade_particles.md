@@ -47,7 +47,7 @@ sprite covers about half the view width, and a few of them overlap. The custom `
 
   | rule | value |
   |---|---|
-  | `particles.upgradeDensity` (client file `nusmp-particles-client.toml`, `FxConfig.upgradeDensity`) | 0.0 to 1.0, **default 0.5**, a straight multiplier on every table rate (so the defaults are halved) |
+  | `particles.upgradeDensity` (client file `nusmp/nusmp-particles-client.toml`, `FxConfig.upgradeDensity`) | 0.0 to 1.0, **default 0.5**, a straight multiplier on every table rate (so the defaults are halved) |
   | per held item | 16 / 10 / 4 particles a second at HIGH / MEDIUM / LOW (token bucket, half a second of burst) |
   | per player (all items held or worn) | 28 / 18 / 8 a second |
   | alive at once, all holders | 240 / 140 / 60 (x client allowance / 400, clamped 0.25 to 1.5) over a 30-tick life window |

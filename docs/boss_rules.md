@@ -5,7 +5,7 @@ classes were type-checked against API stubs, nothing ran in game. This is a REPL
 skills, including Instant Regeneration" design (the old code stays, behind switches and filters) and of Lucius's move chooser (the old
 chooser stays as the fallback). Everything else is new.
 
-## Config: `nusmp-boss-rules-server.toml`, section `[bossRules]`
+## Config: `nusmp/nusmp-boss-rules-server.toml`, section `[bossRules]`
 
 | Key | Default | What it does |
 |---|---|---|
@@ -122,7 +122,7 @@ put in front of the gates.
 Checked for a gap and left every number as it was: the one asymmetry is that the attacker scale reaches x11 while the threat out
 stops at x3 (so above 1M EP a build out-scales the boss's hit roughly 3 to 4 times over), but the flat budget floor and the 40% hit cap
 are exactly the parts that do not depend on EP, so a high-EP build still meets a 17 s floor and a 40% hit. Raising `dpsCapFraction`
-or `dpsCapFinalPhaseScale` (existing keys of `nusmp-boss-budget-server.toml`) is the lever if the owner wants longer fights; changing
+or `dpsCapFinalPhaseScale` (existing keys of `nusmp/nusmp-boss-budget-server.toml`) is the lever if the owner wants longer fights; changing
 the factor shape would touch every Zogratis fight, so it is listed as a decision, not changed.
 
 ## Uncertain and not checked in game

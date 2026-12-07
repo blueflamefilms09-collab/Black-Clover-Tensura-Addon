@@ -9,7 +9,7 @@ loop per road, and their own loops for safe rooms, the Hub and rift pockets, all
 | | What |
 |---|---|
 | NEW | `audio/music/*` (pure catalogue, rules, cross-fade director, sound registry, state packet, server evaluation, self-test) |
-| NEW | `client/music/*` (the engine, the sound instance, the client state, the client config `nusmp-music-client.toml`) |
+| NEW | `client/music/*` (the engine, the sound instance, the client state, the client config `nusmp/nusmp-music-client.toml`) |
 | NEW | 25 sound events `anime_multiverse:music.<...>` and their `sounds.json` entries (appended after the mob voices) |
 | NEW | 25 loops `assets/anime_multiverse/sounds/music/*.ogg` (7,209,097 bytes = 6.87 MiB in total), the generator `tools/audio/gen_music.py` |
 | NEW | lang fragment `tools/lang/themed_music.json` (the track titles of the optional "now playing" line) |
@@ -45,7 +45,7 @@ server (once a second per player)            client (every tick)
   vanilla returns by itself. `stopVanilla = false` keeps vanilla playing as well.
 * **Volume**: the loops play in the MUSIC category, so the vanilla Music slider (and the Master slider) scale them with no code of ours; at Music = 0 nothing is started (no
   streaming of a file nobody can hear). `themedVolume` (0 to 1, default 0.8) is a second, mod-only multiplier.
-* **Config** `nusmp-music-client.toml`, section `[music]`: `themed` (master switch, default true), `themedVolume`, `fadeSeconds` (0.5 to 20, default 4), `cooldownSeconds`
+* **Config** `nusmp/nusmp-music-client.toml`, section `[music]`: `themed` (master switch, default true), `themedVolume`, `fadeSeconds` (0.5 to 20, default 4), `cooldownSeconds`
   (0 to 120, default 12), `stopVanilla` (true), `showTitle` (false: shows the track title above the hotbar when it starts).
 * **Cost**: the server does one sector lookup, one safe-room lookup and one entity scan of a 80 x 40 x 80 box per player per second, only inside the dungeon, and sends a packet
   only on change or every 5 s. The client does a few comparisons per tick and keeps at most three streamed loops open. No allocation per tick beyond the map iterator.

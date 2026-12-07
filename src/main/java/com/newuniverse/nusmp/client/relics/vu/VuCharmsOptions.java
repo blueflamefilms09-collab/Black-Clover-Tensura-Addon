@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.vu;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client option of the charms / Genesis worn relics visual upgrade: config/nusmp-visual-charms-client.toml, key {@code visual.upgrade} (default true). Off = every relic of the
+ * Client option of the charms / Genesis worn relics visual upgrade: config/nusmp/nusmp-visual-charms-client.toml, key {@code visual.upgrade} (default true). Off = every relic of the
  * slice is held and worn as the older library models of 1.101.x (the upgrade files stay on disk and nothing else changes). Registered once from the client section of the mod
  * constructor: {@code modContainer.registerConfig(ModConfig.Type.CLIENT, VuCharmsOptions.SPEC, "nusmp/nusmp-visual-charms-client.toml")}.
  */

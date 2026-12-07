@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.bossdrops;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the owner and the server operators tune the boss drops without code. SERVER config {@code nusmp-bossdrops-server.toml}, section {@code [bossdrops]}. Every reader goes through {@link #get},
+ * Why: the owner and the server operators tune the boss drops without code. SERVER config {@code nusmp/nusmp-bossdrops-server.toml}, section {@code [bossdrops]}. Every reader goes through {@link #get},
  * which answers the default while the spec is not loaded yet. The drop tables themselves are data (docs/bosses/boss_drops.md).
  */
 public final class BossDropConfig {

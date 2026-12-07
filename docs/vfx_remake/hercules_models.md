@@ -6,7 +6,7 @@ The Hercules ultimate keeps its ten `HERCULES_*` shapes (nothing added, nothing 
 
 | | What |
 | --- | --- |
-| NEW | `HerculesModels` (pure geometry: 6 static meshes, the poser), `HerculesMeshDraw` (the drawer), `HerculesModelsConfig` (the CLIENT setting `visual.herculesModels`, file `nusmp-hercules-client.toml`), `textures/particle/hercules_model_atlas.png` (512 x 512, 16 material cells) and `hercules_model_fissure.png` (64 x 256) from `tools/gen_hercules_model_textures.py`, ground fissures (LEAP, TREMOR, ROAR, SHOCKWAVE), the boulder (THROW power 2), the aftershock variant (TREMOR power <= 10), 7 preview scenes, `HerculesModelsTest`. |
+| NEW | `HerculesModels` (pure geometry: 6 static meshes, the poser), `HerculesMeshDraw` (the drawer), `HerculesModelsConfig` (the CLIENT setting `visual.herculesModels`, file `nusmp/nusmp-hercules-client.toml`), `textures/particle/hercules_model_atlas.png` (512 x 512, 16 material cells) and `hercules_model_fissure.png` (64 x 256) from `tools/gen_hercules_model_textures.py`, ground fissures (LEAP, TREMOR, ROAR, SHOCKWAVE), the boulder (THROW power 2), the aftershock variant (TREMOR power <= 10), 7 preview scenes, `HerculesModelsTest`. |
 | REPLACED (only while the setting is on and the thing is near) | the flat HAND and FIST sprites of GRIP and STRIKE, the flat LAUREL wreath plane and RING plane over the head and the flat LAUREL plane on the floor of INVICTUS, the flat stone sprites ("slabs") of TREMOR, THROW, LEAP and SHOCKWAVE (the first up to eight / four / four / three of them become 3D rock chunks). |
 | KEPT | every 3.19.0 texture, every 3.19.0 draw call (they are the fallback), the three chains, rings, flashes, cracks, web, dust and embers, the hit-stop, every duration, shape order, the 200-vertex budget of INVICTUS, the server code, the Time Magic layer (untouched). With `herculesModels = false` the layer draws exactly what 3.19.0 drew. |
 
@@ -32,7 +32,7 @@ How it is read in game:
 
 ## Setting
 
-`config/nusmp-hercules-client.toml`, `[visual] herculesModels = true` (CLIENT: it only changes how things look). Off = the flat sprites of 3.19.0, nothing else changes. Mirrored into the pure `HerculesModels.enabled()` like `FlatProps`. Even with it on, a model is replaced by the 3.19.0 sprite when the particle setting is at minimum, when it is further than 64 blocks (rocks 44, the wreath 36) from the camera, or when it does not fit what is left of the activation budget.
+`config/nusmp/nusmp-hercules-client.toml`, `[visual] herculesModels = true` (CLIENT: it only changes how things look). Off = the flat sprites of 3.19.0, nothing else changes. Mirrored into the pure `HerculesModels.enabled()` like `FlatProps`. Even with it on, a model is replaced by the 3.19.0 sprite when the particle setting is at minimum, when it is further than 64 blocks (rocks 44, the wreath 36) from the camera, or when it does not fit what is left of the activation budget.
 
 ## How it is drawn (and why it is cheap)
 

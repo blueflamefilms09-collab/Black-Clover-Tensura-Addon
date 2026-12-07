@@ -12,7 +12,7 @@ Item: `hellblaze_the_demon_sin` (`relics/wave/Wave71.java`). Only the LOOK chang
 | Sheath (saya) | Black lacquer, follows the curve, glowing red lines, koiguchi, kojiri, kurikata, sageo. Drawn in the OFF-HAND only when that hand is empty, in first person and third person. Purely visual: no item, no slot, no packet. | `..__saya.txt`, `client/HellblazeSayaLayer.java` |
 | Purple on every hit | The glow, the veins and the halo shift from dark red to purple (150, 60, 200) when the wielder lands a hit and fall back to red over 10 ticks (about 0.5 s). | `client/upgrade/HellblazeHits.java`, `HellblazeTone.java`, `WeaponRenderer`, `WeaponUpgrade` |
 | Katana swing | Better Combat `katana` preset, one-handed, the longsword's reach (+0.25). | `data/anime_multiverse/weapon_attributes/hellblaze_the_demon_sin.json` |
-| Setting | `visual.hellblazeKatana` in `config/nusmp-visual-upgrade-god-client.toml` (CLIENT config, this machine only), default `true`. `false` = the old black jagged broadsword with its orange fire, exactly as before. | `UpgradeConfig` |
+| Setting | `visual.hellblazeKatana` in `config/nusmp/nusmp-visual-upgrade-god-client.toml` (CLIENT config, this machine only), default `true`. `false` = the old black jagged broadsword with its orange fire, exactly as before. | `UpgradeConfig` |
 
 ## NEW / REPLACED / KEPT (rule 5)
 

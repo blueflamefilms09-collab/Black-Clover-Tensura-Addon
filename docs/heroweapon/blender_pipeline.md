@@ -53,7 +53,7 @@ only their baked shapes are in the skin.
 ## Old models
 
 - The models of before 3.79.0 stay in `weapon_meshes/classic` and `textures/entity/weapon/classic`; the client setting
-  `classicHeroWeaponModels` (`nusmp-heroweapon-client.toml`, section `models`) draws them.
+  `classicHeroWeaponModels` (`nusmp/nusmp-heroweapon-client.toml`, section `models`) draws them.
 - The 3.79.0 code-built models are replaced by the Blender ones (asked for by the owner); their generators
   (`tools/heroweapon/art_hart1.py` .. `art_hart4.py`) stay in the repo; since 3.83.0 the curse looks are Blender-made too, and the old
   curse looks are in the classic folders as well.

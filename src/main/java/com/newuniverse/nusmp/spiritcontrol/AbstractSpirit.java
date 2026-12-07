@@ -8,7 +8,7 @@ import java.util.List;
 import java.util.Set;
 
 /**
- * Why: the plumbing every {@link SpiritHandle} shares: the pure catalogue row it delegates to (id, name, magics, abilities, spells), the spirit's own switch in {@code nusmp-spirit-control-server.toml}
+ * Why: the plumbing every {@link SpiritHandle} shares: the pure catalogue row it delegates to (id, name, magics, abilities, spells), the spirit's own switch in {@code nusmp/nusmp-spirit-control-server.toml}
  * and the fallback start point of a spell (the owner's shoulder). A spirit package extends this and fills in the five real methods.
  */
 public abstract class AbstractSpirit implements SpiritHandle {

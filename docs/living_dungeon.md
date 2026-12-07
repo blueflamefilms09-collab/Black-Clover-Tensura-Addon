@@ -122,7 +122,7 @@ Poisoning** (maximum health -10% per level, 5 levels), **Magicule Sickness** (na
 | `MobSpawnEvent` | `FinalizeSpawnEvent` (cancel by spawn type) |
 | `LivingDropsEvent` | same event name in `net.neoforged.neoforge.event.entity.living` |
 | `Goal` subclasses | same (`net.minecraft.world.entity.ai.goal.Goal`), registered from `registerGoals()` of the entity |
-| Config | `nusmp-dungeon-server.toml` (`[dungeon]` section), `DungeonConfig` |
+| Config | `nusmp/nusmp-dungeon-server.toml` (`[dungeon]` section), `DungeonConfig` |
 
 `HuntForSustenanceGoal` (the design's sample), as it will be written for 1.21.1 in stage 2:
 
@@ -154,7 +154,7 @@ public class HuntForSustenanceGoal extends Goal {
 
 | Version | Stage | What |
 |---|---|---|
-| **1.17.0** | Foundation | this document; the dimension and its type; `EcosystemData` and its tick (oxygen, magicule); tiers and their hazards (heat, suffocation, magicule radiation, conductive water, fire eating oxygen); spawn bypass; mined-terrain regrowth; the Dungeon Maw (ambient density, roots, entry, Root Gate); global broadcasts; the three effects; `/multiverse dungeon ...`; `nusmp-dungeon-server.toml` |
+| **1.17.0** | Foundation | this document; the dimension and its type; `EcosystemData` and its tick (oxygen, magicule); tiers and their hazards (heat, suffocation, magicule radiation, conductive water, fire eating oxygen); spawn bypass; mined-terrain regrowth; the Dungeon Maw (ambient density, roots, entry, Root Gate); global broadcasts; the three effects; `/multiverse dungeon ...`; `nusmp/nusmp-dungeon-server.toml` |
 | **1.18.0** | The food web | Hunger; Dungeon Slime, Living Armor, Basilisk, Direwolf; the goals; breeding, starvation, extinction; carcasses; no drops |
 | **1.18.0** | Table | Butcher Cleaver; cuts, raw toxicity, Holy Water, cooked meals with buffs and temporary skills/attributes |
 | **1.19.0** | Polish | the Dungeon uses the **real mobs of base Tensura** (and Ice and Fire if installed) through an entity-type-tag roster instead of the custom 1.18.0 creatures; every block of the Dungeon is **unbreakable** (events plus a Level mixin); the **Golden City** is built; Magic Sense blunts the radiation; cooked meals lend a skill and a second magic; a reward for cutting a Maw's roots; the Dungeon's own sky, fog and sounds |

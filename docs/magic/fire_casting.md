@@ -4,7 +4,7 @@ Owner request: rework HOW the existing Fire grimoire pages are cast for Magna, M
 
 Nothing here was seen in a game. Every picture is the project's headless rasteriser (see section 9).
 
-The whole feature is one **server** config switch: `magic.fireCasting` in `nusmp-firecast-server.toml` (default `true`; `false` gives back the old generic casting for everybody).
+The whole feature is one **server** config switch: `magic.fireCasting` in `nusmp/nusmp-firecast-server.toml` (default `true`; `false` gives back the old generic casting for everybody).
 
 ## 1. The four styles at a glance
 
@@ -158,7 +158,7 @@ A **shared frame budget** `FireCastLod.FRAME_QUADS = 3200` quads for all Salaman
 
 ### 4.2 Moods: poses, faces and creature sounds (the Salamander does not speak)
 
-Owner request: let the spirits show different poses, faces and voice lines where that makes sense. The Salamander is a fire lizard-dragon and does NOT speak, so it has poses (new clips on both forms), faces (plate swaps on the head) and creature sounds (a trill, a hiss, a roar; no word anywhere). The server picks them from what happens; the clients only play what the synced param says. Everything below is behind two SERVER switches in `nusmp-firecast-server.toml`: `magic.salamanderMoods` (poses and faces, default true) and `magic.salamanderSounds` (creature sounds, default true; false also gives the big form's summon its plain Ravager roar back). Both false = the Salamander perches, flies and breathes exactly as before.
+Owner request: let the spirits show different poses, faces and voice lines where that makes sense. The Salamander is a fire lizard-dragon and does NOT speak, so it has poses (new clips on both forms), faces (plate swaps on the head) and creature sounds (a trill, a hiss, a roar; no word anywhere). The server picks them from what happens; the clients only play what the synced param says. Everything below is behind two SERVER switches in `nusmp/nusmp-firecast-server.toml`: `magic.salamanderMoods` (poses and faces, default true) and `magic.salamanderSounds` (creature sounds, default true; false also gives the big form's summon its plain Ravager roar back). Both false = the Salamander perches, flies and breathes exactly as before.
 
 **Poses (new animation clips; the four old ones, `idle`, `perch`, `fly`, `breathe`, stay first and unchanged; all written by `tools/gen_salamander_poses.py`):**
 

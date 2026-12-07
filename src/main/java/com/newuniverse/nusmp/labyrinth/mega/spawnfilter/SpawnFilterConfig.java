@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import java.util.List;
 
 /**
- * Why: server config of the Dungeon's spawn filter, {@code world/serverconfig/nusmp-labyrinth-mega-spawnfilter-server.toml}, section {@code [spawn]}: the
+ * Why: server config of the Dungeon's spawn filter, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-spawnfilter-server.toml}, section {@code [spawn]}: the
  * creature blacklist (the Gorgon by default, more can be added), and the themed palette that keeps a floor's creatures to the factions its Region Theme
  * likes. Its own spec so the filter never edits another builder's config, plain {@code define} calls only, and every reader goes through {@link #get}, which
  * answers the default while the spec is not loaded yet.

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.balance;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the damage scale-down changes gameplay, so every number is a SERVER setting of its own, {@code nusmp-damage-server.toml}, section {@code [damage]} (docs/damage_scale_down.md). Off
+ * Why: the damage scale-down changes gameplay, so every number is a SERVER setting of its own, {@code nusmp/nusmp-damage-server.toml}, section {@code [damage]} (docs/damage_scale_down.md). Off
  * ({@code scaleDownEnabled = false}) brings back the old numbers exactly. Readers answer the default while the spec is not loaded (unit tests, early startup).
  */
 public final class DamageScaleConfig {

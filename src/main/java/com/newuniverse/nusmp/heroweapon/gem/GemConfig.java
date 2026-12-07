@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: how a player is chosen by a hero weapon is the part of the job the owner did not specify, so the numbers that shape it are a server owner's to change
  * without a rebuild: how long the ritual is held, how still the player must stand, how much open space it needs, whether the survival route exists at all.
- * Its own file, {@code nusmp-heroweapon-gem-server.toml}, section {@code [gem]}, registered by {@link GemSystem#init}. Every value is a plain {@code define}
+ * Its own file, {@code nusmp/nusmp-heroweapon-gem-server.toml}, section {@code [gem]}, registered by {@link GemSystem#init}. Every value is a plain {@code define}
  * / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through
  * {@link #get}, which answers the default while the spec is not loaded yet (the item's use duration is read by the client before any server config exists).
  */
@@ -31,7 +31,7 @@ public final class GemConfig {
         OPEN_ABOVE = b.comment("Blocks of clear space the ritual needs above the player's head (a sky is not required, a cavern will do). 0 switches the rule off.")
                 .defineInRange("openAbove", 4, 0, 16);
         HOLY_FREE_ONLY = b.comment("The Holy Calling Gem only chooses among the Legendary Weapons that nobody holds right now. When false it may also pick one that is held, which",
-                "only succeeds if the core's own rule (holyUnique in nusmp-heroweapon-server.toml) lets two players share it.")
+                "only succeeds if the core's own rule (holyUnique in nusmp/nusmp-heroweapon-server.toml) lets two players share it.")
                 .define("holyGemFreeOnly", true);
         EFFECTS = b.comment("The ritual circle, the pillar of light and the sounds. The countdown, the title and the messages stay.")
                 .define("effects", true);

@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.book;
 
 import com.newuniverse.nusmp.NUConfig;
 
-/** 1.99.0: the three strengths of the armour policy ({@code config/nusmp-common.toml}, section armour), read safely: before the config is loaded every answer is 1. */
+/** 1.99.0: the three strengths of the armour policy ({@code config/nusmp/nusmp-common.toml}, section armour), read safely: before the config is loaded every answer is 1. */
 public final class ArmourConfig {
     private ArmourConfig() {}
 

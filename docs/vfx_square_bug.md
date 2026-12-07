@@ -50,7 +50,7 @@ the colour packing. The only difference a draw can see is the one added here (th
 | `vfx/client/TextureAudit.java` | reads a PNG once through the resource manager (sampled to 512), caches the kind, logs a missing texture once |
 | `vfx/client/VfxVertexBuffer.java:267-279` | defensive, per batch: sets shader, **colour modulator (1,1,1,1)**, depth mask, cull, depth test, texture and blend itself (nothing a draw before it left behind reaches it); the bound texture goes through `textureGuard` |
 | `vfx/client/VfxTextureGuard.java`, `SoftCircleTexture.java`, `vfx/SoftCircle.java` | a texture that does not exist, or an additive flat sprite (named ring/circle/glow...) that came out opaque, is drawn as a generated 64x64 soft white disc with transparent corners (a dynamic texture, registered once) instead of the missing-texture checker or a solid square |
-| `vfx/client/VfxSafeBlendConfig.java`, `NUSMP.java` | client config `config/nusmp-vfx-client.toml`, `vfx.safeBlend` (default `false`): `true` forces the alpha-weighted blend for every additive aura sprite and also swaps any additive flat sprite that is opaque |
+| `vfx/client/VfxSafeBlendConfig.java`, `NUSMP.java` | client config `config/nusmp/nusmp-vfx-client.toml`, `vfx.safeBlend` (default `false`): `true` forces the alpha-weighted blend for every additive aura sprite and also swaps any additive flat sprite that is opaque |
 | `vfx/client/VfxDefinitions.java`, `VfxClientEvents.java` | the audit, guard and render-type caches are emptied on a resource reload; the guard is installed |
 
 Why not repaint the textures (black under alpha)? The effect engine blends them as straight alpha with linear filtering, where the colour under alpha is what keeps the edges from getting a dark fringe: it
@@ -79,7 +79,7 @@ fails if the layer ever mentions the fix.
 
 | | |
 |---|---|
-| NEW | `additiveAlpha` render type, `AdditiveTypes`, `TextureAlpha`, `AdditivePolicy`, `SoftCircle`, `SquareBugAudit`, `TextureAudit`, `VfxTextureGuard`, `SoftCircleTexture`, `VfxSafeBlendConfig` (`nusmp-vfx-client.toml`), self-test `vfx.square_bug`, tests, `tools/vfx_square_bug/*`, this document |
+| NEW | `additiveAlpha` render type, `AdditiveTypes`, `TextureAlpha`, `AdditivePolicy`, `SoftCircle`, `SquareBugAudit`, `TextureAudit`, `VfxTextureGuard`, `SoftCircleTexture`, `VfxSafeBlendConfig` (`nusmp/nusmp-vfx-client.toml`), self-test `vfx.square_bug`, tests, `tools/vfx_square_bug/*`, this document |
 | REPLACED | `AuraRender.additive` (was `RenderType.eyes(t)`, now the audited choice); the colour/state handling at the start of `VfxVertexBuffer.flush` (per batch instead of once) |
 | KEPT | every texture, every effect, `RenderType.eyes` for all textures that are black under alpha and for all direct `eyes` uses outside the aura/prop painters (glow skins of armour and weapons: relics and weapon renderers are not touched), the Time Magic VFX, batch order and vertex output of the buffer |
 

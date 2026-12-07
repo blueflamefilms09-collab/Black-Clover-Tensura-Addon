@@ -153,7 +153,7 @@ the chat speaks a line at each step. The opening Bow is forced through `chooseMo
 
 ## 8. Config, effects, language, icons
 
-* Config file `nusmp-spade-server.toml`, section `[spade]` (`SpadeConfig`, shared with Morris): `flattenedAir` (true), `kneelSeconds` (2.5, range 0.5-3.0), `bowGraceTicks` (4, range 0-20), `luciferoDamage` (1.0, range 0.25-3.0); `structuralTuning`, `tuningCut`, `morrisDamage` are Morris's.
+* Config file `nusmp/nusmp-spade-server.toml`, section `[spade]` (`SpadeConfig`, shared with Morris): `flattenedAir` (true), `kneelSeconds` (2.5, range 0.5-3.0), `bowGraceTicks` (4, range 0-20), `luciferoDamage` (1.0, range 0.25-3.0); `structuralTuning`, `tuningCut`, `morrisDamage` are Morris's.
 * Mob effects (`SpadeEffects`, registered by the lead): `anime_multiverse:flattened_air` (jump strength -100%, gravity +100%), `anime_multiverse:kneeling` (speed -100%, jump -100%, and the tick takes the sideways drift away), `anime_multiverse:specimen` (Morris's). Icons: `textures/mob_effect/{flattened_air,kneeling,specimen}.png`, made by `tools/gen_spade_effect_icons.py`.
 * Language (22 keys, delivered to the lead as a fragment and merged into `en_us.json`): `entity.anime_multiverse.morris_libardirt`, `entity.anime_multiverse.lucifero`, `effect.anime_multiverse.{flattened_air,kneeling,specimen}` and their `.description`, and the 14 action-bar lines `message.anime_multiverse.spade.{bow_order,bowed,unbowed,crushed,kneel_order,kneel_ultimate,pocket,parried,flatten,horizon_order,specimen,tendril_cut,cage_order,cage_wall}`. Every hint also carries its English text as the fallback in the code, so a missing key still reads right.
 
@@ -182,7 +182,7 @@ spells apart), `sturdy` 2, `barrier_piercing` 1 (gravity does not care for a war
 ## 12. For the lead
 
 The integration lines are at the end of the s2 report: `ArcRoster.register(MorrisBoss.CHARACTER); ArcRoster.register(LuciferoBoss.CHARACTER);` in `ArcCharacters.bootstrap()` (Morris first), `SpadeEffects.init(); SpadeEffects.EFFECTS.register(modEventBus);` and
-`modContainer.registerConfig(ModConfig.Type.SERVER, SpadeConfig.SPEC, "nusmp-spade-server.toml");` in `NUSMP`. No renderer is registered by this builder (`ArcClient` does it for every boss of `ArcEntities`).
+`modContainer.registerConfig(ModConfig.Type.SERVER, SpadeConfig.SPEC, "nusmp/nusmp-spade-server.toml");` in `NUSMP`. No renderer is registered by this builder (`ArcClient` does it for every boss of `ArcEntities`).
 
 ## 13. Unverified, uncertain, and design choices that are not canon
 

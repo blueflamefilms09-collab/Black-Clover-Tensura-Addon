@@ -15,7 +15,7 @@ What was asked: the owner's file `claude_prompt_devil_system.md` (tiers, an assi
 
 ## Settings
 
-Server (`serverconfig/nusmp-devil-server.toml`, section `devil`; `enabled = false` restores the game as it was: the key does nothing, no stat is added, a level in progress ends, the new sacrifices have no effect but stay on record): `union.unionSeconds` (300, 20 to 3600), `union.cooldownHours` (24, 0 to 240), `union.deathStartsCooldown` (true), `balance.drainScale` (1.0), `balance.statScale` (1.0), `balance.allowFlight` (true), `sacrifices.halfHealth` (true), `sacrifices.eyeReachPenalty` (true). Client (`config/nusmp-devil-client.toml`): `wegLayer`, `hud`, `eyeOverlayStrength`. The HUD panel is movable with GUI Move (id `devil_hud`).
+Server (`serverconfig/nusmp/nusmp-devil-server.toml`, section `devil`; `enabled = false` restores the game as it was: the key does nothing, no stat is added, a level in progress ends, the new sacrifices have no effect but stay on record): `union.unionSeconds` (300, 20 to 3600), `union.cooldownHours` (24, 0 to 240), `union.deathStartsCooldown` (true), `balance.drainScale` (1.0), `balance.statScale` (1.0), `balance.allowFlight` (true), `sacrifices.halfHealth` (true), `sacrifices.eyeReachPenalty` (true). Client (`config/nusmp/nusmp-devil-client.toml`): `wegLayer`, `hud`, `eyeOverlayStrength`. The HUD panel is movable with GUI Move (id `devil_hud`).
 
 ## Network (rule 9, rule 11)
 

@@ -1,7 +1,7 @@
 # Spirit control plane (3.0.0): summon, release, abilities and combat mode without keybinds
 
 Code: `src/main/java/com/newuniverse/nusmp/spiritcontrol/**`, one small handle class in each spirit package, a few hooks in `book/GrimoireBook`.
-Config: `nusmp-spirit-control-server.toml` (SERVER). Self-tests: `magic.spirit_control`, `magic.spirit_combat`. Lang: `tools/lang/spirit_control.json`.
+Config: `nusmp/nusmp-spirit-control-server.toml` (SERVER). Self-tests: `magic.spirit_control`, `magic.spirit_combat`. Lang: `tools/lang/spirit_control.json`.
 
 ## What the owner asked
 
@@ -79,7 +79,7 @@ Combat mode ends at logout, death, respawn and dimension change, like the spirit
 
 Spirit pool: `spiritManaBase` (60) + 0.6 per trust point (so 60 to 120), regeneration 2 + 0.05 per trust point per second (2 to 7). Bond = the Spirit Bond's trust when there is one, else 50.
 
-## Config (`nusmp-spirit-control-server.toml`)
+## Config (`nusmp/nusmp-spirit-control-server.toml`)
 
 `magic.spiritControl` (true): off hides the pages, refuses the commands and stops combat mode; the spirits themselves keep working. **The old keybindings are gone for good and do not return with this switch.**
 `spirits.*`: a switch per spirit (all true). `control.askGapTicks` 10. `combat.*`: `enabled`, `userManaShare` 0.5, `decisionTicks` 10 (5 to 100), `minCastGapTicks` 30, `maxCastsPerSecondServer` 24,
@@ -114,7 +114,7 @@ Everything is decided on the server; there is NO packet from the client for any 
 
 | | |
 | --- | --- |
-| NEW | the control plane (`spiritcontrol/**`), the six grimoire pages, the commands `/multiverse spirit summon|release|status|combat|ability` and `/spirit ...`, combat mode with the spirit mana pool and the two-pool cost, the Spirit Lord skill's Combat Mode (mode 2), the Spirit Lord's handle, `nusmp-spirit-control-server.toml`, the self-tests, the lang fragment |
+| NEW | the control plane (`spiritcontrol/**`), the six grimoire pages, the commands `/multiverse spirit summon|release|status|combat|ability` and `/spirit ...`, combat mode with the spirit mana pool and the two-pool cost, the Spirit Lord skill's Combat Mode (mode 2), the Spirit Lord's handle, `nusmp/nusmp-spirit-control-server.toml`, the self-tests, the lang fragment |
 | REPLACED (owner asked) | the seven spirit keybindings and their client key handling and key packets: Sylph key, Undine key, Gnome key, Salamander key, Spirit of Light (link, command), Spirit of Darkness (link, step, power), Spirit of Space (link, cycle, use). Deleted: `client/{sylph,undine,gnome,firecast,spiritdark,spiritspace}/*Client`, the six `*Net` key packets, the key record of `SpiritLightNet`, the `RegisterKeyMappingsEvent` hooks, the six `NUSMP` client init lines. The `key.anime_multiverse.*` lang entries stay in `en_us.json` (harmless) |
 | KEPT | every server-side action (`toggle`, `link`, `unlink`, `onKey`, the forms, the abilities), the spirits' looks, sounds, caps, ledgers and moods, the Spirit Lord entities and their free casts (while combat mode is off), the Spirit Lord skill's two modes, Spirit Dive and Spirit Burst, `/spiritspace` (waypoint names), `/multiverse spirit bond|incarnate|info`, the admin `spirit_body`, `spirit_lord`, `spirit_release` commands, all page ids and mode numbers of every book |
 

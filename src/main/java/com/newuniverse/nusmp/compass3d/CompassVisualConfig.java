@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner asked for Compass Magic to be one 3D compass with every spell coming out of it, and for nothing to be removed: {@code visual.compass3d} (a CLIENT config,
- * config/nusmp-compass3d-client.toml, this machine only, default true) draws the 3D compass and its 3D spell props and hides the old flat effects (the brass compasses in an arc, the flat needle,
+ * config/nusmp/nusmp-compass3d-client.toml, this machine only, default true) draws the 3D compass and its 3D spell props and hides the old flat effects (the brass compasses in an arc, the flat needle,
  * the flat lock sigil); false draws exactly the old flat effects and none of the 3D props. The server sends both (the old VFX payloads as before, the props as entities); only the client
  * chooses what to draw, so it is a looks-only setting and no gameplay depends on it. {@code visual.compass3d_aura} (default true) is the spiky yellow aura card behind the compass
  * and the glint that runs round its rim. Registered from NUSMP (client side only).

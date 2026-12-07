@@ -21,7 +21,7 @@ The owner's request, in three parts:
 | Pages `corpse_david` (No.3) and `corpse_michael_caesal` (No.0) | NEW, appended as the last two family pages of the book (after `corpse_legion`), see the note below |
 | `NamedCorpses` rows of Jimmy, Alfredo, Carl (stats, ids, registry ids `anime_multiverse:corpse_*`) | KEPT |
 | `NamedCorpses` rows DAVID and MICHAEL_CAESAL, entity types `anime_multiverse:corpse_david`, `anime_multiverse:corpse_michael_caesal` | NEW (enum appended) |
-| Looks of Jimmy, Alfredo, Carl | REPLACED by `RadesUndeadRenderer` (new models `rades_*`); old models, textures, animations and `NamedCorpseRenderer` stay on disk; client switch `corpse.classicLooks` (`nusmp-corpse-client.toml`, default false) brings the old look back |
+| Looks of Jimmy, Alfredo, Carl | REPLACED by `RadesUndeadRenderer` (new models `rades_*`); old models, textures, animations and `NamedCorpseRenderer` stay on disk; client switch `corpse.classicLooks` (`nusmp/nusmp-corpse-client.toml`, default false) brings the old look back |
 | Models, animations, 4 stage skins + glow maps of the five | NEW (`tools/corpse/gen_rades_undead.py`) |
 | Signature moves: Alfredo soul barrier, David ground slam, Michael Caesal soul barrage | NEW |
 | Undead flag (`minecraft:undead`, `minecraft:sensitive_to_smite`) for all six bodies | NEW (data tags that only add) |
@@ -75,7 +75,7 @@ Worst cases, by construction and pinned by `CorpseLagTest`:
 
 ## Config
 
-Server (`nusmp-corpse-server.toml`, `corpse.*`): `zombiesInsteadOfPuppets` (true), `zombieCap` (6), `zombieGlobalCap` (60), `namedGlobalCap` (30), and all the 1.43 / 1.46 keys unchanged. Client (`nusmp-corpse-client.toml`, new file): `corpse.classicLooks` (false).
+Server (`nusmp/nusmp-corpse-server.toml`, `corpse.*`): `zombiesInsteadOfPuppets` (true), `zombieCap` (6), `zombieGlobalCap` (60), `namedGlobalCap` (30), and all the 1.43 / 1.46 keys unchanged. Client (`nusmp/nusmp-corpse-client.toml`, new file): `corpse.classicLooks` (false).
 
 ## Files
 

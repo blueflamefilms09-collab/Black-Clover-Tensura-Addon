@@ -24,7 +24,7 @@ and heavy, wind is the accent voice, anti-magic crackles).
 
 | Setting | File | Side | Default |
 |---|---|---|---|
-| `visual.classicGrimoires` | `nusmp-grimoire-client.toml` | client (looks only) | `false` |
+| `visual.classicGrimoires` | `nusmp/nusmp-grimoire-client.toml` | client (looks only) | `false` |
 
 `true` restores the old look completely: the old box-built book and the old summon look, with none of the new ring, halo, motes or
 flare. It is a client setting, so every player chooses for themselves; it changes nothing in the game rules.

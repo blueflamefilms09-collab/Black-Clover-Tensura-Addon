@@ -74,7 +74,7 @@ class DualSourceScanTest {
     @Test
     void theDualConfigIsAServerConfigWithItsOwnFileName() throws IOException {
         String boot = code(ROOT.resolve("devil/DevilBoot.java"));
-        assertTrue(Pattern.compile("registerConfig\\(ModConfig\\.Type\\.SERVER,\\s*com\\.newuniverse\\.nusmp\\.devil\\.dual\\.DualConfig\\.SPEC,\\s*\"nusmp-devil-dual-server\\.toml\"").matcher(boot).find());
+        assertTrue(Pattern.compile("registerConfig\\(ModConfig\\.Type\\.SERVER,\\s*com\\.newuniverse\\.nusmp\\.devil\\.dual\\.DualConfig\\.SPEC,\\s*\"nusmp/nusmp-devil-dual-server\\.toml\"").matcher(boot).find());
         assertFalse(code(ROOT.resolve("client/devil/DevilClientConfig.java")).contains("oneOfOne"), "no rule setting may live in the client config");
     }
 

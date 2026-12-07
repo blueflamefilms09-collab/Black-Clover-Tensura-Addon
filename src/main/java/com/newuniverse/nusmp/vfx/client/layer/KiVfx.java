@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 /**
  * Why: the pure half of the Dragon Ball Ki look ({@link KiLayer}): the texture list the generator ({@code tools/gen_ki_vfx_textures.py}) makes and the asset test pins, and the client switch
- * {@code saiyan.classicVfx} ({@code nusmp-saiyan-look-client.toml}, mirrored here by {@code SaiyanLookClientConfig}). No game type, so the asset test and the headless preview read it without Minecraft.
+ * {@code saiyan.classicVfx} ({@code nusmp/nusmp-saiyan-look-client.toml}, mirrored here by {@code SaiyanLookClientConfig}). No game type, so the asset test and the headless preview read it without Minecraft.
  */
 public final class KiVfx {
     private KiVfx() {}

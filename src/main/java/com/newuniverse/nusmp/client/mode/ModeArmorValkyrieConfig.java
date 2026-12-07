@@ -6,7 +6,7 @@ import com.newuniverse.nusmp.book.ModeArmorValkyrieRules.Look;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The three Valkyrie Dress options of the CLIENT config {@code nusmp-modearmor-client.toml} (the file {@link ModeArmorWindV2Config} registers; the options sit in its {@code modeArmor} group, defined from its spec
+ * The three Valkyrie Dress options of the CLIENT config {@code nusmp/nusmp-modearmor-client.toml} (the file {@link ModeArmorWindV2Config} registers; the options sit in its {@code modeArmor} group, defined from its spec
  * block, and are mirrored into {@link ModeArmorValkyrieV2} when the file loads or reloads, so the layer reads a field, not a config, every frame). They only change what THIS client draws; the dedicated server never
  * registers the file and nothing is sent for them:
  * <ul>

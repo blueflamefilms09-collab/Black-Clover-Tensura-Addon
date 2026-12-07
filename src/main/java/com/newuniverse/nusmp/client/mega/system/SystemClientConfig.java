@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.mega.system;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: how the holographic System window sits on SCREEN is a taste, not a rule of the game, so it is a CLIENT config ({@code nusmp-labyrinth-mega-system-client.toml},
+ * Why: how the holographic System window sits on SCREEN is a taste, not a rule of the game, so it is a CLIENT config ({@code nusmp/nusmp-labyrinth-mega-system-client.toml},
  * section {@code [system]}), never the server's business: whether the window is shown at all, how big, in which corner and how far from it (the player moves and resizes
  * the window with the mouse in the edit screen, and the place is saved here as {@code anchor}, {@code offsetX}, {@code offsetY}, the two centre flags and {@code scale}), how see-through,
  * whether the stat row and the pop-up lines show. Plain {@code define} / {@code defineInRange} only, and every reader answers its default while the config is not loaded yet (the first frames,
@@ -67,7 +67,7 @@ public final class SystemClientConfig {
     }
 
     /**
-     * GUI Move: the window's place and size live in the layout store of GUI Move ({@code nusmp-gui-layout-client.toml}, element {@code system_hud}) since the global edit mode
+     * GUI Move: the window's place and size live in the layout store of GUI Move ({@code nusmp/nusmp-gui-layout-client.toml}, element {@code system_hud}) since the global edit mode
      * moves it like every other GUI. The keys of this file ({@code scale}, {@code anchor}, {@code offsetX}, {@code offsetY}, {@code centerX}, {@code centerY}) are KEPT and
      * are the fallback: while the store has no place for the window (a player who never placed it with the new code), the old keys decide, so every saved position of earlier
      * versions still applies exactly. The first time the window is placed or sized (by either edit screen) the store takes over, with the old position as the starting point.

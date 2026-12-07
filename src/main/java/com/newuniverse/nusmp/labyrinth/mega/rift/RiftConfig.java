@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.rift;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the dimensional rifts and the waypoint (1.72.0), {@code world/serverconfig/nusmp-labyrinth-mega-rift-server.toml}, section {@code [rift]}. Its own file (the pattern of
+ * Why: server config of the dimensional rifts and the waypoint (1.72.0), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-rift-server.toml}, section {@code [rift]}. Its own file (the pattern of
  * {@code HubConfig}) so a server owner can switch the rifts off, make them rarer or lengthen the pockets without touching another system's file. Every value is a plain define /
  * defineInRange, and every reader goes through {@link #get}, which answers the default while the spec is not loaded.
  */

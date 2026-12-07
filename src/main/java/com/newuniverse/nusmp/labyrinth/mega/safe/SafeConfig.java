@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: server config of the Safe Zones of the Mega-Dungeon (rests, the end of easy regeneration, the mod-compat switch),
- * {@code world/serverconfig/nusmp-labyrinth-mega-safe-server.toml}, section {@code [safe]}. Its own file (the pattern of {@code DndConfig} and
+ * {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-safe-server.toml}, section {@code [safe]}. Its own file (the pattern of {@code DndConfig} and
  * {@code MegaConfig}) so no two builders edit one spec and a server owner who finds resting too generous, or the regeneration throttle too
  * harsh, changes one file. Only plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the
  * server is still loading), the defaults are the numbers of {@link RestRules}, and every reader goes through {@link #get}, which answers the

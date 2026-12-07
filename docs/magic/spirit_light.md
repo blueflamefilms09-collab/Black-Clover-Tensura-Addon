@@ -4,7 +4,7 @@ Owner-approved design, added on top of Light Magic. **No existing Light Magic pa
 
 Nothing here was seen in a running game. Every picture is the project's headless rasteriser (`tools/render_preview`), see section 9 and the "Not verified" list at the end.
 
-The whole feature is one **server** config switch: `magic.spiritLight` in `nusmp-spiritlight-server.toml` (default `true`; `false` and nobody can link a spirit).
+The whole feature is one **server** config switch: `magic.spiritLight` in `nusmp/nusmp-spiritlight-server.toml` (default `true`; `false` and nobody can link a spirit).
 
 ## 0. NEW, REPLACED, KEPT
 
@@ -41,7 +41,7 @@ Never: hunger or exhaustion, damage as a percent of max health, an instant kill.
 | Pulse cooldown (ticks) | 400 | 400 | never under 200 |
 | Pulse scan | one box search per pulse, at most 512 looked at, at most 32 line-of-sight candidates kept | | |
 
-The beam and the pulse each do one `getEntitiesOfClass`, and only after their own cooldown has passed. Nothing scans per tick. The pulse marks hidden targets (behind walls) first. Config knobs (`nusmp-spiritlight-server.toml`): `magic.spiritLight`, `caps.maxSpirits` (default 48), `caps.maxPowered` (6), `caps.maxEffectProps` (24), `beamDamageScale` (0..1, can only turn damage down).
+The beam and the pulse each do one `getEntitiesOfClass`, and only after their own cooldown has passed. Nothing scans per tick. The pulse marks hidden targets (behind walls) first. Config knobs (`nusmp/nusmp-spiritlight-server.toml`): `magic.spiritLight`, `caps.maxSpirits` (default 48), `caps.maxPowered` (6), `caps.maxEffectProps` (24), `beamDamageScale` (0..1, can only turn damage down).
 
 ### 1.2 Server state
 

@@ -7,7 +7,7 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Why: every number of the Boss Cores system is the server owner's to change, and all of them change gameplay, so they are SERVER settings: {@code nusmp-boss-cores-server.toml} (registered by
+ * Why: every number of the Boss Cores system is the server owner's to change, and all of them change gameplay, so they are SERVER settings: {@code nusmp/nusmp-boss-cores-server.toml} (registered by
  * {@link BossCoreBoot}); each is clamped by the spec. A server config can be read before it is loaded (the creative menu and the item tooltips ask for attribute modifiers on the client main menu), so
  * every read goes through {@link #num}/{@link #flag}, which answer the default instead of throwing.
  */

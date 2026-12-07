@@ -9,7 +9,7 @@ and "5x better looking" is not claimed as a fact about how the weapons look.
 
 * Every item keeps its id, stats, acts, passives, engravings, Better Combat file, display preset, old mesh, old skins and old sprite (the inventory icon). The upgrade is **added next to them**: a new mesh
   `weapon_meshes/up/<id>.txt` with its own 1024 skin, glow map and veins map under `textures/entity/weapon/up/`, a low-detail mesh `<id>_lod.txt`, and an effect spec `visual_upgrade/<id>.json`.
-  The client option `visual.upgrade` (config/nusmp-visual-upgrade-client.toml) puts every item back on its shipped look at once.
+  The client option `visual.upgrade` (config/nusmp/nusmp-visual-upgrade-client.toml) puts every item back on its shipped look at once.
 * Every item has: a mesh with new lore-shaped parts (all old parts stay), a **skin of at least 4x the painted texels** (measured 5.3x to 11.0x) with hammered / worn metal,
   ambient occlusion and a bevel line at every plate border, scratches and engraved lore text or patterns, **two emissive maps** (core glow and energy veins), **four passes** (skin, core glow, flowing veins, halo shell),
   **six ambient effect layers**, **five idle animations**, a **swing trail of its own pattern**, a **signature effect for each of its three acts**, and a **low-detail mesh** of at most 15% of the quads.
@@ -145,7 +145,7 @@ the mesh component (35% of V) grew 1.1x to 3.3x.
 | **NEW** | per item: `weapon_meshes/up/<id>.txt`, `<id>_lod.txt` (the crossbow also `_pull1..3`, `_charged`), `textures/entity/weapon/up/<id>.png`, `_glow.png`, `_veins.png`, `_lod.png`, `_lod_glow.png`, `visual_upgrade/<id>.json` |
 | **NEW** | generators `tools/visual_upgrade/god_melee_a/` (`ukit`, `skinkit`, `specs`, `items_*`, `build`, `measure`, `preview`, `make_doc`), measurement files `docs/visual_upgrade/god_melee_a_{baseline,after}.json`, previews `docs/previews/visual_upgrade/god_melee_a/` |
 | **NEW** | client `client/WeaponUpgrade` (upgraded meshes, level of detail, orbiting parts, veins and halo passes, flicker), `client/upgrade/` (`UpgradeSpec`, `UpgradeSpecs`, `UpgradeConfig`, `UpgradeFx`, `UpgradeClient`), `vfx/client/layer/UpgradeSignatureLayer` |
-| **NEW** | common `relics/upgrade/` (`UpgradeItems`, `UpgradeSignatures`, `UpgradeSelfTest`), config file `nusmp-visual-upgrade-client.toml`, self-test `visual.god_melee_a`, tests `UpgradeGodMeleeATest`, `UpgradeCoreTest`, `UpgradedMeshNormaliserTest` |
+| **NEW** | common `relics/upgrade/` (`UpgradeItems`, `UpgradeSignatures`, `UpgradeSelfTest`), config file `nusmp/nusmp-visual-upgrade-client.toml`, self-test `visual.god_melee_a`, tests `UpgradeGodMeleeATest`, `UpgradeCoreTest`, `UpgradedMeshNormaliserTest` |
 | **REPLACED** | nothing: the old meshes, skins, glow maps, sprites, item models and act effects are all still there and still used when `visual.upgrade` is off |
 | **KEPT** | ids, registry names, stats, acts and their old effects, passives, engravings, Better Combat files, display presets, size classes; the Time Magic VFX (not touched) |
 

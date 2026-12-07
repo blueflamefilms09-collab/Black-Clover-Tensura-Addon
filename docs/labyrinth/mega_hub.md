@@ -25,7 +25,7 @@ lists exactly what that leaves unverified. Every class, data file and strategy b
 | Travel (`HubTravel`): Overworld to Floor 0, the three gates, home, back from the dungeon | NEW, REPLACES the destination of the 1.54.0 Gateway | The old route (gate straight into sector 0) stays behind `hub.enabled = false`. The lead's three-branch routing is in section 11. |
 | The plaza template `structure/hub/plaza.nbt` and its generator | NEW | The only `anime_multiverse:` block in it is the existing `anime_multiverse:labyrinth_gate` (the home gate). Everything else is vanilla. |
 | `/multiverse mega hub ...` (tp, status, plaza, gates) | NEW | |
-| Config `nusmp-labyrinth-mega-hub-server.toml` (section `[hub]`, 5 keys) | NEW | |
+| Config `nusmp/nusmp-labyrinth-mega-hub-server.toml` (section `[hub]`, 5 keys) | NEW | |
 | In-game self-tests `hub.*` (six) | NEW | |
 | `labyrinth_gate` block, `GateBlock`, `LabyrinthTravel`, `GateRules` | KEPT, not edited | The Hub's gates ARE this block; the lead routes `LabyrinthTravel.enter` to `HubTravel`. |
 
@@ -298,7 +298,7 @@ dimensions and keeps the inventory). The cooldown keys are the ones the Labyrint
 
 ## 10. Config, commands, lang, quest
 
-**Config** `world/serverconfig/nusmp-labyrinth-mega-hub-server.toml`, section `[hub]` (plain `define` / `defineInRange` only):
+**Config** `world/serverconfig/nusmp/nusmp-labyrinth-mega-hub-server.toml`, section `[hub]` (plain `define` / `defineInRange` only):
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -324,7 +324,7 @@ the gate cooldown keys of `LabyrinthTravel`; (mob): `nusmp_hub_allowed`. Saved d
 
 ## 11. What the lead integrates
 
-1. `NUSMP.java`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.hub.HubConfig.SPEC, "nusmp-labyrinth-mega-hub-server.toml");   // 1.55.0`
+1. `NUSMP.java`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.hub.HubConfig.SPEC, "nusmp/nusmp-labyrinth-mega-hub-server.toml");   // 1.55.0`
 2. The command, under `/multiverse mega`: `.then(com.newuniverse.nusmp.labyrinth.mega.hub.HubRegistry.command())`
 3. `labyrinth/gate/LabyrinthTravel.java`, `enter` (the Sanctuary branch comes FIRST so the Hub's gates work whatever the engine and layout switches say):
 

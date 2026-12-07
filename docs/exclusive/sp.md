@@ -21,7 +21,7 @@ Nothing here was run in the game. Type-checked against the API stubs, pure logic
 - `book/PortalMomentum`: the flat geometry (facing, turn = faceB - faceA - PI, exit point with mirrored sideways offset).
 - Shader `spatial_portal.{json,vsh,fsh}`: horizon samples the copy through a swirl ripple, dark/violet toward the core, swirl light on top; `PortalMode` 1 redraws the copy with a radial ripple (clip-space quad).
 
-## Config (client, `config/nusmp-spatial-portal.toml`)
+## Config (client, `config/nusmp/nusmp-spatial-portal.toml`)
 `spatial.portal3d` (true), `spatial.warpStrength` (0.35, 0..1), `spatial.refraction` (true), `spatial.portalParticles` (true).
 
 ## Preview

@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The CLIENT config {@code nusmp-wind-mc-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it): {@code vfx.element.wind}, the look of the
+ * The CLIENT config {@code nusmp/nusmp-wind-mc-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it): {@code vfx.element.wind}, the look of the
  * Wind effects Crescent Kamaitachi, Slicing Wind Emperor, Gale / Gust Lane and the Wind Ring. MC_C (default) is the Minecraft-style "pixel-anime" look ({@code WindMcLayer}); V1 is exactly the code before
  * it. The Wind Tornado and Spirit of Zephyr are not affected by the setting. The value is mirrored into {@link WindMc#setStyle} when the file loads or reloads, so the layer reads a field every frame, not a config.
  */

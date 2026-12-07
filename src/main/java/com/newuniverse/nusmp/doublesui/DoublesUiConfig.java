@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the Real Double selector changes one rule of the game (a sneak-cast trades places with the double you picked, not always the nearest), so it is a SERVER setting file,
- * {@code nusmp-doubles-ui-server.toml}, with a switch that gives the old rule back. The lead registers it. Plain define only; each accessor answers the default until the file is loaded.
+ * {@code nusmp/nusmp-doubles-ui-server.toml}, with a switch that gives the old rule back. The lead registers it. Plain define only; each accessor answers the default until the file is loaded.
  */
 public final class DoublesUiConfig {
     public static final ModConfigSpec SPEC;

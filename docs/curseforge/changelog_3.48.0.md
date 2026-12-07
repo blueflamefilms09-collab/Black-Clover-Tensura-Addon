@@ -6,7 +6,7 @@
 - Devil Union at 100 %: exactly five minutes, then the level drops to 0 and the union is locked for 24 in-game hours. It excludes the old Anti-Magic union (one devil at a time).
 - Weg markings by tier (wide and slim skins), horns from 20 %, wings from 50 %, a glow in the union, a movable HUD panel.
 - Prices that last through death: half your maximum health, or a lost eye (darker screen edge, narrower view).
-- `/devil status|grant|level|sacrifice|cooldown|clear` for admins; `nusmp-devil-server.toml` and `nusmp-devil-client.toml`.
+- `/devil status|grant|level|sacrifice|cooldown|clear` for admins; `nusmp/nusmp-devil-server.toml` and `nusmp/nusmp-devil-client.toml`.
 
 **Kept**
 - The three old prices and their effects, the original devils and pages, the Anti-Magic Black Form, everything else.

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.meteor;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client config of the meteor's look: {@code nusmp-meteor-client.toml} (docs/meteor_fall.md). Only what the trail looks like; nothing here changes the game. The particles go through
+ * Client config of the meteor's look: {@code nusmp/nusmp-meteor-client.toml} (docs/meteor_fall.md). Only what the trail looks like; nothing here changes the game. The particles go through
  * the client particle budget ({@code clientParticlesPerTick}) and only appear within {@link MeteorRules#TRAIL_DISTANCE} blocks of the player. Reads fall back to HIGH before the config is loaded.
  */
 public final class MeteorClientConfig {

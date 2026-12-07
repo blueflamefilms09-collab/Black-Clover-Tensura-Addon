@@ -1,7 +1,7 @@
 package com.newuniverse.nusmp.perf;
 
 /**
- * Why: the shared per-tick allowances of the mod, one object per kind of work, with their caps read from {@link PerfSettings} (nusmp-performance-common.toml) every time they are asked, so a
+ * Why: the shared per-tick allowances of the mod, one object per kind of work, with their caps read from {@link PerfSettings} (nusmp/nusmp-performance-common.toml) every time they are asked, so a
  * config edit takes effect at once. Server budgets belong to the server thread, the client budget to the client thread ({@link PerfBudget} is not synchronized); in single-player the two
  * threads never share one object. Pure (no game classes): the callers pass the game time of the level they work in.
  * <ul>

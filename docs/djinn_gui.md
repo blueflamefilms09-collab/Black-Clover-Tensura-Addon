@@ -6,7 +6,7 @@ panel that looks different for every Djinn and moves. The old bar is kept as the
 ## NEW / REPLACED / KEPT
 
 * **NEW**: `client/relics/djinn/gui/**` (the panel), `tools/gui/**` (preview), `tools/lang/djinn_gui.json`, `docs/previews/djinn_gui/**`,
-  the client config `nusmp-djinn-gui-client.toml` (`style`, `anchor`), tests `GuiPureTest`, `GuiPainterTest`.
+  the client config `nusmp/nusmp-djinn-gui-client.toml` (`style`, `anchor`), tests `GuiPureTest`, `GuiPainterTest`.
 * **REPLACED (as the default)**: the small bar drawn by `DjinnScreenFx.render`. Its code is moved unchanged into `DjinnScreenFx.classicBar`.
 * **KEPT**: the classic bar (config `style = "CLASSIC"`), the screen vignette, the Extreme Magic fringe, the flash, the field-of-view and camera shake,
   all keys (J, K, H), all packets, `DjinnClientState`, every Djinn table value. Nothing under `relics/djinn/**` was touched.

@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Sylph (Yuno's wind Spirit Lord, docs/magic/sylph.md) is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers her sound
- * events, the server config {@code nusmp-sylph-server.toml} ({@code magic.sylph}), her handle on the spirit control plane, the game events and the CI self-test {@code magic.sylph}. Safe to call twice. She has no key since 3.0.0: the grimoire's spirit pages and
+ * events, the server config {@code nusmp/nusmp-sylph-server.toml} ({@code magic.sylph}), her handle on the spirit control plane, the game events and the CI self-test {@code magic.sylph}. Safe to call twice. She has no key since 3.0.0: the grimoire's spirit pages and
  * {@code /multiverse spirit} call her ({@code spiritcontrol}); her prop painter is registered by the prop painter registry.
  */
 public final class SylphBoot {

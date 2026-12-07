@@ -108,7 +108,7 @@ moves with the arrow keys sees the conflict in Controls and rebinds; edit mode n
   next tick. Why no screen of our own: the brief asked for the overlay layer plus tick and input handlers, and a custom screen would also have solved the R problem; the cost
   of this design is that a drag needs the player to open the chat or the inventory first, which the hint box says. If the owner prefers a dedicated drag screen it is a small
   addition on top of the same pure math.
-* **Why the player's place is saved in the CLIENT config** (`nusmp-labyrinth-mega-system-client.toml`, section `[system]`): it is a preference of one screen, not of a world or a server.
+* **Why the player's place is saved in the CLIENT config** (`nusmp/nusmp-labyrinth-mega-system-client.toml`, section `[system]`): it is a preference of one screen, not of a world or a server.
   Keys: `anchor` (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right; the 1.55.0 key, kept), `offsetX`, `offsetY` (-4096..4096). The offsets are in the window's OWN pixels (the unit
   of its 164-pixel width, before the GUI scale and the window's `scale` option), measured from the anchor's corner inwards: right-anchored panels count from the right edge, bottom-anchored
   from the bottom edge. `OverlayMath.placeX/placeY` add the offset to the standard 6-pixel margin and clamp, so a place saved on a big screen can never leave a small one (also after
@@ -124,7 +124,7 @@ dimension change are unchanged. No new packet was needed: edit mode is purely cl
 
 ## 6. Configuration
 
-Server `nusmp-labyrinth-mega-system-server.toml`, `[system]` (new keys; the lead registers the spec as before, nothing new to register):
+Server `nusmp/nusmp-labyrinth-mega-system-server.toml`, `[system]` (new keys; the lead registers the spec as before, nothing new to register):
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -134,7 +134,7 @@ Server `nusmp-labyrinth-mega-system-server.toml`, `[system]` (new keys; the lead
 | `shareRadius` | 64 | blocks; 0 = anywhere on the floor |
 | `abyssalToo` | false | IGNORED since 1.58.0, kept so old files load |
 
-Client `nusmp-labyrinth-mega-system-client.toml`, `[system]`: new `offsetX` 0, `offsetY` 0; `anchor` is the old key (0). Admin: `/multiverse mega system status [player]` also prints the
+Client `nusmp/nusmp-labyrinth-mega-system-client.toml`, `[system]`: new `offsetX` 0, `offsetY` 0; `anchor` is the old key (0). Admin: `/multiverse mega system status [player]` also prints the
 stat bonus state (on / dormant, the dimension, the switch) and the number of players in the credit party.
 
 ## 7. Files

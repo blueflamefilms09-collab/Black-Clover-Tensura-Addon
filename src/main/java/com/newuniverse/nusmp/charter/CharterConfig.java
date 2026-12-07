@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.charter;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server config of the Charter Grimoires: world/serverconfig/nusmp-charter-server.toml. */
+/** Server config of the Charter Grimoires: world/serverconfig/nusmp/nusmp-charter-server.toml. */
 public final class CharterConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ENABLED, MIRROR;

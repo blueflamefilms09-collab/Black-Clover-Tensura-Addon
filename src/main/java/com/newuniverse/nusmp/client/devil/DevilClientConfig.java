@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.devil;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the CLIENT settings of the Devil Contract system ({@code config/nusmp-devil-client.toml}, 3.48.0). They only change what this player sees, never what happens: the Weg markings, horns and wings on
+ * Why: the CLIENT settings of the Devil Contract system ({@code config/nusmp/nusmp-devil-client.toml}, 3.48.0). They only change what this player sees, never what happens: the Weg markings, horns and wings on
  * devils (all of them, including your own body), the HUD panel, and how strong the shade of a lost eye is on your own screen.
  */
 public final class DevilClientConfig {

@@ -50,7 +50,7 @@ Seven layers, from the one the owner already tuned to the new knobs:
 4. **Trait budget:** the points above (F 5, D 7). A boss with a 3-point trait has fewer points left for a second one.
 5. **A counter for every trait, and a window:** every trait has a stated counter and a stated window in which it is off or weak (`TierTrait.counter()` and `window()`, refused blank by the test).
 6. **The existing safety nets stay:** the 6% per second damage budget on boss health (`boss_dps_budget.md`), no regeneration, the power curve (20/40/60/80/100%), the Gates, the group scaling per floor, the telegraph that survives the Gates. A trait's damage cut is clamped at 60% whatever the setting.
-7. **Two server settings (new, `nusmp-arc-server.toml`):** `tierPowers` (default true; false = the bosses fight with their plain moves only: no traits, no new statuses; the few retuned move numbers stay) and `tierPowerScale` (0.5 to 2.0, default 1.0, multiplies every trait's strength: radius, reduction, percentages, never a duration).
+7. **Two server settings (new, `nusmp/nusmp-arc-server.toml`):** `tierPowers` (default true; false = the bosses fight with their plain moves only: no traits, no new statuses; the few retuned move numbers stay) and `tierPowerScale` (0.5 to 2.0, default 1.0, multiplies every trait's strength: radius, reduction, percentages, never a duration).
 
 What the number does **not** see: the defensive and control traits (ARMOUR, UNTOUCHABLE, MIRROR, BALANCE, PULL, SYSTEM_LOCK, SIGHT, SLOW_FIELD, SHIELD_BREAK) and the status moves (slow, weaken, strip). Those make a fight longer or harder than the pressure says, so the bosses that carry the heaviest defences (Yammy, Charlos, Malty) were kept in the middle or low half of their band.
 

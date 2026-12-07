@@ -27,7 +27,7 @@ Rules: a number outside its range is clamped. A non-number, a non-finite number,
 * Loaded like `BossDropData`: a `SimpleJsonResourceReloadListener` (directory `arc_bosses`) swaps one immutable map in on every data reload.
 * When a registered boss joins the world (`EntityJoinLevelEvent`, server side) each named attribute gets one permanent multiplied-total modifier `anime_multiverse:boss_data/<key>` of (file value / Java default) - 1. So the file's number is the boss's base number and the Black Clover x3, the floor scale and the party scale (fix 5) still multiply with it. The bar keeps its share. The modifier is saved with the boss; if the file or the setting later goes away, the modifier is taken off when the boss next joins. `move_cooldown_scale` is a transient field read in the move scheduler (and Lucius's combo planner).
 * `/reload` changes the loaded files, not bosses already standing in the world (they pick it up when they next join: a restart or a new summon).
-* Server key `bossRules.bossData` (`nusmp-boss-rules-server.toml`, default **true**): false ignores every file and takes existing overrides off.
+* Server key `bossRules.bossData` (`nusmp/nusmp-boss-rules-server.toml`, default **true**): false ignores every file and takes existing overrides off.
 
 ## NEW / REPLACED / KEPT
 

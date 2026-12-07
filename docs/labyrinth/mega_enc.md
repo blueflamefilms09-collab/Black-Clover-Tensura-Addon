@@ -2,7 +2,7 @@
 
 Builder ENC of the 1.54.0 "Singular, Expanding Mega-Dungeon", extended for the two roads of 1.55.0 (floor-banded threat, the `radiant` and `abyss` tables, the
 table fallback by road). Package `com.newuniverse.nusmp.labyrinth.mega.enc`, config
-`nusmp-labyrinth-mega-enc-server.toml` (section `[enc]`), data `data/anime_multiverse/mega/encounters/*.json` and `data/anime_multiverse/mega/wanderers.json`,
+`nusmp/nusmp-labyrinth-mega-enc-server.toml` (section `[enc]`), data `data/anime_multiverse/mega/encounters/*.json` and `data/anime_multiverse/mega/wanderers.json`,
 admin tree `/multiverse mega dm ...`. Nothing here has been run in a game; section 12 is the honest list of what is therefore unverified.
 
 ## 1. What it does, in one page
@@ -238,7 +238,7 @@ A wandering boss obeys the boss rules: this system adds no drop of its own and n
 Shadow Key the Floor Warden drops by code is removed from its drops, no heal reaches it while it was struck in the last ten seconds, and it shows no boss
 bar for anyone (a bar would be a radar). Systems that key on the entity TYPE still see a Floor Warden when a wandering one dies; section 12 lists them.
 
-## 6. Config: `nusmp-labyrinth-mega-enc-server.toml`, section `[enc]`
+## 6. Config: `nusmp/nusmp-labyrinth-mega-enc-server.toml`, section `[enc]`
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|

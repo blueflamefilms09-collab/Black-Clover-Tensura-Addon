@@ -15,7 +15,7 @@ the lang text is the fragment `tools/lang/valkyrie_armor.json`; the CI smoke pre
   The Water Spirit Dive skips six of its pieces while V2 is on (section 6).
 * **KEPT:** the old overlay `ModeArmorLayer.valkyrie()` exactly (CLASSIC), the old Valkyrie `valkyrie_lance` texture, the old dive pieces, all preview files and generators of the earlier rounds, the lances A, B and C (preview only).
 
-## 2. Settings (CLIENT config `nusmp-modearmor-client.toml`, group `modeArmor`, next to `windLook`; only change what this client draws)
+## 2. Settings (CLIENT config `nusmp/nusmp-modearmor-client.toml`, group `modeArmor`, next to `windLook`; only change what this client draws)
 
 | Option | Values | Default |
 |---|---|---|

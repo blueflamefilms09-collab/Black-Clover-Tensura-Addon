@@ -55,7 +55,7 @@ Damage is the boss's own attack times 0.9 to 1.6 through `ZogratisBoss.strike`, 
 
 | Setting | Side | Default | Off gives |
 |---|---|---|---|
-| `luciferoBlenderModel`, `godOfOrderBlenderModel` (`nusmp-playermodel-client.toml`) | client, look only | on | the kit's player-model look |
+| `luciferoBlenderModel`, `godOfOrderBlenderModel` (`nusmp/nusmp-playermodel-client.toml`) | client, look only | on | the kit's player-model look |
 | `bossRework3Moves` (`BossRulesConfig`) | server | on | the old move lists of the 16 bosses (read when a boss is built) |
 | `bossRework3DecennialMoves` (`BossRulesConfig`) | server | on | no tier-family move (the signature mechanic and lairs are unchanged) |
 | `bossRework1Vfx` (wave 1, reused) | server, looks only | on | no shaped effect of the new moves or the family signature |

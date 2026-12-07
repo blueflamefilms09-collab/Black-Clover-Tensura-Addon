@@ -33,7 +33,7 @@ Creative menu: the four pieces are in the Armor tab, the ingot in the Misc tab, 
 ## Settings
 
 - **Client `saiyan.autoArmour`** (default OFF): ON restores the old look where a transformed Saiyan draws the cosmetic battle armour by itself (needs `saiyan.armour` too). A worn alloy set always wins: while one or more alloy pieces are worn the cosmetic armour is not drawn (no double drawing). Looks only.
-- **Server `nusmp-saiyan-armor-server.toml`**: `setBonus` (default true) and `setKiRegenPercent` (default 1.0, range 0..10). Wearing all four pieces adds that percent of maximum Ki per second to an awakened Saiyan's Ki regeneration (one added term on the existing regen call in `SaiyanManager`). Three pieces give nothing.
+- **Server `nusmp/nusmp-saiyan-armor-server.toml`**: `setBonus` (default true) and `setKiRegenPercent` (default 1.0, range 0..10). Wearing all four pieces adds that percent of maximum Ki per second to an awakened Saiyan's Ki regeneration (one added term on the existing regen call in `SaiyanManager`). Three pieces give nothing.
 
 ## New / replaced / kept
 

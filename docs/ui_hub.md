@@ -34,7 +34,7 @@ With `ui.motion` or `ui.hubFx` off the clock is frozen and the intro does not pl
 | What | Default | Notes |
 | --- | --- | --- |
 | Hub key (`key.anime_multiverse.multiverse_hub`) | F7 | Rebindable under Controls. H was asked for, but H is the Djinn Rukh default and every other letter is taken, so F7 (next to GUI Size F8 and GUI Move F9). Decision for the owner. |
-| `ui.hub` | true | In `nusmp-ui-client.toml`. false = exactly the old behaviour: the Multiverse Status key, the Four Kingdoms slot and the status panel open the old Codex, and the hub key does nothing. |
+| `ui.hub` | true | In `nusmp/nusmp-ui-client.toml`. false = exactly the old behaviour: the Multiverse Status key, the Four Kingdoms slot and the status panel open the old Codex, and the hub key does nothing. |
 | `ui.hubFx` | true | Motes, intro, sweep, ripple, turning rings. |
 | `ui.hubIntroSeen` | false | Set by the hub after the intro. |
 
@@ -89,7 +89,7 @@ What it is:
 - **The Codex inside the hub.** The Codex node opens a page (`HubNodes.Tab.CODEX`, now native, no longer a launcher of the old screen): a left rail of every Codex page grouped into categories (You: Overview, Status, Weapon, Beast Will; Collection: Weapons, Relics, Bestiary, Spirit Lords; Magic: Spells, Magic, Effects; World: Blocks, Entities; Reference: Guide, Rules, Wiki, plus any other data section) and the picked page drawn into the body through the very same `CodexPage` objects of `CodexPages.all()` (no copy, a page registered later shows up by itself). The Multiverse page rows ("Codex", "Beast Will pages"), the Wiki book (`CodexClient.openWiki`) and the Multiverse Status key open the hub on the right page (`MultiverseHubClient.openCodex`); Esc closes the hub back to where it was opened from, Backspace goes to the ring, and links inside pages stay inside the hub.
 - **The player panel.** The Status page and the Codex "You" overview show the player's own model in a panel (`HubPlayerPanel`): idle sway, a slow turn, and a cycle of poses (`HubPoseCycle`: ready, wind-up and strike with the item in the main hand when there is one, cast, aura-gather, victory) eased through the existing `UiPoses` (three poses appended: `swing_back`, `swing_through`, `aura_charge`), a follow of the mouse of up to 28 degrees, a floor circle. The figure stands still (one pose, no sway) when `ui.motion` or `ui.hubFx` is off. One entity render per frame (`UiDraw.player`, the one the old Codex used), nothing allocated per frame.
 
-Settings (all client, in `nusmp-ui-client.toml`, no new config file): `ui.hub` (false restores the old Codex screen exactly), `ui.hubIcons`, `ui.hubSize`, plus the existing `ui.hubFx` and `ui.motion`.
+Settings (all client, in `nusmp/nusmp-ui-client.toml`, no new config file): `ui.hub` (false restores the old Codex screen exactly), `ui.hubIcons`, `ui.hubSize`, plus the existing `ui.hubFx` and `ui.motion`.
 
 ### NEW / REPLACED / KEPT (Hub v2)
 

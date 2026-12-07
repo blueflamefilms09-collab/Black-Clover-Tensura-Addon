@@ -36,7 +36,7 @@ glue: the aim, the mark or the ring is LOCKED at the start of the wind-up and dr
 | file | what it is | why it exists |
 |------|------------|---------------|
 | `SdsCharacters` (pure) | the three `ArcCharacter` records | a test can check the Charter ids, the laws, the stats, the floors and the prerequisites without a game |
-| `SdsaConfig` | the config (`nusmp-arc-sdsa-server.toml`, `[sdsa]`) | one config class for the group, plain `define` / `defineInRange`, read through a `get()` that answers the default while the spec is not loaded |
+| `SdsaConfig` | the config (`nusmp/nusmp-arc-sdsa-server.toml`, `[sdsa]`) | one config class for the group, plain `define` / `defineInRange`, read through a `get()` that answers the default while the spec is not loaded |
 | `SdsaStrikes` | the toolbox the three bosses share: geometry (cone, strip, disc), the telegraph outlines, typed damage through the boss's law, a push, a shot, a ring wave, the spread of marks, effects and sounds | the Zogratis helpers are package-private to `entity.zogratis`; written once so that a fix lands in all three, bounded everywhere, no block changes |
 | `FullCounter` (pure) | the state machine of Meliodas's stance | the rule must be exact and fair, and a test must be able to prove it |
 | `DemonKingMath` (pure) | the meaning of each power step for Meliodas, the images, the Hellblaze numbers, the Wrath's arithmetic | one test proves the ladder never goes backwards and the nova can be walked out of |
@@ -55,7 +55,7 @@ Tests (`src/test/java/com/newuniverse/nusmp/arc/sds/`): `FullCounterTest`, `Demo
 `EscanorTableTest`, `SnatchLedgerTest`, `FountainOfYouthTest`, `BanTableTest`, `SdsCharactersTest` and the helper `SdsaFightSim`: 94 tests, all passing in the local shim;
 19 deliberate mutations of the pure classes (a changed cap, a removed rule, a moved power gate) were each caught by a test.
 
-## Config (`nusmp-arc-sdsa-server.toml`, `[sdsa]`)
+## Config (`nusmp/nusmp-arc-sdsa-server.toml`, `[sdsa]`)
 
 | key | default | range | what it does |
 |-----|---------|-------|--------------|
@@ -79,7 +79,7 @@ in the window in which the party broke the Cruel Sun), `sds.fountain_cut` (a pla
   `ArcRoster.register(MeliodasBoss.CHARACTER);` `ArcRoster.register(EscanorBoss.CHARACTER);` `ArcRoster.register(BanBoss.CHARACTER);`
   (import `com.newuniverse.nusmp.arc.sds.MeliodasBoss`, `EscanorBoss`, `BanBoss`; each class also registers its own record when it is loaded, so a repeat is harmless).
 * The config, next to the other `registerConfig` lines of `NUSMP.java`:
-  `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.sds.SdsaConfig.SPEC, "nusmp-arc-sdsa-server.toml");`
+  `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.sds.SdsaConfig.SPEC, "nusmp/nusmp-arc-sdsa-server.toml");`
 * The language fragment `arc/frag/sdsa.lang.json` (three entity names; everything the bosses say is plain English text, like the rest of the Zogratis fights).
 * Nothing for the client: `ArcClient` registers one renderer per boss of `ArcEntities` by itself.
 * `python3 tools/gen_arc_grimoire_assets.py` has been run here for these three; run it again after the merge to cover every character (it is idempotent).

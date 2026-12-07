@@ -13,7 +13,7 @@ Status: written, unit tested and typechecked. **Nothing has been seen in a game.
 | Passive upkeep, damage hooks, per-player state | `ManaCoreRuntime` (state keyed by player UUID) |
 | The 19 behaviours of the actives | `ManaCoreActives` |
 | Drops | `ManaCoreDrops` (kill event + cleared pocket rift) |
-| Server config | `nusmp-manacore-server.toml`: `enabled`, `requireEp`, `hitPlayers`, `dropChanceScale`, `dropGapMinutes`, `costScale`, `cooldownScale`, `maxTargetsCap` |
+| Server config | `nusmp/nusmp-manacore-server.toml`: `enabled`, `requireEp`, `hitPlayers`, `dropChanceScale`, `dropGapMinutes`, `costScale`, `cooldownScale`, `maxTargetsCap` |
 | Self-tests | `manacore.table`, `manacore.player` (in the CI smoke list) |
 | 3D hand models (other builder) | `CoreItems.renderables()` -> `client/WeaponRenderer`, `tools/gen_mana_core_models.py` |
 

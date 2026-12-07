@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: Scale Magic now runs through a floating balance scale and a suppression aura (docs/magic/scale_casting.md). The aura changes gameplay (it takes a share of a foe's blows and spell
- * power), so its switches are a SERVER config: {@code serverconfig/nusmp-scale-casting-server.toml}. {@code magic.scaleCasting = false} is the old execution: no Scale, no aura, the pages
+ * power), so its switches are a SERVER config: {@code serverconfig/nusmp/nusmp-scale-casting-server.toml}. {@code magic.scaleCasting = false} is the old execution: no Scale, no aura, the pages
  * cast exactly as before. The numbers can only make the aura gentler than the hard caps of {@link ScaleCastRules} (35 percent of a foe's damage, 30 percent of its spell power), never stronger.
  */
 public final class ScaleCastConfig {

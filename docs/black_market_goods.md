@@ -112,7 +112,7 @@ The upgrade-ritual catalysts (`tensura:low_magisteel_ingot`, `high_magisteel_ing
 * All rolls and all pool resolution run on the server (`ShopPools`, `StockBoard`, `ShopService`); the client only draws the picture it is sent. `ShopPools` has no client import (`ServerSafetyTest` and `ShopItemServerSafetyTest` pin it).
 * The purchase packet is unchanged: slot id (at most 96 characters) plus the price the player saw. The item and the count are **re-derived on the server** from the shelf (`StockBoard.find(shelf(server), id)`, `ShopGoods.stack(offer)`); nothing item-shaped comes from the client. The witch's reach, the shop switch, the stock left, the price match, the daily limit and the purse are judged by the existing `ShopRules.judgeBuy`, which covers the new kind without a change. The item is handed over before the gold is taken. `ShopGate` still allows one action per player per tick.
 * Per-player state is untouched (the purse and the daily counter are keyed by player as before). Shared state is the world's `MarketState` (restock period, counter, bought counts per slot id), a few hundred bytes.
-* The settings that change gameplay stay server config (`nusmp-skilltree-shop-server.toml`); nothing was added to a client config.
+* The settings that change gameplay stay server config (`nusmp/nusmp-skilltree-shop-server.toml`); nothing was added to a client config.
 
 ## 8. Worst-case cost (rule 11)
 

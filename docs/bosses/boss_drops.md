@@ -11,7 +11,7 @@ what is proved is proved by unit tests, source scans and the CI server self-test
 | NEW | 23 trophy items `trophy_<boss>`: one relic shape modelled in Blender (`tools/blender/boss_trophy.py`), recoloured per boss, a small solid object in hand. |
 | NEW | The Trophy Plate armour (4 pieces, shapeless recipes made of any boss trophies, item tag `anime_multiverse:boss_trophies`). |
 | NEW | Lucifero's armour: `lucifero_helmet`, `lucifero_chestplate`, `lucifero_leggings`, `lucifero_boots` (drop only). |
-| NEW | Server config `nusmp-bossdrops-server.toml` (`[bossdrops]`: `enabled`, `chanceScale`, `maxStacksPerKill`), a per-player first-kill ledger (`nusmp_bossdrops` saved data), self-tests `bossdrops.items`, `bossdrops.tables`, `bossdrops.pay`. |
+| NEW | Server config `nusmp/nusmp-bossdrops-server.toml` (`[bossdrops]`: `enabled`, `chanceScale`, `maxStacksPerKill`), a per-player first-kill ledger (`nusmp_bossdrops` saved data), self-tests `bossdrops.items`, `bossdrops.tables`, `bossdrops.pay`. |
 | REPLACED | Nothing. No boss, drop, item, texture or model was removed or changed. |
 | KEPT | The Charter Grimoire drop (`CharterEvents`, its world lock, its chance), the dungeon loot modifier and every boss's own loot table. The new rows are paid on top, by a separate hook. `bossdrops.enabled = false` gives exactly the old drops. |
 

@@ -221,7 +221,7 @@ Exclusive channels (two mechanics sharing one are never stacked): `burden`, `cag
 
 ## 5. Config, command, lang, tests
 
-* `world/serverconfig/nusmp-labyrinth-mega-mechanics-server.toml`, `[mechanics]`: `enabled`, `perFloor`, `perRoom`, `difficulty`, one switch per category (`floorModifiers`, `roomPuzzles`, `hazards`, `combatGimmicks`,
+* `world/serverconfig/nusmp/nusmp-labyrinth-mega-mechanics-server.toml`, `[mechanics]`: `enabled`, `perFloor`, `perRoom`, `difficulty`, one switch per category (`floorModifiers`, `roomPuzzles`, `hazards`, `combatGimmicks`,
   `riskReward`, `bossMechanics`, `traversal`, `party`), `blacklist` (a comma-separated string of ids; `base.*` bans a base and all its variants), `creativeActivates`.
 * `/multiverse mega mechanic list [category] [page]`, `info <id>`, `apply <id> here`, `clear`, `reset`, `count`, `verify` (permission 2).
 * Lang: every key is `Component.translatableWithFallback`; `tools/mechanics/lang_fragment.json` holds the 3000 mechanic keys and the message keys (`message.anime_multiverse.mega.mech.*`); merge it into `en_us.json`.
@@ -245,7 +245,7 @@ Exclusive channels (two mechanics sharing one are never stacked): `burden`, `cag
 
 * `MegaSystem.init`: `com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsRegistry.init(modBus);` and `MegaSystem.init` end: `...MechanicsRegistry.register(bus);`
 * `MegaCommands.node()`: `mega.then(com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsRegistry.command());`
-* `NUSMP`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsConfig.SPEC, "nusmp-labyrinth-mega-mechanics-server.toml");`
+* `NUSMP`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsConfig.SPEC, "nusmp/nusmp-labyrinth-mega-mechanics-server.toml");`
 
 ## 8. The counts
 

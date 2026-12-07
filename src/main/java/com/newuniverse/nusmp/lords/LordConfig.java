@@ -3,9 +3,9 @@ package com.newuniverse.nusmp.lords;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: whether the four Mortal Sin weapons are one-in-the-world, how their drawback and decree work and how strong they hit change gameplay, so they are SERVER settings ({@code nusmp-lords-server.toml}, registered by
+ * Why: whether the four Mortal Sin weapons are one-in-the-world, how their drawback and decree work and how strong they hit change gameplay, so they are SERVER settings ({@code nusmp/nusmp-lords-server.toml}, registered by
  * {@link LordBoot}). {@code enabled = false} restores the old behaviour exactly: the weapons are the soul-bound-by-carrier items of {@code sinweapons} (many may exist, no forms, no burden, no mastery). The look of the
- * effects is a client matter ({@code nusmp-lords-client.toml}).
+ * effects is a client matter ({@code nusmp/nusmp-lords-client.toml}).
  */
 public final class LordConfig {
     public static final ModConfigSpec SPEC;

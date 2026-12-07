@@ -5,7 +5,7 @@ Owner request: "Goku should always be the strongest boss in my mod and should be
 
 Status: written without a game and checked only by a compiler, unit tests and source-scan tests. Nothing here has been seen running. See "Not seen in a game" at the end.
 
-Everything below sits behind ONE server setting, `goku_boss.omega.enabled` (file `nusmp-goku-boss-server.toml`, section `[goku_boss.omega]`, default **true**). Set it to `false` and he is exactly
+Everything below sits behind ONE server setting, `goku_boss.omega.enabled` (file `nusmp/nusmp-goku-boss-server.toml`, section `[goku_boss.omega]`, default **true**). Set it to `false` and he is exactly
 the Goku of before (docs/goku_boss.md): every call into the new code is guarded by that one switch.
 
 ## What was built, in plain words
@@ -57,7 +57,7 @@ the law's own 40% cap, and then applies his own cap. With the default, the fewes
 * `/multiverse goku level` (operators): his level, experience, what he trained today, how many fights he won, and which hacks he has. `/multiverse goku level set N` puts him at the start of level N
   (1 to 200; the level cap setting still holds him). The same two commands also exist as `/multiverse goku_boss level [set N]`.
 
-## Settings (`nusmp-goku-boss-server.toml`, `[goku_boss.omega]`)
+## Settings (`nusmp/nusmp-goku-boss-server.toml`, `[goku_boss.omega]`)
 
 | Key | Default | Meaning |
 |---|---|---|

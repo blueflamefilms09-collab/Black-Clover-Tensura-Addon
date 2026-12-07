@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The CLIENT config {@code nusmp-water-bc-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it): {@code vfx.element.water}, the look of
+ * The CLIENT config {@code nusmp/nusmp-water-bc-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it): {@code vfx.element.water}, the look of
  * the Water effects Sea Dragon's Roar, Aqua Javelin / Tide Lance, Cradle, Nest, the impact burst, the splash and the ring. BC (default) is the hybrid of 3D toon cores wrapped in glass ({@code WaterBcLayer});
  * V1 is exactly the code before it. The old {@code WaterSpellLayer} shapes are not affected by the setting. The value is mirrored into {@link WaterBc#setStyle} when the file loads or reloads, so the layer
  * reads a field every frame, not a config.

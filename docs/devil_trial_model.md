@@ -29,7 +29,7 @@ Before this change the devil of the trial fight (docs/devil_contract_phase2.md, 
 
 - `DevilTrialEntity` is a GeckoLib entity (`GeoEntity`). The devil's id is a **synced string** (the one new piece of synced data, set once at start) so the client picks that devil's sheet. The attack clip is started by the vanilla swing flag the mob already syncs, so there is **no packet of its own** (no `triggerAnim`).
 - `client/devil/DevilTrialRenderer` now delegates: model on, it draws `DevilTrialGeoRenderer`; model off, the earlier stand-in (kept unchanged inside as `Old`, rule 2).
-- Client option **`bossLooks.devilTrialModel`** (`config/nusmp-playermodel-client.toml`, CLIENT config, default **true**, appended after the Kakashi option): **false restores the earlier vanilla-humanoid look exactly**, live, no restart. Lang keys `anime_multiverse.configuration.devilTrialModel(.tooltip)`, fragment `tools/lang/devil_trial.json` (merged append-only by `tools/lang/merge_fragment.py`).
+- Client option **`bossLooks.devilTrialModel`** (`config/nusmp/nusmp-playermodel-client.toml`, CLIENT config, default **true**, appended after the Kakashi option): **false restores the earlier vanilla-humanoid look exactly**, live, no restart. Lang keys `anime_multiverse.configuration.devilTrialModel(.tooltip)`, fragment `tools/lang/devil_trial.json` (merged append-only by `tools/lang/merge_fragment.py`).
 - The server still sets the glowing flag on the devil (an outline in the team colour). With the new model it is a visibility aid only; the look is the glow mask.
 
 ## Worst-case cost (rule 11)

@@ -57,7 +57,7 @@ While the devil is let in (assimilation 20 % or more), the host's own blows, at 
 
 Hard slows are shortened on bosses by the mod's control rule (`BalanceLaw.controlTicks`).
 
-## Settings (`serverconfig/nusmp-devil-server.toml`)
+## Settings (`serverconfig/nusmp/nusmp-devil-server.toml`)
 
 `devil.worlds.enabled` (true): false = no ritual begins; signed contracts stay. `devil.attribute.combatEffects` (true): false = the attribute is a label again, as before 3.76.0. `devil.attribute.effectScale` (1.0, 0 to 10). The master switch `devil.enabled` still turns the whole system off.
 

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 /**
  * Why: the pure half of the anime-style Unique / Ultimate skill look ({@link SkillAnimeLayer}, VFX wave 3, docs/vfx_remake/skill_anime.md): the texture list the generator
  * ({@code tools/gen_skill_anime_vfx_textures.py}) makes and the asset test pins, how a packet's power picks a mode, the sigil styles, and the client switch {@code skills.classicVfx}
- * ({@code nusmp-skill-anime-vfx-client.toml}, mirrored here by {@code SkillAnimeVfxConfig}). No game type, so the asset test and the headless preview read it without Minecraft. The server side
+ * ({@code nusmp/nusmp-skill-anime-vfx-client.toml}, mirrored here by {@code SkillAnimeVfxConfig}). No game type, so the asset test and the headless preview read it without Minecraft. The server side
  * ({@code skill.SkillAnimeFx}) writes the same numbers; SkillAnimeVfxAssetTest pins the two against each other.
  */
 public final class SkillAnimeVfx {

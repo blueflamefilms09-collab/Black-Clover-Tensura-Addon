@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.AnvilUpdateEvent;
  * {@code anime_multiverse:gear_roll}, the {@code mana_surge} effect, the two armour materials, the codec of the global loot modifier {@code anime_multiverse:anime_loot}, the creative tab, and the in-game
  * self-test {@code loot.functional}. {@code register} (game bus, {@code addListener} with no annotation scanning, like the rest of the mod) adds the handlers: the anvil
  * uses and the venom strikes, the critical-chance lines, the trinket bridge, and the sale to the Hub Merchant (before the Merchant's own click, at high priority).
- * The lead registers {@link LootConfig#SPEC} as {@code nusmp-labyrinth-loot-server.toml}.
+ * The lead registers {@link LootConfig#SPEC} as {@code nusmp/nusmp-labyrinth-loot-server.toml}.
  */
 public final class LootRegistry {
     private LootRegistry() {}

@@ -31,7 +31,7 @@ Four elements, standard tier and the three characters (Yuno, Fuegoleon, Noelle),
 
 ## 3. The look option and its default
 
-`spiritDive.look` (CLIENT config `nusmp-spiritdive-client.toml`): `DJINN | V2 | CLASSIC | ANIME | REEL`, `REEL` appended last and the default (`SpiritDiveDjinnPieces.DEFAULT_LOOK`, `DiveClientConfig`, `SpiritDiveLook`). Every other look is untouched and still chosen by the option. `classicLook = true` still wins.
+`spiritDive.look` (CLIENT config `nusmp/nusmp-spiritdive-client.toml`): `DJINN | V2 | CLASSIC | ANIME | REEL`, `REEL` appended last and the default (`SpiritDiveDjinnPieces.DEFAULT_LOOK`, `DiveClientConfig`, `SpiritDiveLook`). Every other look is untouched and still chosen by the option. `classicLook = true` still wins.
 The camera option `spiritDive.cameraPush` was NOT added (see section 8).
 
 ## 4. Files

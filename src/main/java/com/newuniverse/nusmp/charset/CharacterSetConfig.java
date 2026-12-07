@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the character grimoires change what a player can cast, so the switches are SERVER settings (NeoForge syncs a server config to the clients, so the pages the client lists match the server).
- * File: nusmp-character-spells-server.toml (registered by {@link CharacterSetBoot}).
+ * File: nusmp/nusmp-character-spells-server.toml (registered by {@link CharacterSetBoot}).
  */
 public final class CharacterSetConfig {
     public static final ModConfigSpec SPEC;

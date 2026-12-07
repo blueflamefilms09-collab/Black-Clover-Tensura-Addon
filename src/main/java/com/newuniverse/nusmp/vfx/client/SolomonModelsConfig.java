@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3D models of the Solomon ultimate: {@code visual.solomonModels} in {@code config/nusmp-solomon-client.toml} (a CLIENT config: it only changes how things look). On (the default): Solomon draws its real 3D models (the ring
+ * 3D models of the Solomon ultimate: {@code visual.solomonModels} in {@code config/nusmp/nusmp-solomon-client.toml} (a CLIENT config: it only changes how things look). On (the default): Solomon draws its real 3D models (the ring
  * of the 72 Pillars, the floating Grimoire, the links and the sigil head of the Spell Chain, the signet ring over the marked target, the rune crystals of the Convergence and the glass shards of the Erasure). Off: exactly what
  * the version before drew (the flat sprites). The value is mirrored into the pure {@link SolomonModels} switch when the file loads or reloads, the same way {@link HerculesModelsConfig} does; the dedicated server never
  * registers this config.

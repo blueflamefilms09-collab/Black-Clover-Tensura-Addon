@@ -6,7 +6,7 @@ import java.util.EnumSet;
 import java.util.Set;
 
 /**
- * Why: server config of the Create compatibility, {@code world/serverconfig/nusmp-labyrinth-create-compat-server.toml}, section {@code [create]}. Its own file (the pattern of
+ * Why: server config of the Create compatibility, {@code world/serverconfig/nusmp/nusmp-labyrinth-create-compat-server.toml}, section {@code [create]}. Its own file (the pattern of
  * {@code SafeConfig} and {@code MapsConfig}) so a server owner who finds the machinery too thick, too hard or simply unwanted changes one file. Only plain {@code define} /
  * {@code defineInRange}; every reader goes through {@link #get}, which answers the default while the spec is not loaded yet. Nothing here has an effect unless the Create mod
  * is installed.

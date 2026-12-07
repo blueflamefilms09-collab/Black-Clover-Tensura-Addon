@@ -25,7 +25,7 @@ the Vital Strike are untouched.
 | Structure processor `anime_multiverse:mod_compat` + `data/anime_multiverse/mega/compat/*.json` (Farmer's Delight, MrCrayfish's Furniture Mod: Refurbished) | NEW |
 | Rest system: attachment `anime_multiverse:mega_rest`, short / long rests, ambush hook, admin command `rest` | NEW |
 | Passive regeneration throttle (health, magicule, aura) outside Landings and Safe Zones | NEW |
-| Config `nusmp-labyrinth-mega-safe-server.toml` (section `[safe]`, 14 keys) | NEW |
+| Config `nusmp/nusmp-labyrinth-mega-safe-server.toml` (section `[safe]`, 14 keys) | NEW |
 | In-game self-tests `safe.*` (nine) registered with the lead's `SelfTests` | NEW |
 | Templates `landing_a`, `landing_b`, `hearth_hall_a`, `hearth_hall_b`, `workshop_a`, `workshop_b`, `refectory`, `chapel` | NEW |
 | The generator `gen_mega_safe.py`, its library and its verifier, JUnit tests, this document | NEW |
@@ -162,7 +162,7 @@ place to catch your breath even before you rest. Creative and spectator players 
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 5. Config (`nusmp-labyrinth-mega-safe-server.toml`, section `[safe]`)
+## 5. Config (`nusmp/nusmp-labyrinth-mega-safe-server.toml`, section `[safe]`)
 
 Plain `define` / `defineInRange` only, every reader goes through `SafeConfig.get`, which answers the default while the spec is not loaded (the processor runs
 during world generation, before SERVER configs are read).
@@ -274,7 +274,7 @@ waiting): `safe.zone`, `safe.rest_short`, `safe.rest_long`, `safe.rest_interrupt
 
 ## 9. For the lead (integration)
 
-* Config: `modContainer.registerConfig(ModConfig.Type.SERVER, SafeConfig.SPEC, "nusmp-labyrinth-mega-safe-server.toml");`
+* Config: `modContainer.registerConfig(ModConfig.Type.SERVER, SafeConfig.SPEC, "nusmp/nusmp-labyrinth-mega-safe-server.toml");`
 * Registrations: `SafeRegistry.init(modEventBus)` (mod bus: two DeferredRegisters) and `SafeRegistry.register(NeoForge.EVENT_BUS)` (game bus).
 * Command: attach `SafeRegistry.command()` under `/multiverse mega`.
 * The processor list `data/anime_multiverse/worldgen/processor_list/mega_interior.json` must contain `{"processor_type": "anime_multiverse:mod_compat"}` after the Region Theme

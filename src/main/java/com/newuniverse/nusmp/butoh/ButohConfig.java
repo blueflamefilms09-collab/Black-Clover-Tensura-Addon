@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the dance state is a strong defensive tool (a chance to slip hits, a smaller hitbox, deflected missiles), so every number that
- * decides how strong must be a switch the owner can tune without a rebuild. Own spec file ({@code nusmp-butoh-server.toml}, SERVER); the
+ * decides how strong must be a switch the owner can tune without a rebuild. Own spec file ({@code nusmp/nusmp-butoh-server.toml}, SERVER); the
  * lead registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, ButohConfig.SPEC, "nusmp/nusmp-butoh-server.toml")}. Plain
  * {@code define}/{@code defineInRange} only. Reads fall back to the defaults before the config is loaded.
  */

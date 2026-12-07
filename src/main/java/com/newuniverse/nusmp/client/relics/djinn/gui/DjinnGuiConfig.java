@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.djinn.gui;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the active Djinn panel (file nusmp-djinn-gui-client.toml, registered as a CLIENT config by {@code DjinnClient.init}): which
+ * Client options of the active Djinn panel (file nusmp/nusmp-djinn-gui-client.toml, registered as a CLIENT config by {@code DjinnClient.init}): which
  * renderer to use (the new themed panel or the classic bar of earlier versions) and where the panel sits.
  */
 public final class DjinnGuiConfig {

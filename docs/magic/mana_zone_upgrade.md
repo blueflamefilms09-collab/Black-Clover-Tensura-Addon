@@ -25,12 +25,12 @@ Not included (said plainly):
 
 | | |
 |---|---|
-| NEW | `ZoneEvasion` (predicted dodge + impact backstop), `mana_zone_attack` and `mana_zone_knockback` modifiers, `ZoneCast` (server), `ZoneCastNet.AimPayload` (client to server), `client/manazone/ZoneCastClient`, `ZoneUpRules`/`ZoneUpMath` (pure), `ZoneUpSelfTests`, the `upgrade` section of `nusmp-mana-zone-server.toml` |
+| NEW | `ZoneEvasion` (predicted dodge + impact backstop), `mana_zone_attack` and `mana_zone_knockback` modifiers, `ZoneCast` (server), `ZoneCastNet.AimPayload` (client to server), `client/manazone/ZoneCastClient`, `ZoneUpRules`/`ZoneUpMath` (pure), `ZoneUpSelfTests`, the `upgrade` section of `nusmp/nusmp-mana-zone-server.toml` |
 | REPLACED | nothing |
 | KEPT | everything of the 1.99.0 zone: radius, speed bonus, projectile destruction/slowing, foresight, ally pressure, bubbles, Omni Volley, Pressure Space, footholds, upkeep, gate, True Magic, Grand Magic Zones. With the switches below off the zone is exactly the 1.99.0 zone |
 | Shared files touched (hooks only) | `book/GrimoireBook.java` (castPage wraps the handler; `aim`, `target`, `along`, `vfx` consult the override: 5 small additions), `ManaZoneManager` (buffs on/off, per-owner cleanup, a capped call from the scan), `ManaZoneBoot` (3 registrations), `ManaZoneConfig` (new section), `client/manazone/ManaZoneClient` (one read accessor) |
 
-## Settings (server config `serverconfig/nusmp-mana-zone-server.toml`, section `[upgrade]`)
+## Settings (server config `serverconfig/nusmp/nusmp-mana-zone-server.toml`, section `[upgrade]`)
 
 All gameplay settings are SERVER settings (there is no client setting; the client only looks and asks). Default on.
 

@@ -92,7 +92,7 @@ The pentagram, the Brand and the runes are drawn from lines in the generator (no
 
 ## The classic settings
 
-The settings are in `config/nusmp-greed-devil-vfx-client.toml`. They are CLIENT settings (looks only) and both default to `false`:
+The settings are in `config/nusmp/nusmp-greed-devil-vfx-client.toml`. They are CLIENT settings (looks only) and both default to `false`:
 
 - `greed.classicVfx`: `true` makes the nine `GREED_*` shapes draw nothing.
 - `devil.classicVfx`: `true` makes `DEVIL_HIT` draw nothing.

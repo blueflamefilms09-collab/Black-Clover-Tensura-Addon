@@ -13,7 +13,7 @@ import java.util.Locale;
  * is the pillar plus a defensive flame vortex round it; Wild Bursting Flame is a ground circle of flame with fireballs launched in every direction; the sun-lion sigil of the Flame Zone and the charge sigil of
  * the Flame Cast are kept exactly as they were.
  *
- * <p>Two CLIENT options (file {@code nusmp-fire-v2-client.toml}, mirrors that only the client writes; the dedicated server never reads them and nothing is sent over the network for them):
+ * <p>Two CLIENT options (file {@code nusmp/nusmp-fire-v2-client.toml}, mirrors that only the client writes; the dedicated server never reads them and nothing is sent over the network for them):
  * {@code vfx.element.fire} = {@link Style#V2} (default) or {@link Style#V1} (exactly the old code for every shape, rule 2) and {@code vfx.element.fireReducedFlashes} (default false; true drops the hard
  * flash stars and radial rays to a soft fade and slows the flip-book to at most three changes a second).
  *

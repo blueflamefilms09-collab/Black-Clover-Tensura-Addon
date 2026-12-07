@@ -117,7 +117,7 @@ After an ultimate he is exposed for 60 ticks (the framework: +25% damage, nothin
 
 ## 5. Config and quest keys
 
-`nusmp-arc-sdsa-server.toml`, section `[sdsa]` (shared by the three; the lead registers it): `meliodasFullCounter` true. The three other groups of keys are on the
+`nusmp/nusmp-arc-sdsa-server.toml`, section `[sdsa]` (shared by the three; the lead registers it): `meliodasFullCounter` true. The three other groups of keys are on the
 Escanor and Ban pages. Quest hook keys (`NusmpEvents.fire(player, key)`, the lead wires advancements): `sds.full_counter_broken` (the player's spell hit broke the
 stance), `sds.nova_broken` (the player's blow broke the Wrath).
 

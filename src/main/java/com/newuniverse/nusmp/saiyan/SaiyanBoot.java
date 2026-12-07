@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Saiyan system (docs/saiyan.md) is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the save attachment, the server config
- * {@code nusmp-saiyan-server.toml}, the two packets, the game events, the commands and the CI self-tests {@code saiyan.*}. Safe to call twice. The client half (keys, HUD, hiding Tensura's magicule bar
+ * {@code nusmp/nusmp-saiyan-server.toml}, the two packets, the game events, the commands and the CI self-tests {@code saiyan.*}. Safe to call twice. The client half (keys, HUD, hiding Tensura's magicule bar
  * for a Saiyan) is {@code client.saiyan.SaiyanClient}, wired by the client setup; this class names no client class.
  */
 public final class SaiyanBoot {
@@ -39,6 +39,6 @@ public final class SaiyanBoot {
         SaiyanRaceSelfTests.register();                 // db.phase2.tensura.*: the real Tensura race (inside the db.phase2 smoke prefix)
         SaiyanProdigySelfTests.register();              // prodigy.*: the hub, the skill, the evolution (docs/saiyan_prodigy.md)
         SaiyanKiFx.registerSelfTests();                 // the anime Ki effects (KiLayer): saiyan.kivfx
-        com.newuniverse.nusmp.saiyan.armor.SaiyanArmorBoot.init(modBus, container);      // the craftable Saiyan alloy armour set: items, material, nusmp-saiyan-armor-server.toml, saiyan.armor.* (docs/saiyan_armor.md)
+        com.newuniverse.nusmp.saiyan.armor.SaiyanArmorBoot.init(modBus, container);      // the craftable Saiyan alloy armour set: items, material, nusmp/nusmp-saiyan-armor-server.toml, saiyan.armor.* (docs/saiyan_armor.md)
     }
 }

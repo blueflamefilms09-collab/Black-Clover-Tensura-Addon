@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the server owner decides whether the Black Sword Greed exists at all, how rare its bearer is, how fast hunger runs, how strong the secret techniques are and whether the dormant sword is released after 14 days.
- * These change gameplay, so they are SERVER settings: {@code nusmp-greed-server.toml} (registered by {@link GreedBoot}). The look of the starvation vignette is a client matter and has no setting of its own (it follows the sword).
+ * These change gameplay, so they are SERVER settings: {@code nusmp/nusmp-greed-server.toml} (registered by {@link GreedBoot}). The look of the starvation vignette is a client matter and has no setting of its own (it follows the sword).
  */
 public final class GreedConfig {
     public static final ModConfigSpec SPEC;

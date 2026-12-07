@@ -45,7 +45,7 @@ arrival -> door caps -> loops (two unused doorways that happen to face each othe
 |---|---|
 | Pure cyclic layer `mega/cyclic/**` (room graph, metrics, socket rules, loop planner, hallway search, pruner, categories) | NEW |
 | `gen/CyclicAssembly` (placement lookahead, the pass, the hallway builder), `gen/CyclicGraphs`, `gen/CyclicSettings`, `gen/CyclicSelfTests` | NEW |
-| `generation.cyclic` and its knobs (`nusmp-labyrinth-mega-gen-server.toml`) | NEW. Default ON for sectors created from now on |
+| `generation.cyclic` and its knobs (`nusmp/nusmp-labyrinth-mega-gen-server.toml`) | NEW. Default ON for sectors created from now on |
 | `Sector.cyclic` (saved as `cyc`, only when true) | NEW (a field appended to the saved sector) |
 | The old generator (a tree grown until the budget is spent) | **KEPT, selectable**: `generation.cyclic = false`, and every sector that existed before keeps it on every regeneration and repair |
 | The room-count budget `mega.floorRooms`, the recipe, the audit, the pools, the templates | KEPT, not edited |
@@ -275,7 +275,7 @@ Target shares (advice, not a hard rule): Combat 24 %, Puzzle / Hazard 14 %, Lore
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
 
-## 10. Config (`world/serverconfig/nusmp-labyrinth-mega-gen-server.toml`, section `[generation]`)
+## 10. Config (`world/serverconfig/nusmp/nusmp-labyrinth-mega-gen-server.toml`, section `[generation]`)
 
 | key | default | meaning |
 |---|---|---|

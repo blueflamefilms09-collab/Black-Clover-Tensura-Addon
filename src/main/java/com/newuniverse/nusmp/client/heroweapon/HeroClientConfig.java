@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: where the hero weapon's HUD sits and whether it shows at all is each player's taste, not the server's, so it is a CLIENT config,
- * {@code nusmp-heroweapon-client.toml}: a switch, two offsets from the bottom-left corner of the screen (in pixels, so the panel can be moved clear of the chat or
+ * {@code nusmp/nusmp-heroweapon-client.toml}: a switch, two offsets from the bottom-left corner of the screen (in pixels, so the panel can be moved clear of the chat or
  * another mod's overlay), and a scale. Plain {@code define} / {@code defineInRange} values read through {@link #get}, which answers the default while the file is not
  * loaded yet.
  */

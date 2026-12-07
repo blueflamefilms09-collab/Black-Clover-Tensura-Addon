@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner asked to keep the dungeon's size and rebuild the insides of its rooms and hallways (docs/labyrinth/rooms_rebuilt.md), and the old designs stay in the code, so the
- * rebuilt rooms are a switch, {@code gen.roomsRebuilt}, ON by default. It is its own server config ({@code world/serverconfig/nusmp-labyrinth-mega-rooms-server.toml}, section
+ * rebuilt rooms are a switch, {@code gen.roomsRebuilt}, ON by default. It is its own server config ({@code world/serverconfig/nusmp/nusmp-labyrinth-mega-rooms-server.toml}, section
  * {@code [gen]}), following the pattern of {@link ClearanceSettings}: plain {@code define} only, every reader goes through {@link #get} (which answers the default while the spec is not
  * loaded yet). The switch is read ONCE per sector, when its pieces are built, and saved with the sector ({@link GenData.Stat#rooms}): a repair or a regeneration of a finished sector
  * builds the rooms it was built with, whatever the switch says now, so the switch never makes a sector look different from one day to the next. Server config: it decides what the
@@ -46,7 +46,7 @@ public final class RoomsSettings {
         }
     }
 
-    /** Registers the spec as {@code nusmp-labyrinth-mega-rooms-server.toml}; called once from {@code MegaGenRegistry.init} while the mod is being constructed. */
+    /** Registers the spec as {@code nusmp/nusmp-labyrinth-mega-rooms-server.toml}; called once from {@code MegaGenRegistry.init} while the mod is being constructed. */
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();

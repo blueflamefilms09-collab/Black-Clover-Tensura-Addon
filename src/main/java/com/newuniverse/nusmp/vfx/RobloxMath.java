@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.vfx;
 /**
  * Why (docs/vfx_roblox_pass.md): the pure half of the "Roblox style" VFX toolkit ({@code vfx/client/RobloxStyle}, {@code RobloxFx}). Roblox VFX artists build "GIF" effects out of a few layered textured meshes
  * (scrolling-UV swooshes, expanding rings, cones) and flip-book sprites, timed anticipation -> burst -> dissipate with ease curves, instead of piles of camera-facing sprites. This class holds what needs no game
- * type, so it is unit-tested: the client switch ({@code vfx.robloxStyle}, mirrored from the CLIENT config {@code nusmp-roblox-vfx-client.toml}), the texture list, the ease and timing curves, the flip-book cell maths, the
+ * type, so it is unit-tested: the client switch ({@code vfx.robloxStyle}, mirrored from the CLIENT config {@code nusmp/nusmp-roblox-vfx-client.toml}), the texture list, the ease and timing curves, the flip-book cell maths, the
  * width taper of a ribbon, a deterministic hash, and the quad cost of every primitive (so the worst case per effect is a number the tests pin against the old effect's, not a guess).
  *
  * <p>Nothing here is kept between frames or allocates: every method is a plain function of its arguments.

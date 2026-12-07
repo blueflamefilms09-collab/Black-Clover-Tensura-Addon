@@ -5,7 +5,7 @@ package com.newuniverse.nusmp.vfx;
  * streak for the arrow or the spear tip that flies. They are solid now: the in-hand meshes were rebuilt (tools/heroweapon/solidify_flat_parts.py), and the flying arrow / spear tip (shapes {@code HERO_ARROW},
  * {@code HERO_SPEAR}, and the thrust of the hero weapon signature) is a small shaded 3D model ({@code SolidModels.arrow / spearTip}) on a glow trail.
  *
- * <p>This is the pure half (no Minecraft class, so it runs in the unit tests and on a dedicated server): the switch {@code visual.heroSolidParts} (CLIENT config in {@code nusmp-flatprops-client.toml}, default ON;
+ * <p>This is the pure half (no Minecraft class, so it runs in the unit tests and on a dedicated server): the switch {@code visual.heroSolidParts} (CLIENT config in {@code nusmp/nusmp-flatprops-client.toml}, default ON;
  * off restores the old flat look: the old meshes in {@code weapon_meshes/flat_parts_old} and the plain glow streak), the cost caps, and the aim maths. The dedicated server never reads the switch (it draws nothing)
  * and no packet is added: the server sends the same single effect packet per arrow as before, with a different shape id.
  *

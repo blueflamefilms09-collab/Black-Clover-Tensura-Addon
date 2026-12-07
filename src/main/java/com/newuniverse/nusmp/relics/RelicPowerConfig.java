@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.relics;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 1.104.0: the two switches of the attune lock ({@link RelicPower}) in one plain ModConfigSpec, the SERVER file {@code nusmp-relicpower-server.toml}:
+ * 1.104.0: the two switches of the attune lock ({@link RelicPower}) in one plain ModConfigSpec, the SERVER file {@code nusmp/nusmp-relicpower-server.toml}:
  * {@code relics.attuneLock} (default true) and {@code relics.unattunedPower} (default 0.20, 0.05 to 1.0). Reads fall back to the defaults while the
  * config is not loaded (a client before it joined, a unit test).
  */

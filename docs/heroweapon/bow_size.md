@@ -55,7 +55,7 @@ Third person = mesh length x 0.9 x factor; first person = mesh length x 0.68 x f
 
 Not enlarged on purpose: the Djinn bows `djinn_weapon_barbatos`, `djinn_weapon_sitri` and their dark forms (bow-class grip entries) are 2.7 to 3.2 blocks long in the hand already; `BowSizeTest.aBowLeftOutOfTheTableIsAlreadyBig` keeps that true. The Genesis (upgraded, `weapon_meshes_vu`) Starforged Aeon Bow is drawn by `VuRenderer` with its own 1.6 mesh (1.44 third person, 1.09 first person, already inside the relic band) and is not scaled again; with `visual.upgrade` off the old 1.2 mesh is drawn and scaled to 1.35.
 
-## Settings (CLIENT config, `config/nusmp-flatprops-client.toml`, section `[visual]`, next to `flatProps` and `heroSolidParts`; no new file, so `ConfigFileNamesTest` is unaffected)
+## Settings (CLIENT config, `config/nusmp/nusmp-flatprops-client.toml`, section `[visual]`, next to `flatProps` and `heroSolidParts`; no new file, so `ConfigFileNamesTest` is unaffected)
 
 | key | default | meaning |
 |---|---|---|

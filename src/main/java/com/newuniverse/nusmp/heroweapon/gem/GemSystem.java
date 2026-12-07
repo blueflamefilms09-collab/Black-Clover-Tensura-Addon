@@ -13,7 +13,7 @@ import java.util.List;
  * hold a hero weapon without an operator's command. The owner did not say how, so this is a default in the spirit of the series (a hero is summoned and the
  * weapon CHOOSES them): a held ritual with a Calling Gem. The Holy Calling Gem makes one of the four Legendary Weapons answer, a Vassal Seal makes the named
  * Seven Star or Vassal Weapon answer, and both are crafted from vanilla materials (nineteen recipes in the data pack, ingredients in {@link GemRecipes}).
- * Registered here: the config {@code nusmp-heroweapon-gem-server.toml} ({@link GemConfig}), the nineteen items ({@link GemItems}), the event listeners
+ * Registered here: the config {@code nusmp/nusmp-heroweapon-gem-server.toml} ({@link GemConfig}), the nineteen items ({@link GemItems}), the event listeners
  * ({@link GemEvents}) and the self-tests {@code hero.gem} and {@code hero.gem.ritual} ({@link GemSelfTests}). The commands are {@link GemCommands}, attached by the
  * core's {@code HeroCommand}. Safe to call twice.
  */

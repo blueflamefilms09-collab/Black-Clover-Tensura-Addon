@@ -19,7 +19,7 @@ The text is **not** shown in chat. The speaker gets one action-bar line, `Heard:
 | Offline recogniser (Vosk) loaded by reflection | `VoskEngine` |
 | The words the recogniser and the matcher know (a swappable provider) | `VocabularySource`, `DefaultVocabulary`, `DbVoice.setVocabularySource` |
 | Gate job, life cycle, voice-thread entry points | `DbVoice`, `DbVoiceProbe` (in `dragonballs/`, reads the ball registry) |
-| Settings | `DbVoiceConfig` (SERVER, `nusmp-dbvoice-server.toml`) |
+| Settings | `DbVoiceConfig` (SERVER, `nusmp/nusmp-dbvoice-server.toml`) |
 | Self-tests | `DbVoiceSelfTests` (prefix `dbvoice.`) |
 | Lang | `tools/lang/dbvoice.json` merged into `en_us.json` |
 
@@ -57,7 +57,7 @@ Only **Simple Voice Chat is wired directly.** Plasmo Voice and other voice mods 
 `/multiverse dragonballs say <player> <words...>` (operator, or a command block / plugin running as one). It runs the very same code as the microphone path (online and alive checks, fuzzy matching, the chat rules,
 the `Heard:` line). The gate does not apply to the relay (the operator decides); the normal ritual checks do. It also obeys `voice.enabled`.
 
-## Settings (`nusmp-dbvoice-server.toml`, section `voice`)
+## Settings (`nusmp/nusmp-dbvoice-server.toml`, section `voice`)
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -69,7 +69,7 @@ the `Heard:` line). The gate does not apply to the relay (the operator decides);
 | `matchTolerance` | true | fuzzy matching of what was recognised (false = must be exactly the configured words) |
 | `useGrammar` | true | give the recogniser only the ritual / wish words (added to the settings the owner listed) |
 
-The words themselves stay in `nusmp-dragonballs-server.toml` (`earthPhrases`, `superPhrases`). The grammar and the matcher are rebuilt from them (and from the wish tables) about every 10 seconds, so
+The words themselves stay in `nusmp/nusmp-dragonballs-server.toml` (`earthPhrases`, `superPhrases`). The grammar and the matcher are rebuilt from them (and from the wish tables) about every 10 seconds, so
 a config change is picked up without a restart; the recogniser's model is not reloaded.
 
 ## The gate: who is listened to

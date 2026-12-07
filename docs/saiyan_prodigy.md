@@ -77,7 +77,7 @@ For every Saiyan (while the hub and `perks.enabled` are on), re-applied once a s
 
 These come on top of the existing race numbers (`SaiyanRaceRules.BONUS`, unchanged) and the stage buffs.
 
-## 3. Settings (all SERVER, `config/nusmp-saiyan-prodigy-server.toml`)
+## 3. Settings (all SERVER, `config/nusmp/nusmp-saiyan-prodigy-server.toml`)
 
 | setting | default | what it does |
 |---------|---------|--------------|

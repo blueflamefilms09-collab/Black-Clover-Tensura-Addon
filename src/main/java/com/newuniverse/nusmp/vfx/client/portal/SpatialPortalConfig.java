@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * machine that dislikes the new one, {@code spatial.warpStrength} scales (or removes) the full-screen ripple near a gate, and the
  * refraction and particle switches let weak GPUs keep the shape without the expensive parts. Plain {@code define} values only. The
  * lead registers {@link #SPEC} as a CLIENT config; loading this class installs it as the {@link PortalSettings} source.
- * File: config/nusmp-spatial-portal.toml
+ * File: config/nusmp/nusmp-spatial-portal.toml
  */
 public final class SpatialPortalConfig {
     public static final ModConfigSpec SPEC;

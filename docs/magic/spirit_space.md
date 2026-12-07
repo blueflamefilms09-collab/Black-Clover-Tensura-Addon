@@ -4,7 +4,7 @@ Owner request (approved design): a rare spatial spirit that looks like a TEAR IN
 
 Nothing here was seen in a game. Every picture is the project's headless rasteriser (section 10); every sound was synthesised and never heard (section 11).
 
-The whole feature is one **server** config switch: `magic.spiritSpace` in `nusmp-spiritspace-server.toml` (default `true`; `false` and the key does nothing, no entity exists, nothing else in the mod changes).
+The whole feature is one **server** config switch: `magic.spiritSpace` in `nusmp/nusmp-spiritspace-server.toml` (default `true`; `false` and the key does nothing, no entity exists, nothing else in the mod changes).
 
 ## 1. NEW / REPLACED / KEPT
 

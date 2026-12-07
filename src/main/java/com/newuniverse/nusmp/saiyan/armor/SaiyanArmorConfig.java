@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.saiyan.armor;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the Saiyan alloy set bonus ({@code serverconfig/nusmp-saiyan-armor-server.toml}). The bonus changes gameplay, so it is a server setting (rule 9), clamped again when it is
+ * Why: the SERVER settings of the Saiyan alloy set bonus ({@code serverconfig/nusmp/nusmp-saiyan-armor-server.toml}). The bonus changes gameplay, so it is a server setting (rule 9), clamped again when it is
  * read. {@code setBonus = false} removes the bonus and leaves the armour plain armour.
  */
 public final class SaiyanArmorConfig {

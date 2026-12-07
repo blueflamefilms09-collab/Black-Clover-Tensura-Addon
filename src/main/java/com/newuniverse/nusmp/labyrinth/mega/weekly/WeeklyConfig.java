@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.weekly;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server settings of the weekly dungeon modifiers, {@code nusmp-labyrinth-mega-weekly-server.toml}, section {@code [weekly]}. They change gameplay, so they are SERVER settings (rule 9);
+ * Why: server settings of the weekly dungeon modifiers, {@code nusmp/nusmp-labyrinth-mega-weekly-server.toml}, section {@code [weekly]}. They change gameplay, so they are SERVER settings (rule 9);
  * every reader goes through {@link #get}, which answers the default while the spec is not loaded yet.
  */
 public final class WeeklyConfig {

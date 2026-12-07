@@ -15,7 +15,7 @@ engine already syncs, for everyone in range.
 | `tools/gen_tiny_djinn.py` and `tools/tiny_djinn/` (`specs.json`, `tdlib`, `tdparts`, `tdpaint`, `tdanim`, `preview`, `make_specs`, `make_doc`) | NEW | the deterministic generator, the hand-curated spec table, a software preview that repeats `GeoDraw`'s maths |
 | `client/relics/djinn/tiny/` (`TinyDjinnLayer`, `TinyDjinnActor`, `TinyDjinnMath`, `TinyDjinnAssets`, `TinyDjinnConfig`, `TinyDjinnFx`, `TinyDjinnPortrait`, `TinyDjinnClient`) | NEW | the renderer, the state machine and spring, the pure numbers, the config, the particles, the panel head |
 | `DjinnNet.Cue` packet, `relics/djinn/TinyDjinnCue`, `TinyDjinnSelfTest` (`djinn.tiny`) | NEW | the server's "I am about to strike this foe" cue, additive; the self-test |
-| Config `nusmp-djinn-tiny-client.toml` (`[djinn] tinyModel, tinyMax, tinyNameTag, tinyTimerBar, tinyPortrait`) | NEW | client options |
+| Config `nusmp/nusmp-djinn-tiny-client.toml` (`[djinn] tinyModel, tinyMax, tinyNameTag, tinyTimerBar, tinyPortrait`) | NEW | client options |
 | Tests `TinyDjinnMathTest`, `TinyDjinnActorTest`, `TinyDjinnAssetsTest`, a branch in `GeoAssetsTest` | NEW | see Tests |
 | The translucent bust (`DjinnArmorLayer.bust`, `DjinnMeshes.bust`, the `*_bust.png` textures) | KEPT | still in the repo and drawn again when `djinn.tinyModel = false` or a Djinn has no tiny model |
 | The panel's silhouette emblem (`GuiMedallion.emblem`) | KEPT | the head portrait is drawn over it only while a Lesser Summon runs and `tinyPortrait` is on; any failure leaves the emblem |

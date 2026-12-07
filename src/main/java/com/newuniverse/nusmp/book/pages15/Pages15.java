@@ -15,7 +15,7 @@ import java.util.Set;
  * book (rule 2: no page id, name or mode number moves, so every save, unlock bit and mastery stays), by the outermost wrapper of {@code GrimoireBook.familyAll()}. Eight builders each own a disjoint set of books
  * ({@link Pages15Plan}) and write the pages of their books in ONE class each ({@link Batch1} ... {@link Batch8}); this class only asks the batch that owns the book.
  *
- * <p>Server setting {@code magic.pagesFifteen} (file nusmp-character-spells-server.toml, default true): false returns every list unchanged, i.e. the books as they were before this project. A batch that throws
+ * <p>Server setting {@code magic.pagesFifteen} (file nusmp/nusmp-character-spells-server.toml, default true): false returns every list unchanged, i.e. the books as they were before this project. A batch that throws
  * is logged once and ignored (its books keep their old pages); a page whose id the book already has is skipped; a book never grows past {@link Pages15Rules#MAX_FAMILY} family pages. The result is built once per
  * book and cached by {@code GrimoireBook}; the cost while nobody casts is zero.
  */

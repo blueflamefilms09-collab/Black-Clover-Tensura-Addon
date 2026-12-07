@@ -491,7 +491,7 @@ public enum VfxShape {
     KI_DRAGON,
     KI_TRANSFER,
     // Black Sword Greed (Berserk of Gluttony) and the devil hits (GreedLayer + GreedDevilHits, docs/vfx_remake/greed_devils.md), appended after KI_TRANSFER: sent by greed/GreedFx and devil/DevilHitFx;
-    // the client settings greed.classicVfx / devil.classicVfx (nusmp-greed-devil-vfx-client.toml) draw nothing for them.
+    // the client settings greed.classicVfx / devil.classicVfx (nusmp/nusmp-greed-devil-vfx-client.toml) draw nothing for them.
     // GREED_SLASH ink crescents with a crimson edge (power = cuts; from = to: a storm of cuts round from; from -> to more than 4 apart: the cuts fly to `to`); GREED_LANCE the black-red streak from -> to
     // (power = half-width; 0.6 and up: black lightning coils round it); GREED_FLAME black flames in a cone from -> to (from = to: a ring of flames round from, power = radius); GREED_THREADS taut crimson threads
     // from -> to (power = how many); GREED_REAP the scythe's reaping arc round from (power = radius); GREED_DOME the dome of black scales round from (power = radius; 10 + radius: Reflection Fortress bursts);
@@ -509,7 +509,7 @@ public enum VfxShape {
     GREED_AWAKEN,
     DEVIL_HIT,
     // VFX wave 3: the Tensura-style Unique / Ultimate skills in their anime look (SkillAnimeLayer, docs/vfx_remake/skill_anime.md), appended after DEVIL_HIT: sent by skill/SkillAnimeFx only;
-    // the client setting skills.classicVfx (nusmp-skill-anime-vfx-client.toml) draws nothing for them. The power of GATE / ARGONAUT / HOLY_FIRE carries a mode in steps of 20 (SkillAnimeVfx.mode).
+    // the client setting skills.classicVfx (nusmp/nusmp-skill-anime-vfx-client.toml) draws nothing for them. The power of GATE / ARGONAUT / HOLY_FIRE carries a mode in steps of 20 (SkillAnimeVfx.mode).
     // SKILL_GATE Gate of Babylon: golden ripple gates (mode 0: count gates behind from fire weapons at `to`; 1: 20 + radius, gates over from rain weapons down on `to`; 2: Enkidu's chains bind `to`;
     // 3: Ea's crimson spiral from -> to); SKILL_FIREBOLT the instant zigzag fire-lightning bolt from -> to (power = width); SKILL_ARGONAUT the bell light (mode 0: the chime of charge = power,
     // follows; 1: 20 + charge, the white sweep from -> to; 2: 40 + charge, the hero's beam from -> to); SKILL_FROST Wynn Fimbulvetr's frost circle, ice spikes and blizzard round from (power = radius);
@@ -526,7 +526,7 @@ public enum VfxShape {
     SKILL_WINGS,
     SKILL_SIGIL,
     // ===== VFX wave 4 block (SkillAnimeLayer2, docs/vfx_remake/skill_anime_wave4.md): appended after SKILL_SIGIL, sent by skill/SkillAnimeFx2 only; the client setting skills.classicVfx2
-    // (nusmp-skill-anime-vfx-client.toml) draws nothing for them. Other families may be appended after ANIME2_GRIMOIRE, keep this block together and do not reorder it.
+    // (nusmp/nusmp-skill-anime-vfx-client.toml) draws nothing for them. Other families may be appended after ANIME2_GRIMOIRE, keep this block together and do not reorder it.
     // ANIME2_SKILL a skill's signature at from (power = style + 1, SkillAnimeVfx2.SKILL_STYLES; the from -> to distance = radius or direction, see the style): Liaris Freese, Hati, Hawk Eye, Spirit Card,
     // summon cards, Shishou, the Gate's Armour / Vimana / King / Elixir, the Devil's Kick, The Almighty, The Visionary.
     // ANIME2_BEAST a Beast Will move (power = family * 20 + element + 0.5 for a finisher; family = SkillAnimeVfx2.BEAST_FAMILIES, element = SkillAnimeVfx2.ELEMENTS; from -> to = the move's line or area).

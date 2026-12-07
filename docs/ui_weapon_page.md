@@ -8,7 +8,7 @@ One new page, appended last of the stock pages of the Codex (the Tensura-style m
 - Left column: the upgrade options the weapons already have, one row each: change form, learn a form, feed the gem an item the player carries (hero / vassal weapons); switch form (the Lords' weapons and the Black Sword); Half-Starvation on/off (Black Sword). A ready row is clickable, a locked or sealed row is greyed with its note.
 - Right column: mastery bars. The weapon's own (weapon level, active-form mastery, Black Sword tier, Half-Starved mastery), then "Other masteries": the Grimoire's mastery and each Beast Will's mastery, read from the caches the mod already has.
 - Nothing is invented: every option and bar maps to a system that already exists. There is no new currency, no new upgrade gear and no new gameplay number.
-- Hide it with the client setting `[weaponpage] show = false` in `nusmp-multiverse-client.toml` (looks only; takes effect the next time the Codex opens).
+- Hide it with the client setting `[weaponpage] show = false` in `nusmp/nusmp-multiverse-client.toml` (looks only; takes effect the next time the Codex opens).
 
 What is not included: embrace-curse, tag requirements for feeding (the Weapon Book still handles those), new upgrade mechanics, a copy of the page in `MultiverseStatusScreen` (added later, see "Weapon page v2" below).
 
@@ -43,7 +43,7 @@ Gradle was unavailable offline: the Minecraft-touching classes were only checked
 
 ## Weapon page v2: more mastery tracks, and the page inside the old Status screen
 
-What it is: two additions on top of everything above, both looks only and both client settings, default on (`nusmp-multiverse-client.toml`, `[weaponpage]`):
+What it is: two additions on top of everything above, both looks only and both client settings, default on (`nusmp/nusmp-multiverse-client.toml`, `[weaponpage]`):
 
 - `moreMastery = true`: "Other masteries" lists every mastery the server really tracks, each as a bar with its level and its progress to the next (value text `14/100 (40%)`; the percent is the progress to the next level, or to completion for a form's mastery). Off: the page is exactly as before (only the weapon's own bars, the Grimoire and the Beast Wills).
 - `statusPage = true`: the same page is a tab of the old Multiverse Status screen (`MultiverseStatusScreen`), a "Weapons" button left of the Grimoire Slot button, after the Beast Will tab (the tab buttons: Status, Beast Will, Weapons; nothing reordered). While it is on, the Beast Will tab hides it (they share a row), and its label turns into "Status" to go back. Off: the screen has no Weapon tab.

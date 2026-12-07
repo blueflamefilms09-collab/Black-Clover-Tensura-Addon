@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.danmachi;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the switches of the DanMachi monsters, {@code nusmp-danmachi-server.toml}, section {@code [danmachi]}. A server owner must be able to turn the
+ * Why: the switches of the DanMachi monsters, {@code nusmp/nusmp-danmachi-server.toml}, section {@code [danmachi]}. A server owner must be able to turn the
  * Dungeon Level (the party-strength Level-Up at the Gates) off or retune it, change how loud the Howl is and how many monsters a roar may call, and switch
  * off the friends' hunt requests, without editing data files. It is its own file (not more keys in the arc config, which belongs to the arc systems) so the
  * DanMachi layer ships and is documented on its own. Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a

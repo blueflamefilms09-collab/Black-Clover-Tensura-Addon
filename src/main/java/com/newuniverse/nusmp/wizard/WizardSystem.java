@@ -45,7 +45,7 @@ import com.newuniverse.nusmp.particle.fx.FxTone;
  * 1.6.0: how a mage gets their grimoire in the Black Clover way. When you come of age (enough play time) and/or have grown enough (enough
  * experience levels) you are given a <b>summons</b> to a Grimoire Tower. At the tower the <b>Tower Wizard</b> sets a randomly drawn
  * questionnaire; your answers decide your magic attribute(s), your kingdom and the blood of a Tensura race mixed into yours; then
- * the grimoire floats to you. Config: wizard.* in nusmp-multiverse-server.toml (wizard mode can be switched off for the older ceremony).
+ * the grimoire floats to you. Config: wizard.* in nusmp/nusmp-multiverse-server.toml (wizard mode can be switched off for the older ceremony).
  */
 public final class WizardSystem {
     private WizardSystem() {}

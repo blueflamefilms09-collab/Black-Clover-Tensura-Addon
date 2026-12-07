@@ -18,7 +18,7 @@ the mana drill), so they are REPLACED as the default look, but by rule 2 the old
 | The recombined room drawn as a small timber house (`recombanime_house`, 14 cubes) | REPLACED (look only) | `recombination_room` stays (off = old look) |
 | The ring of boards drawn as flying building pieces (`recombanime_ring`, 9 cubes) | REPLACED (look only) | `recombination_halo` stays |
 | The Mana Corkscrew drawn as a brick-and-tile spire (`recombanime_drill`, 18 cubes) | REPLACED (look only) | `recombination_drill` stays |
-| Client config `visual.recombAnime` (default on) and `visual.recombAnimeParticles` (default on), file `nusmp-recomb-anime-client.toml` | NEW | `client/prop/RecombAnimeOptions` |
+| Client config `visual.recombAnime` (default on) and `visual.recombAnimeParticles` (default on), file `nusmp/nusmp-recomb-anime-client.toml` | NEW | `client/prop/RecombAnimeOptions` |
 | Walk / punch / stomp / fire / assemble / collapse animations, the stride that plants the feet by the distance walked | NEW | the old bull had idle, walk, charge, fire, assemble, collapse |
 | Dust bursts under every step and the rise, the orange impact flash with spark lines when the fist lands, thrown bricks, chimney smoke, a small camera shake, all as custom particles | NEW | `vfx/client/RecombAnimeFx`; custom particles (particle/fx) only |
 | Dust and bricks at a zone laid out (FX2) and at an impact (FX3) | NEW | `RecombinationLayer.onSpawn` (the layer's drawing is unchanged) |

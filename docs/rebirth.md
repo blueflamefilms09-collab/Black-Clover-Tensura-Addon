@@ -1,7 +1,7 @@
 # Rebirth: the Sigil of Rebirth and the Sigil of the Second Book
 
 Owner request: "add a way for a player to be reborn, in a sense, to reset their grimoire magic types and/or get 2 grimoires like Yuno from Black Clover."
-Code: package `com.newuniverse.nusmp.rebirth`. Settings: `nusmp-rebirth-server.toml` (a SERVER config). Self-test: `rebirth.rules`.
+Code: package `com.newuniverse.nusmp.rebirth`. Settings: `nusmp/nusmp-rebirth-server.toml` (a SERVER config). Self-test: `rebirth.rules`.
 
 ## What each sigil does (plain words)
 
@@ -28,7 +28,7 @@ Needs: the setting on, the cooldown over, the Tower Wizard setting on, exactly o
 - Sigil of the Second Book: nether star, 2 emerald blocks, book, gold block, 4 azalea leaves (the four-leaf clover).
 No advancement is attached.
 
-## Settings (`nusmp-rebirth-server.toml`, section `[rebirth]`)
+## Settings (`nusmp/nusmp-rebirth-server.toml`, section `[rebirth]`)
 | key | default | meaning |
 |---|---|---|
 | `rebirth` | true | master switch of both rites (the admin command is not affected) |

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.guard;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Labyrinth Guardian, its altar and the Mana Core, {@code world/serverconfig/nusmp-labyrinth-mega-guard-server.toml},
+ * Why: server config of the Labyrinth Guardian, its altar and the Mana Core, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-guard-server.toml},
  * section {@code [guard]}. Its own spec (the {@code DndConfig} pattern) so the guard builder never edits another builder's file and a
  * server owner who finds the sector bosses too hard or too soft retunes ONE small file. Only plain {@code define} / {@code defineInRange}
  * (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through {@link #get},

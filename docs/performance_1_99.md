@@ -18,7 +18,7 @@ from the real asset statistics), not a measurement. The pass ships the tool that
   allocation free or cached, with the same floats reaching the GPU (proved bit for bit, section 5).
 * **Levels of detail and budgets** where there were none: distance level of detail, culling and a vertex budget for the VFX layers and FX pieces (`vfxQuality`), a distance rule for player auras, a
   per-tick budget for effect packets and for the continuous particle trails. At the default settings nothing near the camera changes.
-* **Config** `config/nusmp-performance-common.toml` and `config/nusmp-performance-client.toml`; **probe** with 40 wrapped handlers, 6 event-wide sections and one section per VFX layer.
+* **Config** `config/nusmp/nusmp-performance-common.toml` and `config/nusmp/nusmp-performance-client.toml`; **probe** with 40 wrapped handlers, 6 event-wide sections and one section per VFX layer.
 
 ## 2. NEW / REPLACED / KEPT
 
@@ -26,7 +26,7 @@ from the real asset statistics), not a measurement. The pass ships the tool that
 |---|---|
 | **NEW** | package `perf`: `PerfBudget`, `PerfBudgets`, `PerfProbe`, `RollingStat`, `PerfMath`, `DiffSend`, `BoundedCache`, `RlCache`, `PerfEpoch`, `VfxQuality`, `PerfSettings`, `PerfConfig`, `PerfBoot`, `PerfCommands`, `PerfEvents`, `PerfParticles`, `PerfSelfTests` |
 | **NEW** | `client/perf/PerfClient` (client config, `/anime_multiverse perf`, client probe sections), `vfx/client/VfxStats` |
-| **NEW** | config files `nusmp-performance-common.toml` and `nusmp-performance-client.toml`; commands `/multiverse perf on\|off\|report\|reset\|settings` and `/anime_multiverse perf on\|off\|report\|reset\|settings` |
+| **NEW** | config files `nusmp/nusmp-performance-common.toml` and `nusmp/nusmp-performance-client.toml`; commands `/multiverse perf on\|off\|report\|reset\|settings` and `/anime_multiverse perf on\|off\|report\|reset\|settings` |
 | **NEW** | self-test `perf.core`; JUnit `PerfMathTest`, `PerfBudgetTest`, `DiffSendTest`, `PerfProbeTest`, `BoundedCacheTest`, `VfxQualityTest`, `PerfSourceScanTest`, `GeoDrawCacheTest` |
 | **NEW** | `tools/perf/inventory.py` (regenerates the tables of section 7), `tools/lang/performance.json` |
 | **REPLACED** (same result, cheaper) | the per-quad key and vector chains of `VfxVertexBuffer`; the per-cube arrays, per-bone quaternion and per-track arrays of `GeoDraw` / `GeoAnim`; the per-frame strings and locations of `FoundryRenderer`, `AbyssalRenderer`, `FxRenderer`, `AuraLayer`, `GrimoireFloatClient`, `RelicTextures.armorGlow`, `AuraRender.tex`, `ThreadTrapRenderer`, `ModeArmorLayer`, `CuriosLink.id`; the two vectors per vertex of `WeaponRenderer.emit` |
@@ -60,7 +60,7 @@ the probe is on), `c.fx.render`, `c.aura.layer`, `c.relic.worn_layer`, `c.relic.
 
 ## 4. Config
 
-`config/nusmp-performance-common.toml` (both sides) and `config/nusmp-performance-client.toml` (this machine). The defaults reproduce the pre-1.99 behaviour; every guard says what 0 means.
+`config/nusmp/nusmp-performance-common.toml` (both sides) and `config/nusmp/nusmp-performance-client.toml` (this machine). The defaults reproduce the pre-1.99 behaviour; every guard says what 0 means.
 
 | Key | Default | Meaning |
 |---|---|---|

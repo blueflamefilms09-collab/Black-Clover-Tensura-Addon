@@ -28,7 +28,7 @@ Nothing here was run in game. Type-checked against API stubs (stub gaps only: Se
 - Dancing Doll: Recall refuses bosses; enemy pull uses BalanceLaw.beginControl. Arresting uses beginControl + controlTicks.
 - Trap: sneak = ring round caster, else line at aim. Nodes catch arrows, turn fireballs back, slow+weaken+glow foes (clamped).
 
-## Config (nusmp-thread-server.toml, section thread)
+## Config (nusmp/nusmp-thread-server.toml, section thread)
 rougeEntity, rougeMinutes, rougeMaxAllies, rougeBigHitFraction, rougeManaFlat, rougeManaPercent, rougeBossCooldownSeconds, trapMax, trapSeconds, reinforceDrain, arrestSeconds.
 
 ## Unverified

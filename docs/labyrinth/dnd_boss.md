@@ -28,7 +28,7 @@ Signature moves, all in the data: five new legendary actions (**dragon breath** 
 ## Data: twenty profiles
 `data/anime_multiverse/mega/dnd_bosses/<side>_t<tier><a|b>.json` (written by `tools/labyrinth/gen_dnd_bosses.py`): ten Holy, ten Evil; five tiers of 200 floors, two bosses to a tier (floors 1-100 and 101-200 of a tier). Each names the anime and the D&D creature it fuses. A datapack can replace a file or add one; a bad file is logged and skipped (the boss gets the built-in default). Examples: `holy_t5b` Sovereign of the Throne of Primeval Light (Alma Torran + Solar/Tiamat), `evil_t5a` Acnologia-Class Dragon of Frozen Tartarus (Fairy Tail + Tiamat), `evil_t4a` Voidweaver Matron of Anti-Mana (the Anti-Magic Devil + Vecna).
 
-## Config (`nusmp-labyrinth-mega-guard-server.toml`, `[guard]`)
+## Config (`nusmp/nusmp-labyrinth-mega-guard-server.toml`, `[guard]`)
 `dnd` (default true: false gives the 1.64 Guardian) and `execution` (default true).
 
 ## Tests

@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: Rades's numbered undead (Jimmy, Alfredo, Carl) got new custom looks that follow the series art; the old looks are replaced, not deleted, so one client switch brings them back
- * ({@code corpse.classicLooks}, default false). It only changes what is drawn (a CLIENT config, own file {@code nusmp-corpse-client.toml}); the stats, the moves and the saves do not depend on it.
+ * ({@code corpse.classicLooks}, default false). It only changes what is drawn (a CLIENT config, own file {@code nusmp/nusmp-corpse-client.toml}); the stats, the moves and the saves do not depend on it.
  * Read once when the renderers are registered, so a change needs a restart of the client. Reads fall back to false before the config is loaded.
  */
 public final class CorpseClientConfig {

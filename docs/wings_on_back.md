@@ -40,7 +40,7 @@ The wings that already sit right (Corundum, the Djinn layer, the Weg wings, the 
   the avatar screen, and the aura pieces (`NoelleFormRig`, `SongArmourKit`, `ShakudoPieceKit`, `SpiritDiveAnime`). Props (`Space.PROP`) are never touched.
 * Which bones are wings: a bone named `wing...`, and in a wing piece file (`dark_arm_wing_l`, `nvl_arm_wings2`, `spiritdive_arm_fire_wingbud_r`) the first non-anchor bone under the file's bare `root`.
   A piece not at the back (hinge z below 1: a chest emblem, an arm blade) is never turned.
-* Option `visual.wingsOnBack` (CLIENT, default true) in `config/nusmp-wingsonback-client.toml`: `WingsOnBackConfig`, mirrored into `WingFrame.setOnBack` on load/reload like `FlatPropsConfig`. **Off = the
+* Option `visual.wingsOnBack` (CLIENT, default true) in `config/nusmp/nusmp-wingsonback-client.toml`: `WingsOnBackConfig`, mirrored into `WingFrame.setOnBack` on load/reload like `FlatPropsConfig`. **Off = the
   files exactly as drawn before** (the old behaviour, kept; nothing was deleted or regenerated).
 * Why not fix the files: the generators and ~50 geo files stay as they are (rule 2: add, keep the old). The runtime fix is idempotent, so the day the files are regenerated with the right sign nothing
   double-flips. See owner decision 1.

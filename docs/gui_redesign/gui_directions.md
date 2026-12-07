@@ -54,7 +54,7 @@ ripple / click snap in four frames.
 **A as the engine and default look of the new theme; C's styling reserved for the five-leaf tier, corruption and Anti-Magic states (it is already in all three); B kept as an optional skin if the owner wants a warmer book.**
 Reasons: A matches the System window, boss bars and the cyan Sage voice the mod already has, so the new theme reads as the same family rather than a second UI; it is the literal "floating translucent blue holographic Grimoire" of the request; all three directions share one engine (same quads, same timelines), only the palette and about 12 textures differ, so B or C can later be added as `ui.greatSpirit.skin` without new code (cost per skin: 120 to 250 KB PNG, 0.5 to 1.0 MB VRAM, loaded lazily). The most distinct direction from today is B; if the owner values "feels like a different book" over "fits the rest", pick B.
 
-## Proposed client settings (all CLIENT config, `config/nusmp-ui-client.toml`, rule 2: old screens stay)
+## Proposed client settings (all CLIENT config, `config/nusmp/nusmp-ui-client.toml`, rule 2: old screens stay)
 
 | key | values | default | what |
 |---|---|---|---|
@@ -105,7 +105,7 @@ For scale: the existing `gui/theme` circle set is 18 PNGs and a 256x256 `circle_
 * `NoticeQueueTest`: 3 visible / 16 queued / dedupe / 4 per second, order, logout clear, the `[Notice... Great Sage has ...]` prefix comes from a lang key.
 * `RippleTimelineTest`: at most 3 rings, ages and fade bounded; `UiThemeModeTest`: `great_spirit` parses, default stays `anime`, `anime()` is true for it.
 * `GreatSpiritTextureTest` (reads the repo's files like the particle/texture tests): every `gui/gs_*` PNG exists with `.mcmeta`, sizes within budget, each is referenced by code.
-* `PerfSourceScanTest` extended with the new client classes (no allocation patterns in render methods, no per-frame `String.format`), `ServerSafetyTest` unchanged (all new classes live under `client/`; allow-list untouched), `ConfigFileNamesTest` (same file `nusmp-ui-client.toml`, new keys only).
+* `PerfSourceScanTest` extended with the new client classes (no allocation patterns in render methods, no per-frame `String.format`), `ServerSafetyTest` unchanged (all new classes live under `client/`; allow-list untouched), `ConfigFileNamesTest` (same file `nusmp/nusmp-ui-client.toml`, new keys only).
 * `SelfTests` prefix `gs.` for the server smoke test: gauge feed payload bounds and sender check (only if the packet is chosen), config parse; the draw code is client-only and is never loaded on the dedicated server.
 * A determinism check of the texture generator (`tools/gui_redesign`) like the other `gen_*` tools, then promote it to write into `assets/` in phase 2.
 

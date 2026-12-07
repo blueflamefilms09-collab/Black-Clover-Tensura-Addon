@@ -6,7 +6,7 @@ Every rule has its own switch that gives the game as it was before. The master s
 
 ## 1. The rules in plain words (for players)
 
-| # | Rule | What happens | Switch (server config `nusmp-devil-phase2-server.toml`) |
+| # | Rule | What happens | Switch (server config `nusmp/nusmp-devil-phase2-server.toml`) |
 |---|------|--------------|------|
 | 1 | The devil may not come | When the ritual ends the devil answers with a chance by rank: Low 90 %, Mid 75 %, High 55 %, Supreme 35 %. Carrying something of that devil (the devil core of Liebe, Lucifero, Beelzebub, Astaroth or Megicula, or the Behelit egg for the God Hand; the item tags `devil_relics/<devil>` list them and a pack can add more) adds 35 points. Never under 5 %. A failed call is spent: the ritual's own cost is not given back. Creative players are always answered. | `summon.enabled` |
 | 2 | The devil may turn on the circle | Some devils (data) strike everyone in the circle except the caller when they appear: 40 % of their health (never the last hearts), Weakness and Darkness. At most 8 players. Lucifero 50 %, God Hand 25 %, the Noir and Rouge daemons 30 %, Beelzebub 15 %, Astaroth, the Curse Devil 10 %, and so on. | `summon.betrayal` |
@@ -96,7 +96,7 @@ Each point below was read once more and the most sensible reading was chosen. No
 
 ## 6. Settings
 
-All gameplay settings are SERVER settings (`serverconfig/nusmp-devil-phase2-server.toml`), each clamped again when read. Defaults:
+All gameplay settings are SERVER settings (`serverconfig/nusmp/nusmp-devil-phase2-server.toml`), each clamped again when read. Defaults:
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -140,7 +140,7 @@ The owner's last section began "if three players make a contract within the same
 
 ## 10. NEW, REPLACED, KEPT
 
-NEW: the summon chance and the relic tags (`tags/item/devil_relics/<devil>.json`); the betrayal; the EP rule and table; the trial entity, its control and its renderer; the contract kinds; the signing panel and `/devil terms`; stacking and `/devil pact use|list`; shared lesser devils; sever by killing and the game rule `devilSeverOnKill`; the sabotage debuff and friendly-fire count; the ban list and `/devil pact unban`; the pact-devil setting; the reserved same-day event; (added after the first release: the trial devil's own model and the setting `bossLooks.devilTrialModel`, the setting `summon.betrayalLeaves`, the closed decisions of section 4a); the server config `nusmp-devil-phase2-server.toml`; the lang lines; the self-tests `devil.phase2.*`; the tests `Phase2RulesTest`, `Phase2TableTest`, `Phase2SourceScanTest`.
+NEW: the summon chance and the relic tags (`tags/item/devil_relics/<devil>.json`); the betrayal; the EP rule and table; the trial entity, its control and its renderer; the contract kinds; the signing panel and `/devil terms`; stacking and `/devil pact use|list`; shared lesser devils; sever by killing and the game rule `devilSeverOnKill`; the sabotage debuff and friendly-fire count; the ban list and `/devil pact unban`; the pact-devil setting; the reserved same-day event; (added after the first release: the trial devil's own model and the setting `bossLooks.devilTrialModel`, the setting `summon.betrayalLeaves`, the closed decisions of section 4a); the server config `nusmp/nusmp-devil-phase2-server.toml`; the lang lines; the self-tests `devil.phase2.*`; the tests `Phase2RulesTest`, `Phase2TableTest`, `Phase2SourceScanTest`.
 
 REPLACED: nothing was removed. One behaviour changed under a switch: with phase 2 on, a lesser (non-Supreme) devil is no longer One of One (it is shared up to 4). `shared.enabled = false` or `enabled = false` restores phase 1 for it. The single `[Sign]` button of the offer is replaced by the panel while `kinds.confirm` is on (`/devil sign` itself is kept).
 

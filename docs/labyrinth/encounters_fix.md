@@ -1,7 +1,7 @@
 # Direct encounters: why they did not trigger and why they spawned badly (1.94.0)
 
 Owner report: "fix direct encounters" (the Dungeon Master's encounters are not triggering, and they spawn badly). Package `com.newuniverse.nusmp.labyrinth.mega.enc`,
-config `nusmp-labyrinth-mega-enc-server.toml`. Nothing here was run in a game; section 7 is the honest list of what that leaves open. The design this fixes is
+config `nusmp/nusmp-labyrinth-mega-enc-server.toml`. Nothing here was run in a game; section 7 is the honest list of what that leaves open. The design this fixes is
 described in `mega_enc.md`; nothing in that document is replaced.
 
 ## 1. NEW / REPLACED / KEPT

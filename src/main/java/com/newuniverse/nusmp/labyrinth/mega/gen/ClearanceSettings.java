@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the 7 x 7 minimum clearance of every transition ({@link Clearance7}) changes how every NEW piece of the Mega-Dungeon is finished, and the owner asked for the old
- * size to stay available, so it is a switch, {@code gen.clearance7}, ON by default. It is its own server config ({@code world/serverconfig/nusmp-labyrinth-mega-clearance-server.toml},
+ * size to stay available, so it is a switch, {@code gen.clearance7}, ON by default. It is its own server config ({@code world/serverconfig/nusmp/nusmp-labyrinth-mega-clearance-server.toml},
  * section {@code [gen]}), following the pattern of {@link CyclicSettings}: plain {@code define} only, every reader goes through {@link #get} (which answers the default
  * while the spec is not loaded yet). The switch is read each time a piece is placed, so a sector that is being generated or repaired while the switch is flipped is
  * finished with whatever the switch said when each of its pieces was placed; a sector that is already finished is never changed (turning the switch off does not
@@ -54,7 +54,7 @@ public final class ClearanceSettings {
         }
     }
 
-    /** Registers the spec as {@code nusmp-labyrinth-mega-clearance-server.toml}; called once from {@code MegaGenRegistry.init} while the mod is being constructed. */
+    /** Registers the spec as {@code nusmp/nusmp-labyrinth-mega-clearance-server.toml}; called once from {@code MegaGenRegistry.init} while the mod is being constructed. */
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();

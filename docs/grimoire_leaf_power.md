@@ -33,7 +33,7 @@ cover is always more efficient (power per mana: about x1.7, x2.8, x3.6, x4.7), j
 - Everything else is unchanged: the cover's own cost, the late-game scaling, the player-versus-player hit cap (a player still takes at most the
   `pvpHitCapPercent` of their health per hit, so a five-leaf cannot one-shot a player), the mob and boss rules.
 
-## Settings (SERVER, `nusmp-server.toml`)
+## Settings (SERVER, `nusmp/nusmp-server.toml`)
 
 `leafPower` (true; false = the old covers exactly), `leafPowerFour` 2.5, `leafPowerFive` 6.0, `leafPowerBlack` 10.0, `leafPowerGod` 14.0.
 

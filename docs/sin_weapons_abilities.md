@@ -10,7 +10,7 @@ Not seen in a running game. The Java was not compiled here (no Gradle in the ses
 - 10 techniques, 2 per weapon, as extra modes of the weapon's Lord skill (modes 3 and 4 in the skill's mode list; the mode ids are `ability_a` and `ability_b`). Each has its own cooldown clock.
 - 5 passives, 1 per weapon, working on a plain hit of the owner's weapon.
 - A themed effect per weapon and per technique (one shape, `VfxShape.SIN_WEAPON`, one client layer `SinWeaponLayer`), small matching flashes on a plain hit and a thread for the Envy theft.
-- Server settings `abilities` and `themedVfx` (`nusmp-sinweapons-server.toml`), client setting `classicVfx` (`nusmp-sinweapons-vfx-client.toml`).
+- Server settings `abilities` and `themedVfx` (`nusmp/nusmp-sinweapons-server.toml`), client setting `classicVfx` (`nusmp/nusmp-sinweapons-vfx-client.toml`).
 - Lang: `tools/lang/berserk_abilities.json` (34 keys, merged into `en_us.json`).
 - Preview scenes: `tools/vfx_preview/scenes.d/sin_weapons.json` (26 scenes).
 - Pure test `SinAbilitiesTest`.
@@ -66,8 +66,8 @@ A plain hit sends one small matching flash (and a second packet only when a pass
 How it is built: `VfxShape.SIN_WEAPON` (appended after `GIANT_AVATAR`); the effect's `power` carries the weapon and the style (`SinVfx.power(kind, style)` = `ordinal*8 + style + 1`), so five weapons x six styles are one shape and one layer, not 30. Textures are the existing `greed_*` textures plus the shared shard and spark: no new PNG. The effect goes out through the existing `VfxSpawn.send` and so through the per-tick `PerfBudgets.effectPacket` budget. The Time Magic effects were not touched (rule 3).
 
 Settings:
-- Server `nusmp-sinweapons-server.toml`: `abilities` (default true; false = no extra techniques and no passives, the old behaviour), `themedVfx` (default true; false = the old puff everywhere).
-- Client `nusmp-sinweapons-vfx-client.toml`: `sinweapons.classicVfx` (default false; true = the layer draws nothing for this player). Look-only, so it is a client config (rule 9).
+- Server `nusmp/nusmp-sinweapons-server.toml`: `abilities` (default true; false = no extra techniques and no passives, the old behaviour), `themedVfx` (default true; false = the old puff everywhere).
+- Client `nusmp/nusmp-sinweapons-vfx-client.toml`: `sinweapons.classicVfx` (default false; true = the layer draws nothing for this player). Look-only, so it is a client config (rule 9).
 
 ## 4. Worst-case cost (rules 9 and 11)
 

@@ -10,7 +10,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  * two tick handlers (the encounter dice, the wandering bosses), the noise sources (vanilla game events and damage), the guards of the
  * wandering bosses (who they may target, no healing in combat, no Spire key), the housekeeping (join, logout, dimension change, server stop,
  * which clear every in-memory table so nothing outlives a server) and the reload listener that reads the encounter tables and the roster of
- * bosses from the data packs. The lead registers {@link EncConfig#SPEC} as {@code nusmp-labyrinth-mega-enc-server.toml} and attaches
+ * bosses from the data packs. The lead registers {@link EncConfig#SPEC} as {@code nusmp/nusmp-labyrinth-mega-enc-server.toml} and attaches
  * {@link EncCommand#command()} under {@code /multiverse mega}.
  */
 public final class EncRegistry {

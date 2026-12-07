@@ -15,7 +15,7 @@ Status: implemented, unit tested and typechecked. **Nothing has been seen in a g
 | Execution | `BeastWillManager` (upkeep, forms, strain), `BeastWillAbilities`, `BeastWillStealth`, `BeastWillAttributes` | One tick of upkeep per second per player, staggered by `tickCount % 20`. |
 | Network | `BeastWillNet`: `Action` (client to server), `Sync`, `Info`, `Preview` (server to client) | All `optional()`; a vanilla or old client simply never sees the feature. |
 | Presentation (client) | `client/beastwill/BeastWillClient` (keys + HUD), `BeastWillConfirmScreen`, `BeastWillCodexPage`, `client/aura/BeastWillAura` | HUD is movable and scalable through the existing GUI Move / GUI Scale framework. |
-| Config | `nusmp-beastwill-server.toml` (SERVER) | Every value changes gameplay, so there is no client config. |
+| Config | `nusmp/nusmp-beastwill-server.toml` (SERVER) | Every value changes gameplay, so there is no client config. |
 
 It reuses what the mod already has instead of adding a parallel system:
 
@@ -236,7 +236,7 @@ Death or other loss never gives or removes duplicate benefits: the core is consu
 
 ## 10. Configuration
 
-`serverconfig/nusmp-beastwill-server.toml` (SERVER; each value is clamped again at read time, so a hand-edited file can not pass a bound):
+`serverconfig/nusmp/nusmp-beastwill-server.toml` (SERVER; each value is clamped again at read time, so a hand-edited file can not pass a bound):
 
 | Section | Key | Default | Meaning |
 |---|---|---|---|

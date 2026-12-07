@@ -11,7 +11,7 @@ Owner request: "make it so named mobs like goblins and stuff can attune to relic
 - **Death:** the pack drops with the mob and the bond is cut, so a player can attune the relic again.
 
 ## Code
-`relics/MobRelics.java` (events, pack, pass), `relics/MobRelicsConfig.java` (`nusmp-mobrelics-server.toml`), a one-line pack read in `Relics.scan`, a one-line resistances gate in `RelicEngine.onIncomingDamage`, `MobRelics.register(bus)` in `RelicEngine.register`.
+`relics/MobRelics.java` (events, pack, pass), `relics/MobRelicsConfig.java` (`nusmp/nusmp-mobrelics-server.toml`), a one-line pack read in `Relics.scan`, a one-line resistances gate in `RelicEngine.onIncomingDamage`, `MobRelics.register(bus)` in `RelicEngine.register`.
 
 ## Unverified
 Nothing was run in game. Tensura's own naming screen sets a custom name, which is what `eligible` reads; if Tensura named mobs show no custom name in your pack, tell me what marks them and I will read that instead. Whether a Tensura mob keeps a relic in its hand/armour slot (its AI may re-equip) is untested.

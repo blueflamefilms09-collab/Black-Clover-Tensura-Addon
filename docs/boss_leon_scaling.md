@@ -25,8 +25,8 @@ Health is one permanent multiplied-total modifier (`anime_multiverse:boss_stat/p
 
 | key | file | default | off means |
 |---|---|---|---|
-| `bosses.dpsCapUsesBaseHealth` | `nusmp-boss-budget-server.toml` | true | the cap follows the full max health (today's behaviour) |
-| `bossRules.partyScaling` | `nusmp-boss-rules-server.toml` | true | no party scaling (today's numbers; an existing modifier is cleared at the next fight start) |
+| `bosses.dpsCapUsesBaseHealth` | `nusmp/nusmp-boss-budget-server.toml` | true | the cap follows the full max health (today's behaviour) |
+| `bossRules.partyScaling` | `nusmp/nusmp-boss-rules-server.toml` | true | no party scaling (today's numbers; an existing modifier is cleared at the next fight start) |
 
 ## NEW / REPLACED / KEPT
 

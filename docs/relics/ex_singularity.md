@@ -18,7 +18,7 @@ client code in `client/` behind client options (rule 9). Previews are MOCKS (see
 | **NEW** | Inventory / hotbar slot frame: a rainbow ring that turns round the item, a counter-turning inner ring, a faint sheen, one twinkling corner (`client/ex/ExSingularityClient`) |
 | **NEW** | Sword look: glow walks the whole spectrum on a tint-neutral glow skin; iridescent blade veil with a bright band running up the blade; eight orbiting prismatic shards (`client/ExSingularityFx`); same on the wild entity |
 | **NEW** | Prismatic motes (particle theme `relic.grade.AKASHIC`) round the carrier, the sword's body and the sword on the ground |
-| **NEW** | Client options `nusmp-ex-singularity-client.toml` (`exSingularity.prismatic`, `.slotFrame`, `.particles`), all default on; off restores the 2.0.0 look |
+| **NEW** | Client options `nusmp/nusmp-ex-singularity-client.toml` (`exSingularity.prismatic`, `.slotFrame`, `.particles`), all default on; off restores the 2.0.0 look |
 | **NEW** | Textures `ex_singularity_star.png`, `shishou_prism_glow.png` (+ `tools/gen_ex_singularity_assets.py`); preview tool `tools/relics/preview_ex_singularity.py`; lang fragment `tools/lang/ex_singularity.json` |
 | **NEW** | `GradeDamage` range for the grade: 420 to 560 (above Elsdocia's own 400); `Grade.epBonus` 0.20 |
 | **REPLACED** | Shishou's tooltip grade presentation: it was Unique (pink, 4 of 7 stars, plain yellow line); now EX-Singularity. The item's own lines (`shishou.grade` and the rest) are kept; the yellow line is drawn as the prismatic line instead |
@@ -87,7 +87,7 @@ change there.
 * `client/WeaponRenderer.java`: three one-liners (glow colour, glow texture, the extras call) guarded by `ExSingularityFx.applies(id)`.
 * `client/ShishouMeshDraw.java`: the glow colour/texture and one extras call guarded by the option (a Shishou-owned draw bridge; the Shishou builder's files were not otherwise touched).
 * `client/relics/RelicClient.java`: one line `ExSingularityClient.init(modBus)`.
-* `NUSMP.java`: one line registering `nusmp-ex-singularity-client.toml`.
+* `NUSMP.java`: one line registering `nusmp/nusmp-ex-singularity-client.toml`.
 * `tools/lang/unified_tooltips.json`: one key (`tooltip.anime_multiverse.unified.cat.akashic_relic`): `UnifiedTooltipRulesTest.langFragmentCoversEveryCategory` demands every category key in that fragment.
 * `tools/particles/gen_themes.py` + `data/anime_multiverse/particle_themes.json`: theme `relic.grade.AKASHIC`.
 * Tests: `GradeTest.theOrderIsTheTensuraOrder` (7 became 8 grades, `g[7] == AKASHIC`): the only existing test that had to change.

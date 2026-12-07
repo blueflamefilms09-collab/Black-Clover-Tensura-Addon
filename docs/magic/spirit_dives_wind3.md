@@ -4,7 +4,7 @@ The owner asked: "remake Wind Magic Spirit Dive again, I will allow you to make 
 tiers (the standard Wind user with the Sylph bond and Yuno, the mage whose bound grimoire is Yuno's). The weapons and pieces are now **real 3D models** (blade with ridge, fuller, cross-guard, wrapped grip,
 rings as torus-like strips, leaf limbs with thickness, feather blades), authored in the project's mesh pipeline, instead of the flat textured strips of the PACK look.
 
-Client option `spiritDive.windLook` (CLIENT config `nusmp-spiritdive-client.toml`, looks only, nothing the server decides): `PACK`, `REEL` (both unchanged, still choosable), and the three new designs
+Client option `spiritDive.windLook` (CLIENT config `nusmp/nusmp-spiritdive-client.toml`, looks only, nothing the server decides): `PACK`, `REEL` (both unchanged, still choosable), and the three new designs
 `A_ANIME`, `B_CLIP`, `C_SAINT` (enum values appended). **Default for now: `B_CLIP`** (see "Recommendation"). Nothing here is server work: no packet, no state, no key bind, no item, no loot.
 
 Previews: `docs/previews/spirit_dive_wind3/`, all renders of the repo's software harness (`tools/render_preview`, `tools/preview_sdw3_models.py`), **not game screenshots** (no bloom, additive passes approximated, the

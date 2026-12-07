@@ -21,7 +21,7 @@ All of these effects and themes already existed in the mod (the Black Clover mag
 
 **How the code finds the element.** The old helpers were only handed a colour, so `DjinnLook.affinityOf(rgb)` looks the colour up in the Djinn table (a body colour or a glow). All 36 Djinn resolve; plain white, which Djinns of three elements share as a glow, stays a Rukh.
 
-**Setting.** `serverconfig/nusmp-djinn-bind-server.toml`, `[djinnLook] typedVfx` (true). false: exactly the look before 3.75.0. It is a server setting because the server picks the particle and sends the effect.
+**Setting.** `serverconfig/nusmp/nusmp-djinn-bind-server.toml`, `[djinnLook] typedVfx` (true). false: exactly the look before 3.75.0. It is a server setting because the server picks the particle and sends the effect.
 
 **Cost (rule 11).** Particles: the same counts as before (the helpers were only re-pointed: a ring is at most 96 points, a line or column 40, a spray 12), now through the particle facade's per-tick budget instead of the Rukh budget. Mesh effects: per Extreme Magic casting (10 minute cooldown) 1 field + at most 9 strikes (Bolts), 8 (Columns), the Rain's steps, 4 (Cross) or 3 (Quake); 1 per equip or phase change; 1 per vessel technique impact. Every one is a single packet to players within 96 blocks through `PerfBudgets.effectPacket` (160 a tick server-wide by default); the layers drawn were measured at 48 to 400 vertices each by the previewer. No tick work, no state.
 

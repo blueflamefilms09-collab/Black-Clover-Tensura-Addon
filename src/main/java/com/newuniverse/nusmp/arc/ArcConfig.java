@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the switches of the characters of the arcs, {@code nusmp-arc-server.toml}, section {@code [arc]}. A server owner must be able to turn the whole
+ * Why: the switches of the characters of the arcs, {@code nusmp/nusmp-arc-server.toml}, section {@code [arc]}. A server owner must be able to turn the whole
  * layer off, open every boss without the story chain, make the friendly characters killable, and tune how often the dungeon puts an arc boss on a floor,
  * without editing data files. Its own file (not more keys in an older config) so the layer ships and is documented on its own. Every value is a plain
  * {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader

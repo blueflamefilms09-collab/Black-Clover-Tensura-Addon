@@ -66,7 +66,7 @@ know: the pool, the per-stat cap, `allowRespec`, the point mode and the effect t
 differs from what that player was last told, and always after login, respawn and a dimension change (`requestNow` forgets the signature). All counts and strings are
 bounded (32 effects, 96 characters). The stat points themselves still arrive in the old packet.
 
-### Config (server `nusmp-labyrinth-mega-system-server.toml`, `[system]`)
+### Config (server `nusmp/nusmp-labyrinth-mega-system-server.toml`, `[system]`)
 | Key | Default | Meaning |
 |---|---|---|
 | `pointMode` | `choose` | `choose`: a quest's stat reward goes into the free pool. `random`: the System picks the stat by dice (the 1.55.0 behaviour). Any other word reads as `choose` (a plain string, never a list-validated value, which throws while the server loads) |

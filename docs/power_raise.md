@@ -14,9 +14,9 @@ Blows, spells, techniques and arrows are all raised, because the factor sits on 
 * several systems out at once: the LARGEST factor is used, never the product;
 * against a player the raised blow is held at the PvP hit cap (`pvpHitCapPercent` / gamerule `nusmpPvpHitCapPercent`, 40 % of the victim's maximum health by default); a blow that was already over the cap is left alone, never lowered;
 * a Djinn bearer or Beast Will holder takes `damageTakenFactor` (0.5) of every blow while it is out;
-* the Vassal factor multiplies on top of the hero weapon buff of 3.55.0 / 3.73.0 (4 x 2 x level growth), so a level-1 Vassal wielder now deals 200 times a bare blow and a level-100 one 400 times. The four Legendary Weapons are NOT raised by this release (12 to 24 times): raise `holyExtraFactor` in `nusmp-heroweapon-server.toml` if they should stay above the Vassal Weapons.
+* the Vassal factor multiplies on top of the hero weapon buff of 3.55.0 / 3.73.0 (4 x 2 x level growth), so a level-1 Vassal wielder now deals 200 times a bare blow and a level-100 one 400 times. The four Legendary Weapons are NOT raised by this release (12 to 24 times): raise `holyExtraFactor` in `nusmp/nusmp-heroweapon-server.toml` if they should stay above the Vassal Weapons.
 
-**Settings** (`serverconfig/nusmp-power-server.toml`, `[power]`): `enabled` (true; false = exactly 3.73.0), `djinnFactor`, `beastWillFactor`, `vassalFactor` (1 to 1000, 1 = off), `damageTakenFactor` (0 to 1).
+**Settings** (`serverconfig/nusmp/nusmp-power-server.toml`, `[power]`): `enabled` (true; false = exactly 3.73.0), `djinnFactor`, `beastWillFactor`, `vassalFactor` (1 to 1000, 1 = off), `damageTakenFactor` (0 to 1).
 
 **Cost (rule 11).** No tick work, no packet, no stored state. Per damage event with a player dealer: two attachment lookups (`hasData`) and, for a hero wielder, the hero context; one multiplication.
 

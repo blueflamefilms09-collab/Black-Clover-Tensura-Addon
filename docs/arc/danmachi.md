@@ -76,7 +76,7 @@ and no experience** (two NeoForge listeners, registered the first time a monster
 step; attack 70%, +10%), at most `2 + stage` alive (2 at 20% ... 6 at the Gates) and never above `maxAdds` (default 6) or the hard ceiling of 24, living a minute at the opening
 and ten seconds more per step, and removed when the fight ends or is abandoned.
 
-## 5. Config (`nusmp-danmachi-server.toml`, section `[danmachi]`)
+## 5. Config (`nusmp/nusmp-danmachi-server.toml`, section `[danmachi]`)
 
 Every value is a plain `define`/`defineInRange` (never `defineInList`) read through `DanMachiConfig.get(...)`, which answers the default until the spec is loaded.
 
@@ -139,7 +139,7 @@ magic sword and hammer, and from the monsters Udaeus's black greatsword. Per the
 ## 10. Integration (the lead's lines; nothing shared was edited)
 
 1. `ArcCharacters.bootstrap()`: `com.newuniverse.nusmp.arc.danmachi.DanMachiCast.registerAll();` (loads the four boss classes, so their entity types register before the registry events, and registers the six friends).
-2. `ArcSystem.init`: next to the arc config, `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.danmachi.DanMachiConfig.SPEC, "nusmp-danmachi-server.toml");` (without it every value is its default).
+2. `ArcSystem.init`: next to the arc config, `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.danmachi.DanMachiConfig.SPEC, "nusmp/nusmp-danmachi-server.toml");` (without it every value is its default).
 3. Lang: merge `frag/dm.lang.json` (125 keys) into `en_us.json`; `python3 tools/gen_arc_dialogue_lang.py --check` then passes for the six files.
 4. `python3 tools/gen_arc_grimoire_assets.py` (it finds the four records in `DanMachiRoster.java`).
 5. Assets: `python3 -B tools/gen_arc_characters.py` regenerates `tools/arc/manifest.json`; the ten new `arc_<id>` models (and the four `_form2`) are in this commit.

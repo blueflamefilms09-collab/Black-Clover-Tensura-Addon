@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.saiyan;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the Saiyan system ({@code serverconfig/nusmp-saiyan-server.toml}, 3.63.0). Every value changes gameplay, so every value is a server setting (rule 9); each one is clamped
+ * Why: the SERVER settings of the Saiyan system ({@code serverconfig/nusmp/nusmp-saiyan-server.toml}, 3.63.0). Every value changes gameplay, so every value is a server setting (rule 9); each one is clamped
  * again when it is read, so a hand-edited file cannot go past a bound. {@code enabled = false} restores the game as it was: no Saiyan bonus, no Battle Power gain, no Ki attack, the modifiers are removed.
  * The racial table is the spec's starting table (a balance target, not final); every entry is a fraction (0.35 = +35%) that grows with Battle Power ({@code bonusGrowth}) up to its own cap.
  */

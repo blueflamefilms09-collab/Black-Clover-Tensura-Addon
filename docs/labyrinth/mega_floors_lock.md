@@ -77,7 +77,7 @@ section 14.
   events or quest credit on a road that is closed to them.
 * **`FloorsCommand`**. `/multiverse mega floors ...` (section 9). WHY: the only way to see the numbering matches the map and to repair a player who locked
   themselves out, without a game's worth of walking.
-* **`FloorsConfig`**. `nusmp-labyrinth-mega-floors-server.toml` (section 8). WHY its own file: no two builders edit one spec, and the lock can be switched off
+* **`FloorsConfig`**. `nusmp/nusmp-labyrinth-mega-floors-server.toml` (section 8). WHY its own file: no two builders edit one spec, and the lock can be switched off
   alone.
 * **`FloorsText`**. Every sentence as a translation key with an English fallback. WHY: wording changes without code, and it reads fine before the language
   fragment is merged. Every translatable argument is a string, a number or a component: the game cannot send any other kind to a client.
@@ -186,7 +186,7 @@ Road = `chosen`. "Open" = not locked. Floor 0 is not on any road and going back 
 6. if the lock newly closed: a message, a sound, quest `mega.aligned` (argument the road id);
 7. sync the client when anything changed.
 
-## 8. Config (`world/serverconfig/nusmp-labyrinth-mega-floors-server.toml`, section `[floors]`)
+## 8. Config (`world/serverconfig/nusmp/nusmp-labyrinth-mega-floors-server.toml`, section `[floors]`)
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|
@@ -255,7 +255,7 @@ road, an open road, the own road and the other road, and that a player about to 
 
 ## 12. Lead integration
 
-* Config (NUSMP.java, next to the other mega configs): `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.floors.FloorsConfig.SPEC, "nusmp-labyrinth-mega-floors-server.toml");`
+* Config (NUSMP.java, next to the other mega configs): `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.floors.FloorsConfig.SPEC, "nusmp/nusmp-labyrinth-mega-floors-server.toml");`
 * Command: attach `com.newuniverse.nusmp.labyrinth.mega.floors.FloorsRegistry.command()` under `/multiverse mega` (`megaNode.then(FloorsRegistry.command())`).
 * Client (optional): `com.newuniverse.nusmp.labyrinth.mega.floors.FloorsClient.init();` in the `Dist.CLIENT` block.
 * Lang: merge `scratchpad/mega/frag/mfl.lang.json` into `en_us.json` (39 keys under `message.anime_multiverse.mega.mfl.*`).

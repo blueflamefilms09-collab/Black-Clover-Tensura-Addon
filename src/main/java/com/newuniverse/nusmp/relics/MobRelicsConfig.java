@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the switches of {@link MobRelics} in one plain ModConfigSpec (only define / defineInRange), so the owner can turn the feature off or open
- * it to every mob without code. Registered as the SERVER file {@code nusmp-mobrelics-server.toml}.
+ * it to every mob without code. Registered as the SERVER file {@code nusmp/nusmp-mobrelics-server.toml}.
  */
 public final class MobRelicsConfig {
     public static final ModConfigSpec SPEC;

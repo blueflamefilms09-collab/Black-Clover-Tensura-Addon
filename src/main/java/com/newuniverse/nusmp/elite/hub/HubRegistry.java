@@ -15,7 +15,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  * a death listener for the decennial Guardian), the two Hub NPCs, their menus and packets, the quest data attachment and the data reload of the quests and the shop, and the Dungeon Map. The
  * mod class gains no line: {@code EliteSystem.init} calls {@link #init} from its {@code hub} section. The Hub has its own item register, so the order against {@code NUItems.ITEMS.register}
  * does not matter, but everything must be registered before the registries freeze, which the call from the mod constructor guarantees. It registers the server config
- * {@code nusmp-elite-hub-server.toml}, every deferred register, the payloads, the game-bus listeners (with {@code addListener}, no annotation scanning, like the rest of the mod), the dungeon's floor
+ * {@code nusmp/nusmp-elite-hub-server.toml}, every deferred register, the payloads, the game-bus listeners (with {@code addListener}, no annotation scanning, like the rest of the mod), the dungeon's floor
  * callbacks, the in-game self-tests ({@code elite.hub.*}) and, on a client only, the client half by name. Every system of the Hub is switched by the one master switch {@code hub.enabled} and does
  * nothing when it is off; the wallet hook is set once and follows the switch and the currency at each call.
  */

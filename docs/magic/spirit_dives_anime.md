@@ -67,7 +67,7 @@ Noelle's sword of water (canon: she can create one in the Saint Valkyrie form) i
 
 ## 3. The look option and its default (item G)
 
-`nusmp-spiritdive-client.toml`: `spiritDive.look = ANIME | DJINN | V2 | CLASSIC` (default **ANIME**, was DJINN). `Look` is `{DJINN, V2, CLASSIC, ANIME}`: ANIME was appended, nothing was removed. `classicLook = true` still wins and
+`nusmp/nusmp-spiritdive-client.toml`: `spiritDive.look = ANIME | DJINN | V2 | CLASSIC` (default **ANIME**, was DJINN). `Look` is `{DJINN, V2, CLASSIC, ANIME}`: ANIME was appended, nothing was removed. `classicLook = true` still wins and
 means CLASSIC; `characterEffects = false` draws every dive as the standard tier; `particles` still switches the particle trail. A client that never read its config draws ANIME.
 
 ## 4. Files

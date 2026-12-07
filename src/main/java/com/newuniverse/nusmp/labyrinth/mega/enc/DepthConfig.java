@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.enc;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the depth rule, {@code nusmp-labyrinth-mega-depth-server.toml}, section {@code [depth]}. Its own file so the rule can be retuned or switched off without touching the
+ * Why: server config of the depth rule, {@code nusmp/nusmp-labyrinth-mega-depth-server.toml}, section {@code [depth]}. Its own file so the rule can be retuned or switched off without touching the
  * Dungeon Master's switches: a server that finds the deep floors too hard turns {@code strengthScale} down, one that wants the old dumb mobs turns {@code smarts} off, and neither has to
  * touch the encounter tables. Plain {@code define} / {@code defineInRange} only (a list-validated value throws while the server is loading), read through {@link #get}.
  */

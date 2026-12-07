@@ -32,7 +32,7 @@ KEPT:
 
 ## Switching back (rule 2)
 
-Client config `config/nusmp-skillicons-client.toml`:
+Client config `config/nusmp/nusmp-skillicons-client.toml`:
 - `skillIcons.classic = true` shows every replaced icon as it was before this redesign (from `textures/skill_old`), including the old animation of the Ultimates and the old Veldanava pictures. Default false.
 - `skillIcons.newStyle = false` still shows the 4.4.0 icons and wins over `classic`.
 - `skillIcons.animate = false` shows still frames only.

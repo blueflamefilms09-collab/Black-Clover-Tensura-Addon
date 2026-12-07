@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the little singing-level meter is a convenience, and some players do not want it on screen; this client-only switch hides it.
- * File: nusmp-song-client.toml (register {@link #SPEC} as a CLIENT config).
+ * File: nusmp/nusmp-song-client.toml (register {@link #SPEC} as a CLIENT config).
  */
 public final class SongClientConfig {
     public static final ModConfigSpec SPEC;

@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
-/** Server config: world/serverconfig/nusmp-server.toml */
+/** Server config: world/serverconfig/nusmp/nusmp-server.toml */
 public final class NUConfig {
     public static final ModConfigSpec SPEC;
 

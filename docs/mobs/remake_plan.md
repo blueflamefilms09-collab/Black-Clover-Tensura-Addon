@@ -289,7 +289,7 @@ add `render.anime` to `SMOKE_EXPECT` in `smoke.yml`), `PerfSourceScanTest` (no a
 * `client/anime/AnimeMobRenderer<T>`: reads a look id from a `AnimeBody` (like `PlayerBody`: `look(e)`, `form(e)`, `expression(e)`, `size(e)`), picks LOD from distance and the `AnimeLod` budget, draws body + glow-only through `GeoDraw` with `FlatLit`, per-bone tint, bone mask for plates,
   held item at locators `item_r` / `item_l`, death fade, hurt flash. Hit boxes untouched.
 * Registered through a `Split` per entity type (existing `PlayerModelRegistry.Split`): anime renderer when `client.anime.<group>` is true (default true once a lane ships), otherwise the type's previous renderer (kit or art kit): the old stays and switches back without a new jar.
-* `AnimeLookTables` (merge add-only of `assets/anime_multiverse/anime/looks_*.json`), `AnimeLod` (pure: bands, frame budget, own form), `FacePlates` (pure: state to plate id, blink seed), `AnimeOptions` (client config `nusmp-anime-client.toml`: `enabled`, per-group switches, `detailDistance`, `frameQuads`; looks only, so a CLIENT config, rule 9).
+* `AnimeLookTables` (merge add-only of `assets/anime_multiverse/anime/looks_*.json`), `AnimeLod` (pure: bands, frame budget, own form), `FacePlates` (pure: state to plate id, blink seed), `AnimeOptions` (client config `nusmp/nusmp-anime-client.toml`: `enabled`, per-group switches, `detailDistance`, `frameQuads`; looks only, so a CLIENT config, rule 9).
 * Appends to `GeoDraw` / `GeoModelData`: `Predicate`-free bone mask (a `long`), per-bone colour multiplier, nothing that changes existing callers. `FlatLit` made public in a shared `client/render` package (copy, not move, so the prop painters are untouched).
 * Self-test `render.anime`, `PerfProbe` counter `anime.quads`.
 

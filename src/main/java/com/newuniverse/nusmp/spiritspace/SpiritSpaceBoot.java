@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Spirit of Space is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the server config
- * {@code nusmp-spiritspace-server.toml} ({@code magic.spiritSpace}), its own sound register, the game events (and the {@code /spiritspace} commands) and the CI self-test
+ * {@code nusmp/nusmp-spiritspace-server.toml} ({@code magic.spiritSpace}), its own sound register, the game events (and the {@code /spiritspace} commands) and the CI self-test
  * {@code magic.spirit_space}. Safe to call twice. No keys since 3.0.0: the grimoire's spirit pages and /multiverse spirit call it (its handle is registered here). The prop painters are registered by the prop painter registry.
  */
 public final class SpiritSpaceBoot {

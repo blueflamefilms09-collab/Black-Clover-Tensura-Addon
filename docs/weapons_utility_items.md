@@ -36,7 +36,7 @@ cancels the use key.
   cancel and shock in `HeroRuleEvents` (they all go through it) steps aside for a held utility. Also new: `utility`, `utilityTagged`, `weaponLike`.
 * `heroweapon/rules/UtilityYieldEvents.java` (new): a `RightClickItem` listener at the highest priority. A weapon in the main hand, a ready (not on cooldown) utility in the off hand, not
   sneaking: the main-hand click is cancelled with PASS, so the game goes on to the off hand and the utility runs. The decision reads only things the client has too, so both sides agree.
-* Setting `heroweapon.utilityItemsAlwaysWork` (server, `nusmp-heroweapon-server.toml`, default true). **Off restores the old behaviour exactly** (the tag and the name words are ignored, the
+* Setting `heroweapon.utilityItemsAlwaysWork` (server, `nusmp/nusmp-heroweapon-server.toml`, default true). **Off restores the old behaviour exactly** (the tag and the name words are ignored, the
   animation counts as before, the weapon takes every click).
 * Self-test `utilkeep.rules` (registered from `HeroCore`); unit tests `UtilityItemsTest`, `UtilityScanTest`.
 

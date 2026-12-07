@@ -6,7 +6,7 @@ import java.util.Set;
  * Why: the numbers and decisions of the five Berserk of Gluttony weapons added next to the Black Sword Greed (the Weapons of Mortal Sin that are not Greed, and the holy sword Seifort), in one pure class
  * (no game types) so a test can pin every cap. Names come from the series wiki; the abilities are this mod's own design (the wiki lists names, not mechanics). Every weapon is an honest melee weapon first; its
  * right-click technique is bounded: one cooldown per player (the game's own item cooldown, nothing stored), at most {@link Kind#cap} targets, one box query, a handful of particle packets. All damage of the
- * techniques goes through the balance law ({@code relics.Fx.damage}). Settings: server {@code nusmp-sinweapons-server.toml}.
+ * techniques goes through the balance law ({@code relics.Fx.damage}). Settings: server {@code nusmp/nusmp-sinweapons-server.toml}.
  */
 public final class SinRules {
     private SinRules() {}

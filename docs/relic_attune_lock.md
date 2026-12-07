@@ -50,7 +50,7 @@ loot-table gear, Elsdocia (not a relic card) and every non-relic item are outsid
 * `/multiverse relic power [player]` (operators): per carried relic, whether it needs attunement, who it is attuned to, and the factor in force.
 * The attunement ritual text is unchanged.
 
-## Config (server file `nusmp-relicpower-server.toml`)
+## Config (server file `nusmp/nusmp-relicpower-server.toml`)
 
 | Key | Default | Meaning |
 |---|---|---|

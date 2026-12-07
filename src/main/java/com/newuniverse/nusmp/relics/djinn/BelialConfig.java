@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.relics.djinn;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config {@code nusmp-belial-server.toml} (registered from the mod constructor): the settings of the canon Belial. SERVER settings, because they change
+ * Server config {@code nusmp/nusmp-belial-server.toml} (registered from the mod constructor): the settings of the canon Belial. SERVER settings, because they change
  * gameplay (the weapon, the acts, the Extreme Magic, the look the server tells the clients about).
  * <ul>
  *   <li>{@code belial.belialCanon} (default true): Belial is the white spirit-severing scythe Djinn of the owner's notes. false = the old fire greatsword

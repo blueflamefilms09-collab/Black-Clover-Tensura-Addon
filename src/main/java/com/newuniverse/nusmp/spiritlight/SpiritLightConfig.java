@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the Spirit of Light exists at all ({@code magic.spiritLight}, default true; false = nobody can link it, a linked one is dropped at the next upkeep and
  * Swiftness III goes with it) and how many of the things it puts in the world may exist across the whole server at once. These change gameplay, so they are SERVER settings, in their own file:
- * nusmp-spiritlight-server.toml (registered by {@link SpiritLightBoot}). The damage scale only ever turns the beam DOWN (0..1): no setting lifts a Light Magic cap.
+ * nusmp/nusmp-spiritlight-server.toml (registered by {@link SpiritLightBoot}). The damage scale only ever turns the beam DOWN (0..1): no setting lifts a Light Magic cap.
  */
 public final class SpiritLightConfig {
     public static final ModConfigSpec SPEC;

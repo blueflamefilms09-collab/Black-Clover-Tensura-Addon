@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the four Vermillion and Magna casting styles apply ({@code magic.fireCasting}, default true; false = every caster casts the Fire grimoire the old generic
  * way, nothing else changes) and how many of the things the styles put in the world may exist across the whole server at once. These change gameplay, so they are SERVER settings. File:
- * nusmp-firecast-server.toml (registered by {@link FireCastBoot}).
+ * nusmp/nusmp-firecast-server.toml (registered by {@link FireCastBoot}).
  */
 public final class FireCastConfig {
     public static final ModConfigSpec SPEC;

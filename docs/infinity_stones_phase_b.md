@@ -15,7 +15,7 @@ Status: built and compiled, pure tests green. Nothing here has been seen in a ru
 
 Everything keeps the Phase A rules: gate by base EP, one canonical stone per server (a socketed stone stays on the ledger because the Order scanner reads the container), nothing consumed before success.
 
-## Settings (server config `nusmp-stones-server.toml`, section `infinityStonesB`)
+## Settings (server config `nusmp/nusmp-stones-server.toml`, section `infinityStonesB`)
 
 | key | default | what it does |
 |---|---|---|

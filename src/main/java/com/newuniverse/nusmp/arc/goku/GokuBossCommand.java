@@ -81,7 +81,7 @@ public final class GokuBossCommand {
         ArcSpawner.Result r = ArcSpawner.summon(sl, GokuBoss.CHARACTER, pos, ctx.getSource().getRotation().y, List.of(), true);
         return switch (r.outcome()) {
             case SPAWNED -> ok(ctx, "Son Goku appears. He is read at the strongest players near him (Existence Points first).");
-            case DISABLED -> fail(ctx, "The Goku boss is switched off (nusmp-goku-boss-server.toml: enabled).");
+            case DISABLED -> fail(ctx, "The Goku boss is switched off (nusmp/nusmp-goku-boss-server.toml: enabled).");
             case ALREADY_PRESENT -> fail(ctx, "Another Goku already stands within " + (int) GokuBosses.ARENA_CLEARANCE + " blocks of there (one boss per arena).");
             case FAILED -> fail(ctx, "Goku could not be summoned: " + GokuBossConfig.globalCap() + " of him already stand, or there is no room here.");
             default -> fail(ctx, "Goku could not be summoned (" + r.outcome() + ").");

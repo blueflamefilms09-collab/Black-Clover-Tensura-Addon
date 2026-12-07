@@ -38,7 +38,7 @@ import java.util.Set;
  * <li>HUD elements that already place themselves (System window, hero HUD, Djinn panel, boss bar) call {@link #hud} / {@link #begin} at their own anchor, so
  * their positions and the Djinn {@code anchor} option stay as they were.</li>
  * </ul>
- * The numbers come from {@link GuiScaleMath}; the values from {@link GuiScaleOptions} (nusmp-gui-client.toml).
+ * The numbers come from {@link GuiScaleMath}; the values from {@link GuiScaleOptions} (nusmp/nusmp-gui-client.toml).
  */
 public final class GuiScale {
     public static final KeyMapping KEY = new KeyMapping("key.anime_multiverse.gui_size", InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_F8, "key.categories.anime_multiverse");
@@ -66,7 +66,7 @@ public final class GuiScale {
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, GuiScale::onScroll);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, GuiScale::onLayerPre);
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, GuiScale::onLayerPost);
-        GuiMove.init(modBus, container);                                                    // GUI Move: nusmp-gui-layout-client.toml, the edit key, /anime_multiverse gui move
+        GuiMove.init(modBus, container);                                                    // GUI Move: nusmp/nusmp-gui-layout-client.toml, the edit key, /anime_multiverse gui move
     }
 
     // ---- values ----------------------------------------------------------------------------------------------------------------------------------

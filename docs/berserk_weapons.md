@@ -25,7 +25,7 @@ All five are real 3D models in hand (`weapon_meshes/<id>.txt`, skins + glow, old
 | `black_chakrams` | one spiked red ring, drawn once PER HAND | 6, -1.6 | Spinning Ring: foes within 3.5 blocks (max 6), 9 damage, cooldown 3.5 s. Twin: with an empty off hand each blow is followed by the 60% off-hand blow of the Greed twin forms. | severance 2, swift 2, sturdy 1 | `twin_blade`, two-handed |
 | `seifort_holy_sword` | rose-gold longsword with a cross inlay | 9, -2.4 | Grand Cross: a stem 12 blocks long plus a crossbar 10 blocks wide at 8 blocks, max 8 foes, 16 damage (x1.5 against the undead), cooldown 5 s | holy_weapon 3, severance 2, barrier_piercing 1 | `sword` |
 
-Techniques only ever hit hostile creatures and PvP-legal players (`relics.Fx.foesAround`, which also excludes allies, pets, summons and creative players); all damage goes through the Balance Law (`relics.Fx.damage`, player cap included). Server settings (`nusmp-sinweapons-server.toml`): `techniques` (false = plain melee weapons), `covet`, `damagePercent`.
+Techniques only ever hit hostile creatures and PvP-legal players (`relics.Fx.foesAround`, which also excludes allies, pets, summons and creative players); all damage goes through the Balance Law (`relics.Fx.damage`, player cap included). Server settings (`nusmp/nusmp-sinweapons-server.toml`): `techniques` (false = plain melee weapons), `covet`, `damagePercent`.
 
 ## 3. FIXED: the Black Sword Greed gauntlets and dual blades (replacement of the look; the old one is kept)
 
@@ -39,7 +39,7 @@ The owner's report: the gauntlets were not gauntlets, and the two-handed swords 
 | Better Combat: the gauntlets were excluded as a "hand item"; the dual blades were a plain sword | Dual blades: `bettercombat:twin_blade`, two-handed (two swords in one weapon, the two slashes alternate hands). Gauntlets: `bettercombat:fist`, two-handed, a three-hit combo of Better Combat's own `one_handed_punch`, `dual_handed_slash_cross`, `dual_handed_stab` |
 | Spear, scythe, staff, shield, bow, sword | Unchanged: each has its own file; the test checks every melee form has one |
 
-Settings: server `dualStance` (false = the old single blow) in `nusmp-greed-server.toml`; client `classicHands` in `nusmp-greed-client.toml` (true = the old one-mesh looks). Both defaults are the new behaviour.
+Settings: server `dualStance` (false = the old single blow) in `nusmp/nusmp-greed-server.toml`; client `classicHands` in `nusmp/nusmp-greed-client.toml` (true = the old one-mesh looks). Both defaults are the new behaviour.
 
 ## 4. KEPT (rule 2)
 
@@ -80,7 +80,7 @@ Owner request: "all the Berserk weapons should have the same type of set up as t
 ### The rules in plain words
 
 * A weapon binds to the first player who carries it. Once a second per player the server looks at the inventory (at most 41 slots, staggered by entity id): an unbound stack of one of the five weapons gets that player's UUID written in its custom data (`sin_owner`) and the player is given that weapon's skill. The skill is permanent, so the weapon can be forged again later. A player who already carries a bound stack of the same weapon does not bind a second one (one bound weapon per player per kind). Creative tab and `/give` still produce an unbound stack; the first carrier binds it.
-* A stack bound to another player keeps working as a plain melee weapon (hits, Better Combat swings, Sloth's slow, Covet); only its technique needs the owner. Server setting `soulBound` (in `nusmp-sinweapons-server.toml`, default true): false restores the old behaviour, anyone can use the technique. Another player's stack is never touched, taken or rebound.
+* A stack bound to another player keeps working as a plain melee weapon (hits, Better Combat swings, Sloth's slow, Covet); only its technique needs the owner. Server setting `soulBound` (in `nusmp/nusmp-sinweapons-server.toml`, default true): false restores the old behaviour, anyone can use the technique. Another player's stack is never touched, taken or rebound.
 * The right click calls one shared check (`SinSkillService.mayUse`); a refused click shows one message and costs a one-second item cooldown so a held button does not repeat it. Everything else of the right click is unchanged.
 * The skill has two modes, cycled with the skill mode key like Greed's. **Technique**: the weapon of that kind in the main hand fires its technique exactly as the right click does (same gates, same item cooldown, same caps); if it is not in the main hand the player is told to hold it. **Manifest / Store**: if the player holds their own bound weapon in the main hand it is stored back into the skill (the stack is removed); else if they carry it anywhere in the inventory nothing happens; else a fresh bound stack is forged into the empty main hand, or into the inventory, with at least 100 ticks between forges (a store also starts that clock, so storing and forging again at once does not reset the weapon for free). With a full inventory and a busy hand nothing is forged and no cooldown is paid.
 * The new skills are Ultimates of the Lord class (`docs/ultimate_classes.md`): classified, so they take the Lord mastery and tier. They cost no magicule (like Greed's Secret Technique they do not pay through `NUSkill.pay`); the technique keeps its own cooldown.

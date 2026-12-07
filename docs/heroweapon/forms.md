@@ -141,7 +141,7 @@ monospace stand-in font; the Java is the truth).
 
 The server re-checks every action; a refusal is shown on the action bar with its reason.
 
-## 10. Config: `nusmp-heroweapon-forms-server.toml`, section `[forms]`
+## 10. Config: `nusmp/nusmp-heroweapon-forms-server.toml`, section `[forms]`
 
 | key | default | meaning |
 |---|---|---|

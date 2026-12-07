@@ -22,7 +22,7 @@ Wiki research: none needed (no new canon detail); nothing could not be fetched.
    **second smaller leaf** each, a **cross ornament** near the tip and a small one at the root, a gentle flap (7 degrees) and a wind sway along the sheet; the big leaves are drawn twice (translucent and
    additive) so they shine. They unfold on the dive clock like the aura's wings did (clock 9 to 20), the crown ignites on clock 11 to 19.
 5. **Details**: glowing eyes (additive), a faint hair tint, **wind ribbons** from both cuffs and both coat-tail ends (4 strips), six drifting **leaves** (capped).
-6. **Setting** (client): `modeArmor.windLook = V2 | CLASSIC` in its own file `nusmp-modearmor-client.toml` (default V2). CLASSIC keeps the 73-quad overlay.
+6. **Setting** (client): `modeArmor.windLook = V2 | CLASSIC` in its own file `nusmp/nusmp-modearmor-client.toml` (default V2). CLASSIC keeps the 73-quad overlay.
 
 **Not included / not done:** no new model for the standard tier (see decision); slim-arm skins use the wide-arm sleeve (0.5 px of cloth stands off the arm, same as the old overlay);
 the aura's alternative Winds B and C still draw their own crown and wings (the suppression hook is for the default Wind A only); no hair model (a tint only); the drifting leaves are quads in the
@@ -109,7 +109,7 @@ Reproduce: `python tools/gen_mwv2_textures.py`, `python tools/mode_armor_wind_v2
   the same) with dark chunky corner lines, the gold band above the cuff, two gold buttons on the front face, a back seam, a wind curl on the outer and inner face, and the glow thread of V2. The boxes are 5 faces
   (the bottom is hidden by the cuff or faces the hand), flat normals, nothing sways. The wind ribbon from the cuff stays.
 * **SMOOTH**: the first V2 arms (lofted round sleeve, flared cuff, domed mantle with fur trim), exactly as before.
-* **Client option**: `modeArmor.windArms = BLOCKY | SMOOTH` (default BLOCKY) in the existing `nusmp-modearmor-client.toml` (`ModeArmorWindV2Config`, mirrored into `ModeArmorWindV2.setArms` on load / reload, so the painter reads a field).
+* **Client option**: `modeArmor.windArms = BLOCKY | SMOOTH` (default BLOCKY) in the existing `nusmp/nusmp-modearmor-client.toml` (`ModeArmorWindV2Config`, mirrored into `ModeArmorWindV2.setArms` on load / reload, so the painter reads a field).
   A CLIENT setting: only changes what this client draws; nothing on the server or the network.
 * **`modeArmor.windLook = CLASSIC` is unchanged** and still draws the 73-quad classic overlay (`ModeArmorLayer.wind`, 292 vertices in the harness, the same as before): the change touches neither `ModeArmorLayer` nor the
   classic textures, `ModeArmorWindV2.active` is false for CLASSIC so `windArms` is ignored there; `ModeArmorWindV2Test` pins the wiring and the untouched classic sleeve / cuff boxes.

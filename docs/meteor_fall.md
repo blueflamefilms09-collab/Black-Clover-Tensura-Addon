@@ -25,11 +25,11 @@ Styles (`MeteorStyle`, append only): fire, ice, dark, ki, holy, star. A landing 
 
 | File | Key | Default | Meaning |
 |---|---|---|---|
-| `nusmp-meteor-server.toml` | `meteor.realMeteors` | true | false = every ability does exactly what it did before (no entity) |
+| `nusmp/nusmp-meteor-server.toml` | `meteor.realMeteors` | true | false = every ability does exactly what it did before (no entity) |
 | | `meteor.maxPerCaster` | 4 (1..8) | meteors in the air per caster |
 | | `meteor.maxGlobal` | 24 (1..64) | meteors in the air in the server |
 | | `meteor.maxFallTicks` | 60 (8..60) | longest fall, longer ones are cut |
-| `nusmp-meteor-client.toml` | `meteor.trailQuality` | HIGH | OFF / LOW (2 particles a tick) / HIGH (5); model and tail are always drawn |
+| `nusmp/nusmp-meteor-client.toml` | `meteor.trailQuality` | HIGH | OFF / LOW (2 particles a tick) / HIGH (5); model and tail are always drawn |
 
 ## How it works (and why it is cheap)
 

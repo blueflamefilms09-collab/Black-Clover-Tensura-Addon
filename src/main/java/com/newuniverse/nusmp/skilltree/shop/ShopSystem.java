@@ -14,7 +14,7 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
  * that must be started together, once, from the single line that {@code SkillBookSystem} owns, and each of them has a lifecycle that is easy to get wrong: the data must be
  * re-read on every {@code /reload} (so it is a reload listener, not a read at startup), the snapshots and the gate must be emptied when the server stops (so a second world in the
  * same game session starts clean), and a player's gate entry must go when they log out. This class is exactly that wiring and nothing else: it registers the config file
- * {@code nusmp-skilltree-shop-server.toml} itself (so there is no separate {@code registerConfig} line anywhere), the payloads on the mod bus (the NeoForge 21.1 way; there is no
+ * {@code nusmp/nusmp-skilltree-shop-server.toml} itself (so there is no separate {@code registerConfig} line anywhere), the payloads on the mod bus (the NeoForge 21.1 way; there is no
  * {@code SimpleChannel}), the listeners on the game bus, and the self-tests {@code skillbook.shop.*}. Safe to call twice.
  */
 public final class ShopSystem {

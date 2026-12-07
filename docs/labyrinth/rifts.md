@@ -19,4 +19,4 @@ NeoForge 1.21 has no capability for a player's own data; the waypoint is one com
 - **Rift Compass**: names the nearest open rift. **Pocket Key** (legend, once a day): opens a pocket rift in front of you. **Waypoint Anchor**: marks the place now.
 
 ## Config and commands
-`world/serverconfig/nusmp-labyrinth-mega-rift-server.toml` `[rift]`. `/multiverse mega rift open <shortcut|pocket|return>`, `list`, `closeall`, `status`, `pocket list|collapse <slot>`, `waypoint show|save|clear|return [player]`. Self-tests (CI smoke): `rift.block`, `rift.waypoint`, `rift.pocket.boss`, `rift.pocket.puzzle`.
+`world/serverconfig/nusmp/nusmp-labyrinth-mega-rift-server.toml` `[rift]`. `/multiverse mega rift open <shortcut|pocket|return>`, `list`, `closeall`, `status`, `pocket list|collapse <slot>`, `waypoint show|save|clear|return [player]`. Self-tests (CI smoke): `rift.block`, `rift.waypoint`, `rift.pocket.boss`, `rift.pocket.puzzle`.

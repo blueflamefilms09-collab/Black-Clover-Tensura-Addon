@@ -6,7 +6,7 @@ Owner request: declutter the dungeon dimension and make it less detailed, becaus
 Block entities are saved in the region files and every extra block kind widens a chunk section's palette, so these were the cost drivers: 5,755 block entities in the templates (5,110 chiseled bookshelves, 284 chests with a loot table, 182 blast furnaces, 43 lecterns, 42 smokers, 40 furnaces, signs, 6 dispensers; 1,979 barrels and 77 chests had no contents at all), about 115,000 chains, 25,000 sea lanterns, 14,000 lanterns, 3,500 trapdoors, 8,000 cobwebs, 9,000 carpets and 7,800 banners and skulls, plus cracked stone variants.
 
 ## What was built
-A placement-time `StructureProcessor`, `anime_multiverse:declutter`, first in `worldgen/processor_list/mega_interior.json` (every Mega-Dungeon room uses that list). Pure decisions in `DeclutterRules`; shares and switches in the server config `nusmp-labyrinth-mega-declutter-server.toml`. The template files are not edited, so the old look is one switch away (`enabled=false`) and worlds do not break.
+A placement-time `StructureProcessor`, `anime_multiverse:declutter`, first in `worldgen/processor_list/mega_interior.json` (every Mega-Dungeon room uses that list). Pure decisions in `DeclutterRules`; shares and switches in the server config `nusmp/nusmp-labyrinth-mega-declutter-server.toml`. The template files are not edited, so the old look is one switch away (`enabled=false`) and worlds do not break.
 
 | Block | Rule |
 | --- | --- |

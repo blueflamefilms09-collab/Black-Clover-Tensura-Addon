@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: nothing about the four Midnight Sun bosses has ever run in a game, so a server owner needs a few honest dials that do not need a data pack: the
  * damage of the whole group (the one number most likely to be wrong), the three mechanics that decide how a fight feels (the Third Eye bond, the
  * crowd-control effects, the turning back of beams and fireballs), the size of Rades's army, and the two "break it" windows (Fana's Evil Heart and
- * Patolli's Heaven's Verdict). {@code nusmp-midnight-server.toml}, section {@code [midnight]}. Every value is a plain {@code define} / {@code defineInRange}
+ * Patolli's Heaven's Verdict). {@code nusmp/nusmp-midnight-server.toml}, section {@code [midnight]}. Every value is a plain {@code define} / {@code defineInRange}
  * (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through {@link #get}, which
  * answers the default while the spec is not loaded yet. The lead registers the spec (see docs/arc/midnight_sun.md).
  */

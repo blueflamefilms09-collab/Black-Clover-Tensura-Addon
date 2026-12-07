@@ -6,10 +6,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: the performance pass (docs/performance_1_99.md) adds guards and levels of detail, and the owner must be able to turn every one of them up or down without a new build.
  * Two files, both registered from {@link PerfBoot}:
  * <ul>
- *   <li>{@code config/nusmp-performance-common.toml} ({@link #COMMON}, read on both sides): {@code vfxQuality} (low / medium / high), {@code maxParticlesPerTick}, {@code maxEffectPacketsPerTick},
+ *   <li>{@code config/nusmp/nusmp-performance-common.toml} ({@link #COMMON}, read on both sides): {@code vfxQuality} (low / medium / high), {@code maxParticlesPerTick}, {@code maxEffectPacketsPerTick},
  *       {@code entityScanInterval}, {@code relicScanInterval}, {@code packetRefreshTicks}, the aura level of detail ({@code auraLodNear}, {@code auraLodFar}, {@code auraMidCount}) and
  *       {@code probe.enabled}.</li>
- *   <li>{@code config/nusmp-performance-client.toml} ({@link #CLIENT}, this machine only): a {@code vfxQuality} of its own ("auto" = follow the common file), the client's particle allowance and
+ *   <li>{@code config/nusmp/nusmp-performance-client.toml} ({@link #CLIENT}, this machine only): a {@code vfxQuality} of its own ("auto" = follow the common file), the client's particle allowance and
  *       {@code probe.enabled} for the client sections.</li>
  * </ul>
  * The values are copied into {@link PerfSettings} when a file loads or changes ({@link #apply}); hot code reads {@link PerfSettings}, never this class. The defaults reproduce the behaviour
@@ -68,7 +68,7 @@ public final class PerfConfig {
 
         ModConfigSpec.Builder c = new ModConfigSpec.Builder();
         c.push("vfx");
-        CLIENT_QUALITY = c.comment("This machine's effect quality: 'auto' follows nusmp-performance-common.toml, or 'low', 'medium', 'high'.")
+        CLIENT_QUALITY = c.comment("This machine's effect quality: 'auto' follows nusmp/nusmp-performance-common.toml, or 'low', 'medium', 'high'.")
                 .define("vfxQuality", "auto", o -> o instanceof String s && (s.trim().equalsIgnoreCase("auto") || VfxQuality.byName(s, null) != null));
         CLIENT_BOSS_CULL = c.comment("5.3.1: blocks added round a boss's culling box so Sodium and entity-culling mods keep drawing its wings, aura and weapons while its body is just off screen. 0 = the plain hitbox, as before 5.3.1.")
                 .defineInRange("bossCullGrowth", PerfSettings.DEFAULT_BOSS_CULL_GROWTH, 0.0, 16.0);

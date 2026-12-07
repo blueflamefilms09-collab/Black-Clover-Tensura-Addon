@@ -1,7 +1,7 @@
 package com.newuniverse.nusmp.perf;
 
 /**
- * Why: the performance knobs (nusmp-performance-common.toml and nusmp-performance-client.toml) are read by hot code several times a frame or a tick. Reading a config value is a lookup behind a
+ * Why: the performance knobs (nusmp/nusmp-performance-common.toml and nusmp/nusmp-performance-client.toml) are read by hot code several times a frame or a tick. Reading a config value is a lookup behind a
  * "loaded?" check that throws before the file is read; this holder keeps the numbers in plain volatile fields with safe defaults, {@link PerfConfig} copies the file into it when the file loads
  * or is edited, and every hot path reads a field. Pure (no game classes), so the defaults and the clamps are unit-tested. The defaults reproduce the behaviour the mod had before this pass.
  */

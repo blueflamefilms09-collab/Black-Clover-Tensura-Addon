@@ -23,7 +23,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Why: the client half of the performance safety nets (see {@code perf.PerfBoot} for the server half). It registers the client file nusmp-performance-client.toml, the probe's two wide client
+ * Why: the client half of the performance safety nets (see {@code perf.PerfBoot} for the server half). It registers the client file nusmp/nusmp-performance-client.toml, the probe's two wide client
  * sections (everything that hangs on the client tick, everything that draws after the particles: the VFX layers, the FX pieces, the zone, the floating grimoires), and the command
  * {@code /anime_multiverse perf on|off|report|reset}, which prints the ten most expensive client sections plus what the effect system did last frame ({@link VfxStats}: effects drawn, culled, thinned,
  * vertices). Client-side commands need no operator rights: they only read this machine.

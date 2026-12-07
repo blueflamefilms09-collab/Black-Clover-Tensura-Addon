@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.deck;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client option of the Deck of Many Things card summon: config/nusmp-deck-summon-client.toml, key {@code deck.summonEffect} (default true). Off = no summon animation is drawn (the chat text
+ * Client option of the Deck of Many Things card summon: config/nusmp/nusmp-deck-summon-client.toml, key {@code deck.summonEffect} (default true). Off = no summon animation is drawn (the chat text
  * of the drawn card and the card's effects are unchanged, they are decided by the server). Registered once from the client section of the mod constructor.
  */
 public final class DeckSummonOptions {

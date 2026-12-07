@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.21.0: {@code visual.judgmentModels} in {@code config/nusmp-judgment-client.toml} (a CLIENT config: it only changes how things look). On (the default): Sandalphon, Lord of Judgment, draws its real 3D models (the guillotine
+ * 3.21.0: {@code visual.judgmentModels} in {@code config/nusmp/nusmp-judgment-client.toml} (a CLIENT config: it only changes how things look). On (the default): Sandalphon, Lord of Judgment, draws its real 3D models (the guillotine
  * blade, the scales of judgment, the law tablet and its shards, the lance head, the sword of Final Judgment). Off: exactly what 3.20.0 drew (the flat sprites). The value is mirrored into the pure {@link JudgmentModels} switch when the file
  * loads or reloads, the same way {@link FlatPropsConfig} does; the dedicated server never registers this config.
  */

@@ -17,8 +17,8 @@ The text of every message stays exactly as it was; the voice only adds sound.
 
 - `Voice.say(player, id)` is the one facade. The server picks the line (`VoicePicker`, pure), applies the limits (`VoiceLimiter`, pure: a cooldown per line, a gap between lines, the `voice.maxPerSecond` server option, all keyed by player UUID) and sends the tiny `VoiceNet.Say` payload to nearby players only (`sayNear`). Fake players are skipped.
 - The payload is server to client only; the id is a bounded string and is checked against `VoiceCatalog` again on the client. The channel is optional.
-- The client plays the event in the `VOICE` sound category (`client/voice/VoiceClient`). Client config `nusmp-voice-client.toml`: `voice.enabled` (default true), `voice.volume` 0..1 (default 0.9).
-- Server config `nusmp-voice-server.toml`: `voice.maxPerSecond` and the range and cooldown options.
+- The client plays the event in the `VOICE` sound category (`client/voice/VoiceClient`). Client config `nusmp/nusmp-voice-client.toml`: `voice.enabled` (default true), `voice.volume` 0..1 (default 0.9).
+- Server config `nusmp/nusmp-voice-server.toml`: `voice.maxPerSecond` and the range and cooldown options.
 - `audio/voice/VoiceNet.java` is on the allow-list `docs/server_safe_allow.txt` (it reaches the client handler by name inside a lambda).
 - Self-test `audio.voices`: every id present in the catalogue and as a registered event, payload codec round trip, cooldown logic.
 - JUnit: `VoiceAssetsTest` (manifest = catalogue, every id has an ogg, a `sounds.json` entry with subtitles off, size and 0.5 to 12 s duration, mono 32 kHz, no orphans) and `VoiceLogicTest` (catalogue, picker, limiter).

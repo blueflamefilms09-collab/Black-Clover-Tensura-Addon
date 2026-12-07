@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.fx;
 import java.util.Locale;
 
 /**
- * The client option {@code relicfx.quality} (config/nusmp-relicfx-client.toml): how much the worn relics add on top of their models. Pure (no Minecraft types),
+ * The client option {@code relicfx.quality} (config/nusmp/nusmp-relicfx-client.toml): how much the worn relics add on top of their models. Pure (no Minecraft types),
  * so the budgets are tested. {@code vertexCap} is the most vertices the worn models and their effects may put on screen for one player in one frame
  * (the owner's worst case is about 6000); {@code particleRate} scales how often the ambient particles spawn; {@code particlesPerTick} is the cap on
  * particles all wearers together may spawn in one client tick.

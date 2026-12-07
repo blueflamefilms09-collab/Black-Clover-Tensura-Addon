@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.franchise;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.88.0: {@code visual.franchiseTabs} in {@code config/nusmp-franchise-tabs-client.toml} (a CLIENT config: it only changes how the creative menu is laid out). On (the default): the creative menu has one extra tab per
+ * 3.88.0: {@code visual.franchiseTabs} in {@code config/nusmp/nusmp-franchise-tabs-client.toml} (a CLIENT config: it only changes how the creative menu is laid out). On (the default): the creative menu has one extra tab per
  * franchise next to the older tabs. Off: the franchise tabs stay empty (and so are hidden) and only the older layout is shown. The dedicated server never registers this file; reading it there gives the default.
  */
 public final class FranchiseTabsConfig {

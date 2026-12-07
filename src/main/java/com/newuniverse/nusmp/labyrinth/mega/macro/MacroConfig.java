@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.macro;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Hub's terrain generator, {@code nusmp-labyrinth-mega-macro-server.toml}, section {@code [macro]}. Its own file (the
+ * Why: server config of the Hub's terrain generator, {@code nusmp/nusmp-labyrinth-mega-macro-server.toml}, section {@code [macro]}. Its own file (the
  * {@code DndConfig} pattern) so the landmarks can be tuned or switched off without touching any other part of the Mega-Dungeon. {@code enabled = false} is the
  * emergency switch: the Hub generates as plain rolling plains with its two gates on small platforms at their coordinates, which keeps the whole feature usable
  * if the Spire or the Chasm ever misbehave in somebody's modpack. The size of a Wave Function Collapse cell, the roughness of the two landmarks and the height of

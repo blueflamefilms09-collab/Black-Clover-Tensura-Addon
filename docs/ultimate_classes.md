@@ -98,7 +98,7 @@ today scale as before. The hookup is one line there once `hit` has the skill ins
 Its "King class" target (60-150 raw per hit) is a raw-damage band; the KING class carries no raw band (it caps the EP scaling, prices casts and sets mastery),
 so the attunement factors stay as they are. Noted in docs/attunement.md; no code change.
 
-## 4. Settings (SERVER, `serverconfig/nusmp-server.toml`, `[ultimateClasses]`)
+## 4. Settings (SERVER, `serverconfig/nusmp/nusmp-server.toml`, `[ultimateClasses]`)
 
 | Setting | Default | Old behaviour |
 |---|---|---|

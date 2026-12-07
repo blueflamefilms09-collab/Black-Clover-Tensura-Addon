@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.devil.phase2;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the contract rules of phase 2 ({@code serverconfig/nusmp-devil-phase2-server.toml}, docs/devil_contract_phase2.md). Every one changes gameplay, so it is a server setting (rule 9),
+ * Why: the SERVER settings of the contract rules of phase 2 ({@code serverconfig/nusmp/nusmp-devil-phase2-server.toml}, docs/devil_contract_phase2.md). Every one changes gameplay, so it is a server setting (rule 9),
  * every value is clamped again when read, and EVERY rule has its own switch that gives the game as it was before phase 2: {@code enabled = false} turns all of it off; {@code summon.enabled}, {@code ep.enabled},
  * {@code trial.enabled}, {@code kinds.enabled}, {@code stack.enabled}, {@code shared.enabled}, {@code sever.enabled} and {@code sabotage.enabled} turn one rule off each. The numbers that belong to a rank (the
  * EP table, the chances, which devil fights) are DATA ({@link Phase2Table}), not settings. The game rule {@code devilSeverOnKill} (default true) is checked next to {@code sever.enabled}.

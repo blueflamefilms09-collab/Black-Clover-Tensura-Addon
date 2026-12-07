@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the server owner decides whether the Spirit of Space exists ({@code magic.spiritSpace}, default true), how far its portals reach, and how many of its things may exist across the whole server at
- * once. These change gameplay, so they are SERVER settings (file nusmp-spiritspace-server.toml, registered by {@link SpiritSpaceBoot}). Every number is clamped again by
+ * once. These change gameplay, so they are SERVER settings (file nusmp/nusmp-spiritspace-server.toml, registered by {@link SpiritSpaceBoot}). Every number is clamped again by
  * {@link SpiritSpaceRules} to its hard ceiling when it is read, so a hand edited file cannot lift a cap past what the doc promises.
  *
  * <p>There is deliberately NO setting for server-wide or cross-dimension travel: that kind of portal can drop a player into unloaded chunks of anywhere, so it is not built (docs/magic/spirit_space.md,

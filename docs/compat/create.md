@@ -137,7 +137,7 @@ The Dungeon's blocks are unbreakable by any means (`dungeon/DungeonGuard`, the `
   Consequence, said plainly: **no Create contraption moves in the Dungeon**, including the mod's own mechanical pistons, which therefore stay as housings (section 8). Static Create blocks
   (saws, drills, belts, motors, fans) work as they do anywhere; a drill or saw that tries to break a Dungeon block goes through `Level.destroyBlock`, which the guard refuses.
 
-## 7. Config: `world/serverconfig/nusmp-labyrinth-create-compat-server.toml`, section `[create]`
+## 7. Config: `world/serverconfig/nusmp/nusmp-labyrinth-create-compat-server.toml`, section `[create]`
 
 | Key | Default | Meaning |
 |---|---|---|

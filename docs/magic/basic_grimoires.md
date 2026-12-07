@@ -4,7 +4,7 @@ Owner request: "For the basic magic grimoire they should be based on the anime B
 
 Nothing here was seen in a game. What was checked: the pure rules and the shipped files by JUnit (`charset.BasicGrimoiresTest` and the existing charset / armour policy tests), the sources by scan tests, the type-check against the API stubs. What the CI server smoke test will check in the real game: self-test `magic.basic_grimoires`.
 
-One server switch turns the hiding back: `magic.basicBookHidesSignatures` in `nusmp-character-spells-server.toml` (default `true`; `false` lists everything in the basic books as before, exactly like the character-set pilots; `magic.characterSpellSets=false` turns the whole character-set engine, and with it this, off). The added pages are appended pages: they cannot be switched off without moving mode numbers, so they stay (they only add).
+One server switch turns the hiding back: `magic.basicBookHidesSignatures` in `nusmp/nusmp-character-spells-server.toml` (default `true`; `false` lists everything in the basic books as before, exactly like the character-set pilots; `magic.characterSpellSets=false` turns the whole character-set engine, and with it this, off). The added pages are appended pages: they cannot be switched off without moving mode numbers, so they stay (they only add).
 
 ## 1. What was found (the audit) and what was done
 

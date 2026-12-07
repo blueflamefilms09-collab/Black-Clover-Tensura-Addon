@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.doublesui;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the Real Double stack only changes how the player's own screen looks, so its settings are a CLIENT file, {@code nusmp-doubles-ui-client.toml}: {@code doublesStackedUi}
+ * Why: the Real Double stack only changes how the player's own screen looks, so its settings are a CLIENT file, {@code nusmp/nusmp-doubles-ui-client.toml}: {@code doublesStackedUi}
  * (true = the stack; false = the old screen, which drew nothing for the doubles), how many cards are shown before the rest fold into "+N more", and whether the distance is
  * written on each card. Plain define / defineInRange read through {@link #get}, which answers the default while the file is not loaded yet.
  */

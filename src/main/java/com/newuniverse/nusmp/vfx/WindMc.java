@@ -12,7 +12,7 @@ import java.util.Locale;
  * ({@code WIND_GALE} and {@code FX_WIND_GUST}, which had no layer at all and drew only dust) and the Wind Ring ({@code WIND_RING}). The Wind Tornado and Spirit of Zephyr are NOT part of this: their
  * layer ({@code WindSpellLayer}) keeps drawing them with exactly today's code in every setting.
  *
- * <p>The setting is the CLIENT config {@code vfx.element.wind} ({@code nusmp-wind-mc-client.toml}): {@link Style#MC_C} (default) or {@link Style#V1} (exactly the old code, for every shape, rule 2). It is a mirror
+ * <p>The setting is the CLIENT config {@code vfx.element.wind} ({@code nusmp/nusmp-wind-mc-client.toml}): {@link Style#MC_C} (default) or {@link Style#V1} (exactly the old code, for every shape, rule 2). It is a mirror
  * of the config that only the client writes; the dedicated server never reads it and nothing is sent over the network for it.
  *
  * <p>Cost (rules 9 and 11): no packet, no server work. The worst case per activation is {@link #worstQuads} (a handful of quads; the caps are the peaks of the code this replaces), every draw goes through the

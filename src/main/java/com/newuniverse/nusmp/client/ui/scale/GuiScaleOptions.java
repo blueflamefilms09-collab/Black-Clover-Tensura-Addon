@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Why: the player's GUI size choices. File: nusmp-gui-client.toml (register {@link #SPEC} as a CLIENT config).
+ * Why: the player's GUI size choices. File: nusmp/nusmp-gui-client.toml (register {@link #SPEC} as a CLIENT config).
  * {@code guiScale} is the global size (0.5 to 2.0), {@code [overrides]} has one entry per GUI (0 = follow the global value),
  * {@code [anchors]} is the point of the screen each HUD element grows from.
  */

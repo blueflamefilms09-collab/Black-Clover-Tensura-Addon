@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.saiyan;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the Saiyan Prodigy skill and the Saiyan-blooded evolution (docs/saiyan_prodigy.md), in a file of their own ({@code nusmp-saiyan-prodigy-server.toml}) so the older Saiyan configs are
+ * Why: the SERVER settings of the Saiyan Prodigy skill and the Saiyan-blooded evolution (docs/saiyan_prodigy.md), in a file of their own ({@code nusmp/nusmp-saiyan-prodigy-server.toml}) so the older Saiyan configs are
  * not touched. Every value changes gameplay, so every value is a SERVER setting (rule 9). Every getter reads the file defensively (a setting not loaded yet answers its default) and clamps again, so a hand-edited
  * file can not pass a bound. {@code prodigyHub = false} restores the old behaviour at once: the separate Saiyan keys and the old Dragon Ball skills work as before.
  */

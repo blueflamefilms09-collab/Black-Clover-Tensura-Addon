@@ -54,7 +54,7 @@ longsword, mace) and its row regex `Djinn\.([A-Z]+)` skipped `GLASYA_LABOLAS`. T
   3. **inventory click**: in any inventory screen, the Seal on the cursor and a right-click on the relic in your own inventory (or the vessel on the cursor and a right-click on the Seal): `DjinnSealItem.overrideStackedOnOther` / `overrideOtherStackedOnMe`. Only relics are taken over; every other click stays vanilla. A vessel in a chest is refused with a reason;
   4. **`/multiverse djinn bind [main|off|slot <0-40>] [djinn]`** and the short alias **`/djinn bind ...`** (the whole `djinn` tree is registered at the root too). With no argument it finds the Seal (hand, then pack) and the first legal vessel (hands, then the inventory). Slots 0-35 are the pack, 36-39 armour, 40 the off hand;
   5. **the Djinn key (J)** while no Djinn is bound and a Seal is carried starts the same ritual.
-  Gestures 3-5 have server switches in `serverconfig/nusmp-djinn-bind-server.toml` (`commandBind`, `guiBind`), **default ON**; right-clicking the Seal never depends on a switch. All of them run the same ritual and pay the same price (full bar, a quarter of the EP, three crystals, the trial).
+  Gestures 3-5 have server switches in `serverconfig/nusmp/nusmp-djinn-bind-server.toml` (`commandBind`, `guiBind`), **default ON**; right-clicking the Seal never depends on a switch. All of them run the same ritual and pay the same price (full bar, a quarter of the EP, three crystals, the trial).
 * **Refusals say why**, on the action bar and in chat (`BindGesture.Why`, `message.anime_multiverse.djinn_bind.*`): no Seal, no vessel found, not a relic, not a Metal Vessel, below Legend grade, already holds a Djinn, not attuned to you, not in your inventory, this way is switched off.
   The old Seal-specific messages (already owned, bond limits, bar not full, crystals) are unchanged.
 * **The vessel is judged by item + the ritual's two components only** (`BindGesture.look`, `VesselAccess.look`); extra components (Better Combat's preset id, attribute modifiers, other mods' data) change nothing.
@@ -71,7 +71,7 @@ A Seal used from the off hand behind a two-handed main weapon remains impossible
 
 | | what |
 |---|---|
-| NEW | `BindGesture`, `BcHands` (pure), `DjinnBindConfig` + `nusmp-djinn-bind-server.toml`, `DjinnBindSelfTest` (`djinn.bc_bind`), `/multiverse djinn bind` and `/djinn ...`, the inventory-click and key gestures, 30 Djinn weapon Better Combat files, `tools/lang/djinn_bc_fix.json`, `BindGestureTest`, `DjinnBetterCombatScanTest` |
+| NEW | `BindGesture`, `BcHands` (pure), `DjinnBindConfig` + `nusmp/nusmp-djinn-bind-server.toml`, `DjinnBindSelfTest` (`djinn.bc_bind`), `/multiverse djinn bind` and `/djinn ...`, the inventory-click and key gestures, 30 Djinn weapon Better Combat files, `tools/lang/djinn_bc_fix.json`, `BindGestureTest`, `DjinnBetterCombatScanTest` |
 | REPLACED | the way "the other hand" is read in `DjinnSealItem`, `DarkRukhShardItem`, `DarkDjinn` (Holy Water), `UnbindingSealItem`, `DjinnCommand` (grant), `VesselAccess.otherHand/equipped`; the vague `NO_VESSEL` refusal (now the exact reason) |
 | KEPT | the price and trial (`BindingRules`), `DjinnBinding.attempt(p, seal, vessel)` (still there, delegates), every `two_handed` profile, every existing weapon file, the manifest entries, the enum order of `Refusal` (nothing removed), the overlay and loan |
 

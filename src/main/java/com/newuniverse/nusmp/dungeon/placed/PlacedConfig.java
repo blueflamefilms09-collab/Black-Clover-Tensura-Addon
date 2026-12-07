@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.dungeon.placed;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the player-placed block exemption, {@code world/serverconfig/nusmp-dungeon-placed-server.toml}, section {@code [placed]}. Its own
+ * Why: server config of the player-placed block exemption, {@code world/serverconfig/nusmp/nusmp-dungeon-placed-server.toml}, section {@code [placed]}. Its own
  * small spec (the {@code GuardConfig} pattern) so a server owner who finds the exemption too generous switches it off without touching the Dungeon
  * Guard's own switch, and the two caps are tuned in one place. Only plain {@code define} / {@code defineInRange}; every reader goes through {@link #get},
  * which answers the default while the spec is not loaded yet (block and entity registration run before SERVER configs are read).

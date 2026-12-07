@@ -145,7 +145,7 @@ public final class ShopSelfTests {
      * purchase hands over exactly the offer's stack, takes exactly its price, and counts one copy as bought; the same offer cannot be bought past its stock. Puts the world back as it found it.
      */
     private static SelfTests.Result buyItem(MinecraftServer server) {
-        if (!ShopConfig.enabled()) return ok("skipped: the Black Market is switched off in the config (nusmp-skilltree-shop-server.toml, enabled)");
+        if (!ShopConfig.enabled()) return ok("skipped: the Black Market is switched off in the config (nusmp/nusmp-skilltree-shop-server.toml, enabled)");
         ServerLevel level = server.overworld();
         FakePlayer fp = SelfTests.standIn(level, PLAYER, 0.5, 100, 0.5);
         ArcNpcEntity witch = ArcEntities.NPC.get().create(level);
@@ -219,7 +219,7 @@ public final class ShopSelfTests {
 
     // ================================================================ the deal
     private static SelfTests.Result buy(MinecraftServer server) {
-        if (!ShopConfig.enabled()) return ok("skipped: the Black Market is switched off in the config (nusmp-skilltree-shop-server.toml, enabled)");
+        if (!ShopConfig.enabled()) return ok("skipped: the Black Market is switched off in the config (nusmp/nusmp-skilltree-shop-server.toml, enabled)");
         ServerLevel level = server.overworld();
         FakePlayer fp = SelfTests.standIn(level, PLAYER, 0.5, 100, 0.5);
         ArcNpcEntity witch = ArcEntities.NPC.get().create(level);

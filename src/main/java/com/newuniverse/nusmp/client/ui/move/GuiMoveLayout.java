@@ -6,7 +6,7 @@ import java.util.Locale;
 
 /**
  * Why: what the player did to one element (moved it, sized it, hid it) is kept as ONE short text per element in the layout file
- * ({@code nusmp-gui-layout-client.toml}), for example {@code p=1;a=3;cx=0;cy=0;ox=12;oy=4;s=1.25;h=0}. An empty text means "never touched": the element draws exactly where
+ * ({@code nusmp/nusmp-gui-layout-client.toml}), for example {@code p=1;a=3;cx=0;cy=0;ox=12;oy=4;s=1.25;h=0}. An empty text means "never touched": the element draws exactly where
  * and how its own code puts it. Reading is forgiving (unknown keys are ignored, numbers that do not parse fall back to the default, every value is forced into its range),
  * so a hand-edited or damaged file can never put an element out of reach or break the HUD. The text is parsed once when the file loads or changes, never per frame. Pure.
  */

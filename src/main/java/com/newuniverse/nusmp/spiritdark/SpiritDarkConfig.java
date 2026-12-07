@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the Spirit of Darkness exists at all ({@code magic.spiritDark}, default true; false = the spirit's gameplay is off: nothing can be linked, a linked spirit is
  * dismissed at the next upkeep) and how many of the things it puts in the world may exist across the whole server at once. These change gameplay, so they are SERVER settings. File:
- * nusmp-spiritdark-server.toml (registered by {@link SpiritDarkBoot}).
+ * nusmp/nusmp-spiritdark-server.toml (registered by {@link SpiritDarkBoot}).
  */
 public final class SpiritDarkConfig {
     public static final ModConfigSpec SPEC;

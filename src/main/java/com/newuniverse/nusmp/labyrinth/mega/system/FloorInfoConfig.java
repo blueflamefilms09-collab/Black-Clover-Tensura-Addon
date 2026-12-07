@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner's rule for the floor report is "no spam", and what counts as spam is a taste, so the switches are config and not code:
- * {@code world/serverconfig/nusmp-labyrinth-mega-floorinfo-server.toml}, section {@code [floorinfo]}. Its own file (the pattern of {@code CyclicSettings}), registered
+ * {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-floorinfo-server.toml}, section {@code [floorinfo]}. Its own file (the pattern of {@code CyclicSettings}), registered
  * by the class itself from the registry's {@code init} through the mod container that is active while the mod is being constructed, so no line is added to the mod
  * class. Everything is a plain {@code define} / {@code defineInRange} and every reader answers its default while the spec is not loaded yet. The player's own switch
  * is on the CLIENT (the System client config has {@code floorCard}), because only the player can see whether the window is in the way.

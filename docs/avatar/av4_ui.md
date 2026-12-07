@@ -64,7 +64,7 @@ Prices (all scale-free: a share of the CREATOR's own maximum magicule, so they m
 * Instant Skill Awakening: at birth a d100; strictly below `awakeningBase + total luck` (capped by `awakeningMaxChance`, 75) awakens a Unique/Ultimate perk
   (`AvatarUniqueSkill`) at once; paying makes it certain. An awakened or skill-bound Avatar skips the three-day betrayal roll when `chosenSkillsSecure` is true.
 
-## Config (`AvatarSoulForgeConfig`, SERVER, file `nusmp-avatar-soulforge-server.toml`, section `avatar`)
+## Config (`AvatarSoulForgeConfig`, SERVER, file `nusmp/nusmp-avatar-soulforge-server.toml`, section `avatar`)
 `creationUi` "soulforge" | "classic"; `coreUse` "forge" | "item"; `maxAptitudes` 2 (0..8); `ritualSeconds` 4; `maxOpenMinutes` 10; `reach` 6.0; `startGapSeconds` 3;
 `birthTicks` 50; `aptitudeTaxScale` 1.0; `skillTaxScale` 1.0; `maxTotalTaxPercent` 60; `upfrontFactor` 1.0; `aptitudeRolls` 3; `aptitudeLuckStrength` 0.06;
 `awakeningBase` 5; `awakeningMaxChance` 75; `awakeningTaxPercent` 5; `awakeningExtraCores` 1; `chosenSkillsSecure` true; `effects` true; `sigilRadius` 4.5;
@@ -137,7 +137,7 @@ once per aptitude the Avatar was given), `avatar.skill_bound` (argument: the ski
 ## Integration (the lead's lines; this part edited no shared file)
 * `AvatarSystem.init`: add `SoulForgeSystem.init(modEventBus);` after `AvatarMenus.init(modEventBus)` and before `NUItems.ITEMS.register(modEventBus)` (the block item is put on that register when
   `SoulForgeBlocks` loads).
-* `NUSMP`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.AvatarSoulForgeConfig.SPEC, "nusmp-avatar-soulforge-server.toml");`
+* `NUSMP`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.AvatarSoulForgeConfig.SPEC, "nusmp/nusmp-avatar-soulforge-server.toml");`
 * `NUCreativeTab`: `output.accept(com.newuniverse.nusmp.avatar.item.SoulForgeBlocks.SOUL_FORGE_ITEM.get());`
 * optional: `"anime_multiverse:soul_forge"` in `data/minecraft/tags/block/mineable/pickaxe.json` (not edited here; the block drops without a tool requirement).
 * the language fragment: `python3 -B tools/avatar/gen_soulforge_lang.py --out <fragment.json>` (keys already in `en_us.json` are never written).

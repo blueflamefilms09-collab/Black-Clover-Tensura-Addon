@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the one entry point of the Weapon Tracker (the two payloads, the logout and server-stop cleanup, the self-tests {@code weapons.tracker.*}), called once from {@code HeroCore.init} on both sides. Its setting
- * {@code trackerShowNames} lives in the core's own file {@code nusmp-heroweapon-server.toml}, so there is no new config file. The client half is {@code client.heroweapon.WeaponTrackerClient}, started by
+ * {@code trackerShowNames} lives in the core's own file {@code nusmp/nusmp-heroweapon-server.toml}, so there is no new config file. The client half is {@code client.heroweapon.WeaponTrackerClient}, started by
  * {@code HeroClient.init}. Safe to call twice.
  */
 public final class WeaponTrackerBoot {

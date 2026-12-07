@@ -4,7 +4,7 @@ import com.newuniverse.nusmp.heroweapon.Sin;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Curse Series of the hero weapons, {@code nusmp-heroweapon-curse-server.toml}, in its own file (the pattern of {@code DndConfig}) so the
+ * Why: server config of the Curse Series of the hero weapons, {@code nusmp/nusmp-heroweapon-curse-server.toml}, in its own file (the pattern of {@code DndConfig}) so the
  * owner of a server can make the curse gentler or harsher without touching the other hero systems: the despair each terrible thing adds and the threshold at
  * which the weapon whispers, the price of an Embrace (hearts, and the floor of maximum health that is never crossed), how fast corruption rises and falls, how long
  * the Overrun lasts and how hard it hits, what cleanses, and one strength multiplier per sin (0 switches that sin's downside off). Every value is a plain

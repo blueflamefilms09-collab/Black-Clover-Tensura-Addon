@@ -159,7 +159,7 @@ different seeds for 256 parties x 2 roads x 6 floors). `WorldObstacles` and `Sec
 * The Dungeon Master: `PartyMath.Member` carries the party number of the floor a player stands on and `group` never joins two parties, whatever the coordinates say; the budget, noise and light work per table as before.
 * The Avatar: `AvatarDelve.target` delves in the chain of its creator's party and never wakes one; a creator whose party has no floors yet gets no trip.
 
-## 9. Configuration (`nusmp-labyrinth-mega-party-server.toml`, section `[party]`)
+## 9. Configuration (`nusmp/nusmp-labyrinth-mega-party-server.toml`, section `[party]`)
 
 | key | default | meaning |
 |---|---|---|

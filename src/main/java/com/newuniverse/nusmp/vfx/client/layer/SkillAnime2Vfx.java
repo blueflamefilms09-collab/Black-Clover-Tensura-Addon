@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.vfx.client.layer;
 /**
  * Why: the pure half of the wave 4 skill look ({@link SkillAnime2Layer}, docs/vfx_remake/skill_anime_wave4.md): the texture list the generator
  * ({@code tools/gen_skill_anime2_vfx_textures.py}) makes and the asset test pins, how a packet's power picks a style / family / element, and the client switch
- * {@code skills.classicVfx2} ({@code nusmp-skill-anime-vfx-client.toml}, mirrored here by {@code SkillAnimeVfxConfig}). No game type, so the asset test and the headless preview
+ * {@code skills.classicVfx2} ({@code nusmp/nusmp-skill-anime-vfx-client.toml}, mirrored here by {@code SkillAnimeVfxConfig}). No game type, so the asset test and the headless preview
  * read it without Minecraft. The server side ({@code skill.SkillAnimeFx2}) writes the same numbers; SkillAnime2VfxAssetTest pins the two against each other.
  */
 public final class SkillAnime2Vfx {

@@ -45,7 +45,7 @@ public final class SinbadBossCommand {
         ArcSpawner.Result r = ArcSpawner.summon(sl, SinbadBoss.CHARACTER, pos, ctx.getSource().getRotation().y, List.of(), true);
         return switch (r.outcome()) {
             case SPAWNED -> ok(ctx, "Sinbad appears.");
-            case DISABLED -> fail(ctx, "The Sinbad boss is switched off (nusmp-sinbad-boss-server.toml: enabled).");
+            case DISABLED -> fail(ctx, "The Sinbad boss is switched off (nusmp/nusmp-sinbad-boss-server.toml: enabled).");
             case ALREADY_PRESENT -> fail(ctx, "Another Sinbad already stands within " + (int) SinbadBosses.ARENA_CLEARANCE + " blocks of there (one boss per arena).");
             case FAILED -> fail(ctx, "Sinbad could not be summoned: " + SinbadBossConfig.globalCap() + " of him already stand, or there is no room here.");
             default -> fail(ctx, "Sinbad could not be summoned (" + r.outcome() + ").");

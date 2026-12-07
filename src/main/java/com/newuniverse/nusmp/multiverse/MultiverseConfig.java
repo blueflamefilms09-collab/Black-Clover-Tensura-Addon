@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 import java.util.List;
 
-/** Server config for the Multiverse systems: world/serverconfig/nusmp-multiverse-server.toml */
+/** Server config for the Multiverse systems: world/serverconfig/nusmp/nusmp-multiverse-server.toml */
 public final class MultiverseConfig {
     public static final ModConfigSpec SPEC;
 

@@ -72,10 +72,10 @@ The figure draws the same file with the boss-mesh poses (`MeshPose`: RISE, ROAR,
 
 | setting | file | default | what |
 |---|---|---|---|
-| `devil.npc.enabled` | server `serverconfig/nusmp-devil-server.toml` | true | false = exactly the old behaviour: the ritual's pictures only, no entity, the old shadow at the offer |
+| `devil.npc.enabled` | server `serverconfig/nusmp/nusmp-devil-server.toml` | true | false = exactly the old behaviour: the ritual's pictures only, no entity, the old shadow at the offer |
 | `devil.npc.max` | server | 8 (0 to 64) | the most figures on the whole server at once (one per player). Over the cap the old pictures-only shadow plays |
 | `devil.npc.lifetimeSeconds` | server | 60 (10 to 180) | the longest a figure may live, whatever else happens |
-| `devil.customForms` | client `config/nusmp-devil-client.toml` | true | false = the generic horns and wings and the white markings exactly as before |
+| `devil.customForms` | client `config/nusmp/nusmp-devil-client.toml` | true | false = the generic horns and wings and the white markings exactly as before |
 
 (`devil.wegLayer = false` still turns every body change off, the forms included.)
 

@@ -116,7 +116,7 @@ Moments (server side, all through `MapShare`, all failure-proof and rate limited
 
 The periodic 2-second waypoint sampling is NOT shared (it would be spam); only the explicit Crystal save is.
 
-Opt-in and limits: server config `compat.maps.shareWaypoints` (default true) in `nusmp-compat-maps-server.toml`; per-player `/multiverse waypoint share on|off`
+Opt-in and limits: server config `compat.maps.shareWaypoints` (default true) in `nusmp/nusmp-compat-maps-server.toml`; per-player `/multiverse waypoint share on|off`
 (stored in the player's persistent data, key `nusmp_maps_share`, survives death); at most 4 automatic lines per player per minute, and the same place is
 never shared twice (first discovery is remembered per player, capped list). Commands: `/multiverse waypoint share here|gate|return` print the line for
 the present position / the known Gateway and Hub gates / the saved Return Waypoint (these always answer, whatever the toggle says, because the player asked).
@@ -159,8 +159,8 @@ it is not top-right).
 * `/multiverse compat maps` (op): detected map mods and what the mod did for each, the dimension profiles, the FTB Chunks claim check.
 * `/multiverse waypoint share on|off|here|gate|return`.
 * Self-test `compat.maps` (`/multiverse mega selftest compat.maps`): format round trip for every dimension and kind, the limiter, the dimension audit of the real JSONs (skipped quietly if the class loader cannot see the mod's own JSONs), the FTB reader, the minimap geometry, the chat line, and a registry sweep that every `anime_multiverse:` block has a map colour (so a block merged in from another branch is caught in the game too).
-* `nusmp-compat-maps-server.toml`: `compat.maps.shareWaypoints`, `rawXaeroString`, `shareJourneyMapForm`, `maxLinesPerMinute`, `warnOps`.
-* `nusmp-compat-maps-client.toml`: `compat.maps.minimapSize` (default 140), `compat.maps.avoidMinimap` (default true).
+* `nusmp/nusmp-compat-maps-server.toml`: `compat.maps.shareWaypoints`, `rawXaeroString`, `shareJourneyMapForm`, `maxLinesPerMinute`, `warnOps`.
+* `nusmp/nusmp-compat-maps-client.toml`: `compat.maps.minimapSize` (default 140), `compat.maps.avoidMinimap` (default true).
 * `tools/compat/maps_lang.json`: lang fragment to merge into `en_us.json`.
 
 ## 8. Edits to existing files (all additions)
@@ -193,6 +193,6 @@ Not known / from memory: every Xaero's, FTB Chunks, JourneyMap behaviour and for
 Owner brief: "players should not be able to claim chunks in the dungeons with FTB." Until 1.89.0 this mod only WARNED operators (section 6) because it did not write FTB Chunks' `claim_dimension_blacklist`. Since 1.90.0 it refuses the claim itself, with FTB Chunks' own supported hook:
 
 - **How:** `FtbClaimBlock` registers a handler on FTB Chunks' cancellable `ClaimedChunkEvent.BEFORE_CLAIM` and `BEFORE_LOAD` (an Architectury event) when the server is about to start and `ftbchunks` is loaded. For a chunk in a blocked dimension it returns `ClaimResult.customProblem("message.anime_multiverse.maps.ftb_claims_blocked")`, so FTB Chunks refuses the claim in the map screen and in `/ftbchunks claim` and shows "Claiming is not allowed in the dungeons". Unclaiming is never blocked. There is no compile-time dependency: the handler is a reflection `Proxy` of FTB's `Before` interface, and the method names were checked against the FTB Chunks (`1.21.1/main`, 2101.1.22) and Architectury (`1.21`) sources.
-- **Which dimensions:** config `nusmp-compat-maps-server.toml` `[compat.maps]`: `blockFtbClaims` (true) and `ftbClaimBlockedDimensions` (default `anime_multiverse:*`: every dimension of the mod, comma separated, `*` is a wildcard). The decision is the pure `ClaimBlockRules` (`ClaimBlockRulesTest`).
+- **Which dimensions:** config `nusmp/nusmp-compat-maps-server.toml` `[compat.maps]`: `blockFtbClaims` (true) and `ftbClaimBlockedDimensions` (default `anime_multiverse:*`: every dimension of the mod, comma separated, `*` is a wildcard). The decision is the pure `ClaimBlockRules` (`ClaimBlockRulesTest`).
 - **Safety:** any failure inside the handler lets the claim through (FTB Chunks must never break because of this mod); a failure while registering is logged and leaves the operators' warning of section 6 on. `/multiverse compat maps` shows "FTB Chunks claim block: ACTIVE".
 - **Not verified:** nothing has been run with FTB Chunks installed. If a future FTB Chunks renames the event, the registration fails softly and the old warning returns; the fallback is to add `anime_multiverse:*` to FTB Chunks' `claim_dimension_blacklist`.

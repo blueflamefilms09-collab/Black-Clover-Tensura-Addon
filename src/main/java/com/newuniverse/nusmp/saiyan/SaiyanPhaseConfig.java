@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.saiyan;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the Dragon Ball rework (phases 2 to 6 and the Giant Ki Avatar), in a file of their own ({@code nusmp-saiyan-phase2-server.toml}) so {@link SaiyanConfig} is not touched. Every value
+ * Why: the SERVER settings of the Dragon Ball rework (phases 2 to 6 and the Giant Ki Avatar), in a file of their own ({@code nusmp/nusmp-saiyan-phase2-server.toml}) so {@link SaiyanConfig} is not touched. Every value
  * changes gameplay, so every value is a server setting (rule 9) and every getter clamps again, so a hand-edited file can not pass a bound. The section {@code owner_decisions} holds the open questions of
  * docs/dragon_ball/phase_report.md: each one is a switch whose DEFAULT is the safest answer from the plan (Kaio-ken stays as it was, no ape forms, no new key, no awakening block, Battle Power and not Existence
  * Points), so the game behaves as before until the owner decides. {@code phase.enabled = false} switches every new technique off at once.

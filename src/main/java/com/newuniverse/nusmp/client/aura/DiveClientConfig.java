@@ -9,7 +9,7 @@ import com.newuniverse.nusmp.book.SpiritDiveWindRules.WindLook;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Spirit Dive remake: the CLIENT config {@code nusmp-spiritdive-client.toml} (it only changes what THIS client draws; the dedicated server never registers it). The values are mirrored into the plain
+ * Spirit Dive remake: the CLIENT config {@code nusmp/nusmp-spiritdive-client.toml} (it only changes what THIS client draws; the dedicated server never registers it). The values are mirrored into the plain
  * flags of {@link SpiritDiveLook} when the file loads or reloads, so the painters read a field, not a config, every frame.
  * <ul>
  *   <li>{@code spiritDive.look} (default REEL since 3.3): which Spirit Dive look this client draws. REEL = the V2 design executed like the showcase videos (glowing cube crown with a gold ring halo and white lights, cube gauntlets, a mosaic of block patches, a leaf or comb wing, a spiral-ribbon entry, the character's weapon), ANIME = the look of the anime (the wearer's own body bathed in the energy of the spirit: a flowing shell, glowing hair and eyes, a crown halo, plume sheets), DJINN = a full set of plates in the style of the Djinn Full Equip (forged on piece by piece, engraved glow veins),

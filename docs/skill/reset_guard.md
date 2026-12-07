@@ -17,7 +17,7 @@ Owner request: "make it so none of my skill can't be reroll with the basic tensu
 
 ## Settings
 
-Server config `world/serverconfig/nusmp-multiverse-server.toml`, section `guard`: `resetScrollGuard` (default `true`). `false` restores the old behaviour (the scrolls reset our skills like any other).
+Server config `world/serverconfig/nusmp/nusmp-multiverse-server.toml`, section `guard`: `resetScrollGuard` (default `true`). `false` restores the old behaviour (the scrolls reset our skills like any other).
 
 ## Worst-case cost (rule 11)
 

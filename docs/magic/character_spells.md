@@ -4,7 +4,7 @@ Owner request: "The character's Magic spell should be based on what they used an
 
 Nothing here was seen in a game. What was checked: the pure rules, the loader and the shipped files by JUnit (`charset.*Test`), the sources by scan tests, the type-check against the API stubs. What the CI server smoke test will check in the real game: self-test `magic.character_spells`.
 
-One server switch turns everything back: `magic.characterSpellSets` in `nusmp-character-spells-server.toml` (default `true`; `false` = every grimoire shows the whole shared element book and pages open by mastery order, exactly as before).
+One server switch turns everything back: `magic.characterSpellSets` in `nusmp/nusmp-character-spells-server.toml` (default `true`; `false` = every grimoire shows the whole shared element book and pages open by mastery order, exactly as before).
 
 ## 1. How it worked before, and what changed
 

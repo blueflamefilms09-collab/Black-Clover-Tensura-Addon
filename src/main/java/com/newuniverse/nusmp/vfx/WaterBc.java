@@ -12,7 +12,7 @@ import java.util.Locale;
  * impact {@code WATERFX_BURST}, and {@code WATER_SPLASH} and {@code WATER_RING} (which blood and paint pages reuse with their own colour, so those two keep a tint). The Valkyrie wings are deferred (the owner
  * has them remade separately as a 3D model of the anime armour): nothing of them is here, and the six old {@code WaterSpellLayer} shapes (WATER_DRAGON .. WATER_DRESS) are not taken over.
  *
- * <p>The setting is the CLIENT config {@code vfx.element.water} ({@code nusmp-water-bc-client.toml}): {@link Style#BC} (default) or {@link Style#V1} (exactly the old code for every shape, rule 2). It is a
+ * <p>The setting is the CLIENT config {@code vfx.element.water} ({@code nusmp/nusmp-water-bc-client.toml}): {@link Style#BC} (default) or {@link Style#V1} (exactly the old code for every shape, rule 2). It is a
  * mirror of the config that only the client writes; the dedicated server never reads it and nothing is sent over the network for it.
  *
  * <p>Cost (rules 9 and 11): no packet, no server work. Every effect is first admitted by {@link #admit} nearest first against a per-frame ceiling of {@link #FRAME_MESH_CEILING} mesh quads and

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.franchise;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the franchise engravings change gameplay (bonus damage, guards, small heals, allies), so their switches are a SERVER config ({@code nusmp-franchise-server.toml}); the
+ * Why: the franchise engravings change gameplay (bonus damage, guards, small heals, allies), so their switches are a SERVER config ({@code nusmp/nusmp-franchise-server.toml}); the
  * clients only see the names and the tooltip line. Hot code reads the volatile fields, which {@link #apply} refreshes when the file loads or changes (reading a value before the
  * file is loaded throws, so every read is guarded).
  */

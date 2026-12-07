@@ -35,7 +35,7 @@ Behaviour change for Charms / Genesis: at the low quality the lod models are now
 
 * Order (`UpgradeSource.choose`): the Charms / Genesis override table (`visual_upgrade/overrides.txt`), then the God worn catalog (`visual_upgrade/catalog.txt`), then the older catalogs. Both data sets are kept. No relic is in both (test).
 * `WornLibrary` and `HandForms` keep one cache each, rebuilt when `VuModels.generation()` changes (the switch flips or the resources reload). The God worn two-map cache was removed. An upgraded model that cannot be loaded falls back to the 1.101 look.
-* The switch is `visual.upgrade` in `config/nusmp-visual-charms-client.toml` (default true). `RelicFxOptions.upgrade()` reads it; the second switch God worn had added to `nusmp-relicfx-client.toml` (never released) was removed.
+* The switch is `visual.upgrade` in `config/nusmp/nusmp-visual-charms-client.toml` (default true). `RelicFxOptions.upgrade()` reads it; the second switch God worn had added to `nusmp/nusmp-relicfx-client.toml` (never released) was removed.
 * Held forms: an override entry first (also sets the hold style and size), else the God worn `held` pieces, else the older hand catalog.
 * Caps: each slice keeps its own table (`caps_charms_genesis_worn.txt`; the God worn row of `caps.py` / `UpgradeCaps`); `UpgradeCaps.lookup(slice, grade)` is the one place that answers, and a test ties it to both files.
 * Acts: `RelicEngine` calls `UpgradeSignatures.afterAct` (God melee), `UpgradeActFx.after` (God worn, only for its relics) and `VuActVfx.fire` (Charms / Genesis, only for its relics). Self-tests `visual.god_worn` and `visual.charms_genesis_worn` are both registered. `gen_worn_all.py` runs both generator hooks.

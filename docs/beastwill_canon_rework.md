@@ -4,7 +4,7 @@ Every one of the 27 Beast Wills now follows its source: the four TBATE wills fol
 
 ## How it is switched
 
-- Server config `nusmp-beastwill-server.toml`, group `rules`, key `canonRework` (full path `beastwill.rules.canonRework`), default `true`.
+- Server config `nusmp/nusmp-beastwill-server.toml`, group `rules`, key `canonRework` (full path `beastwill.rules.canonRework`), default `true`.
 - `true`: the game reads `data/anime_multiverse/beast_will_canon` (the canon wills), the milestone cooldowns and the fiery-only ignition.
 - `false`: the game reads `data/anime_multiverse/beast_will` exactly as before (the remade wills), with the old ignition rule and no milestone cooldowns. Nothing in that folder was changed.
 - `classicWills = true` still wins over both (it reads `beast_will_classic`).

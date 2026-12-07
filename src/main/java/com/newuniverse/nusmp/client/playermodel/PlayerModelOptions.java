@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the player owner can switch the dungeon's humanoids back to the art kit's own models, and trade detail for frames, without a new jar. Client options, file
- * {@code config/nusmp-playermodel-client.toml}, section {@code playermodel}:
+ * {@code config/nusmp/nusmp-playermodel-client.toml}, section {@code playermodel}:
  * <ul>
  *   <li>{@code dungeon} (default true): the humanoids of the dungeon (the Mob Foundry's people, the Living Armor, the Floor Warden, the Labyrinth Guardian, the Goliath, the soul-corpse puppets)
  *       are drawn on the player model; off hands every one of them back to the renderer it had before phase 2. The flag is read every frame (a switch needs no restart);</li>

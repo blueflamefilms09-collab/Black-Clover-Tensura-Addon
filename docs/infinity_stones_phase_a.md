@@ -30,7 +30,7 @@ Under the gate the stone sleeps: no slot abilities, no slot passives, nothing is
 
 Mind control: the owner decided there is NO mind control anywhere in the Infinity Stones feature. Dominion ("a target becomes a temporary ally") and any touch or heart control are removed from the design and from the code, and there is no setting or lang line for them. It was replaced by the **Psionic Lance** (a bounded damage and disorient burst). Telepathy and sense (Psionic Reach), the mental shield (passive), and the stone's sentience (whispers) keep the Mind Stone canon-flavoured. Left for Phase B on the Mind Stone: telekinesis (lift and throw, respecting forced-movement rules), astral scouting, Mind Link (share vision and buffs with allies), the mastery bonus.
 
-## 3. Settings (SERVER, `nusmp-stones-server.toml`, section `infinityStones`)
+## 3. Settings (SERVER, `nusmp/nusmp-stones-server.toml`, section `infinityStones`)
 
 | Setting | Default | Meaning |
 |---|---|---|

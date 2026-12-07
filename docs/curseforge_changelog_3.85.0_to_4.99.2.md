@@ -74,7 +74,7 @@ Some content is still being built and is not listed here yet.
 ### 4.87.0: Rebirth
 - **Sigil of Rebirth:** erase your grimoire skills and your own grimoire items and go back to the Tower Wizard for a new magic type. Needs a second click to confirm.
 - **Sigil of the Second Book:** keep your first grimoire and take a second one of another magic type.
-- Own config file `nusmp-rebirth-server.toml` (cooldown, confirmation time, XP cost) and two crafting recipes.
+- Own config file `nusmp/nusmp-rebirth-server.toml` (cooldown, confirmation time, XP cost) and two crafting recipes.
 
 ### 4.86.0: Canon leaves, what each grimoire cover means
 - Every cover has a short meaning line in its tooltip and in the wizard result.
@@ -95,7 +95,7 @@ Some content is still being built and is not listed here yet.
 - The Infinity Gauntlet and a new Nano Gauntlet hold up to six socketed stones with a synergy system.
 - A reworked Snap with a long cooldown and a toll, and a new staff that holds the Mind Stone.
 - New Vormir Altar block (off by default as a requirement).
-- Config `nusmp-stones-server.toml`, section `infinityStonesB`.
+- Config `nusmp/nusmp-stones-server.toml`, section `infinityStonesB`.
 
 ### 4.81.0: Grimoire revamp
 - A thicker 3D book made in Blender: layered cover, metal corners, rounded spine, ribbon, page block and a raised emblem plate per magic. Asta's tattered five-leaf has its own worn look.
@@ -201,7 +201,7 @@ Some content is still being built and is not listed here yet.
 - New physical techniques: Meteor Strike, Vanishing Step, Aerial Rush, Warrior's Counter, Ground Breaker, Combat Instinct.
 - New Ki techniques: Charged Ki Sphere, Ki Wave (hold, release, channel), Ki Reinforcement, Afterimage, Gravity Training and the Giant Ki Avatar (a Ki giant drawn as an effect, never an entity).
 - The Super Saiyan God ritual, Saiyan stages 1 to 4 (Saiyan, Primal, Divine, Autonomous Martial God) with small buffs, and `/saiyan stage`.
-- Kaio-ken x10 and x20 and the mastered-form drain rule, behind switches (config `nusmp-saiyan-phase2-server.toml`).
+- Kaio-ken x10 and x20 and the mastered-form drain rule, behind switches (config `nusmp/nusmp-saiyan-phase2-server.toml`).
 - Every older technique, key, form and number is unchanged.
 
 ### 3.104.0 and 3.101.0: Anime-style skill effects

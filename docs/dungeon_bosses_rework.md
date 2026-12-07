@@ -33,7 +33,7 @@ server smoke test key `dboss` builds the entities). Nothing is committed and the
 | the Warden's old Ground Slam and Shadow Step, the half-health Living Armor summon, the loot (Shadow Key in code), the boss bar, the Guardian's whole fight, the old bite of the creatures | KEPT; the old chooser runs when `dungeonBosses.warden` is false |
 | `FloorWardenEntity.hurt` / `setHealth` / `baseTick` / `readAdditionalSaveData` | extended; they pass straight through unless the rework is on |
 
-## 3. Settings (SERVER, `nusmp-boss-rules-server.toml`, section `dungeonBosses`)
+## 3. Settings (SERVER, `nusmp/nusmp-boss-rules-server.toml`, section `dungeonBosses`)
 
 | key | default | effect |
 |---|---|---|

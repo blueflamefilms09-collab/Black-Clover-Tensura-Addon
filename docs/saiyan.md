@@ -14,7 +14,7 @@ Everything that spends magicule — Tensura's skills, this mod's pages and skill
 - adds a little regeneration: `kiRegenPercentPerSecond` (2% of the maximum per second) once the Ki has awakened;
 - hides Tensura's magicule bar on the client while the local player is a Saiyan; the Saiyan HUD's **Ki** bar shows the same numbers (the layer is matched by name, see Caveats).
 
-## Racial table (all server config, `serverconfig/nusmp-saiyan-server.toml`)
+## Racial table (all server config, `serverconfig/nusmp/nusmp-saiyan-server.toml`)
 | Bonus | Spec | Default here | How it is applied |
 |---|---|---|---|
 | Strength | +35% | `strength` 0.35 | melee damage ×(1+bonus) in `LivingIncomingDamageEvent` (own calculation, not an attribute); Ki attacks are magic damage and are not multiplied |
@@ -76,7 +76,7 @@ All rules are decided on the server; the client draws and asks. Per-player state
 ## Legendary weapons and consumables (separate fix in the same release)
 Cause: a legendary (hero) weapon in the main hand handles right-click in `use()` and returned a result that swallowed the click, so food and potions in the off hand were never used.
 Fix: `ConsumablePass` — when the main hand holds a hero weapon and the off hand holds food you can eat or a drink, and you are not sneaking, the weapon passes the click and the off-hand item is used.
-Sneak + right-click still fires the weapon's ability. Setting: `consumablesFirst` in `serverconfig/nusmp-heroweapon-server.toml` (default on; off restores the old behaviour). Pure tests: `ConsumablePassTest`.
+Sneak + right-click still fires the weapon's ability. Setting: `consumablesFirst` in `serverconfig/nusmp/nusmp-heroweapon-server.toml` (default on; off restores the old behaviour). Pure tests: `ConsumablePassTest`.
 Not verified in a game; other weapon families (non-hero) were not changed.
 
 ## How to test in Minecraft
@@ -180,7 +180,7 @@ Not in this release (by your instruction or by design): the Great Ape / Golden G
 - All form and technique numbers are starting balance from the spec's table and the chart; they need play-testing.
 
 ## Techniques II (3.66.0): Ki Barrier, Instant Transmission, Spirit Bomb, Meteor Combination
-All four are decided on the server (`SaiyanTechniques`, numbers in the pure `SaiyanTechRules`, settings in `nusmp-saiyan-server.toml` group `[saiyan.techniques]`, one switch `techniques.enabled`). The client only asks (new ops 13 to 17 of the `saiyan_action` packet, range-checked, rate limited; a Spirit Bomb release is never dropped). Keys (all rebindable, category "Saiyan"): `\` Instant Transmission, `]` Ki Barrier, `[` Spirit Bomb (hold, release), `;` Meteor Combination.
+All four are decided on the server (`SaiyanTechniques`, numbers in the pure `SaiyanTechRules`, settings in `nusmp/nusmp-saiyan-server.toml` group `[saiyan.techniques]`, one switch `techniques.enabled`). The client only asks (new ops 13 to 17 of the `saiyan_action` packet, range-checked, rate limited; a Spirit Bomb release is never dropped). Keys (all rebindable, category "Saiyan"): `\` Instant Transmission, `]` Ki Barrier, `[` Spirit Bomb (hold, release), `;` Meteor Combination.
 
 | Technique | Who | What it does | Defaults |
 |---|---|---|---|
@@ -196,7 +196,7 @@ All four are decided on the server (`SaiyanTechniques`, numbers in the pure `Sai
 
 
 ## The Saiyan look (3.69.0, no hair)
-A transformed Saiyan is drawn by the client from one number, the form code, that the server sends (`PlayerAuras.set(p, Aura.SAIYAN, 60, SaiyanForms.code(form))`, renewed once a second while the form lasts, shortened to 18 ticks when it ends so the armour shatters). Table: `saiyan/SaiyanLook.java` (one row per form: eye colour, aura colour, fur, tail, flames, bolts, aura height, charge-up size, armour); painter: `client/aura/SaiyanAura.java`; settings: `nusmp-saiyan-look-client.toml`.
+A transformed Saiyan is drawn by the client from one number, the form code, that the server sends (`PlayerAuras.set(p, Aura.SAIYAN, 60, SaiyanForms.code(form))`, renewed once a second while the form lasts, shortened to 18 ticks when it ends so the armour shatters). Table: `saiyan/SaiyanLook.java` (one row per form: eye colour, aura colour, fur, tail, flames, bolts, aura height, charge-up size, armour); painter: `client/aura/SaiyanAura.java`; settings: `nusmp/nusmp-saiyan-look-client.toml`.
 - **What is drawn:** the armour (9 pieces, `tools/gen_saiyan_armor_geo.py`), fur and tail (SS4 forms), a body haze, flames, lightning, a ground ring, glowing eyes, and for the first 46 ticks the charge-up (cracks, rock chips, energy streaks, flash, column of light, two shockwave rings). Textures: `tools/gen_saiyan_look_textures.py`. Mockup: `python3 tools/saiyan_look_preview/preview_saiyan_look.py forms|charge out.png`.
 - **Hair:** not drawn, not shipped (no strand texture). It is on hold at the owner's request; the hair table and maths are in `tools/saiyan_look_parked/`.
 - **Cost (worst case):** server: one packet a second per transformed Saiyan, to players tracking them only. Client, per Saiyan in full detail at the busiest charge-up moment: under 190 quads (12 flames + 1 haze, 8 bolts, 4 eye, 2 ring, 72 fur + 12 tail for SS4, 10 rock chips, 12 streaks, 2 crack, 2 pillar, 4 shockwave, 2 flash) plus the armour set; beyond 32 blocks about a fifth of that, beyond 64 blocks nothing; no allocation per frame; measured by `PerfProbe` section `c.saiyan.aura`.

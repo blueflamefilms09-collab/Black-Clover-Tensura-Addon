@@ -3,7 +3,7 @@
 The owner asked to "rework the bosses: models, abilities, and VFX". Wave 1 (3.96.0, [`rework_wave1.md`](rework_wave1.md)) did the abilities and the VFX and noted that the mod
 had no way to draw a Blender mesh on an entity. This wave adds that path and the first two boss bodies made in Blender (rule 14): the **Goliath** and the **Minotaur**.
 
-Settings (CLIENT, `nusmp-playermodel-client.toml`, section `playermodel`; each restores the look before this wave, rule 12; read every frame, no restart):
+Settings (CLIENT, `nusmp/nusmp-playermodel-client.toml`, section `playermodel`; each restores the look before this wave, rule 12; read every frame, no restart):
 
 | Setting | Default | Off means |
 |---|---|---|

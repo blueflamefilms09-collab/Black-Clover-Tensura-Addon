@@ -91,7 +91,7 @@ exercises the real thing. CI is the first real compile.
 | `FactionLoot` | pure | The faction cut chance and count, the depth bonus bands and rarity, and the whole roll of one death. Reuses `EconomyMath.fleshless`, `EconomyMath` cut kinds and `StoneTable.Haul`. |
 | `TurfMarks` | pure | The single list of the boss and servant marker strings, copied from where each system sets them. |
 | `FactionIds` | pure | The eleven contract ids, for the data test. |
-| `EcoConfig` | | Server config `nusmp-labyrinth-mega-eco-server.toml`, section `[eco]`. |
+| `EcoConfig` | | Server config `nusmp/nusmp-labyrinth-mega-eco-server.toml`, section `[eco]`. |
 | `FactionReload` | | The `ResourceManagerReloadListener` that reads `data/<ns>/mega/factions/*.json`, hands each tree to the parser, builds the graph and installs it. One bad file never stops the others. |
 | `FactionRegistry` | | `factionOf(EntityType)` by tag membership with a cache (flushed on tag/data reload and server stop), `rivals`, `allies`, `themeWeight`, names and member counts. |
 | `TurfEligibility` | | Decides boss / servant / wild from the game objects (interfaces, tags, persistent data, the Floor Warden class and id). |
@@ -209,7 +209,7 @@ The five raw cuts already have a `campfire_cooking`, a `smoking` and a `smelting
 with the vanilla `minecraft:campfire_cooking` recipes, so the cuts cook there with no FD-specific file. `FactionDataTest.everyRawCutCooksOnACampfireAndInASmoker`
 keeps it true. **Missing recipes found: none. Recipes added: none.**
 
-## 6. Config (`nusmp-labyrinth-mega-eco-server.toml`, section `[eco]`)
+## 6. Config (`nusmp/nusmp-labyrinth-mega-eco-server.toml`, section `[eco]`)
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|
@@ -350,7 +350,7 @@ The data test reads the real files. Nothing else.
 ## 13. Lead integration
 ```java
 // config (wherever the other builders' configs are registered)
-modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.eco.EcoConfig.SPEC, "nusmp-labyrinth-mega-eco-server.toml");
+modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.eco.EcoConfig.SPEC, "nusmp/nusmp-labyrinth-mega-eco-server.toml");
 // command, under the /multiverse mega node (permission 2 is set inside)
 mega.then(com.newuniverse.nusmp.labyrinth.mega.eco.EcoRegistry.command());
 ```

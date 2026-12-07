@@ -60,7 +60,7 @@ ultimate), a cooldown of at least 60 (900 for an ultimate), power gates only at 
 in the time it is shown (`MidnightMath.escapeReach`, 0.216 blocks a tick). The telegraph and the strike use the same geometry functions, and an aim that
 follows the target locks a few ticks before the strike (the lines turn red).
 
-## Config (`MidnightConfig`, file `nusmp-midnight-server.toml`, section `[midnight]`)
+## Config (`MidnightConfig`, file `nusmp/nusmp-midnight-server.toml`, section `[midnight]`)
 
 | key | default | what it does |
 |-----|---------|--------------|
@@ -88,7 +88,7 @@ spawned during loading never throws).
    ```
 2. `NUSMP.java`, next to the other server configs:
    ```java
-   modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.midnight.MidnightConfig.SPEC, "nusmp-midnight-server.toml");
+   modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.midnight.MidnightConfig.SPEC, "nusmp/nusmp-midnight-server.toml");
    ```
 3. Language: merge the fragment `arc/frag/s1b.lang.json` of the scratchpad (four `entity.anime_multiverse.<id>` names) into `assets/anime_multiverse/lang/en_us.json`.
 4. Charter Grimoires: run `python3 tools/gen_arc_grimoire_assets.py` once the four lines of step 1 are in.

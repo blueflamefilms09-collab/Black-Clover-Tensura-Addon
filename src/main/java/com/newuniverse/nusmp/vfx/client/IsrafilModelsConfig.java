@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.21.0: {@code visual.israfilModels} in {@code config/nusmp-israfil-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Israfil ultimate (Lord of Trials) draws its real 3D models (the Grand
+ * 3.21.0: {@code visual.israfilModels} in {@code config/nusmp/nusmp-israfil-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Israfil ultimate (Lord of Trials) draws its real 3D models (the Grand
  * Trumpet, the weight plate, the maze walls and pillars, the reality shards and the dark core, the coordinate gates). Off: exactly what 3.20.0 drew (the flat sprites). The value is mirrored into the pure {@link IsrafilModels} switch when the file
  * loads or reloads, the same way {@link FlatPropsConfig} does; the dedicated server never registers this config.
  */

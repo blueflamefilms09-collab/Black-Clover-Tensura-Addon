@@ -3,14 +3,14 @@ package com.newuniverse.nusmp.client.ex;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the EX-Singularity look (the grade above Genesis, docs/relics/ex_singularity.md): config/nusmp-ex-singularity-client.toml. They change how things LOOK only (rule 9), so they
+ * Client options of the EX-Singularity look (the grade above Genesis, docs/relics/ex_singularity.md): config/nusmp/nusmp-ex-singularity-client.toml. They change how things LOOK only (rule 9), so they
  * are CLIENT settings; the grade itself, what it is worth and what never rolls it are server facts and have no switch.
  * <ul>
  *   <li>{@code exSingularity.prismatic} (default true): the whole prismatic look: the animated rainbow tooltip text and border, the sword's cycling glow, the blade veil and the orbiting shards.
  *       Off = the look Shishou had before the grade existed (plain grade colour in the tooltip, the one blue glow, nothing extra on the blade).</li>
  *   <li>{@code exSingularity.slotFrame} (default true): the cycling frame round the item in the inventory and hotbar.</li>
  *   <li>{@code exSingularity.particles} (default true): the prismatic motes round the carrier, the sword's body and the sword on the ground (they also follow the effect quality and the client
- *       particle budget of nusmp-performance-client.toml).</li>
+ *       particle budget of nusmp/nusmp-performance-client.toml).</li>
  * </ul>
  * Registered from {@code NUSMP} (one line); every read is guarded, so a file that is not loaded yet gives the defaults.
  */

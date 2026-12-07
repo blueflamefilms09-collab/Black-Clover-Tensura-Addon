@@ -17,7 +17,7 @@ import java.util.concurrent.ConcurrentHashMap;
 /**
  * 3.12.0: the server half of "head and feet relics are worn in the Curios slots" (the armour slot never drew them on the body). The right-click is {@link RelicCurioEquip}; this class moves what
  * is already in the HEAD / FEET armour slot and works out the armour points a Curios-worn head or feet relic keeps. Rules (pure, tested): {@link HeadFeetMoveRules}. Server setting
- * {@code relics.headFeetInCurios} in {@code nusmp-relicpower-server.toml}; off means none of this runs and the armour slots are as before.
+ * {@code relics.headFeetInCurios} in {@code nusmp/nusmp-relicpower-server.toml}; off means none of this runs and the armour slots are as before.
  * <p>
  * Cost: once a second per player (inside the relic pass that already runs) two armour-slot reads and an instance check; only when one of them holds a head or feet relic is the Curios inventory read
  * (one reflective map), and after a try that found no place the same player is not looked at again for {@link HeadFeetMoveRules#RETRY_TICKS} ticks. No scan of entities, blocks or chunks, no packet of

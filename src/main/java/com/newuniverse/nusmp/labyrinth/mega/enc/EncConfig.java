@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.enc;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Dungeon Master, {@code nusmp-labyrinth-mega-enc-server.toml}, section {@code [enc]}. Its own file (the
+ * Why: server config of the Dungeon Master, {@code nusmp/nusmp-labyrinth-mega-enc-server.toml}, section {@code [enc]}. Its own file (the
  * {@code DndConfig} pattern) so the encounter director can be retuned or switched off without touching the generator's switches, and so a
  * server that loves the mazes but hates surprises sets one key. Every number the design calls "a guess" is here: how often the dice are rolled,
  * how long a party is left alone afterwards, how big the fights are, how fast noise fades, how well a boss sees and hears. Every value is a

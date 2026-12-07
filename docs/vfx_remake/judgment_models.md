@@ -6,7 +6,7 @@ SANDALPHON, Lord of Judgment keeps its six `JUDGMENT_*` shapes (BULLET, SIGIL, E
 
 | | What |
 | --- | --- |
-| NEW | `JudgmentModels` (pure geometry: 6 static meshes, the poser), `JudgmentMeshDraw` (the drawer), `JudgmentModelsConfig` (the CLIENT setting `visual.judgmentModels`, file `nusmp-judgment-client.toml`), `textures/particle/judgment_model_atlas.png` (512 x 512, 16 material cells) from `tools/gen_judgment_model_textures.py`, 11 preview scenes (`tools/vfx_preview/scenes.d/judgment_models.json`), `JudgmentModelsTest`. |
+| NEW | `JudgmentModels` (pure geometry: 6 static meshes, the poser), `JudgmentMeshDraw` (the drawer), `JudgmentModelsConfig` (the CLIENT setting `visual.judgmentModels`, file `nusmp/nusmp-judgment-client.toml`), `textures/particle/judgment_model_atlas.png` (512 x 512, 16 material cells) from `tools/gen_judgment_model_textures.py`, 11 preview scenes (`tools/vfx_preview/scenes.d/judgment_models.json`), `JudgmentModelsTest`. |
 | REPLACED (only while the setting is on, the particle setting is not minimal and the thing is within 64 blocks) | the flat four-stroke blade loop of CLEAVE (the guillotine blade stands in for it; the slash arc stays). Dimmed or thinned, not removed: the flare on the head of the BULLET (55 % brightness), the glyph-band segments (24 / 14 instead of 30 / 20) and motes of EDICT, the motes of FIELD and CROSS. EDICT, FIELD and CROSS only gain the model next to their old parts. |
 | KEPT | every 3.20.0 texture, every 3.20.0 draw call (they are the fallback and are still in the code), the slash arcs, rings, glow, cracks, clock faces, motes, durations, shape order, the server code, the Time Magic layer (untouched). With `judgmentModels = false` the layer draws exactly what 3.20.0 drew. SIGIL got no model (optional in the brief, not built). |
 
@@ -31,7 +31,7 @@ How it is read in game:
 
 ## Setting
 
-`config/nusmp-judgment-client.toml`, `[visual] judgmentModels = true` (CLIENT: it only changes how things look). Off = the flat parts of 3.20.0, nothing else changes. Mirrored into the pure `JudgmentModels.enabled()` like `HerculesModels`. Even with it on, a model is replaced by the 3.20.0 part when the particle setting is at minimum (`ctx.detail < 0.5`), when it is further than 64 blocks from the camera, or when it does not fit what is left of the activation budget.
+`config/nusmp/nusmp-judgment-client.toml`, `[visual] judgmentModels = true` (CLIENT: it only changes how things look). Off = the flat parts of 3.20.0, nothing else changes. Mirrored into the pure `JudgmentModels.enabled()` like `HerculesModels`. Even with it on, a model is replaced by the 3.20.0 part when the particle setting is at minimum (`ctx.detail < 0.5`), when it is further than 64 blocks from the camera, or when it does not fit what is left of the activation budget.
 
 ## How it is drawn (and why it is cheap)
 

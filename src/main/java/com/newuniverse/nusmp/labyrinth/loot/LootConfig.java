@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.loot;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the functional anime loot, {@code nusmp-labyrinth-loot-server.toml}, section {@code [loot]}. The drop rates are the numbers an owner retunes first
+ * Why: server config of the functional anime loot, {@code nusmp/nusmp-labyrinth-loot-server.toml}, section {@code [loot]}. The drop rates are the numbers an owner retunes first
  * (a server of one friend wants more, a server of forty wants less), so there is one multiplier for everything, one each for gear and food, and the cap per kill; the
  * sale of loot to a Hub Merchant, the critical-chance lines and the drops of the dungeon's own monsters outside the dungeon each have a switch. Every value is a plain
  * {@code define} / {@code defineInRange} and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet.

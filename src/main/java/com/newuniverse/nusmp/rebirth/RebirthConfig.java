@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.rebirth;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the rebirth rites erase or add grimoires, so every switch and number is a SERVER setting (file {@code nusmp-rebirth-server.toml}, registered by {@link RebirthBoot}). Every value is clamped
+ * Why: the rebirth rites erase or add grimoires, so every switch and number is a SERVER setting (file {@code nusmp/nusmp-rebirth-server.toml}, registered by {@link RebirthBoot}). Every value is clamped
  * again by {@link RebirthRules} when it is read.
  */
 public final class RebirthConfig {

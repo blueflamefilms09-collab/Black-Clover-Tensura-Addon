@@ -2,7 +2,7 @@
 
 Owner request: remake the contract devils (docs/devil_contract.md, docs/devil_forms.md, docs/devil_worlds.md) in the quality and style of the Black Clover boss looks of 4.14.0 (docs/bc_playermodels.md): painted anime face on a 256x256 skin, layered cube hair, horns, wings, tails, bracers, mantles, glowing gems and eyes in each devil's palette, the head in proportion.
 
-Setting: **`bossLooks.devilPlayerModel`** in `config/nusmp-playermodel-client.toml`, next to `bcPlayerModel`. It is a **CLIENT** config (it only changes how a devil is drawn). Default **true**. **false restores the previous figures exactly**: the Blender meshes (the ritual figure and the form worn on a signer) or, for a devil without a mesh, the generic horns and wings. Ids, hitboxes, saves, contracts, assimilation numbers and fights are untouched; nothing here runs on the server except the self-test.
+Setting: **`bossLooks.devilPlayerModel`** in `config/nusmp/nusmp-playermodel-client.toml`, next to `bcPlayerModel`. It is a **CLIENT** config (it only changes how a devil is drawn). Default **true**. **false restores the previous figures exactly**: the Blender meshes (the ritual figure and the form worn on a signer) or, for a devil without a mesh, the generic horns and wings. Ids, hitboxes, saves, contracts, assimilation numbers and fights are untouched; nothing here runs on the server except the self-test.
 
 ## What is a software render here, and what was not seen
 

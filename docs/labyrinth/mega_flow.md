@@ -46,7 +46,7 @@ the real files by `tools/labyrinth/mega_flow_table.py`; see section 12.
 
 ## 3. The numbers
 
-| What | Default | Range | Config key (`nusmp-labyrinth-mega-flow-server.toml`, `[flow]`) |
+| What | Default | Range | Config key (`nusmp/nusmp-labyrinth-mega-flow-server.toml`, `[flow]`) |
 |---|---|---|---|
 | Matching cast multiplier | x2.5 | 1 to 10 | `holyMultiplier` |
 | A hit counts as coming from a cast for | 30 ticks | 1 to 600 | `castWindowTicks` |

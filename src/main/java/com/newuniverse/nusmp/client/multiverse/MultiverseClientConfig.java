@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.client.multiverse;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Client config: config/nusmp-multiverse-client.toml */
+/** Client config: config/nusmp/nusmp-multiverse-client.toml */
 public final class MultiverseClientConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<String> SCREEN_PREFIX;

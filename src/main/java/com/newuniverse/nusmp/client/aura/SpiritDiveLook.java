@@ -6,7 +6,7 @@ import com.newuniverse.nusmp.book.SpiritDiveWindRules;
 import com.newuniverse.nusmp.book.SpiritDiveWindRules.WindLook;
 
 /**
- * Spirit Dive remake: what THIS client chooses to draw (the values come from the CLIENT config {@code nusmp-spiritdive-client.toml}, see {@link DiveClientConfig}; plain flags so the painters read them
+ * Spirit Dive remake: what THIS client chooses to draw (the values come from the CLIENT config {@code nusmp/nusmp-spiritdive-client.toml}, see {@link DiveClientConfig}; plain flags so the painters read them
  * with no config lookup per frame). Only looks: nothing here changes what the server decides.
  * <ul>
  *   <li>{@code look}: which Spirit Dive look this client draws: {@code REEL} (the default since 3.3: the V2 design executed like the owner's videos), {@code ANIME} (3.2), {@code DJINN} (a full set of plates in the style of the Djinn Full Equip), {@code V2} (the remade look of 3.0.0: wind halo, wing blades,

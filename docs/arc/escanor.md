@@ -100,7 +100,7 @@ After an ultimate he is exposed for 60 ticks.
 
 ## 5. Config and quest keys
 
-`[sdsa]` in `nusmp-arc-sdsa-server.toml`: `escanorSunSpeed` 3.0 (0 to 12), `escanorSunStart` "world" ("world", "dawn", "noon", "midnight"; anything else is "world"),
+`[sdsa]` in `nusmp/nusmp-arc-sdsa-server.toml`: `escanorSunSpeed` 3.0 (0 to 12), `escanorSunStart` "world" ("world", "dawn", "noon", "midnight"; anything else is "world"),
 `escanorGatesSunFloor` 0.60 (0 to 1), `escanorHeatAura` true. Quest hook key: `sds.cruel_sun_broken`.
 
 ## 6. The model (art kit, `tools/arc/char_escanor.py`)

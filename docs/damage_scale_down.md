@@ -4,7 +4,7 @@ Owner request: "scale down the damage ... 20K is a little insane"; the Djinn wea
 shouldn't go higher than 10K, besides maybe the strongest weapon"; "the highest should be 15K"; each Djinn's Extreme Magic rebuilt on its own element with the exact damage type; rankings for
 everything (see `docs/rankings.md`).
 
-**Everything here is a SERVER setting of its own** (`nusmp-damage-server.toml`, section `[damage]`). `scaleDownEnabled = false` gives the old numbers exactly. Nothing could be played here; CI
+**Everything here is a SERVER setting of its own** (`nusmp/nusmp-damage-server.toml`, section `[damage]`). `scaleDownEnabled = false` gives the old numbers exactly. Nothing could be played here; CI
 compiles and runs the pure tests and the server self-tests `dmgscale.*`.
 
 ## 1. Decisions and readings (for the owner)
@@ -33,7 +33,7 @@ compiles and runs the pure tests and the server self-tests `dmgscale.*`.
   differ from the mod's old *affinity* for Vinea (water), Focalor (wind) and a few others; the affinity (looks, the bearer's calm) is unchanged, only the Extreme Magic damage type follows the
   concept.
 
-## 2. Settings (`nusmp-damage-server.toml`, `[damage]`)
+## 2. Settings (`nusmp/nusmp-damage-server.toml`, `[damage]`)
 
 | Key | Default | Meaning |
 |---|---|---|

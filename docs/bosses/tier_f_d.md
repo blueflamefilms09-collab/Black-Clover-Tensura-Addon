@@ -210,7 +210,7 @@ The English and Japanese wikis (fandom, wikipedia) were **not reachable** from t
 ## Floors, settings, cost
 
 - Tier F and D stand on floors 1-20 (each character has its own sub-range inside that band); `FloorBossChoice` picks between the arcs' floor bosses and these; growth per floor is the usual `FloorScale`.
-- Settings (server config `nusmp-arc-server.toml`, section `arc`): `tierBosses` (default true; false restores the dungeon without them and refuses to summon them) and `tierBossMax` (default 6, 1..24: how many may be alive on the server at once).
+- Settings (server config `nusmp/nusmp-arc-server.toml`, section `arc`): `tierBosses` (default true; false restores the dungeon without them and refuses to summon them) and `tierBossMax` (default 6, 1..24: how many may be alive on the server at once).
 - Worst-case cost: one boss decides once a second and runs one move at a time; a move touches at most 24 foes (`EarlyMoves.MAX_FOES`), 5 bolts/volley shots (staggered), 4 wisps, 5 swarm bursts; no per-tick world scans, no chunk loads; a live cap of `tierBossMax` bosses; effects are sent to nearby players only through the existing perf budgets; the boss removes itself from the live set when it leaves the world.
 - Saga: `ArcSaga.TIER_LIST` ("The Tier List", appended last); its reward is 24 magic stones, 32 experience bottles and 4 golden apples; its arena shape is the stone ring.
 - Loot: `anime_multiverse:magic_stone` (max/2 .. max by tier) and the saga reward; Charter grimoires are not given (these are light bosses).

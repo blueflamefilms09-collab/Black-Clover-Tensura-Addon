@@ -6,7 +6,7 @@ import net.minecraft.server.level.ServerLevel;
 /**
  * Why: a projectile's trail, an ambient puff and a rest's sparkle each send a few particles EVERY tick (or every pulse for every player), and a volley of forty projectiles over a crowd is a few
  * hundred particles per tick that every client in range has to receive and spawn. {@code sendParticles} has no limit of its own. This is the one call those continuous emitters use instead: it asks
- * the per-tick particle budget ({@link PerfBudgets#particles}, {@code maxParticlesPerTick} in nusmp-performance-common.toml, 2000 by default, 0 = no limit) how many of the wanted particles may go
+ * the per-tick particle budget ({@link PerfBudgets#particles}, {@code maxParticlesPerTick} in nusmp/nusmp-performance-common.toml, 2000 by default, 0 = no limit) how many of the wanted particles may go
  * out in this tick and sends that many (all of them while the budget lasts, fewer or none in a storm). One-shot bursts (a boss move, an impact) are not budgeted: they are rare and are the
  * point of the move.
  */

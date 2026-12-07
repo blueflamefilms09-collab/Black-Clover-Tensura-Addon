@@ -15,7 +15,7 @@ Owner request: "fix players not being able to enchant the hero and vassal weapon
 - The Legendary Sword and Spear join the melee tags, the Shield the `weapon` tag, the Bow gets `enchantable/bow` (data/minecraft/tags/item/enchantable). Tensura's engravings follow, because its tag `handheld_enchantable` includes those vanilla tags.
 - A logout, a death, a dismiss or a release empties the menu of the weapon (nothing is dropped; hero item entities are cancelled as before).
 
-## Settings (server, `nusmp-heroweapon-server.toml`, `[heroweapon]`)
+## Settings (server, `nusmp/nusmp-heroweapon-server.toml`, `[heroweapon]`)
 - `enchantMenus` (default true): menus accept the weapon, the table accepts engraved stacks, enchantments are kept. Off = the old behaviour exactly (weapon removed from every menu).
 - `enchantHoly` (default true): the Legendary Weapons are enchantable too. Off = only the 17 as in 4.33.0. The tag files list the Legendary Weapons either way; this setting is what the table and the menus obey.
 

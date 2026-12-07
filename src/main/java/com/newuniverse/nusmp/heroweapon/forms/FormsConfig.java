@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.heroweapon.forms;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the forms system, {@code nusmp-heroweapon-forms-server.toml}, section {@code [forms]}: whether learning is automatic, what the gem takes in,
+ * Why: server config of the forms system, {@code nusmp/nusmp-heroweapon-forms-server.toml}, section {@code [forms]}: whether learning is automatic, what the gem takes in,
  * how fast mastery grows, the lock after a technique, the rate limit of absorbing and the small experience rewards. Its own file (not more keys in the core's)
  * so the forms builder never edits the core's spec, and a server owner who wants a different pace changes one file. Every value is a plain {@code define} /
  * {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through {@link #get},

@@ -107,7 +107,7 @@ count of passes cannot honestly grow 20-fold). Whether the sword looks 20 times 
 * `tools/gen_weapon_models.py`: one `if` block at the end of `main` (the hook above).
 
 ## Config and performance guard
-The client switches of the genesis_weapons slice apply unchanged (`config/nusmp-visual-upgrade-client.toml`): `visual.upgrade` (false = the old model), `visual.particles`, `visual.trails`, `visual.guiModel`
+The client switches of the genesis_weapons slice apply unchanged (`config/nusmp/nusmp-visual-upgrade-client.toml`): `visual.upgrade` (false = the old model), `visual.particles`, `visual.trails`, `visual.guiModel`
 (false: the old icon stays in the slot; true shows this mesh, tilted). The effect quality is the performance config's `vfxQuality`: at `low` there are no halo cards, flares, animation or particles (the
 fracture and the resonance still pose the shards and the clover); at `medium` no flares and half the particles.
 Full mesh up to 6 000 welded vertices in the hand (4 013); the LOD mesh (347 quads, 8.1 %) beyond 12 blocks; the additive passes skipped beyond 24; the stack data is read with

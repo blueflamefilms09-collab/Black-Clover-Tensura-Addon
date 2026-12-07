@@ -11,7 +11,7 @@ import net.neoforged.neoforge.event.AddReloadListenerEvent;
  * line, as for every other module). It registers no block, item or entity: {@code init} adds the in-game self-tests ({@link MechanicsSelfTests}, keys {@code mech.*}, which the CI
  * smoke test runs) and hooks the two dungeon listeners; {@code register} wires the game-bus handlers with {@code addListener} like the rest of the mod: the Director's tick, the
  * damage / heal / death / interaction hooks, the reload listeners that read the mechanics and the monster groups from the data packs, and the server-stopping cleanup. The lead
- * registers {@link MechanicsConfig#SPEC} as {@code nusmp-labyrinth-mega-mechanics-server.toml} and attaches {@link #command()} under {@code /multiverse mega}.
+ * registers {@link MechanicsConfig#SPEC} as {@code nusmp/nusmp-labyrinth-mega-mechanics-server.toml} and attaches {@link #command()} under {@code /multiverse mega}.
  */
 public final class MechanicsRegistry {
     private MechanicsRegistry() {}

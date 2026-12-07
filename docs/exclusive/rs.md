@@ -30,7 +30,7 @@ Suggested locks: `corpse_reanimate` open to anyone with the magic; jimmy/alfredo
 ## Reality check: True Soul Corpse
 A player on the respawn screen cannot be revived. The pact therefore cancels the death inside the death event: 40% health, harmful effects cleared, 3 s resistance, same spot, Soul Corpse look and -25% max health for `corpse.reviveDecay` s, no second save. Pets/summons: a pet that fell within `corpse.petWindow` s before the cast, or falls within that time after it, is re-raised as a reanimated body. Not saved: bosses, voids/kill commands (bypass-invulnerability damage), anything when the caster is offline/too far (`corpse.pactRange`) or cannot pay `corpse.reviveManaPercent`. Tapping allies: sneak + use on a player while armed. Pacts live in memory (a server stop ends them).
 
-## Config (`nusmp-corpse-server.toml`, `CorpseConfig`)
+## Config (`nusmp/nusmp-corpse-server.toml`, `CorpseConfig`)
 enabled, ledgerMax, ledgerRadius, raiseMax, maxActive, lifeSeconds, damageMult, namedLifeSeconds, trueCooldown, pactMinutes, revivePlayers, reviveHealth, reviveDecay, reviveMaxHealthCut, reviveManaPercent, pactRange, petWindow (all under `corpse`).
 
 ## Safety

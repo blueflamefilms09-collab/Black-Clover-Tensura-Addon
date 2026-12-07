@@ -81,10 +81,10 @@ and its own events, payloads and self-tests, so the shared start-up never change
 
 | builder key | owns (create or replace these; nobody else edits them) |
 |---|---|
-| `hcore` | `HeroCore`, `HeroCommand`, `HeroWeaponItem`, `HeroItems` (properties only), `skill/HeroUse`, `rules/**`, `bond/*Loan*`/sync/net, the config `nusmp-heroweapon-server.toml`, `client/heroweapon/HeroClient` + HUD + keybinds, the renderer hook for the look (`WeaponRenderer`: choose `<id>_curse` when the stack's `anime_multiverse:hero_look` is `curse`), docs/heroweapon/core.md |
-| `hforms` | `forms/**` (replacing `HeroForms`, `FormsSystem`, `FormsCommands`), the loader of `data/anime_multiverse/hero/forms/*.json`, absorption, the Weapon Book (screen, packets, key), mastery, bonuses, `client/heroweapon/forms/**`, config `nusmp-heroweapon-forms-server.toml`, docs/heroweapon/forms.md |
-| `hcurse` | `curse/**` (replacing `HeroCurse`, `CurseSystem`, `CurseCommands`), `client/heroweapon/curse/**`, config `nusmp-heroweapon-curse-server.toml`, docs/heroweapon/curse.md |
-| `hgem` | `gem/**` (replacing `GemSystem`, `GemCommands`), the Calling Gem items, the ritual, recipes, config `nusmp-heroweapon-gem-server.toml`, docs/heroweapon/gem.md |
+| `hcore` | `HeroCore`, `HeroCommand`, `HeroWeaponItem`, `HeroItems` (properties only), `skill/HeroUse`, `rules/**`, `bond/*Loan*`/sync/net, the config `nusmp/nusmp-heroweapon-server.toml`, `client/heroweapon/HeroClient` + HUD + keybinds, the renderer hook for the look (`WeaponRenderer`: choose `<id>_curse` when the stack's `anime_multiverse:hero_look` is `curse`), docs/heroweapon/core.md |
+| `hforms` | `forms/**` (replacing `HeroForms`, `FormsSystem`, `FormsCommands`), the loader of `data/anime_multiverse/hero/forms/*.json`, absorption, the Weapon Book (screen, packets, key), mastery, bonuses, `client/heroweapon/forms/**`, config `nusmp/nusmp-heroweapon-forms-server.toml`, docs/heroweapon/forms.md |
+| `hcurse` | `curse/**` (replacing `HeroCurse`, `CurseSystem`, `CurseCommands`), `client/heroweapon/curse/**`, config `nusmp/nusmp-heroweapon-curse-server.toml`, docs/heroweapon/curse.md |
+| `hgem` | `gem/**` (replacing `GemSystem`, `GemCommands`), the Calling Gem items, the ritual, recipes, config `nusmp/nusmp-heroweapon-gem-server.toml`, docs/heroweapon/gem.md |
 | `hsa` | `weapon/shield/**`, `weapon/sword/**`, the forms files `legendary_shield.json`, `legendary_sword.json`, docs |
 | `hsb` | `weapon/spear/**`, `weapon/bow/**`, `legendary_spear.json`, `legendary_bow.json`, docs |
 | `hva` | `weapon/hammer`, `claw`, `axe`, `whip` (+ their forms files, docs) |
@@ -251,9 +251,9 @@ For each weapon id `<id>` (the `itemId`) the art builder delivers, deterministic
 
 ## 12. Config files (plain `define` / `defineInRange` only, read through a `get` helper that falls back to the default while the spec is not loaded; copy `labyrinth/dnd/DndConfig.java`)
 
-`nusmp-heroweapon-server.toml` (core: `enabled`, `maxBonds`, `holyUnique`, `vassalUnique`, `holyRejectsOthers`, `repelXp`, `repelRadius`, `weaponExpMultiplier`, `maxLevel`...), `nusmp-heroweapon-forms-server.toml` (forms: `autoLearn`,
-`absorbAnything`, `masteryPerHit`, ...), `nusmp-heroweapon-curse-server.toml` (curse: thresholds, taxes, caps), `nusmp-heroweapon-gem-server.toml` (gem: the ritual time, the recipes switch). Client config only if a builder
-needs it (`nusmp-heroweapon-client.toml`, core).
+`nusmp/nusmp-heroweapon-server.toml` (core: `enabled`, `maxBonds`, `holyUnique`, `vassalUnique`, `holyRejectsOthers`, `repelXp`, `repelRadius`, `weaponExpMultiplier`, `maxLevel`...), `nusmp/nusmp-heroweapon-forms-server.toml` (forms: `autoLearn`,
+`absorbAnything`, `masteryPerHit`, ...), `nusmp/nusmp-heroweapon-curse-server.toml` (curse: thresholds, taxes, caps), `nusmp/nusmp-heroweapon-gem-server.toml` (gem: the ritual time, the recipes switch). Client config only if a builder
+needs it (`nusmp/nusmp-heroweapon-client.toml`, core).
 
 ## 13. Commands (`/multiverse hero ...`, permission level 2 unless stated; the owners are named in section 3)
 

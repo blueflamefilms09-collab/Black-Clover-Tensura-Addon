@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: server config of the D&amp;D layer of the Labyrinth (traps, the monster economy, the dungeon's gloom, the Vital Strike),
- * {@code nusmp-labyrinth-dnd-server.toml}, section {@code [dnd]}. Its own file (not more keys in {@code LabyrinthConfig}) so three builders could add
+ * {@code nusmp/nusmp-labyrinth-dnd-server.toml}, section {@code [dnd]}. Its own file (not more keys in {@code LabyrinthConfig}) so three builders could add
  * their switches without editing one spec, and so a server owner who wants only the anime half (Spire, seals, vault) flips one file's keys.
  * Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is
  * still loading) and every reader goes through {@link #get}, which answers the default while the spec is not loaded yet.

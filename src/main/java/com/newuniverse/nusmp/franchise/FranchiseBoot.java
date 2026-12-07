@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Why: one hook from the mod constructor for the franchise engravings: the server config {@code nusmp-franchise-server.toml}, the game-bus handlers of {@link FranchiseEvents}
+ * Why: one hook from the mod constructor for the franchise engravings: the server config {@code nusmp/nusmp-franchise-server.toml}, the game-bus handlers of {@link FranchiseEvents}
  * and the CI self-test {@code item.franchise_engravings}. The engraving of the items themselves is a one-line call from {@code item.WeaponEngravings}' once-a-second pass, and the
  * spell hook is one line in {@code book.GrimoireBook}.
  */

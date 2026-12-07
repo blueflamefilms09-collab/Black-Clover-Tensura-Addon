@@ -7,7 +7,7 @@ Healing, the phase logic and the existing per-hit clamps (`PowerCurve.clampDamag
 Covered: every `ZogratisBoss` (Dante, Vanica, Zenon, Lucius, Devil Avatar, Goliath, Charybdis Spawn, the God of Order) and `ZagredBossEntity`.
 Never covered: vanilla or Tensura entities, and the Monarch's shadow soldiers and the Juggernaut (Tensura mobs, not classes of this mod); only classes that implement `BudgetedBoss` are budgeted.
 
-Config (`world/serverconfig/nusmp-boss-budget-server.toml`, section `bosses`): `dpsCapEnabled` (true), `dpsCapFraction` (0.06),
+Config (`world/serverconfig/nusmp/nusmp-boss-budget-server.toml`, section `bosses`): `dpsCapEnabled` (true), `dpsCapFraction` (0.06),
 `dpsCapMinimum` (20 hp/s), `dpsCapFinalPhaseScale` (1.5), `dpsCapIgnoreCreative` (true).
 
 ## Components, and why each exists

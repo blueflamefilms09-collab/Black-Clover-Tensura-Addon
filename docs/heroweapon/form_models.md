@@ -40,7 +40,7 @@ Everything below is NEW (nothing replaced); the old base / curse looks are the f
   The joined id is cached per (weapon, form) in a small bounded map (`formMeshId`), so a frame allocates nothing. Bows: the draw stages come from `RangedStage.chain(meshId, stage)` inside `ItemStateVariants.resolve`,
   which already works from the id it is given, so `<meshid>_pull1..3` resolve exactly as `legendary_bow_pull1..3` do (pinned by `FormMeshFilesTest`); no change was needed there. Grip / size class of a form mesh come from its own
   `weapon_classes.json` entry (`WeaponClasses.baseId` strips `_pull1..3`, so bow stages need no entry).
-* **Setting** (CLIENT config, looks only, `nusmp-heroweapon-client.toml`, section `models`): `formModels`, default `true` (the key `heroweapon.formModels`). `false` = never a form mesh. `classicHeroWeaponModels = true` also means no form meshes
+* **Setting** (CLIENT config, looks only, `nusmp/nusmp-heroweapon-client.toml`, section `models`): `formModels`, default `true` (the key `heroweapon.formModels`). `false` = never a form mesh. `classicHeroWeaponModels = true` also means no form meshes
   (the classic models keep the old look).
 * **Registering meshes** after the Blender builders ran: `python3 -B tools/heroweapon/register_form_meshes.py` reads every `tools/blender/forms_manifest_*.json`, adds `<meshid>: <class>` to `tools/relics/weapon_classes.json`
   (existing entries are never overwritten; a different class is reported) and runs the three syncs (`audit_weapon_scale.py --write`, `grip_table.py --write`, `scan_textures.py --fix`). `--no-sync` only edits the class table; `--selftest` proves it on a fake manifest in a temp copy.

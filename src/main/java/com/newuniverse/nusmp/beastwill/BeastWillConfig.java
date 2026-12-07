@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import java.util.List;
 
 /**
- * Why: the SERVER settings of the Beast Will system ({@code serverconfig/nusmp-beastwill-server.toml}, 3.45.0). Every value changes gameplay, so every value is a server setting (rule 9); each one is
+ * Why: the SERVER settings of the Beast Will system ({@code serverconfig/nusmp/nusmp-beastwill-server.toml}, 3.45.0). Every value changes gameplay, so every value is a server setting (rule 9); each one is
  * clamped again when it is read, so a hand-edited file cannot go past a bound. {@code enabled = false} restores the game as it was before the feature: no core drops, no core works, a form in progress ends.
  * The numbers of the four wills themselves (costs, strain, cooldowns, stat bonuses) live in {@code data/anime_multiverse/beast_will/*.json}; the scales here multiply them all at once.
  */

@@ -5,7 +5,7 @@ Owner report: hero weapons and vassal weapons dealt about 10 000 damage from the
 ## Cause
 Four raises stacked from level 0: the hero weapon buff (x4, x1.5 more for the four Legendary weapons), the anime factor (x2), and the 3.74.0 power raise (x25 for Seven Star / Vassal weapons, x37.5 for the Legendary four). Only the anime factor grew with the weapon's level.
 
-## Fix (server settings in `nusmp-power-server.toml`, section `[power]`)
+## Fix (server settings in `nusmp/nusmp-power-server.toml`, section `[power]`)
 - `levelRamp` (default true): the power raise now grows with the weapon's level. `false` gives the old behaviour exactly (full raise at level 0).
 - `levelStartShare` (default 0.05): the share of the raise's extra a level-0 weapon has; it rises in a straight line to all of it at level 100. `PowerRules.ramp`.
 

@@ -68,7 +68,7 @@ nothing else of the draw code. If both deck relics are worn at once their disks 
   bad red and purple), DISSOLVE (the card fades, sparks of the mod's own particles, `Fx.burst` with `FxThemes.RELIC_WAVE_30`, through the client particle budget). The card is a **thin box** (back, face,
   gold rim strips) on the atlas `textures/particle/deck_summon.png` (22 faces drawn from the alignment colours and a motif, a back, a rim, a streak, a ring, a column), never a picture floating in the air.
   The server only sends the drawn card number, its zone and alignment in the seed of **one effect packet per card** through `VfxSpawn` (the per-tick effect budget, range 96). Option
-  `deck.summonEffect` in `nusmp-deck-summon-client.toml` (client, default true). Clock and geometry are pure (`vfx/deck/DeckSummonTimeline`, `DeckSummonGeometry`, `DeckSummonTimelineTest`),
+  `deck.summonEffect` in `nusmp/nusmp-deck-summon-client.toml` (client, default true). Clock and geometry are pure (`vfx/deck/DeckSummonTimeline`, `DeckSummonGeometry`, `DeckSummonTimelineTest`),
   vertex budget 240 per summon. Self-test `visual.deck_summon`.
 
 ## NEW / REPLACED / KEPT (rule 5)

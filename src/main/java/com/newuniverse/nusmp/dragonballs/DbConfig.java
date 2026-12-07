@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 import java.util.List;
 
 /**
- * Server config of the Dragon Balls: {@code serverconfig/nusmp-dragonballs-server.toml}. Every setting changes gameplay, so every one is a SERVER setting. Reads go through the small accessors below,
+ * Server config of the Dragon Balls: {@code serverconfig/nusmp/nusmp-dragonballs-server.toml}. Every setting changes gameplay, so every one is a SERVER setting. Reads go through the small accessors below,
  * which answer the default while the config is not loaded (a self-test or a unit test), so nothing ever throws. Ranges are the caps the rules allow ({@link DbRules}, {@link WishRules}).
  */
 public final class DbConfig {

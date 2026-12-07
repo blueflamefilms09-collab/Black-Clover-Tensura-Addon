@@ -8,7 +8,7 @@ Built from the owner's blueprint `berserk_of_gluttony_x_tensura_addon_implementa
 
 | | what |
 |---|---|
-| NEW | everything about the sword: package `greed/` (rules, saved data `nusmp_greed`, attachment `greed`, components `greed_owner`, `greed_token`, 8 items `black_sword_greed`, `_bow`, `_scythe`, `_shield`, `_staff`, `_gauntlets`, `_spear`, `_dual_blades`, the skill `anime_multiverse:lord_of_gluttonous_greed` and its icon, the key `R` (form switch), the HUD layer `greed_hud`, the command `/multiverse greed ...`, the server config `nusmp-greed-server.toml`, 8 Better Combat / engraving rows, the Blender models, the lang keys |
+| NEW | everything about the sword: package `greed/` (rules, saved data `nusmp_greed`, attachment `greed`, components `greed_owner`, `greed_token`, 8 items `black_sword_greed`, `_bow`, `_scythe`, `_shield`, `_staff`, `_gauntlets`, `_spear`, `_dual_blades`, the skill `anime_multiverse:lord_of_gluttonous_greed` and its icon, the key `R` (form switch), the HUD layer `greed_hud`, the command `/multiverse greed ...`, the server config `nusmp/nusmp-greed-server.toml`, 8 Better Combat / engraving rows, the Blender models, the lang keys |
 | REPLACED | nothing |
 | KEPT | everything else. Shared files only got appended lines: `NUSMP` (boot + client init), `MultiverseCommands`, `NUSkills`, `WeaponRenderer`, `NUCreativeTab`, `WeaponEngravings`, `en_us.json`, weapon-class tables, the grip golden, `smoke.yml` |
 

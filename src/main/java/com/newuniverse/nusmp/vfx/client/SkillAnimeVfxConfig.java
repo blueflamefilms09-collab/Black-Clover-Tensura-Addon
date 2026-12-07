@@ -9,7 +9,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * VFX wave 3: {@code skills.classicVfx} in {@code config/nusmp-skill-anime-vfx-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the Unique / Ultimate skills (Gate of
+ * VFX wave 3: {@code skills.classicVfx} in {@code config/nusmp/nusmp-skill-anime-vfx-client.toml} (a CLIENT config: it only changes how things look). Off (the default): the Unique / Ultimate skills (Gate of
  * Babylon, Firebolt, Argonaut, Wynn Fimbulvetr, Hestia, Freya, All Fiction, ...) draw their anime shapes (SkillAnimeLayer) on top of the old effects. On: the layer draws nothing, so only the
  * effects of 3.98.0 are seen. The value is mirrored into the pure {@link SkillAnimeVfx} switch when the file loads or reloads; the dedicated server never registers this config.
  */

@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the one call that wires the custom particle library into the mod (one line in {@code NUSMP}): the particle types on the registry, the server config
- * {@code nusmp-particles-server.toml}, the copy of both config files into {@link FxConfig}'s fast fields (when a file loads or changes), the {@code /multiverse particles} command and the CI
+ * {@code nusmp/nusmp-particles-server.toml}, the copy of both config files into {@link FxConfig}'s fast fields (when a file loads or changes), the {@code /multiverse particles} command and the CI
  * self-test {@code particles.custom}. The client half (the client config file and the particle providers) is {@code client.particle.fx.FxClient}, called from the client block of the
  * constructor.
  */

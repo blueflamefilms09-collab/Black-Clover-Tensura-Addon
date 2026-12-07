@@ -1,7 +1,7 @@
 # Boss Cores: cores from the deep bosses and four armour families
 
 Owner request: from about floor 250 on, every Decennial boss drops a core; four armour families are crafted from the cores (HP and resistance, weapon damage, ability regeneration, progression).
-Code: `labyrinth/mega/cores/`. Config: `nusmp-boss-cores-server.toml` (SERVER). Assets: `python3 -B tools/gen_boss_core_assets.py`. CI self-tests: prefix `cores.`.
+Code: `labyrinth/mega/cores/`. Config: `nusmp/nusmp-boss-cores-server.toml` (SERVER). Assets: `python3 -B tools/gen_boss_core_assets.py`. CI self-tests: prefix `cores.`.
 
 Everything here is NEW (no existing item, recipe or boss drop was replaced or changed; the relic drop of `DecennialRewards` and the loot armour are untouched). Nothing was run in a game.
 

@@ -58,8 +58,8 @@ refuses its arts); it drains 1.5 per second (3x faster when the weapon is stowed
 
 ## Settings
 
-Server (`nusmp-lords-server.toml`): `lordsEnabled` (false restores the old soul-bound-by-carrier items), `burden`, `inactivityRelease` (14 days), `hungerOfTheBlade`, `themedVfx`, `damagePercent`,
-`burdenPercent`, `masteryPercent`. Client (`nusmp-lords-vfx-client.toml`): `classicVfx` (old particles instead of the new effects), `classicModels` (old meshes), `statusMasteryBar` (the bar in the status menu).
+Server (`nusmp/nusmp-lords-server.toml`): `lordsEnabled` (false restores the old soul-bound-by-carrier items), `burden`, `inactivityRelease` (14 days), `hungerOfTheBlade`, `themedVfx`, `damagePercent`,
+`burdenPercent`, `masteryPercent`. Client (`nusmp/nusmp-lords-vfx-client.toml`): `classicVfx` (old particles instead of the new effects), `classicModels` (old meshes), `statusMasteryBar` (the bar in the status menu).
 
 ## Worst-case cost (rule 11)
 

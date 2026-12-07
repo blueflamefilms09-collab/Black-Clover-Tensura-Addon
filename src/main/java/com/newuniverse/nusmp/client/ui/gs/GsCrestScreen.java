@@ -19,7 +19,7 @@ import org.lwjgl.glfw.GLFW;
 /**
  * The crest move screen: drag the alert crest to where you want it, then Save (or Enter); Reset puts it back in the top-right corner; Test notice
  * shows a sample notice beside it. Opened by the client command {@code /nusmp_gui_crest} or the "Alert crest" button of the GUI Size screen.
- * Client only: the place goes into {@code nusmp-ui-client.toml} ({@code ui.greatSpirit.noticePos}) and nothing is sent to the server. The crest is
+ * Client only: the place goes into {@code nusmp/nusmp-ui-client.toml} ({@code ui.greatSpirit.noticePos}) and nothing is sent to the server. The crest is
  * kept fully on screen at every moment ({@link GsCrestPos}).
  */
 public final class GsCrestScreen extends Screen {

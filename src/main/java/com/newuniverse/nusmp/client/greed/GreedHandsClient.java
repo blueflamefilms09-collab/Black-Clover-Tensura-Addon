@@ -28,7 +28,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * draws the second one, the other hand's: in third person a render layer on every player ({@link TwinHandsLayer}, seen by other players too: the main-hand stack is synced by the game), in first person the
  * off-hand's own hand draw ({@link RenderHandEvent} fires for an empty off hand too) with vanilla's own arm and swing transforms. It draws only while the main hand holds one of the two forms and the off hand is
  * EMPTY (a held item there is never covered), and only for the stack the game already syncs: no packet, no state, no allocation per frame (a layer, one item draw). The client setting {@code classicHands}
- * ({@code nusmp-greed-client.toml}) restores the old looks (one mesh, one draw). Looks only: the second blow is the server's ({@code GreedForms#offBlow}). Not seen in a running game by its author (see the doc).
+ * ({@code nusmp/nusmp-greed-client.toml}) restores the old looks (one mesh, one draw). Looks only: the second blow is the server's ({@code GreedForms#offBlow}). Not seen in a running game by its author (see the doc).
  */
 public final class GreedHandsClient {
     private GreedHandsClient() {}

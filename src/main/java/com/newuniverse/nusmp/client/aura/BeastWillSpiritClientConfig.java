@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the CLIENT config of the remade Beast Will spirits ({@code config/nusmp-beastwill-spirit-client.toml}): {@code beastwill.classicSpirits} (default false) draws the old animal spirits instead of
+ * Why: the CLIENT config of the remade Beast Will spirits ({@code config/nusmp/nusmp-beastwill-spirit-client.toml}): {@code beastwill.classicSpirits} (default false) draws the old animal spirits instead of
  * the remade forms. A look-only setting: nothing on the server depends on it. The value is copied into {@link BeastWillSpiritOptions} when the config loads or reloads.
  */
 public final class BeastWillSpiritClientConfig {

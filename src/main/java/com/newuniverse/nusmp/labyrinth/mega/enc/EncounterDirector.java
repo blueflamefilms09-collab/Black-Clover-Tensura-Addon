@@ -846,7 +846,7 @@ public final class EncounterDirector {
     private static void gatesInner(ServerLevel level, ServerPlayer player, List<? extends ServerPlayer> party, List<EncGates.Gate> g) {
         long now = level.getGameTime();
         int every = EncConfig.get(EncConfig.ROLL_EVERY);
-        g.add(EncConfig.get(EncConfig.ENABLED) ? EncGates.pass("switch enc.enabled", "true") : EncGates.block("switch enc.enabled", "false: the Dungeon Master is switched off in nusmp-labyrinth-mega-enc-server.toml"));
+        g.add(EncConfig.get(EncConfig.ENABLED) ? EncGates.pass("switch enc.enabled", "true") : EncGates.block("switch enc.enabled", "false: the Dungeon Master is switched off in nusmp/nusmp-labyrinth-mega-enc-server.toml"));
         if (ticksSeen == 0L) g.add(EncGates.block("tick handler", "it has never run in this session (is the Mega-Dungeon dimension loaded, EncRegistry.register called?)"));
         else if (now - lastTickAt > 40L) g.add(EncGates.block("tick handler", "last ran " + EncGates.duration(now - lastTickAt) + " ago (" + ticksSeen + " ticks seen)"));
         else g.add(EncGates.pass("tick handler", ticksSeen + " ticks seen, a pass for a party every " + every + " ticks (" + (every - (int) (level.getServer().getTickCount() % every)) + " ticks to the next), last pass "

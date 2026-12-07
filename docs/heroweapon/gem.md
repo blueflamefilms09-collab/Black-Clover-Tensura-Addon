@@ -113,7 +113,7 @@ The table is `GemRecipes.java`; edit it and run `python3 -B tools/heroweapon/gen
 them, so a crafted gem does nothing for a survival player; a player who crafts one is told so at once (`GemEvents.onCrafted`). To remove the recipes themselves, override
 `data/anime_multiverse/recipe/calling_gem.json`, `gem_fragment.json` and `vassal_seal_*.json` in a data pack.
 
-## 5. Config (`nusmp-heroweapon-gem-server.toml`, section `[gem]`; plain `define` / `defineInRange`, read through `GemConfig.get`)
+## 5. Config (`nusmp/nusmp-heroweapon-gem-server.toml`, section `[gem]`; plain `define` / `defineInRange`, read through `GemConfig.get`)
 
 | key | default | range | meaning |
 |---|---|---|---|
@@ -208,7 +208,7 @@ seven ways of making the registry reader less strict).
 3. Break it on purpose: step three blocks away, let go early, stand under a roof, take a hit: each ends the ritual with its own line and keeps the gem.
 4. Two players, one Holy gem each, the same moment: they get different Legendary Weapons, and the third gem is told "The legendary weapons have already chosen their heroes."
    once all four are held. `/multiverse hero gem holders` lists who holds what.
-5. Set `recipes = false` in `nusmp-heroweapon-gem-server.toml` and use a crafted gem as a non-operator in survival: "The gem is silent. This server has closed the Choosing".
+5. Set `recipes = false` in `nusmp/nusmp-heroweapon-gem-server.toml` and use a crafted gem as a non-operator in survival: "The gem is silent. This server has closed the Choosing".
 6. `/multiverse mega selftest` must show `hero.gem` and `hero.gem.ritual` as OK.
 
 ## 4.37.2: the Holy Calling Gem is a dungeon drop only

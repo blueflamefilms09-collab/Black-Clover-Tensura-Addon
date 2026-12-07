@@ -302,7 +302,7 @@ Sync with `RivenStatePayload` (phase, hp fraction, cast id, charge). Do not poll
 
 ## Config
 
-`config/nusmp-riven.toml`
+`config/nusmp/nusmp-riven.toml`
 
 - `enableResearch` default false
 - `researchEndpoint` default empty

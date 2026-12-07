@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: every number a server owner may want to tune for Song Magic (how loud counts as singing, how often a pulse fires, how far it
  * reaches, whether the key stands in for a missing microphone) lives here as plain config values, so nothing is hard-wired into the
- * voice or spell code. File: nusmp-song-server.toml (register {@link #SPEC} as a SERVER config).
+ * voice or spell code. File: nusmp/nusmp-song-server.toml (register {@link #SPEC} as a SERVER config).
  */
 public final class SongConfig {
     public static final ModConfigSpec SPEC;

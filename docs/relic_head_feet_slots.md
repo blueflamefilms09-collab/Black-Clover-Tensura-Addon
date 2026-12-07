@@ -13,7 +13,7 @@ Owner request ("they don't show anyway ... move them"): the armour-slot head and
 | (client side) | The client does not predict the vanilla armour swap for a head / feet relic the server redirects, so its armour slot never shows a helmet the server did not give. |
 | A head / feet relic sits in its Curios slot | The relic works like any worn relic, and it adds the **armour points and toughness its armour form had** (`RelicDef.armorDefence`, `armorToughness`) as ordinary attribute modifiers, so nothing is lost by moving. |
 
-Setting (SERVER): `relics.headFeetInCurios` in `nusmp-relicpower-server.toml`, `true` by default. `false` restores the 3.11 behaviour exactly (right-click puts them on as armour, nothing is moved).
+Setting (SERVER): `relics.headFeetInCurios` in `nusmp/nusmp-relicpower-server.toml`, `true` by default. `false` restores the 3.11 behaviour exactly (right-click puts them on as armour, nothing is moved).
 
 ## Worst-case cost (CLAUDE.md rule 11)
 

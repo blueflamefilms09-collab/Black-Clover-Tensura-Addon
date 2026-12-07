@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * 3.20.0: {@code visual.herculesModels} in {@code config/nusmp-hercules-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Hercules ultimate draws its real 3D models (the Titan's hand
+ * 3.20.0: {@code visual.herculesModels} in {@code config/nusmp/nusmp-hercules-client.toml} (a CLIENT config: it only changes how things look). On (the default): the Hercules ultimate draws its real 3D models (the Titan's hand
  * and the fist, the hurled boulder, the rock chunks, the laurel crown and ring). Off: exactly what 3.19.0 drew (the flat sprites). The value is mirrored into the pure {@link HerculesModels} switch when the file
  * loads or reloads, the same way {@link FlatPropsConfig} does; the dedicated server never registers this config.
  */

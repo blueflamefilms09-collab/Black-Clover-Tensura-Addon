@@ -71,8 +71,8 @@ Adding another companion is one `Profile` record, one egg, and the lang lines un
 
 ## Settings
 
-Server `nusmp-companions-server.toml` (`[companions]`): `enabled` (true), `maxFollowersPerPlayer` (2, 1..6), `travel` (true), `pouchUse` (true), `bubbles` (true).
-Client `nusmp-companions-client.toml`: `bubbles` (true). Lang fragment: `tools/lang/companions.json` (to be merged into `en_us.json`).
+Server `nusmp/nusmp-companions-server.toml` (`[companions]`): `enabled` (true), `maxFollowersPerPlayer` (2, 1..6), `travel` (true), `pouchUse` (true), `bubbles` (true).
+Client `nusmp/nusmp-companions-client.toml`: `bubbles` (true). Lang fragment: `tools/lang/companions.json` (to be merged into `en_us.json`).
 
 ## Voices
 

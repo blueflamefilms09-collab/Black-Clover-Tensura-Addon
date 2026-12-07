@@ -11,7 +11,7 @@ Owner request: "all the bosses in my mod should actually have worthwhile boss dr
   (the killer when nobody's damage was seen). While it exists, the next kill pays that top fighter an **Echo** of it instead (a fading copy that cannot be equipped, only absorbed for a strong long boon), and the other fighters
   roll for an echo too (15 to 20 percent). If the one-of-one is lost or destroyed, the God of Order's ledger lets a later kill make it again.
 * **A group is paid as a group**: up to five fighters (everybody who dealt at least 2 percent of the boss's health, plus the killer, plus the fighters a Zogratis boss itself recorded). Each rolls their own rows.
-* **One setting** switches it all off: `bossDrops.worthwhile` in `nusmp-bossdrops2-server.toml` (default true). False gives exactly the drops of today.
+* **One setting** switches it all off: `bossDrops.worthwhile` in `nusmp/nusmp-bossdrops2-server.toml` (default true). False gives exactly the drops of today.
 
 ## 2. NEW / REPLACED / KEPT (rule 5)
 
@@ -19,7 +19,7 @@ Owner request: "all the bosses in my mod should actually have worthwhile boss dr
 | --- | --- |
 | NEW | `bossdrops2/` (13 classes), the 55 data tables `data/anime_multiverse/boss_signature/<entity path>.json` (54 bosses plus `default`), the two items `boss_signature` (one item, the boss lives in the stack) and `boss_echo`, 55 icons and models, 195 lang keys, the command `/multiverse bossdrops list|where|give`, the setting `bossDrops.worthwhile`, the self-tests `bossdrops2.tables|items|pay|unique`. |
 | REPLACED | Nothing. No boss, drop, item, texture, model, effect or recipe was removed or changed. |
-| KEPT | Every old drop: the Canon Grimoire (`CharterEvents`), the 23 trophies, coins and Lucifero's armour (`bossdrops/`, killer only, its own `nusmp-bossdrops-server.toml`), Goku's / Kakashi's / Light's / the tier bosses' own drops, the Floor Warden's loot table, the dungeon relic and Boss Core rewards. The new rows are paid ON TOP, by a separate hook. No boss entity class was edited (a test pins it), including `GokuBoss` and `ZogratisBoss`. |
+| KEPT | Every old drop: the Canon Grimoire (`CharterEvents`), the 23 trophies, coins and Lucifero's armour (`bossdrops/`, killer only, its own `nusmp/nusmp-bossdrops-server.toml`), Goku's / Kakashi's / Light's / the tier bosses' own drops, the Floor Warden's loot table, the dungeon relic and Boss Core rewards. The new rows are paid ON TOP, by a separate hook. No boss entity class was edited (a test pins it), including `GokuBoss` and `ZogratisBoss`. |
 
 New or replacement was checked per boss against the audit: all 54 are additions (nothing in the mod was a "signature drop" or a boss one-of-one before). The 22 bosses that already pay a trophy keep it and get the signature next to it.
 
@@ -48,7 +48,7 @@ and puts a destroyed one back into the loot pool. This change adds no second sto
 
 ## 5. The setting
 
-`nusmp-bossdrops2-server.toml` (a SERVER config, because it changes gameplay):
+`nusmp/nusmp-bossdrops2-server.toml` (a SERVER config, because it changes gameplay):
 
 ```
 [bossDrops]

@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Mega-Dungeon core, {@code world/serverconfig/nusmp-labyrinth-mega-server.toml}, section {@code [mega]}. A separate
+ * Why: server config of the Mega-Dungeon core, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-server.toml}, section {@code [mega]}. A separate
  * spec (the pattern of {@link com.newuniverse.nusmp.labyrinth.LabyrinthConfig} and {@code DndConfig}). Only plain {@code define} /
  * {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading). Until 1.58.0 it also held
  * {@code layout} (Mega-Dungeon or the 1.35.0 Spire) and {@code legacyGates} (may the old Dungeon Gate arches and Maws lead in); the Mega-Dungeon is the

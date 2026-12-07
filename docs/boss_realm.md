@@ -29,7 +29,7 @@ The root cause could not be proven to be one single line; this is stated plainly
 ## NEW / REPLACED / KEPT
 
 NEW
-- `arc/realm/BossRealmRules` (pure rules), `BossRealmConfig` (`nusmp-boss-realm-server.toml`), `BossRealm` (doors, clocks, once-a-second pass, login / death / stop listeners), `BossRealmSelfTests`.
+- `arc/realm/BossRealmRules` (pure rules), `BossRealmConfig` (`nusmp/nusmp-boss-realm-server.toml`), `BossRealm` (doors, clocks, once-a-second pass, login / death / stop listeners), `BossRealmSelfTests`.
 - `arc/arena/SevenSeasIsleShape` (Sinbad: a palm island with a gold-runed dais in a sea of light-blue concrete, prismarine wave rings, sea-lantern lamps, seven dark-prismarine pillars, a prismarine-brick sea wall), `TournamentGroundsShape` (Goku: a raised white quartz ring on a tiled apron in a red wasteland with craters, rubble, six spires and a terracotta cliff), `RealmShapes` (their own registry).
 - Tests: `BossRealmRulesTest`, `BossRealmSourceScanTest`; self-test keys `boss.realm.rules`, `boss.realm.shapes`, `boss.realm.door`.
 
@@ -50,7 +50,7 @@ KEPT
 - `returnSeconds` (45) after a fight ends (won, withdrawn, timed out) the people still in the arena are carried back to where they stood. A player who logs in inside a realm arena is carried home at once. A player who dies there respawns in the world and the saved way back is dropped. Items dropped in the arena stay for the vanilla 5 minutes; the arena can be re-entered meanwhile (a resting arena is not refused).
 - A boss below the floor (y under the arena floor minus 12) is put back on its spot.
 
-## Settings (`nusmp-boss-realm-server.toml`, server config)
+## Settings (`nusmp/nusmp-boss-realm-server.toml`, server config)
 
 | Setting | Default | Range |
 |---|---|---|

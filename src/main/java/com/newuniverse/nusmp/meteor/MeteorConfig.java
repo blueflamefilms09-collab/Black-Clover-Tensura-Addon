@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.meteor;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config of the shared meteor: {@code serverconfig/nusmp-meteor-server.toml} (docs/meteor_fall.md). These change the game (what falls and when it lands), so they are SERVER settings.
+ * Server config of the shared meteor: {@code serverconfig/nusmp/nusmp-meteor-server.toml} (docs/meteor_fall.md). These change the game (what falls and when it lands), so they are SERVER settings.
  * {@code realMeteors = false} restores every ability that was wired to the meteor to exactly what it did before. Reads fall back to the defaults before the config is loaded.
  */
 public final class MeteorConfig {

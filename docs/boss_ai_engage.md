@@ -58,7 +58,7 @@ NEW (all behind `bossRules.aggroOnSight`, default true; false = the old behaviou
 * `ZogratisBoss`: chase fallback. `lastCast` is the tick of the last move started. When the move chooser returns nothing and 80 ticks (4 seconds) have passed, the band becomes 1.5 to
   3.5 blocks: the boss walks up and uses its plain blow instead of waiting. When a path to the target cannot be made, the boss walks straight at it (move control).
 * `BossAiSelfTests` (keys `bossai.goals`, `bossai.engage`), registered in `BossHooks`.
-* Settings (SERVER, `nusmp-boss-rules-server.toml`, section `bossRules`): `aggroOnSight` (true) and `aggroRange` (32, range 8 to 96).
+* Settings (SERVER, `nusmp/nusmp-boss-rules-server.toml`, section `bossRules`): `aggroOnSight` (true) and `aggroRange` (32, range 8 to 96).
 
 CHANGED (old stays, new next to it): `Floor Warden`, `Labyrinth Guardian`, legacy Zagred, Charybdis Spawn add the engage goal first; their look goals are the new stand-down versions.
 Nothing was removed: `NearestAttackableTargetGoal`, `HurtByTargetGoal`, `Positioning`, every move list and the old priorities all stay; the look goals keep priorities 7 and 8.

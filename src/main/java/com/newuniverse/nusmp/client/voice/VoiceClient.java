@@ -21,7 +21,7 @@ public final class VoiceClient {
 
     private static SoundInstance current;
 
-    /** Client block of the mod class: registers {@code nusmp-voice-client.toml}. */
+    /** Client block of the mod class: registers {@code nusmp/nusmp-voice-client.toml}. */
     public static void init(ModContainer container) {
         container.registerConfig(ModConfig.Type.CLIENT, VoiceClientConfig.SPEC, "nusmp/nusmp-voice-client.toml");
     }

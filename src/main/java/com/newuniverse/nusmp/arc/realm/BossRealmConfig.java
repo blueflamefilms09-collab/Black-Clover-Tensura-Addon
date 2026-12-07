@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.realm;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the settings of the boss realm, {@code nusmp-boss-realm-server.toml}, section {@code [bossRealm]}. They all change gameplay, so they are SERVER settings (rule 9), every one is a plain
+ * Why: the settings of the boss realm, {@code nusmp/nusmp-boss-realm-server.toml}, section {@code [bossRealm]}. They all change gameplay, so they are SERVER settings (rule 9), every one is a plain
  * {@code define} / {@code defineInRange} (a list-validated value throws while the server is loading) with a hard range, and every reader goes through {@link #get}, which answers the default while
  * the spec is not loaded yet. {@code enabled = false} restores the old behaviour exactly: a boss is made where the door is (egg, command) and the story arenas keep their old shapes.
  */

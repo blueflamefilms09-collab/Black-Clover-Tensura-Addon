@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the Gnome (the Earth Spirit, docs/magic/gnome.md) exists as a companion and a stone giant ({@code magic.gnome}, default true; false = no Gnome link, every earth
  * page is cast the old way and the old Earth spirit body is all there is), and how many of them may stand in the world at once. These change gameplay, so they are SERVER settings. File:
- * nusmp-gnome-server.toml (registered by {@link GnomeBoot}).
+ * nusmp/nusmp-gnome-server.toml (registered by {@link GnomeBoot}).
  */
 public final class GnomeConfig {
     public static final ModConfigSpec SPEC;

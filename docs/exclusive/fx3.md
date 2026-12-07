@@ -23,7 +23,7 @@ Change (REPLACEMENT of the toggle, old behaviour kept behind `butoh.passive=fals
 - Client (`client/butoh/DanceClient`): the dance clip is not played while an item is in use (the clip is taken off, put back afterwards) and not while a
   page's own one-shot cast clip plays (`CastAnimClient.oneShotActive`, new accessor): the cast animation wins and the dance loop, kept as the clip to return
   to, resumes. Move changes during a cast are picked up the tick the cast clip ends.
-- New config (`nusmp-butoh-server.toml`, section butoh): `passive` (true), `idleDrainFactor` (0.5), `restartShare` (0.15).
+- New config (`nusmp/nusmp-butoh-server.toml`, section butoh): `passive` (true), `idleDrainFactor` (0.5), `restartShare` (0.15).
 - Tests: `DancePassiveTest` (8).
 
 ## 2. Rouge rests on the HEAD again, and can be named
@@ -46,7 +46,7 @@ and `bodyDrawn` are opposites (tested). The first 8 ticks of resting the entity 
   Sneak + empty hand right click opens nothing (not handled, falls to `Mob.interact`, which does nothing for her). Because the head cat is hard to aim at,
   `RougeNameEvents.onUseNameTag`: look straight up (pitch -60 or higher) and use a named name tag in the air to name her. Lead line below.
 - Kept: fate events, mana cost, tap, hop, unravel, `thread.rougeEntity` switch, RougeCat payload and all old classes.
-- New config (`nusmp-thread-server.toml`): `thread.rougeOnHead` (true).
+- New config (`nusmp/nusmp-thread-server.toml`): `thread.rougeOnHead` (true).
 - Tests: `RougePerchTest` (4). Unverified in game: the exact look of the entity-to-layer hand-over, and the pick box with a name tag in hand.
 
 ## 3. Soul Corpse Magic spawns nothing

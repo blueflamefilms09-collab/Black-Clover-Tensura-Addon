@@ -17,7 +17,7 @@ on `NUItems.ITEMS`). It does, in this order, and nothing else needs wiring:
 2. `ArcEntities.init(modBus)`: the boss types, the NPC type, their attributes.
 3. `ArcItems.init(modBus)`: the data component `anime_multiverse:arc_character` (item `anime_multiverse:arc_spawn_egg` registers on `NUItems.ITEMS` when the class loads).
 4. `ArcStory.init(modBus)`: the story attachment, then for every boss: the boss registry entry, the buff row, the Charter row and item; and the defeat listener.
-5. `registerConfig(SERVER, ArcConfig.SPEC, "nusmp-arc-server.toml")`: the config registers itself, there is no separate line for it.
+5. `registerConfig(SERVER, ArcConfig.SPEC, "nusmp/nusmp-arc-server.toml")`: the config registers itself, there is no separate line for it.
 6. Game-bus: the dialogue reload listener, the clear at server stop.
 7. `ArcSelfTests.register()`: the keys `arc.*`.
 
@@ -127,7 +127,7 @@ Each grimoire item needs a model and textures or it renders as the purple-and-bl
 | `story <player> reset` | 2 | forgets the story |
 | `story <player> quest <npc> <stage>` | 2 | sets a quest stage (0..9) |
 
-## 6. Config (`nusmp-arc-server.toml`, `[arc]`)
+## 6. Config (`nusmp/nusmp-arc-server.toml`, `[arc]`)
 
 `enabled` true, `storyGate` true, `npcsMortal` false, `floorBosses` true, `floorBossChance` 0.5 (0..1), `shareStoryCredit` true, `npcWanderRadius` 6 (0..32;
 0 = stands still), `talkCooldownTicks` 20 (0..600). `floorBosses`/`floorBossChance` are read by the floor-boss picker of the arcworld builder through

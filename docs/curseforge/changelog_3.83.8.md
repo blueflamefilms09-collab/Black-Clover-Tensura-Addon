@@ -3,7 +3,7 @@
 This file covers everything since the last CurseForge upload (3.54.0): 3.55.0 to 3.83.8.
 
 **New**
-- **Saiyan race** (stages 1 to 3): Battle Power with six ranks, Ki as the Tensura magicule, Ki Blast and Rapid Barrage, Ki Flight (5 tiers), Saiyan Senses, Warrior's Reflex, Battle Adaptation, Zenkai and training meters. Son Goku ultimate skill with the Kamehameha and Rock, Scissors 'N' Paper. 16 transformations (Kaio-ken to Super Saiyan 4 Limit Breaker, God, Blue, Ultra Instinct). Techniques: Ki Barrier, Instant Transmission, Spirit Bomb, Meteor Combination, Dragon Fist, God Bind, Ki Deflection, Energy Transfer. New look: battle armour, flame aura, glowing eyes, fur and tail, an animated charge-up with ray burst, tremor and wind. Commands: `/saiyan`. Settings: `nusmp-saiyan-server.toml`.
+- **Saiyan race** (stages 1 to 3): Battle Power with six ranks, Ki as the Tensura magicule, Ki Blast and Rapid Barrage, Ki Flight (5 tiers), Saiyan Senses, Warrior's Reflex, Battle Adaptation, Zenkai and training meters. Son Goku ultimate skill with the Kamehameha and Rock, Scissors 'N' Paper. 16 transformations (Kaio-ken to Super Saiyan 4 Limit Breaker, God, Blue, Ultra Instinct). Techniques: Ki Barrier, Instant Transmission, Spirit Bomb, Meteor Combination, Dragon Fist, God Bind, Ki Deflection, Energy Transfer. New look: battle armour, flame aura, glowing eyes, fur and tail, an animated charge-up with ray burst, tremor and wind. Commands: `/saiyan`. Settings: `nusmp/nusmp-saiyan-server.toml`.
 - **Fifteen Dragon Ball characters as skills**: 30 skills (Unique -> Ultimate) from Goku to Chiaotzu. `/multiverse dragonball give|list`.
 - **Adaptability**, a new toggled Unique skill: every kind of damage you take adds a stack that lowers that damage, and Severance hits can make you immune.
 - **Magic Knight system**: Mission Board (`/multiverse mission`), conduct (black stars for killing villagers or squadmates), the Star Awards Festival every 28 days, the nine squad styles of the anime, and gold stars paid automatically for finished missions.
@@ -15,7 +15,7 @@ This file covers everything since the last CurseForge upload (3.54.0): 3.55.0 to
   - Crystal of Release (craft it with a Gneiss Crystal) and `/multiverse hero abandon` let a player give up their weapon without an operator.
   - "Do you want to equip it?" with [Equip it] / [Not now].
   - Anime-strength damage and defence.
-  - A Seven Star or Vassal Weapon, a Djinn or a Beast Will phase makes you deal 25 times the damage (`nusmp-power-server.toml`).
+  - A Seven Star or Vassal Weapon, a Djinn or a Beast Will phase makes you deal 25 times the damage (`nusmp/nusmp-power-server.toml`).
   - The four Legendary Weapons always stay on top (`legendaryMargin`).
   - From 3.55.0: x4 damage, half cooldowns and costs, and the Legendary Shield throws back 75 % of every blow.
 - Black Clover bosses have 3 times the health and deal 3 times the damage (`bossRules.blackCloverStatMultiplier`, 1 = off).
@@ -27,7 +27,7 @@ This file covers everything since the last CurseForge upload (3.54.0): 3.55.0 to
 - Beast Will looks, arms, wings and heads (see New); the Nen effects.
 
 **Kept**
-- The old hero-weapon models, complete. Turn on `classicHeroWeaponModels` in `nusmp-heroweapon-client.toml` (section `models`) to draw them again. The 16x16 inventory icons, ids, grips and engravings are unchanged.
+- The old hero-weapon models, complete. Turn on `classicHeroWeaponModels` in `nusmp/nusmp-heroweapon-client.toml` (section `models`) to draw them again. The 16x16 inventory icons, ids, grips and engravings are unchanged.
 - The old 27 Beast Wills (`beastwill.classicWills`, `beastwill.classicSpirits`, `flatSpirits`), the old devil, Saiyan and Nen basics, every other item and skill, and all saves.
 
 **Fixed**

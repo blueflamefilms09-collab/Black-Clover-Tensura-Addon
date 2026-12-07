@@ -30,7 +30,7 @@ a rubble seal where the next sector is attached.
 
 ## 2. The numbers (`GuardianScaling`, `GuardConfig`)
 
-| What | Formula | Config key (file `nusmp-labyrinth-mega-guard-server.toml`, section `[guard]`) |
+| What | Formula | Config key (file `nusmp/nusmp-labyrinth-mega-guard-server.toml`, section `[guard]`) |
 |---|---|---|
 | Health | `guardianBaseHealth * (1 + threatHealthScale * (threat - 1))`, the attribute stops at 1024, the rest is a damage divisor | `guardianBaseHealth` 400 (20..5000), `threatHealthScale` 0.35 |
 | Melee damage | `14 * (1 + threatDamageScale * (threat - 1))`, at most 150 | `threatDamageScale` 0.12 |
@@ -229,7 +229,7 @@ copy of the catalog (an expansion marker one cell too low, a moved Gatekeeper ma
 
 ## 8. Integration (what the lead does; the same lines are in the builder's report)
 
-1. Config, in `NUSMP.java`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.guard.GuardConfig.SPEC, "nusmp-labyrinth-mega-guard-server.toml");`
+1. Config, in `NUSMP.java`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.guard.GuardConfig.SPEC, "nusmp/nusmp-labyrinth-mega-guard-server.toml");`
 2. Command, under `/multiverse mega`: `mega.then(com.newuniverse.nusmp.labyrinth.mega.guard.GuardCommand.command());` (the literal is `core`).
 3. The Guardian's renderer is the Warden's, in `client/labyrinth/seal/SealClient.registerRenderers`: `e.registerEntityRenderer(com.newuniverse.nusmp.labyrinth.mega.guard.GuardRegistry.GUARDIAN.get(), FloorWardenRenderer::new);`
 4. Creative tab, `LabyrinthCreative.IDS`: append `"mana_core", "guardian_altar"` after `"relic_forge"`.

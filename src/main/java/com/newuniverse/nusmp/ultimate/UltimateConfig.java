@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.ultimate;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of Ultimate Magic ({@code serverconfig/nusmp-ultimate-server.toml}). Every value changes gameplay, so every value is a server setting (rule 9); each one is clamped again by
+ * Why: the SERVER settings of Ultimate Magic ({@code serverconfig/nusmp/nusmp-ultimate-server.toml}). Every value changes gameplay, so every value is a server setting (rule 9); each one is clamped again by
  * {@link UltimateRules} when it is read, so a hand-edited file cannot go past a bound. {@code enabled = false} restores the books exactly as they were before this feature: the Ultimate pages are not
  * appended to any grimoire and a cast in progress is cancelled.
  */

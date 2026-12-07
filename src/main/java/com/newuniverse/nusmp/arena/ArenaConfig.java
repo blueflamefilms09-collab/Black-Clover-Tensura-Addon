@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner must be able to give the old free spawning of Lucius back, and to set how long the arena rests after he falls, without
- * touching code. Own spec file ({@code nusmp-lucius-arena-server.toml}, SERVER); the lead registers it with
+ * touching code. Own spec file ({@code nusmp/nusmp-lucius-arena-server.toml}, SERVER); the lead registers it with
  * {@code modContainer.registerConfig(ModConfig.Type.SERVER, ArenaConfig.SPEC, "nusmp/nusmp-lucius-arena-server.toml")}. Plain
  * {@code define}/{@code defineInRange} only. Reads fall back to the defaults before the config is loaded, so the gate holds from the first tick.
  */

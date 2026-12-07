@@ -20,7 +20,7 @@ So a Star mage of any other kingdom, or with the basic grimoire, only ever got *
 
 ## 2. What changed
 
-* New pure class `star/StarAccess` and server setting **`star.vfxForAll`** (`nusmp-star-server.toml`, default **true**).
+* New pure class `star/StarAccess` and server setting **`star.vfxForAll`** (`nusmp/nusmp-star-server.toml`, default **true**).
 * With it on, the pages that were heir-only open for **every** Star grimoire by the ordinary mastery order (rank, race and mastery rules of the book are unchanged), whatever the kingdom cover, character or none, basic grimoire included: **Quartile Scutum, Quartile Hasta, the Quartile Flagellum whip, Quintile: Atrum Scutum / Hasta / Flagellum.**
 * **Stays heir-only (whatever the setting): Black Neverland**, with its gate text and its canon gate (Sylph bond + anti-magic source, `star.neverlandCanonGate`). So the dome (`STAR_DOME`) is still the heir's picture; see the decisions.
 * The heir keeps what only the heir had besides the pages: the 8th star (`maxPerHeir`), the 1.15 Hasta damage (the old code passed `true` because only heirs got there; it now asks `StarGame.isHeir`, so a non-heir gets the plain number), the halved chance to break to Anti-Magic.

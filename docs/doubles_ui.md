@@ -40,12 +40,12 @@ KEPT: Real Double spell, its cost, 1-3 doubles, the 60 s life, the old save keys
 
 ## Settings
 
-Client file `nusmp-doubles-ui-client.toml` (looks only):
+Client file `nusmp/nusmp-doubles-ui-client.toml` (looks only):
 - `doublesUi.doublesStackedUi` (default **true**): `false` = the old screen, where nothing is drawn for the doubles. The keys still work.
 - `doublesUi.maxRows` (default 4, 1 to 16): cards shown before "+N more".
 - `doublesUi.showDistance` (default true).
 
-Server file `nusmp-doubles-ui-server.toml` (gameplay):
+Server file `nusmp/nusmp-doubles-ui-server.toml` (gameplay):
 - `doublesUi.enabled` (default true): `false` = no roster packets and no selection (the old game).
 - `doublesUi.selectedDoubleTrades` (default true): `false` = a sneak-cast always trades with the nearest double.
 - `doublesUi.selectGapMillis` (default 100): least time between two selection requests of one player.

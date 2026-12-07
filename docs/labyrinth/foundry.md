@@ -87,7 +87,7 @@ hash of the kit sources and the class, so a roster edit only rebuilds what chang
 | turf wars | `FoundryGoals.RivalGoal` | with no player within 12 blocks a mob goes for the nearest mob of a rival faction (`FactionRegistry.rivals`); the eco package is not edited (its membership is per entity TYPE, and there is one type) |
 | Dungeon Master | `FoundryEncounters` + four one-line calls in `EncounterDirector` and `EncounterSpawner` | each monster of a resolved encounter entry becomes, with the config weight (default 60 percent), a foundry mob of the FLOOR's tier and the sector's ROAD (Holy sectors give Holy mobs, Abyssal sectors Abyssal ones), preferring the faction the room or entry asked for (x4) and the factions the region's theme likes (`themeWeights`); the cost is the mob's health in weak-monster equivalents, so the budget still limits the headcount; everything else (40 percent of spawns) comes from the old tables unchanged |
 | client | `client/labyrinth/foundry/FoundryRenderer`, `FoundryIndex`, `FoundryClient` | ONE renderer: `ZogratisPose` clock, `GeoDraw`, the arc stride maths; the `GeoSpec` is built from the mob's own model and texture and the CLASS's animation file (a record, no engine change); glow brightens with the tier |
-| config | `FoundryConfig`: `nusmp-labyrinth-mega-foundry-server.toml` | `enabled`, `weight` (0-100), `abilities`, `factionWars`, `warScanTicks`, `extraDrops`, `minionCap`, `healthMultiplier`, `damageMultiplier` |
+| config | `FoundryConfig`: `nusmp/nusmp-labyrinth-mega-foundry-server.toml` | `enabled`, `weight` (0-100), `abilities`, `factionWars`, `warScanTicks`, `extraDrops`, `minionCap`, `healthMultiplier`, `damageMultiplier` |
 | command | `/multiverse mega foundry` | `list [holy\|abyssal [tier]]`, `spawn <id>`, `count`, `verify` (200 + 200, 40 per tier, sources, abilities); permission 2 |
 
 ## 5. Tests
@@ -103,7 +103,7 @@ hash of the kit sources and the class, so a roster edit only rebuilds what chang
 
 * `MegaSystem.java`: `FoundryRegistry.init(modBus)` after the rift init, `FoundryRegistry.register(bus)` after the rift register.
 * `MegaCommands.java`: `mega.then(...foundry.FoundryRegistry.command());`
-* `NUSMP.java`: `registerConfig(SERVER, FoundryConfig.SPEC, "nusmp-labyrinth-mega-foundry-server.toml")` next to the rift line.
+* `NUSMP.java`: `registerConfig(SERVER, FoundryConfig.SPEC, "nusmp/nusmp-labyrinth-mega-foundry-server.toml")` next to the rift line.
 * `client/labyrinth/LabyrinthClient.java`: `FoundryClient.init(modBus);`
 * `enc/EncounterDirector.java` (3 lines + an import) and `enc/EncounterSpawner.java` (1 line + an import): the Foundry glue.
 * Lang keys: `tools/foundry/lang_fragment.json` (the code uses `translatableWithFallback`, so nothing is needed to run).

@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: how often the server may speak to one player is a rule of the game on a server (a quest-heavy fight must not turn into a stream of lines), so it is a SERVER config
- * ({@code nusmp-voice-server.toml}, section {@code [voice]}): {@code maxPerSecond} is the most lines one player is sent in a second (0 = the server sends no spoken lines at all),
+ * ({@code nusmp/nusmp-voice-server.toml}, section {@code [voice]}): {@code maxPerSecond} is the most lines one player is sent in a second (0 = the server sends no spoken lines at all),
  * {@code lineCooldownSeconds} the time before the same line can be sent to the same player again, and {@code range} how far from the speaker a nearby player still hears it. Whether a
  * player wants to HEAR the lines is a taste and lives in the client config ({@code client/voice/VoiceClientConfig}). Every reader answers its default while the config is not loaded.
  */

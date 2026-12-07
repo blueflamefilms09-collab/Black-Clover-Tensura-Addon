@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.skilltree.shop;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Black Market, {@code nusmp-skilltree-shop-server.toml}, section {@code [shop]}. The economy is data (the price table and the stock file), but a
+ * Why: server config of the Black Market, {@code nusmp/nusmp-skilltree-shop-server.toml}, section {@code [shop]}. The economy is data (the price table and the stock file), but a
  * server owner also needs a few blunt levers that do not require editing a datapack: switch the shop off, make the market turn over faster or slower, make everything dearer or
  * cheaper in one number, make the witch pay more or less for goods, and cap how many books one player can buy in a day so a single rich player cannot empty a shelf. It is its own file
  * (not more keys in the core's config) because the shop is a separate system with a separate builder, so a server owner who wants the trees but not the market flips one file.

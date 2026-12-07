@@ -8,7 +8,7 @@ replaces is skipped; with the setting off, far away, or with no room in the budg
 
 | | What |
 | --- | --- |
-| NEW | `IsrafilModels` (8 static meshes, the poser), `IsrafilMeshDraw` (the drawer), `IsrafilModelsConfig` (the CLIENT setting `visual.israfilModels`, file `nusmp-israfil-client.toml`), `textures/particle/israfil_model_atlas.png` (512 x 512, 16 cells, from `tools/gen_israfil_model_textures.py`), the preview scenes `tools/vfx_preview/scenes.d/israfil_models.json`, the test `IsrafilModelsTest`, this doc, a 3.21.0 note in `trial_fx_calls.md`. The maze walls and pillars, the 3D core and the two coordinate gates are new things that did not exist as flat parts (the panes, the void sphere and the hoop planes stay). |
+| NEW | `IsrafilModels` (8 static meshes, the poser), `IsrafilMeshDraw` (the drawer), `IsrafilModelsConfig` (the CLIENT setting `visual.israfilModels`, file `nusmp/nusmp-israfil-client.toml`), `textures/particle/israfil_model_atlas.png` (512 x 512, 16 cells, from `tools/gen_israfil_model_textures.py`), the preview scenes `tools/vfx_preview/scenes.d/israfil_models.json`, the test `IsrafilModelsTest`, this doc, a 3.21.0 note in `trial_fx_calls.md`. The maze walls and pillars, the 3D core and the two coordinate gates are new things that did not exist as flat parts (the panes, the void sphere and the hoop planes stay). |
 | REPLACED (only while the setting is on and the thing is near) | the flat HORN sprite and its glow (TRUMPET), the flat coordinate plate plane (GRAVITY), the first eight billboard shards of the pull-in and four of the orbiting shards (COLLAPSE), the two VOID billboards of the dark sphere (COLLAPSE), the hoop planes shrink to sit inside the gates (SHIFT: radius R becomes 0.62 R when the gate is drawn). Of the billboard glass shards and motes of the trumpet one third and none are drawn while the horn is up (the 3D shards take their share). |
 | KEPT | every 3.20.0 texture, every 3.20.0 draw call (they are the fallback), the panes, floor discs, seals, rings, rays, beams, sound rings, ghosts, the rift, every duration, the shape order, the server code, the Time Magic VFX. |
 
@@ -39,7 +39,7 @@ How it is read in game:
 
 ## Setting
 
-`config/nusmp-israfil-client.toml`, `[visual] israfilModels = true` (CLIENT: it only changes how things look). Off = the flat sprites of 3.20.0, nothing else changes. Mirrored into the pure `IsrafilModels.enabled()` like
+`config/nusmp/nusmp-israfil-client.toml`, `[visual] israfilModels = true` (CLIENT: it only changes how things look). Off = the flat sprites of 3.20.0, nothing else changes. Mirrored into the pure `IsrafilModels.enabled()` like
 `HerculesModels`. Even with it on, the models are skipped when the particle setting is minimal (`ctx.detail < 0.5`) and beyond their range (horn 80, plate 52, maze 60, core 64, shards 44, gates 44 blocks).
 
 ## How it is drawn (and why it is cheap)

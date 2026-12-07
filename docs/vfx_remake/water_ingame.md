@@ -43,7 +43,7 @@ the scene made them. **Blades keep their back-face quads** (the files are two-si
 
 ## 3. Setting
 
-CLIENT config `config/nusmp-water-bc-client.toml`, key `vfx.element.water = BC | V1`, default **BC**. **V1 = exactly the old code for all shapes**: `WaterBcLayer` is registered after `WaterFxLayer`,
+CLIENT config `config/nusmp/nusmp-water-bc-client.toml`, key `vfx.element.water = BC | V1`, default **BC**. **V1 = exactly the old code for all shapes**: `WaterBcLayer` is registered after `WaterFxLayer`,
 `WaterMagicLayer` and `WaterSpellLayer` (the manager keeps the last layer registered for a shape) and hands every call (render, default duration and colour, budget, spawn with its screen shake) back to the old
 layer that owned the shape. Checked: the preview runs `WaterBcLayer` with V1 and the old layers on the same scenes and the quads are identical for all seven (`water_ingame_budget.json`, `V1_equals_old_layer`).
 The setting only changes what this client draws; the server never reads or registers it.

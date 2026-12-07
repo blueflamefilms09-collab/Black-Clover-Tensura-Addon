@@ -6,7 +6,7 @@ There is no reference picture. The look is built from the description and from t
 
 The Gnome is also a **character** (section 7): nine poses, six faces and a voice (a deep, slow, gravelly spoken line, grunts, a chuckle, a snore) that follow what happens to its master.
 
-One **server** switch decides it all: `magic.gnome` in `nusmp-gnome-server.toml` (default `true`; `false` = no Gnome link, every earth page is cast the old way, and the old Earth spirit body is all there is).
+One **server** switch decides it all: `magic.gnome` in `nusmp/nusmp-gnome-server.toml` (default `true`; `false` = no Gnome link, every earth page is cast the old way, and the old Earth spirit body is all there is).
 
 ## 1. The lore, and where each fact came from (rule 10)
 
@@ -250,7 +250,7 @@ Edited (additions, append-only one-liners): `prop/PropKind` (+`GNOME_1` at the e
 
 ## 10. Configuration, key, self-test
 
-* `nusmp-gnome-server.toml`: `magic.gnome` (true), `caps.maxSpirits` (48), `caps.maxFull` (6), `caps.fullCooldownTicks` (600). Unique file name (`ConfigFileNamesTest`). Nothing of the Gnome changes only looks, so there is no client config.
+* `nusmp/nusmp-gnome-server.toml`: `magic.gnome` (true), `caps.maxSpirits` (48), `caps.maxFull` (6), `caps.fullCooldownTicks` (600). Unique file name (`ConfigFileNamesTest`). Nothing of the Gnome changes only looks, so there is no client config.
 * Key "Gnome (Earth Spirit)", default right bracket, rebindable, Controls > Multiverse of Anime.
 * Self-test `magic.gnome` (registered, runs in the CI server smoke test): the prop kind, the 11 sound events and their 29 files, the voice lines and their files, the `sounds.json` entries, the 8 models; the nine Earth page ids in order and the cost tiers; the prop word with pose and face, the clips, every situation of the mood table (a pose that is a clip, a face, a cue and a line group that exist), the ledger, the sound gate and the emitter bound; on a stand-in player the companion and the giant spawn, are counted, are capped to one each, and are all gone (entity and ledger) after `forget`; a reaction writes its pose into the prop word and does not react again inside its cooldown.
 

@@ -3,8 +3,8 @@ package com.newuniverse.nusmp.companion;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the switches of the companion system, {@code nusmp-companions-server.toml}, section {@code [companions]}. They change how the game plays (who may be asked to walk with a player, how many, whether they
- * cross dimensions and whether the pouch heals), so they are SERVER settings; what only changes looks (the speech bubbles over heads) is a client setting in {@code nusmp-companions-client.toml}. Every value is a plain
+ * Why: the switches of the companion system, {@code nusmp/nusmp-companions-server.toml}, section {@code [companions]}. They change how the game plays (who may be asked to walk with a player, how many, whether they
+ * cross dimensions and whether the pouch heals), so they are SERVER settings; what only changes looks (the speech bubbles over heads) is a client setting in {@code nusmp/nusmp-companions-client.toml}. Every value is a plain
  * {@code define} / {@code defineInRange} (never a list-validated one: that throws while the server is still loading) and every reader goes through {@link #get}, which answers the default while the spec is
  * not loaded yet.
  */

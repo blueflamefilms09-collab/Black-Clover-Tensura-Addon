@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the server owner decides whether the Unique Guardian runs, how long an item must be unaccounted for before it counts as destroyed, and how long a holder may stay away before their 1-of-1 returns to the pool. These
- * change gameplay, so they are SERVER settings: {@code nusmp-unique-server.toml} (registered by {@link UniqueBoot}). With {@code enabled = false} every 1-of-1 behaves exactly as before the guardian existed.
+ * change gameplay, so they are SERVER settings: {@code nusmp/nusmp-unique-server.toml} (registered by {@link UniqueBoot}). With {@code enabled = false} every 1-of-1 behaves exactly as before the guardian existed.
  */
 public final class UniqueConfig {
     public static final ModConfigSpec SPEC;

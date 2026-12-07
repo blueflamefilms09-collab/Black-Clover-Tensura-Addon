@@ -20,4 +20,4 @@ fan-site summaries (Mana Zone = control of the ambient mana; Mereoleona strikes 
 | 5 | No keybind | n/a | | KEPT: the client only reads the existing skill slot keys; no new `KeyMapping` |
 | - | Omni Volley, Pressure Space, bubbles, ally pressure, footholds, upkeep, gate | EXISTS | `ManaZoneActions`, `ManaZoneManager` | KEPT untouched |
 
-Everything new sits behind SERVER settings in `serverconfig/nusmp-mana-zone-server.toml` (section `upgrade`); with all three switches off the zone behaves exactly as in 1.99.0.
+Everything new sits behind SERVER settings in `serverconfig/nusmp/nusmp-mana-zone-server.toml` (section `upgrade`); with all three switches off the zone behaves exactly as in 1.99.0.

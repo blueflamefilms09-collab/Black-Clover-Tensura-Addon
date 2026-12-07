@@ -4,7 +4,7 @@ import com.newuniverse.nusmp.labyrinth.mega.MegaGrid;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the dungeon parties (1.58.0), {@code world/serverconfig/nusmp-labyrinth-mega-party-server.toml}, section {@code [party]}. Its own file (the pattern of
+ * Why: server config of the dungeon parties (1.58.0), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-party-server.toml}, section {@code [party]}. Its own file (the pattern of
  * {@code DndConfig}, {@code HubConfig} and {@code MegaConfig}) so no two builders edit one spec and a server owner who wants the dungeon as it was before parties flips one
  * word: {@code mode = "shared"}. Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is
  * still loading, so the mode is a string that {@link PartyPolicy.Mode#parse} reads leniently) and every reader goes through {@link #get}, which answers the default while the

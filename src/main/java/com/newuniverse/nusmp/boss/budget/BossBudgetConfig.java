@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.boss.budget;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server config of the boss damage budget: world/serverconfig/nusmp-boss-budget-server.toml. */
+/** Server config of the boss damage budget: world/serverconfig/nusmp/nusmp-boss-budget-server.toml. */
 public final class BossBudgetConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ENABLED, IGNORE_CREATIVE, USE_BASE_HEALTH;

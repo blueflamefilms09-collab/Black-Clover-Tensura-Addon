@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.declutter;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Mega-Dungeon declutter (5.14.0), {@code nusmp-labyrinth-mega-declutter-server.toml}, section {@code [declutter]}. {@code enabled=false} gives the old rooms back for floors
+ * Why: server config of the Mega-Dungeon declutter (5.14.0), {@code nusmp/nusmp-labyrinth-mega-declutter-server.toml}, section {@code [declutter]}. {@code enabled=false} gives the old rooms back for floors
  * generated afterwards; floors already generated are saved blocks and never change. Plain {@code define} / {@code defineInRange} only, and every reader goes through {@link #get}, which answers the
  * default while the spec is not loaded yet (the processor runs during generation).
  */

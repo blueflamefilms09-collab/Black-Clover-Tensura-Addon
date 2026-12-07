@@ -170,7 +170,7 @@ Every id is in the Tensura 2.0.1.3 id reference (a unit test checks the whole ta
 ## Commands
 `/multiverse charter status` (everyone), `give <player> <bossId>` (op 2, does not touch the lock), `reset <bossId>` (op 4, the escape hatch for a lost book; logged).
 
-## Config (new file `nusmp-charter-server.toml`)
+## Config (new file `nusmp/nusmp-charter-server.toml`)
 `charter.enabled` (true), `charter.dropChance` (multiplier, 1.0), `charter.mirror` (true).
 
 ## Files
@@ -197,7 +197,7 @@ The mod's bosses (Dante, Vanica, Zenon, Lucius, the Devil Avatar, Goliath, Chary
 - Losing more than 4% of the bar within 10 ticks shakes it for 12 ticks (a decaying sinusoid, never more than 4 px), flashes the fill white for the first 4 ticks and displaces up to three horizontal slices of the fill by a few pixels (new ones every tick).
 - A phase change blends the colours over 40 ticks and shatters the bar into 12 vertical strips that fly apart, fall and reassemble over 30 ticks.
 
-**Options** (client, `config/nusmp-bossbar-client.toml`, section `bossbar`): `animations` (default true; false = vanilla draws every boss bar and the mod cancels nothing), `shake` (default true; false = no shake / glitch / flash / shatter, the rest stays), `percent` (default true; the health percentage at the right end of the name line).
+**Options** (client, `config/nusmp/nusmp-bossbar-client.toml`, section `bossbar`): `animations` (default true; false = vanilla draws every boss bar and the mod cancels nothing), `shake` (default true; false = no shake / glitch / flash / shatter, the rest stays), `percent` (default true; the health percentage at the right end of the name line).
 
 **How it works.**
 - Server (`boss/bar`): `ZogratisBoss.refreshBar()` calls `BossBarSync.update(this, bar)`, which works out the style (tints from `BossBarThemes`, phase from `PowerCurve.stage(power)`, rage flag) and sends `anime_multiverse:boss_bar_style` {bar uuid, boss id, primary, secondary, phase, rage} to the players who can see the vanilla bar. A per-tick check tells late joiners. `ZogratisBoss.remove` calls `BossBarSync.remove(bar)`, which sends `anime_multiverse:boss_bar_clear`. Any other boss with a `ServerBossEvent` can opt in with `BossBarSync.update(entity, bar, bossId, primary, secondary, phase, rage)` and `BossBarSync.remove(bar)`.

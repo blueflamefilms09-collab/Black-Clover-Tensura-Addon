@@ -47,7 +47,7 @@ glow, so the forms differ in colour and glow strength as well as in shape (the p
 * **Helmet.** If the player wears a vanilla helmet the hair is not drawn (it would clip through it). The tail is not affected.
 * **Not in first person.** Neither is drawn in first person (the player body layers are not drawn there anyway, and the code skips it explicitly).
 
-## Settings (client only, looks only: `config/nusmp-saiyan-look-client.toml`, section `saiyan`)
+## Settings (client only, looks only: `config/nusmp/nusmp-saiyan-look-client.toml`, section `saiyan`)
 
 | Key | Default | Effect |
 |---|---|---|

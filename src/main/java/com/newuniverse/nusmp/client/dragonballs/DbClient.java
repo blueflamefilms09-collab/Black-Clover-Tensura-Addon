@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.NeoForge;
 /**
  * The client half of the Dragon Balls: the Shenron renderer, and the dark sky of a summoning. The darkening is a screen tint (a translucent dark quad before the HUD) plus a darker fog colour, driven by
  * {@link DbSky} (which the server's small packet writes and which expires by itself). It costs one quad and one float compare per frame while a dragon is out and nothing otherwise. A purely visual
- * setting, so it is a CLIENT config ({@code nusmp-dragonballs-client.toml}: {@code dragonBalls.skyDarkening}).
+ * setting, so it is a CLIENT config ({@code nusmp/nusmp-dragonballs-client.toml}: {@code dragonBalls.skyDarkening}).
  */
 public final class DbClient {
     private DbClient() {}

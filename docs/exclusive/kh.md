@@ -38,9 +38,9 @@ Only when `ModList.isLoaded("voicechat")` is false and `keyFallback` is true. Th
 `song/voice/SongVoicePlugin`; client: `client/song/SongClient` (key, meter), `SongHudState`; VFX: `SongNotesLayer`, `SongRingLayer`
 (new `VfxShape.SONG_NOTES`, `SONG_RING`, shared textures only, Song palette tinted per mode; Rukh light particles on each pulse).
 
-## Config (`nusmp-song-server.toml`, section `song`)
+## Config (`nusmp/nusmp-song-server.toml`, section `song`)
 gate 0.08, ceiling 0.35, holdMs 400, whisperCounts false, keyFallback true, keyLevel 0.6, pulseInterval 40, radius 10, pulseCapPerLevel 6,
-pulseCostMult 1.0, crescendoLoud 0.6, crescendoTicks 60, crescendoWindow 400, crescendoRadiusMult 1.6. Client (`nusmp-song-client.toml`): hideHud.
+pulseCostMult 1.0, crescendoLoud 0.6, crescendoTicks 60, crescendoWindow 400, crescendoRadiusMult 1.6. Client (`nusmp/nusmp-song-client.toml`): hideHud.
 
 ## Unverified
 Everything in game; how Simple Voice Chat discovers the plugin on NeoForge (the service file, as asked; if it is not found, the fix is to add the

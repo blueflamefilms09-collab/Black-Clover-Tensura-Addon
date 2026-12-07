@@ -26,7 +26,7 @@ NEW
 - `HeroProjectileLayer` with the new shapes `HERO_ARROW` and `HERO_SPEAR` (appended at the end of `VfxShape`): a small solid model (`SolidModels.arrow`, `SolidModels.spearTip`, with a barbed variant for the harpoon) flies point first on a short glow trail.
 - The hero THRUST motif (`SkillAnime2Hero`, variants 0 spear, 1 harpoon, 2 arrow) draws the same solid point at its head.
 - `SolidParts.beginAimed`, `SolidModels.arrow`, `SolidModels.spearTip`.
-- Client setting `visual.heroSolidParts` (key `heroSolidParts` in `nusmp-flatprops-client.toml`, default true).
+- Client setting `visual.heroSolidParts` (key `heroSolidParts` in `nusmp/nusmp-flatprops-client.toml`, default true).
 - `tools/heroweapon/flat_parts_audit.py`, `flat_parts_preview.py`, `solidify_flat_parts.py`.
 - Self-test `visual.hero_solid` (on the smoke list), `HeroSolidTest`.
 - Previews in `docs/heroweapon/flat_parts_previews/` (before and after).

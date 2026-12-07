@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: whether meditation attunement exists at all, how many powers a player may hold at once, how long they wait between changes and how hard attuned powers hit change gameplay, so they are SERVER
- * settings: {@code nusmp-attune-server.toml} (registered by {@link AttuneBoot}). {@code enabled = false} restores the old behaviour exactly: no screen, no rejection, no suppression, no factor.
+ * settings: {@code nusmp/nusmp-attune-server.toml} (registered by {@link AttuneBoot}). {@code enabled = false} restores the old behaviour exactly: no screen, no rejection, no suppression, no factor.
  * The defaults of the factors are explained in docs/attunement.md (the mod's King-titled Ultimate skills hit 60 to 150 raw; a Beast Will ability is 3 to 6 raw, a Spirit spell 5 to 12).
  */
 public final class AttuneConfig {

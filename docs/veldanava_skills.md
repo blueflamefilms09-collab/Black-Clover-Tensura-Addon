@@ -53,7 +53,7 @@ Costs are paid in Magicules through the Tensura bridge (the skill's own cost is 
 ### The conditions it puts on creatures (shown as normal potion icons)
 Temporal Stutter, Temporal Debt (stacks, 30 s from the last stack, +1% magic damage taken a stack up to +50%), Event Silence (no skills, no teleport; also seals grimoire casts), Future Rejection, Movement Interference (no teleport), Action Lock (no attack, use, interact or skill; a mob drops its target). Hard control is passed through the Balance Law's control limits, so bosses and players are not locked for long.
 
-## Server settings (`nusmp-veldanava-skills-server.toml`, SERVER config)
+## Server settings (`nusmp/nusmp-veldanava-skills-server.toml`, SERVER config)
 `enabled` (false = the skill does nothing), `rewardScreen` (false = the 3.11 boon offer), `costScale`, `debtDamage` (20), `finalJudgmentCap` (50000), `activeDamageCap` (4000), `executePlayers` (**false**: a player takes a Balance-Law-limited hit instead of dying), `executeBosses` (**false**: a boss takes 10% of its maximum health instead), `debtMax` (200), `fieldsPerPlayer` (2), `fieldsTotal` (24).
 
 ## Multiplayer and server rules (CLAUDE.md rule 9)
@@ -106,7 +106,7 @@ Known soft spots in the previews: the bullet's black trail is thin on a long sho
 Source of the design: the owner's `veldanava_skill_drops.txt` (Israfil section). Wiki sources: none needed (the numbers come from the owner's file); nothing was fetched.
 
 ## Owner decisions applied in 3.14.0
-1. **Final Judgment may execute players, never bosses**: the server setting `executePlayers` now defaults to **true**, `executeBosses` stays **false**. (A server that already has a `nusmp-veldanava-skills-server.toml` keeps the value it was written with; delete the line to get the new default.)
+1. **Final Judgment may execute players, never bosses**: the server setting `executePlayers` now defaults to **true**, `executeBosses` stays **false**. (A server that already has a `nusmp/nusmp-veldanava-skills-server.toml` keeps the value it was written with; delete the line to get the new default.)
 2. **Players who already took a boon may still pick one skill**: unchanged (the boon flag and the skill flag are separate; a skill can be taken once).
 3. **Every active has a cooldown that falls with mastery.** Sandalphon's five actives now cool down (normal / mastered seconds): Judgment Bullet 6 / 3, Condemnation 20 / 12, Supreme Edict 30 / 20, Guillotine Cleave 8 / 4, Verdict of Ruin 40 / 25; Final Judgment stays 120. The new server setting `cooldownScale` (0-10, default 1) multiplies every cooldown of every Veldanava skill (0 = none). The mastered column applies once the skill is mastered. The cooldown is shown in the mode name and survives a relog (it lives in the skill instance).
 4. **Israfil together with the Nihility Collapse**: the owner's file has no separate item, so Nihility Collapse is built as the **damage field and its condition** of Spatial Collapse (see below). If an item was meant, tell me what it should do.
@@ -238,7 +238,7 @@ Take **Jibril** from the Will of the Creator card screen (`/veldanava skill jibr
 - **Kingdom of God** (held): one field of kind `kingdom` following you (50 blocks, at most 1,200 ticks, no renewal). Each second it pays the per-second cost (or ends), refreshes the sanctuary registry, strips 4 good effects and applies Gravity Crush for 30 ticks to up to 24 enemies. Inside it you and allies cannot be reduced below 1 HP by a blow (enforced at the lowest priority of the incoming and pre-damage events). Releasing the key, running out of Magicule, death, logout, dimension change and a server stop end it.
 
 ## Server settings added
-`strictGovernance` (default true) and `wingsFlight` (default true), in `nusmp-veldanava-skills-server.toml` (SERVER config: they change gameplay).
+`strictGovernance` (default true) and `wingsFlight` (default true), in `nusmp/nusmp-veldanava-skills-server.toml` (SERVER config: they change gameplay).
 
 ## Multiplayer and server rules (CLAUDE.md rule 9)
 Server decides everything; no client class is named (scanned by `JudgmentSourceScanTest`); per-player state is on the player or in UUID-keyed maps; the only effect path is `JibrilFx` -> `VfxSpawn`, one shape per packet; the only tick hook is the server tick that holds the hotbars; state is dropped at death, logout, login and server stop.
@@ -310,7 +310,7 @@ Take **Solomon** from the Will of the Creator card screen (`/veldanava skill sol
 Event Silence, Action Lock, Temporal Stutter (Veldanava conditions already in the game), and the vanilla Glowing effect for the presence sense.
 
 ## Server settings added
-`solomonTerrainDamage` (default true: the pillars dig craters; never in the Dungeon, never with `mobGriefing` off), `solomonSpellReplay` (default true: Grand Spell Copy and Spell Chain replay spells; off = both refused), `solomonMagicBypass` (default true: Omnipotent Magic ignores resistances) in `nusmp-veldanava-skills-server.toml` (SERVER config: they change gameplay).
+`solomonTerrainDamage` (default true: the pillars dig craters; never in the Dungeon, never with `mobGriefing` off), `solomonSpellReplay` (default true: Grand Spell Copy and Spell Chain replay spells; off = both refused), `solomonMagicBypass` (default true: Omnipotent Magic ignores resistances) in `nusmp/nusmp-veldanava-skills-server.toml` (SERVER config: they change gameplay).
 
 ## Multiplayer and server rules (CLAUDE.md rule 9)
 The server decides everything; no client class is named (scanned by `JudgmentSourceScanTest`); per-player state is on the player or in UUID-keyed maps; the only effect path is `SolomonFx` -> `VfxSpawn`, one shape per packet; Solomon adds no tick hook (its second runs from the skill base); state is dropped at death, logout, forgetting and server stop. The replay is wrapped in `SafeCast`.
@@ -386,7 +386,7 @@ Take **Hercules** from the Will of the Creator card screen (`/veldanava skill he
 Movement Interference, Action Lock, Temporal Stutter, Temporal Debt (Veldanava conditions already in the game), Tensura's Fear, and the new **Shattered Armour** (armour and toughness fall to nothing).
 
 ## Server settings added
-`herculesTerrainDamage` (default true: the tremor, the throw's crater and a lifted chunk remove blocks; never in the Dungeon, never with `mobGriefing` off), `herculesBlockBreak` (default true: God of Strength breaks blocks in one hit), `herculesShockwave` (default true: a heavy blow hurts the enemies around the one struck) in `nusmp-veldanava-skills-server.toml` (SERVER config: they change gameplay).
+`herculesTerrainDamage` (default true: the tremor, the throw's crater and a lifted chunk remove blocks; never in the Dungeon, never with `mobGriefing` off), `herculesBlockBreak` (default true: God of Strength breaks blocks in one hit), `herculesShockwave` (default true: a heavy blow hurts the enemies around the one struck) in `nusmp/nusmp-veldanava-skills-server.toml` (SERVER config: they change gameplay).
 
 ## Multiplayer and server rules (CLAUDE.md rule 9)
 The server decides everything, including the one-hit mining (the client has no mask; the server raises the break speed, vanilla then breaks the block at once); no client class is named (scanned by `JudgmentSourceScanTest`); per-player state is on the player or in UUID-keyed maps; the only effect path is `HerculesFx` -> `VfxSpawn`, one shape per packet; Hercules adds no tick hook (its second runs from the skill base); state is dropped at death, logout, forgetting and server stop.

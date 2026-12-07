@@ -5,7 +5,7 @@ import com.newuniverse.nusmp.client.ui.gs.GsSkin;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Client options of the menu theme: config/nusmp-ui-client.toml. {@code ui.theme} picks the look ("anime": translucent panels, Great-Sage
+ * Client options of the menu theme: config/nusmp/nusmp-ui-client.toml. {@code ui.theme} picks the look ("anime": translucent panels, Great-Sage
  * text, animated magic circles, the default; "classic": the book and parchment drawing the mod had before, kept as it was; "great_spirit": the
  * anime look with the Parchment-and-Ink / Slime-Crest skins, filigree corners, clover frames, the compile animation, the slime ripple and the alert
  * crest). {@code ui.motion} off keeps the anime look but stops the animation (circles stand still, bars do not shimmer, text appears at once).

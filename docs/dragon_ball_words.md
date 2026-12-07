@@ -11,7 +11,7 @@ Owner request: "players will be taught the words as they get each of the Dragon 
 * Summoning itself is unchanged: the same words, said or typed, with the whole set near you. A player who already knows them never needs the lesson.
 
 ## Setting
-`dragonBalls.teachWords` (server, `nusmp-dragonballs-server.toml`, default true). false = nothing is taught and nothing is sent, exactly as before.
+`dragonBalls.teachWords` (server, `nusmp/nusmp-dragonballs-server.toml`, default true). false = nothing is taught and nothing is sent, exactly as before.
 
 ## The summoning phrases (config lists `earthPhrases` / `superPhrases`; case and punctuation ignored)
 The lesson teaches the FIRST entry of each list.

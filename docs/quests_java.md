@@ -17,7 +17,7 @@ All NEW. Nothing was replaced or removed. Existing code only received one-line, 
 | `QuestHooks` | Small logic behind a few fire points (cast hook, relic discovery, tier, boss participants) so every call in game code stays one line. |
 | `QuestWorldEvents` | Listeners that need no edit inside features: boss death (`boss.defeated`, `dungeon.floor_boss`, `labyrinth.warden_defeated`, peak boss `labyrinth.seal_opened`) and mirroring of the `anime_multiverse:convergence/*` advancements (`convergence.stage`, `convergence.anomaly`). |
 | `QuestTeams` | FTB Teams by reflection (like `multiverse.Squads`): the player's team, member ids, online members nearby. Without FTB Teams everything is empty. |
-| `QuestsConfig` | `nusmp-quests-server.toml`: `autoInstallOnFirstRun`, `shareSquadCredit`, `shareSquadCreditRadius`. Plain `define`. |
+| `QuestsConfig` | `nusmp/nusmp-quests-server.toml`: `autoInstallOnFirstRun`, `shareSquadCredit`, `shareSquadCreditRadius`. Plain `define`. |
 | `QuestsSetup` | One call registering all of it: `QuestsSetup.init(modEventBus, modContainer)`. |
 | `pack/PackManifest` | Pure: the marker file `.nusmp_pack` (version, hash, file list) and the content hash. |
 | `pack/PackPlan` | Pure: install decision (fresh / over ours / forced backup / refuse), backup name, update plan, uninstall plan, path safety. |
@@ -113,7 +113,7 @@ FTB Quests progress itself is per FTB team already; this makes the advancements 
 * Update overwrites our files, so edits an owner made inside OUR chapters (or `chapter_groups.snbt`, `data.snbt`, `lang/en_us.snbt`) are replaced; the backup keeps them.
 
 ## Config
-`nusmp-quests-server.toml` (SERVER): `quests.autoInstallOnFirstRun` = false, `quests.shareSquadCredit` = true, `quests.shareSquadCreditRadius` = 128.
+`nusmp/nusmp-quests-server.toml` (SERVER): `quests.autoInstallOnFirstRun` = false, `quests.shareSquadCredit` = true, `quests.shareSquadCreditRadius` = 128.
 
 ## Tests (pure JUnit)
 `EventCountersTest` (increment, key|arg, cap, copy), `TriggerRuleTest` (every key/arg/count combination, end to end with counters), `FutureBossIdsTest`,

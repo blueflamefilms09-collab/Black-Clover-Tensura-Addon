@@ -7,7 +7,7 @@ Owner request: the forms and the race must be real evolutions you go up to, not 
 * **The race has four stages** (`SaiyanRaceRules`): Saiyan, Primal Saiyan (Super Saiyan 3 and a high Battle Power), Divine Saiyan (the Super Saiyan God ritual), Autonomous Martial God (Perfected Ultra Instinct, high Battle Power and Zenkai). A stage only rises.
 
 ## What changed
-* **REPLACED (default only):** `phase.race.realRace` is now **on by default** (it was off, so the stages never ran on a new server and the race looked like a flag). `false` restores the old behaviour. A server that already has `nusmp-saiyan-phase2-server.toml` keeps the value it holds: set `realRace = true` there.
+* **REPLACED (default only):** `phase.race.realRace` is now **on by default** (it was off, so the stages never ran on a new server and the race looked like a flag). `false` restores the old behaviour. A server that already has `nusmp/nusmp-saiyan-phase2-server.toml` keeps the value it holds: set `realRace = true` there.
 * **NEW:** every evolution is an event (`SaiyanEvolutionFx`, setting `phase.race.evolutionFx`, default on): a title ("EVOLUTION" + the form's name, or "YOUR BLOOD RISES" + the stage), thunder and a level-up sound, a burst of motes in the form's colour, and a line "Next evolutions: ..." that names the forms that evolve out of the one just earned and the first two things each still needs (`SaiyanForms.childrenOf`, `missing`). `false` = the one chat line and the level-up sound of before.
 * **KEPT:** every requirement number, the form table, mastery, the stage rules, the buffs and the commands (`/saiyan forms`, `/saiyan stage`).
 

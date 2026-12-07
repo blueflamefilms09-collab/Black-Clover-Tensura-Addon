@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.mana.method;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config of the Mana Method: {@code serverconfig/nusmp-mana-method-server.toml}. Every setting changes gameplay, so it is a SERVER setting; the caps can only be moved
+ * Server config of the Mana Method: {@code serverconfig/nusmp/nusmp-mana-method-server.toml}. Every setting changes gameplay, so it is a SERVER setting; the caps can only be moved
  * inside the ranges of {@link RuneRules}. With {@code enabled} off the five Mana Method pages are not usable (the older True Magic page and everything else is as it was).
  */
 public final class ManaMethodConfig {

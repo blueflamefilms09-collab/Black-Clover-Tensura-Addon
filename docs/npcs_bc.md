@@ -2,7 +2,7 @@
 
 Request: the Midnight Sun elves and every other Black Clover NPC / character humanoid get the same quality as the Black Clover bosses of `docs/bc_playermodels.md` (4.14.0): a painted anime face on a 256x256 skin, layered cube hair and fringe, clothes and ornaments, glowing eyes and marks, the wiki palette, a near-vanilla head proportion and an idle sway.
 
-Setting: the **same client option** as the bosses, **`bossLooks.bcPlayerModel`** in `config/nusmp-playermodel-client.toml` (CLIENT config, default on). **false restores the previous look of every character in this document**, no new setting and no new lang key. Ids, hitboxes, saves, fights, drops and AI are untouched.
+Setting: the **same client option** as the bosses, **`bossLooks.bcPlayerModel`** in `config/nusmp/nusmp-playermodel-client.toml` (CLIENT config, default on). **false restores the previous look of every character in this document**, no new setting and no new lang key. Ids, hitboxes, saves, fights, drops and AI are untouched.
 
 ## What was NOT seen, and what was not done
 

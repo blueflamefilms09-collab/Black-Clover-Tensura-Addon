@@ -3,8 +3,8 @@ package com.newuniverse.nusmp.bossdrops2;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the ONE setting of the worthwhile boss drops (docs/boss_drops_worthwhile.md). SERVER config {@code nusmp-bossdrops2-server.toml}, {@code [bossDrops] worthwhile}: true (the default) pays the signature
- * drops, the personal rolls and the one-of-ones on top of the old drops; false gives exactly the drops the bosses had before this feature (the older {@code nusmp-bossdrops-server.toml} trophies and the Charter
+ * Why: the ONE setting of the worthwhile boss drops (docs/boss_drops_worthwhile.md). SERVER config {@code nusmp/nusmp-bossdrops2-server.toml}, {@code [bossDrops] worthwhile}: true (the default) pays the signature
+ * drops, the personal rolls and the one-of-ones on top of the old drops; false gives exactly the drops the bosses had before this feature (the older {@code nusmp/nusmp-bossdrops-server.toml} trophies and the Charter
  * Grimoire are separate and not affected). Every reader goes through {@link #worthwhile()}, which answers the default while the spec is not loaded yet.
  */
 public final class SignatureConfig {

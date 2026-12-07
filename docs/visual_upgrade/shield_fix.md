@@ -123,7 +123,7 @@ which of the four third-person states it is. The straps follow the shield frame,
 
 | | |
 |---|---|
-| Option | CLIENT `visual.shieldStraps` (default `true`) in `nusmp-flatprops-client.toml`, next to `heroSolidParts`; `false` draws exactly what 4.71.2 drew. No lang text was added. |
+| Option | CLIENT `visual.shieldStraps` (default `true`) in `nusmp/nusmp-flatprops-client.toml`, next to `heroSolidParts`; `false` draws exactly what 4.71.2 drew. No lang text was added. |
 | Self-test (CI server smoke) | `visual.shields.straps`: data file and texture in the jar, every hand state inside the budget, every shield has a trim colour |
 | Worst-case cost | 90 quads (15 cubes) + 2 tabs with a rivet each (24) = **114 quads, 456 vertices** per shield drawn, in two vertex passes over cached lists; **no packet, no server work**; built once per mesh and hand state (5 lists of at most 114 quads each), **no allocation per frame**; shields further than 24 blocks draw no straps |
 | Tests | `ShieldStrapsTest` (rings enclose the 4 x 4 px arm with clearance and are closed, no cube cuts the forearm, budget of 150 in every hand state of every shield mesh, tabs end on the plate's back and start in the ring, the arm chain against values from the independent Python chain, rings sit on the arm axis in both hands and states, first-person set, trim colours, fit untouched, option and draw-path source scans); `ShieldFrameTest`, `ShieldClassesTest`, `ShieldModelsTest`, `ConfigFileNamesTest`, `ServerSafetyTest`, `PerfSourceScanTest`, `WeaponMeshesTest` pass |

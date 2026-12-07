@@ -5,7 +5,7 @@ Status: written, not seen in a game. Nothing in this document has been run in Mi
 ## 7 or 8 balls (read this first)
 
 Canon is **seven** balls, in both sets (English Dragon Ball wiki: "Earth Dragon Ball", "Super Dragon Ball", "Shenron", "Super Shenron"). The owner asked for eight. The setting `dragonBalls.count` in
-`nusmp-dragonballs-server.toml` is 7 or 8 (default **7**, values outside 7..8 are clamped).
+`nusmp/nusmp-dragonballs-server.toml` is 7 or 8 (default **7**, values outside 7..8 are clamped).
 
 To switch to 8: set `dragonBalls.count = 8`, restart (or use the config reload of your server), then run `/multiverse dragonballs scatter earth` and `/multiverse dragonballs scatter super`.
 All 16 ball items (1..8 stars, both sets) are always registered, so nothing breaks when the count changes; stars above the count are simply not part of the ritual. The same
@@ -109,7 +109,7 @@ Every wish (set, player, wish, outcome) is written to the server log (`[dragonba
 One summoning at a time per set (a second attempt is told "busy"). At most two sessions can exist (one per set). A session ends by itself after `sessionSeconds` (300) with a farewell, and immediately if the
 summoner dies, logs out or changes dimension. Shenron cannot be hurt and is not saved with the world.
 
-## Settings (`nusmp-dragonballs-server.toml`, section `dragonBalls`)
+## Settings (`nusmp/nusmp-dragonballs-server.toml`, section `dragonBalls`)
 
 | Key | Default | Meaning |
 |---|---|---|
@@ -128,7 +128,7 @@ summoner dies, logs out or changes dimension. Shenron cannot be hurt and is not 
 | `saiyanWish` | true | allow the Saiyan wish |
 | `earthPhrases` / `superPhrases` | see above | the words |
 
-Client (`nusmp-dragonballs-client.toml`): `dragonBalls.skyDarkening` (default true) - turns the dark screen tint and fog off for this player.
+Client (`nusmp/nusmp-dragonballs-client.toml`): `dragonBalls.skyDarkening` (default true) - turns the dark screen tint and fog off for this player.
 
 ## Cost (rule 11), worst case
 

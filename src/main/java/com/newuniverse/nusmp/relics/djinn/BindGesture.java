@@ -43,7 +43,7 @@ public final class BindGesture {
         public String fallback() {
             return switch (this) {
                 case OK -> "The ritual can begin.";
-                case GESTURE_DISABLED -> "This way of binding is switched off on this server (config nusmp-djinn-bind-server.toml).";
+                case GESTURE_DISABLED -> "This way of binding is switched off on this server (config nusmp/nusmp-djinn-bind-server.toml).";
                 case NO_SEAL -> "You carry no Djinn Seal. A Seal is the dormant Djinn; bind it to a Legend-grade vessel.";
                 case EMPTY -> "No vessel found. Hold the vessel, or right-click it with the Seal in the inventory screen, or use /multiverse djinn bind main|off|slot <n>.";
                 case NOT_A_RELIC -> "%s is not a relic. A Djinn sleeps only in a Legend-grade Metal Vessel.";

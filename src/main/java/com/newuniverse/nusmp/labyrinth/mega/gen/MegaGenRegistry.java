@@ -36,11 +36,11 @@ public final class MegaGenRegistry {
         MegaDungeon.setChainTravel(MegaTravel::enterChain);          // 1.55.0: the Hub's gates take a player up or down a road through the facade
         CoreSelfTests.register();
         StairSelfTests.register();                                    // 1.58.0: stairs.layout and stairs.travel
-        CyclicSettings.register();                                    // 1.83.0: generation.cyclic and its knobs (nusmp-labyrinth-mega-gen-server.toml)
+        CyclicSettings.register();                                    // 1.83.0: generation.cyclic and its knobs (nusmp/nusmp-labyrinth-mega-gen-server.toml)
         CyclicSelfTests.register();                                   // 1.83.0: gen.cyclic
-        ClearanceSettings.register();                                 // 1.107.0: gen.clearance7 (nusmp-labyrinth-mega-clearance-server.toml)
+        ClearanceSettings.register();                                 // 1.107.0: gen.clearance7 (nusmp/nusmp-labyrinth-mega-clearance-server.toml)
         ClearanceSelfTests.register();                                // 1.107.0: dungeon.clearance7
-        RoomsSettings.register();                                     // rooms rebuilt: gen.roomsRebuilt (nusmp-labyrinth-mega-rooms-server.toml)
+        RoomsSettings.register();                                     // rooms rebuilt: gen.roomsRebuilt (nusmp/nusmp-labyrinth-mega-rooms-server.toml)
         RoomsSelfTests.register();                                    // rooms rebuilt: dungeon.rooms_rebuilt
     }
 

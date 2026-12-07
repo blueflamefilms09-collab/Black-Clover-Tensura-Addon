@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.hub;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of Floor 0, the Sanctuary Hub (1.55.0), {@code world/serverconfig/nusmp-labyrinth-mega-hub-server.toml}, section {@code [hub]}.
+ * Why: server config of Floor 0, the Sanctuary Hub (1.55.0), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-hub-server.toml}, section {@code [hub]}.
  * Its own file (the pattern of {@code DndConfig}, {@code MegaConfig} and {@code EcoConfig}) so no two builders edit one spec and a server owner can
  * switch the Hub off, or relax one of its rules, without touching the Mega-Dungeon's own file. Every value is a plain {@code define} /
  * {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through

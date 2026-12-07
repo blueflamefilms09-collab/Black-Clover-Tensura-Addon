@@ -129,7 +129,7 @@ because the upgrade models live outside `relic_worn` and `relic_hand`; the other
 | file | line |
 |---|---|
 | `tools/relics/gen_worn_all.py` | one line at the end of `main`: runs this slice's `build.py` (own files only) |
-| `NUSMP.java` | registers `VuCharmsOptions.SPEC` (`nusmp-visual-charms-client.toml`) next to `RelicFxOptions.SPEC` |
+| `NUSMP.java` | registers `VuCharmsOptions.SPEC` (`nusmp/nusmp-visual-charms-client.toml`) next to `RelicFxOptions.SPEC` |
 | `RelicSystem.java` | `VuSelfTests.register()` (self-test `visual.charms_genesis_worn`) |
 | `RelicEngine.java` | `VuActVfx.fire(p, def, act)` after the act body |
 | `WornLibClient.java` | `VuFxClient.init()` and the reload clears (`VuModels`, `VuFxClient`, `WornLibDraw.clearCustom`) |

@@ -125,8 +125,8 @@ strongest caster holds it); entries lapse 24 ticks after the last scan that rene
 * Per-player state is keyed by player UUID (`STATES`, `SUPP`), touched on the server thread only, no static "current player", no `Minecraft.getInstance()`, no client class in common code (pinned, and
   `ServerSafetyTest` passes without a new allow-list entry).
 * Cleaned on logout, death, respawn, dimension change (the tick also notices a changed dimension), the config turned off and server stop; expired aura entries are pruned every 100 ticks.
-* The gameplay switch is a SERVER config: `serverconfig/nusmp-scale-casting-server.toml` (`magic.scaleCasting` default true, `magic.scaleAuraRadius` 12, `magic.scaleDamageCap` 0.35, `magic.scaleMagicCap` 0.30:
-  the two caps can only be lowered). The looks are a CLIENT config: `config/nusmp-scale-casting-client.toml` (`visual.scale3d` default true: false draws none of the 3D Scale and the aura still works;
+* The gameplay switch is a SERVER config: `serverconfig/nusmp/nusmp-scale-casting-server.toml` (`magic.scaleCasting` default true, `magic.scaleAuraRadius` 12, `magic.scaleDamageCap` 0.35, `magic.scaleMagicCap` 0.30:
+  the two caps can only be lowered). The looks are a CLIENT config: `config/nusmp/nusmp-scale-casting-client.toml` (`visual.scale3d` default true: false draws none of the 3D Scale and the aura still works;
   `visual.scaleReadout` default true). Unique file names (`ConfigFileNamesTest`).
 * CI server smoke test: `magic.scale_casting` (pure checks of the caps and floors over a range of decades and amounts, the prop word, the mesh; then on a real level a stand-in caster gets exactly one Scale
   however often it is asked, twelve zombies in reach are pressed by at most 8 and by no more than 0.35, everything is gone after `forget`).

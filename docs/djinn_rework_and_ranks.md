@@ -21,7 +21,7 @@ palettes (in Lab colour space), the ambient particle rows, the element concept t
 |---|---|
 | NEW | 43 bust files: `<id>_bust2.png` for balam, haagenti, vinea, alloces, furfur, furcas, amdusias and `<id>_d_bust2.png` for all 36 (own headgear per Djinn, element mantle, element glyph; `tools/djinn/bust2.py`) |
 | NEW | tiny Djinn `tinydjinn_vepar_v2`, `tinydjinn_barbatos_v2` (geo, light and dark skins, glow maps; `tools/tiny_djinn/specs_v2.json`, `python tools/gen_tiny_djinn.py --v2`) |
-| NEW | `tools/djinn/design_audit.py`, `tools/djinn/design_previews.py`, `docs/djinn_design_previews/`, client setting `djinnLook.djinnLookClassic` (`nusmp-djinn-look-client.toml`), `DjinnDesignReworkTest` |
+| NEW | `tools/djinn/design_audit.py`, `tools/djinn/design_previews.py`, `docs/djinn_design_previews/`, client setting `djinnLook.djinnLookClassic` (`nusmp/nusmp-djinn-look-client.toml`), `DjinnDesignReworkTest` |
 | REPLACED (old file stays) | the bust the Lesser Summon draws (7 light, 36 dark) and the tiny Vepar and Barbatos figure: the game now draws the v2; `djinnLookClassic = true` brings the old ones back |
 | REPLACED | Focalor's Extreme Magic damage concept: water to wind (data value; no old file) |
 | KEPT | every old bust, tiny model, texture, mesh and animation; `DjinnLook.bustPath` and `TinyDjinnAssets.key` answer the old paths as before |
@@ -40,7 +40,7 @@ left alone (a state, a look, a balance letter that the player never reads) are i
 
 | | what |
 |---|---|
-| NEW | `tooltip/RankCards`, `tooltip/RankDisplayConfig` (client `rankDisplay.rankDisplayClassic`, `nusmp-rank-display-client.toml`), `Rankings.Rank.card()`, `Rankings.legacy(kind, key)`, `rankings.json "legacy"` (appended), lang key `tooltip.anime_multiverse.rank_card_hit`, `RankCardsTest`, `docs/rank_audit.md` |
+| NEW | `tooltip/RankCards`, `tooltip/RankDisplayConfig` (client `rankDisplay.rankDisplayClassic`, `nusmp/nusmp-rank-display-client.toml`), `Rankings.Rank.card()`, `Rankings.legacy(kind, key)`, `rankings.json "legacy"` (appended), lang key `tooltip.anime_multiverse.rank_card_hit`, `RankCardsTest`, `docs/rank_audit.md` |
 | REPLACED (old text stays behind the setting) | the item rank line ("Rank: God Grade #4" now with stars); "rank S beast"; Beast Will panel "Rank S"; the plain devil, Saiyan and loot rarity text became the card line under the old title |
 | KEPT | every enum (`BeastRank`, `DevilTier`, ...), their saved names, packets and commands; the Djinn order and places; all old lang keys |
 

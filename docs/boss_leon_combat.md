@@ -48,7 +48,7 @@ All damage still goes through `ZogratisBoss.strike` (power multiplier, per-boss 
 
 **How the animation agrees (client).** The pose clock `client/zogratis/ZogratisPose` used to start every swing 0.2 s into the shared 0.9 s attack clip. With a row it plays the arm raise of the clip (0 to 0.2 s) stretched over the lead-in so it ends exactly on the hit tick, then the clip runs on at its own speed. The client learns which row from one synced int (`SWING_MOVE`, the row's index; -1 = no timeline) and reads the same pure table through `ZogratisBoss.swingRow()` in `ZogratisRenderer.frame`; no client class is reachable from the table (rule 9). The second hit of a cross combo has no pose of its own (it needs the new clips of fix #3, not built here) and is a sound-less second hit on the same clip.
 
-### Settings (SERVER config `nusmp-boss-rules-server.toml`, group `[bossCombat]`)
+### Settings (SERVER config `nusmp/nusmp-boss-rules-server.toml`, group `[bossCombat]`)
 
 | Key | Default | Range | Meaning |
 |---|---|---|---|

@@ -3,7 +3,7 @@
 Owner brief: "make it so the higher/lower you go in a dungeon the stronger and smarter the mobs will get."
 
 ## NEW / REPLACED / KEPT
-- NEW: the depth rule (`labyrinth/mega/enc/Depth*.java`), config `nusmp-labyrinth-mega-depth-server.toml`, command `/multiverse mega dm depth [floor]`, self-test `enc.depth`.
+- NEW: the depth rule (`labyrinth/mega/enc/Depth*.java`), config `nusmp/nusmp-labyrinth-mega-depth-server.toml`, command `/multiverse mega dm depth [floor]`, self-test `enc.depth`.
 - REPLACED: nothing.
 - KEPT: the Dungeon Master's own threat scaling (+6 percent health and +4 percent damage per floor), the Mob Foundry's tier scaling, the Guardian and boss scaling. They are untouched.
 
@@ -65,6 +65,6 @@ Owner brief: "also make the dungeon mob drops better the deeper/higher you go." 
 - The extra rolls are the mob's own loot table (`EntityType.getDefaultLootTable()`) rolled again, RAW (the global loot modifiers do not fire again, so a coin is never paid twice), with the killer's Luck plus the depth luck. At most 24 extra stacks per death.
 - Coin stacks (Tensura's and this mod's) are not boosted: the coin rules already scale them.
 - Applies on the same terms as the gear: the Mega-Dungeon, a dungeon monster that is no boss and no servant, killed by a player. The floor is the one the mob was born on (`nusmp_depth_floor`) when it has it, else where it died.
-- Config (`nusmp-labyrinth-mega-depth-server.toml`, `[depth]`): `drops` (true), `dropRollsMax` (3), `dropCountMax` (1), `dropLuckMax` (3), `xpMax` (3), `dropScale` (1; 0 = the deep floors drop what the shallow ones do). Self-test `enc.depth_drops`.
+- Config (`nusmp/nusmp-labyrinth-mega-depth-server.toml`, `[depth]`): `drops` (true), `dropRollsMax` (3), `dropCountMax` (1), `dropLuckMax` (3), `xpMax` (3), `dropScale` (1; 0 = the deep floors drop what the shallow ones do). Self-test `enc.depth_drops`.
 - Fixed in the same release: the depth rule of 1.89.0 only touched mobs that are `Enemy`, but Tensura's monsters (the bulk of the dungeon) are tamable animals marked by the Dungeon Master, so `DepthMobs.eligible` now uses the economy's own test (`GearDrops.hostile`, `isBoss`, `isServant`, widened to public): one definition for the economy, the gear and the depth rule.
 - Not verified in game: the loot-table re-roll and the experience event are only type-checked and covered by the `enc.depth_drops` smoke test and the unit tests of the curves.

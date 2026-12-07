@@ -15,7 +15,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Quaternionf;
 
 /**
- * Spirit Dive MERGE 2, the client side: the four client options (plain flags the painters read, mirrored from {@code nusmp-spiritdive-client.toml} by {@link DiveClientConfig}) and the drawing of the
+ * Spirit Dive MERGE 2, the client side: the four client options (plain flags the painters read, mirrored from {@code nusmp/nusmp-spiritdive-client.toml} by {@link DiveClientConfig}) and the drawing of the
  * new small element crowns. The numbers are {@link SpiritDiveMerge2Rules}. Render thread only; no allocation per frame (static scratch objects, meshes resolved once, shared arrays), no packet, no server work.
  * <ul>
  *   <li>{@code spiritDive.mergeModels} SLIM (default) | BOXY: which spirit meshes the merge ghost uses ({@link SpiritDiveMerge});</li>

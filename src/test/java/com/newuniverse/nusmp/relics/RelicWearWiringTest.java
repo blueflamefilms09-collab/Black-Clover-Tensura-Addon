@@ -76,7 +76,7 @@ class RelicWearWiringTest {
     @Test
     void theSwitchIsAClientOptionNotAGameplayRule() throws IOException {
         String o = read("client/relics/fx/RelicFxOptions.java");
-        assertTrue(o.contains("config/nusmp-relicfx-client.toml"), "it lives in the existing client file (no new config file)");
+        assertTrue(o.contains("config/nusmp/nusmp-relicfx-client.toml"), "it lives in the existing client file (no new config file)");
         assertFalse(read("relics/WornSync.java").contains("showWorn"), "the server never learns the player's looks preference");
     }
 

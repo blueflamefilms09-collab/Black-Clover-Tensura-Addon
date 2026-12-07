@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Labyrinth, {@code world/serverconfig/nusmp-labyrinth-server.toml}, section {@code [labyrinth]}. Only plain
+ * Why: server config of the Labyrinth, {@code world/serverconfig/nusmp/nusmp-labyrinth-server.toml}, section {@code [labyrinth]}. Only plain
  * {@code define} / {@code defineInRange} are used, never {@code defineInList}, because a list-validated value throws on an unknown entry while the
  * server is still loading. Every reader goes through {@link #get}, which answers the default while the spec is not loaded yet (world-gen and block
  * registration run before SERVER configs are read). Until 1.58.0 the file also held {@code engine}, the switch that sent Maws and Gates to the

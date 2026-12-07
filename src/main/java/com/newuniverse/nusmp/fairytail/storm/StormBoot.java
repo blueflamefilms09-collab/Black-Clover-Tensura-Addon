@@ -16,7 +16,7 @@ import java.util.function.Supplier;
 
 /**
  * Why: Storm Magic is a self-contained Fairy Tail feature (the Stormcaller Staff and its storms), so it has its own entry point: the one line the mod constructor calls. It registers the
- * staff on its own item register, the server config ({@code nusmp-storm-server.toml}), the storm manager's listeners and the self-test {@code magic.storm_staff}, and labels the old
+ * staff on its own item register, the server config ({@code nusmp/nusmp-storm-server.toml}), the storm manager's listeners and the self-test {@code magic.storm_staff}, and labels the old
  * Storm Magic as a Fairy Tail magic in the magic UI (a profile override of the display name; the enum constant and every id stay). Safe to call twice.
  */
 public final class StormBoot {

@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the core of the hero weapons has switches and numbers the owner and a server operator will want to change without a rebuild (turn the whole system off,
- * make the Holy Weapons shareable, make the experience rule stricter or off, soften the shock), and they must be one file, {@code nusmp-heroweapon-server.toml},
+ * make the Holy Weapons shareable, make the experience rule stricter or off, soften the shock), and they must be one file, {@code nusmp/nusmp-heroweapon-server.toml},
  * section {@code [heroweapon]}, owned by the core. The forms, curse and gem systems have their own files, so four builders never edit one spec. Every value is
  * a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading) and every
  * reader goes through {@link #get}, which answers the default while the spec is not loaded yet (a self-test or an early event must not crash on a missing
@@ -117,7 +117,7 @@ public final class HeroConfig {
                 .defineInRange("animeLevelBonus", 1.0, 0.0, 20.0);
         ANIME_TAKEN = b.comment("3.73.0: one more factor on all damage a bound wielder takes, on top of damageTakenFactor / shieldDamageTakenFactor (0.75 = a quarter less again; 1.0 = off).")
                 .defineInRange("animeDamageTakenFactor", 0.75, 0.0, 1.0);
-        RAISE_SHARE = b.comment("4.90.1 NERF: how much of the damage raise of a hero / vassal weapon is kept. The raise of a blow is the buff x the anime factor (here) x the vassal / legendary factor (nusmp-power-server.toml), which stacked to thousands per blow.",
+        RAISE_SHARE = b.comment("4.90.1 NERF: how much of the damage raise of a hero / vassal weapon is kept. The raise of a blow is the buff x the anime factor (here) x the vassal / legendary factor (nusmp/nusmp-power-server.toml), which stacked to thousands per blow.",
                 "Each of the two hooks keeps only this share of its raise: factor = 1 + (factor - 1) * share. 0.02 = a fiftieth of the raise (a Legendary blow of about 140 base ends near 180 at level 0 and 350 at level 100). 1.0 = the old, unreduced raise.")
                 .defineInRange("raiseShare", 0.02, 0.0, 1.0);
         b.pop();

@@ -16,7 +16,7 @@ session): see "Verified / unverified" at the end.
 | Dance sequence sync (seed once) | `butoh/DanceChoreographer`, `butoh/DanceStatePayload`, `client/butoh/DanceClient` |
 | VFX `BUTOH_DANCE_RIPPLE`, `BUTOH_AFTERIMAGE` | `vfx/client/layer/ButohLayer.java` (additions only) |
 | Preview scenes | `tools/vfx_preview/scenes.d/butoh_dance.json` |
-| Config | `butoh/ButohConfig` (`nusmp-butoh-server.toml`) |
+| Config | `butoh/ButohConfig` (`nusmp/nusmp-butoh-server.toml`) |
 
 Both pages are appended last in ButohBook's own list. Note: GrimoireBook adds the universal pages (Devil Union, Summon Grimoire, Store/Draw Weapon,
 Mana Strike, Mana Zone, signature spells) AFTER the family list, so those shift by two mode numbers for the Butoh book, exactly as they do for the Soul /
@@ -82,7 +82,7 @@ applied twice.
 * Vertex budget (preview tool): ripple 96 / 400, after-image 84 / 400. Textures are the existing `butoh_*` ones plus the generic glow; nothing is
   allocated per frame beyond what the other layers already do.
 
-## Config (`nusmp-butoh-server.toml`, section `butoh`)
+## Config (`nusmp/nusmp-butoh-server.toml`, section `butoh`)
 `danceDrain` (0.01, 0..0.5, fraction of max magicule per second), `evadeMax` (0.65, 0..0.95), `danceCastBonus` (0.15), `danceShrink` (true),
 `danceSidestep` (true).
 
@@ -97,7 +97,7 @@ Everything else in the Butoh book stays open to anyone with the magic. If the ow
 * `NUSMP.java`, common setup (next to the other `NeoForge.EVENT_BUS` listeners): `com.newuniverse.nusmp.butoh.ButohEvents.register(NeoForge.EVENT_BUS);`
 * `NUSMP.java`, mod bus: `modEventBus.addListener(com.newuniverse.nusmp.butoh.DanceStatePayload::register);`
 * `NUSMP.java`, client block: `com.newuniverse.nusmp.client.butoh.DanceClient.register(NeoForge.EVENT_BUS);`
-* `NUSMP.java`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.butoh.ButohConfig.SPEC, "nusmp-butoh-server.toml");`
+* `NUSMP.java`: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.butoh.ButohConfig.SPEC, "nusmp/nusmp-butoh-server.toml");`
 * `vfx/VfxShape.java`: append after `LUCIUS_CORE_GEM` (and after anything other builders appended before this):
   `BUTOH_DANCE_RIPPLE, BUTOH_AFTERIMAGE;` (ButohLayer does not compile without them).
 * `vfx/client/VfxManager.java`: nothing to add, `ButohLayer` is already registered and now claims the two new shapes.

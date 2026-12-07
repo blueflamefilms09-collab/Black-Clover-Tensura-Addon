@@ -4,7 +4,7 @@ Owner request: "remake the Spirit lord Sylph but add something so it doesn't sou
 
 Nothing here was seen or heard in a game. Every picture is the project's headless rasteriser (section 11), every sound was checked by its numbers and spectrogram only (section 12).
 
-The whole feature is one **server** config switch: `magic.sylph` in `nusmp-sylph-server.toml` (default `true`; `false` gives back the old generic casting for everybody and the older fairy model of the exclusive Sylph).
+The whole feature is one **server** config switch: `magic.sylph` in `nusmp/nusmp-sylph-server.toml` (default `true`; `false` gives back the old generic casting for everybody and the older fairy model of the exclusive Sylph).
 
 ## 1. What she is
 

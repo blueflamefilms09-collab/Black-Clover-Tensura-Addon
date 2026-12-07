@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the owner asked for the grimoire books to be rebuilt (a Blender-made 3D model and a richer summon / cast effect) and for the old look to stay available:
- * {@code visual.classicGrimoires} (a CLIENT config, config/nusmp-grimoire-client.toml, this machine only, default false) draws the old model (GrimoireBookPlan) and none of the new
+ * {@code visual.classicGrimoires} (a CLIENT config, config/nusmp/nusmp-grimoire-client.toml, this machine only, default false) draws the old model (GrimoireBookPlan) and none of the new
  * effects (rune ring, glow halo, page flutter, cast flare). The server sends nothing different either way; only this client chooses what to draw, so it is a looks-only setting.
  * Registered from NUSMP (client side only).
  */

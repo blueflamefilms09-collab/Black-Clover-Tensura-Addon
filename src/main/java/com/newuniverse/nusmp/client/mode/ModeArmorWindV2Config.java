@@ -9,7 +9,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The CLIENT config {@code nusmp-modearmor-client.toml} (it only changes what THIS client draws; the dedicated server never registers it): {@code modeArmor.windLook}, which overlay Yuno's Wind Spirit
+ * The CLIENT config {@code nusmp/nusmp-modearmor-client.toml} (it only changes what THIS client draws; the dedicated server never registers it): {@code modeArmor.windLook}, which overlay Yuno's Wind Spirit
  * Dive wears: V2 (the default: the layered 3D coat, the arrow crown and the leaf wings, {@link ModeArmorWindV2}) or CLASSIC (the 73-quad overlay of {@link ModeArmorLayer}). Every other Wind user wears
  * the classic overlay either way. {@code modeArmor.windArms} picks the arms of V2: BLOCKY (default) or SMOOTH. The value is mirrored into {@link ModeArmorWindV2#setLook} when the file loads or reloads, so the layer reads a field, not a config, every frame.
  */

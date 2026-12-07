@@ -41,7 +41,7 @@ A data-driven framework (`ultimate/UltimateDef` + `UltimateRegistry`: id, book, 
 
 After the release the entry only finishes its pulses; a caster who died or left in that time loses the remaining pulses (the magicule is gone).
 
-## Settings (SERVER config `nusmp-ultimate-server.toml`, section `[ultimate]`)
+## Settings (SERVER config `nusmp/nusmp-ultimate-server.toml`, section `[ultimate]`)
 
 `enabled` (true; false = the books exactly as before), `maxSimultaneous` (2, 1 to 8, global), `cooldownTicks` (18000, never under 6000), `windupScale`, `radiusScale` (0.25 to 2), `damageScale` (0 to 2), `interruptFraction` (0.35), `sneakCancel` (true), `exhaustAfter` (true), `hitPlayers` (true; they still must be foes: PvP setting and teams), `gateStrictness` (EP x 0.5 to 4, floors 500,000 EP and step 12), `kingdomAnimations` (true; the charge animation follows the caster's kingdom, false = the old single loop), `showInCharacterGrimoires` (true; see above). Every value is clamped again by `UltimateRules` when read.
 

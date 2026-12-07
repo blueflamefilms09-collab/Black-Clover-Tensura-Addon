@@ -6,7 +6,7 @@ The Jibril ultimate keeps its eight `JIBRIL_*` shapes (nothing added, nothing re
 
 | | What |
 | --- | --- |
-| NEW | `JibrilModels` (pure geometry: 7 static meshes, the poser), `JibrilMeshDraw` (the drawer), `JibrilModelsConfig` (the CLIENT setting `visual.jibrilModels`, file `nusmp-jibril-client.toml`), `textures/particle/jibril_model_atlas.png` (512 x 512, 16 material cells) from `tools/gen_jibril_model_textures.py`, the scenes `tools/vfx_preview/scenes.d/jibril_models.json`, this doc, `JibrilModelsTest`. |
+| NEW | `JibrilModels` (pure geometry: 7 static meshes, the poser), `JibrilMeshDraw` (the drawer), `JibrilModelsConfig` (the CLIENT setting `visual.jibrilModels`, file `nusmp/nusmp-jibril-client.toml`), `textures/particle/jibril_model_atlas.png` (512 x 512, 16 material cells) from `tools/gen_jibril_model_textures.py`, the scenes `tools/vfx_preview/scenes.d/jibril_models.json`, this doc, `JibrilModelsTest`. |
 | REPLACED (only while the setting is on and the thing is near) | SHACKLES: the upper and the lower flat chain ring become hinged 3D cuffs, and a third strand of 3D chain links is added. JUDGMENT: nothing is removed (the thin braided spear of light stays as its trail), the 3D Spear of Heaven falls inside it and stands in the pillar. WORD: the flat scroll panel and the two nested flat halos become the 3D tome of law. COMMAND: the inner flat halo ring becomes the 3D crown. KINGDOM: the two flat halos, the orbiting feathers and the prismatic bloom over the caster become a 3D halo with three 3D law plates. WINGS: the two flat halos over the head become the 3D halo. A few little extras (petals, motes, sparks, feathers, one rays plane, one floor ring) are thinned while a model is drawn so every effect stays under its quad cap. |
 | KEPT | every 3.20.0 texture, every 3.20.0 draw call (they are the fallback and are drawn when the setting is off, the camera is far, the particle setting is minimal or the model does not fit the budget), the flat feathered wings, the pillar, ribbons, glyph, seals, rings, flashes, every duration, shape order, the 200-vertex budgets of KINGDOM and WINGS, the server code, the Time Magic layer (untouched). With `jibrilModels = false` the layer draws exactly what 3.20.0 drew. |
 
@@ -33,7 +33,7 @@ How it is read in game:
 
 ## Setting
 
-CLIENT config `visual.jibrilModels` (default true, file `nusmp-jibril-client.toml`, `JibrilModelsConfig`, mirrored into `JibrilModels.setEnabled`). It only changes how things look, so it is a client config; nothing is sent over the network. Off = the flat sprites of 3.20.0. Models are also off when the particle setting is minimal (`ctx.detail < 0.5`) and beyond 64 blocks (the halo, plates and cuffs of KINGDOM / WINGS beyond 42 blocks).
+CLIENT config `visual.jibrilModels` (default true, file `nusmp/nusmp-jibril-client.toml`, `JibrilModelsConfig`, mirrored into `JibrilModels.setEnabled`). It only changes how things look, so it is a client config; nothing is sent over the network. Off = the flat sprites of 3.20.0. Models are also off when the particle setting is minimal (`ctx.detail < 0.5`) and beyond 64 blocks (the halo, plates and cuffs of KINGDOM / WINGS beyond 42 blocks).
 
 ## How it is drawn (and why it is cheap)
 

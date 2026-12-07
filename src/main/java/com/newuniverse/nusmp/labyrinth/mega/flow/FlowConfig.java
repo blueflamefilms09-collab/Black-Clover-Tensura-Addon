@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: server config of the Rukh flow of the Mega-Dungeon and the decennial Metal Vessel (1.55.0),
- * {@code world/serverconfig/nusmp-labyrinth-mega-flow-server.toml}, section {@code [flow]}. Its own file (the pattern of {@code MegaConfig} and
+ * {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-flow-server.toml}, section {@code [flow]}. Its own file (the pattern of {@code MegaConfig} and
  * {@code EcoConfig}) so this builder's numbers never share a spec with another builder's, and a server owner who finds the multiplier too kind or the
  * rejection too harsh changes one number here, or turns the whole feature off with {@code enabled = false}, without touching anything else. Every value is
  * a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading); the two

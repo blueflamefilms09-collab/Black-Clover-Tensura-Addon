@@ -1,6 +1,6 @@
 # Hub economy: Tensura coins, Hub NPCs, quests, shop and the Dungeon Map (elite/hub, 1.83.0)
 
-Package `com.newuniverse.nusmp.elite.hub` (server and shared), `com.newuniverse.nusmp.client.elite.hub` (client). Config `nusmp-elite-hub-server.toml`, master switch `hub.enabled`. Self-tests `elite.hub.*`
+Package `com.newuniverse.nusmp.elite.hub` (server and shared), `com.newuniverse.nusmp.client.elite.hub` (client). Config `nusmp/nusmp-elite-hub-server.toml`, master switch `hub.enabled`. Self-tests `elite.hub.*`
 (`/multiverse mega selftest`). Lang fragment `tools/elite/hub_lang.json`. This is the owner's brief "Tensura Coin Universal Economy and Hub NPCs", built as the `hub` area of the 1.83.0 plan
 (`docs/elite/plan.md`).
 
@@ -96,7 +96,7 @@ player's `MapMemory` (the room they stand in is recorded every half second). `Du
 stair that leads on, and the player live with the way they face; drag to move, wheel to zoom. It shows the layout, not what is in the rooms.
 `map.mode`: `durable` (default, never used up: a map that eats itself while you are lost punishes the player it should help), `per_floor` (the first use on a floor uses one up, reopening it there is free) or `consumable`.
 
-## Config keys (`nusmp-elite-hub-server.toml`)
+## Config keys (`nusmp/nusmp-elite-hub-server.toml`)
 `hub.enabled`; `economy.currency` (`tensura_coins` | `magic_stones`), `economy.keepStoneDrops`, `economy.stoneValue`; `coins.scale`, `coins.mobChance`, `coins.mobBase`, `coins.chestBase`, `coins.bossBase`, `coins.riftMultiplier`,
 `coins.tierGrowth`, `coins.floorGrowth`, `coins.lootingBonus`; `npcs.spawn`; `shop.enabled`, `shop.priceScale`; `quests.enabled`, `quests.maxActive`, `quests.dailyCount`, `quests.rewardScale`; `map.enabled`, `map.mode`, `map.maxRooms`.
 

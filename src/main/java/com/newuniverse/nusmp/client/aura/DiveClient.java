@@ -8,7 +8,7 @@ import net.neoforged.neoforge.client.event.RenderLevelStageEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 /**
- * Spirit Dive remake: the one client entry point (a single line of the client block of the mod constructor): the client config {@code nusmp-spiritdive-client.toml} ({@link DiveClientConfig}), the
+ * Spirit Dive remake: the one client entry point (a single line of the client block of the mod constructor): the client config {@code nusmp/nusmp-spiritdive-client.toml} ({@link DiveClientConfig}), the
  * frame counter of the painters ({@link SpiritDiveFrame}), the first person flaming arm ({@link FireArmFirstPerson}), the first person gauntlets of the Djinn-style dive ({@link DiveFirstPerson}) and the particle trail ({@link DiveParticles}). The painters themselves are
  * registered by {@code AuraRegistry} ({@link SpiritDiveAura}, {@link FuegoleonArmAura}). Safe to call twice.
  */

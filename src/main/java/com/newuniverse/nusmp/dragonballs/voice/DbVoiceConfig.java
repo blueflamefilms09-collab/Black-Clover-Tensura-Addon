@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.dragonballs.voice;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Server config of the spoken Dragon Ball words: {@code serverconfig/nusmp-dbvoice-server.toml}. Every setting changes gameplay or what the server does with audio, so every one is a SERVER setting.
+ * Server config of the spoken Dragon Ball words: {@code serverconfig/nusmp/nusmp-dbvoice-server.toml}. Every setting changes gameplay or what the server does with audio, so every one is a SERVER setting.
  * {@code voice.enabled = false} is the old behaviour exactly (typed chat only; nothing listens, nothing loads). Reads answer the default while the config is not loaded (a self-test, a unit test).
  */
 public final class DbVoiceConfig {

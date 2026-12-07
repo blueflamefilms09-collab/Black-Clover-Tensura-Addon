@@ -215,12 +215,12 @@ Removed:
 
 | File | Key | Default |
 | --- | --- | --- |
-| `nusmp-dungeon-server.toml` (the whole file; `DungeonConfig` is no longer registered) | `dungeon.enabled`, `hazards`, `broadcast`, `life`, `noLoot`, `unbreakable`, `mawThreshold` (600.0), `mawMinutes` (20), `mawCooldownMinutes` (30), `regrowDays` (2.0), `simRadius` (3), `sentient`, `roomPopulation` (1.0), `roomRebirthMinutes` (30), `maxBornPerPlayer` (28), `juggernaut`, `juggernautThreat` (100.0), `juggernautCooldownMinutes` (10), `stoneDrops` (1.0) | 19 keys, booleans true |
-| `nusmp-labyrinth-server.toml` | `labyrinth.engine` (`"labyrinth"`) | the switch between the Spire and the caves |
-| `nusmp-labyrinth-mega-server.toml` | `mega.layout` (`"mega"`), `mega.legacyGates` (true) | the switch to the Spire, the old arches |
+| `nusmp/nusmp-dungeon-server.toml` (the whole file; `DungeonConfig` is no longer registered) | `dungeon.enabled`, `hazards`, `broadcast`, `life`, `noLoot`, `unbreakable`, `mawThreshold` (600.0), `mawMinutes` (20), `mawCooldownMinutes` (30), `regrowDays` (2.0), `simRadius` (3), `sentient`, `roomPopulation` (1.0), `roomRebirthMinutes` (30), `maxBornPerPlayer` (28), `juggernaut`, `juggernautThreat` (100.0), `juggernautCooldownMinutes` (10), `stoneDrops` (1.0) | 19 keys, booleans true |
+| `nusmp/nusmp-labyrinth-server.toml` | `labyrinth.engine` (`"labyrinth"`) | the switch between the Spire and the caves |
+| `nusmp/nusmp-labyrinth-mega-server.toml` | `mega.layout` (`"mega"`), `mega.legacyGates` (true) | the switch to the Spire, the old arches |
 
 An old config file that still has these keys is not an error: keys a spec does not define are ignored (the spec's correction step may also drop them from the file; not tried here). The labyrinth key
-`labyrinth.unbreakable` stays; it is the one the Guard now reads. `nusmp-dungeon-server.toml` is left on disk in old worlds, unread.
+`labyrinth.unbreakable` stays; it is the one the Guard now reads. `nusmp/nusmp-dungeon-server.toml` is left on disk in old worlds, unread.
 
 No config key was added.
 

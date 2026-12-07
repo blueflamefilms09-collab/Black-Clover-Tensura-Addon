@@ -35,7 +35,7 @@ they're actually good for late game as well, or make them scale with the player"
 - Applied **once**, in `BalanceLaw.damage(caster, ...)` only (`raw * epScale * lateGameScale * ...`), before `cap()`: PvP still ends at
   the pvp hit cap. **Players only**: a mob or boss caster is x1 (the Black Clover boss stats are untouched).
 - Read from `EnergyHelper.getMaxMagicule` (the same call `BalanceLaw.cost` uses), guarded; NaN / negative / zero give x1.
-- SERVER config `nusmp-server.toml` `[black_clover]`: `lateGameScaling = true` (false = the old damage), `lateGameScalingBaseline`,
+- SERVER config `nusmp/nusmp-server.toml` `[black_clover]`: `lateGameScaling = true` (false = the old damage), `lateGameScalingBaseline`,
   `lateGameScalingCap` (1 = off).
 
 **Covered** (every `BalanceLaw.damage(caster, ...)` hit by a player): all grimoire pages through `GrimoireBook.hurt*`, the 22 `book/` files

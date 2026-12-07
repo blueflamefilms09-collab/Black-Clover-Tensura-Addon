@@ -1,6 +1,6 @@
 # The Anime Multiverse GUI theme
 
-The menus of the mod have two looks, picked by the client config `ui.theme` (file `config/nusmp-ui-client.toml`):
+The menus of the mod have two looks, picked by the client config `ui.theme` (file `config/nusmp/nusmp-ui-client.toml`):
 
 | value | look |
 |---|---|
@@ -92,7 +92,7 @@ Terse and analytical, like Tensura's Great Sage / Raphael: a header ("Analysis c
 
 ## ui.tensuraOverlay (1.37.0)
 
-`config/nusmp-ui-client.toml`, `[ui] tensuraOverlay = false` (default). Gates `TensuraScreenTheme` (the magic circle, cyan brackets and the Great-Sage readout drawn over Tensura's own Skills windows: `AbilitySelectionScreen`, `SubAbilityModeSelectionScreen`, `AbilityCategoriesScreen`). Read through `UiThemeOptions.tensuraOverlay()`; when the config is not loaded yet it answers false.
+`config/nusmp/nusmp-ui-client.toml`, `[ui] tensuraOverlay = false` (default). Gates `TensuraScreenTheme` (the magic circle, cyan brackets and the Great-Sage readout drawn over Tensura's own Skills windows: `AbilitySelectionScreen`, `SubAbilityModeSelectionScreen`, `AbilityCategoriesScreen`). Read through `UiThemeOptions.tensuraOverlay()`; when the config is not loaded yet it answers false.
 
 Why: the analysis look ("Analysis complete. Notice: choose a category to browse its abilities.") is the mod's own voice and belongs inside the mod's own menus. Drawn over Tensura's window it looked as if Tensura itself showed the popup. The drawing code was not deleted (the project keeps what it has), it only sits behind this switch; set it to `true` to get the old overlay back.
 

@@ -71,7 +71,7 @@ The meshes: the spirit geo files stay untouched. The generator poses a geo model
 
 ## 5. The option
 
-`nusmp-spiritdive-client.toml`: `spiritDive.merge = true` (default). `false` draws no merge at all. It only changes what this client draws.
+`nusmp/nusmp-spiritdive-client.toml`: `spiritDive.merge = true` (default). `false` draws no merge at all. It only changes what this client draws.
 
 ## 6. Previews (`docs/previews/spirit_dive_merge/`, harness renders, not game screenshots)
 

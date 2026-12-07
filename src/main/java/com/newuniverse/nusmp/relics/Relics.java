@@ -27,7 +27,7 @@ import java.util.concurrent.ConcurrentHashMap;
 public final class Relics {
     private Relics() {}
 
-    /** How many ticks a look at a wearer stays good (by default; 1.99.0: the live value is {@link #ttl()}, set by {@code relicScanInterval} in nusmp-performance-common.toml). */
+    /** How many ticks a look at a wearer stays good (by default; 1.99.0: the live value is {@link #ttl()}, set by {@code relicScanInterval} in nusmp/nusmp-performance-common.toml). */
     public static final int TTL = 10;
 
     /** How many ticks a look at a wearer stays good right now: the config's {@code relicScanInterval} (10 by default, as {@link #TTL}). */

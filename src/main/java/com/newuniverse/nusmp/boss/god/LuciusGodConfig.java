@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the god-tier Lucius (1.45.0) is a stack of a dozen counter-mechanics, and the owner must be able to switch any one of them off
  * on a server without touching the others, or all of them with one master switch to get exactly the 1.42.0 fight back. Own spec file
- * ({@code nusmp-lucius-god-server.toml}, SERVER) so the numbers can be tuned without touching the other boss configs; the lead
+ * ({@code nusmp/nusmp-lucius-god-server.toml}, SERVER) so the numbers can be tuned without touching the other boss configs; the lead
  * registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, LuciusGodConfig.SPEC, "nusmp/nusmp-lucius-god-server.toml")}.
  * Plain {@code define}/{@code defineInRange} only. Reads fall back to the defaults before the config is loaded, so the rules hold from
  * the first tick. Every mechanic needs the master switch ({@code luciusGodTier}) <i>and</i> the final-arc switch
@@ -24,7 +24,7 @@ public final class LuciusGodConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("luciusGod");
         GOD_TIER = b.comment("Master switch of the god-tier Lucius (1.45.0): three stages with full health resets and every counter-mechanic below.",
-                        "Needs luciusAnimeArc (nusmp-boss-rules-server.toml). false = exactly the 1.42.0 final-arc fight.")
+                        "Needs luciusAnimeArc (nusmp/nusmp-boss-rules-server.toml). false = exactly the 1.42.0 final-arc fight.")
                 .define("luciusGodTier", true);
         THREE_STAGES = b.comment("Three stages: a fatal blow in stage 1 or 2 refills his health bar (the owner's third exception to 'no second wind', after the Gates and Time Reversal) and the next act begins.",
                         "false = the acts follow the 65% and 30% health lines of 1.42.0 and the single bar is the whole fight.")

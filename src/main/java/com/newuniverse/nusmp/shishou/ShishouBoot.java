@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: Shishou is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the item, the entity, the data components and the Black Flame effect, the server
- * config {@code nusmp-shishou-server.toml} ({@code relic.shishouEnabled}, {@code relic.shishouVoice}, a switch per skill), the payloads, the capability, the events and the CI self-tests
+ * config {@code nusmp/nusmp-shishou-server.toml} ({@code relic.shishouEnabled}, {@code relic.shishouVoice}, a switch per skill), the payloads, the capability, the events and the CI self-tests
  * ({@code relic.shishou}, {@code relic.shishou_claim}, {@code relic.shishou_skills}). Safe to call twice. The client half is {@code client.shishou.ShishouClient}, called from the client block of the
  * constructor; the weapon renderer lists {@link ShishouItems#renderables()}.
  */

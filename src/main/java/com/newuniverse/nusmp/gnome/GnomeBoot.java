@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Gnome (the Earth Spirit, docs/magic/gnome.md) is one self-contained feature, so it has one entry point: the single line the mod constructor calls. It registers the sound events of its own sound
- * set, the server config {@code nusmp-gnome-server.toml} ({@code magic.gnome}), the game events and the CI self-test {@code magic.gnome}. Safe to call twice. The client half (the Gnome key)
+ * set, the server config {@code nusmp/nusmp-gnome-server.toml} ({@code magic.gnome}), the game events and the CI self-test {@code magic.gnome}. Safe to call twice. The client half (the Gnome key)
  * is gone since 3.0.0 (no key: the grimoire's spirit pages and /multiverse spirit call the Gnome, its handle is registered here); the prop painter is {@code client.prop.GnomePropPainter}.
  */
 public final class GnomeBoot {

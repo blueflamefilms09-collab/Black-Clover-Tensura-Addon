@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.core.discovery;
 
 import net.neoforged.neoforge.common.ModConfigSpec;
 
-/** Server config of the discovery system: world/serverconfig/nusmp-discovery-server.toml */
+/** Server config of the discovery system: world/serverconfig/nusmp/nusmp-discovery-server.toml */
 public final class DiscoveryConfig {
     private DiscoveryConfig() {}
 

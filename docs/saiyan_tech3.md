@@ -1,6 +1,6 @@
 # Saiyan techniques III (3.71.0)
 
-Four more Saiyan techniques, next to everything else (nothing existing is changed; the ops are appended after `OP_METEOR = 17`). All of it is decided on the server; the client only asks (one byte, the existing `saiyan_action` packet). No new packet, no entity is ever spawned, no block is touched. Master switch: `[techniques3] enabled` in `nusmp-saiyan-server.toml`. Visuals are server-side particles through the budget (`Fx`); a client painter for the dragon is not part of this release.
+Four more Saiyan techniques, next to everything else (nothing existing is changed; the ops are appended after `OP_METEOR = 17`). All of it is decided on the server; the client only asks (one byte, the existing `saiyan_action` packet). No new packet, no entity is ever spawned, no block is touched. Master switch: `[techniques3] enabled` in `nusmp/nusmp-saiyan-server.toml`. Visuals are server-side particles through the budget (`Fx`); a client painter for the dragon is not part of this release.
 
 | Technique | Who | Key (default, rebindable) | What it does |
 |---|---|---|---|
@@ -9,7 +9,7 @@ Four more Saiyan techniques, next to everything else (nothing existing is change
 | **Ki Deflection** (`OP_DEFLECT = 20`) | any awakened Saiyan | Numpad 3 | Opens a 4 s window. Every second tick, projectiles within 4 blocks that are fast and not already turned (at most 8 per pulse) are sent back at their shooter at 1.2x speed (never faster than 3 blocks/tick), re-owned by the Saiyan so the damage is the Saiyan's. A projectile whose shooter the Saiyan may not hit (ally, protected place, PvP off) is left alone. Ki cost 4%. |
 | **Energy Transfer** (`OP_ENERGY = 21`) | any awakened Saiyan | Numpad 4 | Gives Ki to the nearest **allied player** within 8 blocks. The giver pays 20% of their own maximum; the ally gets that Ki less a 20% loss, at most 30% of the ally's own maximum per use (so Ki can never be multiplied). Cool-down 30 s. |
 
-All numbers are server settings (`nusmp-saiyan-server.toml`, section `[techniques3]`), each with a hard bound; the pure arithmetic is in `SaiyanTech3Rules`, the server logic in `SaiyanTechniques3`, the state in `SaiyanManager.Run.tech3` (dropped on logout, death, dimension change and when the system is switched off).
+All numbers are server settings (`nusmp/nusmp-saiyan-server.toml`, section `[techniques3]`), each with a hard bound; the pure arithmetic is in `SaiyanTech3Rules`, the server logic in `SaiyanTechniques3`, the state in `SaiyanManager.Run.tech3` (dropped on logout, death, dimension change and when the system is switched off).
 
 ## Worst-case cost
 - Server, per Saiyan: Dragon Fist <= 8 steps x ~10 particles, 8 UUID lookups, 1 blow, plus one foe query when started. God Bind: 1 UUID lookup and 2 velocity writes per tick on ONE foe, 1 particle ring (4 particles) per half second, 1 foe query when started. Ki Deflection: 1 projectile query (box radius <= 8) every second tick for <= 20 s, <= 8 projectiles handled (and 64 looked at) per pulse. Energy Transfer: 1 player query per use (<= 64 looked at), 6 particles.

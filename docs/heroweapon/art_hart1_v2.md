@@ -39,7 +39,7 @@ has the four new entries (sword, spear, and the grip points of the shield z 4.17
 
 ## The setting
 
-`nusmp-heroweapon-client.toml`, section `models`: `classicHeroWeaponModels` (default `false`). It is a CLIENT setting (looks only,
+`nusmp/nusmp-heroweapon-client.toml`, section `models`: `classicHeroWeaponModels` (default `false`). It is a CLIENT setting (looks only,
 nothing is sent to the server). When `true`, `WeaponRenderer.plainMesh` reads `weapon_meshes/classic/<id>.txt` with the skins of
 `textures/entity/weapon/classic/` for the base Legendary ids (ids starting `legendary_` without `_curse`), under the SAME mesh
 id, so the class, grip, shield-frame and display tables apply as before. A missing classic file falls back to the normal mesh.

@@ -77,7 +77,7 @@ Pure, no Minecraft types, tested: `PaladinStats` (numbers, strength scalar, hit 
 Server: `Paladins` (state, conversion, release, load, drive, recall), `PaladinChannel` (the three second channel), `PaladinCasts` (the page casts), `PaladinGoals` (goals, reflection), `PaladinEvents` (the game-bus handlers), `PaladinEffects` (the marker effect and its own DeferredRegister), `PaladinMemory` (owner deaths, world save), `PaladinNet` (marker announcement), `PaladinFx` (particles and sounds, existing circle shapes only), `SoulConfig`.
 Client: `PaladinClient` (one registration line), `PaladinLayer`, `PaladinOverlay`, `PaladinDraw`.
 
-## Config (`nusmp-soul-server.toml`, SERVER, plain defines)
+## Config (`nusmp/nusmp-soul-server.toml`, SERVER, plain defines)
 
 `soul.paladinEnabled` (true), `soul.paladinMax` (6, ceiling 1..6), `soul.paladinBase` (3), `soul.paladinMasteryStep` (25), `soul.paladinStrength` (1.0, 0..3), `soul.releasedHostile` (false), `soul.paladinOnPlayers` (true; reserved for a player wearing the effect, read by the client with the default if the server file is not synced).
 

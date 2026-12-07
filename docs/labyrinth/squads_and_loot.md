@@ -2,7 +2,7 @@
 
 Round 1.99.0, builder "squad-loot". Two packages: `com.newuniverse.nusmp.labyrinth.squad` (coordinated 5 to 8 member squads for the Dungeon Master) and
 `com.newuniverse.nusmp.labyrinth.loot` (a global loot modifier, thirty foods and elixirs, twenty-four pieces of pre-rolled gear, twenty-four monster parts, their
-recipes and their sale at the Hub). Configs `nusmp-labyrinth-squad-server.toml` and `nusmp-labyrinth-loot-server.toml`. Lang fragment `tools/lang/squad_loot.json`.
+recipes and their sale at the Hub). Configs `nusmp/nusmp-labyrinth-squad-server.toml` and `nusmp/nusmp-labyrinth-loot-server.toml`. Lang fragment `tools/lang/squad_loot.json`.
 Nothing here has been run in a game; section 9 is the honest list of what is therefore unverified.
 
 ## 1. What it does, in one page

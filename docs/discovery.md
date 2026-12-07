@@ -30,7 +30,7 @@ Only the mod's own namespace is tracked. Another mod's items are never hidden.
 ### Who sees everything
 
 * Creative mode, always.
-* Everybody, when the server config `discovery.showAll` is true (file `nusmp-discovery-server.toml`; default **false**).
+* Everybody, when the server config `discovery.showAll` is true (file `nusmp/nusmp-discovery-server.toml`; default **false**).
 * Operators (permission 2) and the console in the command lists (they can `/give` anything anyway). Operators in survival do **not** see everything in the Codex
   (a single-player world with cheats on would otherwise never hide anything); use creative mode or the config for that.
 

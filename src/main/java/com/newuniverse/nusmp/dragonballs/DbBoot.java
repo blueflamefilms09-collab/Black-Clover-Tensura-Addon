@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /**
  * Why: the Dragon Balls are one self-contained feature, so they have one entry point, the single line the mod constructor calls. It registers the 16 ball items and the Dragon Radar, the Shenron entity, the
- * server config {@code nusmp-dragonballs-server.toml} ({@code dragonBalls.*}), the sky packet, the server events (tick sweep, chat, ball item handling, deaths, login / respawn / clone for the permanent power,
+ * server config {@code nusmp/nusmp-dragonballs-server.toml} ({@code dragonBalls.*}), the sky packet, the server events (tick sweep, chat, ball item handling, deaths, login / respawn / clone for the permanent power,
  * start / stop), the commands ({@code /multiverse dragonballs ...}, {@code /dragonwish}) and the CI self-tests ({@code dragonballs.*}). Safe to call twice. The client half is
  * {@code client.dragonballs.DbClient}, called from the client block of the constructor; the creative tab lists {@link DbItems#creativeItems()}. See docs/dragon_balls.md.
  */
@@ -57,7 +57,7 @@ public final class DbBoot {
         NeoForge.EVENT_BUS.addListener(DbTeach::registerCommand);
         DbSelfTests.register();
         DbWordsSelfTests.register();                                                                   // dbwords.*: the lessons
-        // spoken words (Simple Voice Chat / the say relay): nusmp-dbvoice-server.toml, the gate job, the self-tests dbvoice.* (docs/dragon_balls_voice.md)
+        // spoken words (Simple Voice Chat / the say relay): nusmp/nusmp-dbvoice-server.toml, the gate job, the self-tests dbvoice.* (docs/dragon_balls_voice.md)
         container.registerConfig(ModConfig.Type.SERVER, DbVoiceConfig.SPEC, "nusmp/nusmp-dbvoice-server.toml");
         NeoForge.EVENT_BUS.addListener(DbVoice::onServerStarted);
         NeoForge.EVENT_BUS.addListener(DbVoice::onServerStopping);

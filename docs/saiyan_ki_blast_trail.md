@@ -8,7 +8,7 @@
 - **Flight Trail**: while flying, a ribbon in the form's ki colour with a hot core, three speed lines and two glows behind the flyer, fading in 14 ticks; the burst dash is wider and adds a flash and a ring.
 
 ## Settings
-- Client `nusmp-saiyan-look-client.toml`: `saiyan.kiBlast2` (default true). false: the older Ki Blast look (Roblox-style toolkit or 3.x), no trail. `saiyan.classicVfx = true` still shows only the old particles.
+- Client `nusmp/nusmp-saiyan-look-client.toml`: `saiyan.kiBlast2` (default true). false: the older Ki Blast look (Roblox-style toolkit or 3.x), no trail. `saiyan.classicVfx = true` still shows only the old particles.
 - Server `flight.trail` in the Saiyan config (default true): false = no trail packets are sent.
 
 ## Cost (rule 11)

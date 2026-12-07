@@ -14,7 +14,7 @@ Previews (made with the headless renderer, `python tools/render_preview/preview.
 * **Full form.** A page of cost tier 20 or more (the zone and signature pages) calls her full form: about 3.2 blocks, arms spread, standing on a ring of waves behind the caster for 5 seconds, casting from her raised hands.
   One per caster, at most one every 30 seconds, at most 6 on the whole server.
 * **The Spirit Lord of Water entity** (the exclusive `ElementalSpiritLordEntity` of kind UNDINE) is drawn as the same full form while `magic.undine` is on; the old mermaid look stays in the code behind the switch.
-* **Switches.** `magic.undine` (SERVER config `nusmp-undine-server.toml`, default true): false gives the old look, the old sound and the generic cast path. `magic.undineSpeech` (same file, default true): false = she hums and plays
+* **Switches.** `magic.undine` (SERVER config `nusmp/nusmp-undine-server.toml`, default true): false gives the old look, the old sound and the generic cast path. `magic.undineSpeech` (same file, default true): false = she hums and plays
   her sounds but does not speak. Caps `caps.maxSpirits` (48), `caps.maxFull` (6), `caps.soundsPerSecond` (12). Looks-only settings are the existing client effect quality.
 * The pages, their ids, numbers and cooldowns of the Water grimoire are untouched.
 

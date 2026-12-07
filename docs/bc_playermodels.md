@@ -2,7 +2,7 @@
 
 Owner request: the Black Clover bosses should use the player's model, but better designed, with the quality of the No Index mod's player-model characters (painted anime face, layered cube hair, crown with gem, halo, bracers with tassels, translucent skirt, sparkle).
 
-Setting: **`bossLooks.bcPlayerModel`** in `config/nusmp-playermodel-client.toml`. It is a **CLIENT** config (like every other look option of the kit, because it only changes how a boss is drawn, nothing about the fight). Default **true**. **false restores the previous rendering exactly**, Lucifero's Blender body included. Ids, hitboxes, saves, drops and fights are untouched.
+Setting: **`bossLooks.bcPlayerModel`** in `config/nusmp/nusmp-playermodel-client.toml`. It is a **CLIENT** config (like every other look option of the kit, because it only changes how a boss is drawn, nothing about the fight). Default **true**. **false restores the previous rendering exactly**, Lucifero's Blender body included. Ids, hitboxes, saves, drops and fights are untouched.
 
 ## What is a software render here, and what was not seen
 

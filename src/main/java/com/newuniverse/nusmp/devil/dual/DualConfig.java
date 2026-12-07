@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.devil.dual;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of Double Magic, One of One and the devil-magic immunities ({@code serverconfig/nusmp-devil-dual-server.toml}, docs/devil_double_magic.md). Every one of them changes gameplay, so
+ * Why: the SERVER settings of Double Magic, One of One and the devil-magic immunities ({@code serverconfig/nusmp/nusmp-devil-dual-server.toml}, docs/devil_double_magic.md). Every one of them changes gameplay, so
  * it is a server setting (rule 9), and every value is clamped again when read. Each new behaviour has a switch that restores the game as it was before: {@code ultimate.enabled = false} grants no skill (and takes
  * back none that was given), {@code oneOfOne.enabled = false} lets any number of players hold one devil, {@code immunity.*} = false lets Adaptability and law-domination act on devil magic again. The look of the
  * skill icon is a CLIENT setting ({@code client.devil.DevilIconClient}).

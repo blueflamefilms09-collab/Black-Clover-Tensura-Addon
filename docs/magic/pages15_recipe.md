@@ -8,7 +8,7 @@ Owner: "I want every grimoire to have 15 spells." Missing spells are made **cano
 | Piece | Where | What it does |
 |---|---|---|
 | Hook | `book/GrimoireBook.familyAll()` | `Pages15.append(path, BasicPages.append(path, CharacterPagesRest.append(path, f)))`: the new pages are the LAST family pages of a book, so no mode number, unlock bit, mastery or save moves (rule 2). |
-| Setting | `charset/CharacterSetConfig` (file `nusmp-character-spells-server.toml`, section `[magic]`) | `pagesFifteen`, default **true**, SERVER config. `false` returns every list unchanged (the books exactly as before). |
+| Setting | `charset/CharacterSetConfig` (file `nusmp/nusmp-character-spells-server.toml`, section `[magic]`) | `pagesFifteen`, default **true**, SERVER config. `false` returns every list unchanged (the books exactly as before). |
 | Dispatcher | `book/pages15/Pages15.java` + `Pages15Plan.java` | Asks only the batch that owns a book (the book -> batch table equals the plan in `page_counts.md` section 8; a test compares the two). Catches a batch that throws (its books keep their old pages), skips an id the book already has, never goes past 64 family pages. |
 | Batches | `book/pages15/Batch1.java` ... `Batch8.java` | Empty. **Each builder edits only its own `BatchN.java`.** |
 | Kit | `book/pages15/Pages15Kit.java` | Page factories by tier, the standard casts with the tier's damage, and a bounded `Ctx` for custom spells. Section 3. |

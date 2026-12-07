@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: Paladin Conversion changes how a whole creature behaves, so each of its knobs must be a switch the owner can turn without a
  * rebuild: the ceiling of the follower limit, the strength of the buffs, whether a released Paladin turns hostile again. Own spec
- * file ({@code nusmp-soul-server.toml}, SERVER) so it never touches another feature's config; the lead registers it with
+ * file ({@code nusmp/nusmp-soul-server.toml}, SERVER) so it never touches another feature's config; the lead registers it with
  * {@code modContainer.registerConfig(ModConfig.Type.SERVER, SoulConfig.SPEC, "nusmp/nusmp-soul-server.toml")}. Plain {@code define} and
  * {@code defineInRange} only. Reads fall back to the defaults before the config is loaded.
  */

@@ -8,7 +8,7 @@
 > **Saves.** The block, block entity, menu, item, upgrade items, the `anime_multiverse:backpack_tier` component and the `anime_multiverse:backpack_upgrade` recipe serializer are no longer registered, with
 > no inert legacy registration: NeoForge loads a world with a missing block or item (the block becomes air, a stack with an unknown item is dropped from the inventory, a block entity
 > of an unknown type is skipped, an unknown component is ignored; the log lists the missing registry entries), so removal cannot crash a load. A backpack in an old world, chest or
-> inventory is lost; the contents of a placed pack go with it. Unknown `[backpack]` keys in `nusmp-labyrinth-loot-server.toml` are ignored and dropped by the config loader.
+> inventory is lost; the contents of a placed pack go with it. Unknown `[backpack]` keys in `nusmp/nusmp-labyrinth-loot-server.toml` are ignored and dropped by the config loader.
 
 Release 1.107.0, lane "loot" of the dungeon gaps. Code in `com.newuniverse.nusmp.labyrinth.loot` (Luck curve, armour pick, the modifier) and
 `com.newuniverse.nusmp.labyrinth.loot.backpack` (the placeable, upgradable Backpack, REMOVED in 1.110.0); additions in `elite/hub` (the coin roll) and `client/loot`. Lang fragment
@@ -44,7 +44,7 @@ extra              = clamp( mean + sigma * N(0,1),  0,  maxFactor - 1 )      sig
 count(base)        = base + stochasticRound(extra * base), at most max(base, stack size)
 ```
 
-Defaults (config `nusmp-labyrinth-loot-server.toml`, section `[luck]`): `gainPerLuck 0.06`, `depthGain 0.5`, `maxFactor 3.0`. The middle of the extra, as a fraction of the base count:
+Defaults (config `nusmp/nusmp-labyrinth-loot-server.toml`, section `[luck]`): `gainPerLuck 0.06`, `depthGain 0.5`, `maxFactor 3.0`. The middle of the extra, as a fraction of the base count:
 
 | Luck \ floor | 1 | 50 | 200 | 1000 |
 |---|---|---|---|---|
@@ -106,7 +106,7 @@ Armour with a rolled line set is a reason to open chests on every floor.
 Removed at the owner's request. Its code (`labyrinth/loot/backpack/**`, `client/loot/BackpackScreen`), recipes, loot table, models, blockstate, textures, art generator,
 lang keys, config section, drop roll (`BackpackDrops`, `LuckGauss.backpackChance`), self-tests and tests are gone. See the note at the top for save behaviour.
 
-## 6. Config (`nusmp-labyrinth-loot-server.toml`)
+## 6. Config (`nusmp/nusmp-labyrinth-loot-server.toml`)
 
 `[luck]` `scaleCounts`, `gainPerLuck`, `depthGain`, `maxFactor`, `scaleCoins`, `coinGainPerLuck`, `coinMaxFactor`, `armourRolls`, `armourRate`;
 (The `[backpack]` section was removed in 1.110.0.) Every one is read through `LootConfig.get` (the default while the spec is not loaded).

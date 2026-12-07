@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: two behaviours of the quest side are the operator's call: whether the bundled questline installs itself the first time a server
  * starts without any quest folder, and whether a boss kill or arena victory counts for the whole FTB team around the killer. Own spec file
- * ({@code nusmp-quests-server.toml}, SERVER); the lead registers it with
+ * ({@code nusmp/nusmp-quests-server.toml}, SERVER); the lead registers it with
  * {@code modContainer.registerConfig(ModConfig.Type.SERVER, QuestsConfig.SPEC, "nusmp/nusmp-quests-server.toml")}. Plain {@code define} only;
  * reads fall back to the defaults before the config is loaded.
  */

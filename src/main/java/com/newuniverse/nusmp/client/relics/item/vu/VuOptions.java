@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.client.relics.item.vu;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The client switches of the visual upgrade of the Genesis weapons: config/nusmp-visual-upgrade-client.toml.
+ * The client switches of the visual upgrade of the Genesis weapons: config/nusmp/nusmp-visual-upgrade-client.toml.
  * {@code visual.upgrade} (default true): draw the upgraded meshes; off = the old meshes of the 1.97.0 weapons, unchanged (the fallback).
  * {@code visual.particles} (default true): the ambient motes, ground glow and signature bursts of the upgraded weapons (still limited by the client particle budget and the effect quality).
  * {@code visual.trails} (default true): the swing trails of the upgraded weapons.

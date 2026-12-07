@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the server owner decides whether the spirit control plane applies ({@code magic.spiritControl}, default true: the grimoire's spirit pages and the {@code /multiverse spirit} command; false hides the pages,
  * refuses the commands and stops combat mode; the spirits themselves are untouched, but note that their old keys are gone for good) and every number of combat mode. These change gameplay, so they are SERVER
- * settings. File: nusmp-spirit-control-server.toml (registered by {@link SpiritControlBoot}). Every number has hard bounds so a config cannot make combat mode unbounded.
+ * settings. File: nusmp/nusmp-spirit-control-server.toml (registered by {@link SpiritControlBoot}). Every number has hard bounds so a config cannot make combat mode unbounded.
  */
 public final class SpiritControlConfig {
     public static final ModConfigSpec SPEC;

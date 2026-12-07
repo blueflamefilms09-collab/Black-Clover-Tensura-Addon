@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.squad;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the squads, {@code nusmp-labyrinth-squad-server.toml}, section {@code [squads]}. The switch {@code enabled} (default ON) is what keeps the
+ * Why: server config of the squads, {@code nusmp/nusmp-labyrinth-squad-server.toml}, section {@code [squads]}. The switch {@code enabled} (default ON) is what keeps the
  * old behaviour available: with it false the Dungeon Master spawns exactly the groups its tables and budget give, with no squad, no roles and no extra goals, which is
  * the path that existed before squads. The other keys are the numbers the brief calls guesses (the morale reaction, how many survivors break the nerve, how fast healers
  * heal) and are kept here so a server can retune them. Every value is a plain {@code define} / {@code defineInRange} and every reader goes through {@link #get}, which

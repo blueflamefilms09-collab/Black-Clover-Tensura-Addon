@@ -5,7 +5,7 @@ import com.newuniverse.nusmp.relics.Grade;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the Region Themes and the Crucible of Choice, {@code world/serverconfig/nusmp-labyrinth-mega-theme-server.toml}, section
+ * Why: server config of the Region Themes and the Crucible of Choice, {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-theme-server.toml}, section
  * {@code [theme]}. Its own spec (the pattern of {@code DndConfig} and {@code MegaConfig}) so this builder's switches never edit another builder's
  * file, and so an owner who finds the catastrophes too harsh or too soft can retune them without a mod update: nothing here could be balanced in a
  * game before it shipped, so every number a player feels (flood length and strength, collapse damage, spirit strength and patience) is a key. Plain

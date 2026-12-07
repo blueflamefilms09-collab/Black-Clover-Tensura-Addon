@@ -21,7 +21,7 @@ public final class UpgradeConfig {
         GUI_MODEL = b.comment("Show the upgraded 3D model, tilted, in the inventory slot instead of the flat sprite (the sprite stays the default icon).")
                 .define("guiModel", false);
         PARTICLES = b.comment("The ambient particle layers of the upgraded weapons (motes, a halo ring, sparks along the blade, a pool of light at the feet, a flare at the hand, a light shaft, rare flares). "
-                        + "They follow the effect quality and the client particle budget of nusmp-performance-client.toml; off = none (the models and their glow stay).")
+                        + "They follow the effect quality and the client particle budget of nusmp/nusmp-performance-client.toml; off = none (the models and their glow stay).")
                 .define("particles", true);
         b.pop();
         SPEC = b.build();

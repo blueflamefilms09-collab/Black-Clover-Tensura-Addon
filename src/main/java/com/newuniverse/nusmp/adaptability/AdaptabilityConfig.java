@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.adaptability;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the SERVER settings of the Adaptability skill ({@code serverconfig/nusmp-adaptability-server.toml}, 3.70.0). Every number changes gameplay, so every number is a server setting (rule 9).
+ * Why: the SERVER settings of the Adaptability skill ({@code serverconfig/nusmp/nusmp-adaptability-server.toml}, 3.70.0). Every number changes gameplay, so every number is a server setting (rule 9).
  * Each is clamped again when it is read, so a hand-edited file cannot go past a bound; unloaded (a test, an early call) reads the default. {@code enabled = false} turns the skill's effects off.
  */
 public final class AdaptabilityConfig {

@@ -59,7 +59,7 @@ Those keep their particles.
 
 ## The classic setting
 
-The setting is `saiyan.classicVfx` in `config/nusmp-saiyan-look-client.toml`. It is a CLIENT setting (looks only) and defaults to `false`.
+The setting is `saiyan.classicVfx` in `config/nusmp/nusmp-saiyan-look-client.toml`. It is a CLIENT setting (looks only) and defaults to `false`.
 
 The server always sends the new shapes, and it still sends the old particle sprays exactly as before; nothing on the server was removed. With `classicVfx = true`,
 `KiLayer` draws nothing, so the player sees exactly the 3.89 look. This is the simplest correct way to do it:

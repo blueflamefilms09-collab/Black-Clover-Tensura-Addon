@@ -27,8 +27,8 @@ the Rukh particles (not touched). The overlay does not replace `ModBossBarOverla
 | Attachment `anime_multiverse:system_state` (quest, stat points, counters), payloads `anime_multiverse:system_sync` and `anime_multiverse:system_toast` | NEW |
 | Five quest kinds as data (`quests.json`), pure roller and state machine, rewards, stat table (`stats.json`) | NEW |
 | Item `anime_multiverse:shadow_core` + data component `anime_multiverse:shadow_core_charges`, extraction of slain Holy creatures as shadows | NEW |
-| Client layer `anime_multiverse:system_overlay`, toggle key, client config `nusmp-labyrinth-mega-system-client.toml` | NEW |
-| Server config `nusmp-labyrinth-mega-system-server.toml`, command `/multiverse mega system ...`, quest keys `mega.system_quest`, `mega.shadow` | NEW |
+| Client layer `anime_multiverse:system_overlay`, toggle key, client config `nusmp/nusmp-labyrinth-mega-system-client.toml` | NEW |
+| Server config `nusmp/nusmp-labyrinth-mega-system-server.toml`, command `/multiverse mega system ...`, quest keys `mega.system_quest`, `mega.shadow` | NEW |
 | Tools: `tools/system/` (overlay preview, item model generator and preview, lang generator), `docs/labyrinth/mega_system.md` | NEW |
 
 ---------------------------------------------------------------------------------------------------------------------------------------------
@@ -156,10 +156,10 @@ per-stat limit of 30 points the best build is a strong player, not a god. The at
 
 ## 6. Configuration, commands, keys, lang
 
-**Server** `nusmp-labyrinth-mega-system-server.toml`, section `[system]`: `enabled` true, `abyssalToo` false (the brief puts the System on the Holy road), `questChance` 1.0,
+**Server** `nusmp/nusmp-labyrinth-mega-system-server.toml`, section `[system]`: `enabled` true, `abyssalToo` false (the brief puts the System on the Holy road), `questChance` 1.0,
 `ambushQuests` true, `statWeight` 70, `shadowCoreWeight` 30, `rechargeFirst` true, `maxStatPoints` 30, `extractWindowTicks` 100, `extractRadius` 12, `maxMinions` 3,
 `minionStrength` 0.7, `minionMinutes` 30.
-**Client** `nusmp-labyrinth-mega-system-client.toml`, `[system]`: `enabled` true, `scale` 1.0 (0.5 to 2), `anchor` 0 (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right), `alpha` 0.67
+**Client** `nusmp/nusmp-labyrinth-mega-system-client.toml`, `[system]`: `enabled` true, `scale` 1.0 (0.5 to 2), `anchor` 0 (0 top-left, 1 top-right, 2 bottom-left, 3 bottom-right), `alpha` 0.67
 (0.1 to 1), `showStats` true, `toasts` true.
 **Key** `key.anime_multiverse.system_toggle`, default Y, category "Multiverse of Anime": hides or shows the window for the session (the config's `enabled` is the lasting switch).
 **Command** (permission 2, attached by the lead under `/multiverse mega`): `system status [player]`, `system quest roll|complete|fail|clear [player]`,
@@ -219,7 +219,7 @@ new kind, unfinished at floor 3 FAILED, a revisit starts nothing, the boss floor
 
 ## 10. Lead integration (the exact lines)
 
-1. `NUSMP.java`, server configs: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.system.SystemConfig.SPEC, "nusmp-labyrinth-mega-system-server.toml");`
+1. `NUSMP.java`, server configs: `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.system.SystemConfig.SPEC, "nusmp/nusmp-labyrinth-mega-system-server.toml");`
 2. `NUSMP.java`, inside `if (FMLEnvironment.dist == Dist.CLIENT) { ... }`: `com.newuniverse.nusmp.client.mega.system.SystemClient.init(modEventBus, modContainer);` (it registers the layer, the key and
    the client config itself).
 3. `MultiverseCommands` (the `/multiverse mega` node): `.then(com.newuniverse.nusmp.labyrinth.mega.system.SystemRegistry.command())`.

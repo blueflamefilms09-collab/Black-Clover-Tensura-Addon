@@ -23,7 +23,7 @@ dungeon players reach, while not one line, block, mob or dimension of the legacy
 * **Save compatibility.** `anime_multiverse:living_dungeon`, its blocks (`dungeon_maw`, `dungeon_gate`, `maw_root`, ...), its mobs, its
   attachments and its config stay registered exactly as before, so an old world's chunks, chests and persistent player NBT load
   without a missing-registry warning. New enum entries are only appended.
-* **`labyrinth.engine` decides where the doors lead.** `nusmp-labyrinth-server.toml`, `[labyrinth] engine = "labyrinth"`
+* **`labyrinth.engine` decides where the doors lead.** `nusmp/nusmp-labyrinth-server.toml`, `[labyrinth] engine = "labyrinth"`
   (default) or `"legacy"`. Both dimensions exist in every world; the switch only changes the routing of Dungeon Maws, the Root
   Gates and `/multiverse dungeon enter` (section 4). A server can flip back to the caves at any time without a world reset.
 
@@ -164,7 +164,7 @@ Drop the zip into `world/datapacks/` (or `/datapack enable`). It switches the va
   their own loot (heavy cores, ominous vaults); a server that wants both the Labyrinth and its farms keeps them. The mod never
   removes vanilla content by default; this pack is offered for servers that want the Labyrinth to be THE dungeon.
 
-## 10. Config (`labyrinth/LabyrinthConfig.java`, `nusmp-labyrinth-server.toml`, `[labyrinth]`)
+## 10. Config (`labyrinth/LabyrinthConfig.java`, `nusmp/nusmp-labyrinth-server.toml`, `[labyrinth]`)
 
 | key | default | what |
 |---|---|---|
@@ -183,7 +183,7 @@ on a bad value instead of throwing). `LabyrinthConfig.get(v)` answers the defaul
 
 * `com.newuniverse.nusmp.labyrinth.LabyrinthSystem.init(modEventBus);` **before** `NUItems.ITEMS.register(modEventBus)` (the block
   items of every Labyrinth registry go on `NUItems.ITEMS`).
-* `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.LabyrinthConfig.SPEC, "nusmp-labyrinth-server.toml");`
+* `modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.LabyrinthConfig.SPEC, "nusmp/nusmp-labyrinth-server.toml");`
 * Client section: `com.newuniverse.nusmp.client.labyrinth.LabyrinthClient.init(modEventBus);`
 * Creative tab: `anime_multiverse:labyrinth_gate`, `anime_multiverse:labyrinth_exit`. Lang: `block.anime_multiverse.labyrinth_gate` "Labyrinth Gate",
   `block.anime_multiverse.labyrinth_exit` "Labyrinth Exit Gate".

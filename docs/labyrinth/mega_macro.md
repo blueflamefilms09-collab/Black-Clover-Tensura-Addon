@@ -1,7 +1,7 @@
 # MACRO: the Sanctuary Hub's terrain generator (3D noise, 3D Wave Function Collapse, a `ChunkGenerator`) - 1.55.0
 
 Builder `mmc` of the bidirectional Mega-Dungeon (`docs/labyrinth/mega_floors.md`, brief system 2). Package `com.newuniverse.nusmp.labyrinth.mega.macro`, tests under
-`src/test/java/.../mega/macro`, config `nusmp-labyrinth-mega-macro-server.toml` (section `[macro]`), command `/multiverse mega macro`.
+`src/test/java/.../mega/macro`, config `nusmp/nusmp-labyrinth-mega-macro-server.toml` (section `[macro]`), command `/multiverse mega macro`.
 
 **State of this document.** Written without a game. The pure model, both solvers and every number below are unit tested and were LOOKED AT as pictures (section 10);
 the Minecraft-facing classes compile against the API stubs and were checked line by line against the 1.21.1 `ChunkGenerator` contract (section 8), but nothing was run
@@ -241,7 +241,7 @@ from then on (a changed config over existing chunks would leave a seam).
 
 ## 9. Config, command, self-tests, integration
 
-**Config** `nusmp-labyrinth-mega-macro-server.toml`, section `[macro]` (class `MacroConfig`): `enabled` true; `cell` 6 (4..8); `wfcTries` 12 (1..64); `spireNoise` 2.0 (0..4); `chasmNoise` 3.0 (0..6); `hillAmplitude` 5.0 (0..12).
+**Config** `nusmp/nusmp-labyrinth-mega-macro-server.toml`, section `[macro]` (class `MacroConfig`): `enabled` true; `cell` 6 (4..8); `wfcTries` 12 (1..64); `spireNoise` 2.0 (0..4); `chasmNoise` 3.0 (0..6); `hillAmplitude` 5.0 (0..12).
 
 **Command** `/multiverse mega macro` (permission 2): `info` (the hub seed, the landmark switch, the numbers, how long the model took to build, the solver's restarts / fallbacks / collapses / backtracks / time), `sample <x> <y> <z>`
 (what the model says is there, what the world has there if the chunk is loaded, never loads a chunk).

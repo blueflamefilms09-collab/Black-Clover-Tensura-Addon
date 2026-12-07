@@ -4,7 +4,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
  * Why: the switches of the places where the characters of the arcs appear (the story arenas and the Chronicle, the Promenade of the Hub and the friends who
- * stand on it, the saga rewards, how hard a floor boss grows with depth), {@code nusmp-arc-world-server.toml}, section {@code [arc]}. The three switches the
+ * stand on it, the saga rewards, how hard a floor boss grows with depth), {@code nusmp/nusmp-arc-world-server.toml}, section {@code [arc]}. The three switches the
  * brief names for the layer as a whole ({@code storyGate}, {@code floorBosses}, {@code floorBossChance}) already live in {@code ArcConfig}; this file holds
  * only what this part adds, in its own file so it ships and is documented with the part. Every value is a plain {@code define} / {@code defineInRange}
  * (never {@code defineInList}: a list-validated value throws while the server is still loading) and every reader goes through {@link #get}, which answers

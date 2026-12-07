@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.labyrinth.mega.system;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: server config of the System (the Solo Leveling layer of the dungeon), {@code world/serverconfig/nusmp-labyrinth-mega-system-server.toml}, section
+ * Why: server config of the System (the Solo Leveling layer of the dungeon), {@code world/serverconfig/nusmp/nusmp-labyrinth-mega-system-server.toml}, section
  * {@code [system]}. Its own file (the pattern of {@code DndConfig}, {@code MegaConfig} and {@code EcoConfig}) so this builder's switches never share a spec with
  * another builder's. Everything the owner will want to tune after the first play is here and nowhere in code: whether the System exists at all, how often a floor
  * has a quest, the weights of the two rewards, whether a reward recharges a held core before it gives a new one, how long and how far a death stays extractable,

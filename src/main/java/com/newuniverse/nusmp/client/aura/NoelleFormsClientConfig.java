@@ -7,7 +7,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the CLIENT config of Noelle's armour forms ({@code config/nusmp-noelle-forms-client.toml}): {@code noelleForms.classicLook} (default false) draws the first Valkyrie Dress (the Water armour
+ * Why: the CLIENT config of Noelle's armour forms ({@code config/nusmp/nusmp-noelle-forms-client.toml}): {@code noelleForms.classicLook} (default false) draws the first Valkyrie Dress (the Water armour
  * of 1.93.0) instead of the remade Valkyrie / Saint Valkyrie Dress. A look-only setting: nothing on the server depends on it. The value is copied into {@link NoelleFormsOptions} when the config
  * loads or reloads.
  */

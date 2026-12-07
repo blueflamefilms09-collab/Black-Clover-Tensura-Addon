@@ -8,7 +8,7 @@ import net.neoforged.fml.event.config.ModConfigEvent;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * The CLIENT config {@code nusmp-star-v2-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it):
+ * The CLIENT config {@code nusmp/nusmp-star-v2-client.toml} (it only changes what THIS client draws; the dedicated server never registers it and nothing is sent for it):
  * <ul>
  *   <li>{@code vfx.element.star}: the look of the Star nodes (placed stars, constellation lines, Conjunction, the Scutum pane, the Hasta lance, the whip, the Black Neverland dome). V2 (default) is the
  *       anime-cel / volumetric-glow look; V1 draws them as the old starlight beam and a star as a plain glow.</li>

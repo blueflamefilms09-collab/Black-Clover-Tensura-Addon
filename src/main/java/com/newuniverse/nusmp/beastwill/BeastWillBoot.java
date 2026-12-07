@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.NeoForge;
 
 /**
  * Why: the Beast Will system (docs/beastwill.md) is one self-contained feature, so it has one entry point: the single line the mod constructor calls (before {@code NUItems.ITEMS.register}). It registers the
- * save attachment, the core's data component and item, the server config {@code nusmp-beastwill-server.toml}, the three packets, the game events (which include the data reload listener and the
+ * save attachment, the core's data component and item, the server config {@code nusmp/nusmp-beastwill-server.toml}, the three packets, the game events (which include the data reload listener and the
  * commands) and the CI self-tests {@code beastwill.*}. Safe to call twice. The client half (keys, HUD, absorption screen, aura painter) is {@code client.beastwill.BeastWillClient}, wired by the client
  * setup; this class names no client class.
  */

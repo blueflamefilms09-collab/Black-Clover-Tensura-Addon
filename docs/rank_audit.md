@@ -11,7 +11,7 @@ The relic card itself (`UnifiedTooltipRules.banner`, `RelicTooltip`) builds the 
 
 * Items that have a rank in `rankings.json` (the Djinn, the Genesis weapons, rules by prefix and suffix) show the card in the one rank line under the name (`tooltip/RankTooltip.java:55`).
 * The mod's own older ranks keep their enums (saves and packets still use the old names; owner rule 2) and are mapped to a grade in `rankings.json` `"legacy"`; the display asks `RankCards`.
-* Setting: `rankDisplay.rankDisplayClassic` (client file `nusmp-rank-display-client.toml`, default false). On: every site below shows its old text again.
+* Setting: `rankDisplay.rankDisplayClassic` (client file `nusmp/nusmp-rank-display-client.toml`, default false). On: every site below shows its old text again.
 
 ## Converted (what the player reads changed)
 

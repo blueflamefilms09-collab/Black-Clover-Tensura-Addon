@@ -1,6 +1,6 @@
 # Unique Guardian
 
-Package `com.newuniverse.nusmp.unique`. Server config `nusmp-unique-server.toml`. Saved file `nusmp_unique.dat`. Self-tests `unique.rules`, `unique.kinds`, `unique.world`.
+Package `com.newuniverse.nusmp.unique`. Server config `nusmp/nusmp-unique-server.toml`. Saved file `nusmp_unique.dat`. Self-tests `unique.rules`, `unique.kinds`, `unique.world`.
 
 ## What it does
 
@@ -49,7 +49,7 @@ Notes:
 * A Holy Weapon is a projection of a bond and cannot be destroyed as an item, so only the "holder never comes back" case applies. It only runs while the `holyUnique` setting of the Hero weapons is on.
 * A Charter grimoire and a Dragon Ball carry no token of their own, so the guardian stamps the item with a hidden epoch (`ug_epoch`) when it first sees it. After a return, a copy with an older epoch is an old copy.
 
-## Settings (`nusmp-unique-server.toml`, SERVER)
+## Settings (`nusmp/nusmp-unique-server.toml`, SERVER)
 
 | Key | Default | Meaning |
 | --- | --- | --- |

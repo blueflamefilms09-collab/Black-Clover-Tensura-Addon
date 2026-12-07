@@ -58,7 +58,7 @@ public final class DjinnClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { DjinnClientState.clear(); DjinnAmbient.clear(); DjinnGui.clear(); });
     }
 
-    /** The client options of the active Djinn panel (style NEW or CLASSIC, anchor): nusmp-djinn-gui-client.toml. */
+    /** The client options of the active Djinn panel (style NEW or CLASSIC, anchor): nusmp/nusmp-djinn-gui-client.toml. */
     private static void registerGuiConfig() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();

@@ -12,7 +12,7 @@ import java.util.Locale;
  * lines, Quartile Scutum and the whip. B (soft additive bloom) is Conjunction, the far-distance sprites of the stars, the dome, and the beam of Quartile Hasta (whose head is an A spear). The palette is a
  * PLACEHOLDER (gold-white and starlight blue): no canon still of Star Magic was available to the author.
  *
- * <p>Two CLIENT options (file {@code nusmp-star-v2-client.toml}, mirrors only the client writes; nothing is sent over the network for them): {@code vfx.element.star} = {@link Style#V2} (default) or
+ * <p>Two CLIENT options (file {@code nusmp/nusmp-star-v2-client.toml}, mirrors only the client writes; nothing is sent over the network for them): {@code vfx.element.star} = {@link Style#V2} (default) or
  * {@link Style#V1} (the seven shapes are drawn as the old {@code STAR_MAGIC} starlight beam and a placed star is a plain glow) and {@code vfx.element.starReducedFlashes} (default false; true drops the hard
  * flash stars, the speed lines and the flare to a soft fade and stops the twinkling).
  *

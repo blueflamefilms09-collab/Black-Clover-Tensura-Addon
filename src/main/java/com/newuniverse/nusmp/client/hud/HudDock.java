@@ -7,7 +7,7 @@ import com.newuniverse.nusmp.client.heroweapon.HeroClientConfig;
  * several at once overlapped and the screen filled with separate boxes (5.0.0, owner request). The dock gives them ONE place: a LEFT column and a RIGHT column along the bottom edge. Every panel that
  * is drawn asks {@link #take} for its spot while it draws; the panels stack upward in the order they are drawn, with a small gap, and a panel that is not shown takes no room. The pure part
  * ({@link #slot}) is arithmetic, so a test pins it. GUI Move still works: a panel the player has dragged keeps the saved place, the dock only decides the default. The client setting
- * {@code hud.unified} (nusmp-heroweapon-client.toml) false brings every panel back to the place it had before. Client only, allocation-free per frame except the 2-int result.
+ * {@code hud.unified} (nusmp/nusmp-heroweapon-client.toml) false brings every panel back to the place it had before. Client only, allocation-free per frame except the 2-int result.
  */
 public final class HudDock {
     private HudDock() {}

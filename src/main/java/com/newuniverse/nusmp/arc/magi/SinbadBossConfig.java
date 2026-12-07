@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.arc.magi;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 /**
- * Why: the settings of the Sinbad boss, {@code nusmp-sinbad-boss-server.toml}, section {@code [sinbad_boss]}. Both change gameplay, so they are SERVER settings (rule 9). The strength of the
+ * Why: the settings of the Sinbad boss, {@code nusmp/nusmp-sinbad-boss-server.toml}, section {@code [sinbad_boss]}. Both change gameplay, so they are SERVER settings (rule 9). The strength of the
  * fight is the arcs' own (tier 3 buff row, power curve, balance law); there is no scaling setting of his own. Every value is a plain {@code define}/{@code defineInRange} and every reader
  * goes through {@link #get}, which answers the default while the spec is not loaded yet.
  */

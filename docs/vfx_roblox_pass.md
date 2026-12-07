@@ -52,7 +52,7 @@ Effects, `vfx/client/RobloxFx.java`: one method per shape; each layer calls `Rob
 
 Textures, `tools/gen_roblox_vfx_textures.py` (deterministic numpy + PIL), ten `rbx_*.png` in `textures/particle`: `rbx_swoosh`, `rbx_bolt`, `rbx_swirl`, `rbx_ring`, `rbx_decal_ring`, `rbx_glow`, `rbx_streak`, `rbx_flip_burst`, `rbx_flip_fire` (4x4 cells of 64 px), `rbx_rock`. White RGB under alpha, real alpha falloff, alpha exactly 0 on every border that ends on air (docs/vfx_square_bug.md), every flip-book cell clear on its border.
 
-Setting: `vfx.robloxStyle` (default true) in the CLIENT config `nusmp-roblox-vfx-client.toml` (`vfx/client/RobloxStyleConfig.java`; one init line in `NUSMP.java`). false = the old layers, exactly. Looks only; the server never reads it and nothing is sent.
+Setting: `vfx.robloxStyle` (default true) in the CLIENT config `nusmp/nusmp-roblox-vfx-client.toml` (`vfx/client/RobloxStyleConfig.java`; one init line in `NUSMP.java`). false = the old layers, exactly. Looks only; the server never reads it and nothing is sent.
 
 ## 4. What changed per effect
 
@@ -77,7 +77,7 @@ Measured with the preview harness on a half-tick sweep of the whole life of each
 
 ## 6. NEW / REPLACED / KEPT
 
-- NEW: `RobloxMath`, `RobloxStyle`, `RobloxFx`, `RobloxStyleConfig`, the ten `rbx_*` textures and their generator, the scenes file, three tests, the config file `nusmp-roblox-vfx-client.toml`, the previews.
+- NEW: `RobloxMath`, `RobloxStyle`, `RobloxFx`, `RobloxStyleConfig`, the ten `rbx_*` textures and their generator, the scenes file, three tests, the config file `nusmp/nusmp-roblox-vfx-client.toml`, the previews.
 - REPLACED (visually, with the setting on; the code is kept): the ten shapes above.
 - KEPT: every old drawing, in its own layer, reached when `vfx.robloxStyle = false`; all old textures; the Time Magic VFX; every other shape; save data and packets (nothing changed on the wire).
 - Shared files appended: one line in `NUSMP.java`; `tools/vfx_preview/preview.py` and `Preview.java` gained the new classes and a `--roblox` switch for the before sheets.

@@ -6,7 +6,7 @@ This is phase 2 of `docs/magic/character_spells.md` (the engine and the five pil
 
 Nothing here was seen in a game. What was checked: the pure rules, the twelve files and the sources by JUnit (`charset.CharacterSetBullsTest`, 17 tests, plus the pilot's `charset.*Test` and `book.ArmourPolicyTest`), the type-check against the API stubs, and one deliberate wrong call as a negative control. What the CI server smoke test will check in the real game: self-test `magic.character_spells_bulls`.
 
-The same server switch as the engine turns everything back: `magic.characterSpellSets` in `nusmp-character-spells-server.toml` (default `true`; `false` = every grimoire shows its whole shared book, pages open by mastery order and the flair is not drawn).
+The same server switch as the engine turns everything back: `magic.characterSpellSets` in `nusmp/nusmp-character-spells-server.toml` (default `true`; `false` = every grimoire shows its whole shared book, pages open by mastery order and the flair is not drawn).
 
 ## 1. Characters
 

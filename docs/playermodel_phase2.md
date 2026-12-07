@@ -53,7 +53,7 @@ duelist, a wyrm-priest, a hell-hound handler or a golem built like a man are peo
   to, the kit's renderer alone is registered.
 * The entity types, ids, attributes, AI, goals, drops, loot, saved data and the sound overrides of another builder are untouched: everything here is client code. The only entity-side data the renderer needs
   already exists (the Guardian's synced look id, phase and cast time of 1.94.0; the Foundry mob's synced id; the corpse's decay mark; the Goliath's rise).
-* `config/nusmp-playermodel-client.toml`, section `playermodel`: `dungeon` (true), `detailDistance` (24), `farDistance` (64). Registered from `PlayerModelRegistry.init` (the mod's client constructor), so
+* `config/nusmp/nusmp-playermodel-client.toml`, section `playermodel`: `dungeon` (true), `detailDistance` (24), `farDistance` (64). Registered from `PlayerModelRegistry.init` (the mod's client constructor), so
   `NUSMP.java` is not edited; `PlayerModelSelfTests.register()` (already called from `NUSMP`) registers `render.playermodel2`.
 
 ## 4. The looks and the loader
@@ -183,7 +183,7 @@ the armour layers drawing the equipped armour (wide and slim models; a Living Ar
 * **A new family**: one line in `tools/dungeon_skins/archetypes.py` (the roster's language) and, if it needs its own wear, a recipe in `recipes.py`; run the `archetypes` step.
 * **A boss of the Decennial layer**: name an existing look in the profile's `look` (it is drawn as that boss). A NEW humanoid look is the three entries `abyssal_<look>_p1..p3` of the kit's format in
   `playermodel/looks_abyssal.json` (or `looks_decennial.json`) plus the look's row in `assets/anime_multiverse/abyssal/looks.json` (`kind: humanoid`); a new creature look is a geo model and needs nothing in the kit.
-* **A switch back**: set `playermodel.dungeon = false` in `config/nusmp-playermodel-client.toml`.
+* **A switch back**: set `playermodel.dungeon = false` in `config/nusmp/nusmp-playermodel-client.toml`.
 
 ## 12. Not verified (nothing visual could be run)
 

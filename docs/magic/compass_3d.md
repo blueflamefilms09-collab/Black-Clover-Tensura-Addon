@@ -31,7 +31,7 @@ Nothing here has been run in a game (see "Not verified"). Everything below was b
   starts: the compass centre instead of a point on the old flat arc behind the caster (same neighbourhood, 1 to 2 blocks).
 * **Caps per player** (`CompassRules`): 24 living arrow-needles, 10 seal discs, 6 turn discs, 2 routes (a new route replaces the oldest), one compass. Seals, turn discs also take the shared effect budget
   (`PerfBudgets.effectPacket`). A prop that cannot be spawned just means that effect has no model that time; the page still works.
-* **Config** `visual.compass3d` (client, `config/nusmp-compass3d-client.toml`, default on): off draws the old flat effects and none of the 3D props. `visual.compass3d_aura` (default on) is the aura and the glint.
+* **Config** `visual.compass3d` (client, `config/nusmp/nusmp-compass3d-client.toml`, default on): off draws the old flat effects and none of the 3D props. `visual.compass3d_aura` (default on) is the aura and the glint.
   The server sends both sets (the old `VfxSpawn` payloads as before, the props as entities); the client chooses. Looks only.
 
 ## NEW / REPLACED / KEPT

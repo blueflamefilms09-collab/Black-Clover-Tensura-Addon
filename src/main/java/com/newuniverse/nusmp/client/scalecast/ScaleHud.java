@@ -18,7 +18,7 @@ import net.neoforged.neoforge.common.NeoForge;
  * Why: the small plate over the hotbar that shows what the local player's own Scale measured (docs/magic/scale_casting.md): the two weights and what the aura takes off the weighed foe. The
  * numbers are decided by the server and arrive in the Scale prop's synced word; the painter ({@code client.prop.ScaleBalancePainter}) decodes them into two strings when they change and hands
  * them here each frame it draws the player's own Scale, and this layer only draws them while they are fresh (the plate vanishes by itself when the Scale fades, the foe is gone or the Scale
- * is out of sight). It holds no state of the game, only two strings and a tick stamp, and registers the CLIENT config {@code nusmp-scale-casting-client.toml}.
+ * is out of sight). It holds no state of the game, only two strings and a tick stamp, and registers the CLIENT config {@code nusmp/nusmp-scale-casting-client.toml}.
  */
 public final class ScaleHud {
     private ScaleHud() {}

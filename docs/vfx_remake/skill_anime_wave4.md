@@ -75,7 +75,7 @@ canon points most worth a check are marked "check" in the table.
 
 ## The classic setting
 
-`skills.classicVfx2` in `config/nusmp-skill-anime-vfx-client.toml` (a CLIENT setting, default `false`, looks only). `true`: `SkillAnime2Layer` draws nothing and only the old
+`skills.classicVfx2` in `config/nusmp/nusmp-skill-anime-vfx-client.toml` (a CLIENT setting, default `false`, looks only). `true`: `SkillAnime2Layer` draws nothing and only the old
 effects are seen. The wave 3 key `skills.classicVfx` is unchanged.
 
 ## Cost (rule 11)

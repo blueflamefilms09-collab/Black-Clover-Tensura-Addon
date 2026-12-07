@@ -3,7 +3,7 @@ package com.newuniverse.nusmp.skill.rules;
 /**
  * Why: the master guide (§5.2) wants the Lord / King / God classes of trnightmare as real code that balance can read, plus the separate Dragon (Black Clover: Devil) track. Each class caps the
  * EP damage scaling, prices a cast as a share of max magicule, sets how much mastery the skill takes and the EP-ratio gates a class may use. The numbers here are only the DEFAULTS: every column is a
- * SERVER setting (nusmp-server.toml, [ultimateClasses], read through NUConfig) and is clamped by the methods below. Pure (no game class), so the math is unit-tested. Append new classes at the end.
+ * SERVER setting (nusmp/nusmp-server.toml, [ultimateClasses], read through NUConfig) and is clamped by the methods below. Pure (no game class), so the math is unit-tested. Append new classes at the end.
  */
 public enum UltimateClass {
     //      epCap costPct costRef maxMastery killBelow shredBelow
