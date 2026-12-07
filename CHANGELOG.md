@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.25.1] — fix: CI for the Djinn weapon detail pass
+
+- FIXED: the generators had overwritten the older upgraded dark weapon meshes and glow textures (`weapon_meshes/up`, `textures/entity/weapon/up`); they are restored byte for byte, so the recorded dark ratios and the additive-texture scan pass again.
+- FIXED: grip golden regenerated for the new weapons; the Spirit Dive Djinn quad caps follow the new armour atlases (max 5050, min 3360), same worst-case rule as before.
+- KEPT: everything from 5.25.0. Cost unchanged: bounded caps, no new packets.
+
 ## [5.25.0] — Djinn weapons redesigned (detail pass, five reference signatures) and ability animations
 
 Owner: upgrade the Djinn weapon designs, add ability animations (weapon acts, Djinn magic, Extreme Magic).

@@ -203,7 +203,7 @@ public final class SpiritDiveDjinnPieces {
 
     // ------------------------------------------------------------------ the budgets (rule 11): bounded by the Djinn Full Equip's own numbers
     /** The Djinn Full Equip's quads, counted from its mesh files (assets/anime_multiverse/djinn, tools/relics): the largest and the smallest of the 36 unique sets (the look a Djinn is drawn with), body plus glow quads. */
-    public static final int DJINN_QUADS_MAX = 4351, DJINN_QUADS_MIN = 2856;
+    public static final int DJINN_QUADS_MAX = 5050, DJINN_QUADS_MIN = 3360;
     /** Vertices a quad takes. */
     public static final int VERTICES_PER_QUAD = 4;
 
