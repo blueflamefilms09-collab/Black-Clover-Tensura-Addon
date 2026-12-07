@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.24.0] — Djinn panel out of the middle of the screen, trust and mastery shown as percentages
+
+Owner: move the Djinn GUI so it is not in the middle of the screen and show the mastery percentage.
+
+- CHANGED (client, default only): the Djinn panel's default anchor is now TOP_LEFT (`anchor` in `nusmp-djinn-gui-client.toml`); TOP_LEFT and TOP_RIGHT are new (appended) choices, BOTTOM_CENTER is still there and an existing config keeps its choice. The panel can still be dragged anywhere with F9 (GUI Move); the GUI Size pivot follows the corner.
+- NEW: the panel footer reads "Trust 40%  Mastery +8%": trust as a percent and the ability-mastery gain it gives (0.2% per point, as DjinnBody already applied). The cooldown text is dropped from the footer only when the line would not fit (the bars above still show it).
+- WIKI: new entry Trust (Djinn and Spirit) explaining both trust systems.
+- Not included: a separate "skill mastery %" for the Djinn weapon itself; the panel shows the gain trust gives, not a per-skill mastery bar (the Weapon page keeps the mastery bars). Cost: client draw only, no new quads beyond one text line. Not seen in a game.
+
 ## [5.23.0] — Veldanava skill cards (very hard), rune spells paused, a clearer wiki
 
 Owner: a way for players to get the Veldanava skills, and make it really, really hard; remove (turn off) the rune spells until they are remade; fix the wiki so it is easier to understand.

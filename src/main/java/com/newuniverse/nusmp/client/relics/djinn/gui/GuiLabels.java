@@ -9,13 +9,13 @@ import java.util.function.BiFunction;
 public final class GuiLabels {
     public static final String[] KEYS = {
             "anime_multiverse.djinn_gui.phase.0", "anime_multiverse.djinn_gui.phase.1", "anime_multiverse.djinn_gui.phase.2", "anime_multiverse.djinn_gui.phase.3", "anime_multiverse.djinn_gui.phase.4",
-            "anime_multiverse.djinn_gui.trust", "anime_multiverse.djinn_gui.maso", "anime_multiverse.djinn_gui.extreme", "anime_multiverse.djinn_gui.dark"};
-    public static final String[] FALLBACK = {"Sealed", "Lesser Summon", "Djinn Weapon", "Full Equip", "Extreme Magic", "Trust", "Maso", "Ext", "Dark"};
+            "anime_multiverse.djinn_gui.trust", "anime_multiverse.djinn_gui.maso", "anime_multiverse.djinn_gui.extreme", "anime_multiverse.djinn_gui.dark", "anime_multiverse.djinn_gui.mastery"};
+    public static final String[] FALLBACK = {"Sealed", "Lesser Summon", "Djinn Weapon", "Full Equip", "Extreme Magic", "Trust", "Maso", "Ext", "Dark", "Mastery"};
 
     public static final GuiLabels DEFAULT = new GuiLabels(FALLBACK);
 
     public final String[] phase = new String[5];
-    public final String trust, maso, extreme, dark;
+    public final String trust, maso, extreme, dark, mastery;
 
     public GuiLabels(String[] v) {
         for (int i = 0; i < 5; i++) phase[i] = v[i];
@@ -23,6 +23,7 @@ public final class GuiLabels {
         maso = v[6];
         extreme = v[7];
         dark = v[8];
+        mastery = v.length > 9 ? v[9] : "Mastery";
     }
 
     /** Looks every word up; {@code lookup} gets (key, fallback) and returns the translated text or the fallback. */

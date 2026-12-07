@@ -91,9 +91,10 @@ public final class DjinnGui {
         CANVAS.set(g, mc.font);
         int ox = GuiLayout.originX(anchor, g.guiWidth()), oy = GuiLayout.originY(anchor, g.guiHeight());
         // GUI Size: the panel grows from the bottom edge of where the anchor option put it (centre, left or right), so the anchor and its place are kept
-        float fx = anchor == GuiLayout.Anchor.BOTTOM_LEFT ? 0f : anchor == GuiLayout.Anchor.BOTTOM_RIGHT ? 1f : 0.5f;
+        float fx = anchor == GuiLayout.Anchor.BOTTOM_LEFT || anchor == GuiLayout.Anchor.TOP_LEFT ? 0f : anchor == GuiLayout.Anchor.BOTTOM_RIGHT || anchor == GuiLayout.Anchor.TOP_RIGHT ? 1f : 0.5f;
+        float fy = GuiLayout.top(anchor) ? 0f : 1f;
         // GUI Move: the panel can be dragged anywhere in edit mode (F9); not moved, it is drawn here as always and GUI Size grows it from this pivot; moved, it is drawn at the saved place
-        boolean sized = com.newuniverse.nusmp.client.ui.move.GuiMove.begin(g, MOVE_ID, ox, oy, GuiLayout.W, GuiLayout.H, ox + GuiLayout.W * fx, oy + GuiLayout.H);
+        boolean sized = com.newuniverse.nusmp.client.ui.move.GuiMove.begin(g, MOVE_ID, ox, oy, GuiLayout.W, GuiLayout.H, ox + GuiLayout.W * fx, oy + GuiLayout.H * fy);
         try {
             PAINTER.paint(CANVAS, theme(d, st.dark), st, ox, oy);
             if (st.phase == 1) com.newuniverse.nusmp.client.relics.djinn.tiny.TinyDjinnPortrait.draw(g, d, st.dark, ox + GuiLayout.MED_CX, oy + GuiLayout.MED_CY, st.time);   // 1.105.0: the tiny figure's head in the circle (the silhouette is the fallback)

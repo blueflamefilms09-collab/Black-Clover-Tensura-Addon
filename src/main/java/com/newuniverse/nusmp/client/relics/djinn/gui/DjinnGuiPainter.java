@@ -93,7 +93,7 @@ public final class DjinnGuiPainter {
         GuiBars.draw(k, th, COL_X, COOL_Y, COL_W, THIN_H, st.coolLeft / Math.max(1f, st.coolMax), GuiColor.mix(p.primary(), 0x808898, 0.5f), 0xE8ECF8, at, en, false);
 
         // footer: trust, then whatever is recovering
-        if (st.trust != trustKey) { trustKey = st.trust; trustText = labels.trust + " " + st.trust; }
+        if (st.trust != trustKey) { trustKey = st.trust; trustText = labels.trust + " " + st.trust + "%  " + labels.mastery + " +" + (st.trust % 5 == 0 ? Integer.toString(st.trust / 5) : String.format(java.util.Locale.ROOT, "%.1f", st.trust * 0.2)) + "%"; }       // 5.24.0: trust as a percent and the mastery gain it gives (0.2% per point)
         k.text(trustText, COL_X, FOOT_Y, GuiColor.argb(p.textDim(), 1f));
         int ls = st.lockLeft > 0f ? (int) ((st.lockLeft + 19f) / 20f) : -1, cs = st.coolLeft > 0f ? (int) ((st.coolLeft + 19f) / 20f) : -1;
         int fk = (ls + 1) * 4000 + (cs + 1);
@@ -101,7 +101,8 @@ public final class DjinnGuiPainter {
             footKey = fk;
             String lk = ls >= 0 ? labels.maso + " " + time(ls) : "", ck = cs >= 0 ? labels.extreme + " " + time(cs) : "";
             String both = lk.isEmpty() ? ck : ck.isEmpty() ? lk : lk + "  " + ck;
-            footRight = k.textWidth(trustText) + k.textWidth(both) + 12 <= COL_W ? both : lk.isEmpty() ? ck : lk;
+            String one = lk.isEmpty() ? ck : lk;
+            footRight = k.textWidth(trustText) + k.textWidth(both) + 12 <= COL_W ? both : k.textWidth(trustText) + k.textWidth(one) + 12 <= COL_W ? one : "";      // the recovery bars above still show what is recovering
         }
         if (!footRight.isEmpty()) k.text(footRight, COL_X + COL_W - k.textWidth(footRight), FOOT_Y, GuiColor.argb(st.lockLeft > 0f ? 0xFF9080 : p.text(), 1f));
     }

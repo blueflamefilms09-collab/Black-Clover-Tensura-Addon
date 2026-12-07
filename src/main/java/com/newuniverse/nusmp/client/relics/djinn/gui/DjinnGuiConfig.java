@@ -15,8 +15,8 @@ public final class DjinnGuiConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         STYLE = b.comment("NEW: the themed, animated Djinn panel (frame, emblem and bars follow the Djinn you hold). CLASSIC: the small bar of earlier versions.")
                 .defineEnum("style", GuiStyle.NEW);
-        ANCHOR = b.comment("Where the NEW panel sits: BOTTOM_CENTER (above the status icons), BOTTOM_LEFT or BOTTOM_RIGHT.")
-                .defineEnum("anchor", GuiLayout.Anchor.BOTTOM_CENTER);
+        ANCHOR = b.comment("Where the NEW panel sits: TOP_LEFT (default since 5.24.0, out of the middle of the screen), TOP_RIGHT, BOTTOM_LEFT, BOTTOM_RIGHT or BOTTOM_CENTER (above the status icons, the old place). You can also drag it anywhere in the edit mode (F9).")
+                .defineEnum("anchor", GuiLayout.Anchor.TOP_LEFT);
         SPEC = b.build();
     }
 
@@ -27,6 +27,6 @@ public final class DjinnGuiConfig {
     }
 
     public static GuiLayout.Anchor anchor() {
-        try { return ANCHOR.get(); } catch (IllegalStateException notLoaded) { return GuiLayout.Anchor.BOTTOM_CENTER; }
+        try { return ANCHOR.get(); } catch (IllegalStateException notLoaded) { return GuiLayout.Anchor.TOP_LEFT; }
     }
 }

@@ -18,7 +18,7 @@ public final class GuiLayout {
     private GuiLayout() {}
 
     /** Where on the screen the panel is anchored. */
-    public enum Anchor { BOTTOM_CENTER, BOTTOM_LEFT, BOTTOM_RIGHT }
+    public enum Anchor { BOTTOM_CENTER, BOTTOM_LEFT, BOTTOM_RIGHT, TOP_LEFT, TOP_RIGHT }      // 5.24.0: the two top corners are appended (the name is what the config stores)
 
     public static final int W = 206, H = 68;
     /** The medallion: a disc of 60 pixels at (MED_X, MED_Y). */
@@ -30,12 +30,16 @@ public final class GuiLayout {
             LOCK_Y = 48, COOL_Y = 51, THIN_H = 2, FOOT_Y = 55;
     /** Pixels the screen edge and the hotbar status icons are kept clear. */
     public static final int EDGE = 4, LIFT = 62;
+    /** The top-right panel starts below the row of potion-effect icons. */
+    public static final int TOP_RIGHT_DROP = 50;
+
+    public static boolean top(Anchor a) { return a == Anchor.TOP_LEFT || a == Anchor.TOP_RIGHT; }
 
     /** The panel's x for a screen of the given GUI width. */
     public static int originX(Anchor a, int guiW) {
         int x = switch (a == null ? Anchor.BOTTOM_CENTER : a) {
-            case BOTTOM_LEFT -> EDGE;
-            case BOTTOM_RIGHT -> guiW - W - EDGE;
+            case BOTTOM_LEFT, TOP_LEFT -> EDGE;
+            case BOTTOM_RIGHT, TOP_RIGHT -> guiW - W - EDGE;
             default -> (guiW - W) / 2;
         };
         return Math.max(0, x);
@@ -43,7 +47,7 @@ public final class GuiLayout {
 
     /** The panel's y: above the status icons at the bottom centre, in the corner otherwise. */
     public static int originY(Anchor a, int guiH) {
-        int y = (a == null || a == Anchor.BOTTOM_CENTER) ? guiH - LIFT - H : guiH - H - EDGE;
+        int y = a == Anchor.TOP_LEFT ? EDGE : a == Anchor.TOP_RIGHT ? TOP_RIGHT_DROP : (a == null || a == Anchor.BOTTOM_CENTER) ? guiH - LIFT - H : guiH - H - EDGE;
         return Math.max(0, y);
     }
 
