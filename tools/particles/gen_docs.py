@@ -70,7 +70,7 @@ def main():
     w("| Tint payload (colour + size) with a codec and a stream codec | `TintedParticleOptions`, `TintedParticleType`, pure data in `FxTint` |")
     w("| Theme table: %d themes (all 105 magic types, 7 relic grades, 21 relic elements, 100 relic waves, skills, bosses, dungeon areas), 1 to 4 particles + a colour + a dark flavour each | `data/anime_multiverse/particle_themes.json` (written by `tools/particles/gen_themes.py`), `ParticleThemes`, `ThemeKey` |" % len(themes))
     w("| The facade `Fx` (spray / add / burst / stream / gather / aura / send / ring) through the perf budgets, the quality level and the distance | `particle/fx/Fx`, `FxRelic` (relics by colour hue) |")
-    w("| Switches `particles.custom` (client file `nusmp-particles-client.toml`, server file `nusmp-particles-server.toml`, default true); off = the old vanilla particle of the mapping (Rukh for the calls that used the Rukh) | `FxConfig` |")
+    w("| Switches `particles.custom` (client file `nusmp/nusmp-particles-client.toml`, server file `nusmp/nusmp-particles-server.toml`, default true); off = the old vanilla particle of the mapping (Rukh for the calls that used the Rukh) | `FxConfig` |")
     w("| `/multiverse particles list [group]`, `spawn <id> [count] [color]`, `theme <key>`, `status` (operators) | `FxCommands` |")
     w("| The re-runnable codemod and its map | `tools/particles/codemod.py`, `tools/particles/map.json` |")
     w("| Generators | `tools/gen_custom_particles.py` (textures, jsons, catalog, sheet), `tools/particles/gen_themes.py`, `tools/particles/gen_docs.py` (this file) |")

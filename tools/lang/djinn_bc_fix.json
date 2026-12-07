@@ -1,6 +1,6 @@
 {
   "message.anime_multiverse.djinn_bind.ok": "The ritual can begin.",
-  "message.anime_multiverse.djinn_bind.gesture_disabled": "This way of binding is switched off on this server (config nusmp-djinn-bind-server.toml).",
+  "message.anime_multiverse.djinn_bind.gesture_disabled": "This way of binding is switched off on this server (config nusmp/nusmp-djinn-bind-server.toml).",
   "message.anime_multiverse.djinn_bind.no_seal": "You carry no Djinn Seal. A Seal is the dormant Djinn; bind it to a Legend-grade vessel.",
   "message.anime_multiverse.djinn_bind.empty": "No vessel found. Hold the vessel, or right-click it with the Seal in the inventory screen, or use /multiverse djinn bind main|off|slot <n>.",
   "message.anime_multiverse.djinn_bind.not_a_relic": "%s is not a relic. A Djinn sleeps only in a Legend-grade Metal Vessel.",

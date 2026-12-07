@@ -214,7 +214,7 @@ def matrix_image(n, counts, out):
     d = ImageDraw.Draw(img)
     f_t, f_h, f_b, f_s, f_n = font(40, True), font(25, True), font(21), font(18), font(23, True)
     d.text((48, 34), "The Rukh flow: what a cast does on each road", font=f_t, fill=INK)
-    d.text((48, 90), "Numbers are the shipped defaults (config file nusmp-labyrinth-mega-flow-server.toml, section [flow]). A cast is Light, Dark or Neutral by the table in alignments.json.", font=f_s, fill=MUTE)
+    d.text((48, 90), "Numbers are the shipped defaults (config file nusmp/nusmp-labyrinth-mega-flow-server.toml, section [flow]). A cast is Light, Dark or Neutral by the table in alignments.json.", font=f_s, fill=MUTE)
 
     cols = [("Cast is", 330), ("Floor 0 (the Hub)", 300), ("HOLY road  +1, +2 ...   flow = LIGHT", 520), ("ABYSSAL road  -1, -2 ...   as shipped: no flow", 470), ("ABYSSAL, if abyssalFlow = \"dark\"", 420)]
     x0, y0 = 48, 140

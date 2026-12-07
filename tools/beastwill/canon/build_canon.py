@@ -250,7 +250,7 @@ def write_doc(old, built):
     w("")
     w("## How it is switched")
     w("")
-    w("- Server config `nusmp-beastwill-server.toml`, group `rules`, key `canonRework` (full path `beastwill.rules.canonRework`), default `true`.")
+    w("- Server config `nusmp/nusmp-beastwill-server.toml`, group `rules`, key `canonRework` (full path `beastwill.rules.canonRework`), default `true`.")
     w("- `true`: the game reads `data/anime_multiverse/beast_will_canon` (the canon wills), the milestone cooldowns and the fiery-only ignition.")
     w("- `false`: the game reads `data/anime_multiverse/beast_will` exactly as before (the remade wills), with the old ignition rule and no milestone cooldowns. Nothing in that folder was changed.")
     w("- `classicWills = true` still wins over both (it reads `beast_will_classic`).")

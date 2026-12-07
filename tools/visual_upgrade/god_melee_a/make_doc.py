@@ -166,7 +166,7 @@ the mesh component (35% of V) grew {min(r["component_ratios"]["mesh"] for r in i
 | **NEW** | per item: `weapon_meshes/up/<id>.txt`, `<id>_lod.txt` (the crossbow also `_pull1..3`, `_charged`), `textures/entity/weapon/up/<id>.png`, `_glow.png`, `_veins.png`, `_lod.png`, `_lod_glow.png`, `visual_upgrade/<id>.json` |
 | **NEW** | generators `tools/visual_upgrade/god_melee_a/` (`ukit`, `skinkit`, `specs`, `items_*`, `build`, `measure`, `preview`, `make_doc`), measurement files `docs/visual_upgrade/god_melee_a_{{baseline,after}}.json`, previews `docs/previews/visual_upgrade/god_melee_a/` |
 | **NEW** | client `client/WeaponUpgrade` (upgraded meshes, level of detail, orbiting parts, veins and halo passes, flicker), `client/upgrade/` (`UpgradeSpec`, `UpgradeSpecs`, `UpgradeConfig`, `UpgradeFx`, `UpgradeClient`), `vfx/client/layer/UpgradeSignatureLayer` |
-| **NEW** | common `relics/upgrade/` (`UpgradeItems`, `UpgradeSignatures`, `UpgradeSelfTest`), config file `nusmp-visual-upgrade-client.toml`, self-test `visual.god_melee_a`, tests `UpgradeGodMeleeATest`, `UpgradeCoreTest`, `UpgradedMeshNormaliserTest` |
+| **NEW** | common `relics/upgrade/` (`UpgradeItems`, `UpgradeSignatures`, `UpgradeSelfTest`), config file `nusmp/nusmp-visual-upgrade-client.toml`, self-test `visual.god_melee_a`, tests `UpgradeGodMeleeATest`, `UpgradeCoreTest`, `UpgradedMeshNormaliserTest` |
 | **REPLACED** | nothing: the old meshes, skins, glow maps, sprites, item models and act effects are all still there and still used when `visual.upgrade` is off |
 | **KEPT** | ids, registry names, stats, acts and their old effects, passives, engravings, Better Combat files, display presets, size classes; the Time Magic VFX (not touched) |
 

@@ -250,7 +250,7 @@ class Smoke:
             for k, v in existing.items():
                 f.write("%s=%s\n" % (k, v))
         if self.args.per_sector > 0:
-            conf = os.path.join(RUN, "world", "serverconfig")
+            conf = os.path.join(RUN, "world", "serverconfig", "nusmp")
             os.makedirs(conf, exist_ok=True)
             with open(os.path.join(conf, "nusmp-labyrinth-mega-floors-server.toml"), "w") as f:
                 f.write("[floors]\n\tperSector = %d\n" % self.args.per_sector)
