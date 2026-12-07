@@ -424,6 +424,7 @@ public abstract class GrimoireBook extends Skill {
             instance.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(ticks), mode);
         }
         addMasteryPoint(instance, player);
+        com.newuniverse.nusmp.skill.MasteryBoost.extra(instance, player, 1.0);
         com.newuniverse.nusmp.grimoire.CanonLeaves.afterCast(player, cover(instance));      // canon leaves: a five-leaf or higher cover's devil takes a little health when the cast leaves the mana low
         if (com.newuniverse.nusmp.NUConfig.gfCastEvent()) net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new GrimoireCastEvent.Post(this, player, instance, p, mode));      // guide P2 #6: the features that follow a cast listen (GrimoireCastListeners)
         else GrimoireCastListeners.afterCast(this, player, instance, p, mode);      // the old direct calls (SERVER guide_fixes.grimoireCastEvent = false)

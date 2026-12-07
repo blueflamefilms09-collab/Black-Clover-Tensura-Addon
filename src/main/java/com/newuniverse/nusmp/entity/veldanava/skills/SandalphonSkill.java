@@ -234,6 +234,7 @@ public class SandalphonSkill extends VeldanavaSkillBase {
         JudgmentFx.boom(p.serverLevel(), t.position());
         startCooldown(i, m, true);
         addMasteryPoint(i, p);
+        com.newuniverse.nusmp.skill.MasteryBoost.extra(i, p, 1.0);
         endFinal(i, p, null);
         return false;
     }

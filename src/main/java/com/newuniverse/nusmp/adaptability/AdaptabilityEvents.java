@@ -56,7 +56,7 @@ public final class AdaptabilityEvents {
         if (AdaptabilityTensura.available()) {
             boolean builds = AdaptabilityTensura.isSeverance(src, p, true), isDamage = AdaptabilityTensura.isSeverance(src, p, false), physical = AdaptabilityTensura.isPhysical(src);
             if (tag.getBoolean(AdaptabilitySkill.SEVERANCE_IMMUNE)) {
-                if (builds) { AdaptabilityTensura.clearSeverance(p); inst.addMasteryPoint(p, AdaptabilityConfig.selfMastery(mastered)); }
+                if (builds) { AdaptabilityTensura.clearSeverance(p); inst.addMasteryPoint(p, AdaptabilityConfig.selfMastery(mastered) * com.newuniverse.nusmp.skill.MasteryBoost.mult()); }
                 if (isDamage && !physical) { e.setCanceled(true); return; }                      // adapted: Severance no longer cuts
             } else if (builds) {
                 int hits = tag.getInt(AdaptabilitySkill.SEVERANCE_HITS) + 1;
@@ -64,7 +64,7 @@ public final class AdaptabilityEvents {
                 if (AdaptabilityRules.severanceImmune(hits, AdaptabilityConfig.severanceHits())) {
                     tag.putBoolean(AdaptabilitySkill.SEVERANCE_IMMUNE, true);
                     AdaptabilityTensura.clearSeverance(p);
-                    inst.addMasteryPoint(p, AdaptabilityConfig.selfMastery(mastered));
+                    inst.addMasteryPoint(p, AdaptabilityConfig.selfMastery(mastered) * com.newuniverse.nusmp.skill.MasteryBoost.mult());
                     p.sendSystemMessage(Component.translatableWithFallback("anime_multiverse.skill.msg.adaptability.severance", "You adapted: Severance Immunity.").withStyle(ChatFormatting.GOLD));
                 }
             }
@@ -76,7 +76,7 @@ public final class AdaptabilityEvents {
         boolean learned = AdaptabilityRules.learning(stacks.getOrDefault(key, 0), max);
         AdaptabilityRules.bump(stacks, key, max);
         write(tag, stacks);
-        if (learned) inst.addMasteryPoint(p, AdaptabilityConfig.selfMastery(mastered));
+        if (learned) inst.addMasteryPoint(p, AdaptabilityConfig.selfMastery(mastered) * com.newuniverse.nusmp.skill.MasteryBoost.mult());
         double factor = AdaptabilityRules.multiplier(stacks.get(key), AdaptabilityConfig.perHit(), AdaptabilityConfig.minimumMultiplier());
         if (factor < 1.0) e.setAmount((float) (e.getAmount() * factor));
     }

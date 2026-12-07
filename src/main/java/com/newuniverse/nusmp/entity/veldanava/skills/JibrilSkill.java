@@ -236,6 +236,7 @@ public class JibrilSkill extends VeldanavaSkillBase {
         JibrilFx.kingdom(l, p, true);
         startCooldown(i, m, true);
         addMasteryPoint(i, p);
+        com.newuniverse.nusmp.skill.MasteryBoost.extra(i, p, 1.0);
         i.markDirty();
     }
 

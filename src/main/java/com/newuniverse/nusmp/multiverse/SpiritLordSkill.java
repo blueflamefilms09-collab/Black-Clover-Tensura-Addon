@@ -188,6 +188,7 @@ public class SpiritLordSkill extends Skill {
         i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(240), CHANNEL);
         SpiritBond.heavyUse(p);
         addMasteryPoint(i, p);
+        com.newuniverse.nusmp.skill.MasteryBoost.extra(i, p, 1.0);
         i.markDirty();
     }
 

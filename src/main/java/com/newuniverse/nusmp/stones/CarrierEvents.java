@@ -69,7 +69,7 @@ public final class CarrierEvents {
         }
         if (open.isEmpty()) return;
         ManasSkillInstance pick = open.get(p.getRandom().nextInt(open.size()));
-        pick.addMasteryPoint(p, 1.0);
+        pick.addMasteryPoint(p, 1.0 * com.newuniverse.nusmp.skill.MasteryBoost.mult());
         pick.markDirty();
     }
 

@@ -143,6 +143,7 @@ public class AntiMagicLordSkill extends Skill {
     public boolean onDamageEntity(ManasSkillInstance i, LivingEntity owner, LivingEntity target, DamageSource s, Changeable<Float> amount) {
         if (owner instanceof ServerPlayer p && s.getDirectEntity() == owner && p.getRandom().nextInt(4) == 0) {
             addMasteryPoint(i, owner);
+            com.newuniverse.nusmp.skill.MasteryBoost.extra(i, owner, 1.0);
             i.markDirty();
         }
         return true;

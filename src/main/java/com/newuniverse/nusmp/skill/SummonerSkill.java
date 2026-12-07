@@ -200,7 +200,7 @@ public class SummonerSkill extends NUSkill {
             } else SpiritCardSkill.heal(player, tier);
         }
         if (now % 200 == 0 && instance.getTag().getInt(TAG_ON) != 0) {
-            instance.addMasteryPoint(player, SummonerRules.pulseGain(instance.getMaxMastery(), NUConfig.summonerMasteryPercent(), true));
+            instance.addMasteryPoint(player, SummonerRules.pulseGain(instance.getMaxMastery(), NUConfig.summonerMasteryPercent(), true) * MasteryBoost.mult());
             changed = true;
         }
         if (changed) instance.markDirty();

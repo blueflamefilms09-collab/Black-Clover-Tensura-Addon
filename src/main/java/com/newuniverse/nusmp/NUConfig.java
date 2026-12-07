@@ -101,6 +101,7 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue[] UC_EP_CAP = new ModConfigSpec.DoubleValue[UC_N], UC_COST_PCT = new ModConfigSpec.DoubleValue[UC_N],
             UC_COST_REF = new ModConfigSpec.DoubleValue[UC_N], UC_KILL_BELOW = new ModConfigSpec.DoubleValue[UC_N], UC_SHRED_BELOW = new ModConfigSpec.DoubleValue[UC_N];
     public static final ModConfigSpec.IntValue[] UC_MAX_MASTERY = new ModConfigSpec.IntValue[UC_N];
+    public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
     // Summoner rework (docs/summoner_rework.md): Allen's Hawk Eye, Spirit Card, Strengthening and Synthesis folded into the Summoner
@@ -295,6 +296,7 @@ public final class NUConfig {
         b.pop();
 
         b.push("ultimateClasses");
+        MASTERY_GAIN = b.comment("5.22.0: how fast every mastery grows (skill mastery, Saiyan form mastery, Lord of the sins mastery, hero weapon form mastery). 3 = three times as fast as before 5.22.0, 1 = exactly the old speed. Devils have their own devil.mastery.gainBoost.").defineInRange("masteryGain", 3.0, 1.0, 10.0);
         UC_FLAT_COSTS = b.comment("The addon skills (Gate of Babylon, Nen, Ki, The Visionary, Firebolt ...) pay through Tensura (getMagiculeCost + EnergyHelper.isOutOfEnergy) at a price that grows with max magicule. true = the old flat price, written straight to the magicule pool.")
                 .define("flatCosts", false);
         UC_CLASS_MASTERY = b.comment("A classified Ultimate takes its class's maxMastery points to master (existing mastery is moved at the same fraction at login). false = Tensura's own Ultimate mastery.").define("classMastery", true);
@@ -366,6 +368,7 @@ public final class NUConfig {
     public static boolean grimoireSlotInventory() { return live(GRIMOIRE_SLOT_INVENTORY); }
     public static boolean gfCastEvent() { return live(GF_CAST_EVENT); }
     public static boolean gfDirtyOnChange() { return live(GF_DIRTY_ON_CHANGE); }
+    public static double masteryGain() { return Math.max(1.0, Math.min(10.0, live(MASTERY_GAIN))); }
     public static boolean ucFlatCosts() { return live(UC_FLAT_COSTS); }
     public static boolean ucClassMastery() { return live(UC_CLASS_MASTERY); }
     public static boolean ucMasteredTier() { return live(UC_MASTERED_TIER); }

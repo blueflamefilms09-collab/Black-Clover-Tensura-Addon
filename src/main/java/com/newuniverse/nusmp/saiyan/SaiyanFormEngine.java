@@ -215,7 +215,7 @@ final class SaiyanFormEngine {
             double secs = Math.min(1.0, s.formRoom(now, SaiyanConfig.formMasteryCap()));
             if (secs > 0.0) {
                 s.formSecondsToday += secs;
-                s.addMastery(f.id(), SaiyanForms.masteryGain(secs, f.masterySeconds()));
+                s.addMastery(f.id(), SaiyanForms.masteryGain(secs, f.masterySeconds()) * com.newuniverse.nusmp.NUConfig.masteryGain());
                 if (mastery < 1.0 && s.mastery(f.id()) >= 1.0) msg(p, "form_mastered", f, false);
                 r.dirty = true;
             }

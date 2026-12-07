@@ -412,7 +412,7 @@ public final class LordService {
     }
 
     private static int xpTick(ServerPlayer p) {
-        double s = LordConfig.masteryScale() * LordRules.XP_PER_SECOND;
+        double s = LordConfig.masteryScale() * LordRules.XP_PER_SECOND * com.newuniverse.nusmp.NUConfig.masteryGain();
         return s >= 1.0 ? (int) Math.round(s) : p.getRandom().nextDouble() < s ? 1 : 0;
     }
 
@@ -482,7 +482,7 @@ public final class LordService {
         float b = LordRules.relief(st.burden(sin));
         if (sin == LordRules.Sin.HOLY && victim.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD)) b = LordRules.relief(b);
         if (!st.overloaded(sin, killer.serverLevel().getGameTime())) st.setBurden(sin, b);
-        double s = LordConfig.masteryScale();
+        double s = LordConfig.masteryScale() * com.newuniverse.nusmp.NUConfig.masteryGain();
         grow(killer, st, sin, (int) Math.round(LordRules.xpForKill(victim.getMaxHealth()) * s));
         applyBurden(killer, sin);
         hud(killer, sin, false);

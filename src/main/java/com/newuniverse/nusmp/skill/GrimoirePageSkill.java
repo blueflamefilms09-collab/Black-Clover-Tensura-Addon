@@ -66,7 +66,7 @@ public abstract class GrimoirePageSkill extends Skill {
 
     /** Diamond grimoires learn faster. */
     protected static void mastery(ManasSkillInstance i, ServerPlayer p, double amount) {
-        i.addMasteryPoint(p, amount * (cover(p).kingdom == Kingdom.DIAMOND ? 1.5 : 1.0));
+        i.addMasteryPoint(p, amount * (cover(p).kingdom == Kingdom.DIAMOND ? 1.5 : 1.0) * MasteryBoost.mult());
         i.markDirty();
     }
 

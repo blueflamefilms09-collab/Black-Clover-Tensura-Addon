@@ -59,7 +59,7 @@ public class AdaptabilitySkill extends NUSkill {
         for (int n = 0; n < w[1]; n++) {
             ManasSkillInstance i = all.get((w[0] + n) % all.size());
             if (i == self || i.isMastered(p)) continue;
-            i.addMasteryPoint(p, bonus);
+            i.addMasteryPoint(p, bonus * com.newuniverse.nusmp.skill.MasteryBoost.mult());
         }
     }
 

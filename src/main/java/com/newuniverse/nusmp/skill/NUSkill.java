@@ -92,7 +92,7 @@ public abstract class NUSkill extends Skill {
 
     /** Mastery points for a cast, then marks the instance for syncing. */
     protected static void grow(ManasSkillInstance instance, ServerPlayer player, double amount) {
-        if (amount > 0) instance.addMasteryPoint(player, amount);
+        if (amount > 0) { instance.addMasteryPoint(player, amount); MasteryBoost.extra(instance, player, amount); }
         instance.markDirty();
     }
 

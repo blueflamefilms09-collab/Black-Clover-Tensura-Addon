@@ -232,6 +232,7 @@ public class SolomonSkill extends VeldanavaSkillBase {
         SolomonFx.realm(l, p, true);
         startCooldown(i, m, mastered);
         addMasteryPoint(i, p);
+        com.newuniverse.nusmp.skill.MasteryBoost.extra(i, p, 1.0);
         i.markDirty();
     }
 

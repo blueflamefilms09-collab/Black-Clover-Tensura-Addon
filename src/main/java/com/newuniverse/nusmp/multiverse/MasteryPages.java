@@ -174,7 +174,7 @@ public final class MasteryPages {
         ex.setMagicule(ex.getMagicule() - cost);
         ex.markDirty();
         int points = MultiverseConfig.get(MultiverseConfig.ALTAR_TRAINING_MASTERY);
-        g.get().addMasteryPoint(p, points);
+        g.get().addMasteryPoint(p, points * com.newuniverse.nusmp.skill.MasteryBoost.mult());
         g.get().markDirty();
         p.getPersistentData().putLong("nusmp_altar_training", now + MultiverseConfig.get(MultiverseConfig.ALTAR_TRAINING_COOLDOWN) * 20L);
         p.displayClientMessage(Component.literal("You train your grimoire at the altar (+" + points + " mastery).").withStyle(ChatFormatting.AQUA), true);
@@ -186,7 +186,7 @@ public final class MasteryPages {
     public static void onChanneling(ServerPlayer p, ManasSkillInstance inst, int heldTicks) {
         int per = Math.max(1, MultiverseConfig.get(MultiverseConfig.CHANNEL_MASTERY_TICKS));
         if (heldTicks > 0 && heldTicks % per == 0) {
-            inst.addMasteryPoint(p, 1);
+            inst.addMasteryPoint(p, 1 * com.newuniverse.nusmp.skill.MasteryBoost.mult());
             inst.markDirty();
         }
     }
@@ -195,6 +195,6 @@ public final class MasteryPages {
     public static void onMissionStars(ServerPlayer p, int goldStars) {
         int points = (int) Math.round(goldStars * MultiverseConfig.get(MultiverseConfig.MASTERY_PER_GOLD_STAR));
         if (points <= 0) return;
-        GrimoirePages.grimoireOf(p).ifPresent(i -> { i.addMasteryPoint(p, points); i.markDirty(); });
+        GrimoirePages.grimoireOf(p).ifPresent(i -> { i.addMasteryPoint(p, points * com.newuniverse.nusmp.skill.MasteryBoost.mult()); i.markDirty(); });
     }
 }

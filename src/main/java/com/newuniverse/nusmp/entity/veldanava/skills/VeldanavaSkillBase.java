@@ -155,6 +155,7 @@ public abstract class VeldanavaSkillBase extends Skill {
         p.getPersistentData().putLong(GAP, now + JudgmentRules.ACTIVE_GAP_TICKS);
         startCooldown(i, m, mastered);
         addMasteryPoint(i, p);
+        com.newuniverse.nusmp.skill.MasteryBoost.extra(i, p, 1.0);
         i.markDirty();
     }
 

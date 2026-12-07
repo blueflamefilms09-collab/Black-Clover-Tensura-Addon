@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.22.0] — Faster mastery for everything
+
+Owner: "buff all of them" (devils were already 3x faster since 5.7.0).
+
+- REPLACED (default only): `masteryGain` in the main server config (`nusmp-server.toml`, default 3.0, range 1 to 10; 1.0 = exactly the old speed). It scales: every skill mastery the mod grants (`NUSkill.grow`, grimoire pages and magic, toggle auras, Hati, Summoner, Liaris Freese, the Veldanava skills, Spirit Lord, Anti-Magic Lord, Adaptability, Book of Grimoire, Mastery Pages, Stone carriers), Saiyan form mastery, Lord of the sins mastery (burden ticks and kills) and hero weapon form mastery. Devils keep their own `devil.mastery.gainBoost`.
+- How: the old gain is applied first and unchanged; the boost adds (gain - 1) times the same amount (`skill/MasteryBoost`), so 1.0 changes nothing.
+- NOT included: Beast Will mastery (separate system, not changed), the daily anti-grind caps (kept as they were), Tensura's own skills (not ours to change).
+- Cost: one extra addition at the moments mastery already grows; no ticks, packets or entities. Caveat: the base gain of the one-argument ManasCore call is assumed to be 1 point; the exact number was not read from the library.
+- Test: `MasteryBoostTest`. Not seen in a game.
+
 ## [5.21.0] — One config folder
 
 Owner: "way too many config files for my mod, merge them into one folder, and merge some together".

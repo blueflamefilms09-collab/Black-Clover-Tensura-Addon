@@ -53,7 +53,7 @@ public abstract class ToggleAuraSkill extends NUSkill {
             return;
         }
         pulse(instance, player, tier);
-        if (player.tickCount % 200 == 0) instance.addMasteryPoint(player);
+        if (player.tickCount % 200 == 0) { instance.addMasteryPoint(player); MasteryBoost.extra(instance, player, 1.0); }
         instance.markDirty();
     }
 }

@@ -186,6 +186,7 @@ public class GrimoireMagicSkill extends Skill {
         level.playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.8F, 1.3F);
         SkillUtil.castVfx(player, 0xFFFFD86B);
         instance.addMasteryPoint(player);
+        MasteryBoost.extra(instance, player, 1.0);
         instance.markDirty();
     }
 
