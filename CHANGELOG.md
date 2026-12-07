@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.25.2] — fix: dark Djinn weapons keep their upgraded meshes
+
+- FIXED: the base meshes and skins of the 36 dark Djinn weapons are back to their older form, so the upgraded dark meshes (`up/`) again contain every old quad and keep the old hand placement (`DjinnDarkBudgetTest`). The light weapons keep the new detail pass; the dark weapons keep their richer upgraded meshes.
+- KEPT: everything from 5.25.0 and 5.25.1. No new cost.
+
 ## [5.25.1] — fix: CI for the Djinn weapon detail pass
 
 - FIXED: the generators had overwritten the older upgraded dark weapon meshes and glow textures (`weapon_meshes/up`, `textures/entity/weapon/up`); they are restored byte for byte, so the recorded dark ratios and the additive-texture scan pass again.
