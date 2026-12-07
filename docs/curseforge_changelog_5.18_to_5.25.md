@@ -3,6 +3,9 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.28.0
+- Dungeon is survivable: mob strength bonuses are halved by default (setting `dungeonEase`), and one monster hit can take at most 30% of your max health (boss 50%). Settings `hitCapEnabled`, `hitCapShare`, `bossHitCapShare`.
+
 ## 5.27.1
 - Fix: Sigil of Affinity recipe (amethyst shard instead of a page scrap).
 

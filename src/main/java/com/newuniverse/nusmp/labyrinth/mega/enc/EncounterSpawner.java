@@ -238,6 +238,9 @@ final class EncounterSpawner {
 
     /** Health and damage scaling as permanent multiplicative modifiers (they survive a chunk unload with the monster), health refilled to the new maximum. */
     static void scale(Mob mob, double health, double damage) {
+        double ease = DepthConfig.get(DepthConfig.EASE);                  // 5.28.0: the dungeon is easier by default (dungeonEase 1.0 = the old numbers)
+        health *= ease;
+        damage *= ease;
         AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
         if (hp != null && health > 0.0) {
             hp.addOrReplacePermanentModifier(new AttributeModifier(HEALTH_ID, health, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));

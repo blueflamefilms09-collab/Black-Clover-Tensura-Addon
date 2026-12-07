@@ -80,7 +80,7 @@ public final class DepthMobs {
         mob.getPersistentData().putInt(FLOOR_KEY, floor);
         int depth = DepthRules.depthOf(floor);
         if (DepthConfig.get(DepthConfig.STRENGTH)) {
-            double k = DepthConfig.get(DepthConfig.STRENGTH_SCALE) * (scaledByOthers(mob) ? DepthConfig.get(DepthConfig.SHARE_ALREADY_SCALED) : 1.0);
+            double k = DepthConfig.get(DepthConfig.STRENGTH_SCALE) * DepthConfig.get(DepthConfig.EASE) * (scaledByOthers(mob) ? DepthConfig.get(DepthConfig.SHARE_ALREADY_SCALED) : 1.0);
             DepthRules.Strength s = DepthRules.strength(depth).times(k);
             put(mob, Attributes.MAX_HEALTH, HEALTH_ID, s.health(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
             put(mob, Attributes.ATTACK_DAMAGE, DAMAGE_ID, s.damage(), AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
@@ -110,7 +110,7 @@ public final class DepthMobs {
         int depth = DepthRules.depthOf(floor);
         int[] th = DepthRules.parseThresholds(DepthConfig.get(DepthConfig.MIND_FLOORS));
         int mind = DepthRules.mind(depth, th);
-        DepthRules.Strength s = DepthRules.strength(depth).times(DepthConfig.get(DepthConfig.STRENGTH_SCALE));
+        DepthRules.Strength s = DepthRules.strength(depth).times(DepthConfig.get(DepthConfig.STRENGTH_SCALE) * DepthConfig.get(DepthConfig.EASE));
         List<String> out = new ArrayList<>();
         out.add("Floor " + floor + " (depth " + depth + "): mind " + mind + " of " + DepthRules.MAX_MIND + ", every thinking pass " + DepthRules.thinkEvery(mind) + " ticks.");
         out.add(String.format("Strength: health +%.0f%%, damage +%.0f%%, speed +%.1f%%, armour +%.1f, knockback resistance +%.2f, follow range +%.1f blocks.",

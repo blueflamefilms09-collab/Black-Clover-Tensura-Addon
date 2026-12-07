@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.28.0] — dungeon is survivable: easier mob scaling and a per-hit ceiling
+
+Owner: a player with 20,000 EP cannot live through the dungeons.
+
+- NEW setting `dungeonEase` (depth server config, default 0.5): multiplies every strength bonus of a dungeon mob, both the depth rule (health up to +400%, damage up to +250%) and the Dungeon Master's per-threat-level scaling (up to +300%). Default is half; 1.0 is exactly the old numbers. Applies to mobs born from now on.
+- NEW: a ceiling on one hit. In the Mega-Dungeon a monster's single hit on a player takes at most 30% of that player's maximum health (a boss 50%). It runs last, after every other damage rule, only lowers a hit, and ignores void/kill damage. Settings `hitCapEnabled`, `hitCapShare`, `bossHitCapShare`; `hitCapEnabled = false` restores the old behaviour.
+- KEPT: every curve, threshold, mind level, drop rule and boss stat. Cost: one comparison per monster hit on a player, nothing per tick, no packets.
+- Honest notes: not played; I could not measure a 20,000 EP player, so the numbers (0.5, 30%, 50%) are my reading and are settings. Monsters already alive keep their old bonuses until they respawn. Only the Mega-Dungeon is covered (the classic Labyrinth floors and mobs outside it are not touched).
+
 ## [5.27.1] — fix: CI for 5.27.0
 
 - FIXED: the Sigil of Affinity recipe used a relic-class ingredient (now an amethyst shard); the hand-made-book test now expects the new sigil quads. Nothing else changed.

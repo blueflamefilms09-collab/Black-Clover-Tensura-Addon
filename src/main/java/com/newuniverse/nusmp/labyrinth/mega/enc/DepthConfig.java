@@ -9,8 +9,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class DepthConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, STRENGTH, SMARTS, DROPS;
-    public static final ModConfigSpec.DoubleValue STRENGTH_SCALE, SHARE_ALREADY_SCALED, DROP_ROLLS_MAX, DROP_COUNT_MAX, DROP_LUCK_MAX, XP_MAX, DROP_SCALE;
+    public static final ModConfigSpec.BooleanValue ENABLED, STRENGTH, SMARTS, DROPS, HIT_CAP;
+    public static final ModConfigSpec.DoubleValue EASE, HIT_CAP_SHARE, BOSS_HIT_CAP_SHARE, STRENGTH_SCALE, SHARE_ALREADY_SCALED, DROP_ROLLS_MAX, DROP_COUNT_MAX, DROP_LUCK_MAX, XP_MAX, DROP_SCALE;
     public static final ModConfigSpec.ConfigValue<String> MIND_FLOORS;
 
     static {
@@ -26,6 +26,14 @@ public final class DepthConfig {
                 .defineInRange("strengthScale", 1.0, 0.0, 5.0);
         SHARE_ALREADY_SCALED = b.comment("Mobs of the Dungeon Master and the Mob Foundry already scale with the floor by their own rules. This is the share of the depth bonus they get on top (0 = none, 1 = all).")
                 .defineInRange("shareForScaledMobs", 0.5, 0.0, 1.0);
+        EASE = b.comment("5.28.0: overall ease of the dungeon: multiplies EVERY strength bonus of a dungeon mob (the depth rule above and the Dungeon Master's per-threat-level scaling). 0.5 (default) = half the bonuses, 1.0 = exactly as before 5.28.0, 0 = no bonus at all.")
+                .defineInRange("dungeonEase", 0.5, 0.0, 2.0);
+        HIT_CAP = b.comment("5.28.0: a single hit of a dungeon monster on a player never takes more than a share of that player's maximum health (so a strong mob cannot kill a high-EP player in one or two hits). false = no cap, as before.")
+                .define("hitCapEnabled", true);
+        HIT_CAP_SHARE = b.comment("The most of a player's maximum health one hit of an ordinary dungeon monster may take.")
+                .defineInRange("hitCapShare", 0.30, 0.05, 1.0);
+        BOSS_HIT_CAP_SHARE = b.comment("The same for a boss (they may hit harder).")
+                .defineInRange("bossHitCapShare", 0.50, 0.05, 1.0);
         MIND_FLOORS = b.comment("The six depths at which the mind level goes up by one, comma separated and strictly rising. A bad list falls back to 6,16,40,100,250,500.")
                 .define("mindFloors", DepthRules.DEFAULT_MIND_FLOORS);
         DROPS = b.comment("Better drops: the deeper the floor, the more extra rolls of the mob's own loot table, the bigger every stack, the luckier those rolls and the more experience a kill gives (coins and equipment already scale with depth by their own rules and are not touched). Needs a player kill.")
