@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.28.1] — merged grimoire covers get a gilt seam
+
+- FIXED: on a merged grimoire the cut between the two parents' sigils could slice a glyph in half; a thin gilt seam now sits on the join (one extra quad per cover face). Nothing else changed.
+
 ## [5.28.0] — dungeon is survivable: easier mob scaling and a per-hit ceiling
 
 Owner: a player with 20,000 EP cannot live through the dungeons.

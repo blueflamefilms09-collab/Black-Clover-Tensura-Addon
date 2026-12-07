@@ -116,6 +116,7 @@ public final class GrimoireBookPlan {
         boolean flip = dir < 0;                                   // seen from the back the halves swap sides
         out.add(halfSigil(face, x0, y0, cx, y1, zz, par[0], flip ? 8 : 0, key.held()));
         out.add(halfSigil(face, cx, y0, x1, y1, zz, par[1], flip ? 0 : 8, key.held()));
+        quad(out, face, cx - 0.3f, y0 + 0.8f, cx + 0.3f, y1 - 0.8f, zz + dir * Z1, "trim_metal", BookLook.TINT_TRIM, false);        // a gilt seam where the two designs meet (it also hides a glyph cut in two)
     }
 
     private static Quad halfSigil(Face face, float x0, float y0, float x1, float y1, float z, String magic, int u0, boolean glow) {
