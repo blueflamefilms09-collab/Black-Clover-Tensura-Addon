@@ -46,7 +46,7 @@ class LayeredFamiliesTest {
             String f = LayeredFamilies.family(s.name());
             if (f != null) assertTrue(LayeredFamilies.known(f), s + " -> " + f);
         }
-        for (String n : new String[]{"WATERFX_BURST", "EARTHFAM_BURST", "DARKFX_BURST", "GRAVITY_IMPACT", "MANA_ZONE_BURST", "FLAME_EXPLOSION", "LIGHTNINGFX_BURST", "TREE_FX3"})
+        for (String n : new String[]{"WATERFX_BURST", "EARTHFAM_BURST", "DARKFX_BURST", "GRAVITY_IMPACT", "MANA_ZONE_BURST", "FLAME_EXPLOSION", "LIGHTNINGFX_BURST", "TREE_FX3", "FIRE_PILLAR", "FX_FIRE_ERUPTION", "FX_LIGHTNING_ARC", "LIGHT_FLARE", "WIND_RING", "FX_WIND_GUST", "ICE_WEDGE_FX1", "SNOW_FX1"})
             assertDoesNotThrow(() -> VfxShape.valueOf(n), n + " must exist");
     }
 

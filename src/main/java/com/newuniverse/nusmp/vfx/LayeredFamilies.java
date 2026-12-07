@@ -19,7 +19,11 @@ public final class LayeredFamilies {
             Map.entry("GRAVITY_IMPACT", "space"),
             Map.entry("MANA_ZONE_BURST", "seal"),
             Map.entry("FLAME_EXPLOSION", "fire"), Map.entry("FLAMEFX_BURST", "fire"),
-            Map.entry("LIGHTNINGFX_BURST", "lightning"));
+            Map.entry("LIGHTNINGFX_BURST", "lightning"),
+            // 5.20.0: the shapes of the families whose sheets were not drawn anywhere yet, and the rest of fire and lightning
+            Map.entry("FIRE_PILLAR", "fire"), Map.entry("FX_FIRE_ERUPTION", "fire"), Map.entry("FX_LIGHTNING_ARC", "lightning"),
+            Map.entry("LIGHT_FLARE", "light"), Map.entry("WIND_RING", "wind"), Map.entry("FX_WIND_GUST", "wind"),
+            Map.entry("ICE_WEDGE_FX1", "ice"), Map.entry("SNOW_FX1", "ice"));
 
     /** The element family of a shape that gets the overlay, or null. */
     public static String family(String shapeName) {

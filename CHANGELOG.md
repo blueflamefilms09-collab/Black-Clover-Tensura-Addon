@@ -1,5 +1,11 @@
 # Changelog
 
+## [5.20.0] — The family overlay reaches wind, ice, light and the rest of fire and lightning
+
+- NEW (wired, `LayeredFamilies`): FIRE_PILLAR, FX_FIRE_ERUPTION (fire sheet); FX_LIGHTNING_ARC (lightning sheet); LIGHT_FLARE (light); WIND_RING, FX_WIND_GUST (wind); ICE_WEDGE_FX1, SNOW_FX1 (ice). The wind, ice and light sheets of 5.18.0 are now drawn.
+- KEPT: every old drawing; `vfx.layeredFlipbooks` off = 5.19.0. REPLACED: nothing. Time and Ki shapes still never listed.
+- Cost: same as 5.18.0: at most 8 extra quads per effect, no packets, no entities. Not seen in a game.
+
 ## [5.19.0] — Sigil of Release and Sigil of Ascension
 
 Owner: a craftable item that removes the Greed sword and the other weapons of its category, and a way to upgrade grimoires.
