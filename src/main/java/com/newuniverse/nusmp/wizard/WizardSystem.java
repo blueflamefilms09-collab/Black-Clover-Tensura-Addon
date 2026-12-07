@@ -114,9 +114,15 @@ public final class WizardSystem {
     }
 
     /** The player speaks to the wizard. */
+    /** Already given a grimoire: the skill is held, or the player was accepted once (a grimoire stored in a chest or the ender chest, or its skill dropped, no longer opens a second roll; only the admin reset clears it). The rebirth rite stays allowed. */
+    static boolean alreadyChosen(ServerPlayer p) {
+        if (com.newuniverse.nusmp.rebirth.RebirthWizardHooks.pending(p)) return false;
+        return GrimoirePages.grimoireOf(p).isPresent() || MultiverseProfile.accepted(p);
+    }
+
     public static void talk(ServerPlayer p, TowerWizardEntity wizard) {
         if (WizardLibrary.inLibrary(p) && p.isShiftKeyDown()) { say(p, "Go, then. The door is always open."); WizardLibrary.leave(p); return; }
-        if (GrimoirePages.grimoireOf(p).isPresent() && !com.newuniverse.nusmp.rebirth.RebirthWizardHooks.pending(p)) {
+        if (alreadyChosen(p)) {
             say(p, "You already carry a grimoire. Go, and use it well.");
             if (WizardLibrary.inLibrary(p)) WizardLibrary.leave(p);
             return;
@@ -149,7 +155,7 @@ public final class WizardSystem {
         Pending pend = PENDING.remove(p.getUUID());
         int limit = MultiverseConfig.get(MultiverseConfig.ANSWER_LIMIT_MINUTES);                                  // 4.89.1: 0 = no time limit (was a fixed 5 minutes)
         if (pend == null || expired(p.level().getGameTime(), pend.at(), limit) || p.position().distanceToSqr(pend.where()) > 20 * 20) { say(p, pend != null && expired(p.level().getGameTime(), pend.at(), limit) ? "You took too long. Speak to me again." : "Speak to me again."); return; }
-        if (GrimoirePages.grimoireOf(p).isPresent() && !com.newuniverse.nusmp.rebirth.RebirthWizardHooks.pending(p)) return;
+        if (alreadyChosen(p)) return;
         var pool = MultiverseConfig.get(MultiverseConfig.ALL_MAGICS) ? MagicFlavors.pool() : GrimoireAcceptance.starterPool(NightmareSouls.soulTypeOf(p));   // 1.16.0: every magic
         var r = Questionnaire.result(pend.sheet(), answers, com.newuniverse.nusmp.rebirth.RebirthWizardHooks.poolFor(p, pool), NUGameRules.forbiddenStart(p.level()),
                 MultiverseConfig.get(MultiverseConfig.DUAL_ATTRIBUTE_CHANCE), p.getRandom());

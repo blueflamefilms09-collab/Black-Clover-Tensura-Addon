@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.25.3] — fix: the Tower Wizard could give unlimited grimoires
+
+- FIXED: a player who stored their grimoire (ender chest, chest) and then spoke to the Tower Wizard again was given a new grimoire every time. The wizard, and the answer packet, now also refuse anyone who was accepted before; the rebirth Second Book rite and the admin reset still work. The check runs on the server only and costs one saved flag read per talk.
+- Players who already duplicated books keep them (nothing is deleted); an admin can remove extras by hand.
+
 ## [5.25.2] — fix: dark Djinn weapons keep their upgraded meshes
 
 - FIXED: the base meshes and skins of the 36 dark Djinn weapons are back to their older form, so the upgraded dark meshes (`up/`) again contain every old quad and keep the old hand placement (`DjinnDarkBudgetTest`). The light weapons keep the new detail pass; the dark weapons keep their richer upgraded meshes.

@@ -3,6 +3,9 @@
 ## 5.24.1 (fix)
 - Fixed: the Djinn's spiked gauntlet no longer pokes through the weapon in your hand. While a Djinn weapon is held, that hand shows the weapon; the rest of the armour stays.
 
+## 5.25.3
+- Fix: the Tower Wizard no longer gives another grimoire to a player who stored theirs in a chest or the ender chest (an exploit that allowed unlimited grimoires).
+
 ## 5.25.2
 - Fix: the dark Djinn weapons keep their upgraded models (nothing missing, same hand placement).
 
