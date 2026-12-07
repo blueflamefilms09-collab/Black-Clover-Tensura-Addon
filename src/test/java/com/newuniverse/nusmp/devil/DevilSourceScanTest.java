@@ -92,9 +92,9 @@ class DevilSourceScanTest {
 
     @Test
     void gameplayIsAServerConfigAndLooksAreAClientConfigWithOwnFiles() throws IOException {
-        assertTrue(common("DevilBoot.java").contains("ModConfig.Type.SERVER, DevilConfig.SPEC, \"nusmp-devil-server.toml\""));
+        assertTrue(common("DevilBoot.java").contains("ModConfig.Type.SERVER, DevilConfig.SPEC, \"nusmp/nusmp-devil-server.toml\""));
         assertFalse(common("DevilBoot.java").contains("ModConfig.Type.CLIENT"), "gameplay settings are server settings");
-        assertTrue(client("DevilClient.java").contains("ModConfig.Type.CLIENT, DevilClientConfig.SPEC, \"nusmp-devil-client.toml\""));
+        assertTrue(client("DevilClient.java").contains("ModConfig.Type.CLIENT, DevilClientConfig.SPEC, \"nusmp/nusmp-devil-client.toml\""));
     }
 
     @Test

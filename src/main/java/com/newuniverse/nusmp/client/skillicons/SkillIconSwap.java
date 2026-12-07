@@ -57,7 +57,7 @@ public final class SkillIconSwap {
 
     /** Client block of the mod class: the config, the reload listener, the once-a-second check. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SkillIconOptions.SPEC, "nusmp-skillicons-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SkillIconOptions.SPEC, "nusmp/nusmp-skillicons-client.toml");
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) SkillIconSwap::reload));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> onClientTick());
     }

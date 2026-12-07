@@ -22,9 +22,9 @@ public final class SaiyanBoot {
         SaiyanStore.ATTACHMENTS.register(modBus);
         SaiyanRaces.RACES.register(modBus);             // the real Tensura race anime_multiverse:saiyan (always registered; used only with phase.race.tensuraRace)
         io.github.manasmods.manascore.race.api.RaceEvents.SET_RACE.register(SaiyanRaceLink::onSetRace);          // a race set through Tensura's own menu / commands sets the flag
-        container.registerConfig(ModConfig.Type.SERVER, SaiyanConfig.SPEC, "nusmp-saiyan-server.toml");
-        container.registerConfig(ModConfig.Type.SERVER, SaiyanPhaseConfig.SPEC, "nusmp-saiyan-phase2-server.toml");      // Dragon Ball rework (phases 2 to 6, Giant Ki Avatar)
-        container.registerConfig(ModConfig.Type.SERVER, SaiyanProdigyConfig.SPEC, "nusmp-saiyan-prodigy-server.toml");      // the Saiyan Prodigy hub and the Saiyan-blooded evolution (docs/saiyan_prodigy.md)
+        container.registerConfig(ModConfig.Type.SERVER, SaiyanConfig.SPEC, "nusmp/nusmp-saiyan-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SaiyanPhaseConfig.SPEC, "nusmp/nusmp-saiyan-phase2-server.toml");      // Dragon Ball rework (phases 2 to 6, Giant Ki Avatar)
+        container.registerConfig(ModConfig.Type.SERVER, SaiyanProdigyConfig.SPEC, "nusmp/nusmp-saiyan-prodigy-server.toml");      // the Saiyan Prodigy hub and the Saiyan-blooded evolution (docs/saiyan_prodigy.md)
         com.newuniverse.nusmp.skill.ProdigySkills.init();          // registers anime_multiverse:saiyan_prodigy before the registry opens
         modBus.addListener(SaiyanNet::registerPayloads);
         SaiyanEvents.register(NeoForge.EVENT_BUS);

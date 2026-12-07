@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: Nacht Faust's Shadow Travel and Devil Unite modes carry balance numbers (how dark a shadow must be, how far the jump reaches, whether
  * the new abilities also ride on the old quick Unite pages) that the owner must be able to tune or switch off without a rebuild. Own spec file
  * ({@code nusmp-shadow-server.toml}, SERVER); the lead registers it with
- * {@code modContainer.registerConfig(ModConfig.Type.SERVER, ShadowConfig.SPEC, "nusmp-shadow-server.toml")}. Plain define / defineInRange only.
+ * {@code modContainer.registerConfig(ModConfig.Type.SERVER, ShadowConfig.SPEC, "nusmp/nusmp-shadow-server.toml")}. Plain define / defineInRange only.
  * Every read falls back to the default before the config is loaded, so the rules hold from the first tick.
  */
 public final class ShadowConfig {

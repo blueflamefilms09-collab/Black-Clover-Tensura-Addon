@@ -36,7 +36,7 @@ public final class DbBoot {
         done = true;
         DbItems.ITEMS.register(modBus);
         ENTITIES.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, DbConfig.SPEC, "nusmp-dragonballs-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, DbConfig.SPEC, "nusmp/nusmp-dragonballs-server.toml");
         modBus.addListener(DbNet::registerPayloads);
         DbSaiyanBridge.install();
         WishCatalog.install();
@@ -58,7 +58,7 @@ public final class DbBoot {
         DbSelfTests.register();
         DbWordsSelfTests.register();                                                                   // dbwords.*: the lessons
         // spoken words (Simple Voice Chat / the say relay): nusmp-dbvoice-server.toml, the gate job, the self-tests dbvoice.* (docs/dragon_balls_voice.md)
-        container.registerConfig(ModConfig.Type.SERVER, DbVoiceConfig.SPEC, "nusmp-dbvoice-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, DbVoiceConfig.SPEC, "nusmp/nusmp-dbvoice-server.toml");
         NeoForge.EVENT_BUS.addListener(DbVoice::onServerStarted);
         NeoForge.EVENT_BUS.addListener(DbVoice::onServerStopping);
         NeoForge.EVENT_BUS.addListener(DbVoice::onServerTick);

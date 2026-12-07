@@ -20,7 +20,7 @@ public final class BossCoreBoot {
         done = true;
         BossCoreItems.MATERIALS.register(modBus);
         BossCoreItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, BossCoreConfig.SPEC, "nusmp-boss-cores-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, BossCoreConfig.SPEC, "nusmp/nusmp-boss-cores-server.toml");
         BossCoreEvents.register(NeoForge.EVENT_BUS);
         BossCoreSelfTests.register();
     }

@@ -37,7 +37,7 @@ public final class DbClient {
     private static boolean darkening() { try { return SKY_DARKENING.get(); } catch (Throwable t) { return true; } }
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-dragonballs-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-dragonballs-client.toml");
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(DbBoot.SHENRON.get(), ShenronRenderer::new));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> DbSky.clientTick());
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> DbSky.reset());

@@ -19,7 +19,7 @@ public final class SaiyanArmorBoot {
         done = true;
         SaiyanArmorItems.MATERIALS.register(modBus);
         SaiyanArmorItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, SaiyanArmorConfig.SPEC, "nusmp-saiyan-armor-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SaiyanArmorConfig.SPEC, "nusmp/nusmp-saiyan-armor-server.toml");
         SaiyanArmorSelfTests.register();
     }
 }

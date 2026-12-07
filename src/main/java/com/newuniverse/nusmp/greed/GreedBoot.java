@@ -22,7 +22,7 @@ public final class GreedBoot {
         GreedItems.REGISTER.register(modBus);
         GreedComponents.COMPONENTS.register(modBus);
         GreedStore.ATTACHMENTS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, GreedConfig.SPEC, "nusmp-greed-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, GreedConfig.SPEC, "nusmp/nusmp-greed-server.toml");
         modBus.addListener(GreedNet::registerPayloads);
         GreedEvents.register(NeoForge.EVENT_BUS);
         GreedSelfTests.register();

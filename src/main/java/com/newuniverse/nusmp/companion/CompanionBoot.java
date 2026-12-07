@@ -22,7 +22,7 @@ public final class CompanionBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, CompanionConfig.SPEC, "nusmp-companions-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, CompanionConfig.SPEC, "nusmp/nusmp-companions-server.toml");
         CompanionEntities.init(modBus);
         modBus.addListener(CompanionNet::register);
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(CompanionProfiles::registerAll));

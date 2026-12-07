@@ -88,7 +88,7 @@ class KakashiSourceScanTest {
     @Test
     void theCleanupAndTheSettingsFileAreWiredIn() throws IOException {
         String boot = code(PKG.resolve("KakashiBoot.java"));
-        assertTrue(boot.contains("KakashiConfig.SPEC, \"nusmp-kakashi-boss-server.toml\"") && boot.contains("KakashiEvents.register(") && boot.contains("KakashiSelfTests.register()") && boot.contains("KakashiSounds.register("));
+        assertTrue(boot.contains("KakashiConfig.SPEC, \"nusmp/nusmp-kakashi-boss-server.toml\"") && boot.contains("KakashiEvents.register(") && boot.contains("KakashiSelfTests.register()") && boot.contains("KakashiSounds.register("));
         assertTrue(read("src/main/java/com/newuniverse/nusmp/arc/ArcSystem.java").contains("KakashiBoot.init(modBus, modContainer)"));
         String ev = code(PKG.resolve("KakashiEvents.java"));
         for (String e : new String[]{"PlayerLoggedOutEvent", "LivingDeathEvent", "PlayerChangedDimensionEvent", "ServerStoppingEvent"}) assertTrue(ev.contains(e), "cleanup on " + e);
@@ -117,7 +117,7 @@ class KakashiSourceScanTest {
     @Test
     void theDocExistsAndNamesTheSettingsTheCostsAndTheLists() throws IOException {
         String doc = read("docs/bosses/kakashi.md");
-        for (String must : new String[]{"nusmp-kakashi-boss-server.toml", "healthMultiplier", "damageMultiplier", "maxHitPercent", "globalCap", "kakashi.boss", "NEW", "REPLACED", "KEPT",
+        for (String must : new String[]{"nusmp/nusmp-kakashi-boss-server.toml", "healthMultiplier", "damageMultiplier", "maxHitPercent", "globalCap", "kakashi.boss", "NEW", "REPLACED", "KEPT",
                 "worst case", "Blender", "not verified", "Kamui", "Susanoo", "kakashi_lines.json"}) {
             assertTrue(doc.contains(must), "docs/bosses/kakashi.md does not mention " + must);
         }

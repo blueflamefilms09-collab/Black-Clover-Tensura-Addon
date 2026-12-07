@@ -35,7 +35,7 @@ public final class LordVfxConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-lords-vfx-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-lords-vfx-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

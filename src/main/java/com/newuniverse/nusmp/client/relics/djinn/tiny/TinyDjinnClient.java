@@ -15,7 +15,7 @@ public final class TinyDjinnClient {
     public static void init(IEventBus modBus) {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            if (container != null) container.registerConfig(ModConfig.Type.CLIENT, TinyDjinnConfig.SPEC, "nusmp-djinn-tiny-client.toml");
+            if (container != null) container.registerConfig(ModConfig.Type.CLIENT, TinyDjinnConfig.SPEC, "nusmp/nusmp-djinn-tiny-client.toml");
         } catch (RuntimeException | LinkageError e) {
             // the options are a convenience: the defaults hold (figure on, 16 at most, name and bar on)
         }

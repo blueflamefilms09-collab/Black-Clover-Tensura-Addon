@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * models and their grade effects and how often the ambient particles spawn ({@link FxQuality}); {@code relicfx.particles} off stops the ambient particles
  * (the models and their glow stay); {@code relicfx.models} off hands every worn relic back to the old plain boxes; {@code relicfx.robeAnime} off wears the robe sets as the older lofted garments instead of the anime cloaks.
  * Registered once from the client section of the mod constructor:
- * {@code modContainer.registerConfig(ModConfig.Type.CLIENT, RelicFxOptions.SPEC, "nusmp-relicfx-client.toml")}.
+ * {@code modContainer.registerConfig(ModConfig.Type.CLIENT, RelicFxOptions.SPEC, "nusmp/nusmp-relicfx-client.toml")}.
  */
 public final class RelicFxOptions {
     public static final ModConfigSpec SPEC;

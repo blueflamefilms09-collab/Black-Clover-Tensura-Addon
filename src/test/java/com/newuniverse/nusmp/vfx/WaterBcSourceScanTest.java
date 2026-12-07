@@ -64,10 +64,10 @@ class WaterBcSourceScanTest {
             if (!f.endsWith("SelfTests.java")) assertFalse(c.contains("net.minecraft"), f + " must stay pure");
         }
         String cfg = code(read("vfx/client/WaterBcConfig.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp-water-bc-client.toml\""), "a client option with its own file name, written as a literal");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp/nusmp-water-bc-client.toml\""), "a client option with its own file name, written as a literal");
         assertFalse(cfg.contains("Type.SERVER") || cfg.contains("Type.COMMON"));
         assertTrue(cfg.contains("b.push(\"vfx\")") && cfg.contains("b.push(\"element\")") && cfg.contains(".defineEnum(\"water\", WaterBc.DEFAULT_STYLE)"), "vfx.element.water");
-        assertTrue(code(read("vfx/WaterBc.java")).contains("\"nusmp-water-bc-client.toml\""));
+        assertTrue(code(read("vfx/WaterBc.java")).contains("\"nusmp/nusmp-water-bc-client.toml\""));
         String main = code(read("NUSMP.java"));
         assertEquals(1, main.split("WaterBcConfig\\.init\\(modEventBus, modContainer\\)", -1).length - 1, "the option is registered once, in the client block");
         assertTrue(main.indexOf("WaterBcConfig.init") > main.indexOf("FMLEnvironment.dist == Dist.CLIENT"), "inside the client block of the constructor");

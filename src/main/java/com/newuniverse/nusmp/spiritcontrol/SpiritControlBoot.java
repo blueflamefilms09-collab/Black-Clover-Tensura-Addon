@@ -19,7 +19,7 @@ public final class SpiritControlBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, SpiritControlConfig.SPEC, "nusmp-spirit-control-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpiritControlConfig.SPEC, "nusmp/nusmp-spirit-control-server.toml");
         SpiritControl.register(new LordSpirit());
         SpiritControlEvents.register(NeoForge.EVENT_BUS);
         SpiritControlSelfTests.register();

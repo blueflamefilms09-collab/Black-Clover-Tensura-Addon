@@ -143,7 +143,7 @@ class ModeArmorWindV2Test {
     @Test
     void theOptionIsReadFromTheClientConfigAndTheClassicLookStillBypassesV2() throws IOException {
         String cfg = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/mode/ModeArmorWindV2Config.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT") && cfg.contains("nusmp-modearmor-client.toml"), "a CLIENT config file");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT") && cfg.contains("nusmp/nusmp-modearmor-client.toml"), "a CLIENT config file");
         assertTrue(cfg.contains("defineEnum(\"windArms\", ArmStyle.BLOCKY)"), "modeArmor.windArms defaults to BLOCKY");
         assertTrue(cfg.contains("defineEnum(\"windLook\", Look.V2)"), "modeArmor.windLook still defaults to V2");
         assertTrue(cfg.contains("setArms(ARMS.get())"), "the value is mirrored into the painter");

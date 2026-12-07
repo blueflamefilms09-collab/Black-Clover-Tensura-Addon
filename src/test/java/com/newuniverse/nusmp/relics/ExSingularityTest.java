@@ -276,7 +276,7 @@ class ExSingularityTest {
         String sd = Files.readString(SRC.resolve("client/ShishouMeshDraw.java"));
         assertTrue(sd.contains("ExSingularityFx.glowRgb(time)") && sd.contains("ExSingularityFx.extras(pose, buffers, mesh, time)"), "the world body");
         assertTrue(Files.readString(SRC.resolve("client/relics/RelicClient.java")).contains("ExSingularityClient.init(modBus)"));
-        assertTrue(Files.readString(SRC.resolve("NUSMP.java")).contains("ExSingularityOptions.SPEC, \"nusmp-ex-singularity-client.toml\""), "the client options are registered under their own file name");
+        assertTrue(Files.readString(SRC.resolve("NUSMP.java")).contains("ExSingularityOptions.SPEC, \"nusmp/nusmp-ex-singularity-client.toml\""), "the client options are registered under their own file name");
         String opts = Files.readString(SRC.resolve("client/ex/ExSingularityOptions.java"));
         for (String key : new String[]{"\"prismatic\"", "\"slotFrame\"", "\"particles\""}) assertTrue(opts.contains(key), key);
         assertTrue(Files.readString(SRC.resolve("client/ExSingularityFx.java")).contains("ExSingularity.isAkashicPath(id) && enabled()"), "the master switch gates the sword look");

@@ -29,7 +29,7 @@ public final class JudgmentModelsConfig {
 
     /** Client side only: registers the file and keeps the pure switch in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-judgment-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-judgment-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

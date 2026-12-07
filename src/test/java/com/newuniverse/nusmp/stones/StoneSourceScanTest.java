@@ -80,7 +80,7 @@ class StoneSourceScanTest {
     @Test
     void theSettingsAreServerSettingsInTheirOwnFile() throws IOException {
         String boot = Files.readString(SRC.resolve("stones/StoneBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, StoneConfig.SPEC, \"nusmp-stones-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, StoneConfig.SPEC, \"nusmp/nusmp-stones-server.toml\""));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"));
         assertTrue(boot.contains("StoneSelfTests.register()") && boot.contains("StoneEvents.register("));
         String cfg = read("stones/StoneConfig.java");

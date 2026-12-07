@@ -114,7 +114,7 @@ class SpiritSpaceSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileNameAndHasNoLongRangeSwitch() throws IOException {
         String boot = code("spiritspace/SpiritSpaceBoot.java");
-        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritSpaceConfig.SPEC, \"nusmp-spiritspace-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritSpaceConfig.SPEC, \"nusmp/nusmp-spiritspace-server.toml\""));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"));
         String cfg = code("spiritspace/SpiritSpaceConfig.java");
         assertTrue(cfg.contains("b.push(\"magic\")") && cfg.contains(".define(\"spiritSpace\", true)"), "magic.spiritSpace, default true");

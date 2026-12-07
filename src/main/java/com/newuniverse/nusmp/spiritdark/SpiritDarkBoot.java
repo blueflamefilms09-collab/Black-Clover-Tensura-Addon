@@ -20,7 +20,7 @@ public final class SpiritDarkBoot {
         if (done) return;
         done = true;
         SpiritDarkSounds.SOUNDS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, SpiritDarkConfig.SPEC, "nusmp-spiritdark-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpiritDarkConfig.SPEC, "nusmp/nusmp-spiritdark-server.toml");
         SpiritDarkEvents.register(NeoForge.EVENT_BUS);
         SpiritDarkSelfTests.register();
         com.newuniverse.nusmp.spiritcontrol.SpiritControl.register(new SpiritDarkControl());                                  // 3.0.0: the spirit control plane (grimoire pages and /multiverse spirit) replaces the key

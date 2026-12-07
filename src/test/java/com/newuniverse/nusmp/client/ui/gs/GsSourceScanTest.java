@@ -84,7 +84,7 @@ class GsSourceScanTest {
         String o = read("client/ui/theme/UiThemeOptions.java");
         for (String k : new String[]{"\"greatSpirit\"", "\"skin\"", "\"notices\"", "\"noticePos\"", "\"quality\"", "\"cloverIcons\"", "great_spirit"})
             assertTrue(o.contains(k), "missing option " + k);
-        assertTrue(read("NUSMP.java").contains("ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ui.theme.UiThemeOptions.SPEC, \"nusmp-ui-client.toml\""));
+        assertTrue(read("NUSMP.java").contains("ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ui.theme.UiThemeOptions.SPEC, \"nusmp/nusmp-ui-client.toml\""));
         assertTrue(o.contains("\"AUTO\""), "the skin defaults to AUTO");
         assertTrue(o.contains("define(\"theme\", \"anime\""), "the theme default stays anime until the owner flips it");
     }

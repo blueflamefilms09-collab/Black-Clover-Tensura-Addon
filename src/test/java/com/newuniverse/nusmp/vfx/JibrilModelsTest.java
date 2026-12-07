@@ -143,7 +143,7 @@ class JibrilModelsTest {
         String cfg = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/JibrilModelsConfig.java"));
         assertTrue(cfg.contains("ModConfig.Type.CLIENT"), "it only changes how things look: a CLIENT config");
         assertTrue(cfg.contains("\"jibrilModels\", true") || cfg.contains("define(\"jibrilModels\", true)"), "default on");
-        assertTrue(cfg.contains("\"nusmp-jibril-client.toml\""), "its own file name");
+        assertTrue(cfg.contains("\"nusmp/nusmp-jibril-client.toml\""), "its own file name");
         assertTrue(cfg.contains("JibrilModels.setEnabled("), "it is mirrored into the pure switch");
         String main = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/NUSMP.java"));
         Matcher m = Pattern.compile("JibrilModelsConfig\\.init\\(modEventBus, modContainer\\)").matcher(main);

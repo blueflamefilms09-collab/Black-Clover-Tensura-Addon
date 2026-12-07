@@ -104,11 +104,11 @@ class ManaMethodSourceScanTest {
     @Test
     void gameplaySettingsAreServerConfigsAndTheFileNameIsUnique() throws IOException {
         String boot = code(read(METHOD.resolve("ManaMethodBoot.java")));
-        assertTrue(boot.contains("registerConfig(ModConfig.Type.SERVER, ManaMethodConfig.SPEC, \"nusmp-mana-method-server.toml\")"));
+        assertTrue(boot.contains("registerConfig(ModConfig.Type.SERVER, ManaMethodConfig.SPEC, \"nusmp/nusmp-mana-method-server.toml\")"));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"));
         int uses = 0;
         try (Stream<Path> w = Files.walk(SRC)) {
-            for (Path p : (Iterable<Path>) w.filter(x -> x.toString().endsWith(".java"))::iterator) if (code(read(p)).contains("\"nusmp-mana-method-server.toml\"")) uses++;
+            for (Path p : (Iterable<Path>) w.filter(x -> x.toString().endsWith(".java"))::iterator) if (code(read(p)).contains("\"nusmp/nusmp-mana-method-server.toml\"")) uses++;
         }
         assertEquals(1, uses, "the file name is registered once");
         String cfg = code(read(METHOD.resolve("ManaMethodConfig.java")));

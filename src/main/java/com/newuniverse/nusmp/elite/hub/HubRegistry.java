@@ -27,7 +27,7 @@ public final class HubRegistry {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, HubConfig.SPEC, "nusmp-elite-hub-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, HubConfig.SPEC, "nusmp/nusmp-elite-hub-server.toml");
 
         HubAttachments.ATTACHMENTS.register(modBus);
         HubNpcs.init(modBus);

@@ -169,7 +169,7 @@ class WaterBcTest {
         assertEquals(WaterBc.Style.V1, WaterBc.parse("v1"));
         assertEquals(WaterBc.Style.V1, WaterBc.parse("V1"));
         assertEquals("vfx.element.water", WaterBc.CONFIG_PATH);
-        assertEquals("nusmp-water-bc-client.toml", WaterBc.CONFIG_FILE);
+        assertEquals("nusmp/nusmp-water-bc-client.toml", WaterBc.CONFIG_FILE);
         WaterBc.Style before = WaterBc.style();
         try {
             WaterBc.setStyle(WaterBc.Style.V1);

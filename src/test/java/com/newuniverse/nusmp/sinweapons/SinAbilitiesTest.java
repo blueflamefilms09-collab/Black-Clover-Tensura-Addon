@@ -156,7 +156,7 @@ class SinAbilitiesTest {
         assertFalse(layer.contains("hardVertexCap") || layer.contains("vertexBudget"), "the layer keeps the engine's 400-vertex cap per effect");
         assertTrue(code(read("vfx/client/VfxManager.java")).contains("register(new com.newuniverse.nusmp.vfx.client.layer.SinWeaponLayer())"));
         assertTrue(code(read("NUSMP.java")).contains("SinWeaponVfxConfig.init(modEventBus, modContainer)"), "the client config is registered");
-        assertTrue(code(read("vfx/client/SinWeaponVfxConfig.java")).contains("SinVfx.setClassic(CLASSIC.get())") && read("vfx/client/SinWeaponVfxConfig.java").contains("\"nusmp-sinweapons-vfx-client.toml\""));
+        assertTrue(code(read("vfx/client/SinWeaponVfxConfig.java")).contains("SinVfx.setClassic(CLASSIC.get())") && read("vfx/client/SinWeaponVfxConfig.java").contains("\"nusmp/nusmp-sinweapons-vfx-client.toml\""));
         String scenes = file("tools/vfx_preview/scenes.d/sin_weapons.json");
         for (SinRules.Kind k : SinRules.Kind.values()) assertTrue(scenes.contains("\"sin_" + k.name().toLowerCase() + "_"), "a preview scene for " + k);
         for (int style = 0; style <= SinVfx.STEAL; style++) {

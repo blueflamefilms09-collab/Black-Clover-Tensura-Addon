@@ -30,20 +30,20 @@ public final class ArcSystem {
         ArcEntities.init(modBus);                        // the boss types, the NPC type, their attributes
         ArcItems.init(modBus);                           // the character component and the spawn egg
         ArcStory.init(modBus);                           // the story attachment, the Charter rows and items, the boss registry and buff rows, the defeat listener
-        modContainer.registerConfig(ModConfig.Type.SERVER, ArcConfig.SPEC, "nusmp-arc-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, ArcConfig.SPEC, "nusmp/nusmp-arc-server.toml");
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new DialogueLoader()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> DialogueLoader.clear());
         com.newuniverse.nusmp.arc.tier.TierSelfTests.register();   // 3.33.0: keys tier.*
         com.newuniverse.nusmp.arc.tier.LightSounds.register(modBus);                                             // 3.36.0: Light Yagami (gag boss): his three spoken lines (sound events)
         modBus.addListener(com.newuniverse.nusmp.arc.tier.LightNet::registerPayloads);                          // the one small scene packet (server to the players near him)
         com.newuniverse.nusmp.arc.tier.LightEvents.register(NeoForge.EVENT_BUS);                                // his scenes end on logout, death, dimension change, server stop
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.goku.GokuBossConfig.SPEC, "nusmp-goku-boss-server.toml");   // the Goku boss: its own server settings file
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.goku.GokuBossConfig.SPEC, "nusmp/nusmp-goku-boss-server.toml");   // the Goku boss: its own server settings file
         com.newuniverse.nusmp.arc.goku.GokuBossEvents.register(NeoForge.EVENT_BUS);                            // he forgets a player on logout, death, dimension change and server stop
         com.newuniverse.nusmp.arc.goku.GokuBossSelfTests.register();                                          // keys goku.boss.*
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.magi.SinbadBossConfig.SPEC, "nusmp-sinbad-boss-server.toml");   // the Sinbad boss: its own server settings file
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.magi.SinbadBossConfig.SPEC, "nusmp/nusmp-sinbad-boss-server.toml");   // the Sinbad boss: its own server settings file
         com.newuniverse.nusmp.arc.magi.SinbadBossEvents.register(NeoForge.EVENT_BUS);                         // he forgets a player on logout, death, dimension change and server stop
         com.newuniverse.nusmp.arc.magi.SinbadBossSelfTests.register();                                        // keys sinbad.boss.*
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.realm.BossRealmConfig.SPEC, "nusmp-boss-realm-server.toml");   // the boss realm (docs/boss_realm.md): its own server settings file
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.realm.BossRealmConfig.SPEC, "nusmp/nusmp-boss-realm-server.toml");   // the boss realm (docs/boss_realm.md): its own server settings file
         com.newuniverse.nusmp.arc.realm.BossRealm.register(NeoForge.EVENT_BUS);                                 // grace, timeout, ride home, void rescue, login/death cleanup
         com.newuniverse.nusmp.arc.realm.BossRealmSelfTests.register();                                          // keys boss.realm.*
         com.newuniverse.nusmp.arc.kakashi.KakashiBoot.init(modBus, modContainer);                             // the Kakashi boss: settings file, cleanup events, keys kakashi.boss.*, voice sounds

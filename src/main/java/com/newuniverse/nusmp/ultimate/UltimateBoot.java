@@ -15,7 +15,7 @@ public final class UltimateBoot {
     private UltimateBoot() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, UltimateConfig.SPEC, "nusmp-ultimate-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, UltimateConfig.SPEC, "nusmp/nusmp-ultimate-server.toml");
         NeoForge.EVENT_BUS.addListener(UltimateManager::onServerTick);
         NeoForge.EVENT_BUS.addListener(UltimateManager::onDamaged);
         NeoForge.EVENT_BUS.addListener(UltimateManager::onDeath);

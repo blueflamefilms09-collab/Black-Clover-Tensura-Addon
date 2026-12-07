@@ -24,7 +24,7 @@ public final class Discovery {
         done = true;
         DiscoveryAttachments.ATTACHMENTS.register(modBus);
         modBus.addListener(DiscoveryNet::registerPayloads);
-        container.registerConfig(ModConfig.Type.SERVER, DiscoveryConfig.SPEC, "nusmp-discovery-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, DiscoveryConfig.SPEC, "nusmp/nusmp-discovery-server.toml");
         DiscoveryTracker.register(NeoForge.EVENT_BUS);
     }
 }

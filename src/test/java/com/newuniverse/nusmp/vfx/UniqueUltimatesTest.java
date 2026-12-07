@@ -91,7 +91,7 @@ class UniqueUltimatesTest {
         String cfg = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/UniqueUltimatesConfig.java"));
         assertTrue(cfg.contains("ModConfig.Type.CLIENT"), "it only changes how things look: a CLIENT config");
         assertTrue(cfg.contains("define(\"uniqueUltimates\", true)"), "default on");
-        assertTrue(cfg.contains("\"nusmp-ultimates-client.toml\""), "its own file name");
+        assertTrue(cfg.contains("\"nusmp/nusmp-ultimates-client.toml\""), "its own file name");
         assertTrue(cfg.contains("UltimateVfxFallback.setUniqueEnabled("), "mirrored into the pure switch");
         Matcher m = Pattern.compile("UniqueUltimatesConfig\\.init\\(modEventBus, modContainer\\)").matcher(read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/NUSMP.java")));
         assertTrue(m.find(), "NUSMP registers the config");

@@ -20,7 +20,7 @@ public final class UndineBoot {
         if (done) return;
         done = true;
         UndineSounds.SOUNDS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, UndineConfig.SPEC, "nusmp-undine-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, UndineConfig.SPEC, "nusmp/nusmp-undine-server.toml");
         UndineEvents.register(NeoForge.EVENT_BUS);
         UndineSelfTests.register();
         com.newuniverse.nusmp.spiritcontrol.SpiritControl.register(new UndineSpirit());                                  // 3.0.0: the spirit control plane (grimoire pages and /multiverse spirit) replaces the key

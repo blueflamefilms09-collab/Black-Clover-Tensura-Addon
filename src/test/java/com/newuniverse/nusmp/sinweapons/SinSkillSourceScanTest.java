@@ -71,7 +71,7 @@ class SinSkillSourceScanTest {
     void theSettingIsAServerSettingWithTheOldBehaviourOneFlagAway() throws IOException {
         String cfg = read("sinweapons/SinWeaponConfig.java");
         assertTrue(cfg.contains("define(\"soulBound\", true)") && cfg.contains("public static boolean soulBound()"));
-        assertTrue(read("sinweapons/SinWeaponBoot.java").contains("ModConfig.Type.SERVER, SinWeaponConfig.SPEC, \"nusmp-sinweapons-server.toml\""), "still the one server config");
+        assertTrue(read("sinweapons/SinWeaponBoot.java").contains("ModConfig.Type.SERVER, SinWeaponConfig.SPEC, \"nusmp/nusmp-sinweapons-server.toml\""), "still the one server config");
     }
 
     @Test

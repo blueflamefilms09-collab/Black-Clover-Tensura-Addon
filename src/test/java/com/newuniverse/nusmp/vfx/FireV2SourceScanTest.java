@@ -54,11 +54,11 @@ class FireV2SourceScanTest {
         }
         assertFalse(code(read("vfx/FireV2.java")).contains("net.minecraft"), "the rules stay pure");
         String cfg = code(read("vfx/client/FireV2Config.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp-fire-v2-client.toml\")"), "a client option with its own file");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp/nusmp-fire-v2-client.toml\")"), "a client option with its own file");
         assertFalse(cfg.contains("Type.SERVER") || cfg.contains("Type.COMMON"));
         assertTrue(cfg.contains("b.push(\"vfx\")") && cfg.contains("b.push(\"element\")") && cfg.contains(".defineEnum(\"fire\", FireV2.DEFAULT_STYLE)") && cfg.contains(".define(\"fireReducedFlashes\", FireV2.DEFAULT_REDUCED_FLASHES)"),
                 "vfx.element.fire and vfx.element.fireReducedFlashes");
-        assertTrue(code(read("vfx/FireV2.java")).contains("\"nusmp-fire-v2-client.toml\""));
+        assertTrue(code(read("vfx/FireV2.java")).contains("\"nusmp/nusmp-fire-v2-client.toml\""));
         String main = code(read("NUSMP.java"));
         assertEquals(1, main.split("FireV2Config\\.init\\(modEventBus, modContainer\\)", -1).length - 1, "the options are registered once, in the client block");
         assertTrue(main.indexOf("FireV2Config.init") > main.indexOf("FMLEnvironment.dist == Dist.CLIENT"), "inside the client block of the constructor");

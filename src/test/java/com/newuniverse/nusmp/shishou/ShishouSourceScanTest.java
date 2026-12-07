@@ -92,10 +92,10 @@ class ShishouSourceScanTest {
     @Test
     void theConfigIsOneServerConfigWithAUniqueFileNameAndASwitchPerSkill() throws IOException {
         String boot = code(read("shishou/ShishouBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp-shishou-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp/nusmp-shishou-server.toml\""));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"), "nothing of Shishou changes only looks");
         try (Stream<Path> w = Files.walk(Path.of("src/main/java"))) {
-            long same = w.filter(p -> p.toString().endsWith(".java")).filter(p -> { try { return Files.readString(p).contains("\"nusmp-shishou-server.toml\""); } catch (IOException e) { return false; } }).count();
+            long same = w.filter(p -> p.toString().endsWith(".java")).filter(p -> { try { return Files.readString(p).contains("\"nusmp/nusmp-shishou-server.toml\""); } catch (IOException e) { return false; } }).count();
             assertEquals(1, same, "the file name is used by exactly one registration");
         }
         String cfg = code(read("shishou/ShishouConfig.java"));

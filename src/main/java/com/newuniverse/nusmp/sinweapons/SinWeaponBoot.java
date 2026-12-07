@@ -34,7 +34,7 @@ public final class SinWeaponBoot {
         if (done) return;
         done = true;
         ITEMS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, SinWeaponConfig.SPEC, "nusmp-sinweapons-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SinWeaponConfig.SPEC, "nusmp/nusmp-sinweapons-server.toml");
         SinWeaponSelfTests.register();
         SinSkillService.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);            // the five weapon skills: the once-a-second binding look (skill.SinWeaponSkill, docs/berserk_weapons.md)
         SinSkillSelfTests.register();                                                           // berserk.skills

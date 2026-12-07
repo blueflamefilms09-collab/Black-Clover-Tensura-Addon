@@ -38,7 +38,7 @@ public final class PerfClient {
     private static int refresh;
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, PerfConfig.CLIENT, "nusmp-performance-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, PerfConfig.CLIENT, "nusmp/nusmp-performance-client.toml");
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGHEST, (ClientTickEvent.Post e) -> tTick = PerfProbe.begin());
         NeoForge.EVENT_BUS.addListener(EventPriority.LOWEST, (ClientTickEvent.Post e) -> {
             PerfProbe.end(CLIENT_TICK, tTick);

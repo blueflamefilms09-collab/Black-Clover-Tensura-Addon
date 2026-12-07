@@ -26,7 +26,7 @@ public final class CompanionClient {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, CompanionClientConfig.SPEC, "nusmp-companions-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, CompanionClientConfig.SPEC, "nusmp/nusmp-companions-client.toml");
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(CompanionEntities.CHARMY.get(), ArcNpcRenderer::new));
         PlayerModelRegistry.extend(e -> PlayerModelRegistry.put(e, CompanionEntities.CHARMY.get(), new PlayerBodies.ArcNpc()));          // the same look as the other arc characters, after the kit's own conversions
         CompanionNet.clientShow = CompanionClient::onShow;

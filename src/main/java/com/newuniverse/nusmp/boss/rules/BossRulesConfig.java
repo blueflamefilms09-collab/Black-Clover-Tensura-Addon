@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: the owner's boss rules (no regeneration, no Unique/Ultimate skills, Lucius's combo AI, the one refill at the Gates) must each be
  * a switch, because the brief overrides an older design and the old code paths are kept reachable behind them. Own spec file
  * ({@code nusmp-boss-rules-server.toml}, SERVER) so the rules can be tuned without touching the other boss configs; the lead registers
- * it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, BossRulesConfig.SPEC, "nusmp-boss-rules-server.toml")}. Plain
+ * it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, BossRulesConfig.SPEC, "nusmp/nusmp-boss-rules-server.toml")}. Plain
  * {@code define}/{@code defineInRange} only (the forbidden words are one comma separated string, parsed by the pure policy). Reads fall
  * back to the defaults before the config is loaded, so the rules hold from the very first tick.
  */

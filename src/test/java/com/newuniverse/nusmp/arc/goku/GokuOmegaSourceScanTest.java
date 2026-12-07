@@ -100,7 +100,7 @@ class GokuOmegaSourceScanTest {
     @Test
     void theDocExistsAndSaysWhatItMustSay() throws IOException {
         String doc = read("docs/goku_omega.md");
-        for (String must : new String[]{"goku_boss.omega", "nusmp-goku-boss-server.toml", "/multiverse goku level", "gokuomega", "NEW", "REPLACED", "KEPT", "worst case", "Second Wind", "Blender", "Blockbench", "wiki"}) {
+        for (String must : new String[]{"goku_boss.omega", "nusmp/nusmp-goku-boss-server.toml", "/multiverse goku level", "gokuomega", "NEW", "REPLACED", "KEPT", "worst case", "Second Wind", "Blender", "Blockbench", "wiki"}) {
             assertTrue(doc.contains(must), "docs/goku_omega.md does not mention " + must);
         }
     }

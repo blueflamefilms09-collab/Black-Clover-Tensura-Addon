@@ -48,7 +48,7 @@ class LeonFixesSourceScanTest {
         String b = code(MAIN + "boss/budget/BossBudget.java");
         assertTrue(b.contains("BudgetPolicy.capBasis(") && b.contains("BossStatBuff.healthFactor(e)") && b.contains("BossBudgetConfig.baseHealth()"), "the cap is taken through the basis");
         assertTrue(code(MAIN + "boss/BossStatBuff.java").contains("HEALTH_ID") && code(MAIN + "boss/BossStatBuff.java").contains("public static double healthFactor"));
-        assertTrue(read("src/main/java/com/newuniverse/nusmp/NUSMP.java").contains("BossBudgetConfig.SPEC, \"nusmp-boss-budget-server.toml\""), "a SERVER config (already registered)");
+        assertTrue(read("src/main/java/com/newuniverse/nusmp/NUSMP.java").contains("BossBudgetConfig.SPEC, \"nusmp/nusmp-boss-budget-server.toml\""), "a SERVER config (already registered)");
     }
 
     @Test

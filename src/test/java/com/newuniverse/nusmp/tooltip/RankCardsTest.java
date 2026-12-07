@@ -106,7 +106,7 @@ class RankCardsTest {
     void theClassicSwitchIsOffByDefaultAndRegisteredUnderItsOwnFile() throws IOException {
         assertFalse(RankDisplayConfig.classic(), "an unloaded config is the new look");
         String main = Files.readString(SRC.resolve("NUSMP.java"), StandardCharsets.UTF_8);
-        assertTrue(main.contains("RankDisplayConfig.SPEC") && main.contains("nusmp-rank-display-client.toml"));
+        assertTrue(main.contains("RankDisplayConfig.SPEC") && main.contains("nusmp/nusmp-rank-display-client.toml"));
         String cfg = Files.readString(SRC.resolve("tooltip/RankDisplayConfig.java"), StandardCharsets.UTF_8);
         assertTrue(cfg.contains("rankDisplayClassic") && cfg.contains("define(\"rankDisplayClassic\", false)"));
     }

@@ -18,7 +18,7 @@ public final class ManaCoreBoot {
         if (done) return;
         done = true;
         ManaCoreItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, ManaCoreConfig.SPEC, "nusmp-manacore-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ManaCoreConfig.SPEC, "nusmp/nusmp-manacore-server.toml");
         ManaCoreEvents.register(NeoForge.EVENT_BUS);
         ManaCoreCommands.register(NeoForge.EVENT_BUS);
         ManaCoreSelfTests.register();

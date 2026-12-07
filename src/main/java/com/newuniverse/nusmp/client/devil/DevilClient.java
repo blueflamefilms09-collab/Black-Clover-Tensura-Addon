@@ -108,7 +108,7 @@ public final class DevilClient {
 
     /** Called once by the client setup with the mod bus. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, DevilClientConfig.SPEC, "nusmp-devil-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, DevilClientConfig.SPEC, "nusmp/nusmp-devil-client.toml");
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(ASSIMILATE));
         modBus.addListener((RegisterGuiLayersEvent e) -> {
             e.registerBelowAll(EYES, DevilClient::renderEyes);

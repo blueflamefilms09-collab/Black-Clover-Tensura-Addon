@@ -141,7 +141,7 @@ class SolomonModelsTest {
         String cfg = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/SolomonModelsConfig.java"));
         assertTrue(cfg.contains("ModConfig.Type.CLIENT"), "it only changes how things look: a CLIENT config");
         assertTrue(cfg.contains("define(\"solomonModels\", true)"), "default on");
-        assertTrue(cfg.contains("\"nusmp-solomon-client.toml\""), "its own file name");
+        assertTrue(cfg.contains("\"nusmp/nusmp-solomon-client.toml\""), "its own file name");
         assertTrue(cfg.contains("SolomonModels.setEnabled("), "it is mirrored into the pure switch");
         String main = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/NUSMP.java"));
         Matcher m = Pattern.compile("SolomonModelsConfig\\.init\\(modEventBus, modContainer\\)").matcher(main);

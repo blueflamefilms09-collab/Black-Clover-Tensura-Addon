@@ -63,7 +63,7 @@ class AttuneSourceScanTest {
     @Test
     void oneServerConfigWithItsOwnFileNameAndTheWiring() throws IOException {
         String boot = Files.readString(SRC.resolve("attune/AttuneBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, AttuneConfig.SPEC, \"nusmp-attune-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, AttuneConfig.SPEC, \"nusmp/nusmp-attune-server.toml\""));
         assertTrue(boot.contains("AttuneSelfTests.register()"));
         String mod = Files.readString(SRC.resolve("NUSMP.java"));
         assertTrue(mod.contains("attune.AttuneBoot.init(") && mod.contains("client.attune.AttuneClient.init("));

@@ -236,7 +236,7 @@ class NoelleFormAssetsTest {
     @Test
     void theClassicSwitchIsAClientConfigWithAGuardedRead() throws Exception {
         String cfg = read(new File(JAVA, "client/aura/NoelleFormsClientConfig.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT") && cfg.contains("classicLook") && cfg.contains("nusmp-noelle-forms-client.toml"));
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT") && cfg.contains("classicLook") && cfg.contains("nusmp/nusmp-noelle-forms-client.toml"));
         assertTrue(cfg.contains("IllegalStateException"), "a read before the config is loaded falls back");
         assertFalse(read(new File(JAVA, "client/aura/NoelleFormsAura.java")).contains("NoelleFormsClientConfig"), "the painter reads the plain option holder, never the config class");
     }

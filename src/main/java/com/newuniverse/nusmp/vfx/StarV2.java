@@ -30,7 +30,7 @@ public final class StarV2 {
     }
 
     public static final Style DEFAULT_STYLE = Style.V2;
-    public static final String CONFIG_FILE = "nusmp-star-v2-client.toml";
+    public static final String CONFIG_FILE = "nusmp/nusmp-star-v2-client.toml";
     /** Table {@code vfx.element}, key {@code star}. */
     public static final String CONFIG_PATH = "vfx.element.star";
     /** Table {@code vfx.element}, key {@code starReducedFlashes}. */

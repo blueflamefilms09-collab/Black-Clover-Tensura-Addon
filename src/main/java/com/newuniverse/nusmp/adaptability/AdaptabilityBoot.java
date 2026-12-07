@@ -17,7 +17,7 @@ public final class AdaptabilityBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, AdaptabilityConfig.SPEC, "nusmp-adaptability-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, AdaptabilityConfig.SPEC, "nusmp/nusmp-adaptability-server.toml");
         AdaptabilityEvents.register(NeoForge.EVENT_BUS);
         AdaptabilitySelfTests.register();
     }

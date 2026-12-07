@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * anime (a humanoid of stacked houses with tower horns and brick fists) and the other constructs (rooms, the ring of boards, the drill) as houses and bricks, with dust and impact particles; off = every
  * construct is drawn exactly as before (the four-legged bull, the oak rooms, the boards, the mana drill: those models and painters stay in the mod). It only changes how things look on THIS machine; the server
  * decides everything else (hit box, ram, cannons). Registered once from the client section of the mod constructor:
- * {@code modContainer.registerConfig(ModConfig.Type.CLIENT, RecombAnimeOptions.SPEC, "nusmp-recomb-anime-client.toml")}.
+ * {@code modContainer.registerConfig(ModConfig.Type.CLIENT, RecombAnimeOptions.SPEC, "nusmp/nusmp-recomb-anime-client.toml")}.
  */
 public final class RecombAnimeOptions {
     public static final ModConfigSpec SPEC;

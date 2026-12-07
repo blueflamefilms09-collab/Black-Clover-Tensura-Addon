@@ -20,7 +20,7 @@ public final class SylphBoot {
         if (done) return;
         done = true;
         SylphSounds.SOUNDS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, SylphConfig.SPEC, "nusmp-sylph-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SylphConfig.SPEC, "nusmp/nusmp-sylph-server.toml");
         SylphEvents.register(NeoForge.EVENT_BUS);
         SylphSelfTests.register();
         com.newuniverse.nusmp.spiritcontrol.SpiritControl.register(new SylphSpirit());                                  // 3.0.0: the spirit control plane (grimoire pages and /multiverse spirit) replaces the key

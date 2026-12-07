@@ -16,7 +16,7 @@ public final class StoneBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, StoneConfig.SPEC, "nusmp-stones-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, StoneConfig.SPEC, "nusmp/nusmp-stones-server.toml");
         StoneEvents.register(NeoForge.EVENT_BUS);
         CarrierEvents.register(NeoForge.EVENT_BUS);
         StoneSelfTests.register();

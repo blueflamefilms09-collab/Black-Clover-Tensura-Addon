@@ -17,7 +17,7 @@ public final class FxBoot {
 
     public static void init(IEventBus modBus, ModContainer container) {
         FxTypes.init(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, FxConfig.SERVER, "nusmp-particles-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, FxConfig.SERVER, "nusmp/nusmp-particles-server.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> FxConfig.apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> FxConfig.apply());
         NeoForge.EVENT_BUS.addListener(FxCommands::register);

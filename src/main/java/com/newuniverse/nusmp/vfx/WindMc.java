@@ -29,7 +29,7 @@ public final class WindMc {
     }
 
     public static final Style DEFAULT_STYLE = Style.MC_C;
-    public static final String CONFIG_FILE = "nusmp-wind-mc-client.toml";
+    public static final String CONFIG_FILE = "nusmp/nusmp-wind-mc-client.toml";
     /** The config path: table {@code vfx.element}, key {@code wind}. */
     public static final String CONFIG_PATH = "vfx.element.wind";
 

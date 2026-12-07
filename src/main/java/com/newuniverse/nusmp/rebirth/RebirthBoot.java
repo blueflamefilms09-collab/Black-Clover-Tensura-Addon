@@ -22,7 +22,7 @@ public final class RebirthBoot {
         if (done) return;
         done = true;
         RebirthItems.ITEMS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, RebirthConfig.SPEC, "nusmp-rebirth-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, RebirthConfig.SPEC, "nusmp/nusmp-rebirth-server.toml");
         NeoForge.EVENT_BUS.addListener(RebirthBoot::onLogout);
         NeoForge.EVENT_BUS.addListener(RebirthBoot::onDeath);
         NeoForge.EVENT_BUS.addListener(RebirthBoot::onDimension);

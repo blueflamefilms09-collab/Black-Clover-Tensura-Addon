@@ -49,7 +49,7 @@ public final class SystemClient {
 
     /** Call once from the client section of the mod constructor. Registers the client config too, so that is the only line needed. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SystemClientConfig.SPEC, "nusmp-labyrinth-mega-system-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SystemClientConfig.SPEC, "nusmp/nusmp-labyrinth-mega-system-client.toml");
         modBus.addListener((RegisterKeyMappingsEvent e) -> {
             for (KeyMapping k : KEYS) e.register(k);
         });

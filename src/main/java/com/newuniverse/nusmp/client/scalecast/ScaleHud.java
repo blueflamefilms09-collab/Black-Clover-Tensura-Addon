@@ -32,7 +32,7 @@ public final class ScaleHud {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (registered) return;
         registered = true;
-        container.registerConfig(ModConfig.Type.CLIENT, ScaleVisualConfig.SPEC, "nusmp-scale-casting-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, ScaleVisualConfig.SPEC, "nusmp/nusmp-scale-casting-client.toml");
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "scale_weights"), ScaleHud::render));
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { seen = Long.MIN_VALUE; line1 = ""; line2 = ""; });
     }

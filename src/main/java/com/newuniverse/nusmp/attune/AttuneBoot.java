@@ -19,7 +19,7 @@ public final class AttuneBoot {
         if (done) return;
         done = true;
         AttuneStore.ATTACHMENTS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, AttuneConfig.SPEC, "nusmp-attune-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, AttuneConfig.SPEC, "nusmp/nusmp-attune-server.toml");
         modBus.addListener(AttuneNet::registerPayloads);
         AttuneEvents.register(NeoForge.EVENT_BUS);
         AttuneSelfTests.register();

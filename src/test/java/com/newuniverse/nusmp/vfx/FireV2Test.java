@@ -112,7 +112,7 @@ class FireV2Test {
         assertEquals(FireV2.Style.V2, FireV2.parse("nonsense"));
         assertEquals(FireV2.Style.V1, FireV2.parse("v1"));
         assertEquals(FireV2.Style.V1, FireV2.parse(" V1 "));
-        assertEquals("nusmp-fire-v2-client.toml", FireV2.CONFIG_FILE);
+        assertEquals("nusmp/nusmp-fire-v2-client.toml", FireV2.CONFIG_FILE);
         assertEquals("vfx.element.fire", FireV2.CONFIG_PATH);
         assertEquals("vfx.element.fireReducedFlashes", FireV2.CONFIG_PATH_REDUCED);
         FireV2.Style before = FireV2.style();

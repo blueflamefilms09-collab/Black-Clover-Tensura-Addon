@@ -33,7 +33,7 @@ public final class GreedVfxConfig {
 
     /** Client side only: registers the file and keeps the pure switches in step with it. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-greed-devil-vfx-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-greed-devil-vfx-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

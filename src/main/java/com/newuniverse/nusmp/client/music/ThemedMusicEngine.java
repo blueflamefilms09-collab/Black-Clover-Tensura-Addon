@@ -46,7 +46,7 @@ public final class ThemedMusicEngine {
 
     /** Mod bus: the client config; game bus: the tick, the vanilla-music veto and the logout clean-up. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, ThemedMusicConfig.SPEC, "nusmp-music-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, ThemedMusicConfig.SPEC, "nusmp/nusmp-music-client.toml");
         NeoForge.EVENT_BUS.addListener(ThemedMusicEngine::onTick);
         NeoForge.EVENT_BUS.addListener(ThemedMusicEngine::onSelectMusic);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> shutdown());

@@ -21,7 +21,7 @@ public final class BossDropBoot {
         done = true;
         BossDropItems.MATERIALS.register(modBus);
         BossDropItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, BossDropConfig.SPEC, "nusmp-bossdrops-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, BossDropConfig.SPEC, "nusmp/nusmp-bossdrops-server.toml");
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new BossDropData()));
         BossDropEvents.register(NeoForge.EVENT_BUS);
         BossDropSelfTests.register();

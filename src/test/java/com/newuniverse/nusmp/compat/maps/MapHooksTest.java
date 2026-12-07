@@ -39,8 +39,8 @@ class MapHooksTest {
 
     @Test
     void theServerConfigFileNameIsTheDocumentedOne() throws IOException {
-        assertTrue(read("compat/maps/MapsCompat.java").contains("\"nusmp-compat-maps-server.toml\""));
-        assertTrue(read("NUSMP.java").contains("\"nusmp-compat-maps-client.toml\""));
+        assertTrue(read("compat/maps/MapsCompat.java").contains("\"nusmp/nusmp-compat-maps-server.toml\""));
+        assertTrue(read("NUSMP.java").contains("\"nusmp/nusmp-compat-maps-client.toml\""));
     }
 
     @Test

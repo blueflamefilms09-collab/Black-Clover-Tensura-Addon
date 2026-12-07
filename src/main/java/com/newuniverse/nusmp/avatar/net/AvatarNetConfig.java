@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: the one number the networking owns (how fast a client may press the dice button) is a balance and anti-spam decision the owner may want to
  * change without a rebuild. Own small spec; the lead registers it ({@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarNetConfig.SPEC,
- * "nusmp-avatar-net-server.toml")}). Plain define only; the accessor falls back to the default while the config is not loaded (tests, early use).
+ * "nusmp/nusmp-avatar-net-server.toml")}). Plain define only; the accessor falls back to the default while the config is not loaded (tests, early use).
  */
 public final class AvatarNetConfig {
     public static final ModConfigSpec SPEC;

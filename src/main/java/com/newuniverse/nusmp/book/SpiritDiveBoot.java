@@ -17,7 +17,7 @@ public final class SpiritDiveBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, SpiritDiveConfig.SPEC, "nusmp-spiritdive-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpiritDiveConfig.SPEC, "nusmp/nusmp-spiritdive-server.toml");
         NeoForge.EVENT_BUS.addListener(FuegoleonArm::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(FuegoleonArm::onDeath);
         SpiritDiveSelfTests.register();

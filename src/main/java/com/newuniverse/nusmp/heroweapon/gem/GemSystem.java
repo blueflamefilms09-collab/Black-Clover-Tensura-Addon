@@ -25,7 +25,7 @@ public final class GemSystem {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (started) return;
         started = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, GemConfig.SPEC, "nusmp-heroweapon-gem-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, GemConfig.SPEC, "nusmp/nusmp-heroweapon-gem-server.toml");
         GemItems.REGISTER.register(modBus);
         GemEvents.register(NeoForge.EVENT_BUS);
         GemSelfTests.register();

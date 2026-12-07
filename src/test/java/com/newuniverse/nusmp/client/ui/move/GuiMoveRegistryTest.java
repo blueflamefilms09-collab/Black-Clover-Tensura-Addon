@@ -160,7 +160,7 @@ class GuiMoveRegistryTest {
     @Test
     void theLayoutFileHasAUniqueNameAndOnlyHoldsLooks() throws IOException {
         String move = Files.readString(MAIN.resolve("client/ui/move/GuiMove.java"));
-        assertTrue(move.contains("ModConfig.Type.CLIENT, GuiMoveOptions.SPEC, \"nusmp-gui-layout-client.toml\""), "the layout is a CLIENT config with its own file name");
+        assertTrue(move.contains("ModConfig.Type.CLIENT, GuiMoveOptions.SPEC, \"nusmp/nusmp-gui-layout-client.toml\""), "the layout is a CLIENT config with its own file name");
         assertFalse(move.contains("ModConfig.Type.SERVER") || move.contains("ModConfig.Type.COMMON"), "where a GUI sits is never a server setting");
     }
 }

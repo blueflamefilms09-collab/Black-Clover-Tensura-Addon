@@ -138,7 +138,7 @@ class SaiyanArmorFilesTest {
             assertFalse(t.contains("net.minecraft.client") || t.contains("com.newuniverse.nusmp.client") || t.contains("com.mojang.blaze3d") || t.contains("Minecraft.getInstance"), f + " is common code");
         }
         String boot = read(MAIN + "saiyan/armor/SaiyanArmorBoot.java");
-        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("nusmp-saiyan-armor-server.toml"), "gameplay setting is a server config");
+        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("nusmp/nusmp-saiyan-armor-server.toml"), "gameplay setting is a server config");
         String set = read(MAIN + "saiyan/armor/SaiyanArmorSet.java");
         assertFalse(set.contains("getEntitiesOfClass") || set.contains("level().getEntities") || set.contains("new ArrayList") || set.contains("new HashMap"), "four slot reads, no scan, no allocation");
         assertTrue(read(MAIN + "saiyan/SaiyanManager.java").contains("SaiyanArmorSet.kiRegenBonus(p)"), "the bonus rides the existing Ki regen");

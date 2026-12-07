@@ -69,13 +69,13 @@ class GnomeSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithAUniqueFileName() throws IOException {
         String boot = code(read("gnome/GnomeBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp-gnome-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp/nusmp-gnome-server.toml\""));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"), "nothing of the Gnome changes only looks");
         String cfg = code(read("gnome/GnomeConfig.java"));
         assertTrue(cfg.contains("\"gnome\"") && cfg.contains("push(\"magic\")"), "magic.gnome");
         assertTrue(cfg.contains(".define(\"gnome\", true)"), "default true");
         try (Stream<Path> w = Files.walk(Path.of("src/main/java"))) {
-            long same = w.filter(p -> p.toString().endsWith(".java")).filter(p -> { try { return Files.readString(p).contains("\"nusmp-gnome-server.toml\""); } catch (IOException e) { return false; } }).count();
+            long same = w.filter(p -> p.toString().endsWith(".java")).filter(p -> { try { return Files.readString(p).contains("\"nusmp/nusmp-gnome-server.toml\""); } catch (IOException e) { return false; } }).count();
             assertEquals(1, same, "the file name is used once");
         }
     }

@@ -146,7 +146,7 @@ class IsrafilModelsTest {
         String cfg = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/IsrafilModelsConfig.java"));
         assertTrue(cfg.contains("ModConfig.Type.CLIENT"), "it only changes how things look: a CLIENT config");
         assertTrue(cfg.contains("define(\"israfilModels\", true)"), "default on");
-        assertTrue(cfg.contains("\"nusmp-israfil-client.toml\""), "its own file name");
+        assertTrue(cfg.contains("\"nusmp/nusmp-israfil-client.toml\""), "its own file name");
         assertTrue(cfg.contains("IsrafilModels.setEnabled("), "it is mirrored into the pure switch");
         String main = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/NUSMP.java"));
         Matcher m = Pattern.compile("IsrafilModelsConfig\\.init\\(modEventBus, modContainer\\)").matcher(main);

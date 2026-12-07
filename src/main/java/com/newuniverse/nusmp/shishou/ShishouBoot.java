@@ -23,7 +23,7 @@ public final class ShishouBoot {
         ShishouEntities.ENTITIES.register(modBus);
         ShishouComponents.COMPONENTS.register(modBus);
         ShishouEffects.EFFECTS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, ShishouConfig.SPEC, "nusmp-shishou-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ShishouConfig.SPEC, "nusmp/nusmp-shishou-server.toml");
         modBus.addListener(ShishouNet::registerPayloads);
         modBus.addListener(ShishouEntities::attributes);
         modBus.addListener(ShishouEvents::registerCapabilities);

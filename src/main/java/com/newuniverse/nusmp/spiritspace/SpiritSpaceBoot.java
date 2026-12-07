@@ -20,7 +20,7 @@ public final class SpiritSpaceBoot {
         if (done) return;
         done = true;
         SpiritSpaceSounds.SOUNDS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, SpiritSpaceConfig.SPEC, "nusmp-spiritspace-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpiritSpaceConfig.SPEC, "nusmp/nusmp-spiritspace-server.toml");
         SpiritSpaceEvents.register(NeoForge.EVENT_BUS);
         SpiritSpaceSelfTests.register();
         com.newuniverse.nusmp.spiritcontrol.SpiritControl.register(new SpiritSpaceControl());                                  // 3.0.0: the spirit control plane (grimoire pages and /multiverse spirit) replaces the key

@@ -19,7 +19,7 @@ public final class SpiritLightBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, SpiritLightConfig.SPEC, "nusmp-spiritlight-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpiritLightConfig.SPEC, "nusmp/nusmp-spiritlight-server.toml");
         SpiritLightSounds.SOUNDS.register(modBus);
         modBus.addListener(SpiritLightNet::registerPayloads);
         SpiritLightEvents.register(NeoForge.EVENT_BUS);

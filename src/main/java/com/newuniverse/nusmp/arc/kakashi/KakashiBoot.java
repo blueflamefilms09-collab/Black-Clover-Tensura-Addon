@@ -17,7 +17,7 @@ public final class KakashiBoot {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, KakashiConfig.SPEC, "nusmp-kakashi-boss-server.toml");   // the Kakashi boss: its own server settings file
+        modContainer.registerConfig(ModConfig.Type.SERVER, KakashiConfig.SPEC, "nusmp/nusmp-kakashi-boss-server.toml");   // the Kakashi boss: its own server settings file
         KakashiEvents.register(NeoForge.EVENT_BUS);                                                                  // he forgets a player on logout, death, dimension change and server stop
         KakashiSelfTests.register();                                                                                 // keys kakashi.boss.*
         KakashiSounds.register(modBus);                                                                              // sound events of the recorded voice lines (none until recordings exist)

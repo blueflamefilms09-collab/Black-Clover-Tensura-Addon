@@ -16,7 +16,7 @@ public final class ManaMethodBoot {
     private ManaMethodBoot() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, ManaMethodConfig.SPEC, "nusmp-mana-method-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ManaMethodConfig.SPEC, "nusmp/nusmp-mana-method-server.toml");
         modBus.addListener(RuneNet::registerPayloads);
         NeoForge.EVENT_BUS.addListener(RuneManager::onServerTick);
         NeoForge.EVENT_BUS.addListener(RuneManager::onDeath);

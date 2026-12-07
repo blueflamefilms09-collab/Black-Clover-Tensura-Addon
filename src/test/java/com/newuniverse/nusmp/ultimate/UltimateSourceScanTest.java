@@ -134,7 +134,7 @@ class UltimateSourceScanTest {
     @Test
     void everyConfigIsAServerConfigWithItsOwnFileName() throws IOException {
         String boot = code("UltimateBoot.java");
-        assertTrue(boot.contains("registerConfig(ModConfig.Type.SERVER, UltimateConfig.SPEC, \"nusmp-ultimate-server.toml\")"));
+        assertTrue(boot.contains("registerConfig(ModConfig.Type.SERVER, UltimateConfig.SPEC, \"nusmp/nusmp-ultimate-server.toml\")"));
         assertFalse(boot.contains("ModConfig.Type.CLIENT") || boot.contains("ModConfig.Type.COMMON"));
     }
 

@@ -62,7 +62,7 @@ public final class DjinnClient {
     private static void registerGuiConfig() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            if (container != null) container.registerConfig(ModConfig.Type.CLIENT, DjinnGuiConfig.SPEC, "nusmp-djinn-gui-client.toml");
+            if (container != null) container.registerConfig(ModConfig.Type.CLIENT, DjinnGuiConfig.SPEC, "nusmp/nusmp-djinn-gui-client.toml");
         } catch (RuntimeException | LinkageError e) {
             // the options are a convenience: the panel falls back to its defaults (style NEW, bottom centre)
         }

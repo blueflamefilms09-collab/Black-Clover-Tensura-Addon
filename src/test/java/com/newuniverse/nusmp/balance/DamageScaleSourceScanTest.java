@@ -29,7 +29,7 @@ class DamageScaleSourceScanTest {
             assertTrue(cfg.contains("\"" + key + "\""), key);
         assertTrue(cfg.contains("b.push(\"damage\")"));
         String main = code("NUSMP.java");
-        assertTrue(main.contains("ModConfig.Type.SERVER, com.newuniverse.nusmp.balance.DamageScaleConfig.SPEC, \"nusmp-damage-server.toml\""));
+        assertTrue(main.contains("ModConfig.Type.SERVER, com.newuniverse.nusmp.balance.DamageScaleConfig.SPEC, \"nusmp/nusmp-damage-server.toml\""));
         assertTrue(main.contains("DamageScaleEvents.register(NeoForge.EVENT_BUS)") && main.contains("DamageScaleSelfTests.register()") && main.contains("RankTooltip.register(NeoForge.EVENT_BUS)"));
     }
 

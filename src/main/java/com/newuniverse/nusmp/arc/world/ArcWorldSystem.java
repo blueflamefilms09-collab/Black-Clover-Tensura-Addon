@@ -31,7 +31,7 @@ public final class ArcWorldSystem {
         done = true;
         ExistingBosses.registerAll();                    // the seven older bosses as characters (a no-op when ArcCharacters.bootstrap() already did it)
         ArcWorldItems.init();                            // the Chronicle Sigil, onto NUItems.ITEMS
-        modContainer.registerConfig(ModConfig.Type.SERVER, ArcWorldConfig.SPEC, "nusmp-arc-world-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, ArcWorldConfig.SPEC, "nusmp/nusmp-arc-world-server.toml");
         IEventBus game = NeoForge.EVENT_BUS;
         ArcWorldCredit.register(game);                   // the story credit of the older bosses and the saga reward of every boss
         ArcFloorBosses.register(game);                   // the Guardian's contract for a boss that stands in its place, the leash, the wanderers' arena

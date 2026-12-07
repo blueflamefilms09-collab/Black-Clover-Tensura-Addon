@@ -34,7 +34,7 @@ public final class DoublesClient {
     public static final KeyMapping PICK = new KeyMapping("key.anime_multiverse.doubles_pick", InputConstants.Type.KEYSYM, org.lwjgl.glfw.GLFW.GLFW_KEY_KP_0, CATEGORY);
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, DoublesClientConfig.SPEC, "nusmp-doubles-ui-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, DoublesClientConfig.SPEC, "nusmp/nusmp-doubles-ui-client.toml");
         modBus.addListener((RegisterKeyMappingsEvent e) -> { e.register(NEXT); e.register(PREV); e.register(PICK); });
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "doubles_stack"), DoublesOverlay::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());

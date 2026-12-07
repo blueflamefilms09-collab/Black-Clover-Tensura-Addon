@@ -37,7 +37,7 @@ public final class WaterBcConfig {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-water-bc-client.toml");        // a literal, so ConfigFileNamesTest sees the name; equals WaterBc.CONFIG_FILE (WaterBcSourceScanTest)
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-water-bc-client.toml");        // a literal, so ConfigFileNamesTest sees the name; equals WaterBc.CONFIG_FILE (WaterBcSourceScanTest)
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

@@ -17,7 +17,7 @@ public final class StarRules {
     private StarRules() {}
 
     // ---------------------------------------------------------------------------------------------- config defaults and clamps
-    public static final String CONFIG_FILE = "nusmp-star-server.toml";
+    public static final String CONFIG_FILE = "nusmp/nusmp-star-server.toml";
     public static final int DEFAULT_PER_PLAYER = 6, DEFAULT_HEIR_PER_PLAYER = 8, DEFAULT_SERVER = 128, DEFAULT_LIFE_TICKS = 800, DEFAULT_RANGE = 24, DEFAULT_SEED_COOLDOWN = 20, DEFAULT_ALLIES = 3;
     public static final int MIN_PER_PLAYER = 1, MAX_PER_PLAYER = 8, MIN_SERVER = 16, MAX_SERVER = 512, MIN_LIFE = 200, MAX_LIFE = 2400, MIN_RANGE = 8, MAX_RANGE = 32,
             MIN_SEED_COOLDOWN = 10, MAX_SEED_COOLDOWN = 80, MAX_ALLIES = 5;

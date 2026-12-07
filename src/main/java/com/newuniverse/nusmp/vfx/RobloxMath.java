@@ -12,7 +12,7 @@ public final class RobloxMath {
     private RobloxMath() {}
 
     /** The CLIENT config file (looks only: nothing on the server depends on it). Pinned by ConfigFileNamesTest through the literal in RobloxStyleConfig. */
-    public static final String CONFIG_FILE = "nusmp-roblox-vfx-client.toml";
+    public static final String CONFIG_FILE = "nusmp/nusmp-roblox-vfx-client.toml";
     public static final String PREFIX = "rbx_";
     /** Every texture the generator ({@code tools/gen_roblox_vfx_textures.py}) makes, in its order. */
     public static final String[] TEXTURE_NAMES = {"swoosh", "bolt", "swirl", "ring", "decal_ring", "glow", "streak", "flip_burst", "flip_fire", "rock"};

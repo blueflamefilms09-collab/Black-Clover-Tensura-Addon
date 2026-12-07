@@ -19,7 +19,7 @@ public final class QuestsSetup {
 
     public static void init(IEventBus modEventBus, ModContainer modContainer) {
         NusmpEvents.init(modEventBus);
-        modContainer.registerConfig(ModConfig.Type.SERVER, QuestsConfig.SPEC, "nusmp-quests-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, QuestsConfig.SPEC, "nusmp/nusmp-quests-server.toml");
         NeoForge.EVENT_BUS.addListener(QuestsCommand::register);
         QuestWorldEvents.register();
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, QuestsInstall::onServerAboutToStart);

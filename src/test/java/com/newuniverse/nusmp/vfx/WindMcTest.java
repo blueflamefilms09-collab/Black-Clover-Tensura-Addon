@@ -78,7 +78,7 @@ class WindMcTest {
         assertEquals(WindMc.Style.V1, WindMc.parse("v1"));
         assertEquals(WindMc.Style.V1, WindMc.parse(" V1 "));
         assertEquals(WindMc.Style.MC_C, WindMc.parse("mc_c"));
-        assertEquals("nusmp-wind-mc-client.toml", WindMc.CONFIG_FILE);
+        assertEquals("nusmp/nusmp-wind-mc-client.toml", WindMc.CONFIG_FILE);
         assertEquals("vfx.element.wind", WindMc.CONFIG_PATH);
         WindMc.Style before = WindMc.style();
         try {

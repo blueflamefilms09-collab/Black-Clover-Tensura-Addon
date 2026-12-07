@@ -7,7 +7,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: the god-tier Lucius (1.45.0) is a stack of a dozen counter-mechanics, and the owner must be able to switch any one of them off
  * on a server without touching the others, or all of them with one master switch to get exactly the 1.42.0 fight back. Own spec file
  * ({@code nusmp-lucius-god-server.toml}, SERVER) so the numbers can be tuned without touching the other boss configs; the lead
- * registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, LuciusGodConfig.SPEC, "nusmp-lucius-god-server.toml")}.
+ * registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, LuciusGodConfig.SPEC, "nusmp/nusmp-lucius-god-server.toml")}.
  * Plain {@code define}/{@code defineInRange} only. Reads fall back to the defaults before the config is loaded, so the rules hold from
  * the first tick. Every mechanic needs the master switch ({@code luciusGodTier}) <i>and</i> the final-arc switch
  * ({@code luciusAnimeArc} in {@link BossRulesConfig}) <i>and</i> its own switch.

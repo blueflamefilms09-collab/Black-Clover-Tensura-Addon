@@ -15,7 +15,7 @@ public final class CharacterSetBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, CharacterSetConfig.SPEC, "nusmp-character-spells-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, CharacterSetConfig.SPEC, "nusmp/nusmp-character-spells-server.toml");
         CharacterSetSelfTests.register();
         CharacterSetGoldSelfTests.register();      // builder gold: magic.character_spells_gold (docs/magic/character_spells_gold.md)
         CharacterRestSelfTests.register();      // the squad captains / Spade / Heart / Diamond / Seabed sets (magic.character_spells_rest)

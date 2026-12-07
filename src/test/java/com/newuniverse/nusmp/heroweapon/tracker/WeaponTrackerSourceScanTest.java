@@ -94,7 +94,7 @@ class WeaponTrackerSourceScanTest {
         String cfg = read("heroweapon/HeroConfig.java");
         assertTrue(cfg.contains("define(\"trackerShowNames\", true)"), "trackerShowNames must default to true");
         assertTrue(cfg.contains("public static boolean trackerShowNames()"));
-        assertTrue(read("heroweapon/HeroCore.java").contains("ModConfig.Type.SERVER, HeroConfig.SPEC, \"nusmp-heroweapon-server.toml\""));
+        assertTrue(read("heroweapon/HeroCore.java").contains("ModConfig.Type.SERVER, HeroConfig.SPEC, \"nusmp/nusmp-heroweapon-server.toml\""));
         for (Path p : common()) assertFalse(Files.readString(p).contains("registerConfig("), p + " registers a config file");
         assertTrue(code(read("heroweapon/tracker/WeaponTrackerService.java")).contains("HeroConfig.trackerShowNames()"));
     }

@@ -25,7 +25,7 @@ public final class FxClient {
     private FxClient() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, FxConfig.CLIENT, "nusmp-particles-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, FxConfig.CLIENT, "nusmp/nusmp-particles-client.toml");
         modBus.addListener(FxClient::onRegisterProviders);
         modBus.addListener((ModConfigEvent.Loading e) -> FxConfig.apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> FxConfig.apply());

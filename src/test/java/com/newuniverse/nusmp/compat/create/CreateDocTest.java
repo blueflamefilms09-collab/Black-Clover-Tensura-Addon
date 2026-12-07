@@ -33,7 +33,7 @@ class CreateDocTest {
         for (TrapFamily f : TrapFamily.values()) assertTrue(doc.contains("`" + f.id() + "`"), f.id());
         for (String key : new String[] {"enabled", "densityMultiplier", "damageMultiplier", "sawRun", "press", "drillWall", "treadmill", "pour", "sequence", "refuseContraptions"})
             assertTrue(doc.contains("`" + key + "`"), key);
-        assertTrue(doc.contains("nusmp-labyrinth-create-compat-server.toml"));
+        assertTrue(doc.contains("nusmp/nusmp-labyrinth-create-compat-server.toml"));
         assertTrue(doc.contains("compat.create"));
     }
 
@@ -41,7 +41,7 @@ class CreateDocTest {
     void theHooksAreWiredAndTheConfigFileIsNamedAsAsked() throws IOException {
         assertTrue(read(HOOKS).contains("compat.create.CreateCompat.init(modContainer)"));
         String compat = read(COMPAT);
-        assertTrue(compat.contains("\"nusmp-labyrinth-create-compat-server.toml\""));
+        assertTrue(compat.contains("\"nusmp/nusmp-labyrinth-create-compat-server.toml\""));
         assertTrue(compat.contains("CreateSelfTests.register()"));
         assertTrue(read(Paths.get("src/main/java/com/newuniverse/nusmp/compat/create/CreateSelfTests.java")).contains("SelfTests.register(\"compat.create\""));
     }

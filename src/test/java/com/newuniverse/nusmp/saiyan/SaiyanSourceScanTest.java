@@ -99,7 +99,7 @@ class SaiyanSourceScanTest {
     @Test
     void theOnlyConfigIsAServerConfigWithItsOwnFileAndTheTickReturnsAtOnce() throws IOException {
         String b = code("SaiyanBoot.java");
-        assertTrue(b.contains("ModConfig.Type.SERVER, SaiyanConfig.SPEC, \"nusmp-saiyan-server.toml\""));
+        assertTrue(b.contains("ModConfig.Type.SERVER, SaiyanConfig.SPEC, \"nusmp/nusmp-saiyan-server.toml\""));
         assertFalse(b.contains("ModConfig.Type.CLIENT"), "gameplay settings are server settings");
         assertTrue(code("SaiyanStore.java").contains("p.hasData(STATE)"), "reading never creates the attachment");
         assertTrue(code("SaiyanManager.java").contains("SaiyanState s = SaiyanStore.peek(p);\n        if (s == null || !s.saiyan) return;"), "a player who is not a Saiyan costs one lookup per tick");

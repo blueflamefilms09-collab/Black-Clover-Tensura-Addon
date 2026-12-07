@@ -15,7 +15,7 @@ public final class FranchiseBoot {
     private FranchiseBoot() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, FranchiseConfig.SERVER, "nusmp-franchise-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, FranchiseConfig.SERVER, "nusmp/nusmp-franchise-server.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> FranchiseConfig.apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> FranchiseConfig.apply());
         NeoForge.EVENT_BUS.addListener(FranchiseEvents::onIncoming);

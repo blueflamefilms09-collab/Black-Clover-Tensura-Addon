@@ -51,7 +51,7 @@ class BossCoreSourceScanTest {
     @Test
     void oneServerConfigWithItsOwnFileNameAndSafeReads() throws IOException {
         String boot = Files.readString(DIR.resolve("BossCoreBoot.java"));
-        assertTrue(boot.contains("nusmp-boss-cores-server.toml"));
+        assertTrue(boot.contains("nusmp/nusmp-boss-cores-server.toml"));
         assertTrue(boot.contains("ModConfig.Type.SERVER"));
         String cfg = code(Files.readString(DIR.resolve("BossCoreConfig.java")));
         assertFalse(cfg.contains("ModConfig.Type.CLIENT"));

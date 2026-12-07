@@ -82,7 +82,7 @@ class Phase2SourceScanTest {
         String c = code(DIR.resolve("Phase2Config.java"));
         for (String must : new String[] {"push(\"summon\")", "\"betrayal\"", "push(\"ep\")", "push(\"trial\")", "push(\"kinds\")", "\"confirm\"", "push(\"stack\")", "push(\"shared\")", "push(\"sever\")", "push(\"sabotage\")", "\"pactDevilsOneOfOne\"", "\"sameDayTripleHook\"", "\"enabled\""})
             assertTrue(c.contains(must), "no setting for " + must);
-        assertTrue(code(ROOT.resolve("devil/DevilBoot.java")).contains("ModConfig.Type.SERVER, com.newuniverse.nusmp.devil.phase2.Phase2Config.SPEC, \"nusmp-devil-phase2-server.toml\""), "gameplay settings are a server config with their own file name");
+        assertTrue(code(ROOT.resolve("devil/DevilBoot.java")).contains("ModConfig.Type.SERVER, com.newuniverse.nusmp.devil.phase2.Phase2Config.SPEC, \"nusmp/nusmp-devil-phase2-server.toml\""), "gameplay settings are a server config with their own file name");
     }
 
     @Test

@@ -23,7 +23,7 @@ public final class BeastWillBoot {
         BeastWillStore.ATTACHMENTS.register(modBus);
         BeastWillComponents.COMPONENTS.register(modBus);
         BeastWillItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, BeastWillConfig.SPEC, "nusmp-beastwill-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, BeastWillConfig.SPEC, "nusmp/nusmp-beastwill-server.toml");
         modBus.addListener(BeastWillNet::registerPayloads);
         BeastWillEvents.register(NeoForge.EVENT_BUS);
         BeastWillCommands.register(NeoForge.EVENT_BUS);

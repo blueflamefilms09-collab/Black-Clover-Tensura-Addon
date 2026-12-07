@@ -18,7 +18,7 @@ public final class CreateCompat {
     private CreateCompat() {}
 
     public static void init(ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, CreateConfig.SPEC, "nusmp-labyrinth-create-compat-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, CreateConfig.SPEC, "nusmp/nusmp-labyrinth-create-compat-server.toml");
         NeoForge.EVENT_BUS.addListener(CreateCommand::register);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> PartResolver.clear());
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {

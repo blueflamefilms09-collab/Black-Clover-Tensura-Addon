@@ -319,7 +319,7 @@ class WingsOnBackTest {
     @Test
     void theOptionIsAClientConfigDefaultOnAndOffRestoresTheOldDrawing() throws Exception {
         String cfg = read(JAVA + "client/geo/WingsOnBackConfig.java");
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT") && cfg.contains("\"nusmp-wingsonback-client.toml\""), "a looks setting: CLIENT only");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT") && cfg.contains("\"nusmp/nusmp-wingsonback-client.toml\""), "a looks setting: CLIENT only");
         assertTrue(cfg.contains("b.push(\"visual\")") && cfg.contains(".define(\"wingsOnBack\", true)"), "visual.wingsOnBack, default true");
         assertTrue(cfg.contains("WingFrame.setOnBack(true)"), "a config that is not loaded yet gives the default");
         assertTrue(read(JAVA + "NUSMP.java").contains("WingsOnBackConfig.init(modEventBus, modContainer)"), "registered once from the client constructor");

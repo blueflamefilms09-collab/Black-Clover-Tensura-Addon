@@ -28,7 +28,7 @@ public final class HeroCore {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, HeroConfig.SPEC, "nusmp-heroweapon-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, HeroConfig.SPEC, "nusmp/nusmp-heroweapon-server.toml");
         com.newuniverse.nusmp.heroweapon.skill.Dur.source(HeroConfig::durationScale);          // the one reader of heroweapon.durationScale (the client reads the synced copy)
         modBus.addListener(HeroNet::register);
         HeroBondEvents.register(NeoForge.EVENT_BUS);

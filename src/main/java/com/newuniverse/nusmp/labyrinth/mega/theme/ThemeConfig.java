@@ -11,7 +11,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * game before it shipped, so every number a player feels (flood length and strength, collapse damage, spirit strength and patience) is a key. Plain
  * {@code define} / {@code defineInRange} only (never {@code defineInList}: a list-validated value throws while the server is still loading) and every
  * reader goes through {@link #get}, which answers the default while the spec is not loaded yet (a processor can run before SERVER configs are read).
- * The lead registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, ThemeConfig.SPEC, "nusmp-labyrinth-mega-theme-server.toml")}.
+ * The lead registers it with {@code modContainer.registerConfig(ModConfig.Type.SERVER, ThemeConfig.SPEC, "nusmp/nusmp-labyrinth-mega-theme-server.toml")}.
  */
 public final class ThemeConfig {
     public static final ModConfigSpec SPEC;

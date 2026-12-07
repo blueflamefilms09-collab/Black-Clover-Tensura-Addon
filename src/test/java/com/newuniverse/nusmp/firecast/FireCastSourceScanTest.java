@@ -70,7 +70,7 @@ class FireCastSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileName() throws IOException {
         String boot = code(SRC.resolve("firecast/FireCastBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, FireCastConfig.SPEC, \"nusmp-firecast-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, FireCastConfig.SPEC, \"nusmp/nusmp-firecast-server.toml\""));
         String cfg = code(SRC.resolve("firecast/FireCastConfig.java"));
         assertTrue(cfg.contains("b.push(\"magic\")") && cfg.contains(".define(\"fireCasting\", true)"), "magic.fireCasting, default true");
     }

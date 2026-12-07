@@ -35,7 +35,7 @@ public final class BeastWillSpiritClientConfig {
 
     /** Registers the file and the reload hook (client only; called from NUSMP in the client block). */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-beastwill-spirit-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-beastwill-spirit-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
         modBus.addListener((ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == SPEC) apply(); });
     }

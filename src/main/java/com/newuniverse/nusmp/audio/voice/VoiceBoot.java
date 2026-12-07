@@ -19,7 +19,7 @@ public final class VoiceBoot {
     public static void init(IEventBus modBus, ModContainer container) {
         VoiceSounds.SOUNDS.register(modBus);
         modBus.addListener(VoiceNet::register);
-        container.registerConfig(ModConfig.Type.SERVER, VoiceConfig.SPEC, "nusmp-voice-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, VoiceConfig.SPEC, "nusmp/nusmp-voice-server.toml");
     }
 
     public static void register(IEventBus gameBus) {

@@ -52,7 +52,7 @@ public final class GuiScale {
 
     /** Call once from the client section of the mod constructor: config, key, config screen button, and the event hooks. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, GuiScaleOptions.SPEC, "nusmp-gui-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, GuiScaleOptions.SPEC, "nusmp/nusmp-gui-client.toml");
         container.registerExtensionPoint(IConfigScreenFactory.class, (IConfigScreenFactory) (c, parent) -> new GuiSizeScreen(parent, c));
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {

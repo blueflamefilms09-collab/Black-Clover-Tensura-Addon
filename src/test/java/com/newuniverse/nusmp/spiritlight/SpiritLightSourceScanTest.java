@@ -93,7 +93,7 @@ class SpiritLightSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileNameAndOnlyTurnsThingsDown() throws IOException {
         String boot = code(SRC.resolve("spiritlight/SpiritLightBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritLightConfig.SPEC, \"nusmp-spiritlight-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritLightConfig.SPEC, \"nusmp/nusmp-spiritlight-server.toml\""));
         String cfg = code(SRC.resolve("spiritlight/SpiritLightConfig.java"));
         assertTrue(cfg.contains("b.push(\"magic\")") && cfg.contains(".define(\"spiritLight\", true)"), "magic.spiritLight, default true");
         assertTrue(cfg.contains("\"beamDamageScale\", 1.0, 0.0, 1.0"), "the damage scale can only go down");

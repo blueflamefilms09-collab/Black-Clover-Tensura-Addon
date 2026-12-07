@@ -18,7 +18,7 @@ public final class ManaZoneBoot {
     private ManaZoneBoot() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, ManaZoneConfig.SPEC, "nusmp-mana-zone-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, ManaZoneConfig.SPEC, "nusmp/nusmp-mana-zone-server.toml");
         modBus.addListener(ManaZoneNet::registerPayloads);
         modBus.addListener(ZoneCastNet::registerPayloads);                                // the upgrade's one client-to-server packet (the aim)
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> {

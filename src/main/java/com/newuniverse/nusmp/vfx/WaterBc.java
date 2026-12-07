@@ -31,7 +31,7 @@ public final class WaterBc {
     }
 
     public static final Style DEFAULT_STYLE = Style.BC;
-    public static final String CONFIG_FILE = "nusmp-water-bc-client.toml";
+    public static final String CONFIG_FILE = "nusmp/nusmp-water-bc-client.toml";
     /** The config path: table {@code vfx.element}, key {@code water}. */
     public static final String CONFIG_PATH = "vfx.element.water";
 

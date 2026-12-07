@@ -143,7 +143,7 @@ class SpiritControlSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileAndTheDocumentedDefaults() throws IOException {
         String boot = code(CTL.resolve("SpiritControlBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritControlConfig.SPEC, \"nusmp-spirit-control-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritControlConfig.SPEC, \"nusmp/nusmp-spirit-control-server.toml\""));
         assertFalse(boot.contains("ModConfig.Type.CLIENT"));
         String cfg = code(CTL.resolve("SpiritControlConfig.java"));
         assertTrue(cfg.contains(".define(\"spiritControl\", true)"), "magic.spiritControl defaults to true");

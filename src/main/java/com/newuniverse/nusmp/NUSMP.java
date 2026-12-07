@@ -23,7 +23,25 @@ public class NUSMP {
     /** ManasCore cooldowns tick down once per SECOND (every 20 ticks). Convert our tick numbers. */
     public static int ticksToSeconds(int ticks) { return ticks <= 0 ? 0 : Math.max(1, (ticks + 19) / 20); }
 
+    /** 5.21.0: every mod config file lives in {@code config/nusmp/} (server ones in {@code <world>/serverconfig/nusmp/}); an old {@code config/nusmp-*.toml} is moved there once, before the configs are registered. */
+    private static void moveOldConfigs() {
+        try {
+            java.nio.file.Path dir = net.neoforged.fml.loading.FMLPaths.CONFIGDIR.get(), to = dir.resolve("nusmp");
+            try (var st = java.nio.file.Files.newDirectoryStream(dir, "nusmp-*.toml")) {
+                for (java.nio.file.Path old : st) {
+                    java.nio.file.Files.createDirectories(to);
+                    java.nio.file.Path target = to.resolve(old.getFileName());
+                    if (!java.nio.file.Files.exists(target)) java.nio.file.Files.move(old, target);
+                }
+            }
+        } catch (java.io.IOException | RuntimeException e) {
+            LOGGER_MOVE_FAIL = e.toString();
+        }
+    }
+    private static String LOGGER_MOVE_FAIL;
+
     public NUSMP(IEventBus modEventBus, ModContainer modContainer) {
+        moveOldConfigs();
         NUSkills.SKILLS.register(modEventBus);
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent e) -> e.enqueueWork(NUGameRules::init));   // 0.48: config switches as gamerules
         BlackCloverRegistry.ITEMS.register(modEventBus);
@@ -49,7 +67,7 @@ public class NUSMP {
         com.newuniverse.nusmp.entity.veldanava.skills.HerculesSelfTests.register();                            // 3.19.0: self-tests hercules.rules / skill / conditions
         com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEffects.init();                                 // 3.13.0: Sandalphon's six conditions (Temporal Stutter, Temporal Debt, Event Silence, Future Rejection, Movement Interference, Action Lock)
         com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEffects.EFFECTS.register(modEventBus);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.entity.veldanava.skills.JudgmentConfig.SPEC, "nusmp-veldanava-skills-server.toml");   // the Veldanava ultimate skills: enabled, rewardScreen, costScale, caps
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.entity.veldanava.skills.JudgmentConfig.SPEC, "nusmp/nusmp-veldanava-skills-server.toml");   // the Veldanava ultimate skills: enabled, rewardScreen, costScale, caps
         com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEvents.register(NeoForge.EVENT_BUS);           // Sandalphon's passives, the conditions, the sigil's execution
         com.newuniverse.nusmp.entity.veldanava.skills.IsrafilEvents.register(NeoForge.EVENT_BUS);             // 3.14.0: Israfil's passives (fall, blink, store, mind), Rift Walk housekeeping
         com.newuniverse.nusmp.entity.veldanava.skills.JibrilEvents.register(NeoForge.EVENT_BUS);              // 3.15.0: Jibril's passives (rigor, wings, parry, the Kingdom's floor), the hotbar lock
@@ -76,21 +94,21 @@ public class NUSMP {
         com.newuniverse.nusmp.relics.socket.SocketComponents.COMPONENTS.register(modEventBus);
         modEventBus.addListener(com.newuniverse.nusmp.compat.CompatPacks::onPacks);                       // 1.33.0: the Tensura No Index bridge pack, only when that mod is loaded
         com.newuniverse.nusmp.quests.QuestsSetup.init(modEventBus, modContainer);                                       // 1.49.0: advancements trigger, quest pack installer
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.AvatarAiConfig.SPEC, "nusmp-avatar-ai-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.net.AvatarNetConfig.SPEC, "nusmp-avatar-net-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.doublesui.DoublesUiConfig.SPEC, "nusmp-doubles-ui-server.toml");   // Real Double stack: doublesUi.* (docs/doubles_ui.md)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.AvatarAiConfig.SPEC, "nusmp/nusmp-avatar-ai-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.net.AvatarNetConfig.SPEC, "nusmp/nusmp-avatar-net-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.doublesui.DoublesUiConfig.SPEC, "nusmp/nusmp-doubles-ui-server.toml");   // Real Double stack: doublesUi.* (docs/doubles_ui.md)
         modEventBus.addListener(com.newuniverse.nusmp.doublesui.DoublesUiNet::registerPayloads);                                      // Real Double stack: roster + select packets
         com.newuniverse.nusmp.doublesui.DoublesRoster.registerEvents(NeoForge.EVENT_BUS);                                            // Real Double stack: roster sync, forgets on logout / death / dimension change
         com.newuniverse.nusmp.doublesui.DoublesUiSelfTests.register();                                                                // self-tests doublesui.* (docs/doubles_ui.md)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.AvatarSoulForgeConfig.SPEC, "nusmp-avatar-soulforge-server.toml");   // 1.58.0: the Soul Forge ritual, aptitudes, chosen skills
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.MobRelicsConfig.SPEC, "nusmp-mobrelics-server.toml");   // 1.50.0: named mobs carry relics
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.RelicPowerConfig.SPEC, "nusmp-relicpower-server.toml");   // 1.104.0: relics.attuneLock, relics.unattunedPower
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.balance.DamageScaleConfig.SPEC, "nusmp-damage-server.toml");   // damage scale-down: damage.* (docs/damage_scale_down.md)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.djinn.DjinnBindConfig.SPEC, "nusmp-djinn-bind-server.toml");   // 1.101.0: bind a Djinn by command / key / inventory click (default on)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.djinn.BelialConfig.SPEC, "nusmp-belial-server.toml");   // Belial rework: belial.belialCanon (default on), belial.exile
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.avatar.AvatarSoulForgeConfig.SPEC, "nusmp/nusmp-avatar-soulforge-server.toml");   // 1.58.0: the Soul Forge ritual, aptitudes, chosen skills
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.MobRelicsConfig.SPEC, "nusmp/nusmp-mobrelics-server.toml");   // 1.50.0: named mobs carry relics
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.RelicPowerConfig.SPEC, "nusmp/nusmp-relicpower-server.toml");   // 1.104.0: relics.attuneLock, relics.unattunedPower
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.balance.DamageScaleConfig.SPEC, "nusmp/nusmp-damage-server.toml");   // damage scale-down: damage.* (docs/damage_scale_down.md)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.djinn.DjinnBindConfig.SPEC, "nusmp/nusmp-djinn-bind-server.toml");   // 1.101.0: bind a Djinn by command / key / inventory click (default on)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.relics.djinn.BelialConfig.SPEC, "nusmp/nusmp-belial-server.toml");   // Belial rework: belial.belialCanon (default on), belial.exile
         com.newuniverse.nusmp.avatar.AvatarSystem.init(modEventBus, modContainer);                                       // 1.51.0: Avatar creation system, Genesis Core (before NUItems.ITEMS.register; registers its own config)
         com.newuniverse.nusmp.arena.ArenaSystem.init(modEventBus);                                                         // 1.46.0: Lucius's arena, the Hourglass (before NUItems.ITEMS.register)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arena.ArenaConfig.SPEC, "nusmp-lucius-arena-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arena.ArenaConfig.SPEC, "nusmp/nusmp-lucius-arena-server.toml");
         com.newuniverse.nusmp.compat.CompatItems.init();                                                                   // 1.34.0: the Compatibility Codex item (before NUItems.ITEMS.register)
         com.newuniverse.nusmp.engraving.codex.EngravingCodexItems.init();                                                  // 1.99.0: the Engravement Codex item (before NUItems.ITEMS.register)
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.item.ArmorEngravings::onPlayerTick);   // 1.34.0: armour engravings
@@ -98,11 +116,11 @@ public class NUSMP {
         com.newuniverse.nusmp.arc.ArcSystem.init(modEventBus, modContainer);                                              // 1.58.0: the characters of the arcs: roster, NPC entity, story, arc Charter Grimoires, spawn egg (before NUItems.ITEMS.register; registers its own config)
         com.newuniverse.nusmp.arc.spade.SpadeEffects.init();                                                              // 1.61.0: the three effects of the Spade Kingdom Raid bosses (Flattened Air, Kneeling, Specimen)
         com.newuniverse.nusmp.arc.spade.SpadeEffects.EFFECTS.register(modEventBus);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.spade.SpadeConfig.SPEC, "nusmp-spade-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.midnight.MidnightConfig.SPEC, "nusmp-midnight-server.toml");   // 1.61.0: the Eye of the Midnight Sun bosses
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.sds.SdsaConfig.SPEC, "nusmp-arc-sdsa-server.toml");   // 1.61.0: the Seven Deadly Sins, part 1 (Meliodas, Escanor, Ban)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.scalecast.ScaleCastConfig.SPEC, "nusmp-scale-casting-server.toml");   // Scale casting: magic.scaleCasting (the floating balance scale and the suppression aura; false = the old execution)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.danmachi.DanMachiConfig.SPEC, "nusmp-danmachi-server.toml");   // 1.61.0: DanMachi: the Dungeon Level of the monsters
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.spade.SpadeConfig.SPEC, "nusmp/nusmp-spade-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.midnight.MidnightConfig.SPEC, "nusmp/nusmp-midnight-server.toml");   // 1.61.0: the Eye of the Midnight Sun bosses
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.sds.SdsaConfig.SPEC, "nusmp/nusmp-arc-sdsa-server.toml");   // 1.61.0: the Seven Deadly Sins, part 1 (Meliodas, Escanor, Ban)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.scalecast.ScaleCastConfig.SPEC, "nusmp/nusmp-scale-casting-server.toml");   // Scale casting: magic.scaleCasting (the floating balance scale and the suppression aura; false = the old execution)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.arc.danmachi.DanMachiConfig.SPEC, "nusmp/nusmp-danmachi-server.toml");   // 1.61.0: DanMachi: the Dungeon Level of the monsters
         com.newuniverse.nusmp.skilltree.SkillBookSystem.init(modEventBus, modContainer);                                    // 1.96.0: the Skill Books: one unique skill per book (the Skill Tree, SP and the Fairy Tail magics were removed), the loot, the Black Market (registers its own attachment, items, skills and configs)
         com.newuniverse.nusmp.fairytail.storm.StormBoot.init(modEventBus, modContainer);                                  // Storm Magic (Fairy Tail): the Stormcaller Staff, the storm cells, nusmp-storm-server.toml (staffOnly), self-test magic.storm_staff
         com.newuniverse.nusmp.undine.UndineBoot.init(modEventBus, modContainer);                                           // Undine: nusmp-undine-server.toml (magic.undine), the sound events, the key packet, the events, self-test magic.undine
@@ -149,8 +167,8 @@ public class NUSMP {
         modEventBus.addListener(com.newuniverse.nusmp.boss.bar.BossBarNet::registerPayloads);
         modEventBus.addListener(com.newuniverse.nusmp.relics.wave.WaveBossNet::register);
         modEventBus.addListener(com.newuniverse.nusmp.relics.RelicHolderSync::registerPayload);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.charter.CharterConfig.SPEC, "nusmp-charter-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.budget.BossBudgetConfig.SPEC, "nusmp-boss-budget-server.toml");      // 1.30.0: boss damage per second cap
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.charter.CharterConfig.SPEC, "nusmp/nusmp-charter-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.budget.BossBudgetConfig.SPEC, "nusmp/nusmp-boss-budget-server.toml");      // 1.30.0: boss damage per second cap
         com.newuniverse.nusmp.relics.RelicSystem.registerContent(modEventBus);                                                     // runs RelicCatalog.init: every relic into NUItems.ITEMS
         com.newuniverse.nusmp.item.ElsdociaEvents.registerContent(modEventBus);                                                   // 1.97.0: Elsdocia's lineage component
         com.newuniverse.nusmp.dungeon.sentient.SentientItems.init();                                                     // 1.22.0: the twelve synthesis materials
@@ -242,9 +260,9 @@ public class NUSMP {
             com.newuniverse.nusmp.client.soul.PaladinClient.register(modEventBus);
             modEventBus.addListener(com.newuniverse.nusmp.client.corpse.CorpseClient::register);
             modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);     // after the dungeon player-model kit: the new looks of Jimmy, Alfredo and Carl win
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.corpse.CorpseClientConfig.SPEC, "nusmp-corpse-client.toml");   // corpse.classicLooks
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.SPEC, "nusmp-djinn-look-client.toml");   // djinnLook.djinnLookClassic: the Djinn designs the design audit reworked (busts, tiny Vepar / Barbatos) as they were
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.tooltip.RankDisplayConfig.SPEC, "nusmp-rank-display-client.toml");   // rankDisplay.rankDisplayClassic: the old text lines for ranks instead of the relic grade card
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.corpse.CorpseClientConfig.SPEC, "nusmp/nusmp-corpse-client.toml");   // corpse.classicLooks
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.SPEC, "nusmp/nusmp-djinn-look-client.toml");   // djinnLook.djinnLookClassic: the Djinn designs the design audit reworked (busts, tiny Vepar / Barbatos) as they were
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.tooltip.RankDisplayConfig.SPEC, "nusmp/nusmp-rank-display-client.toml");   // rankDisplay.rankDisplayClassic: the old text lines for ranks instead of the relic grade card
             modEventBus.addListener(com.newuniverse.nusmp.client.corpse.CorpseClient::addLayers);
             com.newuniverse.nusmp.client.aura.NoelleFormsClientConfig.init(modEventBus, modContainer);                       // 1.99.0: noelleForms.classicLook (nusmp-noelle-forms-client.toml): the first Valkyrie Dress look
             com.newuniverse.nusmp.client.aura.SaiyanLookClientConfig.init(modEventBus, modContainer);                         // 3.69.0: saiyan.looks / armour / chargeUp / fullDetail (nusmp-saiyan-look-client.toml)
@@ -270,14 +288,14 @@ public class NUSMP {
             com.newuniverse.nusmp.client.aura.DiveClient.init(modEventBus, modContainer);                                      // Spirit Dive remake: client config nusmp-spiritdive-client.toml, the first person flaming arm, the particle trail
             com.newuniverse.nusmp.client.aura.FuegoleonArmSparks.init();                                                       // Fuegoleon's flame arm (Djinn look): the spark particles off the arm
 
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.song.SongClientConfig.SPEC, "nusmp-song-client.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.song.SongClientConfig.SPEC, "nusmp/nusmp-song-client.toml");
             com.newuniverse.nusmp.client.butoh.DanceClient.register(NeoForge.EVENT_BUS);
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.portal.SpatialPortalConfig.SPEC, "nusmp-spatial-portal.toml");
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.VfxSafeBlendConfig.SPEC, "nusmp-vfx-client.toml");      // 1.105.0: vfx.safeBlend (the square bug fix)
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.portal.SpatialPortalConfig.SPEC, "nusmp/nusmp-spatial-portal.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.VfxSafeBlendConfig.SPEC, "nusmp/nusmp-vfx-client.toml");      // 1.105.0: vfx.safeBlend (the square bug fix)
             com.newuniverse.nusmp.vfx.client.FlatPropsConfig.init(modEventBus, modContainer);                                  // visual.flatProps (CLIENT, default off): the flat sword / axe / shield / paper-figure cut-outs stay hidden
             com.newuniverse.nusmp.client.geo.WingsOnBackConfig.init(modEventBus, modContainer);                              // visual.wingsOnBack (CLIENT, default on): wings worn on a player sweep backward on the back, not forward (docs/wings_on_back.md); off = the old drawing
             com.newuniverse.nusmp.vfx.client.HerculesModelsConfig.init(modEventBus, modContainer);                           // 3.20.0: visual.herculesModels (CLIENT, default on): the 3D models of the Hercules ultimate; off = the flat sprites
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.franchise.FranchiseTabsConfig.SPEC, "nusmp-franchise-tabs-client.toml");   // 3.88.0: visual.franchiseTabs (CLIENT, default on): one creative tab per franchise; off = the older tabs only
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.franchise.FranchiseTabsConfig.SPEC, "nusmp/nusmp-franchise-tabs-client.toml");   // 3.88.0: visual.franchiseTabs (CLIENT, default on): one creative tab per franchise; off = the older tabs only
             com.newuniverse.nusmp.vfx.client.JudgmentModelsConfig.init(modEventBus, modContainer);                          // 3.21.0: visual.judgmentModels (CLIENT, default on): the 3D models of Sandalphon (Judgment); off = the flat sprites
             com.newuniverse.nusmp.vfx.client.IsrafilModelsConfig.init(modEventBus, modContainer);                            // 3.22.0: visual.israfilModels (CLIENT, default on): the 3D models of the Israfil ultimate; off = the flat sprites
             com.newuniverse.nusmp.vfx.client.JibrilModelsConfig.init(modEventBus, modContainer);                             // 3.23.0: visual.jibrilModels (CLIENT, default on): the 3D models of the Jibril ultimate; off = the flat sprites
@@ -294,22 +312,22 @@ public class NUSMP {
             com.newuniverse.nusmp.labyrinth.mega.floors.FloorsClient.init();                                                 // 1.55.0: the client side of the alignment sync
             com.newuniverse.nusmp.client.discovery.DiscoveryClient.init();                                                    // 1.27.0
             com.newuniverse.nusmp.client.ui.theme.UiThemeClient.init(modEventBus);                                           // 1.27.0: the anime GUI theme
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ui.theme.UiThemeOptions.SPEC, "nusmp-ui-client.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ui.theme.UiThemeOptions.SPEC, "nusmp/nusmp-ui-client.toml");
             com.newuniverse.nusmp.client.ui.GuiScale.init(modEventBus, modContainer);                                         // GUI Size: nusmp-gui-client.toml, key, config screen, screen and HUD hooks
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.fx.RelicFxOptions.SPEC, "nusmp-relicfx-client.toml");     // 1.30.0: relic effects quality
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ex.ExSingularityOptions.SPEC, "nusmp-ex-singularity-client.toml");     // EX-Singularity look: exSingularity.prismatic / slotFrame / particles
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.deck.DeckSummonOptions.SPEC, "nusmp-deck-summon-client.toml");     // 1.110.0: deck.summonEffect (the Deck of Many Things card summon)
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.vu.VuCharmsOptions.SPEC, "nusmp-visual-charms-client.toml");     // visual upgrade of the charms / Genesis worn relics: visual.upgrade
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.item.vu.VuOptions.SPEC, "nusmp-visual-upgrade-client.toml");     // 1.102.0: visual.upgrade and the other switches of the upgraded Genesis weapons
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.prop.RecombAnimeOptions.SPEC, "nusmp-recomb-anime-client.toml");     // Recombination Magic anime look: visual.recombAnime (default on), visual.recombAnimeParticles
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.fx.RelicFxOptions.SPEC, "nusmp/nusmp-relicfx-client.toml");     // 1.30.0: relic effects quality
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ex.ExSingularityOptions.SPEC, "nusmp/nusmp-ex-singularity-client.toml");     // EX-Singularity look: exSingularity.prismatic / slotFrame / particles
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.deck.DeckSummonOptions.SPEC, "nusmp/nusmp-deck-summon-client.toml");     // 1.110.0: deck.summonEffect (the Deck of Many Things card summon)
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.vu.VuCharmsOptions.SPEC, "nusmp/nusmp-visual-charms-client.toml");     // visual upgrade of the charms / Genesis worn relics: visual.upgrade
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.item.vu.VuOptions.SPEC, "nusmp/nusmp-visual-upgrade-client.toml");     // 1.102.0: visual.upgrade and the other switches of the upgraded Genesis weapons
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.prop.RecombAnimeOptions.SPEC, "nusmp/nusmp-recomb-anime-client.toml");     // Recombination Magic anime look: visual.recombAnime (default on), visual.recombAnimeParticles
             com.newuniverse.nusmp.client.ElsdociaGlitterClient.init();
             com.newuniverse.nusmp.client.gui.bossbar.ModBossBarOverlay.init();                                                      // 1.25.0: animated boss bar
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.gui.bossbar.BossBarOptions.SPEC, "nusmp-bossbar-client.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.gui.bossbar.BossBarOptions.SPEC, "nusmp/nusmp-bossbar-client.toml");
             com.newuniverse.nusmp.client.gui.bossbar.CustomBarClient.init(modEventBus);                                          // 1.106.0: the custom boss bars (styles from assets/anime_multiverse/boss_bars, overlay, /anime_multiverse bossbar)
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.multiverse.MultiverseClientConfig.SPEC, "nusmp-multiverse-client.toml");
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.compat.maps.MapsClientConfig.SPEC, "nusmp-compat-maps-client.toml");      // compat-maps: minimap size / avoidance
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.compass3d.CompassVisualConfig.SPEC, "nusmp-compass3d-client.toml");      // 3D Compass Magic: visual.compass3d (the old flat effects when off)
-            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC, "nusmp-grimoire-client.toml");      // grimoire revamp: visual.classicGrimoires (the old book model and look when on)
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.multiverse.MultiverseClientConfig.SPEC, "nusmp/nusmp-multiverse-client.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.compat.maps.MapsClientConfig.SPEC, "nusmp/nusmp-compat-maps-client.toml");      // compat-maps: minimap size / avoidance
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.compass3d.CompassVisualConfig.SPEC, "nusmp/nusmp-compass3d-client.toml");      // 3D Compass Magic: visual.compass3d (the old flat effects when off)
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC, "nusmp/nusmp-grimoire-client.toml");      // grimoire revamp: visual.classicGrimoires (the old book model and look when on)
             com.newuniverse.nusmp.client.scalecast.ScaleHud.init(modEventBus, modContainer);                                  // Scale casting: the weight readout (nusmp-scale-casting-client.toml: visual.scale3d, visual.scaleReadout)
             // 0.102: the Tensura-style Spirit Lords are small floating orbs (SpiritLordEntity); the exclusive Black Clover ones have bodies (below)
             modEventBus.addListener(com.newuniverse.nusmp.client.SpiritOrbRenderer::register);
@@ -356,34 +374,34 @@ public class NUSMP {
             com.newuniverse.nusmp.client.upgrade.UpgradeClient.init(modEventBus, modContainer);                // 1.102.0: visual upgrade: nusmp-visual-upgrade-client.toml, ambient layers and swing trails of the upgraded weapons
         }
         modContainer.registerConfig(ModConfig.Type.SERVER, NUConfig.SPEC);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.multiverse.MultiverseConfig.SPEC, "nusmp-multiverse-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.LabyrinthConfig.SPEC, "nusmp-labyrinth-server.toml");   // 1.35.0
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.dnd.DndConfig.SPEC, "nusmp-labyrinth-dnd-server.toml");   // 1.36.0
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.MegaConfig.SPEC, "nusmp-labyrinth-mega-server.toml");   // 1.54.0
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.eco.EcoConfig.SPEC, "nusmp-labyrinth-mega-eco-server.toml");   // 1.54.0: factions and the stone-and-meat economy
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.enc.EncConfig.SPEC, "nusmp-labyrinth-mega-enc-server.toml");   // 1.54.0: the Dungeon Master's encounters
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.enc.DepthConfig.SPEC, "nusmp-labyrinth-mega-depth-server.toml");   // 1.89.0: stronger and smarter mobs by depth
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.safe.SafeConfig.SPEC, "nusmp-labyrinth-mega-safe-server.toml");   // 1.54.0: rests and safe zones
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterConfig.SPEC, "nusmp-labyrinth-mega-declutter-server.toml");   // 5.14.0: simpler Mega-Dungeon rooms
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.gear.GearConfig.SPEC, "nusmp-labyrinth-mega-gear-server.toml");   // 1.55.0: standard Normal / Special / Rare gear
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.flow.FlowConfig.SPEC, "nusmp-labyrinth-mega-flow-server.toml");   // 1.55.0: the Rukh flow of the Holy floors
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.system.SystemConfig.SPEC, "nusmp-labyrinth-mega-system-server.toml");   // 1.55.0: the System overlay, floor quests, the Shadow Core
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.floors.FloorsConfig.SPEC, "nusmp-labyrinth-mega-floors-server.toml");   // 1.55.0: floors and the Directional Lock
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.party.PartyConfig.SPEC, "nusmp-labyrinth-mega-party-server.toml");   // 1.58.0: parties and FTB Teams
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.guard.GuardConfig.SPEC, "nusmp-labyrinth-mega-guard-server.toml");   // 1.54.0: the Labyrinth Guardian, the Mana Core, the sector Gatekeeper
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.decennial.DecennialConfig.SPEC, "nusmp-labyrinth-mega-decennial-server.toml");   // 1.99.0: the 200 Decennial bosses and their halls
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.hub.HubConfig.SPEC, "nusmp-labyrinth-mega-hub-server.toml");   // 1.55.0: Floor 0, the Sanctuary Hub
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.rift.RiftConfig.SPEC, "nusmp-labyrinth-mega-rift-server.toml");   // 1.72.0: dimensional rifts, pocket realms, the waypoint
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.multiverse.MultiverseConfig.SPEC, "nusmp/nusmp-multiverse-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.LabyrinthConfig.SPEC, "nusmp/nusmp-labyrinth-server.toml");   // 1.35.0
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.dnd.DndConfig.SPEC, "nusmp/nusmp-labyrinth-dnd-server.toml");   // 1.36.0
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.MegaConfig.SPEC, "nusmp/nusmp-labyrinth-mega-server.toml");   // 1.54.0
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.eco.EcoConfig.SPEC, "nusmp/nusmp-labyrinth-mega-eco-server.toml");   // 1.54.0: factions and the stone-and-meat economy
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.enc.EncConfig.SPEC, "nusmp/nusmp-labyrinth-mega-enc-server.toml");   // 1.54.0: the Dungeon Master's encounters
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.enc.DepthConfig.SPEC, "nusmp/nusmp-labyrinth-mega-depth-server.toml");   // 1.89.0: stronger and smarter mobs by depth
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.safe.SafeConfig.SPEC, "nusmp/nusmp-labyrinth-mega-safe-server.toml");   // 1.54.0: rests and safe zones
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.declutter.DeclutterConfig.SPEC, "nusmp/nusmp-labyrinth-mega-declutter-server.toml");   // 5.14.0: simpler Mega-Dungeon rooms
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.gear.GearConfig.SPEC, "nusmp/nusmp-labyrinth-mega-gear-server.toml");   // 1.55.0: standard Normal / Special / Rare gear
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.flow.FlowConfig.SPEC, "nusmp/nusmp-labyrinth-mega-flow-server.toml");   // 1.55.0: the Rukh flow of the Holy floors
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.system.SystemConfig.SPEC, "nusmp/nusmp-labyrinth-mega-system-server.toml");   // 1.55.0: the System overlay, floor quests, the Shadow Core
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.floors.FloorsConfig.SPEC, "nusmp/nusmp-labyrinth-mega-floors-server.toml");   // 1.55.0: floors and the Directional Lock
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.party.PartyConfig.SPEC, "nusmp/nusmp-labyrinth-mega-party-server.toml");   // 1.58.0: parties and FTB Teams
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.guard.GuardConfig.SPEC, "nusmp/nusmp-labyrinth-mega-guard-server.toml");   // 1.54.0: the Labyrinth Guardian, the Mana Core, the sector Gatekeeper
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.decennial.DecennialConfig.SPEC, "nusmp/nusmp-labyrinth-mega-decennial-server.toml");   // 1.99.0: the 200 Decennial bosses and their halls
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.hub.HubConfig.SPEC, "nusmp/nusmp-labyrinth-mega-hub-server.toml");   // 1.55.0: Floor 0, the Sanctuary Hub
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.rift.RiftConfig.SPEC, "nusmp/nusmp-labyrinth-mega-rift-server.toml");   // 1.72.0: dimensional rifts, pocket realms, the waypoint
         com.newuniverse.nusmp.compat.maps.MapsCompat.init(modContainer);                                                              // compat-maps: Xaero's / FTB Chunks / JourneyMap compatibility (docs/compat/maps.md), soft
         com.newuniverse.nusmp.compat.create.CreateCompat.init(modContainer);                                                          // compat-create: Create machinery in the Mega-Dungeon's traps (docs/compat/create.md), soft, inert without Create
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsConfig.SPEC, "nusmp-labyrinth-mega-mechanics-server.toml");   // the dungeon mechanics library
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.foundry.FoundryConfig.SPEC, "nusmp-labyrinth-mega-foundry-server.toml");   // the Mob Foundry: 400 custom dungeon mobs
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.squad.SquadConfig.SPEC, "nusmp-labyrinth-squad-server.toml");   // 1.99.0: coordinated 5 to 8 member squads (squads.enabled)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.loot.LootConfig.SPEC, "nusmp-labyrinth-loot-server.toml");   // 1.99.0: functional anime loot (drop rates)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.props.PropsConfig.SPEC, "nusmp-labyrinth-props-server.toml");   // 1.107.0: props.rackInsteadOfArmourStand (weapon racks in place of armour stands)
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.macro.MacroConfig.SPEC, "nusmp-labyrinth-mega-macro-server.toml");   // 1.55.0: the Hub terrain generator
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.theme.ThemeConfig.SPEC, "nusmp-labyrinth-mega-theme-server.toml");   // 1.54.0: region themes and the Crucible of Choice
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.rules.BossRulesConfig.SPEC, "nusmp-boss-rules-server.toml");   // 1.37.0
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsConfig.SPEC, "nusmp/nusmp-labyrinth-mega-mechanics-server.toml");   // the dungeon mechanics library
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.foundry.FoundryConfig.SPEC, "nusmp/nusmp-labyrinth-mega-foundry-server.toml");   // the Mob Foundry: 400 custom dungeon mobs
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.squad.SquadConfig.SPEC, "nusmp/nusmp-labyrinth-squad-server.toml");   // 1.99.0: coordinated 5 to 8 member squads (squads.enabled)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.loot.LootConfig.SPEC, "nusmp/nusmp-labyrinth-loot-server.toml");   // 1.99.0: functional anime loot (drop rates)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.props.PropsConfig.SPEC, "nusmp/nusmp-labyrinth-props-server.toml");   // 1.107.0: props.rackInsteadOfArmourStand (weapon racks in place of armour stands)
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.macro.MacroConfig.SPEC, "nusmp/nusmp-labyrinth-mega-macro-server.toml");   // 1.55.0: the Hub terrain generator
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.labyrinth.mega.theme.ThemeConfig.SPEC, "nusmp/nusmp-labyrinth-mega-theme-server.toml");   // 1.54.0: region themes and the Crucible of Choice
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.rules.BossRulesConfig.SPEC, "nusmp/nusmp-boss-rules-server.toml");   // 1.37.0
 
         // Multiverse: /multiverse commands, ceremony, mastery pages, ranks & stars, squads, status sync, world sites
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.multiverse.MultiverseCommands::register);
@@ -431,7 +449,7 @@ public class NUSMP {
         com.newuniverse.nusmp.boss.BossHooks.register();
         com.newuniverse.nusmp.boss.rules.BossRulesHooks.register();                                        // 1.37.0: bosses never regenerate or use Unique/Ultimate skills
         com.newuniverse.nusmp.entity.zogratis.LuciusArcHooks.register();                                   // 1.42.0: Lucius final-arc hooks
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.god.LuciusGodConfig.SPEC, "nusmp-lucius-god-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.boss.god.LuciusGodConfig.SPEC, "nusmp/nusmp-lucius-god-server.toml");
         com.newuniverse.nusmp.entity.zogratis.LuciusBossEventHandler.register();                           // 1.45.0: Lucius god tier
         // 1.44.0: the exclusive casters
         com.newuniverse.nusmp.thread.ThreadEntities.init();
@@ -442,7 +460,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> com.newuniverse.nusmp.heroweapon.weapon.bow.ArrowBudget.clear());
         com.newuniverse.nusmp.thread.ThreadEffects.init();
         com.newuniverse.nusmp.thread.ThreadEffects.EFFECTS.register(modEventBus);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.thread.ThreadConfig.SPEC, "nusmp-thread-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.thread.ThreadConfig.SPEC, "nusmp/nusmp-thread-server.toml");
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onIncoming);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onProjectile);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onDeath);
@@ -451,7 +469,7 @@ public class NUSMP {
         com.newuniverse.nusmp.soul.PaladinEffects.EFFECTS.register(modEventBus);
         modEventBus.addListener(com.newuniverse.nusmp.soul.PaladinNet::register);
         com.newuniverse.nusmp.soul.PaladinEvents.register(NeoForge.EVENT_BUS);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.soul.SoulConfig.SPEC, "nusmp-soul-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.soul.SoulConfig.SPEC, "nusmp/nusmp-soul-server.toml");
         com.newuniverse.nusmp.corpse.CorpseEffects.init();
         com.newuniverse.nusmp.corpse.CorpseEffects.EFFECTS.register(modEventBus);
         com.newuniverse.nusmp.corpse.CorpseEntities.init();
@@ -459,17 +477,17 @@ public class NUSMP {
         modEventBus.addListener(com.newuniverse.nusmp.corpse.CorpseEntities::attributes);
         com.newuniverse.nusmp.corpse.CorpseHooks.register();
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.thread.RougeNameEvents::onUseNameTag);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.corpse.CorpseConfig.SPEC, "nusmp-corpse-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.corpse.CorpseConfig.SPEC, "nusmp/nusmp-corpse-server.toml");
         modEventBus.addListener(com.newuniverse.nusmp.song.SongNet::registerPayloads);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.song.SongConfig.SPEC, "nusmp-song-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.song.SongConfig.SPEC, "nusmp/nusmp-song-server.toml");
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.song.SongTicker::onPlayerTick);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.song.SongTicker::onLogout);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.song.SongTicker::onChangeTarget);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.song.SongTicker::onDamaged);
         com.newuniverse.nusmp.butoh.ButohEvents.register(NeoForge.EVENT_BUS);
         modEventBus.addListener(com.newuniverse.nusmp.butoh.DanceStatePayload::register);
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.butoh.ButohConfig.SPEC, "nusmp-butoh-server.toml");
-        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.shadow.ShadowConfig.SPEC, "nusmp-shadow-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.butoh.ButohConfig.SPEC, "nusmp/nusmp-butoh-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.shadow.ShadowConfig.SPEC, "nusmp/nusmp-shadow-server.toml");
         com.newuniverse.nusmp.shadow.UniteEvents.register(NeoForge.EVENT_BUS);
         com.newuniverse.nusmp.charter.CharterEvents.register(NeoForge.EVENT_BUS);
         com.newuniverse.nusmp.boss.bar.BossBarSync.init();

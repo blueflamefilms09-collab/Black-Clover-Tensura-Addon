@@ -199,6 +199,6 @@ class SpiritLightAssetsTest {
         for (String f : new String[]{"spirit_light_companion.png", "spirit_light_powered.png", "spirit_light_poses.png", "spirit_light_faces.png", "spirit_light_in_game.png", "spirit_light_lods.png"})
             assertTrue(Files.exists(Path.of("docs", "previews", "spirit_light", f)), f);
         String doc = Files.readString(Path.of("docs", "magic", "spirit_light.md"));
-        for (String must : new String[]{"NEW", "REPLACED", "KEPT", "magic.spiritLight", "nusmp-spiritlight-server.toml", "magic.spirit_light", "Not verified"}) assertTrue(doc.contains(must), "the doc says " + must);
+        for (String must : new String[]{"NEW", "REPLACED", "KEPT", "magic.spiritLight", "nusmp/nusmp-spiritlight-server.toml", "magic.spirit_light", "Not verified"}) assertTrue(doc.contains(must), "the doc says " + must);
     }
 }

@@ -43,7 +43,7 @@ class GreedSourceScanTest {
     @Test
     void oneServerConfigWithItsOwnFileName() throws IOException {
         String c = Files.readString(SRC.resolve("greed/GreedBoot.java"));
-        assertTrue(c.contains("nusmp-greed-server.toml"));
+        assertTrue(c.contains("nusmp/nusmp-greed-server.toml"));
         assertTrue(c.contains("ModConfig.Type.SERVER"));
     }
 

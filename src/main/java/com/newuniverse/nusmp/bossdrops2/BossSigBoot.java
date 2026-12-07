@@ -20,7 +20,7 @@ public final class BossSigBoot {
         if (done) return;
         done = true;
         BossSigItems.REGISTER.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, SignatureConfig.SPEC, "nusmp-bossdrops2-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SignatureConfig.SPEC, "nusmp/nusmp-bossdrops2-server.toml");
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new SignatureData()));
         SignatureEvents.register(NeoForge.EVENT_BUS);
         SignatureSelfTests.register();

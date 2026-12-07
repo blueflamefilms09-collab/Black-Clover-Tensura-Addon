@@ -57,7 +57,7 @@ class AdaptabilitySourceScanTest {
         assertTrue(read(MAIN + "NUSMP.java").contains("AdaptabilityBoot.init(modEventBus, modContainer)"), "boot");
         assertTrue(read(MAIN + "skill/NUSkills.java").contains("SKILLS.register(\"adaptability\""), "registered");
         assertTrue(read(MAIN + "multiverse/MultiverseCommands.java").contains("AdaptabilityCommand.node()"), "command");
-        assertTrue(read(MAIN + "adaptability/AdaptabilityBoot.java").contains("\"nusmp-adaptability-server.toml\"") && read(MAIN + "adaptability/AdaptabilityBoot.java").contains("ModConfig.Type.SERVER"), "a SERVER config");
+        assertTrue(read(MAIN + "adaptability/AdaptabilityBoot.java").contains("\"nusmp/nusmp-adaptability-server.toml\"") && read(MAIN + "adaptability/AdaptabilityBoot.java").contains("ModConfig.Type.SERVER"), "a SERVER config");
         assertTrue(Files.exists(ROOT.resolve("src/main/resources/assets/anime_multiverse/textures/skill/adaptability.png")), "icon");
         assertTrue(read("src/main/resources/assets/anime_multiverse/lang/en_us.json").contains("\"anime_multiverse.skill.adaptability\""), "lang");
     }

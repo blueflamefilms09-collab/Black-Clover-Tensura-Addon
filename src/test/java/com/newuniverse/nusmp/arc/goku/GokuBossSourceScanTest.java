@@ -101,7 +101,7 @@ class GokuBossSourceScanTest {
     @Test
     void thePlayerCleanupAndTheSettingsFileAreWiredIn() throws IOException {
         String sys = read("src/main/java/com/newuniverse/nusmp/arc/ArcSystem.java");
-        assertTrue(sys.contains("GokuBossConfig.SPEC, \"nusmp-goku-boss-server.toml\""), "the server settings file");
+        assertTrue(sys.contains("GokuBossConfig.SPEC, \"nusmp/nusmp-goku-boss-server.toml\""), "the server settings file");
         assertTrue(sys.contains("GokuBossEvents.register("), "the cleanup events");
         assertTrue(sys.contains("GokuBossSelfTests.register()"), "the self-tests");
         String ev = code(PKG.resolve("GokuBossEvents.java"));
@@ -126,7 +126,7 @@ class GokuBossSourceScanTest {
     @Test
     void theDocExistsAndNamesTheSettingsAndTheFormula() throws IOException {
         String doc = read("docs/goku_boss.md");
-        for (String must : new String[]{"nusmp-goku-boss-server.toml", "epScaling", "epWeight", "epCap", "perPlayerBonus", "healthMultiplier", "damageMultiplier", "blockDamage", "difficulty",
+        for (String must : new String[]{"nusmp/nusmp-goku-boss-server.toml", "epScaling", "epWeight", "epCap", "perPlayerBonus", "healthMultiplier", "damageMultiplier", "blockDamage", "difficulty",
                 "goku.boss", "NEW", "REPLACED", "KEPT", "worst case"}) {
             assertTrue(doc.contains(must), "docs/goku_boss.md does not mention " + must);
         }

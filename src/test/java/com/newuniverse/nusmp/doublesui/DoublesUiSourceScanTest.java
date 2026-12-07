@@ -52,7 +52,7 @@ class DoublesUiSourceScanTest {
         assertTrue(nusmp.contains("DoublesUiNet::registerPayloads") && nusmp.contains("DoublesRoster.registerEvents(") && nusmp.contains("DoublesUiConfig.SPEC")
                 && nusmp.contains("DoublesUiSelfTests.register()"), "NUSMP does not wire the server half");
         String client = code("client/doublesui/DoublesClient.java");
-        assertTrue(client.contains("ModConfig.Type.CLIENT") && client.contains("nusmp-doubles-ui-client.toml"), "the look settings must be a CLIENT config");
+        assertTrue(client.contains("ModConfig.Type.CLIENT") && client.contains("nusmp/nusmp-doubles-ui-client.toml"), "the look settings must be a CLIENT config");
         assertTrue(code("client/doublesui/DoublesClientConfig.java").contains("\"doublesStackedUi\", true"), "doublesStackedUi must default to true");
         assertTrue(code("client/doublesui/DoublesOverlay.java").contains("GuiMove.report(\"doubles_stack\""), "the stack does not report to GUI Move");
         assertTrue(code("client/doublesui/DoublesOverlay.java").contains("!DoublesClientConfig.stackedUi()"), "doublesStackedUi = false must draw nothing (the old screen)");

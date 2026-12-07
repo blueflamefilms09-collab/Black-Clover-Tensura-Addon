@@ -147,7 +147,7 @@ class LightYagamiDataTest {
         assertTrue(cfg.contains("\"lightDeathNoteLethal\", true"), "default on");
         assertTrue(cfg.contains("tierBossMax"), "the older keys stay");
         String sys = Files.readString(SRC.resolve("arc/ArcSystem.java"));
-        assertTrue(sys.contains("ModConfig.Type.SERVER, ArcConfig.SPEC, \"nusmp-arc-server.toml\""), "gameplay settings are SERVER configs in the arc file");
+        assertTrue(sys.contains("ModConfig.Type.SERVER, ArcConfig.SPEC, \"nusmp/nusmp-arc-server.toml\""), "gameplay settings are SERVER configs in the arc file");
         assertFalse(cfg.contains("Type.CLIENT"));
     }
 

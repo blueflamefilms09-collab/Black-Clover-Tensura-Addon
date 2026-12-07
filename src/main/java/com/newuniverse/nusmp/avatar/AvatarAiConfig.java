@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /**
  * Why: every number the Avatar's personality, chatter, casting and Yandere code reads must be tunable (and switchable off) without a rebuild, but
  * AvatarConfig belongs to the creation system, so these knobs live in their own spec file. The lead registers it with
- * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarAiConfig.SPEC, "nusmp-avatar-ai-server.toml")}. Plain define/defineInRange only;
+ * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarAiConfig.SPEC, "nusmp/nusmp-avatar-ai-server.toml")}. Plain define/defineInRange only;
  * every read falls back to the default before the config has loaded (early ticks, unit tests).
  */
 public final class AvatarAiConfig {

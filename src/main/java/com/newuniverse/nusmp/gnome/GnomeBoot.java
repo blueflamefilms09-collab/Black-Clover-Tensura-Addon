@@ -20,7 +20,7 @@ public final class GnomeBoot {
         if (done) return;
         done = true;
         GnomeSounds.SOUNDS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, GnomeConfig.SPEC, "nusmp-gnome-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, GnomeConfig.SPEC, "nusmp/nusmp-gnome-server.toml");
         GnomeEvents.register(NeoForge.EVENT_BUS);
         GnomeSelfTests.register();
         com.newuniverse.nusmp.spiritcontrol.SpiritControl.register(new GnomeSpirit());                                  // 3.0.0: the spirit control plane (grimoire pages and /multiverse spirit) replaces the key

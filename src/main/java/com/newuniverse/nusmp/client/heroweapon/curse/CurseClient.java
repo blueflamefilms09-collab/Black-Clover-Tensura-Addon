@@ -52,7 +52,7 @@ public final class CurseClient {
     /** Called once from {@code HeroClient.init}: the config file, the key, the overlay layer and the tick. */
     public static void init(IEventBus modBus) {
         ModContainer container = HeroWeaponSystem.modContainer();
-        if (container != null) container.registerConfig(ModConfig.Type.CLIENT, CurseClientConfig.SPEC, "nusmp-heroweapon-curse-client.toml");
+        if (container != null) container.registerConfig(ModConfig.Type.CLIENT, CurseClientConfig.SPEC, "nusmp/nusmp-heroweapon-curse-client.toml");
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(EMBRACE));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "hero_curse_overlay"), CurseOverlay::render));
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> tick());

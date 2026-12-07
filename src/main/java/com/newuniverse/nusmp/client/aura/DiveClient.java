@@ -20,7 +20,7 @@ public final class DiveClient {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, DiveClientConfig.SPEC, "nusmp-spiritdive-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, DiveClientConfig.SPEC, "nusmp/nusmp-spiritdive-client.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> DiveClientConfig.apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> DiveClientConfig.apply());
         NeoForge.EVENT_BUS.addListener((RenderLevelStageEvent e) -> { if (e.getStage() == RenderLevelStageEvent.Stage.AFTER_SKY) SpiritDiveFrame.begin(); });

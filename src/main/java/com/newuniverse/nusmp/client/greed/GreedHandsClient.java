@@ -45,7 +45,7 @@ public final class GreedHandsClient {
     }
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-greed-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-greed-client.toml");
         modBus.addListener(GreedHandsClient::addLayers);
         NeoForge.EVENT_BUS.addListener(GreedHandsClient::onRenderHand);
     }

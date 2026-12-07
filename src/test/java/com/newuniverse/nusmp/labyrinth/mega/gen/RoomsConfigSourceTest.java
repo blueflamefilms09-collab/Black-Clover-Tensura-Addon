@@ -27,7 +27,7 @@ class RoomsConfigSourceTest {
     void theSwitchIsAServerConfigOnByDefaultInItsOwnFile() throws IOException {
         String s = code("RoomsSettings.java");
         assertTrue(s.contains(".define(\"roomsRebuilt\", true)"), "gen.roomsRebuilt defaults to true");
-        assertTrue(s.contains("ModConfig.Type.SERVER") && s.contains("\"nusmp-labyrinth-mega-rooms-server.toml\""), "a server config in its own file");
+        assertTrue(s.contains("ModConfig.Type.SERVER") && s.contains("\"nusmp/nusmp-labyrinth-mega-rooms-server.toml\""), "a server config in its own file");
         assertFalse(s.contains("ModConfig.Type.CLIENT"), "it is not a client config");
         assertTrue(s.contains("b.push(\"gen\")"), "section [gen]");
         assertTrue(code("MegaGenRegistry.java").contains("RoomsSettings.register()") && code("MegaGenRegistry.java").contains("RoomsSelfTests.register()"), "registered at start-up with its self-test");

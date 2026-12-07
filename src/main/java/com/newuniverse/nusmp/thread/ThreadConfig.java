@@ -6,7 +6,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  * Why: Vanessa's Thread Magic got a real Rouge, three new pages and a toggle, and the owner wants each of them tunable (the price of a
  * rewrite most of all) and the old Rouge (the cat on the head, a 12% dodge, one death undo) reachable again with one switch. Own spec
  * file ({@code nusmp-thread-server.toml}, SERVER); the lead registers it with
- * {@code modContainer.registerConfig(ModConfig.Type.SERVER, ThreadConfig.SPEC, "nusmp-thread-server.toml")}. Plain
+ * {@code modContainer.registerConfig(ModConfig.Type.SERVER, ThreadConfig.SPEC, "nusmp/nusmp-thread-server.toml")}. Plain
  * {@code define}/{@code defineInRange} only. Reads fall back to the defaults before the config is loaded.
  */
 public final class ThreadConfig {

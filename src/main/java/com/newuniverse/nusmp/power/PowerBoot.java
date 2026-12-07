@@ -19,7 +19,7 @@ public final class PowerBoot {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, PowerConfig.SPEC, "nusmp-power-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, PowerConfig.SPEC, "nusmp/nusmp-power-server.toml");
         PowerEvents.register(NeoForge.EVENT_BUS);
         SelfTests.register("power.rules", server -> {
             if (PowerRules.factor(25, 25, 25) != 25.0) return Result.fail("three systems at once multiplied each other");

@@ -31,7 +31,7 @@ public final class FireV2 {
     }
 
     public static final Style DEFAULT_STYLE = Style.V2;
-    public static final String CONFIG_FILE = "nusmp-fire-v2-client.toml";
+    public static final String CONFIG_FILE = "nusmp/nusmp-fire-v2-client.toml";
     /** The config path of the look: table {@code vfx.element}, key {@code fire}. */
     public static final String CONFIG_PATH = "vfx.element.fire";
     /** The config path of the photosensitivity option: table {@code vfx.element}, key {@code fireReducedFlashes}. */

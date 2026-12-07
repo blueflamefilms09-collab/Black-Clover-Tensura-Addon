@@ -115,8 +115,8 @@ class CompanionSourceScanTest {
 
     @Test
     void settingsAreInTheRightConfigFiles() throws IOException {
-        assertTrue(code("companion/CompanionBoot.java").contains("ModConfig.Type.SERVER, CompanionConfig.SPEC, \"nusmp-companions-server.toml\""), "gameplay settings are a SERVER config");
-        assertTrue(code("client/companion/CompanionClient.java").contains("ModConfig.Type.CLIENT, CompanionClientConfig.SPEC, \"nusmp-companions-client.toml\""), "looks settings are a CLIENT config");
+        assertTrue(code("companion/CompanionBoot.java").contains("ModConfig.Type.SERVER, CompanionConfig.SPEC, \"nusmp/nusmp-companions-server.toml\""), "gameplay settings are a SERVER config");
+        assertTrue(code("client/companion/CompanionClient.java").contains("ModConfig.Type.CLIENT, CompanionClientConfig.SPEC, \"nusmp/nusmp-companions-client.toml\""), "looks settings are a CLIENT config");
         String cfg = code("companion/CompanionConfig.java");
         assertTrue(cfg.contains("\"enabled\"") && cfg.contains("define(\"enabled\", true)"), "companions.enabled defaults to true");
         assertFalse(cfg.contains("defineInList"), "no list-validated value (it throws while the server loads)");

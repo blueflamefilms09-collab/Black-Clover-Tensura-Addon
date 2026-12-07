@@ -38,7 +38,7 @@ public final class FormsSystem {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, FormsConfig.SPEC, "nusmp-heroweapon-forms-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, FormsConfig.SPEC, "nusmp/nusmp-heroweapon-forms-server.toml");
         modBus.addListener(FormsNet::registerPayloads);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new FormsLoader()));
         NeoForge.EVENT_BUS.addListener(FormsSystem::onDatapackSync);

@@ -195,7 +195,7 @@ class GrimoireRevampTest {
     void theSettingTheLodAndTheEffectsStayWired() throws IOException {
         String cfg = Files.readString(SRC.resolve("grimoire/GrimoireRevampConfig.java"));
         assertTrue(cfg.contains("b.push(\"visual\")") && cfg.contains("\"classicGrimoires\"") && cfg.contains(".define(\"classicGrimoires\", false)"), "visual.classicGrimoires, default false");
-        assertTrue(Files.readString(SRC.resolve("NUSMP.java")).contains("GrimoireRevampConfig.SPEC, \"nusmp-grimoire-client.toml\""), "the setting is registered as a CLIENT config");
+        assertTrue(Files.readString(SRC.resolve("NUSMP.java")).contains("GrimoireRevampConfig.SPEC, \"nusmp/nusmp-grimoire-client.toml\""), "the setting is registered as a CLIENT config");
         String model = Files.readString(SRC.resolve("client/grimoire/GrimoireBakedModel.java"));
         assertTrue(model.contains("GrimoireRevampConfig.classic()") && model.contains("GrimoireItem.classicView(stack)"), "the baked model honours the setting and the LOD copy");
         String fl = Files.readString(SRC.resolve("client/grimoire/GrimoireFloatClient.java"));

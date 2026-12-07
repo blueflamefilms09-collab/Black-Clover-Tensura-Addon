@@ -47,7 +47,7 @@ class HeadFeetWiringTest {
     void theSettingIsAServerConfigWithTheOldBehaviourWhenOff() throws IOException {
         String c = read("RelicPowerConfig.java");
         assertTrue(c.contains("\"headFeetInCurios\"") && c.contains(".define(\"headFeetInCurios\", true)"), "on by default");
-        assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/NUSMP.java")).contains("RelicPowerConfig.SPEC, \"nusmp-relicpower-server.toml\""), "registered as a SERVER config");
+        assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/NUSMP.java")).contains("RelicPowerConfig.SPEC, \"nusmp/nusmp-relicpower-server.toml\""), "registered as a SERVER config");
     }
 
     @Test

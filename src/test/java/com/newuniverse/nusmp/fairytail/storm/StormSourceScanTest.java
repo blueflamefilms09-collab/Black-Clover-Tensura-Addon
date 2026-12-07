@@ -145,7 +145,7 @@ class StormSourceScanTest {
     void theConfigIsAServerConfigWithStaffOnlyOn() throws IOException {
         String c = code(read(STORM.resolve("StormConfig.java")));
         assertTrue(c.contains("DEFAULT_STAFF_ONLY = true") && c.contains("define(\"staffOnly\""), "staffOnly defaults to true");
-        assertTrue(code(read(STORM.resolve("StormBoot.java"))).contains("ModConfig.Type.SERVER, StormConfig.SPEC, \"nusmp-storm-server.toml\""), "a SERVER config: it changes the game");
+        assertTrue(code(read(STORM.resolve("StormBoot.java"))).contains("ModConfig.Type.SERVER, StormConfig.SPEC, \"nusmp/nusmp-storm-server.toml\""), "a SERVER config: it changes the game");
         assertFalse(c.contains("Type.CLIENT"), "nothing about looks is configured here");
     }
 

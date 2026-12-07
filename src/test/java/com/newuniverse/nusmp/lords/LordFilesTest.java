@@ -144,7 +144,7 @@ class LordFilesTest {
         assertFalse(svc.contains("getAllEntities") || svc.contains("getEntities(") && !svc.contains("MAX_"), "no unbounded entity scan");
         assertTrue(Files.readString(SRC.resolve("lords/LordRules.java")).contains("MAX_TARGETS"), "a target cap exists");
         String cfg = Files.readString(SRC.resolve("lords/LordConfig.java"));
-        assertTrue(cfg.contains("nusmp-lords-server.toml"), "a server config for the rules");
-        assertTrue(Files.readString(SRC.resolve("vfx/client/LordVfxConfig.java")).contains("nusmp-lords-vfx-client.toml"), "a client config for the looks");
+        assertTrue(cfg.contains("nusmp/nusmp-lords-server.toml"), "a server config for the rules");
+        assertTrue(Files.readString(SRC.resolve("vfx/client/LordVfxConfig.java")).contains("nusmp/nusmp-lords-vfx-client.toml"), "a client config for the looks");
     }
 }

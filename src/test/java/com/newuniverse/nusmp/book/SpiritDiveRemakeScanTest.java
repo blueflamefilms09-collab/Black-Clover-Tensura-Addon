@@ -235,8 +235,8 @@ class SpiritDiveRemakeScanTest {
     @Test
     void theNewConfigFilesHaveTheirOwnNamesAndTheRightSide() {
         String boot = code(read(JAVA.resolve("book/SpiritDiveBoot.java"))), client = code(read(JAVA.resolve("client/aura/DiveClient.java")));
-        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp-spiritdive-server.toml\""), "what changes gameplay or tells the clients what to draw is a SERVER config");
-        assertTrue(client.contains("ModConfig.Type.CLIENT") && client.contains("\"nusmp-spiritdive-client.toml\""), "what only changes looks is a CLIENT config");
+        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp/nusmp-spiritdive-server.toml\""), "what changes gameplay or tells the clients what to draw is a SERVER config");
+        assertTrue(client.contains("ModConfig.Type.CLIENT") && client.contains("\"nusmp/nusmp-spiritdive-client.toml\""), "what only changes looks is a CLIENT config");
     }
 
     // ------------------------------------------------------------------ 5. no hunger, and the old look is kept

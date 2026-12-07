@@ -113,7 +113,7 @@ class SinbadBossSourceScanTest {
     @Test
     void thePlayerCleanupAndTheSettingsFileAreWiredIn() throws IOException {
         String sys = read("src/main/java/com/newuniverse/nusmp/arc/ArcSystem.java");
-        assertTrue(sys.contains("SinbadBossConfig.SPEC, \"nusmp-sinbad-boss-server.toml\""), "the server settings file");
+        assertTrue(sys.contains("SinbadBossConfig.SPEC, \"nusmp/nusmp-sinbad-boss-server.toml\""), "the server settings file");
         assertTrue(sys.contains("SinbadBossEvents.register("), "the cleanup events");
         assertTrue(sys.contains("SinbadBossSelfTests.register()"), "the self-tests");
         String ev = code(PKG.resolve("SinbadBossEvents.java"));
@@ -147,7 +147,7 @@ class SinbadBossSourceScanTest {
     @Test
     void theDocExistsAndSaysWhatIsNewReplacedKeptAndNotChecked() throws IOException {
         String doc = read("docs/sinbad_boss.md");
-        for (String must : new String[]{"nusmp-sinbad-boss-server.toml", "globalCap", "sinbad.boss", "NEW", "REPLACED", "KEPT", "worst case", "Not checked", "Furfur", "Crocell", "Seven Seas Sovereign",
+        for (String must : new String[]{"nusmp/nusmp-sinbad-boss-server.toml", "globalCap", "sinbad.boss", "NEW", "REPLACED", "KEPT", "worst case", "Not checked", "Furfur", "Crocell", "Seven Seas Sovereign",
                 "lightning_domination", "wind_domination", "BossHealGuard"}) {
             assertTrue(doc.contains(must), "docs/sinbad_boss.md does not mention " + must);
         }

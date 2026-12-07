@@ -55,7 +55,7 @@ class SaiyanProdigySourceScanTest {
     @Test
     void everySettingIsAServerSettingAndHasItsOwnFile() throws IOException {
         String boot = read("saiyan/SaiyanBoot.java");
-        assertTrue(boot.contains("container.registerConfig(ModConfig.Type.SERVER, SaiyanProdigyConfig.SPEC, \"nusmp-saiyan-prodigy-server.toml\")"), "a server config with a file name of its own");
+        assertTrue(boot.contains("container.registerConfig(ModConfig.Type.SERVER, SaiyanProdigyConfig.SPEC, \"nusmp/nusmp-saiyan-prodigy-server.toml\")"), "a server config with a file name of its own");
         assertFalse(read("saiyan/SaiyanProdigyConfig.java").contains("ModConfig.Type.CLIENT"), "no gameplay setting is a client setting");
         assertTrue(boot.contains("SaiyanProdigySelfTests.register()") && boot.contains("SaiyanBlood.register(NeoForge.EVENT_BUS)") && boot.contains("ProdigySkills.init()"), "the self-tests, the deeds and the skill are wired");
     }

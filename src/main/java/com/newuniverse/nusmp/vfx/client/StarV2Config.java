@@ -44,7 +44,7 @@ public final class StarV2Config {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-star-v2-client.toml");                // a literal, so ConfigFileNamesTest sees the name (it equals StarV2.CONFIG_FILE, pinned by StarV2SourceScanTest)
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-star-v2-client.toml");                // a literal, so ConfigFileNamesTest sees the name (it equals StarV2.CONFIG_FILE, pinned by StarV2SourceScanTest)
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

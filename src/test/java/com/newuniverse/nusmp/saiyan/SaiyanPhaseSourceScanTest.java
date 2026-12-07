@@ -49,7 +49,7 @@ class SaiyanPhaseSourceScanTest {
         for (String k : List.of("kaiokenExtraStages", "apeForms", "ritualUsesExistencePoints", "branchKey", "blockAwakening"))
             assertTrue(c.contains("define(\"" + k + "\", false)"), k + " must default to off (the safest answer of the plan)");
         assertTrue(c.contains("define(\"realRace\", true)"), "5.11.0 (owner): the race stages are on by default, a server switch that can be turned off");
-        assertTrue(read(DIR + "SaiyanBoot.java").contains("ModConfig.Type.SERVER, SaiyanPhaseConfig.SPEC, \"nusmp-saiyan-phase2-server.toml\""), "the settings are SERVER settings in a file of their own");
+        assertTrue(read(DIR + "SaiyanBoot.java").contains("ModConfig.Type.SERVER, SaiyanPhaseConfig.SPEC, \"nusmp/nusmp-saiyan-phase2-server.toml\""), "the settings are SERVER settings in a file of their own");
         assertFalse(c.contains("ModConfig.Type.CLIENT"));
     }
 

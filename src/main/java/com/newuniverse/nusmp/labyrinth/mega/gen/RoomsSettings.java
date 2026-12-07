@@ -50,7 +50,7 @@ public final class RoomsSettings {
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp-labyrinth-mega-rooms-server.toml");
+            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-labyrinth-mega-rooms-server.toml");
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] The rebuilt rooms config could not be registered ({}); the defaults apply (gen.roomsRebuilt = true)", e.toString());
         }

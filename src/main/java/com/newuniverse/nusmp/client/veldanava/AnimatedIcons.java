@@ -49,7 +49,7 @@ public final class AnimatedIcons {
 
     /** Client block of the mod class: the config, the reload listener, the once-a-second check. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, AnimatedIconOptions.SPEC, "nusmp-icons-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, AnimatedIconOptions.SPEC, "nusmp/nusmp-icons-client.toml");
         modBus.addListener((RegisterClientReloadListenersEvent e) -> e.registerReloadListener((ResourceManagerReloadListener) rm -> {
             BROKEN.clear();
             sinceCheck = 1000;                                                 // check at the next tick

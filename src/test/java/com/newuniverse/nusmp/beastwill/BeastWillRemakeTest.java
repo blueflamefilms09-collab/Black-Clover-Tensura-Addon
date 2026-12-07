@@ -87,7 +87,7 @@ class BeastWillRemakeTest {
         String cfg = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/beastwill/BeastWillConfig.java"));
         assertTrue(cfg.contains("\"classicWills\"") && cfg.contains("public static boolean classicWills()"));
         String client = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/aura/BeastWillSpiritClientConfig.java"));
-        assertTrue(client.contains("\"classicSpirits\"") && client.contains("ModConfig.Type.CLIENT") && client.contains("nusmp-beastwill-spirit-client.toml"), "a look-only setting is a CLIENT config");
+        assertTrue(client.contains("\"classicSpirits\"") && client.contains("ModConfig.Type.CLIENT") && client.contains("nusmp/nusmp-beastwill-spirit-client.toml"), "a look-only setting is a CLIENT config");
         assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/NUSMP.java")).contains("BeastWillSpiritClientConfig.init("), "registered on the client");
         String skill = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/BeastSkill.java"));
         assertTrue(skill.contains("anime_multiverse.beastwill.incant.") && skill.contains("m.mastery()"), "only the mastery finisher speaks, one action-bar line to the caster");

@@ -22,7 +22,7 @@ class StarRulesTest {
         assertEquals(128, StarRules.DEFAULT_SERVER);
         assertEquals(800, StarRules.DEFAULT_LIFE_TICKS, "40 seconds");
         assertTrue(StarRules.DEFAULT_NODES, "star.nodes is on by default");
-        assertEquals("nusmp-star-server.toml", StarRules.CONFIG_FILE);
+        assertEquals("nusmp/nusmp-star-server.toml", StarRules.CONFIG_FILE);
         assertEquals(6, StarRules.perPlayerCap(false, 6, 8));
         assertEquals(8, StarRules.perPlayerCap(true, 6, 8));
         assertEquals(6, StarRules.perPlayerCap(true, 6, 2), "an heir never has fewer than a normal mage");

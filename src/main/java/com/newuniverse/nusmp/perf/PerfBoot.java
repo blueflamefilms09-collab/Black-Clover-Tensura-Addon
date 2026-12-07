@@ -19,7 +19,7 @@ public final class PerfBoot {
     private static final int REFRESH_EVERY = 100;
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.COMMON, PerfConfig.COMMON, "nusmp-performance-common.toml");
+        container.registerConfig(ModConfig.Type.COMMON, PerfConfig.COMMON, "nusmp/nusmp-performance-common.toml");
         modBus.addListener((ModConfigEvent.Loading e) -> PerfConfig.apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> PerfConfig.apply());
         NeoForge.EVENT_BUS.addListener((ServerTickEvent.Post e) -> {

@@ -88,7 +88,7 @@ class BeastWillSourceScanTest {
     @Test
     void theOnlyConfigIsAServerConfigWithItsOwnFile() throws IOException {
         String b = code("BeastWillBoot.java");
-        assertTrue(b.contains("ModConfig.Type.SERVER, BeastWillConfig.SPEC, \"nusmp-beastwill-server.toml\""));
+        assertTrue(b.contains("ModConfig.Type.SERVER, BeastWillConfig.SPEC, \"nusmp/nusmp-beastwill-server.toml\""));
         assertFalse(b.contains("ModConfig.Type.CLIENT"), "gameplay settings are server settings");
     }
 

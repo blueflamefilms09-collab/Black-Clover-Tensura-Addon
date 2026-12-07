@@ -163,7 +163,7 @@ class CharacterSetSourceScanTest {
         assertTrue(cs.contains("addedPageOwners") && cs.contains("CharacterSets.listed"), "the old locks stay, the added pages are locked to their character");
         assertTrue(cs.contains("lock(\"book_wind\", \"spirit_of_zephyr\", CanonBook.YUNO)"), "the old lock lines stay");
         assertTrue(code(SRC.resolve("NUSMP.java")).contains("CharacterSetBoot.init(modContainer)"));
-        assertTrue(code(SRC.resolve("charset/CharacterSetBoot.java")).contains("\"nusmp-character-spells-server.toml\""));
+        assertTrue(code(SRC.resolve("charset/CharacterSetBoot.java")).contains("\"nusmp/nusmp-character-spells-server.toml\""));
         assertTrue(code(SRC.resolve("charset/CharacterSetSelfTests.java")).contains("\"magic.character_spells\""));
     }
 

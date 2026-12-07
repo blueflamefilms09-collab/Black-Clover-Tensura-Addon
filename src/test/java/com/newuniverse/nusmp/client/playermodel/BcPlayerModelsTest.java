@@ -81,7 +81,7 @@ class BcPlayerModelsTest {
         assertTrue(o.contains(".define(\"bcPlayerModel\", true)"), "default on");
         assertTrue(o.contains("b.push(\"bossLooks\")"));
         assertTrue(o.contains("!bcPlayerModel() && LUCIFERO_BLENDER.get()"), "off restores the Blender Lucifero");
-        assertTrue(o.contains("nusmp-playermodel-client.toml"), "the file stays the client one");
+        assertTrue(o.contains("nusmp/nusmp-playermodel-client.toml"), "the file stays the client one");
         assertFalse(o.contains("ModConfig.Type.SERVER") || o.contains("Type.COMMON"));
         String a = read(PKG + "PlayerAssets.java");
         assertTrue(a.contains("PlayerModelOptions.bcPlayerModel()"), "bcId asks the option");

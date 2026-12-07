@@ -91,7 +91,7 @@ class SignatureSourceScanTest {
         assertEquals(1, t.split("\\.define", -1).length - 1, "one setting");
         assertTrue(t.contains("define(\"worthwhile\", true)"));
         assertTrue(t.contains("b.push(\"bossDrops\")"));
-        assertTrue(Files.readString(PKG.resolve("BossSigBoot.java")).contains("\"nusmp-bossdrops2-server.toml\""));
+        assertTrue(Files.readString(PKG.resolve("BossSigBoot.java")).contains("\"nusmp/nusmp-bossdrops2-server.toml\""));
         assertTrue(Files.readString(PKG.resolve("BossSigBoot.java")).contains("ModConfig.Type.SERVER"), "gameplay setting: a SERVER config");
     }
 

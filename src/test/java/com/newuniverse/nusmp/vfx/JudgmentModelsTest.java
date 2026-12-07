@@ -147,7 +147,7 @@ class JudgmentModelsTest {
         String cfg = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/JudgmentModelsConfig.java"));
         assertTrue(cfg.contains("ModConfig.Type.CLIENT"), "it only changes how things look: a CLIENT config");
         assertTrue(cfg.contains("define(\"judgmentModels\", true)"), "default on");
-        assertTrue(cfg.contains("\"nusmp-judgment-client.toml\""), "its own file name");
+        assertTrue(cfg.contains("\"nusmp/nusmp-judgment-client.toml\""), "its own file name");
         assertTrue(cfg.contains("JudgmentModels.setEnabled("), "it is mirrored into the pure switch");
         String main = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/NUSMP.java"));
         Matcher m = Pattern.compile("JudgmentModelsConfig\\.init\\(modEventBus, modContainer\\)").matcher(main);

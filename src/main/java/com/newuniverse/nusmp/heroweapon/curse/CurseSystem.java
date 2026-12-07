@@ -26,7 +26,7 @@ public final class CurseSystem {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, CurseConfig.SPEC, "nusmp-heroweapon-curse-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, CurseConfig.SPEC, "nusmp/nusmp-heroweapon-curse-server.toml");
         CurseItems.REGISTER.register(modBus);
         modBus.addListener(CurseNet::register);
         CurseEvents.register(NeoForge.EVENT_BUS);

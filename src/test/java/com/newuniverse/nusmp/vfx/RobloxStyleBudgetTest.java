@@ -58,11 +58,11 @@ class RobloxStyleBudgetTest {
         assertFalse(CLIENT.matcher(math).find(), "RobloxMath names a game or client class");
         assertFalse(math.contains("PacketDistributor") || math.contains("CustomPacketPayload") || math.contains("ServerPlayer"), "it sends nothing and keeps no per-player state");
         String cfg = code(read("vfx/client/RobloxStyleConfig.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp-roblox-vfx-client.toml\")"), "a client option with its own file");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp/nusmp-roblox-vfx-client.toml\")"), "a client option with its own file");
         assertFalse(cfg.contains("Type.SERVER") || cfg.contains("Type.COMMON"));
         assertTrue(cfg.contains("b.push(\"vfx\")") && cfg.contains(".define(\"robloxStyle\", true)"), "vfx.robloxStyle, default on");
         assertTrue(cfg.contains("RobloxMath.setEnabled(ROBLOX_STYLE.get())"), "mirrored into the pure switch");
-        assertEquals("nusmp-roblox-vfx-client.toml", RobloxMath.CONFIG_FILE);
+        assertEquals("nusmp/nusmp-roblox-vfx-client.toml", RobloxMath.CONFIG_FILE);
         assertTrue(code(read("NUSMP.java")).contains("RobloxStyleConfig.init(modEventBus, modContainer)"), "registered once in the client block");
     }
 

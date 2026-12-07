@@ -84,7 +84,7 @@ class ModeArmorWindV2ScanTest {
         assertTrue(aura.contains("ModeArmorWindV2.replacesAuraPieces(c.player().getId())") && aura.contains("SpiritDiveWindRules.character(grade)") && aura.contains("if (!overlayWings) leaves("), "only the Yuno tier drops its leaf wings and crown");
         assertTrue(aura.contains("SpiritDiveWind3.weaponsA(") && aura.contains("wrists(c, sp, pal, u, uk, mask, keptMask, lit, e)"), "the sword, the bow and the wrist circle stay");
         String cfg = code(read("client/mode/ModeArmorWindV2Config.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp-modearmor-client.toml\"") && cfg.contains(".defineEnum(\"windLook\", Look.V2)"), "a client option with its own file, default V2");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp/nusmp-modearmor-client.toml\"") && cfg.contains(".defineEnum(\"windLook\", Look.V2)"), "a client option with its own file, default V2");
         assertTrue(code(read("NUSMP.java")).contains("ModeArmorWindV2Config.init(modEventBus, modContainer)"));
         assertTrue(code(read("book/SpiritDiveBoot.java")).contains("ModeArmorWindV2SelfTests.register()"));
         assertTrue(read("book/ModeArmorWindV2SelfTests.java").contains("\"magic.mode_wind_v2\""));

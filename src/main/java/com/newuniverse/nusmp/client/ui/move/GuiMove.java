@@ -62,7 +62,7 @@ public final class GuiMove {
 
     /** Call once from the client section of the mod constructor: the layout config, the key, the command and the hooks that read the file. */
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, GuiMoveOptions.SPEC, "nusmp-gui-layout-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, GuiMoveOptions.SPEC, "nusmp/nusmp-gui-layout-client.toml");
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
         modBus.addListener((ModConfigEvent.Loading e) -> GuiMoveOptions.loadAll());
         modBus.addListener((ModConfigEvent.Reloading e) -> GuiMoveOptions.loadAll());

@@ -90,7 +90,7 @@ class SpiritDarkSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileNameAndTheSwitch() throws IOException {
         String boot = code(SRC.resolve("spiritdark/SpiritDarkBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritDarkConfig.SPEC, \"nusmp-spiritdark-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, SpiritDarkConfig.SPEC, \"nusmp/nusmp-spiritdark-server.toml\""));
         String cfg = code(SRC.resolve("spiritdark/SpiritDarkConfig.java"));
         assertTrue(cfg.contains("b.push(\"magic\")") && cfg.contains(".define(\"spiritDark\", true)"), "magic.spiritDark, default true");
         assertTrue(code(SRC.resolve("spiritdark/SpiritDark.java")).contains("if (!SpiritDarkConfig.enabled()) return false;"), "the switch off: nobody is eligible");

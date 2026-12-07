@@ -22,7 +22,7 @@ public final class LordBoot {
         LordItems.REGISTER.register(modBus);
         LordComponents.COMPONENTS.register(modBus);
         LordStore.ATTACHMENTS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, LordConfig.SPEC, "nusmp-lords-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, LordConfig.SPEC, "nusmp/nusmp-lords-server.toml");
         modBus.addListener(LordNet::registerPayloads);
         LordEvents.register(NeoForge.EVENT_BUS);
         LordSelfTests.register();

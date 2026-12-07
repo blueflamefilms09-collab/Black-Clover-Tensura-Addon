@@ -10,7 +10,7 @@ import java.util.Locale;
  * Why: every number of the Soul Forge (which creation screen opens, whether the Genesis Core still works on its own, the ritual's length, the weight of the
  * taxes, the odds of the awakening) is a balance or taste decision the owner wants to change without a rebuild, so they live in their own server file
  * {@code nusmp-avatar-soulforge-server.toml}, section {@code [avatar]}. The lead registers it with
- * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarSoulForgeConfig.SPEC, "nusmp-avatar-soulforge-server.toml")}.
+ * {@code modContainer.registerConfig(ModConfig.Type.SERVER, AvatarSoulForgeConfig.SPEC, "nusmp/nusmp-avatar-soulforge-server.toml")}.
  * Every value is a plain {@code define} / {@code defineInRange} (never {@code defineInList}: a list-validated value throws while the server is still loading,
  * so the two text switches are checked by hand in their readers and fall back to their defaults on a typo), and every reader goes through {@link #get}, which
  * answers the default while the spec is not loaded yet (tests, early ticks). {@link #rules()} hands the pure code its snapshot.

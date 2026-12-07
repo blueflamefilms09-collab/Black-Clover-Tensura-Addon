@@ -60,7 +60,7 @@ class RebirthSourceScanTest {
         for (String ev : new String[]{"PlayerLoggedOutEvent", "LivingDeathEvent", "PlayerChangedDimensionEvent", "ServerStoppingEvent"})
             assertTrue(boot.contains(ev), "RebirthBoot does not listen to " + ev);
         assertTrue(boot.contains("RebirthState.forget(p.getUUID())") && boot.contains("RebirthState.clearAll()"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp-rebirth-server.toml\""), "gameplay settings are a SERVER config");
+        assertTrue(boot.contains("ModConfig.Type.SERVER") && boot.contains("\"nusmp/nusmp-rebirth-server.toml\""), "gameplay settings are a SERVER config");
         assertFalse(boot.contains("ModConfig.Type.CLIENT"));
     }
 

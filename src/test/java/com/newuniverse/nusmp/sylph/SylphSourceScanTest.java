@@ -62,7 +62,7 @@ class SylphSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileName() throws IOException {
         String boot = code(SRC.resolve("sylph/SylphBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, SylphConfig.SPEC, \"nusmp-sylph-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, SylphConfig.SPEC, \"nusmp/nusmp-sylph-server.toml\""));
         String cfg = code(SRC.resolve("sylph/SylphConfig.java"));
         assertTrue(cfg.contains("b.push(\"magic\")") && cfg.contains(".define(\"sylph\", true)"), "magic.sylph, default true");
         assertTrue(boot.contains("SylphSounds.SOUNDS.register(modBus)"), "her sound events are registered");

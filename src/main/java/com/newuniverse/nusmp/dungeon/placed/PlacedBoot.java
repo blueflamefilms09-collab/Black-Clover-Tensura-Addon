@@ -18,7 +18,7 @@ public final class PlacedBoot {
     private PlacedBoot() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, PlacedConfig.SPEC, "nusmp-dungeon-placed-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, PlacedConfig.SPEC, "nusmp/nusmp-dungeon-placed-server.toml");
         modBus.addListener(PlacedNet::registerPayloads);
         PlacedEvents.register(NeoForge.EVENT_BUS);
         DungeonGuard.addBreakRule(PlayerPlaced::breakRule);

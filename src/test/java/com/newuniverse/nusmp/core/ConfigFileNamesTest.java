@@ -63,7 +63,7 @@ class ConfigFileNamesTest {
             for (Path p : (Iterable<Path>) w.filter(x -> x.toString().endsWith(".java"))::iterator) {
                 String text = Files.readString(p, StandardCharsets.UTF_8);
                 int at = 0;
-                while ((at = text.indexOf("\"nusmp-gui-layout-client.toml\"", at)) >= 0) {
+                while ((at = text.indexOf("\"nusmp/nusmp-gui-layout-client.toml\"", at)) >= 0) {
                     count++;
                     String line = text.substring(text.lastIndexOf('\n', at) + 1, text.indexOf('\n', at));
                     if (!line.strip().startsWith("*") && !line.strip().startsWith("//")) assertTrue(line.contains("ModConfig.Type.CLIENT"), "the GUI layout (where a GUI sits) is a looks setting: CLIENT only, in " + p.getFileName());

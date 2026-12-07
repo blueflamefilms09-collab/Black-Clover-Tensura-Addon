@@ -23,7 +23,7 @@ public final class VoiceClient {
 
     /** Client block of the mod class: registers {@code nusmp-voice-client.toml}. */
     public static void init(ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, VoiceClientConfig.SPEC, "nusmp-voice-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, VoiceClientConfig.SPEC, "nusmp/nusmp-voice-client.toml");
     }
 
     /** Plays a line (called on the client thread by the payload handler). Never throws. */

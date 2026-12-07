@@ -71,8 +71,8 @@ class StarSourceScanTest {
     @Test
     void theServerConfigIsALiteralFileWithEverySettingClampedWhenRead() {
         String boot = code(read("star/StarBoot.java"));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, StarConfig.SPEC, \"nusmp-star-server.toml\")"), "a SERVER config with a literal file name");
-        assertTrue(read("star/StarRules.java").contains("\"nusmp-star-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, StarConfig.SPEC, \"nusmp/nusmp-star-server.toml\")"), "a SERVER config with a literal file name");
+        assertTrue(read("star/StarRules.java").contains("\"nusmp/nusmp-star-server.toml\""));
         String cfg = code(read("star/StarConfig.java"));
         for (String key : new String[]{"\"nodes\"", "\"maxPerPlayer\"", "\"maxPerHeir\"", "\"maxOnServer\"", "\"lifeTicks\"", "\"placeRange\"", "\"seedCooldown\"", "\"autoQuartet\"", "\"conjunctionFallback\"",
                 "\"conjunctionMaxAllies\"", "\"heirMastery\"", "\"dualMode\""})

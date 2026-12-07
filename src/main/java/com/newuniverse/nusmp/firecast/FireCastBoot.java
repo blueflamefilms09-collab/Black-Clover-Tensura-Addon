@@ -33,7 +33,7 @@ public final class FireCastBoot {
         done = true;
         ITEMS.register(modBus);
         SalamanderSounds.SOUNDS.register(modBus);                                                    // the Salamander's creature sounds (docs/magic/fire_casting.md, 4.2)
-        container.registerConfig(ModConfig.Type.SERVER, FireCastConfig.SPEC, "nusmp-firecast-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, FireCastConfig.SPEC, "nusmp/nusmp-firecast-server.toml");
         FireCastEvents.register(NeoForge.EVENT_BUS);
         FireCastSelfTests.register();
         com.newuniverse.nusmp.spiritcontrol.SpiritControl.register(new SalamanderSpirit());                                  // 3.0.0: the spirit control plane (grimoire pages and /multiverse spirit) replaces the key

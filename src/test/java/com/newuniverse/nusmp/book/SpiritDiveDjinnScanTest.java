@@ -149,7 +149,7 @@ class SpiritDiveDjinnScanTest {
         assertTrue(cfg.contains("defineEnum(\"look\", Look.REEL)"), "look = REEL | ANIME | DJINN | V2 | CLASSIC, default REEL since 3.3");
         assertTrue(cfg.contains("define(\"classicLook\", false)"), "the old key stays");
         assertTrue(cfg.contains("CLASSIC.get() ? Look.CLASSIC : LOOK.get()"), "the old key still wins");
-        assertTrue(read(JAVA.resolve("client/aura/DiveClient.java")).contains("ModConfig.Type.CLIENT") && read(JAVA.resolve("client/aura/DiveClient.java")).contains("\"nusmp-spiritdive-client.toml\""), "a CLIENT config");
+        assertTrue(read(JAVA.resolve("client/aura/DiveClient.java")).contains("ModConfig.Type.CLIENT") && read(JAVA.resolve("client/aura/DiveClient.java")).contains("\"nusmp/nusmp-spiritdive-client.toml\""), "a CLIENT config");
     }
 
     @Test

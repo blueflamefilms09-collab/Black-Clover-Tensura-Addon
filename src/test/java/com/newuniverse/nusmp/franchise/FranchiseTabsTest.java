@@ -50,7 +50,7 @@ class FranchiseTabsTest {
         }
         for (String id : new String[]{"main", "weapons", "armor", "relics", "eggs", "dungeon", "misc"})
             assertTrue(src.contains("tab(\"" + id + "\""), "old tab gone: " + id);
-        assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/NUSMP.java")).contains("\"nusmp-franchise-tabs-client.toml\""), "client option not registered");
+        assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/NUSMP.java")).contains("\"nusmp/nusmp-franchise-tabs-client.toml\""), "client option not registered");
     }
 
     @Test

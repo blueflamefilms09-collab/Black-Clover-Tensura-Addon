@@ -39,7 +39,7 @@ public final class RobloxStyleConfig {
     public static synchronized void init(IEventBus modBus, ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp-roblox-vfx-client.toml");            // a literal, so ConfigFileNamesTest sees the name (it equals RobloxMath.CONFIG_FILE, pinned by RobloxStyleBudgetTest)
+        container.registerConfig(ModConfig.Type.CLIENT, SPEC, "nusmp/nusmp-roblox-vfx-client.toml");            // a literal, so ConfigFileNamesTest sees the name (it equals RobloxMath.CONFIG_FILE, pinned by RobloxStyleBudgetTest)
         modBus.addListener((ModConfigEvent.Loading e) -> apply());
         modBus.addListener((ModConfigEvent.Reloading e) -> apply());
     }

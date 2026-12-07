@@ -16,7 +16,7 @@ public final class UpgradeClient {
     private UpgradeClient() {}
 
     public static void init(IEventBus modBus, ModContainer container) {
-        container.registerConfig(ModConfig.Type.CLIENT, UpgradeConfig.SPEC, "nusmp-visual-upgrade-god-client.toml");
+        container.registerConfig(ModConfig.Type.CLIENT, UpgradeConfig.SPEC, "nusmp/nusmp-visual-upgrade-god-client.toml");
         NeoForge.EVENT_BUS.addListener(UpgradeFx::onClientTick);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> UpgradeFx.clear());
         com.newuniverse.nusmp.client.HellblazeSayaLayer.init(modBus);                          // the sheath in the off hand while Hellblaze is held (client only, purely visual)

@@ -103,7 +103,7 @@ class DevilPlayerModelsTest {
         String o = read(PKG + "PlayerModelOptions.java");
         assertTrue(o.contains(".define(\"devilPlayerModel\", true)"), "default on");
         assertTrue(o.contains("ModConfigSpec.Builder"), "the look options are a client spec");
-        assertTrue(o.contains("nusmp-playermodel-client.toml"));
+        assertTrue(o.contains("nusmp/nusmp-playermodel-client.toml"));
         assertFalse(o.contains("ModConfig.Type.SERVER") || o.contains("Type.COMMON"));
         assertTrue(read(PKG + "DevilExtras.java").contains("PlayerModelOptions.devilPlayerModel()"), "lookFor asks the option");
         String npc = read(DEVIL + "DevilNpcRenderer.java");

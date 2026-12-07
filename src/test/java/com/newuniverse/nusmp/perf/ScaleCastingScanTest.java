@@ -177,9 +177,9 @@ class ScaleCastingScanTest {
         try (Stream<Path> s = Files.list(SRC.resolve("scalecast"))) {
             for (Path p : s.filter(f -> f.toString().endsWith(".java")).toList()) assertFalse(client.matcher(code(Files.readString(p))).find(), p + " names a client class");
         }
-        assertTrue(read("scalecast/ScaleCastConfig.java").contains("ModConfigSpec") && read("NUSMP.java").contains("ModConfig.Type.SERVER, com.newuniverse.nusmp.scalecast.ScaleCastConfig.SPEC, \"nusmp-scale-casting-server.toml\""),
+        assertTrue(read("scalecast/ScaleCastConfig.java").contains("ModConfigSpec") && read("NUSMP.java").contains("ModConfig.Type.SERVER, com.newuniverse.nusmp.scalecast.ScaleCastConfig.SPEC, \"nusmp/nusmp-scale-casting-server.toml\""),
                 "the gameplay switch must be a SERVER config");
-        assertTrue(read("client/scalecast/ScaleHud.java").contains("ModConfig.Type.CLIENT, ScaleVisualConfig.SPEC, \"nusmp-scale-casting-client.toml\""), "the looks switches must be a CLIENT config");
+        assertTrue(read("client/scalecast/ScaleHud.java").contains("ModConfig.Type.CLIENT, ScaleVisualConfig.SPEC, \"nusmp/nusmp-scale-casting-client.toml\""), "the looks switches must be a CLIENT config");
         assertTrue(code(read("scalecast/ScaleCastConfig.java")).contains("\"scaleCasting\"") && code(read("scalecast/ScaleCastConfig.java")).contains(".define(\"scaleCasting\", true)"), "magic.scaleCasting must default to true");
     }
 

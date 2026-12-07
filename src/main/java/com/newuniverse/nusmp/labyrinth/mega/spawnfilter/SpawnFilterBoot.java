@@ -12,7 +12,7 @@ public final class SpawnFilterBoot {
     private SpawnFilterBoot() {}
 
     public static void init(ModContainer container) {
-        container.registerConfig(ModConfig.Type.SERVER, SpawnFilterConfig.SPEC, "nusmp-labyrinth-mega-spawnfilter-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, SpawnFilterConfig.SPEC, "nusmp/nusmp-labyrinth-mega-spawnfilter-server.toml");
         SpawnFilterEvents.register(NeoForge.EVENT_BUS);
         SpawnFilterSelfTests.register();
     }

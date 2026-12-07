@@ -65,7 +65,7 @@ class StarV2Test {
         assertEquals(StarV2.Style.V1, StarV2.parse(" V1 "));
         assertEquals("vfx.element.star", StarV2.CONFIG_PATH);
         assertEquals("vfx.element.starReducedFlashes", StarV2.CONFIG_PATH_REDUCED);
-        assertEquals("nusmp-star-v2-client.toml", StarV2.CONFIG_FILE);
+        assertEquals("nusmp/nusmp-star-v2-client.toml", StarV2.CONFIG_FILE);
         StarV2.Style before = StarV2.style();
         boolean red = StarV2.reducedFlashes();
         try {

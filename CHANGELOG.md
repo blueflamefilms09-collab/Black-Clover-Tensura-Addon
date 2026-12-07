@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.21.0] — One config folder
+
+Owner: "way too many config files for my mod, merge them into one folder, and merge some together".
+
+- CHANGED (location only): all 203 config registrations (136 server, 66 client, 1 common) now use the folder `nusmp/`: `config/nusmp/nusmp-*-client.toml` and `<world>/serverconfig/nusmp/nusmp-*-server.toml`. File names, keys and defaults are unchanged. An old `config/nusmp-*.toml` is moved into the folder once at start-up (client and common files; nothing is overwritten).
+- HEADS-UP: the server files of an existing world (`<world>/serverconfig/nusmp-*.toml`) are not moved automatically (the world is not known at that point): copy any value you edited into the new file, or leave the defaults. New worlds are unaffected.
+- NOT DONE: merging files together. Each file is its own settings class (186 of them), so a real merge means rewriting those classes one family at a time; planned next, in batches, smallest families first.
+- Test: `ConfigFolderTest` (no `nusmp-*.toml` name outside the folder); `ConfigFileNamesTest` still checks the names are unique. Cost: one directory listing at start-up.
+
 ## [5.20.0] — The family overlay reaches wind, ice, light and the rest of fire and lightning
 
 - NEW (wired, `LayeredFamilies`): FIRE_PILLAR, FX_FIRE_ERUPTION (fire sheet); FX_LIGHTNING_ARC (lightning sheet); LIGHT_FLARE (light); WIND_RING, FX_WIND_GUST (wind); ICE_WEDGE_FX1, SNOW_FX1 (ice). The wind, ice and light sheets of 5.18.0 are now drawn.

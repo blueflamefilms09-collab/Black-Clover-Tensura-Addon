@@ -53,11 +53,11 @@ class StarV2SourceScanTest {
         }
         assertFalse(code(read("vfx/StarV2.java")).contains("net.minecraft"), "the rules stay pure");
         String cfg = code(read("vfx/client/StarV2Config.java"));
-        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp-star-v2-client.toml\")"), "a client option with its own file");
+        assertTrue(cfg.contains("ModConfig.Type.CLIENT, SPEC, \"nusmp/nusmp-star-v2-client.toml\")"), "a client option with its own file");
         assertFalse(cfg.contains("Type.SERVER") || cfg.contains("Type.COMMON"));
         assertTrue(cfg.contains("b.push(\"vfx\")") && cfg.contains("b.push(\"element\")") && cfg.contains(".defineEnum(\"star\", StarV2.DEFAULT_STYLE)") && cfg.contains(".define(\"starReducedFlashes\", StarV2.DEFAULT_REDUCED_FLASHES)"),
                 "vfx.element.star and vfx.element.starReducedFlashes");
-        assertTrue(code(read("vfx/StarV2.java")).contains("\"nusmp-star-v2-client.toml\""));
+        assertTrue(code(read("vfx/StarV2.java")).contains("\"nusmp/nusmp-star-v2-client.toml\""));
         String main = code(read("NUSMP.java"));
         assertEquals(1, main.split("StarV2Config\\.init\\(modEventBus, modContainer\\)", -1).length - 1, "the options are registered once, in the client block");
         assertTrue(main.indexOf("StarV2Config.init") > main.indexOf("FMLEnvironment.dist == Dist.CLIENT"), "inside the client block of the constructor");

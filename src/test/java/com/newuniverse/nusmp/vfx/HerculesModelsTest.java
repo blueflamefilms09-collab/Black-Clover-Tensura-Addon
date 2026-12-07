@@ -135,7 +135,7 @@ class HerculesModelsTest {
         String cfg = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/vfx/client/HerculesModelsConfig.java"));
         assertTrue(cfg.contains("ModConfig.Type.CLIENT"), "it only changes how things look: a CLIENT config");
         assertTrue(cfg.contains("\"herculesModels\", true") || cfg.contains("define(\"herculesModels\", true)"), "default on");
-        assertTrue(cfg.contains("\"nusmp-hercules-client.toml\""), "its own file name");
+        assertTrue(cfg.contains("\"nusmp/nusmp-hercules-client.toml\""), "its own file name");
         assertTrue(cfg.contains("HerculesModels.setEnabled("), "it is mirrored into the pure switch");
         String main = read(ROOT.resolve("src/main/java/com/newuniverse/nusmp/NUSMP.java"));
         Matcher m = Pattern.compile("HerculesModelsConfig\\.init\\(modEventBus, modContainer\\)").matcher(main);

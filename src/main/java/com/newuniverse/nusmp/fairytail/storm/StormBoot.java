@@ -37,7 +37,7 @@ public final class StormBoot {
         if (done) return;
         done = true;
         ITEMS.register(modBus);
-        container.registerConfig(ModConfig.Type.SERVER, StormConfig.SPEC, "nusmp-storm-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, StormConfig.SPEC, "nusmp/nusmp-storm-server.toml");
         StormField.init();
         StormSelfTests.register();
         modBus.addListener((FMLCommonSetupEvent e) -> e.enqueueWork(StormBoot::label));          // after registration, when every class the profile needs is ready

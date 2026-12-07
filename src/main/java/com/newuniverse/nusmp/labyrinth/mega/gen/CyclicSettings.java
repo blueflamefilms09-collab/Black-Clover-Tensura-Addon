@@ -68,7 +68,7 @@ public final class CyclicSettings {
     static void register() {
         try {
             ModContainer container = ModLoadingContext.get().getActiveContainer();
-            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp-labyrinth-mega-gen-server.toml");
+            container.registerConfig(ModConfig.Type.SERVER, SPEC, "nusmp/nusmp-labyrinth-mega-gen-server.toml");
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] The cyclic generation config could not be registered ({}); the defaults apply (generation.cyclic = true)", e.toString());
         }

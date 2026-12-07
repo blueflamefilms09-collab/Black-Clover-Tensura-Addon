@@ -88,7 +88,7 @@ class UndineSourceScanTest {
     @Test
     void theConfigIsAServerConfigWithItsOwnFileAndTheSwitchDefaultsOn() throws IOException {
         String boot = code(read(COMMON.resolve("UndineBoot.java")));
-        assertTrue(boot.contains("ModConfig.Type.SERVER, UndineConfig.SPEC, \"nusmp-undine-server.toml\""));
+        assertTrue(boot.contains("ModConfig.Type.SERVER, UndineConfig.SPEC, \"nusmp/nusmp-undine-server.toml\""));
         String cfg = read(COMMON.resolve("UndineConfig.java"));
         assertTrue(cfg.contains(".define(\"undine\", true)") && cfg.contains("b.push(\"magic\")"), "magic.undine defaults to true");
         assertTrue(boot.contains("UndineSelfTests.register()") && boot.contains("UndineSounds.SOUNDS.register(modBus)"));

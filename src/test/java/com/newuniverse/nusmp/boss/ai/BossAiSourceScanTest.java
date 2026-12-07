@@ -67,7 +67,7 @@ class BossAiSourceScanTest {
         String cfg = code("boss/rules/BossRulesConfig.java");
         assertTrue(cfg.contains("\"aggroOnSight\", true"));
         assertTrue(cfg.contains("defineInRange(\"aggroRange\", 32, 8, 96)"));
-        assertTrue(code("NUSMP.java").contains("BossRulesConfig.SPEC, \"nusmp-boss-rules-server.toml\""), "a SERVER config");
+        assertTrue(code("NUSMP.java").contains("BossRulesConfig.SPEC, \"nusmp/nusmp-boss-rules-server.toml\""), "a SERVER config");
     }
 
     @Test

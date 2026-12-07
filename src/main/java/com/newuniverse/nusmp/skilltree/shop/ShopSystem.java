@@ -25,7 +25,7 @@ public final class ShopSystem {
     public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
         if (done) return;
         done = true;
-        modContainer.registerConfig(ModConfig.Type.SERVER, ShopConfig.SPEC, "nusmp-skilltree-shop-server.toml");
+        modContainer.registerConfig(ModConfig.Type.SERVER, ShopConfig.SPEC, "nusmp/nusmp-skilltree-shop-server.toml");
         modBus.addListener(ShopNet::register);
         NeoForge.EVENT_BUS.addListener((AddReloadListenerEvent e) -> e.addListener(new MarketData()));
         NeoForge.EVENT_BUS.addListener((ServerStoppedEvent e) -> {

@@ -21,7 +21,7 @@ public final class StarBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, StarConfig.SPEC, "nusmp-star-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, StarConfig.SPEC, "nusmp/nusmp-star-server.toml");
         NeoForge.EVENT_BUS.addListener(StarBoot::onLogout);
         NeoForge.EVENT_BUS.addListener(StarBoot::onDeath);
         NeoForge.EVENT_BUS.addListener(StarBoot::onRespawn);

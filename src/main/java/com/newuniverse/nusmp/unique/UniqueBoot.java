@@ -16,7 +16,7 @@ public final class UniqueBoot {
     public static synchronized void init(ModContainer container) {
         if (done) return;
         done = true;
-        container.registerConfig(ModConfig.Type.SERVER, UniqueConfig.SPEC, "nusmp-unique-server.toml");
+        container.registerConfig(ModConfig.Type.SERVER, UniqueConfig.SPEC, "nusmp/nusmp-unique-server.toml");
         UniqueEvents.register(NeoForge.EVENT_BUS);
         UniqueSelfTests.register();
     }
