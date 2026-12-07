@@ -49,7 +49,7 @@ def feathers(k, tag, hy, rs=1.0, n=5, mat="cloth", spread=3.4, length=9.0):
     for i in range(n):
         sgn = -1 if i % 2 == 0 else 1
         x = sgn * (1.0 + spread * (i // 2 + 0.5) * 0.7)
-        blade3(_p(k, f"{tag}_feather_{i}", mat), (x, hy - 1.0, 0.8), (sgn * 0.35, -1.0, 0.0), (sgn * 0.6, -1.0, 0.0), (length - i * 1.2) * 1.4, 3.2, 0.45, wdir=(0, 0, 1), n=4)
+        blade3(_p(k, f"{tag}_feather_{i}", mat), (x, hy - 1.0, 0.8), (sgn * 0.35, -1.0, 0.0), (sgn * 0.6, -1.0, 0.0), (length - i * 1.2) * 1.4, 3.2, 0.45, wdir=(1, 0, 0), n=4)
 
 
 def flames(k, tag, hy, rs, n=5, r0=1.8):
@@ -106,6 +106,13 @@ def horns(k, tag, hy, rs, up=True, span=8.0):
         sweep_flat(_p(k, f"{tag}_horn_{sgn}", "trim"), curve([(sgn * 1.0, hy - 1.5, 0.0), (sgn * span, hy - 1.0, 0.0), (sgn * (span + 0.6), hy + 2.4 * d, 0.0), (sgn * (span - 1.8), hy + 8.0 * d, 0.0)], 6), 2.4, 0.9, pf_ribbon, (0, 0, 1))
 
 
+def quillons(k, tag, hy, rs, span=6.5):
+    """Sword guard wings: a pair of gilded quillons curving down and out from the guard, each tipped with a bead."""
+    for sgn in (-1, 1):
+        sweep_flat(_p(k, f"{tag}_quil_{sgn}", "trim"), curve([(sgn * 1.2, hy + 0.4, 0.0), (sgn * span, hy + 0.6, 0.0), (sgn * (span + 1.6), hy - 1.8, 0.0), (sgn * (span + 1.2), hy - 4.6, 0.0)], 6), 2.0, 0.8, pf_ribbon, (0, 0, 1))
+        orb(_p(k, f"{tag}_quilbead_{sgn}", "crystal", layer=2, smooth=0), (sgn * (span + 1.2), hy - 5.2, 0.0), 0.8, sides=8)
+
+
 def claws(k, tag, hy, rs, n=6):
     """Curved talons spreading from the foot."""
     for j in range(n):
@@ -139,14 +146,14 @@ STYLE = {
     "FOCALOR": [("scales", "haft"), ("waves", "head")], "ZAGAN": [("thorns", "haft")], "ZEPAR": [("chain", "haft"), ("gear", "haft")],
     "FURFUR": [("bolts", "haft"), ("bells", "haft")], "MARCHOSIAS": [("claws", "head"), ("flames", "head")], "SITRI": [("flames", "head")],
     "BIFRON": [("chain", "haft"), ("flames", "head")], "PAIMON": [("bells", "haft"), ("feathers", "head")], "VASSAGO": [("chain", "haft"), ("eyes", "haft")],
-    "BAEL": [("gild", "blade"), ("horns", "head"), ("eyes", "haft")], "AGARES": [("scales", "haft"), ("waves", "head")], "VALEFOR": [("bolts", "haft"), ("claws", "head")],
+    "BAEL": [("gild", "blade"), ("quillons", "head"), ("eyes", "haft")], "AGARES": [("scales", "haft"), ("waves", "head")], "VALEFOR": [("claws", "head"), ("flames", "head")],
     "BARBATOS": [("thorns", "haft"), ("feathers", "head")], "GUSION": [("gild", "blade"), ("waves", "head"), ("eyes", "haft")], "VEPAR": [("scales", "haft"), ("waves", "head")],
     "SHAX": [("feathers", "head")], "BUER": [("gear", "haft"), ("thorns", "haft")], "ANDREALPHUS": [("eyes", "haft"), ("feathers", "head")],
-    "KIMARIS": [("horns", "head"), ("chain", "haft")], "AMDUSIAS": [("gild", "blade"), ("bells", "haft"), ("horns", "head")], "BELIAL": [("gild", "blade"), ("flames", "head"), ("horns", "head")],
-    "DECARABIA": [("claws", "head"), ("scales", "haft")], "SEERE": [("gild", "blade"), ("feathers", "head"), ("bolts", "haft")], "DANTALION": [("eyes", "haft"), ("feathers", "head")],
+    "KIMARIS": [("horns", "head"), ("chain", "haft")], "AMDUSIAS": [("gild", "blade"), ("bells", "haft"), ("quillons", "head")], "BELIAL": [("gild", "blade"), ("flames", "head"), ("quillons", "head")],
+    "DECARABIA": [("claws", "head"), ("scales", "haft")], "SEERE": [("gild", "blade"), ("feathers", "head")], "DANTALION": [("eyes", "haft"), ("feathers", "head")],
     "ANDROMALIUS": [("eyes", "haft"), ("bolts", "haft")], "GLASYA_LABOLAS": [("claws", "head"), ("chain", "haft")], "HAAGENTI": [("gild", "blade"), ("gear", "haft"), ("horns", "head")],
     "CROCELL": [("frost", "head")], "FURCAS": [("frost", "head"), ("claws", "head")], "BALAM": [("flames", "head"), ("eyes", "haft")],
-    "ALLOCES": [("gild", "blade"), ("flames", "head"), ("horns", "head")], "CAMIO": [("feathers", "head"), ("claws", "head")], "MURMUR": [("bells", "haft"), ("chain", "haft")],
+    "ALLOCES": [("gild", "blade"), ("flames", "head"), ("quillons", "head")], "CAMIO": [("feathers", "head"), ("claws", "head")], "MURMUR": [("bells", "haft"), ("chain", "haft")],
 }
 
 
@@ -202,19 +209,55 @@ class _Round:
             setattr(mod, a, old)
 
 
-M = dict(gild=gild, scales=scales, waves=waves, feathers=feathers, flames=flames, frost=frost, gear=gear, eyes=eyes, bolts=bolts, bells=bells, horns=horns, claws=claws, thorns=thorns, chain=chain)
+M = dict(quillons=quillons, gild=gild, scales=scales, waves=waves, feathers=feathers, flames=flames, frost=frost, gear=gear, eyes=eyes, bolts=bolts, bells=bells, horns=horns, claws=claws, thorns=thorns, chain=chain)
+
+
+def chaikin(poly, it=2):
+    """Corner cutting of a closed polygon: the straight, blocky outline turns into a curved one."""
+    for _ in range(it):
+        out = []
+        for i, (x0, y0) in enumerate(poly):
+            x1, y1 = poly[(i + 1) % len(poly)]
+            out += [(0.75 * x0 + 0.25 * x1, 0.75 * y0 + 0.25 * y1), (0.25 * x0 + 0.75 * x1, 0.25 * y0 + 0.75 * y1)]
+        poly = out
+    return poly
+
+
+def _drop(k, *names):
+    k.m.parts = [p for p in k.m.parts if p.name not in {"weapon__" + n for n in names}]
+
+
+def rebuild_blocky(k, name):
+    """The two weapons whose heads were flat slabs get a curved, bevelled head of the same size and place (the base part is swapped, not left under it)."""
+    n = name.upper()
+    if n == "HAAGENTI":
+        _drop(k, "blade")
+        poly = chaikin([(-1.6, 2.8), (7.8, 2.8), (7.8, 30.0), (4.4, 36.0), (-1.6, 28.0)], 2)
+        ml.loft(k.part("weapon", "sty_blade", "plate", smooth=60), "z", (0, 0, -0.7), [(0, 0.9, 0.9), (0.3, 1.0, 1.0), (1.1, 1.0, 1.0), (1.4, 0.9, 0.9)], poly, caps=(True, True))
+        ml.loft(k.part("weapon", "sty_blade_core", "trim", smooth=60), "z", (0, 0, -0.9), [(0, 0.55, 0.55), (0.3, 0.6, 0.6), (1.5, 0.6, 0.6), (1.8, 0.55, 0.55)], [(x * 0.62 + 2.2, y * 0.8 + 6.0) for x, y in poly], caps=(True, True))
+    elif n == "ZEPAR":
+        _drop(k, "bit_l", "bit_r")
+        P = [(2.0, 32.5), (2.0, 25.5), (5.5, 22.0), (10.5, 19.5), (12.6, 26.0), (12.2, 32.0), (10.0, 38.5), (5.5, 36.0)]
+        sm = chaikin(P, 2)
+        for sgn, nm in ((1, "l"), (-1, "r")):
+            pts = [(sgn * x, y, 0.0) for x, y in sm]
+            du.leaf(k.part("weapon", "sty_bit_" + nm, "plate", smooth=60), pts if sgn > 0 else pts[::-1]) if False else __import__("djinn_parts").leaf(k.part("weapon", "sty_bit_" + nm, "plate", smooth=60), pts if sgn > 0 else pts[::-1])
 
 
 def style(k, name):
     s = dd.scan(k)
     if s is None or name.upper() not in STYLE:
         return
+    rebuild_blocky(k, name)
     ymin, ymax, hy, cx, cz, rs, covered = s
     tag = name[:3].lower()
     y0, y1 = ymin + 7.0, max(ymin + 9.0, hy - 6.0)
+    ok = [y for y in (y0 + (y1 - y0) * q / 8 for q in range(9)) if covered(y)]
     for i, (m, where) in enumerate(STYLE[name.upper()]):
         t = f"{tag}{i}"
         f = M[m]
+        if where == "haft" and (len(ok) < 6 or y1 - y0 < 12.0):          # no real haft (a dagger pair, a fan, a short blade): the piece would float
+            continue
         if m == "gild":
             f(k, t, ymin, ymax, hy)
         elif where == "head":
