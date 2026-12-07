@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.23.0] — Veldanava skill cards (very hard), rune spells paused, a clearer wiki
+
+Owner: a way for players to get the Veldanava skills, and make it really, really hard; remove (turn off) the rune spells until they are remade; fix the wiki so it is easier to understand.
+
+- NEW: five craftable cards, `card_of_sandalphon / israfil / jibril / solomon / hercules` (`UltimateCardItem`). Recipe: dragon egg, four nether stars, a netherite block, two enchanted golden apples, plus one special item. Using a card needs the Mana Zone late-game gate (1,000,000 EP, Senior 5th Class, 5 boss kills; setting `veldanavaCardGate`), 100 experience levels (`veldanavaCardXpLevels`, 0 to 300) and a confirming sneak-click inside 20 s; one of the five per life (the old `VeldanavaSkills.grant` rule). KEPT: `/multiverse ultimate give|take`.
+- CHANGED (default on, toggle): `manaMethod.pausedForRework` (default true) switches the rune spells off: the five Mana Method pages (through `manaMethod.enabled()`), the True Magic page and the Rune Field. Nothing deleted; set it to false and they work as before. Existing worlds get the new key with its default (paused).
+- WIKI: new entries Quick start (first in the list), What is new 5.0 to 5.23, Veldanava skills: how to get one, Rune spells (paused); the Ultimates entry no longer sends players to a command that does not exist; the older entries are kept.
+- Cost: clicks only, no ticks, no packets. Not seen in a game; the card art is a recolour of the sigil sprite.
+
 ## [5.22.0] — Faster mastery for everything
 
 Owner: "buff all of them" (devils were already 3x faster since 5.7.0).

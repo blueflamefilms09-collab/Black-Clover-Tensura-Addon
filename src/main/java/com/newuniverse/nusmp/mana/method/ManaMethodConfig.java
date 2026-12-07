@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ManaMethodConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, TRUE_BLOCKS, TRUE_FIRE;
+    public static final ModConfigSpec.BooleanValue ENABLED, TRUE_BLOCKS, TRUE_FIRE, PAUSED;
     public static final ModConfigSpec.IntValue PER_CASTER, GLOBAL, BLOCK_SECONDS;
     /** 3.5.0: the anime fixes. Every one defaults ON; OFF is exactly the 3.4.0 behaviour of that part. */
     public static final ModConfigSpec.BooleanValue HOLD_TO_CHARGE, COMMAND_FILTER, MOBILITY, PHYSICAL_DAMAGE, ANTI_MAGIC_STILL_CANCELS, PLANT_CAGE, LIGHTNING_BOLT, LIGHTNING_REAL_BOLT;
@@ -29,6 +29,8 @@ public final class ManaMethodConfig {
         b.push("manaMethod");
         ENABLED = b.comment("The Mana Method pages (Flame, Water, Wind, Earth and True Magic Rune) of every grimoire. Off = they cannot be used; the older True Magic page is not affected.")
                 .define("enabled", true);
+        PAUSED = b.comment("5.23.0: the rune spells (the five Mana Method pages, the True Magic page and the Rune Field) are switched OFF while the owner remakes them. true = off for everyone (default); false = they work as before (still needs manaMethod.enabled). Existing saves and settings are untouched.")
+                .define("pausedForRework", true);
         PER_CASTER = b.comment("Rune casts one caster may have in the air at once (charging or flying).").defineInRange("maxPerCaster", RuneRules.DEFAULT_PER_CASTER, 1, RuneRules.MAX_PER_CASTER);
         GLOBAL = b.comment("Rune casts the whole server may have in the air at once.").defineInRange("maxGlobal", RuneRules.DEFAULT_GLOBAL, RuneRules.MIN_GLOBAL, RuneRules.MAX_GLOBAL);
         HOLD_TO_CHARGE = b.comment("Hold the cast key to charge the rune: a tap fires a small basic spell (one ring), a full hold a massive one (all rings, both runes when sneaking, stronger Growth). Off = the 3.4.0 fixed 18 tick charge.")
@@ -88,7 +90,12 @@ public final class ManaMethodConfig {
     private ManaMethodConfig() {}
 
     public static boolean enabled() {
-        try { return ENABLED.get(); } catch (RuntimeException notLoaded) { return true; }
+        try { return ENABLED.get() && !PAUSED.get(); } catch (RuntimeException notLoaded) { return true; }   // not loaded (tests, early use): as before 5.23.0
+    }
+
+    /** 5.23.0: true while the rune spells are paused for the rework. */
+    public static boolean paused() {
+        try { return PAUSED.get(); } catch (RuntimeException notLoaded) { return true; }
     }
 
     public static int perCaster() {

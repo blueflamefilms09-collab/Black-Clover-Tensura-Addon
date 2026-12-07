@@ -182,6 +182,11 @@ public abstract class GrimoireBook extends Skill {
         return pg != null && (pg.id().equals(ZONE_ID) || pg.id().equals(com.newuniverse.nusmp.mana.zone.ManaZoneActions.VOLLEY_ID) || pg.id().equals(com.newuniverse.nusmp.mana.zone.ManaZoneActions.SPACE_ID)
                 || pg.id().equals(com.newuniverse.nusmp.mana.zone.TrueMagic.ID));
     }
+    /** 5.23.0: the pages paused by manaMethod.pausedForRework: the True Magic page and the Rune Field (the five Mana Method pages are paused through ManaMethodConfig.enabled). */
+    private boolean isRuneRework(int mode) {
+        BookPage pg = page(mode);
+        return pg != null && (pg.id().equals(com.newuniverse.nusmp.mana.zone.TrueMagic.ID) || pg.id().equals("rune_field"));
+    }
     /** The five Mana Method pages (mana.method.ManaMethodPages). */
     private boolean isMethodPage(int mode) { return page(mode) != null && com.newuniverse.nusmp.mana.method.ManaMethodPages.isPage(page(mode).id()); }
     /** 3.0.0: the two toggle pages of the spirit control plane (Summon / Release Spirit, Combat Mode) act on the key press; the ability pages are ordinary casts. */
@@ -215,6 +220,7 @@ public abstract class GrimoireBook extends Skill {
         if (isDive(mode)) return e instanceof ServerPlayer p ? spiritGateOpen(p) : true;
         if (isUnion(mode)) return cover(i).isForbidden();
         if (isMethodPage(mode)) return com.newuniverse.nusmp.mana.method.ManaMethodPages.usable(this, i, e, page(mode).id());      // Mana Method: the Mana Method pages: 3.8.0 the server setting manaMethod.access (mastery of this grimoire / the Rune State / the Mana Zone gate) and the user's own element; manaMethod.enabled
+        if (com.newuniverse.nusmp.mana.method.ManaMethodConfig.paused() && isRuneRework(mode)) return false;      // 5.23.0: the rune spells are paused while they are remade
         if (isZoneGated(mode)) return com.newuniverse.nusmp.mana.zone.ManaZoneManager.gateOpenFor(e);      // 1.99.0: before the instant-page rule below, which used to make the Mana Zone open to everyone
         if (isSpiritPage(mode)) return com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.usable(this, i, e, page(mode).id());      // 3.0.0: shown only while a spirit of this book's magic answers the player (asked after the Mana Zone gate)
         if (instant(mode)) return true;

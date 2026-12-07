@@ -101,6 +101,8 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue[] UC_EP_CAP = new ModConfigSpec.DoubleValue[UC_N], UC_COST_PCT = new ModConfigSpec.DoubleValue[UC_N],
             UC_COST_REF = new ModConfigSpec.DoubleValue[UC_N], UC_KILL_BELOW = new ModConfigSpec.DoubleValue[UC_N], UC_SHRED_BELOW = new ModConfigSpec.DoubleValue[UC_N];
     public static final ModConfigSpec.IntValue[] UC_MAX_MASTERY = new ModConfigSpec.IntValue[UC_N];
+    public static final ModConfigSpec.BooleanValue VELDANAVA_CARD_GATE;
+    public static final ModConfigSpec.IntValue VELDANAVA_CARD_XP;                                                      // 5.23.0: the five Veldanava skill cards
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
@@ -296,6 +298,8 @@ public final class NUConfig {
         b.pop();
 
         b.push("ultimateClasses");
+        VELDANAVA_CARD_GATE = b.comment("5.23.0: a Veldanava skill card can only be used once the late-game gate of the Mana Zone is open for the player (1,000,000 EP, Senior 5th Class, 5 boss kills, the server's gateStrictness). false = no gate.").define("veldanavaCardGate", true);
+        VELDANAVA_CARD_XP = b.comment("5.23.0: experience levels a Veldanava skill card costs when it is used (on top of its crafting recipe: a dragon egg, four nether stars, netherite and more). 0 = free.").defineInRange("veldanavaCardXpLevels", 100, 0, 300);
         MASTERY_GAIN = b.comment("5.22.0: how fast every mastery grows (skill mastery, Saiyan form mastery, Lord of the sins mastery, hero weapon form mastery). 3 = three times as fast as before 5.22.0, 1 = exactly the old speed. Devils have their own devil.mastery.gainBoost.").defineInRange("masteryGain", 3.0, 1.0, 10.0);
         UC_FLAT_COSTS = b.comment("The addon skills (Gate of Babylon, Nen, Ki, The Visionary, Firebolt ...) pay through Tensura (getMagiculeCost + EnergyHelper.isOutOfEnergy) at a price that grows with max magicule. true = the old flat price, written straight to the magicule pool.")
                 .define("flatCosts", false);
@@ -368,6 +372,8 @@ public final class NUConfig {
     public static boolean grimoireSlotInventory() { return live(GRIMOIRE_SLOT_INVENTORY); }
     public static boolean gfCastEvent() { return live(GF_CAST_EVENT); }
     public static boolean gfDirtyOnChange() { return live(GF_DIRTY_ON_CHANGE); }
+    public static boolean veldanavaCardGate() { return live(VELDANAVA_CARD_GATE); }
+    public static int veldanavaCardXp() { return Math.max(0, Math.min(300, live(VELDANAVA_CARD_XP))); }
     public static double masteryGain() { return Math.max(1.0, Math.min(10.0, live(MASTERY_GAIN))); }
     public static boolean ucFlatCosts() { return live(UC_FLAT_COSTS); }
     public static boolean ucClassMastery() { return live(UC_CLASS_MASTERY); }

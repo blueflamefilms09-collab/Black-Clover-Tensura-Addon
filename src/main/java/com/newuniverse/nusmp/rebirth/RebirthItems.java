@@ -27,5 +27,13 @@ public final class RebirthItems {
     public static final DeferredItem<AscensionSigilItem> SIGIL_OF_ASCENSION = ITEMS.register("sigil_of_ascension",
             () -> new AscensionSigilItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
 
-    public static List<DeferredItem<? extends Item>> creativeItems() { return List.of(SIGIL_OF_REBIRTH, SIGIL_OF_THE_SECOND_BOOK, SIGIL_OF_RELEASE, SIGIL_OF_ASCENSION); }
+    /** 5.23.0: the five Veldanava skill cards (very hard to get; see UltimateCardItem). */
+    public static final DeferredItem<com.newuniverse.nusmp.entity.veldanava.skills.UltimateCardItem> CARD_SANDALPHON = card("sandalphon"), CARD_ISRAFIL = card("israfil"),
+            CARD_JIBRIL = card("jibril"), CARD_SOLOMON = card("solomon"), CARD_HERCULES = card("hercules");
+
+    private static DeferredItem<com.newuniverse.nusmp.entity.veldanava.skills.UltimateCardItem> card(String id) {
+        return ITEMS.register("card_of_" + id, () -> new com.newuniverse.nusmp.entity.veldanava.skills.UltimateCardItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), id));
+    }
+
+    public static List<DeferredItem<? extends Item>> creativeItems() { return List.of(SIGIL_OF_REBIRTH, SIGIL_OF_THE_SECOND_BOOK, SIGIL_OF_RELEASE, SIGIL_OF_ASCENSION, CARD_SANDALPHON, CARD_ISRAFIL, CARD_JIBRIL, CARD_SOLOMON, CARD_HERCULES); }
 }
