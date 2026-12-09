@@ -79,6 +79,8 @@ public final class RealmService {
         game.addListener(RealmService::onServerTick);
         game.addListener(RealmService::onLogout);
         game.addListener(RealmService::onDeath);
+        game.addListener(RealmBuildQueue::onTick);
+        game.addListener(RealmBuildQueue::onStop);
     }
 
     public static ResourceKey<Level> key(Realm r) { return ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, r.id())); }
@@ -219,8 +221,17 @@ public final class RealmService {
 
     // ---------------------------------------------------------------- travel
     /** Carries a player into a realm (building it first, once). Returns false when it could not be done. */
-    public static boolean enter(ServerPlayer p, Realm r) {
+    public static boolean enter(ServerPlayer p, Realm r) { return enter(p, r, false); }
+
+    /** {@code bypassEp}: an operator's command ignores the EP gate. */
+    public static boolean enter(ServerPlayer p, Realm r, boolean bypassEp) {
         MinecraftServer server = p.server;
+        double need = r == Realm.WITCHES ? RealmConfig.get(RealmConfig.WITCHES_EP) : RealmConfig.get(RealmConfig.SEA_EP);
+        if (!bypassEp && !p.isCreative() && !RealmRules.epOk(com.newuniverse.nusmp.avatar.TensuraBridge.ep(p), need, RealmConfig.get(RealmConfig.EP_GATE))) {
+            p.displayClientMessage(Component.literal(r.title() + " will not open for you yet. It asks for " + String.format(java.util.Locale.ROOT, "%,.0f", need) + " EP.").withStyle(ChatFormatting.RED), false);
+            CROSSED.put(p.getUUID(), p.serverLevel().getGameTime());   // no message every second while standing in the tear
+            return false;
+        }
         ServerLevel to = server.getLevel(key(r));
         if (to == null) {
             p.displayClientMessage(Component.literal("The way to " + r.title() + " is closed: its dimension is not loaded.").withStyle(ChatFormatting.RED), false);
@@ -228,6 +239,7 @@ public final class RealmService {
         }
         RealmData d = RealmData.get(server);
         RealmBuilder.ensureBuilt(to, r, d);
+        RealmBuildQueue.request(to, r, d);
         RealmData.State s = d.state(r.id());
         Plan plan = RealmBuilder.plan(r);
         if (realmOf(p.level()) == null) {

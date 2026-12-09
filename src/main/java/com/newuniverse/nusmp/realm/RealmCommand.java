@@ -34,7 +34,7 @@ public final class RealmCommand {
                 .then(Commands.literal("enter").requires(RealmCommand::admin).then(Commands.argument("realm", StringArgumentType.word()).executes(ctx -> {
                     Realm r = Realm.byId(StringArgumentType.getString(ctx, "realm"));
                     if (r == null) return fail(ctx.getSource(), "Unknown realm. Use witches or sea.");
-                    return RealmService.enter(ctx.getSource().getPlayerOrException(), r) ? 1 : 0;
+                    return RealmService.enter(ctx.getSource().getPlayerOrException(), r, true) ? 1 : 0;
                 })))
                 .then(Commands.literal("home").requires(RealmCommand::admin).executes(ctx -> {
                     RealmService.leave(ctx.getSource().getPlayerOrException());

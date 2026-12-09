@@ -126,4 +126,7 @@ public final class RealmRules {
         }
         return new int[]{x * step, z * step};
     }
+
+    /** 5.35.0: whether a player with {@code ep} Existence Points may enter a realm that asks for {@code need} (the gate off, or need 0, lets everybody in; a NaN ep counts as 0). */
+    public static boolean epOk(double ep, double need, boolean gateOn) { return !gateOn || need <= 0 || (!Double.isNaN(ep) && ep >= need); }
 }

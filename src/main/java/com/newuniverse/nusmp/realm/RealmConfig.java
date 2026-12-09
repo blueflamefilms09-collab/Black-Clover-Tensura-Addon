@@ -8,7 +8,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class RealmConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, TEARS, BUILD_ON_ENTRY;
+    public static final ModConfigSpec.BooleanValue ENABLED, TEARS, BUILD_ON_ENTRY, EP_GATE;
+    public static final ModConfigSpec.DoubleValue WITCHES_EP, SEA_EP;
     public static final ModConfigSpec.DoubleValue TEAR_CHANCE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_MINUTES;
 
@@ -25,6 +26,10 @@ public final class RealmConfig {
                 .define("buildOnEntry", true);
         BOSS_RESPAWN_MINUTES = b.comment("Minutes before the boss of a realm stands again after it fell.")
                 .defineInRange("bossRespawnMinutes", 60, 5, 1440);
+        EP_GATE = b.comment("5.35.0: a realm asks for Tensura Existence Points (EP) to be entered. Below the number the tear or gate refuses you. Creative players and operators' /multiverse realm enter ignore it. Off: anyone may enter.")
+                .define("epGate", true);
+        WITCHES_EP = b.comment("EP needed to enter the Witches' Forest.").defineInRange("witchesEp", 250_000.0, 0.0, 1.0e15);
+        SEA_EP = b.comment("EP needed to enter the Hidden Sea Temple.").defineInRange("seaEp", 1_000_000.0, 0.0, 1.0e15);
         b.pop();
         SPEC = b.build();
     }

@@ -40,6 +40,8 @@ public final class RealmSelfTests {
                 if (!BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(f.block()))) bad.add(r.id() + ": unknown block " + f.block());
             }
             if (RealmBuilder.plan(r).blocks() > RealmPlan.MAX_BLOCKS) bad.add(r.id() + ": the plan is over the block cap");
+            for (Fill f : RealmGrand.of(r).fills()) if (!BuiltInRegistries.BLOCK.containsKey(ResourceLocation.parse(f.block()))) bad.add(r.id() + " grand: unknown block " + f.block());
+            if (RealmGrand.of(r).blocks() > RealmGrand.MAX_BLOCKS) bad.add(r.id() + ": the grand plan is over its cap");
         }
         return bad.isEmpty() ? SelfTests.Result.ok("every block of both plans is registered and the plans are under the cap") : SelfTests.Result.fail(String.join(" | ", bad.subList(0, Math.min(6, bad.size()))));
     }

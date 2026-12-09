@@ -118,7 +118,8 @@ public final class RealmBuilder {
     static BlockState state(String id) {
         return STATES.computeIfAbsent(id, k -> {
             Block b = BuiltInRegistries.BLOCK.getOptional(ResourceLocation.parse(k)).orElse(Blocks.STONE_BRICKS);
-            return b.defaultBlockState();
+            BlockState d = b.defaultBlockState();
+            return b instanceof net.minecraft.world.level.block.LeavesBlock ? d.setValue(net.minecraft.world.level.block.LeavesBlock.PERSISTENT, true) : d;   // never decays
         });
     }
 }

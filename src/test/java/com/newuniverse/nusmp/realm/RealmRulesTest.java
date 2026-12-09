@@ -162,4 +162,32 @@ class RealmRulesTest {
         String b = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/realm/RealmBuilder.java"));
         assertTrue(b.contains("// saved first"), "the build is recorded before it starts");
     }
+
+    @Test
+    void theGrandPlansAreBoundedVanillaAndLeaveTheBaseAlone() {
+        for (RealmRules.Realm r : RealmRules.Realm.values()) {
+            Plan base = r == RealmRules.Realm.WITCHES ? RealmPlan.witches() : RealmPlan.seaTemple();
+            Plan g = RealmGrand.of(r);
+            assertTrue(g.blocks() <= RealmGrand.MAX_BLOCKS && g.blocks() > 10_000, r + " grand writes " + g.blocks());
+            for (Fill f : g.fills()) {
+                assertTrue(f.block().startsWith("minecraft:"), "vanilla only: " + f.block());
+                assertTrue(f.x1() >= -100 && f.x2() <= 100 && f.z1() >= -100 && f.z2() <= 100 && f.y1() >= -12 && f.y2() <= 40, "inside the box: " + f);
+                if (r == RealmRules.Realm.SEA) assertNotEquals("minecraft:air", f.block(), "the sea never writes air");
+                // the way-home pad (3 x 3 at y 0 around home) and the arrival and boss columns are never overwritten
+                for (var sp : new RealmPlan.Spot[]{base.home(), base.arrival(), base.boss()}) {
+                    boolean hits = f.x1() <= sp.x() + 1 && f.x2() >= sp.x() - 1 && f.z1() <= sp.z() + 1 && f.z2() >= sp.z() - 1 && f.y1() <= sp.y() + 1 && f.y2() >= sp.y() - 1;
+                    assertFalse(hits, r + ": a grand fill covers a key spot " + sp + ": " + f);
+                }
+            }
+        }
+    }
+
+    @Test
+    void theEpGateLetsOnlyEnoughEpThrough() {
+        assertTrue(RealmRules.epOk(250_000, 250_000, true));
+        assertFalse(RealmRules.epOk(249_999, 250_000, true));
+        assertTrue(RealmRules.epOk(0, 250_000, false), "gate off");
+        assertTrue(RealmRules.epOk(0, 0, true), "need zero");
+        assertFalse(RealmRules.epOk(Double.NaN, 1, true));
+    }
 }

@@ -93,6 +93,6 @@ public class DevilAwakeningSkill extends NUSkill {
         int hits = DevilKitArts.cast(p, c, art, mastery);
         cooldown(instance, mode, art.cd() * 20);
         p.displayClientMessage(Component.literal(art.name()).withStyle(ChatFormatting.DARK_RED), true);
-        Mastery.used(p, c, hits > 0 ? MasteryRules.CAST_HIT : MasteryRules.CAST_MISS, true);
+        Mastery.used(p, c, Mastery.castWorth(p, mode, hits > 0 ? MasteryRules.CAST_HIT : MasteryRules.CAST_MISS), true);
     }
 }

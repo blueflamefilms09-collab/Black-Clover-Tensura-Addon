@@ -103,10 +103,15 @@ public final class DevilFormRules {
         return dist2 > FULL_BLOCKS * FULL_BLOCKS ? NoelleFormRules.Lod.FAR : NoelleFormRules.Lod.STANDARD;
     }
 
-    /** The glow of the form: faint while it is partly on, full and pulsing once the whole form is (level 100 or the union). */
+    /**
+     * The glow of the form (5.35.0: smooth instead of three steps): nothing before the head piece, then a steady climb from 0.20 (the horns) to 0.35 (the limbs) and on to 0.85 (the whole form), and at the
+     * whole form or in the union a pulse that quickens a little the higher the level is held. The old steps are the points the curve passes through.
+     */
     public static float glow(float level, boolean union, float age) {
         if (union || level >= FULL_AT) return 0.85f + 0.15f * (float) Math.sin(age * 0.2f);
-        return level >= LIMBS_AT ? 0.35f : level >= HEAD_AT ? 0.2f : 0f;
+        if (level < HEAD_AT) return 0f;
+        if (level < LIMBS_AT) return 0.20f + 0.15f * (level - HEAD_AT) / (LIMBS_AT - HEAD_AT);
+        return 0.35f + 0.50f * (level - LIMBS_AT) / (FULL_AT - LIMBS_AT);
     }
 
     // ---------------------------------------------------------------- the attribute's own effect (at 100 % and in the union)

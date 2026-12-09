@@ -22,6 +22,8 @@ public final class RealmData extends SavedData {
         public boolean built;
         public int ox, oy, oz;
         public long bossFellAt = -1;
+        /** 5.35.0: the grand expansion this place carries (0 = the first build only, 1 = grand build finished). */
+        public int grand;
     }
 
     /** An open tear in the Overworld. */
@@ -47,6 +49,7 @@ public final class RealmData extends SavedData {
             st.oy = t.getInt("oy");
             st.oz = t.getInt("oz");
             st.bossFellAt = t.contains("fell") ? t.getLong("fell") : -1;
+            st.grand = t.getInt("grand");
             d.states.put(k, st);
         }
         ListTag list = tag.getList("tears", Tag.TAG_COMPOUND);
@@ -68,6 +71,7 @@ public final class RealmData extends SavedData {
             t.putInt("oy", st.oy);
             t.putInt("oz", st.oz);
             t.putLong("fell", st.bossFellAt);
+            t.putInt("grand", st.grand);
             s.put(e.getKey(), t);
         }
         tag.put("states", s);

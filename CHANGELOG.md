@@ -1,5 +1,18 @@
 # Changelog
 
+## [5.35.0] — Grander realms (vanilla blocks only), an EP gate, and a richer Devil Awakening climb
+
+Owner: make the dimensions much bigger and better after the anime, vanilla blocks (glowstone, sea lanterns, trees), EP requirements to enter, and upgrade the double contract (forms and how mastery is earned). The "Gen 1st form" request was cut off mid-sentence and is NOT done.
+
+- NEW: the Witches' Forest grows (about 75,000 more blocks): a ring of 24 giant dark oak trees with glowing crowns (shroomlight and glowstone), four treehouses with ramps and chests, three lit roads out of the village, a witch pond, eight giant mushrooms and the Witch Queen's ritual circle (amethyst, crying obsidian, glowstone, deepslate stones) behind her hall.
+- NEW: the Hidden Sea Temple grows (about 44,000 more blocks): a courtyard out to 50 blocks lit by sea lanterns, four corner towers, a lit causeway with a great arch, twelve coral gardens, and the Sacred Hall north of the lair (pillars, glowstone altar, four chests). All vanilla blocks; the sea never writes air.
+- NEW: the grown parts are written in slices (at most 3000 blocks and 6 ms a tick, only while somebody is in the realm) and also reach worlds where the realm was already built; leaves are set persistent so they never decay.
+- NEW: EP gate: the Witches' Forest asks 250,000 EP and the Hidden Sea Temple 1,000,000 EP (server config `witchesEp`, `seaEp`, `epGate`). Below it a tear or gate refuses you with the number. Creative players and the operator command ignore it.
+- NEW (double contract): three more ways to earn Devil Awakening mastery (setting `devil.deeds`): a boss kill is worth 60 effective seconds; arts cast in quick succession and different each time chain up to +100%; the first 10 minutes earned each day count 1.5 times. The form's glow now climbs smoothly with the level instead of three steps (the old steps are points on the curve).
+- KEPT: every older rule of mastery, the forms, the base realm plans, the Time VFX (untouched).
+- COST: no tick work beyond the build slices; the art chain is one tiny record per player in a map capped at 256; the grand build is once per realm per world.
+- NOT DONE (honest): the "Gen 1st form" upgrade (message cut off); no change to the devil body meshes themselves (Blender cannot run here); nothing seen in a game, the layouts are checked by tests and a pure-geometry harness only.
+
 ## [5.34.0] — The Witch Village is lived in, the Magic Room, and every floor type pays its own guardian
 
 Owner: Rouge and the village talking characters, the magic room item, boss drops that are unique per floor type.

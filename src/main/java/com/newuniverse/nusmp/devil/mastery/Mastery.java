@@ -86,6 +86,7 @@ public final class Mastery {
         if (!(eff > 0)) return;
         int day = (int) (System.currentTimeMillis() / 86_400_000L);
         if (c.masteryDay != day) { c.masteryDay = day; c.masteryUsed = 0f; }
+        if (DevilConfig.deeds()) eff *= MasteryDeeds.firstLight(c.masteryUsed);
         double e = Math.min(eff, MasteryRules.capLeft(c.masteryUsed, DevilConfig.masteryDailyMinutes()));
         if (e <= 0) return;
         c.masteryUsed += (float) e;
@@ -175,6 +176,21 @@ public final class Mastery {
         c.lastStage = stage;
         double heal = regen(p, c);
         if (heal > 0 && p.getHealth() < p.getMaxHealth() && !p.isDeadOrDying()) p.heal((float) heal);
+    }
+
+    /** The chain of arts per player: {last cast tick, chain, last mode}. Capped, so a long-running server holds at most 256 of these. */
+    private static final java.util.Map<java.util.UUID, long[]> CHAINS = new java.util.LinkedHashMap<>() {
+        @Override protected boolean removeEldestEntry(java.util.Map.Entry<java.util.UUID, long[]> e) { return size() > 256; }
+    };
+
+    /** What an art cast is worth (5.35.0): the base worth, raised by the chain of different arts cast in quick succession (when deeds are on). */
+    public static synchronized double castWorth(ServerPlayer p, int mode, double base) {
+        if (!DevilConfig.deeds()) return base;
+        long now = DevilContracts.gameTime(p);
+        long[] st = CHAINS.computeIfAbsent(p.getUUID(), k -> new long[]{-100000L, 0L, -1L});
+        int chain = MasteryDeeds.nextChain((int) st[1], now - st[0], st[2] == mode);
+        st[0] = now; st[1] = chain; st[2] = mode;
+        return MasteryDeeds.castWorth(base, chain);
     }
 
     private static void onStage(ServerPlayer p, DevilContract c, int stage) {
@@ -295,7 +311,9 @@ public final class Mastery {
         long now = DevilContracts.gameTime(p);
         if (dead.getMaxHealth() < MasteryRules.KILL_MIN_HEALTH || (now - c.lastKillCredit < MasteryRules.KILL_GAP && now >= c.lastKillCredit)) return;
         c.lastKillCredit = now;
-        used(p, c, MasteryRules.KILL * Math.min(1.0, dead.getMaxHealth() / 20.0), true);
+        double kill = MasteryRules.KILL * Math.min(1.0, dead.getMaxHealth() / 20.0);
+        if (DevilConfig.deeds() && com.newuniverse.nusmp.boss.rules.BossIdentity.isBoss(dead)) kill = MasteryDeeds.bossKill(kill);
+        used(p, c, kill, true);
     }
 
     // ---------------------------------------------------------------- text

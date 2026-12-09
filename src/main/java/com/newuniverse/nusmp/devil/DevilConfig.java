@@ -17,7 +17,7 @@ public final class DevilConfig {
     private static final ModConfigSpec.IntValue DARK_LIGHT, DARK_RADIUS;
     private static final ModConfigSpec.ConfigValue<?> DARK_DIMS;   // a config value, not state (the scan test bans static collections)
     private static final ModConfigSpec.IntValue NPC_MAX, NPC_LIFE;
-    private static final ModConfigSpec.BooleanValue LEGACY, M_ENABLED, M_ARTS, M_PASSIVES, M_FUSIONS;
+    private static final ModConfigSpec.BooleanValue LEGACY, M_ENABLED, M_ARTS, M_PASSIVES, M_FUSIONS, M_DEEDS;
     private static final ModConfigSpec.IntValue M_START, M_MAX, M_DAILY;
     private static final ModConfigSpec.DoubleValue M_RATE, M_BOOST, CALL_PERCENT;
     private static final ModConfigSpec.BooleanValue SCROLL_ON, CALL_ON;
@@ -83,6 +83,7 @@ public final class DevilConfig {
         M_ARTS = b.comment("The arts of the devil's kit (skill modes 2 to 5).").define("arts", true);
         M_PASSIVES = b.comment("The passives of the devil's kit while the devil is let in.").define("passives", true);
         M_FUSIONS = b.comment("Double unions: in the Devil Union, a second devil you hold adds its fusion passives (kits file, 'fusions').").define("fusions", true);
+        M_DEEDS = b.comment("5.35.0: extra ways to earn mastery: a boss kill, art chains (arts cast in quick succession, a different art each time), and a first-light bonus for the first minutes of each day. Off: only the older gains.").define("deeds", true);
         b.pop();
         b.push("scroll");
         SCROLL_ON = b.comment("5.7.0: a player who gets a devil receives a Scroll of the Devil (a written book) that explains how the devil works and what each step of mastery needs. One per devil; /devil scroll gives it again. false = no scroll.")
@@ -146,6 +147,7 @@ public final class DevilConfig {
     public static boolean kitArts() { return on(M_ARTS, true); }
     public static boolean kitPassives() { return on(M_PASSIVES, true); }
     public static boolean kitFusions() { return on(M_FUSIONS, true); }
+    public static boolean deeds() { return on(M_DEEDS, true); }
     public static boolean npcEnabled() { return on(NPC_ENABLED, true); }
     public static int npcMax() { return DevilNpcRules.clampMax(whole(NPC_MAX, DevilNpcRules.DEFAULT_MAX, 0, DevilNpcRules.MAX_MAX)); }
     public static long npcLifetimeTicks() { return DevilNpcRules.lifetimeTicks(whole(NPC_LIFE, DevilNpcRules.DEFAULT_LIFE_SECONDS, DevilNpcRules.MIN_LIFE_SECONDS, DevilNpcRules.MAX_LIFE_SECONDS)); }
