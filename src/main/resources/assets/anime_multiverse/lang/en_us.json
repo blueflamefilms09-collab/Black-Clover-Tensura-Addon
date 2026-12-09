@@ -20854,5 +20854,12 @@
   "arc.dialogue.village_apprentice.6": "Good luck. Really!",
   "arc.dialogue.village_apprentice.7": "Do not tell the Elder I talked to you.",
   "item.anime_multiverse.magic_room_key": "Magic Room Key",
-  "item.anime_multiverse.magic_room_key.tip": "Use: step into your own Magic Room. Use again inside: step back out."
+  "item.anime_multiverse.magic_room_key.tip": "Use: step into your own Magic Room. Use again inside: step back out.",
+  "arc.dialogue.genos.1": "Greetings. I am Genos, disciple of Saitama. I will explain how to grow strong here.",
+  "arc.dialogue.genos.2": "You are new. Good. I will give you the order of things, as my master would want it.",
+  "arc.dialogue.genos.3": "First, raise your soul. Your EP is the measure of everything. Hunt, evolve, train. Type /multiverse path and it tells you your next step.",
+  "arc.dialogue.genos.4": "A grimoire calls a soul of twenty thousand EP. Seek the Tower Wizard. Then find a Labyrinth Gateway and go down; every floor boss drops something themed to that floor.",
+  "arc.dialogue.genos.5": "The Witches' Forest asks 250,000 EP and the Hidden Sea Temple 1,000,000. Do not enter before then. Prepare, and open the Wiki's first page, START HERE.",
+  "arc.dialogue.genos.6": "Understood. Train hard.",
+  "arc.dialogue.genos.7": "I will be here when you need the road again."
 }

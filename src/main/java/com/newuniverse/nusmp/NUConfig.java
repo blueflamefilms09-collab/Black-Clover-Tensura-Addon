@@ -77,7 +77,7 @@ public final class NUConfig {
     public static final ModConfigSpec.BooleanValue ANTI_MAGIC_EVENT_ONLY;                       // 0.48
     public static final ModConfigSpec.BooleanValue NEN_ENABLED, ALL_FICTION_REBUILT, NEN_VFX;          // 3.46.0
     public static final ModConfigSpec.BooleanValue NEN_VFX_V2;          // 3.57.0
-    public static final ModConfigSpec.BooleanValue STARTER_WIKI;                                                                // 4.78.0: new players start with the Wiki book
+    public static final ModConfigSpec.BooleanValue STARTER_WIKI, PATH_HINT;                                                                // 4.78.0: new players start with the Wiki book
     public static final ModConfigSpec.BooleanValue GATE_ENABLED, KI_ENABLED, DB_ENABLED;                  // 3.47.0, 3.56.0
     public static final ModConfigSpec.BooleanValue BEAST_SKILLS_ENABLED, BEAST_SKILL_GRANT_ON_MASTERY;   // 3.59.0
     public static final ModConfigSpec.BooleanValue ENGRAVING_LOCK;                                       // engravings are locked to their weapon (item.EngravingLock)
@@ -197,6 +197,7 @@ public final class NUConfig {
                 .defineInRange("grimoireDamageMultiplier", 1.75, 0.0, 10.0);
         GRIMOIRE_COST_CAP = b.comment("Grimoire spell mana: the most the percent-of-pool part of one page's price can be, in magicule (a huge pool no longer pays 100,000 for a small spell; the page's own floor still applies). 0 = the old percentage price with no cap.")
                 .defineInRange("grimoireCostCap", 2000.0, 0.0, 1.0E9);
+        PATH_HINT = b.comment("A new player is told once, in chat, about /multiverse path (the road through the mod). false = no hint (the command still works).").define("pathHint", true);
         LEAF_POWER = b.comment("Leaf power (docs/grimoire_leaf_power.md): the cover of a grimoire now changes its spell power a lot, like in the anime (a three-leaf is the baseline, a four-leaf is far stronger, a five-leaf far stronger again). false = the old covers, only 1.00 to 1.15.")
                 .define("leafPower", true);
         LEAF_FOUR = b.comment("Leaf power: spell power multiplier of the tier-4 covers (Four-Leaf, Double Spade, Two-Heart, Five-Sided Diamond). Three-leaf and the other tier-3 covers are x1.").defineInRange("leafPowerFour", 2.5, 1.0, 50.0);

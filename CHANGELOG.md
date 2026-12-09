@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.38.0] — A road through the mod (progression guide) and Genos
+
+Owner (CurseForge, AmeneTejiKara): "played 24 hours and have NO idea how to progress", and please add Genos (One Punch Man).
+
+- NEW: `/multiverse path` (anyone): your road in order (grow EP, find the Gateway and enter the Mega-Dungeon, get a grimoire at 20,000 EP, delve the floors, then the Witches' Forest and the Hidden Sea Temple at their EP gates), each step ticked or not, and one "Next:" line. It follows the realm EP settings (gate off hides those steps).
+- NEW: a Wiki entry "START HERE: your road through the mod", first in the in-game Wiki (order -1; the starter Wiki book already opens there).
+- NEW: a new player is told once in chat about `/multiverse path` (server setting `pathHint`, on by default).
+- NEW: Genos (One Punch Man), a Hub guide NPC (saga Allies). His lines walk a new player through the road. Default NPC body, tinted gold and steel.
+- COST: no ticking; one command reads the caller's own state and sends at most 8 chat lines; the login hint is one message once.
+- KEPT: the Wiki book and entries, every Hub NPC, the realm gates.
+- NOT DONE (honest): no custom Genos model or skin (Blender cannot run here); if the Hub's posts are all taken he is reported unplaced, not crammed in; the guide text is plain, the first step is only ticked at 1,000 EP; nothing seen in a game; Grimoire altar location is described vaguely because I did not verify where altars generate.
+
 ## [5.37.0] — Grimoire spells no longer cost a huge slice of a big mana pool
 
 Owner (CurseForge, Moonslasher): "why am i spending 100 thousand mana for 20 damage".

@@ -29,5 +29,6 @@ public final class StarterWiki {
         data.putBoolean(GIVEN, true);
         ItemStack book = new ItemStack(CompatItems.WIKI.get());
         if (!p.getInventory().add(book)) p.drop(book, false);
+        try { if (NUConfig.PATH_HINT.get()) com.newuniverse.nusmp.guide.PathCommand.onFirstLogin(p); } catch (RuntimeException notLoaded) { /* config not ready: no hint */ }
     }
 }

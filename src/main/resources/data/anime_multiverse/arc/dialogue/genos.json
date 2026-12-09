@@ -1,0 +1,42 @@
+{
+  "_why": "5.38.0: Genos of One Punch Man, a Hub guide whose hints walk a new player through the road (also /multiverse path).",
+  "character": "genos",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Greetings. I am Genos, disciple of Saitama. I will explain how to grow strong here.",
+        "key": "arc.dialogue.genos.1",
+        "first": true
+      },
+      {
+        "text": "You are new. Good. I will give you the order of things, as my master would want it.",
+        "key": "arc.dialogue.genos.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "First, raise your soul. Your EP is the measure of everything. Hunt, evolve, train. Type /multiverse path and it tells you your next step.",
+        "key": "arc.dialogue.genos.3"
+      },
+      {
+        "text": "A grimoire calls a soul of twenty thousand EP. Seek the Tower Wizard. Then find a Labyrinth Gateway and go down; every floor boss drops something themed to that floor.",
+        "key": "arc.dialogue.genos.4"
+      },
+      {
+        "text": "The Witches' Forest asks 250,000 EP and the Hidden Sea Temple 1,000,000. Do not enter before then. Prepare, and open the Wiki's first page, START HERE.",
+        "key": "arc.dialogue.genos.5"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Understood. Train hard.",
+        "key": "arc.dialogue.genos.6"
+      },
+      {
+        "text": "I will be here when you need the road again.",
+        "key": "arc.dialogue.genos.7"
+      }
+    ]
+  }
+}

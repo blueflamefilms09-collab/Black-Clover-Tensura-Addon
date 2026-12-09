@@ -1,0 +1,42 @@
+package com.newuniverse.nusmp.guide;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Why (5.38.0): players said they played 24 hours and had no idea how to progress. This is the one place that turns "where the player is" (soul EP, grimoire, dungeon, realms) into a short ordered list of
+ * what to do next. Pure (no Minecraft types), so it is unit tested; the command and the login hint only read the player's state and print this.
+ */
+public final class PathGuide {
+    private PathGuide() {}
+
+    /** The EP a grimoire calls a soul at (multiverse.minEp default). */
+    public static final double GRIMOIRE_EP = 20_000;
+
+    /** One step: done or not, a title and one plain line saying how. */
+    public record Step(boolean done, String title, String how) {}
+
+    /** The whole road, in order, for a player with these facts. witchesEp / seaEp are the realm gates (0 = no gate). */
+    public static List<Step> steps(double ep, boolean hasGrimoire, boolean enteredDungeon, double witchesEp, double seaEp) {
+        List<Step> s = new ArrayList<>();
+        s.add(new Step(ep >= 1_000, "Grow your soul (EP)",
+                "Everything is gated by EP, your Tensura energy. Hunt, evolve and use your skills to raise it; the Multiverse menu (F7) Status tab shows it."));
+        s.add(new Step(enteredDungeon, "Find the Gateway and enter the Mega-Dungeon",
+                "Find a Labyrinth Gateway in the world and step through. Floor 0 is the Sanctuary Hub: talk to the people there, they explain the dungeon and sell things."));
+        s.add(new Step(hasGrimoire, "Get your grimoire",
+                "A grimoire calls a soul of " + (long) GRIMOIRE_EP + " EP or more. Visit the Tower Wizard (the questionnaire) or a Grimoire altar; ask Hub NPCs where."));
+        s.add(new Step(ep >= 100_000 && enteredDungeon, "Delve: go down the floors",
+                "Each floor boss drops a floor-themed keepsake and rare loot; deeper floors are harder and pay better. Vaults hold relics behind two seals."));
+        if (witchesEp > 0) s.add(new Step(ep >= witchesEp, "Witches' Forest (" + (long) witchesEp + " EP)",
+                "A realm reached through a gate sigil or a tear in the world. The Witch Queen's boss drops the Magic Room Key (a private room)."));
+        if (seaEp > 0) s.add(new Step(ep >= seaEp, "Hidden Sea Temple (" + (long) seaEp + " EP)",
+                "The deepest realm reached by a gate sigil. Its boss drops the Tide Gate Sigil."));
+        return s;
+    }
+
+    /** The first step not done, or null when every step is done. */
+    public static Step next(List<Step> steps) {
+        for (Step st : steps) if (!st.done()) return st;
+        return null;
+    }
+}
