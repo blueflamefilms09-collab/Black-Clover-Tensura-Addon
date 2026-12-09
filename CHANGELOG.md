@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.39.0] — The Hidden Sea Temple becomes the Seabed Temple
+
+Owner: the sealed sea temple should be based on the Seabed Temple of Black Clover (Grand Magic Zone under the sea, Gifso, Leviathan, the maze).
+
+- SOURCES: the English and Japanese fandom wikis answered HTTP 402 and could not be read. Built from your own summary of the page and the Japanese Wikipedia character list (Gifso, Kahono, Kianto, Zio). The real layout, architecture and colours of the page were NOT read. Details in `docs/seabed_temple.md`.
+- NEW (appended to the sea realm, about 40,000 vanilla blocks, nothing of the old temple touched): tiered undersea city (three terraces east and west, scale-roofed houses, lanterns); the temple maze to the south with a sand garden, Gifso's game arena (two-colour board, lantern ring, dais), a mangrove forest, a solution cave (calcite, dripstone), a coral tide pool, and Leviathan's shrine (coils, lantern eyes); seven chests.
+- NEW: Gifso, Kahono, Kianto and Zio stand in the maze and talk (new ids `seabed_*`; the existing `kahono` dialogue is untouched). Default NPC look, invulnerable because the realm is under water.
+- COST: built once per world in the existing slices (3000 blocks, 6 ms a tick); NPC check one box query per 200 ticks while a player is in the realm.
+- KEPT: the old temple, courtyard, towers, hall, boss, EP gate and gate sigils.
+- NOT DONE (honest): no tournament or full-moon current mechanics, no custom skins, never seen in a game; a world whose sea realm was already grand-built builds the new layer once more on the next entry (grand version 2; the fills are idempotent).
+
 ## [5.38.0] — A road through the mod (progression guide) and Genos
 
 Owner (CurseForge, AmeneTejiKara): "played 24 hours and have NO idea how to progress", and please add Genos (One Punch Man).

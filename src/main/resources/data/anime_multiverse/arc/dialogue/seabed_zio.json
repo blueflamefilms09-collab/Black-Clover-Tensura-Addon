@@ -1,0 +1,38 @@
+{
+  "_why": "5.39.0: a resident of the Seabed Temple (Black Clover); plain wording of my own from the Japanese Wikipedia character notes, not quotes.",
+  "character": "seabed_zio",
+  "lines": {
+    "greeting": [
+      {
+        "text": "You come to the Seabed Temple. I am Zio. Strongest water mage of the temple, they say.",
+        "key": "arc.dialogue.seabed_zio.1",
+        "first": true
+      },
+      {
+        "text": "State your business, traveller.",
+        "key": "arc.dialogue.seabed_zio.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "My spell is the Sea God's Hammer. Keep it from being aimed at you.",
+        "key": "arc.dialogue.seabed_zio.3"
+      },
+      {
+        "text": "Beyond the maze lies the shrine of Leviathan. Tread with respect.",
+        "key": "arc.dialogue.seabed_zio.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Leave the stone where it lies.",
+        "key": "arc.dialogue.seabed_zio.5"
+      },
+      {
+        "text": "The sea remembers you.",
+        "key": "arc.dialogue.seabed_zio.6"
+      }
+    ]
+  }
+}

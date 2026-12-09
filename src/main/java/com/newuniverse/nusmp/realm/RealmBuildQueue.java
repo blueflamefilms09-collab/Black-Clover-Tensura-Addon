@@ -39,9 +39,12 @@ public final class RealmBuildQueue {
 
     public static void request(ServerLevel level, Realm r, RealmData d) {
         RealmData.State s = d.state(r.id());
-        if (!s.built || s.grand >= 1 || JOBS.containsKey(r.id()) || !RealmConfig.get(RealmConfig.BUILD_ON_ENTRY)) return;
+        if (!s.built || s.grand >= version(r) || JOBS.containsKey(r.id()) || !RealmConfig.get(RealmConfig.BUILD_ON_ENTRY)) return;
         JOBS.put(r.id(), new Job(level, r, d, RealmGrand.of(r), s));
     }
+
+    /** 5.39.0: the grand build's version per realm; the sea is 2 (the Seabed Temple layer), so a world that built version 1 builds the rest once more (idempotent fills). */
+    static int version(Realm r) { return r == Realm.SEA ? 2 : 1; }
 
     public static boolean busy() { return !JOBS.isEmpty(); }
 
@@ -54,7 +57,7 @@ public final class RealmBuildQueue {
             if (j.level.players().isEmpty()) continue;
             try {
                 if (step(j, t0)) {
-                    j.data.state(j.realm.id()).grand = 1;
+                    j.data.state(j.realm.id()).grand = version(j.realm);
                     j.data.setDirty();
                     it.remove();
                 }

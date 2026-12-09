@@ -1,0 +1,38 @@
+{
+  "_why": "5.39.0: a resident of the Seabed Temple (Black Clover); plain wording of my own from the Japanese Wikipedia character notes, not quotes.",
+  "character": "seabed_kianto",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Visitor? Stand back from the arena floor, it is a board and every square is a trap.",
+        "key": "arc.dialogue.seabed_kianto.1",
+        "first": true
+      },
+      {
+        "text": "I am Kianto. I dance with two blades for the sea god.",
+        "key": "arc.dialogue.seabed_kianto.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "My sister sings and I dance. Together we guard the arena.",
+        "key": "arc.dialogue.seabed_kianto.3"
+      },
+      {
+        "text": "The cells of the maze each keep a different sea: sand, cave and mangrove.",
+        "key": "arc.dialogue.seabed_kianto.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Mind your footing.",
+        "key": "arc.dialogue.seabed_kianto.5"
+      },
+      {
+        "text": "Go well.",
+        "key": "arc.dialogue.seabed_kianto.6"
+      }
+    ]
+  }
+}

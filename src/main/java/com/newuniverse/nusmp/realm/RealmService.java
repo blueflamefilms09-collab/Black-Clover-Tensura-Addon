@@ -303,6 +303,7 @@ public final class RealmService {
         }
         if (server.getTickCount() % 100 == 0) ensureBoss(lvl, r, d, false);
         if (r == Realm.WITCHES && server.getTickCount() % 200 == 0 && !here.isEmpty()) com.newuniverse.nusmp.realm.village.WitchVillage.ensure(lvl, s.ox, s.oy, s.oz);
+        if (r == Realm.SEA && server.getTickCount() % 200 == 0 && !here.isEmpty()) com.newuniverse.nusmp.realm.village.SeabedTemple.ensure(lvl, s.ox, s.oy, s.oz);
         LabyrinthGuardianEntity queen = r == Realm.WITCHES ? liveGuardian(lvl, s, plan) : null;
         if (queen != null) PocketBossMoves.tick(lvl, queen, here, lvl.getGameTime(), 0x57A1C0DEL);
     }

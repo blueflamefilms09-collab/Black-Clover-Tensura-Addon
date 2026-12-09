@@ -156,6 +156,7 @@ public final class RealmGrand {
         box(f, -4, 1, -47, 4, 2, -43, "dark_prismarine"); box(f, -1, 3, -46, 1, 3, -44, "glowstone"); box(f, 0, 4, -45, 0, 6, -45, "sea_lantern");
         c.add(new Chest(-10, 1, -47, "minecraft:chests/underwater_ruin_big")); c.add(new Chest(10, 1, -47, "minecraft:chests/underwater_ruin_big"));
         c.add(new Chest(-10, 1, -25, "minecraft:chests/buried_treasure")); c.add(new Chest(10, 1, -25, "minecraft:chests/buried_treasure"));
+        RealmSeabed.add(f, c);      // 5.39.0: the Seabed Temple of Black Clover (tiered city, temple maze, Gifso's arena, Leviathan's shrine), appended last
     }
 
     /** The bounding box of every fill (for the chunk bounds and the picture): {minX, maxX, minZ, maxZ}. */
