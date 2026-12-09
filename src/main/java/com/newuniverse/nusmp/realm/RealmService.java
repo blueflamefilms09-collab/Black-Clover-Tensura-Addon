@@ -19,7 +19,6 @@ import com.newuniverse.nusmp.realm.RealmRules.Realm;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleOptions;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -50,6 +49,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxOld;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
 
 /**
  * Why (5.33.0, owner: the Witches' Forest and the Hidden Sea Temple as new dimensions players make portals to or find little rifts to in matching biomes): the game side of the realm
@@ -147,12 +149,12 @@ public final class RealmService {
         return at == null || now - at >= RealmRules.ENTER_COOLDOWN;
     }
 
-    private static ParticleOptions style(Realm r) { return r == Realm.WITCHES ? ParticleTypes.WITCH : ParticleTypes.BUBBLE_COLUMN_UP; }
+    private static ParticleOptions style(Realm r) { return r == Realm.WITCHES ? Fx.options(FxThemes.WORLD, FxOld.WITCH) : Fx.options(FxThemes.WORLD, FxOld.BUBBLE_COLUMN_UP); }
 
     private static void burst(ServerLevel level, RealmData.Tear t, Realm r) {
-        level.sendParticles(ParticleTypes.PORTAL, t.x(), t.y() + 0.6, t.z(), 14, 0.4, 0.8, 0.4, 0.4);
+        Fx.spray(level, FxThemes.WORLD, FxOld.PORTAL, t.x(), t.y() + 0.6, t.z(), 14, 0.4, 0.8, 0.4, 0.4);
         level.sendParticles(style(r), t.x(), t.y() + 0.3, t.z(), 6, 0.3, 0.5, 0.3, 0.05);
-        if (t.gate()) level.sendParticles(ParticleTypes.END_ROD, t.x(), t.y() + 1.0, t.z(), 3, 0.25, 0.6, 0.25, 0.02);
+        if (t.gate()) Fx.spray(level, FxThemes.WORLD, FxOld.END_ROD, t.x(), t.y() + 1.0, t.z(), 3, 0.25, 0.6, 0.25, 0.02);
     }
 
     private static void attempts(ServerLevel ow, RealmData d, long now) {
@@ -208,7 +210,7 @@ public final class RealmService {
             p.displayClientMessage(Component.literal("The world holds too many tears right now. Try again in a few minutes.").withStyle(ChatFormatting.RED), true);
             return false;
         }
-        ow.sendParticles(ParticleTypes.PORTAL, centre.getX() + 0.5, centre.getY() + 1.5, centre.getZ() + 0.5, 60, 0.8, 1.2, 0.8, 0.6);
+        Fx.spray(ow, FxThemes.WORLD, FxOld.PORTAL, centre.getX() + 0.5, centre.getY() + 1.5, centre.getZ() + 0.5, 60, 0.8, 1.2, 0.8, 0.6);
         ow.playSound(null, centre, SoundEvents.END_PORTAL_SPAWN, SoundSource.BLOCKS, 1.5f, 1.3f);
         p.displayClientMessage(Component.literal("The ring answers. A gate to " + r.title() + " is open for ten minutes.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
         NusmpEvents.fire(p, "realm.gate", r.id());
@@ -279,7 +281,7 @@ public final class RealmService {
         if (!s.built) return;
         Plan plan = RealmBuilder.plan(r);
         double hx = s.ox + plan.home().x() + 0.5, hy = s.oy + plan.home().y(), hz = s.oz + plan.home().z() + 0.5;
-        lvl.sendParticles(ParticleTypes.PORTAL, hx, hy + 0.6, hz, 10, 0.4, 0.7, 0.4, 0.3);
+        Fx.spray(lvl, FxThemes.WORLD, FxOld.PORTAL, hx, hy + 0.6, hz, 10, 0.4, 0.7, 0.4, 0.3);
         List<ServerPlayer> here = new ArrayList<>(lvl.players());
         for (ServerPlayer p : here) {
             if (p.isSpectator() || !p.isAlive()) continue;
