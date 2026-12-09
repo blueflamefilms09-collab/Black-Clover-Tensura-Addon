@@ -290,6 +290,7 @@ public final class RealmService {
             if (dx * dx + dz * dz <= RealmRules.ENTER_RADIUS * RealmRules.ENTER_RADIUS && Math.abs(dy) <= 2.5 && ready(p, lvl.getGameTime())) leave(p);
         }
         if (server.getTickCount() % 100 == 0) ensureBoss(lvl, r, d, false);
+        if (r == Realm.WITCHES && server.getTickCount() % 200 == 0 && !here.isEmpty()) com.newuniverse.nusmp.realm.village.WitchVillage.ensure(lvl, s.ox, s.oy, s.oz);
         LabyrinthGuardianEntity queen = r == Realm.WITCHES ? liveGuardian(lvl, s, plan) : null;
         if (queen != null) PocketBossMoves.tick(lvl, queen, here, lvl.getGameTime(), 0x57A1C0DEL);
     }
@@ -356,6 +357,7 @@ public final class RealmService {
         d.state(r.id()).bossFellAt = lvl.getGameTime();
         d.setDirty();
         String name = r == Realm.WITCHES ? "witch_queen" : "charybdis_spawn";
+        en.spawnAtLocation(new net.minecraft.world.item.ItemStack(r == Realm.WITCHES ? RealmItems.MAGIC_ROOM_KEY.get() : RealmItems.TIDE_GATE_SIGIL.get()));   // 5.34.0: each realm boss pays its own keepsake
         for (ServerPlayer p : lvl.players()) {
             if (p.distanceToSqr(en) > 128.0 * 128.0) continue;
             NusmpEvents.futureBoss(p, r.arc(), r.boss());

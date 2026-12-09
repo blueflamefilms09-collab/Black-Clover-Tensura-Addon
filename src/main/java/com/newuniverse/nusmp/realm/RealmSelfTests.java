@@ -19,6 +19,8 @@ public final class RealmSelfTests {
         SelfTests.register("realm.dims", RealmSelfTests::dims);
         SelfTests.register("realm.plans", RealmSelfTests::plans);
         SelfTests.register("realm.origin", RealmSelfTests::origin);
+        SelfTests.register("realm.village", RealmSelfTests::village);
+        SelfTests.register("realm.floordrops", RealmSelfTests::floorDrops);
     }
 
     private static SelfTests.Result dims(MinecraftServer server) {
@@ -40,6 +42,23 @@ public final class RealmSelfTests {
             if (RealmBuilder.plan(r).blocks() > RealmPlan.MAX_BLOCKS) bad.add(r.id() + ": the plan is over the block cap");
         }
         return bad.isEmpty() ? SelfTests.Result.ok("every block of both plans is registered and the plans are under the cap") : SelfTests.Result.fail(String.join(" | ", bad.subList(0, Math.min(6, bad.size()))));
+    }
+
+    private static SelfTests.Result village(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        for (String id : com.newuniverse.nusmp.realm.village.WitchVillage.IDS) if (com.newuniverse.nusmp.arc.ArcRoster.byId(id) == null) bad.add(id + " is not in the roster");
+        if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "magic_room_key"))) bad.add("magic_room_key is not registered");
+        return bad.isEmpty() ? SelfTests.Result.ok("four village witches in the roster and the Magic Room Key registered") : SelfTests.Result.fail(String.join(" | ", bad));
+    }
+
+    private static SelfTests.Result floorDrops(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        for (var t : com.newuniverse.nusmp.labyrinth.mega.RegionTheme.values()) if (!com.newuniverse.nusmp.floordrops.FloorDropRules.TABLES.containsKey(t.name().toLowerCase(java.util.Locale.ROOT))) bad.add("no floor drops for " + t.name());
+        for (var e : com.newuniverse.nusmp.floordrops.FloorDropRules.TABLES.entrySet()) {
+            if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(e.getValue().keepsake().item()))) bad.add(e.getKey() + ": unknown keepsake item");
+            for (var d : e.getValue().drops()) if (!BuiltInRegistries.ITEM.containsKey(ResourceLocation.parse(d.item()))) bad.add(e.getKey() + ": unknown item " + d.item());
+        }
+        return bad.isEmpty() ? SelfTests.Result.ok("every floor type has its keepsake and drops, all real items") : SelfTests.Result.fail(String.join(" | ", bad.subList(0, Math.min(6, bad.size()))));
     }
 
     private static SelfTests.Result origin(MinecraftServer server) {

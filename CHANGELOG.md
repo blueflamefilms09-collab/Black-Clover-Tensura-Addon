@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.34.0] — The Witch Village is lived in, the Magic Room, and every floor type pays its own guardian
+
+Owner: Rouge and the village talking characters, the magic room item, boss drops that are unique per floor type.
+
+- NEW: four talking witches in the Witches' Forest huts (Elder Witch, Herb Witch, Broom Witch, Young Witch; plain titles because the source names none): the existing arc-NPC entity with dialogue files (`arc/dialogue/village_*.json`), put back by the realm if missing (every 10 s while a player is inside, one box query, at most 5 spawns). They are skipped by the Sanctuary Hub.
+- NEW: Rouge the village cat by the plaza (a named, unhurtable cat). The Thread Magic Rouge is a caster's summon and was left untouched, so this is a vanilla cat, not that model.
+- NEW: Magic Room Key (Witch Queen drop, or ender pearl + bookshelf + amethyst shard + glow ink sac): use it to step into a private 11x11 study of your own in the Witches' Forest dimension (bed, chests, enchanting table, brewing corner, shelves), use it inside to step out. Built once per player (about 730 blocks), slot kept per UUID. The Spawn of Charybdis now drops a Tide Gate Sigil.
+- NEW: floor-type drops: all 26 floor types (RegionTheme) have their own named keepsake and 2 to 3 themed drops, paid by the floor's Labyrinth Guardian (and the Witch Queen) once per death. Pure table in `floordrops/FloorDropRules`.
+- COST: no tick work; per guardian death at most 4 item stacks; the realm adds one box query per 10 s per occupied village; one 730-block build per player.
+- KEPT: everything older; Hub, Thread Magic, the existing signature tables.
+- NOT DONE (honest): no new 3D boss bodies (Blender and Blockbench cannot run here; the Queen still wears `lich`), no Met-advancements for the village witches, their look is the default NPC skin, nothing seen in a game.
+
 ## [5.33.0] — Realm Gates: the Witches' Forest and the Hidden Sea Temple, reached by tears and by gates you build
 
 Owner: "finish the things the quests need, like the witches' village and the Hidden Sea Temple, by making new dimensions players make portals to or find little rifts to in said biomes".

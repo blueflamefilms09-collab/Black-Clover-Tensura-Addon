@@ -68,7 +68,8 @@ public final class ArcHubNpcs {
 
     /** One ensure pass. Public so a command can run it and the self-test can drive it; the caller has checked the switches. */
     public static Report pass(ServerLevel hub, MinecraftServer server) {
-        List<ArcCharacter> npcs = ArcRoster.npcs();
+        List<ArcCharacter> npcs = new ArrayList<>(ArcRoster.npcs());
+        npcs.removeIf(c -> com.newuniverse.nusmp.realm.village.WitchVillage.isVillager(c.id()));   // 5.34.0: the village witches live in the Witches' Forest
         List<String> ids = new ArrayList<>();
         for (ArcCharacter c : npcs) ids.add(c.id());
         HubPosts.Assignment posts = HubPosts.assign(ids, ArcWorldConfig.hubGuide(), ChronicleSite.posts().size());

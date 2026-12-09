@@ -17,6 +17,7 @@ public final class RealmSystem {
         RealmItems.init();
         container.registerConfig(ModConfig.Type.SERVER, RealmConfig.SPEC, "nusmp/nusmp-realms-server.toml");
         RealmService.register(NeoForge.EVENT_BUS);
-        RealmSelfTests.register();                                      // keys realm.*, expected by the server smoke test
+        RealmSelfTests.register();
+        com.newuniverse.nusmp.floordrops.FloorDrops.register(NeoForge.EVENT_BUS);   // 5.34.0: floor-type guardian drops                                      // keys realm.*, expected by the server smoke test
     }
 }
