@@ -1,5 +1,15 @@
 # Changelog
 
+## [5.37.0] — Grimoire spells no longer cost a huge slice of a big mana pool
+
+Owner (CurseForge, Moonslasher): "why am i spending 100 thousand mana for 20 damage".
+
+- CHANGED: a grimoire page's price was a percent of max magicule, so a huge pool paid enormous mana. The percent part is now capped at 2,000 magicule per page (the page's own floor, cover/leaf/canon multipliers, Mana Method and gear multipliers still apply on top).
+- NEW: server config `grimoireCostCap` (default 2000). 0 restores the old percentage price exactly.
+- COST: no new work per tick; one extra min() per cost query.
+- NOT DONE: the CurseForge asks for clearer progression and Genos (One Punch Man) are not in this release; they need a design pass.
+- HONEST: nothing seen in a game; no unit test (the cost reads Tensura's energy API, which cannot run in a plain test).
+
 ## [5.36.0] — Djinn Households: a Half Equip for members, the link, and steadier assimilation
 
 Owner: the Djinn households should have far more benefits and not be locked to the first form; a custom half equip like the anime. (I read "Gen households" as Djinn Households.)

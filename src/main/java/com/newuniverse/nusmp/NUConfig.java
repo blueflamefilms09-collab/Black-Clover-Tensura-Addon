@@ -33,7 +33,7 @@ public final class NUConfig {
 
     // DanMachi gods & magics
     public static final ModConfigSpec.DoubleValue DM_DAMAGE_MULT;
-    public static final ModConfigSpec.DoubleValue DM_COST_MULT;
+    public static final ModConfigSpec.DoubleValue DM_COST_MULT, GRIMOIRE_COST_CAP;
     public static final ModConfigSpec.DoubleValue DM_COOLDOWN_MULT;
 
     // Ultimate evolution
@@ -195,6 +195,8 @@ public final class NUConfig {
         LATE_GAME_CAP = b.comment("Late-game scaling: the largest factor (reached at baseline x 10,000 with the defaults). 1 = no scaling.").defineInRange("lateGameScalingCap", 6.0, 1.0, 100.0);
         GRIMOIRE_DAMAGE_MULT = b.comment("Grimoire spell damage multiplier (every page that hits through GrimoireBook.hurt), on top of the late-game scaling. 1.0 = the old damage.")
                 .defineInRange("grimoireDamageMultiplier", 1.75, 0.0, 10.0);
+        GRIMOIRE_COST_CAP = b.comment("Grimoire spell mana: the most the percent-of-pool part of one page's price can be, in magicule (a huge pool no longer pays 100,000 for a small spell; the page's own floor still applies). 0 = the old percentage price with no cap.")
+                .defineInRange("grimoireCostCap", 2000.0, 0.0, 1.0E9);
         LEAF_POWER = b.comment("Leaf power (docs/grimoire_leaf_power.md): the cover of a grimoire now changes its spell power a lot, like in the anime (a three-leaf is the baseline, a four-leaf is far stronger, a five-leaf far stronger again). false = the old covers, only 1.00 to 1.15.")
                 .define("leafPower", true);
         LEAF_FOUR = b.comment("Leaf power: spell power multiplier of the tier-4 covers (Four-Leaf, Double Spade, Two-Heart, Five-Sided Diamond). Three-leaf and the other tier-3 covers are x1.").defineInRange("leafPowerFour", 2.5, 1.0, 50.0);

@@ -127,6 +127,13 @@ public final class BalanceLaw {
         return Math.max(floor, EnergyHelper.getMaxMagicule(caster) * percent / 100.0) * NUConfig.DM_COST_MULT.get();
     }
 
+    /** The grimoire price: {@link #cost} but the percent part is capped at {@code cap} (never below the floor); cap <= 0 = the old price. */
+    public static double cappedCost(LivingEntity caster, double percent, double floor, double cap) {
+        double c = cost(caster, percent, floor);
+        if (cap <= 0 || !Double.isFinite(cap)) return c;
+        return Math.min(c, Math.max(floor, cap) * NUConfig.DM_COST_MULT.get());
+    }
+
     /**
      * Ultimate classes (master guide P1 #1): the price of an addon skill cast whose old flat price is {@code flat}, the {@link #cost} idea per cast: never below the flat price, and late game the
      * class's costPercent of max magicule for a cast of costReference (the others in proportion). A null class uses plainCostPercent / plainCostReference. The flat price already carries the
