@@ -45,6 +45,15 @@ public final class DjinnSelfTests {
 
     public static void register() {
         SelfTests.register("djinn.core_rebuild", DjinnSelfTests::coreRebuild);
+        SelfTests.register("djinn.core_rebuild.household", server -> {                                                         // 5.36.0: the household Half Equip and the link, through the real rules
+            var snap = new DjinnPhaseRules.Snapshot(DjinnPhaseRules.LESSER, false, true, false, 20, 0f, 1.0, 0L, 0L, 0L, 0L, false);
+            boolean half = DjinnPhaseRules.request(snap, DjinnPhaseRules.HALF, true) == DjinnPhaseRules.Verdict.OK;
+            boolean noFull = DjinnPhaseRules.request(new DjinnPhaseRules.Snapshot(DjinnPhaseRules.HALF, false, true, false, 20, 0f, 1.0, 0L, 0L, 0L, 0L, false), DjinnPhaseRules.FULL, true) == DjinnPhaseRules.Verdict.HOUSEHOLD_LIMIT;
+            boolean old = DjinnPhaseRules.request(snap, DjinnPhaseRules.HALF) == DjinnPhaseRules.Verdict.HOUSEHOLD_LIMIT;
+            boolean boons = HouseholdRules.linkBoons(DjinnPhaseRules.FULL).size() == 3 && HouseholdRules.linkBoons(DjinnPhaseRules.LESSER).isEmpty();
+            return half && noFull && old && boons ? SelfTests.Result.ok("a household member may rise to the Half Equip, never the Full; the old rule is intact; the link boons grow with the phase")
+                    : SelfTests.Result.fail("half=" + half + " noFull=" + noFull + " old=" + old + " boons=" + boons);
+        });
         SelfTests.register("djinn.look", server -> {                                                                        // 3.75.0: every element has its own theme and four mesh effects that exist
             java.util.Set<String> themes = new java.util.HashSet<>();
             for (Affinity a : Affinity.values()) {

@@ -52,4 +52,19 @@ public final class HouseholdRules {
 
     /** The ally's held-bonds mask for {@link #invite}: a dual link does not count the ally's own Djinn as "already carries a Djinn" (a Spirit or a Devil still does). */
     public static int allyMaskFor(int allyHeldMask, boolean dualLink) { return dualLink ? allyHeldMask & ~BondRules.DJINN : allyHeldMask; }
+
+    // ---------------------------------------------------------------- 5.36.0: the link
+    /** How near a member must be to the owner for the link and the steadying, in blocks. */
+    public static final double LINK_RADIUS = 48.0;
+
+    /**
+     * The boons the owner's Equip lends each household member within {@link #LINK_RADIUS}, by the owner's phase (1 Lesser, 2 Half, 3 Full, 4 Extreme): none for the Lesser Summon, Speed for the Half, plus
+     * Resistance and Regeneration for the Full, plus Strength for the Extreme Magic. Effect ids; the engine applies them for a few seconds at a time, level I.
+     */
+    public static List<String> linkBoons(int ownerPhase) {
+        if (ownerPhase >= DjinnPhaseRules.EXTREME) return List.of("minecraft:speed", "minecraft:resistance", "minecraft:regeneration", "minecraft:strength");
+        if (ownerPhase >= DjinnPhaseRules.FULL) return List.of("minecraft:speed", "minecraft:resistance", "minecraft:regeneration");
+        if (ownerPhase >= DjinnPhaseRules.HALF) return List.of("minecraft:speed");
+        return List.of();
+    }
 }

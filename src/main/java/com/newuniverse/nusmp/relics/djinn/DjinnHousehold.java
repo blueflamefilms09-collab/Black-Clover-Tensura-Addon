@@ -38,8 +38,8 @@ public final class DjinnHousehold {
         owner.sendSystemMessage(Component.literal("You offer " + ally.getName().getString() + " a fraction of " + d.displayName() + ". They have a minute to accept.").withColor(d.color()));
         Component accept = Component.literal(" [Accept] ").withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true)
                 .withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse djinn accept"))
-                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Take the Lesser Summon of " + d.displayName()))));
-        ally.sendSystemMessage(Component.literal(owner.getName().getString() + " offers you a fraction of " + d.fullName() + ": only the Lesser Summon, and it changes you the more you use it (it withdraws at "
+                .withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Take a share of " + d.displayName()))));
+        ally.sendSystemMessage(Component.literal(owner.getName().getString() + " offers you a fraction of " + d.fullName() + (HouseholdConfig.halfEquip() ? ": the Lesser Summon and a Half Equip, and the owner's Equips lift you while you stand near. It changes you the more you use it (it withdraws at " : ": only the Lesser Summon, and it changes you the more you use it (it withdraws at ")
                 + (int) DjinnPhaseRules.HOUSEHOLD_CAP + "% assimilation). While you hold it you cannot take a Spirit or a Devil.").withColor(d.color()).append(accept));
     }
 

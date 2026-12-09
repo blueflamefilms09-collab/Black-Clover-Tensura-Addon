@@ -1,5 +1,17 @@
 # Changelog
 
+## [5.36.0] — Djinn Households: a Half Equip for members, the link, and steadier assimilation
+
+Owner: the Djinn households should have far more benefits and not be locked to the first form; a custom half equip like the anime. (I read "Gen households" as Djinn Households.)
+
+- NEW: a household member (the ally a Djinn owner lends it to) may rise from the Lesser Summon to a HALF Equip of the lent Djinn: 45 seconds, the Djinn's Half skills, the element in their blows; it costs the Half Equip's Magoi and assimilates a little faster (0.30 per second, against 0.25 for the Lesser Summon). The Full Equip and Extreme Magic stay the owner's. No weapon is placed in a member's hands (the owner's weapon is the owner's).
+- NEW: the household link: while the owner is in a Half, Full or Extreme Equip, each member within 48 blocks (same dimension) is lifted: Speed in the Half; plus Resistance and Regeneration in the Full; plus Strength in the Extreme Magic.
+- NEW: steadying: a member's assimilation recedes four times faster while the owner is within 48 blocks.
+- NEW: server config `nusmp/nusmp-household-server.toml` (`halfEquip`, `link`, `steady`); each off restores the old behaviour exactly. The invitation text tells the ally what they get.
+- COST: once a second per owner in an Equip: at most 2 members, at most 4 effect applications each, no entities, no packets.
+- KEPT: the Lesser Summon, the owner's whole system, the household cap of two, the 50% withdrawal, the dark-Djinn refusal, the Belial/Zagan dual link.
+- NOT DONE (honest): no visible half-body armour for a member (a custom partial mesh needs Blender, which cannot run here; a member's Half shows the existing Half effects); nothing seen in a game.
+
 ## [5.35.0] — Grander realms (vanilla blocks only), an EP gate, and a richer Devil Awakening climb
 
 Owner: make the dimensions much bigger and better after the anime, vanilla blocks (glowstone, sea lanterns, trees), EP requirements to enter, and upgrade the double contract (forms and how mastery is earned). The "Gen 1st form" request was cut off mid-sentence and is NOT done.

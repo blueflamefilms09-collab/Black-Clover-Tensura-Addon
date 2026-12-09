@@ -135,7 +135,7 @@ public final class DjinnEngine {
         }
         if (s.owns() || s.lent()) {
             float a = s.assimilation();
-            if (a > 0f) s.setAssimilation(a - DjinnPhaseRules.assimilationDecayPerSecond(s.lent()) * 4f);
+            if (a > 0f) s.setAssimilation(a - DjinnPhaseRules.assimilationDecayPerSecond(s.lent(), s.lent() && HouseholdConfig.steady() && HouseholdLink.ownerNear(p, s)) * 4f);
             syncMark(p, s);
             cleanStale(p, s);
             sync(p, s, run(p), p.level().getGameTime(), false);
@@ -191,7 +191,7 @@ public final class DjinnEngine {
             }
             s.setActiveTicks(a);
         }
-        if (ph == DjinnPhaseRules.LESSER && now >= s.end()) {
+        if ((ph == DjinnPhaseRules.LESSER || (lent && ph == DjinnPhaseRules.HALF)) && now >= s.end()) {
             stepDown(p, s, DjinnPhaseRules.OFF, EndReason.VOLUNTARY);
             return;
         }
@@ -210,6 +210,7 @@ public final class DjinnEngine {
         List<String> skills = new ArrayList<>(DjinnSkills.forPhase(d.affinity(), Math.min(ph, DjinnPhaseRules.FULL)));
         if (dark) skills.addAll(DarkRules.skills(Math.min(ph, DjinnPhaseRules.FULL)));
         if (!skills.isEmpty()) com.newuniverse.nusmp.relics.Fx.lendSkills(p, DjinnSkills.LEASE_TICKS, skills.toArray(new String[0]));
+        if (!lent && ph >= DjinnPhaseRules.HALF && HouseholdConfig.link()) HouseholdLink.pulse(p, d, ph);
         DarkDjinn.second(p, s, ph);
         sync(p, s, r, now, true);
     }
@@ -329,7 +330,7 @@ public final class DjinnEngine {
         if (target < s.phase()) { stepDown(p, s, target, EndReason.VOLUNTARY); return true; }
         if (target == s.phase()) return true;
         if (!admin && !com.newuniverse.nusmp.attune.AttuneGate.djinn(p, s.active())) return false;           // 3.95.0: the equip limit (stepping down is never stopped)
-        Verdict v = admin ? adminVerdict(s, target) : DjinnPhaseRules.request(snapshot(p, s, now), target);
+        Verdict v = admin ? adminVerdict(s, target) : DjinnPhaseRules.request(snapshot(p, s, now), target, HouseholdConfig.halfEquip());
         if (v != Verdict.OK) { refuse(p, s, v, target); return false; }
         enter(p, s, r, target, now, admin);
         return true;
@@ -337,7 +338,7 @@ public final class DjinnEngine {
 
     private static Verdict adminVerdict(DjinnState s, int target) {
         if (s.active() == null) return Verdict.NOT_BOUND;
-        if (s.lent() && target > DjinnPhaseRules.LESSER) return Verdict.HOUSEHOLD_LIMIT;
+        if (s.lent() && target > DjinnPhaseRules.LESSER && !(HouseholdConfig.halfEquip() && target == DjinnPhaseRules.HALF)) return Verdict.HOUSEHOLD_LIMIT;
         if (target == DjinnPhaseRules.EXTREME && s.phase() != DjinnPhaseRules.FULL) return Verdict.NOT_IN_FULL;
         if (target > s.phase() + 1) return Verdict.ORDER;
         return Verdict.OK;
@@ -365,7 +366,7 @@ public final class DjinnEngine {
                     + (target == DjinnPhaseRules.EXTREME ? DarkRules.extremeTrustNeeded(DjinnPhaseRules.EXTREME_TRUST, DarkDjinn.active(s)) : DjinnPhaseRules.FULL_TRUST) + ". Use its power in Half Equip to earn it.";
             case NEED_MAGOI -> "Your Magoi is too low: " + (int) Math.ceil(DjinnPhaseRules.requiredFraction(target) * 100) + "% of the bar is needed.";
             case ASSIMILATED -> s.lent() ? "The Djinn has taken half of you. Rest until it recedes." : "The Djinn has too much of you. Rest until it recedes.";
-            case HOUSEHOLD_LIMIT -> "A borrowed Djinn gives you only the Lesser Summon.";
+            case HOUSEHOLD_LIMIT -> HouseholdConfig.halfEquip() ? "A borrowed Djinn gives you the Lesser Summon and the Half Equip, not the Full." : "A borrowed Djinn gives you only the Lesser Summon.";
             default -> "Not now.";
         };
         p.displayClientMessage(Component.literal(m).withStyle(ChatFormatting.GRAY), true);
@@ -399,11 +400,11 @@ public final class DjinnEngine {
             }
             case DjinnPhaseRules.HALF -> {
                 s.setPhase(DjinnPhaseRules.HALF);
-                s.setSpan(now, 0);
+                s.setSpan(now, s.lent() ? now + DjinnPhaseRules.HOUSEHOLD_HALF_TICKS : 0);
                 DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
                 l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2f, 1.4f);
                 p.displayClientMessage(Component.literal("Djinn Weapon: " + d.displayName() + "'s " + d.affinity().label.toLowerCase() + " is in your blows. " + d.trait().blurb()).withColor(d.color()), true);
-                com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the real temporary weapon (relics.djinn.weapon): the displaced item is kept safe
+                if (!s.lent()) com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the real temporary weapon (relics.djinn.weapon): the displaced item is kept safe (a household member's Half has no weapon, only the element in the blows)
             }
             case DjinnPhaseRules.FULL -> {
                 s.setPhase(DjinnPhaseRules.FULL);

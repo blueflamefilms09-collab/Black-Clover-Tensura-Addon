@@ -90,11 +90,14 @@ public final class DjinnPhaseRules {
                            long now, long lockoutUntil, long lesserReadyAt, long extremeReadyAt, boolean creative) {}
 
     /** Can the player go from their phase to {@code target} (0 = off, 4 = Extreme Magic)? Stepping down is always allowed. */
-    public static Verdict request(Snapshot s, int target) {
+    public static Verdict request(Snapshot s, int target) { return request(s, target, false); }
+
+    /** {@code householdHalf}: a household member may also rise to the HALF Equip (5.36.0, setting {@code household.halfEquip}); the Full Equip and Extreme Magic stay the owner's. */
+    public static Verdict request(Snapshot s, int target, boolean householdHalf) {
         if (target <= OFF || target <= s.phase()) return Verdict.OK;       // stepping down, or staying, is always allowed
         if (!s.bound() && !s.household()) return Verdict.NOT_BOUND;
         if (s.household()) {
-            if (target > LESSER) return Verdict.HOUSEHOLD_LIMIT;
+            if (target > LESSER && !(householdHalf && target == HALF)) return Verdict.HOUSEHOLD_LIMIT;
             if (s.assimilation() >= HOUSEHOLD_CAP) return Verdict.ASSIMILATED;
         } else if (!s.vesselOn()) {
             return Verdict.NO_VESSEL;
@@ -192,7 +195,7 @@ public final class DjinnPhaseRules {
     // ---------------------------------------------------------------- assimilation
     /** Assimilation gained per second of use. A household member's Lesser Summon bites hard: ten summons reach the cap. */
     public static float assimilationPerSecond(int phase, boolean household) {
-        if (household) return phase >= LESSER ? 0.25f : 0f;
+        if (household) return phase >= HALF ? 0.30f : phase >= LESSER ? 0.25f : 0f;                // 5.36.0: a member's Half bites a little harder than the Lesser Summon
         return switch (phase) {
             case LESSER -> 0.01f;
             case HALF -> 0.03f;
@@ -203,6 +206,12 @@ public final class DjinnPhaseRules {
 
     /** Assimilation lost per second while resting (phase 0). */
     public static float assimilationDecayPerSecond(boolean household) { return household ? 0.005f : 0.004f; }
+
+    /** 5.36.0: a household member recovers four times faster while the owner is near (setting {@code household.steady}). */
+    public static float assimilationDecayPerSecond(boolean household, boolean ownerNear) { return household && ownerNear ? 0.02f : assimilationDecayPerSecond(household); }
+
+    /** How long a household member's Half Equip lasts: 45 s. */
+    public static final int HOUSEHOLD_HALF_TICKS = 900;
 
     /** Extra assimilation one Extreme Magic costs. */
     public static final float EXTREME_ASSIMILATION = 2.0f;
