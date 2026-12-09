@@ -25,7 +25,7 @@ public final class GokuBossConfig {
     public static final double DEFAULT_EP_WEIGHT = 0.6, DEFAULT_EP_CAP = 8.0, DEFAULT_PER_PLAYER_BONUS = 0.35, DEFAULT_MAX_HIT = 0.30, DEFAULT_DODGE_CAP = 0.35;
     /** 4.102.0: his OWN Tensura Existence Points climb from {@code epStart} in Base to {@code epEnd} in his last form (docs/boss_vfx_goku_kakashi_sinbad.md). */
     public static final ModConfigSpec.BooleanValue EP_LADDER, EP_TAME;
-    public static final ModConfigSpec.DoubleValue EP_START, EP_END, EP_CEILING, EP_MAX_CLIMB, EP_PLAYER_SHARE, FORM_FLOOR, TRUE_SHARE, SPIRIT_SHARE;
+    public static final ModConfigSpec.DoubleValue EP_START, EP_END, EP_CEILING, EP_MAX_CLIMB, EP_PLAYER_SHARE, EP_REWARD_CAP, FORM_FLOOR, TRUE_SHARE, SPIRIT_SHARE;
     public static final ModConfigSpec.BooleanValue SPLIT_DAMAGE, COUNTER_EFFECTS, COUNTER_FLARE;
     /** 4.107.0: stronger Goku, guaranteed true damage and the new VFX. */
     public static final ModConfigSpec.BooleanValue POWER_UP, TRUE_GUARANTEE, TRUE_FEEDBACK, FX_RICH, KI_VFX, MAHORAGA_ADAPT;
@@ -56,6 +56,8 @@ public final class GokuBossConfig {
         EP_MAX_CLIMB = b.comment("4.104.0: the most his EP can multiply from Base to his last form (10x). Counts only with epTame.").defineInRange("epMaxClimb", DEFAULT_EP_CLIMB, 1.0, 1000.0);
         EP_PLAYER_SHARE = b.comment("4.102.0: his EP never falls below this share of the strongest player's EP near him (0.01 = one hundredth). The ladder above is the floor and this only raises it; 0 = off.")
                 .defineInRange("epPlayerShare", DEFAULT_EP_PLAYER_SHARE, 0.0, 10.0);
+        EP_REWARD_CAP = b.comment("5.40.0: the most base EP a player can gain from beating him (Tensura paid about 600 million because his own EP is so high). Watched for 10 seconds after his death; 0 = Tensura's own payout, no limit.")
+                .defineInRange("epRewardCap", 500_000.0, 0.0, 1.0e18);
         FORM_FLOOR = b.comment("4.102.0: with formBars, the share of his health he is held at when a form's bar runs out: he cannot be hurt below it, powers up into the next form and comes back with a full bar (0.01 = 1%; 0 = the old 1 health).")
                 .defineInRange("formFloor", GokuLadder.DEFAULT_FLOOR, 0.0, 0.5);
         SMART_FORMS = b.comment("4.102.0: he reads the strongest player near him; against a player far above his own EP he may skip forms when he changes instead of going in order. False = always the next form.")
@@ -258,6 +260,8 @@ public final class GokuBossConfig {
     public static double epMaxClimb() { return get(EP_MAX_CLIMB); }
 
     public static double epPlayerShare() { return get(EP_PLAYER_SHARE); }
+    /** 5.40.0: the most EP a player can gain from his death (0 = no limit). */
+    public static double epRewardCap() { return get(EP_REWARD_CAP); }
 
     public static double formFloor() { return get(FORM_FLOOR); }
 

@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.40.0] — Goku: a sane EP reward and real drops
+
+Owner: beating Goku gave about 600 million EP, and his drops were poor.
+
+- FIXED: the EP. Goku carries 1 to 100 billion EP and Tensura pays a killer out of the victim's EP. The mod now remembers the base EP of each player who was fighting him when he dies, and for the next 10 seconds sets back anyone whose base EP rose by more than 500,000 (to what they had plus 500,000). New server setting `goku_boss.epRewardCap` (default 500000; 0 = Tensura's own payout, as before). Goku's own EP and his fight are not changed.
+- REPLACED (drops, boss_signature/goku_boss.json): Magic Stones 24 to 48 (was 12 to 24), gold coins 6 to 12, netherite ingots 1 to 3 (90%), a Nether Star (50%), enchanted golden apples 1 to 2 (50%), a Totem of Undying (30%); the boon is Strength II, Speed II, Regeneration II, Resistance II for 20 minutes; the Ruyi Power Pole echo chance for the other fighters 35% (was 20%). The old diamonds, scrap and golden carrots are no longer in the table. KEPT: the Ruyi Power Pole one-of-one, his Magic Stones, gold coins and Half Senzu Bean Charm from his own death code.
+- COST: nothing unless he dies; then at most 16 players, one EP read each every 10 ticks for 10 seconds.
+- HONEST: I did not run Tensura, so the exact way it pays (at once or later) is covered by the 10 second watch, not observed; EP gained from other sources in those 10 seconds is also held to the cap; only base EP is limited, not magicule or other rewards.
+
 ## [5.39.0] — The Hidden Sea Temple becomes the Seabed Temple
 
 Owner: the sealed sea temple should be based on the Seabed Temple of Black Clover (Grand Magic Zone under the sea, Gifso, Leviathan, the maze).

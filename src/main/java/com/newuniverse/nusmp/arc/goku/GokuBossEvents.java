@@ -21,6 +21,8 @@ public final class GokuBossEvents {
         bus.addListener(GokuBossEvents::onDimension);
         bus.addListener(GokuBossEvents::onStopping);
         bus.addListener(GokuBossEvents::onServerTick);
+        bus.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, GokuEpReward::onBossDeath);      // 5.40.0: the EP a kill may pay is limited (goku_boss.epRewardCap)
+        bus.addListener(GokuEpReward::onTick);
     }
 
     static void forget(ServerPlayer p) {
@@ -41,7 +43,7 @@ public final class GokuBossEvents {
 
     static void onDimension(PlayerEvent.PlayerChangedDimensionEvent e) { if (e.getEntity() instanceof ServerPlayer p) forget(p); }
 
-    static void onStopping(ServerStoppingEvent e) { GokuBoss.clearLive(); }
+    static void onStopping(ServerStoppingEvent e) { GokuBoss.clearLive(); GokuEpReward.clear(); }
 
     /** Goku Omega's autonomous training: once per in-game hour, one modulus per tick and then plain arithmetic on one saved record (no entity, no chunk, no player). */
     static void onServerTick(ServerTickEvent.Post e) {
