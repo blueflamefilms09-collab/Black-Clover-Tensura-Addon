@@ -1,0 +1,22 @@
+package com.newuniverse.nusmp.realm;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
+
+/** Why (5.33.0): the single entry point of the realm gates, called once from the mod constructor on both sides, before {@code NUItems.ITEMS.register}. */
+public final class RealmSystem {
+    private RealmSystem() {}
+
+    private static boolean done;
+
+    public static synchronized void init(IEventBus modBus, ModContainer container) {
+        if (done) return;
+        done = true;
+        RealmItems.init();
+        container.registerConfig(ModConfig.Type.SERVER, RealmConfig.SPEC, "nusmp/nusmp-realms-server.toml");
+        RealmService.register(NeoForge.EVENT_BUS);
+        RealmSelfTests.register();                                      // keys realm.*, expected by the server smoke test
+    }
+}

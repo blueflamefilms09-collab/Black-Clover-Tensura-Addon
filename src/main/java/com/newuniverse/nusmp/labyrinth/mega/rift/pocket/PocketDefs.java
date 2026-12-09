@@ -100,6 +100,15 @@ public final class PocketDefs extends SimpleJsonResourceReloadListener {
     /** The boss profile of a pocket (the Guardian's reader's record), or null. */
     public static DndProfile boss(PocketDef d) { return d == null ? null : loaded.bosses().get(d.boss()); }
 
+    /** 5.33.0: a boss profile by its file id ({@code bosses/<id>.json}), for a boss that stands outside a pocket (the Witch Queen of the realms), or null. */
+    public static DndProfile bossProfile(String id) { return id == null ? null : loaded.bosses().get(id); }
+
+    /** 5.33.0: the mega extras of a boss profile by its file id ({@link PocketBossExtra#NONE} when it has none). */
+    public static PocketBossExtra bossExtra(String id) {
+        PocketBossExtra x = id == null ? null : loaded.extras().get(id);
+        return x == null ? PocketBossExtra.NONE : x;
+    }
+
     public static PocketBossExtra extra(PocketDef d) {
         PocketBossExtra x = d == null ? null : loaded.extras().get(d.boss());
         return x == null ? PocketBossExtra.NONE : x;

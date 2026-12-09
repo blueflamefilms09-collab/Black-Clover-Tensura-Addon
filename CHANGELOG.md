@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.33.0] — Realm Gates: the Witches' Forest and the Hidden Sea Temple, reached by tears and by gates you build
+
+Owner: "finish the things the quests need, like the witches' village and the Hidden Sea Temple, by making new dimensions players make portals to or find little rifts to in said biomes".
+
+- NEW (all of it; nothing like it existed, the quest book had only placeholder quests for Arc 6 and Arc 7): two permanent dimensions, `anime_multiverse:witches_forest` (an endless dark-forest dusk) and `anime_multiverse:sea_temple` (a deep ocean). The first player to enter builds the place once: a witch village (plaza and cauldron, five huts, the Queen's hall, loot chests that are filled once and never refilled) and a sunken temple (platform, walls with four gates, pillars, sea lanterns, a lair with three chests). Origin found by sampling the generator's height (no chunk loaded for the search), build is one-off and bounded (60,000 blocks at most, about 20 chunks).
+- NEW: little TEARS: every player in a forest or ocean of the Overworld gets one roll per 3 minutes (35%, setting `tearChance`) to open a shimmering tear 10 to 22 blocks away that leads to the matching realm and closes after 5 minutes; at most 24 tears on a server, none within 48 blocks of another. Stepping into one carries you through; every realm has a pad that carries you home.
+- NEW: GATES you make: Witch Gate Sigil (ender pearl, moss block, fermented spider eye, amethyst shard) and Tide Gate Sigil (ender pearl, prismarine crystals, nautilus shell, amethyst shard). Touch the middle block of a ring of eight dark oak logs (Witches) or prismarine bricks (Sea) and a gate opens above it for 10 minutes for anyone.
+- NEW: the Witch Queen (a boss file on the Labyrinth Guardian's existing fight: phases, legendary and lair actions, the 5.31.0 moves; wears the existing `lich` look until a body of her own is modelled) and the Spawn of Charybdis (the existing boss, home again after the old dungeon went away) stand in their realms, one at a time, standing again an hour after they fell (`bossRespawnMinutes`). Their deaths grant the quest book's `future/witches_forest_boss` and `future/underwater_temple_boss` advancements for the players inside.
+- NEW: `/multiverse realm status|enter|home|tear|boss` (the last four for operators); the sea gives Water Breathing while you are inside; server config `nusmp/nusmp-realms-server.toml` (`enabled`, `tears`, `tearChance`, `buildOnEntry`, `bossRespawnMinutes`).
+- KEPT: every old dimension, rift, pocket, boss and quest; the Mega-Dungeon and the pocket tombs are untouched. The only edits to old files are additions (two getters in `PocketDefs`, one command node, two names in `DimensionAudit`, one creative-tab line).
+- COST (worst case): per second at most 24 tears with one particle burst each and one distance check per tear and player; one roll per player per 3 minutes; one boss check per realm per 5 seconds, only while somebody is inside; one build per realm per world; no packet of its own, no per-tick work.
+- TESTS: `RealmRulesTest` (caps, ring, spiral, plan bounds, files, server-only scan), smoke keys `realm.dims`, `realm.plans`, `realm.origin`; `DimensionAuditTest` list extended.
+- NOT SEEN IN A GAME. Honest caveats: the dimensions use vanilla terrain (overworld noise, one fixed biome), so vanilla structures (woodland mansions in the forest, monuments in the sea) can appear there too; the village and temple geometry is checked by tests, not by eye; no new 3D body models were made (Blender and Blockbench are not installed in the build session); the Witch Queen shares a look with the Lich; Rouge the cat and the arcs' talking NPCs are not placed yet.
+
 ## [5.32.0] — `/unattune`: players can let go of their attuned relics and powers
 
 Owner: "add a way for players to unattune to weapons and relics and stuff".

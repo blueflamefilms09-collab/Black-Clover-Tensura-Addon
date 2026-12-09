@@ -64,6 +64,7 @@ public final class NUCreativeTab {
                 for (var egg : com.newuniverse.nusmp.entity.zogratis.ZogratisEntities.spawnEggs()) o.apply(G.EGGS).accept(egg.get());      // 1.20.0: the Zogratis bosses
                 for (var ai : com.newuniverse.nusmp.arena.ArenaSystem.creativeItems()) o.apply(G.MISC).accept(ai.get());                  // 1.46.0: the Hourglass of the Final Hour and the Return Sigil
                 for (var ai : com.newuniverse.nusmp.arc.world.ArcWorldItems.creativeItems()) o.apply(G.MISC).accept(ai.get());            // 1.61.0: the Chronicle Sigil
+                for (var ai : com.newuniverse.nusmp.realm.RealmItems.creativeItems()) o.apply(G.MISC).accept(ai.get());                    // 5.33.0: the Gate Sigils
                 for (net.minecraft.world.item.ItemStack st : com.newuniverse.nusmp.skilltree.SkillBookSystem.creativeItems()) o.apply(G.MISC).accept(st);     // 1.96.0: one Skill Book per unique skill
                 o.apply(G.WEAPONS).accept(com.newuniverse.nusmp.shishou.ShishouItems.creativeStack());                                      // Shishou: a bare stack; it becomes the sword only when no Shishou exists, else it dissolves (the one-per-world cap)
                 o.apply(G.WEAPONS).accept(com.newuniverse.nusmp.greed.GreedItems.creativeStack());                                         // the Black Sword Greed: a bare stack; it becomes THE sword only when none exists (the 1-of-1 rule), else it dissolves
