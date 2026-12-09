@@ -1,5 +1,10 @@
 # Changelog
 
+## [5.40.1] — Fix: the START HERE wiki entry clashed with the Quick Start entry
+
+- FIXED: the 5.38.0 wiki entry "START HERE: your road through the mod" had the same order (-1) as the existing Quick Start entry, which failed the build test (so 5.38.0 to 5.40.0 never produced a release). It is now order -2 (first). Nothing else changed; 5.39.0 (Seabed Temple) and 5.40.0 (Goku EP and drops) ship in this release.
+- KEPT: the Quick Start entry.
+
 ## [5.40.0] — Goku: a sane EP reward and real drops
 
 Owner: beating Goku gave about 600 million EP, and his drops were poor.
