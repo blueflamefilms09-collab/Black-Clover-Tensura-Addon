@@ -54,7 +54,7 @@ public final class WitchQueenFight {
         // the Crow Flock: a shield of feathers that takes the first blows, renewed every six seconds
         if (now >= s.shieldAt && !q.hasEffect(MobEffects.ABSORPTION)) {
             q.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 140, 3, true, false));
-            lvl.sendParticles(ParticleTypes.LARGE_SMOKE, q.getX(), q.getY() + 1.5, q.getZ(), 14, 1.2, 0.8, 1.2, 0.02);
+            lvl.sendParticles(Fx.options(FxThemes.WORLD, FxOld.LARGE_SMOKE), q.getX(), q.getY() + 1.5, q.getZ(), 14, 1.2, 0.8, 1.2, 0.02);
             s.shieldAt = now + WitchFightRules.SHIELD_GAP_TICKS;
         }
         double ratio = q.getHealth() / Math.max(1f, q.getMaxHealth());
@@ -106,7 +106,7 @@ public final class WitchQueenFight {
                     hurt(q, p, WitchFightRules.SCYTHE);
                     p.addEffect(new MobEffectInstance(MobEffects.WITHER, 80, 0));
                 }
-                lvl.sendParticles(ParticleTypes.SWEEP_ATTACK, s.ax + s.dx * 2.5, q.getY() + 1.2, s.az + s.dz * 2.5, 3, 0.8, 0.2, 0.8, 0);
+                lvl.sendParticles(Fx.options(FxThemes.WORLD, FxOld.SWEEP_ATTACK), s.ax + s.dx * 2.5, q.getY() + 1.2, s.az + s.dz * 2.5, 3, 0.8, 0.2, 0.8, 0);
             }
             case SCAFFOLD -> {
                 for (ServerPlayer p : foes) {
