@@ -132,7 +132,7 @@ public final class WitchQueenFight {
     }
 
     private static void release(ServerLevel lvl, LabyrinthGuardianEntity q, List<ServerPlayer> foes) {
-        ring(lvl, ParticleTypes.END_ROD, q.getX(), q.getY(), q.getZ(), WitchFightRules.RELEASE_RADIUS, 36);
+        ring(lvl, ParticleTypes.CRIMSON_SPORE, q.getX(), q.getY(), q.getZ(), WitchFightRules.RELEASE_RADIUS, 36);
         for (ServerPlayer p : foes) {
             if (p.distanceToSqr(q) > WitchFightRules.RELEASE_RADIUS * WitchFightRules.RELEASE_RADIUS) continue;
             hurt(q, p, WitchFightRules.RELEASE);

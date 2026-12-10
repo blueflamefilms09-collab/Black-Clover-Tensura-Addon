@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.44.1] — Fix: 5.44.0 build (dialogue numbering, banned particle)
+
+FIX: Gifso's dialogue keys renumbered in file order (the numbering test); the Witch Queen's Mana Release ring no longer uses the codemod-banned END_ROD particle. 5.44.0 itself never released; everything in it ships here.
+
 ## [5.44.0] — Temple Battle Royale and the Witch Queen's blood fight
 
 NEW

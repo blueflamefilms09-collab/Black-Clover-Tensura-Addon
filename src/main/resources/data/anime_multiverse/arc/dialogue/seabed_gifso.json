@@ -29,17 +29,17 @@
       },
       {
         "text": "Want to play my Battle Royale? Say /multiverse realm game and anyone nearby can join. Beat the priest in your arena and the prize is yours.",
-        "key": "arc.dialogue.seabed_gifso.8"
+        "key": "arc.dialogue.seabed_gifso.6"
       }
     ],
     "farewell": [
       {
         "text": "Ho ho, come back and play again!",
-        "key": "arc.dialogue.seabed_gifso.6"
+        "key": "arc.dialogue.seabed_gifso.7"
       },
       {
         "text": "Mind the currents on your way home.",
-        "key": "arc.dialogue.seabed_gifso.7"
+        "key": "arc.dialogue.seabed_gifso.8"
       }
     ]
   }
