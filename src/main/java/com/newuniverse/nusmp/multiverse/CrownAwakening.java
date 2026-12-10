@@ -38,7 +38,8 @@ public final class CrownAwakening {
     static double multiplier() {
         try {
             var c = TensuraRace.BASE_CONFIG;
-            return Math.max(c.Hero.epMultiplierHero, c.DemonLord.epMultiplierDemonLord);
+            double m = Math.max(c.Hero.epMultiplierHero, c.DemonLord.epMultiplierDemonLord);
+            return MultiverseConfig.wkRework() ? Math.min(m, MultiverseConfig.wkEpMult()) : m;      // 5.41.0: the crown no longer copies a hero's / demon lord's huge multiplier
         } catch (RuntimeException | LinkageError e) {
             return 1.0;
         }
@@ -46,7 +47,22 @@ public final class CrownAwakening {
 
     public static void apply(ServerPlayer p) {
         CompoundTag d = data(p);
-        if (d.getDouble("Mult") > 1.0) return;                                        // already awakened by the crown
+        double had = d.getDouble("Mult");
+        if (had > 1.0) {
+            double cap = MultiverseConfig.wkRework() ? Math.max(1.0, MultiverseConfig.wkEpMult()) : had;
+            if (had > cap) {                                                          // 5.41.0: a holder crowned before the rework is brought down to the cap, once
+                scale(p, TensuraAttributes.MAX_AURA, cap / had);
+                scale(p, TensuraAttributes.MAX_MAGICULE, cap / had);
+                var ex2 = TensuraStorages.getExistenceFrom(p);
+                if (ex2 != null) {
+                    ex2.setAura(Math.min(ex2.getAura(), EnergyHelper.getMaxAura(p)));
+                    ex2.setMagicule(Math.min(ex2.getMagicule(), EnergyHelper.getMaxMagicule(p)));
+                    ex2.markDirty();
+                }
+                d.putDouble("Mult", cap);
+            }
+            return;                                                                    // already awakened by the crown
+        }
         double m = multiplier();
         if (m > 1.0) {
             scale(p, TensuraAttributes.MAX_AURA, m);

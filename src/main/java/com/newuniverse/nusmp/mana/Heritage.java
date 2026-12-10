@@ -215,6 +215,9 @@ public final class Heritage {
 
     /** The Wizard King's awakening: a leap in body, the way a true hero's or a demon lord's awakening is. */
     private static List<Mod> crownMods() {
+        if (com.newuniverse.nusmp.multiverse.MultiverseConfig.wkRework())                       // 5.41.0: a little stronger than before
+            return List.of(add(Attributes.MAX_HEALTH, 30), add(Attributes.ARMOR, 6), add(Attributes.ARMOR_TOUGHNESS, 3), pct(Attributes.ATTACK_DAMAGE, 0.25),
+                    pct(Attributes.MOVEMENT_SPEED, 0.12), add(Attributes.KNOCKBACK_RESISTANCE, 0.4), add(Attributes.LUCK, 3));
         return List.of(add(Attributes.MAX_HEALTH, 20), add(Attributes.ARMOR, 4), add(Attributes.ARMOR_TOUGHNESS, 2), pct(Attributes.ATTACK_DAMAGE, 0.15),
                 pct(Attributes.MOVEMENT_SPEED, 0.10), add(Attributes.KNOCKBACK_RESISTANCE, 0.3), add(Attributes.LUCK, 2));
     }

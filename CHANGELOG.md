@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.41.0] — Wizard King rework: no more hundreds of millions of EP, a bit stronger
+
+Owner: the Wizard King should not give 200,000,000 EP, but should be buffed a bit.
+
+- FIXED: the crown's EP. It multiplied the holder's Max Aura and Max Magicule base by the larger of Tensura's hero / demon lord multipliers, which is huge. It is now capped at `wizardKingEpMultiplier` (default 1.5, so +50%; Tensura's own multiplier is used if smaller). A holder crowned before this release is brought down to the cap once (checked every 10 seconds, one stored number). The awakening evolution of the race (done once) is unchanged.
+- BUFFED (a little): +30 max health (was 20), +6 armor (4), +3 toughness (2), +25% attack (15%), +12% speed (10%), 0.4 knockback resistance (0.3), +3 luck (2); Saint Stage spells 30% cheaper (20%) and 40% stronger (25%); the passive damage cut is 15% (10%); every skill cooldown is 25% shorter.
+- NEW: server setting `wizardKingRework` (default on; off = the old crown exactly, old EP multiplier included) in the multiverse config, and `wizardKingEpMultiplier`.
+- KEPT: how the crown is won (Grand Magic Knight, net stars, one holder), the five abilities, the self-refilling mana, losing the crown.
+- COST: one NBT read every 10 seconds on the holder; nothing for anyone else.
+- HONEST: not run in a game; no unit test (the multiplier reads Tensura's race config); EP that the crown already gave stays in the world only until the next check lowers it, but the race evolution's own EP gain cannot be undone and is not touched.
+
 ## [5.40.1] — Fix: the START HERE wiki entry clashed with the Quick Start entry
 
 - FIXED: the 5.38.0 wiki entry "START HERE: your road through the mod" had the same order (-1) as the existing Quick Start entry, which failed the build test (so 5.38.0 to 5.40.0 never produced a release). It is now order -2 (first). Nothing else changed; 5.39.0 (Seabed Temple) and 5.40.0 (Goku EP and drops) ship in this release.

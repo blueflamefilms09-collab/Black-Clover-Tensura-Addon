@@ -42,6 +42,9 @@ public final class MultiverseConfig {
     public static final ModConfigSpec.DoubleValue SPIRIT_PHYSICAL_REDUCTION;
     public static final ModConfigSpec.BooleanValue SPIRIT_FALL_IMMUNE;
     public static final ModConfigSpec.BooleanValue LETHAL_EXHAUSTION, CHOOSE_MAGIC, WIZARD_MODE, SUMMONS_NEED_BOTH, ALL_MAGICS, LONG_QUESTIONNAIRE;
+    /** 5.41.0: the Wizard King rework (a tamed EP boost and a small buff). */
+    public static final ModConfigSpec.BooleanValue WK_REWORK;
+    public static final ModConfigSpec.DoubleValue WK_EP_MULT;
     public static final ModConfigSpec.IntValue SUMMONS_MIN_LEVEL, SUMMONS_MIN_MINUTES, WK_MIN_STARS, GRIMOIRE_MIN_EP, ANSWER_LIMIT_MINUTES;
     public static final ModConfigSpec.DoubleValue DUAL_ATTRIBUTE_CHANCE;
 
@@ -153,6 +156,10 @@ public final class MultiverseConfig {
         SUMMONS_MIN_MINUTES = b.comment("Minutes of play time (the mage's age) that earn the summons (0 = ignore age).").defineInRange("minMinutes", 30, 0, 100000);
         SUMMONS_NEED_BOTH = b.comment("true = both the level and the age are needed; false = either one is enough. With both set to 0 the summons comes at once.").define("needBoth", false);
         WK_MIN_STARS = b.comment("Net stars a Grand Magic Knight needs to stand for the Wizard King's crown (one holder on the server; more stars than the holder takes it).").defineInRange("wizardKingMinStars", 100, 0, 100000);
+        WK_REWORK = b.comment("5.41.0: the reworked Wizard King: the crown's EP boost is capped at wizardKingEpMultiplier (it used to copy Tensura's hero / demon lord multiplier and gave hundreds of millions of EP) and the crown is a little stronger (more health, armour, attack, speed, spell power, damage reduction and shorter skill cooldowns). false = the old crown exactly.")
+                .define("wizardKingRework", true);
+        WK_EP_MULT = b.comment("5.41.0: with wizardKingRework, the most the crown multiplies the holder's Max Aura and Max Magicule base by (1.5 = +50%). Tensura's own awakening multiplier is used if it is smaller.")
+                .defineInRange("wizardKingEpMultiplier", 1.5, 1.0, 1000.0);
         DUAL_ATTRIBUTE_CHANCE = b.comment("When two magic attributes are nearly tied in the questionnaire, the chance the mage gets both (a second grimoire).").defineInRange("dualAttributeChance", 0.5, 0.0, 1.0);
         b.pop();
         SPEC = b.build();
@@ -161,6 +168,11 @@ public final class MultiverseConfig {
     private MultiverseConfig() {}
 
     /** Config values can be read before the server config loads (e.g. on a client); fall back to the default then. */
+    /** 5.41.0: the Wizard King rework switch and EP cap (defaults while the spec is not loaded). */
+    public static boolean wkRework() { return get(WK_REWORK); }
+
+    public static double wkEpMult() { return get(WK_EP_MULT); }
+
     public static <T> T get(ModConfigSpec.ConfigValue<T> v) {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }

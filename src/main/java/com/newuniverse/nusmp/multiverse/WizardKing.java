@@ -152,6 +152,7 @@ public final class WizardKing {
         boolean king = isKing(p);
         boolean hasSkill = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.WIZARD_KING.getId()).isPresent();
         if (king && (!hasSkill || MultiverseProfile.rank(p) != KnightRank.WIZARD_KING)) crown(p);
+        else if (king) CrownAwakening.apply(p);                                   // 5.41.0: brings a pre-rework holder's boost down to the cap (one NBT read every 10 s otherwise)
         else if (!king && (hasSkill || MultiverseProfile.rank(p) == KnightRank.WIZARD_KING)) demote(p);
     }
 }

@@ -106,7 +106,7 @@ public final class ManaLaw {
     // ---------------------------------------------------------------- the numbers every spell passes through
     /** Multiplies a grimoire spell's mana cost. */
     public static double costMult(ServerPlayer p) {
-        double c = stage(p).cost() * affinity(p).cost * Heritage.costMult(p) * Signature.cost(p) * com.newuniverse.nusmp.dungeon.MealBuffs.cost(p) * (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p) ? 0.8 : 1.0);
+        double c = stage(p).cost() * affinity(p).cost * Heritage.costMult(p) * Signature.cost(p) * com.newuniverse.nusmp.dungeon.MealBuffs.cost(p) * (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p) ? (com.newuniverse.nusmp.multiverse.MultiverseConfig.wkRework() ? 0.7 : 0.8) : 1.0);
         c *= com.newuniverse.nusmp.mana.zone.ManaZoneManager.costMult(p);                    // 1.99.0: cheaper inside an open Mana Zone, dearer while exhausted after one
         if (negativeActive(p)) c *= 0.7;
         return c;
@@ -118,7 +118,7 @@ public final class ManaLaw {
     /** Multiplies the damage of a spell. */
     public static double powerMult(LivingEntity e) {
         if (!(e instanceof ServerPlayer p)) return 1.0;
-        double m = stage(p).power() * Heritage.powerMult(p) * Signature.power(p) * com.newuniverse.nusmp.dungeon.MealBuffs.power(p) * (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p) ? 1.25 : 1.0);
+        double m = stage(p).power() * Heritage.powerMult(p) * Signature.power(p) * com.newuniverse.nusmp.dungeon.MealBuffs.power(p) * (com.newuniverse.nusmp.multiverse.WizardKing.isKing(p) ? (com.newuniverse.nusmp.multiverse.MultiverseConfig.wkRework() ? 1.4 : 1.25) : 1.0);
         if (zoneActive(p)) m *= com.newuniverse.nusmp.mana.zone.ManaZoneManager.powerMult(p, density(p.level(), p.blockPosition()));      // 1.99.0: the zone's bonus ramps in with its growth
         double boon = com.newuniverse.nusmp.mana.zone.GrandZones.boonOf(p);                                                  // 1.99.0: a strong player is fed by a Grand Magic Zone
         if (boon > 0) m *= com.newuniverse.nusmp.mana.zone.GrandZoneMath.powerMult(boon);

@@ -66,7 +66,7 @@ public class WizardKingSkill extends Skill {
             default -> returnHome(p);
         };
         if (!done) return;
-        i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(COOLDOWN_SECONDS[mode] * 20), mode);
+        i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds((int) (COOLDOWN_SECONDS[mode] * (MultiverseConfig.wkRework() ? 0.75 : 1.0)) * 20), mode);      // 5.41.0: 25% shorter with the rework
         i.markDirty();
     }
 
@@ -77,7 +77,7 @@ public class WizardKingSkill extends Skill {
     @Override
     public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) {
         if (owner.level().getGameTime() < owner.getPersistentData().getLong("nusmp_royal_guard") && AntiMagic.isMagic(source)) { amount.set(0f); return true; }
-        amount.set(amount.get() * 0.9f);
+        amount.set(amount.get() * (MultiverseConfig.wkRework() ? 0.85f : 0.9f));      // 5.41.0: -15% with the rework
         return true;
     }
 
