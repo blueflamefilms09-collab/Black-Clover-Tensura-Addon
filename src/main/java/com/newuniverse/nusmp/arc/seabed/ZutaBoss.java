@@ -163,7 +163,7 @@ public class ZutaBoss extends SeabedInvader {
         VfxSpawn.send(sl, VfxShape.SLASH_FX2, position(), position().add(0, 1, 0), argb(), 20, 1.4f);
         EarlyMoves.sound(sl, position(), SoundEvents.SCULK_CATALYST_BLOOM, 1.4f, 0.8f);
         for (LivingEntity e : EarlyMoves.inCircle(this, position(), SeabedTable.V_DRAIN_RADIUS)) {
-            if (strike(e, SeabedTable.V_DRAIN_HIT, false)) { e.addEffect(new MobEffectInstance(MobEffects.HUNGER, 100, 1)); heal(SeabedTable.V_DRAIN_HIT * 0.5f); }
+            if (strike(e, SeabedTable.V_DRAIN_HIT, false)) { e.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 100, 0)); heal(SeabedTable.V_DRAIN_HIT * 0.5f); }
         }
     }
 

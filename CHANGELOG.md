@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.49.1 - Fix: 5.49.0 build (hunger ban)
+
+- FIXED: Zuta's Mana Drain applied Hunger, which `NoHungerDrainTest` bans; it applies Weakness now. 5.49.0 never released; everything in it ships here.
+
 ## 5.49.0 - Seabed and Witch extras: Zarick, Zuta, wishes, the Queen yields
 
 NEW
