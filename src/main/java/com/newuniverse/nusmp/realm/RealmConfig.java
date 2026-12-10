@@ -12,7 +12,7 @@ public final class RealmConfig {
     public static final ModConfigSpec.DoubleValue WITCHES_EP, SEA_EP;
     public static final ModConfigSpec.DoubleValue TEAR_CHANCE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_MINUTES;
-    public static final ModConfigSpec.BooleanValue WITCH_FIGHT, TEMPLE_GAME, ELF_EVENT, ELF_PVP;
+    public static final ModConfigSpec.BooleanValue WITCH_FIGHT, TEMPLE_GAME, ELF_EVENT, ELF_PVP, ELF_PALACE;
     public static final ModConfigSpec.DoubleValue SOUL_CHANCE;
 
     static {
@@ -36,6 +36,7 @@ public final class RealmConfig {
         TEMPLE_GAME = b.comment("5.44.0: Gifso's Temple Battle Royale in the Hidden Sea Temple (/multiverse realm game). Off: the command refuses.").define("templeGame", true);
         ELF_EVENT = b.comment("5.47.0: the Elf Reincarnation event (/multiverse elves start). Off: the command refuses.").define("elfEvent", true);
         ELF_PVP = b.comment("5.47.0: an elf that has taken over a player may also strike other players. false (default): it hits only monsters.").define("elfPvp", false);
+        ELF_PALACE = b.comment("5.48.0: the elf event's palace and finale are fought in the Shadow Palace dimension. false: the old stage fight.").define("elfPalace", true);
         SOUL_CHANCE = b.comment("5.47.0: the chance that a player carries a hidden elf soul (rolled once, the first time they log in). 0 = nobody.").defineInRange("elfSoulChance", 0.08, 0.0, 1.0);
         b.pop();
         SPEC = b.build();

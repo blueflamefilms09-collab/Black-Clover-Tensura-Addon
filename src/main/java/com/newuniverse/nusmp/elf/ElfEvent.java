@@ -74,6 +74,7 @@ public final class ElfEvent {
     private static int phaseLeft, phaseAge, total, wave;
     private static ResourceKey<Level> stageDim;
     private static Vec3 stage = Vec3.ZERO;
+    private static boolean inPalace, patolliOut;   // 5.48.0
     private static final Set<UUID> players = new LinkedHashSet<>();
     private static final Set<UUID> declined = new LinkedHashSet<>();
     private static final List<UUID> hosts = new ArrayList<>(), bosses = new ArrayList<>();
@@ -92,6 +93,8 @@ public final class ElfEvent {
         game.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> reset());
     }
 
+    private static ResourceKey<Level> arenaDim() { return inPalace ? com.newuniverse.nusmp.elf.palace.PalaceService.KEY : stageDim; }
+
     public static boolean active() { return phase != Phase.IDLE; }
 
     private static boolean enabled() { return RealmConfig.get(RealmConfig.ELF_EVENT); }
@@ -105,6 +108,7 @@ public final class ElfEvent {
         stageDim = level.dimension();
         int y = level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, (int) at.x, (int) at.z);
         stage = new Vec3(at.x, Math.max(y, level.getMinBuildHeight() + 1), at.z);
+        if (RealmConfig.get(RealmConfig.ELF_PALACE)) com.newuniverse.nusmp.elf.palace.PalaceService.ensureBuilt(server);
         enter(Phase.INVITE);
         bar = new ServerBossEvent(Component.literal("The Elf Reincarnation"), BossEvent.BossBarColor.WHITE, BossEvent.BossBarOverlay.PROGRESS);
         MutableComponent line = Component.literal("✦ The magic stones blaze! A base rises over the kingdom, and souls five hundred years old are waking up.  ").withStyle(ChatFormatting.AQUA);
@@ -141,6 +145,7 @@ public final class ElfEvent {
         takeover.clear();
         total = 0;
         wave = 0;
+        inPalace = false; patolliOut = false;
         if (bar != null) { bar.removeAllPlayers(); bar = null; }
     }
 
@@ -201,14 +206,14 @@ public final class ElfEvent {
         List<ServerPlayer> out = new ArrayList<>();
         for (UUID id : new ArrayList<>(players)) {
             ServerPlayer p = server.getPlayerList().getPlayer(id);
-            if (p == null || !p.isAlive() || !p.level().dimension().equals(stageDim)) { players.remove(id); continue; }
+            if (p == null || !p.isAlive() || !p.level().dimension().equals(arenaDim())) { players.remove(id); continue; }
             out.add(p);
         }
         return out;
     }
 
     private static void second(MinecraftServer server) {
-        ServerLevel lvl = server.getLevel(stageDim);
+        ServerLevel lvl = server.getLevel(arenaDim());
         if (lvl == null) { finish(server); return; }
         total++;
         phaseAge++;
@@ -240,6 +245,17 @@ public final class ElfEvent {
             }
             case CASTLE, PALACE, FINALE -> {
                 bosses.removeIf(id -> !(lvl.getEntity(id) instanceof LivingEntity le) || !le.isAlive());
+                if (inPalace && phase == Phase.PALACE && !patolliOut) {
+                    if (com.newuniverse.nusmp.elf.palace.PalaceService.cleared(lvl) >= com.newuniverse.nusmp.elf.palace.PalaceService.ROOMS_TO_OPEN_DAAT) {
+                        com.newuniverse.nusmp.elf.palace.PalaceService.openDaat(server);
+                        if (com.newuniverse.nusmp.elf.palace.PalaceService.daatOpen(server)) {
+                            patolliOut = true;
+                            broadcastPlayers(server, Component.literal("Da'at, the hidden room, opens. Patolli waits there.").withStyle(ChatFormatting.AQUA));
+                            summonAt(lvl, def, "patolli", com.newuniverse.nusmp.elf.palace.PalaceService.arrival(com.newuniverse.nusmp.elf.palace.PalacePlan.DAAT));
+                        }
+                    } else if (phaseLeft <= 0) lose(server, "The elves' leaders were not stopped in time.");
+                    return;
+                }
                 if (bosses.isEmpty()) advance(server, lvl, def);
                 else if (phaseLeft <= 0) lose(server, "The elves' leaders were not stopped in time.");
             }
@@ -262,7 +278,29 @@ public final class ElfEvent {
             }
             default -> { }
         }
+        if (n == Phase.PALACE && RealmConfig.get(RealmConfig.ELF_PALACE) && com.newuniverse.nusmp.elf.palace.PalaceService.built(server)) {
+            ServerLevel pal = com.newuniverse.nusmp.elf.palace.PalaceService.level(server);
+            inPalace = true; patolliOut = false;
+            com.newuniverse.nusmp.elf.palace.PalaceService.arm(true, server);
+            net.minecraft.world.phys.Vec3 a = com.newuniverse.nusmp.elf.palace.PalaceService.arrival(0);
+            for (ServerPlayer p : def) p.teleportTo(pal, a.x + 0.5, a.y, a.z + 0.5, 0f, 0f);
+            broadcastPlayers(server, Component.literal("The Shadow Palace: climb the Tree of Life, room by room. Look up a tube to rise, down to sink; sneak flips it.").withStyle(ChatFormatting.DARK_PURPLE));
+            return;                                                  // Patolli comes when five rooms are cleared
+        }
+        if (n == Phase.FINALE && inPalace) {
+            ServerLevel pal = com.newuniverse.nusmp.elf.palace.PalaceService.level(server);
+            if (pal != null) summonAt(pal, def, "zagred", com.newuniverse.nusmp.elf.palace.PalaceService.arrival(com.newuniverse.nusmp.elf.palace.PalacePlan.KETER));
+            return;
+        }
         for (String id : ElfRules.bosses(n)) summon(lvl, def, id, bosses.size());
+    }
+
+    private static void summonAt(ServerLevel lvl, List<ServerPlayer> def, String id, Vec3 at) {
+        var c = ArcRoster.byId(id);
+        if (c == null || def.isEmpty()) return;
+        var res = ArcSpawner.summon(lvl, c, at, 0f, def, true);
+        if (res.boss() != null) bosses.add(res.boss().getUUID());
+        else LOG.warn("[anime_multiverse] The elf event could not stand {}: {}", id, res.outcome());
     }
 
     // ================================================================ the glow, the knights, the bosses
@@ -333,7 +371,8 @@ public final class ElfEvent {
     }
 
     private static void finish(MinecraftServer server) {
-        ServerLevel lvl = server.getLevel(stageDim);
+        if (inPalace) com.newuniverse.nusmp.elf.palace.PalaceService.arm(false, server);
+        ServerLevel lvl = server.getLevel(arenaDim());
         if (lvl != null) {
             clearHosts(lvl);
             for (UUID id : bosses) { Entity en = lvl.getEntity(id); if (en != null && en.isAlive()) en.discard(); }

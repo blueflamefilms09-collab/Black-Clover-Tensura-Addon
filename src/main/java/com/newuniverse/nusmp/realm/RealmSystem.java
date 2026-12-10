@@ -17,7 +17,8 @@ public final class RealmSystem {
         RealmItems.init();
         container.registerConfig(ModConfig.Type.SERVER, RealmConfig.SPEC, "nusmp/nusmp-realms-server.toml");
         RealmService.register(NeoForge.EVENT_BUS);
-        com.newuniverse.nusmp.elf.ElfEvent.register(NeoForge.EVENT_BUS);   // 5.47.0: the Elf Reincarnation event
+        com.newuniverse.nusmp.elf.ElfEvent.register(NeoForge.EVENT_BUS);
+        com.newuniverse.nusmp.elf.palace.PalaceService.register(NeoForge.EVENT_BUS);   // 5.48.0: the Shadow Palace   // 5.47.0: the Elf Reincarnation event
         RealmSelfTests.register();
         com.newuniverse.nusmp.floordrops.FloorDrops.register(NeoForge.EVENT_BUS);   // 5.34.0: floor-type guardian drops                                      // keys realm.*, expected by the server smoke test
     }

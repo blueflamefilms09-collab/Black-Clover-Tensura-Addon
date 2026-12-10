@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.48.0 - The Shadow Palace
+
+- **NEW:** dimension `shadow_palace` (Tree of Life: 10 rooms + hidden Da'at, 22 lift tubes), `PalacePlan` (pure geometry), `PalaceService` (budgeted build 3000 blocks/6 ms per tick, lifts, fall rescue, room guards, Da'at on 5 cleared rooms), `/multiverse elves palace`, setting `realms.elfPalace`, `PalacePlanTest`.
+- **CHANGED (setting restores old):** the elf event's PALACE/FINALE phases are fought inside the palace; `realms.elfPalace=false` keeps the stage fight.
+- **KEPT:** everything else; Royal Capital, new elf bosses, Licht etc. still not built (docs/elf_event.md).
+- **Cost:** one-time ~100k blocks; per tick at most 16 players x 24 tube checks; per second one room scan; at most 24 guards and 3 bosses.
+- **Caveats:** not compiled or seen in a game before CI; no model/Blender work; lift feel and tube clearances need an in-game look.
+
 ## [5.47.0] — Elf Reincarnation event (first part)
 
 NEW

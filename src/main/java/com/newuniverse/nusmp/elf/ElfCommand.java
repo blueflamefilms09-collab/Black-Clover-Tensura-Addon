@@ -27,6 +27,19 @@ public final class ElfCommand {
                     String no = ElfEvent.start(p.server, p.serverLevel(), p.position());
                     return say(ctx.getSource(), no == null ? "The Elf Reincarnation begins. The invitation is out." : no);
                 }))
+                .then(Commands.literal("palace").requires(s -> s.hasPermission(2)).executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    var server = p.server;
+                    var lvl = com.newuniverse.nusmp.elf.palace.PalaceService.level(server);
+                    if (lvl == null) return say(ctx.getSource(), "The shadow_palace dimension is not loaded.");
+                    if (!com.newuniverse.nusmp.elf.palace.PalaceService.built(server)) {
+                        com.newuniverse.nusmp.elf.palace.PalaceService.ensureBuilt(server);
+                        return say(ctx.getSource(), "The palace is being built (about a minute). Run this again after.");
+                    }
+                    var a = com.newuniverse.nusmp.elf.palace.PalaceService.arrival(0);
+                    p.teleportTo(lvl, a.x, a.y, a.z, 0f, 0f);
+                    return say(ctx.getSource(), "Welcome to the Shadow Palace.");
+                }))
                 .then(Commands.literal("stop").requires(s -> s.hasPermission(2)).executes(ctx -> {
                     ElfEvent.stop(ctx.getSource().getServer(), "The event was stopped.");
                     return say(ctx.getSource(), "Stopped.");
