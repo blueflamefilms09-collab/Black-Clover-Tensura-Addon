@@ -11,10 +11,12 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class HubConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, KEEP_STONE_DROPS, NPC_SPAWN, QUESTS_ENABLED, MAP_ENABLED, SHOP_ENABLED;
+    public static final ModConfigSpec.BooleanValue ENABLED, KEEP_STONE_DROPS, NPC_SPAWN, QUESTS_ENABLED, MAP_ENABLED, SHOP_ENABLED, NPCS_UNKILLABLE;
     public static final ModConfigSpec.ConfigValue<String> CURRENCY, MAP_MODE;
     public static final ModConfigSpec.IntValue STONE_VALUE, MAX_ACTIVE_QUESTS, DAILY_COUNT, LOOT_MOB_BASE, LOOT_CHEST_BASE, LOOT_BOSS_BASE, MAP_MAX_ROOMS;
     public static final ModConfigSpec.DoubleValue LOOT_SCALE, LOOT_MOB_CHANCE, LOOT_RIFT_MULT, LOOT_TIER_GROWTH, LOOT_FLOOR_GROWTH, LOOT_LOOTING, PRICE_SCALE, REWARD_SCALE;
+
+    public static boolean unkillable() { return get(NPCS_UNKILLABLE); }
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -47,6 +49,8 @@ public final class HubConfig {
         b.push("npcs");
         NPC_SPAWN = b.comment("The Quest Giver and the Merchant are placed on the plaza of Floor 0 (and put back if they are gone). false = no automatic placement; spawn them with their eggs or /summon.")
                 .define("spawn", true);
+        NPCS_UNKILLABLE = b.comment("true (default): the Hub NPCs (Quest Giver, Merchant) and the characters of the Sanctuary lobby cannot be killed by anything, /kill and creative players included; only falling out of the world still removes them. false = the old rule (only /kill, the void and creative players).")
+                .define("unkillable", true);
         b.pop();
 
         b.push("shop");

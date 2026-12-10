@@ -114,6 +114,7 @@ public abstract class HubNpcBase extends PathfinderMob {
     /** Nothing hurts a Hub NPC except {@code /kill}, the void and a creative player's hand. */
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
+        if (HubConfig.unkillable() && !source.is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD)) return true;
         if (!source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && !source.isCreativePlayer()) return true;
         return super.isInvulnerableTo(source);
     }

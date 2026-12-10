@@ -1,5 +1,19 @@
 # Changelog
 
+## [5.45.0] — Lobby NPCs unkillable, mod-pack shop and quests
+
+NEW
+- Setting `hub.npcs.unkillable` (default true): the Quest Giver, the Merchant and the characters of the Sanctuary lobby cannot be killed by anything, `/kill` and creative players included; only falling out of the world removes them. false restores the old rule.
+- 17 shop offers: Magic Stones, Tensura low/medium/high crystals, low magisteel, mithril, netherite ingot, diamonds, enchanted golden apple, totem, XP bottles, more diamond gear, and the Witch and Tide Gate Sigils (floor-gated).
+- `quests/modpack.json`: 9 delivery quests for mod/Tensura items (stones, crystals, magisteel, mithril, sigils), reach floor 601/801 on both roads, and Tier 2-5 Guardian hunts on both roads (rewards x3 per tier).
+
+REPLACED
+- Ender pearl price 700 -> 900 per 2 (the delivery quest paid more than the shop charged).
+
+KEPT: every old offer and quest. Rewards are about 0.6x the shop price of the same item, so there is no buy-and-hand-in loop.
+
+CAVEAT: not seen in a game; prices are my judgement, tune with `hub.shop.priceScale` / `hub.quests.rewardScale`. Cost: no new per-tick work.
+
 ## [5.44.1] — Fix: 5.44.0 build (dialogue numbering, banned particle)
 
 FIX: Gifso's dialogue keys renumbered in file order (the numbering test); the Witch Queen's Mana Release ring no longer uses the codemod-banned END_ROD particle. 5.44.0 itself never released; everything in it ships here.

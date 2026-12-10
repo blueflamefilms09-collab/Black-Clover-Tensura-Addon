@@ -216,6 +216,8 @@ public class ArcNpcEntity extends PathfinderMob {
     /** Nothing hurts a friendly character except {@code /kill}, the void and a creative player's hand, unless {@code arc.npcsMortal} is on. */
     @Override
     public boolean isInvulnerableTo(DamageSource source) {
+        if (level().dimension().location().getPath().equals("sanctuary") && com.newuniverse.nusmp.elite.hub.HubConfig.unkillable()
+                && !source.is(net.minecraft.world.damagesource.DamageTypes.FELL_OUT_OF_WORLD)) return true;
         if (!ArcConfig.npcsMortal() && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) && !source.isCreativePlayer()) return true;
         return super.isInvulnerableTo(source);
     }

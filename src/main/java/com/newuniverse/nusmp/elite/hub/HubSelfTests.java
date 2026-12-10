@@ -226,13 +226,15 @@ public final class HubSelfTests {
                 if (npc.getAttribute(Attributes.MAX_HEALTH) == null) return fail(npc.getType().getDescriptionId() + " has no attributes");
                 if (npc.removeWhenFarAway(1.0e6)) return fail(npc.getType().getDescriptionId() + " may despawn");
                 if (!npc.isInvulnerableTo(level.damageSources().generic())) return fail(npc.getType().getDescriptionId() + " can be hurt");
-                if (npc.isInvulnerableTo(level.damageSources().genericKill()) ) return fail(npc.getType().getDescriptionId() + " survives /kill and the void");
+                if (HubConfig.unkillable() ? !npc.isInvulnerableTo(level.damageSources().genericKill()) : npc.isInvulnerableTo(level.damageSources().genericKill()))
+                    return fail(npc.getType().getDescriptionId() + " does not follow the unkillable setting for /kill");
+                if (npc.isInvulnerableTo(level.damageSources().fellOutOfWorld())) return fail(npc.getType().getDescriptionId() + " survives the void");
                 if (!npc.isPersistenceRequired()) return fail(npc.getType().getDescriptionId() + " is not persistent");
                 if (npc.isPushable()) return fail(npc.getType().getDescriptionId() + " can be pushed off its post");
             }
             DamageSource creeper = level.damageSources().explosion(null, null);
             if (!q.isInvulnerableTo(creeper)) return fail("an explosion can hurt the Quest Giver");
-            return ok("both NPC types create, never despawn, are invulnerable except to /kill and the void, and stay put");
+            return ok("both NPC types create, never despawn, are invulnerable (/kill too while hub.npcs.unkillable is on) except to the void, and stay put");
         } finally {
             if (q != null) q.discard();
             if (m != null) m.discard();
