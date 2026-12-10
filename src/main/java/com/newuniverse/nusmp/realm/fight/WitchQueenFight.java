@@ -1,5 +1,8 @@
 package com.newuniverse.nusmp.realm.fight;
 
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxOld;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
 import com.newuniverse.nusmp.labyrinth.mega.guard.LabyrinthGuardianEntity;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleOptions;
@@ -113,7 +116,7 @@ public final class WitchQueenFight {
                     p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 5));
                     p.addEffect(new MobEffectInstance(MobEffects.WITHER, ticks, 1));
                 }
-                ring(lvl, ParticleTypes.CRIMSON_SPORE, s.ax, q.getY(), s.az, WitchFightRules.SCAFFOLD_RADIUS, 36);
+                ring(lvl, Fx.options(FxThemes.WORLD, FxOld.CRIMSON_SPORE), s.ax, q.getY(), s.az, WitchFightRules.SCAFFOLD_RADIUS, 36);
             }
             case PUPPET -> {
                 ServerPlayer t = s.puppet == null ? null : lvl.getServer().getPlayerList().getPlayer(s.puppet);
@@ -132,7 +135,7 @@ public final class WitchQueenFight {
     }
 
     private static void release(ServerLevel lvl, LabyrinthGuardianEntity q, List<ServerPlayer> foes) {
-        ring(lvl, ParticleTypes.CRIMSON_SPORE, q.getX(), q.getY(), q.getZ(), WitchFightRules.RELEASE_RADIUS, 36);
+        ring(lvl, Fx.options(FxThemes.WORLD, FxOld.CRIMSON_SPORE), q.getX(), q.getY(), q.getZ(), WitchFightRules.RELEASE_RADIUS, 36);
         for (ServerPlayer p : foes) {
             if (p.distanceToSqr(q) > WitchFightRules.RELEASE_RADIUS * WitchFightRules.RELEASE_RADIUS) continue;
             hurt(q, p, WitchFightRules.RELEASE);

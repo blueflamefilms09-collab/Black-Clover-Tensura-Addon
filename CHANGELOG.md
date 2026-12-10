@@ -1,5 +1,9 @@
 # Changelog
 
+## [5.45.1] — Fix: 5.44.1 build (particle scan)
+
+FIX: the Witch Queen's blood rings use the Fx particle system (Fx.options) instead of the banned vanilla CRIMSON_SPORE. 5.44.x and 5.45.0 never released; their content ships here.
+
 ## [5.45.0] — Lobby NPCs unkillable, mod-pack shop and quests
 
 NEW
