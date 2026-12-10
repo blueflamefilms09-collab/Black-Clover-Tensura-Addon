@@ -31,4 +31,15 @@ class SeabedTableTest {
         assertFalse(com.newuniverse.nusmp.realm.game.TempleGameRules.validWish("op_item"));
         assertTrue(com.newuniverse.nusmp.realm.fight.WitchFightRules.YIELD_BELOW < 0.3, "she yields before the cocoon at 30% matters less than a kill");
     }
+
+    @Test
+    void witchCountersFreeAndStrip() {
+        var r = com.newuniverse.nusmp.realm.fight.WitchFightRules.class;
+        assertTrue(com.newuniverse.nusmp.realm.fight.WitchFightRules.freed(true, 20, 20));
+        assertTrue(com.newuniverse.nusmp.realm.fight.WitchFightRules.freed(false, 20, 15));
+        assertFalse(com.newuniverse.nusmp.realm.fight.WitchFightRules.freed(false, 20, 20));
+        assertTrue(com.newuniverse.nusmp.realm.fight.WitchFightRules.waterStripDue(0, 120));
+        assertFalse(com.newuniverse.nusmp.realm.fight.WitchFightRules.waterStripDue(100, 150));
+        assertNotNull(r);
+    }
 }

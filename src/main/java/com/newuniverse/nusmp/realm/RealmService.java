@@ -79,6 +79,10 @@ public final class RealmService {
         game.addListener(RealmService::onServerTick);
         game.addListener(RealmService::onLogout);
         game.addListener(RealmService::onDeath);
+        game.addListener((net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post e) -> {                    // 5.50.0: a wet attacker's hit on the Witch Queen (water magic counter)
+            if (e.getEntity() instanceof LabyrinthGuardianEntity q && q.getTags().contains(BOSS_TAG) && e.getSource().getEntity() instanceof ServerPlayer by)
+                com.newuniverse.nusmp.realm.fight.WitchQueenFight.onHit(q, by);
+        });
         game.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.realm.game.TempleGame::onDeath);   // 5.44.0: a fallen player is saved before anything else sees the death
         game.addListener(com.newuniverse.nusmp.realm.game.TempleGame::onDrops);
         game.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> com.newuniverse.nusmp.realm.game.TempleGame.clear());

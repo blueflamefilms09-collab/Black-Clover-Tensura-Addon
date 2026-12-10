@@ -35,7 +35,7 @@ public final class WitchQueenFight {
 
     private enum Move { SCYTHE, SCAFFOLD, PUPPET }
 
-    private static final class State { long nextAt = -1, landAt = -1, shieldAt = -1; boolean yielded; Move move; int turn; boolean release, cocoon; double ax, az, dx, dz; UUID puppet; }
+    private static final class State { long nextAt = -1, landAt = -1, shieldAt = -1; boolean yielded, waterHit; long lastStrip = -100000; float puppetHp; Move move; int turn; boolean release, cocoon; double ax, az, dx, dz; UUID puppet; }
 
     private static final int MAX_STATES = 4;
     private static final Map<UUID, State> STATES = new LinkedHashMap<>() {
@@ -44,6 +44,18 @@ public final class WitchQueenFight {
     private static final ParticleOptions BLOOD = new DustParticleOptions(new Vector3f(0.65f, 0.02f, 0.05f), 1.5f);
 
     public static void forget(UUID id) { STATES.remove(id); }
+
+    private static boolean counters() { return com.newuniverse.nusmp.realm.RealmConfig.get(com.newuniverse.nusmp.realm.RealmConfig.WITCH_COUNTERS); }
+
+    /** 5.50.0: called when the Queen is hit by a player. A wet attacker (water magic) strips one Crow shield (at most every six seconds) and weakens her next Blood Cocoon. */
+    public static void onHit(LabyrinthGuardianEntity q, ServerPlayer by) {
+        if (!counters() || by == null || !by.isInWaterRainOrBubble()) return;
+        State s = STATES.get(q.getUUID());
+        if (s == null) return;
+        long now = q.level().getGameTime();
+        s.waterHit = true;
+        if (WitchFightRules.waterStripDue(s.lastStrip, now) && q.hasEffect(MobEffects.ABSORPTION)) { q.removeEffect(MobEffects.ABSORPTION); s.lastStrip = now; }
+    }
 
     public static void tick(ServerLevel lvl, LabyrinthGuardianEntity q, List<ServerPlayer> here, long now) {
         if (q == null || !q.isAlive()) return;
@@ -83,7 +95,7 @@ public final class WitchQueenFight {
         double ex = t.getX() - q.getX(), ez = t.getZ() - q.getZ(), len = Math.hypot(ex, ez);
         if (len < 1e-3) { ex = 0; ez = 1; len = 1; }
         s.dx = ex / len; s.dz = ez / len;
-        if (s.move == Move.PUPPET) s.puppet = t.getUUID();
+        if (s.move == Move.PUPPET) { s.puppet = t.getUUID(); s.puppetHp = t.getHealth(); }
         lvl.playSound(null, q.blockPosition(), SoundEvents.BELL_BLOCK, SoundSource.HOSTILE, 1.4f, 0.5f);
     }
 
@@ -119,6 +131,7 @@ public final class WitchQueenFight {
             case SCAFFOLD -> {
                 for (ServerPlayer p : foes) {
                     if (Math.hypot(p.getX() - s.ax, p.getZ() - s.az) > WitchFightRules.SCAFFOLD_RADIUS || !p.onGround()) continue;
+                    if (counters() && com.newuniverse.nusmp.entity.zogratis.DanteMoves.antiMagicHeld(p)) { p.displayClientMessage(Component.literal("Anti-Magic cuts the blood scaffold!").withStyle(ChatFormatting.AQUA), true); continue; }
                     int ticks = p.isInWaterRainOrBubble() ? 40 : 80;                                     // water weakens the binding
                     hurt(q, p, WitchFightRules.SCAFFOLD);
                     p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 5));
@@ -129,6 +142,10 @@ public final class WitchQueenFight {
             case PUPPET -> {
                 ServerPlayer t = s.puppet == null ? null : lvl.getServer().getPlayerList().getPlayer(s.puppet);
                 if (t == null || !t.isAlive() || t.level() != lvl) return;
+                if (counters() && WitchFightRules.freed(com.newuniverse.nusmp.entity.zogratis.DanteMoves.antiMagicHeld(t), s.puppetHp, t.getHealth())) {
+                    t.displayClientMessage(Component.literal("The blood link breaks!").withStyle(ChatFormatting.AQUA), true);
+                    return;
+                }
                 t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 100, 0));
                 t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1));
                 t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 100, 0));
@@ -155,6 +172,8 @@ public final class WitchQueenFight {
 
     private static void cocoon(ServerLevel lvl, LabyrinthGuardianEntity q, List<ServerPlayer> foes) {
         boolean wet = false;
+        State st = STATES.get(q.getUUID());
+        if (st != null && counters() && st.waterHit) wet = true;
         for (ServerPlayer p : foes) wet |= p.isInWaterRainOrBubble();
         q.heal(WitchFightRules.cocoonHeal(q.getMaxHealth(), wet));
         lvl.sendParticles(BLOOD, q.getX(), q.getY() + 1.2, q.getZ(), 40, 0.7, 1.0, 0.7, 0);

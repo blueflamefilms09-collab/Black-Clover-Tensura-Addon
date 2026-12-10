@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.50.0 - Witch Queen counters and village "met" advancements
+
+NEW
+- Counters to the Witch Queen (setting `realms.witchCounters`, default on): holding Anti-Magic cuts her Puppet link and Blood Scaffold bind; a puppet who hurts themselves is freed; a hit from a wet attacker (water magic) strips one Crow shield (at most every 6 s) and weakens her next Blood Cocoon.
+- 8 "Met:" advancements, one per named village witch (Elder, Herb, Broom, Young, Akimo, Elvira, Samantha, Dominante), granted by the existing talk system (`arc.met`).
+- Red Thread of Fate: NOT rebuilt; Rouge (Thread page, real cat entity) already negates attacks through the normal damage events, which the Queen's blows use.
+
+KEPT: the 5.44.0 fight with the setting off. COST: one event check per hit on the Queen and a flag per Queen. CAVEATS: "water magic" is approximated as an attacker standing in water or rain (no spell-element tag exists to read); not seen in a game.
+
 ## 5.49.1 - Fix: 5.49.0 build (hunger ban)
 
 - FIXED: Zuta's Mana Drain applied Hunger, which `NoHungerDrainTest` bans; it applies Weakness now. 5.49.0 never released; everything in it ships here.

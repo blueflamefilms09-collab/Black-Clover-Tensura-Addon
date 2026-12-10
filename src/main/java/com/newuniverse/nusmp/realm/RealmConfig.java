@@ -12,7 +12,7 @@ public final class RealmConfig {
     public static final ModConfigSpec.DoubleValue WITCHES_EP, SEA_EP;
     public static final ModConfigSpec.DoubleValue TEAR_CHANCE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_MINUTES;
-    public static final ModConfigSpec.BooleanValue WITCH_FIGHT, TEMPLE_GAME, ELF_EVENT, ELF_PVP, ELF_PALACE, QUEEN_YIELD, SEA_FULL_MOON, TEMPLE_WISH;
+    public static final ModConfigSpec.BooleanValue WITCH_FIGHT, TEMPLE_GAME, ELF_EVENT, ELF_PVP, ELF_PALACE, QUEEN_YIELD, SEA_FULL_MOON, TEMPLE_WISH, WITCH_COUNTERS;
     public static final ModConfigSpec.DoubleValue SOUL_CHANCE;
 
     static {
@@ -40,6 +40,7 @@ public final class RealmConfig {
         QUEEN_YIELD = b.comment("5.49.0: the Witch Queen concedes at 12% health (like in the story) instead of fighting to the death; she is then finished off with her rewards. false: she fights on.").define("queenYield", true);
         SEA_FULL_MOON = b.comment("5.49.0: the Seabed Temple can only be entered on a full-moon night (the currents weaken). Operators, creative players and Anti-Magic holders are exempt. false (default): enter any time.").define("seaFullMoon", false);
         TEMPLE_WISH = b.comment("5.49.0: the winners of Gifso's game also choose one wish (/multiverse realm wish). false: only the fixed prize.").define("templeWish", true);
+        WITCH_COUNTERS = b.comment("5.50.0: counters to the Witch Queen: Anti-Magic frees you from her Puppet and Scaffold, a puppet who hurts themselves is freed, a hit from a wet attacker (water magic) strips one Crow shield and weakens her next Blood Cocoon. false: the 5.44.0 rules.").define("witchCounters", true);
         SOUL_CHANCE = b.comment("5.47.0: the chance that a player carries a hidden elf soul (rolled once, the first time they log in). 0 = nobody.").defineInRange("elfSoulChance", 0.08, 0.0, 1.0);
         b.pop();
         SPEC = b.build();

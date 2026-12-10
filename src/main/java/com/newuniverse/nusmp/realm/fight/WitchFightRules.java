@@ -17,6 +17,14 @@ public final class WitchFightRules {
     /** 5.49.0: the Queen concedes when her health falls below this part, and stops fighting (her health is held at 5% and her AI is off); the players' last blow kills her, so her drops and quest credit still apply. */
     public static final double YIELD_BELOW = 0.12;
 
+    /** 5.50.0: a puppeted or bound fighter is freed by Anti-Magic, and a puppet is freed by hurting themselves (health lower than when the puppet began). */
+    public static boolean freed(boolean antiMagicHeld, double healthAtStart, double healthNow) { return antiMagicHeld || healthNow < healthAtStart - 0.1; }
+
+    /** A water hit may strip one Crow shield at most once per this many ticks. */
+    public static final int WATER_STRIP_GAP = 120;
+
+    public static boolean waterStripDue(long lastStrip, long now) { return now - lastStrip >= WATER_STRIP_GAP; }
+
     public static boolean releaseDue(double ratio, boolean used) { return !used && ratio < 0.5; }
 
     public static boolean cocoonDue(double ratio, boolean used) { return !used && ratio < 0.3; }
