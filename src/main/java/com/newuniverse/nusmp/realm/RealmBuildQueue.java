@@ -44,7 +44,7 @@ public final class RealmBuildQueue {
     }
 
     /** 5.39.0: the grand build's version per realm; the sea is 2 (the Seabed Temple layer), so a world that built version 1 builds the rest once more (idempotent fills). */
-    static int version(Realm r) { return r == Realm.SEA ? 2 : 1; }
+    static int version(Realm r) { return r == Realm.SEA ? 3 : 2; }   // 5.43.0: the design packs (RealmPack) bump both
 
     public static boolean busy() { return !JOBS.isEmpty(); }
 

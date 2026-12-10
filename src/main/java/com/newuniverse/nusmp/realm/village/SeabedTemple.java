@@ -27,11 +27,14 @@ public final class SeabedTemple {
     public static final ArcCharacter KIANTO = npc("seabed_kianto", "Kianto", "Dance Mage of the Temple", 0xA0C8F0, 0xE0F0FF, "");
     public static final ArcCharacter ZIO = npc("seabed_zio", "Zio", "Strongest Mage of the Temple", 0x6898D8, 0xD0E4FF, "water");
 
-    public static final List<ArcCharacter> CAST = List.of(GIFSO, KAHONO, KIANTO, ZIO);
+    /** 5.43.0 (design pack): a citizen who greets arrivals at the Barrier Gate. */
+    public static final ArcCharacter CITIZEN = npc("seabed_citizen", "Seabed Citizen", "Resident of the Temple City", 0x88C8E0, 0xE0F4FF, "water");
+
+    public static final List<ArcCharacter> CAST = List.of(GIFSO, KAHONO, KIANTO, ZIO, CITIZEN);
     public static final List<String> IDS = CAST.stream().map(ArcCharacter::id).toList();
 
     /** Where each stands relative to the realm origin: Gifso on the dais of his arena, the others in the cells of the maze. */
-    private static final int[][] SPOTS = {{0, 5, 65}, {-30, 2, 64}, {30, 2, 64}, {0, 3, 92}};
+    private static final int[][] SPOTS = {{0, 5, 65}, {-30, 2, 64}, {30, 2, 64}, {0, 3, 92}, {-104, 1, 0}};
 
     private static ArcCharacter npc(String id, String name, String title, int c, int a, String magic) {
         return ArcCharacter.npc(id, name).title(title).source(SOURCE).saga(ArcSaga.ALLIES).colors(c, a).magic(magic).stats(0, 0, 0, 0).build();
@@ -42,7 +45,7 @@ public final class SeabedTemple {
     public static boolean isResident(String id) { return IDS.contains(id); }
 
     public static void ensure(ServerLevel lvl, int ox, int oy, int oz) {
-        AABB box = new AABB(ox - 50, oy - 5, oz + 40, ox + 50, oy + 30, oz + 105);
+        AABB box = new AABB(ox - 125, oy - 5, oz - 10, ox + 50, oy + 30, oz + 105);
         List<ArcNpcEntity> there = lvl.getEntitiesOfClass(ArcNpcEntity.class, box, n -> n.getTags().contains(TAG));
         for (int i = 0; i < CAST.size(); i++) {
             String id = CAST.get(i).id();

@@ -31,11 +31,17 @@ public final class WitchVillage {
     public static final ArcCharacter BROOMWRIGHT = npc("village_broomwright", "Broom Witch", "Maker of Brooms", 0xC89868, 0xF0D8B0, "wind");
     public static final ArcCharacter APPRENTICE = npc("village_apprentice", "Young Witch", "Apprentice of the Village", 0xE890B0, 0xFFD8E8, "mana_skin");
 
-    public static final List<ArcCharacter> CAST = List.of(ELDER, HERBALIST, BROOMWRIGHT, APPRENTICE);
+    // 5.43.0 (design pack): named witches of the canon forest. Domina waits at the secret passage OUTSIDE the wall, the others live in the market and the golem yard.
+    public static final ArcCharacter AKIMO = npc("village_akimo", "Akimo", "Shopkeeper of the Witch Market", 0xF0A0C0, 0xFFE0EC, "");
+    public static final ArcCharacter ELVIRA = npc("village_elvira", "Elvira Aguirre", "Illusion Witch", 0xA070D0, 0xE0D0F8, "illusion");
+    public static final ArcCharacter SAMANTHA = npc("village_samantha", "Samantha Kravitz", "Voice Witch", 0x70B0D0, 0xD0ECF8, "");
+    public static final ArcCharacter DOMINA = npc("village_domina", "Dominante Code", "Witch of the Secret Passage", 0x6A78D8, 0xD8DCFF, "mana_skin");
+
+    public static final List<ArcCharacter> CAST = List.of(ELDER, HERBALIST, BROOMWRIGHT, APPRENTICE, AKIMO, ELVIRA, SAMANTHA, DOMINA);
     public static final List<String> IDS = CAST.stream().map(ArcCharacter::id).toList();
 
     /** Where each stands, relative to the realm origin (inside the huts of RealmPlan.witches, on floor y=1), and the cat by the plaza. */
-    private static final int[][] SPOTS = {{-11, 1, -1}, {11, 1, -1}, {-11, 1, 11}, {1, 1, 15}};
+    private static final int[][] SPOTS = {{-11, 1, -1}, {11, 1, -1}, {-11, 1, 11}, {1, 1, 15}, {42, 1, -13}, {-46, 1, -22}, {-43, 1, -20}, {-108, 1, 21}};
     private static final int[] CAT = {3, 1, 6};
 
     private static ArcCharacter npc(String id, String name, String title, int c, int a, String magic) {
@@ -48,7 +54,7 @@ public final class WitchVillage {
 
     /** Puts back whoever is missing near the origin. */
     public static void ensure(ServerLevel lvl, int ox, int oy, int oz) {
-        AABB box = new AABB(ox - 40, oy - 5, oz - 20, ox + 40, oy + 20, oz + 30);
+        AABB box = new AABB(ox - 120, oy - 5, oz - 40, ox + 60, oy + 20, oz + 40);
         List<ArcNpcEntity> there = lvl.getEntitiesOfClass(ArcNpcEntity.class, box, n -> n.getTags().contains(TAG));
         for (int i = 0; i < CAST.size(); i++) {
             String id = CAST.get(i).id();

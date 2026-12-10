@@ -171,7 +171,7 @@ class RealmRulesTest {
             assertTrue(g.blocks() <= RealmGrand.MAX_BLOCKS && g.blocks() > 10_000, r + " grand writes " + g.blocks());
             for (Fill f : g.fills()) {
                 assertTrue(f.block().startsWith("minecraft:"), "vanilla only: " + f.block());
-                assertTrue(f.x1() >= -100 && f.x2() <= 100 && f.z1() >= -100 && f.z2() <= 100 && f.y1() >= -12 && f.y2() <= 40, "inside the box: " + f);
+                assertTrue(f.x1() >= -140 && f.x2() <= 140 && f.z1() >= -140 && f.z2() <= 140 && f.y1() >= -12 && f.y2() <= 40, "inside the box: " + f);
                 if (r == RealmRules.Realm.SEA) assertNotEquals("minecraft:air", f.block(), "the sea never writes air");
                 // the way-home pad (3 x 3 at y 0 around home) and the arrival and boss columns are never overwritten
                 for (var sp : new RealmPlan.Spot[]{base.home(), base.arrival(), base.boss()}) {

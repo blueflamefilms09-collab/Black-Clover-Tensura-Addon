@@ -20,7 +20,7 @@ import java.util.List;
 public final class RealmGrand {
     private RealmGrand() {}
 
-    public static final int MAX_BLOCKS = 120_000;
+    public static final int MAX_BLOCKS = 200_000;   // 5.43.0: raised for the design-pack layers (RealmPack); the build queue's per-tick slice is unchanged
     private static final String AIR = "minecraft:air";
     private static final String[] CORAL = {"tube_coral_block", "brain_coral_block", "bubble_coral_block", "fire_coral_block", "horn_coral_block"};
 
@@ -28,7 +28,7 @@ public final class RealmGrand {
         Plan base = r == RealmRules.Realm.WITCHES ? RealmPlan.witches() : RealmPlan.seaTemple();
         List<Fill> f = new ArrayList<>();
         List<Chest> c = new ArrayList<>();
-        if (r == RealmRules.Realm.WITCHES) witches(f, c); else sea(f, c);
+        if (r == RealmRules.Realm.WITCHES) { witches(f, c); RealmPack.witches(f, c); } else { sea(f, c); RealmPack.sea(f, c); }   // 5.43.0: the design packs, appended last
         return new Plan(List.copyOf(f), List.copyOf(c), base.arrival(), base.home(), base.boss(), r == RealmRules.Realm.WITCHES ? 90 : 56);
     }
 

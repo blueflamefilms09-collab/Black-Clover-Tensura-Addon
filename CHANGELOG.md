@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.43.0] — Witches' Forest and Hidden Sea Temple rebuilt from the design packs
+
+NEW
+- Witches' Forest: Great Stone Wall (radius 100, eight watch towers, gate on the south road), Domina's secret passage, Witch Market, golem yard, and the two invasion camps outside the wall. NPCs Akimo, Elvira Aguirre, Samantha Kravitz, Dominante Code (own words, not quotes).
+- Hidden Sea Temple: Barrier Gate arch with a Mana Whirlpool on the west road, Priests' Quarters with a dance floor and song stage, a Seabed Citizen at the gate.
+- Already-built realms get the new layer once (grand version: sea 3, witches 2). Block cap raised 120k to 200k; per-tick slice unchanged.
+REPLACED: nothing. KEPT: every older build, boss, NPC and chest.
+NOT BUILT (needs entities/dimensions/models, see docs/realm_design_pack.md): the pack's own dimensions and dome, ziggurat, Temple Battle Royale engine, Witch Queen blood fight, Double Invasion event, Salamander.
+COST: about 60,000 blocks once per realm per world in the existing slices (3000 blocks / 6 ms a tick); the terrain out to 140 blocks is generated once during that build. Nine NPCs at most per 200 ticks.
+CAVEATS: not seen in a game; the wall follows natural terrain with a foundation to -4, so on steep ground it may float or sink a little. Models are the default NPC look.
+
 ## [5.42.1] — One switch for ALL Dragon Balls
 
 NEW
