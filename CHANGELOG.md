@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.46.0] — Royal Knights Examiner and Megicula bosses
+
+NEW
+- Royal Knights Examiner (`royal_examiner`, Tier 3, Holy road floors 40-80): Parry Stance (blows from the front are turned; three parries wind him), wind blades, slash, thrust, speed test, trial circle, sweep, Final Verdict. Grants the questline's "The Examiner" placeholder.
+- Megicula, the Curse Devil (`megicula`, Tier 4, Abyssal road floors 60-100): curses that spread between fighters standing close, a Curse Ward that anti-magic breaks, Withering Death. Grants the Devil Arc "Megicula" placeholder.
+- `quests/FutureBossMap` knows both; defeated advancements and lang added; docs/bosses/royal_examiner_megicula.md; the owner's all-packs design file saved in docs/design/all_packs (not built).
+
+KEPT: everything else.
+
+CAVEATS: not seen in a game; no wiki was readable (HTTP 402, see the doc), so the kits follow the series from memory and the mod's Megicula kit; they wear the shared person body (no model/skin of their own), have no trophy/drop table yet, and use a plain drop (framework default). Cost: no spawns, no block changes; Megicula's curse tick is once a second over at most 16 fighters.
+
 ## [5.45.2] — Fix: remaining vanilla particles in the Witch Queen fight
 
 FIX: sweep and smoke particles also go through Fx. Everything from 5.44.0 on ships here.

@@ -19,7 +19,9 @@ public final class FutureBossMap {
             Map.entry("rades_spirito", EYE), Map.entry("fana", EYE), Map.entry("patolli", EYE), Map.entry("rhya", EYE),
             Map.entry("mars", new Slot("diamond_kingdom", "boss")),
             Map.entry("lucifero", new Slot("devil_arc", "lucifero")),
-            Map.entry("lucius_zogratis", new Slot("devil_arc", "astaroth")));
+            Map.entry("lucius_zogratis", new Slot("devil_arc", "astaroth")),
+            Map.entry("royal_examiner", new Slot("royal_knights", "boss")),
+            Map.entry("megicula", new Slot("devil_arc", "megicula")));
 
     /** The placeholder this boss pays, or null. */
     public static Slot of(String entityPath) { return entityPath == null ? null : SLOTS.get(entityPath); }

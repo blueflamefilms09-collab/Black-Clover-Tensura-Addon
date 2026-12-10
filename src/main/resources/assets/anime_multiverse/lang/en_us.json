@@ -20917,5 +20917,11 @@
   "arc.dialogue.seabed_citizen.3": "The High Priest Gifso is at the temple. Everyone knows he loves games, so be ready to play.",
   "arc.dialogue.seabed_citizen.4": "The Priests live in the quarters to the north: song, dance and a lot of noise.",
   "arc.dialogue.seabed_citizen.5": "Safe currents to you.",
-  "arc.dialogue.seabed_gifso.8": "Mind the currents on your way home."
+  "arc.dialogue.seabed_gifso.8": "Mind the currents on your way home.",
+  "entity.anime_multiverse.royal_examiner": "Royal Knights Examiner",
+  "entity.anime_multiverse.megicula": "Megicula",
+  "advancement.anime_multiverse.arc.defeated_royal_examiner.title": "Defeated: Royal Knights Examiner",
+  "advancement.anime_multiverse.arc.defeated_royal_examiner.desc": "Defeat the Royal Knights Examiner. Saga: Elf Reincarnation Saga.",
+  "advancement.anime_multiverse.arc.defeated_megicula.title": "Defeated: Megicula",
+  "advancement.anime_multiverse.arc.defeated_megicula.desc": "Defeat Megicula, the Curse Devil. Saga: Elf Reincarnation Saga."
 }
