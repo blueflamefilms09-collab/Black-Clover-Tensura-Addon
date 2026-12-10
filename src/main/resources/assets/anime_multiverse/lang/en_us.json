@@ -20889,5 +20889,7 @@
   "arc.dialogue.seabed_zio.6": "The sea remembers you.",
   "gamerule.nusmpDragonBallRankWish": "Dragon Balls can grant Magic Knight ranks",
   "gamerule.nusmpDragonBallRankWish.description": "On by default. Off: no Dragon Ball wish changes anyone's Magic Knight rank, so the balls can never help on the road to the Wizard King. The Wizard King's own seat is never wished away either way.",
-  "anime_multiverse.dragonballs.rank_off": "The balls will not touch ranks here. A rank is earned."
+  "anime_multiverse.dragonballs.rank_off": "The balls will not touch ranks here. A rank is earned.",
+  "gamerule.nusmpDragonBalls": "Dragon Balls exist",
+  "gamerule.nusmpDragonBalls.description": "On by default. Off: the whole Dragon Ball system is disabled (no summoning, no wishes, no scattering, no voice or chat wishes). /multiverse dragonballs disable and enable flip it."
 }

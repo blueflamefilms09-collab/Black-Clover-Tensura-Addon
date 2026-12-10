@@ -37,6 +37,8 @@ public final class DbCommands {
     /** The {@code dragonballs} node, merged under {@code /multiverse}. */
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("dragonballs").requires(c -> c.hasPermission(2))
+                .then(Commands.literal("disable").executes(c -> power(c.getSource(), false)))
+                .then(Commands.literal("enable").executes(c -> power(c.getSource(), true)))
                 .then(Commands.literal("status").executes(c -> status(c.getSource())))
                 .then(setArg("scatter", (src, s) -> {
                     if (DbSession.of(s) != null) { src.sendFailure(Component.literal("A ritual of that set is running: end it first.")); return 0; }
@@ -96,6 +98,15 @@ public final class DbCommands {
     }
 
     /** {@code /dragonwish}: the clickable menu of the summoner. */
+    /** 5.42.1: the whole Dragon Ball system on or off (sets the nusmpDragonBalls game rule, so it survives restarts). */
+    private static int power(CommandSourceStack src, boolean on) {
+        var rule = com.newuniverse.nusmp.NUGameRules.DRAGON_BALLS;
+        if (rule == null) { src.sendFailure(Component.literal("The game rule is not registered.")); return 0; }
+        src.getServer().getGameRules().getRule(rule).set(on, src.getServer());
+        src.sendSuccess(() -> Component.literal(on ? "Dragon Balls are on again." : "All Dragon Balls are off: no summoning, no wishes, no scattering."), true);
+        return 1;
+    }
+
     public static void registerWish(RegisterCommandsEvent e) {
         CommandDispatcher<CommandSourceStack> d = e.getDispatcher();
         d.register(Commands.literal("dragonwish")

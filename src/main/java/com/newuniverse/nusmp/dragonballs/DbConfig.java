@@ -58,7 +58,13 @@ public final class DbConfig {
         SPEC = b.build();
     }
 
-    public static boolean enabled() { try { return ENABLED.get(); } catch (Throwable t) { return true; } }
+    public static boolean enabled() {
+        try {
+            if (!ENABLED.get()) return false;
+            var srv = net.neoforged.neoforge.server.ServerLifecycleHooks.getCurrentServer();                     // 5.42.1: the game rule / command switch
+            return srv == null || com.newuniverse.nusmp.NUGameRules.dragonBalls(srv.overworld());
+        } catch (Throwable t) { return true; }
+    }
 
     public static int count() { try { return DbRules.clampCount(COUNT.get()); } catch (Throwable t) { return DbRules.CANON_COUNT; } }
 

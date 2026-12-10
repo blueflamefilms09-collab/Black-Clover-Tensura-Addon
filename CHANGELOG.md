@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.42.1] — One switch for ALL Dragon Balls
+
+NEW
+- Game rule `nusmpDragonBalls` (default true) and command `/multiverse dragonballs disable` / `enable` (ops): off = the entire Dragon Ball system is disabled (no summoning, no wishes, no scatter sweeps, no chat or voice wishes). It is checked in `DbConfig.enabled()`, so every existing entry point obeys it. Combines with the old `enabled` config (either one off = off).
+KEPT: the rank-wish rule from 5.42.0 and everything else.
+COST: one game-rule read per check, no new ticks. CAVEAT: not seen in a game; balls already in the world stay as items.
+
 ## [5.42.0] — Dragon Ball rank-wish game rule, quest bosses tick, clearer road, wiki refresh
 
 NEW
