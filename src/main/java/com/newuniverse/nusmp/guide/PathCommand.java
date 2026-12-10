@@ -44,6 +44,7 @@ public final class PathCommand {
         for (PathGuide.Step st : steps) {
             p.sendSystemMessage(Component.literal((st.done() ? "[x] " : "[ ] ") + st.title()).withStyle(st.done() ? net.minecraft.ChatFormatting.GREEN : net.minecraft.ChatFormatting.WHITE));
         }
+        for (String line : PathGuide.beyond()) p.sendSystemMessage(Component.literal("- " + line).withStyle(net.minecraft.ChatFormatting.GRAY));
         if (next != null) p.sendSystemMessage(Component.literal("Next: " + next.title() + ". " + next.how()).withStyle(net.minecraft.ChatFormatting.YELLOW));
         else p.sendSystemMessage(Component.literal("You have walked the whole road. Chase the bosses, relics and Ultimates in the Wiki.").withStyle(net.minecraft.ChatFormatting.GREEN));
     }

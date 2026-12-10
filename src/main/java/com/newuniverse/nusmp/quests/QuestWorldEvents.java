@@ -40,6 +40,8 @@ public final class QuestWorldEvents {
             String path = BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).getPath();
             Iterable<ServerPlayer> who = QuestHooks.participants(dead, e.getSource());
             NusmpEvents.fireAll(who, "boss.defeated", path);
+            FutureBossMap.Slot slot = FutureBossMap.of(path);                      // 5.42.0: the questline's "Awaiting the boss" placeholder
+            if (slot != null) for (ServerPlayer sp : who) NusmpEvents.futureBoss(sp, slot.arc(), slot.boss());
             String floor = switch (path) {
                 case "goliath" -> "goliath";
                 case "charybdis_spawn" -> "charybdis";

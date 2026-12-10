@@ -90,6 +90,7 @@ final class DbWishesPlus {
 
     // ================================================================ rank
     static DbWishes.Outcome rank(ServerPlayer p, BallSet set, String text) {
+        if (!com.newuniverse.nusmp.NUGameRules.dragonBallRankWish(p.level()) || com.newuniverse.nusmp.multiverse.WizardKing.isKing(p)) return no(set, "rank_off");   // 5.42.0 game rule; the king's seat is never wished away
         int cur = MultiverseProfile.step(p);
         int named = WishCatalog.rankStep(text);
         int target = WishRules.rankTarget(set, cur, named);

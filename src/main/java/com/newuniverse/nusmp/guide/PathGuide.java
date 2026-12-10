@@ -34,6 +34,15 @@ public final class PathGuide {
         return s;
     }
 
+    /** 5.42.0: the questline and the long goals, always shown under the road (static text, no new facts to sync). */
+    public static List<String> beyond() {
+        return List.of(
+                "Quests: open FTB Quests (default key J). Arcs 1 to 13 follow the anime in order; each arc's boss is a quest, and a boss you killed ticks it by itself.",
+                "Ranks: your Magic Knight rank grows with stars from bosses and quests. Grand Magic Knight plus 100 net stars lets you /multiverse wizardking claim.",
+                "Wishes: gather the seven Dragon Balls for Shenron. A server can switch the rank wish off with the game rule nusmpDragonBallRankWish.",
+                "Stuck? Ask Genos at the Hub, press F7 and read the Wiki (START HERE), or run /multiverse path again: it always names the next step.");
+    }
+
     /** The first step not done, or null when every step is done. */
     public static Step next(List<Step> steps) {
         for (Step st : steps) if (!st.done()) return st;

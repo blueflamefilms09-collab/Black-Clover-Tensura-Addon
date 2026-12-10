@@ -1,5 +1,22 @@
 # Changelog
 
+## [5.42.0] — Dragon Ball rank-wish game rule, quest bosses tick, clearer road, wiki refresh
+
+NEW
+- Game rule `nusmpDragonBallRankWish` (default true): false = no Dragon Ball wish changes a Magic Knight rank (so the balls can never help toward the Wizard King). The Wizard King can never wish their own rank away, rule or not. (No wish ever granted the crown itself; this closes the rank path.)
+- `quests/FutureBossMap` + hook in `QuestWorldEvents.onDeath`: the questline's "Awaiting the boss" advancements are now granted when the built bosses die: Vetto, Heath Grice / Lotus Whomalt / Revchi Salik, Rades / Fana / Patolli / Rhya, Mars, Lucifero, Lucius. Still awaiting (not built): Royal Knights examiner, Elf host, Megicula.
+- `/multiverse path` now also prints the long goals (questline, ranks and Wizard King, Dragon Balls, where to ask).
+- Wiki: new page "Realms, bosses and the questline"; Wizard King and Multiverse menu pages rewritten to match the 5.41 rework and the real hub tabs.
+
+REPLACED
+- The text of six "future boss" advancement descriptions (said "coming soon" although the boss exists). Wizard King and menu wiki text.
+
+KEPT
+- Everything else; all old ids, game rules and wishes.
+
+COST: one table lookup per boss death, only for players near the boss. No new entities, packets or ticks.
+CAVEATS: not seen in a game. Which entity path each boss registers under was read from the code, not run. The "Custom Menu" request was not specific; only the hub's wiki text was fixed. The new Seabed Temple / Witches' Forest design packs are stored in docs/design/ and not yet built into the realms.
+
 ## [5.41.0] — Wizard King rework: no more hundreds of millions of EP, a bit stronger
 
 Owner: the Wizard King should not give 200,000,000 EP, but should be buffed a bit.
