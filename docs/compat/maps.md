@@ -196,3 +196,5 @@ Owner brief: "players should not be able to claim chunks in the dungeons with FT
 - **Which dimensions:** config `nusmp/nusmp-compat-maps-server.toml` `[compat.maps]`: `blockFtbClaims` (true) and `ftbClaimBlockedDimensions` (default `anime_multiverse:*`: every dimension of the mod, comma separated, `*` is a wildcard). The decision is the pure `ClaimBlockRules` (`ClaimBlockRulesTest`).
 - **Safety:** any failure inside the handler lets the claim through (FTB Chunks must never break because of this mod); a failure while registering is logged and leaves the operators' warning of section 6 on. `/multiverse compat maps` shows "FTB Chunks claim block: ACTIVE".
 - **Not verified:** nothing has been run with FTB Chunks installed. If a future FTB Chunks renames the event, the registration fails softly and the old warning returns; the fallback is to add `anime_multiverse:*` to FTB Chunks' `claim_dimension_blacklist`.
+
+**Shadow Palace (5.48.0):** `dimension_type/shadow_palace.json` (min_y 0, height 384, no skylight, no ceiling, effects `minecraft:the_end`) is in `DimensionAudit.NAMES`; profile OPEN_DARK.

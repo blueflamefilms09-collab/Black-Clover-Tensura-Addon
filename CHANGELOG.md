@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.48.1 - Shadow Palace fix
+
+- **FIXED:** CI `DimensionAuditTest` failed because `shadow_palace` was missing from `DimensionAudit.NAMES`; added it, its lang name and a note in docs/compat/maps.md. Nothing else changed (5.48.0 content is in this release).
+
 ## 5.48.0 - The Shadow Palace
 
 - **NEW:** dimension `shadow_palace` (Tree of Life: 10 rooms + hidden Da'at, 22 lift tubes), `PalacePlan` (pure geometry), `PalaceService` (budgeted build 3000 blocks/6 ms per tick, lifts, fall rescue, room guards, Da'at on 5 cleared rooms), `/multiverse elves palace`, setting `realms.elfPalace`, `PalacePlanTest`.
