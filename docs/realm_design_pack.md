@@ -9,3 +9,6 @@ NEW in the Hidden Sea Temple: Barrier Gate arch with Mana Whirlpool (magma under
 NOT built (needs custom entities, dimensions or models): the pack's r128 dome and own dimension, ziggurat temple, Temple Battle Royale engine, Witch Queen blood fight, Double Invasion event, security golems, Salamander. The existing Queen boss, Gifso and Seabed arena stay.
 
 Cost: about 60,000 blocks once per realm per world, written 3000 blocks / 6 ms a tick at most; no entities, packets or new ticks. The new NPCs ride the existing 200-tick ensure (one box query, at most 9 spawns).
+
+## 5.44.0 additions
+Temple Battle Royale (`realm/game/TempleGame`, rules in `TempleGameRules`) and the Witch Queen's blood fight (`realm/fight/WitchQueenFight`, numbers in `WitchFightRules`). Both tick once a second from `RealmService.inside`, only while a player is in the realm. See CHANGELOG 5.44.0 for what is and is not built.

@@ -1,5 +1,16 @@
 # Changelog
 
+## [5.44.0] — Temple Battle Royale and the Witch Queen's blood fight
+
+NEW
+- Temple Battle Royale (Hidden Sea Temple): `/multiverse realm game` joins Gifso's lobby; after 30 s up to 8 players are sealed into four maze arenas (Sand Garden, Solution Cave, Mangrove Forest, Tide Pool), each with a priest (a boosted trident Drowned, health 120 to 300 by players). Beat yours and the seal lifts. A player who would die is saved at 1 health and sleeps in the Rest Hall, out of the game. 30% chance of the Despair Night between minute 3 and 6: Vetto invades, no time limit. Win: Magic Stones (8, or 24 after Despair), a feast, Regeneration and Luck; a quest event `temple.game`. Loss: 10 minutes or nobody left. Priests drop nothing.
+- Witch Queen fight: Lifeblood Scythe, Scaffold of Fresh Blood, Puppet Bloodflow (the bound player lashes at the nearest friend), Crow Flock (renewed absorption shield), Mana Release at 50%, Blood Cocoon at 30% (heals 25%, only 8% if someone fighting her is wet); water halves every blood hit; every move is shown on the floor for 2 s first.
+- Server settings `realms.witchFight` and `realms.templeGame` (both true). Gifso tells players about the game.
+REPLACED: nothing (her older pocket moves still run beside the new ones). KEPT: everything else.
+NOT BUILT: new priest models and spells (priests are Drowned), the wish menu (a fixed prize), invader helpers Zarick and Zuta, the Queen yielding instead of dying, Water-Magic and Anti-Magic counters beyond being wet, Red Thread of Fate, Salamander and the Double Invasion.
+COST: both run once a second only while somebody is in the realm; at most 8 players checked, 4 priests plus Vetto alive, one boss, no block changes, nothing new on the network beyond chat and particles.
+CAVEATS: not seen in a game; balance (priest health, Queen damage) is a first guess; the puppet is an effect plus a lash, not real control.
+
 ## [5.43.0] — Witches' Forest and Hidden Sea Temple rebuilt from the design packs
 
 NEW

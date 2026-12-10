@@ -31,6 +31,13 @@ public final class RealmCommand {
                     ctx.getSource().sendSuccess(() -> Component.literal(text), false);
                     return 1;
                 }))
+                .then(Commands.literal("game").executes(ctx -> {
+                    ServerPlayer p = ctx.getSource().getPlayerOrException();
+                    if (RealmService.realmOf(p.level()) != Realm.SEA || !RealmConfig.get(RealmConfig.TEMPLE_GAME)) return fail(ctx.getSource(), "Gifso's game is played inside the Hidden Sea Temple.");
+                    String line = com.newuniverse.nusmp.realm.game.TempleGame.join(p);
+                    ctx.getSource().sendSuccess(() -> Component.literal(line), false);
+                    return 1;
+                }))
                 .then(Commands.literal("enter").requires(RealmCommand::admin).then(Commands.argument("realm", StringArgumentType.word()).executes(ctx -> {
                     Realm r = Realm.byId(StringArgumentType.getString(ctx, "realm"));
                     if (r == null) return fail(ctx.getSource(), "Unknown realm. Use witches or sea.");

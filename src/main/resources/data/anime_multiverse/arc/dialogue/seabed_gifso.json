@@ -26,6 +26,10 @@
       {
         "text": "Our people worship Leviathan, the sea god. His shrine lies south, beyond the arena.",
         "key": "arc.dialogue.seabed_gifso.5"
+      },
+      {
+        "text": "Want to play my Battle Royale? Say /multiverse realm game and anyone nearby can join. Beat the priest in your arena and the prize is yours.",
+        "key": "arc.dialogue.seabed_gifso.8"
       }
     ],
     "farewell": [

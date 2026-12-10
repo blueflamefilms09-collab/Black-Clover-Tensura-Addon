@@ -79,6 +79,9 @@ public final class RealmService {
         game.addListener(RealmService::onServerTick);
         game.addListener(RealmService::onLogout);
         game.addListener(RealmService::onDeath);
+        game.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.realm.game.TempleGame::onDeath);   // 5.44.0: a fallen player is saved before anything else sees the death
+        game.addListener(com.newuniverse.nusmp.realm.game.TempleGame::onDrops);
+        game.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> com.newuniverse.nusmp.realm.game.TempleGame.clear());
         game.addListener(RealmBuildQueue::onTick);
         game.addListener(RealmBuildQueue::onStop);
     }
@@ -110,6 +113,7 @@ public final class RealmService {
         UUID id = e.getEntity().getUUID();
         LAST_ATTEMPT.remove(id);
         CROSSED.remove(id);
+        com.newuniverse.nusmp.realm.game.TempleGame.onLogout(id);
     }
 
     private static void second(MinecraftServer server) {
@@ -305,7 +309,11 @@ public final class RealmService {
         if (r == Realm.WITCHES && server.getTickCount() % 200 == 0 && !here.isEmpty()) com.newuniverse.nusmp.realm.village.WitchVillage.ensure(lvl, s.ox, s.oy, s.oz);
         if (r == Realm.SEA && server.getTickCount() % 200 == 0 && !here.isEmpty()) com.newuniverse.nusmp.realm.village.SeabedTemple.ensure(lvl, s.ox, s.oy, s.oz);
         LabyrinthGuardianEntity queen = r == Realm.WITCHES ? liveGuardian(lvl, s, plan) : null;
-        if (queen != null) PocketBossMoves.tick(lvl, queen, here, lvl.getGameTime(), 0x57A1C0DEL);
+        if (queen != null) {
+            PocketBossMoves.tick(lvl, queen, here, lvl.getGameTime(), 0x57A1C0DEL);
+            if (RealmConfig.get(RealmConfig.WITCH_FIGHT)) com.newuniverse.nusmp.realm.fight.WitchQueenFight.tick(lvl, queen, here, lvl.getGameTime());   // 5.44.0
+        }
+        if (r == Realm.SEA && RealmConfig.get(RealmConfig.TEMPLE_GAME)) com.newuniverse.nusmp.realm.game.TempleGame.second(server, lvl, s.ox, s.oy, s.oz);   // 5.44.0
     }
 
     private static AABB lair(RealmData.State s, Plan plan) {

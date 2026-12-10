@@ -12,6 +12,7 @@ public final class RealmConfig {
     public static final ModConfigSpec.DoubleValue WITCHES_EP, SEA_EP;
     public static final ModConfigSpec.DoubleValue TEAR_CHANCE;
     public static final ModConfigSpec.IntValue BOSS_RESPAWN_MINUTES;
+    public static final ModConfigSpec.BooleanValue WITCH_FIGHT, TEMPLE_GAME;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -30,6 +31,8 @@ public final class RealmConfig {
                 .define("epGate", true);
         WITCHES_EP = b.comment("EP needed to enter the Witches' Forest.").defineInRange("witchesEp", 250_000.0, 0.0, 1.0e15);
         SEA_EP = b.comment("EP needed to enter the Hidden Sea Temple.").defineInRange("seaEp", 1_000_000.0, 0.0, 1.0e15);
+        WITCH_FIGHT = b.comment("5.44.0: the Witch Queen fights with blood magic (scythe, scaffold, puppet, cocoon, crows). Off: she keeps only her older pocket-boss moves.").define("witchFight", true);
+        TEMPLE_GAME = b.comment("5.44.0: Gifso's Temple Battle Royale in the Hidden Sea Temple (/multiverse realm game). Off: the command refuses.").define("templeGame", true);
         b.pop();
         SPEC = b.build();
     }
