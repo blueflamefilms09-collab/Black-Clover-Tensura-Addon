@@ -224,6 +224,9 @@ public final class RealmService {
     }
 
     // ---------------------------------------------------------------- travel
+    /** The night of the full moon (Overworld rules: moon phase 0 and the night half of the day); other dimensions use their own clock. */
+    static boolean fullMoonNight(ServerLevel l) { long t = l.getDayTime() % 24000L; return l.getMoonPhase() == 0 && t >= 13000L && t <= 23000L; }
+
     /** Carries a player into a realm (building it first, once). Returns false when it could not be done. */
     public static boolean enter(ServerPlayer p, Realm r) { return enter(p, r, false); }
 
@@ -234,6 +237,11 @@ public final class RealmService {
         if (!bypassEp && !p.isCreative() && !RealmRules.epOk(com.newuniverse.nusmp.avatar.TensuraBridge.ep(p), need, RealmConfig.get(RealmConfig.EP_GATE))) {
             p.displayClientMessage(Component.literal(r.title() + " will not open for you yet. It asks for " + String.format(java.util.Locale.ROOT, "%,.0f", need) + " EP.").withStyle(ChatFormatting.RED), false);
             CROSSED.put(p.getUUID(), p.serverLevel().getGameTime());   // no message every second while standing in the tear
+            return false;
+        }
+        if (r == Realm.SEA && !bypassEp && !p.isCreative() && RealmConfig.get(RealmConfig.SEA_FULL_MOON) && !fullMoonNight(p.serverLevel())) {   // 5.49.0
+            p.displayClientMessage(Component.literal("The currents are too strong. Wait for a full-moon night.").withStyle(ChatFormatting.AQUA), true);
+            CROSSED.put(p.getUUID(), p.serverLevel().getGameTime());
             return false;
         }
         ServerLevel to = server.getLevel(key(r));

@@ -23,6 +23,12 @@ public final class TempleGameRules {
     /** Where the invaders appear: the board of Gifso's arena. */
     public static final int[] INVASION = {0, 2, 65};
 
+    /** 5.49.0: the wish a winner may make (one pick, within five minutes). The ids are what the clickable buttons send. */
+    public static final String[] WISHES = {"stones", "gear", "vitality", "sigil"};
+    public static final int WISH_TICKS = 6000;
+
+    public static boolean validWish(String id) { for (String w : WISHES) if (w.equals(id)) return true; return false; }
+
     public static Arena arenaFor(int playerIndex) { return ARENAS[Math.floorMod(playerIndex, ARENAS.length)]; }
 
     /** Players sealed in their arena may not stray beyond its radius (plus a little). */

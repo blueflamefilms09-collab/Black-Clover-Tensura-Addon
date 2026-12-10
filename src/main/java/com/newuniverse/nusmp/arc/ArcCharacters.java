@@ -54,5 +54,6 @@ public final class ArcCharacters {
         com.newuniverse.nusmp.arc.npc.GenosNpc.registerAll();   // 5.38.0: Genos of One Punch Man, a Hub guide who explains the road (appended so the roster order before stays)
         com.newuniverse.nusmp.arc.kakashi.KakashiBosses.registerAll();   // the Kakashi Hatake boss (docs/bosses/kakashi.md): appended after Sinbad so the roster order of everything before stays
         com.newuniverse.nusmp.arc.royal.RoyalBosses.registerAll();   // 5.46.0: the Royal Knights Examiner and Megicula (docs/bosses/royal_examiner_megicula.md), appended last so the roster order before stays
+        com.newuniverse.nusmp.arc.seabed.SeabedBosses.registerAll();   // 5.49.0: Zarick and Zuta, the Despair Night invaders, appended last
     }
 }

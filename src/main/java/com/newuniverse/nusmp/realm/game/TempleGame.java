@@ -51,6 +51,8 @@ public final class TempleGame {
     private static final Set<UUID> OUT = new LinkedHashSet<>();                 // defeated, asleep in the Rest Hall
     private static final List<UUID> PRIESTS = new ArrayList<>();
     private static UUID vetto;
+    private static final List<UUID> INVADERS = new ArrayList<>();                  // 5.49.0: Zarick and Zuta of the Despair Night
+    private static final Map<UUID, Long> WISHES = new LinkedHashMap<>();             // 5.49.0: winners who may still pick one wish (until this game tick)
     private static long lobbyEnds, startedAt;
     private static int despairAt = -1;
     private static boolean despair;
@@ -155,6 +157,12 @@ public final class TempleGame {
         despair = true;
         var made = ArcSpawner.summon(lvl, EarlyRoster.VETTO, new Vec3(ox + TempleGameRules.INVASION[0] + 0.5, oy + TempleGameRules.INVASION[1], oz + TempleGameRules.INVASION[2] + 0.5), 0f, alive, true);
         if (made.boss() != null) { vetto = made.boss().getUUID(); made.boss().addTag(FOE_TAG); }
+        if (made.boss() != null) {                                                  // 5.49.0: Zarick (chains) and Zuta (vines) come with him; Vetto alone decides the win
+            for (var c : List.of(com.newuniverse.nusmp.arc.seabed.SeabedTable.ZARICK, com.newuniverse.nusmp.arc.seabed.SeabedTable.ZUTA)) {
+                var extra = ArcSpawner.summon(lvl, c, new Vec3(ox + TempleGameRules.INVASION[0] + (INVADERS.size() == 0 ? -6 : 6) + 0.5, oy + TempleGameRules.INVASION[1], oz + TempleGameRules.INVASION[2] + 0.5), 0f, alive, true);
+                if (extra.boss() != null) { extra.boss().addTag(FOE_TAG); INVADERS.add(extra.boss().getUUID()); }
+            }
+        }
         tell(alive, "Gifso: Despair Night! I am changing the rules: no time limit. Defeat the invader and I will grant your wish!", ChatFormatting.DARK_RED);
         if (vetto == null) { win(lvl, alive, true); return; }                    // Vetto is switched off on this server: the despair is won by waiting it out
         for (UUID id : new ArrayList<>(PRIESTS)) { var e = lvl.getEntity(id); if (e != null) e.discard(); }
@@ -171,8 +179,36 @@ public final class TempleGame {
             p.setHealth(p.getMaxHealth());
             p.displayClientMessage(Component.literal("Gifso: You win! A feast and a wish within my power. Come and play again!").withStyle(ChatFormatting.GOLD), false);
             NusmpEvents.fire(p, "temple.game", wasDespair ? "despair" : "win");
+            offerWish(lvl, p, wasDespair);
         }
         reset(lvl, true);
+    }
+
+    /** 5.49.0: the winner may pick one wish within five minutes (clickable chat buttons); the fixed prize above is kept. Off with {@code realms.templeWish}. */
+    private static void offerWish(ServerLevel lvl, ServerPlayer p, boolean despair) {
+        if (!com.newuniverse.nusmp.realm.RealmConfig.get(com.newuniverse.nusmp.realm.RealmConfig.TEMPLE_WISH)) return;
+        if (WISHES.size() >= 16) WISHES.remove(WISHES.keySet().iterator().next());
+        WISHES.put(p.getUUID(), lvl.getGameTime() + TempleGameRules.WISH_TICKS);
+        var line = Component.literal("Gifso: One wish within my power. Choose: ").withStyle(ChatFormatting.GOLD);
+        String[][] labels = {{"stones", "[Magic Stones]"}, {"gear", "[Sea Treasure]"}, {"vitality", "[Vitality]"}, {"sigil", "[Tide Sigil]"}};
+        for (String[] l : labels) line.append(Component.literal(l[1] + " ").withStyle(st -> st.withColor(ChatFormatting.AQUA).withBold(true)
+                .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/multiverse realm wish " + l[0]))));
+        p.displayClientMessage(line, false);
+    }
+
+    /** One wish, once, only within the window after a win. Returns the line to tell the player. */
+    public static String wish(ServerPlayer p, String id) {
+        Long until = WISHES.get(p.getUUID());
+        if (until == null || p.level().getGameTime() > until) { WISHES.remove(p.getUUID()); return "You have no wish to make."; }
+        if (!TempleGameRules.validWish(id)) return "Gifso does not know that wish.";
+        WISHES.remove(p.getUUID());
+        switch (id) {
+            case "stones" -> p.getInventory().add(new ItemStack(NUItems.MAGIC_STONE.get(), 16));
+            case "gear" -> { p.getInventory().add(new ItemStack(Items.HEART_OF_THE_SEA)); p.getInventory().add(new ItemStack(Items.NAUTILUS_SHELL, 4)); p.getInventory().add(new ItemStack(Items.TRIDENT)); }
+            case "vitality" -> { p.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, 36000, 2)); p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 12000, 3)); }
+            default -> p.getInventory().add(new ItemStack(com.newuniverse.nusmp.realm.RealmItems.TIDE_GATE_SIGIL.get()));
+        }
+        return "Gifso grants your wish.";
     }
 
     private static void tell(List<ServerPlayer> to, String text, ChatFormatting c) { for (ServerPlayer p : to) p.displayClientMessage(Component.literal(text).withStyle(c), false); }
@@ -181,14 +217,16 @@ public final class TempleGame {
     private static void reset(ServerLevel lvl, boolean won) {
         for (UUID id : new ArrayList<>(PRIESTS)) { var e = lvl.getEntity(id); if (e != null) e.discard(); }
         if (vetto != null) { var e = lvl.getEntity(vetto); if (e != null) e.discard(); }
+        for (UUID id : INVADERS) { var e = lvl.getEntity(id); if (e != null) e.discard(); }
+        INVADERS.clear();
         PRIESTS.clear(); LOBBY.clear(); ARENA_OF.clear(); OUT.clear();
         vetto = null; despair = false; despairAt = -1; phase = Phase.IDLE;
     }
 
     /** Server stopping, or the realm is unloaded: forget everything. */
-    public static void clear() { PRIESTS.clear(); LOBBY.clear(); ARENA_OF.clear(); OUT.clear(); vetto = null; despair = false; despairAt = -1; phase = Phase.IDLE; }
+    public static void clear() { INVADERS.clear(); WISHES.clear(); PRIESTS.clear(); LOBBY.clear(); ARENA_OF.clear(); OUT.clear(); vetto = null; despair = false; despairAt = -1; phase = Phase.IDLE; }
 
-    public static void onLogout(UUID id) { LOBBY.remove(id); if (ARENA_OF.remove(id) != null) OUT.remove(id); }
+    public static void onLogout(UUID id) { WISHES.remove(id); LOBBY.remove(id); if (ARENA_OF.remove(id) != null) OUT.remove(id); }
 
     /** A player who would die in the game is saved at 1 health, put to sleep in the Rest Hall, and is out. */
     public static void onDeath(LivingDeathEvent e) {

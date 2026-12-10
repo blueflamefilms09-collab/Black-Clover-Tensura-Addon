@@ -14,6 +14,9 @@ public final class WitchFightRules {
     /** Water weakens blood: a wet victim takes half. */
     public static float wet(float amount, boolean wet) { return wet ? amount * 0.5f : amount; }
 
+    /** 5.49.0: the Queen concedes when her health falls below this part, and stops fighting (her health is held at 5% and her AI is off); the players' last blow kills her, so her drops and quest credit still apply. */
+    public static final double YIELD_BELOW = 0.12;
+
     public static boolean releaseDue(double ratio, boolean used) { return !used && ratio < 0.5; }
 
     public static boolean cocoonDue(double ratio, boolean used) { return !used && ratio < 0.3; }

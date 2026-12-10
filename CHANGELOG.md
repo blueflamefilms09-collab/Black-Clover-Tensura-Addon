@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.49.0 - Seabed and Witch extras: Zarick, Zuta, wishes, the Queen yields
+
+NEW
+- Zarick (Chain) and Zuta (Vine/Trap) bosses (`arc/seabed`, 8 moves each, tests `SeabedTableTest`); they invade with Vetto on the Despair Night of Gifso's game. Advancements, names, roster entries.
+- Wish choice for the game's winners: `/multiverse realm wish stones|gear|vitality|sigil` (clickable); setting `realms.templeWish`.
+- The Witch Queen concedes below 12% health instead of fighting on; setting `realms.queenYield`.
+- Full-moon entry rule for the Seabed Temple; setting `realms.seaFullMoon` (default off).
+
+REPLACED: nothing. KEPT: the fixed prize, the Queen's moves, every old entry rule.
+NOT BUILT: Salamander, Double Invasion, Red Thread of Fate, models, the Mana Whirlpool (docs/seabed_witch_extras.md).
+COST: bounded, see the doc. CAVEATS: not seen in a game; Zarick/Zuta wear the shared person body; balance is a first guess.
+
 ## 5.48.1 - Shadow Palace fix
 
 - **FIXED:** CI `DimensionAuditTest` failed because `shadow_palace` was missing from `DimensionAudit.NAMES`; added it, its lang name and a note in docs/compat/maps.md. Nothing else changed (5.48.0 content is in this release).

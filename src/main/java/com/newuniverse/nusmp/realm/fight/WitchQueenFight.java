@@ -35,7 +35,7 @@ public final class WitchQueenFight {
 
     private enum Move { SCYTHE, SCAFFOLD, PUPPET }
 
-    private static final class State { long nextAt = -1, landAt = -1, shieldAt = -1; Move move; int turn; boolean release, cocoon; double ax, az, dx, dz; UUID puppet; }
+    private static final class State { long nextAt = -1, landAt = -1, shieldAt = -1; boolean yielded; Move move; int turn; boolean release, cocoon; double ax, az, dx, dz; UUID puppet; }
 
     private static final int MAX_STATES = 4;
     private static final Map<UUID, State> STATES = new LinkedHashMap<>() {
@@ -50,6 +50,14 @@ public final class WitchQueenFight {
         List<ServerPlayer> foes = new ArrayList<>();
         for (ServerPlayer p : here) if (p.isAlive() && !p.isSpectator() && !p.isCreative() && p.distanceToSqr(q) <= WitchFightRules.RANGE * WitchFightRules.RANGE && foes.size() < WitchFightRules.MAX_TARGETS) foes.add(p);
         State s = STATES.computeIfAbsent(q.getUUID(), k -> new State());
+        if (s.yielded) return;                                                                            // 5.49.0: she has conceded and no longer fights; the last blow is the players' (her drops and quest credit follow it)
+        if (com.newuniverse.nusmp.realm.RealmConfig.get(com.newuniverse.nusmp.realm.RealmConfig.QUEEN_YIELD) && !foes.isEmpty() && q.getHealth() / Math.max(1f, q.getMaxHealth()) < WitchFightRules.YIELD_BELOW) {
+            s.yielded = true;
+            q.setHealth(Math.max(q.getHealth(), q.getMaxHealth() * 0.05f));
+            q.setNoAi(true);
+            say(lvl, "Ursula: Enough. The thread of fate has chosen. I concede... finish it, and take what you came for.");
+            return;
+        }
         if (foes.isEmpty()) { s.landAt = -1; return; }
         // the Crow Flock: a shield of feathers that takes the first blows, renewed every six seconds
         if (now >= s.shieldAt && !q.hasEffect(MobEffects.ABSORPTION)) {

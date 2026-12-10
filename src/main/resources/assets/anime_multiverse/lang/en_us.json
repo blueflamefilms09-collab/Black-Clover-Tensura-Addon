@@ -20924,5 +20924,11 @@
   "advancement.anime_multiverse.arc.defeated_royal_examiner.desc": "Defeat the Royal Knights Examiner. Saga: Elf Reincarnation Saga.",
   "advancement.anime_multiverse.arc.defeated_megicula.title": "Defeated: Megicula",
   "advancement.anime_multiverse.arc.defeated_megicula.desc": "Defeat Megicula, the Curse Devil. Saga: Elf Reincarnation Saga.",
-  "dimension.anime_multiverse.shadow_palace": "The Shadow Palace"
+  "dimension.anime_multiverse.shadow_palace": "The Shadow Palace",
+  "entity.anime_multiverse.zarick": "Zarick",
+  "entity.anime_multiverse.zuta": "Zuta",
+  "advancement.anime_multiverse.arc.defeated_zarick.title": "Defeated: Zarick",
+  "advancement.anime_multiverse.arc.defeated_zarick.desc": "Defeat Zarick of the Chains. Saga: Elf Reincarnation Saga.",
+  "advancement.anime_multiverse.arc.defeated_zuta.title": "Defeated: Zuta",
+  "advancement.anime_multiverse.arc.defeated_zuta.desc": "Defeat Zuta of the Vines. Saga: Elf Reincarnation Saga."
 }
