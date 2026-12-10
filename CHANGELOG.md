@@ -1,5 +1,14 @@
 # Changelog
 
+## [5.47.0] — Elf Reincarnation event (first part)
+
+NEW
+- `/multiverse elves start|stop|status|join|decline|bond|release`: an opt-in server event with invitation buttons, a boss bar, waves of Possessed Knights, Fana + Vetto + Rhya (three estates), Patolli, Zagred, and the Spirit Light Tree choice. 45-minute limit, max 16 defenders, max 24 knights.
+- Elf Soul: a hidden 8% roll per player (`realms.elfSoulChance`), wakes at the Glow, pressure meter -> 15 s takeover (hits only monsters unless `realms.elfPvp`), end choice Bond (permanent small traits) or Release (keepsake).
+- Settings `realms.elfEvent`, `realms.elfPvp`, `realms.elfSoulChance`; docs/elf_event.md.
+
+KEPT: everything. NOT BUILT: the two dimensions, gate, monument trigger, Licht, the new elf bosses and the Tensura-elf layer (full list in docs/elf_event.md). Not seen in a game. Cost: bounded, see the doc.
+
 ## [5.46.0] — Royal Knights Examiner and Megicula bosses
 
 NEW
