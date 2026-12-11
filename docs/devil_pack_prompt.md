@@ -8,9 +8,10 @@ You are a game-design writer and concept artist's brief-writer for a Minecraft 1
 
 - A player has a **grimoire** (Black Clover style) with a **magic** (Fire, Time, Anti-Magic, ...). Covers go three-leaf, four-leaf, five-leaf, plus Black Magic (mod-only, top).
 - A player can sign **contracts** with devils from many worlds. Every devil has a **rank**: Low, Mid, High, Supreme.
-- **Merge:** a player with a four-leaf grimoire and a signed Even or Dominance contract with a High or Supreme devil may merge it. The grimoire becomes **darkened** and **five-leaf** (Supreme gives Black Magic). Describe the darkened look per devil (cover colour, cracks, glow, emblem, leaf glyphs).
+- **Darkening (UPDATED):** signing a contract with ANY devil, of any rank, darkens the player's grimoire into a **five-leaf** (Spade kingdom: triple spade). Describe the darkened look per devil (cover colour, cracks, glow, emblem, leaf glyphs), and also a 'base darkened' look used when a player holds several devils. Black Magic (mod-only top cover) is kept for a Supreme devil's merge; describe that one too.
 - **Capacity:** every devil has a point value and a player has a fixed capacity (proposal: capacity 10; Low 1, Mid 2, High 5, Supreme 7; at most 6 Low and 3 Mid). You do not change the values; use them for your balance notes.
-- **Own magic:** each devil gives the contract holder an entirely **new magic** that is added to their grimoire as a set of pages (like Time Magic from Astaroth, Anti-Magic from Liebe, Gravity from Lucifero, Spatial from Beelzebub). The holder's own magic is also strongly buffed by the contract. A Low devil gives a small set (3 arts), Mid 4, High 6, Supreme 8, plus one **Ultimate** art for High and Supreme.
+- **Own magic (UPDATED):** each devil gives the contract holder an entirely **new magic** with its own page set, shown as a SEPARATE Devil page set next to the grimoire (it does not use the grimoire's 6/9/12/16 page slots). It is like Time Magic from Astaroth, Anti-Magic from Liebe, Gravity from Lucifero, Spatial from Beelzebub. The holder's own grimoire magic is also strongly buffed by the contract. **There is NO fixed number of arts per rank: the number of arts depends on the devil's attribute.** A narrow attribute (a single trick like Foresight or Word) may have 3 or 4 arts; a broad one (Gravity, Spatial, Time, Causality, Curse) may have 10 or more. Decide the count per devil from what that devil can canonically do, and say why. Give every devil at least 3 and at most 14 arts. High and Supreme devils also get one **Ultimate**.
+- **Capacity:** a player may hold several devils at once (up to 6 Low, 3 Mid, and High/Supreme only while points are free); more than one devil's arts can be on one player, so arts must not clash (note any pair that would).
 - Devils of **Black Clover** (Liebe, Lucifero, Beelzebub, Astaroth, Megicula, Lucifugus, Zagred, Lilith, Nahamah, Walgner and any others you know), **Chainsaw Man** (Fox, Curse, Future, Ghost devils), **Black Butler** (Sebastian), **Blue Exorcist** (kins of Iblis, Egyn, Amaimon, Astaroth, Lucifer), **Tensura** (the seven Primordials: Noir, Blanc, Jaune, Violet, Rouge, Vert, Bleu), **Dororo** (Hall of Hell demon), **Berserk** (God Hand), **Fairy Tail** (Etherious). Cover every one of these, and add any canon devil you think is missing (say which and why).
 
 ## Rules for your answers
@@ -53,3 +54,20 @@ For each High and Supreme devil: three short in-game text lines: the **offer lin
 Do the Black Clover devils first, then the other Supreme and High devils, then Mid, then Low. If you cannot finish everything in one answer, finish whole devils (all files for them) and say exactly which devils are done and which remain; do not write half a devil.
 
 Begin with `devils_index.json` and a plain list of which devils you can and cannot research.
+
+## Extra deliverables (UPDATED)
+
+### 7. `pages_layout.md`
+For each devil, the page list in the order a player unlocks them (page 1 is free at signing; later pages unlock by mastery of that devil, in percent), plus the key/hotbar feel: which arts are quick taps, which are held/charged, which are toggles. Say how many pages the devil has and why (attribute breadth).
+
+### 8. `darkened_grimoire_sheet.md`
+One sheet that lists, for every devil, the darkened five-leaf cover as a table: devil, base cover colour, trim colour, glow colour, emblem motif, crack pattern, leaf glyph colour. Also the three states: first contract (lightly darkened), several devils (heavier, mixed colours), merged Supreme (Black Magic). Say how the mixed state blends the colours.
+
+### 9. `combos_and_clashes.md`
+Which two devils' arts combine well (a "double art" in the anime sense), which clash, and which should be forbidden together by rule. Include the in-lore reason.
+
+### 10. `attribute_breadth.md`
+A table: attribute (Gravity, Spatial, Time, Curse, Anti-Magic, Word, Foresight, Beast, Ghost, Soul, Rot, Flame, Water, Earth, Light, Ether, Causality, and any new ones you propose), how broad it is (narrow / medium / broad), and the chosen number of arts, with a one-line reason.
+
+### 11. `art_sheet_per_devil.png-briefs.md`
+For every devil, one image brief for a single 'art sheet': a grid of all its spell icons (16x16 each, shown at 4x) on a dark background, plus one large effect sketch. State grid size and the palette so the artist can match them.
