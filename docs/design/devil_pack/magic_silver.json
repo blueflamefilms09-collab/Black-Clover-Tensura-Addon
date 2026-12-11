@@ -1,0 +1,140 @@
+{
+  "devil": "silver",
+  "magic_name": "Ice Devil Slayer Magic",
+  "theme": "The Gate who hunts demons: purple ice that freezes landscapes and bites hardest on devils.",
+  "colours": {
+    "primary": "#1B1F3A",
+    "secondary": "#6A4FC9",
+    "accent": "#CFE8FF"
+  },
+  "own_magic_buff": {
+    "stat": "ice spell power",
+    "percent": 0.25,
+    "why": "Silver froze a whole village and its eternal flame alone; devil-slaying ice."
+  },
+  "arts": [
+    {
+      "id": "ice_devils_rage",
+      "name": "Ice Devil's Rage",
+      "type": "cone",
+      "canon_basis": "Ice Devil's Rage",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 14,
+      "max_targets": 6,
+      "effect": "Inhales and breathes a purple blizzard that hits hard and throws targets back.",
+      "status_effects": [
+        "slowness III 3s"
+      ],
+      "counter": "Fire walls; strong wind; blocking with a shield halves it.",
+      "worst_case_cost": "1 cone check (14 blocks, 45 degrees), 6 targets."
+    },
+    {
+      "id": "ice_devils_laughter",
+      "name": "Ice Devil's Laughter",
+      "type": "zone",
+      "canon_basis": "Ice Devil's Laughter",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 12,
+      "range_blocks": 18,
+      "max_targets": 6,
+      "effect": "Leaps and drops a rain of large ice shards on a 4-block area.",
+      "status_effects": [
+        "slowness II 2s"
+      ],
+      "counter": "Moving out during the 0.8s shadow telegraph; roofs.",
+      "worst_case_cost": "1 leap, 8 falling shards, 6 targets."
+    },
+    {
+      "id": "absolute_zero_sweep",
+      "name": "Absolute Zero Sweep",
+      "type": "cone",
+      "canon_basis": "Instant freezing with a swipe of the arm",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 22,
+      "range_blocks": 10,
+      "max_targets": 4,
+      "effect": "A swipe of the arm freezes up to 4 targets solid for 2.5s (bosses 1s).",
+      "status_effects": [
+        "slowness VI 2.5s",
+        "mining fatigue III 2.5s"
+      ],
+      "counter": "Fire damage thaws early; fire-immune targets take half.",
+      "worst_case_cost": "1 cone check (10 blocks, 70 degrees), 4 targets."
+    },
+    {
+      "id": "devil_slayer_edge",
+      "name": "Devil Slayer's Edge",
+      "type": "buff",
+      "canon_basis": "Devil Slayer magic is especially effective against demons",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 40,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 10s the holder's attacks deal 40% more damage to demons, undead and devil-contract holders, and stop their regeneration.",
+      "status_effects": [
+        "glowing on hit 3s"
+      ],
+      "counter": "Does nothing extra against normal mobs.",
+      "worst_case_cost": "1 buff, 10s."
+    },
+    {
+      "id": "eat_ice",
+      "name": "Devour Ice",
+      "type": "buff",
+      "canon_basis": "Slayers eat their element to recover",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 30,
+      "range_blocks": 6,
+      "max_targets": 0,
+      "effect": "Swallows frost from the holder's own ice arts or ice projectiles within 6s and 6 blocks: heals and grants absorption. Never removes placed blocks.",
+      "status_effects": [
+        "absorption II 10s",
+        "regeneration I 4s"
+      ],
+      "counter": "Only works with ice nearby; fire removes the frost first.",
+      "worst_case_cost": "1 small area check for own frost entities."
+    },
+    {
+      "id": "frost_step",
+      "name": "Frost Step",
+      "type": "teleport",
+      "canon_basis": "Teleportation with a burst of smoke",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 12,
+      "max_targets": 0,
+      "effect": "Teleports up to 12 blocks in sight, leaving a frost cloud that slows those it touches.",
+      "status_effects": [
+        "slowness I 2s"
+      ],
+      "counter": "Anti-Magic zones block it; needs line of sight.",
+      "worst_case_cost": "1 teleport, 1 small cloud."
+    }
+  ],
+  "ultimate": {
+    "id": "eternal_frost_seal",
+    "name": "Eternal Frost Seal",
+    "type": "ultimate",
+    "canon_basis": "Froze the Sun Village and its Eternal Flame",
+    "damage_scale": "high",
+    "mana_cost": "high",
+    "cooldown_s": 200,
+    "range_blocks": 10,
+    "max_targets": 8,
+    "effect": "Freezes everything in a 10-block radius for 3s (bosses 1s) and puts out fire. The ice shell over the ground is cosmetic and melts away in 6s; no blocks are changed.",
+    "status_effects": [
+      "slowness VI 3s",
+      "mining fatigue III 3s",
+      "fire extinguished"
+    ],
+    "counter": "Being outside the radius; fire-immune or ice-immune targets take half; Anti-Magic.",
+    "worst_case_cost": "1 area check radius 10, 8 targets, cosmetic ice for 6s."
+  }
+}

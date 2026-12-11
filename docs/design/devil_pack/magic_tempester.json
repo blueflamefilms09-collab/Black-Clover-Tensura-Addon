@@ -1,0 +1,141 @@
+{
+  "devil": "tempester",
+  "magic_name": "Calamity Curse",
+  "theme": "The Immortal Calamity: a different natural disaster from each hand.",
+  "colours": {
+    "primary": "#2E2A24",
+    "secondary": "#7A8F9E",
+    "accent": "#F2D04B"
+  },
+  "own_magic_buff": {
+    "stat": "area spell radius",
+    "percent": 0.15,
+    "why": "His Curse calls whole disasters: tornadoes, quakes, fire, lightning, rain."
+  },
+  "arts": [
+    {
+      "id": "cyclone",
+      "name": "Cyclone",
+      "type": "projectile",
+      "canon_basis": "Cyclone (Hyuru)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 10,
+      "range_blocks": 18,
+      "max_targets": 5,
+      "effect": "Sends a tornado forward that drags and lifts the targets it passes.",
+      "status_effects": [
+        "levitation 1s"
+      ],
+      "counter": "Heavy targets; walls stop it; wind arts can cancel it.",
+      "worst_case_cost": "1 moving zone entity, 3s, 5 targets."
+    },
+    {
+      "id": "impact",
+      "name": "Impact",
+      "type": "cone",
+      "canon_basis": "Impact (Dodon)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 8,
+      "range_blocks": 6,
+      "max_targets": 4,
+      "effect": "A palm thrust sets off a local quake: targets in front are spun away and stunned briefly.",
+      "status_effects": [
+        "slowness IV 1s",
+        "nausea 3s"
+      ],
+      "counter": "Being airborne; knockback resistance.",
+      "worst_case_cost": "1 cone check (6 blocks), 4 targets."
+    },
+    {
+      "id": "inferno",
+      "name": "Inferno",
+      "type": "aura",
+      "canon_basis": "Inferno (Boh)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 4,
+      "max_targets": 8,
+      "effect": "Flames burst from the whole body, hitting everyone within 4 blocks and throwing them back.",
+      "status_effects": [
+        "fire 4s"
+      ],
+      "counter": "Fire resistance; water; Downpour cancels it.",
+      "worst_case_cost": "1 area check radius 4, 8 targets."
+    },
+    {
+      "id": "thunderbolt",
+      "name": "Thunderbolt",
+      "type": "projectile",
+      "canon_basis": "Thunderbolt (Gororon)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 20,
+      "max_targets": 1,
+      "effect": "Throws a sphere that traps one target for 1s, then calls a lightning bolt down into it.",
+      "status_effects": [
+        "slowness V 1s",
+        "glowing 2s"
+      ],
+      "counter": "Lightning resistance; breaking the sphere with damage frees the target.",
+      "worst_case_cost": "1 projectile, 1 trap, 1 lightning visual (no fire, no block change)."
+    },
+    {
+      "id": "sink",
+      "name": "Sink",
+      "type": "zone",
+      "canon_basis": "Sink",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 18,
+      "range_blocks": 14,
+      "max_targets": 4,
+      "effect": "Turns a 3-block patch into quicksand for 4s: targets sink, root and suffocate lightly. Ground stays unchanged (visual only).",
+      "status_effects": [
+        "slowness V 4s",
+        "mining fatigue II 4s"
+      ],
+      "counter": "Flight; jumping out in the first 0.5s.",
+      "worst_case_cost": "1 zone radius 3, 4 targets, 4s."
+    },
+    {
+      "id": "downpour",
+      "name": "Downpour",
+      "type": "zone",
+      "canon_basis": "Downpour",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 20,
+      "range_blocks": 16,
+      "max_targets": 8,
+      "effect": "Calls heavy rain on a 6-block area for 6s: puts out fire, weakens fire arts inside by half, and slows.",
+      "status_effects": [
+        "slowness I 6s"
+      ],
+      "counter": "Roofs; wind; leaving the area.",
+      "worst_case_cost": "1 zone radius 6, 8 targets, 6s."
+    }
+  ],
+  "ultimate": {
+    "id": "magical_barrier_particles",
+    "name": "Magical Barrier Particles",
+    "type": "ultimate",
+    "canon_basis": "Magical Barrier Particles (self-explosion into black mist)",
+    "damage_scale": "high",
+    "mana_cost": "high",
+    "cooldown_s": 240,
+    "range_blocks": 8,
+    "max_targets": 8,
+    "effect": "The holder bursts into black mist for 3s (untouchable, cannot act) and spreads Barrier Particles in 8 blocks for 8s: mana drain and sickness for everyone inside. The holder pays 25% of max health. Never lethal by itself.",
+    "status_effects": [
+      "poison II 8s",
+      "weakness II 8s",
+      "mining fatigue I 8s"
+    ],
+    "counter": "Leaving the cloud; wind arts blow it away early; non-mages lose no mana.",
+    "worst_case_cost": "1 area check per second for 8s, 8 targets."
+  }
+}

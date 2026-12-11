@@ -1,0 +1,141 @@
+{
+  "devil": "kyoka",
+  "magic_name": "Enhancement Curse",
+  "theme": "Goddess of the Slave Planet: sharpen pain, steal senses, and grow stronger every second.",
+  "colours": {
+    "primary": "#1E3B2F",
+    "secondary": "#3FA66B",
+    "accent": "#7FD6FF"
+  },
+  "own_magic_buff": {
+    "stat": "melee damage",
+    "percent": 0.2,
+    "why": "Her Curse enhances bodies; she used it on herself to grow stronger each second."
+  },
+  "arts": [
+    {
+      "id": "pain_amplification",
+      "name": "Pain Amplification",
+      "type": "projectile",
+      "canon_basis": "Pain Amplification",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 20,
+      "max_targets": 1,
+      "effect": "A spark of Curse hits one target; for 5s it takes 25% more damage from every source.",
+      "status_effects": [
+        "glowing 5s"
+      ],
+      "counter": "Cleanse; resistance effects reduce the bonus.",
+      "worst_case_cost": "1 projectile, 1 mark, 5s."
+    },
+    {
+      "id": "per_second_enhance",
+      "name": "Per-Second Enhance",
+      "type": "buff",
+      "canon_basis": "Per-Second Enhance",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 45,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 12s the holder gains a stack of strength every 3s (max 4 stacks), then drops to weakness for 4s.",
+      "status_effects": [
+        "strength I-IV over 12s",
+        "weakness I 4s after"
+      ],
+      "counter": "Kiting while stacks build; Anti-Magic removes stacks.",
+      "worst_case_cost": "1 buff, 12s."
+    },
+    {
+      "id": "wide_range_pain",
+      "name": "Wide-Range Pain Amplification",
+      "type": "cone",
+      "canon_basis": "Wide-Range Pain Amplification",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 10,
+      "max_targets": 6,
+      "effect": "A spray of sensitivity sparks; every target hit takes 15% more damage for 4s.",
+      "status_effects": [
+        "glowing 4s",
+        "slowness I 2s"
+      ],
+      "counter": "Shields block the sparks; distance.",
+      "worst_case_cost": "1 cone check (10 blocks, 60 degrees), 6 targets."
+    },
+    {
+      "id": "sensory_deprivation",
+      "name": "Sensory Deprivation",
+      "type": "projectile",
+      "canon_basis": "Sensory Deprivation (five senses)",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 40,
+      "range_blocks": 12,
+      "max_targets": 1,
+      "effect": "Robs one target of its senses for 3s (bosses 1s): blind, dark, slowed and unable to sense direction.",
+      "status_effects": [
+        "blindness 3s",
+        "darkness 3s",
+        "slowness II 3s",
+        "nausea 3s"
+      ],
+      "counter": "Cleanse; bosses mostly immune; holders of sense or sixth-sense powers resist half.",
+      "worst_case_cost": "1 projectile, 1 target."
+    },
+    {
+      "id": "whip_talons",
+      "name": "Whip Talons",
+      "type": "cone",
+      "canon_basis": "Whip Talons / Whip",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 6,
+      "range_blocks": 7,
+      "max_targets": 3,
+      "effect": "Talons stretch into whips and lash a 7-block line, pulling the first target 3 blocks closer.",
+      "status_effects": [],
+      "counter": "Shields; staying past 7 blocks.",
+      "worst_case_cost": "1 line check, 3 targets, 1 pull."
+    },
+    {
+      "id": "armor_piercing_claw",
+      "name": "Armor-Piercing Claw",
+      "type": "dash",
+      "canon_basis": "Armor-Piercing Claw",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 12,
+      "range_blocks": 8,
+      "max_targets": 1,
+      "effect": "Dashes and double-slashes one target, ignoring half of its armor.",
+      "status_effects": [
+        "weakness I 3s"
+      ],
+      "counter": "Dodging the dash line; knockback resistance does not help.",
+      "worst_case_cost": "1 dash, 2 hits on 1 target."
+    }
+  ],
+  "ultimate": {
+    "id": "enhancement_torrent",
+    "name": "Enhancement Torrent",
+    "type": "ultimate",
+    "canon_basis": "Etherious Form wide-range Curse torrents",
+    "damage_scale": "high",
+    "mana_cost": "high",
+    "cooldown_s": 180,
+    "range_blocks": 10,
+    "max_targets": 8,
+    "effect": "Enters Etherious Form and floods 10 blocks with Curse torrents for 6s: enemies take 30% more damage, breathing hurts (light damage each second), and they slow.",
+    "status_effects": [
+      "slowness II 6s",
+      "glowing 6s",
+      "weakness I 6s"
+    ],
+    "counter": "Leaving the radius; Anti-Magic; killing the holder's momentum with knockback.",
+    "worst_case_cost": "1 area check per second for 6s, 8 targets."
+  }
+}
