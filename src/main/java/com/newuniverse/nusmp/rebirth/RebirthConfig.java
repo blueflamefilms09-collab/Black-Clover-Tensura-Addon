@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class RebirthConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, TWO_BOOKS_ON_FUSION;
+    public static final ModConfigSpec.BooleanValue ENABLED, TWO_BOOKS_ON_FUSION, SECOND_DIRECT, AFFINITY_MENU;
     public static final ModConfigSpec.IntValue COOLDOWN_DAYS, CONFIRM_SECONDS, XP_LEVEL_COST, SECOND_MIN_LEAVES, SECOND_MIN_RESOLVE;
 
     static {
@@ -28,6 +28,10 @@ public final class RebirthConfig {
                 .defineInRange("secondBookMinResolve", RebirthRules.DEFAULT_SECOND_MIN_RESOLVE, 0, 10);
         TWO_BOOKS_ON_FUSION = b.comment("In the Tower Wizard's questionnaire, a high-resolve mage (four leaves or more, no devil cover) whose top two natures are both strong gets TWO real grimoires instead of one fused grimoire. false (default) = nothing changes: the pair fuses.")
                 .define("twoBooksOnFusion", false);
+        SECOND_DIRECT = b.comment("5.52.0: the Sigil of the Second Book gives the second grimoire at once (a magic nobody blocks, different from your first) and no longer needs the Grimoire Summons or the Tower Wizard. false: the old summons and questionnaire route.")
+                .define("secondBookDirect", true);
+        AFFINITY_MENU = b.comment("5.52.0: the Sigil of Affinity shows a clickable list of every magic in chat to choose from. false: the old click-to-cycle.")
+                .define("affinityMenu", true);
         b.pop();
         SPEC = b.build();
     }
@@ -38,6 +42,8 @@ public final class RebirthConfig {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }
 
+    public static boolean secondDirect() { return get(SECOND_DIRECT); }
+    public static boolean affinityMenu() { return get(AFFINITY_MENU); }
     public static boolean enabled() { return get(ENABLED); }
     public static int cooldownDays() { return RebirthRules.cooldownDays(get(COOLDOWN_DAYS)); }
     public static int windowTicks() { return RebirthRules.windowTicks(get(CONFIRM_SECONDS)); }

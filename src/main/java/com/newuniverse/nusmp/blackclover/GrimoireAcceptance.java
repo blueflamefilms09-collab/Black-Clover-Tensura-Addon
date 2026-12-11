@@ -133,10 +133,17 @@ public final class GrimoireAcceptance {
     }
 
     /** Gives exactly this grimoire (used by rolls, admin give, and creative binding). */
-    public static void grantExact(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) {
+    public static void grantExact(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) { grantExactChecked(player, cover, magic, devil); }
+
+    /**
+     * 5.52.0: the same, but it answers whether the grimoire was really given. Tensura's "truly unique" rule (and mods like uniqueSkillsAreGlobal) can make {@code learnSkill} refuse a magic another
+     * player already holds; before, the old grimoire skill was forgotten first and the player was left with none. Now the skills they had are put back and false is returned, with nothing else touched.
+     */
+    public static boolean grantExactChecked(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) {
         if (!cover.isForbidden()) devil = null;
         int leaves = cover.tier;
         Skills skills = SkillAPI.getSkillsFrom(player);
+        var before = com.newuniverse.nusmp.rebirth.GrimoireErasure.owned(player);
         for (var id : NUSkills.allGrimoireSkillIds()) skills.forgetSkill(id);
         GrimoireGuard.markLegit(player, true);                                          // 0.39: given by the world or an admin
         ManasSkillInstance inst = NUSkills.grimoireSkillFor(magic).createDefaultInstance();
@@ -145,7 +152,11 @@ public final class GrimoireAcceptance {
         tag.putString("Cover", cover.name());
         tag.putString("Magic", magic.name());
         if (devil != null) tag.putString("Devil", devil.name());
-        skills.learnSkill(inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD));
+        if (!skills.learnSkill(inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD))) {
+            for (var old : before) skills.learnSkill(old, Component.literal("Your grimoire returns to you.").withStyle(ChatFormatting.GOLD));
+            player.sendSystemMessage(Component.literal(magic.displayName + " cannot be bound: a server rule on unique skills says another player already holds it. Your grimoire is unchanged; choose another magic.").withStyle(ChatFormatting.RED));
+            return false;
+        }
 
         // Books hand over their own grimoire when learned; only give one here if none matches yet (no duplicates).
         boolean has = false;
@@ -190,10 +201,14 @@ public final class GrimoireAcceptance {
         } else {
             player.displayClientMessage(msg, false);
         }
+        return true;
     }
 
     /** 1.6.0: a second attribute (a dual mage): its own grimoire beside the first, without taking the first away. */
-    public static void grantExtra(ServerPlayer player, GrimoireCover cover, MagicType magic) {
+    public static void grantExtra(ServerPlayer player, GrimoireCover cover, MagicType magic) { grantExtraChecked(player, cover, magic); }
+
+    /** 5.52.0: the same, answering whether the skill was really learned (false when a unique-skill rule refused it; then nothing is given). */
+    public static boolean grantExtraChecked(ServerPlayer player, GrimoireCover cover, MagicType magic) {
         Skills skills = SkillAPI.getSkillsFrom(player);
         GrimoireGuard.markLegit(player, true);
         ManasSkillInstance inst = NUSkills.grimoireSkillFor(magic).createDefaultInstance();
@@ -201,7 +216,7 @@ public final class GrimoireAcceptance {
         tag.putInt("Leaves", cover.tier);
         tag.putString("Cover", cover.name());
         tag.putString("Magic", magic.name());
-        skills.learnSkill(inst, Component.literal("A second grimoire answers you.").withStyle(ChatFormatting.GOLD));
+        if (!skills.learnSkill(inst, Component.literal("A second grimoire answers you.").withStyle(ChatFormatting.GOLD))) return false;
         var inv = player.getInventory();
         boolean has = false;
         for (int slot = 0; slot < inv.getContainerSize(); slot++) {
@@ -210,6 +225,7 @@ public final class GrimoireAcceptance {
         }
         if (!has) inv.placeItemBackInInventory(GrimoireItem.create(player, cover, magic, null));
         GrimoirePages.grantStarter(player, magic);
+        return true;
     }
 
     /**

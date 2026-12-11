@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.52.0 - Fix: Sigil of Affinity and Sigil of the Second Book
+
+FIXED
+- Sigil of Affinity: right-click now shows a clickable list of every magic in chat (setting `rebirth.affinityMenu`, false = old click-to-cycle); the choice is kept on the sigil (`/multiverse affinity <magic>`), sneak + right-click binds it. Before, you only cycled blindly through the list on the action bar, and a sneak-click on a fresh sigil just moved to the next entry.
+- Truly-unique / unique-skill rules: when the server refuses a magic another player already holds, the old code had already deleted your grimoire and gave you nothing. Now the grant is checked: your grimoire and skill come back unchanged, you are told why, and the sigil is kept (Affinity deletes the old book only after the new one is in). Applies to every grant of a grimoire (`GrimoireAcceptance.grantExactChecked` / `grantExtraChecked`).
+- Sigil of the Second Book: no longer depends on the Tower Wizard setting, the Grimoire Summons or the questionnaire (setting `rebirth.secondBookDirect`, default on; false = the old summons route). It checks the same rules (grimoire of 4+ leaves, resolve, cooldown) and gives the second grimoire at once, with your first cover, in a random magic different from your first that the server lets you hold. If none is allowed the sigil is kept.
+
+KEPT: the Rebirth sigil, the old routes behind the two settings. COST: one-off per use, no tick work, no packets. CAVEATS: not seen in a game; the second magic is random (not chosen); I could not reproduce the exact failure the player had, so this is based on reading the code and on the unique-skill rule.
+
 ## 5.51.0 - Vetto in two phases
 
 NEW

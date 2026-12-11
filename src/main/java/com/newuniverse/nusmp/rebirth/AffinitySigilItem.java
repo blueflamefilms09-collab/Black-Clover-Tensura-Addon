@@ -55,6 +55,10 @@ public class AffinitySigilItem extends Item {
         List<MagicType> pool = choices();
         if (pool.isEmpty()) return InteractionResultHolder.fail(stack);
         int cur = pick(stack);
+        if (RebirthConfig.affinityMenu() && (!p.isShiftKeyDown() || cur < 0 || cur >= pool.size())) {
+            showMenu(p, pool, cur);
+            return InteractionResultHolder.success(stack);
+        }
         if (!p.isShiftKeyDown() || cur < 0 || cur >= pool.size()) {
             int n = next(cur, pool.size());
             CompoundTag t = stack.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
@@ -73,13 +77,46 @@ public class AffinitySigilItem extends Item {
         com.newuniverse.nusmp.blackclover.Devil devil = null;
         String dv = inst.getOrCreateTag().getString("Devil");
         if (!dv.isEmpty()) { try { devil = com.newuniverse.nusmp.blackclover.Devil.valueOf(dv); } catch (IllegalArgumentException ignored) { } }
-        GrimoireSlot.replaceOwned(p, old -> net.minecraft.world.item.ItemStack.EMPTY);                          // the old book goes; the new one is made by the grant
-        var inv = p.getInventory();
-        for (int s = 0; s < inv.getContainerSize(); s++) if (GrimoireItem.isOwnedBy(inv.getItem(s), p.getUUID())) inv.setItem(s, ItemStack.EMPTY);
-        GrimoireAcceptance.grantExact(p, cover, to, devil);
+        if (!GrimoireAcceptance.grantExactChecked(p, cover, to, devil)) return InteractionResultHolder.fail(stack);   // 5.52.0: a unique-skill rule refused it: nothing is lost, the sigil is kept
+        var inv = p.getInventory();                                                                              // the old book(s) of another magic go only now that the new one is in
+        for (int s = 0; s < inv.getContainerSize(); s++) {
+            ItemStack st = inv.getItem(s);
+            if (GrimoireItem.isOwnedBy(st, p.getUUID()) && !to.name().equals(GrimoireItem.data(st).getString("Magic"))) inv.setItem(s, ItemStack.EMPTY);
+        }
+        GrimoireSlot.replaceOwned(p, old -> to.name().equals(GrimoireItem.data(old).getString("Magic")) ? old : ItemStack.EMPTY);
         if (!p.getAbilities().instabuild) stack.shrink(1);
         p.sendSystemMessage(Component.literal("Your grimoire is re-forged into " + to.displayName + ". Its levels start again.").withStyle(ChatFormatting.GOLD));
         return InteractionResultHolder.success(stack);
+    }
+
+    /** 5.52.0: the clickable list: every magic is a button that runs /multiverse affinity <magic> (the choice is kept on the sigil). */
+    private static void showMenu(ServerPlayer p, List<MagicType> pool, int cur) {
+        net.minecraft.network.chat.MutableComponent line = Component.literal("Affinity: choose your magic (click one), then sneak + right-click the sigil to bind it. Levels reset.\n").withStyle(ChatFormatting.LIGHT_PURPLE);
+        for (int i = 0; i < pool.size(); i++) {
+            MagicType t = pool.get(i);
+            line.append(Component.literal((i == cur ? "[>" : "[") + t.displayName + (i == cur ? "<] " : "] "))
+                    .withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(i == cur ? ChatFormatting.GOLD : ChatFormatting.AQUA)
+                            .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/multiverse affinity " + t.name()))));
+        }
+        p.sendSystemMessage(line);
+    }
+
+    /** 5.52.0: the command's end: keeps the chosen magic on the sigil in either hand. Server only; the name is checked against the pool. */
+    public static boolean setPick(ServerPlayer p, String name) {
+        MagicType t = MagicType.byName(name);
+        List<MagicType> pool = choices();
+        int idx = t == null ? -1 : pool.indexOf(t);
+        if (idx < 0) return false;
+        for (InteractionHand h : InteractionHand.values()) {
+            ItemStack st = p.getItemInHand(h);
+            if (!(st.getItem() instanceof AffinitySigilItem)) continue;
+            CompoundTag tag = st.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag();
+            tag.putInt(KEY, idx);
+            st.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+            p.displayClientMessage(Component.literal("Affinity chosen: " + t.displayName + ". Sneak + right-click to bind.").withStyle(ChatFormatting.LIGHT_PURPLE), true);
+            return true;
+        }
+        return false;
     }
 
     @Override

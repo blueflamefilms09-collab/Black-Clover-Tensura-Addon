@@ -411,6 +411,10 @@ public final class MultiverseCommands {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
             return Ceremony.pick(p, StringArgumentType.getString(ctx, "magic")) ? 1 : fail(ctx, "There is no such choice waiting for you.");
         })));
+        root.then(Commands.literal("affinity").then(Commands.argument("magic", StringArgumentType.word()).executes(ctx -> {       // 5.52.0: the Sigil of Affinity's clickable list
+            ServerPlayer p = ctx.getSource().getPlayerOrException();
+            return com.newuniverse.nusmp.rebirth.AffinitySigilItem.setPick(p, StringArgumentType.getString(ctx, "magic")) ? 1 : fail(ctx, "Hold a Sigil of Affinity and pick a magic from its list.");
+        })));
         root.then(com.newuniverse.nusmp.heroweapon.tracker.WeaponTrackerService.node());                       // weapons: the Weapon Tracker screen (which hero weapons are free, taken, yours)
         d.register(root);
         com.newuniverse.nusmp.relics.djinn.DjinnCommand.registerAlias(d);                                              // 1.101.0: /djinn bind|status|... as well as /multiverse djinn ...

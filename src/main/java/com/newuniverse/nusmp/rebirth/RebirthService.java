@@ -32,6 +32,19 @@ public final class RebirthService {
             return;
         }
         RebirthState.forget(p.getUUID());
+        if (rite == RebirthRules.Rite.SECOND_BOOK && RebirthConfig.secondDirect()) {                // 5.52.0: the second book comes at once, with no summons and no trip to the wizard
+            var second = giveSecondDirect(p);
+            if (second == null) {
+                say(p, "No second book could answer you: every other magic is held by someone else under the server's unique-skill rule. The sigil is kept.", ChatFormatting.RED);
+                return;
+            }
+            if (!p.getAbilities().instabuild) stack.shrink(1);
+            if (RebirthConfig.xpCost() > 0 && !p.getAbilities().instabuild) p.giveExperienceLevels(-RebirthConfig.xpCost());
+            RebirthData.setLastAt(p, now);
+            say(p, "A second grimoire answers you: " + second.displayName + ". You carry two grimoires; your first is unchanged.", ChatFormatting.LIGHT_PURPLE);
+            ritual(p, rite);
+            return;
+        }
         if (!p.getAbilities().instabuild) stack.shrink(1);
         if (RebirthConfig.xpCost() > 0 && !p.getAbilities().instabuild) p.giveExperienceLevels(-RebirthConfig.xpCost());
         RebirthData.setLastAt(p, now);
@@ -52,7 +65,7 @@ public final class RebirthService {
         var owned = GrimoireErasure.owned(p);
         RebirthRules.Mode mode = RebirthData.mode(p);
         return RebirthRules.verdict(rite, RebirthConfig.enabled(), now, RebirthData.lastAt(p), RebirthConfig.cooldownDays(), owned.size(), GrimoireErasure.bestTier(p),
-                RebirthConfig.secondMinLeaves(), RebirthData.resolve(p), RebirthConfig.secondMinResolve(), MultiverseConfig.get(MultiverseConfig.WIZARD_MODE),
+                RebirthConfig.secondMinLeaves(), RebirthData.resolve(p), RebirthConfig.secondMinResolve(), MultiverseConfig.get(MultiverseConfig.WIZARD_MODE) || RebirthConfig.secondDirect(),
                 p.experienceLevel, RebirthConfig.xpCost(), (mode == RebirthRules.Mode.RESET || mode == RebirthRules.Mode.SECOND) && hasSummons(p));   // a lost summons frees the player to use a new sigil
     }
 
@@ -81,6 +94,19 @@ public final class RebirthService {
         say(p, msg, ChatFormatting.GRAY);                                                    // 5.8.1: the action-bar line vanishes in two seconds, so the reason is also in chat
         if (v == RebirthRules.Verdict.TIER_TOO_LOW) say(p, RebirthRules.tierHint(GrimoireErasure.bestTier(p), RebirthConfig.secondMinLeaves()), ChatFormatting.GRAY);
         RebirthState.forget(p.getUUID());
+    }
+
+    /** 5.52.0: grants a second grimoire of a magic different from the first, trying the others in a random order until one is not refused. Null when none could be given. */
+    private static com.newuniverse.nusmp.blackclover.MagicType giveSecondDirect(ServerPlayer p) {
+        var first = com.newuniverse.nusmp.blackclover.GrimoirePages.grimoireOf(p);
+        if (first.isEmpty()) return null;
+        var firstMagic = com.newuniverse.nusmp.blackclover.GrimoirePages.magicOf(first.get());
+        var cover = com.newuniverse.nusmp.blackclover.GrimoirePages.coverOf(first.get());
+        java.util.List<com.newuniverse.nusmp.blackclover.MagicType> pool = new java.util.ArrayList<>(com.newuniverse.nusmp.wizard.MagicFlavors.pool());
+        pool.remove(firstMagic);
+        java.util.Collections.shuffle(pool, new java.util.Random(p.getRandom().nextLong()));
+        for (var t : pool) if (com.newuniverse.nusmp.blackclover.GrimoireAcceptance.grantExtraChecked(p, cover, t)) return t;
+        return null;
     }
 
     private static boolean hasSummons(ServerPlayer p) {
