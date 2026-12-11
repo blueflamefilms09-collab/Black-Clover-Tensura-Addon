@@ -110,7 +110,21 @@ public final class HeroRules {
         if (stack == null || stack.isEmpty()) return false;
         if (stack.is(HOLD_USE)) return true;
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return UtilityItems.nameIsUtility(id.getNamespace(), id.getPath());
+        return UtilityItems.nameIsUtility(id.getNamespace(), id.getPath()) || foreignHoldUse(stack, id);
+    }
+
+    /**
+     * 5.50.1: a hold-right-click item of ANOTHER mod (Tensura's spell tomes and the like). It answers a use animation (bow, spear, custom) for its channel, hits for nothing, and is no
+     * bow, shield, trident, sword, axe, mace or tool by its Java class or the common tags, so it is a utility, not a weapon. Only with the setting {@code utilityItemsAlwaysWork} on.
+     */
+    private static boolean foreignHoldUse(ItemStack stack, ResourceLocation id) {
+        if (!HeroConfig.utilityItemsAlwaysWork() || "anime_multiverse".equals(id.getNamespace()) || "minecraft".equals(id.getNamespace())) return false;
+        Item it = stack.getItem();
+        if (it instanceof ProjectileWeaponItem || it instanceof ShieldItem || it instanceof TridentItem || it instanceof SwordItem || it instanceof AxeItem || it instanceof MaceItem
+                || it instanceof DiggerItem || it instanceof HeroWeaponItem || it instanceof RelicBearer) return false;
+        if (stack.is(C_BOW) || stack.is(C_CROSSBOW) || stack.is(C_SPEAR) || stack.is(C_SHIELD) || stack.is(C_MACE) || stack.is(ItemTags.SWORDS) || stack.is(ItemTags.AXES)) return false;
+        UseAnim use = stack.getUseAnimation();
+        return (use == UseAnim.BOW || use == UseAnim.SPEAR || use == UseAnim.CUSTOM) && attackBonus(stack) <= 0.0;
     }
 
     /** 4.89.4: is the stack a weapon of the mod or any item that hits hard enough to be one (what a main-hand click would be spent on)? */

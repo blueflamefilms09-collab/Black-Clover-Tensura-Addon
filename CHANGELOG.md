@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.50.1 - Fix: hold-right-click items (Tensura spell tomes) with hero and vassal weapons
+
+FIXED
+- Hold-to-use items from other mods (Tensura spell tomes and similar) were read as bows/weapons: the class rule shocked and cancelled them in a hero-weapon wielder's hand, and a weapon in the main hand took the click before an off-hand tome. They now count as utilities (use animation bow/spear/custom, no attack damage, not a bow/shield/trident/sword/axe/mace/tool by class or common tag), so the click is handed to them and they are never shocked. Rule is under the existing `heroweapon.utilityItemsAlwaysWork` setting (off restores the old behaviour).
+
+KEPT: everything else. COST: a few tag reads per right-click, no packets. CAVEATS: could not compile or test in a game; I did not have the exact Tensura item ids, so it is detected by behaviour; if one tome still fails, add its id to `data/anime_multiverse/tags/item/hold_use_items.json`.
+
 ## 5.50.0 - Witch Queen counters and village "met" advancements
 
 NEW
