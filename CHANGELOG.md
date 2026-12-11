@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.54.0 - Djinn damage now follows the grade
+
+REPLACED (old behaviour kept behind `damage.djinnGradeScaling = false`)
+- A Djinn's hit used to depend only on its rank (4,000-8,000). Now the grade sets the base of a full swing and the rank adds up to +3,000: light (Legend) 2,000-5,000, dark (God) 4,000-7,000, Genesis 6,000-9,000 (Genesis is in the maths and tests; no Djinn is Genesis yet, the temporary Djinn weapon has no tier). The floor of a full swing is the grade's base. Applies to the Djinn weapon swing, the bearer's blows and Extreme Magic. The 10,000 global cap, the PvP rule and charge scaling are unchanged.
+KEPT: everything else. COST: one extra compare per Djinn hit; no packets, nothing per tick. CAVEATS: not seen in a game; numbers are starting values (constants in `DamageScale`), tell me if they feel off.
+
 ## 5.53.0 - Devil contracts: capacity and the darkened five-leaf
 
 NEW

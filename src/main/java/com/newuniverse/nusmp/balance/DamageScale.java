@@ -41,6 +41,19 @@ public final class DamageScale {
         return lo + (hi - lo) * (count - r) / (double) (count - 1);
     }
 
+    /** 1.. = Legend, God, Genesis: the base of one full Djinn swing by grade (5.54.0). */
+    public static final double[] GRADE_BASE = {0, 2_000.0, 4_000.0, 6_000.0};
+    /** The most a Djinn's rank adds on top of its grade base (rank 1 = all of it, the last rank = none). */
+    public static final double RANK_BONUS = 3_000.0;
+
+    /** The per-hit number of a Djinn of this grade (1 Legend, 2 God, 3 Genesis) and rank: the grade's base plus a rank bonus on a straight line. */
+    public static double djinnGradeHit(int grade, int rank, int count) {
+        int g = Math.max(1, Math.min(GRADE_BASE.length - 1, grade));
+        if (count <= 1) return GRADE_BASE[g] + RANK_BONUS;
+        int r = Math.max(1, Math.min(count, rank));
+        return GRADE_BASE[g] + RANK_BONUS * (count - r) / (double) (count - 1);
+    }
+
     /** The vanilla swing factor: a hit with a partly charged weapon deals {@code 0.2 + 0.8 f^2} of the full one (f clamped to 0..1). */
     public static double charge(double f) {
         double c = Double.isNaN(f) ? 1.0 : Math.max(0.0, Math.min(1.0, f));
@@ -80,12 +93,19 @@ public final class DamageScale {
      * lowered to its rank's number (times the charge factor); every other kind is only lowered to its ceiling. NaN and negative amounts come back as 0.
      */
     public static double apply(Limits l, Kind kind, int djinnRank, int djinnCount, double amount, double chargeFactor, boolean targetIsPlayer) {
+        return apply(l, kind, djinnRank, djinnCount, amount, chargeFactor, targetIsPlayer, 0);
+    }
+
+    /** As above; {@code grade} 1..3 (Legend, God, Genesis) makes a Djinn hit use {@link #djinnGradeHit} and the grade's base as its floor. 0 = the old rank band. */
+    public static double apply(Limits l, Kind kind, int djinnRank, int djinnCount, double amount, double chargeFactor, boolean targetIsPlayer, int grade) {
         if (Double.isNaN(amount) || amount <= 0) return 0.0;
         if (l == null || !l.enabled()) return amount;
         double cf = kind == Kind.DJINN_WEAPON ? Math.max(0.0, Math.min(1.0, chargeFactor)) : 1.0;
-        double hi = ceiling(l, kind, djinnRank, djinnCount) * cf;
+        boolean graded = grade > 0 && (kind == Kind.DJINN_WEAPON || kind == Kind.DJINN_BEARER || kind == Kind.EXTREME);
+        double hi = (graded ? Math.min(sane(l.global(), DEFAULT_GLOBAL), Math.min(ABSOLUTE_MAX, djinnGradeHit(grade, djinnRank, djinnCount))) : ceiling(l, kind, djinnRank, djinnCount)) * cf;
         double a = amount;
-        if (kind == Kind.DJINN_WEAPON && !targetIsPlayer) a = Math.max(a, Math.min(djinnFloor(l, cf), hi));
+        double floor = graded ? (l.djinnFloor() ? GRADE_BASE[Math.min(grade, GRADE_BASE.length - 1)] * cf : 0.0) : djinnFloor(l, cf);
+        if (kind == Kind.DJINN_WEAPON && !targetIsPlayer) a = Math.max(a, Math.min(floor, hi));
         return Math.min(a, hi);
     }
 

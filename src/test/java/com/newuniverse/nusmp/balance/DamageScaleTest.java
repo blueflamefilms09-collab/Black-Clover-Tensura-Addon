@@ -114,4 +114,22 @@ class DamageScaleTest {
         assertEquals(1.0, DamageScale.charge(7.0), 1e-9);
         assertEquals(1.0, DamageScale.charge(Double.NaN), 1e-9);
     }
+
+    @Test
+    void djinnGradeBeatsRankAndGenesisBeatsGodBeatsLegend() {
+        for (int r = 1; r <= 36; r++) {
+            double leg = DamageScale.djinnGradeHit(1, r, 36), god = DamageScale.djinnGradeHit(2, r, 36), gen = DamageScale.djinnGradeHit(3, r, 36);
+            assertTrue(leg < god && god < gen, "rank " + r);
+        }
+        assertEquals(5000.0, DamageScale.djinnGradeHit(1, 1, 36), 1e-9);
+        assertEquals(2000.0, DamageScale.djinnGradeHit(1, 36, 36), 1e-9);
+        assertEquals(9000.0, DamageScale.djinnGradeHit(3, 1, 36), 1e-9);
+        // a weak natural hit is raised to the grade's base; a huge one lowered to the grade+rank number
+        assertEquals(4000.0, DamageScale.apply(L, DamageScale.Kind.DJINN_WEAPON, 36, 36, 300, 1.0, false, 2), 1e-9);
+        assertEquals(7000.0, DamageScale.apply(L, DamageScale.Kind.DJINN_WEAPON, 1, 36, 90_000, 1.0, false, 2), 1e-9);
+        assertEquals(300.0, DamageScale.apply(L, DamageScale.Kind.DJINN_WEAPON, 36, 36, 300, 1.0, true, 2), 1e-9);
+        // grade 0 = the old rank band
+        assertEquals(8000.0, DamageScale.apply(L, DamageScale.Kind.DJINN_WEAPON, 1, 36, 90_000, 1.0, false, 0), 1e-9);
+        for (int g = 1; g <= 3; g++) assertTrue(DamageScale.apply(L, DamageScale.Kind.EXTREME, 1, 36, 1e12, 1.0, false, g) <= 10_000.0);
+    }
 }

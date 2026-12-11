@@ -39,12 +39,13 @@ public final class DamageScaleEvents {
         boolean extreme = DamageScale.extremeActive();
         if (!extreme && !fromMod(src, attacker, direct)) return;
         DamageScale.Kind kind = DamageScale.Kind.GENERAL;
-        int rank = 0, count = Rankings.djinnCount();
+        int rank = 0, count = Rankings.djinnCount(), grade = 0;
         double charge = 1.0;
         if (extreme) {
             kind = DamageScale.Kind.EXTREME;
             rank = DamageScale.extremeRank();
             count = DamageScale.extremeCount();
+            if (DamageScaleConfig.gradeScaling() && attacker instanceof ServerPlayer xp) grade = bearerDark(xp) ? 2 : 1;
         } else if (attacker instanceof ServerPlayer p) {
             ItemStack main = p.getMainHandItem();
             boolean melee = direct == p && src.is(DamageTypes.PLAYER_ATTACK);
@@ -54,15 +55,19 @@ public final class DamageScaleEvents {
                 rank = Rankings.djinnRank(w.djinn().id());
                 if (rank > 0) {
                     kind = DamageScale.Kind.DJINN_WEAPON;
+                    if (DamageScaleConfig.gradeScaling()) grade = w.dark() ? 2 : 1;
                     charge = DamageScale.charge(p.getAttackStrengthScale(0.5f));
                 }
             } else if (melee) {
                 int bearer = bearerRank(p);
-                if (bearer > 0) { kind = DamageScale.Kind.DJINN_BEARER; rank = bearer; }
+                if (bearer > 0) {
+                    kind = DamageScale.Kind.DJINN_BEARER; rank = bearer;
+                    if (DamageScaleConfig.gradeScaling()) grade = bearerDark(p) ? 2 : 1;
+                }
                 else if (isModItem(main)) kind = DamageScale.Kind.WEAPON;
             }
         }
-        float out = (float) DamageScale.apply(l, kind, rank, count, amount, charge, e.getEntity() instanceof Player);
+        float out = (float) DamageScale.apply(l, kind, rank, count, amount, charge, e.getEntity() instanceof Player, grade);
         if (out != amount && out > 0f) e.setAmount(out);
     }
 
@@ -94,6 +99,10 @@ public final class DamageScaleEvents {
     }
 
     /** The rank (1 = strongest) of the Djinn the player has out in a Half Equip or beyond, else 0. */
+    static boolean bearerDark(ServerPlayer p) {
+        try { return p.hasData(com.newuniverse.nusmp.relics.djinn.DjinnAttachments.STATE) && DjinnState.of(p).dark(); } catch (RuntimeException none) { return false; }
+    }
+
     static int bearerRank(ServerPlayer p) {
         try {
             if (!p.hasData(com.newuniverse.nusmp.relics.djinn.DjinnAttachments.STATE)) return 0;

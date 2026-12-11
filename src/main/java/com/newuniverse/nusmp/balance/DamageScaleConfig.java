@@ -11,7 +11,7 @@ public final class DamageScaleConfig {
 
     public static final String NAMESPACE = "anime_multiverse";
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, DJINN_FLOOR, EXTREME_TYPES;
+    public static final ModConfigSpec.BooleanValue ENABLED, DJINN_FLOOR, EXTREME_TYPES, GRADE_SCALING;
     public static final ModConfigSpec.DoubleValue WEAPON_CAP, GLOBAL_CAP, DJINN_MIN, DJINN_MAX, APEX_CAP;
     public static final ModConfigSpec.ConfigValue<String> APEX_ID;
 
@@ -27,6 +27,8 @@ public final class DamageScaleConfig {
         DJINN_MIN = b.comment("The Djinn band: the weapon hit of the weakest Djinn (rank 36), and the floor of every Djinn weapon swing.").defineInRange("djinnMin", DamageScale.DEFAULT_DJINN_MIN, 1.0, top);
         DJINN_MAX = b.comment("The Djinn band: the weapon hit of the strongest Djinn (rank 1). It is also the ceiling of that Djinn's Extreme Magic per hit.").defineInRange("djinnMax", DamageScale.DEFAULT_DJINN_MAX, 1.0, top);
         DJINN_FLOOR = b.comment("A full swing with a Djinn weapon never lands under djinnMin (against mobs; players keep the PvP hit cap). false = the band is only a ceiling.").define("djinnFloor", true);
+        GRADE_SCALING = b.comment("A Djinn's hit depends on its GRADE first (light Legend 2,000, dark God 4,000, Genesis 6,000 per full swing) plus up to +3,000 for a better rank (1 of 36). false = the old rank-only band (djinnMin..djinnMax).")
+                .define("djinnGradeScaling", true);
         APEX_ID = b.comment("The ONE weapon allowed above globalHitCap: its item id. Default anime_multiverse:elsdocia (the first Wizard King's sword; the owner's 'Escadosa'). Empty = no apex weapon.")
                 .define("apexWeaponId", DamageScale.DEFAULT_APEX_ID);
         APEX_CAP = b.comment("The per-hit ceiling of the apex weapon (and of what its wielder deals while holding it). Clamped to 15,000 in code, the hard maximum of the whole mod.")
@@ -45,6 +47,8 @@ public final class DamageScaleConfig {
     public static DamageScale.Limits limits() {
         return new DamageScale.Limits(get(ENABLED), get(GLOBAL_CAP), get(WEAPON_CAP), get(DJINN_MIN), get(DJINN_MAX), get(APEX_CAP), get(DJINN_FLOOR));
     }
+
+    public static boolean gradeScaling() { return get(GRADE_SCALING); }
 
     public static boolean enabled() { return get(ENABLED); }
 
