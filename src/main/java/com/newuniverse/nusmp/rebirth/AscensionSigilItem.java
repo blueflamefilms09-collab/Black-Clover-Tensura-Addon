@@ -22,6 +22,15 @@ public class AscensionSigilItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer p)) return InteractionResultHolder.pass(stack);
+        var cur = com.newuniverse.nusmp.blackclover.GrimoirePages.grimoireOf(p);                                      // 5.53.0: the five-leaf is the devil's leaf: no contract, no fifth leaf (setting devil.capacity.darkenOnContract)
+        if (cur.isPresent() && com.newuniverse.nusmp.devil.DevilConfig.darkenOnContract()) {
+            GrimoireCover nx = GrimoireUpgrade.next(com.newuniverse.nusmp.blackclover.GrimoirePages.coverOf(cur.get()));
+            var dc = com.newuniverse.nusmp.devil.DevilStore.peek(p);
+            if (nx != null && nx.isForbidden() && !p.getAbilities().instabuild && (dc == null || !dc.hasContract())) {
+                p.sendSystemMessage(Component.literal("The fifth leaf is the devil's leaf. Sign a devil contract first; it will darken your grimoire into a five-leaf.").withStyle(ChatFormatting.GRAY));
+                return InteractionResultHolder.fail(stack);
+            }
+        }
         GrimoireCover to = GrimoireUpgrade.apply(p);
         if (to == null) {
             p.sendSystemMessage(Component.literal("Your grimoire cannot rise further (or you carry none).").withStyle(ChatFormatting.GRAY));

@@ -394,6 +394,8 @@ public final class DevilRituals {
             kind = Phase2.choose(p, c, d, kindWord);
             if (kind == null) return false;                                                               // said why; the offer stays open so the caller can choose again
         }
+        String full = DevilMerge.capacityRefusal(p, d);                                         // 5.53.0: the capacity: refused with the offer left open
+        if (full != null) { say(p, cap(d.name()) + " cannot be signed: " + full + ".", ChatFormatting.RED); return false; }
         c.offer = "";
         boolean stacking = c.hasContract();
         if (stacking ? !Phase2.stacking() : Bonds.refuse(p, Bonds.Kind.DEVIL, "a devil contract")) return false;      // phase 2: a holder may take another devil when stacking is on (its caps were checked by the gate)
@@ -430,6 +432,7 @@ public final class DevilRituals {
         sound(p, SoundEvents.WITHER_SPAWN, 0.7f, 1.2f);
         p.sendSystemMessage(Component.literal("The contract is signed. " + cap(d.name()) + " is yours, and you are its.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         say(p, "Let it in with the Devil key (N by default); /devil status shows the contract.", ChatFormatting.GRAY);
+        DevilMerge.darken(p);                                                                // 5.53.0: any contract darkens the grimoire into a five-leaf
         DevilScroll.give(p, d);                                                              // 5.7.0: the scroll that explains this devil
         try {
             com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "spirit.contract", "devil");

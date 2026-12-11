@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.53.0 - Devil contracts: capacity and the darkened five-leaf
+
+NEW
+- Any devil contract (not only High and Supreme) darkens the signer's grimoire into a five-leaf (Spade: triple spade); the magic, pages and mastery stay (setting `devil.capacity.darkenOnContract`).
+- Capacity: every devil has a point value (Low 1, Mid 2, High 5, Supreme 7); contracts may not add up to more than the capacity (10, `devil.capacity.points`), at most 6 Low and 3 Mid. A signing that would go past it is refused with the reason and the offer stays open (`devil.capacity.enabled`). A full set of 6 Low devils blocks any High or Supreme.
+- The Sigil of Ascension no longer takes a four-leaf to a five-leaf without a devil contract (creative and admin routes unchanged).
+
+KEPT: everything else; the old grimoire pact; the phase 2 stacking rules still apply on top. COST: one ledger read and a few compares per signing; no tick work. CAVEATS: not seen in a game; NOT built yet: the per-devil magics (waiting for the design pack), the separate Devil page set, the merge-list text, the Djinn/spirit exclusivity, the four missing devils, reverting the cover when a contract is severed. The point values are my proposal.
+
 ## 5.52.0 - Fix: Sigil of Affinity and Sigil of the Second Book
 
 FIXED

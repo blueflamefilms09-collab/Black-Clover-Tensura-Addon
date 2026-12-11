@@ -22,6 +22,8 @@ public final class DevilConfig {
     private static final ModConfigSpec.DoubleValue M_RATE, M_BOOST, CALL_PERCENT;
     private static final ModConfigSpec.BooleanValue SCROLL_ON, CALL_ON;
     private static final ModConfigSpec.IntValue CALL_MINUTES;
+    private static final ModConfigSpec.BooleanValue CAP_ON, DARKEN_ON;
+    private static final ModConfigSpec.IntValue CAP_POINTS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -95,6 +97,11 @@ public final class DevilConfig {
         CALL_PERCENT = b.comment("The chance of one offer, in percent, each time a player is rolled (2 = the owner's number).").defineInRange("chancePercent", DevilCallingRules.DEFAULT_PERCENT, 0.0, 100.0);
         CALL_MINUTES = b.comment("How many real minutes pass between two rolls for the same player. One roll is a few comparisons, once a minute for the whole server.")
                 .defineInRange("intervalMinutes", DevilCallingRules.DEFAULT_INTERVAL_MINUTES, 1, DevilCallingRules.MAX_INTERVAL_MINUTES);
+        b.push("capacity");
+        CAP_ON = b.comment("5.53.0: every devil has a point value (Low 1, Mid 2, High 5, Supreme 7) and a player's contracts may not add up to more than the capacity; at most 6 Low and 3 Mid. false: the old stacking limits only.").define("enabled", true);
+        CAP_POINTS = b.comment("The capacity in points.").defineInRange("points", DevilCapacity.DEFAULT_CAPACITY, 1, 100);
+        DARKEN_ON = b.comment("5.53.0: signing ANY devil contract darkens the grimoire into a five-leaf (Spade: triple spade). false: only the old grimoire pact does.").define("darkenOnContract", true);
+        b.pop();
         b.pop();
         b.pop();
         SPEC = b.build();
@@ -121,6 +128,9 @@ public final class DevilConfig {
     public static boolean allowFlight() { return on(ALLOW_FLIGHT, true); }
     public static boolean halfHealth() { return on(HALF_HEALTH, true); }
     public static boolean eyeReach() { return on(EYE_REACH, true); }
+    public static boolean capacityOn() { return on(CAP_ON, true); }
+    public static boolean darkenOnContract() { return on(DARKEN_ON, true); }
+    public static int capacityPoints() { try { return Math.max(1, Math.min(100, CAP_POINTS.get())); } catch (IllegalStateException e) { return DevilCapacity.DEFAULT_CAPACITY; } }
     public static boolean worlds() { return on(WORLDS, true); }
     public static boolean attributeEffects() { return on(EFFECTS, true); }
     public static double effectScale() { return num(EFFECT_SCALE, 1.0, 0, 10); }
