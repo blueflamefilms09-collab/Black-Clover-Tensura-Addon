@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.51.0 - Vetto in two phases
+
+NEW
+- Vetto (Gifso's Despair Night) fights in two phases (setting `realms.vettoPhases`, default on): Beast Magic first; at 50% health he roars once (Weakness for 10 s on players within 40 blocks) and enters his Despair form: Strength II and Speed II for the rest of the fight. The win rule is unchanged.
+
+KEPT: the 5.44.0 single-phase fight with the setting off; Zarick and Zuta. COST: one health read per second while Vetto is alive, one roar per game. CAVEATS: stat boost only (no new model or moves); not seen in a game.
+
 ## 5.50.1 - Fix: hold-right-click items (Tensura spell tomes) with hero and vassal weapons
 
 FIXED

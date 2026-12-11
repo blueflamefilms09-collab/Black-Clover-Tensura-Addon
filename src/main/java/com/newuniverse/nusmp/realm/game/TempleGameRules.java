@@ -41,4 +41,13 @@ public final class TempleGameRules {
     public static int despairAt(double roll, double spanRoll) { return roll < DESPAIR_CHANCE ? DESPAIR_FROM + (int) (spanRoll * DESPAIR_SPAN) : -1; }
 
     public static int stones(boolean despair) { return despair ? STONES_DESPAIR : STONES_WIN; }
+
+    /** 5.51.0: Vetto's Despair form starts when his health is at or below this share of the maximum. */
+    public static final float DESPAIR_FORM_BELOW = 0.5f;
+    /** The roar weakens players within this many blocks, for this many ticks. */
+    public static final double ROAR_RADIUS = 40.0;
+    public static final int ROAR_TICKS = 200;
+
+    /** True when Beast Magic should give way to the Despair form (once). */
+    public static boolean despairForm(boolean already, float health, float max) { return !already && max > 0f && health <= max * DESPAIR_FORM_BELOW; }
 }

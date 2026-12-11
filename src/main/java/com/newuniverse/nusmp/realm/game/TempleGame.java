@@ -51,6 +51,7 @@ public final class TempleGame {
     private static final Set<UUID> OUT = new LinkedHashSet<>();                 // defeated, asleep in the Rest Hall
     private static final List<UUID> PRIESTS = new ArrayList<>();
     private static UUID vetto;
+    private static boolean vettoDespair;
     private static final List<UUID> INVADERS = new ArrayList<>();                  // 5.49.0: Zarick and Zuta of the Despair Night
     private static final Map<UUID, Long> WISHES = new LinkedHashMap<>();             // 5.49.0: winners who may still pick one wish (until this game tick)
     private static long lobbyEnds, startedAt;
@@ -100,6 +101,7 @@ public final class TempleGame {
         if (despair) {
             var v = vetto == null ? null : lvl.getEntity(vetto);
             if (vetto != null && (v == null || !v.isAlive())) win(lvl, alive, true);
+            else if (v instanceof LivingEntity vl && com.newuniverse.nusmp.realm.RealmConfig.get(com.newuniverse.nusmp.realm.RealmConfig.VETTO_PHASES) && TempleGameRules.despairForm(vettoDespair, vl.getHealth(), vl.getMaxHealth())) despairForm(vl, alive);
             return;
         }
         if (allPriestsDown(lvl)) { win(lvl, alive, false); return; }
@@ -148,13 +150,24 @@ public final class TempleGame {
         return true;
     }
 
+    /** 5.51.0: the second phase: one roar, a weakness on the players near him, and Vetto himself stronger and faster for the rest of the fight. */
+    private static void despairForm(LivingEntity v, List<ServerPlayer> alive) {
+        vettoDespair = true;
+        v.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, Integer.MAX_VALUE, 1, false, false));
+        v.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, Integer.MAX_VALUE, 1, false, false));
+        v.level().playSound(null, v.blockPosition(), net.minecraft.sounds.SoundEvents.WITHER_SPAWN, net.minecraft.sounds.SoundSource.HOSTILE, 3f, 0.6f);
+        for (ServerPlayer p : alive)
+            if (p.distanceToSqr(v) <= TempleGameRules.ROAR_RADIUS * TempleGameRules.ROAR_RADIUS) p.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, TempleGameRules.ROAR_TICKS, 0));
+        tell(alive, "Vetto: Beast Magic is only my beginning... DESPAIR!", ChatFormatting.DARK_RED);
+    }
+
     private static boolean allPriestsDown(ServerLevel lvl) {
         for (UUID id : PRIESTS) { var e = lvl.getEntity(id); if (e != null && e.isAlive()) return false; }
         return true;
     }
 
     private static void startDespair(ServerLevel lvl, int ox, int oy, int oz, List<ServerPlayer> alive) {
-        despair = true;
+        despair = true; vettoDespair = false;
         var made = ArcSpawner.summon(lvl, EarlyRoster.VETTO, new Vec3(ox + TempleGameRules.INVASION[0] + 0.5, oy + TempleGameRules.INVASION[1], oz + TempleGameRules.INVASION[2] + 0.5), 0f, alive, true);
         if (made.boss() != null) { vetto = made.boss().getUUID(); made.boss().addTag(FOE_TAG); }
         if (made.boss() != null) {                                                  // 5.49.0: Zarick (chains) and Zuta (vines) come with him; Vetto alone decides the win
@@ -220,11 +233,11 @@ public final class TempleGame {
         for (UUID id : INVADERS) { var e = lvl.getEntity(id); if (e != null) e.discard(); }
         INVADERS.clear();
         PRIESTS.clear(); LOBBY.clear(); ARENA_OF.clear(); OUT.clear();
-        vetto = null; despair = false; despairAt = -1; phase = Phase.IDLE;
+        vetto = null; vettoDespair = false; despair = false; despairAt = -1; phase = Phase.IDLE;
     }
 
     /** Server stopping, or the realm is unloaded: forget everything. */
-    public static void clear() { INVADERS.clear(); WISHES.clear(); PRIESTS.clear(); LOBBY.clear(); ARENA_OF.clear(); OUT.clear(); vetto = null; despair = false; despairAt = -1; phase = Phase.IDLE; }
+    public static void clear() { INVADERS.clear(); WISHES.clear(); PRIESTS.clear(); LOBBY.clear(); ARENA_OF.clear(); OUT.clear(); vetto = null; vettoDespair = false; despair = false; despairAt = -1; phase = Phase.IDLE; }
 
     public static void onLogout(UUID id) { WISHES.remove(id); LOBBY.remove(id); if (ARENA_OF.remove(id) != null) OUT.remove(id); }
 
