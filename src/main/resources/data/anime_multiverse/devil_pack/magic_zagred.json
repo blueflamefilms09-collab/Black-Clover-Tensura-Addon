@@ -1,0 +1,78 @@
+{
+  "devil": "zagred",
+  "magic_name": "Kotodama Magic",
+  "theme": "Spoken words become things: the holder names an object or an order and it appears, falls, binds or returns.",
+  "colours": { "primary": "#1A0F1F", "secondary": "#E8E0E6", "accent": "#FF4FA3" },
+  "own_magic_buff": {
+    "stat": "cast speed (shorter cast and charge time on own spells)",
+    "percent": 0.2,
+    "why": "Kotodama turns a word straight into a spell; the holder's own spells come out faster, as if spoken rather than built."
+  },
+  "arts": [
+    {
+      "id": "zagred_word_swords",
+      "name": "Word: Swords",
+      "type": "projectile",
+      "canon_basis": "Zagred calls up a storm of swords to keep Asta and Yuno busy (english wiki, Zagred: Biography).",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 20,
+      "max_targets": 6,
+      "effect": "Spoken word hangs in the air as glowing pink glyphs, then 12 iron swords appear in an arc behind the holder and fire in two volleys of 6 at up to 6 targets in front of them (nearest first, chosen once at cast). Swords vanish on hit or after 2 s.",
+      "status_effects": [],
+      "counter": "Cover and shields; swords fly straight and stop at the first block. Anti-Magic cuts them.",
+      "chant": "Swords.",
+      "worst_case_cost": "12 short-lived projectiles over 1 s and one target pick at cast."
+    },
+    {
+      "id": "zagred_word_fall",
+      "name": "Word: Fall",
+      "type": "zone",
+      "canon_basis": "Zagred calls down a wall that smashes Asta and Yuno into the floor (english wiki, Zagred: Biography).",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 22,
+      "range_blocks": 16,
+      "max_targets": 8,
+      "effect": "A 5x5 slab of dark stone (a display entity, not real blocks) forms 8 blocks above the chosen spot, shows its shadow for 1 s, then drops. Hits everything under it once and pins them.",
+      "status_effects": ["slowness III 2s"],
+      "counter": "Moving out of the shadow in the 1 s warning; it is easy to read.",
+      "chant": "Fall.",
+      "worst_case_cost": "One display entity, one area query of 5x5 on impact; no block changes."
+    },
+    {
+      "id": "zagred_word_bind",
+      "name": "Word: Bind",
+      "type": "cone",
+      "canon_basis": "Zagred makes bindings that hold Licht and his sword in place (english wiki, Zagred: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 28,
+      "range_blocks": 10,
+      "max_targets": 3,
+      "effect": "A 40-degree cone of whispered glyphs; up to 3 targets in it are wrapped in glyph-bands. Bound targets cannot move or cast for the duration. Bosses get only slowness II for 1 s.",
+      "status_effects": ["slowness VI 2.5s (root)", "mining fatigue III 2.5s", "bosses: slowness II 1s"],
+      "counter": "Anti-Magic or any cleanse breaks it; taking damage from the holder breaks it early (so it cannot be chained with big hits for free).",
+      "chant": "Bind.",
+      "worst_case_cost": "One cone query, 3 status applications, one damage listener per bound target."
+    },
+    {
+      "id": "zagred_word_return",
+      "name": "Word: Return",
+      "type": "shield",
+      "canon_basis": "Zagred sends Patolli's light swords back at him (english wiki, Zagred: Biography).",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 35,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 3 s a pink-black ring of glyphs faces forward. The first magic projectile that hits it is turned around and sent back at its caster at the same damage. Melee and non-magic projectiles pass through.",
+      "status_effects": [],
+      "counter": "Melee, arrows, beams (beams are not projectiles), or simply waiting 3 s.",
+      "chant": "Return.",
+      "worst_case_cost": "One projectile-hit listener for 3 s; reflects at most one projectile."
+    }
+  ],
+  "ultimate": null
+}

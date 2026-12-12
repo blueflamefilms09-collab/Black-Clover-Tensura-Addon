@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.55.0 - Devil pack loader (data only)
+
+NEW
+- `devil/pack/DevilPack`: reads the owner's 65-devil pack (25 Supreme, 25 High, 13 Mid, 2 Low; 408 arts) from `data/anime_multiverse/devil_pack/` (index plus one magic file per devil) into an immutable read-only registry: rank, capacity points, own-magic buff, arts, ultimate. Bad rows are skipped and reported, never thrown.
+KEPT: the 26-devil roster, all ids, contracts and saves untouched. COST: one lazy read of ~330 KB on first use, no tick work, no packets. CAVEATS: nothing calls it in the game yet; NOT built: the arts' effects, roster rank alignment (e.g. Liebe/Megicula), the separate Devil page set, the darkened cover looks, `/devil` listing.
+
 ## 5.54.0 - Djinn damage now follows the grade
 
 REPLACED (old behaviour kept behind `damage.djinnGradeScaling = false`)
