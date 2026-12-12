@@ -47,7 +47,7 @@ public class ForbiddenBook extends GrimoireBook {
             BookPage.zone("curse_misfortune", "Curse of Misfortune", ForbiddenBook::curse),
             BookPage.signature("reincarnation", "Forbidden Reincarnation", ForbiddenBook::reincarnation));
 
-    public ForbiddenBook() { super(MagicType.ANTI_MAGIC, DARK, ResourceLocation.fromNamespaceAndPath("nusmp", "textures/skill/grimoire/forbidden.png")); }
+    public ForbiddenBook() { super(MagicType.ANTI_MAGIC, DARK, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/grimoire/forbidden.png")); }
     @Override protected List<BookPage> familyPages() { return pages; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.CURSE; }
 
@@ -184,7 +184,7 @@ public class ForbiddenBook extends GrimoireBook {
                     if (e.getEffect().value().isBeneficial()) { t.removeEffect(e.getEffect()); break; }
                 }
                 var ex = TensuraStorages.getExistenceFrom(t);
-                if (ex != null) { ex.setMagicule(Math.max(0, ex.getMagicule() - EnergyHelper.getMaxMagicule(t) * 0.02)); ex.markDirty(); }
+                if (ex != null && !com.newuniverse.nusmp.entity.veldanava.skills.SolomonHooks.antiMagicImmune(t)) { ex.setMagicule(Math.max(0, ex.getMagicule() - EnergyHelper.getMaxMagicule(t) * 0.02)); ex.markDirty(); }      // 3.18.0: Infinite Grimoire is immune to mana depletion
             }
         });
         return true;
@@ -238,7 +238,7 @@ public class ForbiddenBook extends GrimoireBook {
         p.teleportTo(d.getDouble("nusmp_soul_x"), d.getDouble("nusmp_soul_y"), d.getDouble("nusmp_soul_z"));
         GrimoirePages.grimoireOf(p).ifPresent(g -> {
             if (g.getSkill() instanceof GrimoireBook gb) for (int m = gb.familyCount() - 1; m >= 1; m--) {
-                if (isUnlocked(g, m)) { g.getOrCreateTag().putInt("Unlocked", g.getOrCreateTag().getInt("Unlocked") & ~(1 << m)); g.markDirty(); break; }
+                if (isUnlocked(g, m)) { relock(g, m); break; }
             }
         });
         ForbiddenMagic.subtitle(p, Component.literal(p.getName().getString() + " returns from death. Something was left behind."));

@@ -19,13 +19,21 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
  *
  * <p>Triggers: Spirit Dive on the Wind book or Spirit of Zephyr ({@link Mode#WIND_SPIRIT_DIVE}), Spirit Dive on the Fire book
  * ({@link Mode#FIRE_SPIRIT_DIVE}), Black Asta or the Anti-Magic Spirit Lord's Black Form ({@link Mode#DEMON}), Thunder Fiend
- * and Black Lightning Battle Fiend ({@link Mode#LIGHTNING_GOD}), Valkyrie Dress ({@link Mode#VALKYRIE}).
+ * and Black Lightning Battle Fiend ({@link Mode#LIGHTNING_GOD}), Valkyrie Dress ({@link Mode#VALKYRIE}), and (1.43.0) the four Devil Unite modes
+ * of the Shadow book ({@link Mode#DEVIL_EQUUS}, {@link Mode#DEVIL_CANIS}, {@link Mode#DEVIL_FELIS}, {@link Mode#DEVIL_GALLUS}).
  */
 public final class ModeArmor {
     /** Append only: the ordinal goes over the network. */
-    public enum Mode { NONE, WIND_SPIRIT_DIVE, FIRE_SPIRIT_DIVE, DEMON, LIGHTNING_GOD, VALKYRIE }
+    public enum Mode { NONE, WIND_SPIRIT_DIVE, FIRE_SPIRIT_DIVE, DEMON, LIGHTNING_GOD, VALKYRIE,
+        /** 1.43.0: Nacht Faust's Devil Unite modes (shadow.UniteState): Slotos, Gimodelo, Plumede, Walgner. */
+        DEVIL_EQUUS, DEVIL_CANIS, DEVIL_FELIS, DEVIL_GALLUS,
+        /**
+         * Wind Spirit Dive overlay v2: the overlay of the mage whose bound grimoire is Yuno's. WIRE ONLY: the server keeps (and {@link #active} returns) {@link #WIND_SPIRIT_DIVE}; {@link #start} sends this
+         * ordinal to the clients instead when the wearer is Yuno-tier, so the client draws the new coat, crown and wings ({@code client.mode.ModeArmorWindV2}) and every other Wind user keeps the old overlay.
+         */
+        WIND_SPIRIT_DIVE_YUNO }
 
-    private static final String KEY = "nusmp_mode_armor", UNTIL = "nusmp_mode_armor_until";
+    public static final String KEY = "nusmp_mode_armor", UNTIL = "nusmp_mode_armor_until", YUNO = "nusmp_mode_armor_yuno";
 
     private ModeArmor() {}
 
@@ -34,7 +42,21 @@ public final class ModeArmor {
         long until = p.level().getGameTime() + ticks;
         p.getPersistentData().putInt(KEY, mode.ordinal());
         p.getPersistentData().putLong(UNTIL, until);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new ModePayload(p.getId(), mode.ordinal(), ticks));
+        boolean yuno = mode == Mode.WIND_SPIRIT_DIVE && yunoTier(p);                         // one grimoire read; start() runs once a second while a dive holds
+        p.getPersistentData().putBoolean(YUNO, yuno);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new ModePayload(p.getId(), wire(mode, yuno).ordinal(), ticks));
+    }
+
+    /** The mode the clients are told about: the Wind Spirit Dive of a Yuno-tier wearer is the Yuno variant, everything else is the mode itself. Pure. */
+    public static Mode wire(Mode mode, boolean yuno) { return Mode.valueOf(com.newuniverse.nusmp.book.ModeArmorWindV2Rules.wireName(mode.name(), yuno)); }
+
+    /** True when the wearer's Spirit Dive tier is Yuno's (the bound grimoire is Yuno's and the server allows the character tier); false on any failure. */
+    private static boolean yunoTier(ServerPlayer p) {
+        try {
+            return com.newuniverse.nusmp.book.SpiritDiveForm.gradeOf(p, com.newuniverse.nusmp.book.SpiritDivePieces.Element.WIND) == com.newuniverse.nusmp.book.SpiritDiveTier.Grade.YUNO;
+        } catch (RuntimeException | LinkageError e) {
+            return false;
+        }
     }
 
     /** End {@code mode} now, if it is the one showing (null = whatever is showing). */
@@ -57,13 +79,13 @@ public final class ModeArmor {
         Mode m = active(target);
         if (m == Mode.NONE) return;
         int left = (int) (target.getPersistentData().getLong(UNTIL) - target.level().getGameTime());
-        PacketDistributor.sendToPlayer(watcher, new ModePayload(target.getId(), m.ordinal(), left));
+        PacketDistributor.sendToPlayer(watcher, new ModePayload(target.getId(), wire(m, target.getPersistentData().getBoolean(YUNO)).ordinal(), left));
     }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         Mode m = active(p);
-        if (m != Mode.NONE) PacketDistributor.sendToPlayer(p, new ModePayload(p.getId(), m.ordinal(),
+        if (m != Mode.NONE) PacketDistributor.sendToPlayer(p, new ModePayload(p.getId(), wire(m, p.getPersistentData().getBoolean(YUNO)).ordinal(),
                 (int) (p.getPersistentData().getLong(UNTIL) - p.level().getGameTime())));
     }
 
@@ -74,7 +96,7 @@ public final class ModeArmor {
     // ---------------------------------------------------------------- network
     /** Player {@code entityId} wears {@code mode} (ordinal; 0 = none) for {@code ticks} more ticks. */
     public record ModePayload(int entityId, int mode, int ticks) implements CustomPacketPayload {
-        public static final Type<ModePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("nusmp", "mode_armor"));
+        public static final Type<ModePayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "mode_armor"));
         public static final StreamCodec<RegistryFriendlyByteBuf, ModePayload> STREAM_CODEC = StreamCodec.composite(
                 ByteBufCodecs.VAR_INT, ModePayload::entityId,
                 ByteBufCodecs.VAR_INT, ModePayload::mode,

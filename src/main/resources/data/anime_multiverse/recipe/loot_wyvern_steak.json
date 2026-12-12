@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "anime_multiverse:beast_fang"
+    },
+    {
+      "item": "anime_multiverse:drake_scale"
+    },
+    {
+      "item": "minecraft:cooked_beef"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:wyvern_steak",
+    "count": 2
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "anime_multiverse:lich_dust"
+    },
+    {
+      "item": "anime_multiverse:wraith_essence"
+    },
+    {
+      "item": "minecraft:glass_bottle"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:greater_mana_elixir",
+    "count": 1
+  }
+}

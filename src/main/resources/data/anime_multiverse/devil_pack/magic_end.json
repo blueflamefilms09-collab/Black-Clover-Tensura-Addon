@@ -1,0 +1,176 @@
+{
+  "devil": "end",
+  "magic_name": "E.N.D. Curse Flame",
+  "theme": "The Demon of Zeref: Curse Power that blackens fire, breaks seals and keeps moving where time stops.",
+  "colours": {
+    "primary": "#1A0A0A",
+    "secondary": "#B3261E",
+    "accent": "#FF8A1F"
+  },
+  "own_magic_buff": {
+    "stat": "fire and curse spell power",
+    "percent": 0.3,
+    "why": "E.N.D. is Zeref's strongest Etherious and the one who first found Curses; his power was said to surpass the gods in a time-warped world."
+  },
+  "arts": [
+    {
+      "id": "demon_claw",
+      "name": "Demon Claw",
+      "type": "cone",
+      "canon_basis": "Etherious Form black clawed hands",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 4,
+      "range_blocks": 4,
+      "max_targets": 4,
+      "effect": "A wide claw swipe with black demonic arms, leaving burning gashes.",
+      "status_effects": [
+        "fire 3s"
+      ],
+      "counter": "Fire resistance halves the burn; distance.",
+      "worst_case_cost": "1 cone check (4 blocks, 90 degrees), 4 targets."
+    },
+    {
+      "id": "curse_flame_fist",
+      "name": "Curse Flame Fist",
+      "type": "dash",
+      "canon_basis": "Curse Power mixed into fire-fist strikes (name NOT CANON)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 9,
+      "range_blocks": 8,
+      "max_targets": 3,
+      "effect": "Dashes 8 blocks and drives a fist of black-cored flame into the first target, blasting up to 3 behind it.",
+      "status_effects": [
+        "fire 4s",
+        "weakness I 3s"
+      ],
+      "counter": "Water or Downpour-type rain halves it; blocking with a shield.",
+      "worst_case_cost": "1 dash, 1 hit plus a small cone, 3 targets."
+    },
+    {
+      "id": "black_flame_breath",
+      "name": "Black Flame Breath",
+      "type": "cone",
+      "canon_basis": "Curse Power darkening Natsu's fire (name NOT CANON)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 12,
+      "max_targets": 6,
+      "effect": "Breathes a 12-block cone of fire shot through with black curse smoke.",
+      "status_effects": [
+        "fire 5s",
+        "wither I 3s"
+      ],
+      "counter": "Water; wind arts push the cone aside; fire immunity.",
+      "worst_case_cost": "1 cone check (12 blocks, 40 degrees), 6 targets, 1.5s."
+    },
+    {
+      "id": "seal_breaker",
+      "name": "Seal Breaker",
+      "type": "buff",
+      "canon_basis": "Broke Magic Sealing Stone cuffs with Curse Power",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 30,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "Shrugs off restraints: removes slowness, levitation, roots and silence-style effects and gives brief resistance.",
+      "status_effects": [
+        "resistance I 4s"
+      ],
+      "counter": "Effects applied after the cleanse; Anti-Magic still blocks the holder's magic.",
+      "worst_case_cost": "1 self-cleanse."
+    },
+    {
+      "id": "time_unbound",
+      "name": "Time Unbound",
+      "type": "buff",
+      "canon_basis": "Moved freely inside Dimaria's time-distorted world",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 90,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 6s the holder ignores time-stop, freeze and stun effects from any source.",
+      "status_effects": [
+        "speed I 6s"
+      ],
+      "counter": "Damage still lands normally; does not block plain slowness from terrain.",
+      "worst_case_cost": "1 buff flag, 6s."
+    },
+    {
+      "id": "hatred_aura",
+      "name": "Aura of Hatred",
+      "type": "aura",
+      "canon_basis": "Curses feed on negative emotion (NOT CANON as an art)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 20,
+      "range_blocks": 5,
+      "max_targets": 8,
+      "effect": "A 5-block aura of black heat for 6s; enemies inside burn and are weakened.",
+      "status_effects": [
+        "weakness I 2s",
+        "fire 2s"
+      ],
+      "counter": "Water; leaving the aura; Anti-Magic.",
+      "worst_case_cost": "1 area check every 1s for 6s, 8 targets."
+    },
+    {
+      "id": "book_of_end_seal",
+      "name": "Book of E.N.D.",
+      "type": "shield",
+      "canon_basis": "E.N.D.'s body bound to the Book of E.N.D.",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 180,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "Triggers on its own when the holder drops below 20% health (or cast by hand): seals the holder in a book-shaped shell for 2s, invulnerable and unable to act, then heals 30% of max health.",
+      "status_effects": [
+        "regeneration III 2s"
+      ],
+      "counter": "Enemies can reposition while sealed; does not trigger twice in 180s.",
+      "worst_case_cost": "1 invulnerability window, 2s."
+    },
+    {
+      "id": "etherious_form_end",
+      "name": "Etherious Form: E.N.D.",
+      "type": "buff",
+      "canon_basis": "E.N.D. Power / Etherious Form",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 15s: horns, scales and black arms; all fire arts gain black cores and more damage.",
+      "status_effects": [
+        "strength II 15s",
+        "resistance I 15s",
+        "fire resistance 15s"
+      ],
+      "counter": "Devil Slayer magic; ice-based Devil Slayer Rage cuts it short.",
+      "worst_case_cost": "1 buff, 15s."
+    }
+  ],
+  "ultimate": {
+    "id": "demon_king_inferno",
+    "name": "Demon King's Inferno",
+    "type": "ultimate",
+    "canon_basis": "Etherious Form at full release (name NOT CANON)",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 240,
+    "range_blocks": 8,
+    "max_targets": 8,
+    "effect": "Raises a pillar of black-cored fire of radius 8 for 4s; enemies inside take heavy fire damage each second. Scorch marks on the ground are cosmetic decals and vanish after 10s.",
+    "status_effects": [
+      "fire 8s",
+      "weakness II 4s"
+    ],
+    "counter": "Water or rain zones halve it; leaving the radius; fire immunity.",
+    "worst_case_cost": "1 area check per second for 4s, 8 targets, cosmetic decals only."
+  }
+}

@@ -80,22 +80,21 @@ public final class NUItems {
     public static final DeferredItem<RelicItem> ANTI_BIRD_CHARM = relic("anti_bird_charm", RelicItem.Kind.ANTI_BIRD, Rarity.COMMON);
     public static final DeferredItem<RelicItem> RECOVERY_SALVE = relic("recovery_salve", RelicItem.Kind.RECOVERY_SALVE, Rarity.UNCOMMON);
     public static final DeferredItem<RelicItem> WRITTEN_CONSENT = relic("written_consent", RelicItem.Kind.CONSENT, Rarity.COMMON);
-    public static final DeferredItem<RelicItem> DEVIL_CONTRACT = relic("devil_contract", RelicItem.Kind.DEVIL_CONTRACT, Rarity.EPIC);
+    public static final DeferredItem<Item> DEVIL_CONTRACT = ITEMS.register("devil_contract", () -> new DevilContractItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC)));      // 4.65.0: a plain craftable item, no longer a relic
     public static final DeferredItem<RelicItem> GAUCHE_MIRROR = relic("gauches_hand_mirror", RelicItem.Kind.GAUCHE_MIRROR, Rarity.RARE);   // 0.34
     // 0.52: Zagred's drops (see BossRelics)
     public static final DeferredItem<RelicItem> SHROUD_OF_MARGINS = relic("shroud_of_margins", RelicItem.Kind.MARGINS, Rarity.EPIC);
     public static final DeferredItem<RelicItem> CIRCLET_OF_THOUGHT = relic("circlet_of_quickened_thought", RelicItem.Kind.QUICKENED, Rarity.EPIC);
-    // 0.60: Riven Remake's drop and spawn egg
-    public static final DeferredItem<Item> BLACK_BULL_BARD_RELIC = ITEMS.register("black_bull_bard_relic", () -> new Item(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant()));
-    public static final DeferredItem<net.neoforged.neoforge.common.DeferredSpawnEggItem> RIVEN_REMAKE_SPAWN_EGG = ITEMS.register("riven_remake_spawn_egg",
-            () -> new net.neoforged.neoforge.common.DeferredSpawnEggItem(com.newuniverse.nusmp.entity.NUEntities.RIVEN_REMAKE, 0x14101F, 0x7A5CFF, new Item.Properties()));
+    public static final DeferredItem<Item> GRIMOIRE_SUMMONS = ITEMS.register("grimoire_summons", () -> new com.newuniverse.nusmp.wizard.GrimoireSummonsItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));   // 1.6.0
+    public static final DeferredItem<Item> MAGIC_STONE = ITEMS.register("magic_stone", () -> new com.newuniverse.nusmp.mana.MagicStoneItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));   // 1.5.0: negative mana
     public static final DeferredItem<Item> HEART_OF_WORDS = ITEMS.register("heart_of_words", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
+    public static final DeferredItem<RelicItem> GALE_FEATHER = relic("gale_feather", RelicItem.Kind.GALE_FEATHER, Rarity.EPIC);          // 0.100: Sylph's drop
 
     // ---------------------------------------------------------------- magic tools (attribute conduction)
     public static final DeferredItem<SwordItem> MAGIC_TOOL_SWORD = ITEMS.register("magic_tool_sword",
-            () -> new MagicToolSword(Tiers.IRON, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
+            () -> new MagicToolSword(Tiers.IRON, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.IRON, (float) (com.newuniverse.nusmp.relics.WeaponGrades.damageOr("magic_tool_sword", 6.0) - 3.0), -2.4f))));
     public static final DeferredItem<SwordItem> MAGIC_TOOL_SPEAR = ITEMS.register("magic_tool_spear",
-            () -> new MagicToolSword(Tiers.IRON, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.IRON, 4, -2.9f))));
+            () -> new MagicToolSword(Tiers.IRON, new Item.Properties().attributes(SwordItem.createAttributes(Tiers.IRON, (float) (com.newuniverse.nusmp.relics.WeaponGrades.damageOr("magic_tool_spear", 7.0) - 3.0), -2.9f))));
     public static final DeferredItem<MagicToolBow> MAGIC_TOOL_BOW = ITEMS.register("magic_tool_bow",
             () -> new MagicToolBow(new Item.Properties().durability(500)));
 
@@ -118,9 +117,31 @@ public final class NUItems {
     public static final DeferredItem<MagicWeaponItem> RIMEHEART_RUNEBLADE = weapon("rimeheart_runeblade", MagicWeaponItem.Kind.RIMEHEART);
     // 0.52: Zagred's quill-blade
     public static final DeferredItem<MagicWeaponItem> LAST_WORD = weapon("last_word", MagicWeaponItem.Kind.LAST_WORD);
+    // 0.91: the first Wizard King's legacy sword
+    public static final DeferredItem<MagicWeaponItem> ELSDOCIA = weapon("elsdocia", MagicWeaponItem.Kind.ELSDOCIA);
 
-    // 0.99: the first Wizard King's legacy sword (Lemiel Silvamillion Clover's Elsdocia), God-class and unbreakable
-    public static final DeferredItem<MagicWeaponItem> ELSDOCIA = ITEMS.register("elsdocia", ElsdociaSwordItem::new);
+    // 0.100: the weapons of the "Custom weapon i want added" reference sheets (see ReferenceWeapons)
+    public static final DeferredItem<MagicWeaponItem> QUICKLINGS_IVY = weapon("quicklings_ivy", MagicWeaponItem.Kind.QUICKLINGS_IVY);
+    public static final DeferredItem<MagicWeaponItem> MAGEBANE_LONGSWORD = weapon("magebane_longsword", MagicWeaponItem.Kind.MAGEBANE_LONGSWORD);
+    public static final DeferredItem<MagicWeaponItem> PRISM_BLADE = weapon("prism_blade", MagicWeaponItem.Kind.PRISM_BLADE);
+    public static final DeferredItem<MagicWeaponItem> THUNDERCLEAVE = weapon("thundercleave", MagicWeaponItem.Kind.THUNDERCLEAVE);
+    public static final DeferredItem<MagicWeaponItem> BLOODBOUND_KATANA = weapon("bloodbound_katana", MagicWeaponItem.Kind.BLOODBOUND_KATANA);
+    public static final DeferredItem<MagicWeaponItem> PERMAFROST_SABRE = weapon("permafrost_sabre", MagicWeaponItem.Kind.PERMAFROST_SABRE);
+    public static final DeferredItem<MagicWeaponItem> CYCLONE_RAPIER = weapon("cyclone_rapier", MagicWeaponItem.Kind.CYCLONE_RAPIER);
+    // the two crossbows of the "Magic Item Compendium I" sheet (see BoltArts)
+    public static final DeferredItem<MagicWeaponItem> BOLT_THROWER = weapon("bolt_thrower", MagicWeaponItem.Kind.BOLT_THROWER);
+    public static final DeferredItem<MagicWeaponItem> CROSSBOW_OF_SWIFT_DEATH = weapon("crossbow_of_swift_death", MagicWeaponItem.Kind.CROSSBOW_OF_SWIFT_DEATH);
+    // the Club of Rot and the Doom Hammer of the same sheet (see RotDoomArts)
+    public static final DeferredItem<MagicWeaponItem> CLUB_OF_ROT = weapon("club_of_rot", MagicWeaponItem.Kind.CLUB_OF_ROT);
+    public static final DeferredItem<MagicWeaponItem> DOOM_HAMMER = weapon("doom_hammer", MagicWeaponItem.Kind.DOOM_HAMMER);
+    // the Magebane Shield (off-hand shield) and the Weapon of Resurgence of the paladin sheet (see MagebaneShieldArts, ResurgenceArts)
+    public static final DeferredItem<MagicWeaponItem> MAGEBANE_SHIELD = weapon("magebane_shield", MagicWeaponItem.Kind.MAGEBANE_SHIELD);
+    public static final DeferredItem<MagicWeaponItem> WEAPON_OF_RESURGENCE = weapon("weapon_of_resurgence", MagicWeaponItem.Kind.WEAPON_OF_RESURGENCE);
+    // the Brooch Pin and the Hand of Providence (see PinProvidenceArts)
+    public static final DeferredItem<MagicWeaponItem> BROOCH_PIN = weapon("brooch_pin", MagicWeaponItem.Kind.BROOCH_PIN);
+    // the cook's tool of the dungeon (1.19.0; see ButcherArts)
+    public static final DeferredItem<MagicWeaponItem> BUTCHER_CLEAVER = weapon("butcher_cleaver", MagicWeaponItem.Kind.BUTCHER_CLEAVER);
+    public static final DeferredItem<MagicWeaponItem> HAND_OF_PROVIDENCE = weapon("hand_of_providence", MagicWeaponItem.Kind.HAND_OF_PROVIDENCE);
 
     // 0.44: Painting Magic's palette & brush (manifested by a Painting grimoire; see book.PaintStudio)
     public static final DeferredItem<PaintToolItem> PAINT_BRUSH = ITEMS.register("paint_brush", () -> new PaintToolItem(PaintToolItem.Kind.BRUSH));
@@ -131,19 +152,9 @@ public final class NUItems {
 
     /** Spirit Lord Skill: grants the non-grimoire Spirit Lord path. */
     public static final DeferredItem<SpiritLordSkillItem> SPIRIT_LORD_SKILL = ITEMS.register("spirit_lord_skill", SpiritLordSkillItem::new);
-
-    /** Physical key charge collected through Key Magic and consumed by Janus Abigail. Restored in 0.99. */
+    /** Physical key charge collected through Key Magic and consumed by Janus Abigail. */
     public static final DeferredItem<Item> MAGIC_KEY = ITEMS.register("magic_key",
             () -> new MagicKeyItem(new Item.Properties().stacksTo(16).rarity(Rarity.UNCOMMON)));
-
-    // 0.61: Riven Remake's manifested weapons (engraved by RivenEngravings; never in a creative tab or the enchanting table)
-    public static final DeferredItem<Item> STORY_RAPIER = ITEMS.register("story_rapier", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
-    public static final DeferredItem<Item> STORY_BLADE = ITEMS.register("story_blade", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
-    public static final DeferredItem<Item> HEXBLADE = ITEMS.register("hexblade", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
-    public static final DeferredItem<Item> GRIMOIRE_EDGE = ITEMS.register("grimoire_edge", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
-    public static final DeferredItem<Item> SHADOW_KNIFE = ITEMS.register("shadow_knife", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
-    public static final DeferredItem<Item> SEVER_QUILL = ITEMS.register("sever_quill", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
-    public static final DeferredItem<Item> LAST_LINE = ITEMS.register("last_line", () -> new SwordItem(Tiers.IRON, new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).attributes(SwordItem.createAttributes(Tiers.IRON, 3, -2.4f))));
 
     public static List<DeferredItem<? extends Item>> all() {
         List<DeferredItem<? extends Item>> l = new java.util.ArrayList<>();
@@ -152,10 +163,16 @@ public final class NUItems {
         l.addAll(List.of(COMMUNICATION_DEVICE, RUNE_STONE, SPIRIT_CHARM, BOND_THREAD, FORTUNE_DIE,
                 GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL));
         l.addAll(List.of(PAINT_BRUSH, PAINT_PALETTE));                                          // 0.44
-        l.add(MAGIC_KEY);                                                                       // 0.99: restored
         l.addAll(List.of(LAST_WORD, SHROUD_OF_MARGINS, CIRCLET_OF_THOUGHT, HEART_OF_WORDS));    // 0.52
-        l.addAll(List.of(RIVEN_REMAKE_SPAWN_EGG, BLACK_BULL_BARD_RELIC));                       // 0.60
-        // 0.61: the manifested weapons are held in the registry only, not listed in the creative tab
+        l.addAll(List.of(QUICKLINGS_IVY, MAGEBANE_LONGSWORD, PRISM_BLADE, THUNDERCLEAVE, BLOODBOUND_KATANA, PERMAFROST_SABRE, CYCLONE_RAPIER, GALE_FEATHER));   // 0.100
+        l.addAll(List.of(BOLT_THROWER, CROSSBOW_OF_SWIFT_DEATH));                                // the two crossbows
+        l.addAll(List.of(CLUB_OF_ROT, DOOM_HAMMER));                                             // the Club of Rot and the Doom Hammer
+        l.addAll(List.of(BROOCH_PIN, HAND_OF_PROVIDENCE));                                       // the Brooch Pin and the Hand of Providence
+        l.addAll(List.of(MAGEBANE_SHIELD, WEAPON_OF_RESURGENCE));                                // the Magebane Shield and the Weapon of Resurgence
+        l.add(BUTCHER_CLEAVER);                                                                   // 1.19.0
+        l.add(GRIMOIRE_SUMMONS);                                                                  // 1.6.0
+        l.add(MAGIC_STONE);                                                                       // 1.5.0
+        l.add(MAGIC_KEY);
         return l;
     }
 }

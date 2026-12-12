@@ -1,0 +1,13 @@
+{
+  "anime_multiverse.ui.notice.head": "[Notice... Great Sage has recorded]",
+  "anime_multiverse.ui.notice.page_open": "A grimoire page opened: %s",
+  "anime_multiverse.ui.crest.open": "Alert crest",
+  "anime_multiverse.ui.crest.title": "Alert crest",
+  "anime_multiverse.ui.crest.save": "Save",
+  "anime_multiverse.ui.crest.reset": "Reset",
+  "anime_multiverse.ui.crest.test": "Test notice",
+  "anime_multiverse.ui.crest.test_text": "This is where Great Sage will tell you what it has recorded.",
+  "anime_multiverse.ui.crest.cancel": "Cancel",
+  "anime_multiverse.ui.crest.hint": "Drag the crest where you want it. Arrow keys nudge it (Shift = 8). Enter saves, Esc cancels.",
+  "anime_multiverse.ui.crest.theme_hint": "The crest only shows in game when ui.theme is great_spirit."
+}

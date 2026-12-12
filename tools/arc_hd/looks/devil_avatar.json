@@ -1,0 +1,19 @@
+{
+ "id": "devil_avatar",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/devil_avatar.py",
+ "look": {
+  "skin": "devil_avatar",
+  "slim": false,
+  "scale": 1.52,
+  "glow": true,
+  "extras": [
+   {
+    "model": "pmx_devil_avatar",
+    "texture": "pmx_devil_avatar",
+    "glow": true
+   }
+  ]
+ }
+}

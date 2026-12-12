@@ -1,0 +1,55 @@
+{
+  "side": "evil",
+  "tier": 3,
+  "variant": 1,
+  "name": "The Witch Queen",
+  "anime": [
+    "Black Clover: the Queen of the Witches' Forest"
+  ],
+  "dnd": [
+    "Night Hag",
+    "Archfey",
+    "Sea Hag"
+  ],
+  "forms": [
+    "The Witch Queen",
+    "The Forest Awake",
+    "The Queen Unmasked"
+  ],
+  "resistances": 3,
+  "legendary_points": 3,
+  "legendary_actions": [
+    {
+      "id": "mind_blast",
+      "cost": 1
+    },
+    {
+      "id": "vampiric_bite",
+      "cost": 1
+    },
+    {
+      "id": "dragon_breath",
+      "cost": 2
+    }
+  ],
+  "lair_actions": [
+    "necrotic_mist",
+    "tremor"
+  ],
+  "anti_magic_aura": false,
+  "frightful_aura": true,
+  "absorb_magic": false,
+  "mythic": true,
+  "execution": false,
+  "breath": "poison",
+  "reflective": false,
+  "look": "lich",
+  "mega": {
+    "damage": 1.3,
+    "scale": 1.1,
+    "intro": "The cauldrons stop boiling. Something old looks up from the throne and smiles with too many teeth.",
+    "death": "The forest lets out a breath it has held for a hundred years.",
+    "adds": "",
+    "add_count": 0
+  }
+}

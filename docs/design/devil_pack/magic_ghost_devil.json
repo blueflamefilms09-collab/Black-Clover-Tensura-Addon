@@ -1,0 +1,73 @@
+{
+  "devil": "ghost_devil",
+  "magic_name": "Ghost Magic",
+  "theme": "An invisible right hand that grabs, chokes and senses fear; pay more of your body to bring the whole Ghost.",
+  "colours": {"primary": "#8A8F93", "secondary": "#F2A7C3", "accent": "#6FA8DC"},
+  "own_magic_buff": {"stat": "spell accuracy and grab range", "percent": 0.12, "why": "An unseen hand guides your spells to the target."},
+  "arts": [
+    {
+      "id": "ghost_hand_grab",
+      "name": "Ghost Hand",
+      "type": "projectile",
+      "canon_basis": "Himeno's contract: she controls the Ghost Devil's invisible right hand and grabs the Eternity Devil unseen.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 10,
+      "max_targets": 1,
+      "effect": "A nearly invisible grey hand flies out and grabs one target: holds it for 1.5 s, then pulls it 4 blocks toward the caster.",
+      "status_effects": ["slowness IV 1.5s"],
+      "counter": "The hand is only seen as a faint shimmer; strafing dodges it. Fearless targets (full health) are only held 0.5 s.",
+      "chant": "Ghost - its arm.",
+      "worst_case_cost": "One projectile for up to 1 s and one pull."
+    },
+    {
+      "id": "disarming_slap",
+      "name": "Disarming Slap",
+      "type": "cone",
+      "canon_basis": "One Ghost limb hits Aki hard enough to make him drop his sword, then lifts him by the neck.",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 8,
+      "range_blocks": 4,
+      "max_targets": 3,
+      "effect": "Several grey arms swat a 4-block cone; struck targets lose their grip (weakness) and the closest one is lifted and choked for 1 s.",
+      "status_effects": ["weakness II 4s", "levitation I 1s on the closest target"],
+      "counter": "Distance; shields block the swat.",
+      "chant": "",
+      "worst_case_cost": "One cone check over 3 targets."
+    },
+    {
+      "id": "fear_sense",
+      "name": "Fear Sense",
+      "type": "aura",
+      "canon_basis": "The Ghost Devil has no sight and perceives through fear; it cannot sense someone who feels none.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 30,
+      "range_blocks": 16,
+      "max_targets": 8,
+      "effect": "For 10 s, enemies within 16 blocks that are below 60% health (afraid) glow for the caster. Enemies at full health are not revealed.",
+      "status_effects": ["glowing 10s"],
+      "counter": "Stay at high health; the sense checks only once every 2 s.",
+      "chant": "",
+      "worst_case_cost": "Five radius checks over 8 targets, one every 2 s."
+    },
+    {
+      "id": "full_ghost",
+      "name": "Take More of Me",
+      "type": "summon",
+      "canon_basis": "Himeno gives more of her body so the whole Ghost Devil manifests for a short time and fights Katana Man's side.",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 90,
+      "range_blocks": 8,
+      "max_targets": 4,
+      "effect": "The full Ghost Devil (sewn eyes, flower-covered body, many arms) rises behind the caster for 8 s. Every second it grabs and hits up to 4 enemies within 8 blocks. It is intangible: only magic and enchanted weapons can hurt it. Price: the caster pays 6 health (cannot drop below 1) and gets weakness II for 10 s after.",
+      "status_effects": ["slowness II 1s per grab", "weakness II 10s on caster after"],
+      "counter": "Magic or enchanted weapons can cut it; a target who feels no fear (full health) is ignored by its grabs.",
+      "chant": "Ghost - take all of it.",
+      "worst_case_cost": "One summon for 8 s, 8 radius checks over 4 targets."
+    }
+  ]
+}

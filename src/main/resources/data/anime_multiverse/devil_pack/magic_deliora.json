@@ -1,0 +1,83 @@
+{
+  "devil": "deliora",
+  "magic_name": "Demon of Destruction",
+  "theme": "A giant from the Books of Zeref that only walks and destroys.",
+  "colours": {
+    "primary": "#13203D",
+    "secondary": "#2C4A7A",
+    "accent": "#B6F23A"
+  },
+  "own_magic_buff": {
+    "stat": "knockback and area damage",
+    "percent": 0.1,
+    "why": "A walking disaster; its beams set whole areas on fire."
+  },
+  "arts": [
+    {
+      "id": "disaster_strike",
+      "name": "Disaster Strike",
+      "type": "beam",
+      "canon_basis": "Disaster Strike (lime mouth beam)",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 20,
+      "range_blocks": 24,
+      "max_targets": 4,
+      "effect": "Fires a lime beam from the mouth; it bursts into flame where it lands.",
+      "status_effects": [
+        "fire 4s"
+      ],
+      "counter": "Ice shields block it; line of sight.",
+      "worst_case_cost": "1 beam, 4 targets, short fire area 3s."
+    },
+    {
+      "id": "destroyer_stomp",
+      "name": "Destroyer Stomp",
+      "type": "aura",
+      "canon_basis": "Giant destroying towns (move NOT CANON)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 5,
+      "max_targets": 8,
+      "effect": "Stomps and sends a shockwave through everyone within 5 blocks.",
+      "status_effects": [
+        "slowness II 2s"
+      ],
+      "counter": "Being airborne.",
+      "worst_case_cost": "1 area check radius 5, 8 targets."
+    },
+    {
+      "id": "spiked_hide",
+      "name": "Spiked Hide",
+      "type": "shield",
+      "canon_basis": "Spikes on torso and neck (move NOT CANON)",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 25,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 5s spikes stand up: melee attackers take damage back and the holder resists.",
+      "status_effects": [
+        "resistance I 5s"
+      ],
+      "counter": "Ranged attacks; ice freezes the spikes.",
+      "worst_case_cost": "1 shield flag, 5s."
+    },
+    {
+      "id": "rampage",
+      "name": "Rampage",
+      "type": "dash",
+      "canon_basis": "Roamed the continent destroying (move NOT CANON)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 12,
+      "range_blocks": 10,
+      "max_targets": 4,
+      "effect": "Charges 10 blocks, trampling and knocking aside everything in the path.",
+      "status_effects": [],
+      "counter": "Walls; side-stepping.",
+      "worst_case_cost": "1 dash, 4 targets."
+    }
+  ]
+}

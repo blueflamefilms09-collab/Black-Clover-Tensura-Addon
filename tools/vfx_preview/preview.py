@@ -1,5 +1,5 @@
 """
-Headless VFX preview for the nusmp VFX layers.
+Headless VFX preview for the anime_multiverse VFX layers.
 
 Compiles the REAL layer classes (src/main/java/.../vfx/client/layer/*) together with the real VfxPose / VfxAnim / VfxBloom /
 VfxTextures / VfxShape and lightly patched copies of VfxVertexBuffer / VfxBlend (GL calls stripped, a drain() added) against
@@ -29,12 +29,15 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 SRC = os.path.join(ROOT, "src", "main", "java")
 VFX = os.path.join(SRC, "com", "newuniverse", "nusmp", "vfx")
-TEXTURES = os.path.join(ROOT, "src", "main", "resources", "assets", "nusmp")
+TEXTURES = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse")
 BUILD = os.environ.get("VFX_PREVIEW_BUILD") or os.path.join(ROOT, "build", "vfx_preview")      # 0.53: parallel authors each set their own folder
 JOML = os.path.join(HERE, "lib", "joml-1.10.5.jar")
 JOML_URL = "https://repo.maven.apache.org/maven2/org/joml/joml/1.10.5/joml-1.10.5.jar"
 
 W, H, FOV = 480, 360, 70.0
+# the portal classes that need no GL / world types (the game-side PortalClient, PortalGl ... are left out)
+PORTAL_PREVIEW_FILES = {"PortalSettings.java", "PortalMath.java", "PortalSpec.java", "PortalPass.java", "PortalSink.java", "PortalFrame.java",
+                        "PortalMesh.java", "PortalComposer.java", "PortalBufferSink.java"}
 
 
 # ------------------------------------------------------------------------------------------------ build
@@ -42,21 +45,27 @@ def patched_vertex_buffer(src):
     src = re.sub(r"import com\.mojang[^\n]*\n|import net\.minecraft\.client[^\n]*\n", "", src)
     a = src.index("    // ------------------------------------------------------------------ flush")
     b = src.index("    // ------------------------------------------------------------------ color helpers")
-    drain = '''    // preview: hand the collected quads out instead of drawing them
+    drain = '''    // preview: hand the collected quads out instead of drawing them (the batches are the ones of the 1.99 buffer: one per texture and blend, kept in the order of their first quad)
     public List<Object[]> drain() {
         List<Object[]> out = new ArrayList<>();
-        for (Map.Entry<Key, Batch> e : batches.entrySet()) {
-            Batch bt = e.getValue();
+        for (Batch bt : order) {                                           // 1.99.0 buffer: the batches of the frame in the order of their first quad
             for (int i = 0; i + 24 <= bt.size; i += 24) {
-                out.add(new Object[]{e.getKey().texture().getPath(), e.getKey().blend().name(), e.getKey().blend().order, Arrays.copyOfRange(bt.data, i, i + 24)});
+                out.add(new Object[]{bt.texture.getPath(), bt.blend.name(), bt.blend.order, Arrays.copyOfRange(bt.data, i, i + 24)});
             }
+            bt.size = 0;
+            bt.listed = false;
         }
-        batches.clear();
+        order.clear();
+        lastTex = null;
+        lastBlend = null;
+        lastBatch = null;
         return out;
     }
 
 '''
-    return src[:a] + drain + src[b:]
+    src = src[:a] + drain + src[b:]
+    # 1.43.0: a scene may ask for a bigger budget than the shared 400 (the 3D portal's top tier is drawn by its own GL path in the game)
+    return src.replace("Math.min(limit, MAX_VERTICES_PER_ACTIVATION)", "limit")
 
 
 def patched_blend(src):
@@ -77,7 +86,35 @@ def build(layers):
     pkg = os.path.join(gen, "com", "newuniverse", "nusmp", "vfx")
     os.makedirs(os.path.join(pkg, "client", "layer"), exist_ok=True)
     shutil.copy(os.path.join(VFX, "VfxShape.java"), pkg)
-    for name in ("AbstractVfxLayer", "VfxAnim", "VfxPose", "VfxBloom", "VfxTextures"):
+    shutil.copy(os.path.join(VFX, "FlatProps.java"), pkg)                  # the pure switch of the flat object cut-outs (the vertex buffer asks it)
+    shutil.copy(os.path.join(VFX, "EarthFxStyle.java"), pkg)               # 1.93.0: the pure palette table of the earth-family layer (colour -> magic identity)
+    shutil.copy(os.path.join(VFX, "WindMc.java"), pkg)                     # Wind pixel look: the pure rules (style switch, caps, stepped timing, tint choice) the vertex buffer and WindMcLayer read
+    if any(l.split(".")[-1] == "WindMcLayer" for l in layers):             # WindMcLayer hands V1 back to the two layers that drew the shapes before it
+        layers = list(layers) + ["WindMagicLayer", "WindSpellLayer"]
+    for name in ("WaterBc.java", "WaterBcMeshes.java", "WaterBcMeshBuffer.java", "WaterBcToon.java", "WaterBcScene.java"):      # the water hybrid's pure half (rules, meshes, toon shading, scene) and the per-frame plan: Preview.java names them for every scene, so they are always compiled
+        shutil.copy(os.path.join(VFX, name), pkg)
+    shutil.copy(os.path.join(VFX, "client", "WaterBcFrame.java"), os.path.join(pkg, "client"))
+    if not any(l.split(".")[-1] == "WaterBcLayer" for l in layers):        # WaterBcFrame names WaterBcLayer, so the layer (and the two it hands V1 back to) is always compiled
+        layers = list(layers) + ["WaterBcLayer"]
+    layers = list(layers) + [x for x in ("WaterFxLayer", "WaterMagicLayer") if x not in layers]
+    shutil.copy(os.path.join(VFX, "KiBlastMath.java"), pkg)                # 5.12.0: the pure numbers of the redone Ki Blast / Barrage / Flight Trail (KiBlastFx reads them)
+    shutil.copy(os.path.join(VFX, "RobloxMath.java"), pkg)                 # the Roblox-style toolkit (docs/vfx_roblox_pass.md): the pure maths + switch, the primitives and the ten effects the old layers hand over to
+    for name in ("RobloxStyle.java", "RobloxFx.java"):
+        shutil.copy(os.path.join(VFX, "client", name), os.path.join(pkg, "client"))
+    shutil.copy(os.path.join(VFX, "LayeredFamilies.java"), pkg)             # 5.18.0: the pure shape -> element family rules the overlay reads
+    shutil.copy(os.path.join(VFX, "client", "LayeredOverlay.java"), os.path.join(pkg, "client"))
+    shutil.copy(os.path.join(VFX, "HeroSolid.java"), pkg)                  # SolidParts.aim reads the pure hero-projectile maths (a pre-existing gap: the preview failed to compile without it)
+    shutil.copy(os.path.join(VFX, "StarV2.java"), pkg)                     # Star V2: the pure rules (style switch, caps, reduced flashes, textures) StarMagicLayer reads
+    shutil.copy(os.path.join(VFX, "FireV2.java"), pkg)                     # Fire V2: the pure rules (style switch, caps, flip-book, reduced flashes, tint choice) FireV2Layer reads
+    if any(l.split(".")[-1] == "FireV2Layer" for l in layers):             # FireV2Layer hands V1 back to the three layers that drew the shapes before it
+        layers = list(layers) + ["FireSpellLayer", "FlameFxLayer", "FlameMagicLayer"]
+    if any(l.split(".")[-1] == "SkillAnime2Layer" for l in layers) and "SkillAnimeLayer" not in layers:      # wave 4 draws with the wave 3 kit (SkillAnimeLayer's statics); every SkillAnime* helper travels with it
+        layers = list(layers) + ["SkillAnimeLayer"]
+    storm_pkg = os.path.join(gen, "com", "newuniverse", "nusmp", "fairytail", "storm")           # Storm Magic: the pure maths the server and the layer share (StormMath, StormComp)
+    os.makedirs(storm_pkg, exist_ok=True)
+    for name in ("StormMath.java", "StormComp.java"):
+        shutil.copy(os.path.join(SRC, "com", "newuniverse", "nusmp", "fairytail", "storm", name), storm_pkg)
+    for name in ("AbstractVfxLayer", "VfxAnim", "VfxPose", "VfxBloom", "VfxTextures", "SolidParts", "SolidModels") + (("VfxPart",) if any(l.split(".")[-1] == "ElementShapesLayer" for l in layers) else ()):      # 3.6.0: ElementShapesLayer (the lightning strike) draws a rune band with VfxPart
         shutil.copy(os.path.join(VFX, "client", name + ".java"), os.path.join(pkg, "client"))
     with open(os.path.join(VFX, "client", "VfxVertexBuffer.java"), encoding="utf-8") as f:
         vb = patched_vertex_buffer(f.read())
@@ -87,7 +124,7 @@ def build(layers):
         bl = patched_blend(f.read())
     with open(os.path.join(pkg, "client", "VfxBlend.java"), "w", encoding="utf-8") as f:
         f.write(bl)
-    for layer in sorted(set(layers) | {"ElementFx"} | ({"ArcaneSpellLayer"} if {"ArcaneSpellLayer2", "DreamPaintLayer", "MirrorLayer", "PaintStudioLayer", "SlashCompassMercuryLayer", "LightTreeLayer", "DiceLayer", "KotodamaLayer", "DemonSlayerLayer"} & set(layers) else set())
+    for layer in sorted(set(layers) | {"ElementFx"} | ({"TreeFx"} if {"TreeLayer", "VineLayer", "PlantLayer", "PoisonPlantLayer", "MudLayer", "MucusLayer"} & set(layers) else set()) | ({"ArcaneSpellLayer", "ArcaneSpellSealFx"} if {"ArcaneSpellLayer2", "DreamPaintLayer", "MirrorLayer", "PaintStudioLayer", "SlashCompassMercuryLayer", "LightTreeLayer", "DiceLayer", "KotodamaLayer", "DemonSlayerLayer"} & set(layers) else set())
                         | ({"DreamPaintLayer"} if {"PaintStudioLayer", "LightTreeLayer", "DiceLayer", "SlashCompassMercuryLayer", "KotodamaLayer", "DemonSlayerLayer"} & set(layers) else set())):     # shared helpers used by the element layers
         shutil.copy(os.path.join(VFX, "client", "layer", layer.split(".")[-1] + ".java"), os.path.join(pkg, "client", "layer"))
     # 0.53: an attribute's helper classes (<Name>*.java next to <Name>Layer.java) travel with its layer
@@ -98,6 +135,51 @@ def build(layers):
         for fn in os.listdir(layer_dir):
             if fn.startswith(stem) and fn.endswith(".java"):
                 shutil.copy(os.path.join(layer_dir, fn), os.path.join(pkg, "client", "layer"))
+    if any(l.split(".")[-1] == "TrialLayer" for l in layers):                  # 3.21.0: the Israfil 3D models (IsrafilModels / IsrafilMeshDraw) live next to TrialLayer under another stem
+        for fn in os.listdir(layer_dir):
+            if fn.startswith("Israfil") and fn.endswith(".java"):
+                shutil.copy(os.path.join(layer_dir, fn), os.path.join(pkg, "client", "layer"))
+    for layer in layers:                                                       # 1.35.0: the Devil / Stone / Tide / Order boss layers share BossFx (a helper, not a layer)
+        if layer.split(".")[-1] in ("DevilBossLayer", "StoneBossLayer", "TideBossLayer", "OrderBossLayer"):
+            shutil.copy(os.path.join(layer_dir, "BossFx.java"), os.path.join(pkg, "client", "layer"))
+    for layer in layers:                                                       # 1.35.0: the Zogratis layers share ZogratisFx (a helper, not a layer)
+        if layer.split(".")[-1].startswith("Zogratis") or layer.split(".")[-1] in ("LuciusCoreGemLayer", "CorpseLayer"):      # 1.42.0: the chest gem layer uses the same helper
+            shutil.copy(os.path.join(layer_dir, "ZogratisFx.java"), os.path.join(pkg, "client", "layer"))
+    for layer in layers:                                                       # 4.102.0: MagoiLayer draws with the boss helpers (BossFx3 / DarkMagicFx) and the Ki textures (KiLayer / KiVfx)
+        if layer.split(".")[-1] == "MagoiLayer":
+            for fn in ("BossFx3.java", "DarkMagicFx.java", "KiLayer.java", "KiVfx.java"):
+                shutil.copy(os.path.join(layer_dir, fn), os.path.join(pkg, "client", "layer"))
+    portal_src = os.path.join(VFX, "client", "portal")                       # 1.43.0: the 3D portal (pure classes + the buffer sink + its layer helper)
+    portal_dst = os.path.join(pkg, "client", "portal")
+    os.makedirs(portal_dst, exist_ok=True)
+    for fn in os.listdir(portal_src):
+        if fn.endswith(".java") and fn in PORTAL_PREVIEW_FILES:
+            shutil.copy(os.path.join(portal_src, fn), portal_dst)
+    shutil.copy(os.path.join(layer_dir, "SpatialPortalLayer.java"), os.path.join(pkg, "client", "layer"))
+    if any(l.split(".")[-1] == "RuneWritingLayer" for l in layers):           # the Mana Method rune: the pure classes (and the plane maths) the layer reads
+        mm_src = os.path.join(SRC, "com", "newuniverse", "nusmp", "mana", "method")
+        mm_dst = os.path.join(gen, "com", "newuniverse", "nusmp", "mana", "method")
+        os.makedirs(mm_dst, exist_ok=True)
+        for name in ("RuneElement", "RuneMods", "RuneSpec", "RuneRules", "RuneAlphabet", "RuneGlyphLayout", "RuneGeneratorUtil", "RuneCharge", "RuneHoldView", "LightningCharge", "RuneCost"):      # 3.6.0: RuneGlyphLayout reads LightningCharge (the arcs by ring), which reads RuneCost
+            shutil.copy(os.path.join(mm_src, name + ".java"), mm_dst)
+        perf_dst = os.path.join(gen, "com", "newuniverse", "nusmp", "perf")
+        os.makedirs(perf_dst, exist_ok=True)
+        shutil.copy(os.path.join(SRC, "com", "newuniverse", "nusmp", "perf", "PerfMath.java"), perf_dst)
+    if any(l.split(".")[-1] == "SolomonLayer" for l in layers):               # Solomon: the pure rules of the 72 Pillars (when and where each pillar lands) the layer reads
+        sk_dst = os.path.join(gen, "com", "newuniverse", "nusmp", "entity", "veldanava", "skills")
+        os.makedirs(sk_dst, exist_ok=True)
+        for name in ("SolomonRules.java", "JudgmentRules.java", "IsrafilRules.java", "JibrilRules.java", "HerculesRules.java"):      # JudgmentRules lists every Veldanava spec
+            shutil.copy(os.path.join(SRC, "com", "newuniverse", "nusmp", "entity", "veldanava", "skills", name), sk_dst)
+    if any(l.split(".")[-1] == "SinWeaponLayer" for l in layers):             # Berserk of Gluttony weapons: the pure rules and the power encoding the layer reads (no game type in either)
+        sw_dst = os.path.join(gen, "com", "newuniverse", "nusmp", "sinweapons")
+        os.makedirs(sw_dst, exist_ok=True)
+        for name in ("SinRules.java", "SinVfx.java"):
+            shutil.copy(os.path.join(SRC, "com", "newuniverse", "nusmp", "sinweapons", name), sw_dst)
+    if any(l.split(".")[-1] == "LordLayer" for l in layers):                  # the Lords of the Mortal Sins: the pure rules and the power encoding the layer reads (no game type in either)
+        lo_dst = os.path.join(gen, "com", "newuniverse", "nusmp", "lords")
+        os.makedirs(lo_dst, exist_ok=True)
+        for name in ("LordRules.java", "LordVfxCodes.java"):
+            shutil.copy(os.path.join(SRC, "com", "newuniverse", "nusmp", "lords", name), lo_dst)
     shutil.copy(os.path.join(HERE, "Preview.java"), gen)
     classes = os.path.join(BUILD, "classes")
     shutil.rmtree(classes, ignore_errors=True)
@@ -231,8 +313,7 @@ def raster(img, quads, cam, target):
     return img
 
 
-def run_scene(name, scene, classes):
-    out_json = os.path.join(BUILD, name + ".json")
+def run_java(scene, classes, out_json):
     args = ["java", "-cp", classes + os.pathsep + JOML, "Preview",
             "--layer", "com.newuniverse.nusmp.vfx.client.layer." + scene["layer"], "--shape", scene["shape"],
             "--from", ",".join(map(str, scene.get("from", [0, 0, 0]))), "--to", ",".join(map(str, scene.get("to", [0, 1, 0]))),
@@ -240,9 +321,50 @@ def run_scene(name, scene, classes):
             "--seed", str(scene.get("seed", 12345)), "--cam", ",".join(map(str, scene["cam"])),
             "--target", ",".join(map(str, scene["target"])), "--ages", ",".join(map(str, scene["ages"])),
             "--detail", str(scene.get("detail", 1)), "--out", out_json]
+    if "budget" in scene:
+        args += ["--budget", str(scene["budget"])]
+    if scene.get("hold"):                                  # Mana Method hold: [min, max, releaseAge (-1 = still held), held]
+        args += ["--hold", ",".join(map(str, scene["hold"]))]
+    if scene.get("paint"):                                 # 3.6.0 painted rune (Brush / Body): [paintTicks, endAge, launchAge (-1 = none)]
+        args += ["--paint", ",".join(map(str, scene["paint"]))]
+    if scene.get("flat"):
+        args += ["--flat", "1"]
+    if scene.get("style"):
+        args += ["--style", scene["style"]]
+    if scene.get("water"):
+        args += ["--water", scene["water"]]
+    if scene.get("tier") is not None:
+        args += ["--tier", str(scene["tier"])]
+    if scene.get("follow"):
+        args += ["--follow", "1"]
+    if scene.get("fire_style"):
+        args += ["--fire-style", scene["fire_style"]]
+    if scene.get("star_style"):
+        args += ["--star-style", scene["star_style"]]
+    if scene.get("reduced"):
+        args += ["--reduced", "1"]
+    if scene.get("blast2") is not None:                    # 5.12.0: 1 (default) the redone Ki Blast / Trail, 0 = the older look (the before picture)
+        args += ["--blast2", "1" if scene["blast2"] else "0"]
+    if scene.get("roblox") is not None:                    # the Roblox-style toolkit: 1 (default) or 0 = the old effect (the before picture)
+        args += ["--roblox", "1" if scene["roblox"] else "0"]
     subprocess.run(args, check=True)
     with open(out_json) as f:
-        data = json.load(f)
+        return json.load(f)
+
+
+def run_scene(name, scene, classes):
+    out_json = os.path.join(BUILD, name + ".json")
+    data = run_java(scene, classes, out_json)
+    single = max(fr["vertices"] for fr in data["frames"])
+    # Storm Magic: a scene may list "also": [{shape, from, to, power, duration, seed ...}], more shapes of the same layer drawn into the same frames (each has its own vertex budget)
+    for k, extra in enumerate(scene.get("also", [])):
+        sc = dict(scene)
+        sc.update(extra)
+        d2 = run_java(sc, classes, os.path.join(BUILD, "%s_also%d.json" % (name, k)))
+        single = max(single, max(fr["vertices"] for fr in d2["frames"]))
+        for fr, fr2 in zip(data["frames"], d2["frames"]):
+            fr["quads"] = fr["quads"] + fr2["quads"]
+            fr["vertices"] += fr2["vertices"]
     tiles = []
     for fr in data["frames"]:
         img = background(scene, scene["cam"], scene["target"])
@@ -256,9 +378,10 @@ def run_scene(name, scene, classes):
         sheet.paste(t, (i * W, 0))
     path = os.path.join(BUILD, name + ".png")
     sheet.save(path)
-    worst = max(fr["vertices"] for fr in data["frames"])
-    print(f"{name:24s} max {worst:3d}/400 vertices -> {path}")
-    return worst
+    worst = single if scene.get("also") else max(fr["vertices"] for fr in data["frames"])
+    budget = scene.get("budget", 400)
+    print(f"{name:24s} max {worst:3d}/{budget} vertices -> {path}")
+    return worst - (budget - 400)
 
 
 def main():

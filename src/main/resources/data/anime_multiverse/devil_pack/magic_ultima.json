@@ -1,0 +1,99 @@
+{
+  "devil": "ultima",
+  "magic_name": "Cursed Bloom Magic",
+  "theme": "Violet the Pain Lord: brawling with knuckle-knives and spear-hands that plant curse seeds (a 'Rot' counter, max 5), which grow into black spots and finally bloom. It uses its own Rot counter and wither, not Tensura Reincarnated's Poison, Fatal Poison or Poison Ball effects, so the two never blur together.",
+  "colours": { "primary": "#6A1FB0", "secondary": "#1A0F24", "accent": "#F5D300" },
+  "own_magic_buff": { "stat": "damage-over-time damage", "percent": 0.35, "why": "Samael, Lord of Deathly Poison, and Ultima's taste for drawn-out pain; the holder's burns, bleeds and poisons hit harder." },
+  "arts": [
+    {
+      "id": "bloody_bite", "name": "Bloody Bite", "type": "dash",
+      "canon_basis": "Bloody Bite: a mana-loaded spear-hand with death-poisoned nails",
+      "damage_scale": "high", "mana_cost": "mid", "cooldown_s": 8, "range_blocks": 6, "max_targets": 1,
+      "effect": "A 6-block lunge ending in a spear-hand stab on the first enemy. Adds 2 Rot.",
+      "status_effects": ["wither I 4s"],
+      "counter": "Shield block; strafing out of the line.",
+      "chant": "",
+      "worst_case_cost": "One dash, one hit, one counter update."
+    },
+    {
+      "id": "knuckle_knife_flurry", "name": "Knuckle-Knife Flurry", "type": "cone",
+      "canon_basis": "Her god-grade Knuckle Guard Knives",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 4, "range_blocks": 3, "max_targets": 3,
+      "effect": "Three fast punch-cuts in a short cone. Each enemy hit gains 1 Rot.",
+      "status_effects": [],
+      "counter": "Range; knockback.",
+      "chant": "",
+      "worst_case_cost": "3 cone checks, 3 targets."
+    },
+    {
+      "id": "cursed_needles", "name": "Cursed Needles", "type": "projectile",
+      "canon_basis": "Cursed Poison, carried on her dual swords; thrown as needles here (shape is a design guess)",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 7, "range_blocks": 18, "max_targets": 5,
+      "effect": "A fan of 5 violet needles. Each needle that lands adds 1 Rot.",
+      "status_effects": [],
+      "counter": "Shields; armour reduces the hit but not the Rot.",
+      "chant": "",
+      "worst_case_cost": "5 small projectiles, 5 hits."
+    },
+    {
+      "id": "weakness_identification", "name": "Weakness Identification", "type": "buff",
+      "canon_basis": "Weakness Identification, part of Samael",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 20, "range_blocks": 16, "max_targets": 1,
+      "effect": "Look at one enemy: it glows and takes +20% damage from the holder for 8s.",
+      "status_effects": ["glowing 8s"],
+      "counter": "Break line of sight before it lands; milk removes it.",
+      "chant": "Found it.",
+      "worst_case_cost": "One raycast, one tag."
+    },
+    {
+      "id": "twelve_wings", "name": "Twelve Wings", "type": "shield",
+      "canon_basis": "Ultima's twelve bat wings, which she can reshape at will",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 18, "range_blocks": 0, "max_targets": 0,
+      "effect": "The wings fold forward into a shield for 2s (70% less frontal damage), then snap open in a short hop.",
+      "status_effects": ["levitation I 1s (holder, on open)"],
+      "counter": "Hit from behind; outlast it.",
+      "chant": "",
+      "worst_case_cost": "One flag and one effect on the holder."
+    },
+    {
+      "id": "crazed_vendetta", "name": "Crazed Vendetta Expiation", "type": "zone",
+      "canon_basis": "Name is canon (a curse art Ultima knows); the reflecting effect is NOT CANON, design guess",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 24, "range_blocks": 5, "max_targets": 8,
+      "effect": "A 5-block curse circle for 5s. Any enemy inside that hits anyone takes 25% of that damage back, and gains 1 Rot per second (cap 5).",
+      "status_effects": ["weakness I 5s"],
+      "counter": "Stop attacking or leave the circle.",
+      "chant": "Go on. Hit me.",
+      "worst_case_cost": "Sphere query once a second for 5s, 8 targets, on-hit hook."
+    },
+    {
+      "id": "nuclear_cannon", "name": "Nuclear Cannon", "type": "beam",
+      "canon_basis": "Nuclear Cannon, a heat-convergence beam spell",
+      "damage_scale": "high", "mana_cost": "high", "cooldown_s": 18, "range_blocks": 24, "max_targets": 3,
+      "effect": "A thin violet-white beam held for 1s, burning up to 3 enemies in line.",
+      "status_effects": ["fire 3s"],
+      "counter": "Blocks stop it; sidestep.",
+      "chant": "",
+      "worst_case_cost": "One raycast every 5 ticks for 1s, 3 targets."
+    },
+    {
+      "id": "nihilistic_banish", "name": "Nihilistic Banish", "type": "projectile",
+      "canon_basis": "Nihilistic Banish: energy from the abyss of hell, released carefully to erase the target",
+      "damage_scale": "high", "mana_cost": "high", "cooldown_s": 20, "range_blocks": 20, "max_targets": 3,
+      "effect": "A slow black-violet orb. On hit it eats all Rot on the target: +15% damage per Rot eaten; 2 nearby enemies take half.",
+      "status_effects": [],
+      "counter": "It is slow; dodge or block with a solid wall.",
+      "chant": "",
+      "worst_case_cost": "One projectile, 3 hits, one counter reset."
+    }
+  ],
+  "ultimate": {
+    "id": "limit_end", "name": "Limit End", "type": "ultimate",
+    "canon_basis": "Limit End: Cursed Poison builds abyss cores in the body, black vines join them and a purple flower blooms at the heart",
+    "damage_scale": "extreme", "mana_cost": "high", "cooldown_s": 240, "range_blocks": 12, "max_targets": 4,
+    "effect": "Up to 4 enemies within 12 blocks that carry Rot are linked by black vines; after 3s a purple flower blooms on each, dealing damage scaled by its Rot (1 to 5). Bosses take 40%. Enemies with no Rot are not affected.",
+    "status_effects": ["slowness II 3s", "wither II 5s"],
+    "counter": "Clear Rot (milk, Anti-Magic cleanse) before the 3s ends; never let Rot stack.",
+    "chant": "Bloom for me.",
+    "worst_case_cost": "One sphere query, 4 tagged targets, 4 hits after 3s."
+  }
+}

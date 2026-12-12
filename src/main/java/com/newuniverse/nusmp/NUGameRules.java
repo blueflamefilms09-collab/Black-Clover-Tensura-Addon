@@ -19,7 +19,7 @@ public final class NUGameRules {
     private NUGameRules() {}
 
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS,
-            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY;
+            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS;
     public static GameRules.Key<GameRules.IntegerValue> PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
@@ -36,6 +36,10 @@ public final class NUGameRules {
         GRIMOIRE_ROLLS = GameRules.register("nusmpGrimoireRolls", c, GameRules.BooleanValue.create(true));
         SKILL_EVOLUTION = GameRules.register("nusmpSkillEvolution", c, GameRules.BooleanValue.create(true));
         ANTI_MAGIC_EVENT_ONLY = GameRules.register("nusmpAntiMagicEventOnly", c, GameRules.BooleanValue.create(true));
+        GOD_OF_ORDER = GameRules.register("nusmpGodOfOrder", c, GameRules.BooleanValue.create(true));                    // 1.68.0: false = the God of Order never appears (no visits, no taking of duplicates)
+        DEVIL_SEVER_ON_KILL = GameRules.register("devilSeverOnKill", c, GameRules.BooleanValue.create(true));                  // devil contracts phase 2: killing a fellow holder of the same shared devil severs that contract for good
+        DRAGON_BALL_RANK_WISH = GameRules.register("nusmpDragonBallRankWish", c, GameRules.BooleanValue.create(true));   // 5.42.0: false = no Dragon Ball wish touches a Magic Knight rank (the road to the Wizard King)
+        DRAGON_BALLS = GameRules.register("nusmpDragonBalls", c, GameRules.BooleanValue.create(true));   // 5.42.1: false = every Dragon Ball system is off (no summoning, no wishes, no scatter)
         PVP_HIT_CAP_PERCENT = GameRules.register("nusmpPvpHitCapPercent", c, GameRules.IntegerValue.create(PVP_CAP_DEFAULT));
         SPELL_DAMAGE_PERCENT = GameRules.register("nusmpSpellDamagePercent", c, GameRules.IntegerValue.create(DAMAGE_DEFAULT));
         SPELL_COOLDOWN_PERCENT = GameRules.register("nusmpSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
@@ -58,13 +62,21 @@ public final class NUGameRules {
     public static boolean griefBlocks(Level l) { return NUConfig.GRIEF.get() || rule(l, GRIEF_BLOCKS, false); }
     public static boolean worldTreeTreesStay(Level l) { return NUConfig.WORLD_TREE_PERMANENT.get() || rule(l, WORLD_TREE_TREES_STAY, false); }
     public static boolean godTierAffectsPlayers(Level l) { return NUConfig.GOD_TIER_AFFECTS_PLAYERS.get() || rule(l, GOD_TIER_AFFECTS_PLAYERS, false); }
-    public static boolean forbiddenStart(Level l) { return NUConfig.ALLOW_FORBIDDEN_START.get() || rule(l, FORBIDDEN_START, false); }
+    public static boolean forbiddenStart(Level l) { return !com.newuniverse.nusmp.grimoire.CanonLeaves.on() && (NUConfig.ALLOW_FORBIDDEN_START.get() || rule(l, FORBIDDEN_START, false)); }   // canon leaves: the five-leaf is devil-bound, never a starting roll
     public static boolean announceThreeLeaf(Level l) { return NUConfig.ANNOUNCE_THREE_LEAF.get() || rule(l, ANNOUNCE_THREE_LEAF, false); }
 
     // ---------------------------------------------------------------- on by default: config AND gamerule
     public static boolean grimoireRolls(Level l) { return NUConfig.GRIMOIRE_ENABLED.get() && rule(l, GRIMOIRE_ROLLS, true); }
     public static boolean skillEvolution(Level l) { return NUConfig.EVOLUTION_ENABLED.get() && rule(l, SKILL_EVOLUTION, true); }
+    public static boolean dragonBalls(Level l) { return rule(l, DRAGON_BALLS, true); }
+    public static boolean dragonBallRankWish(Level l) { return rule(l, DRAGON_BALL_RANK_WISH, true); }
     public static boolean antiMagicEventOnly(Level l) { return NUConfig.ANTI_MAGIC_EVENT_ONLY.get() && rule(l, ANTI_MAGIC_EVENT_ONLY, true); }
+
+    /** 1.68.0: may the God of Order appear (and the Order enforce the one-world relics)? The gamerule {@code nusmpGodOfOrder}, default true. */
+    public static boolean godOfOrder(Level l) { return rule(l, GOD_OF_ORDER, true); }
+
+    /** Devil contracts phase 2: does a holder who kills another holder of the same shared devil sever that contract? The gamerule {@code devilSeverOnKill}, default true (the server setting {@code devilPhase2.sever.enabled} must be on too). */
+    public static boolean devilSeverOnKill(Level l) { return rule(l, DEVIL_SEVER_ON_KILL, true); }
 
     // ---------------------------------------------------------------- numbers: the gamerule once changed, else the config
     /** The most one addon spell hit can take from a player, as a share of their max health (0..1). */

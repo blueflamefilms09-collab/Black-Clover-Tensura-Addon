@@ -27,8 +27,8 @@ import java.util.WeakHashMap;
  * rectangle always wins. The "Multiverse Status" key (unbound by default) opens the full screen anywhere.
  */
 public final class MultiverseStatusClient {
-    public static final KeyMapping KEY = new KeyMapping("key.nusmp.multiverse_status", InputConstants.Type.KEYSYM,
-            InputConstants.UNKNOWN.getValue(), "key.categories.nusmp");
+    public static final KeyMapping KEY = new KeyMapping("key.anime_multiverse.multiverse_status", InputConstants.Type.KEYSYM,
+            InputConstants.UNKNOWN.getValue(), "key.categories.anime_multiverse");
 
     private static CompoundTag status = new CompoundTag();
     /** Where the compact panel goes on each open screen. */
@@ -45,8 +45,10 @@ public final class MultiverseStatusClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(KEY));
+        com.newuniverse.nusmp.client.hub.MultiverseHubClient.init(modBus);
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
-            while (KEY.consumeClick()) Minecraft.getInstance().setScreen(new MultiverseStatusScreen(Minecraft.getInstance().screen));
+            while (KEY.consumeClick()) Minecraft.getInstance().setScreen(com.newuniverse.nusmp.client.hub.MultiverseHubClient.menu(Minecraft.getInstance().screen));
+            com.newuniverse.nusmp.client.hub.MultiverseHubClient.pollKey();      // the hub key rides on this existing tick: no new handler
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> status = new CompoundTag());
         NeoForge.EVENT_BUS.addListener(MultiverseStatusClient::onScreenInit);
@@ -101,7 +103,7 @@ public final class MultiverseStatusClient {
     private static void warnOnce(RuntimeException e) {
         if (warned) return;
         warned = true;
-        com.mojang.logging.LogUtils.getLogger().warn("[nusmp] Multiverse status panel skipped a screen it could not read", e);
+        com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] Multiverse status panel skipped a screen it could not read", e);
     }
 
     private static void onScreenInit(ScreenEvent.Init.Post event) {
@@ -131,10 +133,6 @@ public final class MultiverseStatusClient {
             PANELS.put(s, rect);
             return;
         }
-        if (MultiverseClientConfig.get(MultiverseClientConfig.BUTTON_FALLBACK)) {
-            event.addListener(Button.builder(Component.literal("Multiverse"), b -> Minecraft.getInstance().setScreen(new MultiverseStatusScreen(s)))
-                    .bounds(s.width - 84, 4, 80, 16).build());
-        }
     }
 
     private static void onScreenRender(ScreenEvent.Render.Post event) {
@@ -146,9 +144,11 @@ public final class MultiverseStatusClient {
         if (l != null) {                                              // the label: "Four Kingdoms", scaled into the old text's box
             GuiGraphics g = event.getGuiGraphics();
             var font = Minecraft.getInstance().font;
-            String label = "Four Kingdoms";
+            String label = com.newuniverse.nusmp.client.hub.HubEmblem.on() ? Component.translatable("anime_multiverse.hub.title").getString() : "Four Kingdoms";      // 4.62.0: the hub's name in the old text's place
             float sc = Math.min(1f, Math.min(l[2] / (float) font.width(label), l[3] / (float) font.lineHeight));
             boolean hover = inside(l, event.getMouseX(), event.getMouseY());
+            if (com.newuniverse.nusmp.client.ui.theme.UiTheme.anime())              // 1.27.0: a glass chip behind the label, brighter on hover
+                com.newuniverse.nusmp.client.ui.theme.UiPanel.chip(g, l[0] - 2, l[1] - 1, l[2] + 4, l[3] + 2, hover, hover, com.newuniverse.nusmp.client.ui.theme.UiTheme.GOLD);
             g.pose().pushPose();
             g.pose().translate(l[0] + (l[2] - font.width(label) * sc) / 2f, l[1] + (l[3] - font.lineHeight * sc) / 2f, 200);
             g.pose().scale(sc, sc, 1f);
@@ -159,8 +159,10 @@ public final class MultiverseStatusClient {
         int[] r = PANELS.get(event.getScreen());
         if (r == null) return;
         GuiGraphics g = event.getGuiGraphics();
-        MultiverseStatusScreen.drawCompact(g, Minecraft.getInstance().font, r[0], r[1], r[2], r[3], status,
-                inside(r, event.getMouseX(), event.getMouseY()));
+        boolean hover = inside(r, event.getMouseX(), event.getMouseY());
+        if (com.newuniverse.nusmp.client.hub.HubEmblem.on())                                                  // 4.62.0: the hub card takes the placeholder's place (ui.hub=false: the old compact status)
+            com.newuniverse.nusmp.client.hub.HubEmblem.drawCard(g, Minecraft.getInstance().font, r[0], r[1], r[2], r[3], hover);
+        else MultiverseStatusScreen.drawCompact(g, Minecraft.getInstance().font, r[0], r[1], r[2], r[3], status, hover);
     }
 
     private static void onScreenClick(ScreenEvent.MouseButtonPressed.Pre event) {
@@ -170,13 +172,13 @@ public final class MultiverseStatusClient {
     private static void onScreenClickUnsafe(ScreenEvent.MouseButtonPressed.Pre event) {
         int[] l = LABELS.get(event.getScreen());
         if (l != null && event.getButton() == 0 && inside(l, event.getMouseX(), event.getMouseY())) {
-            Minecraft.getInstance().setScreen(new FourKingdomsScreen(event.getScreen()));
+            Minecraft.getInstance().setScreen(com.newuniverse.nusmp.client.hub.MultiverseHubClient.menu(event.getScreen()));      // 1.11.0: one menu
             event.setCanceled(true);
             return;
         }
         int[] r = PANELS.get(event.getScreen());
         if (r == null || event.getButton() != 0 || !inside(r, event.getMouseX(), event.getMouseY())) return;
-        Minecraft.getInstance().setScreen(new MultiverseStatusScreen(event.getScreen()));
+        Minecraft.getInstance().setScreen(com.newuniverse.nusmp.client.hub.MultiverseHubClient.menu(event.getScreen()));
         event.setCanceled(true);
     }
 

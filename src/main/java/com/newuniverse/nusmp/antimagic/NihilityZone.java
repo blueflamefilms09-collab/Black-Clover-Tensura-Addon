@@ -51,7 +51,18 @@ public final class NihilityZone {
         return false;
     }
 
+    private static final com.newuniverse.nusmp.perf.PerfProbe.Section PROBE_S_ANTIMAGIC_NIHILITY = com.newuniverse.nusmp.perf.PerfProbe.section("s.antimagic.nihility");   // 1.99.0: performance probe (off by default: one flag read)
+
     public static void onServerTick(ServerTickEvent.Post e) {
+        long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
+        try {
+            onServerTick0(e);
+        } finally {
+            com.newuniverse.nusmp.perf.PerfProbe.end(PROBE_S_ANTIMAGIC_NIHILITY, t0);
+        }
+    }
+
+    private static void onServerTick0(ServerTickEvent.Post e) {
         if (ZONES.isEmpty()) return;
         Iterator<Zone> it = ZONES.iterator();
         while (it.hasNext()) {
@@ -69,6 +80,7 @@ public final class NihilityZone {
                     x -> x.isAlive() && !x.isSpectator() && x.distanceToSqr(z.c) <= z.r * z.r)) {
                 if (owner != null && (t == owner || t.isAlliedTo(owner))) continue;
                 if (t instanceof Player pl && pl.isCreative()) continue;
+                if (com.newuniverse.nusmp.entity.veldanava.skills.SolomonHooks.antiMagicImmune(t)) continue;      // 3.18.0: Solomon's Infinite Grimoire is immune to anti-magic zones
                 EnergyBridge.effect(t, "silence", 30, 0);
                 if (second) {
                     Nullification.jamAll(t, 3, 0.1f);

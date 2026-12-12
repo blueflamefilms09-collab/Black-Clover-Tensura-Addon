@@ -1,0 +1,38 @@
+{
+  "_why": "5.39.0: a resident of the Seabed Temple (Black Clover); plain wording of my own from the Japanese Wikipedia character notes, not quotes.",
+  "character": "seabed_kahono",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Oh! You are not from the temple. Please do not be afraid of the water here.",
+        "key": "arc.dialogue.seabed_kahono.1",
+        "first": true
+      },
+      {
+        "text": "My song soothes the sea. If you are hurt, rest and listen.",
+        "key": "arc.dialogue.seabed_kahono.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "My grandfather loves games more than anything, but the stone is no game to the temple.",
+        "key": "arc.dialogue.seabed_kahono.3"
+      },
+      {
+        "text": "If you hear a lullaby, it is mine. It heals.",
+        "key": "arc.dialogue.seabed_kahono.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Be safe out there.",
+        "key": "arc.dialogue.seabed_kahono.5"
+      },
+      {
+        "text": "Sing if you are scared. It helps.",
+        "key": "arc.dialogue.seabed_kahono.6"
+      }
+    ]
+  }
+}

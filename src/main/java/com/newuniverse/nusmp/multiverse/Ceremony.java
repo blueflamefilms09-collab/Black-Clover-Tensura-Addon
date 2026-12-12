@@ -90,9 +90,17 @@ public final class Ceremony {
                 .withStyle(ChatFormatting.GRAY), false);
     }
 
+    /** 3.50.0: a grimoire only calls a soul of at least {@code minEp} EP (0 = no gate). */
+    public static boolean hasEnoughEp(ServerPlayer p) {
+        int need = MultiverseConfig.get(MultiverseConfig.GRIMOIRE_MIN_EP);
+        return need <= 0 || com.newuniverse.nusmp.avatar.TensuraBridge.ep(p) >= need;
+    }
+
     public static boolean isEligible(ServerPlayer p) {
         if (GrimoirePages.grimoireOf(p).isPresent()) return false;
-        if (Convergence.enabled()) return Convergence.isAnomaly(p);         // 0.39: only anomalies are ever chosen
+        if (!hasEnoughEp(p)) return false;
+        if (MultiverseConfig.get(MultiverseConfig.WIZARD_MODE))                // 1.13.0: the Tower Wizard calls every mage, the Convergence does not gate him
+            return MultiverseConfig.get(MultiverseConfig.EVERYONE_ELIGIBLE) || MultiverseProfile.eligibleFlag(p);
         return MultiverseConfig.get(MultiverseConfig.EVERYONE_ELIGIBLE) || MultiverseProfile.eligibleFlag(p);
     }
 
@@ -104,6 +112,7 @@ public final class Ceremony {
         if (site.isEmpty()) return;
         int radius = MultiverseConfig.get(MultiverseConfig.CEREMONY_TOWER_RADIUS);
         if (site.get().pos().distSqr(p.blockPosition()) > (double) radius * radius) return;
+        if (MultiverseConfig.get(MultiverseConfig.WIZARD_MODE)) { com.newuniverse.nusmp.wizard.WizardSystem.ensureWizard(p.serverLevel(), site.get().pos()); return; }   // 1.6.0: the Tower Wizard
         if (isActive(p.getServer())) choose(p, "the Grimoire Tower");
         else if (p.tickCount % 600 == 0)
             p.displayClientMessage(Component.literal("The tower is quiet. Pray at the altar on its top floor to be chosen.").withStyle(ChatFormatting.GOLD), true);
@@ -117,6 +126,8 @@ public final class Ceremony {
         double c = MultiverseConfig.get(MultiverseConfig.WEIGHT_COMMON), u = MultiverseConfig.get(MultiverseConfig.WEIGHT_UNCOMMON);
         double r = MultiverseConfig.get(MultiverseConfig.WEIGHT_RARE), b = MultiverseConfig.get(MultiverseConfig.WEIGHT_BLACK);
         double g = MultiverseConfig.get(MultiverseConfig.WEIGHT_GOD);
+        double[] w = com.newuniverse.nusmp.grimoire.CanonLeaves.tierWeights(c, u, r, b, g, com.newuniverse.nusmp.grimoire.CanonLeaves.on());      // canon leaves: the five-leaf is devil-bound, its weight moves to the four-leaf
+        c = w[0]; u = w[1]; r = w[2]; b = w[3]; g = w[4];
         double x = p.getRandom().nextDouble() * Math.max(1e-6, c + u + r + b + g);
         if (x < c) return Tier.COMMON;
         if (x < c + u) return Tier.UNCOMMON;
@@ -128,50 +139,104 @@ public final class Ceremony {
     /** A grimoire chooses this player. Returns false if they already have one. */
     public static boolean choose(ServerPlayer p, String where) {
         if (GrimoirePages.grimoireOf(p).isPresent()) return false;
+        if (!com.newuniverse.nusmp.mana.ManaLaw.offerCover(p).isEmpty()) {                    // a choice is already waiting
+            if (com.newuniverse.nusmp.mana.ManaLaw.offerDue(p)) sendOffer(p);
+            return true;
+        }
         Tier tier = rollTier(p);
         String soul = NightmareSouls.soulTypeOf(p);
-        Kingdom home = Convergence.kingdomOf(p);
-        if (home != null) {
-            grantForKingdom(p, home, tier, soul);                            // 0.39: the anomaly's kingdom picks the covers
-        } else if (tier == Tier.BLACK && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(p.level())) {
+        if (tier == Tier.BLACK && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(p.level())) {
             GrimoireAcceptance.grantExact(p, com.newuniverse.nusmp.blackclover.GrimoireCover.BLACK_MAGIC, MagicType.ANTI_MAGIC, Devil.LIEBE);
         } else if (tier == Tier.GOD) {
             var pool = GrimoireAcceptance.starterPool(soul);
             GrimoireAcceptance.grantExact(p, com.newuniverse.nusmp.blackclover.GrimoireCover.GOD_TIER, pool.get(p.getRandom().nextInt(pool.size())), null);
         } else {
-            GrimoireAcceptance.grant(p, tier == Tier.COMMON ? 3 : tier == Tier.UNCOMMON ? 4 : 5, soul == null ? "" : soul);
+            int leaves = tier == Tier.COMMON ? 3 : tier == Tier.UNCOMMON ? 4 : 5;
+            boolean antiSoul = leaves >= 5 && "EMPTY".equals(soul) && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(p.level());
+            if (MultiverseConfig.get(MultiverseConfig.CHOOSE_MAGIC) && !antiSoul) {
+                var rng = p.getRandom();
+                var kingdom = GrimoireAcceptance.rollKingdom(rng);
+                if (leaves >= 5 && (kingdom == Kingdom.HEART || kingdom == Kingdom.DIAMOND)) kingdom = Kingdom.CLOVER;
+                offer(p, kingdom.coverFor(leaves), where);
+                return true;
+            }
+            GrimoireAcceptance.grant(p, leaves, soul == null ? "" : soul);
         }
         if (GrimoirePages.grimoireOf(p).isEmpty()) return false;       // the grant did not go through (another mod refused the skill)
         MultiverseProfile.setAccepted(p, true, where);
+        finish(p, where);
+        return true;
+    }
+
+    /** 1.5.0: the grimoire has chosen you; you choose which magic it holds. No roll decides what kind of mage you are. */
+    static void offer(ServerPlayer p, com.newuniverse.nusmp.blackclover.GrimoireCover cover, String where) {
+        com.newuniverse.nusmp.mana.ManaLaw.setOffer(p, cover.name(), where);
+        sendOffer(p);
+    }
+
+    static void sendOffer(ServerPlayer p) {
+        var cover = coverOf(com.newuniverse.nusmp.mana.ManaLaw.offerCover(p));
+        if (cover == null) return;
+        p.sendSystemMessage(Component.literal("A " + cover.displayName() + " grimoire chooses you. Choose your magic (every magic is a combat magic):").withStyle(ChatFormatting.GOLD));
+        for (MagicType m : GrimoireAcceptance.starterPool(NightmareSouls.soulTypeOf(p))) {
+            p.sendSystemMessage(Component.literal("  [" + m.displayName + "]").withStyle(s -> s.withColor(ChatFormatting.AQUA)
+                    .withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/multiverse choose " + m.name()))
+                    .withHoverEvent(new net.minecraft.network.chat.HoverEvent(net.minecraft.network.chat.HoverEvent.Action.SHOW_TEXT, Component.literal("Take " + m.displayName + " Magic")))));
+        }
+    }
+
+    private static com.newuniverse.nusmp.blackclover.GrimoireCover coverOf(String name) {
+        try { return com.newuniverse.nusmp.blackclover.GrimoireCover.valueOf(name); } catch (IllegalArgumentException e) { return null; }
+    }
+
+    /** /multiverse choose <magic>: takes the waiting offer. */
+    public static boolean pick(ServerPlayer p, String magicName) {
+        var cover = coverOf(com.newuniverse.nusmp.mana.ManaLaw.offerCover(p));
+        if (cover == null || GrimoirePages.grimoireOf(p).isPresent()) return false;
+        MagicType magic;
+        try { magic = MagicType.valueOf(magicName.toUpperCase()); } catch (IllegalArgumentException e) { return false; }
+        if (!GrimoireAcceptance.starterPool(NightmareSouls.soulTypeOf(p)).contains(magic)) return false;
+        String where = com.newuniverse.nusmp.mana.ManaLaw.offerWhere(p);
+        GrimoireAcceptance.grantExact(p, cover, magic, cover.isForbidden() ? GrimoireAcceptance.randomDevil(p.getRandom()) : null);
+        if (GrimoirePages.grimoireOf(p).isEmpty()) return false;
+        com.newuniverse.nusmp.mana.ManaLaw.clearOffer(p);
+        MultiverseProfile.setAccepted(p, true, where);
+        finish(p, where);
+        return true;
+    }
+
+    public static void finish(ServerPlayer p, String where) {
         GrimoireAcceptance.markRolled(p, true);
         Vec3 above = p.position().add(0, 3.2, 0);
         VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE, above, p.position(), 0xFFFFD86B, 50, 1.4f);
         VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE_EXPLOSION, p.position().add(0, 1, 0), p.position().add(0, 2, 0), 0xFFFFD86B, 30, 1.0f);
         p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.2f, 0.7f);
         p.sendSystemMessage(Component.literal("A grimoire drifts down from the shelves of " + where + " and chooses you.").withStyle(ChatFormatting.GOLD));
-        return true;
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "ceremony.completed");
     }
 
     /**
      * 0.39: a grimoire from the anomaly's own kingdom. Clover keeps the whole ladder (3/4/5-leaf, Black Magic, God-Tier); Spade
      * tops out at the devil-inhabited Triple Spade; Heart and Diamond have no devil covers (Diamond's rarest is Five-Sided).
      */
-    static void grantForKingdom(ServerPlayer p, Kingdom kingdom, Tier tier, String soul) {
+    static boolean grantForKingdom(ServerPlayer p, Kingdom kingdom, Tier tier, String soul, String where) {
         if (kingdom == Kingdom.CLOVER && tier == Tier.BLACK && !com.newuniverse.nusmp.NUGameRules.antiMagicEventOnly(p.level())) {
             GrimoireAcceptance.grantExact(p, com.newuniverse.nusmp.blackclover.GrimoireCover.BLACK_MAGIC, MagicType.ANTI_MAGIC, Devil.LIEBE);
-            return;
+            return false;
         }
         if (kingdom == Kingdom.CLOVER && tier == Tier.GOD) {
             var pool = GrimoireAcceptance.starterPool(soul);
             GrimoireAcceptance.grantExact(p, com.newuniverse.nusmp.blackclover.GrimoireCover.GOD_TIER, pool.get(p.getRandom().nextInt(pool.size())), null);
-            return;
+            return false;
         }
         int leaves = tier == Tier.COMMON ? 3 : tier == Tier.UNCOMMON ? 4 : 5;
         if (leaves >= 5 && (kingdom == Kingdom.HEART || kingdom == Kingdom.DIAMOND)) leaves = 4;
         var cover = kingdom.coverFor(leaves);                                // Heart stays Heart (Two-Heart only comes from a love bond)
+        if (MultiverseConfig.get(MultiverseConfig.CHOOSE_MAGIC)) { offer(p, cover, where); return true; }
         var pool = GrimoireAcceptance.starterPool(soul);
         MagicType magic = pool.get(p.getRandom().nextInt(pool.size()));
         GrimoireAcceptance.grantExact(p, cover, magic, cover.isForbidden() ? GrimoireAcceptance.randomDevil(p.getRandom()) : null);
+        return false;
     }
 
     /** Admin reset: the grimoire (skill and bound items) is taken back and the player may be chosen again. */

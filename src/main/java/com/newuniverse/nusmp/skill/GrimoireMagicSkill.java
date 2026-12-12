@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.skill;
 
+import com.newuniverse.nusmp.particle.fx.Fx;
+
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.blackclover.Devil;
 import com.newuniverse.nusmp.blackclover.GrimoireAcceptance;
@@ -9,7 +11,6 @@ import io.github.manasmods.manascore.network.api.util.Changeable;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.tensura.ability.skill.Skill;
 import net.minecraft.ChatFormatting;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
@@ -32,6 +33,8 @@ import net.minecraft.world.phys.Vec3;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
+import com.newuniverse.nusmp.particle.fx.FxTone;
 
 /**
  * Grimoire Magic (Black Clover). Granted with a grimoire; its magic type, leaf count and devil
@@ -53,10 +56,13 @@ public class GrimoireMagicSkill extends Skill {
         super(SkillType.UNIQUE);
         this.fixed = fixed;
         this.icon = fixed == null ? LEGACY_ICON
-                : ResourceLocation.fromNamespaceAndPath("nusmp", "textures/skill/grimoire/" + fixed.name().toLowerCase() + ".png");
+                : ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/grimoire/" + fixed.name().toLowerCase() + ".png");
     }
 
     @Override public ResourceLocation getSkillIcon() { return icon; }
+
+    /** the instance names itself with the bound character in front of the magic (book.GrimoireSkillInstance). */
+    @Override public io.github.manasmods.tensura.ability.TensuraSkillInstance createDefaultInstance() { return new com.newuniverse.nusmp.book.GrimoireSkillInstance(this); }
 
     public MagicType fixedMagic() { return fixed; }
 
@@ -89,13 +95,22 @@ public class GrimoireMagicSkill extends Skill {
     @Override
     public Component getModeName(ManasSkillInstance i, int mode) {
         MagicType m = magic(i);
-        return Component.literal(switch (mode) {
-            case BULLET -> m.word + " Bullet";
-            case BURST -> m.word + " Burst";
-            case WARD -> m.word + " Ward";
-            case FINISHER -> m.word + " Cataclysm";
-            default -> "Devil Union" + (devil(i) != null ? ": " + devil(i).displayName : "");
-        });
+        // guide P2 #10: translatable with the old English as the fallback (keys in tools/lang/guide_p2.json)
+        return switch (mode) {
+            case BULLET -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_bullet", "%s Bullet", m.word);
+            case BURST -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_burst", "%s Burst", m.word);
+            case WARD -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_ward", "%s Ward", m.word);
+            case FINISHER -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_cataclysm", "%s Cataclysm", m.word);
+            default -> devil(i) != null
+                    ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_union_with", "Devil Union: %s", devil(i).displayName)
+                    : Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_union", "Devil Union");
+        };
+    }
+
+    /** Guide P2: Tensura's price hook: the cast being paid ({@link LegacyPay}), 0 otherwise (the numbers live in onPressed, so Tensura's UI shows none, as before). */
+    @Override
+    public double getMagiculeCost(LivingEntity entity, ManasSkillInstance instance, int mode) {
+        return LegacyPay.paying();
     }
 
     // ---------- casting ----------
@@ -103,7 +118,7 @@ public class GrimoireMagicSkill extends Skill {
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int key, int mode) {
         if (!(entity instanceof ServerPlayer player)) return;
         if (!holdingOwnGrimoire(player, instance)) return;
-        if (instance.onCoolDown(mode)) { SkillUtil.fail(player, "Your grimoire's pages are still recharging."); return; }
+        if (instance.onCoolDown(mode)) { SkillUtil.fail(player, SkillMsg.t("guide_p2.grimoire_recharging", "Your grimoire's pages are still recharging.")); return; }
 
         ServerLevel level = player.serverLevel();
         MagicType m = magic(instance);
@@ -113,14 +128,14 @@ public class GrimoireMagicSkill extends Skill {
 
         switch (mode) {
             case BULLET -> {
-                if (!SkillUtil.spendMagicules(player, 300 * cost)) return;
+                if (!LegacyPay.charge(instance, player, mode, 300 * cost)) return;
                 Vec3 start = player.getEyePosition();
                 Vec3 end = DMUtil.lookPoint(player, 40);
                 Vec3 dir = end.subtract(start).normalize();
                 Set<LivingEntity> hit = new HashSet<>();
                 for (double d = 0; d < start.distanceTo(end); d += 0.5) {
                     Vec3 p = start.add(dir.scale(d));
-                    level.sendParticles(m.particle(), p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
+                    Fx.spray(level, m.profile().themeKey(), Fx.toneOf(m.particle()), p.x, p.y, p.z, 1, 0.05, 0.05, 0.05, 0.0);
                     hit.addAll(DMUtil.around(player, p, 1.2));
                     if (!hit.isEmpty() && m.hit != MagicType.HitEffect.PIERCE) break;
                 }
@@ -128,50 +143,50 @@ public class GrimoireMagicSkill extends Skill {
                 cooldown(instance, BULLET, 30);
             }
             case BURST -> {
-                if (!SkillUtil.spendMagicules(player, 800 * cost)) return;
+                if (!LegacyPay.charge(instance, player, mode, 800 * cost)) return;
                 Vec3 c = DMUtil.lookPoint(player, 32);
                 double r = 5 + (leaves(instance) - 3);
                 for (LivingEntity t : DMUtil.around(player, c, r)) strike(player, instance, t, 14 * pow);
-                level.sendParticles(m.particle(), c.x, c.y + 1, c.z, 120, r / 2, 1, r / 2, 0.05);
+                Fx.spray(level, m.profile().themeKey(), Fx.toneOf(m.particle()), c.x, c.y + 1, c.z, 120, r / 2, 1, r / 2, 0.05);
                 cooldown(instance, BURST, 120);
             }
             case WARD -> {
-                if (!SkillUtil.spendMagicules(player, 600 * cost)) return;
+                if (!LegacyPay.charge(instance, player, mode, 600 * cost)) return;
                 int ticks = (int) (600 * power(instance));
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, leaves(instance) >= 4 ? 1 : 0));
                 player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, ticks, leaves(instance) - 2));
                 player.addEffect(new MobEffectInstance(m.guardEffect(), ticks, 1));
-                level.sendParticles(m.particle(), player.getX(), player.getY() + 1, player.getZ(), 40, 0.6, 0.8, 0.6, 0.02);
+                Fx.spray(level, m.profile().themeKey(), Fx.toneOf(m.particle()), player.getX(), player.getY() + 1, player.getZ(), 40, 0.6, 0.8, 0.6, 0.02);
                 cooldown(instance, WARD, 600);
             }
             case FINISHER -> {
-                if (leaves(instance) < 4 && !mastered) { SkillUtil.fail(player, "Master your magic to unlock this page."); return; }
-                if (!SkillUtil.spendMagicules(player, 3000 * cost)) return;
+                if (leaves(instance) < 4 && !mastered) { SkillUtil.fail(player, SkillMsg.t("guide_p2.grimoire_master_first", "Master your magic to unlock this page.")); return; }
+                if (!LegacyPay.charge(instance, player, mode, 3000 * cost)) return;
                 Vec3 c = DMUtil.lookPoint(player, 48);
                 for (LivingEntity t : DMUtil.around(player, c, 9)) strike(player, instance, t, 35 * pow);
-                level.sendParticles(m.particle(), c.x, c.y + 1, c.z, 400, 4, 2, 4, 0.1);
+                Fx.spray(level, m.profile().themeKey(), Fx.toneOf(m.particle()), c.x, c.y + 1, c.z, 400, 4, 2, 4, 0.1);
                 level.playSound(null, player.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 1.2F, 0.7F);
                 cooldown(instance, FINISHER, 1200);
             }
             default -> {
                 Devil devil = devil(instance);
                 if (devil == null) return;
-                if (!SkillUtil.spendMagicules(player, 6000 * cost)) return;
+                if (!LegacyPay.charge(instance, player, mode, 6000 * cost)) return;
                 int ticks = NUConfig.DEVIL_UNION_SECONDS.get() * 20;
                 instance.getOrCreateTag().putLong("UnionUntil", level.getGameTime() + ticks);
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, 2));
                 player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, ticks, 1));
                 player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 1));
-                level.sendParticles(ParticleTypes.SQUID_INK, player.getX(), player.getY() + 1, player.getZ(), 150, 0.8, 1.2, 0.8, 0.05);
+                Fx.spray(level, FxThemes.SKILL, FxTone.DARK, player.getX(), player.getY() + 1, player.getZ(), 150, 0.8, 1.2, 0.8, 0.05);
                 level.playSound(null, player.blockPosition(), SoundEvents.WITHER_SPAWN, SoundSource.PLAYERS, 0.7F, 0.6F);
-                player.getServer().getPlayerList().broadcastSystemMessage(Component.literal(player.getName().getString()
-                        + " has entered Devil Union with " + devil.displayName + "!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
+                player.getServer().getPlayerList().broadcastSystemMessage(SkillMsg.t("guide_p2.union_entered", "%s has entered Devil Union with %s!", player.getName().getString(), devil.displayName).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), false);
                 cooldown(instance, UNION, 6000);
             }
         }
         level.playSound(null, player.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.8F, 1.3F);
         SkillUtil.castVfx(player, 0xFFFFD86B);
         instance.addMasteryPoint(player);
+        MasteryBoost.extra(instance, player, 1.0);
         instance.markDirty();
     }
 
@@ -216,11 +231,11 @@ public class GrimoireMagicSkill extends Skill {
         boolean carried = com.newuniverse.nusmp.blackclover.GrimoireSlot.holdsOwn(player, null);
         for (ItemStack s : player.getInventory().items) if (GrimoireItem.isOwnedBy(s, player.getUUID())) carried = true;
         if (carried) {
-            SkillUtil.fail(player, "Summon your grimoire first (Summon Grimoire).");
+            SkillUtil.fail(player, SkillMsg.t("guide_p2.grimoire_summon_first", "Summon your grimoire first (Summon Grimoire)."));
             return false;
         }
         player.getInventory().placeItemBackInInventory(GrimoireItem.create(player, coverOf(instance), magic(instance), devil(instance)));
-        player.displayClientMessage(Component.literal("Your grimoire returns to you.").withStyle(ChatFormatting.GOLD), true);
+        player.displayClientMessage(SkillMsg.t("guide_p2.grimoire_returns", "Your grimoire returns to you.").withStyle(ChatFormatting.GOLD), true);
         return false;
     }
 
@@ -245,7 +260,7 @@ public class GrimoireMagicSkill extends Skill {
             }
         }
         if (devil == Devil.ASTAROTH) player.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 40, 2));
-        level.sendParticles(ParticleTypes.SQUID_INK, player.getX(), player.getY() + 0.2, player.getZ(), 8, 1.5, 0.1, 1.5, 0.0);
+        Fx.spray(level, FxThemes.SKILL, FxTone.DARK, player.getX(), player.getY() + 0.2, player.getZ(), 8, 1.5, 0.1, 1.5, 0.0);
     }
 
     @Override
@@ -261,7 +276,7 @@ public class GrimoireMagicSkill extends Skill {
     public boolean onBeingDamaged(ManasSkillInstance instance, LivingEntity owner, DamageSource source, float amount) {
         // Liebe's Anti-Magic: magic can't touch an Anti-Magic user in Devil Union
         if (devil(instance) == Devil.LIEBE && unionActive(instance, owner)
-                && (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC) || source.is(DamageTypeTags.WITCH_RESISTANT_TO))) {
+                && (source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC) || SkillDamage.isSkillMagic(source) || source.is(DamageTypeTags.WITCH_RESISTANT_TO))) {
             return false;
         }
         return true;

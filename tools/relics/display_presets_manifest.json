@@ -1,0 +1,2958 @@
+{
+  "rule": "tools/relics/display_presets.py",
+  "long_blocks": 1.4,
+  "apparent_max_blocks": 1.5,
+  "scale_floor": 0.2,
+  "grip_fraction": 0.25,
+  "long_frame_blocks": 1.6,
+  "weapons": [
+    {
+      "id": "ackerman_twin_blades",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "adventurers_handaxe",
+      "action": "preset",
+      "length_blocks": 1.471,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.09,
+        0.87
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "aegis_of_the_abyss",
+      "action": "preset",
+      "length_blocks": 1.855,
+      "first_person_scale": 0.667,
+      "first_person_translation_px": [
+        1.13,
+        3.91,
+        -2.63
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.431,
+      "fixed_scale": 0.808
+    },
+    {
+      "id": "amulet_of_the_juggernauts_blindness",
+      "action": "keep",
+      "length_blocks": 0.95
+    },
+    {
+      "id": "anheteps_sunscourge",
+      "action": "preset",
+      "length_blocks": 2.353,
+      "first_person_scale": 0.402,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.34,
+      "fixed_scale": 0.637
+    },
+    {
+      "id": "anneal_blade",
+      "action": "preset",
+      "length_blocks": 1.412,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.0,
+        0.84
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "anti_bird_charm",
+      "action": "keep",
+      "length_blocks": 0.686
+    },
+    {
+      "id": "apprentice_birch_wand",
+      "action": "keep",
+      "length_blocks": 1.176
+    },
+    {
+      "id": "apprentices_training_sword",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "arashs_stella_bow",
+      "action": "skip_manual",
+      "length_blocks": 1.2
+    },
+    {
+      "id": "astralaria",
+      "action": "preset",
+      "length_blocks": 2.071,
+      "first_person_scale": 0.465,
+      "first_person_translation_px": [
+        1.13,
+        2.05,
+        0.54
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.386,
+      "fixed_scale": 0.724
+    },
+    {
+      "id": "astralis_the_eye_of_the_universe",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.335,
+      "first_person_translation_px": [
+        1.13,
+        2.32,
+        0.83
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "aurliels_seraph_halberd",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        2.26,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "axe_of_the_crimson_saint",
+      "action": "preset",
+      "length_blocks": 2.071,
+      "first_person_scale": 0.665,
+      "first_person_translation_px": [
+        1.13,
+        3.23,
+        0.77
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.386,
+      "fixed_scale": 0.724
+    },
+    {
+      "id": "axe_of_the_exile",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        1.96,
+        0.45
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "axel_frontier_club",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.554,
+      "first_person_translation_px": [
+        1.13,
+        2.8,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.849
+    },
+    {
+      "id": "bianca",
+      "action": "keep",
+      "length_blocks": 1.271
+    },
+    {
+      "id": "blackrazor",
+      "action": "preset",
+      "length_blocks": 3.118,
+      "first_person_scale": 0.313,
+      "first_person_translation_px": [
+        1.13,
+        2.36,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.256,
+      "fixed_scale": 0.481
+    },
+    {
+      "id": "bloodbound_katana",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.536,
+      "first_person_translation_px": [
+        1.13,
+        1.91,
+        0.66
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "bolt_thrower",
+      "action": "keep",
+      "length_blocks": 1.326
+    },
+    {
+      "id": "bond_thread",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "bone_lance",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.26,
+      "first_person_translation_px": [
+        1.13,
+        2.27,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "book_of_mispells",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "bottle_blade",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "brooch_pin",
+      "action": "keep",
+      "length_blocks": 0.647
+    },
+    {
+      "id": "broodqueens_stinger",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "buster_sword",
+      "action": "preset",
+      "length_blocks": 3.059,
+      "first_person_scale": 0.319,
+      "first_person_translation_px": [
+        1.13,
+        1.4,
+        0.19
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.261,
+      "fixed_scale": 0.49
+    },
+    {
+      "id": "butcher_cleaver",
+      "action": "keep",
+      "length_blocks": 1.2
+    },
+    {
+      "id": "caesars_gladius",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "calamity_scythe",
+      "action": "preset",
+      "length_blocks": 2.765,
+      "first_person_scale": 0.439,
+      "first_person_translation_px": [
+        1.13,
+        3.12,
+        0.97
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.289,
+      "fixed_scale": 0.542
+    },
+    {
+      "id": "calamity_wave_aegis",
+      "action": "skip_manual",
+      "length_blocks": 1.84
+    },
+    {
+      "id": "cardinal_halo_chakram",
+      "action": "preset",
+      "length_blocks": 1.471,
+      "first_person_scale": 0.59,
+      "first_person_translation_px": [
+        1.13,
+        2.62,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "catstaff",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.363,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.91
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "celestial_support",
+      "action": "preset",
+      "length_blocks": 1.855,
+      "first_person_scale": 0.372,
+      "first_person_translation_px": [
+        1.13,
+        2.09,
+        -1.35
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.431,
+      "fixed_scale": 0.808
+    },
+    {
+      "id": "chronarchs_pendulum_sabre",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.662,
+      "first_person_translation_px": [
+        1.13,
+        2.94,
+        0.82
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "chronicle_sigil",
+      "action": "keep",
+      "length_blocks": 0.95
+    },
+    {
+      "id": "circlet_of_quickened_thought",
+      "action": "keep",
+      "length_blocks": 0.664
+    },
+    {
+      "id": "club_of_rot",
+      "action": "preset",
+      "length_blocks": 1.724,
+      "first_person_scale": 0.59,
+      "first_person_translation_px": [
+        1.13,
+        2.43,
+        0.72
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.464,
+      "fixed_scale": 0.87
+    },
+    {
+      "id": "communication_magic_device",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "contingency_plan",
+      "action": "keep",
+      "length_blocks": 0.647
+    },
+    {
+      "id": "corpse_eater",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.628,
+      "first_person_translation_px": [
+        1.13,
+        2.6,
+        0.43
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "crimson_lions_flame_lance",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        2.26,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "crossbow_of_swift_death",
+      "action": "keep",
+      "length_blocks": 1.326
+    },
+    {
+      "id": "cyclone_rapier",
+      "action": "keep",
+      "length_blocks": 1.353
+    },
+    {
+      "id": "dagger_of_betrayal",
+      "action": "keep",
+      "length_blocks": 0.647
+    },
+    {
+      "id": "dawnpiercer_crossbow",
+      "action": "keep",
+      "length_blocks": 1.277
+    },
+    {
+      "id": "dead_blade",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.383,
+      "first_person_translation_px": [
+        1.13,
+        3.47,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "deepwatch_harpoon",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.262,
+      "first_person_translation_px": [
+        1.13,
+        2.29,
+        0.72
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "deliverance",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.543,
+      "first_person_translation_px": [
+        1.13,
+        2.14,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "delvers_longsword",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "delvers_pickaxe",
+      "action": "preset",
+      "length_blocks": 1.471,
+      "first_person_scale": 0.492,
+      "first_person_translation_px": [
+        1.13,
+        2.12,
+        0.58
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "demon_destroyer_sword",
+      "action": "preset",
+      "length_blocks": 2.0,
+      "first_person_scale": 0.496,
+      "first_person_translation_px": [
+        1.13,
+        2.52,
+        0.86
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.4,
+      "fixed_scale": 0.75
+    },
+    {
+      "id": "demon_dweller_sword",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.56,
+      "first_person_translation_px": [
+        1.13,
+        2.6,
+        0.91
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.85
+    },
+    {
+      "id": "demon_shovel",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.582,
+      "first_person_translation_px": [
+        1.13,
+        2.06,
+        0.47
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.85
+    },
+    {
+      "id": "demon_slasher_katana",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "devil_bound_sheath",
+      "action": "keep",
+      "length_blocks": 1.294
+    },
+    {
+      "id": "devil_contract",
+      "action": "keep",
+      "length_blocks": 1.061
+    },
+    {
+      "id": "direwolf_fang_spear",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        2.26,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "disintegration_dagger",
+      "action": "keep",
+      "length_blocks": 0.647
+    },
+    {
+      "id": "divine_mercy",
+      "action": "skip_manual",
+      "length_blocks": 2.582
+    },
+    {
+      "id": "doom_hammer",
+      "action": "preset",
+      "length_blocks": 2.118,
+      "first_person_scale": 0.55,
+      "first_person_translation_px": [
+        1.13,
+        2.76,
+        1.28
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.377,
+      "fixed_scale": 0.708
+    },
+    {
+      "id": "dragon_force_twin_fangs",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "dragon_slayer",
+      "action": "preset",
+      "length_blocks": 3.118,
+      "first_person_scale": 0.313,
+      "first_person_translation_px": [
+        1.13,
+        2.36,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.256,
+      "fixed_scale": 0.481
+    },
+    {
+      "id": "dragon_tooth_blade_red",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.655,
+      "first_person_translation_px": [
+        1.13,
+        2.89,
+        0.75
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "dragoons_halberd",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.326,
+      "first_person_translation_px": [
+        1.13,
+        2.61,
+        0.62
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "drakefang_greatsword",
+      "action": "preset",
+      "length_blocks": 3.118,
+      "first_person_scale": 0.313,
+      "first_person_translation_px": [
+        1.13,
+        2.36,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.256,
+      "fixed_scale": 0.481
+    },
+    {
+      "id": "dream_glass",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.349,
+      "first_person_translation_px": [
+        1.13,
+        1.5,
+        0.45
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "dreamcore_woven_wand",
+      "action": "keep",
+      "length_blocks": 1.176
+    },
+    {
+      "id": "druidic_blade",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "duality_blade",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "ea_sword_of_rupture",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "east_blue_cutlass",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.03,
+        0.85
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "efreetis_kusarigama",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.444,
+      "first_person_translation_px": [
+        1.13,
+        2.55,
+        1.31
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "elsdocia",
+      "action": "preset",
+      "length_blocks": 3.106,
+      "first_person_scale": 0.318,
+      "first_person_translation_px": [
+        1.13,
+        0.87,
+        0.28
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.257,
+      "fixed_scale": 0.482
+    },
+    {
+      "id": "elsdocia_legacy",
+      "action": "skip_not_3d",
+      "length_blocks": 2.706
+    },
+    {
+      "id": "embrasure",
+      "action": "skip_manual",
+      "length_blocks": 2.582
+    },
+    {
+      "id": "encircled_blade",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "eschaton",
+      "action": "keep",
+      "length_blocks": 1.353
+    },
+    {
+      "id": "explosion_wizards_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.361,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.75
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "fairy_glitter_gauntlets",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "fairy_heart_gauntlets",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "familia_smiths_mace",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.554,
+      "first_person_translation_px": [
+        1.13,
+        2.8,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.85
+    },
+    {
+      "id": "flamecutter",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.559,
+      "first_person_translation_px": [
+        1.13,
+        2.55,
+        0.74
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "fortune_die",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "frostbrand",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.645,
+      "first_person_translation_px": [
+        1.13,
+        2.86,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "frostfang",
+      "action": "preset",
+      "length_blocks": 2.071,
+      "first_person_scale": 0.573,
+      "first_person_translation_px": [
+        1.13,
+        2.6,
+        0.35
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.386,
+      "fixed_scale": 0.724
+    },
+    {
+      "id": "gae_bolg_heartseeker",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.256,
+      "first_person_translation_px": [
+        1.13,
+        2.23,
+        0.7
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "gamblers_grimoire_page",
+      "action": "keep",
+      "length_blocks": 0.95
+    },
+    {
+      "id": "gate_scavengers_knife",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "gauches_hand_mirror",
+      "action": "keep",
+      "length_blocks": 1.093
+    },
+    {
+      "id": "genin_academy_kunai",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "giant_jawblade",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.311,
+      "first_person_translation_px": [
+        1.13,
+        1.31,
+        0.56
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "glutton_chalice",
+      "action": "keep",
+      "length_blocks": 0.95
+    },
+    {
+      "id": "goblin_fang_dagger",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "golem_maul",
+      "action": "preset",
+      "length_blocks": 1.882,
+      "first_person_scale": 0.524,
+      "first_person_translation_px": [
+        1.13,
+        2.77,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.424,
+      "fixed_scale": 0.796
+    },
+    {
+      "id": "grimoire_chain",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "gungnir_the_unerring",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.261,
+      "first_person_translation_px": [
+        1.13,
+        2.28,
+        0.72
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "hakurou_school_practice_katana",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.529,
+      "first_person_translation_px": [
+        1.13,
+        2.83,
+        0.83
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "hammer_of_thunderbolts",
+      "action": "preset",
+      "length_blocks": 1.882,
+      "first_person_scale": 0.523,
+      "first_person_translation_px": [
+        1.13,
+        2.76,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.425,
+      "fixed_scale": 0.796
+    },
+    {
+      "id": "hand_of_providence",
+      "action": "keep",
+      "length_blocks": 0.588
+    },
+    {
+      "id": "heart_of_the_flame",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.321,
+      "first_person_translation_px": [
+        1.13,
+        1.3,
+        0.37
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "hedge_wizards_oak_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.356,
+      "first_person_translation_px": [
+        1.13,
+        2.41,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "hellblaze_the_demon_sin",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "heros_shield",
+      "action": "preset",
+      "length_blocks": 1.855,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        4.01,
+        -2.63
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.431,
+      "fixed_scale": 0.808
+    },
+    {
+      "id": "holy_avenger",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "humbling_longsword",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.615,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.53
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "hunger",
+      "action": "preset",
+      "length_blocks": 3.212,
+      "first_person_scale": 0.305,
+      "first_person_translation_px": [
+        1.13,
+        1.36,
+        0.35
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.249,
+      "fixed_scale": 0.467
+    },
+    {
+      "id": "hunter_exam_machete",
+      "action": "preset",
+      "length_blocks": 1.529,
+      "first_person_scale": 0.628,
+      "first_person_translation_px": [
+        1.13,
+        2.9,
+        0.82
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "hylian_hero_shield",
+      "action": "skip_manual",
+      "length_blocks": 1.84
+    },
+    {
+      "id": "hyperborean_crossbow",
+      "action": "keep",
+      "length_blocks": 1.271
+    },
+    {
+      "id": "ignareths_forge_hammer",
+      "action": "preset",
+      "length_blocks": 1.882,
+      "first_person_scale": 0.524,
+      "first_person_translation_px": [
+        1.13,
+        2.77,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.425,
+      "fixed_scale": 0.796
+    },
+    {
+      "id": "ilmare_gin_the_starlight_silver",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.539,
+      "first_person_translation_px": [
+        1.13,
+        1.92,
+        0.66
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "jade_xiphos",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "junglethorn_whip",
+      "action": "preset",
+      "length_blocks": 1.529,
+      "first_person_scale": 0.553,
+      "first_person_translation_px": [
+        1.13,
+        2.77,
+        0.68
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "katana_of_carnage",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.629,
+      "first_person_translation_px": [
+        1.13,
+        2.15,
+        0.46
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "katana_of_the_crimson_shogun",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.539,
+      "first_person_translation_px": [
+        1.13,
+        2.01,
+        0.7
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "krakeblade",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.308,
+      "first_person_translation_px": [
+        1.13,
+        1.56,
+        0.4
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "kusanagi_the_grass_cutter",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.542,
+      "first_person_translation_px": [
+        1.13,
+        2.91,
+        0.85
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "last_word",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "legendary_bow",
+      "action": "skip_manual",
+      "length_blocks": 1.765
+    },
+    {
+      "id": "legendary_shield",
+      "action": "skip_manual",
+      "length_blocks": 1.01
+    },
+    {
+      "id": "legendary_spear",
+      "action": "preset",
+      "length_blocks": 3.882,
+      "first_person_scale": 0.265,
+      "first_person_translation_px": [
+        1.13,
+        2.35,
+        0.7
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.206,
+      "fixed_scale": 0.386
+    },
+    {
+      "id": "legendary_sword",
+      "action": "preset",
+      "length_blocks": 2.0,
+      "first_person_scale": 0.515,
+      "first_person_translation_px": [
+        1.13,
+        0.24,
+        0.02
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.4,
+      "fixed_scale": 0.75
+    },
+    {
+      "id": "leviathan_axe",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        2.56,
+        0.48
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "leviathans_crown_trident",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        2.26,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "lich_wand",
+      "action": "keep",
+      "length_blocks": 1.176
+    },
+    {
+      "id": "licht_destroyer_sword",
+      "action": "preset",
+      "length_blocks": 2.0,
+      "first_person_scale": 0.496,
+      "first_person_translation_px": [
+        1.13,
+        2.52,
+        0.86
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.4,
+      "fixed_scale": 0.75
+    },
+    {
+      "id": "licht_dweller_sword",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.56,
+      "first_person_translation_px": [
+        1.13,
+        2.6,
+        0.91
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.85
+    },
+    {
+      "id": "lightworkers_scepter",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.612,
+      "first_person_translation_px": [
+        1.13,
+        3.25,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "liquid_sword",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.606,
+      "first_person_translation_px": [
+        1.13,
+        2.4,
+        0.15
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "lizardman_scouts_spear",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        2.26,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "luck_blade",
+      "action": "preset",
+      "length_blocks": 1.412,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.0,
+        0.84
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "magebane_longsword",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.539,
+      "first_person_translation_px": [
+        1.13,
+        2.3,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "magebane_shield",
+      "action": "keep",
+      "length_blocks": 0.891
+    },
+    {
+      "id": "magic_emperors_black_halberd",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.281,
+      "first_person_translation_px": [
+        1.13,
+        2.48,
+        0.79
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "magic_tool_spear",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        1.42,
+        0.44
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "magic_tool_sword",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.516,
+      "first_person_translation_px": [
+        1.13,
+        0.75,
+        0.11
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "magnas_soul_bat",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.554,
+      "first_person_translation_px": [
+        1.13,
+        2.8,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.849
+    },
+    {
+      "id": "mana_core",
+      "action": "keep",
+      "length_blocks": 0.891
+    },
+    {
+      "id": "mana_method_rune_stone",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "marids_valor",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "miasma_infused_katana",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "millennium_rod",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.361,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.75
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "minotaur_kings_labrys",
+      "action": "preset",
+      "length_blocks": 2.176,
+      "first_person_scale": 0.455,
+      "first_person_translation_px": [
+        1.13,
+        2.65,
+        0.79
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.367,
+      "fixed_scale": 0.689
+    },
+    {
+      "id": "mjolnir",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.675,
+      "first_person_translation_px": [
+        1.13,
+        2.12,
+        0.45
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.849
+    },
+    {
+      "id": "moonfang_zangetsu",
+      "action": "preset",
+      "length_blocks": 3.118,
+      "first_person_scale": 0.313,
+      "first_person_translation_px": [
+        1.13,
+        2.36,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.256,
+      "fixed_scale": 0.481
+    },
+    {
+      "id": "mountainguards_greataxe",
+      "action": "preset",
+      "length_blocks": 3.176,
+      "first_person_scale": 0.356,
+      "first_person_translation_px": [
+        1.13,
+        2.08,
+        0.28
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.251,
+      "fixed_scale": 0.472
+    },
+    {
+      "id": "needler",
+      "action": "keep",
+      "length_blocks": 1.271
+    },
+    {
+      "id": "nekrathuls_pact_scythe",
+      "action": "preset",
+      "length_blocks": 2.765,
+      "first_person_scale": 0.439,
+      "first_person_translation_px": [
+        1.13,
+        3.12,
+        0.97
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.289,
+      "fixed_scale": 0.542
+    },
+    {
+      "id": "noon_cleaver",
+      "action": "preset",
+      "length_blocks": 3.235,
+      "first_person_scale": 0.302,
+      "first_person_translation_px": [
+        1.13,
+        2.34,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.247,
+      "fixed_scale": 0.463
+    },
+    {
+      "id": "null_blade",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.348,
+      "first_person_translation_px": [
+        1.13,
+        1.6,
+        0.44
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "orc_tusk_cleaver",
+      "action": "preset",
+      "length_blocks": 1.412,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.0,
+        0.84
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "orials_starfall_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.361,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.75
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "otherworld_trident",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.276,
+      "first_person_translation_px": [
+        1.13,
+        2.11,
+        0.67
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "overprotective_halberd",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.202,
+      "first_person_translation_px": [
+        1.13,
+        1.22,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "palladion",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.653,
+      "first_person_translation_px": [
+        1.13,
+        2.68,
+        0.3
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "paradox",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.353,
+      "first_person_translation_px": [
+        1.13,
+        2.21,
+        0.88
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "permafrost_sabre",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "phoenix_flame",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.327,
+      "first_person_translation_px": [
+        1.13,
+        2.62,
+        0.6
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "primal_chaos",
+      "action": "keep",
+      "length_blocks": 1.294
+    },
+    {
+      "id": "primordial_hearth_blade",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "prism_blade",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.539,
+      "first_person_translation_px": [
+        1.13,
+        2.01,
+        0.7
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "quicklings_ivy",
+      "action": "keep",
+      "length_blocks": 1.326
+    },
+    {
+      "id": "rainbow_rapier",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "random_axe_of_charity",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        1.57,
+        0.37
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "ravens_wing",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.279,
+      "first_person_translation_px": [
+        1.13,
+        2.11,
+        0.7
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "recovery_salve",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "reflected_kings_mirrorblade",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "rems_morning_star",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.426,
+      "first_person_translation_px": [
+        1.13,
+        2.06,
+        0.58
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.85
+    },
+    {
+      "id": "requiem_stand_arrow",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "returning_hand_axe",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        2.68,
+        0.3
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "rift_breaker",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.25,
+      "first_person_translation_px": [
+        1.13,
+        2.0,
+        0.6
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "rimeheart_greatblade",
+      "action": "preset",
+      "length_blocks": 3.118,
+      "first_person_scale": 0.315,
+      "first_person_translation_px": [
+        1.13,
+        2.38,
+        0.73
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.256,
+      "fixed_scale": 0.481
+    },
+    {
+      "id": "rimeheart_runeblade",
+      "action": "preset",
+      "length_blocks": 1.941,
+      "first_person_scale": 0.517,
+      "first_person_translation_px": [
+        1.13,
+        2.0,
+        0.69
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.412,
+      "fixed_scale": 0.772
+    },
+    {
+      "id": "rune_splitter",
+      "action": "preset",
+      "length_blocks": 2.071,
+      "first_person_scale": 0.656,
+      "first_person_translation_px": [
+        1.13,
+        1.7,
+        0.32
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.386,
+      "fixed_scale": 0.724
+    },
+    {
+      "id": "ruyi_power_pole",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.361,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.75
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "sanguine_wardens_cleaver",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "scepter_of_the_double_moon",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.442,
+      "first_person_translation_px": [
+        1.13,
+        3.24,
+        0.66
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "scimitar_of_the_seasons",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "selection_hopefuls_bokken",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.527,
+      "first_person_translation_px": [
+        1.13,
+        2.82,
+        0.82
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "serpant_head_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.393,
+      "first_person_translation_px": [
+        1.13,
+        2.97,
+        0.87
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "severing_greatsword",
+      "action": "preset",
+      "length_blocks": 2.118,
+      "first_person_scale": 0.467,
+      "first_person_translation_px": [
+        1.13,
+        2.47,
+        0.86
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.377,
+      "fixed_scale": 0.708
+    },
+    {
+      "id": "shadow_burn",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.326,
+      "first_person_translation_px": [
+        1.13,
+        1.33,
+        0.2
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "shadowsteel_katana",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.542,
+      "first_person_translation_px": [
+        1.13,
+        2.91,
+        0.85
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "shishou",
+      "action": "preset",
+      "length_blocks": 1.706,
+      "first_person_scale": 0.572,
+      "first_person_translation_px": [
+        1.13,
+        2.83,
+        0.81
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.468,
+      "fixed_scale": 0.879
+    },
+    {
+      "id": "shroud_of_margins",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "sidras_swearing_sword",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "silver_eagles_galewing_bow",
+      "action": "skip_manual",
+      "length_blocks": 1.2
+    },
+    {
+      "id": "silver_wind_mountain_glaive",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.294,
+      "first_person_translation_px": [
+        1.13,
+        2.41,
+        0.61
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "silvered_shortsword",
+      "action": "preset",
+      "length_blocks": 1.412,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.0,
+        0.84
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "sorrows_edge",
+      "action": "preset",
+      "length_blocks": 2.071,
+      "first_person_scale": 0.582,
+      "first_person_translation_px": [
+        1.13,
+        1.67,
+        0.57
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.386,
+      "fixed_scale": 0.724
+    },
+    {
+      "id": "soul_shatter_blade",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.405,
+      "first_person_translation_px": [
+        1.13,
+        1.78,
+        0.1
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "spell_forged_rapier",
+      "action": "keep",
+      "length_blocks": 1.353
+    },
+    {
+      "id": "spider_sword",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "spirit_charm",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "spirit_of_boreas",
+      "action": "keep",
+      "length_blocks": 0.831
+    },
+    {
+      "id": "spirit_of_zephyr",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "spotlight",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "staff_of_blood_magic",
+      "action": "preset",
+      "length_blocks": 2.612,
+      "first_person_scale": 0.443,
+      "first_person_translation_px": [
+        1.13,
+        3.14,
+        0.69
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.306,
+      "fixed_scale": 0.574
+    },
+    {
+      "id": "staff_of_ember_visions",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.257,
+      "first_person_translation_px": [
+        1.13,
+        1.6,
+        0.44
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "staff_of_moonlight",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.392,
+      "first_person_translation_px": [
+        1.13,
+        3.04,
+        0.78
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "staff_of_the_apprentice",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.441,
+      "first_person_translation_px": [
+        1.13,
+        3.14,
+        0.55
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "staff_of_the_magi",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.358,
+      "first_person_translation_px": [
+        1.13,
+        2.42,
+        0.74
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "starforged_aeon_bow",
+      "action": "skip_manual",
+      "length_blocks": 1.2
+    },
+    {
+      "id": "starlight_whip",
+      "action": "preset",
+      "length_blocks": 2.353,
+      "first_person_scale": 0.416,
+      "first_person_translation_px": [
+        1.13,
+        2.55,
+        0.77
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.34,
+      "fixed_scale": 0.637
+    },
+    {
+      "id": "starsplitter_hammer",
+      "action": "preset",
+      "length_blocks": 1.882,
+      "first_person_scale": 0.519,
+      "first_person_translation_px": [
+        1.13,
+        2.74,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.424,
+      "fixed_scale": 0.796
+    },
+    {
+      "id": "stegosaurus_greatsword",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.361,
+      "first_person_translation_px": [
+        1.13,
+        1.47,
+        0.38
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "stick_of_youth",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.552,
+      "first_person_translation_px": [
+        1.13,
+        2.54,
+        0.36
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.849
+    },
+    {
+      "id": "stormcaller_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.36,
+      "first_person_translation_px": [
+        1.13,
+        2.44,
+        0.74
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "sun_gift",
+      "action": "preset",
+      "length_blocks": 3.671,
+      "first_person_scale": 0.271,
+      "first_person_translation_px": [
+        1.13,
+        2.05,
+        0.53
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.217,
+      "fixed_scale": 0.408
+    },
+    {
+      "id": "sunsword",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "superlunary_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.375,
+      "first_person_translation_px": [
+        1.13,
+        2.77,
+        0.67
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "sword_crystal",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "sword_of_the_first_dawn",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.73,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "the_bifrost",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.418,
+      "first_person_translation_px": [
+        1.13,
+        3.19,
+        0.72
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "the_dagger_of_many_daggers",
+      "action": "keep",
+      "length_blocks": 0.588
+    },
+    {
+      "id": "the_dragons_spirit",
+      "action": "skip_manual",
+      "length_blocks": 2.582
+    },
+    {
+      "id": "the_dragons_truth",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "the_last_horseman",
+      "action": "preset",
+      "length_blocks": 2.635,
+      "first_person_scale": 0.465,
+      "first_person_translation_px": [
+        1.13,
+        3.07,
+        0.65
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.303,
+      "fixed_scale": 0.569
+    },
+    {
+      "id": "the_legacy",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.519,
+      "first_person_translation_px": [
+        1.13,
+        2.66,
+        0.69
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.849
+    },
+    {
+      "id": "the_librarians_maul",
+      "action": "preset",
+      "length_blocks": 1.962,
+      "first_person_scale": 0.561,
+      "first_person_translation_px": [
+        1.13,
+        2.38,
+        0.45
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.407,
+      "fixed_scale": 0.764
+    },
+    {
+      "id": "the_lumberjack",
+      "action": "preset",
+      "length_blocks": 2.071,
+      "first_person_scale": 0.645,
+      "first_person_translation_px": [
+        1.13,
+        2.03,
+        1.46
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.386,
+      "fixed_scale": 0.724
+    },
+    {
+      "id": "the_reaver",
+      "action": "skip_manual",
+      "length_blocks": 2.582
+    },
+    {
+      "id": "the_stabshroom",
+      "action": "keep",
+      "length_blocks": 0.647
+    },
+    {
+      "id": "thorn_princess_stiletto",
+      "action": "keep",
+      "length_blocks": 0.706
+    },
+    {
+      "id": "thornblight",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        2.37,
+        0.38
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "thornmothers_briar_bow",
+      "action": "skip_manual",
+      "length_blocks": 1.2
+    },
+    {
+      "id": "thunder_shield",
+      "action": "preset",
+      "length_blocks": 1.855,
+      "first_person_scale": 0.551,
+      "first_person_translation_px": [
+        1.13,
+        3.42,
+        -2.28
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.431,
+      "fixed_scale": 0.808
+    },
+    {
+      "id": "thundercleave",
+      "action": "preset",
+      "length_blocks": 2.965,
+      "first_person_scale": 0.333,
+      "first_person_translation_px": [
+        1.13,
+        1.5,
+        0.51
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.269,
+      "fixed_scale": 0.505
+    },
+    {
+      "id": "tidebreaker_chakram",
+      "action": "preset",
+      "length_blocks": 1.471,
+      "first_person_scale": 0.599,
+      "first_person_translation_px": [
+        1.13,
+        2.67,
+        0.74
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "time_bender_dadao",
+      "action": "preset",
+      "length_blocks": 2.4,
+      "first_person_scale": 0.39,
+      "first_person_translation_px": [
+        1.13,
+        1.48,
+        0.42
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.333,
+      "fixed_scale": 0.625
+    },
+    {
+      "id": "time_hammer",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.547,
+      "first_person_translation_px": [
+        1.13,
+        3.06,
+        0.88
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.85
+    },
+    {
+      "id": "tripolar_sword",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.496,
+      "first_person_translation_px": [
+        1.13,
+        1.92,
+        0.62
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "twin_hook_swords",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "twin_hook_swords_left",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "twin_swords_of_deflection",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "twin_swords_of_deflection_left",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "unicorn_dagger",
+      "action": "keep",
+      "length_blocks": 0.647
+    },
+    {
+      "id": "valkarins_stormlance",
+      "action": "preset",
+      "length_blocks": 3.765,
+      "first_person_scale": 0.26,
+      "first_person_translation_px": [
+        1.13,
+        2.27,
+        0.71
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.212,
+      "fixed_scale": 0.398
+    },
+    {
+      "id": "valkyrie_drill_lance",
+      "action": "preset",
+      "length_blocks": 3.529,
+      "first_person_scale": 0.259,
+      "first_person_translation_px": [
+        1.13,
+        0.77,
+        0.3
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.226,
+      "fixed_scale": 0.425
+    },
+    {
+      "id": "vanguard_hammer",
+      "action": "preset",
+      "length_blocks": 1.765,
+      "first_person_scale": 0.502,
+      "first_person_translation_px": [
+        1.13,
+        2.43,
+        0.42
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.453,
+      "fixed_scale": 0.849
+    },
+    {
+      "id": "vassal_axe",
+      "action": "preset",
+      "length_blocks": 2.141,
+      "first_person_scale": 0.533,
+      "first_person_translation_px": [
+        1.13,
+        1.89,
+        0.65
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.373,
+      "fixed_scale": 0.7
+    },
+    {
+      "id": "vassal_book",
+      "action": "keep",
+      "length_blocks": 1.174
+    },
+    {
+      "id": "vassal_carriage",
+      "action": "keep",
+      "length_blocks": 1.0
+    },
+    {
+      "id": "vassal_chain",
+      "action": "preset",
+      "length_blocks": 2.059,
+      "first_person_scale": 0.627,
+      "first_person_translation_px": [
+        1.13,
+        2.74,
+        0.88
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.388,
+      "fixed_scale": 0.728
+    },
+    {
+      "id": "vassal_claw",
+      "action": "keep",
+      "length_blocks": 1.177
+    },
+    {
+      "id": "vassal_fan",
+      "action": "keep",
+      "length_blocks": 0.941
+    },
+    {
+      "id": "vassal_gauntlet",
+      "action": "keep",
+      "length_blocks": 1.059
+    },
+    {
+      "id": "vassal_hammer",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.558,
+      "first_person_translation_px": [
+        1.13,
+        2.18,
+        0.76
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "vassal_harpoon",
+      "action": "preset",
+      "length_blocks": 2.823,
+      "first_person_scale": 0.357,
+      "first_person_translation_px": [
+        1.13,
+        1.3,
+        0.27
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.283,
+      "fixed_scale": 0.531
+    },
+    {
+      "id": "vassal_instrument",
+      "action": "keep",
+      "length_blocks": 1.353
+    },
+    {
+      "id": "vassal_katana",
+      "action": "preset",
+      "length_blocks": 1.953,
+      "first_person_scale": 0.508,
+      "first_person_translation_px": [
+        1.13,
+        1.88,
+        0.65
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.409,
+      "fixed_scale": 0.768
+    },
+    {
+      "id": "vassal_mirror",
+      "action": "preset",
+      "length_blocks": 1.412,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.03,
+        0.89
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "vassal_projectile",
+      "action": "keep",
+      "length_blocks": 0.729
+    },
+    {
+      "id": "vassal_scythe",
+      "action": "preset",
+      "length_blocks": 2.765,
+      "first_person_scale": 0.444,
+      "first_person_translation_px": [
+        1.13,
+        2.72,
+        0.96
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.289,
+      "fixed_scale": 0.542
+    },
+    {
+      "id": "vassal_sewing_set",
+      "action": "preset",
+      "length_blocks": 1.529,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        2.31,
+        1.11
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "vassal_staff",
+      "action": "preset",
+      "length_blocks": 2.588,
+      "first_person_scale": 0.382,
+      "first_person_translation_px": [
+        1.13,
+        2.48,
+        0.87
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.309,
+      "fixed_scale": 0.579
+    },
+    {
+      "id": "vassal_whip",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.492,
+      "first_person_translation_px": [
+        1.13,
+        1.15,
+        0.38
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "viola_of_moonlit_spirits",
+      "action": "keep",
+      "length_blocks": 0.95
+    },
+    {
+      "id": "viper_whip",
+      "action": "preset",
+      "length_blocks": 1.576,
+      "first_person_scale": 0.527,
+      "first_person_translation_px": [
+        1.13,
+        1.25,
+        0.04
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "void_origin_katana",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.531,
+      "first_person_translation_px": [
+        1.13,
+        2.84,
+        0.83
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "vorpal_sword",
+      "action": "preset",
+      "length_blocks": 1.906,
+      "first_person_scale": 0.515,
+      "first_person_translation_px": [
+        1.13,
+        2.74,
+        0.8
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.419,
+      "fixed_scale": 0.787
+    },
+    {
+      "id": "wand_o_wisp",
+      "action": "keep",
+      "length_blocks": 1.176
+    },
+    {
+      "id": "wand_of_bubbles",
+      "action": "keep",
+      "length_blocks": 1.129
+    },
+    {
+      "id": "wand_of_spider_summoning",
+      "action": "keep",
+      "length_blocks": 1.235
+    },
+    {
+      "id": "wand_of_the_wisdom_king",
+      "action": "keep",
+      "length_blocks": 1.176
+    },
+    {
+      "id": "warlute",
+      "action": "keep",
+      "length_blocks": 1.294
+    },
+    {
+      "id": "warmages_longsword",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.654,
+      "first_person_translation_px": [
+        1.13,
+        2.36,
+        0.77
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "wavebreaker",
+      "action": "preset",
+      "length_blocks": 1.929,
+      "first_person_scale": 0.599,
+      "first_person_translation_px": [
+        1.13,
+        3.08,
+        0.89
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.414,
+      "fixed_scale": 0.777
+    },
+    {
+      "id": "weapon_of_resurgence",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.539,
+      "first_person_translation_px": [
+        1.13,
+        2.07,
+        0.72
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "whirling_blades",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "whirling_blades_left",
+      "action": "keep",
+      "length_blocks": 1.318
+    },
+    {
+      "id": "white_whip_of_welting",
+      "action": "preset",
+      "length_blocks": 2.259,
+      "first_person_scale": 0.455,
+      "first_person_translation_px": [
+        1.13,
+        0.74,
+        0.16
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.354,
+      "fixed_scale": 0.664
+    },
+    {
+      "id": "willbreaker",
+      "action": "preset",
+      "length_blocks": 1.965,
+      "first_person_scale": 0.513,
+      "first_person_translation_px": [
+        1.13,
+        2.72,
+        0.38
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.407,
+      "fixed_scale": 0.763
+    },
+    {
+      "id": "windcutter",
+      "action": "preset",
+      "length_blocks": 1.835,
+      "first_person_scale": 0.503,
+      "first_person_translation_px": [
+        1.13,
+        1.95,
+        0.33
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.435,
+      "fixed_scale": 0.817
+    },
+    {
+      "id": "windwheel_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.381,
+      "first_person_translation_px": [
+        1.13,
+        2.92,
+        0.72
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "wisp_staff",
+      "action": "preset",
+      "length_blocks": 2.706,
+      "first_person_scale": 0.361,
+      "first_person_translation_px": [
+        1.13,
+        2.45,
+        0.75
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.295,
+      "fixed_scale": 0.554
+    },
+    {
+      "id": "wizard_kings_vow",
+      "action": "preset",
+      "length_blocks": 1.435,
+      "first_person_scale": 0.68,
+      "first_person_translation_px": [
+        1.13,
+        3.03,
+        0.85
+      ],
+      "tip_out_of_view": false,
+      "ground_scale": 0.5,
+      "fixed_scale": 1.0
+    },
+    {
+      "id": "written_consent",
+      "action": "keep",
+      "length_blocks": 1.091
+    },
+    {
+      "id": "zogratis_hourglass",
+      "action": "keep",
+      "length_blocks": 0.891
+    }
+  ]
+}

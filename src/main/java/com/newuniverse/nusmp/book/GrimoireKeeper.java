@@ -16,7 +16,7 @@ import net.minecraft.world.item.ItemStack;
 
 /**
  * Keeps book skill and grimoire item together:
- * - learning a book (acceptance, /nusmp, /tensura grant) always gives or re-labels the grimoire;
+ * - learning a book (acceptance, /anime_multiverse, /tensura grant) always gives or re-labels the grimoire;
  * - if another mod deletes the book skill while the player still owns the grimoire, it is re-taught.
  */
 public final class GrimoireKeeper {
@@ -34,6 +34,16 @@ public final class GrimoireKeeper {
         var inv = p.getInventory();
         var skills = SkillAPI.getSkillsFrom(p);
         if (com.newuniverse.nusmp.blackclover.GrimoireSlot.holdsOwn(p, book.magic)) return;               // already in the Grimoire Slot
+        if (com.newuniverse.nusmp.blackclover.GrimoireSlot.inventoryMode()) {                                // slot rework: a book of a vanished magic in the slot is replaced there, not left blocking the new one
+            ItemStack slotted = com.newuniverse.nusmp.blackclover.GrimoireSlot.get(p);
+            if (GrimoireItem.isOwnedBy(slotted, p.getUUID())) {
+                var slotMagic = com.newuniverse.nusmp.blackclover.MagicType.byName(GrimoireItem.data(slotted).getString("Magic"));
+                if (slotMagic != book.magic && skills.getSkill(NUSkills.grimoireSkillFor(slotMagic).getRegistryName()).isEmpty()) {
+                    com.newuniverse.nusmp.blackclover.GrimoireSlot.set(p, GrimoireItem.create(p, cover, book.magic, devil));
+                    return;
+                }
+            }
+        }
         int orphan = -1;
         for (int slot = 0; slot < inv.getContainerSize(); slot++) {
             ItemStack s = inv.getItem(slot);
@@ -50,6 +60,7 @@ public final class GrimoireKeeper {
 
     /** Every 5 s: own a bound grimoire but the book skill vanished? Teach it again. */
     public static void heal(ServerPlayer p) {
+        CanonSkillSync.sync(p);                                                // the Unique Skill's name carries the bound character (book.GrimoireSkillInstance)
         if (p.tickCount % 100 != 0 || GrimoirePages.grimoireOf(p).isPresent()) return;
         var books = new java.util.ArrayList<ItemStack>();
         books.add(com.newuniverse.nusmp.blackclover.GrimoireSlot.get(p));
@@ -68,7 +79,7 @@ public final class GrimoireKeeper {
             if (p.tickCount % 12000 == 0) {
                 p.displayClientMessage(Component.literal("Your grimoire's magic could not return: a server rule on unique skills blocks it. "
                         + "Ask an admin.").withStyle(ChatFormatting.RED), false);
-                com.mojang.logging.LogUtils.getLogger().warn("[nusmp] {}'s grimoire skill was removed and could not be re-learned; check unique-skill limits "
+                com.mojang.logging.LogUtils.getLogger().warn("[anime_multiverse] {}'s grimoire skill was removed and could not be re-learned; check unique-skill limits "
                         + "(e.g. tensura_awv_addon 'uniqueSkillsAreGlobal')", p.getName().getString());
             }
             return;

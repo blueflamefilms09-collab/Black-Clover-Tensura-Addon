@@ -1,0 +1,226 @@
+{
+  "schema": 1,
+  "canon": "finral",
+  "magic": "SPATIAL",
+  "book": "book_spatial",
+  "sources": {
+    "en_wiki": "Black Clover Wiki (blackclover.fandom.com) pages Finral Roulacase, read through search summaries only (host unreachable): Fallen Angel Gate (a portal to places he has been or can see), Fallen Angel Wingbeat (a homing sphere of space that teleports its target away, gained after his training); Door of Fate is listed among the compound spells of Vanessa's page.",
+    "ja_search": "Japanese pages found by search (the official bclover.jp character page, playnews, manga-tantei): 空間魔法, 堕天使の抜け穴, 堕天使の羽ばたき (a ball of space that throws the hit target to another place; it can home, be counted out and also be used on allies).",
+    "design": "Order of acquisition decided by this mod from the arcs: see docs/magic/character_spells_bulls.md."
+  },
+  "spells": [
+    { "page": "fallen_angel_gate", "name": "Spatial Magic: Fallen Angel Gate", "ja": "堕天使の抜け穴", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": { "type": "start" }, "note": "A portal to somewhere he has been or can see; the squad's transport." },
+    { "page": "fallen_angel_wingbeat", "name": "Spatial Magic: Fallen Angel Wingbeat", "ja": "堕天使の羽ばたき", "origin": "anime", "exclusive": true, "source": "en_wiki",
+      "acquire": { "type": "all", "of": [ { "type": "page_uses", "page": "fallen_angel_gate", "count": 5 }, { "type": "mastery", "min": 0.3 } ] },
+      "note": "NEW page: gained after his training, a sphere of space that sends the foe it hits to another place. The mod throws the foe 12 to 20 blocks away." },
+    { "page": "door_of_fate", "name": "Compound Magic: Door of Fate", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": { "type": "all", "of": [ { "type": "page_uses", "page": "fallen_angel_wingbeat", "count": 3 }, { "type": "mastery", "min": 0.7 } ] },
+      "note": "Listed as a compound spell on Vanessa's wiki page (her Red Thread through his doors); needs her in the series, here it is his late signature." },
+    {
+      "page": "rift_step",
+      "name": "Spatial Magic (stepping through a rift)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.05
+      },
+      "note": "NEW shared page of the 15-spells project (original to this mod, see docs/magic/pages15_batch6.md); the order and thresholds are the mod's design."
+    },
+    {
+      "page": "archangel_shootdown",
+      "name": "Spatial Magic: Archangel Shootdown",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.12
+      },
+      "note": "The wiki lists Archangel Shootdown under Spatial Magic. Langris is its user in the series; it is a shared page of the book and is here so the grimoire shows 15 pages. The order is the mod's design."
+    },
+    {
+      "page": "gate_swap",
+      "name": "Spatial Magic (swapping places through gates)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_uses",
+            "page": "fallen_angel_gate",
+            "count": 3
+          },
+          {
+            "type": "mastery",
+            "min": 0.16
+          }
+        ]
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    },
+    {
+      "page": "gate_strike",
+      "name": "Spatial Magic (striking through a gate)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_uses",
+            "page": "fallen_angel_gate",
+            "count": 4
+          },
+          {
+            "type": "mastery",
+            "min": 0.2
+          }
+        ]
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    },
+    {
+      "page": "crevice_men",
+      "name": "Spatial Magic: Crevice Men",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.26
+      },
+      "note": "Named on the wiki's Spatial Magic navigation; the effect is the mod's."
+    },
+    {
+      "page": "blackout",
+      "name": "Spatial Magic: Blackout",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_uses",
+            "page": "fallen_angel_gate",
+            "count": 8
+          },
+          {
+            "type": "mastery",
+            "min": 0.32
+          }
+        ]
+      },
+      "note": "The wiki's Blackout carries targets between marked places through black matter, which suits the squad's transport mage. The mod's effect: a group transport."
+    },
+    {
+      "page": "rift_burst",
+      "name": "Spatial Magic (bursting a rift)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.4
+      },
+      "note": "NEW shared page of the 15-spells project (original to this mod, see docs/magic/pages15_batch6.md); the order and thresholds are the mod's design."
+    },
+    {
+      "page": "myriad_black",
+      "name": "Spatial Magic: Myriad Black",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.45
+      },
+      "note": "An existing page of the book that was not in this set; added by the 15-spells project so the grimoire shows 15 pages. No source names it for this character: the fit and the order are the mod's design."
+    },
+    {
+      "page": "dimensional_armour",
+      "name": "Spatial Magic (spatial armour of his late training)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "design",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "door_of_fate"
+          },
+          {
+            "type": "mastery",
+            "min": 0.55
+          }
+        ]
+      },
+      "note": "Listed as planned in this file (the spatial armour of his late training); the mod's Dimensional Armour page is used for it."
+    },
+    {
+      "page": "archangel_destruction",
+      "name": "Spatial Magic: Archangel Destruction",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "archangel_shootdown"
+          },
+          {
+            "type": "mastery",
+            "min": 0.65
+          }
+        ]
+      },
+      "note": "Named on the wiki's Spatial Magic navigation (the stronger form of Shootdown); the effect is the mod's."
+    },
+    {
+      "page": "different_dimension_sphere",
+      "name": "Spatial Magic: Different Dimension Sphere",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "blackout"
+          },
+          {
+            "type": "mastery",
+            "min": 0.7
+          }
+        ]
+      },
+      "note": "Named on the wiki's Spatial Magic navigation; the effect is the mod's."
+    }
+  ],
+  "planned": [
+    { "name": "Spatial Support / Spatial Movement Magic Bullet", "ja": "", "origin": "manga", "source": "en_wiki", "note": "Skill names of the mobile game only: no page." },
+    { "name": "Spatial armour of his late training", "ja": "", "origin": "anime", "source": "design", "note": "The mod's Dimensional Armour page exists but no source for it could be found for Finral, so it is not in his set." }
+  ],
+  "notes": "Mode 0 of the Spatial book (Sacred Mana Domination) cannot be hidden and is not Finral's in the series. Not in his grimoire (kept in the basic Spatial book, no source found for Finral): Spatial Cut, Unopening Red Room, Myriad Black, Dimensional Armour, Gate Strike, Gate Swap, Dimension Collapse."
+}

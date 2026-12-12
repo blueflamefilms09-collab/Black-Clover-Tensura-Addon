@@ -2,11 +2,11 @@ package com.newuniverse.nusmp.vfx.client;
 
 import net.minecraft.resources.ResourceLocation;
 
-/** VFX textures (assets/nusmp/textures/particle). All are white so vertex color tints them. */
+/** VFX textures (assets/anime_multiverse/textures/particle). All are white so vertex color tints them. */
 public final class VfxTextures {
     private VfxTextures() {}
 
-    private static ResourceLocation t(String n) { return ResourceLocation.fromNamespaceAndPath("nusmp", "textures/particle/" + n + ".png"); }
+    private static ResourceLocation t(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/" + n + ".png"); }
 
     public static final ResourceLocation MAGIC_CIRCLE = t("magic_circle");
     public static final ResourceLocation RUNE_RING = t("rune_ring");
@@ -21,11 +21,12 @@ public final class VfxTextures {
     public static final ResourceLocation SPARK = t("spark");
     public static final ResourceLocation SHARD = t("shard");
     public static final ResourceLocation SPIRIT_SPIRAL = t("spirit_spiral");
-    public static final ResourceLocation CARD_FRAME = t("card_frame");
     public static final ResourceLocation CONSTRUCT_SWORD = t("construct_sword");
     public static final ResourceLocation CONSTRUCT_AXE = t("construct_axe");
     public static final ResourceLocation CONSTRUCT_SHIELD = t("construct_shield");
     public static final ResourceLocation MANA_MOTE = t("mana_mote");
+    /** 1.110.0: the atlas of the Deck of Many Things summon (22 card faces, back, rim, streak, ring, column; 8 x 4 cells). */
+    public static final ResourceLocation DECK_SUMMON = t("deck_summon");
 
     /** Lookup by short name (used by vfx/effects.json). */
     public static ResourceLocation byName(String name) { return t(name); }

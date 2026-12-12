@@ -1,0 +1,34 @@
+{
+  "_why": "5.43.0: a resident of the design-pack realms; plain wording of my own, not quotes.",
+  "character": "village_domina",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Over here, quietly! You found the secret passage, so you are clever, or lost.",
+        "key": "arc.dialogue.village_domina.1",
+        "first": true
+      },
+      {
+        "text": "Men and outsiders are not welcome inside. A you-be-gone cloak fixes that, if you can pay.",
+        "key": "arc.dialogue.village_domina.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "The passage is cracked bricks in the west wall. Mind the golems: cloaks hide you from them.",
+        "key": "arc.dialogue.village_domina.3"
+      },
+      {
+        "text": "Two armies camp outside, the white-and-orange one east and the light-blue one west. Do not walk into either camp unarmed.",
+        "key": "arc.dialogue.village_domina.4"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Go, and do not tell the Queen I let you in.",
+        "key": "arc.dialogue.village_domina.5"
+      }
+    ]
+  }
+}

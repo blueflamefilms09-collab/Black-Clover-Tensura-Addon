@@ -1,0 +1,4 @@
+{
+  "gamerule.nusmpDragonBalls": "Dragon Balls exist",
+  "gamerule.nusmpDragonBalls.description": "On by default. Off: the whole Dragon Ball system is disabled (no summoning, no wishes, no scattering, no voice or chat wishes). /multiverse dragonballs disable and enable flip it."
+}

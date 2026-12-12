@@ -1,0 +1,21 @@
+{
+ "id": "rades_spirito",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/rades_spirito.py",
+ "look": {
+  "skin": "rades_spirito",
+  "slim": false,
+  "scale": 1.024,
+  "glow": true,
+  "hair": "anime_long_open",
+  "hair_color": "#ac70ff",
+  "extras": [
+   {
+    "model": "pmx_rades_spirito",
+    "texture": "pmx_rades_spirito",
+    "glow": true
+   }
+  ]
+ }
+}

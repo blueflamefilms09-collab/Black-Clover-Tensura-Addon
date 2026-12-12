@@ -1,0 +1,78 @@
+{
+  "devil": "gimodelo",
+  "magic_name": "Pack Magic",
+  "theme": "The dog-masked devil: the holder's shadow splits into a hunting pack of clones and snapping hound heads.",
+  "colours": { "primary": "#121212", "secondary": "#E8792B", "accent": "#3FA9F5" },
+  "own_magic_buff": {
+    "stat": "spell power while at least one own summon or clone is alive",
+    "percent": 0.2,
+    "why": "Canon Pack multiplies the host; the holder's own magic hits harder when the pack is out."
+  },
+  "arts": [
+    {
+      "id": "gimodelo_pack",
+      "name": "Pack",
+      "type": "summon",
+      "canon_basis": "Unite Mode: Canis, characteristic Pack: clones of the host spawn from his shadow (english wiki, Gimodelo: Abilities).",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 16,
+      "max_targets": 4,
+      "effect": "3 shadow clones of the holder rise from their shadow for 12 s. Each clone wears an orange dog mask, attacks the holder's current target with weak melee and dies in one hit. Recasting while clones live refreshes their time but never exceeds 6 clones.",
+      "status_effects": [],
+      "counter": "Clones die in one hit and to any area attack; killing the holder dispels them.",
+      "chant": "Pack, out!",
+      "worst_case_cost": "Up to 6 simple melee mobs for 12 s with vanilla melee AI."
+    },
+    {
+      "id": "gimodelo_hound_jaws",
+      "name": "Hound Jaws",
+      "type": "cone",
+      "canon_basis": "Nacht, assimilating Gimodelo and Slotos, creates two big dog heads that clamp onto Lucifero's arms (english wiki, Gimodelo: Biography).",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 6,
+      "max_targets": 2,
+      "effect": "Two huge shadow dog heads lunge from the ground in front of the holder and bite the two nearest enemies in a 60-degree, 6-block cone, holding them for a moment.",
+      "status_effects": ["slowness IV 1.5s", "bosses: slowness II 1s"],
+      "counter": "Staying more than 6 blocks away; light-based spells or a light source above the target cancel the heads (house idea: shadow needs dark).",
+      "chant": "Bite.",
+      "worst_case_cost": "One cone query, two short model animations."
+    },
+    {
+      "id": "gimodelo_shadow_romp",
+      "name": "Shadow Romp",
+      "type": "teleport",
+      "canon_basis": "Gimodelo jumps down into Nacht's shadow and comes out elsewhere; it can move Asta through shadows only over short range without Nacht (english wiki, Gimodelo: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 14,
+      "max_targets": 0,
+      "effect": "The holder sinks into their shadow and pops up from the shadow of a chosen entity or block within 14 blocks (line of sight needed). If a Pack clone is alive, the holder can swap places with it instead.",
+      "status_effects": [],
+      "counter": "Short range and line of sight; the 0.5 s sink is visible and can be hit.",
+      "chant": "",
+      "worst_case_cost": "One raycast and one teleport."
+    },
+    {
+      "id": "gimodelo_hunting_howl",
+      "name": "Hunting Howl",
+      "type": "buff",
+      "canon_basis": "NOT CANON, design guess (built from Gimodelo's teasing, dog theme and Pack).",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 25,
+      "range_blocks": 20,
+      "max_targets": 1,
+      "effect": "Marks one target the holder looks at. The target glows for 8 s and all of the holder's clones and Hound Jaws prefer it; clones attacking it hit 30% harder.",
+      "status_effects": ["glowing 8s on target"],
+      "counter": "Breaking line of sight before cast; killing the clones makes it worthless.",
+      "chant": "Get 'em!",
+      "worst_case_cost": "One raycast, one glowing effect, a target pointer on up to 6 clones."
+    }
+  ],
+  "ultimate": null
+}

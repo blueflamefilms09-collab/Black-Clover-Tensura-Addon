@@ -159,6 +159,7 @@ final class ButohArts {
         b.vfx(p, VfxShape.BUTOH_FX1, from.add(0, 1, 0), dest.add(0, 1, 0), 14, 1.0f);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 30, 2));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 1));
+        com.newuniverse.nusmp.boss.god.DodgeEvents.record(p);                           // 1.45.0: a dodge, for the god-tier Lucius's Time Stasis Traps
         return true;
     }
 
@@ -309,5 +310,21 @@ final class ButohArts {
             jam(t, 100);
         }
         return true;
+    }
+
+    // ------------------------------------------------------------------ Butoh Dance (1.43.0, Kiato)
+    /** The dance state: cast to begin, cast again to stop. Upkeep, evasion and the shrinking hitbox are in butoh.ButohDance. */
+    static boolean dance(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        boolean wasDancing = com.newuniverse.nusmp.butoh.ButohDance.dancing(p);
+        b.castCircle(p, wasDancing ? 0.6f : 1.1f);
+        // 1.46.0: the dance is a passive now; the page only switches it between resting and dancing (butoh.passive=false keeps the toggle)
+        if (com.newuniverse.nusmp.butoh.ButohConfig.passive()) return com.newuniverse.nusmp.butoh.ButohDance.toggleRest(p, i);
+        return com.newuniverse.nusmp.butoh.ButohDance.toggle(p);
+    }
+
+    // ------------------------------------------------------------------ Deflect Dash (1.43.0, Kiato)
+    /** A dash that turns missiles back on their shooter for 12 ticks (stronger while dancing). Ebb Step is untouched. */
+    static boolean dashDeflect(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
+        return com.newuniverse.nusmp.butoh.ButohDash.cast(b, i, p, mode);
     }
 }

@@ -1,0 +1,5 @@
+{
+  "title": "Magic Knights: the grimoire ceremony and the Wizard King",
+  "text": "A grimoire chooses you at the yearly Grimoire Acceptance Ceremony (March by default): go to a Grimoire Tower while it is on, or pray at a Grimoire Altar if you missed it. Only one player per server can be the Wizard King. Reach Grand Magic Knight, have at least 100 net stars and more than the current holder, then use /multiverse wizardking claim. Since 5.41 the crown is strong but bounded: +30 health, +6 armor, +25% attack, +12% speed, knockback resistance, mana spells cost 30% less and hit 40% harder, skill cooldowns are 25% shorter and the Wizard King's own skill cuts 15% of the damage you take. Its EP gain is capped (default x1.5, setting wizardKingEpMultiplier) instead of the old huge jump. Someone with more net stars can take the seat and then the awakening leaves you. The Dragon Balls never grant the crown, and the game rule nusmpDragonBallRankWish turns their rank wish off completely.",
+  "order": 25
+}

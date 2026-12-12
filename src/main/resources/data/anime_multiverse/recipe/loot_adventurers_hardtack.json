@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "minecraft:wheat"
+    },
+    {
+      "item": "anime_multiverse:bone_shard"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:adventurers_hardtack",
+    "count": 3
+  }
+}

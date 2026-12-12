@@ -3,7 +3,7 @@ Headless preview of the 0.50 3D weapons (the mesh files WeaponRenderer draws, fr
 
     python tools/item_preview/preview_weapons.py [ids...]
 
-Reads assets/nusmp/weapon_meshes/<id>.txt, places it the way the renderer does (onto the old sprite's diagonal), and rasterises
+Reads assets/anime_multiverse/weapon_meshes/<id>.txt, places it the way the renderer does (onto the old sprite's diagonal), and rasterises
 it with a z-buffer: nearest-texel skin, cutout alpha, item-style lighting, the glow layer additive, the void as a crimson star
 field (in game: the Demon-Slayer's parallax shader). Each row: the old icon, front, three-quarter, edge-on, back.
 Output: build/item_preview/weapons.png
@@ -17,24 +17,39 @@ from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
-ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "nusmp")
+ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse")
 OUT = os.path.join(ROOT, "build", "item_preview")
 W = H = 220
 
 
-def load(item_id):
+def load(item_id, spin=0.0):
+    """spin: degrees the `drill*` part (the quads after a `part drill` line: the Valkyrie Drill Lance) is turned about the mesh's +y axis, as client/WeaponRenderer does; 0 = at rest."""
     place, glow, quads = None, None, []
+    in_drill = False
+    cs, sn = math.cos(math.radians(spin)), math.sin(math.radians(spin))
     for line in open(os.path.join(ASSETS, "weapon_meshes", item_id + ".txt")):
         v = line.split()
         if not v or v[0] == "#":
             continue
-        if v[0] == "place":
+        if v[0] == "part":
+            in_drill = len(v) > 1 and v[1].startswith("drill")
+        elif v[0] == "place":
             place = [float(x) for x in v[1:]]
         elif v[0] == "glow":
             glow = (int(v[1], 16), float(v[2]), float(v[3]), float(v[4]))
         elif v[0] == "q":
             pts = np.array([float(x) for x in v[2:22]]).reshape(4, 5)
-            quads.append((int(v[1]), pts, np.array([float(x) for x in v[22:25]])))
+            n = np.array([float(x) for x in v[22:25]])
+            if in_drill and spin:                                           # a turn about +y: x' = x cos + z sin, z' = -x sin + z cos (the renderer's Axis.YP)
+                pts = pts.copy()
+                x, z = pts[:, 0].copy(), pts[:, 2].copy()
+                pts[:, 0], pts[:, 2] = x * cs + z * sn, -x * sn + z * cs
+                n = np.array([n[0] * cs + n[2] * sn, n[1], -n[0] * sn + n[2] * cs])
+            quads.append((int(v[1]), pts, n))
+        elif v[0] == "qn":                                                  # 1.93.0: per-vertex normals (the Djinn weapons): x y z u v nx ny nz a vertex
+            arr = np.array([float(x) for x in v[2:34]]).reshape(4, 8)
+            nn = arr[:, 5:8].sum(axis=0)
+            quads.append((int(v[1]), arr[:, :5].copy(), nn / (np.linalg.norm(nn) or 1.0)))
     ox, oy, ang, sc, ymin = place
     a = math.radians(ang - 90)
     R = np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]])
@@ -51,8 +66,8 @@ def tex(path):
     return np.asarray(Image.open(path).convert("RGBA"), np.float32) / 255 if os.path.exists(path) else None
 
 
-def view(yaw, pitch, dist=1.9):
-    target = np.array([0.5, 0.5, 0.5])
+def view(yaw, pitch, dist=1.9, target=(0.5, 0.5, 0.5)):
+    target = np.array(target, float)
     cy, sy, cp, sp = math.cos(math.radians(yaw)), math.sin(math.radians(yaw)), math.cos(math.radians(pitch)), math.sin(math.radians(pitch))
     eye = target + dist * np.array([sy * cp, sp, cy * cp])
     f = target - eye
@@ -152,7 +167,14 @@ def main(ids):
         quads, glow = load(item_id)
         d = os.path.join(ASSETS, "textures", "entity", "weapon")
         skin, glowtex = tex(os.path.join(d, item_id + ".png")), tex(os.path.join(d, item_id + "_glow.png"))
-        tiles = [icon(item_id)] + [render(quads, skin, glowtex, glow, view(yw, p)) for (yw, p) in ((0, 0), (35, 20), (88, 5), (180, 0))]
+        k = skin.shape[1] / 128.0                                           # 1.3.0: the skins are raised to 512 / 1024; the mesh UVs stay in 128 space
+        quads = [(ly, np.concatenate([pts[:, :3], pts[:, 3:5] * k], axis=1), n) for (ly, pts, n) in quads]
+        allp = np.concatenate([pts[:, :3] for (_, pts, _) in quads]) if quads else np.zeros((1, 3))
+        lo, hi = allp.min(0), allp.max(0)
+        ctr, dist = (lo + hi) / 2, max(1.9, float((hi - lo).max()) * 2.1)   # 5.6.1: tall weapons (axes, spears) are framed whole; short ones keep the old camera
+        if dist <= 1.9:
+            ctr = (0.5, 0.5, 0.5)
+        tiles = [icon(item_id)] + [render(quads, skin, glowtex, glow, view(yw, p, dist=dist, target=ctr)) for (yw, p) in ((0, 0), (35, 20), (88, 5), (180, 0))]
         rows.append(np.concatenate(tiles, 1))
     os.makedirs(OUT, exist_ok=True)
     out = os.path.join(OUT, "weapons.png")

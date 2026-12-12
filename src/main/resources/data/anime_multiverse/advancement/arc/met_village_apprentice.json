@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/faces_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.arc.met_village_apprentice.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.arc.met_village_apprentice.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_arc_met_village_apprentice": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "arc.met",
+        "arg": "village_apprentice"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_arc_met_village_apprentice"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

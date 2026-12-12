@@ -1,0 +1,5 @@
+{
+  "title": "What is new (5.0 to 5.23)",
+  "text": "5.23: Veldanava skill cards (very hard to get), rune spells paused while they are remade (setting manaMethod.pausedForRework). 5.22: every mastery grows 3 times as fast (setting masteryGain; devils have their own). 5.21: all config files are in one folder, config/nusmp/. 5.19: Sigil of Release (frees you of the Greed sword and every sin weapon) and Sigil of Ascension (raises your grimoire one cover). 5.18 to 5.20: new layered effects for water, wind, earth, ice, dark, light, nature, space, seals, fire and lightning (client setting vfx.layeredFlipbooks, off = old look). 5.15 to 5.17: layered lightning and fire effects. 5.11: Saiyan evolutions are real events. 5.7: devils master 3 times faster, Scroll of the Devil, devils that offer a contract.",
+  "order": 38
+}

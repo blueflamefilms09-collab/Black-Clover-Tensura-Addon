@@ -12,6 +12,9 @@ permissions:
 
 jobs:
   build:
+    # a commit message with [smoke-only] asks for the server smoke test (smoke.yml) INSTEAD of a build and a release;
+    # [no-build] skips only this job (for a commit that exists to start another workflow, such as the API dump, and must not publish a release)
+    if: ${{ !contains(github.event.head_commit.message, '[smoke-only]') && !contains(github.event.head_commit.message, '[no-build]') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,7 +29,23 @@ jobs:
       - name: Build (compiles, runs the tests, makes the jar)
         run: |
           chmod +x gradlew
-          ./gradlew build --stacktrace --no-daemon
+          set -o pipefail
+          ./gradlew build --no-daemon --console=plain 2>&1 | tee build.log
+
+      - name: Check the packed meshes are in the jar (3.32.0)
+        run: |
+          jar=$(ls build/libs/multiverse-of-anime-*.jar | grep -v -- '-sources' | head -1)
+          ls -l "$jar"
+          for m in assets/anime_multiverse/weapon_meshes_vu/blackrazor.txt assets/anime_multiverse/weapon_meshes/catstaff.txt; do
+            magic=$(unzip -p "$jar" "$m" | head -c 4)
+            echo "$m starts with: $magic"
+            [ "$magic" = "NMSH" ] || { echo "::error::$m is not packed in the jar"; exit 1; }
+          done
+
+      - name: Compile and test errors as annotations
+        if: failure()
+        run: |
+          grep -E "error:|FAILED|AssertionFailedError|expected:" build.log | sort -u | head -40 | while IFS= read -r l; do echo "::error::${l}"; done || true
 
       - name: Read version
         id: ver
@@ -37,6 +56,15 @@ jobs:
           name: multiverse-of-anime-${{ steps.ver.outputs.version }}
           path: build/libs/*.jar
 
+      - name: Release notes (the newest CHANGELOG section)
+        run: |
+          {
+            echo "Mod jar built from \`${{ github.ref_name }}\` at ${{ github.sha }}."
+            echo "Put \`multiverse-of-anime-${{ steps.ver.outputs.version }}.jar\` in your \`mods\` folder and remove any older multiverse-of-anime jar."
+            echo
+            awk '/^## \[/{n++} n==1{print}' CHANGELOG.md
+          } > release-notes.md
+
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
@@ -44,7 +72,5 @@ jobs:
           name: Multiverse ${{ steps.ver.outputs.version }} (build ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
           prerelease: true
-          body: |
-            Mod jar built from `${{ github.ref_name }}` at ${{ github.sha }}.
-            Put `multiverse-of-anime-${{ steps.ver.outputs.version }}.jar` in your `mods` folder and remove any older multiverse-of-anime jar.
+          body_path: release-notes.md
           files: build/libs/multiverse-of-anime-${{ steps.ver.outputs.version }}.jar

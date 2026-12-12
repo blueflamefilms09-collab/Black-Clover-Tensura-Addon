@@ -1,0 +1,135 @@
+{
+  "devil": "jackal",
+  "magic_name": "Bomb Curse",
+  "theme": "Every touch is a fuse: explosions, mines and living bombs.",
+  "colours": {
+    "primary": "#2A1E12",
+    "secondary": "#C9A24A",
+    "accent": "#FF5A1F"
+  },
+  "own_magic_buff": {
+    "stat": "explosion damage",
+    "percent": 0.25,
+    "why": "Called possibly the most destructive Curse of the Nine Demon Gates."
+  },
+  "arts": [
+    {
+      "id": "explosive",
+      "name": "Explosive",
+      "type": "projectile",
+      "canon_basis": "Explosive (Baku)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 4,
+      "range_blocks": 20,
+      "max_targets": 3,
+      "effect": "Throws a burst of Curse heat that explodes on the first thing it hits.",
+      "status_effects": [],
+      "counter": "Shields; blast resistance.",
+      "worst_case_cost": "1 projectile, radius 2 hit, 3 targets."
+    },
+    {
+      "id": "explosion_wave",
+      "name": "Explosion Wave",
+      "type": "cone",
+      "canon_basis": "Explosion Wave",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 16,
+      "max_targets": 6,
+      "effect": "Swings both arms and a line of 5 explosions rides the wind out to 16 blocks.",
+      "status_effects": [
+        "nausea 2s"
+      ],
+      "counter": "Side-stepping the line; wind arts push it off course.",
+      "worst_case_cost": "5 delayed area hits along a line, 6 targets total."
+    },
+    {
+      "id": "bomb_conversion",
+      "name": "Bomb Conversion",
+      "type": "buff",
+      "canon_basis": "Bomb Conversion (Bakusai)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 0,
+      "max_targets": 8,
+      "effect": "For 10s, every melee touch between the holder and an enemy puts a bomb mark on that enemy; at 3 marks it explodes. Unexploded marks go off when the buff ends. Max 8 marked enemies.",
+      "status_effects": [
+        "glowing while marked"
+      ],
+      "counter": "Ranged attacks avoid marks; cleanse removes them.",
+      "worst_case_cost": "Up to 8 marks, 1 blast each."
+    },
+    {
+      "id": "exploding_spiral",
+      "name": "Exploding Spiral",
+      "type": "zone",
+      "canon_basis": "Exploding Spiral (Bakurasen)",
+      "damage_scale": "high",
+      "mana_cost": "mid",
+      "cooldown_s": 18,
+      "range_blocks": 12,
+      "max_targets": 6,
+      "effect": "Sweeps an arc and drops a spiralling column of explosions on a point 12 blocks ahead, launching targets up.",
+      "status_effects": [
+        "levitation 1s"
+      ],
+      "counter": "The 0.5s arm wind-up; leaving the 3-block radius.",
+      "worst_case_cost": "1 area hit radius 3 plus launch, 6 targets."
+    },
+    {
+      "id": "landmine_curse",
+      "name": "Landmine Curse",
+      "type": "zone",
+      "canon_basis": "Landmine Curse (Jirai Juho)",
+      "damage_scale": "high",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 8,
+      "max_targets": 3,
+      "effect": "Places a mine glyph on the ground (max 3 at once, 30s life). A target that steps on it is frozen 2s, then it explodes. If the holder takes damage, all mines fade.",
+      "status_effects": [
+        "slowness VI 2s"
+      ],
+      "counter": "Glowing-sight or careful walking; hitting the holder clears them.",
+      "worst_case_cost": "Up to 3 mine entities, 1 blast each."
+    },
+    {
+      "id": "capture_bomb",
+      "name": "Capture Bomb",
+      "type": "projectile",
+      "canon_basis": "Capture Bomb",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 25,
+      "range_blocks": 14,
+      "max_targets": 2,
+      "effect": "Flicks two fingers and traps up to 2 targets in glowing orbs for 2.5s; they explode when time runs out. Damage to the holder breaks the orbs early (no blast).",
+      "status_effects": [
+        "slowness VI 2.5s"
+      ],
+      "counter": "Hitting the holder; Anti-Magic.",
+      "worst_case_cost": "2 trap entities, 2 blasts."
+    }
+  ],
+  "ultimate": {
+    "id": "final_detonation",
+    "name": "Final Detonation",
+    "type": "ultimate",
+    "canon_basis": "Etherious Form attempt to detonate himself and anyone nearby (name NOT CANON)",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 240,
+    "range_blocks": 7,
+    "max_targets": 8,
+    "effect": "Etherious Form clawed hands glow, then the holder becomes the bomb: a huge blast of radius 7. The holder takes 25% of max health. Craters are cosmetic decals that fade in 10s; no blocks broken.",
+    "status_effects": [
+      "nausea 4s",
+      "slowness II 3s"
+    ],
+    "counter": "Getting out during the 1.2s glow; blast resistance.",
+    "worst_case_cost": "1 area hit radius 7, 8 targets, cosmetic decals."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "item.anime_multiverse.witch_gate_sigil": "Witch Gate Sigil",
+  "item.anime_multiverse.tide_gate_sigil": "Tide Gate Sigil",
+  "item.anime_multiverse.witch_gate_sigil.tip": "Ring eight dark oak logs round a block, then touch the middle one. A gate to the Witches' Forest opens for ten minutes.",
+  "item.anime_multiverse.tide_gate_sigil.tip": "Ring eight prismarine bricks round a block, then touch the middle one. A gate to the Hidden Sea Temple opens for ten minutes.",
+  "message.anime_multiverse.realm.tear.witches_forest": "The air thins nearby and smells of herbs and smoke. A tear has opened toward the Witches' Forest.",
+  "message.anime_multiverse.realm.tear.sea_temple": "The sea goes quiet nearby. A tear has opened toward something sunken.",
+  "dimension.anime_multiverse.witches_forest": "The Witches' Forest",
+  "dimension.anime_multiverse.sea_temple": "The Hidden Sea Temple"
+}

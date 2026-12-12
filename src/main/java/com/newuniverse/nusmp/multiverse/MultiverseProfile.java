@@ -46,6 +46,7 @@ public final class MultiverseProfile {
     public static String describeRank(Player p) { return KnightRank.describe(rank(p), rankClass(p)); }
 
     public static void setRank(ServerPlayer p, KnightRank rank, int cls) {
+        if (rank == KnightRank.WIZARD_KING && !WizardKing.appointing) { WizardKing.appoint(p.getServer(), p); return; }   // 1.6.0: one Wizard King on the server
         CompoundTag t = read(p);
         int before = KnightRank.step(rank(p), rankClass(p));
         t.putString("Rank", rank.name());
@@ -66,6 +67,7 @@ public final class MultiverseProfile {
     /** Positive = gold stars (merit), negative = black stars (demerit). Auto-promotes when enabled. */
     public static void addStars(ServerPlayer p, int amount) {
         if (amount == 0) return;
+        if (amount > 0) amount = Math.max(1, (int) Math.round(amount * com.newuniverse.nusmp.mana.Heritage.starMult(p)));   // 1.11.0: social class
         CompoundTag t = read(p);
         if (amount > 0) t.putInt("Gold", t.getInt("Gold") + amount);
         else t.putInt("Black", t.getInt("Black") - amount);
@@ -74,6 +76,7 @@ public final class MultiverseProfile {
                 .withStyle(amount > 0 ? ChatFormatting.GOLD : ChatFormatting.DARK_GRAY), true);
         Squads.onStarsChanged(p);
         if (amount > 0) MasteryPages.onMissionStars(p, amount);
+        WizardKing.onStars(p);
         autoPromote(p);
     }
 
@@ -84,6 +87,37 @@ public final class MultiverseProfile {
         int earned = Math.min(14, Math.max(0, netStars(p)) / per);
         int now = step(p);
         if (now < 15 && earned > now) setRank(p, KnightRank.rankOfStep(earned), KnightRank.classOfStep(earned));
+    }
+
+    // ---------------------------------------------------------------- missions (3.67.0)
+    private static final String MISSIONS = "Missions";
+
+    /** True once this mission (an advancement id) has already paid its stars to the player. */
+    public static boolean missionDone(Player p, String id) {
+        net.minecraft.nbt.ListTag l = read(p).getList(MISSIONS, net.minecraft.nbt.Tag.TAG_STRING);
+        for (int i = 0; i < l.size(); i++) if (l.getString(i).equals(id)) return true;
+        return false;
+    }
+
+    /** Remembers that this mission paid its stars (at most {@link #MAX_MISSIONS} are kept; the list is a guard against paying twice, not a log). */
+    public static void markMission(ServerPlayer p, String id) {
+        CompoundTag t = read(p);
+        net.minecraft.nbt.ListTag l = t.getList(MISSIONS, net.minecraft.nbt.Tag.TAG_STRING);
+        if (l.size() >= MAX_MISSIONS) return;
+        l.add(net.minecraft.nbt.StringTag.valueOf(id));
+        t.put(MISSIONS, l);
+        write(p, t);
+    }
+
+    public static final int MAX_MISSIONS = 4096;
+
+    /** A small named record inside the profile (the Mission Board state, the conduct clock); empty when never written. */
+    public static CompoundTag section(Player p, String name) { return read(p).getCompound(name).copy(); }
+
+    public static void putSection(ServerPlayer p, String name, CompoundTag t) {
+        CompoundTag all = read(p);
+        if (t == null || t.isEmpty()) all.remove(name); else all.put(name, t);
+        write(p, all);
     }
 
     // ---------------------------------------------------------------- class & race
