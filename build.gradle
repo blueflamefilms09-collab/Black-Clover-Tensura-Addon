@@ -36,6 +36,12 @@ tasks.register("extractManasCoreModules", Copy) {
     duplicatesStrategy = DuplicatesStrategy.EXCLUDE
 }
 
+minecraft {
+    accessTransformers {
+        file('src/main/resources/META-INF/accesstransformer.cfg')
+    }
+}
+
 runs {
     configureEach {
         workingDirectory project.layout.projectDirectory.dir('run').dir(name)
