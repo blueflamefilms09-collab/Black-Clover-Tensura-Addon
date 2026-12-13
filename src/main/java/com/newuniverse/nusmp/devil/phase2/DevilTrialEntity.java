@@ -2,7 +2,6 @@ package com.newuniverse.nusmp.devil.phase2;
 
 import com.newuniverse.nusmp.devil.DevilTier;
 import com.newuniverse.nusmp.devil.WorldDevil;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -37,6 +36,9 @@ import software.bernie.geckolib.animation.RawAnimation;
 import software.bernie.geckolib.util.GeckoLibUtil;
 
 import java.util.UUID;
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxOld;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
 
 /**
  * Why: a devil that fights back before it agrees (the trial of docs/devil_contract_phase2.md; Liebe fought Asta before their contract) is a boss-like entity that only the caller can hurt and that only
@@ -153,22 +155,22 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         DevilTier tier = WorldDevil.byId(devilId()) == null ? DevilTier.LOW : WorldDevil.byId(devilId()).tier();
         double dmg = getAttributeValue(Attributes.ATTACK_DAMAGE);
         if (doom >= 0 && --doom == 0) {                                                                    // Doom lands
-            sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, doomAt.x, doomAt.y + 0.5, doomAt.z, 1, 0, 0, 0, 0);
+            Fx.spray(sl, FxThemes.WORLD, FxOld.EXPLOSION_EMITTER, doomAt.x, doomAt.y + 0.5, doomAt.z, 1, 0, 0, 0, 0);
             if (t.position().distanceToSqr(doomAt) <= 16.0) t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 3.0));
             doom = -1;
-        } else if (doom > 0 && tickCount % 4 == 0) sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, doomAt.x, doomAt.y + 0.2, doomAt.z, 12, 1.8, 0.1, 1.8, 0.0);
+        } else if (doom > 0 && tickCount % 4 == 0) Fx.spray(sl, FxThemes.WORLD, FxOld.SOUL_FIRE_FLAME, doomAt.x, doomAt.y + 0.2, doomAt.z, 12, 1.8, 0.1, 1.8, 0.0);
         int every = Phase2Rules.castInterval(tier);
         if (every == 0 || tickCount % every != 0 || distanceToSqr(t) > 28.0 * 28.0 || !hasLineOfSight(t)) return;
         int pick = tier == DevilTier.MID ? 0 : random.nextInt(tier == DevilTier.SUPREME ? 4 : 3);
         switch (pick) {
             case 0 -> {                                                                                    // bolt: a hit from range
                 Vec3 a = getEyePosition(), b = t.getEyePosition();
-                for (int i = 1; i <= 8; i++) { Vec3 p = a.lerp(b, i / 8.0); sl.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0); }
+                for (int i = 1; i <= 8; i++) { Vec3 p = a.lerp(b, i / 8.0); Fx.spray(sl, FxThemes.WORLD, FxOld.WITCH, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0); }
                 t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 1.3));
             }
             case 1 -> {                                                                                    // quake: close range knock-up and slow
                 if (distanceToSqr(t) <= 36.0) {
-                    sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.2, getZ(), 30, 2.5, 0.1, 2.5, 0.02);
+                    Fx.spray(sl, FxThemes.WORLD, FxOld.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.2, getZ(), 30, 2.5, 0.1, 2.5, 0.02);
                     t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 1.5));
                     t.setDeltaMovement(t.getDeltaMovement().add(0, 0.7, 0));
                     t.hurtMarked = true;
@@ -179,7 +181,7 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
                 t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
                 t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
                 t.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
-                sl.sendParticles(ParticleTypes.SCULK_SOUL, t.getX(), t.getY() + 1, t.getZ(), 12, 0.4, 0.6, 0.4, 0.02);
+                Fx.spray(sl, FxThemes.WORLD, FxOld.SCULK_SOUL, t.getX(), t.getY() + 1, t.getZ(), 12, 0.4, 0.6, 0.4, 0.02);
             }
             default -> { if (doom < 0) { doom = 20; doomAt = t.position(); } }                              // doom: marked now, lands in 1 s
         }

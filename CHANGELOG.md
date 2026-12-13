@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.73.1 - fix: particle scan
+
+FIXED: the devil trial casts used vanilla particles the particle scan forbids; they now go through the mod's Fx system (codemod). Builds 5.71.0 to 5.73.0 failed on this or the missing setting; this build carries all of 5.71 to 5.73.
+
 ## 5.73.0 - Grimoire pages: new page design
 
 REPLACED (in the open revamp book; the old texture `page_runes` stays for the classic book): the page art is redesigned: the same sigil header centred at the top of BOTH pages, above ruled spell-text lines, a thin ornamental border with corner marks, tinted with the book's trim metal (tools/gen_page_runes2.py, hand-coded with Pillow).
