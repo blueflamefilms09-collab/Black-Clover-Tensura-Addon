@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.63.0 - Mangekyo Sharingan (stage 3)
+
+NEW: unique skill Mangekyo Sharingan. A mastered Sharingan owner who kills a custom-named (name-tagged) mob awakens one eye, Right or Left at random, and the skill. Right eye: Kamui Phase (10 s untouchable, 60 s rest). Left eye: Kamui Snipe (a ray up to 64 blocks, 40 damage through the normal damage clamp, 20 s rest). Mode 3 spends a Phase 2 eye taken with Take Their Eyes to awaken the other eye. Icon: the Sharingan recoloured violet. Behind `sharinganTomoe`.
+KEPT: the Sharingan and everything before. COST: one death-event check; a snipe is one entity box scan along a 64-block line, cooldown 20 s; phase is a timestamp. 
+NOT YET: walls/Kamui dimension, pulling others in, portals, Spatial Severance, Shuriken, Susano'o, the combined Mastered Mangekyo, the eye visuals. CAVEATS: not seen in a game; "named subordinate" is my reading (a name-tagged mob), change it if you mean something else; skill name and modes use fallback text, no lang file entries.
+
 ## 5.62.0 - Sharingan: Take Their Eyes (stage 2)
 
 NEW: fourth Sharingan mode "Take Their Eyes" (needs the mastered Sharingan, toggle). While armed, killing a Kakashi boss or another Sharingan owner harvests one eye; eyes from a Phase 2 Kakashi or a player are counted separately for the Mangekyo stage. Stored per player (persistent data), server side, behind `sharinganTomoe`.

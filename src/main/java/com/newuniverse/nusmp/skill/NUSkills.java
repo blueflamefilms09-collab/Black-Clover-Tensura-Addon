@@ -295,4 +295,6 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, DevilAwakeningSkill> DEVIL_AWAKENING = SKILLS.register("devil_awakening", DevilAwakeningSkill::new);
     // ---- 5.8.0: the unique skill torn from Kakashi's eye (arc/kakashi/KakashiEyeRip). Registered last ----
     public static final DeferredHolder<ManasSkill, SharinganSkill> SHARINGAN = SKILLS.register("sharingan", SharinganSkill::new);
+    // ---- 5.63.0: the Mangekyo Sharingan, evolved from a mastered Sharingan. Registered last ----
+    public static final DeferredHolder<ManasSkill, MangekyoSkill> MANGEKYO_SHARINGAN = SKILLS.register("mangekyo_sharingan", MangekyoSkill::new);
 }
