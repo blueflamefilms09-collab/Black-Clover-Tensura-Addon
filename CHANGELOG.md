@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.70.1 - fix for 5.70.0
+
+FIXED: the eye layer used an emissive render type that the SafeAdditive source scan forbids outside its helper; it now uses the normal translucent type drawn at full brightness (same look, black pattern stays visible).
+
 ## 5.70.0 - Sharingan eye visuals
 
 NEW: the Sharingan shows on the face of the owner, for everyone nearby. Two glowing eye quads on the head: 1, 2 or 3 tomoe by stage (the free 3-Tomoe passive shows 2), the Kamui pinwheel on a Mangekyo right eye, its mirror pattern on the left, and one combined star when both eyes are awake. Six 16x16 textures (tools/gen_sharingan_eyes.py), a client layer (client/sharingan), and one small packet (SharinganNet).

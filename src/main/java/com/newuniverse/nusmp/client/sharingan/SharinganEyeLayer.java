@@ -73,7 +73,7 @@ public final class SharinganEyeLayer extends RenderLayer<AbstractClientPlayer, P
     }
 
     private static void quad(MultiBufferSource buffers, Matrix4f m, ResourceLocation tex, float x0) {
-        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucentEmissive(tex));
+        VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(tex));
         float x1 = x0 + 2f, y0 = -4.4f, y1 = -2.4f, z = -4.03f;
         int full = LightTexture.FULL_BRIGHT, no = OverlayTexture.NO_OVERLAY;
         vc.addVertex(m, x0, y1, z).setColor(255, 255, 255, 255).setUv(0f, 1f).setOverlay(no).setLight(full).setNormal(0f, 0f, -1f);
