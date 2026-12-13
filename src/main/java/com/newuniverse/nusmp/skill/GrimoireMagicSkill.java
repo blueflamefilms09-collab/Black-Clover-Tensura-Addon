@@ -103,7 +103,7 @@ public class GrimoireMagicSkill extends Skill {
         boolean combo = k == 1;
         String hit = combo ? magic(instance).hitEffect().name() : "";
         if (!LegacyPay.charge(instance, p, mode, com.newuniverse.nusmp.devil.dual.DualRules.cost(c.tier, combo))) return;
-        int hits = DevilArts.fire(p, c.attribute, c.tier, combo, hit, masteryFrac(instance), com.newuniverse.nusmp.skill.rules.UltimateClass.DRAGON);
+        int hits = DevilArts.fire(p, c.attribute, c.tier, combo, hit, Math.max(0.0, Math.min(1.0, instance.getMaxMastery() <= 0 ? 0.0 : instance.getMastery() / instance.getMaxMastery())), com.newuniverse.nusmp.skill.rules.UltimateClass.DRAGON);
         cooldown(instance, mode, com.newuniverse.nusmp.devil.dual.DualRules.cooldown(combo));
         if (hits > 0) { instance.addMasteryPoint(p); MasteryBoost.extra(instance, p, 1.0); }
         instance.markDirty();
