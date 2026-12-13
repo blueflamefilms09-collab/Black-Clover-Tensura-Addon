@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.75.0 - Designs for the witches and the Witch Queen
+
+NEW: real character models (art kit, tools/arc/char_*.py) for the Witches' Forest folk, who had only the plain villager body: Elder Witch, Herb Witch, Broom Witch, Young Witch, Akimo, Elvira Aguirre, Samantha Kravitz, Dominante Code. The village NPC renderer picks `arc_<id>` models by character id, so they appear without code. Each has its own face, hair, outfit, hat or veil and prop (staff, wand, hammer, orb, grimoire), glow colour and clips.
+NEW: the Witch Queen model `arc_witch_queen` (blood-red and black gown, crow-feather mantle, crown of thorns, white hair with a red streak, red eyes, a thorn halo, the Lifeblood Scythe).
+NOT WIRED: the Witch Queen fights as a Labyrinth Guardian body, which draws abyssal looks, not arc models: her new model exists and is previewed but she still wears the old body in game until a look entry is made for her (next).
+REPORT: made with the code-driven art kit (Pillow painter + cube rig), not hand-modelled in Blender or Blockbench, which cannot run here: a fallback. The designs are mine (the source gives the village folk no art); previews in docs/witch_designs_previews/ and docs/previews/grimoire_5_73/.
+TOOLS: the render preview tool now lists WingFrame (its compile was broken).
+COST: NPC models are 40 to 60 cubes each, one NPC at a time per spot; nothing per tick.
+
 ## 5.74.0 - Wing Cyclone, victim hit-stop, devils' own flavour
 
 NEW: Kamui mode "Susano'o: Wing Cyclone" (while Susano'o stands): foes within 8 blocks are pulled in and cut for 25 each, with a shake and FOV pinch. Cost 700, rest 600 ticks (halved by both eyes).

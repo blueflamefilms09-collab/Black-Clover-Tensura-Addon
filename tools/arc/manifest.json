@@ -13277,6 +13277,912 @@
    ],
    "problems": []
   },
+  "village_akimo": {
+   "model": "arc_village_akimo",
+   "spec": "GeoSpec.of(\"arc\", \"village_akimo\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Akimo",
+   "build": "average",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_akimo.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_akimo.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_akimo.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_akimo_glow.png"
+   ],
+   "texture": [
+    512,
+    64
+   ],
+   "cubes": 37,
+   "faces_per_pass": 201,
+   "height_blocks": 1.66,
+   "height_with_hair_and_horns_blocks": 1.76,
+   "bounds_blocks": {
+    "min": [
+     -0.47,
+     0.0,
+     -0.25
+    ],
+    "max": [
+     0.47,
+     1.76,
+     0.34
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.62,
+    "height": 1.66
+   },
+   "arc_look": {
+    "height": 1.66,
+    "walkCycle": 0.91,
+    "runCycle": 1.61,
+    "shadow": 0.35,
+    "growXz": 0.97,
+    "growUp": 0.5,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back"
+   ],
+   "glow_bones": [
+    "head"
+   ],
+   "problems": []
+  },
+  "village_apprentice": {
+   "model": "arc_village_apprentice",
+   "spec": "GeoSpec.of(\"arc\", \"village_apprentice\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Young Witch",
+   "build": "slim",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_apprentice.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_apprentice.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_apprentice.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_apprentice_glow.png"
+   ],
+   "texture": [
+    512,
+    64
+   ],
+   "cubes": 44,
+   "faces_per_pass": 242,
+   "height_blocks": 1.5,
+   "height_with_hair_and_horns_blocks": 2.53,
+   "bounds_blocks": {
+    "min": [
+     -0.49,
+     0.0,
+     -0.44
+    ],
+    "max": [
+     0.49,
+     2.53,
+     0.44
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.55,
+    "height": 1.5
+   },
+   "arc_look": {
+    "height": 1.5,
+    "walkCycle": 0.81,
+    "runCycle": 1.43,
+    "shadow": 0.35,
+    "growXz": 0.99,
+    "growUp": 1.43,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_tail_l",
+    "hair_tail_r",
+    "hat",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_r"
+   ],
+   "problems": []
+  },
+  "village_broomwright": {
+   "model": "arc_village_broomwright",
+   "spec": "GeoSpec.of(\"arc\", \"village_broomwright\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Broom Witch",
+   "build": "broad",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_broomwright.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_broomwright.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_broomwright.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_broomwright_glow.png"
+   ],
+   "texture": [
+    512,
+    128
+   ],
+   "cubes": 55,
+   "faces_per_pass": 288,
+   "height_blocks": 1.69,
+   "height_with_hair_and_horns_blocks": 2.72,
+   "bounds_blocks": {
+    "min": [
+     -0.77,
+     0.0,
+     -0.44
+    ],
+    "max": [
+     0.59,
+     2.72,
+     0.6
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.78,
+    "height": 1.69
+   },
+   "arc_look": {
+    "height": 1.69,
+    "walkCycle": 0.91,
+    "runCycle": 1.61,
+    "shadow": 0.54,
+    "growXz": 1.27,
+    "growUp": 1.43,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back",
+    "hat",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_r"
+   ],
+   "problems": []
+  },
+  "village_domina": {
+   "model": "arc_village_domina",
+   "spec": "GeoSpec.of(\"arc\", \"village_domina\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Dominante Code",
+   "build": "slim",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_domina.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_domina.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_domina.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_domina_glow.png"
+   ],
+   "texture": [
+    512,
+    64
+   ],
+   "cubes": 58,
+   "faces_per_pass": 297,
+   "height_blocks": 1.75,
+   "height_with_hair_and_horns_blocks": 1.84,
+   "bounds_blocks": {
+    "min": [
+     -0.55,
+     0.0,
+     -0.29
+    ],
+    "max": [
+     0.54,
+     1.84,
+     0.34
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.55,
+    "height": 1.75
+   },
+   "arc_look": {
+    "height": 1.75,
+    "walkCycle": 1.01,
+    "runCycle": 1.79,
+    "shadow": 0.39,
+    "growXz": 1.05,
+    "growUp": 0.49,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back",
+    "cape",
+    "cape_low",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_r"
+   ],
+   "problems": []
+  },
+  "village_elder": {
+   "model": "arc_village_elder",
+   "spec": "GeoSpec.of(\"arc\", \"village_elder\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Elder Witch",
+   "build": "slim",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_elder.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_elder.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_elder.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_elder_glow.png"
+   ],
+   "texture": [
+    512,
+    128
+   ],
+   "cubes": 56,
+   "faces_per_pass": 294,
+   "height_blocks": 1.59,
+   "height_with_hair_and_horns_blocks": 2.62,
+   "bounds_blocks": {
+    "min": [
+     -0.5,
+     -0.55,
+     -0.44
+    ],
+    "max": [
+     0.5,
+     2.62,
+     0.44
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.55,
+    "height": 1.59
+   },
+   "arc_look": {
+    "height": 1.59,
+    "walkCycle": 0.63,
+    "runCycle": 1.16,
+    "shadow": 0.35,
+    "growXz": 1.0,
+    "growUp": 1.43,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "cape",
+    "cape_low",
+    "hat",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_r"
+   ],
+   "problems": []
+  },
+  "village_elvira": {
+   "model": "arc_village_elvira",
+   "spec": "GeoSpec.of(\"arc\", \"village_elvira\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Elvira Aguirre",
+   "build": "slim",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_elvira.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_elvira.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_elvira.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_elvira_glow.png"
+   ],
+   "texture": [
+    512,
+    128
+   ],
+   "cubes": 56,
+   "faces_per_pass": 273,
+   "height_blocks": 1.78,
+   "height_with_hair_and_horns_blocks": 1.88,
+   "bounds_blocks": {
+    "min": [
+     -0.5,
+     0.0,
+     -0.29
+    ],
+    "max": [
+     0.5,
+     1.88,
+     0.47
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.55,
+    "height": 1.78
+   },
+   "arc_look": {
+    "height": 1.78,
+    "walkCycle": 0.77,
+    "runCycle": 1.43,
+    "shadow": 0.35,
+    "growXz": 1.0,
+    "growUp": 0.49,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back",
+    "cape",
+    "cape_low",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_r"
+   ],
+   "problems": []
+  },
+  "village_herbalist": {
+   "model": "arc_village_herbalist",
+   "spec": "GeoSpec.of(\"arc\", \"village_herbalist\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Herb Witch",
+   "build": "average",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_herbalist.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_herbalist.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_herbalist.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_herbalist_glow.png"
+   ],
+   "texture": [
+    512,
+    64
+   ],
+   "cubes": 50,
+   "faces_per_pass": 276,
+   "height_blocks": 1.69,
+   "height_with_hair_and_horns_blocks": 2.72,
+   "bounds_blocks": {
+    "min": [
+     -0.47,
+     0.0,
+     -0.44
+    ],
+    "max": [
+     0.47,
+     2.72,
+     0.47
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.62,
+    "height": 1.69
+   },
+   "arc_look": {
+    "height": 1.69,
+    "walkCycle": 0.96,
+    "runCycle": 1.7,
+    "shadow": 0.35,
+    "growXz": 0.97,
+    "growUp": 1.43,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back",
+    "hat",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_r"
+   ],
+   "problems": []
+  },
+  "village_samantha": {
+   "model": "arc_village_samantha",
+   "spec": "GeoSpec.of(\"arc\", \"village_samantha\")",
+   "form": 1,
+   "role": "npc",
+   "name": "Samantha Kravitz",
+   "build": "slim",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_village_samantha.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_village_samantha.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_samantha.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_village_samantha_glow.png"
+   ],
+   "texture": [
+    512,
+    64
+   ],
+   "cubes": 48,
+   "faces_per_pass": 258,
+   "height_blocks": 1.72,
+   "height_with_hair_and_horns_blocks": 2.75,
+   "bounds_blocks": {
+    "min": [
+     -0.44,
+     0.0,
+     -0.44
+    ],
+    "max": [
+     0.62,
+     2.75,
+     0.73
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.55,
+    "height": 1.72
+   },
+   "arc_look": {
+    "height": 1.72,
+    "walkCycle": 0.7,
+    "runCycle": 1.29,
+    "shadow": 0.44,
+    "growXz": 1.23,
+    "growUp": 1.43,
+    "glow": true
+   },
+   "grip": "",
+   "notes": [],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back",
+    "tassel",
+    "hat",
+    "prop_l"
+   ],
+   "glow_bones": [
+    "head",
+    "prop_l"
+   ],
+   "problems": []
+  },
   "welf_crozzo": {
    "model": "arc_welf_crozzo",
    "spec": "GeoSpec.of(\"arc\", \"welf_crozzo\")",
@@ -13500,6 +14406,124 @@
    "glow_bones": [
     "head",
     "prop_float"
+   ],
+   "problems": []
+  },
+  "witch_queen": {
+   "model": "arc_witch_queen",
+   "spec": "GeoSpec.of(\"arc\", \"witch_queen\")",
+   "form": 1,
+   "role": "boss",
+   "name": "Witch Queen",
+   "build": "slim",
+   "files": [
+    "src/main/resources/assets/anime_multiverse/geo/entity/arc_witch_queen.geo.json",
+    "src/main/resources/assets/anime_multiverse/animations/entity/arc_witch_queen.animation.json",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_witch_queen.png",
+    "src/main/resources/assets/anime_multiverse/textures/entity/arc_witch_queen_glow.png"
+   ],
+   "texture": [
+    512,
+    192
+   ],
+   "cubes": 66,
+   "faces_per_pass": 333,
+   "height_blocks": 2.09,
+   "height_with_hair_and_horns_blocks": 3.25,
+   "bounds_blocks": {
+    "min": [
+     -1.87,
+     -0.3,
+     -0.29
+    ],
+    "max": [
+     0.5,
+     3.25,
+     0.47
+    ]
+   },
+   "recommended_hitbox_blocks": {
+    "width": 0.55,
+    "height": 2.09
+   },
+   "arc_look": {
+    "height": 2.09,
+    "walkCycle": 0.96,
+    "runCycle": 1.77,
+    "shadow": 1.31,
+    "growXz": 2.37,
+    "growUp": 1.56,
+    "glow": true
+   },
+   "grip": "one-handed",
+   "notes": [
+    "carried in one hand: both hands broke the arm rules (attack: arm_r turns 106 degrees between two samples (the elbow flips))"
+   ],
+   "clips": {
+    "idle": {
+     "length": 3.2,
+     "loop": true
+    },
+    "walk": {
+     "length": 1.1,
+     "loop": true
+    },
+    "run": {
+     "length": 0.62,
+     "loop": true
+    },
+    "attack": {
+     "length": 0.9,
+     "loop": false
+    },
+    "cast": {
+     "length": 1.2,
+     "loop": true
+    },
+    "cast_big": {
+     "length": 2.4,
+     "loop": false
+    },
+    "hurt": {
+     "length": 0.45,
+     "loop": false
+    },
+    "transform": {
+     "length": 3.0,
+     "loop": false
+    },
+    "death": {
+     "length": 2.8,
+     "loop": false
+    }
+   },
+   "bones": [
+    "root",
+    "body",
+    "head",
+    "arm_l",
+    "forearm_l",
+    "hand_l",
+    "leg_l",
+    "shin_l",
+    "skirt_l",
+    "arm_r",
+    "forearm_r",
+    "hand_r",
+    "leg_r",
+    "shin_r",
+    "skirt_r",
+    "hair",
+    "hair_back",
+    "cape",
+    "cape_low",
+    "halo",
+    "prop_r"
+   ],
+   "glow_bones": [
+    "head",
+    "halo",
+    "prop_r"
    ],
    "problems": []
   },
