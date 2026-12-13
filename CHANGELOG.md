@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.79.0: blue Susano'o with four stages
+
+**REPLACED**: the Susano'o palette is now blue (was violet). **NEW**: four stages like the anime, drawn from the time it has been up: ribcage (0 s), skeleton with arms and skull (1.5 s), armoured giant with Totsuka and Yata (4 s), perfected form with wings, a second crown of horns, a halo and skirt plates (7.5 s); it also swells from 75% to full size. Models `susano_s1`, `susano_s2`, `susano_body` (stage 3, kept), `susano_s4` from `tools/gen_susanoo_model.py` (script fallback, not Blender/Blockbench).
+**Cost**: one model per flagged player (2304 / 3600 / 5040 / about 6000 vertices), max 8 players, within 64 blocks; stage 4 sits at the preview's 6000-vertex note. Stages follow time, not Sharingan mastery. Not seen in a game.
+
 ## 5.78.0: skill names, toggles, a real Susano'o body, a way out of Kamui, hammer cleanup
 
 **FIXED**: Sharingan, Mangekyo Sharingan, Kamui and the hammer skills (Forge Lord / Forge Anvil) showed raw code names; their names, descriptions and every mode now have lang entries, and `NUSkill` falls back to a readable mode name instead of the key.

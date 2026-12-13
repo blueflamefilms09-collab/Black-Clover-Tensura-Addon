@@ -23,7 +23,12 @@ public final class SusanooWorld {
     /** True while this renderer replaces the old player layer. */
     public static final boolean ON = true;
     private static final PerfProbe.Section SECTION = PerfProbe.section("c.susanoo.world");
-    private static final GeoSpec SPEC = GeoSpec.of("susano", "body");
+    private static final GeoSpec[] STAGES = {GeoSpec.of("susano", "s1"), GeoSpec.of("susano", "s2"), GeoSpec.of("susano", "body"), GeoSpec.of("susano", "s4")};
+    /** Ticks after it rises at which each stage begins, like the anime: bare ribcage, skeleton with arms and skull, armoured giant, perfected form with wings. */
+    private static final int[] STAGE_AT = {0, 30, 80, 150};
+    private static final java.util.Map<Integer, Long> RISEN = new java.util.HashMap<>();
+
+    static int stageFor(long age) { int s = 0; for (int i = 1; i < STAGE_AT.length; i++) if (age >= STAGE_AT[i]) s = i; return s; }
     private static final float SCALE = 1.9f;
     private static final double FAR2 = 64.0 * 64.0;
 
@@ -40,6 +45,8 @@ public final class SusanooWorld {
             PoseStack pose = new PoseStack();
             var buffers = mc.renderBuffers().bufferSource();
             int drawn = 0;
+            long now = mc.level.getGameTime();
+            RISEN.keySet().removeIf(id -> !SharinganEyeLayer.susanoo(id));
             for (AbstractClientPlayer p : mc.level.players()) {
                 if (drawn >= 8) break;
                 if (!SharinganEyeLayer.susanoo(p.getId()) || p.isInvisible() || p.isSpectator()) continue;
@@ -47,12 +54,15 @@ public final class SusanooWorld {
                 double dx = x - cam.x, dy = y - cam.y, dz = z - cam.z;
                 if (dx * dx + dy * dy + dz * dz > FAR2) continue;
                 drawn++;
+                long age = now - RISEN.computeIfAbsent(p.getId(), k -> now);
+                int stage = stageFor(age);
                 float seconds = (p.tickCount + partial) / 20f;
                 pose.pushPose();
                 pose.translate(dx, dy, dz);
                 pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot)));
-                pose.scale(SCALE, SCALE, SCALE);
-                GeoDraw.paint(pose, buffers, SPEC, "idle", seconds, GeoDraw.Space.PROP, GeoDraw.Layer.TRANSLUCENT, 0xF000F0, 0xB0FFFFFF, 0xFFFFFFFF);
+                float grow = 0.75f + 0.25f * Math.min(1f, (age + partial) / 150f);   // it swells as it ripens
+                pose.scale(SCALE * grow, SCALE * grow, SCALE * grow);
+                GeoDraw.paint(pose, buffers, STAGES[stage], "idle", seconds, GeoDraw.Space.PROP, GeoDraw.Layer.TRANSLUCENT, 0xF000F0, 0xB0FFFFFF, 0xFFFFFFFF);
                 pose.popPose();
             }
             if (drawn > 0) buffers.endBatch();

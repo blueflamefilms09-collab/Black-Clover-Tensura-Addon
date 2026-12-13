@@ -1,4 +1,260 @@
 {
+ "susano_s1_front": {
+  "kind": "geo",
+  "model": "susano_s1",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s1_side": {
+  "kind": "geo",
+  "model": "susano_s1",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "side",
+    "yaw": 70,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s1_back": {
+  "kind": "geo",
+  "model": "susano_s1",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "back",
+    "yaw": 180,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s1_three": {
+  "kind": "geo",
+  "model": "susano_s1",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "three",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s2_front": {
+  "kind": "geo",
+  "model": "susano_s2",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s2_side": {
+  "kind": "geo",
+  "model": "susano_s2",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "side",
+    "yaw": 70,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s2_back": {
+  "kind": "geo",
+  "model": "susano_s2",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "back",
+    "yaw": 180,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s2_three": {
+  "kind": "geo",
+  "model": "susano_s2",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "three",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
  "susano_body_front": {
   "kind": "geo",
   "model": "susano_body",
@@ -98,6 +354,134 @@
  "susano_body_three": {
   "kind": "geo",
   "model": "susano_body",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "three",
+    "yaw": 35,
+    "pitch": 10,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s4_front": {
+  "kind": "geo",
+  "model": "susano_s4",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s4_side": {
+  "kind": "geo",
+  "model": "susano_s4",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "side",
+    "yaw": 70,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s4_back": {
+  "kind": "geo",
+  "model": "susano_s4",
+  "space": "PROP",
+  "layer": "TRANSLUCENT",
+  "argb": "A8FFFFFF",
+  "glow": "B0FFFFFF",
+  "ages": [
+   0
+  ],
+  "tile": [
+   520,
+   640
+  ],
+  "floor": true,
+  "figure": false,
+  "expect": [],
+  "anim": "idle",
+  "views": [
+   {
+    "name": "back",
+    "yaw": 180,
+    "pitch": 6,
+    "target": [
+     0,
+     2.0,
+     0
+    ],
+    "dist": 14.0
+   }
+  ]
+ },
+ "susano_s4_three": {
+  "kind": "geo",
+  "model": "susano_s4",
   "space": "PROP",
   "layer": "TRANSLUCENT",
   "argb": "A8FFFFFF",
