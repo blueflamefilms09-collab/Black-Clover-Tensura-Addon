@@ -2,8 +2,7 @@ package com.newuniverse.nusmp.client.sharingan;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.math.Axis;
-import com.newuniverse.nusmp.client.geo.GeoDraw;
-import com.newuniverse.nusmp.client.geo.GeoSpec;
+import com.newuniverse.nusmp.client.bossmesh.BossMeshDraw;
 import com.newuniverse.nusmp.perf.PerfProbe;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -23,13 +22,14 @@ public final class SusanooWorld {
     /** True while this renderer replaces the old player layer. */
     public static final boolean ON = true;
     private static final PerfProbe.Section SECTION = PerfProbe.section("c.susanoo.world");
-    private static final GeoSpec[] STAGES = {GeoSpec.of("susano", "s1"), GeoSpec.of("susano", "s2"), GeoSpec.of("susano", "body"), GeoSpec.of("susano", "s4")};
-    /** Ticks after it rises at which each stage begins, like the anime: bare ribcage, skeleton with arms and skull, armoured giant, perfected form with wings. */
-    private static final int[] STAGE_AT = {0, 40, 100, 180};
+    /** The six levels of the anime (docs/susanoo.md): rib cage, skeleton, complete, armoured, perfect (wings), standing samurai with legs and sword. Blender meshes tools/blender/susanoo.py (5.80.0). */
+    private static final BossMeshDraw[] STAGES = {new BossMeshDraw("susano_s1"), new BossMeshDraw("susano_s2"), new BossMeshDraw("susano_s3"), new BossMeshDraw("susano_s4"), new BossMeshDraw("susano_s5"), new BossMeshDraw("susano_s6")};
+    /** Ticks after it rises at which each stage begins. */
+    private static final int[] STAGE_AT = {0, 30, 70, 120, 180, 260};
+    private static final float[] SIZE = {1.3f, 1.5f, 1.7f, 1.9f, 2.1f, 2.4f};
     private static final java.util.Map<Integer, Long> RISEN = new java.util.HashMap<>();
 
     static int stageFor(long age) { int s = 0; for (int i = 1; i < STAGE_AT.length; i++) if (age >= STAGE_AT[i]) s = i; return s; }
-    private static final float SCALE = 1.9f;
     private static final double FAR2 = 64.0 * 64.0;
 
     public static void init() { NeoForge.EVENT_BUS.addListener(SusanooWorld::onStage); }
@@ -56,13 +56,13 @@ public final class SusanooWorld {
                 drawn++;
                 long age = now - RISEN.computeIfAbsent(p.getId(), k -> now);
                 int stage = stageFor(age);
-                float seconds = (p.tickCount + partial) / 20f;
-                pose.pushPose();
+                                pose.pushPose();
                 pose.translate(dx, dy, dz);
                 pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot)));
-                float grow = 0.6f + 0.4f * Math.min(1f, (age + partial) / 180f);   // it swells as it ripens
-                pose.scale(SCALE * grow, SCALE * grow, SCALE * grow);
-                GeoDraw.paint(pose, buffers, STAGES[stage], "idle", seconds, GeoDraw.Space.PROP, GeoDraw.Layer.TRANSLUCENT, 0xF000F0, 0xB0FFFFFF, 0xFFFFFFFF);
+                float grow = SIZE[stage] * (0.85f + 0.15f * Math.min(1f, (age - STAGE_AT[stage] + partial) / 40f));   // each level swells a little as it forms
+                pose.scale(grow, grow, grow);
+                pose.translate(0, 0, 0);
+                STAGES[stage].draw(pose, buffers, 0xF000F0, 0xE6FFFFFF, 0xFFFFFFFF, dx * dx + dy * dy + dz * dz);
                 pose.popPose();
             }
             if (drawn > 0) buffers.endBatch();

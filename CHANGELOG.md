@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.80.0: Susano'o rebuilt in Blender, six levels, see-through
+
+**REPLACED**: the cube-built Susano'o (kept in the repo, no longer drawn) is now six Blender meshes after the anime's levels: rib cage hoops, skeleton, complete, armoured, perfect (long nose, brow gem, spiked crown, membrane wings) and a standing samurai with legs and a sword (`tools/blender/susanoo.py`, `docs/susanoo.md`). All skins carry alpha and are drawn translucent with a glow pass, so nothing is solid; it can be much bigger than the player (1.3x to 2.4x by level). Levels follow the time since it rose.
+**Cost**: at most 2529 quads at level 6 (low-detail copy beyond 40 blocks), 8 players within 64 blocks. Caveats: previews were rendered before the see-through pass; limbs are still simple; not seen in a game.
+
 ## 5.79.2: Susano'o stage 4 is a full body, and the head shows
 
 **FIXED**: the skull/helmet of every stage was modelled inside the chest and never visible; it now sits above the shoulders. **NEW** (stage 4): legs (thigh, knee guard, shin, foot) in a braced crouch around the player, so the figure has head, arms, legs, hair, wings and two swords. It crouches because standing legs would sink into the ground under the player. **REMOVED** from stage 4: the floating halo dots and the skirt plates (budget). Still blocky, script-built (not Blender); about 6500 vertices at stage 4. Not seen in a game.
