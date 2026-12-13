@@ -2,7 +2,12 @@ package com.newuniverse.nusmp.devil.phase2;
 
 import com.newuniverse.nusmp.devil.DevilTier;
 import com.newuniverse.nusmp.devil.WorldDevil;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -133,6 +138,51 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         if (level().isClientSide) return;
         if (tickCount % 10 == 0) bar.setProgress(Math.max(0f, Math.min(1f, getHealth() / getMaxHealth())));
         if (tickCount % 20 == 0) Trials.check(this);
+        if (Phase2Config.hard()) casting();
+    }
+
+    private int doom = -1;
+    private Vec3 doomAt = Vec3.ZERO;
+
+    /**
+     * 5.71.0: the devil casts at its caller (one target, no scan): Mid a bolt, High adds a quake and a curse, Supreme adds Doom (a ring marked on the ground that lands a second later: step out of it).
+     * Damage follows its attack stat; every cast is one hit on one player, so the cost is a few particles a few times a second.
+     */
+    private void casting() {
+        if (!(level() instanceof ServerLevel sl) || !(getTarget() instanceof ServerPlayer t) || !t.isAlive() || !t.getUUID().equals(challenger)) return;
+        DevilTier tier = WorldDevil.byId(devilId()) == null ? DevilTier.LOW : WorldDevil.byId(devilId()).tier();
+        double dmg = getAttributeValue(Attributes.ATTACK_DAMAGE);
+        if (doom >= 0 && --doom == 0) {                                                                    // Doom lands
+            sl.sendParticles(ParticleTypes.EXPLOSION_EMITTER, doomAt.x, doomAt.y + 0.5, doomAt.z, 1, 0, 0, 0, 0);
+            if (t.position().distanceToSqr(doomAt) <= 16.0) t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 3.0));
+            doom = -1;
+        } else if (doom > 0 && tickCount % 4 == 0) sl.sendParticles(ParticleTypes.SOUL_FIRE_FLAME, doomAt.x, doomAt.y + 0.2, doomAt.z, 12, 1.8, 0.1, 1.8, 0.0);
+        int every = Phase2Rules.castInterval(tier);
+        if (every == 0 || tickCount % every != 0 || distanceToSqr(t) > 28.0 * 28.0 || !hasLineOfSight(t)) return;
+        int pick = tier == DevilTier.MID ? 0 : random.nextInt(tier == DevilTier.SUPREME ? 4 : 3);
+        switch (pick) {
+            case 0 -> {                                                                                    // bolt: a hit from range
+                Vec3 a = getEyePosition(), b = t.getEyePosition();
+                for (int i = 1; i <= 8; i++) { Vec3 p = a.lerp(b, i / 8.0); sl.sendParticles(ParticleTypes.WITCH, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0); }
+                t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 1.3));
+            }
+            case 1 -> {                                                                                    // quake: close range knock-up and slow
+                if (distanceToSqr(t) <= 36.0) {
+                    sl.sendParticles(ParticleTypes.CAMPFIRE_COSY_SMOKE, getX(), getY() + 0.2, getZ(), 30, 2.5, 0.1, 2.5, 0.02);
+                    t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 1.5));
+                    t.setDeltaMovement(t.getDeltaMovement().add(0, 0.7, 0));
+                    t.hurtMarked = true;
+                    t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1));
+                } else pick = 0;
+            }
+            case 2 -> {                                                                                    // curse
+                t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
+                t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
+                t.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+                sl.sendParticles(ParticleTypes.SCULK_SOUL, t.getX(), t.getY() + 1, t.getZ(), 12, 0.4, 0.6, 0.4, 0.02);
+            }
+            default -> { if (doom < 0) { doom = 20; doomAt = t.position(); } }                              // doom: marked now, lands in 1 s
+        }
     }
 
     /** Only the caller (or the void and the like) can hurt it; the first time its health reaches the impress share the trial reports IMPRESSED. */
@@ -141,6 +191,10 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         if (level().isClientSide) return super.hurt(source, amount);
         boolean caller = source.getEntity() instanceof ServerPlayer sp && sp.getUUID().equals(challenger);
         if (!caller && !source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (Phase2Config.hard()) {                                                                          // 5.71.0: one blow takes at most a rank-set share of the devil's health
+            WorldDevil wd = WorldDevil.byId(devilId());
+            amount = (float) Math.min(amount, Math.max(1.0, getMaxHealth() * Phase2Rules.blowCap(wd == null ? null : wd.tier())));
+        }
         boolean hurt = super.hurt(source, amount);
         if (hurt && isAlive()) {
             int now = Phase2Rules.trialResult(result, getHealth() / Math.max(1f, getMaxHealth()), false, Phase2Config.impressShare());

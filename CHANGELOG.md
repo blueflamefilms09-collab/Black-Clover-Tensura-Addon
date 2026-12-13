@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.71.0 - Devil trials: harder, and the devils cast
+
+REPLACED (behind `devil.phase2.trial.hard`, false = the old trial): in a trial fight no single blow can take more than a share of the devil's health by rank (Mid 20 %, High 8 %, Supreme 4 %), so one overpowered sword like Escadosa no longer ends a high devil in a few hits; a Supreme devil now takes at least 25 blows. Mid, High and Supreme devils also cast at you: a bolt (Mid), plus a quake with knock-up and slow and a curse of weakness, darkness and wither (High), plus Doom (Supreme): a ring is marked on the ground and lands a second later, step out of it. Casts every 6 s / 4 s / 2.5 s.
+KEPT: Low devils, health and attack numbers, the impress and win rules, the boss bar.
+COST: one target (the caller), no scan; a cast is a few particles and one hit every 2.5 to 6 s per trial; at most 4 trials on the server.
+CAVEATS: not seen in a game; the numbers are my first pass and need a play test. The devils cast their own set, not each devil's own arts (Gravity, Time, ...) yet.
+
 ## 5.70.1 - fix for 5.70.0
 
 FIXED: the eye layer used an emissive render type that the SafeAdditive source scan forbids outside its helper; it now uses the normal translucent type drawn at full brightness (same look, black pattern stays visible).

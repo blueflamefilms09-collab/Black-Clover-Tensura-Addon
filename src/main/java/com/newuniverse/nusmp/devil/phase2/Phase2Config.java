@@ -36,6 +36,8 @@ public final class Phase2Config {
         TRIAL_MAX = b.comment("The most trial fights on the whole server at once (one per player at most). Over the cap a ritual waits: the devil does not take shape.").defineInRange("max", 4, 0, 16);
         IMPRESS = b.comment("The devil is impressed when its health falls to this share of its maximum (or under): it offers an even or a submission contract. Beating it unlocks dominance.").defineInRange("impressShare", 0.5, 0.05, 0.95);
         HEALTH_SCALE = b.comment("Multiplier on the health of the trial devil (the numbers per rank are in the rules).").defineInRange("healthScale", 1.0, 0.1, 20.0);
+        HARD = b.comment("5.71.0: harder trials: no single blow takes more than a share of the devil's health (by rank, so one overpowered sword cannot end a high devil), and mid, high and supreme devils cast spells at you. false = the trials of before.")
+                .define("hard", true);
         b.pop();
         b.push("kinds");
         KINDS = b.comment("Three kinds of contract: submission (a quarter of the devil's power, safer: the creeping corruption grows half as fast), even (half) and dominance (all of it). false = one kind, full power, as before.")
@@ -74,6 +76,8 @@ public final class Phase2Config {
     }
 
     private Phase2Config() {}
+
+    public static boolean hard() { return on(HARD, true); }
 
     private static boolean on(ModConfigSpec.BooleanValue v, boolean def) { try { return v.get(); } catch (RuntimeException notLoaded) { return def; } }
 

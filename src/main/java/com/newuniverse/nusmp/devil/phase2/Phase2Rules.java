@@ -173,4 +173,14 @@ public final class Phase2Rules {
         long s = fresh ? now : start;
         return h >= clamp(threshold, 1, 100) ? new Fire(0, 0, true) : new Fire(h, s, false);
     }
+
+    /** 5.71.0: the largest share of its maximum health one blow can take from a trial devil, by rank (1 = no cap): Low 1, Mid 0.20, High 0.08, Supreme 0.04. */
+    public static double blowCap(com.newuniverse.nusmp.devil.DevilTier t) {
+        return t == null ? 1.0 : switch (t) { case SUPREME -> 0.04; case HIGH -> 0.08; case MID -> 0.20; default -> 1.0; };
+    }
+
+    /** Ticks between two casts, by rank; 0 = never (Low). Supreme every 2.5 s, High every 4 s, Mid every 6 s. */
+    public static int castInterval(com.newuniverse.nusmp.devil.DevilTier t) {
+        return t == null ? 0 : switch (t) { case SUPREME -> 50; case HIGH -> 80; case MID -> 120; default -> 0; };
+    }
 }
