@@ -21,6 +21,7 @@ def bone(name, pivot, parent=None):
     if parent: bones[name]["parent"] = parent
 def cube(b, ox, oy, oz, sx, sy, sz, m="A", rot=None, pivot=None):
     u, v = MAT[m]
+    if b == "head": oy += 44          # head cubes are written relative to the neck; the geo wants absolute model space
     face = lambda: {"uv": [u + 2, v + 2], "uv_size": [SW - 4, SW - 4]}
     c = {"origin": [ox, oy, oz], "size": [sx, sy, sz], "uv": {k: face() for k in ("north", "south", "east", "west", "up", "down")}}
     if rot: c["rotation"] = rot; c["pivot"] = pivot or [ox + sx / 2, oy + sy / 2, oz + sz / 2]
@@ -76,7 +77,6 @@ def build(STAGE):
     if STAGE >= 4:                                                                   # the perfect form: a second crown of horns and a halo ring behind the head
         mirror(lambda s: (cube("head", s * 12, 28, -2, 3, 16, 3, "S", rot=[0, 0, -52 * s]), cube("head", s * 16, 34, -2, 3, 14, 3, "S", rot=[0, 0, -62 * s])))
         for i in range(7): cube("head", -9 + i * 3, 8 - i * 3, 10 + i, 3, 22 + i * 2, 2, "R", rot=[18 + i * 4, 0, 0])      # long flowing hair streaming back
-    for i in range(5): cube("head", -18 + i * 9, 36, 12, 3, 3, 2, "G")
     # ---- arms: upper arm, forearm vambrace, hand with claws
     def arm(s):
         n = "arm_l" if s > 0 else "arm_r"
@@ -99,11 +99,13 @@ def build(STAGE):
     if STAGE >= 4:
         bone("wing_l", (14, 30, 12), "body"); bone("wing_r", (-14, 30, 12), "body")
         for s, n in ((1, "wing_l"), (-1, "wing_r")):
-            for k in range(4):
+            for k in range(3):
                 cube(n, s * (16 + k * 5) - 2, 28 + k * 6, 12 + k * 2, 4, 34 - k * 2, 2, "S" if k % 2 else "R", rot=[0, 0, -s * (18 + k * 9)], pivot=[s * 14, 30, 12])
         bone("swords", (0, 40, 0), "body")
         mirror(lambda s: (cube("swords", s * 44 - 1.5, 30, -10, 3, 60, 3, "S", rot=[0, 0, -s * 28]), cube("swords", s * 44 - 4, 28, -10, 8, 3, 4, "K", rot=[0, 0, -s * 28])))   # the drawn swords hanging at its sides
-    mirror(lambda s: [cube("body", s * (6 + j * 7) - 3, -22 - j * 3, -8, 6, 16, 3, "R") for j in range(2)])   # the hanging skirt plates
+        def leg(s):    # the perfected form sits braced in a deep crouch around the user: thigh forward, knee guard, shin, foot
+            cube("body", s * 13 - 6, -7, -38, 12, 12, 32, "A"); cube("body", s * 13 - 7, -8, -42, 14, 14, 6, "S"); cube("body", s * 13 - 6, -22, -44, 12, 16, 12, "R"); cube("body", s * 13 - 6, -24, -54, 12, 6, 12, "S")
+        mirror(leg)
 
 # ---- the file
 STAGES = {1: "susano_s1", 2: "susano_s2", 3: "susano_body", 4: "susano_s4"}

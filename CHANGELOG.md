@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.79.2: Susano'o stage 4 is a full body, and the head shows
+
+**FIXED**: the skull/helmet of every stage was modelled inside the chest and never visible; it now sits above the shoulders. **NEW** (stage 4): legs (thigh, knee guard, shin, foot) in a braced crouch around the player, so the figure has head, arms, legs, hair, wings and two swords. It crouches because standing legs would sink into the ground under the player. **REMOVED** from stage 4: the floating halo dots and the skirt plates (budget). Still blocky, script-built (not Blender); about 6500 vertices at stage 4. Not seen in a game.
+
 ## 5.79.1: Susano'o builds up slowly, grey bones, hair and swords
 
 **REPLACED**: the bone colour is now dark grey (was near white). The stages take longer (ribcage 0 s, skeleton 2 s, armoured 5 s, perfected 9 s) and it swells from 60% to full size, so it builds up from the ribcage. **NEW** (stage 4 only): long flowing hair and two drawn swords at its sides, after the reference art. No legs yet (they would sink into the ground). Script-built fallback model; not seen in a game.
