@@ -5,7 +5,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 /** Server config of the Charter Grimoires: world/serverconfig/nusmp/nusmp-charter-server.toml. */
 public final class CharterConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, MIRROR;
+    public static final ModConfigSpec.BooleanValue ENABLED, MIRROR, AS_GRIMOIRE;
     public static final ModConfigSpec.DoubleValue DROP_CHANCE;
 
     static {
@@ -17,6 +17,8 @@ public final class CharterConfig {
                 .defineInRange("dropChance", 1.0, 0.0, 10.0);
         MIRROR = b.comment("A held Canon Grimoire lends its boss's skills for as long as it is held. false = the grimoires lend nothing.")
                 .define("mirror", true);
+        AS_GRIMOIRE = b.comment("5.69.0: a Canon Grimoire is a real grimoire: right-click binds it and gives the magic of the character it is named after (and their book's look); it no longer lends Tensura skills. false = the old behaviour (lends the boss's Tensura skills while held; see mirror).")
+                .define("asGrimoire", true);
         b.pop();
         SPEC = b.build();
     }
@@ -26,6 +28,8 @@ public final class CharterConfig {
     public static boolean enabled() { return get(ENABLED); }
 
     public static boolean mirror() { return get(MIRROR); }
+
+    public static boolean asGrimoire() { return get(AS_GRIMOIRE); }
 
     public static double dropChance() { return get(DROP_CHANCE); }
 

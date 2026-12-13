@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.69.0 - Canon Grimoires are real grimoires
+
+REPLACED: a Canon Grimoire (the boss-drop book of Dante, Vanica, Zenon, Lucius, the Devil Avatar, Goliath, the Charybdis Spawn and the arc bosses) no longer lends Tensura unique skills. Right-click binds it as your grimoire with the magic of the character it is named after (Dante Gravity, Vanica Blood, Zenon Bone, Lucius Soul, Goliath Earth, Devil Avatar Demon Fire, Charybdis Spawn Water; arc bosses use their roster magic), in that character's canon book look, like the creative canon grimoires.
+KEPT: the old skill lending, behind the new setting `charter.asGrimoire` (false = the old behaviour); it also still applies to any character that has no magic. Drops, locks and the one-per-world rule are unchanged.
+RULES: you keep the grimoire you already have (message, book kept); Kotodama needs Zagred's defeat as before; the book is used up only after the grimoire is given.
+COST: nothing new per tick; the lending pass now skips these books.
+CAVEATS: not seen in a game; Floor-boss magics (Earth, Water, Demon Fire) are my pick; the eye visuals are still coming next.
+
 ## 5.68.1 - fixes for 5.65.0 to 5.68.0 (their builds failed on source-scan tests)
 
 FIXED: DevilSwitch no longer holds a static collection type (the devil source scan); the Grimoire's devil mode names use three literal lang keys that are in the lang fragment (GuideP2 scan); the Kamui dimension has its own dimension type file and is listed in DimensionAudit and docs/compat/maps.md. No behaviour change. Because 5.65.0 to 5.68.0 did not build, THIS release is the first one that contains the devil switching, the Grimoire devil modes, the closed book gap, Kamui and Susano'o, and the Genesis Seed recipe.

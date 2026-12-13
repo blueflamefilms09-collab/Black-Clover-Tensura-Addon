@@ -36,6 +36,7 @@ public final class CharterMirror {
         if ((p.tickCount + p.getId()) % 20 != 0) return;
         if (!p.isAlive() || p.isSpectator() || !CharterConfig.mirror()) return;
         List<CharterTable.Boss> held = held(p);
+        if (CharterConfig.asGrimoire()) held.removeIf(b -> CharterMagic.magicOf(b) != null);    // 5.69.0: a grimoire with a magic is bound, not lent; only a character with no magic still lends skills
         if (held.isEmpty()) {
             if (!LENT.isEmpty()) LENT.remove(p.getUUID());                      // put away: the leases run out by themselves
             return;
