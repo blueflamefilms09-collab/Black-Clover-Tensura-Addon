@@ -109,7 +109,7 @@ final class CustomBarOverlay {
                 st.lastProgress = ev.getProgress();
                 CustomBarPainter.paint(g, mc.font, mc, st, ev.getName(), ev.getProgress(), centre - BarLayoutMath.WIDTH / 2, y, time, now, compact, motion);
                 y += BarLayoutMath.step(compact);
-            } else {
+            } else if (!shadowed(events, ev)) {
                 y += ModBossBarOverlay.drawFallback(g, mc, ev, y + 9, now, time);
             }
         }
@@ -122,6 +122,20 @@ final class CustomBarOverlay {
             CustomBarPainter.paint(g, mc.font, mc, st, name, hp, centre - BarLayoutMath.WIDTH / 2, y, time, now, compact, motion);
             y += BarLayoutMath.step(compact);
         }
+    }
+
+    /**
+     * 5.77.0: a boss that owns two boss events (an arc's own bar and the family's) used to show the custom bar AND an old bar of the same name stacked over each other. A plain bar whose name is the name of
+     * a bar that has a custom style is that same boss's second event: it is not drawn. Bars of other names are untouched. At most a handful of bars, so the scan costs nothing.
+     */
+    private static boolean shadowed(Map<UUID, LerpingBossEvent> events, LerpingBossEvent ev) {
+        String name = ev.getName().getString();
+        for (LerpingBossEvent o : events.values()) {
+            if (o == ev || !o.getName().getString().equals(name)) continue;
+            CustomBarState st = CustomBarClient.get(o.getId());
+            if (st != null && resolve(st)) return true;
+        }
+        return false;
     }
 
     /** Forgets a bar whose vanilla event is gone (after a grace period, a dying bar after its animation, a preview after its time). */

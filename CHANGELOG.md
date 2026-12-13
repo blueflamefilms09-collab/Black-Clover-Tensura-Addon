@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.77.0: boss bars no longer stack a second old bar under the custom one
+
+**FIXED**: a boss that owns two boss events (an arc's own bar and its family's bar) showed the custom bar and a plain/old bar of the same name drawn over each other. The custom stack now skips a plain bar whose name matches a bar that has a custom style (`CustomBarOverlay.shadowed`). Other bars are untouched.
+
+**NEW**: `tools/boss_bar_compare.py` writes `docs/previews/boss_bars/compare.png`: vanilla, the OLD animated bar and the NEW custom bar side by side for the same boss. To go back to the old bar set `bossbar.custom=false` in `config/nusmp/nusmp-bossbar-client.toml`.
+
+**KEPT**: both bars, every setting. Cost: one scan of at most a few bars per frame.
+
+**Caveats**: I could not see the overlap in a game; the fix covers the duplicate-event cause. If the overlap you saw was something else (another HUD piece over the bar), tell me where on screen.
+
 ## 5.76.1: fixes for 5.76.0 (its build failed three look tests)
 
 **Fixed**: the look tests now know the Witch Queen's `witch_queen` look (23 looks; pocket and realm boss profiles count as wearers); her phase 2 and 3 glow textures now differ from phase 1 (brighter, more violet). No game behaviour changed from 5.76.0, which was never released: everything in its entry ships here.
