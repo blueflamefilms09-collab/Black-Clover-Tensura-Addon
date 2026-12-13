@@ -20,7 +20,7 @@ public final class DevilMerge {
 
     /** Null when the player may sign {@code d}; else why not. Not run for creative players or when the setting is off. */
     public static String capacityRefusal(ServerPlayer p, WorldDevil d) {
-        if (!DevilConfig.capacityOn() || p.isCreative()) return null;
+        if (!DevilConfig.capacityOn() || (p.isCreative() && DevilConfig.capacityCreativeBypass())) return null;
         int lows = 0, mids = 0, used = 0;
         for (var pact : DevilLedger.get(p.getServer()).pacts(p.getUUID())) {
             WorldDevil h = WorldDevil.byId(pact.devil());

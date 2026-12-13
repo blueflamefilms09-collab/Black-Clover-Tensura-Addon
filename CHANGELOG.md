@@ -1,5 +1,15 @@
 # Changelog
 
+## 5.65.0 - Devil contracts: switching, capacity for creative, arts inside the Grimoire
+
+NEW
+- Switch the active devil among the contracts you hold: `/devil switch [devil]` (no name = the next one) or the new Grimoire mode "Switch Devil". Refused while a devil is let in or the union runs; 60 s rest. The active devil sets the contract's tier, attribute and stats; the others stay held.
+- The Devil Magic arts are now modes of the Grimoire skill: "Devil Art" and "Double Art" (same price, cooldown and damage as before) appear after the old modes once you hold a contract. Setting `devil.capacity.artsInGrimoire` (default true).
+- The capacity (10 points: two High at most, or a Supreme plus a Mid) now holds for creative players too; the setting `devil.capacity.creativeBypass` (default false) brings the old bypass back.
+REPLACED: Devil Magic is no longer newly granted as a separate skill (artsInGrimoire on); anyone who already has it keeps it. KEPT: the old four/five Grimoire modes, the rituals, every contract, Devil Bond.
+COST: a ledger read and three field writes per switch; the arts are the old arts. NOT YET: harder devil boss fights (next release).
+CAVEATS: not seen in a game. I could not reproduce three High devils in code (the capacity check runs when a ritual is signed), the likeliest cause was the creative bypass; if you stacked three in survival, tell me how (which devils, which way).
+
 ## 5.64.0 - Sage-Forge Hammer skills: Lord of the Forge and Forge Anvil
 
 NEW: the first player to hold the hammer binds it (their UUID is stored on the stack) and learns two Ultimate skills. Lord of the Forge (class LORD, 6 modes: Forge Vault, Reforge, Refine, Synthesis and Separation, Engrave, Separate) works only while Forge Anvil is learned and the bound hammer is in the main hand. It uses Tensura's own menus (spatial storage, uncrafting, refining, enchant synthesis, enchant library), so their rules and blacklists are Tensura's. Forge Anvil is an empty Ultimate that holds the hammer's second Ultimate slot. Cooldowns: Vault 0, Reforge 1 min, Refine 2 min, Synthesis 15 min, Engrave 45 min, Separate 20 s, down to 70 % at full mastery. Ore Separate gives x2 drops (x3 mastered). Code from the hammer pack, wired in. Icon: the hammer. Settings `forgeSkills` (default true) and `forgeCooldownScale`. New access transformer `META-INF/accesstransformer.cfg` (ServerPlayer container counter, for Reforge).

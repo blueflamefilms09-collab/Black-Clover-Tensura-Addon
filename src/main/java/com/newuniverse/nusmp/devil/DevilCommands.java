@@ -46,6 +46,8 @@ public final class DevilCommands {
         e.getDispatcher().register(Commands.literal("devil")
                 .then(Commands.literal("status").executes(c -> status(c, c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2)).executes(c -> status(c, EntityArgument.getPlayer(c, "player")))))
+                .then(Commands.literal("switch").executes(c -> DevilSwitch.to(c.getSource().getPlayerOrException(), null) ? 1 : 0)                          // 5.65.0: change the active devil among the contracts you hold
+                        .then(Commands.argument("devil", StringArgumentType.word()).suggests(DEVILS).executes(c -> DevilSwitch.to(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "devil")) ? 1 : 0)))
                 .then(Commands.literal("worlds").executes(c -> worlds(c)))
                 .then(Commands.literal("pack").executes(c -> pack(c, null))                                                              // 5.56.0: the 65-devil pack, read-only
                         .then(Commands.argument("devil", StringArgumentType.word()).executes(c -> pack(c, StringArgumentType.getString(c, "devil")))))

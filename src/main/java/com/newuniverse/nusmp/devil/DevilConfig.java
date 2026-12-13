@@ -22,7 +22,7 @@ public final class DevilConfig {
     private static final ModConfigSpec.DoubleValue M_RATE, M_BOOST, CALL_PERCENT;
     private static final ModConfigSpec.BooleanValue SCROLL_ON, CALL_ON;
     private static final ModConfigSpec.IntValue CALL_MINUTES;
-    private static final ModConfigSpec.BooleanValue CAP_ON, DARKEN_ON;
+    private static final ModConfigSpec.BooleanValue CAP_ON, DARKEN_ON, CAP_CREATIVE, IN_GRIMOIRE;
     private static final ModConfigSpec.IntValue CAP_POINTS;
 
     static {
@@ -100,6 +100,8 @@ public final class DevilConfig {
         b.push("capacity");
         CAP_ON = b.comment("5.53.0: every devil has a point value (Low 1, Mid 2, High 5, Supreme 7) and a player's contracts may not add up to more than the capacity; at most 6 Low and 3 Mid. false: the old stacking limits only.").define("enabled", true);
         CAP_POINTS = b.comment("The capacity in points.").defineInRange("points", DevilCapacity.DEFAULT_CAPACITY, 1, 100);
+        CAP_CREATIVE = b.comment("5.65.0: true = creative players may sign past the capacity (the old behaviour). Default false: the capacity holds for everyone.").define("creativeBypass", false);
+        IN_GRIMOIRE = b.comment("5.65.0: the devil arts are modes of the Grimoire skill (Devil Art, Double Art, Switch Devil) and Devil Magic is no longer newly granted as a separate skill. false = the old separate skill.").define("artsInGrimoire", true);
         DARKEN_ON = b.comment("5.53.0: signing ANY devil contract darkens the grimoire into a five-leaf (Spade: triple spade). false: only the old grimoire pact does.").define("darkenOnContract", true);
         b.pop();
         b.pop();
@@ -128,6 +130,8 @@ public final class DevilConfig {
     public static boolean allowFlight() { return on(ALLOW_FLIGHT, true); }
     public static boolean halfHealth() { return on(HALF_HEALTH, true); }
     public static boolean eyeReach() { return on(EYE_REACH, true); }
+    public static boolean capacityCreativeBypass() { return on(CAP_CREATIVE, false); }
+    public static boolean artsInGrimoire() { return on(IN_GRIMOIRE, true); }
     public static boolean capacityOn() { return on(CAP_ON, true); }
     public static boolean darkenOnContract() { return on(DARKEN_ON, true); }
     public static int capacityPoints() { try { return Math.max(1, Math.min(100, CAP_POINTS.get())); } catch (IllegalStateException e) { return DevilCapacity.DEFAULT_CAPACITY; } }

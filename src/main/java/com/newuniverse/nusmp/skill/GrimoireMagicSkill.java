@@ -82,7 +82,32 @@ public class GrimoireMagicSkill extends Skill {
     private static double costMult(ManasSkillInstance i) { return coverOf(i).cost; }
 
     // ---------- modes ----------
-    @Override public int getModes(ManasSkillInstance i) { return leaves(i) >= 5 ? 5 : 4; }
+    @Override public int getModes(ManasSkillInstance i) { return (leaves(i) >= 5 ? 5 : 4) + (devilArts(i) ? 3 : 0); }
+
+    /** 5.65.0: the devil arts live in the grimoire as three extra modes after the old ones (Devil Art, Double Art, Switch Devil) once a contract is held. */
+    static boolean devilArts(ManasSkillInstance i) { return i.getOrCreateTag().getBoolean("DevilArts"); }
+    static int devilBase(ManasSkillInstance i) { return leaves(i) >= 5 ? 5 : 4; }
+
+    public static void setDevilArts(ServerPlayer p, boolean on) {
+        com.newuniverse.nusmp.blackclover.GrimoirePages.grimoireOf(p).ifPresent(inst -> {
+            if (inst.getOrCreateTag().getBoolean("DevilArts") != on) { inst.getOrCreateTag().putBoolean("DevilArts", on); inst.markDirty(); }
+        });
+    }
+
+    private void devilMode(ManasSkillInstance instance, ServerPlayer p, int mode) {
+        int k = mode - devilBase(instance);
+        var c = com.newuniverse.nusmp.devil.DevilStore.peek(p);
+        if (c == null || !c.hasContract()) { SkillUtil.fail(p, SkillMsg.t("devil.no_bond", "You hold no devil contract.")); return; }
+        if (k == 2) { com.newuniverse.nusmp.devil.DevilSwitch.to(p, null); return; }
+        if (instance.onCoolDown(mode)) { SkillUtil.fail(p, SkillMsg.t("devil.cooldown", "The art is not ready.")); return; }
+        boolean combo = k == 1;
+        String hit = combo ? magic(instance).hitEffect().name() : "";
+        if (!LegacyPay.charge(instance, p, mode, com.newuniverse.nusmp.devil.dual.DualRules.cost(c.tier, combo))) return;
+        int hits = DevilArts.fire(p, c.attribute, c.tier, combo, hit, masteryFrac(instance), com.newuniverse.nusmp.skill.rules.UltimateClass.DRAGON);
+        cooldown(instance, mode, com.newuniverse.nusmp.devil.dual.DualRules.cooldown(combo));
+        if (hits > 0) { instance.addMasteryPoint(p); MasteryBoost.extra(instance, p, 1.0); }
+        instance.markDirty();
+    }
 
     @Override
     public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) {
@@ -101,7 +126,9 @@ public class GrimoireMagicSkill extends Skill {
             case BURST -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_burst", "%s Burst", m.word);
             case WARD -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_ward", "%s Ward", m.word);
             case FINISHER -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_cataclysm", "%s Cataclysm", m.word);
-            default -> devil(i) != null
+            default -> mode >= devilBase(i) && devilArts(i)
+                    ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_devil_" + (mode - devilBase(i)), new String[]{"Devil Art", "Double Art", "Switch Devil"}[Math.min(2, mode - devilBase(i))])
+                    : devil(i) != null
                     ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_union_with", "Devil Union: %s", devil(i).displayName)
                     : Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_union", "Devil Union");
         };
@@ -126,6 +153,7 @@ public class GrimoireMagicSkill extends Skill {
         double pow = power(instance) * (mastered ? 1.25 : 1.0) * NUConfig.DM_DAMAGE_MULT.get();
         double cost = costMult(instance) * NUConfig.DM_COST_MULT.get();
 
+        if (devilArts(instance) && mode >= devilBase(instance)) { devilMode(instance, player, mode); return; }
         switch (mode) {
             case BULLET -> {
                 if (!LegacyPay.charge(instance, player, mode, 300 * cost)) return;

@@ -48,10 +48,11 @@ public final class DevilSkillGrant {
         Skills skills = skillsOf(p);
         if (skills == null) return DualRules.Verdict.KEEP;
         boolean contract = DevilConfig.enabled() && c != null && c.hasContract();
-        DualRules.Verdict v = one(skills, NUSkills.DEVIL_MAGIC.getId(), NUSkills.DEVIL_MAGIC.get(), contract && DualConfig.ultimate(),
+        DualRules.Verdict v = one(skills, NUSkills.DEVIL_MAGIC.getId(), NUSkills.DEVIL_MAGIC.get(), contract && DualConfig.ultimate() && (!DevilConfig.artsInGrimoire() || has(p)),
                 "granted", "The devil's power takes shape: the Ultimate skill Devil Magic is yours.", "revoked", "The bond is gone: Devil Magic fades from you.");
         one(skills, NUSkills.DEVIL_BOND.getId(), NUSkills.DEVIL_BOND.get(), contract && DualConfig.intrinsic(),
                 "bond_granted", "The devil settles in your body: the intrinsic skill Devil Bond is yours.", "bond_revoked", "The bond is gone: Devil Bond fades from you.");
+        com.newuniverse.nusmp.skill.GrimoireMagicSkill.setDevilArts(p, contract && DevilConfig.artsInGrimoire());
         boolean awakening = contract && DevilConfig.masteryOn();                                  // Devil Awakening (docs/devil_mastery.md): the extra skill with its own mastery
         DualRules.Verdict a = one(skills, NUSkills.DEVIL_AWAKENING.getId(), NUSkills.DEVIL_AWAKENING.get(), awakening,
                 "awaken_granted", "The devil answers: the extra skill Devil Awakening is yours. Master it to wake more of its power.", "awaken_revoked", "The bond is gone: Devil Awakening fades from you.");
