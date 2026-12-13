@@ -59,6 +59,15 @@ public abstract class NUSkill extends Skill {
     @Override
     public MutableComponent getName() { return Component.translatableWithFallback(text.nameKey(), text.name()); }
 
+    /** 5.78.0: a skill that only gave getModeId showed the raw key in the Tensura menu; the name now falls back to the id's last word, spaced and capitalised. Skills that override this keep their own. */
+    @Override
+    public net.minecraft.network.chat.Component getModeName(ManasSkillInstance instance, int mode) {
+        String id = getModeId(instance, mode);
+        if (id == null) return super.getModeName(instance, mode);
+        String last = id.substring(id.lastIndexOf('.') + 1).replace('_', ' ');
+        return Component.translatableWithFallback("anime_multiverse.skill.mode." + id, last.isEmpty() ? id : Character.toUpperCase(last.charAt(0)) + last.substring(1));
+    }
+
     @Override
     public MutableComponent getSkillDescription() { return Component.translatableWithFallback(text.descriptionKey(), text.description()); }
 

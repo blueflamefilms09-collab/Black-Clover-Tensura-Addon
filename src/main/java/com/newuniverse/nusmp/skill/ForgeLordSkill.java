@@ -45,7 +45,7 @@ import java.util.List;
  */
 public class ForgeLordSkill extends NUSkill implements ISynthesisSeparation, IResearcherEnchanter, IRefining<ForgeLordSkill> {
     static final SkillText TEXT = SkillText.of("forge_lord", "Lord of the Forge",
-            "The Sage-Forge Hammer's will. Reforge items back into their parts, refine, merge and strip enchantments, engrave weapons and separate ore, as Degenerate, Godly Craftsman and Raphael do. "
+            "The Sage-Forge Hammer's will. Reforge items back into their parts, refine, engrave weapons and separate ore, as Degenerate, Godly Craftsman and Raphael do. "
                     + "Needs Forge Anvil (it takes the second Ultimate slot) and the hammer in your main hand. Enchanting modes have long cooldowns.");
 
     // Degenerate's and Godly Craftsman's defaults (see SKILLS_DIGEST.md §1.1, §2.3)
@@ -68,7 +68,7 @@ public class ForgeLordSkill extends NUSkill implements ISynthesisSeparation, IRe
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) { return ForgeRules.nextMode(mode, reverse); }
     @Override public String getModeId(ManasSkillInstance i, int mode) {
         return switch (mode) { case 0 -> "forge_lord.vault"; case 1 -> "forge_lord.reforge"; case 2 -> "forge_lord.refine";
-            case 3 -> "forge_lord.synthesis"; case 4 -> "forge_lord.engrave"; default -> "forge_lord.separate"; };
+            case 3 -> "forge_lord.engrave"; default -> "forge_lord.separate"; };
     }
 
     // ------------------------------------------------------------------ the press
@@ -84,7 +84,6 @@ public class ForgeLordSkill extends NUSkill implements ISynthesisSeparation, IRe
             case ForgeRules.VAULT -> { openSpatialStorage(p, instance); yield true; }
             case ForgeRules.REFORGE -> openReforge(p);
             case ForgeRules.REFINE -> { openRefiningMenu(p, instance); yield true; }
-            case ForgeRules.SYNTHESIS -> { openSynthesisSeparationMenu(p, instance); yield true; }
             case ForgeRules.ENGRAVE -> { IResearcherEnchanter.addSelectedEnchantments(p, net.minecraft.world.item.enchantment.ItemEnchantments.EMPTY, this, true); openEnchantingMenu(p, instance); yield true; }
             default -> separate(p, instance);
         };

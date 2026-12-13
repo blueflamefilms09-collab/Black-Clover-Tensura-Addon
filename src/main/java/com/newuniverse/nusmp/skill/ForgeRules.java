@@ -19,7 +19,8 @@ public final class ForgeRules {
     }
 
     // modes, in the order the skill cycles them
-    public static final int VAULT = 0, REFORGE = 1, REFINE = 2, SYNTHESIS = 3, ENGRAVE = 4, SEPARATE = 5, MODES = 6;
+    /** 5.78.0 (owner): Synthesis & Separation is no longer a mode of the hammer; {@link #SYNTHESIS} stays only as a retired number (99), the live modes are 0..4. */
+    public static final int VAULT = 0, REFORGE = 1, REFINE = 2, ENGRAVE = 3, SEPARATE = 4, MODES = 5, SYNTHESIS = 99;
 
     /** Base cooldown in ticks (before the class milestone x0.75). Enchanting modes are the long ones, as asked. */
     public static int cooldownTicks(int mode) {

@@ -27,6 +27,21 @@ public class MangekyoSkill extends NUSkill {
     public MangekyoSkill() { super(SkillType.UNIQUE, TEXT, false); }
 
     @Override public boolean canTick(ManasSkillInstance i, LivingEntity e) { return false; }
+
+    /** 5.78.0: the toggle shows the Mangekyo on your face (and keeps the Sharingan open while it is on). The eye abilities stay on their modes. */
+    @Override public boolean canBeToggled(ManasSkillInstance i, LivingEntity e) { return true; }
+
+    @Override
+    public void onToggleOn(ManasSkillInstance i, LivingEntity e) {
+        super.onToggleOn(i, e);
+        if (e instanceof ServerPlayer p) { p.getPersistentData().putLong(SharinganSkill.UNTIL, Long.MAX_VALUE / 2); say(p, "The Mangekyo opens."); }
+    }
+
+    @Override
+    public void onToggleOff(ManasSkillInstance i, LivingEntity e) {
+        super.onToggleOff(i, e);
+        if (e instanceof ServerPlayer p) { p.getPersistentData().putLong(SharinganSkill.UNTIL, 0L); say(p, "The Mangekyo closes."); }
+    }
     @Override public boolean onHeld(ManasSkillInstance i, LivingEntity e, int heldTicks, int mode) { return true; }
     @Override public void onRelease(ManasSkillInstance i, LivingEntity e, int heldTicks, int keyNumber, int mode) { }
     @Override public int getModes(ManasSkillInstance instance) { return 3; }

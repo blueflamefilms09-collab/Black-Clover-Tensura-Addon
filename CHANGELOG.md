@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.78.0: skill names, toggles, a real Susano'o body, a way out of Kamui, hammer cleanup
+
+**FIXED**: Sharingan, Mangekyo Sharingan, Kamui and the hammer skills (Forge Lord / Forge Anvil) showed raw code names; their names, descriptions and every mode now have lang entries, and `NUSkill` falls back to a readable mode name instead of the key.
+**NEW**: the Tensura toggle button now works on Sharingan, Mangekyo Sharingan and Kamui (Kamui toggle = Susano'o on/off). Susano'o is drawn in the world around every flagged player, first person included, at 1.9x life size, from the new `susano_body` model (105 cubes, `tools/gen_susanoo_model.py`: a script-built FALLBACK, not Blender or Blockbench). Kamui: mode 1 inside the Kamui dimension (or the 1 s rescue check) returns you to where you entered, else your respawn point.
+**REPLACED**: the hammer's Synthesis mode is removed (modes are now vault, reforge, refine, engrave, separate); the constant stays only so old tests compile. The old Susano'o player layer stays registered but is switched off while the world renderer is on (`SusanooWorld.ON`).
+**NOT DONE (still open)**: Sharingan possession indicator, in-game guide, Amaterasu / Tsukuyomi / Genjutsu / copying / Chidori, the second grimoire and its crafting menu, Sigil of Ascension 4-leaf cap, tower questions. Cost: one 5000-vertex model twice a frame per flagged player (max 8, within 64 blocks). Nothing seen in a game.
+
 ## 5.77.1: the old animated boss bar is the default again
 
 **REPLACED**: `bossbar.custom` now defaults to false, so every boss uses the old animated bar (or vanilla's). A config file that already has `custom = true` keeps it; set it to false to switch back.

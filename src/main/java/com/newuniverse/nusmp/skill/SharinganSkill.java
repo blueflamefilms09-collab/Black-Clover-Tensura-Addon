@@ -44,15 +44,42 @@ public class SharinganSkill extends NUSkill {
 
     @Override public boolean canTick(ManasSkillInstance i, LivingEntity e) { return NUConfig.SHARINGAN_TOMOE.get(); }
 
+    /** 5.78.0: the toggle button of the Tensura skill menu opens and closes the eyes (open until you switch them off or run out of energy; the timed Sharingan Eyes mode still works). */
+    @Override public boolean canBeToggled(ManasSkillInstance i, LivingEntity e) { return true; }
+
+    @Override
+    public void onToggleOn(ManasSkillInstance i, LivingEntity e) {
+        super.onToggleOn(i, e);
+        if (e instanceof ServerPlayer p) {
+            p.getPersistentData().putLong(UNTIL, Long.MAX_VALUE / 2);
+            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
+            p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
+        }
+    }
+
+    @Override
+    public void onToggleOff(ManasSkillInstance i, LivingEntity e) {
+        super.onToggleOff(i, e);
+        if (e instanceof ServerPlayer p) {
+            p.getPersistentData().putLong(UNTIL, 0L);
+            p.removeEffect(MobEffects.NIGHT_VISION);
+            p.displayClientMessage(Component.literal("Your eyes close.").withStyle(ChatFormatting.GRAY), true);
+        }
+    }
+
     /** 5.61.0: once a second while the eyes are open, 0.244 % of Aura and Magicules; off by itself when either runs dry. Skipped for the free passive. */
     @Override
     public void onTick(ManasSkillInstance i, LivingEntity e) {
         if (NUConfig.SHARINGAN_TOMOE.get() && e instanceof ServerPlayer sp && sp.tickCount % 20 == 0) syncEyes(sp, i);
+        if (e instanceof ServerPlayer tp && tp.tickCount % 20 == 0 && i.isToggled() && active(tp)) {   // 5.78.0: the toggled eyes keep their sight up
+            tp.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
+            tp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, false, false));
+        }
         if (!NUConfig.SHARINGAN_TOMOE.get() || !(e instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !active(p) || p.isCreative()) return;
         var ex = TensuraStorages.getExistenceFrom(p);
         if (ex == null) return;
         double a = ex.getAura() - SharinganRules.drain(EnergyHelper.getMaxAura(p)), m = ex.getMagicule() - SharinganRules.drain(EnergyHelper.getMaxMagicule(p));
-        if (a < 0 || m < 0) { p.getPersistentData().putLong(UNTIL, 0L); p.displayClientMessage(Component.literal("Your eyes close: out of energy.").withStyle(ChatFormatting.RED), true); return; }
+        if (a < 0 || m < 0) { p.getPersistentData().putLong(UNTIL, 0L); if (i.isToggled()) { i.setToggled(false); i.markDirty(); } p.displayClientMessage(Component.literal("Your eyes close: out of energy.").withStyle(ChatFormatting.RED), true); return; }
         ex.setAura(a);
         ex.setMagicule(m);
         ex.markDirty();
@@ -74,6 +101,14 @@ public class SharinganSkill extends NUSkill {
             p.getPersistentData().putInt(EYES_SENT, state);
             SharinganNet.send(p, state);
         }
+    }
+
+    /** 5.78.0: tells the viewers at once that the Susano'o stands or has gone (the once-a-second sync would show it up to a second late, or never if this skill is not ticking). */
+    static void pushSusanoo(ServerPlayer p, boolean up) {
+        int base = p.getPersistentData().contains(EYES_SENT) ? p.getPersistentData().getInt(EYES_SENT) & 15 : 0;
+        int state = base | (up ? 16 : 0);
+        p.getPersistentData().putInt(EYES_SENT, state);
+        SharinganNet.send(p, state);
     }
 
     static int stage(ManasSkillInstance i, ServerPlayer p) { return SharinganRules.stage(masteryFrac(i), i.isMastered(p)); }

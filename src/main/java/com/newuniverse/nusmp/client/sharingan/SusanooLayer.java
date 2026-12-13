@@ -101,7 +101,7 @@ public final class SusanooLayer extends RenderLayer<AbstractClientPlayer, Player
 
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float limbSwing, float limbSwingAmount, float partial, float age, float netHeadYaw, float headPitch) {
-        if (!SharinganEyeLayer.susanoo(p.getId()) || p.isInvisible() || p.isSpectator()) return;
+        if (SusanooWorld.ON || !SharinganEyeLayer.susanoo(p.getId()) || p.isInvisible() || p.isSpectator()) return;
         Minecraft mc = Minecraft.getInstance();
         if (p != mc.player && mc.getEntityRenderDispatcher().distanceToSqr(p) > FAR2) return;
         long t0 = PerfProbe.begin();

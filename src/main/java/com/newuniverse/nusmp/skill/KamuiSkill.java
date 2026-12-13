@@ -60,6 +60,24 @@ public class KamuiSkill extends NUSkill {
     @Override public void onRelease(ManasSkillInstance i, LivingEntity e, int heldTicks, int keyNumber, int mode) { }
     @Override public boolean canTick(ManasSkillInstance i, LivingEntity e) { return true; }
 
+    /** 5.78.0: the toggle button of the Tensura skill menu raises and lowers the Susano'o (raising it costs what the Susano'o mode costs). */
+    @Override public boolean canBeToggled(ManasSkillInstance i, LivingEntity e) { return true; }
+
+    @Override
+    public void onToggleOn(ManasSkillInstance i, LivingEntity e) {
+        super.onToggleOn(i, e);
+        if (!(e instanceof ServerPlayer p) || sus(p)) return;
+        if (severed(p) || i.onCoolDown(4) || !pay(i, p, 4, COST[4])) { i.setToggled(false); i.markDirty(); return; }
+        susanoo(p);
+        cooldown(i, 4, REST[4] / 2);
+    }
+
+    @Override
+    public void onToggleOff(ManasSkillInstance i, LivingEntity e) {
+        super.onToggleOff(i, e);
+        if (e instanceof ServerPlayer p && sus(p)) { p.getPersistentData().putLong(SUS_UNTIL, 0L); SharinganSkill.pushSusanoo(p, false); say(p, "The Susano'o fades."); }
+    }
+
     // ------------------------------------------------------------------ state
     static long now(ServerPlayer p) { return p.serverLevel().getGameTime(); }
     static boolean sus(ServerPlayer p) { return now(p) < p.getPersistentData().getLong(SUS_UNTIL); }
@@ -73,6 +91,7 @@ public class KamuiSkill extends NUSkill {
     public void onTick(ManasSkillInstance i, LivingEntity e) {
         if (!(e instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         boolean on = sus(p);
+        if (!on && i.isToggled()) { i.setToggled(false); i.markDirty(); SharinganSkill.pushSusanoo(p, false); }       // 5.78.0: the Susano'o ran out: the toggle goes off with it
         if (on) {
             VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SHADOW_UNITE, p, p.position().add(0, 1, 0), 0xFF40E0D0, 24, 3.5f);
             if (!p.isCreative() && !p.getAbilities().mayfly) { p.getAbilities().mayfly = true; p.onUpdateAbilities(); p.getPersistentData().putBoolean(FLY, true); }
@@ -97,6 +116,7 @@ public class KamuiSkill extends NUSkill {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive() || !NUConfig.SHARINGAN_TOMOE.get()) return;
         int m = Math.floorMod(mode, IDS.length);
         if (severed(p)) { say(p, "Your space is severed: Kamui will not answer."); return; }
+        if (m == 0 && p.level().dimension().equals(KAMUI)) { leave(p); return; }                  // 5.78.0: the vortex inside the Kamui dimension is the way out, free of cost
         if (m >= 5 && !sus(p)) { say(p, "Raise the Susano'o first."); return; }
         if (i.onCoolDown(m)) { say(p, "Your eyes are tired (" + i.getCoolDown(m) + "s)."); return; }
         if (!pay(i, p, m, COST[m])) return;
@@ -136,6 +156,25 @@ public class KamuiSkill extends NUSkill {
 
     static void send(Entity e, ServerLevel to, Vec3 at) { e.teleportTo(to, at.x, at.y, at.z, java.util.Set.of(), e.getYRot(), e.getXRot()); }
 
+    static final String RETURN = "anime_multiverse_kamui_return";
+
+    /** 5.78.0: back from the Kamui dimension to where you were taken from (saved in the player's data, so it survives a restart), else to the respawn point. */
+    static void leave(ServerPlayer p) {
+        var d = p.getPersistentData();
+        var pl = PULLED.remove(p.getUUID());
+        ServerLevel to = null; Vec3 at = null;
+        if (pl != null) { to = p.getServer().getLevel(pl.dim()); at = pl.pos(); }
+        else if (d.contains(RETURN)) {
+            var t = d.getCompound(RETURN);
+            to = p.getServer().getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse(t.getString("dim"))));
+            at = new Vec3(t.getDouble("x"), t.getDouble("y"), t.getDouble("z"));
+        }
+        if (to == null || at == null) { to = p.getServer().overworld(); var sp = p.getRespawnPosition(); at = sp != null ? Vec3.atBottomCenterOf(sp) : Vec3.atBottomCenterOf(to.getSharedSpawnPos()); }
+        d.remove(RETURN);
+        send(p, to, at);
+        say(p, "You step out of the Kamui dimension.");
+    }
+
     private boolean vortex(ServerPlayer p) {
         ServerLevel k = kamui(p);
         if (k == null) { say(p, "The Kamui dimension is not loaded."); return false; }
@@ -147,6 +186,11 @@ public class KamuiSkill extends NUSkill {
         for (Entity e : take) {
             if (PULLED.size() >= MAX_TRACKED && !PULLED.containsKey(e.getUUID())) continue;
             PULLED.put(e.getUUID(), new Pulled(e.level().dimension(), e.position(), now(p) + PULL_TICKS));
+            if (e instanceof ServerPlayer sp) {
+                var t = new net.minecraft.nbt.CompoundTag();
+                t.putString("dim", e.level().dimension().location().toString()); t.putDouble("x", e.getX()); t.putDouble("y", e.getY()); t.putDouble("z", e.getZ());
+                sp.getPersistentData().put(RETURN, t);
+            }
             send(e, k, new Vec3(e == p ? 0.5 : (n % 5 - 2) * 2 + 0.5, 64, e == p ? 0.5 : 3 + n / 5 * 2 + 0.5));
             n++;
         }
@@ -167,6 +211,13 @@ public class KamuiSkill extends NUSkill {
             if (e != null) { ServerLevel to = s.getLevel(en.getValue().dim()); if (to != null) send(e, to, en.getValue().pos()); }
             it.remove();
         }
+    }
+
+    /** 5.78.0: a player left in the Kamui dimension with no pull on record (a restart lost the map, or the pull ended while they were offline) is sent home within a second. */
+    static void rescue(net.minecraft.server.MinecraftServer s) {
+        ServerLevel k = s.getLevel(KAMUI);
+        if (k == null) return;
+        for (ServerPlayer p : k.players()) if (!PULLED.containsKey(p.getUUID()) && !p.isCreative() && !p.isSpectator()) leave(p);
     }
 
     // ------------------------------------------------------------------ portal, severance, step
@@ -233,6 +284,7 @@ public class KamuiSkill extends NUSkill {
         }
         VfxSpawn.send(p.serverLevel(), VfxShape.WIND_RING, p.position().add(0, 0.5, 0), p.position().add(0, 1, 0), 0xFF40E0D0, 20, 3f);
         FeelNet.impact(p.serverLevel(), p.position(), 2.0f, 14, 6f);
+        SharinganSkill.pushSusanoo(p, true);
         say(p, "Susano'o!");
         return true;
     }
@@ -306,7 +358,7 @@ public class KamuiSkill extends NUSkill {
 
     // ------------------------------------------------------------------ the twin-blade string and housekeeping
     public static void register(IEventBus bus) {
-        bus.addListener((ServerTickEvent.Post e) -> { if (e.getServer().getTickCount() % 20 == 0) tickPulled(e.getServer()); });
+        bus.addListener((ServerTickEvent.Post e) -> { if (e.getServer().getTickCount() % 20 == 0) { tickPulled(e.getServer()); rescue(e.getServer()); } });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) { var pl = PULLED.remove(p.getUUID()); if (pl != null && p.getServer() != null) { ServerLevel to = p.getServer().getLevel(pl.dim()); if (to != null) send(p, to, pl.pos()); } } });
         bus.addListener((LivingDamageEvent.Post e) -> {
             if (!(e.getSource().getEntity() instanceof ServerPlayer p) || !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK) || !sus(p)) return;
