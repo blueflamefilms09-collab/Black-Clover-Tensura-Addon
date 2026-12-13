@@ -3,6 +3,10 @@ package com.newuniverse.nusmp.skill;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.manascore.skill.api.Skills;
+import com.newuniverse.nusmp.NUConfig;
+import com.newuniverse.nusmp.skill.rules.SharinganRules;
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.util.EnergyHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -20,8 +24,9 @@ import io.github.manasmods.manascore.network.api.util.Changeable;
 public class SharinganSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("sharingan", "Sharingan",
             "Unique. Torn from Kakashi's eye. Modes: Sharingan Eyes (30 seconds of night vision, speed and a one-in-five chance to read and dodge a blow; 90 second rest) and Read. It can one day evolve into the Rinnegan.");
-    private static final String[] IDS = {"eyes", "read"};
-    private static final String[] NAMES = {"Sharingan Eyes", "Read"};
+    private static final String[] IDS = {"eyes", "read", "passive"};
+    private static final String[] NAMES = {"Sharingan Eyes", "Read", "3-Tomoe Passive"};
+    static final String PASSIVE = "anime_multiverse_sharingan_passive";
     static final String UNTIL = "anime_multiverse_sharingan_until";
     public static final int EYES_TICKS = 600, REST_TICKS = 1800;
     public static final double DODGE = 0.2;
@@ -36,13 +41,35 @@ public class SharinganSkill extends NUSkill {
 
     @Override public Component getModeName(ManasSkillInstance instance, int mode) { return SkillMsg.mode("sharingan." + IDS[Math.floorMod(mode, IDS.length)], NAMES[Math.floorMod(mode, IDS.length)]); }
 
-    @Override public boolean canTick(ManasSkillInstance i, LivingEntity e) { return false; }
+    @Override public boolean canTick(ManasSkillInstance i, LivingEntity e) { return NUConfig.SHARINGAN_TOMOE.get(); }
+
+    /** 5.61.0: once a second while the eyes are open, 0.244 % of Aura and Magicules; off by itself when either runs dry. Skipped for the free passive. */
+    @Override
+    public void onTick(ManasSkillInstance i, LivingEntity e) {
+        if (!NUConfig.SHARINGAN_TOMOE.get() || !(e instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !active(p) || p.isCreative()) return;
+        var ex = TensuraStorages.getExistenceFrom(p);
+        if (ex == null) return;
+        double a = ex.getAura() - SharinganRules.drain(EnergyHelper.getMaxAura(p)), m = ex.getMagicule() - SharinganRules.drain(EnergyHelper.getMaxMagicule(p));
+        if (a < 0 || m < 0) { p.getPersistentData().putLong(UNTIL, 0L); p.displayClientMessage(Component.literal("Your eyes close: out of energy.").withStyle(ChatFormatting.RED), true); return; }
+        ex.setAura(a);
+        ex.setMagicule(m);
+        ex.markDirty();
+    }
+
+    static int stage(ManasSkillInstance i, ServerPlayer p) { return SharinganRules.stage(masteryFrac(i), i.isMastered(p)); }
 
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int key, int mode) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
+        if (Math.floorMod(mode, IDS.length) == 2) {
+            if (!NUConfig.SHARINGAN_TOMOE.get() || stage(instance, p) < 3) { p.displayClientMessage(Component.literal("Master the Sharingan to 3-Tomoe first.").withStyle(ChatFormatting.RED), true); return; }
+            boolean on = !p.getPersistentData().getBoolean(PASSIVE);
+            p.getPersistentData().putBoolean(PASSIVE, on);
+            p.displayClientMessage(Component.literal("3-Tomoe passive: " + (on ? "ON (2-Tomoe, free)" : "OFF")).withStyle(ChatFormatting.DARK_RED), true);
+            return;
+        }
         if (Math.floorMod(mode, IDS.length) == 1) {
-            p.displayClientMessage(Component.literal("Sharingan: " + (active(p) ? "your eyes are open." : "your eyes are closed.") + " First stage. Its evolution is the Rinnegan.").withStyle(ChatFormatting.RED), true);
+            p.displayClientMessage(Component.literal("Sharingan: " + (active(p) ? "your eyes are open." : "your eyes are closed.") + " " + stage(instance, p) + "-Tomoe.").withStyle(ChatFormatting.RED), true);
             return;
         }
         if (instance.onCoolDown(0)) { p.displayClientMessage(Component.literal("Your eyes are tired (" + instance.getCoolDown(0) + "s).").withStyle(ChatFormatting.RED), true); return; }
@@ -63,8 +90,16 @@ public class SharinganSkill extends NUSkill {
     /** While the eyes are open one blow in five (a melee hit or an arrow) is read and dodged. */
     @Override
     public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) {
-        if (!(owner instanceof ServerPlayer p) || !active(p) || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
-        if ((source.getDirectEntity() instanceof LivingEntity || source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE)) && p.getRandom().nextDouble() < DODGE) amount.set(0f);
+        if (!(owner instanceof ServerPlayer p) || !(active(p) || (NUConfig.SHARINGAN_TOMOE.get() && p.getPersistentData().getBoolean(PASSIVE) && stage(i, p) >= 3)) || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
+        if (!(source.getDirectEntity() instanceof LivingEntity || source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE))) return true;
+        double chance = DODGE;
+        if (NUConfig.SHARINGAN_TOMOE.get()) {
+            int st = SharinganRules.effectiveStage(stage(i, p), active(p), true);
+            chance = SharinganRules.dodge(st);
+            if (p.getRandom().nextDouble() < chance) { amount.set(0f); grow(i, p, SharinganRules.masteryGain(st) * 4.0); }
+            return true;
+        }
+        if (p.getRandom().nextDouble() < chance) amount.set(0f);
         return true;
     }
 

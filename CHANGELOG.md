@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.61.0 - Sharingan tomoe stages (stage 1 of the Sharingan spec)
+
+NEW
+- The Sharingan now grows with its mastery: 1-Tomoe (20 % dodge, +15 % mastery gain), 2-Tomoe from 40 % mastery (25 %, +20 %), mastered 3-Tomoe (50 %, +25 %). Each dodged blow trains it.
+- Open eyes drain 0.244 % of your Aura and Magicules per second and close by themselves when either runs dry.
+- A third mode, "3-Tomoe Passive" (needs the mastered Sharingan): a toggle that keeps the 2-Tomoe dodge and mastery gain on for free, eyes closed, no drain.
+- Setting `sharinganTomoe` (server, default true); false = the old flat 20 % dodge without drain. Pure test `SharinganRulesTest`.
+REPLACED: the old flat 20 % dodge number (kept behind the setting). KEPT: the eyes mode (30 s, 90 s rest), Read, the Kakashi eye-rip grant.
+NOT YET BUILT (next stages): Take Their Eyes, Mangekyo Sharingan (left/right eye, Kamui), Mastered Mangekyo (Kamui vortex/portal/severance, Susano'o), the eye textures and emissive overlay (need art tools that cannot run here).
+COST: one tick check per Sharingan owner (a cheap return unless a second has passed and the eyes are open), one existence read and write per second per open-eyed player; no packets, no entities.
+CAVEATS: not seen in a game; 40 % for 2-Tomoe is my choice (the spec gave no threshold); the 0.244 % drain also applies in the boss fights.
+
 ## 5.60.0 - Beast Will slot (a relics slot for passive Beast Wills)
 
 NEW
