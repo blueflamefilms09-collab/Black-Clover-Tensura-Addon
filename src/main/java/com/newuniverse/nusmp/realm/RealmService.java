@@ -139,11 +139,16 @@ public final class RealmService {
     private static void tears(ServerLevel ow, RealmData d, long now) {
         double hint2 = (double) RealmRules.HINT_RADIUS * RealmRules.HINT_RADIUS;
         List<ServerPlayer> players = ow.players();
+        java.util.Map<ServerPlayer, List<RealmTearNet.Entry>> sightOf = new java.util.HashMap<>();
         for (RealmData.Tear t : new ArrayList<>(d.tears)) {
             Realm r = Realm.byId(t.realm());
             if (r == null) continue;
             boolean seen = false;
             for (ServerPlayer p : players) {
+                if (!p.isSpectator() && p.isAlive()) {   // 5.76.0: the rift is drawn by the client; collect this tear for each player within sight
+                    double sx = p.getX() - t.x(), sz = p.getZ() - t.z();
+                    if (sx * sx + sz * sz <= SIGHT2) sightOf.computeIfAbsent(p, k -> new ArrayList<>()).add(new RealmTearNet.Entry(r.ordinal(), (float) t.x(), (float) t.y(), (float) t.z(), t.gate(), (int) Math.max(0, t.expires() - now)));
+                }
                 if (p.isSpectator() || !p.isAlive()) continue;
                 double dx = p.getX() - t.x(), dz = p.getZ() - t.z(), dy = p.getY() - t.y();
                 double h2 = dx * dx + dz * dz;
@@ -152,7 +157,10 @@ public final class RealmService {
             }
             if (seen) burst(ow, t, r);
         }
+        sightOf.forEach(RealmTearNet::send);
     }
+
+    private static final double SIGHT2 = 80.0 * 80.0;
 
     private static boolean ready(ServerPlayer p, long now) {
         Long at = CROSSED.get(p.getUUID());

@@ -118,6 +118,7 @@ public final class DevilClient {
         modBus.addListener(DevilModels::register);
         modBus.addListener(WegLayer::add);
         com.newuniverse.nusmp.client.sharingan.FeelClient.init(modBus);
+        com.newuniverse.nusmp.client.realm.RealmTearClient.init(modBus);                        // 5.76.0: realm tears as rifts
         com.newuniverse.nusmp.client.sharingan.SusanooLayer.init(modBus);
         com.newuniverse.nusmp.client.sharingan.SharinganEyeLayer.init(modBus);                 // 5.69.0: Sharingan eyes on the face
         modBus.addListener(DevilFormLayer::add);

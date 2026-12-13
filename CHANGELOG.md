@@ -1,5 +1,21 @@
 # Changelog
 
+## 5.76.0: the Witch Queen wears her new model, realm tears are real rifts
+
+**NEW**
+- Realm tears and gates (Witches' Forest, Hidden Sea Temple) are drawn as real rifts, like the dungeon rifts: jagged slit, nebula core with parallax, rim, forking strands and drifting shards. Violet over forest green for the Witches' Forest, aqua over deep blue for the Sea Temple. Server sends the tears within 80 blocks once a second (`RealmTearNet`), the client draws them (`client/realm/RealmTearClient`).
+- Look `witch_queen` in `abyssal/looks.json` (the `arc_witch_queen` model: geo, animations and glow texture copied to `abyssal_witch_queen_p1..p3`); test `RealmTearNetTest`.
+
+**REPLACED**
+- The Witch Queen boss profile names look `witch_queen` instead of `lich`.
+
+**KEPT**
+- The `lich` look, the spark bursts of the tears, every tear rule and setting; the dungeon rift drawing is the same code now shared (`MegaRiftRenderer.draw`).
+
+**Cost**: at most 24 tears per server, one packet per player per second only while a tear is within 80 blocks (about 25 bytes per tear); client draw is the rift renderer's budget (1536 vertices a tear at full detail, nothing past 84 blocks).
+
+**Caveats**: the portals use the dungeon rift textures tinted by realm, not bespoke anime art; the Queen's three phases share one model (captions differ). Nothing here has been seen in a game.
+
 ## 5.75.0 - Designs for the witches and the Witch Queen
 
 NEW: real character models (art kit, tools/arc/char_*.py) for the Witches' Forest folk, who had only the plain villager body: Elder Witch, Herb Witch, Broom Witch, Young Witch, Akimo, Elvira Aguirre, Samantha Kravitz, Dominante Code. The village NPC renderer picks `arc_<id>` models by character id, so they appear without code. Each has its own face, hair, outfit, hat or veil and prop (staff, wand, hammer, orb, grimoire), glow colour and clips.

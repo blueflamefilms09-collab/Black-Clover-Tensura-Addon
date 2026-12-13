@@ -97,7 +97,7 @@ queen = {
     "legendary_actions": [{"id": "mind_blast", "cost": 1}, {"id": "vampiric_bite", "cost": 1}, {"id": "dragon_breath", "cost": 2}],
     "lair_actions": ["necrotic_mist", "tremor"],
     "anti_magic_aura": False, "frightful_aura": True, "absorb_magic": False, "mythic": True, "execution": False,
-    "breath": "poison", "reflective": False, "look": "lich",
+    "breath": "poison", "reflective": False, "look": "witch_queen",
     "mega": {
         "damage": 1.3, "scale": 1.1,
         "intro": "The cauldrons stop boiling. Something old looks up from the throne and smiles with too many teeth.",

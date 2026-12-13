@@ -49,22 +49,29 @@ public final class MegaRiftRenderer {
     public static void render(BlockEntityRenderDispatcher dispatcher, DimensionalRiftBlockEntity be, float partial, PoseStack pose, MultiBufferSource buffers) {
         float open = RiftRules.openness(be.age(), be.left());
         if (open <= 0.02f || dispatcher == null || dispatcher.camera == null) return;
-        Camera camera = dispatcher.camera;
-        Vec3 cp = camera.getPosition();
-        double wx = cp.x - (be.getBlockPos().getX() + 0.5), wy = cp.y - (be.getBlockPos().getY() + TearGeometry.CENTRE_Y), wz = cp.z - (be.getBlockPos().getZ() + 0.5);
+        Vec3 cp = dispatcher.camera.getPosition();
+        pose.pushPose();
+        pose.translate(0.5, 0.0, 0.5);
+        draw(cp, be.getBlockPos().getX() + 0.5, be.getBlockPos().getY(), be.getBlockPos().getZ() + 0.5, be.seed(), be.age() + partial, open, be.accent(), be.sky(), pose, buffers);
+        pose.popPose();
+    }
+
+    /**
+     * 5.76.0: the drawing itself, split out of {@link #render} so a tear that is not a block entity (the realm tears of the Witches' Forest and the Sea Temple, {@code RealmTearClient}) is drawn by exactly the
+     * same code. {@code pose} must stand on the middle of the tear's floor; (cx, floorY, cz) are that point in the world, {@code t} the age in ticks with the partial tick, {@code open} the opening 0..1.
+     */
+    public static void draw(Vec3 cp, double cx, double floorY, double cz, long seed, float t, float open, int accent, int sky, PoseStack pose, MultiBufferSource buffers) {
+        double wx = cp.x - cx, wy = cp.y - (floorY + TearGeometry.CENTRE_Y), wz = cp.z - cz;
         int lod = TearGeometry.lod(wx * wx + wy * wy + wz * wz);
         if (lod == TearGeometry.NONE) return;
-        TearGeometry g = TearGeometry.of(be.seed());
-        float t = be.age() + partial;
-        int accent = be.accent(), sky = be.sky();
+        TearGeometry g = TearGeometry.of(seed);
         float ar = (accent >> 16 & 255) / 255f, ag = (accent >> 8 & 255) / 255f, ab = (accent & 255) / 255f;
         float sr = (sky >> 16 & 255) / 255f, sg = (sky >> 8 & 255) / 255f, sb = (sky & 255) / 255f;
-        float flicker = 0.9f + 0.1f * (float) Math.sin(t * 1.9f) + 0.05f * TearGeometry.hash(be.seed(), (int) (t * 0.5f), 1);
+        float flicker = 0.9f + 0.1f * (float) Math.sin(t * 1.9f) + 0.05f * TearGeometry.hash(seed, (int) (t * 0.5f), 1);
         float scale = open * (1f + 0.025f * (float) Math.sin(t * 0.37f));
         int tick2 = (int) (t * 0.5f);
 
         pose.pushPose();
-        pose.translate(0.5, 0.0, 0.5);
 
         // (1) the soft glow behind, a camera-facing quad
         pose.pushPose();
@@ -75,7 +82,7 @@ public final class MegaRiftRenderer {
 
         int planes = TearGeometry.planes(lod);
         for (int p = 0; p < planes; p++) {
-            float deg = yaw(be.seed()) + 90f * p;
+            float deg = yaw(seed) + 90f * p;
             double rad = Math.toRadians(deg), cos = Math.cos(rad), sin = Math.sin(rad);
             float lx = (float) (wx * cos - wz * sin), lz = (float) (wx * sin + wz * cos), ly = (float) wy + TearGeometry.CENTRE_Y;     // the camera in the plane's own frame (x across, y up from the floor, z out of the plane)
             float alz = Math.max(1.0f, Math.abs(lz));
@@ -98,7 +105,7 @@ public final class MegaRiftRenderer {
             pose.popPose();
         }
         // 1.107.0: reality shards drifting round the fracture (RealityShards: budgeted by the same level of detail, no allocation)
-        RealityShards.render(pose, buffers, be.seed(), t, 0f, TearGeometry.CENTRE_Y * scale, 0f, TearGeometry.RX * scale, TearGeometry.RY * scale, Math.min(1f, ar * 0.6f + 0.4f), Math.min(1f, ag * 0.6f + 0.4f), Math.min(1f, ab * 0.6f + 0.4f), open * flicker, wx * wx + wy * wy + wz * wz);
+        RealityShards.render(pose, buffers, seed, t, 0f, TearGeometry.CENTRE_Y * scale, 0f, TearGeometry.RX * scale, TearGeometry.RY * scale, Math.min(1f, ar * 0.6f + 0.4f), Math.min(1f, ag * 0.6f + 0.4f), Math.min(1f, ab * 0.6f + 0.4f), open * flicker, wx * wx + wy * wy + wz * wz);
         pose.popPose();
     }
 

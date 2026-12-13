@@ -2663,6 +2663,41 @@
     1.0
    ],
    "cubes": 103
+  },
+  "witch_queen": {
+   "name": "The Witch Queen",
+   "kind": "geo",
+   "height": 2.2,
+   "walk_cycle": 1.4,
+   "run_cycle": 2.4,
+   "shadow": 0.7,
+   "grow_xz": 2.2,
+   "grow_up": 1.6,
+   "boost": 1.0,
+   "glow": "#c070ff",
+   "dust": false,
+   "lift": 0.0,
+   "animation": "witch_queen",
+   "phases": [
+    {
+     "model": "witch_queen_p1",
+     "caption": ""
+    },
+    {
+     "model": "witch_queen_p2",
+     "caption": "The forest wakes around the Queen and the cauldrons burn violet."
+    },
+    {
+     "model": "witch_queen_p3",
+     "caption": "The mask slips. The Queen shows the face she has hidden for a hundred years."
+    }
+   ],
+   "glow_level": [
+    0.7,
+    0.9,
+    1.0
+   ],
+   "cubes": 66
   }
  },
  "theme_defaults": {
