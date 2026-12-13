@@ -613,7 +613,20 @@ public class ZagredBoss extends ArcBoss implements DaemonMaster {
         if (fightActive() && !transforming()) {
             swapTarget(sl, t);
             statusLine(sl, t);
+            aura(sl);
         }
+    }
+
+    /** 5.57.0: the written aura (looks only, setting zagredAura). One to three small effect packets per three seconds, sent to nearby players by VfxSpawn. */
+    private void aura(ServerLevel sl) {
+        boolean on;
+        try { on = com.newuniverse.nusmp.NUConfig.ZAGRED_AURA.get(); } catch (RuntimeException notLoaded) { on = true; }
+        if (!on || tickCount % 60 != 0) return;
+        int act = ZagredMath.act(power());
+        int argb = gatesOpen() ? ZagredFx.RED : act >= 4 ? ZagredFx.INDIGO | 0x00404040 : ZagredFx.PALE;
+        VfxSpawn.sendFollowing(sl, VfxShape.KOTO_AURA, this, position(), argb, 70, 1.2f + 0.25f * act);
+        ZagredFx.ring(sl, position(), 2.5f + act * 0.8f, 60, argb);
+        if (act >= 3) ZagredFx.corrupt(sl, position(), 4f + act, 70, argb);
     }
 
     /** From the Judge on he turns on whoever has hurt him most, so no one can hold his eyes forever and no one can hide behind a tank. */

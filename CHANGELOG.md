@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.57.0 - Zagred's written aura (first pass of "make the boss better")
+
+NEW
+- While Zagred fights he wears a living aura of written words: a following word halo plus a glyph ring under him that grow with his act (pale at the Reader/Speaker, indigo at the Author, red at the Gates), and from the Judge on text rises from the floor around him. Reuses the boss's own effect shapes; setting `zagredAura` (default on) turns it off. Looks only: no damage, moves or stats changed.
+KEPT: all 14 moves, the AI, the numbers and every old effect. COST: one to three effect packets per three seconds to nearby players only, no tick scan. CAVEATS: not seen in a game; this is a first pass. NOT built: new moves/Words, a new model or texture (needs Blender/Blockbench, which cannot run here), new magic. Those need your pick; see the proposal in the hand-over message.
+
 ## 5.56.0 - /devil pack (read-only listing)
 
 NEW
