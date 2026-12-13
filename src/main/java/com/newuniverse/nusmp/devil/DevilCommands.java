@@ -47,6 +47,8 @@ public final class DevilCommands {
                 .then(Commands.literal("status").executes(c -> status(c, c.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player()).requires(s -> s.hasPermission(2)).executes(c -> status(c, EntityArgument.getPlayer(c, "player")))))
                 .then(Commands.literal("worlds").executes(c -> worlds(c)))
+                .then(Commands.literal("pack").executes(c -> pack(c, null))                                                              // 5.56.0: the 65-devil pack, read-only
+                        .then(Commands.argument("devil", StringArgumentType.word()).executes(c -> pack(c, StringArgumentType.getString(c, "devil")))))
                 .then(Commands.literal("world").then(Commands.argument("world", StringArgumentType.word()).suggests(WORLDS).executes(c -> world(c, StringArgumentType.getString(c, "world")))))
                 .then(Commands.literal("call").then(Commands.argument("devil", StringArgumentType.word()).suggests(DEVILS).executes(c -> call(c, StringArgumentType.getString(c, "devil")))))
                 .then(Commands.literal("duel").then(Commands.argument("holder", EntityArgument.player())
@@ -266,5 +268,24 @@ public final class DevilCommands {
         DevilContracts.applySacrifices(p, d);
         DevilContracts.syncNow(p, d);
         return say(c, "The devil contract of " + p.getName().getString() + " was cleared.");
+    }
+
+    /** 5.56.0: lists the devil pack by rank, or one devil's arts. Read-only; at most about 80 short lines per call. */
+    private static int pack(CommandContext<CommandSourceStack> c, String id) {
+        var pack = com.newuniverse.nusmp.devil.pack.DevilPack.get();
+        if (id == null) {
+            for (String rank : new String[]{"supreme", "high", "mid", "low"}) {
+                var names = pack.all().stream().filter(e -> e.rank().equals(rank)).map(e -> e.id()).toList();
+                c.getSource().sendSuccess(() -> Component.literal(rank + " (" + names.size() + "): " + String.join(", ", names)), false);
+            }
+            return pack.size();
+        }
+        var e = pack.get(id);
+        if (e == null) { c.getSource().sendFailure(Component.literal("No such devil in the pack: " + id)); return 0; }
+        c.getSource().sendSuccess(() -> Component.literal(e.name() + " (" + e.series() + ", " + e.rank() + ", " + e.capacityPoints() + " pt) - " + e.magicName()
+                + (e.buffStat().isEmpty() ? "" : " | own magic +" + Math.round(e.buffPercent() * 100) + "% " + e.buffStat())), false);
+        for (var a : e.arts()) c.getSource().sendSuccess(() -> Component.literal(" - " + a.name() + " [" + a.type() + ", " + a.cooldownSeconds() + "s]"), false);
+        if (e.ultimate() != null) c.getSource().sendSuccess(() -> Component.literal(" * " + e.ultimate().name() + " [ultimate]"), false);
+        return e.arts().size();
     }
 }

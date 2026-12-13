@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.56.0 - /devil pack (read-only listing)
+
+NEW
+- `/devil pack` lists the 65 pack devils by rank; `/devil pack <id>` shows one devil's magic, own-magic buff, arts and ultimate. Anyone may use it; it changes nothing.
+KEPT: everything else, including the 26-devil roster and all ids. COST: one command call prints at most ~80 lines; no tick work, no packets. CAVEATS: not seen in a game; roster rank alignment (Liebe, Megicula ...) is still NOT done and is the next release.
+
 ## 5.55.0 - Devil pack loader (data only)
 
 NEW
