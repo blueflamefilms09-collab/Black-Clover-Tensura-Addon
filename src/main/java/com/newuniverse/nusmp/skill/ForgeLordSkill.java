@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.NUConfig;
+import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import dev.architectury.networking.NetworkManager;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;

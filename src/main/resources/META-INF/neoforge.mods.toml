@@ -56,3 +56,6 @@ side="BOTH"
 
 [[mixins]]
 config="anime_multiverse.mixins.json"
+
+[[accessTransformers]]
+file = "META-INF/accesstransformer.cfg"
