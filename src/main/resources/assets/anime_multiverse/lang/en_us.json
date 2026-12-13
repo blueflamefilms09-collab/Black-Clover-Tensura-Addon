@@ -20950,5 +20950,14 @@
   "item.anime_multiverse.sage_forge_hammer": "Sage-Forge Hammer",
   "item.anime_multiverse.sage_forge_hammer.desc": "Forged when a Sage's analysis circle was struck into a smith's anvil, the hammer remembers every recipe it has broken and every enchantment it has weighed. One face carries a sage-blue circle, the other an ember ring around a gold spiral. Use: Forge Strike.",
   "item.anime_multiverse.sage_forge_hammer.card": "God Grade hammer (227.5 damage, 1 attack a second). One of one: the world holds a single copy. Needs attunement.\nWhile held: +0.5 knockback resistance, +4 armour.\nForge Strike (use; cooldown 15 s, 3% magicules): The hammer comes down: every foe within 5 blocks takes a heavy blow and is marked with a glow for 5 seconds.\nTensura engravings: crushing, sturdy, magic weapon, barrier piercing.",
-  "curios.identifier.beast_will": "Beast Will"
+  "curios.identifier.beast_will": "Beast Will",
+  "tensura.skill.mode.forge_lord.vault": "Forge Vault",
+  "tensura.skill.mode.forge_lord.reforge": "Reforge",
+  "tensura.skill.mode.forge_lord.refine": "Refine",
+  "tensura.skill.mode.forge_lord.synthesis": "Synthesis & Separation",
+  "tensura.skill.mode.forge_lord.engrave": "Engrave",
+  "tensura.skill.mode.forge_lord.separate": "Separate",
+  "anime_multiverse.forge.bound": "The Sage-Forge Hammer binds itself to you.",
+  "anime_multiverse.forge.granted": "The hammer's will is yours: Lord of the Forge.",
+  "anime_multiverse.forge.anvil": "Forge Anvil takes your second Ultimate slot."
 }

@@ -73,7 +73,8 @@ public final class NUConfig {
     // 1.99.0: the armour policy (book.ArmourPolicy): how strong the worn armours and forms are and what they cost
     public static final ModConfigSpec.DoubleValue ARMOUR_UPKEEP_SCALE, ARMOUR_BONUS_SCALE, DIVE_ABSORB_SCALE;
     public static final ModConfigSpec.IntValue DEVIL_FORM_LIMIT_SECONDS, DEVIL_FORM_AFTERMATH_SECONDS;
-    public static final ModConfigSpec.BooleanValue ZAGRED_BOSS_ENABLED, KOTODAMA_BOSS_REWARD, ZAGRED_AURA, SAGE_HAMMER_CRAFTABLE, SHARINGAN_TOMOE;   // 0.47
+    public static final ModConfigSpec.BooleanValue ZAGRED_BOSS_ENABLED, KOTODAMA_BOSS_REWARD, ZAGRED_AURA, SAGE_HAMMER_CRAFTABLE, SHARINGAN_TOMOE, FORGE_SKILLS;
+    public static ModConfigSpec.DoubleValue FORGE_COOLDOWN_SCALE;   // 0.47
     public static final ModConfigSpec.BooleanValue ANTI_MAGIC_EVENT_ONLY;                       // 0.48
     public static final ModConfigSpec.BooleanValue NEN_ENABLED, ALL_FICTION_REBUILT, NEN_VFX;          // 3.46.0
     public static final ModConfigSpec.BooleanValue NEN_VFX_V2;          // 3.57.0
@@ -183,6 +184,9 @@ public final class NUConfig {
                 .define("zagredAura", true);
         SHARINGAN_TOMOE = b.comment("5.61.0: the Sharingan grows through 1/2/3 tomoe with its mastery (dodge 20/25/50 %, mastery gain +15/20/25 %), open eyes drain 0.244 % Aura and Magicules per second, and a mastered Sharingan has a free 2-Tomoe passive mode. false = the old flat 20 % dodge without drain.")
                 .define("sharinganTomoe", true);
+        FORGE_SKILLS = b.comment("5.64.0: the Sage-Forge Hammer binds to its first holder and grants Lord of the Forge and Forge Anvil; Lord of the Forge works only with the bound hammer in the main hand. false = the hammer is only a weapon.")
+                .define("forgeSkills", true);
+        FORGE_COOLDOWN_SCALE = b.comment("Multiplies every Lord of the Forge cooldown (1.0 = Engrave 45 min, Synthesis 15 min).").defineInRange("forgeCooldownScale", 1.0, 0.0, 10.0);
         SAGE_HAMMER_CRAFTABLE = b.comment("5.58.0: the Sage-Forge Hammer can be crafted (it is still one of one: a second valid copy is taken by the God of Order). false = no recipe. Read when data packs load.")
                 .define("sageHammerCraftable", true);
         ANTI_MAGIC_EVENT_ONLY = b.comment("Anti-Magic is event-only: it is never rolled; admins grant it with /multiverse event antimagic <player>.")

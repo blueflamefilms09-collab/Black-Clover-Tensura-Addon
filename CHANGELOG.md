@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.64.0 - Sage-Forge Hammer skills: Lord of the Forge and Forge Anvil
+
+NEW: the first player to hold the hammer binds it (their UUID is stored on the stack) and learns two Ultimate skills. Lord of the Forge (class LORD, 6 modes: Forge Vault, Reforge, Refine, Synthesis and Separation, Engrave, Separate) works only while Forge Anvil is learned and the bound hammer is in the main hand. It uses Tensura's own menus (spatial storage, uncrafting, refining, enchant synthesis, enchant library), so their rules and blacklists are Tensura's. Forge Anvil is an empty Ultimate that holds the hammer's second Ultimate slot. Cooldowns: Vault 0, Reforge 1 min, Refine 2 min, Synthesis 15 min, Engrave 45 min, Separate 20 s, down to 70 % at full mastery. Ore Separate gives x2 drops (x3 mastered). Code from the hammer pack, wired in. Icon: the hammer. Settings `forgeSkills` (default true) and `forgeCooldownScale`. New access transformer `META-INF/accesstransformer.cfg` (ServerPlayer container counter, for Reforge).
+KEPT: the hammer weapon, its recipe and its 1-of-1 rule. COST: one main-hand check per player every 40 ticks; a press is one skill lookup plus Tensura's own menu open.
+CAVEATS: not seen in a game; this is the first compile against Tensura's menu interfaces (taken from the pack's bytecode notes), so CI may need a fix; the cooldown starts when a menu opens; the AT is new to this repo.
+
 ## 5.63.0 - Mangekyo Sharingan (stage 3)
 
 NEW: unique skill Mangekyo Sharingan. A mastered Sharingan owner who kills a custom-named (name-tagged) mob awakens one eye, Right or Left at random, and the skill. Right eye: Kamui Phase (10 s untouchable, 60 s rest). Left eye: Kamui Snipe (a ray up to 64 blocks, 40 damage through the normal damage clamp, 20 s rest). Mode 3 spends a Phase 2 eye taken with Take Their Eyes to awaken the other eye. Icon: the Sharingan recoloured violet. Behind `sharinganTomoe`.

@@ -297,4 +297,7 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, SharinganSkill> SHARINGAN = SKILLS.register("sharingan", SharinganSkill::new);
     // ---- 5.63.0: the Mangekyo Sharingan, evolved from a mastered Sharingan. Registered last ----
     public static final DeferredHolder<ManasSkill, MangekyoSkill> MANGEKYO_SHARINGAN = SKILLS.register("mangekyo_sharingan", MangekyoSkill::new);
+    // ---- 5.64.0: the Sage-Forge Hammer's skills. Registered last ----
+    public static final DeferredHolder<ManasSkill, ForgeLordSkill> FORGE_LORD = SKILLS.register("forge_lord", ForgeLordSkill::new);
+    public static final DeferredHolder<ManasSkill, ForgeAnvilSkill> FORGE_ANVIL = SKILLS.register("forge_anvil", ForgeAnvilSkill::new);
 }
