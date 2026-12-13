@@ -20,7 +20,7 @@ import net.minecraft.world.phys.Vec3;
 public class MangekyoSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("mangekyo_sharingan", "Mangekyo Sharingan",
             "Unique. Evolved from a mastered Sharingan by taking the life of a named subordinate. Right eye: Kamui Phase (10 s untouchable, 60 s rest). Left eye: Kamui Snipe (a spatial strike up to 64 blocks away, 20 s rest). Take a Phase 2 eye to awaken the other.");
-    static final String BITS = "anime_multiverse_mangekyo_eyes", PHASE_UNTIL = "anime_multiverse_mangekyo_phase";
+    static final String BITS = "anime_multiverse_mangekyo_eyes"; public static final String PHASE_UNTIL = "anime_multiverse_mangekyo_phase";
     public static final int PHASE_TICKS = 200, PHASE_REST = 1200, SNIPE_REST = 400;
     public static final double SNIPE_RANGE = 64, SNIPE_DAMAGE = 40;
 
@@ -47,12 +47,14 @@ public class MangekyoSkill extends NUSkill {
             if (bits(p) == 3 || d.getInt(SharinganSkill.EYES_P2) < 1) { say(p, bits(p) == 3 ? "Both eyes are awake." : "Take a Phase 2 eye first (Take Their Eyes)."); return; }
             d.putInt(SharinganSkill.EYES_P2, d.getInt(SharinganSkill.EYES_P2) - 1);
             d.putInt(BITS, 3);
+            try { SkillAPI.getSkillsFrom(p).learnSkill(NUSkills.KAMUI.get().createDefaultInstance(), Component.literal("Both eyes awake: the Mastered Mangekyo, Kamui, is yours.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD)); } catch (RuntimeException ignored) { }
             say(p, "Your other eye awakens.");
             return;
         }
         int need = m == 0 ? 1 : 2;
         if ((bits(p) & need) == 0) { say(p, m == 0 ? "Your right eye is not awake." : "Your left eye is not awake."); return; }
         if (i.onCoolDown(m)) { say(p, "Your eyes are tired (" + i.getCoolDown(m) + "s)."); return; }
+        if (m == 0 && p.isShiftKeyDown()) { if (KamuiSkill.step(p, 6)) { i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(100), m); } return; }       // wall phasing
         if (m == 0) {
             p.getPersistentData().putLong(PHASE_UNTIL, p.serverLevel().getGameTime() + PHASE_TICKS);
             i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(PHASE_REST), m);
@@ -85,7 +87,7 @@ public class MangekyoSkill extends NUSkill {
     /** A mastered Sharingan owner who kills a custom-named, non-player mob awakens one eye (Right first, Left if the right is taken) and the skill. Armed or not. */
     public static void register(net.neoforged.bus.api.IEventBus bus) {
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
-            if (!NUConfig.SHARINGAN_TOMOE.get() || !(e.getSource().getEntity() instanceof ServerPlayer k) || e.getEntity() instanceof net.minecraft.world.entity.player.Player || !e.getEntity().hasCustomName() || has(k) || !SharinganSkill.has(k)) return;
+            if (!NUConfig.SHARINGAN_TOMOE.get() || !(e.getSource().getEntity() instanceof ServerPlayer k) || has(k) || !SharinganSkill.has(k) || !(e.getEntity() instanceof com.newuniverse.nusmp.arc.kakashi.KakashiBoss || e.getEntity().hasCustomName() || (e.getEntity() instanceof net.minecraft.world.entity.OwnableEntity o && o.getOwnerUUID() != null) || (e.getEntity() instanceof ServerPlayer v && SharinganSkill.has(v)))) return;
             try {
                 Skills s = SkillAPI.getSkillsFrom(k);
                 var inst = s.getSkill(NUSkills.SHARINGAN.getId());

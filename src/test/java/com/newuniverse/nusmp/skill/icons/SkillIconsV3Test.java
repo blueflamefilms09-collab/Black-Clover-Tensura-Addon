@@ -35,7 +35,7 @@ class SkillIconsV3Test {
             // Devil Magic and Devil Bond (docs/devil_double_magic.md): painted by tools/gen_devil_emblems.py, animated at runtime from emblems, outside the repaint manifest
             "devil_magic", "devil_bond",
             // 5.64.0: the Sage-Forge Hammer skills use the hammer icon
-            "forge_lord", "forge_anvil");
+            "forge_lord", "forge_anvil", "kamui");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();

@@ -1,5 +1,16 @@
 # Changelog
 
+## 5.67.0 - Mastered Mangekyo Sharingan: Kamui (stage 4)
+
+NEW
+- Ultimate skill "Mastered Mangekyo Sharingan: Kamui", given when both eyes are awake. Both eyes halve every rest. Modes: Kamui Vortex (you and up to 8 foes within 4 blocks are pulled into the new Kamui dimension, a black floor with eight black pillars; back after 60 s, or at logout), Kamui Portal (a gateway for you and nearby players to where you look, up to 64 blocks; mastered and sneaking: to your respawn point in any dimension), Spatial Severance (cancels a target's levitation, invisibility and Kamui and blocks its Kamui for 10 s; sneaking: one Kamui Shuriken), Kamui Step (phase through walls, up to 8 blocks; the Mangekyo's Right Eye does it too when sneaking).
+- Susano'o (from the Storm 4 notes): a 60 s awakening with a shockwave that pushes foes back, invulnerability frames at the start, 75 % damage reduction (super armour), flight, a turquoise aura, and a 4-hit twin-blade string (cross-slash, cross-slash, launch, slam). While it stands: Chakra Dash, Kamui Shuriken Barrage (up to 5 targets, pulling inward), Kamui Lightning Cutter (a dash through walls and projectiles hitting up to 10), Space-Time Tear (3 hits on everything within 6 blocks of the target).
+- The Mangekyo now comes from killing a Kakashi, another Sharingan owner, any name-tagged mob or a mob that has an owner (follower), as you asked.
+- New dimension `anime_multiverse:kamui`, icon, lang. Setting: the existing `sharinganTomoe`.
+COST: one entity query per cast (at most the foe cap), at most 8 pulled and 10 hit; a once-a-second tick per Kamui owner; a table of at most 64 pulled entities checked once a second. The platform and pillars (about 1300 blocks) are built once, the first time the dimension is used.
+NOT YET: the eye visuals, the Susano'o as a body (it is an aura and effects for now: a giant model needs Blender), hit-stop, camera shake, ribbon trails, the Kamui black-and-blue lightning look, the Kamui shuriken as a flying object, the lock-on camera.
+CAVEATS: not seen in a game; the dimension reuses the arena's type (no sky, void) and its first creation may lag a moment; Kamui Portal in the mastered mode goes to your respawn point, which is my reading of "any known dimension".
+
 ## 5.66.0 - Grimoire open book: the gap closed
 
 REPLACED: the open revamp grimoire's page blocks now start next to the spine (they began 1.75 model units away at every opening, a 3.5-unit gap); the gap now closes as the book opens further (0.45 / 0.9 / 1.75 units from the spine at the three steps, the smallest the turned halves allow without crossing). The glowing rune quad follows the pages. The old mesh is kept as `grimoire_revamp/revamp_mesh_v1.txt`.

@@ -300,4 +300,6 @@ public final class NUSkills {
     // ---- 5.64.0: the Sage-Forge Hammer's skills. Registered last ----
     public static final DeferredHolder<ManasSkill, ForgeLordSkill> FORGE_LORD = SKILLS.register("forge_lord", ForgeLordSkill::new);
     public static final DeferredHolder<ManasSkill, ForgeAnvilSkill> FORGE_ANVIL = SKILLS.register("forge_anvil", ForgeAnvilSkill::new);
+    // ---- 5.67.0: Mastered Mangekyo Sharingan: Kamui. Registered last ----
+    public static final DeferredHolder<ManasSkill, KamuiSkill> KAMUI = SKILLS.register("kamui", KamuiSkill::new);
 }
