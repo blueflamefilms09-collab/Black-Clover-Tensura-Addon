@@ -32,7 +32,7 @@ public final class BeastWillEvents {
         bus.addListener((ServerStoppingEvent e) -> BeastWillManager.clearAll());
     }
 
-    static void onTick(PlayerTickEvent.Post e) { if (e.getEntity() instanceof ServerPlayer p) BeastWillManager.tick(p); }
+    static void onTick(PlayerTickEvent.Post e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.tick(p); BeastWillSlot.tick(p); } }
 
     static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) BeastWillManager.onEnter(p); }
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.60.0 - Beast Will slot (a relics slot for passive Beast Wills)
+
+NEW
+- A Curios slot "Beast Will" (one slot, with the other relic slots on the player): put a Beast Will Core in it and you get only that will's small passive bonuses (the will's own passive list, cut to the system's hard caps). The core is not absorbed or used up, there is no form, strain, cost or mastery; taking it out removes the bonus. Own modifier ids (`bwslot/...`), so it never stacks with or replaces an absorbed will; if that same will is your active form the slot adds nothing. Setting `beastwill.rules.beastWillSlot` (default on).
+KEPT: absorbing cores, the forms and every old rule. COST: one Curios read per player every 2 s (shared cache), at most ~20 modifier writes when it changes; no packets.
+CAVEATS: not seen in a game; the slot uses the generic Curios icon and the core's tooltip is unchanged; a will's passive may be zero for some wills.
+
 ## 5.59.0 - Floating Castle arc: the pack and its pure rules (stage 1)
 
 NEW
