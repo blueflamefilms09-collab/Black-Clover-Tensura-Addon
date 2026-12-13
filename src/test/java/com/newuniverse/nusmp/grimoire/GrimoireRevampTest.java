@@ -89,8 +89,8 @@ class GrimoireRevampTest {
     @Test
     void onlyAHeldOpenBookShowsTheSpellRunes() {
         for (int step = 1; step <= GrimoireBookPlan.OPEN_STEPS; step++) {
-            assertTrue(GrimoireRevampPlan.build(new BookLook.Key("FOUR_LEAF", BookMotif.FOUR_LEAF, false, true, step)).stream().anyMatch(q -> q.texture().equals("page_runes")), "runes at step " + step);
-            assertTrue(GrimoireRevampPlan.build(new BookLook.Key("FOUR_LEAF", BookMotif.FOUR_LEAF, false, false, step)).stream().noneMatch(q -> q.texture().equals("page_runes")));
+            assertTrue(GrimoireRevampPlan.build(new BookLook.Key("FOUR_LEAF", BookMotif.FOUR_LEAF, false, true, step)).stream().anyMatch(q -> q.texture().startsWith("page_runes")), "runes at step " + step);
+            assertTrue(GrimoireRevampPlan.build(new BookLook.Key("FOUR_LEAF", BookMotif.FOUR_LEAF, false, false, step)).stream().noneMatch(q -> q.texture().startsWith("page_runes")));
         }
     }
 

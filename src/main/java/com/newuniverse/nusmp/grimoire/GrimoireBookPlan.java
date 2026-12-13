@@ -317,7 +317,7 @@ public final class GrimoireBookPlan {
 
     /** Every texture the plan can use (for the model loader to resolve). */
     public static List<String> textures() {
-        List<String> t = new ArrayList<>(List.of("cover_leather", "cover_tattered", "pages", "spine", "trim_metal", "medallion", "page_runes"));
+        List<String> t = new ArrayList<>(List.of("cover_leather", "cover_tattered", "pages", "spine", "trim_metal", "medallion", "page_runes", "page_runes2"));
         for (BookMotif m : BookMotif.values()) {
             t.add(m.texture());
             if (m.base() != null) t.add(m.base());

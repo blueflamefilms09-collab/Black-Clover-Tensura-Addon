@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.73.0 - Grimoire pages: new page design
+
+REPLACED (in the open revamp book; the old texture `page_runes` stays for the classic book): the page art is redesigned: the same sigil header centred at the top of BOTH pages, above ruled spell-text lines, a thin ornamental border with corner marks, tinted with the book's trim metal (tools/gen_page_runes2.py, hand-coded with Pillow).
+NOT DONE: spell names on the flipping pages. The open book is a baked, cached model: putting a live spell name on it needs a per-spell dynamic page texture and a model variant per spell, which I will not add blind (it would multiply the baked models). The big turning ring behind the book is a separate effect (GrimoireRevampFx) and was not changed: if that ring is the "rune" you meant, say so and I will move it or remove it.
+CAVEATS: not seen in a game. "Shotgun": the only match in the repo is the Iron Shrapnel page text ("like a shotgun blast"); there is no shotgun item or skill, so nothing was built: tell me what it should be.
+COST: none (one more 64x64 texture in the atlas).
+
 ## 5.72.1 - fix: 5.71.0 did not compile
 
 FIXED: the new `trial.hard` setting was not declared (Phase2Config). 5.71.0 (harder devil trials) and 5.72.0 (Susano'o body) ship in this build; their notes below stand.
