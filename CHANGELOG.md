@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.77.1: the old animated boss bar is the default again
+
+**REPLACED**: `bossbar.custom` now defaults to false, so every boss uses the old animated bar (or vanilla's). A config file that already has `custom = true` keeps it; set it to false to switch back.
+**KEPT**: the whole custom bar (35 styles) and its overlap fix, behind `bossbar.custom=true`. Cost: none. Not seen in a game.
+
 ## 5.77.0: boss bars no longer stack a second old bar under the custom one
 
 **FIXED**: a boss that owns two boss events (an arc's own bar and its family's bar) showed the custom bar and a plain/old bar of the same name drawn over each other. The custom stack now skips a plain bar whose name matches a bar that has a custom style (`CustomBarOverlay.shadowed`). Other bars are untouched.

@@ -27,8 +27,8 @@ public final class BossBarOptions {
                 .define("shake", true);
         PERCENT = b.comment("Show the boss's health percentage at the right end of the bar's name line.")
                 .define("percent", true);
-        CUSTOM = b.comment("The custom boss bars (a frame, emblem and colours of their own per boss family, phase notches, shield, lair action warning, wind-up bar). Off = the animated bar above, or vanilla's.")
-                .define("custom", true);
+        CUSTOM = b.comment("The custom boss bars (a frame, emblem and colours of their own per boss family, phase notches, shield, lair action warning, wind-up bar). Off = the animated bar above, or vanilla's. 5.77.1: off by default (the owner chose the old animated bar); turn it on to get the custom bars.")
+                .define("custom", false);
         SCALE = b.comment("Size of the custom boss bars, 0.5 to 2.0 (on top of the GUI Size screen).").defineInRange("scale", 1.0, 0.5, 2.0);
         SHOW_PHASE_MARKERS = b.comment("Draw the phase notches on the custom bar and the phase number beside the name.").define("showPhaseMarkers", true);
         SHOW_HP = b.comment("Also show the boss's health as a number (current / maximum) next to the percentage. Off: the percentage only.").define("showHp", false);
@@ -46,7 +46,7 @@ public final class BossBarOptions {
     public static boolean shake() { return get(SHAKE, true); }
     public static boolean percent() { return get(PERCENT, true); }
 
-    public static boolean custom() { return get(CUSTOM, true); }
+    public static boolean custom() { return get(CUSTOM, false); }
     public static boolean showPhaseMarkers() { return get(SHOW_PHASE_MARKERS, true); }
     public static boolean showHp() { return get(SHOW_HP, false); }
     public static boolean portrait() { return get(PORTRAIT, true); }
