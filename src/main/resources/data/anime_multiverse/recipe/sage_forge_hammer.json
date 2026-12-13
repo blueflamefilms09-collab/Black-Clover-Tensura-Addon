@@ -1,4 +1,7 @@
 {
+  "neoforge:conditions": [
+    { "type": "anime_multiverse:config", "key": "forge.hammerCraftable" }
+  ],
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "pattern": [

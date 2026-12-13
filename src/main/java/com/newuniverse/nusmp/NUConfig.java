@@ -73,7 +73,7 @@ public final class NUConfig {
     // 1.99.0: the armour policy (book.ArmourPolicy): how strong the worn armours and forms are and what they cost
     public static final ModConfigSpec.DoubleValue ARMOUR_UPKEEP_SCALE, ARMOUR_BONUS_SCALE, DIVE_ABSORB_SCALE;
     public static final ModConfigSpec.IntValue DEVIL_FORM_LIMIT_SECONDS, DEVIL_FORM_AFTERMATH_SECONDS;
-    public static final ModConfigSpec.BooleanValue ZAGRED_BOSS_ENABLED, KOTODAMA_BOSS_REWARD, ZAGRED_AURA;   // 0.47
+    public static final ModConfigSpec.BooleanValue ZAGRED_BOSS_ENABLED, KOTODAMA_BOSS_REWARD, ZAGRED_AURA, SAGE_HAMMER_CRAFTABLE;   // 0.47
     public static final ModConfigSpec.BooleanValue ANTI_MAGIC_EVENT_ONLY;                       // 0.48
     public static final ModConfigSpec.BooleanValue NEN_ENABLED, ALL_FICTION_REBUILT, NEN_VFX;          // 3.46.0
     public static final ModConfigSpec.BooleanValue NEN_VFX_V2;          // 3.57.0
@@ -181,6 +181,8 @@ public final class NUConfig {
                 .define("kotodamaBossReward", false);
         ZAGRED_AURA = b.comment("5.57.0: Zagred wears a living aura of written words while he fights (a halo and a glyph ring that grow with his act, text rising from the floor from the Judge on, red at the Gates). Looks only; false = the old fight without it.")
                 .define("zagredAura", true);
+        SAGE_HAMMER_CRAFTABLE = b.comment("5.58.0: the Sage-Forge Hammer can be crafted (it is still one of one: a second valid copy is taken by the God of Order). false = no recipe. Read when data packs load.")
+                .define("sageHammerCraftable", true);
         ANTI_MAGIC_EVENT_ONLY = b.comment("Anti-Magic is event-only: it is never rolled; admins grant it with /multiverse event antimagic <player>.")
                 .define("antiMagicEventOnly", true);
         PVP_HIT_CAP_PERCENT = b.comment("0.48 balance: the most one addon spell hit can take from a player, as % of their max health.")

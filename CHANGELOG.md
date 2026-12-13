@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.58.1 - Fix: the Sage-Forge Hammer recipe
+
+- The 5.58.0 build failed RelicExclusivityTest (no recipe may name a relic). The hammer's recipe is now an explicit exception behind the server setting `sageHammerCraftable` (default on; off = no recipe), like the Devil Contract. Nothing else changed (5.58.0 never got a release).
+
 ## 5.58.0 - Sage-Forge Hammer (the owner's gift weapon, one of one, craftable)
 
 NEW (from the owner's god_forge_hammer pack)

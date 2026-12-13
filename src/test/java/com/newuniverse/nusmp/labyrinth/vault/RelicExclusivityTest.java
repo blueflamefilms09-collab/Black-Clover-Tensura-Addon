@@ -67,6 +67,7 @@ class RelicExclusivityTest {
         TreeSet<String> ids = relicIds();
         for (Path p : files(RECIPES, ".json")) {
             if (unix(p).endsWith("/recipe/devil_contract.json")) continue;   // 4.48.0: the owner's craftable Devil Contract, behind the server setting devil.contractCraftable (docs/devil_double_magic.md)
+            if (unix(p).endsWith("/recipe/sage_forge_hammer.json")) continue;   // 5.58.0: the owner's craftable one-of-one Sage-Forge Hammer, behind the server setting sageHammerCraftable (the Order's ledger keeps it one of one)
             assertEquals(List.of(), mentions(read(p), ids), "a recipe names a relic: " + p);
         }
     }
