@@ -24,8 +24,9 @@ import io.github.manasmods.manascore.network.api.util.Changeable;
 public class SharinganSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("sharingan", "Sharingan",
             "Unique. Torn from Kakashi's eye. Modes: Sharingan Eyes (30 seconds of night vision, speed and a one-in-five chance to read and dodge a blow; 90 second rest) and Read. It can one day evolve into the Rinnegan.");
-    private static final String[] IDS = {"eyes", "read", "passive"};
-    private static final String[] NAMES = {"Sharingan Eyes", "Read", "3-Tomoe Passive"};
+    private static final String[] IDS = {"eyes", "read", "passive", "take"};
+    private static final String[] NAMES = {"Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes"};
+    static final String TAKE = "anime_multiverse_sharingan_take", EYES = "anime_multiverse_sharingan_eyes", EYES_P2 = "anime_multiverse_sharingan_eyes_p2";
     static final String PASSIVE = "anime_multiverse_sharingan_passive";
     static final String UNTIL = "anime_multiverse_sharingan_until";
     public static final int EYES_TICKS = 600, REST_TICKS = 1800;
@@ -61,6 +62,13 @@ public class SharinganSkill extends NUSkill {
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int key, int mode) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
+        if (Math.floorMod(mode, IDS.length) == 3) {
+            if (!NUConfig.SHARINGAN_TOMOE.get() || stage(instance, p) < 3) { p.displayClientMessage(Component.literal("Master the Sharingan first.").withStyle(ChatFormatting.RED), true); return; }
+            boolean on = !p.getPersistentData().getBoolean(TAKE);
+            p.getPersistentData().putBoolean(TAKE, on);
+            p.displayClientMessage(Component.literal("Take Their Eyes: " + (on ? "ready (kill a Kakashi or a Sharingan user)" : "off")).withStyle(ChatFormatting.DARK_RED), true);
+            return;
+        }
         if (Math.floorMod(mode, IDS.length) == 2) {
             if (!NUConfig.SHARINGAN_TOMOE.get() || stage(instance, p) < 3) { p.displayClientMessage(Component.literal("Master the Sharingan to 3-Tomoe first.").withStyle(ChatFormatting.RED), true); return; }
             boolean on = !p.getPersistentData().getBoolean(PASSIVE);
@@ -119,5 +127,18 @@ public class SharinganSkill extends NUSkill {
         if (s == null || s.getSkill(NUSkills.SHARINGAN.getId()).isPresent()) return false;
         s.learnSkill(NUSkills.SHARINGAN.get().createDefaultInstance(), Component.literal("You tore out Kakashi's eye: the unique skill Sharingan is yours.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         return true;
+    }
+
+    /** Server only: an armed, mastered owner who kills a Kakashi or another Sharingan owner harvests one eye (a Phase 2 Kakashi counts as a Phase 2 eye, kept for the Mangekyo). */
+    public static void register(net.neoforged.bus.api.IEventBus bus) {
+        bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
+            if (!NUConfig.SHARINGAN_TOMOE.get() || !(e.getSource().getEntity() instanceof ServerPlayer k) || k == e.getEntity() || !k.getPersistentData().getBoolean(TAKE) || !has(k)) return;
+            boolean kakashi = e.getEntity() instanceof com.newuniverse.nusmp.arc.kakashi.KakashiBoss;
+            if (!kakashi && !(e.getEntity() instanceof ServerPlayer v && has(v))) return;
+            var d = k.getPersistentData();
+            d.putInt(EYES, d.getInt(EYES) + 1);
+            if (e.getEntity() instanceof com.newuniverse.nusmp.arc.kakashi.KakashiBoss b && b.phaseIdx() >= 1 || e.getEntity() instanceof ServerPlayer) d.putInt(EYES_P2, d.getInt(EYES_P2) + 1);
+            k.displayClientMessage(Component.literal("You take their eye (" + d.getInt(EYES) + " held).").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
+        });
     }
 }

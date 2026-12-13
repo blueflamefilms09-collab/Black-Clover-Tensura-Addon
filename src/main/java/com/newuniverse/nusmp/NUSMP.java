@@ -73,6 +73,7 @@ public class NUSMP {
         com.newuniverse.nusmp.entity.veldanava.skills.JibrilEvents.register(NeoForge.EVENT_BUS);              // 3.15.0: Jibril's passives (rigor, wings, parry, the Kingdom's floor), the hotbar lock
         com.newuniverse.nusmp.entity.veldanava.skills.SolomonEvents.register(NeoForge.EVENT_BUS);             // 3.18.0: Solomon's passives (mana skin, hazards, elemental absorption, magic bypass, foresight)
         com.newuniverse.nusmp.skill.DbPassives.register(NeoForge.EVENT_BUS);                                   // 3.56.0: the Dragon Ball passives (damage events)
+        com.newuniverse.nusmp.skill.SharinganSkill.register(NeoForge.EVENT_BUS);                               // 5.62.0: Take Their Eyes
         com.newuniverse.nusmp.skill.BeastPassives.register(NeoForge.EVENT_BUS);                                // 3.58.0: the Beast Will skill passives (illusion dodge)
         com.newuniverse.nusmp.entity.veldanava.skills.HerculesEvents.register(NeoForge.EVENT_BUS);            // 3.19.0: Hercules' passives (adamantine body, strength, momentum, vigor)
         com.newuniverse.nusmp.entity.veldanava.pocket.PocketLabyrinth.register(NeoForge.EVENT_BUS);             // 3.14.0: Dimensional Labyrinth's pocket maze (anime_multiverse:trial)

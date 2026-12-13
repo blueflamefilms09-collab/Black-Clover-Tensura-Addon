@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.62.0 - Sharingan: Take Their Eyes (stage 2)
+
+NEW: fourth Sharingan mode "Take Their Eyes" (needs the mastered Sharingan, toggle). While armed, killing a Kakashi boss or another Sharingan owner harvests one eye; eyes from a Phase 2 Kakashi or a player are counted separately for the Mangekyo stage. Stored per player (persistent data), server side, behind `sharinganTomoe`.
+KEPT: everything else. COST: one death-event check, early return unless the killer is armed. NOT YET: the Mangekyo that spends the eyes, Kamui, Susano'o, the eye visuals. CAVEATS: not seen in a game; the victim keeps their skill (no theft); the counters have no use yet.
+
 ## 5.61.0 - Sharingan tomoe stages (stage 1 of the Sharingan spec)
 
 NEW
