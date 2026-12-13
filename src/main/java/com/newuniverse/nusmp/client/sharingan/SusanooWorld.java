@@ -25,7 +25,7 @@ public final class SusanooWorld {
     private static final PerfProbe.Section SECTION = PerfProbe.section("c.susanoo.world");
     private static final GeoSpec[] STAGES = {GeoSpec.of("susano", "s1"), GeoSpec.of("susano", "s2"), GeoSpec.of("susano", "body"), GeoSpec.of("susano", "s4")};
     /** Ticks after it rises at which each stage begins, like the anime: bare ribcage, skeleton with arms and skull, armoured giant, perfected form with wings. */
-    private static final int[] STAGE_AT = {0, 30, 80, 150};
+    private static final int[] STAGE_AT = {0, 40, 100, 180};
     private static final java.util.Map<Integer, Long> RISEN = new java.util.HashMap<>();
 
     static int stageFor(long age) { int s = 0; for (int i = 1; i < STAGE_AT.length; i++) if (age >= STAGE_AT[i]) s = i; return s; }
@@ -60,7 +60,7 @@ public final class SusanooWorld {
                 pose.pushPose();
                 pose.translate(dx, dy, dz);
                 pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot)));
-                float grow = 0.75f + 0.25f * Math.min(1f, (age + partial) / 150f);   // it swells as it ripens
+                float grow = 0.6f + 0.4f * Math.min(1f, (age + partial) / 180f);   // it swells as it ripens
                 pose.scale(SCALE * grow, SCALE * grow, SCALE * grow);
                 GeoDraw.paint(pose, buffers, STAGES[stage], "idle", seconds, GeoDraw.Space.PROP, GeoDraw.Layer.TRANSLUCENT, 0xF000F0, 0xB0FFFFFF, 0xFFFFFFFF);
                 pose.popPose();

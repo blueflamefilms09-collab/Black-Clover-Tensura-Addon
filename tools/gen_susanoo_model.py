@@ -75,7 +75,8 @@ def build(STAGE):
         cube("head", -3, 6, -12, 6, 6, 1.5, "S")                                        # forehead plate
     if STAGE >= 4:                                                                   # the perfect form: a second crown of horns and a halo ring behind the head
         mirror(lambda s: (cube("head", s * 12, 28, -2, 3, 16, 3, "S", rot=[0, 0, -52 * s]), cube("head", s * 16, 34, -2, 3, 14, 3, "S", rot=[0, 0, -62 * s])))
-        for i in range(5): cube("head", -18 + i * 9, 36, 12, 3, 3, 2, "G")
+        for i in range(7): cube("head", -9 + i * 3, 8 - i * 3, 10 + i, 3, 22 + i * 2, 2, "R", rot=[18 + i * 4, 0, 0])      # long flowing hair streaming back
+    for i in range(5): cube("head", -18 + i * 9, 36, 12, 3, 3, 2, "G")
     # ---- arms: upper arm, forearm vambrace, hand with claws
     def arm(s):
         n = "arm_l" if s > 0 else "arm_r"
@@ -100,7 +101,9 @@ def build(STAGE):
         for s, n in ((1, "wing_l"), (-1, "wing_r")):
             for k in range(4):
                 cube(n, s * (16 + k * 5) - 2, 28 + k * 6, 12 + k * 2, 4, 34 - k * 2, 2, "S" if k % 2 else "R", rot=[0, 0, -s * (18 + k * 9)], pivot=[s * 14, 30, 12])
-        mirror(lambda s: [cube("body", s * (6 + j * 7) - 3, -22 - j * 3, -8, 6, 16, 3, "R") for j in range(2)])   # the hanging skirt plates
+        bone("swords", (0, 40, 0), "body")
+        mirror(lambda s: (cube("swords", s * 44 - 1.5, 30, -10, 3, 60, 3, "S", rot=[0, 0, -s * 28]), cube("swords", s * 44 - 4, 28, -10, 8, 3, 4, "K", rot=[0, 0, -s * 28])))   # the drawn swords hanging at its sides
+    mirror(lambda s: [cube("body", s * (6 + j * 7) - 3, -22 - j * 3, -8, 6, 16, 3, "R") for j in range(2)])   # the hanging skirt plates
 
 # ---- the file
 STAGES = {1: "susano_s1", 2: "susano_s2", 3: "susano_body", 4: "susano_s4"}
@@ -139,7 +142,7 @@ def swatch(base, edge, grain, lines=0):
     for (x, y) in ((6, 6), (SW - 7, 6), (6, SW - 7), (SW - 7, SW - 7)): d.ellipse([x - 1.5, y - 1.5, x + 1.5, y + 1.5], fill=edge + (255,))
     return im
 tex = Image.new("RGBA", (TW, TH), (0, 0, 0, 0)); glow = Image.new("RGBA", (TW, TH), (0, 0, 0, 255))
-sw = {"A": swatch((38, 92, 205), (110, 175, 255), 14, 3), "B": swatch((205, 225, 245), (130, 165, 215), 12, 0), "G": swatch((170, 235, 255), (255, 255, 255), 10, 0),
+sw = {"A": swatch((38, 92, 205), (110, 175, 255), 14, 3), "B": swatch((92, 96, 108), (150, 156, 172), 12, 0), "G": swatch((170, 235, 255), (255, 255, 255), 10, 0),
       "K": swatch((10, 24, 66), (50, 100, 190), 6, 0), "S": swatch((110, 175, 245), (210, 238, 255), 18, 1), "R": swatch((62, 128, 235), (150, 205, 255), 16, 2)}
 for k, (u, v) in MAT.items():
     tex.paste(sw[k], (u, v))

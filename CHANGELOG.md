@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.79.1: Susano'o builds up slowly, grey bones, hair and swords
+
+**REPLACED**: the bone colour is now dark grey (was near white). The stages take longer (ribcage 0 s, skeleton 2 s, armoured 5 s, perfected 9 s) and it swells from 60% to full size, so it builds up from the ribcage. **NEW** (stage 4 only): long flowing hair and two drawn swords at its sides, after the reference art. No legs yet (they would sink into the ground). Script-built fallback model; not seen in a game.
+
 ## 5.79.0: blue Susano'o with four stages
 
 **REPLACED**: the Susano'o palette is now blue (was violet). **NEW**: four stages like the anime, drawn from the time it has been up: ribcage (0 s), skeleton with arms and skull (1.5 s), armoured giant with Totsuka and Yata (4 s), perfected form with wings, a second crown of horns, a halo and skirt plates (7.5 s); it also swells from 75% to full size. Models `susano_s1`, `susano_s2`, `susano_body` (stage 3, kept), `susano_s4` from `tools/gen_susanoo_model.py` (script fallback, not Blender/Blockbench).
