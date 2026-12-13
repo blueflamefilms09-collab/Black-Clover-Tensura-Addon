@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.68.0 - Genesis Seed recipe
+
+NEW: a crafting recipe for the Genesis Seed (the catalyst that lifts a relic to Genesis grade). There never was one in the git history, so this is new, not a return: 4 hihiirokane ingots at the corners, 4 echo shards on the edges... exactly: hihiirokane / echo shard / hihiirokane over high magisteel / nether star / high magisteel over hihiirokane / echo shard / hihiirokane (4 hihiirokane, 2 high magisteel, 2 echo shards, 1 nether star). KEPT: the item, the tier ritual, its cost. Not gated by a setting (a catalyst is not a relic). The Devil's Core still has no recipe; say if you want one too.
+CAVEATS: not seen in a game; the ingredients are my pick (Tensura's own ingot ids, as the Hammer uses).
+
 ## 5.67.0 - Mastered Mangekyo Sharingan: Kamui (stage 4)
 
 NEW
