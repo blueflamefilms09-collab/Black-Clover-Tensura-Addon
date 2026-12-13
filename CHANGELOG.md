@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.66.0 - Grimoire open book: the gap closed
+
+REPLACED: the open revamp grimoire's page blocks now start next to the spine (they began 1.75 model units away at every opening, a 3.5-unit gap); the gap now closes as the book opens further (0.45 / 0.9 / 1.75 units from the spine at the three steps, the smallest the turned halves allow without crossing). The glowing rune quad follows the pages. The old mesh is kept as `grimoire_revamp/revamp_mesh_v1.txt`.
+NOT DONE: the sigil/rune placement above the spell text, a better page design, and spell names on the flipping pages (they need a new page texture and per-spell text on the model, which I cannot paint or bake here; I need your pick below). The remaining dark strip is the book's spine seen between the two halves.
+CAVEATS: not seen in a game (the mesh edit was done by script, Blender cannot run here); the big ring behind the book is a separate effect and may still show faintly.
+
 ## 5.65.0 - Devil contracts: switching, capacity for creative, arts inside the Grimoire
 
 NEW

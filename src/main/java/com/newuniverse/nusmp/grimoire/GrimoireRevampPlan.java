@@ -132,13 +132,18 @@ public final class GrimoireRevampPlan {
             overlay(half, c, +1, key, side > 0);
             float[] pg = m.pages.get(side > 0 ? "open.pagesR" : "open.pagesL");
             if (key.held() && pg != null)                         // glowing spell runes on the open pages while the book is held (the cast state)
-                half.add(GrimoireBookPlan.quadOf(GrimoireBookPlan.Face.NORTH, pg[0] + 0.5f, GrimoireBookPlan.PY0 + 0.6f, pg[1] - 0.5f, GrimoireBookPlan.PY1 - 0.6f,
+                half.add(GrimoireBookPlan.quadOf(GrimoireBookPlan.Face.NORTH, runeX0(side, pg, step), GrimoireBookPlan.PY0 + 0.6f, runeX1(side, pg, step), GrimoireBookPlan.PY1 - 0.6f,
                         pg[2] - 0.2f, "page_runes", BookLook.TINT_TRIM, true));
             for (GrimoireBookPlan.Quad q : half) body.add(GrimoireBookPlan.turn(q, cx, cz, side * th));
         }
         out.addAll(body);                                          // 5.27.0: one quad per face. The render type draws both sides; the extra reversed copy sat in the very same plane and fought the front face (the flickering pages)
         return Collections.unmodifiableList(out);
     }
+
+    /** 5.66.0: the pages now start close to the spine (see revamp_mesh.txt, original kept as revamp_mesh_v1.txt); the rune quad follows them. */
+    private static final float[] PAGE_START = {0f, 1.75f, 0.9f, 0.45f};
+    private static float runeX0(int side, float[] pg, int step) { return side > 0 ? 8f + PAGE_START[step] + 0.5f : pg[0] + 0.5f; }
+    private static float runeX1(int side, float[] pg, int step) { return side > 0 ? pg[1] - 0.5f : 8f - PAGE_START[step] - 0.5f; }
 
     /** The cover design, the emblem and (front only) nothing else: laid over the plateau (z plane) and the plate dish. */
     private static void overlay(List<GrimoireBookPlan.Quad> out, Cover c, int dir, BookLook.Key key, boolean emblem) {
