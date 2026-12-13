@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.72.0 - Susano'o body, impact shake
+
+NEW: Susano'o is now a body, from your art: a tall translucent turquoise armoured giant around the user (ribcage with the player inside, big shoulder plates, long arms that sway, a crowned and horned head, a forehead plate, glowing red eyes), a tiled scale-armour texture, a faint glow pass, a slow bob. Everyone nearby sees it (it follows the server's Susano'o timer, up to 1 s late).
+NEW: impact weight: Susano'o's awakening, the fourth-hit slam and the Space-Time Tear shake the camera (existing VfxShake, fading with distance) and pinch the field of view for a few ticks (one small packet to players within 48 blocks, only on those events).
+REPORT: the body is a CODE-BUILT cube model and a Pillow-drawn texture, a fallback: Blender and Blockbench cannot run here, so it is not a real modelled mesh. The art's spiky flames, the Kamui shuriken on the shoulders, wing cyclone and hand details are NOT in it.
+NOT DONE: true hit-stop (the game is not paused; the FOV pinch stands in for it), ribbon trails, lock-on camera, the wing cyclone move.
+COST: 15 boxes (about 90 quads) twice a frame per visible Susano'o, skipped beyond 48 blocks; no per-frame allocation. Not seen in a game: the scale and placement may need a nudge.
+
 ## 5.71.0 - Devil trials: harder, and the devils cast
 
 REPLACED (behind `devil.phase2.trial.hard`, false = the old trial): in a trial fight no single blow can take more than a share of the devil's health by rank (Mid 20 %, High 8 %, Supreme 4 %), so one overpowered sword like Escadosa no longer ends a high devil in a few hits; a Supreme devil now takes at least 25 blows. Mid, High and Supreme devils also cast at you: a bolt (Mid), plus a quake with knock-up and slow and a curse of weakness, darkness and wither (High), plus Doom (Supreme): a ring is marked on the ground and lands a second later, step out of it. Casts every 6 s / 4 s / 2.5 s.

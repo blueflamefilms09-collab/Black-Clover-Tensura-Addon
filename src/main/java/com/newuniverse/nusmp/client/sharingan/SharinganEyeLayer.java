@@ -37,6 +37,9 @@ public final class SharinganEyeLayer extends RenderLayer<AbstractClientPlayer, P
     private static final ResourceLocation[] TOMOE = {tex("eye_1"), tex("eye_2"), tex("eye_3")};
     private static final ResourceLocation MK_RIGHT = tex("eye_mk_right"), MK_LEFT = tex("eye_mk_left"), MK_BOTH = tex("eye_mk_both");
 
+    /** Bit 16 of the state: Susano'o is up (read by {@link SusanooLayer}). */
+    static boolean susanoo(int entity) { Integer s = STATE.get(entity); return s != null && (s & 16) != 0; }
+
     private static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/sharingan/" + n + ".png"); }
 
     private SharinganEyeLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
@@ -52,12 +55,12 @@ public final class SharinganEyeLayer extends RenderLayer<AbstractClientPlayer, P
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float limbSwing, float limbSwingAmount, float partial, float age, float netHeadYaw, float headPitch) {
         Integer st = STATE.get(p.getId());
-        if (st == null || p.isInvisible() || p.isSpectator()) return;
+        if (st == null || (st & 15) == 0 || p.isInvisible() || p.isSpectator()) return;
         Minecraft mc = Minecraft.getInstance();
         if (p != mc.player && mc.getEntityRenderDispatcher().distanceToSqr(p) > FAR2) return;
         long t0 = PerfProbe.begin();
         try {
-            int s = st;
+            int s = st & 15;
             ResourceLocation right = s <= 3 ? TOMOE[Math.max(0, s - 1)] : s == 4 ? MK_RIGHT : s == 5 ? TOMOE[2] : MK_BOTH;
             ResourceLocation left = s <= 3 ? right : s == 4 ? TOMOE[2] : s == 5 ? MK_LEFT : MK_BOTH;
             pose.pushPose();

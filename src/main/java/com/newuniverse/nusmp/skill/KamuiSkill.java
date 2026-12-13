@@ -231,6 +231,7 @@ public class KamuiSkill extends NUSkill {
             t.hurtMarked = true;
         }
         VfxSpawn.send(p.serverLevel(), VfxShape.WIND_RING, p.position().add(0, 0.5, 0), p.position().add(0, 1, 0), 0xFF40E0D0, 20, 3f);
+        FeelNet.impact(p.serverLevel(), p.position(), 2.0f, 14, 6f);
         say(p, "Susano'o!");
         return true;
     }
@@ -282,6 +283,7 @@ public class KamuiSkill extends NUSkill {
             x.invulnerableTime = 0;
         }
         VfxSpawn.send(p.serverLevel(), VfxShape.WIND_RING, at, at.add(0, 1, 0), 0xFF000000, 30, 6f);
+        FeelNet.impact(p.serverLevel(), at, 3.0f, 24, 10f);
         return true;
     }
 
@@ -300,6 +302,7 @@ public class KamuiSkill extends NUSkill {
             else if (n >= 4) {                                                                                                  // the slam and a chakra wave along the ground
                 for (LivingEntity x : SkillTargets.foes(p, v.position(), 4)) x.hurt(p.damageSources().indirectMagic(p, p), 60f);
                 VfxSpawn.send(p.serverLevel(), VfxShape.WIND_SLASH, p.position().add(0, 0.2, 0), v.position().add(0, 0.2, 0), 0xFF40E0D0, 12, 2f);
+                FeelNet.impact(p.serverLevel(), v.position(), 1.6f, 10, 5f);
                 n = 0;
             } else v.hurt(p.damageSources().indirectMagic(p, p), 12f);                                                           // the cross-slash
             d.putInt(COMBO, n); d.putLong(COMBO_AT, t);

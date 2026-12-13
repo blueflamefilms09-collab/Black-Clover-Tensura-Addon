@@ -67,6 +67,7 @@ public class SharinganSkill extends NUSkill {
         int state = eff;
         int mk = open ? MangekyoSkill.bits(p) : 0;
         if (mk != 0) state = mk == 1 ? 4 : mk == 2 ? 5 : 6;
+        if (KamuiSkill.sus(p)) state |= 16;
         if (!p.isAlive()) state = 0;
         int last = p.getPersistentData().contains(EYES_SENT) ? p.getPersistentData().getInt(EYES_SENT) : -1;
         if (state != last || state != 0 && p.tickCount % 200 == 0) {
