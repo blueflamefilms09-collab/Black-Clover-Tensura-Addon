@@ -856,6 +856,11 @@
       "profile": "hammer",
       "source": "relic"
     },
+    "sage_forge_hammer": {
+      "class": "hammer",
+      "profile": "hammer",
+      "source": "relic"
+    },
     "ilmare_gin_the_starlight_silver": {
       "class": "katana",
       "profile": "katana",

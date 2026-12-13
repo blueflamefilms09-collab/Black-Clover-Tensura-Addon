@@ -3239,6 +3239,14 @@
   "y": 85.12,
   "z": -0.6
  },
+ "sage_forge_hammer": {
+  "class": "hammer",
+  "fraction": 0.254,
+  "source": "directive",
+  "x": 0.0,
+  "y": 40.054,
+  "z": 0.0
+ },
  "sanguine_wardens_cleaver": {
   "class": "cleaver",
   "fraction": 0.125,

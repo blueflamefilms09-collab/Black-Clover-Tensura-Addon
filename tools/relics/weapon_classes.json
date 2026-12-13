@@ -797,6 +797,9 @@
     "ignareths_forge_hammer": {
       "class": "hammer"
     },
+    "sage_forge_hammer": {
+      "class": "hammer"
+    },
     "rimeheart_greatblade": {
       "class": "greatsword"
     },

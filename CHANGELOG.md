@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.58.0 - Sage-Forge Hammer (the owner's gift weapon, one of one, craftable)
+
+NEW (from the owner's god_forge_hammer pack)
+- The Sage-Forge Hammer: a God-grade two-handed hammer relic (227.5 damage), the pack's 3D mesh and skins (made in Blender by script, not by hand in the app), 32 px icon, Better Combat hammer attributes, Tensura engravings (crushing, sturdy, magic weapon, barrier piercing), one active ability Forge Strike. It is a relic, so the God of Order's ledger makes it a 1-of-1 (a second copy is a duplicate and is taken).
+- Craftable: hihiirokane ingot x2, high magisteel ingot x4, netherite block, nether star (`recipe/sage_forge_hammer.json`). The ledger still allows only one valid copy per world: a second craft is judged a duplicate.
+NOT built yet (stage 2): the pack's two Ultimate skills (Lord of the Forge with its six modes, and Forge Anvil), which need Tensura's menu classes and an access transformer; they are written but uncompiled in the pack.
+KEPT: everything else. COST: one more relic definition; no tick work. CAVEATS: not seen in a game; the damage, the recipe and the ability are my picks (the pack left them open): tell me what to change.
+
 ## 5.57.0 - Zagred's written aura (first pass of "make the boss better")
 
 NEW
