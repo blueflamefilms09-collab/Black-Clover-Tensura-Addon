@@ -75,6 +75,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.DbPassives.register(NeoForge.EVENT_BUS);                                   // 3.56.0: the Dragon Ball passives (damage events)
         com.newuniverse.nusmp.skill.KamuiSkill.register(NeoForge.EVENT_BUS);                                  // 5.67.0
         com.newuniverse.nusmp.skill.MangekyoSkill.register(NeoForge.EVENT_BUS);                               // 5.63.0
+        modEventBus.addListener(com.newuniverse.nusmp.skill.SharinganNet::registerPayloads);                      // 5.69.0: the eye state for viewers
         com.newuniverse.nusmp.skill.SharinganSkill.register(NeoForge.EVENT_BUS);                               // 5.62.0: Take Their Eyes
         com.newuniverse.nusmp.skill.BeastPassives.register(NeoForge.EVENT_BUS);                                // 3.58.0: the Beast Will skill passives (illusion dodge)
         com.newuniverse.nusmp.entity.veldanava.skills.HerculesEvents.register(NeoForge.EVENT_BUS);            // 3.19.0: Hercules' passives (adamantine body, strength, momentum, vigor)

@@ -117,6 +117,7 @@ public final class DevilClient {
         DevilIconClient.init(modBus);                                                          // 4.40.0: the animated icons of Devil Magic and Devil Bond, composed from emblems
         modBus.addListener(DevilModels::register);
         modBus.addListener(WegLayer::add);
+        com.newuniverse.nusmp.client.sharingan.SharinganEyeLayer.init(modBus);                 // 5.69.0: Sharingan eyes on the face
         modBus.addListener(DevilFormLayer::add);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(DevilEntities.NPC.get(), DevilNpcRenderer::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(DevilEntities.TRIAL.get(), DevilTrialRenderer::new));      // phase 2: the trial fight's devil (placeholder humanoid)

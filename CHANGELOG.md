@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.70.0 - Sharingan eye visuals
+
+NEW: the Sharingan shows on the face of the owner, for everyone nearby. Two glowing eye quads on the head: 1, 2 or 3 tomoe by stage (the free 3-Tomoe passive shows 2), the Kamui pinwheel on a Mangekyo right eye, its mirror pattern on the left, and one combined star when both eyes are awake. Six 16x16 textures (tools/gen_sharingan_eyes.py), a client layer (client/sharingan), and one small packet (SharinganNet).
+COST: server: one check per owner per second, a packet only on a change and every 10 s while the eyes show, to nearby players only. Client: 2 quads per eyed player, skipped beyond 32 blocks, invisible or spectating; table capped at 256.
+REPORT: the textures are drawn by a Pillow script, not in an art app (coded fallback). Not seen in a game: the quad position on the face and the pattern look may need a nudge.
+NOT YET: a client toggle for the overlay, the Susano'o body, hit-stop, camera shake, trails.
+
 ## 5.69.0 - Canon Grimoires are real grimoires
 
 REPLACED: a Canon Grimoire (the boss-drop book of Dante, Vanica, Zenon, Lucius, the Devil Avatar, Goliath, the Charybdis Spawn and the arc bosses) no longer lends Tensura unique skills. Right-click binds it as your grimoire with the magic of the character it is named after (Dante Gravity, Vanica Blood, Zenon Bone, Lucius Soul, Goliath Earth, Devil Avatar Demon Fire, Charybdis Spawn Water; arc bosses use their roster magic), in that character's canon book look, like the creative canon grimoires.

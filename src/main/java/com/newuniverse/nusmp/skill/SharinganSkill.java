@@ -47,6 +47,7 @@ public class SharinganSkill extends NUSkill {
     /** 5.61.0: once a second while the eyes are open, 0.244 % of Aura and Magicules; off by itself when either runs dry. Skipped for the free passive. */
     @Override
     public void onTick(ManasSkillInstance i, LivingEntity e) {
+        if (NUConfig.SHARINGAN_TOMOE.get() && e instanceof ServerPlayer sp && sp.tickCount % 20 == 0) syncEyes(sp, i);
         if (!NUConfig.SHARINGAN_TOMOE.get() || !(e instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !active(p) || p.isCreative()) return;
         var ex = TensuraStorages.getExistenceFrom(p);
         if (ex == null) return;
@@ -55,6 +56,23 @@ public class SharinganSkill extends NUSkill {
         ex.setAura(a);
         ex.setMagicule(m);
         ex.markDirty();
+    }
+
+    private static final String EYES_SENT = "anime_multiverse_sharingan_eyes_sent";
+
+    /** 5.69.0: the face state for the viewers (see {@link SharinganNet}); once a second per owner, a packet only on a change or every 10 s while the eyes show. */
+    static void syncEyes(ServerPlayer p, ManasSkillInstance i) {
+        boolean open = active(p);
+        int eff = SharinganRules.effectiveStage(stage(i, p), open, p.getPersistentData().getBoolean(PASSIVE));
+        int state = eff;
+        int mk = open ? MangekyoSkill.bits(p) : 0;
+        if (mk != 0) state = mk == 1 ? 4 : mk == 2 ? 5 : 6;
+        if (!p.isAlive()) state = 0;
+        int last = p.getPersistentData().contains(EYES_SENT) ? p.getPersistentData().getInt(EYES_SENT) : -1;
+        if (state != last || state != 0 && p.tickCount % 200 == 0) {
+            p.getPersistentData().putInt(EYES_SENT, state);
+            SharinganNet.send(p, state);
+        }
     }
 
     static int stage(ManasSkillInstance i, ServerPlayer p) { return SharinganRules.stage(masteryFrac(i), i.isMastered(p)); }
