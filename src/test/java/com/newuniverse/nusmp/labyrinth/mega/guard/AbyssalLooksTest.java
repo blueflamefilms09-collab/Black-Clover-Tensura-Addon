@@ -148,6 +148,8 @@ class AbyssalLooksTest {
             JsonObject o = json(f);
             if (o.has("look")) used.add(o.get("look").getAsString());
         }
+        File[] pocket = new File("src/main/resources/data/anime_multiverse/mega/pockets/bosses").listFiles((d, n) -> n.endsWith(".json"));   // 5.76.0: the realm and pocket bosses wear looks too
+        if (pocket != null) for (File f : pocket) { JsonObject o = json(f); if (o.has("look")) used.add(o.get("look").getAsString()); }
         for (int tier = 1; tier <= 5; tier++) used.add(AbyssalLooks.resolve("", "abyss", "evil", tier));
         for (String id : AbyssalLooks.all().keySet()) assertTrue(used.contains(id), "the look " + id + " is worn by no boss");
     }

@@ -238,7 +238,7 @@ class DecennialRosterTest {
     @Test
     void everyLookIsOneOfTheTwentyTwoAbyssalLooks() {
         Set<String> looks = AbyssalLooks.all().keySet();
-        assertEquals(22, looks.size());
+        assertEquals(23, looks.size());   // 5.76.0: the 22 plus the Witch Queen
         for (DecennialProfile p : roster()) {
             assertTrue(looks.contains(p.look()), p.id() + " wears an unknown look: " + p.look());
             assertTrue(p.tint() >= 0 && p.tint() <= 0xFFFFFF);

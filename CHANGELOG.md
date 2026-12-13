@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.76.1: fixes for 5.76.0 (its build failed three look tests)
+
+**Fixed**: the look tests now know the Witch Queen's `witch_queen` look (23 looks; pocket and realm boss profiles count as wearers); her phase 2 and 3 glow textures now differ from phase 1 (brighter, more violet). No game behaviour changed from 5.76.0, which was never released: everything in its entry ships here.
+
 ## 5.76.0: the Witch Queen wears her new model, realm tears are real rifts
 
 **NEW**
