@@ -42,10 +42,10 @@ import java.util.UUID;
 public class KamuiSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("kamui", "Mastered Mangekyo Sharingan: Kamui",
             "Ultimate. Both eyes awake. Kamui Vortex, Kamui Portal, Spatial Severance (sneak: Kamui Shuriken), Kamui Step, Susano'o (flight, heavy damage reduction, a twin-blade string, Chakra Dash, Shuriken Barrage, Lightning Cutter, Space-Time Tear). Both eyes halve every rest.");
-    private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear"};
-    private static final String[] NAMES = {"Kamui: Vortex", "Kamui: Portal", "Kamui: Spatial Severance", "Kamui: Step", "Susano'o", "Susano'o: Chakra Dash", "Susano'o: Kamui Shuriken Barrage", "Susano'o: Kamui Lightning Cutter", "Susano'o: Space-Time Tear"};
-    private static final int[] REST = {1200, 600, 400, 100, 2400, 60, 300, 400, 1800};          // ticks, before the halving
-    private static final double[] COST = {600, 400, 300, 100, 1500, 100, 500, 600, 2500};
+    private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear", "cyclone"};
+    private static final String[] NAMES = {"Kamui: Vortex", "Kamui: Portal", "Kamui: Spatial Severance", "Kamui: Step", "Susano'o", "Susano'o: Chakra Dash", "Susano'o: Kamui Shuriken Barrage", "Susano'o: Kamui Lightning Cutter", "Susano'o: Space-Time Tear", "Susano'o: Wing Cyclone"};
+    private static final int[] REST = {1200, 600, 400, 100, 2400, 60, 300, 400, 1800, 600};          // ticks, before the halving
+    private static final double[] COST = {600, 400, 300, 100, 1500, 100, 500, 600, 2500, 700};
     static final String SUS_UNTIL = "anime_multiverse_susanoo_until", SEVERED = "anime_multiverse_kamui_severed", COMBO = "anime_multiverse_susanoo_combo", COMBO_AT = "anime_multiverse_susanoo_combo_at", FLY = "anime_multiverse_susanoo_fly";
     public static final int SUS_TICKS = 1200, PULL_TICKS = 1200, MAX_PULLED = 8, MAX_TRACKED = 64;
     public static final ResourceKey<net.minecraft.world.level.Level> KAMUI = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "kamui"));
@@ -109,7 +109,8 @@ public class KamuiSkill extends NUSkill {
             case 5 -> dash(p);
             case 6 -> barrage(p);
             case 7 -> cutter(p);
-            default -> tear(p);
+            case 8 -> tear(p);
+            default -> cyclone(p);
         };
         if (!ok) { SkillUtil.refund(p, COST[m]); return; }
         cooldown(i, m, REST[m] / 2);                                         // both eyes: every rest halved
@@ -287,6 +288,22 @@ public class KamuiSkill extends NUSkill {
         return true;
     }
 
+    /** 5.74.0 Wing Cyclone: the wings draw foes within 8 blocks in (a pull toward you), then a spinning cut hurts them. At most the foe cap, one query. */
+    static boolean cyclone(ServerPlayer p) {
+        List<LivingEntity> foes = SkillTargets.foes(p, p.position(), 8);
+        if (foes.isEmpty()) { say(p, "No one in reach of the wings."); return false; }
+        for (LivingEntity x : foes) {
+            Vec3 in = p.position().subtract(x.position()).multiply(1, 0, 1).normalize().scale(1.1);
+            x.setDeltaMovement(in.x, 0.35, in.z);
+            x.hurtMarked = true;
+            x.hurt(p.damageSources().indirectMagic(p, p), 25f);
+            x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 4, 10, false, false));          // a brief freeze: the hit-stop on the victim
+        }
+        VfxSpawn.send(p.serverLevel(), VfxShape.WIND_RING, p.position().add(0, 0.5, 0), p.position().add(0, 1, 0), 0xFF40E0D0, 30, 8f);
+        FeelNet.impact(p.serverLevel(), p.position(), 2.2f, 16, 7f);
+        return true;
+    }
+
     // ------------------------------------------------------------------ the twin-blade string and housekeeping
     public static void register(IEventBus bus) {
         bus.addListener((ServerTickEvent.Post e) -> { if (e.getServer().getTickCount() % 20 == 0) tickPulled(e.getServer()); });
@@ -303,6 +320,7 @@ public class KamuiSkill extends NUSkill {
                 for (LivingEntity x : SkillTargets.foes(p, v.position(), 4)) x.hurt(p.damageSources().indirectMagic(p, p), 60f);
                 VfxSpawn.send(p.serverLevel(), VfxShape.WIND_SLASH, p.position().add(0, 0.2, 0), v.position().add(0, 0.2, 0), 0xFF40E0D0, 12, 2f);
                 FeelNet.impact(p.serverLevel(), v.position(), 1.6f, 10, 5f);
+                for (LivingEntity x : SkillTargets.foes(p, v.position(), 4)) x.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 4, 10, false, false));          // hit-stop on the victims
                 n = 0;
             } else v.hurt(p.damageSources().indirectMagic(p, p), 12f);                                                           // the cross-slash
             d.putInt(COMBO, n); d.putLong(COMBO_AT, t);

@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.74.0 - Wing Cyclone, victim hit-stop, devils' own flavour
+
+NEW: Kamui mode "Susano'o: Wing Cyclone" (while Susano'o stands): foes within 8 blocks are pulled in and cut for 25 each, with a shake and FOV pinch. Cost 700, rest 600 ticks (halved by both eyes).
+NEW: hit-stop on the victims: the slam and the cyclone freeze the foes they hit for 4 ticks (the game itself is never paused).
+REPLACED (trial.hard): the High/Supreme trial devil's curse now follows its attribute: Gravity crushes you down and slows, Time slows you and your hands, Spatial throws you to another spot, Flame sets you on fire, others keep the weakness / darkness / wither curse.
+NOT DONE: ribbon trails and the lock-on camera (client-side camera and ribbon work I will not add blind); Escadosa-style balance beyond the blow cap.
+COST: one foe query and at most the foe cap of hits per cast; nothing per tick.
+CAVEATS: not seen in a game.
+
 ## 5.73.1 - fix: particle scan
 
 FIXED: the devil trial casts used vanilla particles the particle scan forbids; they now go through the mod's Fx system (codemod). Builds 5.71.0 to 5.73.0 failed on this or the missing setting; this build carries all of 5.71 to 5.73.

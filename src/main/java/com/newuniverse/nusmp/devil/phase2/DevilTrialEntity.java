@@ -178,9 +178,14 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
                 } else pick = 0;
             }
             case 2 -> {                                                                                    // curse
-                t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
-                t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0));
-                t.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0));
+                WorldDevil wd = WorldDevil.byId(devilId());
+                switch (wd == null ? com.newuniverse.nusmp.devil.DevilAttribute.NONE : wd.attribute()) {          // each devil's own flavour
+                    case GRAVITY -> { t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 3)); t.addEffect(new MobEffectInstance(MobEffects.JUMP, 100, 128)); t.setDeltaMovement(t.getDeltaMovement().add(0, -1.2, 0)); t.hurtMarked = true; }
+                    case TIME -> { t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 80, 2)); t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 120, 2)); }
+                    case SPATIAL -> { Vec3 to = position().add(random.nextGaussian() * 6, 0, random.nextGaussian() * 6); t.teleportTo(to.x, getY(), to.z); }
+                    case FLAME -> t.igniteForSeconds(6);
+                    default -> { t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1)); t.addEffect(new MobEffectInstance(MobEffects.DARKNESS, 80, 0)); t.addEffect(new MobEffectInstance(MobEffects.WITHER, 60, 0)); }
+                }
                 Fx.spray(sl, FxThemes.WORLD, FxOld.SCULK_SOUL, t.getX(), t.getY() + 1, t.getZ(), 12, 0.4, 0.6, 0.4, 0.02);
             }
             default -> { if (doom < 0) { doom = 20; doomAt = t.position(); } }                              // doom: marked now, lands in 1 s
