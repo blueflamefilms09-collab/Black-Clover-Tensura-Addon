@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.59.0 - Floating Castle arc: the pack and its pure rules (stage 1)
+
+NEW
+- The owner's floating_castle_arc pack is in `docs/design/floating_castle_arc/` (master layout, Zagred's two grimoires, canon notes, image prompts, 19 boss drop tables as md + json, the layout picture; the reference images are not copied).
+- `ZagredArcRules` (Kotodama vs spell power, the heart pincer, Conquering Eon, the flood height, the act order) and `ZagredGrimoires` (Basic 6 Words x1, Genesis 18 Words x5 to x10) with `ZagredArcRulesTest`: pure code from the pack, nothing calls it yet.
+NOT built (the pack's build order, one release each): the drop tables (317 new item ids; also `SignatureTable.MAX_EXTRAS` 6 to 32 and a `SignaturePlan.MAX_PIECES` cap of 12 per kill that conflicts with 33-row tables, a decision for you), the grimoires, Zagred arc mode, Licht and Dark Elf Patolli, the floating dungeon, the new bosses.
+KEPT: everything. COST: none (no game code reads it). CAVEATS: the two classes were compiled and tested by the pack's author only here and in CI.
+
 ## 5.58.1 - Fix: the Sage-Forge Hammer recipe
 
 - The 5.58.0 build failed RelicExclusivityTest (no recipe may name a relic). The hammer's recipe is now an explicit exception behind the server setting `sageHammerCraftable` (default on; off = no recipe), like the Devil Contract. Nothing else changed (5.58.0 never got a release).

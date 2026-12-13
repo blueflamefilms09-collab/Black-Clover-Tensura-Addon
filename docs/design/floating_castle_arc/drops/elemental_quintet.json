@@ -1,0 +1,97 @@
+{
+  "boss": "elemental_quintet",
+  "tier": "mid",
+  "signature": {
+    "item": "anime_multiverse:quintet_score_sheet",
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:strength",
+        "seconds": 600,
+        "amplifier": 0
+      }
+    ]
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:judgment_sword_splinter",
+      "chance": 1.0,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": "anime_multiverse:snow_stream_crystal",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:sandstone_stream_grit",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:wing_stream_feather",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:paint_stream_droplet",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:quintet_harmony_draught",
+      "chance": 0.4,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:scattered_stream_scroll",
+      "chance": 0.35,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:five_stream_bracelet",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:stream_woven_mantle",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:quintet_light_greatsword",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:quintet_grimoire_page_elemental_quintet",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:quintet_lore_fragment",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:quintet_conductor_blade",
+      "chance": 0.015,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

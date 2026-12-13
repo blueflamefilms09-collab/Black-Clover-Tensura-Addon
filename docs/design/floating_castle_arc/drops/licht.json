@@ -1,0 +1,166 @@
+{
+  "boss": "licht",
+  "tier": "apex",
+  "signature": {
+    "item": "anime_multiverse:licht_diamond_sigil",
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:strength",
+        "seconds": 900,
+        "amplifier": 1
+      },
+      {
+        "effect": "minecraft:resistance",
+        "seconds": 300,
+        "amplifier": 0
+      }
+    ]
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:sword_magic_shard",
+      "chance": 1.0,
+      "min": 2,
+      "max": 5
+    },
+    {
+      "item": "anime_multiverse:forbidden_underworld_mana",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:elf_soul_crystal",
+      "chance": 0.7,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:magic_stone",
+      "chance": 0.6,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:leg_strength_draught",
+      "chance": 0.45,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:mana_levitation_draught",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:origin_flash_scroll",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:protecting_light_draught",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:floating_sword_bracer",
+      "chance": 0.13,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:elf_king_wedding_robe",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:elf_leader_braid_ribbon",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:origin_flash_blade",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:dweller_absorbing_scabbard",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:licht_dweller_sword",
+      "chance": 0.01,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:licht_destroyer_sword",
+      "chance": 0.01,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:licht_grimoire_page_origin_flash",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:licht_grimoire_page_origin_flash_barrage",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:licht_cheek_lines_tattoo",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:licht_memory_fragment",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:uppermost_chamber_banner",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:conquering_eon_sigil",
+      "chance": 0.005,
+      "min": 1,
+      "max": 1
+    }
+  ],
+  "one_of_one": {
+    "relic": "anime_multiverse:licht_tetia_wedding_keepsake",
+    "echo_chance": 0.25,
+    "echo_boon": [
+      {
+        "effect": "minecraft:regeneration",
+        "seconds": 120,
+        "amplifier": 0
+      },
+      {
+        "effect": "minecraft:absorption",
+        "seconds": 600,
+        "amplifier": 1
+      }
+    ]
+  }
+}
