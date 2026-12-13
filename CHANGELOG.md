@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.72.1 - fix: 5.71.0 did not compile
+
+FIXED: the new `trial.hard` setting was not declared (Phase2Config). 5.71.0 (harder devil trials) and 5.72.0 (Susano'o body) ship in this build; their notes below stand.
+
 ## 5.72.0 - Susano'o body, impact shake
 
 NEW: Susano'o is now a body, from your art: a tall translucent turquoise armoured giant around the user (ribcage with the player inside, big shoulder plates, long arms that sway, a crowned and horned head, a forehead plate, glowing red eyes), a tiled scale-armour texture, a faint glow pass, a slow bob. Everyone nearby sees it (it follows the server's Susano'o timer, up to 1 s late).

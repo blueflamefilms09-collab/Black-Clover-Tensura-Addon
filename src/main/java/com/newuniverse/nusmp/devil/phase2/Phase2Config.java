@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class Phase2Config {
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ENABLED, SUMMON, BETRAY, EP, TRIAL, KINDS, CONFIRM, STACK, SHARED, SEVER, SABOTAGE, CURSE, PACT_ONE, HOOK;
+    private static final ModConfigSpec.BooleanValue HARD, ENABLED, SUMMON, BETRAY, EP, TRIAL, KINDS, CONFIRM, STACK, SHARED, SEVER, SABOTAGE, CURSE, PACT_ONE, HOOK;
     private static final ModConfigSpec.DoubleValue EP_SCALE, IMPRESS, HEALTH_SCALE, DOMINANCE, FIRST, MAX, DEBUFF_POWER;
     private static final ModConfigSpec.IntValue TRIAL_SECONDS, TRIAL_MAX, WEAK_MAX, STRONG_MAX, CONTRACTS_MAX, DEBUFF_SECONDS, FF_HITS, FF_WINDOW, BETRAY_LEAVES;
 
