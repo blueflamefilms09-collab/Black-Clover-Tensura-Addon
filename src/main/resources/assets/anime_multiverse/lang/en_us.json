@@ -20960,5 +20960,8 @@
   "anime_multiverse.forge.bound": "The Sage-Forge Hammer binds itself to you.",
   "anime_multiverse.forge.granted": "The hammer's will is yours: Lord of the Forge.",
   "anime_multiverse.forge.anvil": "Forge Anvil takes your second Ultimate slot.",
-  "dimension.anime_multiverse.kamui": "Kamui"
+  "dimension.anime_multiverse.kamui": "Kamui",
+  "anime_multiverse.skill.mode.grimoire_devil_art": "Devil Art",
+  "anime_multiverse.skill.mode.grimoire_devil_double": "Double Art",
+  "anime_multiverse.skill.mode.grimoire_devil_switch": "Switch Devil"
 }

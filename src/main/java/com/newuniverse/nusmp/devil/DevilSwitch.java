@@ -25,17 +25,17 @@ public final class DevilSwitch {
         return held.get((i + 1) % held.size());
     }
 
-    public static List<String> held(ServerPlayer p) {
+    public static String[] held(ServerPlayer p) {
         List<String> out = new ArrayList<>();
         for (var pact : DevilLedger.get(p.getServer()).pacts(p.getUUID())) if (WorldDevil.byId(pact.devil()) != null) out.add(pact.devil());
-        return out;
+        return out.toArray(new String[0]);
     }
 
     /** @param id a held devil's id, or null for the next one. True when the active devil changed. */
     public static boolean to(ServerPlayer p, String id) {
         DevilContract c = DevilStore.peek(p);
         if (c == null || !c.hasContract()) return say(p, "You hold no devil contract.");
-        List<String> held = held(p);
+        List<String> held = java.util.Arrays.asList(held(p));
         String want = id == null ? next(held, c.devil) : id;
         if (want == null) return say(p, "You hold only one devil.");
         if (!held.contains(want)) return say(p, "You hold no contract with that devil.");

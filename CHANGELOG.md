@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.68.1 - fixes for 5.65.0 to 5.68.0 (their builds failed on source-scan tests)
+
+FIXED: DevilSwitch no longer holds a static collection type (the devil source scan); the Grimoire's devil mode names use three literal lang keys that are in the lang fragment (GuideP2 scan); the Kamui dimension has its own dimension type file and is listed in DimensionAudit and docs/compat/maps.md. No behaviour change. Because 5.65.0 to 5.68.0 did not build, THIS release is the first one that contains the devil switching, the Grimoire devil modes, the closed book gap, Kamui and Susano'o, and the Genesis Seed recipe.
+
 ## 5.68.0 - Genesis Seed recipe
 
 NEW: a crafting recipe for the Genesis Seed (the catalyst that lifts a relic to Genesis grade). There never was one in the git history, so this is new, not a return: 4 hihiirokane ingots at the corners, 4 echo shards on the edges... exactly: hihiirokane / echo shard / hihiirokane over high magisteel / nether star / high magisteel over hihiirokane / echo shard / hihiirokane (4 hihiirokane, 2 high magisteel, 2 echo shards, 1 nether star). KEPT: the item, the tier ritual, its cost. Not gated by a setting (a catalyst is not a relic). The Devil's Core still has no recipe; say if you want one too.

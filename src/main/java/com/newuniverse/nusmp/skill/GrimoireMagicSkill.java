@@ -127,7 +127,9 @@ public class GrimoireMagicSkill extends Skill {
             case WARD -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_ward", "%s Ward", m.word);
             case FINISHER -> Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_cataclysm", "%s Cataclysm", m.word);
             default -> mode >= devilBase(i) && devilArts(i)
-                    ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_devil_" + (mode - devilBase(i)), new String[]{"Devil Art", "Double Art", "Switch Devil"}[Math.min(2, mode - devilBase(i))])
+                    ? (mode - devilBase(i) == 0 ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_devil_art", "Devil Art")
+                        : mode - devilBase(i) == 1 ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_devil_double", "Double Art")
+                        : Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_devil_switch", "Switch Devil"))
                     : devil(i) != null
                     ? Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_union_with", "Devil Union: %s", devil(i).displayName)
                     : Component.translatableWithFallback("anime_multiverse.skill.mode.grimoire_union", "Devil Union");

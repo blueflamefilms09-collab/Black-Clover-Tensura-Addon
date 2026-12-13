@@ -71,6 +71,7 @@ most 4064, `min_y + height` at most 2032, `logical_height` at most `height`, `co
 | anime_multiverse:living_dungeon (removed dungeon, old worlds) | -64 / 192 / 192 | no / yes | anime_multiverse:living_dungeon | roofed | valid, unchanged |
 | anime_multiverse:grimoire_library | 0 / 256 / 256 | yes / no | minecraft:overworld | surface (void flat) | valid, unchanged |
 | anime_multiverse:arc_arena | 0 / 256 / 256 | yes / no | minecraft:overworld | surface (void flat) | valid, unchanged |
+| anime_multiverse:kamui | 0 / 256 / 256 | yes / no | minecraft:overworld | surface (void flat) | valid, new (5.67.0) |
 | anime_multiverse:zogratis_arena | 0 / 256 / 256 | yes / no | minecraft:the_end | surface (void flat) | valid, unchanged |
 | anime_multiverse:dream | 0 / 256 / 256 | yes / no | anime_multiverse:dream | surface (void flat) | valid, unchanged |
 
