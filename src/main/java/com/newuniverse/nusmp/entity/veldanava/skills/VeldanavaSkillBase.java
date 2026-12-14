@@ -36,14 +36,21 @@ public abstract class VeldanavaSkillBase extends Skill {
     @Override public ResourceLocation getSkillIcon() { return icon; }
     @Override public int getModes(ManasSkillInstance i) { return wheel(); }
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), wheel()); }
-    @Override public String getModeId(ManasSkillInstance i, int mode) { return spec.mode(slot(mode)).id(); }
+    @Override public String getModeId(ManasSkillInstance i, int mode) { return modeAt(mode).id(); }
 
     // ---------------------------------------------------------------- the master toggle (3.20.0)
     /** True when the four passives sit under Tensura's own ON/OFF toggle of the skill (setting {@code masterToggle}); false = the old ten-mode wheel with a toggle mode for each passive. */
     protected static boolean master() { return JudgmentConfig.masterToggle(); }
 
     /** The number of modes on the wheel: with the master toggle the four passive entries leave it (their bits stay in the mask and the skill tag, so old saves keep working). */
-    protected final int wheel() { return JudgmentRules.wheelCount(master(), spec.count()); }
+    protected final int wheel() { return JudgmentRules.wheelCount(master(), spec.count()) + VeldanavaExtras.count(spec.id()); }
+
+    /** The mode a wheel position stands for: one of the table's ten, or one of the appended extras after them. */
+    protected final JudgmentRules.Mode modeAt(int wheelMode) {
+        int base = JudgmentRules.wheelCount(master(), spec.count());
+        int w = Math.floorMod(wheelMode, wheel());
+        return w < base ? spec.mode(JudgmentRules.slot(master(), spec.count(), w)) : VeldanavaExtras.of(spec.id()).get(w - base);
+    }
 
     /** The mode of the table ({@link JudgmentRules.Spec#mode}) a wheel position stands for. A position saved by an older build is wrapped into the wheel. */
     protected final int slot(int wheelMode) { return JudgmentRules.slot(master(), spec.count(), wheelMode); }
@@ -78,7 +85,7 @@ public abstract class VeldanavaSkillBase extends Skill {
 
     @Override
     public Component getModeName(ManasSkillInstance i, int mode) {
-        JudgmentRules.Mode m = spec.mode(slot(mode));
+        JudgmentRules.Mode m = modeAt(mode);
         Component name = Component.translatable("anime_multiverse.skill.mode." + spec.id() + "." + m.id());
         if (m.toggle()) return name.copy().append(Component.literal(JudgmentRules.on(JudgmentState.toggles(i), m.index()) ? " [ON]" : " [OFF]"));
         int cd = i.getCoolDown(cdSlot(m));
@@ -134,20 +141,20 @@ public abstract class VeldanavaSkillBase extends Skill {
     @Override
     public void onPressed(ManasSkillInstance i, LivingEntity e, int key, int mode) {
         if (!(e instanceof ServerPlayer p) || !JudgmentConfig.enabled()) return;
-        JudgmentRules.Mode m = spec.mode(slot(mode));
+        JudgmentRules.Mode m = modeAt(mode);
         if (m.toggle()) { toggle(i, p, m); return; }
         boolean mastered = i.isMastered(p);
         if (m.masteryOnly() && !mastered) { fail(p, m.name() + " answers only a mastered " + spec.title() + "."); return; }
         if (i.onCoolDown(cdSlot(m))) { fail(p, m.name() + " is recharging (" + i.getCoolDown(cdSlot(m)) + "s)."); return; }
         if (m.kind() == JudgmentRules.Kind.HELD) { startHeld(i, p, m, mastered); return; }
-        if (m.crouch() && !p.isShiftKeyDown()) { fail(p, "Crouch and press to use " + m.name() + "."); return; }
+        if (m.crouch() && JudgmentConfig.crouchRequired() && !p.isShiftKeyDown()) { fail(p, "Crouch and press to use " + m.name() + "."); return; }
         long now = p.level().getGameTime();
         if (now < p.getPersistentData().getLong(GAP)) return;
 
         double cost = JudgmentRules.cost(m, mastered, JudgmentConfig.costScale());
         boolean free = p.isCreative();
         if (!free && !TensuraBridge.spendMagicule(p, cost)) { fail(p, "Not enough magicules (need " + (long) cost + ")."); return; }
-        boolean done = activate(i, p, m, mastered);
+        boolean done = m.index() >= JudgmentRules.EXTRA_FIRST ? VeldanavaExtras.run(spec, m, p, mastered) : activate(i, p, m, mastered);
         if (!done) {
             if (!free) TensuraBridge.refundMagicule(p, cost);
             return;
@@ -192,14 +199,14 @@ public abstract class VeldanavaSkillBase extends Skill {
 
     @Override
     public boolean onHeld(ManasSkillInstance i, LivingEntity e, int heldTicks, int mode) {
-        JudgmentRules.Mode m = spec.mode(slot(mode));
+        JudgmentRules.Mode m = modeAt(mode);
         if (!(e instanceof ServerPlayer p) || m.kind() != JudgmentRules.Kind.HELD) return true;
         return held(i, p, m, heldTicks, i.isMastered(p));
     }
 
     @Override
     public void onRelease(ManasSkillInstance i, LivingEntity e, int heldTicks, int keyNumber, int mode) {
-        JudgmentRules.Mode m = spec.mode(slot(mode));
+        JudgmentRules.Mode m = modeAt(mode);
         if (e instanceof ServerPlayer p && m.kind() == JudgmentRules.Kind.HELD) released(i, p, m, heldTicks);
     }
 

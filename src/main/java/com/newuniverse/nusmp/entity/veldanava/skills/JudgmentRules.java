@@ -36,6 +36,9 @@ public final class JudgmentRules {
 
     public static final int MODES = 10;
 
+    /** Appended press abilities of 5.82.0 (indices MODES..): they follow the ten modes on the wheel. See {@link VeldanavaExtras}. */
+    public static final int EXTRA_FIRST = MODES;
+
     /** The first four modes of every skill are the passives; with the master toggle (3.20.0) they leave the mode wheel. */
     public static final int TOGGLE_MODES = 4;
 

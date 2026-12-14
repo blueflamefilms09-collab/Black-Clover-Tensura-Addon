@@ -99,7 +99,7 @@ public final class JudgmentSelfTests {
             if (inst.isEmpty()) return Result.fail("the granted skill is not on the player");
             ManasSkillInstance i = inst.get();
             if (!(i.getSkill() instanceof SandalphonSkill sk)) return Result.fail("the instance is not a Sandalphon skill");
-            if (sk.getModes(i) != JudgmentRules.wheelCount(JudgmentConfig.masterToggle(), JudgmentRules.MODES)) return Result.fail("the skill reports " + sk.getModes(i) + " modes");
+            if (sk.getModes(i) != JudgmentRules.wheelCount(JudgmentConfig.masterToggle(), JudgmentRules.MODES) + VeldanavaExtras.count(sk.spec.id())) return Result.fail("the skill reports " + sk.getModes(i) + " modes");
             for (JudgmentRules.Mode m : JudgmentRules.SANDALPHON.modes())
                 if ((!JudgmentConfig.masterToggle() || !m.toggle()) && !m.id().equals(sk.getModeId(i, JudgmentRules.cooldownSlot(JudgmentConfig.masterToggle(), m.index())))) return Result.fail("mode " + m.index() + " is '" + sk.getModeId(i, JudgmentRules.cooldownSlot(JudgmentConfig.masterToggle(), m.index())) + "' not '" + m.id() + "'");
             if (VeldanavaSkills.grant(p, "sandalphon")) return Result.fail("a second grant went through");

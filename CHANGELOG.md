@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.82.0: Veldanava ultimates get three more abilities each, and crouch is no longer needed
+
+**NEW**: each of Sandalphon, Israfil, Jibril, Solomon and Hercules has three more press abilities at the end of its wheel (`VeldanavaExtras`): Sandalphon Debt Burst / Executioner's Step / Writ of Silence; Israfil Labyrinth Anchor / Spatial Veil / Dimensional Rend; Jibril Healing Hymn / Angelic Barrier / Smiting Ray; Solomon Mana Surge / Arcane Lance / Binding Glyphs; Hercules Titan's Leap / Hammerfall Combo / Second Wind. Setting `extraAbilities` (server, default on).
+**CHANGED**: the crouch + press abilities are plain presses now; setting `crouchRequired` (server, default false) restores the old crouch rule. The ten old modes, their numbers, costs and VFX are untouched.
+**NEW**: preview of the Sharingan on the player's face (`docs/previews/sharingan/on_player_face.png`, a 2D composite of the real eye textures at the layer's real offsets, not a game screenshot).
+**Cost (worst case per press)**: one entity query (radius <= 24), at most 12 creatures touched, 1-2 existing Fx packets to nearby players; hits go through the Balance Law. No new particles or textures; the new abilities reuse the existing Judgment / Jibril / Solomon / Hercules Fx.
+**Not done / honest**: not seen in a game. Toggle audit: the Tensura toggle button already works for the 16 skills that declare `canBeToggled` (Sharingan, Mangekyo, Kamui, Veldanava ...); no other skill was found to need it, but this was not tested in a game. The Sharingan on the full body model, a possession indicator, guide, Amaterasu / Tsukuyomi / Chidori and the second grimoire are still open.
+
 ## 5.81.0: shaded, animated icons and animated coloured names for the Naruto and hammer skills
 
 **REPLACED**: the icons of Sharingan, Mangekyo Sharingan, Kamui, Forge Lord and Forge Anvil are redrawn in the Veldanava-medallion style (`tools/icon_forge_v3/naruto_v3.py`): bevelled and specular parts, banded rayed background, lit rim, glint and pulse, 32 frames at 2 ticks; Uniques get the cyan frame, Kamui and Forge Lord the gold medallion. They animate through `client/veldanava/AnimatedIcons` (new `IconStrip.EXTRA`, strips in `textures/skill/extra/`), obeying the same animated/still/classic icon setting. The old pictures are kept in `tools/icon_forge_v3/old_naruto/`.

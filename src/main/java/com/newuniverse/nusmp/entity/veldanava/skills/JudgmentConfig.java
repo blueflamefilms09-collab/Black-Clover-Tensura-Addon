@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class JudgmentConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, REWARD_SCREEN, EXECUTE_PLAYERS, EXECUTE_BOSSES, POCKET_DIMENSION, STRICT_GOVERNANCE, WINGS_FLIGHT, SOLOMON_TERRAIN, SOLOMON_REPLAY, SOLOMON_BYPASS, HERCULES_TERRAIN, HERCULES_BREAK, HERCULES_SHOCKWAVE, HERCULES_UPGRADES, MASTER_TOGGLE, SANDALPHON_UPGRADES, ISRAFIL_UPGRADES, JIBRIL_UPGRADES, SOLOMON_UPGRADES;
+    public static final ModConfigSpec.BooleanValue ENABLED, REWARD_SCREEN, EXECUTE_PLAYERS, EXECUTE_BOSSES, POCKET_DIMENSION, STRICT_GOVERNANCE, WINGS_FLIGHT, SOLOMON_TERRAIN, SOLOMON_REPLAY, SOLOMON_BYPASS, HERCULES_TERRAIN, HERCULES_BREAK, HERCULES_SHOCKWAVE, HERCULES_UPGRADES, MASTER_TOGGLE, CROUCH_REQUIRED, EXTRA_ABILITIES, SANDALPHON_UPGRADES, ISRAFIL_UPGRADES, JIBRIL_UPGRADES, SOLOMON_UPGRADES;
     public static final ModConfigSpec.DoubleValue COST_SCALE, COOLDOWN_SCALE, DEBT_DAMAGE, FINAL_CAP, ACTIVE_DAMAGE_CAP;
     public static final ModConfigSpec.IntValue DEBT_MAX, FIELDS_PER_PLAYER, FIELDS_TOTAL;
 
@@ -69,6 +69,10 @@ public final class JudgmentConfig {
                 .define("jibrilUpgrades", true);
         SOLOMON_UPGRADES = b.comment("true = Solomon has the abilities of 3.24.0: Arcane Convergence bursts back at the foes near you, Mana Zone Erasure's backlash hurts the casters, and the Realm of Magic wears its enemies down. false = the abilities of 3.23.0, without them.")
                 .define("solomonUpgrades", true);
+        CROUCH_REQUIRED = b.comment("true = the old rule: the crouch + press abilities (Condemnation, Guillotine Cleave, ...) need the player to crouch. false = they are plain presses (default since 5.82.0).")
+                .define("crouchRequired", false);
+        EXTRA_ABILITIES = b.comment("true = every Veldanava ultimate skill has three more press abilities at the end of its wheel (default since 5.82.0). false = the wheel of 5.81.0.")
+                .define("extraAbilities", true);
         b.pop();
         SPEC = b.build();
     }
@@ -112,6 +116,10 @@ public final class JudgmentConfig {
     public static boolean herculesShockwave() { return get(HERCULES_SHOCKWAVE); }
 
     public static boolean herculesUpgrades() { return get(HERCULES_UPGRADES); }
+
+    public static boolean crouchRequired() { return get(CROUCH_REQUIRED); }
+
+    public static boolean extraAbilities() { return get(EXTRA_ABILITIES); }
 
     public static boolean masterToggle() { return get(MASTER_TOGGLE); }
 
