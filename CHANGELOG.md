@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.87.0: armour in HD, the full robe set shows by default, the Spirit Dive page needs a spirit
+
+**REPLACED (textures, same layouts, so no model changed)**: every armour texture is re-made at 4x from the untouched originals (`tools/armor_hd/src/`, script `tools/armor_hd/enhance.py`, idempotent): the 11 GeckoLib robe sheets (128x96 -> 512x384), the 24 vanilla-layer sheets (64x32 -> 256x128) and the shared worn-model atlas (128x256 -> 512x1024, wrapped per tile so tiles stay seamless). Smooth premultiplied upscale, fabric weave and fibre grain, edge bevel and soft seam shading.
+**CHANGED**: `relicfx.robeAnime` now defaults to false, so a robe set shows its full worn garments (hood, robe, sleeves, legs, boots) instead of only a cape on a bare body. Set it to true for the old cape-only anime look.
+**FIXED**: the Spirit Dive / Spirit Channeling page showed and worked for everybody when the spirit was unclaimed. It now also needs the player to hold a spirit of that element (server and own client).
+**Cost**: textures are 16x the pixels (about 1.5 MB more video memory in total); no per-tick work.
+**Not done / honest**: the textures are upscaled and shaded originals, NOT repainted art, and the worn 3D models (boxy lofts) are unchanged; a real remake needs new models in Blender. The Spirit gate calls the spirit level's ordinal (> 0 = has a spirit) and the grimoire-list name for the dive page still shows to a client with no player context; not compiled or seen in a game. The Devil assimilation 0% fix and the "two grimoires as a trait" are still open.
+
 ## 5.86.0: feed your Beast Will, only Sword and Anti-Magic grimoires store weapons, an unused-items audit
 
 **NEW**: assimilation (the Beast Will bar that could sit at 1%) can be fed by hand (`BeastWillFeeding`): sneak + use a Tensura magic crystal (low 0.5%, medium 1.5%, high 4% each, the mod's own crystals are not used) or sneak + use a Beast Will Core (10% for a core of the active will, 5% for any other will, normal or passive; the core is consumed). It ignores the daily cap (every point costs an item) and stops at 100%.

@@ -36,9 +36,9 @@ public final class RelicFxOptions {
         HIDE_ARMOUR_RELICS = b.comment("Hide the worn visuals (3D models, glow, particles) of relics worn as head, chest or feet armour. Curios relics have the eye icon of the Curios screen for this; "
                         + "armour has none, so this is its switch (also the 'Toggle relic visuals' key, unbound by default).")
                 .define("hideArmourRelics", false);
-        ROBE_ANIME = b.comment("Wear the Magic Knight robe sets as in the Black Clover anime: only the squad cloak (with its emblem, clasp and collar) on the chest piece, at most one small head piece, "
+        ROBE_ANIME = b.comment("Wear the Magic Knight robe sets as in the Black Clover anime (default off since 5.87.0: the full lofted set looks richer): only the squad cloak (with its emblem, clasp and collar) on the chest piece, at most one small head piece, "
                         + "and nothing on the legs and feet. Off = the older lofted garments (hood, robe, sleeves, hip band, legs, boots).")
-                .define("robeAnime", true);
+                .define("robeAnime", false);
         ROBE_ANIME_BARE = b.comment("Only with robeAnime on: true = the legs, boots and bare-headed pieces of a robe set draw nothing (the 1.48.0 look, only the cloak shows). "
                         + "false (default) = those pieces wear their older model (hip sash, legs, boots, hood), so helmet, leggings and boots show next to the cloak.")
                 .define("robeAnimeBare", false);

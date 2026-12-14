@@ -217,7 +217,7 @@ public abstract class GrimoireBook extends Skill {
     /** Can this mode be selected/cast right now? */
     public boolean usable(ManasSkillInstance i, LivingEntity e, int mode) {
         if (mode < familyCount()) return isUnlocked(i, mode);
-        if (isDive(mode)) return e instanceof ServerPlayer p ? spiritGateOpen(p) : true;
+        if (isDive(mode)) return e instanceof ServerPlayer p ? spiritGateOpen(p) : (e instanceof net.minecraft.world.entity.player.Player cp ? hasSpirit(cp) : true);      // 5.87.0: the client's own player asks hasSpirit too, so the page is not drawn without the spirit
         if (isUnion(mode)) return cover(i).isForbidden();
         if (isMethodPage(mode)) return com.newuniverse.nusmp.mana.method.ManaMethodPages.usable(this, i, e, page(mode).id());      // Mana Method: the Mana Method pages: 3.8.0 the server setting manaMethod.access (mastery of this grimoire / the Rune State / the Mana Zone gate) and the user's own element; manaMethod.enabled
         if (com.newuniverse.nusmp.mana.method.ManaMethodConfig.paused() && isRuneRework(mode)) return false;      // 5.23.0: the rune spells are paused while they are remade
@@ -581,8 +581,19 @@ public abstract class GrimoireBook extends Skill {
         if (el == null) return false;
         var spirit = TensuraStorages.getSpiritFrom(p);
         if (SpiritDiveConfig.requireLord() && (spirit == null || spirit.getSpiritLevel(el) != SpiritualMagic.SpiritLevel.LORD)) return false;   // 4.99.0: the Lord level is only required with spiritDive.requireLordLevel
+        if (!hasSpirit(p)) return false;                                                  // 5.87.0: the dive page shows and works only for a player who really has a spirit of this element (before, an unclaimed spirit opened it for everyone)
         var owner = SpiritSlots.get(p.getServer()).owner(spiritName());
         return owner == null || owner.equals(p.getUUID());
+    }
+
+    /** 5.87.0: does this player hold a spirit of this book's element (any level above none)? Safe on the client for the own player (the storage is synced). */
+    public boolean hasSpirit(net.minecraft.world.entity.player.Player p) {
+        Element el = spiritElement();
+        if (el == null) return false;
+        var spirit = TensuraStorages.getSpiritFrom(p);
+        if (spirit == null) return false;
+        var lv = spirit.getSpiritLevel(el);
+        return lv != null && lv.ordinal() > 0;
     }
 
     /** 0.38: the transformation armour this book's Spirit Dive puts on (null = none): Sylph's wind, Salamander's fire. */
