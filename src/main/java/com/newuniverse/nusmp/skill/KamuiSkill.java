@@ -40,6 +40,8 @@ import java.util.UUID;
  * Barrage, Kamui Lightning Cutter and Space-Time Tear. Both eyes together halve every rest. Server only. Worst case per cast: one entity query (at most {@code SkillTargets.MAX_FOES}), at most 8 pulled, 10 hit.
  */
 public class KamuiSkill extends NUSkill {
+    @Override protected int[] nameColors() { return new int[]{0x9A6BFF, 0x4FD8FF, 0xF2EAFF}; }
+
     static final SkillText TEXT = SkillText.of("kamui", "Mastered Mangekyo Sharingan: Kamui",
             "Ultimate. Both eyes awake. Kamui Vortex, Kamui Portal, Spatial Severance (sneak: Kamui Shuriken), Kamui Step, Susano'o (flight, heavy damage reduction, a twin-blade string, Chakra Dash, Shuriken Barrage, Lightning Cutter, Space-Time Tear). Both eyes halve every rest.");
     private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear", "cyclone"};

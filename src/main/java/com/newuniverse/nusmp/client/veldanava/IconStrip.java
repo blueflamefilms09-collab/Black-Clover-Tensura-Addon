@@ -14,6 +14,10 @@ public final class IconStrip {
 
     /** The five Ultimate skills, in the order of the Will of the Creator cards. */
     public static final List<String> IDS = List.of("sandalphon", "israfil", "jibril", "solomon", "hercules");
+    /** 5.81.0: skills whose icon is {@code textures/skill/<id>.png} and animates the same way (strip at {@code textures/skill/extra/<id>_anim.png}). Appended only. */
+    public static final List<String> EXTRA = List.of("sharingan", "mangekyo_sharingan", "kamui", "forge_lord", "forge_anvil");
+    /** Every icon the game animates: {@link #IDS} then {@link #EXTRA}. */
+    public static final List<String> ALL = java.util.stream.Stream.concat(IDS.stream(), EXTRA.stream()).toList();
     /** The skills that had an icon before 3.17.0 (their old sprite is kept as {@code <id>_classic.png}); Solomon and Hercules had none. */
     public static final List<String> WITH_CLASSIC = List.of("sandalphon", "israfil", "jibril");
 
@@ -24,10 +28,10 @@ public final class IconStrip {
     private static final String BASE = "textures/skill/veldanava/";
 
     /** The still hero frame; the path the skill itself names as its icon, and the one the game swaps for the animation. */
-    public static String stillPath(String id) { return BASE + id + ".png"; }
+    public static String stillPath(String id) { return EXTRA.contains(id) ? "textures/skill/" + id + ".png" : BASE + id + ".png"; }
 
     /** The 32 px strip (32 x 32N). */
-    public static String stripPath(String id) { return BASE + id + "_anim.png"; }
+    public static String stripPath(String id) { return EXTRA.contains(id) ? "textures/skill/extra/" + id + "_anim.png" : BASE + id + "_anim.png"; }
 
     /** The 128 px strip (128 x 128N), drawn on the card screen. */
     public static String hdStripPath(String id) { return BASE + id + "_anim_hd.png"; }

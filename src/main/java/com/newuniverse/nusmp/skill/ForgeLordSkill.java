@@ -44,6 +44,8 @@ import java.util.List;
  * Cost: a press = one skill lookup + one item check; the refining tick only runs Tensura's own refining tick.
  */
 public class ForgeLordSkill extends NUSkill implements ISynthesisSeparation, IResearcherEnchanter, IRefining<ForgeLordSkill> {
+    @Override protected int[] nameColors() { return new int[]{0xFFD04A, 0xFF8A2A, 0xFFF3C0}; }
+
     static final SkillText TEXT = SkillText.of("forge_lord", "Lord of the Forge",
             "The Sage-Forge Hammer's will. Reforge items back into their parts, refine, engrave weapons and separate ore, as Degenerate, Godly Craftsman and Raphael do. "
                     + "Needs Forge Anvil (it takes the second Ultimate slot) and the hammer in your main hand. Enchanting modes have long cooldowns.");

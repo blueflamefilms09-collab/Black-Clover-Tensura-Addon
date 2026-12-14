@@ -57,7 +57,26 @@ public abstract class NUSkill extends Skill {
     @Override public ResourceLocation getSkillIcon() { return icon; }
 
     @Override
-    public MutableComponent getName() { return Component.translatableWithFallback(text.nameKey(), text.name()); }
+    public MutableComponent getName() {
+        MutableComponent base = Component.translatableWithFallback(text.nameKey(), text.name());
+        int[] cs = nameColors();
+        if (cs == null || cs.length < 2) return base;
+        String s = net.minecraft.locale.Language.getInstance().getOrDefault(text.nameKey(), text.name());
+        double t = (System.currentTimeMillis() % 3200L) / 3200.0;                       // a colour wave that drifts along the name (5.81.0); the name is a few letters, so this is cheap
+        MutableComponent out = Component.empty();
+        for (int i = 0; i < s.length(); i++) {
+            double x = ((t - i * 0.06) % 1.0 + 1.0) % 1.0 * cs.length;
+            int a = (int) x % cs.length, b = (a + 1) % cs.length;
+            double f = x - Math.floor(x);
+            int c = 0;
+            for (int sh = 16; sh >= 0; sh -= 8) c |= (int) Math.round(((cs[a] >> sh & 255) * (1 - f)) + ((cs[b] >> sh & 255) * f)) << sh;
+            out.append(Component.literal(String.valueOf(s.charAt(i))).withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(c)));
+        }
+        return out;
+    }
+
+    /** Two or more RGB colours the skill's name cycles through (animated gradient); null = the plain name. */
+    protected int[] nameColors() { return null; }
 
     /** 5.78.0: a skill that only gave getModeId showed the raw key in the Tensura menu; the name now falls back to the id's last word, spaced and capitalised. Skills that override this keep their own. */
     @Override

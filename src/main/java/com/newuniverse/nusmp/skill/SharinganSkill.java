@@ -22,6 +22,8 @@ import io.github.manasmods.manascore.network.api.util.Changeable;
  * Everything is server side; no tick work (a timestamp in the player's persistent data and one check when a blow lands).
  */
 public class SharinganSkill extends NUSkill {
+    @Override protected int[] nameColors() { return new int[]{0xFF3B3B, 0xB01020, 0xFF9A4A}; }
+
     static final SkillText TEXT = SkillText.of("sharingan", "Sharingan",
             "Unique. Torn from Kakashi's eye. Modes: Sharingan Eyes (30 seconds of night vision, speed and a one-in-five chance to read and dodge a blow; 90 second rest) and Read. It can one day evolve into the Rinnegan.");
     private static final String[] IDS = {"eyes", "read", "passive", "take"};

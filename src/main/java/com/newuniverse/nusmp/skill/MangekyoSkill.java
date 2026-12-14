@@ -18,6 +18,8 @@ import net.minecraft.world.phys.Vec3;
  * 2 = Left (Kamui Snipe, long range). A mastered owner who has taken a Phase 2 eye (Take Their Eyes) can awaken the other one. Server side only; a timestamp and one check per blow, one ray per snipe.
  */
 public class MangekyoSkill extends NUSkill {
+    @Override protected int[] nameColors() { return new int[]{0xFF2A50, 0xE0307A, 0xFFE3EC}; }
+
     static final SkillText TEXT = SkillText.of("mangekyo_sharingan", "Mangekyo Sharingan",
             "Unique. Evolved from a mastered Sharingan by taking the life of a named subordinate. Right eye: Kamui Phase (10 s untouchable, 60 s rest). Left eye: Kamui Snipe (a spatial strike up to 64 blocks away, 20 s rest). Take a Phase 2 eye to awaken the other.");
     static final String BITS = "anime_multiverse_mangekyo_eyes"; public static final String PHASE_UNTIL = "anime_multiverse_mangekyo_phase";

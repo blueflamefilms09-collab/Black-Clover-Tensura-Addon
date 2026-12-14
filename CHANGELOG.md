@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.81.0: shaded, animated icons and animated coloured names for the Naruto and hammer skills
+
+**REPLACED**: the icons of Sharingan, Mangekyo Sharingan, Kamui, Forge Lord and Forge Anvil are redrawn in the Veldanava-medallion style (`tools/icon_forge_v3/naruto_v3.py`): bevelled and specular parts, banded rayed background, lit rim, glint and pulse, 32 frames at 2 ticks; Uniques get the cyan frame, Kamui and Forge Lord the gold medallion. They animate through `client/veldanava/AnimatedIcons` (new `IconStrip.EXTRA`, strips in `textures/skill/extra/`), obeying the same animated/still/classic icon setting. The old pictures are kept in `tools/icon_forge_v3/old_naruto/`.
+**NEW**: those five skills' names are drawn as an animated colour wave (`NUSkill.nameColors()`, null for every other skill).
+**Cost**: five more 32 px textures re-uploaded every second tick, no allocation; a name builds a few styled letters per draw. Not seen in a game; the other recently added skills still have plain icons.
+
 ## 5.80.1: fix the build of 5.79.x/5.80.0
 
 **FIXED**: the old cube Susano'o stage-1 animation moved bones its model lacks (`GeoAssetsTest`); the generator now writes only each stage's own bones. No other change (5.80.0's Blender Susano'o is what ships).

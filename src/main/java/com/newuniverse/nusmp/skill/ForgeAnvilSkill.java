@@ -8,6 +8,8 @@ import net.minecraft.world.entity.LivingEntity;
  * Lord of the Forge refuses to work without it (ForgeRules.canUse). No modes, no cost, no tick, nothing on press.
  */
 public class ForgeAnvilSkill extends NUSkill {
+    @Override protected int[] nameColors() { return new int[]{0xFF9A3A, 0xFFD04A}; }
+
     static final SkillText TEXT = SkillText.of("forge_anvil", "Forge Anvil",
             "The anvil half of the Sage-Forge Hammer. It does nothing alone, but Lord of the Forge cannot work without it. Takes one Ultimate slot.");
 

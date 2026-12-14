@@ -61,7 +61,7 @@ public final class AnimatedIcons {
 
     private static Map<String, ResourceLocation> locations(Function<String, String> path) {
         Map<String, ResourceLocation> m = new HashMap<>();
-        for (String id : IconStrip.IDS) m.put(id, loc(path.apply(id)));
+        for (String id : IconStrip.ALL) m.put(id, loc(path.apply(id)));
         return Map.copyOf(m);
     }
 
@@ -79,7 +79,7 @@ public final class AnimatedIcons {
     }
 
     private static void apply(TextureManager tm, ResourceManager rm, AnimatedIconOptions.Style style) {
-        for (String id : IconStrip.IDS) {
+        for (String id : IconStrip.ALL) {
             ResourceLocation at = STILL.get(id);
             AbstractTexture now = tm.getTexture(at, null);
             switch (style) {
