@@ -1,6 +1,8 @@
 # Changelog
 
-## 5.98.0: Forge Hammer admin rebind
+## 5.98.0: Forge Hammer admin rebind, charter grimoire models completed
+
+**FIXED (5.97.1 build failed)**: the four charter grimoires (Royal Examiner, Zarick, Zuta, Megicula) now have the full model set (3D body, icon, _v1 and textures) that `CanonGrimoireAssetsTest` requires. They borrow Ban's book art as a placeholder; their own art is still to do.
 
 **NEW**: `/multiverse forge rebind <player>` (operator, level 2): binds the Sage-Forge Hammer in that player's main hand to them and grants Lord of the Forge and Forge Anvil. For a hammer that was copied from another player's and stayed bound to them. A bound hammer now tells a wrong holder (action bar, every 10 s) who it is bound to and how to free it.
 **KEPT**: the first-holder binding, the `forgeSkills` setting, the 1-of-1 rule. **Cost**: one string compare per player every 2 s while holding a foreign hammer. **Not checked**: not run in a game or on a server; the Tensura give/remove disagreement is not changed (it is in the other mod).
