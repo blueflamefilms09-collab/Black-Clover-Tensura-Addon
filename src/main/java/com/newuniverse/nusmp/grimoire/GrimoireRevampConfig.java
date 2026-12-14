@@ -12,6 +12,7 @@ public final class GrimoireRevampConfig {
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.BooleanValue CLASSIC;
     private static final ModConfigSpec.BooleanValue SMOOTH_SNEAK;
+    private static final ModConfigSpec.BooleanValue SKILL_COLOURS;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -22,6 +23,8 @@ public final class GrimoireRevampConfig {
         SMOOTH_SNEAK = b.comment("A floating or hip grimoire glides between its standing and crouching place over about 4 ticks instead of jumping the moment you crouch (5.8.1). "
                 + "Off = the old instant jump. Takes effect at once, no restart.")
                 .define("smoothSneak", true);
+        SKILL_COLOURS = b.comment("Skill names are drawn in the colour of their class like the Skill Books mod (Extra amber, Unique aqua, Ultimate gold and crimson), as a slow colour wave. Off = plain names. Takes effect at once (5.89.0).")
+                .define("skillNameColours", true);
         b.pop();
         SPEC = b.build();
     }
@@ -31,6 +34,11 @@ public final class GrimoireRevampConfig {
     /** {@code visual.smoothSneak}; true while the file is not loaded. */
     public static boolean smoothSneak() {
         try { return SMOOTH_SNEAK.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.skillNameColours}; true while the file is not loaded. */
+    public static boolean skillColours() {
+        try { return SKILL_COLOURS.get(); } catch (IllegalStateException notLoaded) { return true; }
     }
 
     /** {@code visual.classicGrimoires}; false while the file is not loaded (the safe default is the new look). */

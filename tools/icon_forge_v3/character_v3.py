@@ -94,3 +94,86 @@ def _(c):
     for y in (66, 76, 86):
         c.flat(taper((56, y), (94, y - 4), 3.0, 0.4), (210, 255, 240), 0.8)
     hero(c, 34, 94, 34, (50, 120, 70), hair=(20, 20, 30), arm_up=0.45)
+
+
+@char("mirror", "extra", pal((200, 170, 255), (110, 80, 190), (240, 230, 255), (190, 150, 255), (50, 30, 100), (8, 4, 24)))
+def _(c):
+    # Gauche: a tall ornate violet mirror with a pale reflection, the caster before it with a hand raised
+    c.part(circle(60, 46, 30, 38), (150, 110, 230), bevel=4.4, spec=0.5)
+    c.part(circle(60, 46, 24, 32), (225, 215, 255), bevel=3.0, spec=0.7)
+    c.flat(taper((46, 20), (76, 60), 5.0, 1.0), (255, 255, 255), 0.5)
+    c.part(circle(60, 12, 4.2), (255, 220, 120), bevel=1.6, spec=0.7)
+    hero(c, 28, 94, 40, (90, 60, 160), hair=(40, 30, 40), arm_up=0.7)
+
+
+@char("dream", "extra", pal((190, 160, 255), (110, 80, 190), (255, 230, 250), (220, 170, 255), (40, 24, 90), (6, 4, 24)))
+def _(c):
+    # Dorothy: a crescent moon over a soft cloud bed, dream stars drifting, the dreamer asleep-standing under it
+    c.part(circle(62, 30, 22), (250, 230, 160), bevel=4.0, spec=0.6)
+    c.cut(circle(72, 26, 19), (60, 40, 120), 1.0)
+    for (x, y, r) in ((22, 16, 3.6), (40, 8, 3.0), (86, 62, 3.4), (16, 52, 2.8), (80, 8, 2.8)):
+        c.part(star(x, y, r, r * 0.35, 4), (255, 240, 200), bevel=1.2, spec=0.6)
+    for (x, y, r) in ((38, 80, 12), (58, 78, 14), (78, 82, 11)):
+        c.part(circle(x, y, r, r * 0.7), (236, 226, 255), bevel=3.0, spec=0.3)
+    hero(c, 40, 78, 34, (150, 110, 210), hair=(250, 210, 120), arm_up=0.35)
+
+
+@char("cotton", "extra", pal((255, 240, 250), (240, 170, 210), (255, 255, 255), (255, 180, 230), (130, 60, 120), (24, 8, 30)))
+def _(c):
+    # Charmy: a fat white sheep-cloud with a pink face, the cook in front with a spoon-wand
+    for (x, y, r) in ((34, 40, 14), (52, 32, 16), (70, 40, 14), (44, 52, 14), (62, 52, 14)):
+        c.part(circle(x, y, r), (250, 246, 250), bevel=3.6, spec=0.2)
+    c.part(circle(52, 48, 8, 9), (250, 190, 200), bevel=2.0)
+    c.dot(49, 46, 1.4, (60, 30, 50), 1.0, glow=False); c.dot(56, 46, 1.4, (60, 30, 50), 1.0, glow=False)
+    hero(c, 28, 94, 36, (240, 130, 180), hair=(200, 100, 160), arm_up=0.6)
+
+
+@char("painting", "extra", pal((255, 190, 120), (200, 90, 90), (255, 245, 220), (255, 160, 90), (100, 40, 50), (20, 8, 14)))
+def _(c):
+    # Rill: a wooden palette with paint dabs and a long brush, the painter holding it up
+    c.part(poly([(30, 20), (74, 14), (92, 40), (80, 70), (50, 76), (26, 52)], round_=5.0), (190, 130, 80), bevel=3.8, spec=0.3)
+    for (x, y, col) in ((44, 30, (230, 60, 60)), (60, 28, (240, 200, 60)), (74, 42, (60, 150, 230)), (66, 58, (80, 200, 100)), (48, 54, (180, 80, 220))):
+        c.part(circle(x, y, 5.0), col, bevel=2.2, spec=0.7)
+    c.part(taper((84, 90), (46, 36), 2.2, 1.2), (150, 100, 60), bevel=1.2)
+    c.part(taper((46, 36), (38, 24), 1.6, 0.4), (240, 70, 90), bevel=1.0)
+    hero(c, 24, 94, 36, (230, 120, 90), hair=(80, 50, 40), arm_up=0.5)
+
+
+@char("slash", "extra", pal((230, 240, 255), (110, 130, 170), (255, 255, 255), (180, 220, 255), (40, 50, 80), (6, 8, 16)))
+def _(c):
+    # Jack the Ripper: three bright mana-blade slashes across the dark, a hooded stalker with a mask below
+    for (x0, y0, x1, y1) in ((14, 20, 86, 58), (20, 52, 90, 16), (12, 38, 88, 36)):
+        c.part(taper((x0, y0), (x1, y1), 0.6, 4.2, curve=0.1), (230, 244, 255), bevel=1.2, spec=0.8)
+        c.add(blur(line([(x0, y0), (x1, y1)], 3.0, False), 2.5), (170, 220, 255), 0.5)
+    c.part(poly([(42, 56), (62, 56), (68, 96), (36, 96)], round_=2.0), (46, 50, 74), bevel=2.8, spec=0.2)
+    c.part(circle(52, 52, 8), (30, 34, 54), bevel=2.4)
+    c.part(poly([(46, 50), (58, 50), (58, 56), (46, 56)], round_=0.5), (235, 235, 245), bevel=1.0, spec=0.5)
+    c.dot(49, 52, 1.3, (255, 70, 70), 1.0); c.dot(55, 52, 1.3, (255, 70, 70), 1.0)
+
+
+@char("compass", "extra", pal((255, 214, 120), (176, 120, 56), (255, 246, 210), (255, 200, 100), (90, 56, 20), (20, 12, 6)))
+def _(c):
+    # Letoile: a brass compass with a gold-and-red needle and cardinal ticks, the navigator beside it
+    c.part(ring(62, 44, 30, 5.0), (210, 150, 60), bevel=2.6, spec=0.7)
+    c.part(circle(62, 44, 25), (250, 236, 190), bevel=2.0, spec=0.3)
+    for a in range(0, 360, 45):
+        r = math.radians(a)
+        c.flat(line([(62 + 21 * math.cos(r), 44 + 21 * math.sin(r)), (62 + 25 * math.cos(r), 44 + 25 * math.sin(r))], 1.4, False), (120, 70, 30), 1.0)
+    c.part(poly([(62, 18), (67, 44), (62, 70), (57, 44)], round_=0.6), (220, 60, 50), bevel=2.0, spec=0.6)
+    c.part(poly([(62, 70), (67, 44), (62, 44), (57, 44)], round_=0.4), (250, 250, 250), bevel=1.0)
+    c.part(circle(62, 44, 3.4), (255, 214, 90), bevel=1.4, spec=0.8)
+    hero(c, 24, 94, 36, (150, 100, 60), hair=(200, 60, 50), arm_up=0.4)
+
+
+@char("game", "extra", pal((140, 240, 200), (60, 150, 120), (240, 255, 250), (120, 255, 210), (16, 70, 60), (4, 16, 16)))
+def _(c):
+    # Gifso: a great die and a checkered board, the game-master standing over his game
+    c.part(poly([(14, 80), (86, 80), (96, 94), (4, 94)], round_=1.0), (60, 150, 120), bevel=2.4, spec=0.3)
+    for i in range(5):
+        for j in range(2):
+            if (i + j) % 2 == 0:
+                c.flat(poly([(14 + i * 14.4 - j * 5, 80 + j * 7), (28.4 + i * 14.4 - j * 5, 80 + j * 7), (29 + i * 14.4 - j * 5, 87 + j * 7), (13 + i * 14.4 - j * 5, 87 + j * 7)], round_=0.2), (220, 255, 240), 0.8)
+    c.part(poly([(52, 22), (82, 22), (82, 52), (52, 52)], round_=3.4), (240, 250, 246), bevel=3.8, spec=0.6)
+    for (x, y) in ((58, 28), (76, 28), (67, 37), (58, 46), (76, 46)):
+        c.dot(x, y, 2.4, (30, 130, 100), 1.0, glow=False)
+    hero(c, 28, 90, 38, (40, 150, 120), hair=(30, 30, 50), arm_up=0.5)

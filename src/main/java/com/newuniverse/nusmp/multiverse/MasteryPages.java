@@ -138,6 +138,7 @@ public final class MasteryPages {
                     .append(Component.literal(page.name()).withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD)));
             p.sendSystemMessage(Component.translatable("anime_multiverse.page." + book.getRegistryName().getPath() + "." + page.id()).withStyle(ChatFormatting.GRAY, ChatFormatting.ITALIC));
             p.serverLevel().playSound(null, p.blockPosition(), SoundEvents.BOOK_PAGE_TURN, SoundSource.PLAYERS, 1.0f, 0.8f);
+            com.newuniverse.nusmp.book.GrimoireSummon.onSpellSwitch(p, GrimoirePages.magicOf(inst), false);      // 5.89.0: a floating grimoire turns its pages to the new page (the same flip as a spell switch, once per unlock, bounded by its 2-tick guard)
             MultiverseSync.markDirty(p);
             return m;
         }

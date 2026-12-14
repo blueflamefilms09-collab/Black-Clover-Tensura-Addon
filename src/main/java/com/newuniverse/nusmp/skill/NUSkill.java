@@ -36,6 +36,7 @@ public abstract class NUSkill extends Skill {
     private static final ThreadLocal<Double> PAYING = new ThreadLocal<>();
 
     private final SkillText text;
+    private final String kind;
     private final ResourceLocation icon;
     /** True for the Ultimate evolutions (Lord of Summons, Hero's Argonaut ...), whose numbers come from the ULTIMATE tier. The old path: kept for anything without a class. */
     protected final boolean ultimate;
@@ -44,6 +45,7 @@ public abstract class NUSkill extends Skill {
 
     protected NUSkill(SkillType type, SkillText text, boolean ultimate) {
         super(type);
+        this.kind = String.valueOf(type).toUpperCase(java.util.Locale.ROOT);
         this.text = text;
         this.ultimate = ultimate;
         this.icon = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/" + text.id() + ".png");
@@ -76,7 +78,15 @@ public abstract class NUSkill extends Skill {
     }
 
     /** Two or more RGB colours the skill's name cycles through (animated gradient); null = the plain name. */
-    protected int[] nameColors() { return null; }
+    protected int[] nameColors() { return classColours(); }
+
+    /** 5.89.0: every skill name wears its class colours like the Skill Books mod, unless the skill sets its own or the client setting visual.skillNameColours is off. */
+    private int[] classColours() {
+        if (!com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.skillColours()) return null;
+        if (ultimate || kind.equals("ULTIMATE")) return ULTIMATE_COLOURS;
+        return switch (kind) { case "UNIQUE" -> UNIQUE_COLOURS; case "EXTRA" -> EXTRA_COLOURS; default -> null; };
+    }
+    private static final int[] ULTIMATE_COLOURS = {0xFFD34D, 0xFF5A3C, 0xFFD34D}, UNIQUE_COLOURS = {0x5CF0F0, 0xA58BFF, 0x5CF0F0}, EXTRA_COLOURS = {0xFFB347, 0xFFE27A, 0xFFB347};
 
     /** 5.78.0: a skill that only gave getModeId showed the raw key in the Tensura menu; the name now falls back to the id's last word, spaced and capitalised. Skills that override this keep their own. */
     @Override

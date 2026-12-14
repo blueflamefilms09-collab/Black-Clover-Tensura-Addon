@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.89.0: skill names in class colours, hero grimoire names, seven more character icons, page flip on unlock
+
+**NEW**: every skill name wears its class colours like the Skill Books mod (Extra amber, Unique aqua-violet, Ultimate gold-crimson) as a slow colour wave; skills that set their own colours keep them. Client setting `visual.skillNameColours` (default on, false = plain names).
+**NEW**: seven more character icons (the generator is `tools/icon_forge_v3/character_v3.py`): Mirror (Gauche), Dream (Dorothy), Cotton (Charmy), Painting (Rill), Slash (Jack the Ripper), Compass (Letoile), Game (Gifso). Preview `docs/previews/character_icons/eleven.png` (eleven in all with the earlier four).
+**REPLACED**: the eight hero grimoires now carry their hero's name: "William Vangeance's World Tree Magic", "Gauche Adlai's Mirror Magic", "Dorothy Unsworth's Dream Magic", "Charmy Pappitson's Cotton Magic", "Rill Boismortier's Painting Magic", "Jack the Ripper's Slash Magic", "Letoile Becquerel's Compass Magic", "Gifso's Game Magic" (lang values only; ids unchanged, so saves and commands are untouched). Old icons stay in `textures/skill_old/`.
+**NEW**: when a page unlocks and the grimoire is floating, it turns its pages to the new page (the spell-switch flip, once per unlock, with its 2-tick guard).
+**Cost**: the name colour is a few-letter loop per drawn name; one packet per unlock to nearby players.
+**Not done / honest**: not compiled here (CI is the first compile), nothing seen in a game. The grimoire "white gap" around the sigil is still not found (needs a screenshot of the exact book state). Icons: 11 of ~160 character/skill icons redrawn, all still pictures.
+
 ## 5.88.1: fix: the vanilla armour layers go back to their vanilla size
 
 CI on 5.87.0 failed: `BossCoreAssetsTest` and `BossDropAssetsTest` pin the worn layers (`textures/models/armor/*_layer_N.png`) at the vanilla 64x32. Those 24 files are the originals again; the HD pass now covers only the 11 robe sheets and the worn-model atlas. (5.87.0 itself was never released.)
