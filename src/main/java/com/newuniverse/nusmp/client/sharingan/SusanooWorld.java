@@ -26,7 +26,14 @@ public final class SusanooWorld {
     private static final BossMeshDraw[] STAGES = {new BossMeshDraw("susano_s1"), new BossMeshDraw("susano_s2"), new BossMeshDraw("susano_s3"), new BossMeshDraw("susano_s4"), new BossMeshDraw("susano_s5"), new BossMeshDraw("susano_s6")};
     /** Ticks after it rises at which each stage begins. */
     private static final int[] STAGE_AT = {0, 30, 70, 120, 180, 260};
-    private static final float[] SIZE = {0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.35f};   // 5.82.0: was 1.3..2.4 ("so giant"): now a little bigger than the player
+    private static final float[] SIZE = {0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.35f};   // 5.82.0: was 1.3..2.4 ("so giant"): now a little bigger than the player (kept as the old values)
+    /**
+     * 5.95.0: the meshes are 4 to 9 blocks tall at scale 1 (ribs 3.9, bust 1.4..7.3, perfect 0.9..8.6) and their chest sits 2 to 4 blocks above their origin, so at the old scales the giant floated above the
+     * player's head. Now each stage is scaled to about 2x the player and lowered so ITS CHEST is where the player's chest is (the player stands inside it, as in the anime); the standing samurai keeps its feet on the ground.
+     */
+    private static final float[] FIT = {0.55f, 0.5f, 0.5f, 0.5f, 0.42f, 0.45f};
+    private static final float[] CHEST = {2.0f, 3.8f, 3.8f, 3.8f, 3.8f, -1f};      // the height of the mesh's chest at scale 1 (-1: stands on the ground)
+    private static final float PLAYER_CHEST = 1.2f;
     private static final java.util.Map<Integer, Long> RISEN = new java.util.HashMap<>();
 
     static int stageFor(long age) { int s = 0; for (int i = 1; i < STAGE_AT.length; i++) if (age >= STAGE_AT[i]) s = i; return s; }
@@ -59,9 +66,9 @@ public final class SusanooWorld {
                                 pose.pushPose();
                 pose.translate(dx, dy, dz);
                 pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot)));
-                float grow = SIZE[stage] * (0.85f + 0.15f * Math.min(1f, (age - STAGE_AT[stage] + partial) / 40f));   // each level swells a little as it forms
-                pose.scale(grow, grow, grow);
-                pose.translate(0, 0, 0);
+                float k = FIT[stage] * (0.85f + 0.15f * Math.min(1f, (age - STAGE_AT[stage] + partial) / 40f));
+                pose.translate(0, CHEST[stage] < 0 ? 0 : PLAYER_CHEST - CHEST[stage] * k, 0);        // the player's chest is the giant's chest
+                pose.scale(k, k, k);
                 STAGES[stage].draw(pose, buffers, 0xF000F0, 0xE6FFFFFF, 0xFFFFFFFF, dx * dx + dy * dy + dz * dz);
                 pose.popPose();
             }

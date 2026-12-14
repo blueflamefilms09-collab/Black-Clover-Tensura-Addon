@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.95.0: Susano'o wraps the player instead of floating over them
+
+**FIXED (client, cosmetic)**: the player's Susano'o was drawn from the player's feet at scale 0.8 to 1.35, but its meshes are 4 to 9 blocks tall at scale 1 with the chest 2 to 4 blocks above the origin, so it was 5 to 11 blocks tall and floated above the head. Each of the six stages is now scaled to about twice the player (0.42 to 0.55) and lowered so its chest is at the player's chest: the player stands inside the ribs and bust like Kakashi and Sasuke in the anime; the standing samurai stage keeps its feet on the ground. The rise animation and stages are unchanged.
+**KEPT**: the old scale table is still in the source (`SIZE`) but no longer drawn; Kakashi's boss Susano'o is a separate model and is untouched. **Cost**: unchanged (same model, one translate).
+**Caveat**: not seen in a game. The chest heights are read from the mesh files' pivots (torso 2.1, shoulders 5.4 blocks), so a stage may sit a little high or low; tell me which and by how much and I will tune the numbers. No setting restores the old size (the old table is kept for that).
+
 ## 5.94.0: character grimoires name their magic ("Yuno's Wind Magic")
 
 **NEW (client, cosmetic)**: when the grimoire you hold or carry is a character's (Yuno, Fuegoleon, Noelle, Yami, ...), the skill menu and every place that shows the skill name now read "Yuno's Wind Magic" instead of "Wind Magic". A plain grimoire keeps the plain name, and the hero grimoires that already carry a full name (William's World Tree, Gauche's Mirror, ...) are left as they are. The client looks at your own grimoires once a second (hands, Grimoire Slot, inventory) and publishes magic -> first name; the skill name reads it.
