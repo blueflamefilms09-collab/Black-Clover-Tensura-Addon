@@ -171,7 +171,7 @@ public final class ArcWorldCredit {
         List<Filterable<Component>> pages = new ArrayList<>();
         for (String page : SagaRewards.bookPages(saga, names)) pages.add(Filterable.passThrough(Component.literal(page)));
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(SagaRewards.bookTitle(saga)), SagaRewards.BOOK_AUTHOR, 0, pages, true));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(SagaRewards.bookTitle(saga).length() <= 32 ? SagaRewards.bookTitle(saga) : SagaRewards.bookTitle(saga).substring(0, 32)), SagaRewards.BOOK_AUTHOR, 0, pages, true));
         hand(p, book);
     }
 
