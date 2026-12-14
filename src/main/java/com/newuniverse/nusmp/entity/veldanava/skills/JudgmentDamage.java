@@ -52,7 +52,7 @@ public final class JudgmentDamage {
 
     /** A true hit scaled the way every addon spell is (EP of the caster, Balance Law caps) and limited by the config's cap for one press. */
     public static boolean hit(LivingEntity owner, LivingEntity target, float baseDamage, double masteryFraction) {
-        float scaled = BalanceLaw.damage(owner, target, baseDamage, masteryFraction);
+        float scaled = (float) (BalanceLaw.damage(owner, target, baseDamage, masteryFraction) * VeldanavaScaling.factor(owner));   // 5.84.0: grows with EP up to the server's cap
         return raw(owner, target, (float) Math.min(JudgmentConfig.activeCap(), scaled));
     }
 

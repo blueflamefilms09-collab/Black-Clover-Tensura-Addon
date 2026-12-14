@@ -103,6 +103,9 @@ public final class SolomonEvents {
         DamageSource src = e.getSource();
         if (JudgmentConfig.solomonBypass() && src.getEntity() instanceof ServerPlayer atk && JudgmentState.onFor(atk, CODE, 1) && AntiMagic.isMagic(src) && e.getNewDamage() < e.getOriginalDamage())
             e.setNewDamage(BalanceLaw.cap(who, e.getOriginalDamage()));
+        // 5.84.0: while the toggle is on, every magic blow of the owner carries true magic force: +25% (more with EP, up to the epScalingCap), after armour, still under the Balance Law's cap
+        if (JudgmentConfig.solomonBypass() && src.getEntity() instanceof ServerPlayer mag && JudgmentState.onFor(mag, CODE, 1) && AntiMagic.isMagic(src))
+            e.setNewDamage(BalanceLaw.cap(who, (float) (e.getNewDamage() * (1.0 + 0.25 * VeldanavaScaling.factor(mag)))));
         if (who instanceof ServerPlayer p && JudgmentState.onFor(p, CODE, 2) && !src.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) {
             SolomonRules.Skin skin = SolomonRules.manaSkin(e.getNewDamage(), p.getHealth(), p.getAbsorptionAmount(), TensuraBridge.magicule(p));
             if (skin.cost() > 0.0 && TensuraBridge.spendMagicule(p, skin.cost())) {

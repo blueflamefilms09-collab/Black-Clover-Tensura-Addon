@@ -52,7 +52,8 @@ public final class VeldanavaExtras {
             "solomon", List.of(
                     m(0, "mana_surge", "Mana Surge", 1500, 1000, 40, 25),
                     m(1, "arcane_lance", "Arcane Lance", 3000, 2200, 10, 6),
-                    m(2, "binding_glyphs", "Binding Glyphs", 3600, 2600, 26, 16)),
+                    m(2, "binding_glyphs", "Binding Glyphs", 3600, 2600, 26, 16),
+                    m(3, "spell_library", "Spell Library", 2500, 1800, 4, 2)),
             "hercules", List.of(
                     m(0, "titans_leap", "Titan's Leap", 2400, 1800, 12, 7),
                     m(1, "hammerfall_combo", "Hammerfall Combo", 3400, 2500, 16, 9),
@@ -152,7 +153,7 @@ public final class VeldanavaExtras {
             }
             case "jibril:healing_hymn": {
                 for (LivingEntity e : allies(p, 12)) {
-                    BalanceLaw.heal(e, (float) (e.getMaxHealth() * 0.3));
+                    BalanceLaw.heal(e, (float) (e.getMaxHealth() * 0.3 * VeldanavaScaling.factor(p)));
                     cleanse(e);
                     e.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 100, 1, false, false, true));
                 }
@@ -201,6 +202,8 @@ public final class VeldanavaExtras {
                 if (n > 0) SolomonFx.chain(l, p);
                 return n > 0;
             }
+            case "solomon:spell_library":
+                return SolomonLibrary.press(p);
             case "hercules:titans_leap": {
                 p.setDeltaMovement(look.x * 1.4, 1.1, look.z * 1.4);
                 p.hurtMarked = true;
@@ -218,7 +221,7 @@ public final class VeldanavaExtras {
                 return true;
             }
             case "hercules:second_wind": {
-                BalanceLaw.heal(p, (float) (p.getMaxHealth() * 0.35));
+                BalanceLaw.heal(p, (float) (p.getMaxHealth() * 0.35 * VeldanavaScaling.factor(p)));
                 cleanse(p);
                 p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 200, 1, false, false, true));
                 HerculesFx.invictus(l, p, false);

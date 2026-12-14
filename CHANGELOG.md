@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.84.0: EP scaling for the Veldanava ultimates, Solomon's Spell Library
+
+**NEW**: Hercules' blows, the damage of every Veldanava active and the healing of Jibril's Healing Hymn and Hercules' Second Wind grow with the owner's EP (`VeldanavaScaling`: +20% of the Balance Law's EP scale, never above the server setting `epScalingCap`, default x2; `epScaling` switches it off). Pure maths test `VeldanavaScalingTest`.
+**NEW**: Solomon's fourth extra mode, Spell Library (`SolomonLibrary`): pick any replayable spell of any grimoire (sneak + press = next spell, sneak + press looking up = next book) and a plain press casts it free through the existing replay. Grand Spell Copy stays.
+**NEW**: while Solomon's toggle is on, every magic blow of the owner carries +25% true magic force (more with EP, capped), after armour and under the Balance Law cap (setting `solomonMagicBypass`).
+**Cost**: one registry walk once per server run for the library; a press is a list lookup; damage events add one multiply.
+**Not done / honest**: not seen in a game or built before pushing. The Library covers the mod's grimoires only, NOT Tensura's own magics or TR Nightmares; Solomon's grimoire-style book visual, skill-text colours, character names/icons for character grimoires, the skill icon generator, Kakashi's manga drops and harder contract devils are still open.
+
 ## 5.83.0: one evolving Sharingan skill, Susano'o on/off, a real Kamui dimension, short hammer cooldowns, spinning tomoe icons
 
 **REPLACED**: the Sharingan, Mangekyo Sharingan and Kamui are now ONE line of skills: the Mangekyo keeps all of the Sharingan's modes (Eyes, Read, Passive, Take Their Eyes) and replaces it (the Sharingan is forgotten within a second of the evolution, also in old saves); Kamui keeps all of the Mangekyo's and the Sharingan's modes (16 modes) and replaces the Mangekyo. Their descriptions now explain every mode and the toggle, for new players. The three Sharingan-line icons were redrawn (see below); Kamui's looked like an animal and is now Obito's Mangekyo.

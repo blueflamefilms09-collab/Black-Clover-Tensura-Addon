@@ -8,8 +8,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class JudgmentConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, REWARD_SCREEN, EXECUTE_PLAYERS, EXECUTE_BOSSES, POCKET_DIMENSION, STRICT_GOVERNANCE, WINGS_FLIGHT, SOLOMON_TERRAIN, SOLOMON_REPLAY, SOLOMON_BYPASS, HERCULES_TERRAIN, HERCULES_BREAK, HERCULES_SHOCKWAVE, HERCULES_UPGRADES, MASTER_TOGGLE, CROUCH_REQUIRED, EXTRA_ABILITIES, SANDALPHON_UPGRADES, ISRAFIL_UPGRADES, JIBRIL_UPGRADES, SOLOMON_UPGRADES;
-    public static final ModConfigSpec.DoubleValue COST_SCALE, COOLDOWN_SCALE, DEBT_DAMAGE, FINAL_CAP, ACTIVE_DAMAGE_CAP;
+    public static final ModConfigSpec.BooleanValue ENABLED, REWARD_SCREEN, EXECUTE_PLAYERS, EXECUTE_BOSSES, POCKET_DIMENSION, STRICT_GOVERNANCE, WINGS_FLIGHT, SOLOMON_TERRAIN, SOLOMON_REPLAY, SOLOMON_BYPASS, HERCULES_TERRAIN, HERCULES_BREAK, HERCULES_SHOCKWAVE, HERCULES_UPGRADES, MASTER_TOGGLE, CROUCH_REQUIRED, EXTRA_ABILITIES, EP_SCALING, SANDALPHON_UPGRADES, ISRAFIL_UPGRADES, JIBRIL_UPGRADES, SOLOMON_UPGRADES;
+    public static final ModConfigSpec.DoubleValue COST_SCALE, COOLDOWN_SCALE, EP_SCALING_CAP, DEBT_DAMAGE, FINAL_CAP, ACTIVE_DAMAGE_CAP;
     public static final ModConfigSpec.IntValue DEBT_MAX, FIELDS_PER_PLAYER, FIELDS_TOTAL;
 
     static {
@@ -73,6 +73,10 @@ public final class JudgmentConfig {
                 .define("crouchRequired", false);
         EXTRA_ABILITIES = b.comment("true = every Veldanava ultimate skill has three more press abilities at the end of its wheel (default since 5.82.0). false = the wheel of 5.81.0.")
                 .define("extraAbilities", true);
+        EP_SCALING = b.comment("true = Hercules' blows, the damage of every Veldanava active and the healing of Jibril and Hercules grow with the owner's EP (default since 5.84.0). false = no EP growth.")
+                .define("epScaling", true);
+        EP_SCALING_CAP = b.comment("The most those effects can grow with EP, as a multiplier (2 = at most double; 1 = no growth). It is reached at about 100,000 EP with the default 2.")
+                .defineInRange("epScalingCap", 2.0, 1.0, 10.0);
         b.pop();
         SPEC = b.build();
     }
@@ -116,6 +120,10 @@ public final class JudgmentConfig {
     public static boolean herculesShockwave() { return get(HERCULES_SHOCKWAVE); }
 
     public static boolean herculesUpgrades() { return get(HERCULES_UPGRADES); }
+
+    public static boolean epScaling() { return get(EP_SCALING); }
+
+    public static double epScalingCap() { return get(EP_SCALING_CAP); }
 
     public static boolean crouchRequired() { return get(CROUCH_REQUIRED); }
 

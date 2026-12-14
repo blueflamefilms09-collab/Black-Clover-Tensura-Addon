@@ -122,7 +122,7 @@ public final class HerculesEvents {
             float base = e.getNewDamage();
             float dmg = base;
             if (JudgmentState.onFor(atk, CODE, 2)) dmg += HerculesRules.armourPierce(e.getOriginalDamage(), base, HerculesState.stage(atk.getUUID()), mastered);
-            if (JudgmentState.onFor(atk, CODE, 1)) dmg = HerculesRules.strength(dmg, mastered);
+            if (JudgmentState.onFor(atk, CODE, 1)) dmg = (float) (HerculesRules.strength(dmg, mastered) * VeldanavaScaling.factor(atk));
             if (HerculesState.invictus(atk)) dmg *= (float) HerculesRules.invictusMultiplier(atk.getHealth(), atk.getMaxHealth(), mastered);
             if (dmg > base) {
                 float grown = base + BalanceLaw.cap(who, dmg - base);
