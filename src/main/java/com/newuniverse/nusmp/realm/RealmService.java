@@ -138,7 +138,7 @@ public final class RealmService {
     // ---------------------------------------------------------------- tears
     private static void tears(ServerLevel ow, RealmData d, long now) {
         double hint2 = (double) RealmRules.HINT_RADIUS * RealmRules.HINT_RADIUS;
-        List<ServerPlayer> players = ow.players();
+        List<ServerPlayer> players = new ArrayList<>(ow.players());   // a copy: enter() teleports a player out of the Overworld mid-loop (ConcurrentModificationException in the 5.98 server log)
         java.util.Map<ServerPlayer, List<RealmTearNet.Entry>> sightOf = new java.util.HashMap<>();
         for (RealmData.Tear t : new ArrayList<>(d.tears)) {
             Realm r = Realm.byId(t.realm());
@@ -177,7 +177,7 @@ public final class RealmService {
 
     private static void attempts(ServerLevel ow, RealmData d, long now) {
         double chance = RealmConfig.get(RealmConfig.TEAR_CHANCE);
-        for (ServerPlayer p : ow.players()) {
+        for (ServerPlayer p : new ArrayList<>(ow.players())) {
             if (p.isSpectator() || !p.isAlive()) continue;
             long last = LAST_ATTEMPT.computeIfAbsent(p.getUUID(), k -> now - RealmRules.ATTEMPT_EVERY / 2);
             if (!RealmRules.attemptDue(now, last)) continue;

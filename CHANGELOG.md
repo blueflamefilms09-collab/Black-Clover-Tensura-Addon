@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.98.1: realm gate crash on the server
+
+**FIXED**: from the server log: "The realm gates skipped a second: ConcurrentModificationException". The realm tear check looped over the Overworld's live player list while `enter()` teleported a player out of it, so that second's gate work (and the player's entry) was dropped. It now loops over a copy. **Cost**: one small list copy per second. **Not ours, same log**: the 5 s lag at that moment was the Witches' Forest realm being built (35,701 blocks in one go); the Jade NPE, the Tensura Rebalanced / tensuranoindex lines and the mixin warnings are other mods. **Not checked**: not run on a server.
+
 ## 5.98.0: Forge Hammer admin rebind, charter grimoire models completed
 
 **FIXED (5.97.1 build failed)**: the four charter grimoires (Royal Examiner, Zarick, Zuta, Megicula) now have the full model set (3D body, icon, _v1 and textures) that `CanonGrimoireAssetsTest` requires. They borrow Ban's book art as a placeholder; their own art is still to do.
