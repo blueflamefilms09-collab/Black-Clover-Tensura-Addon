@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.85.0: Kakashi drops the manga he reads
+
+**NEW**: Kakashi drops three readable books, one volume for sure and each other one 30% of the time: "Paradise of the Leaf" I-III (`KakashiManga`): vanilla written books (the normal reading screen, seven short pages each) with their own cover pictures (custom model data 1-3 on the written book, override in `assets/minecraft/models/item/written_book.json`, covers drawn by `tools/gen_kakashi_manga.py`). The stories are an original, family-friendly parody written for this mod, not copied from any book.
+**Cost**: three book stacks built on a boss kill; nothing per tick.
+**Not done / honest**: covers are 16x16 hand-coded pixel art, not made in an art app; not seen in a game; the vanilla written-book override applies to every written book with custom model data 1-3 (none exist in vanilla).
+
 ## 5.84.0: EP scaling for the Veldanava ultimates, Solomon's Spell Library
 
 **NEW**: Hercules' blows, the damage of every Veldanava active and the healing of Jibril's Healing Hymn and Hercules' Second Wind grow with the owner's EP (`VeldanavaScaling`: +20% of the Balance Law's EP scale, never above the server setting `epScalingCap`, default x2; `epScaling` switches it off). Pure maths test `VeldanavaScalingTest`.

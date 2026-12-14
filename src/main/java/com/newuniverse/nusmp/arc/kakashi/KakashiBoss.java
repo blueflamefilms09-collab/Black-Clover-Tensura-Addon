@@ -936,6 +936,8 @@ public class KakashiBoss extends ArcBoss {
         give("tensura", "gold_coin", 2 + getRandom().nextInt(3));
         give("anime_multiverse", "shinobi_smoke_pellet_pouch", 1);                 // his two Naruto relics already in the mod (no new item was made)
         if (getRandom().nextFloat() < 0.5f) give("anime_multiverse", "chunin_exam_scroll_case_charm", 1);
+        int pick = 1 + getRandom().nextInt(KakashiManga.VOLUMES);                // 5.85.0: the manga he reads: one volume for sure, the others sometimes
+        for (int v = 1; v <= KakashiManga.VOLUMES; v++) if (v == pick || getRandom().nextFloat() < 0.3f) spawnAtLocation(KakashiManga.stack(v));
     }
 
     private void give(String ns, String path, int n) {
