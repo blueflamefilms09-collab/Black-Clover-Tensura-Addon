@@ -89,6 +89,13 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(s[0]);
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(s[1]);
         getAttribute(Attributes.ARMOR).setBaseValue(s[2]);
+        if (Phase2Config.buffed()) {                                                                        // 5.89.0: a devil is harder than a boss: more life, harder hits, armour, a wall of knockback resistance
+            getAttribute(Attributes.MAX_HEALTH).setBaseValue(s[0] * 2.5);
+            getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(s[1] * 1.4);
+            getAttribute(Attributes.ARMOR).setBaseValue(s[2] + 4);
+            getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(0.95);
+            s[0] = s[0] * 2.5;
+        }
         setHealth((float) s[0]);
         setCustomName(Component.literal(d.name()));
         setCustomNameVisible(true);
@@ -141,6 +148,34 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         if (tickCount % 10 == 0) bar.setProgress(Math.max(0f, Math.min(1f, getHealth() / getMaxHealth())));
         if (tickCount % 20 == 0) Trials.check(this);
         if (Phase2Config.hard()) casting();
+        if (Phase2Config.buffed() && !enraged && getHealth() < getMaxHealth() * 0.5f) enrage();
+    }
+
+    private boolean enraged;
+
+    /** 5.89.0: once, at half health: faster, harder, a shout of flame, and the caster speeds up (one attribute write, one burst). */
+    private void enrage() {
+        enraged = true;
+        getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(getAttribute(Attributes.MOVEMENT_SPEED).getBaseValue() + 0.08);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(getAttributeValue(Attributes.ATTACK_DAMAGE) * 1.4);
+        if (level() instanceof ServerLevel sl) Fx.spray(sl, FxThemes.WORLD, FxOld.SOUL_FIRE_FLAME, getX(), getY() + 1, getZ(), 40, 1.5, 1.0, 1.5, 0.05);
+        if (getTarget() instanceof ServerPlayer t) t.sendSystemMessage(Component.literal(getName().getString() + " stops playing with you.").withStyle(net.minecraft.ChatFormatting.DARK_RED));
+    }
+
+    /** 5.89.0: the devil's own signature: a nova of its attribute around itself (one hit on the one caller in 8 blocks, plus the attribute's flavour). */
+    private void signature(ServerPlayer t, double dmg) {
+        if (!(level() instanceof ServerLevel sl) || distanceToSqr(t) > 64.0) return;
+        Fx.spray(sl, FxThemes.WORLD, FxOld.EXPLOSION_EMITTER, getX(), getY() + 0.5, getZ(), 1, 0, 0, 0, 0);
+        t.hurt(damageSources().indirectMagic(this, this), (float) (dmg * 2.0));
+        t.setDeltaMovement(t.getDeltaMovement().add(position().vectorTo(t.position()).normalize().scale(1.1)).add(0, 0.4, 0));
+        t.hurtMarked = true;
+        WorldDevil wd = WorldDevil.byId(devilId());
+        switch (wd == null ? com.newuniverse.nusmp.devil.DevilAttribute.NONE : wd.attribute()) {
+            case FLAME -> t.igniteForSeconds(8);
+            case GRAVITY -> t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 120, 3));
+            case TIME -> t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 2));
+            default -> t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 120, 1));
+        }
     }
 
     private int doom = -1;
@@ -160,6 +195,10 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
             doom = -1;
         } else if (doom > 0 && tickCount % 4 == 0) Fx.spray(sl, FxThemes.WORLD, FxOld.SOUL_FIRE_FLAME, doomAt.x, doomAt.y + 0.2, doomAt.z, 12, 1.8, 0.1, 1.8, 0.0);
         int every = Phase2Rules.castInterval(tier);
+        if (Phase2Config.buffed()) {                                                                       // 5.89.0: quicker, and Low devils cast too
+            every = every == 0 ? 200 : (int) Math.max(20, every * (enraged ? 0.5 : 0.75));
+            if (tickCount % every == 0 && random.nextInt(4) == 0 && distanceToSqr(t) <= 64.0) { signature(t, dmg); return; }
+        }
         if (every == 0 || tickCount % every != 0 || distanceToSqr(t) > 28.0 * 28.0 || !hasLineOfSight(t)) return;
         int pick = tier == DevilTier.MID ? 0 : random.nextInt(tier == DevilTier.SUPREME ? 4 : 3);
         switch (pick) {
@@ -201,6 +240,11 @@ public final class DevilTrialEntity extends Monster implements GeoEntity {
         if (Phase2Config.hard()) {                                                                          // 5.71.0: one blow takes at most a rank-set share of the devil's health
             WorldDevil wd = WorldDevil.byId(devilId());
             amount = (float) Math.min(amount, Math.max(1.0, getMaxHealth() * Phase2Rules.blowCap(wd == null ? null : wd.tier())));
+        }
+        if (Phase2Config.buffed()) {                                                                        // 5.89.0: resistances: magic is halved, explosions cut by 40%, projectiles by 30%
+            if (source.is(net.minecraft.world.damagesource.DamageTypes.MAGIC) || source.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC)) amount *= 0.5f;
+            else if (source.is(DamageTypeTags.IS_EXPLOSION)) amount *= 0.6f;
+            else if (source.is(DamageTypeTags.IS_PROJECTILE)) amount *= 0.7f;
         }
         boolean hurt = super.hurt(source, amount);
         if (hurt && isAlive()) {

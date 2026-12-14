@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.90.0: devils are much harder to fight
+
+**NEW (SERVER setting `phase2.buffed`, default on; false = the devils of 5.89)**: the trial devils (`DevilTrialEntity`) are harder than a boss like Kakashi: 2.5x health, 1.4x attack, +4 armour, 0.95 knockback resistance; they take half damage from magic, 40% less from explosions and 30% less from projectiles; they cast 25% faster (Low devils cast too); a quarter of their casts is the devil's signature nova of its own attribute (flame sets you alight, gravity slows you hard, time slows your digging, others weaken), a knock-back hit for twice its attack; and at half health each devil enrages once (+0.08 speed, +40% attack, a shout and a message).
+**KEPT**: the old stats function, the blow cap per rank, the caller-only damage rule and all ritual rules.
+**Cost**: one trial per player and `trial.max` on the server as before; one extra check per tick for the enrage, one extra cast roll per cast interval; no new entities.
+**Not done / honest**: the "real magic abilities" are the attribute nova plus the existing bolt / quake / curse / Doom, not per-devil full spell lists; not compiled here, not seen in a game.
+
 ## 5.89.0: skill names in class colours, hero grimoire names, seven more character icons, page flip on unlock
 
 **NEW**: every skill name wears its class colours like the Skill Books mod (Extra amber, Unique aqua-violet, Ultimate gold-crimson) as a slow colour wave; skills that set their own colours keep them. Client setting `visual.skillNameColours` (default on, false = plain names).

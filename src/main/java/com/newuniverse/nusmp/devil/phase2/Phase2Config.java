@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class Phase2Config {
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue HARD, ENABLED, SUMMON, BETRAY, EP, TRIAL, KINDS, CONFIRM, STACK, SHARED, SEVER, SABOTAGE, CURSE, PACT_ONE, HOOK;
+    private static final ModConfigSpec.BooleanValue HARD, BUFF, ENABLED, SUMMON, BETRAY, EP, TRIAL, KINDS, CONFIRM, STACK, SHARED, SEVER, SABOTAGE, CURSE, PACT_ONE, HOOK;
     private static final ModConfigSpec.DoubleValue EP_SCALE, IMPRESS, HEALTH_SCALE, DOMINANCE, FIRST, MAX, DEBUFF_POWER;
     private static final ModConfigSpec.IntValue TRIAL_SECONDS, TRIAL_MAX, WEAK_MAX, STRONG_MAX, CONTRACTS_MAX, DEBUFF_SECONDS, FF_HITS, FF_WINDOW, BETRAY_LEAVES;
 
@@ -38,6 +38,8 @@ public final class Phase2Config {
         HEALTH_SCALE = b.comment("Multiplier on the health of the trial devil (the numbers per rank are in the rules).").defineInRange("healthScale", 1.0, 0.1, 20.0);
         HARD = b.comment("5.71.0: harder trials: no single blow takes more than a share of the devil's health (by rank, so one overpowered sword cannot end a high devil), and mid, high and supreme devils cast spells at you. false = the trials of before.")
                 .define("hard", true);
+        BUFF = b.comment("5.89.0: buffed devils (a SERVER setting): a trial devil has 2.5x health, 1.4x attack, more armour, near-total knockback resistance, takes half damage from magic and 40% less from explosions, casts a quicker and wider spell list (Low devils cast too, and every devil has a signature nova of its own attribute), and enrages at half health. false = the devils of 5.88.")
+                .define("buffed", true);
         b.pop();
         b.push("kinds");
         KINDS = b.comment("Three kinds of contract: submission (a quarter of the devil's power, safer: the creeping corruption grows half as fast), even (half) and dominance (all of it). false = one kind, full power, as before.")
@@ -77,6 +79,7 @@ public final class Phase2Config {
 
     private Phase2Config() {}
 
+    public static boolean buffed() { return on(BUFF, true); }
     public static boolean hard() { return on(HARD, true); }
 
     private static boolean on(ModConfigSpec.BooleanValue v, boolean def) { try { return v.get(); } catch (RuntimeException notLoaded) { return def; } }
