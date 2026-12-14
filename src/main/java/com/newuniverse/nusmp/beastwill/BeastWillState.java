@@ -63,14 +63,10 @@ public final class BeastWillState {
 
     // ------------------------------------------------------------------ progress, with the day's budget
     /** Adds assimilation (a share of the whole) up to the day's cap; returns what was really added. */
-    /** Share of a request that still passes once the day's allowance is spent (never stuck). */
-    public static final double TRICKLE = 0.1;
-
     public double gainAssimilation(Progress p, double fraction, double dayCap, long now) {
         p.rollDay(BeastWillRules.dayOf(now));
         double room = Math.max(0, 1.0 - p.assimilation);
         double give = Math.min(room, BeastWillRules.budgeted(fraction, p.dayAssimilation, dayCap));
-        if (give <= 0 && room > 0 && fraction > 0) give = Math.min(room, fraction * TRICKLE);   // 5.88.0: the day's allowance never freezes the bar; a spent day still lets a tenth through, so assimilation cannot stay at 1 %
         p.assimilation += (float) give;
         p.dayAssimilation += (float) give;
         return give;

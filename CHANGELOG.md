@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.91.2: fix: the Beast Will day allowance is a hard cap again
+
+CI failed on 5.88.0 to 5.91.1: `BeastWillStateTest.theDayBudgetCuts...` pins that nothing more is granted once the day's allowance is spent. The "trickle" of 5.88.0 broke that rule, so it is removed (`BeastWillState` is as in 5.86). The stuck-at-1% answer stays the hand feeding of 5.86.0 (crystals and cores ignore the day cap). The 5.88.0 to 5.91.1 releases never got a green build; this one carries all of their work.
+
 ## 5.91.1: the white blotch behind the spinning sigil, five more character icons
 
 **FIXED**: the open grimoire's sigil sat on a white blotch (screenshot from the owner). Cause: the halo and the rune ring were drawn in the book's bright glow colour over the cream pages, so they washed out to white. The halo is now a deep tint of the glow colour (55 %, 75 % alpha) and the two rings are drawn as dark ink (45 % of the glow colour) so the sigil reads on the page. `visual.classicGrimoires` still draws none of it.
