@@ -43,11 +43,11 @@ public class KamuiSkill extends NUSkill {
     @Override protected int[] nameColors() { return new int[]{0x9A6BFF, 0x4FD8FF, 0xF2EAFF}; }
 
     static final SkillText TEXT = SkillText.of("kamui", "Mastered Mangekyo Sharingan: Kamui",
-            "Ultimate. Both eyes awake. Kamui Vortex, Kamui Portal, Spatial Severance (sneak: Kamui Shuriken), Kamui Step, Susano'o (flight, heavy damage reduction, a twin-blade string, Chakra Dash, Shuriken Barrage, Lightning Cutter, Space-Time Tear). Both eyes halve every rest.");
-    private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear", "cyclone"};
-    private static final String[] NAMES = {"Kamui: Vortex", "Kamui: Portal", "Kamui: Spatial Severance", "Kamui: Step", "Susano'o", "Susano'o: Chakra Dash", "Susano'o: Kamui Shuriken Barrage", "Susano'o: Kamui Lightning Cutter", "Susano'o: Space-Time Tear", "Susano'o: Wing Cyclone"};
-    private static final int[] REST = {1200, 600, 400, 100, 2400, 60, 300, 400, 1800, 600};          // ticks, before the halving
-    private static final double[] COST = {600, 400, 300, 100, 1500, 100, 500, 600, 2500, 700};
+            "Ultimate. The Mastered Mangekyo Sharingan; it replaced the Mangekyo and keeps all its modes. USE THE TOGGLE BUTTON to open your eyes (Mangekyo on your face, sight, chance to read blows). Modes: Kamui Vortex (pull yourself and foes within 4 blocks into the Kamui dimension for a minute; use it inside to come back), Kamui Portal (a gateway for you and nearby players to where you look; mastered and sneaking, to your respawn), Spatial Severance (cancels a target's spatial effects; sneak for a Kamui Shuriken), Kamui Step (walk through walls up to 8 blocks), Susano'o (press once to raise the giant spirit - flight, three-quarters less damage, a twin-blade string - and press again to lower it; it costs energy every second), then, while it stands: Chakra Dash, Kamui Shuriken Barrage, Kamui Lightning Cutter, Space-Time Tear and Wing Cyclone. Also Kamui Phase, Kamui Snipe, Sharingan Eyes, Read, 3-Tomoe Passive and Take Their Eyes. Both eyes halve every rest.");
+    private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear", "cyclone", "phase", "snipe", "eyes", "read", "passive", "take"};
+    private static final String[] NAMES = {"Kamui: Vortex", "Kamui: Portal", "Kamui: Spatial Severance", "Kamui: Step", "Susano'o", "Susano'o: Chakra Dash", "Susano'o: Kamui Shuriken Barrage", "Susano'o: Kamui Lightning Cutter", "Susano'o: Space-Time Tear", "Susano'o: Wing Cyclone", "Kamui Phase (Right eye)", "Kamui Snipe (Left eye)", "Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes"};
+    private static final int[] REST = {1200, 600, 400, 100, 0, 60, 300, 400, 1800, 600, 0, 0, 0, 0, 0, 0};          // ticks, before the halving
+    private static final double[] COST = {600, 400, 300, 100, 1500, 100, 500, 600, 2500, 700, 0, 0, 0, 0, 0, 0};
     static final String SUS_UNTIL = "anime_multiverse_susanoo_until", SEVERED = "anime_multiverse_kamui_severed", COMBO = "anime_multiverse_susanoo_combo", COMBO_AT = "anime_multiverse_susanoo_combo_at", FLY = "anime_multiverse_susanoo_fly";
     public static final int SUS_TICKS = 1200, PULL_TICKS = 1200, MAX_PULLED = 8, MAX_TRACKED = 64;
     public static final ResourceKey<net.minecraft.world.level.Level> KAMUI = ResourceKey.create(Registries.DIMENSION, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "kamui"));
@@ -62,22 +62,19 @@ public class KamuiSkill extends NUSkill {
     @Override public void onRelease(ManasSkillInstance i, LivingEntity e, int heldTicks, int keyNumber, int mode) { }
     @Override public boolean canTick(ManasSkillInstance i, LivingEntity e) { return true; }
 
-    /** 5.78.0: the toggle button of the Tensura skill menu raises and lowers the Susano'o (raising it costs what the Susano'o mode costs). */
+    /** 5.82.0: the toggle button of the Tensura skill menu is the eyes of the whole line: the Mangekyo on your face and the Sharingan's passives (sight, reading a blow). The Susano'o has its own on/off mode. */
     @Override public boolean canBeToggled(ManasSkillInstance i, LivingEntity e) { return true; }
 
     @Override
     public void onToggleOn(ManasSkillInstance i, LivingEntity e) {
         super.onToggleOn(i, e);
-        if (!(e instanceof ServerPlayer p) || sus(p)) return;
-        if (severed(p) || i.onCoolDown(4) || !pay(i, p, 4, COST[4])) { i.setToggled(false); i.markDirty(); return; }
-        susanoo(p);
-        cooldown(i, 4, REST[4] / 2);
+        if (e instanceof ServerPlayer p) SharinganSkill.eyesOn(p);
     }
 
     @Override
     public void onToggleOff(ManasSkillInstance i, LivingEntity e) {
         super.onToggleOff(i, e);
-        if (e instanceof ServerPlayer p && sus(p)) { p.getPersistentData().putLong(SUS_UNTIL, 0L); SharinganSkill.pushSusanoo(p, false); say(p, "The Susano'o fades."); }
+        if (e instanceof ServerPlayer p) SharinganSkill.eyesOff(p);
     }
 
     // ------------------------------------------------------------------ state
@@ -88,12 +85,18 @@ public class KamuiSkill extends NUSkill {
     static final Map<UUID, Pulled> PULLED = new HashMap<>();
     record Pulled(ResourceKey<net.minecraft.world.level.Level> dim, Vec3 pos, long back) {}
 
-    /** Once a second: the Susano'o's aura and its end; flight is given and taken here. */
+    static final String SUS_SENT = "anime_multiverse_susanoo_sent";
+    public static final double SUS_DRAIN = 60;
+
+    /** Once a second: the eyes' tick, the Susano'o's aura, its upkeep and its flag for the viewers (sent whenever it differs from what was last sent, so it can never stay stuck on). */
     @Override
     public void onTick(ManasSkillInstance i, LivingEntity e) {
+        SharinganSkill.tickEyes(i, e);
         if (!(e instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
         boolean on = sus(p);
-        if (!on && i.isToggled()) { i.setToggled(false); i.markDirty(); SharinganSkill.pushSusanoo(p, false); }       // 5.78.0: the Susano'o ran out: the toggle goes off with it
+        if (on && !p.isCreative() && !charge(i, p, 4, price(i, p, SUS_DRAIN))) { p.getPersistentData().putLong(SUS_UNTIL, 0L); on = false; say(p, "Out of energy: the Susano'o fades."); }
+        var d = p.getPersistentData();
+        if (d.getBoolean(SUS_SENT) != on) { d.putBoolean(SUS_SENT, on); SharinganSkill.pushSusanoo(p, on); }
         if (on) {
             VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.SHADOW_UNITE, p, p.position().add(0, 1, 0), 0xFF40E0D0, 24, 3.5f);
             if (!p.isCreative() && !p.getAbilities().mayfly) { p.getAbilities().mayfly = true; p.onUpdateAbilities(); p.getPersistentData().putBoolean(FLY, true); }
@@ -108,8 +111,8 @@ public class KamuiSkill extends NUSkill {
     /** Super armour while the Susano'o stands: three blows in four are absorbed. */
     @Override
     public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) {
-        if (owner instanceof ServerPlayer p && sus(p) && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) amount.set(amount.get() * 0.25f);
-        return true;
+        if (owner instanceof ServerPlayer p && sus(p) && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) { amount.set(amount.get() * 0.25f); return true; }
+        return SharinganSkill.reads(i, owner, source, amount);
     }
 
     // ------------------------------------------------------------------ the press
@@ -119,6 +122,12 @@ public class KamuiSkill extends NUSkill {
         int m = Math.floorMod(mode, IDS.length);
         if (severed(p)) { say(p, "Your space is severed: Kamui will not answer."); return; }
         if (m == 0 && p.level().dimension().equals(KAMUI)) { leave(p); return; }                  // 5.78.0: the vortex inside the Kamui dimension is the way out, free of cost
+        if (m >= 10) {                                                                      // 5.82.0: the Mangekyo's and the Sharingan's own modes live on here
+            if (m <= 11) MangekyoSkill.eye(i, p, m - 10, m);
+            else SharinganSkill.press(i, p, m - 12, m);
+            return;
+        }
+        if (m == 4 && sus(p)) { p.getPersistentData().putLong(SUS_UNTIL, 0L); p.getPersistentData().putBoolean(SUS_SENT, false); SharinganSkill.pushSusanoo(p, false); say(p, "The Susano'o fades."); return; }   // 5.82.0: press again to lower it
         if (m >= 5 && !sus(p)) { say(p, "Raise the Susano'o first."); return; }
         if (i.onCoolDown(m)) { say(p, "Your eyes are tired (" + i.getCoolDown(m) + "s)."); return; }
         if (!pay(i, p, m, COST[m])) return;
@@ -143,14 +152,7 @@ public class KamuiSkill extends NUSkill {
     static ServerLevel kamui(ServerPlayer p) {
         ServerLevel l = p.getServer().getLevel(KAMUI);
         if (l == null) return null;
-        BlockPos c = new BlockPos(0, 64, 0);
-        if (!l.getBlockState(c.below()).is(Blocks.BLACK_CONCRETE)) {         // once: a black floor and eight tall black pillars
-            for (int x = -16; x <= 16; x++) for (int z = -16; z <= 16; z++) l.setBlock(new BlockPos(x, 63, z), Blocks.BLACK_CONCRETE.defaultBlockState(), 2);
-            for (int k = 0; k < 8; k++) {
-                int px = (int) Math.round(12 * Math.cos(k * Math.PI / 4)), pz = (int) Math.round(12 * Math.sin(k * Math.PI / 4));
-                for (int y = 64; y < 88; y++) l.setBlock(new BlockPos(px, y, pz), Blocks.POLISHED_BLACKSTONE.defaultBlockState(), 2);
-            }
-        }
+        KamuiRealm.ensure(l);                                                // 5.82.0: the white towers under a starry sky (was a black box)
         return l;
     }
 
@@ -277,7 +279,8 @@ public class KamuiSkill extends NUSkill {
 
     // ------------------------------------------------------------------ Susano'o
     private boolean susanoo(ServerPlayer p) {
-        p.getPersistentData().putLong(SUS_UNTIL, now(p) + SUS_TICKS);
+        p.getPersistentData().putLong(SUS_UNTIL, Long.MAX_VALUE / 2);      // 5.82.0: no timer: it stands until you lower it (press again) or run out of energy
+        p.getPersistentData().putBoolean(SUS_SENT, true);
         p.invulnerableTime = Math.max(p.invulnerableTime, 30);              // the awakening's startup frames
         for (LivingEntity t : SkillTargets.foes(p, p.position(), 7)) {
             Vec3 away = t.position().subtract(p.position()).multiply(1, 0, 1).normalize();

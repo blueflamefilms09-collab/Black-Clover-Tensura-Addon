@@ -11,8 +11,8 @@ class ForgeRulesTest {
         assertEquals(ForgeRules.Verdict.OK, ForgeRules.canUse(true, true, true));
     }
     @Test void enchantingIsTheLongestCooldown() {
-        assertTrue(ForgeRules.cooldownTicks(ForgeRules.ENGRAVE) > ForgeRules.cooldownTicks(ForgeRules.SYNTHESIS));
-        assertTrue(ForgeRules.cooldownTicks(ForgeRules.SYNTHESIS) > ForgeRules.cooldownTicks(ForgeRules.REFINE));
+        assertTrue(ForgeRules.cooldownTicks(ForgeRules.ENGRAVE) <= 200, "5.82.0: at most ten seconds");
+        assertTrue(ForgeRules.cooldownTicks(ForgeRules.REFINE) <= 200 && ForgeRules.cooldownTicks(ForgeRules.REFORGE) == 0);
         assertEquals(0, ForgeRules.cooldownTicks(ForgeRules.VAULT));
     }
     @Test void masteryCutsAtMostThirtyPercent() {

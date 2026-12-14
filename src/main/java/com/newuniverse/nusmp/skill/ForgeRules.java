@@ -26,11 +26,11 @@ public final class ForgeRules {
     public static int cooldownTicks(int mode) {
         return switch (mode) {
             case VAULT -> 0;                 // storage + crafting grid + instant smelt (Godly Craftsman: no cooldown either)
-            case REFORGE -> 60 * 20;         // 1 min   (Degenerate: no cooldown; raised for a weapon-bound skill)
-            case REFINE -> 2 * 60 * 20;      // 2 min
-            case SYNTHESIS -> 15 * 60 * 20;  // 15 min  enchant merge / strip (Degenerate's anvil + grindstone)
-            case ENGRAVE -> 45 * 60 * 20;    // 45 min  enchant library + engravings (Godly Craftsman)
-            case SEPARATE -> 20 * 20;        // 20 s    ore separation / self-cleanse (Degenerate: 5 s)
+            case REFORGE -> 0;               // 5.82.0 (owner): no cooldown between the hammer's abilities, at most 10 s
+            case REFINE -> 10 * 20;         // 10 s (was 2 min)
+            case SYNTHESIS -> 10 * 20;       // retired mode, kept at 10 s
+            case ENGRAVE -> 10 * 20;         // 10 s (was 45 min)
+            case SEPARATE -> 0;              // was 20 s
             default -> 0;
         };
     }

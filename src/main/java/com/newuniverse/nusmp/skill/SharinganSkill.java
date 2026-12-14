@@ -25,7 +25,7 @@ public class SharinganSkill extends NUSkill {
     @Override protected int[] nameColors() { return new int[]{0xFF3B3B, 0xB01020, 0xFF9A4A}; }
 
     static final SkillText TEXT = SkillText.of("sharingan", "Sharingan",
-            "Unique. Torn from Kakashi's eye. Modes: Sharingan Eyes (30 seconds of night vision, speed and a one-in-five chance to read and dodge a blow; 90 second rest) and Read. It can one day evolve into the Rinnegan.");
+            "Unique. Torn from Kakashi's eye. USE THE TOGGLE BUTTON: it opens your eyes (red eyes on your face, night vision, a little speed and a chance to read and dodge a blow) and closes them again; it drains a little Aura and Magicules every second and shuts by itself when they run out. Modes: Sharingan Eyes (the same sight for 30 seconds without the toggle, 90 s rest), Read (shows your tomoe), 3-Tomoe Passive (at 3 tomoe, keeps a free 2-tomoe passive running), Take Their Eyes (then kill Kakashi or another Sharingan user to take an eye). It grows from 1 to 3 tomoe with mastery. Kill a named creature while mastered and it evolves into the Mangekyo Sharingan, which replaces this skill and keeps all of its modes.");
     private static final String[] IDS = {"eyes", "read", "passive", "take"};
     private static final String[] NAMES = {"Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes"};
     static final String TAKE = "anime_multiverse_sharingan_take", EYES = "anime_multiverse_sharingan_eyes", EYES_P2 = "anime_multiverse_sharingan_eyes_p2";
@@ -52,26 +52,34 @@ public class SharinganSkill extends NUSkill {
     @Override
     public void onToggleOn(ManasSkillInstance i, LivingEntity e) {
         super.onToggleOn(i, e);
-        if (e instanceof ServerPlayer p) {
-            p.getPersistentData().putLong(UNTIL, Long.MAX_VALUE / 2);
-            p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
-            p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
-        }
+        if (e instanceof ServerPlayer p) eyesOn(p);
     }
 
     @Override
     public void onToggleOff(ManasSkillInstance i, LivingEntity e) {
         super.onToggleOff(i, e);
-        if (e instanceof ServerPlayer p) {
-            p.getPersistentData().putLong(UNTIL, 0L);
-            p.removeEffect(MobEffects.NIGHT_VISION);
-            p.displayClientMessage(Component.literal("Your eyes close.").withStyle(ChatFormatting.GRAY), true);
-        }
+        if (e instanceof ServerPlayer p) eyesOff(p);
+    }
+
+    /** 5.82.0: the toggle of the whole Sharingan line (Sharingan, Mangekyo, Kamui) opens the eyes: the face, the sharpened sight and the chance to read a blow all run while it is ON. */
+    static void eyesOn(ServerPlayer p) {
+        p.getPersistentData().putLong(UNTIL, Long.MAX_VALUE / 2);
+        p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
+        p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
+    }
+
+    static void eyesOff(ServerPlayer p) {
+        p.getPersistentData().putLong(UNTIL, 0L);
+        p.removeEffect(MobEffects.NIGHT_VISION);
+        p.displayClientMessage(Component.literal("Your eyes close.").withStyle(ChatFormatting.GRAY), true);
     }
 
     /** 5.61.0: once a second while the eyes are open, 0.244 % of Aura and Magicules; off by itself when either runs dry. Skipped for the free passive. */
     @Override
-    public void onTick(ManasSkillInstance i, LivingEntity e) {
+    public void onTick(ManasSkillInstance i, LivingEntity e) { tickEyes(i, e); }
+
+    /** Shared by the whole line: the face sync, the sight while the eyes are open and the drain. */
+    static void tickEyes(ManasSkillInstance i, LivingEntity e) {
         if (NUConfig.SHARINGAN_TOMOE.get() && e instanceof ServerPlayer sp && sp.tickCount % 20 == 0) syncEyes(sp, i);
         if (e instanceof ServerPlayer tp && tp.tickCount % 20 == 0 && i.isToggled() && active(tp)) {   // 5.78.0: the toggled eyes keep their sight up
             tp.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
@@ -113,11 +121,15 @@ public class SharinganSkill extends NUSkill {
         SharinganNet.send(p, state);
     }
 
-    static int stage(ManasSkillInstance i, ServerPlayer p) { return SharinganRules.stage(masteryFrac(i), i.isMastered(p)); }
+    static int stage(ManasSkillInstance i, ServerPlayer p) { return i.getSkill() instanceof SharinganSkill ? SharinganRules.stage(masteryFrac(i), i.isMastered(p)) : 3; }   // 5.82.0: an evolved eye is a full 3-tomoe
 
     @Override
-    public void onPressed(ManasSkillInstance instance, LivingEntity entity, int key, int mode) {
+    public void onPressed(ManasSkillInstance instance, LivingEntity entity, int key, int mode) { press(instance, entity, Math.floorMod(mode, IDS.length), 0); }
+
+    /** One Sharingan mode (0 eyes, 1 read, 2 passive, 3 take), also used by the evolved skills; {@code cd} is the cooldown slot of the eyes mode. */
+    static void press(ManasSkillInstance instance, LivingEntity entity, int sm, int cd) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
+        int mode = sm;
         if (Math.floorMod(mode, IDS.length) == 3) {
             if (!NUConfig.SHARINGAN_TOMOE.get() || stage(instance, p) < 3) { p.displayClientMessage(Component.literal("Master the Sharingan first.").withStyle(ChatFormatting.RED), true); return; }
             boolean on = !p.getPersistentData().getBoolean(TAKE);
@@ -136,11 +148,11 @@ public class SharinganSkill extends NUSkill {
             p.displayClientMessage(Component.literal("Sharingan: " + (active(p) ? "your eyes are open." : "your eyes are closed.") + " " + stage(instance, p) + "-Tomoe.").withStyle(ChatFormatting.RED), true);
             return;
         }
-        if (instance.onCoolDown(0)) { p.displayClientMessage(Component.literal("Your eyes are tired (" + instance.getCoolDown(0) + "s).").withStyle(ChatFormatting.RED), true); return; }
+        if (instance.onCoolDown(cd)) { p.displayClientMessage(Component.literal("Your eyes are tired (" + instance.getCoolDown(cd) + "s).").withStyle(ChatFormatting.RED), true); return; }
         p.getPersistentData().putLong(UNTIL, p.serverLevel().getGameTime() + EYES_TICKS);
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, EYES_TICKS, 0, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, EYES_TICKS, 0, false, false));
-        instance.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(REST_TICKS), 0);
+        instance.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(REST_TICKS), cd);
         instance.markDirty();
         p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
     }
@@ -153,7 +165,9 @@ public class SharinganSkill extends NUSkill {
 
     /** While the eyes are open one blow in five (a melee hit or an arrow) is read and dodged. */
     @Override
-    public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) {
+    public boolean onTakenDamage(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) { return reads(i, owner, source, amount); }
+
+    static boolean reads(ManasSkillInstance i, LivingEntity owner, DamageSource source, Changeable<Float> amount) {
         if (!(owner instanceof ServerPlayer p) || !(active(p) || (NUConfig.SHARINGAN_TOMOE.get() && p.getPersistentData().getBoolean(PASSIVE) && stage(i, p) >= 3)) || source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return true;
         if (!(source.getDirectEntity() instanceof LivingEntity || source.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE))) return true;
         double chance = DODGE;
@@ -174,13 +188,13 @@ public class SharinganSkill extends NUSkill {
 
     public static boolean has(ServerPlayer p) {
         Skills s = skillsOf(p);
-        return s != null && s.getSkill(NUSkills.SHARINGAN.getId()).isPresent();
+        return s != null && (s.getSkill(NUSkills.SHARINGAN.getId()).isPresent() || s.getSkill(NUSkills.MANGEKYO_SHARINGAN.getId()).isPresent() || s.getSkill(NUSkills.KAMUI.getId()).isPresent());   // 5.82.0: the whole line counts
     }
 
     /** Learns the skill once; false when it is already held or the player has no skill data. */
     public static boolean grant(ServerPlayer p) {
         Skills s = skillsOf(p);
-        if (s == null || s.getSkill(NUSkills.SHARINGAN.getId()).isPresent()) return false;
+        if (s == null || has(p)) return false;
         s.learnSkill(NUSkills.SHARINGAN.get().createDefaultInstance(), Component.literal("You tore out Kakashi's eye: the unique skill Sharingan is yours.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         return true;
     }

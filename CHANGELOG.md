@@ -1,5 +1,17 @@
 # Changelog
 
+## 5.83.0: one evolving Sharingan skill, Susano'o on/off, a real Kamui dimension, short hammer cooldowns, spinning tomoe icons
+
+**REPLACED**: the Sharingan, Mangekyo Sharingan and Kamui are now ONE line of skills: the Mangekyo keeps all of the Sharingan's modes (Eyes, Read, Passive, Take Their Eyes) and replaces it (the Sharingan is forgotten within a second of the evolution, also in old saves); Kamui keeps all of the Mangekyo's and the Sharingan's modes (16 modes) and replaces the Mangekyo. Their descriptions now explain every mode and the toggle, for new players. The three Sharingan-line icons were redrawn (see below); Kamui's looked like an animal and is now Obito's Mangekyo.
+**FIXED**: Susano'o stuck on: it now has no 60 s timer; press its mode to raise it and again to lower it, it costs energy each second and drops when you run out, and the server re-sends its flag every second, so it cannot stay up on other players' screens.
+**CHANGED**: the Tensura toggle button of the Sharingan, Mangekyo and Kamui now opens the eyes (face, night vision, speed, reading blows: the passives); it no longer raises the Susano'o.
+**CHANGED**: the Susano'o is about 40% smaller (a little bigger than the player) and its skins are less see-through (alpha 85-225, `tools/blender/susanoo_alpha_boost.py`).
+**REPLACED**: the Kamui dimension is no longer a black box: a white-and-grey checker plain under the End's starry sky, a black / violet / cyan spiral ringed with sea lanterns and 26 tall stepped cuboid towers (`KamuiRealm`, built once per world, about 14 000 blocks, nothing per tick).
+**CHANGED**: the hammer (Lord of the Forge) has no rest on Reforge and Separate, and 10 s on Refine and Engrave (was 1 min, 2 min, 45 min, 20 s).
+**REPLACED**: the Sharingan, Mangekyo and Kamui icon animations: no glare sweep; the Sharingan shows one tomoe, then two, then three, then all spin; the Mangekyo grows its blades the same way and spins; the pupils breathe.
+**Cost**: unchanged per tick; the Mangekyo now ticks once a second like the Sharingan did.
+**Not done / honest**: nothing seen in a game (the new dimension, the Susano'o size and the toggles are unverified; the dimension needs a first Vortex to be built). The requests for Solomon (pick any grimoire / Tensura / TR Nightmares spell, true magic damage while toggled, grimoire-style book), EP-scaling for all five Veldanava skills, skill-text colours like Skill Books, character names and icons for character grimoire skills and a skill icon generator are NOT in this release.
+
 ## 5.82.0: Veldanava ultimates get three more abilities each, and crouch is no longer needed
 
 **NEW**: each of Sandalphon, Israfil, Jibril, Solomon and Hercules has three more press abilities at the end of its wheel (`VeldanavaExtras`): Sandalphon Debt Burst / Executioner's Step / Writ of Silence; Israfil Labyrinth Anchor / Spatial Veil / Dimensional Rend; Jibril Healing Hymn / Angelic Barrier / Smiting Ray; Solomon Mana Surge / Arcane Lance / Binding Glyphs; Hercules Titan's Leap / Hammerfall Combo / Second Wind. Setting `extraAbilities` (server, default on).

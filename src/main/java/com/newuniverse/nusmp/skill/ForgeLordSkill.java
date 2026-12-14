@@ -47,8 +47,7 @@ public class ForgeLordSkill extends NUSkill implements ISynthesisSeparation, IRe
     @Override protected int[] nameColors() { return new int[]{0xFFD04A, 0xFF8A2A, 0xFFF3C0}; }
 
     static final SkillText TEXT = SkillText.of("forge_lord", "Lord of the Forge",
-            "The Sage-Forge Hammer's will. Reforge items back into their parts, refine, engrave weapons and separate ore, as Degenerate, Godly Craftsman and Raphael do. "
-                    + "Needs Forge Anvil (it takes the second Ultimate slot) and the hammer in your main hand. Enchanting modes have long cooldowns.");
+            "The Sage-Forge Hammer's will. Hold the hammer in your main hand and use a mode: Vault (storage, a crafting grid and an instant smelt), Reforge (turn an item back into its parts), Refine (refine items, 10 s rest), Engrave (put an engraving on a weapon, 10 s rest) and Separate (split ore and cleanse yourself). Needs Forge Anvil, which takes the second Ultimate slot. No rest longer than ten seconds.");
 
     // Degenerate's and Godly Craftsman's defaults (see SKILLS_DIGEST.md §1.1, §2.3)
     static final List<String> ENGRAVINGS = List.of("tensura:dead_end_rainbow", "tensura:holy_coat", "tensura:magic_interference", "tensura:tsukumogami",

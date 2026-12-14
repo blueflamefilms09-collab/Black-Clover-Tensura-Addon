@@ -26,7 +26,7 @@ public final class SusanooWorld {
     private static final BossMeshDraw[] STAGES = {new BossMeshDraw("susano_s1"), new BossMeshDraw("susano_s2"), new BossMeshDraw("susano_s3"), new BossMeshDraw("susano_s4"), new BossMeshDraw("susano_s5"), new BossMeshDraw("susano_s6")};
     /** Ticks after it rises at which each stage begins. */
     private static final int[] STAGE_AT = {0, 30, 70, 120, 180, 260};
-    private static final float[] SIZE = {1.3f, 1.5f, 1.7f, 1.9f, 2.1f, 2.4f};
+    private static final float[] SIZE = {0.8f, 0.9f, 1.0f, 1.1f, 1.2f, 1.35f};   // 5.82.0: was 1.3..2.4 ("so giant"): now a little bigger than the player
     private static final java.util.Map<Integer, Long> RISEN = new java.util.HashMap<>();
 
     static int stageFor(long age) { int s = 0; for (int i = 1; i < STAGE_AT.length; i++) if (age >= STAGE_AT[i]) s = i; return s; }

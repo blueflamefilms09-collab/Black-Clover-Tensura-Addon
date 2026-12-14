@@ -50,50 +50,50 @@ def tomoe(c, cx, cy, ang, size=7.0):
 
 
 @icon("sharingan", "unique", pal((220, 30, 36), (120, 8, 16), (255, 150, 120), (255, 40, 50), (90, 10, 20), (10, 2, 6)))
-def _(c):
+def _(c, ph=0.0):
     # the almond of the eye, the red iris with a bright inner ring, a pupil and three tomoe
     c.part(poly([(4, 50), (22, 30), (50, 22), (78, 30), (96, 50), (78, 70), (50, 78), (22, 70)], round_=4.0), (236, 214, 204), bevel=4.0, spec=0.3)
     c.part(circle(50, 50, 29), (150, 10, 20), bevel=6.0, spec=0.55, grad=((224, 34, 40), (128, 6, 16)))
     c.flat(ring(50, 50, 22.5, 1.6), (255, 120, 110), 0.85)
-    c.flat(circle(50, 50, 5.2), (4, 0, 1), 1.0)
-    for k in range(3):
-        a = math.radians(-90 + k * 120)
-        tomoe(c, 50 + 17.5 * math.cos(a), 50 + 17.5 * math.sin(a), -90 + k * 120 + 110, 5.4)
+    c.flat(circle(50, 50, 5.2 + 0.9 * math.sin(2 * math.pi * ph)), (4, 0, 1), 1.0)     # 5.82.0: the pupil breathes
+    n = 1 if ph < 0.2 else 2 if ph < 0.4 else 3                                         # 5.82.0: one tomoe, then two, then three, all spinning (a full turn per loop, seamless)
+    for k in range(n):
+        a = math.radians(-90 + k * 120 + ph * 360)
+        tomoe(c, 50 + 17.5 * math.cos(a), 50 + 17.5 * math.sin(a), -90 + k * 120 + 110 + ph * 360, 5.4)
     c.add(blur(ring(50, 50, 29, 3), 3.0), (255, 40, 50), 0.5)
     c.dot(38, 38, 2.4, (255, 235, 230), 0.95, glow=False)
 
 
 @icon("mangekyo_sharingan", "unique", pal((255, 40, 70), (150, 6, 30), (255, 170, 200), (255, 50, 90), (110, 6, 30), (10, 2, 8)))
-def _(c):
+def _(c, ph=0.0):
     # the red iris with the three-bladed pinwheel (curved blades turning round a pupil)
     c.part(circle(50, 50, 38), (24, 4, 10), bevel=3.0, spec=0.2)
     c.part(circle(50, 50, 34), (150, 8, 28), bevel=6.0, spec=0.55, grad=((240, 40, 70), (120, 6, 24)))
     blade = [(50, 50), (44, 34), (46, 24), (56, 16), (70, 16), (78, 22), (66, 22), (58, 28), (56, 40)]
-    for k in range(3):
-        c.flat(poly(rot(blade, k * 120), round_=1.8), (8, 1, 3), 1.0)
-    c.flat(circle(50, 50, 9.0), (4, 0, 1), 1.0)
+    for k in range(1 if ph < 0.2 else 2 if ph < 0.4 else 3):                            # 5.82.0: one blade, two, three, then the pinwheel turns
+        c.flat(poly(rot(blade, k * 120 + ph * 360), round_=1.8), (8, 1, 3), 1.0)
+    c.flat(circle(50, 50, 9.0 + 0.8 * math.sin(2 * math.pi * ph)), (4, 0, 1), 1.0)
     c.flat(ring(50, 50, 30.5, 1.2), (255, 140, 170), 0.8)
     c.add(blur(ring(50, 50, 33, 3), 3.0), (255, 40, 90), 0.5)
     c.dot(36, 36, 2.4, (255, 235, 240), 0.95, glow=False)
 
 
 @icon("kamui", "ultimate", pal((150, 100, 255), (60, 40, 170), (200, 240, 255), (120, 200, 255), (60, 30, 130), (4, 2, 16)))
-def _(c):
-    # the spiralling dimension: a violet-and-cyan vortex tearing into a black core, with floating shards
-    pts = []
-    for i in range(0, 91):
-        t = i / 90.0
-        a = math.radians(-90 + t * 560)
-        r = 6 + 34 * t
-        pts.append((50 + r * math.cos(a), 50 + r * math.sin(a)))
-    c.part(line(pts, 8.0, False), (116, 80, 236), bevel=3.6, spec=0.5, grad=((200, 150, 255), (70, 50, 190)))
-    pts2 = [(50 + (r2 := 6 + 34 * i / 90.0) * math.cos(math.radians(90 + i / 90.0 * 560)), 50 + r2 * math.sin(math.radians(90 + i / 90.0 * 560))) for i in range(0, 91)]
-    c.part(line(pts2, 6.0, False), (70, 190, 250), bevel=3.0, spec=0.6)
-    c.part(circle(50, 50, 9.0), (4, 0, 14), bevel=2.0, spec=0.2)
-    c.add(blur(circle(50, 50, 12), 3.0), (170, 140, 255), 0.9)
-    for (x, y, s) in ((18, 22, 4), (82, 30, 3.5), (76, 80, 4), (24, 78, 3)):
-        c.part(poly([(x, y - s * 1.6), (x + s, y), (x, y + s * 1.6), (x - s, y)], round_=0.4), (170, 220, 255), bevel=1.4, spec=0.8)
-    c.dot(50, 50, 2.0, (255, 255, 255), 1.0, glow=False)
+def _(c, ph=0.0):
+    # 5.82.0: Obito's Mangekyo (not a spiral that read as an animal): a red eye whose three broad curved blades turn the other way round the pupil, in a violet-and-cyan ring of vortex
+    spin = ph * 360
+    c.part(circle(50, 50, 38), (30, 16, 84), bevel=3.0, spec=0.3)
+    pts = [(50 + (6 + 0.0 + 0) , 50)]
+    for off, col in ((0, (150, 110, 255)), (180, (80, 200, 250))):
+        arc = [(50 + 34 * math.cos(math.radians(a2 + off + spin)), 50 + 34 * math.sin(math.radians(a2 + off + spin))) for a2 in range(0, 150, 6)]
+        c.part(line(arc, 3.6, False), col, bevel=1.4, spec=0.5)
+    c.part(circle(50, 50, 27), (150, 8, 28), bevel=6.0, spec=0.55, grad=((240, 40, 70), (120, 6, 24)))
+    blade = [(50, 50), (56, 33), (54, 22), (44, 14), (30, 14), (22, 20), (34, 20), (42, 26), (44, 40)]
+    for k in range(3):
+        c.flat(poly(rot(blade, k * 120 - spin * 0.5), round_=1.8), (8, 1, 3), 1.0)
+    c.flat(circle(50, 50, 7.5 + 0.8 * math.sin(2 * math.pi * ph)), (4, 0, 1), 1.0)
+    c.add(blur(circle(50, 50, 10), 3.0), (170, 140, 255), 0.7)
+    c.dot(37, 37, 2.2, (255, 235, 245), 0.95, glow=False)
 
 
 def _anvil(c, y0=0.0, col=(112, 118, 138)):
@@ -127,9 +127,12 @@ def _(c):
     c.add(blur(circle(46, 56, 6), 2.0), (255, 255, 255), 0.9)
 
 
-def scene(ic):
+def scene(ic, ph=0.0):
     c = L.Ctx(ic["pal"])
-    ic["fn"](c)
+    if "ph" in ic["fn"].__code__.co_varnames[:ic["fn"].__code__.co_argcount]:
+        ic["fn"](c, ph)
+    else:
+        ic["fn"](c)
     seed = 2166136261
     for ch in ic["id"]:
         seed = ((seed ^ ord(ch)) * 16777619) & 0xFFFFFFFF
@@ -142,9 +145,10 @@ def write():
     os.makedirs(os.path.join(TEX, "extra"), exist_ok=True)
     os.makedirs(OLD, exist_ok=True)
     for ic in ICONS:
-        sc = scene(ic)
         kw = dict(medallion=GOLD) if ic["cls"] == "ultimate" else {}
-        frames = [pxr.to_image(pxr.compose(sc, ic["cls"], i / n, **kw)) for i in range(n)]
+        animated = "ph" in ic["fn"].__code__.co_varnames[:ic["fn"].__code__.co_argcount]
+        sc0 = scene(ic)
+        frames = [pxr.to_image(pxr.compose(scene(ic, i / n) if animated else sc0, ic["cls"], i / n, glint=False, **kw)) for i in range(n)]
         still = TEX + "/" + ic["id"] + ".png"
         old = os.path.join(OLD, ic["id"] + ".png")
         if os.path.exists(still) and not os.path.exists(old):

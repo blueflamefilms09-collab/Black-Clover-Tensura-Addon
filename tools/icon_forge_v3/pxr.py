@@ -398,7 +398,7 @@ def draw_frame(img, cls, accent, pips=True, shimmer=None, twinkle=0, spec=None, 
 
 
 # ------------------------------------------------------------------------------------------------ compose
-def compose(sc, cls, t=None, accent=None, frame=True, pips=True, spec=None, rank=None, rim_all=False, medallion=None):
+def compose(sc, cls, t=None, accent=None, frame=True, pips=True, spec=None, rank=None, rim_all=False, medallion=None, glint=True):
     """One 32 px RGBA frame of a Scene. t = loop phase in [0, 1) (an animation frame) or None (the still)."""
     pulse = 1.0 if t is None else 1.0 + 0.45 * math.sin(2 * math.pi * t)
     base = aura(sc, pulse)
@@ -432,7 +432,7 @@ def compose(sc, cls, t=None, accent=None, frame=True, pips=True, spec=None, rank
         img[rim] = img[rim] * 0.62 + sc.glow * 0.38
     if t is not None:
         # glint: a diagonal band crosses the symbol during the first half of the loop
-        if t < 0.5:
+        if glint and t < 0.5:
             pos = -6 + (t / 0.5) * (OUT * 2 + 10)
             yy, xx = np.mgrid[0:OUT, 0:OUT]
             u = (xx + yy).astype(np.float32)
