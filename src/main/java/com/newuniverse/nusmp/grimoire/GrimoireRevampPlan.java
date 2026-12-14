@@ -136,8 +136,26 @@ public final class GrimoireRevampPlan {
                         pg[2] - 0.2f, "page_runes2", BookLook.TINT_TRIM, true));
             for (GrimoireBookPlan.Quad q : half) body.add(GrimoireBookPlan.turn(q, cx, cz, side * th));
         }
+        gutter(body, m.poses.get("open" + step), atlas(key));
         out.addAll(body);                                          // 5.27.0: one quad per face. The render type draws both sides; the extra reversed copy sat in the very same plane and fought the front face (the flickering pages)
         return Collections.unmodifiableList(out);
+    }
+
+    /** 5.92.1: the open book's centre strip between the two page blocks showed the cover's pale inside (and the glow disc behind it) as a white gap; a dark page-shadow strip now fills it. */
+    private static void gutter(List<GrimoireBookPlan.Quad> out, List<Raw> raws, String tex) {
+        float xl = -1e9f, xr = 1e9f, y0 = 1e9f, y1 = -1e9f, z = -1e9f;
+        for (Raw r : raws) {
+            if (r.cls != 'P') continue;
+            float lo = 1e9f, hi = -1e9f;
+            for (int i = 0; i < 4; i++) { lo = Math.min(lo, r.pos[i * 3]); hi = Math.max(hi, r.pos[i * 3]); }
+            if (hi <= 8f) xl = Math.max(xl, hi); else if (lo >= 8f) xr = Math.min(xr, lo); else continue;
+            for (int i = 0; i < 4; i++) { y0 = Math.min(y0, r.pos[i * 3 + 1]); y1 = Math.max(y1, r.pos[i * 3 + 1]); z = Math.max(z, r.pos[i * 3 + 2]); }
+        }
+        if (xl > xr || xl < -1e8f || xr > 1e8f) return;
+        float a = xl - 0.1f, b = xr + 0.1f, zz = z + 0.05f;
+        float u = 0.19f * 16f, v = 0.9f * 16f;                    // a solid black atlas texel
+        out.add(new GrimoireBookPlan.Quad(new float[]{a, y0, zz, b, y0, zz, b, y1, zz, a, y1, zz}, new float[]{u, v, u, v, u, v, u, v},
+                tex, -1, false, GrimoireBookPlan.Face.NORTH));
     }
 
     /** 5.66.0: the pages now start close to the spine (see revamp_mesh.txt, original kept as revamp_mesh_v1.txt); the rune quad follows them. */

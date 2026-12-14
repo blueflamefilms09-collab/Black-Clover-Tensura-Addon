@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.92.1: the open grimoire book's white spine gap
+
+**FIXED**: the open book's centre strip between the left and right pages showed the spine's pale inside (and the glow behind it) as a white gap. A dark page-shadow gutter quad now fills it (one extra quad per open book, derived from the pose's own page edges, so it fits every opening step and the tattered atlas).
+**Correction**: the 5.91.1 halo/ring dimming targeted the sigil, which was a misread; it is harmless and kept.
+**KEPT**: every existing quad, mesh and texture. **Cost**: +1 quad per open book, no new packets or server work.
+**Caveat**: not seen in a game; the preview `docs/previews/grimoire_book_gap/before_after.png` is a schematic mock.
+
 ## 5.92.0: the Twin Grimoire trait, three more character icons
 
 **NEW (SERVER setting `rebirth.twinGrimoireTrait`, default on)**: the Twin Grimoire trait. A mage whose grimoire has the leaves and the resolve the Second Book asks for (`secondBookMinLeaves`, `secondBookMinResolve`) and who has mastered it completely is given a second grimoire of another magic, once, with no sigil. It is checked every two seconds by the mastery tick; once granted (or when two grimoires are already owned) a flag in the player's own data stops it. If every other magic is claimed under the unique-skill rule it simply tries again later. You use the book you hold (`GrimoirePages.grimoireOf`: main hand, off hand, then the Grimoire Slot). The Sigil of the Second Book stays as the other way in.
