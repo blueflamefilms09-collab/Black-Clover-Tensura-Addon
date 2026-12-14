@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.91.1: the white blotch behind the spinning sigil, five more character icons
+
+**FIXED**: the open grimoire's sigil sat on a white blotch (screenshot from the owner). Cause: the halo and the rune ring were drawn in the book's bright glow colour over the cream pages, so they washed out to white. The halo is now a deep tint of the glow colour (55 %, 75 % alpha) and the two rings are drawn as dark ink (45 % of the glow colour) so the sigil reads on the page. `visual.classicGrimoires` still draws none of it.
+**NEW**: five more character icons: Water (Noelle's water dragon), Mercury (Nozel's silver eagle), Dark (Yami), Lightning (Luck), Flame (Leopold). Preview `docs/previews/character_icons/sixteen.png` (sixteen in all). Old icons stay in `textures/skill_old/`.
+**Cost**: none beyond before (same quads).
+**Not done / honest**: not seen in a game; on a grimoire with a dark page the ink ring will be low contrast (the pages of every cover are cream, so none should). The hero choices for Mercury / Dark / Lightning / Flame are from the canon wielders I know (Nozel, Yami, Luck, Leopold), please correct any I got wrong.
+
 ## 5.91.0: Solomon's Spell Library also casts Tensura's own magic
 
 **NEW**: the Spell Library now ends with Tensura's 31 magic projectiles (Fire Ball, Water Blade, Wind Tornado, Lightning Lance, Gravity Sphere, Space Cut, Aura Slash ...). Sneak + press cycles to them after the last grimoire spell; a plain press fires one free, owned by Solomon (Tensura resistances and kill credit apply), force 12 x the EP factor (`VeldanavaScaling`), capped at 40.

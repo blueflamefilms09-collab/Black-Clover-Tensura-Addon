@@ -177,3 +177,58 @@ def _(c):
     for (x, y) in ((58, 28), (76, 28), (67, 37), (58, 46), (76, 46)):
         c.dot(x, y, 2.4, (30, 130, 100), 1.0, glow=False)
     hero(c, 28, 90, 38, (40, 150, 120), hair=(30, 30, 50), arm_up=0.5)
+
+
+@char("water", "extra", pal((120, 200, 255), (50, 110, 200), (230, 250, 255), (110, 210, 255), (20, 50, 120), (4, 10, 30)))
+def _(c):
+    # Noelle: a great water dragon of waves coiling behind the caster, Valkyrie-blue armour glint
+    c.part(ring(58, 56, 36, 7.0, 150, 400), (60, 150, 230), bevel=3.0, spec=0.6)
+    c.part(circle(84, 30, 9, 7), (110, 190, 250), bevel=3.0, spec=0.6)
+    c.part(poly([(88, 24), (100, 20), (92, 30)], round_=0.6), (230, 250, 255), bevel=1.0)
+    c.dot(86, 28, 1.6, (255, 255, 255), 1.0)
+    for (x, y) in ((24, 20), (44, 14), (70, 12)):
+        c.part(circle(x, y, 4.0, 5.2), (190, 235, 255), bevel=2.0, spec=0.8)
+    hero(c, 30, 94, 38, (60, 90, 200), hair=(210, 215, 235), arm_up=0.8)
+
+
+@char("mercury", "extra", pal((210, 218, 235), (110, 120, 160), (255, 255, 255), (190, 205, 255), (40, 46, 80), (8, 10, 24)))
+def _(c):
+    # Nozel: liquid silver forming a great eagle with spread wings behind the caster
+    c.part(poly([(50, 30), (14, 18), (4, 46), (26, 56), (40, 52), (50, 62)], round_=2.0), (200, 208, 228), bevel=3.6, spec=0.9)
+    c.part(poly([(50, 30), (86, 18), (96, 46), (74, 56), (60, 52), (50, 62)], round_=2.0), (200, 208, 228), bevel=3.6, spec=0.9)
+    c.part(circle(50, 36, 9, 11), (230, 236, 250), bevel=3.0, spec=0.9)
+    c.part(poly([(50, 40), (58, 44), (50, 50)], round_=0.4), (250, 200, 90), bevel=1.0)
+    c.dot(48, 34, 1.2, (20, 20, 40), 1.0, glow=False)
+    hero(c, 50, 96, 34, (70, 80, 140), hair=(230, 230, 245), arm_up=0.2)
+
+
+@char("dark", "extra", pal((150, 120, 200), (60, 40, 110), (230, 210, 255), (160, 100, 255), (20, 10, 50), (2, 2, 10)))
+def _(c):
+    # Yami: a long black blade of dark slashing across a violet void, the captain's black coat and bandana
+    c.part(circle(50, 44, 36), (30, 18, 60), bevel=3.0, spec=0.2)
+    c.part(taper((10, 84), (92, 14), 2.0, 7.0, curve=0.1), (24, 16, 40), bevel=2.0, spec=0.8)
+    c.add(blur(line([(12, 82), (90, 16)], 4.0, False), 3.0), (170, 110, 255), 0.55)
+    hero(c, 36, 96, 38, (20, 18, 30), hair=(20, 20, 30), arm_up=0.9)
+    c.part(poly([(30, 56), (42, 56), (42, 60), (30, 60)], round_=0.4), (210, 190, 60), bevel=0.8)
+
+
+@char("lightning", "extra", pal((255, 240, 120), (200, 160, 40), (255, 255, 230), (255, 240, 100), (90, 70, 10), (16, 12, 4)))
+def _(c):
+    # Luck: a forked bolt coming down through a gold sky onto the grinning fighter, lightning cloaking his fists
+    pts = [(62, 4), (46, 30), (58, 30), (40, 58), (54, 56), (34, 88)]
+    c.add(blur(line(pts, 6.0, False), 4.0), (255, 240, 120), 0.8)
+    c.part(line(pts, 4.2, False), (255, 250, 200), bevel=1.4, spec=0.9)
+    c.part(line([(54, 56), (76, 70), (88, 62)], 3.0, False), (255, 240, 120), bevel=1.0, spec=0.8)
+    hero(c, 28, 94, 38, (230, 190, 50), hair=(250, 230, 120), arm_up=1.0)
+
+
+@char("flame", "extra", pal((255, 170, 60), (200, 70, 20), (255, 240, 180), (255, 140, 40), (110, 26, 8), (22, 4, 2)))
+def _(c):
+    # Leopold: a lion-maned fire crown over a roaring flame, the fire mage with a hand raised, sparks
+    from icon3_symbols import flame
+    flame(c, 62, 84, 70, 30)
+    c.part(circle(62, 36, 16), (255, 190, 80), bevel=3.0, spec=0.5)
+    for k in range(8):
+        a = math.radians(45 * k)
+        c.part(poly([(62 + 14 * math.cos(a), 36 + 14 * math.sin(a)), (62 + 26 * math.cos(a + 0.2), 36 + 26 * math.sin(a + 0.2)), (62 + 26 * math.cos(a - 0.2), 36 + 26 * math.sin(a - 0.2))], round_=0.4), (240, 110, 30), bevel=1.4, spec=0.5)
+    hero(c, 26, 94, 38, (180, 40, 30), hair=(255, 190, 60), arm_up=0.9)

@@ -105,13 +105,14 @@ final class GrimoireRevampFx {
             PoseStack.Pose last = pose.last();
             int full = LightTexture.FULL_BRIGHT;
             float halo = GrimoireRevampMath.haloAlpha(open, fl, str, now);
-            if (halo > 0.01f) disc(buffers.getBuffer(RenderType.entityTranslucent(HALO)), last, HALO_Z, 9.5f + 2.5f * fl * str, 0f, r, g, b, (int) (halo * 255), full);
+            if (halo > 0.01f) disc(buffers.getBuffer(RenderType.entityTranslucent(HALO)), last, HALO_Z, 9.5f + 2.5f * fl * str, 0f, (int) (r * 0.55f), (int) (g * 0.55f), (int) (b * 0.55f), (int) (halo * 0.75f * 255), full);      // 5.89.1: the halo is a deep tint of the glow colour, not the glow colour itself: a bright tint over the cream page read as a white blotch behind the sigil
             float ring = GrimoireRevampMath.ringAlpha(open, fl, str);
             if (ring > 0.01f) {
                 float rad = GrimoireRevampMath.ringRadius(fl, str, now), spin = GrimoireRevampMath.ringSpin(now, fl);
                 RenderType type = RenderType.entityTranslucent(GrimoireFloatClient.runeTexture(stack));
-                disc(buffers.getBuffer(type), last, RING_Z, rad, spin, r, g, b, (int) (ring * 255), full);
-                disc(buffers.getBuffer(type), last, RING_Z - 0.05f, rad * 0.62f, -spin * 1.4f, r, g, b, (int) (ring * 0.8f * 255), full);
+                int ir = (int) (r * 0.45f), ig = (int) (g * 0.45f), ib = (int) (b * 0.45f);      // 5.89.1: the sigil is drawn as dark ink on the pale page so it reads (light blue on cream looked like a white gap)
+                disc(buffers.getBuffer(type), last, RING_Z, rad, spin, ir, ig, ib, (int) (ring * 255), full);
+                disc(buffers.getBuffer(type), last, RING_Z - 0.05f, rad * 0.62f, -spin * 1.4f, ir, ig, ib, (int) (ring * 0.8f * 255), full);
             }
             particles(mc, last.pose(), cam, st, step, now);
             pose.popPose();
