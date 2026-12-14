@@ -93,8 +93,8 @@ public final class DevilM1 {
         hit.add(target);
         double r = plan.radius() * (1.0 + DevilM1Rules.boost(power));
         if (plan.extras() > 0 && r > 0) {
-            for (LivingEntity e : p.serverLevel().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r),
-                    x -> x != p && x != target && x.isAlive() && !x.isSpectator() && !x.isAlliedTo(p) && !(x instanceof TamableAnimal t && t.isOwnedBy(p)) && x.distanceToSqr(target) <= r * r)) {
+            for (LivingEntity e : com.newuniverse.nusmp.book.GrimoireBook.around(p, target.position(), plan.radius())) {      // the shared area helper (it widens the radius by the devil's boost itself)
+                if (e == target || e instanceof TamableAnimal t && t.isOwnedBy(p)) continue;
                 if (hit.size() > plan.extras()) break;
                 hit.add(e);
             }
