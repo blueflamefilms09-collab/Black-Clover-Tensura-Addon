@@ -154,7 +154,7 @@ public final class GrimoireRevampPlan {
         if (xl > xr || xl < -1e8f || xr > 1e8f) return;
         float a = xl - 0.1f, b = xr + 0.1f, zz = z + 0.05f;
         float u = 0.19f * 16f, v = 0.9f * 16f;                    // a solid black atlas texel
-        out.add(new GrimoireBookPlan.Quad(new float[]{a, y0, zz, b, y0, zz, b, y1, zz, a, y1, zz}, new float[]{u, v, u, v, u, v, u, v},
+        out.add(new GrimoireBookPlan.Quad(new float[]{a, y0, zz, a, y1, zz, b, y1, zz, b, y0, zz}, new float[]{u, v, u, v, u, v, u, v},
                 tex, -1, false, GrimoireBookPlan.Face.NORTH));
     }
 

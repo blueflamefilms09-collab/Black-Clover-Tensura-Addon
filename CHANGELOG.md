@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.92.2: spine gutter winding fix
+
+**FIXED**: 5.92.1's gutter quad was wound against its normal and failed `GrimoireRevampTest` (no release was made). Same fix, corrected winding. Cost and caveats as 5.92.1.
+
 ## 5.92.1: the open grimoire book's white spine gap
 
 **FIXED**: the open book's centre strip between the left and right pages showed the spine's pale inside (and the glow behind it) as a white gap. A dark page-shadow gutter quad now fills it (one extra quad per open book, derived from the pose's own page edges, so it fits every opening step and the tattered atlas).
