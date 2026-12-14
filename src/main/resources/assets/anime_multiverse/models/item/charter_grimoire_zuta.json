@@ -1,0 +1,7 @@
+{
+  "_comment": "5.98.0: these four seabed-arc charter grimoires had no model (the game log said Unable to load model); they use the shared Charter Grimoire sprite until each gets its own art.",
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "anime_multiverse:item/charter_grimoire_ban_icon"
+  }
+}

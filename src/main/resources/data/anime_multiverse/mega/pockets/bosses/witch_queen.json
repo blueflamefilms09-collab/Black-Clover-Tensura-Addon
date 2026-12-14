@@ -49,7 +49,7 @@
     "scale": 1.1,
     "intro": "The cauldrons stop boiling. Something old looks up from the throne and smiles with too many teeth.",
     "death": "The forest lets out a breath it has held for a hundred years.",
-    "adds": "",
-    "add_count": 0
+    "adds": "carrion_bat",
+    "add_count": 2
   }
 }

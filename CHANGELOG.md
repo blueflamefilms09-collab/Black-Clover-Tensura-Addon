@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.97.1: fixes found in the owner's game log
+
+**FIXED**: (1) four seabed-arc Charter Grimoires (Royal Examiner, Zarick, Zuta, Megicula) had no item model, so the game logged "Unable to load model" and showed the missing-model cube; they now use the shared Charter Grimoire sprite (their own art is still to do). (2) The Witch Queen pocket boss was skipped at load ("text field 'adds' is empty") and never appeared; it now has Carrion Bats as its adds (2), like the other pocket bosses.
+**Not ours, found in the same log**: the crash at the end (a NullPointerException in Quark's Back Button on the Tensura All The Adventure Guild screen: a button with no label), the GeckoLib "nan" animation errors (attack_single, supernova), and the missing models of other mods (immersiveengineering, trnightmare, tensura_wiki and others). They are in those mods and I cannot fix them here; for the crash, turning off Quark's "Back Button Keybind" in the Quark config avoids it.
+**Cost**: none (data files). **Not checked**: the Witch Queen fight itself was not run.
+
 ## 5.97.0: Kakashi's Sharingan always shows, the player's Susano'o is visible in first person
 
 **CHANGED (client, cosmetic)**: (1) Kakashi's Sharingan (`KakashiEyeLayer`) was hidden while he wore the covered look (phase 1 and 2 when no move is in hand), which is most of the fight, and was only 2 pixels. It is now drawn in every Kakashi look, 3 x 3 face pixels, a little in front of the band: three tomoe, and the Kamui Mangekyo from phase 3 and in the Susano'o look. (2) In first person the camera sits at the player's chest, which after 5.95.0 is inside the giant's solid torso, so the Susano'o was not seen; in first person it is now drawn 1.1 blocks behind you so you look out from in front of it (third person is unchanged).
