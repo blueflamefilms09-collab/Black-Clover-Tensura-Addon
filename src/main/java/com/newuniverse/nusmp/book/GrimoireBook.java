@@ -430,7 +430,10 @@ public abstract class GrimoireBook extends Skill {
         if (EnergyHelper.isOutOfEnergy(player, instance, mode)) return;
         com.newuniverse.nusmp.labyrinth.mega.flow.FlowCasts.beforeCast(player, magicId(), p.id());      // 1.55.0: the Rukh flow: this tick's damage comes from this page
         // Mana Zone upgrade: with a zone open and an aim sent, ZoneCast.around casts the page from the zone, at the aimed point (the plain cast when there is none)
-        if (!com.newuniverse.nusmp.core.magic.profile.SafeCast.run(magicId(), gameTime, player, () -> com.newuniverse.nusmp.mana.zone.ZoneCast.around(player, mode, p.id(), () -> com.newuniverse.nusmp.sylph.SylphCasting.run(this, p, player, mode, () -> com.newuniverse.nusmp.undine.UndineCasting.run(this, p, instance, player, mode))))) { com.newuniverse.nusmp.anim.CastAnim.play(player, com.newuniverse.nusmp.anim.CastAnim.FAIL); return; }
+        boolean castOk;
+        com.newuniverse.nusmp.devil.DevilM1.begin(player);      // 5.99.0: what this cast puts on a foe lasts longer with a devil let in (cleared right after the cast)
+        try { castOk = com.newuniverse.nusmp.core.magic.profile.SafeCast.run(magicId(), gameTime, player, () -> com.newuniverse.nusmp.mana.zone.ZoneCast.around(player, mode, p.id(), () -> com.newuniverse.nusmp.sylph.SylphCasting.run(this, p, player, mode, () -> com.newuniverse.nusmp.undine.UndineCasting.run(this, p, instance, player, mode)))); } finally { com.newuniverse.nusmp.devil.DevilM1.end(); }
+        if (!castOk) { com.newuniverse.nusmp.anim.CastAnim.play(player, com.newuniverse.nusmp.anim.CastAnim.FAIL); return; }
         ArmourCast.afterCast(player, this, instance, p.id(), mode);      // 1.99.0: only an armour page equips; every other page leaves the armour layer alone (book.ArmourPolicy)
         MagicType castMagic = magicNow();
         if (castMagic == MagicType.SCALE) com.newuniverse.nusmp.scalecast.ScaleCastKit.onCast(player);      // Scale casting (docs/magic/scale_casting.md): the floating Scale weighs the foe, the weighing animation starts
@@ -504,7 +507,8 @@ public abstract class GrimoireBook extends Skill {
                 || (target instanceof ServerPlayer tp && GrimoirePages.grimoireOf(tp).map(g -> cover(g).isForbidden()).orElse(false)))) r *= 1.25f;
         r *= BalanceLaw.grimoireMult();      // 3.90: the grimoire buff (SERVER grimoireDamageMultiplier); the late-game scaling comes once, inside BalanceLaw.damage
         com.newuniverse.nusmp.blackclover.CopyMemory.remember(target, this, mode);
-        return BalanceLaw.damage(caster, target, r, masteryFrac(i));
+        float out = BalanceLaw.damage(caster, target, r, masteryFrac(i));
+        return out + com.newuniverse.nusmp.devil.DevilM1.spellExtra(caster, target, out);      // 5.99.0: a devil let in adds its own damage to the spell (0 without a contract; docs/devil_m1.md)
     }
 
     /**
@@ -534,13 +538,15 @@ public abstract class GrimoireBook extends Skill {
         return zoneAim != null ? zoneAim : p.pick(range, 1f, false).getLocation();
     }
 
-    public static List<LivingEntity> around(ServerPlayer p, Vec3 c, double r) {
+    public static List<LivingEntity> around(ServerPlayer p, Vec3 c, double r0) {
+        final double r = com.newuniverse.nusmp.devil.DevilM1.radius(p, r0);      // 5.99.0: a devil let in widens the spell
         return p.serverLevel().getEntitiesOfClass(LivingEntity.class, new AABB(c, c).inflate(r),
                 e -> e != p && e.isAlive() && !e.isSpectator() && !e.isAlliedTo(p) && e.distanceToSqr(c) <= r * r);
     }
 
     /** Entities within 'width' of the segment a->b. */
     public static List<LivingEntity> along(ServerPlayer p, Vec3 a, Vec3 b, double width) {
+        width = com.newuniverse.nusmp.devil.DevilM1.radius(p, width);      // 5.99.0: a devil let in widens the beam
         a = com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, a);      // Mana Zone upgrade: a beam that starts at the hand starts at the zone-cast origin
         List<LivingEntity> out = new ArrayList<>();
         Vec3 ab = b.subtract(a);

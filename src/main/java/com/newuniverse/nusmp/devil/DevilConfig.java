@@ -10,8 +10,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class DevilConfig {
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ENABLED, ALLOW_FLIGHT, HALF_HEALTH, EYE_REACH, DEATH_COOLDOWN, WORLDS, EFFECTS;
-    private static final ModConfigSpec.DoubleValue DRAIN_SCALE, STAT_SCALE, EFFECT_SCALE;
+    private static final ModConfigSpec.BooleanValue ENABLED, ALLOW_FLIGHT, HALF_HEALTH, EYE_REACH, DEATH_COOLDOWN, WORLDS, EFFECTS, CUSTOM_M1, BOOST_MAGIC;
+    private static final ModConfigSpec.DoubleValue DRAIN_SCALE, STAT_SCALE, EFFECT_SCALE, BOOST_SCALE;
     private static final ModConfigSpec.IntValue UNION_SECONDS, COOLDOWN_HOURS;
     private static final ModConfigSpec.BooleanValue NPC_ENABLED, CRAFTABLE, DARK_RULE;
     private static final ModConfigSpec.IntValue DARK_LIGHT, DARK_RADIUS;
@@ -54,6 +54,11 @@ public final class DevilConfig {
         EFFECTS = b.comment("3.76.0: the devil's attribute acts in a fight while the devil is let in (from 20 % assimilation): extra damage and its own effect on the host's blows. false = the attribute is a label, as before 3.76.0.")
                 .define("combatEffects", true);
         EFFECT_SCALE = b.comment("Multiplier on the extra damage of the attribute (the bonus is never more than three times the blow).").defineInRange("effectScale", 1.0, 0.0, 10.0);
+        CUSTOM_M1 = b.comment("5.99.0: each devil's own melee blow (Time stops the foe in a bubble, Curse curses and spreads, Gravity slams, Spatial tears, Flame burns an area, ...) with devil magic damage. false = the old generic attribute effect only.")
+                .define("customM1", true);
+        BOOST_MAGIC = b.comment("5.99.0: a devil that is let in lengthens and widens the host's grimoire spells and adds its own damage to them (scaled by tier and assimilation). false = spells as before.")
+                .define("boostMagic", true);
+        BOOST_SCALE = b.comment("Multiplier on the devil's boost to grimoire spells (duration, radius, stacked damage).").defineInRange("boostScale", 1.0, 0.0, 3.0);
         b.pop();
         b.push("npc");
         NPC_ENABLED = b.comment("The devil's figure: while a ritual runs and the offer is open, a figure of the devil stands three blocks in front of the caller and speaks to them (docs/devil_forms.md).",
@@ -138,6 +143,9 @@ public final class DevilConfig {
     public static boolean worlds() { return on(WORLDS, true); }
     public static boolean attributeEffects() { return on(EFFECTS, true); }
     public static double effectScale() { return num(EFFECT_SCALE, 1.0, 0, 10); }
+    public static boolean customM1() { return on(CUSTOM_M1, true); }
+    public static boolean boostMagic() { return on(BOOST_MAGIC, true); }
+    public static double boostScale() { return num(BOOST_SCALE, 1.0, 0, 3); }
     public static boolean contractCraftable() { return on(CRAFTABLE, true); }
     public static boolean darkRule() { return on(DARK_RULE, true); }
     public static int darkMaxLight() { return whole(DARK_LIGHT, 4, 0, 15); }

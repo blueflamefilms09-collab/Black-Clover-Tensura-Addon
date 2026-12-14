@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 public final class DevilCombat {
     private DevilCombat() {}
 
-    public static void register(IEventBus bus) { bus.addListener(DevilCombat::onDamage); }
+    public static void register(IEventBus bus) { bus.addListener(DevilCombat::onDamage); bus.addListener(DevilM1::onEffectAdded); }
 
     private static void onDamage(LivingIncomingDamageEvent e) {
         if (e.getEntity().level().isClientSide || e.getAmount() <= 0f || !DevilConfig.enabled()) return;
@@ -45,7 +45,13 @@ public final class DevilCombat {
             float blow = e.getAmount(), bonus = DevilRules.effectBonus(blow, fx, power, DevilConfig.effectScale());
             if (target instanceof Player) bonus = (float) Math.min(bonus, target.getMaxHealth() * 0.15);       // no one-shots between players
             e.setAmount(blow + bonus);
-            if (!fx.effectId().isEmpty()) {
+            boolean own = false;
+            if (DevilConfig.customM1()) {                                                                          // 5.99.0: the devil's own M1 (docs/devil_m1.md); it brings its effects and its devil-magic damage
+                float magic = DevilM1.melee(p, target, c.attribute, power, blow + bonus);
+                if (magic > 0f) e.setAmount(e.getAmount() + magic);
+                own = com.newuniverse.nusmp.devil.DevilM1Rules.custom(c.attribute);
+            }
+            if (!own && !fx.effectId().isEmpty()) {
                 if (fx.effectId().equals("anime_multiverse:burn")) target.setRemainingFireTicks(Math.max(target.getRemainingFireTicks(), Math.min(fx.ticks(), 200)));
                 else com.newuniverse.nusmp.relics.Fx.addEffect(target, fx.effectId(), fx.amp() >= 2 ? BalanceLaw.controlTicks(target, fx.ticks()) : fx.ticks(), fx.amp());
             }

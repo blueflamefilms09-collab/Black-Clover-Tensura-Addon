@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.99.0: devil M1s and magic boost (double contracts)
+
+**NEW**: every devil has its own melee blow (docs/devil_m1.md): Astaroth's Time bubble (stopped in place, Slowness VII, decay), Megicula's Curse (curse, weakness, bad luck, spreads), Lucifero's Gravity slam, Beelzebub's Spatial tear, Nahamah's area burn, Liebe's strip, Zagred's Halt, all with devil-magic damage on top. A devil let in also lengthens and widens the host's grimoire spells and adds its own damage to every spell hit, scaled by tier and assimilation. Settings (SERVER devil config): `customM1`, `boostMagic`, `boostScale`.
+**KEPT**: the old attribute effects run for the attributes without their own M1; `customM1 = false` restores them for all. **Cost**: see the doc (one blow a second, at most 5 foes; no per-tick work). **Not included**: spirits (Spirit Dive, Spirit Control, Spirit of Light), a visible bubble model. **Not checked**: not played in a game; the spell duration boost only reaches effects applied during the cast itself, and spells that set their own timers are unchanged.
+
 ## 5.98.1: realm gate crash on the server
 
 **FIXED**: from the server log: "The realm gates skipped a second: ConcurrentModificationException". The realm tear check looped over the Overworld's live player list while `enter()` teleported a player out of it, so that second's gate work (and the player's entry) was dropped. It now loops over a copy. **Cost**: one small list copy per second. **Not ours, same log**: the 5 s lag at that moment was the Witches' Forest realm being built (35,701 blocks in one go); the Jade NPE, the Tensura Rebalanced / tensuranoindex lines and the mixin warnings are other mods. **Not checked**: not run on a server.
