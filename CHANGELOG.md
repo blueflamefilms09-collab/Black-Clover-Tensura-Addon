@@ -1,5 +1,12 @@
 # Changelog
 
+## 5.92.0: the Twin Grimoire trait, three more character icons
+
+**NEW (SERVER setting `rebirth.twinGrimoireTrait`, default on)**: the Twin Grimoire trait. A mage whose grimoire has the leaves and the resolve the Second Book asks for (`secondBookMinLeaves`, `secondBookMinResolve`) and who has mastered it completely is given a second grimoire of another magic, once, with no sigil. It is checked every two seconds by the mastery tick; once granted (or when two grimoires are already owned) a flag in the player's own data stops it. If every other magic is claimed under the unique-skill rule it simply tries again later. You use the book you hold (`GrimoirePages.grimoireOf`: main hand, off hand, then the Grimoire Slot). The Sigil of the Second Book stays as the other way in.
+**NEW**: three more character icons: Briar (Charlotte), Explosion (Mereoleona), Thread (Vanessa); 19 in all, `docs/previews/character_icons/nineteen.png`. Old icons stay in `textures/skill_old/`.
+**Cost**: a few skill lookups twice a second per player with a grimoire, until the flag is set; a one-off grant.
+**Not done / honest**: not compiled here (CI is the first compile), not seen in a game. The trait does not make both books work at once without holding: it is the same hold-the-book rule as the sigil's second book. The Briar icon is busy at 32 px. Still open: ~140 icons, animation, TR Nightmares spells for Solomon, worn armour models in Blender.
+
 ## 5.91.2: fix: the Beast Will day allowance is a hard cap again
 
 CI failed on 5.88.0 to 5.91.1: `BeastWillStateTest.theDayBudgetCuts...` pins that nothing more is granted once the day's allowance is spent. The "trickle" of 5.88.0 broke that rule, so it is removed (`BeastWillState` is as in 5.86). The stuck-at-1% answer stays the hand feeding of 5.86.0 (crystals and cores ignore the day cap). The 5.88.0 to 5.91.1 releases never got a green build; this one carries all of their work.

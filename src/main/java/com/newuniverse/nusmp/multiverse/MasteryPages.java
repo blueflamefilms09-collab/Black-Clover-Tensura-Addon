@@ -105,6 +105,7 @@ public final class MasteryPages {
         var g = GrimoirePages.grimoireOf(p);
         if (g.isEmpty() || !(g.get().getSkill() instanceof GrimoireBook book)) return;
         tryUnlock(p, g.get(), book);
+        com.newuniverse.nusmp.rebirth.RebirthService.tryTwinTrait(p);      // 5.92.0: the Twin Grimoire trait
     }
 
     /** Opens the first page whose mastery, gates and slot allow it. Returns its mode, or -1. */

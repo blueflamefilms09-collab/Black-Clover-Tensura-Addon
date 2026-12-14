@@ -232,3 +232,43 @@ def _(c):
         a = math.radians(45 * k)
         c.part(poly([(62 + 14 * math.cos(a), 36 + 14 * math.sin(a)), (62 + 26 * math.cos(a + 0.2), 36 + 26 * math.sin(a + 0.2)), (62 + 26 * math.cos(a - 0.2), 36 + 26 * math.sin(a - 0.2))], round_=0.4), (240, 110, 30), bevel=1.4, spec=0.5)
     hero(c, 26, 94, 38, (180, 40, 30), hair=(255, 190, 60), arm_up=0.9)
+
+
+@char("briar", "extra", pal((230, 90, 140), (110, 40, 80), (255, 220, 235), (255, 110, 170), (60, 14, 40), (10, 2, 8)))
+def _(c):
+    # Charlotte: thorned briar vines climbing round the caster, pink roses, a hand sweeping out
+    for (x0, x1) in ((14, 62), (90, 40)):
+        c.part(taper((x0, 96), (x1, 14), 2.6, 1.0, curve=0.3), (60, 130, 70), bevel=1.4, spec=0.3)
+    for (x, y) in ((24, 70), (36, 52), (80, 60), (66, 36), (52, 22)):
+        c.part(poly([(x, y - 4), (x + 3, y), (x, y + 4)], round_=0.3), (110, 170, 80), bevel=0.8)
+    for (x, y) in ((70, 24), (40, 36), (82, 70)):
+        c.part(circle(x, y, 7.0), (236, 80, 130), bevel=3.0, spec=0.6)
+        c.part(circle(x, y, 3.2), (255, 170, 200), bevel=1.4, spec=0.7)
+    hero(c, 46, 94, 38, (150, 40, 90), hair=(180, 40, 60), arm_up=0.7)
+
+
+@char("explosion", "extra", pal((255, 150, 60), (190, 60, 20), (255, 240, 180), (255, 120, 40), (100, 24, 10), (20, 4, 2)))
+def _(c):
+    # Mereoleona: a fiery blast bursting from a raised fist, shock rays and rubble
+    c.add(blur(circle(66, 34, 28), 5.0), (255, 190, 80), 0.7)
+    for k in range(12):
+        a = math.radians(30 * k)
+        c.part(taper((66 + 10 * math.cos(a), 34 + 10 * math.sin(a)), (66 + 32 * math.cos(a), 34 + 32 * math.sin(a)), 4.0, 0.6), (255, 150 + 6 * (k % 3), 50), bevel=1.2, spec=0.5)
+    c.part(circle(66, 34, 12), (255, 236, 150), bevel=3.0, spec=0.7)
+    for (x, y) in ((40, 70), (88, 74), (24, 52), (92, 50)):
+        c.part(poly([(x - 3, y), (x, y - 3), (x + 3, y), (x, y + 3)], round_=0.3), (120, 90, 70), bevel=1.0)
+    hero(c, 26, 94, 40, (190, 40, 30), hair=(220, 40, 40), arm_up=1.0)
+
+
+@char("thread", "extra", pal((255, 190, 120), (170, 80, 60), (255, 240, 220), (255, 170, 110), (90, 36, 30), (18, 6, 6)))
+def _(c):
+    # Vanessa: a web of crimson threads spun between her fingers, three bobbins and a drifting needle
+    pts = [(20, 20), (82, 30), (30, 52), (88, 62), (24, 80)]
+    for i in range(len(pts) - 1):
+        c.part(line([pts[i], pts[i + 1]], 1.8, False), (240, 90, 80), bevel=0.8, spec=0.6)
+    for (x0, y0, x1, y1) in ((20, 20, 30, 52), (82, 30, 88, 62), (30, 52, 24, 80)):
+        c.flat(line([(x0, y0), (x1, y1)], 1.2, False), (255, 200, 170), 0.8)
+    for (x, y) in ((20, 20), (82, 30), (88, 62)):
+        c.part(circle(x, y, 4.0), (230, 170, 120), bevel=2.0, spec=0.7)
+    c.part(taper((60, 8), (74, 44), 1.0, 0.4), (240, 240, 250), bevel=0.8, spec=0.9)
+    hero(c, 46, 96, 38, (150, 50, 70), hair=(120, 70, 140), arm_up=0.6)

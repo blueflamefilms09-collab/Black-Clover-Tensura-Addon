@@ -8,7 +8,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class RebirthConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue ENABLED, TWO_BOOKS_ON_FUSION, SECOND_DIRECT, AFFINITY_MENU;
+    public static final ModConfigSpec.BooleanValue ENABLED, TWO_BOOKS_ON_FUSION, SECOND_DIRECT, AFFINITY_MENU, TWIN_TRAIT;
     public static final ModConfigSpec.IntValue COOLDOWN_DAYS, CONFIRM_SECONDS, XP_LEVEL_COST, SECOND_MIN_LEAVES, SECOND_MIN_RESOLVE;
 
     static {
@@ -28,6 +28,8 @@ public final class RebirthConfig {
                 .defineInRange("secondBookMinResolve", RebirthRules.DEFAULT_SECOND_MIN_RESOLVE, 0, 10);
         TWO_BOOKS_ON_FUSION = b.comment("In the Tower Wizard's questionnaire, a high-resolve mage (four leaves or more, no devil cover) whose top two natures are both strong gets TWO real grimoires instead of one fused grimoire. false (default) = nothing changes: the pair fuses.")
                 .define("twoBooksOnFusion", false);
+        TWIN_TRAIT = b.comment("5.92.0: the Twin Grimoire trait: a mage whose grimoire has the leaves and the resolve the Second Book needs, and who has mastered it completely, is given a second grimoire of another magic once, with no sigil. false = only the Sigil of the Second Book gives one.")
+                .define("twinGrimoireTrait", true);
         SECOND_DIRECT = b.comment("5.52.0: the Sigil of the Second Book gives the second grimoire at once (a magic nobody blocks, different from your first) and no longer needs the Grimoire Summons or the Tower Wizard. false: the old summons and questionnaire route.")
                 .define("secondBookDirect", true);
         AFFINITY_MENU = b.comment("5.52.0: the Sigil of Affinity shows a clickable list of every magic in chat to choose from. false: the old click-to-cycle.")
@@ -42,6 +44,7 @@ public final class RebirthConfig {
         try { return v.get(); } catch (IllegalStateException notLoaded) { return v.getDefault(); }
     }
 
+    public static boolean twinTrait() { return get(TWIN_TRAIT); }
     public static boolean secondDirect() { return get(SECOND_DIRECT); }
     public static boolean affinityMenu() { return get(AFFINITY_MENU); }
     public static boolean enabled() { return get(ENABLED); }

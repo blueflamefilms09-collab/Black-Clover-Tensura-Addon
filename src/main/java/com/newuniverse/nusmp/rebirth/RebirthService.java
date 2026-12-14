@@ -109,6 +109,27 @@ public final class RebirthService {
         return null;
     }
 
+    private static final String TWIN = "nusmp_twin_grimoire";
+
+    /**
+     * 5.92.0: the Twin Grimoire trait. Once per player (a flag in their own data), checked every two seconds by the mastery tick: a grimoire of {@code secondMinLeaves}+ leaves at full mastery, resolve high enough, and still only one
+     * grimoire, gets a second of another magic with no sigil. A server where every other magic is claimed just tries again later. Cost: a few skill lookups twice a second per player, nothing else.
+     */
+    public static void tryTwinTrait(ServerPlayer p) {
+        if (!RebirthConfig.twinTrait() || p.getPersistentData().getBoolean(TWIN)) return;
+        var first = com.newuniverse.nusmp.blackclover.GrimoirePages.grimoireOf(p);
+        if (first.isEmpty() || !(first.get().getSkill() instanceof com.newuniverse.nusmp.book.GrimoireBook b) || b.masteryFrac(first.get()) < 1.0) return;
+        if (GrimoireErasure.bestTier(p) < RebirthConfig.secondMinLeaves() || RebirthData.resolve(p) < RebirthConfig.secondMinResolve()) return;
+        int owned = 0;
+        for (var id : com.newuniverse.nusmp.skill.NUSkills.allGrimoireSkillIds()) if (io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p).getSkill(id).isPresent()) owned++;
+        if (owned >= 2) { p.getPersistentData().putBoolean(TWIN, true); return; }
+        var second = giveSecondDirect(p);
+        if (second == null) return;
+        p.getPersistentData().putBoolean(TWIN, true);
+        say(p, "Your grimoire has matured: a second book answers you, " + second.displayName + ". You carry two grimoires; hold the one you want to use.", ChatFormatting.LIGHT_PURPLE);
+        ritual(p, RebirthRules.Rite.SECOND_BOOK);
+    }
+
     private static boolean hasSummons(ServerPlayer p) {
         for (int i = 0; i < p.getInventory().getContainerSize(); i++)
             if (p.getInventory().getItem(i).is(NUItems.GRIMOIRE_SUMMONS.get())) return true;
