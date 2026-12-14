@@ -1,5 +1,13 @@
 # Changelog
 
+## 5.86.0: feed your Beast Will, only Sword and Anti-Magic grimoires store weapons, an unused-items audit
+
+**NEW**: assimilation (the Beast Will bar that could sit at 1%) can be fed by hand (`BeastWillFeeding`): sneak + use a Tensura magic crystal (low 0.5%, medium 1.5%, high 4% each, the mod's own crystals are not used) or sneak + use a Beast Will Core (10% for a core of the active will, 5% for any other will, normal or passive; the core is consumed). It ignores the daily cap (every point costs an item) and stops at 100%.
+**CHANGED**: only the Sword Magic and Anti-Magic grimoires have the Store Weapon page, and only for the weapons of their own magic (Sword Magic: swords and blades, Anti-Magic: the anti-magic blades; `WeaponStore.allowed/fits`). Every other grimoire hides the Store page and refuses it on the server. The Draw page stays visible in other grimoires only while they still hold weapons stored earlier, so nobody loses a stored weapon.
+**NEW**: `tools/audit_items.py` and `docs/unused_items_audit.md`: 150 items are named nowhere in the code or data and 187 only once (candidates only; nothing removed, rule 2).
+**Cost**: one state read and one stack change per feeding; nothing per tick.
+**Not done / honest**: I did not find why a player stays at 1% (meditating still gives +0.014% a second per will and the first form needs 10-20%, so it can take a long time, but no hard stall showed in the code); feeding is the answer I added. Armour redesign with full-set bonuses (Nightmares quality) is NOT done. Not seen in a game.
+
 ## 5.85.0: Kakashi drops the manga he reads
 
 **NEW**: Kakashi drops three readable books, one volume for sure and each other one 30% of the time: "Paradise of the Leaf" I-III (`KakashiManga`): vanilla written books (the normal reading screen, seven short pages each) with their own cover pictures (custom model data 1-3 on the written book, override in `assets/minecraft/models/item/written_book.json`, covers drawn by `tools/gen_kakashi_manga.py`). The stories are an original, family-friendly parody written for this mod, not copied from any book.

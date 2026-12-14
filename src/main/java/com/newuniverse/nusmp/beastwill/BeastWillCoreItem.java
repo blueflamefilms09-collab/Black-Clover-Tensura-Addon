@@ -24,6 +24,7 @@ public final class BeastWillCoreItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!level.isClientSide && player instanceof ServerPlayer sp) {
+            if (sp.isShiftKeyDown() && BeastWillFeeding.feedCore(sp, stack)) return InteractionResultHolder.sidedSuccess(stack, false);      // 5.86.0: sneak + use feeds the active will
             BeastWillComponents.Core c = BeastWillComponents.of(stack);
             if (c == null) c = stampBare(sp, stack);   // a bare core (a plain /give) becomes a core of the first will the player does not hold, so the ask always opens
             if (!BeastWillAcquire.open(sp, c.will(), c.beast(), c.rankValue(), BeastWillAcquire.CORE, c.serial())) BeastWillFeedback.say(sp, BeastWillConfig.enabled() ? "no.unknown_will" : "no.disabled", true);

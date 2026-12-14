@@ -223,6 +223,8 @@ public abstract class GrimoireBook extends Skill {
         if (com.newuniverse.nusmp.mana.method.ManaMethodConfig.paused() && isRuneRework(mode)) return false;      // 5.23.0: the rune spells are paused while they are remade
         if (isZoneGated(mode)) return com.newuniverse.nusmp.mana.zone.ManaZoneManager.gateOpenFor(e);      // 1.99.0: before the instant-page rule below, which used to make the Mana Zone open to everyone
         if (isSpiritPage(mode)) return com.newuniverse.nusmp.spiritcontrol.SpiritControlPages.usable(this, i, e, page(mode).id());      // 3.0.0: shown only while a spirit of this book's magic answers the player (asked after the Mana Zone gate)
+        if (isStore(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this);      // 5.86.0: only Sword Magic and Anti-Magic store weapons
+        if (isDrawWeapon(mode)) return com.newuniverse.nusmp.anim.WeaponStore.allowed(this) || com.newuniverse.nusmp.anim.WeaponStore.hasStored(i);
         if (instant(mode)) return true;
         if (page(mode) != null && page(mode).id().equals(STRIKE_ID)) return true;      // 1.5.0: Mana Strike, in every grimoire
         if (page(mode) != null && SignatureSpell.isSig(page(mode).id()))                // 1.16.0: the Signature Spell for every wizard, the born spells for a fused book

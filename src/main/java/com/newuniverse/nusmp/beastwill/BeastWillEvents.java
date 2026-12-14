@@ -18,6 +18,7 @@ public final class BeastWillEvents {
 
     public static void register(IEventBus bus) {
         bus.addListener((AddReloadListenerEvent e) -> e.addListener(new BeastWillLoader()));
+        bus.addListener(BeastWillFeeding::onRightClick);
         bus.addListener(BeastWillEvents::onTick);
         bus.addListener(BeastWillEvents::onLogin);
         bus.addListener(BeastWillEvents::onLogout);
