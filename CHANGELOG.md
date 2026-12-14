@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.97.0: Kakashi's Sharingan always shows, the player's Susano'o is visible in first person
+
+**CHANGED (client, cosmetic)**: (1) Kakashi's Sharingan (`KakashiEyeLayer`) was hidden while he wore the covered look (phase 1 and 2 when no move is in hand), which is most of the fight, and was only 2 pixels. It is now drawn in every Kakashi look, 3 x 3 face pixels, a little in front of the band: three tomoe, and the Kamui Mangekyo from phase 3 and in the Susano'o look. (2) In first person the camera sits at the player's chest, which after 5.95.0 is inside the giant's solid torso, so the Susano'o was not seen; in first person it is now drawn 1.1 blocks behind you so you look out from in front of it (third person is unchanged).
+**KEPT**: everything else. **Cost**: unchanged (one quad, one translate).
+**Caveat**: not seen in a game. If "build" meant something else (a different eye, or the Susano'o Kakashi himself wears), tell me which and I will fix that one; the boss's own Susano'o is the glowing model look and was not changed.
+
 ## 5.96.0: nineteen more character icons (every character magic now has its hero)
 
 **REPLACED (pictures only)**: the grimoire skill icons of the remaining character magics now show their hero before the magic's own sign, in the same painter as the Veldanava and Sharingan icons: Ash (Zora), Steel (Klaus), Cherry Blossom (Kirsch), Light (Karna / Lemiel), Spatial (Finral), Time (Julius), Plant (Mimosa), Storm (Kaiser), Shadow (Nacht), Transmutation (Grey), Poison (Gordon), Recombination (Henry), Sealing (Secre), Kotodama (Zagred), Blood (Vanica), Bone (Zenon), Gravity (Dante), Soul (Lucius), Mineral (Mars). With the 19 of 5.88 to 5.92 that is 38 character icons. Old pictures stay in `textures/skill_old/`; ids unchanged. Preview: `docs/previews/character_icons/thirtyseven.png`.

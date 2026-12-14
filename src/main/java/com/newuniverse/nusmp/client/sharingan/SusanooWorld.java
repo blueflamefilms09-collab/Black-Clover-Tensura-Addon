@@ -68,6 +68,7 @@ public final class SusanooWorld {
                 pose.mulPose(Axis.YP.rotationDegrees(-Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot)));
                 float k = FIT[stage] * (0.85f + 0.15f * Math.min(1f, (age - STAGE_AT[stage] + partial) / 40f));
                 pose.translate(0, CHEST[stage] < 0 ? 0 : PLAYER_CHEST - CHEST[stage] * k, 0);        // the player's chest is the giant's chest
+                if (p == mc.player && mc.options.getCameraType().isFirstPerson()) pose.translate(0, 0, -1.1);      // 5.97.0: first person looks out from in front of the giant, not from inside its solid chest
                 pose.scale(k, k, k);
                 STAGES[stage].draw(pose, buffers, 0xF000F0, 0xE6FFFFFF, 0xFFFFFFFF, dx * dx + dy * dy + dz * dz);
                 pose.popPose();
