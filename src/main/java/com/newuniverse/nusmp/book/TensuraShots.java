@@ -79,6 +79,23 @@ public final class TensuraShots {
         return true;
     }
 
+    /** 5.89.0: Solomon's Spell Library: one free Tensura magic projectile from the caster, owned by their Solomon skill (so Tensura resistance and kill credit apply). False when they have no Solomon. */
+    public static boolean fireFree(ServerPlayer p, Shot shot, float damage, float speed) {
+        var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        var sol = com.newuniverse.nusmp.skill.NUSkills.SOLOMON.get();
+        var inst = skills.getSkill(sol.getRegistryName());
+        if (inst.isEmpty()) return false;
+        TensuraFlyingProjectile pr = create(shot, p.level(), p);
+        pr.setSkill(p, inst.get(), sol, 0);
+        pr.setDamage(Math.min(damage, 40f));
+        pr.setSpeed(speed);
+        pr.setNoGravity(true);
+        pr.setPos(p.getEyePosition().add(p.getLookAngle().scale(0.8)));
+        pr.shootFromRot(p.getLookAngle());
+        p.level().addFreshEntity(pr);
+        return true;
+    }
+
     /** A page that fires a Tensura projectile. */
     public static BookPage.Cast shot(Shot shot, float damage, float speed, float knock, int burnTicks) {
         return (b, i, p, mode) -> fire(b, i, p, mode, shot, damage, speed, knock, burnTicks);

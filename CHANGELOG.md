@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.91.0: Solomon's Spell Library also casts Tensura's own magic
+
+**NEW**: the Spell Library now ends with Tensura's 31 magic projectiles (Fire Ball, Water Blade, Wind Tornado, Lightning Lance, Gravity Sphere, Space Cut, Aura Slash ...). Sneak + press cycles to them after the last grimoire spell; a plain press fires one free, owned by Solomon (Tensura resistances and kill credit apply), force 12 x the EP factor (`VeldanavaScaling`), capped at 40.
+**Cost**: the library list grows by 31 short strings (built once); one projectile per press.
+**Not done / honest**: TR Nightmares spells (no API to build against here, so no safe cast), and Solomon's book model is still the old one (`vfx/client/layer/SolomonLayer`), not the grimoire model. Not compiled here, not seen in a game.
+
 ## 5.90.0: devils are much harder to fight
 
 **NEW (SERVER setting `phase2.buffed`, default on; false = the devils of 5.89)**: the trial devils (`DevilTrialEntity`) are harder than a boss like Kakashi: 2.5x health, 1.4x attack, +4 armour, 0.95 knockback resistance; they take half damage from magic, 40% less from explosions and 30% less from projectiles; they cast 25% faster (Low devils cast too); a quarter of their casts is the devil's signature nova of its own attribute (flame sets you alight, gravity slows you hard, time slows your digging, others weaken), a knock-back hit for twice its attack; and at half health each devil enrages once (+0.08 speed, +40% attack, a shout and a message).

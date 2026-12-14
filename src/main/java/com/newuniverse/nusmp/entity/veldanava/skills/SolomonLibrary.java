@@ -17,12 +17,12 @@ import java.util.List;
  * (the same replay as Grand Spell Copy, so every limit of {@link SolomonCasts#replay} holds). Sneak + press = the next spell of the book; sneak + press while looking up = the first spell of the next book;
  * a plain press = cast the chosen spell. The choice is stored in the player's own data. The list is built once per server run from the registry (spells that need a held weapon are left out), sorted by book id.
  * Cost: a press is one registry-list lookup; the list is built once (a few thousand short strings) and never changes while the game runs.
- * Not included: Tensura's own magics and TR Nightmares (their casts are not grimoire pages, so no safe free cast exists for them yet).
+ * 5.89.0: Tensura's own magic projectiles (the 31 TensuraShots) close the list. Not included: TR Nightmares spells (no API for them was available to build against).
  */
 final class SolomonLibrary {
     private SolomonLibrary() {}
 
-    static final String TAG = "nusmp_solomon_library";
+    static final String TAG = "nusmp_solomon_library", TSHOT = "tshot:";
     private static List<String> all;
     private static List<Integer> bookStarts;
 
@@ -42,6 +42,8 @@ final class SolomonLibrary {
             }
             if (out.size() > first) starts.add(first);
         }
+        starts.add(out.size());                                                           // 5.89.0: Tensura's own magic closes the list as one more "book"
+        for (com.newuniverse.nusmp.book.TensuraShots.Shot sh : com.newuniverse.nusmp.book.TensuraShots.Shot.values()) out.add(TSHOT + sh.name());
         bookStarts = starts;
         all = out;
     }
@@ -55,14 +57,23 @@ final class SolomonLibrary {
         if (cur.isEmpty() || p.isShiftKeyDown()) {
             if (!cur.isEmpty()) at = p.getXRot() < -60f ? nextBook(at) : (at + 1) % all.size();
             p.getPersistentData().putString(TAG, all.get(at));
-            String name = SolomonCasts.nameOf(all.get(at));
-            Object[] parts = SolomonCasts.split(all.get(at));
+            boolean ts = all.get(at).startsWith(TSHOT);
+            String name = ts ? pretty(all.get(at).substring(TSHOT.length())) : SolomonCasts.nameOf(all.get(at));
+            Object[] parts = ts ? new Object[] {"Tensura magic"} : SolomonCasts.split(all.get(at));
             p.displayClientMessage(Component.literal("Spell Library: " + (name.isEmpty() ? "?" : name) + "  [" + (parts == null ? "?" : parts[0]) + ", " + (at + 1) + "/" + all.size() + "]  - press to cast, sneak + press for the next").withStyle(ChatFormatting.GOLD), true);
             return false;
+        }
+        if (cur.startsWith(TSHOT)) {                                                       // 5.89.0: a Tensura magic projectile, force scaled like every Veldanava hit
+            try {
+                var sh = com.newuniverse.nusmp.book.TensuraShots.Shot.valueOf(cur.substring(TSHOT.length()));
+                return com.newuniverse.nusmp.book.TensuraShots.fireFree(p, sh, (float) (12.0 * VeldanavaScaling.factor(p)), 1.6f);
+            } catch (IllegalArgumentException bad) { p.getPersistentData().remove(TAG); return false; }
         }
         if (!SolomonCasts.replay(p, cur)) { p.displayClientMessage(Component.literal("The chosen spell found nothing to act on.").withStyle(ChatFormatting.RED), true); return false; }
         return true;
     }
+
+    private static String pretty(String s) { String t = s.toLowerCase(java.util.Locale.ROOT).replace('_', ' '); return Character.toUpperCase(t.charAt(0)) + t.substring(1); }
 
     private static int nextBook(int at) {
         for (int s : bookStarts) if (s > at) return s;
