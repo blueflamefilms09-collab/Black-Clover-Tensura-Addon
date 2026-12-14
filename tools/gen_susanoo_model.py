@@ -115,8 +115,9 @@ def write_geo(NAME):
       "bones": list(bones.values())}]}
   os.makedirs(os.path.join(A, "geo", "entity"), exist_ok=True)
   json.dump(geo, open(os.path.join(A, "geo", "entity", NAME + ".geo.json"), "w"), separators=(",", ":"))
+STAGE_BONES = {}
 for st, nm in STAGES.items():
-    build(st); write_geo(nm); print(nm, "written:", sum(len(b["cubes"]) for b in bones.values()), "cubes")
+    build(st); STAGE_BONES[nm] = set(bones); write_geo(nm); print(nm, "written:", sum(len(b["cubes"]) for b in bones.values()), "cubes")
 
 def keyed(vals, t):
     return {("%.2f" % (t * i / (len(vals) - 1))): v for i, v in enumerate(vals)}
@@ -129,7 +130,9 @@ anim = {"format_version": "1.8.0", "animations": {
         "arm_r": {"rotation": keyed([[4, 0, 8], [0, 0, 12], [4, 0, 8], [8, 0, 4], [4, 0, 8]], L)},
         "fore_r": {"rotation": keyed([[-30, 0, 0], [-34, 0, 0], [-30, 0, 0], [-26, 0, 0], [-30, 0, 0]], L)}}}}}
 os.makedirs(os.path.join(A, "animations", "entity"), exist_ok=True)
-for nm in STAGES.values(): json.dump(anim, open(os.path.join(A, "animations", "entity", nm + ".animation.json"), "w"), separators=(",", ":"))
+for nm in STAGES.values():
+    a2 = {**anim, "animations": {k: {**v, "bones": {b: x for b, x in v["bones"].items() if b in STAGE_BONES[nm]}} for k, v in anim["animations"].items()}}
+    json.dump(a2, open(os.path.join(A, "animations", "entity", nm + ".animation.json"), "w"), separators=(",", ":"))
 
 # ---- texture: six 64x64 swatches (violet armour, bone, glow, dark, steel, lit armour) and the glow layer
 rng = random.Random(7)

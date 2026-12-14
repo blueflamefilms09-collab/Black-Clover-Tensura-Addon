@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.80.1: fix the build of 5.79.x/5.80.0
+
+**FIXED**: the old cube Susano'o stage-1 animation moved bones its model lacks (`GeoAssetsTest`); the generator now writes only each stage's own bones. No other change (5.80.0's Blender Susano'o is what ships).
+
 ## 5.80.0: Susano'o rebuilt in Blender, six levels, see-through
 
 **REPLACED**: the cube-built Susano'o (kept in the repo, no longer drawn) is now six Blender meshes after the anime's levels: rib cage hoops, skeleton, complete, armoured, perfect (long nose, brow gem, spiked crown, membrane wings) and a standing samurai with legs and a sword (`tools/blender/susanoo.py`, `docs/susanoo.md`). All skins carry alpha and are drawn translucent with a glow pass, so nothing is solid; it can be much bigger than the player (1.3x to 2.4x by level). Levels follow the time since it rose.
