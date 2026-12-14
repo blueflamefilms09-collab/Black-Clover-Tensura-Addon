@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.88.1: fix: the vanilla armour layers go back to their vanilla size
+
+CI on 5.87.0 failed: `BossCoreAssetsTest` and `BossDropAssetsTest` pin the worn layers (`textures/models/armor/*_layer_N.png`) at the vanilla 64x32. Those 24 files are the originals again; the HD pass now covers only the 11 robe sheets and the worn-model atlas. (5.87.0 itself was never released.)
+
 ## 5.88.0: first character icons (a generator for them), assimilation can no longer freeze
 
 **NEW**: `tools/icon_forge_v3/character_v3.py` + `write_characters.py`: a generator for character skill icons made like the Veldanava and Sharingan ones (same pixel painter): a small pixel hero in front of the magic's own sign. First four: World Tree (William and a giant tree), Anti-Magic (Asta, the five-leaf clover and the black sword), Star Magic (the caster under a falling star), Wind Magic (the caster, a four-leaf clover and a wind spiral). Preview `docs/previews/character_icons/first_four.png`.
@@ -11,7 +15,7 @@
 
 ## 5.87.0: armour in HD, the full robe set shows by default, the Spirit Dive page needs a spirit
 
-**REPLACED (textures, same layouts, so no model changed)**: every armour texture is re-made at 4x from the untouched originals (`tools/armor_hd/src/`, script `tools/armor_hd/enhance.py`, idempotent): the 11 GeckoLib robe sheets (128x96 -> 512x384), the 24 vanilla-layer sheets (64x32 -> 256x128) and the shared worn-model atlas (128x256 -> 512x1024, wrapped per tile so tiles stay seamless). Smooth premultiplied upscale, fabric weave and fibre grain, edge bevel and soft seam shading.
+**REPLACED (textures, same layouts, so no model changed)**: every armour texture is re-made at 4x from the untouched originals (`tools/armor_hd/src/`, script `tools/armor_hd/enhance.py`, idempotent): the 11 GeckoLib robe sheets (128x96 -> 512x384), the shared worn-model atlas (128x256 -> 512x1024, wrapped per tile so tiles stay seamless). Smooth premultiplied upscale, fabric weave and fibre grain, edge bevel and soft seam shading.
 **CHANGED**: `relicfx.robeAnime` now defaults to false, so a robe set shows its full worn garments (hood, robe, sleeves, legs, boots) instead of only a cape on a bare body. Set it to true for the old cape-only anime look.
 **FIXED**: the Spirit Dive / Spirit Channeling page showed and worked for everybody when the spirit was unclaimed. It now also needs the player to hold a spirit of that element (server and own client).
 **Cost**: textures are 16x the pixels (about 1.5 MB more video memory in total); no per-tick work.

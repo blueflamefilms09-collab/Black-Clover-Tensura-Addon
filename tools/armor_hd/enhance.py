@@ -100,7 +100,7 @@ def main():
     ap.add_argument("--scale", type=int, default=4)
     S = ap.parse_args().scale
     n = 0
-    for d in ("armor", os.path.join("models", "armor")):
+    for d in ("armor",):   # models/armor (vanilla layers) stay 64x32: BossCoreAssetsTest / BossDropAssetsTest pin the vanilla size
         for f in sorted(glob.glob(os.path.join(SRC, d, "*.png"))):
             out = os.path.join(TEX, d, os.path.basename(f))
             enhance(Image.open(f), S, hash(os.path.basename(f)) % 9973 if False else sum(map(ord, os.path.basename(f)))).save(out)
