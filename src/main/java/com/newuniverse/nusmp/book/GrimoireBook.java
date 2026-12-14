@@ -73,6 +73,19 @@ public abstract class GrimoireBook extends Skill {
     /** The magic this book casts RIGHT NOW: its fixed magic (the retired merged-magic skills answer a placeholder). */
     public MagicType magicNow() { return magic; }
 
+    /**
+     * 5.94.0: the character whose grimoire the local player holds, by magic name ("WIND" -> "Yuno"), filled by the client every second (a name only, no game state). The skill
+     * menu shows "Yuno's Wind Magic" instead of "Wind Magic" while it is the Yuno book; a plain grimoire keeps its name. Empty on a dedicated server.
+     */
+    public static volatile java.util.Map<String, String> canonOwners = java.util.Map.of();
+
+    @Override
+    public net.minecraft.network.chat.MutableComponent getName() {
+        net.minecraft.network.chat.MutableComponent base = super.getName();
+        String who = magic == null ? null : canonOwners.get(magic.name());
+        return who == null || base.getString().contains("'s ") ? base : net.minecraft.network.chat.Component.literal(who + "'s ").append(base);   // the hero grimoires already carry a name
+    }
+
     /** The id the fault guard and the profile registry know this book by: "FLAME", or "merged:flame+water" for a merged book. */
     public String magicId() { return magic.name(); }
 

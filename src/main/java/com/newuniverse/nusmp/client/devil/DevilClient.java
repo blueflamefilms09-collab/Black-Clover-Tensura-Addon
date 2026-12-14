@@ -122,6 +122,7 @@ public final class DevilClient {
         com.newuniverse.nusmp.client.sharingan.SusanooLayer.init(modBus);
         com.newuniverse.nusmp.client.sharingan.SusanooWorld.init();                              // 5.78.0: Susano'o drawn in the world, first person too
         com.newuniverse.nusmp.client.sharingan.SharinganEyeLayer.init(modBus);                 // 5.69.0: Sharingan eyes on the face
+        com.newuniverse.nusmp.client.grimoire.GrimoireCanonNames.init();                          // 5.94.0: "Yuno's Wind Magic" in the skill menu
         modBus.addListener(DevilFormLayer::add);
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(DevilEntities.NPC.get(), DevilNpcRenderer::new));
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(DevilEntities.TRIAL.get(), DevilTrialRenderer::new));      // phase 2: the trial fight's devil (placeholder humanoid)

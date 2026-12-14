@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.94.0: character grimoires name their magic ("Yuno's Wind Magic")
+
+**NEW (client, cosmetic)**: when the grimoire you hold or carry is a character's (Yuno, Fuegoleon, Noelle, Yami, ...), the skill menu and every place that shows the skill name now read "Yuno's Wind Magic" instead of "Wind Magic". A plain grimoire keeps the plain name, and the hero grimoires that already carry a full name (William's World Tree, Gauche's Mirror, ...) are left as they are. The client looks at your own grimoires once a second (hands, Grimoire Slot, inventory) and publishes magic -> first name; the skill name reads it.
+**KEPT**: ids, saves and lang keys unchanged. **Cost**: one inventory pass per second on the client, one small map; nothing on a dedicated server (the map stays empty there, so server messages keep the plain name).
+**Caveat**: not seen in a game. It follows the Canon tag of grimoires you own; a grimoire given the Canon some other way shows once it is in your hands or inventory. If one magic has two character books, the first found (slot, hands, inventory) wins.
+
 ## 5.93.1: Chronicle title clamp moved to the call site
 
 **FIXED**: 5.93.0 failed `SagaRewardsTest` (no release): the 32-character cut was inside `SagaRewards.bookTitle`, which the test pins. It now happens where the book is built. Everything else of 5.93.0 (Kakashi death crash fix, Sharingan eye on the boss) is unchanged.
