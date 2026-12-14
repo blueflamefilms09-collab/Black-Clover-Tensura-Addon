@@ -1,5 +1,14 @@
 # Changelog
 
+## 5.88.0: first character icons (a generator for them), assimilation can no longer freeze
+
+**NEW**: `tools/icon_forge_v3/character_v3.py` + `write_characters.py`: a generator for character skill icons made like the Veldanava and Sharingan ones (same pixel painter): a small pixel hero in front of the magic's own sign. First four: World Tree (William and a giant tree), Anti-Magic (Asta, the five-leaf clover and the black sword), Star Magic (the caster under a falling star), Wind Magic (the caster, a four-leaf clover and a wind spiral). Preview `docs/previews/character_icons/first_four.png`.
+**REPLACED**: `textures/skill/grimoire/{world_tree,anti_magic,star,wind}.png` (the old pictures are kept in `textures/skill_old/grimoire/`).
+**FIXED (guard)**: Beast Will assimilation: once the day's allowance is spent a tenth of each gain still passes (`BeastWillState.TRICKLE`), so the bar can never sit frozen at 1 %. The Devil assimilation was checked: its level is limited by the mastery ceiling by design (mastery grows by use) and was left as it is.
+**Parked for later (not built)**: `docs/ideas/weapon_tied_ultimates.md`: Summoner of the Beginning and Hell's Conqueror (unique + ultimate) tied to one weapon.
+**Cost**: 4 PNG files; one extra multiply in a once-a-second gain.
+**Not done / honest**: only 4 of the ~160 skill icons were redrawn, all still pictures (no animation yet, no variants such as flipping or casting stick figures); Nozel / Yami / other named heroes not done. Not compiled here; not seen in a game.
+
 ## 5.87.0: armour in HD, the full robe set shows by default, the Spirit Dive page needs a spirit
 
 **REPLACED (textures, same layouts, so no model changed)**: every armour texture is re-made at 4x from the untouched originals (`tools/armor_hd/src/`, script `tools/armor_hd/enhance.py`, idempotent): the 11 GeckoLib robe sheets (128x96 -> 512x384), the 24 vanilla-layer sheets (64x32 -> 256x128) and the shared worn-model atlas (128x256 -> 512x1024, wrapped per tile so tiles stay seamless). Smooth premultiplied upscale, fabric weave and fibre grain, edge bevel and soft seam shading.
