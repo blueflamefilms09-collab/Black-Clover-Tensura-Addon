@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.98.0: Forge Hammer admin rebind
+
+**NEW**: `/multiverse forge rebind <player>` (operator, level 2): binds the Sage-Forge Hammer in that player's main hand to them and grants Lord of the Forge and Forge Anvil. For a hammer that was copied from another player's and stayed bound to them. A bound hammer now tells a wrong holder (action bar, every 10 s) who it is bound to and how to free it.
+**KEPT**: the first-holder binding, the `forgeSkills` setting, the 1-of-1 rule. **Cost**: one string compare per player every 2 s while holding a foreign hammer. **Not checked**: not run in a game or on a server; the Tensura give/remove disagreement is not changed (it is in the other mod).
+
 ## 5.97.1: fixes found in the owner's game log
 
 **FIXED**: (1) four seabed-arc Charter Grimoires (Royal Examiner, Zarick, Zuta, Megicula) had no item model, so the game logged "Unable to load model" and showed the missing-model cube; they now use the shared Charter Grimoire sprite (their own art is still to do). (2) The Witch Queen pocket boss was skipped at load ("text field 'adds' is empty") and never appeared; it now has Carrion Bats as its adds (2), like the other pocket bosses.

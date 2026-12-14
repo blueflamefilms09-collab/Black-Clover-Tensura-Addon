@@ -47,11 +47,39 @@ public final class ForgeHammer {
             p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.forge.bound", "The Sage-Forge Hammer binds itself to you.").withStyle(ChatFormatting.GOLD), false);
             o = p.getUUID();
         }
-        if (!o.equals(p.getUUID())) return;
+        if (!o.equals(p.getUUID())) {
+            if (p.tickCount % 200 == 0) p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.forge.foreign", "This hammer is bound to %s. An admin can free it: /multiverse forge rebind.", ownerName(s)).withStyle(ChatFormatting.GRAY), true);
+            return;
+        }
+        grant(p);
+    }
+
+    static String ownerName(ItemStack s) {
+        return s.getOrDefault(DataComponents.CUSTOM_DATA, CustomData.EMPTY).copyTag().getString(OWNER_NAME);
+    }
+
+    /** Learns both skills if missing. Server side only. */
+    static void grant(ServerPlayer p) {
         Skills sk = SkillAPI.getSkillsFrom(p);
         if (sk.getSkill(NUSkills.FORGE_LORD.getId()).isEmpty())
             sk.learnSkill(NUSkills.FORGE_LORD.get().createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.forge.granted", "The hammer's will is yours: Lord of the Forge.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         if (sk.getSkill(NUSkills.FORGE_ANVIL.getId()).isEmpty())
             sk.learnSkill(NUSkills.FORGE_ANVIL.get().createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.forge.anvil", "Forge Anvil takes your second Ultimate slot.").withStyle(ChatFormatting.GRAY));
+    }
+
+    /** /multiverse forge rebind <player>: the hammer in that player's main hand is bound to them and the skills granted. Operator only. */
+    @SubscribeEvent
+    public static void commands(net.neoforged.neoforge.event.RegisterCommandsEvent e) {
+        e.getDispatcher().register(net.minecraft.commands.Commands.literal("multiverse").then(net.minecraft.commands.Commands.literal("forge")
+            .requires(c -> c.hasPermission(2)).then(net.minecraft.commands.Commands.literal("rebind")
+            .then(net.minecraft.commands.Commands.argument("player", net.minecraft.commands.arguments.EntityArgument.player()).executes(c -> {
+                ServerPlayer p = net.minecraft.commands.arguments.EntityArgument.getPlayer(c, "player");
+                ItemStack s = p.getMainHandItem();
+                if (!isHammer(s)) { c.getSource().sendFailure(Component.literal(p.getGameProfile().getName() + " is not holding the Sage-Forge Hammer in the main hand.")); return 0; }
+                CustomData.update(DataComponents.CUSTOM_DATA, s, t -> { t.putUUID(OWNER, p.getUUID()); t.putString(OWNER_NAME, p.getGameProfile().getName()); });
+                grant(p);
+                c.getSource().sendSuccess(() -> Component.literal("Hammer bound to " + p.getGameProfile().getName() + "; Lord of the Forge and Forge Anvil granted."), true);
+                return 1;
+            })))));
     }
 }
