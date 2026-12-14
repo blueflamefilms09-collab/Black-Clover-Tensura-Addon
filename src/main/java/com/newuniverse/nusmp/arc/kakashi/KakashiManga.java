@@ -47,6 +47,13 @@ public final class KakashiManga {
                     "Haruto opened his notebook and found, on the first page, his stolen hat's note: 'Finish the story and you may have it back.'",
                     "He wrote: 'And they lived on the shore, argued about dinner, and never ran out of tales.' The hat was on the doorstep that night. The End."}};
 
+    /** The vanilla written-book title is limited to 32 characters (a longer one crashes the client on the drop, 5.93.0); the full name stays on the cover page. */
+    static String shortTitle(String t) {
+        int c = t.indexOf(':');
+        String s = c > 0 ? t.substring(0, c) : t;
+        return s.length() <= 32 ? s : s.substring(0, 32);
+    }
+
     /** The pages of a volume (1..3), each short enough to fit a book page. */
     public static List<String> pages(int volume) {
         String[] p = PAGES[Math.floorMod(volume - 1, VOLUMES)];
@@ -61,7 +68,7 @@ public final class KakashiManga {
         List<Filterable<Component>> pages = new ArrayList<>();
         for (String s : pages(v)) pages.add(Filterable.passThrough(Component.literal(s)));
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(TITLES[v - 1]), AUTHOR, 0, pages, true));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(shortTitle(TITLES[v - 1])), AUTHOR, 0, pages, true));
         book.set(DataComponents.CUSTOM_MODEL_DATA, new CustomModelData(v));
         return book;
     }

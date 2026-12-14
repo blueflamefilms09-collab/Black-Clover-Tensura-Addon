@@ -42,7 +42,7 @@ public final class DevilScroll {
         List<Filterable<Component>> pages = new ArrayList<>();
         for (String page : DevilScrollRules.pages(i)) pages.add(Filterable.passThrough(Component.literal(page)));
         ItemStack book = new ItemStack(Items.WRITTEN_BOOK);
-        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(DevilScrollRules.titleFor(i.name())), AUTHOR, 0, pages, true));
+        book.set(DataComponents.WRITTEN_BOOK_CONTENT, new WrittenBookContent(Filterable.passThrough(clampTitle(DevilScrollRules.titleFor(i.name()))), AUTHOR, 0, pages, true));
         CompoundTag tag = new CompoundTag();
         tag.putString(TAG, id);
         book.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
@@ -111,4 +111,6 @@ public final class DevilScroll {
         out.addAll(DevilScrollRules.growthLines(DevilConfig.masteryRateEffective(), DevilConfig.masteryDailyMinutes()));
         return out.toArray(new String[0]);
     }
+    /** A written-book title is limited to 32 characters (5.93.0). */
+    private static String clampTitle(String t) { return t.length() <= 32 ? t : t.substring(0, 32); }
 }

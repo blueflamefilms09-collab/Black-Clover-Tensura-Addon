@@ -40,7 +40,7 @@ public final class SharinganEyeLayer extends RenderLayer<AbstractClientPlayer, P
     /** Bit 16 of the state: Susano'o is up (read by {@link SusanooLayer}). */
     static boolean susanoo(int entity) { Integer s = STATE.get(entity); return s != null && (s & 16) != 0; }
 
-    private static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/sharingan/" + n + ".png"); }
+    public static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/sharingan/" + n + ".png"); }
 
     private SharinganEyeLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
 
@@ -75,7 +75,7 @@ public final class SharinganEyeLayer extends RenderLayer<AbstractClientPlayer, P
         }
     }
 
-    private static void quad(MultiBufferSource buffers, Matrix4f m, ResourceLocation tex, float x0) {
+    public static void quad(MultiBufferSource buffers, Matrix4f m, ResourceLocation tex, float x0) {
         VertexConsumer vc = buffers.getBuffer(RenderType.entityTranslucent(tex));
         float x1 = x0 + 2f, y0 = -4.4f, y1 = -2.4f, z = -4.03f;
         int full = LightTexture.FULL_BRIGHT, no = OverlayTexture.NO_OVERLAY;

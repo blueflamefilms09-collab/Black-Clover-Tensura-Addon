@@ -478,6 +478,9 @@ public final class PlayerBodies {
         }
 
         @Override
+        public void layers(PlayerModelRenderer.Body<ArcBoss> body, net.minecraft.client.renderer.entity.EntityRendererProvider.Context ctx) { body.addLayer(new KakashiEyeLayer<>(body)); }
+
+        @Override
         public float cullGrow(ArcBoss e, PlayerLook look) {
             return look != null && KakashiLooks.SUSANOO.equals(look.id()) ? 3.0f : PlayerBody.super.cullGrow(e, look);
         }

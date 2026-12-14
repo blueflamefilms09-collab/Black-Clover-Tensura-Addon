@@ -1,5 +1,11 @@
 # Changelog
 
+## 5.93.0: the Kakashi death crash, and the Sharingan on the Kakashi boss
+
+**FIXED (crash)**: killing Kakashi kicked you off the server with `Failed to encode packet set_entity_data ... String too big (was 42 characters, max 32)`. The cause (found in your log): the manga books he drops had titles longer than the 32 characters a vanilla written book allows ("Paradise of the Leaf II: The Spring Mix-Up" is 42), so the dropped item could not be sent to you. Titles are now "Paradise of the Leaf I/II/III" (the full name stays on the cover page). The same limit is now enforced on the saga Chronicle book and the Devil scroll, which could have crashed the same way with a long name. A test pins the length.
+**NEW (client, cosmetic)**: the Sharingan on the Kakashi boss (`KakashiEyeLayer`): his left eye glows on the face, three tomoe while the band is up for a move, the Kamui Mangekyo from phase 3 and in the Susano'o look; covered by the hitai-ate otherwise. One quad per frame, nothing beyond 48 blocks.
+**KEPT**: everything else; the Blender-body setting still works. **Caveat**: the eye is not seen in a game; its position on the face is copied from the player eye layer.
+
 ## 5.92.2: spine gutter winding fix
 
 **FIXED**: 5.92.1's gutter quad was wound against its normal and failed `GrimoireRevampTest` (no release was made). Same fix, corrected winding. Cost and caveats as 5.92.1.

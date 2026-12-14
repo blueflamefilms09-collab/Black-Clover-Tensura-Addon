@@ -71,7 +71,7 @@ public final class SagaRewards {
 
     // ---------------------------------------------------------------- the commemorative book
     /** The title of the commemorative book. */
-    public static String bookTitle(ArcSaga saga) { return "Chronicle: " + saga.title(); }
+    public static String bookTitle(ArcSaga saga) { String t = "Chronicle: " + saga.title(); return t.length() <= 32 ? t : t.substring(0, 32); }   // 5.93.0: a written-book title is limited to 32 characters
 
     public static final String BOOK_AUTHOR = "The Chronicle";
 
