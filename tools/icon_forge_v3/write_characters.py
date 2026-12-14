@@ -6,6 +6,7 @@ sys.path.insert(0, HERE)
 import forge                      # noqa: E402  (loads grim first, so the import order of the magic tables is right)
 import pxr                        # noqa: E402
 import character_v3 as CH         # noqa: E402
+import character_v3b              # noqa: E402,F401  (5.96.0: registers the second batch into CH.CHARS)
 from PIL import Image             # noqa: E402
 
 ap = argparse.ArgumentParser(); ap.add_argument("--only"); ap.add_argument("--sheet"); a = ap.parse_args()

@@ -1,5 +1,10 @@
 # Changelog
 
+## 5.96.0: nineteen more character icons (every character magic now has its hero)
+
+**REPLACED (pictures only)**: the grimoire skill icons of the remaining character magics now show their hero before the magic's own sign, in the same painter as the Veldanava and Sharingan icons: Ash (Zora), Steel (Klaus), Cherry Blossom (Kirsch), Light (Karna / Lemiel), Spatial (Finral), Time (Julius), Plant (Mimosa), Storm (Kaiser), Shadow (Nacht), Transmutation (Grey), Poison (Gordon), Recombination (Henry), Sealing (Secre), Kotodama (Zagred), Blood (Vanica), Bone (Zenon), Gravity (Dante), Soul (Lucius), Mineral (Mars). With the 19 of 5.88 to 5.92 that is 38 character icons. Old pictures stay in `textures/skill_old/`; ids unchanged. Preview: `docs/previews/character_icons/thirtyseven.png`.
+**KEPT**: every other icon (the non-character magics keep their forge icons). **Not done**: spinning / flipping animation of icons (they are stills; the game's icon strip animates only with .mcmeta sheets, which I did not add). **Cost**: none (textures). **Caveat**: not seen in the menu; `tools/icon_forge_v3/check.py` already reported `forge_lord.png` and `kamui.png` as opaque before this change.
+
 ## 5.95.0: Susano'o wraps the player instead of floating over them
 
 **FIXED (client, cosmetic)**: the player's Susano'o was drawn from the player's feet at scale 0.8 to 1.35, but its meshes are 4 to 9 blocks tall at scale 1 with the chest 2 to 4 blocks above the origin, so it was 5 to 11 blocks tall and floated above the head. Each of the six stages is now scaled to about twice the player (0.42 to 0.55) and lowered so its chest is at the player's chest: the player stands inside the ribs and bust like Kakashi and Sasuke in the anime; the standing samurai stage keeps its feet on the ground. The rise animation and stages are unchanged.
