@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.8.3: name the Linked Worlds dimension
+FIXED: lang key `dimension.anime_multiverse.linked_worlds` (map mods showed the raw key; the last 6.8.x build failure). Nothing else changed.
+
 ## 6.8.2: register the Linked Worlds dimension in the dimension audit
 FIXED: `DimensionAudit.NAMES` and `docs/compat/maps.md` now list `linked_worlds` (the 6.8.0 build failure). Nothing else changed.
 
