@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.10.1: voice-count tests know the lady voice set
+FIXED: `SylphSoundsTest` and `SalamanderSoundsTest` pinned 120 older spoken lines and counted the 14 new `voice.lady_*` lines (6.9.0 build failure). Nothing else changed.
+
 ## 6.10.0: the Portal to the Linked Worlds block
 NEW: block and item `anime_multiverse:linked_portal` (no collision, indestructible, glowing violet swirl; a `GateBlock`): walking into it enters the Linked Worlds through the server entry (30 s cooldown, island built first, Lich stands up), inside it takes you back. Placed by hand (creative or an operator) for now. REPLACED (owner asked): the display names of the Labyrinth Gate block and of the `mega_dungeon` dimension now read "Portal to the Linked Worlds ..."; their ids, structures and saves are unchanged. KEPT: `/multiverse linked enter|leave`. NOT DONE: a recipe or a natural structure for the portal, a different look for the old gateway arch. Not seen in a game.
 
