@@ -1,11 +1,11 @@
-"""6.11.1 skin viewer: draws a 64x64 slim player skin as a 3D oblique view (base plus outer layer), pixel by pixel, so a skin is judged as it looks on the model. PIL only. Run: python3 tools/skin_view.py skin.png out.png"""
+"""6.11.1 skin viewer: draws a 64x64 classic (Steve) player skin as a 3D oblique view (base plus outer layer), pixel by pixel, so a skin is judged as it looks on the model. PIL only. Run: python3 tools/skin_view.py skin.png out.png"""
 import sys
 from PIL import Image, ImageDraw
 S, DX, DY = 9, 0.5, 0.36
 PARTS = [  # base uv, outer uv, x0,x1,y0,y1,z0,z1
     ((0, 16), (0, 32), -4, 0, 0, 12, -2, 2), ((16, 48), (0, 48), 0, 4, 0, 12, -2, 2),
     ((16, 16), (16, 32), -4, 4, 12, 24, -2, 2),
-    ((40, 16), (40, 32), -7, -4, 12, 24, -2, 2), ((32, 48), (48, 48), 4, 7, 12, 24, -2, 2),
+    ((40, 16), (40, 32), -8, -4, 12, 24, -2, 2), ((32, 48), (48, 48), 4, 8, 12, 24, -2, 2),
     ((0, 0), (32, 0), -4, 4, 24, 32, -4, 4)]
 
 def render(skin_path, out, size=(300, 400)):

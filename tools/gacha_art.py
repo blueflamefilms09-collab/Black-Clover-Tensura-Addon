@@ -19,7 +19,7 @@ def f(im, x, y, w, h, c, n=0):
             k = rnd.randint(-n, n) if n else 0
             if 0 <= x + i < 64 and 0 <= y + j < 64: im.putpixel((x + i, y + j), tuple(max(0, min(255, c[t] + k)) for t in range(3)) + (255,))
 BOX = {  # name: (u, v, w, h, d) base uv; overlay uv in OVER
-    'head': (0, 0, 8, 8, 8), 'body': (16, 16, 8, 12, 4), 'rarm': (40, 16, 3, 12, 4), 'larm': (32, 48, 3, 12, 4), 'rleg': (0, 16, 4, 12, 4), 'lleg': (16, 48, 4, 12, 4)}
+    'head': (0, 0, 8, 8, 8), 'body': (16, 16, 8, 12, 4), 'rarm': (40, 16, 4, 12, 4), 'larm': (32, 48, 4, 12, 4), 'rleg': (0, 16, 4, 12, 4), 'lleg': (16, 48, 4, 12, 4)}
 OVER = {'head': (32, 0), 'body': (16, 32), 'rarm': (40, 32), 'larm': (48, 48), 'rleg': (0, 32), 'lleg': (0, 48)}
 def rect(name, face, over=False):
     u, v, w, h, d = BOX[name]
@@ -80,14 +80,14 @@ def skin(p, role):
     else: paint(im, 'body', 'front', 2, 1, 4, 8, (250, 250, 255), 2, True); paint(im, 'body', 'front', 3, 3, 2, 3, acc, 0, True)
     if p in ('ur', 'sur'):  # cape
         paint(im, 'body', 'back', 0, 0, 8, 12, dark, 4, True); paint(im, 'body', 'back', 0, 0, 8, 1, trim, 0, True); paint(im, 'body', 'back', 0, 11, 8, 1, trim, 0, True); paint(im, 'body', 'back', 3, 4, 2, 3, acc, 0, True)
-    # ---- arms (slim, 3 wide)
+    # ---- arms (classic Steve build, 4 wide)
     for nm in ('rarm', 'larm'):
-        for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 0, 4 if f in ('left', 'right') else 3, 12, robe, 3)
-        for f in ('top', 'bottom'): paint(im, nm, f, 0, 0, 3, 4, dark)
-        for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 8, 4 if f in ('left', 'right') else 3, 4, SKIN, 2)       # hands
-        for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 5, 4 if f in ('left', 'right') else 3, 3, steel if role in (0, 3) else trim, 4)  # bracer
-        paint(im, nm, 'front', 0, 0, 3, 2, trim, 0, True)
-        if role in (0, 3): [paint(im, nm, f, 0, 0, 4 if f in ('left', 'right') else 3, 3, steel, 5, True) for f in ('front', 'back', 'left', 'right')]  # pauldron
+        for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 0, 4, 12, robe, 3)
+        for f in ('top', 'bottom'): paint(im, nm, f, 0, 0, 4, 4, dark)
+        for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 8, 4, 4, SKIN, 2)       # hands
+        for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 5, 4, 3, steel if role in (0, 3) else trim, 4)  # bracer
+        paint(im, nm, 'front', 0, 0, 4, 2, trim, 0, True)
+        if role in (0, 3): [paint(im, nm, f, 0, 0, 4, 3, steel, 5, True) for f in ('front', 'back', 'left', 'right')]  # pauldron
     # ---- legs
     for nm in ('rleg', 'lleg'):
         for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 0, 4, 12, dark, 3, grad=-0.2)

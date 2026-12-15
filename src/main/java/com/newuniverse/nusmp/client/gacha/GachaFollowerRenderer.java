@@ -16,7 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
 /**
- * Why (6.11.0): a follower drawn as a slim player model with a skin per rarity and role (tools/gacha_art.py), plus a turning aura ring at the feet for UR and SUR (one additive quad). Cost per follower in view: the player
+ * Why (6.11.0): a follower drawn as a classic (Steve) player model with a skin per rarity and role (tools/gacha_art.py), plus a turning aura ring at the feet for UR and SUR (one additive quad). Cost per follower in view: the player
  * model and at most one quad; at most 4 per player; vanilla entity distance culling. Not seen in a running game by its author.
  */
 public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
@@ -24,7 +24,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     private static final ResourceLocation RING = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/system_lady/halo.png");
 
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER_SLIM), true), 0.4f);
+        super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.4f);
         addLayer(new Ring(this));
     }
 
