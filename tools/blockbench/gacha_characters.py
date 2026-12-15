@@ -279,10 +279,35 @@ def tidecaller4():
         E('t4_boot_l', (0, 0, -2), (4, 12, 2), NAVYD, 0.8)]
     return build('tidecaller', skin, extras)
 
+def tidecaller5():
+    """Sea-priest v7: the Aquamancer-template hat (kept) + a wide chest block, long hanging tabard, layered fin-wing shoulders and split skirt halves, the construction studied in a winged-mantle robe set. Original shapes, colours and pixels."""
+    import gacha_art as A
+    pal = ((30, 120, 150), (22, 40, 82), (232, 240, 246), (170, 224, 240), (80, 230, 255))
+    skin = A.skin('sr', 1, out='tidecaller', pal=pal, hood=False, acc=(255, 214, 120))
+    NAVY, NAVYD, TEAL, TEALL, GOLD = (30, 52, 108), (16, 28, 64), (36, 140, 168), (110, 214, 228), (244, 200, 90)
+    E = lambda n, f, t, c, inf=0, rot=None, org=None: (n, f, t, c, None, None, 0, inf, rot, org)
+    extras = [
+        E('t4_brim', (-8, 29, -8), (8, 30, 8), NAVY, 0, (5, 0, 0), (0, 29.6, 0)),
+        E('t4_crown', (-4.5, 29.5, -4.5), (4.5, 34.5, 4.5), NAVY, 0.25),
+        E('t4_cone', (-2.5, 34.5, -2.5), (2.5, 42.5, 2.5), NAVY, 0.25, (-17.5, 0, 0), (0, 34.5, -2)),
+        E('t5_chest', (-5, 13, -3), (5, 25, 3), NAVY, 0),
+        E('t5_tabard', (-2.5, 2, -3.2), (2.5, 23, -3.2), TEAL, 0),
+        E('t4_sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, 0.4),
+        E('t4_sleeve_l', (4, 12, -2), (8, 24, 2), NAVY, 0.4),
+        E('t5_wing_r1', (-11.75, 20.5, -2.5), (-4.75, 25.5, 2.5), TEAL, 0.4, (0, 0, -7.5), (-4.75, 23.5, 0.5)),
+        E('t5_wing_r2', (-11.75, 20, -2.5), (-4.75, 25, 2.5), TEALL, 0, (0, 0, -27.5), (-4.75, 23, 0.5)),
+        E('t5_wing_l1', (4.75, 20.5, -2.5), (11.75, 25.5, 2.5), TEAL, 0.4, (0, 0, 7.5), (4.75, 23.5, 0.5)),
+        E('t5_wing_l2', (4.75, 20, -2.5), (11.75, 25, 2.5), TEALL, 0, (0, 0, 27.5), (4.75, 23, 0.5)),
+        E('t5_skirt_r', (-4.5, 2, -2.5), (0.5, 14, 2.5), NAVY, 0.05, (0, 0, 5), (-0.5, 14, 0.5)),
+        E('t5_skirt_l', (-0.5, 2, -2.5), (4.5, 14, 2.5), NAVY, 0.05, (0, 0, -5), (0.5, 14, 0.5)),
+        E('t4_boot_r', (-4, 0, -2), (0, 12, 2), NAVYD, 0.8),
+        E('t4_boot_l', (0, 0, -2), (4, 12, 2), NAVYD, 0.8)]
+    return build('tidecaller', skin, extras)
+
 def _hand():
-    import gacha_hand_tidecaller, gacha_hand_tide4  # noqa: registers the hand-drawn grids
+    import gacha_hand_tidecaller, gacha_hand_tide4, gacha_hand_tide5  # noqa: registers the hand-drawn grids
 _hand()
-CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3, 'tidecaller4': tidecaller4}
+CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3, 'tidecaller4': tidecaller4, 'tidecaller5': tidecaller5}
 if __name__ == '__main__':
     out = os.path.join(HERE, 'gacha'); os.makedirs(out, exist_ok=True)
     for n in sys.argv[1:]:
