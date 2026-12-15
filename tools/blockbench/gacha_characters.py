@@ -49,6 +49,18 @@ def paint_cube(im, u, v, w, h, d, base, pattern=None, trim=None, hang=0, seed=0)
                 col = tuple(max(0, min(255, int(x * k))) for x in c[:3])
                 im.putpixel((x0 + i, y0 + j), col + (a,))
 
+HAND = {}      # cube name -> {face: [row strings]}   hand-drawn pixels, set by gacha_hand_*.py
+LEGEND = {}    # letter -> colour; '.' = transparent, ' ' = keep what the base painter made
+
+def hand_overlay(im, u, v, w, h, d, name):
+    faces = {'top': (u + d, v), 'bottom': (u + d + w, v), 'right': (u, v + d), 'front': (u + d, v + d), 'left': (u + d + w, v + d), 'back': (u + 2 * d + w, v + d)}
+    for f, rows in HAND.get(name, {}).items():
+        x0, y0 = faces[f]
+        for j, row in enumerate(rows):
+            for i, ch in enumerate(row):
+                if ch == ' ': continue
+                im.putpixel((x0 + i, y0 + j), (0, 0, 0, 0) if ch == '.' else LEGEND[ch] + (255,))
+
 class Sheet:
     """128x128: skin top-left; extra cubes shelf-packed into the free area."""
     def __init__(self, skin):
@@ -71,6 +83,7 @@ def build(name, skin_im, extras):
     for n, f, t, col, pat, trim, hang, inf, rot, org in extras:
         w, h, d = (int(round(t[i] - f[i])) for i in (0, 1, 2))
         u, v = sh.alloc(w, h, d); paint_cube(sh.im, u, v, w, h, d, col, pat, trim, hang)
+        hand_overlay(sh.im, u, v, w, h, d, n)
         els.append(element(n, f, t, (u, v), inf, rot, org))
     buf = io.BytesIO(); sh.im.save(buf, 'PNG')
     return {'meta': {'format_version': '4.10', 'model_format': 'free', 'box_uv': True}, 'name': name, 'resolution': {'width': 128, 'height': 128}, 'elements': els, 'outliner': [e['uuid'] for e in els],
@@ -187,7 +200,7 @@ def tidecaller2():
         E('fin_r', (-6.5, 31.5, -1), (-2.5, 40, 2), TEAL, coral, None, 0, 0, (0, 0, 30), (-3, 32, 0)),
         E('coat_long', (-4, 6, -2), (4, 24, 2), NAVY, coat, None, 0, 1.0),
         E('coat_chest', (-4, 12, -2), (4, 24, 2), TEAL, chest, None, 0, 0.75),
-        E('rope_belt', (-4, 14, -2), (4, 15, 2), ROPE, rope, None, 0, 1.15),
+        E('rope_belt', (-4, 13, -2), (4, 15, 2), ROPE, rope, None, 0, 1.15),
         E('sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, sleeve, None, 0, 0.9),
         E('sleeve_r2', (-8, 12, -2), (-4, 24, 2), TEAL, sleeve2, None, 0, 0.5),
         E('cuff_r', (-9, 12, -3), (-3, 16, 3), NAVY_D, cuff, None, 0, 0),
@@ -203,6 +216,9 @@ def tidecaller2():
         E('cape', (-5, 3, 3), (5, 24, 4), NAVY, cape, None, 0, 0, (-6, 0, 0), (0, 24, 3))]
     return build('tidecaller', skin, extras)
 
+def _hand():
+    import gacha_hand_tidecaller  # noqa: registers the hand-drawn grids
+_hand()
 CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2}
 if __name__ == '__main__':
     out = os.path.join(HERE, 'gacha'); os.makedirs(out, exist_ok=True)
