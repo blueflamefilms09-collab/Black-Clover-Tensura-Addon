@@ -2,7 +2,7 @@
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 (async () => {
-  const [name, out] = process.argv.slice(2);
+  const [name, out, ty = '16', dist = '70'] = process.argv.slice(2);
   const model = JSON.parse(fs.readFileSync(path.join(__dirname, 'gacha', name + '.bbmodel')));
   const b = await chromium.launch({ args: ['--no-sandbox', '--use-gl=swiftshader', '--enable-unsafe-swiftshader'] });
   const pg = await b.newPage({ viewport: { width: 1200, height: 900 } });
@@ -15,12 +15,12 @@ const fs = require('fs'), path = require('path');
   await pg.evaluate(() => { document.querySelectorAll('.preview_gizmo, #preview .quad_view_button').forEach(e => e.style.display = 'none'); });
   const views = { front: [0, 0], three: [-35, 18], back: [180, 0] };
   for (const [k, [az, el]] of Object.entries(views)) {
-    await pg.evaluate(([az, el]) => {
+    await pg.evaluate(([az, el, dist, ty0]) => {
       const pr = Preview.selected; pr.setProjectionMode(false);
-      const d = 70, rad = Math.PI / 180;
-      pr.camPers.position.set(Math.sin(az * rad) * Math.cos(el * rad) * -d, 16 + Math.sin(el * rad) * d, -Math.cos(az * rad) * Math.cos(el * rad) * d);
-      pr.controls.target.set(0, 16, 0); pr.camPers.lookAt(0, 16, 0); pr.controls.update(); pr.render();
-    }, [az, el]);
+      const d = +dist, ty = +ty0, rad = Math.PI / 180;
+      pr.camPers.position.set(Math.sin(az * rad) * Math.cos(el * rad) * -d, ty + Math.sin(el * rad) * d, -Math.cos(az * rad) * Math.cos(el * rad) * d);
+      pr.controls.target.set(0, ty, 0); pr.camPers.lookAt(0, ty, 0); pr.controls.update(); pr.render();
+    }, [az, el, dist, ty]);
     await pg.waitForTimeout(600);
     await pg.screenshot({ path: out.replace('.png', '_' + k + '.png'), clip });
   }
