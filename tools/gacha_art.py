@@ -65,19 +65,21 @@ def skin(p, role):
         paint(im, 'head', 'front', 0, 0, 8, 3, steel, 6, True); paint(im, 'head', 'front', 0, 3, 1, 5, steel_d, 4, True); paint(im, 'head', 'front', 7, 3, 1, 5, steel_d, 4, True); paint(im, 'head', 'front', 3, 0, 2, 3, acc, 0, True)
     else:            # healer: long hair + veil band
         paint(im, 'head', 'back', 0, 0, 8, 8, hair, 8, True); paint(im, 'head', 'right', 4, 0, 4, 8, hair, 8, True); paint(im, 'head', 'left', 0, 0, 4, 8, hair, 8, True); paint(im, 'head', 'front', 0, 1, 8, 1, acc, 0, True)
-    # ---- body
-    paint(im, 'body', 'front', 0, 0, 8, 12, robe, 3, grad=-0.25); paint(im, 'body', 'back', 0, 0, 8, 12, dark, 3); paint(im, 'body', 'right', 0, 0, 4, 12, dark, 3); paint(im, 'body', 'left', 0, 0, 4, 12, dark, 3)
-    paint(im, 'body', 'top', 0, 0, 8, 4, dark); paint(im, 'body', 'bottom', 0, 0, 8, 4, dark)
-    paint(im, 'body', 'front', 3, 0, 2, 2, SKIN); paint(im, 'body', 'front', 2, 0, 1, 1, trim); paint(im, 'body', 'front', 5, 0, 1, 1, trim)   # neck and collar
-    paint(im, 'body', 'front', 0, 0, 1, 12, trim); paint(im, 'body', 'front', 7, 0, 1, 12, trim); paint(im, 'body', 'front', 3, 2, 2, 10, acc, 2)   # edging, sash
-    paint(im, 'body', 'front', 0, 8, 8, 2, dark, 2); paint(im, 'body', 'front', 3, 8, 2, 2, trim)                                               # belt and buckle
-    paint(im, 'body', 'front', 0, 11, 8, 1, trim)
-    if role == 0 or role == 3:  # chest plate
-        paint(im, 'body', 'front', 0, 1, 8, 6, steel, 5, True, grad=-0.3); paint(im, 'body', 'front', 3, 1, 2, 6, acc, 0, True); paint(im, 'body', 'front', 0, 7, 8, 1, trim, 0, True)
-        if role == 3: paint(im, 'body', 'front', 0, 7, 8, 5, steel_d, 5, True); paint(im, 'body', 'back', 0, 0, 8, 12, steel_d, 5, True); paint(im, 'body', 'right', 0, 0, 4, 12, steel_d, 4, True); paint(im, 'body', 'left', 0, 0, 4, 12, steel_d, 4, True)
-    elif role == 1: paint(im, 'body', 'front', 0, 8, 8, 4, robe, 4, True); paint(im, 'body', 'front', 0, 11, 8, 1, trim, 0, True); paint(im, 'body', 'back', 0, 8, 8, 4, robe, 4, True)
-    elif role == 2: [paint(im, 'body', 'front', i, 1 + i, 1, 2, (120, 84, 50), 3, True) for i in range(7)]
-    else: paint(im, 'body', 'front', 2, 1, 4, 8, (250, 250, 255), 2, True); paint(im, 'body', 'front', 3, 3, 2, 3, acc, 0, True)
+    # ---- body: collar (rows 0-1), chest (2-7), belt (8), skirt (9-11); the same bands on every role so the torso always reads cleanly
+    BELT, GOLD = (52, 38, 30), (236, 196, 90)
+    for f in ('right', 'left', 'back', 'top', 'bottom'): paint(im, 'body', f, 0, 0, 8 if f in ('back', 'top', 'bottom') else 4, 12 if f in ('back', 'right', 'left') else 4, dark, 3)
+    paint(im, 'body', 'front', 0, 0, 8, 12, robe, 3, grad=-0.2)
+    paint(im, 'body', 'front', 3, 0, 2, 2, SKIN); paint(im, 'body', 'front', 2, 0, 1, 2, trim); paint(im, 'body', 'front', 5, 0, 1, 2, trim)   # neck and collar
+    paint(im, 'body', 'front', 0, 8, 8, 1, BELT); paint(im, 'body', 'front', 3, 8, 2, 1, GOLD)                                                 # belt and buckle (one row)
+    paint(im, 'body', 'front', 0, 9, 8, 3, dark, 3, grad=-0.2); paint(im, 'body', 'front', 0, 11, 8, 1, trim)                                    # skirt and hem
+    if role == 0 or role == 3:  # plate over the chest only
+        paint(im, 'body', 'front', 0, 2, 8, 6, steel, 5, True, grad=-0.3); paint(im, 'body', 'front', 3, 3, 2, 3, acc, 0, True)
+        if role == 3:
+            paint(im, 'body', 'front', 0, 9, 8, 3, steel_d, 5, True); paint(im, 'body', 'back', 0, 0, 8, 12, steel_d, 5, True)
+            for f in ('right', 'left'): paint(im, 'body', f, 0, 0, 4, 12, steel_d, 4, True)
+    elif role == 1: paint(im, 'body', 'front', 3, 2, 2, 6, acc, 2, True)                                                                         # a mage's sash down the chest
+    elif role == 2: [paint(im, 'body', 'front', i, 2 + i * 5 // 7, 1, 2, (120, 84, 50), 3, True) for i in range(7)]                          # bandolier
+    else: paint(im, 'body', 'front', 2, 2, 4, 6, (250, 250, 255), 2, True); paint(im, 'body', 'front', 3, 3, 2, 3, acc, 0, True)               # healer tabard
     if p in ('ur', 'sur'):  # cape
         paint(im, 'body', 'back', 0, 0, 8, 12, dark, 4, True); paint(im, 'body', 'back', 0, 0, 8, 1, trim, 0, True); paint(im, 'body', 'back', 0, 11, 8, 1, trim, 0, True); paint(im, 'body', 'back', 3, 4, 2, 3, acc, 0, True)
     # ---- arms (classic Steve build, 4 wide)
