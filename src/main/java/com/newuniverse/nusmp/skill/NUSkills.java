@@ -239,6 +239,10 @@ public final class NUSkills {
     /** Shishou, the Teacher (2.1.0): the talking sword's abilities as an Ultimate skill with modes, given to his wielder (shishou.ShishouGrantService). Registered last so the order of the older entries is unchanged. */
     public static final DeferredHolder<ManasSkill, ShishouUltimateSkill> SHISHOU = SKILLS.register("shishou", ShishouUltimateSkill::new);
 
+    /** Shinso System (6.7.0, Unique) and The System Lady (6.7.0, Ultimate): the sword's Self-Evolution System. Appended after Shishou so the older registry order is unchanged. */
+    public static final DeferredHolder<ManasSkill, ShinsoSystemSkill> SHINSO_SYSTEM = SKILLS.register("shinso_system", ShinsoSystemSkill::new);
+    public static final DeferredHolder<ManasSkill, SystemLadySkill> SYSTEM_LADY = SKILLS.register("system_lady", SystemLadySkill::new);
+
     private NUSkills() {}
 
     // ---- 3.13.0: the Veldanava ultimate skills (the Will of the Creator's reward; each arrives in its own release) ----

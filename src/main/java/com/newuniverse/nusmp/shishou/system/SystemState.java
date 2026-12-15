@@ -1,0 +1,174 @@
+package com.newuniverse.nusmp.shishou.system;
+
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+/**
+ * Why: the world's one System record (there is one Shishou): the magic-stone value and rank, the Evolution points, the nodes bought, the story stage of the System Lady, the durability gauge, the timers of Potential
+ * Release and Authority, and the announcement log. Pure and server-only; {@link SystemData} saves it. Durability and the timers refill lazily from game time stamps (nothing ticks).
+ */
+public final class SystemState {
+    /** Story stage: 0 nothing, 1 the Shinso System (Unique), 2 the System Lady (Ultimate, after the farewell). */
+    public static final int STAGE_NONE = 0, STAGE_SHINSO = 1, STAGE_LADY = 2;
+
+    private long stone;
+    private int rank = SystemRules.BASE_RANK;
+    private int points = SystemRules.START_POINTS;
+    private long owned;
+    private int stage = STAGE_SHINSO;
+    private boolean spFailed;
+    private double durability = SystemRules.DURABILITY_MAX;
+    private long durStamp, releaseUntil, releaseReadyAt, authUntil, authDayStart = -1_000_000L;
+    private int echoes;
+    private final ArrayDeque<String> log = new ArrayDeque<>();
+
+    public long stone() { return stone; }
+    public int rank() { return rank; }
+    public int points() { return points; }
+    public long owned() { return owned; }
+    public int stage() { return stage; }
+    public int echoes() { return echoes; }
+    public boolean has(SystemRules.Node n) { return (owned & n.bit()) != 0L; }
+    public boolean spFailed() { return spFailed; }
+    public long releaseUntil() { return releaseUntil; }
+    public long authUntil() { return authUntil; }
+    public boolean released(long now) { return now < releaseUntil; }
+    public boolean authority(long now) { return now < authUntil; }
+
+    public double durability(long now) {
+        if (now <= durStamp) return durability;
+        return Math.min(SystemRules.DURABILITY_MAX, durability + (now - durStamp) / 20.0);       // one point a second
+    }
+
+    private void settle(long now) {
+        durability = durability(now);
+        durStamp = Math.max(durStamp, now);
+    }
+
+    /** Adds magic-stone value; returns the number of ranks gained (the points are granted here). */
+    public int addStone(long amount) {
+        if (amount <= 0L) return 0;
+        stone = Math.min(SystemRules.stoneFor(SystemRules.MAX_RANK) + SystemRules.RANK_STEP, stone + amount);
+        int now = SystemRules.rankFor(stone);
+        int gained = Math.max(0, now - rank);
+        if (gained > 0) {
+            points += SystemRules.pointsFor(rank, now);
+            rank = now;
+        }
+        return gained;
+    }
+
+    public enum Buy { OK, FAILED_RETRY, ALREADY, NO_POINTS, NEEDS_FIRST, UNKNOWN }
+
+    /** Buys a node. Complex Doppelganger SP fails once the first time (the anime: "the first try failed, the retry worked"): half the price is lost and the next try succeeds. */
+    public Buy buy(SystemRules.Node n) {
+        if (n == null) return Buy.UNKNOWN;
+        if (has(n)) return Buy.ALREADY;
+        if (n.requires >= 0 && (owned & (1L << n.requires)) == 0L) return Buy.NEEDS_FIRST;
+        if (points < n.cost) return Buy.NO_POINTS;
+        if (n == SystemRules.Node.DOPPELGANGER_SP && !spFailed) {
+            spFailed = true;
+            points -= (n.cost + 1) / 2;
+            return Buy.FAILED_RETRY;
+        }
+        points -= n.cost;
+        owned |= n.bit();
+        return Buy.OK;
+    }
+
+    /** Scraps an owned node for half its price; refused when another owned node needs it. */
+    public boolean scrap(SystemRules.Node n) {
+        if (n == null || !has(n)) return false;
+        for (SystemRules.Node o : SystemRules.Node.values()) if (has(o) && o.requires == n.ordinal()) return false;
+        owned &= ~n.bit();
+        points += SystemRules.scrapValue(n);
+        return true;
+    }
+
+    /** The story's grant: points and nodes in one go (a node already owned is skipped; the points are not checked). Returns the points left. */
+    public int storyBuy(SystemRules.Node n) {
+        if (n == null || has(n)) return points;
+        owned |= n.bit();
+        if (n == SystemRules.Node.DOPPELGANGER_SP) spFailed = true;
+        points -= n.cost;
+        return points;
+    }
+
+    public void givePoints(int p) { points += Math.max(0, p); }
+    public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_LADY, s)); }
+    public void countEcho() { echoes++; }
+
+    // ---------------------------------------------------------------- Potential Release
+    /** True when a release can start now: not running, off its rest, and the durability covers its price. */
+    public boolean canRelease(long now) { return !released(now) && now >= releaseReadyAt && durability(now) >= SystemRules.RELEASE_DURABILITY; }
+
+    public void startRelease(long now) {
+        settle(now);
+        durability -= SystemRules.RELEASE_DURABILITY;
+        releaseUntil = now + SystemRules.RELEASE_TICKS;
+        releaseReadyAt = now + SystemRules.RELEASE_COOLDOWN_TICKS;
+    }
+
+    public long releaseReadyAt() { return releaseReadyAt; }
+
+    // ---------------------------------------------------------------- Authority (once per in-game day)
+    public boolean canAuthority(long now) { return stage >= STAGE_LADY && !authority(now) && now - authDayStart >= SystemRules.AUTHORITY_DAY_TICKS; }
+
+    public void startAuthority(long now) {
+        authUntil = now + SystemRules.AUTHORITY_TICKS;
+        authDayStart = now;
+    }
+
+    /** The story's authority window (no day rule: it is the event itself). */
+    public void startStoryAuthority(long now) { authUntil = now + SystemRules.AUTHORITY_TICKS; }
+
+    public long authDayStart() { return authDayStart; }
+
+    // ---------------------------------------------------------------- the announcement log
+    public void announce(String line) {
+        if (line == null || line.isBlank()) return;
+        log.addLast(line.length() > 120 ? line.substring(0, 120) : line);
+        while (log.size() > SystemRules.LOG_MAX) log.removeFirst();
+    }
+
+    /** The newest lines first, at most {@code n}. */
+    public List<String> recent(int n) {
+        List<String> all = new ArrayList<>(log);
+        List<String> out = new ArrayList<>();
+        for (int i = all.size() - 1; i >= 0 && out.size() < n; i--) out.add(all.get(i));
+        return out;
+    }
+
+    public List<String> logAll() { return new ArrayList<>(log); }
+
+    // ---------------------------------------------------------------- saving (flat map + the log)
+    public Map<String, Long> toMap() {
+        Map<String, Long> m = new LinkedHashMap<>();
+        m.put("stone", stone); m.put("rank", (long) rank); m.put("points", (long) points); m.put("owned", owned); m.put("stage", (long) stage);
+        m.put("spFailed", spFailed ? 1L : 0L); m.put("dur", (long) durability); m.put("durStamp", durStamp); m.put("relUntil", releaseUntil);
+        m.put("relReady", releaseReadyAt); m.put("authUntil", authUntil); m.put("authDay", authDayStart); m.put("echoes", (long) echoes);
+        return m;
+    }
+
+    public static SystemState fromMap(Map<String, Long> m, List<String> lines) {
+        SystemState s = new SystemState();
+        s.stone = Math.max(0L, m.getOrDefault("stone", 0L));
+        s.rank = (int) Math.max(SystemRules.BASE_RANK, Math.min(SystemRules.MAX_RANK, m.getOrDefault("rank", (long) SystemRules.BASE_RANK)));
+        s.points = (int) Math.max(0L, Math.min(100000L, m.getOrDefault("points", (long) SystemRules.START_POINTS)));
+        s.owned = m.getOrDefault("owned", 0L);
+        s.stage = (int) Math.max(0L, Math.min(2L, m.getOrDefault("stage", 1L)));
+        s.spFailed = m.getOrDefault("spFailed", 0L) != 0L;
+        s.durability = Math.max(0, Math.min(SystemRules.DURABILITY_MAX, m.getOrDefault("dur", (long) SystemRules.DURABILITY_MAX)));
+        s.durStamp = m.getOrDefault("durStamp", 0L);
+        s.releaseUntil = m.getOrDefault("relUntil", 0L);
+        s.releaseReadyAt = m.getOrDefault("relReady", 0L);
+        s.authUntil = m.getOrDefault("authUntil", 0L);
+        s.authDayStart = m.getOrDefault("authDay", -1_000_000L);
+        s.echoes = (int) Math.max(0L, Math.min(100000L, m.getOrDefault("echoes", 0L)));
+        if (lines != null) for (String l : lines) s.announce(l);
+        return s;
+    }
+}

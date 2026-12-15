@@ -1,0 +1,44 @@
+package com.newuniverse.nusmp.shishou.system;
+
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
+import com.newuniverse.nusmp.skill.NUSkill;
+import com.newuniverse.nusmp.skill.NUSkills;
+import com.newuniverse.nusmp.skill.rules.UltimateClass;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import net.minecraft.server.MinecraftServer;
+
+/**
+ * Why: the CI server smoke test runs this with the real registry: the two System skills are registered (and the Lady is a classified Ultimate), the rank and point rules hold, a node cannot be bought twice or without its
+ * prerequisite, the Doppelganger SP fails once and then works, scrapping refuses a node another one needs, and the saved form round-trips. Pure state; no player, no world.
+ */
+public final class SystemSelfTests {
+    private SystemSelfTests() {}
+
+    private static boolean registered;
+
+    public static void register() {
+        if (registered) return;
+        registered = true;
+        SelfTests.register("relic.shishou_system", SystemSelfTests::run);
+    }
+
+    private static Result run(MinecraftServer server) {
+        if (!(SkillAPI.getSkillRegistry().get(NUSkills.SHINSO_SYSTEM.getId()) instanceof NUSkill)) return Result.fail("the Shinso System skill is not registered");
+        if (!(SkillAPI.getSkillRegistry().get(NUSkills.SYSTEM_LADY.getId()) instanceof NUSkill lady) || lady.ultimateClass() != UltimateClass.LORD) return Result.fail("the System Lady is not a LORD Ultimate");
+        SystemState s = new SystemState();
+        if (s.points() != SystemRules.START_POINTS || s.rank() != SystemRules.BASE_RANK) return Result.fail("a fresh System has the wrong start: " + s.points() + " points, rank " + s.rank());
+        if (s.addStone(SystemRules.RANK_STEP * 2) != 2 || s.rank() != SystemRules.BASE_RANK + 2 || s.points() != SystemRules.START_POINTS + 2 * SystemRules.POINTS_PER_RANK) return Result.fail("two ranks did not pay two rank-ups");
+        if (s.buy(SystemRules.Node.DOPPELGANGER_SP) != SystemState.Buy.NEEDS_FIRST) return Result.fail("Doppelganger SP was bought without its prerequisite");
+        if (s.buy(SystemRules.Node.DOPPELGANGER_MAX) != SystemState.Buy.OK || s.buy(SystemRules.Node.DOPPELGANGER_MAX) != SystemState.Buy.ALREADY) return Result.fail("a node can be bought twice");
+        if (s.buy(SystemRules.Node.DOPPELGANGER_SP) != SystemState.Buy.FAILED_RETRY || s.buy(SystemRules.Node.DOPPELGANGER_SP) != SystemState.Buy.OK) return Result.fail("Doppelganger SP did not fail once and then work");
+        if (s.scrap(SystemRules.Node.DOPPELGANGER_MAX)) return Result.fail("a node another one needs was scrapped");
+        SystemState back = SystemState.fromMap(s.toMap(), s.logAll());
+        if (back.points() != s.points() || back.owned() != s.owned() || back.rank() != s.rank()) return Result.fail("the saved form does not round-trip");
+        long now = 1000L;
+        if (!s.canRelease(now)) return Result.fail("a fresh System cannot release");
+        s.startRelease(now);
+        if (s.canRelease(now + 10) || !s.released(now + 10)) return Result.fail("Potential Release did not start or can start twice");
+        return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save and release rules hold");
+    }
+}

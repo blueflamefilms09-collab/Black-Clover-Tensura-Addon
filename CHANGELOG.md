@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.7.0: Shishou's Self-Evolution System, the Shinso System and The System Lady
+NEW: Evolution points and ranks from the sword's meals, ten buyable nodes (anime costs), the Shinso System (Unique) and The System Lady (Ultimate) with her story scene, Potential Release, Authority Transfer, Consolidation, the tilting System screen, art script, research dossier in `docs/research/shishou/`. REPLACED: nothing. KEPT: all 31 sword skills and the Shishou Ultimate. Cost, status and caveats in `docs/shishou_system.md`: the casts behind most nodes (6.9.0) and the forms (6.8.0) are not built yet; no audio yet; not seen in a game.
+
 ## 6.6.0: Sharingan Copy and Tsukuyomi
 NEW: two modes in the Sharingan, Mangekyo and Kamui (`NarutoArts`): Copy (effects and a share of attack for 60 s) and Tsukuyomi (Mangekyo and up: long hold plus a hit), research prompt for Reincarnated as a Sword (`docs/research_prompt_reincarnated_as_a_sword.md`). REPLACED: nothing. KEPT: all older modes. Caveats in `docs/naruto_vfx.md`; not seen in a game; Copy does not copy Tensura skills.
 

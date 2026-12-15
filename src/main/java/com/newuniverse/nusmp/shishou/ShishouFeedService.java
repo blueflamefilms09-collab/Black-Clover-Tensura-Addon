@@ -98,6 +98,7 @@ public final class ShishouFeedService {
         if (n <= 0 || exp <= 0L) return ShishouFeed.Verdict.NOT_FOOD;
         food.shrink(n);                                                                        // taken once, here: nothing is ever returned or duplicated
         ShishouRecord.Gain g = rec.addExp(exp);
+        com.newuniverse.nusmp.shishou.system.SystemService.onValue(p.getServer(), exp);                       // 6.7.0: the System counts the meal as magic-stone value
         int level = rec.level();
         ShishouSkill stolen = null;
         boolean isNew = false;

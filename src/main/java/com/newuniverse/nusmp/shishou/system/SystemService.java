@@ -1,0 +1,299 @@
+package com.newuniverse.nusmp.shishou.system;
+
+import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.shishou.ShishouData;
+import com.newuniverse.nusmp.shishou.ShishouRecord;
+import com.newuniverse.nusmp.skill.NUSkills;
+import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import io.github.manasmods.manascore.skill.api.Skills;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.monster.Monster;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.Iterator;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Why: the server side of Shishou's Self-Evolution System and of the System Lady. Magic-stone value from the sword's meals raises the rank and gives Evolution points; the wielder spends them in the System screen (buy a
+ * node, scrap one); Potential Release is the sword's big temporary surge; and the story event (the first Potential Release at low health) runs the System Lady's scene, buys her nodes, plays out the Authority window and
+ * ends with her farewell and the Ultimate skill. Every decision is here; the client only draws and asks. One record per world (one Shishou), per-player maps keyed by UUID and cleared at logout. Worst case per tick:
+ * one scene entry (one wielder), and during Authority one box query a second (at most {@link SystemRules#AUTHORITY_TARGET_CAP} targets, at most 4 effects).
+ */
+public final class SystemService {
+    private SystemService() {}
+
+    private static final Map<UUID, Long> LAST_ACT = new HashMap<>();
+    private static final Map<UUID, Scene> SCENES = new HashMap<>();
+
+    /** The story scene of one wielder: when it started and whether the escape was used. */
+    private static final class Scene {
+        final long start;
+        boolean escaped;
+        int beat;
+        Scene(long start) { this.start = start; }
+    }
+
+    // beats (the client draws them): 1 glow, 2 her voice, 3 forecast, 4 request, 5 consolidation, 6 angel, 7 back to the fight, 8 farewell, 9 dissolve, 10 end
+    public static final int B_GLOW = 1, B_VOICE = 2, B_FORECAST = 3, B_REQUEST = 4, B_CONSOLIDATE = 5, B_ANGEL = 6, B_FIGHT = 7, B_FAREWELL = 8, B_DISSOLVE = 9, B_END = 10;
+    private static final int[] BEAT_AT = {0, 50, 110, 170, 230, 330, 400};
+
+    private static SystemState st(MinecraftServer s) { return SystemData.get(s).state(); }
+
+    private static void dirty(MinecraftServer s) { SystemData.get(s).touch(); }
+
+    public static boolean wielder(ServerPlayer p) { return ShishouData.bound() && ShishouData.get().cap().isOwner(p.getUUID()); }
+
+    private static boolean act(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        Long last = LAST_ACT.get(p.getUUID());
+        if (last != null && now - last < SystemRules.ACTION_GAP_TICKS) return false;
+        LAST_ACT.put(p.getUUID(), now);
+        return true;
+    }
+
+    // ---------------------------------------------------------------- the stone hook
+    /** Called with the experience value of a meal (a magic stone or crystal worth more, a plain drop less): it is also the stone value of the System. */
+    public static void onValue(MinecraftServer server, long value) {
+        if (server == null || value <= 0L) return;
+        SystemState s = st(server);
+        int gained = s.addStone(value);
+        if (gained > 0) {
+            s.announce("《Rank " + s.rank() + " reached. Evolution points: " + s.points() + ".》");
+            dirty(server);
+            ServerPlayer w = onlineWielder(server);
+            if (w != null) {
+                w.displayClientMessage(Component.literal("《Rank up: " + s.rank() + ". +" + SystemRules.pointsFor(s.rank() - gained, s.rank()) + " Evolution points.》").withStyle(ChatFormatting.AQUA), true);
+                sendView(w, false, 0);
+            }
+        } else {
+            dirty(server);
+        }
+    }
+
+    private static ServerPlayer onlineWielder(MinecraftServer server) {
+        if (!ShishouData.bound()) return null;
+        UUID o = ShishouData.get().cap().owner();
+        return o == null ? null : server.getPlayerList().getPlayer(o);
+    }
+
+    // ---------------------------------------------------------------- the view
+    public static void sendView(ServerPlayer p, boolean open, int page) {
+        MinecraftServer server = p.getServer();
+        if (server == null || !ShishouData.bound()) return;
+        SystemState s = st(server);
+        long now = p.level().getGameTime();
+        ShishouRecord rec = ShishouData.get().record();
+        int next = (int) Math.min(Integer.MAX_VALUE, SystemRules.stoneFor(Math.min(SystemRules.MAX_RANK, s.rank() + 1)));
+        SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
+                (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), s.recent(SystemRules.VIEW_LOG)));
+    }
+
+    // ---------------------------------------------------------------- the asks from the screen
+    public static void onReq(ServerPlayer p, int kind, int arg) {
+        if (kind < 0 || kind > SystemNet.KIND_MAX || !wielder(p) || !act(p)) return;
+        MinecraftServer server = p.getServer();
+        if (server == null) return;
+        SystemState s = st(server);
+        switch (kind) {
+            case SystemNet.KIND_OPEN, SystemNet.KIND_REFRESH -> sendView(p, kind == SystemNet.KIND_OPEN, Math.max(0, Math.min(5, arg)));
+            case SystemNet.KIND_BUY -> {
+                SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
+                SystemState.Buy r = s.buy(n);
+                switch (r) {
+                    case OK -> { s.announce("《" + n.english + " acquired.》"); say(p, "《" + n.english + " acquired.》", ChatFormatting.AQUA); }
+                    case FAILED_RETRY -> { s.announce("《Evolution failed. Try again.》"); say(p, "《Evolution failed. Try again.》", ChatFormatting.RED); }
+                    case NO_POINTS -> say(p, "《Not enough Evolution points.》", ChatFormatting.GRAY);
+                    case NEEDS_FIRST -> say(p, "《The earlier skill is needed first.》", ChatFormatting.GRAY);
+                    default -> { }
+                }
+                dirty(server);
+                sendView(p, false, 2);
+            }
+            case SystemNet.KIND_SCRAP -> {
+                SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
+                if (s.stage() < SystemState.STAGE_LADY) { say(p, "《Consolidation needs the System Lady.》", ChatFormatting.GRAY); return; }
+                if (s.scrap(n)) { s.announce("《" + n.english + " scrapped: +" + SystemRules.scrapValue(n) + " points.》"); dirty(server); }
+                sendView(p, false, 3);
+            }
+            default -> { }
+        }
+    }
+
+    private static void say(ServerPlayer p, String text, ChatFormatting c) { p.displayClientMessage(Component.literal(text).withStyle(c), true); }
+
+    // ---------------------------------------------------------------- the skill's modes
+    /** One press of the skill: mode 0 System screen, 1 Potential Release, 2 Authority Transfer (the Lady), 3 Consolidation page. */
+    public static void press(ServerPlayer p, int mode) {
+        if (!wielder(p) || !act(p)) return;
+        switch (mode) {
+            case 0 -> sendView(p, true, 0);
+            case 1 -> potentialRelease(p);
+            case 2 -> authority(p);
+            default -> sendView(p, true, 3);
+        }
+    }
+
+    public static void potentialRelease(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        if (server == null || !(p.level() instanceof ServerLevel sl)) return;
+        SystemState s = st(server);
+        long now = sl.getGameTime();
+        if (s.released(now)) { say(p, "《Potential Release is already running.》", ChatFormatting.GRAY); return; }
+        if (!s.canRelease(now)) { say(p, now < s.releaseReadyAt() ? "《Potential Release is resting (" + SystemRules.seconds(s.releaseReadyAt() - now) + " s).》" : "《Durability is too low.》", ChatFormatting.GRAY); return; }
+        ShishouRecord rec = ShishouData.get().record();
+        if (!rec.spend(now, rec.maxMana() * SystemRules.RELEASE_MANA_SHARE)) { say(p, "《Not enough mana for Potential Release.》", ChatFormatting.GRAY); return; }
+        s.startRelease(now);
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SystemRules.RELEASE_TICKS, 2, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SystemRules.RELEASE_TICKS, 1, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SystemRules.RELEASE_TICKS, 1, false, false));
+        s.announce("《Unleash Potential.》");
+        VfxSpawn.sendFollowing(sl, VfxShape.FLAME_EXPLOSION, p, p.position().add(0, 1.0, 0), 0xFFFFE9A8, 30, 1.2f);
+        sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.6f);
+        boolean story = s.stage() == SystemState.STAGE_SHINSO && !SCENES.containsKey(p.getUUID()) && p.getHealth() <= p.getMaxHealth() * 0.25f;
+        if (story) {
+            SCENES.put(p.getUUID(), new Scene(now));
+        } else if (s.stage() >= SystemState.STAGE_LADY && p.getRandom().nextInt(100) < SystemRules.ECHO_PERCENT) {
+            s.countEcho();
+            s.announce("《...Master. I am proud to have served.》");
+            say(p, "《...Master. I am proud to have served.》", ChatFormatting.WHITE);
+        }
+        dirty(server);
+        sendView(p, false, 0);
+    }
+
+    public static void authority(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        if (server == null) return;
+        SystemState s = st(server);
+        long now = p.level().getGameTime();
+        if (s.stage() < SystemState.STAGE_LADY) { say(p, "《Only the System Lady can take authority.》", ChatFormatting.GRAY); return; }
+        if (!s.canAuthority(now)) { say(p, "《Authority is resting.》", ChatFormatting.GRAY); return; }
+        s.startAuthority(now);
+        s.announce("《Authority transferred.》");
+        dirty(server);
+        say(p, "《Authority transferred. I will act for you.》", ChatFormatting.WHITE);
+        sendView(p, false, 0);
+    }
+
+    // ---------------------------------------------------------------- the world tick (one cheap pass)
+    public static void tick(MinecraftServer server) {
+        if (server == null || !ShishouData.bound()) return;
+        ServerPlayer w = onlineWielder(server);
+        if (w == null) return;
+        long now = w.level().getGameTime();
+        SystemState s = st(server);
+        Scene sc = SCENES.get(w.getUUID());
+        if (sc != null) runScene(server, w, s, sc, now);
+        if (s.authority(now) && now % SystemRules.AUTHORITY_PULSE_TICKS == 0L) pulse(w, s, sc);
+    }
+
+    private static void runScene(MinecraftServer server, ServerPlayer w, SystemState s, Scene sc, long now) {
+        long t = now - sc.start;
+        while (sc.beat < BEAT_AT.length && t >= BEAT_AT[sc.beat]) {
+            int beat = sc.beat + 1;
+            sc.beat++;
+            int a = 0, b = 0;
+            if (beat == B_FORECAST) { a = 279; b = 91; }
+            if (beat == B_CONSOLIDATE) {
+                for (SystemRules.Node n : SystemRules.STORY_ORDER) s.storyBuy(n);
+                s.givePoints(SystemRules.POINTS_PER_RANK);
+                a = s.points();
+                s.announce("《Consolidation complete. Evolution points left: " + s.points() + ".》");
+            }
+            if (beat == B_FIGHT) { s.startStoryAuthority(now); s.announce("《Authority active for 30 seconds.》"); }
+            SystemNet.send(w, new SystemNet.Cutscene(beat, a, b));
+            dirty(server);
+        }
+        long end = sc.start + BEAT_AT[BEAT_AT.length - 1] + SystemRules.AUTHORITY_TICKS;
+        if (sc.beat == BEAT_AT.length && now >= end) { sc.beat++; SystemNet.send(w, new SystemNet.Cutscene(B_FAREWELL, 2, 0)); s.announce("《Recoverability: 2%.》"); dirty(server); }
+        if (sc.beat == BEAT_AT.length + 1 && now >= end + 120) { sc.beat++; SystemNet.send(w, new SystemNet.Cutscene(B_DISSOLVE, 0, 0)); }
+        if (sc.beat == BEAT_AT.length + 2 && now >= end + 240) {
+            SCENES.remove(w.getUUID());
+            s.setStage(SystemState.STAGE_LADY);
+            s.announce("《Remaining: Information Notice, Language Translation.》");
+            SystemNet.send(w, new SystemNet.Cutscene(B_END, 0, 0));
+            syncSkills(w);
+            dirty(server);
+            sendView(w, false, 0);
+        }
+    }
+
+    /** One pulse of her Authority: the strongest foes in range take a hit, a few flames; below a tenth of health she pulls the wielder back once. */
+    private static void pulse(ServerPlayer w, SystemState s, Scene sc) {
+        if (!(w.level() instanceof ServerLevel sl)) return;
+        List<Monster> near = sl.getEntitiesOfClass(Monster.class, w.getBoundingBox().inflate(SystemRules.AUTHORITY_RANGE), m -> m.isAlive());
+        int n = Math.min(SystemRules.AUTHORITY_TARGET_CAP, near.size());
+        for (int i = 0; i < n; i++) {
+            Monster m = near.get(i);
+            float dmg = BalanceLaw.damage(w, m, (float) SystemRules.AUTHORITY_RAW, 0.5);
+            if (dmg > 0f) m.hurt(sl.damageSources().playerAttack(w), dmg);
+            if (i < 4) VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, m.position().add(0, 1, 0), m.position().add(0, 1, 0), 0xFFFFC93C, 16, 1.0f);
+        }
+        if (sc != null && !sc.escaped && w.getHealth() < w.getMaxHealth() * 0.1f) {
+            sc.escaped = true;
+            Vec3 back = w.getLookAngle().multiply(-1, 0, -1);
+            back = back.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : back.normalize();
+            Vec3 to = w.position().add(back.scale(10));
+            if (sl.noCollision(w.getBoundingBox().move(to.subtract(w.position())))) {
+                VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, w.position().add(0, 1, 0), w.position().add(0, 1, 0), 0xFFFFD700, 20, 1.2f);
+                w.teleportTo(to.x, to.y, to.z);
+            }
+            w.setHealth(Math.max(w.getHealth(), w.getMaxHealth() * 0.5f));
+            say(w, "《Dimension Jump.》", ChatFormatting.GOLD);
+        }
+    }
+
+    // ---------------------------------------------------------------- skills: the wielder has the Shinso System (and the System Lady after her farewell)
+    private static Skills skillsOf(ServerPlayer p) {
+        try { return SkillAPI.getSkillsFrom(p); } catch (RuntimeException e) { return null; }
+    }
+
+    /** Makes the player's skill list right: the wielder has the Shinso System, and the System Lady once the story reached her; everybody else has neither. */
+    public static void syncSkills(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        if (server == null || !ShishouData.bound()) return;
+        Skills skills = skillsOf(p);
+        if (skills == null) return;
+        boolean w = wielder(p);
+        int stage = st(server).stage();
+        var shinso = NUSkills.SHINSO_SYSTEM.getId();
+        var lady = NUSkills.SYSTEM_LADY.getId();
+        boolean hasS = skills.getSkill(shinso).isPresent(), hasL = skills.getSkill(lady).isPresent();
+        if (w && stage >= SystemState.STAGE_SHINSO && !hasS) skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.literal("《Shinso System online.》").withStyle(ChatFormatting.AQUA));
+        if (w && stage >= SystemState.STAGE_LADY && !hasL) skills.learnSkill(NUSkills.SYSTEM_LADY.get().createDefaultInstance(), Component.literal("《The System Lady is yours.》").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
+        if (!w && hasS) skills.forgetSkill(shinso, Component.literal("《The System leaves with the sword.》").withStyle(ChatFormatting.GRAY));
+        if (!w && hasL) skills.forgetSkill(lady, Component.literal("《The System Lady leaves with the sword.》").withStyle(ChatFormatting.GRAY));
+    }
+
+    /** Called from the player tick: one cheap compare every 100 ticks per player. */
+    public static void playerTick(ServerPlayer p) {
+        if (ShishouData.bound() && (p.tickCount + p.getId()) % 100 == 0) syncSkills(p);
+    }
+
+    public static void onLogout(UUID id) {
+        LAST_ACT.remove(id);
+        SCENES.remove(id);
+    }
+
+    /** For the self-test: the number of live scenes. */
+    public static int sceneCount() { return SCENES.size(); }
+
+    /** Drops finished or orphaned scenes (the wielder logged out): called when the world stops. */
+    public static void clear() {
+        for (Iterator<UUID> it = SCENES.keySet().iterator(); it.hasNext(); ) { it.next(); it.remove(); }
+        LAST_ACT.clear();
+    }
+}

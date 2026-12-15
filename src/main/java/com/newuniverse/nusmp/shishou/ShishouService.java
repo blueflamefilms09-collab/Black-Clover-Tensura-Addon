@@ -693,6 +693,7 @@ public final class ShishouService {
         e.getDrops().clear();
         ShishouRecord.Gain g = d.record().addExp(scaleExp(Math.min(ShishouPredation.MAX_EXP_PER_ABSORB, exp)));
         d.touch();
+        com.newuniverse.nusmp.shishou.system.SystemService.onValue(e.getEntity().getServer(), Math.min(ShishouPredation.MAX_EXP_PER_ABSORB, exp));       // 6.7.0: the System counts the meal as magic-stone value
         ServerPlayer w = se.isMinion() ? se.owner() : null;
         if (w != null && g.leveled() && v.level() instanceof ServerLevel sl) levelUp(w, sl, g);
     }

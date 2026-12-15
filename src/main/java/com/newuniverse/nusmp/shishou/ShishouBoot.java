@@ -28,6 +28,7 @@ public final class ShishouBoot {
         modBus.addListener(ShishouEntities::attributes);
         modBus.addListener(ShishouEvents::registerCapabilities);
         ShishouEvents.register(NeoForge.EVENT_BUS);
+        com.newuniverse.nusmp.shishou.system.SystemBoot.init(modBus, NeoForge.EVENT_BUS);      // 6.7.0: the Self-Evolution System and the System Lady
         ShishouSelfTests.register();
     }
 }

@@ -21018,5 +21018,15 @@
   "anime_multiverse.skill.mode.hercules.titans_leap": "Titan's Leap",
   "anime_multiverse.skill.mode.hercules.hammerfall_combo": "Hammerfall Combo",
   "anime_multiverse.skill.mode.hercules.second_wind": "Second Wind",
-  "anime_multiverse.skill.mode.solomon.spell_library": "Spell Library"
+  "anime_multiverse.skill.mode.solomon.spell_library": "Spell Library",
+  "anime_multiverse.skill.shinso_system": "Shinso System",
+  "anime_multiverse.skill.shinso_system.description": "Unique. The announcer inside Shishou, who tells you every level and every new skill. Mode System opens her screen: your rank, the Evolution points the sword earns from magic stones, and the skills they buy. Mode Potential Release (the anime's Unleash Potential) is the sword's great surge: strength, resistance and speed for 30 seconds at the price of mana and durability. Used at a quarter of your health, it wakes her for the first time.",
+  "anime_multiverse.skill.mode.shinso.system": "System",
+  "anime_multiverse.skill.mode.shinso.potential_release": "Potential Release",
+  "anime_multiverse.skill.system_lady": "The System Lady",
+  "anime_multiverse.skill.system_lady.description": "Ultimate. She gave everything once, and what she left behind is stronger: the System with Consolidation (scrap skills you do not use for Evolution points), Heavensight and the Library, and Authority Transfer: for 30 seconds, once a day, she acts for you, striking the strongest foes around you with everything you have unlocked and pulling you out if you fall below a tenth of your health.",
+  "anime_multiverse.skill.mode.system_lady.system": "System",
+  "anime_multiverse.skill.mode.system_lady.potential_release": "Potential Release",
+  "anime_multiverse.skill.mode.system_lady.authority": "Authority Transfer",
+  "anime_multiverse.skill.mode.system_lady.consolidation": "Consolidation"
 }
