@@ -36,3 +36,11 @@ These are armour MODELS, not skin layers. Pieces stand off the body:
 - hips: 3x6x4 flare plates rotated 22.5 degrees outward (inflate 0.51)
 - boots: 4x4x4 (0.5) + 4x6x4 (0.75), two layers
 Rule for this mod: every set gets stand-off plates and rotated pieces like this, not only tight shells.
+
+## Aquamancer (Somake Spells), dissected: 12 cubes, 27 colours, 128x128 sheet
+- hat: 16x1x16 brim tilted 5 degrees; 9x5x9 crown; 5x8x5 top cone tilted -17.5 degrees (a bent, floppy tip)
+- coat: 8x15x4 (inflate 0.45) reaching well below the waist + an 8x12x4 inner layer (0.15)
+- arms: 4x12x4 sleeve (0.4), a 4x3x4 shoulder cap (0.8) tilted 12.5 degrees, and a 5x12x0 ribbon flap beside each arm rotated 27.5 degrees (a thin wavy flag of cloth)
+- legs: plain 0.35 layer + a 0.6 boot layer
+- painting: flat blue panels, a 1px lighter rim around every panel, a dark disc on the hat top, a few clean light/dark horizontal stripes on the chest. No noise at all.
+Lessons: restraint, a huge readable hat, long coat, tilted caps and thin ribbon flaps; every surface is a flat colour framed by a bright 1px rim.

@@ -216,10 +216,47 @@ def tidecaller2():
         E('cape', (-5, 3, 3), (5, 24, 4), NAVY, cape, None, 0, 0, (-6, 0, 0), (0, 24, 3))]
     return build('tidecaller', skin, extras)
 
+def tidecaller3():
+    """Sea-priest rebuilt with the stand-off plate construction studied in real armour models: crown band + rotated gems + swept fins, chest plate over cloth, hanging tabard, flared shoulder plates, hip flares, two-layer boots. Original shapes and colours."""
+    import gacha_art as A
+    pal = ((30, 120, 150), (22, 40, 82), (232, 240, 246), (170, 224, 240), (80, 230, 255))
+    skin = A.skin('sr', 1, out='tidecaller', pal=pal, hood=False, acc=(255, 214, 120))
+    NAVY, NAVYD, TEAL, TEALL, PEARL, GOLD, LEATHER = (30, 52, 108), (16, 28, 64), (36, 140, 168), (110, 214, 228), (238, 244, 250), (244, 200, 90), (104, 66, 38)
+    N = None
+    E = lambda n, f, t, c, inf=0, rot=None, org=None: (n, f, t, c, N, None, 0, inf, rot, org)
+    extras = [
+        E('crown_band', (-4.5, 29.5, -4.5), (4.5, 31.5, 4.5), GOLD, 0.25),
+        E('gem_c', (-1.5, 29, -5.75), (1.5, 32, -4.75), TEALL, 0, (0, 0, 45), (0, 30.5, -5.25)),
+        E('gem_l', (2.54, 29.5, -5.75), (4.54, 31.5, -4.75), TEALL, 0, (0, 0, 45), (3.54, 30.5, -5.25)),
+        E('gem_r', (-4.54, 29.5, -5.75), (-2.54, 31.5, -4.75), TEALL, 0, (0, 0, 45), (-3.54, 30.5, -5.25)),
+        E('fin_l1', (3.5, 29, -1), (9.5, 32, 1), TEAL, 0, (0, 0, -25), (4, 31.5, 0)),
+        E('fin_l2', (8, 31, -1), (11, 38, 1), TEAL, 0, (0, 0, -25), (4, 31.5, 0)),
+        E('fin_r1', (-9.5, 29, -1), (-3.5, 32, 1), TEAL, 0, (0, 0, 25), (-4, 31.5, 0)),
+        E('fin_r2', (-11, 31, -1), (-8, 38, 1), TEAL, 0, (0, 0, 25), (-4, 31.5, 0)),
+        E('cloth', (-4, 12, -2), (4, 24, 2), NAVY, 0.5),
+        E('chest_p', (-4, 17, -2), (4, 23, 2), NAVY, 0.76),
+        E('rope_belt', (-4, 13, -2), (4, 15, 2), LEATHER, 1.0),
+        E('tabard', (-2.5, 5, -3), (2.5, 12, -2), TEAL, 0.25),
+        E('sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, 0.26),
+        E('sleeve_l', (4, 12, -2), (8, 24, 2), NAVY, 0.26),
+        E('shp_r', (-9.75, 22, -2.5), (-3.75, 25, 2.5), TEALL, 0.75, (0, 0, 10), (-3.25, 24.75, -0.5)),
+        E('shb_r', (-8.5, 19, -2), (-4.5, 24, 2), TEAL, 0.75),
+        E('shc_r', (-9.3, 21.5, -2.5), (-4.3, 22.5, 2.5), GOLD, 0.5),
+        E('shp_l', (3.75, 22, -2.5), (9.75, 25, 2.5), TEALL, 0.75, (0, 0, -10), (3.25, 24.75, -0.5)),
+        E('shb_l', (4.5, 19, -2), (8.5, 24, 2), TEAL, 0.75),
+        E('shc_l', (4.3, 21.5, -2.5), (9.3, 22.5, 2.5), GOLD, 0.5),
+        E('hip_r', (-4.75, 6, -2), (-1.75, 12, 2), NAVY, 0.51, (0, 0, 22.5), (-5.35, 11.3, 0)),
+        E('hip_l', (1.75, 6, -2), (4.75, 12, 2), NAVY, 0.51, (0, 0, -22.5), (5.35, 11.3, 0)),
+        E('boot_r1', (-4, 0, -2), (0, 4, 2), NAVYD, 0.5),
+        E('boot_r2', (-4, 0, -2), (0, 6, 2), NAVYD, 0.75),
+        E('boot_l1', (0, 0, -2), (4, 4, 2), NAVYD, 0.5),
+        E('boot_l2', (0, 0, -2), (4, 6, 2), NAVYD, 0.75)]
+    return build('tidecaller', skin, extras)
+
 def _hand():
     import gacha_hand_tidecaller  # noqa: registers the hand-drawn grids
 _hand()
-CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2}
+CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3}
 if __name__ == '__main__':
     out = os.path.join(HERE, 'gacha'); os.makedirs(out, exist_ok=True)
     for n in sys.argv[1:]:

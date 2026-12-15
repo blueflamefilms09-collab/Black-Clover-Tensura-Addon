@@ -128,3 +128,35 @@ C.HAND.update({
   'left':  ["PPPPPPP","TtTtTtT","tTTtTTt","TTuTTuT","nuTnuTn"],
   'top':   ["PPPPPPP","PtttttP","PtTTTtP","PtTTTtP","PtTTTtP","PtttttP","PPPPPPP"]},
 })
+
+def _mirror(rows): return [r[::-1] for r in rows]
+_front_pl = ["PPPPPP", "tTtTtT", "TuTTuT"]
+_side_pl = ["PPPPP", "tTtTt", "TuTTu"]
+_top_pl = ["PPPPPP", "PttttP", "PtTTtP", "PttttP", "PPPPPP"]
+_shb = ["TtTT", "TTtT", "TTTt", "uTTu", "GGgG"]
+_hip = ["NmN", "NNN", "NNm", "TtT", "TTu", "P.P"]
+_boot2 = ["GGgG", "TtTT", "nNNn", "NNNN", "nNNn", "nnnn"]
+C.HAND.update({
+ 'crown_band': {f: ["GgGGGgGgG", "gGGnGGGnG"] for f in ('front', 'back', 'right', 'left')},
+ 'gem_c': {f: ["tPt", "PtT", "TTu"] for f in ('front', 'back')},
+ 'gem_l': {f: ["tP", "Tu"] for f in ('front', 'back')},
+ 'gem_r': {f: ["tP", "Tu"] for f in ('front', 'back')},
+ 'chest_p': {'front': ["GgGGGGgG", "NTTPPTTN", "NTtPPtTN", "NTTTTTTN", "NNTttTNN", "gGGGGGGg"],
+             'back': ["GgGGGGgG", "NNmNNNNN", "NNNNNmNN", "NmNNNNNN", "NNNNNNmN", "gGGGGGGg"],
+             'right': ["GGGG", "NNmN", "NNNN", "mNNN", "NNNN", "gGGg"], 'left': ["GGGG", "NmNN", "NNNN", "NNNm", "NNNN", "gGGg"]},
+ 'cloth': {'front': ["NNNNNNNN", "NmNNNNmN", "NNNNNNNN", "NNmNNNNN", "NNNNNmNN", "mNNNNNNm", "NNNNNNNN", "NNmNNNNN", "NNNNNmNN", "NNNNNNNN", "NmNNNNmN", "NNNNNNNN"],
+           'back': ["NNNNNNNN", "NNNmNNNN", "NNNNNNmN", "NmNNNNNN", "NNNNNmNN", "NNNnnNNN", "NNNnnNNN", "NmNnnNNN", "NNNNNNmN", "NNmNNNNN", "NNNNNNNN", "NmNNNNNN"]},
+ 'tabard': {'front': ["GGgGG", "TTPTT", "TtPtT", "TTPTT", "nTPTn", "TT.TT", ".T.T."],
+            'back': ["TTTTT", "TtTtT", "TTTTT", "TtTtT", "TTTTT", "TT.TT", ".T.T."]},
+ 'shp_r': {'front': _front_pl, 'back': _front_pl, 'right': _side_pl, 'left': _side_pl, 'top': _top_pl},
+ 'shp_l': {'front': _front_pl, 'back': _front_pl, 'right': _side_pl, 'left': _side_pl, 'top': _top_pl},
+ 'shb_r': {'front': _shb, 'back': _shb, 'right': _shb, 'left': _shb},
+ 'shb_l': {'front': _shb, 'back': _shb, 'right': _shb, 'left': _shb},
+ 'shc_r': {f: ["GgGgG"] for f in ('front', 'back', 'right', 'left')},
+ 'shc_l': {f: ["gGgGg"] for f in ('front', 'back', 'right', 'left')},
+ 'hip_r': {'front': _hip, 'back': _hip, 'right': ["NmNN", "NNNN", "NNmN", "TtTT", "TTuT", "P.PP"], 'left': ["NNmN", "NNNN", "NmNN", "TTtT", "TuTT", "PP.P"]},
+ 'hip_l': {'front': _hip, 'back': _hip, 'right': ["NmNN", "NNNN", "NNmN", "TtTT", "TTuT", "P.PP"], 'left': ["NNmN", "NNNN", "NmNN", "TTtT", "TuTT", "PP.P"]},
+ 'boot_r2': {f: _boot2 for f in ('front', 'back', 'right', 'left')}, 'boot_l2': {f: _boot2 for f in ('front', 'back', 'right', 'left')},
+ 'fin_l1': {f: ["tTTTTu", "TTuTTn"] for f in ('front', 'back')}, 'fin_r1': {f: ["tTTTTu", "TTuTTn"] for f in ('front', 'back')},
+ 'fin_l2': {f: ["TTt", "TTt", "TuT", "TTT", "tTu", "TTn", "Tn."] for f in ('front', 'back')}, 'fin_r2': {f: ["tTT", "tTT", "TuT", "TTT", "uTt", "nTT", ".nT"] for f in ('front', 'back')},
+})
