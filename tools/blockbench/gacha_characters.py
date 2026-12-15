@@ -26,9 +26,10 @@ def paint_cube(im, u, v, w, h, d, base, pattern=None, trim=None, hang=0):
                 if j == fh - 1 and f not in ('top', 'bottom'): k *= 0.88
                 if pattern:
                     pc = pattern(f, i, j, fw, fh)
-                    if pc: c = pc
+                    if pc and pc != 'CUT': c = pc
                 if trim and j == fh - 1 and f not in ('top', 'bottom'): c = trim
                 a = 255
+                if pattern and pattern(f, i, j, fw, fh) == 'CUT': a = 0
                 if hang and f in ('front', 'back', 'left', 'right') and j >= fh - hang and rnd.random() < 0.55 * (j - (fh - hang) + 1) / hang: a = 0
                 im.putpixel((x0 + i, y0 + j), tone(c, k) + (a,))
 
@@ -84,7 +85,80 @@ def tidecaller():
         ('vial', (-5, 11, -4), (-3, 15, -2), (90, 220, 255), None, None, 0, 0, None, None)]
     return build('tidecaller', skin, extras)
 
-CHARS = {'tidecaller': tidecaller}
+def tidecaller2():
+    """Sea-priest: hooded coat built the layered way (long coat shell, two sleeve shells, boot shell with cut rows, cape, big shell pauldrons, coral spikes). Original design; construction technique studied from how armour sets are layered."""
+    import gacha_art as A
+    pal = ((30, 120, 150), (22, 40, 82), (232, 240, 246), (170, 224, 240), (80, 230, 255))
+    skin = A.skin('sr', 1, out='tidecaller', pal=pal, hood=False, acc=(255, 214, 120))
+    NAVY, NAVY_D, TEAL, PEARL, CORAL, GOLD, ROPE = (22, 40, 82), (14, 26, 56), (30, 120, 150), (232, 240, 246), (240, 120, 110), (236, 196, 90), (150, 120, 80)
+    CUT = 'CUT'
+    def hood(f, i, j, fw, fh):
+        if f == 'front':
+            if 1 <= i <= fw - 2 and 2 <= j <= fh - 2: return CUT                     # face window
+            if j == 1 and 1 <= i <= fw - 2: return PEARL                              # pearl brow band
+        if f in ('right', 'left') and j >= 3 and i >= fw - 3: return CUT              # open cheeks
+        if j == fh - 1 and f != 'top': return PEARL
+        return None
+    def coat(f, i, j, fw, fh):
+        if f == 'front' and i in (fw // 2 - 1, fw // 2) and j >= 7: return CUT        # open front slit
+        if f == 'front' and i in (fw // 2 - 2, fw // 2 + 1) and j >= 7: return PEARL   # slit trim
+        if j >= fh - 3 and (i * 7 + j * 3) % 5 < 2 and j >= fh - 2: return CUT          # ragged hem
+        if j == fh - 3: return PEARL
+        if (i + j) % 6 == 0 and f in ('front', 'back'): return TEAL
+        return None
+    def coat2(f, i, j, fw, fh):
+        if j == 0: return PEARL
+        if f == 'front' and (i == 0 or i == fw - 1): return PEARL
+        return None
+    def sleeve(f, i, j, fw, fh):
+        if j == fh - 1 or j == fh - 6: return PEARL
+        if j > fh - 6 and j < fh - 1: return TEAL if (i + j) % 3 else None
+        return None
+    def cuff(f, i, j, fw, fh): return PEARL if j == fh - 1 else (TEAL if (i + j) % 4 == 0 else None)
+    def boot(f, i, j, fw, fh):
+        if j < fh - 5: return CUT
+        if j == fh - 5: return PEARL
+        if j == fh - 1: return (20, 24, 40)
+        return None
+    def scale(f, i, j, fw, fh): return (200, 236, 250) if (i + j) % 2 == 0 else (120, 190, 220)
+    def cape(f, i, j, fw, fh):
+        if j >= fh - 4 and (i * 5 + j) % 3 == 0: return CUT                           # fin-cut hem
+        if f in ('front', 'back') and i % 3 == 1: return TEAL
+        if j == 0: return PEARL
+        return None
+    def spike(f, i, j, fw, fh): return CORAL if j < fh - 1 else (255, 200, 190)
+    def shell(f, i, j, fw, fh): return PEARL if (i + j) % 3 else (255, 206, 196)
+    def rope(f, i, j, fw, fh): return PEARL if (i % 4 == 2 and f == 'front') else None
+    E = lambda n, f, t, c, pat, trim=None, hang=0, inf=0, rot=None, org=None: (n, f, t, c, pat, trim, hang, inf, rot, org)
+    extras = [
+        E('hood', (-4, 24, -4), (4, 32, 4), NAVY, hood, None, 0, 0.35),
+        E('hood_flap', (-3.5, 17, 3.6), (3.5, 29, 5.6), NAVY, coat2, PEARL, 0, 0, (7, 0, 0), (0, 29, 4)),
+        E('hood_peak', (-2.5, 32.5, 0), (2.5, 37.5, 5), NAVY_D, None, PEARL, 0, 0, (-24, 0, 0), (0, 33, 1)),
+        E('spike_c', (-0.5, 33, -2), (0.5, 38, -1), CORAL, spike, None, 0, 0, (-14, 0, 0), (0, 33, -2)),
+        E('spike_l', (3, 31.5, -1), (4, 36.5, 0), CORAL, spike, None, 0, 0, (0, 0, -28), (3.5, 32, -0.5)),
+        E('spike_r', (-4, 31.5, -1), (-3, 36.5, 0), CORAL, spike, None, 0, 0, (0, 0, 28), (-3.5, 32, -0.5)),
+        E('coat_long', (-4, 6, -2), (4, 24, 2), NAVY, coat, None, 0, 1.0),
+        E('coat_chest', (-4, 12, -2), (4, 24, 2), TEAL, coat2, None, 0, 0.75),
+        E('rope_belt', (-4, 14, -2), (4, 15, 2), ROPE, rope, None, 0, 1.15),
+        E('conch', (3, 11, -4), (6, 15, -2), PEARL, shell, None, 0, 0, (0, 0, 10), (4.5, 13, -3)),
+        E('sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, sleeve, None, 0, 0.9),
+        E('sleeve_r2', (-8, 12, -2), (-4, 24, 2), TEAL, sleeve, None, 0, 0.5),
+        E('cuff_r', (-9, 12, -3), (-3, 16, 3), NAVY_D, cuff, None, 0, 0),
+        E('sleeve_l', (4, 12, -2), (8, 24, 2), NAVY, sleeve, None, 0, 0.9),
+        E('sleeve_l2', (4, 12, -2), (8, 24, 2), TEAL, sleeve, None, 0, 0.5),
+        E('cuff_l', (3, 12, -3), (9, 16, 3), NAVY_D, cuff, None, 0, 0),
+        E('pauldron_r', (-10, 22, -3), (-4, 26, 3), (150, 210, 235), scale, PEARL, 0, 0, (0, 0, 12), (-7, 24, 0)),
+        E('pauldron_l', (4, 22, -3), (10, 26, 3), (150, 210, 235), scale, PEARL, 0, 0, (0, 0, -12), (7, 24, 0)),
+        E('shoulder_spike_r', (-8.5, 26, -1), (-6.5, 29.5, 1), CORAL, spike, None, 0, 0, (0, 0, 12), (-7, 26, 0)),
+        E('shoulder_spike_l', (6.5, 26, -1), (8.5, 29.5, 1), CORAL, spike, None, 0, 0, (0, 0, -12), (7, 26, 0)),
+        E('leg_r', (-4, 0, -2), (0, 12, 2), NAVY, None, None, 0, 0.3),
+        E('boot_r', (-4, 0, -2), (0, 12, 2), NAVY_D, boot, None, 0, 0.8),
+        E('leg_l', (0, 0, -2), (4, 12, 2), NAVY, None, None, 0, 0.3),
+        E('boot_l', (0, 0, -2), (4, 12, 2), NAVY_D, boot, None, 0, 0.8),
+        E('cape', (-5, 3, 3), (5, 24, 4), NAVY, cape, PEARL, 0, 0, (-6, 0, 0), (0, 24, 3))]
+    return build('tidecaller', skin, extras)
+
+CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2}
 if __name__ == '__main__':
     out = os.path.join(HERE, 'gacha'); os.makedirs(out, exist_ok=True)
     for n in sys.argv[1:]:
