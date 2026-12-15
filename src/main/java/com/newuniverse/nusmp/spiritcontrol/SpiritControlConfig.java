@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class SpiritControlConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue CONTROL, COMBAT, SALAMANDER, SYLPH, UNDINE, GNOME, LIGHT, DARK, SPACE, LORD;
+    public static final ModConfigSpec.BooleanValue BOOST, CONTROL, COMBAT, SALAMANDER, SYLPH, UNDINE, GNOME, LIGHT, DARK, SPACE, LORD;
     public static final ModConfigSpec.DoubleValue USER_SHARE, DAMAGE_SCALE, MAX_DAMAGE, UNIT_PERCENT, USER_FLOOR, RANGE_SCALE, RESERVE, MANA_BASE, MANA_PER_TRUST, REGEN_BASE, REGEN_PER_TRUST;
     public static final ModConfigSpec.IntValue DECISION_TICKS, CAST_GAP, SERVER_CASTS_PER_SECOND, DECISIONS_PER_TICK, IDLE_SCAN_TICKS, TARGET_CAP, ASK_GAP, FIGHT_WINDOW;
 
@@ -44,6 +44,7 @@ public final class SpiritControlConfig {
         FIGHT_WINDOW = b.comment("Ticks after the owner hit or was hit by a mob during which the spirit searches every decision.").defineInRange("fightWindowTicks", 200, 20, 1200);
         TARGET_CAP = b.comment("Most candidates looked at in one target search.").defineInRange("targetCap", 12, 1, 32);
         RANGE_SCALE = b.comment("Multiplies the range of every spell (the search radius follows).").defineInRange("rangeScale", 1.0, 0.25, 2.0);
+        BOOST = b.comment("Spirits update 6.2.0: spirit casts hit up to +60 % harder and recast up to 30 % sooner with full trust, the Spirit of Light beam and the Spirit Dive spell share are stronger (Djinn level). false = the old numbers.").define("spiritBoost", true);
         DAMAGE_SCALE = b.comment("Multiplies the damage of every combat spell.").defineInRange("damageScale", 1.0, 0.0, 5.0);
         MAX_DAMAGE = b.comment("The most damage one cast may deal, whatever the scaling.").defineInRange("maxDamagePerCast", 60.0, 1.0, 1000.0);
         RESERVE = b.comment("Percent of the owner's maximum magicule the spirit never spends: below this the spirit waits (it never empties the owner).").defineInRange("userReservePercent", 10.0, 0.0, 50.0);
@@ -76,6 +77,7 @@ public final class SpiritControlConfig {
     public static int targetCap() { return get(TARGET_CAP); }
     public static int askGap() { return get(ASK_GAP); }
     public static double rangeScale() { return get(RANGE_SCALE); }
+    public static boolean boost() { return get(BOOST); }
     public static double damageScale() { return get(DAMAGE_SCALE); }
     public static float maxDamage() { return get(MAX_DAMAGE).floatValue(); }
     public static double unitPercent() { return get(UNIT_PERCENT); }

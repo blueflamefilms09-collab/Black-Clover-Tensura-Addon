@@ -93,7 +93,8 @@ public final class ArmourState {
         ArmourPolicy.Entry e = ArmourPolicy.get().entry(h.magic());
         if (e == null) return 1f;
         ArmourPolicy.Bonus b = h.form() ? e.formBonus() : e.bonus();
-        return ArmourRules.spellBoost(ArmourRules.scaled(b.attack(), stage(caster), ArmourConfig.bonusScale()));
+        float atk = ArmourRules.scaled(b.attack(), stage(caster), ArmourConfig.bonusScale());
+        return h.form() && SpiritDivePieces.elementOf(h.magic()) != null && com.newuniverse.nusmp.spiritcontrol.SpiritControlConfig.boost() ? com.newuniverse.nusmp.spiritcontrol.SpiritBoostRules.diveSpellBoost(atk) : ArmourRules.spellBoost(atk);
     }
 
     // ------------------------------------------------------------------ putting it on and off

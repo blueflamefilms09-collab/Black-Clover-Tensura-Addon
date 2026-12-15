@@ -279,6 +279,7 @@ public final class SpiritLight {
         }
         int[] pick = SpiritLightRules.pierce(along, n, SpiritLightRules.beamPierce(pw));
         float raw = SpiritLightRules.beamRaw(pw, SpiritLightConfig.beamDamageScale());
+        if (com.newuniverse.nusmp.spiritcontrol.SpiritControlConfig.boost()) raw = com.newuniverse.nusmp.spiritcontrol.SpiritBoostRules.beamRaw(raw, pw);
         int hits = 0;
         for (int idx : pick) if (LightSpiritBridge.hit(p, found.get(idx), raw)) hits++;
         return hits;

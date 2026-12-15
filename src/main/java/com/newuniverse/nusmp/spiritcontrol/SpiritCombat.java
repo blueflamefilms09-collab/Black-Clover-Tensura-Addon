@@ -155,13 +155,13 @@ public final class SpiritCombat {
         if (!casts.tryAcquire(now)) return;                                    // the whole server's ceiling this second
         SpiritSpellDef spell = spells.get(pick.index());
         double userFill = p.isCreative() || max <= 0 ? 1.0 : Math.min(1.0, have / max);
-        double power = CombatRules.powerMult(trust, mana.fill(), userFill);
+        double power = CombatRules.powerMult(trust, mana.fill(), userFill) * (SpiritControlConfig.boost() ? SpiritBoostRules.damage(trust) : 1.0);
         mana.spend(ManaSplit.spiritUnits(spell.units(), share));
         if (ex != null && userCost[pick.index()] > 0) {
             ex.setMagicule(Math.max(0.0, ex.getMagicule() - userCost[pick.index()]));
             ex.markDirty();
         }
-        ready[pick.index()] = now + spell.cooldownTicks();
+        ready[pick.index()] = now + (SpiritControlConfig.boost() ? SpiritBoostRules.cooldown(spell.cooldownTicks(), trust) : spell.cooldownTicks());
         f.nextCastAt = now + SpiritControlConfig.castGap();
         apply(p, h, spell, target, power);
     }

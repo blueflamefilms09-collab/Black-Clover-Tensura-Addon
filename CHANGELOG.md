@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.2.0: spirits update (Spirit Control, Spirit of Light, Spirit Dive at Djinn level)
+NEW: `spiritBoost` setting (default on), `SpiritBoostRules`, test, `docs/spirits_boost.md`. Spirit casts +up to 60 % damage and -up to 30 % cooldown with trust; Light beam x1.5/x1.6 (cap 5 -> 8 raw); Spirit Dive lends 0.8 of its attack to spells.
+REPLACED: nothing (numbers only change while the setting is on). KEPT: everything else; `spiritBoost=false` restores the old numbers.
+Cost: multipliers only, no new entities/packets/scans. Caveat: numbers not playtested; caps (60 per cast, Light Magic caps, 24 casts/s) unchanged.
+
 ## 6.1.0: realm portals (witch and sea) rarer and End-portal-frame style
 
 **FIXED**: the Witches' Forest and Hidden Sea Temple tears spawned everywhere: new SERVER settings `realms.maxTears` (4), `realms.tearSpacing` (300 blocks) and `realms.tearRollMinutes` (30) replace the fixed 24 / 48 blocks / 3 minutes. **NEW look** (CLIENT `realm.frameStyle`, default on): a ring of 12 End-portal frames with Eyes, a 3x3 End-portal surface and a light column in the realm's colour; the crossed-plane rift that overlapped itself is kept behind `frameStyle = false`. Preview: docs/previews/realm_portals/now_vs_new.png (a schematic). **KEPT**: the Gate Sigil, entering, EP gates, the hard cap of 24. **Cost**: docs/realm_portals.md. **Not checked**: not seen in a game; the frames are drawn, not real blocks; the End portal shader may look different under some shader packs.
