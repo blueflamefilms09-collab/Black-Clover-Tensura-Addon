@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.8.1: fix the guard tests for the System screen and icons (6.7.0 to 6.8.0 build failures)
+FIXED: the System screen no longer draws before vanilla's blur (it overrides `renderBackground` with nothing and dims itself), the two new GUI classes are listed as fixed (not HUD) in `GuiMoveRegistry`, and the two new skill icons are listed as outside the repaint manifest. Nothing else changed.
+
 ## 6.8.0: the Portal to the Linked Worlds, the floating dungeon and the Dungeon Master Lich
 NEW: dimension `anime_multiverse:linked_worlds` (twilight sky, flat void, built on the Mega-Dungeon's pattern; display name Portal to the Linked Worlds), the floating island built layer by layer once (`LinkedIsland`: rounded cone, dark arena with a red magic circle, ruined pillars), `/multiverse linked enter|leave`, and the Dungeon Master Lich boss from the anime (900 HP; a 3000-point ward that absorbs hits and breaks for 15 s, taken for good by Skill Taker through the System Lady's Authority; waves of zombies, skeletons, ghouls and demons, at most 14 alive; Inferno bursts; below half health the island falls in 2 minutes; the dead go with it). Minions are base Tensura zombie, skeleton, ghoul, lesser and greater demon by id, with vanilla stand-ins (zombie, skeleton, husk, vex, wither skeleton) when Tensura is absent. REPLACED: nothing (the Mega-Dungeon keeps its id and its gateway). KEPT: everything. NOT DONE: a real portal block and structure (the command is the stand-in), TR Nightmares demons (ids not verifiable without the jar), the renamed gateway text, Tensura loot on the Lich (drops a Nether Star), the System Lady fight beats inside the boss. Not seen in a game; CI is the first compile.
 

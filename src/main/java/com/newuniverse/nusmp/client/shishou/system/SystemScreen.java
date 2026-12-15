@@ -43,6 +43,9 @@ public class SystemScreen extends Screen {
 
     private float t() { return (System.currentTimeMillis() - born) / 50f; }
 
+    /** No vanilla blur: the window draws its own dim backdrop in render (ScreenBlurGuardTest). */
+    @Override public void renderBackground(GuiGraphics g, int mx, int my, float partial) { }
+
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         renderTransparentBackground(g);
