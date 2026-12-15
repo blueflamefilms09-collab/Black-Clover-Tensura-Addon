@@ -50,7 +50,7 @@ public class MirrorDoubleRenderer extends LivingEntityRenderer<MirrorDoubleEntit
     /** Mirrored left to right, at player scale. */
     @Override
     protected void scale(MirrorDoubleEntity e, PoseStack pose, float partial) {
-        pose.scale(-0.9375f, 0.9375f, 0.9375f);
+        pose.scale(e.isShadow() ? 0.9375f : -0.9375f, 0.9375f, 0.9375f);          // 6.5.0: a Shadow Clone is not mirrored
     }
 
     @Override
@@ -63,6 +63,7 @@ public class MirrorDoubleRenderer extends LivingEntityRenderer<MirrorDoubleEntit
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, MirrorDoubleEntity e, float limbSwing, float limbSwingAmount,
                            float partial, float age, float netHeadYaw, float headPitch) {
+            if (e.isShadow()) return;                                  // 6.5.0: no glass on a Shadow Clone
             float pulse = 0.5f + 0.5f * Mth.sin(age * 0.15f);
             int alpha = (int) (60 + 50 * pulse);
             int color = (alpha << 24) | 0xB89CFF;

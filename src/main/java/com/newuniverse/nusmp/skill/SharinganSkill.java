@@ -26,8 +26,8 @@ public class SharinganSkill extends NUSkill {
 
     static final SkillText TEXT = SkillText.of("sharingan", "Sharingan",
             "Unique. Torn from Kakashi's eye. USE THE TOGGLE BUTTON: it opens your eyes (red eyes on your face, night vision, a little speed and a chance to read and dodge a blow) and closes them again; it drains a little Aura and Magicules every second and shuts by itself when they run out. Modes: Sharingan Eyes (the same sight for 30 seconds without the toggle, 90 s rest), Read (shows your tomoe), 3-Tomoe Passive (at 3 tomoe, keeps a free 2-tomoe passive running), Take Their Eyes (then kill Kakashi or another Sharingan user to take an eye). It grows from 1 to 3 tomoe with mastery. Kill a named creature while mastered and it evolves into the Mangekyo Sharingan, which replaces this skill and keeps all of its modes.");
-    private static final String[] IDS = {"eyes", "read", "passive", "take"};
-    private static final String[] NAMES = {"Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes"};
+    private static final String[] IDS = {"eyes", "read", "passive", "take", "chidori", "shadow_clone", "genjutsu"};
+    private static final String[] NAMES = {"Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes", "Chidori", "Shadow Clone", "Genjutsu"};
     static final String TAKE = "anime_multiverse_sharingan_take", EYES = "anime_multiverse_sharingan_eyes", EYES_P2 = "anime_multiverse_sharingan_eyes_p2";
     static final String PASSIVE = "anime_multiverse_sharingan_passive";
     static final String UNTIL = "anime_multiverse_sharingan_until";
@@ -87,6 +87,7 @@ public class SharinganSkill extends NUSkill {
             tp.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
             tp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, false, false));
         }
+        if (e instanceof ServerPlayer sp && sp.tickCount % 20 == 10 && active(sp)) NarutoArts.sight(sp, stage(i, sp));       // 6.5.0: Dynamic Vision and Chakra Sight
         if (!NUConfig.SHARINGAN_TOMOE.get() || !(e instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !active(p) || p.isCreative()) return;
         var ex = TensuraStorages.getExistenceFrom(p);
         if (ex == null) return;
@@ -144,6 +145,7 @@ public class SharinganSkill extends NUSkill {
     static void press(ManasSkillInstance instance, LivingEntity entity, int sm, int cd) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
         int mode = sm;
+        if (Math.floorMod(mode, IDS.length) >= 4) { NarutoArts.press(instance, p, Math.floorMod(mode, IDS.length) - 4, 17 + Math.floorMod(mode, IDS.length) - 4); return; }       // 6.5.0: the Naruto arts
         if (Math.floorMod(mode, IDS.length) == 3) {
             if (!NUConfig.SHARINGAN_TOMOE.get() || stage(instance, p) < 3) { p.displayClientMessage(Component.literal("Master the Sharingan first.").withStyle(ChatFormatting.RED), true); return; }
             boolean on = !p.getPersistentData().getBoolean(TAKE);

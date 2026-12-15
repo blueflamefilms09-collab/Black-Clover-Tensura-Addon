@@ -53,6 +53,21 @@ public class MirrorDoubleEntity extends TamableAnimal {
         super(type, level);
     }
 
+    /** 6.5.0: the Shadow Clone (Naruto line) is a Real Double with this tail in its name: drawn as the owner (not mirrored, no glass), no rays, pops into smoke on any hit. */
+    public static final String SHADOW_TAG = " (Shadow Clone)";
+
+    public boolean isShadow() { var n = getCustomName(); return n != null && n.getString().endsWith(SHADOW_TAG); }
+
+    /** A Shadow Clone: sized like a double, but one hit ends it and it never casts. */
+    public void setupShadow(ServerPlayer owner, float power, int lifeTicks) {
+        setup(owner, power, lifeTicks);
+        setCustomName(owner.getName().copy().append(SHADOW_TAG));
+        goalSelector.removeAllGoals(g -> g instanceof SummonBrain.Caster);
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) hp.setBaseValue(1.0);
+        setHealth(1.0f);
+    }
+
     public static AttributeSupplier.Builder createAttributes() {
         return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20).add(Attributes.ATTACK_DAMAGE, 4)
                 .add(Attributes.MOVEMENT_SPEED, 0.33).add(Attributes.FOLLOW_RANGE, 32).add(Attributes.ARMOR, 2);
@@ -120,6 +135,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity t = getTarget();
+        if (isShadow()) return;
         if (--rayCooldown > 0 || t == null || !t.isAlive() || distanceToSqr(t) > 18 * 18 || !hasLineOfSight(t)) return;
         rayCooldown = 70;
         ray(t, 5f);
@@ -127,7 +143,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
 
     /** The owner cast a spell: the double casts it with them (a ray at the owner's target). */
     public void echo(@Nullable LivingEntity target) {
-        if (target == null || !target.isAlive() || target == getOwner() || distanceToSqr(target) > 24 * 24) return;
+        if (isShadow() || target == null || !target.isAlive() || target == getOwner() || distanceToSqr(target) > 24 * 24) return;
         ray(target, 4f);
     }
 
@@ -144,7 +160,10 @@ public class MirrorDoubleEntity extends TamableAnimal {
     /** Breaks into glass and is gone. */
     public void shatter() {
         if (isRemoved()) return;
-        if (level() instanceof ServerLevel sl) {
+        if (level() instanceof ServerLevel sl && isShadow()) {
+            VfxSpawn.send(sl, VfxShape.NARUTO_CLONE, position(), position(), 0xFFE8E8F0, 16, 1.0f);
+            sl.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4f, 1.8f);
+        } else if (level() instanceof ServerLevel sl) {
             VfxSpawn.send(sl, VfxShape.MIRROR_SHATTER, position().add(0, 1, 0), position().add(0, 2, 0), 0xFFC8B0FF, 24, 1.2f);
             sl.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1f, 1.1f);
         }

@@ -27,7 +27,7 @@ public final class MirrorDoubleGarbLayer extends RenderLayer<MirrorDoubleEntity,
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, MirrorDoubleEntity e, float limbSwing, float limbSwingAmount, float partial, float age,
                        float netHeadYaw, float headPitch) {
-        if (e.isInvisible()) return;
+        if (e.isInvisible() || e.isShadow()) return;
         PlayerModel<MirrorDoubleEntity> m = getParentModel();
         float t = e.tickCount + partial;
         SpatialArmourKit.pieceOn(pose, buffers, light, t, age, m.body, CHEST, 0f, 0f, 0f, -14f, VIOLET);

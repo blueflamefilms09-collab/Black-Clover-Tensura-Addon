@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.5.0: Chidori, Shadow Clone, Genjutsu, Dynamic Vision and Chakra Sight, Kamui space ripple
+NEW: `skill/NarutoArts` (3 modes on the Sharingan, Mangekyo and Kamui; 2 passives while the eyes are open), the Kamui ripple on the vortex and the way out, Shadow Clone as a variant of the Real Double entity (`isShadow`: not mirrored, one hit pops it into smoke), test, doc. REPLACED: nothing. KEPT: every older mode and the mirror double look. Cost and caveats in `docs/naruto_vfx.md`; not seen in a game; the Tensura Body Double was not read (no jar), the existing Real Double was reused.
+
 ## 6.4.3: fix KiBlastMathTest for the Naruto shapes (6.4.0 to 6.4.2 build failure)
 FIXED: the test pinned KI_TRAIL as the last shape; it now pins it right after MAGI_PHASE and before the three Naruto shapes. Code unchanged. KEPT: everything.
 
