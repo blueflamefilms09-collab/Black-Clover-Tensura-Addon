@@ -63,3 +63,30 @@ Bounded cost per cast: capped entities (no per-tick spawns), nearby-player parti
 * Trust level design (number of levels, how it is earned, decay or not).
 * UR / SUR exact skill counts.
 * Adept's set revised after the research: the plan is passives = toggled Tensura skills above plus Tidal Blood / Coral Skin / Wave Sight, actives kept (Wave Lash, Tidal Barrier, Riptide Dash, Maelstrom, Tsunami Call, Pearl Salvo).
+
+## Decisions made by Claude (owner said "you pick") - change any of these
+
+**Trust (reuses the mod's existing companion rapport system, `companion/CompanionRules`: rapport 0..99 with tiers stranger / acquaintance (3) / friend (10) / close (25), earned by gifts, one loved gift counts 5 up to 2 a day, a daily high five, hated gifts -1).** For followers it grows to 6 levels on the same 0..99 number:
+| Level | Rapport | Unlocks |
+| --- | --- | --- |
+| 1 Stranger | 0 | follower fights for you only while summoned |
+| 2 Acquaintance | 3 | follows, basic dialogue |
+| 3 Friend | 10 | uses its extras in fights, opens its pouch |
+| 4 Close | 25 | gifts you a copy of ONE extra skill |
+| 5 Bonded | 60 | gifts you a copy of its UNIQUE skill (and a second extra for SSR and above) |
+| 6 Sworn | 99 | gifts its ULTIMATE (SSS and above); shared boss-bar buff |
+* Earned by: loved gifts (daily cap), daily high five, fighting beside you (small, capped per day), finishing its personal task. 
+* Can drop: hated gift -1, hitting it -10 (floored at the level you reached, never below level 2 once Bonded), abandoning it without a word does NOT decay trust. No passive decay, so a long break never punishes a player.
+* Gifts are copies: the follower keeps its skill; each gift is given once per follower per player, decided and saved on the server, keyed by player UUID.
+
+**UR and SUR followers** (above SSS, each rank stronger):
+| Rank | Extras | Unique | Ultimate | Extra rule |
+| --- | --- | --- | --- | --- |
+| SR | 1 | 1 | 0 | |
+| SSR | 2 | 1 | 0 | |
+| SSSR | 2 | 1 | 1 | |
+| UR | 3 | 1 | 1 | unique gets +3 passives and +1 active; one signature "domain" active |
+| SUR | 4 | 2 | 2 | second unique, ultimate gains an awakened form at trust 6 |
+Every rank up also raises scaling (damage, radius, duration) by the rank multiplier in `SkillMath`.
+
+**TRNightmares:** the Modrinth file (1.4.2.5) is 1.19.2 Forge, already downloaded and readable for study. A CurseForge download is only worth it if CurseForge has a NEWER or 1.20+/NeoForge build; if you find one, send it, otherwise nothing more is needed.
