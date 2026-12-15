@@ -33,8 +33,8 @@ def paint(im, name, face, x, y, w, h, c, n=0, over=False, grad=0.0):
             if x + i < 0 or y + j < 0 or x + i >= rw or y + j >= rh: continue
             k = 1.0 + rnd.uniform(-n, n) / 255.0 * 4 + grad * (j / max(1, h - 1) - 0.5)
             im.putpixel((rx + x + i, ry + y + j), sh(c, k) + (255,))
-def skin(p, role):
-    robe, dark, trim, hair, eye = RAR[p]; acc = ROLE_ACCENT[role]
+def skin(p, role, out=None, pal=None, hood=True, acc=None):
+    robe, dark, trim, hair, eye = pal or RAR[p]; acc = acc or ROLE_ACCENT[role]
     steel, steel_d = (170, 178, 192), (112, 120, 138)
     im = Image.new('RGBA', (64, 64), (0, 0, 0, 0))
     # ---- head base: skin all round, then a full head of hair (top, back, both sides' back half, fringe with bangs and side locks)
@@ -61,7 +61,7 @@ def skin(p, role):
         for f in ('right', 'left'): paint(im, 'head', f, 0, 0, 5, 4, hair, 8, True)
         for x in (0, 2, 4, 6): paint(im, 'head', 'front', x, 1, 1, 1, hair, 8, True)
         for f in ('right', 'left', 'back', 'front'): paint(im, 'head', f, 0, 2, 8, 1, acc, 3, True)
-    elif role == 1:  # mage: hood and a brimmed look
+    elif role == 1 and hood:  # mage: hood and a brimmed look
         for f in ('top', 'right', 'left', 'back'): paint(im, 'head', f, 0, 0, 8, 8, robe, 5, True)
         paint(im, 'head', 'front', 0, 0, 8, 2, robe, 5, True); paint(im, 'head', 'front', 0, 2, 1, 5, robe, 5, True); paint(im, 'head', 'front', 7, 2, 1, 5, robe, 5, True); paint(im, 'head', 'front', 0, 1, 8, 1, trim, 0, True)
     elif role == 2:  # archer: low hood, scarf
@@ -129,8 +129,10 @@ def skin(p, role):
         for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 8, 4, 2, sh(dark, 0.9), 3, True)               # folded boot tops
         if role == 3:
             for f in ('front', 'back', 'left', 'right'): paint(im, nm, f, 0, 0, 4, 7, steel_d, 4, True); paint(im, nm, f, 0, 4, 4, 1, steel, 0, True)   # greaves
-    im.save(BASE + '/entity/gacha/%s_%d.png' % (p, role))
-for p in RAR:
+    im.save(BASE + '/entity/gacha/%s.png' % (out or '%s_%d' % (p, role)))
+    return im
+if __name__ == "__main__":
+  for p in RAR:
     for r in range(5): skin(p, r)
 # icon: a gold gacha capsule with a violet swirl
 ic = Image.new('RGBA', (32, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(ic)
