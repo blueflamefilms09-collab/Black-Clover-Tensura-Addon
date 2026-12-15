@@ -36,6 +36,9 @@ WS = chk(["HHHHH", ".....", ".....", ".....", "....."], 5, 5)
 WT = chk(["HHHHHHH", "HHEEHHH", "HEEEEFH", "HHEEHEH", "HHHHEHH"], 7, 5)
 WF2 = chk(["HHEHHHH", "FHFHH..", "FHH....", "H......", "......."], 7, 5)
 LEG = cv(t7.LEG); BO_F = cv(t7.BO_F); BO_S = cv(t7.BO_S)
+cor = lambda rows: [''.join({'K': 'H', 'J': 'H', 'Q': 'F', 'D': 'E'}.get(c, c) for c in r) for r in rows]
+CH_F, CH_B, CH_S = cor(CH_F), cor(CH_B), cor(CH_S)
+SL_F = cor(SL_F[:4]) + SL_F[4:]; SL_S = cor(SL_S[:4]) + SL_S[4:]
 mk = lambda f, b, s: {'front': f, 'back': b, 'right': s, 'left': s}
 C.HAND.update({
  'x9_brim': dict({'top': BRIM}, **{f: ["QJJJJJJJJJJJJJJQ"] for f in F4}),
