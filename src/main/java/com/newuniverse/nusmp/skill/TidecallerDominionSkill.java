@@ -174,13 +174,13 @@ public class TidecallerDominionSkill extends NUSkill {
     }
 
     /** Maelstrom: a whirlpool where you look: foes within 5 blocks are dragged to its centre, hurt and soaked. */
-    private static boolean maelstrom(ManasSkillInstance i, ServerPlayer p, boolean mastered) {
+    private static boolean maelstrom(ManasSkillInstance instance, ServerPlayer p, boolean mastered) {
         Vec3 centre = DMUtil.lookPoint(p, TidecallerRules.range(TidecallerRules.MAELSTROM, mastered));
         double d = dmg(TidecallerRules.MAELSTROM, mastered);
         int n = 0;
         for (LivingEntity foe : SkillTargets.foes(p, centre, 5.0)) {
             if (n++ >= TidecallerRules.MAX_HITS) break;
-            SkillDamage.hit(p, foe, d, masteryFrac(i), SkillDamage.Kind.MAGIC, i);
+            SkillDamage.hit(p, foe, d, masteryFrac(instance), SkillDamage.Kind.MAGIC, instance);
             Vec3 pull = centre.subtract(foe.position());
             if (pull.lengthSqr() > 0.04) shove(foe, pull.normalize(), 0.6, 0.1);
             soak(foe, 60);
@@ -191,7 +191,7 @@ public class TidecallerDominionSkill extends NUSkill {
     }
 
     /** Tsunami Call: a wall of water sweeps forward from you, hitting everything in a lane 5 blocks wide and throwing it ahead. */
-    private static boolean tsunami(ManasSkillInstance i, ServerPlayer p, boolean mastered) {
+    private static boolean tsunami(ManasSkillInstance instance, ServerPlayer p, boolean mastered) {
         Vec3 look = p.getViewVector(1f);
         Vec3 flat = new Vec3(look.x, 0, look.z);
         if (flat.lengthSqr() < 1e-4) flat = new Vec3(0, 0, 1);
@@ -201,7 +201,7 @@ public class TidecallerDominionSkill extends NUSkill {
         int n = 0;
         for (LivingEntity foe : SkillTargets.foesAlong(p, start, end, 2.5)) {
             if (n++ >= TidecallerRules.MAX_HITS) break;
-            SkillDamage.hit(p, foe, d, masteryFrac(i), SkillDamage.Kind.MAGIC, i);
+            SkillDamage.hit(p, foe, d, masteryFrac(instance), SkillDamage.Kind.MAGIC, instance);
             shove(foe, flat, 1.0, 0.35);
             soak(foe, 60);
         }
@@ -211,7 +211,7 @@ public class TidecallerDominionSkill extends NUSkill {
     }
 
     /** Pearl Salvo: up to four pearls fly from your hand at the nearest foes you can see. */
-    private static boolean salvo(ManasSkillInstance i, ServerPlayer p, boolean mastered) {
+    private static boolean salvo(ManasSkillInstance instance, ServerPlayer p, boolean mastered) {
         double d = dmg(TidecallerRules.SALVO, mastered);
         Vec3 hand = p.getEyePosition().add(p.getViewVector(1f).scale(0.6)).add(0, -0.3, 0);
         List<LivingEntity> foes = SkillTargets.foes(p, p.position(), TidecallerRules.range(TidecallerRules.SALVO, mastered));
@@ -219,7 +219,7 @@ public class TidecallerDominionSkill extends NUSkill {
         for (LivingEntity foe : foes) {
             if (sent >= TidecallerRules.MAX_PACKETS - 1) break;
             if (!p.hasLineOfSight(foe)) continue;
-            SkillDamage.hit(p, foe, d, masteryFrac(i), SkillDamage.Kind.MAGIC, i);
+            SkillDamage.hit(p, foe, d, masteryFrac(instance), SkillDamage.Kind.MAGIC, instance);
             fx(p.serverLevel(), VfxShape.WAVE_PEARL, hand, foe.getBoundingBox().getCenter(), 10, 1.0f);
             sent++;
         }

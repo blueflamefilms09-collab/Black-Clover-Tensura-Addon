@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.15.1: Adept guard test
+FIXED: `GuideP1SourceScanTest` wants every `SkillDamage.hit` call to pass a parameter named `instance`; the three Dominion moves (Maelstrom, Tsunami Call, Pearl Salvo) named it `i`. Renamed only; no game change.
+
 ## 6.15.0: the Wavecaller Adept's skill set
 NEW: skill `pearl_ward` (Extra): pearls rise round you and harden into a ward: absorption hearts (10, 16 mastered), a short Resistance and Regeneration, orbiting-pearls effect for ten seconds.
 NEW: skill `tidecallers_dominion` (Unique), the Veldanava shape: ONE Tensura toggle wakes five passives together (once a second, at most 8 foes touched): Tidal Blood (Regeneration), Sea's Embrace (Water Breathing, Dolphin's Grace in water), Coral Skin (Resistance), Wave Reading (Night Vision, Glowing on foes within 16 blocks), Undertow Aura (Slowness on foes within 6). The mode wheel holds six actives: Wave Lash (the 6.14.0 whip), Tidal Barrier (absorption shell, Resistance, shoves foes off), Riptide Dash (surge along your look, soaks foes in the way, no fall damage), Maelstrom (whirlpool where you look: pulls, hurts and soaks foes within 5), Tsunami Call (a wall of water sweeping 14 blocks forward, 5 wide), Pearl Salvo (pearls at up to four visible foes, refuses before paying when none).
