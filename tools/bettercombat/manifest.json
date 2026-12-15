@@ -856,11 +856,6 @@
       "profile": "hammer",
       "source": "relic"
     },
-    "sage_forge_hammer": {
-      "class": "hammer",
-      "profile": "hammer",
-      "source": "relic"
-    },
     "ilmare_gin_the_starlight_silver": {
       "class": "katana",
       "profile": "katana",
@@ -1159,6 +1154,11 @@
     "ruyi_power_pole": {
       "class": "staff",
       "profile": "staff",
+      "source": "relic"
+    },
+    "sage_forge_hammer": {
+      "class": "hammer",
+      "profile": "hammer",
       "source": "relic"
     },
     "sanguine_wardens_cleaver": {
@@ -1555,6 +1555,11 @@
       "class": "longsword",
       "profile": "longsword",
       "source": "relic"
+    },
+    "wavecaller_staff": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
     },
     "weapon_of_resurgence": {
       "class": "longsword",

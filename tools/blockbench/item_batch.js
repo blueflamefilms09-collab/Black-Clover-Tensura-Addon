@@ -11,14 +11,14 @@ const { chromium } = require('playwright'); const fs = require('fs'), path = req
   for (const n of names) {
     try {
       const m = JSON.parse(fs.readFileSync(`${root}/models/item/${n}.json`)); const t = Object.values(m.textures || {})[0];
-      const tp = `${root}/textures/${t.replace('irons_spellbooks:', '')}.png`; const td = 'data:image/png;base64,' + fs.readFileSync(tp).toString('base64');
+      const tp = `${root}/textures/${t.replace(/^[a-z_]+:/, '')}.png`; const td = 'data:image/png;base64,' + fs.readFileSync(tp).toString('base64');
       const info = await pg.evaluate(async ([m, td]) => { Codecs.java_block.load(m, { name: 'x.json', path: '' }); new Texture({ name: 'x.png' }).fromDataURL(td).add(false); await new Promise(r => setTimeout(r, 1000));
         Cube.all.forEach(c => c.applyTexture && c.applyTexture(Texture.all[Texture.all.length - 1], true)); return Cube.all.length; }, [m, td]);
       await pg.waitForTimeout(1200);
       for (const [k, [az, el]] of Object.entries({ three: [-35, 18], front: [0, 0] })) {
-        await pg.evaluate(([az, el]) => { const p = Preview.selected; p.setProjectionMode(false); const d = 34, ty = 8, r = Math.PI / 180;
+        await pg.evaluate(([az, el, DIST]) => { const p = Preview.selected; p.setProjectionMode(false); const d = DIST, ty = 8, r = Math.PI / 180;
           p.camPers.position.set(Math.sin(az * r) * Math.cos(el * r) * -d, ty + Math.sin(el * r) * d, -Math.cos(az * r) * Math.cos(el * r) * d);
-          p.controls.target.set(0, ty, 0); p.camPers.lookAt(0, ty, 0); p.controls.update(); p.render(); }, [az, el]);
+          p.controls.target.set(0, ty, 0); p.camPers.lookAt(0, ty, 0); p.controls.update(); p.render(); }, [az, el, +(process.env.DIST || 34)]);
         await pg.waitForTimeout(400); await pg.screenshot({ path: `${outDir}/item_${n}_${k}.png`, clip });
       }
       console.log(n, info, 'cubes'); await pg.evaluate(() => { Project.close ? Project.close(true) : 0; });

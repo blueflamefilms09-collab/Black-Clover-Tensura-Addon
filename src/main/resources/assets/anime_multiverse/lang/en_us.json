@@ -21053,5 +21053,7 @@
   "anime_multiverse.skill.mode.unlimited_gacha.roll": "Roll",
   "anime_multiverse.skill.mode.unlimited_gacha.summon": "Summon",
   "anime_multiverse.skill.mode.unlimited_gacha.collection": "Collection",
-  "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall"
+  "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall",
+  "item.anime_multiverse.wavecaller_staff": "Wavecaller Staff",
+  "item.anime_multiverse.wavecaller_staff.desc": "A trident-headed staff of the Wavecaller Adept. Its gold tines drink stray mana from the tide."
 }

@@ -755,6 +755,9 @@
     "valkyrie_drill_lance": {
       "class": "spear"
     },
+    "wavecaller_staff": {
+      "class": "staff"
+    },
     "wisp_staff": {
       "class": "staff"
     },

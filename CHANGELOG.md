@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.13.0: the Wavecaller Staff
+NEW: item `wavecaller_staff`, the Wavecaller Adept's trident-headed caster's staff: iron-tier melee staff (damage from WeaponGrades, grade 2), a real 3D in-hand model made as 18 cubes (navy shaft, coral grip wrap, gold trident head, teal gems; built for Blockbench by `tools/blockbench/gen_wavecaller_staff.py`, judged by opening it in Blockbench), a 32x32 painted texture, Tensura engravings (elemental_boost 2, magic_weapon 1, magicule_absorption 1, swift 1), a Better Combat file (`bettercombat:staff`, two-handed, +0.75 reach), lang, creative tab.
+REPLACED: nothing. KEPT: everything.
+COST: none at runtime (a plain sword-class item: no tick work, no packets, no state); 18 cubes (about 108 quads) drawn only for the held or dropped item.
+CAVEATS: not seen in a running game, so the hand pose (display transforms copied from the vanilla handheld values) may need nudging; the model is script-written Blockbench-style JSON, not hand-modelled in the app; no recipe (it is meant to come from the Unlimited Gacha later); the follower does not hold it yet.
+
 ## 6.12.0: the Wavecaller Adept gets her approved 3D look
 NEW: a data-driven 3D character model for gacha followers: `assets/anime_multiverse/gacha_models/<name>.json` (exported from the approved Blockbench project by `tools/blockbench/export_game_model.py`) is built into a humanoid model by `client/gacha/CubeModelLoader` (every cube hangs on one of the seven vanilla bones, so walking, arm swing and head turn are vanilla). First user: the Wavecaller Adept (card id `tidecaller` is kept so saved collections still load): wide-brim hat with a Poseidon trident, coral shoulder pad and collar, navy robe with gold trim, bordered teal ribbon, open skirt halves that flare over black boots, teal leggings. 27 cubes on one 128x128 texture, all pixels hand-drawn for this mod.
 CHANGED: the card shown as "Tidecaller Adept" is now "Wavecaller Adept" (display name only).

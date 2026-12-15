@@ -48,6 +48,7 @@ public final class WeaponEngravings {
             Map.entry("licht_destroyer_sword", List.of(e("holy_weapon", 2), e("barrier_piercing", 1))),
             Map.entry("rimeheart_runeblade", List.of(e("elemental_boost", 2), e("magicule_absorption", 1))), // a cryo mana lattice
             Map.entry("otherworld_trident", List.of(e("soul_eater", 1), e("elemental_boost", 1))),          // Zagred's otherworld weapon
+            Map.entry("wavecaller_staff", List.of(e("elemental_boost", 2), e("magic_weapon", 1), e("magicule_absorption", 1), e("swift", 1))),   // 6.13.0: a tide-bound casting staff
             Map.entry("magic_tool_sword", List.of(e("magic_weapon", 1))),                                   // mana-forged tools
             Map.entry("magic_tool_spear", List.of(e("magic_weapon", 1))),
             Map.entry("magic_tool_bow", List.of(e("magic_weapon", 1))),
