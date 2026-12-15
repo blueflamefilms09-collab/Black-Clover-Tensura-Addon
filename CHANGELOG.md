@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.2.2: Witches' Forest tears only in dark forest and swamp biomes
+NEW: server setting `witchBiomesOnly` (default on): natural witch tears open only in dark forest, swamp, mangrove swamp. REPLACED: the any-forest rule (`false` restores it). KEPT: sea tears (any ocean), caps from 6.1.0. Cost: one biome check per player roll (every 30 min). Not seen in a game.
+
 ## 6.2.1: fix the realm portal light column to use SafeAdditive (6.1.0 build failure)
 FIXED: `RealmFramePortal` built `RenderType.lightning()` directly; it now goes through `client/SafeAdditive.lightning()`. KEPT: everything.
 

@@ -183,7 +183,7 @@ public final class RealmService {
             if (now - last < RealmConfig.get(RealmConfig.TEAR_ROLL_MINUTES) * 1200L) continue;      // 6.1.0: the gap is a setting (30 min by default)
             LAST_ATTEMPT.put(p.getUUID(), now);
             var biome = ow.getBiome(p.blockPosition());
-            Realm r = RealmRules.realmFor(biome.is(BiomeTags.IS_FOREST), biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_DEEP_OCEAN), p.getRandom().nextDouble());
+            Realm r = RealmRules.realmFor((RealmConfig.get(RealmConfig.WITCH_BIOMES_ONLY) ? (biome.is(net.minecraft.world.level.biome.Biomes.DARK_FOREST) || biome.is(net.minecraft.world.level.biome.Biomes.SWAMP) || biome.is(net.minecraft.world.level.biome.Biomes.MANGROVE_SWAMP)) : biome.is(BiomeTags.IS_FOREST)), biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_DEEP_OCEAN), p.getRandom().nextDouble());
             if (r == null) continue;
             int nearby = 0;
             double sp2 = (double) RealmConfig.get(RealmConfig.TEAR_SPACING) * RealmConfig.get(RealmConfig.TEAR_SPACING);      // 6.1.0: far apart (300 blocks by default)
