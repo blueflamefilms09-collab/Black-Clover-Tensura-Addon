@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.10.0: the Portal to the Linked Worlds block
+NEW: block and item `anime_multiverse:linked_portal` (no collision, indestructible, glowing violet swirl; a `GateBlock`): walking into it enters the Linked Worlds through the server entry (30 s cooldown, island built first, Lich stands up), inside it takes you back. Placed by hand (creative or an operator) for now. REPLACED (owner asked): the display names of the Labyrinth Gate block and of the `mega_dungeon` dimension now read "Portal to the Linked Worlds ..."; their ids, structures and saves are unchanged. KEPT: `/multiverse linked enter|leave`. NOT DONE: a recipe or a natural structure for the portal, a different look for the old gateway arch. Not seen in a game.
+
 ## 6.9.0: the System Lady's voice
 NEW: 14 spoken lines in the library voice Raven (ElevenLabs eleven_v4, one take each, 382 credits), a separate voice set (`lady_<key>`, role `lady`, `sounds/voice/lady/`, 361 KB) built by `tools/audio/system_lady_voice_convert.py`, `SystemLadyVoice` (server says a line to the wielder only, through the voice limiter), wired to the 7 story beats plus the farewell, dissolve and end, Potential Release, Authority, Consolidation (scrapping), Dimension Jump and opening the System screen. Heavensight has a line but no cast yet. REPLACED: nothing. KEPT: the Teacher's 41 lines and their pipeline. I cannot listen to audio: the takes are unheard.
 

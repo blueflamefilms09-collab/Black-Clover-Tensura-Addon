@@ -41,6 +41,12 @@ public final class GateRegistry {
     public static final DeferredItem<BlockItem> LABYRINTH_GATE_ITEM = NUItems.ITEMS.register("labyrinth_gate", () -> new BlockItem(LABYRINTH_GATE.get(), new Item.Properties().rarity(Rarity.EPIC)));
     public static final DeferredItem<BlockItem> LABYRINTH_EXIT_ITEM = NUItems.ITEMS.register("labyrinth_exit", () -> new BlockItem(LABYRINTH_EXIT.get(), new Item.Properties().rarity(Rarity.EPIC)));
 
+    /** 6.9.0: the Portal to the Linked Worlds (the floating dungeon island and the Dungeon Master); placed by hand or by a structure, never mined. */
+    public static final DeferredBlock<LinkedPortalBlock> LINKED_PORTAL = BLOCKS.register("linked_portal", () -> new LinkedPortalBlock(
+            BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).noCollission().noOcclusion().strength(-1.0F, 3600000.0F)
+                    .lightLevel(s -> 13).noLootTable().pushReaction(PushReaction.BLOCK).sound(SoundType.AMETHYST)));
+    public static final DeferredItem<BlockItem> LINKED_PORTAL_ITEM = NUItems.ITEMS.register("linked_portal", () -> new BlockItem(LINKED_PORTAL.get(), new Item.Properties().rarity(Rarity.EPIC)));
+
     public static void init(IEventBus modBus) {
         BLOCKS.register(modBus);
     }

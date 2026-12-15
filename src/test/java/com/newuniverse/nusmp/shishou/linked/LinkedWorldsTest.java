@@ -41,4 +41,14 @@ class LinkedWorldsTest {
         assertTrue(Files.exists(Path.of("src/main/resources/data/anime_multiverse/dimension/linked_worlds.json")));
         assertTrue(Files.exists(Path.of("src/main/resources/data/anime_multiverse/dimension_type/linked_worlds.json")));
     }
+
+    @Test void portalBlockHasItsFilesAndTravelsThroughTheServerEntry() throws Exception {
+        String r = "src/main/resources/assets/anime_multiverse/";
+        for (String f : new String[]{"blockstates/linked_portal.json", "models/block/linked_portal.json", "models/item/linked_portal.json", "textures/block/linked_portal.png"})
+            assertTrue(Files.exists(Path.of(r + f)), f);
+        String b = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/labyrinth/gate/LinkedPortalBlock.java"));
+        assertTrue(b.contains("LinkedWorlds.enter(p)") && b.contains("LinkedWorlds.leave(p)"));
+        assertFalse(b.contains("net.minecraft.client"));
+        assertTrue(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/labyrinth/gate/GateRegistry.java")).contains("\"linked_portal\""));
+    }
 }
