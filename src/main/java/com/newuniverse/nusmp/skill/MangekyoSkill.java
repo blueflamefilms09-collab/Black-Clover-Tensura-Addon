@@ -48,10 +48,10 @@ public class MangekyoSkill extends NUSkill {
     }
     @Override public boolean onHeld(ManasSkillInstance i, LivingEntity e, int heldTicks, int mode) { return true; }
     @Override public void onRelease(ManasSkillInstance i, LivingEntity e, int heldTicks, int keyNumber, int mode) { }
-    @Override public int getModes(ManasSkillInstance instance) { return 7; }
-    @Override public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), 7); }
-    @Override public String getModeId(ManasSkillInstance instance, int mode) { int m = Math.floorMod(mode, 7); return m < 3 ? "mangekyo." + new String[]{"phase", "snipe", "awaken"}[m] : "sharingan." + new String[]{"eyes", "read", "passive", "take"}[m - 3]; }
-    @Override public Component getModeName(ManasSkillInstance instance, int mode) { return SkillMsg.mode(getModeId(instance, mode), new String[]{"Kamui Phase (Right)", "Kamui Snipe (Left)", "Awaken Other Eye", "Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes"}[Math.floorMod(mode, 7)]); }
+    @Override public int getModes(ManasSkillInstance instance) { return 8; }
+    @Override public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), 8); }
+    @Override public String getModeId(ManasSkillInstance instance, int mode) { int m = Math.floorMod(mode, 8); if (m == 7) return "mangekyo.amaterasu"; return m < 3 ? "mangekyo." + new String[]{"phase", "snipe", "awaken"}[m] : "sharingan." + new String[]{"eyes", "read", "passive", "take"}[m - 3]; }
+    @Override public Component getModeName(ManasSkillInstance instance, int mode) { return SkillMsg.mode(getModeId(instance, mode), new String[]{"Kamui Phase (Right)", "Kamui Snipe (Left)", "Awaken Other Eye", "Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes", "Amaterasu"}[Math.floorMod(mode, 8)]); }
 
     static int bits(ServerPlayer p) { return p.getPersistentData().getInt(BITS); }
     static void say(ServerPlayer p, String m) { p.displayClientMessage(Component.literal(m).withStyle(ChatFormatting.DARK_PURPLE), true); }
@@ -60,7 +60,8 @@ public class MangekyoSkill extends NUSkill {
     @Override
     public void onPressed(ManasSkillInstance i, LivingEntity entity, int key, int mode) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
-        int m = Math.floorMod(mode, 7);
+        int m = Math.floorMod(mode, 8);
+        if (m == 7) { Amaterasu.cast(i, p, 7); return; }
         if (m >= 3) { SharinganSkill.press(i, p, m - 3, 3); return; }      // 5.82.0: the Sharingan's modes live on in the Mangekyo
         if (m == 2) {
             var d = p.getPersistentData();

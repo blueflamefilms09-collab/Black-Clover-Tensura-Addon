@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.3.0: Amaterasu, and the Sharingan face sync fix
+NEW: Amaterasu mode (Mangekyo, Kamui), `skill/Amaterasu`, test, `docs/amaterasu.md`. FIXED: the face state is sent from a player tick, on open/close, login and when a viewer starts tracking (not only from the skill tick). KEPT: everything else. Cost: see doc. Not seen in a game.
+
 ## 6.2.3: Sea Temple tears only in deep ocean biomes
 NEW: server setting `seaDeepOnly` (default on). REPLACED: the any-ocean rule (`false` restores it). KEPT: witch biomes, caps. Cost: one biome check per player roll. Not seen in a game.
 

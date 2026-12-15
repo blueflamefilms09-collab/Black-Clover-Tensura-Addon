@@ -64,12 +64,14 @@ public class SharinganSkill extends NUSkill {
     /** 5.82.0: the toggle of the whole Sharingan line (Sharingan, Mangekyo, Kamui) opens the eyes: the face, the sharpened sight and the chance to read a blow all run while it is ON. */
     static void eyesOn(ServerPlayer p) {
         p.getPersistentData().putLong(UNTIL, Long.MAX_VALUE / 2);
+        syncNow(p);
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
         p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
     }
 
     static void eyesOff(ServerPlayer p) {
         p.getPersistentData().putLong(UNTIL, 0L);
+        syncNow(p);
         p.removeEffect(MobEffects.NIGHT_VISION);
         p.displayClientMessage(Component.literal("Your eyes close.").withStyle(ChatFormatting.GRAY), true);
     }
@@ -113,6 +115,18 @@ public class SharinganSkill extends NUSkill {
         }
     }
 
+    /** 6.2.4: the face state without waiting for the skill's own tick: finds the line's skill and syncs (called when the eyes open or close and once a second from a player tick). */
+    static void syncNow(ServerPlayer p) {
+        if (!NUConfig.SHARINGAN_TOMOE.get()) return;
+        Skills s = skillsOf(p);
+        if (s == null) return;
+        var inst = s.getSkill(NUSkills.KAMUI.getId());
+        if (inst.isEmpty()) inst = s.getSkill(NUSkills.MANGEKYO_SHARINGAN.getId());
+        if (inst.isEmpty()) inst = s.getSkill(NUSkills.SHARINGAN.getId());
+        if (inst.isPresent()) syncEyes(p, inst.get());
+        else if (p.getPersistentData().getInt(EYES_SENT) != 0) { p.getPersistentData().putInt(EYES_SENT, 0); SharinganNet.send(p, 0); }
+    }
+
     /** 5.78.0: tells the viewers at once that the Susano'o stands or has gone (the once-a-second sync would show it up to a second late, or never if this skill is not ticking). */
     static void pushSusanoo(ServerPlayer p, boolean up) {
         int base = p.getPersistentData().contains(EYES_SENT) ? p.getPersistentData().getInt(EYES_SENT) & 15 : 0;
@@ -141,6 +155,7 @@ public class SharinganSkill extends NUSkill {
             if (!NUConfig.SHARINGAN_TOMOE.get() || stage(instance, p) < 3) { p.displayClientMessage(Component.literal("Master the Sharingan to 3-Tomoe first.").withStyle(ChatFormatting.RED), true); return; }
             boolean on = !p.getPersistentData().getBoolean(PASSIVE);
             p.getPersistentData().putBoolean(PASSIVE, on);
+            syncNow(p);
             p.displayClientMessage(Component.literal("3-Tomoe passive: " + (on ? "ON (2-Tomoe, free)" : "OFF")).withStyle(ChatFormatting.DARK_RED), true);
             return;
         }
@@ -154,6 +169,7 @@ public class SharinganSkill extends NUSkill {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, EYES_TICKS, 0, false, false));
         instance.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(REST_TICKS), cd);
         instance.markDirty();
+        syncNow(p);
         p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
     }
 
@@ -201,6 +217,17 @@ public class SharinganSkill extends NUSkill {
 
     /** Server only: an armed, mastered owner who kills a Kakashi or another Sharingan owner harvests one eye (a Phase 2 Kakashi counts as a Phase 2 eye, kept for the Mangekyo). */
     public static void register(net.neoforged.bus.api.IEventBus bus) {
+        // 6.2.4: the face state no longer depends on the skill ticking: once a second per player, on login, and to every player who starts to see the owner.
+        bus.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 20 == 3) syncNow(p);
+        });
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerLoggedInEvent e) -> {
+            if (e.getEntity() instanceof ServerPlayer p) p.getPersistentData().remove(EYES_SENT);
+        });
+        bus.addListener((net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking e) -> {
+            if (e.getTarget() instanceof ServerPlayer owner && e.getEntity() instanceof ServerPlayer viewer && owner.getPersistentData().getInt(EYES_SENT) != 0)
+                net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(viewer, new SharinganNet.Eyes(owner.getId(), owner.getPersistentData().getInt(EYES_SENT)));
+        });
         bus.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> {
             if (!NUConfig.SHARINGAN_TOMOE.get() || !(e.getSource().getEntity() instanceof ServerPlayer k) || k == e.getEntity() || !k.getPersistentData().getBoolean(TAKE) || !has(k)) return;
             boolean kakashi = e.getEntity() instanceof com.newuniverse.nusmp.arc.kakashi.KakashiBoss;

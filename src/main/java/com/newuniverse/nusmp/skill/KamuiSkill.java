@@ -44,8 +44,8 @@ public class KamuiSkill extends NUSkill {
 
     static final SkillText TEXT = SkillText.of("kamui", "Mastered Mangekyo Sharingan: Kamui",
             "Ultimate. The Mastered Mangekyo Sharingan; it replaced the Mangekyo and keeps all its modes. USE THE TOGGLE BUTTON to open your eyes (Mangekyo on your face, sight, chance to read blows). Modes: Kamui Vortex (pull yourself and foes within 4 blocks into the Kamui dimension for a minute; use it inside to come back), Kamui Portal (a gateway for you and nearby players to where you look; mastered and sneaking, to your respawn), Spatial Severance (cancels a target's spatial effects; sneak for a Kamui Shuriken), Kamui Step (walk through walls up to 8 blocks), Susano'o (press once to raise the giant spirit - flight, three-quarters less damage, a twin-blade string - and press again to lower it; it costs energy every second), then, while it stands: Chakra Dash, Kamui Shuriken Barrage, Kamui Lightning Cutter, Space-Time Tear and Wing Cyclone. Also Kamui Phase, Kamui Snipe, Sharingan Eyes, Read, 3-Tomoe Passive and Take Their Eyes. Both eyes halve every rest.");
-    private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear", "cyclone", "phase", "snipe", "eyes", "read", "passive", "take"};
-    private static final String[] NAMES = {"Kamui: Vortex", "Kamui: Portal", "Kamui: Spatial Severance", "Kamui: Step", "Susano'o", "Susano'o: Chakra Dash", "Susano'o: Kamui Shuriken Barrage", "Susano'o: Kamui Lightning Cutter", "Susano'o: Space-Time Tear", "Susano'o: Wing Cyclone", "Kamui Phase (Right eye)", "Kamui Snipe (Left eye)", "Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes"};
+    private static final String[] IDS = {"vortex", "portal", "sever", "step", "susanoo", "dash", "barrage", "cutter", "tear", "cyclone", "phase", "snipe", "eyes", "read", "passive", "take", "amaterasu"};
+    private static final String[] NAMES = {"Kamui: Vortex", "Kamui: Portal", "Kamui: Spatial Severance", "Kamui: Step", "Susano'o", "Susano'o: Chakra Dash", "Susano'o: Kamui Shuriken Barrage", "Susano'o: Kamui Lightning Cutter", "Susano'o: Space-Time Tear", "Susano'o: Wing Cyclone", "Kamui Phase (Right eye)", "Kamui Snipe (Left eye)", "Sharingan Eyes", "Read", "3-Tomoe Passive", "Take Their Eyes", "Amaterasu"};
     private static final int[] REST = {1200, 600, 400, 100, 0, 60, 300, 400, 1800, 600, 0, 0, 0, 0, 0, 0};          // ticks, before the halving
     private static final double[] COST = {600, 400, 300, 100, 1500, 100, 500, 600, 2500, 700, 0, 0, 0, 0, 0, 0};
     static final String SUS_UNTIL = "anime_multiverse_susanoo_until", SEVERED = "anime_multiverse_kamui_severed", COMBO = "anime_multiverse_susanoo_combo", COMBO_AT = "anime_multiverse_susanoo_combo_at", FLY = "anime_multiverse_susanoo_fly";
@@ -122,6 +122,7 @@ public class KamuiSkill extends NUSkill {
         int m = Math.floorMod(mode, IDS.length);
         if (severed(p)) { say(p, "Your space is severed: Kamui will not answer."); return; }
         if (m == 0 && p.level().dimension().equals(KAMUI)) { leave(p); return; }                  // 5.78.0: the vortex inside the Kamui dimension is the way out, free of cost
+        if (m == 16) { Amaterasu.cast(i, p, 16); return; }                                     // 6.3.0: Amaterasu
         if (m >= 10) {                                                                      // 5.82.0: the Mangekyo's and the Sharingan's own modes live on here
             if (m <= 11) MangekyoSkill.eye(i, p, m - 10, m);
             else SharinganSkill.press(i, p, m - 12, m);
