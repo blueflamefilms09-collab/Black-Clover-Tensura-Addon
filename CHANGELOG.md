@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.11.2: the map-colour guard, really fixed
+FIXED: the build kept failing on `MapBlockColourGuardTest` because `linked_portal` was added to the wrong table; the guard reads `tools/compat/map_block_colours.json`, which now has `"linked_portal": "COLOR_PURPLE"` (matches the `mapColor` in `GateRegistry`).
+ADDED (tools only, not in the jar): `tools/blockbench/geo_shot.js`, which opens any GeckoLib/Bedrock geo.json in real Blockbench for study, and the new follower-character painter work in progress.
+REPLACED: nothing. KEPT: everything. COST: none at runtime.
+CAVEATS: not seen in a running game.
+
 ## 6.11.1: guard-test fixes, classic-model followers with full art
 FIXED: the 6.10.0 and 6.10.1 build failures (`MapBlockColourGuardTest`: `linked_portal` was missing from `docs/compat/maps.md`; `MapsLangTest`: `tools/compat/maps_lang.json` disagreed with the renamed Mega-Dungeon text).
 CHANGED: the gacha followers use the classic (Steve) player model with 4-wide arms; the 25 skins are repainted (full hair, face, shirt, sleeves, bracers, trousers, boots, outer layers, back detail). Blockbench project and a headless-Blockbench screenshot tool added in `tools/blockbench/` (the `.bbmodel` files are written by script, a fallback; the previews are real Blockbench). The Moonblade weapon is a first-pass Blockbench cube model (preview only, not in game yet).

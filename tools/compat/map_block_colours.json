@@ -6,6 +6,7 @@
   "blocks": {
     "arena_return_sigil": "COLOR_LIGHT_BLUE",
     "relic_forge": "METAL",
+    "linked_portal": "COLOR_PURPLE",
     "soul_forge": "COLOR_PURPLE",
     "vormir_altar": "COLOR_ORANGE",
     "grimoire_altar": "COLOR_GREEN",
