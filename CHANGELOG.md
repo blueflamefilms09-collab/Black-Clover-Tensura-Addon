@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.4.3: fix KiBlastMathTest for the Naruto shapes (6.4.0 to 6.4.2 build failure)
+FIXED: the test pinned KI_TRAIL as the last shape; it now pins it right after MAGI_PHASE and before the three Naruto shapes. Code unchanged. KEPT: everything.
+
 ## 6.4.2: Chidori bolt fork length capped, vertex budget kept under 300
 FIXED: the forks of the Chidori lance ran far off; the bolts no longer hit the 400-vertex cap. KEPT: everything else.
 

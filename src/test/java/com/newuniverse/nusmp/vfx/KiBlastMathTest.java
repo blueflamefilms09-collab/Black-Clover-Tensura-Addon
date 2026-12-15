@@ -72,8 +72,8 @@ class KiBlastMathTest {
     @Test
     void theShapeIsAppendedLastAndEveryPieceIsWired() throws IOException {
         VfxShape[] v = VfxShape.values();
-        assertEquals(VfxShape.KI_TRAIL, v[v.length - 1], "KI_TRAIL is appended after every existing shape");
-        assertEquals(VfxShape.MAGI_PHASE, v[v.length - 2]);
+        assertEquals(VfxShape.MAGI_PHASE.ordinal() + 1, VfxShape.KI_TRAIL.ordinal(), "KI_TRAIL is appended right after MAGI_PHASE (6.4.2: later shapes, the Naruto ones, follow it)");
+        assertEquals(VfxShape.KI_TRAIL, v[v.length - 4], "the three Naruto shapes are the last ones");
 
         String layer = code("vfx/client/layer/KiLayer.java");
         assertTrue(layer.contains("VfxShape.KI_TRAIL") && layer.contains("KiBlastFx.blast(inst, ctx, buf)") && layer.contains("KiBlastFx.trail(inst, ctx, buf)"));
