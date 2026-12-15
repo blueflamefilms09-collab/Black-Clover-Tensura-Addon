@@ -2697,6 +2697,90 @@
       { "name": "anime_multiverse:voice/shishou/shishou_idle_4", "stream": false }
     ]
   },
+  "voice.lady_shinso_online": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_shinso_online",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_shinso_online", "stream": false }
+    ]
+  },
+  "voice.lady_potential_release": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_potential_release",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_potential_release", "stream": false }
+    ]
+  },
+  "voice.lady_priority_access": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_priority_access",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_priority_access", "stream": false }
+    ]
+  },
+  "voice.lady_forecast": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_forecast",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_forecast", "stream": false }
+    ]
+  },
+  "voice.lady_transfer_authority": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_transfer_authority",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_transfer_authority", "stream": false }
+    ]
+  },
+  "voice.lady_authority_accepted": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_authority_accepted",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_authority_accepted", "stream": false }
+    ]
+  },
+  "voice.lady_consolidation_complete": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_consolidation_complete",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_consolidation_complete", "stream": false }
+    ]
+  },
+  "voice.lady_sanctuary": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_sanctuary",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_sanctuary", "stream": false }
+    ]
+  },
+  "voice.lady_heavensight": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_heavensight",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_heavensight", "stream": false }
+    ]
+  },
+  "voice.lady_authority_active": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_authority_active",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_authority_active", "stream": false }
+    ]
+  },
+  "voice.lady_dimension_jump": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_dimension_jump",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_dimension_jump", "stream": false }
+    ]
+  },
+  "voice.lady_recoverability": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_recoverability",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_recoverability", "stream": false }
+    ]
+  },
+  "voice.lady_proud": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_proud",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_proud", "stream": false }
+    ]
+  },
+  "voice.lady_god_of_wisdom": {
+    "subtitle": "subtitles.anime_multiverse.voice.lady_god_of_wisdom",
+    "sounds": [
+      { "name": "anime_multiverse:voice/lady/lady_god_of_wisdom", "stream": false }
+    ]
+  },
   "undine.ambient": {
     "subtitle": "subtitles.anime_multiverse.undine.ambient",
     "sounds": [

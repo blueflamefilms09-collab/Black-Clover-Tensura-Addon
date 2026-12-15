@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.9.0: the System Lady's voice
+NEW: 14 spoken lines in the library voice Raven (ElevenLabs eleven_v4, one take each, 382 credits), a separate voice set (`lady_<key>`, role `lady`, `sounds/voice/lady/`, 361 KB) built by `tools/audio/system_lady_voice_convert.py`, `SystemLadyVoice` (server says a line to the wielder only, through the voice limiter), wired to the 7 story beats plus the farewell, dissolve and end, Potential Release, Authority, Consolidation (scrapping), Dimension Jump and opening the System screen. Heavensight has a line but no cast yet. REPLACED: nothing. KEPT: the Teacher's 41 lines and their pipeline. I cannot listen to audio: the takes are unheard.
+
 ## 6.8.3: name the Linked Worlds dimension
 FIXED: lang key `dimension.anime_multiverse.linked_worlds` (map mods showed the raw key; the last 6.8.x build failure). Nothing else changed.
 

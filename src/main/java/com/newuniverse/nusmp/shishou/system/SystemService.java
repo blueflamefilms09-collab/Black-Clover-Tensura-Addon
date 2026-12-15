@@ -47,6 +47,8 @@ public final class SystemService {
     }
 
     // beats (the client draws them): 1 glow, 2 her voice, 3 forecast, 4 request, 5 consolidation, 6 angel, 7 back to the fight, 8 farewell, 9 dissolve, 10 end
+    /** The line said at each story beat (index beat - 1); beats 8 to 10 are said where they are sent. */
+    private static final String[] BEAT_VOICE = {"potential_release", "priority_access", "forecast", "transfer_authority", "authority_accepted", "sanctuary", "authority_active"};
     public static final int B_GLOW = 1, B_VOICE = 2, B_FORECAST = 3, B_REQUEST = 4, B_CONSOLIDATE = 5, B_ANGEL = 6, B_FIGHT = 7, B_FAREWELL = 8, B_DISSOLVE = 9, B_END = 10;
     private static final int[] BEAT_AT = {0, 50, 110, 170, 230, 330, 400};
 
@@ -125,7 +127,7 @@ public final class SystemService {
             case SystemNet.KIND_SCRAP -> {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
                 if (s.stage() < SystemState.STAGE_LADY) { say(p, "《Consolidation needs the System Lady.》", ChatFormatting.GRAY); return; }
-                if (s.scrap(n)) { s.announce("《" + n.english + " scrapped: +" + SystemRules.scrapValue(n) + " points.》"); dirty(server); }
+                if (s.scrap(n)) { SystemLadyVoice.say(p, "consolidation_complete", 100L); s.announce("《" + n.english + " scrapped: +" + SystemRules.scrapValue(n) + " points.》"); dirty(server); }
                 sendView(p, false, 3);
             }
             default -> { }
@@ -139,7 +141,7 @@ public final class SystemService {
     public static void press(ServerPlayer p, int mode) {
         if (!wielder(p) || !act(p)) return;
         switch (mode) {
-            case 0 -> sendView(p, true, 0);
+            case 0 -> { sendView(p, true, 0); SystemLadyVoice.say(p, "shinso_online", 12000L); }
             case 1 -> potentialRelease(p);
             case 2 -> authority(p);
             default -> sendView(p, true, 3);
@@ -165,10 +167,13 @@ public final class SystemService {
         boolean story = s.stage() == SystemState.STAGE_SHINSO && !SCENES.containsKey(p.getUUID()) && p.getHealth() <= p.getMaxHealth() * 0.25f;
         if (story) {
             SCENES.put(p.getUUID(), new Scene(now));
+        } else if (s.stage() < SystemState.STAGE_LADY) {
+            SystemLadyVoice.say(p, "potential_release", 200L);
         } else if (s.stage() >= SystemState.STAGE_LADY && p.getRandom().nextInt(100) < SystemRules.ECHO_PERCENT) {
             s.countEcho();
             s.announce("《...Master. I am proud to have served.》");
             say(p, "《...Master. I am proud to have served.》", ChatFormatting.WHITE);
+            SystemLadyVoice.say(p, "proud", 200L);
         }
         dirty(server);
         sendView(p, false, 0);
@@ -185,6 +190,7 @@ public final class SystemService {
         s.announce("《Authority transferred.》");
         dirty(server);
         say(p, "《Authority transferred. I will act for you.》", ChatFormatting.WHITE);
+        SystemLadyVoice.say(p, "authority_active", 100L);
         sendView(p, false, 0);
     }
 
@@ -227,16 +233,18 @@ public final class SystemService {
             }
             if (beat == B_FIGHT) { s.startStoryAuthority(now); s.announce("《Authority active for 30 seconds.》"); }
             SystemNet.send(w, new SystemNet.Cutscene(beat, a, b));
+            SystemLadyVoice.say(w, BEAT_VOICE[beat - 1], 0L);
             dirty(server);
         }
         long end = sc.start + BEAT_AT[BEAT_AT.length - 1] + SystemRules.AUTHORITY_TICKS;
-        if (sc.beat == BEAT_AT.length && now >= end) { sc.beat++; SystemNet.send(w, new SystemNet.Cutscene(B_FAREWELL, 2, 0)); s.announce("《Recoverability: 2%.》"); dirty(server); }
-        if (sc.beat == BEAT_AT.length + 1 && now >= end + 120) { sc.beat++; SystemNet.send(w, new SystemNet.Cutscene(B_DISSOLVE, 0, 0)); }
+        if (sc.beat == BEAT_AT.length && now >= end) { sc.beat++; SystemNet.send(w, new SystemNet.Cutscene(B_FAREWELL, 2, 0)); SystemLadyVoice.say(w, "recoverability", 0L); s.announce("《Recoverability: 2%.》"); dirty(server); }
+        if (sc.beat == BEAT_AT.length + 1 && now >= end + 120) { sc.beat++; SystemNet.send(w, new SystemNet.Cutscene(B_DISSOLVE, 0, 0)); SystemLadyVoice.say(w, "proud", 0L); }
         if (sc.beat == BEAT_AT.length + 2 && now >= end + 240) {
             SCENES.remove(w.getUUID());
             s.setStage(SystemState.STAGE_LADY);
             s.announce("《Remaining: Information Notice, Language Translation.》");
             SystemNet.send(w, new SystemNet.Cutscene(B_END, 0, 0));
+            SystemLadyVoice.say(w, "god_of_wisdom", 0L);
             syncSkills(w);
             dirty(server);
             sendView(w, false, 0);
@@ -268,6 +276,7 @@ public final class SystemService {
             }
             w.setHealth(Math.max(w.getHealth(), w.getMaxHealth() * 0.5f));
             say(w, "《Dimension Jump.》", ChatFormatting.GOLD);
+            SystemLadyVoice.say(w, "dimension_jump", 100L);
         }
     }
 
