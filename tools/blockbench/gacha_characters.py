@@ -29,27 +29,25 @@ def painted(c, k):
     return mixc(base, (255, 240, 205), min(0.5, (k - 1.0) * 1.2))
 
 def paint_cube(im, u, v, w, h, d, base, pattern=None, trim=None, hang=0, seed=0):
-    """Paint a box-UV cube: face lighting, cloth folds, top-to-bottom gradient, darkened rims, a lit top-left edge, posterised painterly colour, then pattern(face, i, j, fw, fh) -> colour | 'CUT' | None on top."""
+    """Armour-set painting rules (learned from real Blockbench renders of layered armour sets): flat panels, 3 discrete value steps per face, a 1px dark rim, no grain; detail comes from a few bold pattern features and ragged transparent hems."""
     faces = {'top': (u + d, v, w, d), 'bottom': (u + d + w, v, w, d), 'right': (u, v + d, d, h), 'front': (u + d, v + d, w, h), 'left': (u + d + w, v + d, d, h), 'back': (u + 2 * d + w, v + d, w, h)}
-    light = {'top': 1.22, 'front': 1.0, 'left': 0.84, 'right': 0.86, 'back': 0.9, 'bottom': 0.55}
+    step = {'top': 1.2, 'front': 1.0, 'back': 0.9, 'left': 0.8, 'right': 0.8, 'bottom': 0.55}
     for f, (x0, y0, fw, fh) in faces.items():
         for j in range(fh):
             for i in range(fw):
                 c = base
-                k = light[f] * (1.1 - 0.28 * j / max(1, fh - 1))                         # gradient, darker toward the bottom
-                k *= 1.0 + 0.07 * math.sin(i * 1.7 + seed) + (hsh(i, j, seed + 11) - 0.5) * 0.09   # cloth folds and grain
-                if f not in ('top', 'bottom'):
-                    if i == 0 or i == fw - 1: k *= 0.82                                  # rim shadow
-                    if j == fh - 1: k *= 0.8
-                    if i == 1 and j > 0 and j < fh - 1: k *= 1.07                         # lit edge
-                    if j == 0: k *= 1.1
+                k = step[f]
                 pc = pattern(f, i, j, fw, fh) if pattern else None
                 a = 255
                 if pc == 'CUT': a = 0
                 elif pc: c = pc
+                if a and pc is None and f not in ('top', 'bottom'):
+                    if j == fh - 1 or i == fw - 1: k *= 0.82          # shadow edge (bottom/right)
+                    elif i == 0 or j == 0: k *= 1.12                 # lit edge (top/left)
                 if trim and j == fh - 1 and f not in ('top', 'bottom') and pc != 'CUT': c = trim
                 if hang and f in ('front', 'back', 'left', 'right') and j >= fh - hang and hsh(i, j, seed + 5) < 0.6 * (j - (fh - hang) + 1) / hang: a = 0
-                im.putpixel((x0 + i, y0 + j), painted(c, k) + (a,))
+                col = tuple(max(0, min(255, int(x * k))) for x in c[:3])
+                im.putpixel((x0 + i, y0 + j), col + (a,))
 
 class Sheet:
     """128x128: skin top-left; extra cubes shelf-packed into the free area."""
@@ -104,124 +102,97 @@ def tidecaller():
     return build('tidecaller', skin, extras)
 
 def tidecaller2():
-    """Sea-priest: hooded coat built the layered way (long coat shell, two sleeve shells, boot shell with cut rows, cape, big shell pauldrons, coral). Original design; construction technique studied from how armour sets are layered."""
+    """Sea-priest (original design). Layered the way real armour sets are: hood shell, long coat shell, chest shell, sleeve shells, shell pauldrons, boot shell, cape. Flat 3-step palette, bold features."""
     import gacha_art as A
     pal = ((30, 120, 150), (22, 40, 82), (232, 240, 246), (170, 224, 240), (80, 230, 255))
     skin = A.skin('sr', 1, out='tidecaller', pal=pal, hood=False, acc=(255, 214, 120))
-    NAVY, NAVY_D, TEAL, TEAL_L, PEARL, CORAL, GOLD, ROPE = (24, 44, 92), (14, 26, 58), (30, 128, 156), (90, 205, 224), (236, 242, 248), (236, 112, 100), (240, 198, 92), (160, 126, 84)
+    NAVY, NAVY_D, TEAL, TEAL_L, PEARL, CORAL, GOLD, ROPE = (30, 52, 108), (16, 28, 64), (36, 140, 168), (110, 214, 228), (238, 244, 250), (238, 116, 100), (244, 200, 90), (168, 132, 88)
     CUT = 'CUT'
-    def wave(i, j, period, amp, y0): return j == y0 + int(round(math.sin(i * 6.283 / period) * amp))
-    def bead(i, j, y): return j == y and i % 3 != 2
     def hood(f, i, j, fw, fh):
         if f == 'front':
-            if 1 <= i <= fw - 2 and 3 <= j <= fh - 2: return CUT
-            if j == 2 and 1 <= i <= fw - 2: return GOLD if i % 2 == 0 else PEARL        # embroidered brow line
-            if j == 1: return TEAL if i % 2 else NAVY_D
-            if (i in (1, fw - 2)) and 3 <= j <= fh - 2: return TEAL_L                    # lining along the window
+            if 1 <= i <= fw - 2 and 3 <= j <= fh - 3: return CUT          # face window
+            if j == 2 and 1 <= i <= fw - 2: return GOLD                     # brow trim
+            if i in (0, fw - 1): return TEAL_L                              # lit edge strip
         if f in ('right', 'left'):
             if j >= 3 and i >= fw - 3: return CUT
-            if j == 2: return GOLD if i % 2 == 0 else PEARL
-            if i == fw - 3 and j >= 3: return TEAL_L
-        if f == 'top' and (i == fw // 2 or i == fw // 2 - 1): return TEAL                # seam ridge
-        if j == fh - 1 and f != 'top': return PEARL if bead(i, j, fh - 1) else NAVY_D
+            if j == 2: return GOLD
+        if j == fh - 1 and f != 'top': return TEAL
         return None
-    def hood_flap(f, i, j, fw, fh):
-        if j > fh - 4 and hsh(i, j, 3) < 0.5: return CUT
-        if wave(i, j, 4, 1, fh - 5): return TEAL_L
-        if i == fw // 2: return NAVY_D
+    def flap(f, i, j, fw, fh):
+        if j >= fh - 3 and (i + j) % 3 == 0: return CUT
+        if j == fh - 4: return TEAL
         return None
+    def peak(f, i, j, fw, fh):
+        return PEARL if j >= fh - 1 else (GOLD if j == 1 else None)
     def coat(f, i, j, fw, fh):
         if f == 'front':
-            if i in (fw // 2 - 1, fw // 2) and j >= 6: return CUT                         # open slit
-            if i in (fw // 2 - 2, fw // 2 + 1) and j >= 5: return GOLD if j % 2 else PEARL   # slit trim
-        if j >= fh - 3:
-            if hsh(i, j, 9) < 0.35 + 0.2 * (j - (fh - 3)): return CUT                    # frayed hem
-        if j == fh - 4: return PEARL if bead(i, j, fh - 4) else TEAL
-        if wave(i, j, 4, 1, fh - 7) and f != 'top': return TEAL_L                         # embroidered wave band
-        if wave(i, j, 4, 1, fh - 9) and f != 'top': return mixc(TEAL, NAVY, 0.4)
-        if f in ('front', 'back') and hsh(i, j, 21) < 0.05 and j < fh - 10: return PEARL  # sparse pearl bubbles
-        if f == 'back' and i == fw // 2: return NAVY_D                                   # back seam
+            if i in (fw // 2 - 1, fw // 2) and j >= 7: return CUT           # open slit
+            if i in (fw // 2 - 2, fw // 2 + 1) and j >= 6: return TEAL      # slit trim, a clean 1px line
+        if j >= fh - 2 and (i + j) % 2 == 0: return CUT                      # scalloped ragged hem
+        if j == fh - 3: return PEARL
+        if j == fh - 4 or j == fh - 5: return TEAL                           # hem band
+        if f == 'back' and i in (fw // 2 - 1, fw // 2) and j < fh - 6: return NAVY_D   # back seam
         return None
     def chest(f, i, j, fw, fh):
-        if j == 0: return PEARL if i % 2 else GOLD
-        if f in ('front', 'back'):
-            if (i + j) % 4 == 0 or (i - j) % 4 == 0: return mixc(TEAL, NAVY, 0.3)       # diamond lattice
-            if (i % 4 == 2 and j % 4 == 2): return GOLD                                     # studs at the crossings
-        if f == 'front' and i in (0, fw - 1): return PEARL
-        return None
+        if j == 0: return GOLD
+        if f == 'front':
+            if i in (fw // 2 - 1, fw // 2) and 2 <= j <= 3: return GOLD       # clasp (2x2)
+            if i in (0, fw - 1): return PEARL
+            if j >= fh - 2: return NAVY_D                                       # belt shadow
+            return TEAL if i % 2 == 0 else mixc(TEAL, NAVY, 0.35)              # vertical panels
+        if f == 'back': return TEAL if (j // 2) % 2 == 0 else mixc(TEAL, NAVY, 0.35)
+        return TEAL
     def sleeve(f, i, j, fw, fh):
-        if j >= fh - 2: return PEARL if bead(i, j, fh - 1) else TEAL
-        if j == fh - 7: return GOLD
-        if j == fh - 6: return PEARL
-        if j > fh - 6 and i % 2 == 0: return mixc(TEAL, NAVY, 0.3)                         # ribbing
-        if j < 3 and i % 3 == 0: return TEAL                                                # shoulder seams
+        if j >= fh - 3: return TEAL
+        if j == fh - 4: return PEARL
+        if j == fh - 5: return NAVY_D
         return None
     def sleeve2(f, i, j, fw, fh):
-        if j > 2 and j < fh - 8 and (i + j // 2) % 4 == 0: return TEAL_L
-        if j == fh - 1: return PEARL
-        return None
+        if j < 2: return TEAL
+        if j >= fh - 8: return CUT                                            # only a shoulder cap stays
+        return TEAL
     def cuff(f, i, j, fw, fh):
-        if f in ('top', 'bottom'): return None
-        if j == fh - 1: return CUT if (i % 2 == 1 and hsh(i, j, 4) < 0.6) else PEARL             # fin-cut lower edge
+        if f in ('top', 'bottom'): return TEAL_L
+        if j == fh - 1: return CUT if i % 2 else PEARL                       # fin tips
         if j == 0: return GOLD
-        row = j / max(1, fh - 1)
-        return mixc(NAVY_D, TEAL_L, row * 0.8) if (i % 2 == j % 2) else mixc(NAVY, TEAL, row * 0.7)  # fin gradient
+        return TEAL_L if j % 2 else TEAL                                     # horizontal fin bands
     def boot(f, i, j, fw, fh):
         if j < fh - 5: return CUT
         if j == fh - 5: return GOLD
-        if j == fh - 4: return PEARL if bead(i, j, fh - 4) else NAVY_D
-        if j == fh - 1: return (16, 18, 30)
-        if f == 'front' and j == fh - 2 and 1 <= i <= fw - 2: return mixc(NAVY, PEARL, 0.35)   # toe cap
+        if j == fh - 4: return TEAL
+        if j == fh - 1: return NAVY_D
         return None
     def leg(f, i, j, fw, fh):
-        if j == 6 and f in ('front', 'back'): return mixc(NAVY, TEAL, 0.5)                    # knee seam
-        if f == 'front' and 5 <= j <= 7 and i in (1, 2): return mixc(NAVY, TEAL, 0.25)          # knee patch
         return None
     def scale(f, i, j, fw, fh):
         if f == 'bottom': return None
+        if f == 'top': return PEARL
         row = j // 2
-        off = 1 if row % 2 else 0
-        ci = (i + off) % 3; rj = j % 2
-        if f == 'top': return PEARL if (i in (0, fw - 1) or j in (0, fh - 1)) else mixc(TEAL_L, PEARL, 0.3)
-        edge = (ci == 2) or (rj == 1)
-        col = mixc(TEAL_L, PEARL, 0.5) if not edge else mixc(TEAL, NAVY, 0.45)
-        if ci == 0 and rj == 0: col = PEARL                                                      # highlight pixel
-        if j == 0: col = PEARL
-        if f in ('front', 'back') and (i, j) in ((1, 1), (fw - 2, 1)): col = GOLD                  # rivets
-        return col
+        if j == 0: return PEARL
+        return TEAL_L if (row + i // 2) % 2 == 0 else TEAL                  # 2x2 scallop checker, large and clean
     def cape(f, i, j, fw, fh):
-        if f == 'front':                                                                          # inner lining
-            return mixc(TEAL, PEARL, 0.35)
-        if j >= fh - 5 and (i * 3 + j) % 4 < 2 + (j - (fh - 5)) // 2: return CUT                # fin-cut hem
-        if j == 0: return GOLD if i % 2 else PEARL
-        if wave(i, j, 5, 1, fh - 7): return TEAL_L
-        if wave(i, j, 5, 1, fh - 10): return TEAL
-        if i % 3 == 1 and j > 2 and j < fh - 12: return mixc(NAVY, TEAL, 0.25)                    # folds
-        return mixc(NAVY, TEAL, max(0.0, (j - fh * 0.55) / fh * 1.2))
+        if f == 'front': return mixc(TEAL, NAVY, 0.4)
+        if j >= fh - 4 and (i + j) % 3 == 0: return CUT                    # ragged hem
+        if j == 0: return GOLD
+        if j == fh - 5 or j == fh - 6: return TEAL
+        return None
     def coral(f, i, j, fw, fh):
-        if f == 'top': return (255, 214, 200)
-        if j % 3 == 2: return mixc(CORAL, NAVY, 0.3)                                              # growth rings
-        return mixc(CORAL, (255, 214, 200), j / max(1, fh))
+        if f == 'top': return (255, 218, 200)
+        return mixc(CORAL, (255, 218, 200), 0.5) if j % 3 == 2 else CORAL
     def shell(f, i, j, fw, fh):
         if f in ('top', 'bottom'): return PEARL
-        r = (i + j * 1.0) % 4
-        return (255, 214, 196) if r < 1.5 else (238, 196, 206) if r < 3 else PEARL            # spiral bands
+        return (255, 218, 200) if (i + j) % 3 == 0 else PEARL
     def rope(f, i, j, fw, fh):
         if f in ('top', 'bottom'): return ROPE
-        if (i + j) % 3 == 0: return mixc(ROPE, (60, 44, 28), 0.5)                                  # diagonal twist
-        if f == 'front' and i in (2, 5): return PEARL                                            # shell beads
-        return mixc(ROPE, (220, 196, 150), 0.3)
+        return mixc(ROPE, (60, 44, 28), 0.5) if (i + j) % 3 == 0 else ROPE
     E = lambda n, f, t, c, pat, trim=None, hang=0, inf=0, rot=None, org=None: (n, f, t, c, pat, trim, hang, inf, rot, org)
     extras = [
         E('hood', (-4, 24, -4), (4, 32, 4), NAVY, hood, None, 0, 0.35),
-        E('hood_flap', (-3.5, 17, 3.6), (3.5, 29, 5.6), NAVY, hood_flap, None, 0, 0, (7, 0, 0), (0, 29, 4)),
-        E('hood_peak', (-2.5, 32.5, 0), (2.5, 37.5, 5), NAVY_D, lambda f, i, j, a, b: PEARL if j == b - 1 else (GOLD if (j == 1 and i % 2 == 0) else None), None, 0, 0, (-24, 0, 0), (0, 33, 1)),
-        E('coral_c', (-0.5, 33, -2), (0.5, 38, -1), CORAL, coral, None, 0, 0, (-14, 0, 0), (0, 33, -2)),
-        E('coral_c2', (-0.5, 35, -3.5), (0.5, 37, -2.5), CORAL, coral, None, 0, 0, (-52, 0, 0), (0, 36, -2)),
-        E('coral_l', (3, 31.5, -1), (4, 36.5, 0), CORAL, coral, None, 0, 0, (0, 0, -28), (3.5, 32, -0.5)),
-        E('coral_l2', (4.4, 34, -1), (5.4, 36, 0), CORAL, coral, None, 0, 0, (0, 0, -60), (4.2, 34, -0.5)),
-        E('coral_r', (-4, 31.5, -1), (-3, 36.5, 0), CORAL, coral, None, 0, 0, (0, 0, 28), (-3.5, 32, -0.5)),
-        E('coral_r2', (-5.4, 34, -1), (-4.4, 36, 0), CORAL, coral, None, 0, 0, (0, 0, 60), (-4.2, 34, -0.5)),
+        E('hood_flap', (-3.5, 17, 3.6), (3.5, 29, 5.6), NAVY, flap, None, 0, 0, (7, 0, 0), (0, 29, 4)),
+        E('hood_peak', (-2.5, 32.5, 0), (2.5, 37.5, 5), NAVY_D, peak, None, 0, 0, (-24, 0, 0), (0, 33, 1)),
+        E('coral_c', (-1, 33, -2.5), (1, 40, -0.5), CORAL, coral, None, 0, 0, (-12, 0, 0), (0, 33, -2)),
+        E('coral_l', (3, 31.5, -1.5), (5, 38.5, 0.5), CORAL, coral, None, 0, 0, (0, 0, -30), (3.5, 32, -0.5)),
+        E('coral_r', (-5, 31.5, -1.5), (-3, 38.5, 0.5), CORAL, coral, None, 0, 0, (0, 0, 30), (-3.5, 32, -0.5)),
         E('coat_long', (-4, 6, -2), (4, 24, 2), NAVY, coat, None, 0, 1.0),
         E('coat_chest', (-4, 12, -2), (4, 24, 2), TEAL, chest, None, 0, 0.75),
         E('rope_belt', (-4, 14, -2), (4, 15, 2), ROPE, rope, None, 0, 1.15),
@@ -232,10 +203,8 @@ def tidecaller2():
         E('sleeve_l', (4, 12, -2), (8, 24, 2), NAVY, sleeve, None, 0, 0.9),
         E('sleeve_l2', (4, 12, -2), (8, 24, 2), TEAL, sleeve2, None, 0, 0.5),
         E('cuff_l', (3, 12, -3), (9, 16, 3), NAVY_D, cuff, None, 0, 0),
-        E('pauldron_r', (-10, 22, -3), (-4, 26, 3), TEAL_L, scale, None, 0, 0, (0, 0, 12), (-7, 24, 0)),
-        E('pauldron_l', (4, 22, -3), (10, 26, 3), TEAL_L, scale, None, 0, 0, (0, 0, -12), (7, 24, 0)),
-        E('shoulder_coral_r', (-8.5, 26, -1), (-6.5, 29.5, 1), CORAL, coral, None, 0, 0, (0, 0, 12), (-7, 26, 0)),
-        E('shoulder_coral_l', (6.5, 26, -1), (8.5, 29.5, 1), CORAL, coral, None, 0, 0, (0, 0, -12), (7, 26, 0)),
+        E('pauldron_r', (-10.5, 22, -3.5), (-3.5, 27, 3.5), TEAL_L, scale, None, 0, 0, (0, 0, 14), (-7, 24, 0)),
+        E('pauldron_l', (3.5, 22, -3.5), (10.5, 27, 3.5), TEAL_L, scale, None, 0, 0, (0, 0, -14), (7, 24, 0)),
         E('leg_r', (-4, 0, -2), (0, 12, 2), NAVY, leg, None, 0, 0.3),
         E('boot_r', (-4, 0, -2), (0, 12, 2), NAVY_D, boot, None, 0, 0.8),
         E('leg_l', (0, 0, -2), (4, 12, 2), NAVY, leg, None, 0, 0.3),
