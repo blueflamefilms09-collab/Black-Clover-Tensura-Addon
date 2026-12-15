@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.11.1: guard-test fixes, classic-model followers with full art
+FIXED: the 6.10.0 and 6.10.1 build failures (`MapBlockColourGuardTest`: `linked_portal` was missing from `docs/compat/maps.md`; `MapsLangTest`: `tools/compat/maps_lang.json` disagreed with the renamed Mega-Dungeon text).
+CHANGED: the gacha followers use the classic (Steve) player model with 4-wide arms; the 25 skins are repainted (full hair, face, shirt, sleeves, bracers, trousers, boots, outer layers, back detail). Blockbench project and a headless-Blockbench screenshot tool added in `tools/blockbench/` (the `.bbmodel` files are written by script, a fallback; the previews are real Blockbench). The Moonblade weapon is a first-pass Blockbench cube model (preview only, not in game yet).
+
 ## 6.11.0: the Unlimited Gacha (phase 1)
 NEW: Unique skill `unlimited_gacha` (Roll / Summon / Collection / Recall), the roll rules (E..EX, mana density cap, pity, daily cap, cooldown, magicule cost), items drawn from the whole item registry by rarity, 16 original followers from single-S up (loyal, orders, stars, recovering instead of dying, stored on logout), a reveal + collection screen, follower renderer with 25 skins (`tools/gacha_art.py`, PIL script, not an art app) and the skill icon. Tests: `GachaRulesTest`, self-test `relic.gacha` (in the smoke list). Doc: `docs/unlimited_gacha.md`.
 REPLACED: nothing. KEPT: everything.

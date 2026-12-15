@@ -37,6 +37,7 @@ Data: `tools/compat/map_block_colours.json` (id -> `MapColor` constant), checked
 | anime_multiverse:grimoire_altar | COLOR_GREEN | existing (constructor) |
 | anime_multiverse:underworld_matter | COLOR_PURPLE | existing (constructor) |
 | anime_multiverse:labyrinth_gate | COLOR_BLUE | existing |
+| anime_multiverse:linked_portal | COLOR_PURPLE | new |
 | anime_multiverse:labyrinth_exit | GOLD | existing |
 | anime_multiverse:relic_pedestal | COLOR_BLACK | existing |
 | anime_multiverse:labyrinth_bricks, labyrinth_tiles, labyrinth_pillar, labyrinth_glyph, labyrinth_lantern, magicule_vein | DEEPSLATE | existing (`masonry()`) |
