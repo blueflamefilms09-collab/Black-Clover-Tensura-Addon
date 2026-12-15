@@ -59,7 +59,14 @@ def hand_overlay(im, u, v, w, h, d, name):
         for j, row in enumerate(rows):
             for i, ch in enumerate(row):
                 if ch == ' ': continue
-                im.putpixel((x0 + i, y0 + j), (0, 0, 0, 0) if ch == '.' else LEGEND[ch] + (255,))
+                if ch == '.': im.putpixel((x0 + i, y0 + j), (0, 0, 0, 0)); continue
+                col = LEGEND[ch]
+                if name[:1] == 't' and name[1:2].isdigit() and ch in 'Nm':      # cloth: ONE shading rule (light from the left, soft pleats), never scattered tones
+                    col = LEGEND['N']; col = tuple(max(0, min(255, int(c * [1.05, 1.0, 0.93][i % 3] * (1.06 - 0.12 * i / max(1, len(row) - 1))))) for c in col)
+                if name[:1] == 't' and name[1:2].isdigit():      # one consistent light: face factor x soft top-to-bottom darkening
+                    k = {'top': 1.16, 'front': 1.0, 'back': 0.9, 'left': 0.84, 'right': 0.84, 'bottom': 0.55}[f] * (1.07 - 0.2 * j / max(1, len(rows) - 1))
+                    col = tuple(max(0, min(255, int(c * k))) for c in col)
+                im.putpixel((x0 + i, y0 + j), col + (255,))
 
 class Sheet:
     """128x128: skin top-left; extra cubes shelf-packed into the free area."""
@@ -304,10 +311,35 @@ def tidecaller5():
         E('t4_boot_l', (0, 0, -2), (4, 12, 2), NAVYD, 0.8)]
     return build('tidecaller', skin, extras)
 
+def tidecaller6():
+    """Sea-priest v8: the Aquamancer-template hat (kept) + a wide chest block, long hanging tabard, layered fin-wing shoulders and split skirt halves, the construction studied in a winged-mantle robe set. Original shapes, colours and pixels."""
+    import gacha_art as A
+    pal = ((30, 120, 150), (22, 40, 82), (232, 240, 246), (46, 74, 112), (80, 230, 255))
+    skin = A.skin('sr', 1, out='tidecaller', pal=pal, hood=False, acc=(255, 214, 120))
+    NAVY, NAVYD, TEAL, TEALL, GOLD = (30, 52, 108), (16, 28, 64), (36, 140, 168), (110, 214, 228), (244, 200, 90)
+    E = lambda n, f, t, c, inf=0, rot=None, org=None: (n, f, t, c, None, None, 0, inf, rot, org)
+    extras = [
+        E('t4_brim', (-8, 29, -8), (8, 30, 8), NAVY, 0, (5, 0, 0), (0, 29.6, 0)),
+        E('t4_crown', (-4.5, 29.5, -4.5), (4.5, 34.5, 4.5), NAVY, 0.25),
+        E('t4_cone', (-2.5, 34.5, -2.5), (2.5, 42.5, 2.5), NAVY, 0.25, (-17.5, 0, 0), (0, 34.5, -2)),
+        E('t5_chest', (-5, 13, -3), (5, 25, 3), NAVY, 0),
+        E('t5_tabard', (-2.5, 2, -3.2), (2.5, 23, -3.2), TEAL, 0),
+        E('t4_sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, 0.4),
+        E('t4_sleeve_l', (4, 12, -2), (8, 24, 2), NAVY, 0.4),
+        E('t5_wing_r1', (-12.75, 20.5, -2.5), (-4.75, 25.5, 2.5), TEAL, 0.4, (0, 0, -7.5), (-4.75, 23.5, 0.5)),
+        E('t5_wing_r2', (-12.75, 20, -2.5), (-4.75, 25, 2.5), TEALL, 0, (0, 0, -27.5), (-4.75, 23, 0.5)),
+        E('t5_wing_l1', (4.75, 20.5, -2.5), (12.75, 25.5, 2.5), TEAL, 0.4, (0, 0, 7.5), (4.75, 23.5, 0.5)),
+        E('t5_wing_l2', (4.75, 20, -2.5), (12.75, 25, 2.5), TEALL, 0, (0, 0, 27.5), (4.75, 23, 0.5)),
+        E('t6_skirt_r', (-4.5, 2, -2.5), (0.5, 14, 2.5), NAVY, 0.05, (0, 0, 8), (-0.5, 14, 0.5)),
+        E('t6_skirt_l', (-0.5, 2, -2.5), (4.5, 14, 2.5), NAVY, 0.05, (0, 0, -8), (0.5, 14, 0.5)),
+        E('t4_boot_r', (-4, 0, -2), (0, 12, 2), NAVYD, 0.8),
+        E('t4_boot_l', (0, 0, -2), (4, 12, 2), NAVYD, 0.8)]
+    return build('tidecaller', skin, extras)
+
 def _hand():
-    import gacha_hand_tidecaller, gacha_hand_tide4, gacha_hand_tide5  # noqa: registers the hand-drawn grids
+    import gacha_hand_tidecaller, gacha_hand_tide4, gacha_hand_tide5, gacha_hand_tide6  # noqa: registers the hand-drawn grids
 _hand()
-CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3, 'tidecaller4': tidecaller4, 'tidecaller5': tidecaller5}
+CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3, 'tidecaller4': tidecaller4, 'tidecaller5': tidecaller5, 'tidecaller6': tidecaller6}
 if __name__ == '__main__':
     out = os.path.join(HERE, 'gacha'); os.makedirs(out, exist_ok=True)
     for n in sys.argv[1:]:

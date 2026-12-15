@@ -44,3 +44,9 @@ Rule for this mod: every set gets stand-off plates and rotated pieces like this,
 - legs: plain 0.35 layer + a 0.6 boot layer
 - painting: flat blue panels, a 1px lighter rim around every panel, a dark disc on the hat top, a few clean light/dark horizontal stripes on the chest. No noise at all.
 Lessons: restraint, a huge readable hat, long coat, tilted caps and thin ribbon flaps; every surface is a flat colour framed by a bright 1px rim.
+
+## House rules for every armour made for this mod (owner, 2026-12)
+1. SHADING, NOT MIX-AND-MATCH: each material is ONE colour ramp (3-4 close tones of the same hue). Light comes from one direction (left), faces are lit front > back > sides, and every surface darkens softly toward the bottom. Never scatter unrelated colours; accents (gold trim, a teal ribbon) are separate materials with their own ramps. Implemented for hand-drawn grids in `hand_overlay` (`tools/blockbench/gacha_characters.py`).
+2. Build real armour construction (stand-off plates, double shoulders, open split skirts with a gap and a centre ribbon, wide chest block, long hanging panel), not tight shells.
+3. Hand-drawn pixel grids per face; no random speckle.
+4. Study copies (recoloured reference sets) stay in the scratch folder, never in the repo; only original redraws ship.
