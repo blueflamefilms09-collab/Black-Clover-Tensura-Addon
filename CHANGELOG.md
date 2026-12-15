@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.4.1: Chidori redone as forked bolts, reference-art prompts
+REPLACED: the Chidori look (forked bolts with a thick blue glow under a white core; 6 per hand). NEW: `docs/naruto_reference_prompts.md`. KEPT: ripple, clone. Not seen in a game; waiting for reference art.
+
 ## 6.4.0: Naruto VFX looks (Chidori, Kamui space ripple, Shadow Clone smoke)
 NEW: `NarutoLayer`, three shapes, scenes `tools/vfx_preview/scenes.d/naruto.json`, previews, `docs/naruto_vfx.md`. KEPT: everything; nothing sends them yet (looks first, for the owner to critique). Not seen in a game.
 

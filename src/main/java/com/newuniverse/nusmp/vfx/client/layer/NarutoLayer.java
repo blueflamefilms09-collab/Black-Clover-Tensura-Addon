@@ -53,6 +53,23 @@ public final class NarutoLayer extends AbstractVfxLayer {
         }
     }
 
+    /** One jagged bolt: {@code n} segments from {@code from} along {@code dir}, each bent a little; a thick blue glow ribbon under a thin white core; a fork leaves at the third point (depth 1 only). */
+    private static void bolt(VfxRenderContext ctx, VfxVertexBuffer buf, Vector3f from, Vector3f dir, float len, int n, int seed, int col, int white, float fade, int depth) {
+        Vector3f at = new Vector3f(from), fork = null, forkDir = null;
+        float step = len / n;
+        for (int j = 0; j < n; j++) {
+            Vector3f next = new Vector3f(at).add(new Vector3f(dir).mul(step))
+                    .add(h(seed, j * 3 + 1) * 0.45f * step, h(seed, j * 3 + 2) * 0.45f * step, h(seed, j * 3 + 3) * 0.45f * step);
+            float t = (float) j / n, wg = (0.22f - 0.12f * t) * (depth == 1 ? 1f : 0.6f), wc = wg * 0.35f;
+            buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, at, next, wg, wg * 0.8f, 1, 0, al(col, 0.75f * fade * (1f - 0.4f * t)), al(col, 0.6f * fade * (1f - 0.4f * t)));
+            buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, at, next, wc, wc * 0.8f, 1, 0, al(white, 0.95f * fade), al(white, 0.85f * fade));
+            if (j == 2) { fork = new Vector3f(next); forkDir = new Vector3f(dir).add(h(seed, 99) * 0.9f, h(seed, 98) * 0.9f, h(seed, 97) * 0.9f).normalize(); }
+            at = next;
+        }
+        buf.billboard(ctx, KiLayer.SPARK, VfxBlend.ADD, at, 0.2f, 0, al(white, 0.8f * fade));
+        if (depth == 1 && fork != null) bolt(ctx, buf, fork, forkDir, len * 0.55f, 3, seed + 1013, col, white, fade, 0);
+    }
+
     private void chidori(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf, float age, float fade) {
         float s = Mth.clamp(inst.power, 0.5f, 3f);
         Vector3f hand = ctx.rel(inst.from(ctx));
@@ -61,30 +78,21 @@ public final class NarutoLayer extends AbstractVfxLayer {
         float pulse = 0.85f + 0.15f * VfxAnim.pulse(age, 4f);
         buf.billboard(ctx, KiLayer.HALO, VfxBlend.ADD, hand, 1.6f * s * pulse, 0, al(col, 0.55f * fade));
         buf.billboard(ctx, KiLayer.CORE, VfxBlend.ADD, hand, 0.55f * s * pulse, 0, al(white, 0.95f * fade));
-        for (int k = 0; k < 7; k++) {                                              // the arcs round the hand
-            Vector3f at = new Vector3f(hand);
+        for (int k = 0; k < 6; k++) {                                              // forked bolts round the hand: a thick blue glow under a thin white core, each fork splitting once
             float ax = h(flick, k * 3 + 1), ay = h(flick, k * 3 + 2), az = h(flick, k * 3 + 3);
             Vector3f dir = new Vector3f(ax, ay, az);
             if (dir.lengthSquared() < 1e-4f) dir.set(0, 1, 0);
             dir.normalize();
-            for (int j = 0; j < 4; j++) {
-                Vector3f next = new Vector3f(at).add(new Vector3f(dir).mul(0.34f * s))
-                        .add(h(flick, k * 17 + j * 5 + 40) * 0.16f * s, h(flick, k * 17 + j * 5 + 41) * 0.16f * s, h(flick, k * 17 + j * 5 + 42) * 0.16f * s);
-                float w = (0.11f - 0.02f * j) * s;
-                buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, at, next, w, w * 0.7f, 1, 0, al(white, (0.9f - 0.15f * j) * fade), al(col, (0.7f - 0.15f * j) * fade));
-                at = next;
-            }
-            buf.billboard(ctx, KiLayer.SPARK, VfxBlend.ADD, at, 0.22f * s, 0, al(white, 0.8f * fade));
+            bolt(ctx, buf, hand, dir, s * (0.9f + 0.5f * Math.abs(h(flick, k + 60))), 5, flick * 31 + k * 7, col, white, fade, 1);
         }
+        buf.billboard(ctx, KiLayer.FLASH, VfxBlend.ADD, hand, 1.1f * s * pulse, age * 0.3f, al(white, 0.55f * fade));
         Vector3f aim = ctx.rel(inst.to(ctx));
         if (aim.distanceSquared(hand) > 0.25f) {                                     // a thrust: the bolt lance to the aim
-            Vector3f at = new Vector3f(hand), step = new Vector3f(aim).sub(hand).div(8f);
-            for (int j = 0; j < 8; j++) {
-                Vector3f next = new Vector3f(at).add(step).add(h(flick, 90 + j) * 0.22f * s, h(flick, 110 + j) * 0.22f * s, h(flick, 130 + j) * 0.22f * s);
-                if (j == 7) next.set(aim);
-                buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, at, next, 0.2f * s, 0.14f * s, 1, 0, al(white, 0.95f * fade), al(col, 0.75f * fade));
-                at = next;
-            }
+            Vector3f dirL = new Vector3f(aim).sub(hand);
+            float lenL = dirL.length();
+            dirL.div(lenL);
+            bolt(ctx, buf, hand, dirL, lenL, 9, flick * 13 + 5, col, white, fade, 1);
+            bolt(ctx, buf, hand, dirL, lenL * 0.8f, 7, flick * 13 + 6, col, white, fade, 1);
             buf.billboard(ctx, KiLayer.FLASH, VfxBlend.ADD, aim, 2.2f * s, 0, al(white, 0.8f * fade));
             buf.ring(KiLayer.RING, VfxBlend.ADD, VfxPose.ground(new Vector3f(aim).add(0, 0.05f, 0)), 0.4f * s, 0.6f * s + age * 0.05f, ctx.seg(16, 8), 1, 0, al(col, 0.6f * fade));
         }
