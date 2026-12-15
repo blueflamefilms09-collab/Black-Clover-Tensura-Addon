@@ -254,6 +254,9 @@ public final class SystemService {
             if (dmg > 0f) m.hurt(sl.damageSources().playerAttack(w), dmg);
             if (i < 4) VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, m.position().add(0, 1, 0), m.position().add(0, 1, 0), 0xFFFFC93C, 16, 1.0f);
         }
+        if (s.has(SystemRules.Node.SKILL_TAKER_SP)) {                                                       // Skill Taker: the Dungeon Master's invulnerability is taken (6.8.0)
+            for (com.newuniverse.nusmp.shishou.linked.LichBossEntity lich : sl.getEntitiesOfClass(com.newuniverse.nusmp.shishou.linked.LichBossEntity.class, w.getBoundingBox().inflate(SystemRules.AUTHORITY_RANGE * 1.5))) lich.breakWard();
+        }
         if (sc != null && !sc.escaped && w.getHealth() < w.getMaxHealth() * 0.1f) {
             sc.escaped = true;
             Vec3 back = w.getLookAngle().multiply(-1, 0, -1);

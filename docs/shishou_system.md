@@ -21,3 +21,6 @@ Server: one saved record; a once-per-100-ticks skill check per player (one compa
 
 ## 6.7.2: the System Lady's body
 A slim player-model NPC (`system_lady`) with halo and wings, shown beside the wielder during the story (angel beat to farewell) and while Authority runs. Server-owned follower, one per wielder, not saved, hard lifetime 6000 ticks, no AI, one position update per tick, one spawn check per second. Client cost: player model plus 3 additive quads. Planned next (owner request): the boss fight from the anime, the floating dungeon, and the "Portal to the Linked Worlds" dimension built on the dungeon dimension (research first).
+
+## 6.8.0: Portal to the Linked Worlds
+Dimension `anime_multiverse:linked_worlds`, floating island (`linked/LinkedIsland`), Lich boss (`linked/LichBossEntity`), army (`linked/LinkedMobs`, base Tensura ids with vanilla fallbacks). Entry `/multiverse linked enter|leave`, 30 s cooldown per player. Worst case: one boss, 14 minions, 12 targets and one VFX packet per 5 s, island built once at one layer (under 3,200 blocks) per tick for 26 ticks. Canon source: dossier `docs/research/shishou/SHISHOU_RESEARCH.md` (floating-island arc, S2 eps 1 to 5: dungeon master Lich, Skill Taker on its invulnerability, the island falls).

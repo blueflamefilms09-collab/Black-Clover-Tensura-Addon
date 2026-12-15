@@ -18,6 +18,8 @@ public final class SystemBoot {
         done = true;
         modBus.addListener(SystemNet::registerPayloads);
         SystemLadyEntities.init(modBus);
+        com.newuniverse.nusmp.shishou.linked.LinkedEntities.init(modBus);
+        com.newuniverse.nusmp.shishou.linked.LinkedWorlds.init(modBus, gameBus);
         gameBus.addListener((ServerTickEvent.Post e) -> SystemService.tick(e.getServer()));
         gameBus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) SystemService.playerTick(p); });
         gameBus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SystemService.onLogout(e.getEntity().getUUID()));
