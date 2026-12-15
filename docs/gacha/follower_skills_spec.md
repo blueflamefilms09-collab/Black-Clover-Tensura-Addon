@@ -49,7 +49,17 @@ Actives (usable moves, each with its own VFX and cooldown):
 
 Bounded cost per cast: capped entities (no per-tick spawns), nearby-player particle packets only, one active at a time per player, all state keyed by player UUID, cleaned on logout, death and dimension change.
 
-## Open questions for the owner
-* Do the skills belong to the player (the owner who summoned the follower) or only to the follower? The proposal: the follower uses them in fights, and the owner gets them as real skills while the follower is in their collection.
-* UR and SUR followers: same as triple S (2 extras, 1 unique, 1 ultimate), or more?
-* Approve or change the Wavecaller set above.
+## Owner answers (latest) - these replace the open questions
+
+1. **Ownership and trust.** A skill belongs to the follower first. The player gets a copy only through the follower's trust level. At full trust the follower gifts a copy of its unique skill, one of its extra skills, or its ultimate (per rank). The trust level system itself is still to be designed with the owner (levels, how trust grows, what each level unlocks).
+2. **Ranks above SSS exist** (UR, SUR ...). Each rank up is stronger: more passives, more actives, higher scaling, and at the top more than one ultimate-class effect.
+3. **Passives reuse good Tensura skills.** The unique's passives are built from existing base-Tensura skills (intrinsic / extra / common / resistance / unique / ultimate), all switched on together by the one toggle. For the Wavecaller Adept the base-Tensura ids found in the jar: `self_regeneration` / `ultraspeed_regeneration` / `infinite_regeneration` (regeneration), `water_breathing`, `hydraulic_propulsion` (water propulsion), `water_current_control`, `water_attack_resistance` / `water_attack_nullification`, `water_manipulation`, `water_domination`, `water_blade`, `water_cutter`, `water_jail`. Slow aura, coral skin and wave sight are new passives modelled on existing Tensura passives (aura / armour / sight skills), not new systems.
+4. **Dependencies.** Only base Tensura Reincarnated is a dependency. TRNightmares (Modrinth `trnightmares`, 1.19.2 Forge only, requires Tensura + ManasCore) may be read and its code adapted, never depended on. Its 1.19.2 code cannot be copied one to one into 1.21.1; it is design reference.
+5. **Research before building.** Iron's Spells spell effects (designs, particles, shaders, cast animations, projectiles, area spells) must be researched into `docs/research/irons/spells.md` before any skill is made. Done so far: armour / staff / book only.
+6. **Characters keep improving:** armour (current), the weapon (staff head to read clearly as a trident, better detail), the NPC body slightly.
+7. **Each character gets its own signature boss bar and its own boss mechanics (D&D style)**, not the generic mod bars. Needs a design per character.
+
+## Still open
+* Trust level design (number of levels, how it is earned, decay or not).
+* UR / SUR exact skill counts.
+* Adept's set revised after the research: the plan is passives = toggled Tensura skills above plus Tidal Blood / Coral Skin / Wave Sight, actives kept (Wave Lash, Tidal Barrier, Riptide Dash, Maelstrom, Tsunami Call, Pearl Salvo).
