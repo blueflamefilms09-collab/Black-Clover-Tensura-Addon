@@ -18,6 +18,7 @@ public final class SystemBoot {
         done = true;
         modBus.addListener(SystemNet::registerPayloads);
         SystemLadyEntities.init(modBus);
+        com.newuniverse.nusmp.gacha.GachaBoot.init(modBus, gameBus);
         com.newuniverse.nusmp.shishou.linked.LinkedEntities.init(modBus);
         com.newuniverse.nusmp.shishou.linked.LinkedWorlds.init(modBus, gameBus);
         gameBus.addListener((ServerTickEvent.Post e) -> SystemService.tick(e.getServer()));

@@ -37,7 +37,7 @@ class SkillIconsV3Test {
             // 5.64.0: the Sage-Forge Hammer skills use the hammer icon
             "forge_lord", "forge_anvil", "kamui",
             // 6.7.0: the Shinso System and the System Lady, painted by tools/shishou/gen_system_art.py, outside the repaint manifest
-            "shinso_system", "system_lady");
+            "shinso_system", "system_lady", "unlimited_gacha");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();

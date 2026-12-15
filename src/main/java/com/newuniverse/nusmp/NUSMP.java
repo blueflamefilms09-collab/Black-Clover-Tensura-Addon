@@ -278,6 +278,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.aura.BeastWillSpiritClientConfig.init(modEventBus, modContainer);                   // 3.60.0: beastwill.classicSpirits (nusmp/nusmp-beastwill-spirit-client.toml): the old Beast Will animal spirits
             com.newuniverse.nusmp.client.song.SongClient.init(modEventBus);
             com.newuniverse.nusmp.client.shishou.ShishouClient.init(modEventBus);      // Shishou: the throw / cast / next-skill keys, the movable HUD, the body renderer, the concealed tooltip
+            com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks

@@ -1,0 +1,135 @@
+package com.newuniverse.nusmp.gacha;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.PathfinderMob;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.goal.Goal;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+
+import java.util.EnumSet;
+import java.util.UUID;
+
+/**
+ * Why (6.11.0): a follower won from the Unlimited Gacha. Loyal to one owner, never saved, never targets or hurts players. One small goal does all the thinking, every 10 ticks: assist the owner's target, hold or follow by the
+ * order (0 follow, 1 guard, 2 assist, 3 stay), melee at 2 blocks or (archers, mages) a ranged hit up to 12 blocks every 30 ticks. No world scan, no projectile entities. Stats come from the card's level, clamped to the owner's EP.
+ */
+public class GachaFollowerEntity extends PathfinderMob {
+    private static final EntityDataAccessor<Integer> CARD = SynchedEntityData.defineId(GachaFollowerEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> STARS = SynchedEntityData.defineId(GachaFollowerEntity.class, EntityDataSerializers.INT);
+    private UUID owner;
+    private int order;
+    private double dmg = 4;
+    private double homeX, homeY, homeZ;
+    private int swing;
+
+    public GachaFollowerEntity(EntityType<? extends GachaFollowerEntity> type, Level level) { super(type, level); }
+
+    public static AttributeSupplier.Builder attributes() {
+        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
+    }
+
+    @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(CARD, 0); b.define(STARS, 0); }
+
+    public int card() { return entityData.get(CARD); }
+    public int stars() { return entityData.get(STARS); }
+    public GachaCards.Card cardInfo() { return GachaCards.ALL.get(Math.max(0, Math.min(GachaCards.ALL.size() - 1, card()))); }
+    public UUID owner() { return owner; }
+    public void setOrder(int o) { order = o; homeX = getX(); homeY = getY(); homeZ = getZ(); }
+
+    /** Sets the card, the owner and the stats; call once after creating. */
+    public void setup(UUID ownerId, int cardIdx, int stars, double ownerEp) {
+        owner = ownerId; entityData.set(CARD, cardIdx); entityData.set(STARS, stars);
+        GachaCards.Card c = GachaCards.ALL.get(cardIdx);
+        double power = GachaRules.power(c.level(), ownerEp);
+        double hp = GachaRules.hp(power, stars);
+        dmg = GachaRules.damage(power, stars);
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(dmg);
+        setHealth((float) hp);
+        setCustomName(net.minecraft.network.chat.Component.literal(c.name()));
+        setPersistenceRequired();
+    }
+
+    @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }
+    @Override public boolean shouldBeSaved() { return false; }
+    @Override public boolean removeWhenFarAway(double d) { return false; }
+    @Override public boolean canBeLeashed() { return false; }
+    @Override public void addAdditionalSaveData(CompoundTag t) { }
+    @Override public void readAdditionalSaveData(CompoundTag t) { }
+
+    @Override
+    public boolean hurt(DamageSource s, float a) {
+        var src = s.getEntity();
+        if (src != null && (src.getUUID().equals(owner) || (src instanceof GachaFollowerEntity f && owner != null && owner.equals(f.owner)))) return false;
+        return super.hurt(s, a);
+    }
+
+    @Override
+    public void die(DamageSource s) {
+        super.die(s);
+        if (!level().isClientSide) GachaService.onDown(this);
+    }
+
+    @Override
+    public void tick() {
+        super.tick();
+        if (level().isClientSide) return;
+        if (owner != null && tickCount % 40 == 0 && !(level().getPlayerByUUID(owner) instanceof ServerPlayer)) discard();
+    }
+
+    private final class Brain extends Goal {
+        private LivingEntity target;
+        Brain() { setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
+        @Override public boolean canUse() { return owner != null; }
+        @Override public boolean requiresUpdateEveryTick() { return true; }
+
+        @Override
+        public void tick() {
+            Player o = level().getPlayerByUUID(owner);
+            if (o == null) return;
+            if (swing > 0) swing--;
+            if (tickCount % 10 == 0) pick(o);
+            if (target != null && !target.isAlive()) target = null;
+            if (target != null && order != 3) {
+                double d = distanceToSqr(target);
+                getLookControl().setLookAt(target);
+                GachaCards.Card c = cardInfo();
+                boolean ranged = c.role() == 1 || c.role() == 2;
+                if (ranged && d <= 144 && d > 9) {
+                    getNavigation().stop();
+                    if (swing == 0) { swing = 30; target.hurt(damageSources().mobAttack(GachaFollowerEntity.this), (float) (dmg * 0.8)); }
+                } else if (d <= 5.0) {
+                    if (swing == 0) { swing = 20; swing(net.minecraft.world.InteractionHand.MAIN_HAND); doHurtTarget(target); }
+                } else if (tickCount % 10 == 0 && !(order == 1 && distanceToSqr(homeX, homeY, homeZ) > 64)) getNavigation().moveTo(target, 1.2);
+                return;
+            }
+            if (c4() && tickCount % 20 == 0) o.heal(1.5f);
+            if (order == 0 && tickCount % 10 == 0) {
+                double d = distanceToSqr(o);
+                if (d > 576) { moveTo(o.getX(), o.getY(), o.getZ()); getNavigation().stop(); }
+                else if (d > 16) getNavigation().moveTo(o, 1.15); else if (d < 6) getNavigation().stop();
+            }
+        }
+
+        private boolean c4() { return cardInfo().role() == 4 && order != 3; }
+
+        private void pick(Player o) {
+            LivingEntity t = o.getLastHurtMob();
+            if (t == null || !t.isAlive() || o.tickCount - o.getLastHurtMobTimestamp() > 200) t = o.getLastHurtByMob();
+            if (t == null || !t.isAlive() || t instanceof Player || t instanceof GachaFollowerEntity || distanceToSqr(t) > 576) { target = null; return; }
+            if (order == 1 && t.distanceToSqr(homeX, homeY, homeZ) > 64) { target = null; return; }
+            target = t;
+        }
+
+    }
+}

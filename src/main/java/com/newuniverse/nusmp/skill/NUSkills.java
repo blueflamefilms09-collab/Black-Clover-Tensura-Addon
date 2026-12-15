@@ -242,6 +242,7 @@ public final class NUSkills {
     /** Shinso System (6.7.0, Unique) and The System Lady (6.7.0, Ultimate): the sword's Self-Evolution System. Appended after Shishou so the older registry order is unchanged. */
     public static final DeferredHolder<ManasSkill, ShinsoSystemSkill> SHINSO_SYSTEM = SKILLS.register("shinso_system", ShinsoSystemSkill::new);
     public static final DeferredHolder<ManasSkill, SystemLadySkill> SYSTEM_LADY = SKILLS.register("system_lady", SystemLadySkill::new);
+    public static final DeferredHolder<ManasSkill, UnlimitedGachaSkill> UNLIMITED_GACHA = SKILLS.register("unlimited_gacha", UnlimitedGachaSkill::new);
 
     private NUSkills() {}
 

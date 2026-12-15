@@ -278,5 +278,11 @@
   "anime_multiverse.skill.mode.system_lady.system": "System",
   "anime_multiverse.skill.mode.system_lady.potential_release": "Potential Release",
   "anime_multiverse.skill.mode.system_lady.authority": "Authority Transfer",
-  "anime_multiverse.skill.mode.system_lady.consolidation": "Consolidation"
+  "anime_multiverse.skill.mode.system_lady.consolidation": "Consolidation",
+  "anime_multiverse.skill.unlimited_gacha": "Unlimited Gacha",
+  "anime_multiverse.skill.unlimited_gacha.description": "Unique. Draw from the mana around you. Every roll costs magicule and gives an item from the whole mod, Tensura and the world, or, from single S rank up, a loyal follower. The richer the mana where you stand, the higher the rarity can climb, from Error to triple S.",
+  "anime_multiverse.skill.mode.unlimited_gacha.roll": "Roll",
+  "anime_multiverse.skill.mode.unlimited_gacha.summon": "Summon",
+  "anime_multiverse.skill.mode.unlimited_gacha.collection": "Collection",
+  "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall"
 }

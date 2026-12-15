@@ -15959,6 +15959,7 @@
   "subtitles.anime_multiverse.voice.lady_proud": "The System Lady: \u201cI am proud to have served.\u201d",
   "subtitles.anime_multiverse.voice.lady_god_of_wisdom": "The System Lady: \u201cMay the God of Wisdom watch over your journey.\u201d",
   "entity.anime_multiverse.system_lady": "The System Lady",
+  "entity.anime_multiverse.gacha_follower": "Gacha Follower",
   "entity.anime_multiverse.dungeon_lich": "The Dungeon Master",
   "effect.anime_multiverse.black_flame": "Black Flame",
   "key.anime_multiverse.shishou_throw": "Shishou: throw / recall",
@@ -21046,5 +21047,11 @@
   "anime_multiverse.skill.mode.system_lady.system": "System",
   "anime_multiverse.skill.mode.system_lady.potential_release": "Potential Release",
   "anime_multiverse.skill.mode.system_lady.authority": "Authority Transfer",
-  "anime_multiverse.skill.mode.system_lady.consolidation": "Consolidation"
+  "anime_multiverse.skill.mode.system_lady.consolidation": "Consolidation",
+  "anime_multiverse.skill.unlimited_gacha": "Unlimited Gacha",
+  "anime_multiverse.skill.unlimited_gacha.description": "Unique. Draw from the mana around you. Every roll costs magicule and gives an item from the whole mod, Tensura and the world, or, from single S rank up, a loyal follower. The richer the mana where you stand, the higher the rarity can climb, from Error to triple S.",
+  "anime_multiverse.skill.mode.unlimited_gacha.roll": "Roll",
+  "anime_multiverse.skill.mode.unlimited_gacha.summon": "Summon",
+  "anime_multiverse.skill.mode.unlimited_gacha.collection": "Collection",
+  "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall"
 }

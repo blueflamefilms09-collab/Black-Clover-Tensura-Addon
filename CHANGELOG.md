@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.11.0: the Unlimited Gacha (phase 1)
+NEW: Unique skill `unlimited_gacha` (Roll / Summon / Collection / Recall), the roll rules (E..EX, mana density cap, pity, daily cap, cooldown, magicule cost), items drawn from the whole item registry by rarity, 16 original followers from single-S up (loyal, orders, stars, recovering instead of dying, stored on logout), a reveal + collection screen, follower renderer with 25 skins (`tools/gacha_art.py`, PIL script, not an art app) and the skill icon. Tests: `GachaRulesTest`, self-test `relic.gacha` (in the smoke list). Doc: `docs/unlimited_gacha.md`.
+REPLACED: nothing. KEPT: everything.
+COST: see the doc (bounded: 4 followers per player, 60 per server, 10 results per packet).
+CAVEATS: not seen in a running game; no Tensura subordinate bridge yet (the Tensura jar is not available here); tunables are constants, not a config file; octuple relics, 30 followers, custom skills, weapons and armour, monster levels and the full density system are the next phases.
+
 ## 6.10.1: voice-count tests know the lady voice set
 FIXED: `SylphSoundsTest` and `SalamanderSoundsTest` pinned 120 older spoken lines and counted the 14 new `voice.lady_*` lines (6.9.0 build failure). Nothing else changed.
 
