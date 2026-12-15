@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.14.1: Wave Lash guard tests
+FIXED: two guard tests of the 6.14.0 build knew nothing of the new shape and icon: `KiBlastMathTest` (shapes appended last: WAVE_LASH now follows the three Naruto shapes) and `SkillIconsV3Test` (`wave_lash` is an own-painted icon, listed as legacy like the other hand-made ones). No game change.
+
 ## 6.14.0: Wave Lash, the prototype of the follower skills
 NEW: skill `wave_lash` (Extra, `anime_multiverse:wave_lash`), the first Wavecaller Adept active and the template for the rest: press and a whip of water cracks from the hand to what you look at, damage and a small shove to the target, half damage to up to 3 creatures beside it, all soaked (Slowness). Server decides aim, damage, cost and cooldown. Server config `wavelash.enabled / damage / magiculeCost / cooldown` (enabled = false makes it refuse).
 NEW: effect `VfxShape.WAVE_LASH` (appended) drawn by `WaveLashLayer`: a textured ribbon whip with a travelling wave (wide soft pass + white core), two flat foam rings on the ground, flung droplets, flashes at hand and impact. Our own pixel art: `wave_lash_ribbon / wave_lash_ring / wave_lash_drop` textures and the skill icon (`tools/vfx/gen_wave_lash_textures.py`, `gen_wave_lash_icon.py`), built from the recipe in `docs/research/irons/spells.md`; preview `docs/previews/gacha/wave_lash_textures.png`.
