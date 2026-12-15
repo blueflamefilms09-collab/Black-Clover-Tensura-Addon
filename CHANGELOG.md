@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.8.2: register the Linked Worlds dimension in the dimension audit
+FIXED: `DimensionAudit.NAMES` and `docs/compat/maps.md` now list `linked_worlds` (the 6.8.0 build failure). Nothing else changed.
+
 ## 6.8.1: fix the guard tests for the System screen and icons (6.7.0 to 6.8.0 build failures)
 FIXED: the System screen no longer draws before vanilla's blur (it overrides `renderBackground` with nothing and dims itself), the two new GUI classes are listed as fixed (not HUD) in `GuiMoveRegistry`, and the two new skill icons are listed as outside the repaint manifest. Nothing else changed.
 
