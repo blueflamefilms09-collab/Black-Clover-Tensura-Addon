@@ -566,7 +566,12 @@ public enum VfxShape {
     MAGI_PHASE,
     // ---- Saiyan Flight Trail (5.12.0, docs/saiyan_ki_blast_trail.md), appended after MAGI_PHASE, drawn by KiLayer (KiBlastFx): one piece of the ki ribbon from -> to (the flyer's last and present place), power 1, or 2 on a burst dash.
     // The server sends one piece every 4 ticks while a Saiyan flies and has moved (server setting saiyan flight.trail); the client setting saiyan.kiBlast2 = false draws nothing for it.
-    KI_TRAIL;
+    KI_TRAIL,
+    // ---- Naruto line (6.4.0, docs/naruto_vfx.md), appended after KI_TRAIL, drawn by vfx.client.layer.NarutoLayer: NARUTO_CHIDORI (a hand of lightning, optional bolt to 'to'), NARUTO_RIPPLE (space rippling shut round 'from', power = radius),
+    // NARUTO_CLONE (the smoke puff of a Shadow Clone at 'from'). Looks only; the Ki look switch (saiyan.classicVfx) draws nothing for them.
+    NARUTO_CHIDORI,
+    NARUTO_RIPPLE,
+    NARUTO_CLONE;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.4.0: Naruto VFX looks (Chidori, Kamui space ripple, Shadow Clone smoke)
+NEW: `NarutoLayer`, three shapes, scenes `tools/vfx_preview/scenes.d/naruto.json`, previews, `docs/naruto_vfx.md`. KEPT: everything; nothing sends them yet (looks first, for the owner to critique). Not seen in a game.
+
 ## 6.3.0: Amaterasu, and the Sharingan face sync fix
 NEW: Amaterasu mode (Mangekyo, Kamui), `skill/Amaterasu`, test, `docs/amaterasu.md`. FIXED: the face state is sent from a player tick, on open/close, login and when a viewer starts tracking (not only from the skill tick). KEPT: everything else. Cost: see doc. Not seen in a game.
 
