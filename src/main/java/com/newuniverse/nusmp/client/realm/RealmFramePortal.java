@@ -53,7 +53,7 @@ final class RealmFramePortal {
         // the light column: four faces fading upward, additive, in the realm colour
         float r = ((accent >> 16) & 255) / 255f, g = ((accent >> 8) & 255) / 255f, b = (accent & 255) / 255f, a = 0.38f * Math.min(1f, open);
         float h = 2.6f * Math.min(1f, open);
-        VertexConsumer col = buffers.getBuffer(RenderType.lightning());
+        VertexConsumer col = buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.lightning());
         face(col, m, x0, z0, x1, z0, y, h, r, g, b, a); face(col, m, x1, z0, x1, z1, y, h, r, g, b, a);
         face(col, m, x1, z1, x0, z1, y, h, r, g, b, a); face(col, m, x0, z1, x0, z0, y, h, r, g, b, a);
     }

@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.2.1: fix the realm portal light column to use SafeAdditive (6.1.0 build failure)
+FIXED: `RealmFramePortal` built `RenderType.lightning()` directly; it now goes through `client/SafeAdditive.lightning()`. KEPT: everything.
+
 ## 6.2.0: spirits update (Spirit Control, Spirit of Light, Spirit Dive at Djinn level)
 NEW: `spiritBoost` setting (default on), `SpiritBoostRules`, test, `docs/spirits_boost.md`. Spirit casts +up to 60 % damage and -up to 30 % cooldown with trust; Light beam x1.5/x1.6 (cap 5 -> 8 raw); Spirit Dive lends 0.8 of its attack to spells.
 REPLACED: nothing (numbers only change while the setting is on). KEPT: everything else; `spiritBoost=false` restores the old numbers.
