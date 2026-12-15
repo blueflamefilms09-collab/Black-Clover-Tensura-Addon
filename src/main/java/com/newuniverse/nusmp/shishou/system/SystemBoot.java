@@ -17,6 +17,7 @@ public final class SystemBoot {
         if (done) return;
         done = true;
         modBus.addListener(SystemNet::registerPayloads);
+        SystemLadyEntities.init(modBus);
         gameBus.addListener((ServerTickEvent.Post e) -> SystemService.tick(e.getServer()));
         gameBus.addListener((PlayerTickEvent.Post e) -> { if (e.getEntity() instanceof ServerPlayer p) SystemService.playerTick(p); });
         gameBus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SystemService.onLogout(e.getEntity().getUUID()));

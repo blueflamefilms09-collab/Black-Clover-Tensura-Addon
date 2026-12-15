@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.7.2: the System Lady has a body
+NEW: `SystemLadyEntity` (slim player-model NPC, own skin, spinning halo, two breathing feathered wings that spread wide during Authority), hovers behind the wielder from the angel beat to the farewell and during Authority; one per wielder, never saved, 5-minute hard lifetime, one map lookup per second. Art by `tools/shishou/gen_lady_art.py`. REPLACED: nothing. KEPT: the GUI angel. Not seen in a game; voice lines not wired yet. Planned next: the boss fight, the floating dungeon and the Portal to the Linked Worlds dimension.
+
 ## 6.7.1: fix the 6.7.0 build (System screen bar calls)
 FIXED: `SystemScreen.status` called `bar` without the GuiGraphics. Nothing else changed.
 

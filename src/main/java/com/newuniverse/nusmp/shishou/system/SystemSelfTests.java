@@ -26,6 +26,7 @@ public final class SystemSelfTests {
     private static Result run(MinecraftServer server) {
         if (!(SkillAPI.getSkillRegistry().get(NUSkills.SHINSO_SYSTEM.getId()) instanceof NUSkill)) return Result.fail("the Shinso System skill is not registered");
         if (!(SkillAPI.getSkillRegistry().get(NUSkills.SYSTEM_LADY.getId()) instanceof NUSkill lady) || lady.ultimateClass() != UltimateClass.LORD) return Result.fail("the System Lady is not a LORD Ultimate");
+        if (!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "system_lady"))) return Result.fail("the System Lady body entity is not registered");
         SystemState s = new SystemState();
         if (s.points() != SystemRules.START_POINTS || s.rank() != SystemRules.BASE_RANK) return Result.fail("a fresh System has the wrong start: " + s.points() + " points, rank " + s.rank());
         if (s.addStone(SystemRules.RANK_STEP * 2) != 2 || s.rank() != SystemRules.BASE_RANK + 2 || s.points() != SystemRules.START_POINTS + 2 * SystemRules.POINTS_PER_RANK) return Result.fail("two ranks did not pay two rank-ups");

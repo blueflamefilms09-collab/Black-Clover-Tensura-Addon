@@ -69,4 +69,14 @@ class SystemRulesTest {
             assertFalse(src.contains("ParticleTypes."), f + " uses no vanilla particle");
         }
     }
+
+    @org.junit.jupiter.api.Test
+    void ladyBodyIsBoundedAndNeverSaved() throws Exception {
+        String src = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/newuniverse/nusmp/shishou/system/SystemLadyEntity.java"));
+        org.junit.jupiter.api.Assertions.assertTrue(src.contains("shouldBeSaved() { return false; }"), "the Lady must never be saved");
+        org.junit.jupiter.api.Assertions.assertTrue(src.contains("tickCount > MAX_AGE"), "the Lady needs a hard lifetime");
+        org.junit.jupiter.api.Assertions.assertTrue(SystemLadyEntity.MAX_AGE <= 6000);
+        String svc = java.nio.file.Files.readString(java.nio.file.Path.of("src/main/java/com/newuniverse/nusmp/shishou/system/SystemLadyService.java"));
+        org.junit.jupiter.api.Assertions.assertFalse(svc.contains("net.minecraft.client"), "server class must not touch client code");
+    }
 }

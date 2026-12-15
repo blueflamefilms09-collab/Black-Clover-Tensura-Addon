@@ -18,3 +18,6 @@ Server: one saved record; a once-per-100-ticks skill check per player (one compa
 - The nodes can be bought and owned, but the **casts** behind most of them (Inferno Burst, Quick Zone, Dimension Jump, Finishing Flash, Complex Doppelganger multi-cast, Heavensight's grey sketch view, Skill Taker SP) come in 6.9.0 with their effects; Form Transformation's shapes come in 6.8.0.
 - The scene's strings and the System Lady's voice: no audio yet (ElevenLabs lines come later). The scene is not skippable yet.
 - Not seen in a game. The window's tilt is a squash in the orthographic GUI, not a true 3D rotation.
+
+## 6.7.2: the System Lady's body
+A slim player-model NPC (`system_lady`) with halo and wings, shown beside the wielder during the story (angel beat to farewell) and while Authority runs. Server-owned follower, one per wielder, not saved, hard lifetime 6000 ticks, no AI, one position update per tick, one spawn check per second. Client cost: player model plus 3 additive quads. Planned next (owner request): the boss fight from the anime, the floating dungeon, and the "Portal to the Linked Worlds" dimension built on the dungeon dimension (research first).

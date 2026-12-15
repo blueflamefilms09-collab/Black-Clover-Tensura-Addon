@@ -198,7 +198,19 @@ public final class SystemService {
         Scene sc = SCENES.get(w.getUUID());
         if (sc != null) runScene(server, w, s, sc, now);
         if (s.authority(now) && now % SystemRules.AUTHORITY_PULSE_TICKS == 0L) pulse(w, s, sc);
+        SystemLadyService.tick(w);
     }
+
+    /** Should her body stand beside the wielder now: from the angel beat to the farewell of the story, or while her Authority acts (6.7.2). */
+    public static boolean ladyVisible(ServerPlayer w) {
+        if (w.getServer() == null || !wielder(w)) return false;
+        Scene sc = SCENES.get(w.getUUID());
+        if (sc != null && sc.beat >= B_ANGEL && sc.beat < B_DISSOLVE) return true;
+        return st(w.getServer()).authority(w.level().getGameTime());
+    }
+
+    /** Her wings spread wide while Authority acts. */
+    public static boolean ladyActing(ServerPlayer w) { return w.getServer() != null && st(w.getServer()).authority(w.level().getGameTime()); }
 
     private static void runScene(MinecraftServer server, ServerPlayer w, SystemState s, Scene sc, long now) {
         long t = now - sc.start;
@@ -286,6 +298,7 @@ public final class SystemService {
     public static void onLogout(UUID id) {
         LAST_ACT.remove(id);
         SCENES.remove(id);
+        SystemLadyService.forget(id);
     }
 
     /** For the self-test: the number of live scenes. */
@@ -295,5 +308,6 @@ public final class SystemService {
     public static void clear() {
         for (Iterator<UUID> it = SCENES.keySet().iterator(); it.hasNext(); ) { it.next(); it.remove(); }
         LAST_ACT.clear();
+        SystemLadyService.clear();
     }
 }
