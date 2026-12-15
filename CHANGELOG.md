@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.2.3: Sea Temple tears only in deep ocean biomes
+NEW: server setting `seaDeepOnly` (default on). REPLACED: the any-ocean rule (`false` restores it). KEPT: witch biomes, caps. Cost: one biome check per player roll. Not seen in a game.
+
 ## 6.2.2: Witches' Forest tears only in dark forest and swamp biomes
 NEW: server setting `witchBiomesOnly` (default on): natural witch tears open only in dark forest, swamp, mangrove swamp. REPLACED: the any-forest rule (`false` restores it). KEPT: sea tears (any ocean), caps from 6.1.0. Cost: one biome check per player roll (every 30 min). Not seen in a game.
 
