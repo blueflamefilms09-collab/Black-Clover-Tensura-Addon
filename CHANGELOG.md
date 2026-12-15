@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.7.1: fix the 6.7.0 build (System screen bar calls)
+FIXED: `SystemScreen.status` called `bar` without the GuiGraphics. Nothing else changed.
+
 ## 6.7.0: Shishou's Self-Evolution System, the Shinso System and The System Lady
 NEW: Evolution points and ranks from the sword's meals, ten buyable nodes (anime costs), the Shinso System (Unique) and The System Lady (Ultimate) with her story scene, Potential Release, Authority Transfer, Consolidation, the tilting System screen, art script, research dossier in `docs/research/shishou/`. REPLACED: nothing. KEPT: all 31 sword skills and the Shishou Ultimate. Cost, status and caveats in `docs/shishou_system.md`: the casts behind most nodes (6.9.0) and the forms (6.8.0) are not built yet; no audio yet; not seen in a game.
 

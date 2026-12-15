@@ -120,11 +120,11 @@ public class SystemScreen extends Screen {
         long span = Math.max(1L, v.nextStone() - SystemRules.stoneFor(Math.max(SystemRules.BASE_RANK, v.rank())));
         float into = (v.stone() - SystemRules.stoneFor(Math.max(SystemRules.BASE_RANK, v.rank()))) / (float) span;
         g.drawString(font, "Self-Evolution", x, y + 16, 0xFF000000 | GOLD, false);
-        bar(x, y + 28, 190, into, 0xEFE589, "Magic stone value " + v.stone() + " / " + v.nextStone());
+        bar(g, x, y + 28, 190, into, 0xEFE589, "Magic stone value " + v.stone() + " / " + v.nextStone());
         g.drawString(font, "Mana", x, y + 46, 0xFF9FD8FF, false);
-        bar(x, y + 58, 190, v.maxMana() <= 0 ? 0 : v.mana() / (float) v.maxMana(), 0x4DA6FF, v.mana() + " / " + v.maxMana() + "   (sword level " + v.level() + ")");
+        bar(g, x, y + 58, 190, v.maxMana() <= 0 ? 0 : v.mana() / (float) v.maxMana(), 0x4DA6FF, v.mana() + " / " + v.maxMana() + "   (sword level " + v.level() + ")");
         g.drawString(font, "Durability", x, y + 76, 0xFFFFE0A0, false);
-        bar(x, y + 88, 190, v.durability() / (float) Math.max(1, v.durabilityMax()), 0xE8B04A, v.durability() + " / " + v.durabilityMax());
+        bar(g, x, y + 88, 190, v.durability() / (float) Math.max(1, v.durabilityMax()), 0xE8B04A, v.durability() + " / " + v.durabilityMax());
         g.drawString(font, v.releaseSecs() > 0 ? "Potential Release: active (" + v.releaseSecs() + " s)" : "Potential Release: ready when the sword has the mana and durability", x, y + 108, v.releaseSecs() > 0 ? 0xFFFFE9A8 : 0xFF8FA5C4, false);
         if (v.stage() >= SystemState.STAGE_LADY) g.drawString(font, v.authoritySecs() > 0 ? "Authority: " + v.authoritySecs() + " s left" : "Authority Transfer: ready (once a day)", x, y + 122, 0xFFFFFFFF, false);
         else g.drawString(font, "She sleeps in the sword. Use Potential Release at a quarter of your health.", x, y + 122, 0xFF8FA5C4, false);
