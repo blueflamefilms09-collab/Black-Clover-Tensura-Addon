@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.12.0: the Wavecaller Adept gets her approved 3D look
+NEW: a data-driven 3D character model for gacha followers: `assets/anime_multiverse/gacha_models/<name>.json` (exported from the approved Blockbench project by `tools/blockbench/export_game_model.py`) is built into a humanoid model by `client/gacha/CubeModelLoader` (every cube hangs on one of the seven vanilla bones, so walking, arm swing and head turn are vanilla). First user: the Wavecaller Adept (card id `tidecaller` is kept so saved collections still load): wide-brim hat with a Poseidon trident, coral shoulder pad and collar, navy robe with gold trim, bordered teal ribbon, open skirt halves that flare over black boots, teal leggings. 27 cubes on one 128x128 texture, all pixels hand-drawn for this mod.
+CHANGED: the card shown as "Tidecaller Adept" is now "Wavecaller Adept" (display name only).
+REPLACED: the Adept's old classic-skin look (the 25 rarity skins and `tidecaller.png` stay in the jar; every other follower still uses them). KEPT: everything else.
+COST: 27 cubes (about 160 quads) per follower in view, at most 4 followers per player, vanilla distance culling; the model is built once per resource reload, nothing per frame, no new packets or server work.
+CAVEATS: not seen in a running game; the cube-rotation sign conversion (Blockbench to vanilla) was reasoned out, not run in game, so pads and skirt flare may need a flip; no weapon for this character yet (it will get Tensura engravings and a Better Combat file with the weapon); the other 15 followers still use skins.
+
 ## 6.11.2: the map-colour guard, really fixed
 FIXED: the build kept failing on `MapBlockColourGuardTest` because `linked_portal` was added to the wrong table; the guard reads `tools/compat/map_block_colours.json`, which now has `"linked_portal": "COLOR_PURPLE"` (matches the `mapColor` in `GateRegistry`).
 ADDED (tools only, not in the jar): `tools/blockbench/geo_shot.js`, which opens any GeckoLib/Bedrock geo.json in real Blockbench for study, and the new follower-character painter work in progress.

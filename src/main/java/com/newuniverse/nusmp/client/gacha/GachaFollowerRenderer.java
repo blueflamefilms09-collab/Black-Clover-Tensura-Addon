@@ -4,6 +4,8 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.newuniverse.nusmp.client.SafeAdditive;
 import com.newuniverse.nusmp.gacha.GachaFollowerEntity;
+import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
 import net.minecraft.client.renderer.MultiBufferSource;
@@ -15,6 +17,9 @@ import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import org.joml.Matrix4f;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Why (6.11.0): a follower drawn as a classic (Steve) player model with a skin per rarity and role (tools/gacha_art.py), plus a turning aura ring at the feet for UR and SUR (one additive quad). Cost per follower in view: the player
  * model and at most one quad; at most 4 per player; vanilla entity distance culling. Not seen in a running game by its author.
@@ -23,9 +28,38 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     private static final String[] RAR = {"sr", "ssr", "sssr", "ur", "sur"};
     private static final ResourceLocation RING = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/system_lady/halo.png");
 
+    /** card id -> approved Blockbench character (6.12.0); the card id stays the saved one, the files carry the new name. */
+    private static final Map<String, String> MODEL_FILE = Map.of("tidecaller", "wavecaller");
+    private final Map<String, Cube> custom = new HashMap<>();
+
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.4f);
-        addLayer(new Ring(this));
+        addLayer(new Ring<>(this));
+        for (var en : MODEL_FILE.entrySet()) {
+            HumanoidModel<?> m = CubeModelLoader.load(ctx.getResourceManager(), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "gacha_models/" + en.getValue() + ".json"));
+            if (m != null) custom.put(en.getKey(), new Cube(ctx, castModel(m), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/" + en.getValue() + ".png")));
+        }
+    }
+
+    @SuppressWarnings("unchecked")
+    private static HumanoidModel<GachaFollowerEntity> castModel(HumanoidModel<?> m) { return (HumanoidModel<GachaFollowerEntity>) m; }
+
+    @Override
+    public void render(GachaFollowerEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
+        Cube c = custom.get(e.cardInfo().id());
+        if (c != null) { c.render(e, yaw, partial, pose, buffers, light); return; }
+        super.render(e, yaw, partial, pose, buffers, light);
+    }
+
+    /** One approved character: its own humanoid model and its own 128x128 texture. */
+    private static final class Cube extends MobRenderer<GachaFollowerEntity, HumanoidModel<GachaFollowerEntity>> {
+        private final ResourceLocation tex;
+        Cube(EntityRendererProvider.Context ctx, HumanoidModel<GachaFollowerEntity> model, ResourceLocation tex) {
+            super(ctx, model, 0.4f);
+            this.tex = tex;
+            addLayer(new Ring<>(this));
+        }
+        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return tex; }
     }
 
     @Override
@@ -35,8 +69,8 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
         return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/" + RAR[r] + "_" + Math.max(0, Math.min(4, c.role())) + ".png");
     }
 
-    private static final class Ring extends RenderLayer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
-        Ring(RenderLayerParent<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> parent) { super(parent); }
+    private static final class Ring<M extends EntityModel<GachaFollowerEntity>> extends RenderLayer<GachaFollowerEntity, M> {
+        Ring(RenderLayerParent<GachaFollowerEntity, M> parent) { super(parent); }
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, GachaFollowerEntity e, float limb, float limbAmt, float partial, float age, float headYaw, float headPitch) {
