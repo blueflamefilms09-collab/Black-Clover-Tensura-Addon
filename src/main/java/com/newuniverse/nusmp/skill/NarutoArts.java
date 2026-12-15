@@ -30,11 +30,15 @@ import java.util.List;
  */
 public final class NarutoArts {
     private NarutoArts() {}
-    public static final String[] IDS = {"chidori", "shadow_clone", "genjutsu"};
-    public static final String[] NAMES = {"Chidori", "Shadow Clone", "Genjutsu"};
+    public static final String[] IDS = {"chidori", "shadow_clone", "genjutsu", "copy", "tsukuyomi"};
+    public static final String[] NAMES = {"Chidori", "Shadow Clone", "Genjutsu", "Sharingan Copy", "Tsukuyomi"};
     public static final int COUNT = IDS.length;
     public static final double CHIDORI_RAW = 36, CHIDORI_RANGE = 10, GENJUTSU_RANGE = 24;
-    public static final int CHIDORI_REST = 400, CLONE_REST = 300, GENJUTSU_REST = 500, CLONE_TICKS = 600, MAX_CLONES = 2, MARK_CAP = 16;
+    public static final int CHIDORI_REST = 400, CLONE_REST = 300, GENJUTSU_REST = 500, CLONE_TICKS = 600, MAX_CLONES = 2, MARK_CAP = 16,
+            COPY_REST = 900, COPY_TICKS = 1200, COPY_EFFECTS = 4, TSUKUYOMI_REST = 1800, TSUKUYOMI_TICKS = 100;
+    public static final double COPY_RANGE = 16, COPY_SHARE = 0.25, COPY_CAP = 6, TSUKUYOMI_RANGE = 24, TSUKUYOMI_RAW = 30;
+    static final net.minecraft.resources.ResourceLocation COPY_ID = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "sharingan_copy");
+    static final String COPY_UNTIL = "anime_multiverse_copy_until";
 
     /** Mode {@code idx} (0..COUNT-1) of the line, cooldown slot {@code cd}. */
     static void press(ManasSkillInstance i, ServerPlayer p, int idx, int cd) {
@@ -42,7 +46,9 @@ public final class NarutoArts {
         switch (idx) {
             case 0 -> { if (chidori(p)) i.setCoolDown(NUSMP.ticksToSeconds(CHIDORI_REST), cd); }
             case 1 -> { if (clone(p)) i.setCoolDown(NUSMP.ticksToSeconds(CLONE_REST), cd); }
-            default -> { if (genjutsu(p)) i.setCoolDown(NUSMP.ticksToSeconds(GENJUTSU_REST), cd); }
+            case 2 -> { if (genjutsu(p)) i.setCoolDown(NUSMP.ticksToSeconds(GENJUTSU_REST), cd); }
+            case 3 -> { if (copy(p)) i.setCoolDown(NUSMP.ticksToSeconds(COPY_REST), cd); }
+            default -> { if (tsukuyomi(p)) i.setCoolDown(NUSMP.ticksToSeconds(TSUKUYOMI_REST), cd); }
         }
     }
 
@@ -116,6 +122,60 @@ public final class NarutoArts {
         t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, BalanceLaw.controlTicks(t, 120), 0, false, true));
         VfxSpawn.send(p.serverLevel(), VfxShape.NARUTO_RIPPLE, t.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), 0xFFB01030, 24, 1.2f);
         MangekyoSkill.say(p, "Genjutsu: they are caught in your eyes.");
+        return true;
+    }
+
+    /** Sharingan Copy: read one creature in sight (eyes open). For {@link #COPY_TICKS} ticks you gain up to {@link #COPY_EFFECTS} of its good effects and a quarter of its attack (capped), one copy at a time per player. */
+    static boolean copy(ServerPlayer p) {
+        if (!SharinganSkill.active(p)) { MangekyoSkill.say(p, "Open your eyes first."); return false; }
+        LivingEntity t = inSight(p, COPY_RANGE);
+        if (t == null) { MangekyoSkill.say(p, "Nothing in your sight."); return false; }
+        if (!pay(p, 4 * SharinganRules.DRAIN_PERCENT_PER_SECOND / 100.0)) return false;
+        expire(p, true);
+        int n = 0;
+        for (MobEffectInstance e : new java.util.ArrayList<>(t.getActiveEffects())) {
+            if (n >= COPY_EFFECTS) break;
+            if (!e.getEffect().value().isBeneficial()) continue;
+            p.addEffect(new MobEffectInstance(e.getEffect(), Math.min(COPY_TICKS, e.getDuration()), e.getAmplifier(), false, true));
+            n++;
+        }
+        double atk = t.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) == null ? 0 : t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        var mine = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        double gain = Math.min(COPY_CAP, atk * COPY_SHARE);
+        if (mine != null && gain > 0) {
+            mine.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(COPY_ID, gain, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            p.getPersistentData().putLong(COPY_UNTIL, p.serverLevel().getGameTime() + COPY_TICKS);
+        }
+        VfxSpawn.send(p.serverLevel(), VfxShape.NARUTO_RIPPLE, t.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), 0xFFE02828, 16, 0.8f);
+        MangekyoSkill.say(p, "Copied: " + t.getName().getString() + (n > 0 ? " (" + n + " effects)" : "") + (gain > 0 ? ", +" + String.format("%.1f", gain) + " attack." : "."));
+        return true;
+    }
+
+    /** Ends the copy once its time is up (or at once with {@code force}); runs once a second, cheap. */
+    static void expire(ServerPlayer p, boolean force) {
+        var mine = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);
+        if (mine == null || !mine.hasModifier(COPY_ID)) return;
+        if (force || p.serverLevel().getGameTime() >= p.getPersistentData().getLong(COPY_UNTIL)) mine.removeModifier(COPY_ID);
+    }
+
+    /** Tsukuyomi: needs the Mangekyo or Kamui. One foe in sight is pulled into a dream: held almost still, blind, weak and sick for 5 s, and takes one hit of {@link #TSUKUYOMI_RAW} raw. */
+    static boolean tsukuyomi(ServerPlayer p) {
+        var sk = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        if (sk.getSkill(NUSkills.MANGEKYO_SHARINGAN.getId()).isEmpty() && sk.getSkill(NUSkills.KAMUI.getId()).isEmpty()) { MangekyoSkill.say(p, "Only the Mangekyo can cast Tsukuyomi."); return false; }
+        if (!SharinganSkill.active(p)) { MangekyoSkill.say(p, "Open your eyes first."); return false; }
+        LivingEntity t = inSight(p, TSUKUYOMI_RANGE);
+        if (t == null) { MangekyoSkill.say(p, "Nothing in your sight."); return false; }
+        if (!pay(p, 12 * SharinganRules.DRAIN_PERCENT_PER_SECOND / 100.0)) return false;
+        int d = BalanceLaw.controlTicks(t, TSUKUYOMI_TICKS);
+        t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, d, 6, false, true));
+        t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, d, 0, false, true));
+        t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, d, 3, false, true));
+        t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, d, 3, false, true));
+        t.addEffect(new MobEffectInstance(MobEffects.CONFUSION, d, 0, false, true));
+        float dmg = BalanceLaw.damage(p, t, (float) TSUKUYOMI_RAW, 0.5);
+        if (dmg > 0f) t.hurt(p.serverLevel().damageSources().magic(), dmg);
+        VfxSpawn.send(p.serverLevel(), VfxShape.NARUTO_RIPPLE, t.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), 0xFF8A0010, 40, 1.6f);
+        MangekyoSkill.say(p, "Tsukuyomi: seventy-two hours in a single breath.");
         return true;
     }
 

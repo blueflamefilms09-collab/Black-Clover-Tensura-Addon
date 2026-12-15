@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.6.0: Sharingan Copy and Tsukuyomi
+NEW: two modes in the Sharingan, Mangekyo and Kamui (`NarutoArts`): Copy (effects and a share of attack for 60 s) and Tsukuyomi (Mangekyo and up: long hold plus a hit), research prompt for Reincarnated as a Sword (`docs/research_prompt_reincarnated_as_a_sword.md`). REPLACED: nothing. KEPT: all older modes. Caveats in `docs/naruto_vfx.md`; not seen in a game; Copy does not copy Tensura skills.
+
 ## 6.5.0: Chidori, Shadow Clone, Genjutsu, Dynamic Vision and Chakra Sight, Kamui space ripple
 NEW: `skill/NarutoArts` (3 modes on the Sharingan, Mangekyo and Kamui; 2 passives while the eyes are open), the Kamui ripple on the vortex and the way out, Shadow Clone as a variant of the Real Double entity (`isShadow`: not mirrored, one hit pops it into smoke), test, doc. REPLACED: nothing. KEPT: every older mode and the mirror double look. Cost and caveats in `docs/naruto_vfx.md`; not seen in a game; the Tensura Body Double was not read (no jar), the existing Real Double was reused.
 
