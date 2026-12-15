@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.1.0: realm portals (witch and sea) rarer and End-portal-frame style
+
+**FIXED**: the Witches' Forest and Hidden Sea Temple tears spawned everywhere: new SERVER settings `realms.maxTears` (4), `realms.tearSpacing` (300 blocks) and `realms.tearRollMinutes` (30) replace the fixed 24 / 48 blocks / 3 minutes. **NEW look** (CLIENT `realm.frameStyle`, default on): a ring of 12 End-portal frames with Eyes, a 3x3 End-portal surface and a light column in the realm's colour; the crossed-plane rift that overlapped itself is kept behind `frameStyle = false`. Preview: docs/previews/realm_portals/now_vs_new.png (a schematic). **KEPT**: the Gate Sigil, entering, EP gates, the hard cap of 24. **Cost**: docs/realm_portals.md. **Not checked**: not seen in a game; the frames are drawn, not real blocks; the End portal shader may look different under some shader packs.
+
 ## 6.0.0: soul cores paused (the minor reached 99, so the next major)
 
 **NEW setting**: SERVER `avatar.soulCoresEnabled` (nusmp-avatar-server.toml), default **false**: the Genesis (soul) Cores and the Soul Forge are paused. A core does nothing ("Soul Cores are paused on this server."), the Soul Forge and the creation screen refuse, and no new cores drop from dungeon bosses, so no new NPC Avatars (and no new Avatar unique skills) are made. Set it to true to get the system back exactly as it was.

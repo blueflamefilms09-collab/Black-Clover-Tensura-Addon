@@ -48,12 +48,19 @@ public final class RealmTearClient {
         Vec3 cam = e.getCamera().getPosition();
         PoseStack pose = new PoseStack();
         var buffers = mc.renderBuffers().bufferSource();
+        int drawn = 0;
         for (RealmTearNet.Entry t : list) {
             float age = now - firstSeen + partial;
             int left = t.left() - (int) (now - receivedAt);
             float open = RiftRules.openness((int) age, Math.max(0, left));
             if (open <= 0.02f) continue;
             double fy = t.y() - 1.2;                                   // a tear floats 1.2 blocks over the ground it opened on
+            if (RealmPortalConfig.frames()) {                                // 6.1.0: the End-portal-frame look (the rift slit stays behind frameStyle = false)
+                double dx = t.x() - cam.x, dz = t.z() - cam.z;
+                if (dx * dx + dz * dz > RealmFramePortal.RANGE * RealmFramePortal.RANGE || drawn++ >= RealmFramePortal.MAX_DRAWN) continue;
+                RealmFramePortal.draw(mc, pose, buffers, cam.x, cam.y, cam.z, t.x(), fy, t.z(), t.gate(), open, ACCENT[t.realm()]);
+                continue;
+            }
             long seed = (Double.doubleToLongBits(t.x()) * 31L) ^ Double.doubleToLongBits(t.z());
             pose.pushPose();
             pose.translate(t.x() - cam.x, fy - cam.y, t.z() - cam.z);

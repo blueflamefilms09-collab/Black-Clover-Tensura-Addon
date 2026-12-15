@@ -299,6 +299,7 @@ public class NUSMP {
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.song.SongClientConfig.SPEC, "nusmp/nusmp-song-client.toml");
             com.newuniverse.nusmp.client.butoh.DanceClient.register(NeoForge.EVENT_BUS);
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.portal.SpatialPortalConfig.SPEC, "nusmp/nusmp-spatial-portal.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.realm.RealmPortalConfig.SPEC, "nusmp/nusmp-realm-portal-client.toml");   // 6.1.0: realm.frameStyle (the End-portal-frame look of the realm tears)
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.VfxSafeBlendConfig.SPEC, "nusmp/nusmp-vfx-client.toml");      // 1.105.0: vfx.safeBlend (the square bug fix)
             com.newuniverse.nusmp.vfx.client.FlatPropsConfig.init(modEventBus, modContainer);                                  // visual.flatProps (CLIENT, default off): the flat sword / axe / shield / paper-figure cut-outs stay hidden
             com.newuniverse.nusmp.client.geo.WingsOnBackConfig.init(modEventBus, modContainer);                              // visual.wingsOnBack (CLIENT, default on): wings worn on a player sweep backward on the back, not forward (docs/wings_on_back.md); off = the old drawing

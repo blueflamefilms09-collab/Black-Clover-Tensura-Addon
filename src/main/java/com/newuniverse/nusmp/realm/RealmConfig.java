@@ -11,7 +11,7 @@ public final class RealmConfig {
     public static final ModConfigSpec.BooleanValue ENABLED, TEARS, BUILD_ON_ENTRY, EP_GATE;
     public static final ModConfigSpec.DoubleValue WITCHES_EP, SEA_EP;
     public static final ModConfigSpec.DoubleValue TEAR_CHANCE;
-    public static final ModConfigSpec.IntValue BOSS_RESPAWN_MINUTES;
+    public static final ModConfigSpec.IntValue BOSS_RESPAWN_MINUTES, MAX_TEARS_NOW, TEAR_SPACING, TEAR_ROLL_MINUTES;
     public static final ModConfigSpec.BooleanValue WITCH_FIGHT, TEMPLE_GAME, ELF_EVENT, ELF_PVP, ELF_PALACE, QUEEN_YIELD, SEA_FULL_MOON, TEMPLE_WISH, WITCH_COUNTERS, VETTO_PHASES;
     public static final ModConfigSpec.DoubleValue SOUL_CHANCE;
 
@@ -24,6 +24,9 @@ public final class RealmConfig {
                 .define("tears", true);
         TEAR_CHANCE = b.comment("The chance that a tear opens at one roll (one roll per player every three minutes, in a matching biome, when no tear is already near).")
                 .defineInRange("tearChance", 0.35, 0.0, 1.0);
+        MAX_TEARS_NOW = b.comment("6.1.0: the most natural tears and gates open on the whole server at once (the old fixed number was 24, which made them seem to be everywhere).").defineInRange("maxTears", 4, 0, 24);
+        TEAR_SPACING = b.comment("6.1.0: the least distance (blocks) between a new tear and any other tear (the old fixed gap was 48).").defineInRange("tearSpacing", 300, 16, 3000);
+        TEAR_ROLL_MINUTES = b.comment("6.1.0: minutes between two tear rolls of one player (the old fixed gap was 3).").defineInRange("tearRollMinutes", 30, 1, 600);
         BUILD_ON_ENTRY = b.comment("The first player to enter a realm builds its village or temple (once, about 20 chunks, a few seconds). Off: nothing is built and the realm is bare terrain.")
                 .define("buildOnEntry", true);
         BOSS_RESPAWN_MINUTES = b.comment("Minutes before the boss of a realm stands again after it fell.")

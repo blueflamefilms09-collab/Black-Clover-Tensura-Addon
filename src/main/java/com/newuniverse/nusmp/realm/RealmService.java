@@ -180,18 +180,18 @@ public final class RealmService {
         for (ServerPlayer p : new ArrayList<>(ow.players())) {
             if (p.isSpectator() || !p.isAlive()) continue;
             long last = LAST_ATTEMPT.computeIfAbsent(p.getUUID(), k -> now - RealmRules.ATTEMPT_EVERY / 2);
-            if (!RealmRules.attemptDue(now, last)) continue;
+            if (now - last < RealmConfig.get(RealmConfig.TEAR_ROLL_MINUTES) * 1200L) continue;      // 6.1.0: the gap is a setting (30 min by default)
             LAST_ATTEMPT.put(p.getUUID(), now);
             var biome = ow.getBiome(p.blockPosition());
             Realm r = RealmRules.realmFor(biome.is(BiomeTags.IS_FOREST), biome.is(BiomeTags.IS_OCEAN) || biome.is(BiomeTags.IS_DEEP_OCEAN), p.getRandom().nextDouble());
             if (r == null) continue;
             int nearby = 0;
-            double sp2 = (double) RealmRules.MIN_SPACING * RealmRules.MIN_SPACING;
+            double sp2 = (double) RealmConfig.get(RealmConfig.TEAR_SPACING) * RealmConfig.get(RealmConfig.TEAR_SPACING);      // 6.1.0: far apart (300 blocks by default)
             for (RealmData.Tear t : d.tears) {
                 double dx = p.getX() - t.x(), dz = p.getZ() - t.z();
                 if (dx * dx + dz * dz <= sp2) nearby++;
             }
-            if (!RealmRules.opens(p.getRandom().nextDouble(), chance, d.tears.size(), nearby)) continue;
+            if (!RealmRules.opens(p.getRandom().nextDouble(), chance, d.tears.size(), nearby, RealmConfig.get(RealmConfig.MAX_TEARS_NOW))) continue;
             double ang = p.getRandom().nextDouble() * Math.PI * 2, dist = RealmRules.NEAR_MIN + p.getRandom().nextDouble() * (RealmRules.NEAR_MAX - RealmRules.NEAR_MIN);
             int x = (int) Math.floor(p.getX() + Math.cos(ang) * dist), z = (int) Math.floor(p.getZ() + Math.sin(ang) * dist);
             if (!ow.hasChunkAt(new BlockPos(x, p.getBlockY(), z))) continue;

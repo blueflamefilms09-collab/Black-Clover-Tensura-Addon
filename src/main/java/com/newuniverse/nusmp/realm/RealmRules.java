@@ -75,6 +75,9 @@ public final class RealmRules {
     /** The same with the server's own chance (the setting {@code tearChance}). */
     public static boolean opens(double roll, double chance, int total, int nearby) { return roll < chance && total < MAX_TEARS && nearby == 0; }
 
+    /** 6.1.0: the same with the server's own cap on tears alive (the setting {@code maxTears}, never above {@link #MAX_TEARS}). */
+    public static boolean opens(double roll, double chance, int total, int nearby, int cap) { return roll < chance && total < Math.min(Math.max(cap, 0), MAX_TEARS) && nearby == 0; }
+
     public static long expiry(long now, boolean gate) { return now + (gate ? GATE_LIFE : TEAR_LIFE); }
 
     /** The realm a biome leads to: forest to the Witches, ocean to the Sea; both: by {@code roll}; neither: null. */
