@@ -392,10 +392,38 @@ def tidecaller8():
         E('t4_boot_l', (0, 0, -2), (4, 7, 2), BLACK, 0.6)]
     return build('tidecaller', skin, extras)
 
+def tidecaller9():
+    """Sea-priest v12: robe base = winged-mantle layout redrawn in 3 materials (navy / gold / teal), coral shoulder pads, teal leggings, black boots, Aquamancer-template hat with a Poseidon trident. Own pixels."""
+    import gacha_art as A
+    pal = ((30, 120, 150), (22, 40, 82), (232, 240, 246), (46, 74, 112), (80, 230, 255))
+    skin = A.skin('sr', 1, out='tidecaller', pal=pal, hood=False, acc=(255, 214, 120))
+    NAVY, TEAL, CORAL, BLACK = (22, 40, 86), (30, 120, 150), (244, 99, 53), (26, 26, 34)
+    E = lambda n, f, t, c, inf=0, rot=None, org=None: (n, f, t, c, None, None, 0, inf, rot, org)
+    extras = [
+        E('x9_brim', (-8, 29, -8), (8, 30, 8), NAVY, 0, (5, 0, 0), (0, 29.6, 0)),
+        E('x9_crown', (-4.5, 29.5, -4.5), (4.5, 34.5, 4.5), NAVY, 0.25),
+        E('x9_cone', (-2.5, 34.5, -2.5), (2.5, 42.5, 2.5), NAVY, 0.25, (-17.5, 0, 0), (0, 34.5, -2)),
+        E('x9_inner', (-4, 12, -2), (4, 24, 2), NAVY, 0.51),
+        E('x9_chest', (-5, 13, -3), (5, 25, 3), NAVY, 0),
+        E('x9_tabard', (-2.5, 2, -3.2), (2.5, 23, -3.2), TEAL, 0),
+        E('x9_sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, 0.4),
+        E('x9_sleeve_l', (4, 12, -2), (8, 24, 2), NAVY, 0.4),
+        E('x9_wing_r1', (-11.75, 20.5, -2.5), (-4.75, 25.5, 2.5), CORAL, 0.4, (0, 0, -7.5), (-4.75, 23.5, 0.5)),
+        E('x9_wing_r2', (-11.75, 20, -2.5), (-4.75, 25, 2.5), CORAL, 0, (0, 0, -27.5), (-4.75, 23, 0.5)),
+        E('x9_wing_l1', (4.75, 20.5, -2.5), (11.75, 25.5, 2.5), CORAL, 0.4, (0, 0, 7.5), (4.75, 23.5, 0.5)),
+        E('x9_wing_l2', (4.75, 20, -2.5), (11.75, 25, 2.5), CORAL, 0, (0, 0, 27.5), (4.75, 23, 0.5)),
+        E('x9_leg_r', (-4, 0, -2), (0, 12, 2), TEAL, 0.25),
+        E('x9_leg_l', (0, 0, -2), (4, 12, 2), TEAL, 0.25),
+        E('x9_skirt_r', (-4.5, 2, -2.5), (0.5, 14, 2.5), NAVY, 0.05, (0, 0, 5), (-0.5, 14, 0.5)),
+        E('x9_skirt_l', (-0.5, 2, -2.5), (4.5, 14, 2.5), NAVY, 0.05, (0, 0, -5), (0.5, 14, 0.5)),
+        E('x9_boot_r', (-4, 0, -2), (0, 7, 2), BLACK, 0.6),
+        E('x9_boot_l', (0, 0, -2), (4, 7, 2), BLACK, 0.6)]
+    return build('tidecaller', skin, extras)
+
 def _hand():
-    import gacha_hand_tidecaller, gacha_hand_tide4, gacha_hand_tide5, gacha_hand_tide6, gacha_hand_tide7, gacha_hand_tide8  # noqa: registers the hand-drawn grids
+    import gacha_hand_tidecaller, gacha_hand_tide4, gacha_hand_tide5, gacha_hand_tide6, gacha_hand_tide7, gacha_hand_tide8, gacha_hand_tide9  # noqa: registers the hand-drawn grids
 _hand()
-CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3, 'tidecaller4': tidecaller4, 'tidecaller5': tidecaller5, 'tidecaller6': tidecaller6, 'tidecaller7': tidecaller7, 'tidecaller8': tidecaller8}
+CHARS = {'tidecaller': tidecaller, 'tidecaller2': tidecaller2, 'tidecaller3': tidecaller3, 'tidecaller4': tidecaller4, 'tidecaller5': tidecaller5, 'tidecaller6': tidecaller6, 'tidecaller7': tidecaller7, 'tidecaller8': tidecaller8, 'tidecaller9': tidecaller9}
 if __name__ == '__main__':
     out = os.path.join(HERE, 'gacha'); os.makedirs(out, exist_ok=True)
     for n in sys.argv[1:]:
