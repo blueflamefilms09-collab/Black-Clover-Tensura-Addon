@@ -22,6 +22,8 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue WAVE_LASH_DAMAGE;
     public static final ModConfigSpec.DoubleValue WAVE_LASH_MAGICULE_COST;
     public static final ModConfigSpec.IntValue WAVE_LASH_COOLDOWN;
+    public static final ModConfigSpec.BooleanValue ADEPT_ENABLED;
+    public static final ModConfigSpec.DoubleValue ADEPT_COST_SCALE, ADEPT_DAMAGE_SCALE;
 
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
@@ -134,6 +136,9 @@ public final class NUConfig {
         WAVE_LASH_DAMAGE = b.comment("Wave Lash damage (x1.5 when mastered).").defineInRange("damage", 9.0, 0.0, 10000.0);
         WAVE_LASH_MAGICULE_COST = b.defineInRange("magiculeCost", 120.0, 0.0, 1.0E9);
         WAVE_LASH_COOLDOWN = b.comment("Ticks (20 = 1 second).").defineInRange("cooldown", 30, 0, 1_000_000);
+        ADEPT_ENABLED = b.comment("The rest of the Wavecaller Adept set (Pearl Ward, Tidecaller's Dominion with its passives and six actives) works. false = they refuse and the passives do nothing.").define("adeptEnabled", true);
+        ADEPT_COST_SCALE = b.comment("Multiplier on the magicule price of the Adept's actives.").defineInRange("adeptCostScale", 1.0, 0.0, 100.0);
+        ADEPT_DAMAGE_SCALE = b.comment("Multiplier on the damage of the Adept's actives.").defineInRange("adeptDamageScale", 1.0, 0.0, 100.0);
         b.pop();
 
         b.push("danmachi");

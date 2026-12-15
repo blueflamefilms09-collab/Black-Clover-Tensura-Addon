@@ -90,3 +90,6 @@ Bounded cost per cast: capped entities (no per-tick spawns), nearby-player parti
 Every rank up also raises scaling (damage, radius, duration) by the rank multiplier in `SkillMath`.
 
 **TRNightmares:** the Modrinth file (1.4.2.5) is 1.19.2 Forge, already downloaded and readable for study. A CurseForge download is only worth it if CurseForge has a NEWER or 1.20+/NeoForge build; if you find one, send it, otherwise nothing more is needed.
+
+## Status (6.15.0): the Wavecaller Adept's set is built
+Built and in the jar: `wave_lash` (6.14.0), `pearl_ward` (Extra), `tidecallers_dominion` (Unique: one toggle for five passives, six actives on the wheel). Not built: trust gifting, per-character boss bar and boss mechanics, the follower using the skills in fights, sounds and cast animations, the other 29 followers. Nothing seen in a game yet.

@@ -21059,5 +21059,19 @@
   "anime_multiverse.skill.wave_lash": "Wave Lash",
   "anime_multiverse.skill.wave_lash.description": "A whip of living water cracks from your hand and strikes what you look at: full damage and a shove to the target, half damage to those beside it, and everything it touches is soaked and slowed. Mastery strengthens the lash and lengthens its reach.",
   "anime_multiverse.skill.msg.wave_lash.off": "Wave Lash is switched off on this server.",
-  "anime_multiverse.skill.msg.wave_lash.cooldown": "Wave Lash is on cooldown."
+  "anime_multiverse.skill.msg.wave_lash.cooldown": "Wave Lash is on cooldown.",
+  "anime_multiverse.skill.pearl_ward": "Pearl Ward",
+  "anime_multiverse.skill.pearl_ward.description": "Pearls of seawater rise round you and harden into a ward: a cushion of absorption hearts and a short burst of resistance. Mastery doubles down on the ward.",
+  "anime_multiverse.skill.tidecallers_dominion": "Tidecaller's Dominion",
+  "anime_multiverse.skill.tidecallers_dominion.description": "The sea answers you. One toggle wakes five passives together: Tidal Blood (regeneration), Sea's Embrace (water breathing, swimming grace), Coral Skin (resistance), Wave Reading (night sight and a glow on foes nearby) and Undertow Aura (foes close to you are slowed). Six actives wait on the wheel: Wave Lash, Tidal Barrier, Riptide Dash, Maelstrom, Tsunami Call and Pearl Salvo.",
+  "anime_multiverse.skill.mode.tidecaller.wave_lash": "Wave Lash",
+  "anime_multiverse.skill.mode.tidecaller.tidal_barrier": "Tidal Barrier",
+  "anime_multiverse.skill.mode.tidecaller.riptide_dash": "Riptide Dash",
+  "anime_multiverse.skill.mode.tidecaller.maelstrom": "Maelstrom",
+  "anime_multiverse.skill.mode.tidecaller.tsunami_call": "Tsunami Call",
+  "anime_multiverse.skill.mode.tidecaller.pearl_salvo": "Pearl Salvo",
+  "anime_multiverse.skill.msg.adept.off": "The Wavecaller Adept's skills are switched off on this server.",
+  "anime_multiverse.skill.msg.pearl_ward.cooldown": "Pearl Ward is on cooldown.",
+  "anime_multiverse.skill.msg.tidecaller.cooldown": "%s is on cooldown.",
+  "anime_multiverse.skill.msg.tidecaller.nofoe": "No foe in sight for the pearls."
 }

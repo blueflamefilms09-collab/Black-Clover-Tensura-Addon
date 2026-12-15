@@ -16,6 +16,8 @@ public final class NUSkills {
 
     // ---- Wavecaller Adept follower skills (docs/gacha/follower_skills_spec.md), appended ----
     public static final DeferredHolder<ManasSkill, WaveLashSkill> WAVE_LASH = SKILLS.register("wave_lash", WaveLashSkill::new);
+    public static final DeferredHolder<ManasSkill, PearlWardSkill> PEARL_WARD = SKILLS.register("pearl_ward", PearlWardSkill::new);
+    public static final DeferredHolder<ManasSkill, TidecallerDominionSkill> TIDECALLERS_DOMINION = SKILLS.register("tidecallers_dominion", TidecallerDominionSkill::new);
 
     // ---- DanMachi (Is It Wrong to Pick Up Girls in a Dungeon?) ----
     public static final DeferredHolder<ManasSkill, FireboltSkill> FIREBOLT =

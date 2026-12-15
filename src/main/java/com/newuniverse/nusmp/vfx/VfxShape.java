@@ -573,7 +573,16 @@ public enum VfxShape {
     NARUTO_RIPPLE,
     NARUTO_CLONE,
     // ---- Wavecaller Adept skills (docs/gacha/follower_skills_spec.md), appended after NARUTO_CLONE, drawn by vfx.client.layer.WaveLashLayer: WAVE_LASH a water whip from = the hand to = the impact (power = width scale); looks only.
-    WAVE_LASH;
+    WAVE_LASH,
+    // ---- rest of the Wavecaller Adept set (6.15.0), appended after WAVE_LASH, drawn by WaveLashLayer: WAVE_BARRIER (follows the caster, power = radius), WAVE_DASH (from -> to), WAVE_MAELSTROM (from = to = the centre on the ground, power = radius),
+    // WAVE_TSUNAMI (from -> to, power = width), WAVE_PEARL (one pearl from -> to), WAVE_WARD (follows the caster, orbiting pearls), WAVE_AURA (follows the caster, the Dominion switching on). Looks only.
+    WAVE_BARRIER,
+    WAVE_DASH,
+    WAVE_MAELSTROM,
+    WAVE_TSUNAMI,
+    WAVE_PEARL,
+    WAVE_WARD,
+    WAVE_AURA;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();
