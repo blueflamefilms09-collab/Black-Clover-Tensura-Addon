@@ -25,7 +25,7 @@ public class AvatarBuilderMenu extends AbstractContainerMenu {
 
     /** Opens the creation screen for a player (the Genesis Core item calls this) and sends the race list. Does nothing when the Avatar system is off. */
     public static void open(ServerPlayer player) {
-        if (!AvatarConfig.enabled()) {
+        if (!AvatarConfig.creationEnabled()) {
             player.displayClientMessage(Component.translatable("anime_multiverse.avatar.gui.disabled"), true);
             return;
         }

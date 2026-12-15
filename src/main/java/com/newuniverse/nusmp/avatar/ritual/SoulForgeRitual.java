@@ -112,7 +112,7 @@ public final class SoulForgeRitual {
      * Opens the classic screen when the config says so, otherwise starts the ritual if the player may.
      */
     public static void interact(ServerPlayer p, BlockPos forge) {
-        if (!AvatarConfig.enabled()) { p.displayClientMessage(note("message.anime_multiverse.avatar.disabled", "Avatars are disabled on this server.", ChatFormatting.RED), true); return; }
+        if (!AvatarConfig.creationEnabled()) { p.displayClientMessage(note("message.anime_multiverse.avatar.disabled", "Avatars are disabled on this server.", ChatFormatting.RED), true); return; }
         if (!AvatarSoulForgeConfig.soulForgeUi()) { AvatarBuilderMenu.open(p); return; }
         if (ACTIVE.containsKey(p.getUUID()) || !p.isAlive() || p.isSpectator() || p.isPassenger() || p.isSleeping()) return;
         int have = AvatarManager.get(p.getServer()).count(p.getUUID());

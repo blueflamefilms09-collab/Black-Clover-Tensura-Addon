@@ -44,7 +44,7 @@ public final class GenesisCoreDrops {
     public static void onDeath(LivingDeathEvent e) {
         try {
             LivingEntity dead = e.getEntity();
-            if (dead.level().isClientSide || !AvatarConfig.enabled() || !isDungeonBoss(dead)) return;
+            if (dead.level().isClientSide || !AvatarConfig.creationEnabled() || !isDungeonBoss(dead)) return;
             for (ServerPlayer p : QuestHooks.participants(dead, e.getSource())) maybeGive(p);
         } catch (RuntimeException | LinkageError t) {
             // a drop must never disturb a boss death

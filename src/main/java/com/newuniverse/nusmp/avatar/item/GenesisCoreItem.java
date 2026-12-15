@@ -33,8 +33,8 @@ public class GenesisCoreItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(stack);
-        if (!AvatarConfig.enabled()) {
-            sp.displayClientMessage(Component.literal("Avatars are disabled on this server.").withStyle(ChatFormatting.RED), true);
+        if (!AvatarConfig.creationEnabled()) {
+            sp.displayClientMessage(Component.literal("Soul Cores are paused on this server.").withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.fail(stack);
         }
         if (!AvatarSoulForgeConfig.coreWorksAlone()) {

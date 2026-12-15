@@ -10,7 +10,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class AvatarConfig {
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue ENABLED;
+    private static final ModConfigSpec.BooleanValue ENABLED, SOUL_CORES;
     private static final ModConfigSpec.IntValue OUTCOME_TICKS, LUCK_THRESHOLD, MAX_AVATARS, REROLL_COST_MAGICULE, NAMING_SLEEP_SECONDS, REROLLS_MAX;
     private static final ModConfigSpec.DoubleValue BETRAYAL, SOUL, ORDINARY, NAMING_MIN, NAMING_MAX, TAX_PERCENT, FRENZY_BURN, DROP_CHANCE,
             BETRAYAL_HIT_CAP, LUCK_SHIFT_PER_POINT, LUCK_SHIFT_MAX;
@@ -20,6 +20,8 @@ public final class AvatarConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("avatar");
         ENABLED = b.comment("Master switch of the whole Avatar system (Genesis Core use, spawning, outcomes).").define("enabled", true);
+        SOUL_CORES = b.comment("5.100.0: the Genesis (soul) Cores and the Soul Forge: making NPC Avatars. false (the default for now, the system is paused) = the cores do nothing, the Soul Forge refuses, no new cores drop; Avatars that already exist are left alone. true = the system as before.")
+                .define("soulCoresEnabled", false);
         MAX_AVATARS = b.comment("How many living Avatars one player can have at once.").defineInRange("maxAvatarsPerPlayer", 1, 1, 16);
         OUTCOME_TICKS = b.comment("Ticks from creation until the outcome roll (72000 = three in-game days).").defineInRange("outcomeTicks", 72000, 20, 24 * 72000);
         BETRAYAL = b.comment("Base chance of Betrayal at the outcome roll, before the luck shift.").defineInRange("betrayalBase", 0.30, 0.0, 1.0);
@@ -47,6 +49,8 @@ public final class AvatarConfig {
 
     private static boolean ready() { return SPEC.isLoaded(); }
 
+    /** May a player MAKE an Avatar now (use a Genesis Core or the Soul Forge)? Existing Avatars are not affected. */
+    public static boolean creationEnabled() { return enabled() && ready() && SOUL_CORES.get(); }
     public static boolean enabled() { return !ready() || ENABLED.get(); }
     public static int maxAvatarsPerPlayer() { return ready() ? MAX_AVATARS.get() : 1; }
     public static int outcomeTicks() { return ready() ? OUTCOME_TICKS.get() : 72000; }

@@ -169,7 +169,7 @@ public final class SoulForgeSelfTests {
 
     // ---------------------------------------------------------------- start and cancel a ritual
     private static Result ritual(MinecraftServer server) {
-        if (!AvatarConfig.enabled()) return Result.ok("skipped: the Avatar system is switched off on this server");
+        if (!AvatarConfig.creationEnabled()) return Result.ok("skipped: soul cores are paused (soulCoresEnabled = false) or the Avatar system is off");
         if (!AvatarSoulForgeConfig.soulForgeUi()) return Result.ok("skipped: creationUi is classic");
         ServerPlayer p = SelfTests.player(server.overworld(), "AvatarForgeRitual", 0.5, 100.0, 0.5);
         SoulForgeRitual.clearAll();

@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.0.0: soul cores paused (the minor reached 99, so the next major)
+
+**NEW setting**: SERVER `avatar.soulCoresEnabled` (nusmp-avatar-server.toml), default **false**: the Genesis (soul) Cores and the Soul Forge are paused. A core does nothing ("Soul Cores are paused on this server."), the Soul Forge and the creation screen refuse, and no new cores drop from dungeon bosses, so no new NPC Avatars (and no new Avatar unique skills) are made. Set it to true to get the system back exactly as it was.
+**KEPT**: all the code, items, recipes and models; Avatars that already exist are left alone; the master `avatar.enabled` switch. **Cost**: none. **Not checked**: not run in a game; the version is 6.0.0 because the rule says no part may pass 99.
+
 ## 5.99.0: devil M1s and magic boost (double contracts)
 
 **NEW**: every devil has its own melee blow (docs/devil_m1.md): Astaroth's Time bubble (stopped in place, Slowness VII, decay), Megicula's Curse (curse, weakness, bad luck, spreads), Lucifero's Gravity slam, Beelzebub's Spatial tear, Nahamah's area burn, Liebe's strip, Zagred's Halt, all with devil-magic damage on top. A devil let in also lengthens and widens the host's grimoire spells and adds its own damage to every spell hit, scaled by tier and assimilation. Settings (SERVER devil config): `customM1`, `boostMagic`, `boostScale`.
