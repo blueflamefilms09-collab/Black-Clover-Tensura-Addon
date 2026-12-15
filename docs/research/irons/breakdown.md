@@ -23,3 +23,16 @@ archevoker 19, battlemage 22, cryomancer 19, cultist 16, electromancer 16, infer
 - Build each set from 15-30 cubes with the shell recipe above, ONE silhouette feature, 2-3 materials + one accent, flat 3-step shading, ragged hems, 2-6 pixel bold details.
 - Staffs: shaft + one ornamented head (7-13 cubes). Books: 4-5 cubes with a metal accent.
 - NOT taken: their spell/casting code, GeckoLib dependency, names, textures, particles.
+
+## Addon research (Modrinth, 1.21.1): what was scanned (2026-12)
+Scanned for geo/armour/staff models: Cataclysm: Spellbooks (Cursium Mage, Abyssal Warlock, Ignis, Pharaoh, Nameless, Bloom Stone, Engineer, Excelsius), Somake Spells (Aquamancer = the water mage, Abyssium), Hazen 'n Stuff (198 geo / 120 armour textures: Nautilus Knight, Elder Guardian, Abyssal Jellyfish, Mithril/Pyrium/Fireblossom Battlemage, Frostbite Knight, Permafrost Prince, ...), Monsters & Spellbooks (92 geo), Apprentice's Codex (72 geo), Discerning the Eldritch, Magic From The East, Acolyte, Wizard Samurai, Spellbooks of Twilight, Alshanex's Familiars, Authorities, Wind's Spellbooks, Aeromancy, Galosphere, Alex's Caves, Farmer's Spell, Stars Aligned, Asterism Arcanum. No armour models in: Create Wizardry, Eldritch Expansions, Legendary Mage, Paladin Spells, Reliquified, Unstable Magic, Jeff's ISS, Arcane Armor Trims, Tensura Compat (Tensura Compat: Iron's Spells is a bridge and is worth reading when the Tensura jar is available).
+Not found as a separate mod: a "water battle mage" set; closest are Nautilus Knight (Hazen) and Cursium Mage (Cataclysm).
+
+## Real construction (Cursium Mage, dissected cube by cube, 96x96 sheet)
+These are armour MODELS, not skin layers. Pieces stand off the body:
+- head: 9x2x9 crown band (inflate 0.25) + three 45-degree-rotated gem cubes on the front + two horns each made of 4 cubes (7x3x3, 3x6x3 and two 0-thick fin planes) rotated about 22 degrees
+- chest: only an 8x6x4 plate (inflate 0.76) + an 8x12x4 cloth layer (inflate 0.5) + a 5x7x1 tabard hanging in front of the legs
+- shoulder (per arm): a 6x3x5 flared plate rotated 10 degrees (inflate 0.75) + a 4x5x4 block (0.75) + a 5x1x5 collar (0.5)
+- hips: 3x6x4 flare plates rotated 22.5 degrees outward (inflate 0.51)
+- boots: 4x4x4 (0.5) + 4x6x4 (0.75), two layers
+Rule for this mod: every set gets stand-off plates and rotated pieces like this, not only tight shells.
