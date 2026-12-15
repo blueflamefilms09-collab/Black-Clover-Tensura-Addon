@@ -136,26 +136,20 @@ def tidecaller2():
     def chest(f, i, j, fw, fh):
         if j == 0: return GOLD
         if f == 'front':
-            if i in (fw // 2 - 1, fw // 2) and 2 <= j <= 3: return GOLD       # clasp (2x2)
+            if i in (fw // 2 - 1, fw // 2) and 1 <= j <= 3: return GOLD
             if i in (0, fw - 1): return PEARL
-            if j >= fh - 2: return NAVY_D                                       # belt shadow
-            return TEAL if i % 2 == 0 else mixc(TEAL, NAVY, 0.35)              # vertical panels
-        if f == 'back': return TEAL if (j // 2) % 2 == 0 else mixc(TEAL, NAVY, 0.35)
-        return TEAL
+        return None
     def sleeve(f, i, j, fw, fh):
-        if j >= fh - 3: return TEAL
-        if j == fh - 4: return PEARL
-        if j == fh - 5: return NAVY_D
+        if j >= fh - 2: return TEAL
+        if j == fh - 3: return GOLD
         return None
     def sleeve2(f, i, j, fw, fh):
-        if j < 2: return TEAL
-        if j >= fh - 8: return CUT                                            # only a shoulder cap stays
-        return TEAL
+        return TEAL if j < 3 else CUT
     def cuff(f, i, j, fw, fh):
         if f in ('top', 'bottom'): return TEAL_L
-        if j == fh - 1: return CUT if i % 2 else PEARL                       # fin tips
+        if j == fh - 1: return CUT if i % 2 else TEAL_L
         if j == 0: return GOLD
-        return TEAL_L if j % 2 else TEAL                                     # horizontal fin bands
+        return TEAL_L if j < 2 else TEAL
     def boot(f, i, j, fw, fh):
         if j < fh - 5: return CUT
         if j == fh - 5: return GOLD
@@ -166,10 +160,9 @@ def tidecaller2():
         return None
     def scale(f, i, j, fw, fh):
         if f == 'bottom': return None
-        if f == 'top': return PEARL
-        row = j // 2
+        if f == 'top': return TEAL_L
         if j == 0: return PEARL
-        return TEAL_L if (row + i // 2) % 2 == 0 else TEAL                  # 2x2 scallop checker, large and clean
+        return TEAL_L if (j // 2) % 2 == 0 else TEAL
     def cape(f, i, j, fw, fh):
         if f == 'front': return mixc(TEAL, NAVY, 0.4)
         if j >= fh - 4 and (i + j) % 3 == 0: return CUT                    # ragged hem
@@ -177,26 +170,24 @@ def tidecaller2():
         if j == fh - 5 or j == fh - 6: return TEAL
         return None
     def coral(f, i, j, fw, fh):
-        if f == 'top': return (255, 218, 200)
-        return mixc(CORAL, (255, 218, 200), 0.5) if j % 3 == 2 else CORAL
+        if i == 0 or i == fw - 1 or j == fh - 1: return PEARL
+        return TEAL_L if j > fh // 2 else TEAL
     def shell(f, i, j, fw, fh):
         if f in ('top', 'bottom'): return PEARL
         return (255, 218, 200) if (i + j) % 3 == 0 else PEARL
     def rope(f, i, j, fw, fh):
-        if f in ('top', 'bottom'): return ROPE
-        return mixc(ROPE, (60, 44, 28), 0.5) if (i + j) % 3 == 0 else ROPE
+        if f == 'front' and i in (3, 4): return GOLD
+        return ROPE
     E = lambda n, f, t, c, pat, trim=None, hang=0, inf=0, rot=None, org=None: (n, f, t, c, pat, trim, hang, inf, rot, org)
     extras = [
         E('hood', (-4, 24, -4), (4, 32, 4), NAVY, hood, None, 0, 0.35),
         E('hood_flap', (-3.5, 17, 3.6), (3.5, 29, 5.6), NAVY, flap, None, 0, 0, (7, 0, 0), (0, 29, 4)),
-        E('hood_peak', (-2.5, 32.5, 0), (2.5, 37.5, 5), NAVY_D, peak, None, 0, 0, (-24, 0, 0), (0, 33, 1)),
-        E('coral_c', (-1, 33, -2.5), (1, 40, -0.5), CORAL, coral, None, 0, 0, (-12, 0, 0), (0, 33, -2)),
-        E('coral_l', (3, 31.5, -1.5), (5, 38.5, 0.5), CORAL, coral, None, 0, 0, (0, 0, -30), (3.5, 32, -0.5)),
-        E('coral_r', (-5, 31.5, -1.5), (-3, 38.5, 0.5), CORAL, coral, None, 0, 0, (0, 0, 30), (-3.5, 32, -0.5)),
+        E('fin_c', (-2, 32, -1), (2, 42, 2), TEAL, coral, None, 0, 0, (-8, 0, 0), (0, 32, 0)),
+        E('fin_l', (2.5, 31.5, -1), (6.5, 40, 2), TEAL, coral, None, 0, 0, (0, 0, -30), (3, 32, 0)),
+        E('fin_r', (-6.5, 31.5, -1), (-2.5, 40, 2), TEAL, coral, None, 0, 0, (0, 0, 30), (-3, 32, 0)),
         E('coat_long', (-4, 6, -2), (4, 24, 2), NAVY, coat, None, 0, 1.0),
         E('coat_chest', (-4, 12, -2), (4, 24, 2), TEAL, chest, None, 0, 0.75),
         E('rope_belt', (-4, 14, -2), (4, 15, 2), ROPE, rope, None, 0, 1.15),
-        E('conch', (3, 11, -4), (6, 15, -2), PEARL, shell, None, 0, 0, (0, 0, 10), (4.5, 13, -3)),
         E('sleeve_r', (-8, 12, -2), (-4, 24, 2), NAVY, sleeve, None, 0, 0.9),
         E('sleeve_r2', (-8, 12, -2), (-4, 24, 2), TEAL, sleeve2, None, 0, 0.5),
         E('cuff_r', (-9, 12, -3), (-3, 16, 3), NAVY_D, cuff, None, 0, 0),
