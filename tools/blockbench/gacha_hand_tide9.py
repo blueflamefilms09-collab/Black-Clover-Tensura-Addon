@@ -56,3 +56,5 @@ C.HAND.update({
 WF3 = chk(["HHEHHHH", "FHFHH..", "FHH...."], 7, 3); WB3 = chk(["HHHHHHH", "..HHFHH", "....HEH"], 7, 3); WS3 = chk(["HHHHH", "HHFHH", "....."], 5, 3)
 for _n in ('x9_wing_r2', 'x9_wing_l2'):
     C.HAND[_n] = dict(mk(WF3, WB3, WS3), top=WT, bottom=['.......'] * 5)
+# v15b: the left pad is the exact mirror image of the right pad (same size, same design)
+C.HAND['x9_wing_l2'] = dict(mk(mir(WF3), mir(WB3), mir(WS3)), top=mir(WT), bottom=['.......'] * 5)
