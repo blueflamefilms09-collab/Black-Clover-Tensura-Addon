@@ -571,7 +571,9 @@ public enum VfxShape {
     // NARUTO_CLONE (the smoke puff of a Shadow Clone at 'from'). Looks only; the Ki look switch (saiyan.classicVfx) draws nothing for them.
     NARUTO_CHIDORI,
     NARUTO_RIPPLE,
-    NARUTO_CLONE;
+    NARUTO_CLONE,
+    // ---- Wavecaller Adept skills (docs/gacha/follower_skills_spec.md), appended after NARUTO_CLONE, drawn by vfx.client.layer.WaveLashLayer: WAVE_LASH a water whip from = the hand to = the impact (power = width scale); looks only.
+    WAVE_LASH;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

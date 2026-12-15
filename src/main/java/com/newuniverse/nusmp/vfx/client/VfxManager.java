@@ -311,6 +311,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.HeroProjectileLayer());
         // Naruto line (6.4.0): NARUTO_CHIDORI, NARUTO_RIPPLE, NARUTO_CLONE, appended after KI_TRAIL.
         register(new com.newuniverse.nusmp.vfx.client.layer.NarutoLayer());
+        // Wavecaller Adept (docs/gacha/follower_skills_spec.md): WAVE_LASH.
+        register(new com.newuniverse.nusmp.vfx.client.layer.WaveLashLayer());
         // Magi (Sinbad and the Djinn): MAGI_EQUIP, MAGI_AURA, MAGI_RUKH, MAGI_EXTREME, MAGI_PHASE, appended after LORD_GREED; the server settings sinbad_boss.magiVfx / djinn.magiVfx = false send none of them.
         register(new com.newuniverse.nusmp.vfx.client.layer.MagoiLayer());
     }

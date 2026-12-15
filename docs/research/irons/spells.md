@@ -50,3 +50,6 @@ Source: the 1.21.1 NeoForge jar, read with `javap` (class layout, field/method n
 * Spell lang strings, balance configs and the GeckoLib spell models were not studied.
 * Source repo not reachable; nothing was verified against source.
 * Next step before building any skill: pick which of these templates each of the Adept's actives uses, draw the ring / swirl / ribbon textures as our own pixel art, and prototype one (Wave Lash) end to end behind a config switch.
+
+## 7. More references (owner, 6.14.0 era)
+* The owner asked to also use the water-magic compatibility add-on for Iron's Spells as a reference: **T.O Magic 'n Extras Reimagined** (Modrinth `t.o-magic-n-extras-reimagined`, 1.20.1 only) and **T.O Magic Reimagined** (`t.o-magic-reimagined`, 1.20.1). They add water magic and more magic attributes; read them for how water and lightning should look and behave (lightning must look like lightning, water like water). Status: to be downloaded into the scratchpad and read like the Iron's jar; not yet done.

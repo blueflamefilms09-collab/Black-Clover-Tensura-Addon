@@ -17,6 +17,12 @@ public final class NUConfig {
     // Grimoire look (0.20)
     public static final ModConfigSpec.BooleanValue GRIMOIRE_UNIQUE_LOOKS;
 
+    // Wavecaller Adept follower skills (docs/gacha/follower_skills_spec.md)
+    public static final ModConfigSpec.BooleanValue WAVE_LASH_ENABLED;
+    public static final ModConfigSpec.DoubleValue WAVE_LASH_DAMAGE;
+    public static final ModConfigSpec.DoubleValue WAVE_LASH_MAGICULE_COST;
+    public static final ModConfigSpec.IntValue WAVE_LASH_COOLDOWN;
+
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
     public static final ModConfigSpec.DoubleValue FIREBOLT_MAGICULE_COST;
@@ -121,6 +127,13 @@ public final class NUConfig {
         SUMMON_MAX_MASTERED = b.comment("Max summons alive once Summoner is mastered.").defineInRange("maxSummonsMastered", 6, 1, 50);
         SUMMON_MAGICULE_COST = b.comment("Magicules spent per summon.").defineInRange("magiculeCost", 500.0, 0.0, 1.0E9);
         SUMMON_COOLDOWN = b.comment("Cooldown after summoning (same unit Tensura uses for skill cooldowns, believed to be ticks: 20 = 1 second).").defineInRange("cooldown", 100, 0, 1_000_000);
+        b.pop();
+
+        b.push("wavelash");
+        WAVE_LASH_ENABLED = b.comment("Wave Lash (Wavecaller Adept's water whip) can be cast. false = the skill refuses to fire.").define("enabled", true);
+        WAVE_LASH_DAMAGE = b.comment("Wave Lash damage (x1.5 when mastered).").defineInRange("damage", 9.0, 0.0, 10000.0);
+        WAVE_LASH_MAGICULE_COST = b.defineInRange("magiculeCost", 120.0, 0.0, 1.0E9);
+        WAVE_LASH_COOLDOWN = b.comment("Ticks (20 = 1 second).").defineInRange("cooldown", 30, 0, 1_000_000);
         b.pop();
 
         b.push("danmachi");

@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.14.0: Wave Lash, the prototype of the follower skills
+NEW: skill `wave_lash` (Extra, `anime_multiverse:wave_lash`), the first Wavecaller Adept active and the template for the rest: press and a whip of water cracks from the hand to what you look at, damage and a small shove to the target, half damage to up to 3 creatures beside it, all soaked (Slowness). Server decides aim, damage, cost and cooldown. Server config `wavelash.enabled / damage / magiculeCost / cooldown` (enabled = false makes it refuse).
+NEW: effect `VfxShape.WAVE_LASH` (appended) drawn by `WaveLashLayer`: a textured ribbon whip with a travelling wave (wide soft pass + white core), two flat foam rings on the ground, flung droplets, flashes at hand and impact. Our own pixel art: `wave_lash_ribbon / wave_lash_ring / wave_lash_drop` textures and the skill icon (`tools/vfx/gen_wave_lash_textures.py`, `gen_wave_lash_icon.py`), built from the recipe in `docs/research/irons/spells.md`; preview `docs/previews/gacha/wave_lash_textures.png`.
+NEW: tests `WaveLashRulesTest` (rules + texture files), self-test `skill.wavelash` (added to the smoke list).
+REPLACED: nothing. KEPT: everything.
+COST (rule 11): per cast one mana payment, at most 4 damage calls (target + 3 splash, `WaveLashRules.MAX_TARGETS`), ONE effect packet through the existing effect budget to players within 96 blocks; no entity, no tick work, no state. Client: about 69 quads (276 vertices) at full detail, fewer at low detail, under the 400-vertex activation cap.
+CAVEATS: not seen in a running game (the look is built from the research and checked only as textures); the whip is drawn from the hand to the impact with no cast animation or sound file of its own (vanilla splash sound); no follower uses it yet, it is a normal skill you can grant with `/tensura edit <player> ability grant anime_multiverse:wave_lash`.
+
 ## 6.13.0: the Wavecaller Staff
 NEW: item `wavecaller_staff`, the Wavecaller Adept's trident-headed caster's staff: iron-tier melee staff (damage from WeaponGrades, grade 2), a real 3D in-hand model made as 18 cubes (navy shaft, coral grip wrap, gold trident head, teal gems; built for Blockbench by `tools/blockbench/gen_wavecaller_staff.py`, judged by opening it in Blockbench), a 32x32 painted texture, Tensura engravings (elemental_boost 2, magic_weapon 1, magicule_absorption 1, swift 1), a Better Combat file (`bettercombat:staff`, two-handed, +0.75 reach), lang, creative tab.
 REPLACED: nothing. KEPT: everything.

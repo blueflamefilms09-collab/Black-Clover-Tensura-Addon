@@ -21055,5 +21055,9 @@
   "anime_multiverse.skill.mode.unlimited_gacha.collection": "Collection",
   "anime_multiverse.skill.mode.unlimited_gacha.recall": "Recall",
   "item.anime_multiverse.wavecaller_staff": "Wavecaller Staff",
-  "item.anime_multiverse.wavecaller_staff.desc": "A trident-headed staff of the Wavecaller Adept. Its gold tines drink stray mana from the tide."
+  "item.anime_multiverse.wavecaller_staff.desc": "A trident-headed staff of the Wavecaller Adept. Its gold tines drink stray mana from the tide.",
+  "anime_multiverse.skill.wave_lash": "Wave Lash",
+  "anime_multiverse.skill.wave_lash.description": "A whip of living water cracks from your hand and strikes what you look at: full damage and a shove to the target, half damage to those beside it, and everything it touches is soaked and slowed. Mastery strengthens the lash and lengthens its reach.",
+  "anime_multiverse.skill.msg.wave_lash.off": "Wave Lash is switched off on this server.",
+  "anime_multiverse.skill.msg.wave_lash.cooldown": "Wave Lash is on cooldown."
 }
