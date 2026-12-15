@@ -63,11 +63,11 @@ public final class NarutoLayer extends AbstractVfxLayer {
             float t = (float) j / n, wg = (0.22f - 0.12f * t) * (depth == 1 ? 1f : 0.6f), wc = wg * 0.35f;
             buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, at, next, wg, wg * 0.8f, 1, 0, al(col, 0.75f * fade * (1f - 0.4f * t)), al(col, 0.6f * fade * (1f - 0.4f * t)));
             buf.beam(ctx, KiLayer.BEAM, VfxBlend.ADD, at, next, wc, wc * 0.8f, 1, 0, al(white, 0.95f * fade), al(white, 0.85f * fade));
-            if (j == 2) { fork = new Vector3f(next); forkDir = new Vector3f(dir).add(h(seed, 99) * 0.9f, h(seed, 98) * 0.9f, h(seed, 97) * 0.9f).normalize(); }
+            if (j == 1) { fork = new Vector3f(next); forkDir = new Vector3f(dir).add(h(seed, 99) * 0.9f, h(seed, 98) * 0.9f, h(seed, 97) * 0.9f).normalize(); }
             at = next;
         }
         buf.billboard(ctx, KiLayer.SPARK, VfxBlend.ADD, at, 0.2f, 0, al(white, 0.8f * fade));
-        if (depth == 1 && fork != null) bolt(ctx, buf, fork, forkDir, len * 0.55f, 3, seed + 1013, col, white, fade, 0);
+        if (depth == 1 && fork != null) bolt(ctx, buf, fork, forkDir, Math.min(len * 0.55f, 1.8f), 2, seed + 1013, col, white, fade, 0);
     }
 
     private void chidori(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf, float age, float fade) {
@@ -78,12 +78,13 @@ public final class NarutoLayer extends AbstractVfxLayer {
         float pulse = 0.85f + 0.15f * VfxAnim.pulse(age, 4f);
         buf.billboard(ctx, KiLayer.HALO, VfxBlend.ADD, hand, 1.6f * s * pulse, 0, al(col, 0.55f * fade));
         buf.billboard(ctx, KiLayer.CORE, VfxBlend.ADD, hand, 0.55f * s * pulse, 0, al(white, 0.95f * fade));
-        for (int k = 0; k < 6; k++) {                                              // forked bolts round the hand: a thick blue glow under a thin white core, each fork splitting once
+        boolean thrust = ctx.rel(inst.to(ctx)).distanceSquared(hand) > 0.25f;
+        for (int k = 0, nb = thrust ? 2 : 5; k < nb; k++) {                         // forked bolts round the hand: a thick blue glow under a thin white core, each fork splitting once
             float ax = h(flick, k * 3 + 1), ay = h(flick, k * 3 + 2), az = h(flick, k * 3 + 3);
             Vector3f dir = new Vector3f(ax, ay, az);
             if (dir.lengthSquared() < 1e-4f) dir.set(0, 1, 0);
             dir.normalize();
-            bolt(ctx, buf, hand, dir, s * (0.9f + 0.5f * Math.abs(h(flick, k + 60))), 5, flick * 31 + k * 7, col, white, fade, 1);
+            bolt(ctx, buf, hand, dir, s * (0.9f + 0.5f * Math.abs(h(flick, k + 60))), 4, flick * 31 + k * 7, col, white, fade, 1);
         }
         buf.billboard(ctx, KiLayer.FLASH, VfxBlend.ADD, hand, 1.1f * s * pulse, age * 0.3f, al(white, 0.55f * fade));
         Vector3f aim = ctx.rel(inst.to(ctx));
@@ -91,8 +92,7 @@ public final class NarutoLayer extends AbstractVfxLayer {
             Vector3f dirL = new Vector3f(aim).sub(hand);
             float lenL = dirL.length();
             dirL.div(lenL);
-            bolt(ctx, buf, hand, dirL, lenL, 9, flick * 13 + 5, col, white, fade, 1);
-            bolt(ctx, buf, hand, dirL, lenL * 0.8f, 7, flick * 13 + 6, col, white, fade, 1);
+            bolt(ctx, buf, hand, dirL, lenL, 8, flick * 13 + 5, col, white, fade, 1);
             buf.billboard(ctx, KiLayer.FLASH, VfxBlend.ADD, aim, 2.2f * s, 0, al(white, 0.8f * fade));
             buf.ring(KiLayer.RING, VfxBlend.ADD, VfxPose.ground(new Vector3f(aim).add(0, 0.05f, 0)), 0.4f * s, 0.6f * s + age * 0.05f, ctx.seg(16, 8), 1, 0, al(col, 0.6f * fade));
         }

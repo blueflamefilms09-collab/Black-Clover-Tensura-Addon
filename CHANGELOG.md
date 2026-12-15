@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.4.2: Chidori bolt fork length capped, vertex budget kept under 300
+FIXED: the forks of the Chidori lance ran far off; the bolts no longer hit the 400-vertex cap. KEPT: everything else.
+
 ## 6.4.1: Chidori redone as forked bolts, reference-art prompts
 REPLACED: the Chidori look (forked bolts with a thick blue glow under a white core; 6 per hand). NEW: `docs/naruto_reference_prompts.md`. KEPT: ripple, clone. Not seen in a game; waiting for reference art.
 
