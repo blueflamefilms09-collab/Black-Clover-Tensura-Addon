@@ -51,3 +51,8 @@ C.HAND.update({
  'x9_leg_r': {f: LEG for f in F4}, 'x9_leg_l': {f: LEG for f in F4},
  'x9_boot_r': mk(BO_F, BO_F, BO_S), 'x9_boot_l': mk(BO_F, BO_F, BO_S),
 })
+
+# v15: ONE skinny pad per side (3 tall)
+WF3 = chk(["HHEHHHH", "FHFHH..", "FHH...."], 7, 3); WB3 = chk(["HHHHHHH", "..HHFHH", "....HEH"], 7, 3); WS3 = chk(["HHHHH", "HHFHH", "....."], 5, 3)
+for _n in ('x9_wing_r2', 'x9_wing_l2'):
+    C.HAND[_n] = dict(mk(WF3, WB3, WS3), top=WT, bottom=['.......'] * 5)
