@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.33.0: Shinso System stage A: Potential Release needs full mastery and evolves into the System Lady
+
+NEW: Potential Release (the Shinso System and System Lady modes) now needs the Shinso System skill FULLY MASTERED. Until then it answers "Potential Release is locked: master the Shinso System first (N%)." The first mastered release starts the evolution story into the System Lady at any health. Server setting `progress.requireShinsoMastery` (default true; false restores the old behaviour: always usable, story at a quarter health).
+NEW: the Shinso System's mastery is earned as a share of the skill's own max: +4% per rank-up (ranks 5 to 30 fill it), up to +1% per meal, +0.1% per System press, +0.05% per wielder kill, +0.4% per boss.
+TESTING: `/skilltest grant <you> shinso_system`, then `/skilltest mastery <you> shinso_system max` makes Potential Release usable at once; `/skilltest grant <you> system_lady` and `unlimited_gacha` work as before.
+REPLACED: nothing. KEPT: all screens, the cutscene, nodes, Authority, the Lady's body.
+COST: one skill lookup per meal, kill or press; no tick work, no new packets.
+TESTS: `SystemGateTest` (5), self-test `relic.shishou_system` extended; CI build and smoke test green on the lane branch.
+CAVEATS: not seen in a game. The skill description does not mention mastery yet. NOT DONE: Authority costs, the new System screen (boot animation, hover buttons, Stats page), the casts behind the nodes, passives P2-P10, Orders/Record screens, `/shinso` admin command (lane SYSTEM is on them). Follower skills (lane KIT-A/B) and the Unlimited Gacha Unique/Ultimate pair are not in this build.
+
 ## 6.32.0: Sanctuary sections, phase 3: Hage Village
 NEW: Hage Village in the Sanctuary (well, paths, church with bell tower, six cottages, wheat plots); HageLayoutTest. No NPCs yet (they would be new named characters and need your preview first). KEPT: everything. See docs/owner/sanctuary_sections.md.
 
