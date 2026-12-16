@@ -26,3 +26,8 @@ Sources: minecraft-guides.com Dead King guide (fight), public GitHub 1.21 branch
 ## Stage 2 (not started): finished model, textures, far copy, 6 poses, quad count, 64 px test. Waits for the owner's OK on stage 1.
 
 ## Owner rule (via main): no fingers on the hands unless the owner says otherwise. Hands stay as solid blocks (claws only if allowed later). Applies to stage 2.
+
+## Stage 1 v2 (owner said v1 "ew", crown is good)
+Rebuilt shapes, v1 kept (rule 2): `tools/blockbench/nameless/stage1_blockout_v2.py`, 242 cubes (<=1452 quads), renders in `docs/owner/art/nameless_current/stage1/v2/`.
+Changes: real skull (angry brow, sockets with red eyes, cheek hollows, nose, teeth, jaw), ribcage with spine, deep peaked hood with gold-brown trim, crown kept and upgraded (10 spikes, forehead point, gem), cream hair bunches outside the hood, chain of small links crossing the chest, bone arms with big SOLID hands (no fingers), bell sleeves and robe as tapering shredded strips ending in points, heavy skull-and-horn sceptre on its own bone.
+Known weak: back is a big dark hood slab, soul flame is a plain violet stick (stage 2 gives it a real flame shape), sceptre stands off to the side, texture is flat colour only (stage 2 paints it). Crown could also be redone in Blender if the owner wants (Blender is not installed here).
