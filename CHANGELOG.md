@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.45.0: System screens rebuilt on the Forge GUI art, plus the System lane's work
+
+REPLACED: the System / Shinso screens (status "The System Lady", skills grid, evolution tree, casts/orders list, library, consolidation, record) are drawn by `ForgeSystemScreen` on the Forge GUI panels (cut-out panels in `textures/gui/system/panel/`, HUD pieces in `textures/gui/system/hud/`, built by `tools/shishou/build_forge_panels.py`). The text, slots and bars are drawn over the empty areas of the art. The earlier screens stay as the fallback behind the System look setting.
+NEW (merged from the System lane): skill release/buff rules, evolution and consolidation rules, Lady talk, borrowed-skill list, crystal grades and their tests (`ConsolidateRulesTest`, `EvolutionRulesTest`, `LadyTalkTest`, `SkillReleaseRulesTest`, ...), ClientShot debug tool, original Forge pictures in `docs/owner/art/forge_originals/`.
+KEPT: all older screens, textures and rules; Time Magic VFX untouched.
+COST: no new server work; screens draw a few textured quads each (one panel, <= 45 slots), only while open.
+TESTS: full unit-test build in CI (this is the first full build of the System lane).
+CAVEATS: not seen in a real game, only the lane's mock-up (`docs/previews/system/forge_mockup.png`): some long names are clipped in the slots (Heavensight, Doppelganger, Space-Time) and the skills hint line touches the frame; the lane's skill pool still lacks 5 Tensura skill ids. No new admin command in this merge step (the lane's own are kept).
+
 ## 6.44.0: Asta, Noelle and Charlotte use the approved NPC-skin-guide looks
 
 REPLACED (owner yes, rule 25): the three characters are drawn with the guide's own looks: Asta (silver spike hair, Black Bulls robe), Noelle (twin tails, silver-blue dress) and Charlotte (blue coat, with her guide armour). New ids `gd_asta`, `gd_noelle_silva`, `gd_charlotte_roselei` in `playermodel/looks_guide.json`, skins `textures/entity/playermodel/gd_*.png`, 3D parts `pmx_gd_*`. They win over the earlier `bc_` looks while the client option `bossLooks.guideNpcLooks` is on (default); off = the earlier looks return exactly.
