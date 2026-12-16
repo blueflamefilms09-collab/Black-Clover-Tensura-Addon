@@ -164,6 +164,12 @@ public final class SystemService {
         }
     }
 
+    /** One press of a node cast (Inferno Burst ... Guardian Armour); index into {@link SystemCastRules.Cast}. */
+    public static void cast(ServerPlayer p, int index) {
+        if (!wielder(p) || !act(p)) return;
+        SystemCast.run(p, index);
+    }
+
     public static void potentialRelease(ServerPlayer p) {
         MinecraftServer server = p.getServer();
         if (server == null || !(p.level() instanceof ServerLevel sl)) return;
@@ -370,6 +376,7 @@ public final class SystemService {
         LAST_ACT.remove(id);
         SCENES.remove(id);
         SystemLadyService.forget(id);
+        SystemCast.forget(id);
     }
 
     /** For the self-test: the number of live scenes. */
@@ -380,5 +387,6 @@ public final class SystemService {
         for (Iterator<UUID> it = SCENES.keySet().iterator(); it.hasNext(); ) { it.next(); it.remove(); }
         LAST_ACT.clear();
         SystemLadyService.clear();
+        SystemCast.clear();
     }
 }
