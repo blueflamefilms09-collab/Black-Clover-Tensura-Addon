@@ -34,6 +34,7 @@ public final class SystemCommand {
                 .then(Commands.literal("node")
                         .then(Commands.literal("grant").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, true))))
                         .then(Commands.literal("revoke").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, false)))))
+                .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
     }
 
@@ -109,5 +110,22 @@ public final class SystemCommand {
         s.adminResetTimers();
         done(c);
         return say(c, "Potential Release and Authority timers and rests cleared.");
+    }
+
+    /** Why a thrown sword does or does not fight: prints his body's state (owner found, form, pet state, order, target, mana share, the setting). For testing (permission 2). */
+    private static int pet(CommandContext<CommandSourceStack> c) {
+        MinecraftServer server = c.getSource().getServer();
+        if (!com.newuniverse.nusmp.shishou.ShishouData.bound()) return fail(c, "No Shishou data.");
+        var cap = com.newuniverse.nusmp.shishou.ShishouData.get().cap();
+        say(c, "Form " + cap.form() + ", owner " + cap.owner() + ", body " + cap.entity() + ", dim " + cap.dim() + ", pet.mode " + com.newuniverse.nusmp.shishou.ShishouConfig.petMode() + ", leash " + com.newuniverse.nusmp.shishou.ShishouConfig.minionLeash());
+        if (cap.entity() == null) return say(c, "No body in the world (he is in a hand or an inventory).");
+        for (net.minecraft.server.level.ServerLevel l : server.getAllLevels()) {
+            if (l.getEntity(cap.entity()) instanceof com.newuniverse.nusmp.shishou.ShishouEntity e) {
+                var t = e.getTarget();
+                return say(c, "Body in " + l.dimension().location() + " at " + e.blockPosition().toShortString() + ": minion " + e.isMinion() + ", pet " + e.isPet() + ", owner online " + (e.owner() != null) + ", order " + e.order() + ", state " + e.petState()
+                        + ", target " + (t == null ? "none" : t.getType().toShortString() + " valid=" + e.isValidTarget(t)) + ", dormant " + e.isDormant());
+            }
+        }
+        return say(c, "The body is not in a loaded dimension.");
     }
 }
