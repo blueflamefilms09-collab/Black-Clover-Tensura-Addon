@@ -13,6 +13,8 @@ import java.util.Map;
 public final class SystemState {
     /** Story stage: 0 nothing, 1 the Shinso System (Unique), 2 the System Lady (Ultimate, after the farewell). */
     public static final int STAGE_NONE = 0, STAGE_SHINSO = 1, STAGE_LADY = 2;
+    /** 6.25.0, appended for the next stages (the design: 3 = silence after the farewell, 4 = the God); nothing sets them yet. */
+    public static final int STAGE_SILENCE = 3, STAGE_GOD = 4;
 
     private long stone;
     private int rank = SystemRules.BASE_RANK;
@@ -23,6 +25,8 @@ public final class SystemState {
     private double durability = SystemRules.DURABILITY_MAX;
     private long durStamp, releaseUntil, releaseReadyAt, authUntil, authDayStart = -1_000_000L;
     private int echoes;
+    private long authority, authStamp;
+    private boolean authLocked;
     private final ArrayDeque<String> log = new ArrayDeque<>();
 
     public long stone() { return stone; }
@@ -37,6 +41,37 @@ public final class SystemState {
     public long authUntil() { return authUntil; }
     public boolean released(long now) { return now < releaseUntil; }
     public boolean authority(long now) { return now < authUntil; }
+
+    // ---------------------------------------------------------------- Authority (6.25.0)
+    /** Authority now: the stored value plus the passive gain since the stamp ({@link AuthorityRules}); nothing ticks. */
+    public long authorityValue(long now) {
+        return AuthorityRules.value(authority, authStamp, now, releaseUntil - SystemRules.RELEASE_TICKS, releaseUntil, false);
+    }
+
+    private void settleAuthority(long now) {
+        authority = authorityValue(now);
+        authStamp = Math.max(authStamp, now);
+        authLocked = AuthorityRules.locked(authLocked, authority);
+    }
+
+    public boolean authorityLocked(long now) { return AuthorityRules.locked(authLocked, authorityValue(now)); }
+
+    /** Adds Authority (kills, meals); returns the new value. */
+    public long gainAuthority(long now, long amount) {
+        settleAuthority(now);
+        if (amount > 0L) authority = AuthorityRules.clamp(authority + amount);
+        authLocked = AuthorityRules.locked(authLocked, authority);
+        return authority;
+    }
+
+    /** Spends Authority if it is there and not locked; false (nothing changes) otherwise. */
+    public boolean spendAuthority(long now, long amount) {
+        settleAuthority(now);
+        if (amount < 0L || authLocked || authority < amount) return false;
+        authority -= amount;
+        authLocked = AuthorityRules.locked(authLocked, authority);
+        return true;
+    }
 
     public double durability(long now) {
         if (now <= durStamp) return durability;
@@ -98,7 +133,7 @@ public final class SystemState {
     }
 
     public void givePoints(int p) { points += Math.max(0, p); }
-    public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_LADY, s)); }
+    public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_GOD, s)); }
     public void countEcho() { echoes++; }
 
     // ---------------------------------------------------------------- Potential Release
@@ -150,6 +185,7 @@ public final class SystemState {
         m.put("stone", stone); m.put("rank", (long) rank); m.put("points", (long) points); m.put("owned", owned); m.put("stage", (long) stage);
         m.put("spFailed", spFailed ? 1L : 0L); m.put("dur", (long) durability); m.put("durStamp", durStamp); m.put("relUntil", releaseUntil);
         m.put("relReady", releaseReadyAt); m.put("authUntil", authUntil); m.put("authDay", authDayStart); m.put("echoes", (long) echoes);
+        m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
         return m;
     }
 
@@ -159,7 +195,7 @@ public final class SystemState {
         s.rank = (int) Math.max(SystemRules.BASE_RANK, Math.min(SystemRules.MAX_RANK, m.getOrDefault("rank", (long) SystemRules.BASE_RANK)));
         s.points = (int) Math.max(0L, Math.min(100000L, m.getOrDefault("points", (long) SystemRules.START_POINTS)));
         s.owned = m.getOrDefault("owned", 0L);
-        s.stage = (int) Math.max(0L, Math.min(2L, m.getOrDefault("stage", 1L)));
+        s.stage = (int) Math.max(0L, Math.min((long) STAGE_GOD, m.getOrDefault("stage", 1L)));
         s.spFailed = m.getOrDefault("spFailed", 0L) != 0L;
         s.durability = Math.max(0, Math.min(SystemRules.DURABILITY_MAX, m.getOrDefault("dur", (long) SystemRules.DURABILITY_MAX)));
         s.durStamp = m.getOrDefault("durStamp", 0L);
@@ -168,6 +204,9 @@ public final class SystemState {
         s.authUntil = m.getOrDefault("authUntil", 0L);
         s.authDayStart = m.getOrDefault("authDay", -1_000_000L);
         s.echoes = (int) Math.max(0L, Math.min(100000L, m.getOrDefault("echoes", 0L)));
+        s.authority = AuthorityRules.clamp(m.getOrDefault("authV", 0L));
+        s.authStamp = Math.max(0L, m.getOrDefault("authT", 0L));
+        s.authLocked = m.getOrDefault("authLock", 0L) != 0L;
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

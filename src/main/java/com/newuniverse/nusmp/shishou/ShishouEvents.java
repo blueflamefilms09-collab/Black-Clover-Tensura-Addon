@@ -84,6 +84,7 @@ public final class ShishouEvents {
         }
         Entity k = e.getSource().getEntity();
         if (k == null) return;
+        if (k instanceof ShishouEntity || k instanceof ServerPlayer kp && com.newuniverse.nusmp.shishou.system.SystemService.wielder(kp)) SafeCast.tick("shishou.authority", () -> com.newuniverse.nusmp.shishou.system.SystemService.onKill(v.getServer(), v));        // 6.25.0
         if (k instanceof ShishouEntity || ShishouLive.anyLinked() && k instanceof ServerPlayer) SafeCast.tick("shishou.kill", () -> ShishouService.onKill(v, e.getSource()));
     }
 

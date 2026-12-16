@@ -1,5 +1,16 @@
 # Changelog
 
+## 6.25.0: The System Lady stage 1 (Authority, GOD class), the leftover Teacher Ultimate is really gone
+NEW: Authority, the System Lady's own resource (design section 4): 0 to 100,000, +100 a second (computed lazily from a timestamp, nothing ticks, no gain while Potential Release runs), +2,000 for a kill by the wielder or his sword, +20,000 for a boss, +500 to 5,000 for a meal (by the stone's value). At 0 it is locked until 10,000 (the modes that spend it arrive in the next stages). It is saved with the System record (old saves load with 0) and shown as a white-gold bar on the Status page of the System screen. `AuthorityRules` is pure and tested (`AuthorityRulesTest`).
+NEW: story stages 3 (silence) and 4 (God) exist as numbers for the next stages; nothing sets them yet.
+REPLACED (owner, design): The System Lady is now a GOD-class Ultimate (was LORD): costs 5 % of max MP, mastery cap 50,000. Existing mastery is kept as a fraction and rescaled at login, so a mastered Lady drops to 20 % in absolute terms.
+FIXED: the old Teacher Ultimate still showed in the game after 6.24.1 because the cleanup only ran in worlds where the sword is bound and was not on the periodic check. It now runs on login and every check for every player, bound or not. (The `shishou` skill stays registered.)
+KEPT: everything of the 6.7.0 System (screens, cutscene, nodes, Potential Release, Authority Transfer pulse, voice lines).
+NOT DONE (stages 2-5 of the design): Authority costs for Potential Release and the modes, Unleash Potential rework, Space-Time spells, Convergence, Core Pierce, Form Transformation, passives P2-P10, the takeover Control, silence and recoverability, Library, scrap rules, the Orders and Record screens, the HUD bar and 《 》 box, the new icons and screen art from the zips, the speech AI.
+COST: server: one timestamp subtraction per read, one map write per kill by the wielder; network: one extra int and one bool in the System card (sent on open/refresh only); client: one bar on the Status page.
+TESTS: AuthorityRulesTest (5 tests, run locally); the self-tests of relic.shishou_system and the Ultimate class test now expect GOD.
+CAVEATS: not seen in a game; CI is the first compile of the Minecraft-side changes.
+
 ## 6.24.1: Teacher merged into the Shinso System, Teacher icons wired, CI fix for 6.24.0
 FIXED: 6.24.0 failed CI (never released): the Djinn armour skins and their glow skins must be the same size; 19 glow skins were still 1024 while the body skins went to 512. Those 19 glow skins are now 512 too (same UV layout, 1.16 MB -> 1.0 MB). This release carries everything from 6.24.0.
 REPLACED (owner): the sword no longer hands out the Ultimate skill "Shishou, the Teacher". Its modes already lived in the Shinso System since 6.19.0, but the old Ultimate was still being granted, so it showed twice. Now the wielder is given the Shinso System (Unique, all the sword's modes inside) and anyone who still carries the old Ultimate loses it with the message "Shishou's abilities now live in the Shinso System." The `shishou` skill stays REGISTERED (old saves and ids load); it is just never granted.

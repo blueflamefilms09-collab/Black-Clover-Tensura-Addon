@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.client.shishou.system;
 
 import com.mojang.blaze3d.systems.RenderSystem;
+import com.newuniverse.nusmp.shishou.system.AuthorityRules;
 import com.newuniverse.nusmp.shishou.system.SystemNet;
 import com.newuniverse.nusmp.shishou.system.SystemRules;
 import com.newuniverse.nusmp.shishou.system.SystemState;
@@ -131,6 +132,8 @@ public class SystemScreen extends Screen {
         g.drawString(font, v.releaseSecs() > 0 ? "Potential Release: active (" + v.releaseSecs() + " s)" : "Potential Release: ready when the sword has the mana and durability", x, y + 108, v.releaseSecs() > 0 ? 0xFFFFE9A8 : 0xFF8FA5C4, false);
         if (v.stage() >= SystemState.STAGE_LADY) g.drawString(font, v.authoritySecs() > 0 ? "Authority: " + v.authoritySecs() + " s left" : "Authority Transfer: ready (once a day)", x, y + 122, 0xFFFFFFFF, false);
         else g.drawString(font, "She sleeps in the sword. Use Potential Release at a quarter of your health.", x, y + 122, 0xFF8FA5C4, false);
+        g.drawString(font, "Authority" + (v.authLocked() ? " (locked until 10,000)" : ""), x + 210, y + 16, 0xFFFFF4C2, false);          // 6.25.0: her own resource
+        bar(g, x + 210, y + 28, 150, v.authority() / (float) AuthorityRules.MAX, 0xFFF4C2, v.authority() + " / " + AuthorityRules.MAX);
         g.drawString(font, "Skills owned: " + Long.bitCount(v.owned()) + " / " + SystemRules.Node.values().length, x, y + 140, 0xFFB8D0F0, false);
     }
 

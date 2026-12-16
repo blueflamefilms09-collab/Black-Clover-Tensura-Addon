@@ -38,12 +38,13 @@ public final class ShishouGrantService {
 
     /** Makes the player's skill list right for the current record: the wielder has the skill, everybody else does not. Returns the verdict that was applied. */
     public static ShishouGrant.Verdict sync(ServerPlayer p) {
+        Skills own = skillsOf(p);
+        // 6.25.0: the Teacher Ultimate (shishou) was folded into the Shinso System in 6.19.0 and is no longer handed out. The wielder gets the Shinso System (all the sword's modes are in it); a leftover Ultimate is quietly removed (it stays registered so old saves load).
+        if (own != null && own.getSkill(NUSkills.SHISHOU.getId()).isPresent()) own.forgetSkill(NUSkills.SHISHOU.getId(), Component.translatableWithFallback("shishou.skill_msg.merged", "Shishou's abilities now live in the Shinso System.").withStyle(ChatFormatting.GRAY));
         if (!ShishouData.bound()) return ShishouGrant.Verdict.KEEP;
         boolean should = ShishouGrant.shouldHave(ShishouConfig.enabled(), ShishouConfig.grantSkill(), ShishouData.get().cap().owner(), p.getUUID());
         Skills skills = skillsOf(p);
         if (skills == null) return ShishouGrant.Verdict.KEEP;
-        // 6.25.0: the Teacher Ultimate (shishou) was folded into the Shinso System in 6.19.0 and is no longer handed out. The wielder gets the Shinso System (all the sword's modes are in it); a leftover Ultimate is quietly removed (it stays registered so old saves load).
-        if (skills.getSkill(NUSkills.SHISHOU.getId()).isPresent()) skills.forgetSkill(NUSkills.SHISHOU.getId(), Component.translatableWithFallback("shishou.skill_msg.merged", "Shishou's abilities now live in the Shinso System.").withStyle(ChatFormatting.GRAY));
         Optional<ManasSkillInstance> inst = skills.getSkill(NUSkills.SHINSO_SYSTEM.getId());
         ShishouGrant.Verdict v = ShishouGrant.verdict(should, inst.isPresent());
         if (v == ShishouGrant.Verdict.GRANT) {
@@ -56,7 +57,7 @@ public final class ShishouGrantService {
 
     /** The periodic check from the player tick: spread over the players, only the cheap compare unless the list is wrong. */
     public static void tick(ServerPlayer p) {
-        if (ShishouData.bound() && ShishouGrant.due(p.tickCount, p.getId())) sync(p);
+        if (ShishouGrant.due(p.tickCount, p.getId())) sync(p);                     // also on worlds where the sword is unbound: a leftover Teacher Ultimate must go (6.25.0)
     }
 
     /** The old wielder (when online) loses the skill at once when the sword is claimed by somebody else. */

@@ -25,7 +25,7 @@ public final class SystemSelfTests {
 
     private static Result run(MinecraftServer server) {
         if (!(SkillAPI.getSkillRegistry().get(NUSkills.SHINSO_SYSTEM.getId()) instanceof NUSkill)) return Result.fail("the Shinso System skill is not registered");
-        if (!(SkillAPI.getSkillRegistry().get(NUSkills.SYSTEM_LADY.getId()) instanceof NUSkill lady) || lady.ultimateClass() != UltimateClass.LORD) return Result.fail("the System Lady is not a LORD Ultimate");
+        if (!(SkillAPI.getSkillRegistry().get(NUSkills.SYSTEM_LADY.getId()) instanceof NUSkill lady) || lady.ultimateClass() != UltimateClass.GOD) return Result.fail("the System Lady is not a GOD Ultimate");
         if (!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "system_lady"))) return Result.fail("the System Lady body entity is not registered");
         if (!net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "dungeon_lich"))) return Result.fail("the Dungeon Master Lich is not registered");
         SystemState s = new SystemState();

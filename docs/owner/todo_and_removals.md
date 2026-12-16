@@ -2,6 +2,8 @@
 
 ## Removed / being reworked / to finish
 - (nothing removed so far)
+- Folded in (6.24.1, owner asked): the Ultimate skill "Shishou, the Teacher" (`shishou`) is no longer handed out; its modes live in the Shinso System (Unique). The id stays registered so old saves load.
+- Reworking (6.25.0, owner): The System Lady becomes the GOD-class Ultimate of the design (Authority bar, 9 modes, 10 passives, 7 screens); stage 1 (Authority, GOD class) is in, stages 2-5 follow.
 - Reworking: quest-line and sigil bosses (too much EP, some too weak, magic does not match the boss, models below the new NPC quality); same model upgrade for every NPC.
 - To finish: skills of the other 15 gacha followers (only the Wavecaller Adept has skills); Sworn trust level and ultimates; boss bars and boss mechanics per character; clearer trident head on the Wavecaller Staff; grimoire "one magic for two players" lock (needs the tensura_awv_addon jar to confirm the blocker).
 

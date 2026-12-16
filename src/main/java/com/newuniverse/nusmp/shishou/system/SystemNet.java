@@ -34,23 +34,23 @@ public final class SystemNet {
 
     /** The System card. {@code open} asks the client to open the screen; {@code page} is the page to show (0 status, 1 skills, 2 evolution, 3 consolidation, 4 library, 5 announcements). */
     public record View(boolean open, int page, int stage, int rank, long stone, long nextStone, int points, long owned, boolean spFailed, int durability, int durabilityMax,
-                       int mana, int maxMana, int level, int releaseSecs, int authoritySecs, List<String> log) implements CustomPacketPayload {
+                       int mana, int maxMana, int level, int releaseSecs, int authoritySecs, int authority, boolean authLocked, List<String> log) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_system_view"));
         public static final StreamCodec<FriendlyByteBuf, View> STREAM_CODEC = StreamCodec.of((b, p) -> {
             b.writeBoolean(p.open()); b.writeByte(p.page()); b.writeByte(p.stage()); b.writeVarInt(p.rank()); b.writeVarLong(p.stone()); b.writeVarLong(p.nextStone());
             b.writeVarInt(p.points()); b.writeVarLong(p.owned()); b.writeBoolean(p.spFailed()); b.writeVarInt(p.durability()); b.writeVarInt(p.durabilityMax());
-            b.writeVarInt(p.mana()); b.writeVarInt(p.maxMana()); b.writeVarInt(p.level()); b.writeVarInt(p.releaseSecs()); b.writeVarInt(p.authoritySecs());
+            b.writeVarInt(p.mana()); b.writeVarInt(p.maxMana()); b.writeVarInt(p.level()); b.writeVarInt(p.releaseSecs()); b.writeVarInt(p.authoritySecs()); b.writeVarInt(p.authority()); b.writeBoolean(p.authLocked());
             int n = Math.min(p.log().size(), SystemRules.VIEW_LOG);
             b.writeByte(n);
             for (int i = 0; i < n; i++) b.writeUtf(p.log().get(i), STR_MAX);
         }, b -> {
             boolean open = b.readBoolean(); int page = b.readUnsignedByte(), stage = b.readUnsignedByte(), rank = b.readVarInt(); long stone = b.readVarLong(), next = b.readVarLong();
             int points = b.readVarInt(); long owned = b.readVarLong(); boolean sp = b.readBoolean(); int dur = b.readVarInt(), durMax = b.readVarInt();
-            int mana = b.readVarInt(), maxMana = b.readVarInt(), level = b.readVarInt(), rel = b.readVarInt(), auth = b.readVarInt();
+            int mana = b.readVarInt(), maxMana = b.readVarInt(), level = b.readVarInt(), rel = b.readVarInt(), auth = b.readVarInt(), authV = b.readVarInt(); boolean authLock = b.readBoolean();
             int n = Math.min(b.readUnsignedByte(), SystemRules.VIEW_LOG);
             List<String> log = new ArrayList<>(n);
             for (int i = 0; i < n; i++) log.add(b.readUtf(STR_MAX));
-            return new View(open, page, stage, rank, stone, next, points, owned, sp, dur, durMax, mana, maxMana, level, rel, auth, log);
+            return new View(open, page, stage, rank, stone, next, points, owned, sp, dur, durMax, mana, maxMana, level, rel, auth, authV, authLock, log);
         });
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }

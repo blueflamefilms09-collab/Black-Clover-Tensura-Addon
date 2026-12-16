@@ -59,6 +59,7 @@ public final class UltimateClassSelfTests {
         want.put(NUSkills.NEN, UltimateClass.LORD);
         want.put(NUSkills.KI, UltimateClass.LORD);
         want.put(NUSkills.SHISHOU, UltimateClass.LORD);
+        want.put(NUSkills.SYSTEM_LADY, UltimateClass.GOD);
         want.put(NUSkills.LORD_OF_GLUTTONOUS_GREED, UltimateClass.LORD);
         want.put(NUSkills.LORD_OF_SLOTHFUL_WEIGHT, UltimateClass.LORD);
         want.put(NUSkills.LORD_OF_GREEN_EYED_ENVY, UltimateClass.LORD);

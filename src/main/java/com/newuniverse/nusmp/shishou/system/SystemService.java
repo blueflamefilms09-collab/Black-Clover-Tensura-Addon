@@ -71,6 +71,7 @@ public final class SystemService {
     public static void onValue(MinecraftServer server, long value) {
         if (server == null || value <= 0L) return;
         SystemState s = st(server);
+        s.gainAuthority(server.overworld().getGameTime(), AuthorityRules.stoneGain(value));                    // 6.25.0: a meal also feeds her Authority
         int gained = s.addStone(value);
         if (gained > 0) {
             s.announce("《Rank " + s.rank() + " reached. Evolution points: " + s.points() + ".》");
@@ -83,6 +84,14 @@ public final class SystemService {
         } else {
             dirty(server);
         }
+    }
+
+    /** A kill by the wielder or his sword: Authority +2,000, +20,000 for a boss (design section 4). One lookup, no scan. */
+    public static void onKill(MinecraftServer server, net.minecraft.world.entity.LivingEntity victim) {
+        if (server == null || victim == null || !ShishouData.bound()) return;
+        boolean boss = com.newuniverse.nusmp.balance.BalanceLaw.isBoss(victim);
+        st(server).gainAuthority(server.overworld().getGameTime(), boss ? AuthorityRules.BOSS_GAIN : AuthorityRules.KILL_GAIN);
+        dirty(server);
     }
 
     private static ServerPlayer onlineWielder(MinecraftServer server) {
@@ -100,7 +109,7 @@ public final class SystemService {
         ShishouRecord rec = ShishouData.get().record();
         int next = (int) Math.min(Integer.MAX_VALUE, SystemRules.stoneFor(Math.min(SystemRules.MAX_RANK, s.rank() + 1)));
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
-                (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), s.recent(SystemRules.VIEW_LOG)));
+                (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG)));
     }
 
     // ---------------------------------------------------------------- the asks from the screen

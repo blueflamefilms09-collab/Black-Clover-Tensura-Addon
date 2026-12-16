@@ -8,7 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.LivingEntity;
 
 /**
- * The System Lady (Ultimate, 6.7.0): what the Shinso System becomes after her farewell in the Lich fight. Four modes: System, Potential Release, Authority Transfer (she acts for the wielder for 30 seconds, once a day) and
+ * The System Lady (Ultimate, 6.7.0; GOD class since 6.25.0): what the Shinso System becomes after her farewell in the Lich fight. Four modes: System, Potential Release, Authority Transfer (she acts for the wielder for 30 seconds, once a day) and
  * Consolidation (scrap unused skills for Evolution points). The Shinso System stays too (nothing is replaced). The work is {@link SystemService}.
  */
 public class SystemLadySkill extends NUSkill {
@@ -18,7 +18,7 @@ public class SystemLadySkill extends NUSkill {
     private static final String[] NAMES = {"System", "Potential Release", "Authority Transfer", "Consolidation"};
 
     public SystemLadySkill() { super(SkillType.ULTIMATE, TEXT, true); }
-    @Override public UltimateClass ultimateClass() { return UltimateClass.LORD; }
+    @Override public UltimateClass ultimateClass() { return UltimateClass.GOD; }
 
     @Override public int getModes(ManasSkillInstance i) { return IDS.length; }
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), IDS.length); }
