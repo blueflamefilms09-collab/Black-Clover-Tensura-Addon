@@ -198,12 +198,13 @@ public class ForgeSystemScreen extends SystemScreen {
         for (int i = 0; i < shown; i++) {
             String s = lines[i];
             if (i == shown - 1 && shown < lines.length) s = s.substring(0, Math.min(s.length(), (int) ((tt - i * 9f) * 3f)));       // the newest line is typed out
-            g.drawString(font, s, sx(100), sy(125 + i * 38), i == 0 ? CYAN : WHITE, false);
+            g.drawString(font, s, sx(100), sy(120 + i * 31), i == 0 ? CYAN : WHITE, false);
         }
+        centred(g, "STARTING", 385, 57, GOLD, 330);
         float f = Math.min(1f, tt / BOOT_TICKS);
-        int bw = sx(670) - sx(100), bh = bw * 66 / 738, by = sy(404);
-        g.blit(BAR_FRAME, sx(100), by, bw, bh, 0, 0, 738, 66, 738, 66);
-        int fx0 = sx(100) + bw * 30 / 738, fy0 = by + bh * 16 / 66, fwMax = bw * 678 / 738, fh = bh * 34 / 66;
+        int bw = sx(640) - sx(130), bh = bw * 66 / 738, by = sy(325);
+        g.blit(BAR_FRAME, sx(130), by, bw, bh, 0, 0, 738, 66, 738, 66);
+        int fx0 = sx(130) + bw * 30 / 738, fy0 = by + bh * 16 / 66, fwMax = bw * 678 / 738, fh = bh * 34 / 66;
         int fw = (int) (fwMax * f);
         if (fw > 0) g.blit(BAR_FILL, fx0, fy0, fw, fh, 0, 0, Math.max(1, (int) (678 * f)), 34, 678, 34);
         String pct = (int) (f * 100) + "%";
