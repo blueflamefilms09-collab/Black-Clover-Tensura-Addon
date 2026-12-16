@@ -32,7 +32,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     private double dmg = 4;
     private double homeX, homeY, homeZ;
     private int swing;
-    private final int[] castCd = new int[com.newuniverse.nusmp.skill.rules.TidecallerRules.MODES];
+    private final int[] castCd = new int[Math.max(com.newuniverse.nusmp.skill.rules.TidecallerRules.MODES, com.newuniverse.nusmp.skill.kit.KitRules.MAX_ACTIVES)];
     private int castGap;
     private long perkReadyAt;
 
@@ -78,6 +78,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
             setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
         }
+        KitFollower.learn(this);                                                                  // follower kits: it holds its own skills, passives toggled on (docs/gacha/follower_kits.md)
     }
 
     @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }
@@ -127,6 +128,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         super.tick();
         if (level().isClientSide) return;
         if (owner != null && tickCount % 40 == 0 && !(level().getPlayerByUUID(owner) instanceof ServerPlayer)) discard();
+        if (owner != null && tickCount % com.newuniverse.nusmp.skill.kit.KitRules.PASSIVE_PERIOD == 0 && KitFollower.enabled(this) && level().getPlayerByUUID(owner) instanceof ServerPlayer op) KitFollower.passives(this, op);
     }
 
     private final class Brain extends Goal {
@@ -145,6 +147,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             if (castGap > 0) castGap--;
             if (tickCount % 10 == 0) for (int k = 0; k < castCd.length; k++) castCd[k] = Math.max(0, castCd[k] - 10);
             if (target != null && order != 3 && tickCount % 10 == 0 && AdeptCasting.enabled(GachaFollowerEntity.this)) tryCast(o);
+            else if (target != null && order != 3 && tickCount % 10 == 0 && KitFollower.enabled(GachaFollowerEntity.this)) tryKit(o);
             if (target != null && order != 3) {
                 double d = distanceToSqr(target);
                 getLookControl().setLookAt(target);
@@ -174,6 +177,17 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             if (m < 0) return;
             castGap = FollowerCastRules.GAP; castCd[m] = FollowerCastRules.cooldown(m);
             AdeptCasting.cast(GachaFollowerEntity.this, o, target, m);
+        }
+
+        /** A follower with a kit (docs/gacha/follower_kits.md) picks one of its own actives by the moment and casts it. */
+        private void tryKit(Player o) {
+            double dist = Math.sqrt(distanceToSqr(target));
+            if (dist > com.newuniverse.nusmp.skill.kit.KitRules.SEARCH) return;
+            int near = KitFollower.foesNear(GachaFollowerEntity.this, target.position(), 5.0);
+            int m = KitFollower.pick(GachaFollowerEntity.this, castCd, dist, near, o.getHealth() / Math.max(1f, o.getMaxHealth()), castGap);
+            if (m < 0) return;
+            castGap = com.newuniverse.nusmp.skill.kit.KitRules.GAP; castCd[m] = KitFollower.cooldown(GachaFollowerEntity.this, m);
+            KitFollower.cast(GachaFollowerEntity.this, o, target, m);
         }
 
         private boolean c4() { return cardInfo().role() == 4 && order != 3; }

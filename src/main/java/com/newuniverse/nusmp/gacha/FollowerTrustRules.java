@@ -44,8 +44,12 @@ public final class FollowerTrustRules {
     public static List<Gift> gifts(String cardId) {
         return switch (cardId) {
             case "tidecaller" -> List.of(new Gift(3, "anime_multiverse:pearl_ward"), new Gift(4, "anime_multiverse:tidecallers_dominion"));
-            default -> List.of();
+            default -> kitGifts(cardId);                                  // follower kits (docs/gacha/follower_kits.md): extra at Close, unique (+ second extra) at Bonded, ultimate at Sworn
         };
+    }
+
+    private static List<Gift> kitGifts(String cardId) {
+        return com.newuniverse.nusmp.skill.kit.KitCatalog.gifts(cardId).stream().map(g -> new Gift(g.level(), "anime_multiverse:" + g.skillId())).toList();
     }
 
     /** The gifts a trust number has reached. */
@@ -59,6 +63,7 @@ public final class FollowerTrustRules {
     /** Loved items: everyone likes a golden apple; the Adept also the sea's treasures. */
     public static boolean loved(String cardId, String itemId) {
         if (itemId.equals("minecraft:golden_apple")) return true;
+        if (com.newuniverse.nusmp.skill.kit.KitCatalog.loves(cardId, itemId)) return true;                 // each kit card names its own loved items
         return cardId.equals("tidecaller") && Set.of("minecraft:heart_of_the_sea", "minecraft:nautilus_shell", "minecraft:prismarine_crystals", "minecraft:pearlescent_froglight").contains(itemId);
     }
 

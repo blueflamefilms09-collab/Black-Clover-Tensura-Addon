@@ -1,0 +1,24 @@
+# Lane KIT-A handoff (branch claude/lane-kit-a)
+
+Job: every Gacha follower comes with its OWN skills (data-driven kit framework, then 8 characters, gifts, icons, wiki, admin ids). Design: docs/gacha/follower_kits.md.
+
+## Milestone 1: framework (this commit)
+NEW: `skill/kit/{KitSpec,KitRules,KitCatalog,KitRowsSr}` (pure), `skill/{KitEngine,KitPlay,KitUniqueSkill,KitExtraSkill,KitRegistry,KitSelfTests}`, `gacha/KitFollower`, config keys `kitEnabled/kitCostScale/kitDamageScale/kitDrain/kitBaseDamage`, self-test `skill.kit` (smoke list), tests `KitCatalogTest`, icon painter `tools/kit_icons/` (forge.py + motifs.py), docs. First real row: Stonehide Brute (extra Monolith Stance, unique Canyon Heart: 5 passives, 6 actives).
+REPLACED: nothing. KEPT: the Adept's hand-written set and casting untouched; every existing skill id and order (one line appended to NUSkills).
+SHARED FILES TOUCHED (appended / small hooks): NUSkills (+1 line), NUSMP (+1 register line), NUConfig (+5 keys), GachaFollowerEntity (learn, passive pass, tryKit, castCd size), FollowerTrustRules (gifts and loved from the catalog), smoke.yml (+skill.kit), SkillIconsV3Test (kit icons are outside the repaint manifest), FollowerTrustRulesTest (the "no skills" card is now fenrir, since Stonehide has skills).
+COST: see docs/gacha/follower_kits.md (per cast: <= 8 damage calls, 5 packets, no entities; passives: 1 pass a second).
+TESTS: local JUnit (97 pass: Kit, trust, Perf/Fx/ServerSafety/ConfigFileNames/BroadCatch scans, icon tests); the Minecraft code compiles only in CI.
+CAVEATS: not seen in a game; stock VFX; Tensura mob skill ticking not verified (follower applies passives itself).
+
+## Stock VFX per cast (for the later AAA VFX pass)
+All kit casts use stock `VfxShape`s recoloured to the card; the list per move is the `shape(...)` of each row in `KitRows*` (Stonehide: EARTH_RISE, EARTH_CLAWS, STONE_SPIKES, FX_SPIRIT_NOVA, EARTH_FISSURE, EARTH_RAMPAGE).
+
+## Milestone 2: the eight characters (second commit)
+NEW: kits for Stonehide (kept from m1), Moonblade Dancer, Cinder Sage, Gale Lancer, Aurora Maid, Void Fletcher, War-Doll Seraph, Clockwork Golem: 25 skills (8 uniques, 3 ultimates, 14 extras: 4 are passives), 25 icons (32 px in `textures/skill/`, 16 / 64 px copies in `docs/owner/handoff/kit-a_icons/`, contact sheet `docs/owner/handoff/kit-a_icons.png`), gifts and loved items per card, wiki chapter `codex/wiki/47_follower_skills.json`, admin ids appended to `docs/owner/admin_skill_testing.md`.
+REPLACED: nothing. KEPT: `docs/owner/moonblade_subordinate.md` untouched, the Adept set untouched.
+Gifts: Close = first extra, Bonded = unique (+ second extra), Sworn = ultimate (`KitRules.gifts`, appended into `FollowerTrustRules.gifts` by its default branch).
+ICONS: painted offline by `tools/kit_icons/forge.py` (own pixel painter in the repo's v3 style; the skill-icon bundle needs an approved master image and none could be drawn offline by a model here). Animated strips for the three Ultimates are NOT wired: the shared icon index and `SkillIconsV3Test` assume the 121-icon manifest, so animating needs main to extend them; `forge.py --anim` already writes the 12-frame strips.
+MOONBLADE: its design text keeps the two blade names; the follower already holds the pair as fake items, the kit's blade moves (Crescent Rend, Waxing Flourish ...) are server effects, not Better Combat swings.
+STOCK VFX (for the later AAA pass): per move see the `.shape("...")` of each row. Used: EARTH_RISE, EARTH_CLAWS, STONE_SPIKES, FX_SPIRIT_NOVA, EARTH_FISSURE, EARTH_RAMPAGE (Stonehide); WIND_SLASH, SLASH_WAVE, LIGHT_BLADE, WIND_RING, SPIRIT_AURA, LIGHT_FLARE, FX_SPIRIT_OVERDRIVE (Moonblade); FIRE_BURST, FLAME_TRAIL, FX_FIRE_ERUPTION, ASH_FORMATION, FIRE_PILLAR, FIRE_WILD (Cinder); WIND_GALE, FX_WIND_GUST, WIND_EMPEROR, WIND_TORNADO, WIND_ZEPHYR (Gale); LIGHT_FLARE, WATER_RING, THREAD_STRINGS, DREAM_DOME, ELF_CIRCLE, DREAM_TRANSITION (Aurora); STAR_LANCE, STAR_MAGIC, COMPASS_NEEDLE, SPACE_PORTAL, THREAD_WEB, SEAL_TRINITY, MERCURY_SPEAR, STAR_DOME, DEMON_METEOR (Void); WEAPON_CONSTRUCTS, FX_SPIRIT_OVERDRIVE, LIGHT_BLADE, FIRE_SPEAR, LIGHT_FLARE, WIND_RING, FX_SPIRIT_CATACLYSM, WIND_EMPEROR, FIRE_PILLAR (War-Doll); MERCURY_DOME, WATER_BURST, EARTH_RISE, MERCURY_SPEAR, SPIRIT_AURA, FX_SPIRIT_NOVA, EARTH_RAMPAGE (Clockwork). No Time Magic shape is used.
+WORST CASE (all kits): per cast <= 8 damage calls, 5 effect packets, 4 allies, 0 spawned entities; per toggled-on set 1 pass a second, <= 8 foes; a follower <= 1 cast per 40 ticks. Heals touch at most 5 entities.
+CAVEATS: not seen in a game; numbers are first-pass (SR Avalanche Fall ~ 21 damage at base 9; SSSR ultimates up to ~120 per hit before the server's own damage ceilings); the passives of a kit stack with Tensura's own skills as plain effects.
