@@ -1,0 +1,92 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.base_hair",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "x_head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.8,
+        10,
+        4.0
+       ],
+       "size": [
+        10,
+        21,
+        2
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 0.2,
+       "rotation": [
+        4,
+        0,
+        0
+       ],
+       "pivot": [
+        0,
+        30,
+        4
+       ]
+      },
+      {
+       "origin": [
+        4.4,
+        18,
+        -3.6
+       ],
+       "size": [
+        1,
+        11,
+        2
+       ],
+       "uv": [
+        24,
+        0
+       ],
+       "inflate": 0.15
+      },
+      {
+       "origin": [
+        -5.4,
+        18,
+        -3.6
+       ],
+       "size": [
+        1,
+        11,
+        2
+       ],
+       "uv": [
+        30,
+        0
+       ],
+       "inflate": 0.15
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
