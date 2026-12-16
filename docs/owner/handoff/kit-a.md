@@ -33,3 +33,6 @@ CAVEATS: not seen in a game; the Unique's real max mastery is Tensura's number (
 ## Milestone 4: in-game scene for the follower kits (requested by main)
 NEW: `ClientShot` stage 12-15 (a follower scene: gives the player the unbound Gift, owns and summons Stonehide, Cinder Sage and War-Doll, logs which kit skills each follower really holds and whether the passives are toggled on, makes each cast the first ward / ring / blast of its unique, 3 pictures `followers_line`, `followers_cast1`, `followers_cast2`) and a workflow step that commits them as `docs/previews/ingame/followers_*.jpg` plus `followers_log.txt`. Commit token `[shot-followers]` (with `[clientshot]`) runs ONLY this scene; without it the scene runs last after the hero weapons.
 CHANGED: `.github/workflows/clientshot.yml` (COMMIT_MESSAGE env, scene switch, one appended step). COST: CI only; nothing in the shipped mod.
+
+## Decision (owner): keep the painter icons
+The owner chose to keep the procedurally painted kit icons (`tools/kit_icons/forge.py`, repainted with shading, glow, outlines and a bevelled frame). No Forge GUI replacement is needed; ignore the earlier "art for main" suggestion for these 25 icons.
