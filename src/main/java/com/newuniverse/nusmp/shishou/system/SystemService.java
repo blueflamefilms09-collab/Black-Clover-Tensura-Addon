@@ -38,6 +38,8 @@ public final class SystemService {
 
     private static final Map<UUID, Long> LAST_ACT = new HashMap<>();
     private static final Map<UUID, Scene> SCENES = new HashMap<>();
+    private static boolean wasInControl;
+    private static final Map<UUID, java.util.Set<net.minecraft.resources.ResourceLocation>> KNOWN = new HashMap<>();
 
     /** The story scene of one wielder: when it started and whether the escape was used. */
     private static final class Scene {
@@ -81,6 +83,7 @@ public final class SystemService {
             dirty(server);
             ServerPlayer w = onlineWielder(server);
             if (w != null) {
+                LadyTalk.say(w, LadyTalk.Cat.RANK_UP, w.level().getGameTime());
                 w.displayClientMessage(Component.literal("《Rank up: " + s.rank() + ". +" + SystemRules.pointsFor(s.rank() - gained, s.rank()) + " Evolution points.》").withStyle(ChatFormatting.AQUA), true);
                 sendView(w, false, 0);
             }
@@ -96,6 +99,7 @@ public final class SystemService {
         st(server).gainAuthority(server.overworld().getGameTime(), boss ? AuthorityRules.BOSS_GAIN : AuthorityRules.KILL_GAIN);
         ServerPlayer kw = onlineWielder(server);
         if (kw != null) growMastery(kw, boss ? SystemGate.PER_BOSS : SystemGate.PER_KILL);
+        if (kw != null && boss) LadyTalk.say(kw, LadyTalk.Cat.BOSS_KILL, server.overworld().getGameTime());
         if (kw != null) {                                                                                           // 7.x: Evolution points from the kill (EP compared with the wielder's, fewer for repeats)
             long now = server.overworld().getGameTime();
             double vEp = 0.0, wEp = 0.0;
@@ -177,7 +181,7 @@ public final class SystemService {
             case 0 -> { sendView(p, true, 0); SystemLadyVoice.say(p, "shinso_online", 12000L); growMastery(p, SystemGate.PER_PRESS); }
             case 1 -> potentialRelease(p);
             case 2 -> authority(p);
-            default -> sendView(p, true, 3);
+            default -> SystemConsolidate.propose(p);                                                  // 7.x: she names the skills you hardly use and asks first (the old page stays under the tab Consol.)
         }
     }
 
@@ -215,6 +219,7 @@ public final class SystemService {
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SystemRules.RELEASE_TICKS, 1, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SystemRules.RELEASE_TICKS, 1, false, false));
         s.announce("《Unleash Potential.》");
+        LadyTalk.say(p, LadyTalk.Cat.RELEASE, now);
         VfxSpawn.sendFollowing(sl, VfxShape.FLAME_EXPLOSION, p, p.position().add(0, 1.0, 0), 0xFFFFE9A8, 30, 1.2f);
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.6f);
         boolean story = SystemGate.startsStory(gateOn, mastered, s.stage(), SCENES.containsKey(p.getUUID()), p.getHealth() / Math.max(1.0f, p.getMaxHealth()));
@@ -244,6 +249,7 @@ public final class SystemService {
         s.announce("《Authority transferred.》");
         dirty(server);
         say(p, "《Authority transferred. I will act for you.》", ChatFormatting.WHITE);
+        LadyTalk.say(p, LadyTalk.Cat.TAKEOVER_START, now);
         SystemLadyVoice.say(p, "authority_active", 100L);
         sendView(p, false, 0);
     }
@@ -258,7 +264,10 @@ public final class SystemService {
         if (now % 1200L == 0L) { s.seeWielder(now); dirty(server); }                                              // 7.x world event: the wielder was here this minute
         Scene sc = SCENES.get(w.getUUID());
         if (sc != null) runScene(server, w, s, sc, now);
-        if (s.authority(now) && now % SystemRules.AUTHORITY_PULSE_TICKS == 0L) pulse(w, s, sc);
+        boolean inControl = s.authority(now);
+        if (inControl && now % SystemRules.AUTHORITY_PULSE_TICKS == 0L) pulse(w, s, sc);
+        if (wasInControl && !inControl) LadyTalk.say(w, LadyTalk.Cat.TAKEOVER_END, now);
+        wasInControl = inControl;
         SystemLadyService.tick(w);
     }
 
@@ -309,6 +318,8 @@ public final class SystemService {
     /** One pulse of her Authority: the strongest foes in range take a hit, a few flames; below a tenth of health she pulls the wielder back once. */
     private static void pulse(ServerPlayer w, SystemState s, Scene sc) {
         if (!(w.level() instanceof ServerLevel sl)) return;
+        boolean acted = SystemCast.autoAct(w);                                                                  // 7.x: she fights with what you have learned (free casts)
+        if (acted) LadyTalk.say(w, LadyTalk.Cat.TAKEOVER_ACT, sl.getGameTime());
         List<Monster> near = sl.getEntitiesOfClass(Monster.class, w.getBoundingBox().inflate(SystemRules.AUTHORITY_RANGE), m -> m.isAlive());
         int n = Math.min(SystemRules.AUTHORITY_TARGET_CAP, near.size());
         for (int i = 0; i < n; i++) {
@@ -408,7 +419,24 @@ public final class SystemService {
 
     /** Called from the player tick: one cheap compare every 100 ticks per player. */
     public static void playerTick(ServerPlayer p) {
-        if (ShishouData.bound() && (p.tickCount + p.getId()) % 100 == 0) syncSkills(p);
+        if (!ShishouData.bound() || (p.tickCount + p.getId()) % 100 != 0) return;
+        syncSkills(p);
+        if (wielder(p)) chatter(p);
+    }
+
+    /** Every 100 ticks for the wielder: she notices a new skill, low health, and greets on the first check after login. One pass over the skill list (the player's own, small). */
+    private static void chatter(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        Skills sk = skillsOf(p);
+        if (sk == null) return;
+        java.util.Set<net.minecraft.resources.ResourceLocation> have = new java.util.HashSet<>();
+        for (ManasSkillInstance i : sk.getLearnedSkills()) if (i.getSkill() != null && i.getSkill().getRegistryName() != null) have.add(i.getSkill().getRegistryName());
+        java.util.Set<net.minecraft.resources.ResourceLocation> before = KNOWN.put(p.getUUID(), have);
+        if (before == null) { LadyTalk.say(p, LadyTalk.Cat.GREETING, now); return; }
+        for (net.minecraft.resources.ResourceLocation id : have) {
+            if (!before.contains(id) && !id.getPath().equals("shinso_system") && !id.getPath().equals("system_lady")) { LadyTalk.say(p, LadyTalk.Cat.SKILL_NEW, now, id.getPath().replace('_', ' ')); break; }
+        }
+        if (p.getHealth() < p.getMaxHealth() * 0.25f) LadyTalk.say(p, LadyTalk.Cat.LOW_HEALTH, now);
     }
 
     public static void onLogout(UUID id) {
@@ -416,6 +444,10 @@ public final class SystemService {
         SCENES.remove(id);
         SystemLadyService.forget(id);
         SystemCast.forget(id);
+        SystemConsolidate.forget(id);
+        LadyTalk.forget(id);
+        LadyPassives.forget(id);
+        KNOWN.remove(id);
         com.newuniverse.nusmp.shishou.SwordModes.forget(id);
         com.newuniverse.nusmp.shishou.ShishouCrystals.forget(id);
     }

@@ -890,6 +890,7 @@ public final class ShishouService {
             }
             op.level().playSound(null, op.blockPosition(), net.minecraft.sounds.SoundEvents.TRIDENT_RETURN, net.minecraft.sounds.SoundSource.PLAYERS, 0.9f, 1.2f);
             op.displayClientMessage(net.minecraft.network.chat.Component.literal("Shishou flies back to you."), true);
+            com.newuniverse.nusmp.shishou.system.LadyTalk.say(op, com.newuniverse.nusmp.shishou.system.LadyTalk.Cat.SWORD_BACK, op.level().getGameTime());
         } catch (RuntimeException ignored) {
             // the effect is only for show; the sword is already in the hand
         }

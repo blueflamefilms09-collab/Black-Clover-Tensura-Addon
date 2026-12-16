@@ -27,7 +27,8 @@ public final class SystemBoot {
         gameBus.addListener((ServerStoppingEvent e) -> SystemService.clear());
         gameBus.addListener(com.newuniverse.nusmp.shishou.ShishouCrystals::onPickup);
         gameBus.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.shishou.SkillCrystals::onDrops);       // before the sword's own drop eating
-        gameBus.addListener(com.newuniverse.nusmp.shishou.SkillCrystals::onFinalize);                                 // 7.x: the 'compatible with Shinso crystal absorption' note
+        gameBus.addListener(com.newuniverse.nusmp.shishou.SkillCrystals::onFinalize);
+        gameBus.addListener(LadyPassives::onIncoming);                                                        // 7.x: Forecast and Top Priority                                 // 7.x: the 'compatible with Shinso crystal absorption' note
         SystemSelfTests.register();
     }
 }
