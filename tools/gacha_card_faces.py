@@ -47,6 +47,7 @@ def make(cid, name, rar, role):
     tw = d.textlength(name, font=f); d.text(((W - tw) / 2, 760), name, font=f, fill=(255, 255, 255, 255))
     face.alpha_composite(ov)
     out = Image.new('RGBA', (1024, 1024), (0, 0, 0, 0)); out.paste(face, (0, 0))
+    out = out.quantize(colors=256, method=Image.Quantize.FASTOCTREE, dither=Image.Dither.NONE)   # own placeholder art: a 256-colour palette keeps each face near 250 KB (rule 16, size cap)
     out.save(os.path.join(G, cid + '.png'), optimize=True)
 for cid, name, rar, role in CARDS: make(cid, name, rar, role)
 print(len(CARDS), 'faces')

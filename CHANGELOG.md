@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.51.3: size cut (rule 16): the jar was 493 MB, cap 450 MB
+
+REPLACED (lossless): 4,600 PNGs recompressed with oxipng (`tools/png_recompress.py`; pixels identical, checked on 300 random files; the Time Magic textures skipped, rule 3): about 25 MB. The 30 new card faces are now 256-colour PNGs (they are my own placeholder art, not yours): 52 MB -> 31 MB for the Gacha folder.
+KEPT: every asset, nothing removed. COST: none at run time.
+CAVEATS: the jar size after this is measured by CI; if it is still over 450 MB the next steps are in `docs/owner/size_audit.md` (mesh packing, ogg re-encode) and anything lossy waits for your yes.
+
 ## 6.51.2: fixes for the 6.51.x build (two tests)
 
 FIXED: the follower advancements were one tab 63 rows tall (limit 32): the thirty newer cards now have their own tab "Unlimited Gacha: New Arrivals", and each KIT-B "Sworn to ..." sits under its "...'s Gift" (`followers/first_new` is the new tab root). The new Pool screen is registered as a fixed (non-HUD) GUI. Nothing else changed: this is the first 6.51.x build that is expected to pass the full test run, so it carries the whole Gacha rework (see 6.51.0 and 6.51.1).
