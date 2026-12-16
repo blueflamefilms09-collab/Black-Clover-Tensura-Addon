@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.19.1: the 512 px weapon texture cut is reverted (it broke the size tests)
+REVERTED: the 678 weapon textures stored at 512 px in 6.18.0 are back at their original size. Many existing tests (Hellblaze, God Melee, Djinn dark, safe-additive scan) require the 1024 px sizes and the texel counts recorded in the mesh files; the CI build of 6.18.0 failed on them, so 6.18.0 was never released.
+KEPT: everything else of 6.18.0 (the 44 old flat meshes stay removed, as the owner approved) and 6.19.0 (Shishou skill folded into Shinso System).
+SIZE: the jar is still above the 400 MB cap. Next lossless steps: pack the weapon mesh text, re-encode sounds; a texture cut needs the tests and the recorded texel counts updated together (owner already approved the cut itself).
+CAVEATS: not seen in a game.
+
 ## 6.19.0: the Shishou sword's Ultimate folded into the Shinso System skill
 CHANGED: the sword no longer hands out a separate Ultimate skill "Shishou, the Teacher" by default (`shishou.skill.grantUltimateSkill` now false; setting it true restores the old grant). Its nine modes (Telekinesis, Sensory, Defence, Offence, Storage, Magic, Counsel, Akashic, Borrowed) are appended to the Shinso System wheel after System and Potential Release, and use the same server-decided code, per-ability picks, sword mana and cooldowns. A wielder who still has the old Ultimate loses it on the next sync (the grant check); everything it did is on the Shinso System wheel.
 KEPT: the old `shishou` Ultimate skill stays registered (saves load, the setting brings it back). Tooltip text updated.
