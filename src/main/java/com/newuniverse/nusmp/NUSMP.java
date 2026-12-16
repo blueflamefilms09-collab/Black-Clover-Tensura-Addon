@@ -69,6 +69,7 @@ public class NUSMP {
         com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEffects.EFFECTS.register(modEventBus);
         modContainer.registerConfig(ModConfig.Type.SERVER, com.newuniverse.nusmp.entity.veldanava.skills.JudgmentConfig.SPEC, "nusmp/nusmp-veldanava-skills-server.toml");   // the Veldanava ultimate skills: enabled, rewardScreen, costScale, caps
         com.newuniverse.nusmp.skill.admin.SkillAdmin.register(modEventBus, NeoForge.EVENT_BUS);                 // 6.28.0: /skilltest + game rule nusmpAdminSkillTest (admin tools for every skill, past, present and future)
+        com.newuniverse.nusmp.admin.GameRuleList.register(NeoForge.EVENT_BUS);                                  // 6.36.0 (rule 23): /multiverse rules lists every nusmp game rule
         com.newuniverse.nusmp.skill.admin.SkillAdminSelfTests.register();
         com.newuniverse.nusmp.multiverse.sections.SectionService.register(NeoForge.EVENT_BUS);                  // 6.30.0: the anime sections of the Sanctuary (Black Clover first)
         com.newuniverse.nusmp.multiverse.sections.SectionSelfTests.register();

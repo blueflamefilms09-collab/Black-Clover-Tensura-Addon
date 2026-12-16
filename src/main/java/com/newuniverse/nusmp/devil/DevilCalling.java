@@ -17,7 +17,7 @@ public final class DevilCalling {
 
     static final String LAST = "anime_multiverse_devil_call_at";
 
-    public static void register(IEventBus bus) { bus.addListener(DevilCalling::onTick); }
+    public static void register(IEventBus bus) { bus.addListener(DevilCalling::onTick); bus.addListener(DevilOfferHold::onUse); }
 
     private static void onTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
@@ -27,6 +27,7 @@ public final class DevilCalling {
     }
 
     static void sweep(ServerPlayer p, long now, long every) {
+        DevilOfferHold.tick(p, now);                                                               // 6.36.0: expiry and the 20 minute reminder of a held offer
         long last = p.getPersistentData().getLong(LAST);
         if (last <= 0) { p.getPersistentData().putLong(LAST, now); return; }                       // the clock of a new player starts now
         if (!DevilCallingRules.due(last, now, every)) {
@@ -34,11 +35,11 @@ public final class DevilCalling {
             return;
         }
         DevilContract c = DevilStore.peek(p);
-        if (!DevilCallingRules.eligible(p.isAlive(), p.isSpectator(), c != null && c.hasContract(), c != null && c.ritual != null, c != null && DevilRituals.offerOpen(c, now))) return;
+        if (!DevilCallingRules.eligibleToHold(p.isAlive(), p.isSpectator(), c != null && c.ritual != null, c != null && DevilRituals.offerOpen(c, now), DevilOfferHold.holding(p))) return;
         p.getPersistentData().putLong(LAST, now);
         if (!DevilCallingRules.wins(DevilConfig.callingPercent(), p.getRandom().nextDouble())) return;
         WorldDevil d = pick(p);
-        if (d != null) DevilRituals.callOffer(p, d);
+        if (d != null && DevilConfig.enabled()) DevilOfferHold.hold(p, d, now);
     }
 
     /** A free, non-Supreme devil at random (two passes over the roster, no allocation), or null. */
@@ -52,6 +53,6 @@ public final class DevilCalling {
     }
 
     private static boolean callable(ServerPlayer p, WorldDevil d) {
-        return d.tier() != DevilTier.SUPREME && DevilOwnership.verdict(p.getServer(), d.id(), p.getUUID()).mayTake;
+        return d.tier() != DevilTier.SUPREME && DevilOwnership.verdict(p.getServer(), d.id(), p.getUUID()).mayTake && DevilMerge.capacityRefusal(p, d) == null;   // 6.36.0: a player who has a devil may be called too (double contract) when the capacity allows it
     }
 }

@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.36.0: devil contract offers you can keep (double contracts), /multiverse rules, rule 23
+
+NEW (owner request): when a devil calls a player it now leaves a Contract Offer, a written book that stays an hour, instead of a 30 second chat window. Every 20 minutes a chat line says "You have a contract available from X ... Would you like to accept it?" with [Open] and [Decline]. Right-click the book, press [Open] or type `/devil offer` to hear the offer and read the terms (the usual signing screen); `/devil offer decline` drops it. Players who already have a devil are called too (double contract) when their capacity allows it. The offer survives logout and is dropped when signed, declined, expired or the devil is taken.
+NEW (admin, rule 23): `/devil offer give <player> <devil>`, `/devil offer age <player> <minutes>` (skips the waits to test the 20 minute reminder and the 60 minute expiry), `/devil offer clear <player>`; `/multiverse rules [filter]` lists every `nusmp` game rule with its value (NeoForge 21.1 cannot add a game-rule category, so the prefix and this list are the separate section). New CLAUDE.md rule 23: every new feature gets admin commands or game rules.
+REPLACED: the 30 second call offer (the signing window itself still exists, it opens from the book). KEPT: rituals, trials, the terms panel, [Sign]/[Refuse], the 2 percent call chance and 20 minute roll.
+COST: no tick work; the once-a-minute calling sweep reads three tags per player; one chat line per player per 20 minutes; one inventory pass when an offer is removed.
+TESTS: `DevilCallingRulesTest` (hold, remind, expiry, eligibility), `GameRuleListTest`.
+CAVEATS: not seen in a game. NOT DONE: the full UI redesign (tabs, higher quality), a UI list of held offers beyond the book and chat.
+
 ## 6.35.1: fix the 6.35.0 build (wiki order clash, kit icon test)
 
 FIXED: the UR follower wiki chapter had the same order (48) as the Unlimited Gacha chapter, now chapter 49; the skill icon test now also accepts the follower-kit passive and wheel-move icons. 6.35.0 never published (its CI build failed); everything in its changelog is in this release.
