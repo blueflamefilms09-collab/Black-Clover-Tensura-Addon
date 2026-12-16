@@ -51,6 +51,7 @@ public final class ClientShot {
     private static final String[] HERO = {"legendary_sword", "legendary_shield", "legendary_spear", "legendary_bow", "vassal_hammer", "vassal_claw", "vassal_axe", "vassal_whip", "vassal_staff",
             "vassal_gauntlet", "vassal_projectile", "vassal_katana", "vassal_scythe", "vassal_fan", "vassal_harpoon", "vassal_chain", "vassal_carriage", "vassal_book", "vassal_mirror",
             "vassal_instrument", "vassal_sewing_set"};
+    private static final java.util.List<com.newuniverse.nusmp.gacha.GachaFollowerEntity> SCENE = new java.util.ArrayList<>();
     private static int heroI;
     private static boolean heroReady;
 
@@ -330,19 +331,24 @@ public final class ClientShot {
                 boolean learnedUnique = !com.newuniverse.nusmp.gacha.GachaService.has(sp) && gifts.learnSkill(com.newuniverse.nusmp.skill.NUSkills.UNLIMITED_GACHA.get().createDefaultInstance(), net.minecraft.network.chat.Component.literal("clientshot"));
                 say("followers: learned ultimate " + learnedUlt + ", unique " + learnedUnique + ", has the Gift " + com.newuniverse.nusmp.gacha.GachaService.has(sp) + ", stage " + com.newuniverse.nusmp.gacha.GachaService.stage(sp).label());
                 var st = com.newuniverse.nusmp.gacha.GachaData.get(server).of(sp.getUUID());
+                // the test player cannot learn skills here (learnSkill answered false twice), so the Gacha upkeep would recall followers made through GachaService: spawn them directly, outside its books
+                double[][] spot = {{-3.2, -1.0}, {3.2, -1.0}, {0.0, -4.0}};
+                int k = 0;
                 for (String id : new String[]{"stonehide", "cinder_sage", "war_doll"}) {
                     int idx = com.newuniverse.nusmp.gacha.GachaCards.index(id);
-                    st.add(id, com.newuniverse.nusmp.gacha.GachaCards.ALL.get(idx).rarity());
-                    say("followers: summon " + id + " -> " + com.newuniverse.nusmp.gacha.GachaService.summon(sp, idx, false));
+                    var f = com.newuniverse.nusmp.gacha.GachaEntities.FOLLOWER.get().create(sp.serverLevel());
+                    if (f == null) {
+                        say("followers: could not create " + id);
+                        continue;
+                    }
+                    f.setup(sp.getUUID(), idx, 0, 1_000_000.0);
+                    double[] o = spot[k++];
+                    f.moveTo(sp.getX() + o[0], sp.getY(), sp.getZ() + o[1], 0f, 0f);
+                    f.tame(sp);
+                    sp.serverLevel().addFreshEntity(f);
+                    SCENE.add(f);
+                    say("followers: spawned " + id);
                 }
-                double[][] spot = {{-3.2, -1.0}, {3.2, -1.0}, {0.0, -4.0}};                // beside and behind the player, who looks south, so the front camera sees them
-                int k = 0;
-                for (var f : com.newuniverse.nusmp.gacha.GachaService.followers(sp)) {
-                    double[] o = spot[Math.min(k++, spot.length - 1)];
-                    f.teleportTo(sp.getX() + o[0], sp.getY(), sp.getZ() + o[1]);
-                    f.setYRot(0f);
-                }
-                say("followers: out " + com.newuniverse.nusmp.gacha.GachaService.followers(sp).size());
             } catch (RuntimeException | LinkageError ex) {
                 LOG.error("[clientshot] the follower setup threw", ex);
             }
@@ -357,7 +363,7 @@ public final class ClientShot {
             try {
                 var sp = server.getPlayerList().getPlayer(p.getUUID());
                 if (sp == null) return;
-                for (var f : com.newuniverse.nusmp.gacha.GachaService.followers(sp)) {
+                for (var f : SCENE) {
                     var kit = com.newuniverse.nusmp.skill.kit.KitCatalog.of(f.cardInfo().id());
                     if (kit == null) {
                         say("follower " + f.cardInfo().id() + ": no kit");
