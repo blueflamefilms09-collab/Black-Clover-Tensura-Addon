@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.47.0: worn relics fit the body (job 1, step 1: the shared code)
+
+REPLACED (guide 08, behind the client setting `relicfx.fitV2`, default on; off = the 6.46 fit exactly): `WornPlacer.fit` no longer shrinks every worn piece to 0.85 (gauntlet and bracer names to 0.8 and 0.7 px inwards, which put good gloves inside the arm). Now the body keeps its size (1.0), arms and legs scale 0.94 about the limb axis (right arm x -1, left x +1, legs 0), no inward shove; the contact rule (scale about the middle of the model, hip charms dropped) is unchanged. `WornMesh.clearOf` wraps closed shells (glove_cuffed, bracer_plated, hat_wizard, greaves_plated, boots_cuffed) round the corners of the body part with the new `WornFit` (0.12 px gap, fades over 3 px), instead of pushing single vertices; masks, chains, ribbons, wings and floating crowns keep the old push or stay as they are.
+NEW: `WornFit` (pure maths), tests `WornFitV2Test` (round shells stop clipping, parts that stick out are only scaled, a floating crown is untouched, which meshes count as shells, the new placement, the hip drop, contact). Picture: `docs/previews/relics/fit_v2_section.png` (top view of a glove on the right arm: 6.46 sinks into the arm, 6.47 wrapped sits round it).
+KEPT: all models, ids, effects; the old fit behind the setting; the old push for every other mesh.
+COST: client only, once per model when it is loaded (a few hundred vertices); nothing per frame, no packets.
+NOT YET (next steps of job 1): Millennium Ring as a necklace and the hand relics of the table; the wrong-shape relics in groups of 6; slim-arm inset, hiding a helmet under a head relic, first-person gloves.
+CAVEATS: not seen in a game. The wrap uses the regular arm box, so Alex arms still have a small gap until the slim inset is added. Takes effect after F3+T or re-entering the world.
+
 ## 6.46.1: fix the build (missing `systemForgeArt` setting field)
 
 FIXED: `FlatPropsConfig` used `SYSTEM_FORGE` without declaring it (the System lane's smoke-only commit never compiled), so 6.45.0 and 6.46.0 never built. Declared; the setting `visual.systemForgeArt` works as described. 6.45.0 (System lane merge + Forge screens) and 6.46.0 (readable Skills/Evolution pages) ship in this release.

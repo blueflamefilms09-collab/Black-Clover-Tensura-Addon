@@ -105,6 +105,28 @@ public final class WornPlacer {
         return new Placement(p.dx(), p.dy() + centreY * (1f - p.scale()) + (hipHung(model) ? HIP_DROP : 0f), p.dz(), p.rotY(), p.scale(), p.mirror());
     }
 
+    /** 6.47.0 (guide 08): arms and legs are scaled 0.94 (the old fit used 0.85, gauntlets 0.8 and 0.7 px inwards, which put good gloves inside the arm); the body keeps its size. */
+    public static final float LIMB_SCALE = 0.94f;
+
+    /** The 6.47.0 fit of an anchor: head and body unchanged in size, limbs 0.94 about the limb axis (right arm x -1, left arm x +1 in the arm's own space; legs x 0). */
+    public static Placement fitV2(WornAnchor anchor) {
+        if (anchor == null || anchor == WornAnchor.HEAD) return Placement.NONE;
+        return switch (anchor) {
+            case BODY -> new Placement(0f, 0f, 0f, 0f, 1f, false);
+            case RIGHT_ARM -> new Placement(-(1f - LIMB_SCALE), 0f, 0f, 0f, LIMB_SCALE, false);
+            case LEFT_ARM -> new Placement(1f - LIMB_SCALE, 0f, 0f, 0f, LIMB_SCALE, false);
+            default -> new Placement(0f, 0f, 0f, 0f, LIMB_SCALE, false);
+        };
+    }
+
+    /** {@link #fit(WornAnchor, String, float, boolean)} or, with {@code v2} (setting {@code relicfx.fitV2}), the 6.47.0 fit of {@link #fitV2}: the same contact rule about the middle of the model. */
+    public static Placement fit(WornAnchor anchor, String model, float centreY, boolean contact, boolean v2) {
+        if (!v2) return fit(anchor, model, centreY, contact);
+        Placement p = fitV2(anchor);
+        if (p == Placement.NONE || !contact) return p;
+        return new Placement(p.dx(), p.dy() + centreY * (1f - p.scale()) + (hipHung(model) ? HIP_DROP : 0f), p.dz(), p.rotY(), p.scale(), p.mirror());
+    }
+
     /** How far a hip charm is lowered (model pixels): its file puts it at x 3.6..7.6, y 8.5..17, which is inside the arm that hangs there; lowered it hangs beside the thigh instead. */
     public static final float HIP_DROP = 3.4f;
 
