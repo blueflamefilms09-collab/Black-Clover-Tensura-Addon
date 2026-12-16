@@ -98,6 +98,7 @@ public final class NUItems {
     public static final DeferredItem<WavecallerStaffItem> WAVECALLER_STAFF = ITEMS.register("wavecaller_staff", WavecallerStaffItem::new);   // 6.13.0: the Wavecaller Adept's staff
     public static final DeferredItem<MoonbladeItem> WANING_MOONBLADE = ITEMS.register("waning_moonblade", () -> new MoonbladeItem("waning_moonblade", 8.0, -2.0f));   // 6.21.0: Moonblade Dancer's off-hand blade
     public static final DeferredItem<MoonbladeItem> WAXING_MOONBLADE = ITEMS.register("waxing_moonblade", () -> new MoonbladeItem("waxing_moonblade", 9.0, -2.2f));   // 6.21.0: Moonblade Dancer's main blade
+    public static final DeferredItem<DarkMasterStaffItem> DARK_MASTER_STAFF = ITEMS.register("dark_master_staff", DarkMasterStaffItem::new);   // Jean du Vix's staff (Blender mesh)
     public static final DeferredItem<NamelessSceptreItem> NAMELESS_SCEPTRE = ITEMS.register("nameless_sceptre", NamelessSceptreItem::new);   // Nameless: the Hollow Sovereign's Sceptre (3% drop)
     public static final DeferredItem<MagicToolBow> MAGIC_TOOL_BOW = ITEMS.register("magic_tool_bow",
             () -> new MagicToolBow(new Item.Properties().durability(500)));
@@ -165,7 +166,7 @@ public final class NUItems {
         for (RobeSet s : SETS) { l.add(s.hood()); l.add(s.chest()); l.add(s.legs()); l.add(s.boots()); }
         l.addAll(List.of(DEMON_SLASHER_KATANA, MIASMA_KATANA, SPELL_FORGED_RAPIER, SEVERING_GREATSWORD, DEMON_SLAYER, DEMON_DWELLER, DEMON_DESTROYER, LICHT_DWELLER, LICHT_DESTROYER, RIMEHEART_RUNEBLADE, ELSDOCIA));
         l.addAll(List.of(COMMUNICATION_DEVICE, RUNE_STONE, SPIRIT_CHARM, BOND_THREAD, FORTUNE_DIE,
-                GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE, NAMELESS_SCEPTRE));
+                GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE, NAMELESS_SCEPTRE, DARK_MASTER_STAFF));
         l.addAll(List.of(PAINT_BRUSH, PAINT_PALETTE));                                          // 0.44
         l.addAll(List.of(LAST_WORD, SHROUD_OF_MARGINS, CIRCLET_OF_THOUGHT, HEART_OF_WORDS));    // 0.52
         l.addAll(List.of(QUICKLINGS_IVY, MAGEBANE_LONGSWORD, PRISM_BLADE, THUNDERCLEAVE, BLOODBOUND_KATANA, PERMAFROST_SABRE, CYCLONE_RAPIER, GALE_FEATHER));   // 0.100

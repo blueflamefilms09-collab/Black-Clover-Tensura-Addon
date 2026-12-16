@@ -85,7 +85,10 @@ public class ArcNpcEntity extends PathfinderMob {
     /** The character record, or null when the id is empty or not registered (an old world whose character was removed). */
     public ArcCharacter character() { return ArcRoster.byId(characterId()); }
 
-    public void setCharacter(String id) { entityData.set(CHARACTER, id == null ? "" : id); }
+    public void setCharacter(String id) {
+        entityData.set(CHARACTER, id == null ? "" : id);
+        com.newuniverse.nusmp.arc.nameless.JeanDuVix.equip(this);         // Jean du Vix holds his staff (no-op for every other character)
+    }
 
     /** The character's name in its own colour (the name tag, the death message, the hover text); the entity type's name for a blank one. */
     @Override

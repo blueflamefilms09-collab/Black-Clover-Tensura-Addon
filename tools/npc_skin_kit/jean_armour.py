@@ -34,8 +34,8 @@ def armour():
     skull = lambda n: {"front": ["b" * n, "k" + "b" * (n - 2) + "k", "kk" + "b" * (n - 4) + "kk" if n > 4 else "kbk", "b" * n, "b" + "k" * (n - 2) + "b"][:n] if n >= 4 else None, "right": ["b" * n] * n, "left": ["b" * n] * n, "back": ["b" * n] * n, "top": ["b" * n] * n, "bottom": ["b" * n] * n}
     a.box("armorLeftArm", [3.8, 22.2, -3], [6, 1, 6], wrap((6, 1, 6), ["g"], top="g", bottom="q"), .1, [0, 0, -8], [5, 24, 0], seed=11, mirror=False)
     a.box("armorLeftArm", [4.4, 23.2, -2.5], [5, 5, 5], {"front": ["bbbbb", "kkbkk", "kkbkk", "bbbbb", "bkbkb"], "right": ["bbbbb"] * 5, "left": ["bbbbb"] * 5, "back": ["bbbbb"] * 5, "top": ["bbbbb"] * 5, "bottom": ["bbbbb"] * 5}, .1, [0, 0, -8], [5, 24, 0], seed=12, mirror=False)
-    a.box("armorRightArm", [-9.8, 22.2, -3], [6, 1, 6], wrap((6, 1, 6), ["g"], top="g", bottom="q"), .1, [0, 0, 8], [-5, 24, 0], seed=13, mirror=False)
-    a.box("armorRightArm", [-9.2, 23.2, -2], [4, 4, 4], {"front": ["bbbb", "kbbk", "kbbk", "bkkb"], "right": ["bbbb"] * 4, "left": ["bbbb"] * 4, "back": ["bbbb"] * 4, "top": ["bbbb"] * 4, "bottom": ["bbbb"] * 4}, .1, [0, 0, 8], [-5, 24, 0], seed=14, mirror=False)
+    a.box("armorBody", [-9.8, 22.2, -3], [6, 1, 6], wrap((6, 1, 6), ["g"], top="g", bottom="q"), .1, [0, 0, 8], [-5, 24, 0], seed=13, mirror=False)
+    a.box("armorBody", [-9.2, 23.2, -2], [4, 4, 4], {"front": ["bbbb", "kbbk", "kbbk", "bkkb"], "right": ["bbbb"] * 4, "left": ["bbbb"] * 4, "back": ["bbbb"] * 4, "top": ["bbbb"] * 4, "bottom": ["bbbb"] * 4}, .1, [0, 0, 8], [-5, 24, 0], seed=14, mirror=False)
     # wide sleeves ending above the hand, bells with a gold hem (mirrored to the left arm)
     a.box("armorRightArm", [-8, 15, -2], [4, 9, 4], wrap((4, 9, 4), ["p"] * 9, top="t"), .6, seed=15)
     a.box("armorRightArm", [-9, 11.4, -3], [6, 4, 6], wrap((6, 4, 6), ["p", "p", "t", "g"], top="p"), .05, [0, 0, 5], [-6, 16, 0], seed=16)
@@ -45,14 +45,7 @@ def armour():
     a.box("skirtRight", [-6.4, 1.5, -3.3], [3, 11, 7], wrap((3, 11, 7), ["p"] * 9 + ["g", "q"], bottom="q"), .02, [0, 0, 8], [-5, 12.4, 0], 19)
     a.box("armorRightLeg", [-4, 2, -2], [4, 10, 4], wrap((4, 10, 4), ["q"] * 10), .3, seed=20)
     a.box("armorRightBoot", [-4, 0, -2], [4, 5, 4], wrap((4, 5, 4), ["k"] * 4 + ["g"]), .55, seed=21)
-    # the staff, held in front of the right fist: a pole, a grip, a claw cage round a glowing purple crystal
-    a.box("armorRightArm", [-7, 0, -3.4], [2, 38, 2], wrap((2, 38, 2), ["w"] * 38), 0, seed=22, mirror=False)
-    a.box("armorRightArm", [-7.4, 8, -3.8], [3, 7, 3], wrap((3, 7, 3), ["q"] * 7), 0, seed=23, mirror=False)
-    a.box("armorRightArm", [-8, 38, -4.4], [4, 1, 4], wrap((4, 1, 4), ["q"], top="q"), 0, seed=24, mirror=False)
-    a.box("armorRightArm", [-7.5, 39, -3.9], [3, 4, 3], wrap((3, 4, 3), ["v"] * 4, top="v", bottom="v"), 0, seed=25, mirror=False, lift=2)
-    for i, (x, z) in enumerate(((-8.2, -4.6), (-5.8, -4.6), (-8.2, -2.2), (-5.8, -2.2))):
-        a.box("armorRightArm", [x, 39, z], [1, 5, 1], wrap((1, 5, 1), ["q"] * 5), 0, seed=26 + i, mirror=False)
-        a.box("armorRightArm", [x - 0.3, 44, z - 0.3], [1, 3, 1], wrap((1, 3, 1), ["w"] * 3), 0, [0, 0, 14 if x > -7 else -14], [x, 44, z], seed=30 + i, mirror=False)
+    # no staff here: it is the weapon item (tools/blender/jean_staff.py) that the NPC holds; the game skips the right arm's extras while he holds it, so the right pauldron sits on the body
     return a
 
 if __name__ == "__main__":

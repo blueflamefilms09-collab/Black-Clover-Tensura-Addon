@@ -21,4 +21,11 @@ public final class JeanDuVix {
             .colors(0xC890FF, 0xFFB030).magic("soul_corpse").stats(0, 0, 0.25, 0).build();
 
     public static void registerAll() { ArcRoster.register(CHARACTER); }
+
+    /** Puts the Staff of the Dark Master in Jean's main hand when he has nothing there (he never drops it). Does nothing for any other character. */
+    public static void equip(com.newuniverse.nusmp.arc.ArcNpcEntity npc) {
+        if (!ID.equals(npc.characterId()) || !npc.getMainHandItem().isEmpty() || npc.level().isClientSide) return;
+        npc.setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.DARK_MASTER_STAFF.get()));
+        npc.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+    }
 }

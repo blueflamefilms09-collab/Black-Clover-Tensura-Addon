@@ -1561,6 +1561,11 @@
       "profile": "longsword",
       "source": "relic"
     },
+    "dark_master_staff": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
+    },
     "nameless_sceptre": {
       "class": "staff",
       "profile": "staff",

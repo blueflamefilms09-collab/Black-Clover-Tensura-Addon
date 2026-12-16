@@ -807,6 +807,14 @@
   "y": 7.828,
   "z": 0.0
  },
+ "dark_master_staff": {
+  "class": "staff",
+  "fraction": 0.4,
+  "source": "directive",
+  "x": 0.0,
+  "y": 67.18,
+  "z": 0.0
+ },
  "dawnpiercer_crossbow": {
   "class": "crossbow",
   "fraction": 0.5,
