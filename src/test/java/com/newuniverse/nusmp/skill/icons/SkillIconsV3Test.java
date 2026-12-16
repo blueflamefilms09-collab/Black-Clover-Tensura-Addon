@@ -37,7 +37,9 @@ class SkillIconsV3Test {
             // 5.64.0: the Sage-Forge Hammer skills use the hammer icon
             "forge_lord", "forge_anvil", "kamui",
             // 6.7.0: the Shinso System and the System Lady, painted by tools/shishou/gen_system_art.py, outside the repaint manifest
-            "shinso_system", "system_lady", "unlimited_gacha");
+            "shinso_system", "system_lady", "unlimited_gacha",
+            // the Unlimited Gacha's OP stage (docs/unlimited_gacha.md): the staged 32 px picture of the owner's art
+            "unlimited_gacha_ultimate");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();
@@ -73,6 +75,7 @@ class SkillIconsV3Test {
         List<String> missing = new ArrayList<>();
         for (File f : files) {
             String id = f.getName().substring(0, f.getName().length() - 4);
+            if (com.newuniverse.nusmp.skill.kit.KitCatalog.rows().stream().anyMatch(r -> r.id().equals(id))) continue; // follower-kit icons: tools/kit_icons/forge.py (docs/gacha/follower_kits.md), outside the repaint manifest
             if (id.startsWith("ws_")) continue; // weapon-skill icons come from tools/gen_weapon_skill_icons.py (docs/weapon_skills.md), not from this repaint
             if (!m.containsKey(id) && !LEGACY.contains(id)) missing.add(id);
         }

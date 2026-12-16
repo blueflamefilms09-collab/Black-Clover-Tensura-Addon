@@ -48,6 +48,8 @@ jobs:
           PY2
 
       - name: Run the client and take the screenshots
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           chmod +x gradlew
           mkdir -p run/client
@@ -55,6 +57,8 @@ jobs:
           export LIBGL_ALWAYS_SOFTWARE=1 GALLIUM_DRIVER=llvmpipe MESA_GL_VERSION_OVERRIDE=4.5 MESA_GLSL_VERSION_OVERRIDE=450 ALSOFT_DRIVERS=null
           printf 'drivers = null\n' > "$HOME/.alsoftrc"
           set -o pipefail
+          # lane KIT-A: the commit token [shot-followers] runs the follower scene only (ClientShot stage 12), skipping the undead and the hero weapons
+          if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL 20m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
@@ -116,6 +120,29 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame
             git commit -m "In-game screenshots of the hero weapons (from the client screenshot run) [skip ci]" || exit 0
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: Follower scene pictures, committed to this branch (docs/previews/ingame)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          os.makedirs('docs/previews/ingame', exist_ok=True)
+          for p in sorted(glob.glob('run/client/clientshot/followers_*.png')):
+              im = Image.open(p).convert('RGB')
+              w, h = im.size
+              im.crop((w // 2 - 420, h // 2 - 260, w // 2 + 420, h // 2 + 260)).save('docs/previews/ingame/' + os.path.basename(p)[:-4] + '.jpg', quality=86)
+              print('follower shot', p)
+          PY
+          grep -E "clientshot\] follower" client.log | cut -c1-400 > docs/previews/ingame/followers_log.txt || true
+          if ls docs/previews/ingame/followers_*.jpg >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/previews/ingame/followers_*
+            git commit -m "In-game screenshots of the follower kits (from the client screenshot run) [skip ci]" || exit 0
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi

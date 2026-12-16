@@ -35,10 +35,17 @@ public final class SkillEvolution {
         m.put(NUSkills.UNBREAKABLE_WILL, NUSkills.IMMORTAL_WILL);
         m.put(NUSkills.DEVILS_FOOTPRINTS, NUSkills.ADOLLA_BURST);
         m.put(NUSkills.BOOK_MAKER, NUSkills.ALL_FICTION);
+        m.put(NUSkills.UNLIMITED_GACHA, NUSkills.UNLIMITED_GACHA_ULTIMATE);   // the weak Gift grows into the unbound one (gacha/GachaStageRules)
         if (NUConfig.shinraRework()) m.put(NUSkills.HELL_WALKER, NUSkills.ADOLLA_BURST);   // Shinra rework, appended: replaces the Hell Conqueror target above while the setting is on
         // Faith -> Goddess of Faith and the eight Faith gods were removed on the owner's word (docs/faith_removed.md)
         // 3.44.0: Six Eyes -> Limitless, Gold Experience -> Requiem and Vector Manipulation -> Black Wings were removed (Black Wings itself was removed later)
         return m;
+    }
+
+    /** True when the table evolves the skill with this registry path into the other (used by the CI self-tests). */
+    public static boolean hasPath(String baseId, String ultimateId) {
+        for (var e : paths().entrySet()) if (e.getKey().get().getRegistryName().getPath().equals(baseId) && e.getValue().get().getRegistryName().getPath().equals(ultimateId)) return true;
+        return false;
     }
 
     public static void onPlayerTick(PlayerTickEvent.Post event) {

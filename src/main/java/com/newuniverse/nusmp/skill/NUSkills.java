@@ -312,4 +312,8 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, ForgeAnvilSkill> FORGE_ANVIL = SKILLS.register("forge_anvil", ForgeAnvilSkill::new);
     // ---- 5.67.0: Mastered Mangekyo Sharingan: Kamui. Registered last ----
     public static final DeferredHolder<ManasSkill, KamuiSkill> KAMUI = SKILLS.register("kamui", KamuiSkill::new);
+    // ---- Follower kits (docs/gacha/follower_kits.md): the custom skills of the Gacha followers, data-driven from skill/kit/KitCatalog. Registered last so no older order changes ----
+    public static final int FOLLOWER_KITS = KitRegistry.registerAll(SKILLS);
+    // ---- Unlimited Gacha, the OP stage (docs/unlimited_gacha.md, gacha/GachaStageRules): the Unique stays the weak stage; this Ultimate is what it evolves into. Registered last so no older order changes ----
+    public static final DeferredHolder<ManasSkill, UnlimitedGachaSkill> UNLIMITED_GACHA_ULTIMATE = SKILLS.register("unlimited_gacha_ultimate", () -> UnlimitedGachaSkill.ultimate());
 }
