@@ -51,7 +51,7 @@ def scene(bg=(26, 24, 34), size=(1000, 1100)):
     try: sc.cycles.use_denoising = True
     except Exception: pass
     sc.render.resolution_x, sc.render.resolution_y = size; sc.view_settings.view_transform = 'Standard'
-    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (bg[0] / 255, bg[1] / 255, bg[2] / 255, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = .9
+    w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (bg[0] / 255, bg[1] / 255, bg[2] / 255, 1); w.node_tree.nodes['Background'].inputs['Strength'].default_value = 1.8
     def light(k, loc, rot, e, c=(1, 1, 1)):
         bpy.ops.object.light_add(type=k, location=loc); o = bpy.context.active_object; o.rotation_euler = [math.radians(a) for a in rot]; o.data.energy = e; o.data.color = c
         if k == 'SUN': o.data.angle = .1

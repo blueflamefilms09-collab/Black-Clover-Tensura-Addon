@@ -145,10 +145,15 @@ def w_cinder():
     for z, ox in ((4, .8), (10, -.6), (16, .9), (21, -.3)): lathe(((0, z), (.7, z + .2), (.7, z + 1.2), (0, z + 1.4)), cr, 4, (ox + (1.4 if ox > 0 else -1.4), -.9, 0), 'crack')
     lathe(((0, -2), (2.1, -1.5), (2.2, 0), (2.2, 6), (2.0, 7), (0, 7.4)), rd, 8, (0, 0, 1), 'grip'); [lathe(((1.7, 0), (2.5, .3), (2.5, .8), (1.7, 1.1)), M('gd', '#e2b04a', 'metal'), 8, (0, 0, 2 + i * 2.2), 'wrap') for i in range(2)]
     for sg in (-1, 1): tube([(0, 0, 21.5), (sg * 2.6, 0, 24), (sg * 5.2, 0, 27.4), (sg * 6.4, 0, 31.2)], 1.05, bk, 6, 'fork')
-    ring_pts = [(6.6 * math.cos(t * .5236 + 1.5708), 0, 31.6 + 6.6 * math.sin(t * .5236 + 1.5708)) for t in range(0, 12)]
-    ring_pts = [(x * (1 + .06 * math.sin(i * 2.7)), 0.0, z) for i, (x, _, z) in enumerate(ring_pts)]
-    tube(ring_pts, 1.15, bk, 6, 'ring', True); tube([(x * .93, -1.1, 31.6 + (z - 31.6) * .93) for x, _, z in ring_pts], .35, cr, 4, 'ringcrack', True)
-    for i in range(4): a_ = i * 1.57 + .4; lathe(((0, 0), (.9, .3), (.5, 1.6), (0, 2.2)), cr, 4, (7.0 * math.cos(a_), 0, 31.6 + 7.0 * math.sin(a_)), 'spur')
+    rp = [(6.4 * math.cos(t * .5236 + 1.5708) * (1 + .09 * math.sin(t * 2.3)), 0.0, 31.6 + 6.9 * math.sin(t * .5236 + 1.5708) * (1 + .07 * math.cos(t * 1.7))) for t in range(0, 12)]
+    for i, rr_ in enumerate((1.5, 1.0, 1.3)):               # the loop is three grown branches of different thickness, not one even hoop
+        seg = rp[i * 4: i * 4 + 5] if i < 2 else rp[8:] + [rp[0]]
+        tube(seg, rr_, bk, 6, 'ringbranch')
+    for t in (1, 4, 7, 10):                                  # ember cracks as short glowing slashes along the wood
+        x, _, z = rp[t]; tube([(x * .98, -1.2, z - .8), (x * 1.0, -1.2, z + .8)], .34, cr, 4, 'ringcrack')
+    for i, t in enumerate((0, 3, 6, 9)):                     # thorns and twigs sticking out of the loop
+        x, _, z = rp[t]; d = math.hypot(x, z - 31.6) or 1; lathe(((0, 0), (.9, .3), (.4, 1.8), (0, 3.0)), bk, 4, (0, 0, 0), 'thorn').location = (x * m.K, 0, z * m.K)
+        o = bpy.data.objects[-1]; o.rotation_euler = (0, math.atan2(x, z - 31.6), 0)
     lathe(((0, 0), (1.6, .3), (2.3, 2), (1.3, 4.4), (0, 6.4)), f1, 6, (0, 0, 28.8), 'flame'); lathe(((0, 0), (1.0, .3), (1.5, 1.8), (.7, 3.6), (0, 5.2)), f2, 6, (0, 0, 29.6), 'flame'); lathe(((0, 0), (.6, .3), (.9, 1.4), (0, 3.2)), f3, 5, (0, 0, 30.2), 'flame')
     for i, (x, z, rt) in enumerate(((-3.2, 34.4, 20), (3.4, 33.2, -25), (0.2, 36.6, 6))): blade([(-1.5, 0), (1.5, 0), (1.5, 3.4), (-1.5, 3.4)], .3, pg, (x, 0, z), 0, 'page', (0, rt, 0)); blade([(-1.5, 3.0), (1.5, 3.0), (1.1, 4.2), (0, 3.6), (-1.0, 4.4)], .35, hot, (x, 0, z), 0, 'pageburn', (0, rt, 0))
     tube([(0, 0, 25), (0, 0, 24.2)], .25, gd, 4, 'chain'); tube([(0, 0, 25.0), (0, 0, 23.6)], .3, gd, 4, 'chain')
@@ -213,11 +218,12 @@ def w_doll():
     lathe(((0, 0), (1.6, .2), (1.6, 6.4), (0, 6.6)), nv, 8, (0, 0, 2), 'grip'); [lathe(((1.4, 0), (2.0, .2), (2.0, .7), (1.4, .9)), gd, 8, (0, 0, 3 + i * 2.0), 'wrap') for i in range(3)]
     lathe(((0, 0), (1.2, .2), (.8, 2.6), (0, 3.4)), gd, 6, (0, 0, -6.4), 'butt'); lathe(((0, 23), (2.4, 23.3), (2.4, 24.6), (1.4, 25.8), (0, 26.0)), gd, 8, (0, 0, 0), 'collar'); gem((0, -1.5, 24.6), .9, ge, 4, 'gem')
     blade([(0, 25), (1.3, 27), (1.5, 32), (0, 38), (-1.5, 32), (-1.3, 27)], 1.2, sw, (0, 0, 0), .3, 'point'); tube([(0, -.7, 26), (0, -.7, 36)], .3, gd, 4, 'pointridge')
+    blade([(-3, 0), (3, 0), (8.6, 4.6), (7.4, 9.6), (3.6, 12.4), (0, 13.4), (-3.6, 12.4), (-7.4, 9.6), (-8.6, 4.6)], .6, pw, (0, 0.9, 25), 0, 'wingbase')
     for sg in (-1, 1):
-        for ang, ln, w in ((22, 12.5, 2.0), (46, 10.0, 1.8), (70, 7.4, 1.6)):
-            ft = [(0, 0), (w * .9, ln * .25), (w, ln * .6), (0, ln), (-w * .5, ln * .6), (-w * .6, ln * .25)]
-            blade(ft, .9, sw if ang != 46 else sw2, (sg * 1.6, 0, 25), .2, 'feather', (0, -sg * ang, 0)); a_ = math.radians(ang)
-            tube([(sg * (1.6 + math.sin(a_) * 0.4), -.5, 25 + math.cos(a_) * .4), (sg * (1.6 + math.sin(a_) * ln * .95), -.5, 25 + math.cos(a_) * ln * .95)], .22, gd, 4, 'quill')
+        for ang, ln, w in ((20, 10.5, 2.9), (45, 9.0, 2.7), (70, 7.2, 2.4)):
+            ft = [(0, 0), (w * .5, ln * .1), (w * .9, ln * .32), (w, ln * .55), (w * .8, ln * .8), (w * .4, ln * .95), (0, ln), (-w * .4, ln * .95), (-w * .8, ln * .8), (-w, ln * .55), (-w * .9, ln * .32), (-w * .5, ln * .1)]
+            blade(ft, .9, M('pwf', '#eeeef4', 'glow', glow=.55) if ang != 45 else M('pwf2', '#d4d8ea', 'glow', glow=.5), (sg * 1.5, 0, 25), 0, 'feather', (0, -sg * ang, 0)); a_ = math.radians(ang)
+            tube([(sg * (1.5 + math.sin(a_) * 0.6), -.55, 25 + math.cos(a_) * .6), (sg * (1.5 + math.sin(a_) * ln * .6), -.55, 25 + math.cos(a_) * ln * .6)], .26, gd, 4, 'quill')
     tube([(0.8, 0, 13), (1.8, 0, 9), (1.2, 0, 5), (2.0, 0, 2)], .5, nv, 4, 'ribbon')
     tube([(5.5 * math.cos(t * .4488), 0, 40 + 5.5 * math.sin(t * .4488)) for t in range(0, 14)], .24, M('halo', '#fff0b0', 'glow', glow=1.8), 4, 'halo', True)
     for a_ in (0.7, 2.3, 3.9, 5.5): gem((5.5 * math.cos(a_), 0, 40 + 5.5 * math.sin(a_)), .6, M('star', '#ffffff', 'glow', glow=6), 4, 'star')
@@ -250,12 +256,9 @@ def w_dawn():
     center = 10.4
     disc = lathe(((0, -.5), (3.4, -.5), (3.4, .5), (0, .5)), gd, 12, (0, 0, 0), 'sundisc'); disc.rotation_euler = (math.radians(90), 0, 0); disc.location = (0, 0, center * .7)
     disc2 = lathe(((0, -.7), (2.2, -.7), (2.2, .7), (0, .7)), gd2, 12, (0, 0, 0), 'sundisc2'); disc2.rotation_euler = (math.radians(90), 0, 0); disc2.location = (0, -.2 * .7, center * .7)
-    for k in range(12): a_ = k * math.pi / 6; blade([(-.9, 0), (.9, 0), (0, 3.0)], .9, gd, (0, 0, center), .12, 'ray', (0, 0, 0)); ob = bpy.context.view_layer.objects  # placeholder, positioned below
-    for o in [o for o in bpy.data.objects if o.name.startswith('ray')]: bpy.data.objects.remove(o)
     for k in range(12):
-        a_ = k * 30
-        rr = blade([(-.9, 0), (.9, 0), (0, 3.0)], .9, gd, (0, 0, 0), .12, 'ray'); ang = math.radians(a_)
-        rr.rotation_euler = (0, -ang, 0); rr.location = (3.2 * math.sin(ang) * .7, 0, (center + 3.2 * math.cos(ang)) * .7)
+        ang = math.radians(k * 30); rr = blade([(-1.0, 0), (1.0, 0), (0, 3.6)], 1.0, gd if k % 2 == 0 else gd2, (0, 0, 0), .12, 'ray')
+        rr.rotation_euler = (0, ang, 0); rr.location = (3.0 * math.sin(ang) * .7, 0, (center + 3.0 * math.cos(ang)) * .7)
     gem((0, -1.1, center), 1.5, gm, 6, 'gem')
     for sg in (-1, 1):
         blade([(sg * 3.2, center - .8), (sg * 6.4, center - 1.2), (sg * 9.0, center + .6), (sg * 10.4, center + 2.8), (sg * 8.2, center + 1.8), (sg * 5.8, center + 1.0), (sg * 3.2, center + .8)], 1.6, gd, (0, 0, 0), .25, 'quillon')
