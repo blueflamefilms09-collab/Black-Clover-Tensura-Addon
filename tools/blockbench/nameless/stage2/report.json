@@ -1,0 +1,9 @@
+{
+ "near_cubes": 356,
+ "near_quads": 2136,
+ "far_cubes": 48,
+ "far_quads": 288,
+ "sceptre_mesh_quads": 354,
+ "atlas": 384,
+ "far_atlas": 192
+}

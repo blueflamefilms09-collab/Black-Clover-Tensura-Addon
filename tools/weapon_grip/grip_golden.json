@@ -807,6 +807,14 @@
   "y": 7.828,
   "z": 0.0
  },
+ "dark_master_staff": {
+  "class": "staff",
+  "fraction": 0.4,
+  "source": "directive",
+  "x": 0.0,
+  "y": 67.18,
+  "z": 0.0
+ },
  "dawnpiercer_crossbow": {
   "class": "crossbow",
   "fraction": 0.5,
@@ -2957,6 +2965,14 @@
   "source": "class",
   "x": 0.0,
   "y": 42.754,
+  "z": 0.0
+ },
+ "nameless_sceptre": {
+  "class": "staff",
+  "fraction": 0.31,
+  "source": "directive",
+  "x": 0.0,
+  "y": 89.198,
   "z": 0.0
  },
  "needler": {

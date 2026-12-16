@@ -1,0 +1,26 @@
+package com.newuniverse.nusmp.arc.nameless;
+
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
+
+/**
+ * Why: Nameless needs three small things at start-up (its server settings file, the cleanup events and the self-tests), and the shared {@code ArcSystem.init} should gain exactly one line for
+ * all of them. Called once from {@code ArcSystem.init}, before the registry events.
+ */
+public final class NamelessBoot {
+    private NamelessBoot() {}
+
+    private static boolean done;
+
+    public static synchronized void init(IEventBus modBus, ModContainer modContainer) {
+        if (done) return;
+        done = true;
+        modContainer.registerConfig(ModConfig.Type.SERVER, NamelessConfig.SPEC, "nusmp/nusmp-nameless-boss-server.toml");   // Nameless: his own server settings file
+        modBus.addListener(NamelessNet::registerPayloads);                                                              // the Veldanava menu packets
+        JeanQuest.register(NeoForge.EVENT_BUS);                                                                         // Jean du Vix's favour: counts undead put down
+        NamelessEvents.register(NeoForge.EVENT_BUS);                                                                    // he forgets a player on logout, death, dimension change and server stop
+        NamelessSelfTests.register();                                                                                   // keys nameless.boss.*
+    }
+}

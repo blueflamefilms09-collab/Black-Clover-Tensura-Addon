@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.52.0: Lanes merged: Nameless / Jean du Vix and follower body parts
+
+- NEW (lane NAMELESS): Jean du Vix NPC with his armour and quest, Nameless the Lich boss on a per-group Floating Island, Hollow Sovereign's Sceptre, `dark_master_staff` (Blender), `/multiverse nameless` admin command, self-tests `nameless.boss`, `nameless.loot`, `nameless.npc`.
+- NEW (lane ART-2): follower body parts (`GachaBodyParts`, `gacha_parts/*.geo.json`), client switches `visual.gachaNpcSkins` / `visual.gachaNpcArmour`.
+- NEW (advancements, rule 24): Bosses tab "King of the Dead" (defeat Nameless) and "The Hollow Sovereign's Sceptre" (pick it up).
+- REPLACED: `tools/npc_skin_kit/skin_kit.py` is now the guide's newer copy. KEPT: everything else; player-look tables gain `looks_nameless.json`.
+- COST: no new per-tick work from the merge itself; Nameless costs are in `docs/owner/handoff/nameless.md`.
+- TESTS: AdvancementDataTest, AdvancementLayoutTest pass locally; the rest runs in CI.
+- CAVEATS: not seen in a game; lanes SYSTEM and KIT-A are not merged yet; jar size to be checked against the 450 MB cap.
+
 ## 6.51.3: size cut (rule 16): the jar was 493 MB, cap 450 MB
 
 REPLACED (lossless): 4,600 PNGs recompressed with oxipng (`tools/png_recompress.py`; pixels identical, checked on 300 random files; the Time Magic textures skipped, rule 3): about 25 MB. The 30 new card faces are now 256-colour PNGs (they are my own placeholder art, not yours): 52 MB -> 31 MB for the Gacha folder.

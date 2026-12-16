@@ -226,6 +226,10 @@ BOSSES = [
 add(bo + "first", "root", "First Blood", "\"Every legend starts with one fallen giant.\" - a veteran hunter. Defeat any boss of the Multiverse.", "minecraft:iron_sword", ev("boss.defeated"), xp=40)
 for path, ttl, desc, icon, fr, xp in BOSSES:
     add(bo + path, bo + "first", ttl, desc, icon, boss_kill(path), frame=fr, xp=xp)
+add(bo + "nameless_lich", bo + "first", "King of the Dead", "\"Kneel before the crown. All of you will serve me in the end.\" - Nameless, the Lich. Defeat Nameless on his Floating Island, the king of the dead Jean du Vix warned you about.",
+    "anime_multiverse:nameless_sceptre", ev("boss.defeated", 1, "nameless_lich"), frame="challenge", xp=500)
+add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
+    "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
     AND(boss_kill("dante_zogratis"), boss_kill("vanica_zogratis"), boss_kill("zenon_zogratis")), frame="challenge", xp=400)
 add(bo + "count_3", bo + "first", "Bounty Hunter", "\"Three down. The guild has a name for you now.\" - the guildmaster. Defeat three bosses.", "minecraft:crossbow", ev("boss.defeated", 3), xp=60)
