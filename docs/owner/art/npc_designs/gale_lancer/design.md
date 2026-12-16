@@ -22,3 +22,20 @@ Prop (old, unchanged): `tools/blender/gacha_gale_lancer_prop.py` -> `prop_blende
 ## Limits
 - Blade tip can crop at the right edge of the front render at this framing; wind ribbons render solid (Blockbench ignores the alpha on them), so they read as green wire rather than translucent.
 - Hair is stiff cubes; the card's flowing fringe and the leaf-and-sky background are only hinted. No animation.
+
+---
+# ART-1 redo (v3) - owner feedback: weapon in Blender; hair redone properly; boots 3D but improve
+Files: `tools/blockbench/gacha_new/gale_lancer_v3.py` -> `tools/blockbench/gacha/gale_lancer_v3.bbmodel`; spear `tools/blender/gacha_gale_lancer_art1.py` -> `prop_blender.png` + `tools/blender/out/gacha_gale_lancer_art1.glb`. Previews `art1_{front,three,back}_{armour,nude}.png`, `art1_overview.png`. v1/v2 untouched.
+- Human: real player skin (fair skin, green catch-light eyes, lashes, blush, bangs painted on the face), player cubes. Nude render = black underlayer and skin.
+- Signature pose (card): MID-AIR LEAP. Torso leaned forward 16 deg, right knee raised with the shin kicked back (real knee: thigh + shin cubes), left leg trailing, right hand thrown out with open fingers, left hand holding the spear that rises diagonally.
+- HAIR (redone): no flat bar. Bangs + painted fringe, two 3-segment side locks, and a HIGH PONYTAIL of 6 tapering segments, hierarchically bent (S-curve sweeping back then down), plus three fanned streamers of different lengths and thickness, gold tie, three white feathers + leaf ornament, gold circlet with gem.
+- BOOTS (improved): thigh-high white boots as stacked tapered cubes: thigh band with gold bands, calf, ankle (darker), foot with toe cap (gold trim), gold heel stack, flared gold-edged knee cuff, gold filigree rows on the shaft.
+- Outfit: white short coat with jade lapel stripe and gold seams, black corset + gold buckle, layered flared skirt, feather ring collar, fluffy pauldrons, sleeves with gold lines, gold cuffs, black fingerless gloves, jade cape with ragged gold hem over a white lining.
+
+## Weapon: TEMPEST SPEAR "Zephyr's Sigh"
+Jade shaft with gold rings, vine filigree, leaf blade + swept gold fins, feather tassel (Blender mesh).
+1. **Gale Thrust** - a dash-lunge that tears a thin wind blade along the line, piercing everything on it.
+2. **Skyleap** - launches her upward, a spiralling updraft lifts nearby enemies for a moment.
+3. **Cyclone Ring** - spins the spear overhead creating a wind ring that deflects projectiles and pushes enemies out.
+VFX (description only): idle - three thin jade ribbons spiral along the shaft and leaves drift off the blade; Gale Thrust - the spear's tip shows a brief white-hot flash, the world blurs radially for 3 frames, a long translucent wind cone follows with feather-shaped streaks and a trailing shockwave; Skyleap - a vertical spiral of leaves and cloud wisps with a pressure ring at her feet; Cyclone Ring - a flat disc of curling wind with falling feathers and a soft whoosh that rises in pitch.
+Honest limits: .bbmodel script-written (rule-15 fallback); arms/torso single cubes; the 3/4 render crops the spear tip at the frame edge; wind ribbons are VFX only (not modelled).

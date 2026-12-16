@@ -150,3 +150,23 @@ def ragged(n, seed=1, hemc=None, cutk=0.55):
         if hsh(i, j, seed) < cutk * (n - r) / n * (1 if r < n - 1 else 1.0) and r < n - 1: return 'CUT'
         return hemc if hemc and r == n - 1 else None
     return p
+
+def translate(parts, v):
+    out = []
+    for p in parts:
+        n, f, t, c, pat, trim, hang, inf, rot, org = p
+        out.append([n, [f[i] + v[i] for i in range(3)], [t[i] + v[i] for i in range(3)], c, pat, trim, hang, inf, rot, ([org[i] + v[i] for i in range(3)] if org else None)])
+    return out
+
+def bone_chain(segs, joints, rots):
+    """segs[k] = list of parts of segment k (built straight, hanging from joints[k]); rots[k] = Euler of joint k relative to its parent. Returns all parts posed hierarchically."""
+    rots = list(rots) + [rots[-1]] * (len(segs) - len(rots))
+    allp = [list(s) for s in segs]
+    for k in range(len(segs) - 1, -1, -1):
+        sub = [p for s in allp[k:] for p in s]
+        sub = rot_group(sub, joints[k], rots[k])
+        # redistribute
+        idx = 0
+        for m in range(k, len(segs)):
+            allp[m] = sub[idx: idx + len(allp[m])]; idx += len(allp[m])
+    return [p for s in allp for p in s]
