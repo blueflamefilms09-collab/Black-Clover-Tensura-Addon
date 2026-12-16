@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.42.1: fix the build (wiki book screen tests), 6.37.0 to 6.42.0 never published
+
+FIXED: three unit tests rejected the wiki book screen from 6.37.0: it drew its panel before vanilla's blur and was not listed in the GUI Move registry. It now draws in `renderBackground` after the blur and is listed as a fixed, centred screen. Builds 6.37.0 to 6.42.0 failed CI on those tests and produced no release; every change in them (wiki search, advancement quotes, skill colours, Gacha fixes, shared mana density) ships in this release.
+KEPT: everything. COST: none. TESTS: `ScreenBlurGuardTest`, `GuiMoveRegistryTest` were the failures; `MagicDensityTest` moved to its right folder.
+
 ## 6.42.0: shared mana density with an admin override and a player switch (Unlimited Gacha first)
 
 NEW (owner answer: both, shared system, Gacha first): mana density is now one mod-wide rule, `density/MagicDensity` (place tier, server override, player "wide" switch, `resolve`), that any system can call; Unlimited Gacha is wired to it now, other systems later.

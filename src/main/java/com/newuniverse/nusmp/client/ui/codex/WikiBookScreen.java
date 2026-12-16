@@ -93,9 +93,8 @@ public final class WikiBookScreen extends Screen {
     public void tick() { refresh(); }
 
     @Override
-    public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderBackground(g, mx, my, pt);
-        refresh();
+    public void renderBackground(GuiGraphics g, int mx, int my, float pt) {
+        super.renderBackground(g, mx, my, pt);                                          // vanilla's blur and dim first, then the list and the book on top of it
         int lx = left(), ty = top(), bx = bookX();
         // result list
         int rows = visibleRows();
@@ -118,7 +117,6 @@ public final class WikiBookScreen extends Screen {
         g.drawString(font, num, bx + BOOK_W - 44 - font.width(num), ty + 5, 0xFF000000, false);
         if (page > 0) g.drawString(font, "<", bx + 36, ty + BOOK_H - 20, hoverBtn(mx, my, bx + 30, ty + BOOK_H - 24) ? 0xFFB07000 : 0xFF000000, false);
         if (page < pages.size() - 1) g.drawString(font, ">", bx + 146, ty + BOOK_H - 20, hoverBtn(mx, my, bx + 140, ty + BOOK_H - 24) ? 0xFFB07000 : 0xFF000000, false);
-        super.render(g, mx, my, pt);                                                   // the search box on top
     }
 
     private static boolean hoverBtn(int mx, int my, int x, int y) { return mx >= x && mx < x + 18 && my >= y && my < y + 16; }
