@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.23.3: the Ultimate Gacha icon follows the original picture more closely
+CHANGED: the staged 32 px Ultimate icon now keeps the original's look: the dark star field with the purple-blue X of nebula bands, the teal beams on the horizon, portals receding left and right with their white swirls, the flat gold disc on top, cyan crystals above and below, gold core. Still staged only (no Ultimate evolution skill id yet).
+
 ## 6.23.2: a readable Ultimate icon for Unlimited Gacha
 NEW: `textures/gui/skills/unlimited_gacha_ultimate_32.png`: a hand-built 32 px pixel icon of the gold-portal Ultimate (big portals receding left and right, a flat gold disc on top, cyan crystals above and below, a gold core, rounded corners like the other icons) plus an 8x preview. The photographic 256 px original is kept next to it. Staged only: there is still no Ultimate evolution skill id to attach it to.
 CAVEATS: not seen in a game.
