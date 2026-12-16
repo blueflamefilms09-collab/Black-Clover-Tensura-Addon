@@ -203,7 +203,7 @@ public final class NamelessSelfTests {
         }
         int have = NamelessLoot.POOL.size() - missing.size();
         if (have < 8) bad.add("only " + have + " of " + NamelessLoot.POOL.size() + " pool skills exist in the registry; missing: " + missing);
-        return result(bad, have + "/" + NamelessLoot.POOL.size() + " pool skills exist" + (missing.isEmpty() ? "" : " (missing, greyed out: " + missing + ")"));
+        return result(bad, have + "/" + NamelessLoot.POOL.size() + " pool skills exist" + (missing.isEmpty() ? "" : " (missing, hidden in the menu: " + missing + ")"));
     }
 
     /** The sceptre is registered, engraved (rule 6), graded as a staff, and carries the magicule buffs in the main hand. */
