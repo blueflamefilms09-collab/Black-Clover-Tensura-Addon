@@ -155,7 +155,20 @@ def w_cinder():
         x, _, z = rp[t]; d = math.hypot(x, z - 31.6) or 1; o = lathe(((0, 0), (.9, .3), (.4, 1.8), (0, 3.0)), bk, 4, (0, 0, 0), 'thorn'); o.location = (x * m.K, 0, z * m.K)
         o.rotation_euler = (0, math.atan2(x, z - 31.6), 0)
     lathe(((0, 0), (1.6, .3), (2.3, 2), (1.3, 4.4), (0, 6.4)), f1, 6, (0, 0, 28.8), 'flame'); lathe(((0, 0), (1.0, .3), (1.5, 1.8), (.7, 3.6), (0, 5.2)), f2, 6, (0, 0, 29.6), 'flame'); lathe(((0, 0), (.6, .3), (.9, 1.4), (0, 3.2)), f3, 5, (0, 0, 30.2), 'flame')
-    for i, (x, z, rt) in enumerate(((-3.2, 34.4, 20), (3.4, 33.2, -25), (0.2, 36.6, 6))): blade([(-1.5, 0), (1.5, 0), (1.5, 3.4), (-1.5, 3.4)], .3, pg, (x, 0, z), 0, 'page', (0, rt, 0)); blade([(-1.5, 3.0), (1.5, 3.0), (1.1, 4.2), (0, 3.6), (-1.0, 4.4)], .35, hot, (x, 0, z), 0, 'pageburn', (0, rt, 0))
+    # burning pages v2: cream paper with a torn, charred top edge, a glowing ember rim, faint ink lines and little flames; each page floats tilted in its own pivot
+    char, ink = M('char', '#241812', 'noise'), M('ink', '#7a5a38', 'noise')
+    torn = [(-1.8, -2.0), (1.8, -2.0), (1.9, 1.0), (1.2, 1.6), (.6, 1.1), (0, 2.0), (-.7, 1.2), (-1.3, 1.8), (-1.9, 1.0)]
+    top = [(-1.9, .6), (1.9, .6)] + torn[2:][::-1][:0] + torn[2:]
+    top = [(-1.8, .5), (1.8, .5), (1.9, 1.0), (1.2, 1.6), (.6, 1.1), (0, 2.0), (-.7, 1.2), (-1.3, 1.8), (-1.9, 1.0)]
+    keep_root = m.ROOT_OBJ
+    for (x, z, ry, rx, rzz) in ((-4.2, 33.2, 18, 22, 8), (4.3, 32.4, -24, -18, -10), (0.3, 36.0, 4, 28, 0)):
+        pr = bpy.data.objects.new('pagepivot', None); bpy.context.collection.objects.link(pr); pr.parent = keep_root
+        pr.location = (x * m.K, 0, z * m.K); pr.scale = (1.35, 1.35, 1.35); pr.rotation_euler = (math.radians(rx), math.radians(ry), math.radians(rzz)); m.ROOT_OBJ = pr
+        blade(torn, .3, pg, (0, 0, 0), 0, 'page'); blade(top, .42, char, (0, -.02, 0), 0, 'pagechar')
+        tube([(a, -.28, b) for a, b in top[1:]], .15, cr, 4, 'pageember')
+        for zz, ln in ((-1.3, 2.6), (-.6, 2.2), (.1, 2.4)): tube([(-ln / 2, -.2, zz), (ln / 2, -.2, zz)], .1, ink, 4, 'pageink')
+        lathe(((0, 0), (.6, .2), (.35, 1.1), (0, 1.8)), f2, 5, (-.7, -.2, 1.3), 'pageflame'); lathe(((0, 0), (.5, .2), (.3, 1.0), (0, 1.6)), f1, 5, (.9, -.2, 1.0), 'pageflame')
+    m.ROOT_OBJ = keep_root
     tube([(0, 0, 25), (0, 0, 24.2)], .25, gd, 4, 'chain'); tube([(0, 0, 25.0), (0, 0, 23.6)], .3, gd, 4, 'chain')
     blade([(-1.8, 0), (1.8, 0), (1.8, 3.2), (-1.8, 3.2)], 1.4, rd, (0, 0, 20.4), .2, 'book'); blade([(-1.8, 0), (-1.5, 0), (-1.5, 3.2), (-1.8, 3.2)], 1.5, gd, (0, 0, 20.4), 0, 'bookspine'); lathe(((0, 0), (.5, .2), (0, .6)), hot, 4, (0, -.9, 22.2), 'bookgem')
     for i in range(9): a_ = i * 2.4; lathe(((0, 0), (.4, .2), (0, .6)), hot, 4, (5.5 * math.cos(a_) * (.5 + i % 3 * .3), 0.8 * math.sin(a_), 33 + i * 1.5), 'ember')
