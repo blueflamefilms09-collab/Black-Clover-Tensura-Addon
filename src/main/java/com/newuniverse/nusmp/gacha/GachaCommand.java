@@ -22,6 +22,7 @@ public final class GachaCommand {
                 .then(Commands.literal("rolls").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("n", IntegerArgumentType.integer(1, 1000)).executes(c -> rolls(c, IntegerArgumentType.getInteger(c, "n"))))))
                 .then(Commands.literal("shards").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("n", IntegerArgumentType.integer(-1000000, 1000000)).executes(GachaCommand::shards))))
                 .then(Commands.literal("cooldown").then(Commands.argument("player", EntityArgument.player()).executes(GachaCommand::cooldown)))
+                .then(Commands.literal("density").then(Commands.argument("value", IntegerArgumentType.integer(0, 6)).executes(GachaCommand::density)))
                 .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(c -> rolls(c, 100000))));
     }
 
@@ -47,6 +48,15 @@ public final class GachaCommand {
         int n = IntegerArgumentType.getInteger(c, "n");
         GachaService.adminState(p).addShards(n);
         c.getSource().sendSuccess(() -> Component.literal("Fate Shards of " + p.getName().getString() + " changed by " + n + "."), true);
+        return 1;
+    }
+
+    /** 0 = the place decides (default), 1-6 = every density-aware system uses this one. Sets the game rule nusmpDensityOverride. */
+    private static int density(CommandContext<CommandSourceStack> c) {
+        int v = IntegerArgumentType.getInteger(c, "value");
+        var rule = com.newuniverse.nusmp.NUGameRules.DENSITY_OVERRIDE;
+        if (rule != null) c.getSource().getServer().getGameRules().getRule(rule).set(v, c.getSource().getServer());
+        c.getSource().sendSuccess(() -> Component.literal(v == 0 ? "Mana density follows the place again." : "Mana density is fixed at " + v + " everywhere."), true);
         return 1;
     }
 

@@ -36,6 +36,7 @@ public class GachaScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("Summon"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.SUMMON, v.selected()); }).bounds(cx - 10, y, 70, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Recall"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.RECALL, v.selected()); }).bounds(cx + 65, y, 50, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Order"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.ORDER, (v.order() + 1) % 4); }).bounds(cx + 120, y, 50, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Density"), b -> ask(GachaNet.WIDE, 0)).bounds(cx + 175, y, 60, 20).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Open Density: draw as if at the richest place (best rarity), for three times the magicule. Click again to turn it off."))).build());
         ask(GachaNet.OPEN, 0);
     }
 
@@ -60,7 +61,7 @@ public class GachaScreen extends Screen {
         g.drawCenteredString(font, "Unlimited Gacha", cx, 8, 0xFFE9B0);
         if (v != null) {
             g.drawCenteredString(font, "Mana density " + v.density() + "/6 (top rarity " + NAME[GachaRules.cap(v.density())] + ")   Rolls left " + v.rollsLeft() + "   Fate Shards " + v.shards()
-                    + "   MP " + v.mana() + "/" + v.maxMana() + "   Order: " + ORDERS[v.order() % 4] + (v.cooldownSecs() > 0 ? "   Ready in " + v.cooldownSecs() + " s" : ""), cx, 22, 0xB8C4FF);
+                    + "   MP " + v.mana() + "/" + v.maxMana() + "   Order: " + ORDERS[v.order() % 4] + (v.wide() ? "   OPEN DENSITY" : "") + (v.cooldownSecs() > 0 ? "   Ready in " + v.cooldownSecs() + " s" : ""), cx, 22, 0xB8C4FF);
             g.drawCenteredString(font, "UR pity " + v.pityUr() + "/" + GachaRules.UR_HARD_PITY + "   SUR pity " + v.pitySur() + "/" + GachaRules.SUR_HARD_PITY, cx, 33, 0x8890B8);
         }
         reveal(g, cx);

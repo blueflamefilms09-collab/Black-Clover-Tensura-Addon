@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.42.0: shared mana density with an admin override and a player switch (Unlimited Gacha first)
+
+NEW (owner answer: both, shared system, Gacha first): mana density is now one mod-wide rule, `density/MagicDensity` (place tier, server override, player "wide" switch, `resolve`), that any system can call; Unlimited Gacha is wired to it now, other systems later.
+NEW (admin, rule 23): game rule `nusmpDensityOverride` (0 = the place decides, 1-6 = every density-aware system uses that density) and `/multiverse gacha density <0-6>` which sets it.
+NEW (player): an "Density" button in the Gacha menu, "Open Density": draw as if at the richest place (density 6, the best rarity ladder) for three times the magicule; it only costs extra when it actually changes something. The menu header shows OPEN DENSITY while it is on. Saved with the player's gacha record; no effect while the server override is set.
+CHANGED: the Gacha view packet carries one more flag (client and server are the same jar); the place rule moved unchanged from `GachaService` into `MagicDensity`. REPLACED: nothing. KEPT: every place tier, the rarity caps, pity.
+COST: no tick work; one extra bool in the existing view packet; one saved number per player.
+TESTS: `MagicDensityTest` (place tiers, override and wide, when wide pays).
+CAVEATS: not seen in a game. NOT DONE: other systems calling `MagicDensity` (nothing else asks for a density yet); the Hub skills page and per-passive toggles (asked next).
+
 ## 6.41.0: Gacha roll choice (x1 / x10 modes), result without the menu, third-person press, /multiverse gacha
 
 NEW (owner request): Unlimited Gacha gets a mode "Roll x10" on the mode wheel next to "Roll x1" (appended as the 5th mode; sneak + Roll still makes ten), so the choice is plain.
