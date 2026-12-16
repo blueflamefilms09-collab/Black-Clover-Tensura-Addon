@@ -26,7 +26,14 @@ def build(out):
     M = dict(iron=iron, bone=bone, bone_d=bone_d, tooth=bone, gold=gold, void=void, red=red, violet=vio)
     for n, part, m, (x0, y0, z0), (x1, y1, z1) in sp.boxes():
         box(n, x0, y0, z0, x1, y1, z1, M[m], part)
-    bl.gem("gem", sp.GEM["r"], vio, center=sp.GEM["center"], depth=1.2, crown=0.5, sides=4, axis="y", part="gem")
+    # the gem (owner: remake as a real magical gem): a tall faceted soul crystal (6 sides, long pavilion) with a bright core, three orbiting shards, in a deep violet that stays violet after the bake
+    gem = bl.mat("soul_gem", rgb(88, 36, 200), metallic=0.1, rough=0.05, emit=rgb(120, 60, 255), strength=1.1, bevel=0.1)
+    core = bl.mat("soul_core", rgb(190, 150, 255), rough=0.1, emit=rgb(215, 180, 255), strength=2.4, bevel=0.0)
+    cx, cy, cz = sp.GEM["center"]
+    bl.gem("gem", sp.GEM["r"], gem, center=(cx, cy, cz), depth=2.3, crown=0.9, sides=6, axis="y", part="gem")
+    bl.gem("gem_core", sp.GEM["r"] * 0.42, core, center=(cx, cy + 1, cz), depth=2.0, crown=0.8, sides=6, axis="y", part="gem_core")
+    for i, (x, y, z) in enumerate(((17, cy - 12, 6), (-15, cy + 8, -9), (5, cy + 22, 15))):
+        bl.gem("shard%d" % i, 3.6, gem, center=(cx + x, y, cz + z), depth=1.8, crown=0.6, sides=4, axis="y", part="shards")
     hdr = os.path.join(tempfile.gettempdir(), "nameless_sceptre_header.txt")
     with open(hdr, "w") as fh:                                              # place on the sprite, grip share (hand at the bone-wrapped grip), glow pulse
         fh.write("place 0.00000 0.00000 45.000 0.008000 0.000\ngrip 0.310\nglow FFFFFF 0.14 0.45 1.0\n")

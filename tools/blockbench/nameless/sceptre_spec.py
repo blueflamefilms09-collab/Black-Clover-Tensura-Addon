@@ -21,5 +21,5 @@ def boxes():
         add('crown_sp%d' % i, 'crown', 'gold', (x - 2.5, 238, z - 2.5), (x + 2.5, 238 + h, z + 2.5))
     for i, (x, z) in enumerate(((11, 11), (-11, 11), (11, -11), (-11, -11))): add('prong%d' % i, 'prongs', 'bone_d', (x - 1.4, 238, z - 1.4), (x + 1.4, 264, z + 1.4))
     return B
-GEM = dict(center=(0, 274, 0), r=11)
+GEM = dict(center=(0, 280, 0), r=10)
 COLORS = {'iron': (58, 54, 68), 'bone': (214, 206, 178), 'bone_d': (150, 142, 120), 'tooth': (236, 230, 210), 'gold': (176, 148, 80), 'void': (14, 10, 22), 'red': (240, 58, 74), 'violet': (170, 90, 255)}
