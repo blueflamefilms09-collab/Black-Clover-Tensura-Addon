@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.53.1: Gacha weapons fitted to the size, bow and shield rules (fix)
+
+- FIXED: 6.53.0 failed 11 tests for the new Gacha weapons. veilbow now holds like vanilla's bow and has a BowSize tier; bastion_aegis joins the shield generator (blocking model, vanilla shield display), sits upright (place angle 90) and has its own trim colour; rimefang_dagger got its thickened `weapon_meshes_sz` copy; grip golden refreshed. `ShieldClassesTest` allows the one non-relic shield.
+- KEPT: everything else; no other weapon touched. COST: none at runtime.
+- CAVEATS: not seen in a game.
+
 ## 6.53.0: Lane ART-2 phase 4: seven Gacha follower weapons
 
 - NEW (lane ART-2, all Blender-made, rule 14): emberwake_staff, rimefang_dagger, starless_orrery, sanguine_regalia, brokenbond (whip class), veilbow (bow), bastion_aegis (shield, in `ShieldSet.IDS`); each with mesh, skin, glow, icon, model json, lang, WeaponGrades, weapon_classes, engravings (rule 6), Better Combat files (rule 13); creative tab; followers hold them. Admin: creative tab and `/give`.

@@ -1,5 +1,5 @@
 # made in Blender (tools/blender/gacha_weapons_export.py from docs/owner/art/weapons/last_bulwark/weapon.glb); 132 quads
-place 0.15000 0.13000 45.000 0.006188 0.000
+place 0.15000 0.13000 90.000 0.006188 0.000
 grip 0.120
 orient manual
 glow FFFFFF 0.12 0.6 1.0

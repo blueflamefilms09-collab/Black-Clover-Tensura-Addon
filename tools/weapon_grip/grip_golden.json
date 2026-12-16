@@ -3807,6 +3807,14 @@
   "y": 26.812,
   "z": 0.018
  },
+ "sz/rimefang_dagger": {
+  "class": "dagger",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": -0.238,
+  "y": 18.54,
+  "z": -0.5
+ },
  "sz/the_dagger_of_many_daggers": {
   "class": "dagger",
   "fraction": 0.06,
