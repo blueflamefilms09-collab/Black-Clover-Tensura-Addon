@@ -691,6 +691,7 @@ public final class ShishouService {
             long stone = ShishouPredation.stoneExp(id, s.getCount(), tier);
             exp += stone > 0 ? stone : ShishouPredation.dropExp(s.getCount(), s.getRarity().ordinal());
             crystalMana += ShishouPredation.manaShare(ShishouPredation.crystalGrade(id)) * s.getCount();
+            SkillCrystals.absorb(se.isMinion() ? se.owner() : null, d.record(), s);                // 7.x: a skill crystal among the drops
         }
         e.getDrops().clear();
         if (crystalMana > 0.0) d.record().gainMana(v.level().getGameTime(), d.record().maxMana() * Math.min(1.0, crystalMana));
