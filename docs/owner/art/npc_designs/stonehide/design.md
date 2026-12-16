@@ -19,3 +19,18 @@ Built by `tools/blockbench/gacha_new/stonehide.py` -> `tools/blockbench/gacha/st
 ## Honest limits
 - `prop_blender.png` is the OLD Blender reference render (stacked-brick shield, bumpy club); Blender is not installed in this session, so `tools/blender/gacha_stonehide_prop.py` was updated to the new palette and monolith shield/wood club but not re-rendered.
 - Legs are still fairly short under the tabard; stone is pixel texture, not sculpted; fur is a noise pattern. Not seen in the game, no rig/animation.
+
+---
+# ART-1 redo (v3) - owner feedback: "make clear what he holds are his weapons"
+Files: `tools/blockbench/gacha_new/stonehide_v3.py` -> `tools/blockbench/gacha/stonehide_v3.bbmodel` (+ `_sheet.png`); props `tools/blender/gacha_stonehide_art1.py` (+ `gacha_art1_lib.py`) -> `prop_blender.png`, `tools/blender/out/gacha_stonehide_art1.glb`.
+Previews: `art1_{front,three,back}_{armour,nude}.png` (+ `art1_overview.png`). Old v1/v2 files are kept untouched (rule 2).
+- Body is now a real human under the gear (bare skin cubes `B_*`, armour `A_*`, weapons `W_*`): the "nude" renders hide all `A_*` cubes (he keeps a loincloth).
+- Signature pose: GUARD STANCE. Tower shield planted out to his right (viewer's left) with the forearm bent behind it, stone maul raised head-up on his left. Shield and maul are separated from the body by a gap and drawn as clean silhouettes.
+- Shield is now a standalone slab with brass rims; maul is a long haft + big five-knob stone head with a rune gem.
+
+## Weapon: CAIRNBREAKER (stone-knuckle maul, with the Monolith shield as its off-hand half)
+Engravings (rule 6, to wire later): severance? no - fits lore: `tensura:barrier_piercing`-style heavy crush is not right; use `holy_weapon`-free set: engravings to list in WeaponEngravings later = *sturdiness/gravity class* (to be picked by main from the #tensura:engraving tag).
+1. **Landslide Slam** - 1.2 s charge, then the maul drives into the ground; a cone of rubble rolls forward, knocking back and staggering.
+2. **Monolith Guard** - hold block: shield plants, absorbs damage into a stored "Weight" counter; releasing it shoves everyone in front away with the stored amount.
+3. **Fault Line** - a glowing crack races from his feet; enemies on it are slowed and take bonus damage from the next hit.
+VFX (AAA Souls-like, description only, no code): the maul's rune core pulses ember-orange and dust drips off the head while idle; on a slam the screen holds for 3 frames (hit-stop), a ring of dust and flung rocks bursts out, the fault line glows white-hot at the crack and cools to orange embers as it travels; the Monolith rune flares at the moment a hit is absorbed, with a low stone-grinding thud and slow floating rock motes.
