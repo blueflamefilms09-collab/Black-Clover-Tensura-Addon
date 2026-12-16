@@ -18,7 +18,8 @@ public final class ShishouRecord {
     private int selected = -1;
     private boolean broadcast, autoStomach;
     /** Rework: the borrowed skills Skill Eater took (a bit per {@link ShishouBorrowTable.Entry#idx}), the one the wielder picked (-1 = the first open), and whether the canon regeneration of Self-Repair applies (the server setting, mirrored by the service). */
-    private long borrowed;
+    private long borrowed;                                                  // word 0 of the learned set (idx 0..63), saved as before
+    private final long[] borrowedHigh = new long[ShishouBorrowTable.WORDS - 1];   // 7.x: words 1..3 (idx 64..255)
     private int borrowedSel = -1;
     private boolean canonRegen;
     /** The wielder's last order to the thrown sword ({@link ShishouPet.Order#ordinal()}), kept so a new throw obeys it. */
@@ -95,11 +96,16 @@ public final class ShishouRecord {
     // ---------------------------------------------------------------- borrowed skills (other mods' skills and the grimoire echoes)
     public long borrowed() { return borrowed; }
 
+    /** The whole learned set as four words (a fresh array). */
+    public long[] borrowedMask() { return new long[]{borrowed, borrowedHigh[0], borrowedHigh[1], borrowedHigh[2]}; }
+
     /** Records a borrowed entry Skill Eater took; true when it was new. */
     public boolean learnBorrowed(ShishouBorrowTable.Entry e) {
+        int w = e.idx() >> 6;
         long bit = ShishouBorrowTable.bit(e);
-        if ((borrowed & bit) != 0L) return false;
-        borrowed |= bit;
+        long cur = w == 0 ? borrowed : borrowedHigh[w - 1];
+        if ((cur & bit) != 0L) return false;
+        if (w == 0) borrowed |= bit; else borrowedHigh[w - 1] |= bit;
         return true;
     }
 
@@ -218,6 +224,7 @@ public final class ShishouRecord {
         m.put("wmana", Double.doubleToLongBits(wildMana));
         m.put("ver", (long) ShishouLevels.CURVE_VERSION);
         m.put("bmask", borrowed);
+        for (int i = 0; i < borrowedHigh.length; i++) if (borrowedHigh[i] != 0L) m.put("bmask" + (i + 1), borrowedHigh[i]);
         m.put("bsel", (long) borrowedSel);
         m.put("ord", (long) petOrder);
         return m;
@@ -251,6 +258,7 @@ public final class ShishouRecord {
         r.broadcast = (f & 1L) != 0L;
         r.autoStomach = (f & 2L) != 0L;
         r.borrowed = get(m, "bmask", 0L);
+        for (int i = 0; i < r.borrowedHigh.length; i++) r.borrowedHigh[i] = get(m, "bmask" + (i + 1), 0L);
         r.borrowedSel = (int) Math.max(-1L, Math.min(ShishouBorrowTable.MAX - 1L, get(m, "bsel", -1L)));
         r.petOrder = ShishouPet.Order.byOrdinal((int) Math.max(0L, Math.min(100L, get(m, "ord", 0L)))).ordinal();
         r.wildKills = (int) Math.max(0L, get(m, "wkills", 0L));
