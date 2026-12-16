@@ -33,7 +33,7 @@ public final class ShishouGrantService {
 
     public static boolean has(ServerPlayer p) {
         Skills s = skillsOf(p);
-        return s != null && s.getSkill(NUSkills.SHISHOU.getId()).isPresent();
+        return s != null && s.getSkill(NUSkills.SHINSO_SYSTEM.getId()).isPresent();
     }
 
     /** Makes the player's skill list right for the current record: the wielder has the skill, everybody else does not. Returns the verdict that was applied. */
@@ -42,12 +42,14 @@ public final class ShishouGrantService {
         boolean should = ShishouGrant.shouldHave(ShishouConfig.enabled(), ShishouConfig.grantSkill(), ShishouData.get().cap().owner(), p.getUUID());
         Skills skills = skillsOf(p);
         if (skills == null) return ShishouGrant.Verdict.KEEP;
-        Optional<ManasSkillInstance> inst = skills.getSkill(NUSkills.SHISHOU.getId());
+        // 6.25.0: the Teacher Ultimate (shishou) was folded into the Shinso System in 6.19.0 and is no longer handed out. The wielder gets the Shinso System (all the sword's modes are in it); a leftover Ultimate is quietly removed (it stays registered so old saves load).
+        if (skills.getSkill(NUSkills.SHISHOU.getId()).isPresent()) skills.forgetSkill(NUSkills.SHISHOU.getId(), Component.translatableWithFallback("shishou.skill_msg.merged", "Shishou's abilities now live in the Shinso System.").withStyle(ChatFormatting.GRAY));
+        Optional<ManasSkillInstance> inst = skills.getSkill(NUSkills.SHINSO_SYSTEM.getId());
         ShishouGrant.Verdict v = ShishouGrant.verdict(should, inst.isPresent());
         if (v == ShishouGrant.Verdict.GRANT) {
-            skills.learnSkill(NUSkills.SHISHOU.get().createDefaultInstance(), Component.translatableWithFallback("shishou.skill_msg.granted", "Shishou answers: the Ultimate skill Shishou is yours.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+            skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.translatableWithFallback("shishou.skill_msg.granted", "Shishou answers: the Unique skill Shinso System is yours.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
         } else if (v == ShishouGrant.Verdict.REVOKE) {
-            skills.forgetSkill(NUSkills.SHISHOU.getId(), Component.translatableWithFallback("shishou.skill_msg.revoked", "Shishou is no longer yours: the skill fades.").withStyle(ChatFormatting.GRAY));
+            skills.forgetSkill(NUSkills.SHINSO_SYSTEM.getId(), Component.translatableWithFallback("shishou.skill_msg.revoked", "Shishou is no longer yours: the skill fades.").withStyle(ChatFormatting.GRAY));
         }
         return v;
     }

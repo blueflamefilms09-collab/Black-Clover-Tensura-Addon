@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.24.1: Teacher merged into the Shinso System, Teacher icons wired, CI fix for 6.24.0
+FIXED: 6.24.0 failed CI (never released): the Djinn armour skins and their glow skins must be the same size; 19 glow skins were still 1024 while the body skins went to 512. Those 19 glow skins are now 512 too (same UV layout, 1.16 MB -> 1.0 MB). This release carries everything from 6.24.0.
+REPLACED (owner): the sword no longer hands out the Ultimate skill "Shishou, the Teacher". Its modes already lived in the Shinso System since 6.19.0, but the old Ultimate was still being granted, so it showed twice. Now the wielder is given the Shinso System (Unique, all the sword's modes inside) and anyone who still carries the old Ultimate loses it with the message "Shishou's abilities now live in the Shinso System." The `shishou` skill stays REGISTERED (old saves and ids load); it is just never granted.
+WIRED (owner): the Teacher Unique crest is now the icon of the Shinso System, and the Teacher Ultimate scene is the icon of The System Lady (32 px in the skill list; the 64 px masters stay in `textures/gui/skills/`). The old two icons are kept in `docs/owner/art/teacher_icons/replaced/`.
+NOT DONE YET (next releases): the new GOD-class "The System Lady" Ultimate from your design (Authority bar, 9 modes, 10 passives, 7 screens, the speech AI). It will merge Shinso System + Shishou as the design says; I read the design but built none of it here.
+COST: no new work per tick: the grant check is the same single compare every 100 ticks per player.
+CAVEATS: not seen in a game; the animated `shishou` icon is now unused (kept); 64 px icons in the skill list are still unverified, so the list uses the 32 px copies.
+
 ## 6.24.0: texture cut to 512 px (owner approved), done the careful way
 CHANGED (owner said yes): textures of `entity/weapon` (172 files), `entity/weapon_vu` (42) and `entity/djinn` (151) that were larger than 512 px are shrunk to 512 px, but ONLY where that makes the PNG at least 20 % smaller (palette files stay palette files, noisy ones stay as they were; the Djinn weapon skins `djinn_weapon_*` and `weapon/up/` are untouched because tests pin their sizes). UVs are normalised so no model changes. The first attempt (6.18.0) converted palette files to 32-bit and grew them, which is why it failed; this one measures each file. Tool: `tools/downscale_512.py`. Colour-under-transparent pixels refreshed with `tools/safe_additive/scan_textures.py --fix`.
 SAVED: about 62 MB of the 486 MB jar (weapon 21, weapon_vu 19, djinn 22) -> about 424 MB. STILL OVER the 400 MB cap by about 24 MB: next lossless step is cropping the 20 card faces to their visible 640 x 896 (about 9 MB), then sound re-encode (about 10 MB), then more palette work.
