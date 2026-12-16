@@ -81,7 +81,7 @@ public class SystemScreen extends Screen {
         g.renderOutline(x, y, W, H, argb(CYAN, 0.9f));
         g.renderOutline(x - 2, y - 2, W + 4, H + 4, argb(CYAN, 0.18f + 0.1f * (float) Math.sin(tt * 0.12)));
         g.fill(x + 2, y + 2, x + W - 2, y + 4, argb(GOLD, 0.8f));
-        g.drawString(font, "SHINSO SYSTEM" + (v.stage() >= SystemState.STAGE_LADY ? "  -  THE SYSTEM LADY" : ""), x + 10, y + 9, 0xFF000000 | CYAN, true);
+        g.drawString(font, (v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : "SHINSO SYSTEM"), x + 10, y + 9, 0xFF000000 | CYAN, true);
         g.drawString(font, "Rank " + v.rank() + "   Evolution points " + v.points(), x + W - 10 - font.width("Rank " + v.rank() + "   Evolution points " + v.points()), y + 9, 0xFF000000 | GOLD, true);
         // tabs: the one under the mouse pops out (taller, brighter, with a shadow)
         hoverTab = -1;
@@ -96,6 +96,11 @@ public class SystemScreen extends Screen {
             g.renderOutline(tx, ty - lift, TAB_W, 14 + lift, argb(hot ? GOLD : CYAN, on || hot ? 0.9f : 0.3f));
             String label = i == 2 ? "Evolve" : i == 3 ? "Consol." : i == 5 ? "Log" : TABS[i];
             g.drawString(font, label, tx + TAB_W / 2 - font.width(label) / 2, ty + 3 - lift, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
+        }
+        if (v.stage() >= SystemState.STAGE_LADY) {                                       // she stands faintly BEHIND the page, low on the right, clear of the bars and the text
+            g.setColor(1f, 1f, 1f, 0.16f);
+            g.blit(ANGEL, x + W - 108, y + H - 150, 72, 90, 0, 0, 160, 200, 160, 200);
+            g.setColor(1f, 1f, 1f, 1f);
         }
         hoverNode = -1;
         int px = x + 10, py = y + 46;
@@ -115,10 +120,6 @@ public class SystemScreen extends Screen {
         g.pose().translate(dx * 6, dy * 5, 30);
         g.setColor(1f, 1f, 1f, 0.9f);
         g.blit(WOLF, x + W - 44, y + H - 44, 34, 34, 0, 0, 32, 32, 32, 32);
-        if (v.stage() >= SystemState.STAGE_LADY) {
-            g.setColor(1f, 1f, 1f, 0.28f);
-            g.blit(ANGEL, x + W - 112, y + 40, 96, 120, 0, 0, 160, 200, 160, 200);
-        }
         g.setColor(1f, 1f, 1f, 1f);
         g.pose().popPose();
         g.pose().popPose();
