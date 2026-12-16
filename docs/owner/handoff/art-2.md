@@ -4,4 +4,6 @@ Status log:
 - [todo] ember_archmage, winterfang, hollow_star, last_bulwark, crimson_sovereign, veil_empress, fenrir (see lane brief).
 Tools: bpy 5.3.1 installed via pip; web Blockbench headless works (`gacha_shot.js`).
 - [pushed] ember_archmage v2 proposal: docs/owner/art/npc_designs/ember_archmage/v2/ (bare + armour previews, Blender staff, design.md). Old design kept.
-- [queued by owner message] Wavecaller Adept (existing NPC): fine-tune for better quality; start only after main's go.
+- [cancelled by main] Wavecaller Adept fine-tune: NOT requested by the owner, do not do it.
+- [HOLD] winterfang and all other characters wait for main's go.
+- [style note from main] Weapons/props/armours must look Minecraft-like (cube-built or low-poly with pixel textures), high quality, not smooth-realistic Blender and not rough. Emberwake (v2 staff) is currently smooth Blender: rework low-poly + pixel texture when told. Keep liked armours, only upgrade.
