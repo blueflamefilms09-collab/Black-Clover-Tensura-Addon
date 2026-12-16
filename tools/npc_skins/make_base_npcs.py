@@ -86,9 +86,10 @@ def hair_doll(s):
     return a
 def hair_cinder(s):
     a = Armour({'h': s.mats['h'], 'w': s.mats['w']}, 128)
-    a.box('armorHead', [-4.6, 17, 4.0], [9, 13, 2], 'h', .2, [3, 0, 0], [0, 30, 4], seed=3, mirror=False)
-    a.box('armorHead', [-3, 19.5, -4.9], [6, 5, 2], {f: (['w' * (6 if f in ('front', 'back') else 2)] * 5) for f in ('front', 'back', 'left', 'right')} | {'top': ['wwwwww'] * 2}, .1, seed=5, mirror=False)
-    a.box('armorHead', [-1.5, 16.5, -4.6], [3, 3, 2], 'w', .05, seed=6, mirror=False)
+    a.box('armorHead', [-4, 25, 4.0], [8, 6, 1], 'h', .2, [2, 0, 0], [0, 30, 4], seed=3, mirror=False)                 # short back hair, swept up and back (no long curtain)
+    a.box('armorHead', [-1.5, 20, 4.2], [3, 6, 2], 'h', .15, [8, 0, 0], [0, 26, 4], seed=4, mirror=False)             # short tied tail
+    a.box('armorHead', [-2, 21, -4.8], [4, 3, 2], {f: (['w' * (4 if f in ('front', 'back') else 2)] * 3) for f in ('front', 'back', 'left', 'right')} | {'top': ['wwww'] * 2}, .1, seed=5, mirror=False)   # trimmed chin beard
+    a.box('armorHead', [-1, 19, -4.6], [2, 2, 2], 'w', .05, seed=6, mirror=False)
     return a
 def hair_dawn(s):
     a = H(s)
@@ -145,10 +146,9 @@ def stonehide():
 def cinder():
     m = {"s": SKIN['pale'], "h": ramp("#e6e6ee", .9), "c": ramp("#3a3640", 1.1), "r": ramp("#8c2a2c", 1.1), "g": ramp("#d9a93c"), "o": ramp("#e0702a", 1.1), "p": ramp("#6a5e84", 1), "w": ramp("#e8e8f0", .8), "k": ramp("#241f2a", 1.2)}
     def ex(s):
-        for y, xs in ((5, range(1, 7)), (6, range(1, 7)), (7, range(2, 6))):
+        for y, xs in ((6, range(2, 6)), (7, range(2, 6))):
             for x in xs: s.px('head', 'front', x, y, ('w', 3 if y < 7 else 2))
-        for x in (3, 4): s.px('head', 'front', 3 if False else x, 5, ('s', 2))                                                           # mouth gap
-    build('cinder_sage', m, 'shizu', ("#a8601a", "#ffbb44", "#e6e6ee", "#9a98ac"), 'pale', False,
+    build('cinder_sage', m, 'folgen', ("#a8601a", "#ffbb44", "#e6e6ee", "#9a98ac"), 'pale', False,
           ["rcssssc r".replace(' ', ''), "rccppccr", "rcppppcr", "cccppccc", "cccppccc", "ccgggggc", "cccppccc", "cccppccc", "ccgggggc", "ccpppccc", "ccpppccc", "oooooooo"],
           ["cccc"] * 9 + ["gggg", "ssss", "ssss"], ["cccc"] * 8 + ["oooo", "oooo", "oooo", "kkkk"], extra=ex, hairfn=hair_cinder, body_o=['rrrrrrrr', 'rrc..crr', 'ccg..gcc', 'ccg..gcc', 'ccg..gcc', 'kkkggkkk', 'ccg..gcc', 'ccg..gcc', 'ccg..gcc', 'cccccccc', 'ccoccocc', 'oooooooo'], arm_o=['cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'gggg', 'oo.o'], leg_o=['cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cocc', 'oooo', 'o.oo'])
 
