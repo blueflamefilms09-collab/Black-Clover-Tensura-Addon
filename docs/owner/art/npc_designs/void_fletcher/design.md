@@ -50,3 +50,8 @@ Files: `tools/blockbench/gacha_new/void_fletcher_v3.py` -> `tools/blockbench/gac
 3. **Singularity Arrow** - a slow dark-violet orb that pulls enemies in and detonates into a shockwave of star shards.
 VFX (description only): idle - the string glows and sheds violet motes, tiny stars orbit the grip; charging - the world dims, a lens-flare cross grows at the nock while three rune rings spin and tighten into it, with a rising choir-like hum; release - 4 frames of hit-stop, a white-hot streak with a trailing glittering ribbon, a ring shockwave at the bow and chromatic edge on the beam; impact - a star-shaped crater with falling glitter.
 Honest limits: script-written .bbmodel (rule-15 fallback); the face is in profile in the 3/4 render so check front view; hair is cube chains.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Eclipse Recurve 'Nightfall's Reach' + magic-effect arrow (void star + rune rings, no stick)**. scale: bow ~34 px (1.1x player). Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

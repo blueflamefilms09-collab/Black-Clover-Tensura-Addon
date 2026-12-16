@@ -39,3 +39,8 @@ Files: `tools/blockbench/gacha_new/clockwork_v3.py` (v2 builder + hand change + 
 3. **Overwind** - spins the minute hand; the shield stores damage then discharges as a spray of cog shrapnel.
 VFX (description only): the hands tick in real time and glow amber when a skill charges; Stop the Hour - a pale-gold ring of clock numerals unfurls around him, ambient motion slows and the screen desaturates at the edges; Chime Slam - three bell-toll pulses (rings) with falling gears and steam jets from the exhaust stacks; Overwind - cogs spin up visibly on the rim with sparks, ending in a burst of brass shards and steam.
 Honest limits: script-written .bbmodel (rule-15 fallback); golem body remains Blockbench cubes by design; the Blender clock is not yet baked into the model.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Timekeeper's Bulwark (clock shield)**. scale: shield 15 px wide, held like a buckler on the golem arm. Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

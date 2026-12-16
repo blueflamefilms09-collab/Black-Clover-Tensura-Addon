@@ -36,3 +36,8 @@ Files: `tools/blockbench/gacha_new/dawnbreaker_v3.py` -> `tools/blockbench/gacha
 3. **Daybreak Judgement** - leaps, the blade grows a column of sunlight; the landing detonates in a sunburst that blinds and knocks back.
 VFX (description only): idle - the fuller breathes warm light and motes drift up like embers at dawn; Sunrise Cleave - the screen warms to orange, the swing leaves a long gold-white crescent with lens-flare streaks and 4 frames of hit-stop; Aegis - a translucent dome with a rotating sun-ray pattern and wing-shaped shadows; Judgement - a tall light column, a ring of rays like a sunrise on the ground, then a white flash with trailing feathers and a deep brass chime.
 Honest limits: script-written .bbmodel (rule-15 fallback); the cape is a stack of flat panels, helm plume reads grey in the render, hands are cube fingers. Not wired into the game.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Sunbrand 'Dawn-Edge'**. scale: sword ~35 px; shown held point-up in the preview, planted point-down in the card pose. Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

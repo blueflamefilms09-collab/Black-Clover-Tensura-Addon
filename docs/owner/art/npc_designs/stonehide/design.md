@@ -39,3 +39,8 @@ VFX (AAA Souls-like, description only, no code): the maul's rune core pulses emb
 # Weapon, Minecraft-style (ART-1, replaces the smooth Blender render for review): `weapon_mc.png`
 Made in Blender (`tools/blender/gacha_art1_mc.py stonehide`): cube-built, 16x16 pixel textures with box projection and Closest filtering (one pixel size everywhere), emissive pixel runes (real glow), faint purple enchant-glint shell. Weapon = **Cairnbreaker** maul + **Monolith** shield (abilities and VFX above are unchanged: Landslide Slam, Monolith Guard, Fault Line). Extra VFX notes: the five head stones hum and shed pixel dust; the diamond rune pulses on every blocked hit; enchant glint sweeps diagonally every 2 s.
 Not yet: baked mod texture / item model, engravings (rule 6), Better Combat file (rule 13). Preview + script only.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Cairnbreaker maul + Monolith shield**. scale: maul ~29 px tall, shield 23 px tall (player 32 px). Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

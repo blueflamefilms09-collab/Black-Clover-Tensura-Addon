@@ -35,3 +35,8 @@ Files: `tools/blockbench/gacha_new/aurora_maid_v3.py` (runs the unchanged v2 bui
 3. **Ribbon Serenade** - sends aurora ribbons flowing to the three most hurt allies, a heal-over-time link that follows them.
 VFX (description only): idle - ribbons of teal-to-pink light breathe around the lamp, candle flame sways, tiny sparkle crosses rise from the tray; Lantern Ward - the flame blooms white-gold, a translucent dome ripples like northern lights with slow vertical curtains and a chiming bell; Tonic Toss - the flask spins with a glass-bright flare, shatters into a rolling cloud of colour that settles into a glowing ring on the ground; Serenade - ribbons loop through the air with gold motes and leave a soft halo on each healed ally.
 Honest limits: script-written .bbmodel (rule-15 fallback); the cube lantern/potion in the model were NOT re-made; face is the only changed model part.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Aurora Lamp & Tonic Tray**. scale: tray 15 px wide, lamp/potion ~19 px. Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

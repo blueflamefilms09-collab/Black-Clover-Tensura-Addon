@@ -39,3 +39,8 @@ Files: `tools/blockbench/gacha_new/war_doll_v3.py` -> `tools/blockbench/gacha/wa
 3. **Descent** - hovers up, then dives blade-first, pinning the target and bursting into a cross of light.
 VFX (description only): idle - the halo drifts around the blade, feathers fall and dissolve into gold motes; Halo Sweep - the crescent leaves a long gold-white arc that lingers and fades like a stained-glass ray; Wings - feather shards trace curved paths with soft bell tones; Descent - a bright vertical light column, a cross-shaped impact flare, and falling feathers with slow-motion hit-stop.
 Honest limits: script-written .bbmodel (rule-15 fallback); the front render crops the long glaive tip at the frame edge (three-quarter view shows it whole); the blade polygon in Blender is a simple crescent, not a sculpted one.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Seraph Glaive 'Halo's Edge'**. scale: glaive ~52 px. Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

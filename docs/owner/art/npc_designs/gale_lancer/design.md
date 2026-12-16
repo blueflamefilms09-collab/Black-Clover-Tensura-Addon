@@ -39,3 +39,8 @@ Jade shaft with gold rings, vine filigree, leaf blade + swept gold fins, feather
 3. **Cyclone Ring** - spins the spear overhead creating a wind ring that deflects projectiles and pushes enemies out.
 VFX (description only): idle - three thin jade ribbons spiral along the shaft and leaves drift off the blade; Gale Thrust - the spear's tip shows a brief white-hot flash, the world blurs radially for 3 frames, a long translucent wind cone follows with feather-shaped streaks and a trailing shockwave; Skyleap - a vertical spiral of leaves and cloud wisps with a pressure ring at her feet; Cyclone Ring - a flat disc of curling wind with falling feathers and a soft whoosh that rises in pitch.
 Honest limits: .bbmodel script-written (rule-15 fallback); arms/torso single cubes; the 3/4 render crops the spear tip at the frame edge; wind ribbons are VFX only (not modelled).
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Tempest Spear 'Zephyr's Sigh'**. scale: spear ~55 px (1.7x player). Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.

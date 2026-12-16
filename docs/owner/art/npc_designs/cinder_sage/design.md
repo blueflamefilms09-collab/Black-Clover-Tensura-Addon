@@ -36,3 +36,8 @@ Files: `tools/blockbench/gacha_new/cinder_sage_v3.py` -> `tools/blockbench/gacha
 3. **Last Library** - calls up a short wall of burning bookshelves in front of him; enemies touching it are ignited and slowed.
 VFX (description only): idle - six prongs breathe the orb between amber and white-gold, loose pages orbit slowly shedding sparks; cast - the orb contracts to a pinpoint, the world dims for two beats, then releases a shock-ring of sparks with 4 frames of hit-stop; ash trails hang in the air and glow orange when passing the staff head; shelves rise with a grinding wooden sound and shower burning paper confetti.
 Honest limits: .bbmodel is script-written (rule-15 fallback); arms are single cubes (no elbow); staff head in the cube model is a simplified version of the Blender hero.
+
+
+---
+# Minecraft-style weapon (ART-1, final review set)
+`weapon_mc.png` (Blender, cube-built, 16x16 pixel textures, emissive glow, NO glint shell) and `weapon_inhand.png` (same scale as the skin, 12 px per unit, to check size). Weapon: **Cantor's Cinderstaff (RENAMED from 'Emberwake', which is ART-2's ember_archmage staff)**. scale: staff ~50 px (1.6x player); abilities Burning Page / Cinder Veil / Last Library unchanged. Abilities and AAA Souls-like VFX text: see the weapon section above (unchanged). Not baked to a mod item model yet; engravings (rule 6) and Better Combat file (rule 13) pending.
