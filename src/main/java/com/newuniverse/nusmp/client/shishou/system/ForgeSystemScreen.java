@@ -112,6 +112,27 @@ public class ForgeSystemScreen extends SystemScreen {
         };
     }
 
+    /** a three-letter tag drawn at the font's own size (crisp); the full name is in the detail strip and the tooltip */
+    private static String tag(SystemRules.Node n) {
+        return switch (n) {
+            case FORM_TRANSFORMATION -> "FRM"; case PARALLEL_THOUGHT -> "PAR"; case HEAVENSIGHT -> "HVN"; case DOPPELGANGER_MAX -> "DPL";
+            case DOPPELGANGER_SP -> "DSP"; case INFERNO_BURST -> "INF"; case SKILL_TAKER_SP -> "TKR"; case SPACE_TIME -> "SPC";
+            case FINISHING_FLASH -> "FLS"; case HIGH_SPEED_THOUGHT -> "HST"; case SWORD_SENSORY -> "SEN"; case SWORD_DEFENCE -> "DEF";
+            case SWORD_OFFENCE -> "OFF"; case SWORD_STORAGE -> "STO"; case SWORD_COUNSEL -> "CNS"; case SWORD_MAGIC -> "MAG";
+            case SWORD_AKASHIC -> "AKA"; case SWORD_BORROWED -> "BOR";
+        };
+    }
+
+    /** the strip at the bottom of Skills / Sword / Evolve: the full name, cost and state of what the cursor is on, crisp and inside the frame */
+    private void detail(GuiGraphics g, String idle) {
+        g.fill(sx(104), sy(438), sx(666), sy(472), argb(0x050A1C, 0.88f));
+        g.renderOutline(sx(104), sy(438), sx(666) - sx(104), sy(472) - sy(438), argb(0xB89A4A, 0.6f));
+        int x = sx(112), w = sx(660) - x;
+        if (tip[0] == null) { g.drawString(font, font.plainSubstrByWidth(idle, w), x, sy(448), WHITE, false); return; }
+        g.drawString(font, font.plainSubstrByWidth(tip[0] + "  -  " + (tip[2] == null ? "" : tip[2]), w), x, sy(441) + 1, GOLD, false);
+        g.drawString(font, font.plainSubstrByWidth(tip[1] == null ? "" : tip[1], w), x, sy(441) + 11, WHITE, false);
+    }
+
     private boolean owns(SystemRules.Node n) { return (v.owned() & n.bit()) != 0L; }
 
     private boolean can(SystemRules.Node n) { return !owns(n) && v.points() >= n.cost && (n.requires < 0 || (v.owned() & (1L << n.requires)) != 0L); }
@@ -192,11 +213,12 @@ public class ForgeSystemScreen extends SystemScreen {
             if (hot) { hoverNode = i; tip[0] = n.english; tip[1] = n.blurb; tip[2] = own ? "owned" : n.cost + " Evolution points" + (can(n) ? "  (click to buy)" : ""); }
             if (own) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0x1E8CA8, 0.55f));
             else if (can(n)) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0xEFE589, hot ? 0.28f : 0.14f));
-            small(g, shortName(n.english), px + 29.5, py + 23, own ? 0xFFA8F0D0 : WHITE, shortName(n.english).length() > 6 ? 0.62f : 0.75f, 58);
-            small(g, own ? "owned" : String.valueOf(n.cost), px + 29.5, py + 40, own ? CYAN : GOLD, 0.75f, 54);
+            String tg = tag(n);
+            g.drawString(font, tg, sx(px + 29.5) - font.width(tg) / 2, sy(py) + 7, own ? 0xFFA8F0D0 : WHITE, false);
+            String c = own ? "ok" : String.valueOf(n.cost);
+            g.drawString(font, c, sx(px + 29.5) - font.width(c) / 2, sy(py) + 18, own ? CYAN : can(n) ? GOLD : GREY, false);
         }
-        g.fill(sx(110), sy(446), sx(660), sy(470), argb(0x050A1C, 0.85f));
-        small(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Click a skill to buy it. Casts are on the skill wheel and on the Casts tab.", 385, 458, WHITE, 0.8f, 600);
+        detail(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
     }
 
     private void evolve(GuiGraphics g, int mx, int my) {
@@ -210,10 +232,11 @@ public class ForgeSystemScreen extends SystemScreen {
             int rr = (int) ((r - 4) * K);
             if (own) fillCircle(g, sx(cx), sy(cy), rr, argb(0x1E8CA8, 0.6f));
             else if (canBuy) fillCircle(g, sx(cx), sy(cy), rr, argb(0xEFE589, hot ? 0.3f : 0.15f));
-            small(g, shortName(n.english), cx, cy - (r > 40 ? 8 : 6), own ? 0xFFA8F0D0 : WHITE, r > 40 ? 1.0f : 0.78f, (int) (r * 2 - 10));
-            small(g, own ? "owned" : String.valueOf(n.cost), cx, cy + (r > 40 ? 11 : 10), own ? CYAN : GOLD, r > 40 ? 0.9f : 0.75f, (int) (r * 2 - 10));
+            String tg = tag(n), c = own ? "ok" : String.valueOf(n.cost);
+            g.drawString(font, tg, sx(cx) - font.width(tg) / 2, sy(cy) - 9, own ? 0xFFA8F0D0 : WHITE, false);
+            g.drawString(font, c, sx(cx) - font.width(c) / 2, sy(cy) + 1, own ? CYAN : canBuy ? GOLD : GREY, false);
         }
-        if (v.spFailed()) centred(g, "Complex Doppelganger SP: the first try failed, the retry will work.", 385, 482, GREY, 560);
+        detail(g, v.spFailed() ? "Complex Doppelganger SP: the first try failed, the retry will work." : "Hover a skill for its details, click it to buy.");
     }
 
     private static void fillCircle(GuiGraphics g, int cx, int cy, int r, int color) {
@@ -234,15 +257,15 @@ public class ForgeSystemScreen extends SystemScreen {
             SystemRules.Node n = own.get(i);
             boolean hot = mx >= sx(px) && mx < sx(px + 76) && my >= sy(py) && my < sy(py + 74);
             if (hot) { hoverNode = n.ordinal(); tip[0] = n.english; tip[1] = "Click to scrap it for " + SystemRules.scrapValue(n) + " points."; }
-            small(g, shortName(n.english), px + 38, py + 29, hot ? GOLD : WHITE, 0.8f, 70);
-            small(g, "+" + SystemRules.scrapValue(n), px + 38, py + 45, CYAN, 0.8f, 70);
+            small(g, tag(n), px + 38, py + 27, hot ? GOLD : WHITE, 1f, 70);
+            small(g, "+" + SystemRules.scrapValue(n), px + 38, py + 47, CYAN, 1f, 70);
         }
         centred(g, "Consolidation", 384, 190, GOLD, 170);
         if (v.stage() >= SystemState.STAGE_LADY) {
-            small(g, "She names the skills", 384, 216, GREY, 0.7f, 150);
-            small(g, "you hardly use, and", 384, 232, GREY, 0.7f, 150);
-            small(g, "asks before she acts.", 384, 248, GREY, 0.7f, 150);
-        } else small(g, "Needs the System Lady.", 384, 232, GREY, 0.8f, 170);
+            small(g, "She names the skills", 384, 218, GREY, 1f, 270);
+            small(g, "you hardly use, and", 384, 238, GREY, 1f, 270);
+            small(g, "asks before she acts.", 384, 258, GREY, 1f, 270);
+        } else small(g, "Needs the System Lady.", 384, 232, GREY, 1f, 270);
         centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
     }
 
@@ -255,7 +278,7 @@ public class ForgeSystemScreen extends SystemScreen {
             text(g, t[i], 490, ys[i] - 6, has ? 0xFFA8F0D0 : GREY, false, 215);
             if (!u[i].isEmpty()) text(g, u[i], 490, ys[i] + 12, GREY, false, 215);
         }
-        small(g, "She stands in the Sanctuary", 190, 478, GREY, 0.8f, 330);
+        small(g, "She stands in the Sanctuary", 190, 470, GREY, 1f, 330);
     }
 
     private void casts(GuiGraphics g) {
@@ -269,7 +292,7 @@ public class ForgeSystemScreen extends SystemScreen {
             text(g, c.cost + " Authority", 598, ys[i] + 20.5, own ? GOLD : GREY, true, 170);
             g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(ys[i] + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
         }
-        small(g, "Cast from the skill wheel (the last modes). Authority is her fuel.", 385, 451, GREY, 0.8f, 520);
+        small(g, "Cast from the skill wheel. Authority is her fuel.", 385, 451, GREY, 1f, 560);
     }
 
     private void record(GuiGraphics g, int mx, int my) {
