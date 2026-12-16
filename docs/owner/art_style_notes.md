@@ -15,3 +15,4 @@
 - Floating green aura is OK, but it must be attached to the armour so it disappears when the armour is off.
 - Armour swapping/enchanting: players can change the armour their NPC wears and enchant it; the enchantments are saved in the NPC's data.
 - Armour off = underclothes, never inappropriate. Female NPCs: t-shirt or pyjama top, pyjama pants or leggings. Male NPCs: boxers, shirtless is fine. Female NPCs are never shirtless.
+- Male NPCs with armour off: fit types are shirtless in boxers WITH a defined six-pack (abs painted/cube-detailed on the torso, Minecraft-style). Nerdy/scholarly male types instead wear a t-shirt and shorts (no abs needed). Ask the owner for reference images if the abs do not read well.
