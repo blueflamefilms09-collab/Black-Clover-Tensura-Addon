@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.client.gacha;
 import com.newuniverse.nusmp.gacha.GachaCards;
 import com.newuniverse.nusmp.gacha.GachaNet;
 import com.newuniverse.nusmp.gacha.GachaRules;
+import com.newuniverse.nusmp.client.ui.UiScroll;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
@@ -20,6 +21,8 @@ public class GachaScreen extends Screen {
     private static final String[] NAME = {"E", "N", "R", "SR", "SSR", "SSSR", "UR", "SUR", "EX"};
     private static final String[] ORDERS = {"Follow", "Guard", "Assist", "Stay"};
 
+    private final UiScroll scroll = new UiScroll();
+
     public GachaScreen() { super(Component.literal("Unlimited Gacha")); }
 
     @Override public boolean isPauseScreen() { return false; }
@@ -28,7 +31,7 @@ public class GachaScreen extends Screen {
     @Override
     protected void init() {
         int cx = width / 2, y = height - 28;
-        addRenderableWidget(Button.builder(Component.literal("Roll"), b -> ask(GachaNet.ROLL, 0)).bounds(cx - 160, y, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Roll x1"), b -> ask(GachaNet.ROLL, 0)).bounds(cx - 160, y, 70, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Roll x10"), b -> ask(GachaNet.ROLL10, 0)).bounds(cx - 85, y, 70, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Summon"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.SUMMON, v.selected()); }).bounds(cx - 10, y, 70, 20).build());
         addRenderableWidget(Button.builder(Component.literal("Recall"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.RECALL, v.selected()); }).bounds(cx + 65, y, 50, 20).build());
@@ -38,7 +41,16 @@ public class GachaScreen extends Screen {
 
     private static void ask(int kind, int arg) { PacketDistributor.sendToServer(new GachaNet.Req(kind, arg)); }
 
-    private int gridX() { return width / 2 - 4 * 62; }
+    /** 6.40.0: the detail card lives in its own column on the left; the grid gets the space that is left, and scrolls. */
+    private int detailH() { return Math.min(200, height - 80); }
+    private boolean hasDetail() { return width >= 560; }
+    private int areaX() { return hasDetail() ? 10 + GachaArt.width(detailH()) + 14 : 0; }
+    private int viewTop() { return 112; }
+    private int viewH() { return Math.max(40, height - 34 - viewTop()); }
+    private int rowH() { return cardH() + 28; }
+    private int perRow() { int w = GachaArt.width(cardH()), step = w + 6; return Math.max(2, Math.min(8, (width - areaX() - 16) / step)); }
+    private int contentH() { int rows = (GachaCards.ALL.size() + perRow() - 1) / perRow(); return rows * rowH(); }
+    private int gridX0() { int step = GachaArt.width(cardH()) + 6, pr = perRow(); return areaX() + (width - areaX()) / 2 - pr * step / 2 + 3; }
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
@@ -75,21 +87,23 @@ public class GachaScreen extends Screen {
             int idx = res.card();
             boolean face = k >= 0.5f && idx >= 0 && idx < GachaCards.ALL.size();                     // the back turns to the face halfway (a flip that squeezes the width)
             int cw = Math.max(2, (int) (w * Math.abs(2f * k - 1f)));
-            net.minecraft.resources.ResourceLocation tex = face ? GachaArt.face(GachaCards.ALL.get(idx).id()) : GachaArt.BACK;
+            net.minecraft.resources.ResourceLocation tex = face ? GachaArt.face(GachaCards.ALL.get(idx).id()) : GachaArt.back(res.rarity());
             g.blit(tex, x + (w - cw) / 2, y, cw, h, 0f, 0f, 640, 896, 1024, 1024);
             if (k >= 1f) g.drawCenteredString(font, res.got() == 0 ? "NEW" : res.got() == 1 ? "+STAR" : res.got() == 2 ? "+SHARDS" : "", x + w / 2, y + h + 2, 0xFFFFE070);
         }
     }
 
     private void collection(GuiGraphics g, GachaNet.View v, int mx, int my) {
-        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = Math.max(4, Math.min(8, (width - 16) / step)), x0 = width / 2 - perRow * step / 2 + 3, y0 = 112;
+        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = perRow(), x0 = gridX0(), y0 = viewTop() - scroll.offset();
+        scroll.limit(contentH(), viewH());
+        g.enableScissor(areaX(), viewTop() - 2, width, viewTop() + viewH());
         for (int i = 0; i < GachaCards.ALL.size(); i++) {
             GachaCards.Card c = GachaCards.ALL.get(i);
             int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
             GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
             boolean own = s != null && s.stars() >= 0;
             int col = COL[c.rarity().ordinal()];
-            GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
+            GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), x, y, h);
             boolean sel = v != null && v.selected() == i;
             g.renderOutline(x - 1, y - 1, w + 2, h + 2, sel ? 0xFFFFFFFF : 0xFF000000 | (own ? col : 0x404040));
             // 6.23.0: the name is drawn by the game under the card (the name baked into the art is too small at grid size), wrapped to two lines, then the stars
@@ -104,6 +118,8 @@ public class GachaScreen extends Screen {
             String line = own ? "\u2605".repeat(Math.max(0, s.stars())) + (s.active() ? " OUT" : s.recoverSecs() > 0 ? " " + s.recoverSecs() + "s" : "") : "???";
             g.drawCenteredString(font, line, x + w / 2, y + h + 18, own ? (s.active() ? 0xFF7CFF9C : 0xFFFFD070) : 0xFF606060);
         }
+        g.disableScissor();
+        scroll.bar(g, width - 6, viewTop(), viewH(), contentH());
         int hov = cardAt(mx, my);
         if (hov >= 0) {                                                                                  // a large preview and the facts of the card under the mouse (or the selected one)
             drawDetail(g, v, hov);
@@ -115,9 +131,9 @@ public class GachaScreen extends Screen {
         GachaCards.Card c = GachaCards.ALL.get(i);
         GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
         boolean own = s != null && s.stars() >= 0;
-        int h = Math.min(250, height - 80), x = 10, y = 40;
+        int h = detailH(), x = 10, y = 40;
         int col = COL[c.rarity().ordinal()];
-        GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
+        GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), x, y, h);
         int pw = GachaArt.width(h);
         if (own) {                                                // 6.23.0: a readable name plate and badges drawn over the FRAME strips only (the baked ones are tiny); the character is untouched
             int ny = y + (int) (h * 0.86f), nh = (int) (h * 0.095f);
@@ -141,12 +157,19 @@ public class GachaScreen extends Screen {
     private static final String[] ROLE = {"Warrior", "Mage", "Archer", "Tank", "Healer"};
 
     private int cardAt(double mx, double my) {
-        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = Math.max(4, Math.min(8, (width - 16) / step)), x0 = width / 2 - perRow * step / 2 + 3, y0 = 112;
+        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = perRow(), x0 = gridX0(), y0 = viewTop() - scroll.offset();
+        if (my < viewTop() - 2 || my > viewTop() + viewH() || mx < areaX()) return -1;
         for (int i = 0; i < GachaCards.ALL.size(); i++) {
             int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
             if (mx >= x && mx < x + w && my >= y && my < y + h) return i;
         }
         return -1;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        if (scroll.wheel(sy, contentH(), viewH())) return true;
+        return super.mouseScrolled(mx, my, sx, sy);
     }
 
     @Override

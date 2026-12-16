@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.40.0: Gacha screen fixes (no more blocked cards, scrolling), a card back for every rarity
+
+FIXED (owner screenshot): the big detail card on the left covered the first column of the collection grid. The detail card now has its own column (smaller, at most 200 high) and the grid uses the space that is left, so no card is hidden. The last row, which ran under the buttons, is reachable: the grid scrolls with the mouse wheel inside its own area and has a slim scrollbar (new reusable `client/ui/UiScroll`, other screens can adopt it; Gacha is the first). The Roll button is now labelled "Roll x1" next to "Roll x10" so the one/ten choice is plain.
+NEW: a card back for each rarity: R green, SR the original blue, SSR purple, SSSR amber with white-gold trims, UR crimson, SUR magenta with silver trims, EX a pearly rainbow. Shown on unowned cards in the collection, on the detail card and on the flip of a roll. Made offline by `tools/gen_gacha_backs.py` as recolours of your back, so the pattern is the same and only the colours differ (not new painted art). Jar grows by about 7 MB.
+KEPT: the original `card_back.png` (SR), all faces, the flip animation, every packet and rule.
+COST: client only; scissor-clipped grid, 17 cards drawn; no packets added. TESTS: `UiScrollTest`.
+CAVEATS: not seen in a game. Scrolling for all other screens ("every UI") is NOT done yet; UiScroll is the base for it.
+
 ## 6.39.0: every skill its own name colours, framed icons for Unlimited Gacha and Shinso
 
 CHANGED (owner request): skill names no longer share one colour set per class (all Uniques cyan and violet, all Ultimates gold and red). Each skill gets its own colours from its id (`SkillNamePalette`): a themed palette when the id names an element or theme (gacha gold and pink, shinso cyan, fire, ice, wind, dark, devil, ...), else a hue from the id. Extras are one solid colour, Uniques drift between two, Ultimates drift through three with a white highlight (the animation already existed). It applies wherever the name is drawn through `getName()`: the Tensura skill menu, the look-at tooltip and the acquisition message. Skills that set their own colours (Forge Lord, Kamui, Sharingan, Mangekyo, Forge Anvil) keep them. The client setting `visual.skillNameColours` still turns it off.
