@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.arc.nameless;
 
+import com.newuniverse.nusmp.entity.zogratis.DarkDiscipleEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -26,7 +27,13 @@ public final class NamelessEvents {
 
     static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) forget(p); }
 
-    static void onDeath(LivingDeathEvent e) { if (e.getEntity() instanceof ServerPlayer p) forget(p); }
+    static void onDeath(LivingDeathEvent e) {
+        if (e.getEntity() instanceof ServerPlayer p) {
+            forget(p);
+        } else if (e.getEntity() instanceof DarkDiscipleEntity d && d.ownerId() != null && !d.level().isClientSide) {        // an undead of his died: a grudge wisp stands there (the Grudge Pool)
+            for (NamelessBoss b : NamelessBoss.live()) if (b.getUUID().equals(d.ownerId())) b.addWisp(d.position());
+        }
+    }
 
     static void onDimension(PlayerEvent.PlayerChangedDimensionEvent e) { if (e.getEntity() instanceof ServerPlayer p) forget(p); }
 

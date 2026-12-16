@@ -117,6 +117,7 @@ public final class NamelessSelfTests {
                     for (int left : new int[]{total, total / 2, NamelessBoss.FREEZE, 1}) m.tell().tell(boss, aim, left, total);
                     m.run().run(boss, aim);
                     boss.runGravityForTest(level);
+                    boss.runStatesForTest(level);
                     fired++;
                 } catch (RuntimeException e) {
                     bad.add(m.id() + ": " + e);

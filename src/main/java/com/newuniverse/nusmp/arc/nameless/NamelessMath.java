@@ -43,18 +43,26 @@ public final class NamelessMath {
     // ================================================================ the move book (ids are never renamed, new ones are appended)
     public static final String BONE_FIST = "bone_fist", CHAIN_LASH = "chain_lash", HELL_BLAST = "hell_blast", VENOM_BULLET = "venom_bullet", GRAVITY = "gravity_pressure",
             OVERLORD = "overlord_undead", TERROR = "terror", SPACE_STEP = "space_step";
-    public static final List<String> BOOK = List.of(BONE_FIST, CHAIN_LASH, HELL_BLAST, VENOM_BULLET, GRAVITY, OVERLORD, TERROR, SPACE_STEP);
+    /** Piece 2 (appended): the moves of the King of the Dead phase and of the Great Grudge. */
+    public static final String CURSE_WORD = "curse_word", FOUR_ELEMENTS = "four_elements", DARK_SPEARS = "dark_spears", GRUDGE_SCYTHE = "grudge_scythe", SOUL_DRAIN = "soul_drain",
+            NETHERWORLD = "netherworld_gate", GREAT_SPHERE = "great_grudge_sphere", DEFILEMENT = "law_of_defilement";
+    public static final List<String> BOOK = List.of(BONE_FIST, CHAIN_LASH, HELL_BLAST, VENOM_BULLET, GRAVITY, OVERLORD, TERROR, SPACE_STEP,
+            CURSE_WORD, FOUR_ELEMENTS, DARK_SPEARS, GRUDGE_SCYTHE, SOUL_DRAIN, NETHERWORLD, GREAT_SPHERE, DEFILEMENT);
 
     /** The phase from which a move may be used (the first phase of the spec's table; later moves are appended with their own). */
     public static int openingPhase(String id) {
         return switch (id) {
             case BONE_FIST, CHAIN_LASH, HELL_BLAST, VENOM_BULLET, GRAVITY, OVERLORD, TERROR, SPACE_STEP -> P_UNTOUCHABLE;
+            case CURSE_WORD, FOUR_ELEMENTS, DARK_SPEARS, GRUDGE_SCYTHE, SOUL_DRAIN, NETHERWORLD -> P_KING;
+            case GREAT_SPHERE, DEFILEMENT -> P_GRUDGE;
             default -> P_UNTOUCHABLE;
         };
     }
 
     /** Moves that reach far (used when someone keeps out of melee: see {@link Habit}). */
-    public static boolean ranged(String id) { return HELL_BLAST.equals(id) || VENOM_BULLET.equals(id) || TERROR.equals(id) || SPACE_STEP.equals(id); }
+    public static boolean ranged(String id) {
+        return HELL_BLAST.equals(id) || VENOM_BULLET.equals(id) || TERROR.equals(id) || SPACE_STEP.equals(id) || DARK_SPEARS.equals(id) || SOUL_DRAIN.equals(id) || FOUR_ELEMENTS.equals(id) || CURSE_WORD.equals(id);
+    }
 
     // ================================================================ hits
     /** One hit on a player never takes more than this share of their maximum health. */
@@ -345,4 +353,155 @@ public final class NamelessMath {
 
     /** Wisps and undead lists are small; a helper for tests and for the entity to trim a list to its cap. */
     public static <T> List<T> trim(List<T> list, int cap) { return list.size() <= cap ? list : new ArrayList<>(list.subList(list.size() - cap, list.size())); }
+
+    // ================================================================ Mind Reading (phase 2): he dodges the kind of attack you use most
+    public static final int K_MELEE = 0, K_RANGED = 1, K_MAGIC = 2, K_FIRE = 3, K_OTHER = 4, KINDS = 5;
+    public static final int READ_EVERY = 400, DODGE_TICKS = 120;
+
+    /** The kind of an attack from what the game says about it (pure: the boss passes the facts). */
+    public static int kindOf(boolean fire, boolean projectile, boolean magic, boolean meleeByEntity) {
+        if (fire) return K_FIRE;
+        if (projectile) return K_RANGED;
+        if (magic) return K_MAGIC;
+        return meleeByEntity ? K_MELEE : K_OTHER;
+    }
+
+    /**
+     * Counts the kinds of attack he has taken; every {@link #READ_EVERY} ticks he reads the most used kind and dodges it for {@link #DODGE_TICKS} (a red eye over his hand shows which). A kind used
+     * fewer than three times is not read, so one stray blow does not switch him on. The counts restart after each reading, so the players can change what they use and he must read again.
+     */
+    public static final class Reader {
+        private final int[] counts = new int[KINDS];
+        private long nextRead = READ_EVERY, dodgeUntil;
+        private int dodging = -1;
+
+        public void record(int kind) { if (kind >= 0 && kind < KINDS) counts[kind]++; }
+
+        /** Called every second or so: returns the kind he has just started to dodge, or -1. */
+        public int tick(long now) {
+            if (now < nextRead) return -1;
+            nextRead = now + READ_EVERY;
+            int best = -1, bv = 2;
+            for (int k = 0; k < KINDS; k++) if (counts[k] > bv) { bv = counts[k]; best = k; }
+            java.util.Arrays.fill(counts, 0);
+            if (best < 0) return -1;
+            dodging = best;
+            dodgeUntil = now + DODGE_TICKS;
+            return best;
+        }
+
+        public boolean dodges(int kind, long now) { return dodging == kind && now < dodgeUntil; }
+
+        public int dodging(long now) { return now < dodgeUntil ? dodging : -1; }
+
+        public void reset() {
+            java.util.Arrays.fill(counts, 0);
+            nextRead = READ_EVERY;
+            dodgeUntil = 0L;
+            dodging = -1;
+        }
+    }
+
+    // ================================================================ the Grudge Pool wisps (effect only, no entity): a wisp is a point that lives 8 s and dies when a player walks into it
+    public static final double WISP_TOUCH = 1.6;
+
+    public static final class Wisps {
+        private final double[][] at = new double[WISP_MAX][4];       // x, y, z, expiry tick
+        private int n;
+
+        public int count() { return n; }
+
+        /** Adds a wisp; the oldest goes when twelve stand. */
+        public void add(double x, double y, double z, long now) {
+            if (n == WISP_MAX) { System.arraycopy(at, 1, at, 0, WISP_MAX - 1); n--; }
+            at[n][0] = x; at[n][1] = y; at[n][2] = z; at[n][3] = now + WISP_TICKS;
+            n++;
+        }
+
+        /** Drops the expired ones; returns how many went. */
+        public int expire(long now) {
+            int out = 0;
+            for (int i = n - 1; i >= 0; i--) if (at[i][3] <= now) { remove(i); out++; }
+            return out;
+        }
+
+        /** A player at (x, y, z) touches the wisps: those within {@link #WISP_TOUCH} are destroyed; returns how many. */
+        public int touch(double x, double y, double z) {
+            int out = 0;
+            for (int i = n - 1; i >= 0; i--) {
+                double dx = at[i][0] - x, dy = at[i][1] - y, dz = at[i][2] - z;
+                if (dx * dx + dy * dy + dz * dz <= WISP_TOUCH * WISP_TOUCH) { remove(i); out++; }
+            }
+            return out;
+        }
+
+        /** He inhales them all: returns how many, and none are left. */
+        public int takeAll() {
+            int c = n;
+            n = 0;
+            return c;
+        }
+
+        public double[] get(int i) { return at[i]; }
+
+        public void clear() { n = 0; }
+
+        private void remove(int i) {
+            System.arraycopy(at, i + 1, at, i, n - i - 1);
+            n--;
+        }
+    }
+
+    /** The inhale of the Grudge Pool: every 10 s, from phase 2, when at least one wisp stands (a 1.5 s warning comes first). */
+    public static final int INHALE_EVERY = 200, INHALE_WARN = 30;
+
+    public static boolean inhaleDue(long now, long lastInhale, int wisps, int phase) { return phase >= P_KING && wisps > 0 && now - lastInhale >= INHALE_EVERY; }
+
+    // ================================================================ Curse Word: "Kneel" or "Silence"; the word is shown first, then judged 1 s later
+    public static final int WORD_KNEEL = 0, WORD_SILENCE = 1;
+
+    public static int pickWord(int roll) { return Math.floorMod(roll, 2) == 0 ? WORD_KNEEL : WORD_SILENCE; }
+
+    /** Kneel: crouching is the answer. Silence: standing still is. A player who gets it wrong is judged. */
+    public static boolean cursed(int word, boolean sneaking, double horizontalSpeedSqr) {
+        return word == WORD_KNEEL ? !sneaking : horizontalSpeedSqr > 0.0009;
+    }
+
+    // ================================================================ the Great Grudge Sphere: it falls after 5 s unless the players land six blows on him (the stand-in for hitting its rings)
+    public static final int SPHERE_TICKS = 100, SPHERE_HITS = 6;
+
+    public static final class Sphere {
+        private long until = -1;
+        private int hits;
+
+        public boolean up(long now) { return until >= 0 && now < until; }
+
+        public void begin(long now) {
+            until = now + SPHERE_TICKS;
+            hits = 0;
+        }
+
+        /** A blow on him while the sphere charges. True when it was the sixth (the sphere breaks). */
+        public boolean hit(long now) {
+            if (!up(now)) return false;
+            hits++;
+            if (hits < SPHERE_HITS) return false;
+            until = -1;
+            return true;
+        }
+
+        /** The sphere has run its time without breaking: it falls (once). */
+        public boolean falls(long now) {
+            if (until < 0 || now < until) return false;
+            until = -1;
+            return true;
+        }
+
+        public int hits() { return hits; }
+
+        public void reset() {
+            until = -1;
+            hits = 0;
+        }
+    }
 }

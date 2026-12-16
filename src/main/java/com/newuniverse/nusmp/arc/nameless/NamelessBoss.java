@@ -20,7 +20,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
+import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -62,7 +64,7 @@ public class NamelessBoss extends ArcBoss {
             .build();
 
     /** Synced flags the client draws from (the flicker, the glow, the red chains). */
-    public static final int F_UNTOUCHABLE = 1, F_BERSERK = 2, F_STAGGER = 4, F_STUN = 8, F_LAST = 16;
+    public static final int F_UNTOUCHABLE = 1, F_BERSERK = 2, F_STAGGER = 4, F_STUN = 8, F_LAST = 16, F_INHALE = 32, F_EYE = 64, F_SPHERE = 128;
 
     /** The last ticks of a telegraph in which the aimed spot no longer follows the target. */
     static final int FREEZE = NamelessMath.FREEZE;
@@ -80,6 +82,9 @@ public class NamelessBoss extends ArcBoss {
     final NamelessMath.Habit habit = new NamelessMath.Habit();
     final NamelessMath.Last last = new NamelessMath.Last();
     final NamelessMath.Furnace furnace = new NamelessMath.Furnace();
+    final NamelessMath.Reader reader = new NamelessMath.Reader();
+    final NamelessMath.Wisps wisps = new NamelessMath.Wisps();
+    final NamelessMath.Sphere sphere = new NamelessMath.Sphere();
     private boolean modsApplied, berserk;
     private int grudge, lastCast = -1, foeCount, undeadCount;
     private long fightStart, staggerUntil, nextActAt, berserkUntil, flickerAt, hintAt, gravUntil, lastTarget, countsAt = -100;
@@ -90,6 +95,12 @@ public class NamelessBoss extends ArcBoss {
     // ---- the Last Grudge
     private final List<Vec3> lights = new ArrayList<>();
     private boolean lastBlasted, finishQueued, restoredLast;
+    // ---- piece 2: the Grudge Pool inhale, soul drain, the netherworld gate, the curse word
+    private long lastInhale, inhaleAt, drainUntil, pitUntil;
+    private int drainBeats;
+    private UUID drainTarget;
+    private Vec3 pitAt;
+    int curseWord = NamelessMath.WORD_KNEEL;
 
     public NamelessBoss(EntityType<? extends NamelessBoss> type, Level level) {
         super(type, level);
@@ -188,6 +199,10 @@ public class NamelessBoss extends ArcBoss {
             noteCast();
             if (now % 20 == 0) smarts(sl, now);
             if (gravUntil > now) tickGravity(sl, now);
+            tickPool(sl, now);
+            if (drainUntil > now) tickDrain(sl, now);
+            if (pitUntil > 0L) tickPit(sl, now);
+            if (sphere.falls(now)) sphereFall(sl);
             if (last.used()) tickLast(sl, now);
         }
         setFlag(F_UNTOUCHABLE, lockUp());
@@ -195,6 +210,9 @@ public class NamelessBoss extends ArcBoss {
         setFlag(F_STAGGER, staggerUntil > now);
         setFlag(F_STUN, lock.stunned(now));
         setFlag(F_LAST, last.active(now));
+        setFlag(F_INHALE, inhaleAt > 0L);
+        setFlag(F_EYE, reader.dodging(now) >= 0);
+        setFlag(F_SPHERE, sphere.up(now));
     }
 
     /** Notices a move that has just started: the rhythm jitter. */
@@ -205,6 +223,7 @@ public class NamelessBoss extends ArcBoss {
         if (c < 0) return;
         Move m = castingMoveOrNull();
         if (m == null) return;
+        if (NamelessMath.CURSE_WORD.equals(m.id())) curseWord = NamelessMath.pickWord(getRandom().nextInt());      // the word is chosen when the move starts, so the telegraph can show it
         nextActAt = tickCount + m.windUpTicks() + m.recoveryTicks() + NamelessMath.jitter(2, NamelessConfig.jitter() ? 12 : 0, getRandom()::nextInt);
     }
 
@@ -216,6 +235,8 @@ public class NamelessBoss extends ArcBoss {
         } else {
             habit.reset();
         }
+        int read = reader.tick(now);
+        if (read >= 0 && phaseIdx() >= NamelessMath.P_KING) announce(bossName() + " reads your " + KIND_NAMES[read] + ". Change what you use!");
         UUID top = threat.top(id -> {
             ServerPlayer p = sl.getServer().getPlayerList().getPlayer(id);
             return p != null && p.isAlive() && p.level() == sl && !p.isCreative() && !p.isSpectator() && p.distanceToSqr(this) < 48.0 * 48.0;
@@ -232,6 +253,140 @@ public class NamelessBoss extends ArcBoss {
         }
     }
 
+    private static final String[] KIND_NAMES = {"blows", "arrows", "magic", "fire", "tricks"};
+
+    // ================================================================ the Grudge Pool (wisps), the inhale
+    /** An undead of his died here: a grudge wisp stands for 8 s (effect only, at most 12; from phase 2). */
+    public void addWisp(Vec3 at) {
+        if (phaseIdx() >= NamelessMath.P_KING && !last.used() && level() instanceof ServerLevel) wisps.add(at.x, at.y + 0.8, at.z, tickCount);
+    }
+
+    private void tickPool(ServerLevel sl, long now) {
+        if (wisps.count() > 0 && now % 10 == 0) {
+            wisps.expire(now);
+            for (LivingEntity f : foes(40.0)) {                                                   // a player who walks into a wisp destroys it: the counter to the pool
+                if (wisps.touch(f.getX(), f.getY() + 1.0, f.getZ()) > 0) NamelessFx.burst(sl, NamelessFx.UNDEAD, f.position().add(0, 1, 0), 8, 0.5);
+            }
+            for (int i = 0; i < wisps.count(); i++) {
+                double[] w = wisps.get(i);
+                NamelessFx.puff(sl, NamelessFx.GRUDGE, new Vec3(w[0], w[1], w[2]), 2, 0.2);
+            }
+        }
+        if (inhaleAt == 0L && NamelessMath.inhaleDue(now, lastInhale, wisps.count(), phaseIdx())) {
+            inhaleAt = now + NamelessMath.INHALE_WARN;                                              // the 1.5 s warning
+            sl.playSound(null, blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.HOSTILE, 1.6f, 0.6f);
+        }
+        if (inhaleAt > 0L) {
+            if (now % 5 == 0) for (int i = 0; i < wisps.count(); i++) {
+                double[] w = wisps.get(i);
+                NamelessFx.line(sl, NamelessFx.GRUDGE, new Vec3(w[0], w[1], w[2]), position().add(0, getBbHeight() * 0.7, 0), 4);
+            }
+            if (now >= inhaleAt) {
+                int taken = wisps.takeAll();
+                boolean half = furnace.allBroken() || lock.cause() == NamelessMath.Cause.FURNACE;      // a broken furnace halves what he gains
+                int before = grudge;
+                grudge = NamelessMath.grudgeAfter(grudge, taken, half);
+                lastInhale = now;
+                inhaleAt = 0L;
+                NamelessFx.burst(sl, NamelessFx.GRUDGE, position().add(0, getBbHeight() * 0.7, 0), 16, 1.0);
+                if (grudge > before) announce(bossName() + " drinks the grudge: " + grudge + "/" + NamelessMath.GRUDGE_MAX + " (+" + (grudge * 4) + "% damage).");
+            }
+        }
+    }
+
+    /** The Law of Defilement: he rips the grudge out of his own undead; they crumble and he gains one Grudge each. */
+    void defile() {
+        if (!(level() instanceof ServerLevel sl)) return;
+        int n = 0;
+        for (var d : disciples()) {
+            NamelessFx.line(sl, NamelessFx.GRUDGE, d.position().add(0, 1, 0), position().add(0, getBbHeight() * 0.7, 0), 6);
+            NamelessFx.burst(sl, NamelessFx.UNDEAD, d.position().add(0, 1, 0), 10, 0.5);
+            d.discard();
+            n++;
+        }
+        grudge = NamelessMath.grudgeAfter(grudge, n, false);
+        if (n > 0) announce(bossName() + " tears the grudge from his own dead (" + n + "). Grudge " + grudge + "/" + NamelessMath.GRUDGE_MAX + ".");
+    }
+
+    // ================================================================ soul drain (a beam on one player; cover breaks it)
+    void startDrain(LivingEntity target, int ticks) {
+        drainTarget = target.getUUID();
+        drainUntil = tickCount + ticks;
+        drainBeats = 0;
+    }
+
+    private void tickDrain(ServerLevel sl, long now) {
+        if (now % 10 != 0) return;
+        net.minecraft.world.entity.Entity e = drainTarget == null ? null : sl.getEntity(drainTarget);
+        if (!(e instanceof LivingEntity t) || !t.isAlive() || distanceTo(t) > 26.0) { endDrain(); return; }
+        Vec3 from = position().add(0, getBbHeight() * 0.7, 0), to = t.position().add(0, t.getBbHeight() * 0.6, 0);
+        if (!hasLineOfSight(t)) {                                                                   // behind a pillar: the beam is cut
+            NamelessFx.burst(sl, NamelessFx.UNDEAD, from.add(to.subtract(from).normalize().scale(1.5)), 6, 0.3);
+            endDrain();
+            return;
+        }
+        NamelessFx.line(sl, NamelessFx.GRUDGE, from, to, 8);
+        strike(t, base() * 0.35f, true);
+        if (++drainBeats % 3 == 0) grudge = NamelessMath.grudgeAfter(grudge, 1, false);             // he gains Grudge, never health
+    }
+
+    private void endDrain() {
+        drainUntil = 0L;
+        drainTarget = null;
+    }
+
+    // ================================================================ netherworld gate (a pit of hands pulls for 3 s, then closes on whoever is in it)
+    void startPit(Vec3 at, int ticks) {
+        pitAt = at;
+        pitUntil = tickCount + ticks;
+    }
+
+    private void tickPit(ServerLevel sl, long now) {
+        if (pitAt == null) { pitUntil = 0L; return; }
+        if (now % 2 == 0) {
+            NamelessFx.dark(sl, NamelessFx.GRAVITY, pitAt.add(0, 0.3, 0), 6, 2.0);
+            int n = 0;
+            for (LivingEntity f : foesAround(pitAt, 8.0)) {
+                if (n++ >= 12) break;
+                Vec3 to = pitAt.subtract(f.position());
+                if (to.lengthSqr() < 0.04) continue;
+                f.setDeltaMovement(f.getDeltaMovement().add(to.normalize().scale(0.2)));
+                f.hurtMarked = true;
+            }
+        }
+        if (now >= pitUntil) {
+            for (LivingEntity f : foesAround(pitAt, 3.4)) strike(f, base() * 1.8f, true);
+            NamelessFx.burst(sl, NamelessFx.GRAVITY, pitAt.add(0, 0.5, 0), 20, 1.6);
+            NamelessFx.ring(sl, NamelessFx.GRUDGE, pitAt, 4.0, 16);
+            sl.playSound(null, net.minecraft.core.BlockPos.containing(pitAt), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 2f, 0.4f);
+            pitAt = null;
+            pitUntil = 0L;
+        }
+    }
+
+    // ================================================================ the Great Grudge Sphere (six blows on him break it; otherwise it falls)
+    void startSphere() {
+        sphere.begin(tickCount);
+        if (level() instanceof ServerLevel sl) {
+            NamelessFx.burst(sl, NamelessFx.GRUDGE, position().add(0, getBbHeight() + 2.0, 0), 24, 1.5);
+            announce("A sphere of grudge gathers above him! Strike him six times to break it!");
+        }
+    }
+
+    private void breakSphere(ServerLevel sl) {
+        NamelessFx.burst(sl, NamelessFx.GRUDGE, position().add(0, getBbHeight() + 2.0, 0), 30, 2.0);
+        stagger(sl);
+        announce("The sphere shatters!");
+    }
+
+    private void sphereFall(ServerLevel sl) {
+        Vec3 c = position();
+        NamelessFx.burst(sl, NamelessFx.GRUDGE, c.add(0, 1, 0), 40, 3.0);
+        NamelessFx.ring(sl, NamelessFx.GRUDGE, c, 12.0, 32);
+        sl.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 4f, 0.4f);
+        for (LivingEntity f : foesAround(c, 30.0)) strike(f, base() * 3.0f, true);
+    }
+
     // ================================================================ move choice
     /** The foes and undead near him, counted at most once a second (chooseMove runs every idle tick; two entity queries per tick would be waste). */
     private void refreshCounts(long now) {
@@ -244,11 +399,15 @@ public class NamelessBoss extends ArcBoss {
     @Override
     protected int chooseMove(List<Move> bk, MoveScheduler.Situation s, long t) {
         long now = tickCount;
-        if (staggerUntil > now || lock.stunned(now) || berserkUntil > now || last.used() || gravUntil > now + 20 || now < nextActAt) return -1;
+        if (staggerUntil > now || lock.stunned(now) || berserkUntil > now || last.used() || gravUntil > now + 20 || sphere.up(now) || now < nextActAt) return -1;
         List<Move> sub = new ArrayList<>(bk.size());
         refreshCounts(now);
         for (Move m : bk) {
             if (NamelessMath.openingPhase(m.id()) > phaseIdx()) continue;
+            if (NamelessMath.GREAT_SPHERE.equals(m.id()) && sphere.up(now)) continue;
+            if (NamelessMath.DEFILEMENT.equals(m.id()) && undeadCount <= 0) continue;                                              // nothing to tear the grudge from
+            if (NamelessMath.SOUL_DRAIN.equals(m.id()) && drainUntil > now) continue;
+            if (NamelessMath.NETHERWORLD.equals(m.id()) && pitUntil > 0L) continue;
             if (NamelessMath.OVERLORD.equals(m.id()) && NamelessMath.summonCount(Math.max(1, foeCount), undeadCount, NamelessConfig.undeadCap()) <= 0) continue;   // the cap is full: nothing to call
             sub.add(m);
         }
@@ -287,7 +446,17 @@ public class NamelessBoss extends ArcBoss {
             }
             return 0f;
         }
-        if (source.getEntity() instanceof ServerPlayer p) threat.add(p.getUUID(), a, now);
+        int kind = NamelessMath.kindOf(source.is(DamageTypeTags.IS_FIRE), source.is(DamageTypeTags.IS_PROJECTILE), source.is(DamageTypes.MAGIC) || source.is(DamageTypes.INDIRECT_MAGIC),
+                source.getEntity() != null && source.getDirectEntity() == source.getEntity());
+        if (phaseIdx() >= NamelessMath.P_KING && reader.dodges(kind, now)) {                       // Mind Reading: he dodges what you use most
+            NamelessFx.puff(sl, NamelessFx.TERROR, position().add(0, getBbHeight() * 0.8, 0), 4, 0.4);
+            return 0f;
+        }
+        if (source.getEntity() instanceof ServerPlayer p) {
+            threat.add(p.getUUID(), a, now);
+            reader.record(kind);
+            if (sphere.up(now) && sphere.hit(now)) breakSphere(sl);
+        }
         boolean down = staggerUntil > now || lock.stunned(now);
         if (down) {
             a *= NamelessMath.RIPOSTE;                                                           // the riposte window
@@ -510,6 +679,10 @@ public class NamelessBoss extends ArcBoss {
         super.onFightStart();
         fightStart = tickCount;
         poise.reset();
+        reader.reset();
+        wisps.clear();
+        sphere.reset();
+        lastInhale = 0L;
         threat.clear();
         habit.reset();
         last.reset();
@@ -544,6 +717,13 @@ public class NamelessBoss extends ArcBoss {
         lights.clear();
         lastBlasted = false;
         finishQueued = false;
+        endDrain();
+        pitAt = null;
+        pitUntil = 0L;
+        inhaleAt = 0L;
+        sphere.reset();
+        wisps.clear();
+        reader.reset();
         setNoGravity(false);
         entityData.set(FLAGS, 0);
     }
@@ -610,7 +790,32 @@ public class NamelessBoss extends ArcBoss {
 
     void clearForTest() { resetStates(); }
 
-    boolean hasStatesForTest() { return aimLock != null || gravUntil != 0L || !lights.isEmpty() || staggerUntil != 0L; }
+    boolean hasStatesForTest() {
+        return aimLock != null || gravUntil != 0L || !lights.isEmpty() || staggerUntil != 0L || drainUntil != 0L || pitUntil != 0L || inhaleAt != 0L || sphere.up(tickCount) || wisps.count() > 0;
+    }
+
+    /** Runs the new states to their end at once (the drain beat, the pit closing, the sphere falling, the inhale). */
+    void runStatesForTest(ServerLevel sl) {
+        if (drainUntil > 0L) {
+            long saved = drainUntil;
+            tickDrain(sl, 10L);
+            drainUntil = saved;
+            endDrain();
+        }
+        if (pitAt != null) {
+            tickPit(sl, tickCount);
+            pitUntil = tickCount;
+            tickPit(sl, tickCount);
+        }
+        if (sphere.up(tickCount)) sphereFall(sl);
+        sphere.reset();
+        wisps.add(getX(), getY(), getZ(), tickCount);
+        inhaleAt = tickCount + 1L;
+        lastInhale = -NamelessMath.INHALE_EVERY;
+        tickPool(sl, tickCount + 1L);
+        wisps.clear();
+        inhaleAt = 0L;
+    }
 
     boolean staggeredForTest() { return staggerUntil > tickCount; }
 

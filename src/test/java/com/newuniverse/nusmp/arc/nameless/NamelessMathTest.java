@@ -23,7 +23,9 @@ class NamelessMathTest {
 
     @Test
     void theBookHasUniqueIdsAndEveryMoveOpensInAKnownPhase() {
-        assertEquals(8, NamelessMath.BOOK.size());
+        assertEquals(16, NamelessMath.BOOK.size());
+        assertEquals(NamelessMath.P_KING, NamelessMath.openingPhase(NamelessMath.CURSE_WORD));
+        assertEquals(NamelessMath.P_GRUDGE, NamelessMath.openingPhase(NamelessMath.GREAT_SPHERE));
         assertEquals(NamelessMath.BOOK.size(), new java.util.HashSet<>(NamelessMath.BOOK).size());
         for (String m : NamelessMath.BOOK) {
             int p = NamelessMath.openingPhase(m);
@@ -190,5 +192,78 @@ class NamelessMathTest {
     void trimKeepsTheNewestEntries() {
         assertEquals(List.of(3, 4, 5), NamelessMath.trim(List.of(1, 2, 3, 4, 5), 3));
         assertEquals(List.of(1, 2), NamelessMath.trim(List.of(1, 2), 3));
+    }
+
+    @Test
+    void mindReadingDodgesTheMostUsedKindAfterTheReadingTime() {
+        NamelessMath.Reader r = new NamelessMath.Reader();
+        for (int i = 0; i < 6; i++) r.record(NamelessMath.K_MELEE);
+        for (int i = 0; i < 3; i++) r.record(NamelessMath.K_FIRE);
+        assertEquals(-1, r.tick(NamelessMath.READ_EVERY - 1), "not before the time");
+        assertEquals(NamelessMath.K_MELEE, r.tick(NamelessMath.READ_EVERY));
+        assertTrue(r.dodges(NamelessMath.K_MELEE, NamelessMath.READ_EVERY + 5));
+        assertFalse(r.dodges(NamelessMath.K_FIRE, NamelessMath.READ_EVERY + 5));
+        assertFalse(r.dodges(NamelessMath.K_MELEE, NamelessMath.READ_EVERY + NamelessMath.DODGE_TICKS), "the dodge ends");
+        for (int i = 0; i < 2; i++) r.record(NamelessMath.K_MAGIC);
+        assertEquals(-1, r.tick(2L * NamelessMath.READ_EVERY), "two blows are not a habit, and the counts restarted");
+        r.reset();
+        assertEquals(-1, r.dodging(0));
+        assertEquals(NamelessMath.K_FIRE, NamelessMath.kindOf(true, true, true, true));
+        assertEquals(NamelessMath.K_RANGED, NamelessMath.kindOf(false, true, true, true));
+        assertEquals(NamelessMath.K_MAGIC, NamelessMath.kindOf(false, false, true, true));
+        assertEquals(NamelessMath.K_MELEE, NamelessMath.kindOf(false, false, false, true));
+        assertEquals(NamelessMath.K_OTHER, NamelessMath.kindOf(false, false, false, false));
+    }
+
+    @Test
+    void wispsAreCappedExpireAndDieWhenTouched() {
+        NamelessMath.Wisps w = new NamelessMath.Wisps();
+        for (int i = 0; i < 20; i++) w.add(i * 10, 0, 0, 0);
+        assertEquals(NamelessMath.WISP_MAX, w.count(), "never more than twelve");
+        assertEquals(80, w.get(0)[0], 1e-9, "the oldest went");
+        assertEquals(1, w.touch(80.5, 0, 0.5));
+        assertEquals(NamelessMath.WISP_MAX - 1, w.count());
+        assertEquals(0, w.touch(1000, 0, 0));
+        assertEquals(0, w.expire(NamelessMath.WISP_TICKS - 1));
+        assertEquals(NamelessMath.WISP_MAX - 1, w.expire(NamelessMath.WISP_TICKS));
+        assertEquals(0, w.count());
+        w.add(0, 0, 0, 5); w.add(1, 0, 0, 5);
+        assertEquals(2, w.takeAll());
+        assertEquals(0, w.count());
+    }
+
+    @Test
+    void theInhaleNeedsPhaseTwoAWispAndTenSeconds() {
+        assertFalse(NamelessMath.inhaleDue(1000, 0, 3, NamelessMath.P_UNTOUCHABLE));
+        assertFalse(NamelessMath.inhaleDue(1000, 0, 0, NamelessMath.P_KING));
+        assertFalse(NamelessMath.inhaleDue(199, 0, 3, NamelessMath.P_KING));
+        assertTrue(NamelessMath.inhaleDue(200, 0, 3, NamelessMath.P_KING));
+    }
+
+    @Test
+    void theCurseWordsAreJudgedByWhatThePlayerDoes() {
+        assertEquals(NamelessMath.WORD_KNEEL, NamelessMath.pickWord(0));
+        assertEquals(NamelessMath.WORD_SILENCE, NamelessMath.pickWord(-3));
+        assertTrue(NamelessMath.cursed(NamelessMath.WORD_KNEEL, false, 0), "standing under Kneel is punished");
+        assertFalse(NamelessMath.cursed(NamelessMath.WORD_KNEEL, true, 1.0), "crouching saves you");
+        assertTrue(NamelessMath.cursed(NamelessMath.WORD_SILENCE, false, 0.05), "moving under Silence is punished");
+        assertFalse(NamelessMath.cursed(NamelessMath.WORD_SILENCE, false, 0.0), "standing still saves you");
+    }
+
+    @Test
+    void theSphereBreaksOnTheSixthBlowOrFallsOnce() {
+        NamelessMath.Sphere s = new NamelessMath.Sphere();
+        assertFalse(s.hit(0), "no sphere yet");
+        s.begin(10);
+        for (int i = 0; i < NamelessMath.SPHERE_HITS - 1; i++) assertFalse(s.hit(20 + i));
+        assertTrue(s.hit(30));
+        assertFalse(s.falls(10 + NamelessMath.SPHERE_TICKS), "a broken sphere does not fall");
+        s.begin(100);
+        assertFalse(s.falls(100 + NamelessMath.SPHERE_TICKS - 1));
+        assertTrue(s.falls(100 + NamelessMath.SPHERE_TICKS));
+        assertFalse(s.falls(100 + NamelessMath.SPHERE_TICKS + 1), "it falls once");
+        s.begin(0);
+        s.reset();
+        assertFalse(s.up(1));
     }
 }

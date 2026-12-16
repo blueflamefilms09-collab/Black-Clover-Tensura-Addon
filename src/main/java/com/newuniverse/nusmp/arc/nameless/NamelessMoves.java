@@ -21,7 +21,7 @@ import java.util.List;
  * by a spot they could not see, and every heavy move leaves him open afterwards (the punish window of a Souls-like boss).
  * Worst case per use (no move spawns an entity of its own, none changes a block): Bone Fist 1 blink and 1 foe query; Chain Lash 2 cone queries; Hell Blast 3 timed foe queries; Venom Bullet
  * 7 lane queries over one foe query; Gravity Pressure a state of at most 80 ticks with 1 foe query per 10 ticks; Overlord Undead Summoning at most 10 undead through the framework's disciples;
- * Terror 1 cone query; Space Step 1 blink and 2 foe queries. Each move sends at most a few dozen particles through the shared budgets and at most one effect packet.
+ * Terror 1 cone query; Space Step 1 blink and 2 foe queries. Piece 2: Curse Word 1 foe query after 20 ticks; Four Elements 4 timed steps (1 foe query each, 1 lane query, 5 lane queries, 1 pull query); Dark Spears 8 timed marks and 8 timed hits (1 foe query each); Grudge Scythe 3 cone queries and 1 lane query; Soul Drain a state of 80 ticks with one hit per 10 ticks on one player; Netherworld Gate a state of 60 ticks with 1 foe query per 2 ticks (at most 12 foes pulled); Great Grudge Sphere a state of 100 ticks and one foe query when it falls; Law of Defilement at most 10 undead removed. Each move sends at most a few dozen particles through the shared budgets and at most one effect packet.
  */
 public final class NamelessMoves {
     private NamelessMoves() {}
@@ -54,6 +54,23 @@ public final class NamelessMoves {
                 .tell((b, t, left, total) -> terrorTell(n(b), t, left)).run((b, t) -> terror(n(b), t)));
         out.add(Move.builder(NamelessMath.SPACE_STEP, "Space Step").minPower(0).windUp(10).cooldown(160).range(6, 40).weight(3).recovery(20)
                 .tell((b, t, left, total) -> stepTell(n(b), t, left)).run((b, t) -> step(n(b), t)));
+        // ---- piece 2: the King of the Dead and the Great Grudge
+        out.add(Move.builder(NamelessMath.CURSE_WORD, "Curse Word").minPower(0).windUp(30).cooldown(260).range(0, 30).weight(3).recovery(16)
+                .tell((b, t, left, total) -> curseTell(n(b), left)).run((b, t) -> curse(n(b))));
+        out.add(Move.builder(NamelessMath.FOUR_ELEMENTS, "Four Elements").minPower(0).windUp(18).cooldown(300).range(0, 28).weight(3).recovery(36)
+                .tell((b, t, left, total) -> elementsTell(n(b), t, left)).run((b, t) -> elements(n(b), t)));
+        out.add(Move.builder(NamelessMath.DARK_SPEARS, "Dark Spears").minPower(0).windUp(16).cooldown(180).range(3, 30).weight(5).recovery(24)
+                .tell((b, t, left, total) -> spearsTell(n(b), t, left)).run((b, t) -> spears(n(b), t)));
+        out.add(Move.builder(NamelessMath.GRUDGE_SCYTHE, "Grudge Scythe").minPower(0).windUp(22).cooldown(200).range(0, 10).weight(5).recovery(30)
+                .tell((b, t, left, total) -> scytheTell(n(b), t, left)).run((b, t) -> scythe(n(b), t)));
+        out.add(Move.builder(NamelessMath.SOUL_DRAIN, "Soul Drain").minPower(0).windUp(20).cooldown(320).range(4, 22).weight(3).recovery(12)
+                .tell((b, t, left, total) -> drainTell(n(b), t, left)).run((b, t) -> n(b).startDrain(t, 80)));
+        out.add(Move.builder(NamelessMath.NETHERWORLD, "Netherworld Gate").minPower(0).windUp(30).cooldown(340).range(0, 28).weight(3).recovery(30)
+                .tell((b, t, left, total) -> pitTell(n(b), t, left)).run((b, t) -> pit(n(b), t)));
+        out.add(Move.builder(NamelessMath.GREAT_SPHERE, "Great Grudge Sphere").minPower(0).windUp(50).cooldown(900).range(0, 48).weight(2).recovery(40)
+                .tell((b, t, left, total) -> sphereTell(n(b), left)).run((b, t) -> n(b).startSphere()));
+        out.add(Move.builder(NamelessMath.DEFILEMENT, "Law of Defilement").minPower(0).windUp(30).cooldown(500).range(0, 48).weight(2).recovery(30)
+                .tell((b, t, left, total) -> defileTell(n(b), left)).run((b, t) -> n(b).defile()));
         return out;
     }
 
@@ -241,5 +258,169 @@ public final class NamelessMoves {
             for (LivingEntity f : b.foesAround(b.position(), 4.0)) if (b.strike(f, b.base() * 1.7f, false)) b.shove(f, b.position(), 0.7);
             for (LivingEntity f : b.foesAround(b.position(), 5.0)) f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 1, true, false));      // time is slow here
         });
+    }
+
+    // ================================================================ Curse Word: one glowing word, shown first, judged one second later ("Kneel": crouch; "Silence": stand still)
+    private static void curseTell(NamelessBoss b, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        NamelessFx.puff(sl, NamelessFx.TERROR, chest(b).add(0, 0.8, 0), 3, 0.3);
+        if (left % 10 != 0) return;
+        String word = b.curseWord == NamelessMath.WORD_KNEEL ? "KNEEL (crouch!)" : "SILENCE (stand still!)";
+        for (net.minecraft.server.level.ServerPlayer p : sl.players()) if (p.distanceToSqr(b) < 40.0 * 40.0) p.displayClientMessage(net.minecraft.network.chat.Component.literal(word).withStyle(net.minecraft.ChatFormatting.DARK_RED, net.minecraft.ChatFormatting.BOLD), true);
+    }
+
+    private static void curse(NamelessBoss b) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        final int word = b.curseWord;
+        b.swing(InteractionHand.MAIN_HAND);
+        NamelessFx.burst(sl, NamelessFx.TERROR, chest(b), 16, 1.2);
+        b.later(20, () -> {
+            for (LivingEntity f : b.foes(30.0)) {
+                double dx = f.getX() - f.xOld, dz = f.getZ() - f.zOld;
+                if (!NamelessMath.cursed(word, f.isShiftKeyDown(), dx * dx + dz * dz)) continue;
+                if (word == NamelessMath.WORD_KNEEL) {
+                    f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 6, true, false));
+                    f.addEffect(new MobEffectInstance(MobEffects.JUMP, 50, 128, true, false));
+                    b.strike(f, b.base() * 0.9f, true);
+                } else {
+                    b.strike(f, b.base() * 1.4f, true);
+                    f.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 1, true, false));
+                }
+                NamelessFx.puff(sl, NamelessFx.TERROR, f.position().add(0, 1, 0), 6, 0.4);
+            }
+        });
+    }
+
+    // ================================================================ Four Elements: a wave, stone spikes, wind cutters, a whirlpool, 18 ticks apart, each marked first
+    private static void elementsTell(NamelessBoss b, LivingEntity t, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        NamelessFx.ring(sl, NamelessFx.VENOM, b.position(), 9.0, 12);
+        if (left <= NamelessBoss.FREEZE) b.aim(t, left);
+    }
+
+    private static void elements(NamelessBoss b, LivingEntity t) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, 0), dir = flat(aim.subtract(b.position()));
+        b.clearLock();
+        b.swing(InteractionHand.MAIN_HAND);
+        // 1: the wave (a ring round him)
+        b.later(6, () -> {
+            NamelessFx.burst(sl, NamelessFx.VENOM, b.position().add(0, 0.6, 0), 24, 4.0);
+            NamelessFx.ring(sl, NamelessFx.VENOM, b.position(), 9.0, 24);
+            for (LivingEntity f : b.foesAround(b.position(), 9.0)) if (f.distanceToSqr(b) > 6.0 && b.strike(f, b.base() * 1.3f, true)) b.shove(f, b.position(), 1.0);
+        });
+        // 2: stone spikes in a lane
+        b.later(24, () -> {
+            for (int i = 1; i <= 4; i++) NamelessFx.burst(sl, NamelessFx.GRAVITY, b.position().add(dir.scale(i * 3.0)).add(0, 0.4, 0), 10, 0.8);
+            for (LivingEntity f : b.lane(b.position(), dir, 13.0, 1.6)) b.strike(f, b.base() * 1.5f, false);
+        });
+        // 3: wind cutters (a fan)
+        b.later(42, () -> {
+            for (int i = 0; i < 5; i++) {
+                Vec3 d = rotate(dir, Math.toRadians(-30 + 15 * i));
+                NamelessFx.line(sl, NamelessFx.FIST, chest(b), chest(b).add(d.scale(14.0)), 5);
+                for (LivingEntity f : b.lane(b.position(), d, 14.0, 0.7)) b.strike(f, b.base() * 0.8f, true);
+            }
+        });
+        // 4: the whirlpool (a pull, then a hit)
+        b.later(60, () -> {
+            Vec3 at = aim;
+            NamelessFx.ring(sl, NamelessFx.SPACE, at, 4.0, 14);
+            for (LivingEntity f : b.foesAround(at, 6.0)) {
+                Vec3 to = at.subtract(f.position());
+                if (to.lengthSqr() > 0.04) { f.setDeltaMovement(f.getDeltaMovement().add(to.normalize().scale(0.6))); f.hurtMarked = true; }
+            }
+            b.later(10, () -> { for (LivingEntity f : b.foesAround(at, 3.0)) b.strike(f, b.base() * 1.6f, true); });
+        });
+    }
+
+    // ================================================================ Dark Spears: eight spears rise round him and fly one by one at where the target stood 8 ticks earlier
+    private static void spearsTell(NamelessBoss b, LivingEntity t, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        for (int i = 0; i < 8; i += 2) {
+            double a = Math.PI * 2 * i / 8;
+            NamelessFx.puff(sl, NamelessFx.HELL, b.position().add(Math.cos(a) * 2.4, 2.2 + 0.2 * (i % 3), Math.sin(a) * 2.4), 2, 0.1);
+        }
+    }
+
+    private static void spears(NamelessBoss b, LivingEntity t) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        b.swing(InteractionHand.MAIN_HAND);
+        for (int i = 0; i < 8; i++) {
+            final int k = i;
+            b.later(4 + 6 * i, () -> {
+                if (!t.isAlive()) return;
+                Vec3 spot = t.position();                                                  // the spot is marked now ...
+                NamelessFx.ring(sl, NamelessFx.HELL, spot, 1.8, 10);
+                double a = Math.PI * 2 * k / 8;
+                NamelessFx.line(sl, NamelessFx.HELL, b.position().add(Math.cos(a) * 2.4, 2.4, Math.sin(a) * 2.4), spot.add(0, 0.5, 0), 6);
+                b.later(8, () -> {                                                         // ... and hit 8 ticks later
+                    NamelessFx.burst(sl, NamelessFx.HELL, spot.add(0, 0.5, 0), 12, 0.8);
+                    for (LivingEntity f : b.foesAround(spot, 1.8)) b.strike(f, b.base() * 1.2f, true);
+                });
+            });
+        }
+    }
+
+    // ================================================================ Grudge Scythe: three sweeps and a long pull on the chain
+    private static void scytheTell(NamelessBoss b, LivingEntity t, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, left), dir = flat(aim.subtract(b.position()));
+        NamelessFx.puff(sl, NamelessFx.CHAIN, chest(b).add(dir.scale(1.2)), 4, 0.5);
+        NamelessFx.line(sl, NamelessFx.CHAIN, b.position().add(0, 1.0, 0), b.position().add(dir.scale(10.0)).add(0, 1.0, 0), 6);
+    }
+
+    private static void scythe(NamelessBoss b, LivingEntity t) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, 0), dir = flat(aim.subtract(b.position()));
+        b.clearLock();
+        for (int i = 0; i < 3; i++) {
+            final int k = i;
+            b.later(i * 8, () -> {
+                b.swing(k % 2 == 0 ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND);
+                NamelessFx.burst(sl, NamelessFx.CHAIN, b.position().add(dir.scale(3.0)).add(0, 1.0, 0), 14, 2.0);
+                for (LivingEntity f : b.cone(b.position(), dir, 7.0, 75.0)) if (b.strike(f, b.base() * 1.3f, true)) b.shove(f, b.position(), 0.5);
+            });
+        }
+        b.later(28, () -> {                                                                // the long pull on the chain
+            NamelessFx.line(sl, NamelessFx.CHAIN, b.position().add(0, 1.0, 0), b.position().add(dir.scale(12.0)).add(0, 1.0, 0), 10);
+            for (LivingEntity f : b.lane(b.position(), dir, 12.0, 1.4)) {
+                Vec3 to = b.position().subtract(f.position());
+                if (to.lengthSqr() > 0.04) { f.setDeltaMovement(f.getDeltaMovement().add(to.normalize().scale(1.1))); f.hurtMarked = true; }
+                b.strike(f, b.base() * 1.4f, false);
+            }
+        });
+    }
+
+    // ================================================================ Soul Drain: the beam itself is the state of the boss (startDrain); this is its telegraph
+    private static void drainTell(NamelessBoss b, LivingEntity t, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        NamelessFx.line(sl, NamelessFx.GRUDGE, chest(b), t.position().add(0, t.getBbHeight() * 0.6, 0), 6);
+    }
+
+    // ================================================================ Netherworld Gate: a flat black disc that pulls for 3 s and then closes
+    private static void pitTell(NamelessBoss b, LivingEntity t, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, left);
+        NamelessFx.ring(sl, NamelessFx.GRAVITY, aim, 3.4, left <= NamelessBoss.FREEZE ? 16 : 8);
+        NamelessFx.dark(sl, NamelessFx.GRAVITY, aim.add(0, 0.2, 0), 4, 1.2);
+    }
+
+    private static void pit(NamelessBoss b, LivingEntity t) {
+        Vec3 aim = b.aim(t, 0);
+        b.clearLock();
+        b.startPit(aim, 60);
+    }
+
+    // ================================================================ Great Grudge Sphere and Law of Defilement: telegraphs (the states live in the boss)
+    private static void sphereTell(NamelessBoss b, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        NamelessFx.puff(sl, NamelessFx.GRUDGE, b.position().add(0, b.getBbHeight() + 1.5, 0), 4, 0.8);
+        if (left % 10 == 0) NamelessFx.ring(sl, NamelessFx.GRUDGE, b.position(), 10.0 - left * 0.1, 16);
+    }
+
+    private static void defileTell(NamelessBoss b, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        for (var d : b.disciples()) NamelessFx.line(sl, NamelessFx.GRUDGE, d.position().add(0, 1, 0), chest(b), 3);
     }
 }
