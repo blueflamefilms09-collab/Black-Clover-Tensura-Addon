@@ -31,6 +31,8 @@ public final class PlayerModelOptions {
     public static final ModConfigSpec.BooleanValue LUCIFERO_NEW_BODY;
     /** Black Clover bosses on the redesigned player model (docs/bc_playermodels.md), key {@code bossLooks.bcPlayerModel}, CLIENT config like every look option here (it changes only how a boss is drawn). */
     public static final ModConfigSpec.BooleanValue BC_PLAYER_MODEL;
+    /** 6.44.0 (owner, rule 25): Asta, Noelle and Charlotte on the approved npc_skin_guide looks, key {@code bossLooks.guideNpcLooks}, CLIENT config (default true; false = the earlier bc_ looks). */
+    public static final ModConfigSpec.BooleanValue GUIDE_NPC_LOOKS;
     /** Wave 2 (docs/bosses_bc_wave2.md), key {@code bossLooks.godOfOrderPlayerModel}: the God of Order on the redesigned player model instead of his Blender body (off by default: the Blender body stays). CLIENT config. */
     public static final ModConfigSpec.BooleanValue GOD_OF_ORDER_PLAYER_MODEL;
     /** The contract devils on their own player-model looks (docs/devil_looks.md), key {@code bossLooks.devilPlayerModel}, CLIENT config (appended after the Black Clover option). */
@@ -76,6 +78,7 @@ public final class PlayerModelOptions {
         BC_PLAYER_MODEL = b.comment("Black Clover bosses (Lucius, the Dark Triad, Zagred, Lucifero and the clones of Lucius) on the redesigned player model: anime face, layered cube hair, crowns, horns, bat wings, "
                 + "bracers, mantles, halo and a faint shimmer (docs/bc_playermodels.md). Wave 2 adds the Dark Disciples, the Devil Avatar, Heath Grice, Lotus Whomalt, Mars, Revchi Salik, Vetto and Morris "
                 + "(docs/bosses_bc_wave2.md). Off = exactly the previous look, Lucifero included (his Blender body returns).").define("bcPlayerModel", true);
+        GUIDE_NPC_LOOKS = b.comment("Asta, Noelle and Charlotte drawn with the approved looks of the NPC skin guide (painted skin plus 3D spikes, twin tails, armour). Off = the earlier redesigned looks. Looks only.").define("guideNpcLooks", true);
         GOD_OF_ORDER_PLAYER_MODEL = b.comment("Draw the God of Order on the redesigned player model (hood, white robe, gold stole, closed serene face; docs/bosses_bc_wave2.md) instead of his Blender body. "
                 + "Off (default) = the Blender body (or the kit's look when godOfOrderBlenderModel is off).").define("godOfOrderPlayerModel", false);
         DEVIL_PLAYER_MODEL = b.comment("The devils of the Devil Contract (the figure in the ritual, and the form a devil's contract gives its signer) on the anime player-model looks: painted face, layered cube hair, "
@@ -141,6 +144,15 @@ public final class PlayerModelOptions {
             if (mesh.equals("kakashi")) return !kakashiPlayerModel();                                 // the kit's Kakashi is the default; the Blender body is the classic look behind the switch
             if (mesh.startsWith("god_of_order")) return GOD_OF_ORDER_BLENDER.get() && !godOfOrderPlayerModel();      // the selectable player-model look wins while it is on
             return true;
+        } catch (IllegalStateException notLoaded) {
+            return true;
+        }
+    }
+
+    /** True when the approved guide looks are used for Asta, Noelle and Charlotte (true while the config is not loaded). */
+    public static boolean guideNpcLooks() {
+        try {
+            return GUIDE_NPC_LOOKS.get();
         } catch (IllegalStateException notLoaded) {
             return true;
         }

@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.44.0: Asta, Noelle and Charlotte use the approved NPC-skin-guide looks
+
+REPLACED (owner yes, rule 25): the three characters are drawn with the guide's own looks: Asta (silver spike hair, Black Bulls robe), Noelle (twin tails, silver-blue dress) and Charlotte (blue coat, with her guide armour). New ids `gd_asta`, `gd_noelle_silva`, `gd_charlotte_roselei` in `playermodel/looks_guide.json`, skins `textures/entity/playermodel/gd_*.png`, 3D parts `pmx_gd_*`. They win over the earlier `bc_` looks while the client option `bossLooks.guideNpcLooks` is on (default); off = the earlier looks return exactly.
+KEPT: every earlier look, skin and model file (nothing deleted). Weapons and spells of these characters unchanged.
+COST: none on the server. Client: same as one more player-model look (the guide's 3D parts: Asta 14 wedge cubes, Noelle tails, Charlotte armour about 40 boxes).
+TESTS: `GuideLooksTest` (looks, files, geo ids, texture sizes); `BcNpcPlayerModelsTest` order rule widened by one file. Local: PlayerModelDataTest, BcNpcPlayerModelsTest, GeoAssetsTest, GuideLooksTest pass.
+CAVEATS: not seen in a game; the guide's examples are the approved pictures but have not been checked on the real NPC entities (arm poses, held items). No admin command (looks only, a client setting). No advancement (a look swap, no new content).
+
 ## 6.43.1: the three Blue forms use the upright Super Saiyan hair shape
 
 CHANGED (owner choice): Super Saiyan Blue, Perfected Blue and Blue Kaio-ken now wear the `ss` (upright flame) wedge hair instead of `god`. Super Saiyan God (red) keeps `god`. The Blender builder table and the line-up tool follow. KEPT: all tints, glows and the `god` shape itself. COST: none (same hair limits). TESTS: the saiyan test package. CAVEATS: not seen in a game.
