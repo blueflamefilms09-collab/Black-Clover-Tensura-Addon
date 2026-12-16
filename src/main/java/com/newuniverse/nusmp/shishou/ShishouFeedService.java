@@ -97,6 +97,8 @@ public final class ShishouFeedService {
         long exp = ShishouService.scaleExp(ShishouFeed.value(it, n));
         if (n <= 0 || exp <= 0L) return ShishouFeed.Verdict.NOT_FOOD;
         food.shrink(n);                                                                        // taken once, here: nothing is ever returned or duplicated
+        double manaBack = ShishouPredation.manaShare(ShishouPredation.crystalGrade(it.id())) * n;               // 7.x: a crystal also refills the sword's mana by its grade
+        if (manaBack > 0.0) rec.gainMana(p.level().getGameTime(), rec.maxMana() * Math.min(1.0, manaBack));
         ShishouRecord.Gain g = rec.addExp(exp);
         com.newuniverse.nusmp.shishou.system.SystemService.onValue(p.getServer(), exp);                       // 6.7.0: the System counts the meal as magic-stone value
         int level = rec.level();

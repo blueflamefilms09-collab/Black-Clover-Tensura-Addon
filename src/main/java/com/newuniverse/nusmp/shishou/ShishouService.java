@@ -684,13 +684,16 @@ public final class ShishouService {
         LivingEntity v = e.getEntity();
         int tier = ShishouPredation.tier(v.getMaxHealth());
         long exp = 0L;
+        double crystalMana = 0.0;                                                              // 7.x: crystals also refill the sword's mana by grade
         for (ItemEntity ie : e.getDrops()) {
             ItemStack s = ie.getItem();
             String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
             long stone = ShishouPredation.stoneExp(id, s.getCount(), tier);
             exp += stone > 0 ? stone : ShishouPredation.dropExp(s.getCount(), s.getRarity().ordinal());
+            crystalMana += ShishouPredation.manaShare(ShishouPredation.crystalGrade(id)) * s.getCount();
         }
         e.getDrops().clear();
+        if (crystalMana > 0.0) d.record().gainMana(v.level().getGameTime(), d.record().maxMana() * Math.min(1.0, crystalMana));
         ShishouRecord.Gain g = d.record().addExp(scaleExp(Math.min(ShishouPredation.MAX_EXP_PER_ABSORB, exp)));
         d.touch();
         com.newuniverse.nusmp.shishou.system.SystemService.onValue(e.getEntity().getServer(), Math.min(ShishouPredation.MAX_EXP_PER_ABSORB, exp));       // 6.7.0: the System counts the meal as magic-stone value

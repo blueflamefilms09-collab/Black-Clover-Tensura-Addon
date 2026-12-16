@@ -417,6 +417,7 @@ public final class SystemService {
         SystemLadyService.forget(id);
         SystemCast.forget(id);
         com.newuniverse.nusmp.shishou.SwordModes.forget(id);
+        com.newuniverse.nusmp.shishou.ShishouCrystals.forget(id);
     }
 
     /** For the self-test: the number of live scenes. */
