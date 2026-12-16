@@ -4,7 +4,7 @@ import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from skin_kit import *; from heads import paint_head; from skin_render import skin_quads, geo_quads, turnaround
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
-SKIN = {'pale': ["#b9806f", "#d9a78c", "#f1cbab", "#fbe0c6", "#fff0dc"], 'tan': ramp("#c48a5e", 1.0), 'dark': ramp("#7d4c34", 1.05), 'porc': ["#c8a8ac", "#e4c8c4", "#f6e0da", "#fcefea", "#fffaf6"]}
+SKIN = {'pale': ["#b9806f", "#d9a78c", "#f1cbab", "#fbe0c6", "#fff0dc"], 'tan': ramp("#c48a5e", 1.7), 'dark': ramp("#7d4c34", 1.8), 'porc': ["#c8a8ac", "#e4c8c4", "#f6e0da", "#fcefea", "#fffaf6"]}
 
 def rows(front, back=None, d=4, side=None):
     """front = list of strings (face width); back derived from front (skin letter replaced by the row's cloth letter) unless given; sides = outer letter."""
@@ -103,25 +103,37 @@ def hair_clock(s):
     return a
 
 def muscles(s, m='s', pecs=True):
-    """Defined chest + six-pack + biceps painted on the BASE body/arms (reference: the owner's shirtless skin): two lit pecs with a shadow line, dark sternum line, 2x3 lighter ab blocks with 1px dark gaps, side obliques, shaded biceps."""
-    P = lambda x, y, l: s.px('body', 'front', x, y, (m, l))
+    """Defined chest + six-pack + arms + back painted on the BASE skin (owner references: shirtless skins with strong shading): big lit pecs with a hard underline, dark sternum line, 2x3 ab blocks with 1px black-ish gaps, serratus/obliques, deltoid cap, biceps/triceps, forearm line, lats + spine on the back."""
+    P = lambda x, y, l: s.px('body', 'front', x, y, (m, l)); Bk = lambda x, y, l: s.px('body', 'back', x, y, (m, l))
     for y in range(0, 10):
         for x in range(8): P(x, y, 2)
-    if pecs:
-        for x in (1, 2, 3, 4, 5, 6):
-            P(x, 1, 3); P(x, 2, 2); P(x, 3, 1)
-        P(3, 1, 2); P(4, 1, 2); P(3, 2, 1); P(4, 2, 1)
-        for x in (0, 7):
-            for y in range(1, 3): P(x, y, 1)
-    for y in range(4, 10):
-        P(3, y, 0); P(4, y, 0)                                                                  # sternum / linea alba
+    for x in range(8): P(x, 0, 3)                                                                # collarbone light
+    for x in (1, 2, 5, 6): P(x, 1, 4); P(x, 2, 3)
+    for x in (1, 2, 3, 4, 5, 6): P(x, 3, 0)                                                      # hard pec underline
+    P(3, 1, 3); P(4, 1, 3); P(3, 2, 1); P(4, 2, 1)
+    P(0, 1, 1); P(7, 1, 1); P(0, 2, 0); P(7, 2, 0)
+    for y in range(4, 10): P(3, y, 0); P(4, y, 0)                                                # sternum / linea alba
     for (y0, y1) in ((4, 5), (7, 8)):
-        for x in (1, 2, 5, 6): P(x, y0, 3); P(x, y1, 2)
-    for x in (1, 2, 5, 6): P(x, 6, 1); P(x, 9, 1)                                               # gaps between ab rows
-    for y in range(4, 10): P(0, y, 1); P(7, y, 1)                                               # obliques
-    for y in (3, 4):                                                                            # biceps
-        for x in (1, 2): s.px('arm_r', 'front', x, y, (m, 3)); s.px('arm_l', 'front', 4 - 1 - x, y, (m, 3)) if False else None
-    for y in (5, 6): s.px('arm_r', 'front', 1, y, (m, 1)); s.px('arm_r', 'front', 2, y, (m, 1))
+        for x in (1, 2, 5, 6): P(x, y0, 4); P(x, y1, 3)
+    for x in (1, 2, 5, 6): P(x, 6, 0); P(x, 9, 1)                                                # gaps
+    for y in range(4, 10): P(0, y, 1 if y % 2 else 0); P(7, y, 1 if y % 2 else 0)               # serratus / obliques
+    for y in range(4, 8, 3): P(0, y, 2); P(7, y, 2)
+    # back: traps, spine, lats
+    for y in range(0, 10):
+        for x in range(8): Bk(x, y, 2)
+    for y in range(0, 10): Bk(3, y, 0); Bk(4, y, 0)
+    for y in range(1, 6): Bk(1, y, 3); Bk(2, y, 3); Bk(5, y, 3); Bk(6, y, 3)
+    for x in (1, 2, 5, 6): Bk(x, 6, 1)
+    for y in range(6, 10): Bk(0, y, 1); Bk(7, y, 1)
+    # arms (both): deltoid shadow line, lit biceps, elbow crease, forearm line
+    for nm in ('arm_r', 'arm_l'):
+        for x in range(4): s.px(nm, 'front', x, 0, (m, 3)); s.px(nm, 'front', x, 1, (m, 1))
+        for y in (2, 3, 4):
+            for x in (1, 2): s.px(nm, 'front', x, y, (m, 4 if y < 4 else 3))
+        for x in range(4): s.px(nm, 'front', x, 6, (m, 0)) if False else None
+        for x in range(4): s.px(nm, 'front', x, 5, (m, 1))
+        s.px(nm, 'front', 1, 7, (m, 1)); s.px(nm, 'front', 2, 7, (m, 1))
+        for y in range(1, 6): s.px(nm, 'back', 1, y, (m, 3)); s.px(nm, 'back', 2, y, (m, 3))                      # triceps
 
 # --- Stonehide Brute: tan brawler, leather vest open on a bare chest, fur collar, red headband, eyepatch + scar
 def stonehide():
