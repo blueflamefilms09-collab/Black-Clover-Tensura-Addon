@@ -61,6 +61,12 @@ public class GachaFollowerEntity extends PathfinderMob {
         setHealth((float) hp);
         setCustomName(net.minecraft.network.chat.Component.literal(c.name()));
         setPersistenceRequired();
+        if (c.id().equals("moonblade")) {          // 6.21.0: the Dancer holds his two blades (server side; synced to clients as normal equipment)
+            setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()));
+            setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get()));
+            setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+            setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
+        }
     }
 
     @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }

@@ -35,6 +35,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.4f);
         addLayer(new Ring<>(this));
+        addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));   // 6.21.0: held weapons (the Moonblade Dancer's two swords)
         for (var en : MODEL_FILE.entrySet()) {
             HumanoidModel<?> m = CubeModelLoader.load(ctx.getResourceManager(), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "gacha_models/" + en.getValue() + ".json"));
             if (m != null) custom.put(en.getKey(), new Cube(ctx, castModel(m), ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/" + en.getValue() + ".png")));
@@ -58,6 +59,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
             super(ctx, model, 0.4f);
             this.tex = tex;
             addLayer(new Ring<>(this));
+            addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));
         }
         @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return tex; }
     }

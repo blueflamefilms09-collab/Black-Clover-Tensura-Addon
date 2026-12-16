@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.21.0: the Moonblade Dancer holds the Waning and Waxing Moonblade
+NEW: items `waning_moonblade` and `waxing_moonblade`: real 3D mesh swords built in Blender (`tools/blender/moonblade_swords.py`; Waning = violet horned-crescent, Waxing = gold sun-disc guard; about 1200 quads each, baked skin + glow). Registered in `NUItems` (`MoonbladeItem`, iron-tier sword attributes from `WeaponGrades`), inventory icons (16x16 sprites, drawn from code), hand models, grades, Tensura engravings (Waning: severance, magic interference, swift; Waxing: holy weapon, barrier piercing, swift), Better Combat files, lang names and tooltips.
+NEW: the Moonblade Dancer follower holds Waxing in the main hand and Waning in the off hand (server sets the equipment, drop chance 0); the gacha follower renderers now have an item-in-hand layer so mesh weapons draw in his hands.
+REPLACED: nothing. KEPT: everything else; the Wavecaller Adept is unchanged (holds nothing).
+COST: no per-tick work, no packets beyond vanilla equipment sync; at most two meshes of about 1200 quads per Dancer in view.
+CAVEATS: not seen in a game; the arm pose is the plain humanoid one, so the swords may look stiff; the sword grips use the default hold fit. The sprites are simple, owner may want better.
+
 ## 6.20.0: the owner's Unlimited Gacha card art, and the Moonblade Dancer's hair
 NEW: 17 card faces (1024 px square, the visible 640 x 896 is the card) + the card back in `textures/gui/gacha/`, 17 inventory sprites in `textures/item/gacha/`. The Gift screen (`client/gacha/GachaScreen.java`) now draws the cards: the collection is a grid of real faces (not won = the card back), a click picks a card (never spends anything), the card under the mouse gets a large preview with name, rarity, level and role, and the roll reveal flips the back to the won face. `client/gacha/GachaArt.java` maps the saved card ids to the art keys.
 NEW: the Moonblade Dancer's own skin `textures/entity/gacha/moonblade_dancer.png`: his ORIGINAL look (grey plate, blue sleeves, red headband) with the hair redone the standard Minecraft way (full hair on the base head layer, volume only on the outer layer, same colours, fringe over the headband).

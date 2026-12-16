@@ -1546,6 +1546,11 @@
       "profile": "wand",
       "source": "relic"
     },
+    "waning_moonblade": {
+      "class": "shortsword",
+      "profile": "shortsword",
+      "source": "table"
+    },
     "warmages_longsword": {
       "class": "longsword",
       "profile": "longsword",
@@ -1559,6 +1564,11 @@
     "wavecaller_staff": {
       "class": "staff",
       "profile": "staff",
+      "source": "table"
+    },
+    "waxing_moonblade": {
+      "class": "longsword",
+      "profile": "longsword",
       "source": "table"
     },
     "weapon_of_resurgence": {

@@ -89,7 +89,7 @@ def waning(out):
          "trim": bl.mat("wan_trim", rgb(176, 170, 214), metallic=1.0, rough=0.26, bump="brushed", bstr=0.1, bevel=0.22),
          "guard": bl.mat("wan_guard", rgb(46, 50, 78), metallic=1.0, rough=0.3, bump="brushed", bstr=0.12, bevel=0.2),
          "gem": bl.mat("wan_gem", rgb(96, 70, 200), metallic=0.3, rough=0.08, emit=rgb(150, 120, 255), strength=0.8, bevel=0.05),
-         "glow": bl.mat("wan_glow", rgb(40, 30, 90), rough=0.5, emit=rgb(150, 120, 255), strength=3.0, bevel=0.0),
+         "glow": bl.mat("wan_glow", rgb(40, 30, 90), rough=0.5, emit=rgb(150, 120, 255), strength=5.0, bevel=0.0),
          "groove": bl.mat("wan_groove", rgb(20, 18, 34), metallic=1.0, rough=0.5, bevel=0.0)}
     wrap = bl.mat("wan_wrap", rgb(46, 34, 82), rough=0.6, bump="cross", bscale=1.0, bstr=0.8, groove=rgb(14, 10, 28), gamount=1.0, bevel=0.0)
     common("waning_moonblade", M, wrap, -0.32, 2.7, 0.75, -1)
@@ -109,17 +109,17 @@ def waxing(out):
          "trim": bl.mat("wax_trim", rgb(240, 196, 92), metallic=1.0, rough=0.24, bump="hammer", bstr=0.06, bevel=0.25),
          "guard": bl.mat("wax_guard", rgb(220, 176, 78), metallic=1.0, rough=0.26, bump="hammer", bstr=0.06, bevel=0.25),
          "gem": bl.mat("wax_gem", rgb(255, 214, 110), metallic=0.3, rough=0.08, emit=rgb(255, 226, 130), strength=0.8, bevel=0.05),
-         "glow": bl.mat("wax_glow", rgb(120, 90, 30), rough=0.5, emit=rgb(255, 226, 130), strength=3.0, bevel=0.0),
+         "glow": bl.mat("wax_glow", rgb(120, 90, 30), rough=0.5, emit=rgb(255, 226, 130), strength=5.0, bevel=0.0),
          "groove": bl.mat("wax_groove", rgb(120, 100, 60), metallic=1.0, rough=0.4, bevel=0.0)}
     wrap = bl.mat("wax_wrap", rgb(96, 66, 40), rough=0.6, bump="cross", bscale=1.0, bstr=0.8, groove=rgb(40, 26, 14), gamount=1.0, bevel=0.0)
     common("waxing_moonblade", M, wrap, 0.28, 4.0, 0.9, 1)
     # sun-disc guard: a gold bar, a ring and a core, eight short rays
     bl.sweep("guard", [(-8.0, 22.5, 0), (-4, 22.2, 0), (0, 22.0, 0), (4, 22.2, 0), (8.0, 22.5, 0)], bl.rrect(2.8, 2.2, 0.9), M["guard"], scale=lambda t: (1.0 - 0.35 * abs(2 * t - 1), 1.0), part="guard")
-    bl.lathe("disc", [(3.0, -0.9), (4.6, -0.9), (5.0, 0.0), (4.6, 0.9), (3.0, 0.9)], M["trim"], sides=24, origin=(0, 23.4, 0), axis="z", caps=(False, False), part="guard")
+    bl.lathe("disc", [(3.6, -1.1), (6.6, -1.1), (7.2, 0.0), (6.6, 1.1), (3.6, 1.1)], M["trim"], sides=24, origin=(0, 23.4, 0), axis="z", caps=(False, False), part="guard")
     for k in range(8):
         a = math.radians(45 * k + 22.5)
-        pts = [(2.8 * math.cos(a), 23.4 + 2.8 * math.sin(a), 0), (6.6 * math.cos(a), 23.4 + 6.6 * math.sin(a), 0)]
-        bl.sweep("ray%d" % k, pts, bl.lozenge(1.0, 1.0, flat=0.3), M["trim"], scale=lambda u: (0.9 * (1 - u) + 0.2, 0.8 * (1 - u) + 0.2), part="guard")
+        pts = [(6.0 * math.cos(a), 23.4 + 6.0 * math.sin(a), 0), (10.4 * math.cos(a), 23.4 + 10.4 * math.sin(a), 0)]
+        bl.sweep("ray%d" % k, pts, bl.lozenge(1.0, 1.0, flat=0.3), M["trim"], scale=lambda u: (1.5 * (1 - u) + 0.2, 1.1 * (1 - u) + 0.2), part="guard")
     g = bl.gem("gem", 2.2, M["gem"], center=(0, 23.4, 1.0), depth=0.5, crown=0.3, sides=8, axis="z")
     bl.copy(g, "gem_back", scale=(1, 1, -1))
     return done("waxing_moonblade", out)

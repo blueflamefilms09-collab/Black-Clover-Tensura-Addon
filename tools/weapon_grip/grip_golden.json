@@ -6503,6 +6503,14 @@
   "y": 7.556,
   "z": 0.0
  },
+ "waning_moonblade": {
+  "class": "shortsword",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": 0.0,
+  "y": 9.384,
+  "z": 0.0
+ },
  "warlute": {
   "class": "crossbow",
   "fraction": 0.5,
@@ -6557,6 +6565,14 @@
   "source": "override",
   "x": 0.0,
   "y": -3.66,
+  "z": 0.0
+ },
+ "waxing_moonblade": {
+  "class": "longsword",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": 0.0,
+  "y": 9.389,
   "z": 0.0
  },
  "weapon_of_resurgence": {

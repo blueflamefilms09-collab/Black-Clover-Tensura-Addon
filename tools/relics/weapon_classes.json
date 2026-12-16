@@ -758,6 +758,12 @@
     "wavecaller_staff": {
       "class": "staff"
     },
+    "waning_moonblade": {
+      "class": "shortsword"
+    },
+    "waxing_moonblade": {
+      "class": "longsword"
+    },
     "wisp_staff": {
       "class": "staff"
     },
