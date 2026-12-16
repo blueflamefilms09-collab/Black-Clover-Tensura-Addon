@@ -102,16 +102,38 @@ def hair_clock(s):
     a.box('armorBody', [-4, 12, 2.2], [8, 8, 1], {f: (['gbgbgbgb', 'bgggggb' + 'g', 'ggbkbkgg', 'bggbbggb', 'bggbbggb', 'ggbkbkgg', 'bgggggbg', 'gbgbgbgb'] if f in ('front', 'back') else ['g'] * 8) for f in ('front', 'back', 'left', 'right')}, .1, seed=5, mirror=False)
     return a
 
+def muscles(s, m='s', pecs=True):
+    """Defined chest + six-pack + biceps painted on the BASE body/arms (reference: the owner's shirtless skin): two lit pecs with a shadow line, dark sternum line, 2x3 lighter ab blocks with 1px dark gaps, side obliques, shaded biceps."""
+    P = lambda x, y, l: s.px('body', 'front', x, y, (m, l))
+    for y in range(0, 10):
+        for x in range(8): P(x, y, 2)
+    if pecs:
+        for x in (1, 2, 3, 4, 5, 6):
+            P(x, 1, 3); P(x, 2, 2); P(x, 3, 1)
+        P(3, 1, 2); P(4, 1, 2); P(3, 2, 1); P(4, 2, 1)
+        for x in (0, 7):
+            for y in range(1, 3): P(x, y, 1)
+    for y in range(4, 10):
+        P(3, y, 0); P(4, y, 0)                                                                  # sternum / linea alba
+    for (y0, y1) in ((4, 5), (7, 8)):
+        for x in (1, 2, 5, 6): P(x, y0, 3); P(x, y1, 2)
+    for x in (1, 2, 5, 6): P(x, 6, 1); P(x, 9, 1)                                               # gaps between ab rows
+    for y in range(4, 10): P(0, y, 1); P(7, y, 1)                                               # obliques
+    for y in (3, 4):                                                                            # biceps
+        for x in (1, 2): s.px('arm_r', 'front', x, y, (m, 3)); s.px('arm_l', 'front', 4 - 1 - x, y, (m, 3)) if False else None
+    for y in (5, 6): s.px('arm_r', 'front', 1, y, (m, 1)); s.px('arm_r', 'front', 2, y, (m, 1))
+
 # --- Stonehide Brute: tan brawler, leather vest open on a bare chest, fur collar, red headband, eyepatch + scar
 def stonehide():
     m = {"s": SKIN['tan'], "h": ramp("#4a3326", 1.0), "v": ramp("#7a4a2c", 1.1), "t": ramp("#6a5240", 1.0), "b": ramp("#3a281e", 1.1), "k": ramp("#2c2018", 1.1), "g": ramp("#d6a84a"), "f": ramp("#d6bd96", .9), "r": ramp("#b03a2a", 1.1), "x": ramp("#8a8a90", 1)}
     def ex(s):
+        muscles(s)
         for x, y in ((1, 3), (2, 3), (1, 4), (2, 4), (3, 3), (0, 2)): s.px('head', 'front', x, y, '#1c1418' if x < 3 else '#3a2e34')       # eyepatch
         for y in range(4, 8): s.px('head', 'front', 6, y, '#d98a80')                                                                        # scar
         band(s, 2, 'r', 3)                                                                                                                  # headband
     build('stonehide', m, 'asta', ("#2c4a2a", "#7a9a52", "#2a2018", "#b49a86"), 'tan', False,
-          ["fvssssvf", "vvssssvv", "vvsvvsvv", "vvvsvsvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "kkkkkkkk", "kkkggkkk", "tttttttt", "tttttttt", "tttttttt"][:12],
-          ["ssss"] * 8 + ["vvvv", "vvvv", "vvvv", "ssss"], ["tttt"] * 8 + ["bbbb", "bbbb", "bbbb", "kkkk"], extra=ex, body_o=['ffffffff', 'fv....vf', 'vv....vv', 'vv....vv', 'vv....vv', 'vv....vv', 'vv....vv', 'kkkkkkkk', 'kkkggkkk', '..tttt..', '..tt.t..', '...t....'], arm_o=['ffff', '....', '....', '....', '....', '....', '....', '....', 'vvvv', 'vgvg', 'vvvv', '....'], leg_o=['....', '....', '....', '....', '....', '....', 'ffff', 'fff.', '....', '....', '....', '....'])
+          ["ssssssss"] * 10 + ["tttttttt", "tttttttt"], ["ssss"] * 8 + ["vvvv", "vvvv", "vvvv", "ssss"], ["tttt"] * 8 + ["bbbb", "bbbb", "bbbb", "kkkk"], extra=ex,
+          body_o=["ffffffff", "fv....vf", "vv....vv", ".vv..vv.", "..vv.vv.".replace("..vv.vv.", "..v..v.."), "........", "........", "........", "........", "........", "kkkkkkkk", "kkkggkkk"], arm_o=["ffff"] + ["...."] * 7 + ["vvvv", "vgvg", "vvvv", "...."], leg_o=["...."] * 6 + ["ffff", "fff.", "...."] + ["...."] * 3, hairfn=None)
 
 # --- Cinder Sage: old mage, long white hair + beard, charcoal robe with crimson trim, ember hem, amber eyes
 def cinder():
@@ -168,9 +190,12 @@ def clockwork():
 # --- Dawnbreaker Knight (base): dark skin, dark curls, amber eyes, white tunic with gold trim, orange sash
 def dawn():
     m = {"s": SKIN['dark'], "h": ramp("#241b19", 1.0), "w": ramp("#ecebe6", .75), "g": ramp("#e8b84a"), "o": ramp("#e07a38", 1.0), "k": ramp("#6a4430", 1.0)}
+    def ex(s):
+        muscles(s)
+        for y in range(1, 10): s.px('arm_r', 'front', 0, y, ('s', 1)) if False else None
     build('dawnbreaker', m, 'asta', ("#8a4a14", "#f0a840", "#1c1412", "#a87866"), 'dark', False,
-          ["ggssssgg", "wgwssggw".replace('wgwssggw', 'wgwssgwg')[:8], "wwwggwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "oooooooo", "ogwwwwgo".replace('ogwwwwgo', 'oowwwwoo'), "wwwwwwww", "wwwwwwww", "wwwwwwww", "gggggggg"],
-          ["wwww"] * 8 + ["gggg", "ssss", "ssss", "ssss"], ["wwww"] * 8 + ["gggg", "kkkk", "kkkk", "kkkk"], hairfn=hair_dawn, body_o=['gggggggg', 'wg....gw', 'wg....gw', 'wwg..gww', 'wwg..gww', 'wwwwwwww', 'oooooooo', 'oowwwwoo', 'wwwwwwww', 'wwwwwwww', 'wwwwwwww', 'gggggggg'], arm_o=['wwww', 'wwww', '....', '....', '....', '....', '....', '....', 'gggg', 'wwww', 'wwww', '....'], leg_o=['wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'gggg', 'wwww', 'kkkk', 'kkkk'])
+          ["ssssssss"] * 10 + ["wwwwwwww", "wwwwwwww"], ["ssss"] * 8 + ["gggg", "ssss", "ssss", "ssss"], ["wwww"] * 8 + ["gggg", "wwww", "kkkk", "kkkk"], extra=ex,
+          body_o=["gggggggg"] + ["........"] * 9 + ["oooooooo", "owgwwgwo"], arm_o=["gggg", "gggg"] + ["...."] * 6 + ["gggg", "gwgw", "gggg", "...."], leg_o=["wwww"] * 8 + ["gggg", "wwww", "kkkk", "kkkk"], hairfn=hair_dawn)
 
 if __name__ == '__main__':
     for f in (stonehide, cinder, gale, aurora, fletcher, doll, clockwork, dawn): f()
