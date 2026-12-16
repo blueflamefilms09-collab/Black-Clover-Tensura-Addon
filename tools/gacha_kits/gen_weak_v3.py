@@ -666,10 +666,107 @@ def e_meteor(img):
     d.ellipse([30, 440, 482, 505], outline=U.ORG, width=14); d.ellipse([110, 454, 402, 494], outline=U.YEL, width=8)
     for x in (60, 120, 400, 452): d.polygon([(x - 22, 480), (x, 420), (x + 22, 480)], fill=hexc('2E2220'))
 
-REDO = ['dawn_solar_flare', 'dawn_sunlance_volley', 'dawn_wingbeat_charge', 'ember_cinder_ward', 'ember_crown_flare', 'ember_flame_wall', 'ember_meteor_rain', 'ember_pyre_lance', 'ember_rise_of_the_great_phoenix',
+
+# ================= pass 7: the eight that still read weak =================
+def d_wing(img):
+    from icon_lib import feather_wing
+    d = ImageDraw.Draw(img)
+    for i in range(5): d.line([(6, 110 + i * 78), (150 - i * 14, 110 + i * 78)], fill=GL[:3] + (210 - i * 30,), width=14)
+    glow(img, lambda dd, c: disc(dd, 300, 270, 210, c), DG[:3] + (130,), 34)
+    feather_wing(d, 320, 300, 9, 300, DW, DG, -1, 1.8); feather_wing(d, 320, 300, 8, 230, DC, DG, -1, 1.5)
+    lunger(d, 290, 300, .78, hexc('E8E2D6'), DO, hexc('FFFFFF'), eye=None)
+    d.rectangle([212, 190, 290, 206], fill=hexc('20160C')); disc(d, 252, 198, 6, DG)
+    for i in range(4): d.polygon([(30 + i * 40, 440 + i * 14), (80 + i * 40, 416 + i * 14), (54 + i * 40, 466 + i * 14)], fill=DW)
+def e_crown(img):
+    glow(img, lambda dd, c: disc(dd, C, C, 240, c), U.ORG[:3] + (170,), 36); d = ImageDraw.Draw(img)
+    for r, a in ((236, 130), (190, 210)): d.ellipse([C - r, C - r, C + r, C + r], outline=U.YEL[:3] + (a,), width=12)
+    for i in range(12):
+        a = i * math.pi / 6; flame_at(img, C + math.cos(a) * 160, C + math.sin(a) * 160, 150 if i % 2 == 0 else 110, 80, math.degrees(a) + 90 + 180)
+    d = ImageDraw.Draw(img); disc(d, C, C, 100, U.DCR)
+    d.polygon([(C - 80, C + 40), (C - 84, C - 30), (C - 40, C), (C, C - 70), (C + 40, C), (C + 84, C - 30), (C + 80, C + 40)], fill=U.GLD, outline=hexc('A8782A'), width=8)
+    d.rectangle([C - 80, C + 30, C + 80, C + 62], fill=hexc('C89A2E'), outline=hexc('A8782A'), width=6)
+    for x in (C - 40, C, C + 40): disc(d, x, C + 46, 9, U.RED)
+    disc(d, C, C - 70, 12, U.RED)
+def e_lance(img):
+    glow(img, lambda dd, c: dd.line([(30, 480), (400, 110)], fill=c, width=100), U.ORG[:3] + (180,), 26)
+    sh = canvas(); sd = ImageDraw.Draw(sh)
+    sd.rectangle([60, 244, 330, 268], fill=hexc('8A6A4A'), outline=hexc('3A2A1A'), width=5); sd.rectangle([60, 250, 330, 258], fill=hexc('C8A070'))
+    for x in (110, 170, 230): sd.rectangle([x, 240, x + 14, 272], fill=hexc('3A2A1A'))
+    sd.polygon([(330, 190), (500, 256), (330, 322), (368, 256)], fill=hexc('FFFFFF'), outline=hexc('FFD890'), width=6); sd.polygon([(346, 222), (470, 256), (346, 290)], fill=U.YEL); sd.polygon([(360, 242), (440, 256), (360, 270)], fill=hexc('FFFFFF'))
+    sd.rectangle([316, 206, 342, 306], fill=U.GLD, outline=hexc('A8782A'), width=5)
+    over(img, sh.rotate(40, center=(C, C)))
+    for k in range(9):
+        t = k / 8.0; x = 360 - t * 300; y = 140 + t * 300; flame_at(img, x - 40, y + 50, 150 - t * 90, 90 - t * 50, 135)
+    d = ImageDraw.Draw(img)
+    for (x, y) in ((120, 80), (440, 420), (80, 300), (450, 140)): rays(d, x, y, 0, 26, 4, 6, hexc('FFF6DE'), .7)
+def b_tide(img):
+    d = ImageDraw.Draw(img)
+    d.polygon([(0, 0), (512, 0), (512, 90), (430, 60), (350, 80), (270, 140), (200, 230), (110, 300), (0, 330)], fill=hexc('221436'))
+    d.polygon([(0, 330), (110, 300), (200, 230), (270, 140), (350, 80), (430, 60), (512, 90), (512, 130), (440, 110), (370, 140), (310, 210), (250, 290), (150, 360), (0, 400)], fill=hexc('4E3A7E'))
+    d.polygon([(350, 80), (430, 60), (512, 90), (512, 120), (440, 96), (370, 112)], fill=hexc('D8C8FF'))
+    for (x, y) in ((90, 150), (190, 90), (330, 40), (440, 160)): disc(d, x, y, 12, hexc('FF5050')); disc(d, x + 40, y + 6, 12, hexc('FF5050'))
+    for hx, hy in ((60, 250), (160, 190), (260, 150)):
+        for f in range(5): d.polygon([(hx + f * 16 - 32, hy), (hx + f * 16 - 20, hy), (hx + f * 16 - 28, hy + 90 - (f % 3) * 20)], fill=hexc('1A0E26'))
+    SU.shield(d, 290, 400, 190, 420); SU.sigil(d, 290, 390, 60)
+    disc(d, 290, 168, 52, SU.STL); d.rectangle([250, 158, 330, 176], fill=hexc('14101A')); d.polygon([(290, 118), (268, 52), (316, 52)], fill=SU.CRM); d.polygon([(250, 150), (230, 210), (260, 190)], fill=SU.CRM)
+    d.rectangle([180, 360, 200, 470], fill=SU.LST); d.polygon([(190, 340), (170, 360), (210, 360)], fill=SU.LST)
+def v_step(img):
+    d = ImageDraw.Draw(img); dancer(d, 190, 250, 1.05, SU.SLV, hexc('F0D8C8'), hexc('2A2038'), alpha=80)
+    for k in range(4):
+        bz = bez((350, 150 + k * 30), (500 - k * 40, 280), (330, 470 - k * 10)); d.line(bz, fill=(SU.PRL[0], SU.PRL[1], SU.PRL[2], 235), width=20 - k * 3, joint='curve')
+        bz2 = bez((330, 140 + k * 26), (110 + k * 20, 90), (150, 330 + k * 20)); d.line(bz2, fill=(SU.ROS[0], SU.ROS[1], SU.ROS[2], 215), width=16 - k * 2, joint='curve')
+    dancer(d, 340, 220, 1.5, SU.ROS, hexc('F0D8C8'), hexc('1A1424'))
+    for (x, y) in ((50, 100), (250, 40), (470, 90), (60, 450), (460, 460)): SU.petal(d, x, y, 30, SU.ROS, .6)
+def v_ten(img):
+    glow(img, lambda dd, c: disc(dd, C, 150, 190, c), SU.MOON[:3] + (170,), 36); d = ImageDraw.Draw(img)
+    for r, a in ((170, 90), (140, 150)): d.ellipse([C - r, 150 - r, C + r, 150 + r], outline=SU.PRL[:3] + (a,), width=8)
+    disc(d, C, 150, 110, SU.PRL); disc(d, C, 150, 90, hexc('E8F0FF'))
+    for i in range(13):
+        a = math.radians(120 + i * 8.5); x0 = C + math.cos(a) * 110; y0 = 150 + math.sin(a) * 110; L = 360
+        x1 = x0 + math.cos(a) * L; y1 = y0 + math.sin(a) * L
+        glow(img, lambda dd, c, x0=x0, y0=y0, x1=x1, y1=y1: dd.line([(x0, y0), (x1, y1)], fill=c, width=22), SU.ROS[:3] + (150,), 8)
+        d.line([(x0, y0), (x1, y1)], fill=hexc('F0E0F0'), width=9); d.line([(x0, y0), (x1, y1)], fill=SU.ROS, width=3)
+        pa = a + math.pi / 2; d.polygon([(x1 + math.cos(a) * 26, y1 + math.sin(a) * 26), (x1 + math.cos(pa) * 12, y1 + math.sin(pa) * 12), (x1 - math.cos(pa) * 12, y1 - math.sin(pa) * 12)], fill=SU.PRL)
+        SU.petal(d, x0 + math.cos(a) * 90, y0 + math.sin(a) * 90, 18, SU.ROS if i % 2 else SU.PRL, a)
+    for (x, y) in ((70, 420), (450, 440), (250, 480), (40, 250), (480, 260)): SU.petal(d, x, y, 30, SU.ROS, .8)
+def f_ragnarok(img):
+    d = ImageDraw.Draw(img); d.rectangle([0, 0, S, S], fill=hexc('1C1640'))
+    for k in range(6): d.ellipse([-70 + k * 110, 300 + (k % 2) * 40, 110 + k * 110, 470], fill=hexc('2A2058'))
+    glow(img, lambda dd, c: disc(dd, 300, 190, 190, c), hexc('FFFFFF')[:3] + (190,), 34); disc(d, 300, 190, 150, hexc('F4F0FF')); disc(d, 300, 190, 120, hexc('E0E8FF'))
+    for x in (50, 130, 480): glow(img, lambda dd, c, x=x: SU.bolt(dd, x, 250, 190, 60, c), SU.CY[:3] + (230,), 12); SU.bolt(d, x, 250, 190, 60, SU.CY); SU.bolt(d, x, 250, 130, 28, hexc('FFFFFF'))
+    wolf_howl(d, hexc('141C44'), hexc('0A1030'), SU.CY, 90, 30, .98)
+    for i in range(3): d.arc([330 + i * 26, 20 + i * 18, 520 + i * 10, 200 + i * 20], 200, 270, fill=SU.CY[:3] + (220 - i * 50,), width=8)
+def w_howl(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, 290, 140, 170, c), hexc('FFFFFF')[:3] + (180,), 30); disc(d, 290, 140, 140, hexc('F4F8FF')); disc(d, 290, 140, 112, hexc('DCE8FF'))
+    wolf_howl(d, hexc('2A4A8A'), hexc('142A5A'), U.ICE, 30, 50, .95)
+    for k in range(4): r = 70 + k * 56; d.arc([330 - r, 110 - r, 330 + r, 110 + r], 320, 40, fill=U.ICE[:3] + (240 - k * 50,), width=12)
+    for (x, y) in ((440, 330), (470, 440), (90, 100)): snowflake(d, x, y, 34, 7, hexc('FFFFFF'))
+
+REDO_ALL = ['dawn_solar_flare', 'dawn_sunlance_volley', 'dawn_wingbeat_charge', 'ember_cinder_ward', 'ember_crown_flare', 'ember_flame_wall', 'ember_meteor_rain', 'ember_pyre_lance', 'ember_rise_of_the_great_phoenix',
         'winter_fang_rend', 'winter_glacier_fang_slash', 'winter_hoarfrost_leap', 'winter_howl_of_the_white', 'winter_pounce_rend',
         'bulwark_holding_the_tide', 'bulwark_rubble_quake', 'sovereign_crimson_edge', 'sovereign_blade_crown', 'sovereign_sanguine_stride', 'veil_petal_shot', 'veil_pearl_mirror', 'veil_veil_step', 'veil_ten_thousand_petal_arrows',
         'gleipnir_chain_lash', 'gleipnir_rending_pounce', 'gleipnir_frost_howl', 'gleipnir_storm_fang', 'gleipnir_ragnarok_howl']
+
+def d_wing(img):
+    from icon_lib import feather_wing
+    d = ImageDraw.Draw(img)
+    for i in range(4): d.line([(6, 160 + i * 64), (110 - i * 10, 160 + i * 64)], fill=GL[:3] + (200 - i * 30,), width=12)
+    glow(img, lambda dd, c: disc(dd, C, 260, 230, c), DG[:3] + (140,), 36)
+    for sg in (-1, 1):
+        feather_wing(d, C + sg * 40, 270, 9, 270, DW, DG, sg, 1.7); feather_wing(d, C + sg * 40, 270, 8, 205, DC, DG, sg, 1.45); feather_wing(d, C + sg * 40, 270, 7, 150, DW, DG, sg, 1.2)
+    disc(d, C, 270, 100, hexc('B8B2A6')); d.pieslice([C - 100, 170, C + 100, 370], 180, 360, fill=hexc('E8E2D6'), outline=DG, width=8)
+    d.rectangle([C - 100, 266, C + 100, 360], fill=hexc('E8E2D6'), outline=DG, width=8); d.rectangle([C - 70, 270, C + 70, 296], fill=hexc('20160C')); d.rectangle([C - 8, 300, C + 8, 360], fill=hexc('20160C'))
+    d.polygon([(C - 100, 300), (C - 120, 380), (C - 60, 360)], fill=hexc('C8C2B6')); d.polygon([(C + 100, 300), (C + 120, 380), (C + 60, 360)], fill=hexc('C8C2B6'))
+    d.polygon([(C - 12, 170), (C + 12, 170), (C, 100)], fill=DG); d.rectangle([C - 100, 250, C + 100, 262], fill=DG)
+def v_step(img):
+    d = ImageDraw.Draw(img)
+    for k, (x, a) in enumerate(((100, 60), (200, 110), (300, 170))): dancer(d, x, 270 - k * 8, .85, SU.SLV, hexc('F0D8C8'), hexc('2A2038'), alpha=a)
+    d.arc([40, 80, 480, 480], 200, 330, fill=(SU.PRL[0], SU.PRL[1], SU.PRL[2], 210), width=10)
+    dancer(d, 420, 240, 1.35, SU.ROS, hexc('F0D8C8'), hexc('1A1424'))
+    for i in range(8): a = math.radians(205 + i * 16); SU.petal(d, 260 + math.cos(a) * 215, 300 + math.sin(a) * 190, 22 + (i % 3) * 5, SU.ROS if i % 2 else SU.PRL, a)
+    for (x, y) in ((60, 440), (250, 470), (470, 90)): SU.petal(d, x, y, 28, SU.ROS, .6)
+
+REDO = ['dawn_wingbeat_charge', 'ember_crown_flare', 'ember_pyre_lance', 'bulwark_holding_the_tide', 'veil_veil_step', 'veil_ten_thousand_petal_arrows', 'gleipnir_ragnarok_howl', 'winter_howl_of_the_white']
 FN = {'dawn_solar_flare': d_flare, 'dawn_sunlance_volley': d_volley, 'dawn_wingbeat_charge': d_wing, 'ember_cinder_ward': e_ward, 'ember_crown_flare': e_crown, 'ember_flame_wall': e_wall, 'ember_meteor_rain': e_meteor,
       'ember_pyre_lance': e_lance, 'ember_rise_of_the_great_phoenix': e_ult, 'winter_fang_rend': w_rend, 'winter_glacier_fang_slash': w_glacier, 'winter_hoarfrost_leap': w_leap, 'winter_howl_of_the_white': w_howl,
       'winter_pounce_rend': w_pounce, 'bulwark_holding_the_tide': b_tide, 'sovereign_blade_crown': s_crown, 'sovereign_sanguine_stride': s_stride, 'veil_pearl_mirror': v_mirror, 'veil_veil_step': v_step,
