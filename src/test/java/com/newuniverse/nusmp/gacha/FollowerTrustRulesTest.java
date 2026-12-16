@@ -34,7 +34,7 @@ class FollowerTrustRulesTest {
         assertEquals(1, FollowerTrustRules.due("tidecaller", 25).size());
         assertEquals("anime_multiverse:pearl_ward", FollowerTrustRules.due("tidecaller", 25).get(0).skillId());
         assertEquals(2, FollowerTrustRules.due("tidecaller", 60).size());
-        assertTrue(FollowerTrustRules.due("fenrir", 99).isEmpty(), "a card with no skills gifts nothing");
+        assertTrue(FollowerTrustRules.due("nobody", 99).isEmpty(), "a card with no skills gifts nothing");
         assertTrue(FollowerTrustRules.loved("tidecaller", "minecraft:heart_of_the_sea"));
         assertFalse(FollowerTrustRules.loved("moonblade", "minecraft:heart_of_the_sea"));
         assertTrue(FollowerTrustRules.hated("moonblade", "minecraft:rotten_flesh"));
