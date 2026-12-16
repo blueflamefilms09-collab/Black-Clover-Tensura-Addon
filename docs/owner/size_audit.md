@@ -1,0 +1,3 @@
+# Size audit (release 6.16.1: jar 488 MB; cap 400 MB, rule 16)
+Raw resources 1252 MB. Compressed estimate: textures ~350 MB (15,238 PNG, 120 files over 0.5 MB = 102 MB; entity/weapon 131 MB raw, djinn 48, weapon_vu 30, boss_mesh 19), weapon_meshes ~53 MB (text meshes), sounds ~27 MB, djinn data ~12 MB, animations ~9 MB, geo ~6 MB. Exact duplicates: only 2.3 MB.
+Lossless steps (no content or quality change), in order: 1) PNG recompression with oxipng (sample: ~10% of PNG size; Time Magic textures skipped, rule 3); 2) quantise and binary-pack weapon_meshes text; 3) re-encode ogg at the same quality with a better encoder. Lossy steps and removals need the owner's yes (see todo_and_removals.md).
