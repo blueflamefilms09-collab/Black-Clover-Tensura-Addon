@@ -21,3 +21,18 @@ Source card: textures/gui/gacha/cinder_sage.png. Builder: `tools/blockbench/gach
 - The prop mesh is a reference; the in-game staff is the cube version. Loose hair strands read as grey rods from some angles; hem burn detail is limited by pixel resolution.
 - 133 cubes is heavy for an NPC; if too costly, drop the motes/pages first.
 - `gacha_art.py` is loaded without its import-time file writes so no existing asset is touched. Nothing wired into the game.
+
+---
+# ART-1 redo (v3) - owner feedback: plain arms OK, Iron's Spells mage armour, staff from existing staffs + Iron's
+Files: `tools/blockbench/gacha_new/cinder_sage_v3.py` -> `tools/blockbench/gacha/cinder_sage_v3.bbmodel`; weapon `tools/blender/gacha_cinder_sage_art1.py` -> `prop_blender.png` + `tools/blender/out/gacha_cinder_sage_art1.glb`. Previews `art1_{front,three,back}_{armour,nude}.png`, `art1_overview.png`. v1/v2 untouched (rule 2).
+- Followers stay human: real 64x64 Minecraft player skin (white hair + beard, amber eyes, grey brow) on player-proportion cubes (new `gacha_art1.skin64/player_parts`), plain blocky arms (open palm built from 5 small cubes only on the thrown-out hand).
+- Armour (Iron's Spells rules from docs/research/irons/breakdown.md): one loud silhouette (deep hood with red lining and a drooping peak), layered shells (hood, coat shell, long skirt with open slit showing a grey-violet inner robe, back skirt, sleeve shells), tiny palette (charcoal + crimson + ONE metal, gold), ragged ember hems (yellow > orange > red), gold-edged pauldrons, belt with lantern + book + tassel, red back-cape with ember hem. Nude render = player skin in his red undershirt.
+- Signature pose (from the card): stands calm, right hand on the staff, LEFT ARM THROWN OUT forward-left with an open palm.
+- Staff (Iron's staff rule: thin shaft + ONE ornamented head): gnarled black wood in three bent segments, knots, a twig, red grip, gold ring, six hooked prongs round an ember core. The in-model staff is cubes; the hero version is the Blender mesh (shaft curve, hooked prongs, glowing core + ring cracks, orbiting burning pages).
+
+## Weapon: EMBERWAKE STAFF
+1. **Burning Page** - flicks a page from the orbiting set; it flies as a homing flame card and bursts into an ember cloud.
+2. **Cinder Veil** - the hem of his coat flares, leaving a drifting curtain of ash and embers that blocks projectiles and hides him for a moment.
+3. **Last Library** - calls up a short wall of burning bookshelves in front of him; enemies touching it are ignited and slowed.
+VFX (description only): idle - six prongs breathe the orb between amber and white-gold, loose pages orbit slowly shedding sparks; cast - the orb contracts to a pinpoint, the world dims for two beats, then releases a shock-ring of sparks with 4 frames of hit-stop; ash trails hang in the air and glow orange when passing the staff head; shelves rise with a grinding wooden sound and shower burning paper confetti.
+Honest limits: .bbmodel is script-written (rule-15 fallback); arms are single cubes (no elbow); staff head in the cube model is a simplified version of the Blender hero.

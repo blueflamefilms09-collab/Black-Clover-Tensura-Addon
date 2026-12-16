@@ -23,7 +23,7 @@ def scene(bg=(14, 14, 20), key=4.0, rim=(1.0, .75, .5), samples=48, size=(900, 9
     light("AREA", (-4, -6, 6), (55, 0, -30), 380 * key / 4, (1, .93, .85), 5)          # warm key
     light("AREA", (6, 3, 3), (70, 0, 120), 260, rim, 4)                                  # coloured rim
     light("AREA", (0, 6, 4), (120, 0, 180), 160, (.6, .7, 1), 5)                        # cool back fill
-    sc.render.resolution_x, sc.render.resolution_y = size; sc.render.film_transparent = False
+    sc.render.resolution_x, sc.render.resolution_y = size; sc.render.film_transparent = False; sc.view_settings.view_transform = "Standard"
     try: sc.cycles.use_denoising = True
     except Exception: pass
     return sc
