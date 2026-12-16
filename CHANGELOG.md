@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.37.0: searchable wiki with a flip-through book reader
+
+NEW (owner request): the Multiverse Wiki book now opens a search screen: a search box, a live result list (title hits first, every typed word must match, undiscovered entries never show) and a vanilla-style book that shows the picked entry as pages (arrows, mouse wheel, or the left/right keys; Enter opens the first result, up/down walk the list). It searches every Codex data section (Wiki, Rules, Lore, ...) and the magic attributes. Setting `visual.wikiSearch` (client, default on); off = the old Codex Wiki tab.
+NEW (test way in, rule 23): client command `/wikisearch [words]` opens the screen with the words typed in, whatever the setting says. NEW (rule 24): advancement "Ask the Archive" (Start tab) for holding the wiki book.
+REPLACED: nothing. KEPT: the Codex Wiki tab and the Multiverse menu entry (unchanged), all 51 wiki chapters.
+COST: client only, no packets, no server work. One pass over about 100 short entries per typed character, at most 60 results kept, only the visible rows and one page drawn per frame.
+TESTS: `WikiSearchTest` (ranking, all-words match, empty query, wrapping and paging).
+CAVEATS: not seen in a game (no client screenshot yet). Skills of the Tensura registry are searchable only through their wiki chapters, not as separate entries; the regenerate script `tools/quests/gen_advancements.py` deletes hand-added advancement files, so the new advancement was added by hand and in the spec, and the generator was not re-run.
+
 ## 6.36.0: devil contract offers you can keep (double contracts), /multiverse rules, rule 23
 
 NEW (owner request): when a devil calls a player it now leaves a Contract Offer, a written book that stays an hour, instead of a 30 second chat window. Every 20 minutes a chat line says "You have a contract available from X ... Would you like to accept it?" with [Open] and [Decline]. Right-click the book, press [Open] or type `/devil offer` to hear the offer and read the terms (the usual signing screen); `/devil offer decline` drops it. Players who already have a devil are called too (double contract) when their capacity allows it. The offer survives logout and is dropped when signed, declined, expired or the devil is taken.

@@ -21093,5 +21093,11 @@
   "anime_multiverse.skill.msg.adept.off": "The Wavecaller Adept's skills are switched off on this server.",
   "anime_multiverse.skill.msg.pearl_ward.cooldown": "Pearl Ward is on cooldown.",
   "anime_multiverse.skill.msg.tidecaller.cooldown": "%s is on cooldown.",
-  "anime_multiverse.skill.msg.tidecaller.nofoe": "No foe in sight for the pearls."
+  "anime_multiverse.skill.msg.tidecaller.nofoe": "No foe in sight for the pearls.",
+  "anime_multiverse.wiki.title": "Multiverse Wiki",
+  "anime_multiverse.wiki.search": "Search the wiki",
+  "anime_multiverse.wiki.search.hint": "Search the wiki...",
+  "anime_multiverse.wiki.none": "Nothing found.",
+  "advancement.anime_multiverse.start.wiki_book.title": "Ask the Archive",
+  "advancement.anime_multiverse.start.wiki_book.desc": "\"Everything is written down somewhere.\" Hold the Multiverse Wiki and search it."
 }

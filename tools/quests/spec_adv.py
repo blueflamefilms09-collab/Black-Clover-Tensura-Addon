@@ -56,6 +56,8 @@ add(st + "open_book", st + "first_grimoire", "Open the Cover", "Open your grimoi
 add(st + "ceremony", st + "first_grimoire", "The Acceptance Ceremony",
     "Take part in the Grimoire Acceptance Ceremony and let a grimoire choose you.",
     "anime_multiverse:grimoire_altar", ev("ceremony.completed"), frame="goal", xp=30)
+add(st + "wiki_book", st + "first_grimoire", "Ask the Archive", "\"Everything is written down somewhere.\" Hold the Multiverse Wiki and search it.",
+    "anime_multiverse:multiverse_wiki", have("anime_multiverse:multiverse_wiki"), xp=5)
 add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
     "Answer every question of the Tower Wizard and learn which magic is born in you.",
     "minecraft:enchanted_book", ev("wizard.questionnaire"), xp=15)
