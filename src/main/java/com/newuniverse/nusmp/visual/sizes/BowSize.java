@@ -51,7 +51,8 @@ public final class BowSize {
             Map.entry("arashs_stella_bow", Tier.RELIC), Map.entry("silver_eagles_galewing_bow", Tier.RELIC), Map.entry("starforged_aeon_bow", Tier.RELIC),
             Map.entry("thornmothers_briar_bow", Tier.RELIC), Map.entry("black_sword_greed_bow", Tier.RELIC),
             Map.entry("divine_mercy", Tier.RELIC), Map.entry("the_dragons_spirit", Tier.RELIC), Map.entry("the_reaver", Tier.RELIC),
-            Map.entry("embrasure", Tier.RELIC), Map.entry("spirit_of_boreas", Tier.RELIC));
+            Map.entry("embrasure", Tier.RELIC), Map.entry("spirit_of_boreas", Tier.RELIC),
+            Map.entry("veilbow", Tier.RELIC));      // ART-2 phase 4: the Veil Empress's bow
 
     private static volatile boolean big = true;
     private static volatile float scale = 1f;

@@ -82,6 +82,8 @@ def export(npc):
     for mi, vs, n in quads:
         pts = [((v[0] - xc) * k, (v[2] - zmin) * k, -(v[1] - yc) * k) for v in vs]      # mesh space: y along the weapon, z toward the viewer
         nn = (n[0], n[2], -n[1])
+        if npc == 'veil_empress':                          # a bow belly must face up-left like vanilla's (BowDisplayGuardTest): turn it half a turn about its limb axis
+            pts = [(-p[0], p[1], -p[2]) for p in pts]; nn = (-nn[0], nn[1], -nn[2])
         ax = max(range(3), key=lambda a: abs((n[0], n[1], n[2])[a]))
         def proj(v):
             return ((v[1], v[2]), (v[0], v[2]), (v[0], v[1]))[ax]
