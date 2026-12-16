@@ -1,10 +1,13 @@
-[16:01:09] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: learned ultimate false, unique false, has the Gift false, stage Unique: the Gift, still clumsy
-[16:01:09] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: spawned stonehide
-[16:01:09] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: spawned cinder_sage
-[16:01:09] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: spawned war_doll
-[16:01:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower stonehide holds: monolith_stance canyon_heart(toggled on)
-[16:01:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower stonehide casts Club Quake -> false
-[16:01:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower cinder_sage holds: smoulder_ward hearth_keeper(toggled on) kindled_wisdom(toggled on)
-[16:01:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower cinder_sage casts Falling Sparks -> false
-[16:01:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower war_doll holds: halo_blade_orbit wing_lattice(toggled on) seraphic_arsenal(toggled on) seraph_protocol(toggled on)
-[16:01:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower war_doll casts Cathedral Light -> false
+[19:34:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: learned ultimate false, unique false, has the Gift false, stage Unique: the Gift, still clumsy
+[19:34:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: spawned stonehide
+[19:34:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: spawned cinder_sage
+[19:34:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: spawned war_doll
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower stonehide alive false, removed true, reason KILLED, at 2,-2
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower stonehide holds: monolith_stance canyon_heart(toggled on)
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower stonehide casts Club Quake -> false
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower cinder_sage alive false, removed true, reason KILLED, at 9,-2
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower cinder_sage holds: smoulder_ward hearth_keeper(toggled on) kindled_wisdom(toggled on)
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower cinder_sage casts Falling Sparks -> false
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower war_doll alive false, removed true, reason KILLED, at 6,-5
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower war_doll holds: halo_blade_orbit wing_lattice(toggled on) seraphic_arsenal(toggled on) seraph_protocol(toggled on)
+[19:34:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] follower war_doll casts Cathedral Light -> false
