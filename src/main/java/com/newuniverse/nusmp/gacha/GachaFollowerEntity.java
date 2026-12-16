@@ -85,8 +85,30 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
             setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
         }
+        holdGachaWeapon(c.id());                  // ART-2 phase 4: the UR / SUR followers hold their own Blender weapon
         if (v2) KitFollower.learnRank(this, tier);
         KitFollower.learn(this);                                                                  // follower kits: it holds its own skills, passives toggled on (docs/gacha/follower_kits.md)
+    }
+
+    /** ART-2 phase 4: the weapon each UR / SUR follower holds (server side, a "fake" item: shown, never takeable). The Winterfang holds its dagger in both hands. */
+    private void holdGachaWeapon(String id) {
+        net.minecraft.world.item.Item main = switch (id) {
+            case "ember_archmage" -> com.newuniverse.nusmp.item.NUItems.EMBERWAKE_STAFF.get();
+            case "winterfang" -> com.newuniverse.nusmp.item.NUItems.RIMEFANG_DAGGER.get();
+            case "hollow_star" -> com.newuniverse.nusmp.item.NUItems.STARLESS_ORRERY.get();
+            case "last_bulwark" -> com.newuniverse.nusmp.item.NUItems.BASTION_AEGIS.get();
+            case "crimson_sovereign" -> com.newuniverse.nusmp.item.NUItems.SANGUINE_REGALIA.get();
+            case "veil_empress" -> com.newuniverse.nusmp.item.NUItems.VEILBOW.get();
+            case "fenrir" -> com.newuniverse.nusmp.item.NUItems.BROKENBOND.get();
+            default -> null;
+        };
+        if (main == null) return;
+        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(main));
+        setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+        if (id.equals("winterfang")) {
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(main));
+            setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
+        }
     }
 
     @Override protected void registerGoals() { goalSelector.addGoal(1, new Brain()); }

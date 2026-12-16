@@ -98,6 +98,14 @@ public final class NUItems {
     public static final DeferredItem<WavecallerStaffItem> WAVECALLER_STAFF = ITEMS.register("wavecaller_staff", WavecallerStaffItem::new);   // 6.13.0: the Wavecaller Adept's staff
     public static final DeferredItem<MoonbladeItem> WANING_MOONBLADE = ITEMS.register("waning_moonblade", () -> new MoonbladeItem("waning_moonblade", 8.0, -2.0f));   // 6.21.0: Moonblade Dancer's off-hand blade
     public static final DeferredItem<MoonbladeItem> WAXING_MOONBLADE = ITEMS.register("waxing_moonblade", () -> new MoonbladeItem("waxing_moonblade", 9.0, -2.2f));   // 6.21.0: Moonblade Dancer's main blade
+    // ART-2 (wiring phase 4): the seven Blender weapons of the UR / SUR Gacha followers (docs/owner/art/weapons, tools/blender/gacha_weapons_export.py)
+    public static final DeferredItem<GachaWeaponItem> EMBERWAKE_STAFF = ITEMS.register("emberwake_staff", () -> new GachaWeaponItem("emberwake_staff", 9.0, -2.7f, net.minecraft.ChatFormatting.GOLD));
+    public static final DeferredItem<GachaWeaponItem> RIMEFANG_DAGGER = ITEMS.register("rimefang_dagger", () -> new GachaWeaponItem("rimefang_dagger", 6.0, -1.6f, net.minecraft.ChatFormatting.AQUA));
+    public static final DeferredItem<GachaWeaponItem> STARLESS_ORRERY = ITEMS.register("starless_orrery", () -> new GachaWeaponItem("starless_orrery", 10.0, -2.7f, net.minecraft.ChatFormatting.LIGHT_PURPLE));
+    public static final DeferredItem<GachaWeaponItem> SANGUINE_REGALIA = ITEMS.register("sanguine_regalia", () -> new GachaWeaponItem("sanguine_regalia", 11.0, -2.4f, net.minecraft.ChatFormatting.RED));
+    public static final DeferredItem<GachaWeaponItem> BROKENBOND = ITEMS.register("brokenbond", () -> new GachaWeaponItem("brokenbond", 10.0, -2.6f, net.minecraft.ChatFormatting.AQUA));
+    public static final DeferredItem<GachaBowItem> VEILBOW = ITEMS.register("veilbow", () -> new GachaBowItem(new Item.Properties().durability(900).rarity(net.minecraft.world.item.Rarity.EPIC)));
+    public static final DeferredItem<GachaShieldItem> BASTION_AEGIS = ITEMS.register("bastion_aegis", () -> new GachaShieldItem(new Item.Properties().durability(1200).rarity(net.minecraft.world.item.Rarity.EPIC)));
     public static final DeferredItem<MagicToolBow> MAGIC_TOOL_BOW = ITEMS.register("magic_tool_bow",
             () -> new MagicToolBow(new Item.Properties().durability(500)));
 
@@ -164,7 +172,8 @@ public final class NUItems {
         for (RobeSet s : SETS) { l.add(s.hood()); l.add(s.chest()); l.add(s.legs()); l.add(s.boots()); }
         l.addAll(List.of(DEMON_SLASHER_KATANA, MIASMA_KATANA, SPELL_FORGED_RAPIER, SEVERING_GREATSWORD, DEMON_SLAYER, DEMON_DWELLER, DEMON_DESTROYER, LICHT_DWELLER, LICHT_DESTROYER, RIMEHEART_RUNEBLADE, ELSDOCIA));
         l.addAll(List.of(COMMUNICATION_DEVICE, RUNE_STONE, SPIRIT_CHARM, BOND_THREAD, FORTUNE_DIE,
-                GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE));
+                GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE,
+                EMBERWAKE_STAFF, RIMEFANG_DAGGER, STARLESS_ORRERY, SANGUINE_REGALIA, BROKENBOND, VEILBOW, BASTION_AEGIS));
         l.addAll(List.of(PAINT_BRUSH, PAINT_PALETTE));                                          // 0.44
         l.addAll(List.of(LAST_WORD, SHROUD_OF_MARGINS, CIRCLET_OF_THOUGHT, HEART_OF_WORDS));    // 0.52
         l.addAll(List.of(QUICKLINGS_IVY, MAGEBANE_LONGSWORD, PRISM_BLADE, THUNDERCLEAVE, BLOODBOUND_KATANA, PERMAFROST_SABRE, CYCLONE_RAPIER, GALE_FEATHER));   // 0.100

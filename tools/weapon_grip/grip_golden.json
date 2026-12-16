@@ -151,6 +151,14 @@
   "y": 17.0,
   "z": 0.0
  },
+ "bastion_aegis": {
+  "class": "shield",
+  "fraction": 0.5,
+  "source": "class",
+  "x": -10.0,
+  "y": 101.0,
+  "z": 16.75
+ },
  "beast_will_core": {
   "class": "handitem",
   "fraction": 0.5,
@@ -422,6 +430,14 @@
   "x": 0.0,
   "y": 3.72,
   "z": 0.08
+ },
+ "brokenbond": {
+  "class": "whip",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": -22.896,
+  "y": 32.179,
+  "z": 0.0
  },
  "brooch_pin": {
   "class": "dagger",
@@ -1702,6 +1718,14 @@
   "x": 0.0,
   "y": -13.008,
   "z": 0.0
+ },
+ "emberwake_staff": {
+  "class": "staff",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": -6.968,
+  "y": 44.124,
+  "z": -9.832
  },
  "embrasure": {
   "class": "bow",
@@ -3207,6 +3231,14 @@
   "y": 101.107,
   "z": 0.0
  },
+ "rimefang_dagger": {
+  "class": "dagger",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": -0.238,
+  "y": 18.54,
+  "z": -0.5
+ },
  "rimeheart_greatblade": {
   "class": "greatsword",
   "fraction": 0.152,
@@ -3245,6 +3277,14 @@
   "source": "directive",
   "x": 0.0,
   "y": 40.054,
+  "z": 0.0
+ },
+ "sanguine_regalia": {
+  "class": "longsword",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": 0.0,
+  "y": 39.06,
   "z": 0.0
  },
  "sanguine_wardens_cleaver": {
@@ -3566,6 +3606,14 @@
   "x": -0.75,
   "y": 0.0,
   "z": 1.122
+ },
+ "starless_orrery": {
+  "class": "staff",
+  "fraction": 0.12,
+  "source": "directive",
+  "x": -5.92,
+  "y": 41.232,
+  "z": 0.0
  },
  "starlight_whip": {
   "class": "whip",
@@ -6150,6 +6198,14 @@
   "x": 0.0,
   "y": 7.039,
   "z": 0.0
+ },
+ "veilbow": {
+  "class": "bow",
+  "fraction": 0.5,
+  "source": "class",
+  "x": 0.59,
+  "y": 148.53,
+  "z": 0.586
  },
  "viola_of_moonlit_spirits": {
   "class": "handitem",

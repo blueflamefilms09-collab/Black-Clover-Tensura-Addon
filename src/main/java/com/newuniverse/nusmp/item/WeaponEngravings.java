@@ -51,6 +51,13 @@ public final class WeaponEngravings {
             Map.entry("wavecaller_staff", List.of(e("elemental_boost", 2), e("magic_weapon", 1), e("magicule_absorption", 1), e("swift", 1))),   // 6.13.0: a tide-bound casting staff
             Map.entry("waning_moonblade", List.of(e("severance", 1), e("magic_interference", 1), e("swift", 1))),   // 6.21.0: the dimming blade
             Map.entry("waxing_moonblade", List.of(e("holy_weapon", 1), e("barrier_piercing", 1), e("swift", 1))),   // 6.21.0: the brightening blade
+            Map.entry("emberwake_staff", List.of(e("magic_interference", 1), e("severance", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            Map.entry("rimefang_dagger", List.of(e("severance", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            Map.entry("starless_orrery", List.of(e("magic_interference", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            Map.entry("bastion_aegis", List.of(e("magic_interference", 1), e("severance", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            Map.entry("sanguine_regalia", List.of(e("severance", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            Map.entry("veilbow", List.of(e("magic_interference", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            Map.entry("brokenbond", List.of(e("severance", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
             Map.entry("magic_tool_sword", List.of(e("magic_weapon", 1))),                                   // mana-forged tools
             Map.entry("magic_tool_spear", List.of(e("magic_weapon", 1))),
             Map.entry("magic_tool_bow", List.of(e("magic_weapon", 1))),

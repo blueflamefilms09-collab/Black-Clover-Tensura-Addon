@@ -56,6 +56,13 @@ public final class WeaponGrades {
         e("wavecaller_staff", 2, "staff");
         e("waning_moonblade", 2, "shortsword");
         e("waxing_moonblade", 2, "longsword");
+        e("emberwake_staff", 3, "staff");
+        e("rimefang_dagger", 3, "dagger");
+        e("starless_orrery", 3, "staff");
+        e("bastion_aegis", 3, "shield");
+        e("sanguine_regalia", 3, "longsword");
+        e("veilbow", 3, "bow");
+        e("brokenbond", 3, "whip");
         // hero weapons (HeroKind.id()): the four Holy Weapons are Legend, the Seven Star Weapons Unique, the Vassal Weapons Rare
         e("legendary_shield", 4, "shield");
         e("legendary_sword", 4, "longsword");
