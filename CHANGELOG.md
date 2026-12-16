@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.49.1: follower rank skills are always toggled on
+
+FIXED (owner): the Tensura resistance / nullification / regeneration skills a Gacha follower holds (6.49.0) are now switched on when it is summoned, like its kit passives. A skill that cannot be toggled stays as it is. COST: once per summon. CAVEATS: not seen in a game.
+
 ## 6.49.0: Gacha followers get Tensura-sized stats, resistances and their skills
 
 REPLACED (server setting `followerStatsV2`, default on; off = the old numbers): a follower's EP was the card level x 1000 clamped to half of YOUR EP and its health a slow logarithm (about 146 for a Void Fletcher). Now the EP is the full card level x 1000 (Wavecaller Adept 100,000; Void Fletcher 1,500,000, above Shizu and a Demon Lord; SUR cards 9,999,000), health is 50 x sqrt(1 + EP/1000) up to Minecraft's own cap of 1024 (Adept about 500, Void Fletcher and above 1024), damage 4 x sqrt(1 + EP/1000), armour 12/16/20/25/30, toughness 8..20 and knockback resistance 0.5..1.0 by rank (SR..SUR).

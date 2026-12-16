@@ -70,7 +70,7 @@ final class KitFollower {
         try {
             Skills skills = SkillAPI.getSkillsFrom(f);
             if (skills == null) return;
-            for (String id : FollowerStatRules.skills(tier)) learnId(skills, ResourceLocation.fromNamespaceAndPath("tensura", id), false);
+            for (String id : FollowerStatRules.skills(tier)) learnId(skills, ResourceLocation.fromNamespaceAndPath("tensura", id), true);                // passives are always on (owner)
             for (String id : FollowerStatRules.ownSkills(f.cardInfo().id())) learnId(skills, ResourceLocation.fromNamespaceAndPath("anime_multiverse", id), false);
             skills.markDirty();
         } catch (RuntimeException | LinkageError ignored) {
@@ -82,7 +82,9 @@ final class KitFollower {
         ManasSkill sk = SkillAPI.getSkillRegistry().get(id);
         if (sk == null) return;
         if (skills.getSkill(id).isEmpty()) skills.learnSkill(sk.createDefaultInstance());
-        if (toggle) skills.getSkill(id).ifPresent(inst -> { inst.setToggled(true); inst.markDirty(); });
+        if (toggle) skills.getSkill(id).ifPresent(inst -> {
+            try { inst.setToggled(true); inst.markDirty(); } catch (RuntimeException ignored) { /* a skill that cannot be toggled stays as it is */ }
+        });
     }
 
     /** One pass of every passive row of the kit on the follower (call once every {@link KitRules#PASSIVE_PERIOD} ticks). */
