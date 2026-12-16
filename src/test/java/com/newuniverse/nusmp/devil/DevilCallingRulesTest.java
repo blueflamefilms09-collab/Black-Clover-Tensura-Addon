@@ -49,4 +49,27 @@ class DevilCallingRulesTest {
             assertTrue(k >= 0 && k < n);
         }
     }
+
+    @org.junit.jupiter.api.Test
+    void heldOfferLastsAnHourAndRemindsEveryTwentyMinutes() {
+        long m = 1200L, at = 1000;
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.heldExpired(at, at + 59 * m));
+        org.junit.jupiter.api.Assertions.assertTrue(DevilCallingRules.heldExpired(at, at + 60 * m));
+        org.junit.jupiter.api.Assertions.assertTrue(DevilCallingRules.heldExpired(0, at), "nothing held counts as expired");
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.heldExpired(at, at - 5), "a clock that went back is not expired");
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.remindDue(at, at + 19 * m));
+        org.junit.jupiter.api.Assertions.assertTrue(DevilCallingRules.remindDue(at, at + 20 * m));
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.remindDue(0, at + 100 * m));
+        org.junit.jupiter.api.Assertions.assertEquals(60, DevilCallingRules.minutesLeft(at, at));
+        org.junit.jupiter.api.Assertions.assertEquals(1, DevilCallingRules.minutesLeft(at, at + 59 * m));
+        org.junit.jupiter.api.Assertions.assertEquals(0, DevilCallingRules.minutesLeft(at, at + 90 * m));
+    }
+
+    @org.junit.jupiter.api.Test
+    void aPlayerWithADevilMayHoldAnOfferButNotTwo() {
+        org.junit.jupiter.api.Assertions.assertTrue(DevilCallingRules.eligibleToHold(true, false, false, false, false));
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.eligibleToHold(true, false, false, false, true));
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.eligibleToHold(true, false, true, false, false));
+        org.junit.jupiter.api.Assertions.assertFalse(DevilCallingRules.eligibleToHold(false, false, false, false, false));
+    }
 }

@@ -26,7 +26,8 @@ public final class ShishouBorrowTable {
     private ShishouBorrowTable() {}
 
     public static final String RESOURCE = "/data/anime_multiverse/shishou/borrowed_skills.json";
-    public static final int MAX = 64;
+    /** The most entries (7.x: 256, was 64): the learned set is four 64-bit words; idx 0..63 are word 0 exactly as saved before. */
+    public static final int MAX = 256, WORDS = 4;
     public static final int MANA_MAX = 200, COOLDOWN_MIN = 20, COOLDOWN_MAX = 6000, HOLD_MAX = 40, LEVEL_MAX = ShishouLevels.MAX_LEVEL;
     /** The sources: the mod a skill belongs to (a switch each in the server config). */
     public static final String TENSURA = "tensura", NIGHTMARES = "nightmares", MYSTICISM = "mysticism", MULTIVERSE = "multiverse";
@@ -49,7 +50,7 @@ public final class ShishouBorrowTable {
     /** Parses the table; an entry with a bad field is skipped (never the whole table), the list is cut at {@link #MAX}, the order of the file is kept. */
     public static List<Entry> parse(String json) {
         List<Entry> out = new ArrayList<>();
-        long used = 0L;
+        java.util.BitSet used = new java.util.BitSet(MAX);
         JsonElement root;
         try {
             root = JsonParser.parseString(json);
@@ -60,8 +61,8 @@ public final class ShishouBorrowTable {
         for (JsonElement e : root.getAsJsonObject().getAsJsonArray("skills")) {
             if (out.size() >= MAX || !e.isJsonObject()) continue;
             Entry en = entry(e.getAsJsonObject());
-            if (en == null || (used >> en.idx() & 1L) != 0L) continue;
-            used |= 1L << en.idx();
+            if (en == null || used.get(en.idx())) continue;
+            used.set(en.idx());
             out.add(en);
         }
         return out;
@@ -119,19 +120,35 @@ public final class ShishouBorrowTable {
 
     // ---------------------------------------------------------------- availability and learning
     /** Is the entry open for a sword of this level with these learned bits? By leveling (level above 0) or because Skill Eater took it. */
-    public static boolean available(Entry e, int swordLevel, long mask) {
-        return e.level() > 0 && swordLevel >= e.level() || (mask >> e.idx() & 1L) != 0L;
+    public static boolean available(Entry e, int swordLevel, long mask) { return available(e, swordLevel, new long[]{mask, 0L, 0L, 0L}); }
+
+    /** The same with the full learned set (four words, bit idx % 64 of word idx / 64). */
+    public static boolean available(Entry e, int swordLevel, long[] mask) {
+        return e.level() > 0 && swordLevel >= e.level() || has(mask, e.idx());
+    }
+
+    public static boolean has(long[] mask, int idx) { return idx >= 0 && idx < MAX && mask != null && (idx >> 6) < mask.length && (mask[idx >> 6] >>> (idx & 63) & 1L) != 0L; }
+
+    /** Sets a bit; false when it was already set. */
+    public static boolean set(long[] mask, int idx) {
+        if (idx < 0 || idx >= MAX || mask == null || (idx >> 6) >= mask.length || has(mask, idx)) return false;
+        mask[idx >> 6] |= 1L << (idx & 63);
+        return true;
     }
 
     /** The entries that are open, in table order. */
-    public static List<Entry> availableList(List<Entry> all, int swordLevel, long mask) {
+    public static List<Entry> availableList(List<Entry> all, int swordLevel, long mask) { return availableList(all, swordLevel, new long[]{mask, 0L, 0L, 0L}); }
+
+    public static List<Entry> availableList(List<Entry> all, int swordLevel, long[] mask) {
         List<Entry> out = new ArrayList<>();
         for (Entry e : all) if (available(e, swordLevel, mask)) out.add(e);
         return out;
     }
 
     /** The first entry that Skill Eater may take from a creature of this type id (a part of its path matches a word, the entry is not open yet); null when none. {@code path} is the id without the namespace. */
-    public static Entry stealMatch(List<Entry> all, String typeId, int swordLevel, long mask) {
+    public static Entry stealMatch(List<Entry> all, String typeId, int swordLevel, long mask) { return stealMatch(all, typeId, swordLevel, new long[]{mask, 0L, 0L, 0L}); }
+
+    public static Entry stealMatch(List<Entry> all, String typeId, int swordLevel, long[] mask) {
         if (typeId == null) return null;
         String id = typeId.toLowerCase(Locale.ROOT);
         String path = id.substring(id.indexOf(':') + 1);
@@ -149,10 +166,16 @@ public final class ShishouBorrowTable {
     }
 
     /** The mask bit of an entry. */
-    public static long bit(Entry e) { return 1L << e.idx(); }
+    /** An entry that only a skill crystal can teach (7.x): its steal word is the marker, no creature id contains it. */
+    public static boolean crystalOnly(Entry e) { return e != null && e.steal().contains("crystalonly"); }
+
+    /** The bit of an entry inside its word (idx 0..63: the old mask bit). */
+    public static long bit(Entry e) { return 1L << (e.idx() & 63); }
 
     /** The entry after {@code cur} among the open ones (wraps); the first when {@code cur} is -1 or no longer open; null when none is open. */
-    public static Entry cycle(List<Entry> all, int curIdx, int swordLevel, long mask) {
+    public static Entry cycle(List<Entry> all, int curIdx, int swordLevel, long mask) { return cycle(all, curIdx, swordLevel, new long[]{mask, 0L, 0L, 0L}); }
+
+    public static Entry cycle(List<Entry> all, int curIdx, int swordLevel, long[] mask) {
         List<Entry> a = availableList(all, swordLevel, mask);
         if (a.isEmpty()) return null;
         int at = -1;
@@ -161,7 +184,9 @@ public final class ShishouBorrowTable {
     }
 
     /** The picked entry when it is still open, else the first open one; null when none is open. */
-    public static Entry current(List<Entry> all, int pickIdx, int swordLevel, long mask) {
+    public static Entry current(List<Entry> all, int pickIdx, int swordLevel, long mask) { return current(all, pickIdx, swordLevel, new long[]{mask, 0L, 0L, 0L}); }
+
+    public static Entry current(List<Entry> all, int pickIdx, int swordLevel, long[] mask) {
         List<Entry> a = availableList(all, swordLevel, mask);
         if (a.isEmpty()) return null;
         for (Entry e : a) if (e.idx() == pickIdx) return e;

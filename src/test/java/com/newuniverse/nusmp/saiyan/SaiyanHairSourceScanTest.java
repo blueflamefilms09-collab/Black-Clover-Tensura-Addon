@@ -85,7 +85,7 @@ class SaiyanHairSourceScanTest {
             assertFalse(b.contains("ResourceLocation"), sig + " builds no location per frame (the texture is a static final)");
         }
         assertTrue(m.contains("LayerDefinition.create(") && m.contains("bakeRoot()") && m.contains("head.translateAndRotate("), "baked once per shape, drawn on the head part");
-        assertTrue(m.contains("StrandHair.swayX(") && m.contains("StrandHair.swayZ("), "the joints sway through the pure formulas");
+        assertTrue((m.contains("StrandHair.swayX(") || m.contains("HairFlow.x(")) && (m.contains("StrandHair.swayZ(") || m.contains("HairFlow.z(")), "the joints sway through the pure formulas");
         String d = read(MAIN + "client/aura/SaiyanHairDraw.java");
         assertTrue(d.contains("SaiyanLookClientConfig.strandHair()") && d.contains("StrandHairModel.draw(") && d.contains("wantHair && !strands"), "strands behind saiyan.strandHair, the Blender mesh hair kept for false");
         assertTrue(d.contains("StrandHairModel.reset()"), "the baked trees are dropped with the renderers");

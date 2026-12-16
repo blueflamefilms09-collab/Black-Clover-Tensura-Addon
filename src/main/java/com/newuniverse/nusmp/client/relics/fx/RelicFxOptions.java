@@ -19,7 +19,7 @@ public final class RelicFxOptions {
     public static final ModConfigSpec.BooleanValue ROBE_ANIME_BARE;
     public static final ModConfigSpec.BooleanValue HAND_MODELS;
     public static final ModConfigSpec.BooleanValue SHOW_WORN;
-    public static final ModConfigSpec.BooleanValue CONTACT_FIT;
+    public static final ModConfigSpec.BooleanValue CONTACT_FIT, FIT_V2;
     public static final ModConfigSpec.ConfigValue<String> MODEL_DETAIL;
     public static final ModConfigSpec.BooleanValue CLASSIC_WORN;
 
@@ -51,6 +51,9 @@ public final class RelicFxOptions {
         CONTACT_FIT = b.comment("3.9.0: the smaller body fit of worn relics scales every model about its own middle instead of about the joint of its body part, so boots stay on the soles, gloves on the hands "
                         + "and a hem on the hips. Off = the 3.8 placement (models shrink toward the hip, shoulder or neck).")
                 .define("contactFit", true);
+        FIT_V2 = b.comment("6.47.0: worn relics fit the body (guide 08): arms and legs are scaled 0.94 instead of 0.85, the body keeps its size, gloves, bracers, hats, greaves and boots are wrapped round the corners of the body part "
+                        + "so no skin or sleeve shows through. Off = the 6.46 fit. Takes effect when the resources reload (F3+T) or the world is entered again.")
+                .define("fitV2", true);
         MODEL_DETAIL = b.comment("3.9.0: 'x3' = relics that have a blocky detailed model (relic_worn_x3) wear it when you are near and one of the nearest four wearers; 'classic' = always the 3.8 models. "
                         + "Capes, cloaks and mantles are never changed.")
                 .define("modelDetail", "x3", o -> o instanceof String s && (s.equals("x3") || s.equals("classic")));
@@ -89,6 +92,9 @@ public final class RelicFxOptions {
 
     /** True (default) when worn models are scaled about their own middle so they stay in contact with the body ({@code relicfx.contactFit}). */
     public static boolean contactFit() { return get(CONTACT_FIT); }
+
+    /** True (default) for the 6.47.0 fit of worn relics ({@code relicfx.fitV2}). */
+    public static boolean fitV2() { return get(FIT_V2); }
 
     /** True (default) when relics with a blocky detailed model wear it near the camera ({@code relicfx.modelDetail} = x3). */
     public static boolean detailX3() {

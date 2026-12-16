@@ -90,7 +90,9 @@ final class SaiyanHairDraw {
                 int litLight = h.lit() ? LightTexture.pack(Math.max(LightTexture.block(c.light()), 11), LightTexture.sky(c.light())) : c.light();
                 boolean full = lod == NoelleFormRules.Lod.STANDARD;
                 int a = Math.min(255, (int) (h.glowK() * g * 255f + 0.5f));
-                StrandHairModel.draw(c, SaiyanHair.shapeIndex(h.shape()), full, full && d2 < FULL_D2 * 1.44, RIG.sc, SaiyanHair.loose(h.shape()), litLight, h.tint(), (a << 24) | (h.glow() & 0xFFFFFF));
+                int si = SaiyanHair.shapeIndex(h.shape());
+                com.newuniverse.nusmp.saiyan.HairFlow.Flow flow = full ? HairFlowTracker.flow(c.player(), g < 0.98f ? 1f : 0.25f, k.id().hashCode(), c.partial()) : null;
+                StrandHairModel.draw(c, si, full, full && d2 < FULL_D2 * 1.44, RIG.sc, SaiyanHair.loose(h.shape()), litLight, h.tint(), (a << 24) | (h.glow() & 0xFFFFFF), flow);
             }
             pose.pushPose();
             pose.translate(0f, 1.501f, 0f);

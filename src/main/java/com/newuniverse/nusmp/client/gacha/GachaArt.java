@@ -21,6 +21,16 @@ public final class GachaArt {
     private static final Map<String, ResourceLocation> FACE = new HashMap<>();
     public static final ResourceLocation BACK = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/gacha/card_back.png");
 
+    private static final String[] BACK_KEY = {"card_back", "card_back", "card_back_r", "card_back", "card_back_ssr", "card_back_sssr", "card_back_ur", "card_back_sur", "card_back_ex"};
+    private static final ResourceLocation[] BACKS = new ResourceLocation[BACK_KEY.length];
+
+    /** 6.40.0: the back of a card by rarity ordinal (E N R SR SSR SSSR UR SUR EX): each tier has its own colours; the original blue back stays the SR one. */
+    public static ResourceLocation back(int rarity) {
+        int i = Math.max(0, Math.min(BACK_KEY.length - 1, rarity));
+        if (BACKS[i] == null) BACKS[i] = i == 1 || i == 0 || i == 3 ? BACK : ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/gacha/" + BACK_KEY[i] + ".png");
+        return BACKS[i];
+    }
+
     /** The face of a card, or the shared back when the card has no art. */
     public static ResourceLocation face(String cardId) {
         String k = KEY.get(cardId);

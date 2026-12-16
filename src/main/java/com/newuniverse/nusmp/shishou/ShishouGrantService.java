@@ -40,7 +40,7 @@ public final class ShishouGrantService {
     public static ShishouGrant.Verdict sync(ServerPlayer p) {
         Skills own = skillsOf(p);
         // 6.25.0: the Teacher Ultimate (shishou) was folded into the Shinso System in 6.19.0 and is no longer handed out. The wielder gets the Shinso System (all the sword's modes are in it); a leftover Ultimate is quietly removed (it stays registered so old saves load).
-        if (own != null && own.getSkill(NUSkills.SHISHOU.getId()).isPresent()) own.forgetSkill(NUSkills.SHISHOU.getId(), Component.translatableWithFallback("shishou.skill_msg.merged", "Shishou's abilities now live in the Shinso System.").withStyle(ChatFormatting.GRAY));
+        if (own != null && own.getSkill(NUSkills.SHISHOU.getId()).isPresent()) own.forgetSkill(NUSkills.SHISHOU.getId(), com.newuniverse.nusmp.skill.migration.SkillMigrationNotice.of(com.newuniverse.nusmp.skill.migration.SkillMigrations.byOldId("shishou").orElseThrow()));      // 7.x: the chat notice with hover and click
         if (!ShishouData.bound()) return ShishouGrant.Verdict.KEEP;
         boolean should = ShishouGrant.shouldHave(ShishouConfig.enabled(), true, ShishouData.get().cap().owner(), p.getUUID());   // 6.28.0: the Shinso System is always the wielder's skill (the old grantSkill=false default revoked it every 100 ticks while SystemService gave it back)
         Skills skills = skillsOf(p);
@@ -49,6 +49,7 @@ public final class ShishouGrantService {
         ShishouGrant.Verdict v = ShishouGrant.verdict(should, inst.isPresent());
         if (v == ShishouGrant.Verdict.GRANT) {
             skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.translatableWithFallback("shishou.skill_msg.granted", "Shishou answers: the Unique skill Shinso System is yours.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+            com.newuniverse.nusmp.shishou.system.SystemService.guide(p, false);
         } else if (v == ShishouGrant.Verdict.REVOKE) {
             skills.forgetSkill(NUSkills.SHINSO_SYSTEM.getId(), Component.translatableWithFallback("shishou.skill_msg.revoked", "Shishou is no longer yours: the skill fades.").withStyle(ChatFormatting.GRAY));
         }
@@ -78,6 +79,13 @@ public final class ShishouGrantService {
         return m == null ? null : ShishouModes.current(m, stored(inst, mode), level, learned);
     }
 
+    /** 7.x: the sword item's right click casts the picked mode for the wielder: the same routing as the skill key (needs the Shinso System skill, which every wielder has). */
+    public static void pressFromSword(ServerPlayer p, int modeIndex) {
+        Skills sk = skillsOf(p);
+        if (sk == null) return;
+        sk.getSkill(NUSkills.SHINSO_SYSTEM.getId()).ifPresent(inst -> press(p, inst, modeIndex));
+    }
+
     /** One press of the skill key in {@code modeIndex}. Server side only; the caller is the skill's {@code onPressed}. */
     public static void press(ServerPlayer p, ManasSkillInstance inst, int modeIndex) {
         ShishouModes.Mode m = ShishouModes.byIndex(modeIndex);
@@ -85,6 +93,11 @@ public final class ShishouGrantService {
         ShishouData d = ShishouData.get();
         if (!d.cap().isOwner(p.getUUID())) {                                                  // the sword is no longer theirs: the skill is on its way out
             sync(p);
+            return;
+        }
+        if (!com.newuniverse.nusmp.shishou.system.SystemService.modeUnlocked(p, m.id())) {                                // 7.x: the mode is opened with Evolution points
+            com.newuniverse.nusmp.shishou.system.SystemRules.Node need = com.newuniverse.nusmp.shishou.system.SystemRules.nodeForMode(m.id());
+            p.displayClientMessage(Component.literal("《" + m.english() + " is locked: buy " + need.english + " (" + need.cost + " points) in the System screen.》").withStyle(ChatFormatting.GRAY), true);
             return;
         }
         ShishouRecord rec = d.record();

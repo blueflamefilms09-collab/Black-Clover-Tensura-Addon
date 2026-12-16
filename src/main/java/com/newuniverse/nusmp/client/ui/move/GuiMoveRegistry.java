@@ -156,6 +156,7 @@ public final class GuiMoveRegistry {
         fixed("client/ui/move/GuiMoveScreen.java", "the edit tool, drawn in raw screen pixels");
         fixed("client/ui/GuiScale.java", "the GUI Size framework: its hooks wrap the other GUIs");
         fixed("client/shishou/system/SystemClient.java", "the System Lady screen and story overlay: a centred full-screen window and a cutscene, not a HUD element");
+        fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");
         fixed("client/ui/GuiSizeScreen.java", "the GUI Size settings screen, the tool that sizes things");

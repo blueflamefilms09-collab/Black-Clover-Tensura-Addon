@@ -49,37 +49,39 @@ add("root", None, "Multiverse of Anime",
 
 # ================================================================================================================ start
 st = "start/"
-add(st + "first_grimoire", "root", "A Grimoire of Your Own", "Receive your grimoire, the book that will carry your magic.",
+add(st + "first_grimoire", "root", "A Grimoire of Your Own", "\"A grimoire chooses its master, not the other way round.\" - the Wizard King. Receive your grimoire, the book that will carry your magic.",
     "anime_multiverse:grimoire", ev("grimoire.received"), xp=10)
-add(st + "open_book", st + "first_grimoire", "Open the Cover", "Open your grimoire and read its first pages.",
+add(st + "open_book", st + "first_grimoire", "Open the Cover", "\"Come on, open it! I want to see what is written in there!\" - Asta. Open your grimoire and read its first pages.",
     "anime_multiverse:grimoire_summons", ev("grimoire.opened"), xp=5)
 add(st + "ceremony", st + "first_grimoire", "The Acceptance Ceremony",
-    "Take part in the Grimoire Acceptance Ceremony and let a grimoire choose you.",
+    "\"At fifteen, the grimoire chooses you.\" - the Tower priest. Take part in the Grimoire Acceptance Ceremony and let a grimoire choose you.",
     "anime_multiverse:grimoire_altar", ev("ceremony.completed"), frame="goal", xp=30)
+add(st + "wiki_book", st + "first_grimoire", "Ask the Archive", "\"Everything is written down somewhere.\" - the Archivist. Hold the Multiverse Wiki and search it.",
+    "anime_multiverse:multiverse_wiki", have("anime_multiverse:multiverse_wiki"), xp=5)
 add(st + "questionnaire", st + "first_grimoire", "The Wizard's Questions",
-    "Answer every question of the Tower Wizard and learn which magic is born in you.",
+    "\"Answer honestly, child. The soul cannot be lied to.\" - the Tower Wizard. Answer every question of the Tower Wizard and learn which magic is born in you.",
     "minecraft:enchanted_book", ev("wizard.questionnaire"), xp=15)
-add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "Speak with the wizard of a Grimoire Tower.",
+add(st + "meet_wizard", st + "first_grimoire", "A Word with the Wizard", "\"Ah, a new face. Sit down, sit down, I have questions for you.\" - the Tower Wizard. Speak with the wizard of a Grimoire Tower.",
     "minecraft:book", talk("anime_multiverse:tower_wizard"), xp=5)
-add(st + "first_spell", st + "open_book", "First Spell", "Cast a spell from your grimoire.",
+add(st + "first_spell", st + "open_book", "First Spell", "\"Magic is not in the book. It is in your will.\" - Yuno. Cast a spell from your grimoire.",
     "minecraft:blaze_powder", ev("spell.cast"), xp=10)
-add(st + "mana_use", st + "first_spell", "Spending Mana", "Cast twenty-five spells. Every spell costs mana, and mana refills slowly.",
+add(st + "mana_use", st + "first_spell", "Spending Mana", "\"Mana is a river. Spend it wisely, and it will rise again.\" - Mereoleona. Cast twenty-five spells. Every spell costs mana, and mana refills slowly.",
     "minecraft:lapis_lazuli", ev("spell.cast", 25), xp=10)
-add(st + "casts_50", st + "first_spell", "Practice Makes Perfect", "Cast fifty spells. Mastery comes from successful casts.",
+add(st + "casts_50", st + "first_spell", "Practice Makes Perfect", "\"One more! One more! I am not done yet!\" - Asta. Cast fifty spells. Mastery comes from successful casts.",
     "minecraft:experience_bottle", ev("spell.cast", 50), xp=20)
-add(st + "casts_500", st + "casts_50", "Tireless Caster", "Cast five hundred spells.", "minecraft:nether_star",
+add(st + "casts_500", st + "casts_50", "Tireless Caster", "\"Talent is a seed. Five hundred casts is the rain.\" - Captain Yami. Cast five hundred spells.", "minecraft:nether_star",
     ev("spell.cast", 500), frame="goal", xp=75)
-add(st + "first_page", st + "first_spell", "A New Page", "Unlock a new page of your grimoire through mastery.",
+add(st + "first_page", st + "first_spell", "A New Page", "\"The book has grown with you. Look, a new page.\" - the Wizard King. Unlock a new page of your grimoire through mastery.",
     "minecraft:writable_book", ev("page.unlocked"), xp=10)
-add(st + "pages_5", st + "first_page", "Five Pages Deep", "Unlock five pages.", "minecraft:written_book",
+add(st + "pages_5", st + "first_page", "Five Pages Deep", "\"Five pages, and you still think you are weak?\" - Noelle. Unlock five pages.", "minecraft:written_book",
     ev("page.unlocked", 5), xp=25)
-add(st + "pages_10", st + "pages_5", "A Full Grimoire", "Unlock ten pages: a grimoire that has grown with its master.",
+add(st + "pages_10", st + "pages_5", "A Full Grimoire", "\"A grimoire this thick has seen many battles, and so have you.\" - Julius. Unlock ten pages: a grimoire that has grown with its master.",
     "minecraft:enchanted_book", ev("page.unlocked", 10), frame="goal", xp=60)
-add(st + "mastery", st + "pages_10", "Mastery", "Fill the mastery bar of a grimoire completely.", "minecraft:nether_star",
+add(st + "mastery", st + "pages_10", "Mastery", "\"I surpass my limits right here, right now!\" - Asta. Fill the mastery bar of a grimoire completely.", "minecraft:nether_star",
     ev("mastery.max"), frame="challenge", xp=200)
-add(st + "magic_stone", st + "first_grimoire", "Crystallised Mana", "Pick up a magic stone, the dungeon's currency.",
+add(st + "magic_stone", st + "first_grimoire", "Crystallised Mana", "\"Mana crystals do not lie. Where there are stones, there is a dungeon.\" - a Magic Knight. Pick up a magic stone, the dungeon's currency.",
     "anime_multiverse:magic_stone", have("anime_multiverse:magic_stone"), xp=5)
-add(st + "five_grimoires", st + "first_grimoire", "Collector of Covers", "Receive five grimoires over your journeys.",
+add(st + "five_grimoires", st + "first_grimoire", "Collector of Covers", "\"So many covers, and each one hungry for a new master.\" - the Archivist. Receive five grimoires over your journeys.",
     "minecraft:lectern", ev("grimoire.received", 5), frame="goal", xp=40)
 
 # ================================================================================================================ magic
@@ -208,36 +210,36 @@ add(sp + "unite_all", sp + "special", "Four Forms of the Shadow", "Take all four
 bo = "bosses/"
 BOSSES = [
     # entity path, title, desc, icon, frame, xp, kind ('event' = boss_kill, 'kill' = vanilla kill only is not used)
-    ("dante_zogratis", "Dante, Gravity Incarnate", "Defeat Dante Zogratis, the gravity of the Dark Triad.", "anime_multiverse:dante_gravity_crown", "goal", 150),
-    ("vanica_zogratis", "Vanica, Mistress of Curses", "Defeat Vanica Zogratis, the curse-weaver.", "minecraft:ender_eye", "goal", 150),
-    ("zenon_zogratis", "Zenon, the Spatial Hunter", "Defeat Zenon Zogratis, who walks between the gates.", "anime_multiverse:zenon_spatial_ring", "goal", 150),
-    ("lucius_zogratis", "Lucius, the Final Hour", "Defeat Lucius Zogratis in his arena.", "anime_multiverse:zogratis_hourglass", "challenge", 600),
-    ("zagred", "Zagred, the Devil of the Word", "Defeat Zagred.", "anime_multiverse:last_word", "challenge", 500),
-    ("devil_avatar", "The Devil's Avatar", "Defeat the Devil Avatar.", "anime_multiverse:devil_horn", "challenge", 400),
-    ("goliath", "Goliath", "Defeat Goliath, the stone giant that guards a floor of the dungeon.", "minecraft:heavy_core", "goal", 200),
-    ("charybdis_spawn", "Spawn of Charybdis", "Defeat the Spawn of Charybdis in its basin.", "minecraft:nautilus_shell", "goal", 200),
-    ("floor_warden", "The Floor Warden", "Defeat a Warden of the Labyrinth.", "minecraft:iron_bars", "goal", 120),
-    ("god_of_order", "The God of Order", "Defeat the God of Order, judge of the relic ledger.", "anime_multiverse:notice_of_order", "challenge", 600),
-    ("wind_spirit_lord", "Lord of the Gale", "Defeat the Wind Spirit Lord.", "minecraft:feather", "goal", 120),
-    ("grimoire_daemon", "Daemon of the Grimoire", "Defeat a Grimoire Daemon.", "minecraft:wither_skeleton_skull", "goal", 80),
+    ("dante_zogratis", "Dante, Gravity Incarnate", "\"Kneel. Gravity answers to me.\" - Dante Zogratis. Defeat Dante Zogratis, the gravity of the Dark Triad.", "anime_multiverse:dante_gravity_crown", "goal", 150),
+    ("vanica_zogratis", "Vanica, Mistress of Curses", "\"Every curse I weave finds its owner, darling.\" - Vanica Zogratis. Defeat Vanica Zogratis, the curse-weaver.", "minecraft:ender_eye", "goal", 150),
+    ("zenon_zogratis", "Zenon, the Spatial Hunter", "\"There is no wall I cannot walk through.\" - Zenon Zogratis. Defeat Zenon Zogratis, who walks between the gates.", "anime_multiverse:zenon_spatial_ring", "goal", 150),
+    ("lucius_zogratis", "Lucius, the Final Hour", "\"Is this all the world sends against me?\" - Lucius Zogratis. Defeat Lucius Zogratis in his arena.", "anime_multiverse:zogratis_hourglass", "challenge", 600),
+    ("zagred", "Zagred, the Devil of the Word", "\"Sign here, little one, and your wish is mine.\" - Zagred. Defeat Zagred.", "anime_multiverse:last_word", "challenge", 500),
+    ("devil_avatar", "The Devil's Avatar", "\"A shadow of a devil is still a devil.\" - a fallen Magic Knight. Defeat the Devil Avatar.", "anime_multiverse:devil_horn", "challenge", 400),
+    ("goliath", "Goliath", "\"The floor shakes... it is waking up.\" - a dungeon explorer. Defeat Goliath, the stone giant that guards a floor of the dungeon.", "minecraft:heavy_core", "goal", 200),
+    ("charybdis_spawn", "Spawn of Charybdis", "\"The water is pulling us down! Hold on!\" - a drowning sailor. Defeat the Spawn of Charybdis in its basin.", "minecraft:nautilus_shell", "goal", 200),
+    ("floor_warden", "The Floor Warden", "\"None leave this floor unless I allow it.\" - the Warden. Defeat a Warden of the Labyrinth.", "minecraft:iron_bars", "goal", 120),
+    ("god_of_order", "The God of Order", "\"Every relic is entered in my ledger. Every debt will be collected.\" - the God of Order. Defeat the God of Order, judge of the relic ledger.", "anime_multiverse:notice_of_order", "challenge", 600),
+    ("wind_spirit_lord", "Lord of the Gale", "\"The wind remembers every name, and it does not forgive.\" - the Wind Spirit Lord. Defeat the Wind Spirit Lord.", "minecraft:feather", "goal", 120),
+    ("grimoire_daemon", "Daemon of the Grimoire", "\"I am the hunger the book was written to hold.\" - a Grimoire Daemon. Defeat a Grimoire Daemon.", "minecraft:wither_skeleton_skull", "goal", 80),
 ]
-add(bo + "first", "root", "First Blood", "Defeat any boss of the Multiverse.", "minecraft:iron_sword", ev("boss.defeated"), xp=40)
+add(bo + "first", "root", "First Blood", "\"Every legend starts with one fallen giant.\" - a veteran hunter. Defeat any boss of the Multiverse.", "minecraft:iron_sword", ev("boss.defeated"), xp=40)
 for path, ttl, desc, icon, fr, xp in BOSSES:
     add(bo + path, bo + "first", ttl, desc, icon, boss_kill(path), frame=fr, xp=xp)
-add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
+add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
     AND(boss_kill("dante_zogratis"), boss_kill("vanica_zogratis"), boss_kill("zenon_zogratis")), frame="challenge", xp=400)
-add(bo + "count_3", bo + "first", "Bounty Hunter", "Defeat three bosses.", "minecraft:crossbow", ev("boss.defeated", 3), xp=60)
-add(bo + "count_10", bo + "count_3", "Slayer of Legends", "Defeat ten bosses.", "minecraft:netherite_sword", ev("boss.defeated", 10),
+add(bo + "count_3", bo + "first", "Bounty Hunter", "\"Three down. The guild has a name for you now.\" - the guildmaster. Defeat three bosses.", "minecraft:crossbow", ev("boss.defeated", 3), xp=60)
+add(bo + "count_10", bo + "count_3", "Slayer of Legends", "\"Ten legends laid low... bards will sing of this.\" - a tavern bard. Defeat ten bosses.", "minecraft:netherite_sword", ev("boss.defeated", 10),
     frame="goal", xp=150)
-add(bo + "count_25", bo + "count_10", "Calamity", "Defeat twenty-five bosses.", "minecraft:wither_skeleton_skull", ev("boss.defeated", 25),
+add(bo + "count_25", bo + "count_10", "Calamity", "\"Twenty-five calamities, and still you stand.\" - Captain Yami. Defeat twenty-five bosses.", "minecraft:wither_skeleton_skull", ev("boss.defeated", 25),
     frame="challenge", xp=400)
-add(bo + "lucius_stage2", bo + "lucius_zogratis", "The Second Stage", "Push Lucius into his second stage.", "anime_multiverse:zogratis_hourglass",
+add(bo + "lucius_stage2", bo + "lucius_zogratis", "The Second Stage", "\"You make me serious. A pity for you.\" - Lucius Zogratis. Push Lucius into his second stage.", "anime_multiverse:zogratis_hourglass",
     ev("boss.phase", 1, "lucius:2"), xp=100)
-add(bo + "lucius_stage3", bo + "lucius_stage2", "The Third Stage", "Push Lucius into his third and final stage.",
+add(bo + "lucius_stage3", bo + "lucius_stage2", "The Third Stage", "\"Witness the end of all things!\" - Lucius Zogratis. Push Lucius into his third and final stage.",
     "anime_multiverse:zogratis_hourglass", ev("boss.phase", 1, "lucius:3"), frame="goal", xp=200)
-add(bo + "zagred_phase2", bo + "zagred", "Zagred Unbound", "Push Zagred into his second phase.", "anime_multiverse:last_word",
+add(bo + "zagred_phase2", bo + "zagred", "Zagred Unbound", "\"Now the contract is void, and so is your mercy!\" - Zagred. Push Zagred into his second phase.", "anime_multiverse:last_word",
     ev("boss.phase", 1, "zagred:2"), xp=80)
-add(bo + "all", bo + "count_25", "No Boss Left Standing", "Defeat every boss the Multiverse has: all twelve of them.",
+add(bo + "all", bo + "count_25", "No Boss Left Standing", "\"There is no one left to fear. Go, and be fearless.\" - the Wizard King. Defeat every boss the Multiverse has: all twelve of them.",
     "minecraft:dragon_egg",
     AND(*[boss_kill(p) for p, *_ in BOSSES]), frame="challenge", xp=1500)
 

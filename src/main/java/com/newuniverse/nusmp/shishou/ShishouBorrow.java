@@ -74,7 +74,7 @@ public final class ShishouBorrow {
     public static ShishouBorrowTable.Entry steal(ShishouRecord rec, LivingEntity victim) {
         if (!ShishouConfig.compat()) return null;
         String typeId = BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
-        ShishouBorrowTable.Entry e = ShishouBorrowTable.stealMatch(ShishouBorrowTable.entries(), typeId, rec.level(), rec.borrowed());
+        ShishouBorrowTable.Entry e = ShishouBorrowTable.stealMatch(ShishouBorrowTable.entries(), typeId, rec.level(), rec.borrowedMask());
         if (e == null || !ShishouConfig.compatSource(e.source())) return null;
         if (!ShishouBorrowTable.steals(e, ShishouConfig.stealScale(), victim.getRandom().nextDouble()) || !usableNow(e)) return null;
         return rec.learnBorrowed(e) ? e : null;
@@ -85,7 +85,7 @@ public final class ShishouBorrow {
     public static void autoCast(ShishouEntity e, ServerPlayer owner, ShishouRecord rec, ServerLevel sl, long now, Vec3 look) {
         LivingEntity t = e.getTarget();
         if (t == null || !t.isAlive() || !ShishouConfig.compat() || !e.borrowGate(now, ShishouConfig.borrowGap())) return;
-        List<ShishouBorrowTable.Entry> open = ShishouBorrowTable.availableList(ShishouBorrowTable.entries(), rec.level(), rec.borrowed());
+        List<ShishouBorrowTable.Entry> open = ShishouBorrowTable.availableList(ShishouBorrowTable.entries(), rec.level(), rec.borrowedMask());
         int n = open.size();
         if (n == 0) return;
         int start = (int) ((now / 20L + e.getId()) % n);                                      // a rotating start, so every open entry gets its turn
@@ -105,7 +105,7 @@ public final class ShishouBorrow {
             say(p, "shishou.msg.borrow_throw", "Throw me first: I only lend my borrowed skills as a thrown sword.");
             return false;
         }
-        ShishouBorrowTable.Entry en = ShishouBorrowTable.current(ShishouBorrowTable.entries(), rec.borrowedSel(), rec.level(), rec.borrowed());
+        ShishouBorrowTable.Entry en = ShishouBorrowTable.current(ShishouBorrowTable.entries(), rec.borrowedSel(), rec.level(), rec.borrowedMask());
         if (en == null || !usableNow(en)) {
             say(p, "shishou.msg.borrow_none", "I have no borrowed skill to lend.");
             return false;
@@ -133,7 +133,7 @@ public final class ShishouBorrow {
         int cur = rec.borrowedSel();
         ShishouBorrowTable.Entry pick = null;
         for (int i = 0; i < ShishouBorrowTable.MAX && pick == null; i++) {
-            ShishouBorrowTable.Entry next = ShishouBorrowTable.cycle(ShishouBorrowTable.entries(), cur, rec.level(), rec.borrowed());
+            ShishouBorrowTable.Entry next = ShishouBorrowTable.cycle(ShishouBorrowTable.entries(), cur, rec.level(), rec.borrowedMask());
             if (next == null) break;
             cur = next.idx();
             if (usableNow(next)) pick = next;

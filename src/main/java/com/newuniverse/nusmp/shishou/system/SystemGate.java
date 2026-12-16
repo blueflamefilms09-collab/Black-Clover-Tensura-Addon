@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.shishou.system;
 
+import java.util.Locale;
+
 /**
  * Why (owner request 5, 7.x): Potential Release is only for a wielder who has fully mastered the Shinso System skill, and the first mastered release is what evolves the Unique into the Ultimate (the System Lady).
  * These are the pure rules (no game classes): when a release is allowed, when it starts the story, and how much mastery each thing earns, as a share of the skill's own max so it holds whatever the max is.
@@ -31,4 +33,17 @@ public final class SystemGate {
 
     /** The refusal line for a locked release. */
     public static String lockedLine(int percent) { return "《Potential Release is locked: master the Shinso System first (" + percent + "%).》"; }
+
+    /** 1234 -> 1.2K, 1500000 -> 1.5M (pure, for the Stats page lines). */
+    public static String compact(double v) {
+        double a = Math.abs(v);
+        if (a >= 1e12) return String.format(Locale.ROOT, "%.1fT", v / 1e12);
+        if (a >= 1e9) return String.format(Locale.ROOT, "%.1fB", v / 1e9);
+        if (a >= 1e6) return String.format(Locale.ROOT, "%.1fM", v / 1e6);
+        if (a >= 1e3) return String.format(Locale.ROOT, "%.1fK", v / 1e3);
+        return String.format(Locale.ROOT, "%.0f", v);
+    }
+
+    /** A "label: cur / max" line. */
+    public static String pair(String label, double cur, double max) { return label + ": " + compact(cur) + " / " + compact(max); }
 }

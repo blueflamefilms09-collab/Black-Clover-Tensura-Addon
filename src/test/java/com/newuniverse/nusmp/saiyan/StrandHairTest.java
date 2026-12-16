@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.saiyan;
 
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;
@@ -8,6 +10,10 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** The strand layout of the 5.9.0 Saiyan hair, headless: every shape is inside the budgets, sits on the scalp, leans the way it should and sways within bounds. */
 class StrandHairTest {
+    /** 6.43.0: these tests are about the 5.9.0 strand layout, which stays behind the switch; the wedge layout is checked by SaiyanHairCheck. */
+    @BeforeEach void oldLayout() { StrandHair.setSpikes(false); }
+    @AfterEach void newLayout() { StrandHair.setSpikes(true); }
+
     @Test
     void everyShapeIsInsideTheBudgets() {
         for (String shape : SaiyanHair.SHAPES) {

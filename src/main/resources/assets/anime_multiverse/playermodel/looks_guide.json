@@ -1,0 +1,42 @@
+{
+ "version": 1,
+ "note": "The approved looks of npc_skin_guide (owner, 2026-12-16, rule 25): Asta, Noelle and Charlotte painted with the guide's kit. Ids gd_<old look id>; used instead of the bc_ looks while the client option bossLooks.guideNpcLooks is on (GuideLooks, PlayerAssets.bcId). Source: npc_skin_guide/examples/make_examples.py.",
+ "looks": {
+  "gd_asta": {
+   "skin": "gd_asta",
+   "slim": false,
+   "scale": 1.0027,
+   "extras": [
+    {
+     "model": "pmx_gd_asta_spikes",
+     "texture": "pmx_gd_asta_spikes",
+     "glow": false
+    }
+   ]
+  },
+  "gd_noelle_silva": {
+   "skin": "gd_noelle_silva",
+   "slim": true,
+   "scale": 0.96,
+   "extras": [
+    {
+     "model": "pmx_gd_noelle_tails",
+     "texture": "pmx_gd_noelle_tails",
+     "glow": false
+    }
+   ]
+  },
+  "gd_charlotte_roselei": {
+   "skin": "gd_charlotte_roselei",
+   "slim": true,
+   "scale": 1.024,
+   "extras": [
+    {
+     "model": "pmx_gd_charlotte_armour",
+     "texture": "pmx_gd_charlotte_armour",
+     "glow": false
+    }
+   ]
+  }
+ }
+}

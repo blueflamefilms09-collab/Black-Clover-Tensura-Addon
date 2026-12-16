@@ -15,7 +15,7 @@ public final class IconStrip {
     /** The five Ultimate skills, in the order of the Will of the Creator cards. */
     public static final List<String> IDS = List.of("sandalphon", "israfil", "jibril", "solomon", "hercules");
     /** 5.81.0: skills whose icon is {@code textures/skill/<id>.png} and animates the same way (strip at {@code textures/skill/extra/<id>_anim.png}). Appended only. */
-    public static final List<String> EXTRA = List.of("sharingan", "mangekyo_sharingan", "kamui", "forge_lord", "forge_anvil");
+    public static final List<String> EXTRA = List.of("sharingan", "mangekyo_sharingan", "kamui", "forge_lord", "forge_anvil", "shinso_system", "system_lady");
     /** Every icon the game animates: {@link #IDS} then {@link #EXTRA}. */
     public static final List<String> ALL = java.util.stream.Stream.concat(IDS.stream(), EXTRA.stream()).toList();
     /** The skills that had an icon before 3.17.0 (their old sprite is kept as {@code <id>_classic.png}); Solomon and Hercules had none. */

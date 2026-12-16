@@ -168,19 +168,19 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = 7;
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
                 String[] ids = NamedCorpseDebug.ids();
                 if (undeadI >= ids.length) {
-                    stage = 9;
+                    stage = 20;                                                              // 7.x: the Shinso System screen first, then the hero weapons (stage 9)
                     break;
                 }
                 var server = mc.getSingleplayerServer();
                 if (server == null) {
                     say("undead: no integrated server");
-                    stage = 9;
+                    stage = 20;                                                              // 7.x: the Shinso System screen first, then the hero weapons (stage 9)
                     break;
                 }
                 String id = ids[undeadI];
@@ -262,6 +262,54 @@ public final class ClientShot {
                 stage = 9;
                 wait = 4;
             }
+            case 12 -> {                                                                     // lane KIT-A: the followers, their kits and a cast (docs/gacha/follower_kits.md)
+                serverResync(mc, p);
+                mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
+                mc.player.connection.sendCommand("time set noon");
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                mc.setScreen(null);
+                followersSetup(mc, p);
+                stage = 13;
+                wait = 120;
+            }
+            case 13 -> {
+                mc.gui.getChat().clearMessages(false);
+                shot(mc, "followers_line");
+                followersCast(mc, p);
+                stage = 14;
+                wait = 8;
+            }
+            case 14 -> {
+                shot(mc, "followers_cast1");
+                stage = 15;
+                wait = 12;
+            }
+            case 15 -> {
+                shot(mc, "followers_cast2");
+                stage = 16;
+                wait = 4;
+            }
+            case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
+                heroReady = false;
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.setScreen(sysScreen(0));
+                stage = 21;
+                wait = 40;
+            }
+            case 21 -> { shot(mc, "system_1_status"); mc.setScreen(sysScreen(2)); stage = 22; wait = 25; }
+            case 22 -> { shot(mc, "system_2_evolution"); mc.setScreen(sysScreen(1)); stage = 23; wait = 25; }
+            case 23 -> { shot(mc, "system_3_skills"); mc.setScreen(sysScreen(8)); stage = 24; wait = 25; }
+            case 24 -> { shot(mc, "system_4_casts"); mc.setScreen(sysScreen(6)); stage = 25; wait = 25; }
+            case 25 -> { shot(mc, "system_5_stats"); mc.setScreen(sysScreen(3)); stage = 26; wait = 25; }
+            case 26 -> { shot(mc, "system_6_merge"); mc.setScreen(sysScreen(4)); stage = 27; wait = 25; }
+            case 27 -> { shot(mc, "system_7_library"); mc.setScreen(sysScreen(5)); stage = 28; wait = 25; }
+            case 28 -> { shot(mc, "system_8_log"); mc.setScreen(sysScreen(7)); stage = 29; wait = 25; }
+            case 29 -> {
+                shot(mc, "system_9_sword");
+                mc.setScreen(null);
+                stage = 9;
+                wait = 10;
+            }
             default -> {
                 say("done");
                 mc.stop();
@@ -279,11 +327,89 @@ public final class ClientShot {
         }
     }
 
+    /** Lane KIT-A: gives the player the unbound Gift and three cards (Stonehide, Cinder Sage, War-Doll) and summons them, on the integrated server. */
+    private static void followersSetup(Minecraft mc, Player p) {
+        var server = mc.getSingleplayerServer();
+        if (server == null) {
+            say("followers: no integrated server");
+            return;
+        }
+        server.execute(() -> {
+            try {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp == null) {
+                    say("followers: no server player");
+                    return;
+                }
+                io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).learnSkill(com.newuniverse.nusmp.skill.NUSkills.UNLIMITED_GACHA_ULTIMATE.get().createDefaultInstance());
+                var st = com.newuniverse.nusmp.gacha.GachaData.get(server).of(sp.getUUID());
+                for (String id : new String[]{"stonehide", "cinder_sage", "war_doll"}) {
+                    int idx = com.newuniverse.nusmp.gacha.GachaCards.index(id);
+                    st.add(id, com.newuniverse.nusmp.gacha.GachaCards.ALL.get(idx).rarity());
+                    say("followers: summon " + id + " -> " + com.newuniverse.nusmp.gacha.GachaService.summon(sp, idx, false));
+                }
+            } catch (RuntimeException | LinkageError ex) {
+                LOG.error("[clientshot] the follower setup threw", ex);
+            }
+        });
+    }
+
+    /** Lane KIT-A: logs which kit skills each follower really holds (and whether the passives are toggled on), then makes each cast the first ward / ring / blast of its unique. */
+    private static void followersCast(Minecraft mc, Player p) {
+        var server = mc.getSingleplayerServer();
+        if (server == null) return;
+        server.execute(() -> {
+            try {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp == null) return;
+                for (var f : com.newuniverse.nusmp.gacha.GachaService.followers(sp)) {
+                    var kit = com.newuniverse.nusmp.skill.kit.KitCatalog.of(f.cardInfo().id());
+                    if (kit == null) {
+                        say("follower " + f.cardInfo().id() + ": no kit");
+                        continue;
+                    }
+                    var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(f);
+                    StringBuilder sb = new StringBuilder();
+                    for (var r : kit.rows()) {
+                        var inst = skills == null ? java.util.Optional.<io.github.manasmods.manascore.skill.api.ManasSkillInstance>empty() : skills.getSkill(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", r.id()));
+                        sb.append(r.id()).append(inst.isEmpty() ? "(MISSING) " : inst.get().isToggled() ? "(toggled on) " : " ");
+                    }
+                    say("follower " + f.cardInfo().id() + " holds: " + sb.toString().trim());
+                    var row = kit.unique();
+                    for (var a : row.actives()) {
+                        var arch = a.arch();
+                        if (arch != com.newuniverse.nusmp.skill.kit.KitSpec.Arch.NOVA && arch != com.newuniverse.nusmp.skill.kit.KitSpec.Arch.BURST && arch != com.newuniverse.nusmp.skill.kit.KitSpec.Arch.GUARD) continue;
+                        boolean did = com.newuniverse.nusmp.skill.KitEngine.cast(a, f, sp, null, 9.0, com.newuniverse.nusmp.skill.kit.KitRules.rankMult(kit, row), 0.0, null, false, kit.rgb());
+                        say("follower " + f.cardInfo().id() + " casts " + a.name() + " -> " + did);
+                        break;
+                    }
+                }
+            } catch (RuntimeException | LinkageError ex) {
+                LOG.error("[clientshot] the follower cast threw", ex);
+            }
+        });
+    }
+
     /**
      * 3.83.6: the run closes any screen the mod opens with {@code setScreen(null)}, which tells the server nothing. If that screen was a menu, the server went on believing it open and sent
      * the player's inventory changes for that menu only, so the client's own inventory stayed empty (the armour relics and the hero weapons were on the server and never in the pictures).
      * This closes whatever menu the server holds for the player and sends the whole inventory again.
      */
+    private static net.minecraft.client.gui.screens.Screen sysScreen(int page) {
+        var v = sysView(page);
+        return com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen.available() ? new com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen(v) : new com.newuniverse.nusmp.client.shishou.system.SystemScreen(v);
+    }
+
+    /** 7.x: a made-up System card for the screenshots of the screen (no server needed): rank 12, six nodes, her comment, 14 log lines and a Stats page. */
+    private static com.newuniverse.nusmp.shishou.system.SystemNet.View sysView(int page) {
+        java.util.List<String> log = new java.util.ArrayList<>();
+        for (int i = 0; i < 14; i++) log.add("《Announcement " + (14 - i) + ": a skill was acquired.》");
+        java.util.List<String> stats = java.util.List.of("Race: slime", "Existence points (EP): 42.0M", "Magicule: 1.2M / 3.5M", "Aura: 800.0K / 2.0M", "Spiritual health: 90.0K", "Health: 20 / 20",
+                "Armour: 18   Attack: 9", "Shinso System mastery: 100%", "Mobs killed: 1204   Deaths: 3", "Time played: 31 h   Walked: 88 km", "Damage dealt: 52.1K");
+        return new com.newuniverse.nusmp.shishou.system.SystemNet.View(false, page, 2, 12, 8000L, 8800L, 40, 0x7FL, false, 2500, 2800, 3000, 5000, 30, 0, 0, 62000, false, log,
+                100, "《Good morning, Master.》", stats);
+    }
+
     private static void serverResync(Minecraft mc, Player p) {
         var server = mc.getSingleplayerServer();
         if (server == null) return;
@@ -332,7 +458,7 @@ public final class ClientShot {
 
     /** Any screen the mod opens on joining (a questionnaire, a notice) is closed so the camera can see the body. */
     private static void keepClear(Minecraft mc) {
-        if (mc.screen != null && !(mc.screen instanceof InventoryScreen)) mc.setScreen(null);
+        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {

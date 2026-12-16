@@ -164,8 +164,9 @@ public final class WornLibrary {
             WornMesh m = WornModels.mesh(p.model());
             if (m == null) continue;
             WornAnchor at = p.anchor() != null ? p.anchor() : m.anchor;
-            WornPlacer.Placement fit = WornPlacer.fit(at, p.model(), m.centreY(), RelicFxOptions.contactFit());
-            m = m.clearOf(at, p.mirror(), fit.scale(), fit.dx(), fit.dy(), fit.dz());              // 1.71.0: never under the skin's second layer (hat, jacket, sleeves, pants)
+            boolean v2 = RelicFxOptions.fitV2();
+            WornPlacer.Placement fit = WornPlacer.fit(at, p.model(), m.centreY(), RelicFxOptions.contactFit(), v2);
+            m = m.clearOf(at, p.mirror(), fit.scale(), fit.dx(), fit.dy(), fit.dz(), v2);              // 1.71.0: never under the skin's second layer (hat, jacket, sleeves, pants)
             out.add(new Resolved(m, at, p.mirror()));
         }
         return out;

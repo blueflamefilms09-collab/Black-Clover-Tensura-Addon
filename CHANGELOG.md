@@ -1,5 +1,154 @@
 # Changelog
 
+## 6.47.1: fix the build (two tests of the widened Borrowed skill table)
+
+FIXED: `ShishouReworkTest` still expected the old 64-entry Borrowed skill table (the System lane widened it to 256, idx 0..63 unchanged and save-compatible). The "out of range" entry is now idx 300 and the lookup cap is `ShishouBorrowTable.MAX`. No game code changed. 6.45.0 (System lane + Forge screens), 6.46.0 (readable Skills/Evolution pages) and 6.47.0 (worn relic fit) ship in this release.
+
+## 6.47.0: worn relics fit the body (job 1, step 1: the shared code)
+
+REPLACED (guide 08, behind the client setting `relicfx.fitV2`, default on; off = the 6.46 fit exactly): `WornPlacer.fit` no longer shrinks every worn piece to 0.85 (gauntlet and bracer names to 0.8 and 0.7 px inwards, which put good gloves inside the arm). Now the body keeps its size (1.0), arms and legs scale 0.94 about the limb axis (right arm x -1, left x +1, legs 0), no inward shove; the contact rule (scale about the middle of the model, hip charms dropped) is unchanged. `WornMesh.clearOf` wraps closed shells (glove_cuffed, bracer_plated, hat_wizard, greaves_plated, boots_cuffed) round the corners of the body part with the new `WornFit` (0.12 px gap, fades over 3 px), instead of pushing single vertices; masks, chains, ribbons, wings and floating crowns keep the old push or stay as they are.
+NEW: `WornFit` (pure maths), tests `WornFitV2Test` (round shells stop clipping, parts that stick out are only scaled, a floating crown is untouched, which meshes count as shells, the new placement, the hip drop, contact). Picture: `docs/previews/relics/fit_v2_section.png` (top view of a glove on the right arm: 6.46 sinks into the arm, 6.47 wrapped sits round it).
+KEPT: all models, ids, effects; the old fit behind the setting; the old push for every other mesh.
+COST: client only, once per model when it is loaded (a few hundred vertices); nothing per frame, no packets.
+NOT YET (next steps of job 1): Millennium Ring as a necklace and the hand relics of the table; the wrong-shape relics in groups of 6; slim-arm inset, hiding a helmet under a head relic, first-person gloves.
+CAVEATS: not seen in a game. The wrap uses the regular arm box, so Alex arms still have a small gap until the slim inset is added. Takes effect after F3+T or re-entering the world.
+
+## 6.46.1: fix the build (missing `systemForgeArt` setting field)
+
+FIXED: `FlatPropsConfig` used `SYSTEM_FORGE` without declaring it (the System lane's smoke-only commit never compiled), so 6.45.0 and 6.46.0 never built. Declared; the setting `visual.systemForgeArt` works as described. 6.45.0 (System lane merge + Forge screens) and 6.46.0 (readable Skills/Evolution pages) ship in this release.
+KEPT: everything else unchanged. COST/CAVEATS: as 6.45.0 and 6.46.0; not seen in a game.
+
+## 6.46.0: Skills and Evolution System pages remade so every word can be read
+
+REPLACED (owner): the Skills, Evolve and Sword pages no longer use the baked-in picture of tiny slots. They sit on a new empty Forge frame (`panel/frame.png`, built by `tools/shishou/build_frame_panel.py`: same outline, feathers, header and halo, night-sky inside) and the game draws the inside: Skills/Sword = two columns of big cards like the first System window (full name, Japanese name, cost, what it needs, gold edge = can buy, cyan = owned), five rows, scrolling (wheel / arrow keys, scroll thumb); Evolve = a tree with glowing lines, rings (tick = owned, gold = can buy) and every name on a plate in the normal font. These pages draw larger (up to 660 px wide, fits the window).
+KEPT: Status ("The System Lady"), Casts, Merge, Library, Log pages and the Authority bar exactly as in 6.45.0; the old skills/evolution pictures stay in the jar; the plain screens remain the fallback.
+COST: client only, while open: Skills about 10 cards (few fills each), Evolve 10 rings and 9 lines (a few hundred small fills). No packets added.
+TESTS: no new test; the CI build compiles the screen. Preview: `docs/previews/system/frame_mockup.png` (`tools/shishou/mock_frame_screens.py`).
+CAVEATS: not seen in a game, the preview is a drawing with the same layout numbers; Japanese names need the game's unicode font; the long hint line wraps to two lines.
+
+## 6.45.0: System screens rebuilt on the Forge GUI art, plus the System lane's work
+
+REPLACED: the System / Shinso screens (status "The System Lady", skills grid, evolution tree, casts/orders list, library, consolidation, record) are drawn by `ForgeSystemScreen` on the Forge GUI panels (cut-out panels in `textures/gui/system/panel/`, HUD pieces in `textures/gui/system/hud/`, built by `tools/shishou/build_forge_panels.py`). The text, slots and bars are drawn over the empty areas of the art. The earlier screens stay as the fallback behind the System look setting.
+NEW (merged from the System lane): skill release/buff rules, evolution and consolidation rules, Lady talk, borrowed-skill list, crystal grades and their tests (`ConsolidateRulesTest`, `EvolutionRulesTest`, `LadyTalkTest`, `SkillReleaseRulesTest`, ...), ClientShot debug tool, original Forge pictures in `docs/owner/art/forge_originals/`.
+KEPT: all older screens, textures and rules; Time Magic VFX untouched.
+COST: no new server work; screens draw a few textured quads each (one panel, <= 45 slots), only while open.
+TESTS: full unit-test build in CI (this is the first full build of the System lane).
+CAVEATS: not seen in a real game, only the lane's mock-up (`docs/previews/system/forge_mockup.png`): some long names are clipped in the slots (Heavensight, Doppelganger, Space-Time) and the skills hint line touches the frame; the lane's skill pool still lacks 5 Tensura skill ids. No new admin command in this merge step (the lane's own are kept).
+
+## 6.44.0: Asta, Noelle and Charlotte use the approved NPC-skin-guide looks
+
+REPLACED (owner yes, rule 25): the three characters are drawn with the guide's own looks: Asta (silver spike hair, Black Bulls robe), Noelle (twin tails, silver-blue dress) and Charlotte (blue coat, with her guide armour). New ids `gd_asta`, `gd_noelle_silva`, `gd_charlotte_roselei` in `playermodel/looks_guide.json`, skins `textures/entity/playermodel/gd_*.png`, 3D parts `pmx_gd_*`. They win over the earlier `bc_` looks while the client option `bossLooks.guideNpcLooks` is on (default); off = the earlier looks return exactly.
+KEPT: every earlier look, skin and model file (nothing deleted). Weapons and spells of these characters unchanged.
+COST: none on the server. Client: same as one more player-model look (the guide's 3D parts: Asta 14 wedge cubes, Noelle tails, Charlotte armour about 40 boxes).
+TESTS: `GuideLooksTest` (looks, files, geo ids, texture sizes); `BcNpcPlayerModelsTest` order rule widened by one file. Local: PlayerModelDataTest, BcNpcPlayerModelsTest, GeoAssetsTest, GuideLooksTest pass.
+CAVEATS: not seen in a game; the guide's examples are the approved pictures but have not been checked on the real NPC entities (arm poses, held items). No admin command (looks only, a client setting). No advancement (a look swap, no new content).
+
+## 6.43.1: the three Blue forms use the upright Super Saiyan hair shape
+
+CHANGED (owner choice): Super Saiyan Blue, Perfected Blue and Blue Kaio-ken now wear the `ss` (upright flame) wedge hair instead of `god`. Super Saiyan God (red) keeps `god`. The Blender builder table and the line-up tool follow. KEPT: all tints, glows and the `god` shape itself. COST: none (same hair limits). TESTS: the saiyan test package. CAVEATS: not seen in a game.
+
+## 6.43.0: the approved Saiyan hair and its flowing motion (players and the Goku boss)
+
+REPLACED (owner-approved guide, `npc_skin_guide/04_SAIYAN_HAIR.md`): the thin-stick strand layout is swapped for `saiyan/SaiyanSpikes` (a few wide overlapping wedge spikes, every form's shape as approved, not redesigned). The old layout stays in `StrandHair`; setting `saiyan.saiyanSpikes = false` brings it back.
+NEW: `saiyan/HairFlow` + client `HairFlowTracker`: the hair lifts with ki, lies back and streams when moving, lags behind a turning head, floats up when falling and pops when a form starts. Players (`SaiyanHairDraw`) and the Goku boss (`GsHairLayer`) both feed it. Setting `saiyan.flowingHair = false` = the old gentle sway. The far (light) copy never flows.
+CHANGED: Ultra Instinct Sign hair tint #BCC8E0 -> #23242C (dark, the silver stays in the glow), as the guide asks. Blue keeps the `god` shape for now (guide: the owner may choose the upright `ss` shape).
+KEPT: everything else, the Blender mesh hair, all tints, glow, growth animation, Time Magic VFX untouched.
+COST: no server work or packets. Client: at most 150 cubes full / 64 far per hair (unchanged limits, checked by test), one small record per drawn full hair per frame, one tiny state per drawn Saiyan (pruned past 32, cleared on logout).
+TESTS: `SaiyanHairCheck` (plain main, run locally: ALL OK) wrapped by `SaiyanHairSpikesTest`; preview of every form front/side/back in `docs/saiyan_hair_6.43.0/forms_front_side_back.png` (mock-up from the layout, flat shading).
+CAVEATS: not seen in a game. Ki charge and Kamehameha hold are not yet fed into the flow (only the form is on / transforming); flight and dash use real movement. No new admin command (looks only, two client settings).
+
+## 6.42.1: fix the build (wiki book screen tests), 6.37.0 to 6.42.0 never published
+
+FIXED: three unit tests rejected the wiki book screen from 6.37.0: it drew its panel before vanilla's blur and was not listed in the GUI Move registry. It now draws in `renderBackground` after the blur and is listed as a fixed, centred screen. Builds 6.37.0 to 6.42.0 failed CI on those tests and produced no release; every change in them (wiki search, advancement quotes, skill colours, Gacha fixes, shared mana density) ships in this release.
+KEPT: everything. COST: none. TESTS: `ScreenBlurGuardTest`, `GuiMoveRegistryTest` were the failures; `MagicDensityTest` moved to its right folder.
+
+## 6.42.0: shared mana density with an admin override and a player switch (Unlimited Gacha first)
+
+NEW (owner answer: both, shared system, Gacha first): mana density is now one mod-wide rule, `density/MagicDensity` (place tier, server override, player "wide" switch, `resolve`), that any system can call; Unlimited Gacha is wired to it now, other systems later.
+NEW (admin, rule 23): game rule `nusmpDensityOverride` (0 = the place decides, 1-6 = every density-aware system uses that density) and `/multiverse gacha density <0-6>` which sets it.
+NEW (player): an "Density" button in the Gacha menu, "Open Density": draw as if at the richest place (density 6, the best rarity ladder) for three times the magicule; it only costs extra when it actually changes something. The menu header shows OPEN DENSITY while it is on. Saved with the player's gacha record; no effect while the server override is set.
+CHANGED: the Gacha view packet carries one more flag (client and server are the same jar); the place rule moved unchanged from `GachaService` into `MagicDensity`. REPLACED: nothing. KEPT: every place tier, the rarity caps, pity.
+COST: no tick work; one extra bool in the existing view packet; one saved number per player.
+TESTS: `MagicDensityTest` (place tiers, override and wide, when wide pays).
+CAVEATS: not seen in a game. NOT DONE: other systems calling `MagicDensity` (nothing else asks for a density yet); the Hub skills page and per-passive toggles (asked next).
+
+## 6.41.0: Gacha roll choice (x1 / x10 modes), result without the menu, third-person press, /multiverse gacha
+
+NEW (owner request): Unlimited Gacha gets a mode "Roll x10" on the mode wheel next to "Roll x1" (appended as the 5th mode; sneak + Roll still makes ten), so the choice is plain.
+CHANGED: after a roll from the skill key the full Gacha menu no longer opens; the result shows as a strip of flipping cards at the top of the screen for six seconds (client setting `gachaResultMenu` brings the old menu back). The star animation now switches to the third-person camera while it runs (setting `gachaThirdPerson`, default on, your old view is restored), the star is placed in front of your character, and your own arm swings when the hand presses the core (the swing is the normal vanilla swing, so other players see it too). Reduced motion and the off switch still skip it.
+NEW (admin, rule 23): `/multiverse gacha status|rolls <player> <n>|shards <player> <n>|cooldown <player>|reset <player>` (permission 2).
+HOW IT WORKS (answered to owner): there are no "spin points". A roll costs magicule (a share of max MP, ten rolls cost nine), has a 10 s cooldown (60 s for ten) and a daily cap of rolls per stage (Unique 30, Unbound 200; "Rolls left" on the screen). Fate Shards come from drawing a card you already own at max stars, and from the Genesis (EX) draw; they rank cards up.
+REPLACED: the auto-opening result menu. KEPT: the star, the flip, the menu, every packet and rule, the old sneak-for-ten way.
+COST: client only; HUD strip draws at most ten cards for six seconds; camera switch is one option write at start and end; no new packets.
+TESTS: none new (client and command code; CI smoke only). CAVEATS: not seen in a game: the third-person star position is computed, not tuned; if it sits wrong, turn `gachaThirdPerson` off and tell me.
+
+## 6.40.0: Gacha screen fixes (no more blocked cards, scrolling), a card back for every rarity
+
+FIXED (owner screenshot): the big detail card on the left covered the first column of the collection grid. The detail card now has its own column (smaller, at most 200 high) and the grid uses the space that is left, so no card is hidden. The last row, which ran under the buttons, is reachable: the grid scrolls with the mouse wheel inside its own area and has a slim scrollbar (new reusable `client/ui/UiScroll`, other screens can adopt it; Gacha is the first). The Roll button is now labelled "Roll x1" next to "Roll x10" so the one/ten choice is plain.
+NEW: a card back for each rarity: R green, SR the original blue, SSR purple, SSSR amber with white-gold trims, UR crimson, SUR magenta with silver trims, EX a pearly rainbow. Shown on unowned cards in the collection, on the detail card and on the flip of a roll. Made offline by `tools/gen_gacha_backs.py` as recolours of your back, so the pattern is the same and only the colours differ (not new painted art). Jar grows by about 7 MB.
+KEPT: the original `card_back.png` (SR), all faces, the flip animation, every packet and rule.
+COST: client only; scissor-clipped grid, 17 cards drawn; no packets added. TESTS: `UiScrollTest`.
+CAVEATS: not seen in a game. Scrolling for all other screens ("every UI") is NOT done yet; UiScroll is the base for it.
+
+## 6.39.0: every skill its own name colours, framed icons for Unlimited Gacha and Shinso
+
+CHANGED (owner request): skill names no longer share one colour set per class (all Uniques cyan and violet, all Ultimates gold and red). Each skill gets its own colours from its id (`SkillNamePalette`): a themed palette when the id names an element or theme (gacha gold and pink, shinso cyan, fire, ice, wind, dark, devil, ...), else a hue from the id. Extras are one solid colour, Uniques drift between two, Ultimates drift through three with a white highlight (the animation already existed). It applies wherever the name is drawn through `getName()`: the Tensura skill menu, the look-at tooltip and the acquisition message. Skills that set their own colours (Forge Lord, Kamui, Sharingan, Mangekyo, Forge Anvil) keep them. The client setting `visual.skillNameColours` still turns it off.
+NEW: backdrops for the two skill icons that had none, `unlimited_gacha` (gold frame, plum field) and `shinso_system` (cyan frame, deep-teal field), by `tools/gen_skill_backdrop.py`; the old transparent icons are kept in `textures/skill_old/<id>_nobg.png`. Checked all 221 top-level skill icons: only these two (and the round medallions Devil Bond, Devil Magic, Forge Lord, Kamui, which have a filled disc) lacked the square frame.
+REPLACED: the per-class name colours (constants kept in `NUSkill`). KEPT: all icons, ids, the setting.
+COST: none beyond before (name is a few letters, built when drawn). TESTS: `SkillNamePaletteTest`.
+CAVEATS: not seen in a game. The Great Sage style talking and animation for Unlimited Gacha and the Shinso System is NOT in this release (asked separately, needs a plan).
+
+## 6.38.0: in-character quotes for the Start and Boss advancements
+
+CHANGED (owner request, main advancements only): the descriptions of the 16 Start advancements and the 21 Boss advancements now open with an in-character quote of the series (Asta, Yuno, Noelle, the Wizard King, the Zogratis siblings, Zagred, the dungeon wardens ...), followed by the plain task, so players still know what to do. Titles are unchanged.
+KEPT: every advancement, its trigger and rewards; the other tabs (Magic, Spells, Relics, Dungeon, Story, ...) keep their plain descriptions until the owner says to continue ("slowly and surely"). NOT DONE: tab headers, the remaining ~800 lines, per-chapter quest and advancement backgrounds, regrouping the tabs by anime.
+COST: none (text only). TESTS: the existing advancement and quest-pack tests read these strings; no code changed.
+CAVEATS: not seen in a game. Quotes are written in the spirit of the characters, not copied from the anime.
+
+## 6.37.0: searchable wiki with a flip-through book reader
+
+NEW (owner request): the Multiverse Wiki book now opens a search screen: a search box, a live result list (title hits first, every typed word must match, undiscovered entries never show) and a vanilla-style book that shows the picked entry as pages (arrows, mouse wheel, or the left/right keys; Enter opens the first result, up/down walk the list). It searches every Codex data section (Wiki, Rules, Lore, ...) and the magic attributes. Setting `visual.wikiSearch` (client, default on); off = the old Codex Wiki tab.
+NEW (test way in, rule 23): client command `/wikisearch [words]` opens the screen with the words typed in, whatever the setting says. NEW (rule 24): advancement "Ask the Archive" (Start tab) for holding the wiki book.
+REPLACED: nothing. KEPT: the Codex Wiki tab and the Multiverse menu entry (unchanged), all 51 wiki chapters.
+COST: client only, no packets, no server work. One pass over about 100 short entries per typed character, at most 60 results kept, only the visible rows and one page drawn per frame.
+TESTS: `WikiSearchTest` (ranking, all-words match, empty query, wrapping and paging).
+CAVEATS: not seen in a game (no client screenshot yet). Skills of the Tensura registry are searchable only through their wiki chapters, not as separate entries; the regenerate script `tools/quests/gen_advancements.py` deletes hand-added advancement files, so the new advancement was added by hand and in the spec, and the generator was not re-run.
+
+## 6.36.0: devil contract offers you can keep (double contracts), /multiverse rules, rule 23
+
+NEW (owner request): when a devil calls a player it now leaves a Contract Offer, a written book that stays an hour, instead of a 30 second chat window. Every 20 minutes a chat line says "You have a contract available from X ... Would you like to accept it?" with [Open] and [Decline]. Right-click the book, press [Open] or type `/devil offer` to hear the offer and read the terms (the usual signing screen); `/devil offer decline` drops it. Players who already have a devil are called too (double contract) when their capacity allows it. The offer survives logout and is dropped when signed, declined, expired or the devil is taken.
+NEW (admin, rule 23): `/devil offer give <player> <devil>`, `/devil offer age <player> <minutes>` (skips the waits to test the 20 minute reminder and the 60 minute expiry), `/devil offer clear <player>`; `/multiverse rules [filter]` lists every `nusmp` game rule with its value (NeoForge 21.1 cannot add a game-rule category, so the prefix and this list are the separate section). New CLAUDE.md rule 23: every new feature gets admin commands or game rules.
+REPLACED: the 30 second call offer (the signing window itself still exists, it opens from the book). KEPT: rituals, trials, the terms panel, [Sign]/[Refuse], the 2 percent call chance and 20 minute roll.
+COST: no tick work; the once-a-minute calling sweep reads three tags per player; one chat line per player per 20 minutes; one inventory pass when an offer is removed.
+TESTS: `DevilCallingRulesTest` (hold, remind, expiry, eligibility), `GameRuleListTest`.
+CAVEATS: not seen in a game. NOT DONE: the full UI redesign (tabs, higher quality), a UI list of held offers beyond the book and chat.
+
+## 6.35.1: fix the 6.35.0 build (wiki order clash, kit icon test)
+
+FIXED: the UR follower wiki chapter had the same order (48) as the Unlimited Gacha chapter, now chapter 49; the skill icon test now also accepts the follower-kit passive and wheel-move icons. 6.35.0 never published (its CI build failed); everything in its changelog is in this release.
+REPLACED: nothing. KEPT: everything. COST: none. TESTS: `WikiBookAssetsTest`, `SkillIconsV3Test` were the two failures.
+
+## 6.35.0: Shinso sword modes unlocked with Evolution points, Teacher Ultimate migration, node casts, UR follower kits
+
+NEW (Shinso): the Shishou sword's modes except Telekinesis are now unlocked with Evolution-point nodes in the System screen (Sensory 3, Defence 5, Offence 6, Storage 4, Counsel 2, Magic 8, Akashic 12, Borrowed 10); setting `lockModesBehindNodes` (default on). Node casts (Inferno Burst, Dimension Jump/Sword, Core Pierce, Convergence, Form Transformation) with a setting that locks casts behind Potential Release (`lockCastsBehindRelease`). Skills and Evolution pages scroll. Sword hilt fix: a 14-quad collar closes the gap between grip disc and guard head.
+CHANGED: the old Ultimate "Shishou, the Teacher" (`shishou`) is stripped from every holder and replaced by a gold chat notice ("You have downloaded the newest version of Anime Multiverse. You had X; it was moved into Y", hover = how it works now, click runs /multiverse shishou skills); the registry id stays so old worlds load; new generic `skill/migration/SkillMigrations`. Holders re-equip the sword and get the Shinso System Unique.
+NEW (followers): kits for the UR followers Dawnbreaker, Ember Archmage and Winterfang (15 skills: 9 extras, 3 uniques with 8 passives and 7 wheel moves, 3 ultimates), 36 icons, wiki chapter 49, admin ids, gifts. Framework got UR/SUR rank counts.
+REPLACED: the Teacher Ultimate (see CHANGED, owner's answer). KEPT: everything else; the SUR kits are not built.
+COST: unchanged budgets; migration runs once per login per holder; kit casting stays once a second per follower.
+TESTS: CI smoke green on both lane branches; merge conflict in ClientShot resolved by keeping both scenes (followers and System screen).
+CAVEATS: not seen in a game. NOT DONE: sneak+right-click cycling of Magic/Akashic/Borrowed on the sword, animated Shinso/Lady icons, wiki chapter for unlocks, special passives/awakened forms/domains/summons for the UR kits, SUR kits, follower looks (paused).
+
+## 6.34.0: Unlimited Gacha Unique + Ultimate, follower skill kits, System screen round 2, Shinso admin commands
+
+NEW (Unlimited Gacha): the Unique `unlimited_gacha` now plays weak (ceiling SR, double price, 30 rolls a day, 2 followers, followers get x0.6 of the EP share) and rolls give mastery. NEW Ultimate `unlimited_gacha_ultimate` ("Unbound"): the whole ladder, a ten-roll counts as 3 rolls, 200 rolls a day, 6 followers, x1.5 share; reached by evolving a mastered Unique with enough EP. Server settings `gachaStages` (false = old behaviour), `gachaUniqueCeiling`, `gachaUniqueCostMult`, `gachaMasteryPerRoll`. Wiki chapters 47/48.
+NEW (follower kits): data-driven skill kits for 8 followers (stonehide, moonblade, cinder_sage, gale_lancer, aurora_maid, void_fletcher, war_doll, clockwork): 25 skills, 57 wheel modes, gifts and loved items, icons. Followers hold their kit, auto-toggle passives and pick their own casts. Settings `kitEnabled`, `kitCostScale`, `kitDamageScale`, `kitDrain`, `kitBaseDamage`. The Wavecaller Adept set is untouched.
+NEW (Shinso System screen round 2): boot-up animation, hover pop-out tabs and cards, scroll wheel, Lady comments, 40-line log, Stats page (Tensura + Minecraft stats), mastery bar. Client switches `visual.systemBoot`, `systemTilt`, `systemPopOut`.
+NEW (admin, rule 21): `/multiverse shishou system status | stage <0-4> | points <n> | authority <n> | mastery <0-100> | node grant|revoke <id> | timers` (permission 2). Test `ShinsoIconPathsTest` checks the Shinso icons are real pictures.
+REPLACED: nothing (the Unique's numbers are weaker on purpose, owner's request; `gachaStages=false` restores them). KEPT: all old pages, modes, packets, the Collection screen, the Adept set.
+COST: kit casting is per follower once a second with the existing perf budgets; no new packets for the Gacha pair; the Stats page is built on the server only when opened; icons add a few KB.
+TESTS: `GachaStageRulesTest`, `KitCatalogTest`, `SystemCommentsTest`, `ShinsoIconPathsTest`; self-tests `gacha.stage`, `skill.kit`; CI smoke green on both lane branches.
+CAVEATS: not seen in a game (stock VFX on the kits). NOT DONE: Authority costs and most node casts, Orders and Record screens, HUD bar, follower looks (paused, owner will send references), the other follower kits (KIT-B lane). Plaid Shinso icons could not be reproduced from the files, a screenshot is needed.
+
 ## 6.33.0: Shinso System stage A: Potential Release needs full mastery and evolves into the System Lady
 
 NEW: Potential Release (the Shinso System and System Lady modes) now needs the Shinso System skill FULLY MASTERED. Until then it answers "Potential Release is locked: master the Shinso System first (N%)." The first mastered release starts the evolution story into the System Lady at any health. Server setting `progress.requireShinsoMastery` (default true; false restores the old behaviour: always usable, story at a quarter health).

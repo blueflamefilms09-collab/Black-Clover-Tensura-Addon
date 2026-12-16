@@ -12,10 +12,10 @@ import java.util.Map;
  */
 public final class ShishouConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue TK_ATTACKS, ENABLED, VOICE, NATURAL, MINION_EATS_LOOT, MINION_AUTOCAST, HELD_AUTOCAST, ALLOW_BROADCAST, SENSE_NEUTRALS, PATROL, FEED, GRANT_SKILL, BOUNCE, FLURRY_FAST, REQUIRE_MASTERY;
+    public static final ModConfigSpec.BooleanValue TK_ATTACKS, ENABLED, VOICE, NATURAL, MINION_EATS_LOOT, MINION_AUTOCAST, HELD_AUTOCAST, ALLOW_BROADCAST, SENSE_NEUTRALS, PATROL, FEED, GRANT_SKILL, BOUNCE, FLURRY_FAST, REQUIRE_MASTERY, CAST_LOCK, LOCK_MODES, WORLD_EVENT, RELEASE_ON;
     /** Rework: the pet mode of the thrown sword, the canon passives of the new skills, and the compat switches (borrowed skills of other mods). */
     public static final ModConfigSpec.BooleanValue PET_MODE, CANON_PASSIVES, COMPAT, COMPAT_TENSURA, COMPAT_NIGHTMARES, COMPAT_MYSTICISM, COMPAT_MULTIVERSE;
-    public static final ModConfigSpec.IntValue BORROW_GAP;
+    public static final ModConfigSpec.IntValue BORROW_GAP, EVENT_DAYS, CRYSTAL_SKILL_PERCENT, BEARER_PERMILLE, RELEASE_SCALE;
     public static final ModConfigSpec.DoubleValue NATURAL_CHANCE, STRIKE_CAP, VIBRATION_PCT, FLAME_CAP, LIGHTNING_CAP, DIVINE_CAP, POWER_BOOST;
     public static final ModConfigSpec.IntValue DORMANT_KILLS, DORMANT_DAYS, RESERVE_DAYS, STEAL_SCALE, STORAGE_ROWS, MINION_LEASH,
             HUNT_RADIUS, HUNT_SCAN_TICKS, HUNT_EXAMINED, CHARGE_PERCENT, START_LEVEL, EXP_PERCENT, DAMAGE_PERCENT, FEED_PER_CLICK, FEED_GAP;
@@ -47,6 +47,14 @@ public final class ShishouConfig {
         b.push("progress");
         START_LEVEL = b.comment("The level Shishou is raised to at least (never lowered). The default 10 opens Tier 1 and the Multilayer Barrier from the start. 2.0.0 started at level 1.").defineInRange("startLevel", ShishouRules.START_LEVEL, 1, 60);
         EXP_PERCENT = b.comment("Experience he gains from kills, stones and feeding, in percent of the listed values (100 = as listed).").defineInRange("expPercent", 100, 10, 1000);
+        WORLD_EVENT = b.comment("World event: after the world has run for worldEventDays Minecraft days (F3 Day), at the next dawn, Shishou is put into the overworld near a random player with a chat announcement, once, when no Shishou exists and no wielder has been in the world for 14 days. A failed attempt is retried at the next dawn.").define("worldEvent", true);
+        EVENT_DAYS = b.comment("Days before the world event (see worldEvent).").defineInRange("worldEventDays", ShishouEvent.DEFAULT_DAYS, 1, 1000);
+        CRYSTAL_SKILL_PERCENT = b.comment("Skill crystals: the chance that a dropped crystal (Tensura low/medium/high magic crystal, the Mana Core) carries a skill for Shishou, in percent of the listed chances (3 / 6 / 12 / 25 percent). 0 = off.").defineInRange("crystalSkillPercent", 100, 0, 1000);
+        BEARER_PERMILLE = b.comment("Crystal bearers: in thousandths, the chance that a hostile mob spawns glowing and drops a crystal with a skill (20 = 2 percent). 0 = none.").defineInRange("crystalBearerPermille", SkillCrystalRules.DEFAULT_BEARER_PERMILLE, 0, 1000);
+        RELEASE_ON = b.comment("Skill release: a player may let go of one of this mod's skills for stellar gold coins (the shop lady and /multiverse shishou release). false = off.").define("skillReleaseEnabled", true);
+        RELEASE_SCALE = b.comment("Skill release price in percent of the listed one (Common 1, Extra 2, Unique 5, Ultimate 12 stellar gold coins). 0 = free.").defineInRange("skillReleasePriceScalePercent", 100, 0, 1000);
+        LOCK_MODES = b.comment("The sword's modes (Sensory, Defence, Offence, Storage, Counsel, Magic, Akashic, Borrowed) must be unlocked with Evolution points in the Shinso System screen; only Telekinesis is always open. false = every mode is open as before.").define("lockModesBehindNodes", true);
+        CAST_LOCK = b.comment("The System node casts (Inferno Burst, Convergence, Dimension Jump/Sword, Core Pierce, Guardian Armour) work only while Potential Release runs or once you are The System Lady. Default false (7.x): they work whenever the node is owned and Authority is paid.").define("lockCastsBehindRelease", false);
         REQUIRE_MASTERY = b.comment("Potential Release (and the story that evolves the Shinso System into The System Lady) needs the Shinso System skill FULLY MASTERED. Mastery comes from the sword's ranks (the main source), meals, kills and pressing the System. false = the old behaviour: always usable, the story starts only at a quarter of the health.").define("requireShinsoMastery", true);
         b.pop();
         b.push("combat");
@@ -113,6 +121,14 @@ public final class ShishouConfig {
     }
 
     public static boolean enabled() { return get(ENABLED); }
+    public static boolean worldEvent() { return get(WORLD_EVENT); }
+    public static int eventDays() { return get(EVENT_DAYS); }
+    public static int crystalSkillPercent() { return get(CRYSTAL_SKILL_PERCENT); }
+    public static int bearerPermille() { return get(BEARER_PERMILLE); }
+    public static boolean releaseEnabled() { return get(RELEASE_ON); }
+    public static int releaseScalePercent() { return get(RELEASE_SCALE); }
+    public static boolean lockModes() { return get(LOCK_MODES); }
+    public static boolean lockCasts() { return get(CAST_LOCK); }
     public static boolean requireMastery() { return get(REQUIRE_MASTERY); }
     public static boolean voice() { return get(VOICE); }
     public static boolean natural() { return get(NATURAL); }

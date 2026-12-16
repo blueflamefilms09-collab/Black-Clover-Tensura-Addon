@@ -20,3 +20,7 @@
 - `weapon_meshes/flat_parts_old/` (~42 MB raw): old weapon part files kept by the keep-the-old rule. Needs a yes.
 - Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.
 - Lossy options (not done): 8-bit palette for weapon_vu textures, downscale 1024px weapon textures to 512px, lower ogg bitrate.
+
+## Queued (owner, 2026-12-16)
+- FULL UI REDESIGN: all screens and tabs of the mod get a higher-quality look (use Forge GUI art after the owner approves credits; a local research session will supply references). Not started.
+- Admin tools for everything new (CLAUDE.md rule 23). Game rules: all `nusmp...` in `NUGameRules`, listed by `/multiverse rules`.
