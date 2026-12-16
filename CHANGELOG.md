@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.48.2: Asta's hair spikes drawn as wide as the guide's picture
+
+FIXED (owner screenshot: the spikes were small and bunched on top of the head): the guide's preview renderer turns cubes with (-rx, ry, -rz) but the game with (rx, ry, rz), so the guide's cube-rotated models were drawn about half as wide. The rotations of the three `pmx_gd_*` models (Asta spikes, Noelle tails, Charlotte armour) were converted to the game's convention (x and z angle signs flipped). Asta's sideways spread goes from +-5 px to +-9.3 px, as in `examples/preview_asta.png`.
+TESTS: `GuideGeoRotationTest`. CAVEATS: checked by maths only, not seen in a game; Noelle's tails and Charlotte's armour got the same conversion and should be looked at.
+
 ## 6.48.1: fix 6.48.0 (the necklace slot file was written empty)
 
 FIXED: `curios/slots/necklace.json` was saved empty by a script slip; restored with size 2. 6.48.0 never released (its build failed on this). Everything of 6.48.0 ships in this release.
