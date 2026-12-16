@@ -1,0 +1,6 @@
+{
+  "parent": "bettercombat:halberd",
+  "attributes": {
+    "range_bonus": 0.75
+  }
+}
