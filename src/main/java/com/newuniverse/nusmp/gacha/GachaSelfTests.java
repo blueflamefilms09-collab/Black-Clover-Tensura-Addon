@@ -18,6 +18,7 @@ public final class GachaSelfTests {
         registered = true;
         SelfTests.register("relic.gacha", GachaSelfTests::run);
         SelfTests.register("gacha.trust", GachaSelfTests::trust);
+        SelfTests.register("gacha.sub", GachaSelfTests::subordinate);
     }
 
     private static Result run(MinecraftServer server) {
@@ -32,6 +33,28 @@ public final class GachaSelfTests {
         GachaState back = GachaState.fromMap(s.toMap());
         if (back.stars("winterfang") != 1 || !back.recovering("moonblade", 0L) || !back.active("moonblade")) return Result.fail("the saved form does not round-trip");
         return Result.ok("skill, follower, rates, 16 cards and the save form hold");
+    }
+
+    /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Never added to the world. */
+    private static Result subordinate(MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer owner = SelfTests.standIn(level, "gacha_sub", 0.5, 100, 0.5);
+        GachaFollowerEntity f = GachaEntities.FOLLOWER.get().create(level);
+        if (f == null) return Result.fail("the follower could not be created");
+        int idx = GachaCards.index("moonblade");
+        f.setup(owner.getUUID(), idx, 1, 1000.0);
+        f.tame(owner);
+        if (!f.isTame() || !f.isOwnedBy(owner)) return Result.fail("the follower is not tamed to its owner");
+        f.setOrder(GachaOrderMap.STAY);
+        if (!f.isOrderedToSit()) return Result.fail("stay did not set Tensura's sit flag");
+        f.setOrder(GachaOrderMap.GUARD);
+        if (f.isOrderedToSit() || !f.isWandering()) return Result.fail("guard did not become wander");
+        f.setOrder(GachaOrderMap.FOLLOW);
+        if (f.isOrderedToSit() || f.isWandering()) return Result.fail("follow left a flag set");
+        if (f.getMainHandItem().isEmpty() || f.getOffhandItem().isEmpty()) return Result.fail("the Moonblade pair is not held");
+        if (f.shouldBeSaved()) return Result.fail("a follower must stay unsaved");
+        f.discard();
+        return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved");
     }
 
     /** Trust: every gift names a registered skill, the levels are in order, and the follower stays unsaved while trust is saved in the owner's state. */

@@ -20,10 +20,11 @@ import java.util.EnumSet;
 import java.util.UUID;
 
 /**
+ * 6.26.0: the follower is now a real Tensura subordinate (it extends Tensura's humanoid base, so it has Tensura's right-click order cycle and its equipment screen on sneak + right-click; the same class and entity id, and it is still never saved).
  * Why (6.11.0): a follower won from the Unlimited Gacha. Loyal to one owner, never saved, never targets or hurts players. One small goal does all the thinking, every 10 ticks: assist the owner's target, hold or follow by the
  * order (0 follow, 1 guard, 2 assist, 3 stay), melee at 2 blocks or (archers, mages) a ranged hit up to 12 blocks every 30 ticks. No world scan, no projectile entities. Stats come from the card's level, clamped to the owner's EP.
  */
-public class GachaFollowerEntity extends PathfinderMob {
+public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.template.TensuraHumanoidEntity {
     private static final EntityDataAccessor<Integer> CARD = SynchedEntityData.defineId(GachaFollowerEntity.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Integer> STARS = SynchedEntityData.defineId(GachaFollowerEntity.class, EntityDataSerializers.INT);
     private UUID owner;
@@ -37,7 +38,7 @@ public class GachaFollowerEntity extends PathfinderMob {
     public GachaFollowerEntity(EntityType<? extends GachaFollowerEntity> type, Level level) { super(type, level); }
 
     public static AttributeSupplier.Builder attributes() {
-        return Mob.createMobAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
+        return io.github.manasmods.tensura.entity.template.TensuraTamableEntity.setAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(CARD, 0); b.define(STARS, 0); }
@@ -47,7 +48,13 @@ public class GachaFollowerEntity extends PathfinderMob {
     public GachaCards.Card cardInfo() { return GachaCards.ALL.get(Math.max(0, Math.min(GachaCards.ALL.size() - 1, card()))); }
     public UUID owner() { return owner; }
     double hitDamage() { return dmg; }
-    public void setOrder(int o) { order = o; homeX = getX(); homeY = getY(); homeZ = getZ(); }
+    public void setOrder(int o) {
+        order = o; homeX = getX(); homeY = getY(); homeZ = getZ();
+        int st = GachaOrderMap.stateOf(o);                                                    // keep Tensura's flags in step with the order
+        setOrderedToSit(st == 2); setInSittingPose(st == 2); setWandering(st == 1);
+    }
+
+    public int order() { return order; }
 
     /** Sets the card, the owner and the stats; call once after creating. */
     public void setup(UUID ownerId, int cardIdx, int stars, double ownerEp) {
@@ -62,8 +69,8 @@ public class GachaFollowerEntity extends PathfinderMob {
         setCustomName(net.minecraft.network.chat.Component.literal(c.name()));
         setPersistenceRequired();
         if (c.id().equals("moonblade")) {          // 6.21.0: the Dancer holds his two blades (server side; synced to clients as normal equipment)
-            setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()));
-            setItemSlot(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get()));
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()));      // a "fake" item of Tensura's screen: shown, never takeable (no duplicating the pair)
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get()));
             setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
             setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
         }
@@ -75,13 +82,23 @@ public class GachaFollowerEntity extends PathfinderMob {
     @Override public boolean canBeLeashed() { return false; }
     @Override public void addAdditionalSaveData(CompoundTag t) { }
     @Override public void readAdditionalSaveData(CompoundTag t) { }
+    @Override public boolean isFood(net.minecraft.world.item.ItemStack s) { return false; }                // a follower is never fed or tamed with food: it comes from a card
+    @Override public boolean isTamingFood(net.minecraft.world.item.ItemStack s) { return false; }
 
+    /** A held item is a gift (the trust system); an empty hand goes to Tensura: right-click cycles follow / wander / stay, sneak + right-click opens the equipment screen. Only the owner. */
     @Override
-    protected net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
-        if (level().isClientSide || !(p instanceof ServerPlayer sp) || owner == null || !owner.equals(p.getUUID()) || hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
+    public net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
+        if (owner == null || !owner.equals(p.getUUID())) return net.minecraft.world.InteractionResult.PASS;
+        if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
         net.minecraft.world.item.ItemStack held = p.getMainHandItem();
-        if (!held.isEmpty()) FollowerTrust.gift(sp, this, held); else if (p.isShiftKeyDown()) FollowerTrust.highFive(sp, this); else return net.minecraft.world.InteractionResult.PASS;
-        return net.minecraft.world.InteractionResult.SUCCESS;
+        if (!held.isEmpty()) {
+            if (level().isClientSide || !(p instanceof ServerPlayer sp)) return net.minecraft.world.InteractionResult.SUCCESS;
+            FollowerTrust.gift(sp, this, held);
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        net.minecraft.world.InteractionResult r = super.mobInteract(p, hand);
+        if (!level().isClientSide) order = GachaOrderMap.orderAfter(order, isOrderedToSit(), isWandering());
+        return r;
     }
 
     @Override

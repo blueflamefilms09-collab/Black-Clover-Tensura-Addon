@@ -204,6 +204,7 @@ public final class GachaService {
         f.setup(p.getUUID(), idx, Math.max(0, s.stars(c.id())), ep(p));
         double a = p.getRandom().nextDouble() * Math.PI * 2;
         f.moveTo(p.getX() + Math.cos(a) * 2, p.getY(), p.getZ() + Math.sin(a) * 2, p.getYRot(), 0f);
+        f.tame(p);                                                                           // 6.26.0: a Tensura subordinate of the player (right-click orders, equipment screen)
         f.setOrder(s.order());
         level.addFreshEntity(f);
         m.put(c.id(), f.getId());

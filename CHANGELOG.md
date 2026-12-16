@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.26.0: Card followers (Moonblade Dancer, ...) are real Tensura subordinates
+REPLACED: the follower entity now extends Tensura's humanoid subordinate (tamed to you, right-click cycles follow/wander/stay, sneak + right-click opens the Tensura equipment screen, the Moonblade pair shows as held items). Old high-five on sneak is replaced by that screen.
+KEPT: summon/recall, Gacha UI orders, trust gifts, casting, followers unsaved. Details: docs/owner/moonblade_subordinate.md
+COST: no new entities or scans; one Tensura packet per menu open.
+TESTS: GachaOrderMapTest, self-test gacha.sub (smoke list).
+CAVEATS: not seen in a game; CI is the first compile of the Tensura-side API use; Skills tab (Better Subordinates) not wired.
+
 ## 6.25.0: The System Lady stage 1 (Authority, GOD class), the leftover Teacher Ultimate is really gone
 NEW: Authority, the System Lady's own resource (design section 4): 0 to 100,000, +100 a second (computed lazily from a timestamp, nothing ticks, no gain while Potential Release runs), +2,000 for a kill by the wielder or his sword, +20,000 for a boss, +500 to 5,000 for a meal (by the stone's value). At 0 it is locked until 10,000 (the modes that spend it arrive in the next stages). It is saved with the System record (old saves load with 0) and shown as a white-gold bar on the Status page of the System screen. `AuthorityRules` is pure and tested (`AuthorityRulesTest`).
 NEW: story stages 3 (silence) and 4 (God) exist as numbers for the next stages; nothing sets them yet.
