@@ -114,7 +114,9 @@ public final class SystemService {
         ShishouRecord rec = ShishouData.get().record();
         int next = (int) Math.min(Integer.MAX_VALUE, SystemRules.stoneFor(Math.min(SystemRules.MAX_RANK, s.rank() + 1)));
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
-                (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG)));
+                (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
+                shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -124,7 +126,7 @@ public final class SystemService {
         if (server == null) return;
         SystemState s = st(server);
         switch (kind) {
-            case SystemNet.KIND_OPEN, SystemNet.KIND_REFRESH -> sendView(p, kind == SystemNet.KIND_OPEN, Math.max(0, Math.min(5, arg)));
+            case SystemNet.KIND_OPEN, SystemNet.KIND_REFRESH -> sendView(p, kind == SystemNet.KIND_OPEN, Math.max(0, Math.min(6, arg)));
             case SystemNet.KIND_BUY -> {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
                 SystemState.Buy r = s.buy(n);
@@ -323,6 +325,18 @@ public final class SystemService {
         if (pts <= 0.0) return;
         i.addMasteryPoint(p, pts);
         i.markDirty();
+    }
+
+    /** For the admin command: the online wielder or null. */
+    static ServerPlayer adminWielder(MinecraftServer server) { return onlineWielder(server); }
+
+    /** For the admin command: sets the Shinso System's mastery to a percent of its max. False when the player has no such skill. */
+    static boolean adminSetMastery(ServerPlayer p, int percent) {
+        ManasSkillInstance i = shinsoInstance(p);
+        if (i == null) return false;
+        i.setMastery(i.getMaxMastery() * Math.max(0, Math.min(100, percent)) / 100.0);
+        i.markDirty();
+        return true;
     }
 
     // ---------------------------------------------------------------- skills: the wielder has the Shinso System (and the System Lady after her farewell)

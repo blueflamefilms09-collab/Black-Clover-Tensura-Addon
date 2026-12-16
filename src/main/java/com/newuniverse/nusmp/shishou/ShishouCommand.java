@@ -37,7 +37,8 @@ public final class ShishouCommand {
                 .then(Commands.literal("throw").executes(ShishouCommand::throwRecall))
                 .then(Commands.literal("order").then(Commands.argument("mode", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"follow", "stay", "attack"}, b)).executes(ShishouCommand::order)))
                 .then(Commands.literal("broadcast").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::broadcast)))
-                .then(Commands.literal("stomach").then(Commands.literal("auto").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::stomachAuto))));
+                .then(Commands.literal("stomach").then(Commands.literal("auto").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::stomachAuto))))
+                .then(com.newuniverse.nusmp.shishou.system.SystemCommand.node());
     }
 
     private static int say(CommandContext<CommandSourceStack> c, String text) {

@@ -14,7 +14,7 @@ public final class SystemRules {
     public static final double RELEASE_MANA_SHARE = 0.4;
     public static final int AUTHORITY_TICKS = 600, AUTHORITY_TARGET_CAP = 12, AUTHORITY_PULSE_TICKS = 20, AUTHORITY_DAY_TICKS = 24000;
     public static final double AUTHORITY_RANGE = 16.0, AUTHORITY_RAW = 20.0;
-    public static final int LOG_MAX = 40, VIEW_LOG = 12, ACTION_GAP_TICKS = 5;
+    public static final int LOG_MAX = 40, VIEW_LOG = 40, ACTION_GAP_TICKS = 5;
     public static final int ECHO_PERCENT = 2;                             // canon: a later Potential Release has a 2% chance of bringing her voice back
 
     /** Rank for a total magic-stone value (never below the base rank, never above the cap). */

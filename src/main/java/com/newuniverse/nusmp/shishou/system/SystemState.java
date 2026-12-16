@@ -136,6 +136,27 @@ public final class SystemState {
     public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_GOD, s)); }
     public void countEcho() { echoes++; }
 
+    // ---------------------------------------------------------------- admin (7.x, rule 21): reproduce any state without playing for it
+    /** Gives a node without points or prerequisites. */
+    public void adminGrant(SystemRules.Node n) { if (n != null) owned |= n.bit(); }
+
+    /** Takes a node (and every node that needs it) away, without refund. */
+    public void adminRevoke(SystemRules.Node n) {
+        if (n == null) return;
+        owned &= ~n.bit();
+        for (SystemRules.Node o : SystemRules.Node.values()) if (o.requires == n.ordinal()) owned &= ~o.bit();
+    }
+
+    /** Sets Authority to exactly this value (clamped) and unlocks it when it is above the lock line. */
+    public void adminSetAuthority(long now, long value) {
+        authority = AuthorityRules.clamp(value);
+        authStamp = Math.max(authStamp, now);
+        authLocked = AuthorityRules.locked(false, authority);
+    }
+
+    /** Ends Potential Release and Authority and clears both rests, so the next press is free. */
+    public void adminResetTimers() { releaseUntil = 0L; releaseReadyAt = 0L; authUntil = 0L; authDayStart = -1_000_000L; }
+
     // ---------------------------------------------------------------- Potential Release
     /** True when a release can start now: not running, off its rest, and the durability covers its price. */
     public boolean canRelease(long now) { return !released(now) && now >= releaseReadyAt && durability(now) >= SystemRules.RELEASE_DURABILITY; }
