@@ -1,3 +1,3 @@
-[18:13:11] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon stonehide -> true
-[18:13:11] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon cinder_sage -> true
-[18:13:11] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon war_doll -> false
+[18:26:24] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon stonehide -> true
+[18:26:24] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon cinder_sage -> true
+[18:26:24] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon war_doll -> false
