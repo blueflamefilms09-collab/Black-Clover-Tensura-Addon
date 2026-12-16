@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.39.0: every skill its own name colours, framed icons for Unlimited Gacha and Shinso
+
+CHANGED (owner request): skill names no longer share one colour set per class (all Uniques cyan and violet, all Ultimates gold and red). Each skill gets its own colours from its id (`SkillNamePalette`): a themed palette when the id names an element or theme (gacha gold and pink, shinso cyan, fire, ice, wind, dark, devil, ...), else a hue from the id. Extras are one solid colour, Uniques drift between two, Ultimates drift through three with a white highlight (the animation already existed). It applies wherever the name is drawn through `getName()`: the Tensura skill menu, the look-at tooltip and the acquisition message. Skills that set their own colours (Forge Lord, Kamui, Sharingan, Mangekyo, Forge Anvil) keep them. The client setting `visual.skillNameColours` still turns it off.
+NEW: backdrops for the two skill icons that had none, `unlimited_gacha` (gold frame, plum field) and `shinso_system` (cyan frame, deep-teal field), by `tools/gen_skill_backdrop.py`; the old transparent icons are kept in `textures/skill_old/<id>_nobg.png`. Checked all 221 top-level skill icons: only these two (and the round medallions Devil Bond, Devil Magic, Forge Lord, Kamui, which have a filled disc) lacked the square frame.
+REPLACED: the per-class name colours (constants kept in `NUSkill`). KEPT: all icons, ids, the setting.
+COST: none beyond before (name is a few letters, built when drawn). TESTS: `SkillNamePaletteTest`.
+CAVEATS: not seen in a game. The Great Sage style talking and animation for Unlimited Gacha and the Shinso System is NOT in this release (asked separately, needs a plan).
+
 ## 6.38.0: in-character quotes for the Start and Boss advancements
 
 CHANGED (owner request, main advancements only): the descriptions of the 16 Start advancements and the 21 Boss advancements now open with an in-character quote of the series (Asta, Yuno, Noelle, the Wizard King, the Zogratis siblings, Zagred, the dungeon wardens ...), followed by the plain task, so players still know what to do. Titles are unchanged.
