@@ -41,6 +41,9 @@ public final class SystemSelfTests {
         if (!s.canRelease(now)) return Result.fail("a fresh System cannot release");
         s.startRelease(now);
         if (s.canRelease(now + 10) || !s.released(now + 10)) return Result.fail("Potential Release did not start or can start twice");
-        return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save and release rules hold");
+        if (SystemGate.releaseAllowed(true, false) || !SystemGate.releaseAllowed(true, true) || !SystemGate.releaseAllowed(false, false)) return Result.fail("the Potential Release mastery gate is wrong");
+        if (!SystemGate.startsStory(true, true, SystemState.STAGE_SHINSO, false, 1.0) || SystemGate.startsStory(true, false, SystemState.STAGE_SHINSO, false, 0.0) || SystemGate.startsStory(true, true, SystemState.STAGE_LADY, false, 0.0)) return Result.fail("the System Lady story trigger is wrong");
+        if (SystemGate.points(0.04, 100.0) != 4.0 || SystemGate.percent(50, 100) != 50) return Result.fail("the mastery share maths is wrong");
+        return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save, release and mastery-gate rules hold");
     }
 }
