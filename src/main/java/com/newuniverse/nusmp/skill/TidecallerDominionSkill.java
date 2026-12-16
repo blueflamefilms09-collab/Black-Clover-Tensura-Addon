@@ -73,7 +73,7 @@ public class TidecallerDominionSkill extends NUSkill {
         if (!NUConfig.ADEPT_ENABLED.get()) return;
         boolean mastered = i.isMastered(p);
         double upkeep = TidecallerRules.drain(NUConfig.ADEPT_DRAIN.get(), NUConfig.ADEPT_COST_SCALE.get(), mastered);
-        if (upkeep > 0 && !p.isCreative() && !SkillUtil.spendMagicules(p, upkeep)) {          // the sea asks a price each second; dry = it rests
+        if (upkeep > 0 && !p.isCreative() && !charge(i, p, 0, upkeep)) {          // the sea asks a price each second; dry = it rests
             i.setToggled(false);
             i.markDirty();
             onToggleOff(i, p);

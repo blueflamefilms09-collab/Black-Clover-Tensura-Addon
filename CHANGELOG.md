@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.16.1: Dominion drain pays through the skill helper
+FIXED: `UltimateClassSourceScanTest` wants NU skills to pay through `charge`; the Dominion's per-second drain wrote magicules directly. It now uses `charge`. No other change from 6.16.0 (which has no release; this is the build of it).
+
 ## 6.16.0: the Adept fights, the Dominion costs mana, followers earn trust
 NEW: Tidecaller's Dominion drains 12 magicules a second while its toggle is on (x0.75 mastered, x `adeptCostScale`, x `adeptDrain`; creative pays nothing) and switches itself off when you run dry. Server setting `adeptDrain` (0 = free, the old behaviour).
 NEW: the Wavecaller Adept follower casts its own set in fights: Tidal Barrier on a hurt owner, Tsunami Call on packs of 3, Maelstrom on 2, Riptide Dash to close a gap, Pearl Salvo at range, Wave Lash by default. Its own damage, no mana, 1.5x slower cooldowns, one cast per 40 ticks. Server setting `followerCasting`.
