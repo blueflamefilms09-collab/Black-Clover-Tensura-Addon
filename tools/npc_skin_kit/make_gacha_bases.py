@@ -39,7 +39,12 @@ def female_base(name, skin, hair, eyes, tee, leg, accent, print_col, slim=True, 
     s.strip('body', ['....|........|....|........'] * 9 + ['tttt|tttttttt|tttt|tttttttt', 'aaaa|aaaaaaaa|aaaa|aaaaaaaa', '....|........|....|........'], over=True, seed=2, lift=1)
     s.strip('arm_r', ['|'.join(['.' * 4, '.' * aw, '.' * 4, '.' * aw])] * 4 + ['|'.join(['t' * 4, 't' * aw, 't' * 4, 't' * aw])] + ['|'.join(['.' * 4, '.' * aw, '.' * 4, '.' * aw])] * 7, over=True, seed=7, lift=1)
     for x in range(4):
-        for f in ('front', 'back', 'right', 'left'): s.px('leg_l', f, x, 9, (accent_key := 'a', 3), over=True)
+        for f in ('front', 'back', 'right', 'left'): s.px('leg_l', f, x, 9, ('a', 3), over=True)
+    for y in range(0, 10): s.px('leg_r', 'right', 0, y, ('a', 2), over=True); s.px('leg_l', 'left', 0, y, ('a', 2), over=True)         # side seam stripe on the leggings
+    for x in (2, 3, 4, 5): s.px('body', 'front', x, 0, ('a', 3), over=True)                                                       # collar trim
+    for y in (4,):
+        for f in ('front', 'right', 'left', 'back'):
+            for x in range(3 if slim else 4): s.px('arm_r', f, x, y, ('a', 3), over=True)                                              # sleeve hem trim
     return s
 
 def male_fit(name, skin, hair, eyes, box, trim, head='asta', lash='#3a3a48', slim=False, hairmat='h'):
@@ -48,17 +53,18 @@ def male_fit(name, skin, hair, eyes, box, trim, head='asta', lash='#3a3a48', sli
     paint_head(s, head, eyes[0], eyes[1], lash, shadow='#b4b6c6')
     rows = [R('s', 's' * 8, 's' * 8) for _ in range(10)] + [R('b', 'b' * 8, 'b' * 8), R('a', 'a' * 8, 'a' * 8)]
     s.strip('body', rows, seed=3, folds=.1); s.cap('body', 'top', ['ssssssss'] * 4); s.cap('body', 'bottom', ['bbbbbbbb'] * 4)
-    # six-pack, painted pixel by pixel on the body front (8 x 12): groove, two pecs, 2x3 ab blocks with dark gaps, oblique shading
+    # six-pack, painted pixel by pixel on the body front (8 x 12), HIGH CONTRAST so it reads at game size: dark sternum groove, two pecs with a shadow line under them, 2x3 bright ab blocks with dark gaps, dark obliques
     for y in range(0, 10):
-        for x in (3, 4): s.px('body', 'front', x, y, ('s', 1))                                  # sternum groove
-    for y in (1, 2, 3):
-        for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, y, ('s', 3 if y < 3 else 2))      # pecs, shadow underneath
+        for x in (3, 4): s.px('body', 'front', x, y, ('s', 0))                                  # sternum groove
+    for y in (1, 2):
+        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 4))                            # pecs (bright)
+    for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, 3, ('s', 0))                          # shadow line under the pecs
     for y in (4, 6, 8):
-        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 2))                            # gaps
+        for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, y, ('s', 4))                      # ab blocks, upper edge lit
     for y in (5, 7, 9):
-        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 3))                            # ab blocks
+        for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, y, ('s', 1))                      # gaps between the blocks
     for y in range(4, 10):
-        for x in (0, 7): s.px('body', 'front', x, y, ('s', 1))                                  # obliques
+        for x in (0, 7): s.px('body', 'front', x, y, ('s', 0))                                  # obliques
     aw = 3 if slim else 4
     s.strip('arm_r', ['|'.join(['s' * 4, 's' * aw, 's' * 4, 's' * aw])] * 12, seed=5, folds=.1); s.cap('arm_r', 'top', ['s' * aw] * 4); s.cap('arm_r', 'bottom', ['s' * aw] * 4)
     s.strip('leg_r', ['|'.join(['b' * 4] * 4) if i < 5 else '|'.join(['s' * 4] * 4) for i in range(12)], seed=6, folds=.1); s.cap('leg_r', 'top', ['bbbb'] * 4); s.cap('leg_r', 'bottom', ['ssss'] * 4)
@@ -82,18 +88,39 @@ def golem_base(skin_mid, glow):
 
 def extras(kind, s):
     """non-armour 3D body parts as x_ kit bones (ears, tails, snout, long hair, disc). Returns the Armour (kit=True) or None."""
-    a = Armour({'h': s.mats['h'], 'a': s.mats.get('a', s.mats['h']), 'k': ramp('#2a2f3a'), 'w': ramp('#eef4fb'), 'g': ramp('#e8b84c'), 'v': ramp('#6a4fc0')}, 128)
+    a = Armour({'h': s.mats['h'], 'a': s.mats.get('a', s.mats['h']), 'r': ramp('#d87a98'), 'i': ramp('#8fd0f0'), 'k': ramp('#2a2f3a'), 'w': ramp('#eef4fb'), 'g': ramp('#e8b84c'), 'v': ramp('#6a4fc0')}, 128)
     if kind == 'wolf':
         for sx in (1, -1):
-            x = 1.6 if sx > 0 else -4.6; a.box('armorHead', [x, 32, -0.5], [3, 3, 2], 'h', 0, seed=3, mirror=False); a.box('armorHead', [x + .5, 35, -.2], [2, 2, 1], 'h', 0, seed=4, mirror=False, lift=1)
-        for k, (w, h, d, y, z) in enumerate(((4, 4, 4, 10, 2), (5, 5, 5, 9, 5), (5, 5, 5, 11.5, 8), (4, 4, 4, 14, 11), (3, 3, 3, 17, 13))):
-            a.box('armorBody', [-w / 2, y, z], [w, h, d], 'h', 0, seed=10 + k, mirror=False, lift=k % 2)            # bushy tail curling up and back
+            x = 1.5 if sx > 0 else -4.5
+            a.box('armorHead', [x, 32, 0], [3, 3, 2], 'h', 0, seed=3, mirror=False)                       # ear base
+            a.box('armorHead', [x + (.5 if sx > 0 else .5), 35, .3], [2, 3, 1], 'h', 0, seed=4, mirror=False, lift=1)   # narrowing tip
+            a.box('armorHead', [x + 1, 37, .5], [1, 2, 1], 'i', 0, seed=5, mirror=False, lift=2)
+        for k, (w, y, z, ang) in enumerate(((4, 10, 2, 0), (5, 10.0, 4, 12), (6, 10.8, 6.2, 22), (7, 12.0, 8.2, 32), (6, 13.6, 10.0, 42), (5, 15.4, 11.4, 52), (4, 17.4, 12.4, 62))):    # bushy tail: segments overlap and curl upward (rotated about x)
+            a.box('armorBody', [-w / 2, y, z], [w, w, 3], 'w' if k == 6 else 'h', 0, [ang, 0, 0], [0, y + w / 2, z + 1.5], seed=30 + k, mirror=False, lift=1 if k % 2 else 0)
+        for k, (x, y, z) in enumerate(((-2, 11, 5), (2, 12.5, 8), (-2, 13.8, 10.8), (2, 15.2, 13.2))):                       # fur tufts on the sides of the tail
+            a.box('armorBody', [x - 1, y + 1, z], [2, 3, 2], 'w', 0, seed=40 + k, mirror=False, lift=2)
+        for k, (x, z, w, d) in enumerate(((-4, -1, 3, 3), (1, -1.5, 3, 3), (-1.5, 2.5, 3, 3), (-5, 2, 2, 3), (3, 2, 2, 3))):  # swept-back mane wedges on the crown
+            a.box('armorHead', [x, 32, z], [w, 3 + k % 2, d], 'h', 0, seed=50 + k, mirror=False, lift=1)
         return a
-    if kind == 'longhair':
-        a.box('armorHead', [-4.5, 21, 3.9], [9, 11, 2], 'h', 0, seed=2, mirror=False)                         # back of the head, joins the skull
-        a.box('armorBody', [-4, 11, 2.3], [8, 13, 2], 'h', 0, seed=5, mirror=False, lift=-1)                  # falls over the back, hugging the body (body back is z=2)
-        a.box('armorBody', [-3, 3, 2.3], [6, 8, 2], 'h', 0, seed=7, mirror=False, lift=-1)                    # narrower tier
-        a.box('armorBody', [-2, 0, 2.3], [4, 3, 2], 'h', 0, seed=9, mirror=False, lift=-2)                    # pointed tip
+    if kind == 'swept':                  # Crimson Sovereign: swept-back hair wedges (black, crimson tips) on the crown and back
+        for k, (x, z, w, d, h) in enumerate(((-4, -3, 3, 3, 2), (-1, -3.5, 3, 3, 3), (2, -3, 3, 3, 2), (-4.5, 0.5, 3, 3, 3), (1.5, 0.5, 3, 3, 3), (-1.5, 3.2, 3, 3, 3), (-5, 3.5, 2, 3, 2), (3, 3.5, 2, 3, 2))):
+            a.box('armorHead', [x, 32, z], [w, h, d], 'h', 0, seed=60 + k, mirror=False, lift=1 + (k % 2))
+        for k, (x, z) in enumerate(((-2.5, 4.2), (0.5, 4.4))): a.box('armorHead', [x, 27.5, z], [2, 5, 1], 'h', 0, seed=70 + k, mirror=False, lift=1)
+        a.box('armorHead', [-1, 34.0, -3.2], [1, 1, 1], 'a', 0, seed=80, mirror=False, lift=1); a.box('armorHead', [2, 33.5, -3.2], [1, 1, 1], 'a', 0, seed=81, mirror=False, lift=1)
+        return a
+    if kind == 'bun1':                      # Ember: one high top-knot bun, gold hair tie, short strands at the nape
+        a.box('armorHead', [-2.5, 32, 0.5], [5, 4, 4], 'h', 0, seed=2, mirror=False, lift=1)
+        a.box('armorHead', [-1.5, 36, 1.0], [3, 1, 3], 'h', 0, seed=3, mirror=False, lift=2)
+        a.box('armorHead', [-3, 32.0, 0.2], [6, 1, 5], 'g', 0, seed=4, mirror=False, lift=3)
+        a.box('armorHead', [-4, 24.2, 3.9], [8, 7, 1], 'h', 0, seed=5, mirror=False)
+        return a
+    if kind == 'bun2':                      # Veil Empress: two side buns with a rose hair-band and a pearl each
+        for sx in (1, -1):
+            x = 3.2 if sx > 0 else -7.2
+            a.box('armorHead', [x, 29.0, -1.0], [4, 4, 4], 'h', 0, seed=2 + sx, mirror=False, lift=1)
+            a.box('armorHead', [x + (.5 if sx > 0 else 1.5), 33.0, -.5], [2, 1, 3], 'h', 0, seed=4, mirror=False, lift=2)
+            a.box('armorHead', [x + (1.5 if sx > 0 else 1.5), 29.8, -2.1], [1, 1, 1], 'w', 0, seed=6, mirror=False, lift=4)
+        a.box('armorHead', [-4, 24.2, 3.9], [8, 7, 1], 'h', 0, seed=5, mirror=False)
         return a
     if kind == 'snout':
         a.box('armorHead', [-2, 25, -7], [4, 2, 3], 'h', 0, seed=3, mirror=False, lift=1); a.box('armorHead', [-1, 25, -8], [2, 1, 1], 'k', 0, seed=4, mirror=False)
@@ -134,8 +161,8 @@ def decor(cid, s):
         px2(s, 'leg_r', 'front', [(1, 2), (2, 6), (1, 8)], ('y', 3)); px2(s, 'arm_r', 'front', [(1, 9)], ('y', 3))
     if cid == 'crimson_sovereign':
         s.mats['c'] = ramp('#c4203a')
-        px2(s, 'head', 'front', [(1, 1), (2, 2), (2, 3)], ('c', 3), True)                                                            # crimson hair streak
-        px2(s, 'head', 'front', [(6, 3), (6, 4), (5, 5)], ('c', 1))                                                                  # scar across the right cheek
+        px2(s, 'head', 'front', [(1, 0), (2, 0), (1, 1)], ('c', 3), True)                                                            # crimson hair streak
+        pass
         px2(s, 'arm_r', 'front', [(1, y) for y in range(1, 9)] + [(2, 3), (2, 6)], ('c', 2)); px2(s, 'arm_r', 'right', [(1, 3), (1, 4), (1, 5)], ('c', 2))   # crimson sigil lines on the right arm
         px2(s, 'head', 'right', [(3, 5)], ('c', 4), True)                                                                            # earring
     if cid == 'veil_empress':
@@ -151,12 +178,12 @@ def decor(cid, s):
         s.mats['g'] = ramp('#6fe4ff')
         px2(s, 'body', 'back', [(2, 2), (3, 3), (4, 3), (5, 4), (3, 6), (4, 7)], ('g', 3)); px2(s, 'head', 'front', [(3, 0), (4, 1)], ('g', 3), True)
 CAST = [
- ('ember_archmage', lambda: female_base('ember', ramp('#c98f63'), '#d6451f', ('#8a5a10', '#f0c040'), '#efe3cf', '#a8222e', '#e8b84c', '#e8742a', slim=True, head='charlotte', lash='#5a1a10'), 'longhair', True),
+ ('ember_archmage', lambda: female_base('ember', ramp('#c98f63'), '#d6451f', ('#8a5a10', '#f0c040'), '#efe3cf', '#a8222e', '#e8b84c', '#e8742a', slim=True, head='charlotte', lash='#5a1a10'), 'bun1', True),
  ('winterfang', lambda: male_fit('winterfang', ramp('#e8c4a8'), '#eef4fb', ('#2a6ea8', '#7fd8ff'), '#3d6aa8', '#dfeaf7', head='asta', lash='#9fb4cc'), 'wolf', False),
  ('hollow_star', lambda: female_base('hollow', ramp('#ecd2c4'), '#b9a6e8', ('#4a3a9a', '#c8b8ff'), '#2a2a5a', '#1c1c3e', '#e8d890', '#e8d890', slim=True, head='noelle', lash='#5a4a8a'), None, True),
  ('last_bulwark', lambda: golem_base('#7e8794', '#6fe4ff'), None, False),
- ('crimson_sovereign', lambda: male_fit('crimson', ramp('#e6c6b4'), '#2a1a22', ('#7a1020', '#ff4a5a'), '#1c1620', '#c4203a', head='folgen', lash='#1a1018'), None, False),
- ('veil_empress', lambda: female_base('veil', ramp('#f0d4c6'), '#1c1822', ('#6a3a58', '#e88aa8'), '#e8c8d4', '#9aa4b8', '#e8e0f0', '#d87a98', slim=True, head='shizu', lash='#2a1a28'), 'longhair', True),
+ ('crimson_sovereign', lambda: male_fit('crimson', ramp('#e6c6b4'), '#2a1a22', ('#7a1020', '#ff4a5a'), '#1c1620', '#c4203a', head='folgen', lash='#1a1018'), 'swept', False),
+ ('veil_empress', lambda: female_base('veil', ramp('#f0d4c6'), '#1c1822', ('#6a3a58', '#e88aa8'), '#e8c8d4', '#9aa4b8', '#e8e0f0', '#d87a98', slim=True, head='shizu', lash='#2a1a28'), 'bun2', True),
  ('fenrir', lambda: male_fit('fenrir', ramp('#cfd8e6'), '#e6eef8', ('#1a5ea8', '#4ad8ff'), '#5a7aa8', '#eef4fb', head='asta', lash='#7a90b0'), 'snout', False),
 ]
 if __name__ == '__main__':
