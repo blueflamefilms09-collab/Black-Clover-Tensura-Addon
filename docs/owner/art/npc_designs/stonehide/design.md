@@ -29,7 +29,7 @@ Previews: `art1_{front,three,back}_{armour,nude}.png` (+ `art1_overview.png`). O
 - Shield is now a standalone slab with brass rims; maul is a long haft + big five-knob stone head with a rune gem.
 
 ## Weapon: CAIRNBREAKER (stone-knuckle maul, with the Monolith shield as its off-hand half)
-Engravings (rule 6, to wire later): severance? no - fits lore: `tensura:barrier_piercing`-style heavy crush is not right; use `holy_weapon`-free set: engravings to list in WeaponEngravings later = *sturdiness/gravity class* (to be picked by main from the #tensura:engraving tag).
+Engravings (rule 6) are not picked here; main chooses them from the `#tensura:engraving` tag when wiring (heavy-crush / guard fit).
 1. **Landslide Slam** - 1.2 s charge, then the maul drives into the ground; a cone of rubble rolls forward, knocking back and staggering.
 2. **Monolith Guard** - hold block: shield plants, absorbs damage into a stored "Weight" counter; releasing it shoves everyone in front away with the stored amount.
 3. **Fault Line** - a glowing crack races from his feet; enemies on it are slowed and take bonus damage from the next hit.
