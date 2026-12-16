@@ -86,6 +86,12 @@ def wolf_ears(a, inner='i', seed=0):
         x = 1.6 if sx > 0 else -4.6
         a.box('armorHead', [x, 32, -0.5], [3, 3, 2], {'front': ['hhh', 'hih', 'hhh'], 'back': ['hhh'] * 3, 'left': ['hh'] * 3, 'right': ['hh'] * 3, 'top': ['hhh'] * 2, 'bottom': ['hhh'] * 2}, 0, seed=seed + sx, mirror=False)
         a.box('armorHead', [x + .5, 35, -0.2], [2, 2, 1], 'h', 0, seed=seed + 5 + sx, mirror=False, lift=1)
+def wolf_tail(a, seed=30, fluff=True):
+    """bushy tail: seven overlapping segments that swell then taper and curl up behind, pale tip, side fur tufts."""
+    for k, (w, y, z, ang) in enumerate(((4, 10, 2, 0), (5, 10.0, 4, 12), (6, 10.8, 6.2, 22), (7, 12.0, 8.2, 32), (6, 13.6, 10.0, 42), (5, 15.4, 11.4, 52), (4, 17.4, 12.4, 62))):
+        a.box('armorBody', [-w / 2, y, z], [w, w, 3], 'w' if k == 6 else 'h', 0, [ang, 0, 0], [0, y + w / 2, z + 1.5], seed=seed + k, mirror=False, lift=1 if k % 2 else 0)
+    if fluff:
+        for k, (x, y, z) in enumerate(((-2, 11, 5), (2, 12.5, 8), (-2, 13.8, 10.8), (2, 15.2, 13.2))): a.box('armorBody', [x - 1, y + 1, z], [2, 3, 2], 'w', 0, seed=seed + 10 + k, mirror=False, lift=2)
 def extras(kind, s):
     """non-armour 3D body parts as x_ kit bones (ears, tails, snout, long hair, disc). Returns the Armour (kit=True) or None."""
     a = Armour({'h': s.mats['h'], 'a': s.mats.get('a', s.mats['h']), 'r': ramp('#d87a98'), 'i': ramp('#e89aa8'), 'm': ramp('#6f86a6'), 'k': ramp('#2a2f3a'), 'w': ramp('#eef4fb'), 'g': ramp('#e8b84c'), 'v': ramp('#6a4fc0')}, 128)
@@ -124,7 +130,7 @@ def extras(kind, s):
         a.box('armorHead', [-2, 25, -7], [4, 2, 3], 'h', 0, seed=3, mirror=False, lift=1); a.box('armorHead', [-1, 25, -8], [2, 1, 1], 'k', 0, seed=4, mirror=False)
         a.box('armorHead', [-5, 21, -3], [10, 3, 7], 'h', 0, seed=21, mirror=False, lift=1)                          # fur ruff round the neck (body part)
         a.box('armorBody', [-4.5, 21, -2.8], [9, 2, 1], 'h', 0, seed=22, mirror=False, lift=2)
-        a = extras_add_wolf(a, s); return a
+        wolf_ears(a, seed=3); wolf_tail(a, 60); return a
     if kind == 'disc':
         for k, r in enumerate((14, 12, 10)):
             a.box('armorBody', [-r / 2, 12 + (14 - r) // 2 + 3, 4.2 + k * 1.2], [r, r, 1], 'v' if k != 1 else 'g', 0, seed=20 + k, mirror=False, lift=k)
@@ -167,7 +173,10 @@ def decor(cid, s):
         px2(s, 'head', 'front', [(0, 1), (7, 2), (3, 0)], ('w', 4), True); px2(s, 'head', 'left', [(2, 2), (5, 4)], ('w', 4), True)   # pearls in the hair
         px2(s, 'head', 'front', [(3, 6), (4, 6)], ('r', 2)); px2(s, 'body', 'front', [(2, 4), (5, 7)], ('r', 3))                     # rose lips, petal prints
     if cid == 'fenrir':
-        s.mats['i'] = ramp('#4ad8ff'); s.mats['k'] = ramp('#2a3a58')
+        s.mats['i'] = ramp('#4ad8ff'); s.mats['k'] = ramp('#2a3a58'); s.mats['g'] = ramp('#e8b84c')
+        for part, y0 in (('arm_r', 7), ('leg_r', 8)):                                                                                   # darker fur on the lower arms and legs (wolf 'gloves and socks')
+            for face in ('front', 'back', 'left', 'right'): px2(s, part, face, [(x, y) for x in range(4) for y in range(y0, 12)], ('k', 2), False, True)
+        for face in ('front', 'back', 'left', 'right'): px2(s, 'arm_r', face, [(x, 6) for x in range(4)], ('g', 3), False, True)       # broken gold shackle bands at the wrists
         px2(s, 'arm_r', 'front', [(1, 11), (2, 11)], ('k', 1), False, True); px2(s, 'leg_r', 'front', [(1, 11), (2, 11)], ('k', 1), False, True)                                         # claws (dark fingertips)
         px2(s, 'body', 'front', [(2, 1), (2, 2), (1, 3), (5, 1), (5, 2), (6, 3)], ('i', 3))                                          # glowing frost-lightning veins
         px2(s, 'arm_r', 'front', [(1, 5), (2, 6)], ('i', 3)); px2(s, 'body', 'front', [(0, 0), (1, 0), (6, 0), (7, 0), (0, 1), (7, 1)], ('i', 2), True)

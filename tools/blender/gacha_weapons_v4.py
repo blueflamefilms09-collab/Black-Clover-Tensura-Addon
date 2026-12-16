@@ -150,6 +150,29 @@ def build(wid):
         EXTRA_LIGHT = (0, -.5, OZ)
         CLOSE = ((1.8, -2.6, OZ + .25), (0, 0, OZ - .05))
         cam = ((3.8, -5.6, 2.1), (0, 0, 1.5))
+    elif wid == 'fenrir':        # Brokenbond: a chain-and-fang weapon (grip with a broken shackle cuff, a swinging gold-and-iron chain, a frost crescent fang on the end); the bound wolf's snapped chain made a weapon
+        GOLDF = mat('goldf', tex('goldf', (222, 160, 56), (150, 100, 30), (244, 200, 100), 23), 7, emit=.1, metal=.4, rough=.45); IRON = mat('iron', tex('iron', (96, 104, 120), (58, 64, 78), (150, 160, 180), 31), 8, metal=.5, rough=.5)
+        FANG = mat('fang', tex('fang', (170, 224, 248), (84, 160, 226), (240, 252, 255), 32), 6, emit=.7, rough=.3); FROST = glow('frost', (.75, .95, 1), 3.4); WRAP = mat('wrap', tex('wrap', (40, 52, 90), (24, 32, 62), (84, 104, 160), 33, stripe=(232, 184, 76)), 12)
+        cyl('grip', .042, .042, -.4, .45, WRAP, 8)
+        for z in (-.3, -.05, .2, .4): cyl('band%.2f' % z, .05, .05, z, z + .04, GOLDF, 8)
+        bpy.ops.mesh.primitive_torus_add(major_radius=.11, minor_radius=.025, location=(0, 0, -.45), major_segments=12, minor_segments=5, rotation=(math.radians(90), 0, 0)); o = bpy.context.object; o.name = 'shackle'; o.data.materials.append(GOLDF)
+        box('shackle_gap', (.09, .07, .05), (0, 0, -.58), IRON); cyl('cap', .06, .05, .45, .52, GOLDF, 8)
+        pts = []
+        for i in range(16):                               # the chain hangs from the grip in a lazy S-curve
+            t = i / 15; pts.append(Vector((.55 * math.sin(t * 2.6) * t, 0, .55 + 1.45 * t)))
+        for i in range(15):
+            p0, p1 = pts[i], pts[i + 1]; mid = (p0 + p1) / 2; d = p1 - p0
+            bpy.ops.mesh.primitive_torus_add(major_radius=.075, minor_radius=.02, location=mid, major_segments=8, minor_segments=4); o = bpy.context.object; o.name = 'link%d' % i; o.rotation_mode = 'QUATERNION'
+            q = d.to_track_quat('Y', 'Z')                                           # link's long axis along the chain; ring plane contains the chain
+            if i % 2: q = q @ __import__('mathutils').Quaternion((0, 1, 0), math.pi / 2)   # every other link turned 90 degrees, like a real chain
+            o.rotation_quaternion = q; o.scale = (1, 1.5, 1); o.data.materials.append(GOLDF if i % 3 else IRON)
+        end = pts[-1]; R = .36; cx, cz = end.x - R * math.cos(math.radians(80)), end.z - R * math.sin(math.radians(80)) - .08
+        def C(t): a = math.radians(-35 + 245 * t); return Vector((cx + R * math.cos(a), 0, cz + R * math.sin(a)))
+        blade_c('crescent', C, lambda t: .095 * math.sin(math.pi * min(1, .06 + .94 * t)) ** .7 + .006, lambda t: .04 * (1 - .4 * t), FANG, 20)
+        blade_c('crescent_edge', C, lambda t: .014 * math.sin(math.pi * t) + .003, lambda t: .05, FROST, 20)
+        box('join', (.14, .1, .1), (end.x, 0, end.z - .04), GOLDF); bpy.ops.mesh.primitive_torus_add(major_radius=.06, minor_radius=.018, location=(end.x, 0, end.z + .02), major_segments=8, minor_segments=4); o = bpy.context.object; o.data.materials.append(GOLDF)
+        for k in range(3): bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.035, radius2=0, depth=.14 + .03 * k, location=C(.18 + .22 * k) + Vector((0, 0, -.03)), rotation=(0, math.radians(90 - 40 * k), 0)); o = bpy.context.object; o.data.materials.append(FANG)
+        cam = ((3.6, -4.8, 1.5), (.1, 0, 1.15))
     elif wid == 'last_bulwark':  # Bastion Aegis: stone tower shield with glowing seams (Better Combat/vanilla shield path)
         STONE = mat('stone', tex('stone', (118, 126, 138), (70, 78, 90), (170, 178, 190), 13), 6, rough=.9); MOSS = mat('moss', tex('moss', (90, 122, 66), (56, 84, 44), (130, 170, 96), 14), 8); SEAM = glow('seam', (.3, .9, 1), 4); CORE = glow('core', (.7, 1, 1), 9)
         box('plate', (1.1, .16, 1.9), (0, 0, 1), STONE)
