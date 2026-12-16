@@ -596,7 +596,7 @@ public class NamelessBoss extends ArcBoss {
     }
 
     /** The players who qualify for his reward, resolved to online players (called once, at his death). */
-    java.util.List<ServerPlayer> fighters() {
+    java.util.List<ServerPlayer> rewardFighters() {
         java.util.List<ServerPlayer> out = new java.util.ArrayList<>();
         if (!(level() instanceof ServerLevel sl)) return out;
         for (var e : dealt.entrySet()) {
@@ -613,7 +613,7 @@ public class NamelessBoss extends ArcBoss {
     void payOnce() {
         if (paid || !(level() instanceof ServerLevel sl)) return;
         paid = true;
-        NamelessReward.pay(fighters(), sl.random::nextDouble);
+        NamelessReward.pay(rewardFighters(), sl.random::nextDouble);
     }
 
     private void finishLast() {
