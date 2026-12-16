@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.46.0: Skills and Evolution System pages remade so every word can be read
+
+REPLACED (owner): the Skills, Evolve and Sword pages no longer use the baked-in picture of tiny slots. They sit on a new empty Forge frame (`panel/frame.png`, built by `tools/shishou/build_frame_panel.py`: same outline, feathers, header and halo, night-sky inside) and the game draws the inside: Skills/Sword = two columns of big cards like the first System window (full name, Japanese name, cost, what it needs, gold edge = can buy, cyan = owned), five rows, scrolling (wheel / arrow keys, scroll thumb); Evolve = a tree with glowing lines, rings (tick = owned, gold = can buy) and every name on a plate in the normal font. These pages draw larger (up to 660 px wide, fits the window).
+KEPT: Status ("The System Lady"), Casts, Merge, Library, Log pages and the Authority bar exactly as in 6.45.0; the old skills/evolution pictures stay in the jar; the plain screens remain the fallback.
+COST: client only, while open: Skills about 10 cards (few fills each), Evolve 10 rings and 9 lines (a few hundred small fills). No packets added.
+TESTS: no new test; the CI build compiles the screen. Preview: `docs/previews/system/frame_mockup.png` (`tools/shishou/mock_frame_screens.py`).
+CAVEATS: not seen in a game, the preview is a drawing with the same layout numbers; Japanese names need the game's unicode font; the long hint line wraps to two lines.
+
 ## 6.45.0: System screens rebuilt on the Forge GUI art, plus the System lane's work
 
 REPLACED: the System / Shinso screens (status "The System Lady", skills grid, evolution tree, casts/orders list, library, consolidation, record) are drawn by `ForgeSystemScreen` on the Forge GUI panels (cut-out panels in `textures/gui/system/panel/`, HUD pieces in `textures/gui/system/hud/`, built by `tools/shishou/build_forge_panels.py`). The text, slots and bars are drawn over the empty areas of the art. The earlier screens stay as the fallback behind the System look setting.
