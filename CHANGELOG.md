@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.23.6: Teacher skill icons staged (Unique crest, Ultimate scene), skill-icon generator installed
+NEW (staged, not wired): `textures/gui/skills/teacher_unique_{16,32,64}.png` (silver wolf crest on transparency) and `teacher_ultimate_{16,32,64}.png` (ivory spirit, gold sword, kneeling figure on emerald). Masters, hand-tuned overrides, checks and the preview are in `docs/owner/art/teacher_icons/`; the generator is in `.claude/skills/skill-icon/` (offline by default, no uploads, no API calls).
+WHY NOT WIRED: the registry has NO Unique-stage Teacher skill, so the Unique crest has no id. The only Teacher skill is the Ultimate `shishou` ("Shishou, the Teacher"; its abilities now live on the Shinso System wheel since 6.19.0). `shishou` is in the animated-icon manifest (`tools/skills/icons_v3.txt`, 12-frame strip, gold frame colour rule, must differ from the classic icon), so swapping its picture means changing the animated strip and the v3 icon tests together. Nothing existing was touched; Unlimited Gacha untouched.
+NEEDS FROM OWNER: which skill the Unique crest belongs to (a new Teacher Unique skill, or an existing one), and whether the Ultimate scene replaces the animated `shishou` icon (then it becomes static or I build a 12-frame strip).
+CAVEATS: not seen in a game.
+
 ## 6.23.5: release titles and notes say what was worked on
 FIXED (CI, `.github/workflows/build.yml`): the pre-release title was always "Multiverse <version> (build N)" and the notes were taken from the newest `## [x]` section, which skipped every `## 6.x:` entry and so showed the old "Elf Reincarnation event" text. Now the title is the heading of the newest CHANGELOG section ("6.23.5: release titles ... (build N)") and the notes are that section. Releases already published keep their old title and notes (this session cannot edit releases).
 FINDING (size): the weapon mesh text is ALREADY packed in the jar (924 mesh files = 22.6 MB of 486 MB compressed; source text is 366 MB), so packing it again saves nothing. The jar is 486 MB: textures 362 MB (weapon 123, Djinn 43, weapon_vu 27, card art 19, rune particles 18, boss meshes 17), sounds 31, code 24, meshes 23, animations 9, data 10. The only large lever left is the approved 512 px texture cut, which needs the 1024 px tests updated with it.
