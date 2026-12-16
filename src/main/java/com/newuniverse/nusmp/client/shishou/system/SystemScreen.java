@@ -97,11 +97,6 @@ public class SystemScreen extends Screen {
             String label = i == 2 ? "Evolve" : i == 3 ? "Consol." : i == 5 ? "Log" : TABS[i];
             g.drawString(font, label, tx + TAB_W / 2 - font.width(label) / 2, ty + 3 - lift, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
         }
-        if (v.stage() >= SystemState.STAGE_LADY) {                                       // she stands faintly BEHIND the page, low on the right, clear of the bars and the text
-            g.setColor(1f, 1f, 1f, 0.16f);
-            g.blit(ANGEL, x + W - 108, y + H - 150, 72, 90, 0, 0, 160, 200, 160, 200);
-            g.setColor(1f, 1f, 1f, 1f);
-        }
         hoverNode = -1;
         int px = x + 10, py = y + 46;
         if (booting) boot(g, px, py, tt);
@@ -119,7 +114,8 @@ public class SystemScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(dx * 6, dy * 5, 30);
         g.setColor(1f, 1f, 1f, 0.9f);
-        g.blit(WOLF, x + W - 44, y + H - 44, 34, 34, 0, 0, 32, 32, 32, 32);
+        if (v.stage() >= SystemState.STAGE_LADY) g.blit(ANGEL, x + W - 56, y + H - 64, 44, 55, 0, 0, 160, 200, 160, 200);     // 7.x: once she is in control she takes the wolf's place, bottom right, clear of every card and bar
+        else g.blit(WOLF, x + W - 44, y + H - 44, 34, 34, 0, 0, 32, 32, 32, 32);
         g.setColor(1f, 1f, 1f, 1f);
         g.pose().popPose();
         g.pose().popPose();
