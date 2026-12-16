@@ -11,7 +11,7 @@ Nothing under `src/` was changed; the items are not registered. 10 items (Aurora
 | zephyrs_sigh | gale_lancer | 517 |
 | aurora_tonic_tray / aurora_lantern | aurora_maid | 659 / 552 |
 | nightfalls_reach | void_fletcher | 375 |
-| seraph_wing_halberd | war_doll | 933 |
+| seraph_wing_halberd | war_doll | 2492 (feather fan v2) |
 | timekeepers_bulwark | clockwork | 1110 |
 | sunbrand | dawnbreaker | 856 |
 

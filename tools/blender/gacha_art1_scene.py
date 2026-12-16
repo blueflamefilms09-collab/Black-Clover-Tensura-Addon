@@ -218,14 +218,17 @@ def w_doll():
     lathe(((0, 0), (1.6, .2), (1.6, 6.4), (0, 6.6)), nv, 8, (0, 0, 2), 'grip'); [lathe(((1.4, 0), (2.0, .2), (2.0, .7), (1.4, .9)), gd, 8, (0, 0, 3 + i * 2.0), 'wrap') for i in range(3)]
     lathe(((0, 0), (1.2, .2), (.8, 2.6), (0, 3.4)), gd, 6, (0, 0, -6.4), 'butt'); lathe(((0, 23), (2.4, 23.3), (2.4, 24.6), (1.4, 25.8), (0, 26.0)), gd, 8, (0, 0, 0), 'collar'); gem((0, -1.5, 24.6), .9, ge, 4, 'gem')
     blade([(0, 25), (1.3, 27), (1.5, 32), (0, 38), (-1.5, 32), (-1.3, 27)], 1.2, sw, (0, 0, 0), .3, 'point'); tube([(0, -.7, 26), (0, -.7, 36)], .3, gd, 4, 'pointridge')
-    blade([(-3, 0), (3, 0), (8.6, 4.6), (7.4, 9.6), (3.6, 12.4), (0, 13.4), (-3.6, 12.4), (-7.4, 9.6), (-8.6, 4.6)], .6, pw, (0, 0.9, 25), 0, 'wingbase')
+    # feather fan v2: two layers (a lilac back tier, an ivory front tier) staggered in depth, pointed feathers with a lighter spine and a gold quill; no solid base plate
+    ivory, lilac, spine = M('fv', '#e9e3d2', 'cloth', glow=.1), M('fl', '#98a4dc', 'cloth', glow=.1), M('fs', '#ffffff', 'glow', glow=1.2)
     for sg in (-1, 1):
-        for ang, ln, w in ((20, 10.5, 2.9), (45, 9.0, 2.7), (70, 7.2, 2.4)):
-            ft = [(0, 0), (w * .5, ln * .1), (w * .9, ln * .32), (w, ln * .55), (w * .8, ln * .8), (w * .4, ln * .95), (0, ln), (-w * .4, ln * .95), (-w * .8, ln * .8), (-w, ln * .55), (-w * .9, ln * .32), (-w * .5, ln * .1)]
-            blade(ft, .9, M('pwf', '#eeeef4', 'glow', glow=.55) if ang != 45 else M('pwf2', '#d4d8ea', 'glow', glow=.5), (sg * 1.5, 0, 25), 0, 'feather', (0, -sg * ang, 0)); a_ = math.radians(ang)
-            tube([(sg * (1.5 + math.sin(a_) * 0.6), -.55, 25 + math.cos(a_) * .6), (sg * (1.5 + math.sin(a_) * ln * .6), -.55, 25 + math.cos(a_) * ln * .6)], .26, gd, 4, 'quill')
+        for tier, (angs, ln0, w0, yy, mt) in enumerate(((((8, 28, 48, 68, 88), 11.5, 2.6, 0.9, lilac)), (((18, 38, 58, 78), 9.8, 2.5, -0.2, ivory)))):
+            for n_, ang in enumerate(angs):
+                ln = ln0 * (1.0 - .06 * n_); w = w0
+                ft = [(0, 0), (w * .75, ln * .22), (w, ln * .55), (w * .5, ln * .88), (0, ln), (-w * .5, ln * .88), (-w, ln * .55), (-w * .75, ln * .22)]
+                blade(ft, .7, mt, (sg * 1.5, yy, 25), .12, 'feather', (0, sg * ang, 0)); a_ = math.radians(ang)
+                tube([(sg * (1.5 + math.sin(a_) * .8), yy - .45, 25 + math.cos(a_) * .8), (sg * (1.5 + math.sin(a_) * ln * .85), yy - .45, 25 + math.cos(a_) * ln * .85)], .2, spine if tier else gd, 4, 'quill')
     tube([(0.8, 0, 13), (1.8, 0, 9), (1.2, 0, 5), (2.0, 0, 2)], .5, nv, 4, 'ribbon')
-    tube([(5.5 * math.cos(t * .4488), 0, 40 + 5.5 * math.sin(t * .4488)) for t in range(0, 14)], .24, M('halo', '#fff0b0', 'glow', glow=1.8), 4, 'halo', True)
+    tube([(5.5 * math.cos(t * .4488), 0, 40 + 5.5 * math.sin(t * .4488)) for t in range(0, 14)], .24, M('halo', '#f0d890', 'glow', glow=1.0), 4, 'halo', True)
     for a_ in (0.7, 2.3, 3.9, 5.5): gem((5.5 * math.cos(a_), 0, 40 + 5.5 * math.sin(a_)), .6, M('star', '#ffffff', 'glow', glow=6), 4, 'star')
     return dict(r=(root, (0, 8), .7, (10, 0, 0)))
 
