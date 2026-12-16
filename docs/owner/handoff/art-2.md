@@ -1,0 +1,30 @@
+# LANE ART-2 handoff (branch claude/lane-art-2)
+Status log:
+- [done] Nameless current showcase + redesign proposal: `docs/owner/art/nameless_current/` (NEW previews/proposal; nothing replaced, nothing wired).
+- [todo] ember_archmage, winterfang, hollow_star, last_bulwark, crimson_sovereign, veil_empress, fenrir (see lane brief).
+Tools: bpy 5.3.1 installed via pip; web Blockbench headless works (`gacha_shot.js`).
+- [pushed] ember_archmage v2 proposal: docs/owner/art/npc_designs/ember_archmage/v2/ (bare + armour previews, Blender staff, design.md). Old design kept.
+- [cancelled by main] Wavecaller Adept fine-tune: NOT requested by the owner, do not do it.
+- [HOLD] winterfang and all other characters wait for main's go.
+- [style note from main] Weapons/props/armours must look Minecraft-like (cube-built or low-poly with pixel textures), high quality, not smooth-realistic Blender and not rough. Emberwake (v2 staff) is currently smooth Blender: rework low-poly + pixel texture when told. Keep liked armours, only upgrade.
+- [owner asked directly: "Wavecaller first"] Wavecaller Adept v11 fine-tune pushed: docs/owner/art/npc_designs/wavecaller_v11/ (before/after, design.md). v10 kept, nothing wired.
+- [note] running wavecaller_v11.py imports tools/gacha_art.py, which rewrites src/.../entity/gacha/tidecaller.png and skill/unlimited_gacha.png as a side effect; those two files must be restored with git checkout after a run (done, not part of any commit).
+- [pushed] ember_archmage v3 (owner verdict redo): docs/owner/art/npc_designs/ember_archmage/v3/ (bare/armour x card/idle/combat, real-fire sprites, Cinder Regalia, Blender low-poly staff, particles list). v2 kept. Same gacha_art side effect not involved (v3 does not import it).
+- [pushed] ember_archmage v3.1 (owner style rules: hair layering + 3 sway segments, aura on armour only, t-shirt + leggings underclothes, no fingers): docs/owner/art/npc_designs/ember_archmage/v3_1/. v2, v3 kept.
+- [NEW DIRECTION, owner in chat] Followers = plain 64x64 player skins; armour comes later from the owner's armour prompt file (NOT made now). Base NPCs for all 7 redone: docs/owner/art/npc_skins/<id>/{skin.png, preview.png, body_parts.geo.json+png}; generator tools/npc_skin_kit/make_gacha_bases.py (kit copied from the owner's npc_skin_guide.zip, refs/ NOT copied). Weapons (Blender, AAA) + skill VFX text still to do per character. Fenrir is a humanoid wolf-man base (decision needed: it was a 4-legged wolf on the card).
+
+## WIRING phase 1 (owner: "Wire them into the mod")
+- NEW: the seven approved base skins (textures/entity/gacha/<id>.png) drawn by `client/gacha/GachaNpcLook` + `GachaFollowerRenderer.Skin` on the vanilla player model (slim arms for ember_archmage, hollow_star, veil_empress). Client setting `visual.gachaNpcSkins` (default true) in nusmp-flatprops-client.toml; false = the old rarity/role skins exactly as before (rule 2). Test: GachaNpcSkinFilesTest.
+- Cost: no extra draw cost (same player model, one texture lookup); +7 PNG of 64x64 (about 30 KB total).
+- NOT yet wired (separate phases): 3D body parts (wolf ears/tails/snout, buns/hair, Winterfang braid) need the mod's playermodel extras for followers; armour (GeckoLib items + NPC armour slots); the Blender weapons (glb baked to item models, WeaponEngravings, Better Combat attributes); the Blender tails.
+- Not seen in a game; compiled only in CI.
+
+## WIRING phase 2: 3D body parts (`[smoke-only]`)
+NEW: `client/gacha/GachaBodyParts` (reads `gacha_parts/<id>.geo.json`, bakes once, client only) and a `Parts` layer in `GachaFollowerRenderer.Skin` that draws the parts through the follower's head and body transforms (ears, wolf tail, buns, braid, Fenrir snout/ruff). Files: `assets/anime_multiverse/gacha_parts/<id>.geo.json` and `textures/entity/gacha/<id>_parts.png` for ember_archmage, winterfang, crimson_sovereign, veil_empress, fenrir (hollow_star and last_bulwark have none). Behind `visual.gachaNpcSkins` (off = old look, no parts). Test: `GachaBodyPartsFilesTest`.
+Worst case: 19 cubes (~114 quads) per follower in view, at most 4 followers per player, no packets, nothing server side.
+Caveats: not seen in a running game; tail sway is not animated yet (parts follow walk and head turn only). Tails are the approved cube tails from the skin kit, not the Blender tail meshes.
+
+## WIRING phase 3: approved armour on the followers (`[smoke-only]`)
+NEW: `GachaBodyParts.armour(id)` reads `gacha_armour/<id>.geo.json` + `textures/entity/gacha/<id>_armour.png` (all seven approved sets) and the same `Parts` layer draws it on head, body, both arms and both legs (boots ride the legs). Client switch `visual.gachaNpcArmour` (default true; off = skins without armour). The loader now handles head/body/arm/leg groups. Test: `GachaBodyPartsFilesTest.armourFilesAreValidAndBounded`.
+Worst case: at most 40 cubes (~240 quads) of armour per follower in view, no packets, client only.
+NOT included: armour as items, NPC armour slots, swapping/enchant data (needs a server-side data design; asked as the next step). Not seen in a running game.

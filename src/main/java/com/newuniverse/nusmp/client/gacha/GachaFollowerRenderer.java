@@ -31,9 +31,12 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     /** card id -> approved Blockbench character (6.12.0); the card id stays the saved one, the files carry the new name. */
     private static final Map<String, String> MODEL_FILE = Map.of("tidecaller", "wavecaller");
     private final Map<String, Cube> custom = new HashMap<>();
+    private final Skin wideSkin, slimSkin;     // the approved base skins of the seven UR / SUR followers (GachaNpcLook)
 
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.4f);
+        wideSkin = new Skin(ctx, false);
+        slimSkin = new Skin(ctx, true);
         addLayer(new Ring<>(this));
         addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));   // 6.21.0: held weapons (the Moonblade Dancer's two swords)
         for (var en : MODEL_FILE.entrySet()) {
@@ -47,9 +50,22 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
 
     @Override
     public void render(GachaFollowerEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        Cube c = custom.get(e.cardInfo().id());
+        String cardId = e.cardInfo().id();
+        if (GachaNpcLook.on() && GachaNpcLook.has(cardId)) { (GachaNpcLook.slim(cardId) ? slimSkin : wideSkin).render(e, yaw, partial, pose, buffers, light); return; }
+        Cube c = custom.get(cardId);
         if (c != null) { c.render(e, yaw, partial, pose, buffers, light); return; }
         super.render(e, yaw, partial, pose, buffers, light);
+    }
+
+    /** The approved base skin of one UR / SUR follower: the vanilla player model (wide or slim arms) with the skin of its card id. */
+    private static final class Skin extends MobRenderer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
+        Skin(EntityRendererProvider.Context ctx, boolean slim) {
+            super(ctx, new PlayerModel<>(ctx.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim), 0.4f);
+            addLayer(new Ring<>(this));
+            addLayer(new Parts(this));
+            addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));
+        }
+        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return GachaNpcLook.texture(e.cardInfo().id()); }
     }
 
     /** One approved character: its own humanoid model and its own 128x128 texture. */
@@ -70,6 +86,33 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
         if (c.id().equals("moonblade")) return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/moonblade_dancer.png");      // 6.20.0: his own skin (original look, new two-layer hair)
         int r = Math.max(0, Math.min(4, c.rarity().ordinal() - 3));
         return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/" + RAR[r] + "_" + Math.max(0, Math.min(4, c.role())) + ".png");
+    }
+
+    /** The 3D body parts (ears, tail, buns, braid, ruff) on the head and body of a skinned follower. */
+    private static final class Parts extends RenderLayer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
+        Parts(RenderLayerParent<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> parent) { super(parent); }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, GachaFollowerEntity e, float limb, float limbAmt, float partial, float age, float headYaw, float headPitch) {
+            if (e.isInvisible()) return;
+            var m = getParentModel();
+            var bp = GachaBodyParts.get(e.cardInfo().id());
+            if (bp.tex() != null) draw(bp, m, pose, buffers, light);
+            if (GachaNpcLook.armourOn()) { var ar = GachaBodyParts.armour(e.cardInfo().id()); if (ar.tex() != null) draw(ar, m, pose, buffers, light); }
+        }
+
+        private static void draw(GachaBodyParts.Parts p, PlayerModel<GachaFollowerEntity> m, PoseStack pose, MultiBufferSource buffers, int light) {
+            VertexConsumer vc = buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(p.tex()));
+            int ov = OverlayTexture.NO_OVERLAY;
+            part(p.head(), m.head, pose, vc, light, ov); part(p.body(), m.body, pose, vc, light, ov);
+            part(p.rightArm(), m.rightArm, pose, vc, light, ov); part(p.leftArm(), m.leftArm, pose, vc, light, ov);
+            part(p.rightLeg(), m.rightLeg, pose, vc, light, ov); part(p.leftLeg(), m.leftLeg, pose, vc, light, ov);
+        }
+
+        private static void part(net.minecraft.client.model.geom.ModelPart mine, net.minecraft.client.model.geom.ModelPart on, PoseStack pose, VertexConsumer vc, int light, int ov) {
+            if (mine == null) return;
+            pose.pushPose(); on.translateAndRotate(pose); mine.render(pose, vc, light, ov); pose.popPose();
+        }
     }
 
     private static final class Ring<M extends EntityModel<GachaFollowerEntity>> extends RenderLayer<GachaFollowerEntity, M> {

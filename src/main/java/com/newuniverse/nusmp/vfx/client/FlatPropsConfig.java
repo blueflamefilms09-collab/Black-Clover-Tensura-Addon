@@ -22,7 +22,7 @@ public final class FlatPropsConfig {
     private static final ModConfigSpec.BooleanValue HERO_SOLID_PARTS;
     private static final ModConfigSpec.BooleanValue BIG_BOWS;
     private static final ModConfigSpec.DoubleValue BOW_SCALE;
-    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT;
+    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -47,6 +47,8 @@ public final class FlatPropsConfig {
         SYSTEM_BOOT = b.comment("The Shinso System screen's boot-up animation the first time it opens in a session (click or any key skips it). Off = straight to the window.").define("systemBoot", true);
         SYSTEM_TILT = b.comment("The Shinso System window tilts and floats toward the mouse. Off = a still window.").define("systemTilt", true);
         SYSTEM_POPOUT = b.comment("Tabs and cards of the Shinso System window pop out when the mouse is over them. Off = flat buttons.").define("systemPopOut", true);
+        GACHA_NPC_SKINS = b.comment("The seven UR / SUR Gacha followers (Archmage of Embers, Winterfang, Sovereign of Hollow Stars, The Last Bulwark, Crimson Sovereign, Veil-Dancer Empress, Fenrir) wear their own approved player skins. Off = the old rarity-and-role skins exactly as before.").define("gachaNpcSkins", true);
+        GACHA_NPC_ARMOUR = b.comment("The approved armour sets of the seven UR / SUR Gacha followers (drawn on top of their skins). Off = skins without armour.").define("gachaNpcArmour", true);
         b.pop();
         SPEC = b.build();
     }
@@ -63,6 +65,8 @@ public final class FlatPropsConfig {
     static void apply() {
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(SYSTEM_FORGE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.set(SYSTEM_BOOT.get(), SYSTEM_TILT.get(), SYSTEM_POPOUT.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.set(true, true, true); }
+        try { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setArmourOn(GACHA_NPC_ARMOUR.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setArmourOn(true); }
+        try { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setOn(GACHA_NPC_SKINS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setOn(true); }
         try { FlatProps.setDrawFlat(FLAT_PROPS.get()); } catch (IllegalStateException notLoaded) { FlatProps.setDrawFlat(false); }
         try { com.newuniverse.nusmp.vfx.HeroSolid.setSolid(HERO_SOLID_PARTS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.HeroSolid.setSolid(true); }
         try { com.newuniverse.nusmp.visual.sizes.BowSize.setBig(BIG_BOWS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.visual.sizes.BowSize.setBig(true); }
