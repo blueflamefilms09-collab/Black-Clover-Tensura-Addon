@@ -28,6 +28,7 @@ def fix4(rs): return [r if len(r) == 4 else r + r[-1] * (4 - len(r)) for r in rs
 
 def build(i, mats, head, hair_iris, skin, slim, body, arm, leg, body_o=None, arm_o=None, leg_o=None, body_back=None, extra=None, headfn=None, hairfn=None):
     s = Skin(mats, slim=slim); leg = fix4(leg); leg_o = fix4(leg_o) if leg_o else None
+    if slim and arm_o: arm_o = [r[:3] for r in arm_o]
     if headfn: headfn(s)
     else: paint_head(s, head, *hair_iris)
     s.strip('body', rows(body, body_back), seed=3); s.cap('body', 'top', [body[0][3] * 8] * 4 if False else [body[0].replace('s', body[0][0])[:8]] * 4); s.cap('body', 'bottom', [body[-1][:8]] * 4)
@@ -36,7 +37,8 @@ def build(i, mats, head, hair_iris, skin, slim, body, arm, leg, body_o=None, arm
     s.cap('arm_r', 'top', [arm[0]] * 4); s.cap('arm_r', 'bottom', [arm[-1]] * 4)
     s.strip('leg_r', [('%s|%s|%s|%s' % (r[0] * 4, r, r[0] * 4, r)) for r in leg], seed=6)
     s.cap('leg_r', 'top', [leg[0]] * 4); s.cap('leg_r', 'bottom', [leg[-1]] * 4)
-    if body_o: s.strip('body', rows(body_o, side=[('.' if r[0] == '.' else r[0]) for r in body_o]), over=True, seed=8)
+    def obk(rs): return [r if set(r) == {'.'} else r.replace('.', [c for c in r if c != '.'][0]) for r in rs]
+    if body_o: s.strip('body', rows(body_o, obk(body_o), side=[('.' if r[0] == '.' else r[0]) for r in body_o]), over=True, seed=8)
     if arm_o: s.strip('arm_r', [('%s|%s|%s|%s' % (r[0] * 4, r, r[0] * 4, r)) for r in arm_o], over=True, seed=7, lift=1)
     if leg_o: s.strip('leg_r', [('%s|%s|%s|%s' % (r[0] * 4, r, r[0] * 4, r)) for r in leg_o], over=True, seed=2, lift=1)
     if extra: extra(s)
@@ -95,7 +97,7 @@ def hair_dawn(s):
 def hair_clock(s):
     a = Armour({'b': s.mats['b'], 'g': s.mats['g'], 'k': s.mats['k'], 'x': s.mats['x']}, 128)
     for sx in (1, -1):
-        a.box('armorBody', [6.5 * sx - 1.5, 24, 0.5], [3, 7, 3], {f: ['bbb', 'bkb'] + ['bbb'] * 4 + ['kkk'] for f in ('front', 'back', 'left', 'right')} | {'top': ['kkk'] * 3}, .1, seed=3, mirror=False)
+        a.box('armorBody', [6.5 * sx - 1.5, 24, 0.5], [3, 4, 3], {f: ['bbb', 'bkb'] + ['kkk'] * 2 for f in ('front', 'back', 'left', 'right')} | {'top': ['kkk'] * 3}, .1, seed=3, mirror=False)
         a.box('armorBody', [6.5 * sx - 2, 31, 0], [4, 2, 4], {f: ['xxxx', 'kkkk'] for f in ('front', 'back', 'left', 'right')} | {'top': ['kkkk'] * 4}, .05, seed=4, mirror=False)
     a.box('armorBody', [-4, 12, 2.2], [8, 8, 1], {f: (['gbgbgbgb', 'bgggggb' + 'g', 'ggbkbkgg', 'bggbbggb', 'bggbbggb', 'ggbkbkgg', 'bgggggbg', 'gbgbgbgb'] if f in ('front', 'back') else ['g'] * 8) for f in ('front', 'back', 'left', 'right')}, .1, seed=5, mirror=False)
     return a
@@ -109,8 +111,7 @@ def stonehide():
         band(s, 2, 'r', 3)                                                                                                                  # headband
     build('stonehide', m, 'asta', ("#2c4a2a", "#7a9a52", "#2a2018", "#b49a86"), 'tan', False,
           ["fvssssvf", "vvssssvv", "vvsvvsvv", "vvvsvsvv", "vvvvvvvv", "vvvvvvvv", "vvvvvvvv", "kkkkkkkk", "kkkggkkk", "tttttttt", "tttttttt", "tttttttt"][:12],
-          ["ssss"] * 8 + ["vvvv", "vvvv", "vvvv", "ssss"], ["tttt"] * 8 + ["bbbb", "bbbb", "bbbb", "kkkk"], extra=ex,
-          body_o=["f..ss..f", "ff....ff"] + ["........"] * 10)
+          ["ssss"] * 8 + ["vvvv", "vvvv", "vvvv", "ssss"], ["tttt"] * 8 + ["bbbb", "bbbb", "bbbb", "kkkk"], extra=ex, body_o=['ffffffff', 'fv....vf', 'vv....vv', 'vv....vv', 'vv....vv', 'vv....vv', 'vv....vv', 'kkkkkkkk', 'kkkggkkk', '..tttt..', '..tt.t..', '...t....'], arm_o=['ffff', '....', '....', '....', '....', '....', '....', '....', 'vvvv', 'vgvg', 'vvvv', '....'], leg_o=['....', '....', '....', '....', '....', '....', 'ffff', 'fff.', '....', '....', '....', '....'])
 
 # --- Cinder Sage: old mage, long white hair + beard, charcoal robe with crimson trim, ember hem, amber eyes
 def cinder():
@@ -121,40 +122,35 @@ def cinder():
         for x in (3, 4): s.px('head', 'front', 3 if False else x, 5, ('s', 2))                                                           # mouth gap
     build('cinder_sage', m, 'shizu', ("#a8601a", "#ffbb44", "#e6e6ee", "#9a98ac"), 'pale', False,
           ["rcssssc r".replace(' ', ''), "rccppccr", "rcppppcr", "cccppccc", "cccppccc", "ccgggggc", "cccppccc", "cccppccc", "ccgggggc", "ccpppccc", "ccpppccc", "oooooooo"],
-          ["cccc"] * 9 + ["gggg", "ssss", "ssss"], ["cccc"] * 8 + ["oooo", "oooo", "oooo", "kkkk"], extra=ex,
-          body_o=["rr....rr", "r......r"] + ["........"] * 10, leg_o=["...."] * 8 + ["oooo", "oo.o", "...."] + ["...."], hairfn=hair_cinder)
+          ["cccc"] * 9 + ["gggg", "ssss", "ssss"], ["cccc"] * 8 + ["oooo", "oooo", "oooo", "kkkk"], extra=ex, hairfn=hair_cinder, body_o=['rrrrrrrr', 'rrc..crr', 'ccg..gcc', 'ccg..gcc', 'ccg..gcc', 'kkkggkkk', 'ccg..gcc', 'ccg..gcc', 'ccg..gcc', 'cccccccc', 'ccoccocc', 'oooooooo'], arm_o=['cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'gggg', 'oo.o'], leg_o=['cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cccc', 'cocc', 'oooo', 'o.oo'])
 
 # --- Gale Lancer: jade-haired lancer, white short coat with jade lapel and gold seams, black fingerless gloves, white thigh boots
 def gale():
     m = {"s": SKIN['pale'], "h": ramp("#5fae86", 1.0), "w": ramp("#e8ece8", .8), "j": ramp("#3e8c6a", 1.05), "g": ramp("#d9a93c"), "k": ramp("#2a2a32", 1.2)}
     build('gale_lancer', m, 'charlotte', ("#2a7a5a", "#7adca0", "#3a6a52", "#aab4a8"), 'pale', True,
           ["wjssssjw", "wwjjjjww", "wwwjjwww", "wwwjjwww", "wwwwwwww", "kkkkkkkk", "kkkggkkk", "wwwwwwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "gggggggg"],
-          ["www"] * 9 + ["ggg", "kkk", "kkk"], ["kkk"] * 3 + ["sss", "sss"] + ["www"] * 3 + ["ggg", "www", "www", "www"],
-          body_o=["jj....jj", "j......j"] + ["........"] * 10, hairfn=hair_gale)
+          ["www"] * 9 + ["ggg", "kkk", "kkk"], ["kkk"] * 3 + ["sss", "sss"] + ["www"] * 3 + ["ggg", "www", "www", "www"], hairfn=hair_gale, body_o=['jjjjjjjj', 'wj....jw', 'wj....jw', 'wg....gw', 'ww....ww', 'kkkkkkkk', 'kgkkkkgk', 'ww....ww', 'wwwwwwww', 'gwwwwwwg', 'wwwwwwww', 'gggggggg'], arm_o=['wwww', 'wwww', '....', '....', '....', '....', '....', '....', 'gggg', 'wwww', '....', '....'], leg_o=['kkkk', 'kkkk', 'kkkk', '....', 'wwww', 'wgwg', 'wwww', 'wwww', 'gggg', 'wwww', 'wwww', 'gggg'])
 
 # --- Aurora Maid: teal maid dress with white apron, blue-to-pink hair, violet eyes
 def aurora():
     m = {"s": SKIN['pale'], "h": ramp("#8fa8ee", 1.0), "t": ramp("#2a7b78", 1.0), "w": ramp("#f0eef6", .7), "g": ramp("#d9a93c"), "p": ramp("#f09ad4", 1.0), "k": ramp("#26222c", 1.2)}
     build('aurora_maid', m, 'noelle', ("#5a3a90", "#b890f0", "#5a4a90", "#b8b0d8"), 'pale', True,
           ["ttwwwwtt", "ttwwwwtt", "tpwwwwpt", "ttwwwwtt", "ttwwwwtt", "ttwwwwtt", "ttpppptt".replace(' ', ''), "wwwwwwww", "wwwwwwww", "wwwwwwww", "ttwwwwtt", "wwwwwwww"],
-          ["ttt"] * 9 + ["www", "sss", "sss"], ["ttt"] * 5 + ["www"] * 5 + ["kkk", "kkk"], body_back=["tttttttt"] * 6 + ["tppppptt".replace('ppppp', 'pppp')[:8]] + ["tttttttt"] * 5,
-          body_o=["tt....tt"] + ["........"] * 11, hairfn=hair_aurora)
+          ["ttt"] * 9 + ["www", "sss", "sss"], ["ttt"] * 5 + ["www"] * 5 + ["kkk", "kkk"], body_back=["tttttttt"] * 6 + ["tppppptt".replace('ppppp', 'pppp')[:8]] + ["tttttttt"] * 5, hairfn=hair_aurora, body_o=['wwwwwwww', 'tw....wt', 'tw....wt', 'ttw..wtt', 'tt....tt', 'ttw..wtt', 'pppppppp', 'wwwwwwww', 'wwwwwwww', 'wwwwwwww', 'wgwwwwgw', 'wwwwwwww'], arm_o=['wwww', 'tttt', '....', '....', '....', '....', '....', '....', 'wwww', 'wwww', 'wwww', '....'], leg_o=['wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wgwg', 'w.ww', '....', '....', '....'])
 
 # --- Void Fletcher: elf archer, silver hair, violet eyes, black halter with gold chain, purple skirt, black arm warmers + thigh boots
 def fletcher():
     m = {"s": SKIN['pale'], "h": ramp("#d8d6ea", .85), "k": ramp("#26202e", 1.2), "v": ramp("#6a3aa8", 1.1), "g": ramp("#d9a93c"), "w": ramp("#9a90b8", 1.0)}
     build('void_fletcher', m, 'hinata', ("#5a1a9a", "#c070ff", "#7a7690", "#9a90b0"), 'pale', True,
           ["kkssssk k".replace(' ', ''), "kkgsskgk".replace('gsskg', 'gssgk')[:8], "kkkgsgkk", "kkkkgkkk", "kkkgkgkk", "kkgkkkgk", "vvvvvvvv", "vgvvvvgv", "vvvvvvvv", "vvvvvvvv", "kvvvvvvk", "kkkkkkkk"],
-          ["sss"] * 2 + ["kkk"] * 8 + ["ggg", "sss"], ["sss"] * 3 + ["ggg"] + ["kkk"] * 8,
-          body_o=["kk....kk"] + ["........"] * 11, hairfn=hair_void)
+          ["sss"] * 2 + ["kkk"] * 8 + ["ggg", "sss"], ["sss"] * 3 + ["ggg"] + ["kkk"] * 8, hairfn=hair_void, body_o=['kkkkkkkk', 'kk....kk', 'kkg..gkk', 'kkkgkgkk', 'kkk..kkk', 'kkg..gkk', 'vvvvvvvv', 'vgvvvvgv', 'vvvvvvvv', 'vvvvvvvv', 'kvvvvvvk', 'kkkkkkkk'], arm_o=['kkkk', 'kkkk', '....', '....', '....', '....', '....', '....', 'gggg', 'kkkk', 'kkkk', '....'], leg_o=['vvvv', 'vvvv', 'vvvv', 'vvvv', 'kkkk', 'kgkg', 'kkkk', 'kkkk', 'gggg', 'kkkk', 'kkkk', 'kkkk'])
 
 # --- War-Doll Seraph: porcelain doll, silver bob, blue eyes, white dress with gold seams, navy underskirt, gold ball joints
 def doll():
     m = {"s": SKIN['porc'], "h": ramp("#e8ecf6", .8), "w": ramp("#eeeef4", .75), "n": ramp("#34388c", 1.1), "g": ramp("#e8b84a"), "x": ramp("#c4c8dc", .9)}
     build('war_doll', m, 'charlotte', ("#2a4aa8", "#7ab0f0", "#a8b0cc", "#b8bcd6"), 'porc', True,
           ["wgssssgw", "wwgwwgww", "wwwggwww", "wwwwwwww", "wwwggwww", "wwwwwwww", "gggggggg", "nnnnnnnn", "nwnnnnwn", "nnnnnnnn", "wnnnnnnw", "gggggggg"],
-          ["www"] * 4 + ["ggg"] + ["www"] * 4 + ["ggg", "sss", "sss"], ["nnn"] * 5 + ["www"] * 2 + ["ggg"] + ["www"] * 3 + ["ggg"],
-          body_o=["ww....ww"] + ["........"] * 11, hairfn=hair_doll)
+          ["www"] * 4 + ["ggg"] + ["www"] * 4 + ["ggg", "sss", "sss"], ["nnn"] * 5 + ["www"] * 2 + ["ggg"] + ["www"] * 3 + ["ggg"], hairfn=hair_doll, body_o=['wwwwwwww', 'wg....gw', 'wwg..gww', 'wwwggwww', 'wwwwwwww', 'wwwggwww', 'gggggggg', 'nnnnnnnn', 'nwnnnnwn', 'nnnnnnnn', 'wnnnnnnw', 'gggggggg'], arm_o=['wwww', 'wwww', 'wwww', '....', 'wwww', 'gggg', 'wwww', 'wwww', 'wwww', 'gggg', 'wwww', '....'], leg_o=['nnnn', 'nnnn', 'nnnn', 'nnnn', 'wwww', 'wwww', 'wwww', 'wwww', 'gggg', 'wwww', 'wwww', 'gggg'])
 
 # --- Clockwork Golem: brass automaton: domed helm with amber visor, riveted plates, gear chest, red sash, steel knees
 def clockwork():
@@ -167,16 +163,14 @@ def clockwork():
         s.px('head', 'front', 2, 3, ('o', 3)); s.px('head', 'front', 5, 3, ('o', 3)); s.px('head', 'front', 2, 4, ('o', 4)); s.px('head', 'front', 5, 4, ('o', 4))
     build('clockwork', m, None, None, None, False,
           ["bbxxxxbb", "bgggggbb".replace('bgggggbb', 'bbgggbbb'), "bgoggbbb".replace('bgoggbbb', 'bggoggbb'), "bbggggbb", "bbbggbbb", "bbbbbbbb", "ccccbbbb", "kkkkkkkk", "kkgggkkk", "bbbbbbbb", "bxbbbbxb", "bbbbbbbb"],
-          ["bbbb"] * 3 + ["xxxx"] + ["bbbb"] * 4 + ["kkkk", "bbbb", "gggg", "kkkk"], ["bbbb"] * 4 + ["xxxx"] * 2 + ["bbbb"] * 3 + ["kkkk", "gggg", "kkkk"], headfn=hd,
-          body_o=["cc......", "ccc....."] + ["........"] * 10, hairfn=hair_clock)
+          ["bbbb"] * 3 + ["xxxx"] + ["bbbb"] * 4 + ["kkkk", "bbbb", "gggg", "kkkk"], ["bbbb"] * 4 + ["xxxx"] * 2 + ["bbbb"] * 3 + ["kkkk", "gggg", "kkkk"], headfn=hd, hairfn=hair_clock, body_o=['cc......', 'ccc.....', '........', '........', '........', '........', '........', '........', '........', '........', '........', '........'], arm_o=['bbbb', 'bbbb', '....', '....', '....', '....', '....', '....', 'gggg', 'kkkk', 'gggg', '....'], leg_o=['bbbb', 'bbbb', 'bbbb', 'xxxx', '....', '....', '....', '....', '....', '....', '....', '....'])
 
 # --- Dawnbreaker Knight (base): dark skin, dark curls, amber eyes, white tunic with gold trim, orange sash
 def dawn():
     m = {"s": SKIN['dark'], "h": ramp("#241b19", 1.0), "w": ramp("#ecebe6", .75), "g": ramp("#e8b84a"), "o": ramp("#e07a38", 1.0), "k": ramp("#6a4430", 1.0)}
     build('dawnbreaker', m, 'asta', ("#8a4a14", "#f0a840", "#1c1412", "#a87866"), 'dark', False,
           ["ggssssgg", "wgwssggw".replace('wgwssggw', 'wgwssgwg')[:8], "wwwggwww", "wwwwwwww", "wwwwwwww", "wwwwwwww", "oooooooo", "ogwwwwgo".replace('ogwwwwgo', 'oowwwwoo'), "wwwwwwww", "wwwwwwww", "wwwwwwww", "gggggggg"],
-          ["wwww"] * 8 + ["gggg", "ssss", "ssss", "ssss"], ["wwww"] * 8 + ["gggg", "kkkk", "kkkk", "kkkk"],
-          body_o=["gg....gg", "g......g"] + ["........"] * 10, hairfn=hair_dawn)
+          ["wwww"] * 8 + ["gggg", "ssss", "ssss", "ssss"], ["wwww"] * 8 + ["gggg", "kkkk", "kkkk", "kkkk"], hairfn=hair_dawn, body_o=['gggggggg', 'wg....gw', 'wg....gw', 'wwg..gww', 'wwg..gww', 'wwwwwwww', 'oooooooo', 'oowwwwoo', 'wwwwwwww', 'wwwwwwww', 'wwwwwwww', 'gggggggg'], arm_o=['wwww', 'wwww', '....', '....', '....', '....', '....', '....', 'gggg', 'wwww', 'wwww', '....'], leg_o=['wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'wwww', 'gggg', 'wwww', 'kkkk', 'kkkk'])
 
 if __name__ == '__main__':
     for f in (stonehide, cinder, gale, aurora, fletcher, doll, clockwork, dawn): f()
