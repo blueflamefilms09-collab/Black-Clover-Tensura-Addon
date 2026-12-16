@@ -3,6 +3,7 @@
 ## 6.51.1: the KIT-B follower-gift advancements, merged into the one Gacha tab
 
 NEW (lane KIT-B, merged by hand): "A Follower's Gift" (first skill gift), "Sworn" (any follower at Sworn), and for the eight UR / SUR followers "<name>'s Gift" and "Sworn to <name>" (18 advancements). Events `follower.gift` and `follower.sworn` fire in `FollowerTrust.settle`. They sit in the single tab "Tensura: Unlimited Gacha" (KIT-B's own tab was dropped so there is one tab, not two; its first advancement became `followers/first_gift`).
+FIXED: 6.51.0 did not compile (a missing import in `GachaScreen`), so 6.51.1 is the first build that carries the whole Gacha rework. Also: `docs/owner/dimensions_guide.md`, how to reach each dimension and its boss (what was not found in code is marked).
 KEPT: everything in 6.51.0. COST: two event calls per gifted skill; nothing per tick. TESTS: `AdvancementDataTest` knows the two event keys.
 CAVEATS: not seen in a game.
 

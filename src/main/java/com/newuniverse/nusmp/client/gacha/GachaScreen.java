@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.client.gacha;
 
+import com.newuniverse.nusmp.gacha.GachaCardInfo;
 import com.newuniverse.nusmp.gacha.GachaCards;
 import com.newuniverse.nusmp.gacha.GachaNet;
 import com.newuniverse.nusmp.gacha.GachaRules;
