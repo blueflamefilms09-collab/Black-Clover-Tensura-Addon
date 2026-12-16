@@ -62,7 +62,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private int x0, y0;                                                            // top left of the panel on the screen
     private int hoverTree = -1;
-    private final String[] tip = new String[3];
+    private final String[] tip = new String[6];
 
     public ForgeSystemScreen(SystemNet.View v) {
         super(v);
@@ -165,7 +165,7 @@ public class ForgeSystemScreen extends SystemScreen {
         hoverNode = -1;
         hoverTree = -1;
         hoverCast = -1;
-        tip[0] = tip[1] = tip[2] = null;
+        java.util.Arrays.fill(tip, null);
         switch (page) {
             case PAGE_STATUS -> status(g);
             case PAGE_SKILLS -> grid(g, mx, my, false);
@@ -329,20 +329,16 @@ public class ForgeSystemScreen extends SystemScreen {
 
     /** fills the three tooltip lines with a title and a body wrapped on spaces */
     private void tipWrap(String title, String body) {
-        tip[0] = title; tip[1] = null; tip[2] = null;
-        int w = 46, i = 0;
+        java.util.Arrays.fill(tip, null);
+        tip[0] = title;
         StringBuilder cur = new StringBuilder();
-        java.util.List<String> out = new java.util.ArrayList<>();
+        int line = 1;
         for (String word : body.split(" ")) {
-            if (cur.length() + word.length() + 1 > w && cur.length() > 0) { out.add(cur.toString()); cur.setLength(0); }
+            if (cur.length() + word.length() + 1 > 40 && cur.length() > 0) { if (line < tip.length) tip[line++] = cur.toString(); cur.setLength(0); }
             if (cur.length() > 0) cur.append(' ');
             cur.append(word);
         }
-        if (cur.length() > 0) out.add(cur.toString());
-        tip[1] = out.isEmpty() ? null : out.get(0);
-        StringBuilder rest = new StringBuilder();
-        for (int k = 1; k < out.size(); k++) rest.append(k > 1 ? " " : "").append(out.get(k));
-        tip[2] = rest.length() == 0 ? null : rest.toString();
+        if (cur.length() > 0 && line < tip.length) tip[line] = cur.toString();
     }
 
     private int hoverCast = -1;
