@@ -74,16 +74,18 @@ public final class KitSpec {
      * {@link KitRules#MAX_HITS}), {@code eff} the status given to foes and {@code self} the status given to the caster (and allies). {@code vfx} is a stock VfxShape name (recoloured to the card).
      */
     public record Active(String id, String name, String text, Arch arch, double cost, int cooldown, double range, double radius, double dmg, int hits,
-                         Eff eff, int effTicks, int effAmp, double knock, Eff self, int selfTicks, int selfAmp, String vfx) {
+                         Eff eff, int effTicks, int effAmp, double knock, Eff self, int selfTicks, int selfAmp, String vfx, int heal) {
         public static Active of(String id, String name, String text, Arch arch, double cost, int cooldown) {
-            return new Active(id, name, text, arch, cost, cooldown, 10, 4, 0, 6, Eff.NONE, 0, 0, 0, Eff.NONE, 0, 0, "");
+            return new Active(id, name, text, arch, cost, cooldown, 10, 4, 0, 6, Eff.NONE, 0, 0, 0, Eff.NONE, 0, 0, "", 0);
         }
-        public Active reach(double range, double radius) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx); }
-        public Active hurt(double dmg, int hits) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx); }
-        public Active foe(Eff eff, int ticks, int amp) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, ticks, amp, knock, self, selfTicks, selfAmp, vfx); }
-        public Active shove(double knock) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx); }
-        public Active own(Eff self, int ticks, int amp) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, ticks, amp, vfx); }
-        public Active shape(String vfx) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx); }
+        public Active reach(double range, double radius) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx, heal); }
+        public Active hurt(double dmg, int hits) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx, heal); }
+        public Active foe(Eff eff, int ticks, int amp) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, ticks, amp, knock, self, selfTicks, selfAmp, vfx, heal); }
+        public Active shove(double knock) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx, heal); }
+        public Active own(Eff self, int ticks, int amp) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, ticks, amp, vfx, heal); }
+        public Active shape(String vfx) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx, heal); }
+        /** A Heal move's share of maximum health, in per cent (5..60). */
+        public Active heal(int percent) { return new Active(id, name, text, arch, cost, cooldown, range, radius, dmg, hits, eff, effTicks, effAmp, knock, self, selfTicks, selfAmp, vfx, percent); }
         /** True when the move hurts. */
         public boolean damaging() { return dmg > 0; }
     }

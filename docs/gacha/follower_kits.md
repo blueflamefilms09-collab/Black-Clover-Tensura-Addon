@@ -29,3 +29,17 @@ Owner rule (docs/gacha/follower_skills_spec.md): SR = 1 extra + 1 unique; SSR = 
 ## Honest limits
 - Not seen in a game; Minecraft code compiles only in CI. VFX are stock `Vfx` shapes recoloured to the card, to be replaced by a proper effect pass later (list: `docs/owner/handoff/kit-a.md`).
 - Tensura's own skill ticking for mobs was not read (no jar in this session): the follower applies its passives itself. Whether Analyze lists a toggled mob skill as "active" is unverified.
+
+## The eight kits (names, effects, numbers differ per character; sources: the card art, docs/owner/art/npc_designs/<id>/design.md, docs/owner/card_prompts.md; the characters are original, so no wiki entry exists: rule 10 had nothing to look up and nothing failed to fetch)
+| Card (rank) | Extras | Unique (passives / actives) | Ultimate | Theme |
+|---|---|---|---|---|
+| Stonehide Brute (SR) | Monolith Stance (ward) | Canyon Heart (5 / 6) | none | stone, the wall: shield, club, quakes, avalanche |
+| Moonblade Dancer (SR) | Eclipse Step (dash) | Phase Dancer (5 / 6) | none | moon phases, the Waning and Waxing Moonblades, petals |
+| Cinder Sage (SSR) | Smoulder Ward (ward), Hearth Keeper (ally regen aura) | Kindled Wisdom (5 / 6) | none | fire and ash, ember staff, burning pages, last library |
+| Gale Lancer (SSR) | Gust Thrust (line), Featherfall Coat (slow fall) | Zephyr Lance (5 / 6) | none | wind spear, leaf blades, cyclone, tempest |
+| Aurora Maid (SSR) | Silver Tray Draught (big heal), Lantern's Glow (glow aura) | Aurora Hospitality (5 / 6) | none | healing light, ribbons, aurora curtain, tea |
+| Void Fletcher (SSSR) | Dark Star Arrow (line), Far-Seeing Eye (glow aura) | Starlit Quiver (5 / 6) | Eternal Constellation (2 / 3) | void and stars, bow, singularity, meteors |
+| War-Doll Seraph (SSSR) | Halo Blade Orbit (nova), Wing Lattice (slow fall) | Seraphic Arsenal (5 / 6) | Seraph Protocol (2 / 3) | porcelain, halo blades, glaive, six wings |
+| Clockwork Golem (SSSR) | Clockface Bulwark (ward), Scalding Steam (burn aura) | Gearwork Fortress (5 / 6) | Clocktower Sovereign (2 / 3) | brass, steam, pistons, the great bell |
+
+Gifts (trust): first extra at Close (25), unique and second extra at Bonded (60), ultimate at Sworn (99). Loved items per card are in the catalog (`loved`); `FollowerTrustRules.loved` reads them. Damage scales with rank: SR x1.0, SSR x1.5, SSSR x2.2, an Ultimate a further x1.35.

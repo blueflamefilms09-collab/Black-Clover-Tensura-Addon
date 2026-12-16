@@ -249,7 +249,7 @@ public final class KitEngine {
                 double share = KitRules.healShare(a, rankMult);
                 for (LivingEntity w : allies(caster, owner, radius)) {
                     w.heal((float) (w.getMaxHealth() * share));
-                    selfEffect(w, a.self(), a.selfTicks(), a.selfAmp() > 3 ? 0 : a.selfAmp());
+                    selfEffect(w, a.self(), a.selfTicks(), a.selfAmp());
                 }
                 fxFollowing(level, shape(a), caster, rgbc, 30, (float) Math.max(2.0, radius));
             }

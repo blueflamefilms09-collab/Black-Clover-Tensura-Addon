@@ -96,7 +96,7 @@ def paint(spec, frame_t=None):
     layers = []
     for pr in prims:
         m = shape_mask(pr)
-        col = pal[pr[-1]] if isinstance(pr[-1], int) else pr[-1]
+        col = pal[pr[-1]] if isinstance(pr[-1], int) else tuple(pr[-1])
         layers.append((m, col))
         union |= m
     # outline of the whole motif in a dark version of the background
@@ -126,8 +126,6 @@ def paint(spec, frame_t=None):
         img[y, x, :3] = shade(ring, 0.35)
     for y, x in zip(*np.nonzero(inner)):
         img[y, x, :3] = ring
-    for y, x in zip(*np.nonzero(shifted(inner, 1, 1) & ~inner & ~edge & shifted(~edge, 0, 0))):
-        pass
     for (cx, cy) in ((0, 0), (31, 0), (0, 31), (31, 31)):
         img[cy, cx, 3] = 0
     for (cx, cy) in ((1, 0), (0, 1), (30, 0), (31, 1), (0, 30), (1, 31), (31, 30), (30, 31)):
@@ -179,7 +177,7 @@ def main(argv):
             sheet.alpha_composite(im.resize((128, 128), Image.NEAREST), (cx, cy))
             sheet.alpha_composite(im, (cx + 2, cy + 130))
             sheet.alpha_composite(im.resize((16, 16), Image.BOX), (cx + 40, cy + 134))
-        sheet.save(os.path.join(HAND + "_sheet.png")) if False else sheet.save(os.path.join(ROOT, "docs/owner/handoff/kit-a_icons.png"))
+        sheet.save(os.path.join(ROOT, "docs/owner/handoff/kit-a_icons.png"))
     print("wrote", len(done), "icons")
 
 

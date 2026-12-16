@@ -57,11 +57,11 @@ public final class KitRules {
     /** Level of a passive's effect: its own, +1 once mastered, at most 3 (level IV). */
     public static int amp(Passive p, boolean mastered) { return Math.min(3, p.amp() + (mastered ? 1 : 0)); }
 
-    /** Share of maximum health a Heal move restores: its damage-free {@code dmg} slot is unused, so the share is the move's {@code selfAmp} per cent (min 5, max 60). */
-    public static double healShare(Active a, double rankMult) { return Math.min(0.6, Math.max(0.05, a.selfAmp() / 100.0 * Math.min(1.5, 0.75 + rankMult * 0.25))); }
+    /** Share of maximum health a Heal move restores: its own per cent, a little more for a higher rank (x0.75 + a quarter of the rank multiplier, at most x1.5), 5 to 60 per cent. */
+    public static double healShare(Active a, double rankMult) { return Math.min(0.6, Math.max(0.05, a.heal() / 100.0 * Math.min(1.5, 0.75 + rankMult * 0.25))); }
 
-    /** Absorption points of a Guard move: 2 per level of {@code selfAmp} + 2, x the rank multiplier (at most 40). */
-    public static float absorb(Active a, double rankMult) { return (float) Math.min(40.0, (2 + 2 * Math.max(0, a.selfAmp())) * rankMult * 2.0); }
+    /** Absorption points of a Guard move: one point per 20 magicules of its price, x the rank multiplier, at most 40. */
+    public static float absorb(Active a, double rankMult) { return (float) Math.min(40.0, a.cost() / 20.0 * rankMult); }
 
     // ---------------------------------------------------------------- the follower's choice of move
     /**
@@ -158,7 +158,7 @@ public final class KitRules {
                 if (foeSide && !a.damaging() && a.eff() == Eff.NONE) p.add(c + a.id() + " does nothing to foes");
                 if (!foeSide && a.damaging()) p.add(c + a.id() + " a heal/ward/buff must not carry damage");
                 if (a.arch() == Arch.BUFF && a.self() == Eff.NONE) p.add(c + a.id() + " a buff needs a self effect");
-                if (a.arch() == Arch.HEAL && (a.selfAmp() < 5 || a.selfAmp() > 60)) p.add(c + a.id() + " heal share (selfAmp) must be 5..60 per cent");
+                if (a.arch() == Arch.HEAL && (a.heal() < 5 || a.heal() > 60)) p.add(c + a.id() + " heal share must be 5..60 per cent");
             }
         }
         return p;
