@@ -218,7 +218,7 @@ public class ForgeSystemScreen extends SystemScreen {
             String c = own ? "ok" : String.valueOf(n.cost);
             g.drawString(font, c, sx(px + 29.5) - font.width(c) / 2, sy(py) + 18, own ? CYAN : can(n) ? GOLD : GREY, false);
         }
-        detail(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
+        detail(g, sword ? "Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
     }
 
     private void evolve(GuiGraphics g, int mx, int my) {
@@ -283,17 +283,25 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private void casts(GuiGraphics g) {
         SystemCastRules.Cast[] cs = SystemCastRules.Cast.values();
-        double[] ys = new double[7];
-        for (int k = 0; k < 7; k++) ys[k] = 100.5 + 46.8 * k;                              // row tops, measured (the rows are 41 high)
-        for (int i = 0; i < Math.min(ys.length, cs.length); i++) {
-            SystemCastRules.Cast c = cs[i];
+        int rows = 7, max = Math.max(0, cs.length - rows);
+        castScroll = Math.max(0, Math.min(max, castScroll));
+        for (int k = 0; k < rows && castScroll + k < cs.length; k++) {
+            SystemCastRules.Cast c = cs[castScroll + k];
+            double top = 100.5 + 46.8 * k;                                                 // row tops, measured (the rows are 41 high)
             boolean own = owns(c.node);
-            text(g, c.english, 128, ys[i] + 20.5, own ? WHITE : GREY, false, 280);
-            text(g, c.cost + " Authority", 598, ys[i] + 20.5, own ? GOLD : GREY, true, 170);
-            g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(ys[i] + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
+            int ty = sy(top) + 3;
+            g.drawString(font, c.english, sx(128), ty, own ? WHITE : GREY, false);
+            String cost = c.cost + " Authority";
+            g.drawString(font, cost, sx(598) - font.width(cost), ty, own ? GOLD : GREY, false);
+            String d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "")
+                    : "Locked  -  buy " + c.node.english + " on the Evolve page";
+            g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), ty + 10, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
+            g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(top + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
         }
-        small(g, "Cast from the skill wheel. Authority is her fuel.", 385, 451, GREY, 1f, 560);
+        small(g, max > 0 ? "Scroll for more. Cast from the skill wheel; Authority is her fuel." : "Cast from the skill wheel. Authority is her fuel.", 385, 451, WHITE, 1f, 560);
     }
+
+    private int castScroll = 0;
 
     private void record(GuiGraphics g, int mx, int my) {
         boolean stats = page == PAGE_STATS;
@@ -373,6 +381,7 @@ public class ForgeSystemScreen extends SystemScreen {
     public boolean mouseScrolled(double mx, double my, double sxd, double syd) {
         mx = fx(mx, width); my = fx(my, height);
         if (page == PAGE_LOG || page == PAGE_STATS) { scroll -= (int) Math.signum(syd) * 2; return true; }
+        if (page == PAGE_CASTS && hoverTab < 0) { castScroll -= (int) Math.signum(syd); return true; }
         if (hoverTab >= 0) { go(Math.floorMod(page + (syd > 0 ? -1 : 1), PAGES.length)); return true; }
         return false;
     }
