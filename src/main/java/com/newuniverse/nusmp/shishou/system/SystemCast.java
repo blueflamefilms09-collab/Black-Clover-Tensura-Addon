@@ -58,10 +58,12 @@ final class SystemCast {
             case DIMENSION_SWORD -> sword(p, sl, c);
             case CORE_PIERCE -> pierce(p, sl, c);
             case GUARDIAN_ARMOUR -> armour(p, c);
+            case QUICK_ZONE -> quickZone(p, sl, c);
+            case FINISHING_FLASH -> sword(p, sl, c);
         };
         if (!did) return;
         s.spendAuthority(now, c.cost);
-        rest[c.ordinal()] = now + c.cooldownTicks;
+        rest[c.ordinal()] = now + SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT));
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
         say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
@@ -164,6 +166,19 @@ final class SystemCast {
         t.hurt(t instanceof Player ? sl.damageSources().playerAttack(p) : sl.damageSources().genericKill(), amount);
         Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
         VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFFFFF, 24, 1.4f);
+        return true;
+    }
+
+    private static boolean quickZone(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        List<LivingEntity> hit = near(p, sl, p.position(), c.range, c.cap);
+        if (hit.isEmpty()) { say(p, "《Nothing hostile within reach.》", ChatFormatting.GRAY); return false; }
+        for (LivingEntity t : hit) {                                                                       // everything near moves, attacks and casts at a fraction of its speed for 8 seconds
+            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 3, false, false));
+            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 2, false, false));
+            t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 3, false, false));
+        }
+        Vec3 at = p.position().add(0, 0.2, 0);
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFD700, 30, 3.5f);
         return true;
     }
 

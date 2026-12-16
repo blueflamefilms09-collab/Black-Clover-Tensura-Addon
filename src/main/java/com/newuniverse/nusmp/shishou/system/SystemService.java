@@ -188,8 +188,11 @@ public final class SystemService {
         if (!SystemGate.releaseAllowed(gateOn, mastered)) { say(p, SystemGate.lockedLine(shinsoPercent(p)), ChatFormatting.GRAY); return; }
         if (s.released(now)) { say(p, "《Potential Release is already running.》", ChatFormatting.GRAY); return; }
         if (!s.canRelease(now)) { say(p, now < s.releaseReadyAt() ? "《Potential Release is resting (" + SystemRules.seconds(s.releaseReadyAt() - now) + " s).》" : "《Durability is too low.》", ChatFormatting.GRAY); return; }
+        long authCost = SystemCastRules.releaseAuthorityCost(s.stage());
+        if (authCost > 0L && (s.authorityLocked(now) || s.authorityValue(now) < authCost)) { say(p, "《Potential Release needs " + authCost + " Authority (" + s.authorityValue(now) + ").》", ChatFormatting.GRAY); return; }
         ShishouRecord rec = ShishouData.get().record();
         if (!rec.spend(now, rec.maxMana() * SystemRules.RELEASE_MANA_SHARE)) { say(p, "《Not enough mana for Potential Release.》", ChatFormatting.GRAY); return; }
+        if (authCost > 0L) s.spendAuthority(now, authCost);
         s.startRelease(now);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SystemRules.RELEASE_TICKS, 2, false, false));
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SystemRules.RELEASE_TICKS, 1, false, false));
@@ -219,6 +222,7 @@ public final class SystemService {
         long now = p.level().getGameTime();
         if (s.stage() < SystemState.STAGE_LADY) { say(p, "《Only the System Lady can take authority.》", ChatFormatting.GRAY); return; }
         if (!s.canAuthority(now)) { say(p, "《Authority is resting.》", ChatFormatting.GRAY); return; }
+        if (s.authorityLocked(now) || !s.spendAuthority(now, SystemCastRules.TRANSFER_COST)) { say(p, "《Authority Transfer needs " + SystemCastRules.TRANSFER_COST + " Authority (" + s.authorityValue(now) + ").》", ChatFormatting.GRAY); return; }
         s.startAuthority(now);
         s.announce("《Authority transferred.》");
         dirty(server);
@@ -335,6 +339,7 @@ public final class SystemService {
     static void growMastery(ServerPlayer p, double share) {
         ManasSkillInstance i = shinsoInstance(p);
         if (i == null || i.isMastered(p)) return;
+        if (st(p.getServer()).has(SystemRules.Node.PARALLEL_THOUGHT)) share *= 1.5;                             // Parallel Thought: mastery comes quicker
         double pts = SystemGate.points(share, i.getMaxMastery());
         if (pts <= 0.0) return;
         i.addMasteryPoint(p, pts);
