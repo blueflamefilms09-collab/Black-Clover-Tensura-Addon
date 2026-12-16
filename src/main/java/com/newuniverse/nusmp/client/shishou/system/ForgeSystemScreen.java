@@ -289,16 +289,16 @@ public class ForgeSystemScreen extends SystemScreen {
             SystemCastRules.Cast c = cs[castScroll + k];
             double top = 100.5 + 46.8 * k;                                                 // row tops, measured (the rows are 41 high)
             boolean own = owns(c.node);
-            int ty = sy(top) + 3;
+            int ty = sy(top) + 4;
             g.drawString(font, c.english, sx(128), ty, own ? WHITE : GREY, false);
             String cost = c.cost + " Authority";
             g.drawString(font, cost, sx(598) - font.width(cost), ty, own ? GOLD : GREY, false);
             String d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "")
-                    : "Locked  -  buy " + c.node.english + " on the Evolve page";
-            g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), ty + 10, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
+                    : "Locked  -  needs " + c.node.english;
+            g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), ty + 9, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
             g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(top + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
         }
-        small(g, max > 0 ? "Scroll for more. Cast from the skill wheel; Authority is her fuel." : "Cast from the skill wheel. Authority is her fuel.", 385, 451, WHITE, 1f, 560);
+        small(g, max > 0 ? "Scroll for more. Authority is her fuel." : "Cast from the skill wheel. Authority is her fuel.", 385, 451, WHITE, 1f, 560);
     }
 
     private int castScroll = 0;
