@@ -15,8 +15,9 @@ def ember():
     back = R(8, 8, lambda x, y: 'g' if y in (0, 7) else ('k' if x in (3, 4) else 'c'))
     side = R(4, 8, lambda x, y: 'g' if y in (0, 7) else ('c' if x else 'k'))
     a.box('armorBody', [-4, 16, -2], [8, 8, 4], {'front': chest, 'back': back, 'left': side, 'right': side, 'top': ['g' * 8] * 4, 'bottom': ['k' * 8] * 4}, .55, seed=3)
-    a.box('armorBody', [-3.5, 17.2, -3.3], [7, 3, 1], {'front': R(7, 3, lambda x, y: 'g' if y == 0 or x in (0, 6) else ('r' if x == 3 else 'k')), 'top': ['ggggggg'], 'left': ['g', 'g', 'k'], 'right': ['g', 'g', 'k'], 'bottom': ['kkkkkkk']}, .1, seed=5)
-    a.box('armorBody', [-4, 12.6, -2], [8, 3, 4], {'front': R(8, 3, lambda x, y: 'g' if x in (3, 4) and y in (0, 1) else 'k'), 'back': R(8, 3, lambda x, y: 'k'), 'left': R(4, 3, lambda x, y: 'k'), 'right': R(4, 3, lambda x, y: 'k'), 'top': ['k' * 8] * 4, 'bottom': ['k' * 8] * 4}, .5, seed=6)     # belt with buckle
+    a.box('armorBody', [-3.5, 17.2, -3.3], [7, 3, 1], {'front': R(7, 3, lambda x, y: 'g' if y == 0 or x in (0, 6) else ('r' if x == 3 else 'c')), 'top': ['ggggggg'], 'left': ['g', 'g', 'c'], 'right': ['g', 'g', 'c'], 'bottom': ['ccccccc']}, .1, seed=5)
+    belt = lambda w: R(w, 2, lambda x, y: 'g' if y == 1 or (w == 8 and x in (3, 4)) else 'c')
+    a.box('armorBody', [-4, 13.2, -2], [8, 2, 4], {'front': belt(8), 'back': belt(8), 'left': belt(4), 'right': belt(4), 'top': ['c' * 8] * 4, 'bottom': ['c' * 8] * 4}, .5, seed=6)     # slim crimson belt with gold trim and buckle
     # tabard with flame motif + long cape
     tab = R(6, 11, lambda x, y: 'g' if y == 10 else ('g' if x in (0, 5) else ('f' if x in (2, 3) and y % 3 == 1 else ('r' if x in (2, 3) and y == 4 else 'c'))))
     a.box('armorBody', [-3, 1.5, -3.2], [6, 11, 1], {'front': tab, 'back': ['kkkkkk'] * 11, 'left': ['c'] * 11, 'right': ['c'] * 11}, .05, seed=7)
@@ -26,12 +27,13 @@ def ember():
     sk = R(4, 6, lambda x, y: 'g' if y == 5 else ('k' if x == 0 else 'c'))
     a.box('armorRightLeg', [-5.2, 6, -3], [1, 6, 6], {'right': R(6, 6, lambda x, y: 'g' if y in (0, 5) else 'c'), 'left': R(6, 6, lambda x, y: 'k'), 'front': ['g', 'c', 'c', 'c', 'c', 'k'], 'back': ['g', 'c', 'c', 'c', 'c', 'k'], 'top': ['g'] * 6}, .1, [0, 0, 16], [-4.2, 13, 0], seed=3)
     a.box('armorRightLeg', [-4.4, 4.6, -2.9], [4, 6, 1], {'front': sk, 'back': ['kkkk'] * 6, 'left': ['c'] * 6, 'right': ['c'] * 6}, .2, seed=4)
-    # pauldrons: three stacked plates + gold horn
-    for k, (y, h, w) in enumerate(((20.8, 4, 5), (19.2, 2, 5))):
-        a.box('armorRightArm', [-8.6, y, -2.5], [w, h, 5], {f: R(w, h, lambda x, yy: 'g' if yy == h - 1 else 'c') for f in ('front', 'back', 'right')} | {'top': R(5, 5, lambda x, yy: 'g' if x in (0, 4) or yy in (0, 4) else 'c'), 'left': ['c' * 5] * h}, .2 - .05 * k, [0, 0, 8 + 6 * k], [-5, 24, 0], seed=2 + k)
-    a.box('armorRightArm', [-8.4, 25, -1], [2, 4, 2], {f: ['g', 'g', 'g', 'g'] and R(2, 4, lambda x, y: 'g') for f in ('front', 'back', 'left', 'right')} | {'top': ['gg', 'gg']}, 0, [0, 0, 24], [-8, 24.6, 0], seed=9)
+    # pauldrons: bigger, rounder, three stacked plates with a gold ridge; two small gold horns swept outward and back (smaller than before)
+    for k, (y, h, w, rz) in enumerate(((21.2, 3, 6, 8), (19.6, 2, 6, 14), (18.2, 2, 5, 20))):
+        a.box('armorRightArm', [-9.4 + k * .3, y, -3], [w, h, 6], {'front': R(w, h, lambda x, yy: 'g' if yy == h - 1 else ('f' if yy == 0 and x == 2 else 'c')), 'back': R(w, h, lambda x, yy: 'g' if yy == h - 1 else 'c'), 'right': R(6, h, lambda x, yy: 'g' if yy == h - 1 else 'c')} | {'top': R(w, 6, lambda x, yy: 'g' if x in (0, w - 1) or yy in (0, 5) or (x == w // 2) else 'c'), 'left': ['c' * 6] * h, 'bottom': ['k' * w] * 6}, .2 - .05 * k, [0, 0, rz], [-5, 24, 0], seed=2 + k)
+    a.box('armorRightArm', [-9.2, 24.4, -1.2], [2, 3, 2], {f: R(2, 3, lambda x, y: 'f' if y == 0 else 'g') for f in ('front', 'back', 'left', 'right')} | {'top': ['ff', 'ff'], 'bottom': ['gg', 'gg']}, 0, [0, 12, 34], [-8.5, 24.2, 0], seed=9)
+    a.box('armorRightArm', [-8.4, 24.2, 1.4], [1, 2, 1], {f: ['f', 'g'] for f in ('front', 'back', 'left', 'right')} | {'top': ['f'], 'bottom': ['g']}, 0, [0, 0, 30], [-8, 24, 1.8], seed=10)
     # bracers + wrist flare
-    a.box('armorRightArm', [-7.9, 12, -2], [4, 5, 4], {f: R(4, 5, lambda x, y: 'g' if y in (0, 4) else 'k') for f in ('front', 'back', 'right', 'left')}, .4, seed=7)
+    a.box('armorRightArm', [-7.9, 12, -2], [4, 5, 4], {f: R(4, 5, lambda x, y: 'g' if y in (0, 4) else ('f' if (x, y) == (1, 2) else 'c')) for f in ('front', 'back', 'right', 'left')}, .4, seed=7)
     a.box('armorRightArm', [-8.2, 9.8, -2.3], [5, 2, 5], {f: R(5, 2, lambda x, y: 'g' if y == 1 else 'c') for f in ('front', 'back', 'right', 'left')}, .1, seed=8)
     # boots with crimson cuffs and gold toe
     boot = {'front': ['cccc', 'cggc', 'kkkk', 'kkkk', 'kkkk', 'kkkk', 'gggg'], 'right': ['cccc', 'cggc', 'kkkk', 'kkkk', 'kkkk', 'kkkk', 'gggg'], 'left': ['cccc', 'cggc', 'kkkk', 'kkkk', 'kkkk', 'kkkk', 'gggg'], 'back': ['cccc', 'cggc', 'kkkk', 'kkkk', 'kkkk', 'kkkk', 'gggg'], 'bottom': ['kkkk'] * 4}
