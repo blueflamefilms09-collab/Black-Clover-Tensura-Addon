@@ -38,6 +38,8 @@ All NEW. Nothing was replaced or removed. Existing code only received one-line, 
 | `grimoire.received` (magic) | `blackclover/GrimoireAcceptance.java:176` | in `grantExact`, the sink of rolls, ceremony, wizard, admin give (an admin give counts too) |
 | `grimoire.opened` (magic), once | `book/GrimoireSummon.java:96` | first Summon Grimoire, `fireOnce` |
 | `grimoire.kingdom` (clover/spade/heart/diamond), once per arg | `blackclover/GrimoireAcceptance.java:177` | the kingdom of the granted cover; plain counter = number of different kingdoms |
+| `follower.gift` (card id) | `gacha/FollowerTrust.java` (`settle`) | every skill copy a Gacha follower hands the owner (extra key, lane KIT-B); drives `followers/first`, `followers/gift_<card>` |
+| `follower.sworn` (card id), once per card | `gacha/FollowerTrust.java` (`settle`) | when the Sworn (level 5) gifts arrive; drives `followers/sworn`, `followers/sworn_<card>` |
 | `spell.distinct` (magic), once per arg | `book/GrimoireBook.java:334` -> `QuestHooks.onCast` | first cast of each magic; the plain counter = number of different magics cast |
 | `arena.victory` (`norelic`), team-shared | `arena/ArenaTravel.java:57` (`QuestHooks.arenaEntered`) and `arena/ArenaDirector.java:181` (`QuestHooks.arenaVictory`), plus a 1 s watch in `QuestWorldEvents` | flag set at entry from what the player carries; the watch sets it if a relic is worn or held in a hand during the fight (Relics.equipped = held, armour, Curios; a relic only in the backpack does not count); victory fires `norelic` if the flag is still clear |
 | `ceremony.completed` | `multiverse/Ceremony.java:206` | in `Ceremony.finish`, used by altar, ceremony and Tower Wizard |

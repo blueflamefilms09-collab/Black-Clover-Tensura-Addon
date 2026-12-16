@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/sworn",
+  "display": {
+    "icon": {
+      "id": "minecraft:chain"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn_fenrir.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn_fenrir.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn_fenrir": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn",
+        "arg": "fenrir"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn_fenrir"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

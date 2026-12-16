@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/sworn",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn_last_bulwark.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn_last_bulwark.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn_last_bulwark": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn",
+        "arg": "last_bulwark"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn_last_bulwark"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

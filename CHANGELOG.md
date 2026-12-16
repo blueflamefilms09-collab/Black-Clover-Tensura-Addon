@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.51.1: the KIT-B follower-gift advancements, merged into the one Gacha tab
+
+NEW (lane KIT-B, merged by hand): "A Follower's Gift" (first skill gift), "Sworn" (any follower at Sworn), and for the eight UR / SUR followers "<name>'s Gift" and "Sworn to <name>" (18 advancements). Events `follower.gift` and `follower.sworn` fire in `FollowerTrust.settle`. They sit in the single tab "Tensura: Unlimited Gacha" (KIT-B's own tab was dropped so there is one tab, not two; its first advancement became `followers/first_gift`).
+KEPT: everything in 6.51.0. COST: two event calls per gifted skill; nothing per tick. TESTS: `AdvancementDataTest` knows the two event keys.
+CAVEATS: not seen in a game.
+
 ## 6.51.0: the Gacha rework (30 new cards, ability sheets, animated stars, a new item pool, a browse screen)
 
 NEW: 30 more Gacha followers (47 in all, appended after Fenrir; saved ids unchanged): 6 SR, 7 SSR, 6 SSSR, 6 UR, 5 SUR, all roles (Hearthguard Squire ... Grace of the First Dawn). Each has summon / fall lines, a right-click perk, rank-based stats and the always-on rank skills; they wear the shared rarity x role skins. Card faces are made by `tools/gacha_card_faces.py` (the rarity's gold frame, a role emblem, a name plate): a placeholder look until painted art exists.
