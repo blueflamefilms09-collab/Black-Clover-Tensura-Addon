@@ -104,10 +104,10 @@ public class ForgeSystemScreen extends SystemScreen {
             case "Complex Doppelganger SP" -> "Dop. SP";
             case "Inferno Burst" -> "Inferno";
             case "Skill Taker SP" -> "Taker SP";
-            case "Space-Time Magic" -> "Space-T.";
+            case "Space-Time Magic" -> "Space";
             case "Finishing Flash" -> "Flash";
-            case "High-Speed Thought" -> "Hi-Speed";
-            case "Borrowed Skills" -> "Borrowed";
+            case "High-Speed Thought" -> "Hi-Spd";
+            case "Borrowed Skills" -> "Borrow";
             default -> n;
         };
     }
@@ -124,6 +124,13 @@ public class ForgeSystemScreen extends SystemScreen {
         float open = Math.min(1f, tt / 5f);
         x0 = (width - DW) / 2;
         y0 = (height - (DH + 46)) / 2;
+        fit = Math.min(1f, Math.min((height - 4f) / (DH + 46), (width - 4f) / DW));
+        int rawX = mx, rawY = my;
+        mx = fx(mx, width); my = fx(my, height);
+        g.pose().pushPose();
+        g.pose().translate(width / 2f, height / 2f, 0);
+        g.pose().scale(fit, fit, 1f);
+        g.pose().translate(-width / 2f, -height / 2f, 0);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         g.setColor(1f, 1f, 1f, open);
@@ -145,8 +152,14 @@ public class ForgeSystemScreen extends SystemScreen {
         centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : LABELS[page].toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
         tabs(g, mx, my);
         notice(g);
-        if (hoverTree >= 0 || hoverNode >= 0) tooltip(g, mx, my);
+        g.pose().popPose();
+        if (hoverTree >= 0 || hoverNode >= 0) tooltip(g, rawX, rawY);
     }
+
+    private float fit = 1f;
+
+    /** a screen coordinate mapped back into the window's own (unscaled) space */
+    private int fx(double c, int size) { return (int) Math.round((c - size / 2.0) / fit + size / 2.0); }
 
     private void status(GuiGraphics g) {
         // the portrait slot: the wolf-and-sword emblem for the Unique, the Lady herself once she is here
@@ -182,7 +195,7 @@ public class ForgeSystemScreen extends SystemScreen {
             small(g, shortName(n.english), px + 29.5, py + 23, own ? 0xFFA8F0D0 : WHITE, 0.75f, 54);
             small(g, own ? "owned" : String.valueOf(n.cost), px + 29.5, py + 40, own ? CYAN : GOLD, 0.75f, 54);
         }
-        centred(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Click a skill to buy it. Casts are on the skill wheel and on the Casts tab.", 385, 482, GREY, 560);
+        small(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Click a skill to buy it. Casts are on the skill wheel and on the Casts tab.", 385, 458, GREY, 0.8f, 600);
     }
 
     private void evolve(GuiGraphics g, int mx, int my) {
@@ -307,6 +320,7 @@ public class ForgeSystemScreen extends SystemScreen {
     // ---------------------------------------------------------------- input
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        mx = fx(mx, width); my = fx(my, height);
         int n = PAGES.length, w = DW / n, ty = y0 + DH + 2;
         if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(i); return true; } }
         if ((page == PAGE_EVOLVE || page == PAGE_SKILLS || page == PAGE_SWORD) && hoverNode >= 0) {
@@ -332,6 +346,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sxd, double syd) {
+        mx = fx(mx, width); my = fx(my, height);
         if (page == PAGE_LOG || page == PAGE_STATS) { scroll -= (int) Math.signum(syd) * 2; return true; }
         if (hoverTab >= 0) { go(Math.floorMod(page + (syd > 0 ? -1 : 1), PAGES.length)); return true; }
         return false;
