@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.23.2: a readable Ultimate icon for Unlimited Gacha
+NEW: `textures/gui/skills/unlimited_gacha_ultimate_32.png`: a hand-built 32 px pixel icon of the gold-portal Ultimate (big portals receding left and right, a flat gold disc on top, cyan crystals above and below, a gold core, rounded corners like the other icons) plus an 8x preview. The photographic 256 px original is kept next to it. Staged only: there is still no Ultimate evolution skill id to attach it to.
+CAVEATS: not seen in a game.
+
 ## 6.23.1: build fix for 6.22.0 / 6.23.0 (star press sound) and a taller card name plate
 FIXED: `GachaStarFx` used the click sound as a Holder where a SoundEvent is needed; CI failed to compile 6.22.0 and 6.23.0, so those were never released. 6.23.1 carries everything of 6.21.0 (Moonblade swords), 6.22.0 (icons, star press) and 6.23.0 (old icon removed, readable card names).
 CHANGED: the drawn name plate on the card preview is a little taller so the baked class line no longer peeks below it.
