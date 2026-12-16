@@ -52,3 +52,9 @@ COST: command only, no tick work. CAVEATS: not compiled by me; not seen in a gam
 
 ## Stage G (finish pass)
 NEW casts Quick Zone and Finishing Flash (wheel entries appended, lang added), Authority costs for the Lady's Potential Release (20,000) and Authority Transfer (10,000), High-Speed Thought (rests x0.75) and Parallel Thought (mastery x1.5) now do something. STILL NOT BUILT: Skill Taker SP cast, Slow Shield, Form Transformation Katana/Spear stances, passives P2 to P10 beyond those two, Orders/Record screens, HUD bar, silence/recoverability stages, speech AI, the Lady driving base Tensura magics (needs the reference file from the owner's local session), world rune rings.
+
+## Stage H (owner feedback after testing)
+- Screen: Status page two columns inside the window (nothing leaves it), every long line wrapped or cut to the window; Skills/Evolve/Consol. show ONLY the 10 evolver skills (owner answer); NEW tab 8 "Sword" holds the sword's unlock cards (Sensory, Defence, Offence, Storage, Counsel, Magic, Akashic, Borrowed; Telekinesis always open); tabs are 38 px wide.
+- NEW chat guide when a skill is given (`SystemGuide`, `SystemService.guide`): Shinso System and The System Lady each print 4 to 5 lines on how they work.
+- Shinso System icon now has a background (blue glow, frame, rounded corners); the old transparent icon is kept at docs/owner/art/teacher_icons/replaced/shinso_system_nobg.png; strip regenerated.
+- STILL WAITING: the Forge GUI panel art (screen keeps the drawn look until the files exist); Tensura No Index icons: the mod is not on Modrinth and CurseForge needs a key, so I could not download it: owner please send the jar or screenshots of icons and the coloured skill text so I can match how it animates and tints names in the Tensura skill menu.

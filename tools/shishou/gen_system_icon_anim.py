@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Animated icons for the Shinso System (the gem 'eye' of the winged sword blinks, the wings pulse, a star twinkles) and The System Lady (a soft light sweep over her, the halo glints). Reads the still icons
 (textures/skill/<id>.png, never changed) and writes 32-frame strips textures/skill/extra/<id>_anim.png (+ .mcmeta, 3 ticks a frame) like the Sharingan and Kamui. Pure PIL. Run from the repo root."""
-import math, json
+import math, json, os, shutil
 from PIL import Image
 A = "src/main/resources/assets/anime_multiverse/textures/skill/"
 N = 32
@@ -46,8 +46,29 @@ def lady(base, f):
             px[gx + ox, gy + oy] = (255, 255, 240, 255)
     return im
 
+BACK = "docs/owner/art/teacher_icons/replaced/shinso_system_nobg.png"     # the icon before it got a background (kept, rule 2)
+
+def with_background(icon):
+    """Owner (7.x): every skill icon has a background, so none looks cut out. A deep blue radial glow with a thin lighter frame."""
+    bg = Image.new("RGBA", icon.size); bp = bg.load(); W, H = icon.size
+    for y in range(H):
+        for x in range(W):
+            d = math.hypot(x - 15.5, y - 15.5) / 22.0
+            k = max(0.0, 1.0 - d)
+            c = (int(12 + 40 * k), int(18 + 56 * k), int(46 + 90 * k), 255)
+            if x in (0, W - 1) or y in (0, H - 1): c = (70, 112, 190, 255)
+            bp[x, y] = c
+    for cx, cy in ((0, 0), (W - 1, 0), (0, H - 1), (W - 1, H - 1)): bp[cx, cy] = (0, 0, 0, 0)          # rounded corners
+    bg.alpha_composite(icon)
+    return bg
+
 for name, fn in (("shinso_system", shinso), ("system_lady", lady)):
-    base = Image.open(A + name + ".png").convert("RGBA")
+    if name == "shinso_system":
+        if not os.path.exists(BACK): shutil.copy(A + name + ".png", BACK)
+        base = with_background(Image.open(BACK).convert("RGBA"))
+        base.save(A + name + ".png", optimize=True)
+    else:
+        base = Image.open(A + name + ".png").convert("RGBA")
     strip = Image.new("RGBA", (32, 32 * N))
     for f in range(N): strip.paste(fn(base, f), (0, 32 * f))
     strip.save(A + "extra/" + name + "_anim.png", optimize=True)

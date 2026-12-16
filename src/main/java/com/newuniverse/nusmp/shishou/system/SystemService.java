@@ -126,7 +126,7 @@ public final class SystemService {
         if (server == null) return;
         SystemState s = st(server);
         switch (kind) {
-            case SystemNet.KIND_OPEN, SystemNet.KIND_REFRESH -> sendView(p, kind == SystemNet.KIND_OPEN, Math.max(0, Math.min(6, arg)));
+            case SystemNet.KIND_OPEN, SystemNet.KIND_REFRESH -> sendView(p, kind == SystemNet.KIND_OPEN, Math.max(0, Math.min(7, arg)));
             case SystemNet.KIND_BUY -> {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
                 SystemState.Buy r = s.buy(n);
@@ -138,7 +138,7 @@ public final class SystemService {
                     default -> { }
                 }
                 dirty(server);
-                sendView(p, false, 2);
+                sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
             }
             case SystemNet.KIND_SCRAP -> {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
@@ -363,6 +363,12 @@ public final class SystemService {
         try { return SkillAPI.getSkillsFrom(p); } catch (RuntimeException e) { return null; }
     }
 
+    /** The how-it-works message in chat after a skill is given (owner, 7.x): a few short lines, once per grant. */
+    public static void guide(ServerPlayer p, boolean lady) {
+        List<String> lines = SystemGuide.lines(lady);
+        for (int i = 0; i < lines.size(); i++) p.sendSystemMessage(Component.literal(lines.get(i)).withStyle(i == 0 ? ChatFormatting.AQUA : ChatFormatting.GRAY));
+    }
+
     /** Makes the player's skill list right: the wielder has the Shinso System, and the System Lady once the story reached her; everybody else has neither. */
     public static void syncSkills(ServerPlayer p) {
         MinecraftServer server = p.getServer();
@@ -375,7 +381,9 @@ public final class SystemService {
         var lady = NUSkills.SYSTEM_LADY.getId();
         boolean hasS = skills.getSkill(shinso).isPresent(), hasL = skills.getSkill(lady).isPresent();
         if (w && stage >= SystemState.STAGE_SHINSO && !hasS) skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.literal("《Shinso System online.》").withStyle(ChatFormatting.AQUA));
+        if (w && stage >= SystemState.STAGE_SHINSO && !hasS) guide(p, false);
         if (w && stage >= SystemState.STAGE_LADY && !hasL) skills.learnSkill(NUSkills.SYSTEM_LADY.get().createDefaultInstance(), Component.literal("《The System Lady is yours.》").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
+        if (w && stage >= SystemState.STAGE_LADY && !hasL) guide(p, true);
         if (!w && hasS) skills.forgetSkill(shinso, Component.literal("《The System leaves with the sword.》").withStyle(ChatFormatting.GRAY));
         if (!w && hasL) skills.forgetSkill(lady, Component.literal("《The System Lady leaves with the sword.》").withStyle(ChatFormatting.GRAY));
     }
