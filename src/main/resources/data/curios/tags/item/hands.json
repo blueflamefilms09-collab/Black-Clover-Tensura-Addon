@@ -439,10 +439,6 @@
       "required": false
     },
     {
-      "id": "anime_multiverse:millennium_ring",
-      "required": false
-    },
-    {
       "id": "anime_multiverse:tournament_fist_wraps",
       "required": false
     }

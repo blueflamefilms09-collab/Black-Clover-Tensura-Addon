@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.48.0: the Millennium Ring is a necklace (job 1, step 2)
+
+REPLACED (guide 08): the Millennium Ring is no longer a wrist/hands relic. New body-anchor model: a brown cord over both shoulders, a gold ring about 6.5 px wide on the chest 0.5 px in front of the clothes, the inverted pyramid with the glowing Eye of Wdjat inside, five needles that sway (built by `build_ring_neck` in `tools/relics/new_wave101/canon_a.py`, wired `@body | style=hang` like the Puzzle). Its slot is now NECK (`Wave101.java`), the id moved from `hands.json` to `necklace.json`.
+NEW: the necklace slot has size 2 (was 1) so the Puzzle and the Ring can be worn together (all seven Millennium Items again fit at once). This changes the slot count for every player.
+NEW: `RingMigration`: a Ring a player already wears in a hands slot is moved to a free necklace slot, else the inventory, else dropped at their feet, never deleted (checked 5 s after login and every 30 s). ADMIN: `/multiverse relic migrate_ring [player]` (permission 2).
+KEPT: the old wrist model files as `millennium_ring_wrist*` (unwired), `build_ring_canon`, all acts / passives / ids.
+TESTS: `RingMigrationTest`; `Wave101DefsTest` and the `relic.genesis_new` self-test now expect six distinct slots for the seven Millennium Items; preview `docs/previews/relics/ring_neck.png` (`preview_ring_neck.py`).
+COST: one Curios slot-map read per player per 30 s (at most two stack moves); model 787 quads, lod 104; no packets.
+CAVEATS: not seen in a game. The needles sway; pointing at the target during Dowsing Needles is not done yet.
+
 ## 6.47.1: fix the build (two tests of the widened Borrowed skill table)
 
 FIXED: `ShishouReworkTest` still expected the old 64-entry Borrowed skill table (the System lane widened it to 256, idx 0..63 unchanged and save-compatible). The "out of range" entry is now idx 300 and the lookup cap is `ShishouBorrowTable.MAX`. No game code changed. 6.45.0 (System lane + Forge screens), 6.46.0 (readable Skills/Evolution pages) and 6.47.0 (worn relic fit) ship in this release.
