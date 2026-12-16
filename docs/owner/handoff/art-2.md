@@ -7,3 +7,4 @@ Tools: bpy 5.3.1 installed via pip; web Blockbench headless works (`gacha_shot.j
 - [cancelled by main] Wavecaller Adept fine-tune: NOT requested by the owner, do not do it.
 - [HOLD] winterfang and all other characters wait for main's go.
 - [style note from main] Weapons/props/armours must look Minecraft-like (cube-built or low-poly with pixel textures), high quality, not smooth-realistic Blender and not rough. Emberwake (v2 staff) is currently smooth Blender: rework low-poly + pixel texture when told. Keep liked armours, only upgrade.
+- [owner asked directly: "Wavecaller first"] Wavecaller Adept v11 fine-tune pushed: docs/owner/art/npc_designs/wavecaller_v11/ (before/after, design.md). v10 kept, nothing wired.
