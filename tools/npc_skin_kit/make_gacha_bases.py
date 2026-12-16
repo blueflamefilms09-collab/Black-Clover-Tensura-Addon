@@ -74,6 +74,9 @@ def golem_base(skin_mid, glow):
     s.strip('body', rows, seed=3, folds=.45); s.cap('body', 'top', ['s' * 8] * 4); s.cap('body', 'bottom', ['d' * 8] * 4)
     s.strip('arm_r', ['|'.join(['s' * 4] * 4)] * 12, seed=5, folds=.5); s.cap('arm_r', 'top', ['m' * 4] * 4); s.cap('arm_r', 'bottom', ['s' * 4] * 4)
     s.strip('leg_r', ['|'.join(['s' * 4] * 4) if i < 9 else '|'.join(['d' * 4] * 4) for i in range(12)], seed=6, folds=.5); s.cap('leg_r', 'top', ['d' * 4] * 4); s.cap('leg_r', 'bottom', ['d' * 4] * 4)
+    s.strip('body', ['hhhh|hhhhhhhh|hhhh|hhhhhhhh'] + ['....|........|....|........'] * 9 + ['dddd|dddddddd|dddd|dddddddd', 'dddd|dddddddd|dddd|dddddddd'], over=True, seed=2, lift=1)           # stone rim at the shoulders + dark waist band (overlay)
+    s.strip('arm_r', ['hhhh|hhhh|hhhh|hhhh'] + ['....|....|....|....'] * 11, over=True, seed=3, lift=1)
+    s.strip('leg_r', ['....|....|....|....'] * 9 + ['dddd|dddd|dddd|dddd'] * 3, over=True, seed=4, lift=1)
     for (part, face, pts) in (('body', 'front', ((3, 2), (4, 2), (3, 3), (4, 3), (3, 4), (4, 5), (3, 6), (4, 7))), ('body', 'front', ((1, 5), (2, 6), (6, 4), (5, 7))), ('arm_r', 'front', ((1, 3), (2, 4), (1, 7))), ('leg_r', 'front', ((2, 2), (2, 3), (1, 6)))):
         for x, y in pts:
             for p in ((part,) if part != 'arm_r' and part != 'leg_r' else (part, part[:-1] + 'l')): s.px(p, face, x if p == part else 3 - x, y, ('g', 3))   # glowing seams
