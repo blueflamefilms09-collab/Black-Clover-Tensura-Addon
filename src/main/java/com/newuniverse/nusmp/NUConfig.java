@@ -24,7 +24,7 @@ public final class NUConfig {
     public static final ModConfigSpec.IntValue WAVE_LASH_COOLDOWN;
     public static final ModConfigSpec.BooleanValue ADEPT_ENABLED;
     public static final ModConfigSpec.DoubleValue ADEPT_COST_SCALE, ADEPT_DAMAGE_SCALE, ADEPT_DRAIN;
-    public static final ModConfigSpec.BooleanValue FOLLOWER_CASTING, FOLLOWER_TRUST;
+    public static final ModConfigSpec.BooleanValue FOLLOWER_CASTING, FOLLOWER_TRUST, FOLLOWER_LINES, FOLLOWER_PERKS;
 
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
@@ -143,6 +143,8 @@ public final class NUConfig {
         ADEPT_DRAIN = b.comment("Multiplier on the magicules Tidecaller's Dominion drains each second while its toggle is on (12 a second at 1.0). 0 = no drain. The toggle switches itself off when you run dry.").defineInRange("adeptDrain", 1.0, 0.0, 100.0);
         FOLLOWER_CASTING = b.comment("The Wavecaller Adept follower casts its skills in fights. false = it only strikes and shoots as before.").define("followerCasting", true);
         FOLLOWER_TRUST = b.comment("Followers earn trust (gifts, high fives, fighting beside you) and gift skill copies at trust levels. false = no trust is earned and nothing is gifted.").define("followerTrust", true);
+        FOLLOWER_LINES = b.comment("Card followers say a line in chat when summoned and when they fall. false = silent as before.").define("followerLines", true);
+        FOLLOWER_PERKS = b.comment("Sprint + right-click with an empty hand makes a follower do its own short interaction (a brief buff, small trust). false = no interaction.").define("followerPerks", true);
         b.pop();
 
         b.push("danmachi");

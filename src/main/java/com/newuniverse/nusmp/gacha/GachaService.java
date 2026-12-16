@@ -209,6 +209,7 @@ public final class GachaService {
         level.addFreshEntity(f);
         m.put(c.id(), f.getId());
         s.setActive(c.id(), true);
+        FollowerPerks.speak(f, false);
         return true;
     }
 
@@ -230,6 +231,7 @@ public final class GachaService {
         s.setActive(c.id(), false);
         long wait = Math.max(GachaRules.RECOVER_TICKS[c.rarity().ordinal()], 1200);
         s.setRecover(c.id(), server.overworld().getGameTime() + wait);
+        FollowerPerks.speak(f, true);
         ServerPlayer o = server.getPlayerList().getPlayer(f.owner());
         if (o != null) { o.displayClientMessage(Component.literal(c.name() + " fell and is recovering (" + wait / 1200 + " min).").withStyle(ChatFormatting.GRAY), false); sendView(o, false); }
     }

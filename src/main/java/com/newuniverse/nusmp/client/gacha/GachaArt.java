@@ -17,7 +17,7 @@ public final class GachaArt {
             Map.entry("stonehide", "stonehide_brute"), Map.entry("moonblade", "moonblade_dancer"), Map.entry("tidecaller", "wavecaller_adept"), Map.entry("cinder_sage", "cinder_sage"),
             Map.entry("gale_lancer", "gale_lancer"), Map.entry("aurora_maid", "aurora_maid"), Map.entry("void_fletcher", "void_fletcher"), Map.entry("war_doll", "war_doll_seraph"),
             Map.entry("clockwork", "clockwork_golem"), Map.entry("dawnbreaker", "dawnbreaker_knight"), Map.entry("ember_archmage", "archmage_of_embers"), Map.entry("winterfang", "winterfang"),
-            Map.entry("hollow_star", "sovereign_of_hollow_stars"), Map.entry("last_bulwark", "the_last_bulwark"), Map.entry("crimson_sovereign", "crimson_sovereign"), Map.entry("veil_empress", "veil_dancer_empress"));
+            Map.entry("hollow_star", "sovereign_of_hollow_stars"), Map.entry("last_bulwark", "the_last_bulwark"), Map.entry("crimson_sovereign", "crimson_sovereign"), Map.entry("veil_empress", "veil_dancer_empress"), Map.entry("fenrir", "fenrir"));
     private static final Map<String, ResourceLocation> FACE = new HashMap<>();
     public static final ResourceLocation BACK = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/gacha/card_back.png");
 

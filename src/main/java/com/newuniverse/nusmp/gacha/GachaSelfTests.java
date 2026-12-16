@@ -53,6 +53,8 @@ public final class GachaSelfTests {
         if (f.isOrderedToSit() || f.isWandering()) return Result.fail("follow left a flag set");
         if (f.getMainHandItem().isEmpty() || f.getOffhandItem().isEmpty()) return Result.fail("the Moonblade pair is not held");
         if (f.shouldBeSaved()) return Result.fail("a follower must stay unsaved");
+        if (!FollowerFlavour.valid() || GachaCards.index("fenrir") != GachaCards.ALL.size() - 1) return Result.fail("lines/perks incomplete or Fenrir not appended last");
+        if (f.getMaxHealth() <= 20.0f) return Result.fail("the follower kept the base health");
         f.discard();
         return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved");
     }

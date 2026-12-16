@@ -27,7 +27,8 @@ public final class GachaCards {
             new Card("hollow_star", "Sovereign of Hollow Stars", GachaRules.Rarity.SUR, 9999, 1),
             new Card("last_bulwark", "The Last Bulwark", GachaRules.Rarity.SUR, 9999, 3),
             new Card("crimson_sovereign", "Crimson Sovereign", GachaRules.Rarity.SUR, 9999, 0),
-            new Card("veil_empress", "Veil-Dancer Empress", GachaRules.Rarity.SUR, 9999, 2));
+            new Card("veil_empress", "Veil-Dancer Empress", GachaRules.Rarity.SUR, 9999, 2),
+            new Card("fenrir", "Fenrir", GachaRules.Rarity.SUR, 9999, 0));
 
     public static int index(String id) { for (int i = 0; i < ALL.size(); i++) if (ALL.get(i).id().equals(id)) return i; return -1; }
 

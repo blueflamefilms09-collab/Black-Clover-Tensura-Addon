@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.27.0: Fenrir joins the cards; every follower speaks, has its own interaction, and shows stats to Tensura
+NEW (card): Fenrir (SUR, warrior, 9999) appended last to the follower cards; its card art was already in the mod. Until its model is approved it uses the shared SUR body.
+NEW: every follower says a summon line and a fall line in chat (own name, rarity colour; owner and players within 24 blocks; text only, no audio). Setting `followerLines` (server).
+NEW: every follower has its OWN sprint + right-click interaction with an empty hand (replaces the generic high five): a short buff (max 10 s) or small effect, 30 s cooldown per follower, small daily trust gain. Setting `followerPerks` (server). Draft list: docs/owner/follower_lines.md.
+NEW: followers now carry EP, magicule and aura from the card's power (Tensura's appraisal reads them; health and attributes were already real).
+KEPT: everything else of the followers; the high five code stays (now reached through the interaction).
+COST: one chat message per summon/fall; one interaction per follower per 30 s (<= 12 particles, <= 3 effects, one 16-block query capped at 8 mobs for two cards); nothing ticks.
+TESTS: FollowerFlavourTest (4), self-test gacha.sub extended.
+CAVEATS: not seen in a game; the lines and interactions are drafts for the owner to edit; the new character models are still in review and not wired.
+
 ## 6.26.1: lang source file carries the Shinso merge texts
 FIXED: CI test ShishouUpdate21Test failed because `shishou.skill_msg.merged` (and the reworded `granted`) were only in the merged en_us.json, not in the source `tools/lang/shishou_skill.json`. Both are now there. No gameplay change; 6.24.1, 6.25.0 and 6.26.0 had no release because of this.
 

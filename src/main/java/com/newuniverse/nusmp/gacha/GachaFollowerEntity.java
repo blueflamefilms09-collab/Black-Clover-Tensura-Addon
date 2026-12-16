@@ -34,6 +34,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     private int swing;
     private final int[] castCd = new int[com.newuniverse.nusmp.skill.rules.TidecallerRules.MODES];
     private int castGap;
+    private long perkReadyAt;
 
     public GachaFollowerEntity(EntityType<? extends GachaFollowerEntity> type, Level level) { super(type, level); }
 
@@ -55,6 +56,8 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     }
 
     public int order() { return order; }
+    long perkReadyAt() { return perkReadyAt; }
+    void setPerkReadyAt(long t) { perkReadyAt = t; }
 
     /** Sets the card, the owner and the stats; call once after creating. */
     public void setup(UUID ownerId, int cardIdx, int stars, double ownerEp) {
@@ -68,6 +71,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         setHealth((float) hp);
         setCustomName(net.minecraft.network.chat.Component.literal(c.name()));
         setPersistenceRequired();
+        com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(this, power, power, power * 0.5);    // 6.27.0: Tensura's appraisal reads EP, magicule and aura from the card's power
         if (c.id().equals("moonblade")) {          // 6.21.0: the Dancer holds his two blades (server side; synced to clients as normal equipment)
             addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()));      // a "fake" item of Tensura's screen: shown, never takeable (no duplicating the pair)
             addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get()));
@@ -91,6 +95,10 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         if (owner == null || !owner.equals(p.getUUID())) return net.minecraft.world.InteractionResult.PASS;
         if (hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
         net.minecraft.world.item.ItemStack held = p.getMainHandItem();
+        if (held.isEmpty() && p.isSprinting()) {                                                  // 6.27.0: the follower's own interaction
+            if (!level().isClientSide && p instanceof ServerPlayer sp) FollowerPerks.use(sp, this);
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
         if (!held.isEmpty()) {
             if (level().isClientSide || !(p instanceof ServerPlayer sp)) return net.minecraft.world.InteractionResult.SUCCESS;
             FollowerTrust.gift(sp, this, held);
