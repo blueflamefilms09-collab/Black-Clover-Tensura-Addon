@@ -120,7 +120,7 @@ public class GachaScreen extends Screen {
         GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
         int pw = GachaArt.width(h);
         if (own) {                                                // 6.23.0: a readable name plate and badges drawn over the FRAME strips only (the baked ones are tiny); the character is untouched
-            int ny = y + (int) (h * 0.86f), nh = (int) (h * 0.085f);
+            int ny = y + (int) (h * 0.86f), nh = (int) (h * 0.095f);
             g.fill(x + 4, ny, x + pw - 4, ny + nh, 0xE6100C18); g.renderOutline(x + 4, ny, pw - 8, nh, 0xFF000000 | col);
             float sc = Math.min(1.4f, (pw - 14f) / Math.max(1, font.width(c.name())));
             g.pose().pushPose(); g.pose().translate(x + pw / 2f, ny + nh / 2f - 4 * sc, 0); g.pose().scale(sc, sc, 1f);

@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.23.1: build fix for 6.22.0 / 6.23.0 (star press sound) and a taller card name plate
+FIXED: `GachaStarFx` used the click sound as a Holder where a SoundEvent is needed; CI failed to compile 6.22.0 and 6.23.0, so those were never released. 6.23.1 carries everything of 6.21.0 (Moonblade swords), 6.22.0 (icons, star press) and 6.23.0 (old icon removed, readable card names).
+CHANGED: the drawn name plate on the card preview is a little taller so the baked class line no longer peeks below it.
+CAVEATS: not seen in a game.
+
 ## 6.23.0: old Gacha icon removed, sharper skill icon, readable card names
 REMOVED (owner asked): the old Unlimited Gacha skill icon (the Pokeball-looking one), `textures/skill_old/unlimited_gacha.png`. It was not listed in `skill_icons_old.json`, so the classic-icons switch is unaffected.
 CHANGED: the 32 px Unique icon is re-exported from the 1024 px art (area downscale + light sharpening) so the star and its orbit read cleaner. Skill icons are 32 px in this mod (every icon test and the animated strips assume it), so the icon is NOT made larger in the skill list; the 256 px originals of both icons stay in `textures/gui/skills/` for bigger uses. The gold-portal Ultimate icon is still unattached (no Ultimate evolution registered).

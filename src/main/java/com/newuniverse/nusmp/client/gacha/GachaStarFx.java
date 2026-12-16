@@ -78,7 +78,7 @@ public final class GachaStarFx {
         if (pressAt < 0f && t >= AUTO) pressAt = t;
         if (pressAt >= 0f) {
             float p = t - pressAt;
-            if (!clicked && p >= 0.18f) { clicked = true; mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 0.8f, 1f)); }
+            if (!clicked && p >= 0.18f) { clicked = true; mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 0.8f, 1f)); }
             if (!chimed && p >= 0.42f) { chimed = true; mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.2f, 1.1f)); }
             if (p >= PRESS_END) finish();
         }
