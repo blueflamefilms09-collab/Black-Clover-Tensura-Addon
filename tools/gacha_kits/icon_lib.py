@@ -79,3 +79,86 @@ def vignette(base, color, r=236, alpha=70):
 
 def finish(img, path):
     img = img.resize((256, 256), Image.LANCZOS); img.save(path)
+
+def flame(d, x, y, h, w, outer, inner, core=None):
+    def shape(k):
+        hh, ww = h * k, w * k
+        return [(x, y - hh), (x + ww * .35, y - hh * .55), (x + ww * .55, y - hh * .15), (x + ww * .4, y + hh * .35), (x, y + hh * .5),
+                (x - ww * .4, y + hh * .35), (x - ww * .55, y - hh * .15), (x - ww * .3, y - hh * .5)]
+    d.polygon(shape(1), fill=outer); d.polygon(shape(.66), fill=inner)
+    if core: d.polygon(shape(.34), fill=core)
+
+def bird(d, x, y, s, body, wing, tip):
+    # firebird in profile flying right, wings up
+    d.polygon([(x - 90 * s, y + 10 * s), (x - 20 * s, y - 25 * s), (x + 70 * s, y - 20 * s), (x + 110 * s, y - 40 * s), (x + 80 * s, y), (x + 20 * s, y + 35 * s)], fill=body)
+    d.polygon([(x - 10 * s, y - 20 * s), (x - 90 * s, y - 150 * s), (x - 40 * s, y - 110 * s), (x - 5 * s, y - 170 * s), (x + 20 * s, y - 110 * s), (x + 60 * s, y - 140 * s), (x + 50 * s, y - 15 * s)], fill=wing)
+    for i in range(3): d.polygon([(x - 90 * s, y + 10 * s), (x - 200 * s, y + (20 + i * 40 - 40) * s), (x - 120 * s, y + (30 + i * 20) * s)], fill=tip)
+    d.polygon([(x + 110 * s, y - 40 * s), (x + 150 * s, y - 28 * s), (x + 108 * s, y - 24 * s)], fill=tip)
+    disc(d, x + 85 * s, y - 28 * s, 5 * s, (20, 10, 10, 255))
+
+def snowflake(d, x, y, r, w, fill):
+    for i in range(6):
+        a = i * math.pi / 3
+        ex, ey = x + math.cos(a) * r, y + math.sin(a) * r
+        d.line([(x, y), (ex, ey)], fill=fill, width=w)
+        for t in (.55, .8):
+            bx, by = x + math.cos(a) * r * t, y + math.sin(a) * r * t
+            for sgn in (-1, 1):
+                b = a + sgn * 0.8
+                d.line([(bx, by), (bx + math.cos(b) * r * .22, by + math.sin(b) * r * .22)], fill=fill, width=max(2, w - 4))
+
+def wolf_head(d, x, y, s, fur, shade, eye, fang=(255, 255, 255, 255), open_jaw=False):
+    d.polygon([(x - 90 * s, y - 20 * s), (x - 70 * s, y - 130 * s), (x - 30 * s, y - 60 * s)], fill=fur)
+    d.polygon([(x + 90 * s, y - 20 * s), (x + 70 * s, y - 130 * s), (x + 30 * s, y - 60 * s)], fill=fur)
+    d.polygon([(x - 95 * s, y - 20 * s), (x - 50 * s, y - 75 * s), (x + 50 * s, y - 75 * s), (x + 95 * s, y - 20 * s), (x + 60 * s, y + 55 * s), (x + 22 * s, y + 110 * s), (x - 22 * s, y + 110 * s), (x - 60 * s, y + 55 * s)], fill=fur)
+    d.polygon([(x - 22 * s, y + 30 * s), (x + 22 * s, y + 30 * s), (x + 22 * s, y + 110 * s), (x - 22 * s, y + 110 * s)], fill=shade)
+    disc(d, x, y + 108 * s, 16 * s, (20, 24, 40, 255))
+    for sx in (-1, 1):
+        d.polygon([(x + sx * 28 * s, y - 15 * s), (x + sx * 70 * s, y - 28 * s), (x + sx * 60 * s, y + 2 * s)], fill=eye)
+    if open_jaw:
+        d.polygon([(x - 30 * s, y + 112 * s), (x + 30 * s, y + 112 * s), (x + 20 * s, y + 175 * s), (x - 20 * s, y + 175 * s)], fill=(150, 40, 60, 255))
+    for sx in (-1, 1): d.polygon([(x + sx * 12 * s, y + 100 * s), (x + sx * 26 * s, y + 100 * s), (x + sx * 19 * s, y + 138 * s)], fill=fang)
+
+def shard(d, x, y, h, w, fill, hi):
+    d.polygon([(x, y - h), (x + w, y), (x + w * .4, y + h * .8), (x - w * .5, y + h * .5), (x - w, y)], fill=fill)
+    d.polygon([(x, y - h), (x + w * .3, y - h * .1), (x - w * .1, y + h * .6), (x - w * .5, y)], fill=hi)
+
+def outline(img, color=(12, 8, 16, 255), px=9):
+    a = img.getchannel('A').point(lambda v: 255 if v > 90 else 0)
+    big = a.filter(ImageFilter.MaxFilter(px * 2 + 1))
+    base = Image.new('RGBA', img.size, (0, 0, 0, 0)); base.paste(Image.new('RGBA', img.size, color), (0, 0), big)
+    base.alpha_composite(img); return base
+
+def tile(emblem, inner, outer, border, border2, scale=0.80, stars=True):
+    """Framed scene tile like the existing skill icons: dark radial background, emblem with dark outline, coloured double border."""
+    bg = Image.new('RGBA', (S, S), outer)
+    g = Image.new('RGBA', (S, S), (0, 0, 0, 0)); ImageDraw.Draw(g).ellipse([60, 40, S - 60, S - 80], fill=inner[:3] + (255,))
+    bg.alpha_composite(g.filter(ImageFilter.GaussianBlur(70)))
+    if stars:
+        d = ImageDraw.Draw(bg)
+        for (x, y) in ((60, 70), (440, 110), (90, 420), (420, 400), (250, 40), (470, 250)): d.rectangle([x, y, x + 8, y + 8], fill=border[:3] + (150,))
+    em = outline(emblem).resize((int(S * scale), int(S * scale)), Image.LANCZOS)
+    o = (S - em.width) // 2
+    bg.alpha_composite(em, (o, o))
+    d = ImageDraw.Draw(bg)
+    d.rectangle([0, 0, S - 1, S - 1], outline=border, width=24); d.rectangle([24, 24, S - 25, S - 25], outline=border2, width=12)
+    return bg
+
+def finish_tile(emblem, path, inner, outer, border, border2):
+    tile(emblem, inner, outer, border, border2).convert('RGB').resize((256, 256), Image.LANCZOS).convert('RGBA').save(path)
+
+def phoenix(d, x, y, s, body, wing, tip, streak):
+    """Rising phoenix, wings spread up and out, three curved tail streamers, crest."""
+    for sgn in (-1, 1):
+        for i in range(6):
+            ex, ey = x + sgn * math.sin(math.radians(30 + i * 22)) * (210 - i * 14) * s, y - math.cos(math.radians(30 + i * 22)) * (210 - i * 14) * s * .9 + 40 * s
+            mx, my = (x + ex) / 2 + sgn * 14 * s, (y + ey) / 2 - 30 * s
+            d.polygon([(x + sgn * 14 * s, y), (mx, my - 16 * s), (ex, ey), (mx - sgn * 4 * s, my + 18 * s)], fill=wing if i % 2 == 0 else tip)
+    for dx in (-60, 0, 60):
+        pts = [(x, y + 60 * s), (x + dx * .7 * s, y + 130 * s), (x + dx * s * 1.3, y + 200 * s)]
+        d.line(pts, fill=streak, width=int(22 * s), joint='curve'); d.line(pts, fill=tip, width=int(9 * s), joint='curve')
+    d.polygon([(x - 34 * s, y - 20 * s), (x + 34 * s, y - 20 * s), (x + 28 * s, y + 80 * s), (x, y + 105 * s), (x - 28 * s, y + 80 * s)], fill=body)
+    disc(d, x, y - 50 * s, 38 * s, body)
+    d.polygon([(x - 8 * s, y - 56 * s), (x + 8 * s, y - 56 * s), (x, y - 20 * s)], fill=(255, 220, 90, 255))
+    for i in (-1, 0, 1): d.polygon([(x + i * 14 * s - 7 * s, y - 80 * s), (x + i * 14 * s + 7 * s, y - 80 * s), (x + i * 22 * s, y - 135 * s)], fill=tip)
+    disc(d, x - 14 * s, y - 56 * s, 5 * s, (255, 255, 230, 255)); disc(d, x + 14 * s, y - 56 * s, 5 * s, (255, 255, 230, 255))

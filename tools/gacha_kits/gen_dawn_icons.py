@@ -92,5 +92,5 @@ ICONS = {
 if __name__ == '__main__':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for k, fn in ICONS.items():
-        im = canvas(); fn(im); finish(im, os.path.join(out, k + '.png'))
+        im = canvas(); fn(im); finish_tile(im, os.path.join(out, k + '.png'), hexc('B8641E'), hexc('2A1608'), hexc('F0BE46'), hexc('FC7A2E'))
     print(len(ICONS), 'masters')
