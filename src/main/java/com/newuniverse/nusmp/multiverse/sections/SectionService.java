@@ -74,6 +74,7 @@ public final class SectionService {
             if (!JOBS.isEmpty()) build(san);
             if (t % 10 == 0) doors(server, san, t);
             if (t % 20 == 0) wake(san);
+            if (t % 100 == 0) TownFolk.pass(san);
         } catch (RuntimeException ex) {
             LOG.warn("[anime_multiverse] The Sanctuary sections skipped a tick: {}", ex.toString());
         }
@@ -143,6 +144,7 @@ public final class SectionService {
     private static int column(ServerLevel l, Section s, int centreY, int x, int z, BlockPos.MutableBlockPos m) {
         int n = 0;
         int g = ground(l, x, z);
+        if (s.town()) return TownBuilder.column(l, s, centreY, x, z, g, m);
         if (s.moonGated()) {
             if (!SectionRules.lake(s, x, z)) return 0;
             if (Math.abs(g - centreY) > 12) return 0;                                       // a cliff edge: leave it as the land made it
@@ -176,7 +178,9 @@ public final class SectionService {
     private static void finish(ServerLevel l, Section s, int centreY) {
         BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
         int[] d = SectionRules.door(s);
-        if (s.moonGated()) {
+        if (s.town()) {
+            // the town has no door: its streets are the section
+        } else if (s.moonGated()) {
             for (int dx = -2; dx <= 2; dx++) for (int dz = -2; dz <= 2; dz++) {
                 boolean ring = Math.max(Math.abs(dx), Math.abs(dz)) == 2;
                 l.setBlock(m.set(d[0] + dx, centreY - 6, d[1] + dz), (ring ? Blocks.SEA_LANTERN : Blocks.DARK_PRISMARINE).defaultBlockState(), 2);
@@ -197,7 +201,7 @@ public final class SectionService {
     private static void doors(MinecraftServer server, ServerLevel san, long now) {
         for (ServerPlayer p : san.players()) {
             Section s = SectionRules.nearest(p.getX(), p.getZ(), 4);
-            if (s == null || !BUILT.contains(s.id())) continue;
+            if (s == null || s.town() || !BUILT.contains(s.id())) continue;
             int[] d = SectionRules.door(s);
             double dx = p.getX() - (d[0] + 0.5), dz = p.getZ() - (d[1] + 0.5);
             double near2 = dx * dx + dz * dz;
@@ -221,4 +225,7 @@ public final class SectionService {
     }
 
     public static boolean built(String id) { return BUILT.contains(id); }
+
+    /** The sections built so far this session (for the town's folk). */
+    static boolean isBuilt(Section s) { return BUILT.contains(s.id()); }
 }

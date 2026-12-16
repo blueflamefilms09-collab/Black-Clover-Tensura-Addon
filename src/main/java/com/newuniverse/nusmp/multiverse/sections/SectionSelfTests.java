@@ -16,7 +16,7 @@ public final class SectionSelfTests {
     private static SelfTests.Result layout(MinecraftServer server) {
         List<String> bad = new ArrayList<>();
         for (SectionRules.Section s : SectionRules.ALL) {
-            if (Realm.byId(s.realm()) == null) bad.add(s.id() + " names no realm: " + s.realm());
+            if (!s.town() && Realm.byId(s.realm()) == null) bad.add(s.id() + " names no realm: " + s.realm());
             if (Math.hypot(s.cx(), s.cz()) - s.radius() < 200) bad.add(s.id() + " is too near the hub");
         }
         if (server.getLevel(com.newuniverse.nusmp.labyrinth.Labyrinth.SANCTUARY_DIMENSION) == null) bad.add("the Sanctuary is not loaded");

@@ -13,12 +13,13 @@ public final class SectionRules {
     private SectionRules() {}
 
     /** {@code realm}: the realm id the hidden door leads to (a RealmRules.Realm id); {@code moonGated}: the door only opens on a full-moon night. */
-    public record Section(String id, String franchise, String title, int cx, int cz, int radius, String realm, boolean moonGated) {}
+    public record Section(String id, String franchise, String title, int cx, int cz, int radius, String realm, boolean moonGated, boolean town) {}
 
     /** Both Black Clover sections lie 420 blocks from the plaza on the z axis; the Holy Spire (x+176) and the Abyssal Chasm (x-176) are far from them. */
     public static final List<Section> ALL = List.of(
-            new Section("witches_woods", "black_clover", "The Witches' Woods", 0, -420, 56, "witches_forest", false),
-            new Section("seabed_shore", "black_clover", "The Seabed Shore", 0, 420, 56, "sea_temple", true));
+            new Section("witches_woods", "black_clover", "The Witches' Woods", 0, -420, 56, "witches_forest", false, false),
+            new Section("seabed_shore", "black_clover", "The Seabed Shore", 0, 420, 56, "sea_temple", true, false),
+            new Section("clover_town", "black_clover", "Clover Town", 420, 0, 72, "", false, true));
 
     /** How far from a section's edge a player wakes its build. */
     public static final int WAKE = 48;
@@ -50,7 +51,7 @@ public final class SectionRules {
 
     /** Where the hidden door of a section is (x, z): half way out, in a direction that depends on the section's id. */
     public static int[] door(Section s) {
-        if (s.moonGated()) return new int[]{s.cx(), s.cz()};                       // the sea door is the middle of the lake
+        if (s.moonGated() || s.town()) return new int[]{s.cx(), s.cz()};                       // the sea door is the middle of the lake
         double a = (hash(s.id().hashCode(), 7, 3) & 0xFFFF) / 65536.0 * Math.PI * 2;
         double d = s.radius() * 0.5;
         return new int[]{s.cx() + (int) Math.round(Math.cos(a) * d), s.cz() + (int) Math.round(Math.sin(a) * d)};
@@ -58,7 +59,7 @@ public final class SectionRules {
 
     /** A tree stands here: about one column in 22 of the woods, never near the middle or the door. */
     public static boolean tree(Section s, int x, int z) {
-        if (s.moonGated() || !inside(s, x, z, -3)) return false;
+        if (s.moonGated() || s.town() || !inside(s, x, z, -3)) return false;
         int[] d = door(s);
         if (dist2(x, z, d[0], d[1]) <= 36 || dist2(x, z, s.cx(), s.cz()) <= 36) return false;
         return Math.floorMod(hash(x, z, 91), 22) == 0;

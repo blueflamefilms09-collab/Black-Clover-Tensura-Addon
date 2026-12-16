@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.31.0: Sanctuary sections, phase 2: Clover Town
+NEW: Clover Town in the Sanctuary (plaza, fountain, streets, ~30 houses, the Black Bulls' hideout, the Knights' hall) with 8 existing Black Clover NPCs standing in its streets; TownLayoutTest. KEPT: everything. Details, cost and caveats in docs/owner/sanctuary_sections.md.
+
 ## 6.30.0: Sanctuary sections, phase 1 (Black Clover)
 NEW: the Witches' Woods and the Seabed Shore, built on first approach in the Sanctuary; hidden root pit door to the Witches' Forest (sneak), full-moon lake door to the Sea Temple; wiki chapter 46; self-test section.layout. KEPT: everything old (Linked Worlds, realms, Gate Sigils). See docs/owner/sanctuary_sections.md for cost, tests and what is not in yet.
 

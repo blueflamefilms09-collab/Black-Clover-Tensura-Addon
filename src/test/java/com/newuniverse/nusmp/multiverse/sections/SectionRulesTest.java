@@ -17,7 +17,7 @@ class SectionRulesTest {
         for (Section s : SectionRules.ALL) {
             int[] d = SectionRules.door(s);
             assertTrue(SectionRules.inside(s, d[0], d[1], 0), s.id());
-            if (!s.moonGated()) assertTrue(Math.hypot(d[0] - s.cx(), d[1] - s.cz()) >= s.radius() * 0.4, "hidden away from the middle");
+            if (!s.moonGated() && !s.town()) assertTrue(Math.hypot(d[0] - s.cx(), d[1] - s.cz()) >= s.radius() * 0.4, "hidden away from the middle");
         }
     }
 
