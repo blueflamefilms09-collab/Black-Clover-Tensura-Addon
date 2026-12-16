@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/sworn",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn_ember_archmage.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn_ember_archmage.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn_ember_archmage": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn",
+        "arg": "ember_archmage"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn_ember_archmage"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

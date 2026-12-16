@@ -39,6 +39,8 @@ TABS = [
      None, ["arcs/hage_village", "arc/root"]),
     ("tab/sagas_more", "Elf and DanMachi Sagas", "The Elf Reincarnation and DanMachi sagas and the characters in them.",
      None, ["arc/saga_elf_reincarnation", "arc/saga_danmachi"]),
+    ("tab/followers", "Followers of the Gacha", "The Tensura followers of the Unlimited Gacha: their gifts, their trust and the oaths of the strongest.",
+     None, ["followers/first"]),
 ]
 
 

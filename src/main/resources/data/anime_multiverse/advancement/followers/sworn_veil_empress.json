@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/sworn",
+  "display": {
+    "icon": {
+      "id": "minecraft:cherry_sapling"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sworn_veil_empress.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sworn_veil_empress.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_sworn_veil_empress": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.sworn",
+        "arg": "veil_empress"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_sworn_veil_empress"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

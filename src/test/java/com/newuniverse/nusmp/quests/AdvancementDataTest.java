@@ -31,7 +31,7 @@ class AdvancementDataTest {
 
     /** The folders the generator owns; convergence/ holds the older hidden advancements and is only checked for parsing. */
     private static final Set<String> OWNED = Set.of("tab", "start", "magic", "spells", "arcs", "bosses", "relics", "weapons", "dungeon",
-            "spirits", "squads", "world", "challenges", "future", "arc");
+            "spirits", "squads", "world", "challenges", "future", "arc", "followers");
 
     private static final Set<String> VANILLA_TRIGGERS = Set.of("minecraft:tick", "minecraft:impossible", "minecraft:inventory_changed",
             "minecraft:player_killed_entity", "minecraft:changed_dimension", "minecraft:location", "minecraft:consume_item",

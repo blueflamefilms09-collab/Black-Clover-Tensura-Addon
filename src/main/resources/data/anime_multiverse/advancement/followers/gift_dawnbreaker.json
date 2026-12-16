@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:honey_bottle"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gift_dawnbreaker.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gift_dawnbreaker.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_follower_gift_dawnbreaker": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "follower.gift",
+        "arg": "dawnbreaker"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_follower_gift_dawnbreaker"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

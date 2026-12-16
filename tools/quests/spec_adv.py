@@ -541,6 +541,30 @@ for arc, slot, ttl, what in FUTURE:
             "minecraft:barrier", impossible(), frame="goal", xp=150, hidden=True, chat=True)
     a.future = True
 
+
+# ============================================================================================================ followers (lane KIT-B, rule 24)
+# 6.x: the Gacha followers hand the owner copies of their skills as trust grows (docs/gacha/follower_kits.md). Events (fired in gacha/FollowerTrust.settle):
+#   follower.gift  arg = card id, every skill copy handed over;   follower.sworn  arg = card id, once, when the Sworn gifts (level 5) arrive.
+fo = "followers/"
+add(fo + "first", "root", "A Follower's Gift", "\"Take it. I have no use for it that you cannot give it a better one.\" - a follower of the Gacha. Be given a skill by a follower who trusts you.",
+    "minecraft:golden_apple", ev("follower.gift"), xp=25)
+add(fo + "sworn", fo + "first", "Sworn", "\"My word is yours until the last page.\" - a follower of the Gacha. Raise any follower's trust to Sworn and receive its last gifts.",
+    "minecraft:lead", ev("follower.sworn"), frame="goal", xp=100)
+FOLLOWERS = [
+    # card, name, icon, first-gift line, sworn line
+    ("dawnbreaker", "Dawnbreaker Knight", "minecraft:honey_bottle", "\"The sun does not ask who deserves its light.\" - the Dawnbreaker Knight.", "\"Swear it by the dawn, and I will stand in front of you at every dusk.\" - the Dawnbreaker Knight."),
+    ("ember_archmage", "Archmage of Embers", "minecraft:blaze_powder", "\"A spark shared is a spark that never dies.\" - the Archmage of Embers.", "\"Burn beside me, and even the ashes will remember your name.\" - the Archmage of Embers."),
+    ("winterfang", "Winterfang", "minecraft:powder_snow_bucket", "\"The pack shares its kill. Eat.\" - Winterfang.", "\"You run with the pack now. The winter will not touch you.\" - Winterfang."),
+    ("hollow_star", "Sovereign of Hollow Stars", "minecraft:amethyst_shard", "\"Even a dead star gives light, if you are willing to be near it.\" - the Sovereign of Hollow Stars.", "\"The sky is empty, and I have chosen you to fill it.\" - the Sovereign of Hollow Stars."),
+    ("last_bulwark", "The Last Bulwark", "minecraft:shield", "\"A wall is only as good as the one it stands for.\" - the Last Bulwark.", "\"As long as I stand, you do not fall. This is my oath.\" - the Last Bulwark."),
+    ("crimson_sovereign", "Crimson Sovereign", "minecraft:netherite_scrap", "\"A king rewards loyalty. Do not mistake it for kindness.\" - the Crimson Sovereign.", "\"Kneel, and I will give you a place on my throne.\" - the Crimson Sovereign."),
+    ("veil_empress", "Veil-Dancer Empress", "minecraft:cherry_sapling", "\"A petal for a kindness. I never forget either.\" - the Veil-Dancer Empress.", "\"Dance with me beneath the moon, and the veils will keep you.\" - the Veil-Dancer Empress."),
+    ("fenrir", "Fenrir", "minecraft:chain", "*growl* \"Unchain me.\" - Fenrir. Free a chain-bound beast with your trust.", "\"The chain... breaks. At last.\" - Fenrir."),
+]
+for card, nm, icon, gift_line, sworn_line in FOLLOWERS:
+    add(fo + "gift_" + card, fo + "first", nm + "'s Gift", gift_line + " Be given a skill by %s." % nm, icon, ev("follower.gift", 1, card), xp=20)
+    add(fo + "sworn_" + card, fo + "sworn", "Sworn to " + nm, sworn_line + " Raise %s's trust to Sworn." % nm, icon, ev("follower.sworn", 1, card), frame="challenge", xp=150)
+
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)
 

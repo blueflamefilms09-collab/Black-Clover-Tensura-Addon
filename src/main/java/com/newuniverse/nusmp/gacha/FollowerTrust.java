@@ -85,7 +85,11 @@ public final class FollowerTrust {
             ManasSkill sk = SkillAPI.getSkillRegistry().get(ResourceLocation.parse(g.skillId()));
             Skills skills = SkillAPI.getSkillsFrom(p);
             if (sk == null || skills == null) continue;
-            if (skills.getSkill(sk.getRegistryName()).isPresent() || skills.learnSkill(sk.createDefaultInstance(), Component.literal("A gift from " + GachaCards.ALL.get(GachaCards.index(card)).name()).withStyle(ChatFormatting.GOLD))) s.markGifted(card, g.skillId());
+            if (skills.getSkill(sk.getRegistryName()).isPresent() || skills.learnSkill(sk.createDefaultInstance(), Component.literal("A gift from " + GachaCards.ALL.get(GachaCards.index(card)).name()).withStyle(ChatFormatting.GOLD))) {
+                s.markGifted(card, g.skillId());
+                com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "follower.gift", card);                 // advancements: followers/first_gift, followers/gift_<card>
+                if (g.level() >= 5) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "follower.sworn", card);   // followers/sworn_<card>
+            }
         }
     }
 }
