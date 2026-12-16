@@ -1,10 +1,15 @@
 # Changelog
 
+## 6.35.1: fix the 6.35.0 build (wiki order clash, kit icon test)
+
+FIXED: the UR follower wiki chapter had the same order (48) as the Unlimited Gacha chapter, now chapter 49; the skill icon test now also accepts the follower-kit passive and wheel-move icons. 6.35.0 never published (its CI build failed); everything in its changelog is in this release.
+REPLACED: nothing. KEPT: everything. COST: none. TESTS: `WikiBookAssetsTest`, `SkillIconsV3Test` were the two failures.
+
 ## 6.35.0: Shinso sword modes unlocked with Evolution points, Teacher Ultimate migration, node casts, UR follower kits
 
 NEW (Shinso): the Shishou sword's modes except Telekinesis are now unlocked with Evolution-point nodes in the System screen (Sensory 3, Defence 5, Offence 6, Storage 4, Counsel 2, Magic 8, Akashic 12, Borrowed 10); setting `lockModesBehindNodes` (default on). Node casts (Inferno Burst, Dimension Jump/Sword, Core Pierce, Convergence, Form Transformation) with a setting that locks casts behind Potential Release (`lockCastsBehindRelease`). Skills and Evolution pages scroll. Sword hilt fix: a 14-quad collar closes the gap between grip disc and guard head.
 CHANGED: the old Ultimate "Shishou, the Teacher" (`shishou`) is stripped from every holder and replaced by a gold chat notice ("You have downloaded the newest version of Anime Multiverse. You had X; it was moved into Y", hover = how it works now, click runs /multiverse shishou skills); the registry id stays so old worlds load; new generic `skill/migration/SkillMigrations`. Holders re-equip the sword and get the Shinso System Unique.
-NEW (followers): kits for the UR followers Dawnbreaker, Ember Archmage and Winterfang (15 skills: 9 extras, 3 uniques with 8 passives and 7 wheel moves, 3 ultimates), 36 icons, wiki chapter 48, admin ids, gifts. Framework got UR/SUR rank counts.
+NEW (followers): kits for the UR followers Dawnbreaker, Ember Archmage and Winterfang (15 skills: 9 extras, 3 uniques with 8 passives and 7 wheel moves, 3 ultimates), 36 icons, wiki chapter 49, admin ids, gifts. Framework got UR/SUR rank counts.
 REPLACED: the Teacher Ultimate (see CHANGED, owner's answer). KEPT: everything else; the SUR kits are not built.
 COST: unchanged budgets; migration runs once per login per holder; kit casting stays once a second per follower.
 TESTS: CI smoke green on both lane branches; merge conflict in ClientShot resolved by keeping both scenes (followers and System screen).
