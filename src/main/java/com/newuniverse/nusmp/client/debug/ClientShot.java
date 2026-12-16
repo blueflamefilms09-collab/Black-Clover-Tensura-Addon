@@ -268,6 +268,7 @@ public final class ClientShot {
                 mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
                 mc.player.connection.sendCommand("time set noon");
                 mc.player.connection.sendCommand("tp @s ~ ~ ~ 0 0");
+                mc.player.connection.sendCommand("difficulty easy");                                  // the run before: the casts answered false (the followers were not alive); on Peaceful a monster-type mob is removed
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
                 mc.setScreen(null);
                 stage = 13;
@@ -375,6 +376,7 @@ public final class ClientShot {
                         var inst = skills == null ? java.util.Optional.<io.github.manasmods.manascore.skill.api.ManasSkillInstance>empty() : skills.getSkill(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", r.id()));
                         sb.append(r.id()).append(inst.isEmpty() ? "(MISSING) " : inst.get().isToggled() ? "(toggled on) " : " ");
                     }
+                    say("follower " + f.cardInfo().id() + " alive " + f.isAlive() + ", removed " + f.isRemoved() + ", reason " + f.getRemovalReason() + ", at " + Math.round(f.getX()) + "," + Math.round(f.getZ()));
                     say("follower " + f.cardInfo().id() + " holds: " + sb.toString().trim());
                     var row = kit.unique();
                     for (var a : row.actives()) {
