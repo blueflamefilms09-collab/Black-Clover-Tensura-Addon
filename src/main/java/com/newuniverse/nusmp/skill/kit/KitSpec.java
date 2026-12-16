@@ -12,13 +12,17 @@ import java.util.List;
 public final class KitSpec {
     private KitSpec() {}
 
-    /** Card rank: the damage multiplier of the character's skills and how many extras it holds (SR 1, SSR 2, SSSR 2 + an ultimate). */
+    /**
+     * Card rank: the damage multiplier of the character's skills, how many extras, uniques and ultimates it holds (SR 1 extra; SSR 2; SSSR 2 + an ultimate; UR 3 extras + 1 unique + 1 ultimate; SUR 4 extras + 2 uniques +
+     * 2 ultimates, spec decision table). Append only: the ordinal is never reused. UR and SUR were added by lane KIT-B.
+     */
     public enum Rank {
-        SR(1.0, 1, false), SSR(1.5, 2, false), SSSR(2.2, 2, true);
+        SR(1.0, 1, 1, 0), SSR(1.5, 2, 1, 0), SSSR(2.2, 2, 1, 1), UR(3.0, 3, 1, 1), SUR(4.0, 4, 2, 2);
         public final double mult;
-        public final int extras;
+        public final int extras, uniques, ultimates;
+        /** True when the rank holds at least one ultimate. */
         public final boolean ultimate;
-        Rank(double mult, int extras, boolean ultimate) { this.mult = mult; this.extras = extras; this.ultimate = ultimate; }
+        Rank(double mult, int extras, int uniques, int ultimates) { this.mult = mult; this.extras = extras; this.uniques = uniques; this.ultimates = ultimates; this.ultimate = ultimates > 0; }
     }
 
     /** The shape of a move; the numbers of the row shape it (range, radius, damage, hits). */
@@ -100,7 +104,9 @@ public final class KitSpec {
         public Kit { rows = List.copyOf(rows); loved = List.copyOf(loved); }
 
         public List<Row> of(Kind k) { List<Row> l = new ArrayList<>(); for (Row r : rows) if (r.kind() == k) l.add(r); return l; }
+        /** The first unique (a SUR card holds a second one, see {@link #of(Kind)}). */
         public Row unique() { List<Row> l = of(Kind.UNIQUE); return l.isEmpty() ? null : l.get(0); }
+        /** The first ultimate (a SUR card holds two, see {@link #of(Kind)}). */
         public Row ultimate() { List<Row> l = of(Kind.ULTIMATE); return l.isEmpty() ? null : l.get(0); }
 
         /** Every active of the kit in a fixed order (unique, extras, ultimate): what the follower casts from. */

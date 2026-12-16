@@ -21,7 +21,7 @@ import java.util.Set;
 public final class KitRules {
     private KitRules() {}
 
-    public static final int MAX_HITS = 8, MAX_PACKETS = 5, MAX_ALLIES = 4, SCAN_FOES = 8, MAX_ACTIVES = 16;
+    public static final int MAX_HITS = 8, MAX_PACKETS = 5, MAX_ALLIES = 4, SCAN_FOES = 8, MAX_ACTIVES = 40;
     public static final int PASSIVE_PERIOD = 20, PASSIVE_TICKS = 60, GAP = 40;
     public static final double SLOW = 1.5, SEARCH = 18.0, MAX_RANGE = 24.0, MAX_RADIUS = 12.0;
     /** Magicules a second one passive costs while its toggle is on (x passives x the server's drain setting x cost scale; a mastered caster pays a quarter less). */
@@ -101,14 +101,19 @@ public final class KitRules {
     /** One skill copy a follower gifts at a trust level (1 Acquaintance .. 5 Sworn). */
     public record Gift(int level, String skillId) { }
 
-    /** Close (3): the first extra; Bonded (4): the unique and, for SSR and up, the second extra; Sworn (5): the ultimate. */
+    /**
+     * Close (3): the first extra; Bonded (4): the unique and, for SSR and up, the second extra; Sworn (5): the ultimate. UR and SUR (lane KIT-B, decision G-1 in docs/gacha/kits/README.md): at Sworn also every
+     * further extra, the second unique and every ultimate, so each skill is gifted exactly once.
+     */
     public static List<Gift> gifts(Kit kit) {
         List<Gift> g = new ArrayList<>();
-        List<Row> ex = kit.of(Kind.EXTRA);
+        List<Row> ex = kit.of(Kind.EXTRA), un = kit.of(Kind.UNIQUE), ul = kit.of(Kind.ULTIMATE);
         if (!ex.isEmpty()) g.add(new Gift(3, ex.get(0).id()));
-        if (kit.unique() != null) g.add(new Gift(4, kit.unique().id()));
+        if (!un.isEmpty()) g.add(new Gift(4, un.get(0).id()));
         if (ex.size() > 1) g.add(new Gift(4, ex.get(1).id()));
-        if (kit.ultimate() != null) g.add(new Gift(5, kit.ultimate().id()));
+        for (int i = 1; i < un.size(); i++) g.add(new Gift(5, un.get(i).id()));
+        for (Row r : ul) g.add(new Gift(5, r.id()));
+        for (int i = 2; i < ex.size(); i++) g.add(new Gift(5, ex.get(i).id()));
         return g;
     }
 
@@ -118,9 +123,9 @@ public final class KitRules {
         List<String> p = new ArrayList<>();
         String c = k.card() + ": ";
         List<Row> uniques = k.of(Kind.UNIQUE), extras = k.of(Kind.EXTRA), ults = k.of(Kind.ULTIMATE);
-        if (uniques.size() != 1) p.add(c + "needs exactly one unique, has " + uniques.size());
+        if (uniques.size() != k.rank().uniques) p.add(c + "rank " + k.rank() + " needs " + k.rank().uniques + " unique(s), has " + uniques.size());
         if (extras.size() != k.rank().extras) p.add(c + "rank " + k.rank() + " needs " + k.rank().extras + " extras, has " + extras.size());
-        if (ults.size() != (k.rank().ultimate ? 1 : 0)) p.add(c + "rank " + k.rank() + " needs " + (k.rank().ultimate ? 1 : 0) + " ultimate, has " + ults.size());
+        if (ults.size() != k.rank().ultimates) p.add(c + "rank " + k.rank() + " needs " + k.rank().ultimates + " ultimate(s), has " + ults.size());
         if (k.allActives().size() > MAX_ACTIVES) p.add(c + "more than " + MAX_ACTIVES + " actives");
         if (k.weapon().isBlank() || k.element().isBlank()) p.add(c + "weapon and element must be named");
         if (k.loved().size() < 3) p.add(c + "needs at least 3 loved items");

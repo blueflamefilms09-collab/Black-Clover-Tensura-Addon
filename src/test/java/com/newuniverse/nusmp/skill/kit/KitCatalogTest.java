@@ -30,9 +30,9 @@ class KitCatalogTest {
 
     @Test void rankRule() {
         for (Kit k : KitCatalog.ALL) {
-            assertEquals(1, k.of(Kind.UNIQUE).size(), k.card());
+            assertEquals(k.rank().uniques, k.of(Kind.UNIQUE).size(), k.card());
             assertEquals(k.rank().extras, k.of(Kind.EXTRA).size(), k.card());
-            assertEquals(k.rank() == Rank.SSSR ? 1 : 0, k.of(Kind.ULTIMATE).size(), k.card());
+            assertEquals(k.rank().ultimates, k.of(Kind.ULTIMATE).size(), k.card());
         }
     }
 
@@ -77,7 +77,7 @@ class KitCatalogTest {
             assertEquals(k.rows().size(), g.size(), k.card() + " gifts every skill once");
             assertEquals(3, g.get(0).level(), "first extra at Close");
             assertTrue(g.stream().anyMatch(x -> x.level() == 4 && x.skillId().equals(k.unique().id())), "unique at Bonded");
-            if (k.rank() == Rank.SSSR) assertTrue(g.stream().anyMatch(x -> x.level() == 5 && x.skillId().equals(k.ultimate().id())), "ultimate at Sworn");
+            if (k.rank().ultimate) assertTrue(g.stream().anyMatch(x -> x.level() == 5 && x.skillId().equals(k.ultimate().id())), "ultimate at Sworn");
             assertEquals(g.size(), KitCatalog.gifts(k.card()).size());
         }
         assertTrue(KitCatalog.gifts("tidecaller").isEmpty(), "the Adept keeps its hand-written gifts");
@@ -97,7 +97,7 @@ class KitCatalogTest {
         assertTrue(KitRules.drain(5, 1, 1, false) > KitRules.drain(5, 1, 1, true));
         assertEquals(0.0, KitRules.drain(5, 0, 1, false));
         assertTrue(KitRules.MAX_PACKETS <= 5 && KitRules.MAX_HITS <= 8 && KitRules.SCAN_FOES <= 8 && KitRules.PASSIVE_TICKS > KitRules.PASSIVE_PERIOD);
-        assertTrue(Rank.SSSR.mult > Rank.SSR.mult && Rank.SSR.mult > Rank.SR.mult);
+        assertTrue(Rank.SSSR.mult > Rank.SSR.mult && Rank.SSR.mult > Rank.SR.mult && Rank.UR.mult > Rank.SSSR.mult && Rank.SUR.mult > Rank.UR.mult);
     }
 
     @Test void followerPicksByTheMoment() {

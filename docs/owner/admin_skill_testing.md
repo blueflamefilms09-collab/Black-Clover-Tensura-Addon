@@ -19,3 +19,10 @@ Registered like any skill, so `/skilltest` and `nusmpAdminSkillTest` cover them 
 - War-Doll Seraph: `halo_blade_orbit`, `wing_lattice` (passive), `seraphic_arsenal`, `seraph_protocol` (ultimate)
 - Clockwork Golem: `clockface_bulwark`, `scalding_steam` (passive), `gearwork_fortress`, `clocktower_sovereign` (ultimate)
 Server kill switch `kitEnabled`; scales `kitCostScale`, `kitDamageScale`, `kitDrain`, `kitBaseDamage`. Self-test `skill.kit` (registration, classes, toggles, wheels, gift ids). Follower side: a summoned follower learns its kit and toggles the passives on at once; `/skilltest check <player> <id>` reads the player's copy only.
+
+## Follower kit skills, ultra-rare cards (lane KIT-B, docs/gacha/kits/)
+Same registry path as the lines above: `/skilltest grant <player> <id>` or `/tensura edit <player> ability grant anime_multiverse:<id>`. Ids (Extra / Unique / Ultimate):
+- Dawnbreaker Knight: `dawn_daybreak_cleave`, `dawn_aegis_of_morning`, `dawn_wingbeat_charge`, `dawn_oath_of_first_light`, `dawn_dawnlight_judgement` (ultimate)
+- Archmage of Embers: `ember_phoenix_dart`, `ember_cinder_ward`, `ember_crown_flare`, `ember_phoenix_covenant`, `ember_rise_of_the_great_phoenix` (ultimate)
+- Winterfang: `winter_fang_rend`, `winter_hoarfrost_leap`, `winter_howl_of_the_white`, `winter_pack_alpha`, `winter_fimbulwinter_maw` (ultimate)
+Gifts: first extra at Close, unique + second extra at Bonded, ultimate + third extra at Sworn. Self-test `skill.kit` already covers them (it walks the whole catalog).

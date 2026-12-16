@@ -21,8 +21,9 @@ import java.util.Map;
 public final class KitCatalog {
     private KitCatalog() {}
 
-    /** Every kit, SR first, then SSR, then SSSR. Append only. */
-    public static final List<Kit> ALL = List.of(KitRowsSr.stonehide(), KitRowsSr.moonblade(), KitRowsSsr.cinderSage(), KitRowsSsr.galeLancer(), KitRowsSsr.auroraMaid(), KitRowsSssr.voidFletcher(), KitRowsSssr.warDoll(), KitRowsSssr.clockwork());
+    /** Every kit, SR first, then SSR, then SSSR, then UR (KitRowsUr, lane KIT-B). Append only. */
+    public static final List<Kit> ALL = List.of(KitRowsSr.stonehide(), KitRowsSr.moonblade(), KitRowsSsr.cinderSage(), KitRowsSsr.galeLancer(), KitRowsSsr.auroraMaid(), KitRowsSssr.voidFletcher(), KitRowsSssr.warDoll(), KitRowsSssr.clockwork(),
+            KitRowsUr.dawnbreaker(), KitRowsUr.emberArchmage(), KitRowsUr.winterfang());
 
     private static final Map<String, Kit> BY_CARD = new LinkedHashMap<>();
     static { for (Kit k : ALL) BY_CARD.put(k.card(), k); }
