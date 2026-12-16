@@ -727,6 +727,12 @@ public final class ShishouService {
             recover(ShishouRecovery.Cause.VOID, sl, e.position());
             return;
         }
+        if (e.isInLava() || e.isOnFire() && e.level().getBlockState(e.blockPosition()).is(net.minecraft.world.level.block.Blocks.LAVA)) {        // 7.x: dropped into lava: it flies back like a loyalty trident
+            e.expectRemoval();
+            e.discard();
+            recover(ShishouRecovery.Cause.LAVA, sl, e.position());
+            return;
+        }
         if (e.isDormant()) {
             BlockPos under = BlockPos.containing(e.getX(), e.getY() + 0.1, e.getZ());
             if (!sl.getBlockState(under).isFaceSturdy(sl, under, net.minecraft.core.Direction.UP) && !sl.getBlockState(under.below()).isFaceSturdy(sl, under.below(), net.minecraft.core.Direction.UP)) {
@@ -858,6 +864,7 @@ public final class ShishouService {
             long t = cap.recoverToHeld();
             if (t != 0L) {
                 give(op, t);
+                returnFlight(op, where, at);
                 d.touch();
                 return null;
             }
@@ -872,6 +879,20 @@ public final class ShishouService {
             spot = level.getSharedSpawnPos();
         }
         return spawnDormant(server, level, spot);
+    }
+
+    /** 7.x: the sword flies back to its wielder like a trident with Loyalty: a light at the place it was lost and at the wielder, and the trident's return sound. Two effect packets at most. */
+    private static void returnFlight(ServerPlayer op, ServerLevel where, Vec3 at) {
+        try {
+            if (where != null && at != null && at.lengthSqr() > 1.0 && op.level() == where) {
+                com.newuniverse.nusmp.vfx.VfxSpawn.send(where, com.newuniverse.nusmp.vfx.VfxShape.FLAME_EXPLOSION, at, op.position().add(0, 1.0, 0), 0xFF8FD8FF, 14, 0.9f);
+                com.newuniverse.nusmp.vfx.VfxSpawn.send(where, com.newuniverse.nusmp.vfx.VfxShape.FLAME_EXPLOSION, op.position().add(0, 1.0, 0), op.position().add(0, 1.0, 0), 0xFFFFFFFF, 10, 0.7f);
+            }
+            op.level().playSound(null, op.blockPosition(), net.minecraft.sounds.SoundEvents.TRIDENT_RETURN, net.minecraft.sounds.SoundSource.PLAYERS, 0.9f, 1.2f);
+            op.displayClientMessage(net.minecraft.network.chat.Component.literal("Shishou flies back to you."), true);
+        } catch (RuntimeException ignored) {
+            // the effect is only for show; the sword is already in the hand
+        }
     }
 
     /** A dormant body at the surface near {@code spot}; the record is updated and the old body and stack become ghosts. */
