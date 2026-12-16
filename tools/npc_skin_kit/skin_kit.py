@@ -83,7 +83,7 @@ class Skin:
 
 class Armour:
     """Armour in Hinata's style: a Bedrock geo.json (GeckoLib) whose texture has the SAME pixel size as the skin: 1 texel = 1 model unit."""
-    PIV = {"armorHead": ("bipedHead", [0, 24, 0]), "armorBody": ("bipedBody", [0, 24, 0]), "armorRightArm": ("bipedRightArm", [-5, 22, 0]), "armorLeftArm": ("bipedLeftArm", [5, 22, 0]), "armorRightLeg": ("bipedRightLeg", [-2, 12, 0]), "armorLeftLeg": ("bipedLeftLeg", [2, 12, 0]), "armorRightBoot": ("bipedRightLeg", [-2, 12, 0]), "armorLeftBoot": ("bipedLeftLeg", [2, 12, 0])}
+    PIV = {"armorHead": ("bipedHead", [0, 24, 0]), "armorBody": ("bipedBody", [0, 24, 0]), "armorRightArm": ("bipedRightArm", [-5, 22, 0]), "armorLeftArm": ("bipedLeftArm", [5, 22, 0]), "armorRightLeg": ("bipedRightLeg", [-2, 12, 0]), "armorLeftLeg": ("bipedLeftLeg", [2, 12, 0]), "armorRightBoot": ("bipedRightLeg", [-2, 12, 0]), "armorLeftBoot": ("bipedLeftLeg", [2, 12, 0]), "skirtRight": ("bipedRightLeg", [-2, 12, 0]), "skirtLeft": ("bipedLeftLeg", [2, 12, 0])}      # skirt*: coat tails that belong to the CHEST item but move with the legs
     def __init__(self, mats, tex=128): self.mats = {k: [hexrgb(c) if isinstance(c, str) else tuple(c) for c in v] if isinstance(v, list) else ramp(v) for k, v in mats.items()}; self.tex, self.img, self.cubes, self.row = tex, Image.new("RGBA", (tex, tex)), {b: [] for b in self.PIV}, [0, 0, 0]
     def box(self, bone, origin, size, art, inflate=0, rot=None, pivot=None, seed=1, mirror=True, lift=0):
         """art: a material letter (solid plate) or {face: rows}; a face that is not given stays EMPTY. An armorRight* box is copied to the left side with a mirrored texture (box UV mirror)."""
@@ -104,7 +104,7 @@ class Armour:
             m = dict(c, origin=[-origin[0] - w, origin[1], origin[2]], mirror=True)
             if rot: m["rotation"], m["pivot"] = [rot[0], -rot[1], -rot[2]], [-pivot[0], pivot[1], pivot[2]]
             self.cubes[bone.replace("Right", "Left")].append(m)
-    KIT = {"armorHead": "x_head", "armorBody": "x_body", "armorRightArm": "x_arm_r", "armorLeftArm": "x_arm_l", "armorRightLeg": "x_leg_r", "armorLeftLeg": "x_leg_l", "armorRightBoot": "x_leg_r", "armorLeftBoot": "x_leg_l"}
+    KIT = {"armorHead": "x_head", "armorBody": "x_body", "armorRightArm": "x_arm_r", "armorLeftArm": "x_arm_l", "armorRightLeg": "x_leg_r", "armorLeftLeg": "x_leg_l", "armorRightBoot": "x_leg_r", "armorLeftBoot": "x_leg_l", "skirtRight": "x_leg_r", "skirtLeft": "x_leg_l"}
     def save(self, stem, kit=False):
         """kit=False: GeckoLib armour bones (a real, wearable item). kit=True: the mod's playermodel "extras" bones (x_head, x_body, ...), for hair and fixed costume parts."""
         bones = []
@@ -115,6 +115,7 @@ class Armour:
                 if r: r["cubes"] += self.cubes[b]
                 else: bones.append({"name": self.KIT[b], "pivot": pv, "cubes": list(self.cubes[b])})
                 continue
+            if b.startswith("skirt") and not self.cubes[b]: continue
             if par not in [q["name"] for q in bones]: bones.append({"name": par, "pivot": pv})
             bones.append({"name": b, "parent": par, "pivot": pv, **({"cubes": self.cubes[b]} if self.cubes[b] else {})})
         json.dump({"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry." + stem.replace("\\", "/").split("/")[-1], "texture_width": self.tex, "texture_height": self.tex, "visible_bounds_width": 3, "visible_bounds_height": 3.5, "visible_bounds_offset": [0, 1.25, 0]}, "bones": bones}]}, open(stem + ".geo.json", "w"), indent=1); self.img.save(stem + ".png")
