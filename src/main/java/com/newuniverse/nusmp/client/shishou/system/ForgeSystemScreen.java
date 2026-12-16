@@ -172,7 +172,7 @@ public class ForgeSystemScreen extends SystemScreen {
             case PAGE_SWORD -> grid(g, mx, my, true);
             case PAGE_EVOLVE -> evolve(g, mx, my);
             case PAGE_MERGE -> merge(g, mx, my);
-            case PAGE_LIBRARY -> library(g);
+            case PAGE_LIBRARY -> library(g, mx, my);
             case PAGE_CASTS -> casts(g, mx, my);
             default -> record(g, mx, my);
         }
@@ -300,16 +300,49 @@ public class ForgeSystemScreen extends SystemScreen {
         centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
     }
 
-    private void library(GuiGraphics g) {
-        boolean has = owns(SystemRules.Node.HEAVENSIGHT);
-        String[] t = {has ? "Heavensight is open." : "Closed: buy Heavensight.", has ? "Look at a creature with the" : "(6 points on the Evolve page)", "Core Pierce reads its EP."};
-        int[] ys = {168, 281, 394};
-        String[] u = {has ? "sword in hand to read it." : "", "", "Records: not yet."};
-        for (int i = 0; i < 3; i++) {
-            text(g, t[i], 490, ys[i] - 6, has ? 0xFFA8F0D0 : GREY, false, 215);
-            if (!u[i].isEmpty()) text(g, u[i], 490, ys[i] + 12, GREY, false, 215);
+    private void library(GuiGraphics g, int mx, int my) {
+        SystemRules.Node[] ns = SystemRules.Node.values();
+        int tree = 0, treeAll = 0, sword = 0, swordAll = 0;
+        SystemRules.Node next = null;
+        for (SystemRules.Node n : ns) {
+            boolean isSword = n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal();
+            if (isSword) { swordAll++; if (owns(n)) sword++; } else { treeAll++; if (owns(n)) tree++; else if (next == null || n.cost < next.cost) next = n; }
         }
-        small(g, "She stands in the Sanctuary", 190, 470, GREY, 1f, 330);
+        boolean eye = owns(SystemRules.Node.HEAVENSIGHT);
+        String[] tag = {"HVN", "SWD", "SKL"};
+        String[] title = {"Heavensight", "Sword abilities", "System skills"};
+        String[] sub = {eye ? "open" : "closed", sword + " / " + swordAll + " open", tree + " / " + treeAll + " bought"};
+        String[] body = {
+                eye ? "Heavensight is open. Look at a creature with the sword in hand to read its level, mana and weak points. Core Pierce uses what it reads."
+                    : "Closed. Buy Heavensight on the Evolve page (" + SystemRules.Node.HEAVENSIGHT.cost + " points) and the sword can read any creature you look at.",
+                "Telekinesis is always open. The rest open with points on the Sword page. Sneak + right click on the sword picks an ability.",
+                next == null ? "Every System skill is bought. She has nothing left to teach you." : "Next cheapest: " + next.english + " for " + next.cost + " points. " + next.blurb};
+        int[] ys = {168, 281, 394};
+        boolean[] on = {eye, sword > 0, tree > 0};
+        for (int i = 0; i < 3; i++) {
+            small(g, tag[i], 421, ys[i], on[i] ? CYAN : GREY, 2f, 110);
+            text(g, title[i], 498, ys[i] - 10, on[i] ? WHITE : GREY, false, 220);
+            text(g, sub[i], 498, ys[i] + 10, on[i] ? 0xFFA8F0D0 : 0xFF7F8FB0, false, 220);
+            if (mx >= sx(361) && mx < sx(722) && my >= sy(ys[i] - 50) && my < sy(ys[i] + 50)) { hoverCast = i; tipWrap(title[i], body[i]); }
+        }
+    }
+
+    /** fills the three tooltip lines with a title and a body wrapped on spaces */
+    private void tipWrap(String title, String body) {
+        tip[0] = title; tip[1] = null; tip[2] = null;
+        int w = 46, i = 0;
+        StringBuilder cur = new StringBuilder();
+        java.util.List<String> out = new java.util.ArrayList<>();
+        for (String word : body.split(" ")) {
+            if (cur.length() + word.length() + 1 > w && cur.length() > 0) { out.add(cur.toString()); cur.setLength(0); }
+            if (cur.length() > 0) cur.append(' ');
+            cur.append(word);
+        }
+        if (cur.length() > 0) out.add(cur.toString());
+        tip[1] = out.isEmpty() ? null : out.get(0);
+        StringBuilder rest = new StringBuilder();
+        for (int k = 1; k < out.size(); k++) rest.append(k > 1 ? " " : "").append(out.get(k));
+        tip[2] = rest.length() == 0 ? null : rest.toString();
     }
 
     private int hoverCast = -1;
@@ -338,6 +371,16 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private int castScroll = 0;
 
+    /** the colour of an announcement by what it says: ranks gold, skills green, points cyan, losses red, the rest soft blue; the newest is brightest */
+    private static int logColour(String t, boolean newest) {
+        String s = t.toLowerCase(java.util.Locale.ROOT);
+        if (s.contains("rank")) return GOLD;
+        if (s.contains("fail") || s.contains("lost") || s.contains("scrapped")) return 0xFFFF9C8A;
+        if (s.contains("skill") || s.contains("acquired") || s.contains("unlock")) return 0xFFA8F0D0;
+        if (s.contains("point")) return CYAN;
+        return newest ? WHITE : 0xFFB8D4F0;
+    }
+
     private void record(GuiGraphics g, int mx, int my) {
         boolean stats = page == PAGE_STATS;
         List<String> l = stats ? v.stats() : v.log();
@@ -345,7 +388,23 @@ public class ForgeSystemScreen extends SystemScreen {
         int rows = 11;
         int max = Math.max(0, l.size() - rows);
         scroll = Math.max(0, Math.min(max, scroll));
-        for (int i = 0; i < rows && scroll + i < l.size(); i++) text(g, l.get(scroll + i), 84, 124 + i * 26, scroll + i == 0 ? WHITE : 0xFFB8D4F0, false, 548);
+        for (int i = 0; i < rows && scroll + i < l.size(); i++) {
+            String line = l.get(scroll + i);
+            double cy = 124 + i * 26;
+            if (mx >= sx(84) && mx < sx(632) && my >= sy(cy - 13) && my < sy(cy + 13)) {
+                hoverCast = i;
+                tipWrap(stats ? "Stats" : "Announcement", line);
+                g.fill(sx(84), sy(cy - 12), sx(632), sy(cy + 12), argb(0x2E8CAC, 0.25f));
+            }
+            int colon = stats ? line.indexOf(": ") : -1;
+            if (colon > 0) {                                                       // Stats: the label dim, the value bright
+                text(g, line.substring(0, colon + 1), 84, cy, 0xFF9FB8D8, false, 300);
+                g.drawString(font, font.plainSubstrByWidth(line.substring(colon + 2), sx(632) - sx(300)), sx(300), sy(cy) - 4, CYAN, false);
+            } else {
+                text(g, line, 84, cy, logColour(line, scroll + i == 0), false, stats ? 548 : 500);
+                if (!stats && scroll + i == 0) { String nw = "NEW"; g.drawString(font, nw, sx(632) - font.width(nw) - 2, sy(cy) - 4, GOLD, false); }
+            }
+        }
         if (max > 0) {                                                                // the scroll bar of the picture: a thumb in its track
             int th = Math.max(14, (int) (290 * rows / (float) l.size()));
             int ty = 108 + (int) ((290 - th) * (scroll / (float) max));
