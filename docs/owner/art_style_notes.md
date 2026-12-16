@@ -6,3 +6,12 @@
 - Every character gets an IDLE stance and a COMBAT stance (plus the signature pose from its card art).
 - Mage staffs: Blender is the better tool for staffs. They must look much better: enchanted-item glow (like an enchanted item in Minecraft), a clear orb/ring where the design has one, every part must make sense and attach (or float on purpose with a magical aura), and custom particles (like the Shinso sword has).
 - Floating fire / effect props around a mage must look like real fire (not dull blobs) or be dropped.
+
+## Owner feedback on Gale Lancer v1 (2026-12-16) and NPC rules that follow
+- NO fingers on NPC hands (they look weird). Keep fingers only where the owner says so.
+- Hair must be attached to the head/body model, NOT to the armour, and layered correctly (no clipping/mis-ordering). Hair gets cheap physics (a few swaying segments, no per-frame allocation, no lag, distance culled).
+- The standing/leap pose is fine as her IDLE stance; a combat stance is still needed.
+- Weapon: the spear design is decent; build it in Blender (Minecraft-like) for quality. Armour still needs an upgrade.
+- Floating green aura is OK, but it must be attached to the armour so it disappears when the armour is off.
+- Armour swapping/enchanting: players can change the armour their NPC wears and enchant it; the enchantments are saved in the NPC's data.
+- Armour off = underclothes, never inappropriate. Female NPCs: t-shirt or pyjama top, pyjama pants or leggings. Male NPCs: boxers, shirtless is fine. Female NPCs are never shirtless.
