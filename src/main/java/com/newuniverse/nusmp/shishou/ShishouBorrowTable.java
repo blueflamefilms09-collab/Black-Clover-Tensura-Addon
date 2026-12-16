@@ -149,6 +149,9 @@ public final class ShishouBorrowTable {
     }
 
     /** The mask bit of an entry. */
+    /** An entry that only a skill crystal can teach (7.x): its steal word is the marker, no creature id contains it. */
+    public static boolean crystalOnly(Entry e) { return e != null && e.steal().contains("crystalonly"); }
+
     public static long bit(Entry e) { return 1L << e.idx(); }
 
     /** The entry after {@code cur} among the open ones (wraps); the first when {@code cur} is -1 or no longer open; null when none is open. */

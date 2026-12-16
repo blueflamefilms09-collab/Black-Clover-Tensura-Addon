@@ -51,7 +51,7 @@ public final class SkillCrystals {
     private static ShishouBorrowTable.Entry random(ServerLevel l) {
         List<ShishouBorrowTable.Entry> ok = new ArrayList<>();
         List<Integer> w = new ArrayList<>();
-        for (ShishouBorrowTable.Entry e : ShishouBorrowTable.entries()) if (ShishouBorrow.usableNow(e)) { ok.add(e); w.add(SkillCrystalRules.weight(e.stealable(), e.percent())); }
+        for (ShishouBorrowTable.Entry e : ShishouBorrowTable.entries()) if (ShishouBorrow.usableNow(e)) { ok.add(e); w.add(ShishouBorrowTable.crystalOnly(e) ? Math.max(1, e.percent()) : SkillCrystalRules.weight(e.stealable(), e.percent())); }
         int i = SkillCrystalRules.pick(w, l.random.nextDouble());
         return i < 0 ? null : ok.get(i);
     }
