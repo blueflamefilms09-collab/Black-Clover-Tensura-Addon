@@ -20,3 +20,18 @@ Blender: `tools/blender/gacha_aurora_maid_prop.py` now READS the .bbmodel and th
 Renders: made with `gacha_shot.js aurora_maid out.png 22 100` (target y 22, distance 100) because the taller figure with the raised tray does not fit the default framing (ty 16, dist 70); the model is unchanged by this.
 
 Honest limits: the .bbmodel is written by a script (rule-15 fallback), not hand-modelled in the Blockbench app; previews are real Blockbench renders. Blockbench shades faces, so whites read light grey and there is no true emissive: glow is bright colour plus dithered halo cubes. The hand is a cube cluster, not fingers. Not wired into the game.
+
+---
+# ART-1 pass (v3) - owner feedback: one of the good ones; lamp and potion bottle in Blender; faces must be Minecraft-player faces
+Files: `tools/blockbench/gacha_new/aurora_maid_v3.py` (runs the unchanged v2 builder, then repaints the face) -> `tools/blockbench/gacha/aurora_maid_v3.bbmodel`; props `tools/blender/gacha_aurora_maid_art1.py` -> `prop_blender.png` + `tools/blender/out/gacha_aurora_maid_art1.glb`. Previews `art1_{front,three,back}_{armour,nude}.png`, `art1_overview.png`. v1/v2 untouched.
+- KEPT: the whole dress, hair, bows, aurora ribbons and the signature pose (lantern forward, tray raised) - owner liked them.
+- REPLACED: the face. Now a plain Minecraft-player face (Steve/Alex style): white + violet pupil eyes (2 px), one soft lash row, 2-px nose shade, 2-px mouth, blush; fringe + blue side hair framing it.
+- NEW (Blender): the Aurora Lamp (hex brass lantern, glass panes, candle flame, aurora rings, ring handle) and the potion bottle (round flask, glass + aurora liquid, brass collar, cork, label) on the silver tray; real Cycles glass. The cube lantern/potion in the model stay as the in-game version.
+- Armour/nude: the nude render hides the dress and accessories (regex in the hand-over: `^(jacket|right_sleeve|...|aur_skirt)`), leaving the player cubes in the skin as painted (teal underlayer).
+
+## Weapon: AURORA LAMP & TONIC TRAY
+1. **Lantern Ward** - lifts the lamp; a dome of aurora light forms, healing allies inside and dispelling weak curses.
+2. **Tonic Toss** - throws the potion; it bursts in a drifting aurora cloud that heals over time (or cleanses) in an area.
+3. **Ribbon Serenade** - sends aurora ribbons flowing to the three most hurt allies, a heal-over-time link that follows them.
+VFX (description only): idle - ribbons of teal-to-pink light breathe around the lamp, candle flame sways, tiny sparkle crosses rise from the tray; Lantern Ward - the flame blooms white-gold, a translucent dome ripples like northern lights with slow vertical curtains and a chiming bell; Tonic Toss - the flask spins with a glass-bright flare, shatters into a rolling cloud of colour that settles into a glowing ring on the ground; Serenade - ribbons loop through the air with gold motes and leave a soft halo on each healed ally.
+Honest limits: script-written .bbmodel (rule-15 fallback); the cube lantern/potion in the model were NOT re-made; face is the only changed model part.
