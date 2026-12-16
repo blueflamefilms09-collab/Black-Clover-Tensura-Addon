@@ -22,7 +22,7 @@ public final class FlatPropsConfig {
     private static final ModConfigSpec.BooleanValue HERO_SOLID_PARTS;
     private static final ModConfigSpec.BooleanValue BIG_BOWS;
     private static final ModConfigSpec.DoubleValue BOW_SCALE;
-    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT;
+    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, SYSTEM_FORGE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
