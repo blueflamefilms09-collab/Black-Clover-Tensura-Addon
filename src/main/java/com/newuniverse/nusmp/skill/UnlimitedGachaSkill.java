@@ -21,12 +21,13 @@ public class UnlimitedGachaSkill extends NUSkill {
 
     private final String modePrefix;
 
-    public UnlimitedGachaSkill() { super(SkillType.UNIQUE, TEXT, false); modePrefix = "unlimited_gacha"; }
+    public UnlimitedGachaSkill() { this(SkillType.UNIQUE, TEXT, false, "unlimited_gacha"); }
+
+    /** One constructor of four arguments on purpose: a second one-argument constructor made the method reference UnlimitedGachaSkill::new ambiguous for the registry (CI, 278b6df6). */
+    private UnlimitedGachaSkill(SkillType type, SkillText text, boolean ultimate, String modePrefix) { super(type, text, ultimate); this.modePrefix = modePrefix; }
 
     /** The Ultimate stage (id unlimited_gacha_ultimate): the same four modes, the stage numbers come from GachaStageRules. */
-    protected UnlimitedGachaSkill(boolean ultimateStage) { super(SkillType.ULTIMATE, ULTIMATE_TEXT, true); modePrefix = "unlimited_gacha_ultimate"; }
-
-    public static UnlimitedGachaSkill ultimate() { return new UnlimitedGachaSkill(true); }
+    public static UnlimitedGachaSkill ultimate() { return new UnlimitedGachaSkill(SkillType.ULTIMATE, ULTIMATE_TEXT, true, "unlimited_gacha_ultimate"); }
 
     @Override public int getModes(ManasSkillInstance i) { return IDS.length; }
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), IDS.length); }
