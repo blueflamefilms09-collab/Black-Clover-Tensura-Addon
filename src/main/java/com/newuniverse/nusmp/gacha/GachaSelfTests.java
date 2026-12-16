@@ -19,6 +19,7 @@ public final class GachaSelfTests {
         SelfTests.register("relic.gacha", GachaSelfTests::run);
         SelfTests.register("gacha.trust", GachaSelfTests::trust);
         SelfTests.register("gacha.sub", GachaSelfTests::subordinate);
+        SelfTests.register("gacha.stage", GachaSelfTests::stage);
     }
 
     private static Result run(MinecraftServer server) {
@@ -68,5 +69,20 @@ public final class GachaSelfTests {
             }
         for (int i = 1; i < FollowerTrustRules.LEVELS; i++) if (FollowerTrustRules.AT[i] <= FollowerTrustRules.AT[i - 1]) return Result.fail("trust levels are not ascending");
         return Result.ok("trust levels ascend and every gifted skill is registered");
+    }
+
+    /** The two stages (docs/unlimited_gacha.md): both skills are registered (the Ultimate under its own id, the Unique kept), the Unique evolves into the Ultimate, and the stage table is whole and ordered weak < old < unbound. */
+    private static Result stage(MinecraftServer server) {
+        var reg = SkillAPI.getSkillRegistry();
+        if (!(reg.get(NUSkills.UNLIMITED_GACHA.getId()) instanceof com.newuniverse.nusmp.skill.UnlimitedGachaSkill)) return Result.fail("the Unlimited Gacha Unique is gone");
+        if (!(reg.get(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()) instanceof com.newuniverse.nusmp.skill.UnlimitedGachaSkill u)) return Result.fail("unlimited_gacha_ultimate is not registered");
+        if (u.getModes(u.createDefaultInstance()) != 4) return Result.fail("the Ultimate stage must keep the four modes");
+        if (!com.newuniverse.nusmp.skill.SkillEvolution.hasPath("unlimited_gacha", "unlimited_gacha_ultimate")) return Result.fail("the Unique does not evolve into the Ultimate");
+        var weak = GachaStageRules.table(GachaStageRules.Stage.UNIQUE, GachaStageRules.DEFAULT_UNIQUE_CEILING, GachaStageRules.DEFAULT_UNIQUE_COST_MULT);
+        var old = GachaStageRules.table(GachaStageRules.Stage.LEGACY, GachaStageRules.DEFAULT_UNIQUE_CEILING, GachaStageRules.DEFAULT_UNIQUE_COST_MULT);
+        var op = GachaStageRules.table(GachaStageRules.Stage.ULTIMATE, GachaStageRules.DEFAULT_UNIQUE_CEILING, GachaStageRules.DEFAULT_UNIQUE_COST_MULT);
+        if (!(weak.ceiling() < old.ceiling() && old.ceiling() <= op.ceiling() && weak.capTotal() < old.capTotal() && old.capTotal() < op.capTotal())) return Result.fail("the stage tables are not ordered weak < old < unbound");
+        if (GachaStageRules.cost(op, 1000, GachaRules.TEN) >= GachaStageRules.cost(weak, 1000, GachaRules.TEN)) return Result.fail("the unbound ten-roll must be cheaper than the weak one");
+        return Result.ok("unique + ultimate registered, evolution path present, stage tables ordered");
     }
 }
