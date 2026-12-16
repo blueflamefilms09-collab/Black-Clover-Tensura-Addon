@@ -80,7 +80,7 @@ def winterfang():
     return a
 
 def hollow_star():
-    """Starless Vestments (MAGE): a tall pointed wizard hat with a star band and a bent tip, a flowing open robe over an indigo undercoat, a short star-sky mantle, wide bell sleeves, a gold sash, cloth boots. No plate at all."""
+    """Starless Vestments (MAGE): a tall pointed wizard hat with a star band and a bent tip, a flowing open robe over an indigo undercoat, a short star-sky mantle, fitted sleeves with small flared cuffs, a gold sash, cloth boots. No plate at all."""
     a = Armour({'v': ramp('#3a2f86', 1.1), 'k': ramp('#14103a', 1.2), 'g': ramp('#e8c460', 1.1), 'p': ramp('#8a6ae0', 1.1), 'w': ramp('#fff8d8', 1.0)}, 128)
     star = lambda f, x, y, fw, fh: 'w' if (x * 7 + y * 5) % 11 == 0 else None
     BX(a, 'armorHead', [-7, 31.2, -7], [14, 1, 14], PT('v', 'g', 'g', 'v', star), 0, [4, 0, 0], [0, 31.2, 0], seed=3, mirror=False)                       # wide brim
@@ -96,7 +96,8 @@ def hollow_star():
     BX(a, 'armorBody', [-6, 20, -3.4], [12, 4, 6.8 and 7], PT('v', 'g', 'g', 'v', star), .05, seed=12, mirror=False)                                     # short mantle over the shoulders
     BX(a, 'armorBody', [-4.6, 12.4, -2.6], [9, 2, 5], PT('g', None, 'g', 'g'), 0, seed=13, mirror=False)                                      # gold sash
     BX(a, 'armorBody', [1.5, 3, -3.2], [1, 10, 1], PT('g', None, 'g'), 0, seed=14, mirror=False)                                                        # sash tail
-    BX(a, 'armorRightArm', [-9.2, 7, -3.2], [6, 11, 6], PT('v', 'g', 'g', 'v', lambda f, x, y, fw, fh: 'p' if y == fh - 2 and f != 'top' else None), .1, seed=15)   # wide bell sleeve
+    BX(a, 'armorRightArm', [-8.1, 12, -2.1], [4, 10, 4], PT('v', 'g', 'g', 'v', lambda f, x, y, fw, fh: 'w' if f == 'front' and (x, y) == (1, 3) else None), .3, seed=15)          # fitted robe sleeve
+    BX(a, 'armorRightArm', [-8.5, 9.8, -2.5], [5, 3, 5], PT('p', 'g', 'g', 'p', lambda f, x, y, fw, fh: '.' if y == fh - 1 and x % 2 == 0 and f != 'top' else None), .1, seed=16)      # small flared cuff (no big box)
     BX(a, 'armorRightBoot', [-4, 0, -2], [4, 6, 4], PT('k', 'g', 'g'), .45, seed=16)
     return a
 
@@ -143,8 +144,9 @@ def veil_empress():
     BX(a, 'armorBody', [-2.5, 7, 3.2], [5, 8, 2], PT('p', 'g', 'g', 'p'), 0, seed=6, mirror=False)                                                      # obi bow at the back
     for k, (w, y, c) in enumerate(((10, 1.0, 'r'), (9, 2.5, 'p'), (8, 4.0, 'w'))): BX(a, 'armorBody', [-w / 2, y, -3.6 - k * .3], [w, 11 - k, 1], PT(c, None, 'g', None, lambda f, x, yy, fw, fh: '.' if yy >= fh - 2 and (x + yy) % 3 == 0 else None), .05, seed=7 + k, mirror=False)   # layered skirt panels
     BX(a, 'armorBody', [-5, 0, 2.8], [10, 17, 2], PT('p', 'g', 'g', 'p', lambda f, x, y, fw, fh: '.' if y >= fh - 3 and x % 3 == 0 else None), 0, [-4, 0, 0], [0, 17, 3], seed=10, mirror=False)    # train
-    BX(a, 'armorRightArm', [-9.4, 2, -3.2], [6, 18, 6], PT('r', 'g', 'g', 'r', lambda f, x, y, fw, fh: ('w' if y == fh - 3 and f != 'top' else ('.' if y >= fh - 1 and x % 2 == 0 else None))), .1, seed=11)   # very long hanging sleeves
-    BX(a, 'armorRightArm', [-11.2, 23.2, -3.6], [7, 1, 7], PT('g', 'g', 'g', 'g'), .1, seed=12)                                                      # wide gold shoulder board
+    BX(a, 'armorRightArm', [-8.1, 12, -2.1], [4, 10, 4], PT('r', 'g', 'g', 'r', lambda f, x, y, fw, fh: 'w' if y == fh - 3 and f != 'top' else None), .3, seed=11)                      # fitted sleeve
+    BX(a, 'armorRightArm', [-8.5, 9.8, -2.5], [5, 2, 5], PT('p', 'g', 'g', 'p'), .1, seed=12)                                                                                  # cuff
+    BX(a, 'armorRightArm', [-9.4, 21.4, -3], [6, 2, 6], PT('g', 'r', 'r', 'g'), .2, [0, 0, 8], [-5, 24, 0], seed=12)                                                   # rounded gold shoulder plate
     BX(a, 'armorHead', [-4, 29.8, -4], [8, 2, 8], PT('g', 'g', 'g', 'g'), .65, seed=13)
     for k, (x, h) in enumerate(((-3.5, 4), (-1.7, 6), (0, 8), (1.7, 6), (3.5, 4))): BX(a, 'armorHead', [x - .5, 31.8, -4.7], [1, h, 1], PT('g'), .12, seed=14 + k, mirror=False)
     BX(a, 'armorHead', [-1, 30.2, -5.2], [2, 2, 1], PT('p'), .1, seed=20, mirror=False)
