@@ -39,7 +39,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     public GachaFollowerEntity(EntityType<? extends GachaFollowerEntity> type, Level level) { super(type, level); }
 
     public static AttributeSupplier.Builder attributes() {
-        return io.github.manasmods.tensura.entity.template.TensuraTamableEntity.setAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6);
+        return io.github.manasmods.tensura.entity.template.TensuraTamableEntity.setAttributes().add(Attributes.MAX_HEALTH, 20.0).add(Attributes.MOVEMENT_SPEED, 0.3).add(Attributes.ATTACK_DAMAGE, 4.0).add(Attributes.FOLLOW_RANGE, 24.0).add(Attributes.KNOCKBACK_RESISTANCE, 0.6).add(Attributes.ARMOR, 0.0).add(Attributes.ARMOR_TOUGHNESS, 0.0);
     }
 
     @Override protected void defineSynchedData(SynchedEntityData.Builder b) { super.defineSynchedData(b); b.define(CARD, 0); b.define(STARS, 0); }
@@ -63,9 +63,16 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     public void setup(UUID ownerId, int cardIdx, int stars, double ownerEp) {
         owner = ownerId; entityData.set(CARD, cardIdx); entityData.set(STARS, stars);
         GachaCards.Card c = GachaCards.ALL.get(cardIdx);
-        double power = GachaRules.power(c.level(), ownerEp);
-        double hp = GachaRules.hp(power, stars);
-        dmg = GachaRules.damage(power, stars);
+        boolean v2 = com.newuniverse.nusmp.NUConfig.FOLLOWER_STATS_V2.get();                    // 6.49.0: Tensura-sized stats by rank (FollowerStatRules); off = the old numbers
+        int tier = FollowerStatRules.tier(c.rarity());
+        double power = v2 ? FollowerStatRules.power(c.level()) : GachaRules.power(c.level(), ownerEp);
+        double hp = v2 ? FollowerStatRules.hp(power, stars) : GachaRules.hp(power, stars);
+        dmg = v2 ? FollowerStatRules.damage(power, stars) : GachaRules.damage(power, stars);
+        if (v2) {
+            var ar = getAttribute(Attributes.ARMOR); if (ar != null) ar.setBaseValue(FollowerStatRules.armor(tier));
+            var to = getAttribute(Attributes.ARMOR_TOUGHNESS); if (to != null) to.setBaseValue(FollowerStatRules.toughness(tier));
+            var kb = getAttribute(Attributes.KNOCKBACK_RESISTANCE); if (kb != null) kb.setBaseValue(FollowerStatRules.knockback(tier));
+        }
         getAttribute(Attributes.MAX_HEALTH).setBaseValue(hp);
         getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(dmg);
         setHealth((float) hp);
@@ -78,6 +85,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
             setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
         }
+        if (v2) KitFollower.learnRank(this, tier);
         KitFollower.learn(this);                                                                  // follower kits: it holds its own skills, passives toggled on (docs/gacha/follower_kits.md)
     }
 

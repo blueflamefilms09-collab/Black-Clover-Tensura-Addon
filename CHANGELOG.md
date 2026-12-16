@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.49.0: Gacha followers get Tensura-sized stats, resistances and their skills
+
+REPLACED (server setting `followerStatsV2`, default on; off = the old numbers): a follower's EP was the card level x 1000 clamped to half of YOUR EP and its health a slow logarithm (about 146 for a Void Fletcher). Now the EP is the full card level x 1000 (Wavecaller Adept 100,000; Void Fletcher 1,500,000, above Shizu and a Demon Lord; SUR cards 9,999,000), health is 50 x sqrt(1 + EP/1000) up to Minecraft's own cap of 1024 (Adept about 500, Void Fletcher and above 1024), damage 4 x sqrt(1 + EP/1000), armour 12/16/20/25/30, toughness 8..20 and knockback resistance 0.5..1.0 by rank (SR..SUR).
+NEW: every follower holds a rank set of Tensura's own skills for real (so Analyze shows them and Tensura's damage rules apply them): resistances and regeneration at SR, all element resistances and a barrier at SSR, physical nullification, gravity / spatial / spiritual resistance and ultraspeed regeneration at SSSR, magic / fire / cold / lightning / poison / pain nullification at UR, infinite regeneration and the rest of the nullifications at SUR. The Wavecaller Adept now also holds its own Wave Lash, Pearl Ward and Tidecaller's Dominion (it held none of them before; its hand-written set only ran in fights).
+KEPT: ids, cards, kits, trust gifts, the old numbers behind the setting.
+TESTS: `FollowerStatRulesTest`. COST: set once when a follower is summoned; nothing per tick.
+CAVEATS: not seen in a game. Minecraft caps health at 1024, so past that the EP and armour carry the rank. Existing followers are not saved (they are summoned fresh), so summon again to get the new stats. The shield request of the Void Fletcher is NOT in this change: I could not find that request in the mod's code; see my message.
+
 ## 6.48.2: Asta's hair spikes drawn as wide as the guide's picture
 
 FIXED (owner screenshot: the spikes were small and bunched on top of the head): the guide's preview renderer turns cubes with (-rx, ry, -rz) but the game with (rx, ry, rz), so the guide's cube-rotated models were drawn about half as wide. The rotations of the three `pmx_gd_*` models (Asta spikes, Noelle tails, Charlotte armour) were converted to the game's convention (x and z angle signs flipped). Asta's sideways spread goes from +-5 px to +-9.3 px, as in `examples/preview_asta.png`.

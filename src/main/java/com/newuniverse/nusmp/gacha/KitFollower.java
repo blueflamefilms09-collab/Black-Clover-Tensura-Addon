@@ -64,6 +64,27 @@ final class KitFollower {
         }
     }
 
+
+    /** 6.49.0: the rank set of Tensura resistance / nullification skills and the card's own hand-written skills, held for real (a skill the game refuses or does not know is skipped). */
+    static void learnRank(GachaFollowerEntity f, int tier) {
+        try {
+            Skills skills = SkillAPI.getSkillsFrom(f);
+            if (skills == null) return;
+            for (String id : FollowerStatRules.skills(tier)) learnId(skills, ResourceLocation.fromNamespaceAndPath("tensura", id), false);
+            for (String id : FollowerStatRules.ownSkills(f.cardInfo().id())) learnId(skills, ResourceLocation.fromNamespaceAndPath("anime_multiverse", id), false);
+            skills.markDirty();
+        } catch (RuntimeException | LinkageError ignored) {
+            // no Tensura skill storage: the armour, health and EP still apply
+        }
+    }
+
+    private static void learnId(Skills skills, ResourceLocation id, boolean toggle) {
+        ManasSkill sk = SkillAPI.getSkillRegistry().get(id);
+        if (sk == null) return;
+        if (skills.getSkill(id).isEmpty()) skills.learnSkill(sk.createDefaultInstance());
+        if (toggle) skills.getSkill(id).ifPresent(inst -> { inst.setToggled(true); inst.markDirty(); });
+    }
+
     /** One pass of every passive row of the kit on the follower (call once every {@link KitRules#PASSIVE_PERIOD} ticks). */
     static void passives(GachaFollowerEntity f, Player owner) {
         Kit kit = kit(f);
