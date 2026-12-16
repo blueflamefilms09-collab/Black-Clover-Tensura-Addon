@@ -70,6 +70,11 @@ public final class SystemCastRules {
     /** Authority one Authority Transfer costs (the Lady only). */
     public static final long TRANSFER_COST = 10_000L;
 
+    /** The "she may use this on her own" switches: one bit per cast (bit = cast ordinal), set = OFF. Default all on (mask 0). */
+    public static boolean autoOff(long mask, int castIndex) { return castIndex >= 0 && castIndex < Cast.values().length && (mask >>> castIndex & 1L) != 0L; }
+
+    public static long toggleAuto(long mask, int castIndex) { return castIndex >= 0 && castIndex < Cast.values().length ? mask ^ (1L << castIndex) : mask; }
+
     /** The EP ratio target / wielder; a wielder with no EP reads as ratio 1 (a 5 % hit) so nothing is ever erased by accident. */
     public static double epRatio(double targetEp, double wielderEp) { return wielderEp <= 0.0 ? 1.0 : Math.max(0.0, targetEp) / wielderEp; }
 }

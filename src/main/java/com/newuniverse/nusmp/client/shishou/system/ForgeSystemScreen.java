@@ -164,6 +164,7 @@ public class ForgeSystemScreen extends SystemScreen {
         }
         hoverNode = -1;
         hoverTree = -1;
+        hoverCast = -1;
         tip[0] = tip[1] = tip[2] = null;
         switch (page) {
             case PAGE_STATUS -> status(g);
@@ -172,14 +173,14 @@ public class ForgeSystemScreen extends SystemScreen {
             case PAGE_EVOLVE -> evolve(g, mx, my);
             case PAGE_MERGE -> merge(g, mx, my);
             case PAGE_LIBRARY -> library(g);
-            case PAGE_CASTS -> casts(g);
+            case PAGE_CASTS -> casts(g, mx, my);
             default -> record(g, mx, my);
         }
         centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : LABELS[page].toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
         tabs(g, mx, my);
         notice(g);
         g.pose().popPose();
-        if (hoverTree >= 0 || hoverNode >= 0) tooltip(g, rawX, rawY);
+        if (hoverTree >= 0 || hoverNode >= 0 || hoverCast >= 0) tooltip(g, rawX, rawY);
     }
 
     private float fit = 1f;
@@ -311,7 +312,9 @@ public class ForgeSystemScreen extends SystemScreen {
         small(g, "She stands in the Sanctuary", 190, 470, GREY, 1f, 330);
     }
 
-    private void casts(GuiGraphics g) {
+    private int hoverCast = -1;
+
+    private void casts(GuiGraphics g, int mx, int my) {
         SystemCastRules.Cast[] cs = SystemCastRules.Cast.values();
         int rows = 7, max = Math.max(0, cs.length - rows);
         castScroll = Math.max(0, Math.min(max, castScroll));
@@ -326,9 +329,11 @@ public class ForgeSystemScreen extends SystemScreen {
             String d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "")
                     : "Locked  -  needs " + c.node.english;
             g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), ty + 9, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
-            g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(top + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
+            boolean on = own && !SystemCastRules.autoOff(v.castOff(), castScroll + k);
+            if (mx >= sx(622) && mx < sx(692) && my >= sy(top) && my < sy(top + 41)) { hoverCast = castScroll + k; tip[0] = c.english; tip[1] = own ? "Switch: may she use this on her own when she takes control? You can still cast it yourself." : "Locked: needs " + c.node.english; tip[2] = own ? (on ? "on  (click to turn off)" : "off  (click to turn on)") : null; }
+            g.blit(on ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(top + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, on ? 268 : 260, on ? 124 : 120, on ? 268 : 260, on ? 124 : 120);
         }
-        small(g, max > 0 ? "Scroll for more. Authority is her fuel." : "Cast from the skill wheel. Authority is her fuel.", 385, 451, WHITE, 1f, 560);
+        small(g, max > 0 ? "Scroll for more. Switch = she may cast it on her own." : "Switch = she may cast it on her own.", 385, 451, WHITE, 1f, 560);
     }
 
     private int castScroll = 0;
@@ -391,6 +396,7 @@ public class ForgeSystemScreen extends SystemScreen {
             PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, hoverNode));
             return true;
         }
+        if (page == PAGE_CASTS && hoverCast >= 0 && owns(SystemCastRules.Cast.byIndex(hoverCast).node)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
         if (page == PAGE_MERGE) {
             if (hoverNode >= 0) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_SCRAP, hoverNode)); return true; }
             if (mx >= sx(237) && mx < sx(532) && my >= sy(362) && my < sy(412)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CONSOLIDATE, 0)); onClose(); return true; }

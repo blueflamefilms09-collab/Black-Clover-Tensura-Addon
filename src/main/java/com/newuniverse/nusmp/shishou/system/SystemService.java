@@ -137,7 +137,7 @@ public final class SystemService {
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
                 (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
                 shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
-                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of()));
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -160,6 +160,12 @@ public final class SystemService {
                 }
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
+            }
+            case SystemNet.KIND_TOGGLE -> {                                                                            // 7.x: the Casts page switch "she may use this on her own"
+                if (SystemCastRules.Cast.byIndex(arg) == null) return;
+                s.setCastOff(SystemCastRules.toggleAuto(s.castOff(), arg));
+                dirty(server);
+                sendView(p, false, 0);
             }
             case SystemNet.KIND_CONSOLIDATE -> SystemConsolidate.propose(p);                                          // 7.x: the Consolidation page asks her to look through the wielder's skills
             case SystemNet.KIND_SCRAP -> {

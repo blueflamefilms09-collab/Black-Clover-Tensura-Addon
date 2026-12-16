@@ -39,4 +39,17 @@ class SystemCastRulesTest {
         assertNull(SystemCastRules.Cast.byIndex(99));
         assertTrue(SystemCastRules.lockedLine(SystemCastRules.Cast.CORE_PIERCE, false).contains("Heavensight"));
     }
+
+    @org.junit.jupiter.api.Test
+    void autoSwitchesToggleAndStayInRange() {
+        long m = 0L;
+        org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, 0));
+        m = SystemCastRules.toggleAuto(m, 2);
+        org.junit.jupiter.api.Assertions.assertTrue(SystemCastRules.autoOff(m, 2));
+        org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, 1));
+        org.junit.jupiter.api.Assertions.assertEquals(0L, SystemCastRules.toggleAuto(m, 2));
+        org.junit.jupiter.api.Assertions.assertEquals(m, SystemCastRules.toggleAuto(m, 99));        // out of range: nothing changes
+        org.junit.jupiter.api.Assertions.assertEquals(m, SystemCastRules.toggleAuto(m, -1));
+        org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, 99));
+    }
 }

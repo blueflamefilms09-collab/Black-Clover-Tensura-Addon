@@ -34,6 +34,8 @@ public final class SystemCommand {
                 .then(Commands.literal("node")
                         .then(Commands.literal("grant").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, true))))
                         .then(Commands.literal("revoke").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, false)))))
+                .then(Commands.literal("auto").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b))
+                        .then(Commands.literal("on").executes(c -> auto(c, true))).then(Commands.literal("off").executes(c -> auto(c, false)))))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
     }
@@ -75,6 +77,21 @@ public final class SystemCommand {
         s.givePoints(IntegerArgumentType.getInteger(c, "n"));
         done(c);
         return say(c, "Evolution points now " + s.points() + ".");
+    }
+
+    /** /multiverse shishou system auto <cast> on|off: whether she may use that cast on her own (the Casts page switch). */
+    private static int auto(CommandContext<CommandSourceStack> c, boolean on) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        String id = StringArgumentType.getString(c, "cast");
+        for (SystemCastRules.Cast k : SystemCastRules.Cast.values()) {
+            if (!k.id.equals(id)) continue;
+            if (SystemCastRules.autoOff(s.castOff(), k.ordinal()) == !on) { done(c); return say(c, k.english + " is already " + (on ? "on" : "off") + "."); }
+            s.setCastOff(SystemCastRules.toggleAuto(s.castOff(), k.ordinal()));
+            done(c);
+            return say(c, k.english + " set " + (on ? "on" : "off") + " for her own use.");
+        }
+        return fail(c, "Unknown cast: " + id);
     }
 
     private static int authority(CommandContext<CommandSourceStack> c) {
