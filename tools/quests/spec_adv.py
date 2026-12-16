@@ -594,10 +594,13 @@ FOLLOWERS = [   # card id, name, in-character line (the follower's), icon
     ("grace_of_the_first_dawn", "Grace of the First Dawn", "\"All wounds close before the first light.\"", "minecraft:nether_star"),
 ]
 fo = "followers/"
+NEW_FROM = 17   # 6.51.1: the thirty newer cards live in a second tab so no tab grows past the layout limit (AdvancementLayoutTest)
 add(fo + "first", None, "Unlimited Gacha", "\"Nothing is promised, and everything is possible.\" - the Unlimited Gacha. Call your first follower.",
-    "minecraft:amethyst_shard", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS]), xp=20)
-for cid, nm, line, ic in FOLLOWERS:
-    add(fo + cid, fo + "first", "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
+    "minecraft:amethyst_shard", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[:NEW_FROM]]), xp=20)
+add(fo + "first_new", None, "New Arrivals", "\"More came through the gate than anyone counted.\" - the Unlimited Gacha. Call one of the thirty newer followers.",
+    "minecraft:nether_star", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[NEW_FROM:]]), xp=20)
+for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
+    add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
     add(fo + cid + "_sworn", fo + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
         ev("gacha.trust", 1, cid + ":5"), frame="goal", xp=60)
 
@@ -619,7 +622,7 @@ KIT_GIFTS = [
 ]
 for card, nm, icon, gift_line, sworn_line in KIT_GIFTS:
     add(fo + "gift_" + card, fo + "first_gift", nm + "'s Gift", gift_line + " Be given a skill by %s." % nm, icon, ev("follower.gift", 1, card), xp=20)
-    add(fo + "sworn_" + card, fo + "sworn", "Sworn to " + nm, sworn_line + " Raise %s's trust to Sworn." % nm, icon, ev("follower.sworn", 1, card), frame="challenge", xp=150)
+    add(fo + "sworn_" + card, fo + "gift_" + card, "Sworn to " + nm, sworn_line + " Raise %s's trust to Sworn." % nm, icon, ev("follower.sworn", 1, card), frame="challenge", xp=150)
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)

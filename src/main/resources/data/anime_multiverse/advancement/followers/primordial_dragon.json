@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:followers/first",
+  "parent": "anime_multiverse:followers/first_new",
   "display": {
     "icon": {
       "id": "minecraft:nether_star"
