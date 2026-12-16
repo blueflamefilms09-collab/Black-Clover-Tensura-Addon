@@ -96,6 +96,23 @@ public final class SystemService {
         st(server).gainAuthority(server.overworld().getGameTime(), boss ? AuthorityRules.BOSS_GAIN : AuthorityRules.KILL_GAIN);
         ServerPlayer kw = onlineWielder(server);
         if (kw != null) growMastery(kw, boss ? SystemGate.PER_BOSS : SystemGate.PER_KILL);
+        if (kw != null) {                                                                                           // 7.x: Evolution points from the kill (EP compared with the wielder's, fewer for repeats)
+            long now = server.overworld().getGameTime();
+            double vEp = 0.0, wEp = 0.0;
+            try {
+                var me = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(kw);
+                var vi = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(victim);
+                if (me != null) wEp = me.getEP();
+                if (vi != null) vEp = vi.getEP();
+            } catch (RuntimeException | LinkageError e) { vEp = 0.0; wEp = 0.0; }
+            int baseH = EvolutionRules.baseHundredths(EvolutionRules.ratio(vEp, wEp, victim.getMaxHealth(), kw.getMaxHealth()));
+            String kind = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(victim.getType()).toString();
+            int got = baseH > 0 && !(victim instanceof net.minecraft.world.entity.player.Player) ? st(server).killPoints(kind, now, baseH) : 0;
+            if (got > 0) {
+                say(kw, "《+" + got + " Evolution point" + (got == 1 ? "" : "s") + " (" + victim.getType().getDescription().getString() + " x" + st(server).kindCount(kind, now) + ").》", ChatFormatting.AQUA);
+                st(server).announce("《+" + got + " Evolution points from a kill.》");
+            }
+        }
         dirty(server);
     }
 
