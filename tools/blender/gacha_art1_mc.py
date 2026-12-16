@@ -76,7 +76,7 @@ def glint(mat_name='glint'):
     t = N.new('ShaderNodeTexImage'); t.image = img; t.interpolation = 'Closest'; t.projection = 'BOX'; t.projection_blend = 0.0
     tc = N.new('ShaderNodeTexCoord'); mp = N.new('ShaderNodeMapping'); mp.inputs['Scale'].default_value = (1 / 16, 1 / 16, 1 / 16)
     L.new(tc.outputs['Object'], mp.inputs['Vector']); L.new(mp.outputs['Vector'], t.inputs['Vector'])
-    bw = N.new('ShaderNodeRGBToBW'); L.new(t.outputs['Color'], bw.inputs['Color']); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = .22; L.new(bw.outputs['Val'], mu.inputs[0])
+    bw = N.new('ShaderNodeRGBToBW'); L.new(t.outputs['Color'], bw.inputs['Color']); mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'; mu.inputs[1].default_value = .09; L.new(bw.outputs['Val'], mu.inputs[0])
     tr = N.new('ShaderNodeBsdfTransparent'); em = N.new('ShaderNodeEmission'); em.inputs['Color'].default_value = (.62, .36, 1, 1); em.inputs['Strength'].default_value = 3.0
     mx = N.new('ShaderNodeMixShader'); L.new(mu.outputs['Value'], mx.inputs['Fac']); L.new(tr.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); out = N.new('ShaderNodeOutputMaterial'); L.new(mx.outputs[0], out.inputs['Surface'])
     for o in [o for o in bpy.data.objects if o.type == 'MESH' and o.parent == ROOT_OBJ and 'nogl' not in o.name]:
@@ -116,7 +116,7 @@ def stonehide():
     [B((14, -4.2, 18 + i), (w, 1, 1), rn, name='rune') for i, w in enumerate((1, 3, 5, 7, 9, 11, 13, 11, 9, 7, 5, 3, 1))]; B((14, -4.2, 24), (3, 1, 5), M('gem', '#ffd060', 'glow', glow=6), name='rune'); B((14, -4.2, 24), (1, 1, 1), M('core', '#fff0c0', 'glow', glow=12), name='rune')
     for z in (8, 40): B((14, -3.6, z), (26, 2, 4), lt, name='strap'); [B((14 + x, -4.8, z), (2, 1, 2), br, name='rivet') for x in (-10, 10)]
     B((14, -3, 49), (26, 6, 3), br, name='cap'); B((14, -3, -1), (26, 6, 3), br, name='cap'); B((3, -3, 41), (5, 4, 5), sl, name='chip'); B((26, -3, 40), (4, 4, 4), sl, name='chip')
-    finish('stonehide', cam=(0, -150, 40), target=(-8, 0, 30), lens=55)
+    finish('stonehide', cam=(0, -175, 44), target=(-8, 0, 33), lens=55)
 
 def cinder_sage():
     bk, kn, gd, rd = M('blackwood', '#2e262c', 'wood'), M('knot', '#1c161a', 'wood', seed=4), M('gold', '#e2b04a', 'metal'), M('red', '#8c2a2c', 'leather')

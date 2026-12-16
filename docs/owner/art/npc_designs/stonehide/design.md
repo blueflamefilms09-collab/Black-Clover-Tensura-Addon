@@ -34,3 +34,8 @@ Engravings (rule 6) are not picked here; main chooses them from the `#tensura:en
 2. **Monolith Guard** - hold block: shield plants, absorbs damage into a stored "Weight" counter; releasing it shoves everyone in front away with the stored amount.
 3. **Fault Line** - a glowing crack races from his feet; enemies on it are slowed and take bonus damage from the next hit.
 VFX (AAA Souls-like, description only, no code): the maul's rune core pulses ember-orange and dust drips off the head while idle; on a slam the screen holds for 3 frames (hit-stop), a ring of dust and flung rocks bursts out, the fault line glows white-hot at the crack and cools to orange embers as it travels; the Monolith rune flares at the moment a hit is absorbed, with a low stone-grinding thud and slow floating rock motes.
+
+---
+# Weapon, Minecraft-style (ART-1, replaces the smooth Blender render for review): `weapon_mc.png`
+Made in Blender (`tools/blender/gacha_art1_mc.py stonehide`): cube-built, 16x16 pixel textures with box projection and Closest filtering (one pixel size everywhere), emissive pixel runes (real glow), faint purple enchant-glint shell. Weapon = **Cairnbreaker** maul + **Monolith** shield (abilities and VFX above are unchanged: Landslide Slam, Monolith Guard, Fault Line). Extra VFX notes: the five head stones hum and shed pixel dust; the diamond rune pulses on every blocked hit; enchant glint sweeps diagonally every 2 s.
+Not yet: baked mod texture / item model, engravings (rule 6), Better Combat file (rule 13). Preview + script only.
