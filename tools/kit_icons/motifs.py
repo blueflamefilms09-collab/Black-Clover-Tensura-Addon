@@ -72,8 +72,8 @@ icon("canyon_heart", "unique", STONE, [
 MOON = (0xD6DAF0, 0x7A58C8, 0xFFD25A, 0x141A38)
 
 icon("eclipse_step", "extra", MOON, [
-    ("poly", crescent(15, 16, 10, 4), 0),
-    ("circle", 21, 11, 3.0, 2),                                                           # the eclipsed sun
+    ("arc", 14, 16, 8.5, 60, 300, 4.2, 0),                                                # the crescent moon
+    ("circle", 22, 10, 3.0, 2),                                                           # the eclipsed sun
     ("line", 5, 27, 27, 7, 1.6, 1),                                                       # the flicker-cut
     ("line", 8, 28, 28, 10, 1.1, 2),
 ])
