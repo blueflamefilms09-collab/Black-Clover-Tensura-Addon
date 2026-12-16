@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.23.4: Ultimate Gacha icon: the soft-glow version (owner's pick, option 2)
+CHANGED: the staged 32 px Ultimate icon is now the soft-glow version (nebula X, glowing gold portals, cyan crystals). The earlier hand-pixel version is replaced. Still staged only (no Ultimate evolution skill id yet).
+
 ## 6.23.3: the Ultimate Gacha icon follows the original picture more closely
 CHANGED: the staged 32 px Ultimate icon now keeps the original's look: the dark star field with the purple-blue X of nebula bands, the teal beams on the horizon, portals receding left and right with their white swirls, the flat gold disc on top, cyan crystals above and below, gold core. Still staged only (no Ultimate evolution skill id yet).
 
