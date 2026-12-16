@@ -31,6 +31,8 @@ public class GachaFollowerEntity extends PathfinderMob {
     private double dmg = 4;
     private double homeX, homeY, homeZ;
     private int swing;
+    private final int[] castCd = new int[com.newuniverse.nusmp.skill.rules.TidecallerRules.MODES];
+    private int castGap;
 
     public GachaFollowerEntity(EntityType<? extends GachaFollowerEntity> type, Level level) { super(type, level); }
 
@@ -44,6 +46,7 @@ public class GachaFollowerEntity extends PathfinderMob {
     public int stars() { return entityData.get(STARS); }
     public GachaCards.Card cardInfo() { return GachaCards.ALL.get(Math.max(0, Math.min(GachaCards.ALL.size() - 1, card()))); }
     public UUID owner() { return owner; }
+    double hitDamage() { return dmg; }
     public void setOrder(int o) { order = o; homeX = getX(); homeY = getY(); homeZ = getZ(); }
 
     /** Sets the card, the owner and the stats; call once after creating. */
@@ -66,6 +69,14 @@ public class GachaFollowerEntity extends PathfinderMob {
     @Override public boolean canBeLeashed() { return false; }
     @Override public void addAdditionalSaveData(CompoundTag t) { }
     @Override public void readAdditionalSaveData(CompoundTag t) { }
+
+    @Override
+    protected net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
+        if (level().isClientSide || !(p instanceof ServerPlayer sp) || owner == null || !owner.equals(p.getUUID()) || hand != net.minecraft.world.InteractionHand.MAIN_HAND) return net.minecraft.world.InteractionResult.PASS;
+        net.minecraft.world.item.ItemStack held = p.getMainHandItem();
+        if (!held.isEmpty()) FollowerTrust.gift(sp, this, held); else if (p.isShiftKeyDown()) FollowerTrust.highFive(sp, this); else return net.minecraft.world.InteractionResult.PASS;
+        return net.minecraft.world.InteractionResult.SUCCESS;
+    }
 
     @Override
     public boolean hurt(DamageSource s, float a) {
@@ -98,8 +109,11 @@ public class GachaFollowerEntity extends PathfinderMob {
             Player o = level().getPlayerByUUID(owner);
             if (o == null) return;
             if (swing > 0) swing--;
+            if (target != null && !target.isAlive()) { if (distanceToSqr(o) <= 576) FollowerTrust.assisted(GachaFollowerEntity.this); target = null; }
             if (tickCount % 10 == 0) pick(o);
-            if (target != null && !target.isAlive()) target = null;
+            if (castGap > 0) castGap--;
+            if (tickCount % 10 == 0) for (int k = 0; k < castCd.length; k++) castCd[k] = Math.max(0, castCd[k] - 10);
+            if (target != null && order != 3 && tickCount % 10 == 0 && AdeptCasting.enabled(GachaFollowerEntity.this)) tryCast(o);
             if (target != null && order != 3) {
                 double d = distanceToSqr(target);
                 getLookControl().setLookAt(target);
@@ -119,6 +133,16 @@ public class GachaFollowerEntity extends PathfinderMob {
                 if (d > 576) { moveTo(o.getX(), o.getY(), o.getZ()); getNavigation().stop(); }
                 else if (d > 16) getNavigation().moveTo(o, 1.15); else if (d < 6) getNavigation().stop();
             }
+        }
+
+        private void tryCast(Player o) {
+            double dist = Math.sqrt(distanceToSqr(target));
+            if (dist > FollowerCastRules.SEARCH) return;
+            int near = AdeptCasting.foes(GachaFollowerEntity.this, target.position(), 5.0).size();
+            int m = FollowerCastRules.pick(castCd, dist, near, o.getHealth() / Math.max(1f, o.getMaxHealth()), castGap);
+            if (m < 0) return;
+            castGap = FollowerCastRules.GAP; castCd[m] = FollowerCastRules.cooldown(m);
+            AdeptCasting.cast(GachaFollowerEntity.this, o, target, m);
         }
 
         private boolean c4() { return cardInfo().role() == 4 && order != 3; }

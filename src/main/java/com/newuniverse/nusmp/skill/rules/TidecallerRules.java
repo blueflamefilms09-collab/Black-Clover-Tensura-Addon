@@ -24,6 +24,13 @@ public final class TidecallerRules {
     public static final int PASSIVE_PERIOD = 20, PASSIVE_TICKS = 60;
     public static final double AURA_RADIUS = 6.0, SIGHT_RADIUS = 16.0;
 
+    /** Magicules the Dominion's toggle takes each second while it is on (x the server's drain setting and the cost scale); a mastered caster pays a quarter less. */
+    public static final double DRAIN_PER_SECOND = 12.0;
+
+    public static double drain(double drainScale, double costScale, boolean mastered) {
+        return DRAIN_PER_SECOND * Math.max(0, drainScale) * Math.max(0, costScale) * (mastered ? 0.75 : 1.0);
+    }
+
     public static int mode(int m) { return Math.floorMod(m, MODES); }
 
     public static double cost(int m, double costScale) { return COST[mode(m)] * Math.max(0, costScale); }

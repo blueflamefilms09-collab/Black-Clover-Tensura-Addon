@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.16.0: the Adept fights, the Dominion costs mana, followers earn trust
+NEW: Tidecaller's Dominion drains 12 magicules a second while its toggle is on (x0.75 mastered, x `adeptCostScale`, x `adeptDrain`; creative pays nothing) and switches itself off when you run dry. Server setting `adeptDrain` (0 = free, the old behaviour).
+NEW: the Wavecaller Adept follower casts its own set in fights: Tidal Barrier on a hurt owner, Tsunami Call on packs of 3, Maelstrom on 2, Riptide Dash to close a gap, Pearl Salvo at range, Wave Lash by default. Its own damage, no mana, 1.5x slower cooldowns, one cast per 40 ticks. Server setting `followerCasting`.
+NEW: follower trust (`FollowerTrustRules`, `FollowerTrust`): six levels on 0..99 (Stranger 0, Acquaintance 3, Friend 10, Close 25, Bonded 60, Sworn 99), saved per owner and card in `nusmp_gacha.dat`. Right-click a follower with a gift (loved +5, first two a day, then +1; plain food +2; hated -1), shift + empty hand is a daily high five (+1), and foes finished beside you give +1 (5 a day). Once Bonded it never falls below Bonded; no passive decay. The Adept gifts a copy of Pearl Ward at Close and Tidecaller's Dominion at Bonded, once each, remembered in the save. Server setting `followerTrust`.
+NEW: tests `FollowerTrustRulesTest`, self-test `gacha.trust` (smoke list).
+REPLACED: nothing. KEPT: everything; with both settings off the Adept behaves as in 6.15.1.
+COST (rule 11): drain is one balance write a second per toggled-on player. Casting: per follower at most one cast per 40 ticks; a cast is one entity query within 18 blocks capped at 8 foes, at most 8 damage calls and 4 effect packets (budgeted, players within 96 blocks); at most one Adept per owner, 4 followers per owner. Trust: a few map reads per click or finished foe; no tick work.
+CAVEATS: not seen in a running game. Other followers have no skills yet (they gift nothing). The Sworn level and ultimates have no content yet. Trust gifts and the high five are chat/action-bar text only (no trust screen). Hitting a follower cannot lower trust: followers ignore their owner's hits.
+
 ## 6.15.1: Adept guard test
 FIXED: `GuideP1SourceScanTest` wants every `SkillDamage.hit` call to pass a parameter named `instance`; the three Dominion moves (Maelstrom, Tsunami Call, Pearl Salvo) named it `i`. Renamed only; no game change.
 

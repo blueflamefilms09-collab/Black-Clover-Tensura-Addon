@@ -10,6 +10,8 @@ public final class GachaState {
     private final Map<String, Integer> stars = new LinkedHashMap<>();
     private final Map<String, Long> recover = new LinkedHashMap<>();
     private final Map<String, Boolean> active = new LinkedHashMap<>();
+    /** Trust data (6.16.0): trust per card, gifted-skill flags and daily counters, saved with the prefix x. */
+    private final Map<String, Long> extra = new LinkedHashMap<>();
     private long shards;
     private int pityUr, pitySur, day, rollsToday, selected, order;
     private long lastRoll;
@@ -36,6 +38,13 @@ public final class GachaState {
     public void setActive(String id, boolean v) { if (v) active.put(id, true); else active.remove(id); }
     public java.util.List<String> activeIds() { return java.util.List.copyOf(active.keySet()); }
 
+    public long meta(String key) { return extra.getOrDefault(key, 0L); }
+    public void setMeta(String key, long v) { if (v == 0L) extra.remove(key); else extra.put(key, v); }
+    public int trust(String id) { return (int) meta("t." + id); }
+    public void setTrust(String id, int t) { setMeta("t." + id, FollowerTrustRules.clamp(t)); }
+    public boolean gifted(String id, String skill) { return meta("g." + id + "." + skill) != 0L; }
+    public void markGifted(String id, String skill) { setMeta("g." + id + "." + skill, 1L); }
+
     public enum Got { NEW, STAR, SHARDS }
 
     /** Adds a won card: new, a star (UR and SUR duplicates, up to the cap) or shards. */
@@ -53,6 +62,7 @@ public final class GachaState {
         stars.forEach((k, v) -> m.put("c." + k, (long) v));
         recover.forEach((k, v) -> m.put("r." + k, v));
         active.forEach((k, v) -> m.put("a." + k, 1L));
+        extra.forEach((k, v) -> m.put("x." + k, v));
         m.put("shards", shards); m.put("pityUr", (long) pityUr); m.put("pitySur", (long) pitySur); m.put("day", (long) day); m.put("rolls", (long) rollsToday);
         m.put("sel", (long) selected); m.put("order", (long) order); m.put("last", lastRoll);
         return m;
@@ -65,6 +75,7 @@ public final class GachaState {
             if (k.startsWith("c.")) s.stars.put(k.substring(2), (int) Math.max(0, Math.min(GachaRules.MAX_STARS, v)));
             else if (k.startsWith("r.")) s.recover.put(k.substring(2), v);
             else if (k.startsWith("a.")) s.active.put(k.substring(2), true);
+            else if (k.startsWith("x.")) s.extra.put(k.substring(2), v);
         }
         s.shards = m.getOrDefault("shards", 0L); s.pityUr = (int) (long) m.getOrDefault("pityUr", 0L); s.pitySur = (int) (long) m.getOrDefault("pitySur", 0L);
         s.day = (int) (long) m.getOrDefault("day", 0L); s.rollsToday = (int) (long) m.getOrDefault("rolls", 0L);

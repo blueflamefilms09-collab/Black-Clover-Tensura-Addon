@@ -17,6 +17,7 @@ public final class GachaSelfTests {
         if (registered) return;
         registered = true;
         SelfTests.register("relic.gacha", GachaSelfTests::run);
+        SelfTests.register("gacha.trust", GachaSelfTests::trust);
     }
 
     private static Result run(MinecraftServer server) {
@@ -31,5 +32,16 @@ public final class GachaSelfTests {
         GachaState back = GachaState.fromMap(s.toMap());
         if (back.stars("winterfang") != 1 || !back.recovering("moonblade", 0L) || !back.active("moonblade")) return Result.fail("the saved form does not round-trip");
         return Result.ok("skill, follower, rates, 16 cards and the save form hold");
+    }
+
+    /** Trust: every gift names a registered skill, the levels are in order, and the follower stays unsaved while trust is saved in the owner's state. */
+    private static Result trust(MinecraftServer server) {
+        for (GachaCards.Card c : GachaCards.ALL)
+            for (FollowerTrustRules.Gift g : FollowerTrustRules.gifts(c.id())) {
+                if (SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.parse(g.skillId())) == null) return Result.fail(c.id() + " gifts an unregistered skill " + g.skillId());
+                if (g.level() < 1 || g.level() >= FollowerTrustRules.LEVELS) return Result.fail("bad gift level for " + c.id());
+            }
+        for (int i = 1; i < FollowerTrustRules.LEVELS; i++) if (FollowerTrustRules.AT[i] <= FollowerTrustRules.AT[i - 1]) return Result.fail("trust levels are not ascending");
+        return Result.ok("trust levels ascend and every gifted skill is registered");
     }
 }

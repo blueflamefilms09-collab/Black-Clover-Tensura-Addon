@@ -26,6 +26,7 @@ import java.util.List;
  *     resistance and slow skills but built from plain effects that always expire a few seconds after the toggle goes off (nothing to clean up on logout or death).</li>
  * <li>Actives: server decides aim, damage, cost and cooldown; each sends ONE budgeted effect packet (Pearl Salvo up to four). Caps: {@link TidecallerRules#MAX_HITS} damage calls per press.</li>
  * </ul>
+ * The toggle drains {@link TidecallerRules#DRAIN_PER_SECOND} magicules a second (server setting {@code adeptDrain}, 0 = free) and switches itself off when you run dry.
  * Behind the server setting {@code wavelash.adeptEnabled}. State is the skill instance only (keyed to the player by the game), no statics.
  */
 public class TidecallerDominionSkill extends NUSkill {
@@ -71,6 +72,13 @@ public class TidecallerDominionSkill extends NUSkill {
         if (!i.isToggled() || !(e instanceof ServerPlayer p) || !p.isAlive() || p.tickCount % TidecallerRules.PASSIVE_PERIOD != 0) return;
         if (!NUConfig.ADEPT_ENABLED.get()) return;
         boolean mastered = i.isMastered(p);
+        double upkeep = TidecallerRules.drain(NUConfig.ADEPT_DRAIN.get(), NUConfig.ADEPT_COST_SCALE.get(), mastered);
+        if (upkeep > 0 && !p.isCreative() && !SkillUtil.spendMagicules(p, upkeep)) {          // the sea asks a price each second; dry = it rests
+            i.setToggled(false);
+            i.markDirty();
+            onToggleOff(i, p);
+            return;
+        }
         int amp = TidecallerRules.passiveAmp(mastered), t = TidecallerRules.PASSIVE_TICKS;
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, t, amp, true, false));                  // Tidal Blood
         p.addEffect(new MobEffectInstance(MobEffects.WATER_BREATHING, t, 0, true, false));                 // Sea's Embrace

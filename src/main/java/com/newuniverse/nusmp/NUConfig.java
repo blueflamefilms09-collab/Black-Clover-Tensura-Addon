@@ -23,7 +23,8 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue WAVE_LASH_MAGICULE_COST;
     public static final ModConfigSpec.IntValue WAVE_LASH_COOLDOWN;
     public static final ModConfigSpec.BooleanValue ADEPT_ENABLED;
-    public static final ModConfigSpec.DoubleValue ADEPT_COST_SCALE, ADEPT_DAMAGE_SCALE;
+    public static final ModConfigSpec.DoubleValue ADEPT_COST_SCALE, ADEPT_DAMAGE_SCALE, ADEPT_DRAIN;
+    public static final ModConfigSpec.BooleanValue FOLLOWER_CASTING, FOLLOWER_TRUST;
 
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
@@ -139,6 +140,9 @@ public final class NUConfig {
         ADEPT_ENABLED = b.comment("The rest of the Wavecaller Adept set (Pearl Ward, Tidecaller's Dominion with its passives and six actives) works. false = they refuse and the passives do nothing.").define("adeptEnabled", true);
         ADEPT_COST_SCALE = b.comment("Multiplier on the magicule price of the Adept's actives.").defineInRange("adeptCostScale", 1.0, 0.0, 100.0);
         ADEPT_DAMAGE_SCALE = b.comment("Multiplier on the damage of the Adept's actives.").defineInRange("adeptDamageScale", 1.0, 0.0, 100.0);
+        ADEPT_DRAIN = b.comment("Multiplier on the magicules Tidecaller's Dominion drains each second while its toggle is on (12 a second at 1.0). 0 = no drain. The toggle switches itself off when you run dry.").defineInRange("adeptDrain", 1.0, 0.0, 100.0);
+        FOLLOWER_CASTING = b.comment("The Wavecaller Adept follower casts its skills in fights. false = it only strikes and shoots as before.").define("followerCasting", true);
+        FOLLOWER_TRUST = b.comment("Followers earn trust (gifts, high fives, fighting beside you) and gift skill copies at trust levels. false = no trust is earned and nothing is gifted.").define("followerTrust", true);
         b.pop();
 
         b.push("danmachi");
