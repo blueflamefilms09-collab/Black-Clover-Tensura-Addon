@@ -15,7 +15,7 @@ The vein glows brighter with every hit and pulses like a heartbeat. The empowere
 blood_mote, crimson_ribbon (blade trail), rune_ring, ember_red
 
 ## Better Combat
-Two-handed greatsword, reach 3.2, slow heavy slash animations from Better Combat's own list.
+Two-handed long blade, reach 3.2, slow heavy slash animations from Better Combat's own list. Shape: an original long, slender, straight single-edged blade with a clean pointed tip (owner asked for a Shinso-like but lesser blade; no Shinso sword exists in the repo, so this is original, not a copy).
 
 ## Cost and caveats
 - New asset size if wired: one low-poly mesh (tens of KB) plus a 16x16 texture, under 0.3 MB; it must be baked to the mod's item-model format before use.

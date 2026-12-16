@@ -7,13 +7,13 @@ D = {
   ("Cinder Cataclysm", "Channel 3 s with arms raised; molten meteors fall in a ring, each leaving a lava pool for a few seconds.")],
  "The orb swells and flares white as sparks stream up the shaft. Rebirth Pyre bursts as a huge phoenix silhouette of layered additive feathers with a ground shockwave that kicks ash and embers, a 4-frame hit-stop and a low choir swell. Phoenix Dive leaves drifting golden feather particles that fade to soot. Meteors have long glowing tails, white impact flashes and pulsing lava cracks.",
  "ember_mote, ember_glint (enchant shimmer), heat_veil, phoenix_feather, cinder_lick (details in ../../npc_designs/ember_archmage/v3/design.md)", "Not melee (caster staff): no weapon_attributes file needed; if swung, two-handed staff, reach 2.5."),
-"winterfang": ("Rimefang Pair", "dual-wield curved blades (one per hand)", "severance, barrier_piercing",
+"winterfang": ("Rimefang Pair", "dual-wield curved blades (one per hand); both curve FORWARD the same way with the crystal spikes on the spine", "severance, barrier_piercing",
  [("Glacier Stride", "He summons short ice platforms under and ahead of his feet (about 6 over 2 s) so he can cross air gaps, water and lava; each platform melts after 3 s."),
   ("Fang Flurry", "Six-hit alternating blade flurry; every hit frosts the target, the sixth shatters the frost for bonus damage."),
   ("Winter Howl", "A forward cone of frost shockwave that slows, freezes the ground and knocks small enemies back.")],
  "Glacier Stride: each step crystallises a hexagonal ice slab from the foot outward with a bright rim and a soft blue ground haze; slabs crack and fall as glittering shards when they expire. Fang Flurry: every slash leaves a long cyan afterimage arc and a frost glyph that blooms on the target; the sixth hit freezes time for 3 frames (hit-stop), then the frost explodes outward as spinning crystal shards with a bell-like chime. Winter Howl: a wolf-head-shaped shockwave of white mist races outward, the ground ices in a spreading star pattern, and snow motes hang in the air.",
  "rime_shard (crystal chips), frost_breath (cold mist puffs on casts), ice_mote (slow drifting glints), frost_glyph (ground sigil)", "Dual wield (right plus left hand), swing animations from Better Combat's own sword list, reach 2.4, one-handed each."),
-"hollow_star": ("Starless Orrery", "staff (two-handed caster staff)", "magic_interference, barrier_piercing",
+"hollow_star": ("Starless Orrery", "staff (two-handed caster staff); rebuilt as a true 3D version of the same design: thick faceted ring, dark void sphere, five 3D gold stars", "magic_interference, barrier_piercing",
  [("Void Eclipse", "Opens the hollow ring in front of her for 3 s; it swallows projectiles and spells that enter and fires them back at the caster at double speed."),
   ("Constellation Chain", "The five orbiting stars lock onto up to five enemies and link them with threads of light; damage dealt to one is shared with the linked others."),
   ("Starfall Requiem", "Channelled rain of star shards in a wide circle that leaves lingering star-dust pools which slow enemies.")],
@@ -30,18 +30,18 @@ D = {
   ("Sovereign Decree", "Drives the blade into the ground and draws a crimson sigil ring that roots enemies inside for 2 s."),
   ("Crimson Eclipse", "Leaping overhead slash that detonates a red crescent shockwave on landing and briefly turns the area dark red.")],
  "The vein glows brighter with every hit and pulses like a heartbeat. The empowered slash leaves a thick crimson ribbon trail and a razor-thin white edge flash. Sovereign Decree burns a spinning rune circle into the ground with rising red motes and a deep bell toll. Crimson Eclipse darkens the screen edges, a red moon-shaped shockwave rolls outward with embers, a 4-frame hit-stop and a low brass chord.",
- "blood_mote, crimson_ribbon (blade trail), rune_ring, ember_red", "Two-handed greatsword, reach 3.2, slow heavy slash animations from Better Combat's own list."),
+ "blood_mote, crimson_ribbon (blade trail), rune_ring, ember_red", "Two-handed long blade, reach 3.2, slow heavy slash animations from Better Combat's own list. Shape: an original long, slender, straight single-edged blade with a clean pointed tip (owner asked for a Shinso-like but lesser blade; no Shinso sword exists in the repo, so this is original, not a copy)."),
 "veil_empress": ("Veilbow", "bow (draw and release)", "magic_interference, barrier_piercing",
  [("Petal Volley", "Draws five homing petal arrows that curve to different targets."),
   ("Veil of Mirage", "Releases a veil that leaves a decoy afterimage while she blinks 8 blocks away; enemies target the decoy for 3 s."),
   ("Rose Tempest", "Charged shot that bursts on impact into a whirling storm of petals that cuts and blinds enemies inside.")],
  "The string is a line of light that hums as it is drawn, petals gathering at the nock. Petal Volley arrows leave soft pink-silver trails that bend in graceful arcs. Veil of Mirage pulls a translucent silk sheet around her that dissolves into drifting petals while the decoy remains shimmering. Rose Tempest explodes into a tall spiral of petals with a rose-gold glow and a chiming chord.",
- "petal_drift, silk_ribbon, light_string_glow, rose_glint", "Bow draw and release through the vanilla/Better Combat bow path."),
+ "petal_drift, silk_ribbon, light_string_glow, rose_glint", "Bow draw and release through the vanilla/Better Combat bow path. The weapon is ONLY the bow: the arrows are magic (petal-light projectiles spawned by the string as VFX), so no physical arrow is modelled."),
 }
 for k, (nm, kind, eng, abil, vfx, part, bc) in D.items():
     src = "tools/blender/gacha_ember_archmage_staff_v3.py" if k == "ember_archmage" else "tools/blender/gacha_weapons_v4.py"
     t = ("# %s - weapon of %s (design, Blender model, NOT wired)\n\n" % (nm, k)
-         + "Model: `weapon.png`, `weapon_side.png`, `weapon.glb`. Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `%s`). Original design.\n" % src
+         + "Model: `weapon.png`, `weapon_side.png`, `weapon.glb`" + (", plus `weapon_v4.png` / `weapon_v4.glb` (improved staff try, see below)" if k == "ember_archmage" else "") + ". Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `%s`). Original design.\n" % src
          + "Kind: %s. Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): %s.\n\n## Three abilities\n" % (kind, eng)
          + "\n".join("%d. **%s** - %s" % (i + 1, a, b) for i, (a, b) in enumerate(abil))
          + "\n\n## AAA (Souls-like, Elden-Ring-grade) VFX description - no VFX code yet\n%s\n\n" % vfx

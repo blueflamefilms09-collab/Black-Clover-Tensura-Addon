@@ -1,6 +1,6 @@
 # Emberwake, the Phoenix Scepter - weapon of ember_archmage (design, Blender model, NOT wired)
 
-Model: `weapon.png`, `weapon_side.png`, `weapon.glb`. Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `tools/blender/gacha_ember_archmage_staff_v3.py`). Original design.
+Model: `weapon.png`, `weapon_side.png`, `weapon.glb`, plus `weapon_v4.png` / `weapon_v4.glb` (improved staff try, see below). Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `tools/blender/gacha_ember_archmage_staff_v3.py`). Original design.
 Kind: staff (two-handed caster staff). Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): magic_interference, severance.
 
 ## Three abilities

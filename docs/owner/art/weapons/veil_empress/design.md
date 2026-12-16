@@ -15,7 +15,7 @@ The string is a line of light that hums as it is drawn, petals gathering at the 
 petal_drift, silk_ribbon, light_string_glow, rose_glint
 
 ## Better Combat
-Bow draw and release through the vanilla/Better Combat bow path.
+Bow draw and release through the vanilla/Better Combat bow path. The weapon is ONLY the bow: the arrows are magic (petal-light projectiles spawned by the string as VFX), so no physical arrow is modelled.
 
 ## Cost and caveats
 - New asset size if wired: one low-poly mesh (tens of KB) plus a 16x16 texture, under 0.3 MB; it must be baked to the mod's item-model format before use.
