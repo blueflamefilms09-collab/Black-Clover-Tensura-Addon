@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.28.0: Admin skill tools, wiki chapters on skills and evolution, Shinso System no longer flickers
+NEW (owner rule 21): `/skilltest` (permission 2): list, grant, grant_all, revoke, cooldowns, refill, mastery, check, for EVERY registered skill; game rule `nusmpAdminSkillTest` clears cooldowns and refills magicule of online operators once a second. Works on dedicated servers, covers future skills automatically. Self-test `skill.admin`, `SkillAdminRulesTest`, docs/owner/admin_skill_testing.md.
+NEW (wiki): three chapters appended at the end (43 how you get skills, 44 evolution, mastery and points, 45 admins testing skills). Honest: the old Skill Points and Skill Books are gone, so the wiki explains what replaced them.
+FIXED: the Shinso System skill was taken back and given again every 100 ticks at default settings (the sword's old grantSkill=false setting revoked it while the System gave it back). The wielder now keeps it.
+FIXED: the Wizard King skill had no description text.
+KEPT: everything else. NOT DONE: skills with no survival route (Airiel, Firebolt, Unlimited Gacha, Nen, Ki, Adaptability ...) are admin or wish only (listed in the wiki); evolution still starts the Ultimate at 0 mastery.
+COST: commands run per use; the rule is one capped pass (<= 400 skills) per operator per second.
+TESTS: SkillAdminRulesTest (4), self-test skill.admin (smoke list), WikiBookAssetsTest covers the new chapters.
+CAVEATS: not seen in a game; CI is the first compile of the admin classes.
+
 ## 6.27.0: Fenrir joins the cards; every follower speaks, has its own interaction, and shows stats to Tensura
 NEW (card): Fenrir (SUR, warrior, 9999) appended last to the follower cards; its card art was already in the mod. Until its model is approved it uses the shared SUR body.
 NEW: every follower says a summon line and a fall line in chat (own name, rarity colour; owner and players within 24 blocks; text only, no audio). Setting `followerLines` (server).

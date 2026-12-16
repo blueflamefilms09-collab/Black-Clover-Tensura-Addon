@@ -18,7 +18,7 @@ import net.minecraft.world.level.Level;
 public final class NUGameRules {
     private NUGameRules() {}
 
-    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS,
+    public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
             FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS;
     public static GameRules.Key<GameRules.IntegerValue> PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
@@ -26,6 +26,7 @@ public final class NUGameRules {
     public static void init() {
         if (ZAGRED_BOSS != null) return;
         GameRules.Category c = GameRules.Category.MISC;
+        ADMIN_SKILL_TEST = GameRules.register("nusmpAdminSkillTest", c, GameRules.BooleanValue.create(false));   // 6.28.0: true = operators get cooldowns cleared and magicule refilled each second (skill testing)
         ZAGRED_BOSS = GameRules.register("nusmpZagredBoss", c, GameRules.BooleanValue.create(false));
         KOTODAMA_BOSS_REWARD = GameRules.register("nusmpKotodamaBossReward", c, GameRules.BooleanValue.create(false));
         GRIEF_BLOCKS = GameRules.register("nusmpGriefBlocks", c, GameRules.BooleanValue.create(false));

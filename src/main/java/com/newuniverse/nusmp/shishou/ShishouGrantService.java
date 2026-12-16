@@ -42,7 +42,7 @@ public final class ShishouGrantService {
         // 6.25.0: the Teacher Ultimate (shishou) was folded into the Shinso System in 6.19.0 and is no longer handed out. The wielder gets the Shinso System (all the sword's modes are in it); a leftover Ultimate is quietly removed (it stays registered so old saves load).
         if (own != null && own.getSkill(NUSkills.SHISHOU.getId()).isPresent()) own.forgetSkill(NUSkills.SHISHOU.getId(), Component.translatableWithFallback("shishou.skill_msg.merged", "Shishou's abilities now live in the Shinso System.").withStyle(ChatFormatting.GRAY));
         if (!ShishouData.bound()) return ShishouGrant.Verdict.KEEP;
-        boolean should = ShishouGrant.shouldHave(ShishouConfig.enabled(), ShishouConfig.grantSkill(), ShishouData.get().cap().owner(), p.getUUID());
+        boolean should = ShishouGrant.shouldHave(ShishouConfig.enabled(), true, ShishouData.get().cap().owner(), p.getUUID());   // 6.28.0: the Shinso System is always the wielder's skill (the old grantSkill=false default revoked it every 100 ticks while SystemService gave it back)
         Skills skills = skillsOf(p);
         if (skills == null) return ShishouGrant.Verdict.KEEP;
         Optional<ManasSkillInstance> inst = skills.getSkill(NUSkills.SHINSO_SYSTEM.getId());
