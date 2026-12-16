@@ -90,12 +90,15 @@ def extras(kind, s):
             a.box('armorBody', [-w / 2, y, z], [w, h, d], 'h', 0, seed=10 + k, mirror=False, lift=k % 2)            # bushy tail curling up and back
         return a
     if kind == 'longhair':
-        a.box('armorHead', [-4.5, 14, 4.0], [9, 18, 2], 'h', 0, seed=2, mirror=False)
-        a.box('armorHead', [-3.5, 4, 4.5], [7, 10, 2], 'h', 0, seed=5, mirror=False, lift=-1)
-        for sx in (1, -1): a.box('armorHead', [4.0 if sx > 0 else -5.0, 18, -2], [1, 14, 5], 'h', 0, seed=8, mirror=False)
+        a.box('armorHead', [-4.5, 21, 3.9], [9, 11, 2], 'h', 0, seed=2, mirror=False)                         # back of the head, joins the skull
+        a.box('armorBody', [-4, 11, 2.3], [8, 13, 2], 'h', 0, seed=5, mirror=False, lift=-1)                  # falls over the back, hugging the body (body back is z=2)
+        a.box('armorBody', [-3, 3, 2.3], [6, 8, 2], 'h', 0, seed=7, mirror=False, lift=-1)                    # narrower tier
+        a.box('armorBody', [-2, 0, 2.3], [4, 3, 2], 'h', 0, seed=9, mirror=False, lift=-2)                    # pointed tip
         return a
     if kind == 'snout':
         a.box('armorHead', [-2, 25, -7], [4, 2, 3], 'h', 0, seed=3, mirror=False, lift=1); a.box('armorHead', [-1, 25, -8], [2, 1, 1], 'k', 0, seed=4, mirror=False)
+        a.box('armorHead', [-5, 21, -3], [10, 3, 7], 'h', 0, seed=21, mirror=False, lift=1)                          # fur ruff round the neck (body part)
+        a.box('armorBody', [-4.5, 21, -2.8], [9, 2, 1], 'h', 0, seed=22, mirror=False, lift=2)
         a = extras_add_wolf(a, s); return a
     if kind == 'disc':
         for k, r in enumerate((14, 12, 10)):
@@ -141,9 +144,7 @@ def decor(cid, s):
         px2(s, 'head', 'front', [(3, 6), (4, 6)], ('r', 2)); px2(s, 'body', 'front', [(2, 4), (5, 7)], ('r', 3))                     # rose lips, petal prints
     if cid == 'fenrir':
         s.mats['i'] = ramp('#4ad8ff'); s.mats['k'] = ramp('#2a3a58')
-        for part in ('arm_r', 'leg_r'):
-            px2(s, part, 'front', [(1, 1), (1, 2), (1, 3), (2, 7), (2, 8), (2, 9)], ('k', 1), False, True)                                    # darker fur stripes
-        px2(s, 'arm_r', 'front', [(1, 11), (2, 11)], ('k', 0), False, True)                                         # claws (dark fingertips)
+        px2(s, 'arm_r', 'front', [(1, 11), (2, 11)], ('k', 1), False, True); px2(s, 'leg_r', 'front', [(1, 11), (2, 11)], ('k', 1), False, True)                                         # claws (dark fingertips)
         px2(s, 'body', 'front', [(2, 1), (2, 2), (1, 3), (5, 1), (5, 2), (6, 3)], ('i', 3))                                          # glowing frost-lightning veins
         px2(s, 'arm_r', 'front', [(1, 5), (2, 6)], ('i', 3)); px2(s, 'body', 'front', [(0, 0), (1, 0), (6, 0), (7, 0), (0, 1), (7, 1)], ('i', 2), True)
     if cid == 'last_bulwark':
@@ -152,7 +153,7 @@ def decor(cid, s):
 CAST = [
  ('ember_archmage', lambda: female_base('ember', ramp('#c98f63'), '#d6451f', ('#8a5a10', '#f0c040'), '#efe3cf', '#a8222e', '#e8b84c', '#e8742a', slim=True, head='charlotte', lash='#5a1a10'), 'longhair', True),
  ('winterfang', lambda: male_fit('winterfang', ramp('#e8c4a8'), '#eef4fb', ('#2a6ea8', '#7fd8ff'), '#3d6aa8', '#dfeaf7', head='asta', lash='#9fb4cc'), 'wolf', False),
- ('hollow_star', lambda: female_base('hollow', ramp('#ecd2c4'), '#b9a6e8', ('#4a3a9a', '#c8b8ff'), '#2a2a5a', '#1c1c3e', '#e8d890', '#e8d890', slim=True, head='noelle', lash='#5a4a8a'), 'disc', True),
+ ('hollow_star', lambda: female_base('hollow', ramp('#ecd2c4'), '#b9a6e8', ('#4a3a9a', '#c8b8ff'), '#2a2a5a', '#1c1c3e', '#e8d890', '#e8d890', slim=True, head='noelle', lash='#5a4a8a'), None, True),
  ('last_bulwark', lambda: golem_base('#7e8794', '#6fe4ff'), None, False),
  ('crimson_sovereign', lambda: male_fit('crimson', ramp('#e6c6b4'), '#2a1a22', ('#7a1020', '#ff4a5a'), '#1c1620', '#c4203a', head='folgen', lash='#1a1018'), None, False),
  ('veil_empress', lambda: female_base('veil', ramp('#f0d4c6'), '#1c1822', ('#6a3a58', '#e88aa8'), '#e8c8d4', '#9aa4b8', '#e8e0f0', '#d87a98', slim=True, head='shizu', lash='#2a1a28'), 'longhair', True),
