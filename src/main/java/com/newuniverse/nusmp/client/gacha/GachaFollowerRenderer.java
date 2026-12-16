@@ -31,9 +31,12 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     /** card id -> approved Blockbench character (6.12.0); the card id stays the saved one, the files carry the new name. */
     private static final Map<String, String> MODEL_FILE = Map.of("tidecaller", "wavecaller");
     private final Map<String, Cube> custom = new HashMap<>();
+    private final Skin wideSkin, slimSkin;     // the approved base skins of the seven UR / SUR followers (GachaNpcLook)
 
     public GachaFollowerRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.4f);
+        wideSkin = new Skin(ctx, false);
+        slimSkin = new Skin(ctx, true);
         addLayer(new Ring<>(this));
         addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));   // 6.21.0: held weapons (the Moonblade Dancer's two swords)
         for (var en : MODEL_FILE.entrySet()) {
@@ -47,9 +50,21 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
 
     @Override
     public void render(GachaFollowerEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
-        Cube c = custom.get(e.cardInfo().id());
+        String cardId = e.cardInfo().id();
+        if (GachaNpcLook.on() && GachaNpcLook.has(cardId)) { (GachaNpcLook.slim(cardId) ? slimSkin : wideSkin).render(e, yaw, partial, pose, buffers, light); return; }
+        Cube c = custom.get(cardId);
         if (c != null) { c.render(e, yaw, partial, pose, buffers, light); return; }
         super.render(e, yaw, partial, pose, buffers, light);
+    }
+
+    /** The approved base skin of one UR / SUR follower: the vanilla player model (wide or slim arms) with the skin of its card id. */
+    private static final class Skin extends MobRenderer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
+        Skin(EntityRendererProvider.Context ctx, boolean slim) {
+            super(ctx, new PlayerModel<>(ctx.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim), 0.4f);
+            addLayer(new Ring<>(this));
+            addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));
+        }
+        @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return GachaNpcLook.texture(e.cardInfo().id()); }
     }
 
     /** One approved character: its own humanoid model and its own 128x128 texture. */
