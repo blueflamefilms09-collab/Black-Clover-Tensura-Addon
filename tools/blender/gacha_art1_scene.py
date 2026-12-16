@@ -90,8 +90,8 @@ B, M, ring = m.B, m.M, m.ring
 import bmesh
 def lathe(profile, mat, sides=8, c=(0, 0, 0), name='lathe', flat=True):
     """a solid of revolution (Blender-modelled low-poly): profile = [(radius, z)] bottom -> top, `sides` facets, flat shaded, pixel-texture material."""
-    me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []
-    for r, z in profile: rings.append([bm.verts.new((c[0] + r * math.cos(2 * math.pi * k / sides), c[1] + r * math.sin(2 * math.pi * k / sides), c[2] + z)) for k in range(sides)])
+    K = m.K; me = bpy.data.meshes.new(name); bm = bmesh.new(); rings = []; c = [v * K for v in c]
+    for r, z in profile: rings.append([bm.verts.new((c[0] + r * K * math.cos(2 * math.pi * k / sides), c[1] + r * K * math.sin(2 * math.pi * k / sides), c[2] + z * K)) for k in range(sides)])
     for a, b in zip(rings, rings[1:]):
         for k in range(sides): bm.faces.new((a[k], a[(k + 1) % sides], b[(k + 1) % sides], b[k]))
     for ring_, up in ((rings[0], False), (rings[-1], True)):
@@ -102,14 +102,14 @@ def lathe(profile, mat, sides=8, c=(0, 0, 0), name='lathe', flat=True):
 
 def tube(pts, r, mat, sides=6, name='tube', closed=False):
     """a bevelled curve through points (Blender-modelled): low `sides` for the chunky look."""
-    cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
-    for i, q in enumerate(pts): sp.points[i].co = (q[0], q[1], q[2], 1)
-    sp.use_cyclic_u = closed; cu.bevel_depth = r; cu.bevel_resolution = max(0, sides // 2 - 2); cu.use_fill_caps = True; cu.resolution_u = 2
+    K = m.K; cu = bpy.data.curves.new(name, 'CURVE'); cu.dimensions = '3D'; sp = cu.splines.new('POLY'); sp.points.add(len(pts) - 1)
+    for i, q in enumerate(pts): sp.points[i].co = (q[0] * K, q[1] * K, q[2] * K, 1)
+    sp.use_cyclic_u = closed; cu.bevel_depth = r * K; cu.bevel_resolution = max(0, sides // 2 - 2); cu.use_fill_caps = True; cu.resolution_u = 2
     ob = bpy.data.objects.new(name, cu); bpy.context.collection.objects.link(ob); ob.parent = m.ROOT_OBJ; ob.data.materials.append(mat); return ob
 
 def blade(outline, thick, mat, c=(0, 0, 0), bevel=.25, name='blade', rot=(0, 0, 0)):
     """a flat polygon (x, z points) extruded along y with a bevel: a blade / leaf / wing."""
-    me = bpy.data.meshes.new(name); bm = bmesh.new(); vs = [bm.verts.new((x, -thick / 2, z)) for x, z in outline]; f = bm.faces.new(vs); r = bmesh.ops.extrude_face_region(bm, geom=[f])
+    K = m.K; thick *= K; bevel *= K; c = [v * K for v in c]; me = bpy.data.meshes.new(name); bm = bmesh.new(); vs = [bm.verts.new((x * K, -thick / 2, z * K)) for x, z in outline]; f = bm.faces.new(vs); r = bmesh.ops.extrude_face_region(bm, geom=[f])
     vv = [e for e in r['geom'] if isinstance(e, bmesh.types.BMVert)]; bmesh.ops.translate(bm, vec=(0, thick, 0), verts=vv); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.to_mesh(me); bm.free()
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob.parent = m.ROOT_OBJ; ob.location = c; ob.rotation_euler = [math.radians(a) for a in rot]; ob.data.materials.append(mat)
     if bevel: bv = ob.modifiers.new('b', 'BEVEL'); bv.width = bevel; bv.segments = 1; bv.limit_method = 'ANGLE'
@@ -135,30 +135,30 @@ def w_stonehide():
     return dict(r=(maul, (-30, 12), .42, (20, 0, -6)), l=(shield, (14, 24), .42, (0, 0, -12)), shield_off=Vector((0, -3.5, 0)))
 
 def w_cinder():
-    """Cantor's Cinderstaff, Blender-modelled low poly (~40 px): twisted dark shaft with a gold wire spiral and glowing cracks, red grip, gold collar, FOUR curved gold claws round a big ember orb, flame crown, floating rune diamonds, hanging tassels."""
-    m.setk(1); root = R_('staff'); bk, kn, gd, rd = M('bw', '#2e262c', 'wood'), M('kn', '#1c161a', 'wood', seed=4), M('gd', '#e2b04a', 'metal'), M('rd', '#8c2a2c', 'leather')
-    cr, hot, orb, core = M('cr', '#ff7a2a', 'glow', glow=4), M('em', '#ffc040', 'glow', glow=6), M('orb', '#ff8a30', 'glow', glow=2.4), M('core', '#ffe8a0', 'glow', glow=4.5)
-    fl1, fl2, fl3 = M('fl1', '#ff7a1a', 'glow', glow=5), M('fl2', '#ffb030', 'glow', glow=7), M('fl3', '#fff0a0', 'glow', glow=10)
-    pts = [(0, 0, 0), (0.9, 0.3, 6), (-0.8, -0.3, 13), (0.8, 0.3, 20), (-0.6, -0.2, 27), (0, 0, 31)]
+    """Cantor's Cinderstaff (unique to the Cinder Sage, ~38 px): a gnarled black ROOT staff whose top forks into a ring of burnt wood with glowing ember cracks; inside the ring a living flame and three BURNING PAGES (he burns libraries); a red book hangs from the ring on a chain; embers rise."""
+    m.setk(1); root = R_('staff'); bk, kn, rd, gd = M('bw', '#2e262c', 'wood'), M('kn', '#1c161a', 'wood', seed=4), M('rd', '#8c2a2c', 'leather'), M('gd', '#e2b04a', 'metal')
+    cr, hot, pg = M('cr', '#ff7a2a', 'glow', glow=3.2), M('em', '#ffc040', 'glow', glow=4), M('page', '#e8d6a8', 'cloth')
+    f1, f2, f3 = M('f1', '#ff6a14', 'glow', glow=3.5), M('f2', '#ffa830', 'glow', glow=4.5), M('f3', '#fff0a0', 'glow', glow=6)
+    pts = [(0, 0, 0), (1.0, 0.4, 5), (-0.9, -0.4, 11), (1.1, 0.3, 17), (-0.5, -0.2, 22), (0, 0, 25)]
     tube(pts, 1.5, bk, 8, 'shaft')
-    for z, rr in ((10, 2.2), (22, 2.0)): lathe(((0, z - 1.6), (rr, z - .6), (rr, z + .6), (0, z + 1.6)), kn, 6, ((0.3 if z < 15 else -0.2), 0, 0), 'knot')
-    hel = [(2.1 * math.cos(t * .9), 2.1 * math.sin(t * .9), 4 + t * 1.45) for t in range(0, 17)]; tube(hel, .38, gd, 4, 'wire')
-    for z in (9, 17, 25): lathe(((0, z), (.9, z + .3), (.9, z + 1.0), (0, z + 1.3)), cr, 4, (1.5 if z < 20 else -1.2, -1.2, 0), 'crack')
-    lathe(((0, -2), (2.0, -1.5), (2.2, 0), (2.2, 8), (2.0, 9), (0, 9.5)), rd, 8, (0, 0, 2), 'grip'); [lathe(((1.6, 0), (2.5, .3), (2.5, .9), (1.6, 1.2)), gd, 8, (0, 0, 3 + i * 2.2), 'wrap') for i in range(3)]
-    lathe(((0, 29), (3.4, 29.3), (3.4, 31), (2.4, 32.5), (0, 32.8)), gd, 8, (0, 0, 0), 'collar')
-    for k in range(4):
-        a_ = math.radians(k * 90 + 45); path = [(math.cos(a_) * r_, math.sin(a_) * r_, 32 + z_) for r_, z_ in ((2.4, 0), (4.2, 2.2), (5.6, 5.2), (5.8, 8.6), (4.8, 11.6), (3.0, 13.8), (1.2, 15.0))]
-        tube(path, .75, gd, 6, 'claw'); gem((math.cos(a_) * 1.2, math.sin(a_) * 1.2, 47.2), .9, hot, 4, 'clawtip')
-    lathe(((0, 38), (2.2, 39.4), (4.3, 42), (4.6, 44), (4.3, 46), (2.2, 48.6), (0, 50)), orb, 8, (0, 0, 0), 'orb'); gem((0, 0, 44), 2.2, core, 6, 'orbcore')
-    lathe(((0, 48), (1.8, 48.6), (1.2, 51), (0, 54)), fl1, 6, (0, 0, 0.5), 'flame'); lathe(((0, 50), (1.0, 50.6), (0.5, 53), (0, 56)), fl2, 6, (0, 0, 0.5), 'flame'); lathe(((0, 52), (.6, 52.5), (0, 57.5)), fl3, 4, (0, 0, 0.5), 'flame')
-    for i in range(6): a_ = i * 1.05; gem((7.6 * math.cos(a_), 7.6 * math.sin(a_), 44 + math.sin(i * 2.1) * 1.5), 1.1, cr, 4, 'rune')
-    for sg in (-1, 1): tube([(0, sg * 2.4, 30), (0, sg * 3.0, 27), (0.4, sg * 3.2, 24.5)], .5, rd, 4, 'tassel')
-    for i in range(9): a_ = i * 2.4; lathe(((0, 0), (.45, .2), (0, .6)), hot, 4, (6.5 * math.cos(a_) * (.6 + i % 3 * .25), 6.5 * math.sin(a_) * (.6 + i % 3 * .25), 47 + i * 1.3), 'ember')
-    return dict(r=(root, (0, 9), 1, (8, 0, 0)))
+    for z, rr, ox in ((6, 2.4, .6), (14, 2.3, -.2), (20, 2.0, .4)): lathe(((0, z - 1.8), (rr, z - .7), (rr, z + .7), (0, z + 1.8)), kn, 6, (ox, 0, 0), 'knot')
+    for z, ox in ((4, .8), (10, -.6), (16, .9), (21, -.3)): lathe(((0, z), (.7, z + .2), (.7, z + 1.2), (0, z + 1.4)), cr, 4, (ox + (1.4 if ox > 0 else -1.4), -.9, 0), 'crack')
+    lathe(((0, -2), (2.1, -1.5), (2.2, 0), (2.2, 6), (2.0, 7), (0, 7.4)), rd, 8, (0, 0, 1), 'grip'); [lathe(((1.7, 0), (2.5, .3), (2.5, .8), (1.7, 1.1)), M('gd', '#e2b04a', 'metal'), 8, (0, 0, 2 + i * 2.2), 'wrap') for i in range(2)]
+    for sg in (-1, 1): tube([(0, 0, 21.5), (sg * 2.6, 0, 24), (sg * 5.2, 0, 27.4), (sg * 6.4, 0, 31.2)], 1.05, bk, 6, 'fork')
+    ring_pts = [(6.6 * math.cos(t * .5236 + 1.5708), 0, 31.6 + 6.6 * math.sin(t * .5236 + 1.5708)) for t in range(0, 12)]
+    ring_pts = [(x * (1 + .06 * math.sin(i * 2.7)), 0.0, z) for i, (x, _, z) in enumerate(ring_pts)]
+    tube(ring_pts, 1.15, bk, 6, 'ring', True); tube([(x * .93, -1.1, 31.6 + (z - 31.6) * .93) for x, _, z in ring_pts], .35, cr, 4, 'ringcrack', True)
+    for i in range(4): a_ = i * 1.57 + .4; lathe(((0, 0), (.9, .3), (.5, 1.6), (0, 2.2)), cr, 4, (7.0 * math.cos(a_), 0, 31.6 + 7.0 * math.sin(a_)), 'spur')
+    lathe(((0, 0), (1.6, .3), (2.3, 2), (1.3, 4.4), (0, 6.4)), f1, 6, (0, 0, 28.8), 'flame'); lathe(((0, 0), (1.0, .3), (1.5, 1.8), (.7, 3.6), (0, 5.2)), f2, 6, (0, 0, 29.6), 'flame'); lathe(((0, 0), (.6, .3), (.9, 1.4), (0, 3.2)), f3, 5, (0, 0, 30.2), 'flame')
+    for i, (x, z, rt) in enumerate(((-3.2, 34.4, 20), (3.4, 33.2, -25), (0.2, 36.6, 6))): blade([(-1.5, 0), (1.5, 0), (1.5, 3.4), (-1.5, 3.4)], .3, pg, (x, 0, z), 0, 'page', (0, rt, 0)); blade([(-1.5, 3.0), (1.5, 3.0), (1.1, 4.2), (0, 3.6), (-1.0, 4.4)], .35, hot, (x, 0, z), 0, 'pageburn', (0, rt, 0))
+    tube([(0, 0, 25), (0, 0, 24.2)], .25, gd, 4, 'chain'); tube([(0, 0, 25.0), (0, 0, 23.6)], .3, gd, 4, 'chain')
+    blade([(-1.8, 0), (1.8, 0), (1.8, 3.2), (-1.8, 3.2)], 1.4, rd, (0, 0, 20.4), .2, 'book'); blade([(-1.8, 0), (-1.5, 0), (-1.5, 3.2), (-1.8, 3.2)], 1.5, gd, (0, 0, 20.4), 0, 'bookspine'); lathe(((0, 0), (.5, .2), (0, .6)), hot, 4, (0, -.9, 22.2), 'bookgem')
+    for i in range(9): a_ = i * 2.4; lathe(((0, 0), (.4, .2), (0, .6)), hot, 4, (5.5 * math.cos(a_) * (.5 + i % 3 * .3), 0.8 * math.sin(a_), 33 + i * 1.5), 'ember')
+    return dict(r=(root, (0, 8), 1, (8, 0, 0)))
 
 def w_gale():
     """Tempest spear, Blender-modelled (~44 px): shaft with a vine spiral and leaves, white grip, gold socket and swept fins, a 14 px beveled leaf blade (two crossed) with a glowing vein, feather tassel."""
-    m.setk(1); root = R_('spear'); jd, jl, jm, gd, wh, ju = M('jd', '#3e8c6a', 'noise'), M('jl', '#a6e6bc', 'metal'), M('jm', '#d4f8e2', 'metal'), M('gd', '#e2b04a', 'metal'), M('wh', '#ece8e0', 'cloth'), M('jc', '#6ad49a', 'glow', glow=2.5)
+    m.setk(.72); root = R_('spear'); jd, jl, jm, gd, wh, ju = M('jd', '#3e8c6a', 'noise'), M('jl', '#a6e6bc', 'metal'), M('jm', '#d4f8e2', 'metal'), M('gd', '#e2b04a', 'metal'), M('wh', '#ece8e0', 'cloth'), M('jc', '#6ad49a', 'glow', glow=2.5)
     tube([(0, 0, -4), (0, 0, 30)], 1.0, jd, 8, 'shaft'); lathe(((0, 0), (1.9, .4), (1.9, 9), (0, 9.5)), wh, 8, (0, 0, 7), 'grip')
     for z in (7, 12, 17, 23): lathe(((1.5, 0), (2.4, .3), (2.4, .9), (1.5, 1.2)), gd, 8, (0, 0, z), 'ring')
     lathe(((0, 0), (1.2, .2), (1.0, 2), (0, 2.4)), gd, 6, (0, 0, -6.2), 'butt'); lathe(((0, 0), (1.9, 0.3), (1.9, 2.0), (1.0, 3.0), (0, 3.2)), gd, 8, (0, 0, 28.5), 'socket')
@@ -170,11 +170,11 @@ def w_gale():
     for t in (2, 5, 8): blade([(0, 0), (1.6, .8), (3.0, 0), (1.6, -.8)], .5, jm, (2.4 * math.cos(t * 1.1), 2.4 * math.sin(t * 1.1), 14 + t * 1.2), 0, 'leaf', (0, 0, t * 63))
     tube([(2.2, 0, 9), (2.6, 0, 5), (2.2, 0, 2)], .5, jd, 4, 'tassel')
     for i in range(3): blade([(0, 0), (.9, -1.6), (0, -3.4), (-.9, -1.6)], .3, wh, (2.2 + i * .5, 0, 3.4 - i * 1.0), 0, 'feather', (0, 0, -12 + i * 12))
-    return dict(r=(root, (0, 12), 1, (34, 0, 0)))
+    return dict(r=(root, (0, 12), .72, (34, 0, 0)))
 
 def w_aurora():
     """Tray + lantern, Blender-modelled: a lathe-turned silver tray with a gold rim, a round glass flask with aurora liquid, cork, label; a cake slice; a six-sided gold lantern with glass, candle, cap and ring handle."""
-    m.setk(1); tray = R_('tray')
+    m.setk(.6); tray = R_('tray')
     gd, sv, gl, ck = M('gd', '#e2b04a', 'metal'), M('sv', '#c8d0dc', 'metal'), M('gl', '#cfeaf0', 'noise'), M('ck', '#96693f', 'wood')
     lq, pa, fl, rb1, rb2 = M('lq', '#58e6d8', 'glow', glow=4), M('pa', '#f0e8d6', 'cloth'), M('fl', '#ffd070', 'glow', glow=9), M('rb1', '#78ffe6', 'glow', glow=3), M('rb2', '#ff90e0', 'glow', glow=3)
     lathe(((0, 0), (7.6, 0), (8.4, .8), (8.4, 1.6), (7.6, 1.2), (0, 1.0)), sv, 16, (0, 0, 0), 'tray'); lathe(((8.0, 1.0), (8.9, 1.4), (8.9, 2.2), (8.0, 2.0)), gd, 16, (0, 0, 0), 'rim')
@@ -192,34 +192,36 @@ def w_aurora():
     lathe(((0, 1), (.9, 1.2), (.9, 6), (0, 6.2)), pa, 8, (0, 0, 0), 'candle'); lathe(((0, 6), (1.2, 6.8), (.7, 8.6), (0, 9.8)), fl, 6, (0, 0, 0), 'flame')
     tube([(2.2 * math.cos(t * .5236), 0, 14.2 + 2.2 * math.sin(t * .5236)) for t in range(0, 12)], .35, gd, 4, 'handle', True)
     for i, z in enumerate((3, 5.5, 8)): tube([(3.9 * math.cos(t * .5236), 3.9 * math.sin(t * .5236), z) for t in range(0, 12)], .25, rb1 if i % 2 == 0 else rb2, 4, 'aura', True)
-    return dict(r=(tray, (0, 0), 1, (0, 0, 0)), l=(lamp, (0, 14), 1, (0, 0, 0)))
+    return dict(r=(tray, (0, 0), .6, (0, 0, 0)), l=(lamp, (0, 14), .6, (0, 0, 0)))
 
 def w_void():
     """Eclipse recurve, Blender-modelled (~28 px): a smoothly curved black limb pair (bevelled tubes in a low-poly arc) with gold vine lines, hooked gold tips, gold grip, violet light string with a glowing nock."""
-    m.setk(1); root = R_('bow'); bk, bk2, gd, vi, wh = M('bk', '#4a3a6a', 'metal'), M('bk2', '#2a1e42', 'noise'), M('gd', '#e2b04a', 'metal'), M('vi', '#c070ff', 'glow', glow=5), M('wh', '#ffffff', 'glow', glow=12)
+    m.setk(.45); root = R_('bow'); bk, bk2, gd, vi, wh = M('bk', '#4a3a6a', 'metal'), M('bk2', '#2a1e42', 'noise'), M('gd', '#e2b04a', 'metal'), M('vi', '#c070ff', 'glow', glow=5), M('wh', '#ffffff', 'glow', glow=12)
     lathe(((0, -3.6), (1.9, -3.2), (1.9, 3.2), (0, 3.6)), gd, 8, (0, 0, 0), 'grip'); tube([(0, 0.3, -6), (0, 0.3, 6)], 1.1, bk2, 6, 'riser'); gem((0, -1.6, 0), 1.0, vi, 4, 'gem')
     for sg in (1, -1):
         arc = [(0, y_, sg * z_) for z_, y_ in ((5, 0.3), (8, 0.7), (11, 1.6), (14, 3.0), (17, 4.8), (20, 7.0), (22.5, 9.4), (24, 11.4))]
         tube(arc, 1.0, bk, 6, 'limb'); tube([(-0.9, y_ + .1, z_) for _, y_, z_ in arc[1:]], .3, gd, 4, 'vine')
         tube([(0, 11.4, sg * 24), (0, 12.8, sg * 25.6), (0, 13.6, sg * 26.4)], .7, gd, 6, 'hook'); gem((0, 13.8, sg * 26.8), .9, gd, 4, 'tip')
     tube([(0, 13.8, 26.8), (0, 13.8, -26.8)], .22, vi, 4, 'string'); gem((0, 13.8, 0), .9, wh, 6, 'nock')
-    return dict(l=(root, (0, 0), 1, (0, 0, 0)))
+    return dict(l=(root, (0, 0), .45, (0, 0, 0)))
 
 def w_doll():
-    """Seraph glaive, Blender-modelled (~40 px): pearl shaft, navy grip with gold wraps, gold collar and gem, a beveled CRESCENT blade (one smooth outline) with a gold edge and notch, winged guards, ribbon, floating halo ring with stars."""
-    m.setk(1); root = R_('glaive'); pw, gd, nv, ge, sw, sw2 = M('pw', '#eeeef4', 'cloth'), M('gd', '#e8b84a', 'metal'), M('nv', '#34388c', 'cloth'), M('ge', '#78b4ff', 'glow', glow=5), M('sw', '#fafafe', 'metal'), M('sw2', '#d8dcec', 'metal')
-    tube([(0, 0, -3), (0, 0, 27)], 1.0, pw, 8, 'shaft')
-    for z in (3, 13, 21): lathe(((1.0, 0), (1.7, .3), (1.7, .9), (1.0, 1.2)), gd, 8, (0, 0, z), 'band')
-    lathe(((0, 0), (1.6, .2), (1.6, 8), (0, 8.3)), nv, 8, (0, 0, 7), 'grip'); [lathe(((1.4, 0), (2.0, .2), (2.0, .7), (1.4, .9)), gd, 8, (0, 0, 8 + i * 2.2), 'wrap') for i in range(3)]
-    lathe(((0, 0), (1.2, .2), (.8, 2.6), (0, 3.4)), gd, 6, (0, 0, -6.4), 'butt'); lathe(((0, 25), (2.2, 25.3), (2.2, 27), (1.3, 28.2), (0, 28.4)), gd, 8, (0, 0, 0), 'collar'); gem((0, -1.5, 27), .9, ge, 4, 'gem')
-    outline = [(1, 28), (3.4, 28.6), (6.4, 30.4), (8.8, 33.2), (10.4, 36.6), (10.8, 40.4), (9.6, 43.6), (8.0, 41.0), (7.6, 37.8), (6.0, 34.6), (3.6, 32.6), (1, 31.6)]
-    blade(outline, 1.4, sw, (0, 0, 0), .3, 'blade'); tube([(x_, 0, z_) for x_, z_ in outline[1:7]], .45, gd, 4, 'edge')
-    blade([(-1, 28), (-.2, 33), (-.2, 38.4), (-.9, 41.4), (-1.5, 38.2), (-1.5, 33)], 1.2, sw2, (0, 0, 0), .25, 'spearpoint'); gem((-.9, 0, 41.8), .7, gd, 4, 'tipgem')
-    for sg in (-1, 1): blade([(sg * 1.6, 26.4), (sg * 4.6, 28.2), (sg * 5.2, 30.4), (sg * 2.6, 29.4), (sg * 1.4, 28.4)], 1.0, pw if sg < 0 else sw, (0, 0, 0), .2, 'wing'); tube([(sg * 1.8, -.7, 26.6), (sg * 4.6, -.7, 28.3), (sg * 5.0, -.7, 30.0)], .3, gd, 4, 'wingtrim')
-    tube([(1, 0, 21), (1.8, 0, 17), (1.2, 0, 13), (2.0, 0, 10)], .5, nv, 4, 'ribbon')
-    tube([(5 + 7 * math.cos(t * .4488), 0, 35 + 7 * math.sin(t * .4488)) for t in range(0, 14)], .32, M('halo', '#fff0b0', 'glow', glow=2.2), 4, 'halo', True)
-    for a_ in (0.7, 2.3, 3.9, 5.5): gem((5 + 7.2 * math.cos(a_), 0, 34 + 7.2 * math.sin(a_)), .8, M('star', '#ffffff', 'glow', glow=10), 4, 'star')
-    return dict(r=(root, (0, 10), 1, (10, 0, 0)))
+    """Seraph Wing-Halberd (unique to the War-Doll Seraph, ~38 px): a pearl shaft with gold BALL JOINTS (she is a doll), navy grip, and a head made of a pearl spear point flanked by two fans of FEATHER blades (her six wings), gold quills, a gem at the collar, a floating halo ring above."""
+    m.setk(1); root = R_('glaive'); pw, gd, nv, ge, sw, sw2 = M('pw', '#eeeef4', 'cloth'), M('gd', '#e8b84a', 'metal'), M('nv', '#34388c', 'cloth'), M('ge', '#78b4ff', 'glow', glow=4), M('sw', '#fafafe', 'metal'), M('sw2', '#d4d8ea', 'metal')
+    tube([(0, 0, -3), (0, 0, 24)], 1.0, pw, 8, 'shaft')
+    for z in (9, 17): lathe(((0, z - 1.8), (1.7, z - .9), (1.9, z), (1.7, z + .9), (0, z + 1.8)), gd, 8, (0, 0, 0), 'joint')
+    lathe(((0, 0), (1.6, .2), (1.6, 6.4), (0, 6.6)), nv, 8, (0, 0, 2), 'grip'); [lathe(((1.4, 0), (2.0, .2), (2.0, .7), (1.4, .9)), gd, 8, (0, 0, 3 + i * 2.0), 'wrap') for i in range(3)]
+    lathe(((0, 0), (1.2, .2), (.8, 2.6), (0, 3.4)), gd, 6, (0, 0, -6.4), 'butt'); lathe(((0, 23), (2.4, 23.3), (2.4, 24.6), (1.4, 25.8), (0, 26.0)), gd, 8, (0, 0, 0), 'collar'); gem((0, -1.5, 24.6), .9, ge, 4, 'gem')
+    blade([(0, 25), (1.3, 27), (1.5, 32), (0, 38), (-1.5, 32), (-1.3, 27)], 1.2, sw, (0, 0, 0), .3, 'point'); tube([(0, -.7, 26), (0, -.7, 36)], .3, gd, 4, 'pointridge')
+    for sg in (-1, 1):
+        for ang, ln, w in ((22, 12.5, 2.0), (46, 10.0, 1.8), (70, 7.4, 1.6)):
+            ft = [(0, 0), (w * .9, ln * .25), (w, ln * .6), (0, ln), (-w * .5, ln * .6), (-w * .6, ln * .25)]
+            blade(ft, .9, sw if ang != 46 else sw2, (sg * 1.6, 0, 25), .2, 'feather', (0, -sg * ang, 0)); a_ = math.radians(ang)
+            tube([(sg * (1.6 + math.sin(a_) * 0.4), -.5, 25 + math.cos(a_) * .4), (sg * (1.6 + math.sin(a_) * ln * .95), -.5, 25 + math.cos(a_) * ln * .95)], .22, gd, 4, 'quill')
+    tube([(0.8, 0, 13), (1.8, 0, 9), (1.2, 0, 5), (2.0, 0, 2)], .5, nv, 4, 'ribbon')
+    tube([(5.5 * math.cos(t * .4488), 0, 40 + 5.5 * math.sin(t * .4488)) for t in range(0, 14)], .24, M('halo', '#fff0b0', 'glow', glow=1.8), 4, 'halo', True)
+    for a_ in (0.7, 2.3, 3.9, 5.5): gem((5.5 * math.cos(a_), 0, 40 + 5.5 * math.sin(a_)), .6, M('star', '#ffffff', 'glow', glow=6), 4, 'star')
+    return dict(r=(root, (0, 8), 1, (10, 0, 0)))
 
 def w_clock(hour=10, minute=10):
     m.setk(.8); root = R_('clockshield'); gd, br, dk, cr, am, ink = M('gd', '#e0b04a', 'metal'), M('br', '#a8743a', 'metal'), M('dk', '#2c2420', 'noise'), M('cr', '#ece0bc', 'cloth'), M('am', '#ffb040', 'glow', glow=5), M('ink', '#1c1612', 'noise')
@@ -239,17 +241,31 @@ def w_clock(hour=10, minute=10):
     return dict(l=(root, (0, 0), .8, (0, 0, 0)), shield_off=Vector((0, -3, 0)))
 
 def w_dawn():
-    """Sunbrand, Blender-modelled (~28 px): a beveled broadsword (tapered blade with a glowing fuller and gold edges), swept sun-wing guard with a gem, wrapped grip, sun-disc pommel. Held like a Minecraft sword: flat of the blade to the SIDE, pointing forward-up."""
-    m.setk(1); root = R_('sunbrand'); st, ed, gd, gd2, gm, gr = M('bl', '#fff4d8', 'metal'), M('ed', '#fff8d0', 'glow', glow=4), M('gd', '#f0c450', 'metal'), M('g2', '#b08838', 'metal'), M('gm', '#ffb040', 'glow', glow=7), M('gr', '#6a4430', 'leather')
-    lathe(((0, 0), (1.3, .2), (1.3, 6), (0, 6.2)), gr, 8, (0, 0, 0), 'grip'); [lathe(((1.2, 0), (1.8, .2), (1.8, .7), (1.2, .9)), gd2, 8, (0, 0, .8 + i * 1.8), 'wrap') for i in range(3)]
-    lathe(((0, -2.6), (1.9, -2.2), (2.3, -.8), (1.9, .4), (0, .8)), gd, 8, (0, 0, 0), 'pommel'); gem((0, -2.0, -1.0), .7, gm, 4, 'pgem')
-    blade([(-7, 7.2), (-5.4, 8.2), (-2.4, 8.8), (2.4, 8.8), (5.4, 8.2), (7, 7.2), (5.8, 9.4), (3.0, 10.0), (-3.0, 10.0), (-5.8, 9.4)], 1.6, gd, (0, 0, 0), .3, 'guard')
-    for sg in (-1, 1): blade([(sg * 6.6, 8.6), (sg * 9.4, 10.4), (sg * 11.0, 13.2), (sg * 8.6, 11.6), (sg * 6.0, 9.8)], 1.0, gd2, (0, 0, 0), .2, 'wing')
-    gem((0, -1.4, 8.6), 1.2, gm, 6, 'gem'); lathe(((0, 6.4), (2.0, 6.6), (2.0, 7.6), (0, 7.8)), gd2, 8, (0, 0, 0), 'guardbase')
-    blade([(-2.4, 10), (2.4, 10), (2.4, 24), (1.8, 27.2), (0.9, 28.6), (0, 29.6), (-0.9, 28.6), (-1.8, 27.2), (-2.4, 24)], 1.6, st, (0, 0, 0), .35, 'blade')
-    blade([(-.5, 11), (.5, 11), (.5, 25), (0, 27.4), (-.5, 25)], 1.9, ed, (0, 0, 0), 0, 'fuller')
-    for sg in (-1, 1): tube([(sg * 2.3, 0, 10.2), (sg * 2.3, 0, 24)], .35, gd, 4, 'edge')
-    return dict(r=(root, (0, 3), 1, (28, 0, 90, 'ZXY')))
+    """Sunbrand: its OWN design, built with the Shishou sword as the quality reference (layered parts, real proportions, glow inlays, ornate guard, wrapped grip, jewelled pommel) but NOT a copy: a swelling leaf blade with ONE wide glowing sun-groove and gold etched rays at the ricasso, a flat SUN-DISC crossguard ringed by 12 rays with short flame-leaf quillons, a leather grip with gold rings, a sun-gem pommel. ~34 px designed, scaled to ~24 px. Held like a Minecraft sword: flat side to the side."""
+    m.setk(.7); root = R_('sunbrand'); st, st2, gd, gd2, gm, lt, gv = M('bl', '#d2dae4', 'metal'), M('bl2', '#f0f4fa', 'metal'), M('gd', '#f0c450', 'metal'), M('g2', '#b08838', 'metal'), M('gm', '#ffd050', 'glow', glow=5), M('lt', '#6a4430', 'leather'), M('gv', '#ffb040', 'glow', glow=4.5)
+    lathe(((0, 0), (1.5, .2), (1.5, 7.4), (0, 7.6)), lt, 8, (0, 0, 0), 'grip')
+    for z in (.2, 3.6, 7.0): lathe(((1.4, 0), (2.1, .2), (2.1, .8), (1.4, 1.0)), gd2, 8, (0, 0, z), 'ring')
+    lathe(((0, -3.0), (1.4, -2.8), (2.2, -1.6), (2.0, -.2), (0, .4)), gd, 8, (0, 0, 0), 'pommel'); gem((0, -1.9, -1.4), .9, gm, 6, 'pgem')
+    for sg in (-1, 1): tube([(sg * 1.6, 0, 7.6), (sg * 2.4, 0, 8.4)], .4, gd2, 4, 'collar')
+    center = 10.4
+    disc = lathe(((0, -.5), (3.4, -.5), (3.4, .5), (0, .5)), gd, 12, (0, 0, 0), 'sundisc'); disc.rotation_euler = (math.radians(90), 0, 0); disc.location = (0, 0, center * .7)
+    disc2 = lathe(((0, -.7), (2.2, -.7), (2.2, .7), (0, .7)), gd2, 12, (0, 0, 0), 'sundisc2'); disc2.rotation_euler = (math.radians(90), 0, 0); disc2.location = (0, -.2 * .7, center * .7)
+    for k in range(12): a_ = k * math.pi / 6; blade([(-.9, 0), (.9, 0), (0, 3.0)], .9, gd, (0, 0, center), .12, 'ray', (0, 0, 0)); ob = bpy.context.view_layer.objects  # placeholder, positioned below
+    for o in [o for o in bpy.data.objects if o.name.startswith('ray')]: bpy.data.objects.remove(o)
+    for k in range(12):
+        a_ = k * 30
+        rr = blade([(-.9, 0), (.9, 0), (0, 3.0)], .9, gd, (0, 0, 0), .12, 'ray'); ang = math.radians(a_)
+        rr.rotation_euler = (0, -ang, 0); rr.location = (3.2 * math.sin(ang) * .7, 0, (center + 3.2 * math.cos(ang)) * .7)
+    gem((0, -1.1, center), 1.5, gm, 6, 'gem')
+    for sg in (-1, 1):
+        blade([(sg * 3.2, center - .8), (sg * 6.4, center - 1.2), (sg * 9.0, center + .6), (sg * 10.4, center + 2.8), (sg * 8.2, center + 1.8), (sg * 5.8, center + 1.0), (sg * 3.2, center + .8)], 1.6, gd, (0, 0, 0), .25, 'quillon')
+        gem((sg * 9.4, -.8, center + 2.0), .7, gv, 4, 'quillgem')
+    blade([(-2.2, 13.6), (2.2, 13.6), (2.2, 14.8), (-2.2, 14.8)], 1.8, gd2, (0, 0, 0), .15, 'ricasso')
+    blade([(-2.6, 14.8), (2.6, 14.8), (3.3, 19), (3.1, 26), (2.2, 30), (0, 34), (-2.2, 30), (-3.1, 26), (-3.3, 19)], 1.6, st, (0, 0, 0), .3, 'blade')
+    blade([(-1.9, 15.2), (1.9, 15.2), (2.4, 19), (2.2, 26), (1.4, 29.6), (0, 32.4), (-1.4, 29.6), (-2.2, 26), (-2.4, 19)], 1.9, st2, (0, 0, 0), .15, 'bevel')
+    blade([(-.75, 16.4), (.75, 16.4), (1.1, 21), (.8, 27), (0, 30), (-.8, 27), (-1.1, 21)], 2.1, gv, (0, 0, 0), 0, 'groove')
+    for sg in (-1, 1): blade([(sg * 1.0, 14.9), (sg * 2.4, 14.9), (sg * 1.7, 16.9)], 1.8, gd, (0, 0, 0), 0, 'etch'); blade([(sg * 2.7, 15.4), (sg * 3.2, 17.4), (sg * 2.5, 17.2)], 1.8, gd, (0, 0, 0), 0, 'etch2')
+    return dict(r=(root, (0, 3.5), .7, (28, 0, 90, 'ZXY')))
 
 POSES = {  # arm = (forward pitch, outward roll)
  'stonehide': dict(f=w_stonehide, r=(25, 8), l=(55, 0)), 'cinder_sage': dict(f=w_cinder, r=(22, 6), l=(8, 0)), 'gale_lancer': dict(f=w_gale, r=(42, 4), l=(14, 0)),
