@@ -23,3 +23,19 @@ Card: porcelain combat doll, ball joints, white-and-gold armour, short silver ha
 - Blockbench shows white faces at about 78 percent brightness, so whites render light grey.
 - Side effect: `A.skin` writes `src/main/resources/assets/anime_multiverse/textures/entity/gacha/war_doll.png` (new file, my id, uncommitted).
 - Not wired into the mod; owner approval first (rule 18).
+
+---
+# ART-1 redo (v3) - owner feedback: wings perfect, halo good; weapon and armour not good: redo both
+Files: `tools/blockbench/gacha_new/war_doll_v3.py` -> `tools/blockbench/gacha/war_doll_v3.bbmodel`; glaive `tools/blender/gacha_war_doll_art1.py` -> `prop_blender.png` + `tools/blender/out/gacha_war_doll_art1.glb`. Previews `art1_{front,three,back}_{armour,nude}.png`, `art1_overview.png`. v1/v2 untouched.
+- KEPT (unchanged, the v1 builders `wing()` / `halo()` from war_doll.py are called as-is): six layered wings and the tilted halo with sparkles; they stay in the nude render too (they are part of the doll, not armour).
+- REPLACED armour (Iron's-style layered shells instead of bulky white blocks): sculpted cuirass (gold sternum seam, gem), separate gorget and back plate, navy waist + gold belt, three overlapping porcelain faulds, ragged navy skirt with gold stars (back + sides), plated thigh/greaves with gold front ridge, ball-joint gold knees/elbows/shoulders (rotated diamond cubes = the doll joints), three stacked petal pauldrons, gauntlets with four open fingers, sabatons with gold toe + spur, silver bob (side + back curtains), gold tiara with gem and two small wings.
+- Human: real player skin (porcelain, silver fringe, blue Minecraft-style eyes), player cubes, real knee bend (thigh + shin bones).
+- Signature pose (card): FLOATING mid-air, body tilted back 10 deg and lifted off the ground, right knee drawn up, right hand open, left hand on the long glaive that runs diagonally down to the viewer's right.
+- REPLACED weapon: the old thin diagonal staff is now the Seraph Glaive: pearl shaft with gold bands and navy grip, winged guard, large swept crescent blade with gold inlay + blue gem, navy ribbon, floating halo ring (Blender mesh; cube version in the model).
+
+## Weapon: SERAPH GLAIVE "Halo's Edge"
+1. **Halo Sweep** - a wide horizontal slash that leaves a ring of light; enemies inside are pushed out and briefly stunned.
+2. **Wings of Judgement** - spreads the six wings, each feather flicks a homing light shard to nearby enemies.
+3. **Descent** - hovers up, then dives blade-first, pinning the target and bursting into a cross of light.
+VFX (description only): idle - the halo drifts around the blade, feathers fall and dissolve into gold motes; Halo Sweep - the crescent leaves a long gold-white arc that lingers and fades like a stained-glass ray; Wings - feather shards trace curved paths with soft bell tones; Descent - a bright vertical light column, a cross-shaped impact flare, and falling feathers with slow-motion hit-stop.
+Honest limits: script-written .bbmodel (rule-15 fallback); the front render crops the long glaive tip at the frame edge (three-quarter view shows it whole); the blade polygon in Blender is a simple crescent, not a sculpted one.
