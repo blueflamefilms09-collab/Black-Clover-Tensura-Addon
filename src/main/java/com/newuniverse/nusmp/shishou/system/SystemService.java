@@ -385,6 +385,7 @@ public final class SystemService {
         SCENES.remove(id);
         SystemLadyService.forget(id);
         SystemCast.forget(id);
+        com.newuniverse.nusmp.shishou.SwordModes.forget(id);
     }
 
     /** For the self-test: the number of live scenes. */

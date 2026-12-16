@@ -78,6 +78,13 @@ public final class ShishouGrantService {
         return m == null ? null : ShishouModes.current(m, stored(inst, mode), level, learned);
     }
 
+    /** 7.x: the sword item's right click casts the picked mode for the wielder: the same routing as the skill key (needs the Shinso System skill, which every wielder has). */
+    public static void pressFromSword(ServerPlayer p, int modeIndex) {
+        Skills sk = skillsOf(p);
+        if (sk == null) return;
+        sk.getSkill(NUSkills.SHINSO_SYSTEM.getId()).ifPresent(inst -> press(p, inst, modeIndex));
+    }
+
     /** One press of the skill key in {@code modeIndex}. Server side only; the caller is the skill's {@code onPressed}. */
     public static void press(ServerPlayer p, ManasSkillInstance inst, int modeIndex) {
         ShishouModes.Mode m = ShishouModes.byIndex(modeIndex);
