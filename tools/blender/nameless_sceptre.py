@@ -21,34 +21,12 @@ def build(out):
     void = bl.mat("void", rgb(10, 8, 18), rough=0.9, bevel=0.0)
     red = bl.mat("red", rgb(240, 58, 74), emit=rgb(255, 60, 80), strength=2.2, bevel=0.0)
     vio = bl.mat("violet", rgb(170, 90, 255), metallic=0.2, rough=0.1, emit=rgb(170, 90, 255), strength=1.6, bevel=0.2)
-    # square shaft (y up), bone-wrapped grip, gold rings
-    box("shaft", -3.5, 0, -3.5, 3.5, 170, 3.5, iron)
-    box("grip", -4.3, 60, -4.3, 4.3, 100, 4.3, bone_d, "grip")
-    for i, y in enumerate((20, 56, 104, 140)):
-        box("ring%d" % i, -5.2, y, -5.2, 5.2, y + 5, 5.2, gold, "rings")
-    box("foot", -4.6, -10, -4.6, 4.6, 0, 4.6, gold, "foot")
-    box("collar", -7, 168, -7, 7, 178, 7, gold, "collar")
-    # blocky skull head: cranium, brow, eye sockets with red eyes, nose, teeth, jaw
-    box("cranium", -13, 188, -12, 13, 214, 12, bone, "skull")
-    box("jaw", -10, 178, -10, 10, 188, 9, bone_d, "skull")
-    box("brow", -13.6, 203, -13.4, 13.6, 207, -10.4, bone_d, "skull")
-    box("socket_l", 3.5, 194, -12.6, 10.5, 203, -11.2, void, "face"); box("socket_r", -10.5, 194, -12.6, -3.5, 203, -11.2, void, "face")
-    box("eye_l", 5, 196, -13, 9, 201, -12.4, red, "eyes"); box("eye_r", -9, 196, -13, -5, 201, -12.4, red, "eyes")
-    box("nose", -1.8, 191, -12.6, 1.8, 195.5, -11.4, void, "face")
-    box("teeth", -8, 180, -10.6, 8, 186, -9.6, bone, "teeth")
-    # stepped horns curving out and up (4 steps each side) and a crown spike
-    for s, nm in ((1, "l"), (-1, "r")):
-        pts = [(13, 204), (17, 207), (20.5, 212), (23, 219), (24, 227)]
-        for i, (x, y) in enumerate(pts):
-            x0, x1 = (x - 3.2, x + 3.2) if s > 0 else (-x - 3.2, -x + 3.2)
-            box("horn_%s%d" % (nm, i), x0, y, -4 + i * 0.3, x1, y + 7.5, 3 - i * 0.2, bone, "horns")
-    box("crown_band", -14, 211, -13, 14, 215, 13, gold, "crown")
-    for i, (x, z, h) in enumerate(((0, -12, 12), (-8, -12, 8), (8, -12, 8), (0, 12, 9), (-13, 0, 8), (13, 0, 8))):
-        box("crown_sp%d" % i, x - 2, 217, z - 2, x + 2, 217 + h, z + 2, gold, "crown")
-    # hovering cut gem above the head (not touching) held by four thin bone prongs
-    bl.gem("gem", 9, vio, center=(0, 245, 0), depth=1.2, crown=0.5, sides=4, axis="y", part="gem")
-    for i, (x, z) in enumerate(((7, 7), (-7, 7), (7, -7), (-7, -7))):
-        box("prong%d" % i, x - 1.2, 217, z - 1.2, x + 1.2, 236, z + 1.2, bone_d, "prongs")
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "blockbench", "nameless"))
+    import sceptre_spec as sp                                               # one box list shared with the Blockbench preview
+    M = dict(iron=iron, bone=bone, bone_d=bone_d, tooth=bone, gold=gold, void=void, red=red, violet=vio)
+    for n, part, m, (x0, y0, z0), (x1, y1, z1) in sp.boxes():
+        box(n, x0, y0, z0, x1, y1, z1, M[m], part)
+    bl.gem("gem", sp.GEM["r"], vio, center=sp.GEM["center"], depth=1.2, crown=0.5, sides=4, axis="y", part="gem")
     hdr = os.path.join(tempfile.gettempdir(), "nameless_sceptre_header.txt")
     with open(hdr, "w") as fh:                                              # place on the sprite, grip share (hand at the bone-wrapped grip), glow pulse
         fh.write("place 0.00000 0.00000 45.000 0.008000 0.000\ngrip 0.310\nglow FFFFFF 0.14 0.45 1.0\n")
