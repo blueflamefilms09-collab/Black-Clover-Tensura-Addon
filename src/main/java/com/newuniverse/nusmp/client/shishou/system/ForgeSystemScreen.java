@@ -192,10 +192,11 @@ public class ForgeSystemScreen extends SystemScreen {
             if (hot) { hoverNode = i; tip[0] = n.english; tip[1] = n.blurb; tip[2] = own ? "owned" : n.cost + " Evolution points" + (can(n) ? "  (click to buy)" : ""); }
             if (own) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0x1E8CA8, 0.55f));
             else if (can(n)) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0xEFE589, hot ? 0.28f : 0.14f));
-            small(g, shortName(n.english), px + 29.5, py + 23, own ? 0xFFA8F0D0 : WHITE, 0.75f, 54);
+            small(g, shortName(n.english), px + 29.5, py + 23, own ? 0xFFA8F0D0 : WHITE, shortName(n.english).length() > 6 ? 0.62f : 0.75f, 58);
             small(g, own ? "owned" : String.valueOf(n.cost), px + 29.5, py + 40, own ? CYAN : GOLD, 0.75f, 54);
         }
-        small(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Click a skill to buy it. Casts are on the skill wheel and on the Casts tab.", 385, 458, GREY, 0.8f, 600);
+        g.fill(sx(110), sy(446), sx(660), sy(470), argb(0x050A1C, 0.85f));
+        small(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Click a skill to buy it. Casts are on the skill wheel and on the Casts tab.", 385, 458, WHITE, 0.8f, 600);
     }
 
     private void evolve(GuiGraphics g, int mx, int my) {
@@ -238,8 +239,9 @@ public class ForgeSystemScreen extends SystemScreen {
         }
         centred(g, "Consolidation", 384, 190, GOLD, 170);
         if (v.stage() >= SystemState.STAGE_LADY) {
-            small(g, "She names the skills you", 384, 224, GREY, 0.75f, 170);
-            small(g, "hardly use, and asks first.", 384, 240, GREY, 0.75f, 170);
+            small(g, "She names the skills", 384, 216, GREY, 0.7f, 150);
+            small(g, "you hardly use, and", 384, 232, GREY, 0.7f, 150);
+            small(g, "asks before she acts.", 384, 248, GREY, 0.7f, 150);
         } else small(g, "Needs the System Lady.", 384, 232, GREY, 0.8f, 170);
         centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
     }
@@ -267,7 +269,7 @@ public class ForgeSystemScreen extends SystemScreen {
             text(g, c.cost + " Authority", 598, ys[i] + 20.5, own ? GOLD : GREY, true, 170);
             g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(ys[i] + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
         }
-        centred(g, "Cast from the skill wheel (the last modes). Authority is her fuel. " + (cs.length > ys.length ? cs[cs.length - 1].english + " too." : ""), 385, 451, GREY, 600);
+        small(g, "Cast from the skill wheel (the last modes). Authority is her fuel.", 385, 451, GREY, 0.8f, 520);
     }
 
     private void record(GuiGraphics g, int mx, int my) {
