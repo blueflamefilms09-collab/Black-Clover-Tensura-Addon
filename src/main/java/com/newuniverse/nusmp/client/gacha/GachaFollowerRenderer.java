@@ -62,6 +62,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
         Skin(EntityRendererProvider.Context ctx, boolean slim) {
             super(ctx, new PlayerModel<>(ctx.bakeLayer(slim ? ModelLayers.PLAYER_SLIM : ModelLayers.PLAYER), slim), 0.4f);
             addLayer(new Ring<>(this));
+            addLayer(new Parts(this));
             addLayer(new net.minecraft.client.renderer.entity.layers.ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));
         }
         @Override public ResourceLocation getTextureLocation(GachaFollowerEntity e) { return GachaNpcLook.texture(e.cardInfo().id()); }
@@ -85,6 +86,23 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
         if (c.id().equals("moonblade")) return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/moonblade_dancer.png");      // 6.20.0: his own skin (original look, new two-layer hair)
         int r = Math.max(0, Math.min(4, c.rarity().ordinal() - 3));
         return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/" + RAR[r] + "_" + Math.max(0, Math.min(4, c.role())) + ".png");
+    }
+
+    /** The 3D body parts (ears, tail, buns, braid, ruff) on the head and body of a skinned follower. */
+    private static final class Parts extends RenderLayer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
+        Parts(RenderLayerParent<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> parent) { super(parent); }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, GachaFollowerEntity e, float limb, float limbAmt, float partial, float age, float headYaw, float headPitch) {
+            if (e.isInvisible()) return;
+            var p = GachaBodyParts.get(e.cardInfo().id());
+            if (p.tex() == null) return;
+            VertexConsumer vc = buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(p.tex()));
+            int ov = OverlayTexture.NO_OVERLAY;
+            var m = getParentModel();
+            if (p.head() != null) { pose.pushPose(); m.head.translateAndRotate(pose); p.head().render(pose, vc, light, ov); pose.popPose(); }
+            if (p.body() != null) { pose.pushPose(); m.body.translateAndRotate(pose); p.body().render(pose, vc, light, ov); pose.popPose(); }
+        }
     }
 
     private static final class Ring<M extends EntityModel<GachaFollowerEntity>> extends RenderLayer<GachaFollowerEntity, M> {

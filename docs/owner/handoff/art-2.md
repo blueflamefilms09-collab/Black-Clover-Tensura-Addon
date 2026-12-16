@@ -18,3 +18,8 @@ Tools: bpy 5.3.1 installed via pip; web Blockbench headless works (`gacha_shot.j
 - Cost: no extra draw cost (same player model, one texture lookup); +7 PNG of 64x64 (about 30 KB total).
 - NOT yet wired (separate phases): 3D body parts (wolf ears/tails/snout, buns/hair, Winterfang braid) need the mod's playermodel extras for followers; armour (GeckoLib items + NPC armour slots); the Blender weapons (glb baked to item models, WeaponEngravings, Better Combat attributes); the Blender tails.
 - Not seen in a game; compiled only in CI.
+
+## WIRING phase 2: 3D body parts (`[smoke-only]`)
+NEW: `client/gacha/GachaBodyParts` (reads `gacha_parts/<id>.geo.json`, bakes once, client only) and a `Parts` layer in `GachaFollowerRenderer.Skin` that draws the parts through the follower's head and body transforms (ears, wolf tail, buns, braid, Fenrir snout/ruff). Files: `assets/anime_multiverse/gacha_parts/<id>.geo.json` and `textures/entity/gacha/<id>_parts.png` for ember_archmage, winterfang, crimson_sovereign, veil_empress, fenrir (hollow_star and last_bulwark have none). Behind `visual.gachaNpcSkins` (off = old look, no parts). Test: `GachaBodyPartsFilesTest`.
+Worst case: 19 cubes (~114 quads) per follower in view, at most 4 followers per player, no packets, nothing server side.
+Caveats: not seen in a running game; tail sway is not animated yet (parts follow walk and head turn only). Tails are the approved cube tails from the skin kit, not the Blender tail meshes.
