@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.26.1: lang source file carries the Shinso merge texts
+FIXED: CI test ShishouUpdate21Test failed because `shishou.skill_msg.merged` (and the reworded `granted`) were only in the merged en_us.json, not in the source `tools/lang/shishou_skill.json`. Both are now there. No gameplay change; 6.24.1, 6.25.0 and 6.26.0 had no release because of this.
+
 ## 6.26.0: Card followers (Moonblade Dancer, ...) are real Tensura subordinates
 REPLACED: the follower entity now extends Tensura's humanoid subordinate (tamed to you, right-click cycles follow/wander/stay, sneak + right-click opens the Tensura equipment screen, the Moonblade pair shows as held items). Old high-five on sneak is replaced by that screen.
 KEPT: summon/recall, Gacha UI orders, trust gifts, casting, followers unsaved. Details: docs/owner/moonblade_subordinate.md
