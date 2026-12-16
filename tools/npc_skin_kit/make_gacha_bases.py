@@ -53,18 +53,18 @@ def male_fit(name, skin, hair, eyes, box, trim, head='asta', lash='#3a3a48', sli
     paint_head(s, head, eyes[0], eyes[1], lash, shadow='#b4b6c6')
     rows = [R('s', 's' * 8, 's' * 8) for _ in range(10)] + [R('b', 'b' * 8, 'b' * 8), R('a', 'a' * 8, 'a' * 8)]
     s.strip('body', rows, seed=3, folds=.1); s.cap('body', 'top', ['ssssssss'] * 4); s.cap('body', 'bottom', ['bbbbbbbb'] * 4)
-    # six-pack, painted pixel by pixel on the body front (8 x 12), HIGH CONTRAST so it reads at game size: dark sternum groove, two pecs with a shadow line under them, 2x3 bright ab blocks with dark gaps, dark obliques
-    for y in range(0, 10):
-        for x in (3, 4): s.px('body', 'front', x, y, ('s', 0))                                  # sternum groove
-    for y in (1, 2):
-        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 4))                            # pecs (bright)
-    for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, 3, ('s', 0))                          # shadow line under the pecs
+    # six-pack like the owner's reference (soft, two-tone shading, not a ladder): rounded pecs with a shadow line under them, a thin centre line, 2 x 3 ab blocks one step lighter with 1px darker gaps, faint obliques and a hip V
+    for y in (0, 1, 2):
+        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 3))                            # pecs (one step lighter)
+    for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, 3, ('s', 1))                          # shadow line under the pecs
     for y in (4, 6, 8):
-        for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, y, ('s', 4))                      # ab blocks, upper edge lit
-    for y in (5, 7, 9):
-        for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, y, ('s', 1))                      # gaps between the blocks
-    for y in range(4, 10):
-        for x in (0, 7): s.px('body', 'front', x, y, ('s', 0))                                  # obliques
+        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 3))                            # ab blocks
+    for y in (5, 7):
+        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 1))                            # gaps
+    for y in (6, 7):
+        for x in (0, 7): s.px('body', 'front', x, y, ('s', 1))                                  # obliques (faint)
+    for x in (0, 1, 6, 7): s.px('body', 'front', x, 9, ('s', 1))                                # hip V lines
+    for x in (2, 5): s.px('body', 'front', x, 9, ('s', 1))
     aw = 3 if slim else 4
     s.strip('arm_r', ['|'.join(['s' * 4, 's' * aw, 's' * 4, 's' * aw])] * 12, seed=5, folds=.1); s.cap('arm_r', 'top', ['s' * aw] * 4); s.cap('arm_r', 'bottom', ['s' * aw] * 4)
     s.strip('leg_r', ['|'.join(['b' * 4] * 4) if i < 5 else '|'.join(['s' * 4] * 4) for i in range(12)], seed=6, folds=.1); s.cap('leg_r', 'top', ['bbbb'] * 4); s.cap('leg_r', 'bottom', ['ssss'] * 4)
@@ -86,15 +86,18 @@ def golem_base(skin_mid, glow):
     for x, y in ((0, 0), (1, 0), (0, 1), (2, 1)): s.px('arm_r', 'front', x, y, ('m', 2)); s.px('arm_r', 'top', x, y, ('m', 2))   # moss on the shoulder (right arm only = asymmetry)
     return s
 
+def wolf_ears(a, inner='i', seed=0):
+    """two upright triangular wolf ears: a 5x7x2 plate whose front/back faces are cut to a pointed triangle with a dark tip and a pale inner, tilted outward 10 degrees."""
+    F = ['..m..', '.mhm.', '.mim.', 'mhihm', 'mhihm', 'mhihm', 'mmmmm']
+    for sx in (1, -1):
+        fr = F if sx > 0 else [r[::-1] for r in F]; bk = [r.replace(inner, 'h').replace('m', 'h') if k in (0,) else r.replace(inner, 'h') for k, r in enumerate(fr)]
+        x = 0.0 if sx > 0 else -5.0
+        a.box('armorHead', [x, 31.5, -1.0], [5, 7, 2], {'front': fr, 'back': bk, 'left': ['hh'] * 7, 'right': ['hh'] * 7, 'top': ['hhhhh'] * 2, 'bottom': ['hhhhh'] * 2}, 0, [0, 0, -10 * sx], [x + 2.5, 31.5, 0], seed=seed + sx, mirror=False, lift=1)
 def extras(kind, s):
     """non-armour 3D body parts as x_ kit bones (ears, tails, snout, long hair, disc). Returns the Armour (kit=True) or None."""
-    a = Armour({'h': s.mats['h'], 'a': s.mats.get('a', s.mats['h']), 'r': ramp('#d87a98'), 'i': ramp('#8fd0f0'), 'k': ramp('#2a2f3a'), 'w': ramp('#eef4fb'), 'g': ramp('#e8b84c'), 'v': ramp('#6a4fc0')}, 128)
+    a = Armour({'h': s.mats['h'], 'a': s.mats.get('a', s.mats['h']), 'r': ramp('#d87a98'), 'i': ramp('#e89aa8'), 'm': ramp('#6f86a6'), 'k': ramp('#2a2f3a'), 'w': ramp('#eef4fb'), 'g': ramp('#e8b84c'), 'v': ramp('#6a4fc0')}, 128)
     if kind == 'wolf':
-        for sx in (1, -1):
-            x = 1.5 if sx > 0 else -4.5
-            a.box('armorHead', [x, 32, 0], [3, 3, 2], 'h', 0, seed=3, mirror=False)                       # ear base
-            a.box('armorHead', [x + (.5 if sx > 0 else .5), 35, .3], [2, 3, 1], 'h', 0, seed=4, mirror=False, lift=1)   # narrowing tip
-            a.box('armorHead', [x + 1, 37, .5], [1, 2, 1], 'i', 0, seed=5, mirror=False, lift=2)
+        wolf_ears(a, seed=3)
         for k, (w, y, z, ang) in enumerate(((4, 10, 2, 0), (5, 10.0, 4, 12), (6, 10.8, 6.2, 22), (7, 12.0, 8.2, 32), (6, 13.6, 10.0, 42), (5, 15.4, 11.4, 52), (4, 17.4, 12.4, 62))):    # bushy tail: segments overlap and curl upward (rotated about x)
             a.box('armorBody', [-w / 2, y, z], [w, w, 3], 'w' if k == 6 else 'h', 0, [ang, 0, 0], [0, y + w / 2, z + 1.5], seed=30 + k, mirror=False, lift=1 if k % 2 else 0)
         for k, (x, y, z) in enumerate(((-2, 11, 5), (2, 12.5, 8), (-2, 13.8, 10.8), (2, 15.2, 13.2))):                       # fur tufts on the sides of the tail
@@ -102,11 +105,11 @@ def extras(kind, s):
         for k, (x, z, w, d) in enumerate(((-4, -1, 3, 3), (1, -1.5, 3, 3), (-1.5, 2.5, 3, 3), (-5, 2, 2, 3), (3, 2, 2, 3))):  # swept-back mane wedges on the crown
             a.box('armorHead', [x, 32, z], [w, 3 + k % 2, d], 'h', 0, seed=50 + k, mirror=False, lift=1)
         return a
-    if kind == 'swept':                  # Crimson Sovereign: swept-back hair wedges (black, crimson tips) on the crown and back
-        for k, (x, z, w, d, h) in enumerate(((-4, -3, 3, 3, 2), (-1, -3.5, 3, 3, 3), (2, -3, 3, 3, 2), (-4.5, 0.5, 3, 3, 3), (1.5, 0.5, 3, 3, 3), (-1.5, 3.2, 3, 3, 3), (-5, 3.5, 2, 3, 2), (3, 3.5, 2, 3, 2))):
-            a.box('armorHead', [x, 32, z], [w, h, d], 'h', 0, seed=60 + k, mirror=False, lift=1 + (k % 2))
-        for k, (x, z) in enumerate(((-2.5, 4.2), (0.5, 4.4))): a.box('armorHead', [x, 27.5, z], [2, 5, 1], 'h', 0, seed=70 + k, mirror=False, lift=1)
-        a.box('armorHead', [-1, 34.0, -3.2], [1, 1, 1], 'a', 0, seed=80, mirror=False, lift=1); a.box('armorHead', [2, 33.5, -3.2], [1, 1, 1], 'a', 0, seed=81, mirror=False, lift=1)
+    if kind == 'swept':                  # Crimson Sovereign: a short swept-back crown: five low wedges leaning back a little, nape tufts
+        for k, (x, h) in enumerate(((-4, 2), (-2, 3), (0, 3), (2, 3), (4, 2))):
+            xx = x - 1.5
+            a.box('armorHead', [xx, 31.6, -1.0], [3, h, 4], 'h', 0, [14, 0, 0], [xx + 1.5, 31.6, 1.0], seed=60 + k, mirror=False, lift=1 + (k % 2))
+        for k, xx in enumerate((-3.5, 0.5)): a.box('armorHead', [xx, 26, 4.0], [3, 5, 1], 'h', 0, seed=70 + k, mirror=False, lift=1)
         return a
     if kind == 'bun1':                      # Ember: one high top-knot bun, gold hair tie, short strands at the nape
         a.box('armorHead', [-2.5, 32, 0.5], [5, 4, 4], 'h', 0, seed=2, mirror=False, lift=1)
@@ -134,8 +137,7 @@ def extras(kind, s):
         return a
     return None
 def extras_add_wolf(a, s):
-    for sx in (1, -1):
-        x = 1.6 if sx > 0 else -4.6; a.box('armorHead', [x, 32, -0.5], [3, 3, 2], 'h', 0, seed=3, mirror=False)
+    wolf_ears(a, seed=3)
     for k, (w, h, d, y, z) in enumerate(((4, 4, 4, 10, 2), (5, 5, 5, 9, 5), (5, 5, 5, 11.5, 8), (4, 4, 4, 14, 11))): a.box('armorBody', [-w / 2, y, z], [w, h, d], 'h', 0, seed=10 + k, mirror=False, lift=k % 2)
     return a
 
@@ -161,7 +163,7 @@ def decor(cid, s):
         px2(s, 'leg_r', 'front', [(1, 2), (2, 6), (1, 8)], ('y', 3)); px2(s, 'arm_r', 'front', [(1, 9)], ('y', 3))
     if cid == 'crimson_sovereign':
         s.mats['c'] = ramp('#c4203a')
-        px2(s, 'head', 'front', [(1, 0), (2, 0), (1, 1)], ('c', 3), True)                                                            # crimson hair streak
+        px2(s, 'head', 'front', [(5, 0), (5, 1), (4, 2)], ('c', 3), True)                                                            # crimson hair streak
         pass
         px2(s, 'arm_r', 'front', [(1, y) for y in range(1, 9)] + [(2, 3), (2, 6)], ('c', 2)); px2(s, 'arm_r', 'right', [(1, 3), (1, 4), (1, 5)], ('c', 2))   # crimson sigil lines on the right arm
         px2(s, 'head', 'right', [(3, 5)], ('c', 4), True)                                                                            # earring
