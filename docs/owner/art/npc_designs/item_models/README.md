@@ -9,7 +9,7 @@ Nothing under `src/` was changed; the items are not registered. 10 items (Aurora
 | cairnbreaker_maul / monolith_shield | stonehide | 157 / 272 |
 | cantors_cinderstaff | cinder_sage | 1504 (pages v2) |
 | zephyrs_sigh | gale_lancer | 517 |
-| aurora_tonic_tray / aurora_lantern | aurora_maid | 659 / 552 |
+| aurora_tonic_tray / aurora_lantern | aurora_maid | 2046 (flask v2) / 552 |
 | nightfalls_reach | void_fletcher | 375 |
 | seraph_wing_halberd | war_doll | 2492 (feather fan v2) |
 | timekeepers_bulwark | clockwork | 1110 |

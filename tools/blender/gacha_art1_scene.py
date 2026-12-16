@@ -197,9 +197,18 @@ def w_aurora():
     lq, pa, fl, rb1, rb2 = M('lq', '#58e6d8', 'glow', glow=4), M('pa', '#f0e8d6', 'cloth'), M('fl', '#ffd070', 'glow', glow=9), M('rb1', '#78ffe6', 'glow', glow=3), M('rb2', '#ff90e0', 'glow', glow=3)
     lathe(((0, 0), (7.6, 0), (8.4, .8), (8.4, 1.6), (7.6, 1.2), (0, 1.0)), sv, 16, (0, 0, 0), 'tray'); lathe(((8.0, 1.0), (8.9, 1.4), (8.9, 2.2), (8.0, 2.0)), gd, 16, (0, 0, 0), 'rim')
     px, py = -2.6, 0.6
-    lathe(((0, 1.0), (2.2, 1.3), (4.0, 3.2), (4.6, 5.6), (4.0, 8.2), (2.4, 10.2), (1.3, 11.2), (0, 11.4)), lq, 10, (px, py, 1.0), 'liquid')
-    lathe(((0, 0.8), (2.4, 1.0), (4.4, 3.2), (5.0, 5.6), (4.4, 8.4), (2.6, 10.6), (1.6, 11.8), (0, 12)), M('gl2', '#8fdcd8', 'noise', alpha=None), 10, (px, py, 1.0), 'glass').scale = (1.0, 1.0, 1.0)
-    lathe(((1.0, 11.6), (1.3, 12), (1.3, 15), (1.0, 15.4)), gl, 8, (px, py, 1.0), 'neck'); lathe(((1.3, 15.2), (1.9, 15.5), (1.9, 16.3), (1.3, 16.6)), gd, 8, (px, py, 1.0), 'collar'); lathe(((0, 16.4), (1.2, 16.6), (1.5, 17.8), (0, 18.4)), ck, 8, (px, py, 1.0), 'cork')
+    # flask v2: a smooth round glass flask (Chaikin-rounded profile, 16 sides, smooth shading): glowing aurora liquid up to the shoulder, pale glass above, gold stopper band, paper label
+    def chaikin(pts, it=2):
+        for _ in range(it):
+            q = [pts[0]]
+            for (r0, z0), (r1, z1) in zip(pts, pts[1:]): q += [(r0 * .75 + r1 * .25, z0 * .75 + z1 * .25), (r0 * .25 + r1 * .75, z0 * .25 + z1 * .75)]
+            pts = q + [pts[-1]]
+        return pts
+    liq2, glass2, label = M('lq2', '#4fe0d4', 'glow', glow=1.6), M('gl3', '#a8dce2', 'cloth', glow=.08), M('lab', '#f4ecd8', 'cloth')
+    lathe(chaikin([(0, 0.8), (2.6, 1.0), (4.6, 3.0), (5.2, 5.4), (4.7, 7.8), (3.3, 9.4)]) + [(0, 9.4)], liq2, 16, (px, py, 1.0), 'liquid', flat=False)
+    lathe(chaikin([(3.3, 9.3), (2.4, 10.6), (1.6, 11.8), (1.25, 13.0), (1.25, 15.2)], 2), glass2, 16, (px, py, 1.0), 'glass', flat=False)
+    lathe(((5.22, 4.5), (5.3, 4.7), (5.3, 6.1), (5.22, 6.3)), label, 16, (px, py, 1.0), 'label', flat=False); lathe(((5.28, 5.2), (5.34, 5.3), (5.34, 5.5), (5.28, 5.6)), gd, 16, (px, py, 1.0), 'labelband', flat=False)
+    lathe(((1.3, 15.2), (1.9, 15.5), (1.9, 16.3), (1.3, 16.6)), gd, 12, (px, py, 1.0), 'collar', flat=False); lathe(((0, 16.4), (1.2, 16.6), (1.5, 17.8), (0, 18.4)), ck, 10, (px, py, 1.0), 'cork', flat=False)
     blade([(0, 0), (3, 0), (3, 3), (0, 3.4)], 3, M('cake', '#f4d8e0', 'cloth'), (3.2, -2.4, 1.0), .2, 'cake'); blade([(0, 3), (3, 3), (3, 3.8), (0, 4.2)], 3, M('cr2', '#fff4f8', 'cloth'), (3.2, -2.4, 1.0), .15, 'cream'); gem((4.6, -1, 5.6), .7, M('ch', '#e04070', 'glow', glow=1.5), 6, 'cherry')
     for q, col in (((3, 2, 5), rb1), ((5.2, -1, 8), rb2), ((1.5, 3, 12), rb1)): gem(q, .5, col, 4, 'sp')
     lamp = R_('lantern')
