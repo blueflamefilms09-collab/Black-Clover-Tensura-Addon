@@ -928,6 +928,32 @@ public final class ShishouService {
         ShishouData d = ShishouData.get();
         if (d.cap().needsRepair()) recover(ShishouRecovery.Cause.GHOST_BODY, server.overworld(), Vec3.ZERO);
         if (ShishouConfig.natural()) naturalRoll(server, d, now);
+        worldEvent(server, d, now);
+    }
+
+    /** 7.x: the 7-day world event ({@link ShishouEvent}). One compare a second; the work only happens in the first minute of a day. */
+    private static void worldEvent(MinecraftServer server, ShishouData d, long now) {
+        com.newuniverse.nusmp.shishou.system.SystemState st = com.newuniverse.nusmp.shishou.system.SystemData.get(server).state();
+        if (d.cap().exists()) return;
+        if (!ShishouEvent.due(ShishouConfig.worldEvent(), st.worldEventDone(), now, st.wielderSeen(), ShishouConfig.eventDays())) return;
+        java.util.Random r = new java.util.Random();
+        List<ServerPlayer> ps = new ArrayList<>();
+        for (ServerPlayer p : server.overworld().players()) if (p.isAlive() && !p.isSpectator()) ps.add(p);
+        if (ps.isEmpty()) return;                                                            // tried again at the next dawn
+        ServerPlayer near = ps.get(r.nextInt(ps.size()));
+        ServerLevel l = near.serverLevel();
+        for (int i = 0; i < ShishouNatural.ATTEMPTS; i++) {
+            double[] o = ShishouNatural.offset(r.nextDouble(), r.nextDouble());
+            int x = (int) (near.getX() + o[0]), z = (int) (near.getZ() + o[1]);
+            if (!l.hasChunkAt(new BlockPos(x, 64, z))) continue;                              // never loads a chunk
+            int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) + ShishouNatural.HEIGHT_ABOVE_GROUND;
+            if (spawnWild(l, new Vec3(x + 0.5, y, z + 0.5)) != null) {
+                st.setWorldEventDone(true);
+                com.newuniverse.nusmp.shishou.system.SystemData.get(server).touch();
+                server.getPlayerList().broadcastSystemMessage(net.minecraft.network.chat.Component.literal(ShishouEvent.ANNOUNCEMENT).withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD), false);
+                return;
+            }
+        }
     }
 
     private static void naturalRoll(MinecraftServer server, ShishouData d, long now) {

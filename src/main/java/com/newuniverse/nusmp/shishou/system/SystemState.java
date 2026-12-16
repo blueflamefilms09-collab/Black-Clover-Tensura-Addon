@@ -23,6 +23,8 @@ public final class SystemState {
     private int stage = STAGE_SHINSO;
     private boolean spFailed;
     private double durability = SystemRules.DURABILITY_MAX;
+    private long wielderSeen;                                                // 7.x world event: game time the wielder was last online (0 = never)
+    private boolean worldEventDone;                                           // 7.x: the 7-day event has spawned him
     private long durStamp, releaseUntil, releaseReadyAt, authUntil, authDayStart = -1_000_000L;
     private int echoes;
     private long authority, authStamp;
@@ -135,6 +137,10 @@ public final class SystemState {
     public void givePoints(int p) { points += Math.max(0, p); }
     public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_GOD, s)); }
     public void countEcho() { echoes++; }
+    public long wielderSeen() { return wielderSeen; }
+    public void seeWielder(long now) { wielderSeen = Math.max(wielderSeen, now); }
+    public boolean worldEventDone() { return worldEventDone; }
+    public void setWorldEventDone(boolean d) { worldEventDone = d; }
 
     // ---------------------------------------------------------------- admin (7.x, rule 21): reproduce any state without playing for it
     /** Gives a node without points or prerequisites. */
@@ -206,6 +212,7 @@ public final class SystemState {
         m.put("stone", stone); m.put("rank", (long) rank); m.put("points", (long) points); m.put("owned", owned); m.put("stage", (long) stage);
         m.put("spFailed", spFailed ? 1L : 0L); m.put("dur", (long) durability); m.put("durStamp", durStamp); m.put("relUntil", releaseUntil);
         m.put("relReady", releaseReadyAt); m.put("authUntil", authUntil); m.put("authDay", authDayStart); m.put("echoes", (long) echoes);
+        m.put("wSeen", wielderSeen); m.put("evDone", worldEventDone ? 1L : 0L);
         m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
         return m;
     }
@@ -228,6 +235,8 @@ public final class SystemState {
         s.authority = AuthorityRules.clamp(m.getOrDefault("authV", 0L));
         s.authStamp = Math.max(0L, m.getOrDefault("authT", 0L));
         s.authLocked = m.getOrDefault("authLock", 0L) != 0L;
+        s.wielderSeen = Math.max(0L, m.getOrDefault("wSeen", 0L));
+        s.worldEventDone = m.getOrDefault("evDone", 0L) != 0L;
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

@@ -238,6 +238,7 @@ public final class SystemService {
         if (w == null) return;
         long now = w.level().getGameTime();
         SystemState s = st(server);
+        if (now % 1200L == 0L) { s.seeWielder(now); dirty(server); }                                              // 7.x world event: the wielder was here this minute
         Scene sc = SCENES.get(w.getUUID());
         if (sc != null) runScene(server, w, s, sc, now);
         if (s.authority(now) && now % SystemRules.AUTHORITY_PULSE_TICKS == 0L) pulse(w, s, sc);
