@@ -14,6 +14,9 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.phys.AABB;
+import com.newuniverse.nusmp.particle.fx.Fx;
+import com.newuniverse.nusmp.particle.fx.FxOld;
+import com.newuniverse.nusmp.particle.fx.FxThemes;
 
 /**
  * Why (6.27.0, owner): the lines a follower speaks (summon, fall) and its own sprint + right-click interaction ({@link FollowerFlavour} holds the data). Server side only.
@@ -39,10 +42,10 @@ public final class FollowerPerks {
 
     private static ParticleOptions particle(String n) {
         return switch (n) {
-            case "crit" -> ParticleTypes.CRIT; case "cherry" -> ParticleTypes.CHERRY_LEAVES; case "bubble" -> ParticleTypes.BUBBLE; case "flame" -> ParticleTypes.FLAME;
-            case "cloud" -> ParticleTypes.CLOUD; case "heart" -> ParticleTypes.HEART; case "portal" -> ParticleTypes.PORTAL; case "end_rod" -> ParticleTypes.END_ROD;
-            case "smoke" -> ParticleTypes.SMOKE; case "snow" -> ParticleTypes.SNOWFLAKE; case "enchant" -> ParticleTypes.ENCHANT; case "crimson" -> ParticleTypes.DAMAGE_INDICATOR;
-            default -> ParticleTypes.HAPPY_VILLAGER; };
+            case "crit" -> Fx.options(FxThemes.WORLD, FxOld.CRIT); case "cherry" -> ParticleTypes.CHERRY_LEAVES; case "bubble" -> Fx.options(FxThemes.WORLD, FxOld.BUBBLE); case "flame" -> Fx.options(FxThemes.WORLD, FxOld.FLAME);
+            case "cloud" -> Fx.options(FxThemes.WORLD, FxOld.CLOUD); case "heart" -> Fx.options(FxThemes.WORLD, FxOld.HEART); case "portal" -> Fx.options(FxThemes.WORLD, FxOld.PORTAL); case "end_rod" -> Fx.options(FxThemes.WORLD, FxOld.END_ROD);
+            case "smoke" -> Fx.options(FxThemes.WORLD, FxOld.SMOKE); case "snow" -> Fx.options(FxThemes.WORLD, FxOld.SNOWFLAKE); case "enchant" -> Fx.options(FxThemes.WORLD, FxOld.ENCHANT); case "crimson" -> Fx.options(FxThemes.WORLD, FxOld.DAMAGE_INDICATOR);
+            default -> Fx.options(FxThemes.WORLD, FxOld.HAPPY_VILLAGER); };
     }
 
     /** Sprint + right-click with an empty hand. Owner only; the follower's own cooldown applies. */

@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.29.1: follower particles go through the particle facade
+FIXED: builds since 6.27.0 failed FxSourceScanTest because FollowerPerks drew vanilla particles; they now use the Fx facade (codemod). Everything from 6.27.0, 6.28.x and 6.29.0 ships in this release. TESTS: FxSourceScanTest passes locally. CAVEATS: look of the perk particles is the facade's WORLD theme.
+
 ## 6.29.0: Djinn Equip no longer ends after a few seconds; Teacher icons
 FIXED: a Half Equip or Full Equip ended within seconds. Causes found by reading the code (not reproduced in a game): (1) the Magoi bar needed to start was only 15% (Half) / 35% (Full), which after the entry price leaves about 8 s before the floor ends it; the start bars are now 30% / 50% (about 38 s of upkeep at the least; a test guards it); (2) one missed vessel check ended the Equip at once ("Your vessel left you"), so dragging the vessel on the cursor or a Curios resync killed it; it now needs 6 missed seconds in a row, warns you in gold meanwhile, and a vessel on the mouse cursor counts as on you.
 REPLACED: Teacher Unique and Ultimate skill icons (64 px, from the owner's Teacher_Pixels zip). KEPT: everything else; the skill-icon generator from the zip was not installed (a skill-icon skill already exists).
