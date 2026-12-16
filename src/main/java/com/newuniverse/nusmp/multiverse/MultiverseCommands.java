@@ -224,6 +224,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.bossdrops2.SignatureCommand.node());                                       // bossdrops list|where|give (the one-of-ones of the bosses and where they are)
         root.then(com.newuniverse.nusmp.unique.UniqueCommand.node());                                            // unique list|status|release (op only: a 1-of-1 back into the loot pool)
         root.then(com.newuniverse.nusmp.shishou.linked.LinkedWorlds.node());                                  // linked enter|leave (Portal to the Linked Worlds, 6.8.0)
+        root.then(com.newuniverse.nusmp.gacha.GachaCommand.node());                                            // 6.40.0: gacha status|rolls|shards|cooldown|reset (op)
         root.then(com.newuniverse.nusmp.shishou.ShishouCommand.node());                                       // shishou spawn|status|reset|recover|level|skills|broadcast|stomach (op for the admin ones)
         root.then(com.newuniverse.nusmp.greed.GreedCommand.node());                                           // greed status|give|reset (op), form|recover|vault (the wielder)
         root.then(com.newuniverse.nusmp.lords.LordCommand.node());                                            // lords status|mastery|info|give|reset|recover|form

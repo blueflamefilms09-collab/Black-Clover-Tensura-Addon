@@ -9,6 +9,7 @@ import com.mojang.blaze3d.vertex.Tesselator;
 import com.mojang.blaze3d.vertex.VertexFormat;
 import com.newuniverse.nusmp.gacha.GachaNet;
 import net.minecraft.client.Camera;
+import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.renderer.GameRenderer;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
@@ -37,6 +38,8 @@ public final class GachaStarFx {
     private static float pressAt = -1f;
     private static boolean clicked, chimed;
     private static Object level;
+    private static CameraType prevCamera;                        // 6.40.0: the view the player had before the third-person animation, restored at the end
+    private static float shX, shY, shZ;                          // camera-space shift of the star anchor (third person); zero in first person
     private static final Vector3f P = new Vector3f();
     private static final float READY = 0.92f, AUTO = 1.15f, PRESS_END = 0.82f;
     private static final float R = 0.275f;                       // half of the 0.55 block star
@@ -44,7 +47,7 @@ public final class GachaStarFx {
     public static void init() {
         NeoForge.EVENT_BUS.addListener(GachaStarFx::onRender);
         NeoForge.EVENT_BUS.addListener(GachaStarFx::onInput);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> pending = null);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { pending = null; prevCamera = null; });
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.ClientTickEvent.Post e) -> tick());
     }
 
@@ -57,6 +60,7 @@ public final class GachaStarFx {
         if (pending != null) finish();                           // an older one still running: show it now, this one goes straight to the screen
         if (pending != null) return false;
         pending = r; startNs = System.nanoTime(); pressAt = -1f; clicked = false; chimed = false; level = mc.level;
+        if (GachaStarConfig.thirdPerson() && prevCamera == null) { prevCamera = mc.options.getCameraType(); if (prevCamera.isFirstPerson()) mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); else prevCamera = null; }
         return true;
     }
 
@@ -65,20 +69,25 @@ public final class GachaStarFx {
     private static void finish() {
         GachaNet.Reveal r = pending;
         pending = null;
+        restoreCamera();
         if (r != null) GachaClient.openRevealScreen();
+    }
+
+    private static void restoreCamera() {
+        if (prevCamera != null) { Minecraft.getInstance().options.setCameraType(prevCamera); prevCamera = null; }
     }
 
     private static void tick() {
         if (pending == null) return;
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player == null) { pending = null; return; }
+        if (mc.player == null) { pending = null; prevCamera = null; return; }
         if (mc.level != level || !mc.player.isAlive() || !GachaStarConfig.animation() || mc.screen != null) { finish(); return; }
         float t = now();
         if (GachaStarConfig.reduced()) { if (t > 0.6f) finish(); return; }
         if (pressAt < 0f && t >= AUTO) pressAt = t;
         if (pressAt >= 0f) {
             float p = t - pressAt;
-            if (!clicked && p >= 0.18f) { clicked = true; mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 0.8f, 1f)); }
+            if (!clicked && p >= 0.18f) { clicked = true; mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND); mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK.value(), 0.8f, 1f)); }
             if (!chimed && p >= 0.42f) { chimed = true; mc.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_CHIME, 1.2f, 1.1f)); }
             if (p >= PRESS_END) finish();
         }
@@ -106,6 +115,14 @@ public final class GachaStarFx {
         Matrix4f mv = ev.getModelViewMatrix();
         Vector3f right = new Vector3f(cam.getLeftVector()).negate(), up = new Vector3f(cam.getUpVector()), look = new Vector3f(cam.getLookVector());
         float t = now();
+        shX = shY = shZ = 0f;
+        if (cam.isDetached()) {                                   // third person: put the star where it would be in front of the player's eyes, expressed in camera space
+            float pt = ev.getPartialTick().getGameTimeDeltaPartialTick(true);
+            net.minecraft.world.phys.Vec3 w = mc.player.getEyePosition(pt).add(mc.player.getViewVector(pt).scale(1.1)).add(0, -0.10, 0).subtract(cam.getPosition());
+            shX = (float) (w.x * right.x + w.y * right.y + w.z * right.z);
+            shY = (float) (w.x * up.x + w.y * up.y + w.z * up.z) + 0.10f;
+            shZ = (float) (w.x * look.x + w.y * look.y + w.z * look.z) - 1.1f;
+        }
         boolean red = GachaStarConfig.reduced();
         float p = pressAt < 0f ? -1f : t - pressAt;
 
@@ -186,7 +203,7 @@ public final class GachaStarFx {
     /** Camera-space drawing helper: everything is placed as (x right, y up, z ahead) and sent through the level's model-view matrix. */
     private record Frame(BufferBuilder bb, Matrix4f mv, Vector3f r, Vector3f u, Vector3f l) {
         void v(float x, float y, float z, int rgb, float a) {
-            P.set(r).mul(x).fma(y, u).fma(z, l);
+            P.set(r).mul(x + shX).fma(y + shY, u).fma(z + shZ, l);
             mv.transformPosition(P);
             bb.addVertex(P.x, P.y, P.z).setColor((rgb >> 16) & 255, (rgb >> 8) & 255, rgb & 255, (int) (255 * Mth.clamp(a, 0f, 1f)));
         }

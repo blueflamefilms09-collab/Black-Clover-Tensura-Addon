@@ -16,8 +16,8 @@ public class UnlimitedGachaSkill extends NUSkill {
     static final SkillText ULTIMATE_TEXT = SkillText.of("unlimited_gacha_ultimate", "Unlimited Gacha, Unbound",
             "Ultimate. The Gift unbound: the whole rarity ladder from Error to Genesis is open, a ten-roll costs only three rolls' price, up to six followers answer you (two of the highest ranks) and they fight stronger. "
                     + "Mana density still decides how high a place can give.");
-    private static final String[] IDS = {"roll", "summon", "collection", "recall"};
-    private static final String[] NAMES = {"Roll", "Summon", "Collection", "Recall"};
+    private static final String[] IDS = {"roll", "summon", "collection", "recall", "roll10"};
+    private static final String[] NAMES = {"Roll x1", "Summon", "Collection", "Recall", "Roll x10"};
 
     private final String modePrefix;
 

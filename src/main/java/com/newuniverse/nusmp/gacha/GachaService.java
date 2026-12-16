@@ -68,6 +68,9 @@ public final class GachaService {
         }
     }
 
+    /** Admin tools (rule 23, {@code /multiverse gacha}): the player's record. */
+    public static GachaState adminState(ServerPlayer p) { return st(p); }
+
     private static GachaState st(ServerPlayer p) { return GachaData.get(p.getServer()).of(p.getUUID()); }
 
     public static int density(ServerPlayer p) {
@@ -89,13 +92,14 @@ public final class GachaService {
         return true;
     }
 
-    /** The skill's key press: modes 0 roll (sneak = ten), 1 summon the selected card (or recall it), 2 collection screen, 3 recall all. */
+    /** The skill's key press: modes 0 roll (sneak = ten), 4 roll ten, 1 summon the selected card (or recall it), 2 collection screen, 3 recall all. */
     public static void press(ServerPlayer p, int mode) {
         if (!has(p)) return;
         switch (mode) {
             case 0 -> onReq(p, p.isShiftKeyDown() ? GachaNet.ROLL10 : GachaNet.ROLL, 0);
             case 1 -> { GachaState s = st(p); GachaCards.Card c = GachaCards.ALL.get(s.selected()); onReq(p, s.active(c.id()) ? GachaNet.RECALL : GachaNet.SUMMON, s.selected()); }
             case 2 -> onReq(p, GachaNet.OPEN, 0);
+            case 4 -> onReq(p, GachaNet.ROLL10, 0);                                   // 6.40.0: its own mode, so the choice of one or ten is on the mode wheel
             default -> onReq(p, GachaNet.RECALL, 255);
         }
     }

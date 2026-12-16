@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.41.0: Gacha roll choice (x1 / x10 modes), result without the menu, third-person press, /multiverse gacha
+
+NEW (owner request): Unlimited Gacha gets a mode "Roll x10" on the mode wheel next to "Roll x1" (appended as the 5th mode; sneak + Roll still makes ten), so the choice is plain.
+CHANGED: after a roll from the skill key the full Gacha menu no longer opens; the result shows as a strip of flipping cards at the top of the screen for six seconds (client setting `gachaResultMenu` brings the old menu back). The star animation now switches to the third-person camera while it runs (setting `gachaThirdPerson`, default on, your old view is restored), the star is placed in front of your character, and your own arm swings when the hand presses the core (the swing is the normal vanilla swing, so other players see it too). Reduced motion and the off switch still skip it.
+NEW (admin, rule 23): `/multiverse gacha status|rolls <player> <n>|shards <player> <n>|cooldown <player>|reset <player>` (permission 2).
+HOW IT WORKS (answered to owner): there are no "spin points". A roll costs magicule (a share of max MP, ten rolls cost nine), has a 10 s cooldown (60 s for ten) and a daily cap of rolls per stage (Unique 30, Unbound 200; "Rolls left" on the screen). Fate Shards come from drawing a card you already own at max stars, and from the Genesis (EX) draw; they rank cards up.
+REPLACED: the auto-opening result menu. KEPT: the star, the flip, the menu, every packet and rule, the old sneak-for-ten way.
+COST: client only; HUD strip draws at most ten cards for six seconds; camera switch is one option write at start and end; no new packets.
+TESTS: none new (client and command code; CI smoke only). CAVEATS: not seen in a game: the third-person star position is computed, not tuned; if it sits wrong, turn `gachaThirdPerson` off and tell me.
+
 ## 6.40.0: Gacha screen fixes (no more blocked cards, scrolling), a card back for every rarity
 
 FIXED (owner screenshot): the big detail card on the left covered the first column of the collection grid. The detail card now has its own column (smaller, at most 200 high) and the grid uses the space that is left, so no card is hidden. The last row, which ran under the buttons, is reachable: the grid scrolls with the mouse wheel inside its own area and has a slim scrollbar (new reusable `client/ui/UiScroll`, other screens can adopt it; Gacha is the first). The Roll button is now labelled "Roll x1" next to "Roll x10" so the one/ten choice is plain.
