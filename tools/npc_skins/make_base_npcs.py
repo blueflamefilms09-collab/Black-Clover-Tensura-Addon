@@ -76,8 +76,8 @@ def hair_gale(s):
     return a
 def hair_void(s):
     a = H(s)
-    a.box('armorHead', [-4.8, 10, 4.0], [10, 21, 2], 'h', .2, [4, 0, 0], [0, 30, 4], seed=3, mirror=False)
-    for sx in (1, -1): a.box('armorHead', [4.4 if sx > 0 else -5.4, 18, -3.6], [1, 11, 2], 'h', .15, seed=7, mirror=False)
+    a.box('armorHead', [-4.8, 16, 4.0], [10, 15, 2], 'h', .2, [4, 0, 0], [0, 30, 4], seed=3, mirror=False)
+    for sx in (1, -1): a.box('armorHead', [4.4 if sx > 0 else -5.4, 21, -3.6], [1, 8, 2], 'h', .15, seed=7, mirror=False)
     return a
 def hair_doll(s):
     a = H(s)
@@ -86,9 +86,9 @@ def hair_doll(s):
     return a
 def hair_cinder(s):
     a = Armour({'h': s.mats['h'], 'w': s.mats['w']}, 128)
-    a.box('armorHead', [-4.6, 12, 4.0], [9, 19, 2], 'h', .2, [3, 0, 0], [0, 30, 4], seed=3, mirror=False)
-    a.box('armorHead', [-3, 17.5, -4.9], [6, 7, 2], {f: (['w' * (6 if f in ('front', 'back') else 2)] * 7) for f in ('front', 'back', 'left', 'right')} | {'top': ['wwwwww'] * 2}, .1, seed=5, mirror=False)
-    a.box('armorHead', [-1.5, 13.5, -4.6], [3, 4, 2], 'w', .05, seed=6, mirror=False)
+    a.box('armorHead', [-4.6, 17, 4.0], [9, 13, 2], 'h', .2, [3, 0, 0], [0, 30, 4], seed=3, mirror=False)
+    a.box('armorHead', [-3, 19.5, -4.9], [6, 5, 2], {f: (['w' * (6 if f in ('front', 'back') else 2)] * 5) for f in ('front', 'back', 'left', 'right')} | {'top': ['wwwwww'] * 2}, .1, seed=5, mirror=False)
+    a.box('armorHead', [-1.5, 16.5, -4.6], [3, 3, 2], 'w', .05, seed=6, mirror=False)
     return a
 def hair_dawn(s):
     a = H(s)
@@ -97,8 +97,8 @@ def hair_dawn(s):
 def hair_clock(s):
     a = Armour({'b': s.mats['b'], 'g': s.mats['g'], 'k': s.mats['k'], 'x': s.mats['x']}, 128)
     for sx in (1, -1):
-        a.box('armorBody', [6.5 * sx - 1.5, 24, 0.5], [3, 4, 3], {f: ['bbb', 'bkb'] + ['kkk'] * 2 for f in ('front', 'back', 'left', 'right')} | {'top': ['kkk'] * 3}, .1, seed=3, mirror=False)
-        a.box('armorBody', [6.5 * sx - 2, 31, 0], [4, 2, 4], {f: ['xxxx', 'kkkk'] for f in ('front', 'back', 'left', 'right')} | {'top': ['kkkk'] * 4}, .05, seed=4, mirror=False)
+        a.box('armorBody', [3.2 * sx - 1.5, 20, 2.6], [3, 4, 3], {f: ['bbb', 'bkb'] + ['kkk'] * 2 for f in ('front', 'back', 'left', 'right')} | {'top': ['kkk'] * 3}, .1, seed=3, mirror=False)
+        a.box('armorBody', [3.2 * sx - 2, 24, 2.1], [4, 2, 4], {f: ['xxxx', 'kkkk'] for f in ('front', 'back', 'left', 'right')} | {'top': ['kkkk'] * 4}, .05, seed=4, mirror=False)
     a.box('armorBody', [-4, 12, 2.2], [8, 8, 1], {f: (['gbgbgbgb', 'bgggggb' + 'g', 'ggbkbkgg', 'bggbbggb', 'bggbbggb', 'ggbkbkgg', 'bgggggbg', 'gbgbgbgb'] if f in ('front', 'back') else ['g'] * 8) for f in ('front', 'back', 'left', 'right')}, .1, seed=5, mirror=False)
     return a
 
