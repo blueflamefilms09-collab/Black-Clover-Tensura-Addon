@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.38.0: in-character quotes for the Start and Boss advancements
+
+CHANGED (owner request, main advancements only): the descriptions of the 16 Start advancements and the 21 Boss advancements now open with an in-character quote of the series (Asta, Yuno, Noelle, the Wizard King, the Zogratis siblings, Zagred, the dungeon wardens ...), followed by the plain task, so players still know what to do. Titles are unchanged.
+KEPT: every advancement, its trigger and rewards; the other tabs (Magic, Spells, Relics, Dungeon, Story, ...) keep their plain descriptions until the owner says to continue ("slowly and surely"). NOT DONE: tab headers, the remaining ~800 lines, per-chapter quest and advancement backgrounds, regrouping the tabs by anime.
+COST: none (text only). TESTS: the existing advancement and quest-pack tests read these strings; no code changed.
+CAVEATS: not seen in a game. Quotes are written in the spirit of the characters, not copied from the anime.
+
 ## 6.37.0: searchable wiki with a flip-through book reader
 
 NEW (owner request): the Multiverse Wiki book now opens a search screen: a search box, a live result list (title hits first, every typed word must match, undiscovered entries never show) and a vanilla-style book that shows the picked entry as pages (arrows, mouse wheel, or the left/right keys; Enter opens the first result, up/down walk the list). It searches every Codex data section (Wiki, Rules, Lore, ...) and the magic attributes. Setting `visual.wikiSearch` (client, default on); off = the old Codex Wiki tab.
