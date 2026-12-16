@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.52.1: PNG recompression made safe (fix)
+
+- FIXED: 6.51.3 / 6.52.0 failed three asset tests (SpiritDiveMerge, ExSingularity, WindMc) because oxipng changed colour type and the RGB under transparent pixels. All PNGs except the card faces are restored and recompressed again with colour type, bit depth, palette and alpha handling left alone (`tools/png_recompress.py`), so pixels AND format stay identical.
+- COST: none at runtime; smaller jar only (about 14 MB lossless). KEPT: the quantised card faces.
+- CAVEATS: the jar may still be above the 450 MB cap; next lossless steps are mesh packing and ogg re-encode.
+
 ## 6.52.0: Lanes merged: Nameless / Jean du Vix and follower body parts
 
 - NEW (lane NAMELESS): Jean du Vix NPC with his armour and quest, Nameless the Lich boss on a per-group Floating Island, Hollow Sovereign's Sceptre, `dark_master_staff` (Blender), `/multiverse nameless` admin command, self-tests `nameless.boss`, `nameless.loot`, `nameless.npc`.
