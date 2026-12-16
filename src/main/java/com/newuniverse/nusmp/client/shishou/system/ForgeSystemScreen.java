@@ -1,0 +1,343 @@
+package com.newuniverse.nusmp.client.shishou.system;
+
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.newuniverse.nusmp.shishou.system.AuthorityRules;
+import com.newuniverse.nusmp.shishou.system.SystemCastRules;
+import com.newuniverse.nusmp.shishou.system.SystemNet;
+import com.newuniverse.nusmp.shishou.system.SystemRules;
+import com.newuniverse.nusmp.shishou.system.SystemState;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.List;
+
+/**
+ * Why (owner, 7.x, rule 26): the System windows rebuilt on the Forge GUI art. Each page is one of the pictures ({@code textures/gui/system/panel/<name>.png}, 768 x 512, cut out of their background by
+ * tools/shishou/build_forge_panels.py) and every number is drawn by the game's own font over the empty slots of that picture; the Authority bar and the notice strip are slices of the HUD sheet. The slot coordinates below are
+ * in the 768 x 512 space of the pictures. Pages: Status, Skills (the evolver skills), Evolution (a real tree: the lines of the picture are the prerequisites), Sword (the sword's unlock cards), Casts, Library, Consolidation,
+ * Log, Stats. It only draws and asks: every buy, scrap and offer is a packet the server checks. Draw cost: a handful of blits and strings a frame, no allocation beyond the strings. When a panel texture is missing (or the
+ * client switch {@code visual.systemForgeArt} is off) {@link #available()} is false and the plain {@link SystemScreen} opens instead.
+ */
+public class ForgeSystemScreen extends SystemScreen {
+    private static final String NS = "anime_multiverse";
+    private static final String[] PAGES = {"status", "skills", "evolution", "consolidation", "library", "record", "record", "skills", "orders"};
+    private static final String[] LABELS = {"Status", "Skills", "Evolve", "Merge", "Library", "Log", "Stats", "Sword", "Casts"};
+    private static final int PAGE_STATUS = 0, PAGE_SKILLS = 1, PAGE_EVOLVE = 2, PAGE_MERGE = 3, PAGE_LIBRARY = 4, PAGE_LOG = 5, PAGE_STATS = 6, PAGE_SWORD = 7, PAGE_CASTS = 8;
+    private static final int PW = 768, PH = 512, DW = 432, DH = 288;
+    private static final float K = DW / (float) PW;
+    private static final int WHITE = 0xFFEAF4FF, CYAN = 0xFF78DCF5, GOLD = 0xFFEFE589, GREY = 0xFF96AAC8, DARK = 0xFF282840;
+    /** The evolver skills in the order the tree is read: the root, then the three branches, each with two leaves. Positions are the circles of the picture. */
+    private static final SystemRules.Node[] TREE = {SystemRules.Node.PARALLEL_THOUGHT, SystemRules.Node.HIGH_SPEED_THOUGHT, SystemRules.Node.SPACE_TIME, SystemRules.Node.DOPPELGANGER_MAX,
+            SystemRules.Node.FORM_TRANSFORMATION, SystemRules.Node.HEAVENSIGHT, SystemRules.Node.FINISHING_FLASH, SystemRules.Node.INFERNO_BURST, SystemRules.Node.DOPPELGANGER_SP, SystemRules.Node.SKILL_TAKER_SP};
+    private static final int[][] TREE_POS = {{385, 381, 62}, {168, 245, 33}, {385, 245, 33}, {597, 245, 33}, {115, 148, 33}, {207, 148, 33}, {337, 148, 33}, {429, 148, 33}, {551, 148, 33}, {650, 148, 33}};
+    private static final ResourceLocation[] PANEL = new ResourceLocation[PAGES.length];
+    private static final ResourceLocation BAR_FILL = tex("hud/bar_fill"), NOTICE = tex("hud/notice"), EMBLEM = tex("hud/emblem"), ANGEL = tex("angel"), TOGGLE_ON = tex("hud/toggle_on"), TOGGLE_OFF = tex("hud/toggle_off");
+    private static Boolean present;
+
+    static {
+        for (int i = 0; i < PAGES.length; i++) PANEL[i] = tex("panel/" + PAGES[i]);
+    }
+
+    private static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath(NS, "textures/gui/system/" + n + ".png"); }
+
+    /** True when the art is in the jar and the setting is on. */
+    public static boolean available() {
+        if (!SystemLook.forge()) return false;
+        if (present == null) {
+            boolean ok = true;
+            try {
+                var rm = Minecraft.getInstance().getResourceManager();
+                for (ResourceLocation r : PANEL) ok &= rm.getResource(r).isPresent();
+                ok &= rm.getResource(BAR_FILL).isPresent() && rm.getResource(NOTICE).isPresent();
+            } catch (RuntimeException e) { ok = false; }
+            present = ok;
+        }
+        return present;
+    }
+
+    private int x0, y0;                                                            // top left of the panel on the screen
+    private int hoverTree = -1;
+    private final String[] tip = new String[3];
+
+    public ForgeSystemScreen(SystemNet.View v) {
+        super(v);
+        this.page = Math.max(0, Math.min(PAGES.length - 1, v.page()));
+        this.booting = false;                                                      // the boot lines belong to the plain window
+    }
+
+    // ---------------------------------------------------------------- drawing helpers (panel space -> screen)
+    private int sx(double px) { return x0 + (int) Math.round(px * K); }
+    private int sy(double py) { return y0 + (int) Math.round(py * K); }
+    private int sw(double w) { return Math.max(1, (int) Math.round(w * K)); }
+
+    private void text(GuiGraphics g, String t, double px, double py, int color, boolean right, int maxPanelW) {
+        String s = font.plainSubstrByWidth(t, Math.max(8, (int) (maxPanelW * K)));
+        int x = sx(px) - (right ? font.width(s) : 0);
+        g.drawString(font, s, x, sy(py) - 4, color, false);
+    }
+
+    private void centred(GuiGraphics g, String t, double cx, double cy, int color, int maxPanelW) {
+        String s = font.plainSubstrByWidth(t, Math.max(8, (int) (maxPanelW * K)));
+        g.drawString(font, s, sx(cx) - font.width(s) / 2, sy(cy) - 4, color, false);
+    }
+
+    private void small(GuiGraphics g, String t, double cx, double cy, int color, float scale, int maxPanelW) {
+        g.pose().pushPose();
+        g.pose().translate(sx(cx), sy(cy), 0);
+        g.pose().scale(scale, scale, 1f);
+        String s = font.plainSubstrByWidth(t, (int) (maxPanelW * K / scale));
+        g.drawString(font, s, -font.width(s) / 2, -4, color, false);
+        g.pose().popPose();
+    }
+
+    private static String shortName(String n) {
+        return switch (n) {
+            case "Form Transformation" -> "Form";
+            case "Parallel Thought" -> "Parallel";
+            case "Heavensight" -> "Heaven";
+            case "Doppelganger Creation (Max)" -> "Doppel.";
+            case "Complex Doppelganger SP" -> "Doppel SP";
+            case "Inferno Burst" -> "Inferno";
+            case "Skill Taker SP" -> "Taker SP";
+            case "Space-Time Magic" -> "Space-Time";
+            case "Finishing Flash" -> "Flash";
+            case "High-Speed Thought" -> "Hi-Speed";
+            case "Borrowed Skills" -> "Borrowed";
+            default -> n;
+        };
+    }
+
+    private boolean owns(SystemRules.Node n) { return (v.owned() & n.bit()) != 0L; }
+
+    private boolean can(SystemRules.Node n) { return !owns(n) && v.points() >= n.cost && (n.requires < 0 || (v.owned() & (1L << n.requires)) != 0L); }
+
+    // ---------------------------------------------------------------- render
+    @Override
+    public void render(GuiGraphics g, int mx, int my, float partial) {
+        renderTransparentBackground(g);
+        float tt = t();
+        float open = Math.min(1f, tt / 5f);
+        x0 = (width - DW) / 2;
+        y0 = (height - (DH + 46)) / 2;
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+        g.setColor(1f, 1f, 1f, open);
+        g.blit(PANEL[page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
+        g.setColor(1f, 1f, 1f, 1f);
+        hoverNode = -1;
+        hoverTree = -1;
+        tip[0] = tip[1] = tip[2] = null;
+        switch (page) {
+            case PAGE_STATUS -> status(g);
+            case PAGE_SKILLS -> grid(g, mx, my, false);
+            case PAGE_SWORD -> grid(g, mx, my, true);
+            case PAGE_EVOLVE -> evolve(g, mx, my);
+            case PAGE_MERGE -> merge(g, mx, my);
+            case PAGE_LIBRARY -> library(g);
+            case PAGE_CASTS -> casts(g);
+            default -> record(g, mx, my);
+        }
+        centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : LABELS[page].toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
+        tabs(g, mx, my);
+        notice(g);
+        if (hoverTree >= 0 || hoverNode >= 0) tooltip(g, mx, my);
+    }
+
+    private void status(GuiGraphics g) {
+        // the portrait slot: the wolf-and-sword emblem for the Unique, the Lady herself once she is here
+        if (v.stage() >= SystemState.STAGE_LADY) g.blit(ANGEL, sx(100), sy(112), sw(170), (int) (170 * 1.25 * K), 0, 0, 160, 200, 160, 200);
+        else g.blit(EMBLEM, sx(120), sy(120), sw(125), (int) (125 * 1.217 * K), 0, 0, 184, 224, 184, 224);
+        centred(g, "Rank " + v.rank(), 172, 392, WHITE, 200);
+        String[][] rows = {{"Evolution points", String.valueOf(v.points())}, {"Magic stone value", v.stone() + " / " + v.nextStone()}, {"Mana (sword level " + v.level() + ")", v.mana() + " / " + v.maxMana()},
+                {"Durability", v.durability() + " / " + v.durabilityMax()}, {v.releaseSecs() > 0 ? "Potential Release" : "Potential Release", v.releaseSecs() > 0 ? v.releaseSecs() + " s left" : v.masteryPct() >= 100 ? "ready" : "locked: mastery " + v.masteryPct() + "%"},
+                {v.stage() >= SystemState.STAGE_LADY ? "Authority Transfer" : "Shinso System mastery", v.stage() >= SystemState.STAGE_LADY ? (v.authoritySecs() > 0 ? v.authoritySecs() + " s left" : "ready") : v.masteryPct() + " %"}};
+        int[] ys = {112, 165, 217, 268, 320, 370};
+        for (int i = 0; i < 6; i++) {
+            text(g, rows[i][0], 360, ys[i] + 21, WHITE, false, 230);
+            text(g, rows[i][1], 700, ys[i] + 21, CYAN, true, 190);
+        }
+        float f = Math.max(0f, Math.min(1f, v.authority() / (float) AuthorityRules.MAX));
+        int bw = (int) (612 * K * f);
+        if (bw > 0) g.blit(BAR_FILL, sx(84), sy(435), bw, sw(30), 0, 0, Math.max(1, (int) (678 * f)), 34, 678, 34);
+        centred(g, "Authority " + v.authority() + " / " + AuthorityRules.MAX + (v.authLocked() ? "  (locked)" : ""), 390, 449, DARK, 560);
+    }
+
+    private void grid(GuiGraphics g, int mx, int my, boolean sword) {
+        SystemRules.Node[] ns = SystemRules.Node.values();
+        int lo = sword ? SystemRules.Node.SWORD_SENSORY.ordinal() : 0, hi = sword ? ns.length : SystemRules.Node.SWORD_SENSORY.ordinal();
+        for (int i = lo; i < hi; i++) {
+            int k = i - lo;
+            double px = 77 + (k % 9) * 69.6, py = 125 + (k / 9) * 70.5;
+            SystemRules.Node n = ns[i];
+            boolean own = owns(n);
+            boolean hot = mx >= sx(px) && mx < sx(px + 60) && my >= sy(py) && my < sy(py + 60);
+            if (hot) { hoverNode = i; tip[0] = n.english; tip[1] = n.blurb; tip[2] = own ? "owned" : n.cost + " Evolution points" + (can(n) ? "  (click to buy)" : ""); }
+            if (own) g.fill(sx(px + 4), sy(py + 4), sx(px + 56), sy(py + 56), argb(0x1E8CA8, 0.55f));
+            else if (can(n)) g.fill(sx(px + 4), sy(py + 4), sx(px + 56), sy(py + 56), argb(0xEFE589, hot ? 0.28f : 0.14f));
+            small(g, shortName(n.english), px + 30, py + 24, own ? 0xFFA8F0D0 : WHITE, 0.75f, 56);
+            small(g, own ? "owned" : String.valueOf(n.cost), px + 30, py + 42, own ? CYAN : GOLD, 0.75f, 56);
+        }
+        centred(g, sword ? "Telekinesis is always open. Sneak + right click on the sword picks an ability." : "Click a skill to buy it. Casts are on the skill wheel and on the Casts tab.", 385, 482, GREY, 560);
+    }
+
+    private void evolve(GuiGraphics g, int mx, int my) {
+        for (int i = 0; i < TREE.length; i++) {
+            SystemRules.Node n = TREE[i];
+            int cx = TREE_POS[i][0], cy = TREE_POS[i][1], r = TREE_POS[i][2];
+            boolean own = owns(n), canBuy = can(n);
+            double dx = mx - sx(cx), dy = my - sy(cy);
+            boolean hot = dx * dx + dy * dy <= (r * K) * (r * K);
+            if (hot) { hoverTree = i; hoverNode = n.ordinal(); tip[0] = n.english; tip[1] = n.blurb; tip[2] = own ? "owned" : (n.requires >= 0 && (v.owned() & (1L << n.requires)) == 0L ? "needs " + SystemRules.Node.byOrdinal(n.requires).english : n.cost + " points" + (canBuy ? "  (click to buy)" : "  (not enough points)")); }
+            int rr = (int) ((r - 5) * K);
+            if (own) fillCircle(g, sx(cx), sy(cy), rr, argb(0x1E8CA8, 0.6f));
+            else if (canBuy) fillCircle(g, sx(cx), sy(cy), rr, argb(0xEFE589, hot ? 0.3f : 0.15f));
+            small(g, shortName(n.english), cx, cy - (r > 40 ? 9 : 7), own ? 0xFFA8F0D0 : WHITE, r > 40 ? 1.0f : 0.78f, r * 2 - 10);
+            small(g, own ? "owned" : String.valueOf(n.cost), cx, cy + (r > 40 ? 11 : 11), own ? CYAN : GOLD, r > 40 ? 0.9f : 0.75f, r * 2 - 10);
+        }
+        if (v.spFailed()) centred(g, "Complex Doppelganger SP: the first try failed, the retry will work.", 385, 482, GREY, 560);
+    }
+
+    private static void fillCircle(GuiGraphics g, int cx, int cy, int r, int color) {
+        for (int dy = -r; dy <= r; dy++) {
+            int half = (int) Math.sqrt(Math.max(0, r * r - dy * dy));
+            g.fill(cx - half, cy + dy, cx + half + 1, cy + dy + 1, color);
+        }
+    }
+
+    private void merge(GuiGraphics g, int mx, int my) {
+        SystemRules.Node[] ns = SystemRules.Node.values();
+        List<SystemRules.Node> own = new ArrayList<>();
+        for (SystemRules.Node n : ns) if (owns(n)) own.add(n);
+        int[] ys = {93, 178, 262, 346};
+        for (int i = 0; i < 8; i++) {
+            double px = i < 4 ? 62 : 624, py = ys[i % 4];
+            if (i >= own.size()) continue;
+            SystemRules.Node n = own.get(i);
+            boolean hot = mx >= sx(px) && mx < sx(px + 84) && my >= sy(py) && my < sy(py + 77);
+            if (hot) { hoverNode = n.ordinal(); tip[0] = n.english; tip[1] = "Click to scrap it for " + SystemRules.scrapValue(n) + " points."; }
+            small(g, shortName(n.english), px + 42, py + 34, hot ? GOLD : WHITE, 0.8f, 76);
+            small(g, "+" + SystemRules.scrapValue(n), px + 42, py + 52, CYAN, 0.8f, 76);
+        }
+        centred(g, "Consolidation", 387, 195, GOLD, 170);
+        if (v.stage() >= SystemState.STAGE_LADY) {
+            small(g, "She names the skills you", 387, 225, GREY, 0.75f, 170);
+            small(g, "hardly use, and asks first.", 387, 241, GREY, 0.75f, 170);
+        } else small(g, "Needs the System Lady.", 387, 232, GREY, 0.8f, 170);
+        centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 385, 388, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
+    }
+
+    private void library(GuiGraphics g) {
+        boolean has = owns(SystemRules.Node.HEAVENSIGHT);
+        String[] t = {has ? "Heavensight is open." : "Closed: buy Heavensight.", has ? "Look at a creature with the" : "(6 points on the Evolve page)", "Core Pierce reads its EP."};
+        int[] ys = {168, 281, 394};
+        String[] u = {has ? "sword in hand to read it." : "", "", "Records: not yet."};
+        for (int i = 0; i < 3; i++) {
+            text(g, t[i], 490, ys[i] - 6, has ? 0xFFA8F0D0 : GREY, false, 215);
+            if (!u[i].isEmpty()) text(g, u[i], 490, ys[i] + 12, GREY, false, 215);
+        }
+        small(g, "She stands in the Sanctuary", 190, 478, GREY, 0.8f, 330);
+    }
+
+    private void casts(GuiGraphics g) {
+        SystemCastRules.Cast[] cs = SystemCastRules.Cast.values();
+        int[] ys = {103, 148, 194, 240, 286, 332, 378};
+        for (int i = 0; i < Math.min(ys.length, cs.length); i++) {
+            SystemCastRules.Cast c = cs[i];
+            boolean own = owns(c.node);
+            text(g, c.english, 128, ys[i] + 19, own ? WHITE : GREY, false, 280);
+            text(g, c.cost + " Authority", 598, ys[i] + 19, own ? GOLD : GREY, true, 170);
+            g.blit(own ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(ys[i] + 8), sw(70), (int) (70 * 0.46 * K), 0, 0, own ? 268 : 260, own ? 124 : 120, own ? 268 : 260, own ? 124 : 120);
+        }
+        centred(g, "Cast from the skill wheel (the last modes). Authority is her fuel. " + (cs.length > ys.length ? cs[cs.length - 1].english + " too." : ""), 385, 451, GREY, 600);
+    }
+
+    private void record(GuiGraphics g, int mx, int my) {
+        boolean stats = page == PAGE_STATS;
+        List<String> l = stats ? v.stats() : v.log();
+        if (l.isEmpty()) { text(g, stats ? "Reading the wielder ..." : "Nothing announced yet.", 90, 130, GREY, false, 500); }
+        int rows = 11;
+        int max = Math.max(0, l.size() - rows);
+        scroll = Math.max(0, Math.min(max, scroll));
+        for (int i = 0; i < rows && scroll + i < l.size(); i++) text(g, l.get(scroll + i), 84, 124 + i * 26, scroll + i == 0 ? WHITE : 0xFFB8D4F0, false, 548);
+        if (max > 0) {                                                                // the scroll bar of the picture: a thumb in its track
+            int th = Math.max(14, (int) (290 * rows / (float) l.size()));
+            int ty = 108 + (int) ((290 - th) * (scroll / (float) max));
+            g.fill(sx(675), sy(ty), sx(698), sy(ty + th), argb(0xEFE589, 0.8f));
+        }
+        centred(g, stats ? "Log" : "Stats", 234, 451, WHITE, 270);
+        centred(g, "Close", 531, 451, WHITE, 270);
+    }
+
+    private void tabs(GuiGraphics g, int mx, int my) {
+        int n = PAGES.length, w = DW / n;
+        int ty = y0 + DH + 2;
+        hoverTab = -1;
+        for (int i = 0; i < n; i++) {
+            int tx = x0 + i * w;
+            boolean on = i == page, hot = mx >= tx && mx < tx + w - 2 && my >= ty && my < ty + 16;
+            if (hot) hoverTab = i;
+            g.fill(tx, ty, tx + w - 2, ty + 15, argb(on ? 0x2E8CAC : hot ? 0x1F3A6C : 0x0E1838, on ? 0.9f : 0.85f));
+            g.renderOutline(tx, ty, w - 2, 15, argb(on || hot ? 0xEFE589 : 0xB89A4A, on ? 0.95f : hot ? 0.9f : 0.55f));
+            String s = font.plainSubstrByWidth(LABELS[i], w - 6);
+            g.drawString(font, s, tx + (w - 2) / 2 - font.width(s) / 2, ty + 4, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
+        }
+    }
+
+    private void notice(GuiGraphics g) {
+        int ny = y0 + DH + 20;
+        g.blit(NOTICE, x0, ny, DW, 26, 0, 0, 758, 114, 758, 114);
+        String c = v.comment();
+        if (c == null || c.isEmpty()) return;
+        int n = Math.min(c.length(), (int) (Math.max(0f, t() - 6f) * 1.6f));
+        g.drawString(font, font.plainSubstrByWidth(c.substring(0, n), DW - 40), x0 + 20, ny + 9, 0xFFFFF4C2, false);
+    }
+
+    private void tooltip(GuiGraphics g, int mx, int my) {
+        List<Component> lines = new ArrayList<>();
+        for (String s : tip) if (s != null) lines.add(Component.literal(s));
+        if (!lines.isEmpty()) g.renderComponentTooltip(font, lines, mx, my);
+    }
+
+    // ---------------------------------------------------------------- input
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        int n = PAGES.length, w = DW / n, ty = y0 + DH + 2;
+        if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(i); return true; } }
+        if ((page == PAGE_EVOLVE || page == PAGE_SKILLS || page == PAGE_SWORD) && hoverNode >= 0) {
+            PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, hoverNode));
+            return true;
+        }
+        if (page == PAGE_MERGE) {
+            if (hoverNode >= 0) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_SCRAP, hoverNode)); return true; }
+            if (mx >= sx(237) && mx < sx(532) && my >= sy(362) && my < sy(412)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CONSOLIDATE, 0)); onClose(); return true; }
+        }
+        if (page == PAGE_LOG || page == PAGE_STATS) {
+            if (mx >= sx(95) && mx < sx(373) && my >= sy(423) && my < sy(478)) { go(page == PAGE_LOG ? PAGE_STATS : PAGE_LOG); return true; }
+            if (mx >= sx(392) && mx < sx(670) && my >= sy(423) && my < sy(478)) { onClose(); return true; }
+        }
+        return false;
+    }
+
+    private void go(int i) {
+        page = i;
+        scroll = 0;
+        if (i != PAGE_CASTS) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_REFRESH, i));      // the Casts page needs no data from the server
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double sxd, double syd) {
+        if (page == PAGE_LOG || page == PAGE_STATS) { scroll -= (int) Math.signum(syd) * 2; return true; }
+        if (hoverTab >= 0) { go(Math.floorMod(page + (syd > 0 ? -1 : 1), PAGES.length)); return true; }
+        return false;
+    }
+
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if ((page == PAGE_LOG || page == PAGE_STATS) && (key == 264 || key == 265)) { scroll += key == 264 ? 1 : -1; return true; }
+        return super.keyPressed(key, scan, mods);
+    }
+}

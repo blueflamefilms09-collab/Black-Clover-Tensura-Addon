@@ -4,10 +4,13 @@ package com.newuniverse.nusmp.client.shishou.system;
 public final class SystemLook {
     private SystemLook() {}
 
-    private static volatile boolean boot = true, tilt = true, popOut = true;
+    private static volatile boolean boot = true, tilt = true, popOut = true, forge = true;
 
     public static boolean boot() { return boot; }
     public static boolean tilt() { return tilt; }
     public static boolean popOut() { return popOut; }
+    /** The windows built on the Forge GUI art (7.x). Off = the plain drawn windows of before; also used automatically when the art is missing. */
+    public static boolean forge() { return forge; }
+    public static void setForge(boolean f) { forge = f; }
     public static void set(boolean b, boolean t, boolean p) { boot = b; tilt = t; popOut = p; }
 }

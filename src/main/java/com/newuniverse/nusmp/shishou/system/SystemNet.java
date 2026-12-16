@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 public final class SystemNet {
     private SystemNet() {}
 
-    public static final int KIND_OPEN = 0, KIND_BUY = 1, KIND_SCRAP = 2, KIND_REFRESH = 3, KIND_MAX = 3;
+    public static final int KIND_OPEN = 0, KIND_BUY = 1, KIND_SCRAP = 2, KIND_REFRESH = 3, KIND_CONSOLIDATE = 4, KIND_MAX = 4;
     public static final int STR_MAX = 120;
 
     public static volatile Consumer<View> clientView;

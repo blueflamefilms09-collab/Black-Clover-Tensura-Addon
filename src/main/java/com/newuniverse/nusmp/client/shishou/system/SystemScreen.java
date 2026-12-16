@@ -30,11 +30,11 @@ public class SystemScreen extends Screen {
     private static final int EVOLVERS = SystemRules.Node.SWORD_SENSORY.ordinal();
     private static final int W = 340, H = 262, INK = 0xFF0B1430, CYAN = 0x5ACEEA, GOLD = 0xEFE589;
 
-    private SystemNet.View v;
-    private int page;
-    private long born = System.currentTimeMillis();
-    private int hoverNode = -1, hoverTab = -1, scroll;
-    private boolean booting = com.newuniverse.nusmp.client.shishou.system.SystemLook.boot() && !bootShown;
+    protected SystemNet.View v;
+    protected int page;
+    protected long born = System.currentTimeMillis();
+    protected int hoverNode = -1, hoverTab = -1, scroll;
+    protected boolean booting = com.newuniverse.nusmp.client.shishou.system.SystemLook.boot() && !bootShown;
 
     public SystemScreen(SystemNet.View v) {
         super(Component.literal("System"));
@@ -46,9 +46,9 @@ public class SystemScreen extends Screen {
 
     @Override public boolean isPauseScreen() { return false; }
 
-    private static int argb(int rgb, float a) { return (Math.max(0, Math.min(255, (int) (a * 255))) << 24) | (rgb & 0xFFFFFF); }
+    protected static int argb(int rgb, float a) { return (Math.max(0, Math.min(255, (int) (a * 255))) << 24) | (rgb & 0xFFFFFF); }
 
-    private float t() { return (System.currentTimeMillis() - born) / 50f; }
+    protected float t() { return (System.currentTimeMillis() - born) / 50f; }
 
     /** No vanilla blur: the window draws its own dim backdrop in render (ScreenBlurGuardTest). */
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float partial) { }
@@ -257,7 +257,7 @@ public class SystemScreen extends Screen {
         return super.mouseScrolled(mx, my, sx, sy);
     }
 
-    private void setPage(int i) { page = i; scroll = 0; PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_REFRESH, i)); }
+    protected void setPage(int i) { page = i; scroll = 0; PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_REFRESH, i)); }
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {

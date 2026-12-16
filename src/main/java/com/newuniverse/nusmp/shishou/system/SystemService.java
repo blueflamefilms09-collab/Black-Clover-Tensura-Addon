@@ -161,6 +161,7 @@ public final class SystemService {
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
             }
+            case SystemNet.KIND_CONSOLIDATE -> SystemConsolidate.propose(p);                                          // 7.x: the Consolidation page asks her to look through the wielder's skills
             case SystemNet.KIND_SCRAP -> {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
                 if (s.stage() < SystemState.STAGE_LADY) { say(p, "《Consolidation needs the System Lady.》", ChatFormatting.GRAY); return; }

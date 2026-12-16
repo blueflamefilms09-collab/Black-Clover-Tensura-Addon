@@ -43,6 +43,7 @@ public final class FlatPropsConfig {
                 .define("codexContents", true);
         WIKI_SEARCH = b.comment("The Multiverse Wiki book opens a searchable book reader (a search box, a result list and flip-through pages). Off = it opens the Codex on its Wiki tab as before 6.37.0.")
                 .define("wikiSearch", true);
+        SYSTEM_FORGE = b.comment("The Shinso System windows are built on the Forge GUI art (frame, slots, tree). Off = the plain drawn windows.").define("systemForgeArt", true);
         SYSTEM_BOOT = b.comment("The Shinso System screen's boot-up animation the first time it opens in a session (click or any key skips it). Off = straight to the window.").define("systemBoot", true);
         SYSTEM_TILT = b.comment("The Shinso System window tilts and floats toward the mouse. Off = a still window.").define("systemTilt", true);
         SYSTEM_POPOUT = b.comment("Tabs and cards of the Shinso System window pop out when the mouse is over them. Off = flat buttons.").define("systemPopOut", true);
@@ -60,6 +61,7 @@ public final class FlatPropsConfig {
     }
 
     static void apply() {
+        try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(SYSTEM_FORGE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.set(SYSTEM_BOOT.get(), SYSTEM_TILT.get(), SYSTEM_POPOUT.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.set(true, true, true); }
         try { FlatProps.setDrawFlat(FLAT_PROPS.get()); } catch (IllegalStateException notLoaded) { FlatProps.setDrawFlat(false); }
         try { com.newuniverse.nusmp.vfx.HeroSolid.setSolid(HERO_SOLID_PARTS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.HeroSolid.setSolid(true); }
