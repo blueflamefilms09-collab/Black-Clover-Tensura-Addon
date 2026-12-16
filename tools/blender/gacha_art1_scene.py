@@ -136,7 +136,7 @@ def w_stonehide():
 
 def w_cinder():
     """Cantor's Cinderstaff (unique to the Cinder Sage, ~38 px): a gnarled black ROOT staff whose top forks into a ring of burnt wood with glowing ember cracks; inside the ring a living flame and three BURNING PAGES (he burns libraries); a red book hangs from the ring on a chain; embers rise."""
-    m.setk(1); root = R_('staff'); bk, kn, rd, gd = M('bw', '#2e262c', 'wood'), M('kn', '#1c161a', 'wood', seed=4), M('rd', '#8c2a2c', 'leather'), M('gd', '#e2b04a', 'metal')
+    m.setk(.72); root = R_('staff'); bk, kn, rd, gd = M('bw', '#2e262c', 'wood'), M('kn', '#1c161a', 'wood', seed=4), M('rd', '#8c2a2c', 'leather'), M('gd', '#e2b04a', 'metal')
     cr, hot, pg = M('cr', '#ff7a2a', 'glow', glow=3.2), M('em', '#ffc040', 'glow', glow=4), M('page', '#e8d6a8', 'cloth')
     f1, f2, f3 = M('f1', '#ff6a14', 'glow', glow=3.5), M('f2', '#ffa830', 'glow', glow=4.5), M('f3', '#fff0a0', 'glow', glow=6)
     pts = [(0, 0, 0), (1.0, 0.4, 5), (-0.9, -0.4, 11), (1.1, 0.3, 17), (-0.5, -0.2, 22), (0, 0, 25)]
@@ -159,7 +159,7 @@ def w_cinder():
     tube([(0, 0, 25), (0, 0, 24.2)], .25, gd, 4, 'chain'); tube([(0, 0, 25.0), (0, 0, 23.6)], .3, gd, 4, 'chain')
     blade([(-1.8, 0), (1.8, 0), (1.8, 3.2), (-1.8, 3.2)], 1.4, rd, (0, 0, 20.4), .2, 'book'); blade([(-1.8, 0), (-1.5, 0), (-1.5, 3.2), (-1.8, 3.2)], 1.5, gd, (0, 0, 20.4), 0, 'bookspine'); lathe(((0, 0), (.5, .2), (0, .6)), hot, 4, (0, -.9, 22.2), 'bookgem')
     for i in range(9): a_ = i * 2.4; lathe(((0, 0), (.4, .2), (0, .6)), hot, 4, (5.5 * math.cos(a_) * (.5 + i % 3 * .3), 0.8 * math.sin(a_), 33 + i * 1.5), 'ember')
-    return dict(r=(root, (0, 8), 1, (8, 0, 0)))
+    return dict(r=(root, (0, 8), .72, (8, 0, 0)))
 
 def w_gale():
     """Tempest spear, Blender-modelled (~44 px): shaft with a vine spiral and leaves, white grip, gold socket and swept fins, a 14 px beveled leaf blade (two crossed) with a glowing vein, feather tassel."""
@@ -212,7 +212,7 @@ def w_void():
 
 def w_doll():
     """Seraph Wing-Halberd (unique to the War-Doll Seraph, ~38 px): a pearl shaft with gold BALL JOINTS (she is a doll), navy grip, and a head made of a pearl spear point flanked by two fans of FEATHER blades (her six wings), gold quills, a gem at the collar, a floating halo ring above."""
-    m.setk(1); root = R_('glaive'); pw, gd, nv, ge, sw, sw2 = M('pw', '#eeeef4', 'cloth'), M('gd', '#e8b84a', 'metal'), M('nv', '#34388c', 'cloth'), M('ge', '#78b4ff', 'glow', glow=4), M('sw', '#fafafe', 'metal'), M('sw2', '#d4d8ea', 'metal')
+    m.setk(.7); root = R_('glaive'); pw, gd, nv, ge, sw, sw2 = M('pw', '#eeeef4', 'cloth'), M('gd', '#e8b84a', 'metal'), M('nv', '#34388c', 'cloth'), M('ge', '#78b4ff', 'glow', glow=4), M('sw', '#fafafe', 'metal'), M('sw2', '#d4d8ea', 'metal')
     tube([(0, 0, -3), (0, 0, 24)], 1.0, pw, 8, 'shaft')
     for z in (9, 17): lathe(((0, z - 1.8), (1.7, z - .9), (1.9, z), (1.7, z + .9), (0, z + 1.8)), gd, 8, (0, 0, 0), 'joint')
     lathe(((0, 0), (1.6, .2), (1.6, 6.4), (0, 6.6)), nv, 8, (0, 0, 2), 'grip'); [lathe(((1.4, 0), (2.0, .2), (2.0, .7), (1.4, .9)), gd, 8, (0, 0, 3 + i * 2.0), 'wrap') for i in range(3)]
@@ -227,7 +227,7 @@ def w_doll():
     tube([(0.8, 0, 13), (1.8, 0, 9), (1.2, 0, 5), (2.0, 0, 2)], .5, nv, 4, 'ribbon')
     tube([(5.5 * math.cos(t * .4488), 0, 40 + 5.5 * math.sin(t * .4488)) for t in range(0, 14)], .24, M('halo', '#fff0b0', 'glow', glow=1.8), 4, 'halo', True)
     for a_ in (0.7, 2.3, 3.9, 5.5): gem((5.5 * math.cos(a_), 0, 40 + 5.5 * math.sin(a_)), .6, M('star', '#ffffff', 'glow', glow=6), 4, 'star')
-    return dict(r=(root, (0, 8), 1, (10, 0, 0)))
+    return dict(r=(root, (0, 8), .7, (10, 0, 0)))
 
 def w_clock(hour=10, minute=10):
     m.setk(.8); root = R_('clockshield'); gd, br, dk, cr, am, ink = M('gd', '#e0b04a', 'metal'), M('br', '#a8743a', 'metal'), M('dk', '#2c2420', 'noise'), M('cr', '#ece0bc', 'cloth'), M('am', '#ffb040', 'glow', glow=5), M('ink', '#1c1612', 'noise')
