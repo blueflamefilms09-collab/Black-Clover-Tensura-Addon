@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.23.7: Teacher icons: the 64 px versions (owner's choice)
+CHANGED: the staged Teacher icons are the 64 x 64 ones: `textures/gui/skills/teacher_unique.png` and `teacher_ultimate.png`. The 16 and 32 px copies I staged in 6.23.6 moved out of the game resources to `docs/owner/art/teacher_icons/sizes/` (nothing deleted).
+STILL NOT WIRED: no Unique-stage Teacher skill id exists and `shishou` (Ultimate) is an animated 32 px icon with icon tests; I need your word on which skills get them. Also note the skill list draws icons at 32 px: a 64 px file is safe where the renderer samples the whole texture (detail views), but I could not confirm that for the ManasCore skill list, so I will test that before wiring it there.
+CAVEATS: not seen in a game.
+
 ## 6.23.6: Teacher skill icons staged (Unique crest, Ultimate scene), skill-icon generator installed
 NEW (staged, not wired): `textures/gui/skills/teacher_unique_{16,32,64}.png` (silver wolf crest on transparency) and `teacher_ultimate_{16,32,64}.png` (ivory spirit, gold sword, kneeling figure on emerald). Masters, hand-tuned overrides, checks and the preview are in `docs/owner/art/teacher_icons/`; the generator is in `.claude/skills/skill-icon/` (offline by default, no uploads, no API calls).
 WHY NOT WIRED: the registry has NO Unique-stage Teacher skill, so the Unique crest has no id. The only Teacher skill is the Ultimate `shishou` ("Shishou, the Teacher"; its abilities now live on the Shinso System wheel since 6.19.0). `shishou` is in the animated-icon manifest (`tools/skills/icons_v3.txt`, 12-frame strip, gold frame colour rule, must differ from the classic icon), so swapping its picture means changing the animated strip and the v3 icon tests together. Nothing existing was touched; Unlimited Gacha untouched.
