@@ -158,8 +158,8 @@ def decor(cid, s):
         px2(s, 'leg_r', 'front', [(1, 2), (2, 6), (1, 8)], ('y', 3)); px2(s, 'arm_r', 'front', [(1, 9)], ('y', 3))
     if cid == 'crimson_sovereign':
         s.mats['c'] = ramp('#c4203a')
-        px2(s, 'head', 'front', [(1, 1), (2, 2)], ('c', 3), True)                                                            # crimson hair streak
-        pass
+        px2(s, 'head', 'front', [(1, 1), (2, 2), (2, 3)], ('c', 3), True)                                                            # crimson hair streak
+        px2(s, 'head', 'front', [(6, 3), (6, 4), (5, 5)], ('c', 1))                                                                  # scar across the right cheek (as in the first version)
         px2(s, 'arm_r', 'front', [(1, y) for y in range(1, 9)] + [(2, 3), (2, 6)], ('c', 2)); px2(s, 'arm_r', 'right', [(1, 3), (1, 4), (1, 5)], ('c', 2))   # crimson sigil lines on the right arm
         px2(s, 'head', 'right', [(3, 5)], ('c', 4), True)                                                                            # earring
     if cid == 'veil_empress':
