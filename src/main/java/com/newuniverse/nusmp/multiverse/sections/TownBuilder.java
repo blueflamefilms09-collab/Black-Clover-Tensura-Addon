@@ -29,7 +29,7 @@ final class TownBuilder {
         return n;
     }
 
-    private static int house(ServerLevel l, int[] h, int cy, int x, int z, BlockPos.MutableBlockPos m) {
+    static int house(ServerLevel l, int[] h, int cy, int x, int z, BlockPos.MutableBlockPos m) {
         int n = 0, ht = TownLayout.height(h);
         boolean edge = h[2] == 0 || h[3] == 0 || h[2] == TownLayout.HOUSE - 1 || h[3] == TownLayout.HOUSE - 1;
         boolean corner = (h[2] == 0 || h[2] == TownLayout.HOUSE - 1) && (h[3] == 0 || h[3] == TownLayout.HOUSE - 1);

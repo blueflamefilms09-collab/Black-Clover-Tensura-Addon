@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.32.0: Sanctuary sections, phase 3: Hage Village
+NEW: Hage Village in the Sanctuary (well, paths, church with bell tower, six cottages, wheat plots); HageLayoutTest. No NPCs yet (they would be new named characters and need your preview first). KEPT: everything. See docs/owner/sanctuary_sections.md.
+
 ## 6.31.0: Sanctuary sections, phase 2: Clover Town
 NEW: Clover Town in the Sanctuary (plaza, fountain, streets, ~30 houses, the Black Bulls' hideout, the Knights' hall) with 8 existing Black Clover NPCs standing in its streets; TownLayoutTest. KEPT: everything. Details, cost and caveats in docs/owner/sanctuary_sections.md.
 

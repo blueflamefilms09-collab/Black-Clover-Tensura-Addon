@@ -19,7 +19,8 @@ public final class SectionRules {
     public static final List<Section> ALL = List.of(
             new Section("witches_woods", "black_clover", "The Witches' Woods", 0, -420, 56, "witches_forest", false, false),
             new Section("seabed_shore", "black_clover", "The Seabed Shore", 0, 420, 56, "sea_temple", true, false),
-            new Section("clover_town", "black_clover", "Clover Town", 420, 0, 72, "", false, true));
+            new Section("clover_town", "black_clover", "Clover Town", 420, 0, 72, "", false, true),
+            new Section("hage_village", "black_clover", "Hage Village", -420, 0, 48, "", false, true));
 
     /** How far from a section's edge a player wakes its build. */
     public static final int WAKE = 48;

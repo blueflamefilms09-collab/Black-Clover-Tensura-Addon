@@ -144,7 +144,7 @@ public final class SectionService {
     private static int column(ServerLevel l, Section s, int centreY, int x, int z, BlockPos.MutableBlockPos m) {
         int n = 0;
         int g = ground(l, x, z);
-        if (s.town()) return TownBuilder.column(l, s, centreY, x, z, g, m);
+        if (s.town()) return s.id().equals("hage_village") ? HageBuilder.column(l, s, centreY, x, z, g, m) : TownBuilder.column(l, s, centreY, x, z, g, m);
         if (s.moonGated()) {
             if (!SectionRules.lake(s, x, z)) return 0;
             if (Math.abs(g - centreY) > 12) return 0;                                       // a cliff edge: leave it as the land made it

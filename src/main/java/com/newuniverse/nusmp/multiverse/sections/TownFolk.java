@@ -29,7 +29,7 @@ final class TownFolk {
 
     static void pass(ServerLevel san) {
         for (Section s : SectionRules.ALL) {
-            if (!s.town() || !SectionService.isBuilt(s)) continue;
+            if (!s.town() || !s.id().equals("clover_town") || !SectionService.isBuilt(s)) continue;
             boolean near = false;
             for (ServerPlayer p : san.players()) if (SectionRules.inside(s, p.getX(), p.getZ(), NEAR)) { near = true; break; }
             if (!near) continue;

@@ -15,3 +15,9 @@ NEW: `clover_town` section at (420, 0), radius 72: flat pad, plaza with fountain
 PEOPLE: the first 8 EXISTING Black Clover NPCs of the roster stand on 8 street posts (a second instance next to their Hub promenade post; they carry their own mark `nusmp_town_folk`, so the Hub pass never touches them; one each, counted every 5 s, only with a player within 64 blocks and only on loaded ground). NO new named NPC was made, so rule 18's preview does not apply; a new unique Clover NPC (shopkeeper, guard) needs a Blockbench preview first.
 COST: the build is the same bounded job (one section at a time, <= 1800 blocks and 4 ms a tick, about 150k blocks in all, a few seconds of ticks); the folk pass is one box scan every 5 s while a player is near, at most 8 entities.
 CAVEATS: not seen in a game; the town is flattened to the height of its middle, so a steep site leaves rock standing above the pad (cleared to 12 blocks) or a shallow fill (4 blocks) below; houses are empty boxes (no interiors, no loot); the other Black Clover places (Hage, kingdom capitals) are not built yet.
+
+## 6.32.0, phase 3: Hage Village
+NEW: `hage_village` section at (-420, 0), radius 48 (owner wrote "Hajj"; read as Hage, Asta's home village): well with water, two dirt paths, the little stone church with a bell tower and a bell, six cottages, four wheat plots with a water row. `HageLayout` (pure, HageLayoutTest), `HageBuilder` (cottages reuse TownBuilder's house).
+PEOPLE: none. Hage's own people (Sister Lily, Father Orsi, the orphans, Asta's family) are not in the mod, so each would be a NEW named NPC and needs a Blockbench preview before it is wired (rule 18). Ask for it and a preview comes first.
+COST: same bounded build job (about 7k columns, a few thousand blocks a tick at most); no new per-tick work, no packets.
+CAVEATS: not seen in a game; flattened to the middle's height; interiors empty; wheat is full-grown-free (age 0) until it grows.
