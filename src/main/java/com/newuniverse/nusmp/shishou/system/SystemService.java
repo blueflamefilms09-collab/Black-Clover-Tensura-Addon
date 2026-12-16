@@ -325,6 +325,18 @@ public final class SystemService {
         i.markDirty();
     }
 
+    /** For the admin command: the online wielder or null. */
+    static ServerPlayer adminWielder(MinecraftServer server) { return onlineWielder(server); }
+
+    /** For the admin command: sets the Shinso System's mastery to a percent of its max. False when the player has no such skill. */
+    static boolean adminSetMastery(ServerPlayer p, int percent) {
+        ManasSkillInstance i = shinsoInstance(p);
+        if (i == null) return false;
+        i.setMastery(i.getMaxMastery() * Math.max(0, Math.min(100, percent)) / 100.0);
+        i.markDirty();
+        return true;
+    }
+
     // ---------------------------------------------------------------- skills: the wielder has the Shinso System (and the System Lady after her farewell)
     private static Skills skillsOf(ServerPlayer p) {
         try { return SkillAPI.getSkillsFrom(p); } catch (RuntimeException e) { return null; }

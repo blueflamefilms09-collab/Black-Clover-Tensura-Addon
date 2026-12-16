@@ -30,3 +30,7 @@ KEPT: everything else (screens, cutscene, nodes, Authority, Lady).
 COST: server, one skill lookup per meal/kill/press (no scan, no tick work); network: none new; client: none.
 TESTS: `SystemGateTest` (5; logic also checked with a plain javac main locally, JUnit jar download was rate-limited), self-test `relic.shishou_system` extended (same prefix, smoke list unchanged).
 CAVEATS: not compiled by me (CI is the first compile); not seen in a game; skill description text not yet updated to mention mastery.
+
+## Stage B (admin command and icon test)
+NEW: `/multiverse shishou system status | stage <0-4> | points <n> | authority <n> | mastery <0-100> | node grant|revoke <id> | timers` (permission 2; edits the one world record, re-syncs skills and the screen; rule 21). `ShinsoIconPathsTest`: every texture the Shinso client names exists (9 found, 0 missing), item models name real textures, the four icons are real pictures (checked locally with a Python equivalent: none is the magenta/black checker). `SystemState` got four `admin*` methods; `ShishouCommand` one appended `.then(...)` line.
+COST: command only, no tick work. CAVEATS: not compiled by me; not seen in a game. The plaid report stays unreproduced (all files and paths fine): needs a screenshot of where it shows.
