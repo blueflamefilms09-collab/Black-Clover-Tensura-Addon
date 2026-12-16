@@ -40,7 +40,7 @@ public final class SkillAdmin {
 
     private static List<String> ids() {
         List<String> out = new ArrayList<>();
-        for (ResourceLocation id : SkillAPI.getSkillRegistry().keySet()) out.add(id.toString());
+        for (ResourceLocation id : SkillAPI.getSkillRegistry().getIds()) out.add(id.toString());
         return out;
     }
 

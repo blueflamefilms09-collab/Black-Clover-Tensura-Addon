@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.28.1: admin tool compile fix
+FIXED: 6.28.0 did not compile (`keySet()` is not on the skill registry; the tool now lists it with `getIds()`). Everything of 6.28.0 is in this release: /skilltest, the nusmpAdminSkillTest game rule, the three wiki chapters, the Shinso System flicker fix.
+
 ## 6.28.0: Admin skill tools, wiki chapters on skills and evolution, Shinso System no longer flickers
 NEW (owner rule 21): `/skilltest` (permission 2): list, grant, grant_all, revoke, cooldowns, refill, mastery, check, for EVERY registered skill; game rule `nusmpAdminSkillTest` clears cooldowns and refills magicule of online operators once a second. Works on dedicated servers, covers future skills automatically. Self-test `skill.admin`, `SkillAdminRulesTest`, docs/owner/admin_skill_testing.md.
 NEW (wiki): three chapters appended at the end (43 how you get skills, 44 evolution, mastery and points, 45 admins testing skills). Honest: the old Skill Points and Skill Books are gone, so the wiki explains what replaced them.
