@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.19.0: the Shishou sword's Ultimate folded into the Shinso System skill
+CHANGED: the sword no longer hands out a separate Ultimate skill "Shishou, the Teacher" by default (`shishou.skill.grantUltimateSkill` now false; setting it true restores the old grant). Its nine modes (Telekinesis, Sensory, Defence, Offence, Storage, Magic, Counsel, Akashic, Borrowed) are appended to the Shinso System wheel after System and Potential Release, and use the same server-decided code, per-ability picks, sword mana and cooldowns. A wielder who still has the old Ultimate loses it on the next sync (the grant check); everything it did is on the Shinso System wheel.
+KEPT: the old `shishou` Ultimate skill stays registered (saves load, the setting brings it back). Tooltip text updated.
+CAVEATS: not seen in a game. The plaid icons and the scroll of long item text are not done yet (see docs/owner/todo_and_removals.md).
+
 ## 6.18.0: size cut (owner approved): old flat meshes removed, weapon textures at 512 px
 REMOVED (owner said yes): `weapon_meshes/flat_parts_old` (44 old flat bow/spear meshes; the renderer already skipped every one of them since 4.62.1). Tests `HeroSolidTest` and self-test `HeroSolidSelfTests` now check the solid meshes only.
 CHANGED (owner said yes, lossy): 678 weapon textures of 1024 px or more in `textures/entity/weapon` and `weapon_vu` are stored at 512 px (same layout, normalized UVs; palette textures re-quantised to the same colour count). Preview: `docs/previews/size/texture_512_before_after.png`.

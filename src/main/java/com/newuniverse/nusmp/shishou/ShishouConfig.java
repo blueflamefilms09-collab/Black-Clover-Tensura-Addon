@@ -90,7 +90,7 @@ public final class ShishouConfig {
         FEED_GAP = b.comment("Ticks between two feeding clicks of one player.").defineInRange("feedGapTicks", 4, 1, 100);
         b.pop();
         b.push("skill");
-        GRANT_SKILL = b.comment("The wielder is given the Tensura Ultimate skill Shishou when he claims the sword and loses it when the sword is no longer his. false = no skill is given (the /multiverse shishou cast route still works).").define("grantUltimateSkill", true);
+        GRANT_SKILL = b.comment("6.19.0: default false, the sword's modes now live in the Shinso System skill. true = the wielder is also given the separate Tensura Ultimate skill Shishou when he claims the sword and loses it when the sword is no longer his. false = no separate skill is given (the /multiverse shishou cast route still works).").define("grantUltimateSkill", false);
         b.pop();
         b.push("storage");
         STORAGE_ROWS = b.comment("Rows of Stomach, the internal storage (3 = 27 slots, up to 6 = 54).").defineInRange("rows", ShishouRules.STORAGE_ROWS_DEFAULT, 3, 6);
