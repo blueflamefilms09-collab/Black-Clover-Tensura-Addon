@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.17.1: recompression only where the file type stays the same
+FIXED: 6.17.0 failed three texture tests because oxipng also changed the PNG colour type or bit depth of some files (pixels identical, file layout not). 2,434 such files were put back exactly as before; the 2,786 recompressed files keep their colour type and bit depth. Fewer bytes saved than 6.17.0 planned.
+
 ## 6.17.0: lossless PNG recompression (size rule, 400 MB cap)
 CHANGED: 5,220 PNG files were rewritten smaller by oxipng, pixel for pixel identical (each checked against the original; 810 files that could not be proven identical were left alone; the Time Magic textures were not touched). Saved about 30 MB of PNG data (181 -> 151 MB on the files changed).
 NEW: owner rules 16-20 in CLAUDE.md, `docs/owner/size_audit.md`, `docs/owner/todo_and_removals.md`.
