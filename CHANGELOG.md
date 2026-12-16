@@ -1,5 +1,50 @@
 # Changelog
 
+## 6.36.0: devil contract offers you can keep (double contracts), /multiverse rules, rule 23
+
+NEW (owner request): when a devil calls a player it now leaves a Contract Offer, a written book that stays an hour, instead of a 30 second chat window. Every 20 minutes a chat line says "You have a contract available from X ... Would you like to accept it?" with [Open] and [Decline]. Right-click the book, press [Open] or type `/devil offer` to hear the offer and read the terms (the usual signing screen); `/devil offer decline` drops it. Players who already have a devil are called too (double contract) when their capacity allows it. The offer survives logout and is dropped when signed, declined, expired or the devil is taken.
+NEW (admin, rule 23): `/devil offer give <player> <devil>`, `/devil offer age <player> <minutes>` (skips the waits to test the 20 minute reminder and the 60 minute expiry), `/devil offer clear <player>`; `/multiverse rules [filter]` lists every `nusmp` game rule with its value (NeoForge 21.1 cannot add a game-rule category, so the prefix and this list are the separate section). New CLAUDE.md rule 23: every new feature gets admin commands or game rules.
+REPLACED: the 30 second call offer (the signing window itself still exists, it opens from the book). KEPT: rituals, trials, the terms panel, [Sign]/[Refuse], the 2 percent call chance and 20 minute roll.
+COST: no tick work; the once-a-minute calling sweep reads three tags per player; one chat line per player per 20 minutes; one inventory pass when an offer is removed.
+TESTS: `DevilCallingRulesTest` (hold, remind, expiry, eligibility), `GameRuleListTest`.
+CAVEATS: not seen in a game. NOT DONE: the full UI redesign (tabs, higher quality), a UI list of held offers beyond the book and chat.
+
+## 6.35.1: fix the 6.35.0 build (wiki order clash, kit icon test)
+
+FIXED: the UR follower wiki chapter had the same order (48) as the Unlimited Gacha chapter, now chapter 49; the skill icon test now also accepts the follower-kit passive and wheel-move icons. 6.35.0 never published (its CI build failed); everything in its changelog is in this release.
+REPLACED: nothing. KEPT: everything. COST: none. TESTS: `WikiBookAssetsTest`, `SkillIconsV3Test` were the two failures.
+
+## 6.35.0: Shinso sword modes unlocked with Evolution points, Teacher Ultimate migration, node casts, UR follower kits
+
+NEW (Shinso): the Shishou sword's modes except Telekinesis are now unlocked with Evolution-point nodes in the System screen (Sensory 3, Defence 5, Offence 6, Storage 4, Counsel 2, Magic 8, Akashic 12, Borrowed 10); setting `lockModesBehindNodes` (default on). Node casts (Inferno Burst, Dimension Jump/Sword, Core Pierce, Convergence, Form Transformation) with a setting that locks casts behind Potential Release (`lockCastsBehindRelease`). Skills and Evolution pages scroll. Sword hilt fix: a 14-quad collar closes the gap between grip disc and guard head.
+CHANGED: the old Ultimate "Shishou, the Teacher" (`shishou`) is stripped from every holder and replaced by a gold chat notice ("You have downloaded the newest version of Anime Multiverse. You had X; it was moved into Y", hover = how it works now, click runs /multiverse shishou skills); the registry id stays so old worlds load; new generic `skill/migration/SkillMigrations`. Holders re-equip the sword and get the Shinso System Unique.
+NEW (followers): kits for the UR followers Dawnbreaker, Ember Archmage and Winterfang (15 skills: 9 extras, 3 uniques with 8 passives and 7 wheel moves, 3 ultimates), 36 icons, wiki chapter 49, admin ids, gifts. Framework got UR/SUR rank counts.
+REPLACED: the Teacher Ultimate (see CHANGED, owner's answer). KEPT: everything else; the SUR kits are not built.
+COST: unchanged budgets; migration runs once per login per holder; kit casting stays once a second per follower.
+TESTS: CI smoke green on both lane branches; merge conflict in ClientShot resolved by keeping both scenes (followers and System screen).
+CAVEATS: not seen in a game. NOT DONE: sneak+right-click cycling of Magic/Akashic/Borrowed on the sword, animated Shinso/Lady icons, wiki chapter for unlocks, special passives/awakened forms/domains/summons for the UR kits, SUR kits, follower looks (paused).
+
+## 6.34.0: Unlimited Gacha Unique + Ultimate, follower skill kits, System screen round 2, Shinso admin commands
+
+NEW (Unlimited Gacha): the Unique `unlimited_gacha` now plays weak (ceiling SR, double price, 30 rolls a day, 2 followers, followers get x0.6 of the EP share) and rolls give mastery. NEW Ultimate `unlimited_gacha_ultimate` ("Unbound"): the whole ladder, a ten-roll counts as 3 rolls, 200 rolls a day, 6 followers, x1.5 share; reached by evolving a mastered Unique with enough EP. Server settings `gachaStages` (false = old behaviour), `gachaUniqueCeiling`, `gachaUniqueCostMult`, `gachaMasteryPerRoll`. Wiki chapters 47/48.
+NEW (follower kits): data-driven skill kits for 8 followers (stonehide, moonblade, cinder_sage, gale_lancer, aurora_maid, void_fletcher, war_doll, clockwork): 25 skills, 57 wheel modes, gifts and loved items, icons. Followers hold their kit, auto-toggle passives and pick their own casts. Settings `kitEnabled`, `kitCostScale`, `kitDamageScale`, `kitDrain`, `kitBaseDamage`. The Wavecaller Adept set is untouched.
+NEW (Shinso System screen round 2): boot-up animation, hover pop-out tabs and cards, scroll wheel, Lady comments, 40-line log, Stats page (Tensura + Minecraft stats), mastery bar. Client switches `visual.systemBoot`, `systemTilt`, `systemPopOut`.
+NEW (admin, rule 21): `/multiverse shishou system status | stage <0-4> | points <n> | authority <n> | mastery <0-100> | node grant|revoke <id> | timers` (permission 2). Test `ShinsoIconPathsTest` checks the Shinso icons are real pictures.
+REPLACED: nothing (the Unique's numbers are weaker on purpose, owner's request; `gachaStages=false` restores them). KEPT: all old pages, modes, packets, the Collection screen, the Adept set.
+COST: kit casting is per follower once a second with the existing perf budgets; no new packets for the Gacha pair; the Stats page is built on the server only when opened; icons add a few KB.
+TESTS: `GachaStageRulesTest`, `KitCatalogTest`, `SystemCommentsTest`, `ShinsoIconPathsTest`; self-tests `gacha.stage`, `skill.kit`; CI smoke green on both lane branches.
+CAVEATS: not seen in a game (stock VFX on the kits). NOT DONE: Authority costs and most node casts, Orders and Record screens, HUD bar, follower looks (paused, owner will send references), the other follower kits (KIT-B lane). Plaid Shinso icons could not be reproduced from the files, a screenshot is needed.
+
+## 6.33.0: Shinso System stage A: Potential Release needs full mastery and evolves into the System Lady
+
+NEW: Potential Release (the Shinso System and System Lady modes) now needs the Shinso System skill FULLY MASTERED. Until then it answers "Potential Release is locked: master the Shinso System first (N%)." The first mastered release starts the evolution story into the System Lady at any health. Server setting `progress.requireShinsoMastery` (default true; false restores the old behaviour: always usable, story at a quarter health).
+NEW: the Shinso System's mastery is earned as a share of the skill's own max: +4% per rank-up (ranks 5 to 30 fill it), up to +1% per meal, +0.1% per System press, +0.05% per wielder kill, +0.4% per boss.
+TESTING: `/skilltest grant <you> shinso_system`, then `/skilltest mastery <you> shinso_system max` makes Potential Release usable at once; `/skilltest grant <you> system_lady` and `unlimited_gacha` work as before.
+REPLACED: nothing. KEPT: all screens, the cutscene, nodes, Authority, the Lady's body.
+COST: one skill lookup per meal, kill or press; no tick work, no new packets.
+TESTS: `SystemGateTest` (5), self-test `relic.shishou_system` extended; CI build and smoke test green on the lane branch.
+CAVEATS: not seen in a game. The skill description does not mention mastery yet. NOT DONE: Authority costs, the new System screen (boot animation, hover buttons, Stats page), the casts behind the nodes, passives P2-P10, Orders/Record screens, `/shinso` admin command (lane SYSTEM is on them). Follower skills (lane KIT-A/B) and the Unlimited Gacha Unique/Ultimate pair are not in this build.
+
 ## 6.32.0: Sanctuary sections, phase 3: Hage Village
 NEW: Hage Village in the Sanctuary (well, paths, church with bell tower, six cottages, wheat plots); HageLayoutTest. No NPCs yet (they would be new named characters and need your preview first). KEPT: everything. See docs/owner/sanctuary_sections.md.
 
