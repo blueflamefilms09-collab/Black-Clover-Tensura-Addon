@@ -59,8 +59,9 @@ def male_fit(name, skin, hair, eyes, box, trim, head='asta', lash='#3a3a48', sli
     for x in (0, 1, 2, 5, 6, 7): s.px('body', 'front', x, 3, ('s', 1))                          # shadow line under the pecs
     for y in (4, 6, 8):
         for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 3))                            # ab blocks
+    for y in range(4, 9): s.px('body', 'front', 3, y, ('s', 1))                                 # sternum centre line (one column, reads as the line between the ab columns)
     for y in (5, 7):
-        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 1))                            # gaps
+        for x in (1, 2, 5, 6): s.px('body', 'front', x, y, ('s', 0))                            # gaps, a step darker
     for y in (6, 7):
         for x in (0, 7): s.px('body', 'front', x, y, ('s', 1))                                  # obliques (faint)
     for x in (0, 1, 6, 7): s.px('body', 'front', x, 9, ('s', 1))                                # hip V lines
