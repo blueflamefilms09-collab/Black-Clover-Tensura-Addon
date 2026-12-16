@@ -103,3 +103,12 @@ Open question for main: the full `build` job (all unit tests) did not run for th
 **Worst-case cost:** one saved-tag write and one 20-byte packet per paid player per kill (max 16 players), nothing per tick; the sceptre buffs are plain item attribute modifiers (no tick work); client menu = 20 widgets only while open.
 
 **Caveats / not done:** (1) Rule 24 advancements are NOT done: `tools/quests/spec_adv.py` lives only on main's branch, and my branch has not merged it; will add once main merges or says merge. (2) No 1-of-1 claim for unique skills (the pool avoids Tensura Unique skills on purpose, so no claim registry was needed). (3) Skill list of the spec (36 stealable mod skills) is a separate system and still not built; this menu is the owner's "choose a skill" reward. (4) The kill reward needs real play to be seen; the pick flow is covered by pure tests, the pool and sceptre by the smoke self-tests. (5) The sceptre in his hand (boss model) and the in-hand look in game have not been seen in a running game. (6) Fighters list is not saved over a server restart mid-fight.
+
+## Piece 4 preview: the little necromancer (quest NPC for the floating island)
+
+Per the owner: the way up to the island is a quest, not a crafted grimoire (the Veldanava Grimoire idea is dropped). This is the PREVIEW only, nothing is wired into the mod (rule 18). Model: `tools/blockbench/nameless/necromancer_npc.py` (a .bbmodel written by script, rule-15 fallback, rendered in the real web Blockbench), 48 cubes, at most 288 quads; renders in `docs/owner/art/nameless_current/necromancer/`.
+- **Look:** a small young necromancer, player-model proportions. Deep violet hooded cloak with mint trim and a flowing back, white hair under the hood, glowing mint eyes, a bone rib guard, bone pauldrons with small horns, bone bracers, a skull belt buckle, a soul-lantern on the hip.
+- **Weapon:** a gnarled staff topped with a skull and a green soul-flame (separate from Nameless's sceptre).
+- **Skills (proposal):** Grave Hands (three bone hands grab the nearest foes), Soul Lantern (a flash that heals him and his undead), Bone Ward (a short shield). He is a quest giver and keeps out of the fight unless attacked.
+- **Quest (proposal):** find him, he asks the group to clear undead for him, then he shows the way to the floating island and carries the group up to a per-group island copy.
+- **Not seen yet:** the pose is static; the hand only roughly meets the staff.
