@@ -157,6 +157,7 @@ public final class GuiMoveRegistry {
         fixed("client/ui/GuiScale.java", "the GUI Size framework: its hooks wrap the other GUIs");
         fixed("client/shishou/system/SystemClient.java", "the System Lady screen and story overlay: a centred full-screen window and a cutscene, not a HUD element");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
+        fixed("client/nameless/VeldanavaMenuScreen.java", "the Veldanava skill-pick menu: a centred modal window the server opens after a win, not a HUD element");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");
         fixed("client/ui/GuiSizeScreen.java", "the GUI Size settings screen, the tool that sizes things");
         fixed("client/mega/system/SystemEditScreen.java", "the System window's own edit tool (kept; global edit mode moves the same place)");
