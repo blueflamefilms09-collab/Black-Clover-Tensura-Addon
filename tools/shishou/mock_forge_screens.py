@@ -37,11 +37,11 @@ def skills():
 
 def evolution():
     im, d = base("evolution"); title(d, "EVOLUTION  -  40 points")
-    pos = [(115, 148), (207, 148), (337, 148), (429, 148), (551, 148), (650, 148), (168, 245), (385, 245), (597, 245), (385, 381)]
-    names = ["Form", "Parallel", "Heaven", "Doppel", "Doppel SP", "Inferno", "Taker SP", "Space-Time", "Flash", "High-Speed"]
-    cost = [5, 5, 6, 18, 10, 8, 10, 12, 8, 4]; own = {0, 1, 2, 5}
+    pos = [(382.5, 383.6), (169, 246.7), (383.2, 247), (596.4, 246.6), (116.5, 149.5), (215.2, 149.5), (337.5, 149.6), (429.4, 149.5), (551.7, 149.2), (649.8, 149.6)]      # fitted centres
+    names = ["Parallel", "Hi-Speed", "Space-Time", "Doppel.", "Form", "Heaven", "Flash", "Inferno", "Doppel SP", "Taker SP"]
+    cost = [5, 4, 12, 18, 5, 6, 8, 8, 10, 10]; own = {0, 1, 4, 5, 7}
     for (x, y), n, c, i in zip(pos, names, cost, range(10)):
-        r = 62 if i == 9 else 33
+        r = 58 if i == 0 else 32
         if i in own: d.ellipse((x - r + 4, y - r + 4, x + r - 4, y + r - 4), fill=(20, 110, 130, 200))
         d.text((x, y - 6), n, font=FS, fill=WHITE, anchor="mm"); d.text((x, y + 11), "owned" if i in own else f"{c}", font=FS, fill=CYAN if i in own else GOLD, anchor="mm")
     return im
