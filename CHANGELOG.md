@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.17.0: lossless PNG recompression (size rule, 400 MB cap)
+CHANGED: 5,220 PNG files were rewritten smaller by oxipng, pixel for pixel identical (each checked against the original; 810 files that could not be proven identical were left alone; the Time Magic textures were not touched). Saved about 30 MB of PNG data (181 -> 151 MB on the files changed).
+NEW: owner rules 16-20 in CLAUDE.md, `docs/owner/size_audit.md`, `docs/owner/todo_and_removals.md`.
+REPLACED: nothing. KEPT: every texture, same pixels, same names. REMOVED: nothing.
+CAVEAT: the jar was 488 MB at 6.16.1; this release shows the new size, which is still expected to be over 400 MB. Next steps (mesh text packing, sound re-encode) and the lossy options wait for the owner.
+
 ## 6.16.1: Dominion drain pays through the skill helper
 FIXED: `UltimateClassSourceScanTest` wants NU skills to pay through `charge`; the Dominion's per-second drain wrote magicules directly. It now uses `charge`. No other change from 6.16.0 (which has no release; this is the build of it).
 
