@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.43.1: the three Blue forms use the upright Super Saiyan hair shape
+
+CHANGED (owner choice): Super Saiyan Blue, Perfected Blue and Blue Kaio-ken now wear the `ss` (upright flame) wedge hair instead of `god`. Super Saiyan God (red) keeps `god`. The Blender builder table and the line-up tool follow. KEPT: all tints, glows and the `god` shape itself. COST: none (same hair limits). TESTS: the saiyan test package. CAVEATS: not seen in a game.
+
 ## 6.43.0: the approved Saiyan hair and its flowing motion (players and the Goku boss)
 
 REPLACED (owner-approved guide, `npc_skin_guide/04_SAIYAN_HAIR.md`): the thin-stick strand layout is swapped for `saiyan/SaiyanSpikes` (a few wide overlapping wedge spikes, every form's shape as approved, not redesigned). The old layout stays in `StrandHair`; setting `saiyan.saiyanSpikes = false` brings it back.
