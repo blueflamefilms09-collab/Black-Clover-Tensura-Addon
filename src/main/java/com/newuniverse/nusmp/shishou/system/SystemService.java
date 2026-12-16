@@ -164,6 +164,14 @@ public final class SystemService {
         }
     }
 
+    /** May this player use the sword mode: always for Telekinesis, otherwise only with its node (server setting {@code lockModesBehindNodes}). */
+    public static boolean modeUnlocked(ServerPlayer p, String modeId) {
+        SystemRules.Node n = SystemRules.nodeForMode(modeId);
+        if (n == null || !com.newuniverse.nusmp.shishou.ShishouConfig.lockModes()) return true;
+        MinecraftServer server = p.getServer();
+        return server != null && st(server).has(n);
+    }
+
     /** One press of a node cast (Inferno Burst ... Guardian Armour); index into {@link SystemCastRules.Cast}. */
     public static void cast(ServerPlayer p, int index) {
         if (!wielder(p) || !act(p)) return;

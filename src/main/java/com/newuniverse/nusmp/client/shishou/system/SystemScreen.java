@@ -156,7 +156,10 @@ public class SystemScreen extends Screen {
     private void skills(GuiGraphics g, int x, int y, int mx, int my, boolean buy) {
         SystemRules.Node[] ns = SystemRules.Node.values();
         int col = 0, row = 0;
-        for (int i = 0; i < ns.length; i++) {
+        int maxRow = Math.max(0, (ns.length + 1) / 2 - 5);
+        scroll = Math.max(0, Math.min(maxRow, scroll));
+        int skip = scroll * 2;
+        for (int i = skip; i < Math.min(ns.length, skip + 10); i++) {
             SystemRules.Node n = ns[i];
             boolean own = (v.owned() & n.bit()) != 0L;
             int bx = x + col * 160, by = y + row * 32;
@@ -228,6 +231,7 @@ public class SystemScreen extends Screen {
     public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         if (booting) return true;
         if (hoverTab >= 0 || (my - height / 2.0) < -H / 2.0 + 40) { int np = Math.floorMod(page + (sy > 0 ? -1 : 1), TABS.length); setPage(np); return true; }
+        if (page == 1 || page == 2 || page == 3) { scroll -= (int) Math.signum(sy); return true; }
         if (page == 5 || page == 6) { scroll -= (int) Math.signum(sy) * 2; return true; }
         return super.mouseScrolled(mx, my, sx, sy);
     }
@@ -237,7 +241,7 @@ public class SystemScreen extends Screen {
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
         if (booting && key != 256) { booting = false; bootShown = true; return true; }
-        if ((page == 5 || page == 6) && (key == 264 || key == 265)) { scroll += key == 264 ? 1 : -1; return true; }       // down / up
+        if ((page == 1 || page == 2 || page == 3 || page == 5 || page == 6) && (key == 264 || key == 265)) { scroll += key == 264 ? 1 : -1; return true; }       // down / up
         return super.keyPressed(key, scan, mods);
     }
 
