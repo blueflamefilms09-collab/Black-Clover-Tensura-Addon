@@ -1,5 +1,8 @@
 # Changelog
 
+## 6.30.0: Sanctuary sections, phase 1 (Black Clover)
+NEW: the Witches' Woods and the Seabed Shore, built on first approach in the Sanctuary; hidden root pit door to the Witches' Forest (sneak), full-moon lake door to the Sea Temple; wiki chapter 46; self-test section.layout. KEPT: everything old (Linked Worlds, realms, Gate Sigils). See docs/owner/sanctuary_sections.md for cost, tests and what is not in yet.
+
 ## 6.29.2: /multiverse djinn repair
 NEW (admin): `/multiverse djinn repair <player>` ends any Equip, sets the Djinn's assimilation ("stress") to 0, clears the Maso lockout, and re-binds the ledger to the player when their own record still names the Djinn but the ledger lost the owner. Why: a player reported their Djinn "left" them with stress at 100 while they still hold the vessel. FOUND BY READING (not reproduced): assimilation only falls 0.004 per second at rest (about 7 h from 100), and rises 0.03 per second in a Half Equip, so an equip that keeps restarting pins it at 100; "Your vessel left you" ends the Equip (6.29.0 now waits 6 s) and "no longer bound to you" drops the bond when the ledger shows another or no owner. The repair fixes the stuck state; the rest-decay speed is the owner's balance call.
 COST: admin command only.
