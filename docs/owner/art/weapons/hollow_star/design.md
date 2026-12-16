@@ -1,7 +1,7 @@
 # Starless Orrery - weapon of hollow_star (design, Blender model, NOT wired)
 
 Model: `weapon.png`, `weapon_side.png`, `weapon.glb`. Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `tools/blender/gacha_weapons_v4.py`). Original design.
-Kind: staff (two-handed caster staff); rebuilt as a true 3D version of the same design: thick faceted ring, dark void sphere, five 3D gold stars. Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): magic_interference, barrier_piercing.
+Kind: staff (two-handed caster staff); built like Emberwake (same gold wing prongs rooted in the collar) with its own head: thick faceted violet ring, dark void sphere, five 3D gold stars that SPIN around it (spin.gif, keyframed in weapon.glb). Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): magic_interference, barrier_piercing.
 
 ## Three abilities
 1. **Void Eclipse** - Opens the hollow ring in front of her for 3 s; it swallows projectiles and spells that enter and fires them back at the caster at double speed.

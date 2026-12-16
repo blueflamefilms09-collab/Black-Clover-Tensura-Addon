@@ -1,7 +1,7 @@
 # Emberwake, the Phoenix Scepter - weapon of ember_archmage (design, Blender model, NOT wired)
 
 Model: `weapon.png`, `weapon_side.png`, `weapon.glb`, plus `weapon_v4.png` / `weapon_v4.glb` (improved staff try, see below). Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `tools/blender/gacha_ember_archmage_staff_v3.py`). Original design.
-Kind: staff (two-handed caster staff). Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): magic_interference, severance.
+Kind: staff (two-handed caster staff); v5: lit bronze-gold phoenix-wing prongs cradling a fiery orb, orbit ring and flame petals; the orbit ring and the petals SPIN in opposite directions (spin.gif, keyframed in weapon.glb). Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): magic_interference, severance.
 
 ## Three abilities
 1. **Rebirth Pyre** - Once per long cooldown, lethal damage instead spends a phoenix charge: revive at 30% HP inside a ring of flame that burns and pushes enemies away.

@@ -56,6 +56,18 @@ def blade_path(n, P, width, thick, m, steps=14, curve=None):
         t = i / steps; p = P(t); q = P(min(1, t + .02)) - P(max(0, t - .02)); T = q.normalized(); N = Vector((-T.z, 0, T.x)); B = Vector((0, 1, 0)); w, th = width(t), thick(t)
         rings.append([p + N * w, p + B * th, p - N * w * .35, p - B * th])
     return loft(n, rings, m)
+def blade_c(n, P, width, thick, m, steps=14):
+    """single-edge blade whose cross-section is CENTRED on the path (edge at +N, spine at -N), so a straight blade sits exactly on the hilt axis; closed at both ends."""
+    rings = []
+    for i in range(steps + 1):
+        t = i / steps; p = P(t); q = P(min(1, t + .02)) - P(max(0, t - .02)); T = q.normalized(); N = Vector((-T.z, 0, T.x)); B = Vector((0, 1, 0)); w, th = width(t), thick(t)
+        rings.append([p + N * w, p + N * w * .25 + B * th, p - N * w + B * th * .7, p - N * w - B * th * .7, p + N * w * .25 - B * th])
+    return loft(n, rings, m)
+ANIM = []
+def spin_group(objs, center, axis=2, turns=1):
+    bpy.ops.object.empty_add(location=center); e = bpy.context.object
+    for o in objs: o.parent = e; o.matrix_parent_inverse = e.matrix_world.inverted()
+    ANIM.append((e, axis, turns)); return e
 def blade3d(n, P, width, thick, m, steps=14, back=.35):
     """faceted blade along a 3D path P(t): width along x, thickness along the path normal (so it can curve in the y-z plane)."""
     rings = []
@@ -73,34 +85,76 @@ STEEL = mat('steel', tex('steel', (150, 160, 176), (88, 98, 116), (216, 226, 240
 GOLD = mat('gold', tex('gold', (226, 170, 60), (150, 100, 30), (255, 232, 150), 5), 14, metal=.5, rough=.4)
 DARK = mat('dark', tex('dark', (46, 38, 56), (26, 20, 34), (84, 70, 100), 3), 12)
 LEATH = mat('leath', tex('leath', (120, 74, 52), (74, 42, 30), (170, 112, 80), 7, stripe=(232, 184, 76)), 14)
+CLOSE = None
+EXTRA_LIGHT = None
 def build(wid):
-    if wid == 'winterfang':      # Rimefang Pair: two curved ice-fang blades, crossed
-        ICE = mat('ice', tex('ice', (150, 214, 245), (70, 150, 220), (235, 250, 255), 11), 9, emit=.8, rough=.3); SPINE = glow('spine', (.75, .95, 1), 4); FUR = mat('fur', tex('fur', (238, 244, 252), (170, 190, 214), (255, 255, 255), 4), 14)
-        for sgn in (1, -1):                          # two blades side by side, both curving FORWARD (-y) the same way, spikes on the spine
-            x0 = sgn * .62
-            def P(t, x0=x0): a = 1.05 * t; return Vector((x0, -.5 * (1 - math.cos(a)) * 1.4, .27 + 1.05 * math.sin(a) + t * .15))
-            blade3d('blade%d' % sgn, P, lambda t: .115 * (1 - t ** 3) * (1 + .35 * math.sin(t * 6)), lambda t: .03 * (1 - t * .8), ICE, 16, .5)
-            blade3d('spine%d' % sgn, P, lambda t: .014, lambda t: .036 * (1 - t * .8), SPINE, 16, .5)
-            for k in range(5):                       # crystal spikes along the spine (back edge, +y)
-                t = .22 + .14 * k; p = P(t); bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.04, radius2=0, depth=.15 + .02 * k, location=p + Vector((0, .1, .02)), rotation=(math.radians(-75), 0, 0)); o = bpy.context.object; o.data.materials.append(ICE)
-            cyl('grip%d' % sgn, .034, .034, -.25, .27, LEATH, 8, (x0, 0)); box('guard%d' % sgn, (.34, .08, .06), (x0, 0, .27), STEEL); box('gem%d' % sgn, (.07, .09, .07), (x0, -.02, .27), ICE); box('pom%d' % sgn, (.08, .08, .08), (x0, 0, -.29), GOLD)
-            for k in range(5): box('tuft%d_%d' % (sgn, k), (.07, .06, .13), (x0 - .14 + k * .07, .04, .22), FUR, (0, 0, .3 * (k - 2)))
-        cam = ((3.9, -4.3, 1.7), (0, -.2, .95))
-    elif wid == 'hollow_star':   # Starless Orrery (same design, now properly 3D): shaft, gold collar and stem, two braces, thick faceted ring, dark void sphere, five 3D gold stars orbiting on a tilted circle
-        VIO = mat('vio', tex('vio', (86, 60, 160), (50, 34, 110), (150, 120, 230), 8), 12); VOID = glow('void', (.03, 0, .08), .8); STARM = glow('starm', (1, .8, .3), 2.6); RING = mat('ringm', tex('ringm', (130, 110, 230), (80, 60, 170), (200, 180, 255), 17), 12, emit=.9)
-        cyl('shaft', .035, .03, 0, 2.0, DARK, 8); cyl('grip', .05, .05, .8, 1.25, VIO, 8)
-        for z in (.8, 1.0, 1.25, 1.8): cyl('ring%.2f' % z, .056, .056, z, z + .05, GOLD, 8)
-        cyl('collar', .08, .05, 1.95, 2.2, GOLD, 8); cyl('stem', .05, .04, 2.2, 2.56, GOLD, 8)
-        for sgn in (1, -1):
-            for i in range(7):
-                t = i / 6; ang = t * 1.15; bpy.ops.mesh.primitive_cube_add(size=1, location=(sgn * (.1 + .4 * math.sin(ang)), 0, 2.25 + .62 * (1 - math.cos(ang)) + .1)); o = bpy.context.object; o.scale = (.08, .08, .13); o.rotation_euler = (0, math.radians(sgn * -ang * 57), 0); o.data.materials.append(GOLD)
-        bpy.ops.mesh.primitive_torus_add(major_radius=.44, minor_radius=.07, location=(0, 0, 2.98), major_segments=20, minor_segments=8, rotation=(math.radians(90), 0, math.radians(25))); r = bpy.context.object; r.data.materials.append(RING); r.name = 'hollow_ring'
-        bpy.ops.mesh.primitive_torus_add(major_radius=.52, minor_radius=.018, location=(0, 0, 2.98), major_segments=20, minor_segments=4, rotation=(math.radians(90), 0, math.radians(25))); r2 = bpy.context.object; r2.data.materials.append(GOLD); r2.name = 'gold_rim'
-        ico('void', .34, (0, 0, 2.98), VOID, 2, (1, .35, 1))
-        for k in range(5):                      # orbiting stars on a circle tilted toward the viewer so they read in 3D
-            a = k * 2 * math.pi / 5 + .3; star3d('star%d' % k, .15, (math.cos(a) * .72, math.sin(a) * .34, 2.98 + math.sin(a) * .5 * 0 + math.cos(a) * .0 + math.sin(a + .8) * .55), STARM)
-        star3d('core', .2, (0, 0, 2.98), STARM)
-        cam = ((4.4, -5.6, 2.3), (0, 0, 1.55))
+    global CLOSE, EXTRA_LIGHT
+    if wid == 'ember_archmage':      # Emberwake v5: lit gold phoenix-wing prongs, flame petals, kept orb + orbit ring, a real light in the orb
+        WOODE = mat('woode', tex('woode', (120, 62, 52), (70, 34, 34), (180, 110, 84), 21), 9); CRIMG = mat('crimg', tex('crimg', (176, 30, 40), (104, 14, 28), (232, 80, 70), 22, stripe=(232, 184, 76)), 12)
+        GOLDW = mat('goldw', tex('goldw', (222, 160, 56), (150, 100, 30), (244, 200, 100), 23), 7, emit=.12, metal=.3, rough=.45)
+        FEATH = mat('feath', tex('feath', (255, 150, 40), (214, 70, 20), (255, 224, 110), 24), 8, emit=1.0)
+        ORBM = mat('orbm', tex('orbm', (240, 90, 24), (190, 50, 16), (255, 170, 70), 25), 6, emit=1.4); CORE = glow('core', (1, .9, .6), 6); PET1 = glow('pet1', (1, .4, .06), 3.0); PET2 = glow('pet2', (1, .65, .15), 3.4); HALO = glow('halo', (1, .55, .15), 1.6, .015)
+        cyl('shaft', .04, .034, 0, 2.0, WOODE, 8); cyl('grip', .052, .052, .8, 1.3, CRIMG, 8)
+        for z in (.8, 1.05, 1.3, 1.78): cyl('ring%.2f' % z, .06, .06, z, z + .05, GOLDW, 8)
+        cyl('butt', .05, .02, -.1, 0, GOLDW, 8); cyl('spike', .022, .001, -.32, -.1, GOLDW, 8)
+        for k in range(3): box('tassel%d' % k, (.035, .035, .2), (.07 + .035 * k, 0, .72 - k * .1), CRIMG)
+        cyl('collar', .09, .06, 1.95, 2.2, GOLDW, 8); cyl('collar_top', .1, .1, 2.2, 2.27, GOLDW, 8)
+        OZ = 2.78
+        for sgn in (1, -1):                              # three swept phoenix-wing blades per side, rooted in the collar, curling in to cradle the orb
+            for L, rise, w0, mt in ((1.0, .62, .11, GOLDW), (.82, .5, .085, GOLDW), (.62, .36, .065, FEATH)):
+                def P(t, s=sgn, L=L, rise=rise): return Vector((s * (.1 + .46 * math.sin(t * 1.9) * L), 0, 2.27 + rise * t + .16 * math.sin(t * 2.4)))
+                blade_path('wing%d_%.2f' % (sgn, L), P, lambda t, w0=w0: w0 * math.sin(math.pi * min(1, .12 + .88 * t)) ** .7 + .012, lambda t: .03, mt, 12)
+                tp = P(1); tp2 = P(.96); d = (tp - tp2).normalized(); bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.05, radius2=0, depth=.2, location=tp + d * .08); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); o.data.materials.append(FEATH)
+        ico('orb', .2, (0, 0, OZ), ORBM, 2); ico('core', .11, (0, 0, OZ), CORE, 1)
+        bpy.ops.mesh.primitive_torus_add(major_radius=.32, minor_radius=.02, location=(0, 0, OZ), major_segments=16, minor_segments=4, rotation=(math.radians(72), 0, math.radians(18))); r = bpy.context.object; r.name = 'orbit_ring'; r.data.materials.append(GOLDW)
+        ring_objs = [r]
+        for k in range(4):
+            a = k * math.pi / 2; ring_objs.append(box('rune%d' % k, (.04, .04, .04), (math.cos(a) * .32 * .95, math.sin(a) * .1, OZ + math.sin(a) * .3), GOLDW))
+        pet_objs = []
+        for k in range(8):                               # flame petals ringing the orb (pointing up and out)
+            a = k * math.pi / 4; rr = .26; bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.06, radius2=0, depth=.3 + .06 * (k % 2), location=(math.cos(a) * rr, math.sin(a) * rr * .6, OZ + .08 + .1 * (k % 2)), rotation=(math.sin(a) * .7, -math.cos(a) * .7, 0)); o = bpy.context.object; o.name = 'petal%d' % k; o.data.materials.append(PET1 if k % 2 else PET2); pet_objs.append(o)
+        spin_group(ring_objs, (0, 0, OZ), 2, 1); spin_group(pet_objs, (0, 0, OZ), 2, -1)       # SPIN: orbit ring turns one way, flame petals the other
+        EXTRA_LIGHT = (0, -.5, OZ)
+        CLOSE = ((1.8, -2.6, OZ + .2), (0, 0, OZ - .05))
+        cam = ((3.8, -5.6, 2.1), (0, 0, 1.5))
+    elif wid == 'winterfang':      # Rimefang Pair (remade): two curved fang-knives, both curving the same way, thick icy fang blades with frost crystals on the spine, fur-wrapped guards
+        ICE = mat('ice', tex('ice', (150, 214, 245), (70, 150, 220), (235, 250, 255), 11), 5, emit=.7, rough=.3); SPINE = glow('spine', (.75, .95, 1), 3.5); FUR = mat('fur', tex('fur', (238, 244, 252), (170, 190, 214), (255, 255, 255), 4), 10); BLUE = mat('blue', tex('blue', (50, 100, 190), (30, 66, 140), (110, 170, 240), 30), 8)
+        for sgn, x0 in ((1, -.55), (2, .55)):
+            def P(t, x0=x0): a = 1.0 * t; return Vector((x0 + .7 * (1 - math.cos(a)), 0, .3 + .95 * math.sin(a)))
+            blade_c('fang%d' % sgn, P, lambda t: .16 * math.sin(math.pi * min(1, .12 + .88 * t)) ** .65 + .005, lambda t: .05 * (1 - t * .6), ICE, 16)
+            blade_c('edge%d' % sgn, P, lambda t: .018, lambda t: .062 * (1 - t * .6), SPINE, 16)
+            for k in range(5):                           # frost crystals along the spine (inner curve)
+                t = .2 + .15 * k; p = P(t); q = P(t + .02) - P(t - .02); T = q.normalized(); N = Vector((-T.z, 0, T.x)); bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.04, radius2=0, depth=.16 + .02 * k, location=p - N * (.17 * math.sin(math.pi * min(1, .12 + .88 * t)) ** .65 + .05)); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (-N).to_track_quat('Z', 'Y'); o.data.materials.append(ICE)
+            cyl('grip%d' % sgn, .036, .036, -.3, .28, BLUE, 8, (x0, 0)); box('guard%d' % sgn, (.36, .1, .07), (x0, 0, .3), STEEL)
+            for k in range(6): box('tuft%d_%d' % (sgn, k), (.07, .08, .14), (x0 - .16 + k * .064, 0, .24), FUR, (0, 0, .25 * (k - 2.5)))
+            for z in (-.15, .05): cyl('wrap%d_%.2f' % (sgn, z), .042, .042, z, z + .035, STEEL, 8, (x0, 0))
+            box('pom%d' % sgn, (.1, .1, .1), (x0, 0, -.34), GOLD); box('pgem%d' % sgn, (.05, .05, .05), (x0, -.06, -.34), SPINE)
+        cam = ((0.2, -5.2, 1.5), (.35, 0, .85))
+    elif wid == 'hollow_star':   # Starless Orrery: same construction as Emberwake (lit gold wing prongs rooted in the collar cradling the head) with its OWN head: thick faceted violet ring, dark void sphere, five 3D gold stars that spin
+        VIO = mat('vio', tex('vio', (96, 66, 176), (56, 38, 120), (160, 130, 240), 8), 10); VOID = glow('void', (.04, 0, .1), .9); STARM = glow('starm', (1, .82, .3), 3.0); RING = mat('ringm', tex('ringm', (130, 110, 230), (80, 60, 170), (200, 180, 255), 17), 9, emit=.9)
+        GOLDW = mat('goldw', tex('goldw', (222, 160, 56), (150, 100, 30), (244, 200, 100), 23), 7, emit=.12, metal=.3, rough=.45); VIOF = mat('viof', tex('viof', (150, 110, 255), (90, 60, 200), (220, 200, 255), 26), 8, emit=.9); HALO = glow('halo', (.6, .45, 1), 1.4, .015)
+        cyl('shaft', .04, .034, 0, 2.0, DARK, 8); cyl('grip', .052, .052, .8, 1.3, VIO, 8)
+        for z in (.8, 1.05, 1.3, 1.78): cyl('ring%.2f' % z, .06, .06, z, z + .05, GOLDW, 8)
+        cyl('butt', .05, .02, -.1, 0, GOLDW, 8); cyl('spike', .022, .001, -.32, -.1, GOLDW, 8)
+        cyl('collar', .09, .06, 1.95, 2.2, GOLDW, 8); cyl('collar_top', .1, .1, 2.2, 2.27, GOLDW, 8)
+        OZ = 2.78
+        for sgn in (1, -1):                              # three swept wing prongs per side (same construction as Emberwake), cradling the ring
+            for L, rise, w0, mt in ((1.0, .62, .11, GOLDW), (.82, .5, .085, GOLDW), (.62, .36, .065, VIOF)):
+                def P(t, s=sgn, L=L, rise=rise): return Vector((s * (.1 + .46 * math.sin(t * 1.9) * L), 0, 2.27 + rise * t + .16 * math.sin(t * 2.4)))
+                blade_path('wing%d_%.2f' % (sgn, L), P, lambda t, w0=w0: w0 * math.sin(math.pi * min(1, .12 + .88 * t)) ** .7 + .012, lambda t: .03, mt, 12)
+                tp = P(1); tp2 = P(.96); d = (tp - tp2).normalized(); bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.05, radius2=0, depth=.2, location=tp + d * .08); o = bpy.context.object; o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = d.to_track_quat('Z', 'Y'); o.data.materials.append(VIOF)
+        bpy.ops.mesh.primitive_torus_add(major_radius=.3, minor_radius=.07, location=(0, 0, OZ), major_segments=20, minor_segments=8, rotation=(math.radians(90), 0, 0)); r = bpy.context.object; r.data.materials.append(RING); r.name = 'hollow_ring'
+        bpy.ops.mesh.primitive_torus_add(major_radius=.38, minor_radius=.016, location=(0, 0, OZ), major_segments=20, minor_segments=4, rotation=(math.radians(90), 0, 0)); r2 = bpy.context.object; r2.data.materials.append(GOLDW); r2.name = 'gold_rim'
+        ico('void', .24, (0, 0, OZ), VOID, 2, (1, .3, 1))
+        star_objs = []
+        for k in range(5):                               # five 3D gold stars orbiting around the ring (they spin)
+            a = k * 2 * math.pi / 5; star3d('star%d' % k, .15, (math.cos(a) * .62, math.sin(a) * .62, OZ + .0), STARM)
+        star_objs = [o for o in bpy.data.objects if o.name.startswith('star')]
+        spin_group(star_objs, (0, 0, OZ), 2, 1)
+        star3d('core', .17, (0, 0, OZ), STARM)
+        EXTRA_LIGHT = (0, -.5, OZ)
+        CLOSE = ((1.8, -2.6, OZ + .25), (0, 0, OZ - .05))
+        cam = ((3.8, -5.6, 2.1), (0, 0, 1.5))
     elif wid == 'last_bulwark':  # Bastion Aegis: stone tower shield with glowing seams (Better Combat/vanilla shield path)
         STONE = mat('stone', tex('stone', (118, 126, 138), (70, 78, 90), (170, 178, 190), 13), 6, rough=.9); MOSS = mat('moss', tex('moss', (90, 122, 66), (56, 84, 44), (130, 170, 96), 14), 8); SEAM = glow('seam', (.3, .9, 1), 4); CORE = glow('core', (.7, 1, 1), 9)
         box('plate', (1.1, .16, 1.9), (0, 0, 1), STONE)
@@ -116,10 +170,10 @@ def build(wid):
     elif wid == 'crimson_sovereign':   # Sanguine Regalia: original long, slender, straight single-edged blade (clean pointed tip), crimson vein, small round guard
         CRIM = mat('crim', tex('crim', (170, 26, 40), (100, 12, 28), (230, 70, 70), 9), 9, emit=.25, metal=.3, rough=.4); EDGE = mat('edge', tex('edge', (206, 212, 224), (130, 138, 156), (250, 252, 255), 6), 7, metal=.6, rough=.3); VEIN = glow('vein', (1, .15, .2), 6); GEM = glow('gem', (1, .3, .35), 8)
         L = 2.35
-        def prof(t): return .072 if t < .9 else .072 * (1 - (t - .9) / .1)
-        blade_path('blade', lambda t: Vector((0, 0, .38 + L * t)), prof, lambda t: .026 * (1 - t * .5), EDGE, 14)
-        blade_path('fuller', lambda t: Vector((0, -.018, .5 + 1.9 * t)), lambda t: .018 * (1 - t * .6), lambda t: .014, CRIM, 10)
-        blade_path('vein', lambda t: Vector((0, -.032, .55 + 1.75 * t)), lambda t: .006, lambda t: .01, VEIN, 10)
+        def prof(t): return .075 if t < .9 else .075 * max(0.0, 1 - (t - .9) / .1)
+        blade_c('blade', lambda t: Vector((0, 0, .36 + L * t)), prof, lambda t: .03 * (1 - t * .4), EDGE, 16)
+        blade_c('fuller', lambda t: Vector((0, -.03, .5 + 1.85 * t)), lambda t: .016 * (1 - t * .5), lambda t: .014, CRIM, 10)
+        blade_c('vein', lambda t: Vector((0, -.044, .55 + 1.7 * t)), lambda t: .006, lambda t: .008, VEIN, 10)
         cyl('guard', .16, .16, .34, .39, GOLD, 12); cyl('guard_c', .07, .07, .3, .43, CRIM, 8)
         for sgn in (1, -1): box('prong%d' % sgn, (.18, .06, .05), (sgn * .22, 0, .39), GOLD, (0, math.radians(-sgn * 24), 0))
         ico('gem', .05, (0, -.06, .4), GEM, 1); cyl('grip', .034, .034, -.38, .32, LEATH, 8)
@@ -151,10 +205,25 @@ for o in bpy.data.objects:
         for p in o.data.polygons: p.use_smooth = False
 bpy.ops.object.light_add(type='AREA', location=(3, -4, 4)); L = bpy.context.object; L.data.energy = 700; L.data.size = 4
 bpy.ops.object.light_add(type='AREA', location=(-4, 2, 2)); L2 = bpy.context.object; L2.data.energy = 250; L2.data.size = 4
+if EXTRA_LIGHT:
+    bpy.ops.object.light_add(type='POINT', location=EXTRA_LIGHT); LE = bpy.context.object; LE.data.energy = 35; LE.data.color = (1, .6, .25)
 w = bpy.data.worlds.new('w'); bpy.context.scene.world = w; w.use_nodes = True; w.node_tree.nodes['Background'].inputs['Color'].default_value = (.045, .04, .06, 1)
 sc = bpy.context.scene; sc.view_settings.view_transform = 'Standard'; sc.render.engine = 'CYCLES'; sc.cycles.device = 'CPU'; sc.cycles.samples = 28; sc.cycles.max_bounces = 4; sc.render.resolution_x = 900; sc.render.resolution_y = 1000
 bpy.ops.object.camera_add(); cam = bpy.context.object; sc.camera = cam; cam.data.lens = 60
 def shot(name, loc, tgt):
     cam.location = loc; cam.rotation_euler = (Vector(tgt) - Vector(loc)).to_track_quat('-Z', 'Y').to_euler(); sc.render.filepath = os.path.join(OUT, name); bpy.ops.render.render(write_still=True)
 shot('weapon.png', cam_loc, cam_tgt); shot('weapon_side.png', (cam_loc[1] * -1 if False else 6.2, -.4, cam_loc[2]), cam_tgt)
+if CLOSE: shot('weapon_close.png', CLOSE[0], CLOSE[1])
+if ANIM:                                          # spinning animation: keyframe the spin groups (loop, linear) and render a small gif of the staff head
+    sc.frame_start, sc.frame_end = 1, 48
+    for e, ax, turns in ANIM:
+        e.rotation_euler[ax] = 0; e.keyframe_insert('rotation_euler', index=ax, frame=1); e.rotation_euler[ax] = turns * 2 * math.pi; e.keyframe_insert('rotation_euler', index=ax, frame=49)
+        for fc in e.animation_data.action.fcurves if hasattr(e.animation_data.action, 'fcurves') else []:
+            for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    from PIL import Image as _I
+    sc.cycles.samples = 12; frames = []; sc.render.resolution_x, sc.render.resolution_y = 520, 580
+    for f in range(1, 49, 3):
+        sc.frame_set(f); cam.location = CLOSE[0]; cam.rotation_euler = (Vector(CLOSE[1]) - Vector(CLOSE[0])).to_track_quat('-Z', 'Y').to_euler(); tmp = os.path.join(OUT, '_f.png'); sc.render.filepath = tmp; bpy.ops.render.render(write_still=True); frames.append(_I.open(tmp).convert('P', palette=_I.ADAPTIVE).copy())
+    frames[0].save(os.path.join(OUT, 'spin.gif'), save_all=True, append_images=frames[1:], duration=80, loop=0); os.remove(tmp)
+    sc.frame_set(1)
 bpy.ops.export_scene.gltf(filepath=os.path.join(OUT, 'weapon.glb'), export_format='GLB'); print('done', WID)

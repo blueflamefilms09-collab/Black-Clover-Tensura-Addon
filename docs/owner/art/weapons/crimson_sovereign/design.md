@@ -1,7 +1,7 @@
 # Sanguine Regalia - weapon of crimson_sovereign (design, Blender model, NOT wired)
 
 Model: `weapon.png`, `weapon_side.png`, `weapon.glb`. Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `tools/blender/gacha_weapons_v4.py`). Original design.
-Kind: greatsword (two-handed). Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): severance, barrier_piercing.
+Kind: long blade (two-handed); blade now exactly centred on the hilt axis and closed at the tip. Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): severance, barrier_piercing.
 
 ## Three abilities
 1. **Blood Tithe** - Hits charge the crimson vein in the blade; at full charge the next slash is empowered and heals him for a fraction of the damage dealt.

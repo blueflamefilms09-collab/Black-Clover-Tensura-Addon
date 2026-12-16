@@ -1,7 +1,7 @@
 # Rimefang Pair - weapon of winterfang (design, Blender model, NOT wired)
 
 Model: `weapon.png`, `weapon_side.png`, `weapon.glb`. Blender (bpy 5.3), Minecraft style: low-poly flat-shaded facets, 16x16 nearest-neighbour pixel textures, emissive glow parts (script `tools/blender/gacha_weapons_v4.py`). Original design.
-Kind: dual-wield curved blades (one per hand); both curve FORWARD the same way with the crystal spikes on the spine. Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): severance, barrier_piercing.
+Kind: dual-wield curved fang-knives (one per hand), fully remade: both curve the same way, frost crystals on the spine, fur-wrapped guards. Tensura engravings (rule 6, to list in `item/WeaponEngravings.java` when wired): severance, barrier_piercing.
 
 ## Three abilities
 1. **Glacier Stride** - He summons short ice platforms under and ahead of his feet (about 6 over 2 s) so he can cross air gaps, water and lava; each platform melts after 3 s.
