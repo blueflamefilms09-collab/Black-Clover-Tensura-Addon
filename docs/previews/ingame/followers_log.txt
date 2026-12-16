@@ -1,3 +1,5 @@
-[13:39:25] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon stonehide -> true
-[13:39:25] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon cinder_sage -> true
-[13:39:25] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon war_doll -> false
+[13:50:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: learned ultimate false, unique false, has the Gift false, stage Unique: the Gift, still clumsy
+[13:50:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon stonehide -> true
+[13:50:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon cinder_sage -> true
+[13:50:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: summon war_doll -> false
+[13:50:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] followers: out 2
