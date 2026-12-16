@@ -34,3 +34,19 @@ Black (30,22,44), deep black (16,12,26), violet (104,50,170), dark violet (58,28
 - Still the rule-15 fallback: the .bbmodel is written by the script, not hand-modelled in the Blockbench app. Three render rounds only.
 - Silhouette is cluttered at the skirt/cape and the card's raised-leg pose is only approximated by a stride; the stance is not a true sideways turn (cube rotations are single-axis).
 - Star halo/shards are cube approximations; no emissive in Blockbench, brightness comes from texture colour only. Not seen in game.
+
+---
+# ART-1 redo (v3) - owner feedback: bow not good (Blender); the arrow should be a magic ability going off, not a stick
+Files: `tools/blockbench/gacha_new/void_fletcher_v3.py` -> `tools/blockbench/gacha/void_fletcher_v3.bbmodel`; bow + effect `tools/blender/gacha_void_fletcher_art1.py` -> `prop_blender.png` + `tools/blender/out/gacha_void_fletcher_art1.glb`. Previews `art1_{front,three,back}_{armour,nude}.png`, `art1_overview.png`. v1/v2 untouched.
+- Human elf: real player skin (violet eye, white fringe swept over the other eye, pointed ear cubes), player cubes, 2-bone drawing arm so the hand really reaches the cheek.
+- Armour (Iron's shadowwalker/pyromancer rules: one loud silhouette + tiny palette): deep black hood with a gold brim and violet star flecks, black halter with gold chain lattice, purple asymmetric skirt tiers with ragged hems, black thigh boots with gold filigree + heel spike, bracers with gold bands, one tall gold-edged pauldron on the bow shoulder, tattered double cloak.
+- Signature pose (card): LUNGING DRAW in a 3/4 view aiming right: front knee bent, back leg extended, left arm straight out holding the bow, right hand at the cheek on the string, long windswept silver hair streaming back (3 curved chains).
+- Bow (redone): recurve with six tapering limb segments per side that curve toward the archer, gold grip/riser, hooked gold tips, violet light string. In Blender: curved black limbs, gold vine filigree with leaves, hooked tips, light string.
+- ARROW IS NOW A MAGIC EFFECT: no shaft/fletching. At the nock a void-star flare (two crossed 4-point plates + a rotated white one + white core), a thin light beam, three rune rings of increasing size (gold/violet) in front of the bow, light streaks and sparks.
+
+## Weapon: ECLIPSE RECURVE "Nightfall's Reach"
+1. **Void Star Shot** - charge draws a growing star at the nock, release fires a piercing beam-bolt that leaves a star-shaped scorch.
+2. **Rune Volley** - draws, the rune rings split into five light bolts that fan out and home on separate targets.
+3. **Singularity Arrow** - a slow dark-violet orb that pulls enemies in and detonates into a shockwave of star shards.
+VFX (description only): idle - the string glows and sheds violet motes, tiny stars orbit the grip; charging - the world dims, a lens-flare cross grows at the nock while three rune rings spin and tighten into it, with a rising choir-like hum; release - 4 frames of hit-stop, a white-hot streak with a trailing glittering ribbon, a ring shockwave at the bow and chromatic edge on the beam; impact - a star-shaped crater with falling glitter.
+Honest limits: script-written .bbmodel (rule-15 fallback); the face is in profile in the 3/4 render so check front view; hair is cube chains.
