@@ -293,9 +293,10 @@ public final class ClientShot {
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 mc.setScreen(sysScreen(0));
-                stage = 21;
-                wait = 40;
+                stage = 31;
+                wait = 38;
             }
+            case 31 -> { shot(mc, "system_0_boot"); stage = 21; wait = 40; }
             case 21 -> { shot(mc, "system_1_status"); mc.setScreen(sysScreen(2)); stage = 22; wait = 25; }
             case 22 -> { shot(mc, "system_2_evolution"); mc.setScreen(sysScreen(1)); stage = 23; wait = 25; }
             case 23 -> { shot(mc, "system_3_skills"); mc.setScreen(sysScreen(8)); stage = 24; wait = 25; }

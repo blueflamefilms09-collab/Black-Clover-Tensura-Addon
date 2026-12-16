@@ -36,7 +36,7 @@ public class ForgeSystemScreen extends SystemScreen {
     /** Centres and radii of the circles, measured by fitting the rings of the picture (a hand estimate was up to 8 px off): {x, y, radius} in tenths of a panel pixel. */
     private static final int[][] TREE_POS = {{3825, 3836, 585}, {1690, 2467, 332}, {3832, 2470, 333}, {5964, 2466, 331}, {1165, 1493, 321}, {2152, 1497, 320}, {3375, 1496, 320}, {4294, 1495, 320}, {5517, 1492, 321}, {6498, 1496, 322}};
     private static final ResourceLocation[] PANEL = new ResourceLocation[PAGES.length];
-    private static final ResourceLocation BAR_FILL = tex("hud/bar_fill"), NOTICE = tex("hud/notice"), EMBLEM = tex("hud/emblem"), ANGEL = tex("angel"), TOGGLE_ON = tex("hud/toggle_on"), TOGGLE_OFF = tex("hud/toggle_off");
+    private static final ResourceLocation BAR_FILL = tex("hud/bar_fill"), BAR_FRAME = tex("hud/bar_frame"), NOTICE = tex("hud/notice"), EMBLEM = tex("hud/emblem"), ANGEL = tex("angel"), TOGGLE_ON = tex("hud/toggle_on"), TOGGLE_OFF = tex("hud/toggle_off");
     private static Boolean present;
 
     static {
@@ -67,7 +67,7 @@ public class ForgeSystemScreen extends SystemScreen {
     public ForgeSystemScreen(SystemNet.View v) {
         super(v);
         this.page = Math.max(0, Math.min(PAGES.length - 1, v.page()));
-        this.booting = false;                                                      // the boot lines belong to the plain window
+        this.booting = SystemLook.boot() && !bootShown;                            // the boot lines: typed once per session, any click or key skips
     }
 
     // ---------------------------------------------------------------- drawing helpers (panel space -> screen)
@@ -155,8 +155,13 @@ public class ForgeSystemScreen extends SystemScreen {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         g.setColor(1f, 1f, 1f, open);
-        g.blit(PANEL[page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
+        g.blit(PANEL[booting ? PAGE_LOG : page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
         g.setColor(1f, 1f, 1f, 1f);
+        if (booting) {
+            boot(g, tt);
+            g.pose().popPose();
+            return;
+        }
         hoverNode = -1;
         hoverTree = -1;
         tip[0] = tip[1] = tip[2] = null;
@@ -181,6 +186,30 @@ public class ForgeSystemScreen extends SystemScreen {
 
     /** a screen coordinate mapped back into the window's own (unscaled) space */
     private int fx(double c, int size) { return (int) Math.round((c - size / 2.0) / fit + size / 2.0); }
+
+    private static final String[] BOOT_SHINSO = {"SHINSO SYSTEM", "Linking to Shishou ... OK", "Reading skills ... OK", "Reading magic stone value ... OK", "Evolution points ... OK", "Announce-san online."};
+    private static final String[] BOOT_LADY = {"THE SYSTEM LADY", "Linking to Shishou ... OK", "Reading Authority ... OK", "Reading skills ... OK", "Evolution points ... OK", "Good morning, Master."};
+    private static final float BOOT_TICKS = 64f;
+
+    /** The boot-up on the Forge frame: the dark record panel with the lines typed one by one (crisp, at the font's own size), the Authority gauge filling as the loading bar, and the emblem; any click or key skips it. */
+    private void boot(GuiGraphics g, float tt) {
+        String[] lines = v.stage() >= SystemState.STAGE_LADY ? BOOT_LADY : BOOT_SHINSO;
+        int shown = Math.min(lines.length, (int) (tt / 9f));
+        for (int i = 0; i < shown; i++) {
+            String s = lines[i];
+            if (i == shown - 1 && shown < lines.length) s = s.substring(0, Math.min(s.length(), (int) ((tt - i * 9f) * 3f)));       // the newest line is typed out
+            g.drawString(font, s, sx(100), sy(125 + i * 38), i == 0 ? CYAN : WHITE, false);
+        }
+        float f = Math.min(1f, tt / BOOT_TICKS);
+        int bw = sx(670) - sx(100), bh = bw * 66 / 738, by = sy(404);
+        g.blit(BAR_FRAME, sx(100), by, bw, bh, 0, 0, 738, 66, 738, 66);
+        int fx0 = sx(100) + bw * 30 / 738, fy0 = by + bh * 16 / 66, fwMax = bw * 678 / 738, fh = bh * 34 / 66;
+        int fw = (int) (fwMax * f);
+        if (fw > 0) g.blit(BAR_FILL, fx0, fy0, fw, fh, 0, 0, Math.max(1, (int) (678 * f)), 34, 678, 34);
+        String pct = (int) (f * 100) + "%";
+        g.drawString(font, pct, sx(385) - font.width(pct) / 2, fy0 + (fh - 8) / 2, DARK, false);
+        if (tt >= BOOT_TICKS) { booting = false; bootShown = true; }
+    }
 
     private void status(GuiGraphics g) {
         // the portrait slot: the wolf-and-sword emblem for the Unique, the Lady herself once she is here
@@ -353,6 +382,7 @@ public class ForgeSystemScreen extends SystemScreen {
     // ---------------------------------------------------------------- input
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (booting) { booting = false; bootShown = true; return true; }
         mx = fx(mx, width); my = fx(my, height);
         int n = PAGES.length, w = DW / n, ty = y0 + DH + 2;
         if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(i); return true; } }
