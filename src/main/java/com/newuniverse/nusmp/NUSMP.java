@@ -234,6 +234,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.ArgonautSelfTests.register();                                           // Argonaut rework: self-tests argonaut.* (docs/argonaut_rework.md)
         com.newuniverse.nusmp.skill.WaveLashSelfTests.register();                                          // Wave Lash prototype: self-test skill.wavelash (docs/gacha/follower_skills_spec.md)
         com.newuniverse.nusmp.skill.TidecallerSelfTests.register();                                        // Wavecaller Adept set: self-test skill.tidecaller
+        com.newuniverse.nusmp.skill.KitSelfTests.register();                                               // follower kits: self-test skill.kit (docs/gacha/follower_kits.md)
         com.newuniverse.nusmp.skill.ArgonautMerge.register();                                                // Argonaut rework: a Firebolt holder is moved to Argonaut at login
         com.newuniverse.nusmp.skill.SummonerSelfTests.register();                                           // Summoner rework: self-tests summoner.* (docs/summoner_rework.md)
         com.newuniverse.nusmp.core.xform.TransformGuard.register(NeoForge.EVENT_BUS);                        // forms end on death and nothing resumes (setting transformations.resetOnDeath; docs/transformation_fixes.md)
