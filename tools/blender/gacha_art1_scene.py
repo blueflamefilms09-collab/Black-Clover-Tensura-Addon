@@ -152,8 +152,8 @@ def w_cinder():
     for t in (1, 4, 7, 10):                                  # ember cracks as short glowing slashes along the wood
         x, _, z = rp[t]; tube([(x * .98, -1.2, z - .8), (x * 1.0, -1.2, z + .8)], .34, cr, 4, 'ringcrack')
     for i, t in enumerate((0, 3, 6, 9)):                     # thorns and twigs sticking out of the loop
-        x, _, z = rp[t]; d = math.hypot(x, z - 31.6) or 1; lathe(((0, 0), (.9, .3), (.4, 1.8), (0, 3.0)), bk, 4, (0, 0, 0), 'thorn').location = (x * m.K, 0, z * m.K)
-        o = bpy.data.objects[-1]; o.rotation_euler = (0, math.atan2(x, z - 31.6), 0)
+        x, _, z = rp[t]; d = math.hypot(x, z - 31.6) or 1; o = lathe(((0, 0), (.9, .3), (.4, 1.8), (0, 3.0)), bk, 4, (0, 0, 0), 'thorn'); o.location = (x * m.K, 0, z * m.K)
+        o.rotation_euler = (0, math.atan2(x, z - 31.6), 0)
     lathe(((0, 0), (1.6, .3), (2.3, 2), (1.3, 4.4), (0, 6.4)), f1, 6, (0, 0, 28.8), 'flame'); lathe(((0, 0), (1.0, .3), (1.5, 1.8), (.7, 3.6), (0, 5.2)), f2, 6, (0, 0, 29.6), 'flame'); lathe(((0, 0), (.6, .3), (.9, 1.4), (0, 3.2)), f3, 5, (0, 0, 30.2), 'flame')
     for i, (x, z, rt) in enumerate(((-3.2, 34.4, 20), (3.4, 33.2, -25), (0.2, 36.6, 6))): blade([(-1.5, 0), (1.5, 0), (1.5, 3.4), (-1.5, 3.4)], .3, pg, (x, 0, z), 0, 'page', (0, rt, 0)); blade([(-1.5, 3.0), (1.5, 3.0), (1.1, 4.2), (0, 3.6), (-1.0, 4.4)], .35, hot, (x, 0, z), 0, 'pageburn', (0, rt, 0))
     tube([(0, 0, 25), (0, 0, 24.2)], .25, gd, 4, 'chain'); tube([(0, 0, 25.0), (0, 0, 23.6)], .3, gd, 4, 'chain')
