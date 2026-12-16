@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.46.1: fix the build (missing `systemForgeArt` setting field)
+
+FIXED: `FlatPropsConfig` used `SYSTEM_FORGE` without declaring it (the System lane's smoke-only commit never compiled), so 6.45.0 and 6.46.0 never built. Declared; the setting `visual.systemForgeArt` works as described. 6.45.0 (System lane merge + Forge screens) and 6.46.0 (readable Skills/Evolution pages) ship in this release.
+KEPT: everything else unchanged. COST/CAVEATS: as 6.45.0 and 6.46.0; not seen in a game.
+
 ## 6.46.0: Skills and Evolution System pages remade so every word can be read
 
 REPLACED (owner): the Skills, Evolve and Sword pages no longer use the baked-in picture of tiny slots. They sit on a new empty Forge frame (`panel/frame.png`, built by `tools/shishou/build_frame_panel.py`: same outline, feathers, header and halo, night-sky inside) and the game draws the inside: Skills/Sword = two columns of big cards like the first System window (full name, Japanese name, cost, what it needs, gold edge = can buy, cyan = owned), five rows, scrolling (wheel / arrow keys, scroll thumb); Evolve = a tree with glowing lines, rings (tick = owned, gold = can buy) and every name on a plate in the normal font. These pages draw larger (up to 660 px wide, fits the window).
