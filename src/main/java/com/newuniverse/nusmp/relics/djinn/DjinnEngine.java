@@ -601,6 +601,29 @@ public final class DjinnEngine {
         sync(p, s, run(p), p.level().getGameTime(), true);
     }
 
+    /**
+     * 6.29.2 admin repair (/multiverse djinn repair): ends any Equip, sets assimilation (the "stress") to 0, and, when the player's record still names a Djinn but the
+     * ledger lost the owner (the Seal sleeping or sealed), binds the ledger back to them so the "no longer bound to you" loss cannot repeat. Returns what it did.
+     */
+    public static String repair(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        DjinnState s = DjinnState.of(p);
+        if (server == null) return "no server";
+        StringBuilder out = new StringBuilder();
+        if (s.phase() != DjinnPhaseRules.OFF) { shutdown(p, EndReason.ADMIN); out.append("equip ended; "); }
+        Djinn d = s.djinn();
+        if (d != null && s.owns()) {
+            DjinnLedger led = DjinnLedger.get(server);
+            if (led.owner(d) == null && s.serial() != null && led.bind(d, p.getUUID(), p.getGameProfile().getName(), s.serial())) out.append("ledger re-bound to them; ");
+        }
+        s.setAssimilation(0f);
+        s.setLockoutUntil(0L);
+        syncMark(p, s);
+        sync(p, s, run(p), p.level().getGameTime(), true);
+        out.append("assimilation 0, Maso lockout cleared");
+        return out.toString();
+    }
+
     /** A household member loses the lent Djinn at once (the owner released it, or took it back). */
     static void dropLent(ServerPlayer member) {
         DjinnState s = DjinnState.of(member);

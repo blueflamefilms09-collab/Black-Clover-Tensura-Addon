@@ -77,6 +77,10 @@ public final class DjinnCommand {
                             DjinnLedger.get(ctx.getSource().getServer()).reset(d);
                             return ok(ctx, d.displayName() + " sleeps again. Players who held it lose it within four seconds.");
                         })))
+                .then(Commands.literal("repair").requires(DjinnCommand::admin).then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
+                    ServerPlayer t = EntityArgument.getPlayer(ctx, "player");
+                    return ok(ctx, t.getName().getString() + ": " + DjinnEngine.repair(t));
+                })))
                 .then(Commands.literal("dark").requires(DjinnCommand::admin)
                         .then(Commands.literal("on").executes(ctx -> dark(ctx, ctx.getSource().getPlayerOrException(), true))
                                 .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> dark(ctx, EntityArgument.getPlayer(ctx, "player"), true))))
