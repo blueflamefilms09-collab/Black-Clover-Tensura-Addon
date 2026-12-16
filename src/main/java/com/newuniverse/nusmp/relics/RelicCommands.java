@@ -53,6 +53,10 @@ public final class RelicCommands {
                         .executes(ctx -> power(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
                                 .executes(ctx -> power(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
+                .then(Commands.literal("migrate_ring").requires(s -> s.hasPermission(2))          // 6.48.0: moves a Millennium Ring out of the hands slots (it is a necklace now)
+                        .executes(ctx -> migrateRing(ctx.getSource(), ctx.getSource().getPlayerOrException()))
+                        .then(Commands.argument("player", EntityArgument.player())
+                                .executes(ctx -> migrateRing(ctx.getSource(), EntityArgument.getPlayer(ctx, "player")))))
                 .then(Commands.literal("debug").requires(s -> s.hasPermission(2))                  // 1.99.0: why a worn relic is not drawn (server half here, the operator's client adds its half)
                         .executes(ctx -> debug(ctx.getSource(), ctx.getSource().getPlayerOrException()))
                         .then(Commands.argument("player", EntityArgument.player())
@@ -222,5 +226,11 @@ public final class RelicCommands {
         }
         if (lo.epBonus() > 0) b.append("\n  Existence points lifted by ").append(Math.round(lo.epBonus() * 1000) / 10.0).append("%.");
         return ok(src, b.toString());
+    }
+
+    private static int migrateRing(CommandSourceStack src, ServerPlayer p) {
+        int n = com.newuniverse.nusmp.relics.wave.RingMigration.migrate(p);
+        src.sendSuccess(() -> Component.literal(n == 0 ? p.getName().getString() + " wears no Millennium Ring in a hands slot." : "Moved " + n + " Millennium Ring(s) of " + p.getName().getString() + " out of the hands slots."), true);
+        return n;
     }
 }

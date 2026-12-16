@@ -37,7 +37,7 @@ INFO = [
      "A golden pyramid with the Eye of Wdjat on its face, in which a second soul sleeps."),
     ("millennium_eye", "Millennium Eye", "GENESIS", "HEAD", (0x1A3A9A, 0xE8B040, 0x58F0E8),
      "A golden eye set in the brow of a lapis circlet. It sees what is true and what is meant."),
-    ("millennium_ring", "Millennium Ring", "GENESIS", "HANDS", (0x233E8C, 0xF2C860, 0xFFD870),
+    ("millennium_ring", "Millennium Ring", "GENESIS", "NECK", (0x233E8C, 0xF2C860, 0xFFD870),
      "A golden ring hung with five needles that swing to whatever means you harm and to whatever holds power."),
     ("millennium_key", "Millennium Key", "GENESIS", "BELT", (0x2C46A8, 0xE4AE3C, 0xFFD060),
      "A golden ankh on a lapis belt: the key to the room of the soul."),

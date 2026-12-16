@@ -4,8 +4,8 @@ hand millennium_puzzle vu/millennium_puzzle@body | size=0.95 style=hang
 worn millennium_puzzle vu/millennium_puzzle@body
 hand millennium_eye vu/millennium_eye@head | size=0.90 style=brim
 worn millennium_eye vu/millennium_eye@head
-hand millennium_ring vu/millennium_ring@larm~ | size=0.95 style=cuff
-worn millennium_ring vu/millennium_ring@larm~
+hand millennium_ring vu/millennium_ring@body | size=0.95 style=hang
+worn millennium_ring vu/millennium_ring@body
 hand millennium_key vu/millennium_key@body | size=1.00 style=coil
 worn millennium_key vu/millennium_key@body
 hand millennium_scale vu/millennium_scale | size=1.00 style=palm
