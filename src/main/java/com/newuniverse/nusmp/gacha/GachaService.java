@@ -39,7 +39,6 @@ public final class GachaService {
     private static final Map<UUID, Map<String, Integer>> OUT = new HashMap<>();
     private static final int[] FOLLOWER_PCT = {0, 0, 0, 35, 50, 70, 100, 100, 0};
     private static final String[] JUNK = {"minecraft:stick", "minecraft:rotten_flesh", "minecraft:string", "minecraft:dead_bush", "minecraft:flint", "minecraft:bowl"};
-    private static List<List<Item>> pools;
 
     public static boolean has(ServerPlayer p) {
         try {
@@ -169,32 +168,10 @@ public final class GachaService {
 
     private static ItemStack itemFor(ServerPlayer p, GachaRules.Rarity r) {
         if (r == GachaRules.Rarity.E) return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(JUNK[p.getRandom().nextInt(JUNK.length)])));
-        List<Item> pool = pool(r);
-        if (pool.isEmpty()) return new ItemStack(Items.BREAD);
-        Item it = pool.get(p.getRandom().nextInt(pool.size()));
-        return new ItemStack(it, r == GachaRules.Rarity.N ? 1 + p.getRandom().nextInt(Math.min(8, it.getDefaultMaxStackSize())) : 1);
-    }
-
-    /** Every obtainable item of the mod, Tensura and vanilla, grouped by its rarity: N common, R uncommon, SR rare, SSR and above epic. Built once. */
-    private static synchronized List<Item> pool(GachaRules.Rarity r) {
-        if (pools == null) {
-            List<List<Item>> l = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
-            List<Map.Entry<ResourceLocation, Item>> all = new ArrayList<>();
-            BuiltInRegistries.ITEM.entrySet().forEach(e -> all.add(Map.entry(e.getKey().location(), e.getValue())));
-            all.sort(java.util.Map.Entry.comparingByKey());
-            for (var e : all) {
-                Item it = e.getValue(); String path = e.getKey().getPath(); String ns = e.getKey().getNamespace();
-                if (it == Items.AIR || it instanceof SpawnEggItem || path.contains("command_block") || path.equals("barrier") || path.equals("bedrock") || path.contains("debug") || path.equals("jigsaw")
-                        || path.contains("structure_") || path.equals("light") || path.equals("spawner") || path.equals("end_portal_frame") || path.contains("test_")) continue;
-                if (!ns.equals("minecraft") && !ns.equals("anime_multiverse") && !ns.equals("tensura")) continue;
-                Rarity ra = new ItemStack(it).getRarity();
-                int idx = ra == Rarity.COMMON ? 0 : ra == Rarity.UNCOMMON ? 1 : ra == Rarity.RARE ? 2 : 3;
-                l.get(idx).add(it);
-            }
-            pools = l;
-        }
-        int o = r.ordinal();
-        return pools.get(o <= GachaRules.Rarity.N.ordinal() ? 0 : o == GachaRules.Rarity.R.ordinal() ? 1 : o == GachaRules.Rarity.SR.ordinal() ? 2 : 3);
+        ItemStack st = GachaPool.pick(p.getRandom(), r);                                                  // 6.51.0: relics first; base Minecraft / Tensura / own items; no contracts, orbs, skills or Grimoires (GachaPoolRules)
+        if (st.isEmpty()) return new ItemStack(Items.BREAD);
+        if (r == GachaRules.Rarity.N && st.getMaxStackSize() > 1) st.setCount(1 + p.getRandom().nextInt(Math.min(8, st.getMaxStackSize())));
+        return st;
     }
 
     private static boolean pay(ServerPlayer p, int n, GachaStageRules.Table tbl) {
@@ -301,7 +278,7 @@ public final class GachaService {
         LAST_ACT.remove(p.getUUID());
     }
 
-    public static void clear() { OUT.clear(); LAST_ACT.clear(); pools = null; }
+    public static void clear() { OUT.clear(); LAST_ACT.clear(); GachaPool.clear(); }
     public static int outCount() { return total(); }
 
     // ---------------------------------------------------------------- the card

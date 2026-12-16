@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.eclipse_queen.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.eclipse_queen.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_eclipse_queen": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "eclipse_queen"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_eclipse_queen"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

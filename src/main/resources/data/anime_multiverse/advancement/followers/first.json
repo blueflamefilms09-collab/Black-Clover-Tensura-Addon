@@ -134,6 +134,216 @@
         "key": "gacha.summon",
         "arg": "fenrir"
       }
+    },
+    "e_gacha_summon_hearthguard": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "hearthguard"
+      }
+    },
+    "e_gacha_summon_thornbow": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "thornbow"
+      }
+    },
+    "e_gacha_summon_dusk_acolyte": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "dusk_acolyte"
+      }
+    },
+    "e_gacha_summon_ironvine": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "ironvine"
+      }
+    },
+    "e_gacha_summon_sparkwright": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "sparkwright"
+      }
+    },
+    "e_gacha_summon_mistwalker": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "mistwalker"
+      }
+    },
+    "e_gacha_summon_emberwing_knight": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "emberwing_knight"
+      }
+    },
+    "e_gacha_summon_frostweaver": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "frostweaver"
+      }
+    },
+    "e_gacha_summon_sunpetal_cleric": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "sunpetal_cleric"
+      }
+    },
+    "e_gacha_summon_ravenshot": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "ravenshot"
+      }
+    },
+    "e_gacha_summon_granite_warden": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "granite_warden"
+      }
+    },
+    "e_gacha_summon_tempest_dancer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "tempest_dancer"
+      }
+    },
+    "e_gacha_summon_runebound_scholar": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "runebound_scholar"
+      }
+    },
+    "e_gacha_summon_abyss_harpooner": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "abyss_harpooner"
+      }
+    },
+    "e_gacha_summon_stormcaller_regent": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "stormcaller_regent"
+      }
+    },
+    "e_gacha_summon_phoenix_vestal": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "phoenix_vestal"
+      }
+    },
+    "e_gacha_summon_obsidian_juggernaut": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "obsidian_juggernaut"
+      }
+    },
+    "e_gacha_summon_shadow_ronin": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "shadow_ronin"
+      }
+    },
+    "e_gacha_summon_starforge_artificer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "starforge_artificer"
+      }
+    },
+    "e_gacha_summon_dragonbane_templar": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "dragonbane_templar"
+      }
+    },
+    "e_gacha_summon_tempest_archon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "tempest_archon"
+      }
+    },
+    "e_gacha_summon_verdant_oracle": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "verdant_oracle"
+      }
+    },
+    "e_gacha_summon_nightfall_huntress": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "nightfall_huntress"
+      }
+    },
+    "e_gacha_summon_titan_of_ash": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "titan_of_ash"
+      }
+    },
+    "e_gacha_summon_celestial_lancer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "celestial_lancer"
+      }
+    },
+    "e_gacha_summon_world_tree_guardian": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "world_tree_guardian"
+      }
+    },
+    "e_gacha_summon_eclipse_queen": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "eclipse_queen"
+      }
+    },
+    "e_gacha_summon_heavenpiercer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "heavenpiercer"
+      }
+    },
+    "e_gacha_summon_primordial_dragon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "primordial_dragon"
+      }
+    },
+    "e_gacha_summon_grace_of_the_first_dawn": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "grace_of_the_first_dawn"
+      }
     }
   },
   "requirements": [
@@ -154,7 +364,37 @@
       "e_gacha_summon_last_bulwark",
       "e_gacha_summon_crimson_sovereign",
       "e_gacha_summon_veil_empress",
-      "e_gacha_summon_fenrir"
+      "e_gacha_summon_fenrir",
+      "e_gacha_summon_hearthguard",
+      "e_gacha_summon_thornbow",
+      "e_gacha_summon_dusk_acolyte",
+      "e_gacha_summon_ironvine",
+      "e_gacha_summon_sparkwright",
+      "e_gacha_summon_mistwalker",
+      "e_gacha_summon_emberwing_knight",
+      "e_gacha_summon_frostweaver",
+      "e_gacha_summon_sunpetal_cleric",
+      "e_gacha_summon_ravenshot",
+      "e_gacha_summon_granite_warden",
+      "e_gacha_summon_tempest_dancer",
+      "e_gacha_summon_runebound_scholar",
+      "e_gacha_summon_abyss_harpooner",
+      "e_gacha_summon_stormcaller_regent",
+      "e_gacha_summon_phoenix_vestal",
+      "e_gacha_summon_obsidian_juggernaut",
+      "e_gacha_summon_shadow_ronin",
+      "e_gacha_summon_starforge_artificer",
+      "e_gacha_summon_dragonbane_templar",
+      "e_gacha_summon_tempest_archon",
+      "e_gacha_summon_verdant_oracle",
+      "e_gacha_summon_nightfall_huntress",
+      "e_gacha_summon_titan_of_ash",
+      "e_gacha_summon_celestial_lancer",
+      "e_gacha_summon_world_tree_guardian",
+      "e_gacha_summon_eclipse_queen",
+      "e_gacha_summon_heavenpiercer",
+      "e_gacha_summon_primordial_dragon",
+      "e_gacha_summon_grace_of_the_first_dawn"
     ]
   ],
   "rewards": {

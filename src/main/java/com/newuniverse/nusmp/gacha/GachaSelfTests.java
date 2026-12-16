@@ -33,7 +33,16 @@ public final class GachaSelfTests {
         s.add("winterfang", GachaRules.Rarity.UR); s.add("winterfang", GachaRules.Rarity.UR); s.setRecover("moonblade", 99L); s.setActive("moonblade", true);
         GachaState back = GachaState.fromMap(s.toMap());
         if (back.stars("winterfang") != 1 || !back.recovering("moonblade", 0L) || !back.active("moonblade")) return Result.fail("the saved form does not round-trip");
-        return Result.ok("skill, follower, rates, 16 cards and the save form hold");
+        var entries = GachaPool.all();                                                                       // 6.51.0: the item pool is built, has relics, and never holds the banned items
+        if (entries.isEmpty()) return Result.fail("the Gacha item pool is empty");
+        boolean relics = false;
+        for (var e : entries) {
+            var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(e.stack().getItem());
+            if (GachaPoolRules.excluded(id.getNamespace(), id.getPath())) return Result.fail("the pool holds a banned item " + id);
+            relics |= e.group().equals("Relics");
+        }
+        if (!relics) return Result.fail("the Gacha pool has no relics");
+        return Result.ok("skill, follower, rates, 47 cards, the item pool (" + entries.size() + " items) and the save form hold");
     }
 
     /** 6.26.0: a follower is a Tensura subordinate: tamed to its owner, orders flip Tensura's flags both ways, the Moonblade pair is held as fake (untakeable) items. Never added to the world. */
@@ -54,7 +63,7 @@ public final class GachaSelfTests {
         if (f.isOrderedToSit() || f.isWandering()) return Result.fail("follow left a flag set");
         if (f.getMainHandItem().isEmpty() || f.getOffhandItem().isEmpty()) return Result.fail("the Moonblade pair is not held");
         if (f.shouldBeSaved()) return Result.fail("a follower must stay unsaved");
-        if (!FollowerFlavour.valid() || GachaCards.index("fenrir") != GachaCards.ALL.size() - 1) return Result.fail("lines/perks incomplete or Fenrir not appended last");
+        if (!FollowerFlavour.valid() || GachaCards.index("fenrir") != 16) return Result.fail("lines/perks incomplete or Fenrir moved");
         if (f.getMaxHealth() <= 20.0f) return Result.fail("the follower kept the base health");
         f.discard();
         return Result.ok("a follower is a tamed Tensura subordinate, its orders drive Tensura's flags, the pair is held and nothing is saved");

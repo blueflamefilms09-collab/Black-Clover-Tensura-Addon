@@ -14,8 +14,9 @@ class FollowerFlavourTest {
             assertFalse(t.isBlank()); assertTrue(t.length() < 80); assertTrue(t.chars().noneMatch(c -> c < 32 || c == 167));
         }
     }
-    @Test void fenrirIsAppendedLast() {
-        assertEquals("fenrir", GachaCards.ALL.get(GachaCards.ALL.size() - 1).id());
+    @Test void fenrirKeepsItsSlotAndThirtyFollow() {
+        assertEquals(16, GachaCards.index("fenrir"));
+        assertEquals(47, GachaCards.ALL.size());
         assertEquals(GachaRules.Rarity.SUR, GachaCards.ALL.get(GachaCards.index("fenrir")).rarity());
     }
     @Test void cooldownGate() { assertFalse(FollowerFlavour.ready(10, 11)); assertTrue(FollowerFlavour.ready(11, 11)); }

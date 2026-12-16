@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.nightfall_huntress.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.nightfall_huntress.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_nightfall_huntress": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "nightfall_huntress"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_nightfall_huntress"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

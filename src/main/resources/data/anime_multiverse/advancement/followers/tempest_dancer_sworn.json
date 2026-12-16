@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/tempest_dancer",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.tempest_dancer_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.tempest_dancer_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_tempest_dancer_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "tempest_dancer:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_tempest_dancer_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

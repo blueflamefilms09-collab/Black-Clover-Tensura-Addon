@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.51.0: the Gacha rework (30 new cards, ability sheets, animated stars, a new item pool, a browse screen)
+
+NEW: 30 more Gacha followers (47 in all, appended after Fenrir; saved ids unchanged): 6 SR, 7 SSR, 6 SSSR, 6 UR, 5 SUR, all roles (Hearthguard Squire ... Grace of the First Dawn). Each has summon / fall lines, a right-click perk, rank-based stats and the always-on rank skills; they wear the shared rarity x role skins. Card faces are made by `tools/gacha_card_faces.py` (the rarity's gold frame, a role emblem, a name plate): a placeholder look until painted art exists.
+NEW: Collections: clicking a card (won or not) opens its ability sheet (stats, own skills with texts, rank skills, the perk); animated stars (the five-star row shimmers, no level number); the large card and the roll reveal no longer overlap the grid; a "Pool" button opens a screen that lists everything the Gacha can spin, by group, with tooltips.
+NEW: the item pool (`gacha/GachaPool`, `GachaPoolRules`): base Minecraft, base Tensura and the mod's own items, MOSTLY relics (70 per cent of the picks), Hero weapons and gems as extreme rares (about 0.3 per cent of draws, on par with an SUR card), passive Beast cores (6 per cent from the rare buckets up), Beast Wills extremely rare (about 0.01 per cent). Never: Jin's Devil Contract, Spirit Orbs, skills, Grimoires, Djinn (Magi) items.
+NEW: the 21 Hero weapons and the custom Magic Tool sword / spear / bow and the Wavecaller Staff can drop from the dungeon relic vault chest (6 per cent of chests).
+NEW (rule 24): 60 advancements for the 30 cards ("Called" and "Sworn" each).
+REPLACED: the Gacha's old "every item of the game" pool (the old code is gone from `GachaService`; the item rarity buckets are kept). KEPT: all 17 older cards, kits, stats, saves.
+TESTS: `GachaPoolRulesTest`, `GachaCardInfoTest`, `FollowerFlavourTest` (47 cards, Fenrir keeps slot 16); the `gacha` self-test builds the pool and checks that no banned item is in it.
+COST: the pool is built once (a registry pass, about 2000 items); each draw is one list pick; the ability sheet and the pool screen draw only what is visible; no new packets.
+CAVEATS: not seen in a game. The 30 new cards have no custom kit rows yet (they use their rank skills); the card art is procedural; "seals" was read as the Hero weapons and gems, "non-Jin Magi weapons" as the Hero weapons plus Magic Tool and the Wavecaller Staff: change them if you meant others. The creative tab by anime is next.
+
 ## 6.50.0: the kit work (UR / SUR follower kits, 76 icons) and the follower advancements
 
 NEW (lane KIT-B, merged; details in `docs/owner/handoff/kit-b.md`): follower kits for the five ultra-rare / super-ultra-rare Gacha cards (Dawnbreaker Knight, Archmage of Embers, Winterfang, Sovereign of Hollow Stars, The Last Bulwark, Crimson Sovereign, Veil-Dancer Empress, Fenrir: extras, a unique and an ultimate each), ranks UR (x3.0) and SUR (x4.0), gifts for them at trust levels (the rest at Sworn), 76 skill icons (32 px and 64 px hd), a wiki chapter, design docs.

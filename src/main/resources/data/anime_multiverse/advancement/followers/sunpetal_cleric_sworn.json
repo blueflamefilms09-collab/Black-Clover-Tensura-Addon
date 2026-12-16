@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/sunpetal_cleric",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.sunpetal_cleric_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.sunpetal_cleric_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_sunpetal_cleric_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "sunpetal_cleric:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_sunpetal_cleric_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

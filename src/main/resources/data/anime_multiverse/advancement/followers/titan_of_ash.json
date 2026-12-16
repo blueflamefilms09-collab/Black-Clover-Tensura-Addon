@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.titan_of_ash.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.titan_of_ash.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_titan_of_ash": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "titan_of_ash"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_titan_of_ash"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}
