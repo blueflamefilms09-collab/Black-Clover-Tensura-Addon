@@ -1,5 +1,16 @@
 # Changelog
 
+## 6.34.0: Unlimited Gacha Unique + Ultimate, follower skill kits, System screen round 2, Shinso admin commands
+
+NEW (Unlimited Gacha): the Unique `unlimited_gacha` now plays weak (ceiling SR, double price, 30 rolls a day, 2 followers, followers get x0.6 of the EP share) and rolls give mastery. NEW Ultimate `unlimited_gacha_ultimate` ("Unbound"): the whole ladder, a ten-roll counts as 3 rolls, 200 rolls a day, 6 followers, x1.5 share; reached by evolving a mastered Unique with enough EP. Server settings `gachaStages` (false = old behaviour), `gachaUniqueCeiling`, `gachaUniqueCostMult`, `gachaMasteryPerRoll`. Wiki chapters 47/48.
+NEW (follower kits): data-driven skill kits for 8 followers (stonehide, moonblade, cinder_sage, gale_lancer, aurora_maid, void_fletcher, war_doll, clockwork): 25 skills, 57 wheel modes, gifts and loved items, icons. Followers hold their kit, auto-toggle passives and pick their own casts. Settings `kitEnabled`, `kitCostScale`, `kitDamageScale`, `kitDrain`, `kitBaseDamage`. The Wavecaller Adept set is untouched.
+NEW (Shinso System screen round 2): boot-up animation, hover pop-out tabs and cards, scroll wheel, Lady comments, 40-line log, Stats page (Tensura + Minecraft stats), mastery bar. Client switches `visual.systemBoot`, `systemTilt`, `systemPopOut`.
+NEW (admin, rule 21): `/multiverse shishou system status | stage <0-4> | points <n> | authority <n> | mastery <0-100> | node grant|revoke <id> | timers` (permission 2). Test `ShinsoIconPathsTest` checks the Shinso icons are real pictures.
+REPLACED: nothing (the Unique's numbers are weaker on purpose, owner's request; `gachaStages=false` restores them). KEPT: all old pages, modes, packets, the Collection screen, the Adept set.
+COST: kit casting is per follower once a second with the existing perf budgets; no new packets for the Gacha pair; the Stats page is built on the server only when opened; icons add a few KB.
+TESTS: `GachaStageRulesTest`, `KitCatalogTest`, `SystemCommentsTest`, `ShinsoIconPathsTest`; self-tests `gacha.stage`, `skill.kit`; CI smoke green on both lane branches.
+CAVEATS: not seen in a game (stock VFX on the kits). NOT DONE: Authority costs and most node casts, Orders and Record screens, HUD bar, follower looks (paused, owner will send references), the other follower kits (KIT-B lane). Plaid Shinso icons could not be reproduced from the files, a screenshot is needed.
+
 ## 6.33.0: Shinso System stage A: Potential Release needs full mastery and evolves into the System Lady
 
 NEW: Potential Release (the Shinso System and System Lady modes) now needs the Shinso System skill FULLY MASTERED. Until then it answers "Potential Release is locked: master the Shinso System first (N%)." The first mastered release starts the evolution story into the System Lady at any health. Server setting `progress.requireShinsoMastery` (default true; false restores the old behaviour: always usable, story at a quarter health).
