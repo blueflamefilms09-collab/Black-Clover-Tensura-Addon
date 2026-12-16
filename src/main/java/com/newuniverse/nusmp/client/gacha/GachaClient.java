@@ -22,6 +22,7 @@ public final class GachaClient {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(GachaEntities.FOLLOWER.get(), GachaFollowerRenderer::new));
         GachaNet.clientView = GachaClient::onView;
         GachaNet.clientReveal = GachaClient::onReveal;
+        GachaStarFx.init();
     }
 
     private static void onView(GachaNet.View v) {
@@ -33,6 +34,13 @@ public final class GachaClient {
 
     private static void onReveal(GachaNet.Reveal r) {
         reveal = r;
+        revealAt = System.nanoTime();
+        if (GachaStarFx.start(r)) return;                            // 6.22.0: the star presents it, then openRevealScreen()
+        openRevealScreen();
+    }
+
+    /** Opens the result view for the last Reveal (called at once, or by the star animation when it ends). */
+    static void openRevealScreen() {
         revealAt = System.nanoTime();
         Minecraft mc = Minecraft.getInstance();
         if (mc.player != null && !(mc.screen instanceof GachaScreen)) mc.setScreen(new GachaScreen());
