@@ -98,34 +98,16 @@ class HeroSolidTest {
         assertTrue(heroShapes >= 12, "the bow and spear effects send the new shapes: " + heroShapes);
     }
 
+    /** 6.18.0: the 44 old flat meshes were removed (owner said yes, size rule 16); every weapon they belonged to was already on the renderer's retired list, so nothing drew them. */
     @Test
-    void theOldFlatMeshesAreKeptAndTheNewOnesDiffer() throws IOException {
-        Path old = MESHES.resolve("flat_parts_old");
-        long kept = 0;
-        try (var s = Files.list(old)) { kept = s.filter(p -> p.toString().endsWith(".txt")).count(); }
-        assertTrue(kept >= 44, "the 44 flat originals are all kept: " + kept);
-        for (String m : List.of("legendary_spear", "legendary_spear_curse", "legendary_bow_pull1", "legendary_bow_pull2", "legendary_bow_pull3", "vassal_harpoon")) {
-            String a = Files.readString(MESHES.resolve(m + ".txt")), b = Files.readString(old.resolve(m + ".txt"));
-            assertNotEquals(a, b, m + " must be rebuilt solid");
-        }
-    }
-
-    /** 4.55.0 (docs/heroweapon/flat_parts_blender.md): the flat-part meshes were rebuilt in Blender; the skin each old mesh was laid out for is kept next to it. */
-    @Test
-    void theSolidMeshesAreBlenderBuildsAndTheOldSkinsAreRetired() throws IOException {
-        Path old = MESHES.resolve("flat_parts_old");
-        Path oldSkins = ROOT.resolve("src/main/resources/assets/anime_multiverse/textures/entity/weapon/flat_parts_old");
+    void theSolidMeshesAreBlenderBuildsAndTheOldFlatOnesAreGone() throws IOException {
+        assertFalse(Files.exists(MESHES.resolve("flat_parts_old")), "the old flat meshes were removed with the owner's yes");
         int rebuilt = 0;
-        try (var s = Files.list(old)) {
-            for (Path p : (Iterable<Path>) s.filter(f -> f.toString().endsWith(".txt"))::iterator) {
-                String id = p.getFileName().toString().replace(".txt", "");
-                String now = Files.readString(MESHES.resolve(id + ".txt"));
-                if (!now.contains("# blender-solid")) continue;
-                rebuilt++;
-                String base = id.replaceAll("_pull[123]$", "");
-                assertTrue(!Files.exists(oldSkins.resolve(base + ".png")), id + ": the old skins were dropped at the owner's request (4.62.1), so the renderer keeps the new mesh for it");
-                assertTrue(now.lines().filter(l -> l.startsWith("q ") || l.startsWith("qn ")).count() <= 5000, id + " is inside the quad-line budget");
-            }
+        for (String m : List.of("legendary_spear", "legendary_spear_curse", "legendary_bow_pull1", "legendary_bow_pull2", "legendary_bow_pull3", "vassal_harpoon")) {
+            String now = Files.readString(MESHES.resolve(m + ".txt"));
+            if (!now.contains("# blender-solid")) continue;
+            rebuilt++;
+            assertTrue(now.lines().filter(l -> l.startsWith("q ") || l.startsWith("qn ")).count() <= 5000, m + " is inside the quad-line budget");
         }
         assertTrue(rebuilt >= 1, "at least one mesh is a Blender build");
         assertTrue(read("src/main/java/com/newuniverse/nusmp/client/WeaponRenderer.java").contains("RETIRED_OLD_SKINS.contains(base)"), "an old mesh without its skin is never drawn");

@@ -5,6 +5,15 @@
 - Reworking: quest-line and sigil bosses (too much EP, some too weak, magic does not match the boss, models below the new NPC quality); same model upgrade for every NPC.
 - To finish: skills of the other 15 gacha followers (only the Wavecaller Adept has skills); Sworn trust level and ultimates; boss bars and boss mechanics per character; clearer trident head on the Wavecaller Staff; grimoire "one magic for two players" lock (needs the tensura_awv_addon jar to confirm the blocker).
 
+## Owner's request of 2026-12-16 (answers: removals yes for flat_parts_old, old sprites and 512px; artwork = owner gives references; order = quick fixes first)
+1. Beast Will slot: accept any Beast core that gives passive skills; NOT the elemental, spirit, demon or Origin Beast Wills.
+2. Shinso item: still gives the original ultimate skill; fold it into the sword's AI or the Shinso system. Fix the plaid Shinso icons. Explain the Japanese text on the Shinso sword. Long item text must scroll without an external mod (all weapons).
+3. Moonblade Fencer: real Tensura subordinate system (right-click, inventory, skill menu), compatibility with the subordinates add-on (name still needed from the owner), passive resistances + unique extra skills for his class, hair layering fix, dual wield Waning Moonblade + Waxing Moonblade (own designs, icons), Better Combat attributes, look at Epic Fight code for optional integration without a dependency. Same for every NPC's weapon: special icons.
+4. Unlimited Gacha: better UI, no clipping off screen, Genshin-style reveal animation, rarity stars, more than 16 NPCs with anime / Yu-Gi-Oh style cards, site-based passive toggle that reports mana density.
+5. Shinso system: boot-up animation (like the Ascension loading pop-up), hover pop-out buttons, scroll wheel, System Lady comments + log + stats screen (Tensura stats, health, aura, spiritual energy, Minecraft stats), many more skills and evolutions, skills locked behind Potential Release; Potential Release only after full mastery of the Shinso system skill and it evolves the unique into an ultimate (System Lady) with everything stronger. Skills without a Tensura equivalent are made using Tensura / TR Nightmares as coding references.
+6. Relic grades: use the EX Singularity look as the style, add the missing grades (e.g. triple-S between), animated styles, Singularity as top tier = same grade as the Shinso weapon.
+7. Quest-line and sigil bosses rework + model upgrade for all NPCs; Tensura armour study; Blender rebuild of all armours with before/after.
+
 ## May remove, ask first (nothing is removed until the owner answers yes)
 - `weapon_meshes/flat_parts_old/` (~42 MB raw): old weapon part files kept by the keep-the-old rule. Needs a yes.
 - Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.

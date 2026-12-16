@@ -38,9 +38,8 @@ public final class HeroSolidSelfTests {
         if (VfxShape.HERO_ARROW.ordinal() != VfxShape.GIANT_AVATAR.ordinal() + 1 || VfxShape.HERO_SPEAR.ordinal() != VfxShape.HERO_ARROW.ordinal() + 1) return SelfTests.Result.fail("the hero shapes are not appended");
         for (String m : new String[]{"legendary_spear", "legendary_bow_pull3", "vassal_harpoon"}) {
             String solid = text("/assets/anime_multiverse/weapon_meshes/" + m + ".txt");
-            String old = text("/assets/anime_multiverse/weapon_meshes/flat_parts_old/" + m + ".txt");
-            if (solid == null || old == null) return SelfTests.Result.fail(m + " or its old flat mesh is missing");
-            if (solid.equals(old)) return SelfTests.Result.fail(m + " is still the flat mesh");
+            if (solid == null) return SelfTests.Result.fail(m + " solid mesh is missing");
+            if (!solid.contains("# blender-solid")) return SelfTests.Result.fail(m + " is not the solid mesh");
         }
         return SelfTests.Result.ok("aim, budget (" + HeroSolid.MAX_PER_FRAME + "/frame), flight, shapes and meshes ok");
     }

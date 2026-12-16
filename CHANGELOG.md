@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.18.0: size cut (owner approved): old flat meshes removed, weapon textures at 512 px
+REMOVED (owner said yes): `weapon_meshes/flat_parts_old` (44 old flat bow/spear meshes; the renderer already skipped every one of them since 4.62.1). Tests `HeroSolidTest` and self-test `HeroSolidSelfTests` now check the solid meshes only.
+CHANGED (owner said yes, lossy): 678 weapon textures of 1024 px or more in `textures/entity/weapon` and `weapon_vu` are stored at 512 px (same layout, normalized UVs; palette textures re-quantised to the same colour count). Preview: `docs/previews/size/texture_512_before_after.png`.
+KEPT: `textures/skill_old` (only 3 MB and the `skillIcons.classic` setting needs it; say if it should go anyway), the 256 px and smaller textures, Djinn textures, everything else.
+CAVEAT: weapons look a little softer when held very close; nothing else changed. Jar size to be checked on the release asset.
+
 ## 6.17.1: recompression only where the file type stays the same
 FIXED: 6.17.0 failed three texture tests because oxipng also changed the PNG colour type or bit depth of some files (pixels identical, file layout not). 2,434 such files were put back exactly as before; the 2,786 recompressed files keep their colour type and bit depth. Fewer bytes saved than 6.17.0 planned.
 
