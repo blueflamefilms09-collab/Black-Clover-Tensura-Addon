@@ -6,6 +6,7 @@ import com.newuniverse.nusmp.shishou.ShishouRecord;
 import com.newuniverse.nusmp.skill.NUSkills;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.VfxSpawn;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.manascore.skill.api.Skills;
 import net.minecraft.ChatFormatting;
@@ -73,6 +74,8 @@ public final class SystemService {
         SystemState s = st(server);
         s.gainAuthority(server.overworld().getGameTime(), AuthorityRules.stoneGain(value));                    // 6.25.0: a meal also feeds her Authority
         int gained = s.addStone(value);
+        ServerPlayer mw = onlineWielder(server);
+        if (mw != null) growMastery(mw, SystemGate.mealShare(value) + gained * SystemGate.PER_RANK);          // 7.x: ranks fill the Shinso System's mastery (Potential Release needs it full)
         if (gained > 0) {
             s.announce("《Rank " + s.rank() + " reached. Evolution points: " + s.points() + ".》");
             dirty(server);
@@ -91,6 +94,8 @@ public final class SystemService {
         if (server == null || victim == null || !ShishouData.bound()) return;
         boolean boss = com.newuniverse.nusmp.balance.BalanceLaw.isBoss(victim);
         st(server).gainAuthority(server.overworld().getGameTime(), boss ? AuthorityRules.BOSS_GAIN : AuthorityRules.KILL_GAIN);
+        ServerPlayer kw = onlineWielder(server);
+        if (kw != null) growMastery(kw, boss ? SystemGate.PER_BOSS : SystemGate.PER_KILL);
         dirty(server);
     }
 
@@ -150,7 +155,7 @@ public final class SystemService {
     public static void press(ServerPlayer p, int mode) {
         if (!wielder(p) || !act(p)) return;
         switch (mode) {
-            case 0 -> { sendView(p, true, 0); SystemLadyVoice.say(p, "shinso_online", 12000L); }
+            case 0 -> { sendView(p, true, 0); SystemLadyVoice.say(p, "shinso_online", 12000L); growMastery(p, SystemGate.PER_PRESS); }
             case 1 -> potentialRelease(p);
             case 2 -> authority(p);
             default -> sendView(p, true, 3);
@@ -162,6 +167,9 @@ public final class SystemService {
         if (server == null || !(p.level() instanceof ServerLevel sl)) return;
         SystemState s = st(server);
         long now = sl.getGameTime();
+        boolean gateOn = com.newuniverse.nusmp.shishou.ShishouConfig.requireMastery();
+        boolean mastered = shinsoMastered(p);
+        if (!SystemGate.releaseAllowed(gateOn, mastered)) { say(p, SystemGate.lockedLine(shinsoPercent(p)), ChatFormatting.GRAY); return; }
         if (s.released(now)) { say(p, "《Potential Release is already running.》", ChatFormatting.GRAY); return; }
         if (!s.canRelease(now)) { say(p, now < s.releaseReadyAt() ? "《Potential Release is resting (" + SystemRules.seconds(s.releaseReadyAt() - now) + " s).》" : "《Durability is too low.》", ChatFormatting.GRAY); return; }
         ShishouRecord rec = ShishouData.get().record();
@@ -173,7 +181,7 @@ public final class SystemService {
         s.announce("《Unleash Potential.》");
         VfxSpawn.sendFollowing(sl, VfxShape.FLAME_EXPLOSION, p, p.position().add(0, 1.0, 0), 0xFFFFE9A8, 30, 1.2f);
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.6f);
-        boolean story = s.stage() == SystemState.STAGE_SHINSO && !SCENES.containsKey(p.getUUID()) && p.getHealth() <= p.getMaxHealth() * 0.25f;
+        boolean story = SystemGate.startsStory(gateOn, mastered, s.stage(), SCENES.containsKey(p.getUUID()), p.getHealth() / Math.max(1.0f, p.getMaxHealth()));
         if (story) {
             SCENES.put(p.getUUID(), new Scene(now));
         } else if (s.stage() < SystemState.STAGE_LADY) {
@@ -287,6 +295,34 @@ public final class SystemService {
             say(w, "《Dimension Jump.》", ChatFormatting.GOLD);
             SystemLadyVoice.say(w, "dimension_jump", 100L);
         }
+    }
+
+    // ---------------------------------------------------------------- mastery of the Shinso System (7.x): the key to Potential Release and to the System Lady
+    private static ManasSkillInstance shinsoInstance(ServerPlayer p) {
+        Skills sk = skillsOf(p);
+        return sk == null ? null : sk.getSkill(NUSkills.SHINSO_SYSTEM.getId()).orElse(null);
+    }
+
+    /** Is the wielder's Shinso System skill fully mastered. */
+    public static boolean shinsoMastered(ServerPlayer p) {
+        ManasSkillInstance i = shinsoInstance(p);
+        return i != null && i.isMastered(p);
+    }
+
+    /** Whole percent of the Shinso System's mastery (0 when the skill is not there). */
+    public static int shinsoPercent(ServerPlayer p) {
+        ManasSkillInstance i = shinsoInstance(p);
+        return i == null ? 0 : SystemGate.percent(i.getMastery(), i.getMaxMastery());
+    }
+
+    /** Adds a share of the skill's max mastery (one skill lookup, no scan). Nothing once it is full. */
+    static void growMastery(ServerPlayer p, double share) {
+        ManasSkillInstance i = shinsoInstance(p);
+        if (i == null || i.isMastered(p)) return;
+        double pts = SystemGate.points(share, i.getMaxMastery());
+        if (pts <= 0.0) return;
+        i.addMasteryPoint(p, pts);
+        i.markDirty();
     }
 
     // ---------------------------------------------------------------- skills: the wielder has the Shinso System (and the System Lady after her farewell)
