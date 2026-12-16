@@ -5,69 +5,89 @@
     "greeting": [
       {
         "text": "Ah, a visitor! Sit, sit! I am Jean du Vix, and I have a story about a dungeon in the sky. Stay a while and listen!",
-        "key": "arc.dialogue.jean_du_vix.1",
-        "first": true
+        "first": true,
+        "key": "arc.dialogue.jean_du_vix.1"
       },
       {
         "text": "You have the look of someone who does not scare easily. Good. The dead are poor company, but excellent listeners.",
-        "key": "arc.dialogue.jean_du_vix.2",
-        "first": true
+        "first": true,
+        "key": "arc.dialogue.jean_du_vix.2"
       },
       {
         "text": "Do not mind the bones. They are mine. Mostly.",
-        "key": "arc.dialogue.jean_du_vix.3",
-        "first": true
+        "first": true,
+        "key": "arc.dialogue.jean_du_vix.3"
       },
       {
         "text": "Welcome back, {player}. Have you come to hear the rest of my story?",
-        "key": "arc.dialogue.jean_du_vix.4",
-        "first": false
+        "first": false,
+        "key": "arc.dialogue.jean_du_vix.4"
       },
       {
         "text": "Oh, it is you again. Please, tell me you did not come on Amanda's behalf.",
-        "key": "arc.dialogue.jean_du_vix.5",
-        "first": false
+        "first": false,
+        "key": "arc.dialogue.jean_du_vix.5"
       }
     ],
     "hint": [
       {
         "text": "Years ago I found a dungeon on an island that floats between two kingdoms. I tried to conquer it. It conquered me back, and I ran.",
-        "key": "arc.dialogue.jean_du_vix.6",
-        "priority": 1
+        "priority": 1,
+        "key": "arc.dialogue.jean_du_vix.6"
       },
       {
         "text": "The place is a nest of the dead. Skeletons, wraiths, things that remember being people. I raise the dead for a living, and even I did not like it.",
-        "key": "arc.dialogue.jean_du_vix.7",
-        "priority": 1
+        "priority": 1,
+        "key": "arc.dialogue.jean_du_vix.7"
       },
       {
         "text": "My Soul's Eye sees what a soul truly is. Every soul in that dungeon is wrong, and one of them, at the very top, is far more wrong than the rest.",
-        "key": "arc.dialogue.jean_du_vix.8",
-        "priority": 1
+        "priority": 1,
+        "key": "arc.dialogue.jean_du_vix.8"
       },
       {
         "text": "A necromancer should never be afraid of his own work. I am afraid of what lives at the top of that island, and that tells you something.",
-        "key": "arc.dialogue.jean_du_vix.9",
-        "priority": 1
+        "priority": 1,
+        "key": "arc.dialogue.jean_du_vix.9"
       },
       {
-        "text": "If you want to go up, you will need a necromancer's guidance, and I happen to know one. Handsome, brilliant, slightly cursed.",
-        "key": "arc.dialogue.jean_du_vix.10",
-        "priority": 1
+        "text": "If you want to go up, you will need a necromancer's guidance, and I happen to know one. Handsome, brilliant, slightly cursed. Once my favour is done, crouch and speak to me and I shall take you.",
+        "priority": 1,
+        "key": "arc.dialogue.jean_du_vix.10"
+      }
+    ],
+    "quest_offer": [
+      {
+        "text": "Before the sky, a small favour, {player}. The dead around here are restless and they trample my herbs. Put a dozen of them down, and I shall tell you how to reach the island. Ha ha ha!",
+        "key": "arc.dialogue.jean_du_vix.11"
+      },
+      {
+        "text": "A favour, then! A dozen of the walking dead, skeletons, zombies, anything that should not be walking. Bring them low, and the way up is yours.",
+        "key": "arc.dialogue.jean_du_vix.12"
+      }
+    ],
+    "quest_done": [
+      {
+        "text": "Splendid! The herbs are safe and the dead are quiet. A deal is a deal: when you are ready, crouch and speak to me, and I shall carry you and your friends up to the island.",
+        "key": "arc.dialogue.jean_du_vix.13"
+      },
+      {
+        "text": "Magnificent work, {player}. Now, the island. Gather your friends close to me, then crouch and speak, and up we go. Do not say I did not warn you about its master.",
+        "key": "arc.dialogue.jean_du_vix.14"
       }
     ],
     "farewell": [
       {
         "text": "Walk well, and keep your dead close.",
-        "key": "arc.dialogue.jean_du_vix.11"
+        "key": "arc.dialogue.jean_du_vix.15"
       },
       {
         "text": "Come back alive, {player}. The dead tell terrible stories.",
-        "key": "arc.dialogue.jean_du_vix.12"
+        "key": "arc.dialogue.jean_du_vix.16"
       },
       {
         "text": "Ha ha ha! Off you go, then. Do not tell Amanda where I am.",
-        "key": "arc.dialogue.jean_du_vix.13"
+        "key": "arc.dialogue.jean_du_vix.17"
       }
     ]
   }

@@ -35,6 +35,7 @@ class ArenaShapesTest {
     private static List<ArenaShape> shapes() {
         List<ArenaShape> all = new ArrayList<>(ArenaShapes.all());
         all.addAll(RealmShapes.all());
+        all.add(NamelessIslandShape.INSTANCE);                                                   // the floating island of Nameless (not in the pinned list of six)
         return all;
     }
 

@@ -38,6 +38,8 @@ public final class ArenaShapes {
     /** The arena a character is fought in: the one it names, else its saga's, else the plain ring. */
     public static ArenaShape forCharacter(ArcCharacter c) {
         if (c == null) return STONE_RING;
+        ArenaShape island = NamelessIslandShape.byId(c.arena());                               // the floating island of Nameless (not in the pinned list of six)
+        if (island != null) return island;
         ArenaShape named = byId(c.arena());
         if (named != null) return named;
         ArenaShape realm = RealmShapes.forCharacter(c);                                       // the boss realm's own arenas (Goku, Sinbad); null when the setting is off or the character has none

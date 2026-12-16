@@ -58,7 +58,7 @@ public class NamelessBoss extends ArcBoss {
     /** Who he is (the roster record every system of the arcs reads). Rank S, tier 5, never a floor boss: he is summoned by command, egg, the island or an arena. */
     public static final ArcCharacter CHARACTER = ArcCharacter.boss(ID, "Nameless")
             .title("King of the Dead").source("Reincarnated as a Sword").saga(ArcSaga.ALLIES).tier(5).colors(0x8A1CFF, 0xFF3AFF)
-            .stats(24000, 30, 0.30, 14)
+            .stats(24000, 30, 0.30, 14).arena("nameless_island")
             .lines("Kukakaka... another visitor to my island. Come, be my servants.", "You dare tear my silence? Then feel the grudge of ten thousand dead!",
                     "I was only... a boy... who wanted... to go home.")
             .build();

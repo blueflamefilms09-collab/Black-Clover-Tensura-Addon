@@ -32,6 +32,11 @@ public final class NamelessCommand {
                 .then(Commands.literal("grantpick").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> grantPick(ctx, EntityArgument.getPlayer(ctx, "player")))))
                 .then(Commands.literal("sceptre").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.giveSceptre(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Gave the Hollow Sovereign's Sceptre."); })))
                 .then(Commands.literal("menu").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.offer(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Opened the Veldanava menu (only if a pick is pending)."); })))
+                .then(Commands.literal("jean")
+                        .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { JeanQuest.reset(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Jean's favour forgotten."); })))
+                        .then(Commands.literal("finish").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { JeanQuest.finish(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Jean's favour finished (he will take them up)."); })))
+                        .then(Commands.literal("island").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { var pl = EntityArgument.getPlayer(ctx, "player"); return JeanQuest.ascend(pl, List.of()) ? ok(ctx, "Carried to the island.") : fail(ctx, "The island could not be reached."); })))
+                        .then(Commands.literal("progress").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { var pl = EntityArgument.getPlayer(ctx, "player"); return ok(ctx, pl.getName().getString() + ": stage " + com.newuniverse.nusmp.arc.story.ArcStory.questStage(pl, JeanDuVix.ID) + ", " + JeanQuest.kills(pl) + " / " + NamelessConfig.jeanKills() + " undead."); }))))
                 .then(Commands.literal("picks").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> ok(ctx, EntityArgument.getPlayer(ctx, "player").getName().getString() + " has " + NamelessReward.pending(EntityArgument.getPlayer(ctx, "player")) + " pick(s) pending."))));
     }
 

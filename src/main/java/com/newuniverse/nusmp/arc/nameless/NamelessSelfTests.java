@@ -32,6 +32,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.boss.lock", NamelessSelfTests::lock);
         SelfTests.register("nameless.boss.poise", NamelessSelfTests::poise);
         SelfTests.register("nameless.npc.jean", NamelessSelfTests::jean);
+        SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
     }
@@ -241,5 +242,19 @@ public final class NamelessSelfTests {
             }
         }
         return result(bad, "Jean du Vix is an NPC of the roster and can stand in the world");
+    }
+
+    /** The favour's rules are wired and the island is Nameless's own arena: his record names it, the arena registry answers with the island, its centre and arrivals stand on something. */
+    private static SelfTests.Result island(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        var shape = com.newuniverse.nusmp.arc.arena.ArenaShapes.forCharacter(NamelessBoss.CHARACTER);
+        if (shape == null || !com.newuniverse.nusmp.arc.arena.NamelessIslandShape.ID.equals(shape.id())) bad.add("Nameless is not fought on the island: " + (shape == null ? "null" : shape.id()));
+        else {
+            int[] b = shape.bossSpot();
+            if (!shape.standable(b[0], b[1])) bad.add("the boss spot is not standable");
+            for (int[] a : shape.arrivalSpots(8)) if (!shape.standable(a[0], a[1])) bad.add("an arrival spot " + a[0] + "," + a[1] + " is not standable");
+        }
+        if (JeanQuestMath.stageAfter(JeanQuestMath.OFFERED, 12, 12) != JeanQuestMath.DONE) bad.add("the favour does not finish at its goal");
+        return result(bad, "Nameless is fought on the Floating Island and the favour rules are wired");
     }
 }

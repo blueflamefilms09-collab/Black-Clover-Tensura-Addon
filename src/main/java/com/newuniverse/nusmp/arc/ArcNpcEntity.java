@@ -151,6 +151,9 @@ public class ArcNpcEntity extends PathfinderMob {
         if (player instanceof ServerPlayer shopper && com.newuniverse.nusmp.skilltree.shop.ShopHook.tryOpen(shopper, this)) {      // 1.62.0: the Black Market: a sneaking right click on the old witch opens her shop (the hook answers false for every other character)
             return InteractionResult.CONSUME;
         }
+        if (player instanceof ServerPlayer climber && com.newuniverse.nusmp.arc.nameless.JeanQuest.tryAscend(climber, this)) {      // Nameless: a sneaking right click on Jean du Vix, once his favour is done, carries the group up to the island (false for every other character)
+            return InteractionResult.CONSUME;
+        }
         if (player instanceof ServerPlayer sp && level().getGameTime() >= nextTalkAt) {
             nextTalkAt = level().getGameTime() + ArcConfig.talkCooldown();
             try {
