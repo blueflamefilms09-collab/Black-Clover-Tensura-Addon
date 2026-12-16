@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.47.1: fix the build (two tests of the widened Borrowed skill table)
+
+FIXED: `ShishouReworkTest` still expected the old 64-entry Borrowed skill table (the System lane widened it to 256, idx 0..63 unchanged and save-compatible). The "out of range" entry is now idx 300 and the lookup cap is `ShishouBorrowTable.MAX`. No game code changed. 6.45.0 (System lane + Forge screens), 6.46.0 (readable Skills/Evolution pages) and 6.47.0 (worn relic fit) ship in this release.
+
 ## 6.47.0: worn relics fit the body (job 1, step 1: the shared code)
 
 REPLACED (guide 08, behind the client setting `relicfx.fitV2`, default on; off = the 6.46 fit exactly): `WornPlacer.fit` no longer shrinks every worn piece to 0.85 (gauntlet and bracer names to 0.8 and 0.7 px inwards, which put good gloves inside the arm). Now the body keeps its size (1.0), arms and legs scale 0.94 about the limb axis (right arm x -1, left x +1, legs 0), no inward shove; the contact rule (scale about the middle of the model, hip charms dropped) is unchanged. `WornMesh.clearOf` wraps closed shells (glove_cuffed, bracer_plated, hat_wizard, greaves_plated, boots_cuffed) round the corners of the body part with the new `WornFit` (0.12 px gap, fades over 3 px), instead of pushing single vertices; masks, chains, ribbons, wings and floating crowns keep the old push or stay as they are.
