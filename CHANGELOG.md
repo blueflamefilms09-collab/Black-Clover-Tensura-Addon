@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.20.0: the owner's Unlimited Gacha card art, and the Moonblade Dancer's hair
+NEW: 17 card faces (1024 px square, the visible 640 x 896 is the card) + the card back in `textures/gui/gacha/`, 17 inventory sprites in `textures/item/gacha/`. The Gift screen (`client/gacha/GachaScreen.java`) now draws the cards: the collection is a grid of real faces (not won = the card back), a click picks a card (never spends anything), the card under the mouse gets a large preview with name, rarity, level and role, and the roll reveal flips the back to the won face. `client/gacha/GachaArt.java` maps the saved card ids to the art keys.
+NEW: the Moonblade Dancer's own skin `textures/entity/gacha/moonblade_dancer.png`: his ORIGINAL look (grey plate, blue sleeves, red headband) with the hair redone the standard Minecraft way (full hair on the base head layer, volume only on the outer layer, same colours, fringe over the headband).
+REPLACED: display name "Moonblade Fencer" is now "Moonblade Dancer" (id `moonblade` unchanged, saves are safe); his old shared skin `sr_0` stays on disk.
+KEPT: all rarity skins, the odds, pity, costs, summoning, the Wavecaller Adept. Fenrir (card 17 of the owner's set) has art installed (`fenrir.png`) but NO game entry: it has no gameplay definition yet, so the draw pool is unchanged and it is not in the grid.
+NOT DONE YET (next): the Waning and Waxing Moonblade in his hands (the Blender models exist as previews), his Tensura subordinate base, class resistances, unique skills, Better Combat files, engravings, the card detail panel with skills, the reveal showcase.
+SIZE: +20 MB of card art (lossless recompressed). The jar is over the 400 MB cap (473 MB before this); the 512 px weapon-texture rework is the next size step.
+COST: client only; the screen draws at most 16 faces + 10 reveal faces a frame, no allocation beyond one string per owned card; no new packets.
+CAVEATS: not seen in a running game.
+
 ## 6.19.1: the 512 px weapon texture cut is reverted (it broke the size tests)
 REVERTED: the 678 weapon textures stored at 512 px in 6.18.0 are back at their original size. Many existing tests (Hellblaze, God Melee, Djinn dark, safe-additive scan) require the 1024 px sizes and the texel counts recorded in the mesh files; the CI build of 6.18.0 failed on them, so 6.18.0 was never released.
 KEPT: everything else of 6.18.0 (the 44 old flat meshes stay removed, as the owner approved) and 6.19.0 (Shishou skill folded into Shinso System).

@@ -13,7 +13,7 @@ public final class GachaCards {
 
     public static final List<Card> ALL = List.of(
             new Card("stonehide", "Stonehide Brute", GachaRules.Rarity.SR, 70, 3),
-            new Card("moonblade", "Moonblade Fencer", GachaRules.Rarity.SR, 80, 0),
+            new Card("moonblade", "Moonblade Dancer", GachaRules.Rarity.SR, 80, 0),
             new Card("tidecaller", "Wavecaller Adept", GachaRules.Rarity.SR, 100, 1),
             new Card("cinder_sage", "Cinder Sage", GachaRules.Rarity.SSR, 200, 1),
             new Card("gale_lancer", "Gale Lancer", GachaRules.Rarity.SSR, 300, 0),

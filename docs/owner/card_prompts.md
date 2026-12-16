@@ -31,3 +31,8 @@ SUR = crimson-and-black frame with a rainbow-gold foil shimmer, 6 stars.
 
 ## Still to come (14 more to reach 30)
 The next cards are not designed yet. When they are, each will get a prompt in this same format.
+
+## Redesign notes (owner's reference cards, 6.20.0)
+The owner's references show: rarity badge top-left, a big "Lv.9999" top-right, the art in the middle, an EMPTY text box under the art, ornate gold corner gems. For the next card pass, ask ChatGPT for:
+- the same frame style per rarity, with an empty name banner, an empty level slot top-right, an empty rarity badge slot top-left, and an empty description box at the bottom (the game draws the name, level, stars, role and skill text, so the cards stay correct after renames and level-ups);
+- no baked stars (the game draws the rarity and upgrade stars); bolder frame colours per rarity so SR and SSR are not mistaken; a separate white-on-black foil mask for UR and SUR.

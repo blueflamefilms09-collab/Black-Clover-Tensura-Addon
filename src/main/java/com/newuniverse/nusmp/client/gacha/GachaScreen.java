@@ -56,54 +56,80 @@ public class GachaScreen extends Screen {
         super.render(g, mx, my, partial);
     }
 
+    private int cardH() { return Math.max(40, Math.min(84, (height - 28 - 112 - 8) / 2)); }
+
     private void reveal(GuiGraphics g, int cx) {
         GachaNet.Reveal r = GachaClient.reveal();
         if (r == null) return;
         float t = GachaClient.revealSeconds();
         List<GachaNet.Result> l = r.results();
-        int n = l.size(), w = 70, x0 = cx - n * (w + 4) / 2;
+        int n = l.size(), h = 58, w = GachaArt.width(h), x0 = cx - n * (w + 4) / 2;
         for (int i = 0; i < n; i++) {
-            float k = Math.max(0f, Math.min(1f, (t - i * 0.25f) / 0.35f));
+            float k = Math.max(0f, Math.min(1f, (t - i * 0.25f) / 0.6f));
             if (k <= 0f) continue;
             GachaNet.Result res = l.get(i);
             int col = COL[Math.min(8, res.rarity())];
-            int x = x0 + i * (w + 4), h = (int) (44 * k), y = 50 + (44 - h) / 2;
+            int x = x0 + i * (w + 4), y = 46;
             int glow = (int) (70 * (1f - k) + 40) << 24;
             g.fill(x - 3, y - 3, x + w + 3, y + h + 3, glow | (col & 0xFFFFFF));
-            g.fill(x, y, x + w, y + h, 0xFF14102A);
-            g.renderOutline(x, y, w, h, 0xFF000000 | col);
-            if (k >= 1f) {
-                g.drawCenteredString(font, NAME[Math.min(8, res.rarity())], x + w / 2, y + 4, 0xFF000000 | col);
-                String nm = res.name().length() > 12 ? res.name().substring(0, 11) + "." : res.name();
-                g.drawCenteredString(font, nm, x + w / 2, y + 17, 0xFFFFFFFF);
-                g.drawCenteredString(font, res.got() == 0 ? "NEW" : res.got() == 1 ? "+STAR" : res.got() == 2 ? "+SHARDS" : "", x + w / 2, y + 30, 0xFFFFE070);
-            }
+            int idx = res.card();
+            boolean face = k >= 0.5f && idx >= 0 && idx < GachaCards.ALL.size();                     // the back turns to the face halfway (a flip that squeezes the width)
+            int cw = Math.max(2, (int) (w * Math.abs(2f * k - 1f)));
+            net.minecraft.resources.ResourceLocation tex = face ? GachaArt.face(GachaCards.ALL.get(idx).id()) : GachaArt.BACK;
+            g.blit(tex, x + (w - cw) / 2, y, cw, h, 0f, 0f, 640, 896, 1024, 1024);
+            if (k >= 1f) g.drawCenteredString(font, res.got() == 0 ? "NEW" : res.got() == 1 ? "+STAR" : res.got() == 2 ? "+SHARDS" : "", x + w / 2, y + h + 2, 0xFFFFE070);
         }
     }
 
     private void collection(GuiGraphics g, GachaNet.View v, int mx, int my) {
-        int x0 = gridX(), y0 = 108;
+        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = Math.max(4, Math.min(8, (width - 16) / step)), x0 = width / 2 - perRow * step / 2 + 3, y0 = 112;
         for (int i = 0; i < GachaCards.ALL.size(); i++) {
             GachaCards.Card c = GachaCards.ALL.get(i);
-            int x = x0 + (i % 4) * 124, y = y0 + (i / 4) * 40;
+            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 14);
             GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
             boolean own = s != null && s.stars() >= 0;
             int col = COL[c.rarity().ordinal()];
-            g.fill(x, y, x + 120, y + 36, own ? 0xFF1A1632 : 0xFF0E0C1A);
-            g.renderOutline(x, y, 120, 36, (v != null && v.selected() == i ? 0xFFFFFFFF : 0xFF000000 | (own ? col : 0x404040)));
-            g.drawString(font, own ? c.name() : "???", x + 4, y + 4, own ? 0xFF000000 | col : 0xFF606060, false);
-            g.drawString(font, NAME[c.rarity().ordinal()] + "  Lv " + c.level(), x + 4, y + 15, own ? 0xFFC8C8E0 : 0xFF505050, false);
-            if (own) g.drawString(font, "*".repeat(s.stars()) + (s.active() ? " OUT" : s.recoverSecs() > 0 ? " recovering " + s.recoverSecs() + "s" : ""), x + 4, y + 25, s.active() ? 0xFF7CFF9C : 0xFFFFD070, false);
+            GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
+            boolean sel = v != null && v.selected() == i;
+            g.renderOutline(x - 1, y - 1, w + 2, h + 2, sel ? 0xFFFFFFFF : 0xFF000000 | (own ? col : 0x404040));
+            String line = own ? "*".repeat(Math.max(0, s.stars())) + (s.active() ? " OUT" : s.recoverSecs() > 0 ? " " + s.recoverSecs() + "s" : "") : "???";
+            g.drawCenteredString(font, line, x + w / 2, y + h + 2, own ? (s.active() ? 0xFF7CFF9C : 0xFFFFD070) : 0xFF606060);
         }
+        int hov = cardAt(mx, my);
+        if (hov >= 0) {                                                                                  // a large preview and the facts of the card under the mouse (or the selected one)
+            drawDetail(g, v, hov);
+        } else if (v != null && v.selected() >= 0) drawDetail(g, v, v.selected());
+    }
+
+    private void drawDetail(GuiGraphics g, GachaNet.View v, int i) {
+        if (width < 560 || i < 0 || i >= GachaCards.ALL.size()) return;
+        GachaCards.Card c = GachaCards.ALL.get(i);
+        GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
+        boolean own = s != null && s.stars() >= 0;
+        int h = Math.min(190, height - 60), x = 10, y = 40;
+        GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
+        int ty = y + h + 4, col = COL[c.rarity().ordinal()];
+        if (own) {
+            g.drawString(font, c.name(), x, ty, 0xFF000000 | col, false);
+            g.drawString(font, NAME[c.rarity().ordinal()] + "  Lv " + c.level() + "  " + ROLE[Math.max(0, Math.min(4, c.role()))], x, ty + 10, 0xFFC8C8E0, false);
+        } else g.drawString(font, "Not won yet", x, ty, 0xFF808080, false);
+    }
+
+    private static final String[] ROLE = {"Warrior", "Mage", "Archer", "Tank", "Healer"};
+
+    private int cardAt(double mx, double my) {
+        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = Math.max(4, Math.min(8, (width - 16) / step)), x0 = width / 2 - perRow * step / 2 + 3, y0 = 112;
+        for (int i = 0; i < GachaCards.ALL.size(); i++) {
+            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 14);
+            if (mx >= x && mx < x + w && my >= y && my < y + h) return i;
+        }
+        return -1;
     }
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
-        int x0 = gridX(), y0 = 108;
-        for (int i = 0; i < GachaCards.ALL.size(); i++) {
-            int x = x0 + (i % 4) * 124, y = y0 + (i / 4) * 40;
-            if (mx >= x && mx < x + 120 && my >= y && my < y + 36) { ask(GachaNet.SELECT, i); ask(GachaNet.OPEN, 0); return true; }
-        }
+        int i = cardAt(mx, my);
+        if (i >= 0) { ask(GachaNet.SELECT, i); ask(GachaNet.OPEN, 0); return true; }               // selecting only picks the card: it never spends or summons anything
         return super.mouseClicked(mx, my, button);
     }
 }

@@ -65,6 +65,7 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
     @Override
     public ResourceLocation getTextureLocation(GachaFollowerEntity e) {
         var c = e.cardInfo();
+        if (c.id().equals("moonblade")) return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/moonblade_dancer.png");      // 6.20.0: his own skin (original look, new two-layer hair)
         int r = Math.max(0, Math.min(4, c.rarity().ordinal() - 3));
         return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/gacha/" + RAR[r] + "_" + Math.max(0, Math.min(4, c.role())) + ".png");
     }
