@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.24.0: texture cut to 512 px (owner approved), done the careful way
+CHANGED (owner said yes): textures of `entity/weapon` (172 files), `entity/weapon_vu` (42) and `entity/djinn` (151) that were larger than 512 px are shrunk to 512 px, but ONLY where that makes the PNG at least 20 % smaller (palette files stay palette files, noisy ones stay as they were; the Djinn weapon skins `djinn_weapon_*` and `weapon/up/` are untouched because tests pin their sizes). UVs are normalised so no model changes. The first attempt (6.18.0) converted palette files to 32-bit and grew them, which is why it failed; this one measures each file. Tool: `tools/downscale_512.py`. Colour-under-transparent pixels refreshed with `tools/safe_additive/scan_textures.py --fix`.
+SAVED: about 62 MB of the 486 MB jar (weapon 21, weapon_vu 19, djinn 22) -> about 424 MB. STILL OVER the 400 MB cap by about 24 MB: next lossless step is cropping the 20 card faces to their visible 640 x 896 (about 9 MB), then sound re-encode (about 10 MB), then more palette work.
+TESTS: this time the asset tests were run locally (JUnit console against the repo files, 302 tests, same 5 unrelated environment failures as before the cut, zero new ones); CI is still the full check.
+CAVEATS: not seen in a game; some fine texture detail on big weapons is softer.
+
 ## 6.23.7: Teacher icons: the 64 px versions (owner's choice)
 CHANGED: the staged Teacher icons are the 64 x 64 ones: `textures/gui/skills/teacher_unique.png` and `teacher_ultimate.png`. The 16 and 32 px copies I staged in 6.23.6 moved out of the game resources to `docs/owner/art/teacher_icons/sizes/` (nothing deleted).
 STILL NOT WIRED: no Unique-stage Teacher skill id exists and `shishou` (Ultimate) is an animated 32 px icon with icon tests; I need your word on which skills get them. Also note the skill list draws icons at 32 px: a 64 px file is safe where the renderer samples the whole texture (detail views), but I could not confirm that for the ManasCore skill list, so I will test that before wiring it there.
