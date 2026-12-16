@@ -56,7 +56,7 @@ public class GachaScreen extends Screen {
         super.render(g, mx, my, partial);
     }
 
-    private int cardH() { return Math.max(40, Math.min(84, (height - 28 - 112 - 8) / 2)); }
+    private int cardH() { return Math.max(40, Math.min(84, (height - 28 - 112 - 8 - 2 * 26) / 2)); }
 
     private void reveal(GuiGraphics g, int cx) {
         GachaNet.Reveal r = GachaClient.reveal();
@@ -85,15 +85,24 @@ public class GachaScreen extends Screen {
         int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = Math.max(4, Math.min(8, (width - 16) / step)), x0 = width / 2 - perRow * step / 2 + 3, y0 = 112;
         for (int i = 0; i < GachaCards.ALL.size(); i++) {
             GachaCards.Card c = GachaCards.ALL.get(i);
-            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 14);
+            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
             GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
             boolean own = s != null && s.stars() >= 0;
             int col = COL[c.rarity().ordinal()];
             GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
             boolean sel = v != null && v.selected() == i;
             g.renderOutline(x - 1, y - 1, w + 2, h + 2, sel ? 0xFFFFFFFF : 0xFF000000 | (own ? col : 0x404040));
-            String line = own ? "*".repeat(Math.max(0, s.stars())) + (s.active() ? " OUT" : s.recoverSecs() > 0 ? " " + s.recoverSecs() + "s" : "") : "???";
-            g.drawCenteredString(font, line, x + w / 2, y + h + 2, own ? (s.active() ? 0xFF7CFF9C : 0xFFFFD070) : 0xFF606060);
+            // 6.23.0: the name is drawn by the game under the card (the name baked into the art is too small at grid size), wrapped to two lines, then the stars
+            if (own) {
+                var lines = font.split(Component.literal(c.name()), (int) ((w + 4) / 0.8f));
+                for (int k = 0; k < Math.min(2, lines.size()); k++) {
+                    g.pose().pushPose(); g.pose().translate(x + w / 2f, y + h + 2 + k * 8, 0); g.pose().scale(0.8f, 0.8f, 1f);
+                    g.drawString(font, lines.get(k), -font.width(lines.get(k)) / 2, 0, 0xFF000000 | col, false);
+                    g.pose().popPose();
+                }
+            }
+            String line = own ? "\u2605".repeat(Math.max(0, s.stars())) + (s.active() ? " OUT" : s.recoverSecs() > 0 ? " " + s.recoverSecs() + "s" : "") : "???";
+            g.drawCenteredString(font, line, x + w / 2, y + h + 18, own ? (s.active() ? 0xFF7CFF9C : 0xFFFFD070) : 0xFF606060);
         }
         int hov = cardAt(mx, my);
         if (hov >= 0) {                                                                                  // a large preview and the facts of the card under the mouse (or the selected one)
@@ -106,9 +115,23 @@ public class GachaScreen extends Screen {
         GachaCards.Card c = GachaCards.ALL.get(i);
         GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
         boolean own = s != null && s.stars() >= 0;
-        int h = Math.min(190, height - 60), x = 10, y = 40;
+        int h = Math.min(250, height - 80), x = 10, y = 40;
+        int col = COL[c.rarity().ordinal()];
         GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.BACK, x, y, h);
-        int ty = y + h + 4, col = COL[c.rarity().ordinal()];
+        int pw = GachaArt.width(h);
+        if (own) {                                                // 6.23.0: a readable name plate and badges drawn over the FRAME strips only (the baked ones are tiny); the character is untouched
+            int ny = y + (int) (h * 0.86f), nh = (int) (h * 0.085f);
+            g.fill(x + 4, ny, x + pw - 4, ny + nh, 0xE6100C18); g.renderOutline(x + 4, ny, pw - 8, nh, 0xFF000000 | col);
+            float sc = Math.min(1.4f, (pw - 14f) / Math.max(1, font.width(c.name())));
+            g.pose().pushPose(); g.pose().translate(x + pw / 2f, ny + nh / 2f - 4 * sc, 0); g.pose().scale(sc, sc, 1f);
+            g.drawString(font, c.name(), -font.width(c.name()) / 2, 0, 0xFFFFFFFF, true); g.pose().popPose();
+            int ty0 = y + 2, th = (int) (h * 0.065f);
+            g.fill(x + 4, ty0, x + pw - 4, ty0 + th, 0xCC100C18);
+            g.drawString(font, NAME[c.rarity().ordinal()], x + 7, ty0 + (th - 8) / 2, 0xFF000000 | col, true);
+            String lv = "Lv " + c.level(); g.drawString(font, lv, x + pw - 7 - font.width(lv), ty0 + (th - 8) / 2, 0xFFFFFFFF, true);
+            String st = "\u2605".repeat(Math.max(0, s != null ? s.stars() : 0)); g.drawString(font, st, x + (pw - font.width(st)) / 2, ty0 + (th - 8) / 2, 0xFFFFD070, true);
+        }
+        int ty = y + h + 4;
         if (own) {
             g.drawString(font, c.name(), x, ty, 0xFF000000 | col, false);
             g.drawString(font, NAME[c.rarity().ordinal()] + "  Lv " + c.level() + "  " + ROLE[Math.max(0, Math.min(4, c.role()))], x, ty + 10, 0xFFC8C8E0, false);
@@ -120,7 +143,7 @@ public class GachaScreen extends Screen {
     private int cardAt(double mx, double my) {
         int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = Math.max(4, Math.min(8, (width - 16) / step)), x0 = width / 2 - perRow * step / 2 + 3, y0 = 112;
         for (int i = 0; i < GachaCards.ALL.size(); i++) {
-            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 14);
+            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
             if (mx >= x && mx < x + w && my >= y && my < y + h) return i;
         }
         return -1;

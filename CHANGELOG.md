@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.23.0: old Gacha icon removed, sharper skill icon, readable card names
+REMOVED (owner asked): the old Unlimited Gacha skill icon (the Pokeball-looking one), `textures/skill_old/unlimited_gacha.png`. It was not listed in `skill_icons_old.json`, so the classic-icons switch is unaffected.
+CHANGED: the 32 px Unique icon is re-exported from the 1024 px art (area downscale + light sharpening) so the star and its orbit read cleaner. Skill icons are 32 px in this mod (every icon test and the animated strips assume it), so the icon is NOT made larger in the skill list; the 256 px originals of both icons stay in `textures/gui/skills/` for bigger uses. The gold-portal Ultimate icon is still unattached (no Ultimate evolution registered).
+CHANGED (Gift screen, `client/gacha/GachaScreen.java`): the character art is untouched. Under every owned card the game now writes the name (wrapped, readable) and the stars; the card preview is larger (up to 250 px) with a drawn name plate over the bottom frame strip and a drawn rarity / stars / level bar over the top frame strip, so the baked-in tiny name and stars no longer have to be read. Not-won cards still show the back.
+KEPT: everything else. The card PNGs themselves were not repainted (no higher-resolution source exists; they are already 1024 px).
+COST: client draw only, a few strings and fills per card, no packets.
+CAVEATS: not seen in a game; the plate positions are estimated from the card layout (bottom 86-94.5 %, top 0-6.5 %) and may need a nudge once seen.
+
 ## 6.22.0: Unlimited Gacha skill icons and the star press
 Detected: Minecraft 1.21.1, NeoForge, mod id `anime_multiverse`, ManasCore skills (icons are 32x32 in `textures/skill/`).
 NEW: the owner's Unique icon (four-point crystal star) is the icon of Unlimited Gacha: the 32 px export installed as `textures/skill/unlimited_gacha.png`; the 256 px originals of both icons are staged in `textures/gui/skills/unlimited_gacha_unique.png` and `unlimited_gacha_ultimate.png`; art sources in `docs/owner/art/unlimited_gacha_icons/`.
