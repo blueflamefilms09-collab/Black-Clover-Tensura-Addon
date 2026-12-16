@@ -266,27 +266,32 @@ public final class ClientShot {
                 serverResync(mc, p);
                 mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
                 mc.player.connection.sendCommand("time set noon");
+                mc.player.connection.sendCommand("tp @s ~ ~ ~ 0 0");
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
                 mc.setScreen(null);
-                followersSetup(mc, p);
                 stage = 13;
-                wait = 120;
+                wait = 40;
             }
             case 13 -> {
+                followersSetup(mc, p);
+                stage = 14;
+                wait = 80;
+            }
+            case 14 -> {
                 mc.gui.getChat().clearMessages(false);
                 shot(mc, "followers_line");
                 followersCast(mc, p);
-                stage = 14;
+                stage = 15;
                 wait = 8;
             }
-            case 14 -> {
+            case 15 -> {
                 shot(mc, "followers_cast1");
-                stage = 15;
+                stage = 16;
                 wait = 12;
             }
-            case 15 -> {
+            case 16 -> {
                 shot(mc, "followers_cast2");
-                stage = 16;
+                stage = 17;
                 wait = 4;
             }
             default -> {
@@ -320,13 +325,24 @@ public final class ClientShot {
                     say("followers: no server player");
                     return;
                 }
-                io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).learnSkill(com.newuniverse.nusmp.skill.NUSkills.UNLIMITED_GACHA_ULTIMATE.get().createDefaultInstance());
+                var gifts = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);                       // the first run summoned two followers only (the weak stage's cap): the Ultimate was not learned, so try it, then the Unique, and say what happened
+                boolean learnedUlt = gifts.learnSkill(com.newuniverse.nusmp.skill.NUSkills.UNLIMITED_GACHA_ULTIMATE.get().createDefaultInstance(), net.minecraft.network.chat.Component.literal("clientshot"));
+                boolean learnedUnique = !com.newuniverse.nusmp.gacha.GachaService.has(sp) && gifts.learnSkill(com.newuniverse.nusmp.skill.NUSkills.UNLIMITED_GACHA.get().createDefaultInstance(), net.minecraft.network.chat.Component.literal("clientshot"));
+                say("followers: learned ultimate " + learnedUlt + ", unique " + learnedUnique + ", has the Gift " + com.newuniverse.nusmp.gacha.GachaService.has(sp) + ", stage " + com.newuniverse.nusmp.gacha.GachaService.stage(sp).label());
                 var st = com.newuniverse.nusmp.gacha.GachaData.get(server).of(sp.getUUID());
                 for (String id : new String[]{"stonehide", "cinder_sage", "war_doll"}) {
                     int idx = com.newuniverse.nusmp.gacha.GachaCards.index(id);
                     st.add(id, com.newuniverse.nusmp.gacha.GachaCards.ALL.get(idx).rarity());
                     say("followers: summon " + id + " -> " + com.newuniverse.nusmp.gacha.GachaService.summon(sp, idx, false));
                 }
+                double[][] spot = {{-3.2, -1.0}, {3.2, -1.0}, {0.0, -4.0}};                // beside and behind the player, who looks south, so the front camera sees them
+                int k = 0;
+                for (var f : com.newuniverse.nusmp.gacha.GachaService.followers(sp)) {
+                    double[] o = spot[Math.min(k++, spot.length - 1)];
+                    f.teleportTo(sp.getX() + o[0], sp.getY(), sp.getZ() + o[1]);
+                    f.setYRot(0f);
+                }
+                say("followers: out " + com.newuniverse.nusmp.gacha.GachaService.followers(sp).size());
             } catch (RuntimeException | LinkageError ex) {
                 LOG.error("[clientshot] the follower setup threw", ex);
             }
