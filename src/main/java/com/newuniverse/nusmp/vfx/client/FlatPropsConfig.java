@@ -22,7 +22,7 @@ public final class FlatPropsConfig {
     private static final ModConfigSpec.BooleanValue HERO_SOLID_PARTS;
     private static final ModConfigSpec.BooleanValue BIG_BOWS;
     private static final ModConfigSpec.DoubleValue BOW_SCALE;
-    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT;
+    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -41,6 +41,8 @@ public final class FlatPropsConfig {
                 .define("shieldStraps", true);
         CODEX_CONTENTS = b.comment("Put a clickable table of contents at the top of the long Codex pages (the Wiki, the Rules, any page with 8 or more entries): click a title to jump to it, and \"^ Contents\" on each entry jumps back. Off = the pages are drawn as before 4.80.0.")
                 .define("codexContents", true);
+        WIKI_SEARCH = b.comment("The Multiverse Wiki book opens a searchable book reader (a search box, a result list and flip-through pages). Off = it opens the Codex on its Wiki tab as before 6.37.0.")
+                .define("wikiSearch", true);
         SYSTEM_BOOT = b.comment("The Shinso System screen's boot-up animation the first time it opens in a session (click or any key skips it). Off = straight to the window.").define("systemBoot", true);
         SYSTEM_TILT = b.comment("The Shinso System window tilts and floats toward the mouse. Off = a still window.").define("systemTilt", true);
         SYSTEM_POPOUT = b.comment("Tabs and cards of the Shinso System window pop out when the mouse is over them. Off = flat buttons.").define("systemPopOut", true);
@@ -64,6 +66,7 @@ public final class FlatPropsConfig {
         try { com.newuniverse.nusmp.visual.sizes.BowSize.setBig(BIG_BOWS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.visual.sizes.BowSize.setBig(true); }
         try { com.newuniverse.nusmp.visual.sizes.BowSize.setScale(BOW_SCALE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.visual.sizes.BowSize.setScale(1.0); }
         try { com.newuniverse.nusmp.client.ui.codex.EntryListPage.setContentsOn(CODEX_CONTENTS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.ui.codex.EntryListPage.setContentsOn(true); }
+        try { com.newuniverse.nusmp.client.ui.codex.CodexClient.setWikiSearch(WIKI_SEARCH.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.ui.codex.CodexClient.setWikiSearch(true); }
         try { com.newuniverse.nusmp.visual.shields.ShieldStraps.setEnabled(SHIELD_STRAPS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.visual.shields.ShieldStraps.setEnabled(true); }
     }
 }

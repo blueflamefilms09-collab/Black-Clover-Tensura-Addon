@@ -63,12 +63,8 @@ def with_background(icon):
     return bg
 
 for name, fn in (("shinso_system", shinso), ("system_lady", lady)):
-    if name == "shinso_system":
-        if not os.path.exists(BACK): shutil.copy(A + name + ".png", BACK)
-        base = with_background(Image.open(BACK).convert("RGBA"))
-        base.save(A + name + ".png", optimize=True)
-    else:
-        base = Image.open(A + name + ".png").convert("RGBA")
+    # 6.39.0 (main) framed both icons itself: the still icons are never rewritten here, only the strips are made from them
+    base = Image.open(A + name + ".png").convert("RGBA")
     strip = Image.new("RGBA", (32, 32 * N))
     for f in range(N): strip.paste(fn(base, f), (0, 32 * f))
     strip.save(A + "extra/" + name + "_anim.png", optimize=True)

@@ -19,7 +19,7 @@ import java.util.function.Consumer;
 public final class GachaNet {
     private GachaNet() {}
 
-    public static final int OPEN = 0, ROLL = 1, ROLL10 = 2, SUMMON = 3, RECALL = 4, SELECT = 5, ORDER = 6, MAX_KIND = 6;
+    public static final int OPEN = 0, ROLL = 1, ROLL10 = 2, SUMMON = 3, RECALL = 4, SELECT = 5, ORDER = 6, WIDE = 7, MAX_KIND = 7;
     public static volatile Consumer<View> clientView;
     public static volatile Consumer<Reveal> clientReveal;
 
@@ -32,7 +32,7 @@ public final class GachaNet {
     /** One card slot: stars (-1 not owned), seconds left recovering, active flag. */
     public record Slot(int stars, int recoverSecs, boolean active) { }
 
-    public record View(boolean open, int density, int rollsLeft, int shards, int pityUr, int pitySur, int selected, int order, int cooldownSecs, int mana, int maxMana, List<Slot> slots) implements CustomPacketPayload {
+    public record View(boolean open, int density, int rollsLeft, int shards, int pityUr, int pitySur, int selected, int order, int cooldownSecs, int mana, int maxMana, List<Slot> slots, boolean wide) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "gacha_view"));
         public static final StreamCodec<FriendlyByteBuf, View> STREAM_CODEC = StreamCodec.of((b, p) -> {
             b.writeBoolean(p.open()); b.writeByte(p.density()); b.writeVarInt(p.rollsLeft()); b.writeVarInt(p.shards()); b.writeVarInt(p.pityUr()); b.writeVarInt(p.pitySur());
@@ -40,13 +40,14 @@ public final class GachaNet {
             int n = Math.min(p.slots().size(), GachaCards.ALL.size());
             b.writeByte(n);
             for (int i = 0; i < n; i++) { Slot s = p.slots().get(i); b.writeByte(s.stars() + 1); b.writeVarInt(s.recoverSecs()); b.writeBoolean(s.active()); }
+            b.writeBoolean(p.wide());
         }, b -> {
             boolean open = b.readBoolean(); int d = b.readUnsignedByte(), left = b.readVarInt(), sh = b.readVarInt(), pu = b.readVarInt(), ps = b.readVarInt(), sel = b.readUnsignedByte(), ord = b.readUnsignedByte();
             int cd = b.readVarInt(), mp = b.readVarInt(), mx = b.readVarInt();
             int n = Math.min(b.readUnsignedByte(), GachaCards.ALL.size());
             List<Slot> l = new ArrayList<>(n);
             for (int i = 0; i < n; i++) l.add(new Slot(b.readUnsignedByte() - 1, b.readVarInt(), b.readBoolean()));
-            return new View(open, d, left, sh, pu, ps, sel, ord, cd, mp, mx, l);
+            return new View(open, d, left, sh, pu, ps, sel, ord, cd, mp, mx, l, b.readBoolean());
         });
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }

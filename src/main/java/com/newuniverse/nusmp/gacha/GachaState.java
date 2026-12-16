@@ -30,6 +30,9 @@ public final class GachaState {
     public void setOrder(int o) { order = Math.max(0, Math.min(3, o)); }
     public void setLastRoll(long t) { lastRoll = t; }
     public void countRoll(int today) { if (day != today) { day = today; rollsToday = 0; } rollsToday++; }
+    /** Admin: gives back n of today's rolls (n >= today's count clears it). */
+    public void refundRolls(int today, int n) { if (day == today) rollsToday = Math.max(0, rollsToday - Math.max(0, n)); }
+    public void clearCooldown() { lastRoll = 0L; }
     public void setPity(int[] p) { pityUr = p[0]; pitySur = p[1]; }
     public boolean recovering(String id, long now) { return recover.getOrDefault(id, 0L) > now; }
     public long recoverLeft(String id, long now) { return Math.max(0L, recover.getOrDefault(id, 0L) - now); }

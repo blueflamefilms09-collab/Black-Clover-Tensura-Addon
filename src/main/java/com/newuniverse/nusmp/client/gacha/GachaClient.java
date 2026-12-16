@@ -23,6 +23,7 @@ public final class GachaClient {
         GachaNet.clientView = GachaClient::onView;
         GachaNet.clientReveal = GachaClient::onReveal;
         GachaStarFx.init();
+        GachaRevealHud.init();
     }
 
     private static void onView(GachaNet.View v) {
@@ -43,7 +44,9 @@ public final class GachaClient {
     static void openRevealScreen() {
         revealAt = System.nanoTime();
         Minecraft mc = Minecraft.getInstance();
-        if (mc.player != null && !(mc.screen instanceof GachaScreen)) mc.setScreen(new GachaScreen());
+        if (mc.player == null || mc.screen instanceof GachaScreen) return;           // the open menu draws the reveal itself
+        if (GachaStarConfig.resultMenu()) mc.setScreen(new GachaScreen());           // the old behaviour, behind gachaResultMenu
+        else GachaRevealHud.show(reveal);                                            // 6.40.0: a strip of cards on the HUD, no menu
     }
 
     static float revealSeconds() { return (System.nanoTime() - revealAt) / 1.0e9f; }

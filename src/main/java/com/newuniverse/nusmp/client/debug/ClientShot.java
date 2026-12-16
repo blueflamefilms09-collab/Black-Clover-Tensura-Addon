@@ -168,7 +168,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = 7;
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -262,6 +262,33 @@ public final class ClientShot {
                 stage = 9;
                 wait = 4;
             }
+            case 12 -> {                                                                     // lane KIT-A: the followers, their kits and a cast (docs/gacha/follower_kits.md)
+                serverResync(mc, p);
+                mc.options.chatVisibility().set(net.minecraft.world.entity.player.ChatVisiblity.HIDDEN);
+                mc.player.connection.sendCommand("time set noon");
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                mc.setScreen(null);
+                followersSetup(mc, p);
+                stage = 13;
+                wait = 120;
+            }
+            case 13 -> {
+                mc.gui.getChat().clearMessages(false);
+                shot(mc, "followers_line");
+                followersCast(mc, p);
+                stage = 14;
+                wait = 8;
+            }
+            case 14 -> {
+                shot(mc, "followers_cast1");
+                stage = 15;
+                wait = 12;
+            }
+            case 15 -> {
+                shot(mc, "followers_cast2");
+                stage = 16;
+                wait = 4;
+            }
             case 20 -> {                                                                     // 7.x: the Shinso System screen (round 2) with a made-up card: boot frame, Status, Stats, Evolution
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -313,6 +340,69 @@ public final class ClientShot {
                 wait = 1_000_000;
             }
         }
+    }
+
+    /** Lane KIT-A: gives the player the unbound Gift and three cards (Stonehide, Cinder Sage, War-Doll) and summons them, on the integrated server. */
+    private static void followersSetup(Minecraft mc, Player p) {
+        var server = mc.getSingleplayerServer();
+        if (server == null) {
+            say("followers: no integrated server");
+            return;
+        }
+        server.execute(() -> {
+            try {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp == null) {
+                    say("followers: no server player");
+                    return;
+                }
+                io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).learnSkill(com.newuniverse.nusmp.skill.NUSkills.UNLIMITED_GACHA_ULTIMATE.get().createDefaultInstance());
+                var st = com.newuniverse.nusmp.gacha.GachaData.get(server).of(sp.getUUID());
+                for (String id : new String[]{"stonehide", "cinder_sage", "war_doll"}) {
+                    int idx = com.newuniverse.nusmp.gacha.GachaCards.index(id);
+                    st.add(id, com.newuniverse.nusmp.gacha.GachaCards.ALL.get(idx).rarity());
+                    say("followers: summon " + id + " -> " + com.newuniverse.nusmp.gacha.GachaService.summon(sp, idx, false));
+                }
+            } catch (RuntimeException | LinkageError ex) {
+                LOG.error("[clientshot] the follower setup threw", ex);
+            }
+        });
+    }
+
+    /** Lane KIT-A: logs which kit skills each follower really holds (and whether the passives are toggled on), then makes each cast the first ward / ring / blast of its unique. */
+    private static void followersCast(Minecraft mc, Player p) {
+        var server = mc.getSingleplayerServer();
+        if (server == null) return;
+        server.execute(() -> {
+            try {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp == null) return;
+                for (var f : com.newuniverse.nusmp.gacha.GachaService.followers(sp)) {
+                    var kit = com.newuniverse.nusmp.skill.kit.KitCatalog.of(f.cardInfo().id());
+                    if (kit == null) {
+                        say("follower " + f.cardInfo().id() + ": no kit");
+                        continue;
+                    }
+                    var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(f);
+                    StringBuilder sb = new StringBuilder();
+                    for (var r : kit.rows()) {
+                        var inst = skills == null ? java.util.Optional.<io.github.manasmods.manascore.skill.api.ManasSkillInstance>empty() : skills.getSkill(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", r.id()));
+                        sb.append(r.id()).append(inst.isEmpty() ? "(MISSING) " : inst.get().isToggled() ? "(toggled on) " : " ");
+                    }
+                    say("follower " + f.cardInfo().id() + " holds: " + sb.toString().trim());
+                    var row = kit.unique();
+                    for (var a : row.actives()) {
+                        var arch = a.arch();
+                        if (arch != com.newuniverse.nusmp.skill.kit.KitSpec.Arch.NOVA && arch != com.newuniverse.nusmp.skill.kit.KitSpec.Arch.BURST && arch != com.newuniverse.nusmp.skill.kit.KitSpec.Arch.GUARD) continue;
+                        boolean did = com.newuniverse.nusmp.skill.KitEngine.cast(a, f, sp, null, 9.0, com.newuniverse.nusmp.skill.kit.KitRules.rankMult(kit, row), 0.0, null, false, kit.rgb());
+                        say("follower " + f.cardInfo().id() + " casts " + a.name() + " -> " + did);
+                        break;
+                    }
+                }
+            } catch (RuntimeException | LinkageError ex) {
+                LOG.error("[clientshot] the follower cast threw", ex);
+            }
+        });
     }
 
     /**

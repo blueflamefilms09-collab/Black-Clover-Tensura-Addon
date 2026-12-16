@@ -16,3 +16,16 @@ Per roll: one registry lookup (pool built once), at most 10 results per packet, 
 
 ## Not in this release (asked, planned next)
 Octuple relics per rarity, 30 followers with custom unique skills (witch with big magic, tasks), unique weapons and armour, better armour models, Tensura subordinate bridge (needs the Tensura jar API), monster-level system like Elite Tensura, full per-dimension mana density system, Card Seal, Moirai/Norn/Ananke tiers, Fate Spark.
+
+
+## Two stages: the weak Unique and the unbound Ultimate (lane KIT-A, on the owner's word)
+Pure table: `gacha/GachaStageRules` (tested by `GachaStageRulesTest`, self-test `gacha.stage`). The server decides the stage from the skills the player holds (`GachaService.stage`).
+| | Unique (weak, "garbage") | Ultimate (unbound, `unlimited_gacha_ultimate`) | Old single stage (setting `gachaStages=false`) |
+|---|---|---|---|
+| Best draw | SR (setting `gachaUniqueCeiling`, default 3); higher rolls become Error | whole ladder, up to the mana density cap | whole ladder |
+| Roll price | x2 (setting `gachaUniqueCostMult`); ten-roll = 10 rolls | x1; ten-roll = 3 rolls | x1; ten-roll = 9 rolls (as before) |
+| Rolls a day | 30 | 200 | 100 |
+| Followers out | 2 (1 high rank) | 6 (2 high, 4 low) | 4 (1 high, 3 low) |
+| Follower power | owner EP share x0.6 | x1.5 | x1.0 |
+Evolution: `SkillEvolution` appends `unlimited_gacha -> unlimited_gacha_ultimate` (mastered Unique plus the server's minimum EP, the existing rule). Rolling gives mastery (`gachaMasteryPerRoll`, default 5 per roll) so the Unique can actually be mastered; `/skilltest mastery <player> unlimited_gacha max` skips it for testing. Existing saves keep working: the Unique stays registered under its id and plays at the weak numbers (soften with `gachaUniqueCeiling`, or switch the stages off); collections, trust, stars and followers are keyed by player, not by skill, so nothing is lost on evolution (a UR owned from before can still be commanded, one at a time, at the weak stage).
+UI: the collection screen is unchanged; the stage is named in the action bar when the Collection opens (a stage label in the screen itself would be a UI change for main). Icon: `textures/skill/unlimited_gacha_ultimate.png` is the staged 32 px picture (`textures/gui/skills/unlimited_gacha_ultimate_32.png`); no animated strip (the shared icon index is a 121-icon manifest test). Cost (rule 11): one extra skill-list lookup per roll or summon, no new packets, no per-tick work.

@@ -134,6 +134,8 @@ public final class PlayerAssets {
      * the id itself: the old look is always one switch away. A table lookup, no allocation.
      */
     public static String bcId(String id) {
+        String gd = GuideLooks.of(id);                                           // 6.44.0: the approved guide looks come first (client option bossLooks.guideNpcLooks)
+        if (gd != null && PlayerModelOptions.guideNpcLooks() && hasLook(gd)) return gd;
         String bc = BcLooks.of(id);
         if (bc == null) bc = BcNpcLooks.of(id);                                  // docs/npcs_bc.md: the NPCs and the Midnight Sun
         return bc != null && (BcWave2.isOrder(id) ? PlayerModelOptions.godOfOrderPlayerModel() : PlayerModelOptions.bcPlayerModel()) && hasLook(bc) ? bc : id;

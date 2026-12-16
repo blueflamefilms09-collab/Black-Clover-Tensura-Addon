@@ -25,6 +25,13 @@ public final class NUConfig {
     public static final ModConfigSpec.BooleanValue ADEPT_ENABLED;
     public static final ModConfigSpec.DoubleValue ADEPT_COST_SCALE, ADEPT_DAMAGE_SCALE, ADEPT_DRAIN;
     public static final ModConfigSpec.BooleanValue FOLLOWER_CASTING, FOLLOWER_TRUST, FOLLOWER_LINES, FOLLOWER_PERKS;
+    /** Follower kits (skill/kit, docs/gacha/follower_kits.md): the kill switch and the server scales of every custom follower skill. */
+    public static final ModConfigSpec.BooleanValue KIT_ENABLED;
+    public static final ModConfigSpec.DoubleValue KIT_COST_SCALE, KIT_DAMAGE_SCALE, KIT_DRAIN, KIT_BASE_DAMAGE;
+    /** Unlimited Gacha stages (gacha/GachaStageRules): the weak Unique and the OP Ultimate. */
+    public static final ModConfigSpec.BooleanValue GACHA_STAGES;
+    public static final ModConfigSpec.IntValue GACHA_UNIQUE_CEILING;
+    public static final ModConfigSpec.DoubleValue GACHA_UNIQUE_COST_MULT, GACHA_MASTERY_PER_ROLL;
 
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
@@ -145,6 +152,15 @@ public final class NUConfig {
         FOLLOWER_TRUST = b.comment("Followers earn trust (gifts, high fives, fighting beside you) and gift skill copies at trust levels. false = no trust is earned and nothing is gifted.").define("followerTrust", true);
         FOLLOWER_LINES = b.comment("Card followers say a line in chat when summoned and when they fall. false = silent as before.").define("followerLines", true);
         FOLLOWER_PERKS = b.comment("Sprint + right-click with an empty hand makes a follower do its own short interaction (a brief buff, small trust). false = no interaction.").define("followerPerks", true);
+        KIT_ENABLED = b.comment("The custom skills of the Gacha followers (Stonehide, Moonblade, Cinder Sage, Gale Lancer, Aurora Maid, Void Fletcher, War-Doll, Clockwork ...) work: the player's copies refuse and the passives do nothing when false, and followers stop using their kit skills.").define("kitEnabled", true);
+        KIT_COST_SCALE = b.comment("Multiplier on the magicule price of every follower-kit active.").defineInRange("kitCostScale", 1.0, 0.0, 100.0);
+        KIT_DAMAGE_SCALE = b.comment("Multiplier on the damage of every follower-kit active (player and follower).").defineInRange("kitDamageScale", 1.0, 0.0, 100.0);
+        KIT_DRAIN = b.comment("Multiplier on the magicules a follower-kit toggle drains each second while it is on (3 a second per passive at 1.0). 0 = no drain. The toggle switches itself off when you run dry.").defineInRange("kitDrain", 1.0, 0.0, 100.0);
+        KIT_BASE_DAMAGE = b.comment("Base damage a player's kit active scales from (each move has its own factor, the card's rank multiplies it; a follower uses its own hit damage instead).").defineInRange("kitBaseDamage", 9.0, 0.0, 10000.0);
+        GACHA_STAGES = b.comment("The Unlimited Gacha has two stages: the Unique is the weak, clumsy Gift and the Ultimate (what it evolves into) is the unbound one. false = the old single stage for everyone (full ladder, old costs and caps).").define("gachaStages", true);
+        GACHA_UNIQUE_CEILING = b.comment("Highest rarity the weak Unique stage can draw, as the rarity number: 0 E, 1 N, 2 R, 3 SR, 4 SSR, 5 SSSR, 6 UR, 7 SUR, 8 EX. Anything above becomes Error.").defineInRange("gachaUniqueCeiling", 3, 0, 8);
+        GACHA_UNIQUE_COST_MULT = b.comment("Multiplier on the roll price at the weak Unique stage (2.0 = double).").defineInRange("gachaUniqueCostMult", 2.0, 0.0, 100.0);
+        GACHA_MASTERY_PER_ROLL = b.comment("Mastery the Unlimited Gacha gains per roll (so rolling masters the Unique and unlocks the Ultimate). 0 = rolls give no mastery.").defineInRange("gachaMasteryPerRoll", 5.0, 0.0, 1000.0);
         b.pop();
 
         b.push("danmachi");
