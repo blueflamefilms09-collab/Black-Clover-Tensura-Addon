@@ -24,3 +24,5 @@ Sources: minecraft-guides.com Dead King guide (fight), public GitHub 1.21 branch
 **Ideas for Nameless (our own, not a clone):** three-phase enum + goal swap + the half-bar trick for the spec's phases 1-3 and the Last Grudge as a fourth short state; invulnerable collapse = our Untouchable break / berserk; procedural jaw + hair + chain sway in code on top of clip animations; second glow skin by phase (normal / berserk red chains); distance damage falloff is NOT adopted (spec has Untouchable instead); summons cap and per-player scaling already in the spec. Spell list stays the spec's 19 moves (Bone Fist, Chain Lash, Hell Blast, ...); the Iron's moves only inspire timing (long windup + locked marker for slams, volleys on random 3-7 s timers).
 
 ## Stage 2 (not started): finished model, textures, far copy, 6 poses, quad count, 64 px test. Waits for the owner's OK on stage 1.
+
+## Owner rule (via main): no fingers on the hands unless the owner says otherwise. Hands stay as solid blocks (claws only if allowed later). Applies to stage 2.
