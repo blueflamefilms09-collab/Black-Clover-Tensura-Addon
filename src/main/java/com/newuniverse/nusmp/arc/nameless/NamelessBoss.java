@@ -79,6 +79,8 @@ public class NamelessBoss extends ArcBoss {
     final NamelessMath.Lock lock = new NamelessMath.Lock();
     final NamelessMath.Poise poise = new NamelessMath.Poise(100f);
     final NamelessMath.Threat threat = new NamelessMath.Threat();
+    /** Damage each player dealt (capped at 16 fighters): decides who is paid when he falls (NamelessLoot). */
+    private final java.util.Map<UUID, Double> dealt = new java.util.LinkedHashMap<>();
     final NamelessMath.Habit habit = new NamelessMath.Habit();
     final NamelessMath.Last last = new NamelessMath.Last();
     final NamelessMath.Furnace furnace = new NamelessMath.Furnace();
@@ -454,6 +456,7 @@ public class NamelessBoss extends ArcBoss {
         }
         if (source.getEntity() instanceof ServerPlayer p) {
             threat.add(p.getUUID(), a, now);
+            if (a > 0f && (dealt.containsKey(p.getUUID()) || dealt.size() < NamelessLoot.MAX_FIGHTERS)) dealt.merge(p.getUUID(), (double) a, Double::sum);
             reader.record(kind);
             if (sphere.up(now) && sphere.hit(now)) breakSphere(sl);
         }
@@ -590,6 +593,27 @@ public class NamelessBoss extends ArcBoss {
             float dmg = NamelessMath.lastBlast(f.getHealth(), f.getMaxHealth(), inLight);
             if (dmg > 0f) f.hurt(damageSources().indirectMagic(this, this), dmg);
         }
+    }
+
+    /** The players who qualify for his reward, resolved to online players (called once, at his death). */
+    java.util.List<ServerPlayer> fighters() {
+        java.util.List<ServerPlayer> out = new java.util.ArrayList<>();
+        if (!(level() instanceof ServerLevel sl)) return out;
+        for (var e : dealt.entrySet()) {
+            if (!NamelessLoot.qualifies(e.getValue(), getMaxHealth())) continue;
+            ServerPlayer p = sl.getServer().getPlayerList().getPlayer(e.getKey());
+            if (p != null) out.add(p);
+        }
+        return out;
+    }
+
+    private boolean paid;
+
+    /** Pays the win once (the Veldanava picks and the sceptre roll). */
+    void payOnce() {
+        if (paid || !(level() instanceof ServerLevel sl)) return;
+        paid = true;
+        NamelessReward.pay(fighters(), sl.random::nextDouble);
     }
 
     private void finishLast() {

@@ -10,8 +10,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class NamelessConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue ENABLED, UNTOUCHABLE, LAST_GRUDGE, SPEAK, JITTER;
-    public static final ModConfigSpec.DoubleValue HEALTH_MULTIPLIER, DAMAGE_MULTIPLIER, MAX_HIT_PERCENT, POISE_MAX;
-    public static final ModConfigSpec.IntValue GLOBAL_CAP, UNDEAD_CAP, AUTO_BREAK_SECONDS, STAGGER_TICKS;
+    public static final ModConfigSpec.DoubleValue HEALTH_MULTIPLIER, DAMAGE_MULTIPLIER, MAX_HIT_PERCENT, POISE_MAX, SCEPTRE_CHANCE;
+    public static final ModConfigSpec.IntValue GLOBAL_CAP, UNDEAD_CAP, AUTO_BREAK_SECONDS, STAGGER_TICKS, SKILL_PICKS;
 
     public static final double DEFAULT_MAX_HIT = 0.50;
 
@@ -35,6 +35,8 @@ public final class NamelessConfig {
         SPEAK = b.comment("He speaks (chat lines). False: silent; the fight is unchanged.").define("speak", true);
         GLOBAL_CAP = b.comment("How many Nameless bosses may stand in the whole server at once (a hard cap so it cannot lag).").defineInRange("globalCap", 1, 1, 3);
         b.pop();
+        SCEPTRE_CHANCE = b.comment("Each fighter's chance (once per kill) to get the Hollow Sovereign's Sceptre. 0 = never.").defineInRange("sceptreChance", NamelessLoot.SCEPTRE_CHANCE, 0.0, 1.0);
+        SKILL_PICKS = b.comment("How many Veldanava menu picks (one skill each) every qualifying fighter earns per kill. 0 = no menu.").defineInRange("skillPicks", 1, 0, 3);
         SPEC = b.build();
     }
 
@@ -68,6 +70,10 @@ public final class NamelessConfig {
     public static double healthMultiplier() { return get(HEALTH_MULTIPLIER); }
 
     public static double damageMultiplier() { return get(DAMAGE_MULTIPLIER); }
+
+    public static double sceptreChance() { return get(SCEPTRE_CHANCE); }
+
+    public static int skillPicks() { return get(SKILL_PICKS); }
 
     public static int globalCap() { return get(GLOBAL_CAP); }
 }

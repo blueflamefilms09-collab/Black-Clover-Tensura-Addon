@@ -19,16 +19,22 @@ public final class NamelessEvents {
         bus.addListener(NamelessEvents::onDeath);
         bus.addListener(NamelessEvents::onDimension);
         bus.addListener(NamelessEvents::onStopping);
+        bus.addListener(NamelessEvents::onLogin);
     }
 
     static void forget(ServerPlayer p) {
         for (NamelessBoss b : NamelessBoss.live()) b.forget(p.getUUID());
     }
 
-    static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) forget(p); }
+    static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) { forget(p); NamelessReward.forget(p.getUUID()); } }
+
+    /** A winner who logged off with a pick pending gets the menu again. */
+    static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) NamelessReward.offer(p); }
 
     static void onDeath(LivingDeathEvent e) {
-        if (e.getEntity() instanceof ServerPlayer p) {
+        if (e.getEntity() instanceof NamelessBoss nb) {
+            nb.payOnce();
+        } else if (e.getEntity() instanceof ServerPlayer p) {
             forget(p);
         } else if (e.getEntity() instanceof DarkDiscipleEntity d && d.ownerId() != null && !d.level().isClientSide) {        // an undead of his died: a grudge wisp stands there (the Grudge Pool)
             for (NamelessBoss b : NamelessBoss.live()) if (b.getUUID().equals(d.ownerId())) b.addWisp(d.position());

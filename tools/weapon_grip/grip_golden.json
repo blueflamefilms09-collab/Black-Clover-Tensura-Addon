@@ -2959,6 +2959,14 @@
   "y": 42.754,
   "z": 0.0
  },
+ "nameless_sceptre": {
+  "class": "staff",
+  "fraction": 0.31,
+  "source": "directive",
+  "x": 0.0,
+  "y": 89.198,
+  "z": 0.0
+ },
  "needler": {
   "class": "crossbow",
   "fraction": 0.5,

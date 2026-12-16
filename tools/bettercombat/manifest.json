@@ -1561,6 +1561,11 @@
       "profile": "longsword",
       "source": "relic"
     },
+    "nameless_sceptre": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
+    },
     "wavecaller_staff": {
       "class": "staff",
       "profile": "staff",

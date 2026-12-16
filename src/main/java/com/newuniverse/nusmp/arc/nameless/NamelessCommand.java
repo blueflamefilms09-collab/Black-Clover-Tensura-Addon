@@ -5,6 +5,7 @@ import com.mojang.brigadier.context.CommandContext;
 import com.newuniverse.nusmp.arc.ArcSpawner;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.coordinates.Vec3Argument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -27,7 +28,11 @@ public final class NamelessCommand {
                         .then(Commands.argument("pos", Vec3Argument.vec3()).executes(ctx -> spawn(ctx, Vec3Argument.getVec3(ctx, "pos")))))
                 .then(Commands.literal("status").executes(NamelessCommand::status))
                 .then(Commands.literal("breaklock").executes(NamelessCommand::breakLock))
-                .then(Commands.literal("clear").executes(NamelessCommand::clear));
+                .then(Commands.literal("clear").executes(NamelessCommand::clear))
+                .then(Commands.literal("grantpick").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> grantPick(ctx, EntityArgument.getPlayer(ctx, "player")))))
+                .then(Commands.literal("sceptre").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.giveSceptre(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Gave the Hollow Sovereign's Sceptre."); })))
+                .then(Commands.literal("menu").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> { NamelessReward.offer(EntityArgument.getPlayer(ctx, "player")); return ok(ctx, "Opened the Veldanava menu (only if a pick is pending)."); })))
+                .then(Commands.literal("picks").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> ok(ctx, EntityArgument.getPlayer(ctx, "player").getName().getString() + " has " + NamelessReward.pending(EntityArgument.getPlayer(ctx, "player")) + " pick(s) pending."))));
     }
 
     private static int fail(CommandContext<CommandSourceStack> ctx, String text) {
@@ -67,6 +72,11 @@ public final class NamelessCommand {
         int n = 0;
         for (NamelessBoss b : NamelessBoss.live()) if (b.breakLock(NamelessMath.Cause.ADMIN)) n++;
         return n > 0 ? ok(ctx, "Broke the lock of " + n + " Nameless boss(es).") : fail(ctx, "No Nameless boss has a lock up.");
+    }
+
+    private static int grantPick(CommandContext<CommandSourceStack> ctx, net.minecraft.server.level.ServerPlayer p) {
+        NamelessReward.pay(List.of(p), () -> 1.0);   // a pick and the menu; the roll value 1.0 never wins the sceptre unless the chance is 1
+        return ok(ctx, "Granted a Veldanava pick to " + p.getName().getString() + ".");
     }
 
     private static int clear(CommandContext<CommandSourceStack> ctx) {

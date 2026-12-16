@@ -18,6 +18,7 @@ public final class NamelessBoot {
         if (done) return;
         done = true;
         modContainer.registerConfig(ModConfig.Type.SERVER, NamelessConfig.SPEC, "nusmp/nusmp-nameless-boss-server.toml");   // Nameless: his own server settings file
+        modBus.addListener(NamelessNet::registerPayloads);                                                              // the Veldanava menu packets
         NamelessEvents.register(NeoForge.EVENT_BUS);                                                                    // he forgets a player on logout, death, dimension change and server stop
         NamelessSelfTests.register();                                                                                   // keys nameless.boss.*
     }

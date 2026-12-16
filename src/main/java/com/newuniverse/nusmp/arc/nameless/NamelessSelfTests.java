@@ -31,6 +31,8 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.boss.moves", NamelessSelfTests::moves);
         SelfTests.register("nameless.boss.lock", NamelessSelfTests::lock);
         SelfTests.register("nameless.boss.poise", NamelessSelfTests::poise);
+        SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
+        SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
     }
 
     private static SelfTests.Result result(List<String> bad, String ok) {
@@ -184,5 +186,41 @@ public final class NamelessSelfTests {
         } finally {
             if (boss != null) boss.discard();
         }
+    }
+
+    /** The Veldanava pool names real Tensura skills: most must resolve in the registry (a missing one is only greyed out in the menu), ids are unique and well-formed, the mask fits a long. */
+    private static SelfTests.Result lootPool(MinecraftServer server) {
+        List<String> bad = new ArrayList<>(), missing = new ArrayList<>();
+        java.util.Set<String> seen = new java.util.HashSet<>();
+        if (NamelessLoot.POOL.size() > 62) bad.add("the pool has " + NamelessLoot.POOL.size() + " entries, the menu masks hold 62");
+        long avail = NamelessReward.availableMask();
+        for (int i = 0; i < NamelessLoot.POOL.size(); i++) {
+            var e = NamelessLoot.POOL.get(i);
+            if (net.minecraft.resources.ResourceLocation.tryParse(e.id()) == null) bad.add(e.id() + " is not a valid id");
+            if (!seen.add(e.id())) bad.add(e.id() + " is listed twice");
+            if (e.name().isBlank() || e.blurb().isBlank()) bad.add(e.id() + " has no name or text");
+            if (((avail >> i) & 1L) == 0) missing.add(e.id());
+        }
+        int have = NamelessLoot.POOL.size() - missing.size();
+        if (have < 8) bad.add("only " + have + " of " + NamelessLoot.POOL.size() + " pool skills exist in the registry; missing: " + missing);
+        return result(bad, have + "/" + NamelessLoot.POOL.size() + " pool skills exist" + (missing.isEmpty() ? "" : " (missing, greyed out: " + missing + ")"));
+    }
+
+    /** The sceptre is registered, engraved (rule 6), graded as a staff, and carries the magicule buffs in the main hand. */
+    private static SelfTests.Result sceptre(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        var item = com.newuniverse.nusmp.item.NUItems.NAMELESS_SCEPTRE.get();
+        var stack = new net.minecraft.world.item.ItemStack(item);
+        if (!com.newuniverse.nusmp.item.WeaponEngravings.engrave(stack, server.registryAccess())) bad.add("the sceptre got no engravings");
+        if (stack.getEnchantments().isEmpty()) bad.add("the sceptre has no enchantment after engraving");
+        var mods = stack.getOrDefault(net.minecraft.core.component.DataComponents.ATTRIBUTE_MODIFIERS, net.minecraft.world.item.component.ItemAttributeModifiers.EMPTY);
+        boolean maxMag = false, regen = false;
+        for (var e : mods.modifiers()) {
+            if (e.attribute().equals(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_MAGICULE)) maxMag = true;
+            if (e.attribute().equals(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER)) regen = true;
+        }
+        if (!maxMag) bad.add("no max-magicule modifier");
+        if (!regen) bad.add("no magicule-regeneration modifier");
+        return result(bad, "the sceptre is engraved and carries its magicule buffs");
     }
 }
