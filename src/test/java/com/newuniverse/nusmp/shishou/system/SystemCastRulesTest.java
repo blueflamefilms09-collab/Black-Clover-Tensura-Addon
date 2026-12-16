@@ -10,6 +10,8 @@ class SystemCastRulesTest {
         assertFalse(SystemCastRules.unlocked(true, SystemState.STAGE_SHINSO, false));
         assertTrue(SystemCastRules.unlocked(true, SystemState.STAGE_SHINSO, true), "the Unique can use it while released");
         assertTrue(SystemCastRules.unlocked(true, SystemState.STAGE_LADY, false), "the Lady always");
+        assertTrue(SystemCastRules.unlocked(false, true, SystemState.STAGE_SHINSO, false), "lock setting off: the node is enough");
+        assertFalse(SystemCastRules.unlocked(false, false, SystemState.STAGE_LADY, true), "never without the node");
     }
     @Test void corePierceThresholds() {
         assertEquals(1.0, SystemCastRules.pierceShare(0.5, false, false));

@@ -12,7 +12,7 @@ import java.util.Map;
  */
 public final class ShishouConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue TK_ATTACKS, ENABLED, VOICE, NATURAL, MINION_EATS_LOOT, MINION_AUTOCAST, HELD_AUTOCAST, ALLOW_BROADCAST, SENSE_NEUTRALS, PATROL, FEED, GRANT_SKILL, BOUNCE, FLURRY_FAST, REQUIRE_MASTERY;
+    public static final ModConfigSpec.BooleanValue TK_ATTACKS, ENABLED, VOICE, NATURAL, MINION_EATS_LOOT, MINION_AUTOCAST, HELD_AUTOCAST, ALLOW_BROADCAST, SENSE_NEUTRALS, PATROL, FEED, GRANT_SKILL, BOUNCE, FLURRY_FAST, REQUIRE_MASTERY, CAST_LOCK;
     /** Rework: the pet mode of the thrown sword, the canon passives of the new skills, and the compat switches (borrowed skills of other mods). */
     public static final ModConfigSpec.BooleanValue PET_MODE, CANON_PASSIVES, COMPAT, COMPAT_TENSURA, COMPAT_NIGHTMARES, COMPAT_MYSTICISM, COMPAT_MULTIVERSE;
     public static final ModConfigSpec.IntValue BORROW_GAP;
@@ -47,6 +47,7 @@ public final class ShishouConfig {
         b.push("progress");
         START_LEVEL = b.comment("The level Shishou is raised to at least (never lowered). The default 10 opens Tier 1 and the Multilayer Barrier from the start. 2.0.0 started at level 1.").defineInRange("startLevel", ShishouRules.START_LEVEL, 1, 60);
         EXP_PERCENT = b.comment("Experience he gains from kills, stones and feeding, in percent of the listed values (100 = as listed).").defineInRange("expPercent", 100, 10, 1000);
+        CAST_LOCK = b.comment("The System node casts (Inferno Burst, Convergence, Dimension Jump/Sword, Core Pierce, Guardian Armour) work only while Potential Release runs or once you are The System Lady. false = they work whenever the node is owned and Authority is paid.").define("lockCastsBehindRelease", true);
         REQUIRE_MASTERY = b.comment("Potential Release (and the story that evolves the Shinso System into The System Lady) needs the Shinso System skill FULLY MASTERED. Mastery comes from the sword's ranks (the main source), meals, kills and pressing the System. false = the old behaviour: always usable, the story starts only at a quarter of the health.").define("requireShinsoMastery", true);
         b.pop();
         b.push("combat");
@@ -113,6 +114,7 @@ public final class ShishouConfig {
     }
 
     public static boolean enabled() { return get(ENABLED); }
+    public static boolean lockCasts() { return get(CAST_LOCK); }
     public static boolean requireMastery() { return get(REQUIRE_MASTERY); }
     public static boolean voice() { return get(VOICE); }
     public static boolean natural() { return get(NATURAL); }

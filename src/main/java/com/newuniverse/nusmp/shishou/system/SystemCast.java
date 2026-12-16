@@ -47,7 +47,7 @@ final class SystemCast {
         if (c == null || server == null || !(p.level() instanceof ServerLevel sl)) return;
         SystemState s = SystemData.get(server).state();
         long now = sl.getGameTime();
-        if (!SystemCastRules.unlocked(s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return; }
+        if (!SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return; }
         long[] rest = READY.computeIfAbsent(p.getUUID(), k -> new long[SystemCastRules.Cast.values().length]);
         if (now < rest[c.ordinal()]) { say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return; }
         if (s.authorityLocked(now) || s.authorityValue(now) < c.cost) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + c.cost + ").》", ChatFormatting.GRAY); return; }

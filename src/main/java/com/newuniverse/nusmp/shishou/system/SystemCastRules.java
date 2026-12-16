@@ -33,7 +33,10 @@ public final class SystemCastRules {
     }
 
     /** May this cast be used: the node is owned and the wielder is the System Lady or Potential Release is running. */
-    public static boolean unlocked(boolean ownsNode, int stage, boolean released) { return ownsNode && (stage >= SystemState.STAGE_LADY || released); }
+    public static boolean unlocked(boolean ownsNode, int stage, boolean released) { return unlocked(true, ownsNode, stage, released); }
+
+    /** Same, with the server setting {@code lockCastsBehindRelease}: off = the node alone is enough. */
+    public static boolean unlocked(boolean lockOn, boolean ownsNode, int stage, boolean released) { return ownsNode && (!lockOn || stage >= SystemState.STAGE_LADY || released); }
 
     /** The reason line for a locked cast. */
     public static String lockedLine(Cast c, boolean ownsNode) {
