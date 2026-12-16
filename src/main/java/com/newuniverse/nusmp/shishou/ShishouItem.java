@@ -73,6 +73,10 @@ public class ShishouItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (ShishouConfig.lockModes()) {                                                                 // 7.x: sneak + right click cycles the open modes, a right click uses the picked one
+            if (!level.isClientSide && player instanceof ServerPlayer sp) SafeCast.tick("shishou.mode", () -> { if (sp.isShiftKeyDown()) SwordModes.cycle(sp); else SwordModes.use(sp); });
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (player.isShiftKeyDown()) {
             if (!level.isClientSide && player instanceof ServerPlayer sp) SafeCast.tick("shishou.stomach", () -> ShishouService.openStorage(sp));
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -83,6 +87,7 @@ public class ShishouItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         Player p = ctx.getPlayer();
+        if (p != null && ShishouConfig.lockModes()) return InteractionResult.PASS;                    // 7.x: the click goes on to use(), which cycles or casts
         if (p != null && p.isShiftKeyDown()) {
             if (!ctx.getLevel().isClientSide && p instanceof ServerPlayer sp) SafeCast.tick("shishou.stomach", () -> ShishouService.openStorage(sp));
             return InteractionResult.sidedSuccess(ctx.getLevel().isClientSide);
@@ -127,7 +132,7 @@ public class ShishouItem extends Item {
         lines.add(Component.translatableWithFallback("shishou.grade", "Akashic Relic - Grade: EX-Singularity").withStyle(Style.EMPTY.withColor(GRADE_RGB)));
         lines.add(Component.translatableWithFallback("shishou.tooltip.level", "Level %s", ShishouComponents.level(stack)).withStyle(net.minecraft.ChatFormatting.AQUA));
         lines.add(Component.translatableWithFallback("shishou.tooltip.soulbound", "Soulbound. Only its wielder may hold it.").withStyle(net.minecraft.ChatFormatting.GRAY));
-        lines.add(Component.translatableWithFallback("shishou.tooltip.stomach", "Shift + right click: Stomach (internal storage).").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
+        lines.add(Component.translatableWithFallback("shishou.tooltip.stomach", "Right click: use the picked mode. Shift + right click: pick the next open mode (Stomach opens with its node).").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.keys", "Skills: his abilities are modes of your Shinso System skill (Tensura skill screen: mode key, skill key). No keys of his own.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.feed", "Click a stack of monster drops or magic stones on me in your inventory to feed me.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         int shown = 0;

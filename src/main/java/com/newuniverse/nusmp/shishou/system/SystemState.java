@@ -23,6 +23,10 @@ public final class SystemState {
     private int stage = STAGE_SHINSO;
     private boolean spFailed;
     private double durability = SystemRules.DURABILITY_MAX;
+    private final java.util.LinkedHashMap<String, Long> kinds = new java.util.LinkedHashMap<>(16, 0.75f, true);   // 7.x: per kind of creature, the kill tracker ({@link EvolutionRules}); at most MAX_TYPES kinds
+    private long pointHundredths;                                                                                  // 7.x: the carried hundredths of an Evolution point
+    private long wielderSeen;                                                // 7.x world event: game time the wielder was last online (0 = never)
+    private boolean worldEventDone;                                           // 7.x: the 7-day event has spawned him
     private long durStamp, releaseUntil, releaseReadyAt, authUntil, authDayStart = -1_000_000L;
     private int echoes;
     private long authority, authStamp;
@@ -135,6 +139,27 @@ public final class SystemState {
     public void givePoints(int p) { points += Math.max(0, p); }
     public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_GOD, s)); }
     public void countEcho() { echoes++; }
+    /** A kill of a creature kind worth {@code baseH} hundredths at first: returns the whole points now earned (the rest is carried). */
+    public int killPoints(String kind, long now, int baseH) {
+        if (kind == null || kind.isEmpty()) return 0;
+        EvolutionRules.Result r = EvolutionRules.kill(kinds.getOrDefault(kind, 0L), now, baseH);
+        if (r.hundredths() <= 0) return 0;
+        kinds.put(kind, r.packed());
+        while (kinds.size() > EvolutionRules.MAX_TYPES) kinds.remove(kinds.keySet().iterator().next());
+        pointHundredths += r.hundredths();
+        int whole = (int) (pointHundredths / 100L);
+        pointHundredths %= 100L;
+        if (whole > 0) points = (int) Math.min(100000L, (long) points + whole);
+        return whole;
+    }
+
+    /** How many counted kills of this kind are on record (for the message). */
+    public int kindCount(String kind, long now) { long v = kinds.getOrDefault(kind, 0L); return v == 0L || now - EvolutionRules.tickOf(v) >= EvolutionRules.LOCK_TICKS ? 0 : EvolutionRules.countOf(v); }
+
+    public long wielderSeen() { return wielderSeen; }
+    public void seeWielder(long now) { wielderSeen = Math.max(wielderSeen, now); }
+    public boolean worldEventDone() { return worldEventDone; }
+    public void setWorldEventDone(boolean d) { worldEventDone = d; }
 
     // ---------------------------------------------------------------- admin (7.x, rule 21): reproduce any state without playing for it
     /** Gives a node without points or prerequisites. */
@@ -206,6 +231,7 @@ public final class SystemState {
         m.put("stone", stone); m.put("rank", (long) rank); m.put("points", (long) points); m.put("owned", owned); m.put("stage", (long) stage);
         m.put("spFailed", spFailed ? 1L : 0L); m.put("dur", (long) durability); m.put("durStamp", durStamp); m.put("relUntil", releaseUntil);
         m.put("relReady", releaseReadyAt); m.put("authUntil", authUntil); m.put("authDay", authDayStart); m.put("echoes", (long) echoes);
+        m.put("wSeen", wielderSeen); m.put("ptH", pointHundredths); for (var e : kinds.entrySet()) m.put("k:" + e.getKey(), e.getValue()); m.put("evDone", worldEventDone ? 1L : 0L);
         m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
         return m;
     }
@@ -228,6 +254,10 @@ public final class SystemState {
         s.authority = AuthorityRules.clamp(m.getOrDefault("authV", 0L));
         s.authStamp = Math.max(0L, m.getOrDefault("authT", 0L));
         s.authLocked = m.getOrDefault("authLock", 0L) != 0L;
+        s.wielderSeen = Math.max(0L, m.getOrDefault("wSeen", 0L));
+        s.pointHundredths = Math.max(0L, Math.min(99L, m.getOrDefault("ptH", 0L)));
+        for (var e : m.entrySet()) if (e.getKey().startsWith("k:") && s.kinds.size() < EvolutionRules.MAX_TYPES && e.getValue() != null && e.getValue() > 0L) s.kinds.put(e.getKey().substring(2), e.getValue());
+        s.worldEventDone = m.getOrDefault("evDone", 0L) != 0L;
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

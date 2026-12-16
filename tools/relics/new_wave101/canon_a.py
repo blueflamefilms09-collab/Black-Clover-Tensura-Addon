@@ -8,7 +8,7 @@ import math
 
 import numpy as np
 
-from common import (geo, K, PT, MAIN, TRIM, GLOW, GOLD, GOLD_HI, GOLD_DK)
+from common import (geo, K, PT, MAIN, TRIM, GLOW, ACCENT, GOLD, GOLD_HI, GOLD_DK)
 
 
 def _tp(path, M, c):
@@ -174,5 +174,43 @@ def build_ring_canon(vm, info):
         base = np.array([AX + R * math.sin(a), YC - R * math.cos(a), CZ])
         geo.merge(bead, geo.prim_sphere(0.34, 3, 6), None, base + np.array([0.0, -0.1, 0.0]))
         geo.merge(nd, geo.prim_spike(0.38, ln, sides=vm.S(5, 3)), geo.rot_matrix("x", 180), base + np.array([0.0, -0.1, 0.0]))
+    vm.deco(PT.deco_grain, hoop, amount=0.1)
+    vm.deco(PT.deco_grain, pyr, amount=0.1)
+
+
+# ====================================================================== MILLENNIUM RING, necklace version (body anchor)
+def build_ring_neck(vm, info):
+    """The Ring as a necklace (08_WORN_RELICS): a brown cord over both shoulders, a gold ring ~6.5 px wide on the chest 0.5 px in front of the clothes, the inverted pyramid with the
+    Eye of Wdjat inside it, five needles hanging from the lower ring that sway. The old wrist model (build_ring_canon) stays in the repo."""
+    pal = info[4]
+    glow = K.rgb(pal[2])
+    g_a = vm.grp("ring_body", "bob", (0, -6.0, -2.5), 0.12, 0.03, 0.0)
+    g_need = vm.grp("needles", "sway", (0, -9.1, -2.5), 5.0, 0.12, 0.0)
+    g_eye = vm.grp("ring_glow", "pulse", (0, -6.0, -3.05), 0.1, 0.12, 0.0)
+    g_cord = vm.grp("cord", "sway", (0, 0.5, 0.0), 1.0, 0.04, 0.0)
+    CZ, YC, R = -2.5, -6.0, 3.2
+    hoop = vm.P("hoop", "gold", group=g_a, base=GOLD_HI, slot=TRIM, lod=True)
+    geo.merge(hoop, geo.prim_torus(R, 0.3, n=vm.S(28, 10), m=5, plane="xy"), None, (0, YC, CZ))
+    lp = vm.P("hoop_loop", "gold", group=g_a, base=GOLD_HI, slot=TRIM, lod=False)
+    geo.merge(lp, geo.prim_torus(0.45, 0.14, n=vm.S(12, 6), m=4, plane="xy"), None, (0, YC + R + 0.5, CZ))
+    ya, yb, hw = YC + 1.9, YC - 2.1, 2.1
+    pyr = vm.P("pyramid", "gold", group=g_a, base=GOLD, slot=TRIM, lod=True)
+    geo.loft(pyr, "y", (0, ya, CZ - 0.1), [(yb - ya, 0.04, 0.04), (0.0, 1.0, 1.0)], geo.octagon(2 * hw, 0.7, 0.2), caps=(True, True))
+    pfr = vm.P("pyramid_edge", "gold", group=g_a, base=GOLD_HI, slot=TRIM, lod=False)
+    geo.tube_path(pfr, [(-hw, ya, CZ - 0.5), (0.0, yb + 0.1, CZ - 0.5), (hw, ya, CZ - 0.5), (-hw, ya, CZ - 0.5)], 0.12, sides=3, caps=(True, True))
+    wdjat_canon(vm, g_eye, (0, YC - 0.1, CZ - 0.56), 0.9, tail=0.45, glow_rgb=glow)
+    nd = vm.P("needles", "gold", group=g_need, base=GOLD_HI, slot=TRIM, lod=True)
+    bead = vm.P("needle_caps", "gold", group=g_need, base=GOLD, slot=TRIM, lod=False)
+    for k, ln in zip(range(-2, 3), (1.0, 1.5, 2.2, 1.5, 1.0)):
+        a = math.radians(k * 30)
+        base = np.array([R * math.sin(a), YC - R * math.cos(a), CZ])
+        geo.merge(bead, geo.prim_sphere(0.28, 3, 6), None, base + np.array([0.0, -0.05, 0.0]))
+        geo.merge(nd, geo.prim_spike(0.3, ln, sides=vm.S(5, 3)), geo.rot_matrix("x", 180), base + np.array([0.0, -0.05, 0.0]))
+    cord = vm.P("cord", "leather", group=g_cord, base=(96, 60, 36), slot=ACCENT, lod=False)
+    yr = YC + R + 0.95
+    for sx in (-1, 1):
+        path = geo.bez3((0.0, yr, CZ), (sx * 1.2, yr + 1.2, CZ), (sx * 3.6, 0.9, -2.6), (sx * 3.4, 0.5, 0.0), vm.S(7, 3))
+        path += geo.bez3((sx * 3.4, 0.5, 0.0), (sx * 3.2, 0.4, 1.6), (sx * 2.5, 0.5, 2.6), (0.0, 0.5, 2.8), vm.S(6, 3))[1:]
+        geo.tube_path(cord, path, 0.17, sides=3, caps=(True, True))
     vm.deco(PT.deco_grain, hoop, amount=0.1)
     vm.deco(PT.deco_grain, pyr, amount=0.1)

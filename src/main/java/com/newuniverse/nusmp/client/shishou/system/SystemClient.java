@@ -28,6 +28,6 @@ public final class SystemClient {
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null) return;
         if (mc.screen instanceof SystemScreen s) s.update(v);
-        else if (v.open()) mc.setScreen(new SystemScreen(v));
+        else if (v.open()) mc.setScreen(ForgeSystemScreen.available() ? new ForgeSystemScreen(v) : new SystemScreen(v));
     }
 }

@@ -67,8 +67,8 @@ public final class Wave101 {
                 .act(Act.of("seal_in_card", "Seal in a Card", Wave101Acts.sealInCard(24.0, 8)).cooldown(2400).mana(12).usesPerDay(6))
                 .act(Act.of("sight_of_the_dead", "Sight of the Dead", Wave101Acts.sightOfTheDead(32.0, 12)).cooldown(1800).mana(8)));
 
-        // ---------------------------------------------------------------- Millennium Ring (Genesis, hands: a ring on the finger)
-        out.accept(RelicDef.of("millennium_ring", "Millennium Ring", Grade.GENESIS, RelicSlot.HANDS)
+        // ---------------------------------------------------------------- Millennium Ring (Genesis, necklace since 6.48.0; it was a hands relic, RingMigration moves old ones)
+        out.accept(RelicDef.of("millennium_ring", "Millennium Ring", Grade.GENESIS, RelicSlot.NECK)
                 .palette(0x233E8C, 0xF2C860, 0xFFD870).look(Look.CHARM)
                 .desc("The Sennen Ring: a golden hoop round a pyramid, hung with five needles that swing to whatever its owner seeks, like a compass. It seals souls, or pieces of souls, into objects and holds the souls of Zorc and Thief Bakura. Monsters that hunt you glow through the walls. Carried by Mahad, Thief King Bakura and Zorc, then Marik, Bakura and Yugi. Use: Dowsing Needles, Draw Power and Seal a Soul. Worn with the other Millennium Items it grows stronger.")
                 .passive(Passive.flag("w101_ring"))
@@ -252,6 +252,7 @@ public final class Wave101 {
     /** Registers the game-bus listeners (the set, the second soul, the foresight, the marks, the weapon rules) and the self-test of this wave (called once from the mod constructor). */
     public static void hooks() {
         Wave101Events.register();
+        RingMigration.register();
         Wave101SelfTest.register();
     }
 }

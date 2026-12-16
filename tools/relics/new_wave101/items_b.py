@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 from common import *  # noqa: F401,F403
-from canon_a import build_eye_canon, build_ring_canon
+from canon_a import build_eye_canon, build_ring_canon, build_ring_neck  # noqa: F401
 from common import (geo, K, PT, V, Item, GL, PL, ST, MAIN, TRIM, GLOW, DARK, ACCENT, GOLD, GOLD_HI, GOLD_DK, LAPIS, LAPIS_DK, LAPIS_HI, TURQ, deco_lapis, deco_hiero, deco_wdjat, wdjat,
                     paint_wdjat, ankh, orbit_motes)
 
@@ -190,8 +190,8 @@ def build_ring(vm, info):
     vm.deco(PT.deco_glyphs, h1, glow, rows=1, glow=True, strength=0.7, seed=8)
 
 
-add(Item("millennium_ring", build_ring_canon, dict(style="swirl", dark=(8, 6, 0), mid=(150, 112, 24), hot=(255, 236, 170)), hand_size=0.95, hand_style="cuff", seed=103, worn="pieces",
-         pieces=[("", "larm", True)], anchor="rarm",
+add(Item("millennium_ring", build_ring_neck, dict(style="swirl", dark=(8, 6, 0), mid=(150, 112, 24), hot=(255, 236, 170)), hand_size=0.95, hand_style="hang", seed=103, worn="pieces",
+         pieces=[("", "body", False)], anchor="body",
          layers=[GL("ring glow", "aura_shell", "ring_glow"),
                  PL("needle glints", "glints", "anime_multiverse:gem_sparkle", 0xF2C860, count=1, every=10, radius=0.4, rise=0.01)],
          acts={"dowsing_needles": [ST("COMPASS_ARRAY", 0xFFD870, 3.4, 70, "ground"), ST("SPIRIT_AURA", 0xF2C860, 2.4, 40, "self")],

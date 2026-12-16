@@ -398,6 +398,10 @@
     {
       "id": "anime_multiverse:wings_of_freedom_pin",
       "required": false
+    },
+    {
+      "id": "anime_multiverse:millennium_ring",
+      "required": false
     }
   ]
 }

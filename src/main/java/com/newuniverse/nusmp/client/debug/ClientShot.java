@@ -289,38 +289,23 @@ public final class ClientShot {
                 stage = 16;
                 wait = 4;
             }
-            case 20 -> {                                                                     // 7.x: the Shinso System screen (round 2) with a made-up card: boot frame, Status, Stats, Evolution
+            case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
-                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(0)));
+                mc.setScreen(sysScreen(0));
                 stage = 21;
-                wait = 14;
-            }
-            case 21 -> {
-                shot(mc, "system_1_boot");
-                stage = 22;
-                wait = 110;
-            }
-            case 22 -> {
-                shot(mc, "system_2_status");
-                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(6)));
-                stage = 23;
                 wait = 40;
             }
-            case 23 -> {
-                shot(mc, "system_3_stats");
-                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(2)));
-                stage = 24;
-                wait = 40;
-            }
-            case 24 -> {
-                shot(mc, "system_4_evolution");
-                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(5)));
-                stage = 25;
-                wait = 40;
-            }
-            case 25 -> {
-                shot(mc, "system_5_log");
+            case 21 -> { shot(mc, "system_1_status"); mc.setScreen(sysScreen(2)); stage = 22; wait = 25; }
+            case 22 -> { shot(mc, "system_2_evolution"); mc.setScreen(sysScreen(1)); stage = 23; wait = 25; }
+            case 23 -> { shot(mc, "system_3_skills"); mc.setScreen(sysScreen(8)); stage = 24; wait = 25; }
+            case 24 -> { shot(mc, "system_4_casts"); mc.setScreen(sysScreen(6)); stage = 25; wait = 25; }
+            case 25 -> { shot(mc, "system_5_stats"); mc.setScreen(sysScreen(3)); stage = 26; wait = 25; }
+            case 26 -> { shot(mc, "system_6_merge"); mc.setScreen(sysScreen(4)); stage = 27; wait = 25; }
+            case 27 -> { shot(mc, "system_7_library"); mc.setScreen(sysScreen(5)); stage = 28; wait = 25; }
+            case 28 -> { shot(mc, "system_8_log"); mc.setScreen(sysScreen(7)); stage = 29; wait = 25; }
+            case 29 -> {
+                shot(mc, "system_9_sword");
                 mc.setScreen(null);
                 stage = 9;
                 wait = 10;
@@ -410,6 +395,11 @@ public final class ClientShot {
      * the player's inventory changes for that menu only, so the client's own inventory stayed empty (the armour relics and the hero weapons were on the server and never in the pictures).
      * This closes whatever menu the server holds for the player and sends the whole inventory again.
      */
+    private static net.minecraft.client.gui.screens.Screen sysScreen(int page) {
+        var v = sysView(page);
+        return com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen.available() ? new com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen(v) : new com.newuniverse.nusmp.client.shishou.system.SystemScreen(v);
+    }
+
     /** 7.x: a made-up System card for the screenshots of the screen (no server needed): rank 12, six nodes, her comment, 14 log lines and a Stats page. */
     private static com.newuniverse.nusmp.shishou.system.SystemNet.View sysView(int page) {
         java.util.List<String> log = new java.util.ArrayList<>();
@@ -468,7 +458,7 @@ public final class ClientShot {
 
     /** Any screen the mod opens on joining (a questionnaire, a notice) is closed so the camera can see the body. */
     private static void keepClear(Minecraft mc) {
-        if (mc.screen != null && !(mc.screen instanceof InventoryScreen)) mc.setScreen(null);
+        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {

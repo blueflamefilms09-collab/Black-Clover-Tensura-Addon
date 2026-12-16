@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.skill;
 import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.skill.rules.SkillMath;
+import com.newuniverse.nusmp.skill.rules.SkillNamePalette;
 import com.newuniverse.nusmp.skill.rules.Tier;
 import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -83,8 +84,7 @@ public abstract class NUSkill extends Skill {
     /** 5.89.0: every skill name wears its class colours like the Skill Books mod, unless the skill sets its own or the client setting visual.skillNameColours is off. */
     private int[] classColours() {
         if (!com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.skillColours()) return null;
-        if (ultimate || kind.equals("ULTIMATE")) return ULTIMATE_COLOURS;
-        return switch (kind) { case "UNIQUE" -> UNIQUE_COLOURS; case "EXTRA" -> EXTRA_COLOURS; default -> null; };
+        return SkillNamePalette.forSkill(text.id(), kind, ultimate);   // 6.39.0: each skill its own colours (was one set per class: ULTIMATE/UNIQUE/EXTRA_COLOURS below, kept)
     }
     private static final int[] ULTIMATE_COLOURS = {0xFFD34D, 0xFF5A3C, 0xFFD34D}, UNIQUE_COLOURS = {0x5CF0F0, 0xA58BFF, 0x5CF0F0}, EXTRA_COLOURS = {0xFFB347, 0xFFE27A, 0xFFB347};
 

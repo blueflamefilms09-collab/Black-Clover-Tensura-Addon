@@ -68,17 +68,23 @@ public final class GachaService {
         }
     }
 
+    /** Admin tools (rule 23, {@code /multiverse gacha}): the player's record. */
+    public static GachaState adminState(ServerPlayer p) { return st(p); }
+
     private static GachaState st(ServerPlayer p) { return GachaData.get(p.getServer()).of(p.getUUID()); }
 
+    /** 6.42.0: the shared rule (density.MagicDensity): the place, the server override (game rule nusmpDensityOverride) and the player's wide switch. */
     public static int density(ServerPlayer p) {
-        String dim = p.level().dimension().location().getPath();
-        if (dim.equals("linked_worlds") || dim.equals("mega_dungeon")) return 6;
-        if (dim.equals("the_end")) return 5;
-        if (dim.equals("the_nether")) return 4;
-        if (!dim.equals("overworld")) return 2;
-        if (p.level().getBiome(p.blockPosition()).is(ResourceLocation.withDefaultNamespace("deep_dark"))) return 4;
-        int y = p.blockPosition().getY();
-        return y >= 50 ? 1 : y >= 0 ? 2 : 3;
+        return com.newuniverse.nusmp.density.MagicDensity.resolve(place(p), com.newuniverse.nusmp.NUGameRules.densityOverride(p.level()), st(p).meta("wide") != 0L);
+    }
+
+    private static int place(ServerPlayer p) {
+        boolean deep = p.level().getBiome(p.blockPosition()).is(ResourceLocation.withDefaultNamespace("deep_dark"));
+        return com.newuniverse.nusmp.density.MagicDensity.placeTier(p.level().dimension().location().getPath(), deep, p.blockPosition().getY());
+    }
+
+    private static boolean widePays(ServerPlayer p) {
+        return com.newuniverse.nusmp.density.MagicDensity.widePays(place(p), com.newuniverse.nusmp.NUGameRules.densityOverride(p.level()), st(p).meta("wide") != 0L);
     }
 
     private static boolean act(ServerPlayer p) {
@@ -89,13 +95,14 @@ public final class GachaService {
         return true;
     }
 
-    /** The skill's key press: modes 0 roll (sneak = ten), 1 summon the selected card (or recall it), 2 collection screen, 3 recall all. */
+    /** The skill's key press: modes 0 roll (sneak = ten), 4 roll ten, 1 summon the selected card (or recall it), 2 collection screen, 3 recall all. */
     public static void press(ServerPlayer p, int mode) {
         if (!has(p)) return;
         switch (mode) {
             case 0 -> onReq(p, p.isShiftKeyDown() ? GachaNet.ROLL10 : GachaNet.ROLL, 0);
             case 1 -> { GachaState s = st(p); GachaCards.Card c = GachaCards.ALL.get(s.selected()); onReq(p, s.active(c.id()) ? GachaNet.RECALL : GachaNet.SUMMON, s.selected()); }
             case 2 -> onReq(p, GachaNet.OPEN, 0);
+            case 4 -> onReq(p, GachaNet.ROLL10, 0);                                   // 6.40.0: its own mode, so the choice of one or ten is on the mode wheel
             default -> onReq(p, GachaNet.RECALL, 255);
         }
     }
@@ -110,6 +117,7 @@ public final class GachaService {
             case GachaNet.SUMMON -> { if (arg < GachaCards.ALL.size()) summon(p, arg, true); }
             case GachaNet.RECALL -> { if (arg == 255) recallAll(p); else if (arg < GachaCards.ALL.size()) recall(p, GachaCards.ALL.get(arg).id()); }
             case GachaNet.SELECT -> { if (arg < GachaCards.ALL.size()) s.select(arg); }
+            case GachaNet.WIDE -> { boolean on = s.meta("wide") == 0L; s.setMeta("wide", on ? 1L : 0L); p.displayClientMessage(Component.literal(on ? "Open Density on: you draw as if at the richest place, for three times the magicule." : "Open Density off: the place decides again.").withStyle(ChatFormatting.AQUA), true); }
             case GachaNet.ORDER -> { if (arg <= 3) { s.setOrder(arg); for (GachaFollowerEntity f : followers(p)) f.setOrder(arg); } }
             default -> { }
         }
@@ -193,7 +201,7 @@ public final class GachaService {
         if (p.isCreative()) return true;
         var ex = TensuraStorages.getExistenceFrom(p);
         if (ex == null) return false;
-        double c = GachaStageRules.cost(tbl, EnergyHelper.getMaxMagicule(p), n);
+        double c = GachaStageRules.cost(tbl, EnergyHelper.getMaxMagicule(p), n) * (widePays(p) ? com.newuniverse.nusmp.density.MagicDensity.WIDE_COST_MULT : 1);
         if (ex.getMagicule() < c) return false;
         ex.setMagicule(ex.getMagicule() - c);
         ex.markDirty();
@@ -305,6 +313,6 @@ public final class GachaService {
         double mp = 0, max = 0;
         try { var ex = TensuraStorages.getExistenceFrom(p); if (ex != null) mp = ex.getMagicule(); max = EnergyHelper.getMaxMagicule(p); } catch (RuntimeException | LinkageError ignored) { }
         GachaNet.send(p, new GachaNet.View(open, density(p), stage(p).dailyCap() - s.rollsToday(GachaRules.dayOf(System.currentTimeMillis())), (int) Math.min(Integer.MAX_VALUE, s.shards()), s.pityUr(), s.pitySur(),
-                s.selected(), s.order(), (int) Math.max(0, (s.lastRoll() - now + 19) / 20), (int) mp, (int) max, slots));
+                s.selected(), s.order(), (int) Math.max(0, (s.lastRoll() - now + 19) / 20), (int) mp, (int) max, slots, s.meta("wide") != 0L));
     }
 }

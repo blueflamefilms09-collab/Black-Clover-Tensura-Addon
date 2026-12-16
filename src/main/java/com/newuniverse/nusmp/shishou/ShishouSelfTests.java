@@ -608,6 +608,7 @@ public final class ShishouSelfTests {
                     continue;
                 }
                 resolved++;
+                if (ShishouBorrowTable.crystalOnly(en)) continue;                                      // 7.x: the crystal-only custom skills are not fired here (toggles and auras are not casts)
                 rec.refill(r.level.getGameTime());
                 long now = r.level.getGameTime();
                 float hp = z.getHealth();

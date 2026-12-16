@@ -41,16 +41,19 @@ final class SystemCast {
     private static void say(ServerPlayer p, String text, ChatFormatting c) { p.displayClientMessage(Component.literal(text).withStyle(c), true); }
 
     /** Runs cast {@code index} for the wielder {@code p}. The caller has checked that p is the wielder and rate limited the press. */
-    static void run(ServerPlayer p, int index) {
+    static void run(ServerPlayer p, int index) { exec(p, index, false); }
+
+    /** {@code free}: she is in control (Authority Transfer): no Authority is charged, no lock applies and the rest is a third as long, so she can fight for the wielder. */
+    static boolean exec(ServerPlayer p, int index, boolean free) {
         SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(index);
         MinecraftServer server = p.getServer();
-        if (c == null || server == null || !(p.level() instanceof ServerLevel sl)) return;
+        if (c == null || server == null || !(p.level() instanceof ServerLevel sl)) return false;
         SystemState s = SystemData.get(server).state();
         long now = sl.getGameTime();
-        if (!SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return; }
+        if (!free && !SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return false; }
         long[] rest = READY.computeIfAbsent(p.getUUID(), k -> new long[SystemCastRules.Cast.values().length]);
-        if (now < rest[c.ordinal()]) { say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return; }
-        if (s.authorityLocked(now) || s.authorityValue(now) < c.cost) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + c.cost + ").》", ChatFormatting.GRAY); return; }
+        if (now < rest[c.ordinal()]) { if (!free) say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return false; }
+        if (!free && (s.authorityLocked(now) || s.authorityValue(now) < c.cost)) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + c.cost + ").》", ChatFormatting.GRAY); return false; }
         boolean did = switch (c) {
             case INFERNO_BURST -> burst(p, sl, c);
             case CONVERGENCE -> convergence(p, sl, c);
@@ -58,14 +61,41 @@ final class SystemCast {
             case DIMENSION_SWORD -> sword(p, sl, c);
             case CORE_PIERCE -> pierce(p, sl, c);
             case GUARDIAN_ARMOUR -> armour(p, c);
+            case QUICK_ZONE -> quickZone(p, sl, c);
+            case FINISHING_FLASH -> sword(p, sl, c);
         };
-        if (!did) return;
-        s.spendAuthority(now, c.cost);
-        rest[c.ordinal()] = now + c.cooldownTicks;
+        if (!did) return false;
+        if (!free) s.spendAuthority(now, c.cost);
+        rest[c.ordinal()] = now + SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) / (free ? 3 : 1);
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
         say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
         SystemService.sendView(p, false, 0);
+        return true;
+    }
+
+    /** She is in control: one decision. Looks at the hostile creatures near the wielder (one query, at most 24 kept) and uses the best cast she has learned, for free. Returns true when she cast something. */
+    static boolean autoAct(ServerPlayer p) {
+        if (!(p.level() instanceof ServerLevel sl)) return false;
+        MinecraftServer server = p.getServer();
+        if (server == null) return false;
+        SystemState s = SystemData.get(server).state();
+        List<LivingEntity> foes = near(p, sl, p.position(), 24.0, 24);
+        if (foes.isEmpty()) return false;
+        boolean boss = false;
+        for (LivingEntity f : foes) if (BalanceLaw.isBoss(f)) boss = true;
+        boolean hurt = p.getHealth() < p.getMaxHealth() * 0.5f;
+        SystemCastRules.Cast[] order = {
+                hurt ? SystemCastRules.Cast.GUARDIAN_ARMOUR : null,
+                foes.size() >= 4 ? SystemCastRules.Cast.QUICK_ZONE : null,
+                foes.size() >= 3 ? SystemCastRules.Cast.INFERNO_BURST : null,
+                boss ? SystemCastRules.Cast.CORE_PIERCE : null,
+                SystemCastRules.Cast.CONVERGENCE, SystemCastRules.Cast.FINISHING_FLASH, SystemCastRules.Cast.DIMENSION_SWORD, SystemCastRules.Cast.INFERNO_BURST};
+        for (SystemCastRules.Cast c : order) {
+            if (c == null || !s.has(c.node)) continue;
+            if (exec(p, c.ordinal(), true)) return true;
+        }
+        return false;
     }
 
     // ---------------------------------------------------------------- helpers
@@ -90,6 +120,13 @@ final class SystemCast {
             if (d > range || d < 1e-3) continue;
             double dot = to.scale(1.0 / d).dot(look);
             if (dot > bestDot) { bestDot = dot; best = e; }
+        }
+        if (best == null) {                                                                               // nothing exactly in the line of sight: she picks the nearest foe in reach
+            double nearest = range * range;
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(range), x -> foe(p, x))) {
+                double d = e.distanceToSqr(p);
+                if (d < nearest) { nearest = d; best = e; }
+            }
         }
         return best;
     }
@@ -164,6 +201,19 @@ final class SystemCast {
         t.hurt(t instanceof Player ? sl.damageSources().playerAttack(p) : sl.damageSources().genericKill(), amount);
         Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
         VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFFFFF, 24, 1.4f);
+        return true;
+    }
+
+    private static boolean quickZone(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        List<LivingEntity> hit = near(p, sl, p.position(), c.range, c.cap);
+        if (hit.isEmpty()) { say(p, "《Nothing hostile within reach.》", ChatFormatting.GRAY); return false; }
+        for (LivingEntity t : hit) {                                                                       // everything near moves, attacks and casts at a fraction of its speed for 8 seconds
+            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 3, false, false));
+            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 2, false, false));
+            t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 3, false, false));
+        }
+        Vec3 at = p.position().add(0, 0.2, 0);
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFD700, 30, 3.5f);
         return true;
     }
 

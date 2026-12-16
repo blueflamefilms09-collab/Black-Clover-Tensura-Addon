@@ -38,6 +38,20 @@ public final class ShishouCommand {
                 .then(Commands.literal("order").then(Commands.argument("mode", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"follow", "stay", "attack"}, b)).executes(ShishouCommand::order)))
                 .then(Commands.literal("broadcast").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::broadcast)))
                 .then(Commands.literal("stomach").then(Commands.literal("auto").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::stomachAuto))))
+                .then(Commands.literal("consolidate").then(Commands.argument("answer", StringArgumentType.word()).executes(c -> {
+                    var p = c.getSource().getPlayer();
+                    if (p == null) return 0;
+                    com.newuniverse.nusmp.shishou.system.SystemConsolidate.answer(p, "yes".equalsIgnoreCase(StringArgumentType.getString(c, "answer")));
+                    return 1;
+                })))
+                .then(Commands.literal("release").then(Commands.argument("skill", StringArgumentType.word()).executes(c -> {
+                    var p = c.getSource().getPlayer();
+                    if (p == null) return 0;
+                    String id = StringArgumentType.getString(c, "skill").toLowerCase(java.util.Locale.ROOT);
+                    var rl = net.minecraft.resources.ResourceLocation.tryParse(id.contains(":") ? id : "anime_multiverse:" + id);
+                    c.getSource().sendSuccess(() -> Component.literal(rl == null ? "Not a skill id." : com.newuniverse.nusmp.skill.release.SkillRelease.release(p, rl)), false);
+                    return 1;
+                })))
                 .then(com.newuniverse.nusmp.shishou.system.SystemCommand.node());
     }
 

@@ -21,7 +21,7 @@ final class Wave101SelfTest {
 
     static void register() { SelfTests.register("relic.genesis_new", server -> run()); }
 
-    private static final RelicSlot[] SLOTS = {RelicSlot.NECK, RelicSlot.HEAD, RelicSlot.HANDS, RelicSlot.MAIN_HAND, RelicSlot.BELT, RelicSlot.CHARM, RelicSlot.CHEST,
+    private static final RelicSlot[] SLOTS = {RelicSlot.NECK, RelicSlot.HEAD, RelicSlot.NECK, RelicSlot.MAIN_HAND, RelicSlot.BELT, RelicSlot.CHARM, RelicSlot.CHEST,
             RelicSlot.MAIN_HAND, RelicSlot.MAIN_HAND, RelicSlot.BACK, RelicSlot.CHARM, RelicSlot.BELT, RelicSlot.HEAD, RelicSlot.CHEST, RelicSlot.CHARM};
 
     static SelfTests.Result run() {
@@ -58,7 +58,9 @@ final class Wave101SelfTest {
                 }
             }
         }
-        if (millenniumSlots.size() != 7) bad.add("the seven Millennium Items sit in " + millenniumSlots.size() + " different slots, wanted seven");
+        if (RingMigration.plan(true, true) != RingMigration.Target.NECKLACE || RingMigration.plan(false, true) != RingMigration.Target.INVENTORY || RingMigration.plan(false, false) != RingMigration.Target.DROP)
+            bad.add("RingMigration.plan broke: a Ring must never be lost");
+        if (millenniumSlots.size() != 6) bad.add("the seven Millennium Items sit in " + millenniumSlots.size() + " different slots, wanted six (Puzzle and Ring share the two necklace slots since 6.48.0)");
         for (String act : new String[]{"summon_duel_monster", "seal_in_card", "sight_of_the_dead", "seal_a_soul", "seal_in_tablet", "redecorate_the_soul", "fuse_monsters", "sight_of_the_past"}) {
             boolean found = false;
             for (String id : Wave101Rules.SET) {

@@ -35,7 +35,7 @@ class Wave101DefsTest {
             "magic_protection", "magic_weapon", "magicule_absorption", "restoration", "ruination", "sealing", "severance", "severance_protection", "slotting", "soul_eater",
             "spiritual_protection", "stagnation", "sturdy", "swift", "transcendence", "tsukumogami", "vigor", "vitality");
     private static final List<String> MILLENNIUM = List.of("millennium_puzzle", "millennium_eye", "millennium_ring", "millennium_rod", "millennium_key", "millennium_scale", "millennium_necklace");
-    private static final Map<String, String> SLOTS = Map.ofEntries(Map.entry("millennium_puzzle", "NECK"), Map.entry("millennium_eye", "HEAD"), Map.entry("millennium_ring", "HANDS"),
+    private static final Map<String, String> SLOTS = Map.ofEntries(Map.entry("millennium_puzzle", "NECK"), Map.entry("millennium_eye", "HEAD"), Map.entry("millennium_ring", "NECK"),
             Map.entry("millennium_rod", "MAIN_HAND"), Map.entry("millennium_key", "BELT"), Map.entry("millennium_scale", "CHARM"), Map.entry("millennium_necklace", "CHEST"),
             Map.entry("ea_sword_of_rupture", "MAIN_HAND"), Map.entry("requiem_stand_arrow", "MAIN_HAND"), Map.entry("truth_seeking_orbs_of_the_sage", "BACK"),
             Map.entry("hogyoku_of_the_crystal_dissolution", "CHARM"), Map.entry("seven_dragon_balls_of_shenron", "BELT"), Map.entry("straw_hat_of_joy_boy", "HEAD"),
@@ -136,7 +136,7 @@ class Wave101DefsTest {
                 assertTrue(attune, d.id() + " needs attunement like the other Genesis relics");
             }
         }
-        assertEquals(7, slots.size());
+        assertEquals(6, slots.size());   // 6.48.0: the Puzzle and the Ring share the necklace slots
         assertEquals(MILLENNIUM, java.util.Arrays.asList(Wave101Rules.SET));
     }
 

@@ -136,6 +136,31 @@ public final class WornMesh {
      * nearest face (plus {@link #CLEARANCE}) and carried back to model space, so a model that already stands clear is returned unchanged (same instance) and one that sinks is
      * changed only where it sinks. Animated groups (orbiting motes, swarms) are left as they are.
      */
+    /** 6.47.0: with {@code v2} a closed shell (glove, bracer, hat, greaves, boots) is wrapped round the corners of the body part by {@link WornFit}; everything else keeps the push of {@link #clearOf(WornAnchor, boolean, float, float, float, float)}. */
+    public WornMesh clearOf(WornAnchor a, boolean mirror, float k, float dx, float dy, float dz, boolean v2) {
+        if (!v2 || a == null || k <= 0f || !WornFit.closedShell(name)) return clearOf(a, mirror, k, dx, dy, dz);
+        int end = (groupStart.length > 1 ? groupStart[1] : quads) * 4;
+        float[] part = new float[end * 3];
+        for (int i = 0; i < end; i++) {
+            part[3 * i] = k * (mirror ? -pos[3 * i] : pos[3 * i]) + dx;
+            part[3 * i + 1] = k * pos[3 * i + 1] + dy;
+            part[3 * i + 2] = k * pos[3 * i + 2] + dz;
+        }
+        float[] fitted = WornFit.fit(part, WornFit.boxFor(a));
+        float[] np = pos.clone();
+        boolean moved = false;
+        for (int i = 0; i < end; i++) {
+            float qx = (fitted[3 * i] - dx) / k, qy = (fitted[3 * i + 1] - dy) / k, qz = (fitted[3 * i + 2] - dz) / k;
+            float nx = mirror ? -qx : qx;
+            if (nx != np[3 * i] || qy != np[3 * i + 1] || qz != np[3 * i + 2]) moved = true;
+            np[3 * i] = nx; np[3 * i + 1] = qy; np[3 * i + 2] = qz;
+        }
+        if (!moved) return this;
+        WornMesh m2 = new WornMesh(name, anchor, np, uv, nrm, slot, flags, groupStart, groups, skin, glowTex, starTex, lodName);
+        m2.lodMesh = lodMesh;
+        return m2;
+    }
+
     public WornMesh clearOf(WornAnchor a, boolean mirror, float k, float dx, float dy, float dz) {
         if (a == null || k <= 0f) return this;
         float[] b = overlayBox(a);

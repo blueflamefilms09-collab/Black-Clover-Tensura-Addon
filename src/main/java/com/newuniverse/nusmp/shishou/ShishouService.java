@@ -684,13 +684,17 @@ public final class ShishouService {
         LivingEntity v = e.getEntity();
         int tier = ShishouPredation.tier(v.getMaxHealth());
         long exp = 0L;
+        double crystalMana = 0.0;                                                              // 7.x: crystals also refill the sword's mana by grade
         for (ItemEntity ie : e.getDrops()) {
             ItemStack s = ie.getItem();
             String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
             long stone = ShishouPredation.stoneExp(id, s.getCount(), tier);
             exp += stone > 0 ? stone : ShishouPredation.dropExp(s.getCount(), s.getRarity().ordinal());
+            crystalMana += ShishouPredation.manaShare(ShishouPredation.crystalGrade(id)) * s.getCount();
+            SkillCrystals.absorb(se.isMinion() ? se.owner() : null, d.record(), s);                // 7.x: a skill crystal among the drops
         }
         e.getDrops().clear();
+        if (crystalMana > 0.0) d.record().gainMana(v.level().getGameTime(), d.record().maxMana() * Math.min(1.0, crystalMana));
         ShishouRecord.Gain g = d.record().addExp(scaleExp(Math.min(ShishouPredation.MAX_EXP_PER_ABSORB, exp)));
         d.touch();
         com.newuniverse.nusmp.shishou.system.SystemService.onValue(e.getEntity().getServer(), Math.min(ShishouPredation.MAX_EXP_PER_ABSORB, exp));       // 6.7.0: the System counts the meal as magic-stone value
@@ -721,6 +725,12 @@ public final class ShishouService {
             e.expectRemoval();
             e.discard();
             recover(ShishouRecovery.Cause.VOID, sl, e.position());
+            return;
+        }
+        if (e.isInLava() || e.isOnFire() && e.level().getBlockState(e.blockPosition()).is(net.minecraft.world.level.block.Blocks.LAVA)) {        // 7.x: dropped into lava: it flies back like a loyalty trident
+            e.expectRemoval();
+            e.discard();
+            recover(ShishouRecovery.Cause.LAVA, sl, e.position());
             return;
         }
         if (e.isDormant()) {
@@ -854,6 +864,7 @@ public final class ShishouService {
             long t = cap.recoverToHeld();
             if (t != 0L) {
                 give(op, t);
+                returnFlight(op, where, at);
                 d.touch();
                 return null;
             }
@@ -868,6 +879,21 @@ public final class ShishouService {
             spot = level.getSharedSpawnPos();
         }
         return spawnDormant(server, level, spot);
+    }
+
+    /** 7.x: the sword flies back to its wielder like a trident with Loyalty: a light at the place it was lost and at the wielder, and the trident's return sound. Two effect packets at most. */
+    private static void returnFlight(ServerPlayer op, ServerLevel where, Vec3 at) {
+        try {
+            if (where != null && at != null && at.lengthSqr() > 1.0 && op.level() == where) {
+                com.newuniverse.nusmp.vfx.VfxSpawn.send(where, com.newuniverse.nusmp.vfx.VfxShape.FLAME_EXPLOSION, at, op.position().add(0, 1.0, 0), 0xFF8FD8FF, 14, 0.9f);
+                com.newuniverse.nusmp.vfx.VfxSpawn.send(where, com.newuniverse.nusmp.vfx.VfxShape.FLAME_EXPLOSION, op.position().add(0, 1.0, 0), op.position().add(0, 1.0, 0), 0xFFFFFFFF, 10, 0.7f);
+            }
+            op.level().playSound(null, op.blockPosition(), net.minecraft.sounds.SoundEvents.TRIDENT_RETURN, net.minecraft.sounds.SoundSource.PLAYERS, 0.9f, 1.2f);
+            op.displayClientMessage(net.minecraft.network.chat.Component.literal("Shishou flies back to you."), true);
+            com.newuniverse.nusmp.shishou.system.LadyTalk.say(op, com.newuniverse.nusmp.shishou.system.LadyTalk.Cat.SWORD_BACK, op.level().getGameTime());
+        } catch (RuntimeException ignored) {
+            // the effect is only for show; the sword is already in the hand
+        }
     }
 
     /** A dormant body at the surface near {@code spot}; the record is updated and the old body and stack become ghosts. */
@@ -928,6 +954,32 @@ public final class ShishouService {
         ShishouData d = ShishouData.get();
         if (d.cap().needsRepair()) recover(ShishouRecovery.Cause.GHOST_BODY, server.overworld(), Vec3.ZERO);
         if (ShishouConfig.natural()) naturalRoll(server, d, now);
+        worldEvent(server, d, now);
+    }
+
+    /** 7.x: the 7-day world event ({@link ShishouEvent}). One compare a second; the work only happens in the first minute of a day. */
+    private static void worldEvent(MinecraftServer server, ShishouData d, long now) {
+        com.newuniverse.nusmp.shishou.system.SystemState st = com.newuniverse.nusmp.shishou.system.SystemData.get(server).state();
+        if (d.cap().exists()) return;
+        if (!ShishouEvent.due(ShishouConfig.worldEvent(), st.worldEventDone(), now, st.wielderSeen(), ShishouConfig.eventDays())) return;
+        java.util.Random r = new java.util.Random();
+        List<ServerPlayer> ps = new ArrayList<>();
+        for (ServerPlayer p : server.overworld().players()) if (p.isAlive() && !p.isSpectator()) ps.add(p);
+        if (ps.isEmpty()) return;                                                            // tried again at the next dawn
+        ServerPlayer near = ps.get(r.nextInt(ps.size()));
+        ServerLevel l = near.serverLevel();
+        for (int i = 0; i < ShishouNatural.ATTEMPTS; i++) {
+            double[] o = ShishouNatural.offset(r.nextDouble(), r.nextDouble());
+            int x = (int) (near.getX() + o[0]), z = (int) (near.getZ() + o[1]);
+            if (!l.hasChunkAt(new BlockPos(x, 64, z))) continue;                              // never loads a chunk
+            int y = l.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) + ShishouNatural.HEIGHT_ABOVE_GROUND;
+            if (spawnWild(l, new Vec3(x + 0.5, y, z + 0.5)) != null) {
+                st.setWorldEventDone(true);
+                com.newuniverse.nusmp.shishou.system.SystemData.get(server).touch();
+                server.getPlayerList().broadcastSystemMessage(net.minecraft.network.chat.Component.literal(ShishouEvent.ANNOUNCEMENT).withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.BOLD), false);
+                return;
+            }
+        }
     }
 
     private static void naturalRoll(MinecraftServer server, ShishouData d, long now) {

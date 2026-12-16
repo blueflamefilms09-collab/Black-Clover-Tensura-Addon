@@ -17,7 +17,9 @@ public final class SystemCastRules {
         DIMENSION_JUMP("dimension_jump", "Dimension Jump", SystemRules.Node.SPACE_TIME, 5_000, 100, 0.0, 32.0, 0),
         DIMENSION_SWORD("dimension_sword", "Dimension Sword", SystemRules.Node.SPACE_TIME, 6_000, 120, 40.0, 24.0, 12),
         CORE_PIERCE("core_pierce", "Core Pierce", SystemRules.Node.HEAVENSIGHT, 25_000, 1_200, 0.0, 48.0, 1),
-        GUARDIAN_ARMOUR("guardian_armour", "Guardian Armour", SystemRules.Node.FORM_TRANSFORMATION, 20_000, 2_400, 0.0, 0.0, 0);
+        GUARDIAN_ARMOUR("guardian_armour", "Guardian Armour", SystemRules.Node.FORM_TRANSFORMATION, 20_000, 2_400, 0.0, 0.0, 0),
+        QUICK_ZONE("quick_zone", "Quick Zone", SystemRules.Node.SPACE_TIME, 15_000, 900, 0.0, 12.0, 24),
+        FINISHING_FLASH("finishing_flash", "Finishing Flash", SystemRules.Node.FINISHING_FLASH, 8_000, 300, 60.0, 32.0, 12);
 
         public final String id, english;
         public final SystemRules.Node node;
@@ -58,6 +60,15 @@ public final class SystemCastRules {
 
     /** One cast never takes more than 40 % of a player's max health. */
     public static float playerCapped(float damage, float maxHealth) { return Math.max(0f, Math.min(damage, (float) (maxHealth * PLAYER_CAP))); }
+
+    /** The rest of a cast in ticks: High-Speed Thought (the node) shortens every rest by a quarter. */
+    public static int restTicks(Cast c, boolean highSpeedThought) { return (int) Math.round(c.cooldownTicks * (highSpeedThought ? 0.75 : 1.0)); }
+
+    /** Authority a Potential Release costs: nothing for the Unique (it has the sword's mana price), 20,000 once she is The System Lady (design A1). */
+    public static long releaseAuthorityCost(int stage) { return stage >= SystemState.STAGE_LADY ? 20_000L : 0L; }
+
+    /** Authority one Authority Transfer costs (the Lady only). */
+    public static final long TRANSFER_COST = 10_000L;
 
     /** The EP ratio target / wielder; a wielder with no EP reads as ratio 1 (a 5 % hit) so nothing is ever erased by accident. */
     public static double epRatio(double targetEp, double wielderEp) { return wielderEp <= 0.0 ? 1.0 : Math.max(0.0, targetEp) / wielderEp; }

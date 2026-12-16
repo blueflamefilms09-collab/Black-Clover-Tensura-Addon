@@ -43,8 +43,29 @@ public final class ShishouPredation {
             case "low_quality_magic_crystal" -> 10;
             case "medium_quality_magic_crystal" -> 30;
             case "high_quality_magic_crystal" -> 90;
+            case "mana_core" -> 150;                                       // 7.x: the Mana Core a Guardian's fall leaves (this mod's dungeons)
             default -> p.contains("magic_crystal") ? 18 : p.contains("magic_stone") ? 8 : 0;
         };
+    }
+
+    /** The grade of a crystal for the sword: 1 low, 2 medium (and any other magic crystal), 3 high, 4 Mana Core; 0 when it is none (a plain magic stone is 1). Each grade does something different (see {@link #manaShare}). */
+    public static int crystalGrade(String itemId) {
+        if (itemId == null) return 0;
+        String p = itemId.toLowerCase(Locale.ROOT);
+        int colon = p.indexOf(':');
+        if (colon >= 0) p = p.substring(colon + 1);
+        return switch (p) {
+            case "magic_stone", "low_quality_magic_crystal" -> 1;
+            case "medium_quality_magic_crystal" -> 2;
+            case "high_quality_magic_crystal" -> 3;
+            case "mana_core" -> 4;
+            default -> p.contains("magic_crystal") ? 2 : p.contains("magic_stone") ? 1 : 0;
+        };
+    }
+
+    /** The share of the sword's mana pool one crystal of this grade refills on top of its stone value: 4 %, 12 %, 30 %, and the Mana Core a whole pool. */
+    public static double manaShare(int grade) {
+        return switch (grade) { case 1 -> 0.04; case 2 -> 0.12; case 3 -> 0.30; case 4 -> 1.0; default -> 0.0; };
     }
 
     /** The experience of {@code count} stones of a kind taken from a monster of {@code mobTier}: the base times the tier factor (1, 1.5, 2.5, 4, 7). */

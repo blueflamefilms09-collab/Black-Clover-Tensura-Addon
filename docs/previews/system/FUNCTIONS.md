@@ -21,6 +21,8 @@ Modes: System, Potential Release, Authority Transfer (30 s, once a day: she hits
 | Dimension Sword | Space-Time Magic | 6,000 | 6 s | cut in a 24-block line, up to 12 targets, raw 40 |
 | Core Pierce | Heavensight | 25,000 | 60 s | by target EP vs yours: under 60 % erased, 60-80 % lose 40 % health, 80-100 % 15 %, 100-140 % 5 %, above 140 % fails; bosses lose at most 10 %, players at most 40 % |
 | Guardian Armour | Form Transformation | 20,000 | 120 s | 60 s Resistance III and Absorption V |
+| Quick Zone | Space-Time Magic | 15,000 | 45 s | everything hostile within 12 blocks (up to 24) is slowed, weakened and mining-slowed for 8 s |
+| Finishing Flash | Finishing Flash | 8,000 | 15 s | one straight cut 32 blocks long, up to 12 targets, raw 60 |
 Players never take more than 40 % of their health from one cast. Not enough Authority or a locked cast shows a grey line, nothing is spent.
 
 ## Authority
@@ -34,3 +36,7 @@ Boot-up on first open of a session (click or key skips), hover pop-out tabs and 
 
 ## Not built yet
 Authority cost for Potential Release itself, Skill Taker SP cast, Slow Shield, Quick Zone, Finishing Flash, passives P2-P10, Orders/Record screens, HUD bar, silence stages, speech AI. In-game screenshots of the screen come from the CI client run (docs/previews/ingame).
+
+## Added later
+- Authority costs: as the System Lady, Potential Release costs 20,000 Authority and Authority Transfer 10,000 (nothing is spent when refused). High-Speed Thought shortens every cast rest by a quarter; Parallel Thought makes Shinso mastery grow 50 % faster.
+- Sword item: sneak + right click picks the next open mode, right click uses it. Sword modes (except Telekinesis) are opened with points; Magic, Akashic and Borrowed also sit on the skill wheel.

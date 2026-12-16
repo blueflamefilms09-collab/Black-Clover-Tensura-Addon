@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.client.aura;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.newuniverse.nusmp.client.SafeAdditive;
+import com.newuniverse.nusmp.saiyan.HairFlow;
 import com.newuniverse.nusmp.saiyan.SaiyanHair;
 import com.newuniverse.nusmp.saiyan.StrandHair;
 import net.minecraft.client.model.geom.ModelPart;
@@ -93,22 +94,36 @@ public final class StrandHairModel {
      * {@code glow}: also the additive pass; {@code sc}: the growth scale of {@link SaiyanHair#scale}; {@code glowArgb}: glow colour with its strength as alpha (0 = none).
      */
     static void draw(AuraContext c, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb) {
-        draw(c.pose(), c.buffers(), c.model().head, c.age(), c.limbSwingAmount(), shape, full, glow, sc, loose, light, tintRgb, glowArgb);
+        draw(c.pose(), c.buffers(), c.model().head, c.age(), c.limbSwingAmount(), shape, full, glow, sc, loose, light, tintRgb, glowArgb, null);
+    }
+
+    /** The flow of a drawn boss head (the Goku boss layer is in another package): ki .25 while a form is on, the step of his ladder is the form id. */
+    public static HairFlow.Flow flowFor(net.minecraft.world.entity.LivingEntity e, int form, float partial) { return HairFlowTracker.flow(e, 0.25f, form, partial); }
+
+    /** The same with the flowing motion of {@link HairFlow} (6.43.0): {@code flow} null = the old sway only; the far copy never flows. */
+    static void draw(AuraContext c, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb, HairFlow.Flow flow) {
+        draw(c.pose(), c.buffers(), c.model().head, c.age(), c.limbSwingAmount(), shape, full, glow, sc, loose, light, tintRgb, glowArgb, flow);
+    }
+
+    public static void draw(PoseStack ps, MultiBufferSource buffers, ModelPart head, float age, float run, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb) {
+        draw(ps, buffers, head, age, run, shape, full, glow, sc, loose, light, tintRgb, glowArgb, null);
     }
 
     /** The same on any posed humanoid head (the Goku boss's player-model body uses it, {@code GsHairLayer}); {@code ps} is the layer's pose stack. */
-    public static void draw(PoseStack ps, MultiBufferSource buffers, ModelPart head, float age, float run, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb) {
+    public static void draw(PoseStack ps, MultiBufferSource buffers, ModelPart head, float age, float run, int shape, boolean full, boolean glow, float sc, float loose, int light, int tintRgb, int glowArgb, HairFlow.Flow flow) {
         Built b = get(shape, !full);
+        if (!full) flow = null;                                          // the light far copy keeps the plain sway
         for (int i = 0; i < b.chains.length; i++) {
             ModelPart[] ch = b.chains[i];
             StrandHair.Strand s = b.strands[i];
             for (int k = 0; k < ch.length; k++) {
-                ch[k].xRot = s.bendAt(k) + StrandHair.swayX(i, k, age, run, loose);
-                ch[k].zRot = StrandHair.swayZ(i, k, age, loose);
+                ch[k].xRot = HairFlow.x(s, i, k, age, run, loose, flow);       // flow null = bend + sway exactly as before
+                ch[k].zRot = HairFlow.z(s, i, k, age, loose, flow);
             }
         }
         ps.pushPose();
         head.translateAndRotate(ps);
+        sc *= HairFlow.pop(flow);
         if (sc != 1f) {                                                  // the hair grows in at the flash, from the crown
             ps.translate(0f, -0.5f, 0f);
             ps.scale(sc, sc, sc);

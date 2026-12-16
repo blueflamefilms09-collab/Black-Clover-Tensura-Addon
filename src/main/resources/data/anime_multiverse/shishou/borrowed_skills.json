@@ -1,5 +1,5 @@
 {
- "_comment": "Shishou borrowed skills (docs/items/shishou_rework.md). idx = the bit in the saved mask: never reuse one. level 0 = Skill Eater only. A skill id that is not in the registry (the mod is absent, or the id is wrong) is simply unavailable.",
+ "_comment": "Shishou borrowed skills (docs/items/shishou_rework.md). idx = the bit in the saved mask: never reuse one. level 0 = Skill Eater only. A skill id that is not in the registry (the mod is absent, or the id is wrong) is simply unavailable. 7.x: entries with the steal word 'crystalonly' (this mod's plunderable Unique/Extra skills and chanted magics) can only come from skill crystals; weight = percent.",
  "skills": [
   {
    "idx": 0,
@@ -507,6 +507,291 @@
    "mana": 24,
    "cooldown": 160,
    "hold": 0
+  },
+  {
+   "idx": 15,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:summoner",
+   "label": "Summoner",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 16,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:firebolt",
+   "label": "Firebolt",
+   "level": 0,
+   "mana": 30,
+   "cooldown": 200,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 8
+  },
+  {
+   "idx": 17,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:argonaut",
+   "label": "Argonaut",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 18,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:liaris_freese",
+   "label": "Liaris Freese",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 19,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:airiel",
+   "label": "Airiel",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 24,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:hell_walker",
+   "label": "Hell Walker",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 25,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:hawk_eye",
+   "label": "Hawk Eye",
+   "level": 0,
+   "mana": 30,
+   "cooldown": 200,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 8
+  },
+  {
+   "idx": 26,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:spirit_card",
+   "label": "Spirit Card",
+   "level": 0,
+   "mana": 30,
+   "cooldown": 200,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 8
+  },
+  {
+   "idx": 27,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:unbreakable_will",
+   "label": "Unbreakable Will",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 28,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:hati",
+   "label": "Hati",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 29,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:devils_footprints",
+   "label": "Devil's Footprints",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 34,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:book_maker",
+   "label": "Book Maker",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 35,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:adaptability",
+   "label": "Adaptability",
+   "level": 0,
+   "mana": 60,
+   "cooldown": 400,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 4
+  },
+  {
+   "idx": 36,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:devil_awakening",
+   "label": "Devil Awakening",
+   "level": 0,
+   "mana": 30,
+   "cooldown": 200,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 8
+  },
+  {
+   "idx": 37,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:wynn_fimbulvetr",
+   "label": "Wynn Fimbulvetr",
+   "level": 0,
+   "mana": 90,
+   "cooldown": 600,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 3
+  },
+  {
+   "idx": 38,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:rea_laevateinn",
+   "label": "Rea Laevateinn",
+   "level": 0,
+   "mana": 90,
+   "cooldown": 600,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 3
+  },
+  {
+   "idx": 39,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:arcs_ray",
+   "label": "Arcs Ray",
+   "level": 0,
+   "mana": 90,
+   "cooldown": 600,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 3
+  },
+  {
+   "idx": 52,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:futsunomitama",
+   "label": "Futsunomitama",
+   "level": 0,
+   "mana": 90,
+   "cooldown": 600,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 3
+  },
+  {
+   "idx": 53,
+   "source": "multiverse",
+   "kind": "SKILL",
+   "id": "anime_multiverse:uchide_no_kozuchi",
+   "label": "Uchide no Kozuchi",
+   "level": 0,
+   "mana": 90,
+   "cooldown": 600,
+   "hold": 0,
+   "steal": [
+    "crystalonly"
+   ],
+   "percent": 3
   }
  ]
 }

@@ -49,6 +49,7 @@ public final class ShishouGrantService {
         ShishouGrant.Verdict v = ShishouGrant.verdict(should, inst.isPresent());
         if (v == ShishouGrant.Verdict.GRANT) {
             skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.translatableWithFallback("shishou.skill_msg.granted", "Shishou answers: the Unique skill Shinso System is yours.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+            com.newuniverse.nusmp.shishou.system.SystemService.guide(p, false);
         } else if (v == ShishouGrant.Verdict.REVOKE) {
             skills.forgetSkill(NUSkills.SHINSO_SYSTEM.getId(), Component.translatableWithFallback("shishou.skill_msg.revoked", "Shishou is no longer yours: the skill fades.").withStyle(ChatFormatting.GRAY));
         }
@@ -76,6 +77,13 @@ public final class ShishouGrantService {
     public static ShishouSkill picked(ManasSkillInstance inst, int mode, int level, long learned) {
         ShishouModes.Mode m = ShishouModes.byIndex(mode);
         return m == null ? null : ShishouModes.current(m, stored(inst, mode), level, learned);
+    }
+
+    /** 7.x: the sword item's right click casts the picked mode for the wielder: the same routing as the skill key (needs the Shinso System skill, which every wielder has). */
+    public static void pressFromSword(ServerPlayer p, int modeIndex) {
+        Skills sk = skillsOf(p);
+        if (sk == null) return;
+        sk.getSkill(NUSkills.SHINSO_SYSTEM.getId()).ifPresent(inst -> press(p, inst, modeIndex));
     }
 
     /** One press of the skill key in {@code modeIndex}. Server side only; the caller is the skill's {@code onPressed}. */
