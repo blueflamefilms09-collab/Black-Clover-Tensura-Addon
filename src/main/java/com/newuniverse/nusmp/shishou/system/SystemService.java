@@ -164,6 +164,20 @@ public final class SystemService {
         }
     }
 
+    /** May this player use the sword mode: always for Telekinesis, otherwise only with its node (server setting {@code lockModesBehindNodes}). */
+    public static boolean modeUnlocked(ServerPlayer p, String modeId) {
+        SystemRules.Node n = SystemRules.nodeForMode(modeId);
+        if (n == null || !com.newuniverse.nusmp.shishou.ShishouConfig.lockModes()) return true;
+        MinecraftServer server = p.getServer();
+        return server != null && st(server).has(n);
+    }
+
+    /** One press of a node cast (Inferno Burst ... Guardian Armour); index into {@link SystemCastRules.Cast}. */
+    public static void cast(ServerPlayer p, int index) {
+        if (!wielder(p) || !act(p)) return;
+        SystemCast.run(p, index);
+    }
+
     public static void potentialRelease(ServerPlayer p) {
         MinecraftServer server = p.getServer();
         if (server == null || !(p.level() instanceof ServerLevel sl)) return;
@@ -370,6 +384,7 @@ public final class SystemService {
         LAST_ACT.remove(id);
         SCENES.remove(id);
         SystemLadyService.forget(id);
+        SystemCast.forget(id);
     }
 
     /** For the self-test: the number of live scenes. */
@@ -380,5 +395,6 @@ public final class SystemService {
         for (Iterator<UUID> it = SCENES.keySet().iterator(); it.hasNext(); ) { it.next(); it.remove(); }
         LAST_ACT.clear();
         SystemLadyService.clear();
+        SystemCast.clear();
     }
 }

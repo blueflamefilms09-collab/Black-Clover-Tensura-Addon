@@ -174,13 +174,13 @@ public final class ClientShot {
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
                 String[] ids = NamedCorpseDebug.ids();
                 if (undeadI >= ids.length) {
-                    stage = 9;
+                    stage = 20;                                                              // 7.x: the Shinso System screen first, then the hero weapons (stage 9)
                     break;
                 }
                 var server = mc.getSingleplayerServer();
                 if (server == null) {
                     say("undead: no integrated server");
-                    stage = 9;
+                    stage = 20;                                                              // 7.x: the Shinso System screen first, then the hero weapons (stage 9)
                     break;
                 }
                 String id = ids[undeadI];
@@ -289,6 +289,42 @@ public final class ClientShot {
                 stage = 16;
                 wait = 4;
             }
+            case 20 -> {                                                                     // 7.x: the Shinso System screen (round 2) with a made-up card: boot frame, Status, Stats, Evolution
+                heroReady = false;
+                mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(0)));
+                stage = 21;
+                wait = 14;
+            }
+            case 21 -> {
+                shot(mc, "system_1_boot");
+                stage = 22;
+                wait = 110;
+            }
+            case 22 -> {
+                shot(mc, "system_2_status");
+                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(6)));
+                stage = 23;
+                wait = 40;
+            }
+            case 23 -> {
+                shot(mc, "system_3_stats");
+                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(2)));
+                stage = 24;
+                wait = 40;
+            }
+            case 24 -> {
+                shot(mc, "system_4_evolution");
+                mc.setScreen(new com.newuniverse.nusmp.client.shishou.system.SystemScreen(sysView(5)));
+                stage = 25;
+                wait = 40;
+            }
+            case 25 -> {
+                shot(mc, "system_5_log");
+                mc.setScreen(null);
+                stage = 9;
+                wait = 10;
+            }
             default -> {
                 say("done");
                 mc.stop();
@@ -374,6 +410,16 @@ public final class ClientShot {
      * the player's inventory changes for that menu only, so the client's own inventory stayed empty (the armour relics and the hero weapons were on the server and never in the pictures).
      * This closes whatever menu the server holds for the player and sends the whole inventory again.
      */
+    /** 7.x: a made-up System card for the screenshots of the screen (no server needed): rank 12, six nodes, her comment, 14 log lines and a Stats page. */
+    private static com.newuniverse.nusmp.shishou.system.SystemNet.View sysView(int page) {
+        java.util.List<String> log = new java.util.ArrayList<>();
+        for (int i = 0; i < 14; i++) log.add("《Announcement " + (14 - i) + ": a skill was acquired.》");
+        java.util.List<String> stats = java.util.List.of("Race: slime", "Existence points (EP): 42.0M", "Magicule: 1.2M / 3.5M", "Aura: 800.0K / 2.0M", "Spiritual health: 90.0K", "Health: 20 / 20",
+                "Armour: 18   Attack: 9", "Shinso System mastery: 100%", "Mobs killed: 1204   Deaths: 3", "Time played: 31 h   Walked: 88 km", "Damage dealt: 52.1K");
+        return new com.newuniverse.nusmp.shishou.system.SystemNet.View(false, page, 2, 12, 8000L, 8800L, 40, 0x7FL, false, 2500, 2800, 3000, 5000, 30, 0, 0, 62000, false, log,
+                100, "《Good morning, Master.》", stats);
+    }
+
     private static void serverResync(Minecraft mc, Player p) {
         var server = mc.getSingleplayerServer();
         if (server == null) return;

@@ -16,14 +16,14 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public class ShinsoSystemSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("shinso_system", "Shinso System",
-            "Unique. The announcer inside Shishou, who tells you every level and every new skill. Mode System opens her screen: your rank, the Evolution points the sword earns from magic stones, and the skills they buy. Mode Potential Release (the anime's Unleash Potential) is the sword's great surge: strength, resistance and speed for 30 seconds at the price of mana and durability. Used at a quarter of your health, it wakes her for the first time.");
+            "Unique. The announcer inside Shishou, who tells you every level and every new skill. Mode System opens her screen: your rank, the Evolution points the sword earns from magic stones, and the skills they buy. Mode Potential Release (the anime's Unleash Potential) is the sword's great surge: strength, resistance and speed for 30 seconds at the price of mana and durability. Potential Release needs this skill fully mastered; the first release then wakes her. While released you may use the casts of the nodes you bought (Inferno Burst, Convergence, Dimension Jump, Dimension Sword, Core Pierce, Guardian Armour), paid in Authority.");
     private static final String[] IDS = {"system", "potential_release"};
     private static final String[] NAMES = {"System", "Potential Release"};
 
     public ShinsoSystemSkill() { super(SkillType.UNIQUE, TEXT, false); }
 
     /** The wheel: System, Potential Release, then the sword's own modes (the old Ultimate skill, 6.19.0; appended so a saved mode index stays right). */
-    private static final int OWN = IDS.length, TOTAL = OWN + ShishouModes.COUNT;
+    private static final int OWN = IDS.length, SWORD_END = OWN + ShishouModes.COUNT, CASTS = com.newuniverse.nusmp.shishou.system.SystemCastRules.Cast.values().length, TOTAL = SWORD_END + CASTS;
 
     @Override public int getModes(ManasSkillInstance i) { return TOTAL; }
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), TOTAL); }
@@ -32,6 +32,7 @@ public class ShinsoSystemSkill extends NUSkill {
     public String getModeId(ManasSkillInstance i, int mode) {
         int m = Math.floorMod(mode, TOTAL);
         if (m < OWN) return "shinso." + IDS[m];
+        if (m >= SWORD_END) return "shinso.cast." + com.newuniverse.nusmp.shishou.system.SystemCastRules.Cast.byIndex(m - SWORD_END).id;
         ShishouModes.Mode sm = ShishouModes.byIndex(m - OWN);
         return "shinso.sword." + (sm == null ? "telekinesis" : sm.id());
     }
@@ -40,6 +41,7 @@ public class ShinsoSystemSkill extends NUSkill {
     public Component getModeName(ManasSkillInstance i, int mode) {
         int m = Math.floorMod(mode, TOTAL);
         if (m < OWN) return SkillMsg.mode("shinso." + IDS[m], NAMES[m]);
+        if (m >= SWORD_END) { var c = com.newuniverse.nusmp.shishou.system.SystemCastRules.Cast.byIndex(m - SWORD_END); return SkillMsg.mode("shinso.cast." + c.id, c.english); }
         ShishouModes.Mode sm = ShishouModes.byIndex(m - OWN);
         if (sm == null) return SkillMsg.mode("shishou.telekinesis", "Telekinesis");
         MutableComponent name = SkillMsg.mode("shishou." + sm.id(), sm.english());
@@ -53,6 +55,7 @@ public class ShinsoSystemSkill extends NUSkill {
         if (!(e instanceof ServerPlayer p) || !p.isAlive()) return;
         int m = Math.floorMod(mode, TOTAL);
         if (m < OWN) SystemService.press(p, m);
+        else if (m >= SWORD_END) SystemService.cast(p, m - SWORD_END);                                          // 7.x: node casts, locked behind Potential Release (or the Lady)
         else ShishouGrantService.press(p, i, m - OWN);                       // the sword's own abilities, decided on the server as before
     }
 }

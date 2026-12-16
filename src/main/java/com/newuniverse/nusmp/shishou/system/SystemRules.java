@@ -37,7 +37,16 @@ public final class SystemRules {
         SKILL_TAKER_SP("skill_taker_sp", "Skill Taker SP", "スキルテイカー:SP", 10, -1, "Takes a skill from a foe, even an Extra skill."),
         SPACE_TIME("space_time", "Space-Time Magic", "時空魔術", 12, -1, "Quick Zone and Dimension Jump."),
         FINISHING_FLASH("finishing_flash", "Finishing Flash", "終の閃光", 8, 7, "One straight cut through everything in a line."),
-        HIGH_SPEED_THOUGHT("high_speed_thought", "High-Speed Thought", "高速思考", 4, 1, "Thinks faster: shorter rests.");
+        HIGH_SPEED_THOUGHT("high_speed_thought", "High-Speed Thought", "高速思考", 4, 1, "Thinks faster: shorter rests."),
+        // 7.x (owner): the sword's own abilities are unlocked with points (Telekinesis is always open). Appended: ordinals are saved bits.
+        SWORD_SENSORY("sword_sensory", "Sensory", "感知", 3, -1, "Opens the sword's Sensory mode: Magic Sense and Stealth."),
+        SWORD_DEFENCE("sword_defence", "Defence", "防御", 5, -1, "Opens the Defence mode: Multilayer Barrier and Spatial Motion."),
+        SWORD_OFFENCE("sword_offence", "Offence", "攻撃", 6, -1, "Opens the Offence mode: Black Lightning, Divine Sword Release, Doppelganger."),
+        SWORD_STORAGE("sword_storage", "Storage", "胃袋", 4, -1, "Opens Stomach, the sword's storage."),
+        SWORD_COUNSEL("sword_counsel", "Counsel", "助言", 2, -1, "Opens Counsel: the sword reports its status and advice."),
+        SWORD_MAGIC("sword_magic", "Magic", "魔法", 8, -1, "Opens the Magic mode: the absorbed elemental and healing magics. Appears on the sword and the skill wheel."),
+        SWORD_AKASHIC("sword_akashic", "Akashic", "虚空記録", 12, -1, "Opens the Akashic mode: Telekinetic Grasp, Akashic Index, Record Blades, Sanctuary. Appears on the sword and the skill wheel."),
+        SWORD_BORROWED("sword_borrowed", "Borrowed Skills", "借用", 10, -1, "Opens Borrowed: the sword casts skills of base Tensura, TR Nightmares and other mods. Appears on the sword and the skill wheel.");
 
         public final String id, english, japanese, blurb;
         public final int cost;
@@ -51,6 +60,22 @@ public final class SystemRules {
         public long bit() { return 1L << ordinal(); }
 
         public static Node byOrdinal(int i) { Node[] v = values(); return i >= 0 && i < v.length ? v[i] : null; }
+    }
+
+    /** The node that opens a sword mode (by the mode's id), or null when the mode is always open (Telekinesis). */
+    public static Node nodeForMode(String modeId) {
+        if (modeId == null) return null;
+        return switch (modeId) {
+            case "sensory" -> Node.SWORD_SENSORY;
+            case "defence" -> Node.SWORD_DEFENCE;
+            case "offence" -> Node.SWORD_OFFENCE;
+            case "storage" -> Node.SWORD_STORAGE;
+            case "counsel" -> Node.SWORD_COUNSEL;
+            case "magic" -> Node.SWORD_MAGIC;
+            case "akashic" -> Node.SWORD_AKASHIC;
+            case "borrowed" -> Node.SWORD_BORROWED;
+            default -> null;
+        };
     }
 
     /** Points back for scrapping an owned node (half, rounded down). */
