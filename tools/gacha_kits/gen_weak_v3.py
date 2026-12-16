@@ -766,12 +766,158 @@ def v_step(img):
     for i in range(8): a = math.radians(205 + i * 16); SU.petal(d, 260 + math.cos(a) * 215, 300 + math.sin(a) * 190, 22 + (i % 3) * 5, SU.ROS if i % 2 else SU.PRL, a)
     for (x, y) in ((60, 440), (250, 470), (470, 90)): SU.petal(d, x, y, 28, SU.ROS, .6)
 
-REDO = ['dawn_wingbeat_charge', 'ember_crown_flare', 'ember_pyre_lance', 'bulwark_holding_the_tide', 'veil_veil_step', 'veil_ten_thousand_petal_arrows', 'gleipnir_ragnarok_howl', 'winter_howl_of_the_white']
-FN = {'dawn_solar_flare': d_flare, 'dawn_sunlance_volley': d_volley, 'dawn_wingbeat_charge': d_wing, 'ember_cinder_ward': e_ward, 'ember_crown_flare': e_crown, 'ember_flame_wall': e_wall, 'ember_meteor_rain': e_meteor,
+
+# ================= pass 8: wolves that read as wolves + the other weak ones =================
+def sc(pts, cx, cy, k): return [(cx + (x - cx) * k, cy + (y - cy) * k) for x, y in pts]
+HK = 1.32
+def wolf_leap3(d, ox, oy, s, fur, shade, eye, rot=0.0, flip=1):
+    t = lambda pts: tf(pts, ox, oy, s, flip, rot)
+    H = lambda k: sc(W2[k], 380, 236, HK)
+    ruff = [(250, 215), (330, 168), (392, 220), (370, 300), (300, 318), (258, 280)]
+    for pts, col in ((W2['tail'], shade), (W2['hind2'], shade), (W2['hind'], fur), (W2['torso'], fur), (W2['mane'], shade), (W2['fore2'], shade)): d.polygon(t(pts), fill=col)
+    d.polygon(t(ruff), fill=hexc('FFFFFF')); d.polygon(t(H('ear')), fill=shade); d.polygon(t(H('ear2')), fill=fur); d.polygon(t(H('head')), fill=fur); d.polygon(t(H('jaw')), fill=shade); d.polygon(t(H('mouth')), fill=(160, 40, 60, 255))
+    d.polygon(t(W2['fore']), fill=fur)
+    for k in range(5): d.polygon(t(sc([(446 + k * 9, 252), (454 + k * 9, 252), (450 + k * 9, 270)], 380, 236, HK)), fill=(255, 255, 255, 255))
+    ex, ey = t(sc([(446, 216)], 380, 236, HK))[0]; disc(d, ex, ey, 10 * s, eye); disc(d, ex, ey, 4 * s, (255, 255, 255, 255))
+    for (cx, cy) in ((478, 342), (488, 352), (412, 400), (420, 408), (28, 372), (78, 418)): d.polygon(t([(cx - 6, cy - 6), (cx + 22, cy + 8), (cx - 2, cy + 10)]), fill=(255, 255, 255, 255))
+wolf_leap = wolf_leap3
+FUR, SHD = hexc('C4D4EE'), hexc('5C78B0')
+def wolf_head_profile(d, ox, oy, s, fur, shade, eye, tongue=True):
+    t = lambda pts: [(ox + (x - 420) * s, oy + (y - 236) * s) for x, y in sc(pts, 380, 236, HK)]
+    ruff = [(250, 215), (330, 168), (392, 220), (370, 300), (300, 318), (258, 280)]
+    d.polygon([(ox + (x - 420) * s, oy + (y - 236) * s) for x, y in ruff], fill=hexc('FFFFFF'))
+    d.polygon(t(W2['ear']), fill=shade); d.polygon(t(W2['ear2']), fill=fur); d.polygon(t(W2['head']), fill=fur); d.polygon(t(W2['jaw']), fill=shade); d.polygon(t(W2['mouth']), fill=(160, 40, 60, 255))
+    for k in range(5): d.polygon(t([(446 + k * 9, 252), (454 + k * 9, 252), (450 + k * 9, 272)]), fill=(255, 255, 255, 255))
+    ex, ey = t([(446, 216)])[0]; disc(d, ex, ey, 11 * s, eye); disc(d, ex, ey, 4 * s, (255, 255, 255, 255))
+def w_leap(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, 400, 100, 90, c), hexc('FFFFFF')[:3] + (170,), 20); disc(d, 400, 100, 56, hexc('F4F8FF'))
+    d.arc([10, 150, 502, 700], 205, 335, fill=U.ICE[:3] + (190,), width=16)
+    wolf_leap(d, 250, 210, 1.15, FUR, SHD, U.ICE, rot=.1)
+    d.ellipse([60, 430, 452, 500], outline=U.ICE, width=16); d.ellipse([130, 444, 382, 490], outline=hexc('FFFFFF'), width=8)
+    for i in range(7): a = math.radians(190 + i * 26); x = C + math.cos(a) * 200; shard(d, x, 450 + math.sin(a) * 30, 60 - abs(i - 3) * 8, 22, hexc('BCE4FF'), hexc('FFFFFF'))
+def w_glacier(img):
+    d = ImageDraw.Draw(img)
+    for i in range(5): d.line([(8, 170 + i * 62), (180 - i * 14, 170 + i * 62)], fill=U.ICE[:3] + (220 - i * 30,), width=14)
+    glow(img, lambda dd, c: dd.arc([100, 10, 620, 500], 200, 335, fill=c, width=96), U.ICE[:3] + (200,), 18)
+    crescent_blade(d, 300, 270, 250, 200, 338, 50, hexc('FFFFFF'), hexc('9ADCFF'))
+    wolf_leap(d, 210, 350, .98, FUR, SHD, U.ICE, rot=-.05)
+    for i in range(5): shard(d, 330 + i * 36, 455 - i * 10, 34, 15, hexc('9ADCFF'), hexc('FFFFFF'))
+def f_pounce(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, 270, 250, 190, c), SU.CY[:3] + (90,), 30)
+    wolf_leap(d, 220, 245, 1.12, FUR, SHD, SU.CY, rot=.16)
+    for i in range(3): d.polygon([(436 + i * 24, 340), (458 + i * 24, 340), (500 + i * 8, 512), (480 + i * 8, 512)], fill=hexc('FFFFFF')); d.polygon([(442 + i * 24, 340), (452 + i * 24, 340), (494 + i * 8, 506), (486 + i * 8, 506)], fill=SU.CY)
+    SU.ell(d, 190, 494, 170, 16, 10, SU.CY)
+def f_storm(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, 260, 200, c), SU.CY[:3] + (110,), 30)
+    wolf_head_profile(d, 170, 250, 2.05, FUR, SHD, SU.CY)
+    glow(img, lambda dd, c: SU.bolt(dd, 420, 270, 200, 92, c), SU.CY[:3] + (240,), 14); SU.bolt(d, 420, 270, 200, 92, SU.CY); SU.bolt(d, 420, 270, 150, 46, hexc('FFFFFF'))
+    for (x, y) in ((470, 80), (40, 440), (470, 450)): SU.bolt(d, x, y, 50, 22, SU.CY)
+def w_maw(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, 240, 240, c), U.ICE[:3] + (130,), 40)
+    for k in range(7): x = 20 + k * 78; d.polygon([(x - 26, 40), (x + 26, 40), (x, 110 + (k % 2) * 40)], fill=hexc('CFEFFF'), outline=hexc('7AB4E0'), width=5)
+    wolf_head(d, C, 290, 2.05, hexc('E8F0FF'), hexc('5C78B0'), U.ICE, open_jaw=True)
+    for (x, y) in ((50, 400), (460, 400), (90, 120), (430, 130)): snowflake(d, x, y, 34, 7, hexc('FFFFFF'))
+def w_blizzard(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, C, 230, c), U.ICE[:3] + (130,), 34)
+    for arm in range(3):
+        pts = []
+        for t in range(0, 70): a = arm * 2.09 + t * .11; r = 20 + t * 3.4; pts.append((C + math.cos(a) * r, C + math.sin(a) * r))
+        d.line(pts, fill=(hexc('FFFFFF'), U.ICE, hexc('7AB4E0'))[arm], width=44, joint='curve'); d.line(pts, fill=hexc('FFFFFF'), width=12, joint='curve')
+    disc(d, C, C, 56, hexc('0A1430')); disc(d, C, C, 40, U.ICE)
+    for (x, y, r) in ((70, 80, 40), (450, 90, 36), (440, 430, 40), (70, 440, 34), (250, 40, 28), (250, 480, 28)): snowflake(d, x, y, r, 7, hexc('FFFFFF'))
+    for i in range(8): a = math.radians(i * 45 + 20); shard(d, C + math.cos(a) * 220, C + math.sin(a) * 220, 30, 12, hexc('BCE4FF'), hexc('FFFFFF'))
+def s_crown(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, 280, 230, c), SU.CR[:3] + (160,), 36)
+    d.rectangle([70, 360, 442, 440], fill=SU.GLD2, outline=hexc('A8782A'), width=10); d.rectangle([70, 380, 442, 396], fill=hexc('C89A2E'))
+    for i, x in enumerate((110, 183, C, 329, 402)):
+        h = 270 if i == 2 else (210 if i % 2 else 170); w = 34 if i == 2 else 28
+        d.polygon([(x - w, 366), (x + w, 366), (x + w * .6, 366 - h * .62), (x, 366 - h), (x - w * .6, 366 - h * .62)], fill=hexc('F4ECEE'), outline=SU.BK2, width=5); d.polygon([(x - 6, 366), (x + 6, 366), (x + 4, 366 - h * .88), (x, 366 - h)], fill=SU.CR)
+        d.rectangle([x - w - 16, 346, x + w + 16, 366], fill=SU.GLD2, outline=hexc('A8782A'), width=5); disc(d, x, 366 - h - 4 if False else 340, 6, SU.CR)
+    for x in (140, 256, 372): disc(d, x, 410, 18, SU.CR); disc(d, x, 410, 8, hexc('FFB0B0'))
+    for (x, y, a) in ((50, 150, -40), (462, 150, 40)): l = SU.sword_s(d, x, y, 170, 10); over(img, l.rotate(a, center=(x, y)))
+def d_volley(img):
+    glow(img, lambda dd, c: disc(dd, C, 300, 230, c), DG[:3] + (150,), 34); d = ImageDraw.Draw(img)
+    rays(d, C, 300, 120, 260, 16, 16, DG[:3] + (255,)); disc(d, C, 300, 120, DG); disc(d, C, 300, 100, DW); disc(d, C, 300, 70, DC)
+    for a in (-30, 0, 30):
+        sh = canvas(); sd = ImageDraw.Draw(sh)
+        sd.rectangle([C - 10, 120, C + 10, 500], fill=hexc('B8884A'), outline=hexc('5A3A1A'), width=5); sd.rectangle([C - 4, 120, C + 4, 500], fill=hexc('E8C888'))
+        for y in (250, 330, 410): sd.rectangle([C - 14, y, C + 14, y + 12], fill=DG)
+        sd.polygon([(C, 0), (C - 46, 120), (C, 100), (C + 46, 120)], fill=DW, outline=hexc('C8A040'), width=5); sd.polygon([(C, 20), (C - 20, 110), (C + 20, 110)], fill=DG); sd.rectangle([C - 34, 116, C + 34, 130], fill=DG)
+        over(img, sh.rotate(-a, center=(C, 520)))
+
+
+# ---- pass 8b: a real wolf head (stop, slim muzzle, tall ear, cheek ruff) ----
+HEAD = [(-120, -20), (-62, -72), (0, -72), (40, -48), (140, -26), (176, -16), (184, 8), (140, 12), (120, 18), (60, 30), (0, 52), (-60, 62), (-112, 40)]
+JAW = [(60, 30), (150, 50), (168, 84), (140, 96), (60, 84), (8, 62)]
+MOUTH = [(64, 32), (148, 52), (152, 70), (68, 74)]
+EAR = [(-74, -62), (-52, -158), (14, -66)]; EAR_IN = [(-60, -70), (-50, -130), (-6, -68)]
+RUFF = [(-120, -20), (-176, -8), (-130, 22), (-186, 42), (-124, 54), (-156, 96), (-90, 74), (-64, 116), (-34, 62)]
+def head_prof(d, M, fur, shade, eye):
+    P = lambda pts: [M(x, y) for x, y in pts]
+    d.polygon(P(RUFF), fill=hexc('FFFFFF')); d.polygon(P(EAR), fill=shade); d.polygon(P(EAR_IN), fill=hexc('E89AA8') if False else fur)
+    d.polygon(P(HEAD), fill=fur); d.polygon(P(JAW), fill=shade); d.polygon(P(MOUTH), fill=(170, 40, 60, 255))
+    for k in range(5): x = 70 + k * 18; d.polygon(P([(x, 30 + k * 4), (x + 12, 34 + k * 4), (x + 6, 56 + k * 4)]), fill=(255, 255, 255, 255))
+    for k in range(4): x = 80 + k * 18; d.polygon(P([(x, 80 - k * 2), (x + 12, 78 - k * 2), (x + 6, 56 + k * 2)]), fill=(255, 255, 255, 255))
+    ex, ey = M(30, -26); r = M(41, -26)[0] - ex
+    d.polygon([M(10, -38), M(52, -30), M(34, -12)], fill=eye); d.polygon([M(24, -30), M(40, -28), M(32, -20)], fill=(255, 255, 255, 255))
+    d.polygon(P([(176, -16), (184, 8), (166, 6), (160, -14)]), fill=hexc('1A2038'))
+def wolf_leap4(d, ox, oy, s, fur, shade, eye, rot=0.0, flip=1):
+    t = lambda pts: tf(pts, ox, oy, s, flip, rot)
+    ruff = [(250, 215), (330, 168), (392, 220), (370, 300), (300, 318), (258, 280)]
+    for pts, col in ((W2['tail'], shade), (W2['hind2'], shade), (W2['hind'], fur), (W2['torso'], fur), (W2['mane'], shade), (W2['fore2'], shade)): d.polygon(t(pts), fill=col)
+    d.polygon(t(ruff), fill=hexc('FFFFFF')); d.polygon(t(W2['fore']), fill=fur)
+    M = lambda x, y: t([(425 + x * .9, 232 + y * .9)])[0]
+    head_prof(d, M, fur, shade, eye)
+    for (cx, cy) in ((478, 342), (488, 352), (412, 400), (420, 408), (28, 372), (78, 418)): d.polygon(t([(cx - 6, cy - 6), (cx + 22, cy + 8), (cx - 2, cy + 10)]), fill=(255, 255, 255, 255))
+wolf_leap = wolf_leap4
+def f_storm(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, 260, 200, c), SU.CY[:3] + (110,), 30)
+    head_prof(d, lambda x, y: (200 + x * 1.7, 260 + y * 1.7), FUR, SHD, SU.CY)
+    glow(img, lambda dd, c: SU.bolt(dd, 400, 300, 190, 90, c), SU.CY[:3] + (240,), 14); SU.bolt(d, 400, 300, 190, 90, SU.CY); SU.bolt(d, 400, 300, 140, 44, hexc('FFFFFF'))
+    for (x, y) in ((470, 80), (40, 440), (470, 450)): SU.bolt(d, x, y, 50, 22, SU.CY)
+
+
+# ---- pass 8c: no profile wolves (they read as sharks); front-facing heads and paws like the approved ones ----
+def paw(d, x, y, s, fur, pad, claw):
+    d.polygon([(x - 90 * s, y + 70 * s), (x - 100 * s, y - 20 * s), (x - 40 * s, y - 70 * s), (x + 40 * s, y - 70 * s), (x + 100 * s, y - 20 * s), (x + 90 * s, y + 70 * s), (x, y + 110 * s)], fill=fur)
+    for (dx, dy, a) in ((-80, -60, -.35), (-28, -100, -.1), (28, -100, .1), (80, -60, .35)):
+        bx, by = x + dx * s, y + dy * s; ca, sa = math.cos(a), math.sin(a)
+        d.polygon([(bx - 14 * s, by), (bx + 14 * s, by), (bx + 4 * s + sa * 100 * s, by - ca * 100 * s)], fill=claw)
+        disc(d, bx, by + 10 * s, 20 * s, fur)
+    disc(d, x, y + 40 * s, 46 * s, pad)
+    for (dx, dy) in ((-52, -6), (-18, -30), (18, -30), (52, -6)): disc(d, x + dx * s, y + dy * s, 16 * s, pad)
+def w_leap(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, 400, 100, 90, c), hexc('FFFFFF')[:3] + (170,), 20); disc(d, 400, 100, 56, hexc('F4F8FF'))
+    d.arc([0, 120, 512, 720], 205, 335, fill=U.ICE[:3] + (190,), width=16)
+    glow(img, lambda dd, c: dd.ellipse([40, 400, 472, 500], fill=c), U.ICE[:3] + (200,), 24)
+    d.ellipse([40, 410, 472, 500], outline=U.ICE, width=16); d.ellipse([120, 428, 392, 484], outline=hexc('FFFFFF'), width=8)
+    paw(d, C, 260, 1.15, FUR, hexc('7A9AD0'), hexc('FFFFFF'))
+    for i in range(9): a = math.radians(185 + i * 21); x = C + math.cos(a) * 215; shard(d, x, 450 + math.sin(a) * 28, 70 - abs(i - 4) * 9, 24, hexc('BCE4FF'), hexc('FFFFFF'))
+def w_glacier(img):
+    d = ImageDraw.Draw(img)
+    for i in range(5): d.line([(6, 150 + i * 70), (190 - i * 14, 150 + i * 70)], fill=U.ICE[:3] + (220 - i * 30,), width=14)
+    glow(img, lambda dd, c: dd.arc([60, -20, 640, 540], 190, 340, fill=c, width=110), U.ICE[:3] + (200,), 20)
+    crescent_blade(d, 280, 270, 270, 192, 340, 62, hexc('FFFFFF'), hexc('9ADCFF'))
+    wolf_head(d, 130, 330, .7, hexc('E8F0FF'), hexc('5C78B0'), U.ICE)
+    for i in range(6): shard(d, 280 + i * 36, 470 - i * 8, 36, 15, hexc('9ADCFF'), hexc('FFFFFF'))
+def f_pounce(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, C, 220, c), SU.CY[:3] + (110,), 34)
+    paw(d, 130, 290, .85, FUR, hexc('7A9AD0'), hexc('FFFFFF')); paw(d, 382, 290, .85, FUR, hexc('7A9AD0'), hexc('FFFFFF'))
+    wolf_head(d, C, 250, 1.15, hexc('F2F6FF'), hexc('5C78B0'), SU.CY, open_jaw=True)
+    for i in range(3): d.polygon([(130 + i * 120, 400), (150 + i * 120, 400), (190 + i * 100, 512), (170 + i * 100, 512)], fill=SU.CY)
+def f_storm(img):
+    d = ImageDraw.Draw(img); glow(img, lambda dd, c: disc(dd, C, 260, 220, c), SU.CY[:3] + (120,), 34)
+    wolf_head(d, C, 250, 1.75, hexc('F2F6FF'), hexc('5C78B0'), SU.CY, open_jaw=True)
+    for sx in (-1, 1): glow(img, lambda dd, c, sx=sx: SU.bolt(dd, C + sx * 215, 250, 190, 70, c), SU.CY[:3] + (240,), 14); SU.bolt(d, C + sx * 215, 250, 190, 70, SU.CY); SU.bolt(d, C + sx * 215, 250, 140, 32, hexc('FFFFFF'))
+    glow(img, lambda dd, c: SU.bolt(dd, C, 430, 70, 46, c), SU.CY[:3] + (240,), 12); SU.bolt(d, C, 430, 70, 46, SU.CY)
+
+REDO = ['winter_hoarfrost_leap', 'winter_glacier_fang_slash', 'gleipnir_rending_pounce', 'gleipnir_storm_fang', 'winter_fimbulwinter_maw', 'winter_blizzard_circle', 'sovereign_blade_crown', 'dawn_sunlance_volley']
+FN_OLD = {'dawn_solar_flare': d_flare, 'dawn_sunlance_volley': d_volley, 'dawn_wingbeat_charge': d_wing, 'ember_cinder_ward': e_ward, 'ember_crown_flare': e_crown, 'ember_flame_wall': e_wall, 'ember_meteor_rain': e_meteor,
       'ember_pyre_lance': e_lance, 'ember_rise_of_the_great_phoenix': e_ult, 'winter_fang_rend': w_rend, 'winter_glacier_fang_slash': w_glacier, 'winter_hoarfrost_leap': w_leap, 'winter_howl_of_the_white': w_howl,
       'winter_pounce_rend': w_pounce, 'bulwark_holding_the_tide': b_tide, 'sovereign_blade_crown': s_crown, 'sovereign_sanguine_stride': s_stride, 'veil_pearl_mirror': v_mirror, 'veil_veil_step': v_step,
       'gleipnir_chain_lash': f_lash, 'gleipnir_rending_pounce': f_pounce, 'gleipnir_ragnarok_howl': f_ragnarok,
       'bulwark_rubble_quake': b_quake, 'sovereign_crimson_edge': s_edge, 'veil_petal_shot': v_shot, 'veil_ten_thousand_petal_arrows': v_ten, 'gleipnir_frost_howl': f_frost, 'gleipnir_storm_fang': f_storm}
+FN = dict(FN_OLD); FN.update({'winter_fimbulwinter_maw': w_maw, 'winter_blizzard_circle': w_blizzard, 'winter_hoarfrost_leap': w_leap, 'winter_glacier_fang_slash': w_glacier, 'gleipnir_rending_pounce': f_pounce, 'gleipnir_storm_fang': f_storm, 'sovereign_blade_crown': s_crown, 'dawn_sunlance_volley': d_volley})
 if __name__ == '__main__' and len(sys.argv) > 2 and sys.argv[2] == 'redo':
     out = sys.argv[1]; os.makedirs(out, exist_ok=True)
     for k in REDO:
