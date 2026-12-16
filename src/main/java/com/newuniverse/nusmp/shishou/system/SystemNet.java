@@ -72,6 +72,19 @@ public final class SystemNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The on-screen bar: a few small numbers, sent to the wielder only, about once every five seconds (never per tick). */
+    public record Hud(int stage, int rank, int authority, boolean authLocked, int masteryPct, int releaseSecs, int authoritySecs) implements CustomPacketPayload {
+        public static final Type<Hud> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_system_hud"));
+        public static final StreamCodec<FriendlyByteBuf, Hud> STREAM_CODEC = StreamCodec.of((b, p) -> { b.writeByte(p.stage()); b.writeVarInt(p.rank()); b.writeVarInt(p.authority()); b.writeBoolean(p.authLocked());
+                    b.writeByte(p.masteryPct()); b.writeVarInt(p.releaseSecs()); b.writeVarInt(p.authoritySecs()); },
+                b -> new Hud(b.readUnsignedByte(), b.readVarInt(), b.readVarInt(), b.readBoolean(), b.readUnsignedByte(), b.readVarInt(), b.readVarInt()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static volatile Consumer<Hud> clientHud;
+
+    public static void send(ServerPlayer p, Hud h) { PacketDistributor.sendToPlayer(p, h); }
+
     public static void send(ServerPlayer p, View v) { PacketDistributor.sendToPlayer(p, v); }
 
     public static void send(ServerPlayer p, Cutscene c) { PacketDistributor.sendToPlayer(p, c); }
@@ -80,6 +93,7 @@ public final class SystemNet {
         var r = event.registrar("1").optional();
         r.playToServer(Req.TYPE, Req.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) SystemService.onReq(sp, payload.kind(), payload.arg()); }));
         r.playToClient(View.TYPE, View.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<View> c = clientView; if (c != null) c.accept(payload); }));
+        r.playToClient(Hud.TYPE, Hud.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Hud> c = clientHud; if (c != null) c.accept(payload); }));
         r.playToClient(Cutscene.TYPE, Cutscene.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Cutscene> c = clientCutscene; if (c != null) c.accept(payload); }));
     }
 }

@@ -307,6 +307,13 @@ public final class ClientShot {
             case 29 -> {
                 shot(mc, "system_9_sword");
                 mc.setScreen(null);
+                var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;               // the on-screen System bar with made-up numbers
+                if (feed != null) feed.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(2, 12, 62000, false, 80, 0, 0));
+                stage = 30;
+                wait = 20;
+            }
+            case 30 -> {
+                shot(mc, "system_10_hud");
                 stage = 9;
                 wait = 10;
             }

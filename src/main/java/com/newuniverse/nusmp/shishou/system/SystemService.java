@@ -422,7 +422,17 @@ public final class SystemService {
     public static void playerTick(ServerPlayer p) {
         if (!ShishouData.bound() || (p.tickCount + p.getId()) % 100 != 0) return;
         syncSkills(p);
-        if (wielder(p)) chatter(p);
+        if (wielder(p)) { chatter(p); sendHud(p); }
+    }
+
+    /** The on-screen bar's numbers: one small packet to the wielder every 100 ticks. */
+    public static void sendHud(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        if (server == null || !ShishouData.bound()) return;
+        SystemState s = st(server);
+        long now = p.level().getGameTime();
+        SystemNet.send(p, new SystemNet.Hud(s.stage(), s.rank(), (int) s.authorityValue(now), s.authorityLocked(now), Math.min(100, shinsoPercent(p)),
+                SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now))));
     }
 
     /** Every 100 ticks for the wielder: she notices a new skill, low health, and greets on the first check after login. One pass over the skill list (the player's own, small). */
