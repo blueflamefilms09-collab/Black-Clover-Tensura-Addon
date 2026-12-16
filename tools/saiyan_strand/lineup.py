@@ -24,7 +24,7 @@ FORMS = [
     ("super_saiyan_blue", "Super Saiyan Blue", "god", 0x48B8FF, 0x50C8FF, 0x40B0FF, 2.4, None, False),
     ("perfected_super_saiyan_blue", "Perfected Blue", "god", 0x68D0FF, 0xB0ECFF, 0x80D8FF, 2.7, None, False),
     ("super_saiyan_blue_kaioken", "Blue Kaio-ken", "god", 0x58A8FF, 0xFF5068, 0xFF4060, 2.7, None, False),
-    ("ultra_instinct_sign", "Ultra Instinct Sign", "ui", 0xBCC8E0, 0xC8D4F0, 0xB0C8FF, 2.4, None, False),
+    ("ultra_instinct_sign", "Ultra Instinct Sign", "ui", 0x23242C, 0xC8D4F0, 0xB0C8FF, 2.4, None, False),
     ("perfected_ultra_instinct", "Perfected UI", "ui", 0xDCE6F8, 0xF0F6FF, 0xE8F0FF, 2.7, None, False),
     ("true_ultra_instinct", "True Ultra Instinct", "ui", 0xF4F8FF, 0xFFFFFF, 0xFFFFFF, 3.0, None, False),
 ]

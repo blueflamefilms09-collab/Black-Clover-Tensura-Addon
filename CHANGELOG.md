@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.43.0: the approved Saiyan hair and its flowing motion (players and the Goku boss)
+
+REPLACED (owner-approved guide, `npc_skin_guide/04_SAIYAN_HAIR.md`): the thin-stick strand layout is swapped for `saiyan/SaiyanSpikes` (a few wide overlapping wedge spikes, every form's shape as approved, not redesigned). The old layout stays in `StrandHair`; setting `saiyan.saiyanSpikes = false` brings it back.
+NEW: `saiyan/HairFlow` + client `HairFlowTracker`: the hair lifts with ki, lies back and streams when moving, lags behind a turning head, floats up when falling and pops when a form starts. Players (`SaiyanHairDraw`) and the Goku boss (`GsHairLayer`) both feed it. Setting `saiyan.flowingHair = false` = the old gentle sway. The far (light) copy never flows.
+CHANGED: Ultra Instinct Sign hair tint #BCC8E0 -> #23242C (dark, the silver stays in the glow), as the guide asks. Blue keeps the `god` shape for now (guide: the owner may choose the upright `ss` shape).
+KEPT: everything else, the Blender mesh hair, all tints, glow, growth animation, Time Magic VFX untouched.
+COST: no server work or packets. Client: at most 150 cubes full / 64 far per hair (unchanged limits, checked by test), one small record per drawn full hair per frame, one tiny state per drawn Saiyan (pruned past 32, cleared on logout).
+TESTS: `SaiyanHairCheck` (plain main, run locally: ALL OK) wrapped by `SaiyanHairSpikesTest`; preview of every form front/side/back in `docs/saiyan_hair_6.43.0/forms_front_side_back.png` (mock-up from the layout, flat shading).
+CAVEATS: not seen in a game. Ki charge and Kamehameha hold are not yet fed into the flow (only the form is on / transforming); flight and dash use real movement. No new admin command (looks only, two client settings).
+
 ## 6.42.1: fix the build (wiki book screen tests), 6.37.0 to 6.42.0 never published
 
 FIXED: three unit tests rejected the wiki book screen from 6.37.0: it drew its panel before vanilla's blur and was not listed in the GUI Move registry. It now draws in `renderBackground` after the blur and is listed as a fixed, centred screen. Builds 6.37.0 to 6.42.0 failed CI on those tests and produced no release; every change in them (wiki search, advancement quotes, skill colours, Gacha fixes, shared mana density) ships in this release.

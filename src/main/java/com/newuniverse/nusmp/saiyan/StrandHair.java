@@ -19,6 +19,11 @@ import java.util.List;
 public final class StrandHair {
     private StrandHair() {}
 
+    /** 6.43.0: true = the wedge hair of {@link SaiyanSpikes}; false = the 5.9.0 strands below. Set from the client config. */
+    private static volatile boolean spikes = true;
+    public static void setSpikes(boolean on) { spikes = on; }
+    public static boolean spikes() { return spikes; }
+
     public static final int MAX_STRANDS = 34, MAX_CUBES = 150, MAX_FAR_CUBES = 64, MAX_SEGS = 5;
     /** Pixels of overlap a cube gets below its joint, so a bent chain shows no gap on the outside of the bend. */
     public static final float OVERLAP = 0.45f;
@@ -73,6 +78,7 @@ public final class StrandHair {
 
     /** The layout of a shape ({@code far}: the light copy, every second strand and at most three cubes each). Unknown shape: the base hair. */
     public static List<Strand> layout(String shape, boolean far) {
+        if (spikes) return SaiyanSpikes.layout(shape, far);                  // 6.43.0: the approved wedge hair; setting saiyan.saiyanSpikes false = the strands below
         List<Strand> all = new ArrayList<>(MAX_STRANDS);
         String s = shape == null ? "base" : shape;
         switch (s) {

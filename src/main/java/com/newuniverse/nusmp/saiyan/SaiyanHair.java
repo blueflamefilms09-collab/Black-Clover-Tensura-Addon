@@ -74,7 +74,7 @@ public final class SaiyanHair {
         TABLE.add(h("super_saiyan_blue",               "god",  0x48B8FF, 0x40B0FF, 0.60f, true));
         TABLE.add(h("perfected_super_saiyan_blue",     "god",  0x68D0FF, 0x80D8FF, 0.70f, true));
         TABLE.add(h("super_saiyan_blue_kaioken",       "god",  0x58A8FF, 0xFF4060, 0.60f, true));
-        TABLE.add(h("ultra_instinct_sign",             "ui",   0xBCC8E0, 0xB0C8FF, 0.60f, true));
+        TABLE.add(h("ultra_instinct_sign",             "ui",   0x23242C, 0xB0C8FF, 0.60f, true));
         TABLE.add(h("perfected_ultra_instinct",        "ui",   0xDCE6F8, 0xE8F0FF, 0.70f, true));
         TABLE.add(h("true_ultra_instinct",             "ui",   0xF4F8FF, 0xFFFFFF, 0.80f, true));
     }

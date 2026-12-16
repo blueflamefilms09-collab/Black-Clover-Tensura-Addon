@@ -34,6 +34,7 @@ public class GsHairLayer extends RenderLayer<ArcBoss, PlayerModel<ArcBoss>> {
         boolean full = d2 <= FULL2;
         int lit = h.lit() ? LightTexture.pack(Math.max(LightTexture.block(light), 11), LightTexture.sky(light)) : light;
         int a = Math.min(255, (int) (h.glowK() * 255f + 0.5f));
-        StrandHairModel.draw(pose, buffers, getParentModel().head, age, limbSwingAmount, SaiyanHair.shapeIndex(h.shape()), full, full, 1f, SaiyanHair.loose(h.shape()), lit, h.tint(), (a << 24) | (h.glow() & 0xFFFFFF));
+        com.newuniverse.nusmp.saiyan.HairFlow.Flow flow = full ? StrandHairModel.flowFor(e, step, partial) : null;
+        StrandHairModel.draw(pose, buffers, getParentModel().head, age, limbSwingAmount, SaiyanHair.shapeIndex(h.shape()), full, full, 1f, SaiyanHair.loose(h.shape()), lit, h.tint(), (a << 24) | (h.glow() & 0xFFFFFF), flow);
     }
 }
