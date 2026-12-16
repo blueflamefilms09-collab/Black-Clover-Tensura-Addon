@@ -770,6 +770,27 @@
     "waxing_moonblade": {
       "class": "longsword"
     },
+    "emberwake_staff": {
+      "class": "staff"
+    },
+    "rimefang_dagger": {
+      "class": "dagger"
+    },
+    "starless_orrery": {
+      "class": "staff"
+    },
+    "bastion_aegis": {
+      "class": "shield"
+    },
+    "sanguine_regalia": {
+      "class": "longsword"
+    },
+    "veilbow": {
+      "class": "bow"
+    },
+    "brokenbond": {
+      "class": "whip"
+    },
     "wisp_staff": {
       "class": "staff"
     },

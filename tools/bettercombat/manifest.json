@@ -161,6 +161,11 @@
       "profile": "shortsword",
       "source": "relic"
     },
+    "brokenbond": {
+      "class": "whip",
+      "profile": "whip",
+      "source": "table"
+    },
     "brooch_pin": {
       "class": "dagger",
       "profile": "dagger",
@@ -726,6 +731,11 @@
       "profile": "elsdocia",
       "source": "model-only alias"
     },
+    "emberwake_staff": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
+    },
     "encircled_blade": {
       "class": "shortsword",
       "profile": "shortsword",
@@ -1136,6 +1146,11 @@
       "profile": "spear",
       "source": "relic"
     },
+    "rimefang_dagger": {
+      "class": "dagger",
+      "profile": "dagger",
+      "source": "table"
+    },
     "rimeheart_greatblade": {
       "class": "greatsword",
       "profile": "greatsword",
@@ -1160,6 +1175,11 @@
       "class": "hammer",
       "profile": "hammer",
       "source": "relic"
+    },
+    "sanguine_regalia": {
+      "class": "longsword",
+      "profile": "longsword",
+      "source": "table"
     },
     "sanguine_wardens_cleaver": {
       "class": "cleaver",
@@ -1290,6 +1310,11 @@
       "class": "staff",
       "profile": "staff",
       "source": "relic"
+    },
+    "starless_orrery": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
     },
     "starlight_whip": {
       "class": "whip",
@@ -1632,6 +1657,7 @@
     "amulet_of_the_juggernauts_blindness": "hand item / charm / book / key: not a weapon",
     "anti_bird_charm": "hand item / charm / book / key: not a weapon",
     "arashs_stella_bow": "ranged (bow): Better Combat only handles melee",
+    "bastion_aegis": "shield: no swing",
     "beast_will_core": "hand item / charm / book / key: not a weapon",
     "bianca": "ranged (crossbow): Better Combat only handles melee",
     "black_sword_greed_bow": "ranged (bow): Better Combat only handles melee",
@@ -1831,6 +1857,7 @@
     "vassal_whip__morning_star_whip": "hero weapon form model (a skin of the base item, not an item: the base item's Better Combat file applies)",
     "vassal_whip__storm_whip": "hero weapon form model (a skin of the base item, not an item: the base item's Better Combat file applies)",
     "vassal_whip__vine_whip": "hero weapon form model (a skin of the base item, not an item: the base item's Better Combat file applies)",
+    "veilbow": "ranged (bow): Better Combat only handles melee",
     "viola_of_moonlit_spirits": "hand item / charm / book / key: not a weapon",
     "warlute": "ranged (crossbow): Better Combat only handles melee",
     "wisp_lantern": "hand item / charm / book / key: not a weapon",

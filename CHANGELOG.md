@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.53.0: Lane ART-2 phase 4: seven Gacha follower weapons
+
+- NEW (lane ART-2, all Blender-made, rule 14): emberwake_staff, rimefang_dagger, starless_orrery, sanguine_regalia, brokenbond (whip class), veilbow (bow), bastion_aegis (shield, in `ShieldSet.IDS`); each with mesh, skin, glow, icon, model json, lang, WeaponGrades, weapon_classes, engravings (rule 6), Better Combat files (rule 13); creative tab; followers hold them. Admin: creative tab and `/give`.
+- KEPT: everything else. Merge: NUItems conflict resolved by keeping both sides (Nameless items and the seven new ones).
+- COST: one mesh per held weapon, no new entities, packets or ticks.
+- CAVEATS: the lane did not run the JUnit sweep; this release's CI is the first. Not seen in a game; moonblade items may not be in `WeaponRenderer.WEAPONS`. ART-1's ten NPC weapon items are staged on `claude/lane-art-1` and not yet registered.
+
 ## 6.52.1: PNG recompression made safe (fix)
 
 - FIXED: 6.51.3 / 6.52.0 failed three asset tests (SpiritDiveMerge, ExSingularity, WindMc) because oxipng changed colour type and the RGB under transparent pixels. All PNGs except the card faces are restored and recompressed again with colour type, bit depth, palette and alpha handling left alone (`tools/png_recompress.py`), so pixels AND format stay identical.
