@@ -3077,6 +3077,176 @@
     ]
    }
   },
+  "boss.nameless.fist": {
+   "particles": [
+    "glint",
+    "spark",
+    "ash_flake",
+    "mote_soft"
+   ],
+   "color": "#F2E8FF",
+   "dark": {
+    "particles": [
+     "ash_flake",
+     "cinder",
+     "blood_drop",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.chain": {
+   "particles": [
+    "electric_orb",
+    "rune_bolt",
+    "spark",
+    "smoke_wisp"
+   ],
+   "color": "#D61CFF",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "soul_wisp",
+     "rune_luna",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.hell": {
+   "particles": [
+    "ember",
+    "flame_tongue",
+    "spark",
+    "soot_puff"
+   ],
+   "color": "#D61C3A",
+   "dark": {
+    "particles": [
+     "cinder",
+     "ember",
+     "void_speck",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.venom": {
+   "particles": [
+    "droplet",
+    "bubble",
+    "smoke_wisp",
+    "mote_soft"
+   ],
+   "color": "#7A3AD0",
+   "dark": {
+    "particles": [
+     "ink_splat",
+     "droplet",
+     "void_speck",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.gravity": {
+   "particles": [
+    "earth_chip",
+    "sand_grain",
+    "shard_crystal",
+    "ash_flake"
+   ],
+   "color": "#5A4A7A",
+   "dark": {
+    "particles": [
+     "earth_chip",
+     "void_speck",
+     "cinder",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.undead": {
+   "particles": [
+    "rune_eye",
+    "glint",
+    "star4",
+    "mote_soft"
+   ],
+   "color": "#EEEEFF",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "nebula_puff",
+     "rune_eye",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.terror": {
+   "particles": [
+    "void_speck",
+    "nebula_puff",
+    "rune_eye",
+    "mana_mote"
+   ],
+   "color": "#A010FF",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "nebula_puff",
+     "rune_eye",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.space": {
+   "particles": [
+    "void_speck",
+    "nebula_puff",
+    "rune_eye",
+    "mana_mote"
+   ],
+   "color": "#6A2AFF",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "nebula_puff",
+     "rune_eye",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.grudge": {
+   "particles": [
+    "mana_mote",
+    "glint",
+    "star4",
+    "mote_soft"
+   ],
+   "color": "#FF3AFF",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "soul_wisp",
+     "rune_luna",
+     "soot_puff"
+    ]
+   }
+  },
+  "boss.nameless.lock": {
+   "particles": [
+    "glint",
+    "star4",
+    "spark",
+    "mote_soft"
+   ],
+   "color": "#9A9DA4",
+   "dark": {
+    "particles": [
+     "void_speck",
+     "soul_wisp",
+     "rune_luna",
+     "soot_puff"
+    ]
+   }
+  },
   "dungeon": {
    "particles": [
     "mote",
