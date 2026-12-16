@@ -57,5 +57,23 @@ def jean(out):
     turnaround(q, 12, size=(36, 52), center=(-2, 20, 0)).save(os.path.join(out, "preview_jean.png"))
     return s
 
+def jean_base(out):
+    """The BASE NPC only (owner, after the armoured preview): face, hair and a plain dark undershirt, trousers and boots. No hood, pauldrons, robe, cape, pendant or staff: the armour and weapon
+    are made later with the owner's armour guide and sit on top of this body. One skin, no extras."""
+    s = Skin({"s": SKIN, "h": ramp("#9fb4dc", .95), "r": ramp("#2b3262", 1.15), "t": ramp("#454f8c", 1.05), "k": ramp("#181a30", 1.2), "l": ramp("#6a4a3a", 1.1)})
+    paint_head(s, "hinata", "#b4540c", "#ffb030", "#232a48")
+    s.px("head", "front", 3, 6, "#2a1c2e"); s.px("head", "front", 4, 6, "#2a1c2e"); s.px("head", "front", 2, 6, "#ffffff"); s.px("head", "front", 5, 6, "#ffffff")
+    front = ["rrttttrr"] + ["rrrrrrrr"] * 8 + ["llllllll", "rrrrrrrr", "rrrrrrrr"]
+    s.strip("body", rows(front), seed=3); s.cap("body", "top", ["rrrrrrrr"] * 4); s.cap("body", "bottom", ["rrrrrrrr"] * 4)
+    s.strip("body", ["tttt|tttttttt|tttt|tttttttt", "tttt|tt....tt|tttt|tttttttt"] + ["....|........|....|........"] * 10, over=True, seed=8); s.cap("body", "top", ["tttttttt"] * 4, over=True)
+    s.strip("arm_r", ["rrrr|rrrr|rrrr|rrrr"] * 9 + ["ssss|ssss|ssss|ssss"] * 3, seed=5, folds=.15); s.cap("arm_r", "top", ["rrrr"] * 4); s.cap("arm_r", "bottom", ["ssss"] * 4)
+    s.strip("leg_r", ["rrrr|rrrr|rrrr|rrrr"] * 8 + ["kkkk|kkkk|kkkk|kkkk"] * 4, seed=6); s.cap("leg_r", "top", ["rrrr"] * 4); s.cap("leg_r", "bottom", ["kkkk"] * 4)
+    s.save(os.path.join(out, "jean_du_vix_base.png"))
+    turnaround(skin_quads(s.img, False), 12, size=(28, 44), center=(0, 20, 0)).save(os.path.join(out, "preview_jean_base.png"))
+    return s
+
+if __name__ == "__main__" and "--base" in sys.argv:
+    out = [a for a in sys.argv[1:] if a != "--base"][0] if len(sys.argv) > 2 else "."; os.makedirs(out, exist_ok=True); jean_base(out); print("ok base", out); sys.exit(0)
+
 if __name__ == "__main__":
     out = sys.argv[1] if len(sys.argv) > 1 else "."; os.makedirs(out, exist_ok=True); jean(out); print("ok", out)

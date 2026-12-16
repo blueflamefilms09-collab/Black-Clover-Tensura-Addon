@@ -1,0 +1,74 @@
+{
+  "character": "jean_du_vix",
+  "voice": "#C890FF",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Ah, a visitor! Sit, sit! I am Jean du Vix, and I have a story about a dungeon in the sky. Stay a while and listen!",
+        "key": "arc.dialogue.jean_du_vix.1",
+        "first": true
+      },
+      {
+        "text": "You have the look of someone who does not scare easily. Good. The dead are poor company, but excellent listeners.",
+        "key": "arc.dialogue.jean_du_vix.2",
+        "first": true
+      },
+      {
+        "text": "Do not mind the bones. They are mine. Mostly.",
+        "key": "arc.dialogue.jean_du_vix.3",
+        "first": true
+      },
+      {
+        "text": "Welcome back, {player}. Have you come to hear the rest of my story?",
+        "key": "arc.dialogue.jean_du_vix.4",
+        "first": false
+      },
+      {
+        "text": "Oh, it is you again. Please, tell me you did not come on Amanda's behalf.",
+        "key": "arc.dialogue.jean_du_vix.5",
+        "first": false
+      }
+    ],
+    "hint": [
+      {
+        "text": "Years ago I found a dungeon on an island that floats between two kingdoms. I tried to conquer it. It conquered me back, and I ran.",
+        "key": "arc.dialogue.jean_du_vix.6",
+        "priority": 1
+      },
+      {
+        "text": "The place is a nest of the dead. Skeletons, wraiths, things that remember being people. I raise the dead for a living, and even I did not like it.",
+        "key": "arc.dialogue.jean_du_vix.7",
+        "priority": 1
+      },
+      {
+        "text": "My Soul's Eye sees what a soul truly is. Every soul in that dungeon is wrong, and one of them, at the very top, is far more wrong than the rest.",
+        "key": "arc.dialogue.jean_du_vix.8",
+        "priority": 1
+      },
+      {
+        "text": "A necromancer should never be afraid of his own work. I am afraid of what lives at the top of that island, and that tells you something.",
+        "key": "arc.dialogue.jean_du_vix.9",
+        "priority": 1
+      },
+      {
+        "text": "If you want to go up, you will need a necromancer's guidance, and I happen to know one. Handsome, brilliant, slightly cursed.",
+        "key": "arc.dialogue.jean_du_vix.10",
+        "priority": 1
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Walk well, and keep your dead close.",
+        "key": "arc.dialogue.jean_du_vix.11"
+      },
+      {
+        "text": "Come back alive, {player}. The dead tell terrible stories.",
+        "key": "arc.dialogue.jean_du_vix.12"
+      },
+      {
+        "text": "Ha ha ha! Off you go, then. Do not tell Amanda where I am.",
+        "key": "arc.dialogue.jean_du_vix.13"
+      }
+    ]
+  }
+}

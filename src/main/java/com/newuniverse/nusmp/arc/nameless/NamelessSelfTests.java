@@ -31,6 +31,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.boss.moves", NamelessSelfTests::moves);
         SelfTests.register("nameless.boss.lock", NamelessSelfTests::lock);
         SelfTests.register("nameless.boss.poise", NamelessSelfTests::poise);
+        SelfTests.register("nameless.npc.jean", NamelessSelfTests::jean);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
     }
@@ -222,5 +223,23 @@ public final class NamelessSelfTests {
         if (!maxMag) bad.add("no max-magicule modifier");
         if (!regen) bad.add("no magicule-regeneration modifier");
         return result(bad, "the sceptre is engraved and carries its magicule buffs");
+    }
+
+    /** Jean du Vix is in the roster as an NPC, has a dialogue line for a greeting, a hint and a farewell is covered by the dialogue tests; here the roster entry and a real placement on the server. */
+    private static SelfTests.Result jean(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        var c = com.newuniverse.nusmp.arc.ArcRoster.byId(JeanDuVix.ID);
+        if (c == null) bad.add("Jean du Vix is not in the roster");
+        else if (c.role() != com.newuniverse.nusmp.arc.ArcRole.NPC) bad.add("Jean du Vix is not an NPC");
+        ServerLevel level = server.overworld();
+        if (c != null && level.hasChunkAt(level.getSharedSpawnPos())) {
+            var npc = com.newuniverse.nusmp.arc.ArcSpawner.spawnNpc(level, c, Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)), 0f);
+            if (npc == null) bad.add("Jean could not be placed");
+            else {
+                if (!JeanDuVix.ID.equals(npc.characterId())) bad.add("the placed NPC has the id " + npc.characterId());
+                npc.discard();
+            }
+        }
+        return result(bad, "Jean du Vix is an NPC of the roster and can stand in the world");
     }
 }

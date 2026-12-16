@@ -1,0 +1,12 @@
+{
+ "version": 1,
+ "note": "Jean du Vix, the necromancer of the Nameless island quest: the BASE NPC only (a 64x64 skin, no extras). Armour and weapon come later from the owner's armour guide. Skin made by tools/npc_skin_kit/jean_du_vix.py --base.",
+ "looks": {
+  "jean_du_vix": {
+   "skin": "jean_du_vix",
+   "slim": false,
+   "scale": 1.0,
+   "extras": []
+  }
+ }
+}
