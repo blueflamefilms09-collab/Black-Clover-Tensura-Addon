@@ -378,7 +378,7 @@ public final class ClientShot {
 
     /** Any screen the mod opens on joining (a questionnaire, a notice) is closed so the camera can see the body. */
     private static void keepClear(Minecraft mc) {
-        if (mc.screen != null && !(mc.screen instanceof InventoryScreen)) mc.setScreen(null);
+        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
