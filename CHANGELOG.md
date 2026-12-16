@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.48.1: fix 6.48.0 (the necklace slot file was written empty)
+
+FIXED: `curios/slots/necklace.json` was saved empty by a script slip; restored with size 2. 6.48.0 never released (its build failed on this). Everything of 6.48.0 ships in this release.
+
 ## 6.48.0: the Millennium Ring is a necklace (job 1, step 2)
 
 REPLACED (guide 08): the Millennium Ring is no longer a wrist/hands relic. New body-anchor model: a brown cord over both shoulders, a gold ring about 6.5 px wide on the chest 0.5 px in front of the clothes, the inverted pyramid with the glowing Eye of Wdjat inside, five needles that sway (built by `build_ring_neck` in `tools/relics/new_wave101/canon_a.py`, wired `@body | style=hang` like the Puzzle). Its slot is now NECK (`Wave101.java`), the id moved from `hands.json` to `necklace.json`.
