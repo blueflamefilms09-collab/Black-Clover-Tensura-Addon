@@ -1,0 +1,163 @@
+{
+  "parent": "anime_multiverse:tab/followers",
+  "display": {
+    "icon": {
+      "id": "minecraft:amethyst_shard"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.first.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.first.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_stonehide": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "stonehide"
+      }
+    },
+    "e_gacha_summon_moonblade": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "moonblade"
+      }
+    },
+    "e_gacha_summon_tidecaller": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "tidecaller"
+      }
+    },
+    "e_gacha_summon_cinder_sage": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "cinder_sage"
+      }
+    },
+    "e_gacha_summon_gale_lancer": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "gale_lancer"
+      }
+    },
+    "e_gacha_summon_aurora_maid": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "aurora_maid"
+      }
+    },
+    "e_gacha_summon_void_fletcher": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "void_fletcher"
+      }
+    },
+    "e_gacha_summon_war_doll": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "war_doll"
+      }
+    },
+    "e_gacha_summon_clockwork": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "clockwork"
+      }
+    },
+    "e_gacha_summon_dawnbreaker": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "dawnbreaker"
+      }
+    },
+    "e_gacha_summon_ember_archmage": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "ember_archmage"
+      }
+    },
+    "e_gacha_summon_winterfang": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "winterfang"
+      }
+    },
+    "e_gacha_summon_hollow_star": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "hollow_star"
+      }
+    },
+    "e_gacha_summon_last_bulwark": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "last_bulwark"
+      }
+    },
+    "e_gacha_summon_crimson_sovereign": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "crimson_sovereign"
+      }
+    },
+    "e_gacha_summon_veil_empress": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "veil_empress"
+      }
+    },
+    "e_gacha_summon_fenrir": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "fenrir"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_stonehide",
+      "e_gacha_summon_moonblade",
+      "e_gacha_summon_tidecaller",
+      "e_gacha_summon_cinder_sage",
+      "e_gacha_summon_gale_lancer",
+      "e_gacha_summon_aurora_maid",
+      "e_gacha_summon_void_fletcher",
+      "e_gacha_summon_war_doll",
+      "e_gacha_summon_clockwork",
+      "e_gacha_summon_dawnbreaker",
+      "e_gacha_summon_ember_archmage",
+      "e_gacha_summon_winterfang",
+      "e_gacha_summon_hollow_star",
+      "e_gacha_summon_last_bulwark",
+      "e_gacha_summon_crimson_sovereign",
+      "e_gacha_summon_veil_empress",
+      "e_gacha_summon_fenrir"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

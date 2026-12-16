@@ -35,6 +35,8 @@ TABS = [
      None, ["relics/first", "weapons/first"]),
     ("tab/dungeon", "Dungeons", "The Mega-Dungeon, the Labyrinth and everything that lives in them.",
      None, ["dungeon/entered", "dungeon/mega"]),
+    ("tab/followers", "Tensura: Unlimited Gacha", "The followers of the Unlimited Gacha: call each one and earn its trust until it is Sworn.",
+     "minecraft:amethyst_shard", ["followers/first"]),
     ("tab/story", "Story Arcs", "The arcs of the story in order, and the sagas of the Clover, Spade and Seven Deadly Sins worlds.",
      None, ["arcs/hage_village", "arc/root"]),
     ("tab/sagas_more", "Elf and DanMachi Sagas", "The Elf Reincarnation and DanMachi sagas and the characters in them.",

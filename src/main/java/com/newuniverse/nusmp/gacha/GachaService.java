@@ -248,6 +248,7 @@ public final class GachaService {
         m.put(c.id(), f.getId());
         s.setActive(c.id(), true);
         FollowerPerks.speak(f, false);
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "gacha.summon", c.id());                 // 6.50.0: advancements
         return true;
     }
 

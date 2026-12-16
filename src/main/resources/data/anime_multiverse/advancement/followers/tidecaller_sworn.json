@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/tidecaller",
+  "display": {
+    "icon": {
+      "id": "minecraft:heart_of_the_sea"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.tidecaller_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.tidecaller_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_tidecaller_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "tidecaller:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_tidecaller_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

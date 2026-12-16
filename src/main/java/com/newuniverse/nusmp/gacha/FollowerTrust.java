@@ -74,6 +74,7 @@ public final class FollowerTrust {
         int lb = FollowerTrustRules.level(before), la = FollowerTrustRules.level(after);
         if (why != null) say(p, Component.literal(f.cardInfo().name() + " " + why + " (trust " + after + ", " + FollowerTrustRules.NAMES[la] + ")").withStyle(delta < 0 ? ChatFormatting.RED : ChatFormatting.AQUA));
         if (la > lb) p.sendSystemMessage(Component.literal(f.cardInfo().name() + " now trusts you as " + FollowerTrustRules.NAMES[la] + ".").withStyle(ChatFormatting.GOLD));
+        for (int lv = lb + 1; lv <= la; lv++) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "gacha.trust", card + ":" + lv);       // 6.50.0: advancements
         settle(p, card);
     }
 

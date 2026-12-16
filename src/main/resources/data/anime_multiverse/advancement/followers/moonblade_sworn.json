@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/moonblade",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.moonblade_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.moonblade_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_moonblade_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "moonblade:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_moonblade_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

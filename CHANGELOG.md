@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.50.0: the kit work (UR / SUR follower kits, 76 icons) and the follower advancements
+
+NEW (lane KIT-B, merged; details in `docs/owner/handoff/kit-b.md`): follower kits for the five ultra-rare / super-ultra-rare Gacha cards (Dawnbreaker Knight, Archmage of Embers, Winterfang, Sovereign of Hollow Stars, The Last Bulwark, Crimson Sovereign, Veil-Dancer Empress, Fenrir: extras, a unique and an ultimate each), ranks UR (x3.0) and SUR (x4.0), gifts for them at trust levels (the rest at Sworn), 76 skill icons (32 px and 64 px hd), a wiki chapter, design docs.
+NEW (rule 24): a tab "Tensura: Unlimited Gacha" with 35 advancements: calling each of the 17 followers ("Called: ...") and earning each one's full trust ("Sworn: ...", which hands over every skill it can gift), each with the follower's own line. Events `gacha.summon <card>` and `gacha.trust <card>:<level>` fired on the server when a follower is summoned and when its trust reaches a level.
+KEPT: all cards, kits, skills and icons; 6.49.x follower stats and always-on rank skills.
+TESTS: `AdvancementDataTest` knows the two event keys. COST: two event calls per summon / trust level-up; nothing per tick.
+CAVEATS: not seen in a game; the advancement generator deletes hand-made arc files, so the new files were added by running it and restoring those; the 55 kit skills themselves have no advancement of their own, only their follower cards.
+
 ## 6.49.1: follower rank skills are always toggled on
 
 FIXED (owner): the Tensura resistance / nullification / regeneration skills a Gacha follower holds (6.49.0) are now switched on when it is summoned, like its kit passives. A skill that cannot be toggled stays as it is. COST: once per summon. CAVEATS: not seen in a game.

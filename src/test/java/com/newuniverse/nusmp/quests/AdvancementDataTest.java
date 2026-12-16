@@ -41,7 +41,7 @@ class AdvancementDataTest {
     /** The event keys of the contract (docs/quests.md, the "event key" table). A key used in an advancement must be in this set. */
     private static final Set<String> EVENT_KEYS = Set.of(
             "grimoire.received", "grimoire.kingdom", "grimoire.opened", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.distinct",
-            "page.unlocked", "mastery.max", "wizard.questionnaire", "relic.obtained", "relic.equipped", "relic.grade",
+            "gacha.summon", "gacha.trust", "page.unlocked", "mastery.max", "wizard.questionnaire", "relic.obtained", "relic.equipped", "relic.grade",
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
             "dungeon.floor_boss", "arena.entered", "arena.hourglass_used", "arena.victory", "boss.defeated", "boss.phase",

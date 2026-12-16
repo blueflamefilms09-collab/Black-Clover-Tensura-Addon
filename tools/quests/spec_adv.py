@@ -541,6 +541,35 @@ for arc, slot, ttl, what in FUTURE:
             "minecraft:barrier", impossible(), frame="goal", xp=150, hidden=True, chat=True)
     a.future = True
 
+# ================================================================================================================ followers (6.50.0, rule 24)
+# The Unlimited Gacha followers (tidecaller + the kit cards). Events: gacha.summon <card> when a follower is called, gacha.trust <card>:<level> when its trust reaches a level (5 = Sworn).
+FOLLOWERS = [   # card id, name, in-character line (the follower's), icon
+    ("stonehide", "Stonehide Brute", "\"Hit me. Go on. I will tell you when it hurts.\"", "minecraft:shield"),
+    ("moonblade", "Moonblade Dancer", "\"Two blades, one moon. Keep up.\"", "minecraft:iron_sword"),
+    ("tidecaller", "Wavecaller Adept", "\"The tide answers to those who ask it kindly.\"", "minecraft:heart_of_the_sea"),
+    ("cinder_sage", "Cinder Sage", "\"Ash remembers every fire.\"", "minecraft:blaze_powder"),
+    ("gale_lancer", "Gale Lancer", "\"Faster than the wind, and twice as rude.\"", "minecraft:trident"),
+    ("aurora_maid", "Aurora Maid", "\"Your wounds are my business, master.\"", "minecraft:golden_apple"),
+    ("void_fletcher", "Void Fletcher", "\"Stars are watching. Name the target.\"", "minecraft:bow"),
+    ("war_doll", "War-Doll Seraph", "\"Orders received. Mercy not installed.\"", "minecraft:netherite_sword"),
+    ("clockwork", "Clockwork Golem", "\"Tick. Tock. Nothing passes.\"", "minecraft:clock"),
+    ("dawnbreaker", "Dawnbreaker Knight", "\"The dawn is not given. It is taken.\"", "minecraft:diamond_sword"),
+    ("ember_archmage", "Archmage of Embers", "\"I have burned worlds. Do not ask me twice.\"", "minecraft:fire_charge"),
+    ("winterfang", "Winterfang", "\"The cold has teeth.\"", "minecraft:snowball"),
+    ("hollow_star", "Sovereign of Hollow Stars", "\"Even a dead star keeps its orbit.\"", "minecraft:nether_star"),
+    ("last_bulwark", "The Last Bulwark", "\"Behind me. Always behind me.\"", "minecraft:netherite_chestplate"),
+    ("crimson_sovereign", "Crimson Sovereign", "\"Kneel, or be remembered.\"", "minecraft:redstone"),
+    ("veil_empress", "Veil-Dancer Empress", "\"Every petal is a verdict.\"", "minecraft:cherry_sapling"),
+    ("fenrir", "Fenrir", "\"I was chained once. Never again.\"", "minecraft:bone"),
+]
+fo = "followers/"
+add(fo + "first", None, "Unlimited Gacha", "\"Nothing is promised, and everything is possible.\" - the Unlimited Gacha. Call your first follower.",
+    "minecraft:amethyst_shard", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS]), xp=20)
+for cid, nm, line, ic in FOLLOWERS:
+    add(fo + cid, fo + "first", "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
+    add(fo + cid + "_sworn", fo + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
+        ev("gacha.trust", 1, cid + ":5"), frame="goal", xp=60)
+
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)
 
