@@ -23,3 +23,8 @@ Tools: bpy 5.3.1 installed via pip; web Blockbench headless works (`gacha_shot.j
 NEW: `client/gacha/GachaBodyParts` (reads `gacha_parts/<id>.geo.json`, bakes once, client only) and a `Parts` layer in `GachaFollowerRenderer.Skin` that draws the parts through the follower's head and body transforms (ears, wolf tail, buns, braid, Fenrir snout/ruff). Files: `assets/anime_multiverse/gacha_parts/<id>.geo.json` and `textures/entity/gacha/<id>_parts.png` for ember_archmage, winterfang, crimson_sovereign, veil_empress, fenrir (hollow_star and last_bulwark have none). Behind `visual.gachaNpcSkins` (off = old look, no parts). Test: `GachaBodyPartsFilesTest`.
 Worst case: 19 cubes (~114 quads) per follower in view, at most 4 followers per player, no packets, nothing server side.
 Caveats: not seen in a running game; tail sway is not animated yet (parts follow walk and head turn only). Tails are the approved cube tails from the skin kit, not the Blender tail meshes.
+
+## WIRING phase 3: approved armour on the followers (`[smoke-only]`)
+NEW: `GachaBodyParts.armour(id)` reads `gacha_armour/<id>.geo.json` + `textures/entity/gacha/<id>_armour.png` (all seven approved sets) and the same `Parts` layer draws it on head, body, both arms and both legs (boots ride the legs). Client switch `visual.gachaNpcArmour` (default true; off = skins without armour). The loader now handles head/body/arm/leg groups. Test: `GachaBodyPartsFilesTest.armourFilesAreValidAndBounded`.
+Worst case: at most 40 cubes (~240 quads) of armour per follower in view, no packets, client only.
+NOT included: armour as items, NPC armour slots, swapping/enchant data (needs a server-side data design; asked as the next step). Not seen in a running game.

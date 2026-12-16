@@ -95,13 +95,23 @@ public class GachaFollowerRenderer extends MobRenderer<GachaFollowerEntity, Play
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, GachaFollowerEntity e, float limb, float limbAmt, float partial, float age, float headYaw, float headPitch) {
             if (e.isInvisible()) return;
-            var p = GachaBodyParts.get(e.cardInfo().id());
-            if (p.tex() == null) return;
+            var m = getParentModel();
+            var bp = GachaBodyParts.get(e.cardInfo().id());
+            if (bp.tex() != null) draw(bp, m, pose, buffers, light);
+            if (GachaNpcLook.armourOn()) { var ar = GachaBodyParts.armour(e.cardInfo().id()); if (ar.tex() != null) draw(ar, m, pose, buffers, light); }
+        }
+
+        private static void draw(GachaBodyParts.Parts p, PlayerModel<GachaFollowerEntity> m, PoseStack pose, MultiBufferSource buffers, int light) {
             VertexConsumer vc = buffers.getBuffer(net.minecraft.client.renderer.RenderType.entityCutoutNoCull(p.tex()));
             int ov = OverlayTexture.NO_OVERLAY;
-            var m = getParentModel();
-            if (p.head() != null) { pose.pushPose(); m.head.translateAndRotate(pose); p.head().render(pose, vc, light, ov); pose.popPose(); }
-            if (p.body() != null) { pose.pushPose(); m.body.translateAndRotate(pose); p.body().render(pose, vc, light, ov); pose.popPose(); }
+            part(p.head(), m.head, pose, vc, light, ov); part(p.body(), m.body, pose, vc, light, ov);
+            part(p.rightArm(), m.rightArm, pose, vc, light, ov); part(p.leftArm(), m.leftArm, pose, vc, light, ov);
+            part(p.rightLeg(), m.rightLeg, pose, vc, light, ov); part(p.leftLeg(), m.leftLeg, pose, vc, light, ov);
+        }
+
+        private static void part(net.minecraft.client.model.geom.ModelPart mine, net.minecraft.client.model.geom.ModelPart on, PoseStack pose, VertexConsumer vc, int light, int ov) {
+            if (mine == null) return;
+            pose.pushPose(); on.translateAndRotate(pose); mine.render(pose, vc, light, ov); pose.popPose();
         }
     }
 

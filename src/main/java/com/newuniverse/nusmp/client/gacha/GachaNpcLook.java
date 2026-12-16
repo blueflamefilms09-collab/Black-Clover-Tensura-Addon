@@ -14,9 +14,11 @@ public final class GachaNpcLook {
 
     private static final Set<String> IDS = Set.of("ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir");
     private static final Set<String> SLIM = Set.of("ember_archmage", "hollow_star", "veil_empress");
-    private static volatile boolean on = true;
+    private static volatile boolean on = true, armourOn = true;
 
     public static void setOn(boolean v) { on = v; }
+    public static void setArmourOn(boolean v) { armourOn = v; }
+    public static boolean armourOn() { return armourOn; }
     public static boolean on() { return on; }
     public static boolean has(String id) { return IDS.contains(id); }
     public static boolean slim(String id) { return SLIM.contains(id); }

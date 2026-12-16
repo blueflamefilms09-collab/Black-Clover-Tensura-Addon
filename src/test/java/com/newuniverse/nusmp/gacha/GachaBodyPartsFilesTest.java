@@ -36,4 +36,21 @@ class GachaBodyPartsFilesTest {
             assertEquals(128, img.getHeight());
         }
     }
+
+    @Test
+    void armourFilesAreValidAndBounded() throws IOException {
+        for (String id : new String[]{"ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir"}) {
+            File g = new File(RES + "gacha_armour/" + id + ".geo.json");
+            assertTrue(g.isFile(), "missing " + g);
+            try (var r = new FileReader(g)) {
+                var geo = JsonParser.parseReader(r).getAsJsonObject().getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
+                int cubes = 0;
+                for (var b : geo.getAsJsonArray("bones")) if (b.getAsJsonObject().has("cubes")) cubes += b.getAsJsonObject().getAsJsonArray("cubes").size();
+                assertTrue(cubes > 0 && cubes <= 40, id + " cubes " + cubes);
+            }
+            var img = ImageIO.read(new File(RES + "textures/entity/gacha/" + id + "_armour.png"));
+            assertEquals(128, img.getWidth());
+            assertEquals(128, img.getHeight());
+        }
+    }
 }
