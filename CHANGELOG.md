@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.23.5: release titles and notes say what was worked on
+FIXED (CI, `.github/workflows/build.yml`): the pre-release title was always "Multiverse <version> (build N)" and the notes were taken from the newest `## [x]` section, which skipped every `## 6.x:` entry and so showed the old "Elf Reincarnation event" text. Now the title is the heading of the newest CHANGELOG section ("6.23.5: release titles ... (build N)") and the notes are that section. Releases already published keep their old title and notes (this session cannot edit releases).
+FINDING (size): the weapon mesh text is ALREADY packed in the jar (924 mesh files = 22.6 MB of 486 MB compressed; source text is 366 MB), so packing it again saves nothing. The jar is 486 MB: textures 362 MB (weapon 123, Djinn 43, weapon_vu 27, card art 19, rune particles 18, boss meshes 17), sounds 31, code 24, meshes 23, animations 9, data 10. The only large lever left is the approved 512 px texture cut, which needs the 1024 px tests updated with it.
+
 ## 6.23.4: Ultimate Gacha icon: the soft-glow version (owner's pick, option 2)
 CHANGED: the staged 32 px Ultimate icon is now the soft-glow version (nebula X, glowing gold portals, cyan crystals). The earlier hand-pixel version is replaced. Still staged only (no Ultimate evolution skill id yet).
 

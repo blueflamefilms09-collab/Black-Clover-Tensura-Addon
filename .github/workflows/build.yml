@@ -62,14 +62,17 @@ jobs:
             echo "Mod jar built from \`${{ github.ref_name }}\` at ${{ github.sha }}."
             echo "Put \`multiverse-of-anime-${{ steps.ver.outputs.version }}.jar\` in your \`mods\` folder and remove any older multiverse-of-anime jar."
             echo
-            awk '/^## \[/{n++} n==1{print}' CHANGELOG.md
+            awk '/^## /{n++} n==1{print}' CHANGELOG.md
           } > release-notes.md
+          # the release title says what was worked on: the heading of the newest CHANGELOG section (both "## 6.x: text" and "## [x] - text")
+          t=$(grep -m1 '^## ' CHANGELOG.md | sed 's/^## //; s/^\[\([^]]*\)\] *[—-] */\1: /' | cut -c1-110)
+          echo "REL_TITLE=${t}" >> "$GITHUB_ENV"
 
       - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v${{ steps.ver.outputs.version }}-b${{ github.run_number }}
-          name: Multiverse ${{ steps.ver.outputs.version }} (build ${{ github.run_number }})
+          name: ${{ env.REL_TITLE }} (build ${{ github.run_number }})
           target_commitish: ${{ github.sha }}
           prerelease: true
           body_path: release-notes.md
