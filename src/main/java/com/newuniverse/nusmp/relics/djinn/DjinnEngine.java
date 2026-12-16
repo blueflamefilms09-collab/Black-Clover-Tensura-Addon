@@ -48,6 +48,9 @@ public final class DjinnEngine {
     private DjinnEngine() {}
 
     /** The things a bearer has going that are not saved: an Extreme Magic charging, the sync state, the key spacing. */
+    /** 6.29.0: how many seconds in a row a missing vessel is forgiven before the Equip ends (it used to end on the first miss). */
+    static final int VESSEL_GRACE_SECONDS = 6;
+
     static final class Run {
         boolean charging;
         long chargeStart;
@@ -62,6 +65,7 @@ public final class DjinnEngine {
         boolean dark;                 // the Extreme Magic charging was begun by a dark Djinn (fixed at the start)
         double paid;                  // the Magoi share the Extreme Magic charging cost (what a cancelled one gives back)
         boolean rukh;
+        int vesselMiss;               // 6.29.0: consecutive seconds the bound vessel was not found (a moved item, the cursor, a Curios resync must not end an Equip)
         long severedAt = -1;          // 1.45.0: the tick the god-tier Lucius severed this bearer, or -1
         long rukhStart;
         Vec3 rukhAt = Vec3.ZERO;
@@ -152,11 +156,15 @@ public final class DjinnEngine {
             if (!ledger.isMember(d, p.getUUID())) { lose(p, s, "The Djinn you were lent has returned to its master."); return; }
         } else {
             if (!p.getUUID().equals(ledger.owner(d))) { lose(p, s, "Your Djinn is no longer bound to you."); return; }
-            if (VesselAccess.findBound(p, s.serial()).isEmpty()) {
-                p.displayClientMessage(Component.literal("Your vessel left you: the Djinn's link breaks.").withStyle(ChatFormatting.RED), true);
-                stepDown(p, s, DjinnPhaseRules.OFF, EndReason.VESSEL_LOST);
-                return;
-            }
+            if (VesselAccess.findBound(p, s.serial()).isEmpty() && !VesselAccess.carriedBound(p, s.serial())) {
+                if (++r.vesselMiss >= VESSEL_GRACE_SECONDS) {
+                    r.vesselMiss = 0;
+                    p.displayClientMessage(Component.literal("Your vessel left you: the Djinn's link breaks.").withStyle(ChatFormatting.RED), true);
+                    stepDown(p, s, DjinnPhaseRules.OFF, EndReason.VESSEL_LOST);
+                    return;
+                }
+                p.displayClientMessage(Component.literal("Your vessel is out of reach: take it back in hand or wear it (" + (VESSEL_GRACE_SECONDS - r.vesselMiss) + " s).").withStyle(ChatFormatting.GOLD), true);
+            } else r.vesselMiss = 0;
         }
         int ph = s.phase();
         if (ph == DjinnPhaseRules.OFF) { sync(p, s, r, now, false); return; }

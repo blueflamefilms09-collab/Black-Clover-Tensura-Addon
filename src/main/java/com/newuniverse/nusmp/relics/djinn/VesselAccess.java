@@ -72,6 +72,13 @@ public final class VesselAccess {
         return com.newuniverse.nusmp.relics.djinn.weapon.VesselOverlay.read(p, serial);
     }
 
+    /** 6.29.0: the vessel is on the mouse cursor (an open inventory screen): it is still on the bearer, so a drag of the item must not end an Equip. */
+    public static boolean carriedBound(Player p, UUID serial) {
+        if (serial == null || p.containerMenu == null) return false;
+        ItemStack c = p.containerMenu.getCarried();
+        return !c.isEmpty() && serial.equals(serial(c)) && boundDjinn(c) != null;
+    }
+
     /** Takes the binding off every stack of the player's with this serial (inventory, armour, off-hand, equipped Curios). Returns how many. */
     public static int stripEverywhere(ServerPlayer p, UUID serial) {
         if (serial == null) return 0;

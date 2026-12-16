@@ -60,11 +60,17 @@ public final class DjinnPhaseRules {
     public static double requiredFraction(int phase) {
         return switch (phase) {
             case LESSER -> 0.10;
-            case HALF -> 0.15;
-            case FULL -> 0.35;
+            case HALF -> 0.30;
+            case FULL -> 0.50;
             case EXTREME -> 0.60;
             default -> 0.0;
         };
+    }
+
+    /** 6.29.0: seconds a phase entered at the least allowed bar can be fed before the floor ends it (was ~8 s for the Half Equip, which read as "it ends after a few seconds"). */
+    public static double sustainSeconds(int phase) {
+        double up = upkeepFraction(phase);
+        return up <= 0 ? Double.POSITIVE_INFINITY : (requiredFraction(phase) - entryFraction(phase) - FLOOR) / up;
     }
 
     /** The share of the pool a pool must never be drained below by upkeep (below it the phase ends: the Djinn cannot be fed). */

@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.29.0: Djinn Equip no longer ends after a few seconds; Teacher icons
+FIXED: a Half Equip or Full Equip ended within seconds. Causes found by reading the code (not reproduced in a game): (1) the Magoi bar needed to start was only 15% (Half) / 35% (Full), which after the entry price leaves about 8 s before the floor ends it; the start bars are now 30% / 50% (about 38 s of upkeep at the least; a test guards it); (2) one missed vessel check ended the Equip at once ("Your vessel left you"), so dragging the vessel on the cursor or a Curios resync killed it; it now needs 6 missed seconds in a row, warns you in gold meanwhile, and a vessel on the mouse cursor counts as on you.
+REPLACED: Teacher Unique and Ultimate skill icons (64 px, from the owner's Teacher_Pixels zip). KEPT: everything else; the skill-icon generator from the zip was not installed (a skill-icon skill already exists).
+COST: no new packets, entities or per-tick scans (one counter per bearer, one cursor read per second while an Equip runs).
+TESTS: DjinnPhaseRulesTest (+1, passes locally). CAVEATS: not seen in a game; if it still ends early, the chat line on the end names the reason (starved / vessel left / assimilation).
+
 ## 6.28.1: admin tool compile fix
 FIXED: 6.28.0 did not compile (`keySet()` is not on the skill registry; the tool now lists it with `getIds()`). Everything of 6.28.0 is in this release: /skilltest, the nusmpAdminSkillTest game rule, the three wiki chapters, the Shinso System flicker fix.
 

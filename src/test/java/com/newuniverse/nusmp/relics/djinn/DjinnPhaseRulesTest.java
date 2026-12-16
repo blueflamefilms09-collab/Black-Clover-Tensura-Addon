@@ -179,4 +179,10 @@ class DjinnPhaseRulesTest {
         assertTrue(EXTREME_COOLDOWN > LOCKOUT_MAX);
         assertTrue(MASO_ATTACK <= 6 && MASO_SPEED <= 0.35, "big, not unbounded");
     }
+
+    @org.junit.jupiter.api.Test
+    void aPhaseEnteredAtTheLeastBarLastsLongEnough() {
+        assertTrue(sustainSeconds(HALF) >= 30, "half equip " + sustainSeconds(HALF));
+        assertTrue(sustainSeconds(FULL) >= 30, "full equip " + sustainSeconds(FULL));
+    }
 }
