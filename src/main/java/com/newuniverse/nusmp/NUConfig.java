@@ -121,7 +121,7 @@ public final class NUConfig {
     public static final ModConfigSpec.BooleanValue VELDANAVA_CARD_GATE;
     public static final ModConfigSpec.IntValue VELDANAVA_CARD_XP;                                                      // 5.23.0: the five Veldanava skill cards
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
-    public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE;
+    public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
     // Summoner rework (docs/summoner_rework.md): Allen's Hawk Eye, Spirit Card, Strengthening and Synthesis folded into the Summoner
     public static final ModConfigSpec.BooleanValue SUMMONER_REWORK;
@@ -359,6 +359,7 @@ public final class NUConfig {
                 .define("flatCosts", false);
         UC_CLASS_MASTERY = b.comment("A classified Ultimate takes its class's maxMastery points to master (existing mastery is moved at the same fraction at login). false = Tensura's own Ultimate mastery.").define("classMastery", true);
         UC_MASTERED_TIER = b.comment("A mastered classified Ultimate reads the ULTIMATE_MASTERED tier (its mastered numbers and the x1.2 mastery bonus). false = the old tier (always ULTIMATE).").define("masteredTier", true);
+        SUMMONER_GOD_CLASS = b.comment("6.75.0: Summoner of Beginnings is a GOD class Ultimate (x12 EP growth, 5 % per 4,000 magicule price, 50,000 mastery; earned mastery is moved at the same fraction at login). false = the old KING class.").define("summonerGodClass", true);
         UC_MILESTONES = b.comment("Mastery milestones of a classified Ultimate: 25 % range x1.2, 50 % second effect, 75 % cost x0.8 and cooldown x0.75, 100 % mastered; each announced once. false = none.").define("milestones", true);
         UC_CLASS_DAMAGE = b.comment("A classified hit scales with the class-capped EP scaling times the late-game factor, at most epCap x lateGameShare (BalanceLaw.damage with a class). false = the unclassified scaling.").define("classDamage", true);
         UC_LATE_SHARE = b.comment("Combined cap of a classified hit: epScale(class) x late-game factor is at most epCap x this (3 = x24 Lord, x30 King, x36 God / Dragon; the unclassified top is x72).")
@@ -432,6 +433,7 @@ public final class NUConfig {
     public static boolean ucFlatCosts() { return live(UC_FLAT_COSTS); }
     public static boolean ucClassMastery() { return live(UC_CLASS_MASTERY); }
     public static boolean ucMasteredTier() { return live(UC_MASTERED_TIER); }
+    public static boolean summonerGodClass() { return live(SUMMONER_GOD_CLASS); }
     public static boolean ucMilestones() { return live(UC_MILESTONES); }
     public static boolean ucClassDamage() { return live(UC_CLASS_DAMAGE); }
     public static double ucLateShare() { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampLateShare(live(UC_LATE_SHARE)); }

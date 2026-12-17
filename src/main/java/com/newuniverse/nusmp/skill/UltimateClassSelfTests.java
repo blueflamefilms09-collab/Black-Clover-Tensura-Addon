@@ -52,7 +52,7 @@ public final class UltimateClassSelfTests {
         want.put(NUSkills.ALL_FICTION, UltimateClass.GOD);
         want.put(NUSkills.GATE_OF_BABYLON, UltimateClass.KING);
         want.put(NUSkills.HELL_CONQUEROR, UltimateClass.KING);
-        want.put(NUSkills.LORD_OF_SUMMONS, UltimateClass.KING);
+        want.put(NUSkills.LORD_OF_SUMMONS, NUConfig.summonerGodClass() ? UltimateClass.GOD : UltimateClass.KING);
         want.put(NUSkills.ADOLLA_BURST, UltimateClass.LORD);
         want.put(NUSkills.HEROS_ARGONAUT, UltimateClass.LORD);
         want.put(NUSkills.IMMORTAL_WILL, UltimateClass.LORD);

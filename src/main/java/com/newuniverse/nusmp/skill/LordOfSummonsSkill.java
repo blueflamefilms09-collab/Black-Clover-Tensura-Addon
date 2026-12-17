@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.skill;
 
+import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import com.newuniverse.nusmp.skill.rules.SummonRules.Card;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
@@ -22,7 +23,7 @@ public class LordOfSummonsSkill extends SummonerSkill {
             "Ultimate. Evolved from Summoner (formerly the Lord of Summons). Every card and every gift of Allen's class is open: twice the summons and far stronger cards, Beast Card calls three wolves, Stone Card is a colossus, Legion calls a pack of five and the Wraith Card a swarm of flying spirits, with the Bird Card's sight, the Spirit Card's healing, Strengthening, Synthesis up to rank three and the full stat reflection.");
 
     public LordOfSummonsSkill() { super(SkillType.ULTIMATE, LORD_TEXT, true); }
-    @Override public UltimateClass ultimateClass() { return UltimateClass.KING; }      // docs/ultimate_classes.md
+    @Override public UltimateClass ultimateClass() { return NUConfig.summonerGodClass() ? UltimateClass.GOD : UltimateClass.KING; }      // docs/ultimate_classes.md
 
     @Override
     public String getModeId(ManasSkillInstance instance, int mode) {

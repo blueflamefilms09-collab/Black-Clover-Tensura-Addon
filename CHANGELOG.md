@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.75.0: Summoner power rules and God grade
+
+NEW (from the owner's other session's Summoner pack, file 3): `skill/rules/SummonerPowerRules` (pure maths: raw hit by rank H..S, command x1.5/2/3, first 6 followers full damage then 35 %, health with 1,024 cap and the rest as damage reduction up to 80 %, card slots 10..90, blessings, God steps 0..4, pierce, Divine Verdict, Crushing Presence share, Spirit Power bar) plus `SummonerPowerRulesTest`.
+REPLACED: Summoner of Beginnings (`lord_of_summons`) is now a GOD class Ultimate (EP growth x12, price 5 % per 4,000 magicules, mastery 50,000). Earned mastery moves at the same fraction at login (`NUSkill.restamp`), so nobody loses progress. Server setting `ultimateClasses.summonerGodClass` (default true); false restores KING.
+KEPT: every mode, card, id and save. The rules are NOT yet connected to the followers' hits or health (pack steps 3-5), so creature damage is unchanged for now; only the class numbers change.
+COST: none per tick (one config read in `ultimateClass()`).
+TESTS: `SummonerPowerRulesTest` (5, pass locally), source-scan and self-test updated to GOD; CI runs the rest. Admin: `/skilltest` covers the skill; setting above.
+NOT DONE: wiring into `SummonBeast`, God arts and steps in play, grimoire screen, Hell Mode, models.
+
 ## 6.74.0: ART-2 merged: tail sway, spinning weapon parts, Veilbow draw stages
 
 NEW (owner yes): from lane ART-2, tail sway for the Winterfang and Fenrir followers (`GachaTailSway`, a client-side pose, tested by `GachaTailSwayTest`), spinning parts of the Emberwake Staff and the Starless Orrery, and the Veilbow draw stages (pull 1-3 meshes). Refreshed grip golden and the Blender export script from the lane.

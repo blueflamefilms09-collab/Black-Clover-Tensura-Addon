@@ -26,7 +26,7 @@ costPercent of max magicule", and every cast keeps its own flat price as the flo
 | Class | Skills (class file) |
 |---|---|
 | GOD | The Almighty `TheAlmightySkill`, The Visionary `TheVisionarySkill`, All Fiction `AllFictionSkill`, The System Lady `SystemLadySkill` (6.25.0, was LORD) |
-| KING | Gate of Babylon `GateOfBabylonSkill`, Hell Conqueror `HellConquerorSkill`, Lord of Summons `LordOfSummonsSkill` |
+| KING | Gate of Babylon `GateOfBabylonSkill`, Hell Conqueror `HellConquerorSkill` |
 | LORD | Adolla Burst `AdollaBurstSkill`, Hero's Argonaut `HerosArgonautSkill`, Immortal Will `ImmortalWillSkill`, Ki `KiSkill`, Nen `NenSkill`, Shishou `ShishouUltimateSkill`, Lord of Gluttonous Greed `LordOfGluttonousGreedSkill` (not in the guide's table: Lord by its name and kit), the five Berserk weapon skills `SinWeaponSkill` (Lord of Slothful Weight, Lord of Green-Eyed Envy, Lord of Empty Vanity, Lord of the Twin Rings, Seifort's Holy Judgement: one class, set up like Greed's), the 15 Dragon Ball Ultimates `DbSkill` and the 27 Beast Will Ultimates `BeastSkill` (their Unique halves stay unclassified) |
 | DRAGON | none yet. Candidate for the owner: the Dragon Sovereign Beast Ultimate (`bw_dragon`), kept LORD with the other Beast Ultimates as the guide's table says |
 | not an NUSkill, recorded only | the Veldanava Ultimates (`entity/veldanava/skills/VeldanavaSkillBase`, guide: GOD), Nullification, Kotodama (a GrimoireBook): they extend Tensura's `Skill` / `GrimoireBook`, so they keep their own costs and mastery |
@@ -141,3 +141,5 @@ so the attunement factors stay as they are. Noted in docs/attunement.md; no code
 - Creative players now pay nothing for these skills (Tensura's rule) and get no refunds.
 - The KING and GOD mastery raise (x2.5 / x5) slows mastering those skills to match; already mastered skills stay mastered.
 - Class damage is wired in `BalanceLaw` but not yet called (see Damage above); `killBelow` / `shredBelow` and the range / second-effect hooks are data and hooks only.
+
+6.75.0: Summoner of Beginnings (`LordOfSummonsSkill`) is a GOD class Ultimate (was KING); server setting `ultimateClasses.summonerGodClass = false` restores KING. Earned mastery moves at the same fraction at login (`NUSkill.restamp`).
