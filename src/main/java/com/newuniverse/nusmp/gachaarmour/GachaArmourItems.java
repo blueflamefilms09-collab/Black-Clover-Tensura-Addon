@@ -43,14 +43,16 @@ public final class GachaArmourItems {
     /** A set: the follower card id (its armour geo), the set id (the chest piece's registry path), defence points (helmet..boots), toughness, knockback resistance, enchantability, tooltip colour. */
     public record SetDef(String npc, String set, int[] points, float toughness, float knockback, int enchant, ChatFormatting colour) {}
 
+    // Balance review (docs/owner/art/gacha_gear_balance.md): light sets 16-17 points, medium 20, heavy 22; none above the Boss Core Aegis (24) or Lucifero's armour (21 with 3.5 toughness)
+    // except the heavy Bastion Plate, which stays under the Aegis; the sets cost netherite, so the light ones are not worse than the trophy-only Trophy Plate (16).
     public static final List<SetDef> SETS = List.of(
-            new SetDef("ember_archmage", "cinder_regalia", new int[]{2, 6, 5, 2}, 1.5f, 0f, 30, ChatFormatting.GOLD),
-            new SetDef("winterfang", "frost_hunter", new int[]{3, 7, 6, 3}, 2.0f, 0f, 25, ChatFormatting.AQUA),
-            new SetDef("hollow_star", "starweaver_vestments", new int[]{2, 6, 5, 2}, 1.5f, 0f, 30, ChatFormatting.LIGHT_PURPLE),
-            new SetDef("last_bulwark", "bastion_plate", new int[]{4, 9, 7, 4}, 4.0f, 0.1f, 15, ChatFormatting.YELLOW),
+            new SetDef("ember_archmage", "cinder_regalia", new int[]{3, 7, 5, 2}, 2.0f, 0f, 30, ChatFormatting.GOLD),
+            new SetDef("winterfang", "frost_hunter", new int[]{3, 8, 6, 3}, 2.5f, 0f, 25, ChatFormatting.AQUA),
+            new SetDef("hollow_star", "starweaver_vestments", new int[]{3, 7, 5, 2}, 2.0f, 0f, 30, ChatFormatting.LIGHT_PURPLE),
+            new SetDef("last_bulwark", "bastion_plate", new int[]{4, 8, 7, 3}, 3.5f, 0.1f, 15, ChatFormatting.YELLOW),
             new SetDef("crimson_sovereign", "crimson_king", new int[]{3, 8, 6, 3}, 3.0f, 0.05f, 25, ChatFormatting.RED),
-            new SetDef("veil_empress", "imperial_veil", new int[]{2, 6, 5, 2}, 1.5f, 0f, 30, ChatFormatting.LIGHT_PURPLE),
-            new SetDef("fenrir", "fenrir_bindings", new int[]{2, 5, 4, 2}, 1.0f, 0f, 20, ChatFormatting.AQUA));
+            new SetDef("veil_empress", "imperial_veil", new int[]{3, 7, 5, 2}, 2.0f, 0f, 30, ChatFormatting.LIGHT_PURPLE),
+            new SetDef("fenrir", "fenrir_bindings", new int[]{3, 6, 5, 2}, 1.5f, 0f, 20, ChatFormatting.AQUA));
 
     private static final ArmorItem.Type[] TYPES = {ArmorItem.Type.HELMET, ArmorItem.Type.CHESTPLATE, ArmorItem.Type.LEGGINGS, ArmorItem.Type.BOOTS};
     private static final Map<String, DeferredItem<GearItem>> GEAR = new LinkedHashMap<>();

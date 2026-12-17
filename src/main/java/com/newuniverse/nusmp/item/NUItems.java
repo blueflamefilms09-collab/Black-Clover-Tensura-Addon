@@ -107,7 +107,7 @@ public final class NUItems {
     public static final DeferredItem<GachaWeaponItem> SANGUINE_REGALIA = ITEMS.register("sanguine_regalia", () -> new GachaWeaponItem("sanguine_regalia", 11.0, -2.4f, net.minecraft.ChatFormatting.RED));
     public static final DeferredItem<GachaWeaponItem> BROKENBOND = ITEMS.register("brokenbond", () -> new GachaWeaponItem("brokenbond", 10.0, -2.6f, net.minecraft.ChatFormatting.AQUA));
     public static final DeferredItem<GachaBowItem> VEILBOW = ITEMS.register("veilbow", () -> new GachaBowItem(new Item.Properties().durability(900).rarity(net.minecraft.world.item.Rarity.EPIC)));
-    public static final DeferredItem<GachaShieldItem> BASTION_AEGIS = ITEMS.register("bastion_aegis", () -> new GachaShieldItem(new Item.Properties().durability(1200).rarity(net.minecraft.world.item.Rarity.EPIC)));
+    public static final DeferredItem<GachaShieldItem> BASTION_AEGIS = ITEMS.register("bastion_aegis", () -> new GachaShieldItem(new Item.Properties().durability(800).rarity(net.minecraft.world.item.Rarity.EPIC)));
     // 6.55.0 (ART-1): the ten Blender weapons of the eight NPC designs (docs/owner/art/npc_designs/item_models)
     public static final DeferredItem<GachaWeaponItem> CAIRNBREAKER_MAUL = ITEMS.register("cairnbreaker_maul", () -> new GachaWeaponItem("cairnbreaker_maul", 11.0, -3.1f, net.minecraft.ChatFormatting.GRAY));
     public static final DeferredItem<GachaShieldItem> MONOLITH_SHIELD = ITEMS.register("monolith_shield", () -> new GachaShieldItem(new Item.Properties().durability(1400).rarity(net.minecraft.world.item.Rarity.EPIC), "monolith_shield"));
