@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.65.0: Wizard King is an Ultimate; the Lady reacts to big awakenings
+
+- CHANGED (owner): the Wizard King skill is now an Ultimate (was Unique); same id and abilities, so held skills keep working.
+- NEW: Shishou's Lady has her own over-the-top lines for becoming Wizard King, a True Hero, a True Demon Lord, and any other awakening skill (the OP list: Shishou, Shinso System, System Lady, Unlimited Gacha and Unbound, Mangekyo Sharingan). The ordinary "Noted: <skill>" line stays for normal skills. One line per event, no pause logic, one Tensura read every 5 seconds.
+- NOT DONE: custom awakenings beyond those listed; tell me which ones to add.
+
 ## 6.64.1: build fix
 
 - FIXED: a duplicate variable name in the Consolidation chat offer (6.62.0) broke the compile; 6.62.0 and 6.63.0 had no jar. 6.64.1 carries all of 6.60.0 to 6.64.0.

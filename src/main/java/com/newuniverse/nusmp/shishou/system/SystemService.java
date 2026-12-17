@@ -456,12 +456,29 @@ public final class SystemService {
         java.util.Set<net.minecraft.resources.ResourceLocation> before = KNOWN.put(p.getUUID(), have);
         if (before == null) { LadyTalk.say(p, LadyTalk.Cat.GREETING, now); return; }
         for (net.minecraft.resources.ResourceLocation id : have) {
-            if (!before.contains(id) && !id.getPath().equals("shinso_system") && !id.getPath().equals("system_lady")) { LadyTalk.say(p, LadyTalk.Cat.SKILL_NEW, now, id.getPath().replace('_', ' ')); break; }
+            if (!before.contains(id) && !id.getPath().equals("shinso_system") && !id.getPath().equals("system_lady")) {
+                String path = id.getPath();
+                if (path.equals("wizard_king")) LadyTalk.special(p, "wizard_king", null);                                               // 6.65.0 (owner): big moments get big lines
+                else if (com.newuniverse.nusmp.skill.OpSkills.isOp(path)) LadyTalk.special(p, "awakening", path.replace('_', ' '));
+                else LadyTalk.say(p, LadyTalk.Cat.SKILL_NEW, now, path.replace('_', ' '));
+                break;
+            }
         }
+        try {                                                                                                                     // True Hero / True Demon Lord: one line when it happens
+            var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
+            if (ex != null) {
+                int bits = (ex.isTrueHero() ? 1 : 0) | (ex.isTrueDemonLord() ? 2 : 0);
+                Integer prev = AWAKE.put(p.getUUID(), bits);
+                if (prev != null) { if ((bits & 1) != 0 && (prev & 1) == 0) LadyTalk.special(p, "hero", null); if ((bits & 2) != 0 && (prev & 2) == 0) LadyTalk.special(p, "demon_lord", null); }
+            }
+        } catch (RuntimeException | LinkageError ignored) { /* no Tensura storage yet */ }
         if (p.getHealth() < p.getMaxHealth() * 0.25f) LadyTalk.say(p, LadyTalk.Cat.LOW_HEALTH, now);
     }
 
+    private static final Map<UUID, Integer> AWAKE = new HashMap<>();
+
     public static void onLogout(UUID id) {
+        AWAKE.remove(id);
         LAST_ACT.remove(id);
         SCENES.remove(id);
         SystemLadyService.forget(id);

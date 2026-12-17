@@ -59,6 +59,26 @@ public final class LadyTalk {
         return true;
     }
 
+    private static final java.util.Map<String, String[]> BIG = java.util.Map.of(
+            "wizard_king", new String[] {"Wizard King. The whole kingdom now answers to one name, and it is yours. I have been recording this since the first spell. Do not let it go to your head. Too late, I can tell.",
+                    "A crown, a cape, and an entire country's magic behind you. Wizard King. I will allow you exactly one dramatic pose.", "So the one who never gave up is the Wizard King now. I am... not crying. I have no eyes."},
+            "hero", new String[] {"A TRUE HERO. The world itself chose you. Every monster within a hundred kilometres just felt that. I am recalculating every danger rating in existence.",
+                    "Hero. Not a title, a verdict. The sky just agreed with you, and I do not say that lightly."},
+            "demon_lord", new String[] {"DEMON LORD. The seed has bloomed. Kingdoms will fear the sound of your name now. Shall I start the list of who needs to be afraid first?",
+                    "A true Demon Lord. Authority, a domain, a name that makes the world flinch. I have waited to say that. Do try to be a kind one."},
+            "awakening", new String[] {"%s. That is not a skill, that is a change in what you are. I felt it from the inside. Do remember who found you first.",
+                    "%s. The world just rewrote itself around you. I would like a moment. I will not get one."});
+
+    /** A big moment (Wizard King, True Hero, True Demon Lord, any other awakening): an over-the-top line, always sent (no pause). */
+    public static boolean special(ServerPlayer p, String kind, String arg) {
+        String[] b = BIG.get(kind);
+        if (p == null || b == null) return false;
+        String line = b[(int) Math.floorMod(p.level().getGameTime() / 7L + p.getId(), (long) b.length)];
+        if (line.contains("%s")) line = String.format(line, arg == null ? "that" : arg);
+        p.sendSystemMessage(Component.literal("《" + line + "》").withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
+        return true;
+    }
+
     public static boolean say(ServerPlayer p, Cat c, long now) { return say(p, c, now, null); }
 
     public static void forget(UUID id) { LAST.remove(id); }

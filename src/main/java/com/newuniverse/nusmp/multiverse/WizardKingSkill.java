@@ -36,7 +36,8 @@ public class WizardKingSkill extends Skill {
     private static final int[] COOLDOWN_SECONDS = {20, 90, 15, 60, 300};
     private static final int GOLD = 0xFFFFD86B;
 
-    public WizardKingSkill() { super(SkillType.UNIQUE); }
+    /** 6.65.0 (owner): the Wizard King is an Ultimate, not a Unique. */
+    public WizardKingSkill() { super(SkillType.ULTIMATE); }
 
     @Override public ResourceLocation getSkillIcon() { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/grimoire/storm.png"); }
     @Override public int getModes(ManasSkillInstance i) { return NAMES.length; }
