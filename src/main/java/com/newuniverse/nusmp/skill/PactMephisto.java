@@ -22,7 +22,7 @@ public final class PactMephisto {
     /** Powers of Mephisto that are implemented and therefore listed. */
     public static boolean built(PactPower p) {
         if (!p.ultimateOnly) return true;
-        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, COURT, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
+        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, MARIONETTE, COURT, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
     }
 
     /** Fifth One Free: a passive Mephisto always has. */
@@ -152,6 +152,12 @@ public final class PactMephisto {
                 p.getAbilities().mayfly = on || p.isCreative() || p.isSpectator();
                 if (!on) p.getAbilities().flying = p.getAbilities().flying && (p.isCreative() || p.isSpectator());
                 p.onUpdateAbilities();
+                return true;
+            }
+            case MARIONETTE -> {
+                var foe = PactFight.aimed(p, 24);
+                if (foe == null || PactFight.STRINGS.size() >= 64) return false;
+                PactFight.STRINGS.put(foe.getUUID(), new Object[]{p.getUUID(), now + (com.newuniverse.nusmp.balance.BalanceLaw.isBoss(foe) ? 20L : 100L)});
                 return true;
             }
             case COURT -> { PactFight.COURTS.put(p.getUUID(), new double[]{now + 400, p.getX(), p.getY(), p.getZ()}); p.displayClientMessage(SkillMsg.t("pact.court", "The Court is in session: every blow in 24 blocks also hurts the one who strikes."), true); return true; }

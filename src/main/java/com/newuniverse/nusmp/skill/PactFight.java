@@ -63,6 +63,8 @@ public final class PactFight {
     static final Map<UUID, long[]> INSURED = new HashMap<>();
     /** The Court: owner -> {until tick, x, y, z}. One per owner, at most the number of online Mephisto users. */
     static final Map<UUID, double[]> COURTS = new HashMap<>();
+    /** Marionette: foe -> {caster least bits unused, until tick}; value holds the caster's UUID and the end tick. */
+    static final Map<UUID, Object[]> STRINGS = new HashMap<>();
     private static final ThreadLocal<Boolean> PAYING = new ThreadLocal<>();
 
     static State STATES_GET(ServerPlayer p) { return STATES.get(p.getUUID()); }
@@ -72,7 +74,7 @@ public final class PactFight {
     static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
     /** Logout, death, dimension change: forget everything of this player. */
-    public static void forget(UUID id) { STATES.remove(id); COURTS.remove(id); }
+    public static void forget(UUID id) { STATES.remove(id); COURTS.remove(id); STRINGS.values().removeIf(o -> id.equals(o[0])); }
 
     public static void forget(ServerPlayer p) { STATES.remove(p.getUUID()); PactMephisto.forget(p); }
 
@@ -368,6 +370,21 @@ public final class PactFight {
     }
 
     // ------------------------------------------------------------------ the tick (every 10 ticks, returns at once when idle)
+
+    /** Every tick, but only while a Marionette runs: the foe moves as the caster moves. Returns at once otherwise. */
+    public static void fast(MinecraftServer server) {
+        if (STRINGS.isEmpty()) return;
+        for (var it = STRINGS.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            ServerPlayer c = server.getPlayerList().getPlayer((UUID) en.getValue()[0]);
+            if (c == null || !c.isAlive() || c.level().getGameTime() >= (long) en.getValue()[1]) { it.remove(); continue; }
+            var foe = c.serverLevel().getEntity(en.getKey());
+            if (!(foe instanceof LivingEntity f) || !f.isAlive()) { it.remove(); continue; }
+            Vec3 v = c.getDeltaMovement();
+            f.setDeltaMovement(v.x * 1.5, Math.max(f.getDeltaMovement().y, v.y), v.z * 1.5);
+            f.hurtMarked = true;
+        }
+    }
 
     public static void tick(MinecraftServer server) {
         long ticks = server.getTickCount();

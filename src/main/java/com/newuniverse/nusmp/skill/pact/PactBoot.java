@@ -57,6 +57,7 @@ public final class PactBoot {
     /** Every 100 ticks, once for the whole server: time limits, the grace time of a fault, modifiers, debts. Reads only OPEN and RUNNING deals. */
     private static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
+        com.newuniverse.nusmp.skill.PactFight.fast(server);
         if (server.getTickCount() % 10 == 3) com.newuniverse.nusmp.skill.PactFight.tick(server);
         if (server.getTickCount() % 100 != 7) return;
         try { PactService.sweep(server); } catch (RuntimeException ex) { /* one bad deal must never stop the server tick */ }

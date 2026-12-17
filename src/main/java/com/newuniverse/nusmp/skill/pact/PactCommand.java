@@ -28,6 +28,9 @@ public final class PactCommand {
     public static LiteralArgumentBuilder<CommandSourceStack> node() {
         return Commands.literal("pact")
                 .then(Commands.literal("offers").then(Commands.literal("off").executes(c -> offers(c.getSource(), true))).then(Commands.literal("on").executes(c -> offers(c.getSource(), false))))
+                .then(Commands.literal("wager").then(Commands.argument("game", StringArgumentType.word())
+                        .suggests((c, b) -> { b.suggest("coin"); b.suggest("dice"); b.suggest("high"); return b.buildFuture(); })
+                        .then(Commands.argument("stake", DoubleArgumentType.doubleArg(1000, 1e12)).executes(c -> wager(c.getSource(), StringArgumentType.getString(c, "game"), DoubleArgumentType.getDouble(c, "stake"))))))
                 .then(Commands.literal("block").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                     ServerPlayer me = c.getSource().getPlayerOrException(), other = EntityArgument.getPlayer(c, "player");
                     PactStore st = PactStore.get(me.getServer());
@@ -81,6 +84,28 @@ public final class PactCommand {
                     return msg(c.getSource(), p.getGameProfile().getName() + ": power from deals " + Math.round(PactService.dealPower(st, p.getUUID())) + " %, kept " + st.player(p.getUUID()).kept + ", broken " + st.player(p.getUUID()).broken
                             + ", debt " + Math.round(PactDebts.owed(st, p.getUUID())) + " points");
                 })));
+    }
+
+    /** The Wager Table of Mephisto: stake magicule against the house. The server rolls, the chance and pay are written in {@link PactRules}. At most pactWagerDaily bets a day, a stake of at most a tenth of the maximum. */
+    private static int wager(CommandSourceStack s, String game, double stake) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
+        ServerPlayer p = s.getPlayerOrException();
+        if (!PactConfig.wager() || !PactService.isUltimate(p)) return msg(s, "Only Mephisto may use the Wager Table, and only while pactWager is on.");
+        PactRules.Game g = switch (game) { case "coin" -> PactRules.COIN; case "dice" -> PactRules.DICE; case "high" -> PactRules.HIGH; default -> null; };
+        if (g == null) return msg(s, "Games: coin (50 %, pays 1.95), dice (16.7 %, pays 5.8), high = two dice over seven (41.7 %, pays 2.3).");
+        var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
+        double max = io.github.manasmods.tensura.util.EnergyHelper.getMaxMagicule(p);
+        if (ex == null || stake > max * 0.1 || stake > ex.getMagicule()) return msg(s, "Your stake is more than a tenth of your maximum or more than you have.");
+        PactStore st = PactStore.get(s.getServer());
+        PactStore.Player d = st.player(p.getUUID());
+        long day = System.currentTimeMillis() / 86_400_000L;
+        if (d.wagerDay != day) { d.wagerDay = day; d.wagerCount = 0; }
+        if (d.wagerCount >= PactConfig.wagerDaily()) return msg(s, "That is the daily limit of bets.");
+        d.wagerCount++; st.setDirty();
+        int roll = p.getRandom().nextInt(g.outcomes());                                          // the server rolls, never the client
+        double back = PactRules.pay(g, roll, stake);
+        ex.setMagicule(Math.max(0.0, Math.min(max, ex.getMagicule() - stake + back)));
+        PactVoice.say(p, back > 0 ? "win" : "lose");
+        return msg(s, (back > 0 ? "You win " + Math.round(back - stake) + " magicule." : "You lose " + Math.round(stake) + " magicule.") + " (" + d.wagerCount + "/" + PactConfig.wagerDaily() + " today)");
     }
 
     private static int offers(CommandSourceStack s, boolean off) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

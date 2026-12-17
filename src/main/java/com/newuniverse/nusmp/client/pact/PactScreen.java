@@ -169,8 +169,8 @@ public class PactScreen extends Screen {
             String n = modes[i][0] + (skin.ultimate() && i < 4 ? "_mephisto" : "");
             ResourceLocation icon = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/silver_tongue/" + n + ".png");
             boolean hot = over(x - 15, y - 15, 30, 30);
-            g.blit(icon, x - 15, y - 15 - (hot ? 1 : 0), 30, 30, 0f, (float) (f * 64), 64, 64, 64, 64 * PactArt.FRAMES);
-            PactArt.centered(g, font, modes[i][1], x, y + 17, ink(), skin.ultimate());
+            g.blit(PactArt.smooth(icon), x - 15, y - 15 - (hot ? 1 : 0), 30, 30, 0f, (float) (f * 64), 64, 64, 64, 64 * PactArt.FRAMES);
+            PactArt.small(g, font, modes[i][1], x, y + 17, 0.7f, ink());
             hit(x - 18, y - 16, 36, 46, acts[i]);
         }
         PactArt.sunk(g, skin, 50, 143, PactArt.W - 50, 191);
