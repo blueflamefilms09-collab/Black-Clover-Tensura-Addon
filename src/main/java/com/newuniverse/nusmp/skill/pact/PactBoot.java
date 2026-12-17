@@ -44,7 +44,7 @@ public final class PactBoot {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) PactService.onLogin(p); });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) PactService.onLogin(p); });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) PactService.onLogin(p); });
-        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { PactVoice.forget(e.getEntity().getUUID()); PactDebts.forget(e.getEntity().getUUID()); });
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { PactVoice.forget(e.getEntity().getUUID()); PactDebts.forget(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer sp) com.newuniverse.nusmp.skill.PactFight.forget(sp); });
         NeoForge.EVENT_BUS.addListener(PactBoot::onServerTick);
         NeoForge.EVENT_BUS.addListener(PactBoot::onDamage);
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(PactCommand.node()));
@@ -57,12 +57,15 @@ public final class PactBoot {
     /** Every 100 ticks, once for the whole server: time limits, the grace time of a fault, modifiers, debts. Reads only OPEN and RUNNING deals. */
     private static void onServerTick(ServerTickEvent.Post e) {
         MinecraftServer server = e.getServer();
+        if (server.getTickCount() % 10 == 3) com.newuniverse.nusmp.skill.PactFight.tick(server);
         if (server.getTickCount() % 100 != 7) return;
         try { PactService.sweep(server); } catch (RuntimeException ex) { /* one bad deal must never stop the server tick */ }
     }
 
     /** No violence in a deal: the two partners cannot hurt each other at all while a running deal says so. Looked at only for a blow from one player to another. */
     private static void onDamage(LivingIncomingDamageEvent e) {
+        com.newuniverse.nusmp.skill.PactFight.onIncoming(e);
+        if (e.isCanceled()) return;
         if (!(e.getEntity() instanceof ServerPlayer victim) || !(e.getSource().getEntity() instanceof ServerPlayer attacker) || victim == attacker) return;
         MinecraftServer server = victim.getServer();
         if (server == null || !PactConfig.enabled()) return;

@@ -475,7 +475,25 @@ public final class PactService {
         }
         for (UUID u : parties) reconcile(online(server, u), st);
         PactDebts.sweep(server, st);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) evolve(p);
         if (now - lastPrune > 3600_000L) { lastPrune = now; prune(st, now); }
+    }
+
+    /** Silver Tongue mastered and 1,000,000 max magicule: Mephisto (deals, storage, debts and the rest are keyed by UUID and come along). */
+    static void evolve(ServerPlayer p) {
+        try {
+            Skills sk = SkillAPI.getSkillsFrom(p);
+            Optional<ManasSkillInstance> st = sk.getSkill(NUSkills.SILVER_TONGUE.get().getRegistryName());
+            if (st.isEmpty() || sk.getSkill(NUSkills.MEPHISTO.get().getRegistryName()).isPresent() || !st.get().isMastered(p)) return;
+            double max;
+            try { max = EnergyHelper.getMaxMagicule(p); } catch (RuntimeException | LinkageError e) { return; }
+            if (max < 1_000_000.0) return;
+            ManasSkillInstance m = NUSkills.MEPHISTO.get().createDefaultInstance();
+            m.getOrCreateTag().merge(st.get().getOrCreateTag().copy());
+            if (!sk.learnSkill(m, SkillMsg.t("pact.evolved", "Silver Tongue has become Mephisto, Maestro of Bargains.").withStyle(ChatFormatting.GOLD))) return;
+            sk.forgetSkill(NUSkills.SILVER_TONGUE.get().getRegistryName());
+            PactVoice.say(p, "evolve");
+        } catch (RuntimeException ignored) { /* checked again in 5 seconds */ }
     }
 
     /** Finished deals older than 30 days are forgotten (the counters stay). */
