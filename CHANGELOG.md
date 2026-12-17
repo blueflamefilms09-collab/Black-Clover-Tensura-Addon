@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.84.1: fix the world not loading (server config crash)
+
+- **FIXED:** the world would not open: loading `anime_multiverse-server.toml` threw a NullPointerException because two Summoner settings (`summonerScreen`, `summonerBookVisible`) used `defineInList`. They are now plain string settings with the same defaults; the code already treats any other text as the default behaviour. New test `NoDefineInListTest` blocks `defineInList` everywhere.
+- **KEPT:** everything else from 6.84.0.
+- **COST:** none (config loading only).
+- **NOT DONE:** not run in a game. If the world still will not load, send the new crash report.
+
 ## 6.84.0: Summoner party skills, Blank Card, Astrel + Silver Tongue deals (first steps)
 
 NEW (SUMMONER lane): all 30 party skills (11 heroes, Extra to Unique to Ultimate, Hell Mode only), the Blank Card (boss echoes, Rank A follower for 90 s, admin commands), the Astrel discovery (sleep under the open sky with a Rank A card of every type and echoes of five worlds), 3 party advancements + echo/Astrel advancements.
