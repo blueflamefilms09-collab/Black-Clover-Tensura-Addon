@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.80.0: Shinso / System rework (merged from the SHINSO-UI lane)
+
+NEW: the skill wheel skips locked skills (`wheelShowsOnlyUnlocked`); five new casts so all ten System skills are usable (Parallel Thought, Form Transformation, Doppelganger Creation, Skill Taker, High-Speed Thought; `/multiverse shishou system cast <id>`); one merged "Sword skills" tab of 45 filled slots (`systemMergedSkills`); a Stats page with the wielder and the sword; Evolve rebuilt as evolution lines (`systemEvolveLines`); a Library with an 8-book shelf, opening a book and studying it for bounded perks (`systemLibraryBooks`, `/multiverse shishou system library ...`); a sword AI that picks the highest-EP hostile (`swordAi`, a switch on the Casts page, `/multiverse shishou system switch sword_ai`); System Lady AI (`systemLadyAi`); the Casts rows aligned and the mouse sway back; 14 own cast effects with a new sprite sheet (bounded: 24 live, 20 quads); 6 advancements. Details: `docs/owner/handoff/shinso_ui.md`.
+REPLACED: the old Skills/Sword tabs, old Evolve tree and old Library cards stay available behind client settings.
+KEPT: everything else; the System Lady skin is a PREVIEW only (`docs/owner/handoff/shinso_ui_previews/`), not wired.
+COST: see the handoff doc (cast effects 24 live x 20 quads, one 25-byte packet).
+TESTS: the lane's 5 new test classes and the advancement layout test pass locally; CI runs the full sweep on this release.
+NOT DONE: nothing seen in a game; no screenshot of the new windows yet (rule 26); the 10 nodes are not separate skills for `/skilltest`; only the 14 casts got custom effects (the 29 sword abilities keep theirs); the advancement generator was not re-run (it also changes unrelated files).
+
 ## 6.79.0: top-tier Beast Wills are 1-of-1; followers fight by their class
 
 NEW: the four SS (legendary) Beast Wills (Dragon, Yamata no Orochi, Apophis, Typhon) have one holder in the whole world: a second player's core is refused ("taken"). The holder keeps it while seen within 14 real days (login / logout refresh it); after that it frees up. Cores of these wills can never be fed or absorbed for mastery (no whale absorb either). Admin: `/beastwill release <will>` frees one. Followers now fight by class: a tank stays within 10 blocks of you and answers whoever hit you, mages (15 blocks) and archers (13) keep their distance and back away when a foe gets close, healers stay back by you and only strike what reaches them, warriors charge. Same 3 cards of each class use the same rules.
