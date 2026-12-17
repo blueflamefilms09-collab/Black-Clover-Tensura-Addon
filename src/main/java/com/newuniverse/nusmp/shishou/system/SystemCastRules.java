@@ -93,8 +93,8 @@ public final class SystemCastRules {
     /** The "she may use this on her own" switches: one bit per cast (bit = cast ordinal), set = OFF. Default all on (mask 0). */
     public static boolean autoOff(long mask, int castIndex) { return castIndex >= 0 && castIndex < Cast.values().length && (mask >>> castIndex & 1L) != 0L; }
 
-    /** The three behaviour switches share the mask (bits 56 to 58, set = off): 0 her chatter, 1 Top Priority, 2 Forecast. */
-    public static final int SW_CHATTER = 0, SW_TOP_PRIORITY = 1, SW_FORECAST = 2, SW_COUNT = 3, SW_BASE = 56;
+    /** The behaviour switches share the mask (bits 56 to 59, set = off): 0 her chatter, 1 Top Priority, 2 Forecast, 3 the sword AI (lane shinso-ui). */
+    public static final int SW_CHATTER = 0, SW_TOP_PRIORITY = 1, SW_FORECAST = 2, SW_SWORD_AI = 3, SW_COUNT = 4, SW_BASE = 56;
     public static boolean switchOff(long mask, int sw) { return sw >= 0 && sw < SW_COUNT && (mask >>> (SW_BASE + sw) & 1L) != 0L; }
     public static long toggleSwitch(long mask, int sw) { return sw >= 0 && sw < SW_COUNT ? mask ^ (1L << (SW_BASE + sw)) : mask; }
 

@@ -36,7 +36,7 @@ public final class SystemCommand {
                         .then(Commands.literal("revoke").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, false)))))
                 .then(Commands.literal("auto").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b))
                         .then(Commands.literal("on").executes(c -> auto(c, true))).then(Commands.literal("off").executes(c -> auto(c, false)))))
-                .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast"}, b))
+                .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast", "sword_ai"}, b))
                         .then(Commands.literal("on").executes(c -> sw(c, true))).then(Commands.literal("off").executes(c -> sw(c, false)))))
                 .then(Commands.literal("cast").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b)).executes(SystemCommand::castNow)))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
@@ -101,7 +101,7 @@ public final class SystemCommand {
     private static int sw(CommandContext<CommandSourceStack> c, boolean on) {
         SystemState s = state(c);
         if (s == null) return fail(c, "No server.");
-        int i = switch (StringArgumentType.getString(c, "which")) { case "chatter" -> SystemCastRules.SW_CHATTER; case "top_priority" -> SystemCastRules.SW_TOP_PRIORITY; case "forecast" -> SystemCastRules.SW_FORECAST; default -> -1; };
+        int i = switch (StringArgumentType.getString(c, "which")) { case "chatter" -> SystemCastRules.SW_CHATTER; case "top_priority" -> SystemCastRules.SW_TOP_PRIORITY; case "forecast" -> SystemCastRules.SW_FORECAST; case "sword_ai" -> SystemCastRules.SW_SWORD_AI; default -> -1; };
         if (i < 0) return fail(c, "Unknown switch.");
         if (SystemCastRules.switchOff(s.castOff(), i) == !on) { done(c); return say(c, "Already " + (on ? "on" : "off") + "."); }
         s.setCastOff(SystemCastRules.toggleSwitch(s.castOff(), i));

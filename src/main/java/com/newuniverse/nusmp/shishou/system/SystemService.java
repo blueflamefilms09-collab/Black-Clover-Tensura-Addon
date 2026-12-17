@@ -221,6 +221,9 @@ public final class SystemService {
         return m == null || modeUnlocked(p, m.id());
     }
 
+    /** Lane shinso-ui: is the sword AI switched on in his menu (default on)? The server setting {@code swordAi} is checked by the caller. */
+    public static boolean swordAiOn(MinecraftServer server) { return server != null && !SystemCastRules.switchOff(st(server).castOff(), SystemCastRules.SW_SWORD_AI); }
+
     /** One press of a node cast (Inferno Burst ... Guardian Armour); index into {@link SystemCastRules.Cast}. */
     public static void cast(ServerPlayer p, int index) {
         if (!wielder(p) || !act(p)) return;
