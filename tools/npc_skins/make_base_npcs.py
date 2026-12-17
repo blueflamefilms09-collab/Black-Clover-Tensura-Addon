@@ -26,7 +26,18 @@ def band(s, y, mat, lvl, faces=('right', 'front', 'left', 'back'), over=True):
 
 def fix4(rs): return [r if len(r) == 4 else r + r[-1] * (4 - len(r)) for r in rs]
 
+# skin_check: an overlay that is 100% filled "makes nothing stand out"; these overlay rows are left EMPTY so the base layer shows (coats, trims, cuffs and hems stay).
+BLANK_OVERLAY = {'cinder_sage': {'body': (3, 4, 6, 7), 'arm': (2, 3, 4, 5, 6, 7), 'leg': (1, 2, 3, 4, 5, 6)},
+                 'void_fletcher': {'body': (3, 4, 8, 9), 'leg': (6, 7, 9, 10)},
+                 'war_doll': {'body': (4, 8, 9), 'leg': (1, 2, 5, 6)}}
+
+
+def blank(rs, idx, w):
+    return [('.' * w if k in idx else r) for k, r in enumerate(rs)] if rs else rs
+
+
 def build(i, mats, head, hair_iris, skin, slim, body, arm, leg, body_o=None, arm_o=None, leg_o=None, body_back=None, extra=None, headfn=None, hairfn=None):
+    bl_ = BLANK_OVERLAY.get(i, {}); body_o = blank(body_o, bl_.get('body', ()), 8); arm_o = blank(arm_o, bl_.get('arm', ()), 4); leg_o = blank(leg_o, bl_.get('leg', ()), 4)
     s = Skin(mats, slim=slim); leg = fix4(leg); leg_o = fix4(leg_o) if leg_o else None
     if slim and arm_o: arm_o = [r[:3] for r in arm_o]
     if headfn: headfn(s)
