@@ -41,7 +41,9 @@ public class PactScreen extends Screen {
     private static final class Entry { PactGood good; int slot = -1; String label = ""; }
     private final List<Entry> gives = new ArrayList<>(), gets = new ArrayList<>();
     private String title = "", target = "", print = "";
-    private int hoursStep, way;
+    private int hoursStep, way, task;
+    private static final String[] TASK_MOB = {"", "minecraft:zombie", "minecraft:skeleton", "minecraft:creeper", "minecraft:spider", "minecraft:enderman", "minecraft:blaze"};
+    private static final int[] TASK_N = {0, 10, 10, 10, 10, 5, 10};
     private boolean noViolence, oneTime;
     private static final long[] HOURS = {0, 1, 6, 24, 72, 168, 720};
     private int focus = -1;                       // 0 title, 1 target, 2 print
@@ -217,6 +219,7 @@ public class PactScreen extends Screen {
         // the switches
         String[] names = {"Time limit" + (hoursStep > 0 ? ": " + PactWords.duration(HOURS[hoursStep]).substring(4) : ""), "No violence", "Way out" + (way > 0 ? ": " + new String[]{"", "you", "them", "both"}[way] : ""), "One time"};
         boolean[] on = {hoursStep > 0, noViolence, way > 0, oneTime};
+        button(g, 310, 177, 366, 191, task == 0 ? "Task: none" : "Task " + TASK_N[task] + " " + TASK_MOB[task].substring(10), skin.button(), true, () -> task = (task + 1) % TASK_MOB.length);
         Runnable[] acts = {() -> hoursStep = (hoursStep + 1) % HOURS.length, () -> noViolence = !noViolence, () -> way = (way + 1) % 4, () -> oneTime = !oneTime};
         for (int i = 0; i < 4; i++) {
             int x = 50 + i * 74;
@@ -489,7 +492,7 @@ public class PactScreen extends Screen {
         CompoundTag t = new CompoundTag();
         t.putString("op", "write");
         t.putString("title", title); t.putString("print", print); t.putString("target", target);
-        t.putLong("hours", HOURS[hoursStep]); t.putBoolean("one", oneTime); t.putBoolean("nv", noViolence); t.putInt("way", way);
+        t.putString("cmob", TASK_MOB[task]); t.putInt("cn", TASK_N[task]); t.putLong("hours", HOURS[hoursStep]); t.putBoolean("one", oneTime); t.putBoolean("nv", noViolence); t.putInt("way", way);
         ListTag gi = new ListTag(), ge = new ListTag(), it = new ListTag();
         for (Entry e : gives) gi.add(goodTag(e.good));
         for (Entry e : gets) { if (e.good.kind() == PactGood.Kind.ITEM && e.slot >= 0) { CompoundTag c = new CompoundTag(); c.putInt("slot", e.slot); c.putInt("n", (int) e.good.amount()); it.add(c); } else ge.add(goodTag(e.good)); }

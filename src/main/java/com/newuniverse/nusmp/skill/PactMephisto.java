@@ -22,7 +22,7 @@ public final class PactMephisto {
     /** Powers of Mephisto that are implemented and therefore listed. */
     public static boolean built(PactPower p) {
         if (!p.ultimateOnly) return true;
-        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, MARIONETTE, COURT, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
+        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, VAULT, MARIONETTE, FORGED_SIGNATURE, CLERKS, DEBT_COLLECTOR, HOSTILE_TAKEOVER, ENCORE, COURT, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
     }
 
     /** Fifth One Free: a passive Mephisto always has. */
@@ -160,6 +160,42 @@ public final class PactMephisto {
                 PactFight.STRINGS.put(foe.getUUID(), new Object[]{p.getUUID(), now + (com.newuniverse.nusmp.balance.BalanceLaw.isBoss(foe) ? 20L : 100L)});
                 return true;
             }
+            case FORGED_SIGNATURE -> { st.forgeUntil = now + 200; return true; }
+            case CLERKS -> {
+                int n = 0;
+                for (var f : SkillTargets.foes(p, p.position(), 24)) { if (n >= 6) break; f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 300, 5)); n++; }
+                return n > 0;
+            }
+            case DEBT_COLLECTOR -> {
+                var foe = PactFight.aimed(p, 32);
+                if (foe == null || PactFight.HUNTS.size() >= 64) return false;
+                PactFight.HUNTS.put(foe.getUUID(), new Object[]{p.getUUID(), now + 600, now});
+                return true;
+            }
+            case HOSTILE_TAKEOVER -> {
+                int n = 0;
+                for (var t : p.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.TamableAnimal.class, p.getBoundingBox().inflate(24), x -> x.isTame() && x.getOwnerUUID() != null && !x.getOwnerUUID().equals(p.getUUID()))) {
+                    if (PactFight.TAKEN.size() >= 64 || PactFight.TAKEN.containsKey(t.getUUID())) break;
+                    if (PactFight.ep(t) > PactFight.ep(p)) continue;
+                    PactFight.TAKEN.put(t.getUUID(), new Object[]{t.getOwnerUUID(), now + 600, p.getUUID()});
+                    t.setOwnerUUID(p.getUUID()); t.setTarget(null); n++;
+                }
+                return n > 0;
+            }
+            case ENCORE -> {
+                var store = com.newuniverse.nusmp.skill.pact.PactStore.get(p.getServer());
+                PactPower last = null;
+                for (var id : store.active) {
+                    var d = store.deals.get(id);
+                    if (d == null || !d.running() || !d.party(p.getUUID())) continue;
+                    var o = p.getServer().getPlayerList().getPlayer(d.maker.equals(p.getUUID()) ? d.target : d.maker);
+                    var os = o == null || o.distanceTo(p) > 48 ? null : PactFight.STATES_GET(o);
+                    if (os != null && os.lastPower != null && now - os.lastPowerAt < 1200 && os.lastPower != PactPower.ENCORE && built(os.lastPower)) last = os.lastPower;
+                }
+                if (last == null) { p.displayClientMessage(SkillMsg.t("pact.no_encore", "No partner of yours used a power near you."), true); return false; }
+                return run(p, inst, last, ultimate, frac, now, st);
+            }
+            case VAULT -> { com.newuniverse.nusmp.skill.pact.PactVaultBridge.open(p); return true; }
             case COURT -> { PactFight.COURTS.put(p.getUUID(), new double[]{now + 400, p.getX(), p.getY(), p.getZ()}); p.displayClientMessage(SkillMsg.t("pact.court", "The Court is in session: every blow in 24 blocks also hurts the one who strikes."), true); return true; }
             case COUNTEROFFER -> { st.counterUntil = now + 10; return true; }
             default -> { return false; }
