@@ -1,0 +1,38 @@
+{
+  "parent": "anime_multiverse:followers/gear",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:rimefang_dagger"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.weapon_winterfang.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.weapon_winterfang.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "have_rimefang_dagger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:rimefang_dagger"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_rimefang_dagger"
+    ]
+  ],
+  "rewards": {
+    "experience": 30
+  }
+}
