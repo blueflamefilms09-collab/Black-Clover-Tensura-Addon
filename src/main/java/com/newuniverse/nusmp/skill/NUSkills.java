@@ -321,4 +321,8 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, UnlimitedGachaSkill> UNLIMITED_GACHA_ULTIMATE = SKILLS.register("unlimited_gacha_ultimate", () -> UnlimitedGachaSkill.ultimate());
     // ---- 6.70.0: Mana Sense, the Unlimited Gacha toggle. Registered last ----
     public static final DeferredHolder<ManasSkill, ManaSenseSkill> MANA_SENSE_GACHA = SKILLS.register("mana_sense_gacha", ManaSenseSkill::new);
+    // ---- Silver Tongue (Unique), Mephisto (Ultimate) and Client Under Contract: the deal maker skills (docs/owner/silver_tongue_pack, skill/pact). Registered last ----
+    public static final DeferredHolder<ManasSkill, SilverTongueSkill> SILVER_TONGUE = SKILLS.register("silver_tongue", SilverTongueSkill::new);
+    public static final DeferredHolder<ManasSkill, SilverTongueSkill.Mephisto> MEPHISTO = SKILLS.register("mephisto", SilverTongueSkill.Mephisto::new);
+    public static final DeferredHolder<ManasSkill, ClientUnderContractSkill> CLIENT_UNDER_CONTRACT = SKILLS.register("client_under_contract", ClientUnderContractSkill::new);
 }

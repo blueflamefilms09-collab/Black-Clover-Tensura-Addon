@@ -22510,5 +22510,17 @@
   "anime_multiverse.skill.limit_break": "Limit Break",
   "anime_multiverse.skill.limit_break.description": "Krena's extra skill. For ten seconds you hit 25 % harder and move faster, then five seconds of weakness. Party skills work with Hell Mode on.",
   "anime_multiverse.skill.full_might": "Full Might",
-  "anime_multiverse.skill.full_might.description": "Dogora's extra skill. Your next hit lands three times as hard; it costs a fifth of your health (it can never kill you). Party skills work with Hell Mode on."
+  "anime_multiverse.skill.full_might.description": "Dogora's extra skill. Your next hit lands three times as hard; it costs a fifth of your health (it can never kill you). Party skills work with Hell Mode on.",
+  "item.anime_multiverse.pact_contract": "Contract Book",
+  "item.anime_multiverse.pact_contract_mephisto": "Contract Book (Mephisto)",
+  "item.anime_multiverse.pact_contract_signed": "Signed Contract",
+  "item.anime_multiverse.pact_contract_signed_mephisto": "Signed Contract (Mephisto)",
+  "item.anime_multiverse.pact_contract.desc": "A deal written by a deal maker. Read it (right click), then sign it or refuse it.",
+  "item.anime_multiverse.pact_contract.signed_desc": "A signed deal. Read it to see what it says.",
+  "anime_multiverse.skill.silver_tongue": "Silver Tongue",
+  "anime_multiverse.skill.silver_tongue.description": "Unique. A deal maker: write a contract book (Make a Deal), hand it to somebody, and when they sign, everything in it changes hands at once. Contract Book lists your deals, End a Deal ends the ones with a way out, Storage keeps what waits for you. The more deals you keep, the stronger you are.",
+  "anime_multiverse.skill.mephisto": "Mephisto, Maestro of Bargains",
+  "anime_multiverse.skill.mephisto.description": "Ultimate. Silver Tongue evolved. Deals on a black contract book, 200 running deals, a bigger storage, and a tenfold stronger deal maker.",
+  "anime_multiverse.skill.client_under_contract": "Client Under Contract",
+  "anime_multiverse.skill.client_under_contract.description": "Unique. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal."
 }

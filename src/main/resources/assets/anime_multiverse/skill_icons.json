@@ -122,9 +122,7 @@
   "db_future_trunks_unique",
   "db_future_trunks",
   "db_bulma_unique",
-  "db_bulma",
-  "silver_tongue",
-  "mephisto"
+  "db_bulma"
  ],
  "animated": [
   "lord_of_summons",
@@ -202,9 +200,7 @@
   "db_chiaotzu",
   "db_roshi",
   "db_future_trunks",
-  "db_bulma",
-  "silver_tongue",
-  "mephisto"
+  "db_bulma"
  ],
  "frames": 12
 }
