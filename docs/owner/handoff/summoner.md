@@ -95,3 +95,9 @@ NEW (setting `summonerScreen` = `grimoire` (default) or `old`; the card menu of 
 NOT POSSIBLE YET (the button says so, nothing silent): Rename and Split and the secret fusions (file 9, locked until the owner says yes), the 14 passives (file 4), magic stones (no stone item chosen: Create costs magicules only), per-card Strengthen and Awaken, Hell Mode level (shown as off), strengthening levels, stars and the awaken timer on the card page, luck.
 COST: one packet per click (at most 128 entries per list), one per second while the book is open; no tick work on the server; the book is a small compound in the player's data (at most 80 ints).
 CAVEATS: the screen code was drawn by the pack's own preview, never run in Minecraft; CI only compiles it. The owner asked to be shown pictures from the real game before approving this screen (CLAUDE.md rule 26): none exist yet, so the screen is not approved.
+
+## Chunk 1 after the owner's correction ("fully finish it"): the leftovers of steps 2 and 3, built end to end
+- Luck blessing: `Stat.LUCK`, top +10 (the pack names none: this mod's choice, one constant), vanilla Luck attribute, given by the Grass type.
+- Magic stones: Create takes Tensura's own `tensura:magic_stone` from the inventory: none up to Rank F, then 1 (E), 2 (D), 3 (C), 4 (B), 5 (A), 6 (S) per card. The pack names no stone item or count: this is the choice, in `GrimoireRules.stones`.
+- Per-card Strengthen (level 0 to 6, paid in magicules, bonus kept on the card's followers, also on new ones) and per-card Awaken (that card's followers only, own wait, price of the Awakening mode); the card page shows the level and the timer.
+- Hatch as King lays one young every 10 s while its Throne stands (young may reach 12); Merus' Halo casts the Insect or Fish card by himself every 20 s while the owner is busy; Rocanel: one soak in ten does not use up the store's room (my reading of "10 % chance to reset its limit").

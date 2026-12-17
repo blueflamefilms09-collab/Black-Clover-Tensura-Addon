@@ -51,7 +51,7 @@ import java.util.function.Consumer;
 public final class GrimoireServer {
     private GrimoireServer() {}
 
-    static final String K_BOOK = "nusmp_cardbook", K_FOUND = "nusmp_cardfound", K_AT = "nusmp_grim_at", K_ORDER = "nusmp_grim_order";
+    static final String K_BOOK = "nusmp_cardbook", K_PLUS = "nusmp_cardplus", K_WAKE = "nusmp_cardwake", K_FOUND = "nusmp_cardfound", K_AT = "nusmp_grim_at", K_ORDER = "nusmp_grim_order";
     public static volatile Consumer<GrimoireView> clientView;
 
     public static void register(RegisterPayloadHandlersEvent event) {
@@ -93,6 +93,33 @@ public final class GrimoireServer {
         return any ? pts : null;
     }
 
+    // ---------------------------------------------------------------- magic stones (Tensura's own item; Rank E and above need them)
+    private static net.minecraft.world.item.Item stoneItem() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("tensura:magic_stone")).orElse(null);
+    }
+
+    private static int stonesHeld(ServerPlayer p) {
+        var item = stoneItem();
+        if (item == null) return 0;
+        int n = 0;
+        for (var st : p.getInventory().items) if (st.is(item)) n += st.getCount();
+        return n;
+    }
+
+    private static void takeStones(ServerPlayer p, int n) {
+        var item = stoneItem();
+        if (item == null || n <= 0) return;
+        for (var st : p.getInventory().items) {
+            if (n <= 0) break;
+            if (!st.is(item)) continue;
+            int t = Math.min(n, st.getCount());
+            st.shrink(t);
+            n -= t;
+        }
+    }
+
+    private static int plus(ServerPlayer p, String id) { return Math.max(0, Math.min(GrimoireRules.MAX_PLUS, tag(p, K_PLUS).getInt(id))); }
+
     /** Followers of this creature that stand in the world as card followers. */
     private static int out(ServerPlayer p, String id) {
         int n = 0;
@@ -119,6 +146,8 @@ public final class GrimoireServer {
         double scale = BalanceLaw.epScale(p, cls);
         double mp = magicules(p), base = SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get());
         List<Mob> field = Summons.owned(p);
+        int stones = stonesHeld(p);
+        long nowTick = p.level().getGameTime();
 
         List<Card> cards = new ArrayList<>();
         List<Offer> offers = new ArrayList<>();
@@ -131,12 +160,14 @@ public final class GrimoireServer {
             if (known) found.add(id);
             if (c > 0) {
                 int fr = SummonerFightRules.fightRank(rank, tier, mf, growth);
-                cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), 0, 0,
-                        SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), 0));
+                long wake = tag(p, K_WAKE).getLong(id) - nowTick;
+                cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), 0,
+                        SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), wake > 0 && wake < 200_000L ? (int) (wake / 20L) : 0));
             }
             if (rank <= top) {
                 double cost = GrimoireRules.createCost(base, rank);
-                offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, 0, 0, known, free > 0 && mp >= cost));
+                int need = stoneItem() == null ? 0 : GrimoireRules.stones(rank);
+                offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, need, need == 0 ? 0 : stones, known, free > 0 && mp >= cost && stones >= need));
             }
         }
         List<Unit> army = new ArrayList<>();
@@ -149,6 +180,7 @@ public final class GrimoireServer {
         double[] bless = SummonerBlessings.current(p);
         List<Line> blessings = new ArrayList<>();
         for (Stat s : Stat.values()) {
+            if (s.ordinal() >= STAT_IDS.length) continue;   // luck has no bar in the book (the book draws six)
             double v = bless[s.ordinal()];
             blessings.add(new Line(STAT_IDS[s.ordinal()], v > 0 ? 2 : 1, (float) Math.max(0.0, Math.min(1.0, v / s.cap)),
                     String.format(Locale.ROOT, s == Stat.ARMOUR ? "+%.1f" : "+%.0f%%", s == Stat.ARMOUR ? v : v * 100.0), 0));
@@ -217,8 +249,33 @@ public final class GrimoireServer {
                 }
                 if (gone == 0) say(p, "Nothing of that kind is in the field.");
             }
-            case GrimoireView.AWAKEN -> skill.onPressed(inst, p, 0, SummonerRules.AWAKENING);          // the skill's own Awakening mode: unlock, wait and price are checked there
-            case GrimoireView.STRENGTHEN -> skill.onPressed(inst, p, 0, SummonerRules.STRENGTHEN);     // everyone in the field (per card comes later)
+            case GrimoireView.AWAKEN -> {
+                if (a.isEmpty()) { skill.onPressed(inst, p, 0, SummonerRules.AWAKENING); return; }   // the skill's own Awakening mode: everyone in the field
+                SummonSpecies sp = SummonSpecies.byId(a);
+                if (GrimoireCatalog.index(a) < 0 || sp == null || count(p, a) <= 0) return;
+                if (!(skill instanceof SummonerSkill ss) || !ss.modeUnlocked(inst, p, SummonerRules.AWAKENING)) { say(p, "Awakening is not open yet."); return; }
+                long now = p.level().getGameTime();
+                if (tag(p, K_WAKE).getLong(a) > now && tag(p, K_WAKE).getLong(a) - now < 200_000L) { say(p, "That card's big move is still waiting."); return; }
+                List<Mob> mine = new ArrayList<>();
+                for (Mob m : Summons.owned(p)) if (m instanceof SummonBeast bb && bb.species() == sp) mine.add(m);
+                if (mine.isEmpty()) { say(p, "None of them is in the field."); return; }
+                double price = SummonerRules.awakeningCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get()));
+                if (!SkillUtil.spendMagicules(p, price)) return;
+                int queued = 0;
+                for (Mob m : mine) if (SummonerSpecialRunner.queueAwakened(m, now + 4L * queued)) queued++;
+                if (queued == 0) { SkillUtil.refund(p, price); say(p, "This card has no awakened move yet."); return; }
+                tag(p, K_WAKE).putLong(a, now + SummonerRules.awakeningCooldown(Summons.topCommand(p)));
+            }
+            case GrimoireView.STRENGTHEN -> {
+                if (a.isEmpty()) { skill.onPressed(inst, p, 0, SummonerRules.STRENGTHEN); return; }   // everyone in the field
+                SummonSpecies sp = SummonSpecies.byId(a);
+                if (GrimoireCatalog.index(a) < 0 || count(p, a) <= 0) return;
+                int level = plus(p, a);
+                if (level >= GrimoireRules.MAX_PLUS) { say(p, "This card has its full strength."); return; }
+                if (!SkillUtil.spendMagicules(p, SummonerRules.canonStrengthenCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get())) * (level + 1))) return;
+                tag(p, K_PLUS).putInt(a, GrimoireRules.nextPlus(level));
+                if (sp != null) Summons.strengthenSpecies(p, sp, GrimoireRules.nextPlus(level));
+            }
             case GrimoireView.COMMAND -> {
                 for (Mob m : Summons.owned(p)) {
                     if (m.getId() != n) continue;
@@ -235,9 +292,11 @@ public final class GrimoireServer {
                 if (rank > SummonerPowerRules.topRank(tier, mf)) { say(p, "Not open yet: raise your mastery."); return; }
                 int free = Math.max(0, SummonerPowerRules.slots(tier, mf) - total(p));
                 double unit = GrimoireRules.createCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get()), rank);
-                int k = GrimoireRules.createCount(n, free, magicules(p), unit);
-                if (k <= 0) { say(p, free <= 0 ? "Your book is full." : "Not enough magicules."); return; }
+                int per = stoneItem() == null ? 0 : GrimoireRules.stones(rank);
+                int k = GrimoireRules.createCount(n, free, magicules(p), unit, stonesHeld(p), per);
+                if (k <= 0) { say(p, free <= 0 ? "Your book is full." : per > 0 && stonesHeld(p) < per ? "You need more magic stones of this rank." : "Not enough magicules."); return; }
                 if (!SkillUtil.spendMagicules(p, unit * k)) return;
+                takeStones(p, per * k);
                 add(p, a, k);
             }
             case GrimoireView.FUSE -> {

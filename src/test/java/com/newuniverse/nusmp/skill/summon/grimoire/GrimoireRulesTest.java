@@ -55,4 +55,17 @@ class GrimoireRulesTest {
         assertEquals(28.0, GrimoireRules.engageRange(1), 0);
         assertEquals(16.0, GrimoireRules.engageRange(-5), 0);
     }
+
+    @Test
+    void stonesAndStrengthening() {
+        assertEquals(0, GrimoireRules.stones(2));
+        assertEquals(1, GrimoireRules.stones(3));
+        assertEquals(6, GrimoireRules.stones(8));
+        assertEquals(2, GrimoireRules.createCount(10, 50, 1e9, 10, 4, 2));    // 4 stones, 2 per card
+        assertEquals(0, GrimoireRules.createCount(10, 50, 1e9, 10, 1, 2));
+        assertEquals(10, GrimoireRules.createCount(10, 50, 1e9, 10, 0, 0));   // a card that needs no stone
+        assertEquals(1, GrimoireRules.nextPlus(0));
+        assertEquals(6, GrimoireRules.nextPlus(6));
+        assertEquals(0, GrimoireRules.nextPlus(-9) - 1);
+    }
 }

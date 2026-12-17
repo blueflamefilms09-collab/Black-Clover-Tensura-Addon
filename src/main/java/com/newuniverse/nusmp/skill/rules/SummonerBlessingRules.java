@@ -5,15 +5,15 @@ import com.newuniverse.nusmp.skill.rules.SummonerRules.Family;
 /**
  * Why: in Allen's story every card in the grimoire makes him stronger, used or not (pack files 2 and 3). A card gives points by rank (H 1 up to S 9, double with Growth) to the two stats of its type, and
  * a stat's bonus gets close to its top value and never passes it ({@link SummonerPowerRules#blessing}). Which type gives which stats, the top values and the sums are pure numbers, so they are unit-tested here.
- * The Angel gives all six. Luck (the Grass type's second stat) has no top value in the pack, so it is left out until the owner names one.
+ * The Angel gives all six. Luck (the Grass type's second stat) has no top value in the pack: +10 is this mod's choice, in one constant.
  */
 public final class SummonerBlessingRules {
     private SummonerBlessingRules() {}
 
     public enum Stat {
-        HEALTH(1.5), ATTACK(1.0), ARMOUR(20.0), SPEED(0.5), MAX_MAGICULE(0.6), MAGICULE_REGEN(1.0);
+        HEALTH(1.5), ATTACK(1.0), ARMOUR(20.0), SPEED(0.5), MAX_MAGICULE(0.6), MAGICULE_REGEN(1.0), LUCK(10.0);
 
-        /** The top value: +150 % health, +100 % attack, +20 armour, +50 % speed, +60 % max magicules, +100 % magicule regeneration. */
+        /** The top value: +150 % health, +100 % attack, +20 armour, +50 % speed, +60 % max magicules, +100 % magicule regeneration, +10 luck (the pack names no value for luck: ten is this mod's choice, the owner may change it). */
         public final double cap;
 
         Stat(double cap) { this.cap = cap; }
@@ -25,7 +25,7 @@ public final class SummonerBlessingRules {
             case INSECT -> new Stat[]{Stat.ARMOUR, Stat.SPEED};
             case BEAST -> new Stat[]{Stat.HEALTH, Stat.ATTACK};
             case BIRD -> new Stat[]{Stat.SPEED, Stat.MAX_MAGICULE};
-            case GRASS -> new Stat[]{Stat.MAGICULE_REGEN};
+            case GRASS -> new Stat[]{Stat.MAGICULE_REGEN, Stat.LUCK};
             case STONE -> new Stat[]{Stat.HEALTH, Stat.ARMOUR};
             case FISH -> new Stat[]{Stat.MAX_MAGICULE, Stat.MAGICULE_REGEN};
             case SPIRIT -> new Stat[]{Stat.ARMOUR, Stat.MAX_MAGICULE};

@@ -26,6 +26,19 @@ public final class GrimoireRules {
         return Math.max(0, Math.min(want, Math.min(Math.max(0, freeSlots), afford)));
     }
 
+    /** Magic stones one card of this rank needs: none up to Rank F, then 1 (E), 2 (D), 3 (C), 4 (B), 5 (A), 6 (S). */
+    public static int stones(int rank) { return rank < 3 ? 0 : Math.min(6, rank - 2); }
+
+    /** The same as {@link #createCount(int, int, double, double)} but also cut to the magic stones held. */
+    public static int createCount(int asked, int freeSlots, double magicules, double unitCost, int stonesHeld, int stonesPer) {
+        int k = createCount(asked, freeSlots, magicules, unitCost);
+        return stonesPer > 0 ? Math.min(k, Math.max(0, stonesHeld) / stonesPer) : k;
+    }
+
+    /** Per-card Strengthening: the level goes 0 to 6, never more. */
+    public static final int MAX_PLUS = 6;
+    public static int nextPlus(int now) { return Math.max(0, Math.min(MAX_PLUS, now + 1)); }
+
     /** The card two free cards make (a catalogue index), or -1: different types of the same rank, a recipe for the types, and a card of the result type and rank in the story. */
     public static int fuseResult(String a, String b) {
         int i = GrimoireCatalog.index(a), j = GrimoireCatalog.index(b);

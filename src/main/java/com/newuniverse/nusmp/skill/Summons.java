@@ -276,11 +276,13 @@ final class Summons {
     }
 
     /** Hatch's Egg Laying: up to {@link SummonerSpecials#EGGS} small young beside {@code mother} (half size, weaker, 30 s), outside the card cap and never above the server's limit. */
-    static int eggs(ServerPlayer owner, Mob mother) {
+    static int eggs(ServerPlayer owner, Mob mother) { return eggs(owner, mother, com.newuniverse.nusmp.skill.rules.SummonerSpecials.EGGS, com.newuniverse.nusmp.skill.rules.SummonerSpecials.EGGS); }
+
+    static int eggs(ServerPlayer owner, Mob mother, int most, int cap) {
         ServerLevel level = owner.serverLevel();
         int young = 0, total = 0;
         for (Mob m : owned(owner)) { total++; if (m.getPersistentData().getBoolean(SummonerSpecialRunner.K_YOUNG)) young++; }
-        int room = Math.min(com.newuniverse.nusmp.skill.rules.SummonerSpecials.EGGS - young, NUConfig.summonerMaxActive() - total);
+        int room = Math.min(Math.min(most, cap - young), NUConfig.summonerMaxActive() - total);   // a King's young may reach twelve
         int tierOrd = mother.getPersistentData().getInt(SummonerPower.K_TIER);
         Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, tierOrd))];
         int made = 0;
@@ -348,9 +350,20 @@ final class Summons {
             double y = owner.getY() + (sp.flying ? 1.0 : 0.0);
             mob.moveTo(spot.x, y, spot.z, owner.getYRot() + 180.0F, 0.0F);
             if (!level.noCollision(mob)) mob.moveTo(owner.getX(), y, owner.getZ(), owner.getYRot(), 0.0F);
+            int plus = Math.max(0, Math.min(6, owner.getPersistentData().getCompound(GrimoireServer.K_PLUS).getInt(sp.id)));
+            if (plus > 0) boostBoth(mob, STR_HP, STR_ATK, SummonerRules.strengthenBonus(plus));   // the card's own Strengthening level
             if (level.addFreshEntity(mob)) { made++; track(owner, mob); SkillFx.burst(level, mob.position().add(0, mob.getBbHeight() * 0.5, 0), false, 6, 0.4); }
         }
         return made;
+    }
+
+    /** Per-card Strengthening: every follower of this creature in the field gets the bonus of the card's new level (it stays while the follower lives). */
+    static int strengthenSpecies(ServerPlayer owner, SummonSpecies sp, int level) {
+        int n = 0;
+        for (Mob m : owned(owner)) {
+            if (m instanceof SummonBeast b && b.species() == sp && !SummonerPower.isGuest(m)) { boostBoth(m, STR_HP, STR_ATK, SummonerRules.strengthenBonus(level)); n++; }
+        }
+        return n;
     }
 
     /** Followers that take a card slot (a cast's guest does not). */

@@ -30,7 +30,7 @@ public final class SummonerBlessings {
 
     private static ResourceLocation id(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "summoner_blessing_" + n); }
 
-    private static final ResourceLocation[] IDS = {id("health"), id("attack"), id("armour"), id("speed"), id("max_magicule"), id("magicule_regen")};
+    private static final ResourceLocation[] IDS = {id("health"), id("attack"), id("armour"), id("speed"), id("max_magicule"), id("magicule_regen"), id("luck")};
 
     private static Holder<Attribute> attribute(Stat s) {
         return switch (s) {
@@ -40,12 +40,13 @@ public final class SummonerBlessings {
             case SPEED -> Attributes.MOVEMENT_SPEED;
             case MAX_MAGICULE -> TensuraAttributes.MAX_MAGICULE;
             case MAGICULE_REGEN -> TensuraAttributes.MAGICULE_REGENERATION_MULTIPLIER;
+            case LUCK -> Attributes.LUCK;
         };
     }
 
     private static AttributeModifier.Operation operation(Stat s) {
         return switch (s) {
-            case ARMOUR -> AttributeModifier.Operation.ADD_VALUE;
+            case ARMOUR, LUCK -> AttributeModifier.Operation.ADD_VALUE;
             case HEALTH, ATTACK, SPEED -> AttributeModifier.Operation.ADD_MULTIPLIED_BASE;
             default -> AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL;
         };
@@ -97,7 +98,7 @@ public final class SummonerBlessings {
     static Component describe(ServerPlayer p) {
         double[] b = current(p);
         StringBuilder sb = new StringBuilder("Card blessings: ");
-        for (Stat s : Stat.values()) sb.append(s.name().toLowerCase(java.util.Locale.ROOT)).append(' ').append(String.format(java.util.Locale.ROOT, s == Stat.ARMOUR ? "+%.1f" : "+%.0f%%", s == Stat.ARMOUR ? b[s.ordinal()] : b[s.ordinal()] * 100.0)).append(s == Stat.MAGICULE_REGEN ? "" : ", ");
+        for (Stat s : Stat.values()) sb.append(s.name().toLowerCase(java.util.Locale.ROOT)).append(' ').append(String.format(java.util.Locale.ROOT, s == Stat.ARMOUR || s == Stat.LUCK ? "+%.1f" : "+%.0f%%", s == Stat.ARMOUR || s == Stat.LUCK ? b[s.ordinal()] : b[s.ordinal()] * 100.0)).append(s == Stat.LUCK ? "" : ", ");
         return Component.literal(sb.toString());
     }
 }

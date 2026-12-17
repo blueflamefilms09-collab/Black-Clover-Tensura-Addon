@@ -138,7 +138,7 @@ public final class SummonerPower {
 
     /**
      * Rocanel's Absorption: half of every magic, projectile or explosion blow it takes goes into a store (never more than 15 of its own hits) instead of hurting it. Returns what is left of the blow.
-     * The store is fired by its awakened move. (The pack's "10 % chance to reset its limit" is not built: its meaning is not clear.)
+     * The store is fired by its awakened move. (The pack's "10 % chance to reset its limit" is read as: one soak in ten does not use up room in the store.)
      */
     public static float soak(Mob m, DamageSource src, float amount) {
         var d = m.getPersistentData();
@@ -146,7 +146,8 @@ public final class SummonerPower {
         if (!(src.is(net.minecraft.world.damagesource.DamageTypes.MAGIC) || src.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC) || src.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE) || src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION))) return amount;
         double limit = m.getAttributeValue(Attributes.ATTACK_DAMAGE) * com.newuniverse.nusmp.skill.rules.SummonerSpecials.STORE_LIMIT_MULT;
         double[] r = com.newuniverse.nusmp.skill.rules.SummonerSpecials.soak(amount, d.getDouble(SummonerSpecialRunner.K_STORE), limit);
-        d.putDouble(SummonerSpecialRunner.K_STORE, r[1]);
+        boolean free = m.getRandom().nextDouble() < com.newuniverse.nusmp.skill.rules.SummonerSpecials.SOAK_RESET_CHANCE;   // "10 % chance to reset its limit": this soak does not use up the store's room
+        d.putDouble(SummonerSpecialRunner.K_STORE, free ? d.getDouble(SummonerSpecialRunner.K_STORE) + 0.0 : r[1]);
         return (float) Math.max(0.0, amount - r[0]);
     }
 

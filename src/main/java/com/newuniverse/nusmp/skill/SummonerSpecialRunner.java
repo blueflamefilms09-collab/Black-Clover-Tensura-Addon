@@ -1,7 +1,9 @@
 package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.NUConfig;
+import com.newuniverse.nusmp.skill.rules.SummonerRules;
 import com.newuniverse.nusmp.skill.rules.SummonerSpecials;
+import com.newuniverse.nusmp.skill.rules.Tier;
 import com.newuniverse.nusmp.skill.rules.SummonerSpecials.Move;
 import com.newuniverse.nusmp.skill.summon.SummonBeast;
 import net.minecraft.server.level.ServerLevel;
@@ -25,7 +27,7 @@ import java.util.List;
 public final class SummonerSpecialRunner {
     private SummonerSpecialRunner() {}
 
-    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force", K_AWAKE_AT = "nusmp_sp_awake_at", K_BITES = "nusmp_sp_bites", K_REFLECT_FULL = "nusmp_sp_reflect_full", K_DOME_UNTIL = "nusmp_sp_dome", K_HOLE_UNTIL = "nusmp_sp_hole", K_FIRE_UNTIL = "nusmp_sp_fire", K_CLONE = "nusmp_sp_clone", K_STORE = "nusmp_sp_store", K_YOUNG = "nusmp_sp_young", K_EGG_CD = "nusmp_sp_egg_cd", K_STING_ID = "nusmp_sp_sting_id", K_STING_UNTIL = "nusmp_sp_sting_until", K_RION = "nusmp_sp_rion", K_RION_DONE = "nusmp_sp_rion_done", K_HX = "nusmp_sp_hx", K_HY = "nusmp_sp_hy", K_HZ = "nusmp_sp_hz";
+    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force", K_AWAKE_AT = "nusmp_sp_awake_at", K_BITES = "nusmp_sp_bites", K_REFLECT_FULL = "nusmp_sp_reflect_full", K_DOME_UNTIL = "nusmp_sp_dome", K_HOLE_UNTIL = "nusmp_sp_hole", K_FIRE_UNTIL = "nusmp_sp_fire", K_CLONE = "nusmp_sp_clone", K_STORE = "nusmp_sp_store", K_THRONE = "nusmp_sp_throne", K_KING_EGG = "nusmp_sp_king_egg", K_HALO = "nusmp_sp_halo", K_YOUNG = "nusmp_sp_young", K_EGG_CD = "nusmp_sp_egg_cd", K_STING_ID = "nusmp_sp_sting_id", K_STING_UNTIL = "nusmp_sp_sting_until", K_RION = "nusmp_sp_rion", K_RION_DONE = "nusmp_sp_rion_done", K_HX = "nusmp_sp_hx", K_HY = "nusmp_sp_hy", K_HZ = "nusmp_sp_hz";
 
     /** Called by the follower itself, on the server, every 10 ticks. */
     public static void tick(SummonBeast f) {
@@ -193,6 +195,7 @@ public final class SummonerSpecialRunner {
                 int clones = 0;
                 for (Mob m : Summons.owned(owner)) if (m.getPersistentData().getBoolean(K_CLONE)) clones++;
                 if (clones >= SummonerSpecials.MAX_CLONES || Summons.owned(owner).size() >= NUConfig.summonerMaxActive()) return;
+                data.putLong(K_THRONE, now + a.ticks());   // as a King, Hatch lays one young every 10 s while the throne stands
                 Mob twin = Summons.throne(owner, f, a.ticks());
                 if (twin != null) SkillFx.ring(level, f.position(), 3.0, 0xFFE860);
             }
@@ -252,6 +255,15 @@ public final class SummonerSpecialRunner {
         if (f.species() == com.newuniverse.nusmp.skill.rules.SummonSpecies.HATCH && target && !data.getBoolean(K_YOUNG) && now >= data.getLong(K_EGG_CD) && data.contains(SummonerPower.K_RANK)) {
             data.putLong(K_EGG_CD, now + SummonerSpecials.EGG_WAIT_TICKS);   // Egg Laying: up to 6 small young, never more than the server's limit
             Summons.eggs(owner, f);
+        }
+        if (f.species() == com.newuniverse.nusmp.skill.rules.SummonSpecies.HATCH && Summons.commandOf(f) == SummonerRules.CMD_KING && data.getLong(K_THRONE) > now && now >= data.getLong(K_KING_EGG) && !data.getBoolean(K_YOUNG)) {
+            data.putLong(K_KING_EGG, now + 200L);
+            Summons.eggs(owner, f, 1, SummonerSpecials.EGGS * 2);
+        }
+        if (f.species() == com.newuniverse.nusmp.skill.rules.SummonSpecies.MERUS && now >= data.getLong(K_HALO) && (target || owner.tickCount - owner.getLastHurtByMobTimestamp() < 100) && data.contains(SummonerPower.K_TIER)) {
+            data.putLong(K_HALO, now + 400L);   // Angel's Halo: while the owner is busy, Merus casts the Insect or Fish card by himself (free)
+            Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, data.getInt(SummonerPower.K_TIER)))];
+            if (!SkillTargets.foes(owner, owner.position(), 16.0).isEmpty()) SummonerCanon.insect(owner, tier); else SummonerCanon.fish(owner, tier);
         }
         long rion = data.getLong(K_RION);
         if (rion > 0) rion(f, owner, level, data, now, rion, t, target);
