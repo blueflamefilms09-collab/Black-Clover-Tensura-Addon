@@ -1,0 +1,330 @@
+# Documentation index
+
+Generated map of `docs/`. Start with the front page [README](../README.md) or the long [original README](README_full.md).
+
+## Folders
+
+- [`arc/`](arc) (62 files)
+- [`armor_build/`](armor_build) (7 files)
+- [`attributes/`](attributes) (100 files)
+- [`audio/`](audio) (4 files)
+- [`avatar/`](avatar) (5 files)
+- [`bc_playermodels_previews/`](bc_playermodels_previews) (15 files)
+- [`beastwill_tails/`](beastwill_tails) (18 files)
+- [`belial/`](belial) (8 files)
+- [`berserk_weapons_previews/`](berserk_weapons_previews) (33 files)
+- [`blender/`](blender) (11 files)
+- [`body_parts_previews/`](body_parts_previews) (18 files)
+- [`boss_showcase/`](boss_showcase) (76 files)
+- [`bosses/`](bosses) (48 files)
+- [`bosses_bc_wave2_previews/`](bosses_bc_wave2_previews) (22 files)
+- [`canon/`](canon) (3 files)
+- [`classic_drops/`](classic_drops) (1 files)
+- [`companions/`](companions) (2 files)
+- [`compat/`](compat) (4 files)
+- [`curseforge/`](curseforge) (7 files)
+- [`deku_luffy/`](deku_luffy) (4 files)
+- [`design/`](design) (190 files)
+- [`devil_forms/`](devil_forms) (52 files)
+- [`devil_looks_previews/`](devil_looks_previews) (59 files)
+- [`djinn_design_previews/`](djinn_design_previews) (6 files)
+- [`djinn_weapon_previews/`](djinn_weapon_previews) (4 files)
+- [`dragon_ball/`](dragon_ball) (2 files)
+- [`dungeon/`](dungeon) (1 files)
+- [`dungeon_bosses_previews/`](dungeon_bosses_previews) (9 files)
+- [`dungeon_bosses_previews2/`](dungeon_bosses_previews2) (3 files)
+- [`elite/`](elite) (2 files)
+- [`exclusive/`](exclusive) (11 files)
+- [`gacha/`](gacha) (11 files)
+- [`gui_redesign/`](gui_redesign) (3 files)
+- [`hellblaze/`](hellblaze) (2 files)
+- [`heroweapon/`](heroweapon) (130 files)
+- [`ideas/`](ideas) (1 files)
+- [`items/`](items) (5 files)
+- [`labyrinth/`](labyrinth) (103 files)
+- [`magic/`](magic) (52 files)
+- [`mana/`](mana) (1 files)
+- [`mobs/`](mobs) (23 files)
+- [`npcs_bc_previews/`](npcs_bc_previews) (39 files)
+- [`owner/`](owner) (509 files)
+- [`owner_specs/`](owner_specs) (3 files)
+- [`perf/`](perf) (1 files)
+- [`preview/`](preview) (34 files)
+- [`previews/`](previews) (1810 files)
+- [`rebuild/`](rebuild) (3 files)
+- [`releases/`](releases) (56 files)
+- [`relic_hand/`](relic_hand) (27 files)
+- [`relic_visuals/`](relic_visuals) (9 files)
+- [`relics/`](relics) (10 files)
+- [`research/`](research) (32 files)
+- [`rukh/`](rukh) (6 files)
+- [`saiyan_armor/`](saiyan_armor) (2 files)
+- [`saiyan_hair/`](saiyan_hair) (13 files)
+- [`saiyan_hair_6.43.0/`](saiyan_hair_6.43.0) (1 files)
+- [`skill/`](skill) (1 files)
+- [`skill_icons/`](skill_icons) (10 files)
+- [`skill_icons_v2/`](skill_icons_v2) (8 files)
+- [`skill_icons_v3/`](skill_icons_v3) (29 files)
+- [`skills/`](skills) (18 files)
+- [`skilltree/`](skilltree) (1 files)
+- [`ui/`](ui) (2 files)
+- [`veldanava_spec/`](veldanava_spec) (1 files)
+- [`vfx_flipbook/`](vfx_flipbook) (59 files)
+- [`vfx_previews/`](vfx_previews) (27 files)
+- [`vfx_remake/`](vfx_remake) (110 files)
+- [`vfx_roblox_previews/`](vfx_roblox_previews) (20 files)
+- [`visual/`](visual) (1 files)
+- [`visual_upgrade/`](visual_upgrade) (31 files)
+- [`weapon_grip/`](weapon_grip) (2 files)
+- [`witch_designs_previews/`](witch_designs_previews) (3 files)
+
+## Top-level notes
+
+- [README_full.md](README_full.md): Anime Multiverse (Multiverse of Anime in Tensura)
+- [adaptability.md](adaptability.md): Adaptability (Unique skill, 3.70.0)
+- [advancements.md](advancements.md): Advancements: the tab "Multiverse of Anime" (1.49.0)
+- [all_fiction_rework.md](all_fiction_rework.md): All Fiction (God class) and Book Maker lead-in: rework
+- [amaterasu.md](amaterasu.md): Amaterasu and the Sharingan face fix (6.3.0)
+- [antimagic_aura.md](antimagic_aura.md): Anti-Magic runs on Aura (1.94.0)
+- [argonaut_rework.md](argonaut_rework.md): Argonaut rework: Firebolt folded into Argonaut, then made wiki-accurate
+- [armor_build.md](armor_build.md): Armour build: worn 3D models for every armour item
+- [art_scene_prompt.md](art_scene_prompt.md): Black Clover scene prompt (from the art pack)
+- [asset_pipeline.md](asset_pipeline.md): Asset pipeline
+- [attribute_authoring_guide.md](attribute_authoring_guide.md): Attribute authoring guide (0.54: the Black Clover Magic and VFX expansion)
+- [attunement.md](attunement.md): Meditation attunement: Beast Wills, Djinns, Devils and Spirits together
+- [audit_catches.md](audit_catches.md): Catch audit (follow-up of 4.80.1)
+- [bc_playermodels.md](bc_playermodels.md): Black Clover bosses on the redesigned player model
+- [beast_skills.md](beast_skills.md): Beast Will skills (3.58.0)
+- [beastwill.md](beastwill.md): Beast Will (3.45.0)
+- [beastwill_canon_rework.md](beastwill_canon_rework.md): Beast Will canon rework
+- [beastwill_forms.md](beastwill_forms.md): Beast Will forms: 3D cube bodies (3.61.0, arms and wings rebuilt in 3.62.0)
+- [beastwill_look.md](beastwill_look.md): Beast Will look pass (3.76.0)
+- [beastwill_new.md](beastwill_new.md): The 18 later Beast Wills
+- [beastwill_remake.md](beastwill_remake.md): Beast Will remake (3.60.0)
+- [beastwill_remake_design.md](beastwill_remake_design.md): Beast Will Remake: final design (pass 3 of 3)
+- [beastwill_tails.md](beastwill_tails.md): Beast Will cores and mesh tails
+- [beastwill_vfx.md](beastwill_vfx.md): Beast Will VFX: animal spirits and stronger ability effects (3.57.0 look pass)
+- [belial_rework.md](belial_rework.md): Belial rework (the Djinn of Magi: Hakuryuu Ren's Djinn)
+- [berserk_weapons.md](berserk_weapons.md): Berserk of Gluttony weapons: the rest of the Weapons of Mortal Sin, and the two-hand fix
+- [berserk_weapons_remake.md](berserk_weapons_remake.md): The Lords of the Mortal Sins: remake of the Berserk weapons
+- [better_combat.md](better_combat.md): Better Combat support (1.38.0)
+- [black_clover_bosses.md](black_clover_bosses.md): Black Clover bosses x3 (3.64.0)
+- [black_market_goods.md](black_market_goods.md): The Black Market has goods again, and every NPC shop has a type
+- [black_wings_removed.md](black_wings_removed.md): Black Wings was removed
+- [body_parts_pass.md](body_parts_pass.md): Body-parts pass: Saiyan monkey tail, Hydra fan, head scale
+- [boss_ai_engage.md](boss_ai_engage.md): Boss AI: bosses fight the minute a player is there (engage rule)
+- [boss_bars.md](boss_bars.md): Custom boss bars (release 1.106.0 builder "boss-bars")
+- [boss_cores.md](boss_cores.md): Boss Cores: cores from the deep bosses and four armour families
+- [boss_data_files.md](boss_data_files.md): Data-pack boss numbers: `data/anime_multiverse/arc_bosses/<boss id>.json` (Leon study fix 9)
+- [boss_dps_budget.md](boss_dps_budget.md): Boss per-second damage budget (DPS cap)
+- [boss_drops_audit.md](boss_drops_audit.md): Boss drops audit: every boss and what it drops today
+- [boss_drops_worthwhile.md](boss_drops_worthwhile.md): Worthwhile boss drops (a signature per boss, personal rolls, one-of-ones)
+- [boss_leon_combat.md](boss_leon_combat.md): Boss combat from the Leon study: reactive guard (#4) and attack timeline (#2)
+- [boss_leon_scaling.md](boss_leon_scaling.md): Boss scaling after the Leon study: Black Clover x3 counts (fix 1) and every boss scales by party size (fix 5)
+- [boss_overhaul.md](boss_overhaul.md): Boss overhaul, Charter Grimoires, boss bar, worn renderers, ranged relics and the Djinn update (1.25.0)
+- [boss_realm.md](boss_realm.md): The Boss Realm (bosses that are not dungeon bosses)
+- [boss_redesign_goku_sinbad.md](boss_redesign_goku_sinbad.md): Goku and Sinbad bosses: redesign (looks, forms, arts, bars, voice)
+- [boss_reference_leon.md](boss_reference_leon.md): Boss reference study: Leon Cromwell (TensuraLeonBoss) against our bosses
+- [boss_rules.md](boss_rules.md): Boss rules (1.37.0): no regeneration, no Unique/Ultimate skills, Lucius's combo AI
+- [boss_sinbad_phases.md](boss_sinbad_phases.md): Sinbad: phases, more health, the Magi look, anime drops (4.105.0)
+- [boss_vfx_buff_b1.md](boss_vfx_buff_b1.md): Boss effects and buffs, part 1: the refill framework and the four Zogratis bosses (1.35.0)
+- [boss_vfx_buff_b2.md](boss_vfx_buff_b2.md): Boss VFX and buffs, part B2 (1.35.0): the Devil Avatar, the Goliath, the Charybdis Spawn and the God of Order
+- [boss_vfx_buff_b3.md](boss_vfx_buff_b3.md): Boss VFX and buffs, part B3 (1.35.0): Zagred, the Blood-Red Commander, the Juggernaut, the Gatekeeper and the Grimoire Daemons
+- [bosses_bc_wave2.md](bosses_bc_wave2.md): Black Clover bosses, wave 2: redesigned player-model looks
+- [cast_animation_guide.md](cast_animation_guide.md): Spell-casting body animations: production guide
+- [celestial_requip_removed.md](celestial_requip_removed.md): Celestial Gate, keys, Spirit King and the Requip skill removed (3.36.0)
+- [codex.md](codex.md): The Codex: data-driven tabs, rules and learned spells (1.37.0)
+- [curseforge_changelog_3.85.0_to_4.99.2.md](curseforge_changelog_3.85.0_to_4.99.2.md): Multiverse of Anime: everything new from 3.85.0 to 4.99.2
+- [curseforge_changelog_4.0.0_to_4.95.1.md](curseforge_changelog_4.0.0_to_4.95.1.md): Multiverse of Anime: everything new since 3.105.0 (4.0.0 to 4.95.1)
+- [curseforge_changelog_5.18_to_5.25.md](curseforge_changelog_5.18_to_5.25.md): Multiverse of Anime: changelog 5.18.0 to 5.24.1 (for CurseForge)
+- [curseforge_changelog_5.18_to_5.32.md](curseforge_changelog_5.18_to_5.32.md): Multiverse of Anime: changelog 5.18.0 to 5.32.0 (for CurseForge)
+- [curseforge_changelog_5.33_to_5.48.md](curseforge_changelog_5.33_to_5.48.md): Multiverse of Anime: changelog 5.33.0 to 5.48.1 (for CurseForge)
+- [custom_particles.md](custom_particles.md): Custom particles (1.103.0)
+- [damage_scale_down.md](damage_scale_down.md): Damage scale-down: 10,000 a hit, 15,000 for one weapon, the Djinn band 4,000 to 8,000
+- [damage_scaling.md](damage_scaling.md): Damage scaling and the grimoire buff (3.90)
+- [demon_slayer_genesis_spec.md](demon_slayer_genesis_spec.md): The Genesis Demon-Slayer Sword (0.48)
+- [devil_contract.md](devil_contract.md): Devil Contract system (3.48.0)
+- [devil_contract_guide.md](devil_contract_guide.md): Devil Contract System: implementation guide for this repo (NeoForge 21.1.234, Minecraft 1.21.1)
+- [devil_contract_phase2.md](devil_contract_phase2.md): Devil contracts, phase 2: rules of the pact
+- [devil_double_magic.md](devil_double_magic.md): Double Magic (4.40.0 work): grimoire plus devil, One of One
+- [devil_forms.md](devil_forms.md): Devil forms and the devil's figure (3.97.0)
+- [devil_looks.md](devil_looks.md): Contract devils on the anime player model
+- [devil_m1.md](devil_m1.md): Devil M1 and magic boost (5.99.0)
+- [devil_mastery.md](devil_mastery.md): Devil Awakening: the devil contract as a mastered extra skill
+- [devil_pack_prompt.md](devil_pack_prompt.md): Prompt for another AI: the Devil Pack (copy everything below the line)
+- [devil_ritual_howto.md](devil_ritual_howto.md): devil_ritual_howto.md
+- [devil_trial_model.md](devil_trial_model.md): The Trial Devil's own model
+- [devil_worlds.md](devil_worlds.md): Devils of many worlds (3.76.0): the Devil Contract system finished
+- [discovery.md](discovery.md): Discovery: undiscovered things stay hidden
+- [djinn_bc_fix.md](djinn_bc_fix.md): Djinn binding with Better Combat (release 1.101.0)
+- [djinn_design_audit.md](djinn_design_audit.md): Djinn design audit
+- [djinn_gui.md](djinn_gui.md): The active Djinn panel (themed and animated)
+- [djinn_look.md](djinn_look.md): Djinn magic in its own element (3.75.0)
+- [djinn_rework_and_ranks.md](djinn_rework_and_ranks.md): Djinn design audit and relic-grade ranks: what changed
+- [djinn_roster_36.md](djinn_roster_36.md): The 36 Djinn (1.93.0): twelve buffed, twenty-four new
+- [djinn_roster_36_art.md](djinn_roster_36_art.md): The art of the 24 new Djinn (1.93.0): Bael to Murmur
+- [djinn_weapon_detail.md](djinn_weapon_detail.md): Djinn weapon detail pass and ability animations (5.25.0)
+- [djinn_weapons.md](djinn_weapons.md): Djinn weapons (1.34.0): the Half and Full Equip give a real, temporary weapon
+- [doubles_ui.md](doubles_ui.md): Real Double stack: switch between several doubles, and see them stacked
+- [dragon_ball_words.md](dragon_ball_words.md): The words of the Dragon Balls, taught ball by ball (4.95.0)
+- [dragon_balls.md](dragon_balls.md): Dragon Balls, Super Dragon Balls and Shenron
+- [dragon_balls_overpowered.md](dragon_balls_overpowered.md): Dragon Balls, overpowered wishes
+- [dragon_balls_voice.md](dragon_balls_voice.md): Dragon Balls by voice
+- [dragonball_skills.md](dragonball_skills.md): Dragon Ball skills (3.56.0)
+- [dream_painting_spec.md](dream_painting_spec.md): Dream Magic and Painting Magic (0.41)
+- [drops_extras_to_recipes_and_coins.md](drops_extras_to_recipes_and_coins.md): Extra drops: recipes and Tensura coins (5.13.0)
+- [dungeon_bosses_audit.md](dungeon_bosses_audit.md): Dungeon bosses and dungeon NPCs: the audit
+- [dungeon_bosses_rework.md](dungeon_bosses_rework.md): Dungeon-boss rework: the Floor Warden and the three creatures
+- [dungeon_bosses_rework2.md](dungeon_bosses_rework2.md): Dungeon-boss rework 2: the Labyrinth Guardians, a sound set, particle themes
+- [dungeon_map_gui_fix.md](dungeon_map_gui_fix.md): Dungeon Map GUI fix (1.105.0, builder map-gui)
+- [dungeon_party_ftb.md](dungeon_party_ftb.md): Dungeon parties on FTB Teams (5.0.0)
+- [elf_event.md](elf_event.md): Elf Reincarnation event (5.47.0, Shadow Palace 5.48.0)
+- [elsdocia_legacy.md](elsdocia_legacy.md): Elsdocia: Genesis grade, lineage and the Legacy of the Wizard Kings (1.97.0)
+- [elsdocia_rebuild.md](elsdocia_rebuild.md): Elsdocia rebuild (1.29.0)
+- [engraving_lock.md](engraving_lock.md): Engraving lock (4.33.0)
+- [extended_attributes_spec.md](extended_attributes_spec.md): Extended attributes (0.45): Light, World Tree, Dice, Slash, Compass, Mercury
+- [fairy_tail_celestial_books_removed.md](fairy_tail_celestial_books_removed.md): Fairy Tail, Celestial and Requip skill books removed
+- [faith_removed.md](faith_removed.md): The Faith skills, removed
+- [floating_grimoire_spec.md](floating_grimoire_spec.md): Low-profile floating grimoires: Blender blueprint (0.36)
+- [four_kingdoms_menu.md](four_kingdoms_menu.md): Four Kingdoms menu (0.46)
+- [game_magic_spec.md](game_magic_spec.md): Game Magic (0.49)
+- [goku_boss.md](goku_boss.md): The Goku boss
+- [goku_omega.md](goku_omega.md): Goku Omega
+- [grade_damage.md](grade_damage.md): Grade damage (1.97.0)
+- [grimoire_canon_leaves.md](grimoire_canon_leaves.md): Canon leaves
+- [grimoire_harness_julius_rouge_spec.md](grimoire_harness_julius_rouge_spec.md): Holster harness, Julius's Time grimoire and Rouge: combined Blender blueprint (0.35)
+- [grimoire_leaf_power.md](grimoire_leaf_power.md): Grimoire leaf power (4.83.0)
+- [grimoire_revamp.md](grimoire_revamp.md): Grimoire revamp: model and effects
+- [grimoire_slot_rework.md](grimoire_slot_rework.md): Grimoire Slot rework
+- [grimoire_sword_draw.md](grimoire_sword_draw.md): Grimoire Sword Draw (0.52)
+- [grimoire_weapon_store.md](grimoire_weapon_store.md): Store and draw weapons (Grimoire)
+- [gui_scale.md](gui_scale.md): GUI Size
+- [gui_theme.md](gui_theme.md): The Anime Multiverse GUI theme
+- [guide_fixes_p1.md](guide_fixes_p1.md): Guide fixes, P1 #2, #3, #5
+- [guide_fixes_p2.md](guide_fixes_p2.md): Guide fixes P2 (and the P3 / P4 items that could be checked here), the class damage hookup and the legacy grimoire costs
+- [hellblaze_katana.md](hellblaze_katana.md): Hellblaze, The Demon Sin as a katana
+- [image_prompts_grimoires.md](image_prompts_grimoires.md): Image prompts for Gemini or ChatGPT (grimoire art, icons, skill icons)
+- [image_prompts_my_skills.md](image_prompts_my_skills.md): Gemini prompt: icons for MY mod's skills (not Tensura's)
+- [index_boss_format.md](index_boss_format.md): How Tensura No Index builds its bosses (study for Goku, Kakashi and Sinbad)
+- [infinity_stones_design_owner.md](infinity_stones_design_owner.md): Infinity Stones: lore summary and design for multiverse-of-anime (nusmp)
+- [infinity_stones_phase_a.md](infinity_stones_phase_a.md): Infinity Stones, Phase A: the Infinity Stone slot (rework of the Wave 30 stones)
+- [infinity_stones_phase_b.md](infinity_stones_phase_b.md): Infinity Stones, Phase B (carriers, the reworked Snap, Loki's Scepter, Mind Stone leftovers, the Vormir altar)
+- [infinity_stones_proposal.md](infinity_stones_proposal.md): Infinity Stones: canon audit of the owner's design
+- [keybind_consolidation.md](keybind_consolidation.md): Keybind and skill-slot consolidation: audit and proposal
+- [kotodama_spec.md](kotodama_spec.md): Kotodama Magic (Word Soul) and the Zagred boss (0.47)
+- [labyrinth.md](labyrinth.md): The Labyrinth — Hybrid Anime Dungeon Architecture (1.35.0)
+- [living_dungeon.md](living_dungeon.md): The Living Dungeon (Tensura x Black Clover x Delicious in Dungeon)
+- [lucius_arc.md](lucius_arc.md): Lucius, the final arc (1.42.0)
+- [lucius_arena.md](lucius_arena.md): Lucius, balanced, and the arena of the Final Hour (1.46.0)
+- [lucius_god.md](lucius_god.md): Lucius, the god tier (1.45.0)
+- [magic_framework.md](magic_framework.md): The magic framework (1.27.0): adding a magic with zero edge-case fixes
+- [magic_knights.md](magic_knights.md): The Magic Knight system (3.67.0 and 3.68.0)
+- [magic_merge.md](magic_merge.md): The merge generator (1.27.0)
+- [mana_cores.md](mana_cores.md): Rank Mana Cores (3.51.0)
+- [mana_system.md](mana_system.md): The mana system (1.5.0), after "New Gen's BEST Power System EXPLAINED (Black Clover)" by The Weeb Commander
+- [mesh_packing.md](mesh_packing.md): Model packing and the detail limit (3.32.0)
+- [meteor_fall.md](meteor_fall.md): The shared meteor (`meteor_fall`)
+- [mirror_spec.md](mirror_spec.md): Mirror Magic overhaul (0.42) - Gauche Adlai
+- [mission_stars.md](mission_stars.md): Mission stars (3.67.0)
+- [mob_relics.md](mob_relics.md): Named mobs and relics (1.50.0)
+- [mode_armor_spec.md](mode_armor_spec.md): Transformation armour overlays: Blender blueprint (0.38)
+- [mythos_catalogue.md](mythos_catalogue.md): Tensura Mythos: skill catalogue (names and descriptions only)
+- [naruto_reference_prompts.md](naruto_reference_prompts.md): Reference art prompts (for Gemini / ChatGPT), Naruto effects
+- [naruto_vfx.md](naruto_vfx.md): Naruto VFX (6.4.0): Chidori, Kamui space ripple, Shadow Clone smoke
+- [nen_rework.md](nen_rework.md): Nen rework (3.57.0 content, owner request: "the nen ability need the VFX remade ... and the abilities for it suck, remake them")
+- [new_weapons_197.md](new_weapons_197.md): New weapons of 1.97.0: 13 Legend, 12 God and 10 Genesis grade weapons (wave 71)
+- [npcs_bc.md](npcs_bc.md): Black Clover NPCs and the Midnight Sun on the redesigned player model
+- [painting_palette_spec.md](painting_palette_spec.md): Painting Magic remake (0.44): palette & brush, mood, element counter, living illustrations
+- [performance_1_99.md](performance_1_99.md): Performance pass 1.99.0: rendering, event handlers and continuous mechanics
+- [playermodel.md](playermodel.md): The player-model kit (1.94.0, phase 1)
+- [playermodel_phase2.md](playermodel_phase2.md): The player-model kit, phase 2: the dungeon's humanoids (1.99.0)
+- [power_level_ramp.md](power_level_ramp.md): Hero and vassal weapon damage no longer starts at 10 000 (4.37.1)
+- [power_raise.md](power_raise.md): Power raise (3.74.0): Djinns, Beast Wills and Vassal Weapons 25 times stronger
+- [quests.md](quests.md): The questline: FTB Quests book "Multiverse of Anime" (1.49.0)
+- [quests_java.md](quests_java.md): Quests (Java side): the `anime_multiverse:event` trigger, fire points, quest installer
+- [rank_audit.md](rank_audit.md): Rank audit: every rank, tier or rarity the player reads, and the relic grade it now shows
+- [rankings.md](rankings.md): Rankings: one table for everything in the mod
+- [realm_design_pack.md](realm_design_pack.md): Realm design pack (5.43.0)
+- [realm_portals.md](realm_portals.md): Realm portals (6.1.0)
+- [realms.md](realms.md): Realm Gates (5.33.0): the Witches' Forest and the Hidden Sea Temple
+- [rebirth.md](rebirth.md): Rebirth: the Sigil of Rebirth and the Sigil of the Second Book
+- [reference_mods_study.md](reference_mods_study.md): Reference mods study: how other Tensura add-ons register and structure skills
+- [relic_attune_lock.md](relic_attune_lock.md): The attune lock (1.104.0)
+- [relic_fix_1_46.md](relic_fix_1_46.md): Relic fix 1.46.0: part 4 relics do not work / are not drawn
+- [relic_forge.md](relic_forge.md): The Relic Forge (1.41.0)
+- [relic_format.md](relic_format.md): The relic format (what every relic in the mod was built from)
+- [relic_hand_models.md](relic_hand_models.md): Relics as held objects (1.48.0)
+- [relic_head_feet_slots.md](relic_head_feet_slots.md): Head and feet relics in the Curios slots (3.12.0)
+- [relic_pairs.md](relic_pairs.md): Relic pairs: two weapons that come together (1.29.0)
+- [relic_sockets_and_evolution.md](relic_sockets_and_evolution.md): Relic sockets and visual evolution (1.29.0)
+- [relic_tiers_and_scaling.md](relic_tiers_and_scaling.md): Relic tiers and aura scaling
+- [relic_visuals.md](relic_visuals.md): Relic visuals: worn models, grade effects, armour art
+- [relic_worn_fix.md](relic_worn_fix.md): Worn relics on the player model: what was checked and fixed
+- [relics_of_many_worlds.md](relics_of_many_worlds.md): Relics of Many Worlds + the Djinn (1.24.0)
+- [relics_of_many_worlds_part2.md](relics_of_many_worlds_part2.md): Relics of Many Worlds, part 2 (waves 8 to 19, 1.25.0)
+- [relics_of_many_worlds_part4.md](relics_of_many_worlds_part4.md): Relics of the World, part 4 (waves 20 to 30, 1.41.0)
+- [research_prompt_gift_9999_gacha.md](research_prompt_gift_9999_gacha.md): Research prompt: the "Gift Level 9999 / Unlimited Gacha" skill (paste into a fresh Claude session)
+- [research_prompt_reincarnated_as_a_sword.md](research_prompt_reincarnated_as_a_sword.md): Prompt for a research session: "Reincarnated as a Sword" (Tensei shitara Ken deshita), seasons 1 and 2
+- [robe_anime.md](robe_anime.md): Robe sets as anime cloaks (1.48.0)
+- [rouge_spec.md](rouge_spec.md): Rouge (Red Thread of Fate): Blender build blueprint (0.34)
+- [runeblade_spec.md](runeblade_spec.md): Rimeheart Runeblade: technical & lore specification (0.32)
+- [saiyan.md](saiyan.md): Saiyan race — Stage 1 Foundation (3.63.0) and Stage 2 Combat, Goku and the form roster (3.65.0)
+- [saiyan_armor.md](saiyan_armor.md): Saiyan alloy armour (craftable set)
+- [saiyan_evolutions.md](saiyan_evolutions.md): Saiyan evolutions (5.11.0)
+- [saiyan_hair.md](saiyan_hair.md): Saiyan hair and the 3D Saiyan tail (made in Blender)
+- [saiyan_ki_blast_trail.md](saiyan_ki_blast_trail.md): Ki Blast, Rapid Barrage and the Flight Trail (5.12.0)
+- [saiyan_prodigy.md](saiyan_prodigy.md): Saiyan Prodigy and the Saiyan-blooded evolution
+- [saiyan_tech3.md](saiyan_tech3.md): Saiyan techniques III (3.71.0)
+- [saiyan_tripo_prompts.md](saiyan_tripo_prompts.md): Tripo3D prompts: Saiyan hair, armour and aura (for the Multiverse mod)
+- [saiyan_tripo_prompts_v2.md](saiyan_tripo_prompts_v2.md): Tripo3D prompts v2: made for the Minecraft mod
+- [seabed_temple.md](seabed_temple.md): The Seabed Temple (5.39.0)
+- [seabed_witch_extras.md](seabed_witch_extras.md): Witches' Forest and Seabed Temple: the missing parts (5.49.0)
+- [shinra_rework.md](shinra_rework.md): Shinra Kusakabe rework (Hell Walker, Devil's Footprints, Adolla Burst, Hell Conqueror)
+- [shishou_system.md](shishou_system.md): Shishou's Self-Evolution System and the System Lady (6.7.0)
+- [sin_weapons_abilities.md](sin_weapons_abilities.md): Berserk of Gluttony weapons: two more techniques and a passive each, and an effect of their own
+- [sinbad_boss.md](sinbad_boss.md): Sinbad, King of the Seven Seas (Magi) - arc boss
+- [sinbad_boss_lore.md](sinbad_boss_lore.md): Sinbad (Magi) - lore reference for a Minecraft boss
+- [skill_audit.md](skill_audit.md): Skill audit: every skill id this mod registers, what works and what does not
+- [skill_books_removed.md](skill_books_removed.md): The Skill Books and the book skills were removed
+- [skill_icon_prompts.md](skill_icon_prompts.md): Black Clover skill icon prompts
+- [skill_icons_rework.md](skill_icons_rework.md): Skill icon rework (v3): 121 repainted icons, 56 animated Ultimates
+- [skill_icons_study.md](skill_icons_study.md): Skill icon study: the Tensura house style and why ours looked childish
+- [skill_icons_v2.md](skill_icons_v2.md): Skill icons v2: redraw of the placeholder grimoire icons
+- [skill_icons_v3.md](skill_icons_v3.md): Skill icons v3: pixel-art redesign
+- [solid_cores.md](solid_cores.md): Solid cores: the rank Mana Cores and the Beast Will Core are no longer see-through
+- [spirit_aura.md](spirit_aura.md): The spirit aura, remade (3.77.0)
+- [spirit_lords.md](spirit_lords.md): Spirit Lords (0.102)
+- [spirits_boost.md](spirits_boost.md): Spirits update (6.2.0): spirits at Djinn level
+- [star_vfx_for_all.md](star_vfx_for_all.md): Star Magic for everybody: the new Star effects for every Star user, not just Spade
+- [summoner_beginnings_plan.md](summoner_beginnings_plan.md): Summoner of Beginnings: real anime summons with their own models (plan, nothing built yet)
+- [summoner_creatures.md](summoner_creatures.md): Summoner creatures (4.106.0)
+- [summoner_rework.md](summoner_rework.md): Summoner rework (owner request: "Any skills based off of the Summoner from Allen from the Hell Mode anime ... should all just be into that one skill as passives, actives, or mastery based ... change Summoner Lord of Summons to Summoner of Beginnings.")
+- [susanoo.md](susanoo.md): Susano'o (5.80.0)
+- [tiny_djinn.md](tiny_djinn.md): The Tiny Djinn: the Lesser Summon as a real little Djinn (1.105.0)
+- [transformation_fixes.md](transformation_fixes.md): Transformation fixes: forms and death, respawn, relog
+- [ui_hub.md](ui_hub.md): Multiverse Hub
+- [ui_scaling_study.md](ui_scaling_study.md): UI hub and early / mid / late scaling: study
+- [ui_weapon_page.md](ui_weapon_page.md): Weapon page of the Codex (upgrade options and mastery bars)
+- [ultimate_classes.md](ultimate_classes.md): Ultimate classes (Lord / King / God / Dragon) and the NUSkill cost fix
+- [ultimate_ranking_nightmares.md](ultimate_ranking_nightmares.md): How TR Nightmares ranks Ultimate skills, how Tensura Ascension awakens them, and what we should take
+- [unique_guardian.md](unique_guardian.md): Unique Guardian
+- [unlimited_gacha.md](unlimited_gacha.md): Unlimited Gacha (6.11.0, phase 1)
+- [unused_items_audit.md](unused_items_audit.md): Items with no use found (candidates, 5.86.0)
+- [vassal_enchanting.md](vassal_enchanting.md): Vassal weapons can be enchanted (4.33.0)
+- [vassal_forms_v2.md](vassal_forms_v2.md): Vassal forms v2: swinging chains and whips, remodelled axes, books and carriages
+- [veldanava_skills.md](veldanava_skills.md): Veldanava's ultimate skills (3.13.0 onward): Sandalphon, Lord of Judgment, Israfil, Lord of Trials (3.14.0) and Jibril, Lord of Rigor (3.15.0)
+- [version_gap_1.2.md](version_gap_1.2.md): Version gap check: v1.0.0 -> 1.1.0 -> 1.2.0
+- [vfx_roblox_pass.md](vfx_roblox_pass.md): Roblox-style VFX pass
+- [vfx_square_bug.md](vfx_square_bug.md): The square bug (release 1.105.0)
+- [weapon_grip.md](weapon_grip.md): Weapons are held on the grip (round 1.99.0, key `weapon_grip`)
+- [weapon_hold.md](weapon_hold.md): Hero weapon hold fit (4.45.0)
+- [weapon_scale_orientation.md](weapon_scale_orientation.md): Weapon size and orientation (1.29.0)
+- [weapon_skills.md](weapon_skills.md): Weapon skills: the Vassal weapons, the Djinn and the Beast Wills on the skill wheel
+- [weapon_tracker.md](weapon_tracker.md): Weapon Tracker (`/multiverse weapons`)
+- [weapons_spec.md](weapons_spec.md): Black Clover weapons: concept spec (0.28)
+- [weapons_utility_items.md](weapons_utility_items.md): Weapons no longer fight the hold-and-right-click items (4.89.4)
+- [wiki_magic_vfx.md](wiki_magic_vfx.md): The 30 wiki magics: effects, textures, armour, and the held-cast fix
+- [wings_on_back.md](wings_on_back.md): Wings on the back (visual.wingsOnBack)
+- [wizard_long_questionnaire.md](wizard_long_questionnaire.md): The long Tower Wizard questionnaire
+- [zagred_boss_gdd.md](zagred_boss_gdd.md): Zagred, the Devil of Kotodama: boss design document (0.51)
+- [zogratis_bosses.md](zogratis_bosses.md): The Zogratis bosses: design document and file map (1.20.0)

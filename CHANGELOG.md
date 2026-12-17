@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.53.2: Repository front page and docs map
+
+- NEW: a short, designed `README.md` (banner, badges, what is in it, install, build, where things are), `CONTRIBUTING.md`, `docs/INDEX.md` (map of the docs folder).
+- REPLACED: the root README is now the short front page. KEPT: the whole old README, word for word, as `docs/README_full.md`. Nothing else moved or deleted.
+- CAVEATS: docs only, no code change. GitHub repo description and topics could not be set from this session (settings writes are blocked); suggested topics: minecraft-mod, neoforge, tensura, black-clover, anime, geckolib.
+
 ## 6.53.1: Gacha weapons fitted to the size, bow and shield rules (fix)
 
 - FIXED: 6.53.0 failed 11 tests for the new Gacha weapons. veilbow now holds like vanilla's bow and has a BowSize tier; bastion_aegis joins the shield generator (blocking model, vanilla shield display), sits upright (place angle 90) and has its own trim colour; rimefang_dagger got its thickened `weapon_meshes_sz` copy; grip golden refreshed. `ShieldClassesTest` allows the one non-relic shield.
