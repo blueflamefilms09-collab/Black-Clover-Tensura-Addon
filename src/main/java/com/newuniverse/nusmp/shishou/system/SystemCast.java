@@ -75,6 +75,7 @@ final class SystemCast {
             case HIGH_SPEED_THOUGHT -> highSpeed(p, sl, c, now);
         };
         if (!did) return false;
+        SystemNet.sendFx(sl, c.ordinal(), p.position().add(0, 1.0, 0), p.getLookAngle());                          // lane shinso-ui: the cast's own effect (one small packet to players near)
         if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
         rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned())) / (free ? 3 : 1);

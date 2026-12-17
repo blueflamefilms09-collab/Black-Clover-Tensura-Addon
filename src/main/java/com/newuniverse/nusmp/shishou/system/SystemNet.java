@@ -89,6 +89,22 @@ public final class SystemNet {
 
     public static volatile Consumer<Hud> clientHud;
 
+    /** Lane shinso-ui: one cast's own effect (see {@link SystemFxRules}): which cast, where (the wielder) and which way he looks. 25 bytes, sent to players within {@link SystemFxRules#RANGE} blocks only, through the effect-packet budget. */
+    public record Fx(int cast, float x, float y, float z, float dx, float dy, float dz) implements CustomPacketPayload {
+        public static final Type<Fx> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_system_fx"));
+        public static final StreamCodec<FriendlyByteBuf, Fx> STREAM_CODEC = StreamCodec.of((b, p) -> { b.writeByte(p.cast()); b.writeFloat(p.x()); b.writeFloat(p.y()); b.writeFloat(p.z()); b.writeFloat(p.dx()); b.writeFloat(p.dy()); b.writeFloat(p.dz()); },
+                b -> new Fx(b.readUnsignedByte(), b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static volatile Consumer<Fx> clientFx;
+
+    /** Sends the effect of cast {@code cast} at {@code at}, looking along {@code dir}, to the players near it. At most one packet per cast; over the per-tick effect budget it is simply not shown. */
+    public static void sendFx(net.minecraft.server.level.ServerLevel level, int cast, net.minecraft.world.phys.Vec3 at, net.minecraft.world.phys.Vec3 dir) {
+        if (SystemFxRules.style(cast) == null || !com.newuniverse.nusmp.perf.PerfBudgets.effectPacket(level.getGameTime())) return;
+        PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, SystemFxRules.RANGE, new Fx(cast, (float) at.x, (float) at.y, (float) at.z, (float) dir.x, (float) dir.y, (float) dir.z));
+    }
+
     public static void send(ServerPlayer p, Hud h) { PacketDistributor.sendToPlayer(p, h); }
 
     public static void send(ServerPlayer p, View v) { PacketDistributor.sendToPlayer(p, v); }
@@ -100,6 +116,7 @@ public final class SystemNet {
         r.playToServer(Req.TYPE, Req.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) SystemService.onReq(sp, payload.kind(), payload.arg()); }));
         r.playToClient(View.TYPE, View.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<View> c = clientView; if (c != null) c.accept(payload); }));
         r.playToClient(Hud.TYPE, Hud.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Hud> c = clientHud; if (c != null) c.accept(payload); }));
+        r.playToClient(Fx.TYPE, Fx.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Fx> c = clientFx; if (c != null) c.accept(payload); }));
         r.playToClient(Cutscene.TYPE, Cutscene.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Cutscene> c = clientCutscene; if (c != null) c.accept(payload); }));
     }
 }
