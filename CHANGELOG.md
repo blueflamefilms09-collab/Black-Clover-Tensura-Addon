@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.85.0: Silver Tongue deal maker, the finished core (lane merge)
+
+- **NEW:** Silver Tongue lane up to its commit 7c355cc3: contract book item, one-step signing, goods, debts, storage, Client Under Contract, ten tricks, Enter Mind, evolution, and ten Mephisto powers (Foreclosure, Liquidate, Asset Freeze, Exchange, Ironclad, Rewrite, Conduct, House Always Wins, Grand Finale, True Form). Handoff: docs/owner/handoff/silver_tongue.md.
+- **KEPT:** everything from 6.84.1 (the Create World fix included). Nothing replaced.
+- **COST:** see the lane handoff (bounded per deal; admin `/pact`).
+- **NOT DONE:** 16 more Mephisto powers, passives, conditions/bounty/group/creature deals, advancements; voices are text only (no ElevenLabs credits spent). Miren not merged. Not seen in a game.
+
 ## 6.84.1: fix the world not loading (server config crash)
 
 - **FIXED:** the world would not open: loading `anime_multiverse-server.toml` threw a NullPointerException because two Summoner settings (`summonerScreen`, `summonerBookVisible`) used `defineInList`. They are now plain string settings with the same defaults; the code already treats any other text as the default behaviour. New test `NoDefineInListTest` blocks `defineInList` everywhere.
