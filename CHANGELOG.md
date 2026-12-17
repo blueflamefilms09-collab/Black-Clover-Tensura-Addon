@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.76.1: fix GL_OUT_OF_MEMORY (the particle atlas was 1 GiB)
+
+CAUSE (from the owner's latest.log): Minecraft stitches every png under `textures/particle` into one atlas. This mod has 2,198 of them (144.6 million pixels, four of them 2048 x 2048), so the particle atlas became 16384 x 16384 (log line "Created: 16384x16384x0 minecraft:textures/atlas/particles.png-atlas") = 1 GiB of video memory. About 30 s after joining a world the driver answered `GL_OUT_OF_MEMORY ... Failed to allocate memory for texture` and the game died.
+FIX (NEW file): `assets/minecraft/atlases/particles.json` adds a filter that keeps only the 434 sprites named by the `particles/*.json` files (0.18 million pixels) in the atlas. All other particle pngs are untouched on disk and still load as direct textures for the layers that draw them (153 source files use them that way), so no effect changes.
+KEPT: every texture file, every particle. To restore the old atlas, delete the one atlas file.
+COST: video memory for the particle atlas drops from about 1 GiB to a few MB; no per-tick cost.
+TESTS: `ParticleAtlasFilterTest` (passes locally): every sprite a particle json names exists and is not dropped. NOT SEEN IN A GAME: if a particle shows as a purple-black square, tell me which one and its name goes on the keep list.
+
 ## 6.76.0: ART-2 merged: gear balance review and rendered armour icons
 
 REPLACED (owner yes): armour points of the follower armour sets (light sets 15 to 17, Fenrir 13 to 16, Frost Hunter 19 to 20, Bastion Plate 24 to 22 so it no longer equals the Boss Core Aegis, toughness adjusted) and Bastion Aegis durability 1200 to 800 (lane's paper review vs Trophy Plate, Lucifero, netherite, Boss Core Aegis; `docs/owner/art/gacha_gear_balance.md`). 23 of the 28 follower armour item icons are now rendered from the approved armour models; the old icons are kept in `docs/owner/art/npc_armour/item_icons_v1/`.
