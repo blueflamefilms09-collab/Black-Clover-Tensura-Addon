@@ -112,4 +112,11 @@ public final class GachaRules {
     }
 
     public static int dayOf(long millis) { return (int) (millis / 86_400_000L); }
+
+    /** 6.77.3 (owner: mastery of the Gift is too easy to farm): the mastery a roll batch gives, never more than dailyPct percent of the skill's maximum per day. */
+    public static double masteryGain(double perRoll, int rolls, double maxMastery, double gainedToday, double dailyPct) {
+        double want = Math.max(0.0, perRoll) * Math.max(0, rolls);
+        double room = Math.max(0.0, maxMastery * Math.max(0.0, dailyPct) / 100.0 - Math.max(0.0, gainedToday));
+        return Math.min(want, room);
+    }
 }

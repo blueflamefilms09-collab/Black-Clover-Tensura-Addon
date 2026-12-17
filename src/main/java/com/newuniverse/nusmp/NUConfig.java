@@ -31,7 +31,7 @@ public final class NUConfig {
     /** Unlimited Gacha stages (gacha/GachaStageRules): the weak Unique and the OP Ultimate. */
     public static final ModConfigSpec.BooleanValue GACHA_STAGES;
     public static final ModConfigSpec.IntValue GACHA_UNIQUE_CEILING;
-    public static final ModConfigSpec.DoubleValue GACHA_UNIQUE_COST_MULT, GACHA_MASTERY_PER_ROLL;
+    public static final ModConfigSpec.DoubleValue GACHA_UNIQUE_COST_MULT, GACHA_MASTERY_PER_ROLL, GACHA_MASTERY_DAILY_PCT;
 
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
@@ -163,6 +163,7 @@ public final class NUConfig {
         GACHA_UNIQUE_CEILING = b.comment("Highest rarity the weak Unique stage can draw, as the rarity number: 0 E, 1 N, 2 R, 3 SR, 4 SSR, 5 SSSR, 6 UR, 7 SUR, 8 EX. Anything above becomes Error.").defineInRange("gachaUniqueCeiling", 3, 0, 8);
         GACHA_UNIQUE_COST_MULT = b.comment("Multiplier on the roll price at the weak Unique stage (2.0 = double).").defineInRange("gachaUniqueCostMult", 2.0, 0.0, 100.0);
         GACHA_MASTERY_PER_ROLL = b.comment("Mastery the Unlimited Gacha gains per roll (so rolling masters the Unique and unlocks the Ultimate). 0 = rolls give no mastery.").defineInRange("gachaMasteryPerRoll", 5.0, 0.0, 1000.0);
+        GACHA_MASTERY_DAILY_PCT = b.comment("The most mastery of the Unlimited Gacha that rolling can give per day, as a percent of the skill's maximum (6.77.3, so it cannot be farmed to the Ultimate in a day). 100 = no limit.").defineInRange("gachaMasteryDailyPct", 5.0, 0.0, 100.0);
         b.pop();
 
         b.push("danmachi");

@@ -66,7 +66,13 @@ public final class GachaService {
         try {
             Skills sk = SkillAPI.getSkillsFrom(p);
             ManasSkillInstance inst = sk.getSkill(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()).or(() -> sk.getSkill(NUSkills.UNLIMITED_GACHA.getId())).orElse(null);
-            if (inst != null) { inst.addMasteryPoint(p, per * rolls); inst.markDirty(); }
+            if (inst != null) {
+                GachaState s = st(p);
+                long day = GachaRules.dayOf(System.currentTimeMillis());
+                if (s.meta("md") != day + 1) { s.setMeta("md", day + 1); s.setMeta("mg", 0L); }          // meta 0 is "unset", so the day is stored plus one
+                double gain = GachaRules.masteryGain(per, rolls, inst.getMaxMastery(), s.meta("mg") / 100.0, NUConfig.GACHA_MASTERY_DAILY_PCT.get());
+                if (gain > 0) { inst.addMasteryPoint(p, gain); inst.markDirty(); s.setMeta("mg", s.meta("mg") + Math.round(gain * 100)); }
+            }
         } catch (RuntimeException | LinkageError ignored) {
             // no mastery without the skill list
         }

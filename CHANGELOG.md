@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.77.3: Unlimited Gacha mastery cannot be farmed
+
+NEW: server setting `gachaMasteryDailyPct` (default 5): rolling gives at most 5 % of the skill's maximum mastery per day (about 20 days to the Ultimate by rolls alone). 100 = old behaviour. Pure rule `GachaRules.masteryGain`.
+KEPT: mastery per roll (`gachaMasteryPerRoll`), the daily roll caps, the cooldown, and every other way of gaining mastery.
+COST: two small numbers per player in the Gacha save, one read per roll.
+TESTS: GachaRulesTest.masteryGainIsCappedPerDay (pass locally).
+NOT DONE: nothing seen in a game; other mastery sources of the Gift (none known) are not capped.
+
 ## 6.77.2: the Wavecaller Adept holds its staff
 
 REPLACED: the Wavecaller Adept follower now holds the Wavecaller Staff (engraved through its table); the generic armour/weapon fill leaves it alone.

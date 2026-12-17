@@ -60,4 +60,11 @@ class GachaRulesTest {
         java.util.Set<String> ids = new java.util.HashSet<>();
         for (int i = 0; i < GachaCards.ALL.size(); i++) { assertTrue(ids.add(GachaCards.ALL.get(i).id())); assertEquals(i, GachaCards.index(GachaCards.ALL.get(i).id())); }
     }
+
+    @org.junit.jupiter.api.Test
+    void masteryGainIsCappedPerDay() {
+        org.junit.jupiter.api.Assertions.assertEquals(10.0, GachaRules.masteryGain(5, 2, 1000, 0, 5), 1e-9);
+        org.junit.jupiter.api.Assertions.assertEquals(50.0, GachaRules.masteryGain(5, 100, 1000, 0, 5), 1e-9);
+        org.junit.jupiter.api.Assertions.assertEquals(0.0, GachaRules.masteryGain(5, 10, 1000, 50, 5), 1e-9);
+    }
 }
