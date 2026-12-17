@@ -41,7 +41,9 @@ class SkillIconsV3Test {
             // the Unlimited Gacha's OP stage (docs/unlimited_gacha.md): the staged 32 px picture of the owner's art
             "unlimited_gacha_ultimate",
             // 6.70.0: Mana Sense, the Unlimited Gacha toggle (a copy of the Gacha icon until it gets its own)
-            "mana_sense_gacha");
+            "mana_sense_gacha",
+            // Silver Tongue, Mephisto and Client Under Contract (docs/owner/silver_tongue_pack): painted by the owner's pack tools, animated from textures/skill/anim
+            "silver_tongue", "mephisto", "client_under_contract");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();
