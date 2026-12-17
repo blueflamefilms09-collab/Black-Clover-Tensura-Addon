@@ -32,6 +32,33 @@ public final class SummonerFightRules {
     public static final double PLAYER_SHARE_PER_SECOND = 0.40;
     public static final int WINDOW_TICKS = 20;
 
+    /** Vanilla's armour rule: the share of a hit that is left after {@code armor} and {@code toughness} (1 = no armour). */
+    public static double armorFactor(double damage, double armor, double toughness) {
+        if (!(damage > 0) || !(armor > 0)) return 1.0;
+        double f = 2.0 + Math.max(0.0, toughness) / 4.0;
+        double g = Math.max(armor * 0.2, Math.min(20.0, armor - damage / f));
+        return Math.max(0.2, Math.min(1.0, 1.0 - g / 25.0));
+    }
+
+    /** The share of a hit that the Resistance effect leaves (amplifier 0 = 80 %, 4 or more = nothing); -1 = no effect. */
+    public static double resistFactor(int amplifier) {
+        return amplifier < 0 ? 1.0 : Math.max(0.0, 1.0 - 0.2 * (Math.min(amplifier, 9) + 1));
+    }
+
+    /** Largest factor a pierced hit is raised by (a foe that takes almost nothing cannot make the number run away). */
+    public static final double MAX_PIERCE_SCALE = 20.0;
+
+    /**
+     * God steps ignore a share of the target's resistance and armour. {@code left} is the share of the hit that gets through (armour times Resistance), {@code pierce} 0..1 the share ignored.
+     * The hit is scaled so that the share left becomes {@code left + (1 - left) * pierce}.
+     */
+    public static double pierceScale(double left, double pierce) {
+        double p = Double.isFinite(pierce) ? Math.max(0.0, Math.min(1.0, pierce)) : 0.0;
+        if (p <= 0.0 || !(left < 1.0)) return 1.0;
+        if (left <= 0.01) return MAX_PIERCE_SCALE;
+        return Math.max(1.0, Math.min(MAX_PIERCE_SCALE, (left + (1.0 - left) * p) / left));
+    }
+
     /** Health the creature gets: {@code attribute} goes on the MAX_HEALTH attribute, {@code reduction} (0 to 0.8) is taken off every hit it receives. */
     public record HealthPlan(double attribute, double reduction) { }
 
@@ -53,7 +80,7 @@ public final class SummonerFightRules {
     public static final class Swarm {
         public static final int MAX_ENTRIES = 512;
 
-        private static final class Slot { long start; int hits; double dealt; }
+        private static final class Slot { long start; int hits; double dealt; boolean shred; }
 
         private final Map<UUID, Slot> map = new HashMap<>();
 
@@ -65,6 +92,7 @@ public final class SummonerFightRules {
                 s.start = tick;
                 s.hits = 0;
                 s.dealt = 0.0;
+                s.shred = false;
             }
             return s;
         }
@@ -81,6 +109,14 @@ public final class SummonerFightRules {
             double allowed = budget > 0 ? Math.max(0.0, Math.min(want, budget - s.dealt)) : want;
             s.dealt += allowed;
             return allowed;
+        }
+
+        /** Crushing Presence: true for the first caller on this target in the current second, false for every other follower of the army. */
+        public boolean claimShred(UUID target, long tick) {
+            Slot s = slot(target, tick);
+            if (s.shred) return false;
+            s.shred = true;
+            return true;
         }
 
         public int size() { return map.size(); }

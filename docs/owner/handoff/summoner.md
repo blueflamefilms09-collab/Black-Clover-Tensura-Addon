@@ -37,3 +37,12 @@ NEW
 NOT BUILT YET (honest list): Rocanel (magic store), Tsubame (nests and teleport), Solarin (spawn ward), Merus (attribute granting and halo); Hatch's "stung mob fights for you" and egg laying; all awakened moves (next push).
 COST: a follower without a ready move does a few field reads per 10 ticks. A move that fires does one entity query, at most 8 foes (Genbu: 24 allies), waits 100 ticks or more: 16 followers = about 2 moves a second at the very worst. No packets of its own, nothing spawned, no block changed.
 CAVEATS: not seen in a game; Hayate's dash uses a plain teleport after a collision check; Okiyosan's nail ignores line of sight on purpose (as the pack says).
+
+## Step 2c: God steps and Spirit Power (God arts are the next push, 2c-2)
+NEW
+- God steps (Ultimate only, read from the owner's mastery when the follower is made; setting `summonerGodSteps` true): the follower's hit ignores 20/40/60/80/100 % of the target's armour and Resistance (`SummonerFightRules.pierceScale`, never against players); Crushing Presence (step 1+): a foe under 80 % of your EP loses 3 % max health (0.3 % boss), once a second for the whole army; Divine Verdict (step 2+): ends a foe under 60 % of your EP below 25 % / 50 % / any health (never a boss, never a player); Army of One: followers never hurt each other.
+- Spirit Power: per player, saved in the player's own data (`nusmp_spirit`), grows by `SummonerPowerRules.spiritGain` when a follower of an Ultimate owner lands the killing blow (60 for an equal foe, tiny for weak ones, 500 for a boss), capped at 1,000 to 5,000 by God step. Shown on the action bar at most once a second. Admin: `/multiverse summoner spirit` and `spirit set <n>` (op).
+- Tests: pierce, armour, resistance, once-a-second shred claim in `SummonerFightRulesTest`; `summoner.power` self-test.
+NOT YET: God arts that spend the bar (Grand Muster, King's Territory, All Awaken, Phoenix Pact, Descent of Rion), magic crystal gain, the bar on screen (grimoire step), "walk through allies" of Army of One, step refresh for a follower already out when mastery grows (the step is read at creation).
+COST: per hit two EP reads and a few multiplications; per kill one skill lookup; no packets except one action-bar line a second at most. No new entities.
+CAVEATS: not seen in a game. Pierce scales the hit by the armour and Resistance a target has (one strike, no second damage source), capped at x20.

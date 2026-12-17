@@ -89,6 +89,7 @@ public final class SummonerSelfTests {
         if (swarm.size() > com.newuniverse.nusmp.skill.rules.SummonerFightRules.Swarm.MAX_ENTRIES) return Result.fail("the swarm table grew past its bound: " + swarm.size());
         var plan = com.newuniverse.nusmp.skill.rules.SummonerFightRules.healthPlan(8, 3, 12.0, 100);
         if (plan.attribute() > 1024.0 || plan.reduction() < 0.0 || plan.reduction() > 0.8) return Result.fail("the health plan left its bounds");
+        if (com.newuniverse.nusmp.skill.rules.SummonerFightRules.pierceScale(0.5, 1.0) != 2.0 || com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(4) != 5000) return Result.fail("the God step numbers are off");
         int moves = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);

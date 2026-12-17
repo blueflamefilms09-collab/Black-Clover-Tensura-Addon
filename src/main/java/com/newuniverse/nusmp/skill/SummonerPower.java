@@ -11,6 +11,7 @@ import com.newuniverse.nusmp.skill.rules.SummonerPowerRules;
 import com.newuniverse.nusmp.skill.rules.Tier;
 import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.tensura.util.EnergyHelper;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.registries.Registries;
@@ -39,7 +40,7 @@ public final class SummonerPower {
     private SummonerPower() {}
 
     /** Persistent-data keys on a follower (all optional: a follower without {@link #K_RANK} fights the old way). */
-    public static final String K_RANK = "nusmp_sp_rank", K_TIER = "nusmp_sp_tier", K_MASTERY = "nusmp_sp_mastery", K_CLASS = "nusmp_sp_class", K_REDUCE = "nusmp_sp_reduce", K_GUEST = "nusmp_sp_guest";
+    public static final String K_RANK = "nusmp_sp_rank", K_TIER = "nusmp_sp_tier", K_MASTERY = "nusmp_sp_mastery", K_CLASS = "nusmp_sp_class", K_REDUCE = "nusmp_sp_reduce", K_GUEST = "nusmp_sp_guest", K_STEP = "nusmp_sp_step", K_SPIRIT = "nusmp_spirit";
 
     private static final SummonerFightRules.Swarm SWARM = new SummonerFightRules.Swarm();
 
@@ -65,6 +66,7 @@ public final class SummonerPower {
             var data = mob.getPersistentData();
             data.putInt(K_RANK, rank);
             data.putInt(K_TIER, tier.ordinal());
+            data.putInt(K_STEP, SummonerPowerRules.godStep(tier, mf));
             data.putDouble(K_MASTERY, SummonerPowerRules.fightMastery(tier, mf));
             data.putInt(K_CLASS, tier.ultimate() && cls != null ? cls.ordinal() : -1);
             AttributeInstance hp = mob.getAttribute(Attributes.MAX_HEALTH);
@@ -92,6 +94,8 @@ public final class SummonerPower {
         long now = follower.level().getGameTime();
         double share = SWARM.share(target.getUUID(), now, tier);
         double fin = SummonerPowerRules.finalHit(scaled, todaysHit, share);
+        int step = NUConfig.summonerGodSteps() && data.contains(K_STEP) ? data.getInt(K_STEP) : -1;
+        if (step >= 0 && !(target instanceof Player)) fin = godStepHit(follower, owner, target, fin, step, now);   // 6.76.0: the God steps (never against players)
         if (target instanceof Player p) {
             fin = SWARM.take(p.getUUID(), now, fin, p.getMaxHealth() * SummonerFightRules.PLAYER_SHARE_PER_SECOND);
             fin = BalanceLaw.cap(p, (float) fin);   // last, so "never weaker than today" cannot get around the limit on players
@@ -121,6 +125,67 @@ public final class SummonerPower {
         d.putInt(SummonerSpecialRunner.K_REFLECT, left - 1);
         float back = com.newuniverse.nusmp.skill.rules.SummonerSpecials.reflected(amount, 0.5);
         if (back > 0f) strike(m, owner, attacker, back);
+    }
+
+    private static double ep(LivingEntity e) {
+        try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError ex) { return 0.0; }
+    }
+
+    /**
+     * The God steps of the Ultimate on one hit (docs: pack file 3): the hit ignores a share of armour and Resistance (20 % per step up to all of it), Crushing Presence takes a share of max health once a second
+     * for the whole army, Divine Verdict ends a weaker, beaten foe. Never against a boss for the last two, never against a player at all.
+     */
+    private static double godStepHit(Mob follower, ServerPlayer owner, LivingEntity target, double fin, int step, long now) {
+        double hit = fin;
+        double armor = SummonerFightRules.armorFactor(fin, target.getArmorValue(), target.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
+        var res = target.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+        double left = armor * SummonerFightRules.resistFactor(res == null ? -1 : res.getAmplifier());
+        hit *= SummonerFightRules.pierceScale(left, SummonerPowerRules.pierce(step));
+        boolean boss = BalanceLaw.isBoss(target);
+        double ownerEp = ep(owner), targetEp = ep(target);
+        double frac = SummonerPowerRules.shred(step, ownerEp, targetEp, boss, false);
+        if (frac > 0.0 && SWARM.claimShred(target.getUUID(), now)) hit += frac * target.getMaxHealth();
+        double share = target.getMaxHealth() > 0 ? target.getHealth() / target.getMaxHealth() : 1.0;
+        if (SummonerPowerRules.verdict(step, ownerEp, targetEp, share, boss, false)) hit = Math.max(hit, target.getHealth() * 10.0 + 10.0);
+        return hit;
+    }
+
+    // ---------------------------------------------------------------- Spirit Power (the bar of the God arts)
+    /** Spirit Power of a player now (0 for a player without the Ultimate). Saved with the player. */
+    public static int spirit(ServerPlayer p) { return Math.max(0, p.getPersistentData().getInt(K_SPIRIT)); }
+
+    /** The God step of a player (-1 without the Ultimate). */
+    static int stepOf(ServerPlayer p) {
+        try {
+            ManasSkillInstance inst = SummonerSkill.holder(p);
+            if (inst == null || !(inst.getSkill() instanceof NUSkill n)) return -1;
+            return SummonerPowerRules.godStep(n.tier(inst, p), NUSkill.masteryFrac(inst));
+        } catch (RuntimeException e) { return -1; }
+    }
+
+    /** Adds to the bar, never above the bar's size for the player's step. Returns the new value. */
+    static int addSpirit(ServerPlayer p, int gain, int step) {
+        int max = SummonerPowerRules.spiritMax(step), now = Math.min(max, spirit(p) + Math.max(0, gain));
+        p.getPersistentData().putInt(K_SPIRIT, now);
+        return now;
+    }
+
+    /** A death: when a follower of an Ultimate owner dealt the last blow, the owner's Spirit Power grows (60 for a foe of their own strength, much less for weak ones, 500 for a boss). */
+    public static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (!NUConfig.summonerGodSteps() || !NUConfig.summonerRealFighters() || event.getEntity().level().isClientSide) return;
+        if (!(event.getSource().getDirectEntity() instanceof Mob m) || !m.getPersistentData().contains(K_RANK)) return;
+        ServerPlayer owner = ownerOf(m);
+        if (owner == null || event.getEntity() == owner) return;
+        int step = stepOf(owner);
+        if (step < 0) return;
+        LivingEntity dead = event.getEntity();
+        int gain = SummonerPowerRules.spiritGain(ep(owner), ep(dead), BalanceLaw.isBoss(dead));
+        if (gain <= 0) return;
+        int before = spirit(owner), now = addSpirit(owner, gain, step);
+        if (now != before && owner.tickCount - owner.getPersistentData().getInt("nusmp_spirit_msg") >= 20) {
+            owner.getPersistentData().putInt("nusmp_spirit_msg", owner.tickCount);
+            owner.displayClientMessage(Component.literal("Spirit Power " + now + " / " + SummonerPowerRules.spiritMax(step)), true);
+        }
     }
 
     /** Hits {@code target} for a follower: the follower is the direct source, its owner the one who caused it. True when the target took damage. */
@@ -174,6 +239,19 @@ public final class SummonerPower {
                     c.getSource().sendSuccess(() -> Component.literal("Special moves ready again on " + n + " follower(s)."), true);
                     return n;
                 }))
+                .then(Commands.literal("spirit").requires(s -> s.hasPermission(2))
+                        .executes(c -> {
+                            if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                            int step = stepOf(p);
+                            c.getSource().sendSuccess(() -> Component.literal("Spirit Power " + spirit(p) + " / " + SummonerPowerRules.spiritMax(step) + " (God step " + step + ")"), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("set").then(Commands.argument("amount", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 5000)).executes(c -> {
+                            if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                            p.getPersistentData().putInt(K_SPIRIT, Math.min(SummonerPowerRules.spiritMax(Math.max(0, stepOf(p))), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "amount")));
+                            c.getSource().sendSuccess(() -> Component.literal("Spirit Power is now " + spirit(p)), true);
+                            return 1;
+                        }))))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2)).executes(c -> adminPower(c.getSource())));
     }
 

@@ -223,6 +223,8 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
     public boolean hurt(DamageSource source, float amount) {
         if (isPerformer() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (!level().isClientSide && source.getEntity() instanceof ServerPlayer sp && sp.getUUID().equals(ownerOf())) return false;
+        if (source.getDirectEntity() != null && source.getDirectEntity() != this && ownerOf() != null && source.getDirectEntity().getPersistentData().hasUUID(OWNER_KEY)
+                && ownerOf().equals(source.getDirectEntity().getPersistentData().getUUID(OWNER_KEY))) return false;   // 6.76.0: Army of One, followers never hurt each other
         if (!level().isClientSide && amount > 0f) SummonerPower.reflectBack(this, source, amount);   // 6.76.0: Mira's Reflect
         double reduce = getPersistentData().getDouble(SummonerPower.K_REDUCE);
         return super.hurt(source, reduce > 0 ? SummonerFightRules.mitigate(amount, reduce) : amount);   // 6.76.0: health above Minecraft's limit is damage reduction

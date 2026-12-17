@@ -50,4 +50,24 @@ class SummonerFightRulesTest {
         assertEquals(100f, SummonerFightRules.mitigate(100f, Double.NaN), 1e-4);
         assertEquals(20f, SummonerFightRules.mitigate(100f, 5.0), 1e-4);   // never more than 80 % off
     }
+
+    @Test
+    void godStepsPierceAndShredOncePerSecond() {
+        assertEquals(1.0, SummonerFightRules.pierceScale(1.0, 1.0), 1e-12);        // nothing to ignore
+        assertEquals(1.0, SummonerFightRules.pierceScale(0.5, 0.0), 1e-12);
+        assertEquals(2.0, SummonerFightRules.pierceScale(0.5, 1.0), 1e-12);        // all of it ignored: back to the full hit
+        assertEquals(1.2, SummonerFightRules.pierceScale(0.5, 0.2), 1e-9);         // 0.5 + 0.5 * 0.2 = 0.6, over 0.5
+        assertEquals(SummonerFightRules.MAX_PIERCE_SCALE, SummonerFightRules.pierceScale(0.0, 1.0), 0);
+        assertTrue(SummonerFightRules.pierceScale(Double.NaN, Double.NaN) >= 1.0);
+        assertEquals(1.0, SummonerFightRules.armorFactor(10, 0, 0), 0);
+        assertTrue(SummonerFightRules.armorFactor(10, 20, 8) < 1.0 && SummonerFightRules.armorFactor(10, 20, 8) >= 0.2);
+        assertEquals(0.8, SummonerFightRules.resistFactor(0), 1e-12);
+        assertEquals(0.0, SummonerFightRules.resistFactor(4), 1e-12);
+        assertEquals(1.0, SummonerFightRules.resistFactor(-1), 1e-12);
+        var sw = new SummonerFightRules.Swarm();
+        UUID t = UUID.randomUUID();
+        assertTrue(sw.claimShred(t, 50));
+        assertFalse(sw.claimShred(t, 55));
+        assertTrue(sw.claimShred(t, 50 + SummonerFightRules.WINDOW_TICKS));
+    }
 }

@@ -39,6 +39,7 @@ public final class SkillEvents {
      * cancel the death and stand the player back up in this very event: only a player who is really dead then loses their summons.
      */
     public static void onDeath(LivingDeathEvent event) {
+        try { SummonerPower.onKill(event); } catch (RuntimeException | LinkageError ignored) { /* the bar is never allowed to break a death */ }
         if (!(event.getEntity() instanceof ServerPlayer player) || event.isCanceled()) return;
         var server = player.getServer();
         if (server == null) return;
