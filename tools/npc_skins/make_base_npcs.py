@@ -75,7 +75,12 @@ def hair_gale(s):
     for sx in (1, -1): a.box('armorHead', [4.3 if sx > 0 else -5.3, 21, -3.4], [1, 9, 2], 'h', .15, [0, 0, 3 * sx], [4.8 * sx, 30, -3], seed=9, mirror=False)
     return a
 def hair_void(s):
-    a = H(s)
+    a = H(s, ['s'])
+    for sx in (1, -1):                                          # elf ears: three stacked boxes that step up, back and out into a point (skin colour, plain 1 px pieces)
+        x0 = 4.4 if sx > 0 else -5.4; xo = 1 if sx > 0 else -1
+        a.box('armorHead', [x0, 23.5, -1], [1, 3, 2], 's', .05, seed=11, mirror=False)
+        a.box('armorHead', [x0 + xo * .6, 26.5, -.2], [1, 2, 1], 's', .05, seed=12, mirror=False)
+        a.box('armorHead', [x0 + xo * 1.2, 28.5, .6], [1, 2, 1], 's', .05, seed=13, mirror=False)
     a.box('armorHead', [-4.8, 16, 4.0], [10, 15, 2], 'h', .2, [4, 0, 0], [0, 30, 4], seed=3, mirror=False)
     for sx in (1, -1): a.box('armorHead', [4.4 if sx > 0 else -5.4, 21, -3.6], [1, 8, 2], 'h', .15, seed=7, mirror=False)
     return a
