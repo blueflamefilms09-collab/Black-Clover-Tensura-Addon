@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.64.1: build fix
+
+- FIXED: a duplicate variable name in the Consolidation chat offer (6.62.0) broke the compile; 6.62.0 and 6.63.0 had no jar. 6.64.1 carries all of 6.60.0 to 6.64.0.
+
 ## 6.64.0: Top rarities not locked by density; clearer crystal and Lady texts
 
 - CHANGED (owner): a roll above the place's density cap is no longer always turned into Error: it survives with a chance that grows with density (1.2% at density 1, 2.5%, 4.5%, 8%, 15% at 5; density 6 keeps the full rate). Pity and stage ceilings unchanged. Old behaviour = the 4-argument `GachaRules.roll`. Numbers are a first pass: say if you want them different.

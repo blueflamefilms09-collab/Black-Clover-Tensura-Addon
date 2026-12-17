@@ -85,9 +85,9 @@ public final class SystemConsolidate {
             Component take = Component.literal(" [Take]").withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate " + n)));
             p.sendSystemMessage(Component.literal(" " + n + ". " + nm + "  +" + ConsolidateRules.points(c.tier())).withStyle(ChatFormatting.WHITE).append(take));
         }
-        Component all = Component.literal("[Take all +" + pts + "]").withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate yes")));
+        Component takeAll = Component.literal("[Take all +" + pts + "]").withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate yes")));
         Component no = Component.literal("[Keep them]").withStyle(st -> st.withColor(ChatFormatting.RED).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate no")));
-        p.sendSystemMessage(Component.literal(" ").append(all).append(Component.literal("  ")).append(no));
+        p.sendSystemMessage(Component.literal(" ").append(takeAll).append(Component.literal("  ")).append(no));
     }
 
     /** The answer to the offer. */
