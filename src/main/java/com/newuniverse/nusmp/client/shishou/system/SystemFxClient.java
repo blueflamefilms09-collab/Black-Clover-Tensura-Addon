@@ -200,8 +200,8 @@ public final class SystemFxClient {
                 double ex = ox + dx * size, ey = oy + dy * size, ez = oz + dz * size;
                 double t = Math.min(1f, p * 3f);
                 line(ox + dx * 0.8, oy + dy * 0.8, oz + dz * 0.8, ox + dx * (0.8 + (size - 0.8) * t), oy + dy * (0.8 + (size - 0.8) * t), oz + dz * (0.8 + (size - 0.8) * t), 0.32f, STREAK, A, a);
-                bb(ex, ey, ez, 0.8f + 2.4f * p, 0.8f + 2.4f * p, age * 0.4f, FLARE, B, a * t);
-                bb(ex, ey, ez, 3f * p, 3f * p, 0f, RING, A, a * t);
+                bb(ex, ey, ez, 0.8f + 2.4f * p, 0.8f + 2.4f * p, age * 0.4f, FLARE, B, a * (float) t);
+                bb(ex, ey, ez, 3f * p, 3f * p, 0f, RING, A, a * (float) t);
             }
             case SHELL -> {                                                                               // Guardian Armour: a shell of six plates turns round him and settles
                 float r = size * (1.4f - 0.4f * ease(p));

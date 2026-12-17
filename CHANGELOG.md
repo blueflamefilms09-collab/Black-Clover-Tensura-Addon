@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.82.2: fix a float cast in the System cast VFX
+
+FIXED: `SystemFxClient` passed a double where a float is needed (compile error from the Shinso lane). No behaviour change.
+
 ## 6.82.1: fix the Summoner merge build
 
 FIXED: the Summoner lane's 2e commit had dropped the God-step code (`godStepHit`, `stepOf`, `spirit`, `spend`, `addSpirit`, `onKill`) from `SummonerPower`; restored from the 6.76 version. `hitValue`/`strike` made public (the summon beast calls them), missing `Mob` import added. No behaviour change otherwise.
