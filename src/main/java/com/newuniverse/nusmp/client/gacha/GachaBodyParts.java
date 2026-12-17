@@ -32,36 +32,53 @@ public final class GachaBodyParts {
     public record Parts(ModelPart head, ModelPart body, ModelPart rightArm, ModelPart leftArm, ModelPart rightLeg, ModelPart leftLeg, ResourceLocation tex) {}
 
     private static final Parts NONE = new Parts(null, null, null, null, null, null, null);
-    private static final Map<String, Parts> CACHE = new HashMap<>(), ARMOUR = new HashMap<>();
+    private static final Map<String, Parts> CACHE = new HashMap<>(), ARMOUR = new HashMap<>(), PIECES = new HashMap<>();
 
     /** Approved armour of a follower (assets gacha_armour/ID.geo.json + textures/entity/gacha/ID_armour.png), same baking and cost as the parts: at most 18 cubes per follower. */
+    public static Parts armourPiece(String id, String slot) {
+        if (!GachaNpcLook.has(id)) return NONE;
+        String key = id + "/" + slot;
+        Parts p = PIECES.get(key);
+        if (p == null) {
+            java.util.function.Predicate<String> f = switch (slot) {
+                case "head" -> b -> b.equals("armorHead");
+                case "chest" -> b -> b.equals("armorBody") || b.equals("armorRightArm") || b.equals("armorLeftArm");
+                case "legs" -> b -> b.equals("armorRightLeg") || b.equals("armorLeftLeg");
+                default -> b -> b.equals("armorRightBoot") || b.equals("armorLeftBoot");
+            };
+            p = load(id, "gacha_armour/", "_armour", f);
+            PIECES.put(key, p);
+        }
+        return p;
+    }
+
     public static Parts armour(String id) {
         if (!GachaNpcLook.has(id)) return NONE;
         Parts p = ARMOUR.get(id);
-        if (p == null) { p = load(id, "gacha_armour/", "_armour"); ARMOUR.put(id, p); }
+        if (p == null) { p = load(id, "gacha_armour/", "_armour", null); ARMOUR.put(id, p); }
         return p;
     }
 
     public static Parts get(String id) {
         if (!GachaNpcLook.has(id)) return NONE;
         Parts p = CACHE.get(id);
-        if (p == null) { p = load(id, "gacha_parts/", "_parts"); CACHE.put(id, p); }
+        if (p == null) { p = load(id, "gacha_parts/", "_parts", null); CACHE.put(id, p); }
         return p;
     }
 
     /** Forget the baked parts (resource reload). */
-    public static void clear() { CACHE.clear(); ARMOUR.clear(); }
+    public static void clear() { CACHE.clear(); ARMOUR.clear(); PIECES.clear(); }
 
-    private static Parts load(String id, String dir, String suffix) {
+    private static Parts load(String id, String dir, String suffix, java.util.function.Predicate<String> bones) {
         try {
             ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", dir + id + ".geo.json");
             Optional<Resource> res = Minecraft.getInstance().getResourceManager().getResource(at);
             if (res.isEmpty()) return NONE;
-            try (Reader r = res.get().openAsReader()) { return build(id, suffix, JsonParser.parseReader(r).getAsJsonObject()); }
+            try (Reader r = res.get().openAsReader()) { return build(id, suffix, bones, JsonParser.parseReader(r).getAsJsonObject()); }
         } catch (Exception e) { return NONE; }
     }
 
-    static Parts build(String id, String suffix, JsonObject root) {
+    static Parts build(String id, String suffix, java.util.function.Predicate<String> bones, JsonObject root) {
         JsonObject geo = root.getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
         JsonObject desc = geo.getAsJsonObject("description");
         int tw = desc.get("texture_width").getAsInt(), th = desc.get("texture_height").getAsInt();
@@ -70,6 +87,7 @@ public final class GachaBodyParts {
         Map<String, PartDefinition> groups = new HashMap<>();
         for (JsonElement be : geo.getAsJsonArray("bones")) {
             JsonObject bone = be.getAsJsonObject();
+            if (bones != null && !bones.test(bone.get("name").getAsString())) continue;
             String key = key(bone.get("name").getAsString());
             if (key == null || !bone.has("cubes") || bone.getAsJsonArray("cubes").isEmpty()) continue;
             PartDefinition group = groups.computeIfAbsent(key, k -> top.addOrReplaceChild(k, CubeListBuilder.create(), PartPose.ZERO));
