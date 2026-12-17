@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.77.2: the Wavecaller Adept holds its staff
+
+REPLACED: the Wavecaller Adept follower now holds the Wavecaller Staff (engraved through its table); the generic armour/weapon fill leaves it alone.
+KEPT: everything else.
+COST: none (two stacks at summon).
+TESTS: none new (entity code; CI builds it).
+NOT DONE: weapons for the other mage cards, renaming cards, the Shinso / System UI rework (waiting for the owner's go-ahead), nothing seen in a game.
+
 ## 6.77.1: Gacha screen: no clipping, bright stars, custom background; card-art prompt
 
 NEW: custom animated background for the Unlimited Gacha screen (gradient, drifting star field, gold double frame; same look for both stages). `docs/owner/gacha_card_art_prompt.md`: a ready prompt for ChatGPT with the 30 cards that still show only a symbol.

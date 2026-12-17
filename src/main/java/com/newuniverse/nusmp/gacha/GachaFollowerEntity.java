@@ -95,7 +95,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
 
     private double energyEp;
 
-    private static boolean holdsOwnWeapon(String id) { return java.util.Set.of("ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir").contains(id); }
+    private static boolean holdsOwnWeapon(String id) { return java.util.Set.of("tidecaller", "ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir").contains(id); }
 
     /** 6.77.0 (owner: magicule 6,670 of 21,215 max, aura not matching): max magicule = max aura = EP / 2 (Tensura's split) and both are full. Run at setup and again once Tensura has settled the entity. */
     private void syncEnergy() {
@@ -114,6 +114,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             case "crimson_sovereign" -> com.newuniverse.nusmp.item.NUItems.SANGUINE_REGALIA.get();
             case "veil_empress" -> com.newuniverse.nusmp.item.NUItems.VEILBOW.get();
             case "fenrir" -> com.newuniverse.nusmp.item.NUItems.BROKENBOND.get();
+            case "tidecaller" -> com.newuniverse.nusmp.item.NUItems.WAVECALLER_STAFF.get();      // 6.77.2 (owner: the Wavecaller Adept had no weapon)
             default -> null;
         };
         if (main == null) return;
