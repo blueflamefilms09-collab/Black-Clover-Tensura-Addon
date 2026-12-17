@@ -154,7 +154,7 @@ public class PartyHeroSkill extends NUSkill {
         if (targets.isEmpty()) return false;
         double mul = 1.0;
         if (mv.has("karma")) { float lost = 1.0f - p.getHealth() / p.getMaxHealth(); mul = 1.0 + Math.min(1.5, lost * 2.5); }
-        if (p.isInWater() && def.hero().equals("igunomas")) mul *= 1.3;
+        if (p.isInWater() && skill instanceof PartyHeroSkill ph && ph.def.hero().equals("igunomas")) mul *= 1.3;
         int hits = Math.min(PartyTable.MAX_HITS, Math.max(1, mv.hits()));
         int n = 0; boolean any = false;
         for (LivingEntity e : targets) {
