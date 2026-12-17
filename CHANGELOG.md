@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.83.0: Summoner lane merged (models, Hell Mode, passives, shop scrolls)
+
+NEW (from the SUMMONER lane, build + smoke green): 56 creature models (`summon_<id>_new`, client setting `summoner.newModels`) and 43 new creatures (103 cards) with special and awakened moves, riding for Griff/Vespergriff/Solwing, Rion's own model; the 14 file-4 passives with switches; Hell Mode, Tensura magic, names, secret fusions, book in hand; skill scrolls in the witch shop; luck blessing +10; magic stones for Create; first party skills Limit Break (Krena) and Full Might (Dogora, Hell Mode only); 7 advancements in the Unlimited Gacha tab. New setting `summonerCardLoss` (default true): a fallen card follower loses its card (Spare Page returns it after 30 s).
+KEPT: the old 12 models, the old shop, the old menu.
+NOT DONE: Blank Card, Astrel quest, Miren NPC; Unique/Ultimate steps of the party skills, the other nine party heroes, party advancements; the two party icons are placeholder copies. Models come from the pack's script, not Blender/Blockbench (fallback, rule 15). Not seen in a game.
+
 ## 6.82.5: test bound for the Solarin ward length
 
 FIXED: `SummonerSpecialsTest` allowed awakened moves up to 6000 ticks; Solarin's gold ward lasts 12000 (10 min), so the bound is 12000. No game change.
