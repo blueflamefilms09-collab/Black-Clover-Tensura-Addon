@@ -14,6 +14,8 @@ public final class BeastWillState {
     public static final int MAX_WILLS = 8;
 
     public String active = "";
+    /** 6.78.0: cores a whale will has absorbed (at most BeastWillRules.MAX_ABSORBED). */
+    public int absorbed;
     public int phase;
     public float strain;
     public long lockUntil, swapLockUntil;

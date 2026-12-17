@@ -46,9 +46,20 @@ public final class BeastWillFeeding {
         BeastWillComponents.Core c = BeastWillComponents.of(stack);
         double want = c != null && s.active.equals(c.will()) ? 0.10 : 0.05;
         double give = feed(p, want);
-        if (give <= 0) { say(p, "Your will is fully assimilated."); return true; }
+        BeastWillState.Progress pr0 = s.activeProgress();
+        if (give <= 0 && (pr0 == null || pr0.mastery >= 1.0f || c == null)) { say(p, "Your will is fully assimilated."); return true; }      // 6.78.0: a full assimilation still takes a core while the mastery has room
         stack.shrink(1);
-        say(p, "The core feeds your will: +" + Math.round(give * 1000) / 10.0 + "% assimilation.");
+        // 6.78.0 (owner): the core also gives mastery by its rank; a whale will absorbs a lower-rank core for x1.5 (three cores at most)
+        BeastWillState.Progress prog = s.activeProgress();
+        double mast = BeastWillRules.coreMastery(c == null ? null : c.rankValue());
+        boolean absorbed = false;
+        BeastWillDef def = BeastWillCatalog.get(s.active);
+        if (c != null && def != null && BeastWillRules.isWhaleWill(s.active) && s.absorbed < BeastWillRules.MAX_ABSORBED && BeastWillRules.lowerThan(c.rankValue(), def.minRank())) {
+            mast *= BeastWillRules.ABSORB_MULT; s.absorbed++; absorbed = true;
+        }
+        double gm = prog == null || mast <= 0 ? 0.0 : s.gainMastery(prog, mast, 1.0, p.level().getGameTime());
+        BeastWillManager.markDirty(p);
+        say(p, "The core feeds your will: +" + Math.round(give * 1000) / 10.0 + "% assimilation, +" + Math.round(gm * 1000) / 10.0 + "% mastery" + (absorbed ? " (absorbed " + s.absorbed + "/" + BeastWillRules.MAX_ABSORBED + ")" : "") + ".");
         return true;
     }
 

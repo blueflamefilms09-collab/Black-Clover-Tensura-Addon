@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.78.0: Beast Will cores give mastery by rank; whale wills absorb lower cores
+
+NEW: feeding a Beast Will Core to the active will (sneak + use) now also gives mastery by the core's rank (C 1 %, B 2 %, A 4 %, S 8 %, SS 15 % of the whole). The Hafgufa (whale) will can ABSORB a core of a lower rank than its own for x1.5 mastery, at most 3 cores in all (saved per player, `absorbed`). A core is still taken when the assimilation is full while the mastery has room.
+KEPT: the old assimilation values (10 % same will, 5 % other), crystals, the ask screen, the Curios slot, every will file.
+COST: one state read per use, no tick work, no packets.
+TESTS: BeastWillCoresTest.coreMasteryRisesWithRankAndWhalesAbsorbOnlyLowerCores (pass locally). Admin: the existing /beastwill commands grant cores.
+NOT DONE: I read "superior beast whales" as the Hafgufa will (the only whale in the Beast Will list); other sea wills (Kraken, Jormungandr) are not whales for this rule yet. No new ability slot (the screen only has two). Nothing seen in a game.
+
 ## 6.77.3: Unlimited Gacha mastery cannot be farmed
 
 NEW: server setting `gachaMasteryDailyPct` (default 5): rolling gives at most 5 % of the skill's maximum mastery per day (about 20 days to the Ultimate by rolls alone). 100 = old behaviour. Pure rule `GachaRules.masteryGain`.

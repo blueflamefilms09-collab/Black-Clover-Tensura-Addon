@@ -58,4 +58,14 @@ class BeastWillCoresTest {
         // holding every will still answers a row, so the ask opens and names its reason instead of doing nothing
         assertEquals(BeastWillCores.ALL.get(0), BeastWillCores.firstFree(w -> true));
     }
+
+    @org.junit.jupiter.api.Test
+    void coreMasteryRisesWithRankAndWhalesAbsorbOnlyLowerCores() {
+        double last = 0;
+        for (BeastRank r : BeastRank.values()) { double v = BeastWillRules.coreMastery(r); org.junit.jupiter.api.Assertions.assertTrue(v > last); last = v; }
+        org.junit.jupiter.api.Assertions.assertTrue(BeastWillRules.lowerThan(BeastRank.A, BeastRank.S));
+        org.junit.jupiter.api.Assertions.assertFalse(BeastWillRules.lowerThan(BeastRank.S, BeastRank.S));
+        org.junit.jupiter.api.Assertions.assertTrue(BeastWillRules.isWhaleWill("hafgufa_will"));
+        org.junit.jupiter.api.Assertions.assertEquals(3, BeastWillRules.MAX_ABSORBED);
+    }
 }

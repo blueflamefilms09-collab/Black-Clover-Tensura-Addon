@@ -99,6 +99,21 @@ public final class BeastWillRules {
     /** The ticks an ability stays cooling down, scaled by the caster's cooldown figure and kept between half and double the written value. */
     public static int cooldown(int written, double mult) { return (int) Math.round(written * clamp(mult, 0.5, 2.0)); }
 
+    // ------------------------------------------------------------------ 6.78.0: feeding a core gives mastery by its rank
+    /** Whole-mastery share a core of this rank gives when fed to the active will (C 1 %, B 2 %, A 4 %, S 8 %, SS 15 %), more than the old plain feeding (which gave none). */
+    public static double coreMastery(BeastRank r) {
+        if (r == null) return 0.0;
+        return switch (r) { case C -> 0.01; case B -> 0.02; case A -> 0.04; case S -> 0.08; case SS -> 0.15; };
+    }
+
+    /** The whale wills (superior beasts of the deep sea) can ABSORB a core of a lower rank than their own: x1.5 mastery, but only {@link #MAX_ABSORBED} cores in all. */
+    public static final int MAX_ABSORBED = 3;
+    public static final double ABSORB_MULT = 1.5;
+    public static boolean isWhaleWill(String willId) { return "hafgufa_will".equals(willId); }
+
+    /** True when the core is below the will's own rank (the only cores a whale may absorb). */
+    public static boolean lowerThan(BeastRank core, BeastRank will) { return core != null && will != null && core.ordinal() < will.ordinal(); }
+
     // ------------------------------------------------------------------ the data bounds
     /** The attributes a will may touch and the most it may add to each (flat) or multiply (a share of the base). A stat outside this table is rejected by the validator. */
     public record AttrCap(double maxAdd, double maxMult) {}

@@ -45,6 +45,7 @@ public final class BeastWillStore {
         t.putInt("v", 1);
         t.putString("active", s.active);
         t.putInt("phase", s.phase);
+        if (s.absorbed > 0) t.putInt("absorbed", s.absorbed);
         t.putFloat("strain", s.strain);
         t.putLong("lock", s.lockUntil);
         t.putLong("swap", s.swapLockUntil);
@@ -74,6 +75,7 @@ public final class BeastWillStore {
         BeastWillState s = new BeastWillState();
         s.active = t.getString("active");
         s.phase = (int) BeastWillRules.clamp(t.getInt("phase"), 0, 2);
+        s.absorbed = (int) BeastWillRules.clamp(t.getInt("absorbed"), 0, BeastWillRules.MAX_ABSORBED);
         s.strain = BeastWillRules.clampStrain(t.getFloat("strain"));
         s.lockUntil = Math.max(0, t.getLong("lock"));
         s.swapLockUntil = Math.max(0, t.getLong("swap"));
