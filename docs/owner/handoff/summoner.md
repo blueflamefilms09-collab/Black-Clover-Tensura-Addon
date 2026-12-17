@@ -28,3 +28,12 @@ CAVEATS
 ## Step 2a-2: the owner's newer pack (God grade on par with Azathoth), adopted
 - Replaced `skill/rules/SummonerPowerRules.java` with the owner's new one: `rawHit(tier, ...)` (Ultimate x1.25 = 251 at 10 M EP), `swarmShare(tier, n)` (followers 7 and up: 35 % Unique, 12 % Ultimate), `pierce` 20/40/60/80/100 %, `verdictHealth` (0, 0, 25, 50, 100 %). The Unique's numbers are exactly the same as before. The test got the new calls plus a God-grade test. `SummonerFightRules.Swarm.share` and `SummonerPower.hitValue` pass the tier.
 - Pack folder `docs/owner/summoner_pack/` now holds the new zip on top of the old (old files kept; the new file 10 is `10_SKILLS_IN_THE_SHOP.md`, the old `10_APPRAISAL_CEREMONY.md` stays). Not yet used: pierce, Divine Verdict, Spirit Power (step 2c).
+
+## Step 2b: special moves of the creatures (file 2, "Mod: special")
+NEW
+- `skill/rules/SummonerSpecials.java` (pure) + `SummonerSpecialsTest`; `skill/SummonerSpecialRunner.java` (server). A follower checks once per 10 ticks (own phase), and when its wait is over and a foe is in reach it uses its move. Every hit goes through the same power path as its normal blow (`SummonerPower.special`).
+- Built (8 of 12): Hayate (dash up to 16 blocks, then 2x gale on up to 5 foes in a line), Cerorin (3 bites of 1x), Mira (reflect 50 % of the next 5 hits, 10 s), Hatch (needle: 1.5x + poison), Genbu (team takes 20 % less, 24 blocks, 10 s), Ellie (gravity: 2x on up to 8 foes in 5 blocks, slowness, grounds flyers), Okiyosan (nail: 3x at 32 blocks, no ray, walls do not stop it), Dradra (12-block cone, 2.5x, burns 6 s, no blocks burn).
+- Setting `summonerSpecials` (true). Admin: `/multiverse summoner ready` (op) makes all your followers ready again. Self-test `summoner.power` checks the table (8 moves, bounds).
+NOT BUILT YET (honest list): Rocanel (magic store), Tsubame (nests and teleport), Solarin (spawn ward), Merus (attribute granting and halo); Hatch's "stung mob fights for you" and egg laying; all awakened moves (next push).
+COST: a follower without a ready move does a few field reads per 10 ticks. A move that fires does one entity query, at most 8 foes (Genbu: 24 allies), waits 100 ticks or more: 16 followers = about 2 moves a second at the very worst. No packets of its own, nothing spawned, no block changed.
+CAVEATS: not seen in a game; Hayate's dash uses a plain teleport after a collision check; Okiyosan's nail ignores line of sight on purpose (as the pack says).

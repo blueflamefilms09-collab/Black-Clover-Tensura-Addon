@@ -99,6 +99,30 @@ public final class SummonerPower {
         return (float) Math.max(0.0, fin);
     }
 
+    /** The owner of a follower when they are online, else null. */
+    static ServerPlayer ownerOf(Mob m) {
+        var d = m.getPersistentData();
+        return d.hasUUID(SummonerSkill.OWNER_KEY) && m.level().getServer() != null ? m.level().getServer().getPlayerList().getPlayer(d.getUUID(SummonerSkill.OWNER_KEY)) : null;
+    }
+
+    /** A special move's blow: {@code mult} times the creature's hit, through the same power path as its normal blow. False when it did no damage or the creature has no fight numbers. */
+    static boolean special(Mob follower, ServerPlayer owner, LivingEntity target, double mult) {
+        float amount = hitValue(follower, owner, target, follower.getAttributeValue(Attributes.ATTACK_DAMAGE) * mult, mult);
+        return amount >= 0f && strike(follower, owner, target, amount);
+    }
+
+    /** Mira's Reflect: while it lasts, 50 % of each of the next five hits goes back to whoever struck. Returns nothing; the blow itself is not changed. */
+    public static void reflectBack(Mob m, DamageSource source, float amount) {
+        var d = m.getPersistentData();
+        int left = d.getInt(SummonerSpecialRunner.K_REFLECT);
+        if (left <= 0 || m.level().getGameTime() > d.getLong(SummonerSpecialRunner.K_REFLECT_UNTIL)) return;
+        ServerPlayer owner = ownerOf(m);
+        if (owner == null || !(source.getEntity() instanceof LivingEntity attacker) || attacker == owner || attacker == m || !SkillTargets.isFoe(owner, attacker)) return;
+        d.putInt(SummonerSpecialRunner.K_REFLECT, left - 1);
+        float back = com.newuniverse.nusmp.skill.rules.SummonerSpecials.reflected(amount, 0.5);
+        if (back > 0f) strike(m, owner, attacker, back);
+    }
+
     /** Hits {@code target} for a follower: the follower is the direct source, its owner the one who caused it. True when the target took damage. */
     static boolean strike(Mob follower, ServerPlayer owner, LivingEntity target, float amount) {
         var types = follower.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
@@ -144,6 +168,12 @@ public final class SummonerPower {
                         .then(Commands.argument("species", StringArgumentType.word())
                                 .suggests((c, b) -> { for (SummonSpecies s : SummonSpecies.values()) b.suggest(s.id); return b.buildFuture(); })
                                 .executes(c -> adminGuest(c.getSource(), StringArgumentType.getString(c, "species")))))
+                .then(Commands.literal("ready").requires(s -> s.hasPermission(2)).executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    int n = SummonerSpecialRunner.resetCooldowns(p);
+                    c.getSource().sendSuccess(() -> Component.literal("Special moves ready again on " + n + " follower(s)."), true);
+                    return n;
+                }))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2)).executes(c -> adminPower(c.getSource())));
     }
 

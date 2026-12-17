@@ -158,7 +158,10 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         if (level().isClientSide) return;
         if (isPerformer()) {
             if (--performerLife <= 0 || (tickCount % 10 == 0 && !performerOwnerNear())) discard();
-        } else if (species().flying && !isNoGravity()) setNoGravity(true);
+        } else {
+            if (species().flying && !isNoGravity()) setNoGravity(true);
+            if ((tickCount + getId()) % 10 == 0) com.newuniverse.nusmp.skill.SummonerSpecialRunner.tick(this);   // 6.76.0: the creature's own special move (file 2), at most one check per ten ticks
+        }
     }
 
     private boolean performerOwnerNear() {
@@ -220,6 +223,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
     public boolean hurt(DamageSource source, float amount) {
         if (isPerformer() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (!level().isClientSide && source.getEntity() instanceof ServerPlayer sp && sp.getUUID().equals(ownerOf())) return false;
+        if (!level().isClientSide && amount > 0f) SummonerPower.reflectBack(this, source, amount);   // 6.76.0: Mira's Reflect
         double reduce = getPersistentData().getDouble(SummonerPower.K_REDUCE);
         return super.hurt(source, reduce > 0 ? SummonerFightRules.mitigate(amount, reduce) : amount);   // 6.76.0: health above Minecraft's limit is damage reduction
     }

@@ -89,7 +89,15 @@ public final class SummonerSelfTests {
         if (swarm.size() > com.newuniverse.nusmp.skill.rules.SummonerFightRules.Swarm.MAX_ENTRIES) return Result.fail("the swarm table grew past its bound: " + swarm.size());
         var plan = com.newuniverse.nusmp.skill.rules.SummonerFightRules.healthPlan(8, 3, 12.0, 100);
         if (plan.attribute() > 1024.0 || plan.reduction() < 0.0 || plan.reduction() > 0.8) return Result.fail("the health plan left its bounds");
-        return Result.ok("realFighters=" + NUConfig.summonerRealFighters() + ", armyPower=" + army + ", maxActive=" + active);
+        int moves = 0;
+        for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
+            var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);
+            if (mv == null) continue;
+            moves++;
+            if (mv.cooldown() < 100 || mv.range() > 32.0 || mv.mult() > 5.0) return Result.fail("the special of " + sp.id + " is out of its bounds");
+        }
+        if (moves != 8) return Result.fail("expected 8 special moves, found " + moves);
+        return Result.ok("specials=" + NUConfig.summonerSpecials() + ", moves=" + moves + ", realFighters=" + NUConfig.summonerRealFighters() + ", armyPower=" + army + ", maxActive=" + active);
     }
 
     private static Result creatures(MinecraftServer server) {
