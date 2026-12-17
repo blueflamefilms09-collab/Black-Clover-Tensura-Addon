@@ -35,7 +35,22 @@ public final class GokuBossSelfTests {
         SelfTests.register("goku.boss.truehit", GokuBossSelfTests::truehit);
         SelfTests.register("goku.boss.kifx", GokuBossSelfTests::kifx);
         SelfTests.register("goku.boss.melee40", GokuBossSelfTests::melee40);
+        SelfTests.register("goku.boss.cc", GokuBossSelfTests::cc);
         GokuOmegaSelfTests.register();                                  // keys gokuomega.* (Goku Omega)
+    }
+
+    /** CC Goku step 1: the rules and the settings are in place and agree (no entity, no packet). */
+    private static SelfTests.Result cc(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        if (CcGokuRules.FORMS.size() != 14) bad.add("the CC ladder has " + CcGokuRules.FORMS.size() + " forms");
+        double b = CcGokuRules.baseEp(0.0, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+        if (b < GokuBossConfig.ccBaseEp() - 1.0) bad.add("Base EP " + b + " is under ccBaseEp");
+        double strong = CcGokuRules.baseEp(5.0e12, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+        if (strong < 5.0e12 * 2.0 * GokuBossConfig.ccPlayerMultiplier() / 2.0 - 1.0) bad.add("he does not grow with a 5 trillion EP player: " + strong);
+        for (int i = 0; i < GokuLadder.size(); i++) if (!CcGokuRules.FORMS.get(CcGokuRules.fromOldIndex(i)).id().equals(GokuLadder.step(i).id())) bad.add("old form " + i + " does not convert");
+        if (CcGokuRules.listed(GokuBossConfig.strongerThanGoku(), "anime_multiverse:goku_boss") && GokuBossConfig.strongerThanGoku().isBlank()) bad.add("the lore list reads wrong");
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku: 14 forms, EP rule (base " + String.format(java.util.Locale.ROOT, "%.3g", b) + "), old-save conversion and settings are in place (ccGoku=" + GokuBossConfig.ccGoku() + ")")
+                : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(5, bad.size()))));
     }
 
     private static SelfTests.Result data(MinecraftServer server) {

@@ -1,0 +1,89 @@
+package com.newuniverse.nusmp.arc.goku;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.newuniverse.nusmp.skill.rules.UltimateClass;
+import org.junit.jupiter.api.Test;
+
+/** CC Goku (docs/owner/goku_pack): the owner's checks from the pack, plus the no-ceiling rule, the Tensura cap margin and the lore list. Pure maths. */
+class CcGokuRulesTest {
+    static void ok(boolean b, String w) { assertTrue(b, w); }
+    static double base(double p) { return CcGokuRules.baseEp(p, 1e8, 2); }
+
+    @Test void packChecks() {
+        ok(base(0) == 1e8 && base(Double.NaN) == 1e8 && base(-5) == 1e8 && base(4e7) == 1e8, "100 million by default");
+        ok(base(5e7) == 1e8 && base(6e7) == 1.2e8 && base(1e12) == 2e12, "twice the player");
+        ok(base(Double.POSITIVE_INFINITY) == 1e8, "silly numbers");
+        ok(CcGokuRules.held(2e9, 1e8) == 2e9 && CcGokuRules.held(1e8, 2e9) == 2e9, "only up in a fight");
+        for (double p = 0; p < 1e14; p = p * 3 + 1) for (double share = 0.1; share < 20; share *= 2) ok(CcGokuRules.otherBossEp(Math.max(5e6, p * share), base(p), false) < base(p), "every other boss has less EP, whatever the settings");
+        ok(CcGokuRules.otherBossEp(3e6, 1e8, false) == 3e6, "a small boss keeps its EP");
+        ok(CcGokuRules.otherBossEp(5e8, 1e8, true) == 5e8, "a boss on the lore list may pass him");
+        ok(CcGokuRules.aboveOthers(10, 4800) == 6000 && CcGokuRules.aboveOthers(9000, 4800) == 9000 && CcGokuRules.aboveOthers(5, Double.NaN) == 5, "health and damage above all others");
+        for (double p = 1; p < 1e14; p *= 3) {
+            ok(base(p) >= 2 * p, "always at least double");
+            for (int i = 1; i < CcGokuRules.FORMS.size(); i++) ok(CcGokuRules.formEp(base(p), i) > CcGokuRules.formEp(base(p), i - 1), "every form has more EP");
+            ok(CcGokuRules.curve(p * 3) >= CcGokuRules.curve(p), "never weaker with more EP");
+            ok(CcGokuRules.curve(p) >= UltimateClass.epScale(p, 12) - 1e-9, "never behind the player's own EP bonus");
+            ok(CcGokuRules.curve(p) >= GokuBossMath.epCurve(p, 8) - 1e-9, "never weaker than today");
+        }
+        for (int i = 1; i < CcGokuRules.FORMS.size(); i++) {
+            CcGokuRules.Form f = CcGokuRules.FORMS.get(i), b = CcGokuRules.FORMS.get(i - 1);
+            ok(f.damage() > b.damage() && f.hpBelow() < b.hpBelow() && f.timeFrac() > b.timeFrac(), "order " + f.id());
+        }
+        for (int i = 0; i < GokuLadder.size(); i++) {
+            int k = CcGokuRules.fromOldIndex(i);
+            ok(CcGokuRules.FORMS.get(k).id().equals(GokuLadder.step(i).id()), "old saves " + i);
+            ok(CcGokuRules.formDamage(k, 1) >= GokuLadder.damageMul(i, 1) - 1e-9, "no form hits softer than today: " + GokuLadder.step(i).id());
+        }
+        ok(CcGokuRules.fromOldIndex(99) == CcGokuRules.FORMS.size() - 1 && CcGokuRules.fromOldIndex(-3) == 0, "bad form number");
+    }
+
+    /** Owner's extra rule: no fixed ceiling; he keeps growing with the strongest player. */
+    @Test void noCeiling() {
+        double prev = 0;
+        for (double p = 1e8; p < 1e30; p *= 10) {
+            double b = base(p);
+            assertEquals(2 * p, b, 2 * p * 1e-12);
+            assertTrue(b > prev);
+            assertTrue(CcGokuRules.curve(b) > CcGokuRules.curve(prev == 0 ? 1e8 : prev) - 1e-12);
+            prev = b;
+        }
+        assertTrue(base(1e250) > 1e250);
+    }
+
+    /** Owner's extra rule: above a Tensura base EP cap by a small margin, never clamped in our own numbers. */
+    @Test void exceedsTensuraCap() {
+        double cap = 2e9;
+        double last = CcGokuRules.FORMS.size() - 1;
+        int top = (int) last;
+        // weak players: Base 1e8, last form 1e9 is under the cap -> lifted to cap x 1.1
+        assertEquals(2.2e9, CcGokuRules.trueEp(1e8, top, cap, 0.10), 1.0);
+        assertEquals(1.2e8, CcGokuRules.trueEp(1e8, 1, cap, 0.10), 1.0);                 // other forms are not lifted
+        // strong players: already far above the cap, nothing is clamped
+        assertEquals(CcGokuRules.formEp(2e12, top), CcGokuRules.trueEp(2e12, top, cap, 0.10), 1.0);
+        assertTrue(CcGokuRules.trueEp(2e12, 3, cap, 0.10) > cap);
+        // no cap known: plain
+        assertEquals(1e9, CcGokuRules.trueEp(1e8, top, 0, 0.10), 1.0);
+        assertEquals(1e9, CcGokuRules.trueEp(1e8, top, Double.NaN, 0.10), 1.0);
+        // what Tensura can hold
+        assertEquals(cap, CcGokuRules.written(2.2e9, cap), 0.0);
+        assertEquals(5e8, CcGokuRules.written(5e8, cap), 0.0);
+        assertEquals(7e9, CcGokuRules.written(7e9, 0), 0.0);
+        // the last form is still above every earlier one
+        for (int i = 1; i <= top; i++) assertTrue(CcGokuRules.trueEp(1e8, i, cap, 0.1) > CcGokuRules.trueEp(1e8, i - 1, cap, 0.1));
+        // a bad margin reads as the default, a huge one is held to 1
+        assertEquals(2.2e9, CcGokuRules.trueEp(1e8, top, cap, Double.NaN), 1.0);
+        assertEquals(4e9, CcGokuRules.trueEp(1e8, top, cap, 50), 1.0);
+    }
+
+    @Test void loreList() {
+        assertFalse(CcGokuRules.listed("", "anime_multiverse:lucius"));
+        assertFalse(CcGokuRules.listed(null, "x"));
+        assertTrue(CcGokuRules.listed("lucius, Dante", "anime_multiverse:lucius"));
+        assertTrue(CcGokuRules.listed("anime_multiverse:dante", "dante"));
+        assertFalse(CcGokuRules.listed("lucius", "luciusx"));
+        assertFalse(CcGokuRules.listed("lucius", null));
+    }
+}

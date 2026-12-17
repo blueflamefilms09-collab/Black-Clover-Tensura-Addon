@@ -37,6 +37,10 @@ public final class GokuBossConfig {
     public static final ModConfigSpec.BooleanValue SMART_FORMS;
     public static final ModConfigSpec.IntValue MAX_FORM_SKIP;
     public static final double DEFAULT_EP_START = 1.0e9, DEFAULT_EP_END = 1.0e10, DEFAULT_EP_CEILING = 1.0e11, DEFAULT_EP_CLIMB = 10.0, DEFAULT_EP_PLAYER_SHARE = 0.01;
+    /** CC Goku (docs/owner/goku_pack/CC_GOKU_BOSS.md). New names on purpose: an old file keeps its old epStart. */
+    public static final ModConfigSpec.BooleanValue CC_GOKU, CC_NEW_MOVES;
+    public static final ModConfigSpec.DoubleValue CC_BASE_EP, CC_PLAYER_MULT, CC_CAP_MARGIN;
+    public static final ModConfigSpec.ConfigValue<String> STRONGER_THAN_GOKU;
     public static final int DEFAULT_GLOBAL_CAP = 2, DEFAULT_ENRAGE_MINUTES = 12;
     public static final double DEFAULT_OMEGA_HEALTH = 2.5, DEFAULT_OMEGA_DAMAGE = 1.5, DEFAULT_OMEGA_MAX_HIT = 0.5, DEFAULT_OMEGA_DODGE = 0.85;
     public static final int DEFAULT_XP_PER_HOUR = 60, DEFAULT_TRAINING_DAILY = 1500;
@@ -146,6 +150,18 @@ public final class GokuBossConfig {
                 .define("blockDamage", false);
         GLOBAL_CAP = b.comment("How many Goku bosses may stand in the whole server at once (a hard cap so it cannot lag).")
                 .defineInRange("globalCap", DEFAULT_GLOBAL_CAP, 1, 4);
+        CC_GOKU = b.comment("CC Goku (Capsule Corp, Super Dragon Ball Heroes): 14 forms (new: Kaio-ken, Blue Kaio-ken x20, Blue with Universe Tree Power), EP that grows with the strongest player (twice his EP, never a ceiling), health and damage that never stop growing, 16 new attacks. False = exactly the Goku of before (epStart, epEnd, 11 forms).")
+                .define("ccGoku", true);
+        CC_BASE_EP = b.comment("CC Goku: the lowest EP he has in Base (100 million). His Base EP is the larger of this and ccPlayerMultiplier x the strongest player's EP; each form multiplies it. No ceiling.")
+                .defineInRange("ccBaseEp", 1.0e8, 1.0, 1.0e18);
+        CC_PLAYER_MULT = b.comment("CC Goku: times the strongest player's EP near him that he has in Base (2.0 = double).")
+                .defineInRange("ccPlayerMultiplier", CcGokuRules.PLAYER_MULT, 0.1, 10.0);
+        CC_CAP_MARGIN = b.comment("CC Goku: if the server has a Tensura base EP cap (Tensura's energy config maxAura + maxMagicule, 2 billion by default), his last form stands this share above it (0.10 = 10 % above). Tensura itself cannot hold more than its cap, so the number is kept by this mod and Tensura gets the cap.")
+                .defineInRange("ccCapMargin", CcGokuRules.CAP_MARGIN, 0.0, 1.0);
+        STRONGER_THAN_GOKU = b.comment("CC Goku: ids (comma separated, namespace optional) of bosses that may be stronger than him because of their own lore. EMPTY on purpose: never fill it without asking the owner. Every other boss stays at or under 90 % of his Base EP.")
+                .define("strongerThanGoku", "");
+        CC_NEW_MOVES = b.comment("CC Goku: the 16 new attacks (each with a visible warning). False = only the old eight.")
+                .define("ccNewMoves", true);
         b.push("omega");
         OMEGA_ENABLED = b.comment("Goku Omega: the strongest boss of the mod. He is guaranteed above every other boss, levels up (fights and autonomous training), has Energy Drain, Skill Seal, adaptation and a list of hacks, and gains Mastered Ultra Instinct. False = exactly the Goku of before (everything below is ignored).")
                 .define("enabled", true);
@@ -246,6 +262,19 @@ public final class GokuBossConfig {
     public static int masteredDodges() { return get(MASTERED_DODGES); }
 
     public static double dodgeCap() { return omega() ? Math.max(uiDodgeCap(), get(OMEGA_DODGE_CAP)) : uiDodgeCap(); }
+
+    // ------------------------------------------------------------------ CC Goku
+    public static boolean ccGoku() { return get(CC_GOKU); }
+
+    public static double ccBaseEp() { return get(CC_BASE_EP); }
+
+    public static double ccPlayerMultiplier() { return get(CC_PLAYER_MULT); }
+
+    public static double ccCapMargin() { return get(CC_CAP_MARGIN); }
+
+    public static String strongerThanGoku() { return get(STRONGER_THAN_GOKU); }
+
+    public static boolean ccNewMoves() { return ccGoku() && get(CC_NEW_MOVES); }
 
     public static boolean epLadder() { return get(EP_LADDER); }
 
