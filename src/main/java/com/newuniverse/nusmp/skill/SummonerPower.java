@@ -45,7 +45,7 @@ public final class SummonerPower {
     private static final SummonerFightRules.Swarm SWARM = new SummonerFightRules.Swarm();
 
     /** Called when the server stops, so a new world starts clean. */
-    public static void clear() { SWARM.clear(); }
+    public static void clear() { SWARM.clear(); SummonerWards.clear(); SummonerArts.clear(); }
 
     /** True for a follower a cast called (it fights, but does not take a card slot). */
     public static boolean isGuest(Mob m) { return m.getPersistentData().getBoolean(K_GUEST); }
@@ -136,6 +136,20 @@ public final class SummonerPower {
         if (back > 0f) strike(m, owner, attacker, back);
     }
 
+    /**
+     * Rocanel's Absorption: half of every magic, projectile or explosion blow it takes goes into a store (never more than 15 of its own hits) instead of hurting it. Returns what is left of the blow.
+     * The store is fired by its awakened move. (The pack's "10 % chance to reset its limit" is not built: its meaning is not clear.)
+     */
+    public static float soak(Mob m, DamageSource src, float amount) {
+        var d = m.getPersistentData();
+        if (!(m instanceof com.newuniverse.nusmp.skill.summon.SummonBeast b) || b.species() != com.newuniverse.nusmp.skill.rules.SummonSpecies.ROCANEL || !d.contains(K_RANK) || !NUConfig.summonerSpecials() || !(amount > 0f)) return amount;
+        if (!(src.is(net.minecraft.world.damagesource.DamageTypes.MAGIC) || src.is(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC) || src.is(net.minecraft.tags.DamageTypeTags.IS_PROJECTILE) || src.is(net.minecraft.tags.DamageTypeTags.IS_EXPLOSION))) return amount;
+        double limit = m.getAttributeValue(Attributes.ATTACK_DAMAGE) * com.newuniverse.nusmp.skill.rules.SummonerSpecials.STORE_LIMIT_MULT;
+        double[] r = com.newuniverse.nusmp.skill.rules.SummonerSpecials.soak(amount, d.getDouble(SummonerSpecialRunner.K_STORE), limit);
+        d.putDouble(SummonerSpecialRunner.K_STORE, r[1]);
+        return (float) Math.max(0.0, amount - r[0]);
+    }
+
     /** Hayate's Instant Kill on a weak, non-boss, non-player foe: a blow that is surely deadly, still dealt as the follower's own (kill credit goes to the owner). */
     static boolean finish(Mob follower, ServerPlayer owner, LivingEntity target) {
         return strike(follower, owner, target, target.getHealth() * 10.0f + 10.0f);
@@ -217,6 +231,16 @@ public final class SummonerPower {
                     c.getSource().sendSuccess(() -> Component.literal("Awakened moves queued on " + n + " follower(s)."), true);
                     return n;
                 }))
+                .then(Commands.literal("nest").executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    c.getSource().sendSuccess(() -> Component.literal("You have " + SummonerNests.count(p) + " nest(s) (Tsubame builds them). Use: nest go <number>"), false);
+                    return 1;
+                }).then(Commands.literal("go").then(Commands.argument("number", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10)).executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    Component m = SummonerNests.go(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "number"));
+                    p.displayClientMessage(m, false);
+                    return 1;
+                }))))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2)).executes(c -> adminPower(c.getSource())));
     }
 

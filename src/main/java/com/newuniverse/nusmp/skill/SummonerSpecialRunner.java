@@ -24,7 +24,7 @@ import java.util.List;
 public final class SummonerSpecialRunner {
     private SummonerSpecialRunner() {}
 
-    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force", K_AWAKE_AT = "nusmp_sp_awake_at", K_BITES = "nusmp_sp_bites", K_REFLECT_FULL = "nusmp_sp_reflect_full", K_DOME_UNTIL = "nusmp_sp_dome", K_HOLE_UNTIL = "nusmp_sp_hole", K_FIRE_UNTIL = "nusmp_sp_fire", K_CLONE = "nusmp_sp_clone", K_HX = "nusmp_sp_hx", K_HY = "nusmp_sp_hy", K_HZ = "nusmp_sp_hz";
+    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force", K_AWAKE_AT = "nusmp_sp_awake_at", K_BITES = "nusmp_sp_bites", K_REFLECT_FULL = "nusmp_sp_reflect_full", K_DOME_UNTIL = "nusmp_sp_dome", K_HOLE_UNTIL = "nusmp_sp_hole", K_FIRE_UNTIL = "nusmp_sp_fire", K_CLONE = "nusmp_sp_clone", K_STORE = "nusmp_sp_store", K_YOUNG = "nusmp_sp_young", K_EGG_CD = "nusmp_sp_egg_cd", K_STING_ID = "nusmp_sp_sting_id", K_STING_UNTIL = "nusmp_sp_sting_until", K_RION = "nusmp_sp_rion", K_RION_DONE = "nusmp_sp_rion_done", K_HX = "nusmp_sp_hx", K_HY = "nusmp_sp_hy", K_HZ = "nusmp_sp_hz";
 
     /** Called by the follower itself, on the server, every 10 ticks. */
     public static void tick(SummonBeast f) {
@@ -58,7 +58,8 @@ public final class SummonerSpecialRunner {
         if (force > 0 && !forced) return;
         if (forced) data.putLong(K_FORCE, 0L);
         if (!forced && !SummonerSpecials.ready(now, data.getLong(K_CD))) return;
-        if (!target || f.distanceToSqr(t) > m.range() * m.range()) return;  // a move starts only against a foe in its reach
+        boolean needsFoe = m.kind() != SummonerSpecials.Kind.NEST && m.kind() != SummonerSpecials.Kind.WARD && m.kind() != SummonerSpecials.Kind.SOAK;
+        if (needsFoe && (!target || f.distanceToSqr(t) > m.range() * m.range())) return;   // a move starts only against a foe in its reach
 
         boolean used = switch (m.kind()) {
             case TRIPLE_BITE -> {
@@ -71,6 +72,12 @@ public final class SummonerSpecialRunner {
                 if (!SummonerPower.special(f, owner, t, m.mult())) yield false;
                 t.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
                 SkillFx.beam(level, f.getEyePosition(), t.getBoundingBox().getCenter(), false);
+                if (t instanceof net.minecraft.world.entity.Mob stung && !com.newuniverse.nusmp.balance.BalanceLaw.isBoss(t) && data.getLong(K_STING_UNTIL) <= now) {   // a stung normal mob fights for the owner for a minute (one at a time)
+                    stung.getPersistentData().putUUID(SummonerSkill.OWNER_KEY, owner.getUUID());
+                    stung.setTarget(null);
+                    data.putUUID(K_STING_ID, stung.getUUID());
+                    data.putLong(K_STING_UNTIL, now + SummonerSpecials.STING_TICKS);
+                }
                 yield true;
             }
             case NAIL -> {
@@ -125,6 +132,15 @@ public final class SummonerSpecialRunner {
                 data.putLong(K_REFLECT_UNTIL, now + SummonerSpecials.REFLECT_TICKS);
                 SkillFx.burst(level, f.position().add(0, f.getBbHeight() * 0.5, 0), false, 6, 0.4);
                 yield true;
+            }
+            case SOAK -> false;   // always on: see SummonerPower#soak, nothing to start
+            case NEST -> { SummonerNests.place(owner); yield true; }
+            case WARD -> { SummonerWards.plant(owner, f.position(), false, SummonerSpecials.WARD_TICKS); yield true; }
+            case GRANT -> {
+                int n = 0;
+                for (LivingEntity a : SkillTargets.alliesAround(owner, f.position(), m.range())) { a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, SummonerSpecials.GRANT_TICKS, 0, true, true)); n++; }
+                SkillFx.ring(level, f.position(), 4.0, 0xFFE860);
+                yield n > 0;
             }
             case TEAM_GUARD -> {
                 int n = 0;
@@ -197,11 +213,47 @@ public final class SummonerSpecialRunner {
                 SkillFx.ring(level, f.position(), a.range(), 0x601020);
             }
             case FIRE_OF_RAGE -> { data.putLong(K_FIRE_UNTIL, now + a.ticks()); SkillFx.ring(level, f.position(), 6.0, 0xFF7038); }
+            case STORE_BEAM -> {                                            // Rocanel: the whole store goes out as a 24-block beam
+                double hit = Math.max(1.0e-3, f.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE));
+                double limit = hit * SummonerSpecials.STORE_LIMIT_MULT;
+                double mult = SummonerSpecials.beam(data.getDouble(K_STORE), limit) / hit;
+                if (mult <= 0.0) return;
+                data.putDouble(K_STORE, 0.0);
+                Vec3 from = f.getEyePosition(), to = from.add(f.getLookAngle().scale(a.range()));
+                int n = 0;
+                for (LivingEntity e : SkillTargets.foesAlong(owner, from, to, 1.5)) { if (n++ >= SummonerSpecials.MAX_TARGETS) break; SummonerPower.special(f, owner, e, mult); }
+                SkillFx.beam(level, from, to, true);
+            }
+            case HOMING -> { int n = SummonerNests.homing(owner); if (n > 0) SkillFx.ring(level, owner.position(), 4.0, 0xC8E0FF); }
+            case GOLD_WARD -> SummonerWards.plant(owner, f.position(), true, a.ticks());
+            case JUDGEMENT -> {
+                int n = 0;
+                for (LivingEntity e : SkillTargets.foes(owner, f.position(), a.range())) {
+                    if (n++ >= SummonerSpecials.MAX_TARGETS) break;
+                    SummonerPower.special(f, owner, e, a.mult());
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, a.ticks(), 9));
+                }
+                SkillFx.ring(level, f.position(), a.range(), 0xFFE860);
+            }
         }
     }
 
     /** The parts of an awakened move that last, run once per ten ticks. */
     private static void ongoing(SummonBeast f, ServerPlayer owner, ServerLevel level, net.minecraft.nbt.CompoundTag data, long now, LivingEntity t, boolean target) {
+        if (data.getLong(K_STING_UNTIL) > 0) {                                // Hatch's needle: the stung mob fights the foe Hatch fights, for a minute
+            net.minecraft.world.entity.Entity e = level.getEntity(data.getUUID(K_STING_ID));
+            if (e instanceof net.minecraft.world.entity.Mob stung && stung.isAlive() && data.getLong(K_STING_UNTIL) > now) { if (target) stung.setTarget(t); else if (stung.getTarget() == owner) stung.setTarget(null); }
+            else {
+                if (e != null) e.getPersistentData().remove(SummonerSkill.OWNER_KEY);
+                data.putLong(K_STING_UNTIL, 0L);
+            }
+        }
+        if (f.species() == com.newuniverse.nusmp.skill.rules.SummonSpecies.HATCH && target && !data.getBoolean(K_YOUNG) && now >= data.getLong(K_EGG_CD) && data.contains(SummonerPower.K_RANK)) {
+            data.putLong(K_EGG_CD, now + SummonerSpecials.EGG_WAIT_TICKS);   // Egg Laying: up to 6 small young, never more than the server's limit
+            Summons.eggs(owner, f);
+        }
+        long rion = data.getLong(K_RION);
+        if (rion > 0) rion(f, owner, level, data, now, rion, t, target);
         int bites = data.getInt(K_BITES);
         if (bites > 0) {
             if (target && f.distanceToSqr(t) <= 36.0) {
@@ -234,6 +286,34 @@ public final class SummonerSpecialRunner {
                 if (look.lengthSqr() > 1.0e-4 && to.lengthSqr() > 1.0e-4 && to.normalize().dot(look.normalize()) < 0.5) continue;
                 n++;
                 if (SummonerPower.special(f, owner, e, 0.75)) e.igniteForSeconds(6);
+            }
+        }
+    }
+
+    /** Descent of Rion: five parts open one after the other, 8 seconds apart, over the 45 seconds the God stays. */
+    private static void rion(SummonBeast f, ServerPlayer owner, ServerLevel level, net.minecraft.nbt.CompoundTag data, long now, long start, LivingEntity t, boolean target) {
+        int phase = (int) ((now - start) / 160L);
+        if (phase < 0 || phase > 4 || phase < data.getInt(K_RION_DONE)) return;
+        data.putInt(K_RION_DONE, phase + 1);
+        switch (phase) {
+            case 0 -> { if (target) { SummonerPower.special(f, owner, t, 12.0); SkillFx.beam(level, f.getEyePosition(), t.getBoundingBox().getCenter(), false); } }   // right arm: a strike of 12x
+            case 1 -> { for (LivingEntity a : SkillTargets.alliesAround(owner, f.position(), 24.0)) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 160, 2, true, true)); }   // left arm: a shield for the allies
+            case 2 -> {                                                     // legs: a shock wave
+                int n = 0;
+                for (LivingEntity e : SkillTargets.foes(owner, f.position(), 12.0)) {
+                    if (n++ >= SummonerSpecials.MAX_TARGETS) break;
+                    SummonerPower.special(f, owner, e, 4.0);
+                    Vec3 away = e.position().subtract(f.position()).multiply(1, 0, 1);
+                    if (away.lengthSqr() > 1.0e-4) { away = away.normalize().scale(1.0); e.push(away.x, 0.4, away.z); e.hurtMarked = true; }
+                }
+                SkillFx.ring(level, f.position(), 12.0, 0xFFE860);
+            }
+            case 3 -> { for (LivingEntity a : SkillTargets.alliesAround(owner, f.position(), 24.0)) a.heal(a.getMaxHealth() * 0.3f); }   // torso: heals
+            default -> {                                                    // head: a light beam of 20x
+                Vec3 from = f.getEyePosition(), to = from.add(f.getLookAngle().scale(32.0));
+                int n = 0;
+                for (LivingEntity e : SkillTargets.foesAlong(owner, from, to, 1.5)) { if (n++ >= SummonerSpecials.MAX_TARGETS) break; SummonerPower.special(f, owner, e, 20.0); }
+                SkillFx.beam(level, from, to, false);
             }
         }
     }

@@ -35,6 +35,30 @@ public final class SummonerArts {
 
     private static final String K_WAIT = "nusmp_art_wait_", K_KT_UNTIL = "nusmp_kt_until", K_KT_X = "nusmp_kt_x", K_KT_Y = "nusmp_kt_y", K_KT_Z = "nusmp_kt_z", K_KT_DIM = "nusmp_kt_dim";
 
+    /** Owners with a King's Territory and the game time they cast it (memory only, at most one per online player). */
+    private static final java.util.Map<java.util.UUID, Long> TERRITORIES = new java.util.HashMap<>();
+
+    public static void clear() { TERRITORIES.clear(); }
+
+    /** Foes cannot teleport out of an active territory (a hostile player only during the first 5 seconds). One map test for everybody else. */
+    private static void blockTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent e) {
+        if (TERRITORIES.isEmpty() || !(e.getEntity() instanceof LivingEntity who) || who.level().isClientSide || who.getServer() == null) return;
+        long now = who.level().getGameTime();
+        for (var it = TERRITORIES.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            ServerPlayer owner = who.getServer().getPlayerList().getPlayer(en.getKey());
+            if (owner == null || owner.getPersistentData().getLong(K_KT_UNTIL) <= now) { if (owner == null || owner.level().getGameTime() >= owner.getPersistentData().getLong(K_KT_UNTIL)) it.remove(); continue; }
+            if (who == owner || who.isAlliedTo(owner) || SkillTargets.isOwnedBy(who, owner.getUUID()) || !inTerritory(owner, who)) continue;
+            if (who instanceof ServerPlayer sp && (now - en.getValue() > 100L || !owner.canHarmPlayer(sp))) continue;   // a hostile player may teleport after 5 seconds
+            e.setCanceled(true);
+            return;
+        }
+    }
+
+    public static void onEnderTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderEntity e) { blockTeleport(e); }
+    public static void onPearlTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderPearl e) { blockTeleport(e); }
+    public static void onChorusTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent.ChorusFruit e) { blockTeleport(e); }
+
     private static long waitLeft(ServerPlayer p, Art a) {
         long end = p.getPersistentData().getLong(K_WAIT + a.ordinal());
         long left = end - p.level().getGameTime();
@@ -79,6 +103,7 @@ public final class SummonerArts {
                 d.putLong(K_KT_UNTIL, now + SummonerArtRules.TERRITORY_TICKS);
                 d.putDouble(K_KT_X, p.getX()); d.putDouble(K_KT_Y, p.getY()); d.putDouble(K_KT_Z, p.getZ());
                 d.putString(K_KT_DIM, p.level().dimension().location().toString());
+                TERRITORIES.put(p.getUUID(), now);
                 SkillFx.ring(p.serverLevel(), p.position(), SummonerArtRules.TERRITORY_RADIUS, 0xFFE860);
                 done = "King's Territory: 30 blocks for 30 seconds.";
             }
@@ -95,7 +120,11 @@ public final class SummonerArts {
                 if (i == 0) return Component.literal("You have no fighting followers out.");
                 done = "All Awaken: " + awakened + " awakened moves and " + (i - awakened) + " special moves start now.";
             }
-            default -> { return Component.literal(art.id + " is not built yet."); }
+            case DESCENT_OF_RION -> {
+                if (Summons.rion(p, tier) == null) return Component.literal("No room for Rion (summonerMaxActive " + NUConfig.summonerMaxActive() + ").");
+                done = "Descent of Rion: the old God comes for 45 seconds.";
+            }
+            default -> { return Component.literal(art.id + " is not available."); }
         }
         SummonerPower.spend(p, art.cost);
         startWait(p, art);
@@ -123,6 +152,7 @@ public final class SummonerArts {
             e.setCanceled(true);
             p.setHealth((float) (p.getMaxHealth() * SummonerArtRules.PHOENIX_HEALTH));
             p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, SummonerArtRules.PHOENIX_PROTECT_TICKS, 4, true, true));
+            p.getPersistentData().putLong("nusmp_blessing_penalty_until", p.level().getGameTime() + 6000L);   // the price: half of the blessings are gone for 5 minutes
             int sent = Summons.recall(p);
             SummonerPower.spend(p, Art.PHOENIX_PACT.cost);
             startWait(p, Art.PHOENIX_PACT);

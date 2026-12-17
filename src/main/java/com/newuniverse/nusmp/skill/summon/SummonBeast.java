@@ -226,6 +226,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         if (source.getDirectEntity() != null && source.getDirectEntity() != this && ownerOf() != null && source.getDirectEntity().getPersistentData().hasUUID(OWNER_KEY)
                 && ownerOf().equals(source.getDirectEntity().getPersistentData().getUUID(OWNER_KEY))) return false;   // 6.76.0: Army of One, followers never hurt each other
         if (!level().isClientSide && amount > 0f) SummonerPower.reflectBack(this, source, amount);   // 6.76.0: Mira's Reflect
+        if (!level().isClientSide) amount = SummonerPower.soak(this, source, amount);   // 6.76.0: Rocanel's Absorption
         double reduce = getPersistentData().getDouble(SummonerPower.K_REDUCE);
         return super.hurt(source, reduce > 0 ? SummonerFightRules.mitigate(amount, reduce) : amount);   // 6.76.0: health above Minecraft's limit is damage reduction
     }

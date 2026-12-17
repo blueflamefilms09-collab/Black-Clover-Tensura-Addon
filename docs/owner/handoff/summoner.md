@@ -72,3 +72,15 @@ NEW (setting `summonerSpecials`, same runner)
 COST: queued moves cost one field write each; ongoing parts run once per 10 ticks per follower for at most 10 s, one entity query each, at most 8 foes (24 for the Curse, once). No packets, nothing spawned except the Hatch twin (max 1 per owner, 5 min).
 NOT BUILT: Rocanel, Tsubame, Solarin, Merus (special and awakened), Hatch's king young every 10 s.
 CAVEATS: not seen in a game. The dome checks every 10 ticks, so a fast arrow may pass before the next check. Black hole and Fire use the follower's position and look direction at each run.
+
+## Step 2f: the rest of the creatures and the small gaps (all 12 creatures now have a special and an awakened move)
+NEW
+- Rocanel: Absorption (half of every magic, projectile or explosion blow goes into a store, at most 15 of its hits; `SummonerPower.soak`) and the awakened store beam (24 blocks, whole store, at most 15x, 8 foes). The pack's "10 % chance to reset its limit" is NOT built (meaning unclear: owner to say).
+- Tsubame: builds a nest where the owner stands (up to 10, saved in the player's data); `/multiverse summoner nest` and `nest go <n>` (2 s cast, not in combat, 20 s wait, same dimension); awakened Homing flies the owner and allied players within 32 blocks to the nearest nest, even in combat (allied = vanilla team).
+- Solarin: Silver ward (24 blocks, 10 min: natural spawns cancelled, normal hostile mobs pushed out, elites with 100+ health and bosses ignore it); awakened Gold ward (40 blocks, elites pushed too). One ward per owner, memory only, nothing in the world changed.
+- Merus: Attribute Granting STAND-IN (allies hit harder, Strength I, 10 s; there is no element system in the mod); awakened Judgement (12x to up to 8 foes in 16 blocks, paralysed 2 s). Merus' Halo (uses card modes alone) is NOT built.
+- Hatch: the stung mob now fights for the owner for 60 s (one at a time), Egg Laying: up to 6 half-size young (30 s, weaker, outside the card cap, within `summonerMaxActive`).
+- God arts: Descent of Rion is built with the MERUS model scaled x2 as a stand-in (45 s, God S numbers, five parts one after the other 8 s apart: right arm strike 12x, left arm shield for allies, legs shock wave 4x with knock-back, torso heals allies 30 %, head light beam 20x). Rion's own model waits for the owner's yes (file 5). King's Territory now blocks foes' teleports (ender mobs, pearls, chorus fruit; a hostile player only in the first 5 s). Phoenix Pact now takes half the blessings away for 5 minutes.
+NOT BUILT: Luck blessing (no top value in the pack), Hatch's king-young every 10 s, Merus' halo, the pack's Rocanel reset chance.
+COST: soak one data read per hit taken by a Rocanel; ward spawn check = one empty-map test, ward push one query (<= 24 mobs) every 20 ticks per owner; nests one list entry, a flight one int check per 10 ticks; eggs <= 6 entities per 30 s per Hatch, Throne twin 1, Rion 1 per 20 min; teleport events one empty-map test.
+CAVEATS: not seen in a game. Wards and territories are memory only and end with a server restart.

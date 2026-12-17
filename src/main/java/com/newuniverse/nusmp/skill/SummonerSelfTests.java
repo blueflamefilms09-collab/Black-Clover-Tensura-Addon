@@ -104,7 +104,7 @@ public final class SummonerSelfTests {
         int awakened = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) if (com.newuniverse.nusmp.skill.rules.SummonerSpecials.awakenedOf(sp) != null) awakened++;
         if (awakened != moves) return Result.fail("awakened moves " + awakened + " do not match special moves " + moves);
-        if (moves != 8) return Result.fail("expected 8 special moves, found " + moves);
+        if (moves != 12) return Result.fail("expected 12 special moves, found " + moves);
         return Result.ok("specials=" + NUConfig.summonerSpecials() + ", moves=" + moves + ", realFighters=" + NUConfig.summonerRealFighters() + ", armyPower=" + army + ", maxActive=" + active);
     }
 

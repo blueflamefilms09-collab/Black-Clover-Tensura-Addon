@@ -9,7 +9,7 @@ package com.newuniverse.nusmp.skill.rules;
 public final class SummonerSpecials {
     private SummonerSpecials() {}
 
-    public enum Kind { GROUND_SHRINK_GALE, TRIPLE_BITE, REFLECT, NEEDLE, TEAM_GUARD, GRAVITY, NAIL, FIRE_CONE }
+    public enum Kind { GROUND_SHRINK_GALE, TRIPLE_BITE, REFLECT, NEEDLE, TEAM_GUARD, GRAVITY, NAIL, FIRE_CONE, SOAK, NEST, WARD, GRANT }
 
     /** @param mult multiple of the creature's hit per strike; @param range how far the move starts (blocks); @param cooldown ticks until it can be used again */
     public record Move(Kind kind, double mult, double range, int cooldown) { }
@@ -27,9 +27,28 @@ public final class SummonerSpecials {
             case ELLIE -> new Move(Kind.GRAVITY, 2.0, 5.0, 200);                 // 2x within 5 blocks of the target, grounds it
             case OKIYOSAN -> new Move(Kind.NAIL, 3.0, 32.0, 140);                // 3x at any range it can see, walls do not stop it
             case DRADRA -> new Move(Kind.FIRE_CONE, 2.5, 12.0, 160);             // cone of 12 blocks, 2.5x, burns 6 s
+            case ROCANEL -> new Move(Kind.SOAK, 0.0, 24.0, 100);                 // always on: soaks up half of every magic or ranged hit into a store (see STORE_LIMIT_MULT)
+            case TSUBAME -> new Move(Kind.NEST, 0.0, 0.0, 400);                  // builds a nest where the owner stands (at most 10); the owner may fly to one
+            case SOLARIN -> new Move(Kind.WARD, 0.0, WARD_SILVER_RADIUS, 12000); // Silver Beans: a ward of 24 blocks for 10 minutes
+            case MERUS -> new Move(Kind.GRANT, 0.0, 24.0, 300);                  // Attribute Granting (stand-in): allies hit harder for 10 s
             default -> null;
         };
     }
+
+    public static final double WARD_SILVER_RADIUS = 24.0, WARD_GOLD_RADIUS = 40.0, STORE_LIMIT_MULT = 15.0, STORE_ABSORB = 0.5, SOAK_RESET_CHANCE = 0.10;
+    public static final int WARD_TICKS = 12000, MAX_NESTS = 10, NEST_CAST_TICKS = 40, NEST_GO_WAIT_TICKS = 400, GRANT_TICKS = 200, EGGS = 6, EGG_TICKS = 600, EGG_WAIT_TICKS = 600, STING_TICKS = 1200;
+    public static final double HOMING_RADIUS = 32.0;
+
+    /** How much of a magic or ranged blow Rocanel soaks, never above what the store can still hold: returns {@code {absorbed, newStore}}. */
+    public static double[] soak(double amount, double store, double limit) {
+        if (!(amount > 0) || !(limit > 0)) return new double[]{0.0, Math.max(0.0, store)};
+        double room = Math.max(0.0, limit - Math.max(0.0, store));
+        double take = Math.min(room, amount * STORE_ABSORB);
+        return new double[]{take, Math.max(0.0, store) + take};
+    }
+
+    /** Rocanel's beam: the whole store, never more than {@code limit}. */
+    public static double beam(double store, double limit) { return Math.max(0.0, Math.min(store, limit)); }
 
     public static final int BITES = 3, GALE_FOES = 5, REFLECT_HITS = 5, REFLECT_TICKS = 200, GUARD_TICKS = 200;
 
@@ -43,7 +62,7 @@ public final class SummonerSpecials {
     }
 
     // ---------------------------------------------------------------- awakened moves (file 2, "Mod: awakened")
-    public enum AKind { INSTANT_KILL, NINE_BITES, TOTAL_REFLECT, THRONE, DOME, BLACK_HOLE, CURSE, FIRE_OF_RAGE }
+    public enum AKind { INSTANT_KILL, NINE_BITES, TOTAL_REFLECT, THRONE, DOME, BLACK_HOLE, CURSE, FIRE_OF_RAGE, STORE_BEAM, HOMING, GOLD_WARD, JUDGEMENT }
 
     /** @param mult multiple of the creature's hit; @param range blocks; @param ticks how long an ongoing move lasts (0 = at once) */
     public record Awakened(AKind kind, double mult, double range, int ticks) { }
@@ -59,6 +78,10 @@ public final class SummonerSpecials {
             case ELLIE -> new Awakened(AKind.BLACK_HOLE, 1.0, 12.0, 80);         // pulls foes in 12 blocks for 4 s, 1x per second
             case OKIYOSAN -> new Awakened(AKind.CURSE, 0.0, 16.0, 80);           // pins every foe in 16 blocks 4 s (bosses 1 s)
             case DRADRA -> new Awakened(AKind.FIRE_OF_RAGE, 0.75, 16.0, 100);    // 5 s of fire, 1.5x per second (0.75x every half second), 16 blocks
+            case ROCANEL -> new Awakened(AKind.STORE_BEAM, 0.0, 24.0, 0);        // fires the whole store as a 24-block beam, at most 15x
+            case TSUBAME -> new Awakened(AKind.HOMING, 0.0, HOMING_RADIUS, 0);   // Homing: the whole team within 32 blocks flies to a nest, even in combat
+            case SOLARIN -> new Awakened(AKind.GOLD_WARD, 0.0, WARD_GOLD_RADIUS, WARD_TICKS); // gold ward: 40 blocks, elites are pushed out too
+            case MERUS -> new Awakened(AKind.JUDGEMENT, 12.0, 16.0, 40);         // Judgement: 12x to every foe in 16 blocks, paralysed 2 s
             default -> null;
         };
     }

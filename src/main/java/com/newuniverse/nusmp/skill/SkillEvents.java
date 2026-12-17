@@ -27,6 +27,8 @@ public final class SkillEvents {
                 int cap = SummonerSkill.capFor(player);
                 if (cap < SummonRules.HARD_CAP || player.tickCount % 100 == 7) Summons.tick(player, player.getServer(), cap);
             }
+            if (player.tickCount % 20 == 9) SummonerWards.tick(player);                         // 6.76.0: Solarin's ward
+            if (player.tickCount % 10 == 5) SummonerNests.tick(player);                         // 6.76.0: Tsubame's nest flight
             if (player.tickCount % 100 == 23) SummonerBlessings.refresh(player);                 // 6.76.0: the cards you hold make you stronger (setting summonerCardBlessings)
             if (player.tickCount % 100 == 13) SummonerMigration.check(player);                // the old Hawk Eye / Spirit Card are carried into the Summoner (docs/summoner_rework.md)
             if (player.tickCount % 200 == 11) SkillZones.sweep(player.getServer());

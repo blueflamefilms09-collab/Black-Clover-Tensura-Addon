@@ -273,6 +273,63 @@ final class Summons {
         return twin;
     }
 
+    /** Hatch's Egg Laying: up to {@link SummonerSpecials#EGGS} small young beside {@code mother} (half size, weaker, 30 s), outside the card cap and never above the server's limit. */
+    static int eggs(ServerPlayer owner, Mob mother) {
+        ServerLevel level = owner.serverLevel();
+        int young = 0, total = 0;
+        for (Mob m : owned(owner)) { total++; if (m.getPersistentData().getBoolean(SummonerSpecialRunner.K_YOUNG)) young++; }
+        int room = Math.min(com.newuniverse.nusmp.skill.rules.SummonerSpecials.EGGS - young, NUConfig.summonerMaxActive() - total);
+        int tierOrd = mother.getPersistentData().getInt(SummonerPower.K_TIER);
+        Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, tierOrd))];
+        int made = 0;
+        for (int i = 0; i < room; i++) {
+            Mob y = create(owner, Card.BEAST, tier, 0, SummonSpecies.HATCH);
+            if (y == null) break;
+            var d = y.getPersistentData();
+            d.putLong(UNTIL, level.getGameTime() + com.newuniverse.nusmp.skill.rules.SummonerSpecials.EGG_TICKS / 2);
+            d.putBoolean(SummonerPower.K_GUEST, true);
+            d.putBoolean(SummonerSpecialRunner.K_YOUNG, true);
+            d.putBoolean(SummonerSpecialRunner.K_CLONE, true);
+            d.putInt(SummonerPower.K_RANK, Math.max(0, d.getInt(SummonerPower.K_RANK) - 2));
+            setBase(y, Attributes.SCALE, 0.5);
+            setBase(y, Attributes.MAX_HEALTH, Math.max(1.0, y.getMaxHealth() * 0.5));
+            y.setHealth(y.getMaxHealth());
+            double ang = Math.PI * 2.0 * i / Math.max(1, room);
+            y.moveTo(mother.getX() + Math.cos(ang) * 1.5, mother.getY(), mother.getZ() + Math.sin(ang) * 1.5, mother.getYRot(), 0.0F);
+            if (!level.noCollision(y)) y.moveTo(mother.getX(), mother.getY(), mother.getZ(), mother.getYRot(), 0.0F);
+            if (level.addFreshEntity(y)) { track(owner, y); made++; }
+        }
+        return made;
+    }
+
+    /** Descent of Rion: the old God as a huge Merus (his own model waits for the owner's yes) for 45 s, with God S numbers. Null when there is no room. */
+    static Mob rion(ServerPlayer owner, Tier tier) {
+        ServerLevel level = owner.serverLevel();
+        List<Mob> all = owned(owner);
+        for (Mob m : all) if (m.getPersistentData().contains(SummonerSpecialRunner.K_RION)) m.discard();
+        if (all.size() >= NUConfig.summonerMaxActive()) return null;
+        Mob b = create(owner, Card.BEAST, tier, 0, SummonSpecies.MERUS);
+        if (b == null) return null;
+        var d = b.getPersistentData();
+        d.putLong(UNTIL, level.getGameTime() + 900L);
+        d.putBoolean(SummonerPower.K_GUEST, true);
+        d.putBoolean(SummonerSpecialRunner.K_CLONE, true);
+        d.putLong(SummonerSpecialRunner.K_RION, level.getGameTime());
+        d.putInt(SummonerSpecialRunner.K_RION_DONE, 0);
+        if (d.contains(SummonerPower.K_RANK)) d.putInt(SummonerPower.K_RANK, 8);   // God S numbers
+        setBase(b, Attributes.SCALE, 2.0);
+        Vec3 look = owner.getViewVector(1.0F);
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        Vec3 fwd = flat.lengthSqr() < 1.0e-4 ? new Vec3(0, 0, 1) : flat.normalize();
+        Vec3 spot = owner.position().add(fwd.scale(5.0));
+        b.moveTo(spot.x, owner.getY() + 1.0, spot.z, owner.getYRot() + 180.0F, 0.0F);
+        if (!level.noCollision(b)) b.moveTo(owner.getX(), owner.getY() + 1.0, owner.getZ(), owner.getYRot(), 0.0F);
+        if (!level.addFreshEntity(b)) return null;
+        track(owner, b);
+        SkillFx.ring(level, b.position(), 8.0, 0xFFE860);
+        return b;
+    }
+
     /** Followers that take a card slot (a cast's guest does not). */
     static List<Mob> cards(ServerPlayer player) {
         List<Mob> all = owned(player);

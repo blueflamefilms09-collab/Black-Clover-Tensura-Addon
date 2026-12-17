@@ -68,7 +68,8 @@ public final class SummonerBlessings {
         Tier tier = n.tier(inst, p);
         boolean growth = SummonerPowerRules.godStep(tier, NUSkill.masteryFrac(inst)) >= 4;
         double[] pts = SummonerBlessingRules.points(cardsHeld(inst, tier.ultimate()), growth);
-        for (Stat s : Stat.values()) out[s.ordinal()] = SummonerBlessingRules.bonus(s, pts[s.ordinal()]);
+        double keep = p.level().getGameTime() < p.getPersistentData().getLong("nusmp_blessing_penalty_until") ? 0.5 : 1.0;   // after a Phoenix Pact half of the blessings are gone for 5 minutes
+        for (Stat s : Stat.values()) out[s.ordinal()] = SummonerBlessingRules.bonus(s, pts[s.ordinal()]) * keep;
         return out;
     }
 
