@@ -162,6 +162,8 @@ public final class GuiMoveRegistry {
         fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");
         fixed("client/gacha/GachaPoolScreen.java", "the list of everything the Gacha can spin: a full-screen browser opened from the Gacha screen, not a HUD");
         fixed("client/summoner/SummonerScreen.java", "the Summoner card hand: a full-screen menu opened by a command, not a HUD");
+        fixed("client/pact/PactScreen.java", "the Silver Tongue / Mephisto scroll: a full-screen page opened by the skill key, scaled to the window, not a HUD");
+        fixed("client/pact/PactBookScreen.java", "the contract book a partner reads and signs: a full-screen page, not a HUD");
         fixed("client/gacha/GachaScreen.java", "a full-screen reveal and collection opened by the skill, not a HUD");
         fixed("client/nameless/VeldanavaMenuScreen.java", "the Veldanava skill-pick menu: a centred modal window the server opens after a win, not a HUD element");
         fixed("client/shishou/system/SystemScreen.java", "a centred window that tilts toward the mouse; opened and closed by the player, not a HUD");
