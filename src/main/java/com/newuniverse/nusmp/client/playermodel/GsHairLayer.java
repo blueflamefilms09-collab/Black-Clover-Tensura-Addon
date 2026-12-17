@@ -28,9 +28,13 @@ public class GsHairLayer extends RenderLayer<ArcBoss, PlayerModel<ArcBoss>> {
         if (!(e instanceof GokuBoss g) || e.isInvisible() || !SaiyanLookClientConfig.hair() || !SaiyanLookClientConfig.strandHair()) return;
         double d2 = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(e.getX(), e.getY(), e.getZ());
         if (d2 > FAR2) return;
-        if (g.formIdx() == 0 && SaiyanLookClientConfig.gokuNpcLook() && com.newuniverse.nusmp.client.playermodel.PlayerAssets.hasLook(GsLooks.GOKU_NPC)) return;     // the NPC look carries its own hair wedges
-        int step = Math.max(0, Math.min(GokuLadder.STEPS.size() - 1, g.formIdx()));
-        SaiyanHair.Hair h = SaiyanHair.bossHair(GokuLadder.STEPS.get(step).id());
+        if ((g.formIdx() == 0 || g.formIdx() == 11) && SaiyanLookClientConfig.gokuNpcLook() && com.newuniverse.nusmp.client.playermodel.PlayerAssets.hasLook(GsLooks.GOKU_NPC)) return;     // the NPC look carries its own hair wedges
+        int step = Math.max(0, Math.min(GokuLadder.CC_TOTAL - 1, g.formIdx()));
+        String hid = GokuLadder.stepAny(step).id();
+        if (step == 11) hid = "base";                                                                    // CC Kaio-ken: the Base hair
+        else if (step == 12) hid = "super_saiyan_blue_kaioken";                                          // CC x20 and Universe Tree: the Blue hair
+        else if (step == 13) hid = "super_saiyan_blue";
+        SaiyanHair.Hair h = SaiyanHair.bossHair(hid);
         if (h == null) return;
         boolean full = d2 <= FULL2;
         int lit = h.lit() ? LightTexture.pack(Math.max(LightTexture.block(light), 11), LightTexture.sky(light)) : light;

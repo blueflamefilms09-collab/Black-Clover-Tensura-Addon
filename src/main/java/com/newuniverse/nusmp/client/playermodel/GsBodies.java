@@ -61,7 +61,10 @@ public final class GsBodies {
         };
 
         /** The remade Goku NPC look: Base form and the client setting on (and the look is shipped). */
-        static boolean npc(ArcBoss e) { return step(e) == 0 && com.newuniverse.nusmp.client.aura.SaiyanLookClientConfig.gokuNpcLook() && PlayerAssets.hasLook(GsLooks.GOKU_NPC); }
+        static boolean npc(ArcBoss e) { return (step(e) == 0 || step(e) == KAIOKEN_BASE) && com.newuniverse.nusmp.client.aura.SaiyanLookClientConfig.gokuNpcLook() && PlayerAssets.hasLook(GsLooks.GOKU_NPC); }
+
+        /** CC Goku's Kaio-ken form (ladder index 11) wears the Base look with a red aura. */
+        static final int KAIOKEN_BASE = 11, KAIOKEN_20 = 12, TREE = 13;
 
         static int step(ArcBoss e) { return e instanceof GokuBoss g ? g.formIdx() : 0; }
 
@@ -75,6 +78,9 @@ public final class GsBodies {
             int rgb = GokuLadder.rgb(s);
             d.glowRgb = s == GsLooks.GOKU_KAIOKEN_STEP ? 0xFF3A30 : rgb;
             if (s == GsLooks.GOKU_KAIOKEN_STEP) d.tint = 0xFFC0B8;                 // the Kaio-ken's red over the blue body
+            if (s == KAIOKEN_BASE) { d.glowRgb = 0xFF3A30; d.tint = 0xFFD0C8; }      // CC: Kaio-ken, the Base body under a red flame
+            if (s == KAIOKEN_20) { d.glowRgb = 0xFF4060; d.tint = 0xFFB8C0; }        // CC: Blue Kaio-ken x20, a red flame outside the blue one
+            if (s == TREE) d.glowRgb = 0xFFD860;                                     // CC: golden light of the Universe Tree on the Blue body
             if (d.flash > 0.02f) d.flashRgb = ZogratisGlow.mix(rgb, 0xFFFFFF, 0.5f);
         }
 
