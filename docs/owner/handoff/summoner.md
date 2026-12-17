@@ -150,3 +150,6 @@ Advancements: the generator's "learn <skill>" advancement exists for each of the
 Admin: `/skilltest grant|cooldowns|refill|mastery <skill>` works because they are in the registry.
 COST per cast: one foe query of at most 24 (hit cap 16 foes x 6 hits), cooldowns of 2 s or more, nothing between casts.
 CHOICES (mine, owner may change): the unlock tasks of the pack (win 10 fights under 30% health, ...) are NOT built; the Extras come from the witch's scroll or `/skilltest grant`. Sophie's spirits are instant bursts, not follower spirits; Merle's golem and Krena's dragon ride are effects (no golem or dragon entity). Icons are generated 32 px placeholders (hero colour, glyph, tier frame), not hand-painted. Better Combat files and engravings: not added (these are skills, not weapons).
+
+## How to open the grimoire (fix)
+Until now the only way was `/multiverse summoner menu`. Now sneaking (shift) and pressing the Summoner's skill key also opens it, while `summonerScreen` is `grimoire`.

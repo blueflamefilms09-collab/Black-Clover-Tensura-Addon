@@ -115,6 +115,7 @@ public class SummonerSkill extends NUSkill {
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
         if (!(entity instanceof ServerPlayer player) || !player.isAlive()) return;
+        if (player.isShiftKeyDown() && NUConfig.summonerGrimoire()) { GrimoireServer.open(player); return; }   // sneak + the skill key opens the grimoire (setting summonerScreen = grimoire); the command /multiverse summoner menu does the same
         boolean canon = NUConfig.summonerCanon();
         if (mode >= BIRD || (canon && mode == STONE)) {
             if (!NUConfig.summonerRework() || (mode >= SummonerRules.INSECT && !canon) || (mode == SummonerRules.ANGEL && !ultimate)) {
