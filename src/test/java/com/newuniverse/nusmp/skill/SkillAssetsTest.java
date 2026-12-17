@@ -76,7 +76,7 @@ class SkillAssetsTest {
                 {"BOOK_MAKER", "ALL_FICTION"}, {"UNLIMITED_GACHA", "UNLIMITED_GACHA_ULTIMATE"}};
         for (String[] p : pairs) assertTrue(src.contains("m.put(NUSkills." + p[0] + ", NUSkills." + p[1] + ");"), "evolution missing: " + p[0]);
         int puts = src.split("m\\.put\\(NUSkills\\.", -1).length - 1;
-        assertEquals(pairs.length + 1, puts, "no evolution path was added or dropped (+1: the Shinra rework appends HELL_WALKER -> ADOLLA_BURST behind the shinraRework setting)");
+        assertEquals(pairs.length + 1 + 19, puts, "no evolution path (+19: the generated party chains, tools/party/gen_party.py) was added or dropped (+1: the Shinra rework appends HELL_WALKER -> ADOLLA_BURST behind the shinraRework setting)");
     }
 
     @Test

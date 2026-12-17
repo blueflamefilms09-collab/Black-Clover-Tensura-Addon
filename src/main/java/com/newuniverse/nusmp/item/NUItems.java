@@ -86,6 +86,8 @@ public final class NUItems {
     public static final DeferredItem<RelicItem> SHROUD_OF_MARGINS = relic("shroud_of_margins", RelicItem.Kind.MARGINS, Rarity.EPIC);
     public static final DeferredItem<RelicItem> CIRCLET_OF_THOUGHT = relic("circlet_of_quickened_thought", RelicItem.Kind.QUICKENED, Rarity.EPIC);
     public static final DeferredItem<Item> GRIMOIRE_SUMMONS = ITEMS.register("grimoire_summons", () -> new com.newuniverse.nusmp.wizard.GrimoireSummonsItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));   // 1.6.0
+    // the Blank Card (pack file 4): catches the echo of a boss; right-click is handled by SummonerEcho
+    public static final DeferredItem<Item> BLANK_CARD = ITEMS.register("blank_card", () -> new com.newuniverse.nusmp.skillshop.BlankCardItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
     // 6.76.0: the witch's skill scrolls (pack file 10): one per kind of skill; the shop rolls the skill when one is bought
     public static final DeferredItem<Item> SKILL_SCROLL = ITEMS.register("skill_scroll", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.COMMON));
     public static final DeferredItem<Item> SKILL_SCROLL_UNIQUE = ITEMS.register("skill_scroll_unique", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.UNIQUE));

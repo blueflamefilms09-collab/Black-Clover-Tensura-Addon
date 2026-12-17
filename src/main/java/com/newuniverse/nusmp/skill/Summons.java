@@ -238,6 +238,42 @@ final class Summons {
         return b;
     }
 
+    /** True when one of the owner's followers carries this tag in its persistent data (the Blank Card's echo). */
+    static boolean hasMarked(ServerPlayer owner, String key) {
+        for (Mob m : owned(owner)) if (m.getPersistentData().getBoolean(key)) return true;
+        return false;
+    }
+
+    /**
+     * The Blank Card's echo: a Rank A creature (the same one every time for the same boss, from the Rank A creatures of the mod) that carries the boss's name, fights for {@code life} ticks outside the card cap
+     * and is marked so nothing else treats it as a boss. It drops nothing. Worst case: one extra follower per owner for 90 s.
+     */
+    static Mob echo(ServerPlayer owner, String bossType, String bossName, Tier tier, int life) {
+        List<SummonSpecies> pool = new java.util.ArrayList<>();
+        for (SummonSpecies s : SummonSpecies.values()) if (com.newuniverse.nusmp.skill.rules.SummonerFightRules.speciesRank(s) == com.newuniverse.nusmp.skill.rules.SummonerEchoRules.RANK_A) pool.add(s);
+        int i = com.newuniverse.nusmp.skill.rules.SummonerEchoRules.pick(bossType, pool.size());
+        if (i < 0) return null;
+        SummonSpecies species = pool.get(i);
+        ServerLevel level = owner.serverLevel();
+        Mob b = create(owner, SummonerPower.cardOf(species), tier, 0, species);
+        if (b == null) return null;
+        b.getPersistentData().putLong(UNTIL, level.getGameTime() + life);
+        b.getPersistentData().putBoolean(SummonerPower.K_GUEST, true);
+        b.getPersistentData().putBoolean(SummonerEchoMarks.ECHO, true);
+        b.setCustomName(net.minecraft.network.chat.Component.literal("Echo of " + bossName));
+        Vec3 look = owner.getViewVector(1.0F);
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        Vec3 fwd = flat.lengthSqr() < 1.0e-4 ? new Vec3(0, 0, 1) : flat.normalize();
+        Vec3 spot = owner.position().add(fwd.scale(2.6 + species.width));
+        double y = owner.getY() + (species.flying ? 1.0 : 0.0);
+        b.moveTo(spot.x, y, spot.z, owner.getYRot() + 180.0F, 0.0F);
+        if (!level.noCollision(b)) b.moveTo(owner.getX() - fwd.x * 1.5, y, owner.getZ() - fwd.z * 1.5, owner.getYRot(), 0.0F);
+        if (!level.addFreshEntity(b)) return null;
+        track(owner, b);
+        SkillFx.burst(level, b.position().add(0, b.getBbHeight() * 0.5, 0), tier.ultimate(), 8, 0.4);
+        return b;
+    }
+
     /** Grand Muster: one follower of each Hell Mode creature around {@code center}, at most {@code count}, fighting for {@link com.newuniverse.nusmp.skill.rules.SummonerArtRules#MUSTER_TICKS} ticks, outside the card cap. Returns how many appeared. */
     static int muster(ServerPlayer owner, Tier tier, int count, Vec3 center) {
         ServerLevel level = owner.serverLevel();

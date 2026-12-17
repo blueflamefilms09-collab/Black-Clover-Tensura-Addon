@@ -622,6 +622,18 @@ add(SU + "art", SU + "awaken", "A God's Art", "\"A king's word is a law that wal
     "minecraft:nether_star", ev("summoner.art"), frame="challenge", xp=150)
 add(SU + "verdict", SU + "art", "Divine Verdict", "\"It was decided before you drew breath.\" - the Summoner of Beginnings. Let your army end a beaten foe with the Divine Verdict.",
     "minecraft:wither_skeleton_skull", ev("summoner.verdict"), frame="challenge", xp=150)
+add(SU + "echo", SU + "grimoire", "An Echo Caught", "\"Nothing that is beaten is ever fully gone.\" - the Blank Card. Catch the echo of a fallen boss with a Blank Card.",
+    "minecraft:white_banner", ev("summoner.echo"), xp=40)
+add(SU + "astrel", SU + "echo", "Whom Do You Fight For?", "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds.",
+    "minecraft:amethyst_shard", ev("summoner.astrel"), frame="challenge", xp=200)
+import os as _o1, re as _r1
+_PARTY = _r1.findall(r'new Def\("([a-z0-9_]+)", "[^"]*", "[a-z]+", (\d)', open(_o1.path.join(_o1.path.dirname(_o1.path.abspath(__file__)), "..", "..", "src/main/java/com/newuniverse/nusmp/skill/PartyTable.java"), encoding="utf-8").read())
+add(SU + "party", SU + "grimoire", "The Party", "\"Allen's friends each carried one gift. Learn it, and it becomes the first move of something greater.\" - Allen's party. Learn any skill of Allen's party (Hell Mode).",
+    "minecraft:iron_sword", ev_any(*[("skill.acquired", i) for i, _t in _PARTY]), xp=40)
+add(SU + "party_unique", SU + "party", "A Hero's Own", "\"Mine now. Only mine.\" - Allen's party. Grow a party skill into its Unique.",
+    "minecraft:diamond_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "1"]), frame="goal", xp=100)
+add(SU + "party_emperor", SU + "party_unique", "Emperor", "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero.",
+    "minecraft:netherite_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "2"]), frame="challenge", xp=250)
 add(fo + "skill_scroll", fo + "first", "A Witch's Bargain", "\"Gold buys what the world forgot to hide.\" - the Black Market witch. Learn a skill from a scroll she sold you.",
     "minecraft:book", ev("shop.skill_scroll"), xp=40)
 
@@ -662,7 +674,7 @@ SK_OP = {"shishou": "\"I am your sword, your teacher and your conscience. Do not
          "mangekyo_sharingan": "\"Only those who have lost what they loved may see this.\" - Itachi."}
 SK_PARENT = {"mangekyo_sharingan": "learn_sharingan", "kamui": "learn_mangekyo_sharingan"}
 _ids = _re.findall(r'SKILLS\.register\("([a-z0-9_]+)"', _SRC)
-_skip = {"sharingan", "mangekyo_sharingan", "kamui"}
+_skip = {"sharingan", "mangekyo_sharingan", "kamui"} | {i for i, _t in _PARTY}   # the party skills get their own three advancements (followers tab) so the Skills tab stays short
 _plain = []
 for _id in _ids:
     if _id in _skip:
