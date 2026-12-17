@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.65.2: top-rarity luck in whole percentages
+
+- CHANGED (owner): when a roll lands above your density's cap it now survives with 10% (density 1), 25%, 40%, 55%, 70% (density 5) and 80% (density 6) instead of tenths of a percent. Density 6 has no cap, so its 80% only matters once a tier above EX exists. How OFTEN a roll lands on a high rarity (the base rates) is unchanged; say if you want those moved too.
+- PLANNED (owner): the EX Singularity grade as a new tier of Gacha NPCs and Gacha weapons, and overpowered weapons as draws on par with followers, as in the anime. Needs the followers/weapons to exist first; later.
+
 ## 6.65.1: gentler top-rarity luck
 
 - CHANGED (owner: the numbers were insane): the chance that a roll above the place's density cap still survives is now 0.1% at density 1, 0.25%, 0.5%, 1% at density 4 and 2% at density 5 (density 6 has no cap). It applies only to a roll that already hit a rarity above the cap, which is itself rare.

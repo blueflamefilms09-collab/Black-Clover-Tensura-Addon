@@ -41,8 +41,8 @@ public final class GachaRules {
     /** Result of one roll. {@code r} is a uniform number in [0, 10000); {@code pityUr}/{@code pitySur} are rolls since the last UR+/SUR+ (counted only at the matching density). */
     public static Rarity roll(int r, int density, int pityUr, int pitySur) { return roll(r, density, pityUr, pitySur, 10_000); }
 
-    /** 6.64.0 (owner): the top rarities are not locked behind density any more: a roll above the place's cap survives with this chance (per 10000) at density 1..6; at the cap or below it is irrelevant. Density 6 has no cap, so it keeps the full rate. */
-    public static final int[] LUCKY = {10, 25, 50, 100, 200, 10_000};
+    /** 6.64.0 (owner): the top rarities are not locked behind density any more: a roll above the place's cap survives with this chance (per 10000) at density 1..6; at the cap or below it is irrelevant. Whole percentages (owner, 6.65.2): 10, 25, 40, 55, 70 and 80 percent at density 1..6 (density 6 has no cap, so its 80 only matters if a tier above EX is ever added). */
+    public static final int[] LUCKY = {1000, 2500, 4000, 5500, 7000, 8000};
 
     /** Same, with {@code luck} in [0, 10000): a second draw that decides whether an above-cap result survives (10000 = never, the old behaviour). */
     public static Rarity roll(int r, int density, int pityUr, int pitySur, int luck) {
