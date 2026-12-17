@@ -37,7 +37,7 @@ public final class GrimoireScreen extends Screen {
     private float scale() { return Math.min(1, Math.min((width - 8F) / GrimoireBook.W, (height - 8F) / (GrimoireBook.H + GrimoireBook.HEAD))); }
     private float px(double x) { return (float) (x - width / 2D) / scale() + GrimoireBook.W / 2F; }
     private float py(double y) { return (float) (y - height / 2D) / scale() + (GrimoireBook.H - GrimoireBook.HEAD) / 2F; }
-    private void page() { minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1)); }
+    private void page() { Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BOOK_PAGE_TURN, 1)); }
 
     private static volatile long closedAt = Long.MIN_VALUE / 2;
     static long closedAt() { return closedAt; }
@@ -55,7 +55,7 @@ public final class GrimoireScreen extends Screen {
     }
     @Override public boolean mouseClicked(double x, double y, int b) {
         int was = book.tab(); if (b != 0 || !book.click(px(x), py(y))) return super.mouseClicked(x, y, b);
-        if (book.tab() != was) page(); else minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1)); return true;
+        if (book.tab() != was) page(); else Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1)); return true;
     }
     @Override public boolean mouseScrolled(double x, double y, double dx, double dy) { if (dy == 0 || !book.wheel(dy)) return super.mouseScrolled(x, y, dx, dy); page(); return true; }
     @Override public boolean charTyped(char c, int mods) { if (!book.typing()) return super.charTyped(c, mods); if (!Character.isISOControl(c)) book.write(c); return true; }
@@ -80,7 +80,7 @@ public final class GrimoireScreen extends Screen {
         @Override public void fill(int x, int y, int w, int h, int c) { if (w > 0 && h > 0) g.fill(x, y, x + w, y + h, c); }
         @Override public int width(String s) { return font.width(s); }
         @Override public void text(String s, float x, float y, float size, int c, boolean shadow) { g.pose().pushPose(); g.pose().translate(x, y, 0); g.pose().scale(size, size, 1); g.drawString(font, s, 0, 0, c, shadow); g.pose().popPose(); }
-        @Override public boolean has(String id) { return known.computeIfAbsent(id, k -> at(k) != null && minecraft.getResourceManager().getResource(at(k)).isPresent()); }
+        @Override public boolean has(String id) { return known.computeIfAbsent(id, k -> at(k) != null && Minecraft.getInstance().getResourceManager().getResource(at(k)).isPresent()); }
         @Override public void image(String id, float x, float y, float w, float h, float a, boolean dark) {
             if (w <= 0) return; float c = dark ? .06F : 1;
             g.flush(); RenderSystem.enableBlend(); g.setColor(c, c, c, a); g.pose().pushPose(); g.pose().translate(x, y, 0); g.pose().scale(w / 64F, h / 64F, 1);

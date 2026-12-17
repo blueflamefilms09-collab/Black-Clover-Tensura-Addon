@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.85.1: fix the Summoner book crashing the game when opened
+
+- **FIXED:** opening the Grimoire (Summoner book) crashed the client ("Narrating screen", `this.minecraft` is null). Minecraft calls the screen's `added()` before the screen is set up, and the page-turn sound used the not-yet-set `minecraft` field, so the screen was left half open. The book now takes the client from `Minecraft.getInstance()`.
+- **KEPT:** everything from 6.85.0. **COST:** none.
+- **NOT DONE:** not run in a game. The log also shows "Cannot retrieve the client player during the configuration phase" errors from some other mod/code at world join (not yet traced).
+
 ## 6.85.0: Silver Tongue deal maker, the finished core (lane merge)
 
 - **NEW:** Silver Tongue lane up to its commit 7c355cc3: contract book item, one-step signing, goods, debts, storage, Client Under Contract, ten tricks, Enter Mind, evolution, and ten Mephisto powers (Foreclosure, Liquidate, Asset Freeze, Exchange, Ironclad, Rewrite, Conduct, House Always Wins, Grand Finale, True Form). Handoff: docs/owner/handoff/silver_tongue.md.
