@@ -44,3 +44,6 @@ Defence: points helmet/chest/legs/boots, e.g. Bastion Plate 4/9/7/4 (toughness 4
 Cost: no ticks, no packets; client bakes at most ~40 cubes per piece once, only for worn pieces in view.
 Admin: creative tab (armour) and `/give anime_multiverse:<id>`; no recipes or drops (owner decides how they are obtained). Followers keep their own armour layer (not duplicated by the items).
 NOT done: advancements, recipes, drops; slim-arm pivot offset (0.5 px) ignored; not seen in a game; 16x16 icons are generated silhouettes in set colours (placeholder quality).
+
+## Tail sway (`[smoke-only]`)
+NEW: `client/gacha/GachaTailSway` (pure maths, `GachaTailSwayTest`) and a sway in `GachaFollowerRenderer.Skin.Parts`: the tail group (Winterfang, Fenrir body parts) is turned about its root (geo 0,12,3.5) by an idle wag (0.12 rad) plus a walk swing (0.30 rad x walk speed), capped at 0.45 rad. Client only, behind `visual.gachaNpcSkins`. Cost: two sines per tailed follower in view per frame, no allocation beyond one 3-float array, no packets. Not seen in a game; the swing is a flat left-right yaw (no lift or whip yet).
