@@ -97,7 +97,15 @@ final class GokuOmega {
     /** The stat lines of every other boss of the roster (read once; the roster is complete after boot). */
     static List<GokuOmegaMath.Sheet> rivals() {
         List<GokuOmegaMath.Sheet> out = new ArrayList<>();
-        for (ArcCharacter c : ArcRoster.bosses()) if (!GokuBoss.ID.equals(c.id())) out.add(new GokuOmegaMath.Sheet(c.id(), c.health(), c.attack(), c.speed(), c.armor()));
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (ArcCharacter c : ArcRoster.bosses()) {
+            if (GokuBoss.ID.equals(c.id())) continue;
+            ids.add(c.id());
+            if (!(GokuBossConfig.ccGoku() && CcGokuRules.listed(GokuBossConfig.strongerThanGoku(), c.id()))) out.add(new GokuOmegaMath.Sheet(c.id(), c.health(), c.attack(), c.speed(), c.armor()));
+        }
+        if (GokuBossConfig.ccGoku()) {                          // CC Goku: every other boss entity type of the mod too (Lucius, Dante, Vanica, Zenon, Devil Avatar, Goliath, Charybdis Spawn, Floor Warden, ...)
+            for (GokuOmegaMath.Sheet t : GokuBossAudit.typeSheets()) if (!ids.contains(t.id()) && !ids.contains(t.id().replace("_zogratis", ""))) out.add(t);
+        }
         return out;
     }
 
@@ -116,6 +124,11 @@ final class GokuOmega {
         }
         return f;
     }
+
+    /** CC Goku: the factors that keep him above the strongest other boss, also with Omega off (the same floors Omega uses). */
+    double floorHealth() { return floors()[0]; }
+
+    double floorDamage() { return floors()[1]; }
 
     double health(double classic) {
         return on() ? GokuOmegaMath.omegaHealth(classic, GokuBossConfig.get(GokuBossConfig.OMEGA_HEALTH), level, floors()[0]) : classic;

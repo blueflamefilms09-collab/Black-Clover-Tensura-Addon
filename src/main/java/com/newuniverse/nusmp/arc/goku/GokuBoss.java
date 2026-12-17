@@ -506,9 +506,11 @@ public class GokuBoss extends ArcBoss {
         boolean up = GokuBossConfig.powerUp();           // 4.107.0: the power-up multipliers, after the preset / EP / player scaling and still under the factor caps
         boolean cc = GokuBossConfig.ccGoku();               // CC Goku: the curve of his BASE EP, which never stops growing (the form is already in his damage per form)
         double curve = cc ? CcGokuRules.curve(ccBase()) : GokuBossMath.epCurve(reading.ep(), params.epCap());
-        healthFactor = GokuBossMath.powered(omega.health(GokuBossMath.healthFactorAt(curve, players, params)), GokuBossConfig.powerHealth(), up, GokuBossMath.MAX_HEALTH_FACTOR * 2.0)
+        double hf = omega.health(GokuBossMath.healthFactorAt(curve, players, params)), df = omega.damage(GokuBossMath.damageFactorAt(curve, players, params));
+        if (cc && !omega.on()) { hf = Math.max(hf, omega.floorHealth()); df = Math.max(df, omega.floorDamage()); }   // the strongest boss of the mod: the floors already hold the 1.25 margin over every other boss at its largest multiplier (with Omega on, Omega's own floors do this)
+        healthFactor = GokuBossMath.powered(hf, GokuBossConfig.powerHealth(), up, GokuBossMath.MAX_HEALTH_FACTOR * 2.0)
                 * GokuBossMath.barFactor(GokuBossConfig.formBars(), GokuBossConfig.formBarShare());
-        damageFactor = GokuBossMath.powered(omega.damage(GokuBossMath.damageFactorAt(curve, players, params)), GokuBossConfig.powerDamage(), up, GokuBossMath.MAX_DAMAGE_FACTOR * 2.0);
+        damageFactor = GokuBossMath.powered(df, GokuBossConfig.powerDamage(), up, GokuBossMath.MAX_DAMAGE_FACTOR * 2.0);
         pace = GokuBossMath.paceFactor(reading, params);
         AttributeInstance max = getAttribute(Attributes.MAX_HEALTH);
         if (max == null) return;

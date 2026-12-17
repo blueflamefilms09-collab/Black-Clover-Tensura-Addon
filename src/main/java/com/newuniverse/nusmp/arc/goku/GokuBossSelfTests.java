@@ -37,7 +37,38 @@ public final class GokuBossSelfTests {
         SelfTests.register("goku.boss.melee40", GokuBossSelfTests::melee40);
         SelfTests.register("goku.boss.cc", GokuBossSelfTests::cc);
         SelfTests.register("goku.boss.ccmoves", GokuBossSelfTests::ccMoves);
+        SelfTests.register("goku.boss.ccbosses", GokuBossSelfTests::ccBosses);
         GokuOmegaSelfTests.register();                                  // keys gokuomega.* (Goku Omega)
+    }
+
+    /**
+     * CC Goku step 6: Goku is the strongest boss of the mod, for a player of 0, 1 million, 1 billion and 100 billion EP: every other boss entity type of the mod (the whole registry, not only the arc roster)
+     * is under 90 % of his Base EP and under his health and damage; the proof uses the same floors the boss uses. Fails if a boss that is not on {@code strongerThanGoku} reaches him. Pure arithmetic on stat lines, no entity.
+     */
+    private static SelfTests.Result ccBosses(MinecraftServer server) {
+        if (!GokuBossConfig.ccGoku()) return SelfTests.Result.ok("skipped: ccGoku is off");
+        List<String> bad = new ArrayList<>();
+        List<GokuOmegaMath.Sheet> types = GokuBossAudit.typeSheets();
+        List<GokuOmegaMath.Sheet> rivals = GokuOmega.rivals();
+        if (types.isEmpty()) bad.add("no boss entity type was found in the registry");
+        if (rivals.size() < types.size()) bad.add("the rivals list (" + rivals.size() + ") is shorter than the boss types (" + types.size() + ")");
+        GokuOmegaMath.Sheet goku = GokuOmega.sheet();
+        GokuBossMath.Params params = GokuBossConfig.params();
+        double[] floors = GokuOmega.floors();
+        for (double player : new double[] {0.0, 1.0e6, 1.0e9, 1.0e11}) {
+            double base = CcGokuRules.baseEp(player, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+            if (!(CcGokuRules.otherBossEp(1.0e30, base, false) < base)) bad.add("a boss may pass his EP at " + player);
+            if (!(base >= 2.0 * player)) bad.add("his Base EP is under double the player at " + player);
+            double curve = CcGokuRules.curve(base);
+            double hf = Math.min(GokuBossMath.MAX_HEALTH_FACTOR * 2.0, Math.max(GokuBossMath.healthFactorAt(curve, 1, params), floors[0]));
+            double df = Math.min(GokuBossMath.MAX_DAMAGE_FACTOR * 2.0, Math.max(GokuBossMath.damageFactorAt(curve, 1, params), floors[1]));
+            if (GokuOmegaMath.ehp(goku) * hf < GokuOmegaMath.MARGIN * GokuOmegaMath.rivalEhpCeiling(rivals) - 1e-6) bad.add("a boss out-lasts him at " + player + " EP (his health factor " + Math.round(hf * 100) / 100.0 + ")");
+            if (GokuOmegaMath.dps(goku) * df < GokuOmegaMath.MARGIN * GokuOmegaMath.rivalDpsCeiling(rivals) - 1e-6) bad.add("a boss out-hits him at " + player + " EP (his damage factor " + Math.round(df * 100) / 100.0 + ")");
+        }
+        StringBuilder ids = new StringBuilder();
+        for (GokuOmegaMath.Sheet t : types) ids.append(ids.length() > 0 ? "," : "").append(t.id());
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku is above all " + rivals.size() + " other bosses at 0, 1 million, 1 billion and 100 billion EP (entity types read: " + ids + ")")
+                : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(4, bad.size()))));
     }
 
     /** CC Goku step 5: the new attacks are in his book with a warning each, the table matches them, and the instant ones fire against a test foe without leaving state behind. */

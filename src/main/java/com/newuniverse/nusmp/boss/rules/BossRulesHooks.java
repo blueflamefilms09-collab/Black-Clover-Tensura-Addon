@@ -102,6 +102,7 @@ public final class BossRulesHooks {
         TRACKED.put(ent.getUUID(), le);
         clean(le);
         if (BossRulesConfig.KEEP_POOLS_FULL.get()) BossPools.topUp(le);
+        BossEpScale.limitUnderGoku(le);                      // CC Goku: whatever way a boss came (altar, egg, command, labyrinth, event), it stays under 90 % of Goku's Base EP
     }
 
     static void onLeave(EntityLeaveLevelEvent e) {
@@ -118,7 +119,7 @@ public final class BossRulesHooks {
         for (LivingEntity b : new ArrayList<>(TRACKED.values())) {
             if (b.isRemoved() || !b.isAlive()) { TRACKED.remove(b.getUUID(), b); continue; }
             if (pools) BossPools.topUp(b);                  // 4.96.0: no empty pool, so no sleep mode and no Tensura starvation damage
-            if (sweep) clean(b);
+            if (sweep) { clean(b); BossEpScale.limitUnderGoku(b); }      // 100 ticks: bosses whose EP was raised after they joined are held under Goku again
         }
     }
 

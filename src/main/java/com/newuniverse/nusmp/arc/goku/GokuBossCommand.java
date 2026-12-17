@@ -33,6 +33,7 @@ public final class GokuBossCommand {
                         .then(Commands.literal("clear").executes(ctx -> ccEp(ctx, -1.0)))
                         .then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0.0, 1.0e30)).executes(ctx -> ccEp(ctx, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "value")))))
                 .then(Commands.literal("moves").executes(GokuBossCommand::ccMoves))
+                .then(Commands.literal("bosses").executes(GokuBossCommand::ccBosses))
                 .then(Commands.literal("cast").then(Commands.argument("move", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> ccCast(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "move")))))
                 .then(levelNode());
     }
@@ -161,5 +162,23 @@ public final class GokuBossCommand {
         for (GokuBoss o : all) if (o.distanceToSqr(player) < b.distanceToSqr(player)) b = o;
         if (!b.adminCast(id, player)) return fail(ctx, "He has no move called " + id + " (see /multiverse goku_boss moves).");
         return ok(ctx, "Goku casts " + id + " at you now (warning first, then the move; no cooldown, no form check).");
+    }
+
+    /** Goku against every other boss alive in the loaded levels (step 6): EP against 90 % of his Base EP, health and damage against his own. Reaches the labyrinth guardians and anything else that carries the boss identity. */
+    private static int ccBosses(CommandContext<CommandSourceStack> ctx) {
+        var server = ctx.getSource().getServer();
+        double top = com.newuniverse.nusmp.boss.rules.BossEpScale.readPlayers(ctx.getSource().getLevel())[0];
+        double base = CcGokuRules.baseEp(top, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+        var sheet = GokuOmega.sheet();
+        double hp = sheet.health() * Math.max(1.0, GokuOmega.floors()[0]), atk = sheet.attack() * Math.max(1.0, GokuOmega.floors()[1]);
+        ok(ctx, String.format(java.util.Locale.ROOT, "Goku here (strongest player %.4g EP): Base EP %.4g, other bosses at most %.4g EP; his health floor is about %.0f and his hit floor about %.1f before EP scaling.", top, base, base * CcGokuRules.OTHERS, hp, atk));
+        List<GokuBossAudit.Live> live = GokuBossAudit.live(server, 40);
+        int over = 0;
+        for (GokuBossAudit.Live b : live) {
+            boolean listed = CcGokuRules.listed(GokuBossConfig.strongerThanGoku(), b.id()), tooStrong = !listed && b.ep() > base * CcGokuRules.OTHERS + 1.0;
+            if (tooStrong) over++;
+            ok(ctx, (tooStrong ? "[OVER] " : "       ") + b.id() + ": EP " + String.format(java.util.Locale.ROOT, "%.4g", b.ep()) + ", health " + (int) b.health() + ", attack " + String.format(java.util.Locale.ROOT, "%.1f", b.attack()) + (listed ? " (on strongerThanGoku)" : ""));
+        }
+        return ok(ctx, live.size() + " other boss(es) alive; " + over + " above the EP rule (the boss sweep lowers them within 5 s). Types read for health and damage: " + GokuBossAudit.typeSheets().size() + ".");
     }
 }
