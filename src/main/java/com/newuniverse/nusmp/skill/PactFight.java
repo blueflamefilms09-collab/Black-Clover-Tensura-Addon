@@ -51,11 +51,17 @@ public final class PactFight {
         long instalmentsUntil; final List<double[]> parts = new ArrayList<>();       // {part amount, parts left}
         long honeyUntil; int witnessHits; long witnessUntil;
         int used;                                                                     // powers used, for Fifth One Free
+        double wall; long wallUntil; long houseUntil, trueUntil, afterUntil;           // Ironclad, House Always Wins, True Form (and the double price after it)
+        final java.util.ArrayDeque<double[]> history = new java.util.ArrayDeque<>();   // Rewrite: {tick, x, y, z, health}
     }
 
     private static final Map<UUID, Seals> SEALS = new HashMap<>();
     private static final Map<UUID, State> STATES = new HashMap<>();
     private static final ThreadLocal<Boolean> PAYING = new ThreadLocal<>();
+
+    static State STATES_GET(ServerPlayer p) { return STATES.get(p.getUUID()); }
+
+    static void clearSeals(LivingEntity foe) { SEALS.remove(foe.getUUID()); }
 
     static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
@@ -101,7 +107,7 @@ public final class PactFight {
         State st = state(p.getUUID());
         boolean tf = false;
         double max = maxMagicule(p);
-        double price = PactPower.price(power, max, ultimate, PactMephisto.fifthFree(p, ultimate), st.used, tf || PactMephisto.trueForm(p));
+        double price = PactPower.price(power, max, ultimate, PactMephisto.fifthFree(p, ultimate), st.used, tf || PactMephisto.trueForm(p)) * (p.level().getGameTime() >= st.trueUntil && p.level().getGameTime() < st.afterUntil ? 2.0 : 1.0);
         IExistence have = existence(p);
         if (price > 0 && !p.isCreative() && have != null && have.getMagicule() < price) { p.displayClientMessage(SkillMsg.t("pact.no_magicule", "Not enough magicule (%s).", (long) price).withStyle(ChatFormatting.RED), true); return; }
         long now = p.level().getGameTime();
@@ -288,7 +294,8 @@ public final class PactFight {
             PactStore st = PactStore.get(server);
             PactStore.Player d = st.player(attacker.getUUID());
             double word = PactRules.word(d.kept, d.broken, PactService.isUltimate(attacker));
-            amount *= (float) PactRules.bonus(word, false, false, false);
+            State hs = STATES.get(attacker.getUUID());
+            amount *= (float) PactRules.bonus(word, false, false, hs != null && now < hs.houseUntil);
             if (sealedBy(victim, attacker.getUUID(), now)) amount *= (float) PactPower.smallPrint(sealsOn(victim, now));
             State as = STATES.get(attacker.getUUID());
             if (as != null) as.honeyUntil = 0;                                         // Honeyed Words end when you hit
@@ -300,6 +307,7 @@ public final class PactFight {
             amount *= (float) PactRules.taken(word, false);
             State vs = STATES.get(vp.getUUID());
             if (vs != null) {
+                if (now < vs.wallUntil && vs.wall > 0 && amount > 0) { double[] r = PactRules.ironclad(amount, vs.wall); vs.wall = r[1]; if (r[0] <= 0) { e.setCanceled(true); return; } amount = (float) r[0]; }
                 if (vs.witnessHits > 0 && now < vs.witnessUntil) { vs.witnessHits--; e.setCanceled(true); vp.displayClientMessage(Component.literal("The clerk takes the blow."), true); return; }
                 if (now < vs.instalmentsUntil && amount > 0) { vs.parts.add(new double[]{PactRules.instalment(amount, 10, 0), 10}); e.setCanceled(true); return; }
                 if (vs.handshakeFoe != null && attacker != null && vs.handshakeFoe.equals(attacker.getUUID())) handshake(vp, attacker, amount, now);
@@ -340,6 +348,7 @@ public final class PactFight {
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             var data = p.getPersistentData();
             if (data.contains("nusmp_pact_loan_due") && wall >= data.getLong("nusmp_pact_loan_due")) settleLoan(p, data.getDouble("nusmp_pact_loan_amt"));
+            if (PactService.isUltimate(p) && PactConfig.tricks()) { State h = state(p.getUUID()); h.history.addLast(new double[]{p.level().getGameTime(), p.getX(), p.getY(), p.getZ(), p.getHealth()}); while (h.history.size() > 6) h.history.removeFirst(); }
             State s = STATES.get(p.getUUID());
             if (s == null) continue;
             long now = p.level().getGameTime();
