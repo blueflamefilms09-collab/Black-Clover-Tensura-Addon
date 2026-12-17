@@ -55,6 +55,18 @@ public final class WeaponEngravings {
             Map.entry("waxing_moonblade", List.of(e("holy_weapon", 1), e("barrier_piercing", 1), e("swift", 1))),   // 6.21.0: the brightening blade
             Map.entry("emberwake_staff", List.of(e("magic_interference", 1), e("severance", 1))),   // ART-2 phase 4 (design.md of the weapon)
             Map.entry("rimefang_dagger", List.of(e("severance", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
+            // ---- ART-1 gacha NPC weapons (STAGED: paste into WeaponEngravings.ENGRAVINGS when main registers the items). Ids are the real
+            // Tensura engravings already used in this file (#tensura:engraving); a missing id is skipped at runtime.
+            Map.entry("cairnbreaker_maul", List.of(e("crushing", 2), e("sturdy", 2), e("enervation", 1))),          // Stonehide's maul: heavy, breaks guards
+            Map.entry("monolith_shield", List.of(e("sturdy", 3), e("magic_protection", 1))),                         // a standing-stone shield
+            Map.entry("cantors_cinderstaff", List.of(e("elemental_boost", 2), e("magic_weapon", 1), e("magicule_absorption", 1))), // Cinder Sage: fire-bound casting staff
+            Map.entry("zephyrs_sigh", List.of(e("swift", 2), e("severance", 1), e("elemental_boost", 1))),          // Gale Lancer: wind-cutting leaf spear
+            Map.entry("aurora_tonic_tray", List.of(e("restoration", 1), e("vitality", 1))),                          // Aurora Maid: tonic that heals
+            Map.entry("aurora_lantern", List.of(e("magic_protection", 2), e("restoration", 1))),                     // her ward lantern
+            Map.entry("nightfalls_reach", List.of(e("magic_weapon", 1), e("barrier_piercing", 2), e("energy_steal", 1))), // Void Fletcher: eclipse recurve
+            Map.entry("seraph_wing_halberd", List.of(e("holy_weapon", 2), e("severance", 1), e("swift", 1))),        // War-Doll: seraph feather-halberd
+            Map.entry("timekeepers_bulwark", List.of(e("sturdy", 2), e("magic_interference", 1), e("magic_protection", 1))), // Clockwork: clock shield
+            Map.entry("sunbrand", List.of(e("holy_weapon", 2), e("barrier_piercing", 1), e("elemental_boost", 1))),  // Dawnbreaker: Dawn-Edge
             Map.entry("starless_orrery", List.of(e("magic_interference", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)
             Map.entry("bastion_aegis", List.of(e("magic_interference", 1), e("severance", 1))),   // ART-2 phase 4 (design.md of the weapon)
             Map.entry("sanguine_regalia", List.of(e("severance", 1), e("barrier_piercing", 1))),   // ART-2 phase 4 (design.md of the weapon)

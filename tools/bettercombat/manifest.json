@@ -46,6 +46,11 @@
       "profile": "glaive",
       "source": "relic"
     },
+    "aurora_tonic_tray": {
+      "class": "club",
+      "profile": "club",
+      "source": "table"
+    },
     "axe_of_the_crimson_saint": {
       "class": "battleaxe",
       "profile": "battleaxe",
@@ -191,10 +196,20 @@
       "profile": "shortsword",
       "source": "relic"
     },
+    "cairnbreaker_maul": {
+      "class": "hammer",
+      "profile": "hammer",
+      "source": "table"
+    },
     "calamity_scythe": {
       "class": "scythe",
       "profile": "scythe",
       "source": "relic"
+    },
+    "cantors_cinderstaff": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
     },
     "cardinal_halo_chakram": {
       "class": "handaxe",
@@ -240,6 +255,11 @@
       "class": "dagger",
       "profile": "dagger",
       "source": "relic"
+    },
+    "dark_master_staff": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
     },
     "dead_blade": {
       "class": "glaive",
@@ -1026,6 +1046,11 @@
       "profile": "greataxe",
       "source": "relic"
     },
+    "nameless_sceptre": {
+      "class": "staff",
+      "profile": "staff",
+      "source": "table"
+    },
     "nekrathuls_pact_scythe": {
       "class": "scythe",
       "profile": "scythe",
@@ -1216,6 +1241,11 @@
       "profile": "katana",
       "source": "relic"
     },
+    "seraph_wing_halberd": {
+      "class": "glaive",
+      "profile": "glaive",
+      "source": "table"
+    },
     "serpant_head_staff": {
       "class": "staff",
       "profile": "staff",
@@ -1345,6 +1375,11 @@
       "class": "glaive",
       "profile": "glaive",
       "source": "relic"
+    },
+    "sunbrand": {
+      "class": "longsword",
+      "profile": "longsword",
+      "source": "table"
     },
     "sunsword": {
       "class": "longsword",
@@ -1586,16 +1621,6 @@
       "profile": "longsword",
       "source": "relic"
     },
-    "dark_master_staff": {
-      "class": "staff",
-      "profile": "staff",
-      "source": "table"
-    },
-    "nameless_sceptre": {
-      "class": "staff",
-      "profile": "staff",
-      "source": "table"
-    },
     "wavecaller_staff": {
       "class": "staff",
       "profile": "staff",
@@ -1650,6 +1675,11 @@
       "class": "rapier",
       "profile": "rapier",
       "source": "relic"
+    },
+    "zephyrs_sigh": {
+      "class": "spear",
+      "profile": "spear",
+      "source": "table"
     }
   },
   "excluded": {
@@ -1657,6 +1687,7 @@
     "amulet_of_the_juggernauts_blindness": "hand item / charm / book / key: not a weapon",
     "anti_bird_charm": "hand item / charm / book / key: not a weapon",
     "arashs_stella_bow": "ranged (bow): Better Combat only handles melee",
+    "aurora_lantern": "hand item / charm / book / key: not a weapon",
     "bastion_aegis": "shield: no swing",
     "beast_will_core": "hand item / charm / book / key: not a weapon",
     "bianca": "ranged (crossbow): Better Combat only handles melee",
@@ -1764,7 +1795,9 @@
     "magic_tool_bow": "ranged (crossbow): Better Combat only handles melee",
     "mana_core": "hand item / charm / book / key: not a weapon",
     "mana_method_rune_stone": "hand item / charm / book / key: not a weapon",
+    "monolith_shield": "shield: no swing",
     "needler": "ranged (crossbow): Better Combat only handles melee",
+    "nightfalls_reach": "ranged (bow): Better Combat only handles melee",
     "orc_tusk_ring": "hand item / charm / book / key: not a weapon",
     "recovery_salve": "hand item / charm / book / key: not a weapon",
     "shroud_of_margins": "hand item / charm / book / key: not a weapon",
@@ -1778,6 +1811,7 @@
     "thornmothers_briar_bow": "ranged (bow): Better Combat only handles melee",
     "thunder_shield": "shield: no swing",
     "tide_pearl_amulet": "hand item / charm / book / key: not a weapon",
+    "timekeepers_bulwark": "shield: no swing",
     "trophy_amphisbaena": "hand item / charm / book / key: not a weapon",
     "trophy_ban": "hand item / charm / book / key: not a weapon",
     "trophy_black_goliath": "hand item / charm / book / key: not a weapon",

@@ -108,6 +108,17 @@ public final class NUItems {
     public static final DeferredItem<GachaWeaponItem> BROKENBOND = ITEMS.register("brokenbond", () -> new GachaWeaponItem("brokenbond", 10.0, -2.6f, net.minecraft.ChatFormatting.AQUA));
     public static final DeferredItem<GachaBowItem> VEILBOW = ITEMS.register("veilbow", () -> new GachaBowItem(new Item.Properties().durability(900).rarity(net.minecraft.world.item.Rarity.EPIC)));
     public static final DeferredItem<GachaShieldItem> BASTION_AEGIS = ITEMS.register("bastion_aegis", () -> new GachaShieldItem(new Item.Properties().durability(1200).rarity(net.minecraft.world.item.Rarity.EPIC)));
+    // 6.55.0 (ART-1): the ten Blender weapons of the eight NPC designs (docs/owner/art/npc_designs/item_models)
+    public static final DeferredItem<GachaWeaponItem> CAIRNBREAKER_MAUL = ITEMS.register("cairnbreaker_maul", () -> new GachaWeaponItem("cairnbreaker_maul", 11.0, -3.1f, net.minecraft.ChatFormatting.GRAY));
+    public static final DeferredItem<GachaShieldItem> MONOLITH_SHIELD = ITEMS.register("monolith_shield", () -> new GachaShieldItem(new Item.Properties().durability(1400).rarity(net.minecraft.world.item.Rarity.EPIC), "monolith_shield"));
+    public static final DeferredItem<GachaWeaponItem> CANTORS_CINDERSTAFF = ITEMS.register("cantors_cinderstaff", () -> new GachaWeaponItem("cantors_cinderstaff", 9.0, -2.7f, net.minecraft.ChatFormatting.GOLD));
+    public static final DeferredItem<GachaWeaponItem> ZEPHYRS_SIGH = ITEMS.register("zephyrs_sigh", () -> new GachaWeaponItem("zephyrs_sigh", 8.0, -2.4f, net.minecraft.ChatFormatting.GREEN));
+    public static final DeferredItem<GachaWeaponItem> AURORA_TONIC_TRAY = ITEMS.register("aurora_tonic_tray", () -> new GachaWeaponItem("aurora_tonic_tray", 6.0, -2.4f, net.minecraft.ChatFormatting.LIGHT_PURPLE));
+    public static final DeferredItem<GachaWeaponItem> AURORA_LANTERN = ITEMS.register("aurora_lantern", () -> new GachaWeaponItem("aurora_lantern", 5.0, -2.0f, net.minecraft.ChatFormatting.AQUA));
+    public static final DeferredItem<GachaBowItem> NIGHTFALLS_REACH = ITEMS.register("nightfalls_reach", () -> new GachaBowItem(new Item.Properties().durability(900).rarity(net.minecraft.world.item.Rarity.EPIC), "nightfalls_reach"));
+    public static final DeferredItem<GachaWeaponItem> SERAPH_WING_HALBERD = ITEMS.register("seraph_wing_halberd", () -> new GachaWeaponItem("seraph_wing_halberd", 10.0, -2.8f, net.minecraft.ChatFormatting.WHITE));
+    public static final DeferredItem<GachaShieldItem> TIMEKEEPERS_BULWARK = ITEMS.register("timekeepers_bulwark", () -> new GachaShieldItem(new Item.Properties().durability(1400).rarity(net.minecraft.world.item.Rarity.EPIC), "timekeepers_bulwark"));
+    public static final DeferredItem<GachaWeaponItem> SUNBRAND = ITEMS.register("sunbrand", () -> new GachaWeaponItem("sunbrand", 10.0, -2.4f, net.minecraft.ChatFormatting.YELLOW));
     public static final DeferredItem<MagicToolBow> MAGIC_TOOL_BOW = ITEMS.register("magic_tool_bow",
             () -> new MagicToolBow(new Item.Properties().durability(500)));
 
@@ -175,7 +186,8 @@ public final class NUItems {
         l.addAll(List.of(DEMON_SLASHER_KATANA, MIASMA_KATANA, SPELL_FORGED_RAPIER, SEVERING_GREATSWORD, DEMON_SLAYER, DEMON_DWELLER, DEMON_DESTROYER, LICHT_DWELLER, LICHT_DESTROYER, RIMEHEART_RUNEBLADE, ELSDOCIA));
         l.addAll(List.of(COMMUNICATION_DEVICE, RUNE_STONE, SPIRIT_CHARM, BOND_THREAD, FORTUNE_DIE,
                 GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE, NAMELESS_SCEPTRE, DARK_MASTER_STAFF,
-                EMBERWAKE_STAFF, RIMEFANG_DAGGER, STARLESS_ORRERY, SANGUINE_REGALIA, BROKENBOND, VEILBOW, BASTION_AEGIS));
+                EMBERWAKE_STAFF, RIMEFANG_DAGGER, STARLESS_ORRERY, SANGUINE_REGALIA, BROKENBOND, VEILBOW, BASTION_AEGIS,
+                CAIRNBREAKER_MAUL, MONOLITH_SHIELD, CANTORS_CINDERSTAFF, ZEPHYRS_SIGH, AURORA_TONIC_TRAY, AURORA_LANTERN, NIGHTFALLS_REACH, SERAPH_WING_HALBERD, TIMEKEEPERS_BULWARK, SUNBRAND));
         l.addAll(List.of(PAINT_BRUSH, PAINT_PALETTE));                                          // 0.44
         l.addAll(List.of(LAST_WORD, SHROUD_OF_MARGINS, CIRCLET_OF_THOUGHT, HEART_OF_WORDS));    // 0.52
         l.addAll(List.of(QUICKLINGS_IVY, MAGEBANE_LONGSWORD, PRISM_BLADE, THUNDERCLEAVE, BLOODBOUND_KATANA, PERMAFROST_SABRE, CYCLONE_RAPIER, GALE_FEATHER));   // 0.100

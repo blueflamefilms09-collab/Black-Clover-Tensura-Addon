@@ -1,0 +1,6 @@
+{
+  "parent": "bettercombat:bow_two_handed_light",
+  "attributes": {
+    "range_bonus": 1e-09
+  }
+}

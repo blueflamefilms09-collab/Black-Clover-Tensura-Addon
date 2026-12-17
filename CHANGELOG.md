@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.55.0: Ten NPC weapons wired (art lane 1)
+
+- NEW (10 weapons, all from the NPC art lane): Cairnbreaker Maul, Monolith Shield (Stonehide); Cantor's Cinderstaff (Cinder Sage); Zephyr's Sigh spear (Gale Lancer); Aurora Tonic Tray, Aurora Lantern (Aurora Maid); Nightfall's Reach bow (Void Fletcher); Seraph Wing Halberd (War Doll); Timekeeper's Bulwark shield (Clockwork); Sunbrand longsword (Dawnbreaker). Each has a 3D mesh, glow texture, icon, Tensura engravings, grade, weapon class, Better Combat file (not for the two shields, which use the vanilla shield path) and lang entries. Shields get strap trim and blocking models; the bow gets the vanilla bow display and RELIC size.
+- ADMIN: creative tab and `/give anime_multiverse:<id>`.
+- KEPT: everything else; old items, meshes and bows untouched.
+- COST: one mesh per held weapon, no new tick work, no packets.
+- TESTS: weapon attributes, bow display/size, shield classes/frame/models/straps, weapon sizes, grip table, weapon classes pass locally; CI runs the rest.
+- CAVEATS: not seen in a game; NPC armours are not wired yet; lantern and tray size/grip are untested in hand; no advancements for these weapons yet.
+
 ## 6.54.0: Lane SYSTEM merged (Shinso System HUD, boot screen, Casts switches)
 
 - NEW (lane SYSTEM, 50 commits): System HUD bar (Authority in the Forge frame, tiny wielder-only packet every 5 s), boot lines on the Forge System window, crisp Skills / Evolve / Sword / Casts pages with a detail strip, Library and Log pages with real content, Casts switches that save (server state, packet kind TOGGLE; admin `/multiverse shishou system auto <cast> on|off` and `switch`).
