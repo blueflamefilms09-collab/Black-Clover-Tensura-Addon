@@ -63,6 +63,7 @@ final class SystemCast {
             case GUARDIAN_ARMOUR -> armour(p, c);
             case QUICK_ZONE -> quickZone(p, sl, c);
             case FINISHING_FLASH -> sword(p, sl, c);
+            case SENSORY -> sensory(p, sl, c);
         };
         if (!did) return false;
         if (!free) s.spendAuthority(now, c.cost);
@@ -182,7 +183,12 @@ final class SystemCast {
             hit(p, sl, t, c.raw);
             n++;
         }
-        for (int i = 1; i <= 3; i++) { Vec3 pt = eye.add(look.scale(c.range * i / 3.0)); VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, pt, pt, 0xFFFFF4C2, 12, 0.9f); }
+        // a summoned blade of space: a gate opens before the wielder, spectral swords hang in it, one rift per 8 blocks cuts along the line (at most 3 rifts + 2 gates = 5 shapes)
+        Vec3 gate = eye.add(look.scale(1.8));
+        VfxSpawn.send(sl, VfxShape.SPACE_PORTAL, gate, gate.add(look), 0xFFFFE9A8, 24, 1.6f);
+        VfxSpawn.send(sl, VfxShape.WEAPON_CONSTRUCTS, p.position().add(0, 1.2, 0), gate, 0xFFFFF4C2, 24, 1.2f);
+        for (int i = 1; i <= 3; i++) { Vec3 pt = eye.add(look.scale(c.range * i / 3.0)); VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, pt, pt.add(look), 0xFFFFF4C2, 14, 1.0f); }
+        sl.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 0.9f, 1.6f);
         return true;
     }
 
@@ -200,7 +206,28 @@ final class SystemCast {
         float amount = (float) (t.getMaxHealth() * share);
         t.hurt(t instanceof Player ? sl.damageSources().playerAttack(p) : sl.damageSources().genericKill(), amount);
         Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
-        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFFFFF, 24, 1.4f);
+        VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, p.getEyePosition().add(p.getLookAngle().scale(0.8)), at, 0xFFFFFFFF, 10, 1.0f);   // a lance of light flies to the core
+        VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, at, at.add(0, 0, 1), 0xFFFFE9A8, 20, 0.9f);                                      // and the core is cut out of the space it sits in
+        sl.playSound(null, t.blockPosition(), SoundEvents.TRIDENT_THUNDER.value(), SoundSource.PLAYERS, 0.7f, 1.8f);
+        return true;
+    }
+
+    /** Shinso Sensory: a custom Analytical Appraisal of the creature in sight, one chat block, no damage. */
+    private static boolean sensory(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        LivingEntity t = lookTarget(p, sl, c.range);
+        if (t == null) { say(p, "《Nothing in sight to sense.》", ChatFormatting.GRAY); return false; }
+        double ep = 0.0;
+        try { IExistence tg = TensuraStorages.getExistenceFrom(t); if (tg != null) ep = tg.getEP(); } catch (RuntimeException | LinkageError e) { ep = 0.0; }
+        double atk = t.getAttributes().hasAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) ? t.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE) : 0.0;
+        int lvl = com.newuniverse.nusmp.shishou.ShishouAppraisal.levelish(t.getMaxHealth(), atk, t.getArmorValue());
+        int weak = com.newuniverse.nusmp.shishou.ShishouAppraisal.weaknesses(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()).toString());
+        StringBuilder w = new StringBuilder();
+        for (int bit = 1; bit <= 32; bit <<= 1) if ((weak & bit) != 0) w.append(w.length() == 0 ? "" : ", ").append(com.newuniverse.nusmp.shishou.ShishouAppraisal.weaknessKey(bit).substring("shishou.element.".length()));
+        String line = "《Shinso Sensory》 " + t.getName().getString() + " | HP " + Math.round(t.getHealth()) + "/" + Math.round(t.getMaxHealth()) + " | EP " + Math.round(ep) + " | Level~" + lvl
+                + " | Weak: " + (w.length() == 0 ? "none known" : w) + (BalanceLaw.isBoss(t) ? " | BOSS" : "");
+        p.sendSystemMessage(Component.literal(line).withStyle(ChatFormatting.AQUA));
+        Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
+        VfxSpawn.send(sl, VfxShape.MIRROR_PANE, at, p.getEyePosition(), 0xFF7FE9FF, 30, 1.0f);
         return true;
     }
 
@@ -220,6 +247,12 @@ final class SystemCast {
     private static boolean armour(ServerPlayer p, SystemCastRules.Cast c) {
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 2, false, true));
         p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 4, false, true));
+        // Shishou turns herself into armour and merges with the wielder (VFX follows the wielder; one shape)
+        if (p.level() instanceof ServerLevel sl) {
+            VfxSpawn.sendFollowing(sl, VfxShape.WATER_DRESS, p, p.position(), 0xFFFFD700, 60, 1.4f);
+            sl.playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.PLAYERS, 1.0f, 0.7f);
+        }
+        say(p, "《Shishou merges with the wielder as armour.》", ChatFormatting.GOLD);
         return true;
     }
 }

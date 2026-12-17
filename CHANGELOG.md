@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.60.0: Shinso casts rework (sword summon, core pierce, armour merge, Sensory), Open Density toggle, Unbound names
+
+- REPLACED (visuals; damage numbers untouched): Dimension Sword / Finishing Flash now open a space gate with spectral swords and cut rifts along the line instead of fireballs; Core Pierce fires a lance of light and cuts a rift at the core; Guardian Armour shows Shishou merging into the wielder as armour (water-dress VFX following the wielder + equip sound + line). Inferno Burst, Convergence, Jump, Quick Zone unchanged.
+- NEW: Shinso Sensory (cast, appended last in the wheel): a custom Analytical Appraisal read-out of the creature in sight (HP, EP, level estimate, weaknesses, boss flag); costs 1,500 Authority, no damage.
+- NEW: Unlimited Gacha (both stages) is now a Tensura toggle: Open Density turns on/off with the normal toggle key like the other Ultimates; the screen button still works.
+- FIXED: Unlimited Gacha, Unbound had no lang keys (showed its file name); name, description and mode names added. World announcement of OP skills now shows the skill name in its own colours.
+- CHANGED: jar size cap is now 500 MB (owner).
+- COST: Sensory one query + 1 chat line; casts send at most 5 VFX shapes each; no new tick work.
+- NOT DONE: Shinso boot-up on every activation with a skill-settings toggle; the full icon pass; sensory/casts are untested in game.
+
 ## 6.59.0: Gacha screen fixes (double-click sheet, grouped cards, stars, scrollbars), follower poison, skill names
 
 - FIXED: one click on a card only selects it (so you can pick who to summon); a DOUBLE click opens the ability sheet. The old single-click-opens-sheet behaviour is gone.

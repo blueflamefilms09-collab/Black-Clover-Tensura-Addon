@@ -106,6 +106,13 @@ public final class GachaService {
         }
     }
 
+    /** 6.60.0: Open Density as the skill's own Tensura toggle (owner): on = the richest-place draw for three times the magicule, off = the place decides. Same state as the screen button. */
+    public static void setWide(ServerPlayer p, boolean on) {
+        if (p.getServer() == null || !has(p)) return;
+        st(p).setMeta("wide", on ? 1L : 0L);
+        p.displayClientMessage(Component.literal(on ? "Open Density on: you draw as if at the richest place, for three times the magicule." : "Open Density off: the place decides again.").withStyle(ChatFormatting.AQUA), true);
+    }
+
     public static void onReq(ServerPlayer p, int kind, int arg) {
         if (kind < 0 || kind > GachaNet.MAX_KIND || p.getServer() == null || !has(p) || !act(p)) return;
         GachaState s = st(p);

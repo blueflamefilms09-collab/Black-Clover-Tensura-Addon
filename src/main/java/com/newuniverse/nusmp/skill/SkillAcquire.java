@@ -60,7 +60,14 @@ public final class SkillAcquire {
             com.newuniverse.nusmp.quests.NusmpEvents.fire(sp, "skill.acquired");
             com.newuniverse.nusmp.quests.NusmpEvents.fire(sp, "skill.acquired", p.path());
             if (OpSkills.isOp(p.path()) && sp.serverLevel().getGameRules().getBoolean(com.newuniverse.nusmp.NUGameRules.SKILL_ANNOUNCE))
-                e.getServer().getPlayerList().broadcastSystemMessage(Component.literal("[Multiverse] " + OpSkills.line(sp.getGameProfile().getName(), p.path())).withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD), false);
+            {
+                String who = sp.getGameProfile().getName();
+                net.minecraft.network.chat.MutableComponent msg = Component.literal("[Multiverse] " + (who.length() > 32 ? who.substring(0, 32) : who) + " has awakened ").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD);
+                // 6.60.0: the skill's own name in its own colours, not plain gold
+                msg.append(held.getSkill() instanceof NUSkill ns ? ns.getName().copy().withStyle(ChatFormatting.BOLD) : Component.literal(OpSkills.line("", p.path()).replace(" has awakened ", "").replace("!", "")).withStyle(ChatFormatting.YELLOW));
+                msg.append(Component.literal("!").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+                e.getServer().getPlayerList().broadcastSystemMessage(msg, false);
+            }
         } catch (RuntimeException ex) { /* the skill list may not exist yet: the next unlock tries again */ }
     }
 

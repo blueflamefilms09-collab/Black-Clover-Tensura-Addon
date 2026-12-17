@@ -34,6 +34,10 @@ public class UnlimitedGachaSkill extends NUSkill {
     @Override public String getModeId(ManasSkillInstance i, int mode) { return modePrefix + "." + IDS[Math.floorMod(mode, IDS.length)]; }
     @Override public Component getModeName(ManasSkillInstance i, int mode) { int m = Math.floorMod(mode, IDS.length); return SkillMsg.mode(modePrefix + "." + IDS[m], NAMES[m]); }
 
+    @Override public boolean canBeToggled(ManasSkillInstance i, LivingEntity e) { return true; }
+    @Override public void onToggleOn(ManasSkillInstance i, LivingEntity e) { if (e instanceof ServerPlayer p) GachaService.setWide(p, true); }
+    @Override public void onToggleOff(ManasSkillInstance i, LivingEntity e) { if (e instanceof ServerPlayer p) GachaService.setWide(p, false); }
+
     @Override
     public void onPressed(ManasSkillInstance i, LivingEntity e, int key, int mode) {
         if (e instanceof ServerPlayer p && p.isAlive()) GachaService.press(p, Math.floorMod(mode, IDS.length));
