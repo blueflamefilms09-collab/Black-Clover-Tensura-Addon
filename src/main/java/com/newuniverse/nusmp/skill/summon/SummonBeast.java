@@ -1,6 +1,8 @@
 package com.newuniverse.nusmp.skill.summon;
 
+import com.newuniverse.nusmp.skill.SummonerPower;
 import com.newuniverse.nusmp.skill.rules.SummonSpecies;
+import com.newuniverse.nusmp.skill.rules.SummonerFightRules;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -168,7 +170,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
     @Override
     public boolean doHurtTarget(net.minecraft.world.entity.Entity target) {
         if (isPerformer()) return false;
-        boolean hit = super.doHurtTarget(target);
+        boolean hit = realHit(target);
         if (hit && target instanceof LivingEntity t) {
             switch (species().blow) {
                 case POISON -> t.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 1));
@@ -183,12 +185,43 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         return hit;
     }
 
+    /**
+     * 6.76.0: with the SERVER setting summonerRealFighters the blow goes through the pack's power rules ({@link SummonerPower}: rank, command, BalanceLaw, swarm share, never below the old hit);
+     * a follower without fight numbers, or the setting off, hits as before.
+     */
+    private boolean realHit(net.minecraft.world.entity.Entity target) {
+        if (target instanceof LivingEntity victim && !level().isClientSide && getPersistentData().contains(SummonerPower.K_RANK)) {
+            UUID owner = ownerOf();
+            ServerPlayer op = owner == null || level().getServer() == null ? null : level().getServer().getPlayerList().getPlayer(owner);
+            if (op != null && op.isAlive() && op != victim) {
+                float amount = SummonerPower.hitValue(this, op, victim, getAttributeValue(Attributes.ATTACK_DAMAGE), 1.0);
+                if (amount >= 0f) return SummonerPower.strike(this, op, victim, amount);
+            }
+        }
+        return super.doHurtTarget(target);
+    }
+
+    /** A creature that fights for its owner is on the owner's side: the owner, the owner's other followers and the owner's allies (the pack, file 3). */
+    @Override
+    public boolean isAlliedTo(net.minecraft.world.entity.Entity other) {
+        UUID owner = ownerOf();
+        if (owner != null && other != null) {
+            if (owner.equals(other.getUUID())) return true;
+            var d = other.getPersistentData();
+            if (d.hasUUID(OWNER_KEY) && owner.equals(d.getUUID(OWNER_KEY))) return true;
+            ServerPlayer op = level().getServer() == null ? null : level().getServer().getPlayerList().getPlayer(owner);
+            if (op != null && op.isAlliedTo(other)) return true;
+        }
+        return super.isAlliedTo(other);
+    }
+
     /** A performer can not be hurt; a real summon can not be hurt by its own owner (an area skill of theirs never reaches it either, see SkillTargets). */
     @Override
     public boolean hurt(DamageSource source, float amount) {
         if (isPerformer() && !source.is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (!level().isClientSide && source.getEntity() instanceof ServerPlayer sp && sp.getUUID().equals(ownerOf())) return false;
-        return super.hurt(source, amount);
+        double reduce = getPersistentData().getDouble(SummonerPower.K_REDUCE);
+        return super.hurt(source, reduce > 0 ? SummonerFightRules.mitigate(amount, reduce) : amount);   // 6.76.0: health above Minecraft's limit is damage reduction
     }
 
     private UUID ownerOf() {

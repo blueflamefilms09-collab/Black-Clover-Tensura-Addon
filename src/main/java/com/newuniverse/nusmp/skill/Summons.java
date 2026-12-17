@@ -99,9 +99,12 @@ final class Summons {
     static Mob create(ServerPlayer owner, Card card, Tier tier) { return create(owner, card, tier, 0); }
 
     /** The same with a Synthesis rank (0 = a plain card): health and damage grow by {@link SummonerRules#rankFactor}. */
-    static Mob create(ServerPlayer owner, Card card, Tier tier, int rank) {
+    static Mob create(ServerPlayer owner, Card card, Tier tier, int rank) { return create(owner, card, tier, rank, null); }
+
+    /** The same, but {@code only} (not null) fixes the species (6.76.0: a cast's follower such as Hatch or Dradra). */
+    static Mob create(ServerPlayer owner, Card card, Tier tier, int rank, SummonSpecies only) {
         ServerLevel level = owner.serverLevel();
-        SummonSpecies species = NUConfig.summonerCreatures() ? SummonSpecies.forCard(card, rank) : null;   // 4.106.0: the Hell Mode creature of the card (docs/summoner_creatures.md); off = the vanilla one below
+        SummonSpecies species = only != null ? only : NUConfig.summonerCreatures() ? SummonSpecies.forCard(card, rank) : null;   // 4.106.0: the Hell Mode creature of the card (docs/summoner_creatures.md); off = the vanilla one below
         Mob mob = species != null ? beast(level, species) : switch (card) {
             case BEAST, LEGION -> {
                 Wolf wolf = EntityType.WOLF.create(level);
@@ -122,9 +125,10 @@ final class Summons {
         if (mob == null) return null;
 
         double factor = SummonerRules.rankFactor(rank);
-        net.minecraft.network.chat.MutableComponent label = canonLabel(card, rank);
+        net.minecraft.network.chat.MutableComponent label = only != null ? null : canonLabel(card, rank);
         net.minecraft.network.chat.MutableComponent shown = label != null ? label : rank > 0 ? name(card).append(" +" + rank) : name(card);
-        if (species != null) shown = Component.translatable("anime_multiverse.summoner.creatures." + species.id).append(" · ").append(shown);   // "Hayate · Beast H"
+        if (only != null) shown = Component.translatable("anime_multiverse.summoner.creatures." + species.id);
+        else if (species != null) shown = Component.translatable("anime_multiverse.summoner.creatures." + species.id).append(" · ").append(shown);   // "Hayate · Beast H"
         mob.setCustomName(shown.withStyle(color(card)));
         mob.setCustomNameVisible(false);
         double hpMul = species == null ? 1.0 : species.hpMul * SummonSpecies.power(tier), dmgMul = species == null ? 1.0 : species.dmgMul * SummonSpecies.power(tier);
@@ -142,6 +146,7 @@ final class Summons {
         data.putInt(CARD, card.ordinal());
         if (rank > 0) data.putInt(RANK, rank);
         mob.setPersistenceRequired();
+        SummonerPower.stamp(owner, mob, species, tier, rank);   // 6.76.0: the pack's power (rank, EP health), only with summonerRealFighters
         return mob;
     }
 
@@ -164,6 +169,7 @@ final class Summons {
      */
     static void perform(ServerPlayer owner, SummonSpecies species, Tier tier) {
         if (!NUConfig.summonerCreatures()) return;
+        if (NUConfig.summonerRealFighters()) { guest(owner, species, tier); return; }   // 6.76.0: the creature of a cast stays and fights
         ServerLevel level = owner.serverLevel();
         UUID old = PERFORMERS.remove(owner.getUUID());
         if (old != null) {
@@ -187,6 +193,54 @@ final class Summons {
             PERFORMERS.put(owner.getUUID(), b.getUUID());
             SkillFx.burst(level, b.position().add(0, b.getBbHeight() * 0.5, 0), tier.ultimate(), 8, 0.4);
         }
+    }
+
+
+    // ---------------------------------------------------------------- guests: the follower a cast calls (6.76.0)
+    /** How long a cast's follower fights, in ticks: 45 s, 60 s for a mastered Unique, 90 s for the Ultimate. */
+    static int guestTicks(Tier tier) { return tier.pick(900, 1200, 1800); }
+
+    /**
+     * The creature of a cast (Hatch for Insect, Genbu for Fish, Ellie for Spirit, Dradra for Dragon, Merus for the Angel, Tsubame and Solarin for the Bird and Grass pulses) as a real follower: it has
+     * the pack's fight numbers, is steered with the other followers, takes no card slot, and is gone after {@link #guestTicks}. One guest per owner: a new cast replaces the old one.
+     * Worst case: one extra follower per owner for at most 90 s.
+     */
+    static Mob guest(ServerPlayer owner, SummonSpecies species, Tier tier) {
+        ServerLevel level = owner.serverLevel();
+        UUID old = PERFORMERS.remove(owner.getUUID());
+        if (old != null) {
+            for (ServerLevel lvl : level.getServer().getAllLevels()) {
+                net.minecraft.world.entity.Entity e = lvl.getEntity(old);
+                if (e != null) { e.discard(); break; }
+            }
+        }
+        Card card = SummonerPower.cardOf(species);
+        Mob b = create(owner, card, tier, 0, species);
+        if (b == null) return null;
+        b.getPersistentData().putLong(UNTIL, level.getGameTime() + guestTicks(tier));
+        b.getPersistentData().putBoolean(SummonerPower.K_GUEST, true);
+        float scale = SummonSpecies.performerScale(tier);
+        if (scale != 1.0f) setBase(b, Attributes.SCALE, scale);
+        Vec3 look = owner.getViewVector(1.0F);
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        Vec3 fwd = flat.lengthSqr() < 1.0e-4 ? new Vec3(0, 0, 1) : flat.normalize();
+        double out = 2.4 + species.width * 0.8 * scale;
+        Vec3 spot = owner.position().add(fwd.scale(out));
+        double y = owner.getY() + (species.flying ? 1.0 : 0.0);
+        b.moveTo(spot.x, y, spot.z, owner.getYRot() + 180.0F, 0.0F);
+        if (!level.noCollision(b)) b.moveTo(owner.getX() - fwd.x * 1.5, y, owner.getZ() - fwd.z * 1.5, owner.getYRot(), 0.0F);
+        if (!level.addFreshEntity(b)) return null;
+        track(owner, b);
+        PERFORMERS.put(owner.getUUID(), b.getUUID());
+        SkillFx.burst(level, b.position().add(0, b.getBbHeight() * 0.5, 0), tier.ultimate(), 8, 0.4);
+        return b;
+    }
+
+    /** Followers that take a card slot (a cast's guest does not). */
+    static List<Mob> cards(ServerPlayer player) {
+        List<Mob> all = owned(player);
+        all.removeIf(SummonerPower::isGuest);
+        return all;
     }
 
     private static void setBase(Mob mob, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> attr, double value) {
@@ -341,7 +395,7 @@ final class Summons {
         java.util.Map<Integer, List<Mob>> groups = new java.util.TreeMap<>();
         for (Mob m : owned(owner)) {
             int rank = rankOf(m);
-            if (m.level() != owner.level() || !SummonerRules.canSynthesize(rank, tier) || !m.getPersistentData().contains(CARD)) continue;
+            if (m.level() != owner.level() || !SummonerRules.canSynthesize(rank, tier) || !m.getPersistentData().contains(CARD) || SummonerPower.isGuest(m)) continue;
             groups.computeIfAbsent(m.getPersistentData().getInt(CARD) * 8 + rank, k -> new ArrayList<>()).add(m);
         }
         for (List<Mob> g : groups.values()) if (g.size() >= 2) return new ArrayList<>(g.subList(0, 2));
@@ -402,7 +456,10 @@ final class Summons {
 
         mine.sort(Comparator.comparingInt(Mob::getId));
         SummonerSkill.reflect(player, mine);
-        for (int i = 0, drop = SummonRules.excess(mine.size(), max); i < drop; i++) mine.remove(0).discard();   // oldest first
+        List<Mob> core = new ArrayList<>(mine);
+        core.removeIf(SummonerPower::isGuest);                                                                    // 6.76.0: a cast's guest takes no card slot
+        for (int i = 0, drop = SummonRules.excess(core.size(), max); i < drop; i++) { Mob gone = core.remove(0); mine.remove(gone); gone.discard(); }   // oldest first
+        if (NUConfig.summonerRealFighters()) for (int extra = mine.size() - NUConfig.summonerMaxActive(); extra > 0; extra--) mine.remove(0).discard();   // 6.76.0: the server's limit of followers out at once
 
         // summons pick fights with monsters on their own, never with players (a PvP server must not see wolves hunting strangers);
         // they still defend their owner against a player through the ordinary tamed-animal AI

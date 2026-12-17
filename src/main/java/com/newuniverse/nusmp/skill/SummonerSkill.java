@@ -330,7 +330,7 @@ public class SummonerSkill extends NUSkill {
 
         int max = SummonRules.maxSummons(NUConfig.SUMMON_MAX.get(), NUConfig.SUMMON_MAX_MASTERED.get(), tier);
         int want = SummonRules.mobCount(card, tier);
-        int count = SummonRules.allowed(Summons.owned(player).size(), max, want);
+        int count = SummonRules.allowed(Summons.cards(player).size(), max, want);
         if (count <= 0) {
             SkillUtil.fail(player, SkillMsg.t("summoner.cap", "You can only have %s summons at once.", max));
             return;

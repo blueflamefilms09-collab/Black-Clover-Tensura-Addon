@@ -54,5 +54,6 @@ public final class SkillEvents {
         SkillZones.clearAll();
         Summons.clearLedger();
         Summons.clearPerformers();
+        SummonerPower.clear();
     }
 }
