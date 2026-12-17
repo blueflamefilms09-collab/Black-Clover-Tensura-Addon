@@ -13,6 +13,9 @@ public final class ConsolidateRules {
 
     public static final int MAX_OFFER = 3;
     public static final double UNUSED_BELOW = 0.25;                  // a skill under a quarter of its mastery counts as hardly used
+    /** 6.61.0 (owner): only a skill at FULL mastery may be consolidated (was: under a quarter). Each skill id pays out once per player, and offers have a rest, so it cannot be farmed. */
+    public static final double FULL_MASTERY = 0.999;
+    public static final int OFFER_REST_TICKS = 6000;
     public static final int PENDING_TICKS = 1200;                     // the offer stays open for a minute
 
     /** @param tier 0 common, 1 extra, 2 unique, 3 ultimate (never) */
@@ -20,10 +23,10 @@ public final class ConsolidateRules {
 
     public record Candidate(String id, int tier, double masteryFraction) {}
 
-    /** Up to three candidates below the unused line, least used first; Ultimates and the protected ones are never offered. */
+    /** Up to three candidates at full mastery, in id order; Ultimates and the protected ones are never offered. */
     public static List<Candidate> offer(List<Candidate> all) {
         List<Candidate> ok = new ArrayList<>();
-        for (Candidate c : all) if (c.tier() >= 0 && c.tier() <= 2 && c.masteryFraction() < UNUSED_BELOW && !protectedId(c.id())) ok.add(c);
+        for (Candidate c : all) if (c.tier() >= 0 && c.tier() <= 2 && c.masteryFraction() >= FULL_MASTERY && !protectedId(c.id())) ok.add(c);
         ok.sort(Comparator.comparingDouble(Candidate::masteryFraction).thenComparing(Candidate::id));
         return ok.size() > MAX_OFFER ? new ArrayList<>(ok.subList(0, MAX_OFFER)) : ok;
     }

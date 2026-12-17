@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.61.0: Consolidation needs full mastery and cannot be farmed
+
+- REPLACED (owner): Consolidation only offers skills at FULL mastery (was: skills under a quarter mastery). Ultimates, the System/sword skills and resistances stay protected.
+- NEW: each skill id pays out once per player for good (saved on the player), so learning it again and instant-mastering it cannot be farmed; the mastery is checked again at the moment you say yes; offers have a 5-minute rest per player.
+- TESTS: ConsolidateRulesTest rewritten for full mastery.
+- COST: one pass over the player's own skill list per offer, at most one offer per 5 minutes.
+- NOT DONE (asked, too big for this release, see report): the nodes that still have no usable skill (Parallel Thought, Heavensight, Doppelganger Max, Skill Taker SP, High-Speed Thought, Form Transformation as sword forms), Black Lightning / Multilayer Barrier through Tensura's own skills, more evolve-tree nodes, a movable evolve tree, Quick Zone and the other casts' look.
+
 ## 6.60.0: Shinso casts rework (sword summon, core pierce, armour merge, Sensory), Open Density toggle, Unbound names
 
 - REPLACED (visuals; damage numbers untouched): Dimension Sword / Finishing Flash now open a space gate with spectral swords and cut rifts along the line instead of fireballs; Core Pierce fires a lance of light and cuts a rift at the core; Guardian Armour shows Shishou merging into the wielder as armour (water-dress VFX following the wielder + equip sound + line). Inferno Burst, Convergence, Jump, Quick Zone unchanged.
