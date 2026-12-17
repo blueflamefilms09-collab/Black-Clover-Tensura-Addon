@@ -219,7 +219,7 @@ class ShishouReworkTest {
                 "{\"idx\":2,\"source\":\"evil\",\"kind\":\"SKILL\",\"id\":\"tensura:x\",\"label\":\"X\",\"level\":10,\"mana\":10,\"cooldown\":100}," +
                 "{\"idx\":3,\"source\":\"tensura\",\"kind\":\"SKILL\",\"id\":\"Not An Id\",\"label\":\"X\",\"level\":10,\"mana\":10,\"cooldown\":100}," +
                 "{\"idx\":4,\"source\":\"tensura\",\"kind\":\"ECHO\",\"id\":\"tensura:flame\",\"label\":\"X\",\"level\":10,\"mana\":10,\"cooldown\":100}," +
-                "{\"idx\":99,\"source\":\"tensura\",\"kind\":\"SKILL\",\"id\":\"tensura:y\",\"label\":\"Y\",\"level\":10,\"mana\":10,\"cooldown\":100}," +
+                "{\"idx\":999,\"source\":\"tensura\",\"kind\":\"SKILL\",\"id\":\"tensura:y\",\"label\":\"Y\",\"level\":10,\"mana\":10,\"cooldown\":100}," +
                 "{\"idx\":5,\"source\":\"tensura\",\"kind\":\"SKILL\",\"id\":\"tensura:z\",\"label\":\"Z\",\"level\":0,\"mana\":10,\"cooldown\":100}," +
                 "{\"idx\":6,\"source\":\"tensura\",\"kind\":\"SKILL\",\"id\":\"tensura:w\",\"label\":\"W\",\"level\":0,\"mana\":10,\"cooldown\":100,\"steal\":[\"zombie\"],\"percent\":20}," +
                 "{\"idx\":7,\"source\":\"nightmares\",\"kind\":\"SKILL\",\"id\":\"trnightmare:v\",\"label\":\"V\",\"level\":5,\"mana\":9999,\"cooldown\":1}]}";
@@ -255,7 +255,7 @@ class ShishouReworkTest {
         assertEquals(0, ShishouBorrowTable.current(all, 3, 10, 0L).idx(), "a pick that is no longer open falls back to the first open one");
         assertEquals(3, ShishouBorrowTable.current(all, 3, 50, 0L).idx());
         assertNull(ShishouBorrowTable.current(all, -1, 1, 0L));
-        assertEquals(64, ShishouBorrowTable.lookupsPerCast());
+        assertEquals(256, ShishouBorrowTable.lookupsPerCast());
     }
 
     // ================================================================ the geometry caps
