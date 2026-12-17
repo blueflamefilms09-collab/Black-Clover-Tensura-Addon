@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.74.0: ART-2 merged: tail sway, spinning weapon parts, Veilbow draw stages
+
+NEW (owner yes): from lane ART-2, tail sway for the Winterfang and Fenrir followers (`GachaTailSway`, a client-side pose, tested by `GachaTailSwayTest`), spinning parts of the Emberwake Staff and the Starless Orrery, and the Veilbow draw stages (pull 1-3 meshes). Refreshed grip golden and the Blender export script from the lane.
+COST (lane's numbers): client drawing only, no server work, no packets; the sway and spin are per-frame pose maths on the follower or weapon in view.
+TESTS: the lane ran its own; CI runs the rest. NOT SEEN IN A GAME (the lane said the same). Registrations go through ClientExt, checked by ClientExtGuardTest.
+
 ## 6.73.0: ART-2 merged: Gacha arms/armour advancements, recipes and boss drops
 
 NEW (owner yes): from lane ART-2, 16 advancements in a new tab "Unlimited Gacha: Arms and Armour" (head, 7 weapons, 7 armour sets, challenge "Arsenal of the Gacha"), 35 shapeless crafting recipes for the follower weapons and armour (boss trophies + netherite + a theme item), and drop rows on 7 boss tables (weapon 6%, each armour piece 4%; tables stay 9 rows, framework caps apply). The boss-to-gear pairing is the lane's lore guess.
