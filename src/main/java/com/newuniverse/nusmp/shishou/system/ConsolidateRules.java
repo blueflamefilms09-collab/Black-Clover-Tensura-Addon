@@ -35,5 +35,23 @@ public final class ConsolidateRules {
         return p.equals("shinso_system") || p.equals("system_lady") || p.equals("shishou") || p.contains("resistance") || p.contains("nullification") || p.startsWith("race_") || p.contains("body");
     }
 
+    /** The share of the target's mastery bar one merged skill pours in: Common 5%, Extra 15%, Unique 40%. */
+    public static double mergeShare(int tier) { return switch (tier) { case 0 -> 0.05; case 1 -> 0.15; case 2 -> 0.40; default -> 0.0; }; }
+
+    public static double mergeTotal(List<Candidate> chosen) { double t = 0.0; for (Candidate c : chosen) t += mergeShare(c.tier()); return Math.min(1.0, t); }
+
+    /** A skill the wielder owns that could receive the merge. */
+    public record Target(String id, int tier, double masteryFraction, boolean mastered) {}
+
+    /** The best skill to pour the mastery into: the highest tier that is not mastered, not protected and not one of the skills being merged away; the least mastered of those. {@code null} when none. */
+    public static Target pickTarget(List<Target> all, List<String> merging) {
+        Target best = null;
+        for (Target t : all) {
+            if (t.mastered() || t.tier() < 0 || t.tier() > 2 || protectedId(t.id()) || merging.contains(t.id())) continue;
+            if (best == null || t.tier() > best.tier() || (t.tier() == best.tier() && t.masteryFraction() < best.masteryFraction())) best = t;
+        }
+        return best;
+    }
+
     public static int total(List<Candidate> chosen) { int t = 0; for (Candidate c : chosen) t += points(c.tier()); return t; }
 }

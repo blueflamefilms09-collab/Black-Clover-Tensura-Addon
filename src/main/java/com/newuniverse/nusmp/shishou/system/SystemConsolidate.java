@@ -58,17 +58,23 @@ public final class SystemConsolidate {
         PENDING.put(p.getUUID(), new Offer(ids, pts, now + ConsolidateRules.PENDING_TICKS));
         LadyTalk.say(p, LadyTalk.Cat.CONSOLIDATE, now);
         Component yes = Component.literal("[Take them]").withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate yes")).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Scrap these skills for " + pts + " Evolution points"))));
+        Component merge = Component.literal("[Make a better skill]").withStyle(s -> s.withColor(ChatFormatting.GOLD).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate merge")).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Pour their mastery into your strongest skill that is not mastered yet"))));
         Component no = Component.literal("[Keep them]").withStyle(s -> s.withColor(ChatFormatting.RED).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate no")));
-        p.sendSystemMessage(Component.literal("《Hardly used: " + names + ". Turning them into +" + pts + " Evolution points. ").withStyle(ChatFormatting.AQUA).append(yes).append(Component.literal(" ")).append(no).append(Component.literal("》").withStyle(ChatFormatting.AQUA)));
+        p.sendSystemMessage(Component.literal("《Hardly used: " + names + ". Points (+" + pts + ") or one better skill? ").withStyle(ChatFormatting.AQUA).append(yes).append(Component.literal(" ")).append(merge).append(Component.literal(" ")).append(no).append(Component.literal("》").withStyle(ChatFormatting.AQUA)));
     }
 
     /** The answer to the offer. */
-    public static void answer(ServerPlayer p, boolean yes) {
+    public static void answer(ServerPlayer p, boolean yes) { answer(p, yes ? "yes" : "no"); }
+
+    /** The answer to the offer: {@code yes} turns the skills into Evolution points, {@code merge} pours their mastery into the wielder's best unfinished skill, anything else keeps them. */
+    public static void answer(ServerPlayer p, String choice) {
+        boolean yes = "yes".equalsIgnoreCase(choice), merge = "merge".equalsIgnoreCase(choice);
         Offer o = PENDING.remove(p.getUUID());
         MinecraftServer server = p.getServer();
         if (o == null || server == null || !SystemService.wielder(p) || p.level().getGameTime() > o.until()) { p.sendSystemMessage(Component.literal("《There is no offer open. Ask me again with Consolidation.》").withStyle(ChatFormatting.GRAY)); return; }
-        if (!yes) { p.sendSystemMessage(Component.literal("《Fine. Hoard away.》").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)); return; }
+        if (!yes && !merge) { p.sendSystemMessage(Component.literal("《Fine. Hoard away.》").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)); return; }
         Skills sk = SkillAPI.getSkillsFrom(p);
+        if (merge) { mergeInto(p, sk, o, server); return; }
         int gained = 0;
         for (ResourceLocation id : o.ids()) {
             ManasSkillInstance i = sk.getSkill(id).orElse(null);
@@ -83,6 +89,36 @@ public final class SystemConsolidate {
         st.announce("《Consolidation: +" + gained + " Evolution points.》");
         SystemData.get(server).touch();
         p.sendSystemMessage(Component.literal("《Done. +" + gained + " Evolution points. Spend them well.》").withStyle(ChatFormatting.AQUA));
+        SystemLadyVoice.say(p, "consolidation_complete", 100L);
+        SystemService.sendView(p, false, 2);
+    }
+
+    /** She turns the offered skills into one better skill: their mastery goes into the wielder's best unfinished skill (see {@link ConsolidateRules#pickTarget}). Checked again here; nothing is taken without a target. */
+    private static void mergeInto(ServerPlayer p, Skills sk, Offer o, MinecraftServer server) {
+        List<ConsolidateRules.Candidate> chosen = new ArrayList<>();
+        List<ConsolidateRules.Target> all = new ArrayList<>();
+        List<String> merging = new ArrayList<>();
+        for (ResourceLocation id : o.ids()) merging.add(id.toString());
+        for (ManasSkillInstance i : sk.getLearnedSkills()) {
+            if (i.getSkill() == null || i.getSkill().getRegistryName() == null) continue;
+            String id = i.getSkill().getRegistryName().toString();
+            int max = Math.max(1, i.getMaxMastery());
+            all.add(new ConsolidateRules.Target(id, tier(i), i.getMastery() / max, i.isMastered()));
+            if (merging.contains(id) && tier(i) <= 2 && !ConsolidateRules.protectedId(id)) chosen.add(new ConsolidateRules.Candidate(id, tier(i), i.getMastery() / max));
+        }
+        ConsolidateRules.Target target = ConsolidateRules.pickTarget(all, merging);
+        if (target == null || chosen.isEmpty()) { p.sendSystemMessage(Component.literal("《Nothing to merge them into: everything you have is already mastered. Take the points instead.》").withStyle(ChatFormatting.GRAY)); PENDING.put(p.getUUID(), o); return; }
+        ManasSkillInstance dest = sk.getSkill(ResourceLocation.parse(target.id())).orElse(null);
+        if (dest == null) return;
+        double share = ConsolidateRules.mergeTotal(chosen);
+        for (ConsolidateRules.Candidate c : chosen) sk.forgetSkill(ResourceLocation.parse(c.id()), Component.literal("Merged: " + ResourceLocation.parse(c.id()).getPath().replace('_', ' ')).withStyle(ChatFormatting.GRAY));
+        dest.addMasteryPoint(p, share * Math.max(1, dest.getMaxMastery()));
+        dest.markDirty();
+        String name = ResourceLocation.parse(target.id()).getPath().replace('_', ' ');
+        SystemState st = SystemData.get(server).state();
+        st.announce("《Consolidation: " + chosen.size() + " skills merged into " + name + " (+" + Math.round(share * 100) + "% mastery).》");
+        SystemData.get(server).touch();
+        p.sendSystemMessage(Component.literal("《Done. " + name + " is stronger: +" + Math.round(share * 100) + "% of its mastery. You are welcome.》").withStyle(ChatFormatting.AQUA));
         SystemLadyVoice.say(p, "consolidation_complete", 100L);
         SystemService.sendView(p, false, 2);
     }
