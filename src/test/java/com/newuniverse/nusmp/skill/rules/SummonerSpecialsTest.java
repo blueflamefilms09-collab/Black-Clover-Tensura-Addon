@@ -31,4 +31,24 @@ class SummonerSpecialsTest {
         assertEquals(0f, SummonerSpecials.reflected(-1f, 0.5), 0);
         assertEquals(0f, SummonerSpecials.reflected(20f, Double.NaN), 0);
     }
+
+    @Test
+    void awakenedMovesAreBoundedAndMatchTheSpecials() {
+        int have = 0;
+        for (SummonSpecies sp : SummonSpecies.values()) {
+            var a = SummonerSpecials.awakenedOf(sp);
+            assertEquals(SummonerSpecials.of(sp) != null, a != null, sp.id);   // exactly the creatures that have a special have an awakened move
+            if (a == null) continue;
+            have++;
+            assertTrue(a.mult() >= 0 && a.mult() <= 10.0, sp.id);
+            assertTrue(a.range() >= 0 && a.range() <= 16.0, sp.id);
+            assertTrue(a.ticks() >= 0 && a.ticks() <= 6000, sp.id);
+        }
+        assertEquals(8, have);
+        assertEquals(9, SummonerSpecials.NINE);
+        assertEquals(3, SummonerSpecials.NINE / SummonerSpecials.BITES_PER_RUN);   // nine bites take three runs, about 1.5 s
+        assertEquals(2.0f, SummonerSpecials.reflectedAgainstPlayer(50f, 10f), 1e-6);   // a player takes back at most 20 % of their health
+        assertEquals(5f, SummonerSpecials.reflectedAgainstPlayer(5f, 100f), 1e-6);
+        assertEquals(0f, SummonerSpecials.reflectedAgainstPlayer(-3f, 100f), 0);
+    }
 }

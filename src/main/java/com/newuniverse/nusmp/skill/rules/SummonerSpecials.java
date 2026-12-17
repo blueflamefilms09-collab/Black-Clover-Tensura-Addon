@@ -41,4 +41,33 @@ public final class SummonerSpecials {
         if (!(amount > 0f) || !Double.isFinite(share)) return 0f;
         return (float) (amount * Math.max(0.0, Math.min(1.0, share)));
     }
+
+    // ---------------------------------------------------------------- awakened moves (file 2, "Mod: awakened")
+    public enum AKind { INSTANT_KILL, NINE_BITES, TOTAL_REFLECT, THRONE, DOME, BLACK_HOLE, CURSE, FIRE_OF_RAGE }
+
+    /** @param mult multiple of the creature's hit; @param range blocks; @param ticks how long an ongoing move lasts (0 = at once) */
+    public record Awakened(AKind kind, double mult, double range, int ticks) { }
+
+    public static Awakened awakenedOf(SummonSpecies s) {
+        if (s == null) return null;
+        return switch (s) {
+            case HAYATE -> new Awakened(AKind.INSTANT_KILL, 10.0, 8.0, 0);       // 10x hit; finishes a non-boss under 35 % health
+            case CERORIN -> new Awakened(AKind.NINE_BITES, 1.2, 6.0, 0);         // 9 bites of 1.2x on one target
+            case MIRA -> new Awakened(AKind.TOTAL_REFLECT, 1.0, 0.0, 120);       // sends back 100 % for 6 s
+            case HATCH -> new Awakened(AKind.THRONE, 0.0, 0.0, 6000);            // a second Hatch for 5 minutes
+            case GENBU -> new Awakened(AKind.DOME, 0.0, 8.0, 200);               // a dome 8 blocks wide that stops projectiles, 10 s
+            case ELLIE -> new Awakened(AKind.BLACK_HOLE, 1.0, 12.0, 80);         // pulls foes in 12 blocks for 4 s, 1x per second
+            case OKIYOSAN -> new Awakened(AKind.CURSE, 0.0, 16.0, 80);           // pins every foe in 16 blocks 4 s (bosses 1 s)
+            case DRADRA -> new Awakened(AKind.FIRE_OF_RAGE, 0.75, 16.0, 100);    // 5 s of fire, 1.5x per second (0.75x every half second), 16 blocks
+            default -> null;
+        };
+    }
+
+    public static final int NINE = 9, BITES_PER_RUN = 3, PIN_TICKS = 80, PIN_BOSS_TICKS = 20, MAX_CLONES = 1;
+    public static final double INSTANT_KILL_BELOW = 0.35, PLAYER_REFLECT_CAP = 0.20;
+
+    /** Total Reflect against a player: they never take back more than 20 % of their own health. */
+    public static float reflectedAgainstPlayer(float back, float attackerMaxHealth) {
+        return Math.max(0f, Math.min(back, attackerMaxHealth * (float) PLAYER_REFLECT_CAP));
+    }
 }

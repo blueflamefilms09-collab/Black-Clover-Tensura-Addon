@@ -256,6 +256,23 @@ final class Summons {
         return made;
     }
 
+    /** Hatch's Throne: a second Hatch next to {@code from} for {@code ticks}, outside the card cap, that can never make another. Null when it could not be made. */
+    static Mob throne(ServerPlayer owner, Mob from, int ticks) {
+        ServerLevel level = owner.serverLevel();
+        int ord = from.getPersistentData().getInt(SummonerPower.K_TIER);
+        Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, ord))];
+        Mob twin = create(owner, Card.BEAST, tier, 0, SummonSpecies.HATCH);
+        if (twin == null) return null;
+        twin.getPersistentData().putLong(UNTIL, level.getGameTime() + ticks);
+        twin.getPersistentData().putBoolean(SummonerPower.K_GUEST, true);
+        twin.getPersistentData().putBoolean(SummonerSpecialRunner.K_CLONE, true);
+        twin.moveTo(from.getX() + 1.5, from.getY(), from.getZ(), from.getYRot(), 0.0F);
+        if (!level.noCollision(twin)) twin.moveTo(from.getX(), from.getY() + 1.0, from.getZ(), from.getYRot(), 0.0F);
+        if (!level.addFreshEntity(twin)) return null;
+        track(owner, twin);
+        return twin;
+    }
+
     /** Followers that take a card slot (a cast's guest does not). */
     static List<Mob> cards(ServerPlayer player) {
         List<Mob> all = owned(player);

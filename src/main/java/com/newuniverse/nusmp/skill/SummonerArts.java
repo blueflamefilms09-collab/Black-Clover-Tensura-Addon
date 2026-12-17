@@ -83,16 +83,17 @@ public final class SummonerArts {
                 done = "King's Territory: 30 blocks for 30 seconds.";
             }
             case ALL_AWAKEN -> {
-                int i = 0;
-                for (Mob m : Summons.owned(p)) {
+                int awakened = SummonerSpecialRunner.awakenAll(p, SummonerArtRules.AWAKEN_GAP_TICKS, SummonerArtRules.AWAKEN_MAX), i = awakened;
+                for (Mob m : Summons.owned(p)) {                       // followers without an awakened move yet use their special move instead
                     if (i >= SummonerArtRules.AWAKEN_MAX) break;
-                    if (!m.getPersistentData().contains(SummonerPower.K_RANK)) continue;
-                    m.getPersistentData().putLong(SummonerSpecialRunner.K_CD, 0L);
-                    m.getPersistentData().putLong(SummonerSpecialRunner.K_FORCE, now + (long) i * SummonerArtRules.AWAKEN_GAP_TICKS);
+                    var d = m.getPersistentData();
+                    if (!d.contains(SummonerPower.K_RANK) || d.getLong(SummonerSpecialRunner.K_AWAKE_AT) > 0) continue;
+                    d.putLong(SummonerSpecialRunner.K_CD, 0L);
+                    d.putLong(SummonerSpecialRunner.K_FORCE, now + (long) i * SummonerArtRules.AWAKEN_GAP_TICKS);
                     i++;
                 }
                 if (i == 0) return Component.literal("You have no fighting followers out.");
-                done = "All Awaken: " + i + " followers use their special move now.";
+                done = "All Awaken: " + awakened + " awakened moves and " + (i - awakened) + " special moves start now.";
             }
             default -> { return Component.literal(art.id + " is not built yet."); }
         }

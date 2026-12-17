@@ -24,7 +24,7 @@ import java.util.List;
 public final class SummonerSpecialRunner {
     private SummonerSpecialRunner() {}
 
-    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force";
+    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force", K_AWAKE_AT = "nusmp_sp_awake_at", K_BITES = "nusmp_sp_bites", K_REFLECT_FULL = "nusmp_sp_reflect_full", K_DOME_UNTIL = "nusmp_sp_dome", K_HOLE_UNTIL = "nusmp_sp_hole", K_FIRE_UNTIL = "nusmp_sp_fire", K_CLONE = "nusmp_sp_clone", K_HX = "nusmp_sp_hx", K_HY = "nusmp_sp_hy", K_HZ = "nusmp_sp_hz";
 
     /** Called by the follower itself, on the server, every 10 ticks. */
     public static void tick(SummonBeast f) {
@@ -39,6 +39,14 @@ public final class SummonerSpecialRunner {
         LivingEntity t = f.getTarget();
         boolean target = t != null && t.isAlive() && t.level() == level && SkillTargets.isFoe(owner, t);
 
+        ongoing(f, owner, level, data, now, t, target);                     // awakened moves that last: bites, dome, black hole, fire
+        long aw = data.getLong(K_AWAKE_AT);                                 // an awakened move waits for its turn (All Awaken staggers them)
+        if (aw > 0) {
+            if (now < aw) return;
+            data.putLong(K_AWAKE_AT, 0L);
+            awakened(f, owner, level, data, now, t, target);
+            return;
+        }
         int burst = data.getInt(K_BURST);                                   // a bite series that is running
         if (burst > 0) {
             if (target && f.distanceToSqr(t) <= 36.0) { SummonerPower.special(f, owner, t, m.mult()); data.putInt(K_BURST, burst - 1); }
@@ -129,6 +137,105 @@ public final class SummonerSpecialRunner {
             }
         };
         if (used) data.putLong(K_CD, now + (SummonerArts.inTerritory(owner, f) ? (long) (m.cooldown() * com.newuniverse.nusmp.skill.rules.SummonerArtRules.TERRITORY_COOLDOWN) : m.cooldown()));   // King's Territory: specials twice as fast
+    }
+
+    // ---------------------------------------------------------------- awakened moves
+    /** Marks the follower so it uses its awakened move at game time {@code at}. False when its creature has none. */
+    static boolean queueAwakened(Mob f, long at) {
+        if (!(f instanceof SummonBeast b) || SummonerSpecials.awakenedOf(b.species()) == null || !f.getPersistentData().contains(SummonerPower.K_RANK)) return false;
+        f.getPersistentData().putLong(K_AWAKE_AT, Math.max(1L, at));
+        return true;
+    }
+
+    /** The awakened moves of the owner's fighting followers, {@code gap} ticks apart, at most {@code max}. Returns how many were queued. */
+    static int awakenAll(ServerPlayer owner, int gap, int max) {
+        long now = owner.level().getGameTime();
+        int i = 0;
+        for (Mob m : Summons.owned(owner)) {
+            if (i >= max) break;
+            if (queueAwakened(m, now + (long) i * gap)) i++;
+        }
+        return i;
+    }
+
+    private static void awakened(SummonBeast f, ServerPlayer owner, ServerLevel level, net.minecraft.nbt.CompoundTag data, long now, LivingEntity t, boolean target) {
+        SummonerSpecials.Awakened a = SummonerSpecials.awakenedOf(f.species());
+        if (a == null) return;
+        switch (a.kind()) {
+            case INSTANT_KILL -> {
+                if (!target || f.distanceToSqr(t) > a.range() * a.range()) return;
+                boolean weak = !com.newuniverse.nusmp.balance.BalanceLaw.isBoss(t) && !(t instanceof net.minecraft.world.entity.player.Player) && t.getHealth() <= t.getMaxHealth() * SummonerSpecials.INSTANT_KILL_BELOW;
+                if (weak) SummonerPower.finish(f, owner, t);
+                else SummonerPower.special(f, owner, t, a.mult());
+                SkillFx.beam(level, f.getEyePosition(), t.getBoundingBox().getCenter(), false);
+            }
+            case NINE_BITES -> { if (target && f.distanceToSqr(t) <= a.range() * a.range()) data.putInt(K_BITES, SummonerSpecials.NINE); }
+            case TOTAL_REFLECT -> { data.putLong(K_REFLECT_FULL, now + a.ticks()); SkillFx.burst(level, f.position().add(0, f.getBbHeight() * 0.5, 0), true, 10, 0.5); }
+            case THRONE -> {
+                if (data.getBoolean(K_CLONE)) return;   // a throne's twin never makes another
+                int clones = 0;
+                for (Mob m : Summons.owned(owner)) if (m.getPersistentData().getBoolean(K_CLONE)) clones++;
+                if (clones >= SummonerSpecials.MAX_CLONES || Summons.owned(owner).size() >= NUConfig.summonerMaxActive()) return;
+                Mob twin = Summons.throne(owner, f, a.ticks());
+                if (twin != null) SkillFx.ring(level, f.position(), 3.0, 0xFFE860);
+            }
+            case DOME -> { data.putLong(K_DOME_UNTIL, now + a.ticks()); SkillFx.ring(level, f.position(), a.range(), 0x58B8E8); }
+            case BLACK_HOLE -> {
+                if (!target) return;
+                data.putLong(K_HOLE_UNTIL, now + a.ticks());
+                data.putDouble(K_HX, t.getX()); data.putDouble(K_HY, t.getY()); data.putDouble(K_HZ, t.getZ());
+                SkillFx.ring(level, t.position(), a.range(), 0x7040B0);
+            }
+            case CURSE -> {
+                int n = 0;
+                for (LivingEntity e : SkillTargets.foes(owner, f.position(), a.range())) {
+                    if (n++ >= SkillTargets.MAX_FOES) break;
+                    int ticks = com.newuniverse.nusmp.balance.BalanceLaw.isBoss(e) ? SummonerSpecials.PIN_BOSS_TICKS : SummonerSpecials.PIN_TICKS;
+                    e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9));
+                    e.setDeltaMovement(0, Math.min(0, e.getDeltaMovement().y), 0);
+                }
+                SkillFx.ring(level, f.position(), a.range(), 0x601020);
+            }
+            case FIRE_OF_RAGE -> { data.putLong(K_FIRE_UNTIL, now + a.ticks()); SkillFx.ring(level, f.position(), 6.0, 0xFF7038); }
+        }
+    }
+
+    /** The parts of an awakened move that last, run once per ten ticks. */
+    private static void ongoing(SummonBeast f, ServerPlayer owner, ServerLevel level, net.minecraft.nbt.CompoundTag data, long now, LivingEntity t, boolean target) {
+        int bites = data.getInt(K_BITES);
+        if (bites > 0) {
+            if (target && f.distanceToSqr(t) <= 36.0) {
+                int n = Math.min(SummonerSpecials.BITES_PER_RUN, bites);
+                for (int i = 0; i < n; i++) { t.invulnerableTime = 0; SummonerPower.special(f, owner, t, 1.2); }   // each bite lands, the foe's own hit frames are skipped for this move only
+                data.putInt(K_BITES, bites - n);
+            } else data.putInt(K_BITES, 0);
+        }
+        if (data.getLong(K_DOME_UNTIL) > now) {                              // Genbu's dome: projectiles from outside the owner's side are removed
+            for (net.minecraft.world.entity.projectile.Projectile p : level.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, f.getBoundingBox().inflate(8.0),
+                    pr -> pr.distanceToSqr(f) <= 64.0 && !(pr.getOwner() != null && (pr.getOwner() == owner || SkillTargets.isOwnedBy(pr.getOwner(), owner.getUUID()))))) p.discard();
+        }
+        if (data.getLong(K_HOLE_UNTIL) > now) {                              // Ellie's black hole: foes are pulled in, hit once a second
+            net.minecraft.world.phys.Vec3 c = new net.minecraft.world.phys.Vec3(data.getDouble(K_HX), data.getDouble(K_HY), data.getDouble(K_HZ));
+            int n = 0;
+            for (LivingEntity e : SkillTargets.foes(owner, c, 12.0)) {
+                if (n++ >= SummonerSpecials.MAX_TARGETS) break;
+                net.minecraft.world.phys.Vec3 pull = c.subtract(e.position()).scale(0.12);
+                e.push(pull.x, 0.0, pull.z);
+                e.hurtMarked = true;
+                if ((now / 10) % 2 == 0) SummonerPower.special(f, owner, e, 1.0);
+            }
+        }
+        if (data.getLong(K_FIRE_UNTIL) > now) {                              // Dradra's Fire of Rage: 0.75x every half second in front of it, nothing burns but creatures
+            net.minecraft.world.phys.Vec3 look = f.getLookAngle().multiply(1, 0, 1);
+            int n = 0;
+            for (LivingEntity e : SkillTargets.foes(owner, f.position(), 16.0)) {
+                if (n >= SummonerSpecials.MAX_TARGETS) break;
+                net.minecraft.world.phys.Vec3 to = e.position().subtract(f.position()).multiply(1, 0, 1);
+                if (look.lengthSqr() > 1.0e-4 && to.lengthSqr() > 1.0e-4 && to.normalize().dot(look.normalize()) < 0.5) continue;
+                n++;
+                if (SummonerPower.special(f, owner, e, 0.75)) e.igniteForSeconds(6);
+            }
+        }
     }
 
     /** Admin: every follower of this owner is ready again at once. Returns how many. */

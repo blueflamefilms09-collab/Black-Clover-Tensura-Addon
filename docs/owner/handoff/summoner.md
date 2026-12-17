@@ -64,3 +64,11 @@ STAND-IN: there is no card book in the mod yet. For now a player "holds" one car
 NOT BUILT: Luck (Grass type's second stat, the pack gives no top value), Phoenix Pact's "half the blessings gone for 5 minutes", the 10..90 slot limit (comes with the book).
 COST: 6 attribute reads and at most 6 writes per Summoner player per 100 ticks; no packets; nothing saved.
 CAVEATS: not seen in a game; Tensura attribute modifier behaviour of MAX_MAGICULE and the regeneration multiplier is used the way the Saiyan code uses them, not tested here.
+
+## Step 2e: awakened moves of the creatures (file 2, "Mod: awakened")
+NEW (setting `summonerSpecials`, same runner)
+- Pure table `SummonerSpecials.awakenedOf` (+ test): Hayate Instant Kill (10x; ends a non-boss, non-player foe under 35 % health), Cerorin Nine Bites (9 x 1.2x in 3 runs, about 1.5 s, each bite skips the foe's hit frames for this move only), Mira Total Reflect (100 % back for 6 s; a player takes back at most 20 % of their own health), Hatch Throne (a second Hatch for 5 min, one twin at a time, never makes another, outside the card cap), Genbu Dome (8 blocks, 10 s, hostile projectiles removed, checked every 10 ticks), Ellie Black Hole (12 blocks, 4 s, foes pulled in, 1x per second, 8 foes), Okiyosan Curse (every foe in 16 blocks pinned 4 s, bosses 1 s), Dradra Fire of Rage (5 s, 0.75x every half second in front, burns creatures only).
+- Started by: the Awakening mode (queued on every fighting follower, 4 ticks apart, at most 16, still bound by the skill's own wait), the God art All Awaken (awakened moves first, special moves for followers without one), admin `/multiverse summoner awaken` (op, free).
+COST: queued moves cost one field write each; ongoing parts run once per 10 ticks per follower for at most 10 s, one entity query each, at most 8 foes (24 for the Curse, once). No packets, nothing spawned except the Hatch twin (max 1 per owner, 5 min).
+NOT BUILT: Rocanel, Tsubame, Solarin, Merus (special and awakened), Hatch's king young every 10 s.
+CAVEATS: not seen in a game. The dome checks every 10 ticks, so a fast arrow may pass before the next check. Black hole and Fire use the follower's position and look direction at each run.
