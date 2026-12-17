@@ -7,9 +7,9 @@ import org.junit.jupiter.api.Test;
 class SummonerPowerRulesTest {
     @Test
     void hitsGrowWithRankAndCommand() {
-        for (int r = 1; r <= 8; r++) assertTrue(SummonerPowerRules.rawHit(r, 0, 1, 1) > SummonerPowerRules.rawHit(r - 1, 0, 1, 1));
-        for (int c = 1; c <= 3; c++) assertTrue(SummonerPowerRules.rawHit(4, c, 1, 1) > SummonerPowerRules.rawHit(4, c - 1, 1, 1));
-        assertTrue(Double.isFinite(SummonerPowerRules.rawHit(99, 9, 1, Double.NaN)));
+        for (int r = 1; r <= 8; r++) assertTrue(SummonerPowerRules.rawHit(Tier.BASE, r, 0, 1, 1) > SummonerPowerRules.rawHit(Tier.BASE, r - 1, 0, 1, 1));
+        for (int c = 1; c <= 3; c++) assertTrue(SummonerPowerRules.rawHit(Tier.BASE, 4, c, 1, 1) > SummonerPowerRules.rawHit(Tier.BASE, 4, c - 1, 1, 1));
+        assertTrue(Double.isFinite(SummonerPowerRules.rawHit(Tier.BASE, 99, 9, 1, Double.NaN)));
         assertEquals(50, SummonerPowerRules.finalHit(1, 50, 1), 1e-12);
     }
 
@@ -42,7 +42,7 @@ class SummonerPowerRulesTest {
         assertEquals(2, SummonerPowerRules.godStep(Tier.ULTIMATE, 0.5));
         assertEquals(4, SummonerPowerRules.godStep(Tier.ULTIMATE_MASTERED, 0));
         assertEquals(0, SummonerPowerRules.pierce(-1), 0);
-        assertEquals(0.5, SummonerPowerRules.pierce(9), 1e-9);
+        assertEquals(1.0, SummonerPowerRules.pierce(9), 1e-9);   // 6.76.0: God grade ignores all of it at the last step (owner's new pack)
         assertTrue(SummonerPowerRules.verdict(4, 1e6, 5e5, 0.2, false, false));
         assertFalse(SummonerPowerRules.verdict(4, 1e6, 1, 0.01, true, false));
         assertFalse(SummonerPowerRules.verdict(4, 1e6, 1, 0.01, false, true));
@@ -67,6 +67,18 @@ class SummonerPowerRulesTest {
     private static double hit(int rank, Tier t, double mastery, double ep) {
         double m = SummonerPowerRules.fightMastery(t, mastery);
         double scale = UltimateClass.epScale(ep, t.ultimate() ? UltimateClass.GOD.epCap : 12.0);
-        return SummonerPowerRules.rawHit(rank, 0, 1, 1) * (1 + (scale - 1) * m) * (0.85 + 0.3 * m);
+        return SummonerPowerRules.rawHit(Tier.BASE, rank, 0, 1, 1) * (1 + (scale - 1) * m) * (0.85 + 0.3 * m);
+    }
+
+    @Test
+    void godGradeIsOnParWithAzathothAndTheUniqueIsUnchanged() {
+        assertEquals(1.25 * SummonerPowerRules.rawHit(Tier.BASE, 8, 0, 1, 1), SummonerPowerRules.rawHit(Tier.ULTIMATE, 8, 0, 1, 1), 1e-9);
+        assertEquals(SummonerPowerRules.rawHit(Tier.BASE, 5, 1, 1, 1), SummonerPowerRules.rawHit(Tier.MASTERED, 5, 1, 1, 1), 1e-12);
+        assertEquals(0.35, SummonerPowerRules.swarmShare(Tier.BASE, 6), 1e-12);
+        assertEquals(0.12, SummonerPowerRules.swarmShare(Tier.ULTIMATE, 6), 1e-12);
+        assertEquals(1.0, SummonerPowerRules.swarmShare(Tier.ULTIMATE, 5), 1e-12);
+        assertEquals(0.0, SummonerPowerRules.verdictHealth(1), 0);
+        assertEquals(0.25, SummonerPowerRules.verdictHealth(2), 0);
+        assertEquals(1.0, SummonerPowerRules.verdictHealth(4), 0);
     }
 }

@@ -81,11 +81,11 @@ public final class SummonerSelfTests {
         if (active < 1 || active > 64) return Result.fail("summonerMaxActive out of its clamp: " + active);
         var swarm = new com.newuniverse.nusmp.skill.rules.SummonerFightRules.Swarm();
         java.util.UUID t = java.util.UUID.randomUUID();
-        for (int i = 0; i < 6; i++) if (swarm.share(t, 100) != 1.0) return Result.fail("the first six followers must hit in full");
-        if (swarm.share(t, 100) >= 1.0) return Result.fail("the seventh follower must hit for a share");
-        if (swarm.share(t, 100 + com.newuniverse.nusmp.skill.rules.SummonerFightRules.WINDOW_TICKS) != 1.0) return Result.fail("a new window must start in full");
+        for (int i = 0; i < 6; i++) if (swarm.share(t, 100, Tier.BASE) != 1.0) return Result.fail("the first six followers must hit in full");
+        if (swarm.share(t, 100, Tier.BASE) >= 1.0) return Result.fail("the seventh follower must hit for a share");
+        if (swarm.share(t, 100 + com.newuniverse.nusmp.skill.rules.SummonerFightRules.WINDOW_TICKS, Tier.BASE) != 1.0) return Result.fail("a new window must start in full");
         if (swarm.take(t, 500, 100, 30) > 30.0 + 1e-9) return Result.fail("the army budget was passed");
-        for (int i = 0; i < 2000; i++) swarm.share(java.util.UUID.randomUUID(), 1000);
+        for (int i = 0; i < 2000; i++) swarm.share(java.util.UUID.randomUUID(), 1000, Tier.BASE);
         if (swarm.size() > com.newuniverse.nusmp.skill.rules.SummonerFightRules.Swarm.MAX_ENTRIES) return Result.fail("the swarm table grew past its bound: " + swarm.size());
         var plan = com.newuniverse.nusmp.skill.rules.SummonerFightRules.healthPlan(8, 3, 12.0, 100);
         if (plan.attribute() > 1024.0 || plan.reduction() < 0.0 || plan.reduction() > 0.8) return Result.fail("the health plan left its bounds");

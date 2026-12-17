@@ -24,3 +24,7 @@ COST (worst case)
 CAVEATS
 - Not seen in a game. Moves from file 2 (specials and awakened) are the next push (2b); God steps, Spirit Power and God arts 2c; card blessings 2d. Until then `summonerCardBlessings` does nothing.
 - `BalanceLaw.damage` still adds its small spell sliver per hit for raws up to 20 (at most 2 % of max health, none against bosses). With 16 followers on a small mob that adds up; it is bounded by the 40 % player budget and the 6-attacker swarm share.
+
+## Step 2a-2: the owner's newer pack (God grade on par with Azathoth), adopted
+- Replaced `skill/rules/SummonerPowerRules.java` with the owner's new one: `rawHit(tier, ...)` (Ultimate x1.25 = 251 at 10 M EP), `swarmShare(tier, n)` (followers 7 and up: 35 % Unique, 12 % Ultimate), `pierce` 20/40/60/80/100 %, `verdictHealth` (0, 0, 25, 50, 100 %). The Unique's numbers are exactly the same as before. The test got the new calls plus a God-grade test. `SummonerFightRules.Swarm.share` and `SummonerPower.hitValue` pass the tier.
+- Pack folder `docs/owner/summoner_pack/` now holds the new zip on top of the old (old files kept; the new file 10 is `10_SKILLS_IN_THE_SHOP.md`, the old `10_APPRAISAL_CEREMONY.md` stays). Not yet used: pierce, Divine Verdict, Spirit Power (step 2c).

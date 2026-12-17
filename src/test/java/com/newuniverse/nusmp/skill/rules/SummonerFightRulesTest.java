@@ -22,9 +22,9 @@ class SummonerFightRulesTest {
     void swarmShareAndPlayerBudget() {
         var sw = new SummonerFightRules.Swarm();
         UUID t = UUID.randomUUID();
-        for (int i = 0; i < 6; i++) assertEquals(1.0, sw.share(t, 100), 1e-12);
-        assertEquals(0.35, sw.share(t, 100), 1e-12);
-        assertEquals(1.0, sw.share(t, 100 + SummonerFightRules.WINDOW_TICKS), 1e-12);
+        for (int i = 0; i < 6; i++) assertEquals(1.0, sw.share(t, 100, Tier.BASE), 1e-12);
+        assertEquals(0.35, sw.share(t, 100, Tier.BASE), 1e-12);
+        assertEquals(1.0, sw.share(t, 100 + SummonerFightRules.WINDOW_TICKS, Tier.BASE), 1e-12);
         UUID p = UUID.randomUUID();
         assertEquals(40.0, sw.take(p, 10, 100, 40), 1e-12);
         assertEquals(0.0, sw.take(p, 11, 100, 40), 1e-12);
@@ -35,7 +35,7 @@ class SummonerFightRulesTest {
     @Test
     void theSwarmTableNeverGrowsPastItsBound() {
         var sw = new SummonerFightRules.Swarm();
-        for (int i = 0; i < 5000; i++) sw.share(UUID.randomUUID(), 1000);
+        for (int i = 0; i < 5000; i++) sw.share(UUID.randomUUID(), 1000, Tier.BASE);
         assertTrue(sw.size() <= SummonerFightRules.Swarm.MAX_ENTRIES);
     }
 

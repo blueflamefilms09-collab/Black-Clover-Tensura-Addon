@@ -69,10 +69,10 @@ public final class SummonerFightRules {
             return s;
         }
 
-        /** Share (1.0 or 0.35) of the next hit on this target in the current window; counts the hit. */
-        public double share(UUID target, long tick) {
+        /** Share (1.0, then 0.35 for a Unique and 0.12 for the Ultimate) of the next hit on this target in the current window; counts the hit. */
+        public double share(UUID target, long tick, Tier tier) {
             Slot s = slot(target, tick);
-            return SummonerPowerRules.swarmShare(s.hits++);
+            return SummonerPowerRules.swarmShare(tier, s.hits++);
         }
 
         /** Damage that may still be dealt to the target in this window: {@code want} cut to the budget left (a budget of 0 or less means no limit). Counts what it lets through. */

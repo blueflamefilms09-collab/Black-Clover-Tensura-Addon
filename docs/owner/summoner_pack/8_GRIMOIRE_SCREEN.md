@@ -15,7 +15,7 @@ A real book instead of a glass window. Cards lie on the left page, the chosen fo
 |---|---|---|
 | **Cards** | all your cards, 10 type filters, rank colours, how many, green dot = in the field | picture, health, hit, stars, special, awakened, blessing. Buttons: Summon, All, Recall, Awaken, Strengthen |
 | **Create** | ranks H to S, all cards that can be made. Not found yet = only a dark shape | price, magicules, magic stones, Make 1, 5 or 10 |
-| **Fuse** | after the first card, only cards that fit stay | both cards, what comes out, Fuse |
+| **Fuse** | all free cards; the line at the bottom says what two cards make, secrets stay hidden (file 9) | both cards, what comes out, Fuse |
 | **Army** | everyone in the field with health and command | orders (Follow, Attack, Guard, Scout), promote to General or King, recall |
 | **Power** | 6 blessings, Hell Mode level, mastery | the 14 passives with switches |
 | **God Arts** | Spirit Power bar, 5 arts with price and waiting time | the 5 steps to God |
@@ -33,7 +33,7 @@ Everything also works without a mouse: Tab and left/right change the page, up/do
 | `.../client/summon/grimoire/GrimoireBook.java` | The whole screen. No Minecraft classes |
 | `.../client/summon/grimoire/GrimoireScreen.java` | Puts the book into the game: mouse, keys, sounds, size |
 | `src/main/resources/.../textures/gui/summoner/` | Book, 10 type signs, 56 follower pictures |
-| `lang_en_us_add.json` | 590 texts. Merge into `en_us.json` |
+| `lang_en_us_add.json` | 595 texts. Merge into `en_us.json` |
 | `src/test/java/.../GrimoirePreview.java` | Draws all pages without Minecraft. Stops if a text is missing, leaves the page, or a button does not answer |
 | `tools/make_art.py`, `tools/make_lang.py` | Make the pictures and texts again |
 

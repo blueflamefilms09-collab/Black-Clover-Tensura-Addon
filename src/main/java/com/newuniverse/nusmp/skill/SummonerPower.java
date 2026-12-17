@@ -86,10 +86,11 @@ public final class SummonerPower {
         if (!NUConfig.summonerRealFighters() || !data.contains(K_RANK)) return -1f;
         int rank = data.getInt(K_RANK), clsIdx = data.getInt(K_CLASS);
         UltimateClass cls = clsIdx >= 0 && clsIdx < UltimateClass.values().length ? UltimateClass.values()[clsIdx] : null;
-        double raw = SummonerPowerRules.rawHit(rank, Summons.commandOf(follower), abilityMult, NUConfig.summonerArmyPower());
+        Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, data.getInt(K_TIER)))];
+        double raw = SummonerPowerRules.rawHit(tier, rank, Summons.commandOf(follower), abilityMult, NUConfig.summonerArmyPower());
         float scaled = BalanceLaw.damage(owner, target, (float) raw, data.getDouble(K_MASTERY), cls);   // K_CLASS is only written for an Ultimate tier, so a Unique's follower reads the plain law
         long now = follower.level().getGameTime();
-        double share = SWARM.share(target.getUUID(), now);
+        double share = SWARM.share(target.getUUID(), now, tier);
         double fin = SummonerPowerRules.finalHit(scaled, todaysHit, share);
         if (target instanceof Player p) {
             fin = SWARM.take(p.getUUID(), now, fin, p.getMaxHealth() * SummonerFightRules.PLAYER_SHARE_PER_SECOND);

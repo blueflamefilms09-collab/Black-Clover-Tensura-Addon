@@ -4,7 +4,7 @@ import java.util.List;
 
 /** Everything the grimoire screen shows, filled by the server. The client never works anything out itself. Types: 0 insect, 1 beast, 2 bird, 3 grass, 4 stone, 5 fish, 6 spirit, 7 dragon, 8 angel, 9 god. Ranks: 0 H .. 8 S. */
 public record GrimoireView(boolean ultimate, float mastery, int slots, int step, int spirit, int spiritMax, double mp, double mpMax, int field, int fieldMax, int order, Hell hell,
-                           List<Card> cards, List<Unit> army, List<Offer> offers, List<Line> blessings, List<Line> passives, List<Line> arts) {
+                           List<Card> cards, List<Unit> army, List<Offer> offers, List<Line> blessings, List<Line> passives, List<Line> arts, List<String> found) {
     public static final String[] TYPES = {"insect", "beast", "bird", "grass", "stone", "fish", "spirit", "dragon", "angel", "god"};
     public static final String RANKS = "HGFEDCBAS";
 
@@ -22,7 +22,7 @@ public record GrimoireView(boolean ultimate, float mastery, int slots, int step,
     /** What a click asks for. The server checks every one again. a, b = ids, n = number. RENAME: a = follower, b = new name, empty = the old name again. SPLIT: a = a named fusion. */
     public static final int OPEN = 0, SUMMON = 1, RECALL = 2, AWAKEN = 3, STRENGTHEN = 4, COMMAND = 5, CREATE = 6, FUSE = 7, ORDER = 8, PASSIVE = 9, ART = 10, RENAME = 11, SPLIT = 12, KINDS = 13;
 
-    /** Named fusions: first, second, result. They need exactly these two cards, whatever their rank. Both cards sleep inside, and Split gives them back. */
+    /** Named fusions are secrets. found (above) = the results this player has made at least once, saved for ever. Named fusions: first, second, result. They need exactly these two cards, whatever their rank. Both cards sleep inside, and Split gives them back. */
     public static final String[][] NAMED = {{"dradra", "vaelith", "ignivael"}, {"ellie", "okiyosan", "lilien"}, {"hayate", "cerorin", "fenrath"}, {"genbu", "orochi", "genrochi"}, {"merus", "gurahan", "cinder_seraph"}, {"rocanel", "mira", "miracanel"}, {"quatro", "zephyrine", "solwing"}, {"hatch", "griff", "vespergriff"}};
     /** What these two become, or null. The order does not matter. */
     public static String named(String a, String b) { for (String[] n : NAMED) if (n[0].equals(a) && n[1].equals(b) || n[0].equals(b) && n[1].equals(a)) return n[2]; return null; }

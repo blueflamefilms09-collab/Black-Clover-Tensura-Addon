@@ -33,6 +33,7 @@ public final class GrimoireNet {
         putList(b, v.cards(), c -> { s(b, c.id()); s(b, c.nick()); put(b, c.type(), c.rank(), c.count(), c.out(), c.plus(), c.stars(), c.awaken()); b.writeDouble(c.hp()); b.writeDouble(c.hit()); });
         putList(b, v.army(), u -> { s(b, u.id()); s(b, u.nick()); put(b, u.entity(), u.type(), u.rank(), u.command(), u.awaken()); b.writeFloat(u.part()); });
         putList(b, v.offers(), o -> { s(b, o.id()); put(b, o.type(), o.rank(), o.stones(), o.have()); b.writeDouble(o.cost()); b.writeBoolean(o.known()); b.writeBoolean(o.ok()); });
+        putList(b, v.found(), id -> s(b, id));
         for (List<Line> l : List.of(v.blessings(), v.passives(), v.arts())) putList(b, l, x -> { s(b, x.id()); put(b, x.state(), x.secs()); b.writeFloat(x.part()); s(b, x.value()); });
     }
     private static GrimoireView read(FriendlyByteBuf b) {
@@ -40,7 +41,8 @@ public final class GrimoireNet {
         List<Card> cards = getList(b, () -> { String id = b.readUtf(TEXT), nick = b.readUtf(TEXT); int[] n = get(b, 7); return new Card(id, nick, n[0], n[1], n[2], n[3], n[4], n[5], b.readDouble(), b.readDouble(), n[6]); });
         List<Unit> army = getList(b, () -> { String id = b.readUtf(TEXT), nick = b.readUtf(TEXT); int[] n = get(b, 5); return new Unit(n[0], id, nick, n[1], n[2], n[3], b.readFloat(), n[4]); });
         List<Offer> offers = getList(b, () -> { String id = b.readUtf(TEXT); int[] n = get(b, 4); return new Offer(id, n[0], n[1], b.readDouble(), n[2], n[3], b.readBoolean(), b.readBoolean()); });
-        return new GrimoireView(ult, m, i[0], i[1], i[2], i[3], mp, max, f[0], f[1], f[2], hell, cards, army, offers, lines(b), lines(b), lines(b));
+        List<String> found = getList(b, () -> b.readUtf(TEXT));
+        return new GrimoireView(ult, m, i[0], i[1], i[2], i[3], mp, max, f[0], f[1], f[2], hell, cards, army, offers, lines(b), lines(b), lines(b), found);
     }
     private static List<Line> lines(FriendlyByteBuf b) { return getList(b, () -> { String id = b.readUtf(TEXT); int[] n = get(b, 2); return new Line(id, n[0], b.readFloat(), b.readUtf(TEXT), n[1]); }); }
     private static void put(FriendlyByteBuf b, int... n) { for (int x : n) b.writeVarInt(x); }

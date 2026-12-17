@@ -16,7 +16,7 @@ Goal: the Summoner starts at the grade of a unique skill and **Summoner of Begin
 | `7_ANIME_AND_WEBTOONS.md` | What to add next |
 | `8_GRIMOIRE_SCREEN.md`, `grimoire_ui/` | The skill's own screen: an open grimoire with 6 pages. Code, pictures, texts |
 | `9_HELL_MODE_AND_MAGIC.md`, `hell_mode/` | Hell Mode levels, real Tensura magic for followers, own names, fusions, the book that only the team sees |
-| `10_APPRAISAL_CEREMONY.md` | How players get the mod's skills, and the list of what can be gotten so far |
+| `10_SKILLS_IN_THE_SHOP.md` | How the existing shop sells the mod's skills, and the list of what can be gotten so far |
 | `skill_icons/` | New icons for both skills |
 | `images/` | `grimoire_pages.png`, `before_after.png`, `creatures_new.png`, `models_now_in_mod.png`, `dragon_new.png`, `people_new.png`, `customs_new.png`, `fusions_new.png`, `skill_icons.png`, `book_in_hand.png`. The dragon in the two older pictures is the old one |
 
@@ -33,8 +33,8 @@ Work on the Summoner and Summoner of Beginnings, in this order. Build and test a
 4. Blessings per card, God steps, Spirit Power bar, God arts. Then the skill's own screen, the open grimoire from file 8. It replaces the look of the card menu I already have and uses its data.
 5. Models: all 56 in creature_designer/ready_models, people too. Use creature_designer also for creatures I invent later. Show me pictures and wait for my yes.
 6. The new passives and followers from file 4.
-7. File 9: Hell Mode, real Tensura magic, names, fusions, the book in the hand, the icons. Never cut my EP, only make it grow slower.
-8. File 10: the Appraisal Ceremony. Every skill I add later must be in it by itself.
+7. File 9: Hell Mode, real Tensura magic, names, secret fusions that players find by trying, the book in the hand, the icons. Never cut my EP, only make it grow slower.
+8. File 10: my existing shop sells the skills. Ask me first how, because the witch's old Skill Books were removed on purpose. No ceremony and no second shop. Every skill I add later must be in it by itself.
 9. File 6: the party skills. Krena (Sword Lord) and Dogora (axe) first, one at a time.
 
 Rules: no new dependencies. Never delete old things: old models and old numbers stay behind a setting. Keep all ids. The server decides. Multiplayer first, no lag. Simple words when you talk to me.
@@ -69,7 +69,7 @@ More settings: file 9.
 
 ## What was checked and what was not
 
-- Hell Mode, magic, book and ceremony code compile (with stand-ins for four Architectury classes) and the number rules pass `HellTest`. They still have to be connected to the mod.
+- Hell Mode, magic, book and shop list code compile (with stand-ins for four Architectury classes) and the number rules pass `HellTest`. They still have to be connected to the mod.
 
 - The number rules compile against 6.68.0 and pass 647 checks. Run them with: `javac -d out -cp <mod jar> code/com/newuniverse/nusmp/skill/rules/SummonerPowerRules.java code/SummonerPowerRulesTest.java`, then `java -cp "out;<mod jar>" SummonerPowerRulesTest` (on Linux `:` instead of `;`).
 - The grimoire screen compiles against NeoForge 21.1.185. All pages were drawn and all buttons pressed by a test. The server side is **not** written, file 8 says what it must do.
