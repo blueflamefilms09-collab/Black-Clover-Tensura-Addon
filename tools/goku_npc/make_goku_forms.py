@@ -17,19 +17,19 @@ NAVY = dict(gi="#2b3d7e", sash="#5f86d8", band="#5f86d8", boot="#222c62")
 # id, name, hair, hair shape (list, len mul, lean mul), eyes (dark, light, lash), gi, aura rgb list (outer first), flame, bolts
 FORMS = [
  ("base", "0 Base", BLACK, (BASE, 1, 1), ("#15151b", "#4b4b5c", "#101016"), ORANGE, [], None),
- ("kaioken", "1 Kaio-ken (new)", BLACK, (BASE, 1, 1), ("#15151b", "#4b4b5c", "#101016"), ORANGE, [(255, 48, 40)], "red"),
+ ("kaioken", "1 Kaio-ken (new)", BLACK, (BASE, 1, 1), ("#15151b", "#4b4b5c", "#101016"), ORANGE, [(255, 48, 40)], None),
  ("super_saiyan", "2 Super Saiyan", GOLD, (SUPER, 1, 1), ("#1d6f6e", "#58c4b8", "#6b5a1c"), ORANGE, [(255, 214, 80)], None),
- ("super_saiyan_2", "3 Super Saiyan 2", GOLD, (SUPER, 1.22, .84), ("#1d6f6e", "#58c4b8", "#6b5a1c"), ORANGE, [(255, 230, 90)], "bolt"),
- ("super_saiyan_3", "4 Super Saiyan 3", "#e0b02c", (MANE, 1, 1), ("#1d6f6e", "#58c4b8", "#6b5a1c"), ORANGE, [(255, 200, 60)], "bolt"),
+ ("super_saiyan_2", "3 Super Saiyan 2", GOLD, (SUPER, 1.22, .84), ("#1d6f6e", "#58c4b8", "#6b5a1c"), ORANGE, [(255, 230, 90)], None),
+ ("super_saiyan_3", "4 Super Saiyan 3", "#e0b02c", (MANE, 1, 1), ("#1d6f6e", "#58c4b8", "#6b5a1c"), ORANGE, [(255, 200, 60)], None),
  ("super_saiyan_god", "5 Super Saiyan God", RED, (BASE, .94, .95), ("#7a1424", "#e8505e", "#4a0c16"), ORANGE, [(255, 80, 90)], None),
  ("super_saiyan_blue", "6 Super Saiyan Blue", BLUE, (SUPER, 1, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(64, 176, 255)], None),
- ("super_saiyan_blue_kaioken", "7 Blue Kaio-ken x10", BLUE, (SUPER, 1, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(255, 64, 96), (64, 176, 255)], "red"),
- ("super_saiyan_blue_kaioken_20", "8 Blue Kaio-ken x20 (new)", BLUE, (SUPER, 1.08, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(255, 64, 96), (64, 176, 255)], "red2"),
- ("super_saiyan_blue_universe_tree", "9 Blue, Universe Tree (new)", BLUE, (SUPER, 1.08, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(255, 214, 80), (64, 176, 255)], "gold"),
+ ("super_saiyan_blue_kaioken", "7 Blue Kaio-ken x10", BLUE, (SUPER, 1, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(255, 64, 96), (64, 176, 255)], None),
+ ("super_saiyan_blue_kaioken_20", "8 Blue Kaio-ken x20 (new)", BLUE, (SUPER, 1.08, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(255, 64, 96), (64, 176, 255)], None),
+ ("super_saiyan_blue_universe_tree", "9 Blue, Universe Tree (new)", BLUE, (SUPER, 1.08, 1), ("#1c5aa0", "#6cc4f4", "#12406e"), ORANGE, [(255, 214, 80), (64, 176, 255)], None),
  ("ultra_instinct_sign", "10 Ultra Instinct Sign", "#23242c", (BASE, 1.08, .8), ("#6a7088", "#d4dcf0", "#1a1c24"), NAVY, [(176, 200, 255)], None),
  ("perfected_ultra_instinct", "11 Perfected UI", SIL, (BASE, 1.08, .8), ("#8890a8", "#e8ecf8", "#6a7088"), NAVY, [(220, 232, 255)], None),
  ("true_ultra_instinct", "12 True UI", "#e2e6f2", (BASE, 1.08, .8), ("#8890a8", "#f2f4fc", "#6a7088"), NAVY, [(235, 240, 255)], None),
- ("mastered_ultra_instinct", "13 Mastered UI", "#f6f8ff", (BASE, 1.1, .75), ("#a0a8c0", "#ffffff", "#7a8098"), NAVY, [(244, 248, 255)], "halo"),
+ ("mastered_ultra_instinct", "13 Mastered UI", "#f6f8ff", (BASE, 1.1, .75), ("#a0a8c0", "#ffffff", "#7a8098"), NAVY, [(244, 248, 255)], None),
 ]
 
 def face(s, eyes, fid):
@@ -66,9 +66,6 @@ def build(n, fid, hair, shape, eyes, gi, name):
         if hang and wd < 3.5 and ln < 7: ln = min(ln, 2.4); tl = min(tl, 118)              # fringe: ends above the brow, never over the eyes
         a = math.radians(yaw); r = min(2.4 / max(abs(math.sin(a)), abs(math.cos(a)), .01), 2.9) * min(1, tl / 45)
         x, y, z = round(-math.sin(a) * r, 2), round(30.9 - max(0, tl - 30) * .035, 2), round(-math.cos(a) * r, 2); top = y - 1
-        if hang and ln >= 9:                                          # a long lock (Super Saiyan 3): it grows from the back and sides of the skull and FALLS down, never out like a wing
-            b = max(abs(math.sin(a)), abs(math.cos(a)), .01); rr = min(3.7 / b, 4.6)
-            x, y, z = round(-math.sin(a) * rr, 2), 28.4, round(-math.cos(a) * rr, 2); top = y - 1; tl = min(179, 170 + 8 * abs(math.sin(a)))
         wts = [.78 ** k for k in range(segs)]; sw = sum(wts)
         for k in range(segs):
             wide = max(1, round(wd * .58 * (1 - .78 * k / max(1, segs - 1)))); tall = max(1, round(ln * .85 * wts[k] / sw))

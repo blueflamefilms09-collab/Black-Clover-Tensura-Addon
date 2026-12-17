@@ -736,7 +736,6 @@ public class GokuBoss extends ArcBoss {
         boolean kaio = kaioActive();
         if (idx == 0 && !kaio) return;
         GokuFx.aura(sl, this, kaio && rk <= kaioUpTo() ? 0xE03020 : GokuLadder.rgb(idx), GokuLadder.electric(idx) || kaio);
-        GokuFx.formFx(sl, this, GokuLadder.stepAny(idx).id(), kaio);
         if (rk >= dodgeFrom() && tickCount % 20 == 0 && tickCount >= dodgeReadyAt) GokuFx.shimmer(sl, this, 4);   // the dodge is ready: the players can see it
         if (GokuLadder.MASTERED.equals(GokuLadder.stepAny(idx).id()) && tickCount % 20 == 0) GokuFx.ring(sl, position(), 1.6, GokuLadder.rgb(idx), 10);   // Mastered Ultra Instinct: a silver halo on the ground
     }
