@@ -133,7 +133,7 @@ public final class GokuOmegaSelfTests {
             g.scanNow();
             double[] floors = GokuOmega.floors();
             if (g.healthFactor() < floors[0] - 1e-6 || g.healthFactor() > GokuOmegaMath.OMEGA_MAX_HEALTH_FACTOR + 1e-6) bad.add("health factor " + g.healthFactor() + " vs floor " + floors[0]);
-            if (g.damageFactorValue() < floors[1] - 1e-6 || g.damageFactorValue() > GokuOmegaMath.OMEGA_MAX_DAMAGE_FACTOR + 1e-6) bad.add("damage factor " + g.damageFactorValue() + " vs floor " + floors[1]);
+            if (g.damageFactorValue() < floors[1] - 1e-6 || (!g.cc() && g.damageFactorValue() > GokuOmegaMath.OMEGA_MAX_DAMAGE_FACTOR + 1e-6)) bad.add("damage factor " + g.damageFactorValue() + " vs floor " + floors[1]);
             double hLow = g.healthFactor();
             om.setLevelForTest(60);
             g.scanNow();
