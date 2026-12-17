@@ -46,6 +46,7 @@ public final class Amaterasu {
         if (best == null) { MangekyoSkill.say(p, "Nothing in your sight."); return; }
         if (!room(BURNING.size())) { MangekyoSkill.say(p, "Too many black flames burn on this server."); return; }
         BURNING.put(best.getUUID(), new Burn(p.getUUID(), p.serverLevel().getGameTime() + SECONDS * 20L));
+        SkillAcquire.once(p, "sharingan.amaterasu", null);
         i.setCoolDown(NUSMP.ticksToSeconds(REST_TICKS), cd);
         p.displayClientMessage(Component.literal("Amaterasu: the black flame will not go out.").withStyle(ChatFormatting.DARK_GRAY, ChatFormatting.BOLD), true);
     }

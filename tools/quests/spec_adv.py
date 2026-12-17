@@ -628,6 +628,56 @@ for card, nm, icon, gift_line, sworn_line in KIT_GIFTS:
     add(fo + "gift_" + card, fo + "first_gift", nm + "'s Gift", gift_line + " Be given a skill by %s." % nm, icon, ev("follower.gift", 1, card), xp=20)
     add(fo + "sworn_" + card, fo + "gift_" + card, "Sworn to " + nm, sworn_line + " Raise %s's trust to Sworn." % nm, icon, ev("follower.sworn", 1, card), frame="challenge", xp=150)
 
+
+# 6.58.0: "Skills and Awakenings": one advancement for every skill the mod registers (fires from skill.SkillAcquire the first time a player really holds it), louder ones for the OP skills
+# (those also get a server-wide chat line, skill.OpSkills), and the Sharingan line of the Naruto world. Names come from the lang file, so a new skill is covered by re-running this generator.
+import json as _json, os as _os, re as _re
+_ROOT = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "..", "..")
+_LANG = _json.load(open(_os.path.join(_ROOT, "src/main/resources/assets/anime_multiverse/lang/en_us.json"), encoding="utf-8"))
+_SRC = open(_os.path.join(_ROOT, "src/main/java/com/newuniverse/nusmp/skill/NUSkills.java"), encoding="utf-8").read()
+sk = "skills/"
+add(sk + "first", "root", "Awakened", "\"A skill is a promise the world keeps for you.\" - the Great Sage. Acquire your first skill.", "minecraft:enchanted_book", ev("skill.acquired"), xp=10)
+SK_OP = {"shishou": "\"I am your sword, your teacher and your conscience. Do not waste any of them.\" - Shishou.",
+         "shinso_system": "\"Self-evolution is not a gift. It is a debt you repay with every fight.\" - the Shinso System.",
+         "system_lady": "\"Status window open. Welcome, wielder.\" - the System Lady.",
+         "unlimited_gacha": "\"One more pull. Just one more.\" - the Unlimited Gacha.",
+         "unlimited_gacha_ultimate": "\"There is no limit left to pull against.\" - the Unlimited Gacha, Ultimate.",
+         "mangekyo_sharingan": "\"Only those who have lost what they loved may see this.\" - Itachi."}
+SK_PARENT = {"mangekyo_sharingan": "learn_sharingan", "kamui": "learn_mangekyo_sharingan"}
+_ids = _re.findall(r'SKILLS\.register\("([a-z0-9_]+)"', _SRC)
+_skip = {"sharingan", "mangekyo_sharingan", "kamui"}
+_plain = []
+for _id in _ids:
+    if _id in _skip:
+        continue
+    nm = _LANG.get("anime_multiverse.skill." + _id) or _id.replace("_", " ").title()
+    if _id in SK_OP:
+        add(sk + "learn_" + _id, sk + "first", "Awakened: " + nm, SK_OP[_id] + " Acquire the skill " + nm + ".", "minecraft:nether_star", ev("skill.acquired", 1, _id), frame="challenge", xp=150)
+    else:
+        _plain.append((_id, nm))
+# the other skills fill extra tabs of at most 20 (the tab layout keeps every tab short): Skills II, III, ... each headed by a "Skill Shelf" advancement
+SK_CHUNK = 20
+for _n in range(0, len(_plain), SK_CHUNK):
+    _k = _n // SK_CHUNK
+    _head = sk + "shelf_%d" % (_k + 2)
+    add(_head, "root", "Skill Shelf " + ("I" * (_k + 2) if _k < 2 else str(_k + 2)), "\"Every skill is a page in the book of the world.\" - the Great Sage. Acquire any skill.", "minecraft:book", ev("skill.acquired"), xp=5)
+    for _id, nm in _plain[_n:_n + SK_CHUNK]:
+        add(sk + "learn_" + _id, _head, "Learned: " + nm, "Acquire the skill " + nm + ".", "minecraft:book", ev("skill.acquired", 1, _id), xp=10)
+SK_SHELVES = (len(_plain) + SK_CHUNK - 1) // SK_CHUNK
+# the Sharingan line (events: skill.SharinganSkill, MangekyoSkill, KamuiSkill, Amaterasu)
+add(sk + "learn_sharingan", sk + "first", "Learned: Sharingan", "\"This eye sees through everything.\" - Kakashi. Acquire the Sharingan.", "minecraft:ender_eye", ev("skill.acquired", 1, "sharingan"), frame="goal", xp=40)
+add(sk + "sharingan_eyes", sk + "learn_sharingan", "Open Your Eyes", "\"Sharingan!\" - Kakashi. Open your Sharingan eyes.", "minecraft:spider_eye", ev("sharingan.eyes"), xp=15)
+add(sk + "sharingan_tomoe_2", sk + "sharingan_eyes", "Two Tomoe", "\"The second tomoe turns, and your enemy's moves slow.\" - Kakashi. Grow the Sharingan to two tomoe.", "minecraft:redstone", ev("sharingan.tomoe", 1, "2"), xp=25)
+add(sk + "sharingan_tomoe_3", sk + "sharingan_tomoe_2", "Three Tomoe", "\"Now it is complete.\" - Kakashi. Master the Sharingan to three tomoe.", "minecraft:amethyst_shard", ev("sharingan.tomoe", 1, "3"), frame="goal", xp=60)
+add(sk + "sharingan_eye_taken", sk + "sharingan_tomoe_3", "Take Their Eyes", "\"An eye for an eye is only the beginning.\" - a Sharingan user. Kill a Kakashi or another Sharingan user with Take Their Eyes armed.", "minecraft:spider_eye", ev("sharingan.eye_taken"), frame="goal", xp=80)
+add(sk + "learn_mangekyo_sharingan", sk + "sharingan_tomoe_3", "Awakened: Mangekyo Sharingan", SK_OP["mangekyo_sharingan"] + " Evolve the Sharingan into the Mangekyo.", "minecraft:nether_star", ev("skill.acquired", 1, "mangekyo_sharingan"), frame="challenge", xp=150)
+add(sk + "mangekyo_phase", sk + "learn_mangekyo_sharingan", "Kamui: Phase", "\"Nothing can touch me now.\" - Obito. Phase out with the right eye.", "minecraft:ender_pearl", ev("mangekyo.phase"), xp=40)
+add(sk + "mangekyo_snipe", sk + "learn_mangekyo_sharingan", "Kamui: Snipe", "\"Across any distance, the eye reaches.\" - Kakashi. Strike a target with the left eye.", "minecraft:compass", ev("mangekyo.snipe"), xp=40)
+add(sk + "mangekyo_awaken", sk + "mangekyo_snipe", "Both Eyes Awake", "\"Two eyes, one will.\" - Madara. Awaken the second eye with a Phase 2 eye.", "minecraft:ender_eye", ev("mangekyo.awaken"), frame="goal", xp=100)
+add(sk + "learn_kamui", sk + "mangekyo_awaken", "Awakened: Kamui", "\"Welcome to my world.\" - Obito. Master the Mangekyo and become Kamui.", "minecraft:end_crystal", ev("skill.acquired", 1, "kamui"), frame="challenge", xp=200)
+add(sk + "susanoo", sk + "learn_kamui", "Susano'o", "\"A god of storms, made of chakra.\" - Itachi. Raise the Susano'o.", "minecraft:iron_chestplate", ev("kamui.susanoo"), frame="challenge", xp=200)
+add(sk + "amaterasu", sk + "learn_mangekyo_sharingan", "Amaterasu", "\"A black flame that burns until the target is ash.\" - Itachi. Light a target with Amaterasu.", "minecraft:campfire", ev("sharingan.amaterasu"), frame="goal", xp=80)
+
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)
 

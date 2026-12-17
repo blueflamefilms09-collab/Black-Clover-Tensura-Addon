@@ -283,6 +283,7 @@ public class KamuiSkill extends NUSkill {
 
     // ------------------------------------------------------------------ Susano'o
     private boolean susanoo(ServerPlayer p) {
+        SkillAcquire.once(p, "kamui.susanoo", null);
         p.getPersistentData().putLong(SUS_UNTIL, Long.MAX_VALUE / 2);      // 5.82.0: no timer: it stands until you lower it (press again) or run out of energy
         p.getPersistentData().putBoolean(SUS_SENT, true);
         p.invulnerableTime = Math.max(p.invulnerableTime, 30);              // the awakening's startup frames

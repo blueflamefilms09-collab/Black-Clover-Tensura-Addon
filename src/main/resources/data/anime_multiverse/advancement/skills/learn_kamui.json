@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/mangekyo_awaken",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_kamui.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_kamui.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_kamui": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "kamui"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_kamui"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

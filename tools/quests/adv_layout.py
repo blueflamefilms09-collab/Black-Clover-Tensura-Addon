@@ -43,6 +43,11 @@ TABS = [
      None, ["arcs/hage_village", "arc/root"]),
     ("tab/sagas_more", "Elf and DanMachi Sagas", "The Elf Reincarnation and DanMachi sagas and the characters in them.",
      None, ["arc/saga_elf_reincarnation", "arc/saga_danmachi"]),
+    ("tab/skills", "Skills and Awakenings", "Every skill you acquire, the awakenings the whole server hears about, and the Sharingan line of the Naruto world.",
+     "minecraft:enchanted_book", ["skills/first"]),
+    ("tab/skills_2", "Skills II", "The next shelf of skills: every one you acquire is written down here.", "minecraft:book", ["skills/shelf_2"]),
+    ("tab/skills_3", "Skills III", "The third shelf of skills.", "minecraft:book", ["skills/shelf_3"]),
+    ("tab/skills_4", "Skills IV", "The fourth shelf of skills.", "minecraft:book", ["skills/shelf_4"]),
 ]
 
 

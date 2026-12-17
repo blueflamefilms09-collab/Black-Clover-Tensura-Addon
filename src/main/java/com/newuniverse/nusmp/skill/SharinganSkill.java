@@ -66,6 +66,7 @@ public class SharinganSkill extends NUSkill {
         p.getPersistentData().putLong(UNTIL, Long.MAX_VALUE / 2);
         syncNow(p);
         p.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
+        SkillAcquire.once(p, "sharingan.eyes", null);
         p.displayClientMessage(Component.literal("Sharingan!").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
     }
 
@@ -82,7 +83,7 @@ public class SharinganSkill extends NUSkill {
 
     /** Shared by the whole line: the face sync, the sight while the eyes are open and the drain. */
     static void tickEyes(ManasSkillInstance i, LivingEntity e) {
-        if (NUConfig.SHARINGAN_TOMOE.get() && e instanceof ServerPlayer sp && sp.tickCount % 20 == 0) syncEyes(sp, i);
+        if (NUConfig.SHARINGAN_TOMOE.get() && e instanceof ServerPlayer sp && sp.tickCount % 20 == 0) { syncEyes(sp, i); int st = stage(i, sp); if (st >= 2) SkillAcquire.once(sp, "sharingan.tomoe", "2"); if (st >= 3) SkillAcquire.once(sp, "sharingan.tomoe", "3"); }
         if (e instanceof ServerPlayer tp && tp.tickCount % 20 == 0 && i.isToggled() && active(tp)) {   // 5.78.0: the toggled eyes keep their sight up
             tp.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, 400, 0, false, false));
             tp.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 60, 0, false, false));
@@ -238,6 +239,7 @@ public class SharinganSkill extends NUSkill {
             var d = k.getPersistentData();
             d.putInt(EYES, d.getInt(EYES) + 1);
             if (e.getEntity() instanceof com.newuniverse.nusmp.arc.kakashi.KakashiBoss b && b.phaseIdx() >= 1 || e.getEntity() instanceof ServerPlayer) d.putInt(EYES_P2, d.getInt(EYES_P2) + 1);
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(k, "sharingan.eye_taken");
             k.displayClientMessage(Component.literal("You take their eye (" + d.getInt(EYES) + " held).").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD), true);
         });
     }

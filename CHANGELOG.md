@@ -1,5 +1,17 @@
 # Changelog
 
+## 6.58.0: Skill advancements, OP skill announcements, Sharingan line
+
+- NEW: "skill.acquired" quest event (`skill/SkillAcquire`): the first time a player really holds a skill (checked a tick after ManasCore's unlock event, so vetoed unlocks do not count). One advancement per registered skill in four new tabs (Skills and Awakenings, Skills II-IV; generated from the registry and the lang names, so a new skill is covered by re-running `tools/quests/gen_advancements.py`).
+- NEW: server-wide chat line "<player> has awakened <skill>!" when a player first gets an OP skill: Shishou, Shinso System, System Lady, Unlimited Gacha (both stages), Mangekyo Sharingan (`skill/OpSkills.TABLE`: add one line to announce a future OP skill). Game rule `nusmpSkillAnnounce` (default on).
+- NEW: Sharingan line of 14 advancements (eyes, two and three tomoe, Take Their Eyes, Mangekyo, Kamui Phase / Snipe, both eyes, Kamui, Susano'o, Amaterasu) with new quest events `sharingan.eyes`, `sharingan.tomoe`, `sharingan.eye_taken`, `mangekyo.phase|snipe|awaken`, `sharingan.amaterasu`, `kamui.susanoo`.
+- NEW: `docs/owner/prompt_skill_balance_and_icons.md`, a ready prompt for another session to rebalance Summoner / Summoner of Beginnings, Nen, the Saiyan skills and redraw their icons.
+- KEPT: everything else; the Sharingan fix-up (balance) is NOT done, only the hooks and advancements.
+- ADMIN: `/skilltest grant|revoke <player> <skill>` triggers the same path; `nusmpSkillAnnounce` game rule; reset the "first time" memory by removing the `nusmp_skill_seen` list from the player's persistent data.
+- COST: one queued entry per unlock (cap 64), one hand-over per server tick, nothing while idle; chat line only once per player per skill; no packets of its own.
+- TESTS: OpSkillsTest (new), advancement data/layout/pack tests pass locally; AdvancementLayoutTest cap of tabs raised from 20 to 22 (the tab bar scrolls).
+- CAVEATS: not seen in a game; skills acquired before this version fire their advancement the first time the skill is unlocked again, not retroactively; Sharingan "fine tuning" (balance) still needs your list.
+
 ## 6.57.0: Lane ART-2 phase 5 merged (28 wearable follower armour items)
 
 - NEW (lane ART-2): the seven follower armour sets as 28 wearable items (cinder_regalia, frost_hunter, starweaver_vestments, bastion_plate, crimson_king, imperial_veil, fenrir_bindings; hood, chest, leggings, boots each), registered in `gachaarmour/GachaArmourItems`, worn as the approved 3D armour on players through `client/gachaarmour/GachaArmourClient`; Tensura armour engravings for the seven sets (`ArmorEngravings.SETS`); creative tab, lang, models and icons.

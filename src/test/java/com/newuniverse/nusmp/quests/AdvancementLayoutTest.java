@@ -23,7 +23,7 @@ import org.junit.jupiter.api.Test;
  */
 class AdvancementLayoutTest {
     private static final Path BASE = Path.of("src/main/resources/data/anime_multiverse/advancement");
-    static final int MAX_ROWS = 32, MAX_COLUMNS = 16, MAX_TABS = 20;
+    static final int MAX_ROWS = 32, MAX_COLUMNS = 16, MAX_TABS = 22;
 
     private static Map<String, JsonObject> load() throws IOException {
         Map<String, JsonObject> all = new HashMap<>();

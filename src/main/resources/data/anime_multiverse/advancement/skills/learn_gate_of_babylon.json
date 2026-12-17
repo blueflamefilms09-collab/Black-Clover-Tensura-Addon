@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_gate_of_babylon.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_gate_of_babylon.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_gate_of_babylon": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "gate_of_babylon"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_gate_of_babylon"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_shinso_system.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_shinso_system.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_shinso_system": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "shinso_system"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_shinso_system"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

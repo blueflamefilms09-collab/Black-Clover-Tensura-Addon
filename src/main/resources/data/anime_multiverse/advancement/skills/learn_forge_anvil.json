@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_5",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_forge_anvil.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_forge_anvil.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_forge_anvil": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "forge_anvil"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_forge_anvil"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

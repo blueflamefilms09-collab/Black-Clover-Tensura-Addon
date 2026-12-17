@@ -70,6 +70,7 @@ public class MangekyoSkill extends NUSkill {
             d.putInt(SharinganSkill.EYES_P2, d.getInt(SharinganSkill.EYES_P2) - 1);
             d.putInt(BITS, 3);
             try { SkillAPI.getSkillsFrom(p).learnSkill(NUSkills.KAMUI.get().createDefaultInstance(), Component.literal("Both eyes awake: the Mastered Mangekyo, Kamui, is yours.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD)); } catch (RuntimeException ignored) { }
+            SkillAcquire.once(p, "mangekyo.awaken", null);
             say(p, "Your other eye awakens.");
             return;
         }
@@ -85,6 +86,7 @@ public class MangekyoSkill extends NUSkill {
         if (m == 0) {
             p.getPersistentData().putLong(PHASE_UNTIL, p.serverLevel().getGameTime() + PHASE_TICKS);
             i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(PHASE_REST), cd);
+            SkillAcquire.once(p, "mangekyo.phase", null);
             say(p, "Kamui: you phase out.");
         } else {
             Vec3 a = p.getEyePosition(), dir = p.getLookAngle(), b = a.add(dir.scale(SNIPE_RANGE));
@@ -95,6 +97,7 @@ public class MangekyoSkill extends NUSkill {
             }
             if (best == null) { say(p, "Nothing in your sight."); return; }
             best.hurt(p.damageSources().playerAttack(p), (float) SNIPE_DAMAGE);
+            SkillAcquire.once(p, "mangekyo.snipe", null);
             i.setCoolDown(com.newuniverse.nusmp.NUSMP.ticksToSeconds(SNIPE_REST), cd);
             say(p, "Kamui: the space around them tears.");
         }

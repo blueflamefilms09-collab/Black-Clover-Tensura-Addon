@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_uchide_no_kozuchi.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_uchide_no_kozuchi.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_uchide_no_kozuchi": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "uchide_no_kozuchi"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_uchide_no_kozuchi"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}
