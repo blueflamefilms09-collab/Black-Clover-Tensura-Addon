@@ -86,6 +86,10 @@ public final class NUItems {
     public static final DeferredItem<RelicItem> SHROUD_OF_MARGINS = relic("shroud_of_margins", RelicItem.Kind.MARGINS, Rarity.EPIC);
     public static final DeferredItem<RelicItem> CIRCLET_OF_THOUGHT = relic("circlet_of_quickened_thought", RelicItem.Kind.QUICKENED, Rarity.EPIC);
     public static final DeferredItem<Item> GRIMOIRE_SUMMONS = ITEMS.register("grimoire_summons", () -> new com.newuniverse.nusmp.wizard.GrimoireSummonsItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));   // 1.6.0
+    // 6.76.0: the witch's skill scrolls (pack file 10): one per kind of skill; the shop rolls the skill when one is bought
+    public static final DeferredItem<Item> SKILL_SCROLL = ITEMS.register("skill_scroll", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.COMMON));
+    public static final DeferredItem<Item> SKILL_SCROLL_UNIQUE = ITEMS.register("skill_scroll_unique", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.RARE), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.UNIQUE));
+    public static final DeferredItem<Item> SKILL_SCROLL_ULTIMATE = ITEMS.register("skill_scroll_ultimate", () -> new com.newuniverse.nusmp.skillshop.SkillScrollItem(new Item.Properties().stacksTo(1).rarity(Rarity.EPIC).fireResistant(), com.newuniverse.nusmp.skillshop.SkillScrollItem.Kind.ULTIMATE));
     public static final DeferredItem<Item> MAGIC_STONE = ITEMS.register("magic_stone", () -> new com.newuniverse.nusmp.mana.MagicStoneItem(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));   // 1.5.0: negative mana
     public static final DeferredItem<Item> HEART_OF_WORDS = ITEMS.register("heart_of_words", () -> new Item(new Item.Properties().stacksTo(16).rarity(Rarity.EPIC).fireResistant()));
     public static final DeferredItem<RelicItem> GALE_FEATHER = relic("gale_feather", RelicItem.Kind.GALE_FEATHER, Rarity.EPIC);          // 0.100: Sylph's drop

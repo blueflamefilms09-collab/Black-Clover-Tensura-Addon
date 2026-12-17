@@ -22485,5 +22485,12 @@
   "anime_multiverse.summoner.creatures.vaelith": "Vaelith",
   "anime_multiverse.summoner.creatures.vespergriff": "Vespergriff",
   "anime_multiverse.summoner.creatures.veyra": "Veyra",
-  "anime_multiverse.summoner.creatures.zephyrine": "Zephyrine"
+  "anime_multiverse.summoner.creatures.zephyrine": "Zephyrine",
+  "item.anime_multiverse.skill_scroll": "Skill Scroll",
+  "item.anime_multiverse.skill_scroll_unique": "Unique Skill Scroll",
+  "item.anime_multiverse.skill_scroll_ultimate": "Ultimate Skill Scroll",
+  "anime_multiverse.skill_scroll.learned": "The scroll burns away and its skill is yours.",
+  "anime_multiverse.skill_scroll.blank": "Blank: it is filled when the witch sells it.",
+  "anime_multiverse.skill_scroll.holds": "Holds: %s",
+  "anime_multiverse.skill_scroll.use": "Right-click to learn the skill."
 }

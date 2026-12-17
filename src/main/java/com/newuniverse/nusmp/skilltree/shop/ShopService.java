@@ -195,6 +195,7 @@ public final class ShopService {
             ShopRules.Reply verdict = ShopRules.judgeBuy(facts);
             if (verdict != ShopRules.Reply.BOUGHT) return Result.of(verdict);
             ItemStack stack = ShopGoods.stack(offer);
+            if (!stack.isEmpty() && !com.newuniverse.nusmp.skillshop.SkillScrollItem.fill(stack, p)) return Result.of(ShopRules.Reply.FAILED);   // a skill scroll rolls its skill now; nothing left to sell this player = nothing charged
             if (stack.isEmpty()) return Result.of(ShopRules.Reply.FAILED);         // a book that cannot be made is never charged for
             ItemHandlerHelper.giveItemToPlayer(p, stack);                         // the item first: whatever goes wrong after this, the player is never out of gold AND out of the book
             MarketGold.take(p, price);

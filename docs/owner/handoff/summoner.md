@@ -127,3 +127,12 @@ NEW (all behind SERVER settings: summonerHellMode, summonerTensuraMagic, summone
 - Icons: the pack's new still and moving icons for both skills; the ones that were there are kept in `textures/skill/classic/v676/`.
 HONEST LIMITS: Tensura skills were chosen by the pack's author from Tensura's code and still need a test in a game each; the book's place in the hand was worked out on paper; the dragons' `fly` clip is not started (needs a flag for being in the air); the Ellie / Aurora Maid question from the pack ("the maid girl with spatial magic") is still the owner's to answer; the fusion "special moment" is a title and a sound, not a bespoke effect.
 COST: Hell Mode one attribute pair write once a second per Summoner; magic: one skill tick per tick per casting follower (at most 10 s, followers cast once per 100+ ticks); the book packet: one small packet to the viewers when it opens, closes or the viewers change, never per tick.
+
+## Chunk 5: skills in the shop (pack file 10)
+NEW: `skillshop/SkillPool` (pure, the pack's rules), `SkillScrollItem` and three scrolls `skill_scroll`, `skill_scroll_unique`, `skill_scroll_ultimate` (16x16 textures made with PIL), `data/anime_multiverse/skill_shop/rules.json`, three lines in the witch's `black_market/stock.json`, lang keys, `SkillPoolTest`.
+How it works: the witch sells a scroll; at purchase the SERVER rolls a skill of that kind the player does not own and may buy (`SkillPool.mayBuy`), writes it into the scroll, and if none is left the purchase fails and nothing is charged. Right-click re-checks, learns the skill, and uses the scroll up only if that worked. Every skill registered later is in by itself; add a skill's first form to `first_form` in rules.json to hide its upgrades.
+REPLACED: nothing (the Appraisal Ceremony text was never built). KEPT: the old shop and all stock lines.
+COST: nothing per tick; one registry pass per purchase or use.
+OWNER DECISIONS: prices (600k-900k / 2.5M-3.5M / 12M-20M gold), whether the witch may sell Unique and Ultimate skills at all (remove the two lines in stock.json to stop).
+Admin: the existing shop admin tools restock the witch; `/skilltest grant` works on any registered skill.
+CAVEATS: not run in Minecraft; the compile is checked by CI only.
