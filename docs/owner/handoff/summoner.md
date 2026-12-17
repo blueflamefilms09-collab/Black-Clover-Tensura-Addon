@@ -55,3 +55,12 @@ NEW (setting `summonerGodSteps`, server decides; cast with `/multiverse summoner
 NOT BUILT: Descent of Rion (needs a new boss-size creature with five parts: asks for its own model step), "foes cannot teleport out" of King's Territory, the awakened moves (All Awaken uses the special moves as stand-in), the half-blessings penalty of Phoenix (blessings come in 2d), crystal gain, buttons and the bar on screen.
 COST: one cast = at most 12 entity creations (Muster) or 24 field writes (All Awaken) or one write (Territory), then 60 s to 30 min wait. Territory check = one field read plus a squared distance per follower hit. No packets beyond chat/action-bar lines.
 CAVEATS: not seen in a game. Muster followers are real creatures with the pack's numbers, so 12 at once is a big army: lower `summonerMaxActive` or `summonerArmyPower` if the server cannot take it.
+
+## Step 2d: card blessings
+NEW (setting `summonerCardBlessings`, true)
+- `skill/rules/SummonerBlessingRules.java` (pure, `SummonerBlessingRulesTest`): which stats each card type gives (file 2), top values (health +150 %, attack +100 %, armour +20, speed +50 %, max magicules +60 %, magicule regeneration +100 %), points per rank (H 1 .. S 9, double with Growth), the saturating bonus (30 Rank A cards = 80 % of the top, as in the pack).
+- `skill/SummonerBlessings.java`: gives the player the bonus as transient attribute modifiers (max health, attack, armour, speed, Tensura MAX_MAGICULE and MAGICULE_REGENERATION_MULTIPLIER), refreshed every 100 ticks from the player tick, removed at once when the setting is off or the skill is gone. Admin/look: `/multiverse summoner blessings`.
+STAND-IN: there is no card book in the mod yet. For now a player "holds" one card per card type they have opened (the type's first rank; the Angel only for the Ultimate), so the blessing is small until the grimoire step adds the real book (`SummonerBlessings.cardsHeld` is the one method to change).
+NOT BUILT: Luck (Grass type's second stat, the pack gives no top value), Phoenix Pact's "half the blessings gone for 5 minutes", the 10..90 slot limit (comes with the book).
+COST: 6 attribute reads and at most 6 writes per Summoner player per 100 ticks; no packets; nothing saved.
+CAVEATS: not seen in a game; Tensura attribute modifier behaviour of MAX_MAGICULE and the regeneration multiplier is used the way the Saiyan code uses them, not tested here.

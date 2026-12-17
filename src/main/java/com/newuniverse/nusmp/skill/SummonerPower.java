@@ -256,6 +256,12 @@ public final class SummonerPower {
                             c.getSource().sendSuccess(() -> Component.literal("Spirit Power is now " + spirit(p)), true);
                             return 1;
                         }))))
+                .then(Commands.literal("blessings").executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    SummonerBlessings.refresh(p);
+                    c.getSource().sendSuccess(() -> SummonerBlessings.describe(p), false);
+                    return 1;
+                }))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2)).executes(c -> adminPower(c.getSource())));
     }
 

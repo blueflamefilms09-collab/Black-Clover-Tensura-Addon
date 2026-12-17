@@ -92,6 +92,8 @@ public final class SummonerSelfTests {
         if (com.newuniverse.nusmp.skill.rules.SummonerFightRules.pierceScale(0.5, 1.0) != 2.0 || com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(4) != 5000) return Result.fail("the God step numbers are off");
         for (var art : com.newuniverse.nusmp.skill.rules.SummonerArtRules.Art.values())
             if (com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(art.requiredStep()) < art.cost) return Result.fail("the bar of step " + art.requiredStep() + " cannot hold " + art.id);
+        for (var st : com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.Stat.values())
+            if (com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.bonus(st, 1.0e9) > st.cap + 1.0e-9) return Result.fail("a blessing passed its top value: " + st);
         int moves = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);
