@@ -1,0 +1,40 @@
+{
+ "id": "kiriha",
+ "plan": "insect",
+ "material": "fur",
+ "colors": {
+  "main": "#efe6f5",
+  "accent": "#9a5fd1",
+  "belly": "#ffffff",
+  "dark": "#4a2c6b",
+  "horn": "#3a2350",
+  "eye": "#ff6fb0",
+  "membrane": "#c79be8",
+  "glow": "#f2c4ff"
+ },
+ "options": {
+  "height": 18,
+  "abdomen": 10,
+  "length": 15,
+  "span": 36,
+  "stinger": false,
+  "feathery": true,
+  "ruff": true,
+  "reach": 10
+ },
+ "extras": [
+  {
+   "kind": "orbs",
+   "bone": "root",
+   "at": [
+    0,
+    30,
+    0
+   ],
+   "radius": 14,
+   "count": 6,
+   "size": 2.2,
+   "color": "glow"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "twinfang",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#f0f0f0",
+  "accent": "#20202a",
+  "belly": "#ffffff",
+  "dark": "#20202a",
+  "horn": "#f5f0e0",
+  "eye": "#8a5cff",
+  "glow": "#b48aff"
+ },
+ "options": {
+  "height": 20,
+  "length": 26,
+  "girth": 11,
+  "heads": 2,
+  "head": 8.5,
+  "neck": 8,
+  "neck_up": 0.7,
+  "tails": 2,
+  "tail": 22,
+  "tail_girth": 4,
+  "bushy": true,
+  "tail_up": 0.4,
+  "marks": "stripes",
+  "mane": true,
+  "socks": true
+ }
+}

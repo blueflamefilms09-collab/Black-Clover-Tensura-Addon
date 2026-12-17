@@ -1,0 +1,25 @@
+{
+ "id": "veyra",
+ "plan": "person",
+ "scale": 1.1,
+ "colors": {
+  "main": "#6d7486",
+  "cloth": "#6d7486",
+  "cape": "#59607a",
+  "accent": "#b9a36a",
+  "pants": "#3c4152",
+  "skin": "#cfc6c2",
+  "dark": "#23242e",
+  "glow": "#8ff0ff",
+  "eye": "#8ff0ff",
+  "hair": "#888888"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "none",
+  "hair": "none",
+  "hood": true,
+  "cape": true,
+  "weapon": "bow"
+ }
+}

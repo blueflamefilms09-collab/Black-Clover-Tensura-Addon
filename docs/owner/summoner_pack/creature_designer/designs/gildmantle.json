@@ -1,0 +1,72 @@
+{
+ "id": "gildmantle",
+ "plan": "fish",
+ "material": "scale",
+ "colors": {
+  "main": "#e8a32e",
+  "accent": "#fff2d0",
+  "belly": "#fff3dc",
+  "dark": "#8a3b1c",
+  "horn": "#fff2d0",
+  "eye": "#3ad0ff",
+  "glow": "#ffe27a"
+ },
+ "options": {
+  "height": 20,
+  "length": 58,
+  "width": 15,
+  "tall": 17,
+  "blunt": 0.62,
+  "fluke": 20,
+  "fin": 20,
+  "dorsal": 13,
+  "marks": "spots",
+  "eye": 2.6
+ },
+ "extras": [
+  {
+   "kind": "halo",
+   "bone": "head",
+   "at": [
+    0,
+    36,
+    -22
+   ],
+   "radius": 7,
+   "size": 2,
+   "color": "glow"
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    -4,
+    17,
+    -27
+   ],
+   "to": [
+    -10,
+    9,
+    -36
+   ],
+   "w": 1,
+   "d": 1
+  },
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    4,
+    17,
+    -27
+   ],
+   "to": [
+    10,
+    9,
+    -36
+   ],
+   "w": 1,
+   "d": 1
+  }
+ ]
+}

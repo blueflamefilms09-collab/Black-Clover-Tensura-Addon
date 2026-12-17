@@ -1,0 +1,30 @@
+{
+ "id": "mapo",
+ "plan": "plant",
+ "material": "cloth",
+ "colors": {
+  "main": "#5a2f7a",
+  "accent": "#8a5ab0",
+  "belly": "#7a4a9a",
+  "dark": "#1f1029",
+  "leaf": "#3f7a35",
+  "eye": "#e0b050"
+ },
+ "options": {
+  "height": 6,
+  "width": 14,
+  "tall": 24,
+  "leaves": 5,
+  "leaf": 8,
+  "face": 0.5,
+  "profile": [
+   0.75,
+   1,
+   1,
+   0.92,
+   0.8,
+   0.66,
+   0.5
+  ]
+ }
+}

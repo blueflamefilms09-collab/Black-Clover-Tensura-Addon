@@ -1,0 +1,62 @@
+{
+ "id": "skarn",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#4b4660",
+  "accent": "#8a5fd0",
+  "belly": "#5d5674",
+  "dark": "#2a2638",
+  "horn": "#b79af0",
+  "eye": "#e7b8ff",
+  "glow": "#c48bff"
+ },
+ "options": {
+  "hip": 18,
+  "width": 26,
+  "tall": 22,
+  "head": 9,
+  "arm": 9,
+  "leg": 9,
+  "helm": true,
+  "shield": 0,
+  "sword": 0
+ },
+ "extras": [
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    -8,
+    38,
+    6
+   ],
+   "count": 5,
+   "size": 3.4,
+   "color": "glow"
+  },
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    8,
+    38,
+    6
+   ],
+   "count": 5,
+   "size": 3.4,
+   "color": "glow"
+  },
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    0,
+    36,
+    8
+   ],
+   "count": 4,
+   "size": 2.6
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "id": "tsubame",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#24417f",
+  "accent": "#4a78c9",
+  "belly": "#f1ece1",
+  "dark": "#141c3d",
+  "horn": "#3a3540",
+  "eye": "#ffcf4a",
+  "throat": "#c9462f"
+ },
+ "options": {
+  "height": 11,
+  "girth": 8,
+  "length": 17,
+  "neck": 1.5,
+  "head": 6.5,
+  "beak": 3,
+  "span": 30,
+  "feather_length": 13,
+  "tail": 14,
+  "tail_feathers": 4,
+  "fork": 0.6
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    11,
+    -12.2
+   ],
+   "box": [
+    4.8,
+    2.2,
+    2
+   ],
+   "color": "throat",
+   "pattern": "feather"
+  }
+ ]
+}

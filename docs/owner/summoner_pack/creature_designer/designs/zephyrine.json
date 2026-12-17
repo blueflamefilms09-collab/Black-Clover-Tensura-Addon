@@ -1,0 +1,45 @@
+{
+ "id": "zephyrine",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#1f6f8f",
+  "accent": "#f2c84b",
+  "belly": "#bfe9e4",
+  "dark": "#153a6b",
+  "horn": "#e9b44a",
+  "eye": "#fff08a",
+  "glow": "#7ff4ff"
+ },
+ "options": {
+  "height": 20,
+  "girth": 11,
+  "length": 20,
+  "neck": 13,
+  "head": 6.5,
+  "beak": 4,
+  "span": 36,
+  "feathers": 11,
+  "feather_length": 17,
+  "tail": 40,
+  "tail_feathers": 11,
+  "tail_lift": 14,
+  "tail_color": "mixed",
+  "crest": 5
+ },
+ "extras": [
+  {
+   "kind": "orbs",
+   "bone": "tail",
+   "at": [
+    0,
+    30,
+    40
+   ],
+   "count": 6,
+   "size": 2.4,
+   "radius": 9,
+   "color": "glow"
+  }
+ ]
+}

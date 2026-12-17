@@ -1,0 +1,89 @@
+{
+ "id": "rook",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#e9e2d2",
+  "accent": "#c9a44a",
+  "belly": "#fff9ea",
+  "dark": "#b3a88e",
+  "horn": "#fff3d0",
+  "eye": "#ffcf4a",
+  "glow": "#ffd76a"
+ },
+ "options": {
+  "width": 24,
+  "tall": 20,
+  "hip": 14,
+  "head": 10,
+  "arm": 8,
+  "leg": 9,
+  "shield": 18
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -4.2,
+    45,
+    -6.2
+   ],
+   "box": [
+    2.6,
+    4,
+    2.6
+   ],
+   "color": "main",
+   "pattern": "stone"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -4.2,
+    45,
+    2.2
+   ],
+   "box": [
+    2.6,
+    4,
+    2.6
+   ],
+   "color": "main",
+   "pattern": "stone"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    4.2,
+    45,
+    -6.2
+   ],
+   "box": [
+    2.6,
+    4,
+    2.6
+   ],
+   "color": "main",
+   "pattern": "stone"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    4.2,
+    45,
+    2.2
+   ],
+   "box": [
+    2.6,
+    4,
+    2.6
+   ],
+   "color": "main",
+   "pattern": "stone"
+  }
+ ]
+}
