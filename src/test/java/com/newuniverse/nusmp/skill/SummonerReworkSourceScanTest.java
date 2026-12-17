@@ -41,7 +41,7 @@ class SummonerReworkSourceScanTest {
         String summons = read("skill/Summons.java");
         assertTrue(summons.contains("static int strengthen(") && summons.contains("static Mob merge("), "synthesis and strengthening live in Summons");
         String skill = read("skill/SummonerSkill.java");
-        assertTrue(skill.contains("SummonRules.allowed(Summons.owned(player).size(), max, want)"), "a card still goes through the cap");
+        assertTrue(skill.contains("SummonRules.allowed(Summons.cards(player).size(), max, want)"), "a card still goes through the cap");
         assertTrue(skill.contains("player.tickCount % 200 == 0") || skill.contains("now % 200 == 0"), "mastery from the toggles is a slow trickle");
     }
 

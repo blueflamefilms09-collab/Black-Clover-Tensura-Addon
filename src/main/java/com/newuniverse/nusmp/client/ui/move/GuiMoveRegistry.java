@@ -154,6 +154,7 @@ public final class GuiMoveRegistry {
         // ---------------- custom GUI classes that stay where they are, with the reason
         fixed("client/ui/move/GuiMove.java", "the framework itself: it moves the others");
         fixed("client/ui/move/GuiMoveScreen.java", "the edit tool, drawn in raw screen pixels");
+        fixed("client/summon/grimoire/GrimoireScreen.java", "the Summoner book: a full-screen book that scales to the window, so it is not moved");
         fixed("client/ui/GuiScale.java", "the GUI Size framework: its hooks wrap the other GUIs");
         fixed("client/shishou/system/SystemClient.java", "the System Lady screen and story overlay: a centred full-screen window and a cutscene, not a HUD element");
         fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");

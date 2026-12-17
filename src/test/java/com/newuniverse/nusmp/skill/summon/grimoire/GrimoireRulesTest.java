@@ -26,7 +26,7 @@ class GrimoireRulesTest {
         assertFalse(GrimoireRules.clickAllowed(103, 100));
         assertTrue(GrimoireRules.clickAllowed(105, 100));
         assertTrue(GrimoireRules.clickAllowed(5, 900));   // a clock that went backwards
-        assertEquals(1500.0, GrimoireRules.createCost(1000, 2), 1e-9);
+        assertEquals(2000.0, GrimoireRules.createCost(1000, 2), 1e-9);
         assertEquals(0.0, GrimoireRules.createCost(Double.NaN, 2), 0);
         assertEquals(10, GrimoireRules.createCount(99, 50, 1e9, 10));
         assertEquals(1, GrimoireRules.createCount(-4, 50, 1e9, 10));

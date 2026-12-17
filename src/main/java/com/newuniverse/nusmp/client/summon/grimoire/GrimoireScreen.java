@@ -49,7 +49,7 @@ public final class GrimoireScreen extends Screen {
     @Override public boolean isPauseScreen() { return false; }
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float pt) { g.fill(0, 0, width, height, 0x77000008); }
     @Override public void render(GuiGraphics g, int mx, int my, float pt) {
-        renderBackground(g, mx, my, pt); float s = scale();
+        super.render(g, mx, my, pt); float s = scale();
         g.pose().pushPose(); g.pose().translate(width / 2F, height / 2F, 0); g.pose().scale(s, s, 1); g.pose().translate(-GrimoireBook.W / 2F, -(GrimoireBook.H - GrimoireBook.HEAD) / 2F, 0);
         book.draw(new Pen(g), px(mx), py(my), (System.nanoTime() - born) / 5.0E7F, motion); g.pose().popPose();
     }

@@ -40,7 +40,7 @@ class SummonerCanonSourceScanTest {
         String summons = read("skill/Summons.java");
         assertTrue(summons.contains("addOrReplacePermanentModifier") && summons.contains("ResourceLocation.fromNamespaceAndPath(\"anime_multiverse\", \"summoner_strength_hp\")"), "the boosts are permanent modifiers built once");
         assertFalse(read("skill/SummonerSkill.java").contains("addFreshEntity"), "the skill class spawns nothing");
-        assertTrue(read("skill/SummonerSkill.java").contains("SummonRules.allowed(Summons.owned(player).size(), max, want)"), "cards still go through the cap");
+        assertTrue(read("skill/SummonerSkill.java").contains("SummonRules.allowed(Summons.cards(player).size(), max, want)"), "cards still go through the cap");
     }
 
     @Test
