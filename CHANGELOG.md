@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.82.0: Summoner grimoire + Goku forms merged
+
+NEW (merged from the SUMMONER lane): awakened moves for the summoned creatures (8 + Rocanel, Tsubame, Solarin, Merus, young hatch/sting, Descent of Rion, territory teleport block, Phoenix penalty) and the Grimoire screen with its server side, packets and card book.
+NEW (merged from the GOKU lane): remade Goku NPC looks for the forms you approved, Dragon Ball advancements, the 100 times (CC Goku, EP stays 100 million), client setting `saiyan.gokuNpcLook`.
+KEPT: everything else. Language files of both lanes merged by key (nothing dropped).
+NOT DONE: Sliding Kamehameha does not slide through a beam; Hakai has no 60 s call-again delay; the System Lady skin is approved but not wired; nothing was seen in a game. Details in each lane's `docs/owner/handoff` notes.
+
 ## 6.81.0: 30 new Gacha card designs, WORK IN PROGRESS tape, top-tier wills return after 3 days
 
 NEW: the 30 card designs you made (Hearthguard ... Grace of the First Dawn) are the card faces. These 30 cards cannot be summoned yet: they show their stats with a yellow/black "WORK IN PROGRESS" caution tape across the card, winning one tells you it does not summon anything yet, and `summon` refuses them (also the auto-resummon). Server config `gachaWipCards` (default true; false = they summon like the others). The tape is client-only drawing (2 fills + one text per card).

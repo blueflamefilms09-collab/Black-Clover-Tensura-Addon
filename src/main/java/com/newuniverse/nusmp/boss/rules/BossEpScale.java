@@ -51,18 +51,48 @@ public final class BossEpScale {
         return new double[] {top, n};
     }
 
-    /** Smart spawn: raises the new boss's base EP from the players of its dimension. Returns the EP written, or 0 when nothing changed. */
+    /** Smart spawn: raises the new boss's base EP from the players of its dimension, then (CC Goku, setting {@code ccGoku}) holds it at 90 % of Goku's Base EP. Returns the EP written, or 0 when nothing changed. */
     public static double applyAtSpawn(ServerLevel sl, LivingEntity boss, String characterId) {
-        if (!BossRulesConfig.epFromPlayers() || sl.isClientSide) return 0.0;
-        double[] r = readPlayers(sl);
-        double own = TensuraBridge.baseMaxEp(boss);
-        double want = base(own, r[0], (int) r[1], strictness(characterId), BossRulesConfig.epStrictness(), BossRulesConfig.epPerPlayer());
-        if (want <= own) return 0.0;
-        try {
-            io.github.manasmods.tensura.util.EnergyHelper.setBaseMaxEP(boss, want);
-            return want;
-        } catch (RuntimeException | LinkageError noTensuraData) {
-            return 0.0;                                                  // no Tensura data on this creature: left as it was
+        if (sl.isClientSide) return 0.0;
+        double own = TensuraBridge.baseMaxEp(boss), written = 0.0;
+        double[] r = BossRulesConfig.epFromPlayers() ? readPlayers(sl) : new double[] {0.0, 0.0};
+        if (BossRulesConfig.epFromPlayers()) {
+            double want = base(own, r[0], (int) r[1], strictness(characterId), BossRulesConfig.epStrictness(), BossRulesConfig.epPerPlayer());
+            if (want > own && write(boss, want)) { written = want; own = want; }
         }
+        double capped = limitUnderGoku(sl, boss, characterId, r[0]);            // CC Goku: no other boss stronger than 90 % of his Base EP
+        return capped > 0.0 ? capped : written;
+    }
+
+    private static boolean write(LivingEntity boss, double ep) {
+        try {
+            io.github.manasmods.tensura.util.EnergyHelper.setBaseMaxEP(boss, ep);
+            return true;
+        } catch (RuntimeException | LinkageError noTensuraData) {
+            return false;                                                    // no Tensura data on this creature: left as it was
+        }
+    }
+
+    /**
+     * CC Goku (docs/owner/goku_pack): every other boss stays at or under {@link CcGokuRules#OTHERS} of Goku's Base EP, worked out for the strongest player of the boss's dimension (also when no Goku
+     * stands), unless its id is on the owner's list {@code strongerThanGoku}. Only ever lowers a boss's EP; Goku himself and anything without Tensura EP data are left alone. Returns the EP written, or 0
+     * when nothing changed. Cost: at most {@link #MAX_READ} EP reads and one write; called at a spawn and by the boss sweep (every 100 ticks per live boss).
+     */
+    public static double limitUnderGoku(ServerLevel sl, LivingEntity boss, String characterId, double topPlayerEp) {
+        if (!com.newuniverse.nusmp.arc.goku.GokuBossConfig.ccGoku() || sl.isClientSide || boss instanceof com.newuniverse.nusmp.arc.goku.GokuBoss) return 0.0;
+        double own = TensuraBridge.baseMaxEp(boss);
+        if (!(own > 0.0) || !Double.isFinite(own)) return 0.0;
+        String id = characterId != null ? characterId : net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(boss.getType()).toString();
+        boolean may = com.newuniverse.nusmp.arc.goku.CcGokuRules.listed(com.newuniverse.nusmp.arc.goku.GokuBossConfig.strongerThanGoku(), id);
+        double gokuBase = com.newuniverse.nusmp.arc.goku.CcGokuRules.baseEp(topPlayerEp, com.newuniverse.nusmp.arc.goku.GokuBossConfig.ccBaseEp(), com.newuniverse.nusmp.arc.goku.GokuBossConfig.ccPlayerMultiplier());
+        double limited = com.newuniverse.nusmp.arc.goku.CcGokuRules.otherBossEp(own, gokuBase, may);
+        if (limited >= own - 1.0) return 0.0;
+        return write(boss, limited) ? limited : 0.0;
+    }
+
+    /** The same rule for a boss met in the world (a join, the sweep): reads the players of its level itself. */
+    public static double limitUnderGoku(LivingEntity boss) {
+        if (!(boss.level() instanceof ServerLevel sl) || !com.newuniverse.nusmp.arc.goku.GokuBossConfig.ccGoku() || boss instanceof com.newuniverse.nusmp.arc.goku.GokuBoss) return 0.0;
+        return limitUnderGoku(sl, boss, null, readPlayers(sl)[0]);
     }
 }

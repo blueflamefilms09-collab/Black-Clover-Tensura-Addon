@@ -35,7 +35,99 @@ public final class GokuBossSelfTests {
         SelfTests.register("goku.boss.truehit", GokuBossSelfTests::truehit);
         SelfTests.register("goku.boss.kifx", GokuBossSelfTests::kifx);
         SelfTests.register("goku.boss.melee40", GokuBossSelfTests::melee40);
+        SelfTests.register("goku.boss.cc", GokuBossSelfTests::cc);
+        SelfTests.register("goku.boss.ccmoves", GokuBossSelfTests::ccMoves);
+        SelfTests.register("goku.boss.ccbosses", GokuBossSelfTests::ccBosses);
         GokuOmegaSelfTests.register();                                  // keys gokuomega.* (Goku Omega)
+    }
+
+    /**
+     * CC Goku step 6: Goku is the strongest boss of the mod, for a player of 0, 1 million, 1 billion and 100 billion EP: every other boss entity type of the mod (the whole registry, not only the arc roster)
+     * is under 90 % of his Base EP and under his health and damage; the proof uses the same floors the boss uses. Fails if a boss that is not on {@code strongerThanGoku} reaches him. Pure arithmetic on stat lines, no entity.
+     */
+    private static SelfTests.Result ccBosses(MinecraftServer server) {
+        if (!GokuBossConfig.ccGoku()) return SelfTests.Result.ok("skipped: ccGoku is off");
+        List<String> bad = new ArrayList<>();
+        List<GokuOmegaMath.Sheet> types = GokuBossAudit.typeSheets();
+        List<GokuOmegaMath.Sheet> rivals = GokuOmega.rivals();
+        if (types.isEmpty()) bad.add("no boss entity type was found in the registry");
+        if (rivals.size() < types.size()) bad.add("the rivals list (" + rivals.size() + ") is shorter than the boss types (" + types.size() + ")");
+        GokuOmegaMath.Sheet goku = GokuOmega.sheet();
+        GokuBossMath.Params params = GokuBossConfig.params();
+        double[] floors = GokuOmega.floors();
+        for (double player : new double[] {0.0, 1.0e6, 1.0e9, 1.0e11}) {
+            double base = CcGokuRules.baseEp(player, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+            if (!(CcGokuRules.otherBossEp(1.0e30, base, false) < base)) bad.add("a boss may pass his EP at " + player);
+            if (!(base >= 2.0 * player)) bad.add("his Base EP is under double the player at " + player);
+            double curve = CcGokuRules.curve(base);
+            double hf = Math.min(GokuBossMath.MAX_HEALTH_FACTOR * 2.0, Math.max(GokuBossMath.healthFactorAt(curve, 1, params), floors[0]));
+            double df = Math.min(GokuBossMath.MAX_DAMAGE_FACTOR * 2.0, Math.max(GokuBossMath.damageFactorAt(curve, 1, params), floors[1]));
+            if (GokuOmegaMath.ehp(goku) * hf < GokuOmegaMath.MARGIN * GokuOmegaMath.rivalEhpCeiling(rivals) - 1e-6) bad.add("a boss out-lasts him at " + player + " EP (his health factor " + Math.round(hf * 100) / 100.0 + ")");
+            if (GokuOmegaMath.dps(goku) * df < GokuOmegaMath.MARGIN * GokuOmegaMath.rivalDpsCeiling(rivals) - 1e-6) bad.add("a boss out-hits him at " + player + " EP (his damage factor " + Math.round(df * 100) / 100.0 + ")");
+        }
+        StringBuilder ids = new StringBuilder();
+        for (GokuOmegaMath.Sheet t : types) ids.append(ids.length() > 0 ? "," : "").append(t.id());
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku is above all " + rivals.size() + " other bosses at 0, 1 million, 1 billion and 100 billion EP (entity types read: " + ids + ")")
+                : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(4, bad.size()))));
+    }
+
+    /** CC Goku step 5: the new attacks are in his book with a warning each, the table matches them, and the instant ones fire against a test foe without leaving state behind. */
+    private static SelfTests.Result ccMoves(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        int built = 0;
+        for (var m : GokuMoves.build()) {
+            var row = CcGokuMoveTable.row(m.id());
+            if (row == null) continue;
+            built++;
+            if (!row.isNew()) continue;                                      // the old eight keep their own cooldowns
+            if (m.cooldownTicks() != row.waitTicks()) bad.add(m.id() + " cooldown " + m.cooldownTicks() + " != table " + row.waitTicks());
+            if (m.tell() == null) bad.add(m.id() + " has no warning");
+        }
+        for (String id : CcGokuMoves.IMPLEMENTED) if (CcGokuMoveTable.row(id) == null || GokuMoves.build().stream().noneMatch(m -> m.id().equals(id))) bad.add(id + " is not in the book");
+        ServerLevel level = server.overworld();
+        BlockPos at = level.getSharedSpawnPos();
+        String report = "data only";
+        if (level.hasChunkAt(at) && GokuBossConfig.enabled() && GokuBoss.liveCount() < GokuBossConfig.globalCap()) {
+            GokuBoss boss = null;
+            LivingEntity foe = null;
+            try {
+                Vec3 where = Vec3.atBottomCenterOf(at.above(2)).add(0, 0, 8);
+                ArcSpawner.Result r = ArcSpawner.summon(level, GokuBoss.CHARACTER, where, 0f, List.of(), true);
+                if (r.outcome() == ArcSpawner.Outcome.SPAWNED && r.boss() instanceof GokuBoss g) {
+                    boss = g;
+                    foe = ArtTestFoe.make(level, where.add(5, 0, 0), g.getEyePosition());
+                    if (foe != null && g.foesAround(foe.position(), 3.0).contains(foe)) {
+                        report = CcGokuMoves.testAll(g, foe);
+                        if (report.contains("no warning") || report.contains("state left") || report.contains("too many")) bad.add(report);
+                    }
+                }
+            } finally {
+                if (foe != null) foe.discard();
+                if (boss != null) boss.discard();
+            }
+        }
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku attacks: " + built + " in the book, warnings and cooldowns match the table (" + report + ")")
+                : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(4, bad.size()))));
+    }
+
+    /** CC Goku step 1: the rules and the settings are in place and agree (no entity, no packet). */
+    private static SelfTests.Result cc(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        if (CcGokuRules.FORMS.size() != 14) bad.add("the CC ladder has " + CcGokuRules.FORMS.size() + " forms");
+        double b = CcGokuRules.baseEp(0.0, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+        if (b < GokuBossConfig.ccBaseEp() - 1.0) bad.add("Base EP " + b + " is under ccBaseEp");
+        double strong = CcGokuRules.baseEp(5.0e12, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+        if (strong < 5.0e12 * 2.0 * GokuBossConfig.ccPlayerMultiplier() / 2.0 - 1.0) bad.add("he does not grow with a 5 trillion EP player: " + strong);
+        for (int i = 0; i < GokuLadder.size(); i++) if (!CcGokuRules.FORMS.get(CcGokuRules.fromOldIndex(i)).id().equals(GokuLadder.step(i).id())) bad.add("old form " + i + " does not convert");
+        if (CcGokuRules.targetHealth(b, CcGokuRules.RIVAL_HEALTH, 0.0, GokuBossConfig.ccStrength()) < CcGokuRules.RIVAL_HEALTH * GokuBossConfig.ccStrength() - 1.0) bad.add("the target health is under ccStrength x the strongest rival");
+        if (CcGokuRules.targetAttack(b, 0, 1.0, 0.0, GokuBossConfig.ccStrength()) < CcGokuRules.RIVAL_ATTACK * GokuBossConfig.ccStrength() - 1.0) bad.add("the target attack is under ccStrength x the strongest rival");
+        double cap = GokuEpCap.tensuraCap();
+        if (cap < 0.0 || Double.isNaN(cap)) bad.add("Tensura cap reads " + cap);
+        if (cap > 0.0 && CcGokuRules.written(CcGokuRules.trueEp(1.0e8, CcGokuRules.FORMS.size() - 1, cap, GokuBossConfig.ccCapMargin()), cap) > cap) bad.add("the written EP passes Tensura's cap");
+        if (cap > 0.0 && CcGokuRules.trueEp(1.0e8, CcGokuRules.FORMS.size() - 1, cap, 0.10) <= cap) bad.add("the last form does not stand above Tensura's cap " + cap);
+        if (CcGokuRules.listed(GokuBossConfig.strongerThanGoku(), "anime_multiverse:goku_boss") && GokuBossConfig.strongerThanGoku().isBlank()) bad.add("the lore list reads wrong");
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku: 14 forms, EP rule (base " + String.format(java.util.Locale.ROOT, "%.3g", b) + "), old-save conversion and settings are in place (ccGoku=" + GokuBossConfig.ccGoku() + ", Tensura base EP cap " + String.format(java.util.Locale.ROOT, "%.3g", cap) + ")")
+                : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(5, bad.size()))));
     }
 
     private static SelfTests.Result data(MinecraftServer server) {
@@ -138,7 +230,7 @@ public final class GokuBossSelfTests {
             if (r.outcome() != ArcSpawner.Outcome.SPAWNED || !(r.boss() instanceof GokuBoss g)) return SelfTests.Result.fail("summoning gave " + r.outcome());
             boss = g;
             g.scanNow();
-            int before = g.formIdx();
+            int before = g.rank();
             g.setHealth(0f);
             g.die(g.damageSources().generic());
             float floor = GokuLadder.floorHp(g.getMaxHealth(), GokuBossConfig.formFloor());                  // 4.102.0: held at the floor (1% by default), not at 1 health
@@ -146,13 +238,13 @@ public final class GokuBossSelfTests {
             if (!g.barBreakForTest() || !g.windingUp()) return SelfTests.Result.fail("the power-up did not start");
             if (g.hurt(g.damageSources().generic(), 50f)) return SelfTests.Result.fail("he could be hurt while powering up");
             g.finishChangeForTest();
-            if (g.formIdx() < before + 1 || g.formIdx() > before + 1 + GokuBossConfig.maxFormSkip()) return SelfTests.Result.fail("the next form did not take hold (" + g.formIdx() + ")");
+            if (g.rank() < before + 1 || g.rank() > before + 1 + GokuBossConfig.maxFormSkip()) return SelfTests.Result.fail("the next form did not take hold (" + g.formIdx() + ", place " + g.rank() + ")");
             g.setHealth(g.getMaxHealth());                                                                  // 4.102.0: a hit far above his bar stops AT the floor and starts the next change
-            if (g.formIdx() < g.omegaTopForTest()) {
-                int now = g.formIdx();
+            if (g.rank() < g.topRank()) {
+                int now = g.rank();
                 if (g.hurt(g.damageSources().generic(), g.getMaxHealth() * 3f)) {
                     if (!g.isAlive() || g.getHealth() < floor - 0.5f) return SelfTests.Result.fail("a heavy hit took him below the floor: " + g.getHealth());
-                    if (!g.barBreakForTest() || g.formIdx() != now) return SelfTests.Result.fail("the heavy hit did not start the change at the floor");
+                    if (!g.barBreakForTest() || g.rank() != now) return SelfTests.Result.fail("the heavy hit did not start the change at the floor");
                     g.finishChangeForTest();
                 }
             }
@@ -217,6 +309,13 @@ public final class GokuBossSelfTests {
             List<String> bad = new ArrayList<>();
             // the three are in his move list
             for (String id : new String[]{GokuArts.CAGE, GokuArts.FLARE, GokuArts.DISC}) if (g.moveIndex(id) < 0) bad.add(id + " is not in his move list");
+            // Kienzan Boomerang first (4.x: the cage's blows can finish a small test foe, and a dead foe cannot be hit by the disc), along the line to the foe
+            Vec3 o = g.position().add(0, 1.1, 0);
+            Vec3 dir = foe.position().subtract(g.position()).multiply(1, 0, 1).normalize();
+            foe.invulnerableTime = 0;
+            int disc = GokuArts.discForTest(g, o, dir, 12.0);
+            if (disc < 1) bad.add("the Kienzan Boomerang hit nothing (" + disc + ")");
+            foe.setHealth(foe.getMaxHealth());
             // Solar Flare: the foe looks at him, so it is blinded
             int blinded = GokuArts.flareFire(g);
             boolean sees = foe.hasLineOfSight(g);
@@ -227,12 +326,6 @@ public final class GokuBossSelfTests {
             int cage = GokuArts.cageForTest(g, foe);
             if (cage < 1) bad.add("the Zanzoken Cage hit nothing (" + cage + ")");
             if (GokuArts.centreKept(g)) bad.add("the cage keeps its centre after firing");
-            // Kienzan Boomerang along the line to the foe
-            Vec3 o = g.position().add(0, 1.1, 0);
-            Vec3 dir = foe.position().subtract(g.position()).multiply(1, 0, 1).normalize();
-            foe.invulnerableTime = 0;
-            int disc = GokuArts.discForTest(g, o, dir, 12.0);
-            if (disc < 1) bad.add("the Kienzan Boomerang hit nothing (" + disc + ")");
             if (foe.getHealth() >= foe.getMaxHealth()) bad.add("the foe lost no health");
             // his own voice: the first line of the fight is said once and then rests (the chat text always goes out; a registered line is also sent as a sound)
             if (!BossSpeech.say(g, BossLines.GOKU, "intro")) bad.add("his intro line was not said");

@@ -14,7 +14,9 @@ public final class GsLooks {
     public static final String GOKU_BOSS = "goku_boss", SINBAD_BOSS = "sinbad_boss";
 
     /** The look id of each GokuLadder step (Base, SSJ, SSJ2, SSJ3, God, Blue, Blue Kaio-ken, UI Sign, Perfected UI, True UI). */
-    public static final List<String> GOKU = List.of("gs_goku_base", "gs_goku_ssj", "gs_goku_ssj2", "gs_goku_ssj3", "gs_goku_god", "gs_goku_blue", "gs_goku_blue", "gs_goku_ui_sign", "gs_goku_mui", "gs_goku_mui");
+    public static final List<String> GOKU = List.of("gs_goku_base", "gs_goku_ssj", "gs_goku_ssj2", "gs_goku_ssj3", "gs_goku_god", "gs_goku_blue", "gs_goku_blue", "gs_goku_ui_sign", "gs_goku_mui", "gs_goku_mui",
+            // CC Goku (appended): 10 Mastered UI, 11 Kaio-ken (Base skin), 12 Blue Kaio-ken x20 (Blue skin), 13 Blue with Universe Tree Power (Blue skin); their auras are set in GsBodies
+            "gs_goku_mui", "gs_goku_base", "gs_goku_blue", "gs_goku_blue");
 
     /** The look id of each synced equip number: 0 none, then Baal, Valefor, Zepar, Focalor, Vepar, Crocell, Furfur (the SinbadDjinn order). */
     public static final List<String> SINBAD = List.of("gs_sinbad_base", "gs_sinbad_baal", "gs_sinbad_valefor", "gs_sinbad_zepar", "gs_sinbad_focalor", "gs_sinbad_vepar", "gs_sinbad_crocell", "gs_sinbad_furfur");
@@ -24,6 +26,12 @@ public final class GsLooks {
 
     /** The Goku step that adds the Kaio-ken red over the Blue look. */
     public static final int GOKU_KAIOKEN_STEP = 6;
+
+    /** The remade Goku NPC look (Base form only, client setting saiyan.gokuNpcLook). */
+    public static final String GOKU_NPC = "gs_goku_npc";
+
+    /** The look of a CC Goku form made with the NPC skin guide (every form: skin plus 3D hair wedges); the id is built from the ladder step's form id. Used when the client setting saiyan.gokuNpcLook is on. */
+    public static String gokuCc(int step) { return "gs_goku_cc_" + com.newuniverse.nusmp.arc.goku.GokuLadder.stepAny(step).id(); }
 
     public static String goku(int step) { return GOKU.get(Math.max(0, Math.min(GOKU.size() - 1, step))); }
 

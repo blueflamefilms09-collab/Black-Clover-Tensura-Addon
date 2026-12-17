@@ -100,17 +100,27 @@ public final class GokuBossMath {
 
     /** His health factor: preset x setting x (1 + epWeight x (curve - 1)) x players, kept between {@link #MIN_FACTOR} and {@link #MAX_HEALTH_FACTOR}. */
     public static double healthFactor(Reading r, int players, Params p) {
-        double curve = epCurve(r.ep(), p.epCap());
-        double f = p.preset().health() * clampPos(p.healthMultiplier(), 1.0) * (1.0 + Math.min(5.0, pos(p.epWeight())) * (curve - 1.0))
+        return healthFactorAt(epCurve(r.ep(), p.epCap()), players, p);
+    }
+
+    /** {@link #healthFactor} for a curve value worked out elsewhere (CC Goku: {@code CcGokuRules.curve(baseEp)}, which never stops growing). */
+    public static double healthFactorAt(double curve, int players, Params p) {
+        double c = Double.isNaN(curve) || Double.isInfinite(curve) ? 1.0 : Math.max(1.0, curve);
+        double f = p.preset().health() * clampPos(p.healthMultiplier(), 1.0) * (1.0 + Math.min(5.0, pos(p.epWeight())) * (c - 1.0))
                 * playerFactor(countedPlayers(players, p.playerCap()), p.perPlayerBonus());
         return Math.max(MIN_FACTOR, Math.min(MAX_HEALTH_FACTOR, f));
     }
 
     /** His damage factor: preset x setting x (1 + {@link #DAMAGE_EP_SHARE} x epWeight x (curve - 1)) x (1 + share of the player bonus), between {@link #MIN_FACTOR} and {@link #MAX_DAMAGE_FACTOR}. */
     public static double damageFactor(Reading r, int players, Params p) {
-        double curve = epCurve(r.ep(), p.epCap());
+        return damageFactorAt(epCurve(r.ep(), p.epCap()), players, p);
+    }
+
+    /** {@link #damageFactor} for a curve value worked out elsewhere (CC Goku). */
+    public static double damageFactorAt(double curve, int players, Params p) {
+        double c = Double.isNaN(curve) || Double.isInfinite(curve) ? 1.0 : Math.max(1.0, curve);
         double pf = 1.0 + DAMAGE_PLAYER_SHARE * (playerFactor(countedPlayers(players, p.playerCap()), p.perPlayerBonus()) - 1.0);
-        double f = p.preset().damage() * clampPos(p.damageMultiplier(), 1.0) * (1.0 + DAMAGE_EP_SHARE * Math.min(5.0, pos(p.epWeight())) * (curve - 1.0)) * pf;
+        double f = p.preset().damage() * clampPos(p.damageMultiplier(), 1.0) * (1.0 + DAMAGE_EP_SHARE * Math.min(5.0, pos(p.epWeight())) * (c - 1.0)) * pf;
         return Math.max(MIN_FACTOR, Math.min(MAX_DAMAGE_FACTOR, f));
     }
 

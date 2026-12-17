@@ -17,8 +17,8 @@ public final class SaiyanLookClientConfig {
     private SaiyanLookClientConfig() {}
 
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue LOOKS, ARMOUR, CHARGE_UP, FULL_DETAIL, CHARGE_ANIM, HAIR, TAIL3D, MONKEY_TAIL, TAIL_WRAP, TAIL_ALL_FORMS, STRAND_HAIR, SAIYAN_SPIKES, FLOWING_HAIR, AURA_SHELL;
-    private static volatile boolean looks = true, armour = true, chargeUp = true, full = true, chargeAnim = true, hair = true, tail3d = true, monkeyTail = true, tailWrap = false, tailAllForms = false, strandHair = true, auraShell = true;
+    public static final ModConfigSpec.BooleanValue LOOKS, ARMOUR, CHARGE_UP, FULL_DETAIL, CHARGE_ANIM, HAIR, TAIL3D, MONKEY_TAIL, TAIL_WRAP, TAIL_ALL_FORMS, STRAND_HAIR, GOKU_NPC_LOOK, SAIYAN_SPIKES, FLOWING_HAIR, AURA_SHELL;
+    private static volatile boolean looks = true, armour = true, chargeUp = true, full = true, chargeAnim = true, hair = true, tail3d = true, monkeyTail = true, tailWrap = false, tailAllForms = false, strandHair = true, auraShell = true, gokuNpcLook = true;
     /** saiyan.classicVfx (default false): mirrored into the pure switch {@code KiVfx.classic()} the Ki layer reads. */
     public static final ModConfigSpec.BooleanValue CLASSIC_VFX, KI_BLAST2;
     /** saiyan.autoArmour (default false): a form draws the cosmetic battle armour by itself (the old look). false: the armour is the craftable Saiyan alloy set, worn from the inventory. */
@@ -48,6 +48,8 @@ public final class SaiyanLookClientConfig {
                 .define("tailWrap", false);
         TAIL_ALL_FORMS = b.comment("true: every transformed Saiyan form wears the monkey tail, not only the Super Saiyan 4 forms. Default false. Looks only.")
                 .define("tailAllForms", false);
+        GOKU_NPC_LOOK = b.comment("true (default): the Goku boss wears the remade Goku NPC look in every one of his 14 forms (npc_skin_guide skin, approved Saiyan hair as 3D wedges). false: the older looks. Looks only.")
+                .define("gokuNpcLook", true);
         STRAND_HAIR = b.comment("true (default, 5.9.0): the Saiyan hair is built from strands, each a chain of tapered cubes that bend and sway one after the other (the head part carries it). false: the older fixed Blender mesh hair. Needs saiyan.hair. Looks only.")
                 .define("strandHair", true);
         SAIYAN_SPIKES = b.comment("true (default, 6.43.0): the Saiyan hair is the approved wedge shape (a few wide overlapping spikes). false: the 5.9.0 thin strands. Looks only.")
@@ -78,6 +80,8 @@ public final class SaiyanLookClientConfig {
     public static boolean tailWrap() { return tailWrap; }
     public static boolean tailAllForms() { return tailAllForms; }
     public static boolean strandHair() { return strandHair; }
+
+    public static boolean gokuNpcLook() { return gokuNpcLook; }
     public static boolean flowingHair() { return flowingHair; }
     private static volatile boolean flowingHair = true;
     public static boolean auraShell() { return auraShell; }
@@ -94,7 +98,7 @@ public final class SaiyanLookClientConfig {
     private static void apply() {
         try {
             looks = LOOKS.get(); armour = ARMOUR.get(); chargeUp = CHARGE_UP.get(); full = FULL_DETAIL.get(); chargeAnim = CHARGE_ANIM.get(); hair = HAIR.get(); tail3d = TAIL3D.get();
-            monkeyTail = MONKEY_TAIL.get(); tailWrap = TAIL_WRAP.get(); tailAllForms = TAIL_ALL_FORMS.get(); strandHair = STRAND_HAIR.get(); auraShell = AURA_SHELL.get();
+            monkeyTail = MONKEY_TAIL.get(); tailWrap = TAIL_WRAP.get(); tailAllForms = TAIL_ALL_FORMS.get(); strandHair = STRAND_HAIR.get(); gokuNpcLook = GOKU_NPC_LOOK.get(); auraShell = AURA_SHELL.get();
             com.newuniverse.nusmp.vfx.client.layer.KiVfx.setClassic(CLASSIC_VFX.get());
             autoArmour = AUTO_ARMOUR.get();
             flowingHair = FLOWING_HAIR.get();

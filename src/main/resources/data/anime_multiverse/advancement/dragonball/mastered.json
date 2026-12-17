@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/universe_tree",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.mastered.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.mastered.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_goku_cc_form_mastered_ultra_instinct": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "goku.cc.form",
+        "arg": "mastered_ultra_instinct"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_goku_cc_form_mastered_ultra_instinct"
+    ]
+  ],
+  "rewards": {
+    "experience": 150
+  }
+}

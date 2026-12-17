@@ -414,6 +414,201 @@
      "glow": false
     }
    ]
+  },
+  "gs_goku_npc": {
+   "skin": "gs_goku_npc",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_npc_hair",
+     "texture": "pmx_goku_npc_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_base": {
+   "skin": "gs_goku_cc_base",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_base_hair",
+     "texture": "pmx_goku_cc_base_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_kaioken": {
+   "skin": "gs_goku_cc_kaioken",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_kaioken_hair",
+     "texture": "pmx_goku_cc_kaioken_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan": {
+   "skin": "gs_goku_cc_super_saiyan",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_hair",
+     "texture": "pmx_goku_cc_super_saiyan_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_2": {
+   "skin": "gs_goku_cc_super_saiyan_2",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_2_hair",
+     "texture": "pmx_goku_cc_super_saiyan_2_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_3": {
+   "skin": "gs_goku_cc_super_saiyan_3",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_3_hair",
+     "texture": "pmx_goku_cc_super_saiyan_3_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_god": {
+   "skin": "gs_goku_cc_super_saiyan_god",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_god_hair",
+     "texture": "pmx_goku_cc_super_saiyan_god_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_blue": {
+   "skin": "gs_goku_cc_super_saiyan_blue",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_blue_hair",
+     "texture": "pmx_goku_cc_super_saiyan_blue_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_blue_kaioken": {
+   "skin": "gs_goku_cc_super_saiyan_blue_kaioken",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_blue_kaioken_hair",
+     "texture": "pmx_goku_cc_super_saiyan_blue_kaioken_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_blue_kaioken_20": {
+   "skin": "gs_goku_cc_super_saiyan_blue_kaioken_20",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_blue_kaioken_20_hair",
+     "texture": "pmx_goku_cc_super_saiyan_blue_kaioken_20_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_super_saiyan_blue_universe_tree": {
+   "skin": "gs_goku_cc_super_saiyan_blue_universe_tree",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_super_saiyan_blue_universe_tree_hair",
+     "texture": "pmx_goku_cc_super_saiyan_blue_universe_tree_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_ultra_instinct_sign": {
+   "skin": "gs_goku_cc_ultra_instinct_sign",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_ultra_instinct_sign_hair",
+     "texture": "pmx_goku_cc_ultra_instinct_sign_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_perfected_ultra_instinct": {
+   "skin": "gs_goku_cc_perfected_ultra_instinct",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_perfected_ultra_instinct_hair",
+     "texture": "pmx_goku_cc_perfected_ultra_instinct_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_true_ultra_instinct": {
+   "skin": "gs_goku_cc_true_ultra_instinct",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_true_ultra_instinct_hair",
+     "texture": "pmx_goku_cc_true_ultra_instinct_hair",
+     "glow": false
+    }
+   ]
+  },
+  "gs_goku_cc_mastered_ultra_instinct": {
+   "skin": "gs_goku_cc_mastered_ultra_instinct",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_cc_mastered_ultra_instinct_hair",
+     "texture": "pmx_goku_cc_mastered_ultra_instinct_hair",
+     "glow": false
+    }
+   ]
   }
  }
 }
