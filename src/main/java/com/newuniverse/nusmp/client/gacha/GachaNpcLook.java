@@ -12,8 +12,9 @@ import java.util.Set;
 public final class GachaNpcLook {
     private GachaNpcLook() {}
 
-    private static final Set<String> IDS = Set.of("ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir");
-    private static final Set<String> SLIM = Set.of("ember_archmage", "hollow_star", "veil_empress");
+    private static final Set<String> IDS = Set.of("ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir",
+            "stonehide", "cinder_sage", "gale_lancer", "aurora_maid", "void_fletcher", "war_doll", "clockwork", "dawnbreaker");
+    private static final Set<String> SLIM = Set.of("ember_archmage", "hollow_star", "veil_empress", "gale_lancer", "aurora_maid", "void_fletcher", "war_doll");
     private static volatile boolean on = true, armourOn = true;
 
     public static void setOn(boolean v) { on = v; }

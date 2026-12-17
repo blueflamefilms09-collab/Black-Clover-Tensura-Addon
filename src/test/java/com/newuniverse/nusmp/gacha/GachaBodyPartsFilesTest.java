@@ -39,7 +39,7 @@ class GachaBodyPartsFilesTest {
 
     @Test
     void armourFilesAreValidAndBounded() throws IOException {
-        for (String id : new String[]{"ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir"}) {
+        for (String id : new String[]{"ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir", "stonehide", "cinder_sage", "gale_lancer", "aurora_maid", "void_fletcher", "war_doll", "clockwork", "dawnbreaker"}) {
             File g = new File(RES + "gacha_armour/" + id + ".geo.json");
             assertTrue(g.isFile(), "missing " + g);
             try (var r = new FileReader(g)) {

@@ -1,5 +1,15 @@
 # Changelog
 
+## 6.56.0: Eight NPC armours worn by their followers (art lane 1)
+
+- NEW: Rubble Harness (Stonehide Brute), Ashen Cantor's Vestments (Cinder Sage), Zephyr Leaf-Mail (Gale Lancer), Aurora Maid Livery (Aurora Maid), Eclipse Ranger Kit (Void Fletcher), Seraph Porcelain Plate (War Doll), Brass Horologist Plate (Clockwork), Sunforged Mail (Dawnbreaker). Each follower is drawn on the vanilla player model with ART-1's approved base skin (64x64; slim arms for Gale Lancer, Aurora Maid, Void Fletcher, War Doll) and its armour (geo + 128x128 texture) on top, through the same path as the seven UR / SUR followers.
+- REPLACED (behind the switch): for these eight followers the player-model look replaces their old big cube model while `visual.gachaNpcSkins` is on (default). Switch it off (client flat-props config) and the old models come back exactly as before. The armour alone is switched by `gachaNpcArmour`.
+- KEPT: the old cube models, all other followers, weapons.
+- ADMIN: summon a follower (existing gacha admin tools) and toggle the two client switches.
+- COST: client only; at most 16-29 cubes per armoured follower, baked once, no packets, no server work.
+- TESTS: GachaBodyPartsFilesTest extended to the eight armours (cube cap 40, 128x128 textures).
+- CAVEATS: not seen in a game; hair/head 3D parts of the base skins not wired (flat skin only); not worn by players (no items), no recipes, drops or advancements.
+
 ## 6.55.0: Ten NPC weapons wired (art lane 1)
 
 - NEW (10 weapons, all from the NPC art lane): Cairnbreaker Maul, Monolith Shield (Stonehide); Cantor's Cinderstaff (Cinder Sage); Zephyr's Sigh spear (Gale Lancer); Aurora Tonic Tray, Aurora Lantern (Aurora Maid); Nightfall's Reach bow (Void Fletcher); Seraph Wing Halberd (War Doll); Timekeeper's Bulwark shield (Clockwork); Sunbrand longsword (Dawnbreaker). Each has a 3D mesh, glow texture, icon, Tensura engravings, grade, weapon class, Better Combat file (not for the two shields, which use the vanilla shield path) and lang entries. Shields get strap trim and blocking models; the bow gets the vanilla bow display and RELIC size.
