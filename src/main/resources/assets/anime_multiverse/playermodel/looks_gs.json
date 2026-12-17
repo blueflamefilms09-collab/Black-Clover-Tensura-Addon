@@ -414,6 +414,19 @@
      "glow": false
     }
    ]
+  },
+  "gs_goku_npc": {
+   "skin": "gs_goku_npc",
+   "slim": false,
+   "scale": 1.0,
+   "glow": false,
+   "extras": [
+    {
+     "model": "pmx_goku_npc_hair",
+     "texture": "pmx_goku_npc_hair",
+     "glow": false
+    }
+   ]
   }
  }
 }

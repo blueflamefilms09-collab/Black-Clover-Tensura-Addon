@@ -25,6 +25,9 @@ public final class GsLooks {
     /** The Goku step that adds the Kaio-ken red over the Blue look. */
     public static final int GOKU_KAIOKEN_STEP = 6;
 
+    /** The remade Goku NPC look (Base form only, client setting saiyan.gokuNpcLook). */
+    public static final String GOKU_NPC = "gs_goku_npc";
+
     public static String goku(int step) { return GOKU.get(Math.max(0, Math.min(GOKU.size() - 1, step))); }
 
     public static String sinbad(int equipIdx) { return SINBAD.get(Math.max(0, Math.min(SINBAD.size() - 1, equipIdx))); }

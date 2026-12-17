@@ -43,3 +43,6 @@ Java side done: events `goku.cc.form` (arg = form id) and `goku.cc.bomb_broken` 
 - Step 4b: looks of the three new forms (waiting for the owner's yes on the preview `docs/owner/handoff/goku_previews/cc_forms.png`).
 - Boss bar notches still use the old ladder's health lines; `formBarShare` x 11/14 (pack) is not applied yet (ask: it changes the fight length).
 - Step 7: nothing seen in a game.
+
+## Goku NPC look (owner said yes)
+NEW: look `gs_goku_npc` (looks_gs.json, appended), skin `textures/entity/playermodel/gs_goku_npc.png`, hair wedges `geo/entity/pmx_goku_npc_hair.geo.json` + `textures/entity/pmx_goku_npc_hair.png`, made with `npc_skin_guide/tools/skin_kit.py` by `tools/goku_npc/make_goku_npc.py` (skin_check passes). Used for the Goku boss in BASE form only (`GsBodies.Goku`); the strand-hair layer is skipped for it. CLIENT setting `saiyan.gokuNpcLook` (default true; false = the old Base look). Other forms unchanged. Looks only, nothing on the server. Not seen in a game; the hair geo has the same pixel size as the skin.

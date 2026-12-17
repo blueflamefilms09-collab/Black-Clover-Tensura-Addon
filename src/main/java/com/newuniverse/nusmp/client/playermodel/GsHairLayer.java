@@ -28,6 +28,7 @@ public class GsHairLayer extends RenderLayer<ArcBoss, PlayerModel<ArcBoss>> {
         if (!(e instanceof GokuBoss g) || e.isInvisible() || !SaiyanLookClientConfig.hair() || !SaiyanLookClientConfig.strandHair()) return;
         double d2 = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(e.getX(), e.getY(), e.getZ());
         if (d2 > FAR2) return;
+        if (g.formIdx() == 0 && SaiyanLookClientConfig.gokuNpcLook() && com.newuniverse.nusmp.client.playermodel.PlayerAssets.hasLook(GsLooks.GOKU_NPC)) return;     // the NPC look carries its own hair wedges
         int step = Math.max(0, Math.min(GokuLadder.STEPS.size() - 1, g.formIdx()));
         SaiyanHair.Hair h = SaiyanHair.bossHair(GokuLadder.STEPS.get(step).id());
         if (h == null) return;
