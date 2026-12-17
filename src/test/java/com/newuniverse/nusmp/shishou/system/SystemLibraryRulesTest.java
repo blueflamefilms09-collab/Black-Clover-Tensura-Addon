@@ -1,0 +1,75 @@
+package com.newuniverse.nusmp.shishou.system;
+
+import org.junit.jupiter.api.Test;
+
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+/** Lane shinso-ui: the Library: eight books of two skills, bounded gifts, the study try, the pity and the saved form. */
+class SystemLibraryRulesTest {
+    @Test
+    void theShelfIsCompleteAndTheBitsFit() {
+        Set<String> ids = new HashSet<>();
+        for (int i = 0; i < SystemLibraryRules.BOOKS; i++) {
+            SystemLibraryRules.Book b = SystemLibraryRules.book(i);
+            assertNotNull(b);
+            assertTrue(ids.add(b.id()), "two books share an id");
+            assertEquals(3, b.tag().length());
+            assertFalse(b.lore().isEmpty());
+        }
+        assertNull(SystemLibraryRules.book(SystemLibraryRules.BOOKS));
+        assertTrue(SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK <= 62, "the learned mask fits a long");
+    }
+
+    @Test
+    void allTheGiftsStayUnderTheirCeilings() {
+        long all = -1L;
+        assertTrue(SystemLibraryRules.discounted(100L, all) >= 100L - SystemLibraryRules.MAX_COST_CUT, "at most 25% off");
+        assertTrue(SystemLibraryRules.discounted(100L, all) < 100L, "the books do give something");
+        assertTrue(SystemLibraryRules.restFactor(all) >= 0.75 - 1e-9);
+        assertTrue(SystemLibraryRules.boostedGain(100L, all) <= 150L);
+        assertEquals(100L, SystemLibraryRules.discounted(100L, 0L));
+        assertEquals(1.0, SystemLibraryRules.restFactor(0L), 1e-9);
+        assertEquals(1L, SystemLibraryRules.discounted(1L, all), "a cast never becomes free");
+        assertEquals(0, SystemLibraryRules.learnedCount(0L));
+        assertEquals(SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK, SystemLibraryRules.learnedCount(all));
+    }
+
+    @Test
+    void aTryTeachesByChanceAndThePityNeverFailsTwiceInARow() {
+        assertTrue(SystemLibraryRules.teaches(0, 0));
+        assertFalse(SystemLibraryRules.teaches(99, 0));
+        assertFalse(SystemLibraryRules.teaches(99, SystemLibraryRules.PITY - 1));
+        assertTrue(SystemLibraryRules.teaches(99, SystemLibraryRules.PITY));
+    }
+
+    @Test
+    void studyingPicksAnUnreadSkillAndRefusesForGoodReasons() {
+        assertEquals(0, SystemLibraryRules.pickSkill(0L, 3, 0));
+        assertEquals(1, SystemLibraryRules.pickSkill(0L, 3, 1));
+        assertEquals(1, SystemLibraryRules.pickSkill(SystemLibraryRules.bit(3, 0), 3, 0));
+        assertEquals(0, SystemLibraryRules.pickSkill(SystemLibraryRules.bit(3, 1), 3, 1));
+        assertEquals(-1, SystemLibraryRules.pickSkill(SystemLibraryRules.bit(3, 0) | SystemLibraryRules.bit(3, 1), 3, 0));
+        assertNull(SystemLibraryRules.refusal(0, 0L, 10, 100L, 0L));
+        assertNotNull(SystemLibraryRules.refusal(-1, 0L, 10, 100L, 0L));
+        assertTrue(SystemLibraryRules.refusal(0, 0L, 10, 100L, 700L).contains("resting"));
+        assertTrue(SystemLibraryRules.refusal(0, 0L, 1, 100L, 0L).contains("Evolution points"));
+        assertTrue(SystemLibraryRules.refusal(0, SystemLibraryRules.bit(0, 0) | SystemLibraryRules.bit(0, 1), 10, 100L, 0L).contains("read this book through"));
+    }
+
+    @Test
+    void theStateSavesAndLoads() {
+        SystemState s = new SystemState();
+        s.libLearn(2, 1);
+        s.libFail();
+        s.libRest(5000L);
+        SystemState back = SystemState.fromMap(s.toMap(), null);
+        assertTrue(SystemLibraryRules.learned(back.libLearned(), 2, 1));
+        assertEquals(5000L, back.libReadyAt());
+        s.spendPoints(5);
+        assertEquals(SystemRules.START_POINTS - 5, s.points());
+        assertFalse(s.spendPoints(10_000));
+    }
+}

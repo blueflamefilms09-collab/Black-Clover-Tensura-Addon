@@ -3,9 +3,13 @@ package com.newuniverse.nusmp.client.shishou.system;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.newuniverse.nusmp.shishou.system.AuthorityRules;
 import com.newuniverse.nusmp.shishou.system.SystemCastRules;
+import com.newuniverse.nusmp.shishou.system.SystemEvolutionLines;
+import com.newuniverse.nusmp.shishou.system.SystemLibraryRules;
 import com.newuniverse.nusmp.shishou.system.SystemNet;
 import com.newuniverse.nusmp.shishou.system.SystemRules;
+import com.newuniverse.nusmp.shishou.system.SystemSkillCatalogue;
 import com.newuniverse.nusmp.shishou.system.SystemState;
+import com.newuniverse.nusmp.shishou.system.SystemStats;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
@@ -26,6 +30,12 @@ public class ForgeSystemScreen extends SystemScreen {
     private static final String NS = "anime_multiverse";
     private static final String[] PAGES = {"status", "skills", "evolution", "consolidation", "library", "record", "record", "skills", "orders"};
     private static final String[] LABELS = {"Status", "Skills", "Evolve", "Merge", "Library", "Log", "Stats", "Sword", "Casts"};
+    /** Lane shinso-ui: with the merged window the Skills page is the one "Sword skills" tab and the old Sword tab is not offered (it still opens when the setting is off). */
+    private static final String MERGED_LABEL = "Sword skills";
+    private static final int[] TABS_ALL = {0, 1, 2, 3, 4, 5, 6, 7, 8}, TABS_MERGED = {0, 1, 2, 3, 4, 5, 6, 8};
+    private static int[] tabPages() { return SystemLook.merged() ? TABS_MERGED : TABS_ALL; }
+    private static String label(int page) { return page == PAGE_SKILLS && SystemLook.merged() ? MERGED_LABEL : LABELS[page]; }
+    private static int mapPage(int page) { return page == PAGE_SWORD && SystemLook.merged() ? PAGE_SKILLS : page; }
     private static final int PAGE_STATUS = 0, PAGE_SKILLS = 1, PAGE_EVOLVE = 2, PAGE_MERGE = 3, PAGE_LIBRARY = 4, PAGE_LOG = 5, PAGE_STATS = 6, PAGE_SWORD = 7, PAGE_CASTS = 8;
     private static final int PW = 768, PH = 512, DW = 432, DH = 288;
     private static final float K = DW / (float) PW;
@@ -37,6 +47,7 @@ public class ForgeSystemScreen extends SystemScreen {
     private static final int[][] TREE_POS = {{3825, 3836, 585}, {1690, 2467, 332}, {3832, 2470, 333}, {5964, 2466, 331}, {1165, 1493, 321}, {2152, 1497, 320}, {3375, 1496, 320}, {4294, 1495, 320}, {5517, 1492, 321}, {6498, 1496, 322}};
     private static final ResourceLocation[] PANEL = new ResourceLocation[PAGES.length];
     private static final ResourceLocation BAR_FILL = tex("hud/bar_fill"), BAR_FRAME = tex("hud/bar_frame"), NOTICE = tex("hud/notice"), EMBLEM = tex("hud/emblem"), ANGEL = tex("angel"), TOGGLE_ON = tex("hud/toggle_on"), TOGGLE_OFF = tex("hud/toggle_off");
+    private static final ResourceLocation FRAME = tex("panel/frame");
     private static Boolean present;
 
     static {
@@ -66,7 +77,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     public ForgeSystemScreen(SystemNet.View v) {
         super(v);
-        this.page = Math.max(0, Math.min(PAGES.length - 1, v.page()));
+        this.page = mapPage(Math.max(0, Math.min(PAGES.length - 1, v.page())));
         this.booting = SystemLook.boot() && !bootShown;                            // the boot lines: typed once per session, any click or key skips
     }
 
@@ -147,15 +158,22 @@ public class ForgeSystemScreen extends SystemScreen {
         y0 = (height - (DH + 46)) / 2;
         fit = Math.min(1f, Math.min((height - 4f) / (DH + 46), (width - 4f) / DW));
         int rawX = mx, rawY = my;
-        mx = fx(mx, width); my = fx(my, height);
+        // lane shinso-ui (owner): the old window's side-to-side movement is back: the whole panel slides a few pixels toward the mouse and eases back (client setting visual.systemTilt, as before)
+        float swayTarget = SystemLook.tilt() ? Math.max(-1f, Math.min(1f, (fx(mx, width) - width / 2f) / (DW / 2f))) : 0f;
+        float swayTargetY = SystemLook.tilt() ? Math.max(-1f, Math.min(1f, (fx(my, height) - height / 2f) / (DH / 2f))) : 0f;
+        swayX += (swayTarget * 7f - swayX) * 0.12f;
+        swayY += (swayTargetY * 4f - swayY) * 0.12f;
+        shiftX = Math.round(swayX);
+        shiftY = Math.round(swayY);
+        mx = fx(mx, width) - shiftX; my = fx(my, height) - shiftY;
         g.pose().pushPose();
         g.pose().translate(width / 2f, height / 2f, 0);
         g.pose().scale(fit, fit, 1f);
-        g.pose().translate(-width / 2f, -height / 2f, 0);
+        g.pose().translate(-width / 2f + shiftX, -height / 2f + shiftY, 0);
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         g.setColor(1f, 1f, 1f, open);
-        g.blit(PANEL[booting ? PAGE_LOG : page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
+        g.blit(booting ? PANEL[PAGE_LOG] : ((page == PAGE_EVOLVE && SystemLook.evolveLines()) || (page == PAGE_LIBRARY && SystemLook.books() && openBook >= 0)) ? FRAME : PANEL[page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
         g.setColor(1f, 1f, 1f, 1f);
         if (booting) {
             boot(g, tt);
@@ -165,25 +183,27 @@ public class ForgeSystemScreen extends SystemScreen {
         hoverNode = -1;
         hoverTree = -1;
         hoverCast = -1;
+        castPill = false;
         java.util.Arrays.fill(tip, null);
         switch (page) {
             case PAGE_STATUS -> status(g);
-            case PAGE_SKILLS -> grid(g, mx, my, false);
+            case PAGE_SKILLS -> { if (SystemLook.merged()) skills(g, mx, my); else grid(g, mx, my, false); }
             case PAGE_SWORD -> grid(g, mx, my, true);
-            case PAGE_EVOLVE -> evolve(g, mx, my);
+            case PAGE_EVOLVE -> { if (SystemLook.evolveLines()) evolveLines(g, mx, my); else evolve(g, mx, my); }
             case PAGE_MERGE -> merge(g, mx, my);
             case PAGE_LIBRARY -> library(g, mx, my);
             case PAGE_CASTS -> casts(g, mx, my);
             default -> record(g, mx, my);
         }
-        centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : LABELS[page].toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
+        centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : label(page).toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
         tabs(g, mx, my);
         notice(g);
         g.pose().popPose();
-        if (hoverTree >= 0 || hoverNode >= 0 || hoverCast >= 0) tooltip(g, rawX, rawY);
+        if (hoverTree >= 0 || hoverNode >= 0 || hoverCast >= 0 || (page == PAGE_SKILLS && hoverSkill >= 0)) tooltip(g, rawX, rawY);
     }
 
-    private float fit = 1f;
+    private float fit = 1f, swayX, swayY;
+    private int shiftX, shiftY;
 
     /** a screen coordinate mapped back into the window's own (unscaled) space */
     private int fx(double c, int size) { return (int) Math.round((c - size / 2.0) / fit + size / 2.0); }
@@ -252,6 +272,275 @@ public class ForgeSystemScreen extends SystemScreen {
         detail(g, sword ? "Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
     }
 
+    // ---------------------------------------------------------------- the merged "Sword skills" window (lane shinso-ui)
+    private int skillScroll = 0, hoverSkill = -1;
+
+    /** The 45 slots of the picture, filled from {@link SystemSkillCatalogue}: the System skills and their casts, then the sword's sections (Telekinesis, Sensory, Defence, Offence, Storage, Magic, Counsel, Akashic, Borrowed). The slot border takes the colour of its section; the wheel scrolls by a row. */
+    private void skills(GuiGraphics g, int mx, int my) {
+        List<SystemSkillCatalogue.Entry> all = SystemSkillCatalogue.all();
+        skillScroll = Math.max(0, Math.min(SystemSkillCatalogue.maxScroll(all.size()), skillScroll));
+        hoverSkill = -1;
+        for (int k = 0; k < SystemSkillCatalogue.SLOTS; k++) {
+            int idx = skillScroll * SystemSkillCatalogue.COLS + k;
+            if (idx >= all.size()) break;
+            SystemSkillCatalogue.Entry e = all.get(idx);
+            double px = 76.5 + (k % 9) * 69.6, py = 124.5 + (k / 9) * 70.75;                  // slot top-left, measured; the slots are 59 px wide
+            int rgb = SystemSkillCatalogue.COLOURS[e.section()];
+            boolean open = SystemSkillCatalogue.open(e, v.owned(), v.level(), v.learned());
+            boolean hot = mx >= sx(px) && mx < sx(px + 59) && my >= sy(py) && my < sy(py + 59);
+            boolean buy = (e.kind() == SystemSkillCatalogue.Kind.NODE || e.kind() == SystemSkillCatalogue.Kind.MODE_NODE) && !open && can(SystemRules.Node.byOrdinal(e.ref()));
+            boolean use = e.kind() == SystemSkillCatalogue.Kind.CAST && open;
+            if (hot) { hoverSkill = idx; skillTip(e, open, buy); }
+            g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(rgb, open ? 0.30f : buy ? (hot ? 0.28f : 0.14f) : 0.06f));
+            g.renderOutline(sx(px + 4), sy(py + 4), sx(px + 55) - sx(px + 4), sy(py + 55) - sy(py + 4), argb(rgb, open ? 0.85f : hot ? 0.8f : 0.35f));
+            if (use && hot) g.renderOutline(sx(px + 2), sy(py + 2), sx(px + 57) - sx(px + 2), sy(py + 57) - sy(py + 2), argb(0xFFFFFF, 0.7f));
+            String tg = e.tag();
+            g.drawString(font, tg, sx(px + 29.5) - font.width(tg) / 2, sy(py) + 6, open ? WHITE : GREY, false);
+            String st = switch (e.kind()) {
+                case NODE, MODE_NODE -> open ? "ok" : String.valueOf(SystemRules.Node.byOrdinal(e.ref()).cost);
+                case CAST -> open ? "USE" : "lock";
+                case SWORD -> open ? "ok" : "lock";
+            };
+            g.drawString(font, st, sx(px + 29.5) - font.width(st) / 2, sy(py) + 17, open ? (use ? GOLD : CYAN) : buy ? GOLD : GREY, false);
+        }
+        int max = SystemSkillCatalogue.maxScroll(all.size());
+        if (max > 0) {                                                                    // a small marker of the scroll: rows shown of the rows there are
+            String pos = (skillScroll + 1) + "/" + (max + 1);
+            small(g, pos, 700, 70, GREY, 1f, 60);
+        }
+        detail(g, "Hover a skill for its details. Gold = click to buy or use; the wheel scrolls.");
+    }
+
+    private void skillTip(SystemSkillCatalogue.Entry e, boolean open, boolean buy) {
+        java.util.Arrays.fill(tip, null);
+        tip[0] = e.name();
+        String sec = SystemSkillCatalogue.SECTIONS[e.section()];
+        switch (e.kind()) {
+            case NODE -> {
+                SystemRules.Node n = SystemRules.Node.byOrdinal(e.ref());
+                tip[2] = sec + (open ? "  -  owned" : "  -  " + n.cost + " points" + (buy ? " (click to buy)" : ""));
+                tip[1] = n.blurb;
+            }
+            case MODE_NODE -> {
+                SystemRules.Node n = SystemRules.Node.byOrdinal(e.ref());
+                tip[2] = sec + (open ? "  -  open" : "  -  " + n.cost + " points" + (buy ? " (click to buy)" : ""));
+                tip[1] = n.blurb;
+            }
+            case CAST -> {
+                SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(e.ref());
+                tip[2] = sec + (open ? "  -  click to use" : "  -  needs " + c.node.english);
+                tip[1] = c.cost + " Authority, rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? ", range " + (int) c.range : "");
+            }
+            case SWORD -> {
+                com.newuniverse.nusmp.shishou.ShishouSkill k = com.newuniverse.nusmp.shishou.ShishouSkill.byBit(e.ref());
+                tip[2] = sec + (open ? "  -  ready" : k != null && k.absorbed() ? "  -  Skill Eater must take it" : "  -  from sword level " + (k == null ? 0 : k.unlockLevel()));
+                tip[1] = k == null ? "" : (k.castable() ? k.manaCost() + " mana, rests " + (k.cooldown() / 20) + " s. Sneak + right click on the sword picks it." : "Always on once the sword has it.");
+            }
+        }
+    }
+
+    /** A click on the merged window: buy a node that is affordable, or use a cast that is owned (the server checks everything). */
+    private boolean clickSkill() {
+        List<SystemSkillCatalogue.Entry> all = SystemSkillCatalogue.all();
+        if (hoverSkill < 0 || hoverSkill >= all.size()) return false;
+        SystemSkillCatalogue.Entry e = all.get(hoverSkill);
+        boolean open = SystemSkillCatalogue.open(e, v.owned(), v.level(), v.learned());
+        switch (e.kind()) {
+            case NODE, MODE_NODE -> { if (!open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, e.ref())); return !open; }
+            case CAST -> { if (open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CAST, e.ref())); return open; }
+            default -> { return false; }
+        }
+    }
+
+    // ---------------------------------------------------------------- the Evolve window as evolution lines (lane shinso-ui)
+    private int hoverLine = -1;
+
+    private void strip(GuiGraphics g, String a, String b) {
+        g.fill(sx(104), sy(438), sx(666), sy(472), argb(0x050A1C, 0.88f));
+        g.renderOutline(sx(104), sy(438), sx(666) - sx(104), sy(472) - sy(438), argb(0xB89A4A, 0.6f));
+        int x = sx(112), w = sx(660) - x;
+        g.drawString(font, font.plainSubstrByWidth(a, w), x, sy(441) + 1, GOLD, false);
+        g.drawString(font, font.plainSubstrByWidth(b, w), x, sy(441) + 11, WHITE, false);
+    }
+
+    /** One form's box: a tag circle, the name and a state line; owned = cyan, the next step = a pulsing gold, the rest dim. */
+    private void formBox(GuiGraphics g, double x, double top, SystemRules.Node n, boolean own, boolean next, boolean hot) {
+        double w = 214, h = 40;
+        float pulse = 0.16f + 0.10f * (float) Math.sin(t() * 0.2);
+        g.fill(sx(x), sy(top), sx(x + w), sy(top + h), own ? argb(0x1E8CA8, 0.5f) : next ? argb(0xEFE589, hot ? 0.30f : pulse) : argb(0x0E1838, 0.7f));
+        g.renderOutline(sx(x), sy(top), sx(x + w) - sx(x), sy(top + h) - sy(top), argb(own ? 0x78DCF5 : next ? 0xEFE589 : 0x5A6A90, own || next ? 0.9f : 0.5f));
+        fillCircle(g, sx(x + 21), sy(top + 20), sw(14), own ? argb(0x1E8CA8, 0.9f) : argb(0x0A1230, 0.9f));
+        String tg = tag(n);
+        g.drawString(font, tg, sx(x + 21) - font.width(tg) / 2, sy(top + 20) - 4, own ? 0xFFA8F0D0 : next ? GOLD : GREY, false);
+        text(g, shortLong(n.english), x + 44, top + 13, own ? WHITE : next ? GOLD : GREY, false, 164);
+        text(g, own ? "evolved" : next ? n.cost + " points" : "locked", x + 44, top + 29, own ? CYAN : next ? 0xFFFFE9A8 : 0xFF7F8FB0, false, 164);
+    }
+
+    private static String shortLong(String n) { return n.replace(" (Max)", ""); }
+
+    /** The Evolve window: every System skill is a line (its forms, left to right, joined by an arrow); the next step is lit and has its own button; the strip names what it needs and what it gives. The server does the evolving (a buy packet). */
+    private void evolveLines(GuiGraphics g, int mx, int my) {
+        List<SystemEvolutionLines.Line> lines = SystemEvolutionLines.lines();
+        hoverLine = -1;
+        for (int i = 0; i < lines.size(); i++) {
+            SystemEvolutionLines.Line l = lines.get(i);
+            double top = 111 + i * 47.5;
+            int nf = SystemEvolutionLines.nextForm(l, v.owned());
+            boolean hot = mx >= sx(70) && mx < sx(706) && my >= sy(top) && my < sy(top + 42);
+            String why = SystemEvolutionLines.blocked(l, v.owned(), v.points());
+            if (hot) hoverLine = i;
+            formBox(g, 76, top, l.form(0), nf != 0, nf == 0, hot && nf == 0);
+            int ax = sx(296), ay = sy(top + 20), aw = sx(346) - ax;
+            boolean lit = nf == 1 || l.size() > 1 && nf == -1;
+            g.fill(ax, ay, ax + aw - 5, ay + 1, argb(lit ? 0xEFE589 : 0x78DCF5, nf == -1 ? 0.9f : 0.55f));
+            if (l.size() > 1) {                                                                  // the arrow head
+                for (int k = 0; k < 4; k++) g.fill(ax + aw - 5 - k, ay - k, ax + aw - 4 - k, ay + k + 1, argb(lit ? 0xEFE589 : 0x78DCF5, 0.8f));
+                formBox(g, 346, top, l.form(1), nf == -1, nf == 1, hot && nf == 1);
+            } else {
+                g.fill(sx(346), sy(top), sx(560), sy(top + 40), argb(0x0A1230, 0.45f));
+                g.renderOutline(sx(346), sy(top), sx(560) - sx(346), sy(top + 40) - sy(top), argb(0x5A6A90, 0.35f));
+                text(g, nf == -1 ? "Final form reached" : "Final form: no further evolution", 362, top + 21, 0xFF7F8FB0, false, 190);
+            }
+            boolean ready = why == null;
+            String btn = nf == -1 ? "Complete" : ready ? SystemEvolutionLines.verb(l, nf).toUpperCase(java.util.Locale.ROOT) : "Locked";
+            g.fill(sx(580), sy(top + 6), sx(700), sy(top + 34), ready ? argb(0xEFE589, hot ? 0.5f : 0.25f) : argb(0x0E1838, 0.7f));
+            g.renderOutline(sx(580), sy(top + 6), sx(700) - sx(580), sy(top + 34) - sy(top + 6), argb(ready ? 0xEFE589 : nf == -1 ? 0x78DCF5 : 0x5A6A90, ready ? 0.95f : 0.55f));
+            centred(g, btn, 640, top + 20, ready ? WHITE : nf == -1 ? CYAN : GREY, 110);
+        }
+        if (hoverLine >= 0) {
+            SystemEvolutionLines.Line l = lines.get(hoverLine);
+            int nf = SystemEvolutionLines.nextForm(l, v.owned());
+            if (nf < 0) strip(g, l.name() + ": fully evolved.", "Result: " + SystemEvolutionLines.result(l.form(l.size() - 1)));
+            else {
+                SystemRules.Node n = l.form(nf);
+                String why = SystemEvolutionLines.blocked(l, v.owned(), v.points());
+                strip(g, (nf == 0 ? "Awaken " : l.form(0).english + " evolves into ") + shortLong(n.english) + ":  " + (why == null ? "ready, click to " + SystemEvolutionLines.verb(l, nf).toLowerCase(java.util.Locale.ROOT) : why),
+                        "Result: " + SystemEvolutionLines.result(n));
+            }
+        } else strip(g, v.spFailed() ? "Complex Doppelganger SP: the first try failed, the retry will work." : "Each line is a skill and the form it evolves into.", "Hover a line for what it needs and what it gives; click the lit step to evolve.");
+    }
+
+    private boolean clickLine() {
+        List<SystemEvolutionLines.Line> lines = SystemEvolutionLines.lines();
+        if (hoverLine < 0 || hoverLine >= lines.size()) return false;
+        SystemEvolutionLines.Line l = lines.get(hoverLine);
+        int nf = SystemEvolutionLines.nextForm(l, v.owned());
+        if (nf < 0) return false;
+        PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, l.form(nf).ordinal()));       // the server checks the prerequisite and the points and says why when it refuses
+        return true;
+    }
+
+    // ---------------------------------------------------------------- the Library as a bookshelf (lane shinso-ui)
+    private int openBook = -1, hoverBook = -1;
+    private float bookOpenAt;
+    private static final double[] SHELF_Y = {187, 270, 352, 432};                 // the white shelf lines of the picture, measured
+
+    /** Panel-space left edge and top of book i on its shelf: two books per shelf, nudged in alternate rows so the shelf does not read as a grid. */
+    private static double bookX(int i) { int k = i / 2, j = i % 2; return j == 0 ? 96 + 12 * (k % 2) : 262 - 12 * (k % 2); }
+    private static double bookTop(int i) { return SHELF_Y[i / 2] - 62; }
+
+    private int wrap(GuiGraphics g, String t, double px, double py, int widthPanel, int color, int maxLines, int lineH) {
+        int n = 0;
+        for (var l : font.split(Component.literal(t), Math.max(8, (int) (widthPanel * K)))) {
+            if (n >= maxLines) break;
+            g.drawString(font, l, sx(px), sy(py) + n * lineH, color, false);
+            n++;
+        }
+        return n;
+    }
+
+    /** The bookshelf: eight books stand out of the picture's shelves (a book lifts when hovered, a gem marks a book read through); the three cards on the right tell the desk, the hovered book and what the Library gives. Click a book to open it. */
+    private void libraryBooks(GuiGraphics g, int mx, int my) {
+        if (openBook >= 0) { openedBook(g, mx, my); return; }
+        hoverBook = -1;
+        for (int i = 0; i < SystemLibraryRules.BOOKS; i++) {
+            double px = bookX(i), py = bookTop(i);
+            boolean hot = mx >= sx(px) && mx < sx(px + 24) && my >= sy(py - 6) && my < sy(py + 62);
+            if (hot) hoverBook = i;
+            int n = SystemLibraryRules.learnedIn(v.libLearned(), i);
+            int rgb = SystemSkillCatalogue.COLOURS[1 + i % (SystemSkillCatalogue.COLOURS.length - 1)];
+            double lift = hot ? 7 : 0;
+            g.fill(sx(px + 1), sy(py - lift + 2), sx(px + 25), sy(py + 62 - lift + 2), argb(0x000000, 0.35f));           // the shadow on the shelf
+            g.fill(sx(px), sy(py - lift), sx(px + 24), sy(py + 62 - lift), argb(rgb, hot ? 0.95f : 0.72f));
+            g.renderOutline(sx(px), sy(py - lift), sx(px + 24) - sx(px), sy(py + 62 - lift) - sy(py - lift), argb(hot ? 0xFFFFFF : 0xEFE589, 0.9f));
+            g.fill(sx(px + 3), sy(py - lift + 9), sx(px + 21), sy(py - lift + 11), argb(0xEFE589, 0.85f));                  // two gold bands
+            g.fill(sx(px + 3), sy(py - lift + 50), sx(px + 21), sy(py - lift + 52), argb(0xEFE589, 0.85f));
+            String ch = SystemLibraryRules.book(i).tag().substring(0, 1);
+            g.drawString(font, ch, sx(px + 12) - font.width(ch) / 2, sy(py - lift + 28) - 4, 0xFF0A1230, false);
+            if (n >= SystemLibraryRules.SKILLS_PER_BOOK) fillCircle(g, sx(px + 12), sy(py - lift - 4), sw(4), argb(0x78DCF5, 0.95f));
+            else if (n > 0) fillCircle(g, sx(px + 12), sy(py - lift - 4), sw(3), argb(0xEFE589, 0.95f));
+        }
+        long m = v.libLearned();
+        String[] title = {"Reading desk", hoverBook >= 0 ? SystemLibraryRules.book(hoverBook).title() : "The shelf", "What it gives"};
+        String[] sub = {v.libCool() > 0 ? "resting " + v.libCool() + " s" : "free  -  " + SystemLibraryRules.STUDY_COST + " points a try",
+                hoverBook >= 0 ? SystemLibraryRules.learnedIn(m, hoverBook) + " / " + SystemLibraryRules.SKILLS_PER_BOOK + " read  -  click to open" : "Click a book to open it",
+                SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " skills  -  " + (100 - (int) Math.round(SystemLibraryRules.restFactor(m) * 100)) + "% rests, " + (100 - (int) Math.round(SystemLibraryRules.discounted(100, m))) + "% cost"};
+        String[] tg = {"DSK", hoverBook >= 0 ? SystemLibraryRules.book(hoverBook).tag() : "LIB", "SKL"};
+        int[] ys = {168, 281, 394};
+        for (int i = 0; i < 3; i++) {
+            small(g, tg[i], 421, ys[i], i == 0 && v.libCool() > 0 ? GREY : CYAN, 2f, 110);
+            text(g, title[i], 498, ys[i] - 10, WHITE, false, 220);
+            text(g, sub[i], 498, ys[i] + 10, 0xFFA8F0D0, false, 220);
+        }
+        if (hoverBook >= 0) { hoverCast = 0; tip[0] = SystemLibraryRules.book(hoverBook).title(); tip[1] = SystemLibraryRules.book(hoverBook).a().name() + " and " + SystemLibraryRules.book(hoverBook).b().name(); }
+    }
+
+    /** The open book: two pages unfold from the spine; the left page has the cover tag, the title and the lore, the right page the two skills the book can teach, the Study button and the Close button. */
+    private void openedBook(GuiGraphics g, int mx, int my) {
+        SystemLibraryRules.Book b = SystemLibraryRules.book(openBook);
+        if (b == null) { openBook = -1; return; }
+        float e = Math.min(1f, (t() - bookOpenAt) / 12f);
+        float ease = 1f - (1f - e) * (1f - e) * (1f - e);
+        int rgb = SystemSkillCatalogue.COLOURS[1 + openBook % (SystemSkillCatalogue.COLOURS.length - 1)];
+        double half = 262 * ease;
+        g.fillGradient(sx(385 - half), sy(104), sx(385), sy(430), argb(0x13244E, 0.97f), argb(0x08122C, 0.97f));
+        g.fillGradient(sx(385), sy(104), sx(385 + half), sy(430), argb(0x13244E, 0.97f), argb(0x08122C, 0.97f));
+        g.renderOutline(sx(385 - half), sy(104), sx(385 + half) - sx(385 - half), sy(430) - sy(104), argb(0xEFE589, 0.85f));
+        g.fill(sx(384), sy(104), sx(386), sy(430), argb(0xEFE589, 0.7f));                                              // the spine
+        for (int k = 0; k < 4; k++) g.fill(sx(385 - half) + 2, sy(112 + k * 3), sx(385 - 6), sy(113 + k * 3), argb(rgb, 0.10f * (4 - k)));     // the page edges
+        if (ease < 0.9f) return;                                                                                     // the text appears once the pages are open
+        fillCircle(g, sx(200), sy(180), sw(46), argb(rgb, 0.40f));
+        g.renderOutline(sx(154), sy(134), sx(246) - sx(154), sy(226) - sy(134), argb(rgb, 0.0f));
+        small(g, b.tag(), 200, 180, WHITE, 2.4f, 90);
+        wrap(g, b.title(), 130, 244, 230, GOLD, 2, 10);
+        wrap(g, b.lore(), 130, 282, 236, 0xFFB8D4F0, 9, 10);
+        text(g, "Read " + SystemLibraryRules.learnedIn(v.libLearned(), openBook) + " of " + SystemLibraryRules.SKILLS_PER_BOOK, 130, 408, CYAN, false, 230);
+        for (int i = 0; i < SystemLibraryRules.SKILLS_PER_BOOK; i++) {
+            SystemLibraryRules.Skill sk = b.skill(i);
+            boolean got = SystemLibraryRules.learned(v.libLearned(), openBook, i);
+            double top = 124 + i * 84;
+            g.fill(sx(412), sy(top), sx(646), sy(top + 74), got ? argb(0x1E8CA8, 0.45f) : argb(0x0A1230, 0.6f));
+            g.renderOutline(sx(412), sy(top), sx(646) - sx(412), sy(top + 74) - sy(top), argb(got ? 0x78DCF5 : 0x5A6A90, got ? 0.9f : 0.5f));
+            text(g, sk.name(), 424, top + 16, got ? WHITE : GREY, false, 210);
+            wrap(g, sk.text(), 424, top + 28, 214, got ? 0xFFA8F0D0 : 0xFF7F8FB0, 2, 10);
+            text(g, got ? "learned" : "not yet read", 424, top + 62, got ? CYAN : GREY, false, 210);
+        }
+        String why = SystemLibraryRules.refusal(openBook, v.libLearned(), v.points(), v.libCool() > 0 ? 1L : 1L, v.libCool() > 0 ? 1L + v.libCool() * 20L : 0L);
+        boolean ready = why == null;
+        boolean hotStudy = mx >= sx(430) && mx < sx(630) && my >= sy(300) && my < sy(334);
+        g.fill(sx(430), sy(300), sx(630), sy(334), ready ? argb(0xEFE589, hotStudy ? 0.5f : 0.25f) : argb(0x0E1838, 0.7f));
+        g.renderOutline(sx(430), sy(300), sx(630) - sx(430), sy(334) - sy(300), argb(ready ? 0xEFE589 : 0x5A6A90, ready ? 0.95f : 0.55f));
+        centred(g, ready ? "STUDY  -  " + SystemLibraryRules.STUDY_COST + " points" : "STUDY", 530, 317, ready ? WHITE : GREY, 190);
+        String note = ready ? (v.libFails() >= SystemLibraryRules.PITY ? "The next try is certain." : "A try teaches half the time.") : why.replace("《", "").replace("》", "");
+        wrap(g, note, 430, 342, 200, ready ? 0xFFFFE9A8 : 0xFF9FB8D8, 2, 10);
+        boolean hotClose = mx >= sx(430) && mx < sx(630) && my >= sy(380) && my < sy(412);
+        g.fill(sx(430), sy(380), sx(630), sy(412), argb(0x0E1838, hotClose ? 0.95f : 0.75f));
+        g.renderOutline(sx(430), sy(380), sx(630) - sx(430), sy(412) - sy(380), argb(0xEFE589, hotClose ? 0.9f : 0.5f));
+        centred(g, "Close the book", 530, 396, hotClose ? WHITE : 0xFF9FB8D8, 190);
+    }
+
+    private boolean clickLibrary(double mx, double my) {
+        if (openBook < 0) {
+            if (hoverBook < 0) return false;
+            openBook = hoverBook;
+            bookOpenAt = t();
+            return true;
+        }
+        if (mx >= sx(430) && mx < sx(630) && my >= sy(300) && my < sy(334)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_STUDY, openBook)); return true; }
+        if ((mx >= sx(430) && mx < sx(630) && my >= sy(380) && my < sy(412)) || mx < sx(123) || mx > sx(647)) { openBook = -1; return true; }
+        return true;
+    }
+
     private void evolve(GuiGraphics g, int mx, int my) {
         for (int i = 0; i < TREE.length; i++) {
             SystemRules.Node n = TREE[i];
@@ -301,6 +590,7 @@ public class ForgeSystemScreen extends SystemScreen {
     }
 
     private void library(GuiGraphics g, int mx, int my) {
+        if (SystemLook.books()) { libraryBooks(g, mx, my); return; }
         SystemRules.Node[] ns = SystemRules.Node.values();
         int tree = 0, treeAll = 0, sword = 0, swordAll = 0;
         SystemRules.Node next = null;
@@ -311,10 +601,10 @@ public class ForgeSystemScreen extends SystemScreen {
         boolean eye = owns(SystemRules.Node.HEAVENSIGHT);
         String[] tag = {"HVN", "SWD", "SKL"};
         String[] title = {"Heavensight", "Sword abilities", "System skills"};
-        String[] sub = {eye ? "open" : "closed", sword + " / " + swordAll + " open", tree + " / " + treeAll + " bought"};
+        String[] sub = {eye ? "open" : "to awaken", sword + " / " + swordAll + " open", tree + " / " + treeAll + " bought"};
         String[] body = {
                 eye ? "Heavensight is open. Look at a creature with the sword in hand to read its level, mana and weak points. Core Pierce uses what it reads."
-                    : "Closed. Buy Heavensight on the Evolve page (" + SystemRules.Node.HEAVENSIGHT.cost + " points) and the sword can read any creature you look at.",
+                    : "Awaken Heavensight on the Evolve page (" + SystemRules.Node.HEAVENSIGHT.cost + " points) and the sword can read any creature you look at.",
                 "Telekinesis is always open. The rest open with points on the Sword page. Sneak + right click on the sword picks an ability.",
                 next == null ? "Every System skill is bought. She has nothing left to teach you." : "Next cheapest: " + next.english + " for " + next.cost + " points. " + next.blurb};
         int[] ys = {168, 281, 394};
@@ -343,13 +633,13 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private int hoverCast = -1;
 
-    private static final String[] SW_NAME = {"Her chatter", "Top Priority", "Forecast"};
-    private static final String[] SW_COST = {"free", "40000 Authority", "150 Authority"};
-    private static final String[] SW_SHORT = {"She talks in chat now and then.", "Saves you from a killing hit.", "Dodges a quarter of the hits."};
+    private static final String[] SW_NAME = {"Her chatter", "Top Priority", "Forecast", "Sword AI"};
+    private static final String[] SW_COST = {"free", "40000 Authority", "150 Authority", "free"};
+    private static final String[] SW_SHORT = {"She talks in chat now and then.", "Saves you from a killing hit.", "Dodges a quarter of the hits.", "He hunts the strongest foe alone."};
     private static final String[] SW_BODY = {
             "She speaks in chat now and then: greetings, new skills, warnings.",
             "A hit that would kill you leaves you at half health instead.",
-            "A quarter of the hits from creatures are predicted and missed."};
+            "A quarter of the hits from creatures are predicted and missed.", "When you are not controlling him, Shishou picks the highest-EP hostile in reach as his own target and attacks it, also when thrown by Telekinesis."};
 
     private void casts(GuiGraphics g, int mx, int my) {
         SystemCastRules.Cast[] cs = SystemCastRules.Cast.values();
@@ -357,8 +647,7 @@ public class ForgeSystemScreen extends SystemScreen {
         castScroll = Math.max(0, Math.min(max, castScroll));
         for (int k = 0; k < rows && castScroll + k < total; k++) {
             int e = castScroll + k;
-            double top = 100.5 + 46.8 * k;                                                 // row tops, measured (the rows are 41 high)
-            int ty = sy(top) + 4;
+            double top = 100 + 47 * k;                                                     // row tops of the picture, measured: 47 apart (the old 46.8 drifted); the pill of a row starts 9 below its top
             boolean isSw = e >= cs.length;
             String name, cost, d, help;
             boolean own, on;
@@ -376,23 +665,34 @@ public class ForgeSystemScreen extends SystemScreen {
                 own = true;
                 name = SW_NAME[w]; cost = SW_COST[w]; d = SW_SHORT[w];
                 on = !SystemCastRules.switchOff(v.castOff(), w);
-                help = "Switch: " + SW_BODY[w] + (w > 0 && v.stage() < SystemState.STAGE_LADY ? " Only the System Lady can do this." : "");
+                help = "Switch: " + SW_BODY[w] + (w > 0 && w < 3 && v.stage() < SystemState.STAGE_LADY ? " Only the System Lady can do this." : "");
                 id = 100 + w;
             }
-            g.drawString(font, name, sx(128), ty, own ? (isSw ? 0xFFFFD98A : WHITE) : GREY, false);
-            g.drawString(font, cost, sx(598) - font.width(cost), ty, own ? GOLD : GREY, false);
-            g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), ty + 9, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
-            if (mx >= sx(622) && mx < sx(692) && my >= sy(top) && my < sy(top + 41)) {
+            boolean row = mx >= sx(70) && mx < sx(706) && my >= sy(top) && my < sy(top + 46);
+            boolean pill = mx >= sx(618) && mx < sx(692) && my >= sy(top + 9) && my < sy(top + 33);
+            if (row) {
                 hoverCast = id;
+                castPill = pill;
                 tipWrap(name, help);
-                tip[5] = own ? (on ? "on  (click to turn off)" : "off  (click to turn on)") : null;
+                tip[5] = own ? (on ? "on  (click the switch to turn off)" : "off  (click the switch to turn on)") : null;
+                g.fill(sx(120), sy(top + 2), sx(606), sy(top + 44), argb(0x2E8CAC, 0.12f));
             }
-            g.blit(on ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(top + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, on ? 268 : 260, on ? 124 : 120, on ? 268 : 260, on ? 124 : 120);
+            String tg = isSw ? "AI" : SystemSkillCatalogue.tag(name);                    // the empty slot of every row of the picture carries the tag of its skill
+            if (isSw) tg = w3(name);
+            g.drawString(font, tg, sx(95) - font.width(tg) / 2, sy(top + 23) - 4, own ? (isSw ? 0xFFFFD98A : WHITE) : GREY, false);
+            g.drawString(font, name, sx(128), sy(top + 14) - 4, own ? (isSw ? 0xFFFFD98A : WHITE) : GREY, false);
+            g.drawString(font, cost, sx(598) - font.width(cost), sy(top + 14) - 4, own ? GOLD : GREY, false);
+            g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), sy(top + 32) - 4, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
+            g.blit(on ? TOGGLE_ON : TOGGLE_OFF, sx(618), sy(top + 9), sw(74), sw(24), 0, 0, on ? 268 : 260, on ? 124 : 120, on ? 268 : 260, on ? 124 : 120);       // exactly the pill of the picture (74 x 24)
+            if (row && pill && own) g.renderOutline(sx(618), sy(top + 9), sw(74), sw(24), argb(0xFFFFFF, 0.7f));
         }
         small(g, "Scroll for more. Switch = she may do it on her own.", 385, 451, WHITE, 1f, 560);
     }
 
     private int castScroll = 0;
+    private boolean castPill;
+
+    private static String w3(String n) { return SystemSkillCatalogue.tag(n); }
 
     /** for the screenshot scene: scrolls the Casts rows */
     public void scrollCasts(int n) { castScroll = n; }
@@ -423,7 +723,10 @@ public class ForgeSystemScreen extends SystemScreen {
                 g.fill(sx(84), sy(cy - 12), sx(632), sy(cy + 12), argb(0x2E8CAC, 0.25f));
             }
             int colon = stats ? line.indexOf(": ") : -1;
-            if (colon > 0) {                                                       // Stats: the label dim, the value bright
+            if (stats && line.startsWith(SystemStats.HEAD)) {                         // a heading of the Stats page: gold with a thin rule
+                text(g, line.substring(SystemStats.HEAD.length()).replace(" ==", ""), 84, cy, GOLD, false, 548);
+                g.fill(sx(84), sy(cy + 9), sx(632), sy(cy + 10), argb(0xB89A4A, 0.6f));
+            } else if (colon > 0) {                                                       // Stats: the label dim, the value bright
                 text(g, line.substring(0, colon + 1), 84, cy, 0xFF9FB8D8, false, 300);
                 g.drawString(font, font.plainSubstrByWidth(line.substring(colon + 2), sx(632) - sx(300)), sx(300), sy(cy) - 4, CYAN, false);
             } else {
@@ -441,17 +744,24 @@ public class ForgeSystemScreen extends SystemScreen {
     }
 
     private void tabs(GuiGraphics g, int mx, int my) {
-        int n = PAGES.length, w = DW / n;
+        int[] tp = tabPages();
+        int n = tp.length, w = DW / n;
         int ty = y0 + DH + 2;
         hoverTab = -1;
-        for (int i = 0; i < n; i++) {
-            int tx = x0 + i * w;
+        for (int k = 0; k < n; k++) {
+            int i = tp[k];
+            int tx = x0 + k * w;
             boolean on = i == page, hot = mx >= tx && mx < tx + w - 2 && my >= ty && my < ty + 16;
             if (hot) hoverTab = i;
             g.fill(tx, ty, tx + w - 2, ty + 15, argb(on ? 0x2E8CAC : hot ? 0x1F3A6C : 0x0E1838, on ? 0.9f : 0.85f));
             g.renderOutline(tx, ty, w - 2, 15, argb(on || hot ? 0xEFE589 : 0xB89A4A, on ? 0.95f : hot ? 0.9f : 0.55f));
-            String s = font.plainSubstrByWidth(LABELS[i], w - 6);
-            g.drawString(font, s, tx + (w - 2) / 2 - font.width(s) / 2, ty + 4, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
+            String s = label(i);
+            float sc = Math.min(1f, (w - 6f) / Math.max(1, font.width(s)));                  // a long label (Sword skills) is drawn a little smaller instead of cut
+            g.pose().pushPose();
+            g.pose().translate(tx + (w - 2) / 2f, ty + 4 + (1f - sc) * 4f, 0);
+            g.pose().scale(sc, sc, 1f);
+            g.drawString(font, s, -font.width(s) / 2, 0, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
+            g.pose().popPose();
         }
     }
 
@@ -474,15 +784,19 @@ public class ForgeSystemScreen extends SystemScreen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (booting) { booting = false; bootShown = true; return true; }
-        mx = fx(mx, width); my = fx(my, height);
-        int n = PAGES.length, w = DW / n, ty = y0 + DH + 2;
-        if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(i); return true; } }
+        mx = fx(mx, width) - shiftX; my = fx(my, height) - shiftY;
+        int[] tp = tabPages();
+        int n = tp.length, w = DW / n, ty = y0 + DH + 2;
+        if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(tp[i]); return true; } }
+        if (page == PAGE_LIBRARY && SystemLook.books()) return clickLibrary(mx, my);
+        if (page == PAGE_EVOLVE && SystemLook.evolveLines()) return clickLine();
+        if (page == PAGE_SKILLS && SystemLook.merged()) return clickSkill();
         if ((page == PAGE_EVOLVE || page == PAGE_SKILLS || page == PAGE_SWORD) && hoverNode >= 0) {
             PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, hoverNode));
             return true;
         }
-        if (page == PAGE_CASTS && hoverCast >= 100) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
-        if (page == PAGE_CASTS && hoverCast >= 0 && SystemCastRules.Cast.byIndex(hoverCast) != null && owns(SystemCastRules.Cast.byIndex(hoverCast).node)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
+        if (page == PAGE_CASTS && castPill && hoverCast >= 100) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
+        if (page == PAGE_CASTS && castPill && hoverCast >= 0 && SystemCastRules.Cast.byIndex(hoverCast) != null && owns(SystemCastRules.Cast.byIndex(hoverCast).node)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
         if (page == PAGE_MERGE) {
             if (hoverNode >= 0) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_SCRAP, hoverNode)); return true; }
             if (mx >= sx(237) && mx < sx(532) && my >= sy(362) && my < sy(412)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CONSOLIDATE, 0)); onClose(); return true; }
@@ -495,6 +809,8 @@ public class ForgeSystemScreen extends SystemScreen {
     }
 
     private void go(int i) {
+        i = mapPage(i);
+        if (i != PAGE_LIBRARY) openBook = -1;
         page = i;
         scroll = 0;
         if (i != PAGE_CASTS) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_REFRESH, i));      // the Casts page needs no data from the server
@@ -502,15 +818,17 @@ public class ForgeSystemScreen extends SystemScreen {
 
     @Override
     public boolean mouseScrolled(double mx, double my, double sxd, double syd) {
-        mx = fx(mx, width); my = fx(my, height);
+        mx = fx(mx, width) - shiftX; my = fx(my, height) - shiftY;
         if (page == PAGE_LOG || page == PAGE_STATS) { scroll -= (int) Math.signum(syd) * 2; return true; }
         if (page == PAGE_CASTS && hoverTab < 0) { castScroll -= (int) Math.signum(syd); return true; }
-        if (hoverTab >= 0) { go(Math.floorMod(page + (syd > 0 ? -1 : 1), PAGES.length)); return true; }
+        if (page == PAGE_SKILLS && SystemLook.merged() && hoverTab < 0) { skillScroll -= (int) Math.signum(syd); return true; }
+        if (hoverTab >= 0) { int[] tp = tabPages(); int at = 0; for (int k = 0; k < tp.length; k++) if (tp[k] == page) at = k; go(tp[Math.floorMod(at + (syd > 0 ? -1 : 1), tp.length)]); return true; }
         return false;
     }
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (key == 256 && page == PAGE_LIBRARY && SystemLook.books() && openBook >= 0) { openBook = -1; return true; }         // Escape closes the open book first
         if ((page == PAGE_LOG || page == PAGE_STATS) && (key == 264 || key == 265)) { scroll += key == 264 ? 1 : -1; return true; }
         return super.keyPressed(key, scan, mods);
     }

@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 public final class SystemNet {
     private SystemNet() {}
 
-    public static final int KIND_OPEN = 0, KIND_BUY = 1, KIND_SCRAP = 2, KIND_REFRESH = 3, KIND_CONSOLIDATE = 4, KIND_TOGGLE = 5, KIND_MAX = 5;
+    public static final int KIND_OPEN = 0, KIND_BUY = 1, KIND_SCRAP = 2, KIND_REFRESH = 3, KIND_CONSOLIDATE = 4, KIND_TOGGLE = 5, KIND_CAST = 6, KIND_STUDY = 7, KIND_MAX = 7;
     public static final int STR_MAX = 120;
 
     public static volatile Consumer<View> clientView;
@@ -35,7 +35,7 @@ public final class SystemNet {
     /** The System card. {@code open} asks the client to open the screen; {@code page} is the page to show (0 status, 1 skills, 2 evolution, 3 consolidation, 4 library, 5 announcements, 6 stats). */
     public record View(boolean open, int page, int stage, int rank, long stone, long nextStone, int points, long owned, boolean spFailed, int durability, int durabilityMax,
                        int mana, int maxMana, int level, int releaseSecs, int authoritySecs, int authority, boolean authLocked, List<String> log,
-                       int masteryPct, String comment, List<String> stats, long castOff) implements CustomPacketPayload {
+                       int masteryPct, String comment, List<String> stats, long castOff, long learned, long libLearned, int libCool, int libFails) implements CustomPacketPayload {
         public static final Type<View> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_system_view"));
         public static final StreamCodec<FriendlyByteBuf, View> STREAM_CODEC = StreamCodec.of((b, p) -> {
             b.writeBoolean(p.open()); b.writeByte(p.page()); b.writeByte(p.stage()); b.writeVarInt(p.rank()); b.writeVarLong(p.stone()); b.writeVarLong(p.nextStone());
@@ -49,6 +49,8 @@ public final class SystemNet {
             b.writeByte(k);
             for (int i = 0; i < k; i++) b.writeUtf(p.stats().get(i), STR_MAX);
             b.writeVarLong(p.castOff());
+            b.writeVarLong(Math.max(0L, p.learned()));
+            b.writeVarLong(Math.max(0L, p.libLearned())); b.writeVarInt(Math.max(0, p.libCool())); b.writeByte(Math.max(0, Math.min(127, p.libFails())));      // lane shinso-ui: the Library state                                                                       // lane shinso-ui: the absorbed sword skills (for the merged skills window)
         }, b -> {
             boolean open = b.readBoolean(); int page = b.readUnsignedByte(), stage = b.readUnsignedByte(), rank = b.readVarInt(); long stone = b.readVarLong(), next = b.readVarLong();
             int points = b.readVarInt(); long owned = b.readVarLong(); boolean sp = b.readBoolean(); int dur = b.readVarInt(), durMax = b.readVarInt();
@@ -61,7 +63,9 @@ public final class SystemNet {
             List<String> stats = new ArrayList<>(k);
             for (int i = 0; i < k; i++) stats.add(b.readUtf(STR_MAX));
             long castOff = Math.max(0L, b.readVarLong());
-            return new View(open, page, stage, rank, stone, next, points, owned, sp, dur, durMax, mana, maxMana, level, rel, auth, authV, authLock, log, mastery, comment, stats, castOff);
+            long learned = Math.max(0L, b.readVarLong());
+            long libLearned = Math.max(0L, b.readVarLong()); int libCool = Math.max(0, b.readVarInt()), libFails = b.readUnsignedByte();
+            return new View(open, page, stage, rank, stone, next, points, owned, sp, dur, durMax, mana, maxMana, level, rel, auth, authV, authLock, log, mastery, comment, stats, castOff, learned, libLearned, libCool, libFails);
         });
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
@@ -85,6 +89,22 @@ public final class SystemNet {
 
     public static volatile Consumer<Hud> clientHud;
 
+    /** Lane shinso-ui: one cast's own effect (see {@link SystemFxRules}): which cast, where (the wielder) and which way he looks. 25 bytes, sent to players within {@link SystemFxRules#RANGE} blocks only, through the effect-packet budget. */
+    public record Fx(int cast, float x, float y, float z, float dx, float dy, float dz) implements CustomPacketPayload {
+        public static final Type<Fx> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_system_fx"));
+        public static final StreamCodec<FriendlyByteBuf, Fx> STREAM_CODEC = StreamCodec.of((b, p) -> { b.writeByte(p.cast()); b.writeFloat(p.x()); b.writeFloat(p.y()); b.writeFloat(p.z()); b.writeFloat(p.dx()); b.writeFloat(p.dy()); b.writeFloat(p.dz()); },
+                b -> new Fx(b.readUnsignedByte(), b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat(), b.readFloat()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static volatile Consumer<Fx> clientFx;
+
+    /** Sends the effect of cast {@code cast} at {@code at}, looking along {@code dir}, to the players near it. At most one packet per cast; over the per-tick effect budget it is simply not shown. */
+    public static void sendFx(net.minecraft.server.level.ServerLevel level, int cast, net.minecraft.world.phys.Vec3 at, net.minecraft.world.phys.Vec3 dir) {
+        if (SystemFxRules.style(cast) == null || !com.newuniverse.nusmp.perf.PerfBudgets.effectPacket(level.getGameTime())) return;
+        PacketDistributor.sendToPlayersNear(level, null, at.x, at.y, at.z, SystemFxRules.RANGE, new Fx(cast, (float) at.x, (float) at.y, (float) at.z, (float) dir.x, (float) dir.y, (float) dir.z));
+    }
+
     public static void send(ServerPlayer p, Hud h) { PacketDistributor.sendToPlayer(p, h); }
 
     public static void send(ServerPlayer p, View v) { PacketDistributor.sendToPlayer(p, v); }
@@ -96,6 +116,7 @@ public final class SystemNet {
         r.playToServer(Req.TYPE, Req.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) SystemService.onReq(sp, payload.kind(), payload.arg()); }));
         r.playToClient(View.TYPE, View.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<View> c = clientView; if (c != null) c.accept(payload); }));
         r.playToClient(Hud.TYPE, Hud.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Hud> c = clientHud; if (c != null) c.accept(payload); }));
+        r.playToClient(Fx.TYPE, Fx.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Fx> c = clientFx; if (c != null) c.accept(payload); }));
         r.playToClient(Cutscene.TYPE, Cutscene.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { Consumer<Cutscene> c = clientCutscene; if (c != null) c.accept(payload); }));
     }
 }

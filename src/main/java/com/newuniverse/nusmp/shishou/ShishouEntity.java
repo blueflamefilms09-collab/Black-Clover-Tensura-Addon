@@ -98,6 +98,7 @@ public class ShishouEntity extends PathfinderMob {
         // rework: pet mode (server setting pet.mode; each goal guards itself, off = the goals above behave as before)
         this.goalSelector.addGoal(3, new ShishouPetGoals.PetKeepGoal(this));
         this.targetSelector.addGoal(0, new ShishouPetGoals.PetOwnerTargetGoal(this));
+        this.targetSelector.addGoal(0, new ShishouAiGoal(this));                                        // lane shinso-ui: the sword AI (setting swordAi + the toggle in his menu)
     }
 
     // ---------------------------------------------------------------- pet mode (rework)

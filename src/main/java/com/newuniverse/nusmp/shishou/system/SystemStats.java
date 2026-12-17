@@ -20,7 +20,9 @@ import java.util.List;
 public final class SystemStats {
     private SystemStats() {}
 
-    public static final int MAX_LINES = 18;
+    public static final int MAX_LINES = 32;
+    /** Lane shinso-ui: a line that starts with this is a heading of the Stats page (the wielder block, the sword block), drawn gold. */
+    public static final String HEAD = "== ";
 
     private static String compact(double v) { return SystemGate.compact(v); }
 
@@ -54,6 +56,7 @@ public final class SystemStats {
 
     public static List<String> lines(ServerPlayer p, int shinsoPct) {
         List<String> out = new ArrayList<>();
+        out.add(HEAD + "You, the wielder ==");
         try {
             String race = RaceAPI.getRaceFrom(p).getRace().map(r -> ((ManasRaceInstance) r).getRaceId().getPath().replace('_', ' ')).orElse("none");
             out.add("Race: " + race);
@@ -74,6 +77,29 @@ public final class SystemStats {
         out.add("Time played: " + p.getStats().getValue(Stats.CUSTOM.get(Stats.PLAY_TIME)) / 72000 + " h   Walked: " + p.getStats().getValue(Stats.CUSTOM.get(Stats.WALK_ONE_CM)) / 100000 + " km");
         hunted(p, out);
         out.add("Damage dealt: " + compact(p.getStats().getValue(Stats.CUSTOM.get(Stats.DAMAGE_DEALT)) / 10.0));
+        sword(p, out);
         return out;
+    }
+
+    /** Lane shinso-ui (owner): the sword's own stats under the wielder's: level and progress, mana, durability, rank and stone value, skills open, kills, steps, order. Guarded: no sword data, no block. */
+    private static void sword(ServerPlayer p, List<String> out) {
+        try {
+            if (!com.newuniverse.nusmp.shishou.ShishouData.bound() || p.getServer() == null) return;
+            var rec = com.newuniverse.nusmp.shishou.ShishouData.get().record();
+            SystemState st = SystemData.get(p.getServer()).state();
+            long now = p.level().getGameTime();
+            out.add(HEAD + "Shishou, the sword ==");
+            out.add("Sword level: " + rec.level() + "   next level " + Math.round(rec.progress() * 100.0) + "%");
+            out.add(pair("Sword mana", rec.mana(now), rec.maxMana()));
+            out.add("Durability: " + (int) st.durability(now) + " / " + SystemRules.DURABILITY_MAX);
+            out.add("Rank " + st.rank() + "   Magic stone value " + compact(st.stone()) + "   Points " + st.points());
+            int open = com.newuniverse.nusmp.shishou.ShishouSkill.availableList(rec.level(), rec.learned()).size();
+            out.add("Sword skills open: " + open + " / " + com.newuniverse.nusmp.shishou.ShishouSkill.values().length + "   Eaten: " + rec.absorbedCount());
+            out.add("Kills: " + rec.kills() + "   Wild kills: " + rec.wildKills() + "   Experience: " + compact(rec.totalExp()));
+            out.add("Mana steps: " + rec.manaSteps() + "   Attack steps: " + rec.attackSteps());
+            out.add("Pet order: " + rec.petOrder().name().toLowerCase(java.util.Locale.ROOT));
+        } catch (RuntimeException | LinkageError e) {
+            // the sword block is a nicety: a fault just leaves it out
+        }
     }
 }

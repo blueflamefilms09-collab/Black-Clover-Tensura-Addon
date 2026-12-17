@@ -655,6 +655,13 @@ for _id in _ids:
         add(sk + "learn_" + _id, sk + "first", "Awakened: " + nm, SK_OP[_id] + " Acquire the skill " + nm + ".", "minecraft:nether_star", ev("skill.acquired", 1, _id), frame="challenge", xp=150)
     else:
         _plain.append((_id, nm))
+# Lane shinso-ui (rule 24): the System window, casts, Library and the sword AI (events fired by shishou.system.SystemCast / SystemLibrary / SystemService / ShishouAiGoal). In Announce-san's and Shishou's own voices.
+add(sk + "shinso_evolve", sk + "learn_shinso_system", "First Form", "\"A new form is only a skill that stopped being afraid of the next.\" - Announce-san. Awaken or evolve a skill in the System window.", "minecraft:experience_bottle", ev("shinso.evolve"), xp=30)
+add(sk + "shinso_cast", sk + "learn_shinso_system", "Say It Out Loud", "\"A skill unused is only a rumour.\" - Announce-san. Use any cast of the System.", "minecraft:blaze_powder", ev("shinso.cast"), xp=30)
+add(sk + "shinso_casts_10", sk + "shinso_cast", "Ten Voices", "\"Ten casts. I have started to recognise your breathing.\" - Announce-san. Use System casts ten times.", "minecraft:fire_charge", ev("shinso.cast", 10), frame="goal", xp=80)
+add(sk + "shinso_library", sk + "learn_shinso_system", "Reading Hour", "\"Open the book. It will not bite. Probably.\" - Announce-san. Study a book of the System Library.", "minecraft:book", ev("shinso.library"), xp=30)
+add(sk + "shinso_library_8", sk + "shinso_library", "The Whole Shelf", "\"Eight books, and not one dog-eared page. Admirable.\" - Announce-san. Study the Library eight times.", "minecraft:enchanted_book", ev("shinso.library", 8), frame="goal", xp=100)
+add(sk + "shinso_sword_ai", sk + "learn_shishou", "He Hunts Alone", "\"Throw me and watch. I choose my own.\" - Shishou. Let Shishou pick his own target after you throw him.", "minecraft:iron_sword", ev("shinso.ai"), xp=30)
 # the other skills fill extra tabs of at most 20 (the tab layout keeps every tab short): Skills II, III, ... each headed by a "Skill Shelf" advancement
 SK_CHUNK = 20
 for _n in range(0, len(_plain), SK_CHUNK):

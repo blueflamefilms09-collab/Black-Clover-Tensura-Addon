@@ -74,7 +74,7 @@ public final class SystemService {
     public static void onValue(MinecraftServer server, long value) {
         if (server == null || value <= 0L) return;
         SystemState s = st(server);
-        s.gainAuthority(server.overworld().getGameTime(), AuthorityRules.stoneGain(value));                    // 6.25.0: a meal also feeds her Authority
+        s.gainAuthority(server.overworld().getGameTime(), SystemLibraryRules.boostedGain(AuthorityRules.stoneGain(value), s.libLearned()));                    // 6.25.0: a meal also feeds her Authority
         int gained = s.addStone(value);
         ServerPlayer mw = onlineWielder(server);
         if (mw != null) growMastery(mw, SystemGate.mealShare(value) + gained * SystemGate.PER_RANK);          // 7.x: ranks fill the Shinso System's mastery (Potential Release needs it full)
@@ -137,7 +137,7 @@ public final class SystemService {
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
                 (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
                 shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
-                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff()));
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff(), rec.learned(), s.libLearned(), SystemRules.seconds(Math.max(0L, s.libReadyAt() - now)), s.libFails()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -152,7 +152,7 @@ public final class SystemService {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
                 SystemState.Buy r = s.buy(n);
                 switch (r) {
-                    case OK -> { s.announce("《" + n.english + " acquired.》"); say(p, "《" + n.english + " acquired.》", ChatFormatting.AQUA); }
+                    case OK -> { s.announce("《" + n.english + " acquired.》"); say(p, "《" + n.english + " acquired.》", ChatFormatting.AQUA); com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.evolve"); }
                     case FAILED_RETRY -> { s.announce("《Evolution failed. Try again.》"); say(p, "《Evolution failed. Try again.》", ChatFormatting.RED); }
                     case NO_POINTS -> say(p, "《Not enough Evolution points.》", ChatFormatting.GRAY);
                     case NEEDS_FIRST -> say(p, "《The earlier skill is needed first.》", ChatFormatting.GRAY);
@@ -160,6 +160,11 @@ public final class SystemService {
                 }
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
+            }
+            case SystemNet.KIND_STUDY -> SystemLibrary.study(p, arg);                                                   // lane shinso-ui: study a Library book (the server rolls, charges and rests)
+            case SystemNet.KIND_CAST -> {                                                                              // lane shinso-ui: the Use button of a skill entry (the server checks node, lock, rest and Authority as for the key)
+                if (SystemCastRules.Cast.byIndex(arg) == null) return;
+                SystemCast.run(p, arg);
             }
             case SystemNet.KIND_TOGGLE -> {                                                                            // 7.x: the Casts page switch "she may use this on her own"
                 if (arg >= 100) {                                                                                      // 100 + n: the behaviour switches (chatter, Top Priority, Forecast)
@@ -204,6 +209,21 @@ public final class SystemService {
         MinecraftServer server = p.getServer();
         return server != null && st(server).has(n);
     }
+
+    /** Lane shinso-ui: is this wheel entry (0..OWN-1 System/Release, then the sword modes, then the node casts) open for the wielder? Telekinesis, System and Potential Release always; a sword mode when {@link #modeUnlocked}; a cast when its node is owned. */
+    public static boolean wheelOpen(ServerPlayer p, int ownCount, int swordEnd, int index) {
+        if (index < ownCount) return true;
+        if (index >= swordEnd) {
+            SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(index - swordEnd);
+            MinecraftServer server = p.getServer();
+            return c != null && server != null && st(server).has(c.node);
+        }
+        com.newuniverse.nusmp.shishou.ShishouModes.Mode m = com.newuniverse.nusmp.shishou.ShishouModes.byIndex(index - ownCount);
+        return m == null || modeUnlocked(p, m.id());
+    }
+
+    /** Lane shinso-ui: is the sword AI switched on in his menu (default on)? The server setting {@code swordAi} is checked by the caller. */
+    public static boolean swordAiOn(MinecraftServer server) { return server != null && !SystemCastRules.switchOff(st(server).castOff(), SystemCastRules.SW_SWORD_AI); }
 
     /** One press of a node cast (Inferno Burst ... Guardian Armour); index into {@link SystemCastRules.Cast}. */
     public static void cast(ServerPlayer p, int index) {

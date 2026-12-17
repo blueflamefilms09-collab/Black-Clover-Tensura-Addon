@@ -26,7 +26,18 @@ public class ShinsoSystemSkill extends NUSkill {
     private static final int OWN = IDS.length, SWORD_END = OWN + ShishouModes.COUNT, CASTS = com.newuniverse.nusmp.shishou.system.SystemCastRules.Cast.values().length, TOTAL = SWORD_END + CASTS;
 
     @Override public int getModes(ManasSkillInstance i) { return TOTAL; }
-    @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), TOTAL); }
+    /** Lane shinso-ui (owner): the scroll shows only what the wielder has unlocked, like the sword does (setting {@code wheelShowsOnlyUnlocked}; off, or no player, = the old wheel of every entry). */
+    @Override
+    public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) {
+        int step = reverse ? -1 : 1;
+        if (!(e instanceof ServerPlayer p) || !com.newuniverse.nusmp.shishou.ShishouConfig.wheelOnlyOpen()) return Math.floorMod(mode + step, TOTAL);
+        int next = mode;
+        for (int k = 0; k < TOTAL; k++) {
+            next = Math.floorMod(next + step, TOTAL);
+            if (SystemService.wheelOpen(p, OWN, SWORD_END, next)) return next;
+        }
+        return mode;
+    }
 
     @Override
     public String getModeId(ManasSkillInstance i, int mode) {

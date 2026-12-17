@@ -36,8 +36,15 @@ public final class SystemCommand {
                         .then(Commands.literal("revoke").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, false)))))
                 .then(Commands.literal("auto").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b))
                         .then(Commands.literal("on").executes(c -> auto(c, true))).then(Commands.literal("off").executes(c -> auto(c, false)))))
-                .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast"}, b))
+                .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast", "sword_ai"}, b))
                         .then(Commands.literal("on").executes(c -> sw(c, true))).then(Commands.literal("off").executes(c -> sw(c, false)))))
+                .then(Commands.literal("cast").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b)).executes(SystemCommand::castNow)))
+                .then(Commands.literal("library")
+                        .then(Commands.literal("learn").then(Commands.argument("book", IntegerArgumentType.integer(0, SystemLibraryRules.BOOKS - 1)).then(Commands.argument("skill", IntegerArgumentType.integer(0, SystemLibraryRules.SKILLS_PER_BOOK - 1)).executes(SystemCommand::libLearn))))
+                        .then(Commands.literal("clear").executes(c -> libSet(c, 0L, "cleared")))
+                        .then(Commands.literal("all").executes(c -> libSet(c, -1L, "all learned")))
+                        .then(Commands.literal("rest").then(Commands.argument("seconds", IntegerArgumentType.integer(0, 86400)).executes(SystemCommand::libRest)))
+                        .then(Commands.literal("status").executes(SystemCommand::libStatus)))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
     }
@@ -100,7 +107,7 @@ public final class SystemCommand {
     private static int sw(CommandContext<CommandSourceStack> c, boolean on) {
         SystemState s = state(c);
         if (s == null) return fail(c, "No server.");
-        int i = switch (StringArgumentType.getString(c, "which")) { case "chatter" -> SystemCastRules.SW_CHATTER; case "top_priority" -> SystemCastRules.SW_TOP_PRIORITY; case "forecast" -> SystemCastRules.SW_FORECAST; default -> -1; };
+        int i = switch (StringArgumentType.getString(c, "which")) { case "chatter" -> SystemCastRules.SW_CHATTER; case "top_priority" -> SystemCastRules.SW_TOP_PRIORITY; case "forecast" -> SystemCastRules.SW_FORECAST; case "sword_ai" -> SystemCastRules.SW_SWORD_AI; default -> -1; };
         if (i < 0) return fail(c, "Unknown switch.");
         if (SystemCastRules.switchOff(s.castOff(), i) == !on) { done(c); return say(c, "Already " + (on ? "on" : "off") + "."); }
         s.setCastOff(SystemCastRules.toggleSwitch(s.castOff(), i));
@@ -133,6 +140,48 @@ public final class SystemCommand {
         if (grant) s.adminGrant(n); else s.adminRevoke(n);
         done(c);
         return say(c, (grant ? "Granted " : "Revoked ") + n.english + ".");
+    }
+
+    /** /multiverse shishou system cast <id>: runs that cast now for the command's player, free of Authority and of the release lock and ignoring its node (an admin test of every cast, rule 21/23). */
+    private static int castNow(CommandContext<CommandSourceStack> c) {
+        ServerPlayer p = c.getSource().getPlayer();
+        if (p == null) return fail(c, "Run this as a player.");
+        String id = StringArgumentType.getString(c, "cast");
+        for (SystemCastRules.Cast k : SystemCastRules.Cast.values()) if (k.id.equals(id)) return SystemCast.exec(p, k.ordinal(), true) ? say(c, k.english + " cast.") : fail(c, k.english + " did not cast (rest or no target).");
+        return fail(c, "Unknown cast: " + id);
+    }
+
+    /** /multiverse shishou system library learn <book> <skill> | clear | all | rest <seconds> | status: the Library state for tests (rule 21/23). */
+    private static int libLearn(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        s.libLearn(IntegerArgumentType.getInteger(c, "book"), IntegerArgumentType.getInteger(c, "skill"));
+        done(c);
+        return say(c, "Library skills learned: " + SystemLibraryRules.learnedCount(s.libLearned()) + " of " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + ".");
+    }
+
+    private static int libSet(CommandContext<CommandSourceStack> c, long mask, String what) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        s.adminLibrary(mask, 0L, 0);
+        done(c);
+        return say(c, "Library " + what + "; the desk is free and the pity is reset.");
+    }
+
+    private static int libRest(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        long now = c.getSource().getLevel().getGameTime();
+        s.libRest(now + IntegerArgumentType.getInteger(c, "seconds") * 20L);
+        done(c);
+        return say(c, "The desk rests for " + IntegerArgumentType.getInteger(c, "seconds") + " s.");
+    }
+
+    private static int libStatus(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        long now = c.getSource().getLevel().getGameTime();
+        return say(c, "Library: " + SystemLibraryRules.learnedCount(s.libLearned()) + " skills (mask 0x" + Long.toHexString(s.libLearned()) + "), desk " + (now < s.libReadyAt() ? "resting " + SystemRules.seconds(s.libReadyAt() - now) + " s" : "free") + ", failed tries " + s.libFails() + ".");
     }
 
     private static int timers(CommandContext<CommandSourceStack> c) {
