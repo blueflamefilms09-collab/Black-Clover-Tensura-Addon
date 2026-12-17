@@ -128,6 +128,7 @@ public final class SummonerArts {
         }
         SummonerPower.spend(p, art.cost);
         startWait(p, art);
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "summoner.art", art.id);   // advancements
         return Component.literal(done);
     }
 

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_art",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_art_descent_of_rion.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_art_descent_of_rion.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_summoner_art_descent_of_rion": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "summoner.art",
+        "arg": "descent_of_rion"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_summoner_art_descent_of_rion"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

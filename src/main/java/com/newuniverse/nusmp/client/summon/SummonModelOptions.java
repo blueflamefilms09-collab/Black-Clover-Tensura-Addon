@@ -21,6 +21,6 @@ public final class SummonModelOptions {
     }
 
     public static boolean newModels() {
-        try { return NEW_MODELS.get(); } catch (RuntimeException | IllegalStateException e) { return true; }
+        try { return NEW_MODELS.get(); } catch (RuntimeException e) { return true; }
     }
 }

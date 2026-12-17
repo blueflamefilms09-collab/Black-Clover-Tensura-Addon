@@ -154,6 +154,7 @@ public final class SummonerPower {
 
     /** Hayate's Instant Kill on a weak, non-boss, non-player foe: a blow that is surely deadly, still dealt as the follower's own (kill credit goes to the owner). */
     static boolean finish(Mob follower, ServerPlayer owner, LivingEntity target) {
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(owner, "summoner.verdict");   // advancements
         return strike(follower, owner, target, target.getHealth() * 10.0f + 10.0f);
     }
 

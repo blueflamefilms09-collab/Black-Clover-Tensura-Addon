@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_art",
+  "display": {
+    "icon": {
+      "id": "minecraft:end_crystal"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_art_all_awaken.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_art_all_awaken.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_summoner_art_all_awaken": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "summoner.art",
+        "arg": "all_awaken"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_summoner_art_all_awaken"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

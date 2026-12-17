@@ -609,6 +609,26 @@ for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
         ev("gacha.trust", 1, cid + ":5"), frame="goal", xp=60)
 
 
+# Summoner / Summoner of Beginnings (lane SUMMONER, rule 24): filed in the Unlimited Gacha tab (the followers tab), no new tab.
+# Events (fired on the server): summoner.grimoire, summoner.fuse <card>, summoner.awaken <card>, summoner.art <art id>, summoner.verdict, shop.skill_scroll.
+SU = "followers/summoner_"
+add(SU + "grimoire", fo + "first", "The Grimoire", "\"Every name in this book once answered a call.\" - the Grimoire of Beginnings. Open the Summoner's grimoire.",
+    "minecraft:enchanted_book", ev("summoner.grimoire"), xp=20)
+add(SU + "fuse", SU + "grimoire", "Two Become One", "\"Two pages, one verdict.\" - the Grimoire of Beginnings. Fuse two cards into a new one.",
+    "minecraft:smithing_table", ev("summoner.fuse"), xp=40)
+add(SU + "awaken", SU + "grimoire", "Awaken", "\"Wake. The world forgets, but you do not.\" - the Summoner of Beginnings. Wake a card's big move.",
+    "minecraft:beacon", ev("summoner.awaken"), frame="goal", xp=60)
+add(SU + "art", SU + "awaken", "A God's Art", "\"A king's word is a law that walks.\" - the Summoner of Beginnings. Cast one of the God arts.",
+    "minecraft:nether_star", ev("summoner.art"), frame="challenge", xp=150)
+for art_, nm_ in (("grand_muster", "Grand Muster"), ("kings_territory", "King's Territory"), ("all_awaken", "All Awaken"), ("descent_of_rion", "Descent of Rion")):
+    add(SU + "art_" + art_, SU + "art", nm_, "\"Let it be written.\" - the Summoner of Beginnings. Cast " + nm_ + ".",
+        "minecraft:end_crystal", ev("summoner.art", 1, art_), frame="challenge", xp=100)
+add(SU + "verdict", SU + "art", "Divine Verdict", "\"It was decided before you drew breath.\" - the Summoner of Beginnings. Let your army end a beaten foe with the Divine Verdict.",
+    "minecraft:wither_skeleton_skull", ev("summoner.verdict"), frame="challenge", xp=150)
+add(fo + "skill_scroll", fo + "first", "A Witch's Bargain", "\"Gold buys what the world forgot to hide.\" - the Black Market witch. Learn a skill from a scroll she sold you.",
+    "minecraft:book", ev("shop.skill_scroll"), xp=40)
+
+
 # lane KIT-B (merged 6.51.0): the gifts the UR / SUR followers hand over as trust grows. Events (gacha/FollowerTrust.settle): follower.gift <card> for every skill copy handed over, follower.sworn <card> once at Sworn.
 add(fo + "first_gift", fo + "first", "A Follower's Gift", "\"Take it. I have no use for it that you cannot give it a better one.\" - a follower of the Gacha. Be given a skill by a follower who trusts you.",
     "minecraft:golden_apple", ev("follower.gift"), xp=25)

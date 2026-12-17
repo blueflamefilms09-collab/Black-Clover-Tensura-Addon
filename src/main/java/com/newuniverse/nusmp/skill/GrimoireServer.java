@@ -243,7 +243,7 @@ public final class GrimoireServer {
     }
 
     /** Opens the book (or refreshes it): the card menu's open request calls this when the setting summonerScreen is grimoire. */
-    public static void open(ServerPlayer p) { markOpen(p); send(p); }
+    public static void open(ServerPlayer p) { markOpen(p); send(p); com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "summoner.grimoire"); }
 
     // ---------------------------------------------------------------- the clicks
     private static void say(ServerPlayer p, String text) { SkillUtil.fail(p, text); }
@@ -311,6 +311,7 @@ public final class GrimoireServer {
                 for (Mob m : mine) if (SummonerSpecialRunner.queueAwakened(m, now + 4L * queued)) queued++;
                 if (queued == 0) { SkillUtil.refund(p, price); say(p, "This card has no awakened move yet."); return; }
                 tag(p, K_WAKE).putLong(a, now + SummonerRules.awakeningCooldown(Summons.topCommand(p)));
+                com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "summoner.awaken", a);   // advancements
             }
             case GrimoireView.STRENGTHEN -> {
                 if (a.isEmpty()) { skill.onPressed(inst, p, 0, SummonerRules.STRENGTHEN); return; }   // everyone in the field
@@ -361,6 +362,7 @@ public final class GrimoireServer {
                 add(p, a, -1);        // both go and the result comes in one step: nothing can be doubled or lost between them
                 add(p, b, -1);
                 add(p, GrimoireCatalog.IDS[r], 1);
+                com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "summoner.fuse", GrimoireCatalog.IDS[r]);   // advancements
             }
             case GrimoireView.ORDER -> p.getPersistentData().putInt(K_ORDER, GrimoireRules.cleanOrder(n));
             case GrimoireView.ART -> {

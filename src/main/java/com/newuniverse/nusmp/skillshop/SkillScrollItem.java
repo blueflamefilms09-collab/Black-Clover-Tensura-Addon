@@ -108,6 +108,7 @@ public final class SkillScrollItem extends Item {
             sp.displayClientMessage(Component.literal("The scroll crumbles in your hand, but nothing was learned: it is kept.").withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.fail(stack);
         }
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(sp, "shop.skill_scroll");   // advancements
         stack.shrink(1);                                                           // used up only because it worked
         return InteractionResultHolder.sidedSuccess(stack, false);
     }

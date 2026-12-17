@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/summoner_grimoire",
+  "display": {
+    "icon": {
+      "id": "minecraft:beacon"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_awaken.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_awaken.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_summoner_awaken": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "summoner.awaken"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_summoner_awaken"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}
