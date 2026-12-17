@@ -330,7 +330,7 @@ public class SummonerSkill extends NUSkill {
 
         int max = SummonRules.maxSummons(NUConfig.SUMMON_MAX.get(), NUConfig.SUMMON_MAX_MASTERED.get(), tier);
         int want = SummonRules.mobCount(card, tier);
-        int count = SummonRules.allowed(Summons.owned(player).size(), max, want);
+        int count = SummonRules.allowed(Summons.cards(player).size(), max, want);
         if (count <= 0) {
             SkillUtil.fail(player, SkillMsg.t("summoner.cap", "You can only have %s summons at once.", max));
             return;
@@ -390,6 +390,11 @@ public class SummonerSkill extends NUSkill {
 
     /** The cap that applies to this player's upkeep: their strongest Summoner skill's, or no trimming if they have neither. */
     static int capFor(ServerPlayer player) {
+        int base = capForCards(player);
+        return NUConfig.summonerRealFighters() ? Math.max(base, NUConfig.summonerMaxActive()) : base;   // 6.76.0: the grimoire's followers fill the field up to summonerMaxActive
+    }
+
+    private static int capForCards(ServerPlayer player) {
         var skills = SkillAPI.getSkillsFrom(player);
         var lord = skills.getSkill(NUSkills.LORD_OF_SUMMONS.get().getRegistryName());
         if (lord.isPresent()) return SummonRules.maxSummons(NUConfig.SUMMON_MAX.get(), NUConfig.SUMMON_MAX_MASTERED.get(), Tier.ULTIMATE);

@@ -74,6 +74,13 @@ Click the name of a card in the grimoire, type, press Enter. The model stays the
 | Solwing | Quatro + Zephyrine |
 | Vespergriff | Hatch + Griff |
 
+**They are secrets. The owner wants players to find them.** Pictures: `images/grimoire_secret.png` (not found yet), `images/grimoire_fusion.png` (found).
+
+- The table above is for you, not for players. Never show it in chat, in advancements or in the Create page.
+- The fusion page shows every card as a partner. Cards that do not fit and cards with a secret say the same: "choose it and see". When a pair is right, a dark shape appears with "? ? ?".
+- A card that still has a secret partner gives a small hint, but does not say who.
+- The first time it is made: save its id for this player for ever, send it in `GrimoireView.found`, and play a special moment (light, sound, name in large letters). From then on the book shows name and picture. The page counts "secrets found 1 / 8".
+- The server decides what comes out. It also checks fusions that the player has not found.
 - They need exactly these two cards. The rank may differ. The fusion has the higher rank.
 - Strength: 1.6 times the stronger of the two. It takes 2 places in the field. At most 1 of each kind and 2 in total.
 - Nothing is lost: both cards sleep inside, with name, stars and strength. `SPLIT` gives them back. Do both steps in one go on the server, so no card can be doubled.

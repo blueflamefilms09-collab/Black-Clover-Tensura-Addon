@@ -9,6 +9,9 @@ public final class SummonerPowerRules {
    public static final double MAX_REDUCTION = 0.8;
    public static final int FULL_ATTACKERS = 6;
    public static final double SWARM_SHARE = 0.35;
+   /** Ultimate only: each hit reaches TR Nightmare's God grade (250), the whole army together stays where it was. */
+   public static final double GOD_HIT = 1.25;
+   public static final double GOD_SWARM_SHARE = 0.12;
 
    private SummonerPowerRules() {
    }
@@ -37,13 +40,13 @@ public final class SummonerPowerRules {
    }
 
    /** The n-th follower (0 = first) hitting the same target. */
-   public static double swarmShare(int n) {
-      return n < FULL_ATTACKERS ? 1.0 : SWARM_SHARE;
+   public static double swarmShare(Tier tier, int n) {
+      return n < FULL_ATTACKERS ? 1.0 : tier.ultimate() ? GOD_SWARM_SHARE : SWARM_SHARE;
    }
 
-   public static double rawHit(int rank, int cmd, double abilityMult, double armyPower) {
+   public static double rawHit(Tier tier, int rank, int cmd, double abilityMult, double armyPower) {
       double p = Double.isFinite(armyPower) ? Math.max(0.0, Math.min(5.0, armyPower)) : 1.0;
-      return RAW[rank(rank)] * command(cmd) * Math.max(0.0, abilityMult) * p;
+      return (tier.ultimate() ? GOD_HIT : 1.0) * RAW[rank(rank)] * command(cmd) * Math.max(0.0, abilityMult) * p;
    }
 
    /** Never weaker than the creature is today. */
@@ -96,14 +99,19 @@ public final class SummonerPowerRules {
       return !tier.ultimate() ? -1 : tier == Tier.ULTIMATE_MASTERED ? 4 : UltimateClass.milestone(masteryFrac);
    }
 
-   /** Share of the target's resistance and armour that a follower ignores: 10, 20, 30, 40, 50 %. */
+   /** Share of the target's resistance and armour that a follower ignores: 20, 40, 60, 80, 100 %. Azathoth ignores all of it. */
    public static double pierce(int godStep) {
-      return godStep < 0 ? 0.0 : 0.1 * (Math.min(4, godStep) + 1);
+      return godStep < 0 ? 0.0 : 0.2 * (Math.min(4, godStep) + 1);
+   }
+
+   /** Below this share of health a weaker foe is ended: 0, 0, 25, 50, 100 %. The last step is Azathoth's rule: under 60 % of your EP, one hit is enough. */
+   public static double verdictHealth(int godStep) {
+      return godStep < 2 ? 0.0 : godStep == 2 ? 0.25 : godStep == 3 ? 0.5 : 1.0;
    }
 
    /** Divine Verdict: ends a weak, already beaten foe. Never a player, never a boss. */
    public static boolean verdict(int godStep, double ownerEp, double targetEp, double healthShare, boolean boss, boolean player) {
-      return godStep >= 2 && !boss && !player && ownerEp > 0 && targetEp < ownerEp * UltimateClass.GOD.killBelow && healthShare <= 0.25;
+      return godStep >= 2 && !boss && !player && ownerEp > 0 && targetEp < ownerEp * UltimateClass.GOD.killBelow && healthShare <= verdictHealth(godStep);
    }
 
    /** Extra damage as a share of max health, at most once a second per target for the whole army. Bosses and players take a tenth. */

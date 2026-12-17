@@ -124,6 +124,10 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
+    public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
+    public static final ModConfigSpec.IntValue SUMMONER_MAX_ACTIVE;
+    public static final ModConfigSpec.ConfigValue<String> SUMMONER_SCREEN;
     // Summoner rework (docs/summoner_rework.md): Allen's Hawk Eye, Spirit Card, Strengthening and Synthesis folded into the Summoner
     public static final ModConfigSpec.BooleanValue SUMMONER_REWORK;
     public static final ModConfigSpec.DoubleValue SUMMONER_MASTERY_PERCENT;
@@ -138,6 +142,13 @@ public final class NUConfig {
         SUMMON_MAX_MASTERED = b.comment("Max summons alive once Summoner is mastered.").defineInRange("maxSummonsMastered", 6, 1, 50);
         SUMMON_MAGICULE_COST = b.comment("Magicules spent per summon.").defineInRange("magiculeCost", 500.0, 0.0, 1.0E9);
         SUMMON_COOLDOWN = b.comment("Cooldown after summoning (same unit Tensura uses for skill cooldowns, believed to be ticks: 20 = 1 second).").defineInRange("cooldown", 100, 0, 1_000_000);
+        SUMMONER_REAL_FIGHTERS = b.comment("6.76.0: the Summoner's creatures fight for real: their hits go through BalanceLaw and the pack's power rules (rank, command, swarm share, EP growth), their health follows the owner's EP, and the creature a cast shows (Hatch, Genbu, Ellie, Dradra, Merus, Tsubame, Solarin) stays as a fighting follower for a while instead of a harmless show of three seconds. false = the old plain mob hits and the short appearances.").define("summonerRealFighters", true);
+        SUMMONER_SPECIALS = b.comment("6.76.0: followers use their own special move from the pack (Hayate's dash and gale, Cerorin's bites, Mira's reflect, Hatch's needle, Genbu's guard, Ellie's gravity, Okiyosan's nail, Dradra's fire cone). false = only the normal blow. Needs summonerRealFighters.").define("summonerSpecials", true);
+        SUMMONER_GOD_STEPS = b.comment("6.76.0: the God steps of Summoner of Beginnings (resistance and armour ignored, Crushing Presence, Divine Verdict, Army of One) and the Spirit Power bar that fills from follower kills. false = none of them. Needs summonerRealFighters.").define("summonerGodSteps", true);
+        SUMMONER_SCREEN = b.comment("6.76.0: the Summoner's screen: grimoire = the open book (cards, create, fuse, army, power, God arts), old = the card menu of 6.71.0.").defineInList("summonerScreen", "grimoire", java.util.List.of("grimoire", "old"));
+        SUMMONER_ARMY_POWER = b.comment("6.76.0: strength of all the Summoner's followers' hits, 0 to 5 (1 = the pack's numbers, 0 = they never beat the old plain hit).").defineInRange("summonerArmyPower", 1.0, 0.0, 5.0);
+        SUMMONER_CARD_BLESSINGS = b.comment("6.76.0: every card the Summoner holds makes the player stronger (the heart of Allen's skill). false = no card blessing.").define("summonerCardBlessings", true);
+        SUMMONER_MAX_ACTIVE = b.comment("6.76.0: most Summoner followers one player may have out at once, on top of the card cap of the Summoner skill (the server may lower it).").defineInRange("summonerMaxActive", 16, 1, 64);
         b.pop();
 
         b.push("wavelash");
@@ -438,6 +449,13 @@ public final class NUConfig {
     public static boolean ucClassMastery() { return live(UC_CLASS_MASTERY); }
     public static boolean ucMasteredTier() { return live(UC_MASTERED_TIER); }
     public static boolean summonerGodClass() { return live(SUMMONER_GOD_CLASS); }
+    public static boolean summonerRealFighters() { return live(SUMMONER_REAL_FIGHTERS) && live(SUMMONER_REWORK); }
+    public static double summonerArmyPower() { double v = live(SUMMONER_ARMY_POWER); return Double.isFinite(v) ? Math.max(0.0, Math.min(5.0, v)) : 1.0; }
+    public static boolean summonerGodSteps() { return live(SUMMONER_GOD_STEPS) && live(SUMMONER_REAL_FIGHTERS); }
+    public static boolean summonerGrimoire() { return "grimoire".equals(live(SUMMONER_SCREEN)) && live(SUMMONER_REAL_FIGHTERS); }
+    public static boolean summonerSpecials() { return live(SUMMONER_SPECIALS); }
+    public static boolean summonerCardBlessings() { return live(SUMMONER_CARD_BLESSINGS); }
+    public static int summonerMaxActive() { return Math.max(1, Math.min(64, live(SUMMONER_MAX_ACTIVE))); }
     public static boolean ucMilestones() { return live(UC_MILESTONES); }
     public static boolean ucClassDamage() { return live(UC_CLASS_DAMAGE); }
     public static double ucLateShare() { return com.newuniverse.nusmp.skill.rules.UltimateClass.clampLateShare(live(UC_LATE_SHARE)); }

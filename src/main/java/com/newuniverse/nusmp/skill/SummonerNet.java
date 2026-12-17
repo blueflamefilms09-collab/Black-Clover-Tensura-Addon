@@ -72,6 +72,7 @@ public final class SummonerNet {
         try { opt = held(p); } catch (RuntimeException e) { return; }
         if (opt.isEmpty() || !(opt.get().getSkill() instanceof SummonerSkill s)) return;
         ManasSkillInstance inst = opt.get();
+        if (kind == OPEN && NUConfig.summonerGrimoire()) { GrimoireServer.open(p); return; }   // 6.76.0: the open grimoire replaces how the menu looks (setting summonerScreen)
         if (kind == CAST) {
             if (mode < 0 || mode >= s.getModes(inst) || !listed(s, mode)) return;
             s.onPressed(inst, p, 0, mode);

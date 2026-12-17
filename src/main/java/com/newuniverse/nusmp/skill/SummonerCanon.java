@@ -160,6 +160,7 @@ final class SummonerCanon {
             for (LivingEntity a : SkillTargets.alliesAround(p, p.position(), 16.0)) a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, ticks, 1, true, true));
             n++;
         }
+        n += SummonerSpecialRunner.awakenAll(p, 4, 16);   // 6.76.0: the fighting followers also use their own awakened move (pack file 2), at most 16, 4 ticks apart
         if (n > 0) SkillFx.ring(p.serverLevel(), p.position(), 6.0, GOLD);
         return n;
     }

@@ -17,7 +17,7 @@ public final class GrimoirePreview {
     static final int S = 3;
     static File tex; static BufferedImage font; static final Map<String, String> LANG = new HashMap<>(); static final Map<String, BufferedImage> PICS = new HashMap<>();
     static BufferedImage pic(String id) { return PICS.computeIfAbsent(id, k -> { try { File f = new File(tex, k + ".png"); return f.exists() ? ImageIO.read(f) : null; } catch (Exception e) { throw new RuntimeException(e); } }); }
-    static final class Pic implements GrimoireBook.Ink {
+    static class Pic implements GrimoireBook.Ink {
         final BufferedImage img = new BufferedImage(400 * S, 266 * S, BufferedImage.TYPE_INT_RGB); final Graphics2D g = img.createGraphics(); boolean quiet;
         Pic() { g.setPaint(new GradientPaint(0, 0, new Color(0x6FA0D8), 0, 266 * S, new Color(0x4C7A3A))); g.fillRect(0, 0, 400 * S, 266 * S); g.setColor(new Color(0, 0, 8, 119)); g.fillRect(0, 0, 400 * S, 266 * S); g.scale(S, S); g.translate(10, 11); g.setFont(new Font(Font.MONOSPACED, Font.BOLD, 9)); }
         public void fill(int x, int y, int w, int h, int c) { if (quiet || w <= 0 || h <= 0) return; g.setColor(new Color(c, true)); g.fillRect(x, y, w, h); }
@@ -49,15 +49,15 @@ public final class GrimoirePreview {
             List.of(o("hatch", 0, 7, 5200, 1, 14, true, true), o("hayate", 1, 7, 5200, 1, 14, true, true), o("tsubame", 2, 7, 6100, 1, 14, true, true), o("solarin", 3, 7, 6900, 1, 14, true, true), o("rocanel", 4, 7, 7800, 1, 14, true, true), o("genbu", 5, 7, 8600, 1, 14, true, true), o("okiyosan", 6, 7, 9900, 1, 14, true, true), o("dradra", 7, 7, 14000, 2, 14, true, true), o("merus", 8, 7, 24000, 4, 14, true, true),
                 o("luvanka", 1, 8, 52000, 1, 2, true, true), o("pectan", 3, 8, 60000, 1, 2, false, false), o("onuba", 4, 8, 66000, 1, 2, false, false), o("macris", 5, 8, 72000, 3, 2, true, false), o("magra", 7, 8, 98000, 2, 2, false, false)),
             List.of(l("health", 2, .84, "+126%", 0), l("attack", 2, .91, "+91%", 0), l("armour", 2, .55, "+11", 0), l("speed", 2, .62, "+31%", 0), l("mana", 2, .70, "+42%", 0), l("regen", 2, .38, "+38%", 0)), pas,
-            List.of(l("muster", 1, 1, "800", 0), l("territory", 0, 0, "75% mastery", 0), l("awaken", 1, .86, "2500", 0), l("pact", 2, .71, "3000", 0), l("rion", 0, 0, "100% mastery", 0)));
+            List.of(l("muster", 1, 1, "800", 0), l("territory", 0, 0, "75% mastery", 0), l("awaken", 1, .86, "2500", 0), l("pact", 2, .71, "3000", 0), l("rion", 0, 0, "100% mastery", 0)), List.of("fenrath"));
     }
     static GrimoireView unique() {
         List<Line> pas = new ArrayList<>(); for (int i = 0; i < PASSIVES.length; i++) pas.add(l(PASSIVES[i], i < 3 ? 2 : 0, 0, i < 3 ? "" : i == 3 ? "40%" : i == 4 ? "70%" : "Ultimate", 0));
         return new GrimoireView(false, .31F, 30, 0, 0, 0, 2100, 9000, 2, 6, 0, new Hell(7, .6F, 22, 72), List.of(c("spidey", 0, 3, 6, 1, 1, 0, 140, 23, 0), c("finny", 5, 2, 2, 0, 0, 0, 90, 17, 0), c("kabuko", 3, 0, 9, 1, 2, 0, 40, 8, 0)),
             List.of(new Unit(1, "spidey", "", 0, 3, 2, .7F, 0), new Unit(2, "kabuko", "", 3, 0, 0, 1, 0)), List.of(o("spidey", 0, 3, 320, 1, 3, true, true), o("kabuko", 3, 0, 40, 0, 0, true, true), o("finny", 5, 2, 180, 0, 0, true, true), o("bron", 4, 3, 420, 1, 3, false, false)),
-            List.of(l("health", 2, .2, "+30%", 0), l("attack", 2, .12, "+12%", 0), l("armour", 2, .1, "+2", 0), l("speed", 2, .05, "+3%", 0), l("mana", 2, .02, "+1%", 0), l("regen", 2, 0, "+0%", 0)), pas, List.of());
+            List.of(l("health", 2, .2, "+30%", 0), l("attack", 2, .12, "+12%", 0), l("armour", 2, .1, "+2", 0), l("speed", 2, .05, "+3%", 0), l("mana", 2, .02, "+1%", 0), l("regen", 2, 0, "+0%", 0)), pas, List.of(), List.of());
     }
-    static GrimoireView nothing() { return new GrimoireView(true, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, new Hell(0, 0, 100, 100), List.of(), List.of(), List.of(), List.of(), List.of(), List.of()); }
+    static GrimoireView nothing() { return new GrimoireView(true, 0, 10, 0, 0, 0, 0, 0, 0, 0, 0, new Hell(0, 0, 100, 100), List.of(), List.of(), List.of(), List.of(), List.of(), List.of(), List.of()); }
 
     public static void main(String[] a) throws Exception {
         tex = new File(a[0]); Matcher m = Pattern.compile("\"([^\"]+)\": \"((?:[^\"\\\\]|\\\\.)*)\"").matcher(Files.readString(Path.of(a[1]))); while (m.find()) LANG.put(m.group(1), m.group(2).replace("\\\"", "\"")); File out = new File(a[2]); out.mkdirs(); if (a.length > 3) font = ImageIO.read(new File(a[3]));
@@ -86,12 +86,25 @@ public final class GrimoirePreview {
         String[] sent = {""}; GrimoireBook b = new GrimoireBook(ultimate(), (w, p, q, n) -> { asked.add(w); sent[0] = w + p + ":" + q; }, k -> LANG.getOrDefault(k, k)); b.draw(test, -9, -9, 400, true); b.draw(test, -9, -9, 401, true);
         b.click(30, 134); b.draw(test, -9, -9, 402, true); b.click(290, 30); is(b.typing(), true); for (int i = 0; i < 9; i++) b.rubOut(); for (char c : "Snow Fang".toCharArray()) b.write(c); Pic p = new Pic(); b.draw(p, 290, 30, 402, true); ImageIO.write(p.img, "png", new File(out, "grimoire_name.png")); b.endName(true); is(sent[0], GrimoireView.RENAME + "hayate:Snow Fang"); is(b.typing(), false);
         b.draw(test, -9, -9, 403, true); for (int i = 0; i < 12 && !asked.contains(GrimoireView.SPLIT); i++) { b.click(30 + i % 4 * 42, 80 + i / 4 * 54); b.draw(test, -9, -9, 403, true); b.click(280, 196); b.draw(test, -9, -9, 403, true); } is(sent[0], GrimoireView.SPLIT + "fenrath:");
-        while (b.tab() != 2) b.tab(1); b.draw(test, -9, -9, 500, true); b.click(30, 134); Pic q = new Pic(); boolean done = false;                    // Hayate, then every partner until it is Cerorin
-        for (int i = 0; i < 12 && !done; i++) { b.draw(test, -9, -9, 500, true); b.click(30 + i % 4 * 42, 80 + i / 4 * 54); b.draw(test, -9, -9, 500, true); sent[0] = ""; b.click(276, 212); if (sent[0].isEmpty()) { b.draw(test, -9, -9, 500, true); b.click(30, 134); } else done = sent[0].equals(GrimoireView.FUSE + "hayate:cerorin"); }
+        while (b.tab() != 2) b.tab(1); Pic q = new Pic(); boolean done = false;                    // the found one: Hayate and Cerorin
+        for (int i = 0; i < 24 && !done; i++) for (int k = 0; k < 24 && !done; k++) if (i != k) { empty(b, test); pick(b, test, i); pick(b, test, k); sent[0] = ""; b.click(276, 212); done = sent[0].equals(GrimoireView.FUSE + "hayate:cerorin"); }
         b.draw(q, -9, -9, 900, true);
+        // a secret: no name on the page before it was made once. Genbu (rank A) and Orochi (rank B)
+        Set<String> seen = new HashSet<>(); Pic ear = new Pic() { @Override public void text(String z, float x, float y, float k, int c, boolean d) { seen.add(z); super.text(z, x, y, k, c, d); } };
+        boolean got = false;
+        GrimoireBook e = new GrimoireBook(ultimate(), (w, p1, p2, n) -> sent[0] = w + p1 + ":" + p2, k -> LANG.getOrDefault(k, k)); e.tab(1); e.tab(1);
+        for (int i = 0; i < 24 && !got; i++) for (int j = 0; j < 24 && !got; j++) if (i != j) {
+            empty(e, test); pick(e, test, i); pick(e, test, j); sent[0] = ""; e.click(276, 212); if (!sent[0].equals(GrimoireView.FUSE + "genbu:orochi")) continue;
+            got = true; seen.clear(); for (float y = -19; y < 250; y += 9) for (float x = 4; x < 380; x += 9) e.draw(ear, x, y, 520, true); is(seen.contains("? ? ?"), true); is(seen.stream().anyMatch(z -> z.contains("Genrochi")), false);
+            Pic sp = new Pic(); e.draw(sp, -9, -9, 900, true); ImageIO.write(sp.img, "png", new File(out, "grimoire_secret.png"));
+        }
+        is(got, true);
         is(done, true); ImageIO.write(q.img, "png", new File(out, "grimoire_fusion.png"));
     }
     /** Takes the first card on the fusion page, then tries every partner until the Fuse button answers. */
-    static void sweepFuse(GrimoireBook b, Pic test, Set<Integer> asked) { asked.remove(GrimoireView.FUSE); b.draw(test, -9, -9, 500, true); b.click(233, 68); b.draw(test, -9, -9, 500, true); b.click(30 + 3 * 42, 80); for (int i = 1; i < 12 && !asked.contains(GrimoireView.FUSE); i++) { b.draw(test, -9, -9, 500, true); b.click(30 + i % 4 * 42, 80 + i / 4 * 54); b.draw(test, -9, -9, 500, true); b.click(276, 212); } if (!asked.contains(GrimoireView.FUSE)) throw new AssertionError("fusion"); }
+/** Clicks card number i of the fusion page, on whatever leaf it is. */
+    static void pick(GrimoireBook b, Pic test, int i) { b.draw(test, -9, -9, 500, true); for (int k = 0; k < 9; k++) b.wheel(1); for (int k = 0; k < i / 12; k++) { b.draw(test, -9, -9, 500, true); b.wheel(-1); } b.draw(test, -9, -9, 500, true); b.click(30 + i % 4 * 42, 80 + i % 12 / 4 * 54); b.draw(test, -9, -9, 500, true); }
+    static void empty(GrimoireBook b, Pic test) { b.draw(test, -9, -9, 500, true); b.click(233, 68); b.draw(test, -9, -9, 500, true); }
+    static void sweepFuse(GrimoireBook b, Pic test, Set<Integer> asked) { asked.remove(GrimoireView.FUSE); for (int i = 2; i < 12; i++) for (int j = 0; j < 12; j++) if (i != j) { empty(b, test); pick(b, test, i); pick(b, test, j); b.click(276, 212); if (asked.contains(GrimoireView.FUSE)) return; } throw new AssertionError("fusion"); }
     static void sheet(File f, int cols, Pic[] p) throws Exception { int w = 400 * S, h = 266 * S; BufferedImage o = new BufferedImage(w * cols, h * ((p.length + cols - 1) / cols), BufferedImage.TYPE_INT_RGB); for (int i = 0; i < p.length; i++) o.getGraphics().drawImage(p[i].img, i % cols * w, i / cols * h, null); ImageIO.write(o, "png", f); }
 }

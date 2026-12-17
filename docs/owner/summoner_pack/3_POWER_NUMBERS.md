@@ -13,6 +13,23 @@ The owner's wish: the Unique starts at the grade of a TR Nightmare unique skill,
 
 Two things follow. God grade is **not only bigger numbers**, it must also break rules. And TR Nightmare's damage never grows with EP, while your mod's does. So we keep your formula and use your own God class, which already exists in the code and is just not used here.
 
+## On par with TR Nightmare's God grade (Ultimate only)
+
+The owner asked for this: Summoner of Beginnings must be on par with the God grade ultimates in TR Nightmare. **The Unique, Summoner, keeps its numbers.** Azathoth is the measure; the values are read from the settings in the TR Nightmare 1.0.6.1 jar.
+
+| | Azathoth | Summoner of Beginnings, new | mastered |
+|---|---|---|---|
+| One hit at 10 million EP | 250 | 251 (General 503, King 754) | 506 (1,012 and 1,518) |
+| Ignores resistance | all of it | 20 % | all of it |
+| Ends foes under 60 % of your EP | at once | not yet | at once, any health |
+| Own power bar | Nihility | Spirit Power 1,000 | 5,000 |
+| Mastery | 50,000 | 50,000 | 50,000 |
+
+- Every hit of the Ultimate got 25 % stronger (`GOD_HIT`). Followers 7 and up on the same target count 12 % (was 35 %), so the **whole army together is as strong as before**.
+- 16 followers on one target still do far more per round than one Azathoth hit. If that is too much in play, lower `armyPower`; do not touch the Unique.
+- Below 10 million EP a new Ultimate hits for less than 250. TR Nightmare opens Azathoth at 40 to 60 million EP.
+- The Hell Mode level (file 9) comes on top: 70 % to 125 %.
+
 ## The change
 
 `LordOfSummonsSkill.ultimateClass()` returns `GOD` instead of `KING`:
@@ -27,24 +44,24 @@ Existing players must not lose progress: `UltimateClass.rescaleMastery` does thi
 
 ## Damage per hit
 
-From `SummonerPowerRules` and its test (647 checks passed). The server's own factors (mana power, late game, difficulty) come on top and are not in the table.
+From `SummonerPowerRules` and its test (650 checks passed). The server's own factors (mana power, late game, difficulty) come on top and are not in the table.
 
 | Stage (best rank) | EP | Normal | General | King | 16 followers, one round |
 |---|---|---|---|---|---|
 | Unique, 50 % (E) | 100,000 | 23 | - | - | 216 |
 | Unique, mastered (B) | 100,000 | 103 | - | - | 983 |
 | Unique, mastered (B) | 1 million | 147 | - | - | 1,393 |
-| Ultimate, new (A) | 1 million | 157 | 313 | 470 | 2,703 |
-| Ultimate, 50 % (A) | 10 million | 239 | 477 | 716 | 4,116 |
-| **Ultimate, mastered (S)** | 10 million | 405 | 810 | 1,214 | 6,983 |
-| **Ultimate, mastered (S)** | 40 million | **442** | **883** | **1,325** | **7,618** |
+| Ultimate, new (A) | 1 million | 196 | 392 | 588 | 2,703 |
+| Ultimate, 50 % (A) | 10 million | 298 | 597 | 895 | 4,116 |
+| **Ultimate, mastered (S)** | 10 million | 506 | 1,012 | 1,518 | 6,983 |
+| **Ultimate, mastered (S)** | 40 million | **552** | **1,104** | **1,656** | **7,618** |
 
 So the Unique sits at 23 to 150, right inside the TR Nightmare unique range. The mastered Ultimate hits harder than Azathoth's 250 with every single Rank S follower.
 
 Rules behind it:
 
 - `rawHit` x `BalanceLaw.damage(owner, target, raw, fightMastery, GOD or null)`.
-- The first 6 followers on one target deal full damage, all others 35 %. The army stays strong without deleting a boss in one second.
+- The first 6 followers on one target deal full damage, all others 35 % (Unique) or 12 % (Ultimate). The army stays strong without deleting a boss in one second.
 - `finalHit` is never below what the creature does today.
 - `armyPower` (0 to 5) in the settings makes everything stronger or weaker with one number.
 
@@ -54,11 +71,11 @@ They unlock with the mastery of Summoner of Beginnings. This is where God grade 
 
 | Mastery | Ignores resistance and armour | New rule-breaker | Spirit Power bar |
 |---|---|---|---|
-| 0 % | 10 % | **Army of One**: followers never hurt each other or allies, and walk through them | 1,000 |
-| 25 % | 20 % | **Crushing Presence**: a foe under 80 % of your EP loses 3 % of its max health, at most once a second for the whole army. Bosses and players: 0.3 % | 2,000 |
-| 50 % | 30 % | **Divine Verdict**: a follower's hit ends a foe under 60 % of your EP that is below 25 % health. Never a boss, never a player | 3,000 |
-| 75 % | 40 % | **King's Territory** (God art below) | 4,000 |
-| 100 % | 50 % | **Growth**: every card fights with Rank S numbers. Rank S cards open | 5,000 |
+| 0 % | 20 % | **Army of One**: followers never hurt each other or allies, and walk through them | 1,000 |
+| 25 % | 40 % | **Crushing Presence**: a foe under 80 % of your EP loses 3 % of its max health, at most once a second for the whole army. Bosses and players: 0.3 % | 2,000 |
+| 50 % | 60 % | **Divine Verdict**: a follower's hit ends a foe under 60 % of your EP that is below 25 % health. Never a boss, never a player | 3,000 |
+| 75 % | 80 % | **King's Territory** (God art below). Verdict now from 50 % health | 4,000 |
+| 100 % | 100 % | **Verdict at any health**, like Azathoth. **Growth**: every card fights with Rank S numbers. Rank S cards open | 5,000 |
 
 `killBelow` and `shredBelow` already exist in `UltimateClass` and nothing reads them. These two rules finally use them.
 

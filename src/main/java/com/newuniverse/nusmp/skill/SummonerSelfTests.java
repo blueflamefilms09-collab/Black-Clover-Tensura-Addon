@@ -28,6 +28,7 @@ public final class SummonerSelfTests {
         SelfTests.register("summoner.rules", s -> rules());
         SelfTests.register("summoner.skills", SummonerSelfTests::skills);
         SelfTests.register("summoner.canon", s -> canon());
+        SelfTests.register("summoner.power", s -> power());                                     // 6.76.0: the pack's power numbers on the followers (docs/owner/summoner_pack)
         SelfTests.register("summoner.creatures", SummonerSelfTests::creatures);                  // 4.106.0: the Hell Mode creatures (docs/summoner_creatures.md)
     }
 
@@ -72,6 +73,44 @@ public final class SummonerSelfTests {
     }
 
     /** 4.106.0: the creature type is registered, every species has its model files in the jar, a creature takes its species' box, and a performer is harmless, invulnerable and short-lived. */
+    /** 6.76.0: the settings are inside their clamps and the pure fight rules hold (swarm share, the 40 % budget, health plan, the table is bounded). */
+    private static Result power() {
+        double army = NUConfig.summonerArmyPower();
+        if (army < 0.0 || army > 5.0) return Result.fail("summonerArmyPower out of its clamp: " + army);
+        int active = NUConfig.summonerMaxActive();
+        if (active < 1 || active > 64) return Result.fail("summonerMaxActive out of its clamp: " + active);
+        var swarm = new com.newuniverse.nusmp.skill.rules.SummonerFightRules.Swarm();
+        java.util.UUID t = java.util.UUID.randomUUID();
+        for (int i = 0; i < 6; i++) if (swarm.share(t, 100, Tier.BASE) != 1.0) return Result.fail("the first six followers must hit in full");
+        if (swarm.share(t, 100, Tier.BASE) >= 1.0) return Result.fail("the seventh follower must hit for a share");
+        if (swarm.share(t, 100 + com.newuniverse.nusmp.skill.rules.SummonerFightRules.WINDOW_TICKS, Tier.BASE) != 1.0) return Result.fail("a new window must start in full");
+        if (swarm.take(t, 500, 100, 30) > 30.0 + 1e-9) return Result.fail("the army budget was passed");
+        for (int i = 0; i < 2000; i++) swarm.share(java.util.UUID.randomUUID(), 1000, Tier.BASE);
+        if (swarm.size() > com.newuniverse.nusmp.skill.rules.SummonerFightRules.Swarm.MAX_ENTRIES) return Result.fail("the swarm table grew past its bound: " + swarm.size());
+        var plan = com.newuniverse.nusmp.skill.rules.SummonerFightRules.healthPlan(8, 3, 12.0, 100);
+        if (plan.attribute() > 1024.0 || plan.reduction() < 0.0 || plan.reduction() > 0.8) return Result.fail("the health plan left its bounds");
+        if (com.newuniverse.nusmp.skill.rules.SummonerFightRules.pierceScale(0.5, 1.0) != 2.0 || com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(4) != 5000) return Result.fail("the God step numbers are off");
+        for (var art : com.newuniverse.nusmp.skill.rules.SummonerArtRules.Art.values())
+            if (com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(art.requiredStep()) < art.cost) return Result.fail("the bar of step " + art.requiredStep() + " cannot hold " + art.id);
+        for (var st : com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.Stat.values())
+            if (com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.bonus(st, 1.0e9) > st.cap + 1.0e-9) return Result.fail("a blessing passed its top value: " + st);
+        for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values())
+            if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(sp.id) < 0) return Result.fail("the grimoire catalogue lacks the creature " + sp.id);
+        if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.fuseResult("denka", "mousey") < 0) return Result.fail("the grimoire fuse table is broken");
+        int moves = 0;
+        for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
+            var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);
+            if (mv == null) continue;
+            moves++;
+            if (mv.cooldown() < 100 || mv.range() > 32.0 || mv.mult() > 5.0) return Result.fail("the special of " + sp.id + " is out of its bounds");
+        }
+        int awakened = 0;
+        for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) if (com.newuniverse.nusmp.skill.rules.SummonerSpecials.awakenedOf(sp) != null) awakened++;
+        if (awakened != moves) return Result.fail("awakened moves " + awakened + " do not match special moves " + moves);
+        if (moves != 12) return Result.fail("expected 12 special moves, found " + moves);
+        return Result.ok("specials=" + NUConfig.summonerSpecials() + ", moves=" + moves + ", realFighters=" + NUConfig.summonerRealFighters() + ", armyPower=" + army + ", maxActive=" + active);
+    }
+
     private static Result creatures(MinecraftServer server) {
         var type = com.newuniverse.nusmp.skill.summon.SummonEntities.BEAST;
         if (!type.isBound()) return Result.fail("anime_multiverse:summon_beast is not registered");
