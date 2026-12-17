@@ -38,6 +38,11 @@ public final class GachaService {
     private static final Map<UUID, Long> LAST_ACT = new HashMap<>();
     private static final Map<UUID, Map<String, Integer>> OUT = new HashMap<>();
     private static final int[] FOLLOWER_PCT = {0, 0, 0, 35, 50, 70, 100, 100, 0};
+    private static final String[] JUNK_E = {"minecraft:stick", "minecraft:rotten_flesh", "minecraft:string", "minecraft:dead_bush", "minecraft:flint", "minecraft:bowl", "minecraft:wooden_sword", "minecraft:wooden_pickaxe", "minecraft:wooden_axe",
+            "minecraft:wooden_shovel", "minecraft:leather_boots", "minecraft:leather_helmet", "minecraft:bread", "minecraft:apple", "minecraft:carrot", "minecraft:potato", "minecraft:wheat", "minecraft:cobblestone", "minecraft:oak_planks", "minecraft:coal"};
+    private static final String[] BASIC_N = {"minecraft:stone_sword", "minecraft:stone_pickaxe", "minecraft:stone_axe", "minecraft:stone_shovel", "minecraft:chainmail_helmet", "minecraft:chainmail_chestplate", "minecraft:chainmail_leggings",
+            "minecraft:chainmail_boots", "minecraft:golden_sword", "minecraft:golden_pickaxe", "minecraft:golden_axe", "minecraft:leather_chestplate", "minecraft:leather_leggings", "minecraft:iron_nugget", "minecraft:gold_nugget", "minecraft:copper_ingot",
+            "minecraft:cooked_beef", "minecraft:cooked_porkchop", "minecraft:cooked_chicken", "minecraft:baked_potato", "minecraft:arrow", "minecraft:bone", "minecraft:redstone", "minecraft:lapis_lazuli", "minecraft:bow", "minecraft:shield"};
     private static final String[] JUNK = {"minecraft:stick", "minecraft:rotten_flesh", "minecraft:string", "minecraft:dead_bush", "minecraft:flint", "minecraft:bowl"};
 
     public static boolean has(ServerPlayer p) {
@@ -184,7 +189,13 @@ public final class GachaService {
     private static void give(ServerPlayer p, ItemStack st) { if (!p.getInventory().add(st)) p.drop(st, false); }
 
     private static ItemStack itemFor(ServerPlayer p, GachaRules.Rarity r) {
-        if (r == GachaRules.Rarity.E) return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(JUNK[p.getRandom().nextInt(JUNK.length)])));
+        if (r == GachaRules.Rarity.E || r == GachaRules.Rarity.N) {                                       // 6.68.0 (owner): Error = garbage (sticks, wood tools, scraps, plain food); N = basic gear (stone, leather, chainmail, gold) and cooked food
+            String[] list = r == GachaRules.Rarity.E ? JUNK_E : BASIC_N;
+            var it = BuiltInRegistries.ITEM.get(ResourceLocation.parse(list[p.getRandom().nextInt(list.length)]));
+            ItemStack b = new ItemStack(it == Items.AIR ? Items.BREAD : it);
+            if (b.getMaxStackSize() > 1) b.setCount(1 + p.getRandom().nextInt(Math.min(r == GachaRules.Rarity.E ? 4 : 8, b.getMaxStackSize())));
+            return b;
+        }
         ItemStack st = GachaPool.pick(p.getRandom(), r);                                                  // 6.51.0: relics first; base Minecraft / Tensura / own items; no contracts, orbs, skills or Grimoires (GachaPoolRules)
         if (st.isEmpty()) return new ItemStack(Items.BREAD);
         if (r == GachaRules.Rarity.N && st.getMaxStackSize() > 1) st.setCount(1 + p.getRandom().nextInt(Math.min(8, st.getMaxStackSize())));

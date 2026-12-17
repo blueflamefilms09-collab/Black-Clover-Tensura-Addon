@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.68.0: Error and N draws are basic Minecraft items
+
+- CHANGED (owner): an Error draw is garbage (sticks, wooden tools, string, flint, leather scraps, plain food, planks, coal); an N draw is basic gear and food (stone tools, chainmail, gold tools, leather, nuggets, cooked food, arrows). Before, N could give relics. R and up are unchanged and get better as they go up. The old junk list stays in code, unused.
+- NOT DONE: the new odds sets (waiting for your pick), Mana Sense, Lucky Aura, Card Summons.
+
 ## 6.67.0: follower skill names wear their NPC's colour
 
 - CHANGED (owner): every follower kit skill (the 80 rows) now shows its name in its NPC's own colour in the skill list, tooltips and the acquire text (a lighter tone of the kit colour, drifting), instead of a hash colour. Crimson Sovereign's skills, including Throne of a Thousand Swords, are crimson (the NPC's colour is red, not green).
