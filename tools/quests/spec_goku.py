@@ -15,12 +15,12 @@ DB = "dragonball/"
 
 def build(S):
     add = S.add
-    add(DB + "cc_goku", "bosses/arcs", "Capsule Corp's Goku", "\"Wow, you're strong! This is going to be fun!\" - Goku. Face the Goku of the Super Dragon Ball Heroes arc, the boss that grows with the strongest of you.",
-        "anime_multiverse:goku_boss_spawn_egg", ev("goku.cc.form", 1, "base"), xp=20)
+    add(DB + "cc_goku", "bosses/first", "Capsule Corp's Goku", "\"Wow, you're strong! This is going to be fun!\" - Goku. Face the Goku of the Super Dragon Ball Heroes arc, the boss that grows with the strongest of you.",
+        "anime_multiverse:dragon_ball_earth_1", ev("goku.cc.form", 1, "base"), xp=20)
     add(DB + "kaioken", DB + "cc_goku", "Kaio-ken!", "\"Kaio-ken!\" - Goku. See him go red: his power climbs, and so does the strain on his body. That is his weak spot.",
-        "minecraft:red_dye", ev("goku.cc.form", 1, "kaioken"), xp=30)
+        "minecraft:redstone", ev("goku.cc.form", 1, "kaioken"), xp=30)
     add(DB + "kaioken_20", DB + "kaioken", "Twenty Times, On Top of Blue", "\"Kaio-ken times twenty!\" - Goku. Meet the Blue Kaio-ken at its limit and live.",
-        "minecraft:crimson_roots", ev("goku.cc.form", 1, "super_saiyan_blue_kaioken_20"), frame="goal", xp=60)
+        "minecraft:blaze_powder", ev("goku.cc.form", 1, "super_saiyan_blue_kaioken_20"), frame="goal", xp=60)
     add(DB + "universe_tree", DB + "kaioken_20", "The Power of the Universe Tree", "\"The power of the Universe Tree is flowing into me!\" - Goku. See Blue gather golden lightning from the Tree itself.",
         "minecraft:glowstone_dust", ev("goku.cc.form", 1, "super_saiyan_blue_universe_tree"), frame="goal", xp=80)
     add(DB + "mastered", DB + "universe_tree", "My Body Knows", "\"My body... is moving by itself.\" - Goku. Fight him while he is in Mastered Ultra Instinct.",
