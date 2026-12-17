@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.72.1: one-time credit for old boss kills
+
+Players who killed bosses before 6.72.0 get each of those kills counted as one boss (worth `bossEpPerKill` EP) the first time the gate reads them, once, never lowering EP already recorded. COST: none per tick. TESTS: none new (CI compile only). NOT DONE: bosses killed before 6.72.0 count as one each whatever their EP.
+
 ## 6.72.0: Mana Zone gate (and Veldanava cards) count boss EP, not boss kills
 
 REPLACED (owner): the gate's "5 boss kills" requirement now counts the EP of the bosses a player helped kill. Every `bossEpPerKill` EP slain (server setting, default 1,000,000) counts as one boss kill, so a 3,000,000 EP boss counts as three and a weak boss counts for less than one. The gate still needs the same number (5 at strictness 1, the 5 floor holds). The Veldanava skill cards use the same gate, so they follow it.
