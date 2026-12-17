@@ -157,7 +157,7 @@ public final class GokuBossSelfTests {
             if (r.outcome() != ArcSpawner.Outcome.SPAWNED || !(r.boss() instanceof GokuBoss g)) return SelfTests.Result.fail("summoning gave " + r.outcome());
             boss = g;
             g.scanNow();
-            int before = g.formIdx();
+            int before = g.rank();
             g.setHealth(0f);
             g.die(g.damageSources().generic());
             float floor = GokuLadder.floorHp(g.getMaxHealth(), GokuBossConfig.formFloor());                  // 4.102.0: held at the floor (1% by default), not at 1 health
@@ -165,13 +165,13 @@ public final class GokuBossSelfTests {
             if (!g.barBreakForTest() || !g.windingUp()) return SelfTests.Result.fail("the power-up did not start");
             if (g.hurt(g.damageSources().generic(), 50f)) return SelfTests.Result.fail("he could be hurt while powering up");
             g.finishChangeForTest();
-            if (g.formIdx() < before + 1 || g.formIdx() > before + 1 + GokuBossConfig.maxFormSkip()) return SelfTests.Result.fail("the next form did not take hold (" + g.formIdx() + ")");
+            if (g.rank() < before + 1 || g.rank() > before + 1 + GokuBossConfig.maxFormSkip()) return SelfTests.Result.fail("the next form did not take hold (" + g.formIdx() + ", place " + g.rank() + ")");
             g.setHealth(g.getMaxHealth());                                                                  // 4.102.0: a hit far above his bar stops AT the floor and starts the next change
-            if (g.formIdx() < g.omegaTopForTest()) {
-                int now = g.formIdx();
+            if (g.rank() < g.topRank()) {
+                int now = g.rank();
                 if (g.hurt(g.damageSources().generic(), g.getMaxHealth() * 3f)) {
                     if (!g.isAlive() || g.getHealth() < floor - 0.5f) return SelfTests.Result.fail("a heavy hit took him below the floor: " + g.getHealth());
-                    if (!g.barBreakForTest() || g.formIdx() != now) return SelfTests.Result.fail("the heavy hit did not start the change at the floor");
+                    if (!g.barBreakForTest() || g.rank() != now) return SelfTests.Result.fail("the heavy hit did not start the change at the floor");
                     g.finishChangeForTest();
                 }
             }

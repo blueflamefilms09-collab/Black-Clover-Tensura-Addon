@@ -101,6 +101,52 @@ class CcGokuRulesTest {
         assertTrue(GokuBossMath.damageFactorAt(Double.POSITIVE_INFINITY, 1, p) <= GokuBossMath.MAX_DAMAGE_FACTOR);
     }
 
+    /** Step 4: the 14 forms are the old eleven (same indices) plus three; the order of play is the pack's list. */
+    @Test void ladderOfFourteen() {
+        assertEquals(14, GokuLadder.CC_TOTAL);
+        for (int r = 0; r < 14; r++) {
+            int idx = GokuLadder.idxAtRank(r);
+            assertEquals(CcGokuRules.FORMS.get(r).id(), GokuLadder.stepAny(idx).id(), "rank " + r);
+            assertEquals(r, GokuLadder.rankOf(idx));
+            assertEquals(idx, GokuLadder.indexOfAny(CcGokuRules.FORMS.get(r).id()));
+            assertEquals(CcGokuRules.FORMS.get(r).isNew(), GokuLadder.ccOnly(idx), "new flag " + r);
+        }
+        // old worlds: an old index keeps its index; the pack's conversion lands on the same form
+        for (int i = 0; i < GokuLadder.size(); i++) {
+            assertEquals(i, GokuLadder.idxAtRank(CcGokuRules.fromOldIndex(i)), "old save " + i);
+            assertEquals(i, GokuLadder.toOldIndex(i));
+        }
+        // switched off again: a new form falls back to the older form before it
+        assertEquals(0, GokuLadder.toOldIndex(11));
+        assertEquals(6, GokuLadder.toOldIndex(12));
+        assertEquals(6, GokuLadder.toOldIndex(13));
+        // the old eleven are untouched
+        assertEquals(11, GokuLadder.STEPS.size());
+        // never skipped, never down, one at a time, with the dwell
+        int rank = 0;
+        for (long t = 0; t < 1_000_000 && rank < 13; t += 20) {
+            int n = GokuLadder.ccNext(rank, 0.0, 10_000_000L, 14400L, GokuLadder.MIN_DWELL + 1, 13);
+            assertTrue(n == rank || n == rank + 1);
+            rank = n;
+        }
+        assertEquals(13, rank);
+        assertEquals(5, GokuLadder.ccNext(5, 0.0, 99999L, 14400L, GokuLadder.MIN_DWELL - 1, 13), "dwell holds");
+        assertEquals(12, GokuLadder.ccNext(12, 0.0, 99999L, 14400L, 999L, 12), "top holds");
+        assertEquals(2, GokuLadder.ccTarget(1, 13, 0.0, 1e9, 3), "no player above him: just the next form");
+        assertEquals(5, GokuLadder.ccTarget(1, 13, 8e9, 1e9, 3), "a player far above: skips ahead, at most maxSkip");
+        // damage of every form at least as hard as the old one with the same id
+        for (int i = 0; i < GokuLadder.size(); i++) assertTrue(GokuLadder.ccDamageMul(i, 1.0) >= GokuLadder.damageMul(i, 1.0) - 1e-9, "damage " + i);
+        for (int r = 1; r < 14; r++) assertTrue(GokuLadder.ccDamageMul(GokuLadder.idxAtRank(r), 1.0) > GokuLadder.ccDamageMul(GokuLadder.idxAtRank(r - 1), 1.0));
+        // looks data exist for every form and never throw
+        for (int i = 0; i < 14; i++) {
+            assertTrue(GokuLadder.rgb(i) != 0 || i == 0);
+            assertTrue(GokuLadder.skin(i) != null);
+            assertTrue(GokuLadder.speedMul(i, 1.0) >= 0.5);
+            assertTrue(GokuLadder.ccReduction(i) <= GokuLadder.MAX_REDUCTION + 1e-9);
+        }
+        assertTrue(GokuLadder.ccDefense(GokuLadder.idxAtRank(13)) >= GokuLadder.ccDefense(GokuLadder.idxAtRank(7)));
+    }
+
     @Test void idsMapToForms() {
         for (int i = 0; i < CcGokuRules.FORMS.size(); i++) assertEquals(i, CcGokuRules.indexOfId(CcGokuRules.FORMS.get(i).id()));
         assertEquals(0, CcGokuRules.indexOfId("nope"));

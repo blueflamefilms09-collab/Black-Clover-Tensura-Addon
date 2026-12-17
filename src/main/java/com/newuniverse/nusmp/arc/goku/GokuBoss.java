@@ -181,11 +181,37 @@ public class GokuBoss extends ArcBoss {
     }
 
     /** The step of the {@link GokuLadder} he wears (0 = Base). Synced, so the client picks his skin from it. */
-    public int formIdx() { return GokuLadder.clamp(entityData.get(FORM_IDX)); }
+    public int formIdx() { return GokuLadder.clampAny(entityData.get(FORM_IDX)); }
+
+    // ---------------------------------------------------------------- CC Goku: the order of play
+    /** -1 = not decided yet, 0 = the old eleven forms, 1 = CC Goku's fourteen (decided from {@code ccGoku} when he first needs it and again when he is loaded). */
+    private int ccState = -1;
+
+    /** Is he CC Goku (the setting {@code ccGoku} when he was made or loaded)? */
+    public boolean cc() {
+        if (ccState < 0) ccState = GokuBossConfig.ccGoku() ? 1 : 0;
+        return ccState == 1;
+    }
+
+    /** His place in the order of play: the index itself in the old ladder, the place in CC Goku's order of fourteen. */
+    int rank() { return cc() ? GokuLadder.rankOf(formIdx()) : formIdx(); }
+
+    /** The place of his top form: Mastered with Omega on, True Ultra Instinct with it off. */
+    int topRank() { return cc() ? (omega.on() ? GokuLadder.ccLastRank() : GokuLadder.ccClassicTop()) : omega.ladderTop(); }
+
+    /** The index of the form after {@code idx} in his order of play (the next index in the old ladder). */
+    int nextIdx(int idx) { return cc() ? GokuLadder.idxAtRank(GokuLadder.rankOf(idx) + 1) : idx + 1; }
+
+    /** The places of the first move gates: the Kaio-ken attack up to, the Spirit Bomb from, the Ultra Instinct dodge from (CC: the pack's table; old: the old indices). */
+    private int kaioUpTo() { return cc() ? GokuLadder.rankOf(3) : KAIO_UP_TO; }
+
+    private int bombFrom() { return cc() ? GokuLadder.rankOf(3) : BOMB_FROM; }
+
+    private int dodgeFrom() { return cc() ? GokuLadder.rankOf(7) : DODGE_FROM; }
 
     /** The form's plain name ("Super Saiyan Blue Kaioken"). */
     public static String formName(int idx) {
-        String id = GokuLadder.step(idx).id();
+        String id = GokuLadder.stepAny(idx).id();
         StringBuilder sb = new StringBuilder();
         for (String w : id.split("_")) {
             if (w.isEmpty()) continue;
@@ -307,7 +333,7 @@ public class GokuBoss extends ArcBoss {
     protected String deathLine() { return BossSpeech.text(this, BossLines.GOKU, "defeat", super.deathLine()); }
 
     private static String formGroup(int idx) {
-        return switch (GokuLadder.step(idx).id()) {
+        return switch (GokuLadder.stepAny(idx).id()) {
             case "super_saiyan" -> "form_ssj";
             case "super_saiyan_2" -> "form_ssj2";
             case "super_saiyan_3" -> "form_ssj3";
@@ -335,9 +361,9 @@ public class GokuBoss extends ArcBoss {
         int i = super.chooseMove(bk, s, t);
         if (i < 0) return -1;
         String id = bk.get(i).id();
-        int f = formIdx();
-        if (GokuMoves.KAIO.equals(id) && (f > KAIO_UP_TO || kaioActive())) return -1;      // tried again at the next decision
-        if (GokuMoves.BOMB.equals(id) && f < BOMB_FROM) return -1;
+        int f = rank();
+        if (GokuMoves.KAIO.equals(id) && (f > kaioUpTo() || kaioActive())) return -1;      // tried again at the next decision
+        if (GokuMoves.BOMB.equals(id) && f < bombFrom()) return -1;
         return i;
     }
 
@@ -458,7 +484,8 @@ public class GokuBoss extends ArcBoss {
         if (barBreak && windLeft <= 0 && pending < 0) refillBar();                 // loaded in the middle of a change: finish it
         double hp = GokuBossConfig.formBars() ? 1.0 : getHealth() / Math.max(1f, getMaxHealth());       // with form bars only the form's own bar ends a form (and the enrage clock)
         long enrage = GokuBossMath.enrageTicks(GokuBossConfig.enrageMinutes(), pace);
-        int next = GokuLadder.next(formIdx(), hp, fightTicks, enrage, inForm, omega.ladderTop());
+        int next = cc() ? GokuLadder.idxAtRank(GokuLadder.ccNext(rank(), hp, fightTicks, enrage, inForm, topRank()))
+                : GokuLadder.next(formIdx(), hp, fightTicks, enrage, inForm, omega.ladderTop());
         if (next != formIdx()) beginChange(sl, smartTarget(next));
     }
 
@@ -467,7 +494,7 @@ public class GokuBoss extends ArcBoss {
         windLeft = GokuLadder.WINDUP;
         interruptCast();
         getNavigation().stop();
-        if (formGroup(to).isEmpty()) say(GokuLadder.step(to).line());
+        if (formGroup(to).isEmpty()) say(GokuLadder.stepAny(to).line());
         else BossSpeech.say(this, BossLines.GOKU, formGroup(to));
         sl.playSound(null, blockPosition(), SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 3f, 1.4f);
     }
@@ -518,21 +545,21 @@ public class GokuBoss extends ArcBoss {
     /** 4.96.0: the bar of this form is empty: he stays at 1 health, powers up into the next form and comes back full. False when this was his last form (the farewell or death runs). */
     private boolean breakBar() {
         if (!GokuBossConfig.formBars() || farewellDone || farewellAt != 0L || barBreak || windLeft > 0 || pending >= 0) return false;
-        if (formIdx() >= omega.ladderTop() || !(level() instanceof ServerLevel sl)) return false;
+        if (rank() >= topRank() || !(level() instanceof ServerLevel sl)) return false;
         barBreak = true;
         float floor = GokuLadder.floorHp(getMaxHealth(), GokuBossConfig.formFloor());
         dpsBudget().bypass(() -> BossHealGuard.allow(() -> setHealth(floor)));
-        beginChange(sl, smartTarget(formIdx() + 1));
+        beginChange(sl, smartTarget(nextIdx(formIdx())));
         return true;
     }
 
     /** 4.102.0: the form he really changes into: {@code plain} (the next one), or further up when the strongest player is far above his own EP. Never above the top, never down. */
     private int smartTarget(int plain) {
         int cur = formIdx();
-        if (plain != cur + 1 || playerEp <= 0.0) return plain;                    // only a one-step change is made smarter
+        if (plain != nextIdx(cur) || playerEp <= 0.0) return plain;               // only a one-step change is made smarter
+        if (cc()) return GokuLadder.idxAtRank(Math.max(GokuLadder.rankOf(plain), GokuLadder.ccTarget(rank(), topRank(), playerEp, ccTrueEp(cur), GokuBossConfig.maxFormSkip())));
         int top = omega.ladderTop();
         int lastIdx = GokuBossConfig.omega() ? GokuLadder.last() : GokuLadder.CLASSIC_LAST;
-        if (GokuBossConfig.ccGoku()) return Math.max(plain, GokuLadder.target(cur, top, playerEp, ccTrueEp(cur), GokuBossConfig.maxFormSkip()));
         double mine = GokuBossConfig.epTame()
                 ? GokuEp.tamed(cur, lastIdx, GokuBossConfig.epStart(), GokuBossConfig.epEnd(), spawnBase(), GokuBossConfig.epCeiling(), GokuBossConfig.epMaxClimb())
                 : GokuEp.ep(cur, lastIdx, GokuBossConfig.epStart(), GokuBossConfig.epEnd());
@@ -550,7 +577,7 @@ public class GokuBoss extends ArcBoss {
 
     /** CC Goku: his true EP in ladder step {@code idx} (the ladder step is turned into the CC form of the same id). */
     private double ccTrueEp(int idx) {
-        return CcGokuRules.trueEp(ccBase(), CcGokuRules.indexOfId(GokuLadder.step(idx).id()), GokuEpCap.tensuraCap(), GokuBossConfig.ccCapMargin());
+        return CcGokuRules.trueEp(ccBase(), CcGokuRules.indexOfId(GokuLadder.stepAny(idx).id()), GokuEpCap.tensuraCap(), GokuBossConfig.ccCapMargin());
     }
 
     /** CC Goku: his true EP in his current form (0 before his first scan or with ccGoku off). For the admin command, the tests and the other bosses' rule. */
@@ -567,16 +594,16 @@ public class GokuBoss extends ArcBoss {
     /** 4.102.0: a hit that would take the bar of this form below the floor stops AT the floor (he cannot go lower) and starts the change. Server thread only, only with form bars. */
     private void holdAtFloor() {
         if (!GokuBossConfig.formBars() || barBreak || windLeft > 0 || pending >= 0 || farewellAt != 0L || farewellDone) return;
-        if (formIdx() >= omega.ladderTop() || getHealth() > GokuLadder.floorHp(getMaxHealth(), GokuBossConfig.formFloor())) return;
+        if (rank() >= topRank() || getHealth() > GokuLadder.floorHp(getMaxHealth(), GokuBossConfig.formFloor())) return;
         breakBar();
     }
 
     /** Puts the form's damage, speed and armour on him as transient modifiers (replacing the last form's). */
     private void applyForm(int idx) {
         double strength = GokuBossConfig.preset().formStrength();
-        setModifier(Attributes.ATTACK_DAMAGE, DMG_ID, GokuLadder.damageMul(idx, strength) - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
+        setModifier(Attributes.ATTACK_DAMAGE, DMG_ID, (cc() ? GokuLadder.ccDamageMul(idx, strength) : GokuLadder.damageMul(idx, strength)) - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
         setModifier(Attributes.MOVEMENT_SPEED, SPD_ID, GokuLadder.speedMul(idx, strength) - 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL);
-        setModifier(Attributes.ARMOR, DEF_ID, GokuLadder.defense(idx) * 10.0, AttributeModifier.Operation.ADD_VALUE);
+        setModifier(Attributes.ARMOR, DEF_ID, (cc() ? GokuLadder.ccDefense(idx) : GokuLadder.defense(idx)) * 10.0, AttributeModifier.Operation.ADD_VALUE);
         applyEp(idx);
         modsApplied = true;
     }
@@ -655,12 +682,12 @@ public class GokuBoss extends ArcBoss {
 
     // ================================================================ the aura
     private void fx(ServerLevel sl) {
-        int idx = formIdx();
+        int idx = formIdx(), rk = rank();
         boolean kaio = kaioActive();
         if (idx == 0 && !kaio) return;
-        GokuFx.aura(sl, this, kaio && idx <= KAIO_UP_TO ? 0xE03020 : GokuLadder.rgb(idx), GokuLadder.electric(idx) || kaio);
-        if (idx >= DODGE_FROM && tickCount % 20 == 0 && tickCount >= dodgeReadyAt) GokuFx.shimmer(sl, this, 4);   // the dodge is ready: the players can see it
-        if (idx == GokuLadder.last() && tickCount % 20 == 0) GokuFx.ring(sl, position(), 1.6, GokuLadder.rgb(idx), 10);   // Mastered Ultra Instinct: a silver halo on the ground
+        GokuFx.aura(sl, this, kaio && rk <= kaioUpTo() ? 0xE03020 : GokuLadder.rgb(idx), GokuLadder.electric(idx) || kaio);
+        if (rk >= dodgeFrom() && tickCount % 20 == 0 && tickCount >= dodgeReadyAt) GokuFx.shimmer(sl, this, 4);   // the dodge is ready: the players can see it
+        if (GokuLadder.MASTERED.equals(GokuLadder.stepAny(idx).id()) && tickCount % 20 == 0) GokuFx.ring(sl, position(), 1.6, GokuLadder.rgb(idx), 10);   // Mastered Ultra Instinct: a silver halo on the ground
     }
 
     // ================================================================ his attacks
@@ -754,8 +781,7 @@ public class GokuBoss extends ArcBoss {
      */
     private boolean deliver(LivingEntity victim, DamageSource normal, float dealt) {
         if (!GokuBossConfig.splitDamage() || dealt <= 0f) return victim.hurt(normal, dealt);
-        int top = GokuBossConfig.omega() ? GokuLadder.last() : GokuLadder.CLASSIC_LAST;
-        double k = GokuBossMath.splitScale(formIdx(), top);
+        double k = GokuBossMath.splitScale(rank(), topRank());
         boolean guarantee = GokuBossConfig.trueGuarantee();
         float[] p = GokuBossMath.split(dealt, GokuBossConfig.trueShare() * k, GokuBossConfig.spiritShare() * k);
         if (guarantee) p[1] = Math.max(p[1], GokuBossMath.trueAmount(dealt, 0.0, k, victim.getMaxHealth(), GokuBossConfig.trueFloor()));   // 4.107.0: never less than the floor, whatever the EP cut the blow to
@@ -939,9 +965,9 @@ public class GokuBoss extends ArcBoss {
      */
     private boolean tryDodge(DamageSource source, float amount) {
         int idx = formIdx();
-        if (idx < DODGE_FROM || windLeft > 0 || !(amount > 0f) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
+        if (rank() < dodgeFrom() || windLeft > 0 || !(amount > 0f) || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY)) return false;
         if (state() == STATE_CASTING || exposed() || staggerUntil > tickCount) return false;
-        String stepId = GokuLadder.step(idx).id();
+        String stepId = GokuLadder.stepAny(idx).id();
         boolean om = omega.on();
         double formChance, cap = GokuBossConfig.dodgeCap();
         int cool, per, win;
@@ -982,7 +1008,7 @@ public class GokuBoss extends ArcBoss {
     @Override
     protected float mitigate(DamageSource source, float amount) {
         float a = super.mitigate(source, amount);
-        a *= (float) (1.0 - GokuLadder.reduction(formIdx()) * 0.5);
+        a *= (float) (1.0 - (cc() ? GokuLadder.ccReduction(formIdx()) : GokuLadder.reduction(formIdx())) * 0.5);
         if (kaioActive()) a *= 1.10f;
         if (omega.on()) a *= omega.resistMul(source);
         float floor = (float) GokuBossConfig.minHitShare();
@@ -996,13 +1022,16 @@ public class GokuBoss extends ArcBoss {
         tag.putInt("GokuForm", formIdx());
         tag.putLong("GokuFight", fightTicks);
         tag.putBoolean("GokuBarBreak", barBreak);
+        tag.putBoolean("GokuCc", cc());                         // the mark: his form index is CC Goku's (the old eleven keep their indices, so an old save needs no conversion; see GokuLadder.CC_ORDER)
         if (trueEp > 0.0) tag.putDouble("GokuTrueEp", trueEp);
     }
 
     @Override
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
-        entityData.set(FORM_IDX, GokuLadder.clamp(tag.getInt("GokuForm")));
+        ccState = GokuBossConfig.ccGoku() ? 1 : 0;              // an old save (no mark) and a new one both follow the setting
+        int saved = GokuLadder.clampAny(tag.getInt("GokuForm"));
+        entityData.set(FORM_IDX, ccState == 1 ? saved : GokuLadder.toOldIndex(saved));        // ccGoku switched off: a form only CC Goku has falls back to the older one before it
         fightTicks = Math.max(0L, tag.getLong("GokuFight"));
         barBreak = tag.getBoolean("GokuBarBreak");
         trueEp = Math.max(0.0, tag.getDouble("GokuTrueEp"));
@@ -1095,7 +1124,7 @@ public class GokuBoss extends ArcBoss {
     // ================================================================ test seams (package-private, never used by the game)
     /** The self-test sets his form directly (as if the windup had finished). */
     void forceFormForTest(int idx) {
-        entityData.set(FORM_IDX, GokuLadder.clamp(idx));
+        entityData.set(FORM_IDX, GokuLadder.clampAny(idx));
         applyForm(formIdx());
     }
 
@@ -1137,13 +1166,13 @@ public class GokuBoss extends ArcBoss {
 
     void refillForTest() { dpsBudget().bypass(() -> BossHealGuard.allow(() -> setHealth(getMaxHealth()))); }
 
-    void setFormForTest(int idx) { entityData.set(FORM_IDX, GokuLadder.clamp(idx)); applyForm(formIdx()); }
+    void setFormForTest(int idx) { entityData.set(FORM_IDX, GokuLadder.clampAny(idx)); applyForm(formIdx()); }
     int omegaTopForTest() { return omega.ladderTop(); }
 
     /** Starts a change to {@code idx} and runs the whole windup at once. */
     void changeNowForTest(int idx) {
         if (!(level() instanceof ServerLevel sl)) return;
-        beginChange(sl, GokuLadder.clamp(idx));
+        beginChange(sl, GokuLadder.clampAny(idx));
         while (windLeft > 0) tickWindup(sl);
     }
 }

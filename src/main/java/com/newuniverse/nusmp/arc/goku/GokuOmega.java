@@ -469,6 +469,6 @@ final class GokuOmega {
 
     /** The reduction limit in percent: the mastered one in Mastered Ultra Instinct. */
     private double adaptCapPct() {
-        return GokuLadder.MASTERED.equals(GokuLadder.step(g.formIdx()).id()) ? GokuBossConfig.ADAPT_MAX_MASTERED.get() : GokuBossConfig.ADAPT_MAX.get();
+        return GokuLadder.MASTERED.equals(GokuLadder.stepAny(g.formIdx()).id()) ? GokuBossConfig.ADAPT_MAX_MASTERED.get() : GokuBossConfig.ADAPT_MAX.get();
     }
 }

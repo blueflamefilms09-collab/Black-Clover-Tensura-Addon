@@ -59,8 +59,91 @@ public final class GokuLadder {
     /** The numbers of a step that is not a row of the Saiyan chart: damage bonus, defence, speed bonus and the aura colour (0xRRGGBB). */
     public record Extra(double damage, double defense, double speed, int rgb) {}
 
-    /** Steps without a chart row. Mastered Ultra Instinct: a little above True Ultra Instinct in damage and defence, silver-white. */
-    private static final java.util.Map<String, Extra> EXTRAS = java.util.Map.of(MASTERED, new Extra(2.9, 1.10, 0.32, 0xEAF0FF));
+    /**
+     * CC Goku (docs/owner/goku_pack): three forms that exist only for the boss, appended after the old eleven so every old index, save and look keeps its meaning. They are NOT in {@link #STEPS}
+     * (that list stays the old eleven for the old Goku and the tests); {@link #stepAny} reads both. Their skins are the existing ones (Base for the Kaio-ken, Blue for the other two), no new model.
+     */
+    public static final List<Step> CC_NEW_STEPS = List.of(
+            new Step("kaioken", 0.92, 0.06, 0.0, 0, "Kaio-ken! Let's go!"),
+            new Step("super_saiyan_blue_kaioken_20", 0.38, 0.60, 0.0, 3, "Kaio-ken times twenty, on top of Blue!"),
+            new Step("super_saiyan_blue_universe_tree", 0.30, 0.68, 0.0, 3, "The power of the Universe Tree... it flows into me!"));
+
+    /** Number of forms CC Goku has (the eleven old ones and {@link #CC_NEW_STEPS}). */
+    public static final int CC_TOTAL = 14;
+
+    /** CC Goku's order of play, as indices: Base, Kaio-ken, SS, SS2, SS3, God, Blue, Blue Kaio-ken x10, x20, Universe Tree Power, UI Sign, Perfected UI, True UI, Mastered UI. */
+    private static final int[] CC_ORDER = {0, 11, 1, 2, 3, 4, 5, 6, 12, 13, 7, 8, 9, 10};
+
+    /** The step of an index 0..13, the old eleven first, then the new three. A bad index reads as the nearest end. */
+    public static Step stepAny(int idx) {
+        int i = Math.max(0, Math.min(CC_TOTAL - 1, idx));
+        return i < STEPS.size() ? STEPS.get(i) : CC_NEW_STEPS.get(i - STEPS.size());
+    }
+
+    /** The index (0..13) of a form id, or -1. */
+    public static int indexOfAny(String id) {
+        for (int i = 0; i < CC_TOTAL; i++) if (stepAny(i).id().equals(id)) return i;
+        return -1;
+    }
+
+    /** Is this index one of the forms only CC Goku has? */
+    public static boolean ccOnly(int idx) { return idx >= STEPS.size() && idx < CC_TOTAL; }
+
+    /** The place of an index in CC Goku's order of play (0 = Base .. 13 = Mastered). */
+    public static int rankOf(int idx) {
+        for (int r = 0; r < CC_ORDER.length; r++) if (CC_ORDER[r] == idx) return r;
+        return 0;
+    }
+
+    /** The index of the form at a place of CC Goku's order of play; a bad place reads as the nearest end. */
+    public static int idxAtRank(int rank) { return CC_ORDER[Math.max(0, Math.min(CC_ORDER.length - 1, rank))]; }
+
+    /** The place of CC Goku's True Ultra Instinct (his top with Omega off) and of Mastered (his top with Omega on). */
+    public static int ccClassicTop() { return rankOf(CLASSIC_LAST); }
+
+    public static int ccLastRank() { return CC_ORDER.length - 1; }
+
+    /** An old form (a ladder with eleven steps) a CC form falls back to when {@code ccGoku} is switched off for a Goku that already has it: the nearest older form that exists in the old ladder. */
+    public static int toOldIndex(int idx) {
+        if (idx < STEPS.size()) return Math.max(0, idx);
+        for (int r = rankOf(idx) - 1; r >= 0; r--) if (CC_ORDER[r] < STEPS.size()) return CC_ORDER[r];
+        return 0;
+    }
+
+    // ------------------------------------------------------------------ CC Goku: the same functions by place of play
+    private static CcGokuRules.Form ccForm(int rank) { return CcGokuRules.FORMS.get(Math.max(0, Math.min(CcGokuRules.FORMS.size() - 1, rank))); }
+
+    /** The highest place the situation asks for in CC's order: health under the form's line or the fight old enough. Pure and monotonic. */
+    public static int ccWanted(double hpFraction, long fightTicks, long enrageTicks) {
+        double hp = Double.isNaN(hpFraction) ? 1.0 : hpFraction;
+        int w = 0;
+        for (int r = 1; r < CcGokuRules.FORMS.size(); r++) {
+            CcGokuRules.Form f = ccForm(r);
+            if (hp < f.hpBelow() || fightTicks >= Math.round(f.timeFrac() * Math.max(1L, enrageTicks))) w = r;
+        }
+        return w;
+    }
+
+    /** The place he is in after this tick (CC order): at most one up, only after {@link #MIN_DWELL} ticks in the form, never down, never above {@code topRank}. */
+    public static int ccNext(int currentRank, double hpFraction, long fightTicks, long enrageTicks, long ticksInForm, int topRank) {
+        int cur = Math.max(0, Math.min(ccLastRank(), currentRank));
+        if (cur >= Math.max(0, Math.min(ccLastRank(), topRank)) || ticksInForm < MIN_DWELL) return cur;
+        return ccWanted(hpFraction, fightTicks, enrageTicks) > cur ? cur + 1 : cur;
+    }
+
+    /** The place he changes into from {@code currentRank}: the next one plus the smart skip, never above {@code topRank}. */
+    public static int ccTarget(int currentRank, int topRank, double playerEp, double gokuEp, int maxSkip) {
+        return Math.min(Math.max(0, Math.min(ccLastRank(), topRank)), Math.max(0, currentRank) + 1 + skip(playerEp, gokuEp, maxSkip));
+    }
+
+    /** CC damage multiplier of a form (by index): the pack's table, 1 + (x - 1) times the preset's form strength. */
+    public static double ccDamageMul(int idx, double strength) { return CcGokuRules.formDamage(rankOf(idx), strength); }
+
+    /** Steps without a chart row. Mastered Ultra Instinct: a little above True Ultra Instinct in damage and defence, silver-white. The two CC forms that are not in the chart: Blue Kaio-ken x20 is a little tougher and faster than x10, Universe Tree Power gold-white. */
+    private static final java.util.Map<String, Extra> EXTRAS = java.util.Map.of(
+            MASTERED, new Extra(2.9, 1.10, 0.32, 0xEAF0FF),
+            "super_saiyan_blue_kaioken_20", new Extra(3.3, 0.95, 0.31, 0xFF4060),
+            "super_saiyan_blue_universe_tree", new Extra(3.6, 0.98, 0.33, 0xFFD860));
 
     private static double dmgOf(Step s) {
         SaiyanForms.Form f = s.form();
@@ -83,6 +166,9 @@ public final class GokuLadder {
     public static Step step(int idx) { return STEPS.get(clamp(idx)); }
 
     public static int clamp(int idx) { return Math.max(0, Math.min(last(), idx)); }
+
+    /** Clamp for CC Goku's indices: 0..13 ({@link #CC_TOTAL}). */
+    public static int clampAny(int idx) { return Math.max(0, Math.min(CC_TOTAL - 1, idx)); }
 
     /** The step index of a form id, or -1. */
     public static int indexOf(String id) {
@@ -126,7 +212,7 @@ public final class GokuLadder {
 
     /** The speed multiplier of a step (chart's speed bonus x strength; Super Saiyan 3 is slower in the chart and stays so). */
     public static double speedMul(int idx, double strength) {
-        Step st = step(idx);
+        Step st = stepAny(idx);
         SaiyanForms.Form f = st.form();
         Extra e = EXTRAS.get(st.id());
         double speed = f != null ? f.speed() : e != null ? e.speed() : 0.0;
@@ -145,7 +231,7 @@ public final class GokuLadder {
 
     /** 0xRRGGBB of the step's aura (a pale blue for Base). */
     public static int rgb(int idx) {
-        Step st = step(idx);
+        Step st = stepAny(idx);
         SaiyanForms.Form f = st.form();
         Extra e = EXTRAS.get(st.id());
         return f != null ? f.rgb() & 0xFFFFFF : e != null ? e.rgb() : 0x9FD8FF;
@@ -153,8 +239,8 @@ public final class GokuLadder {
 
     /** Does the step have crackling lightning (Super Saiyan 2 and 3, Blue Kaio-ken and the Ultra Instinct forms)? */
     public static boolean electric(int idx) {
-        int i = clamp(idx);
-        return i == 2 || i == 3 || i == 6 || i == 8 || i == 9 || i == 10;
+        int i = clampAny(idx);
+        return i == 2 || i == 3 || i == 6 || i == 8 || i == 9 || i == 10 || i == 12 || i == 13;
     }
 
     /** The cumulative canon power of a step over Base (a ratio of 0 counts as x1). Informational: the doc prints it. */
@@ -165,7 +251,17 @@ public final class GokuLadder {
     }
 
     /** The skin texture name of a step. */
-    public static String skin(int idx) { return SKINS.get(Math.max(0, Math.min(SKINS.size() - 1, step(idx).skin()))); }
+    public static String skin(int idx) { return SKINS.get(Math.max(0, Math.min(SKINS.size() - 1, stepAny(idx).skin()))); }
+
+    /** CC order: the chart's defence of a form (by index), never below an earlier place's. */
+    public static double ccDefense(int idx) {
+        double best = 0.0;
+        for (int r = 1; r <= rankOf(idx); r++) best = Math.max(best, defOf(stepAny(idxAtRank(r))));
+        return best;
+    }
+
+    /** CC order: the share of every hit he takes less in a form, at most {@link #MAX_REDUCTION}. */
+    public static double ccReduction(int idx) { return Math.min(MAX_REDUCTION, ccDefense(idx) / (1.0 + ccDefense(idx))); }
 
     // ------------------------------------------------------------------ 4.102.0: the 1% floor and the smart jump
     /** The share of his health he is held at when a form's bar runs out (the owner: 1%). */
