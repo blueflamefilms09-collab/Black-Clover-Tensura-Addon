@@ -40,6 +40,8 @@ def quads_to_mesh(name, quads, mat, rotate=None, pivot=None, tw=64, th=64):
         for li in f.loop_indices: uv.data[li].uv = uvs[me.loops[li].vertex_index]
     ob = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(ob); ob.data.materials.append(mat); return ob
 
+ARMOUR = os.environ.get('NPC_ARMOUR') == '1'; OUTNAME = 'armoured_inhand.png' if ARMOUR else 'weapon_inhand.png'
+
 def npc(cid, arm_r=(0, 0), arm_l=(0, 0), lift=0.0):
     """build the NPC; arm_x = (forward pitch deg, outward roll deg). Returns hand positions (Blender coords) and the arm rotations."""
     d = os.path.join(ND, cid); slim = cid in SLIM; skin = Image.open(os.path.join(d, 'base_skin.png')).convert('RGBA'); mat = mk_mat(os.path.join(d, 'base_skin.png'), 'skin')
@@ -58,6 +60,15 @@ def npc(cid, arm_r=(0, 0), arm_l=(0, 0), lift=0.0):
         for bn in names:
             qs = sr.geo_quads(hair_json, hair_img, skip=[x for x in names if x != bn]); 
             if qs: quads_to_mesh('hair_' + bn, qs, hm)
+    geo = os.path.join(d, 'armour.geo.json')
+    if ARMOUR and os.path.exists(geo):                       # the base NPC's armour (tools/npc_skins/make_base_armours.py), arms follow the pose, everything else stands
+        ai = Image.open(os.path.join(d, 'armour.png')).convert('RGBA'); am = mk_mat(os.path.join(d, 'armour.png'), 'armour')
+        names = [b['name'] for b in json.load(open(geo))['minecraft:geometry'][0]['bones']]
+        for bn in names:
+            qs = sr.geo_quads(geo, ai, skip=[x for x in names if x != bn])
+            if not qs: continue
+            lim = 'arm_r' if 'RightArm' in bn else ('arm_l' if 'LeftArm' in bn else None)
+            quads_to_mesh('armour_' + bn, qs, am, rots.get(lim) if lim else None, pivots.get(lim) if lim else None, tw=128, th=128)
     for n in ('arm_r', 'arm_l'):
         hand = pivots[n] + rots[n] @ np.array([0, -10.5, 0.]); out[n] = (Vector((hand[0], hand[2], hand[1])), rots[n])
     return out
@@ -83,7 +94,7 @@ def render_views(cid, views=((30, 'a'), (100, 'b')), target=(0, 0, 18), dist=95,
         camera_rig(yaw, dist=dist, target=target, lens=lens, res=res); p = os.path.join(HERE, 'out', 'inhand_%s_%s.png' % (cid, tag)); sc.render.filepath = p; bpy.ops.render.render(write_still=True); paths.append(p)
     ims = [Image.open(p) for p in paths]; W = sum(i.width for i in ims); c = Image.new('RGB', (W, ims[0].height)); x = 0
     for i in ims: c.paste(i, (x, 0)); x += i.width
-    c.save(os.path.join(ND, cid, 'weapon_inhand.png')); print('inhand', cid)
+    c.save(os.path.join(ND, cid, OUTNAME)); print('inhand', cid)
 
 B, M, ring = m.B, m.M, m.ring
 
@@ -328,6 +339,7 @@ def clock_frames():
 
 def run(cid):
     make(cid, True); render_views(cid, target=(0, -4, 22), dist=125, lens=60, res=(700, 900))
+    if ARMOUR: return
     make(cid, False); camera_alone(cid)
     if cid == 'clockwork': clock_frames()
 
