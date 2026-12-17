@@ -107,10 +107,10 @@ public final class SummonerEcho {
 
     static boolean[] rankAByType(ServerPlayer p) {
         boolean[] has = new boolean[SummonerEchoRules.TYPES];
+        int[] need = SummonerEchoRules.neededRanks(GrimoireCatalog.TYPE, GrimoireCatalog.RANK);
         for (int i = 0; i < GrimoireCatalog.IDS.length; i++) {
-            if (GrimoireCatalog.RANK[i] != SummonerEchoRules.RANK_A) continue;
             int t = GrimoireCatalog.TYPE[i];
-            if (t >= 0 && t < has.length && GrimoireServer.count(p, GrimoireCatalog.IDS[i]) > 0) has[t] = true;
+            if (t >= 0 && t < has.length && GrimoireCatalog.RANK[i] >= need[t] && GrimoireServer.count(p, GrimoireCatalog.IDS[i]) > 0) has[t] = true;
         }
         return has;
     }

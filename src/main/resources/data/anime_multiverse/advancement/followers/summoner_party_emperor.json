@@ -1,0 +1,107 @@
+{
+  "parent": "anime_multiverse:followers/summoner_party_unique",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_party_emperor.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_party_emperor.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_heavenly_rider_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "heavenly_rider_emperor"
+      }
+    },
+    "e_skill_acquired_annihilation_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "annihilation_emperor"
+      }
+    },
+    "e_skill_acquired_magic_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "magic_emperor"
+      }
+    },
+    "e_skill_acquired_holy_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "holy_emperor"
+      }
+    },
+    "e_skill_acquired_spirit_master": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "spirit_master"
+      }
+    },
+    "e_skill_acquired_bow_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "bow_emperor"
+      }
+    },
+    "e_skill_acquired_magic_rock_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "magic_rock_emperor"
+      }
+    },
+    "e_skill_acquired_onmyoji": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "onmyoji"
+      }
+    },
+    "e_skill_acquired_song_emperor": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "song_emperor"
+      }
+    },
+    "e_skill_acquired_beast_god_fist": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "beast_god_fist"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_heavenly_rider_emperor",
+      "e_skill_acquired_annihilation_emperor",
+      "e_skill_acquired_magic_emperor",
+      "e_skill_acquired_holy_emperor",
+      "e_skill_acquired_spirit_master",
+      "e_skill_acquired_bow_emperor",
+      "e_skill_acquired_magic_rock_emperor",
+      "e_skill_acquired_onmyoji",
+      "e_skill_acquired_song_emperor",
+      "e_skill_acquired_beast_god_fist"
+    ]
+  ],
+  "rewards": {
+    "experience": 250
+  }
+}

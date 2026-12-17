@@ -22635,5 +22635,11 @@
   "advancement.anime_multiverse.followers.summoner_echo.title": "An Echo Caught",
   "advancement.anime_multiverse.followers.summoner_echo.desc": "\"Nothing that is beaten is ever fully gone.\" - the Blank Card. Catch the echo of a fallen boss with a Blank Card.",
   "advancement.anime_multiverse.followers.summoner_astrel.title": "Whom Do You Fight For?",
-  "advancement.anime_multiverse.followers.summoner_astrel.desc": "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds."
+  "advancement.anime_multiverse.followers.summoner_astrel.desc": "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds.",
+  "advancement.anime_multiverse.followers.summoner_party.title": "The Party",
+  "advancement.anime_multiverse.followers.summoner_party.desc": "\"Allen's friends each carried one gift. Learn it, and it becomes the first move of something greater.\" - Allen's party. Learn any skill of Allen's party (Hell Mode).",
+  "advancement.anime_multiverse.followers.summoner_party_unique.title": "A Hero's Own",
+  "advancement.anime_multiverse.followers.summoner_party_unique.desc": "\"Mine now. Only mine.\" - Allen's party. Grow a party skill into its Unique.",
+  "advancement.anime_multiverse.followers.summoner_party_emperor.title": "Emperor",
+  "advancement.anime_multiverse.followers.summoner_party_emperor.desc": "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero."
 }
