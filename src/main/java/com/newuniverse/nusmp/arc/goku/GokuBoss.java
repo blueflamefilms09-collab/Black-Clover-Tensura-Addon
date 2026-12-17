@@ -564,6 +564,7 @@ public class GokuBoss extends ArcBoss {
         }
         if (windLeft <= 0) {
             applyForm(pending);
+            if (cc()) CcGokuMoves.fire(this, "goku.cc.form", GokuLadder.stepAny(pending).id());          // the advancements of the Dragon Ball tab
             inForm = 0;
             pending = -1;
             GokuFx.burst(sl, mid, rgb, 20);
@@ -1046,6 +1047,7 @@ public class GokuBoss extends ArcBoss {
     void setHealthQuiet(float to) { dpsBudget().bypass(() -> BossHealGuard.allow(() -> setHealth(to))); }
 
     private void interruptBomb() {
+        if (cc() && CcGokuMoves.FINAL_BOMB.equals(castId())) CcGokuMoves.fire(this, "goku.cc.bomb_broken", "final");
         bombDamage = 0f;
         interruptCast();
         staggerUntil = tickCount + 60;

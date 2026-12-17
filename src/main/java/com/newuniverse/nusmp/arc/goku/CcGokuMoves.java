@@ -605,6 +605,15 @@ public final class CcGokuMoves {
         }
     }
 
+    /** Tells the advancements of the players near him (at most the players of one scan: 10 counted, within 64 blocks) that something happened: form changes and a broken final Spirit Bomb. */
+    static void fire(GokuBoss g, String key, String arg) {
+        int n = 0;
+        for (LivingEntity f : g.foes(64.0)) {
+            if (n++ >= GokuBoss.SCAN_MAX) break;
+            if (f instanceof net.minecraft.server.level.ServerPlayer sp) com.newuniverse.nusmp.quests.NusmpEvents.fire(sp, key, arg);
+        }
+    }
+
     /** Everything he left behind (mines, a held player) goes: death, removal, a lost fight. */
     static void clear(GokuBoss g) {
         CcGokuState s = g.ccs;
