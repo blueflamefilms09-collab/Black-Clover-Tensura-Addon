@@ -29,6 +29,7 @@ public final class SummonerSelfTests {
         SelfTests.register("summoner.skills", SummonerSelfTests::skills);
         SelfTests.register("summoner.canon", s -> canon());
         SelfTests.register("summoner.power", s -> power());                                     // 6.76.0: the pack's power numbers on the followers (docs/owner/summoner_pack)
+        SelfTests.register("summoner.miren", SummonerSelfTests::miren);                          // Miren, the Cardless: entity, rosters, moves, advancements, setting
         SelfTests.register("summoner.creatures", SummonerSelfTests::creatures);                  // 4.106.0: the Hell Mode creatures (docs/summoner_creatures.md)
     }
 
@@ -125,6 +126,39 @@ public final class SummonerSelfTests {
         if (awakened != moves) return Result.fail("awakened moves " + awakened + " do not match special moves " + moves);
         if (moves != 12) return Result.fail("expected 12 special moves, found " + moves);
         return Result.ok("specials=" + NUConfig.summonerSpecials() + ", moves=" + moves + ", realFighters=" + NUConfig.summonerRealFighters() + ", armyPower=" + army + ", maxActive=" + active);
+    }
+
+    /** Miren, the Cardless (pack file 4): her entity is registered and can be made with her numbers, every card she plays is a real creature with its files, her moves obey the fairness limits, the advancements exist. */
+    private static Result miren(MinecraftServer server) {
+        var type = com.newuniverse.nusmp.skill.summon.MirenEntities.MIREN;
+        if (!type.isBound()) return Result.fail("anime_multiverse:miren is not registered");
+        for (String f : new String[]{"geo/entity/summon_miren_new.geo.json", "animations/entity/summon_miren_new.animation.json", "textures/entity/summon_miren_new.png", "textures/entity/summon_miren_new_glowmask.png"})
+            if (SummonerSelfTests.class.getResource("/assets/anime_multiverse/" + f) == null) return Result.fail("missing asset " + f);
+        var level = server.overworld();
+        var m = type.get().create(level);
+        if (m == null) return Result.fail("Miren could not be made");
+        if (m.busy() || m.challenger() != null) return Result.fail("a new Miren must not be in a fight");
+        if (m.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.MAX_HEALTH) == null) return Result.fail("Miren has no health attribute");
+        if (m.hurt(level.damageSources().generic(), 5f)) return Result.fail("a wandering Miren was hurt");
+        for (int t = 1; t <= com.newuniverse.nusmp.skill.rules.MirenRules.TRIALS; t++) {
+            var roster = com.newuniverse.nusmp.skill.rules.MirenRules.roster(t);
+            if (roster.length < 5) return Result.fail("trial " + t + " has only " + roster.length + " cards");
+            for (var c : roster) {
+                var sp = com.newuniverse.nusmp.skill.rules.SummonSpecies.byId(c.species());
+                if (sp == null) return Result.fail("trial " + t + " names an unknown creature " + c.species());
+                if (SummonerSelfTests.class.getResource("/assets/anime_multiverse/geo/entity/summon_" + sp.id + "_new.geo.json") == null) return Result.fail("no model for " + sp.id);
+            }
+            if (com.newuniverse.nusmp.skill.rules.MirenRules.field(t) > com.newuniverse.nusmp.skill.rules.MirenRules.MAX_FOES) return Result.fail("trial " + t + " fields too many creatures at once");
+        }
+        for (int i = 0; i < com.newuniverse.nusmp.skill.rules.MirenRules.MOVES; i++)
+            if (!com.newuniverse.nusmp.skill.rules.MirenRules.fair(com.newuniverse.nusmp.skill.rules.MirenRules.move(i))) return Result.fail("card move " + i + " breaks the fairness limits");
+        for (String adv : new String[]{"miren_meet", "miren_trial1", "miren_trial2", "miren_trial3", "miren_duel", "miren_skin"})
+            if (SummonerSelfTests.class.getResource("/data/anime_multiverse/advancement/followers/" + adv + ".json") == null) return Result.fail("missing advancement " + adv);
+        var b = com.newuniverse.nusmp.skill.summon.SummonEntities.BEAST.get().create(level);
+        if (b == null) return Result.fail("the creature could not be made");
+        b.setSkin(3);
+        if (b.skin() != 3) return Result.fail("the card skin did not stick");
+        return Result.ok("miren=" + NUConfig.summonerMiren() + ", wander=" + NUConfig.summonerMirenWander() + ", skins=" + com.newuniverse.nusmp.skill.rules.MirenRules.skinCount());
     }
 
     private static Result creatures(MinecraftServer server) {

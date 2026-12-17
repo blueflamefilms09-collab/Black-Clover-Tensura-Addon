@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:followers/summoner_astrel",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.miren_meet.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.miren_meet.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_miren_meet": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "miren.meet"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_miren_meet"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

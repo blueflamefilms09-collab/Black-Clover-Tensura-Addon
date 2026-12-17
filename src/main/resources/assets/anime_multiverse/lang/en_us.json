@@ -20827,6 +20827,7 @@
   "death.attack.anime_multiverse.goku_spirit.player": "%1$s had their spirit shaken apart by %2$s",
   "tooltip.anime_multiverse.weapon_hit": "Weapon hit %s",
   "entity.anime_multiverse.summon_beast": "Summon",
+  "entity.anime_multiverse.miren": "Miren, the Cardless",
   "anime_multiverse.summoner.creatures.hayate": "Hayate",
   "anime_multiverse.summoner.creatures.cerorin": "Cerorin",
   "anime_multiverse.summoner.creatures.rocanel": "Rocanel",
@@ -22641,5 +22642,17 @@
   "advancement.anime_multiverse.followers.summoner_party_unique.title": "A Hero's Own",
   "advancement.anime_multiverse.followers.summoner_party_unique.desc": "\"Mine now. Only mine.\" - Allen's party. Grow a party skill into its Unique.",
   "advancement.anime_multiverse.followers.summoner_party_emperor.title": "Emperor",
-  "advancement.anime_multiverse.followers.summoner_party_emperor.desc": "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero."
+  "advancement.anime_multiverse.followers.summoner_party_emperor.desc": "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero.",
+  "advancement.anime_multiverse.followers.miren_meet.title": "Miren, the Cardless",
+  "advancement.anime_multiverse.followers.miren_meet.desc": "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",
+  "advancement.anime_multiverse.followers.miren_trial1.title": "Five Against Five",
+  "advancement.anime_multiverse.followers.miren_trial1.desc": "\"Five of mine, five of yours. Do not count on the sixth.\" - Miren. Win her first trial and choose your free Rank B card.",
+  "advancement.anime_multiverse.followers.miren_trial2.title": "The Generals Bow",
+  "advancement.anime_multiverse.followers.miren_trial2.desc": "\"My Generals have never bowed before.\" - Miren. Win her second trial and open Chain of Command early.",
+  "advancement.anime_multiverse.followers.miren_trial3.title": "The Book Returns",
+  "advancement.anime_multiverse.followers.miren_trial3.desc": "\"Nine types, one book. Now I can be fair.\" - Miren. Win her third trial and learn the Blank Card recipe.",
+  "advancement.anime_multiverse.followers.miren_duel.title": "One Hand a Day",
+  "advancement.anime_multiverse.followers.miren_duel.desc": "\"A card game is only worth playing every day.\" - Miren. Win a daily card duel against her.",
+  "advancement.anime_multiverse.followers.miren_skin.title": "Dressed in Ink",
+  "advancement.anime_multiverse.followers.miren_skin.desc": "\"A card should look like it means it.\" - Miren. Buy a card skin from her."
 }

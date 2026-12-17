@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.skill;
 
+import com.newuniverse.nusmp.skill.rules.MirenRules;
 import com.newuniverse.nusmp.skill.rules.SummonRules;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -35,6 +36,7 @@ public final class SkillEvents {
             if (player.tickCount % 100 == 23) SummonerBlessings.refresh(player);                 // 6.76.0: the cards you hold make you stronger (setting summonerCardBlessings)
             if (player.tickCount % 100 == 13) SummonerMigration.check(player);                // the old Hawk Eye / Spirit Card are carried into the Summoner (docs/summoner_rework.md)
             if (player.tickCount % 200 == 11) SkillZones.sweep(player.getServer());
+            if (player.tickCount % MirenRules.WANDER_EVERY_TICKS == 777) MirenTrials.wander(player);                // Miren, the Cardless, may walk up to a Summoner (setting summonerMirenWander)
         } catch (RuntimeException | LinkageError upkeep) {
             // upkeep is never allowed to crash the server tick
         }

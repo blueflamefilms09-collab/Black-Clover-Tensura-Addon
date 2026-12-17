@@ -10,5 +10,6 @@ public final class SummonClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(SummonEntities.BEAST.get(), SummonBeastRenderer::new));
+        modBus.addListener((EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.newuniverse.nusmp.skill.summon.MirenEntities.MIREN.get(), MirenRenderer::new));
     }
 }
