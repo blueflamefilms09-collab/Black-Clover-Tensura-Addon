@@ -41,7 +41,7 @@ public final class ShishouCommand {
                 .then(Commands.literal("consolidate").then(Commands.argument("answer", StringArgumentType.word()).executes(c -> {
                     var p = c.getSource().getPlayer();
                     if (p == null) return 0;
-                    com.newuniverse.nusmp.shishou.system.SystemConsolidate.answer(p, "yes".equalsIgnoreCase(StringArgumentType.getString(c, "answer")));
+                    com.newuniverse.nusmp.shishou.system.SystemConsolidate.answer(p, StringArgumentType.getString(c, "answer"));
                     return 1;
                 })))
                 .then(Commands.literal("release").then(Commands.argument("skill", StringArgumentType.word()).executes(c -> {

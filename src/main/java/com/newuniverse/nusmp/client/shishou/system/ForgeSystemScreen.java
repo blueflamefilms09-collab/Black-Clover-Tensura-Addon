@@ -293,9 +293,9 @@ public class ForgeSystemScreen extends SystemScreen {
         }
         centred(g, "Consolidation", 384, 190, GOLD, 170);
         if (v.stage() >= SystemState.STAGE_LADY) {
-            small(g, "She names the skills", 384, 218, GREY, 1f, 270);
-            small(g, "you hardly use, and", 384, 238, GREY, 1f, 270);
-            small(g, "asks before she acts.", 384, 258, GREY, 1f, 270);
+            small(g, "She lists skills you", 384, 218, GREY, 1f, 270);
+            small(g, "have fully mastered,", 384, 238, GREY, 1f, 270);
+            small(g, "you pick which to scrap.", 384, 258, GREY, 1f, 270);
         } else small(g, "Needs the System Lady.", 384, 232, GREY, 1f, 270);
         centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
     }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.62.0: Consolidation chat: pick which skills to scrap
+
+- CHANGED: the Consolidation offer is one short line per skill with its own [Take] button, plus [Take all] and [Keep them]; nothing runs out of the chat box any more. Taking one keeps the rest of the offer open. `/multiverse shishou consolidate <1-3|yes|no>`.
+- CHANGED: the offer's rest (5 min) now starts only when points were actually taken. The Consolidation page text says "fully mastered".
+- NOT DONE: the Consolidation screen page still has no list to flip through (the picker is in chat); all other skill work in the 6.61.0 notes.
+
 ## 6.61.0: Consolidation needs full mastery and cannot be farmed
 
 - REPLACED (owner): Consolidation only offers skills at FULL mastery (was: skills under a quarter mastery). Ultimates, the System/sword skills and resistances stay protected.

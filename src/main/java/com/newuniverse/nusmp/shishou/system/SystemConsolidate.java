@@ -72,26 +72,40 @@ public final class SystemConsolidate {
         List<ConsolidateRules.Candidate> offer = ConsolidateRules.offer(all);
         if (offer.isEmpty()) { p.sendSystemMessage(Component.literal("《Nothing of yours is fully mastered yet, or I have already taken it. Master a skill first.》").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)); return; }
         List<ResourceLocation> ids = new ArrayList<>();
-        StringBuilder names = new StringBuilder();
-        for (ConsolidateRules.Candidate c : offer) { ids.add(ResourceLocation.parse(c.id())); if (names.length() > 0) names.append(", "); names.append(ResourceLocation.parse(c.id()).getPath().replace('_', ' ')); }
+        for (ConsolidateRules.Candidate c : offer) ids.add(ResourceLocation.parse(c.id()));
         int pts = ConsolidateRules.total(offer);
-        NEXT_OFFER.put(p.getUUID(), now + ConsolidateRules.OFFER_REST_TICKS);
         PENDING.put(p.getUUID(), new Offer(ids, pts, now + ConsolidateRules.PENDING_TICKS));
         LadyTalk.say(p, LadyTalk.Cat.CONSOLIDATE, now);
-        Component yes = Component.literal("[Take them]").withStyle(s -> s.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate yes")).withHoverEvent(new HoverEvent(HoverEvent.Action.SHOW_TEXT, Component.literal("Scrap these skills for " + pts + " Evolution points"))));
-        Component no = Component.literal("[Keep them]").withStyle(s -> s.withColor(ChatFormatting.RED).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate no")));
-        p.sendSystemMessage(Component.literal("《Hardly used: " + names + ". Turning them into +" + pts + " Evolution points. ").withStyle(ChatFormatting.AQUA).append(yes).append(Component.literal(" ")).append(no).append(Component.literal("》").withStyle(ChatFormatting.AQUA)));
+        // one short line per skill with its own button (owner: pick which ones to scrap; lines stay short so nothing runs out of the chat box)
+        p.sendSystemMessage(Component.literal("《Fully mastered, ready to scrap:》").withStyle(ChatFormatting.AQUA));
+        for (int k = 0; k < offer.size(); k++) {
+            ConsolidateRules.Candidate c = offer.get(k);
+            String nm = ResourceLocation.parse(c.id()).getPath().replace('_', ' ');
+            final int n = k + 1;
+            Component take = Component.literal(" [Take]").withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate " + n)));
+            p.sendSystemMessage(Component.literal(" " + n + ". " + nm + "  +" + ConsolidateRules.points(c.tier())).withStyle(ChatFormatting.WHITE).append(take));
+        }
+        Component all = Component.literal("[Take all +" + pts + "]").withStyle(st -> st.withColor(ChatFormatting.GREEN).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate yes")));
+        Component no = Component.literal("[Keep them]").withStyle(st -> st.withColor(ChatFormatting.RED).withBold(true).withClickEvent(new ClickEvent(ClickEvent.Action.RUN_COMMAND, "/multiverse shishou consolidate no")));
+        p.sendSystemMessage(Component.literal(" ").append(all).append(Component.literal("  ")).append(no));
     }
 
     /** The answer to the offer. */
-    public static void answer(ServerPlayer p, boolean yes) {
+    public static void answer(ServerPlayer p, String word) {
+        boolean yes = !"no".equalsIgnoreCase(word);
+        int only = -1;
+        try { only = Integer.parseInt(word) - 1; } catch (NumberFormatException e) { only = -1; }
         Offer o = PENDING.remove(p.getUUID());
+        if (o != null && only >= 0) PENDING.put(p.getUUID(), o);                       // taking one skill keeps the rest of the offer open
         MinecraftServer server = p.getServer();
         if (o == null || server == null || !SystemService.wielder(p) || p.level().getGameTime() > o.until()) { p.sendSystemMessage(Component.literal("《There is no offer open. Ask me again with Consolidation.》").withStyle(ChatFormatting.GRAY)); return; }
         if (!yes) { p.sendSystemMessage(Component.literal("《Fine. Hoard away.》").withStyle(ChatFormatting.WHITE, ChatFormatting.ITALIC)); return; }
         Skills sk = SkillAPI.getSkillsFrom(p);
         int gained = 0;
+        int idx = -1;
         for (ResourceLocation id : o.ids()) {
+            idx++;
+            if (only >= 0 && idx != only) continue;
             ManasSkillInstance i = sk.getSkill(id).orElse(null);
             if (i == null) continue;
             int t = tier(i);
@@ -101,6 +115,7 @@ public final class SystemConsolidate {
             sk.forgetSkill(id, Component.literal("Consolidated: " + id.getPath().replace('_', ' ')).withStyle(ChatFormatting.GRAY));
             gained += ConsolidateRules.points(t);
         }
+        if (gained > 0) NEXT_OFFER.put(p.getUUID(), p.level().getGameTime() + ConsolidateRules.OFFER_REST_TICKS);
         SystemState st = SystemData.get(server).state();
         st.givePoints(gained);
         st.announce("《Consolidation: +" + gained + " Evolution points.》");
