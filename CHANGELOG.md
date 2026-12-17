@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.57.0: Lane ART-2 phase 5 merged (28 wearable follower armour items)
+
+- NEW (lane ART-2): the seven follower armour sets as 28 wearable items (cinder_regalia, frost_hunter, starweaver_vestments, bastion_plate, crimson_king, imperial_veil, fenrir_bindings; hood, chest, leggings, boots each), registered in `gachaarmour/GachaArmourItems`, worn as the approved 3D armour on players through `client/gachaarmour/GachaArmourClient`; Tensura armour engravings for the seven sets (`ArmorEngravings.SETS`); creative tab, lang, models and icons.
+- KEPT: everything else. ART-2's later tail-sway commit is NOT merged (merged at `b12c14a1`).
+- ADMIN: creative tab and `/give anime_multiverse:<set>[_hood|_leggings|_boots]`.
+- COST: client draw only for worn pieces, no packets, no per-tick server work.
+- TESTS: ART-2 ran 259 armour/lang/model classes locally; CI runs the full sweep.
+- CAVEATS: not seen in a game; no recipes, drops or advancements; icons are generated silhouettes.
+
 ## 6.56.0: Eight NPC armours worn by their followers (art lane 1)
 
 - NEW: Rubble Harness (Stonehide Brute), Ashen Cantor's Vestments (Cinder Sage), Zephyr Leaf-Mail (Gale Lancer), Aurora Maid Livery (Aurora Maid), Eclipse Ranger Kit (Void Fletcher), Seraph Porcelain Plate (War Doll), Brass Horologist Plate (Clockwork), Sunforged Mail (Dawnbreaker). Each follower is drawn on the vanilla player model with ART-1's approved base skin (64x64; slim arms for Gale Lancer, Aurora Maid, Void Fletcher, War Doll) and its armour (geo + 128x128 texture) on top, through the same path as the seven UR / SUR followers.
