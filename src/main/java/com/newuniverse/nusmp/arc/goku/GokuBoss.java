@@ -417,6 +417,12 @@ public class GokuBoss extends ArcBoss {
             players = Math.max(players, Math.max(1, n));
         }
         scanned = true;
+        if (GokuBossConfig.ccGoku()) {                           // CC Goku: his Base EP follows the strongest player near him; before a fight both ways, in a fight only up
+            if (first || !fightActive() || topPlayerEp > playerEp) playerEp = topPlayerEp;
+            applyScaling(params);
+            if (modsApplied) applyEp(formIdx());                  // one cheap compare per scan; the Tensura write only happens when the number changed
+            return;
+        }
         applyScaling(params);
         if (first || ((share > 0.0 || smart) && (!fightActive() || topPlayerEp > playerEp))) {   // before a fight he follows the party; in a fight he only grows
             playerEp = topPlayerEp;
@@ -426,9 +432,11 @@ public class GokuBoss extends ArcBoss {
 
     private void applyScaling(GokuBossMath.Params params) {
         boolean up = GokuBossConfig.powerUp();           // 4.107.0: the power-up multipliers, after the preset / EP / player scaling and still under the factor caps
-        healthFactor = GokuBossMath.powered(omega.health(GokuBossMath.healthFactor(reading, players, params)), GokuBossConfig.powerHealth(), up, GokuBossMath.MAX_HEALTH_FACTOR * 2.0)
+        boolean cc = GokuBossConfig.ccGoku();               // CC Goku: the curve of his BASE EP, which never stops growing (the form is already in his damage per form)
+        double curve = cc ? CcGokuRules.curve(ccBase()) : GokuBossMath.epCurve(reading.ep(), params.epCap());
+        healthFactor = GokuBossMath.powered(omega.health(GokuBossMath.healthFactorAt(curve, players, params)), GokuBossConfig.powerHealth(), up, GokuBossMath.MAX_HEALTH_FACTOR * 2.0)
                 * GokuBossMath.barFactor(GokuBossConfig.formBars(), GokuBossConfig.formBarShare());
-        damageFactor = GokuBossMath.powered(omega.damage(GokuBossMath.damageFactor(reading, players, params)), GokuBossConfig.powerDamage(), up, GokuBossMath.MAX_DAMAGE_FACTOR * 2.0);
+        damageFactor = GokuBossMath.powered(omega.damage(GokuBossMath.damageFactorAt(curve, players, params)), GokuBossConfig.powerDamage(), up, GokuBossMath.MAX_DAMAGE_FACTOR * 2.0);
         pace = GokuBossMath.paceFactor(reading, params);
         AttributeInstance max = getAttribute(Attributes.MAX_HEALTH);
         if (max == null) return;

@@ -78,6 +78,29 @@ class CcGokuRulesTest {
         assertEquals(4e9, CcGokuRules.trueEp(1e8, top, cap, 50), 1.0);
     }
 
+    /** Step 3: his health and damage grow with the curve of his Base EP and never stop. */
+    @Test void curveFactors() {
+        GokuBossMath.Params p = new GokuBossMath.Params(GokuBossMath.Preset.OVERPOWERED, 1.0, 1.0, true, 0.6, 8.0, 0.35, 10);
+        double prevH = 0, prevD = 0;
+        for (double e = 1e8; e < 1e16; e *= 10) {
+            double c = CcGokuRules.curve(e);
+            double h = GokuBossMath.healthFactorAt(c, 1, p), d = GokuBossMath.damageFactorAt(c, 1, p);
+            assertTrue(h > prevH && d > prevD, "grows at " + e);
+            prevH = h; prevD = d;
+        }
+        // the old path is the same function with the old curve
+        GokuBossMath.Reading r = new GokuBossMath.Reading(1e9, GokuBossMath.Source.EP);
+        assertEquals(GokuBossMath.healthFactor(r, 3, p), GokuBossMath.healthFactorAt(GokuBossMath.epCurve(1e9, 8.0), 3, p), 1e-12);
+        assertEquals(GokuBossMath.damageFactor(r, 3, p), GokuBossMath.damageFactorAt(GokuBossMath.epCurve(1e9, 8.0), 3, p), 1e-12);
+        // the pack's table: 1 million player -> health 8.3 / damage 4.66 before the weights (curve of 100 million Base)
+        double c = CcGokuRules.curve(1e8);
+        assertEquals(8.3, 1 + 0.6 * (c - 1), 0.05);
+        assertEquals(4.66, 1 + 0.3 * (c - 1), 0.05);
+        // bad numbers do no harm
+        assertTrue(GokuBossMath.healthFactorAt(Double.NaN, 1, p) >= GokuBossMath.MIN_FACTOR);
+        assertTrue(GokuBossMath.damageFactorAt(Double.POSITIVE_INFINITY, 1, p) <= GokuBossMath.MAX_DAMAGE_FACTOR);
+    }
+
     @Test void idsMapToForms() {
         for (int i = 0; i < CcGokuRules.FORMS.size(); i++) assertEquals(i, CcGokuRules.indexOfId(CcGokuRules.FORMS.get(i).id()));
         assertEquals(0, CcGokuRules.indexOfId("nope"));
