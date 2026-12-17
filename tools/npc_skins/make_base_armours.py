@@ -8,6 +8,7 @@ D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from skin_kit import Armour, ramp
 from skin_render import skin_quads, geo_quads, turnaround
 from PIL import Image
+import numpy as np, json
 ROOT = os.path.abspath(os.path.join(D, '..', '..')); ND = os.path.join(ROOT, 'docs', 'owner', 'art', 'npc_designs')
 SLIM = {'gale_lancer', 'aurora_maid', 'void_fletcher', 'war_doll'}
 R = lambda w, h, f: [''.join(f(x, y) for x in range(w)) for y in range(h)]
@@ -91,9 +92,8 @@ def gale_lancer():
     leaf = lambda f, x, y, fw, fh: ('l' if f == 'front' and ((x, y) in ((3, 2), (4, 2), (3, 3), (4, 3), (3, 4)) or (x == 3 and y == 5)) else None)
     BX(a, 'armorBody', [-4, 16, -2], [8, 8, 4], PT('w', 'g', 'j', 'g', leaf), .5, seed=3)
     BX(a, 'armorBody', [-4, 12.6, -2], [8, 2, 4], PT('j', 'g', 'g', 'j'), .45, seed=4)
-    for k, (x, rz) in enumerate(((-5.8, 22), (-3.2, 8))):                 # leaf faulds: slim plates hinged outward, tapering
-        BX(a, 'armorBody', [x, 5.2, -3.3], [3, 7, 1], PT('w', 'j', 'l', None, lambda f, x_, y, fw, fh: 'l' if f == 'front' and y == fh - 2 else None), .08, [0, 0, rz], [x + 1.5, 12.6, -3], seed=5 + k, mirror=False)
-        BX(a, 'armorBody', [-x - 3, 5.2, -3.3], [3, 7, 1], PT('w', 'j', 'l', None, lambda f, x_, y, fw, fh: 'l' if f == 'front' and y == fh - 2 else None), .08, [0, 0, -rz], [-x - 1.5, 12.6, -3], seed=8 + k, mirror=False)
+    for k, (x, rz) in enumerate(((-5.8, 22), (-3.2, 8))):                 # leaf faulds ride on the legs (right-leg boxes are mirrored to the left) so they follow a swing
+        BX(a, 'armorRightLeg', [x, 5.2, -3.3], [3, 7, 1], PT('w', 'j', 'l', None, lambda f, x_, y, fw, fh: 'l' if f == 'front' and y == fh - 2 else None), .08, [0, 0, rz], [x + 1.5, 12.6, -3], seed=5 + k)
     BX(a, 'armorBody', [-3.6, 4, 2.6], [7.2, 9, 1], PT('j', 'g', 'l', 'j'), .05, seed=11, mirror=False)
     BX(a, 'armorRightArm', [x0 - 1.0, 21.2, -3], [5, 2.5, 6], PT('w', 'g', 'g', 'g'), .2, [0, 0, 10], [-5, 24, 0], seed=12)
     BX(a, 'armorRightArm', [x0 - 2.4, 23.4, -2], [3, 3, 4], PT('l', 'j', 'j', 'l'), .1, [0, 0, -14], [x0 - 1, 23.4, 0], seed=13)
@@ -234,5 +234,49 @@ def preview(cid, a):
     print(cid, 'ok', 'boxes', count_boxes(a))
 
 
+# ---- swung pose: right arm back / left arm forward / right leg forward / left leg back, so the armour can be checked for boxes passing through each other (guide rule 6)
+PIVOT = {'arm_r': (-5, 22, 0), 'arm_l': (5, 22, 0), 'leg_r': (-2, 12, 0), 'leg_l': (2, 12, 0)}
+SWING = {'arm_r': -40, 'arm_l': 40, 'leg_r': 32, 'leg_l': -32}      # degrees of forward pitch (negative = backwards)
+
+
+def _rx(deg):
+    t = np.radians(deg); c, sn = np.cos(t), np.sin(t); return np.array([[1, 0, 0], [0, c, -sn], [0, sn, c]])
+
+
+def _swing(quads, limb):
+    R, pv = _rx(SWING[limb]), np.array(PIVOT[limb], float)
+    return [(R @ (np.array(P, float) - pv) + pv, R @ np.array(U, float), R @ np.array(V, float), R @ np.array(N, float), tex, uv) for P, U, V, N, tex, uv in quads]
+
+
+def _limb_of_point(P, U, V):
+    c = np.array(P, float) + (np.array(U, float) + np.array(V, float)) / 2
+    if c[1] < 12.2: return 'leg_r' if c[0] < 0 else 'leg_l'
+    if 12 <= c[1] <= 24.5 and abs(c[0]) > 4.3: return 'arm_r' if c[0] < 0 else 'arm_l'
+    return None
+
+
+def swung_quads(cid, a):
+    d = os.path.join(ND, cid); base = skin_quads(Image.open(os.path.join(d, 'base_skin.png')), cid in SLIM); fixed, groups = [], {k: [] for k in PIVOT}
+    for q in base:
+        l = _limb_of_point(q[0], q[1], q[2]); (groups[l] if l else fixed).append(q)
+    hair = os.path.join(d, 'base_hair.geo.json')
+    if os.path.exists(hair): fixed += geo_quads(hair, Image.open(os.path.join(d, 'base_hair.png')))
+    geo = os.path.join(d, 'armour.geo.json'); names = [b['name'] for b in json.load(open(geo))['minecraft:geometry'][0]['bones']]
+    keyed = {'arm_r': ('RightArm',), 'arm_l': ('LeftArm',), 'leg_r': ('RightLeg', 'RightBoot'), 'leg_l': ('LeftLeg', 'LeftBoot')}
+    moving = [n for n in names if any(w in n for ws in keyed.values() for w in ws)]
+    fixed += geo_quads(geo, a.img, skip=set(moving))
+    for limb, ws in keyed.items():
+        groups[limb] += geo_quads(geo, a.img, skip=set(n for n in names if not any(w in n for w in ws)))
+    out = list(fixed)
+    for limb, qs in groups.items(): out += _swing(qs, limb)
+    return out
+
+
+def swing_preview(cid, a):
+    d = os.path.join(ND, cid)
+    turnaround(swung_quads(cid, a), 10, yaws=(0, 35, 90, 145), size=(30, 40), center=(0, 18, 0)).save(os.path.join(d, 'armour_swing.png')); print(cid, 'swing ok')
+
+
 if __name__ == '__main__':
-    for cid in (sys.argv[1:] or list(DESIGNS)): preview(cid, DESIGNS[cid]())
+    for cid in ([x for x in sys.argv[1:] if x != '--swing'] or list(DESIGNS)):
+        a = DESIGNS[cid](); preview(cid, a); swing_preview(cid, a)
