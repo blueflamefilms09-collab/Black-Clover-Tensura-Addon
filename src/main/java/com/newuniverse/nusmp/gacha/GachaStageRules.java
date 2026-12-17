@@ -27,6 +27,12 @@ public final class GachaStageRules {
         };
     }
 
+    /** 6.69.0 (owner): the odds of a single roll at density 6 per 10000 (index = rarity ordinal E, N, R, SR, SSR, SSSR, UR, SUR, EX; E is the remainder). Unique: garbage-heavy, tops out at SSR. Ultimate: never E/N/R. LEGACY keeps the old table. */
+    public static final int[] UNIQUE_RATES = {0, 1700, 2500, 4000, 1000, 0, 0, 0, 0};
+    public static final int[] ULTIMATE_RATES = {0, 0, 0, 3400, 2800, 2000, 1100, 500, 200};
+
+    public static int[] rates(Stage s) { return s == Stage.UNIQUE ? UNIQUE_RATES : s == Stage.ULTIMATE ? ULTIMATE_RATES : GachaRules.RATE; }
+
     /** Which stage a holder plays at: the old single stage while the setting is off, else the Ultimate when held, else the Unique. */
     public static Stage stageOf(boolean stagesOn, boolean hasUltimate) { return !stagesOn ? Stage.LEGACY : hasUltimate ? Stage.ULTIMATE : Stage.UNIQUE; }
 

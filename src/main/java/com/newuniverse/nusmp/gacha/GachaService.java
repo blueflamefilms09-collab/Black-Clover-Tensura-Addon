@@ -159,8 +159,9 @@ public final class GachaService {
         List<GachaNet.Result> out = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             s.countRoll(today);
-            GachaRules.Rarity r = GachaRules.roll(p.getRandom().nextInt(10000), d, s.pityUr(), s.pitySur(), p.getRandom().nextInt(10000));
-            if (n == GachaRules.TEN && i == n - 1 && out.stream().noneMatch(x -> x.rarity() >= GachaRules.Rarity.SR.ordinal())) r = GachaRules.tenGuarantee(r, d);
+            GachaRules.Rarity r = GachaRules.roll(p.getRandom().nextInt(10000), d, s.pityUr(), s.pitySur(), p.getRandom().nextInt(10000), GachaStageRules.rates(tbl.stage()));
+            GachaRules.Rarity floor = tbl.stage() == GachaStageRules.Stage.ULTIMATE ? GachaRules.Rarity.SSR : GachaRules.Rarity.SR;      // 6.69.0 (owner): an Ultimate ten-roll gives at least SSR
+            if (n == GachaRules.TEN && i == n - 1 && out.stream().noneMatch(x -> x.rarity() >= floor.ordinal())) r = GachaRules.tenGuarantee(r, d, floor);
             r = GachaStageRules.clamp(r, tbl);                                                // the weak stage cannot draw above its ceiling (docs/unlimited_gacha.md)
             s.setPity(GachaRules.nextPity(r, d, s.pityUr(), s.pitySur()));
             out.add(award(p, s, r));

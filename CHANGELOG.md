@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.69.0: stage odds (first set) and Ultimate ten-roll floor
+
+- CHANGED (owner, first pass, numbers per roll at density 6): Unique: Error remainder 17%... precisely N 17%, R 25%, SR 40%, SSR 10%, rest Error (8%); tops out at SSR. Ultimate: SR 34%, SSR 28%, SSSR 20%, UR 11%, SUR 5%, EX 2%, never Error/N/R. The old table stays for the LEGACY stage (setting gachaStages off).
+- CHANGED (owner): an Ultimate ten-roll is guaranteed at least SSR on its last roll (Unique: SR as before).
+- NOT DONE: stage-specific pity (guaranteed SSSR/UR/SUR/EX hits), Mana Sense, Lucky Aura, Card Summons, the Summoner / Summoner of Beginnings card menu.
+
 ## 6.68.0: Error and N draws are basic Minecraft items
 
 - CHANGED (owner): an Error draw is garbage (sticks, wooden tools, string, flint, leather scraps, plain food, planks, coal); an N draw is basic gear and food (stone tools, chainmail, gold tools, leather, nuggets, cooked food, arrows). Before, N could give relics. R and up are unchanged and get better as they go up. The old junk list stays in code, unused.

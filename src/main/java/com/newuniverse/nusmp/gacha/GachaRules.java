@@ -45,18 +45,21 @@ public final class GachaRules {
     public static final int[] LUCKY = {1000, 2500, 4000, 5500, 7000, 8000};
 
     /** Same, with {@code luck} in [0, 10000): a second draw that decides whether an above-cap result survives (10000 = never, the old behaviour). */
-    public static Rarity roll(int r, int density, int pityUr, int pitySur, int luck) {
-        Rarity got = ladder(r, density, pitySur, luck);
+    public static Rarity roll(int r, int density, int pityUr, int pitySur, int luck) { return roll(r, density, pityUr, pitySur, luck, RATE); }
+
+    /** Same with the stage's own rate table (per 10000, index = rarity ordinal; E is the remainder). */
+    public static Rarity roll(int r, int density, int pityUr, int pitySur, int luck, int[] rates) {
+        Rarity got = ladder(r, density, pitySur, luck, rates);
         if (density(density) >= 5 && pityUr + 1 >= UR_HARD_PITY && got.ordinal() < Rarity.UR.ordinal()) return Rarity.UR;
         return got;
     }
 
-    private static Rarity ladder(int r, int density, int pitySur, int luck) {
+    private static Rarity ladder(int r, int density, int pitySur, int luck, int[] rates) {
         int d = density(density);
-        int sur = RATE[Rarity.SUR.ordinal()];
+        int sur = rates[Rarity.SUR.ordinal()];
         if (d >= 6 && pitySur >= SUR_SOFT_PITY) sur = Math.min(10000, sur + 200 * (pitySur - SUR_SOFT_PITY + 1));
         if (d >= 6 && pitySur + 1 >= SUR_HARD_PITY) sur = 10000;
-        int[] rate = RATE.clone();
+        int[] rate = rates.clone();
         rate[Rarity.SUR.ordinal()] = sur;
         int edge = 10000;
         for (int i = rate.length - 1; i >= 1; i--) {
@@ -72,6 +75,12 @@ public final class GachaRules {
     public static Rarity tenGuarantee(Rarity r, int density) {
         if (r.ordinal() >= Rarity.SR.ordinal() || cap(density) < Rarity.SR.ordinal()) return r;
         return Rarity.SR;
+    }
+
+    /** 6.69.0 (owner): the last roll of an Ultimate ten-roll is at least {@code min} (SSR) when the place can give it. */
+    public static Rarity tenGuarantee(Rarity r, int density, Rarity min) {
+        if (r.ordinal() >= min.ordinal() || cap(density) < min.ordinal()) return r;
+        return min;
     }
 
     public static boolean isFollower(Rarity r) { return r.ordinal() >= FIRST_FOLLOWER.ordinal() && r != Rarity.EX; }
