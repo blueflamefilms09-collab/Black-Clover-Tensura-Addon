@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.71.0: Summoner card menu
+
+NEW: a hand-of-cards screen for Summoner and Summoner of Beginnings (violet / gold), opened with `/multiverse summoner menu` (any player who holds the skill). One card per listed mode with READY / "opens N%" / cooling state; clicking a ready card casts it through the skill's own onPressed (so unlock, cooldown, cap and cost rules are the skill's). Header shows Summoning level, mastery and summons / cap. New packets `summoner_req` / `summoner_view`.
+REPLACED: none. KEPT: every mode index, rule and number untouched (balance and scaling are being researched by the owner's other session; nothing was changed here).
+COST: one small packet per click (server rate limit 10 ticks per player), at most 17 entries, no per-tick work; client draws at most 17 rectangles.
+TESTS: none new (screen and packet are only checked by CI compile and the smoke test).
+NOT DONE: card paintings (grey placeholder panel), a mode-wheel entry or key to open it (existing tests pin the mode count), a ten-card hand animation, admin command beyond the menu command, advancements.
+
 ## 6.70.0: Mana Sense toggle and stage pity (Unlimited Gacha)
 
 NEW: skill `mana_sense_gacha` (Mana Sense), a Tensura toggle given automatically to every Unlimited Gacha holder (both stages): while on, the action bar shows the mana density 1-6 every 3 s. Stage pity (server rule): Unique lifts the roll to SSR after 30 rolls below it; Ultimate lifts to SSSR after 9, UR after 25, SUR after 55, EX after 135 (counters per player, `GachaStageRules.pity/applyPity`).

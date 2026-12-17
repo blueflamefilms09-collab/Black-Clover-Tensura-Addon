@@ -82,6 +82,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.KamuiSkill.register(NeoForge.EVENT_BUS);                                  // 5.67.0
         com.newuniverse.nusmp.skill.Amaterasu.register(NeoForge.EVENT_BUS);                                    // 6.3.0
         com.newuniverse.nusmp.skill.MangekyoSkill.register(NeoForge.EVENT_BUS);                               // 5.63.0
+        modEventBus.addListener(com.newuniverse.nusmp.skill.SummonerNet::registerPayloads);                          // 6.71.0: the Summoner card menu
         modEventBus.addListener(com.newuniverse.nusmp.skill.FeelNet::registerPayloads);                           // 5.72.0: impact shake
         modEventBus.addListener(com.newuniverse.nusmp.realm.RealmTearNet::registerPayloads);                         // 5.76.0: realm tears drawn as rifts
         modEventBus.addListener(com.newuniverse.nusmp.skill.SharinganNet::registerPayloads);                      // 5.69.0: the eye state for viewers
@@ -288,6 +289,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.aura.BeastWillSpiritClientConfig.init(modEventBus, modContainer);                   // 3.60.0: beastwill.classicSpirits (nusmp/nusmp-beastwill-spirit-client.toml): the old Beast Will animal spirits
             com.newuniverse.nusmp.client.song.SongClient.init(modEventBus);
             com.newuniverse.nusmp.client.shishou.ShishouClient.init(modEventBus);      // Shishou: the throw / cast / next-skill keys, the movable HUD, the body renderer, the concealed tooltip
+            com.newuniverse.nusmp.client.summoner.SummonerClient.init();      // 6.71.0: the Summoner card menu
             com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
