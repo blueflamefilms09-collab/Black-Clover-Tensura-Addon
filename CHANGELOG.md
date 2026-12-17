@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.76.2: fix leftover merge markers in the advancement generator
+
+REPLACED: `tools/quests/spec_adv.py` and `tools/quests/lang/qst.lang.json` still had unresolved merge conflict markers from the ART-2 merge in 6.73.0 (the generator could not run). Both sides kept, files parse again. No game file changes (the jar is the same as 6.76.1 apart from the version).
+KEPT: all advancements. NOT DONE: the generator still lists the old gear tab (see 6.75.1).
+
 ## 6.76.1: fix GL_OUT_OF_MEMORY (the particle atlas was 1 GiB)
 
 CAUSE (from the owner's latest.log): Minecraft stitches every png under `textures/particle` into one atlas. This mod has 2,198 of them (144.6 million pixels, four of them 2048 x 2048), so the particle atlas became 16384 x 16384 (log line "Created: 16384x16384x0 minecraft:textures/atlas/particles.png-atlas") = 1 GiB of video memory. About 30 s after joining a world the driver answered `GL_OUT_OF_MEMORY ... Failed to allocate memory for texture` and the game died.
