@@ -22,7 +22,7 @@ public final class PactMephisto {
     /** Powers of Mephisto that are implemented and therefore listed. */
     public static boolean built(PactPower p) {
         if (!p.ultimateOnly) return true;
-        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
+        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, COURT, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
     }
 
     /** Fifth One Free: a passive Mephisto always has. */
@@ -154,6 +154,7 @@ public final class PactMephisto {
                 p.onUpdateAbilities();
                 return true;
             }
+            case COURT -> { PactFight.COURTS.put(p.getUUID(), new double[]{now + 400, p.getX(), p.getY(), p.getZ()}); p.displayClientMessage(SkillMsg.t("pact.court", "The Court is in session: every blow in 24 blocks also hurts the one who strikes."), true); return true; }
             case COUNTEROFFER -> { st.counterUntil = now + 10; return true; }
             default -> { return false; }
         }

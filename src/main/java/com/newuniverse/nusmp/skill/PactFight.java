@@ -51,6 +51,7 @@ public final class PactFight {
         long instalmentsUntil; final List<double[]> parts = new ArrayList<>();       // {part amount, parts left}
         long honeyUntil; int witnessHits; long witnessUntil;
         int used;                                                                     // powers used, for Fifth One Free
+        long courtUntil; double cx, cy, cz; long bargainReady;
         UUID blackmailFoe; long blackmailUntil; long counterUntil;
         double wall; long wallUntil; long houseUntil, trueUntil, afterUntil;           // Ironclad, House Always Wins, True Form (and the double price after it)
         final java.util.ArrayDeque<double[]> history = new java.util.ArrayDeque<>();   // Rewrite: {tick, x, y, z, health}
@@ -60,6 +61,8 @@ public final class PactFight {
     private static final Map<UUID, State> STATES = new HashMap<>();
     /** Insurance: victim -> {until tick, shield until tick}. */
     static final Map<UUID, long[]> INSURED = new HashMap<>();
+    /** The Court: owner -> {until tick, x, y, z}. One per owner, at most the number of online Mephisto users. */
+    static final Map<UUID, double[]> COURTS = new HashMap<>();
     private static final ThreadLocal<Boolean> PAYING = new ThreadLocal<>();
 
     static State STATES_GET(ServerPlayer p) { return STATES.get(p.getUUID()); }
@@ -69,7 +72,7 @@ public final class PactFight {
     static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
     /** Logout, death, dimension change: forget everything of this player. */
-    public static void forget(UUID id) { STATES.remove(id); }
+    public static void forget(UUID id) { STATES.remove(id); COURTS.remove(id); }
 
     public static void forget(ServerPlayer p) { STATES.remove(p.getUUID()); PactMephisto.forget(p); }
 
@@ -299,6 +302,21 @@ public final class PactFight {
             else if (now < ins[1]) { e.setCanceled(true); return; }
             else if (vp.getHealth() - amount < vp.getMaxHealth() * 0.3f) { vp.setHealth(Math.min(vp.getMaxHealth(), vp.getHealth() + vp.getMaxHealth() * 0.4f)); ins[1] = now + 20; e.setCanceled(true); return; }
         }
+        if (!COURTS.isEmpty() && src instanceof LivingEntity striker && amount > 0) {
+            for (var c : COURTS.values()) if (now < c[0] && striker.distanceToSqr(c[1], c[2], c[3]) < 576 && victim.distanceToSqr(c[1], c[2], c[3]) < 576) { PAYING.set(Boolean.TRUE); try { striker.hurt(striker.damageSources().magic(), amount * 0.1f); } finally { PAYING.remove(); } break; }
+        }
+        if (vp != null && PactService.isUltimate(vp) && PactConfig.tricks() && vp.getHealth() - amount <= 0 && amount > 0) {
+            State bs = state(vp.getUUID());
+            if (now >= bs.bargainReady) {
+                bs.bargainReady = now + 24000;
+                vp.setHealth(vp.getMaxHealth() * 0.3f);
+                IExistence bx = existence(vp);
+                if (bx != null) bx.setMagicule(0.0);
+                vp.displayClientMessage(Component.literal("Last Bargain: you stay at 30 % and pay all your magicule."), true);
+                e.setCanceled(true);
+                return;
+            }
+        }
         if (attacker != null && PactService.isMaker(attacker)) {
             PactStore st = PactStore.get(server);
             PactStore.Player d = st.player(attacker.getUUID());
@@ -375,6 +393,7 @@ public final class PactFight {
                 if (!boss(m) || ticks % 20 == 3) m.setTarget(null);
             }
         }
+        if (!COURTS.isEmpty()) { long g = server.overworld().getGameTime(); COURTS.values().removeIf(c -> c[0] < g - 40); }
         if (ticks % 200 == 3 && !SEALS.isEmpty()) prune(server.overworld().getGameTime());
     }
 
