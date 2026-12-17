@@ -36,7 +36,47 @@ public final class GokuBossSelfTests {
         SelfTests.register("goku.boss.kifx", GokuBossSelfTests::kifx);
         SelfTests.register("goku.boss.melee40", GokuBossSelfTests::melee40);
         SelfTests.register("goku.boss.cc", GokuBossSelfTests::cc);
+        SelfTests.register("goku.boss.ccmoves", GokuBossSelfTests::ccMoves);
         GokuOmegaSelfTests.register();                                  // keys gokuomega.* (Goku Omega)
+    }
+
+    /** CC Goku step 5: the new attacks are in his book with a warning each, the table matches them, and the instant ones fire against a test foe without leaving state behind. */
+    private static SelfTests.Result ccMoves(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        int built = 0;
+        for (var m : GokuMoves.build()) {
+            var row = CcGokuMoveTable.row(m.id());
+            if (row == null) continue;
+            built++;
+            if (!row.isNew()) continue;                                      // the old eight keep their own cooldowns
+            if (m.cooldownTicks() != row.waitTicks()) bad.add(m.id() + " cooldown " + m.cooldownTicks() + " != table " + row.waitTicks());
+            if (m.tell() == null) bad.add(m.id() + " has no warning");
+        }
+        for (String id : CcGokuMoves.IMPLEMENTED) if (CcGokuMoveTable.row(id) == null || GokuMoves.build().stream().noneMatch(m -> m.id().equals(id))) bad.add(id + " is not in the book");
+        ServerLevel level = server.overworld();
+        BlockPos at = level.getSharedSpawnPos();
+        String report = "data only";
+        if (level.hasChunkAt(at) && GokuBossConfig.enabled() && GokuBoss.liveCount() < GokuBossConfig.globalCap()) {
+            GokuBoss boss = null;
+            LivingEntity foe = null;
+            try {
+                Vec3 where = Vec3.atBottomCenterOf(at.above(2)).add(0, 0, 8);
+                ArcSpawner.Result r = ArcSpawner.summon(level, GokuBoss.CHARACTER, where, 0f, List.of(), true);
+                if (r.outcome() == ArcSpawner.Outcome.SPAWNED && r.boss() instanceof GokuBoss g) {
+                    boss = g;
+                    foe = ArtTestFoe.make(level, where.add(5, 0, 0), g.getEyePosition());
+                    if (foe != null && g.foesAround(foe.position(), 3.0).contains(foe)) {
+                        report = CcGokuMoves.testAll(g, foe);
+                        if (report.contains("no warning") || report.contains("state left") || report.contains("too many")) bad.add(report);
+                    }
+                }
+            } finally {
+                if (foe != null) foe.discard();
+                if (boss != null) boss.discard();
+            }
+        }
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku attacks: " + built + " in the book, warnings and cooldowns match the table (" + report + ")")
+                : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(4, bad.size()))));
     }
 
     /** CC Goku step 1: the rules and the settings are in place and agree (no entity, no packet). */

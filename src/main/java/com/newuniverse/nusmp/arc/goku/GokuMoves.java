@@ -40,6 +40,7 @@ public final class GokuMoves {
         out.add(Move.builder(BOMB, "Spirit Bomb").minPower(0).windUp(120).cooldown(900).range(0, 48).weight(3).ultimate().recovery(70)
                 .tell((b, t, left, total) -> bombTell(goku(b), t, left, total)).run((b, t) -> bomb(goku(b), t)));
         out.addAll(GokuArts.build());       // appended: the three arts made for him (docs/boss_redesign_goku_sinbad.md)
+        out.addAll(CcGokuMoves.build());    // appended: CC Goku's new attacks (only chosen with ccGoku and ccNewMoves, see GokuBoss.chooseMove)
         return out;
     }
 

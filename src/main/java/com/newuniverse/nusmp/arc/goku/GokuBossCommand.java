@@ -27,6 +27,13 @@ public final class GokuBossCommand {
                         .then(Commands.argument("pos", Vec3Argument.vec3()).executes(ctx -> spawn(ctx, Vec3Argument.getVec3(ctx, "pos")))))
                 .then(Commands.literal("status").executes(GokuBossCommand::status))
                 .then(Commands.literal("clear").executes(GokuBossCommand::clear))
+                .then(Commands.literal("cc").executes(GokuBossCommand::ccStatus))
+                .then(Commands.literal("form").then(Commands.argument("place", IntegerArgumentType.integer(0, 13)).executes(ctx -> ccForm(ctx, IntegerArgumentType.getInteger(ctx, "place")))))
+                .then(Commands.literal("ep")
+                        .then(Commands.literal("clear").executes(ctx -> ccEp(ctx, -1.0)))
+                        .then(Commands.argument("value", com.mojang.brigadier.arguments.DoubleArgumentType.doubleArg(0.0, 1.0e30)).executes(ctx -> ccEp(ctx, com.mojang.brigadier.arguments.DoubleArgumentType.getDouble(ctx, "value")))))
+                .then(Commands.literal("moves").executes(GokuBossCommand::ccMoves))
+                .then(Commands.literal("cast").then(Commands.argument("move", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(ctx -> ccCast(ctx, com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "move")))))
                 .then(levelNode());
     }
 
@@ -106,5 +113,53 @@ public final class GokuBossCommand {
             n++;
         }
         return ok(ctx, "Removed " + n + " Goku boss(es).") ;
+    }
+
+    // ================================================================ CC Goku (rule 23): see and reproduce everything without waiting
+    private static int ccStatus(CommandContext<CommandSourceStack> ctx) {
+        ok(ctx, "CC Goku is " + (GokuBossConfig.ccGoku() ? "ON" : "OFF (setting goku_boss.ccGoku)") + ": ccBaseEp " + GokuBossConfig.ccBaseEp() + ", ccPlayerMultiplier " + GokuBossConfig.ccPlayerMultiplier()
+                + ", ccCapMargin " + GokuBossConfig.ccCapMargin() + ", ccNewMoves " + GokuBossConfig.ccNewMoves() + ", strongerThanGoku [" + GokuBossConfig.strongerThanGoku() + "], Tensura base EP cap "
+                + String.format(java.util.Locale.ROOT, "%.4g", GokuEpCap.tensuraCap()) + ".");
+        List<GokuBoss> all = GokuBoss.live();
+        if (all.isEmpty()) return ok(ctx, "No Goku boss stands in the world (/multiverse goku_boss spawn).");
+        for (GokuBoss b : all) {
+            ok(ctx, "Goku: " + GokuBoss.formName(b.formIdx()) + " (place " + b.rank() + "/" + b.topRank() + ", " + (b.cc() ? "CC" : "old") + "), health " + (int) b.getHealth() + "/" + (int) b.getMaxHealth()
+                    + ", health x" + String.format(java.util.Locale.ROOT, "%.2f", b.healthFactor()) + ", damage x" + String.format(java.util.Locale.ROOT, "%.2f", b.damageFactorValue()) + ", punch " + String.format(java.util.Locale.ROOT, "%.1f", b.base()));
+            ok(ctx, "  EP: " + b.epReport());
+        }
+        return all.size();
+    }
+
+    private static int ccForm(CommandContext<CommandSourceStack> ctx, int place) {
+        List<GokuBoss> all = GokuBoss.live();
+        for (GokuBoss b : all) b.adminSetRank(place);
+        return ok(ctx, "Put " + all.size() + " Goku boss(es) at place " + place + " of his order of play (0 Base ... 13 Mastered Ultra Instinct).");
+    }
+
+    private static int ccEp(CommandContext<CommandSourceStack> ctx, double value) {
+        List<GokuBoss> all = GokuBoss.live();
+        for (GokuBoss b : all) b.adminPlayerEp(value);
+        return ok(ctx, value < 0 ? "Goku reads the real players again (" + all.size() + " boss(es))." : "Goku reads a strongest player with " + String.format(java.util.Locale.ROOT, "%.4g", value) + " EP (" + all.size() + " boss(es)).");
+    }
+
+    private static int ccMoves(CommandContext<CommandSourceStack> ctx) {
+        List<GokuBoss> all = GokuBoss.live();
+        int rank = all.isEmpty() ? 0 : all.get(0).rank();
+        for (CcGokuMoveTable.Row r : CcGokuMoveTable.ROWS) {
+            boolean in = CcGokuMoveTable.allowedAt(r.id(), rank), coded = !r.isNew() || CcGokuMoves.IMPLEMENTED.contains(r.id());
+            ok(ctx, (in ? "[now] " : "      ") + r.id() + (r.isNew() ? " (new" + (coded ? "" : ", not coded yet") + ")" : "") + ": hit x" + r.hit() + ", at most " + Math.round(r.share() * 100) + " % of a player's health, wait " + r.waitSeconds() + " s, from " + r.fromForm() + (r.lastForm().isEmpty() ? "" : " to " + r.lastForm()));
+        }
+        return CcGokuMoveTable.ROWS.size();
+    }
+
+    private static int ccCast(CommandContext<CommandSourceStack> ctx, String id) {
+        var player = ctx.getSource().getPlayer();
+        List<GokuBoss> all = GokuBoss.live();
+        if (all.isEmpty()) return fail(ctx, "No Goku boss stands in the world.");
+        if (player == null) return fail(ctx, "Run this as a player: he casts it at you.");
+        GokuBoss b = all.get(0);
+        for (GokuBoss o : all) if (o.distanceToSqr(player) < b.distanceToSqr(player)) b = o;
+        if (!b.adminCast(id, player)) return fail(ctx, "He has no move called " + id + " (see /multiverse goku_boss moves).");
+        return ok(ctx, "Goku casts " + id + " at you now (warning first, then the move; no cooldown, no form check).");
     }
 }

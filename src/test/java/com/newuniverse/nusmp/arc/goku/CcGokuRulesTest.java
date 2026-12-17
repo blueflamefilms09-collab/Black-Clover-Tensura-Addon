@@ -147,6 +147,57 @@ class CcGokuRulesTest {
         assertTrue(GokuLadder.ccDefense(GokuLadder.idxAtRank(13)) >= GokuLadder.ccDefense(GokuLadder.idxAtRank(7)));
     }
 
+    /** Step 5: the attack table. */
+    @Test void moveTable() {
+        assertEquals(24, CcGokuMoveTable.ROWS.size());
+        assertEquals(16, CcGokuMoveTable.ROWS.stream().filter(CcGokuMoveTable.Row::isNew).count());
+        // ids unique, forms exist, hits are what the pack says
+        java.util.Set<String> ids = new java.util.HashSet<>();
+        for (CcGokuMoveTable.Row r : CcGokuMoveTable.ROWS) {
+            assertTrue(ids.add(r.id()), "unique " + r.id());
+            assertTrue(CcGokuRules.indexOfId(r.fromForm()) >= 0 && CcGokuRules.FORMS.stream().anyMatch(f -> f.id().equals(r.fromForm())), "from form of " + r.id());
+            assertTrue(r.lastForm().isEmpty() || CcGokuRules.FORMS.stream().anyMatch(f -> f.id().equals(r.lastForm())), "last form of " + r.id());
+            assertTrue(r.share() <= 0.5 + 1e-9 && r.hit() >= 0.0 && r.waitSeconds() >= 3, "numbers of " + r.id());
+            assertEquals(r.hit() == 0.0, r.share() == 0.0, "no hit = no share " + r.id());
+        }
+        // windows by place of play
+        assertTrue(CcGokuMoveTable.allowedAt("kamehameha", 0) && CcGokuMoveTable.allowedAt("kamehameha", 13));
+        assertFalse(CcGokuMoveTable.allowedAt("zanzoken_cage", 0));
+        assertTrue(CcGokuMoveTable.allowedAt("zanzoken_cage", 1));
+        assertTrue(CcGokuMoveTable.allowedAt("solar_flare", 4) && !CcGokuMoveTable.allowedAt("solar_flare", 5));
+        assertTrue(CcGokuMoveTable.allowedAt("kaioken_20_rush", 8) && !CcGokuMoveTable.allowedAt("kaioken_20_rush", 7) && !CcGokuMoveTable.allowedAt("kaioken_20_rush", 9));
+        assertTrue(CcGokuMoveTable.allowedAt("final_spirit_bomb", 13) && !CcGokuMoveTable.allowedAt("final_spirit_bomb", 12));
+        assertTrue(CcGokuMoveTable.allowedAt("ui_counter", 10) && !CcGokuMoveTable.allowedAt("ui_counter", 9));
+        assertTrue(CcGokuMoveTable.allowedAt("unknown_move", 0));
+        // limits: the move's own, never above the share in force (30 % classic, 50 % Omega)
+        assertEquals(0.04, CcGokuMoveTable.hitShare("ki_barrage", 0.3), 1e-12);
+        assertEquals(0.3, CcGokuMoveTable.hitShare("god_kamehameha", 0.3), 1e-12);
+        assertEquals(0.34, CcGokuMoveTable.hitShare("god_kamehameha", 0.5), 1e-12);
+        assertEquals(0.5, CcGokuMoveTable.hitShare("final_spirit_bomb", 0.5), 1e-12);
+        assertEquals(0.3, CcGokuMoveTable.hitShare("nope", 0.3), 1e-12);
+        assertEquals(0.3, CcGokuMoveTable.hitShare("ki_barrage", Double.NaN) > 0 ? 0.3 : 0.0, 1e-12);
+        // one long move per 12 s
+        assertTrue(CcGokuMoveTable.longAllowed("dragon_fist", 1000, 1000 - 240));
+        assertFalse(CcGokuMoveTable.longAllowed("dragon_fist", 1000, 1000 - 239));
+        assertTrue(CcGokuMoveTable.longAllowed("ki_barrage", 1000, 999));
+        assertTrue(CcGokuMoveTable.longAllowed("kamehameha", 1000, 999));
+        // the turn: at most the angle, toward the goal; zero and bad vectors do no harm
+        double[] t = CcGokuMoveTable.turnToward(new double[] {1, 0, 0}, new double[] {0, 0, 1}, Math.toRadians(7.5));
+        assertEquals(Math.toRadians(7.5), Math.acos(t[0]), 0.01);
+        assertTrue(t[2] > 0);
+        double[] same = CcGokuMoveTable.turnToward(new double[] {0, 0, 1}, new double[] {0, 0, 1}, 0.1);
+        assertEquals(1.0, same[2], 1e-9);
+        double[] bad = CcGokuMoveTable.turnToward(new double[] {0, 0, 0}, new double[] {Double.NaN, 1, 1}, 0.1);
+        assertEquals(1.0, Math.sqrt(bad[0] * bad[0] + bad[1] * bad[1] + bad[2] * bad[2]), 1e-9);
+        // he reaches the goal in finitely many steps
+        double[] d = {1, 0, 0};
+        for (int i = 0; i < 40; i++) d = CcGokuMoveTable.turnToward(d, new double[] {0, 0, 1}, Math.toRadians(7.5));
+        assertEquals(1.0, d[2], 1e-6);
+        // a line of a punch
+        assertTrue(CcGokuMoveTable.nearSegment(new double[] {5, 0, 1}, new double[] {0, 0, 0}, new double[] {9, 0, 0}, 1.5));
+        assertFalse(CcGokuMoveTable.nearSegment(new double[] {5, 0, 3}, new double[] {0, 0, 0}, new double[] {9, 0, 0}, 1.5));
+    }
+
     @Test void idsMapToForms() {
         for (int i = 0; i < CcGokuRules.FORMS.size(); i++) assertEquals(i, CcGokuRules.indexOfId(CcGokuRules.FORMS.get(i).id()));
         assertEquals(0, CcGokuRules.indexOfId("nope"));
