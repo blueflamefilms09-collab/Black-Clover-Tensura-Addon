@@ -1,0 +1,65 @@
+{
+  "devil": "lamy",
+  "magic_name": "Slippery Curse",
+  "theme": "Slip, slide and spin: nothing lands on her.",
+  "colours": {
+    "primary": "#2A2A2A",
+    "secondary": "#F2EDE4",
+    "accent": "#F48FB1"
+  },
+  "own_magic_buff": {
+    "stat": "projectile evasion",
+    "percent": 0.1,
+    "why": "Her Curse let her slide away from arrows and bullets."
+  },
+  "arts": [
+    {
+      "id": "slip_guard",
+      "name": "Slip Guard",
+      "type": "shield",
+      "canon_basis": "Slippery Curse deflecting projectiles",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 14,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "For 2.5s projectiles slide off the holder and fly away at an angle.",
+      "status_effects": [],
+      "counter": "Melee; beams; area damage.",
+      "worst_case_cost": "1 shield flag, 2.5s."
+    },
+    {
+      "id": "spin_slide",
+      "name": "Spin Slide",
+      "type": "dash",
+      "canon_basis": "Slippery Curse spin attack / water sliding",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 7,
+      "range_blocks": 8,
+      "max_targets": 3,
+      "effect": "Spins and skates 8 blocks, bumping targets aside; works across water surfaces.",
+      "status_effects": [],
+      "counter": "Walls; heavy targets.",
+      "worst_case_cost": "1 dash, 3 targets."
+    },
+    {
+      "id": "slick_floor",
+      "name": "Slick Floor",
+      "type": "zone",
+      "canon_basis": "Slipping curse on others (NOT CANON as shown)",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 16,
+      "range_blocks": 10,
+      "max_targets": 4,
+      "effect": "Makes a 3-block area slippery for 4s: targets inside lose footing and slide.",
+      "status_effects": [
+        "slowness II 4s",
+        "nausea 2s"
+      ],
+      "counter": "Flight; leaving the area.",
+      "worst_case_cost": "1 zone radius 3, 4 targets, 4s."
+    }
+  ]
+}

@@ -2,6 +2,15 @@ package com.newuniverse.nusmp.vfx.client.layer;
 
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
+import com.newuniverse.nusmp.client.NURenderTypes;
+import com.newuniverse.nusmp.client.NUShaders;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.BufferBuilder;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.MeshData;
+import com.mojang.blaze3d.vertex.Tesselator;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import org.joml.Vector3f;
@@ -41,6 +50,33 @@ public class DemonSlayerLayer extends AbstractVfxLayer {
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         if (inst.shape == VfxShape.DEMON_METEOR) meteor(inst, ctx, buf);
         else zone(inst, ctx, buf);
+    }
+
+    private static void drawVoidDisk(VfxRenderContext ctx, Vector3f center, float radius) {
+        RenderType type = NURenderTypes.demonVoid();
+        RenderSystem.getModelViewStack().pushMatrix();
+        RenderSystem.getModelViewStack().identity();
+        RenderSystem.applyModelViewMatrix();
+        try {
+            BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION);
+            Vector3f transformedCenter = ctx.modelView.transformPosition(center, new Vector3f());
+            for (int i = 0; i < 36; i++) {
+                float a0 = Mth.TWO_PI * i / 36f, a1 = Mth.TWO_PI * (i + 1) / 36f;
+                Vector3f p0 = new Vector3f(center).add(Mth.cos(a0) * radius, 0, Mth.sin(a0) * radius);
+                Vector3f p1 = new Vector3f(center).add(Mth.cos(a1) * radius, 0, Mth.sin(a1) * radius);
+                Vector3f v0 = ctx.modelView.transformPosition(p0, new Vector3f());
+                Vector3f v1 = ctx.modelView.transformPosition(p1, new Vector3f());
+                builder.addVertex(transformedCenter.x, transformedCenter.y, transformedCenter.z);
+                builder.addVertex(v0.x, v0.y, v0.z);
+                builder.addVertex(v1.x, v1.y, v1.z);
+                builder.addVertex(transformedCenter.x, transformedCenter.y, transformedCenter.z);
+            }
+            MeshData mesh = builder.build();
+            if (mesh != null) type.draw(mesh);
+        } finally {
+            RenderSystem.getModelViewStack().popMatrix();
+            RenderSystem.applyModelViewMatrix();
+        }
     }
 
     private void meteor(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {

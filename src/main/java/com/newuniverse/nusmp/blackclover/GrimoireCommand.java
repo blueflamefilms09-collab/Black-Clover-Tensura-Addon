@@ -12,10 +12,10 @@ import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
 
 /**
- * /nusmp grimoire info <player>
- * /nusmp grimoire roll <player>          (rolls again, normal odds)
- * /nusmp grimoire give <player> <3|4|5>  (guaranteed grimoire)
- * /nusmp grimoire reset <player>         (removes it; they roll again automatically)
+ * /anime_multiverse grimoire info <player>
+ * /anime_multiverse grimoire roll <player>          (rolls again, normal odds)
+ * /anime_multiverse grimoire give <player> <3|4|5>  (guaranteed grimoire)
+ * /anime_multiverse grimoire reset <player>         (removes it; they roll again automatically)
  */
 public final class GrimoireCommand {
     private GrimoireCommand() {}
@@ -24,7 +24,7 @@ public final class GrimoireCommand {
         // Players: accept a devil contract (only while holding a Devil Contract).
         event.getDispatcher().register(Commands.literal("devilpact").then(Commands.literal("accept")
                 .then(Commands.argument("price", com.mojang.brigadier.arguments.StringArgumentType.word())
-                        .suggests((c, b) -> { b.suggest("maxhp"); b.suggest("seal"); b.suggest("tax"); return b.buildFuture(); })
+                        .suggests((c, b) -> { b.suggest("maxhp"); b.suggest("seal"); b.suggest("tax"); b.suggest("half"); b.suggest("eye_left"); b.suggest("eye_right"); return b.buildFuture(); })
                         .executes(ctx -> {
                             ServerPlayer p = ctx.getSource().getPlayerOrException();
                             var contract = com.newuniverse.nusmp.item.NUItems.DEVIL_CONTRACT.get();
@@ -35,7 +35,7 @@ public final class GrimoireCommand {
                             held.shrink(1);
                             return 1;
                         }))));
-        event.getDispatcher().register(Commands.literal("nusmp").requires(s -> s.hasPermission(2))
+        event.getDispatcher().register(Commands.literal("anime_multiverse").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("grimoire")
                         .then(Commands.literal("info").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
@@ -46,6 +46,14 @@ public final class GrimoireCommand {
                             String text = p.getName().getString() + " | soul type: " + (soul == null ? "not assigned" : soul)
                                     + " | rolled: " + GrimoireAcceptance.hasRolled(p) + " | "
                                     + inst.map(i -> GrimoireMagicSkill.describe(p, i)).orElse("no grimoire");
+                            ctx.getSource().sendSuccess(() -> Component.literal(text), false);
+                            return 1;
+                        })))
+                        .then(Commands.literal("cover").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {      // canon leaves: cover, meaning, leaf power, cost, luck, devil share
+                            ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                            var g = GrimoirePages.grimoireOf(p);
+                            if (g.isEmpty()) { ctx.getSource().sendFailure(Component.literal(p.getName().getString() + " has no grimoire.")); return 0; }
+                            String text = com.newuniverse.nusmp.grimoire.CanonLeaves.describe(p, GrimoirePages.coverOf(g.get()));
                             ctx.getSource().sendSuccess(() -> Component.literal(text), false);
                             return 1;
                         })))
@@ -137,6 +145,15 @@ public final class GrimoireCommand {
                                     ctx.getSource().sendSuccess(() -> Component.literal("Trust now " + com.newuniverse.nusmp.book.SpiritBond.trust(p)), true);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("spirit_body").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> { for (var k : com.newuniverse.nusmp.entity.ElementalSpiritLordEntity.Kind.values()) b.suggest(k.name().toLowerCase()); return b.buildFuture(); })
+                                        .executes(ctx -> {                                                                             // 0.102: admin: call a Black Clover Spirit Lord's body
+                                            ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
+                                            var k = com.newuniverse.nusmp.entity.ElementalSpiritLordEntity.Kind.byName(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "kind").toUpperCase());
+                                            com.newuniverse.nusmp.entity.ElementalSpiritLordEntity.toggle(p, k, true);
+                                            return 1;
+                                        }))))
                         .then(Commands.literal("spirit_lord").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("kind", com.mojang.brigadier.arguments.StringArgumentType.word())
                                         .suggests((c, b) -> { for (var k : com.newuniverse.nusmp.entity.SpiritLordEntity.Kind.values()) b.suggest(k.name().toLowerCase()); return b.buildFuture(); })
@@ -148,8 +165,7 @@ public final class GrimoireCommand {
                                         }))))
                         .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(ctx -> {
                             ServerPlayer p = EntityArgument.getPlayer(ctx, "player");
-                            for (var id : NUSkills.allGrimoireSkillIds()) SkillAPI.getSkillsFrom(p).forgetSkill(id);
-                            GrimoireAcceptance.markRolled(p, false);
+                            com.newuniverse.nusmp.rebirth.GrimoireErasure.skills(p);                          // the same erasure the Sigil of Rebirth starts from
                             ctx.getSource().sendSuccess(() -> Component.literal("Reset " + p.getName().getString() + "'s grimoire."), true);
                             return 1;
                         })))));

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.aurora_maid.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.aurora_maid.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_aurora_maid": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "aurora_maid"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_aurora_maid"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "title": "The Multiverse menu",
+  "text": "Press F7 (rebindable) or the Multiverse status key to open the Multiverse Hub. It has eight tabs: Status (soul, EP, mana, grimoire need), Weapons (upgrades and mastery of the weapon you hold), Skills, Quests (your tracked FTB quests and the dungeon map), Attunement, Multiverse (ranks, stars, realms), Codex (every Codex page, this Wiki included) and Settings (GUI Move and GUI Size let you drag and resize panels). Turn Codex pages with A and D or the tabs. A greyed tab with a lock has nothing to show yet; its hint says what unlocks it. Lost? /multiverse path lists your road and names the next step. ui.hub = false in nusmp/nusmp-ui-client.toml brings the old Codex book back.",
+  "order": 1
+}

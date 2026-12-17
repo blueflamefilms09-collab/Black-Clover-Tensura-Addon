@@ -1,0 +1,21 @@
+{
+ "id": "vanica_zogratis_form2",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/vanica_zogratis_form2.py",
+ "look": {
+  "skin": "vanica_zogratis_form2",
+  "slim": true,
+  "scale": 1.0133,
+  "glow": true,
+  "hair": "bob",
+  "hair_color": "#221a20",
+  "extras": [
+   {
+    "model": "pmx_vanica_zogratis_form2",
+    "texture": "pmx_vanica_zogratis_form2",
+    "glow": true
+   }
+  ]
+ }
+}

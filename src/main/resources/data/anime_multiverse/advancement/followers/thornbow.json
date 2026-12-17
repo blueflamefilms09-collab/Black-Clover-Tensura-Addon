@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.thornbow.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.thornbow.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_thornbow": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "thornbow"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_thornbow"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

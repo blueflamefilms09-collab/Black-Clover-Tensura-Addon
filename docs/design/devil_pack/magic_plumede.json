@@ -1,0 +1,78 @@
+{
+  "devil": "plumede",
+  "magic_name": "Agility Magic",
+  "theme": "The cat-masked devil: speed, slipping through shadow corridors and watching from every dark corner.",
+  "colours": { "primary": "#151515", "secondary": "#8A8D91", "accent": "#C8E64B" },
+  "own_magic_buff": {
+    "stat": "cooldown reduction on own spells",
+    "percent": 0.15,
+    "why": "Canon Agility makes the host faster; here it makes the holder's own magic come round faster too."
+  },
+  "arts": [
+    {
+      "id": "plumede_felis_agility",
+      "name": "Felis Agility",
+      "type": "buff",
+      "canon_basis": "Agility: in Unite Mode: Felis the host's speed rises sharply and he dodges Nahamah and Lilith (english wiki, Plumede: Abilities and Biography).",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 10 s: speed III, jump boost II, no fall damage, and the first 2 projectiles that would hit the holder are dodged (a quick side-step animation, no damage).",
+      "status_effects": ["speed III 10s", "jump boost II 10s"],
+      "counter": "Area attacks and beams ignore the dodge; slowness arts cut the speed.",
+      "chant": "",
+      "worst_case_cost": "Three timed modifiers and a 2-charge projectile-hit listener."
+    },
+    {
+      "id": "plumede_shadow_corridor",
+      "name": "Shadow Corridor",
+      "type": "teleport",
+      "canon_basis": "Nacht draws on Plumede to open a Shadow Corridor to the Spade castle (english wiki, Plumede: Biography). Shrunk to a short gate here.",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 48,
+      "max_targets": 6,
+      "effect": "First use plants a shadow mark on the ground (lasts 5 minutes, one mark at a time). Second use opens a 2-block shadow gate under the holder for 4 s; the holder and up to 5 allies who step in come out at the mark if it is within 48 blocks and in the same dimension.",
+      "status_effects": [],
+      "counter": "Out of range or wrong dimension fails; a broken or covered mark (any solid block placed on it) closes the corridor.",
+      "chant": "Through the dark.",
+      "worst_case_cost": "One stored position, a 4 s gate with a small 2-block box check, up to 6 teleports."
+    },
+    {
+      "id": "plumede_shadow_peek",
+      "name": "Shadow Peek",
+      "type": "aura",
+      "canon_basis": "Plumede peers out of other people's shadows and reports back; merged, Nacht sees through shadows (english wiki, Plumede: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 35,
+      "range_blocks": 24,
+      "max_targets": 8,
+      "effect": "One-time check at cast: the 8 nearest living entities within 24 blocks glow for 6 s for the holder only (client-side outline). Hidden or invisible ones are shown too.",
+      "status_effects": ["glowing 6s, visible to the holder only"],
+      "counter": "Being farther than 24 blocks or past the nearest 8; it reveals but does nothing else.",
+      "chant": "",
+      "worst_case_cost": "One entity query at cast, 8 client glow flags for 6 s."
+    },
+    {
+      "id": "plumede_hunting_ground",
+      "name": "Dark Prison Hunting Ground",
+      "type": "zone",
+      "canon_basis": "Nacht's Mana Zone: Dark Prison Hunting Ground, used in Felis mode to trap Lilith and Nahamah; it blots out light and hides the user's ki (english wiki, Dark Prison Hunting Ground; Plumede: Biography).",
+      "damage_scale": "mid",
+      "mana_cost": "high",
+      "cooldown_s": 75,
+      "range_blocks": 10,
+      "max_targets": 8,
+      "effect": "A 10-block-radius dome of shadow for 10 s. Enemies inside get darkness; the holder inside gets invisibility (no particles) and their first hit on each enemy deals bonus damage. Enemy list taken once at cast and on enter (entry trigger, not per tick).",
+      "status_effects": ["darkness 10s on enemies inside", "invisibility 10s on holder while inside"],
+      "counter": "Leaving the dome, light-element area spells (cancel early), Anti-Magic. Glowing from another source still shows the holder.",
+      "chant": "Mana Zone. Hunting Ground.",
+      "worst_case_cost": "One sphere-entry trigger (checked every 10 ticks, entity list in a 10-block box), up to 8 effect applications."
+    }
+  ],
+  "ultimate": null
+}

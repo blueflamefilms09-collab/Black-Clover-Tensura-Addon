@@ -1,0 +1,5 @@
+{
+  "title": "Admins: testing any skill",
+  "text": "Operators (permission level 2) can test every skill of the mod, old and new, with /skilltest: list [filter], grant <player> <id>, grant_all <player> [filter], revoke <player> <id>, cooldowns <player>, refill <player>, mastery <player> <id> <number or max>, check <player> <id>. A bare id such as shinso_system means anime_multiverse:shinso_system. The game rule nusmpAdminSkillTest (default false) clears the cooldowns and refills the magicule of every online operator once a second, so a skill can be tried again and again, and it never touches other players. The rule and the commands work on a dedicated server. Every new skill is covered automatically, because the tool reads the skill registry.",
+  "order": 45
+}

@@ -1,0 +1,22 @@
+{
+ "id": "mars",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/mars.py",
+ "look": {
+  "skin": "mars",
+  "slim": false,
+  "scale": 1.04,
+  "hold_r": -0.42,
+  "glow": true,
+  "hair": "anime_spiky",
+  "hair_color": "#dcd8ee",
+  "extras": [
+   {
+    "model": "pmx_mars",
+    "texture": "pmx_mars",
+    "glow": true
+   }
+  ]
+ }
+}

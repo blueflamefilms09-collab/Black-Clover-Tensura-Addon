@@ -1,0 +1,128 @@
+{
+ "tower_wizard_idle": {
+  "kind": "geo",
+  "model": "tower_wizard",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "anim": "idle",
+  "ages": [
+   0,
+   40
+  ],
+  "tile": [
+   340,
+   380
+  ],
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": -2,
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "dist": 2.8
+   },
+   {
+    "name": "front3q",
+    "yaw": 28,
+    "pitch": 4,
+    "target": [
+     0,
+     1.1,
+     0
+    ],
+    "dist": 3.2
+   },
+   {
+    "name": "fullbody",
+    "yaw": 0,
+    "pitch": 2,
+    "target": [
+     0,
+     0.95,
+     0
+    ],
+    "dist": 5.6
+   },
+   {
+    "name": "fullside",
+    "yaw": -90,
+    "pitch": 2,
+    "target": [
+     0,
+     0.95,
+     0
+    ],
+    "dist": 5.6
+   }
+  ]
+ },
+ "tower_wizard_talk": {
+  "kind": "geo",
+  "model": "tower_wizard",
+  "space": "PROP",
+  "layer": "CUTOUT",
+  "argb": "FFFFFFFF",
+  "glow": "FFFFFFFF",
+  "anim": "talk",
+  "ages": [
+   0,
+   40
+  ],
+  "tile": [
+   340,
+   380
+  ],
+  "views": [
+   {
+    "name": "front",
+    "yaw": 0,
+    "pitch": -2,
+    "target": [
+     0,
+     1.2,
+     0
+    ],
+    "dist": 2.8
+   },
+   {
+    "name": "front3q",
+    "yaw": 28,
+    "pitch": 4,
+    "target": [
+     0,
+     1.1,
+     0
+    ],
+    "dist": 3.2
+   },
+   {
+    "name": "fullbody",
+    "yaw": 0,
+    "pitch": 2,
+    "target": [
+     0,
+     0.95,
+     0
+    ],
+    "dist": 5.6
+   },
+   {
+    "name": "fullside",
+    "yaw": -90,
+    "pitch": 2,
+    "target": [
+     0,
+     0.95,
+     0
+    ],
+    "dist": 5.6
+   }
+  ]
+ }
+}

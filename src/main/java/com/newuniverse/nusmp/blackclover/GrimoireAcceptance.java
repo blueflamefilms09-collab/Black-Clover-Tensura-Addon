@@ -52,7 +52,6 @@ public final class GrimoireAcceptance {
         }
         // Grimoires now choose mages at the Acceptance Ceremony (multiverse.Ceremony); the old soul-type roll is kept behind a switch.
         if (!com.newuniverse.nusmp.multiverse.MultiverseConfig.get(com.newuniverse.nusmp.multiverse.MultiverseConfig.LEGACY_SOUL_AUTO_ROLL)) return;
-        if (!com.newuniverse.nusmp.multiverse.Convergence.mayHaveGrimoire(player)) return;   // 0.39: only anomalies are chosen
         String soul = NightmareSouls.soulTypeOf(player);
         if (soul == null) return; // Nightmare hasn't assigned a soul type yet
         roll(player, soul);
@@ -79,6 +78,7 @@ public final class GrimoireAcceptance {
 
     /** Gives a grimoire with the chosen leaf count, picking magic from the soul type. */
     public static void grant(ServerPlayer player, int leaves, String soul) {
+        if (leaves >= 5 && !com.newuniverse.nusmp.relics.djinn.Bonds.canBind(player, com.newuniverse.nusmp.relics.djinn.Bonds.Kind.DEVIL)) leaves = 4;   // 1.24.0: a Djinn or a Spirit holder is not given a devil
         RandomSource r = player.getRandom();
         Kingdom kingdom = rollKingdom(r);
         // Devil covers only exist for Clover and Spade; a forbidden roll elsewhere is accepted by Clover.
@@ -112,8 +112,11 @@ public final class GrimoireAcceptance {
         if (starters.isEmpty()) starters.addAll(List.of(MagicType.FLAME, MagicType.WATER, MagicType.WIND, MagicType.EARTH));
         List<MagicType> soulPool = MagicType.forSoul(soul == null ? NightmareSouls.NO_NIGHTMARE : soul);
         List<MagicType> both = new java.util.ArrayList<>(starters);
+        both.removeIf(com.newuniverse.nusmp.fairytail.storm.StormGate::hidden);                       // Storm Magic is a Fairy Tail staff magic (config storm.staffOnly)
+        starters.removeIf(com.newuniverse.nusmp.fairytail.storm.StormGate::hidden);
         both.retainAll(soulPool);
-        return both.isEmpty() || soulPool.size() == MagicType.values().length - 2 ? starters : both;   // all but Anti-Magic and Kotodama
+        if (starters.isEmpty()) starters.addAll(List.of(MagicType.FLAME, MagicType.WATER, MagicType.WIND, MagicType.EARTH));
+        return both.isEmpty() || soulPool.size() == MagicType.values().length - 2 - com.newuniverse.nusmp.fairytail.storm.StormGate.hiddenCount() ? starters : both;   // all but Anti-Magic and Kotodama (and Storm while it is staff-only)
     }
 
     /** Weighted kingdom roll (config). */
@@ -130,10 +133,17 @@ public final class GrimoireAcceptance {
     }
 
     /** Gives exactly this grimoire (used by rolls, admin give, and creative binding). */
-    public static void grantExact(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) {
+    public static void grantExact(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) { grantExactChecked(player, cover, magic, devil); }
+
+    /**
+     * 5.52.0: the same, but it answers whether the grimoire was really given. Tensura's "truly unique" rule (and mods like uniqueSkillsAreGlobal) can make {@code learnSkill} refuse a magic another
+     * player already holds; before, the old grimoire skill was forgotten first and the player was left with none. Now the skills they had are put back and false is returned, with nothing else touched.
+     */
+    public static boolean grantExactChecked(ServerPlayer player, GrimoireCover cover, MagicType magic, Devil devil) {
         if (!cover.isForbidden()) devil = null;
         int leaves = cover.tier;
         Skills skills = SkillAPI.getSkillsFrom(player);
+        var before = com.newuniverse.nusmp.rebirth.GrimoireErasure.owned(player);
         for (var id : NUSkills.allGrimoireSkillIds()) skills.forgetSkill(id);
         GrimoireGuard.markLegit(player, true);                                          // 0.39: given by the world or an admin
         ManasSkillInstance inst = NUSkills.grimoireSkillFor(magic).createDefaultInstance();
@@ -142,7 +152,11 @@ public final class GrimoireAcceptance {
         tag.putString("Cover", cover.name());
         tag.putString("Magic", magic.name());
         if (devil != null) tag.putString("Devil", devil.name());
-        skills.learnSkill(inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD));
+        if (!skills.learnSkill(inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD))) {
+            for (var old : before) skills.learnSkill(old, Component.literal("Your grimoire returns to you.").withStyle(ChatFormatting.GOLD));
+            player.sendSystemMessage(Component.literal(magic.displayName + " cannot be bound: a server rule on unique skills says another player already holds it. Your grimoire is unchanged; choose another magic.").withStyle(ChatFormatting.RED));
+            return false;
+        }
 
         // Books hand over their own grimoire when learned; only give one here if none matches yet (no duplicates).
         boolean has = false;
@@ -169,9 +183,12 @@ public final class GrimoireAcceptance {
         if (!has) inv.placeItemBackInInventory(GrimoireItem.create(player, cover, magic, devil));
         markRolled(player, true);
         GrimoirePages.grantStarter(player, magic);
+        com.newuniverse.nusmp.mana.Signature.assign(player, magic);                     // 1.16.0: every wizard's magic is their own
 
         player.serverLevel().playSound(null, player.blockPosition(),
                 leaves >= 5 ? SoundEvents.WITHER_SPAWN : SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 0.8F, 1.0F);
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(player, "grimoire.received", magic.name().toLowerCase(java.util.Locale.ROOT));
+        com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(player, "grimoire.kingdom", cover.kingdom.name().toLowerCase(java.util.Locale.ROOT));
         Component msg = Component.literal("[Grimoire Tower] ").withStyle(ChatFormatting.GOLD)
                 .append(Component.literal(player.getName().getString() + " received a ").withStyle(ChatFormatting.WHITE))
                 .append(Component.literal(cover.displayName())
@@ -179,15 +196,69 @@ public final class GrimoireAcceptance {
                 .append(Component.literal(" from the " + cover.kingdom.displayName).withStyle(ChatFormatting.WHITE))
                 .append(Component.literal(" of " + magic.displayName + (devil != null ? ", inhabited by the devil " + devil.displayName : "") + "!")
                         .withStyle(ChatFormatting.WHITE));
-        if (com.newuniverse.nusmp.multiverse.Convergence.enabled()) {
-            // 0.39: the Convergence keeps anomalies secret: the details are theirs, the world only feels a disturbance
-            player.displayClientMessage(msg, false);
-            com.newuniverse.nusmp.multiverse.Convergence.announceGrimoire(player.getServer());
-        } else if (leaves >= 4 || com.newuniverse.nusmp.NUGameRules.announceThreeLeaf(player.level())) {
+        if (leaves >= 4 || com.newuniverse.nusmp.NUGameRules.announceThreeLeaf(player.level())) {
             player.getServer().getPlayerList().broadcastSystemMessage(msg, false);
         } else {
             player.displayClientMessage(msg, false);
         }
+        return true;
+    }
+
+    /** 1.6.0: a second attribute (a dual mage): its own grimoire beside the first, without taking the first away. */
+    public static void grantExtra(ServerPlayer player, GrimoireCover cover, MagicType magic) { grantExtraChecked(player, cover, magic); }
+
+    /** 5.52.0: the same, answering whether the skill was really learned (false when a unique-skill rule refused it; then nothing is given). */
+    public static boolean grantExtraChecked(ServerPlayer player, GrimoireCover cover, MagicType magic) {
+        Skills skills = SkillAPI.getSkillsFrom(player);
+        GrimoireGuard.markLegit(player, true);
+        ManasSkillInstance inst = NUSkills.grimoireSkillFor(magic).createDefaultInstance();
+        CompoundTag tag = inst.getOrCreateTag();
+        tag.putInt("Leaves", cover.tier);
+        tag.putString("Cover", cover.name());
+        tag.putString("Magic", magic.name());
+        if (!skills.learnSkill(inst, Component.literal("A second grimoire answers you.").withStyle(ChatFormatting.GOLD))) return false;
+        var inv = player.getInventory();
+        boolean has = false;
+        for (int slot = 0; slot < inv.getContainerSize(); slot++) {
+            var st = inv.getItem(slot);
+            if (GrimoireItem.isOwnedBy(st, player.getUUID()) && magic.name().equals(GrimoireItem.data(st).getString("Magic"))) { has = true; break; }
+        }
+        if (!has) inv.placeItemBackInInventory(GrimoireItem.create(player, cover, magic, null));
+        GrimoirePages.grantStarter(player, magic);
+        return true;
+    }
+
+    /**
+     * 1.16.0: a mage with two attributes does not get two grimoires: the one grimoire is fused. This writes the fusion onto the grimoire
+     * skill and onto the mage's grimoire item(s) (so the book takes its fused look), gives the mage a Signature (mana.Signature) and, for
+     * a magic born of the pair, remembers its name. Call it right after {@link #grantExact}; with no parents it only makes the signature.
+     *
+     * @param grimoire  the attribute of the granted grimoire (the blend, if the game has one)
+     * @param bornName  the name of a magic born of the pair, or null
+     * @return the signature's name
+     */
+    public static String applyFusion(ServerPlayer player, MagicType grimoire, MagicType parentA, MagicType parentB, String bornName) {
+        String fusion = parentA == null || parentB == null ? "" : parentA.name() + ":" + parentB.name();
+        String sig = com.newuniverse.nusmp.mana.Signature.assign(player, grimoire, bornName != null ? bornName : grimoire.word, true);
+        GrimoirePages.grimoireOf(player).ifPresent(i -> {
+            CompoundTag t = i.getOrCreateTag();
+            if (fusion.isEmpty()) t.remove("Fusion"); else t.putString("Fusion", fusion);
+            if (bornName == null) t.remove("BornName"); else t.putString("BornName", bornName);
+            t.putString("SigName", sig);
+            t.putInt("SigShape", com.newuniverse.nusmp.mana.Signature.shape(player).ordinal());
+            i.markDirty();
+        });
+        var inv = player.getInventory();
+        for (int slot = 0; slot < inv.getContainerSize(); slot++) {
+            ItemStack st = inv.getItem(slot);
+            if (GrimoireItem.isOwnedBy(st, player.getUUID()) && grimoire.name().equals(GrimoireItem.data(st).getString("Magic"))) GrimoireItem.setFusion(st, fusion, bornName);
+        }
+        if (GrimoireSlot.holdsOwn(player, grimoire)) {
+            ItemStack held = GrimoireSlot.get(player).copy();
+            GrimoireItem.setFusion(held, fusion, bornName);
+            GrimoireSlot.set(player, held);
+        }
+        return sig;
     }
 
     public static Devil randomDevil(RandomSource r) {

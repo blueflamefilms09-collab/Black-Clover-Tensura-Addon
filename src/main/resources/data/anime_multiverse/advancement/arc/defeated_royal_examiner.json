@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:arc/saga_elf_reincarnation",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.arc.defeated_royal_examiner.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.arc.defeated_royal_examiner.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_arc_defeated_royal_examiner": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "arc.defeated",
+        "arg": "royal_examiner"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_arc_defeated_royal_examiner"
+    ]
+  ],
+  "rewards": {
+    "experience": 50
+  }
+}

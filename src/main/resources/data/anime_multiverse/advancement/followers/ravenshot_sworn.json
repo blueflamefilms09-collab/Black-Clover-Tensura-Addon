@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/ravenshot",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.ravenshot_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.ravenshot_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_ravenshot_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "ravenshot:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_ravenshot_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

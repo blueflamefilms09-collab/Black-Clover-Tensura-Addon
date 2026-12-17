@@ -1,0 +1,99 @@
+{
+  "devil": "guy_crimson",
+  "magic_name": "Crimson Calamity Magic",
+  "theme": "Rouge, king of the demons: infecting claws, curse scars that stop healing, a dragon of napalm, a sealed duel arena and a short time stop, plus his male/female form change. No ability copying or stat stealing, so it stays apart from Tensura Reincarnated's Pride; no fear aura, so it does not repeat Demon Lord Haki.",
+  "colours": { "primary": "#B00020", "secondary": "#120607", "accent": "#F0C75E" },
+  "own_magic_buff": { "stat": "spell power", "percent": 0.30, "why": "Guy is the strongest Primordial and the first true demon lord; the holder's own magic simply hits harder." },
+  "arts": [
+    {
+      "id": "calamity_claw", "name": "Calamity Claw", "type": "cone",
+      "canon_basis": "Calamity Claw: strikes that inject ruin particles, worse for the mind than the body",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 6, "range_blocks": 4, "max_targets": 4,
+      "effect": "Three red claw arcs in a 4-block cone. +50% damage to undead and spirit-type mobs (vex, phantom, allay-like, Tensura spirit mobs).",
+      "status_effects": ["nausea 3s", "weakness I 5s"],
+      "counter": "Shield block; distance.",
+      "chant": "",
+      "worst_case_cost": "One cone check, 4 hits."
+    },
+    {
+      "id": "catastrophia_eclipse", "name": "Catastrophia Eclipse", "type": "projectile",
+      "canon_basis": "Catastrophia Eclipse: curse scars that block healing and keep draining, stackable",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 15, "range_blocks": 20, "max_targets": 1,
+      "effect": "A black-red eclipse disc. The target gets a Curse Scar for 8s (max 3 stacks): regeneration is removed and each stack adds wither.",
+      "status_effects": ["wither I per stack 8s"],
+      "counter": "Anti-Magic cleanse; avoid being hit 3 times.",
+      "chant": "",
+      "worst_case_cost": "One projectile, one stack counter."
+    },
+    {
+      "id": "napalm_burst", "name": "Napalm Burst", "type": "beam",
+      "canon_basis": "Napalm Burst: flames in the shape of a twisting dragon that stick to what they touch",
+      "damage_scale": "high", "mana_cost": "high", "cooldown_s": 14, "range_blocks": 14, "max_targets": 5,
+      "effect": "A spiralling dragon of fire flies 14 blocks forward; enemies along it catch sticky fire. Fire does not spread to blocks.",
+      "status_effects": ["fire 5s"],
+      "counter": "Water and fire resistance; sidestep the spiral.",
+      "chant": "Burn, little ones.",
+      "worst_case_cost": "One moving hitbox for 1s, 5 hits."
+    },
+    {
+      "id": "isolated_battlefield", "name": "Isolated Battlefield", "type": "zone",
+      "canon_basis": "Isolated Battlefield: a barrier that makes a closed field no one can enter or leave",
+      "damage_scale": "low", "mana_cost": "high", "cooldown_s": 90, "range_blocks": 10, "max_targets": 8,
+      "effect": "A 10-block red dome for 15s. Entities inside can't leave and outsiders can't enter (they are pushed back at the edge). Bosses can break it with 3 hits.",
+      "status_effects": [],
+      "counter": "Bosses break it; Anti-Magic ends it; ender pearls bounce off.",
+      "chant": "No one leaves until I'm bored.",
+      "worst_case_cost": "Edge check for up to 8 entities every 10 ticks for 15s."
+    },
+    {
+      "id": "time_stop", "name": "Time Stop", "type": "zone",
+      "canon_basis": "Time Stop, which Guy can use",
+      "damage_scale": "low", "mana_cost": "high", "cooldown_s": 60, "range_blocks": 8, "max_targets": 4,
+      "effect": "Freezes up to 4 non-boss enemies within 8 blocks for 1.5s (no movement, no AI, no casting). Damage dealt to them is applied when time resumes. Bosses are only slowed.",
+      "status_effects": ["slowness IV 1.5s (bosses)"],
+      "counter": "Boss immunity; another time-magic holder's own time art cancels it.",
+      "chant": "Stop.",
+      "worst_case_cost": "One sphere query, 4 frozen flags for 30 ticks."
+    },
+    {
+      "id": "world_cleave", "name": "World Cleave", "type": "dash",
+      "canon_basis": "Guy's swordsmanship and the genesis-grade sword World from Veldanava",
+      "damage_scale": "high", "mana_cost": "mid", "cooldown_s": 10, "range_blocks": 8, "max_targets": 6,
+      "effect": "An 8-block dash with one wide crimson slash along the path.",
+      "status_effects": [],
+      "counter": "Walls stop it; dodge sideways.",
+      "chant": "",
+      "worst_case_cost": "One dash, one box check, 6 hits."
+    },
+    {
+      "id": "spiritual_dive", "name": "Spiritual Dive", "type": "cone",
+      "canon_basis": "Spiritual Dive (offensive heart-core erosion); exact canon effect unclear, damage shape is a design guess",
+      "damage_scale": "high", "mana_cost": "mid", "cooldown_s": 20, "range_blocks": 3, "max_targets": 1,
+      "effect": "The holder's hand sinks into one enemy's chest: a big hit that weakens body and focus.",
+      "status_effects": ["weakness II 6s", "mining fatigue II 6s"],
+      "counter": "Stay out of 3 blocks; shield block.",
+      "chant": "",
+      "worst_case_cost": "One narrow cone check, one hit."
+    },
+    {
+      "id": "form_change", "name": "Form Change", "type": "buff",
+      "canon_basis": "Guy's form change: male form for body and defence, female form for calculation and magic",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 10, "range_blocks": 0, "max_targets": 0,
+      "effect": "Toggle. King form: resistance I and strength I. Queen form: +15% spell power and 10% faster cooldowns. One form at a time.",
+      "status_effects": ["resistance I (king)", "strength I (king)"],
+      "counter": "None directly; the 10s swap delay is the window.",
+      "chant": "",
+      "worst_case_cost": "One toggle flag, two effects."
+    }
+  ],
+  "ultimate": {
+    "id": "abyss_throne", "name": "Abyss Throne", "type": "ultimate",
+    "canon_basis": "Nodens, God of Abyss, and its Imaginary Space; the combined strike is a design guess built on those",
+    "damage_scale": "extreme", "mana_cost": "high", "cooldown_s": 300, "range_blocks": 12, "max_targets": 8,
+    "effect": "The holder steps into imaginary space for 2s (untargetable, invisible), then returns with a ring of crimson claws striking up to 8 enemies within 12 blocks. Every enemy hit gets 3 Curse Scars. Bosses take 40% and 1 scar.",
+    "status_effects": ["wither I x3 8s", "slowness II 3s"],
+    "counter": "Scatter beyond 12 blocks during the 2s; Anti-Magic halves it.",
+    "chant": "Kneel. I am the oldest dark.",
+    "worst_case_cost": "One sphere query, 8 hits, 8 stack counters."
+  }
+}

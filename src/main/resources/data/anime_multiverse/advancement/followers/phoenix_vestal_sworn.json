@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/phoenix_vestal",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.phoenix_vestal_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.phoenix_vestal_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_phoenix_vestal_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "phoenix_vestal:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_phoenix_vestal_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -29,7 +29,7 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  *       tools/gen_zagred_true_form.py.</li>
  *   <li>Glow pass (full-bright, additive): the red eyes, horn and hair tips, ribcage cracks, rune lines and wing veins, pulsing
  *       faster each phase.</li>
- *   <li>Aura pass: the model again, slightly larger, through the nusmp:rendertype_zagred_aura core shader: a fresnel rim pulsing
+ *   <li>Aura pass: the model again, slightly larger, through the anime_multiverse:rendertype_zagred_aura core shader: a fresnel rim pulsing
  *       blood red to crimson (0.49). If the shader can't load, an additive eyes pass stands in.</li>
  *   <li>Target reticle: while it fights or telegraphs a word, a turning rune ring (and inward marks when casting) is projected at
  *       its target's feet (state from ZagredStatePayload).</li>
@@ -37,14 +37,14 @@ import net.neoforged.neoforge.client.event.EntityRenderersEvent;
  * </ul>
  */
 public class ZagredRenderer extends MobRenderer<ZagredBossEntity, ZagredModel> {
-    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/zagred_true.png");
-    static final ResourceLocation GLOW = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/entity/zagred_true_glow.png");
-    static final ResourceLocation RING = ResourceLocation.fromNamespaceAndPath("nusmp", "textures/particle/koto_ring.png");
+    static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/zagred_true.png");
+    static final ResourceLocation GLOW = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/zagred_true_glow.png");
+    static final ResourceLocation RING = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/koto_ring.png");
 
     private final ItemInHandRenderer items;
 
     public ZagredRenderer(EntityRendererProvider.Context ctx) {
-        super(ctx, new ZagredModel(ctx.bakeLayer(ZagredModel.LAYER)), 0.9f);
+        super(ctx, new ZagredModel(ctx.bakeLayer(ZagredModel.LAYER)), 0.6f);
         this.items = ctx.getItemInHandRenderer();
         addLayer(new Glow(this));
         addLayer(new Aura(this));
@@ -63,6 +63,11 @@ public class ZagredRenderer extends MobRenderer<ZagredBossEntity, ZagredModel> {
     public ResourceLocation getTextureLocation(ZagredBossEntity e) { return TEX; }
 
     @Override
+    protected void scale(ZagredBossEntity entity, PoseStack pose, float partialTick) {
+        pose.scale(0.9f, 0.9f, 0.9f);
+    }
+
+    @Override
     public void render(ZagredBossEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         super.render(e, yaw, partial, pose, buffers, light);
         int state = e.clientState();
@@ -70,7 +75,7 @@ public class ZagredRenderer extends MobRenderer<ZagredBossEntity, ZagredModel> {
         Entity t = e.level().getEntity(e.clientTarget());
         if (t == null || !t.isAlive()) return;
         Vec3 off = t.getPosition(partial).subtract(e.getPosition(partial));
-        reticle(pose, buffers.getBuffer(RenderType.eyes(RING)), off, t.getBbWidth(), e.tickCount + partial, state == ZagredBossEntity.STATE_CASTING);
+        reticle(pose, buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(RING)), off, t.getBbWidth(), e.tickCount + partial, state == ZagredBossEntity.STATE_CASTING);
     }
 
     /** A turning rune ring at the target's feet; casting adds four marks closing in and a brighter, faster ring. */
@@ -108,7 +113,7 @@ public class ZagredRenderer extends MobRenderer<ZagredBossEntity, ZagredModel> {
                            float partial, float age, float netHeadYaw, float headPitch) {
             float pulse = 0.65f + 0.35f * Mth.sin(age * (0.08f + 0.04f * e.phase()));
             int v = (int) (255 * pulse);                                    // eyes() is additive: dim by colour, not alpha
-            getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.eyes(GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, 0xFF000000 | (v << 16) | (v << 8) | v);
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(GLOW)), 0xF000F0, OverlayTexture.NO_OVERLAY, 0xFF000000 | (v << 16) | (v << 8) | v);
         }
     }
 

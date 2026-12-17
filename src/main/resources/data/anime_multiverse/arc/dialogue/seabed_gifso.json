@@ -1,0 +1,46 @@
+{
+  "_why": "5.39.0: a resident of the Seabed Temple (Black Clover); plain wording of my own from the Japanese Wikipedia character notes, not quotes.",
+  "character": "seabed_gifso",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Ho ho! A visitor to the Seabed Temple! Welcome, welcome. Do you like games?",
+        "key": "arc.dialogue.seabed_gifso.1",
+        "first": true
+      },
+      {
+        "text": "The currents were weak tonight, so you slipped in. Lucky you. Now, shall we play?",
+        "key": "arc.dialogue.seabed_gifso.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "Here nobody leaves until the game is done. That is the rule of my magic, so play well.",
+        "key": "arc.dialogue.seabed_gifso.3"
+      },
+      {
+        "text": "The Magic Stone rests in the temple. Win my game and I may grant a wish within my power.",
+        "key": "arc.dialogue.seabed_gifso.4"
+      },
+      {
+        "text": "Our people worship Leviathan, the sea god. His shrine lies south, beyond the arena.",
+        "key": "arc.dialogue.seabed_gifso.5"
+      },
+      {
+        "text": "Want to play my Battle Royale? Say /multiverse realm game and anyone nearby can join. Beat the priest in your arena and the prize is yours.",
+        "key": "arc.dialogue.seabed_gifso.6"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Ho ho, come back and play again!",
+        "key": "arc.dialogue.seabed_gifso.7"
+      },
+      {
+        "text": "Mind the currents on your way home.",
+        "key": "arc.dialogue.seabed_gifso.8"
+      }
+    ]
+  }
+}

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.book;
 
+import com.newuniverse.nusmp.aura.Aura;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.blackclover.TimeStop;
@@ -26,17 +27,29 @@ import java.util.List;
 
 /** Water Magic. Undine spirit. */
 public class WaterBook extends GrimoireBook {
+    // 1.93.0 (the Water rebuild, after Noelle Silva): the six pages that existed keep their ids, order, names and cost tiers and are re-implemented in WaterArts (the sea dragon is a model, the
+    // javelin and the lance are models, the VFX are the new WATERFX_* shapes, 1.99.0: no cast puts the Water armour on, only Valkyrie Dress and Sea Dragon's Scale Mail do (book.ArmourPolicy)); four pages are appended. The old static spell methods below stay.
     private final List<BookPage> pages = List.of(
             BookPage.starter("waterball", "Sea Dragon's Waterball", TensuraShots.shot(TensuraShots.Shot.WATER_BALL, 9, 1.4f, 1.2f, 0)),
-            BookPage.signature("roar", "Sea Dragon's Roar", WaterBook::roar),
-            BookPage.zone("cradle", "Sea Dragon's Cradle", WaterBook::cradle),
+            BookPage.signature("roar", "Sea Dragon's Roar", WaterArts::roar),
+            BookPage.zone("cradle", "Sea Dragon's Cradle", WaterArts::cradle),
             // 0.31: wiki spells, appended
-            BookPage.mid("aqua_javelin", "Aqua Javelin", WaterBook::aquaJavelin),
-            BookPage.zone("sea_dragons_nest", "Sea Dragon's Nest", WaterBook::nest).withCooldown(600),
-            BookPage.signature("valkyrie_dress", "Valkyrie Dress", WaterBook::valkyrieDress).withCooldown(1200));
+            BookPage.mid("aqua_javelin", "Aqua Javelin", WaterArts::aquaJavelin),
+            BookPage.zone("sea_dragons_nest", "Sea Dragon's Nest", WaterArts::nest).withCooldown(600),
+            BookPage.signature("valkyrie_dress", "Valkyrie Dress", WaterArts::valkyrieDress).withCooldown(1200),
+            // 1.93.0: appended
+            BookPage.signature("sea_dragons_wrath", "Sea Dragon's Wrath", WaterArts::wrath).withCooldown(900),
+            BookPage.mid("tide_lance", "Valkyrie Tide Lance", WaterArts::tideLance).withCooldown(300),
+            BookPage.mid("scale_mail", "Sea Dragon's Scale Mail", WaterArts::scaleMail).withCooldown(900),
+            BookPage.zone("torrent", "Sea Dragon's Torrent", WaterArts::torrent).withCooldown(400),
+            // 1.99.0 (Noelle's forms, docs/magic/noelle_forms.md): appended; the Valkyrie Dress page above is remade (the Saint Valkyrie Dress for Noelle's grimoire)
+            BookPage.zone("mermaid_form", "Mermaid Form", WaterArts::mermaidForm).withCooldown(600),
+            BookPage.signature("sea_dragon_god_form", "Sea Dragon God Form", WaterArts::seaDragonForm).withCooldown(2400),
+            BookPage.signature("black_dragon_form", "Black Dragon Form", WaterArts::blackDragonForm).withCooldown(6000));
 
     public WaterBook() { super(MagicType.WATER, 0xFF4FA8FF); }
-    @Override protected List<BookPage> familyPages() { return pages; }
+    private List<BookPage> withCharacters;      // character spell sets: the pages that belong to one character are appended after the shared pages (book.CharacterPages)
+    @Override protected List<BookPage> familyPages() { if (withCharacters == null) withCharacters = CharacterPages.water(pages); return withCharacters; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.WATER_ELEMENTAL; }
     @Override public Element spiritElement() { return Element.WATER; }
     @Override public String spiritName() { return "Undine"; }

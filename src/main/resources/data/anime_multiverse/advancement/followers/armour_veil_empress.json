@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_veil_empress",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:imperial_veil"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_veil_empress.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_veil_empress.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_imperial_veil_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:imperial_veil_hood"
+          }
+        ]
+      }
+    },
+    "have_imperial_veil": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:imperial_veil"
+          }
+        ]
+      }
+    },
+    "have_imperial_veil_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:imperial_veil_leggings"
+          }
+        ]
+      }
+    },
+    "have_imperial_veil_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:imperial_veil_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_imperial_veil_hood"
+    ],
+    [
+      "have_imperial_veil"
+    ],
+    [
+      "have_imperial_veil_leggings"
+    ],
+    [
+      "have_imperial_veil_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

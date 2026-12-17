@@ -24,15 +24,12 @@ import net.minecraft.world.level.storage.loot.LootTable;
  */
 public class GrimoireTowerFeature extends Feature<NoneFeatureConfiguration> {
     static final ResourceKey<LootTable> LOOT = ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,
-            ResourceLocation.fromNamespaceAndPath("nusmp", "chests/grimoire_tower"));
+            ResourceLocation.fromNamespaceAndPath("anime_multiverse", "chests/grimoire_tower"));
 
     public GrimoireTowerFeature() { super(NoneFeatureConfiguration.CODEC); }
 
     @Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
-        // 0.39: the towers belong to the Clover Kingdom; they only start appearing in new land once the Convergence reaches it
-        if (com.newuniverse.nusmp.multiverse.Convergence.enabled()
-                && !com.newuniverse.nusmp.multiverse.Convergence.cachedStage().atLeast(com.newuniverse.nusmp.multiverse.Convergence.Stage.CLOVER)) return false;
         WorldGenLevel level = ctx.level();
         RandomSource rand = ctx.random();
         BlockPos o = level.getHeightmapPos(Heightmap.Types.WORLD_SURFACE_WG, ctx.origin());

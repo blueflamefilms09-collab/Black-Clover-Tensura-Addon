@@ -1,0 +1,20 @@
+{
+ "id": "solid_silva",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/solid_silva.py",
+ "look": {
+  "skin": "solid_silva",
+  "slim": true,
+  "scale": 1.0133,
+  "hair": "anime_swept",
+  "hair_color": "#8fb4f4",
+  "extras": [
+   {
+    "model": "pmx_solid_silva",
+    "texture": "pmx_solid_silva",
+    "glow": true
+   }
+  ]
+ }
+}

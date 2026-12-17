@@ -1,0 +1,99 @@
+{
+  "devil": "rain",
+  "magic_name": "Mist Canvas Magic",
+  "theme": "Bleu, the lazy genius: Mist doubles she can jump between, living paintings and frozen ink. No sleep or paralysis at all, so it does not repeat Tensura Reincarnated's Hypnos, Sleep Mist or Sloth, and its ice is ink that splits, not the base Icicle Lance or Icicle Rain.",
+  "colours": { "primary": "#2457C5", "secondary": "#5A0F18", "accent": "#9FD8FF" },
+  "own_magic_buff": { "stat": "mana cost reduction", "percent": 0.25, "why": "Rain rarely fights above 60% effort and still wins; the holder's own spells cost less." },
+  "arts": [
+    {
+      "id": "mist_double", "name": "Mist Double", "type": "summon",
+      "canon_basis": "Mist: splitting her body into a doppelganger she can move her mind into",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 20, "range_blocks": 6, "max_targets": 2,
+      "effect": "Creates a blue mist copy of the holder for 15s (max 2 at once). It mirrors the holder's basic attack at 50% damage and draws aggro.",
+      "status_effects": [],
+      "counter": "Doubles die in 2 hits; area damage.",
+      "chant": "",
+      "worst_case_cost": "Up to 2 mob-like entities for 15s."
+    },
+    {
+      "id": "mist_swap", "name": "Mist Swap", "type": "teleport",
+      "canon_basis": "Mist: moving her consciousness between bodies and regenerating from them",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 8, "range_blocks": 24, "max_targets": 0,
+      "effect": "Swap places with one of your Mist Doubles and heal a little. Needs a double.",
+      "status_effects": ["regeneration II 3s (holder)"],
+      "counter": "Kill the doubles first; Anti-Magic.",
+      "chant": "",
+      "worst_case_cost": "One paired teleport."
+    },
+    {
+      "id": "living_painting", "name": "Living Painting", "type": "summon",
+      "canon_basis": "Rain's paintings that come alive as phantasmal bodies and obey until their mana runs out",
+      "damage_scale": "mid", "mana_cost": "high", "cooldown_s": 40, "range_blocks": 6, "max_targets": 2,
+      "effect": "Paints a brush-stroke beast (wolf or bear shape, blue ink) that fights for 20s (max 2 alive).",
+      "status_effects": [],
+      "counter": "Water or rain makes them fade 2x faster; area damage.",
+      "chant": "Go on, then. Shoo.",
+      "worst_case_cost": "Up to 2 simple melee mobs for 20s."
+    },
+    {
+      "id": "cocytus_canvas", "name": "Cocytus Canvas", "type": "zone",
+      "canon_basis": "Cocytus (Frozen Hell), an ice spell Rain knows",
+      "damage_scale": "mid", "mana_cost": "mid", "cooldown_s": 24, "range_blocks": 5, "max_targets": 8,
+      "effect": "A 5-block circle of frozen blue ink for 5s. Enemies inside freeze over (powder-snow frost) and slow down; no sleep, no root.",
+      "status_effects": ["slowness III 5s", "freeze visual 5s"],
+      "counter": "Leave the circle; fire on the target thaws it faster.",
+      "chant": "",
+      "worst_case_cost": "Sphere query every 10 ticks for 5s, 8 targets."
+    },
+    {
+      "id": "ink_lance", "name": "Ink Lance", "type": "projectile",
+      "canon_basis": "Built on Icicle Lance and Icicle Shot (Rain's ice spells), changed into ink that splits",
+      "damage_scale": "mid", "mana_cost": "low", "cooldown_s": 6, "range_blocks": 24, "max_targets": 3,
+      "effect": "A frozen-ink javelin that splits into 3 smaller shards after 12 blocks.",
+      "status_effects": ["slowness I 2s"],
+      "counter": "Shields; close distance before the split.",
+      "chant": "",
+      "worst_case_cost": "1 then 3 projectiles, 3 hits."
+    },
+    {
+      "id": "full_effort", "name": "Full Effort", "type": "buff",
+      "canon_basis": "Rain's habit of using only 60% of her power unless motivated",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 45, "range_blocks": 0, "max_targets": 0,
+      "effect": "For 6s the holder's spells deal +40% damage. Afterwards she is tired.",
+      "status_effects": ["weakness I 8s (holder, after)"],
+      "counter": "Survive the 6s, then punish the slump.",
+      "chant": "Fine. Fine! One hundred percent.",
+      "worst_case_cost": "Two timed effects on the holder."
+    },
+    {
+      "id": "mirror_barrier", "name": "Mirror Barrier", "type": "shield",
+      "canon_basis": "Magic Barrier, a barrier spell Rain uses (spinoff); the reflect is a design guess",
+      "damage_scale": "low", "mana_cost": "mid", "cooldown_s": 15, "range_blocks": 2, "max_targets": 0,
+      "effect": "A blue ink pane in front of the holder for 4s that reflects projectiles back. Unlike the base Magic Barrier it is a facing wall, not a body coat.",
+      "status_effects": [],
+      "counter": "Melee and beams go around or through it; flank her.",
+      "chant": "",
+      "worst_case_cost": "One plane check on projectiles for 4s."
+    },
+    {
+      "id": "mirage", "name": "Mirage", "type": "buff",
+      "canon_basis": "Mirage, an illusion clone spell (spinoff); Rain uses it to hide that she really has Mist",
+      "damage_scale": "low", "mana_cost": "low", "cooldown_s": 18, "range_blocks": 0, "max_targets": 1,
+      "effect": "The holder turns invisible for 3s and leaves a fake clone that mobs target instead.",
+      "status_effects": ["invisibility 3s"],
+      "counter": "Glowing reveals; area damage.",
+      "chant": "",
+      "worst_case_cost": "One decoy entity for 3s, one effect."
+    }
+  ],
+  "ultimate": {
+    "id": "blue_requiem", "name": "Masterpiece: Blue Requiem", "type": "ultimate",
+    "canon_basis": "Combines Mist and her living paintings; the combined move is NOT CANON, design guess",
+    "damage_scale": "high", "mana_cost": "high", "cooldown_s": 300, "range_blocks": 12, "max_targets": 8,
+    "effect": "A blue fresco sky spreads over 12 blocks (particles only). 4 Mist Doubles appear around the holder for 4s (they replace any existing doubles, so with 2 paintings out the total stays at 6 summons) and each throws Ink Lances at the enemies, up to 8 targets total; then a frozen ink downpour slows everyone left. Bosses take 40%.",
+    "status_effects": ["slowness II 4s"],
+    "counter": "Leave 12 blocks; kill doubles to cut the volley; Anti-Magic halves it.",
+    "chant": "I suppose I'll actually try.",
+    "worst_case_cost": "4 temporary doubles for 4s, up to 16 small projectiles, 8 targets."
+  }
+}

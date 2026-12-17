@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.book;
 
+import com.newuniverse.nusmp.aura.Aura;
 import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.blackclover.MagicType;
 import com.newuniverse.nusmp.blackclover.TimeStop;
@@ -26,21 +27,28 @@ import java.util.List;
 
 /** Fire Magic. Salamander spirit. */
 public class FireBook extends GrimoireBook {
+    // 1.93.0 (the Flame rebuild, after the Vermillion family): the eight pages that existed keep their ids, order, names and cost tiers; the two shots stay Tensura shots, the rest are re-implemented in
+    // FlameArts (numbers kept; the lion and the phoenix are models, the VFX are the new FLAMEFX_* shapes, 1.99.0: no cast puts the Flame armour on, only the Flame Armour page does (book.ArmourPolicy)); three pages are appended. The old methods below stay.
     private final List<BookPage> pages = List.of(
             BookPage.starter("exploding_fireball", "Exploding Fireball", TensuraShots.shot(TensuraShots.Shot.FIRE_BALL, 10, 1.6f, 0.6f, 80)),
             BookPage.mid("sol_linea", "Sol Linea", TensuraShots.shot(TensuraShots.Shot.FIRE_LANCE, 14, 2.4f, 0.8f, 100)),
-            BookPage.zone("calderos", "Calderos", FireBook::calderos),
+            BookPage.zone("calderos", "Calderos", FlameArts::calderos),
             // appended last so the existing pages keep their mode numbers and unlock bits
-            BookPage.signature("leo_rugiens", "Leo Rugiens", FireBook::leoRugiens).withCooldown(600),
+            BookPage.signature("leo_rugiens", "Leo Rugiens", FlameArts::leoRugiens).withCooldown(600),
             // 0.31: wiki spells, appended
-            BookPage.mid("spiral_flame", "Spiral Flame", FireBook::spiralFlame),
-            BookPage.zone("wild_bursting_flame", "Wild Bursting Flame", FireBook::wildBurst),
-            BookPage.signature("ignis_columna", "Ignis Columna", FireBook::ignisColumna).withCooldown(600),
+            BookPage.mid("spiral_flame", "Spiral Flame", FlameArts::spiralFlame),
+            BookPage.zone("wild_bursting_flame", "Wild Bursting Flame", FlameArts::wildBurst),
+            BookPage.signature("ignis_columna", "Ignis Columna", FlameArts::ignisColumna).withCooldown(600),
             // 0.34: Mereoleona Vermillion's character spell
-            BookPage.signature("calidos_brachium", "Calidos Brachium", WikiSpells::calidosBrachium).withCooldown(600));
+            BookPage.signature("calidos_brachium", "Calidos Brachium", FlameArts::calidosBrachium).withCooldown(600),
+            // 1.93.0: appended
+            BookPage.signature("crimson_lion_king", "Crimson Lion King", FlameArts::crimsonLionKing).withCooldown(900),
+            BookPage.mid("flame_armour", "Flame Armour", FlameArts::flameArmour).withCooldown(900),
+            BookPage.zone("phoenix_flare", "Phoenix Flare", FlameArts::phoenixFlare).withCooldown(600));
 
     public FireBook() { super(MagicType.FLAME, 0xFFFF6A1E); }
-    @Override protected List<BookPage> familyPages() { return pages; }
+    private List<BookPage> withCharacters;      // character spell sets: the pages that belong to one character are appended after the shared pages (book.CharacterPages)
+    @Override protected List<BookPage> familyPages() { if (withCharacters == null) withCharacters = CharacterPagesGold.fire(CharacterPagesBulls.fire(CharacterPages.fire(pages))); return withCharacters; }
     @Override public ResourceKey<DamageType> damageType() { return TensuraDamageTypes.FIRE_ELEMENTAL; }
     @Override public Element spiritElement() { return Element.FLAME; }
     @Override public String spiritName() { return "Salamander"; }
@@ -177,6 +185,14 @@ public class FireBook extends GrimoireBook {
                 t.hurtMarked = true;
             }
         });
+        return true;
+    }
+
+    /** 1.93.0: while the Flame armour is worn every blow of the caster sets its target alight and adds 4 damage (FlameArts.armourBlow). */
+    @Override
+    public boolean onDamageEntity(ManasSkillInstance i, LivingEntity owner, LivingEntity target, net.minecraft.world.damagesource.DamageSource source,
+                                  io.github.manasmods.manascore.network.api.util.Changeable<Float> amount) {
+        if (owner instanceof ServerPlayer p && source.getDirectEntity() == owner) FlameArts.armourBlow(this, i, p, target, amount);
         return true;
     }
 }

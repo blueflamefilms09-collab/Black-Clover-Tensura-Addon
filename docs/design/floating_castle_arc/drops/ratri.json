@@ -1,0 +1,131 @@
+{
+  "boss": "ratri",
+  "tier": "high",
+  "signature": {
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:strength",
+        "seconds": 900,
+        "amplifier": 1
+      },
+      {
+        "effect": "minecraft:resistance",
+        "seconds": 300,
+        "amplifier": 0
+      }
+    ]
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:magic_stone",
+      "chance": 1.0,
+      "min": 2,
+      "max": 4
+    },
+    {
+      "item": "anime_multiverse:spatial_rift_fragment",
+      "chance": 0.8,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": "anime_multiverse:carved_gate_shard",
+      "chance": 0.7,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": "anime_multiverse:shattered_crown_gold",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:royal_throne_splinter",
+      "chance": 0.4,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:archangel_orb_grenade",
+      "chance": 0.35,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:space_step_potion",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:twisted_hatred_tonic",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:archangel_shootdown_gauntlet",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:automatic_spatial_ward",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:space_carver_blade",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vaude_rift_anchor_ring",
+      "chance": 0.18,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:grimoire_page_archangel_shootdown",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:ratri_grimoire",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:ratri_face_tattoo",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:ratri_memory_fragment",
+      "chance": 0.5,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:broken_throne_block",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:grinding_space_core",
+      "chance": 0.006,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

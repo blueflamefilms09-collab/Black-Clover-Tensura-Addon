@@ -1,0 +1,9 @@
+{
+  "id": "aurora_ward",
+  "kind": "passive",
+  "mode": "cutout",
+  "subject": "A shield of three crescent-shaped frost scales surrounding one bright violet eye.",
+  "palette": "Indigo silhouette, icy sapphire middle tones, white rim, one violet focal point.",
+  "keep": "The three overlapping scales must form a single shield silhouette. Keep the eye central.",
+  "avoid": "Sparks, words, tiny decoration or UI borders."
+}

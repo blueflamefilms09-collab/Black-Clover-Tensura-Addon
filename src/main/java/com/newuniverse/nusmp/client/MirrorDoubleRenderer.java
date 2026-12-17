@@ -31,6 +31,7 @@ public class MirrorDoubleRenderer extends LivingEntityRenderer<MirrorDoubleEntit
         super(ctx, new PlayerModel<>(ctx.bakeLayer(ModelLayers.PLAYER), false), 0.5f);
         addLayer(new ItemInHandLayer<>(this, ctx.getItemInHandRenderer()));
         addLayer(new Sheen(this));
+        addLayer(new MirrorDoubleGarbLayer(this));                  // 1.93.0: the double wears the Glass Garb
     }
 
     public static void register(EntityRenderersEvent.RegisterRenderers e) {
@@ -49,7 +50,7 @@ public class MirrorDoubleRenderer extends LivingEntityRenderer<MirrorDoubleEntit
     /** Mirrored left to right, at player scale. */
     @Override
     protected void scale(MirrorDoubleEntity e, PoseStack pose, float partial) {
-        pose.scale(-0.9375f, 0.9375f, 0.9375f);
+        pose.scale(e.isShadow() ? 0.9375f : -0.9375f, 0.9375f, 0.9375f);          // 6.5.0: a Shadow Clone is not mirrored
     }
 
     @Override
@@ -62,11 +63,12 @@ public class MirrorDoubleRenderer extends LivingEntityRenderer<MirrorDoubleEntit
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, MirrorDoubleEntity e, float limbSwing, float limbSwingAmount,
                            float partial, float age, float netHeadYaw, float headPitch) {
+            if (e.isShadow()) return;                                  // 6.5.0: no glass on a Shadow Clone
             float pulse = 0.5f + 0.5f * Mth.sin(age * 0.15f);
             int alpha = (int) (60 + 50 * pulse);
             int color = (alpha << 24) | 0xB89CFF;
             ResourceLocation tex = getTextureLocation(e);
-            getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.entityTranslucentEmissive(tex)), 0xF000F0, OverlayTexture.NO_OVERLAY, color);
+            getParentModel().renderToBuffer(pose, buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.emissive(tex)), 0xF000F0, OverlayTexture.NO_OVERLAY, color);
         }
     }
 }

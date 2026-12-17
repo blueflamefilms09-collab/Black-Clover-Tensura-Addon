@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "anime_multiverse:labyrinth_bricks",
+    "anime_multiverse:labyrinth_tiles",
+    "anime_multiverse:labyrinth_pillar",
+    "anime_multiverse:labyrinth_glyph",
+    "anime_multiverse:labyrinth_lantern",
+    "anime_multiverse:magicule_vein",
+    "anime_multiverse:pitfall_tile",
+    "anime_multiverse:snuffer_glyph",
+    "anime_multiverse:sigil_plate",
+    "anime_multiverse:riddle_stone",
+    "anime_multiverse:relic_forge",
+    "anime_multiverse:soul_forge"
+  ]
+}

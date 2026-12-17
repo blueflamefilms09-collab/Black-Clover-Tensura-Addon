@@ -1,0 +1,119 @@
+{
+  "schema": 1,
+  "canon": "lemiel",
+  "magic": "LIGHT",
+  "book": "book_light",
+  "sources": {
+    "en_wiki": "Black Clover Wiki (blackclover.fandom.com) pages and spell lists, read through WebSearch summaries only: the wiki host is not reachable from the build machine (the search summaries name the pages and quote their descriptions).",
+    "ja_search": "Japanese pages found by WebSearch (ja.wikipedia.org Black Clover article, manga-tantei.com character articles, pixiv encyclopedia, ja.namu.wiki spell list, bclover.jp character files): Japanese spell names and one-line effects, read through search summaries only.",
+    "design": "Order of acquisition decided by this mod from the arcs (the exact chapter or episode of most spells was not confirmed): see docs/magic/character_spells_gold.md."
+  },
+  "spells": [
+    {
+      "page": "avior_lamp",
+      "name": "Light Magic: Lamp of Avior",
+      "ja": "アヴィオールの灯",
+      "origin": "anime",
+      "exclusive": true,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "start"
+      },
+      "note": "The user surrounds himself with light and launches it: Lumiere's (Lemiel's) spell. The existing page."
+    },
+    {
+      "page": "light_speed",
+      "name": "Light Magic: (travelling on a beam of light)",
+      "ja": "",
+      "origin": "anime",
+      "exclusive": false,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "mastery",
+        "min": 0.25
+      },
+      "note": "The wiki says he shapes light into a large arrow that becomes a beam of light along which he flies. The mod's Light Speed page is the nearest existing page; it is not a wiki-named spell."
+    },
+    {
+      "page": "lamp_of_avior",
+      "name": "Light Magic: Lamp of Avior Gloria",
+      "ja": "アヴィオールの灯・栄光",
+      "origin": "anime",
+      "exclusive": true,
+      "source": "en_wiki",
+      "acquire": {
+        "type": "all",
+        "of": [
+          {
+            "type": "page_open",
+            "page": "avior_lamp"
+          },
+          {
+            "type": "any",
+            "of": [
+              {
+                "type": "flag",
+                "name": "mana_zone"
+              },
+              {
+                "type": "mastery",
+                "min": 0.6
+              }
+            ]
+          }
+        ]
+      },
+      "note": "The Mana Zone version of the Lamp of Avior (Multiversal Omnipedia via the search summary). The existing page."
+    },
+    { "page": "photon_lance", "name": "Photon Lance", "ja": "", "origin": "anime", "exclusive": false, "source": "design",
+      "acquire": {"type": "mastery", "min": 0.1},
+      "note": "NEW shared page, this mod's own." },
+    { "page": "radiant_flare", "name": "Radiant Flare", "ja": "", "origin": "anime", "exclusive": false, "source": "design",
+      "acquire": {"type": "mastery", "min": 0.14},
+      "note": "NEW shared page, this mod's own." },
+    { "page": "healing_ray", "name": "Healing Ray of Light", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "mastery", "min": 0.3},
+      "note": "The old shared page (Healing Ray of Light)." },
+    { "page": "radiant_ward", "name": "Radiant Ward", "ja": "", "origin": "anime", "exclusive": false, "source": "design",
+      "acquire": {"type": "mastery", "min": 0.35},
+      "note": "NEW shared page, this mod's own." },
+    { "page": "dawn_beam", "name": "Dawn Beam", "ja": "", "origin": "anime", "exclusive": false, "source": "design",
+      "acquire": {"type": "mastery", "min": 0.4},
+      "note": "NEW shared page, this mod's own." },
+    { "page": "protecting_light", "name": "Demon-Dweller Sword: Protecting Light", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "all", "of": [{"type": "page_open", "page": "avior_lamp"}, {"type": "mastery", "min": 0.45}]},
+      "note": "NEW shared page: Demon-Dweller Sword: Protecting Light, Licht's Union Magic that passes Lemiel's Light Magic through a sword (the wiki)." },
+    { "page": "arrows_of_judgment", "name": "Arrows of Judgment", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "mastery", "min": 0.5},
+      "note": "The old shared page (Arrows of Judgment, Light Magic)." },
+    { "page": "heaven_splitting_flash", "name": "Heaven-Splitting Flash", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "mastery", "min": 0.55},
+      "note": "The old shared page (Heaven-Splitting Flash, Light Magic)." },
+    { "page": "storm_of_light_imperial_swords", "name": "Storm of Light Imperial Swords of Conviction", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "mastery", "min": 0.65},
+      "note": "NEW shared page: the wiki's Light x Mirror compound spell." },
+    { "page": "divine_punishment", "name": "Light Shaft of Divine Punishment", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "mastery", "min": 0.7},
+      "note": "The old shared page (Light Shaft of Divine Punishment, Light Magic)." },
+    { "page": "quintet_sword_of_judgment", "name": "Light Magic: Elemental Quintet", "ja": "", "origin": "anime", "exclusive": false, "source": "en_wiki",
+      "acquire": {"type": "mastery", "min": 0.8},
+      "note": "NEW shared page: the wiki's compound spell built round the Light Sword of Judgment." }
+  ],
+  "planned": [
+    {
+      "name": "Light swords and explosive bursts of light",
+      "ja": "",
+      "origin": "anime",
+      "source": "en_wiki",
+      "note": "Described but not named by the wiki; the Light Sword of Judgment page belongs to Patolli, so no page."
+    },
+    {
+      "name": "Demon-Dweller Sword: Protecting Light",
+      "ja": "",
+      "origin": "anime",
+      "source": "en_wiki",
+      "note": "A union spell with Licht's sword magic; needs the Anti-Magic sword, not built here."
+    }
+  ],
+  "notes": "Mode 0 of the Light book (Light Sword of Judgment) cannot be hidden, so it stays in his grimoire although it is Patolli's spell. He has no new page: all three of his spells already exist."
+}

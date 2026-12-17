@@ -50,3 +50,37 @@
 ^com/mojang/(serialization|datafixers|authlib|logging|blaze3d|math)/.*$
 ^com/mojang/(brigadier)/.*$
 # (re-run marker 3: javap -constants)
+# ---- 1.35.0 labyrinth: structures, jigsaw, processors, portals, loot, data maps
+^net/minecraft/world/level/levelgen/structure/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/levelgen/structure/(templatesystem|pools|structures|placement|pieces)/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/portal/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/storage/loot/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/storage/loot/(entries|parameters|predicates|functions|providers/number)/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/biome/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/dimension/[A-Za-z0-9_$]+$
+^net/minecraft/world/level/levelgen/(flat|Heightmap)[A-Za-z0-9_$/]*$
+^net/neoforged/neoforge/registries/datamaps/[A-Za-z0-9_$]+$
+^net/neoforged/neoforge/registries/datamaps/builtin/[A-Za-z0-9_$]+$
+^net/neoforged/neoforge/common/conditions/[A-Za-z0-9_$]+$
+^net/neoforged/neoforge/common/loot/[A-Za-z0-9_$]+$
+^net/neoforged/neoforge/common/world/[A-Za-z0-9_$]+$
+^net/neoforged/neoforge/event/entity/EntityTeleportEvent.*$
+^net/minecraft/world/level/block/(Block|BaseEntityBlock|DoorBlock|EntityBlock|Blocks)$
+^net/minecraft/world/level/block/entity/(BlockEntity|BlockEntityType|BlockEntityTicker|RandomizableContainerBlockEntity|JigsawBlockEntity)$
+^net/minecraft/world/level/block/state/BlockBehaviour.*$
+^de/maxhenkel/voicechat/api/.*$
+^net/minecraft/advancements/.*$
+^net/neoforged/neoforge/event/entity/player/AdvancementEvent.*$
+# ---- 1.55.0: the WHOLE Minecraft and NeoForge API plus the libraries the mod compiles against, so tools/typecheck can type-check any new code offline
+# (the earlier list covered what the code used at the time; every builder of the Mega-Dungeon met a "stub gap" because of the rest)
+# (re-run marker 5: the jar holding both MinecraftServer and NeoForge is read first)
+^net/minecraft/.*$
+^net/neoforged/.*$
+^cpw/mods/modlauncher/api/.*$
+^com/electronwill/nightconfig/.*$
+^software/bernie/geckolib/.*$
+^net/tslat/smartbrainlib/.*$
+^dev/architectury/.*$
+^top/theillusivec4/curios/.*$
+^dev/ftb/.*$
+^net/bettercombat/.*$

@@ -51,13 +51,14 @@ public final class TensuraCaster {
                     if (!path.contains(k) || path.contains("barrier") || path.contains("summon")) continue;
                     ManasSkill skill = registry.get(id);
                     if (skill == null || !skill.getClass().getName().startsWith(MAGIC_PACKAGE)) continue;
+                    if (com.newuniverse.nusmp.boss.rules.BossSkillRules.refuses(e, skill)) continue;             // 1.37.0: a boss's kit never holds a healing page
                     if (skills.getSkill(id).isEmpty()) skills.learnSkill(skill.createDefaultInstance());
                     out.add(id);
                 }
             }
             skills.markDirty();
-        } catch (Throwable t) {
-            LogUtils.getLogger().warn("[nusmp] could not teach Tensura skills to {}: {}", e.getName().getString(), t.toString());
+        } catch (RuntimeException | LinkageError t) {
+            LogUtils.getLogger().warn("[anime_multiverse] could not teach Tensura skills to {}: {}", e.getName().getString(), t.toString());
         }
         return out;
     }
@@ -68,7 +69,7 @@ public final class TensuraCaster {
             if (EnergyHelper.getMaxMagicule(e) < maxMagicule) EnergyHelper.setMaxMagicule(e, maxMagicule);
             var ex = TensuraStorages.getExistenceFrom(e);
             if (ex != null && ex.getMagicule() < maxMagicule * 0.5) { ex.setMagicule(EnergyHelper.getMaxMagicule(e)); ex.markDirty(); }
-        } catch (Throwable ignored) {}
+        } catch (RuntimeException | LinkageError ignored) { /* no Tensura pool: the caster simply has no mana */ }
     }
 
     /**
@@ -117,7 +118,7 @@ public final class TensuraCaster {
     static boolean guard(ResourceLocation id, Runnable call) {
         try { call.run(); return true; }
         catch (Throwable t) {
-            if (BROKEN.add(id)) LogUtils.getLogger().warn("[nusmp] Tensura skill {} can't be cast by a mob, dropped: {}", id, t.toString());
+            if (BROKEN.add(id)) LogUtils.getLogger().warn("[anime_multiverse] Tensura skill {} can't be cast by a mob, dropped: {}", id, t.toString());
             return false;
         }
     }

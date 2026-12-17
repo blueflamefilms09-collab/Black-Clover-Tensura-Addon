@@ -1,0 +1,20 @@
+{
+ "id": "luck_voltia",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/luck_voltia.py",
+ "look": {
+  "skin": "luck_voltia",
+  "slim": true,
+  "scale": 0.928,
+  "hair": "anime_short",
+  "hair_color": "#f8d63c",
+  "extras": [
+   {
+    "model": "pmx_luck_voltia",
+    "texture": "pmx_luck_voltia",
+    "glow": true
+   }
+  ]
+ }
+}

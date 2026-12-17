@@ -1,0 +1,62 @@
+{
+  "devil": "liebe",
+  "magic_name": "Liebe's Grudge (Contract Anti-Magic)",
+  "theme": "A borrowed sliver of a manaless devil's hatred: flying swords and a short joint form that cut magic and punish devils.",
+  "colours": { "primary": "#0B0B0F", "secondary": "#F2F2EE", "accent": "#C8102E" },
+  "own_magic_buff": {
+    "stat": "magic penetration (own spells ignore this share of target shields, magic resistance and absorption)",
+    "percent": 0.2,
+    "why": "Liebe has no mana to lend, so he cannot raise spell power; instead his Anti-Magic edge strips the defences the holder's own spells hit. Keeps it distinct from the grimoire Anti-Magic, which nullifies rather than pierces."
+  },
+  "arts": [
+    {
+      "id": "liebe_grudge_swords",
+      "name": "Grudge Swords",
+      "type": "summon",
+      "canon_basis": "Liebe pulls the Demon-Slayer, Demon-Dweller and Demon-Destroyer swords out of the grimoire and steers them remotely (english wiki, Liebe: Magic).",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 20,
+      "range_blocks": 12,
+      "max_targets": 3,
+      "effect": "Three black blade entities (no AI pathing, fixed orbit) circle the holder for 10 s. On cast-key press each blade flies in a straight line at the targeted entity, hits once, then returns. A hit removes one active magic shield or one beneficial magic status from the target. Deals +50% damage to entities tagged devil or summon.",
+      "status_effects": ["weakness I 3s on hit"],
+      "counter": "Distance beyond 12 blocks, physical shields and walls (blades are blocked by solid blocks), killing the holder ends them.",
+      "chant": "Ge-ge-ge... cut them all down.",
+      "worst_case_cost": "3 orbiting entities for 10 s plus 3 straight-line raycasts; no world scan."
+    },
+    {
+      "id": "liebe_hatred_edge",
+      "name": "Edge of Hatred",
+      "type": "buff",
+      "canon_basis": "Liebe coats the swords in Anti-Magic (english wiki, Liebe: Magic). Applying it to the holder's own held weapon is NOT CANON, design guess.",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 30,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 12 s the holder's held melee weapon is coated in black Anti-Magic. Each melee hit cancels the target's current spell cast (interrupt) and deals bonus damage equal to 20% of the hit to devils and summons. Does not stack with the grimoire Anti-Magic coat; if both are active, the stronger one applies.",
+      "status_effects": [],
+      "counter": "Ranged fighting, kiting; does nothing against non-casters except the small devil bonus.",
+      "chant": "",
+      "worst_case_cost": "One timed attribute modifier and an on-hit check for 12 s."
+    },
+    {
+      "id": "liebe_unite_spark",
+      "name": "Brotherhood Spark",
+      "type": "buff",
+      "canon_basis": "Asta and Liebe's Unite: a joint form with a chest star whose bars fill as the time limit runs out, followed by severe pain and a long wait (english wiki, Liebe: Abilities). Shortened and weakened here.",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 300,
+      "range_blocks": 0,
+      "max_targets": 1,
+      "effect": "For 30 s the holder takes Liebe's look (horns, one black wing, chest star). Gains speed II, strength I, and every melee hit cancels magic projectiles it touches. A chest-star HUD ring counts down. When it ends the holder suffers the backlash.",
+      "status_effects": ["speed II 30s", "strength I 30s", "after end: slowness II 10s", "after end: weakness II 10s"],
+      "counter": "Outlasting it: the 30 s timer and the 10 s backlash window are the opening. Cannot be refreshed early.",
+      "chant": "Lend me your hate, brother.",
+      "worst_case_cost": "Three status effects and a model swap for 30 s, once per 5 minutes."
+    }
+  ],
+  "ultimate": null
+}
