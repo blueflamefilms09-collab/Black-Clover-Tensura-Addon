@@ -22,6 +22,8 @@ public final class BeastWillLedger extends SavedData {
     public static final int CAPACITY = 4096;
 
     private final Set<String> used = new LinkedHashSet<>();
+    /** 6.79.0: will id -> "uuid;lastSeenDay" for the 1-of-1 (legendary) wills; at most a handful of entries. */
+    private final java.util.Map<String, String> holders = new java.util.LinkedHashMap<>();
 
     public BeastWillLedger() {}
 
@@ -46,6 +48,26 @@ public final class BeastWillLedger extends SavedData {
 
     public int size() { return used.size(); }
 
+    /** True when somebody other than {@code asker} holds the 1-of-1 will and has been seen within the expiry. */
+    public boolean takenByOther(String will, long today, String asker) {
+        String v = holders.get(will);
+        if (v == null) return false;
+        int i = v.indexOf(';');
+        if (i < 0) return false;
+        try { return BeastWillRules.takenByOther(v.substring(0, i), Long.parseLong(v.substring(i + 1)), today, asker); } catch (NumberFormatException e) { return false; }
+    }
+
+    public void claim(String will, String uuid, long today) { if (holders.size() < 64) { holders.put(will, uuid + ";" + today); setDirty(); } }
+
+    /** The holder was seen today (login / logout): every 1-of-1 will they hold stays theirs. */
+    public void touch(String uuid, long today) {
+        boolean ch = false;
+        for (java.util.Map.Entry<String, String> e : holders.entrySet()) if (e.getValue().startsWith(uuid + ";") && !e.getValue().endsWith(";" + today)) { e.setValue(uuid + ";" + today); ch = true; }
+        if (ch) setDirty();
+    }
+
+    public boolean release(String will) { boolean r = holders.remove(will) != null; if (r) setDirty(); return r; }
+
     static BeastWillLedger load(CompoundTag tag, HolderLookup.Provider provider) {
         BeastWillLedger l = new BeastWillLedger();
         ListTag list = tag.getList("used", Tag.TAG_STRING);
@@ -53,6 +75,8 @@ public final class BeastWillLedger extends SavedData {
             String s = list.getString(i);
             if (!s.isEmpty() && s.length() <= 120) l.used.add(s);
         }
+        CompoundTag h = tag.getCompound("holders");
+        for (String k : h.getAllKeys()) if (l.holders.size() < 64 && k.length() <= 60) l.holders.put(k, h.getString(k));
         return l;
     }
 
@@ -61,6 +85,9 @@ public final class BeastWillLedger extends SavedData {
         ListTag list = new ListTag();
         for (String s : used) list.add(StringTag.valueOf(s));
         tag.put("used", list);
+        CompoundTag h = new CompoundTag();
+        for (java.util.Map.Entry<String, String> e : holders.entrySet()) h.putString(e.getKey(), e.getValue());
+        tag.put("holders", h);
         return tag;
     }
 }

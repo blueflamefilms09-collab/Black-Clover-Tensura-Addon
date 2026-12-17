@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.79.0: top-tier Beast Wills are 1-of-1; followers fight by their class
+
+NEW: the four SS (legendary) Beast Wills (Dragon, Yamata no Orochi, Apophis, Typhon) have one holder in the whole world: a second player's core is refused ("taken"). The holder keeps it while seen within 14 real days (login / logout refresh it); after that it frees up. Cores of these wills can never be fed or absorbed for mastery (no whale absorb either). Admin: `/beastwill release <will>` frees one. Followers now fight by class: a tank stays within 10 blocks of you and answers whoever hit you, mages (15 blocks) and archers (13) keep their distance and back away when a foe gets close, healers stay back by you and only strike what reaches them, warriors charge. Same 3 cards of each class use the same rules.
+KEPT: the normal wills (many players may hold the same one), the core serial ledger, everything else about followers.
+COST: ledger of up to 64 holder entries, touched on login/logout and on a core ask; follower AI adds one path request per follower every 10 ticks at most, no scans.
+TESTS: BeastWillCoresTest.oneOfOneWillIsTakenUntilTheHolderIsGone (passes locally).
+NOT DONE: nothing seen in a game; a holder who loses the will by an admin clear stays the holder until 14 days or `/beastwill release`; the Summoner's summons are not class-aware yet.
+
 ## 6.78.0: Beast Will cores give mastery by rank; whale wills absorb lower cores
 
 NEW: feeding a Beast Will Core to the active will (sneak + use) now also gives mastery by the core's rank (C 1 %, B 2 %, A 4 %, S 8 %, SS 15 % of the whole). The Hafgufa (whale) will can ABSORB a core of a lower rank than its own for x1.5 mastery, at most 3 cores in all (saved per player, `absorbed`). A core is still taken when the assimilation is full while the mastery has room.

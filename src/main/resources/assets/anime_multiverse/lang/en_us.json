@@ -17572,6 +17572,7 @@
   "anime_multiverse.beastwill.msg.no.race": "Your race can not host this will.",
   "anime_multiverse.beastwill.msg.no.ep": "You do not have the energy it asks for: grow stronger first.",
   "anime_multiverse.beastwill.msg.no.used": "This core has already been used.",
+  "anime_multiverse.beastwill.msg.no.taken": "Another player already holds this will. A top-tier will has one holder in the whole world.",
   "anime_multiverse.beastwill.msg.no.gone": "The core is no longer in your hand.",
   "anime_multiverse.beastwill.hud.rank": "Rank %s",
   "anime_multiverse.beastwill.hud.fit": "Fit %s%%",

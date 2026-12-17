@@ -114,6 +114,15 @@ public final class BeastWillRules {
     /** True when the core is below the will's own rank (the only cores a whale may absorb). */
     public static boolean lowerThan(BeastRank core, BeastRank will) { return core != null && will != null && core.ordinal() < will.ordinal(); }
 
+    // ------------------------------------------------------------------ 6.79.0: top-tier (legendary, SS) wills are 1-of-1
+    /** A holder who has not been seen for this many days gives a 1-of-1 will back to the world. */
+    public static final int ONE_OF_ONE_EXPIRE_DAYS = 14;
+
+    /** True when somebody else holds the 1-of-1 will: a holder exists, is not the asker, and was seen within the expiry. */
+    public static boolean takenByOther(String holder, long lastSeenDay, long today, String asker) {
+        return holder != null && !holder.isEmpty() && !holder.equals(asker) && today - lastSeenDay <= ONE_OF_ONE_EXPIRE_DAYS;
+    }
+
     // ------------------------------------------------------------------ the data bounds
     /** The attributes a will may touch and the most it may add to each (flat) or multiply (a share of the base). A stat outside this table is rejected by the validator. */
     public record AttrCap(double maxAdd, double maxMult) {}

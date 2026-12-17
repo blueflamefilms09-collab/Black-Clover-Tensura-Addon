@@ -50,6 +50,8 @@ public final class BeastWillCommands {
                 .then(Commands.literal("strain").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("value", DoubleArgumentType.doubleArg(0, 100))
                                 .executes(c -> strain(c, EntityArgument.getPlayer(c, "player"), DoubleArgumentType.getDouble(c, "value"))))))
+                .then(Commands.literal("release").requires(s -> s.hasPermission(2))      // 6.79.0: frees a 1-of-1 will
+                        .then(Commands.argument("will", com.mojang.brigadier.arguments.StringArgumentType.word()).executes(c -> say(c, BeastWillLedger.get(c.getSource().getServer()).release(com.mojang.brigadier.arguments.StringArgumentType.getString(c, "will")) ? "Released." : "Nobody holds that will."))))
                 .then(Commands.literal("clear").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("player", EntityArgument.player()).executes(c -> clear(c, EntityArgument.getPlayer(c, "player"))))));
     }

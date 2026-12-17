@@ -44,6 +44,8 @@ public final class BeastWillFeeding {
         BeastWillState s = BeastWillStore.peek(p);
         if (s == null || s.active.isEmpty()) return false;
         BeastWillComponents.Core c = BeastWillComponents.of(stack);
+        BeastWillDef coreDef = c == null ? null : BeastWillCatalog.get(c.will());
+        if (coreDef != null && coreDef.legendary()) { say(p, "A core of this rank is a 1-of-1 and cannot be absorbed or fed."); return true; }      // 6.79.0 (owner)
         double want = c != null && s.active.equals(c.will()) ? 0.10 : 0.05;
         double give = feed(p, want);
         BeastWillState.Progress pr0 = s.activeProgress();

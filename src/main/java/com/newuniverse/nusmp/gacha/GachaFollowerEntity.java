@@ -205,13 +205,27 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
                 double d = distanceToSqr(target);
                 getLookControl().setLookAt(target);
                 GachaCards.Card c = cardInfo();
-                boolean ranged = c.role() == 1 || c.role() == 2;
-                if (ranged && d <= 144 && d > 9) {
-                    getNavigation().stop();
-                    if (swing == 0) { swing = 30; target.hurt(damageSources().mobAttack(GachaFollowerEntity.this), (float) (dmg * 0.8)); }
+                int role = c.role();
+                double dOwner = distanceToSqr(o);
+                boolean ranged = role == 1 || role == 2;
+                // 6.79.0 (owner: every follower fights by its class): tank = guards the owner, mage / archer = keeps its distance and shoots, healer = stays back by the owner, warrior = charges.
+                if (role == 3 && dOwner > 100) {                                                              // a tank never wanders more than 10 blocks from the owner
+                    if (tickCount % 10 == 0) getNavigation().moveTo(o, 1.3);
+                } else if (ranged) {
+                    double shootMax = role == 1 ? 225 : 169;                                                  // mage 15 blocks, archer 13
+                    if (d < 36) { if (tickCount % 10 == 0) retreat(target); }                                  // too close: back away, then shoot
+                    else if (d <= shootMax) {
+                        getNavigation().stop();
+                        if (swing == 0) { swing = 30; target.hurt(damageSources().mobAttack(GachaFollowerEntity.this), (float) (dmg * 0.8)); }
+                    } else if (tickCount % 10 == 0 && !(order == 1 && distanceToSqr(homeX, homeY, homeZ) > 64)) getNavigation().moveTo(target, 1.2);
+                } else if (role == 4) {                                                                        // a healer stays within 8 blocks of the owner and only strikes what reaches it
+                    if (dOwner > 64) { if (tickCount % 10 == 0) getNavigation().moveTo(o, 1.2); }
+                    else if (d < 25 && tickCount % 10 == 0) retreat(target);
+                    else if (d <= 5.0 && swing == 0) { swing = 20; swing(net.minecraft.world.InteractionHand.MAIN_HAND); doHurtTarget(target); }
                 } else if (d <= 5.0) {
                     if (swing == 0) { swing = 20; swing(net.minecraft.world.InteractionHand.MAIN_HAND); doHurtTarget(target); }
-                } else if (tickCount % 10 == 0 && !(order == 1 && distanceToSqr(homeX, homeY, homeZ) > 64)) getNavigation().moveTo(target, 1.2);
+                } else if (tickCount % 10 == 0 && !(order == 1 && distanceToSqr(homeX, homeY, homeZ) > 64)
+                        && !(role == 3 && target.distanceToSqr(o) > 144)) getNavigation().moveTo(target, 1.2);          // a tank only takes the fights near the owner
                 return;
             }
             if (c4() && tickCount % 20 == 0) o.heal(1.5f);
@@ -243,10 +257,18 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             KitFollower.cast(GachaFollowerEntity.this, o, target, m);
         }
 
+        /** Steps about 6 blocks directly away from a threat (one path request per call, every 10 ticks at most). */
+        private void retreat(LivingEntity from) {
+            net.minecraft.world.phys.Vec3 away = position().subtract(from.position());
+            if (away.lengthSqr() < 1.0e-4) away = new net.minecraft.world.phys.Vec3(1, 0, 0);
+            away = away.normalize().scale(6.0).add(position());
+            getNavigation().moveTo(away.x, away.y, away.z, 1.3);
+        }
+
         private boolean c4() { return cardInfo().role() == 4 && order != 3; }
 
         private void pick(Player o) {
-            LivingEntity t = o.getLastHurtMob();
+            LivingEntity t = cardInfo().role() == 3 && o.getLastHurtByMob() != null && o.getLastHurtByMob().isAlive() && o.tickCount - o.getLastHurtByMobTimestamp() < 200 ? o.getLastHurtByMob() : o.getLastHurtMob();      // a tank answers whoever hit the owner
             if (t == null || !t.isAlive() || o.tickCount - o.getLastHurtMobTimestamp() > 200) t = o.getLastHurtByMob();
             if (t == null || !t.isAlive() || t instanceof Player || t instanceof GachaFollowerEntity || distanceToSqr(t) > 576) { target = null; return; }
             if (order == 1 && t.distanceToSqr(homeX, homeY, homeZ) > 64) { target = null; return; }

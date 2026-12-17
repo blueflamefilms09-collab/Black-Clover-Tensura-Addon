@@ -35,11 +35,14 @@ public final class BeastWillEvents {
 
     static void onTick(PlayerTickEvent.Post e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.tick(p); BeastWillSlot.tick(p); } }
 
-    static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) BeastWillManager.onEnter(p); }
+    static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.onEnter(p); touchHolder(p); } }
+
+    private static void touchHolder(ServerPlayer p) { if (p.getServer() != null) BeastWillLedger.get(p.getServer()).touch(p.getUUID().toString(), System.currentTimeMillis() / 86_400_000L); }
 
     static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         BeastWillManager.onLogout(p);
+        touchHolder(p);
         BeastWillApi.forget(p.getUUID());
     }
 

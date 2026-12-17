@@ -44,6 +44,7 @@ public final class BeastWillAcquire {
         BeastWillState s = BeastWillStore.peek(p);
         if (s != null && s.has(def.id())) return Verdict.no("already", compat, have, need);
         if (s != null && s.wills.size() >= BeastWillState.MAX_WILLS) return Verdict.no("full", compat, have, need);
+        if (def.legendary() && p.getServer() != null && BeastWillLedger.get(p.getServer()).takenByOther(def.id(), System.currentTimeMillis() / 86_400_000L, p.getUUID().toString())) return Verdict.no("taken", compat, have, need);      // 6.79.0: a top-tier will has one holder
         if (!listed && !BeastWillConfig.otherRacesMayHost()) return Verdict.no("race", compat, have, need);
         if (have < need) return Verdict.no("ep", compat, have, need);
         if (key != null && !key.isEmpty() && p.getServer() != null && BeastWillLedger.get(p.getServer()).has(key)) return Verdict.no("used", compat, have, need);
@@ -111,6 +112,7 @@ public final class BeastWillAcquire {
     public static boolean grant(ServerPlayer p, BeastWillDef def, boolean announce) {
         BeastWillState s = BeastWillStore.of(p);
         if (!s.bind(def.id())) return false;
+        if (def.legendary() && p.getServer() != null) BeastWillLedger.get(p.getServer()).claim(def.id(), p.getUUID().toString(), System.currentTimeMillis() / 86_400_000L);
         if (s.active.isEmpty()) s.activate(def.id(), 0L);
         BeastWillManager.markDirty(p);
         com.newuniverse.nusmp.skill.WeaponSkills.syncBeast(p);                          // weapon skills (docs/weapon_skills.md): the Beast Will skill follows the bond
