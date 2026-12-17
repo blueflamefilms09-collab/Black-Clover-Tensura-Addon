@@ -53,7 +53,10 @@ public class SummonerSkill extends NUSkill {
 
     protected SummonerSkill(SkillType type, SkillText text, boolean ultimate) { super(type, text, ultimate); }
 
-    @Override public int getModes(ManasSkillInstance instance) { return NUConfig.summonerCanon() ? SummonerRules.MODES_CANON : NUConfig.summonerRework() ? SummonerRules.MODES : ultimate ? 5 : 3; }
+    private int baseModes() { return NUConfig.summonerCanon() ? SummonerRules.MODES_CANON : NUConfig.summonerRework() ? SummonerRules.MODES : ultimate ? 5 : 3; }
+    /** The last entry of the wheel is "Grimoire" (like the Shinso System's System mode): pressing it opens the grimoire. Appended, so every saved mode index keeps its meaning; gone when summonerScreen is not grimoire. */
+    private boolean isGrimoire(int mode) { return NUConfig.summonerGrimoire() && mode == baseModes(); }
+    @Override public int getModes(ManasSkillInstance instance) { return baseModes() + (NUConfig.summonerGrimoire() ? 1 : 0); }
 
     private boolean listed(int mode) {
         if (NUConfig.summonerCanon()) return SummonerRules.listedCanon(mode, ultimate);
@@ -65,13 +68,14 @@ public class SummonerSkill extends NUSkill {
         int count = getModes(instance), m = mode;
         for (int i = 0; i < count; i++) {
             m = reverse ? (m + count - 1) % count : (m + 1) % count;
-            if (listed(m)) return m;
+            if (isGrimoire(m) || listed(m)) return m;
         }
         return mode;
     }
 
     @Override
     public String getModeId(ManasSkillInstance instance, int mode) {
+        if (isGrimoire(mode)) return "summoner.grimoire";
         return "summoner." + switch (mode) {
             case BEAST -> "beast";
             case STONE -> "stone";
@@ -93,6 +97,7 @@ public class SummonerSkill extends NUSkill {
 
     @Override
     public Component getModeName(ManasSkillInstance instance, int mode) {
+        if (isGrimoire(mode)) return SkillMsg.mode("summoner.grimoire", "Grimoire");
         return switch (mode) {
             case BEAST -> SkillMsg.mode("summoner.beast", "Beast Card");
             case STONE -> SkillMsg.mode("summoner.stone", "Stone Card");
@@ -115,7 +120,7 @@ public class SummonerSkill extends NUSkill {
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
         if (!(entity instanceof ServerPlayer player) || !player.isAlive()) return;
-        if (player.isShiftKeyDown() && NUConfig.summonerGrimoire()) { GrimoireServer.open(player); return; }   // sneak + the skill key opens the grimoire (setting summonerScreen = grimoire); the command /multiverse summoner menu does the same
+        if (isGrimoire(mode) || (player.isShiftKeyDown() && NUConfig.summonerGrimoire())) { GrimoireServer.open(player); return; }   // sneak + the skill key opens the grimoire (setting summonerScreen = grimoire); the command /multiverse summoner menu does the same
         boolean canon = NUConfig.summonerCanon();
         if (mode >= BIRD || (canon && mode == STONE)) {
             if (!NUConfig.summonerRework() || (mode >= SummonerRules.INSECT && !canon) || (mode == SummonerRules.ANGEL && !ultimate)) {
