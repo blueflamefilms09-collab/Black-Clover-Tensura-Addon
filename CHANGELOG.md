@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.72.3: fix client crash at start (duplicate armour extension)
+
+FIX: the client crashed while starting ("Duplicate client extensions registration for anime_multiverse:cinder_regalia_hood"): the Gacha NPC armour sets were registered twice, by GachaArmourClient and by the generic ArmorItemRenderer. The generic one now skips them. Seen in the owner's crash log with jar 6.69.0 (its release is bad: use 6.72.3 or later). COST: none. TESTS: none new; the crash is only seen by starting the client, so this is unverified until the owner starts it.
+
 ## 6.72.2: fix two failing tests
 
 FIX: 6.70.0 and 6.71.0 did not build: the icon test did not know `mana_sense_gacha` and the GUI-move registry did not know `SummonerScreen` (both now listed). No game change. COST: none. TESTS: the two named tests, run by CI.
