@@ -628,6 +628,7 @@ for card, nm, icon, gift_line, sworn_line in KIT_GIFTS:
     add(fo + "gift_" + card, fo + "first_gift", nm + "'s Gift", gift_line + " Be given a skill by %s." % nm, icon, ev("follower.gift", 1, card), xp=20)
     add(fo + "sworn_" + card, fo + "gift_" + card, "Sworn to " + nm, sworn_line + " Raise %s's trust to Sworn." % nm, icon, ev("follower.sworn", 1, card), frame="challenge", xp=150)
 
+<<<<<<< HEAD
 
 # 6.58.0: "Skills and Awakenings": one advancement for every skill the mod registers (fires from skill.SkillAcquire the first time a player really holds it), louder ones for the OP skills
 # (those also get a server-wide chat line, skill.OpSkills), and the Sharingan line of the Naruto world. Names come from the lang file, so a new skill is covered by re-running this generator.
@@ -677,6 +678,27 @@ add(sk + "mangekyo_awaken", sk + "mangekyo_snipe", "Both Eyes Awake", "\"Two eye
 add(sk + "learn_kamui", sk + "mangekyo_awaken", "Awakened: Kamui", "\"Welcome to my world.\" - Obito. Master the Mangekyo and become Kamui.", "minecraft:end_crystal", ev("skill.acquired", 1, "kamui"), frame="challenge", xp=200)
 add(sk + "susanoo", sk + "learn_kamui", "Susano'o", "\"A god of storms, made of chakra.\" - Itachi. Raise the Susano'o.", "minecraft:iron_chestplate", ev("kamui.susanoo"), frame="challenge", xp=200)
 add(sk + "amaterasu", sk + "learn_mangekyo_sharingan", "Amaterasu", "\"A black flame that burns until the target is ash.\" - Itachi. Light a target with Amaterasu.", "minecraft:campfire", ev("sharingan.amaterasu"), frame="goal", xp=80)
+=======
+# ART-2 (wiring phases 4 and 5, rule 24): the Blender weapons and the armour sets of the seven UR / SUR followers, one pair per card under the card's gift node. Criteria: carry the item (the weapon),
+# carry the four pieces of the set (the armour); the arsenal goal needs all seven weapons. Titles are in the follower's own voice.
+GACHA_GEAR = [
+    ("ember_archmage", "Archmage of Embers", "emberwake_staff", "Emberwake Staff", "cinder_regalia", "Cinder Regalia", "\"Hold the flame by its handle, child. It bites the hand that fears it.\" - the Archmage of Embers."),
+    ("winterfang", "Winterfang", "rimefang_dagger", "Rimefang Dagger", "frost_hunter", "Frost Hunter Gear", "\"Cold steel for a cold trail. The pack hunts in pairs.\" - Winterfang."),
+    ("hollow_star", "Sovereign of Hollow Stars", "starless_orrery", "Starless Orrery", "starweaver_vestments", "Starweaver Vestments", "\"Every star in it is dead. Watch how beautifully they turn.\" - the Sovereign of Hollow Stars."),
+    ("last_bulwark", "The Last Bulwark", "bastion_aegis", "Bastion Aegis", "bastion_plate", "Bastion Plate", "\"Strike the wall. The wall remembers every blow and forgives none.\" - the Last Bulwark."),
+    ("crimson_sovereign", "Crimson Sovereign", "sanguine_regalia", "Sanguine Regalia", "crimson_king", "Crimson King Regalia", "\"A king's blade is long enough to reach the one who lied to him.\" - the Crimson Sovereign."),
+    ("veil_empress", "Veil-Dancer Empress", "veilbow", "Veilbow", "imperial_veil", "Imperial Veil Robes", "\"No arrow in the quiver. The veil provides.\" - the Veil-Dancer Empress."),
+    ("fenrir", "Fenrir", "brokenbond", "Brokenbond", "fenrir_bindings", "Fenrir Bindings", "*growl* \"The chain broke. Keep the pieces. They remind me.\" - Fenrir."),
+]
+add(fo + "gear", None, "Arms of the Gacha", "\"Every master of the Gacha carries something that was forged for no one else.\" Hold the weapon of any UR or SUR follower.",
+    "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR], mode="any"), xp=20)
+for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
+    add(fo + "weapon_" + card, fo + "gear", "Armed: " + wnm, line + " Hold the " + wnm + ", the weapon of " + nm + ".", "anime_multiverse:" + wid, have("anime_multiverse:" + wid), xp=30)
+    pieces = ["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]
+    add(fo + "armour_" + card, fo + "weapon_" + card, "Dressed: " + snm, "Gather all four pieces of the " + snm + ", the armour of " + nm + ".", "anime_multiverse:" + sid, have(*pieces), frame="goal", xp=60)
+add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
+    "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
+>>>>>>> 961663c18 (ART-2: advancements for the follower weapons and armour sets (new tab) [smoke-only])
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)

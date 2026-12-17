@@ -39,6 +39,8 @@ TABS = [
      "minecraft:amethyst_shard", ["followers/first"]),
     ("tab/followers_new", "Unlimited Gacha: New Arrivals", "The thirty newer followers of the Unlimited Gacha.",
      "minecraft:nether_star", ["followers/first_new"]),
+    ("tab/followers_gear", "Unlimited Gacha: Arms and Armour", "The weapons and armour sets of the UR and SUR followers.",
+     "anime_multiverse:emberwake_staff", ["followers/gear"]),
     ("tab/story", "Story Arcs", "The arcs of the story in order, and the sagas of the Clover, Spade and Seven Deadly Sins worlds.",
      None, ["arcs/hage_village", "arc/root"]),
     ("tab/sagas_more", "Elf and DanMachi Sagas", "The Elf Reincarnation and DanMachi sagas and the characters in them.",

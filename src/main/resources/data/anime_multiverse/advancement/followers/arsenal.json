@@ -1,0 +1,116 @@
+{
+  "parent": "anime_multiverse:followers/gear",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:emberwake_staff"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.arsenal.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.arsenal.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_emberwake_staff": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:emberwake_staff"
+          }
+        ]
+      }
+    },
+    "have_rimefang_dagger": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:rimefang_dagger"
+          }
+        ]
+      }
+    },
+    "have_starless_orrery": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:starless_orrery"
+          }
+        ]
+      }
+    },
+    "have_bastion_aegis": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:bastion_aegis"
+          }
+        ]
+      }
+    },
+    "have_sanguine_regalia": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sanguine_regalia"
+          }
+        ]
+      }
+    },
+    "have_veilbow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:veilbow"
+          }
+        ]
+      }
+    },
+    "have_brokenbond": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:brokenbond"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_emberwake_staff"
+    ],
+    [
+      "have_rimefang_dagger"
+    ],
+    [
+      "have_starless_orrery"
+    ],
+    [
+      "have_bastion_aegis"
+    ],
+    [
+      "have_sanguine_regalia"
+    ],
+    [
+      "have_veilbow"
+    ],
+    [
+      "have_brokenbond"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}
