@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.72.0: Mana Zone gate (and Veldanava cards) count boss EP, not boss kills
+
+REPLACED (owner): the gate's "5 boss kills" requirement now counts the EP of the bosses a player helped kill. Every `bossEpPerKill` EP slain (server setting, default 1,000,000) counts as one boss kill, so a 3,000,000 EP boss counts as three and a weak boss counts for less than one. The gate still needs the same number (5 at strictness 1, the 5 floor holds). The Veldanava skill cards use the same gate, so they follow it.
+KEPT: setting `bossEpPerKill` = 0 restores the old plain kill count; the quest counter `boss.defeated` is unchanged.
+COST: one EP read per boss death per participant, one double saved on the player; nothing per tick.
+TESTS: none new (pure gate unchanged; the hook and setting are only checked by CI).
+CAVEAT: bosses killed before this version have no EP recorded, so existing players start from 0 slain EP under the new rule (set `bossEpPerKill` to 0 or tell me to grant a one-time credit). Other skills had no boss-kill requirement; mastery everywhere else is cast-based.
+
 ## 6.71.0: Summoner card menu
 
 NEW: a hand-of-cards screen for Summoner and Summoner of Beginnings (violet / gold), opened with `/multiverse summoner menu` (any player who holds the skill). One card per listed mode with READY / "opens N%" / cooling state; clicking a ready card casts it through the skill's own onPressed (so unlock, cooldown, cap and cost rules are the skill's). Header shows Summoning level, mastery and summons / cap. New packets `summoner_req` / `summoner_view`.

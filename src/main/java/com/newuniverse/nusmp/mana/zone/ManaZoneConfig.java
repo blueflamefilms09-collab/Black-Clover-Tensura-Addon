@@ -9,7 +9,7 @@ import net.neoforged.neoforge.common.ModConfigSpec;
  */
 public final class ManaZoneConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.DoubleValue GATE_STRICTNESS, MAX_RADIUS, HARM_SCALE;
+    public static final ModConfigSpec.DoubleValue GATE_STRICTNESS, MAX_RADIUS, HARM_SCALE, BOSS_EP_PER_KILL;
     public static final ModConfigSpec.BooleanValue GRAND_ZONES_ENABLED;
     // the Mana Zone upgrade (docs/magic/mana_zone_upgrade.md): every switch off = the 1.99.0 zone
     public static final ModConfigSpec.BooleanValue UP_EVASION, UP_BUFFS, UP_CAST, UP_RELOCATE;
@@ -23,6 +23,8 @@ public final class ManaZoneConfig {
         GATE_STRICTNESS = b.comment("Multiplier on the EP, boss, depth and attunement numbers of the Mana Zone gate (data/anime_multiverse/mana_zone.json). 1 = as shipped; "
                 + "0.5 is the easiest it can get (the floors of 1,000,000 EP, Senior 5th Class and 5 boss kills still hold); 4 makes it four times harder.")
                 .defineInRange("gateStrictness", 1.0, ManaZoneGate.MIN_STRICTNESS, ManaZoneGate.MAX_STRICTNESS);
+        BOSS_EP_PER_KILL = b.comment("6.72.0 (owner): the gate's boss requirement counts the EP of the bosses a player helped kill, not the number of kills: every this-much EP of slain bosses counts as one boss kill (a 3,000,000 EP boss counts as three at the default). 0 = the old plain kill count.")
+                .defineInRange("bossEpPerKill", 1_000_000.0, 0.0, 1.0e9);
         MAX_RADIUS = b.comment("The largest radius (blocks) any Mana Zone may reach, whatever the caster's EP.").defineInRange("maxRadius", 40.0, 8.0, 64.0);
         b.pop();
         b.push("grandMagicZones");
@@ -56,6 +58,10 @@ public final class ManaZoneConfig {
 
     public static double strictness() {
         try { return ManaZoneGate.clampStrictness(GATE_STRICTNESS.get()); } catch (RuntimeException notLoaded) { return 1.0; }
+    }
+
+    public static double bossEpPerKill() {
+        try { return BOSS_EP_PER_KILL.get(); } catch (RuntimeException notLoaded) { return 0.0; }
     }
 
     public static double maxRadius() {

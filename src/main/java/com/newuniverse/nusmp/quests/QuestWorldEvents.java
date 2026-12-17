@@ -40,6 +40,9 @@ public final class QuestWorldEvents {
             String path = BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).getPath();
             Iterable<ServerPlayer> who = QuestHooks.participants(dead, e.getSource());
             NusmpEvents.fireAll(who, "boss.defeated", path);
+            double bossEp = 0.0;
+            try { bossEp = io.github.manasmods.tensura.util.EnergyHelper.getMaxEP(dead); } catch (RuntimeException | LinkageError ignored) { /* no Tensura data: no EP */ }
+            for (ServerPlayer sp : who) com.newuniverse.nusmp.mana.zone.ManaZonePlayer.addBossEp(sp, bossEp);      // 6.72.0: the Mana Zone gate reads the EP of slain bosses
             FutureBossMap.Slot slot = FutureBossMap.of(path);                      // 5.42.0: the questline's "Awaiting the boss" placeholder
             if (slot != null) for (ServerPlayer sp : who) NusmpEvents.futureBoss(sp, slot.arc(), slot.boss());
             String floor = switch (path) {

@@ -66,6 +66,11 @@ public final class ManaZonePlayer {
 
     public static void countCast(Player p) { data(p).putInt("Casts", data(p).getInt("Casts") + 1); }
 
+    private static final String BOSS_EP = "BossEpSlain";
+
+    /** 6.72.0: adds the EP of a boss this player helped kill (called from the quest boss-death hook, server only). */
+    public static void addBossEp(Player p, double ep) { if (ep > 0.0) data(p).putDouble(BOSS_EP, data(p).getDouble(BOSS_EP) + ep); }
+
     // ---------------------------------------------------------------- what the gate reads
     /** The player's progress against the gate. Server thread. */
     public static Progress progress(ServerPlayer p) {
@@ -80,6 +85,8 @@ public final class ManaZonePlayer {
         } catch (RuntimeException | LinkageError ignored) { /* no skills: no mastery */ }
         int kills = 0, floor = 0;
         try { kills = NusmpEvents.count(p, "boss.defeated", null); } catch (RuntimeException | LinkageError ignored) { /* the quest counters are optional */ }
+        double per = ManaZoneConfig.bossEpPerKill();
+        if (per > 0.0) kills = (int) Math.min(Integer.MAX_VALUE, Math.floor(data(p).getDouble(BOSS_EP) / per));      // 6.72.0 (owner): boss requirement by the EP of the bosses slain
         try { floor = QuestService.data(p).maxFloor(); } catch (RuntimeException | LinkageError ignored) { /* no dungeon data */ }
         boolean king = false;
         try { king = WizardKing.isKing(p); } catch (RuntimeException | LinkageError ignored) { /* no king data */ }
