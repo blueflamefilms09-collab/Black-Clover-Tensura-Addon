@@ -1,0 +1,47 @@
+{
+  "_why": "5.34.0: the village witches of the Witches' Forest; plain voices that point at the Queen, the Magic Room Key and the gate ring.",
+  "character": "village_elder",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Mind the cauldron, traveller. The forest lets in only those it has not decided about yet.",
+        "key": "arc.dialogue.village_elder.1",
+        "first": true
+      },
+      {
+        "text": "A stranger who walked in with eyes open. That is rare. Sit, sit.",
+        "key": "arc.dialogue.village_elder.2",
+        "first": true
+      },
+      {
+        "text": "We keep to ourselves here. The Queen prefers it that way, and so, lately, do we.",
+        "key": "arc.dialogue.village_elder.3",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "The Queen sits in the hall to the north, past the plaza. She does not like to be woken, and she never sleeps.",
+        "key": "arc.dialogue.village_elder.4"
+      },
+      {
+        "text": "Her hall is older than the huts. If the cauldrons go quiet, she has noticed you.",
+        "key": "arc.dialogue.village_elder.5"
+      },
+      {
+        "text": "A key of hers opens a room that is only yours. Ask the forest nicely, or ask her harder.",
+        "key": "arc.dialogue.village_elder.6"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Walk lightly. The roots listen.",
+        "key": "arc.dialogue.village_elder.7"
+      },
+      {
+        "text": "Come back when the forest is quiet.",
+        "key": "arc.dialogue.village_elder.8"
+      }
+    ]
+  }
+}

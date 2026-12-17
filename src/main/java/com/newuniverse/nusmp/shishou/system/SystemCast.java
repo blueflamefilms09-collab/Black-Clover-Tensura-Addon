@@ -1,0 +1,225 @@
+package com.newuniverse.nusmp.shishou.system;
+
+import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.storage.ep.IExistence;
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Why: the server side of the node casts (Inferno Burst, Convergence, Dimension Jump, Dimension Sword, Core Pierce, Guardian Armour; design section 6). One press = one cast: checks the node and the release lock
+ * ({@link SystemCastRules#unlocked}), the rest of that cast, then spends Authority (nothing is spent when a cast has no target). Per cast at most one entity query and {@link SystemCastRules.Cast#cap} hits, one effect
+ * packet burst of at most 4 shapes; per-player rests are keyed by UUID and dropped at logout.
+ */
+final class SystemCast {
+    private SystemCast() {}
+
+    private static final Map<UUID, long[]> READY = new HashMap<>();
+
+    static void forget(UUID id) { READY.remove(id); }
+    static void clear() { READY.clear(); }
+
+    private static void say(ServerPlayer p, String text, ChatFormatting c) { p.displayClientMessage(Component.literal(text).withStyle(c), true); }
+
+    /** Runs cast {@code index} for the wielder {@code p}. The caller has checked that p is the wielder and rate limited the press. */
+    static void run(ServerPlayer p, int index) { exec(p, index, false); }
+
+    /** {@code free}: she is in control (Authority Transfer): no Authority is charged, no lock applies and the rest is a third as long, so she can fight for the wielder. */
+    static boolean exec(ServerPlayer p, int index, boolean free) {
+        SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(index);
+        MinecraftServer server = p.getServer();
+        if (c == null || server == null || !(p.level() instanceof ServerLevel sl)) return false;
+        SystemState s = SystemData.get(server).state();
+        long now = sl.getGameTime();
+        if (!free && !SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return false; }
+        long[] rest = READY.computeIfAbsent(p.getUUID(), k -> new long[SystemCastRules.Cast.values().length]);
+        if (now < rest[c.ordinal()]) { if (!free) say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return false; }
+        if (!free && (s.authorityLocked(now) || s.authorityValue(now) < c.cost)) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + c.cost + ").》", ChatFormatting.GRAY); return false; }
+        boolean did = switch (c) {
+            case INFERNO_BURST -> burst(p, sl, c);
+            case CONVERGENCE -> convergence(p, sl, c);
+            case DIMENSION_JUMP -> jump(p, sl, c);
+            case DIMENSION_SWORD -> sword(p, sl, c);
+            case CORE_PIERCE -> pierce(p, sl, c);
+            case GUARDIAN_ARMOUR -> armour(p, c);
+            case QUICK_ZONE -> quickZone(p, sl, c);
+            case FINISHING_FLASH -> sword(p, sl, c);
+        };
+        if (!did) return false;
+        if (!free) s.spendAuthority(now, c.cost);
+        rest[c.ordinal()] = now + SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) / (free ? 3 : 1);
+        s.announce("《" + c.english + ".》");
+        SystemData.get(server).touch();
+        say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
+        SystemService.sendView(p, false, 0);
+        return true;
+    }
+
+    /** She is in control: one decision. Looks at the hostile creatures near the wielder (one query, at most 24 kept) and uses the best cast she has learned, for free. Returns true when she cast something. */
+    static boolean autoAct(ServerPlayer p) {
+        if (!(p.level() instanceof ServerLevel sl)) return false;
+        MinecraftServer server = p.getServer();
+        if (server == null) return false;
+        SystemState s = SystemData.get(server).state();
+        List<LivingEntity> foes = near(p, sl, p.position(), 24.0, 24);
+        if (foes.isEmpty()) return false;
+        boolean boss = false;
+        for (LivingEntity f : foes) if (BalanceLaw.isBoss(f)) boss = true;
+        boolean hurt = p.getHealth() < p.getMaxHealth() * 0.5f;
+        SystemCastRules.Cast[] order = {
+                hurt ? SystemCastRules.Cast.GUARDIAN_ARMOUR : null,
+                foes.size() >= 4 ? SystemCastRules.Cast.QUICK_ZONE : null,
+                foes.size() >= 3 ? SystemCastRules.Cast.INFERNO_BURST : null,
+                boss ? SystemCastRules.Cast.CORE_PIERCE : null,
+                SystemCastRules.Cast.CONVERGENCE, SystemCastRules.Cast.FINISHING_FLASH, SystemCastRules.Cast.DIMENSION_SWORD, SystemCastRules.Cast.INFERNO_BURST};
+        for (SystemCastRules.Cast c : order) {
+            if (c == null || !s.has(c.node) || SystemCastRules.autoOff(s.castOff(), c.ordinal())) continue;
+            if (exec(p, c.ordinal(), true)) return true;
+        }
+        return false;
+    }
+
+    // ---------------------------------------------------------------- helpers
+    private static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
+        float dmg = BalanceLaw.damage(p, t, (float) raw, 0.5);
+        if (t instanceof Player) dmg = SystemCastRules.playerCapped(dmg, t.getMaxHealth());
+        if (dmg > 0f) t.hurt(sl.damageSources().playerAttack(p), dmg);
+        return dmg;
+    }
+
+    private static boolean foe(ServerPlayer p, LivingEntity e) { return e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p)); }
+
+    /** The creature the wielder looks at (best match along the look line), or null. One query. */
+    private static LivingEntity lookTarget(ServerPlayer p, ServerLevel sl, double range) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        AABB box = new AABB(eye, eye.add(look.scale(range))).inflate(2.0);
+        LivingEntity best = null;
+        double bestDot = 0.93;
+        for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, box, x -> foe(p, x))) {
+            Vec3 to = e.getBoundingBox().getCenter().subtract(eye);
+            double d = to.length();
+            if (d > range || d < 1e-3) continue;
+            double dot = to.scale(1.0 / d).dot(look);
+            if (dot > bestDot) { bestDot = dot; best = e; }
+        }
+        if (best == null) {                                                                               // nothing exactly in the line of sight: she picks the nearest foe in reach
+            double nearest = range * range;
+            for (LivingEntity e : sl.getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(range), x -> foe(p, x))) {
+                double d = e.distanceToSqr(p);
+                if (d < nearest) { nearest = d; best = e; }
+            }
+        }
+        return best;
+    }
+
+    private static List<LivingEntity> near(ServerPlayer p, ServerLevel sl, Vec3 centre, double r, int cap) {
+        List<LivingEntity> all = sl.getEntitiesOfClass(LivingEntity.class, new AABB(centre, centre).inflate(r), x -> foe(p, x) && x.position().distanceToSqr(centre) <= r * r);
+        return all.size() > cap ? all.subList(0, cap) : all;
+    }
+
+    // ---------------------------------------------------------------- the casts
+    private static boolean burst(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        Vec3 at = p.position();
+        for (LivingEntity t : near(p, sl, at, c.range, c.cap)) hit(p, sl, t, c.raw);
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at.add(0, 1, 0), at.add(0, 1, 0), 0xFFFFC93C, 40, 3.0f);
+        sl.playSound(null, p.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.8f, 1.4f);
+        return true;
+    }
+
+    private static boolean convergence(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        LivingEntity t = lookTarget(p, sl, 32.0);
+        if (t == null) { say(p, "《No target in sight.》", ChatFormatting.GRAY); return false; }
+        Vec3 at = t.position();
+        for (LivingEntity v : near(p, sl, at, c.range, c.cap)) hit(p, sl, v, c.raw);                       // five copies, five spells, one point: one combined hit per target
+        for (int i = 0; i < 4; i++) {
+            double a = i * Math.PI / 2;
+            Vec3 from = at.add(Math.cos(a) * 4, 2.5, Math.sin(a) * 4);
+            VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, from, at.add(0, 1, 0), 0xFFFFE9A8, 14, 0.8f);
+        }
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at.add(0, 1, 0), at.add(0, 1, 0), 0xFFFFC93C, 30, 2.2f);
+        return true;
+    }
+
+    private static boolean jump(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        Vec3 eye = p.getEyePosition();
+        HitResult h = p.pick(c.range, 0f, false);
+        Vec3 to = h.getType() == HitResult.Type.MISS ? eye.add(p.getLookAngle().scale(c.range)) : h.getLocation().subtract(p.getLookAngle().scale(0.6));
+        Vec3 dest = new Vec3(to.x, to.y - p.getEyeHeight(), to.z);
+        if (!sl.noCollision(p.getBoundingBox().move(dest.subtract(p.position())))) { say(p, "《No room to land.》", ChatFormatting.GRAY); return false; }
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, p.position().add(0, 1, 0), p.position().add(0, 1, 0), 0xFFFFD700, 18, 1.2f);
+        p.teleportTo(dest.x, dest.y, dest.z);
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, dest.add(0, 1, 0), dest.add(0, 1, 0), 0xFFFFD700, 18, 1.2f);
+        return true;
+    }
+
+    private static boolean sword(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle(), end = eye.add(look.scale(c.range));
+        int n = 0;
+        for (LivingEntity t : sl.getEntitiesOfClass(LivingEntity.class, new AABB(eye, end).inflate(1.5), x -> foe(p, x))) {
+            if (n >= c.cap) break;
+            Vec3 pt = t.getBoundingBox().getCenter();
+            double along = pt.subtract(eye).dot(look);
+            if (along < 0 || along > c.range || pt.distanceToSqr(eye.add(look.scale(along))) > 2.25) continue;     // within 1.5 blocks of the line
+            hit(p, sl, t, c.raw);
+            n++;
+        }
+        for (int i = 1; i <= 3; i++) { Vec3 pt = eye.add(look.scale(c.range * i / 3.0)); VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, pt, pt, 0xFFFFF4C2, 12, 0.9f); }
+        return true;
+    }
+
+    private static boolean pierce(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        LivingEntity t = lookTarget(p, sl, c.range);
+        if (t == null) { say(p, "《No core in sight.》", ChatFormatting.GRAY); return false; }
+        double mine = 0.0, theirs = 0.0;
+        try {
+            IExistence me = TensuraStorages.getExistenceFrom(p), tg = TensuraStorages.getExistenceFrom(t);
+            if (me != null) mine = me.getEP();
+            if (tg != null) theirs = tg.getEP();
+        } catch (RuntimeException | LinkageError e) { mine = 0.0; }
+        double share = SystemCastRules.pierceShare(SystemCastRules.epRatio(theirs, mine), BalanceLaw.isBoss(t), t instanceof Player);
+        if (share <= 0.0) { say(p, "《Target exceeds my authority. Forgive me.》", ChatFormatting.RED); return true; }          // it still costs: she tried
+        float amount = (float) (t.getMaxHealth() * share);
+        t.hurt(t instanceof Player ? sl.damageSources().playerAttack(p) : sl.damageSources().genericKill(), amount);
+        Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFFFFF, 24, 1.4f);
+        return true;
+    }
+
+    private static boolean quickZone(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        List<LivingEntity> hit = near(p, sl, p.position(), c.range, c.cap);
+        if (hit.isEmpty()) { say(p, "《Nothing hostile within reach.》", ChatFormatting.GRAY); return false; }
+        for (LivingEntity t : hit) {                                                                       // everything near moves, attacks and casts at a fraction of its speed for 8 seconds
+            t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 160, 3, false, false));
+            t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 160, 2, false, false));
+            t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 3, false, false));
+        }
+        Vec3 at = p.position().add(0, 0.2, 0);
+        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFD700, 30, 3.5f);
+        return true;
+    }
+
+    private static boolean armour(ServerPlayer p, SystemCastRules.Cast c) {
+        p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 2, false, true));
+        p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 1200, 4, false, true));
+        return true;
+    }
+}

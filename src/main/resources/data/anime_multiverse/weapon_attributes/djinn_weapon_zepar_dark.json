@@ -1,0 +1,7 @@
+{
+  "parent": "bettercombat:double_axe",
+  "attributes": {
+    "range_bonus": 0.95,
+    "two_handed": true
+  }
+}

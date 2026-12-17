@@ -1,0 +1,318 @@
+package com.newuniverse.nusmp.gacha;
+
+import com.newuniverse.nusmp.NUConfig;
+import com.newuniverse.nusmp.skill.NUSkills;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.manascore.skill.api.Skills;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.util.EnergyHelper;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.SpawnEggItem;
+
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+
+/**
+ * Why (6.11.0): the server half of the Unlimited Gacha. Every rule is decided here: the sender must hold the skill, asks are rate limited, a roll is paid in mana first, then drawn with the server RNG, and only the result is
+ * sent. Cost: a roll is a handful of arithmetic and one item lookup; at most 10 results per packet; the follower upkeep is one pass per second per holder over at most 4 entries (respawns capped at 2 per pass); nothing
+ * is ever scanned or loaded in the world. Forgotten on logout and when the server stops.
+ */
+public final class GachaService {
+    private GachaService() {}
+
+    private static final Map<UUID, Long> LAST_ACT = new HashMap<>();
+    private static final Map<UUID, Map<String, Integer>> OUT = new HashMap<>();
+    private static final int[] FOLLOWER_PCT = {0, 0, 0, 35, 50, 70, 100, 100, 0};
+    private static final String[] JUNK = {"minecraft:stick", "minecraft:rotten_flesh", "minecraft:string", "minecraft:dead_bush", "minecraft:flint", "minecraft:bowl"};
+    private static List<List<Item>> pools;
+
+    public static boolean has(ServerPlayer p) {
+        try {
+            Skills sk = SkillAPI.getSkillsFrom(p);
+            return sk.getSkill(NUSkills.UNLIMITED_GACHA.getId()).isPresent() || sk.getSkill(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()).isPresent();
+        } catch (RuntimeException e) { return false; }
+    }
+
+    /** The stage this player plays at (docs/unlimited_gacha.md): the Ultimate once held, else the weak Unique; the old single stage while the server setting gachaStages is off. */
+    public static GachaStageRules.Table stage(ServerPlayer p) {
+        boolean ult = false;
+        try { ult = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()).isPresent(); } catch (RuntimeException ignored) { /* no skill list: the weak stage */ }
+        return GachaStageRules.table(GachaStageRules.stageOf(NUConfig.GACHA_STAGES.get(), ult), NUConfig.GACHA_UNIQUE_CEILING.get(), NUConfig.GACHA_UNIQUE_COST_MULT.get());
+    }
+
+    /** Rolling masters the Gift: mastery per roll (setting gachaMasteryPerRoll) on the skill the player holds, so the Unique can evolve. */
+    private static void grow(ServerPlayer p, int rolls) {
+        double per = NUConfig.GACHA_MASTERY_PER_ROLL.get();
+        if (per <= 0 || rolls <= 0) return;
+        try {
+            Skills sk = SkillAPI.getSkillsFrom(p);
+            ManasSkillInstance inst = sk.getSkill(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()).or(() -> sk.getSkill(NUSkills.UNLIMITED_GACHA.getId())).orElse(null);
+            if (inst != null) { inst.addMasteryPoint(p, per * rolls); inst.markDirty(); }
+        } catch (RuntimeException | LinkageError ignored) {
+            // no mastery without the skill list
+        }
+    }
+
+    /** Admin tools (rule 23, {@code /multiverse gacha}): the player's record. */
+    public static GachaState adminState(ServerPlayer p) { return st(p); }
+
+    private static GachaState st(ServerPlayer p) { return GachaData.get(p.getServer()).of(p.getUUID()); }
+
+    /** 6.42.0: the shared rule (density.MagicDensity): the place, the server override (game rule nusmpDensityOverride) and the player's wide switch. */
+    public static int density(ServerPlayer p) {
+        return com.newuniverse.nusmp.density.MagicDensity.resolve(place(p), com.newuniverse.nusmp.NUGameRules.densityOverride(p.level()), st(p).meta("wide") != 0L);
+    }
+
+    private static int place(ServerPlayer p) {
+        boolean deep = p.level().getBiome(p.blockPosition()).is(ResourceLocation.withDefaultNamespace("deep_dark"));
+        return com.newuniverse.nusmp.density.MagicDensity.placeTier(p.level().dimension().location().getPath(), deep, p.blockPosition().getY());
+    }
+
+    private static boolean widePays(ServerPlayer p) {
+        return com.newuniverse.nusmp.density.MagicDensity.widePays(place(p), com.newuniverse.nusmp.NUGameRules.densityOverride(p.level()), st(p).meta("wide") != 0L);
+    }
+
+    private static boolean act(ServerPlayer p) {
+        long now = p.level().getGameTime();
+        Long last = LAST_ACT.get(p.getUUID());
+        if (last != null && now - last < 10) return false;
+        LAST_ACT.put(p.getUUID(), now);
+        return true;
+    }
+
+    /** The skill's key press: modes 0 roll (sneak = ten), 4 roll ten, 1 summon the selected card (or recall it), 2 collection screen, 3 recall all. */
+    public static void press(ServerPlayer p, int mode) {
+        if (!has(p)) return;
+        switch (mode) {
+            case 0 -> onReq(p, p.isShiftKeyDown() ? GachaNet.ROLL10 : GachaNet.ROLL, 0);
+            case 1 -> { GachaState s = st(p); GachaCards.Card c = GachaCards.ALL.get(s.selected()); onReq(p, s.active(c.id()) ? GachaNet.RECALL : GachaNet.SUMMON, s.selected()); }
+            case 2 -> onReq(p, GachaNet.OPEN, 0);
+            case 4 -> onReq(p, GachaNet.ROLL10, 0);                                   // 6.40.0: its own mode, so the choice of one or ten is on the mode wheel
+            default -> onReq(p, GachaNet.RECALL, 255);
+        }
+    }
+
+    public static void onReq(ServerPlayer p, int kind, int arg) {
+        if (kind < 0 || kind > GachaNet.MAX_KIND || p.getServer() == null || !has(p) || !act(p)) return;
+        GachaState s = st(p);
+        switch (kind) {
+            case GachaNet.OPEN -> { sendView(p, true); GachaStageRules.Table t = stage(p); p.displayClientMessage(Component.literal(t.label() + (t.stage() == GachaStageRules.Stage.LEGACY ? "" : " (best draw " + GachaRules.Rarity.of(t.ceiling()) + ", " + t.capTotal() + " followers)")).withStyle(t.stage() == GachaStageRules.Stage.ULTIMATE ? ChatFormatting.GOLD : ChatFormatting.GRAY), true); }
+            case GachaNet.ROLL -> roll(p, 1);
+            case GachaNet.ROLL10 -> roll(p, GachaRules.TEN);
+            case GachaNet.SUMMON -> { if (arg < GachaCards.ALL.size()) summon(p, arg, true); }
+            case GachaNet.RECALL -> { if (arg == 255) recallAll(p); else if (arg < GachaCards.ALL.size()) recall(p, GachaCards.ALL.get(arg).id()); }
+            case GachaNet.SELECT -> { if (arg < GachaCards.ALL.size()) s.select(arg); }
+            case GachaNet.WIDE -> { boolean on = s.meta("wide") == 0L; s.setMeta("wide", on ? 1L : 0L); p.displayClientMessage(Component.literal(on ? "Open Density on: you draw as if at the richest place, for three times the magicule." : "Open Density off: the place decides again.").withStyle(ChatFormatting.AQUA), true); }
+            case GachaNet.ORDER -> { if (arg <= 3) { s.setOrder(arg); for (GachaFollowerEntity f : followers(p)) f.setOrder(arg); } }
+            default -> { }
+        }
+        if (kind != GachaNet.OPEN) sendView(p, false);
+    }
+
+    // ---------------------------------------------------------------- rolls
+    private static void roll(ServerPlayer p, int n) {
+        GachaState s = st(p);
+        long now = p.level().getGameTime();
+        int today = GachaRules.dayOf(System.currentTimeMillis());
+        if (now < s.lastRoll()) { p.displayClientMessage(Component.literal("The Gift is still settling (" + (s.lastRoll() - now + 19) / 20 + " s).").withStyle(ChatFormatting.GRAY), true); return; }
+        GachaStageRules.Table tbl = stage(p);
+        if (s.rollsToday(today) + n > tbl.dailyCap()) { p.displayClientMessage(Component.literal("Today's rolls are used up.").withStyle(ChatFormatting.GRAY), true); return; }
+        if (!pay(p, n, tbl)) { p.displayClientMessage(Component.literal("Not enough magicule for the roll.").withStyle(ChatFormatting.RED), true); return; }
+        s.setLastRoll(now + (n == GachaRules.TEN ? GachaRules.TEN_COOLDOWN_TICKS : GachaRules.SINGLE_COOLDOWN_TICKS));
+        int d = density(p);
+        List<GachaNet.Result> out = new ArrayList<>(n);
+        for (int i = 0; i < n; i++) {
+            s.countRoll(today);
+            GachaRules.Rarity r = GachaRules.roll(p.getRandom().nextInt(10000), d, s.pityUr(), s.pitySur());
+            if (n == GachaRules.TEN && i == n - 1 && out.stream().noneMatch(x -> x.rarity() >= GachaRules.Rarity.SR.ordinal())) r = GachaRules.tenGuarantee(r, d);
+            r = GachaStageRules.clamp(r, tbl);                                                // the weak stage cannot draw above its ceiling (docs/unlimited_gacha.md)
+            s.setPity(GachaRules.nextPity(r, d, s.pityUr(), s.pitySur()));
+            out.add(award(p, s, r));
+        }
+        grow(p, n);
+        GachaNet.send(p, new GachaNet.Reveal(d, out));
+    }
+
+    private static GachaNet.Result award(ServerPlayer p, GachaState s, GachaRules.Rarity r) {
+        int ord = r.ordinal();
+        if (GachaRules.isFollower(r) && p.getRandom().nextInt(100) < FOLLOWER_PCT[ord]) {
+            List<GachaCards.Card> pool = GachaCards.of(r);
+            if (!pool.isEmpty()) {
+                GachaCards.Card c = pool.get(p.getRandom().nextInt(pool.size()));
+                GachaState.Got got = s.add(c.id(), r);
+                if (got == GachaState.Got.NEW && r.ordinal() >= GachaRules.Rarity.UR.ordinal()) p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(p.getName().getString() + " drew " + c.name() + " (" + r + ")!").withStyle(ChatFormatting.GOLD), false);
+                return new GachaNet.Result(ord, GachaCards.index(c.id()), got.ordinal(), c.name());
+            }
+        }
+        if (r == GachaRules.Rarity.EX) { s.addShards(5000); give(p, new ItemStack(Items.NETHER_STAR, 3)); return new GachaNet.Result(ord, -1, 3, "Genesis Draw: 3 Nether Stars, 5000 Fate Shards"); }
+        ItemStack st = itemFor(p, r);
+        give(p, st);
+        return new GachaNet.Result(ord, -1, 3, st.getCount() + "x " + st.getHoverName().getString());
+    }
+
+    private static void give(ServerPlayer p, ItemStack st) { if (!p.getInventory().add(st)) p.drop(st, false); }
+
+    private static ItemStack itemFor(ServerPlayer p, GachaRules.Rarity r) {
+        if (r == GachaRules.Rarity.E) return new ItemStack(BuiltInRegistries.ITEM.get(ResourceLocation.parse(JUNK[p.getRandom().nextInt(JUNK.length)])));
+        List<Item> pool = pool(r);
+        if (pool.isEmpty()) return new ItemStack(Items.BREAD);
+        Item it = pool.get(p.getRandom().nextInt(pool.size()));
+        return new ItemStack(it, r == GachaRules.Rarity.N ? 1 + p.getRandom().nextInt(Math.min(8, it.getDefaultMaxStackSize())) : 1);
+    }
+
+    /** Every obtainable item of the mod, Tensura and vanilla, grouped by its rarity: N common, R uncommon, SR rare, SSR and above epic. Built once. */
+    private static synchronized List<Item> pool(GachaRules.Rarity r) {
+        if (pools == null) {
+            List<List<Item>> l = List.of(new ArrayList<>(), new ArrayList<>(), new ArrayList<>(), new ArrayList<>());
+            List<Map.Entry<ResourceLocation, Item>> all = new ArrayList<>();
+            BuiltInRegistries.ITEM.entrySet().forEach(e -> all.add(Map.entry(e.getKey().location(), e.getValue())));
+            all.sort(java.util.Map.Entry.comparingByKey());
+            for (var e : all) {
+                Item it = e.getValue(); String path = e.getKey().getPath(); String ns = e.getKey().getNamespace();
+                if (it == Items.AIR || it instanceof SpawnEggItem || path.contains("command_block") || path.equals("barrier") || path.equals("bedrock") || path.contains("debug") || path.equals("jigsaw")
+                        || path.contains("structure_") || path.equals("light") || path.equals("spawner") || path.equals("end_portal_frame") || path.contains("test_")) continue;
+                if (!ns.equals("minecraft") && !ns.equals("anime_multiverse") && !ns.equals("tensura")) continue;
+                Rarity ra = new ItemStack(it).getRarity();
+                int idx = ra == Rarity.COMMON ? 0 : ra == Rarity.UNCOMMON ? 1 : ra == Rarity.RARE ? 2 : 3;
+                l.get(idx).add(it);
+            }
+            pools = l;
+        }
+        int o = r.ordinal();
+        return pools.get(o <= GachaRules.Rarity.N.ordinal() ? 0 : o == GachaRules.Rarity.R.ordinal() ? 1 : o == GachaRules.Rarity.SR.ordinal() ? 2 : 3);
+    }
+
+    private static boolean pay(ServerPlayer p, int n, GachaStageRules.Table tbl) {
+        if (p.isCreative()) return true;
+        var ex = TensuraStorages.getExistenceFrom(p);
+        if (ex == null) return false;
+        double c = GachaStageRules.cost(tbl, EnergyHelper.getMaxMagicule(p), n) * (widePays(p) ? com.newuniverse.nusmp.density.MagicDensity.WIDE_COST_MULT : 1);
+        if (ex.getMagicule() < c) return false;
+        ex.setMagicule(ex.getMagicule() - c);
+        ex.markDirty();
+        return true;
+    }
+
+    // ---------------------------------------------------------------- followers
+    private static double ep(ServerPlayer p) {
+        try { return EnergyHelper.getMaxEP(p); } catch (RuntimeException | LinkageError e) { return 0.0; }
+    }
+
+    private static Map<String, Integer> mine(UUID id) { return OUT.computeIfAbsent(id, k -> new HashMap<>()); }
+
+    public static List<GachaFollowerEntity> followers(ServerPlayer p) {
+        List<GachaFollowerEntity> l = new ArrayList<>();
+        if (!(p.level() instanceof ServerLevel lv)) return l;
+        for (Integer id : mine(p.getUUID()).values()) if (lv.getEntity(id) instanceof GachaFollowerEntity f && f.isAlive()) l.add(f);
+        return l;
+    }
+
+    private static int total() { return OUT.values().stream().mapToInt(Map::size).sum(); }
+
+    public static boolean summon(ServerPlayer p, int idx, boolean tell) {
+        GachaState s = st(p);
+        GachaCards.Card c = GachaCards.ALL.get(idx);
+        long now = p.level().getGameTime();
+        if (!s.owns(c.id())) return false;
+        if (s.recovering(c.id(), now)) { if (tell) p.displayClientMessage(Component.literal(c.name() + " is recovering (" + s.recoverLeft(c.id(), now) / 20 + " s).").withStyle(ChatFormatting.GRAY), true); return false; }
+        Map<String, Integer> m = mine(p.getUUID());
+        if (m.containsKey(c.id()) && p.level() instanceof ServerLevel lv0 && lv0.getEntity(m.get(c.id())) != null) return false;
+        int high = 0, low = 0;
+        for (String id : m.keySet()) { if (GachaCards.ALL.get(GachaCards.index(id)).rarity().ordinal() >= GachaRules.Rarity.UR.ordinal()) high++; else low++; }
+        GachaStageRules.Table tbl = stage(p);
+        if (!GachaStageRules.fits(tbl, c.rarity(), high, low) || total() >= GachaRules.SERVER_MAX) { if (tell) p.displayClientMessage(Component.literal("You cannot command another follower right now.").withStyle(ChatFormatting.GRAY), true); return false; }
+        if (!(p.level() instanceof ServerLevel level)) return false;
+        GachaFollowerEntity f = GachaEntities.FOLLOWER.get().create(level);
+        if (f == null) return false;
+        f.setup(p.getUUID(), idx, Math.max(0, s.stars(c.id())), GachaStageRules.effectiveEp(tbl, ep(p)));
+        double a = p.getRandom().nextDouble() * Math.PI * 2;
+        f.moveTo(p.getX() + Math.cos(a) * 2, p.getY(), p.getZ() + Math.sin(a) * 2, p.getYRot(), 0f);
+        f.tame(p);                                                                           // 6.26.0: a Tensura subordinate of the player (right-click orders, equipment screen)
+        f.setOrder(s.order());
+        level.addFreshEntity(f);
+        m.put(c.id(), f.getId());
+        s.setActive(c.id(), true);
+        FollowerPerks.speak(f, false);
+        return true;
+    }
+
+    public static void recall(ServerPlayer p, String cardId) {
+        Integer id = mine(p.getUUID()).remove(cardId);
+        if (id != null && p.level() instanceof ServerLevel lv) { Entity e = lv.getEntity(id); if (e != null) e.discard(); }
+        st(p).setActive(cardId, false);
+    }
+
+    public static void recallAll(ServerPlayer p) { for (String id : List.copyOf(mine(p.getUUID()).keySet())) recall(p, id); for (String id : st(p).activeIds()) st(p).setActive(id, false); }
+
+    /** A follower fell: the card goes recovering instead of being lost. */
+    static void onDown(GachaFollowerEntity f) {
+        MinecraftServer server = f.getServer();
+        if (server == null || f.owner() == null) return;
+        GachaCards.Card c = f.cardInfo();
+        mine(f.owner()).remove(c.id());
+        GachaState s = GachaData.get(server).of(f.owner());
+        s.setActive(c.id(), false);
+        long wait = Math.max(GachaRules.RECOVER_TICKS[c.rarity().ordinal()], 1200);
+        s.setRecover(c.id(), server.overworld().getGameTime() + wait);
+        FollowerPerks.speak(f, true);
+        ServerPlayer o = server.getPlayerList().getPlayer(f.owner());
+        if (o != null) { o.displayClientMessage(Component.literal(c.name() + " fell and is recovering (" + wait / 1200 + " min).").withStyle(ChatFormatting.GRAY), false); sendView(o, false); }
+    }
+
+    /** Once a second per holder: keeps the flagged followers out in the player's own dimension and within 64 blocks (a missing one comes back beside the owner). */
+    public static void playerTick(ServerPlayer p) {
+        if (p.tickCount % 20 != 0 || p.getServer() == null) return;
+        GachaState s = GachaData.get(p.getServer()).of(p.getUUID());
+        List<String> want = s.activeIds();
+        if (want.isEmpty()) return;
+        if (!has(p)) { recallAll(p); return; }
+        Map<String, Integer> m = mine(p.getUUID());
+        int spawned = 0;
+        for (String id : want) {
+            Integer eid = m.get(id);
+            Entity e = eid == null || !(p.level() instanceof ServerLevel lv) ? null : lv.getEntity(eid);
+            if (e != null && e.isAlive() && e.distanceToSqr(p) <= 4096.0) continue;
+            if (e != null) e.discard();
+            m.remove(id);
+            int idx = GachaCards.index(id);
+            if (idx >= 0 && spawned < 2 && summon(p, idx, false)) spawned++;
+        }
+    }
+
+    public static void onLogout(ServerPlayer p) {
+        Map<String, Integer> m = OUT.remove(p.getUUID());
+        if (m != null && p.level() instanceof ServerLevel lv) for (Integer id : m.values()) { Entity e = lv.getEntity(id); if (e != null) e.discard(); }
+        LAST_ACT.remove(p.getUUID());
+    }
+
+    public static void clear() { OUT.clear(); LAST_ACT.clear(); pools = null; }
+    public static int outCount() { return total(); }
+
+    // ---------------------------------------------------------------- the card
+    public static void sendView(ServerPlayer p, boolean open) {
+        if (p.getServer() == null) return;
+        GachaState s = st(p);
+        long now = p.level().getGameTime();
+        List<GachaNet.Slot> slots = new ArrayList<>();
+        for (GachaCards.Card c : GachaCards.ALL) slots.add(new GachaNet.Slot(s.stars(c.id()), (int) (s.recoverLeft(c.id(), now) / 20), s.active(c.id())));
+        double mp = 0, max = 0;
+        try { var ex = TensuraStorages.getExistenceFrom(p); if (ex != null) mp = ex.getMagicule(); max = EnergyHelper.getMaxMagicule(p); } catch (RuntimeException | LinkageError ignored) { }
+        GachaNet.send(p, new GachaNet.View(open, density(p), stage(p).dailyCap() - s.rollsToday(GachaRules.dayOf(System.currentTimeMillis())), (int) Math.min(Integer.MAX_VALUE, s.shards()), s.pityUr(), s.pitySur(),
+                s.selected(), s.order(), (int) Math.max(0, (s.lastRoll() - now + 19) / 20), (int) mp, (int) max, slots, s.meta("wide") != 0L));
+    }
+}

@@ -1,0 +1,182 @@
+package com.newuniverse.nusmp.client.gacha;
+
+import com.newuniverse.nusmp.gacha.GachaCards;
+import com.newuniverse.nusmp.gacha.GachaNet;
+import com.newuniverse.nusmp.gacha.GachaRules;
+import com.newuniverse.nusmp.client.ui.UiScroll;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.network.chat.Component;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.List;
+
+/**
+ * Why (6.11.0): the Gift's screen. Top: the reveal of the last roll (cards flip in one by one, glowing in their rarity colour); middle: the collection (click a card to pick it, grey = not won, dark = recovering); bottom:
+ * Roll, Roll x10, Summon or Recall, and the order. It only asks; the server decides and sends the card back. Not seen in a running game by its author.
+ */
+public class GachaScreen extends Screen {
+    private static final int[] COL = {0x707070, 0xB0B0B0, 0x6EC86E, 0x4A9BFF, 0xB070FF, 0xFFB030, 0xFF6A3C, 0xFF3C78, 0xFFFFFF};
+    private static final String[] NAME = {"E", "N", "R", "SR", "SSR", "SSSR", "UR", "SUR", "EX"};
+    private static final String[] ORDERS = {"Follow", "Guard", "Assist", "Stay"};
+
+    private final UiScroll scroll = new UiScroll();
+
+    public GachaScreen() { super(Component.literal("Unlimited Gacha")); }
+
+    @Override public boolean isPauseScreen() { return false; }
+    @Override public void renderBackground(GuiGraphics g, int mx, int my, float partial) { }
+
+    @Override
+    protected void init() {
+        int cx = width / 2, y = height - 28;
+        addRenderableWidget(Button.builder(Component.literal("Roll x1"), b -> ask(GachaNet.ROLL, 0)).bounds(cx - 160, y, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Roll x10"), b -> ask(GachaNet.ROLL10, 0)).bounds(cx - 85, y, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Summon"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.SUMMON, v.selected()); }).bounds(cx - 10, y, 70, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Recall"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.RECALL, v.selected()); }).bounds(cx + 65, y, 50, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Order"), b -> { var v = GachaClient.view(); if (v != null) ask(GachaNet.ORDER, (v.order() + 1) % 4); }).bounds(cx + 120, y, 50, 20).build());
+        addRenderableWidget(Button.builder(Component.literal("Density"), b -> ask(GachaNet.WIDE, 0)).bounds(cx + 175, y, 60, 20).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.literal("Open Density: draw as if at the richest place (best rarity), for three times the magicule. Click again to turn it off."))).build());
+        ask(GachaNet.OPEN, 0);
+    }
+
+    private static void ask(int kind, int arg) { PacketDistributor.sendToServer(new GachaNet.Req(kind, arg)); }
+
+    /** 6.40.0: the detail card lives in its own column on the left; the grid gets the space that is left, and scrolls. */
+    private int detailH() { return Math.min(200, height - 80); }
+    private boolean hasDetail() { return width >= 560; }
+    private int areaX() { return hasDetail() ? 10 + GachaArt.width(detailH()) + 14 : 0; }
+    private int viewTop() { return 112; }
+    private int viewH() { return Math.max(40, height - 34 - viewTop()); }
+    private int rowH() { return cardH() + 28; }
+    private int perRow() { int w = GachaArt.width(cardH()), step = w + 6; return Math.max(2, Math.min(8, (width - areaX() - 16) / step)); }
+    private int contentH() { int rows = (GachaCards.ALL.size() + perRow() - 1) / perRow(); return rows * rowH(); }
+    private int gridX0() { int step = GachaArt.width(cardH()) + 6, pr = perRow(); return areaX() + (width - areaX()) / 2 - pr * step / 2 + 3; }
+
+    @Override
+    public void render(GuiGraphics g, int mx, int my, float partial) {
+        g.fill(0, 0, width, height, 0xD0080614);
+        GachaNet.View v = GachaClient.view();
+        int cx = width / 2;
+        g.drawCenteredString(font, "Unlimited Gacha", cx, 8, 0xFFE9B0);
+        if (v != null) {
+            g.drawCenteredString(font, "Mana density " + v.density() + "/6 (top rarity " + NAME[GachaRules.cap(v.density())] + ")   Rolls left " + v.rollsLeft() + "   Fate Shards " + v.shards()
+                    + "   MP " + v.mana() + "/" + v.maxMana() + "   Order: " + ORDERS[v.order() % 4] + (v.wide() ? "   OPEN DENSITY" : "") + (v.cooldownSecs() > 0 ? "   Ready in " + v.cooldownSecs() + " s" : ""), cx, 22, 0xB8C4FF);
+            g.drawCenteredString(font, "UR pity " + v.pityUr() + "/" + GachaRules.UR_HARD_PITY + "   SUR pity " + v.pitySur() + "/" + GachaRules.SUR_HARD_PITY, cx, 33, 0x8890B8);
+        }
+        reveal(g, cx);
+        collection(g, v, mx, my);
+        super.render(g, mx, my, partial);
+    }
+
+    private int cardH() { return Math.max(40, Math.min(84, (height - 28 - 112 - 8 - 2 * 26) / 2)); }
+
+    private void reveal(GuiGraphics g, int cx) {
+        GachaNet.Reveal r = GachaClient.reveal();
+        if (r == null) return;
+        float t = GachaClient.revealSeconds();
+        List<GachaNet.Result> l = r.results();
+        int n = l.size(), h = 58, w = GachaArt.width(h), x0 = cx - n * (w + 4) / 2;
+        for (int i = 0; i < n; i++) {
+            float k = Math.max(0f, Math.min(1f, (t - i * 0.25f) / 0.6f));
+            if (k <= 0f) continue;
+            GachaNet.Result res = l.get(i);
+            int col = COL[Math.min(8, res.rarity())];
+            int x = x0 + i * (w + 4), y = 46;
+            int glow = (int) (70 * (1f - k) + 40) << 24;
+            g.fill(x - 3, y - 3, x + w + 3, y + h + 3, glow | (col & 0xFFFFFF));
+            int idx = res.card();
+            boolean face = k >= 0.5f && idx >= 0 && idx < GachaCards.ALL.size();                     // the back turns to the face halfway (a flip that squeezes the width)
+            int cw = Math.max(2, (int) (w * Math.abs(2f * k - 1f)));
+            net.minecraft.resources.ResourceLocation tex = face ? GachaArt.face(GachaCards.ALL.get(idx).id()) : GachaArt.back(res.rarity());
+            g.blit(tex, x + (w - cw) / 2, y, cw, h, 0f, 0f, 640, 896, 1024, 1024);
+            if (k >= 1f) g.drawCenteredString(font, res.got() == 0 ? "NEW" : res.got() == 1 ? "+STAR" : res.got() == 2 ? "+SHARDS" : "", x + w / 2, y + h + 2, 0xFFFFE070);
+        }
+    }
+
+    private void collection(GuiGraphics g, GachaNet.View v, int mx, int my) {
+        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = perRow(), x0 = gridX0(), y0 = viewTop() - scroll.offset();
+        scroll.limit(contentH(), viewH());
+        g.enableScissor(areaX(), viewTop() - 2, width, viewTop() + viewH());
+        for (int i = 0; i < GachaCards.ALL.size(); i++) {
+            GachaCards.Card c = GachaCards.ALL.get(i);
+            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
+            GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
+            boolean own = s != null && s.stars() >= 0;
+            int col = COL[c.rarity().ordinal()];
+            GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), x, y, h);
+            boolean sel = v != null && v.selected() == i;
+            g.renderOutline(x - 1, y - 1, w + 2, h + 2, sel ? 0xFFFFFFFF : 0xFF000000 | (own ? col : 0x404040));
+            // 6.23.0: the name is drawn by the game under the card (the name baked into the art is too small at grid size), wrapped to two lines, then the stars
+            if (own) {
+                var lines = font.split(Component.literal(c.name()), (int) ((w + 4) / 0.8f));
+                for (int k = 0; k < Math.min(2, lines.size()); k++) {
+                    g.pose().pushPose(); g.pose().translate(x + w / 2f, y + h + 2 + k * 8, 0); g.pose().scale(0.8f, 0.8f, 1f);
+                    g.drawString(font, lines.get(k), -font.width(lines.get(k)) / 2, 0, 0xFF000000 | col, false);
+                    g.pose().popPose();
+                }
+            }
+            String line = own ? "\u2605".repeat(Math.max(0, s.stars())) + (s.active() ? " OUT" : s.recoverSecs() > 0 ? " " + s.recoverSecs() + "s" : "") : "???";
+            g.drawCenteredString(font, line, x + w / 2, y + h + 18, own ? (s.active() ? 0xFF7CFF9C : 0xFFFFD070) : 0xFF606060);
+        }
+        g.disableScissor();
+        scroll.bar(g, width - 6, viewTop(), viewH(), contentH());
+        int hov = cardAt(mx, my);
+        if (hov >= 0) {                                                                                  // a large preview and the facts of the card under the mouse (or the selected one)
+            drawDetail(g, v, hov);
+        } else if (v != null && v.selected() >= 0) drawDetail(g, v, v.selected());
+    }
+
+    private void drawDetail(GuiGraphics g, GachaNet.View v, int i) {
+        if (width < 560 || i < 0 || i >= GachaCards.ALL.size()) return;
+        GachaCards.Card c = GachaCards.ALL.get(i);
+        GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
+        boolean own = s != null && s.stars() >= 0;
+        int h = detailH(), x = 10, y = 40;
+        int col = COL[c.rarity().ordinal()];
+        GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), x, y, h);
+        int pw = GachaArt.width(h);
+        if (own) {                                                // 6.23.0: a readable name plate and badges drawn over the FRAME strips only (the baked ones are tiny); the character is untouched
+            int ny = y + (int) (h * 0.86f), nh = (int) (h * 0.095f);
+            g.fill(x + 4, ny, x + pw - 4, ny + nh, 0xE6100C18); g.renderOutline(x + 4, ny, pw - 8, nh, 0xFF000000 | col);
+            float sc = Math.min(1.4f, (pw - 14f) / Math.max(1, font.width(c.name())));
+            g.pose().pushPose(); g.pose().translate(x + pw / 2f, ny + nh / 2f - 4 * sc, 0); g.pose().scale(sc, sc, 1f);
+            g.drawString(font, c.name(), -font.width(c.name()) / 2, 0, 0xFFFFFFFF, true); g.pose().popPose();
+            int ty0 = y + 2, th = (int) (h * 0.065f);
+            g.fill(x + 4, ty0, x + pw - 4, ty0 + th, 0xCC100C18);
+            g.drawString(font, NAME[c.rarity().ordinal()], x + 7, ty0 + (th - 8) / 2, 0xFF000000 | col, true);
+            String lv = "Lv " + c.level(); g.drawString(font, lv, x + pw - 7 - font.width(lv), ty0 + (th - 8) / 2, 0xFFFFFFFF, true);
+            String st = "\u2605".repeat(Math.max(0, s != null ? s.stars() : 0)); g.drawString(font, st, x + (pw - font.width(st)) / 2, ty0 + (th - 8) / 2, 0xFFFFD070, true);
+        }
+        int ty = y + h + 4;
+        if (own) {
+            g.drawString(font, c.name(), x, ty, 0xFF000000 | col, false);
+            g.drawString(font, NAME[c.rarity().ordinal()] + "  Lv " + c.level() + "  " + ROLE[Math.max(0, Math.min(4, c.role()))], x, ty + 10, 0xFFC8C8E0, false);
+        } else g.drawString(font, "Not won yet", x, ty, 0xFF808080, false);
+    }
+
+    private static final String[] ROLE = {"Warrior", "Mage", "Archer", "Tank", "Healer"};
+
+    private int cardAt(double mx, double my) {
+        int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = perRow(), x0 = gridX0(), y0 = viewTop() - scroll.offset();
+        if (my < viewTop() - 2 || my > viewTop() + viewH() || mx < areaX()) return -1;
+        for (int i = 0; i < GachaCards.ALL.size(); i++) {
+            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
+            if (mx >= x && mx < x + w && my >= y && my < y + h) return i;
+        }
+        return -1;
+    }
+
+    @Override
+    public boolean mouseScrolled(double mx, double my, double sx, double sy) {
+        if (scroll.wheel(sy, contentH(), viewH())) return true;
+        return super.mouseScrolled(mx, my, sx, sy);
+    }
+
+    @Override
+    public boolean mouseClicked(double mx, double my, int button) {
+        int i = cardAt(mx, my);
+        if (i >= 0) { ask(GachaNet.SELECT, i); ask(GachaNet.OPEN, 0); return true; }               // selecting only picks the card: it never spends or summons anything
+        return super.mouseClicked(mx, my, button);
+    }
+}

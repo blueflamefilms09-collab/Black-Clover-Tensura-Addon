@@ -1,0 +1,5 @@
+{
+  "title": "Veldanava skills: how to get one",
+  "text": "There are five Veldanava ultimate skills: Sandalphon (Lord of Judgment), Israfil (Lord of Trials), Jibril (Lord of Rigor), Solomon (Lord of Sorcery) and Hercules (Lord of Martial Prowess). You can only hold ONE, once in a life. To get it you craft its Card (Card of Sandalphon and so on) from a dragon egg, four nether stars, a netherite block, two enchanted golden apples and one special item (totem, echo shard, wind charge, lapis block or netherite block). Then you need the late-game gate (1,000,000 EP, Senior 5th Class, 5 boss kills) and 100 experience levels. Right-click the card to be warned, then sneak + right-click within 20 seconds to bind it. Server settings: veldanavaCardGate (true), veldanavaCardXpLevels (100). An admin can still give one with /multiverse ultimate give.",
+  "order": 39
+}

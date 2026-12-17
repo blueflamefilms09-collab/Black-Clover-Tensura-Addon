@@ -16,3 +16,7 @@ __pycache__/
 
 # Source zips handed out for building
 nusmp-source-*.zip
+javac.*.args
+
+# study copies of other mods: never ship
+npc_skin_guide/refs/

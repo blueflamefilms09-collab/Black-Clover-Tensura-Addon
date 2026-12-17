@@ -29,7 +29,7 @@ import java.util.List;
 
 /**
  * 0.48: the Genesis Demon-Slayer in hand, on the ground and in frames; the inventory keeps the old 32x32 icon (the model
- * nusmp:item/demon_slayer_sword_icon, the old item model unchanged).
+ * anime_multiverse:item/demon_slayer_sword_icon, the old item model unchanged).
  * <ul>
  *   <li><b>Body:</b> {@link DemonSlayerMesh}, a hand-built pixel model (textures/entity/demon_slayer_sword.png from
  *       tools/gen_demon_slayer_textures.py): a broad, chipped, slightly tapering blade with a slanted tip, a riveted crossguard,
@@ -45,7 +45,7 @@ import java.util.List;
  * Preview without the game: python tools/item_preview/preview_demon_slayer.py.
  */
 public class DemonSlayerRenderer extends BlockEntityWithoutLevelRenderer {
-    static ResourceLocation rl(String path) { return ResourceLocation.fromNamespaceAndPath("nusmp", path); }
+    static ResourceLocation rl(String path) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", path); }
 
     public static final ResourceLocation TEX = rl("textures/entity/demon_slayer_sword.png"), CLOVER = rl("textures/entity/demon_slayer_bloom.png"),
             BLOOM_GLOW = rl("textures/entity/demon_slayer_bloom_glow.png"), GLOW = rl("textures/particle/glow.png");
@@ -61,6 +61,7 @@ public class DemonSlayerRenderer extends BlockEntityWithoutLevelRenderer {
         modBus.addListener(DemonSlayerRenderer::registerExtensions);
         modBus.addListener(DemonSlayerRenderer::registerModels);
         modBus.addListener(NUShaders::register);
+        com.newuniverse.nusmp.client.relics.item.vu.DemonSlayerVu.init();                       // 1.108.0: the signature bursts and embers of the upgraded Demon-Slayer (client tick)
     }
 
     static void registerExtensions(RegisterClientExtensionsEvent e) {
@@ -79,6 +80,7 @@ public class DemonSlayerRenderer extends BlockEntityWithoutLevelRenderer {
     public void renderByItem(ItemStack stack, ItemDisplayContext ctx, PoseStack pose, MultiBufferSource buffers, int light, int overlay) {
         Minecraft mc = Minecraft.getInstance();
         if (ctx == ItemDisplayContext.GUI) {                                    // the inventory keeps the old icon
+            if (com.newuniverse.nusmp.client.relics.item.vu.DemonSlayerVu.drawGui(stack, pose, buffers, light, overlay)) return;      // 1.108.0: visual.guiModel (off by default): the upgraded model, tilted
             BakedModel icon = mc.getModelManager().getModel(ICON);
             pose.pushPose();
             pose.translate(0.5f, 0.5f, 0.5f);                                    // render() translates by -0.5 again
@@ -86,13 +88,30 @@ public class DemonSlayerRenderer extends BlockEntityWithoutLevelRenderer {
             pose.popPose();
             return;
         }
+        if (com.newuniverse.nusmp.client.relics.item.vu.DemonSlayerVu.draw(stack, ctx, pose, buffers, light, overlay)) return;      // 1.108.0 demon_slayer upgrade (client flag visual.upgrade), else the pixel model below
         float time = mc.level == null ? 0 : mc.level.getGameTime() + mc.getTimer().getGameTimeDeltaPartialTick(false);
         CustomData cd = stack.get(DataComponents.CUSTOM_DATA);
         CompoundTag data = cd == null ? new CompoundTag() : cd.copyTag();
         long until = data.getLong("MeteorUntil");
         float fracture = until > 0 && mc.level != null ? DemonSlayerMesh.fracture(until - time) : 0;
         GameSink sink = new GameSink(pose);
+        long growthUntil = data.getLong("BladeGrowthUntil");
+        if (mc.level != null && growthUntil > time) {
+            pose.pushPose();
+            pose.translate(0.5f, 0.5f, 0.5f);
+            pose.scale(1.6f, 1.6f, 1.6f);
+            pose.translate(-0.5f, -0.5f, -0.5f);
+        }
+        int gripCtx = WeaponGrip.index(ctx);
+        com.newuniverse.nusmp.visual.grip.GripState grip = gripCtx < 0 ? null : WeaponGrip.demonSlayer();
+        pose.pushPose();
+        if (grip != null) {                                                       // 1.111.0 (docs/weapon_grip.md): the middle of the cloth grip lands on the hand
+            float[] gs = grip.shift(gripCtx, 0.516f, 0.523f, 45f, 0.98f / 64f, 11.75f);
+            pose.translate(gs[0], gs[1], gs[2]);
+        }
         DemonSlayerMesh.draw(sink, data.getInt("Resonance"), fracture, time);
+        pose.popPose();
+        if (mc.level != null && growthUntil > time) pose.popPose();
         sink.flush(buffers, stack.hasFoil(), light, overlay);
     }
 
@@ -128,9 +147,9 @@ public class DemonSlayerRenderer extends BlockEntityWithoutLevelRenderer {
                 for (float[] v : layers[DemonSlayerMesh.VOID]) vc.addVertex(v[0], v[1], v[2]);
             }
             emit(buffers.getBuffer(RenderType.entityTranslucent(CLOVER)), layers[DemonSlayerMesh.CLOVER], 1, light, overlay);
-            emit(buffers.getBuffer(RenderType.eyes(BLOOM_GLOW)), layers[DemonSlayerMesh.BLOOM], 1, 0xF000F0, OverlayTexture.NO_OVERLAY);
+            emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(BLOOM_GLOW)), layers[DemonSlayerMesh.BLOOM], 1, 0xF000F0, OverlayTexture.NO_OVERLAY);
             if (!layers[DemonSlayerMesh.CRACK].isEmpty())
-                emit(buffers.getBuffer(RenderType.eyes(GLOW)), layers[DemonSlayerMesh.CRACK], 1, 0xF000F0, OverlayTexture.NO_OVERLAY);
+                emit(buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(GLOW)), layers[DemonSlayerMesh.CRACK], 1, 0xF000F0, OverlayTexture.NO_OVERLAY);
         }
 
         private static void emit(VertexConsumer vc, List<float[]> verts, float uvScale, int light, int overlay) {

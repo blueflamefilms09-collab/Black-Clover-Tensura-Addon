@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client.layer;
 
+import com.newuniverse.nusmp.vfx.RobloxMath;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.*;
 import net.minecraft.util.Mth;
@@ -340,6 +341,9 @@ public class FireSpellLayer extends AbstractVfxLayer {
                 Vector3f q = new Vector3f(c).add((hash(inst.seed, i, 6) - 0.5f) * 2 * p, st * 2.2f * p, (hash(inst.seed, i, 7) - 0.5f) * 2 * p);
                 buf.billboard(ctx, EARTH_DUST, VfxBlend.ALPHA, q, (1.2f + st * 1.6f) * p, i, VfxVertexBuffer.withAlpha(SMOKE, 1 - st));
             }
+        }        if (RobloxMath.layered()) {                                                                  // 5.17.0: the layered fireball (hero-tier 2048 px flipbook, 8 quads) in the middle of the burst
+            float size = 5.2f * p;
+            RobloxStyle.layeredFire(buf, ctx, c.x, c.y + 0.55f * p, c.z, size, Mth.clamp(t * 1.05f, 0f, 1f), inst.color, 0.78f);
         }
     }
 }

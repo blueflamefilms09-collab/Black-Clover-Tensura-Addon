@@ -1,0 +1,38 @@
+# Unlimited Gacha: card art prompts (for ChatGPT / an image model)
+
+One prompt per follower card, in the order of `gacha/GachaCards.java`. Hand each one to the image tool, send the pictures back, and I wire them in as the cards.
+All characters are original (not from a show). The Moonblade one is the Moonblade Dancer (renamed from Fencer, owner to confirm the name).
+
+## Shared card format (put this at the start of every prompt)
+"Collectible anime trading card, portrait 5:7, Yu-Gi-Oh / Genshin Impact style. Full-body character in a dynamic pose in the middle, a glowing magic-circle or scenery background behind
+them, an ornate frame with a rarity border, a name banner at the bottom, and a row of rarity stars at the top. Clean cel-shaded anime art, sharp line work, rich colour, soft rim light.
+No text except none (leave the name banner empty). No watermark. Rarity frame: <FRAME>."
+
+Rarity frames: SR = steel-blue frame, 1-2 stars; SSR = emerald-and-silver frame, 3 stars; SSSR = violet-and-gold frame, 4 stars; UR = flame-orange-and-gold frame, 5 stars;
+SUR = crimson-and-black frame with a rainbow-gold foil shimmer, 6 stars.
+
+## The 16 cards
+1. **Stonehide Brute** (SR, tank). A huge, broad-shouldered man with grey rock-like skin plates on his arms and shoulders, wearing a leather vest and a heavy stone-studded belt, holding a thick slab-like tower shield and a stone club. Short cropped brown hair, a calm stubborn face. Earth-brown and slate-grey palette. Background: a canyon wall with floating pebbles.
+2. **Moonblade Dancer** (SR, warrior). A young swordsman with dark hair tied up, red headband, grey chest plate over blue sleeves and trousers (a plain, practical fighter, not heavy armour). He holds two curved swords: the Waning Moonblade (slim, dark steel, violet glow along the edge, horned crescent guard) in one hand and the Waxing Moonblade (broad, bright silver, gold glow along the edge, sun-disc guard) in the other, crossed in a graceful dancing pose. A pale moon half-lit behind him, silver petals. Palette: navy, silver, violet, gold.
+3. **Wavecaller Adept** (SR, mage). A young sea-priest in a deep-navy robe with teal tabard and coral shoulder pads, a wide-brimmed pointed navy hat, holding a trident-topped wave staff. Pale-aqua hair, glowing cyan eyes, confident smile. Waves curling around him in the shape of a rising crest, foam and small glowing pearls. Palette: navy, teal, coral, foam-white.
+4. **Cinder Sage** (SSR, mage). An older sage with a short white beard and tied-back white hair, in layered charcoal robes whose hems glow like embers, a hooded half-cloak, ash drifting off the sleeves. Holds a gnarled black staff topped with a floating ember. Warm orange glow on his face, wise tired eyes. Background: a burnt ruined library with falling sparks.
+5. **Gale Lancer** (SSR, warrior). A lean, fast spear-fighter with windswept green-silver hair, a light green-and-white cavalry coat with flowing scarf, wind-feather pauldrons, wielding a long spear wrapped in swirling air. Mid-leap pose over clouds, leaf-shaped wind blades around her. Palette: jade green, white, pale gold.
+6. **Aurora Maid** (SSR, healer). A gentle maid in a long white-and-teal dress with a frilled apron, a flowing ribbon-like aurora trailing from her hands, long pastel hair that shifts blue to pink, holding a small glowing lantern and a silver tray with a healing potion. Warm soft smile. Background: a night sky full of aurora curtains over a quiet manor garden.
+7. **Void Fletcher** (SSSR, archer). A hooded archer in a black-violet cloak with a star-speckled lining, one visible glowing violet eye, a tall black longbow whose string is a thread of light, drawing an arrow made of a dark star. A portal torn in the air behind her, cosmic dust. Palette: black, deep violet, magenta, gold stars.
+8. **War-Doll Seraph** (SSSR, warrior). A porcelain-faced combat doll with visible ball joints, white-and-gold armour plates, six small mechanical wings folded like a seraph, a gold halo-blade ring floating behind her, holding a long glaive. Blank elegant face with faint cracks of light. Background: a ruined cathedral with shafts of golden light.
+9. **Clockwork Golem** (SSSR, tank). A towering brass-and-bronze golem built of visible gears, pistons and a glowing amber core in its chest, a giant tower shield shaped like a clock face, steam venting from its shoulders. Calm, heavy, powerful. Background: a vast clock-tower interior with turning cogs.
+10. **Dawnbreaker Knight** (UR, warrior). A radiant knight in white-and-gold full plate with a flowing sunrise-orange cape, a great sword with a blade of pure dawnlight held upright, a sunburst halo behind the helm, visor open to show a determined young face. Standing on a hilltop as the sun rises behind them. Palette: white, gold, sunrise orange.
+11. **Archmage of Embers** (UR, mage). A powerful sorceress in a long crimson-and-black robe with a high collar, a crown of floating flame, hair that flows upward like fire, both hands raising a swirling phoenix made of flame. Eyes glowing gold. Background: a volcano caldera under a red sky.
+12. **Winterfang** (UR, warrior). A fierce white-furred wolf-warrior (humanoid) in frost-blue leather armour with a long white mane, two icy fang-shaped blades, breath misting, a snowstorm swirling around. Piercing ice-blue eyes. Palette: white, ice blue, silver.
+13. **Sovereign of Hollow Stars** (SUR, mage). A mysterious sovereign in a cosmic robe of starry void with a hollow, star-filled chest, a crown of orbiting dead stars, floating rings of constellations, one hand holding a small black hole. Face half-hidden in a veil of light. Background: deep space with a cracked galaxy. Palette: black, indigo, silver-white, prismatic star highlights. Rainbow foil frame.
+14. **The Last Bulwark** (SUR, tank). A colossal armoured guardian in battered silver-and-crimson plate, a giant fortress-gate shield with a glowing sigil, a torn banner for a cape, one knee planted as he holds back a tide of shadow. Scarred but unbroken, glowing eyes in the helm. Background: a besieged fortress wall at dusk. Rainbow foil frame.
+15. **Crimson Sovereign** (SUR, warrior). A regal dark-haired warlord in black armour trimmed in crimson and gold, a flowing blood-red cape, a great crimson-edged sword resting on his shoulder, a crown of thin blades, glowing red eyes, a throne of swords behind him. Commanding, calm smile. Rainbow foil frame.
+16. **Veil-Dancer Empress** (SUR, archer). An elegant empress in layered translucent veils of silver and rose, a jewelled crown, dancing with a bow of woven light and arrows of petals, long black hair with floating pearls, barefoot on a mirror-still lake. Background: a moonlit palace garden. Palette: silver, rose, black, soft pearl. Rainbow foil frame.
+
+## Still to come (14 more to reach 30)
+The next cards are not designed yet. When they are, each will get a prompt in this same format.
+
+## Redesign notes (owner's reference cards, 6.20.0)
+The owner's references show: rarity badge top-left, a big "Lv.9999" top-right, the art in the middle, an EMPTY text box under the art, ornate gold corner gems. For the next card pass, ask ChatGPT for:
+- the same frame style per rarity, with an empty name banner, an empty level slot top-right, an empty rarity badge slot top-left, and an empty description box at the bottom (the game draws the name, level, stars, role and skill text, so the cards stay correct after renames and level-ups);
+- no baked stars (the game draws the rarity and upgrade stars); bolder frame colours per rarity so SR and SSR are not mistaken; a separate white-on-black foil mask for UR and SUR.

@@ -1,0 +1,19 @@
+{
+  "neoforge:conditions": [
+    { "type": "anime_multiverse:config", "key": "forge.hammerCraftable" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "HMH",
+    "MBM",
+    " S "
+  ],
+  "key": {
+    "H": { "item": "tensura:hihiirokane_ingot" },
+    "M": { "item": "tensura:high_magisteel_ingot" },
+    "B": { "item": "minecraft:netherite_block" },
+    "S": { "item": "minecraft:nether_star" }
+  },
+  "result": { "id": "anime_multiverse:sage_forge_hammer", "count": 1 }
+}

@@ -1,0 +1,403 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "anime_multiverse:amulet_of_dragon_rage",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:amulet_of_safeguarding",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:amulet_of_the_coven",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:amulet_of_the_forest",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:amulet_of_the_huntress",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:amulet_of_the_sea_of_stars",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:amulet_of_the_warmage",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:arcane_glass_of_seeing",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:beast_masters_amulet",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hemlocks_amulet",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lovelorn_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pendant_of_echoed_souls",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pendant_of_the_dreamer",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:the_amulet_of_lost_souls",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:voice_of_the_mountain",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:brooch_of_poeur",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:crest_of_foresight",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sigil_of_the_faint_flame",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:true_heart_clasp",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:chromatic_collar",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:collar_of_the_penitent_dragon",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:eye_of_the_aboleth",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:fenrirs_collar",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sunheart_medallion",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:witchers_medallion",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:forbidden_library_key",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:pucks_crystal_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:anubis_judges_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:binding_vow_seal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:black_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:blue_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:catalyst_fang_of_the_beast_king",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cursed_speech_collar",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:moon_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:red_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:scarab_heart_amulet",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:seekers_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:shikigami_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:white_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:waypoint_anchor",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:albedos_black_wings_brooch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:auras_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:beast_clan_whistle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:demon_castle_crest",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:healers_last_breath_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lords_table_crest",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lycans_moonlit_collar",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rudeuss_soundless_chant_brooch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ruijerds_spear_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:staff_mages_journey_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:stone_statue_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sun_gate_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wirbels_guard_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:brand_of_sacrifice",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cascas_cavalry_scarf",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:chomusukes_familiar_collar",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:cult_of_diablos_sigil",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:headons_blue_flame_scarf",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:homunculus_sin_brooch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sherrys_pendulum_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wizs_lich_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wolf_hunters_fang",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:akatsukis_assassin_scarf",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:death_game_survivors_dog_tag",
+      "required": false
+    },
+    "anime_multiverse:lich_dust_pendant",
+    "anime_multiverse:tide_pearl_amulet",
+    {
+      "id": "anime_multiverse:hivemind_carapace_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sun_eaters_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:axel_adventurers_scarf",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:familia_falna_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hunter_exam_number_plate",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:silver_guild_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:sindria_traders_scarf",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:ahjin_guild_pin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:blumund_adventurer_tag",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:clover_kingdom_citizen_seal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:copper_adventurer_plate_of_e_rantel",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:dwargon_merchant_guild_seal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:easton_academy_crest",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:harpers_brooch_pin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:hero_course_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:lugunica_royal_guard_crest",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:magnoshutatt_academy_medal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:marine_recruit_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:seireitei_academy_badge",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:tempest_federation_citizen_medal",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:celestial_spirit_key_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:demon_blood_talisman_chip",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:djinn_vessel_replica_amulet",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:four_leaf_clover_locket",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:four_star_ball_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:goddess_blessing_medallion",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:guardians_gold_coin_necklace",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:prayer_bead_necklace",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:rimurus_slime_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:spirit_mediums_salt_pouch",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:spirit_tortoise_scale_charm",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wolf_tooth_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:revival_fluid_pendant",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:millennium_puzzle",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:wings_of_freedom_pin",
+      "required": false
+    }
+  ]
+}

@@ -611,7 +611,7 @@ public final class Preview {
         String s = str(sc, "skin", "steve").toLowerCase(Locale.ROOT);
         if (s.contains(":")) return ResourceLocation.parse(str(sc, "skin", "steve"));
         boolean slim = s.equals("slim") || s.equals("alex");
-        return ResourceLocation.fromNamespaceAndPath("nusmp", "textures/preview/skin_" + (slim ? "alex" : "steve") + ".png");
+        return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/preview/skin_" + (slim ? "alex" : "steve") + ".png");
     }
 
     static boolean slimOf(Map<String, Object> sc) {
@@ -657,6 +657,8 @@ public final class Preview {
         e.setPos(pos[0], pos[1], pos[2]);
         e.setYRot(yaw);
         e.yRotO = yaw;
+        e.setXRot((float) num(sc, "xRot", 0.0));                       // 1.99.0: a prop scene may tilt the prop (pitch in degrees, positive = looking down), like the server does for a directional prop
+        e.xRotO = e.getXRot();
         e.previewSetSize((float) size[0], (float) size[1]);
         e.previewSet(kind, scale, maxLife, param, seed, health);
         if (sc.get("target") != null) {
@@ -711,7 +713,7 @@ public final class Preview {
             // the stand-in figure (a player model): recorded once at the origin, placed by the rasteriser
             int figure = -1;
             if (bool(sc, "figure", true)) {
-                PlayerRig rig = new PlayerRig(new AbstractClientPlayer(new EntityType<>(), level), false, ResourceLocation.fromNamespaceAndPath("nusmp", "textures/preview/skin_steve.png"));
+                PlayerRig rig = new PlayerRig(new AbstractClientPlayer(new EntityType<>(), level), false, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/preview/skin_steve.png"));
                 Rec rec = new Rec();
                 PoseStack pose = new PoseStack();
                 try {
@@ -763,7 +765,10 @@ public final class Preview {
         PlayerAuraLayer layer = new PlayerAuraLayer(rig.parent);
         PlayerAuraClient.previewSet(p.getId(), aura, 0L, total, style);
         for (Object oa : list(sc.get("alsoAuras"))) {
-            try { PlayerAuraClient.previewSet(p.getId(), Aura.valueOf(String.valueOf(oa)), 0L, total, 0); } catch (IllegalArgumentException ex) { issues.add(new Issue("BAD_SCENE", "ERROR", "alsoAuras: unknown aura " + oa)); }
+            String oas = String.valueOf(oa);
+            int oaStyle = 0, colon = oas.indexOf(':');                                    // "NAME" or "NAME:style" (the style of that aura)
+            if (colon > 0) { try { oaStyle = Integer.parseInt(oas.substring(colon + 1).trim()); } catch (NumberFormatException ex) { /* style 0 */ } oas = oas.substring(0, colon); }
+            try { PlayerAuraClient.previewSet(p.getId(), Aura.valueOf(oas), 0L, total, oaStyle); } catch (IllegalArgumentException ex) { issues.add(new Issue("BAD_SCENE", "ERROR", "alsoAuras: unknown aura " + oa)); }
         }
 
         String bin = binDir + "/" + name + ".bin";
@@ -813,6 +818,7 @@ public final class Preview {
         modAssets = str(job, "modAssets", "");
         previewDir = str(job, "previewDir", "");
         Out out = new Out();
+        try { Class.forName("GeoPreview").getDeclaredMethod("useDiskSource").invoke(null); } catch (ReflectiveOperationException ignored) { /* no geo scene in this run: nothing draws geo */ }
         for (Object o : list(job.get("scenes"))) {
             Map<String, Object> sc = map(o);
             String name = str(sc, "name", "scene");

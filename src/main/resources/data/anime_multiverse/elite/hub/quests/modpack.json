@@ -1,0 +1,311 @@
+{
+  "quests": [
+    {
+      "id": "mp_magic_stones",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} Magic Stones",
+      "desc": "The Guild counts dungeon stones by the sack. Bring thirty-two.",
+      "target": 32,
+      "reward": 1800,
+      "item": "anime_multiverse:magic_stone",
+      "requires": []
+    },
+    {
+      "id": "mp_low_crystals",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} low-quality magic crystals",
+      "desc": "Crystals are what the smiths burn for a clean flame.",
+      "target": 4,
+      "reward": 3000,
+      "item": "tensura:low_quality_magic_crystal",
+      "requires": [
+        "mp_magic_stones"
+      ],
+      "minFloor": 10
+    },
+    {
+      "id": "mp_magisteel",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} low magisteel ingots",
+      "desc": "Magisteel holds mana. The armourers are short of it.",
+      "target": 4,
+      "reward": 7000,
+      "item": "tensura:low_magisteel_ingot",
+      "requires": [
+        "mp_low_crystals"
+      ],
+      "minFloor": 20
+    },
+    {
+      "id": "mp_medium_crystals",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} medium-quality magic crystals",
+      "desc": "Stronger crystals for the Guild's wards.",
+      "target": 2,
+      "reward": 9500,
+      "item": "tensura:medium_quality_magic_crystal",
+      "requires": [
+        "mp_magisteel"
+      ],
+      "minFloor": 45
+    },
+    {
+      "id": "mp_xp_bottles",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} bottles o' enchanting",
+      "desc": "The scholars study what the dungeon teaches.",
+      "target": 16,
+      "reward": 1800,
+      "item": "minecraft:experience_bottle",
+      "requires": [
+        "mp_low_crystals"
+      ],
+      "minFloor": 10
+    },
+    {
+      "id": "mp_high_crystals",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} high-quality magic crystals",
+      "desc": "Only the deepest floors give these.",
+      "target": 2,
+      "reward": 34000,
+      "item": "tensura:high_quality_magic_crystal",
+      "requires": [
+        "mp_medium_crystals"
+      ],
+      "minFloor": 95
+    },
+    {
+      "id": "mp_mithril",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver {n} mithril ingots",
+      "desc": "The legendary metal of the Guild's finest blades.",
+      "target": 2,
+      "reward": 34000,
+      "item": "tensura:mithril_ingot",
+      "requires": [
+        "mp_high_crystals"
+      ],
+      "minFloor": 95
+    },
+    {
+      "id": "mp_witch_sigil",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver a Witch Gate Sigil",
+      "desc": "The Guild wants a sigil of the Witches' Forest for its archive.",
+      "target": 1,
+      "reward": 24000,
+      "item": "anime_multiverse:witch_gate_sigil",
+      "requires": [
+        "mp_magisteel"
+      ],
+      "minFloor": 25
+    },
+    {
+      "id": "mp_tide_sigil",
+      "type": "progression",
+      "kind": "deliver",
+      "title": "Deliver a Tide Gate Sigil",
+      "desc": "A sigil of the Hidden Sea Temple, for the Guild's vault.",
+      "target": 1,
+      "reward": 90000,
+      "item": "anime_multiverse:tide_gate_sigil",
+      "requires": [
+        "mp_mithril"
+      ],
+      "minFloor": 95
+    },
+    {
+      "id": "road_holy_reach_601",
+      "type": "progression",
+      "kind": "reach_floor",
+      "title": "Reach floor +601",
+      "desc": "Climb the Holy road to floor +601 and come back to say you saw it.",
+      "target": 1,
+      "reward": 340000,
+      "floor": 601,
+      "minFloor": 395,
+      "requires": [
+        "road_holy_reach_401"
+      ]
+    },
+    {
+      "id": "road_holy_reach_801",
+      "type": "progression",
+      "kind": "reach_floor",
+      "title": "Reach floor +801",
+      "desc": "Climb the Holy road to floor +801 and come back to say you saw it.",
+      "target": 1,
+      "reward": 900000,
+      "floor": 801,
+      "minFloor": 595,
+      "requires": [
+        "road_holy_reach_601"
+      ]
+    },
+    {
+      "id": "road_holy_guardian_2",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 2 Holy Guardian",
+      "desc": "The keeper of tier 2 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 18000,
+      "tier": 2,
+      "road": "holy",
+      "mob": "boss",
+      "requires": [
+        "road_holy_guardian"
+      ],
+      "minFloor": 209
+    },
+    {
+      "id": "road_holy_guardian_3",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 3 Holy Guardian",
+      "desc": "The keeper of tier 3 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 54000,
+      "tier": 3,
+      "road": "holy",
+      "mob": "boss",
+      "requires": [
+        "road_holy_guardian_2"
+      ],
+      "minFloor": 409
+    },
+    {
+      "id": "road_holy_guardian_4",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 4 Holy Guardian",
+      "desc": "The keeper of tier 4 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 162000,
+      "tier": 4,
+      "road": "holy",
+      "mob": "boss",
+      "requires": [
+        "road_holy_guardian_3"
+      ],
+      "minFloor": 609
+    },
+    {
+      "id": "road_holy_guardian_5",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 5 Holy Guardian",
+      "desc": "The keeper of tier 5 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 486000,
+      "tier": 5,
+      "road": "holy",
+      "mob": "boss",
+      "requires": [
+        "road_holy_guardian_4"
+      ],
+      "minFloor": 809
+    },
+    {
+      "id": "road_abyssal_reach_601",
+      "type": "progression",
+      "kind": "reach_floor",
+      "title": "Reach floor -601",
+      "desc": "Descend the Abyssal road to floor -601 and come back to say you saw it.",
+      "target": 1,
+      "reward": 320000,
+      "floor": -601,
+      "minFloor": 395,
+      "requires": [
+        "road_abyssal_reach_401"
+      ]
+    },
+    {
+      "id": "road_abyssal_reach_801",
+      "type": "progression",
+      "kind": "reach_floor",
+      "title": "Reach floor -801",
+      "desc": "Descend the Abyssal road to floor -801 and come back to say you saw it.",
+      "target": 1,
+      "reward": 850000,
+      "floor": -801,
+      "minFloor": 595,
+      "requires": [
+        "road_abyssal_reach_601"
+      ]
+    },
+    {
+      "id": "road_abyssal_guardian_2",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 2 Abyssal Guardian",
+      "desc": "The keeper of tier 2 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 22500,
+      "tier": 2,
+      "road": "abyssal",
+      "mob": "boss",
+      "requires": [
+        "road_abyssal_guardian"
+      ],
+      "minFloor": 209
+    },
+    {
+      "id": "road_abyssal_guardian_3",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 3 Abyssal Guardian",
+      "desc": "The keeper of tier 3 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 67500,
+      "tier": 3,
+      "road": "abyssal",
+      "mob": "boss",
+      "requires": [
+        "road_abyssal_guardian_2"
+      ],
+      "minFloor": 409
+    },
+    {
+      "id": "road_abyssal_guardian_4",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 4 Abyssal Guardian",
+      "desc": "The keeper of tier 4 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 202500,
+      "tier": 4,
+      "road": "abyssal",
+      "mob": "boss",
+      "requires": [
+        "road_abyssal_guardian_3"
+      ],
+      "minFloor": 609
+    },
+    {
+      "id": "road_abyssal_guardian_5",
+      "type": "progression",
+      "kind": "kill",
+      "title": "Defeat a Tier 5 Abyssal Guardian",
+      "desc": "The keeper of tier 5 guards the way on. Put it down and bring proof.",
+      "target": 1,
+      "reward": 607500,
+      "tier": 5,
+      "road": "abyssal",
+      "mob": "boss",
+      "requires": [
+        "road_abyssal_guardian_4"
+      ],
+      "minFloor": 809
+    }
+  ]
+}

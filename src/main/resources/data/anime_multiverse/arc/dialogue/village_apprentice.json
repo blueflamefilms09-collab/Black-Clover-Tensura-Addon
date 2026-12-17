@@ -1,0 +1,42 @@
+{
+  "_why": "5.34.0: the village witches of the Witches' Forest; plain voices that point at the Queen, the Magic Room Key and the gate ring.",
+  "character": "village_apprentice",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Oh! A real adventurer. Are you here to fight the Queen? Please say yes.",
+        "key": "arc.dialogue.village_apprentice.1",
+        "first": true
+      },
+      {
+        "text": "I am not supposed to talk to outsiders. But you look nice.",
+        "key": "arc.dialogue.village_apprentice.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "I counted three forms. The Queen is a witch, then the forest, then something under both.",
+        "key": "arc.dialogue.village_apprentice.3"
+      },
+      {
+        "text": "My teacher says the room key is just a key. I think it is a little door that remembers you.",
+        "key": "arc.dialogue.village_apprentice.4"
+      },
+      {
+        "text": "If you make it back, tell me what her hall smells like.",
+        "key": "arc.dialogue.village_apprentice.5"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Good luck. Really!",
+        "key": "arc.dialogue.village_apprentice.6"
+      },
+      {
+        "text": "Do not tell the Elder I talked to you.",
+        "key": "arc.dialogue.village_apprentice.7"
+      }
+    ]
+  }
+}

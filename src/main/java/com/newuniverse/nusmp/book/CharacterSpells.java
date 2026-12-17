@@ -56,12 +56,35 @@ public final class CharacterSpells {
         lock("book_sealing", "eternal_prison", CanonBook.SECRE);
         lock("book_sealing", "wound_sealing", CanonBook.SECRE);
         lock("book_sealing", "orbital_bind", CanonBook.SECRE);
+        // 1.44.0: the exclusive casters
+        lock("book_thread", "arresting_dark_weave", CanonBook.VANESSA);
+        lock("book_thread", "thread_trap", CanonBook.VANESSA);
+        lock("book_thread", "reinforcement", CanonBook.VANESSA);
+        lock("book_soul", "paladin_conversion", CanonBook.LUCIUS);
+        lock("book_soul", "paladin_recall", CanonBook.LUCIUS);
+        lock("book_soul_corpse", "true_soul_corpse", CanonBook.RADES);
+        lock("book_soul_corpse", "corpse_jimmy", CanonBook.RADES);            // Rades's numbered undead are his exclusive spells
+        lock("book_soul_corpse", "corpse_david", CanonBook.RADES);
+        lock("book_soul_corpse", "corpse_alfredo", CanonBook.RADES);
+        lock("book_soul_corpse", "corpse_carl", CanonBook.RADES);
+        lock("book_soul_corpse", "corpse_michael_caesal", CanonBook.RADES);
+        lock("book_song", "song_crescendo", CanonBook.KAHONO);
+        lock("book_butoh", "butoh_dance", CanonBook.KIATO);
+        lock("book_butoh", "butoh_dash_deflect", CanonBook.KIATO);
+        lock("book_shadow", "unite_equus", CanonBook.NACHT);
+        lock("book_shadow", "unite_felis", CanonBook.NACHT);
+        lock("book_shadow", "unite_gallus_call", CanonBook.NACHT);
+        // 1.99.0: Noelle Silva's dragon forms (the Mermaid Form and the Valkyrie Dress stay open to every Water mage)
+        lock("book_water", "sea_dragon_god_form", CanonBook.NOELLE);
+        lock("book_water", "black_dragon_form", CanonBook.NOELLE);
     }
 
     /** Who may open this page, or null if anyone may. */
     public static Set<CanonBook> owners(GrimoireBook book, BookPage page) {
         if (book == null || page == null || book.getRegistryName() == null) return null;
-        return LOCKS.get(book.getRegistryName().getPath() + ":" + page.id());
+        if (com.newuniverse.nusmp.corpse.SoulCorpseAccess.alwaysListed(book.getRegistryName().getPath(), page.id()) && com.newuniverse.nusmp.corpse.CorpseConfig.numberedForAll()) return null;      // corpse.numberedForAll: Rades's numbered undead are open to every Soul Corpse holder (config false = his lock)
+        Set<CanonBook> legacy = LOCKS.get(book.getRegistryName().getPath() + ":" + page.id());
+        return legacy != null ? legacy : com.newuniverse.nusmp.charset.CharacterSets.addedPageOwners(book, page);      // character spell sets: a page added for one character belongs to that character only
     }
 
     /** The canon character of the player's bound grimoire, or null. */
@@ -72,7 +95,9 @@ public final class CharacterSpells {
     /** Null if the player may open this page, else who it waits for ("the grimoire of Yami Sukehiro"). */
     public static String block(GrimoireBook book, BookPage page, ServerPlayer p) {
         Set<CanonBook> owners = owners(book, page);
-        if (owners == null || owners.contains(characterOf(p))) return null;
+        CanonBook who = characterOf(p);
+        if (owners == null || owners.contains(who)) return null;
+        if (who != null && com.newuniverse.nusmp.charset.CharacterSets.listed(who.id(), book, page)) return null;      // character spell sets: a page in this character's own set is his, whatever the old lock says
         StringBuilder sb = new StringBuilder("the grimoire of ");
         int k = 0;
         for (CanonBook b : owners) sb.append(k++ == 0 ? "" : " or ").append(b.owner);

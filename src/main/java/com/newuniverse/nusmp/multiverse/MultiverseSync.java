@@ -36,7 +36,18 @@ public final class MultiverseSync {
     public static void markDirty(ServerPlayer p) { DIRTY.add(p.getUUID()); }
 
     /** Checks every 2 s (or the next tick when something marked it dirty). */
+    private static final com.newuniverse.nusmp.perf.PerfProbe.Section PROBE_S_MULTIVERSE_SYNC = com.newuniverse.nusmp.perf.PerfProbe.section("s.multiverse.sync");   // 1.99.0: performance probe (off by default: one flag read)
+
     public static void onPlayerTick(PlayerTickEvent.Post event) {
+        long t0 = com.newuniverse.nusmp.perf.PerfProbe.begin();
+        try {
+            onPlayerTick0(event);
+        } finally {
+            com.newuniverse.nusmp.perf.PerfProbe.end(PROBE_S_MULTIVERSE_SYNC, t0);
+        }
+    }
+
+    private static void onPlayerTick0(PlayerTickEvent.Post event) {
         if (!(event.getEntity() instanceof ServerPlayer p)) return;
         if (!DIRTY.remove(p.getUUID()) && p.tickCount % 40 != 0) return;
         CompoundTag now = summary(p);
@@ -57,6 +68,7 @@ public final class MultiverseSync {
         t.putInt("Gold", MultiverseProfile.goldStars(p));
         t.putInt("Black", MultiverseProfile.blackStars(p));
         t.putInt("Net", MultiverseProfile.netStars(p));
+        t.put("Mana", com.newuniverse.nusmp.mana.ManaLaw.summary(p));                // 1.5.0
         // squad
         t.put("Squad", Squads.summary(p));
         // social class & race
@@ -68,12 +80,13 @@ public final class MultiverseSync {
         if (inst.isPresent()) {
             var cover = GrimoirePages.coverOf(inst.get());
             g.putString("Cover", cover.displayName());
+            g.putInt("Tier", cover.tier);                                              // 2.x GUI: the clover frame (3 / 4 / 5 leaves) of the Four Kingdoms menu
             g.putString("Magic", GrimoirePages.magicOf(inst.get()).displayName);
             if (inst.get().getSkill() instanceof GrimoireBook book) {
                 int unlocked = 0;
                 for (int m = 0; m < book.familyCount(); m++) if (GrimoireBook.isUnlocked(inst.get(), m)) unlocked++;
                 g.putInt("Unlocked", unlocked);
-                g.putInt("Pages", book.familyCount());
+                g.putInt("Pages", com.newuniverse.nusmp.charset.CharacterSets.visibleCount(inst.get(), book));      // character spell sets: only the pages this grimoire can ever show
                 g.putInt("Slots", MasteryPages.slots(p, inst.get(), book));
                 g.putInt("Mastery", (int) Math.round(book.masteryFrac(inst.get()) * 100));
                 // 0.46: the unlocked pages themselves, for the Four Kingdoms menu's grimoire (name, lang key, cost, cooldown)
@@ -85,7 +98,7 @@ public final class MultiverseSync {
                     CompoundTag e = new CompoundTag();
                     e.putString("Id", page.id());
                     e.putString("Name", page.name());
-                    e.putString("Key", "nusmp.page." + book.getRegistryName().getPath() + "." + page.id());
+                    e.putString("Key", "anime_multiverse.page." + book.getRegistryName().getPath() + "." + page.id());
                     e.putInt("Cost", (int) Math.round(page.costPercent()));
                     e.putInt("Cooldown", page.cooldown() / 20);
                     e.putInt("Mode", m);
@@ -96,6 +109,12 @@ public final class MultiverseSync {
             }
         }
         t.put("Grimoire", g);
+        // 2.x GUI: a look only. Is this a devil user (menu skin C)? Decided here, read by the client from the status it already gets.
+        boolean devilUser = DevilUser.is(inst.map(GrimoirePages::coverOf).orElse(null),
+                inst.map(i -> !i.getOrCreateTag().getString("Devil").isEmpty()).orElse(false),
+                inst.map(i -> i.getOrCreateTag().getLong("UnionUntil")).orElse(0L),
+                MultiverseProfile.antiMode(p), MultiverseProfile.race(p), RaceBuffs.tensuraFamily(p));
+        t.putBoolean("Devil", devilUser);
         // spirit lord
         CompoundTag s = new CompoundTag();
         if (SpiritBond.bonded(p) || SpiritLordSkill.instance(p).isPresent()) {
@@ -111,6 +130,7 @@ public final class MultiverseSync {
         AntiMagic.lord(p).ifPresent(i -> {
             a.putString("Mode", MultiverseProfile.ANTI_MODES[MultiverseProfile.antiMode(p)]);
             a.putInt("AMP", AntiMagic.amp(i));
+            a.putInt("Aura", (int) Math.round(com.newuniverse.nusmp.antimagic.AntiMagicAura.share(p) * 100));   // 1.94.0: the resource is Tensura Aura (AMP stays in the data as a stat)
         });
         t.put("Anti", a);
         // ceremony
@@ -120,26 +140,27 @@ public final class MultiverseSync {
         c.putBoolean("Active", Ceremony.isActive(p.getServer()));
         c.putString("Where", MultiverseProfile.acceptedAt(p));
         t.put("Ceremony", c);
-        // 0.39: the Convergence (what this player may know, their origin, secret quests)
-        CompoundTag v = new CompoundTag();
-        if (Convergence.enabled()) {
-            v.putBoolean("On", true);
-            v.putBoolean("Anomaly", Convergence.isAnomaly(p));
-            v.putBoolean("Revealed", Convergence.revealed(p));
-            v.putBoolean("Detected", Convergence.detected(p));
-            v.putString("Stage", Convergence.stage(p.getServer()).name());
-            v.putString("StageTitle", Convergence.stage(p.getServer()).title);
-            var k = Convergence.kingdomOf(p);
-            if (k != null) v.putString("Kingdom", k.displayName);
-            v.put("Quests", SecretQuests.summary(p));
-        }
-        t.put("Convergence", v);
+        // 3.50.0: the menu shows the soul (EP against the grimoire gate) and the Djinn bond
+        CompoundTag soul = new CompoundTag();
+        soul.putLong("Ep", (long) com.newuniverse.nusmp.avatar.TensuraBridge.ep(p));
+        soul.putInt("Need", MultiverseConfig.get(MultiverseConfig.GRIMOIRE_MIN_EP));
+        t.put("Soul", soul);
+        try {
+            var dj = com.newuniverse.nusmp.relics.djinn.DjinnState.of(p).active();
+            if (dj != null) {
+                CompoundTag dt = new CompoundTag();
+                dt.putString("Name", dj.fullName());
+                dt.putInt("Phase", com.newuniverse.nusmp.relics.djinn.DjinnState.of(p).phase());
+                dt.putInt("Trust", com.newuniverse.nusmp.relics.djinn.DjinnState.of(p).trust());
+                t.put("Djinn", dt);
+            }
+        } catch (RuntimeException ignored) { /* the Djinn state is optional: the menu simply has no block */ }
         return t;
     }
 
     // ---------------------------------------------------------------- network
     public record StatusPayload(CompoundTag status) implements CustomPacketPayload {
-        public static final Type<StatusPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("nusmp", "multiverse_status"));
+        public static final Type<StatusPayload> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "multiverse_status"));
         public static final StreamCodec<FriendlyByteBuf, StatusPayload> STREAM_CODEC =
                 StreamCodec.composite(ByteBufCodecs.COMPOUND_TAG, StatusPayload::status, StatusPayload::new);
 

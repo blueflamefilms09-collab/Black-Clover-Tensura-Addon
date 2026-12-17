@@ -1,0 +1,162 @@
+package com.newuniverse.nusmp.shishou.system;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.Arrays;
+
+/**
+ * Why (owner rule 21, admin tools for every system): {@code /multiverse shishou system ...} for operators (permission 2) to reproduce any state of the Shinso System / System Lady without playing for it: show the record,
+ * set the story stage, give points, set Authority, set the Shinso System mastery of the command's player, grant or revoke a node, end the timers and rests. It only edits the one world record on the server and then
+ * re-syncs skills and the screen of the wielder; nothing here runs per tick.
+ */
+public final class SystemCommand {
+    private SystemCommand() {}
+
+    private static String[] nodeIds() { return Arrays.stream(SystemRules.Node.values()).map(n -> n.id).toArray(String[]::new); }
+
+    public static LiteralArgumentBuilder<CommandSourceStack> node() {
+        return Commands.literal("system").requires(s -> s.hasPermission(2))
+                .then(Commands.literal("status").executes(SystemCommand::status))
+                .then(Commands.literal("stage").then(Commands.argument("n", IntegerArgumentType.integer(0, SystemState.STAGE_GOD)).executes(SystemCommand::stage)))
+                .then(Commands.literal("points").then(Commands.argument("n", IntegerArgumentType.integer(0, 100000)).executes(SystemCommand::points)))
+                .then(Commands.literal("authority").then(Commands.argument("n", LongArgumentType.longArg(0L, AuthorityRules.MAX)).executes(SystemCommand::authority)))
+                .then(Commands.literal("mastery").then(Commands.argument("percent", IntegerArgumentType.integer(0, 100)).executes(SystemCommand::mastery)))
+                .then(Commands.literal("node")
+                        .then(Commands.literal("grant").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, true))))
+                        .then(Commands.literal("revoke").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, false)))))
+                .then(Commands.literal("auto").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b))
+                        .then(Commands.literal("on").executes(c -> auto(c, true))).then(Commands.literal("off").executes(c -> auto(c, false)))))
+                .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast"}, b))
+                        .then(Commands.literal("on").executes(c -> sw(c, true))).then(Commands.literal("off").executes(c -> sw(c, false)))))
+                .then(Commands.literal("pet").executes(SystemCommand::pet))
+                .then(Commands.literal("timers").executes(SystemCommand::timers));
+    }
+
+    private static int say(CommandContext<CommandSourceStack> c, String text) { c.getSource().sendSuccess(() -> Component.literal(text), false); return 1; }
+    private static int fail(CommandContext<CommandSourceStack> c, String text) { c.getSource().sendFailure(Component.literal(text)); return 0; }
+
+    private static SystemState state(CommandContext<CommandSourceStack> c) { MinecraftServer s = c.getSource().getServer(); return s == null ? null : SystemData.get(s).state(); }
+
+    /** After an edit: save, give or take the skills of the wielder, refresh the screen if it is open. */
+    private static void done(CommandContext<CommandSourceStack> c) {
+        MinecraftServer s = c.getSource().getServer();
+        SystemData.get(s).touch();
+        ServerPlayer w = SystemService.adminWielder(s);
+        if (w != null) { SystemService.syncSkills(w); SystemService.sendView(w, false, 0); }
+    }
+
+    private static int status(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        long now = c.getSource().getLevel().getGameTime();
+        return say(c, "System: stage " + s.stage() + ", rank " + s.rank() + ", stone value " + s.stone() + ", points " + s.points() + ", nodes 0x" + Long.toHexString(s.owned())
+                + ", Authority " + s.authorityValue(now) + (s.authorityLocked(now) ? " (locked)" : "") + ", release " + (s.released(now) ? "running" : s.canRelease(now) ? "ready" : "resting")
+                + ", echoes " + s.echoes());
+    }
+
+    private static int stage(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        int n = IntegerArgumentType.getInteger(c, "n");
+        s.setStage(n);
+        done(c);
+        return say(c, "Stage set to " + s.stage() + " (0 none, 1 Shinso System, 2 System Lady, 3 silence, 4 God).");
+    }
+
+    private static int points(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        s.givePoints(IntegerArgumentType.getInteger(c, "n"));
+        done(c);
+        return say(c, "Evolution points now " + s.points() + ".");
+    }
+
+    /** /multiverse shishou system auto <cast> on|off: whether she may use that cast on her own (the Casts page switch). */
+    private static int auto(CommandContext<CommandSourceStack> c, boolean on) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        String id = StringArgumentType.getString(c, "cast");
+        for (SystemCastRules.Cast k : SystemCastRules.Cast.values()) {
+            if (!k.id.equals(id)) continue;
+            if (SystemCastRules.autoOff(s.castOff(), k.ordinal()) == !on) { done(c); return say(c, k.english + " is already " + (on ? "on" : "off") + "."); }
+            s.setCastOff(SystemCastRules.toggleAuto(s.castOff(), k.ordinal()));
+            done(c);
+            return say(c, k.english + " set " + (on ? "on" : "off") + " for her own use.");
+        }
+        return fail(c, "Unknown cast: " + id);
+    }
+
+    /** /multiverse shishou system switch chatter|top_priority|forecast on|off: the behaviour switches of the Casts page. */
+    private static int sw(CommandContext<CommandSourceStack> c, boolean on) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        int i = switch (StringArgumentType.getString(c, "which")) { case "chatter" -> SystemCastRules.SW_CHATTER; case "top_priority" -> SystemCastRules.SW_TOP_PRIORITY; case "forecast" -> SystemCastRules.SW_FORECAST; default -> -1; };
+        if (i < 0) return fail(c, "Unknown switch.");
+        if (SystemCastRules.switchOff(s.castOff(), i) == !on) { done(c); return say(c, "Already " + (on ? "on" : "off") + "."); }
+        s.setCastOff(SystemCastRules.toggleSwitch(s.castOff(), i));
+        done(c);
+        return say(c, StringArgumentType.getString(c, "which") + " set " + (on ? "on" : "off") + ".");
+    }
+
+    private static int authority(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        long now = c.getSource().getLevel().getGameTime();
+        s.adminSetAuthority(now, LongArgumentType.getLong(c, "n"));
+        done(c);
+        return say(c, "Authority set to " + s.authorityValue(now) + ".");
+    }
+
+    private static int mastery(CommandContext<CommandSourceStack> c) {
+        ServerPlayer p = c.getSource().getPlayer();
+        if (p == null) return fail(c, "Run this as a player who has the Shinso System (/skilltest grant).");
+        int pct = IntegerArgumentType.getInteger(c, "percent");
+        return SystemService.adminSetMastery(p, pct) ? say(c, "Shinso System mastery set to " + pct + "%.") : fail(c, "You do not have the Shinso System skill (use /skilltest grant).");
+    }
+
+    private static int node(CommandContext<CommandSourceStack> c, boolean grant) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        String id = StringArgumentType.getString(c, "id");
+        SystemRules.Node n = Arrays.stream(SystemRules.Node.values()).filter(x -> x.id.equals(id)).findFirst().orElse(null);
+        if (n == null) return fail(c, "Unknown node '" + id + "'. Nodes: " + String.join(", ", nodeIds()));
+        if (grant) s.adminGrant(n); else s.adminRevoke(n);
+        done(c);
+        return say(c, (grant ? "Granted " : "Revoked ") + n.english + ".");
+    }
+
+    private static int timers(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        s.adminResetTimers();
+        done(c);
+        return say(c, "Potential Release and Authority timers and rests cleared.");
+    }
+
+    /** Why a thrown sword does or does not fight: prints his body's state (owner found, form, pet state, order, target, mana share, the setting). For testing (permission 2). */
+    private static int pet(CommandContext<CommandSourceStack> c) {
+        MinecraftServer server = c.getSource().getServer();
+        if (!com.newuniverse.nusmp.shishou.ShishouData.bound()) return fail(c, "No Shishou data.");
+        var cap = com.newuniverse.nusmp.shishou.ShishouData.get().cap();
+        say(c, "Form " + cap.form() + ", owner " + cap.owner() + ", body " + cap.entity() + ", dim " + cap.dim() + ", pet.mode " + com.newuniverse.nusmp.shishou.ShishouConfig.petMode() + ", leash " + com.newuniverse.nusmp.shishou.ShishouConfig.minionLeash());
+        if (cap.entity() == null) return say(c, "No body in the world (he is in a hand or an inventory).");
+        for (net.minecraft.server.level.ServerLevel l : server.getAllLevels()) {
+            if (l.getEntity(cap.entity()) instanceof com.newuniverse.nusmp.shishou.ShishouEntity e) {
+                var t = e.getTarget();
+                return say(c, "Body in " + l.dimension().location() + " at " + e.blockPosition().toShortString() + ": minion " + e.isMinion() + ", pet " + e.isPet() + ", owner online " + (e.owner() != null) + ", order " + e.order() + ", state " + e.petState()
+                        + ", target " + (t == null ? "none" : t.getType().toShortString() + " valid=" + e.isValidTarget(t)) + ", dormant " + e.isDormant());
+            }
+        }
+        return say(c, "The body is not in a loaded dimension.");
+    }
+}

@@ -1,0 +1,136 @@
+{
+  "devil": "franmalth",
+  "magic_name": "Absorption Curse",
+  "theme": "The Armored collector of souls: drain them, wear them, use their magic.",
+  "colours": {
+    "primary": "#2C2A3A",
+    "secondary": "#8C7A5B",
+    "accent": "#F5D33B"
+  },
+  "own_magic_buff": {
+    "stat": "mana regeneration",
+    "percent": 0.2,
+    "why": "He drains magic power and souls and keeps them."
+  },
+  "arts": [
+    {
+      "id": "connection",
+      "name": "Connection",
+      "type": "beam",
+      "canon_basis": "Connection (Setsuzoku)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 10,
+      "max_targets": 1,
+      "effect": "Stretches an arm and latches onto one target for 3s, draining health and mana into the holder.",
+      "status_effects": [
+        "weakness I 3s"
+      ],
+      "counter": "Breaking line of sight or distance >10 snaps it; strong will (bosses) halves the drain.",
+      "worst_case_cost": "1 tether, 3s, 1 target."
+    },
+    {
+      "id": "soul_capture",
+      "name": "Soul Capture",
+      "type": "shield",
+      "canon_basis": "Absorbing the soul of a magic attack",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 20,
+      "range_blocks": 3,
+      "max_targets": 1,
+      "effect": "For 1.5s the holder's mouth-palm swallows the next magic projectile and stores it (1 charge).",
+      "status_effects": [],
+      "counter": "Melee; non-magic projectiles; ultimates cannot be captured.",
+      "worst_case_cost": "1 projectile intercept, 1 stored charge."
+    },
+    {
+      "id": "revolution",
+      "name": "Revolution",
+      "type": "projectile",
+      "canon_basis": "Revolution (use an absorbed soul's ability)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 8,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "Fires the stored spell at 70% of its base damage, in the holder's colours. Never copies an ultimate.",
+      "status_effects": [],
+      "counter": "Same counters as the copied spell.",
+      "worst_case_cost": "Same as the copied art, at 70%."
+    },
+    {
+      "id": "wool_wave",
+      "name": "Aries Wool",
+      "type": "zone",
+      "canon_basis": "Aries Transformation: Wool Magic",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 14,
+      "range_blocks": 12,
+      "max_targets": 6,
+      "effect": "Releases waves of pink wool that pad the ground and trap targets in softness.",
+      "status_effects": [
+        "slowness III 3s",
+        "weakness I 3s"
+      ],
+      "counter": "Fire burns the wool away.",
+      "worst_case_cost": "1 zone radius 4, 6 targets, 3s."
+    },
+    {
+      "id": "taurus_body",
+      "name": "Taurus Body",
+      "type": "buff",
+      "canon_basis": "Taurus Transformation",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 40,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "Swells into a black-and-white bull-muscled body for 10s.",
+      "status_effects": [
+        "strength II 10s",
+        "resistance I 10s",
+        "slowness I 10s"
+      ],
+      "counter": "Kiting; ranged attacks.",
+      "worst_case_cost": "1 buff, 10s."
+    },
+    {
+      "id": "grimoire_chain",
+      "name": "Grimoire Chain",
+      "type": "projectile",
+      "canon_basis": "Chain Magic from Hades' soul (Grimoire Chain)",
+      "damage_scale": "mid",
+      "mana_cost": "low",
+      "cooldown_s": 10,
+      "range_blocks": 18,
+      "max_targets": 1,
+      "effect": "Shoots a chain that ensnares one target and pulls it to the holder.",
+      "status_effects": [
+        "slowness II 2s"
+      ],
+      "counter": "Cutting arts; knockback resistance halves the pull.",
+      "worst_case_cost": "1 projectile, 1 pull."
+    }
+  ],
+  "ultimate": {
+    "id": "formula_28",
+    "name": "Amaterasu Formula 28",
+    "type": "ultimate",
+    "canon_basis": "Amaterasu: Formula 28 (Hades' soul)",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 220,
+    "range_blocks": 20,
+    "max_targets": 8,
+    "effect": "Traces three Amaterasu seals around a target point; after 1.2s they fire a spherical shockwave of radius 6.",
+    "status_effects": [
+      "slowness II 3s",
+      "weakness II 3s"
+    ],
+    "counter": "Leaving the seals during the 1.2s trace; Anti-Magic breaks the seals.",
+    "worst_case_cost": "1 area hit radius 6, 8 targets."
+  }
+}

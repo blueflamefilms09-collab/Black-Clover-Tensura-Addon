@@ -1,0 +1,121 @@
+{
+  "boss": "lira",
+  "tier": "high",
+  "signature": {
+    "item": "anime_multiverse:lira_unfinished_canvas",
+    "chance": 1.0,
+    "min": 1,
+    "max": 1,
+    "boon": [
+      {
+        "effect": "minecraft:haste",
+        "seconds": 900,
+        "amplifier": 0
+      }
+    ]
+  },
+  "extras": [
+    {
+      "item": "anime_multiverse:painted_canvas_scrap",
+      "chance": 1.0,
+      "min": 2,
+      "max": 5
+    },
+    {
+      "item": "anime_multiverse:living_pigment",
+      "chance": 0.8,
+      "min": 1,
+      "max": 3
+    },
+    {
+      "item": "anime_multiverse:scribble_ink_vial",
+      "chance": 0.7,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:magic_stone",
+      "chance": 0.6,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vouivre_shout_scroll",
+      "chance": 0.45,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:painted_decoy_sketch",
+      "chance": 0.4,
+      "min": 1,
+      "max": 2
+    },
+    {
+      "item": "anime_multiverse:hungry_wolf_ration",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:souterrain_giant_gauntlet",
+      "chance": 0.15,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:scribble_quill",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:vouivre_wing_cape",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lindworm_brush",
+      "chance": 0.05,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lira_grimoire_page_four_headed_lindworm",
+      "chance": 0.1,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lira_grimoire",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lira_cheek_tattoo",
+      "chance": 0.3,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lira_memory_fragment",
+      "chance": 0.2,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lira_living_painting_frame",
+      "chance": 0.12,
+      "min": 1,
+      "max": 1
+    },
+    {
+      "item": "anime_multiverse:lira_beautiful_masterpiece",
+      "chance": 0.02,
+      "min": 1,
+      "max": 1
+    }
+  ]
+}

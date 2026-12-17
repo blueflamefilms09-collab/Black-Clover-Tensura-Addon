@@ -1,0 +1,5 @@
+{
+  "title": "Unlimited Gacha: two stages",
+  "text": "The Unlimited Gacha comes in two stages, like the anime. As a Unique it is the Gift in its first, clumsy form: every roll costs double, the best you can draw is single S (anything higher turns into Error), you can command only two followers and they are weaker, and you can roll 30 times a day. Every roll also trains the Gift. Master the Unique (and have enough EP, the same rule as every other Unique) and it evolves into the Ultimate, Unlimited Gacha Unbound: the whole rarity ladder from Error to Genesis opens (mana density still limits each place), a ten-roll costs only three rolls' price, you can roll 200 times a day, up to six followers answer you (two of the highest ranks) and they fight stronger. Open the Collection and the action bar names your stage. Operators can use /skilltest grant and /skilltest mastery to test both stages. Server settings: gachaStages (false = the old single stage), gachaUniqueCeiling, gachaUniqueCostMult, gachaMasteryPerRoll.",
+  "order": 48
+}

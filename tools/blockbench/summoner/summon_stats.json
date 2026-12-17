@@ -1,0 +1,122 @@
+[
+ {
+  "id": "hayate",
+  "bones": 10,
+  "cubes": 72,
+  "quads": 432,
+  "density": 3.0,
+  "top_px": 31.0,
+  "height_blocks": 1.94,
+  "lit_texels": 244
+ },
+ {
+  "id": "cerorin",
+  "bones": 14,
+  "cubes": 78,
+  "quads": 468,
+  "density": 3.0,
+  "top_px": 36.0,
+  "height_blocks": 2.25,
+  "lit_texels": 90
+ },
+ {
+  "id": "rocanel",
+  "bones": 11,
+  "cubes": 44,
+  "quads": 264,
+  "density": 3.0,
+  "top_px": 39.0,
+  "height_blocks": 2.44,
+  "lit_texels": 8
+ },
+ {
+  "id": "mira",
+  "bones": 12,
+  "cubes": 47,
+  "quads": 282,
+  "density": 3.0,
+  "top_px": 49.9,
+  "height_blocks": 3.12,
+  "lit_texels": 24
+ },
+ {
+  "id": "hatch",
+  "bones": 17,
+  "cubes": 47,
+  "quads": 282,
+  "density": 3.0,
+  "top_px": 50.0,
+  "height_blocks": 3.12,
+  "lit_texels": 0
+ },
+ {
+  "id": "tsubame",
+  "bones": 10,
+  "cubes": 39,
+  "quads": 234,
+  "density": 3.0,
+  "top_px": 20.0,
+  "height_blocks": 1.25,
+  "lit_texels": 0
+ },
+ {
+  "id": "solarin",
+  "bones": 7,
+  "cubes": 24,
+  "quads": 144,
+  "density": 3.0,
+  "top_px": 30.0,
+  "height_blocks": 1.88,
+  "lit_texels": 0
+ },
+ {
+  "id": "genbu",
+  "bones": 11,
+  "cubes": 36,
+  "quads": 216,
+  "density": 2.5,
+  "top_px": 26.0,
+  "height_blocks": 1.62,
+  "lit_texels": 7072
+ },
+ {
+  "id": "ellie",
+  "bones": 9,
+  "cubes": 70,
+  "quads": 420,
+  "density": 3.0,
+  "top_px": 31.0,
+  "height_blocks": 1.94,
+  "lit_texels": 63
+ },
+ {
+  "id": "okiyosan",
+  "bones": 9,
+  "cubes": 46,
+  "quads": 276,
+  "density": 3.0,
+  "top_px": 34.0,
+  "height_blocks": 2.12,
+  "lit_texels": 644
+ },
+ {
+  "id": "dradra",
+  "bones": 16,
+  "cubes": 102,
+  "quads": 612,
+  "density": 2.5,
+  "top_px": 56.0,
+  "height_blocks": 3.5,
+  "lit_texels": 908
+ },
+ {
+  "id": "merus",
+  "bones": 13,
+  "cubes": 73,
+  "quads": 438,
+  "density": 3.0,
+  "top_px": 48.0,
+  "height_blocks": 3.0,
+  "lit_texels": 2264
+ }
+]

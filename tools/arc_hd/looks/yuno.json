@@ -1,0 +1,20 @@
+{
+ "id": "yuno",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/yuno.py",
+ "look": {
+  "skin": "yuno",
+  "slim": true,
+  "scale": 1.0667,
+  "hair": "anime_bangs_long",
+  "hair_color": "#1a1a24",
+  "extras": [
+   {
+    "model": "pmx_yuno",
+    "texture": "pmx_yuno",
+    "glow": true
+   }
+  ]
+ }
+}
