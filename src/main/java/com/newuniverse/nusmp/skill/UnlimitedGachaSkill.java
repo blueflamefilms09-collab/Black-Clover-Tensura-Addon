@@ -16,8 +16,8 @@ public class UnlimitedGachaSkill extends NUSkill {
     static final SkillText ULTIMATE_TEXT = SkillText.of("unlimited_gacha_ultimate", "Unlimited Gacha, Unbound",
             "Ultimate. The Gift unbound: the whole rarity ladder from Error to Genesis is open, a ten-roll costs only three rolls' price, up to six followers answer you (two of the highest ranks) and they fight stronger. "
                     + "Mana density still decides how high a place can give.");
-    private static final String[] IDS = {"roll", "summon", "collection", "recall", "roll10"};
-    private static final String[] NAMES = {"Roll x1", "Summon", "Collection", "Recall", "Roll x10"};
+    private static final String[] IDS = {"roll", "roll10", "summon", "collection", "recall"};   // 6.66.0 (owner): rolls first, then summon, collection, recall
+    private static final String[] NAMES = {"Roll x1", "Roll x10", "Summon", "Collection", "Recall"};
 
     private final String modePrefix;
 
@@ -40,6 +40,6 @@ public class UnlimitedGachaSkill extends NUSkill {
 
     @Override
     public void onPressed(ManasSkillInstance i, LivingEntity e, int key, int mode) {
-        if (e instanceof ServerPlayer p && p.isAlive()) GachaService.press(p, Math.floorMod(mode, IDS.length));
+        if (e instanceof ServerPlayer p && p.isAlive()) GachaService.press(p, switch (IDS[Math.floorMod(mode, IDS.length)]) { case "roll" -> 0; case "summon" -> 1; case "collection" -> 2; case "roll10" -> 4; default -> 3; });   // GachaService keeps its own numbering
     }
 }

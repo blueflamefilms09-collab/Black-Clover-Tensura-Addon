@@ -16,7 +16,7 @@ public final class GachaStarConfig {
         REDUCED = b.comment("Reduced motion for the star animation: a short fade, no orbit, no spinning parts.")
                 .translation("anime_multiverse.configuration.gachaStarReduced").define("gachaStarReduced", false);
         THIRD_PERSON = b.comment("Switch to the third-person camera while the star animation runs (your own body swings its arm to press the star), then back to the view you had. Off = stay in your view.")
-                .define("gachaThirdPerson", true);
+                .define("gachaThirdPerson", false);
         RESULT_MENU = b.comment("Open the full Gacha menu after a roll made from the skill key. Off (default) = the result appears as a small strip of cards on the HUD and the menu opens only from the Collection mode.")
                 .define("gachaResultMenu", false);
         b.pop();
@@ -26,7 +26,7 @@ public final class GachaStarConfig {
     private GachaStarConfig() {}
 
     public static boolean animation() { try { return ANIMATION.get(); } catch (IllegalStateException notLoaded) { return true; } }
-    public static boolean thirdPerson() { try { return THIRD_PERSON.get(); } catch (IllegalStateException notLoaded) { return true; } }
+    public static boolean thirdPerson() { try { return THIRD_PERSON.get(); } catch (IllegalStateException notLoaded) { return false; } }
     public static boolean resultMenu() { try { return RESULT_MENU.get(); } catch (IllegalStateException notLoaded) { return false; } }
     public static boolean reduced() { try { return REDUCED.get(); } catch (IllegalStateException notLoaded) { return false; } }
 }

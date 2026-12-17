@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.66.0: Unlimited Gacha mode order, first-person roll animation
+
+- CHANGED (owner): the Unlimited Gacha wheel is now Roll x1, Roll x10, Summon, Collection, Recall (was Roll x1, Summon, Collection, Recall, Roll x10). Same actions; a mode you had selected may land on a different one once.
+- CHANGED (owner): the star roll animation stays in first person by default (the third-person switch is off by default). A player whose client config already saved `gachaThirdPerson = true` must set it to false once in the Gacha client settings.
+- NOT DONE: I could not tell which "original summon" you meant beyond the camera and the mode order; tell me if something else about summoning should go back.
+
 ## 6.65.2: top-rarity luck in whole percentages
 
 - CHANGED (owner): when a roll lands above your density's cap it now survives with 10% (density 1), 25%, 40%, 55%, 70% (density 5) and 80% (density 6) instead of tenths of a percent. Density 6 has no cap, so its 80% only matters once a tier above EX exists. How OFTEN a roll lands on a high rarity (the base rates) is unchanged; say if you want those moved too.
