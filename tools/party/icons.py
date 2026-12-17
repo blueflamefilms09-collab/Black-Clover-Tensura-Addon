@@ -74,25 +74,112 @@ def emblem(d, key, c):
 
 def _mix(a, b, t): t = max(0.0, min(1.0, t)); return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
 
-def _sprite(key, col, scale, tier=0):
-    """The emblem as crisp pixel art: drawn large, reduced to 32 px, colours posterised, alpha made hard, one dark outline pixel around it."""
+GOLD, GOLD_D = (255, 214, 90, 255), (178, 128, 30, 255)
+
+def comp(name, col):
+    """One drawable part on its own 256 canvas. Hero emblems reuse emblem(); the rest are drawn here."""
+    im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); W = (255, 255, 255, 255); K = (25, 20, 35, 255)
+    if name in ("krena", "dogora", "cecile", "keel", "sophie", "formar", "merle", "luke", "rosalina", "igunomas", "shia"): emblem(d, name, col); return im
+    if name == "burst":
+        for a in range(0, 360, 20):
+            r = math.radians(a); R = 124 if a % 40 == 0 else 86
+            d.polygon([(128, 128), (128 + R * math.cos(r - 0.09), 128 + R * math.sin(r - 0.09)), (128 + R * math.cos(r + 0.09), 128 + R * math.sin(r + 0.09))], fill=shade(col, 1.5) + (255,))
+    elif name == "flame":
+        d.polygon([(128, 10), (196, 110), (206, 170), (170, 236), (86, 236), (50, 170), (60, 110), (96, 70)], fill=(214, 60, 20, 255))
+        d.polygon([(128, 60), (180, 140), (184, 190), (150, 232), (106, 232), (72, 190), (80, 140)], fill=(255, 150, 30, 255))
+        d.polygon([(128, 120), (162, 170), (150, 226), (106, 226), (94, 170)], fill=(255, 232, 120, 255))
+    elif name == "halo": d.ellipse([20, 20, 236, 236], outline=GOLD, width=18); d.ellipse([34, 34, 222, 222], outline=GOLD_D, width=6)
+    elif name == "wings":
+        for sg in (-1, 1):
+            for k in range(5):
+                a = math.radians(-62 + k * 26); L = 118 + k * 4
+                d.polygon([(128 + sg * 12, 150), (128 + sg * (12 + L * math.cos(a)), 150 + L * math.sin(a)), (128 + sg * (12 + (L - 14) * math.cos(a + 0.34)), 150 + (L - 14) * math.sin(a + 0.34))], fill=(255, 244, 200, 255) if k % 2 == 0 else (230, 200, 120, 255), outline=(120, 90, 40, 255))
+    elif name == "crown":
+        d.polygon([(40, 180), (40, 90), (88, 130), (128, 60), (168, 130), (216, 90), (216, 180)], fill=GOLD, outline=GOLD_D); d.rectangle([40, 180, 216, 210], fill=GOLD_D)
+        for x, c in ((88, (230, 60, 60, 255)), (128, (80, 160, 255, 255)), (168, (230, 60, 60, 255))): d.ellipse([x - 12, 186, x + 12, 206], fill=c)
+    elif name == "dragon":      # a dragon's face from the front: horns, slanted eyes, a wide snout
+        d.polygon([(60, 90), (28, 14), (96, 64)], fill=(244, 236, 206, 255), outline=(120, 100, 70, 255)); d.polygon([(196, 90), (228, 14), (160, 64)], fill=(244, 236, 206, 255), outline=(120, 100, 70, 255))
+        d.polygon([(128, 40), (200, 80), (216, 150), (176, 222), (80, 222), (40, 150), (56, 80)], fill=(60, 110, 200, 255), outline=(20, 40, 90, 255)); d.polygon([(128, 50), (176, 90), (128, 120), (80, 90)], fill=(90, 150, 230, 255))
+        d.polygon([(66, 112), (112, 124), (100, 146), (58, 132)], fill=(255, 220, 60, 255), outline=K); d.polygon([(190, 112), (144, 124), (156, 146), (198, 132)], fill=(255, 220, 60, 255), outline=K)
+        d.ellipse([78, 150, 178, 226], fill=(120, 170, 235, 255), outline=(20, 40, 90, 255), width=4); d.ellipse([100, 176, 116, 192], fill=K); d.ellipse([140, 176, 156, 192], fill=K)
+        for x in (96, 124, 150): d.polygon([(x, 214), (x + 10, 214), (x + 5, 232)], fill=W)
+    elif name == "ghost":
+        d.pieslice([46, 30, 210, 190], 180, 360, fill=(190, 255, 220, 255)); d.rectangle([46, 110, 210, 200], fill=(190, 255, 220, 255))
+        for i in range(4): d.polygon([(46 + i * 41, 200), (66 + i * 41, 236), (87 + i * 41, 200)], fill=(190, 255, 220, 255))
+        d.ellipse([84, 92, 118, 138], fill=K); d.ellipse([138, 92, 172, 138], fill=K); d.ellipse([100, 150, 156, 178], fill=K)
+    elif name == "seal":
+        d.rectangle([76, 20, 180, 236], fill=(240, 226, 170, 255), outline=(120, 80, 30, 255), width=6); d.rectangle([92, 40, 164, 64], fill=(200, 40, 40, 255))
+        d.line([(100, 90), (156, 90), (100, 140), (156, 140), (100, 190), (156, 190)], fill=(200, 40, 40, 255), width=10)
+    elif name == "yinyang":
+        d.ellipse([10, 10, 246, 246], fill=W, outline=K, width=10); d.pieslice([10, 10, 246, 246], 270, 90, fill=K)
+        d.ellipse([69, 10, 187, 128], fill=W); d.ellipse([69, 128, 187, 246], fill=K); d.ellipse([112, 52, 144, 84], fill=K); d.ellipse([112, 172, 144, 204], fill=W)
+    elif name == "chain":
+        for i in range(4): d.rounded_rectangle([20 + i * 56, 98 + (i % 2) * 20, 92 + i * 56, 148 + (i % 2) * 20], 22, outline=(190, 196, 206, 255), width=12)
+    elif name == "slash":       # a crescent of light cut through the air
+        d.arc([-20, 30, 276, 330], 208, 332, fill=(240, 250, 255, 255), width=46); d.arc([0, 50, 256, 330], 214, 326, fill=(150, 215, 255, 255), width=16)
+        d.polygon([(18, 120), (40, 84), (56, 106)], fill=(240, 250, 255, 255)); d.polygon([(238, 120), (216, 84), (200, 106)], fill=(240, 250, 255, 255))
+    elif name == "fish":
+        d.ellipse([40, 80, 190, 176], fill=(60, 150, 210, 255), outline=(20, 70, 120, 255), width=5); d.polygon([(180, 128), (240, 76), (240, 180)], fill=(40, 110, 180, 255))
+        d.ellipse([70, 108, 90, 128], fill=W); d.ellipse([76, 112, 86, 124], fill=K); d.polygon([(100, 80), (140, 40), (150, 84)], fill=(40, 110, 180, 255))
+    elif name == "eagle":
+        d.polygon([(128, 90), (20, 60), (60, 120), (30, 170), (128, 140)], fill=(150, 100, 50, 255), outline=(70, 40, 20, 255)); d.polygon([(128, 90), (236, 60), (196, 120), (226, 170), (128, 140)], fill=(150, 100, 50, 255), outline=(70, 40, 20, 255))
+        d.ellipse([100, 70, 156, 140], fill=(240, 240, 240, 255)); d.polygon([(128, 98), (150, 112), (128, 124)], fill=GOLD)
+    elif name == "beam":
+        d.rectangle([0, 104, 256, 152], fill=(120, 230, 255, 255)); d.rectangle([0, 118, 256, 138], fill=W)
+    elif name == "mountain":
+        d.polygon([(0, 230), (70, 90), (130, 190), (176, 120), (256, 230)], fill=(110, 94, 80, 255), outline=(50, 40, 34, 255)); d.polygon([(70, 90), (50, 130), (92, 130)], fill=W)
+    elif name == "shield":
+        d.polygon([(128, 20), (214, 50), (204, 150), (128, 236), (52, 150), (42, 50)], fill=shade(col, 0.8) + (255,), outline=(40, 40, 50, 255)); d.polygon([(128, 40), (192, 62), (184, 144), (128, 210)], fill=shade(col, 1.3) + (255,))
+    elif name == "elements":
+        for (x, y), c in zip(((70, 70), (186, 70), (70, 186), (186, 186)), ((240, 90, 30, 255), (130, 220, 255, 255), (250, 230, 60, 255), (255, 255, 255, 255))):
+            d.ellipse([x - 44, y - 44, x + 44, y + 44], fill=c, outline=K, width=5); d.ellipse([x - 20, y - 24, x + 4, y - 6], fill=(255, 255, 255, 150))
+    elif name == "swirl":
+        for k in range(3):
+            d.arc([30 + k * 20, 30 + k * 20, 226 - k * 20, 226 - k * 20], 20 + k * 60, 290 + k * 60, fill=(180, 80, 255, 255), width=14)
+    elif name == "wave":
+        for k in range(3): d.arc([-20, 150 + k * 28, 276, 290 + k * 6], 195, 345, fill=(150, 225, 255, 255), width=12)
+    elif name == "note2":
+        emblem(d, "rosalina", col)
+    return im
+
+# skill -> parts (back to front): (component, cx, cy, size) on the 256 canvas, size = the part's width as a share of the canvas
+PLAN = {
+ "limit_break": [("burst", 128, 128, 1.0), ("krena", 128, 134, 0.9)], "sword_saint": [("halo", 128, 120, 0.92), ("krena", 128, 130, 0.92)],
+ "heavenly_rider_emperor": [("wings", 128, 120, 1.0), ("dragon", 128, 100, 0.8), ("krena", 150, 160, 0.6)],
+ "full_might": [("burst", 128, 128, 1.0), ("dogora", 128, 132, 0.9)], "berserk_axe": [("flame", 120, 136, 0.9), ("dogora", 132, 126, 0.92)],
+ "annihilation_emperor": [("burst", 128, 128, 1.0), ("flame", 128, 150, 0.9), ("dogora", 128, 120, 0.88), ("crown", 128, 46, 0.34)],
+ "small_meteor": [("cecile", 128, 128, 1.0)], "great_mage": [("elements", 128, 128, 0.78), ("cecile", 128, 128, 0.58)],
+ "magic_emperor": [("halo", 128, 128, 1.0), ("cecile", 128, 128, 0.98), ("crown", 128, 38, 0.30)],
+ "drops_of_god": [("keel", 128, 128, 1.0)], "saint": [("shield", 128, 132, 0.92), ("keel", 128, 126, 0.66)],
+ "holy_emperor": [("wings", 128, 120, 1.0), ("keel", 128, 132, 0.78), ("halo", 128, 68, 0.36)],
+ "great_spirit_manifestation": [("ghost", 128, 128, 0.9)], "spirit_caller": [("ghost", 170, 140, 0.56), ("sophie", 100, 134, 0.7)],
+ "spirit_master": [("halo", 128, 128, 0.98), ("ghost", 128, 134, 0.7), ("elements", 128, 128, 0.98)],
+ "arrow_of_light": [("beam", 128, 128, 1.0), ("formar", 128, 128, 0.96)], "eagle_bow": [("eagle", 128, 90, 0.7), ("formar", 128, 150, 0.8)],
+ "bow_emperor": [("burst", 128, 128, 1.0), ("formar", 128, 136, 0.96), ("crown", 128, 40, 0.3)],
+ "combine": [("chain", 128, 190, 1.0), ("merle", 128, 120, 0.82)], "golem_pilot": [("shield", 128, 130, 0.9), ("merle", 128, 126, 0.66)],
+ "magic_rock_emperor": [("mountain", 128, 190, 1.0), ("beam", 128, 140, 1.0), ("merle", 128, 112, 0.7)],
+ "hell_of_hunger": [("swirl", 128, 128, 1.0), ("luke", 128, 128, 0.7)], "curse_spirit_user": [("seal", 100, 128, 0.68), ("luke", 150, 132, 0.62)],
+ "onmyoji": [("yinyang", 128, 128, 0.98), ("luke", 128, 128, 0.62), ("crown", 128, 32, 0.28)],
+ "mermaid_songstress": [("wave", 128, 150, 1.0), ("rosalina", 128, 110, 0.78)], "song_princess": [("wave", 128, 160, 0.9), ("rosalina", 128, 116, 0.74), ("crown", 128, 36, 0.3)],
+ "song_emperor": [("wings", 128, 120, 1.0), ("rosalina", 128, 130, 0.78), ("halo", 128, 124, 0.7)],
+ "overlords_fierce_slash": [("wave", 128, 170, 0.9), ("slash", 128, 120, 1.0)], "fish_world_king": [("fish", 128, 190, 0.5), ("igunomas", 128, 118, 0.84), ("crown", 128, 34, 0.3)],
+ "beast_god_fist": [("burst", 128, 128, 1.0), ("shia", 128, 130, 0.92), ("merle", 128, 136, 0.34)],
+}
+
+def _sprite(plan, col, scale=1.0):
+    """The parts, drawn large, put together on a 256 canvas, reduced to 32 px with hard alpha, a few colours and a dark outline."""
     from PIL import ImageOps
-    em = Image.new("RGBA", (S, S), (0, 0, 0, 0)); emblem(ImageDraw.Draw(em), key, col)
-    if tier >= 1:       # the Unique: a second, mirrored copy crossed behind it; the Ultimate: great feathered wings and a golden halo as well
-        back = Image.new("RGBA", (S, S), (0, 0, 0, 0)); bd = ImageDraw.Draw(back)
-        if tier == 2:
-            for sg in (-1, 1):
-                for k in range(5):
-                    a = math.radians(-58 + k * 24); L = 86 + k * 8
-                    bd.polygon([(128 + sg * 10, 150), (128 + sg * (10 + L * math.cos(a) * 1.0), 150 + L * math.sin(a) * 1.0 - 6), (128 + sg * (10 + (L - 10) * math.cos(a + 0.3)), 150 + (L - 10) * math.sin(a + 0.3))], fill=(255, 226, 140, 255) if k % 2 == 0 else (205, 150, 50, 255), outline=(110, 70, 10, 255))
-        from PIL import ImageOps
-        mir = ImageOps.mirror(em); dark = Image.new("RGBA", (S, S), (0, 0, 0, 0)); dark.paste(tuple(int(v * 0.62) for v in col) + (255,), mask=mir.getchannel("A"))
-        back.alpha_composite(dark, (-14, 6)) if tier == 1 else back.alpha_composite(dark, (-6, 4))
-        back.alpha_composite(em); em = back
-    n = max(8, round(32 * scale)); small = em.resize((n, n), Image.BOX)
-    rgb = ImageOps.posterize(small.convert("RGB"), 4); a = small.getchannel("A").point(lambda v: 255 if v > 110 else 0)
+    big = Image.new("RGBA", (S, S), (0, 0, 0, 0))
+    for name, cx, cy, size in plan:
+        part = comp(name, col); box = part.getbbox()
+        if not box: continue
+        part = part.crop(box); k = size * S / max(part.size)
+        part = part.resize((max(1, round(part.width * k)), max(1, round(part.height * k))), Image.LANCZOS)
+        big.alpha_composite(part, (round(cx - part.width / 2), round(cy - part.height / 2)))
+    n = max(8, round(32 * scale)); small = big.resize((n, n), Image.BOX)
+    rgb = ImageOps.posterize(small.convert("RGB"), 4); a = small.getchannel("A").point(lambda v: 255 if v > 100 else 0)
     spr = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); off = (32 - n) // 2
-    layer = Image.new("RGBA", (n, n)); layer.paste(rgb, (0, 0)); layer.putalpha(a); spr.alpha_composite(layer, (off, off + (1 if scale < 1 else 0)))
+    layer = Image.new("RGBA", (n, n)); layer.paste(rgb, (0, 0)); layer.putalpha(a); spr.alpha_composite(layer, (off, off))
     px = spr.load(); out = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); op = out.load(); k = shade(col, 0.18)
     for y in range(32):
         for x in range(32):
@@ -103,42 +190,23 @@ def _sprite(key, col, scale, tier=0):
 def make(H, tex):
     for key, name, col, glyph, sk in H:
         for sid, disp, tier, cls, desc, moves in sk:
-            px = Image.new("RGB", (32, 32)); P = px.load(); cy = 13 if tier == 2 else 14
-            lo_c, hi_c = shade(col, 1.9), shade(col, 0.4)
+            px = Image.new("RGB", (32, 32)); P = px.load(); cy = 14
             for y in range(32):
                 for x in range(32):
                     dx, dy = x - 15.5, y - cy; r = math.hypot(dx, dy)
                     if tier == 0: c = _mix(shade(col, 0.55), shade(col, 0.12), r / 20)
                     elif tier == 1: c = _mix(shade(col, 0.95), shade(col, 0.10), r / 16)
-                    else:
-                        c = _mix((58, 20, 88), (18, 8, 42), r / 19); ray = math.cos(8 * math.atan2(dy, dx))
-                        if r < 12.5: c = _mix(shade(col, 0.9), shade(col, 0.25), r / 12.5)
-                        elif r < 13.5: c = (168, 92, 16)
-                        elif r < 17 and ray > .75 + (r - 12) * .06: c = _mix((255, 210, 90), (138, 63, 168), (r - 12) / 5)
+                    else: c = _mix((58, 20, 88), (18, 8, 42), r / 19)
                     P[x, y] = tuple(int(v) for v in c)
-            im = px.convert("RGBA"); sp = _sprite(key, col, 0.72 if tier == 0 else 0.9 if tier == 1 else 0.98, tier)
-            if tier == 2:   # a gold glow around the emblem
-                g = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); gp = g.load(); sl = sp.load()
-                for y in range(32):
-                    for x in range(32):
-                        if not sl[x, y][3] and any(0 <= x + dx < 32 and 0 <= y + dy < 32 and sl[x + dx, y + dy][3] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)): gp[x, y] = (255, 226, 130, 120)
-                im.alpha_composite(g)
+            im = px.convert("RGBA"); sp = _sprite(PLAN[sid], col, 0.9 if tier == 0 else 0.96)
             im.alpha_composite(sp); P = im.load()
-            if tier >= 1:    # sparks that rise (like the Summoner's pages)
-                for x, y in ((4, 7), (27, 11), (6, 20), (25, 5)): P[x, y] = (255, 246, 200, 255)
-            if tier == 2:    # a crown over the emblem
-                for x in range(12, 20): P[x, 3] = (255, 214, 90, 255)
-                for x, y in ((12, 2), (15, 1), (16, 1), (19, 2)): P[x, y] = (255, 232, 140, 255)
-                P[15, 2] = P[16, 2] = (255, 90, 90, 255)
-            lo, hi, dk = [(("d8dde6", "7c8696", "232830")), (shade(col, 1.9), shade(col, 0.9), shade(col, 0.25)), (("ffe9a0", "d98b1e", "4a2408"))][tier]
-            lo = tuple(min(255, int(v)) for v in lo) if not isinstance(lo, str) else lo
-            def hx(v): return v if not isinstance(v, str) else tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
-            lo, hi, dk = hx(lo), hx(hi), hx(dk)
+            if tier >= 1:
+                for x, y in ((4, 7), (27, 11), (6, 24), (26, 5)): P[x, y] = (255, 246, 200, 255)
+            lo, hi, dk = [((216, 221, 230), (124, 134, 150), (35, 40, 48)), (shade(col, 1.9), shade(col, 0.9), shade(col, 0.25)), ((255, 233, 160), (217, 139, 30), (74, 36, 8))][tier]
+            lo, hi, dk = tuple(min(255, int(v)) for v in lo), tuple(int(v) for v in hi), tuple(int(v) for v in dk)
             for i in range(32):
                 for q in ((i, 0), (0, i), (i, 31), (31, i)): P[q] = dk + (255,)
             for i in range(1, 31):
                 P[i, 1] = P[1, i] = lo + (255,); P[i, 30] = P[30, i] = hi + (255,)
-            if tier == 1:
-                for q in ((2, 2), (29, 2), (2, 29), (29, 29)): P[q] = (255, 244, 190, 255)
             for xy in [(0, 0), (31, 0), (0, 31), (31, 31)]: im.putpixel(xy, (0, 0, 0, 0))
             im.save(os.path.join(tex, sid + ".png"))
