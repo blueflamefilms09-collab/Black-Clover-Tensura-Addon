@@ -20,6 +20,7 @@ public final class GachaPoolRules {
         if (!namespace.equals("minecraft") && !namespace.equals("tensura") && !namespace.equals("anime_multiverse")) return true;
         for (String bad : new String[]{"devil_contract", "spirit_orb", "grimoire", "skill_book", "skill_scroll", "skill", "djinn", "command_block", "debug", "structure_", "test_", "spawn_egg"})
             if (path.contains(bad)) return true;
+        if (path.endsWith("_key") || path.contains("_key_") || path.equals("magic_key")) return true;   // 6.77.0 (owner): keys a magic makes for its caster (Key Magic) and access keys are never rolled
         return path.equals("barrier") || path.equals("bedrock") || path.equals("jigsaw") || path.equals("light") || path.equals("spawner") || path.equals("end_portal_frame") || path.equals("air");
     }
 

@@ -24,7 +24,7 @@ public final class NUConfig {
     public static final ModConfigSpec.IntValue WAVE_LASH_COOLDOWN;
     public static final ModConfigSpec.BooleanValue ADEPT_ENABLED;
     public static final ModConfigSpec.DoubleValue ADEPT_COST_SCALE, ADEPT_DAMAGE_SCALE, ADEPT_DRAIN;
-    public static final ModConfigSpec.BooleanValue FOLLOWER_STATS_V2, FOLLOWER_CASTING, FOLLOWER_TRUST, FOLLOWER_LINES, FOLLOWER_PERKS;
+    public static final ModConfigSpec.BooleanValue FOLLOWER_STATS_V2, FOLLOWER_GEAR, FOLLOWER_CASTING, FOLLOWER_TRUST, FOLLOWER_LINES, FOLLOWER_PERKS;
     /** Follower kits (skill/kit, docs/gacha/follower_kits.md): the kill switch and the server scales of every custom follower skill. */
     public static final ModConfigSpec.BooleanValue KIT_ENABLED;
     public static final ModConfigSpec.DoubleValue KIT_COST_SCALE, KIT_DAMAGE_SCALE, KIT_DRAIN, KIT_BASE_DAMAGE;
@@ -149,6 +149,7 @@ public final class NUConfig {
         ADEPT_DAMAGE_SCALE = b.comment("Multiplier on the damage of the Adept's actives.").defineInRange("adeptDamageScale", 1.0, 0.0, 100.0);
         ADEPT_DRAIN = b.comment("Multiplier on the magicules Tidecaller's Dominion drains each second while its toggle is on (12 a second at 1.0). 0 = no drain. The toggle switches itself off when you run dry.").defineInRange("adeptDrain", 1.0, 0.0, 100.0);
         FOLLOWER_STATS_V2 = b.comment("Gacha followers get Tensura-sized stats by rank: the card's full EP (not clamped to yours), health up to 1024, armour, and a rank set of Tensura resistance / nullification skills. false = the old small stats.").define("followerStatsV2", true);
+        FOLLOWER_GEAR = b.comment("Gacha followers are summoned wearing armour and holding a weapon, all engraved with Tensura engravings (6.77.0). false = bare hands like before.").define("followerGear", true);
         FOLLOWER_CASTING = b.comment("The Wavecaller Adept follower casts its skills in fights. false = it only strikes and shoots as before.").define("followerCasting", true);
         FOLLOWER_TRUST = b.comment("Followers earn trust (gifts, high fives, fighting beside you) and gift skill copies at trust levels. false = no trust is earned and nothing is gifted.").define("followerTrust", true);
         FOLLOWER_LINES = b.comment("Card followers say a line in chat when summoned and when they fall. false = silent as before.").define("followerLines", true);

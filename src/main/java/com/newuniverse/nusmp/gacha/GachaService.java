@@ -116,6 +116,7 @@ public final class GachaService {
             case 0 -> onReq(p, p.isShiftKeyDown() ? GachaNet.ROLL10 : GachaNet.ROLL, 0);
             case 1 -> { GachaState s = st(p); GachaCards.Card c = GachaCards.ALL.get(s.selected()); onReq(p, s.active(c.id()) ? GachaNet.RECALL : GachaNet.SUMMON, s.selected()); }
             case 2 -> onReq(p, GachaNet.OPEN, 0);
+            case 5 -> toggleSense(p);                                                   // 6.77.0 (owner): Mana Sense is a mode of Unlimited Gacha, not a separate skill
             case 4 -> onReq(p, GachaNet.ROLL10, 0);                                   // 6.40.0: its own mode, so the choice of one or ten is on the mode wheel
             default -> onReq(p, GachaNet.RECALL, 255);
         }
@@ -194,8 +195,9 @@ public final class GachaService {
         }
         if (r == GachaRules.Rarity.EX) { s.addShards(5000); give(p, new ItemStack(Items.NETHER_STAR, 3)); return new GachaNet.Result(ord, -1, 3, "Genesis Draw: 3 Nether Stars, 5000 Fate Shards"); }
         ItemStack st = itemFor(p, r);
+        String shown = st.getCount() + "x " + st.getHoverName().getString();      // 6.77.0 (owner: "0 times air"): read the name BEFORE give(), the inventory empties the stack it takes
         give(p, st);
-        return new GachaNet.Result(ord, -1, 3, st.getCount() + "x " + st.getHoverName().getString());
+        return new GachaNet.Result(ord, -1, 3, shown);
     }
 
     private static void give(ServerPlayer p, ItemStack st) { if (!p.getInventory().add(st)) p.drop(st, false); }
@@ -292,16 +294,28 @@ public final class GachaService {
         if (o != null) { o.displayClientMessage(Component.literal(c.name() + " fell and is recovering (" + wait / 1200 + " min).").withStyle(ChatFormatting.GRAY), false); sendView(o, false); }
     }
 
-    /** 6.70.0 (owner): Mana Sense. Every 5 s a holder lacking the skill gets it; while it is toggled on, every 3 s the action bar shows the density. One skill lookup per holder per second. */
+    /** 6.77.0 (owner): Mana Sense folded into Unlimited Gacha: a mode that switches the density read-out on or off (meta "sense"). */
+    static void toggleSense(ServerPlayer p) {
+        if (!has(p)) return;
+        boolean on = st(p).meta("sense") == 0L;
+        st(p).setMeta("sense", on ? 1L : 0L);
+        p.displayClientMessage(Component.literal(on ? "Mana Sense on: the action bar shows the mana density." : "Mana Sense off.").withStyle(ChatFormatting.AQUA), true);
+    }
+
+    /** Once a second per holder: (1) the old separate Mana Sense skill (6.70.0) is taken back and its toggle moves into the Gacha's own switch, (2) a login clears a stale Open Density switch (owner: density read 6 / 6 on
+     *  spawn), (3) while Mana Sense is on, every 3 s the action bar shows the density. One meta read per holder per second. */
     static void senseTick(ServerPlayer p) {
-        if (p.tickCount % 60 != 0 || !has(p)) return;
+        if (p.tickCount % 20 != 0 || !has(p)) return;
+        if (p.tickCount >= 60 && p.tickCount < 80 && st(p).meta("wide") != 0L) st(p).setMeta("wide", 0L);
         try {
             Skills sk = SkillAPI.getSkillsFrom(p);
-            var id = NUSkills.MANA_SENSE_GACHA.getId();
-            var opt = sk.getSkill(id);
-            if (opt.isEmpty()) { if (p.tickCount % 100 == 0) sk.learnSkill(NUSkills.MANA_SENSE_GACHA.get().createDefaultInstance(), Component.literal("Mana Sense joins your Unlimited Gacha: toggle it to read the mana around you.").withStyle(ChatFormatting.AQUA)); return; }
-            if (opt.get().isToggled()) { int d = density(p); p.displayClientMessage(Component.literal("Mana density " + d + " / 6" + (d >= 6 ? " (richest)" : d <= 1 ? " (thin)" : "")).withStyle(ChatFormatting.AQUA), true); }
+            var old = sk.getSkill(NUSkills.MANA_SENSE_GACHA.getId());
+            if (old.isPresent()) { if (old.get().isToggled()) st(p).setMeta("sense", 1L); sk.forgetSkill(NUSkills.MANA_SENSE_GACHA.getId()); }
         } catch (RuntimeException e) { /* skill system not ready: try again next time */ }
+        if (p.tickCount % 60 == 0 && st(p).meta("sense") != 0L) {
+            int d = density(p);
+            p.displayClientMessage(Component.literal("Mana density " + d + " / 6" + (st(p).meta("wide") != 0L ? " (Open Density)" : d >= 6 ? " (richest)" : d <= 1 ? " (thin)" : "")).withStyle(ChatFormatting.AQUA), true);
+        }
     }
 
     /** Once a second per holder: keeps the flagged followers out in the player's own dimension and within 64 blocks (a missing one comes back beside the owner). */

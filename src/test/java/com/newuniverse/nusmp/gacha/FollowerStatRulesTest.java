@@ -61,4 +61,10 @@ class FollowerStatRulesTest {
         for (String id : FollowerStatRules.ownSkills("tidecaller")) assertTrue(reg.contains("\"" + id + "\""), id);
         assertTrue(FollowerStatRules.ownSkills("void_fletcher").isEmpty());
     }
+
+    @org.junit.jupiter.api.Test
+    void higherTiersHaveMoreEpAndEnergySplitsInHalf() {
+        for (int i = 1; i <= 4; i++) org.junit.jupiter.api.Assertions.assertTrue(FollowerStatRules.epMult(i) > FollowerStatRules.epMult(i - 1));
+        org.junit.jupiter.api.Assertions.assertEquals(21215.0, FollowerStatRules.maxEach(42430.0), 1e-9);
+    }
 }

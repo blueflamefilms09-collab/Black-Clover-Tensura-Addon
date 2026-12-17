@@ -24,6 +24,13 @@ public final class FollowerStatRules {
     /** EP of a card: the full level x 1000 (no clamp to the owner). */
     public static double power(int level) { return Math.max(1, level) * 1000.0; }
 
+    /** 6.77.0 (owner: higher ranks should have far more EP): the multiplier of a tier on the card's EP, SR x1 .. SUR x20. */
+    private static final double[] EP_MULT = {1, 2, 4, 8, 20};
+    public static double epMult(int tier) { return EP_MULT[clampTier(tier)]; }
+
+    /** Tensura's own split: the maximum EP is the maximum magicule plus the maximum aura, half and half (EnergyHelper.setBaseMaxEP). */
+    public static double maxEach(double ep) { return Math.max(1.0, ep) / 2.0; }
+
     public static double hp(double power, int stars) {
         return Math.min(HP_CAP, 50.0 * Math.sqrt(1.0 + power / 1000.0) * (1.0 + 0.1 * stars));
     }

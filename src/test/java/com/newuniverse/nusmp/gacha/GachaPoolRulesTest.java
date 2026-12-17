@@ -8,6 +8,8 @@ class GachaPoolRulesTest {
         for (String p : new String[]{"devil_contract", "spirit_orb", "charter_grimoire_ban", "grimoire_tower", "skill_book_x", "djinn_seal_baal", "command_block"})
             assertTrue(GachaPoolRules.excluded("anime_multiverse", p), p);
         assertTrue(GachaPoolRules.excluded("create", "cogwheel"));
+        assertTrue(GachaPoolRules.excluded("anime_multiverse", "magic_key"));
+        assertTrue(GachaPoolRules.excluded("anime_multiverse", "shadow_key"));
         assertFalse(GachaPoolRules.excluded("minecraft", "diamond"));
         assertFalse(GachaPoolRules.excluded("tensura", "low_quality_magic_ore"));
         assertFalse(GachaPoolRules.excluded("anime_multiverse", "millennium_ring"));

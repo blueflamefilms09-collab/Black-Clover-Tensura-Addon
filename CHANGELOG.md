@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.77.0: Gacha followers: real stats, gear, engravings; roll text; Waxing Moonblade; Mana Sense merged
+
+NEW: `FollowerGear`: every follower is summoned wearing armour and holding a weapon (the seven UR/SUR cards wear their own approved sets; every other card wears a vanilla set of its rank and a sword or bow by role), all engraved with Tensura engravings (the mod's own items through their engraving tables). Setting `followerGear` (default on). Mana Sense is now a sixth mode of Unlimited Gacha (both stages). Summoner summons get a real Tensura EP (health x 1000) with full magicule and aura.
+REPLACED: follower energy: max magicule = max aura = EP / 2 (Tensura's own split), both full, re-applied at tick 5 and 60 (before: magicule 6,670 of 21,215). EP now scales by rank (SR x1, SSR x2, SSSR x4, UR x8, SUR x20). The roll text of an item shows its name and count ("3x Apple"), it read "0x Air" because the inventory empties the stack it takes. The Gacha pool never gives keys (`*_key`, e.g. Magic Key). Waxing and Waning Moonblade are in the weapon renderer list (they were invisible). Open Density is cleared once per login (density read 6 / 6 on spawn), and the read-out says "(Open Density)" when it is on. The old `mana_sense_gacha` skill id stays registered; holders are relieved of it and its toggle moves into the new mode.
+KEPT: all cards, skills, old ids, the follower look layers (no double armour: followers draw their own cube armour).
+COST: 4 armour + 2 hand stacks per summon; one meta read per holder per second.
+TESTS: FollowerStatRulesTest, GachaPoolRulesTest extended (pass locally); CI runs the rest.
+NOT DONE: card art for the cards that show a symbol, grey stars on the super rare card, menu text clipping, custom backgrounds (next release); follower skills mass-fix; custom armour models for the cards that are not UR/SUR; nothing seen in a game.
+
 ## 6.76.2: fix leftover merge markers in the advancement generator
 
 REPLACED: `tools/quests/spec_adv.py` and `tools/quests/lang/qst.lang.json` still had unresolved merge conflict markers from the ART-2 merge in 6.73.0 (the generator could not run). Both sides kept, files parse again. No game file changes (the jar is the same as 6.76.1 apart from the version).

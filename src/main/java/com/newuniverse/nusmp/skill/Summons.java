@@ -133,6 +133,8 @@ final class Summons {
         double scale = SummonRules.scale(card, tier);
         if (scale != 1.0) setBase(mob, Attributes.SCALE, scale);
         mob.setHealth(mob.getMaxHealth());
+        double summonEp = Math.max(1.0, mob.getMaxHealth()) * 1000.0;      // 6.77.0 (owner: same stat bug for the Summoner's summons): Tensura reads a real EP, max magicule = max aura = EP / 2, both full
+        com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(mob, summonEp, summonEp / 2.0, summonEp / 2.0);
 
         long now = level.getGameTime();
         mob.addTag(SummonerSkill.SUMMON_TAG);

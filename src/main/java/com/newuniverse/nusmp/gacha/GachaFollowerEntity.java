@@ -78,16 +78,30 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         setHealth((float) hp);
         setCustomName(net.minecraft.network.chat.Component.literal(c.name()));
         setPersistenceRequired();
-        com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(this, power, power, power * 0.5);    // 6.27.0: Tensura's appraisal reads EP, magicule and aura from the card's power
+        energyEp = v2 ? power * FollowerStatRules.epMult(tier) : power;
+        syncEnergy();    // 6.27.0: Tensura's appraisal reads EP, magicule and aura from the card's power
         if (c.id().equals("moonblade")) {          // 6.21.0: the Dancer holds his two blades (server side; synced to clients as normal equipment)
-            addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()));      // a "fake" item of Tensura's screen: shown, never takeable (no duplicating the pair)
-            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get()));
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()), level().registryAccess()));      // a "fake" item of Tensura's screen: shown, never takeable (no duplicating the pair)
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get()), level().registryAccess()));
             setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
             setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
         }
+        boolean own = c.id().equals("moonblade") || holdsOwnWeapon(c.id());
+        if (com.newuniverse.nusmp.NUConfig.FOLLOWER_GEAR.get()) FollowerGear.equip(this, c, !own);     // 6.77.0: armour and a weapon for every card
         holdGachaWeapon(c.id());                  // ART-2 phase 4: the UR / SUR followers hold their own Blender weapon
         if (v2) KitFollower.learnRank(this, tier);
         KitFollower.learn(this);                                                                  // follower kits: it holds its own skills, passives toggled on (docs/gacha/follower_kits.md)
+    }
+
+    private double energyEp;
+
+    private static boolean holdsOwnWeapon(String id) { return java.util.Set.of("ember_archmage", "winterfang", "hollow_star", "last_bulwark", "crimson_sovereign", "veil_empress", "fenrir").contains(id); }
+
+    /** 6.77.0 (owner: magicule 6,670 of 21,215 max, aura not matching): max magicule = max aura = EP / 2 (Tensura's split) and both are full. Run at setup and again once Tensura has settled the entity. */
+    private void syncEnergy() {
+        if (energyEp <= 0) return;
+        double each = FollowerStatRules.maxEach(energyEp);
+        com.newuniverse.nusmp.avatar.TensuraBridge.setEnergy(this, energyEp, each, each);
     }
 
     /** ART-2 phase 4: the weapon each UR / SUR follower holds (server side, a "fake" item: shown, never takeable). The Winterfang holds its dagger in both hands. */
@@ -103,10 +117,10 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
             default -> null;
         };
         if (main == null) return;
-        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(main));
+        addFakeItem(net.minecraft.world.entity.EquipmentSlot.MAINHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
         setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
         if (id.equals("winterfang")) {
-            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, new net.minecraft.world.item.ItemStack(main));
+            addFakeItem(net.minecraft.world.entity.EquipmentSlot.OFFHAND, FollowerGear.engraved(new net.minecraft.world.item.ItemStack(main), level().registryAccess()));
             setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 0f);
         }
     }
@@ -164,6 +178,7 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
     public void tick() {
         super.tick();
         if (level().isClientSide) return;
+        if (tickCount == 5 || tickCount == 60) syncEnergy();
         if (owner != null && tickCount % 40 == 0 && !(level().getPlayerByUUID(owner) instanceof ServerPlayer)) discard();
         if (owner != null && tickCount % com.newuniverse.nusmp.skill.kit.KitRules.PASSIVE_PERIOD == 0 && KitFollower.enabled(this) && level().getPlayerByUUID(owner) instanceof ServerPlayer op) KitFollower.passives(this, op);
     }
