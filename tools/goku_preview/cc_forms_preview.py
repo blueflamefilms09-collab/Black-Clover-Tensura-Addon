@@ -8,11 +8,12 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont
 ROOT = Path(__file__).resolve().parents[2]
 SK = ROOT / "src/main/resources/assets/anime_multiverse/textures/entity/playermodel"
 OUT = ROOT / "docs/owner/handoff/goku_previews/cc_forms.png"
-S = 4  # skin is 256 px = 64 x 4
+S = 4  # skin is 256 px = 64 x 4 (set per skin in figure())
 
 
 def part(img, x, y, w, h):
-    return img.crop((x * S, y * S, (x + w) * S, (y + h) * S)).convert("RGBA")
+    k = img.width // 64
+    return img.crop((x * k, y * k, (x + w) * k, (y + h) * k)).convert("RGBA")
 
 
 def figure(skin):
@@ -120,3 +121,41 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def all_forms():
+    """Every one of the 14 forms of CC Goku in his order of play: skin + the aura colour (mock-up, not a game render)."""
+    NPC = ROOT / "src/main/resources/assets/anime_multiverse/textures/entity/playermodel/gs_goku_npc.png"
+    forms = [("0 Base", NPC, [], None), ("1 Kaio-ken (new)", NPC, [(255, 48, 40)], (255, 60, 50)), ("2 Super Saiyan", "gs_goku_ssj.png", [(255, 214, 80)], None),
+             ("3 Super Saiyan 2", "gs_goku_ssj2.png", [(255, 230, 90)], None), ("4 Super Saiyan 3", "gs_goku_ssj3.png", [(255, 200, 60)], None),
+             ("5 Super Saiyan God", "gs_goku_god.png", [(255, 80, 90)], None), ("6 Super Saiyan Blue", "gs_goku_blue.png", [(64, 176, 255)], None),
+             ("7 Blue Kaio-ken x10", "gs_goku_blue.png", [(255, 64, 96), (64, 176, 255)], (255, 70, 110)), ("8 Blue Kaio-ken x20 (new)", "gs_goku_blue.png", [(255, 64, 96), (64, 176, 255)], (255, 70, 110)),
+             ("9 Blue, Universe Tree (new)", "gs_goku_blue.png", [(255, 214, 80), (64, 176, 255)], None), ("10 Ultra Instinct Sign", "gs_goku_ui_sign.png", [(176, 200, 255)], None),
+             ("11 Perfected UI", "gs_goku_mui.png", [(220, 232, 255)], None), ("12 True UI", "gs_goku_mui.png", [(235, 240, 255)], None), ("13 Mastered UI", "gs_goku_mui.png", [(234, 240, 255)], None)]
+    W, H = 250, 400; cols = 5; rows = 3
+    sheet = Image.new("RGBA", (cols * W, rows * H + 30), (8, 9, 14, 255)); d = ImageDraw.Draw(sheet)
+    try:
+        f1 = ImageFont.truetype("DejaVuSans-Bold.ttf", 15)
+    except OSError:
+        f1 = ImageFont.load_default()
+    for i, (name, skin, auras, tint) in enumerate(forms):
+        sp = skin if isinstance(skin, Path) else SK / skin
+        fig = figure(sp).resize((128 * 3 // 2, 256 * 3 // 2), Image.NEAREST)
+        pn = Image.new("RGBA", (W, H), (14, 16, 26, 255)); sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.alpha_composite(fig, ((W - fig.width) // 2, 70))
+        for j, c in enumerate(auras):
+            pn.alpha_composite(glow((W, H), sh, c, 18 + 10 * (len(auras) - j), 170))
+        if len(auras) and i in (1, 7, 8):
+            pn.alpha_composite(flame((W, H), sh, auras[0], 16, i, 10))
+        pn.alpha_composite(sh)
+        if tint:
+            t = Image.new("RGBA", (W, H), tint + (50,)); t.putalpha(sh.split()[3].point(lambda v: 50 if v > 8 else 0)); pn.alpha_composite(t)
+        if i == 9:
+            pn.alpha_composite(bolts((W, H), (255, 214, 80), 6, 5)); pn.alpha_composite(sparks((W, H), (255, 214, 80), 40, 4))
+        ImageDraw.Draw(pn).text((10, 10), name, fill=(255, 255, 255, 255), font=f1)
+        sheet.alpha_composite(pn, ((i % cols) * W, (i // cols) * H))
+    d.text((10, rows * H + 6), "Mock-up: flat front view of each form's skin with its aura colour. Hair (3D wedges) not drawn here. Not a render of the game.", fill=(170, 180, 200, 255))
+    o = ROOT / "docs/owner/handoff/goku_previews/cc_forms_all14.png"; sheet.convert("RGB").save(o); print(o)
+
+
+if __name__ == "__main__":
+    all_forms()
