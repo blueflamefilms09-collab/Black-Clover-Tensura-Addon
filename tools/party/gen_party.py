@@ -169,33 +169,10 @@ if extra:
     raw = body + ",\n" + ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in extra) + "\n}\n"
 json.loads(raw); open(lp, "w").write(raw)
 
-# ---------------------------------------------------------------- icons (32px, rounded corners transparent, tier frame)
-def glyph_draw(d, g, c):
-    L = (255, 255, 255, 255); D = (20, 20, 30, 255)
-    if g == "sword": d.polygon([(15,5),(17,5),(17,19),(15,19)], fill=L); d.rectangle([11,19,21,21], fill=L); d.rectangle([15,21,17,26], fill=L)
-    elif g == "axe": d.rectangle([15,6,17,26], fill=L); d.polygon([(17,7),(24,10),(24,17),(17,15)], fill=L)
-    elif g == "star": d.polygon([(16,5),(19,13),(27,13),(21,18),(23,26),(16,21),(9,26),(11,18),(5,13),(13,13)], fill=L)
-    elif g == "cross": d.rectangle([14,6,18,26], fill=L); d.rectangle([8,12,24,16], fill=L)
-    elif g == "leaf": d.ellipse([9,7,23,25], fill=L); d.line([16,25,16,9], fill=c + (255,), width=1)
-    elif g == "bow": d.arc([6,6,26,26], 270, 90, fill=L, width=2); d.line([16,6,16,26], fill=L, width=1); d.polygon([(10,16),(20,15),(20,17)], fill=L)
-    elif g == "fist": d.rectangle([9,11,23,23], fill=L); d.rectangle([9,8,12,11], fill=L); d.rectangle([14,8,17,11], fill=L); d.rectangle([19,8,22,11], fill=L)
-    elif g == "skull": d.ellipse([8,6,24,22], fill=L); d.rectangle([12,20,20,26], fill=L); d.rectangle([11,12,14,16], fill=D); d.rectangle([18,12,21,16], fill=D)
-    elif g == "note": d.ellipse([8,19,16,26], fill=L); d.rectangle([15,7,17,23], fill=L); d.polygon([(17,7),(24,10),(24,13),(17,11)], fill=L)
-    elif g == "wave": d.arc([4,10,16,22], 180, 360, fill=L, width=3); d.arc([14,10,26,22], 180, 360, fill=L, width=3); d.arc([9,16,21,28], 0, 180, fill=L, width=3)
-    elif g == "paw": d.ellipse([10,15,22,26], fill=L); [d.ellipse([x,8,x+4,13], fill=L) for x in (7,12,17,22)]
-tex = os.path.join(RES, "assets/anime_multiverse/textures/skill")
-for key, name, col, glyph, sk in H:
-    for sid, disp, tier, cls, desc, moves in sk:
-        im = Image.new("RGBA", (32, 32), (0, 0, 0, 255)); d = ImageDraw.Draw(im)
-        for y in range(32):
-            f = 0.55 + 0.45 * (1 - y / 31.0); d.line([0, y, 31, y], fill=(int(col[0] * f), int(col[1] * f), int(col[2] * f), 255))
-        glyph_draw(d, glyph, col)
-        frame = [(40, 40, 50), (225, 190, 70), (255, 235, 140)][tier]
-        d.rectangle([0, 0, 31, 31], outline=frame + (255,)); d.rectangle([1, 1, 30, 30], outline=tuple(int(c * 0.6) for c in frame) + (255,))
-        if tier == 2:
-            for x, y in [(3,3),(28,3),(3,28),(28,28)]: d.point((x, y), fill=(255, 255, 255, 255))
-        for xy in [(0,0),(31,0),(0,31),(31,31)]: im.putpixel(xy, (0, 0, 0, 0))
-        im.save(os.path.join(tex, sid + ".png"))
+# ---------------------------------------------------------------- icons (tools/party/icons.py: one drawn emblem per hero, tier frame)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import icons
+icons.make(H, os.path.join(RES, "assets/anime_multiverse/textures/skill"))
 
 # ---------------------------------------------------------------- shop rules: only extras are sold (the later forms are grown into), a skill with no earlier form is sold on its own
 rp = os.path.join(RES, "data/anime_multiverse/skill_shop/rules.json"); r = json.load(open(rp))
