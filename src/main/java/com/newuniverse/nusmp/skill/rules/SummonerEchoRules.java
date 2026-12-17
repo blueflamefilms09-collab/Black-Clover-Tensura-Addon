@@ -32,8 +32,7 @@ public final class SummonerEchoRules {
     /** The rank each type needs for Astrel: Rank A, or the highest rank the type has when it has none that high (the God type tops out below A). */
     public static int[] neededRanks(int[] types, int[] ranks) {
         int[] top = new int[TYPES];
-        for (int i = 0; i < types.length && i < ranks.length; i++) if (types[i] >= 0 && types[i] < TYPES) top[types[i]] = Math.max(top[types[i]], ranks[i]);
-        for (int t = 0; t < TYPES; t++) top[t] = Math.min(RANK_A, top[t]);
+        for (int i = 0; i < types.length && i < ranks.length; i++) if (types[i] >= 0 && types[i] < TYPES && ranks[i] <= RANK_A) top[types[i]] = Math.max(top[types[i]], ranks[i]);
         return top;
     }
 
