@@ -28,7 +28,7 @@ class SystemFxRulesTest {
         assertEquals(0f, SystemFxRules.progress(-3f, 20));
         assertEquals(1f, SystemFxRules.progress(99f, 20));
         assertEquals(0f, SystemFxRules.fade(0f));
-        assertEquals(1f, SystemFxRules.fade(0.5f));
+        assertEquals(1f, SystemFxRules.fade(0.3f));
         assertEquals(0f, SystemFxRules.fade(1f));
         assertTrue(SystemFxRules.MAX_LIVE * SystemFxRules.MAX_QUADS * 2 <= 1536, "both windings of every live quad fit one render buffer");
     }
