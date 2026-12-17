@@ -45,6 +45,7 @@ public class LordOfSummonsSkill extends SummonerSkill {
 
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
+        if (NUConfig.summonerGrimoire()) { super.onPressed(instance, entity, slot, mode); return; }   // the book opens; Legion and Wraith are cast from inside it
         if (entity instanceof ServerPlayer player && player.isAlive()) {
             if (mode == LEGION) { castCard(instance, player, Card.LEGION, mode); return; }
             if (mode == WRAITH) { castCard(instance, player, Card.WRAITH, mode); return; }

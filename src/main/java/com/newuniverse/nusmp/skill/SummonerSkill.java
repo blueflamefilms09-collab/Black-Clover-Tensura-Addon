@@ -68,7 +68,7 @@ public class SummonerSkill extends NUSkill {
         int count = getModes(instance), m = mode;
         for (int i = 0; i < count; i++) {
             m = reverse ? (m + count - 1) % count : (m + 1) % count;
-            if (isGrimoire(m) || listed(m)) return m;
+            if (isGrimoire(m) || (!NUConfig.summonerGrimoire() && listed(m))) return m;   // with the grimoire on, the wheel holds only the book: the cards are picked inside it, like in the anime
         }
         return mode;
     }
@@ -120,7 +120,7 @@ public class SummonerSkill extends NUSkill {
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
         if (!(entity instanceof ServerPlayer player) || !player.isAlive()) return;
-        if (isGrimoire(mode) || (player.isShiftKeyDown() && NUConfig.summonerGrimoire())) { GrimoireServer.open(player); return; }   // sneak + the skill key opens the grimoire (setting summonerScreen = grimoire); the command /multiverse summoner menu does the same
+        if (NUConfig.summonerGrimoire()) { GrimoireServer.open(player); return; }   // any press opens the book (a mode saved from before, a card mode, sneak): the card is chosen and summoned inside it; the command /multiverse summoner menu does the same
         boolean canon = NUConfig.summonerCanon();
         if (mode >= BIRD || (canon && mode == STONE)) {
             if (!NUConfig.summonerRework() || (mode >= SummonerRules.INSECT && !canon) || (mode == SummonerRules.ANGEL && !ultimate)) {

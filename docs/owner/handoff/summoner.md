@@ -153,3 +153,6 @@ CHOICES (mine, owner may change): the unlock tasks of the pack (win 10 fights un
 
 ## How to open the grimoire (fix)
 Until now the only way was `/multiverse summoner menu`. Now the Summoner's wheel has a last mode "Grimoire" (like the Shinso System's System mode): scroll to it and press the skill key. Sneak + skill key also opens it. Both only while `summonerScreen` is `grimoire`.
+
+## The wheel with the grimoire on (owner: open the book first, pick the card, then summon)
+With `summonerScreen` = `grimoire` the Summoner's wheel holds one entry, "Grimoire"; any press of the skill key opens the book, and the card is chosen and summoned (and awakened, strengthened, created, fused) inside it. `summonerScreen` = `old` brings back the whole wheel of card modes as before. Caveat: the Bird sight, Spirit pulse, Legion and Wraith casts are reachable only through the book's own card actions; if one is missing there, set `old`.
