@@ -71,3 +71,7 @@ Not done: the recipes are not in the recipe book until the items are found (craf
 
 ## Balance review (`[smoke-only]`)
 `docs/owner/art/gacha_gear_balance.md`: paper review of the weapons (all grade 3 = unique 90 to 115, unchanged), the armour sets, the recipes and the drops against Trophy Plate / Lucifero / Boss Core Aegis / netherite. CHANGED (my own values only): the light sets 15 -> 17 points (Fenrir 13 -> 16), Frost Hunter 19 -> 20, Bastion Plate 24 -> 22 (it equalled the Aegis), toughness adjusted, the Bastion Aegis shield durability 1200 -> 800. Recipes and drop chances unchanged. Not played: all figures are estimates.
+
+## Armour icon pass (`[no-build]`-safe, assets only)
+REPLACED (my own generated placeholders, old ones kept in `docs/owner/art/npc_armour/item_icons_v1/`, sheet `item_icons_v1.png`): 23 of the 28 armour item icons are now rendered from the approved armour models (`tools/npc_skin_kit/make_gacha_armour_item_icons.py`: front view of the piece's own bones, cropped, box-filtered to 15 px, one-pixel dark outline; new sheet `item_icons_v2.png`). The other 5 pieces have no cubes in the approved models (Frost Hunter helm, Starweaver and Imperial Veil leggings, Fenrir helm and boots: the designs leave them bare), so they keep the generated silhouette.
+Caveats: Bastion Plate's helm reads as a gold block from the front, the boots and leggings are plain boxes (the models are cube-built); not seen in the inventory in game.
