@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.76.0: ART-2 merged: gear balance review and rendered armour icons
+
+REPLACED (owner yes): armour points of the follower armour sets (light sets 15 to 17, Fenrir 13 to 16, Frost Hunter 19 to 20, Bastion Plate 24 to 22 so it no longer equals the Boss Core Aegis, toughness adjusted) and Bastion Aegis durability 1200 to 800 (lane's paper review vs Trophy Plate, Lucifero, netherite, Boss Core Aegis; `docs/owner/art/gacha_gear_balance.md`). 23 of the 28 follower armour item icons are now rendered from the approved armour models; the old icons are kept in `docs/owner/art/npc_armour/item_icons_v1/`.
+KEPT: weapons at grade 3, recipes and drop chances unchanged; the 5 icons without cubes in their models (frost_hunter_hood, starweaver_vestments_leggings, imperial_veil_leggings, fenrir_bindings_hood/_boots) keep the generated silhouette.
+COST: none (static numbers and 23 small PNGs).
+TESTS: CI. NOT SEEN IN A GAME; all balance values are estimates (the lane played nothing).
+
 ## 6.75.1: fix the red build of 6.73.0 to 6.75.0 (too many advancement tabs)
 
 REPLACED: the ART-2 tab "Unlimited Gacha: Arms and Armour" made 23 advancement tabs (limit 22, owner rule 24 keeps tabs few). Its advancements now hang under the existing Skills tab (`followers/gear.json` parent is `tab/skills`); the empty tab head `tab/followers_gear.json` is gone. Every advancement id is unchanged, so no one loses progress.
