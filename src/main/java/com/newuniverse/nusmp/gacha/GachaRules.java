@@ -39,13 +39,19 @@ public final class GachaRules {
     public static int cap(int density) { return DENSITY_CAP[density(density) - 1]; }
 
     /** Result of one roll. {@code r} is a uniform number in [0, 10000); {@code pityUr}/{@code pitySur} are rolls since the last UR+/SUR+ (counted only at the matching density). */
-    public static Rarity roll(int r, int density, int pityUr, int pitySur) {
-        Rarity got = ladder(r, density, pitySur);
+    public static Rarity roll(int r, int density, int pityUr, int pitySur) { return roll(r, density, pityUr, pitySur, 10_000); }
+
+    /** 6.64.0 (owner): the top rarities are not locked behind density any more: a roll above the place's cap survives with this chance (per 10000) at density 1..6; at the cap or below it is irrelevant. Density 6 has no cap, so it keeps the full rate. */
+    public static final int[] LUCKY = {120, 250, 450, 800, 1500, 10_000};
+
+    /** Same, with {@code luck} in [0, 10000): a second draw that decides whether an above-cap result survives (10000 = never, the old behaviour). */
+    public static Rarity roll(int r, int density, int pityUr, int pitySur, int luck) {
+        Rarity got = ladder(r, density, pitySur, luck);
         if (density(density) >= 5 && pityUr + 1 >= UR_HARD_PITY && got.ordinal() < Rarity.UR.ordinal()) return Rarity.UR;
         return got;
     }
 
-    private static Rarity ladder(int r, int density, int pitySur) {
+    private static Rarity ladder(int r, int density, int pitySur, int luck) {
         int d = density(density);
         int sur = RATE[Rarity.SUR.ordinal()];
         if (d >= 6 && pitySur >= SUR_SOFT_PITY) sur = Math.min(10000, sur + 200 * (pitySur - SUR_SOFT_PITY + 1));
@@ -55,7 +61,7 @@ public final class GachaRules {
         int edge = 10000;
         for (int i = rate.length - 1; i >= 1; i--) {
             edge -= rate[i];
-            if (r >= edge) return clampToCap(Rarity.of(i), d);
+            if (r >= edge) return luck < LUCKY[d - 1] ? Rarity.of(i) : clampToCap(Rarity.of(i), d);
         }
         return Rarity.E;
     }

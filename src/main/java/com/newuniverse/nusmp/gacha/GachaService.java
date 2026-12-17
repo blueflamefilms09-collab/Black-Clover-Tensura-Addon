@@ -154,7 +154,7 @@ public final class GachaService {
         List<GachaNet.Result> out = new ArrayList<>(n);
         for (int i = 0; i < n; i++) {
             s.countRoll(today);
-            GachaRules.Rarity r = GachaRules.roll(p.getRandom().nextInt(10000), d, s.pityUr(), s.pitySur());
+            GachaRules.Rarity r = GachaRules.roll(p.getRandom().nextInt(10000), d, s.pityUr(), s.pitySur(), p.getRandom().nextInt(10000));
             if (n == GachaRules.TEN && i == n - 1 && out.stream().noneMatch(x -> x.rarity() >= GachaRules.Rarity.SR.ordinal())) r = GachaRules.tenGuarantee(r, d);
             r = GachaStageRules.clamp(r, tbl);                                                // the weak stage cannot draw above its ceiling (docs/unlimited_gacha.md)
             s.setPity(GachaRules.nextPity(r, d, s.pityUr(), s.pitySur()));

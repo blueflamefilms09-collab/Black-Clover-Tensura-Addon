@@ -38,6 +38,8 @@ public final class ShishouCommand {
                 .then(Commands.literal("order").then(Commands.argument("mode", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[] {"follow", "stay", "attack"}, b)).executes(ShishouCommand::order)))
                 .then(Commands.literal("broadcast").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::broadcast)))
                 .then(Commands.literal("stomach").then(Commands.literal("auto").then(Commands.argument("on", BoolArgumentType.bool()).executes(ShishouCommand::stomachAuto))))
+                .then(Commands.literal("absorb").executes(c -> { var p = c.getSource().getPlayer(); if (p == null) return 0; com.newuniverse.nusmp.shishou.ShishouFeedService.absorbCommand(p, false); return 1; })
+                        .then(Commands.literal("all").executes(c -> { var p = c.getSource().getPlayer(); if (p == null) return 0; com.newuniverse.nusmp.shishou.ShishouFeedService.absorbCommand(p, true); return 1; })))
                 .then(Commands.literal("consolidate").then(Commands.argument("answer", StringArgumentType.word()).executes(c -> {
                     var p = c.getSource().getPlayer();
                     if (p == null) return 0;

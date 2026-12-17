@@ -127,6 +127,24 @@ public final class ShishouFeedService {
         return ShishouFeed.Verdict.OK;
     }
 
+    /** The chat button and /multiverse shishou absorb [all]: feeds one crystal (or the stack) from the off hand first, else from the inventory, to the wielder's own sword. */
+    public static void absorbCommand(ServerPlayer p, boolean whole) {
+        ItemStack sword = ItemStack.EMPTY;
+        for (ItemStack s : p.getInventory().items) if (s.getItem() instanceof ShishouItem && ownSword(s, p)) { sword = s; break; }
+        if (sword.isEmpty() && p.getOffhandItem().getItem() instanceof ShishouItem && ownSword(p.getOffhandItem(), p)) sword = p.getOffhandItem();
+        if (sword.isEmpty()) { say(p, "shishou.feed.no_sword", "Shishou must be in your inventory to absorb a crystal."); return; }
+        ItemStack food = p.getOffhandItem();
+        if (!isCrystal(food)) { food = ItemStack.EMPTY; for (ItemStack s : p.getInventory().items) if (isCrystal(s)) { food = s; break; } }
+        if (food.isEmpty()) { say(p, "shishou.feed.no_crystal", "No crystal in your inventory or off hand."); return; }
+        feed(p, sword, food, describe(food), whole);
+    }
+
+    private static boolean isCrystal(ItemStack s) {
+        if (s.isEmpty()) return false;
+        String id = BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
+        return ShishouPredation.crystalGrade(id) > 0 && ShishouPredation.stoneBase(id) > 0;
+    }
+
     private static void say(ServerPlayer p, String key, String fallback) { p.displayClientMessage(Component.translatableWithFallback(key, fallback).withStyle(ChatFormatting.GRAY), true); }
 
     // ---------------------------------------------------------------- the two inventory hooks (called by ShishouItem)

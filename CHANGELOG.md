@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.64.0: Top rarities not locked by density; clearer crystal and Lady texts
+
+- CHANGED (owner): a roll above the place's density cap is no longer always turned into Error: it survives with a chance that grows with density (1.2% at density 1, 2.5%, 4.5%, 8%, 15% at 5; density 6 keeps the full rate). Pity and stage ceilings unchanged. Old behaviour = the 4-argument `GachaRules.roll`. Numbers are a first pass: say if you want them different.
+- FIXED: the crystal pick-up message now reads "Shishou can eat this: <crystal>. Worth N stone value, and it refills P% of the sword's mana. To feed it: click it onto Shishou in your inventory, or throw Shishou ..."; the Lady's new-skill line "Try not to set anything on fire" (shown for any skill, e.g. Water Current Control) now says "break anything".
+- NEW: a way to actually feed crystals: the pick-up message is now a prompt "Shishou would like to absorb <crystal> ... Do you accept? [Absorb one] [Absorb all]", and `/multiverse shishou absorb [all]` eats from your off hand first, else the first crystal in your inventory (Shishou must be in your inventory). Clicking the crystal onto Shishou still works. Not added: right-click with a crystal in the off hand (needs an item-use hook; tell me if you still want it).
+- TESTS: GachaRecoverTest luck test. COST: one extra random number per roll.
+
 ## 6.63.0: Follower recovery time depends on mastery and trust
 
 - REPLACED (owner): after a follower falls, the wait is its rarity's base time scaled by your mastery of Unlimited Gacha (up to -55%) and the follower's trust (up to -35%), never under 1 minute, never under a tenth of the base. The top rarity's base is now one hour (was 30 min): no mastery, no trust = 60 min; both maxed = 6 min. Other rarities keep their old bases.

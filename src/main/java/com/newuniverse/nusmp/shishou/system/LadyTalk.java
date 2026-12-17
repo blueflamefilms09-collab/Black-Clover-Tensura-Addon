@@ -24,7 +24,7 @@ public final class LadyTalk {
     }
 
     private static final String[][] BANK = {
-            /* SKILL_NEW */ {"Oh, %s? Well. I suppose that one is acceptable.", "%s. Look at you, collecting things again. Filed under 'will probably be useful'.", "New skill: %s. I will pretend I am surprised.", "%s, hm? Try not to set anything on fire with it. Too much.", "Noted: %s. You are getting dangerous, you know that?"},
+            /* SKILL_NEW */ {"Oh, %s? Well. I suppose that one is acceptable.", "%s. Look at you, collecting things again. Filed under 'will probably be useful'.", "New skill: %s. I will pretend I am surprised.", "%s, hm? Try not to break anything with it. Too much.", "Noted: %s. You are getting dangerous, you know that?"},
             /* RANK_UP */ {"Rank up. Do not let it go to your head, it is crowded enough in there.", "Another rank. I am proud of you. Quietly. Do not tell anyone.", "Stronger again. I would clap, but I am a voice."},
             /* LOW_HEALTH */ {"Your health is at the bottom of the bar. I dislike this number.", "Master, that is a lot of red. Perhaps a step backward?", "Please do not die. I would have to find a new wielder and they would be dull."},
             /* BOSS_KILL */ {"Boss down. Authority collected. You may bask briefly.", "That was a big one. I only held my breath a little.", "Well. That is one less thing to worry about. There are always more."},
