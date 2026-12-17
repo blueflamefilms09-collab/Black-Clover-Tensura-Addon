@@ -14,6 +14,9 @@ public final class CcGokuRules {
    private static final double KNEE = Math.pow(10, 7.4);
    private static final double PER_TENFOLD = 2.0;
 
+   /** With form bars on, one bar is this share of what it was (14 bars instead of 11 would make the fight longer): 11 / 14. */
+   public static final double BAR_SHARE = 11.0 / 14.0;
+
    /** Every other boss of the mod stays at or under this share of Goku's Base EP. */
    public static final double OTHERS = 0.9;
    /** Goku has at least this many times the health and damage of the strongest other boss. Same as GokuOmegaMath.MARGIN. */
