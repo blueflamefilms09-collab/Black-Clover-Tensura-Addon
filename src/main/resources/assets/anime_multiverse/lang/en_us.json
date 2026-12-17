@@ -22659,5 +22659,18 @@
   "advancement.anime_multiverse.skills.learn_mephisto.title": "Maestro of Bargains",
   "advancement.anime_multiverse.skills.learn_mephisto.desc": "\"The orchestra is yours, maestro.\" Silver Tongue evolved into Mephisto.",
   "advancement.anime_multiverse.skills.learn_client_under_contract.title": "Read the Small Print",
-  "advancement.anime_multiverse.skills.learn_client_under_contract.desc": "\"You should have read the small print.\" Sign a deal and become a Client Under Contract."
+  "advancement.anime_multiverse.skills.learn_client_under_contract.desc": "\"You should have read the small print.\" Sign a deal and become a Client Under Contract.",
+  "entity.anime_multiverse.miren": "Miren, the Cardless",
+  "advancement.anime_multiverse.followers.miren_meet.title": "Miren, the Cardless",
+  "advancement.anime_multiverse.followers.miren_meet.desc": "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",
+  "advancement.anime_multiverse.followers.miren_trial1.title": "Five Against Five",
+  "advancement.anime_multiverse.followers.miren_trial1.desc": "\"Five of mine, five of yours. Do not count on the sixth.\" - Miren. Win her first trial and choose your free Rank B card.",
+  "advancement.anime_multiverse.followers.miren_trial2.title": "The Generals Bow",
+  "advancement.anime_multiverse.followers.miren_trial2.desc": "\"My Generals have never bowed before.\" - Miren. Win her second trial and open Chain of Command early.",
+  "advancement.anime_multiverse.followers.miren_trial3.title": "The Book Returns",
+  "advancement.anime_multiverse.followers.miren_trial3.desc": "\"Nine types, one book. Now I can be fair.\" - Miren. Win her third trial and learn the Blank Card recipe.",
+  "advancement.anime_multiverse.followers.miren_duel.title": "One Hand a Day",
+  "advancement.anime_multiverse.followers.miren_duel.desc": "\"A card game is only worth playing every day.\" - Miren. Win a daily card duel against her.",
+  "advancement.anime_multiverse.followers.miren_skin.title": "Dressed in Ink",
+  "advancement.anime_multiverse.followers.miren_skin.desc": "\"A card should look like it means it.\" - Miren. Buy a card skin from her."
 }

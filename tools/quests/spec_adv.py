@@ -634,6 +634,20 @@ add(SU + "party_unique", SU + "party", "A Hero's Own", "\"Mine now. Only mine.\"
     "minecraft:diamond_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "1"]), frame="goal", xp=100)
 add(SU + "party_emperor", SU + "party_unique", "Emperor", "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero.",
     "minecraft:netherite_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "2"]), frame="challenge", xp=250)
+# Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
+MI = "followers/miren_"
+add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",
+    "minecraft:book", ev("miren.meet"), xp=20)
+add(MI + "trial1", MI + "meet", "Five Against Five", "\"Five of mine, five of yours. Do not count on the sixth.\" - Miren. Win her first trial and choose your free Rank B card.",
+    "minecraft:iron_sword", ev("miren.trial", 1, "1"), frame="goal", xp=60)
+add(MI + "trial2", MI + "trial1", "The Generals Bow", "\"My Generals have never bowed before.\" - Miren. Win her second trial and open Chain of Command early.",
+    "minecraft:golden_helmet", ev("miren.trial", 1, "2"), frame="goal", xp=100)
+add(MI + "trial3", MI + "trial2", "The Book Returns", "\"Nine types, one book. Now I can be fair.\" - Miren. Win her third trial and learn the Blank Card recipe.",
+    "minecraft:enchanted_book", ev("miren.trial", 1, "3"), frame="challenge", xp=200)
+add(MI + "duel", MI + "trial1", "One Hand a Day", "\"A card game is only worth playing every day.\" - Miren. Win a daily card duel against her.",
+    "minecraft:clock", ev("miren.duel"), xp=40)
+add(MI + "skin", MI + "duel", "Dressed in Ink", "\"A card should look like it means it.\" - Miren. Buy a card skin from her.",
+    "minecraft:painting", ev("miren.skin"), xp=40)
 add(fo + "skill_scroll", fo + "first", "A Witch's Bargain", "\"Gold buys what the world forgot to hide.\" - the Black Market witch. Learn a skill from a scroll she sold you.",
     "minecraft:book", ev("shop.skill_scroll"), xp=40)
 

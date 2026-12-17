@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.87.0: Silver Tongue finished (lane 21f18f6d) + Miren, the Cardless (lane 0af3520b)
+
+- **NEW:** Silver Tongue lane final: deals, book, screens (with the in-game fix), 10 tricks, about 25 Mephisto powers, 6 passives, Enter Mind, evolution, Vault, Wager, deal tasks/bounty, advancements. Miren, the Cardless: entity, renderer, fight AI, trials 1-3, daily duel, card skins, wandering spawn, settings `summonerMiren`/`summonerMirenWander`, `/multiverse miren spawn|skip|reset|marks|end|win|status`, 6 advancements (followers tab), self-test `summoner.miren`.
+- **KEPT:** everything from 6.86.0 (Create World and Grimoire crash fixes). Nothing replaced.
+- **COST:** see docs/owner/handoff/silver_tongue.md and miren.md.
+- **NOT DONE:** Silver Tongue: Merger, group deals, creature deals, most passives, wager screen, voice recordings (text only, no ElevenLabs credits). Miren: Trial 2 gate wording and Blank Card recipe are the owner's call. Nothing seen in a game.
+
 ## 6.86.0: Silver Tongue lane update (screen fixes, Marionette, Wager, Court)
 
 - **NEW:** Silver Tongue lane up to c4f13d01: Marionette, `/pact wager` (Wager Table, magicule stakes), The Court (one fixed law), Last Bargain, six more Mephisto powers and three passives, 3 advancements in the skills tab.

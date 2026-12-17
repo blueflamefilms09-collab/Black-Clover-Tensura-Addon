@@ -226,6 +226,7 @@ public final class MultiverseCommands {
         root.then(com.newuniverse.nusmp.shishou.linked.LinkedWorlds.node());                                  // linked enter|leave (Portal to the Linked Worlds, 6.8.0)
         root.then(Commands.literal("summoner").then(Commands.literal("menu").executes(c -> { if (c.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) com.newuniverse.nusmp.skill.SummonerNet.onReq(sp, com.newuniverse.nusmp.skill.SummonerNet.OPEN, 0); return 1; })));   // 6.71.0: opens the Summoner card menu (any player who holds the skill)
         root.then(com.newuniverse.nusmp.skill.SummonerArts.node());                                            // 6.76.0: summoner art <name>|reset (the God arts, Spirit Power)
+        root.then(com.newuniverse.nusmp.skill.MirenTrials.node());                                              // miren trial|duel|pick|skins|buy|wear (players), spawn|skip|reset|marks|end|win|status (op)
         root.then(com.newuniverse.nusmp.skill.SummonerEcho.node());                                            // summoner echo give|window|world|clear|status (op): the Blank Card
         root.then(com.newuniverse.nusmp.skill.SummonerPower.node());                                           // 6.76.0: summoner guest <species>|power (op): a fighting follower, the power numbers
         root.then(com.newuniverse.nusmp.gacha.GachaCommand.node());                                            // 6.40.0: gacha status|rolls|shards|cooldown|reset (op)

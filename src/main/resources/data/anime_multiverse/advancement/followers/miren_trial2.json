@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/miren_trial1",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_helmet"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.miren_trial2.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.miren_trial2.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_miren_trial_2": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "miren.trial",
+        "arg": "2"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_miren_trial_2"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

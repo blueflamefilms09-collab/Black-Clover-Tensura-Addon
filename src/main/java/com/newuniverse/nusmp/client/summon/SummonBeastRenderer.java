@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import software.bernie.geckolib.model.GeoModel;
 import software.bernie.geckolib.renderer.GeoEntityRenderer;
 import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
+import software.bernie.geckolib.util.Color;
 
 /**
  * Why: draws the Hell Mode summons (docs/summoner_creatures.md): the species of the entity picks the GeckoLib model, the painted sheet and the animation file ({@code summon_<id>}), and the auto-glow layer
@@ -33,6 +34,20 @@ public final class SummonBeastRenderer extends GeoEntityRenderer<SummonBeast> {
             TEXTURE[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/summon_" + s.id + "_new.png");
             ANIM[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "animations/entity/summon_" + s.id + "_new.animation.json");
         }
+    }
+
+    /** The card skins of Miren's shop as tints (index 0 = none, white), made once. */
+    private static final Color[] SKIN_TINT = new Color[com.newuniverse.nusmp.skill.rules.MirenRules.skinCount() + 1];
+
+    static {
+        SKIN_TINT[0] = new Color(0xFFFFFFFF);
+        for (int i = 1; i < SKIN_TINT.length; i++) SKIN_TINT[i] = new Color(0xFF000000 | com.newuniverse.nusmp.skill.rules.MirenRules.skin(i).rgb());
+    }
+
+    @Override
+    public Color getRenderColor(SummonBeast e, float partialTick, int packedLight) {
+        int s = e.skin();
+        return s > 0 && s < SKIN_TINT.length ? SKIN_TINT[s] : SKIN_TINT[0];
     }
 
     public SummonBeastRenderer(EntityRendererProvider.Context ctx) {

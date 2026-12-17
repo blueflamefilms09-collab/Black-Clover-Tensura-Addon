@@ -54,6 +54,8 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Boolean> PERFORMER = SynchedEntityData.defineId(SummonBeast.class, EntityDataSerializers.BOOLEAN);
     /** True while the follower casts a real Tensura skill (6.76.0): the client plays its "ability" clip. */
     private static final EntityDataAccessor<Boolean> CASTING = SynchedEntityData.defineId(SummonBeast.class, EntityDataSerializers.BOOLEAN);
+    /** Miren: the card skin the owner wears (0 = none, 1..n from {@code MirenRules.skin}); drawn as a tint by the client. Synced, never saved with the creature (it is set again when it is called). */
+    private static final EntityDataAccessor<Integer> SKIN = SynchedEntityData.defineId(SummonBeast.class, EntityDataSerializers.INT);
     private static final String K_SPECIES = "Species";
     /** The owner key of every summon (SummonerSkill.OWNER_KEY); a literal here because that class is package-private. */
     private static final String OWNER_KEY = "nusmp_owner";
@@ -110,7 +112,12 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         b.define(SPECIES, 0);
         b.define(PERFORMER, false);
         b.define(CASTING, false);
+        b.define(SKIN, 0);
     }
+
+    public int skin() { return entityData.get(SKIN); }
+
+    public void setSkin(int skin) { if (skin != entityData.get(SKIN)) entityData.set(SKIN, Math.max(0, skin)); }
 
     @Override
     public void onSyncedDataUpdated(EntityDataAccessor<?> key) {
@@ -166,6 +173,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
             boolean casting = com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.casting(this);
             if (casting != entityData.get(CASTING)) entityData.set(CASTING, casting);
             if (casting) { com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.tick(this, getTarget()); getNavigation().stop(); }   // a real Tensura skill: stand still and cast
+            if ((tickCount + getId()) % 40 == 0 && getPersistentData().hasUUID(MirenEntity.FOE_KEY) && !com.newuniverse.nusmp.skill.MirenTrials.foeWanted(this)) { discard(); return; }   // a creature of Miren's whose card game is over
             if ((tickCount + getId()) % 10 == 0) com.newuniverse.nusmp.skill.SummonerSpecialRunner.tick(this);   // 6.76.0: the creature's own special move (file 2), at most one check per ten ticks
         }
     }

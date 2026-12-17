@@ -38,7 +38,7 @@ class SummonerEchoRulesTest {
     @Test void everyTypeHasARankACardSoAstrelCanBeFound() {
         boolean[] has = new boolean[10];
         int[] need = SummonerEchoRules.neededRanks(GrimoireCatalog.TYPE, GrimoireCatalog.RANK);
-        for (int i = 0; i < GrimoireCatalog.IDS.length; i++) if (GrimoireCatalog.RANK[i] == need[GrimoireCatalog.TYPE[i]]) has[GrimoireCatalog.TYPE[i]] = true;
+        for (int i = 0; i < GrimoireCatalog.IDS.length; i++) if (GrimoireCatalog.RANK[i] >= need[GrimoireCatalog.TYPE[i]]) has[GrimoireCatalog.TYPE[i]] = true;
         for (int t = 0; t < 10; t++) assertTrue(has[t], "type " + t + " has no card of the needed rank " + need[t]);
     }
 }

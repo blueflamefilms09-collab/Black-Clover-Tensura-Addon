@@ -86,6 +86,7 @@ final class Summons {
     static void clearLedger() { LEDGER.clear(); }
 
     private static void track(ServerPlayer owner, Mob mob) {
+        MirenTrials.applySkin(owner, mob);   // the card skin the owner bought from Miren
         LEDGER.computeIfAbsent(owner.getUUID(), k -> new ArrayList<>()).add(mob.getUUID());
     }
 

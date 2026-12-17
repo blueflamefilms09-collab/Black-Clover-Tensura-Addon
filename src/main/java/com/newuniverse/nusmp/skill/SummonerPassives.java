@@ -64,12 +64,16 @@ public final class SummonerPassives {
         boolean mastered = inst.isMastered(p);
         int off = offMask(p), m = 0;
         for (P pass : P.values()) if (SummonerPassiveRules.open(pass, ult, mf, mastered) && SummonerPassiveRules.on(off, pass)) m |= 1 << pass.ordinal();
+        if (MirenTrials.chainEarly(p) && SummonerPassiveRules.on(off, P.CHAIN)) m |= 1 << P.CHAIN.ordinal();   // Miren's trial 2: passive 10 opens early
         return m;
     }
 
+    /** Works the open passives out again now (after a trial of Miren's opened one early). */
+    static void refresh(ServerPlayer p) { p.getPersistentData().putInt(K_MASK, compute(p)); }
+
     /** Open (whatever the switch): for the Power page. */
     static boolean isOpen(ServerPlayer p, ManasSkillInstance inst, NUSkill n, P pass) {
-        return SummonerPassiveRules.open(pass, n.tier(inst, p).ultimate(), NUSkill.masteryFrac(inst), inst.isMastered(p));
+        return SummonerPassiveRules.open(pass, n.tier(inst, p).ultimate(), NUSkill.masteryFrac(inst), inst.isMastered(p)) || (pass == P.CHAIN && MirenTrials.chainEarly(p));
     }
 
     static void setSwitch(ServerPlayer p, P pass, boolean on) {
