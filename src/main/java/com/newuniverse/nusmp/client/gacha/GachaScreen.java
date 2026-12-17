@@ -119,6 +119,7 @@ public class GachaScreen extends Screen {
             int cw = Math.max(2, (int) (w * Math.abs(2f * k - 1f)));
             net.minecraft.resources.ResourceLocation tex = face ? GachaArt.face(GachaCards.ALL.get(idx).id()) : GachaArt.back(res.rarity());
             g.blit(tex, x + (w - cw) / 2, y, cw, h, 0f, 0f, 640, 896, 1024, 1024);
+            if (face && cw == w && GachaCards.isWip(idx)) GachaArt.drawWip(g, x, y, h);
             if (k >= 1f) g.drawCenteredString(font, res.got() == 0 ? "NEW" : res.got() == 1 ? "+STAR" : res.got() == 2 ? "+SHARDS" : "", x + w / 2, y + h + 2, 0xFFFFE070);
         }
     }
@@ -135,6 +136,7 @@ public class GachaScreen extends Screen {
             boolean own = s != null && s.stars() >= 0;
             int col = COL[c.rarity().ordinal()];
             GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), x, y, h);
+            if (own && GachaCards.isWip(GachaCards.index(c.id()))) GachaArt.drawWip(g, x, y, h);
             boolean sel = v != null && v.selected() == i;
             g.renderOutline(x - 1, y - 1, w + 2, h + 2, sel ? 0xFFFFFFFF : 0xFF000000 | (own ? col : 0x404040));
             // 6.23.0: the name is drawn by the game under the card (the name baked into the art is too small at grid size), wrapped to two lines, then the stars
@@ -168,6 +170,7 @@ public class GachaScreen extends Screen {
         int h = detailH(), x = 10, y = 40;
         int col = COL[c.rarity().ordinal()];
         GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), x, y, h);
+        if (own && GachaCards.isWip(GachaCards.index(c.id()))) GachaArt.drawWip(g, x, y, h);
         int pw = GachaArt.width(h);
         if (own) {                                                // 6.23.0: a readable name plate and badges drawn over the FRAME strips only (the baked ones are tiny); the character is untouched
             int ny = y + (int) (h * 0.86f), nh = (int) (h * 0.095f);
@@ -244,6 +247,7 @@ public class GachaScreen extends Screen {
         int cardH = Math.min(150, ph - 60), cw = GachaArt.width(cardH);
         boolean own = s != null && s.stars() >= 0;
         GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), px + 10, py + 10, cardH);
+        if (own && GachaCards.isWip(GachaCards.index(c.id()))) GachaArt.drawWip(g, px + 10, py + 10, cardH);
         stars(g, px + 10 + cw / 2, py + 14 + cardH, stars, 1.0f);
         g.drawString(font, own ? "Owned" : "Not won yet", px + 10, py + 26 + cardH, own ? 0xFF7CFF9C : 0xFF909090, false);
         int tx = px + 10 + cw + 12, tw = pw - cw - 34, ty = py + 10, bottom = py + ph - 12;

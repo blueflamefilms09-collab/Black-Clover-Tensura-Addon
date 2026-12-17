@@ -49,6 +49,7 @@ public final class GachaRevealHud {
             int cw = Math.max(2, (int) (w * Math.abs(2f * k - 1f)));
             ResourceLocation tex = face ? GachaArt.face(GachaCards.ALL.get(idx).id()) : GachaArt.back(res.rarity());
             g.blit(tex, x + (w - cw) / 2, y, cw, h, 0f, 0f, 640, 896, 1024, 1024);
+            if (face && cw == w && GachaCards.isWip(idx)) GachaArt.drawWip(g, x, y, h);
             if (k >= 1f) {
                 String line = res.got() == 0 ? "NEW" : res.got() == 1 ? "+STAR" : res.got() == 2 ? "+SHARDS" : res.name();
                 var font = mc.font;

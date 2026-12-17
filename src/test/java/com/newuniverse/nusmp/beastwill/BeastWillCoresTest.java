@@ -71,8 +71,8 @@ class BeastWillCoresTest {
 
     @org.junit.jupiter.api.Test
     void oneOfOneWillIsTakenUntilTheHolderIsGone() {
-        org.junit.jupiter.api.Assertions.assertTrue(BeastWillRules.takenByOther("a", 100, 105, "b"));
-        org.junit.jupiter.api.Assertions.assertFalse(BeastWillRules.takenByOther("a", 100, 105, "a"));
+        org.junit.jupiter.api.Assertions.assertTrue(BeastWillRules.takenByOther("a", 100, 101, "b"));
+        org.junit.jupiter.api.Assertions.assertFalse(BeastWillRules.takenByOther("a", 100, 101, "a"));
         org.junit.jupiter.api.Assertions.assertFalse(BeastWillRules.takenByOther("a", 100, 100 + BeastWillRules.ONE_OF_ONE_EXPIRE_DAYS + 1, "b"));
         org.junit.jupiter.api.Assertions.assertFalse(BeastWillRules.takenByOther(null, 0, 5, "b"));
     }

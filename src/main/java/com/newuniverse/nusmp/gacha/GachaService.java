@@ -196,6 +196,7 @@ public final class GachaService {
                 GachaCards.Card c = pool.get(p.getRandom().nextInt(pool.size()));
                 GachaState.Got got = s.add(c.id(), r);
                 if (got == GachaState.Got.NEW && r.ordinal() >= GachaRules.Rarity.UR.ordinal()) p.getServer().getPlayerList().broadcastSystemMessage(Component.literal(p.getName().getString() + " drew " + c.name() + " (" + r + ")!").withStyle(ChatFormatting.GOLD), false);
+                if (NUConfig.GACHA_WIP_CARDS.get() && GachaCards.isWip(GachaCards.index(c.id()))) p.sendSystemMessage(Component.literal("[Gacha] " + c.name() + " is a work in progress: the card is yours, but it does not summon anything yet.").withStyle(ChatFormatting.YELLOW));
                 return new GachaNet.Result(ord, GachaCards.index(c.id()), got.ordinal(), c.name());
             }
         }
@@ -254,6 +255,7 @@ public final class GachaService {
         GachaCards.Card c = GachaCards.ALL.get(idx);
         long now = p.level().getGameTime();
         if (!s.owns(c.id())) return false;
+        if (NUConfig.GACHA_WIP_CARDS.get() && GachaCards.isWip(idx)) { if (tell) p.displayClientMessage(Component.literal(c.name() + " is a work in progress: it cannot be summoned yet.").withStyle(ChatFormatting.YELLOW), true); return false; }
         if (s.recovering(c.id(), now)) { if (tell) p.displayClientMessage(Component.literal(c.name() + " is recovering (" + s.recoverLeft(c.id(), now) / 20 + " s).").withStyle(ChatFormatting.GRAY), true); return false; }
         Map<String, Integer> m = mine(p.getUUID());
         if (m.containsKey(c.id()) && p.level() instanceof ServerLevel lv0 && lv0.getEntity(m.get(c.id())) != null) return false;

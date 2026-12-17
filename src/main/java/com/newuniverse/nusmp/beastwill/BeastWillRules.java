@@ -115,12 +115,15 @@ public final class BeastWillRules {
     public static boolean lowerThan(BeastRank core, BeastRank will) { return core != null && will != null && core.ordinal() < will.ordinal(); }
 
     // ------------------------------------------------------------------ 6.79.0: top-tier (legendary, SS) wills are 1-of-1
-    /** A holder who has not been seen for this many days gives a 1-of-1 will back to the world. */
-    public static final int ONE_OF_ONE_EXPIRE_DAYS = 14;
+    /** 6.80.1 (owner): a 1-of-1 will stays with the player who absorbed it for this many real days, then it goes back into the world's pool (anyone, the old holder too, may get it again). */
+    public static final int ONE_OF_ONE_EXPIRE_DAYS = 3;
 
-    /** True when somebody else holds the 1-of-1 will: a holder exists, is not the asker, and was seen within the expiry. */
-    public static boolean takenByOther(String holder, long lastSeenDay, long today, String asker) {
-        return holder != null && !holder.isEmpty() && !holder.equals(asker) && today - lastSeenDay <= ONE_OF_ONE_EXPIRE_DAYS;
+    /** True when the claim is still running: absorbed on {@code claimDay}, today is less than the expiry later. */
+    public static boolean claimActive(long claimDay, long today) { return today - claimDay < ONE_OF_ONE_EXPIRE_DAYS; }
+
+    /** True when somebody else holds the 1-of-1 will: a holder exists, is not the asker, and the claim is still running. */
+    public static boolean takenByOther(String holder, long claimDay, long today, String asker) {
+        return holder != null && !holder.isEmpty() && !holder.equals(asker) && claimActive(claimDay, today);
     }
 
     // ------------------------------------------------------------------ the data bounds

@@ -32,6 +32,7 @@ public final class NUConfig {
     public static final ModConfigSpec.BooleanValue GACHA_STAGES;
     public static final ModConfigSpec.IntValue GACHA_UNIQUE_CEILING;
     public static final ModConfigSpec.DoubleValue GACHA_UNIQUE_COST_MULT, GACHA_MASTERY_PER_ROLL, GACHA_MASTERY_DAILY_PCT;
+    public static final ModConfigSpec.BooleanValue GACHA_WIP_CARDS;
 
     // DanMachi
     public static final ModConfigSpec.DoubleValue FIREBOLT_DAMAGE;
@@ -164,6 +165,7 @@ public final class NUConfig {
         GACHA_UNIQUE_COST_MULT = b.comment("Multiplier on the roll price at the weak Unique stage (2.0 = double).").defineInRange("gachaUniqueCostMult", 2.0, 0.0, 100.0);
         GACHA_MASTERY_PER_ROLL = b.comment("Mastery the Unlimited Gacha gains per roll (so rolling masters the Unique and unlocks the Ultimate). 0 = rolls give no mastery.").defineInRange("gachaMasteryPerRoll", 5.0, 0.0, 1000.0);
         GACHA_MASTERY_DAILY_PCT = b.comment("The most mastery of the Unlimited Gacha that rolling can give per day, as a percent of the skill's maximum (6.77.3, so it cannot be farmed to the Ultimate in a day). 100 = no limit.").defineInRange("gachaMasteryDailyPct", 5.0, 0.0, 100.0);
+        GACHA_WIP_CARDS = b.comment("6.81.0: the 30 newer Gacha cards cannot be summoned yet (work in progress). false = they summon like the others.").define("gachaWipCards", true);
         b.pop();
 
         b.push("danmachi");

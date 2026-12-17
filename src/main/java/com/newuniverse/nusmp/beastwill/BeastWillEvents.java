@@ -33,16 +33,13 @@ public final class BeastWillEvents {
         bus.addListener((ServerStoppingEvent e) -> BeastWillManager.clearAll());
     }
 
-    static void onTick(PlayerTickEvent.Post e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.tick(p); BeastWillSlot.tick(p); } }
+    static void onTick(PlayerTickEvent.Post e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.tick(p); BeastWillSlot.tick(p); if (p.tickCount % 1200 == 600) BeastWillOneOfOne.enforce(p); } }
 
-    static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.onEnter(p); touchHolder(p); } }
-
-    private static void touchHolder(ServerPlayer p) { if (p.getServer() != null) BeastWillLedger.get(p.getServer()).touch(p.getUUID().toString(), System.currentTimeMillis() / 86_400_000L); }
+    static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) { BeastWillManager.onEnter(p); BeastWillOneOfOne.enforce(p); } }
 
     static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
         BeastWillManager.onLogout(p);
-        touchHolder(p);
         BeastWillApi.forget(p.getUUID());
     }
 

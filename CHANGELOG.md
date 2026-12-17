@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.81.0: 30 new Gacha card designs, WORK IN PROGRESS tape, top-tier wills return after 3 days
+
+NEW: the 30 card designs you made (Hearthguard ... Grace of the First Dawn) are the card faces. These 30 cards cannot be summoned yet: they show their stats with a yellow/black "WORK IN PROGRESS" caution tape across the card, winning one tells you it does not summon anything yet, and `summon` refuses them (also the auto-resummon). Server config `gachaWipCards` (default true; false = they summon like the others). The tape is client-only drawing (2 fills + one text per card).
+NEW: the four top-tier (SS, legendary) Beast Wills are 1-of-1 and go back into the world's pool 3 real days after the player took them (`BeastWillOneOfOne`, login + once a minute; wills held before this rule start their 3 days at the next login; the holder gets "has returned to the world"). `/beastwill release <will>` frees one at once. Their cores still cannot be fed or absorbed.
+REPLACED: the old symbol-only faces of those 30 cards (kept in `docs/owner/art/gacha_card_faces_v1/`). The new faces are stored as 256-colour PNGs (6.6 MB instead of 34 MB): lossy, looks the same in a side-by-side check.
+COST: no per-tick work; one ledger map read per player per minute; client draws one tape per visible WIP card.
+TESTS: `BeastWillCoresTest` (3-day claim) passes locally; Minecraft-side code only checked by CI.
+NOT DONE: nothing was seen in a game.
+
 ## 6.80.0: Shinso / System rework (merged from the SHINSO-UI lane)
 
 NEW: the skill wheel skips locked skills (`wheelShowsOnlyUnlocked`); five new casts so all ten System skills are usable (Parallel Thought, Form Transformation, Doppelganger Creation, Skill Taker, High-Speed Thought; `/multiverse shishou system cast <id>`); one merged "Sword skills" tab of 45 filled slots (`systemMergedSkills`); a Stats page with the wielder and the sword; Evolve rebuilt as evolution lines (`systemEvolveLines`); a Library with an 8-book shelf, opening a book and studying it for bounded perks (`systemLibraryBooks`, `/multiverse shishou system library ...`); a sword AI that picks the highest-EP hostile (`swordAi`, a switch on the Casts page, `/multiverse shishou system switch sword_ai`); System Lady AI (`systemLadyAi`); the Casts rows aligned and the mouse sway back; 14 own cast effects with a new sprite sheet (bounded: 24 live, 20 quads); 6 advancements. Details: `docs/owner/handoff/shinso_ui.md`.

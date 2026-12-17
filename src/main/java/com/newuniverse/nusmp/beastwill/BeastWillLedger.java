@@ -59,12 +59,14 @@ public final class BeastWillLedger extends SavedData {
 
     public void claim(String will, String uuid, long today) { if (holders.size() < 64) { holders.put(will, uuid + ";" + today); setDirty(); } }
 
-    /** The holder was seen today (login / logout): every 1-of-1 will they hold stays theirs. */
-    public void touch(String uuid, long today) {
-        boolean ch = false;
-        for (java.util.Map.Entry<String, String> e : holders.entrySet()) if (e.getValue().startsWith(uuid + ";") && !e.getValue().endsWith(";" + today)) { e.setValue(uuid + ";" + today); ch = true; }
-        if (ch) setDirty();
+    /** True when {@code uuid} holds the 1-of-1 will with a claim that is still running. */
+    public boolean heldBy(String will, String uuid, long today) {
+        String v = holders.get(will);
+        if (v == null || !v.startsWith(uuid + ";")) return false;
+        try { return BeastWillRules.claimActive(Long.parseLong(v.substring(v.indexOf(';') + 1)), today); } catch (NumberFormatException e) { return false; }
     }
+
+    public boolean hasEntry(String will) { return holders.containsKey(will); }
 
     public boolean release(String will) { boolean r = holders.remove(will) != null; if (r) setDirty(); return r; }
 
