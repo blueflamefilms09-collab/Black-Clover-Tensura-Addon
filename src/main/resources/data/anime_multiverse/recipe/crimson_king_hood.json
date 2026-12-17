@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "minecraft:redstone_block"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:crimson_king_hood",
+    "count": 1
+  }
+}

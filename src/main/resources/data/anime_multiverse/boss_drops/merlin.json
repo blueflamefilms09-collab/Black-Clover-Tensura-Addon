@@ -33,6 +33,46 @@
       "max": 1,
       "first_kill_only": false,
       "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:starless_orrery",
+      "chance": 0.06,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:starweaver_vestments_hood",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:starweaver_vestments",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:starweaver_vestments_leggings",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
+    },
+    {
+      "item": "anime_multiverse:starweaver_vestments_boots",
+      "chance": 0.04,
+      "min": 1,
+      "max": 1,
+      "first_kill_only": false,
+      "killer_only": true
     }
   ]
 }
