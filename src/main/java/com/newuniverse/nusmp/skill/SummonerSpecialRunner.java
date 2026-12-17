@@ -24,7 +24,7 @@ import java.util.List;
 public final class SummonerSpecialRunner {
     private SummonerSpecialRunner() {}
 
-    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until";
+    public static final String K_CD = "nusmp_sp_cd", K_BURST = "nusmp_sp_burst", K_REFLECT = "nusmp_sp_reflect", K_REFLECT_UNTIL = "nusmp_sp_reflect_until", K_FORCE = "nusmp_sp_force";
 
     /** Called by the follower itself, on the server, every 10 ticks. */
     public static void tick(SummonBeast f) {
@@ -45,7 +45,11 @@ public final class SummonerSpecialRunner {
             else data.putInt(K_BURST, 0);
             return;
         }
-        if (!SummonerSpecials.ready(now, data.getLong(K_CD))) return;
+        long force = data.getLong(K_FORCE);                                 // All Awaken: use the move now, ignoring the wait
+        boolean forced = force > 0 && now >= force;
+        if (force > 0 && !forced) return;
+        if (forced) data.putLong(K_FORCE, 0L);
+        if (!forced && !SummonerSpecials.ready(now, data.getLong(K_CD))) return;
         if (!target || f.distanceToSqr(t) > m.range() * m.range()) return;  // a move starts only against a foe in its reach
 
         boolean used = switch (m.kind()) {
@@ -124,7 +128,7 @@ public final class SummonerSpecialRunner {
                 yield n > 0;
             }
         };
-        if (used) data.putLong(K_CD, now + m.cooldown());
+        if (used) data.putLong(K_CD, now + (SummonerArts.inTerritory(owner, f) ? (long) (m.cooldown() * com.newuniverse.nusmp.skill.rules.SummonerArtRules.TERRITORY_COOLDOWN) : m.cooldown()));   // King's Territory: specials twice as fast
     }
 
     /** Admin: every follower of this owner is ready again at once. Returns how many. */

@@ -493,6 +493,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onProjectile);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.thread.ThreadSpells::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerArts::onIncomingDamage);   // 6.76.0: Phoenix Pact of Summoner of Beginnings
         com.newuniverse.nusmp.soul.PaladinEffects.init();
         com.newuniverse.nusmp.soul.PaladinEffects.EFFECTS.register(modEventBus);
         modEventBus.addListener(com.newuniverse.nusmp.soul.PaladinNet::register);

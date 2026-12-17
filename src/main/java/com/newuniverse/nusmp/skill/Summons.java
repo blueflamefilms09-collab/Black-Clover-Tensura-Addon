@@ -236,6 +236,26 @@ final class Summons {
         return b;
     }
 
+    /** Grand Muster: one follower of each Hell Mode creature around {@code center}, at most {@code count}, fighting for {@link com.newuniverse.nusmp.skill.rules.SummonerArtRules#MUSTER_TICKS} ticks, outside the card cap. Returns how many appeared. */
+    static int muster(ServerPlayer owner, Tier tier, int count, Vec3 center) {
+        ServerLevel level = owner.serverLevel();
+        SummonSpecies[] all = SummonSpecies.values();
+        int made = 0;
+        for (int i = 0; i < all.length && made < count; i++) {
+            Mob b = create(owner, SummonerPower.cardOf(all[i]), tier, 0, all[i]);
+            if (b == null) continue;
+            b.getPersistentData().putLong(UNTIL, level.getGameTime() + com.newuniverse.nusmp.skill.rules.SummonerArtRules.MUSTER_TICKS);
+            b.getPersistentData().putBoolean(SummonerPower.K_GUEST, true);
+            double ang = Math.PI * 2.0 * i / all.length;
+            double y = center.y + (all[i].flying ? 1.0 : 0.0);
+            b.moveTo(center.x + Math.cos(ang) * 3.0, y, center.z + Math.sin(ang) * 3.0, (float) Math.toDegrees(ang) + 90.0f, 0.0F);
+            if (!level.noCollision(b)) b.moveTo(center.x, y, center.z, owner.getYRot(), 0.0F);
+            if (level.addFreshEntity(b)) { track(owner, b); made++; }
+        }
+        if (made > 0) SkillFx.ring(level, center, 3.0, 0xFFE860);
+        return made;
+    }
+
     /** Followers that take a card slot (a cast's guest does not). */
     static List<Mob> cards(ServerPlayer player) {
         List<Mob> all = owned(player);

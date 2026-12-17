@@ -89,6 +89,7 @@ public final class SummonerPower {
         int rank = data.getInt(K_RANK), clsIdx = data.getInt(K_CLASS);
         UltimateClass cls = clsIdx >= 0 && clsIdx < UltimateClass.values().length ? UltimateClass.values()[clsIdx] : null;
         Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, data.getInt(K_TIER)))];
+        if (SummonerArts.inTerritory(owner, follower)) abilityMult *= com.newuniverse.nusmp.skill.rules.SummonerArtRules.TERRITORY_DAMAGE;   // King's Territory: +30 % for followers inside
         double raw = SummonerPowerRules.rawHit(tier, rank, Summons.commandOf(follower), abilityMult, NUConfig.summonerArmyPower());
         float scaled = BalanceLaw.damage(owner, target, (float) raw, data.getDouble(K_MASTERY), cls);   // K_CLASS is only written for an Ultimate tier, so a Unique's follower reads the plain law
         long now = follower.level().getGameTime();
@@ -162,6 +163,9 @@ public final class SummonerPower {
             return SummonerPowerRules.godStep(n.tier(inst, p), NUSkill.masteryFrac(inst));
         } catch (RuntimeException e) { return -1; }
     }
+
+    /** Takes {@code cost} from the bar (never below 0). */
+    static void spend(ServerPlayer p, int cost) { p.getPersistentData().putInt(K_SPIRIT, Math.max(0, spirit(p) - Math.max(0, cost))); }
 
     /** Adds to the bar, never above the bar's size for the player's step. Returns the new value. */
     static int addSpirit(ServerPlayer p, int gain, int step) {

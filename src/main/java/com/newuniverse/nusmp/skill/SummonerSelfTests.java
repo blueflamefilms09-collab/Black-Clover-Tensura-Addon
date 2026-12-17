@@ -90,6 +90,8 @@ public final class SummonerSelfTests {
         var plan = com.newuniverse.nusmp.skill.rules.SummonerFightRules.healthPlan(8, 3, 12.0, 100);
         if (plan.attribute() > 1024.0 || plan.reduction() < 0.0 || plan.reduction() > 0.8) return Result.fail("the health plan left its bounds");
         if (com.newuniverse.nusmp.skill.rules.SummonerFightRules.pierceScale(0.5, 1.0) != 2.0 || com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(4) != 5000) return Result.fail("the God step numbers are off");
+        for (var art : com.newuniverse.nusmp.skill.rules.SummonerArtRules.Art.values())
+            if (com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(art.requiredStep()) < art.cost) return Result.fail("the bar of step " + art.requiredStep() + " cannot hold " + art.id);
         int moves = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);
