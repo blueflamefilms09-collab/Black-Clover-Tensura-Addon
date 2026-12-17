@@ -21,6 +21,17 @@ public class KitExtraSkill extends NUSkill {
         this.passive = !row.passives().isEmpty();
     }
 
+    /** 6.67.0 (owner): the skill's name wears its NPC's colour (the kit's rgb, with a lighter second tone), not a hash hue. */
+    @Override protected int[] nameColors() {
+        int c = kit.rgb() & 0xFFFFFF, hi = lighten(c);
+        return new int[]{hi, c, hi};
+    }
+
+    private static int lighten(int c) {
+        int r = c >> 16 & 255, g = c >> 8 & 255, b = c & 255;
+        return ((r + (255 - r) / 2) << 16) | ((g + (255 - g) / 2) << 8) | (b + (255 - b) / 2);
+    }
+
     public Kit kit() { return kit; }
     public Row row() { return row; }
     public boolean isPassive() { return passive; }

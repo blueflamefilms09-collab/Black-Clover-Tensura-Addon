@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.67.0: follower skill names wear their NPC's colour
+
+- CHANGED (owner): every follower kit skill (the 80 rows) now shows its name in its NPC's own colour in the skill list, tooltips and the acquire text (a lighter tone of the kit colour, drifting), instead of a hash colour. Crimson Sovereign's skills, including Throne of a Thousand Swords, are crimson (the NPC's colour is red, not green).
+- NOT DONE: the skill ICONS (the icon pass), the "Retired magic" entries (64 placeholder ids that must stay registered for old saves; I need to know where you see them), and the Gacha pool: tell me which items do nothing without a grimoire so I can add them to the exclusion list (skills, grimoires, skill books are already excluded since 6.51.0).
+
 ## 6.66.1: Gacha mode order corrected
 
 - CHANGED (owner): the Unlimited Gacha wheel is Roll x1, Roll x10, Collection, Summon, Recall.
