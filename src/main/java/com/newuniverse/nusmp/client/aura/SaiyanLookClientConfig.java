@@ -48,7 +48,7 @@ public final class SaiyanLookClientConfig {
                 .define("tailWrap", false);
         TAIL_ALL_FORMS = b.comment("true: every transformed Saiyan form wears the monkey tail, not only the Super Saiyan 4 forms. Default false. Looks only.")
                 .define("tailAllForms", false);
-        GOKU_NPC_LOOK = b.comment("true (default, 6.77.0): the Goku boss in his Base form wears the remade Goku NPC look (the npc_skin_guide skin with the approved Saiyan base hair as 3D wedges). false: the older Base look. Other forms are unchanged. Looks only.")
+        GOKU_NPC_LOOK = b.comment("true (default): the Goku boss wears the remade Goku NPC look in every one of his 14 forms (npc_skin_guide skin, approved Saiyan hair as 3D wedges). false: the older looks. Looks only.")
                 .define("gokuNpcLook", true);
         STRAND_HAIR = b.comment("true (default, 5.9.0): the Saiyan hair is built from strands, each a chain of tapered cubes that bend and sway one after the other (the head part carries it). false: the older fixed Blender mesh hair. Needs saiyan.hair. Looks only.")
                 .define("strandHair", true);

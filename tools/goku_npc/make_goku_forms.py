@@ -32,9 +32,21 @@ FORMS = [
  ("mastered_ultra_instinct", "13 Mastered UI", "#f6f8ff", (BASE, 1.1, .75), ("#a0a8c0", "#ffffff", "#7a8098"), NAVY, [(244, 248, 255)], "halo"),
 ]
 
+def face(s, eyes, fid):
+    """A clean, symmetric Goku face over the template's front: brow, then a 2 x 2 eye (white on the outside, dark iris inside, a light catch-light under it). The template's own eye had one grey and one white pixel on the wrong sides and the fringe wedges ran over it."""
+    dark, light, lash = eyes
+    for y in range(3, 7):                                             # the hat layer must not cover the eyes
+        for x in range(8): s.px("head", "front", x, y, None, over=True)
+    for x in (1, 2, 5, 6):
+        if fid != "super_saiyan_3": s.px("head", "front", x, 3, lash)    # brows (Super Saiyan 3 has none)
+    for xw, xi in ((1, 2), (6, 5)):
+        s.px("head", "front", xw, 4, "#f2f2f8"); s.px("head", "front", xi, 4, dark)
+        s.px("head", "front", xw, 5, "#d4d2e2"); s.px("head", "front", xi, 5, light)
+
 def build(n, fid, hair, shape, eyes, gi, name):
     s = Skin({"s": SKIN, "h": ramp(hair, 1.25), "k": ramp(hair, 1.25), "o": ramp(gi["gi"], 1.05), "b": ramp(gi["sash"], 1.1), "y": ramp("#f0c53a"), "u": ramp(gi["boot"], 1.1), "w": ramp("#eeeef4", .8)})
     paint_head(s, "asta", *eyes)
+    face(s, eyes, fid)
     R = lambda *a: list(a)
     s.strip("body", ["oooo|oobbbboo|oooo|oooooooo", "oooo|ooobbooo|oooo|oooooooo"] + ["oooo|oooooooo|oooo|oooooooo"] * 6 + ["bbbb|bbbbbbbb|bbbb|bbbbbbbb"] * 2 + ["oooo|oooooooo|oooo|oooooooo"] * 2, seed=3)
     s.cap("body", "top", ["oooooooo"] * 4); s.cap("body", "bottom", ["oooooooo"] * 4)
@@ -51,8 +63,12 @@ def build(n, fid, hair, shape, eyes, gi, name):
     e = Armour({"h": s.mats["h"]}, 128)
     def spike(k0, yaw, lean, ln, wd, segs):
         hang = lean > 100; tl = lean if hang else lean * km; ln *= 1 if hang else lm
+        if hang and wd < 3.5 and ln < 7: ln = min(ln, 2.4); tl = min(tl, 118)              # fringe: ends above the brow, never over the eyes
         a = math.radians(yaw); r = min(2.4 / max(abs(math.sin(a)), abs(math.cos(a)), .01), 2.9) * min(1, tl / 45)
         x, y, z = round(-math.sin(a) * r, 2), round(30.9 - max(0, tl - 30) * .035, 2), round(-math.cos(a) * r, 2); top = y - 1
+        if hang and ln >= 9:                                          # a long lock (Super Saiyan 3): it grows from the back and sides of the skull and FALLS down, never out like a wing
+            b = max(abs(math.sin(a)), abs(math.cos(a)), .01); rr = min(3.7 / b, 4.6)
+            x, y, z = round(-math.sin(a) * rr, 2), 28.4, round(-math.cos(a) * rr, 2); top = y - 1; tl = min(179, 170 + 8 * abs(math.sin(a)))
         wts = [.78 ** k for k in range(segs)]; sw = sum(wts)
         for k in range(segs):
             wide = max(1, round(wd * .58 * (1 - .78 * k / max(1, segs - 1)))); tall = max(1, round(ln * .85 * wts[k] / sw))
@@ -70,16 +86,38 @@ def aura(im, auras, extra):
         base.alpha_composite(g)
     if extra in ("red", "red2"):                                     # the Kaio-ken's red over the body
         tint = Image.new("RGBA", im.size, (255, 50, 50, 34 if extra == "red" else 44)); rgba = Image.alpha_composite(rgba, Image.composite(tint, Image.new("RGBA", im.size, (0, 0, 0, 0)), diff))
-    fig = rgba.copy(); fig.putalpha(diff); base.alpha_composite(fig)
-    d = ImageDraw.Draw(base); import random; rnd = random.Random(7); W, H = im.size
+    fig = rgba.copy(); fig.putalpha(diff)
+    import random
+    rnd = random.Random(7); W, H = im.size
+    fx = Image.new("RGBA", im.size, (0, 0, 0, 0)); d = ImageDraw.Draw(fx); back = Image.new("RGBA", im.size, (0, 0, 0, 0)); db = ImageDraw.Draw(back)
+    edge = [(x, y) for y in range(0, H, 3) for x in range(0, W, 3) if diff.getpixel((x, y)) > 0]
+    def bolt(x, y, ang, length, width, col, depth=0):
+        """a jagged stroke that forks: the main arc and one or two thinner branches, each segment bends a little"""
+        pts = [(x, y)]
+        for _ in range(int(length // 9)):
+            ang += rnd.uniform(-.7, .7); x += math.cos(ang) * 9; y += math.sin(ang) * 9; pts.append((x, y))
+            if depth < 2 and rnd.random() < .22: bolt(x, y, ang + rnd.choice((-1, 1)) * rnd.uniform(.5, 1.0), length * .45, max(1, width - 1), col, depth + 1)
+        d.line(pts, fill=col + (255,), width=width, joint="curve")
+    def flames(col, n, tall):
+        """curved flame tongues rising off the body edge"""
+        for _ in range(n):
+            x, y = rnd.choice(edge); h = rnd.uniform(tall * .5, tall); sway = rnd.uniform(-10, 10); w0 = rnd.uniform(5, 9)
+            db.polygon([(x - w0 * 1.6, y), (x + sway * .5, y - h * .6), (x + sway, y - h), (x + sway * .4 + w0 * .5, y - h * .55), (x + w0 * 1.6, y)], fill=(255, 150, 60, 200))
+            db.polygon([(x - w0, y), (x + sway * .5, y - h * .5), (x + sway * .8, y - h * .8), (x + w0, y)], fill=col + (230,))
+    def motes(col, n):
+        """soft glowing motes: bright centre, halo, bigger near the body, smaller higher up"""
+        for _ in range(n):
+            x, y = rnd.choice(edge); x += rnd.uniform(-14, 14); y -= rnd.uniform(0, H * .22); r = rnd.uniform(1.5, 3.2) * (1 - .4 * (1 - y / H))
+            d.ellipse((x - r * 2.4, y - r * 2.4, x + r * 2.4, y + r * 2.4), fill=col + (50,)); d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, 255))
+    if extra in ("red", "red2"): flames(auras[0], 30 if extra == "red2" else 22, 80)
     if extra in ("bolt", "gold", "red2"):
-        col = (255, 226, 90) if extra != "red2" else (255, 90, 110)
-        for _ in range(7 if extra != "red2" else 5):
-            x = rnd.uniform(W * .15, W * .85); y = rnd.uniform(H * .08, H * .5); pts = [(x, y)]
-            for _ in range(4): x += rnd.uniform(-14, 14); y += rnd.uniform(10, 26); pts.append((x, y))
-            d.line(pts, fill=col + (255,), width=2)
-    if extra == "gold":
-        for _ in range(26): x = rnd.uniform(W * .1, W * .9); y = rnd.uniform(H * .05, H * .95); d.ellipse((x - 2, y - 2, x + 2, y + 2), fill=(255, 214, 80, 230))
+        col = (255, 244, 150) if extra != "red2" else (255, 120, 140)
+        for _ in range(4 if extra != "gold" else 6):
+            x, y = rnd.choice(edge); bolt(x, y, rnd.uniform(-2.6, -.5), rnd.uniform(40, 80), 2, col)
+    if extra == "gold": motes((255, 214, 80), 34)
+    if extra == "halo": motes((235, 240, 255), 22)
+    base.alpha_composite(back.filter(ImageFilter.GaussianBlur(2.5))); base.alpha_composite(fig)
+    glow2 = fx.filter(ImageFilter.GaussianBlur(3)); base.alpha_composite(glow2); base.alpha_composite(fx)
     return base.convert("RGB")
 
 def main():

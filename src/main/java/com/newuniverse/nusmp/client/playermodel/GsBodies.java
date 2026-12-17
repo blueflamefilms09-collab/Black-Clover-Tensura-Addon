@@ -57,18 +57,18 @@ public final class GsBodies {
     // ================================================================================================ Goku
     public static final class Goku implements PlayerBody<ArcBoss> {
         private final PlayerBodies.Boss<ArcBoss> base = new PlayerBodies.Boss<ArcBoss>(false, false, -1) {
-            @Override protected String first(ArcBoss e) { return npc(e) ? GsLooks.GOKU_NPC : GsLooks.goku(step(e)); }
+            @Override protected String first(ArcBoss e) { return npc(e) ? GsLooks.gokuCc(step(e)) : GsLooks.goku(step(e)); }
         };
 
-        /** The remade Goku NPC look: Base form and the client setting on (and the look is shipped). */
-        static boolean npc(ArcBoss e) { return (step(e) == 0 || step(e) == KAIOKEN_BASE) && com.newuniverse.nusmp.client.aura.SaiyanLookClientConfig.gokuNpcLook() && PlayerAssets.hasLook(GsLooks.GOKU_NPC); }
+        /** The remade Goku NPC look of this form: the client setting on and the look shipped. */
+        static boolean npc(ArcBoss e) { return com.newuniverse.nusmp.client.aura.SaiyanLookClientConfig.gokuNpcLook() && PlayerAssets.hasLook(GsLooks.gokuCc(step(e))); }
 
         /** CC Goku's Kaio-ken form (ladder index 11) wears the Base look with a red aura. */
         static final int KAIOKEN_BASE = 11, KAIOKEN_20 = 12, TREE = 13;
 
         static int step(ArcBoss e) { return e instanceof GokuBoss g ? g.formIdx() : 0; }
 
-        @Override public PlayerLook look(ArcBoss e) { return lookOf(npc(e) ? GsLooks.GOKU_NPC : GsLooks.goku(step(e))); }
+        @Override public PlayerLook look(ArcBoss e) { return lookOf(npc(e) ? GsLooks.gokuCc(step(e)) : GsLooks.goku(step(e))); }
 
         @Override
         public void dynamic(ArcBoss e, float partial, Dynamic d) {

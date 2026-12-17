@@ -30,6 +30,9 @@ public final class GsLooks {
     /** The remade Goku NPC look (Base form only, client setting saiyan.gokuNpcLook). */
     public static final String GOKU_NPC = "gs_goku_npc";
 
+    /** The look of a CC Goku form made with the NPC skin guide (every form: skin plus 3D hair wedges); the id is built from the ladder step's form id. Used when the client setting saiyan.gokuNpcLook is on. */
+    public static String gokuCc(int step) { return "gs_goku_cc_" + com.newuniverse.nusmp.arc.goku.GokuLadder.stepAny(step).id(); }
+
     public static String goku(int step) { return GOKU.get(Math.max(0, Math.min(GOKU.size() - 1, step))); }
 
     public static String sinbad(int equipIdx) { return SINBAD.get(Math.max(0, Math.min(SINBAD.size() - 1, equipIdx))); }

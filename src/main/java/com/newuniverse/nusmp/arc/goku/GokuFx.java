@@ -40,6 +40,44 @@ final class GokuFx {
         }
     }
 
+    /**
+     * The signature of a form on top of the steady aura (every fourth tick, only with richFx): Kaio-ken forms throw tongues of red flame upward, lightning forms draw a short jagged arc off the body instead of random
+     * sparks, the Universe Tree form lifts a few golden motes in a slow helix, Ultra Instinct a silver shimmer. At most about 9 particles in 3 packets per call, through the per-tick particle budget.
+     */
+    static void formFx(ServerLevel sl, LivingEntity e, String id, boolean kaio) {
+        if (!GokuBossConfig.richFx()) return;
+        double x = e.getX(), y = e.getY(), z = e.getZ(), h = e.getBbHeight(), w = e.getBbWidth();
+        long t = sl.getGameTime();
+        boolean redFlame = kaio || id.contains("kaioken");
+        if (redFlame) {                                                                       // flame tongues: dark red root, orange tip, rising
+            int n = take(sl, 3);
+            if (n > 0) sl.sendParticles(dust(0xE02818, 1.9f), x, y + 0.4, z, n, w * 0.55, 0.2, w * 0.55, 0.0);
+            int up = take(sl, 2);
+            if (up > 0) Fx.spray(sl, FxThemes.WORLD, FxOld.END_ROD, x, y + 0.3, z, up, w * 0.5, 0.1, w * 0.5, 0.16);
+        }
+        if (id.contains("universe_tree")) {                                                  // golden motes climbing a helix round the body
+            double a = t * 0.35, k = (t % 40) / 40.0;
+            int n = take(sl, 2);
+            for (int i = 0; i < n; i++) sl.sendParticles(dust(0xFFD860, 0.8f), x + Math.cos(a + i * Math.PI) * w * 0.8, y + h * k, z + Math.sin(a + i * Math.PI) * w * 0.8, 1, 0, 0, 0, 0);
+        }
+        if (id.contains("ultra_instinct")) {
+            int n = take(sl, 2);
+            if (n > 0) sl.sendParticles(dust(0xE8F0FF, 0.7f), x, y + h * 0.5, z, n, w * 0.9, h * 0.5, w * 0.9, 0.0);
+        }
+        if (GokuLadder.electric(Math.max(0, GokuLadder.indexOfAny(id)))) {                    // one jagged arc of three short strokes
+            int n = take(sl, 4);
+            if (n >= 2) {
+                var r = e.getRandom();
+                double a = r.nextDouble() * Math.PI * 2, px = x + Math.cos(a) * w * 0.5, py = y + h * (0.2 + 0.6 * r.nextDouble()), pz = z + Math.sin(a) * w * 0.5;
+                DustParticleOptions d = dust(0xFFFFFF, 0.7f), g = dust(id.contains("blue") || id.contains("ultra") ? 0x9FD8FF : 0xFFE060, 1.1f);
+                for (int i = 0; i < n; i++) {
+                    sl.sendParticles(i % 2 == 0 ? d : g, px, py, pz, 1, 0, 0, 0, 0);
+                    px += Math.cos(a) * 0.28 + (r.nextDouble() - 0.5) * 0.3; py += (r.nextDouble() - 0.5) * 0.4; pz += Math.sin(a) * 0.28 + (r.nextDouble() - 0.5) * 0.3;
+                }
+            }
+        }
+    }
+
     /** A flat ring of dust (the shock of a power-up, the ground mark of a Spirit Bomb). 4.107.0 (richFx): a second, inner ring of white-ish dust and a few rising motes. */
     static void ring(ServerLevel sl, Vec3 c, double radius, int rgb, int points) {
         if (GokuBossConfig.richFx() && radius > 1.0) ringInner(sl, c, radius, rgb, points);
