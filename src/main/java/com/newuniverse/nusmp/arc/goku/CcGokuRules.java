@@ -17,6 +17,13 @@ public final class CcGokuRules {
    /** With form bars on, one bar is this share of what it was (14 bars instead of 11 would make the fight longer): 11 / 14. */
    public static final double BAR_SHARE = 11.0 / 14.0;
 
+   /** The owner's decision: 100 times the strongest bosses of base Tensura, TR Nightmare and Tensura More Skills (setting ccStrength). */
+   public static final double STRENGTH = 100.0;
+   /** Highest values of those bosses. Health: Avalon Novari. Spiritual health: Beretta. Attack: Zeldris. Read again when one of the mods is updated. */
+   public static final double RIVAL_HEALTH = 100000.0, RIVAL_SPIRIT = 260000.0, RIVAL_ATTACK = 600.0;
+   /** Weights of GokuBossMath today. */
+   private static final double HEALTH_WEIGHT = 0.6, DAMAGE_WEIGHT = 0.3;
+
    /** Every other boss of the mod stays at or under this share of Goku's Base EP. */
    public static final double OTHERS = 0.9;
    /** Goku has at least this many times the health and damage of the strongest other boss. Same as GokuOmegaMath.MARGIN. */
@@ -123,6 +130,26 @@ public final class CcGokuRules {
    public static double curve(double ep) {
       double e = pos(ep, BASE_EP);
       return e <= KNEE ? 1.0 + 2.5 * Math.max(0.0, Math.log10(Math.max(1.0, e)) - 3.0) : 12.0 + PER_TENFOLD * Math.log10(e / KNEE);
+   }
+
+   /** 1 at 100 million EP, more when the player makes him stronger. Never under 1. */
+   private static double growth(double baseEp, double weight) {
+      return Math.max(1.0, (1.0 + weight * (curve(baseEp) - 1.0)) / (1.0 + weight * (curve(BASE_EP) - 1.0)));
+   }
+
+   /** Health he must be worth, all bars together. rival = RIVAL_HEALTH or RIVAL_SPIRIT, ownStrongest = the strongest other boss of this mod. */
+   public static double targetHealth(double baseEp, double rival, double ownStrongest, double strength) {
+      return aboveOthers(pos(rival, RIVAL_HEALTH) * pos(strength, STRENGTH), ownStrongest) * growth(baseEp, HEALTH_WEIGHT);
+   }
+
+   /** The game cuts max health off (Tensura: 10,000, TR Nightmare: 100,000). So his bar stays small and every hit is divided by this. */
+   public static double toughness(double targetHealth, double realMaxHealth, int bars) {
+      return Math.max(1.0, pos(targetHealth, 1.0) / (pos(realMaxHealth, 1.0) * Math.max(1, bars)));
+   }
+
+   /** Damage of one punch before the limits. The limit per hit (capHit) always comes after it. */
+   public static double targetAttack(double baseEp, int form, double formStrength, double ownStrongest, double strength) {
+      return aboveOthers(RIVAL_ATTACK * pos(strength, STRENGTH), ownStrongest) * growth(baseEp, DAMAGE_WEIGHT) * formDamage(form, formStrength);
    }
 
    /** A Goku saved by an older version: his old form number (0 to 10) to the new one. */

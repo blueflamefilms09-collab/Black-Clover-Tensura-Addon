@@ -127,6 +127,7 @@ public final class GokuBossCommand {
             ok(ctx, "Goku: " + GokuBoss.formName(b.formIdx()) + " (place " + b.rank() + "/" + b.topRank() + ", " + (b.cc() ? "CC" : "old") + "), health " + (int) b.getHealth() + "/" + (int) b.getMaxHealth()
                     + ", health x" + String.format(java.util.Locale.ROOT, "%.2f", b.healthFactor()) + ", damage x" + String.format(java.util.Locale.ROOT, "%.2f", b.damageFactorValue()) + ", punch " + String.format(java.util.Locale.ROOT, "%.1f", b.base()));
             ok(ctx, "  EP: " + b.epReport());
+            ok(ctx, String.format(java.util.Locale.ROOT, "  100 times (ccStrength %.0f): every hit on him is divided by %.1f (spiritual hits by %.1f); his attack factor is %.0f x his base punch of %d", GokuBossConfig.ccStrength(), b.toughness(), b.spiritToughness(), b.damageFactorValue(), (int) GokuBoss.CHARACTER.attack()));
         }
         return all.size();
     }

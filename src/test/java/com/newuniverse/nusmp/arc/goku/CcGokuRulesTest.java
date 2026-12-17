@@ -198,6 +198,25 @@ class CcGokuRulesTest {
         assertFalse(CcGokuMoveTable.nearSegment(new double[] {5, 0, 3}, new double[] {0, 0, 0}, new double[] {9, 0, 0}, 1.5));
     }
 
+    /** The 100 times (pack v2): at least 100 times the health, spiritual health and attack of the strongest bosses of the three mods, whatever the game's health limit is. */
+    @Test void hundredTimes() {
+        double[][] rivals = {{99999, 99999, 99}, {100000, 165000, 150}, {48000, 260000, 480}, {32000, 0, 420}, {24000, 0, 600}, {24000, 58000, 120}, {3000, 3200, 100}};
+        for (double p = 0; p < 1e14; p = p * 3 + 1) for (double[] r : rivals) for (double cut : new double[] {10000, 30000, 100000, 1e9}) for (int bars : new int[] {1, 14}) {
+            double h = CcGokuRules.targetHealth(base(p), CcGokuRules.RIVAL_HEALTH, 30000, 100), s2 = CcGokuRules.targetHealth(base(p), CcGokuRules.RIVAL_SPIRIT, 0, 100);
+            ok(h >= 100 * r[0] && s2 >= 100 * r[1], "100 times the health of every boss");
+            ok(CcGokuRules.targetAttack(base(p), 0, 1, 0, 100) >= 100 * r[2], "100 times the attack, already in Base");
+            ok(cut * bars * CcGokuRules.toughness(h, cut, bars) >= h * 0.999999, "the game's health limit takes nothing away");
+        }
+        ok(CcGokuRules.toughness(Double.NaN, 0, 0) >= 1 && CcGokuRules.toughness(5, 1e9, 1) == 1, "toughness never makes him weaker");
+        ok(CcGokuRules.targetHealth(1e8, 1e5, 0, 1) == 1e5 && CcGokuRules.targetHealth(1e8, 1e5, 2e7, 100) == 2.5e7, "the setting works; a stronger boss of this mod lifts him");
+        // the pack's table: 1 million player -> 10.0 million health, 26.0 million spiritual health, 60,000 attack in Base, 360,000 in the last form
+        assertEquals(1.0e7, CcGokuRules.targetHealth(base(1e6), CcGokuRules.RIVAL_HEALTH, 0, 100), 1e4);
+        assertEquals(2.6e7, CcGokuRules.targetHealth(base(1e6), CcGokuRules.RIVAL_SPIRIT, 0, 100), 1e4);
+        assertEquals(60000, CcGokuRules.targetAttack(base(1e6), 0, 1, 0, 100), 1.0);
+        assertEquals(360000, CcGokuRules.targetAttack(base(1e6), 13, 1, 0, 100), 1.0);
+        assertEquals(1.0e8, base(1e6), 1.0);                                   // EP stays 100 million (owner's final decision)
+    }
+
     @Test void idsMapToForms() {
         for (int i = 0; i < CcGokuRules.FORMS.size(); i++) assertEquals(i, CcGokuRules.indexOfId(CcGokuRules.FORMS.get(i).id()));
         assertEquals(0, CcGokuRules.indexOfId("nope"));

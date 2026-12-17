@@ -39,7 +39,7 @@ public final class GokuBossConfig {
     public static final double DEFAULT_EP_START = 1.0e9, DEFAULT_EP_END = 1.0e10, DEFAULT_EP_CEILING = 1.0e11, DEFAULT_EP_CLIMB = 10.0, DEFAULT_EP_PLAYER_SHARE = 0.01;
     /** CC Goku (docs/owner/goku_pack/CC_GOKU_BOSS.md). New names on purpose: an old file keeps its old epStart. */
     public static final ModConfigSpec.BooleanValue CC_GOKU, CC_NEW_MOVES;
-    public static final ModConfigSpec.DoubleValue CC_BASE_EP, CC_PLAYER_MULT, CC_CAP_MARGIN;
+    public static final ModConfigSpec.DoubleValue CC_BASE_EP, CC_PLAYER_MULT, CC_CAP_MARGIN, CC_STRENGTH;
     public static final ModConfigSpec.ConfigValue<String> STRONGER_THAN_GOKU;
     public static final int DEFAULT_GLOBAL_CAP = 2, DEFAULT_ENRAGE_MINUTES = 12;
     public static final double DEFAULT_OMEGA_HEALTH = 2.5, DEFAULT_OMEGA_DAMAGE = 1.5, DEFAULT_OMEGA_MAX_HIT = 0.5, DEFAULT_OMEGA_DODGE = 0.85;
@@ -158,6 +158,8 @@ public final class GokuBossConfig {
                 .defineInRange("ccPlayerMultiplier", CcGokuRules.PLAYER_MULT, 0.1, 10.0);
         CC_CAP_MARGIN = b.comment("CC Goku: if the server has a Tensura base EP cap (Tensura's energy config maxAura + maxMagicule, 2 billion by default), his last form stands this share above it (0.10 = 10 % above). Tensura itself cannot hold more than its cap, so the number is kept by this mod and Tensura gets the cap.")
                 .defineInRange("ccCapMargin", CcGokuRules.CAP_MARGIN, 0.0, 1.0);
+        CC_STRENGTH = b.comment("CC Goku: how many times stronger than the strongest bosses of base Tensura, TR Nightmare and Tensura More Skills he is in health, spiritual health and attack (100). Tensura cuts max health at 10,000, so his bar stays small and every hit on him is divided (toughness) instead. Lower it (20 = five times shorter fights) only with the owner's word. EP is not affected: ccBaseEp stays 100 million.")
+                .defineInRange("ccStrength", CcGokuRules.STRENGTH, 1.0, 1000.0);
         STRONGER_THAN_GOKU = b.comment("CC Goku: ids (comma separated, namespace optional) of bosses that may be stronger than him because of their own lore. EMPTY on purpose: never fill it without asking the owner. Every other boss stays at or under 90 % of his Base EP.")
                 .define("strongerThanGoku", "");
         CC_NEW_MOVES = b.comment("CC Goku: the 16 new attacks (each with a visible warning). False = only the old eight.")
@@ -271,6 +273,8 @@ public final class GokuBossConfig {
     public static double ccPlayerMultiplier() { return get(CC_PLAYER_MULT); }
 
     public static double ccCapMargin() { return get(CC_CAP_MARGIN); }
+
+    public static double ccStrength() { return get(CC_STRENGTH); }
 
     public static String strongerThanGoku() { return get(STRONGER_THAN_GOKU); }
 

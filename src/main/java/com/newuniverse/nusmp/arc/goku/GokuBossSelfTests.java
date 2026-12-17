@@ -119,6 +119,8 @@ public final class GokuBossSelfTests {
         double strong = CcGokuRules.baseEp(5.0e12, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
         if (strong < 5.0e12 * 2.0 * GokuBossConfig.ccPlayerMultiplier() / 2.0 - 1.0) bad.add("he does not grow with a 5 trillion EP player: " + strong);
         for (int i = 0; i < GokuLadder.size(); i++) if (!CcGokuRules.FORMS.get(CcGokuRules.fromOldIndex(i)).id().equals(GokuLadder.step(i).id())) bad.add("old form " + i + " does not convert");
+        if (CcGokuRules.targetHealth(b, CcGokuRules.RIVAL_HEALTH, 0.0, GokuBossConfig.ccStrength()) < CcGokuRules.RIVAL_HEALTH * GokuBossConfig.ccStrength() - 1.0) bad.add("the target health is under ccStrength x the strongest rival");
+        if (CcGokuRules.targetAttack(b, 0, 1.0, 0.0, GokuBossConfig.ccStrength()) < CcGokuRules.RIVAL_ATTACK * GokuBossConfig.ccStrength() - 1.0) bad.add("the target attack is under ccStrength x the strongest rival");
         double cap = GokuEpCap.tensuraCap();
         if (cap < 0.0 || Double.isNaN(cap)) bad.add("Tensura cap reads " + cap);
         if (cap > 0.0 && CcGokuRules.written(CcGokuRules.trueEp(1.0e8, CcGokuRules.FORMS.size() - 1, cap, GokuBossConfig.ccCapMargin()), cap) > cap) bad.add("the written EP passes Tensura's cap");

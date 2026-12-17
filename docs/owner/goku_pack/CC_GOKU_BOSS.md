@@ -15,6 +15,7 @@ For the Claude that builds Multiverse of Anime. Everything about today's boss wa
 
 - **Double the player's EP** (`ccPlayerMultiplier` = 2.0). The owner decided this.
 - The strongest boss of the whole mod. All others below him, unless their lore says otherwise.
+- **100 times stronger than the strongest bosses of base Tensura, TR Nightmare and Tensura More Skills**, with all his abilities scaled to it. See "100 times stronger".
 
 ## What is wrong today
 
@@ -76,6 +77,8 @@ EP in millions. "Damage" is times his Base damage. All new numbers are at least 
 - `SaiyanForms` already has `kaioken`. The other two new ids are only for the boss: put them into `GokuLadder.EXTRAS`, like `mastered_ultra_instinct`. Do not give them to players.
 - Old worlds save his form as a number. Change it once with `CcGokuRules.fromOldIndex`, and save a mark that it was done.
 
+**Icons:** this boss needs none now. If you make one (drop, skill, boss bar), it is animated. **Every icon is animated**, even if it only moves a little. The owner wants this for all icons, also later ones.
+
 **Left out on purpose:** Super Saiyan 4 and its Limit Breaker belong to Xeno Goku in Heroes. The Berserk forms are Goku under evil control; pictures of Blue Berserk are in `images/`, if the owner wants them.
 
 ## Health and damage
@@ -92,6 +95,58 @@ Use `CcGokuRules.curve(baseEp)` in the place of `GokuBossMath.epCurve(ep, epCap)
 These are factors before the preset, Omega and the other settings. Up to 25 million EP the curve is the same one players have. After that a player's own bonus stands still at 12 and Goku's goes on slowly: +2 for every ten times more EP.
 
 **Still fair:** one hit never takes more than `maxHitPercent` (30 %) or, with Omega, 50 % of a player's health. Keep both limits, and call them last.
+
+These factors no longer decide his strength alone: the next part sets how much he must be worth at least.
+
+## 100 times stronger
+
+The strongest numbers of the bosses in the three mods, read from their jars (Tensura 2.0.1.4 and 2.0.1.5, TR Nightmare 1.0.6.1 and 1.0.6.6, Tensura More Skills 0.0.5 and 0.0.5.2):
+
+| | Strongest boss | Its value | Goku in Base | Last form |
+|---|---|---|---|---|
+| Health | Avalon Novari (More Skills); Veldanava (TR Nightmare) has 99,999 | 100,000 | 10 million | the same |
+| Spiritual health | Beretta (More Skills) | 260,000 | 26 million | the same |
+| Attack | Zeldris (TR Nightmare) | 600 | 60,000 | 360,000 |
+| EP | Veldanava (TR Nightmare) | 100 million | 100 million | 1 billion |
+
+Base Tensura is far below: at most 3,000 health, 100 attack, 1.6 million EP. Armour: give Goku at least 255 and toughness 520, the highest of those bosses, so that the health can be compared.
+
+**EP stays at 100 million** by default, because the owner asked for that number. The 100 times is in health, spiritual health and damage. If he wants it in the EP too, set `ccBaseEp` to 10 billion; nothing else has to change.
+
+All of it still grows with the player:
+
+| Strongest player | Health | Spiritual health | Attack, Base | Attack, last form |
+|---|---|---|---|---|
+| 1 million | 10.0 million | 26.0 million | 60,000 | 360,000 |
+| 100 million | 10.4 million | 27.1 million | 62,326 | 373,953 |
+| 1 billion | 11.9 million | 30.9 million | 70,051 | 420,305 |
+| 10 billion | 13.3 million | 34.6 million | 77,776 | 466,657 |
+
+**Do not write 10 million into `MAX_HEALTH`.** Tensura cuts it at 10,000 (`tensura/entity/attribute_config.toml`, `maxHP`), and TR Nightmare 1.0.6.6 lifts that to 100,000. So the 30,000 health he has today can already be cut off. Do not change the limit, it is for every player and creature. Instead:
+
+1. His real health stays as it is now.
+2. `toughness(targetHealth(...), getMaxHealth(), bars)` says by how much every hit on him is divided. `bars` is the number of form bars he really goes through, or 1 without `formBars`: the 10 million are for all bars together.
+3. Divide in one place only, before `BossBudget`, for normal, true and spiritual damage. No kind of damage may go around it. For spiritual damage use `RIVAL_SPIRIT` and his real spiritual health.
+4. Preset, `healthMultiplier`, `damageMultiplier` and `playerFactor` go on top of the target. Do not also multiply by `healthFactor` and `damageFactor`, or it counts twice. Leave out the limits 400, 120, 96 and 48 here.
+5. Damage: `targetAttack` in the code of the hit, not in the attribute `ATTACK_DAMAGE` (limit 10,000). Each move takes it times its "Hit" from the table below.
+
+**He must stay beatable:**
+
+- `maxHitPercent` and the column "At most of a player's health" stay, and come last. With 60,000 attack nearly every hit reaches its limit, so for players **that column is now his real damage**. Without it every touch would kill.
+- Followers, tamed and summoned creatures of players get the same limit. Otherwise he wipes out a whole army with one wave.
+- "Hit him for 5 %" (Spirit Bomb) and "4 %" (last Spirit Bomb) count the damage **before** it is divided, against his real health. Otherwise nobody can ever break them.
+- `BossBudget` (6 % of his health each second) stays.
+- He heals as a share of his real health, as today. If he heals faster than a strong group hurts him, the fight never ends: try that in the game.
+
+**How long the fight is**, without pauses, misses or healing:
+
+| Damage per second, all players together | Time for 10 million |
+|---|---|
+| 1,000 | 2 hours 47 minutes |
+| 5,000 | 33 minutes |
+| 20,000 | 8 minutes |
+
+That is what 100 times means. If it is too long, the owner can lower `ccStrength`; 20 makes it five times shorter. Do not lower it without asking him.
 
 ## Attacks
 
@@ -159,6 +214,7 @@ Use new names. A server that has run the mod keeps its old `epStart` of 1 billio
 | `ccGoku` | true | false = exactly the Goku of before, with `epStart`, `epEnd` and 11 forms |
 | `ccBaseEp` | 100000000 | lowest EP in Base |
 | `ccPlayerMultiplier` | 2.0 | times the strongest player's EP, 0.1 to 10 |
+| `ccStrength` | 100 | how many times stronger than the strongest bosses of the three mods, 1 to 1000 |
 | `strongerThanGoku` | empty | ids of bosses that may be stronger than him, because of their lore |
 | `ccNewMoves` | true | the 16 new attacks |
 
@@ -168,15 +224,15 @@ Use new names. A server that has run the mod keeps its old `epStart` of 1 billio
 
 1. Put `CcGokuRules.java` into `arc/goku` and the test into the self-tests.
 2. Settings. Then `applyEp`, `spawnBase` and `smartTarget`: with `ccGoku` use `baseEp`, `held`, `formEp`.
-3. `applyScaling`: `curve` in the place of `epCurve`.
+3. `applyScaling`: `curve` in the place of `epCurve`. Then the 100 times: `targetHealth`, `toughness`, `targetAttack`.
 4. The ladder with 14 forms, the change for old worlds, sounds and looks of the three new forms.
 5. The 16 new attacks, a few at a time. Each one with warning, limit and test.
 6. All other bosses below him: the limit for their EP, the full list for health and damage, the test.
-7. In the game: a player with 1 million EP, one with 1 billion EP, and two players together.
+7. In the game: a player with 1 million EP, one with 1 billion EP, and two players together. Write down how long each fight takes and tell the owner.
 
 ## What was checked
 
-- `CcGokuRules` compiled against the 6.68.0 jar, 793 checks passed: never under 100 million, always at least double, every form has more EP and damage than the one before, never weaker than today, every other boss has less EP, old form numbers are right, silly numbers do no harm.
+- `CcGokuRules` compiled against the 6.68.0 jar, 5,842 checks passed: never under 100 million, always at least double, every form has more EP and damage than the one before, never weaker than today, at least 100 times the health, spiritual health and attack of the strongest bosses of the three mods whatever the game's health limit is, every other boss has less EP, old form numbers are right, silly numbers do no harm.
 - **Not checked:** nothing was run in Minecraft. The attacks are designed, not coded. The numbers of the attacks are first values and need a fight.
 - His Heroes forms: God, Blue, Blue Kaio-ken x20 and Ultra Instinct are in Wikipedia's episode list; Universe Tree Power and its two attacks are in the Dragon Ball wiki. True Ultra Instinct is from the manga; it stays because your boss has it. The form multipliers are mine, not from the series.
 - The pictures in `images/` are only to look at. Never put them into the jar. More of them: `goku_part1of2.zip` and `goku_part2of2.zip`, sent earlier.

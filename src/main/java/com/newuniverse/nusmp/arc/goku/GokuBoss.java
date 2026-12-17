@@ -119,6 +119,8 @@ public class GokuBoss extends ArcBoss {
     private long lastLongAt = -100000L;
     /** CC Goku: the Hakai's purple ball was hit during its warning (it fails), and Universe 7's Spirit Bomb has been used in this fight (once a fight). */
     private boolean hakaiBroken, finalBombUsed;
+    /** CC Goku, the 100 times: every hit on him is divided by these (normal and true damage, and spiritual damage), before the damage budget. 1 = off (old Goku, or the target is already inside his real bar). */
+    private double ccToughness = 1.0, ccSpiritToughness = 1.0;
     private List<Move> ccPool;
     private int ccPoolKey = -2;
     private GokuBossMath.Reading reading = new GokuBossMath.Reading(GokuBossMath.Preset.OVERPOWERED.floorEp(), GokuBossMath.Source.PRESET);
@@ -507,10 +509,23 @@ public class GokuBoss extends ArcBoss {
         boolean cc = GokuBossConfig.ccGoku();               // CC Goku: the curve of his BASE EP, which never stops growing (the form is already in his damage per form)
         double curve = cc ? CcGokuRules.curve(ccBase()) : GokuBossMath.epCurve(reading.ep(), params.epCap());
         double hf = omega.health(GokuBossMath.healthFactorAt(curve, players, params)), df = omega.damage(GokuBossMath.damageFactorAt(curve, players, params));
+        double ccDamage = -1.0;
+        if (cc) {                                                // the 100 times (docs/owner/goku_pack): a target health he is worth, a toughness that divides every hit, a target attack
+            var rivals = GokuOmega.rivals();
+            double ep = ccBase(), str = GokuBossConfig.ccStrength();
+            double pf = GokuBossMath.playerFactor(GokuBossMath.countedPlayers(players, params.playerCap()), params.perPlayerBonus());
+            double pfd = 1.0 + GokuBossMath.DAMAGE_PLAYER_SHARE * (pf - 1.0);
+            int bars = GokuBossConfig.formBars() ? topRank() + 1 : 1;
+            double th = CcGokuRules.targetHealth(ep, CcGokuRules.RIVAL_HEALTH, GokuOmegaMath.rivalEhpCeiling(rivals), str) * params.preset().health() * params.healthMultiplier() * pf;
+            double ts = CcGokuRules.targetHealth(ep, CcGokuRules.RIVAL_SPIRIT, 0.0, str) * params.preset().health() * params.healthMultiplier() * pf;
+            ccToughness = CcGokuRules.toughness(th, getMaxHealth(), bars);
+            ccSpiritToughness = CcGokuRules.toughness(ts, spiritMax(), bars);
+            ccDamage = CcGokuRules.targetAttack(ep, 0, 1.0, GokuOmegaMath.rivalDpsCeiling(rivals), str) * params.preset().damage() * params.damageMultiplier() * pfd / Math.max(1.0, CHARACTER.attack());
+        }
         if (cc && !omega.on()) { hf = Math.max(hf, omega.floorHealth()); df = Math.max(df, omega.floorDamage()); }   // the strongest boss of the mod: the floors already hold the 1.25 margin over every other boss at its largest multiplier (with Omega on, Omega's own floors do this)
         healthFactor = GokuBossMath.powered(hf, GokuBossConfig.powerHealth(), up, GokuBossMath.MAX_HEALTH_FACTOR * 2.0)
                 * GokuBossMath.barFactor(GokuBossConfig.formBars(), GokuBossConfig.formBarShare() * (cc ? CcGokuRules.BAR_SHARE : 1.0));          // CC: 14 bars instead of 11, so each is 11/14 of the old share
-        damageFactor = GokuBossMath.powered(df, GokuBossConfig.powerDamage(), up, GokuBossMath.MAX_DAMAGE_FACTOR * 2.0);
+        damageFactor = ccDamage >= 0.0 ? ccDamage : GokuBossMath.powered(df, GokuBossConfig.powerDamage(), up, GokuBossMath.MAX_DAMAGE_FACTOR * 2.0);     // CC: the target attack, no limit; the form's damage stays in the attribute modifier
         pace = GokuBossMath.paceFactor(reading, params);
         AttributeInstance max = getAttribute(Attributes.MAX_HEALTH);
         if (max == null) return;
@@ -753,7 +768,7 @@ public class GokuBoss extends ArcBoss {
         baseDamage = GokuBossMath.punchDamage(baseDamage, pn, magic, GokuBossConfig.punchMul());          // 4.98.0: fists hit far harder
         boolean om = omega.on() && victim instanceof Player;
         float dealt = om ? omega.hit(victim, baseDamage) : bossDamage(victim, baseDamage);       // Omega: no 40% law cap in between, only the Omega cap below
-        if (victim instanceof Player) {
+        if (victim instanceof Player || (cc() && victim instanceof net.minecraft.world.entity.OwnableEntity oe && oe.getOwnerUUID() != null)) {     // CC: followers, tamed and summoned creatures of players get the same limit
             double share = GokuBossMath.hitShare(GokuBossConfig.hitShare(), pn, magic, GokuBossConfig.punchShare());
             if (src.scalesWithDifficulty() && level().getDifficulty() == Difficulty.HARD) share /= 1.5;     // the game multiplies a mob's damage on Hard after the cap
             if (moveShare > 0.0) share = Math.min(share, moveShare);
@@ -1013,6 +1028,8 @@ public class GokuBoss extends ArcBoss {
             omega.onDodged(source);
             return false;
         }
+        final float before0 = amount;                                          // the blow as it was thrown: the Spirit Bomb break counts this, against his real health
+        if (cc()) amount /= (float) (source.is(SPIRITUAL) ? ccSpiritToughness : ccToughness);       // the one place every kind of damage is divided, before the damage budget
         if (omega.on() && omega.onIncoming(source, amount)) return false;
         float before = getHealth();
         boolean landed = super.hurt(source, amount);
@@ -1022,7 +1039,7 @@ public class GokuBoss extends ArcBoss {
         if (landed && omega.on()) omega.onHurt(source, dealt);
         if (landed && dealt >= getMaxHealth() * 0.06f) BossSpeech.say(this, BossLines.GOKU, "hurt_big");
         if (landed && dealt > 0f && isBombCast(castId())) {
-            bombDamage += dealt;
+            bombDamage += cc() ? before0 : dealt;
             if (bombDamage >= getMaxHealth() * bombLimit(castId())) interruptBomb();
         }
         if (landed && cc() && CcGokuMoves.HAKAI.equals(castId())) hakaiBroken = true;
@@ -1030,6 +1047,22 @@ public class GokuBoss extends ArcBoss {
     }
 
     /** A hard enough hit breaks the Spirit Bomb: the cast is dropped, he is dazed for 3 s and the players see it. */
+    private static final net.minecraft.tags.TagKey<net.minecraft.world.damagesource.DamageType> SPIRITUAL = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.DAMAGE_TYPE, ResourceLocation.fromNamespaceAndPath("tensura", "is_spiritual"));
+
+    /** His real spiritual health (Tensura's attribute), at least 1. */
+    private double spiritMax() {
+        try {
+            return Math.max(1.0, getAttributeValue(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_SPIRITUAL_HEALTH));
+        } catch (RuntimeException | LinkageError none) {
+            return Math.max(1.0, getMaxHealth());
+        }
+    }
+
+    /** CC admin report: the two divisors. */
+    public double toughness() { return ccToughness; }
+
+    public double spiritToughness() { return ccSpiritToughness; }
+
     private static boolean isBombCast(String id) { return "spirit_bomb".equals(id) || CcGokuMoves.FINAL_BOMB.equals(id); }
 
     /** The share of his maximum health that breaks a Spirit Bomb charge: the old 2 %; CC Goku: 5 % (the old bomb) and 4 % (Universe 7's), 3 % when nobody is near to help. */
