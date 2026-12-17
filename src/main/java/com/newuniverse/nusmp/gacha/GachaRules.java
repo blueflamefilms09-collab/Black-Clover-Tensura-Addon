@@ -42,7 +42,7 @@ public final class GachaRules {
     public static Rarity roll(int r, int density, int pityUr, int pitySur) { return roll(r, density, pityUr, pitySur, 10_000); }
 
     /** 6.64.0 (owner): the top rarities are not locked behind density any more: a roll above the place's cap survives with this chance (per 10000) at density 1..6; at the cap or below it is irrelevant. Density 6 has no cap, so it keeps the full rate. */
-    public static final int[] LUCKY = {120, 250, 450, 800, 1500, 10_000};
+    public static final int[] LUCKY = {10, 25, 50, 100, 200, 10_000};
 
     /** Same, with {@code luck} in [0, 10000): a second draw that decides whether an above-cap result survives (10000 = never, the old behaviour). */
     public static Rarity roll(int r, int density, int pityUr, int pitySur, int luck) {

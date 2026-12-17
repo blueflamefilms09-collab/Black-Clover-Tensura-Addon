@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.65.1: gentler top-rarity luck
+
+- CHANGED (owner: the numbers were insane): the chance that a roll above the place's density cap still survives is now 0.1% at density 1, 0.25%, 0.5%, 1% at density 4 and 2% at density 5 (density 6 has no cap). It applies only to a roll that already hit a rarity above the cap, which is itself rare.
+- NOT DONE: the new top tier "EX Singularity" (above God grade, same standing as the Shinso sword's grade). It needs the follower(s) of that tier (who, name, art, kit) before the tier can be added; adding an empty rarity would only break the card screens.
+
 ## 6.65.0: Wizard King is an Ultimate; the Lady reacts to big awakenings
 
 - CHANGED (owner): the Wizard King skill is now an Ultimate (was Unique); same id and abilities, so held skills keep working.
