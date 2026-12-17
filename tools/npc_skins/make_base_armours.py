@@ -118,7 +118,7 @@ def aurora_maid():
     BX(a, 'armorBody', [-4, 16, -2], [8, 8, 4], PT('w', 'g', 'w', 'w', lace), .5, seed=7)
     BX(a, 'armorBody', [-4, 12.4, -2], [8, 2, 4], PT('t', 'g', 'g', 't', lambda f, x, y, fw, fh: 'g' if f == 'front' and x in (3, 4) else None), .45, seed=8)
     BX(a, 'armorBody', [-3.2, 1.8, -3.5], [6.4, 10.4, 1], PT('w', 'g', 'g', None, lambda f, x, y, fw, fh: 't' if f == 'front' and x in (1, 4) and y == 4 else ('p' if f == 'front' and (x, y) == (2, 3) else None)), .05, seed=9, mirror=False)
-    for k, (y, hh) in enumerate(((10, 2), (8.0, 2))): BX(a, 'armorBody', [-5.4 - k * .3, y, -3.6 - k * .2], [10.8 + k * .6, hh, 7.2 + k * .4], PT('w', 'w', 'g', 'w', lambda f, x, y_, fw, fh: '.' if y_ == fh - 1 and x % 2 == 0 and f in ('front', 'back', 'left', 'right') else None), .05, seed=10 + k, mirror=False)
+    for k, (y, hh) in enumerate(((10, 2), (8.0, 2))): BX(a, 'armorRightLeg', [-5.2 - k * .3, y, -3.5 - k * .2], [5, hh, 7], PT('w', 'w', 'g', 'w', lambda f, x, y_, fw, fh: '.' if y_ == fh - 1 and x % 2 == 0 and f in ('front', 'back', 'left', 'right') else None), .05, seed=10 + k)
     BX(a, 'armorBody', [-5, 14.2, 2.6], [10, 2, 1.4], PT('t', None, 't'), 0, seed=12, mirror=False)
     BX(a, 'armorBody', [-2, 12, 3.4], [4, 5, 1], PT('t', 'g', 't'), 0, [0, 0, 10], [0, 16, 3.4], seed=13, mirror=False)
     BX(a, 'armorRightArm', [x0 - .8, 21.4, -2.8], [5, 3, 5.6], PT('w', 'w', 'w', 'w', lambda f, x, y, fw, fh: 't' if y == fh - 1 and f != 'top' else None), .25, [0, 0, 8], [-5, 24, 0], seed=14)
@@ -187,8 +187,8 @@ def clockwork():
     BX(a, 'armorBody', [-4, 12, 2.8], [8, 10, 1.5], PT('b', 'd', 'c', 'd', cog), .1, seed=7, mirror=False)
     BX(a, 'armorBody', [-2.4, 14.4, 4.3], [4.8, 4.8, 1], PT('c', 'd', 'a', 'd', lambda f, x, y, fw, fh: 'a' if f == 'back' and (x, y) == (2, 2) else ('.' if f in ('back', 'front') and x in (0, fw - 1) and y in (0, fh - 1) else None)), .1, seed=8, mirror=False)
     for k, (y, hh, ww) in enumerate(((22, 2.5, 7), (20.2, 1.8, 7))):
-        BX(a, 'armorRightArm', [x0 - 1.6, y, -3.4], [ww, hh, 7], PT('b', 'd', 'd', 'c', lambda f, x, y_, fw, fh: '.' if y_ == 0 and x % 2 == 0 and f != 'top' and k == 0 else None), .1, [0, 0, 3 + k * 4], [-5, 24, 0], seed=9 + k)
-    BX(a, 'armorRightArm', [x0 - 1.6, 24.2, -2], [2, 1.5, 4], PT('s', 'd', 'd'), .05, [0, 0, 10], [-5, 24, 0], seed=11)
+        BX(a, 'armorRightArm', [x0 - 1.0, y, -3], [6, hh, 6], PT('b', 'd', 'd', 'c', lambda f, x, y_, fw, fh: '.' if y_ == 0 and x % 2 == 0 and f != 'top' and k == 0 else None), .1, [0, 0, 3 + k * 4], [-5, 24, 0], seed=9 + k)
+    BX(a, 'armorRightArm', [x0 - .6, 24.0, -2], [2, 1.5, 4], PT('s', 'd', 'd'), .05, [0, 0, 6], [-5, 24, 0], seed=11)
     BX(a, 'armorRightArm', [x0, 12, -2], [4, 6, 4], PT('c', 'd', 'd', 'c', lambda f, x, y, fw, fh: 's' if f == 'front' and (x, y) == (2, 2) else None), .45, seed=12)
     BX(a, 'armorRightArm', [x0 - .3, 17.6, -2.3], [4.6, 1, 4.6], PT('b', None, 'd'), .1, seed=13)
     BX(a, 'armorRightLeg', [-4.2, 5, -2.2], [4, 6, 4], PT('b', 'd', 'c'), .3, seed=14); BX(a, 'armorRightLeg', [-4.6, 7, -3.2], [3.4, 3.4, 1], PT('s', 'd', 'd', None, lambda f, x, y, fw, fh: 'a' if f == 'front' and (x, y) == (1, 1) else None), .1, seed=15)
@@ -205,7 +205,7 @@ def dawnbreaker():
     sun = lambda f, x, y, fw, fh: ('y' if f == 'front' and (x - 3.5) ** 2 + (y - 3.0) ** 2 <= 2.6 else ('o' if f == 'front' and (x - 3.5) ** 2 + (y - 3.0) ** 2 <= 6 else ('y' if f == 'front' and ((x in (0, 7) and y == 3) or (y in (0, 6) and x in (3, 4))) else None)))
     BX(a, 'armorBody', [-4, 16, -2], [8, 8, 4], PT('g', 'y', 'g', 'y', sun), .55, seed=3)
     BX(a, 'armorBody', [-4, 12.2, -2], [8, 3, 4], PT('b', 'g', 'g', 'b', lambda f, x, y, fw, fh: 'y' if f == 'front' and x in (3, 4) and y == 1 else None), .5, seed=4)
-    BX(a, 'armorBody', [-3, 1.5, -3.3], [6, 10.5, 1], PT('w', 'g', 'g', None, lambda f, x, y, fw, fh: 'o' if f == 'front' and (x - 2.5) ** 2 + (y - 3) ** 2 <= 4.5 else ('y' if f == 'front' and (x - 2.5) ** 2 + (y - 3) ** 2 <= 8 else None)), .1, seed=5, mirror=False)
+    BX(a, 'armorRightLeg', [-3, 1.5, -3.3], [3, 10, 1], PT('w', 'g', 'g', None, lambda f, x, y, fw, fh: 'o' if f == 'front' and (x + .5 - 3) ** 2 + (y - 3) ** 2 <= 4.5 else ('y' if f == 'front' and (x + .5 - 3) ** 2 + (y - 3) ** 2 <= 8 else None)), .1, seed=5)     # tabard halves ride on the legs (mirrored), so a stride does not push through them
     BX(a, 'armorBody', [-5, 1.5, 2.8], [10, 22, 1], PT('o', 'g', 'g', 'o', lambda f, x, y, fw, fh: 'y' if f == 'back' and x in (4, 5) and y % 5 == 2 else None), 0, [-4, 0, 0], [0, 24, 3], seed=6, mirror=False)
     for k, (y, rz) in enumerate(((21.4, 6), (19.8, 12))):
         BX(a, 'armorRightArm', [x0 - 1.6 + k * .3, y, -3.4], [7, 2.5, 7], PT('g', 'y', 'y', 'y'), .15, [0, 0, rz], [-5, 24, 0], seed=7 + k)

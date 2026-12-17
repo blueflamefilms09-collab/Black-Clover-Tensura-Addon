@@ -16,5 +16,5 @@ All designs are original, one silhouette each (ART-2's seven armours were checke
 | dawnbreaker | Sunforged Mail | gold breastplate with sun disc, white tabard, orange cape, ray crown |
 
 Honest limits: sizes of boxes are whole texels (the kit needs ints); box counts are about 25-40 per set including the mirrored side (guide says 30-60);
-no helmets that cover faces; swung-pose check done (`armour_swing.png`: right arm back 40, left arm forward 40, right leg forward 32, left leg back 32; front, 3/4, side, back). Findings: Gale's faulds clipped the legs, so they now ride on the leg bones; still slightly clipping when swung: Dawnbreaker's tabard and Aurora's skirt layers (both on the body bone), Clockwork's cog pauldrons against the arm; nothing seen in a game; not wired, no enchant/swap storage;
+no helmets that cover faces; swung-pose check done (`armour_swing.png`: right arm back 40, left arm forward 40, right leg forward 32, left leg back 32; front, 3/4, side, back). Findings, all fixed: Gale faulds, Dawnbreaker tabard and Aurora skirt frills now ride on the leg bones (mirrored halves), Clockwork cog pauldrons made shallower (6x6) so they clear the chest when swung; nothing seen in a game; not wired, no enchant/swap storage;
 wiring into the follower/NPC render is the main lane's step. Pixel-size check (`skin_check.py --geo`) not run yet.
