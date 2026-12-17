@@ -43,6 +43,6 @@ public final class LootClient {
         };
         List<Item> items = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) if (item instanceof LootArmorItem && !e.isItemRegistered(item)) items.add(item);
-        if (!items.isEmpty()) e.registerItem(ext, items.toArray(new Item[0]));
+        if (!items.isEmpty()) com.newuniverse.nusmp.client.ClientExt.register(e, ext, items.toArray(new Item[0]));
     }
 }

@@ -65,7 +65,7 @@ public class DemonSlayerRenderer extends BlockEntityWithoutLevelRenderer {
     }
 
     static void registerExtensions(RegisterClientExtensionsEvent e) {
-        e.registerItem(new IClientItemExtensions() {
+        com.newuniverse.nusmp.client.ClientExt.register(e, new IClientItemExtensions() {
             @Override
             public BlockEntityWithoutLevelRenderer getCustomRenderer() {
                 if (instance == null) instance = new DemonSlayerRenderer();

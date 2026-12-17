@@ -36,7 +36,7 @@ public final class DjinnWeaponClient {
                 return instance;
             }
         };
-        for (DeferredItem<Item> item : DjinnWeaponItems.all()) e.registerItem(ext, item.get());
+        for (DeferredItem<Item> item : DjinnWeaponItems.all()) com.newuniverse.nusmp.client.ClientExt.register(e, ext, item.get());
     }
 
     private static void registerModels(ModelEvent.RegisterAdditional e) {

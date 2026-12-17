@@ -147,7 +147,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
                 return null;
             }
         };
-        for (Supplier<? extends Item> item : WEAPONS) e.registerItem(ext, item.get());
+        for (Supplier<? extends Item> item : WEAPONS) com.newuniverse.nusmp.client.ClientExt.register(e, ext, item.get());
     }
 
     static void registerModels(ModelEvent.RegisterAdditional e) {

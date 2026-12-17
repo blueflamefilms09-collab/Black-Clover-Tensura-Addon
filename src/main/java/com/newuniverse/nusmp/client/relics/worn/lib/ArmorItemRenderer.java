@@ -66,7 +66,8 @@ public final class ArmorItemRenderer extends BlockEntityWithoutLevelRenderer {
         };
         List<Item> items = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) if (candidate(item) && !(item instanceof GeoItem) && !(item instanceof com.newuniverse.nusmp.labyrinth.loot.LootArmorItem) && !(item instanceof com.newuniverse.nusmp.saiyan.armor.SaiyanArmorItem) && !(item instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem)) items.add(item);       // 1.99.0: the dungeon armour registers its own extension (client/loot/LootClient), one per item; so does the Saiyan alloy set (client/saiyan/SaiyanArmorClient) and the Gacha NPC sets (client/gachaarmour/GachaArmourClient, 6.72.3: a second registration crashed the client at start)
-        if (!items.isEmpty()) e.registerItem(ext, items.toArray(new Item[0]));
+        // 6.72.4 (owner, mandatory): one item at a time, so an item another class already claimed can never crash the start of the client again (6.72.3); the first claim stays
+        com.newuniverse.nusmp.client.ClientExt.register(e, ext, items.toArray(new Item[0]));
     }
 
     /** Mod bus: the old models of the converted items, so they can be drawn as the icon. */

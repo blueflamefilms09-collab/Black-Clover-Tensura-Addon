@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.72.4: client item extensions can no longer crash the start (mandatory guard)
+
+NEW: `client/ClientExt.register` is the one way the mod registers client item extensions: item by item, a duplicate is logged once and skipped (first claim stays) instead of killing the client. All 8 registration sites now use it. `ClientExtGuardTest` fails the build on any raw `registerItem(` in client code (passes locally). COST: none per tick, one try per armour/weapon item at start. KEPT: the 6.72.3 exclusion stays. NOT SEEN IN A GAME: still unverified until the client is started.
+
 ## 6.72.3: fix client crash at start (duplicate armour extension)
 
 FIX: the client crashed while starting ("Duplicate client extensions registration for anime_multiverse:cinder_regalia_hood"): the Gacha NPC armour sets were registered twice, by GachaArmourClient and by the generic ArmorItemRenderer. The generic one now skips them. Seen in the owner's crash log with jar 6.69.0 (its release is bad: use 6.72.3 or later). COST: none. TESTS: none new; the crash is only seen by starting the client, so this is unverified until the owner starts it.
