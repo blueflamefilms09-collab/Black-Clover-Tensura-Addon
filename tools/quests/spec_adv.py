@@ -620,9 +620,6 @@ add(SU + "awaken", SU + "grimoire", "Awaken", "\"Wake. The world forgets, but yo
     "minecraft:beacon", ev("summoner.awaken"), frame="goal", xp=60)
 add(SU + "art", SU + "awaken", "A God's Art", "\"A king's word is a law that walks.\" - the Summoner of Beginnings. Cast one of the God arts.",
     "minecraft:nether_star", ev("summoner.art"), frame="challenge", xp=150)
-for art_, nm_ in (("grand_muster", "Grand Muster"), ("kings_territory", "King's Territory"), ("all_awaken", "All Awaken"), ("descent_of_rion", "Descent of Rion")):
-    add(SU + "art_" + art_, SU + "art", nm_, "\"Let it be written.\" - the Summoner of Beginnings. Cast " + nm_ + ".",
-        "minecraft:end_crystal", ev("summoner.art", 1, art_), frame="challenge", xp=100)
 add(SU + "verdict", SU + "art", "Divine Verdict", "\"It was decided before you drew breath.\" - the Summoner of Beginnings. Let your army end a beaten foe with the Divine Verdict.",
     "minecraft:wither_skeleton_skull", ev("summoner.verdict"), frame="challenge", xp=150)
 add(fo + "skill_scroll", fo + "first", "A Witch's Bargain", "\"Gold buys what the world forgot to hide.\" - the Black Market witch. Learn a skill from a scroll she sold you.",

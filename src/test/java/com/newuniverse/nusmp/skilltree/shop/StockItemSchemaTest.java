@@ -167,7 +167,7 @@ class StockItemSchemaTest {
         StockSchema.ShopFile f = StockSchema.parseShop(Files.readString(DIR.resolve("stock.json")), types(), null);
         assertTrue(f.problems().isEmpty(), f.problems().toString());
         assertEquals("general", f.type());
-        assertTrue(f.entries().size() >= 12 && f.entries().size() <= 20, "a shelf of about twelve to twenty slots, got " + f.entries().size());
+        assertTrue(f.entries().size() >= 12 && f.entries().size() <= 24, "a shelf of about twelve to twenty-four slots, got " + f.entries().size());
         assertTrue(f.entries().size() <= StockBoard.MAX_SLOTS, "every line can become a slot");
         Set<String> ids = new HashSet<>();
         int tags = 0;

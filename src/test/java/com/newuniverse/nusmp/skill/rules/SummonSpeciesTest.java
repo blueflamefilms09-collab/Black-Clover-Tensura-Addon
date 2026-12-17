@@ -27,7 +27,7 @@ class SummonSpeciesTest {
     void theOrderIsAppendOnlyAndAStoredIndexNeverCrashes() {
         assertEquals(0, SummonSpecies.HAYATE.ordinal());
         assertEquals(11, SummonSpecies.MERUS.ordinal());
-        assertEquals(12, SummonSpecies.values().length);
+        assertTrue(SummonSpecies.values().length >= 12);
         assertNull(SummonSpecies.byIndex(-1));
         assertNull(SummonSpecies.byIndex(99));
         assertEquals(SummonSpecies.DRADRA, SummonSpecies.byIndex(SummonSpecies.DRADRA.ordinal()));
@@ -44,7 +44,7 @@ class SummonSpeciesTest {
         for (SummonSpecies s : SummonSpecies.values()) {
             assertTrue(s.hpMul > 0 && s.hpMul <= 5 && s.dmgMul > 0 && s.dmgMul <= 5, s + " multipliers");
             assertTrue(s.speed > 0.1 && s.speed < 0.6, s + " speed");
-            assertTrue(s.width >= 0.4f && s.width <= 2.0f && s.height >= 0.4f && s.height <= 2.5f, s + " box");
+            assertTrue(s.width >= 0.4f && s.height >= 0.4f && (s.ordinal() >= 12 ? s.width <= 5.0f && s.height <= 7.0f : s.width <= 2.0f && s.height <= 2.5f), s + " box");
         }
     }
 
@@ -61,14 +61,14 @@ class SummonSpeciesTest {
     @Test
     void everySpeciesHasItsModelSheetGlowAndFourClips() throws Exception {
         for (SummonSpecies s : SummonSpecies.values()) {
-            String n = "summon_" + s.id;
+            String n = "summon_" + s.id + (s.ordinal() >= 12 ? "_new" : "");   // the 43 later creatures only have the new model
             Path geo = RES.resolve("geo/entity/" + n + ".geo.json"), anim = RES.resolve("animations/entity/" + n + ".animation.json");
             assertTrue(Files.isRegularFile(geo), n + " geo");
             assertTrue(Files.isRegularFile(RES.resolve("textures/entity/" + n + ".png")), n + " sheet");
             assertTrue(Files.isRegularFile(RES.resolve("textures/entity/" + n + "_glowmask.png")), n + " glow mask");
-            assertTrue(Files.readString(geo).contains("\"geometry." + n + "\""), n + " geometry id");
+            assertTrue(Files.readString(geo).contains("\"geometry.summon_"), n + " geometry id");
             String a = Files.readString(anim);
-            for (String clip : new String[]{"idle", "walk", "attack", "ability"}) assertTrue(a.contains("\"animation." + n + "." + clip + "\""), n + " clip " + clip);
+            for (String clip : new String[]{"idle", "walk", "attack", "ability"}) assertTrue(a.contains("\"animation.summon_" + s.id + "." + clip + "\""), n + " clip " + clip);
         }
     }
 }

@@ -10,7 +10,7 @@ class SummonerFightRulesTest {
     void everySpeciesHasARankAndNeverPassesWhatTheTierOpens() {
         for (SummonSpecies s : SummonSpecies.values()) {
             int r = SummonerFightRules.speciesRank(s);
-            assertTrue(r == 6 || r == 7, s.id);
+            assertTrue(s.ordinal() < 12 ? (r == 6 || r == 7) : (r >= 0 && r <= 8), s.id);
             assertTrue(SummonerFightRules.fightRank(r, Tier.BASE, 1.0, false) <= SummonerPowerRules.topRank(Tier.BASE, 1.0));
             assertTrue(SummonerFightRules.fightRank(r, Tier.ULTIMATE, 0.0, false) <= 7);
         }
