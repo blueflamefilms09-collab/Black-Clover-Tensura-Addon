@@ -499,6 +499,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.thread.ThreadSpells::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerArts::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerPassives::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onOutgoingDamage);   // party skills (pack file 6)
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerMoveRunner::onIncomingDamage);   // 6.76.0: tether and anchor   // 6.76.0: Shared Burden, Borrowed Wings, First Summoner
         io.github.manasmods.manascore.skill.api.SkillEvents.ACTIVATE_SKILL.register((echoSkill, echoUser, echoKey, echoMode) -> { com.newuniverse.nusmp.skill.SummonerPassives.onActivate(echoSkill.get(), echoUser); return dev.architectury.event.EventResult.pass(); });   // 6.76.0: Echo of the Master
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerWards::onSpawn);                 // 6.76.0: Solarin's ward

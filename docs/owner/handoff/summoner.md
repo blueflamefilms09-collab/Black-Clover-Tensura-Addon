@@ -136,3 +136,9 @@ COST: nothing per tick; one registry pass per purchase or use.
 OWNER DECISIONS: prices (600k-900k / 2.5M-3.5M / 12M-20M gold), whether the witch may sell Unique and Ultimate skills at all (remove the two lines in stock.json to stop).
 Admin: the existing shop admin tools restock the witch; `/skilltest grant` works on any registered skill.
 CAVEATS: not run in Minecraft; the compile is checked by CI only.
+
+## Chunk 6: advancements and the first party skills
+NEW advancements (tab: Unlimited Gacha / followers, no new tab; generator `tools/quests/spec_adv.py`, ids `followers/summoner_*`, `followers/skill_scroll`): The Grimoire, Two Become One (fusion), Awaken, A God's Art, one per God art (Grand Muster, King's Territory, All Awaken, Descent of Rion), Divine Verdict, A Witch's Bargain (skill scroll). Events fired on the server: `summoner.grimoire|fuse|awaken|art|verdict`, `shop.skill_scroll`.
+NEW party skills (pack file 6, owner: the party system works only with Hell Mode on for now): `limit_break` (Krena) and `full_might` (Dogora), extra skills, class `PartyHeroSkill`; every press checks `summonerHellMode`. Krena: +25 % damage and speed 10 s, then 5 s of weakness. Dogora: next hit x3 for 20 % of health (cannot kill). They are in the skill registry, so `/skilltest grant` and the shop scrolls cover them. Icons are a copy of the Firebolt icon for now (placeholder).
+NOT DONE: the Unique and Ultimate steps of Krena and Dogora (Sword Saint, Heavenly Rider Emperor, Berserk Axe, Annihilation Emperor), the other nine heroes, the unlock tasks, Better Combat files and engravings for the two heroes' weapons, advancements for the party skills. Blank Card, Astrel quest and Miren are also not done.
+Build fix: `SummonModelOptions` had a multi-catch of related exceptions; this was the red build on `d4bae303`.

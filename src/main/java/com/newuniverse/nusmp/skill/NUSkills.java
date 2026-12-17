@@ -50,6 +50,9 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, HatiSkill> HATI = SKILLS.register("hati", HatiSkill::new);
 
     // ---- Ultimate evolutions (granted automatically on mastery, see SkillEvolution) ----
+    // Allen's party (pack file 6), first slice: the extra skills of Krena and Dogora; they work with Hell Mode on
+    public static final DeferredHolder<ManasSkill, PartyHeroSkill> LIMIT_BREAK = SKILLS.register("limit_break", () -> new PartyHeroSkill(PartyHeroSkill.Hero.KRENA));
+    public static final DeferredHolder<ManasSkill, PartyHeroSkill> FULL_MIGHT = SKILLS.register("full_might", () -> new PartyHeroSkill(PartyHeroSkill.Hero.DOGORA));
     public static final DeferredHolder<ManasSkill, LordOfSummonsSkill> LORD_OF_SUMMONS = SKILLS.register("lord_of_summons", LordOfSummonsSkill::new);
     public static final DeferredHolder<ManasSkill, HerosArgonautSkill> HEROS_ARGONAUT = SKILLS.register("heros_argonaut", HerosArgonautSkill::new);
     public static final DeferredHolder<ManasSkill, HellConquerorSkill> HELL_CONQUEROR = SKILLS.register("hell_conqueror", HellConquerorSkill::new);

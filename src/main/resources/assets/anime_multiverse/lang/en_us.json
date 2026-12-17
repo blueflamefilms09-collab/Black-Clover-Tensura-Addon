@@ -22514,5 +22514,9 @@
   "advancement.anime_multiverse.followers.skill_scroll.title": "A Witch's Bargain",
   "advancement.anime_multiverse.followers.skill_scroll.desc": "\"Gold buys what the world forgot to hide.\" - the Black Market witch. Learn a skill from a scroll she sold you.",
   "advancement.anime_multiverse.skills.learn_mana_sense_gacha.title": "Learned: Mana Sense",
-  "advancement.anime_multiverse.skills.learn_mana_sense_gacha.desc": "Acquire the skill Mana Sense."
+  "advancement.anime_multiverse.skills.learn_mana_sense_gacha.desc": "Acquire the skill Mana Sense.",
+  "anime_multiverse.skill.limit_break": "Limit Break",
+  "anime_multiverse.skill.limit_break.description": "Krena's extra skill. For ten seconds you hit 25 % harder and move faster, then five seconds of weakness. Party skills work with Hell Mode on.",
+  "anime_multiverse.skill.full_might": "Full Might",
+  "anime_multiverse.skill.full_might.description": "Dogora's extra skill. Your next hit lands three times as hard; it costs a fifth of your health (it can never kill you). Party skills work with Hell Mode on."
 }
