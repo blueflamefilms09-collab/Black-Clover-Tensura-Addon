@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.72.2: fix two failing tests
+
+FIX: 6.70.0 and 6.71.0 did not build: the icon test did not know `mana_sense_gacha` and the GUI-move registry did not know `SummonerScreen` (both now listed). No game change. COST: none. TESTS: the two named tests, run by CI.
+
 ## 6.72.1: one-time credit for old boss kills
 
 Players who killed bosses before 6.72.0 get each of those kills counted as one boss (worth `bossEpPerKill` EP) the first time the gate reads them, once, never lowering EP already recorded. COST: none per tick. TESTS: none new (CI compile only). NOT DONE: bosses killed before 6.72.0 count as one each whatever their EP.

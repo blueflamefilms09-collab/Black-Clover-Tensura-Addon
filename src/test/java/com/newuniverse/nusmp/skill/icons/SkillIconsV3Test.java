@@ -39,7 +39,9 @@ class SkillIconsV3Test {
             // 6.7.0: the Shinso System and the System Lady, painted by tools/shishou/gen_system_art.py, outside the repaint manifest
             "shinso_system", "system_lady", "unlimited_gacha",
             // the Unlimited Gacha's OP stage (docs/unlimited_gacha.md): the staged 32 px picture of the owner's art
-            "unlimited_gacha_ultimate");
+            "unlimited_gacha_ultimate",
+            // 6.70.0: Mana Sense, the Unlimited Gacha toggle (a copy of the Gacha icon until it gets its own)
+            "mana_sense_gacha");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();
