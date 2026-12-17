@@ -24,4 +24,22 @@ class UiScrollTest {
         int[] end = UiScroll.thumb(200, 300, 100);
         assertEquals(100, end[0] + end[1]);
     }
+
+    @org.junit.jupiter.api.Test
+    void draggingTheThumbMovesTheViewAndClamps() {
+        UiScroll u = new UiScroll();
+        // content 400, view 100: thumb 25 high, span 75
+        assertEquals(0, UiScroll.offsetFor(0, 400, 100));
+        assertEquals(300, UiScroll.offsetFor(75, 400, 100));
+        assertEquals(300, UiScroll.offsetFor(500, 400, 100));
+        assertEquals(0, UiScroll.offsetFor(-40, 400, 100));
+        assertEquals(0, UiScroll.offsetFor(10, 90, 100));
+        assertTrue(u.press(100, 10, 100, 0, 100, 400));            // on the thumb
+        assertTrue(u.drag(60, 0, 100, 400));
+        assertTrue(u.offset() > 100 && u.offset() < 300);
+        assertTrue(u.release());
+        assertFalse(u.drag(90, 0, 100, 400));                      // released: no more dragging
+        assertFalse(u.press(10, 10, 100, 0, 100, 400));            // far from the bar
+        assertFalse(u.press(100, 10, 100, 0, 100, 50));            // content fits: no bar
+    }
 }

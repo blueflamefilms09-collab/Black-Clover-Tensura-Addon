@@ -140,6 +140,13 @@ public class GachaFollowerEntity extends io.github.manasmods.tensura.entity.temp
         return r;
     }
 
+    /** 6.59.0 (owner: followers took random "magical poison" tick damage): Tensura's energy upkeep (ExistenceStorage.handleEnergyRegen) gives Magicule Poisoning to a being whose magicule runs low, and a card's energy is set from its level, not grown like a player's. A follower is a summoned spirit of the Gacha, so it cannot be poisoned that way. */
+    @Override
+    public boolean canBeAffected(net.minecraft.world.effect.MobEffectInstance e) {
+        if (e.getEffect().unwrapKey().map(k -> k.location().getPath()).orElse("").equals("magicule_poison")) return false;
+        return super.canBeAffected(e);
+    }
+
     @Override
     public boolean hurt(DamageSource s, float a) {
         var src = s.getEntity();

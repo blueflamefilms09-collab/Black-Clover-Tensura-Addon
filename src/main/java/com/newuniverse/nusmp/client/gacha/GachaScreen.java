@@ -24,6 +24,17 @@ public class GachaScreen extends Screen {
 
     private final UiScroll scroll = new UiScroll();
 
+    /** 6.59.0 (owner): the grid shows the cards grouped by rarity (SR blue, SSR purple, SSSR gold, UR orange, SUR pink), each group in its old order. Display position -> card index; the card indices themselves never change. */
+    private static final int[] SHOWN = shownOrder();
+    private static int[] shownOrder() {
+        Integer[] o = new Integer[GachaCards.ALL.size()];
+        for (int i = 0; i < o.length; i++) o[i] = i;
+        java.util.Arrays.sort(o, java.util.Comparator.comparingInt((Integer i) -> GachaCards.ALL.get(i).rarity().ordinal()));   // stable: ties keep their order
+        int[] r = new int[o.length];
+        for (int i = 0; i < r.length; i++) r[i] = o[i];
+        return r;
+    }
+
     public GachaScreen() { super(Component.literal("Unlimited Gacha")); }
 
     @Override public boolean isPauseScreen() { return false; }
@@ -46,7 +57,7 @@ public class GachaScreen extends Screen {
     private static void ask(int kind, int arg) { PacketDistributor.sendToServer(new GachaNet.Req(kind, arg)); }
 
     /** 6.40.0: the detail card lives in its own column on the left; the grid gets the space that is left, and scrolls. */
-    private int detailH() { return Math.min(200, height - 80); }
+    private int detailH() { return Math.min(200, height - 100); }       // 6.59.0: leaves room for the name line and the buttons underneath
     private boolean hasDetail() { return width >= 560; }
     private int areaX() { return hasDetail() ? 10 + GachaArt.width(detailH()) + 14 : 0; }
     private int viewTop() { return 112; }
@@ -102,9 +113,10 @@ public class GachaScreen extends Screen {
         int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = perRow(), x0 = gridX0(), y0 = viewTop() - scroll.offset();
         scroll.limit(contentH(), viewH());
         g.enableScissor(areaX(), viewTop() - 2, width, viewTop() + viewH());
-        for (int i = 0; i < GachaCards.ALL.size(); i++) {
+        for (int pos = 0; pos < SHOWN.length; pos++) {
+            int i = SHOWN[pos];
             GachaCards.Card c = GachaCards.ALL.get(i);
-            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
+            int x = x0 + (pos % perRow) * step, y = y0 + (pos / perRow) * (h + 28);
             GachaNet.Slot s = v != null && i < v.slots().size() ? v.slots().get(i) : null;
             boolean own = s != null && s.stars() >= 0;
             int col = COL[c.rarity().ordinal()];
@@ -157,7 +169,7 @@ public class GachaScreen extends Screen {
         int ty = y + h + 4;
         if (own) {
             g.drawString(font, c.name(), x, ty, 0xFF000000 | col, false);
-            g.drawString(font, NAME[c.rarity().ordinal()] + "  " + ROLE[Math.max(0, Math.min(4, c.role()))] + "  (click for abilities)", x, ty + 10, 0xFFC8C8E0, false);
+            g.drawString(font, NAME[c.rarity().ordinal()] + "  " + ROLE[Math.max(0, Math.min(4, c.role()))] + "  (double-click for abilities)", x, ty + 10, 0xFFC8C8E0, false);
         } else g.drawString(font, "Not won yet", x, ty, 0xFF808080, false);
     }
 
@@ -166,17 +178,20 @@ public class GachaScreen extends Screen {
     // ---------------------------------------------------------------- 6.51.0: animated stars, the ability sheet
     private int info = -1;
     private final UiScroll infoScroll = new UiScroll();
-    private int infoContent, infoView;
+    private int infoContent, infoView, infoBarX, infoTop;
+    private int lastCard = -1;
+    private long lastClickMs, infoOpenMs;
 
     /** A row of MAX_STARS stars centred at cx: the won ones glow gold and shimmer (a small sine wave along the row), the rest are dim. Draw cost: five glyphs. */
     private void stars(GuiGraphics g, int cx, int y, int won, float scale) {
         int max = GachaRules.MAX_STARS, sw = 9;
         float t = (System.currentTimeMillis() % 100000L) / 1000f;
         g.pose().pushPose(); g.pose().translate(cx, y, 0); g.pose().scale(scale, scale, 1f);
+        g.fill(-max * sw / 2 - 2, -1, max * sw / 2 + 1, 9, 0xAA000000);                                  // 6.59.0: a dark plate behind the row, so the stars show on every card art
         for (int i = 0; i < max; i++) {
             boolean on = i < won;
             float k = on ? 0.72f + 0.28f * (float) Math.sin(t * 4f - i * 0.9f) : 0f;
-            int a = (int) (255 * (on ? 0.8f + 0.2f * k : 0.4f)), r = on ? 255 : 90, gg = on ? (int) (190 + 60 * k) : 90, b = on ? (int) (60 + 90 * k) : 100;
+            int a = (int) (255 * (on ? 0.8f + 0.2f * k : 0.85f)), r = on ? 255 : 130, gg = on ? (int) (190 + 60 * k) : 130, b = on ? (int) (60 + 90 * k) : 150;
             g.drawString(font, "\u2605", -max * sw / 2 + i * sw, 0, (a << 24) | (r << 16) | (gg << 8) | b, on);
         }
         g.pose().popPose();
@@ -185,16 +200,34 @@ public class GachaScreen extends Screen {
     private int infoW() { return Math.min(380, width - 30); }
     private int infoH() { return Math.min(300, height - 50); }
 
+    /** The ability sheet's own background: a vertical gradient in the card's rarity colour, a fine scan-line grid, a double frame with corner studs and a slow light sweep. Fills only; a few dozen per frame. */
+    private void sheetBackground(GuiGraphics g, int x, int y, int w, int h, int col) {
+        int rgb = col & 0xFFFFFF;
+        g.fillGradient(x, y, x + w, y + h, 0xF4100C20, 0xF4050310);
+        g.fillGradient(x, y, x + w, y + Math.min(h, 40), 0x55000000 | rgb, 0x00000000 | rgb);
+        for (int ly = y + 2; ly < y + h - 1; ly += 4) g.fill(x + 1, ly, x + w - 1, ly + 1, 0x10FFFFFF);        // scan lines
+        float t = (System.currentTimeMillis() % 4000L) / 4000f;
+        int sx = x + (int) ((w + 40) * t) - 40;
+        g.fill(Math.max(x + 1, sx), y + 1, Math.min(x + w - 1, sx + 14), y + h - 1, 0x12FFFFFF);               // the light sweep
+        g.renderOutline(x, y, w, h, 0xFF000000 | rgb); g.renderOutline(x + 3, y + 3, w - 6, h - 6, 0x66000000 | rgb);
+        for (int[] d : new int[][]{{x, y}, {x + w, y}, {x, y + h}, {x + w, y + h}}) g.fill(d[0] - 3, d[1] - 3, d[0] + 3, d[1] + 3, 0xFF000000 | rgb);
+    }
+
     private void drawInfo(GuiGraphics g, GachaNet.View v, int mx, int my) {
         if (info >= GachaCards.ALL.size()) { info = -1; return; }
         GachaCards.Card c = GachaCards.ALL.get(info);
         GachaNet.Slot s = v != null && info < v.slots().size() ? v.slots().get(info) : null;
         int stars = s != null ? Math.max(0, s.stars()) : 0, col = COL[c.rarity().ordinal()];
         int pw = infoW(), ph = infoH(), px = (width - pw) / 2, py = (height - ph) / 2;
+        long open = System.currentTimeMillis() - infoOpenMs;
+        float boot = Math.min(1f, open / 420f);                                                              // 6.59.0: boot-up, the sheet unrolls from a scan line, then its lines type in
         g.fill(0, 0, width, height, 0x90000000);
-        g.fill(px, py, px + pw, py + ph, 0xF00A0816); g.renderOutline(px, py, pw, ph, 0xFF000000 | col); g.renderOutline(px + 3, py + 3, pw - 6, ph - 6, 0x66000000 | col);
+        int bh = Math.max(4, (int) (ph * (boot < 0.35f ? 0.04f + boot * 0.4f : 0.18f + (boot - 0.35f) / 0.65f * 0.82f))), by = py + (ph - bh) / 2;
+        sheetBackground(g, px, by, pw, bh, col);
+        if (boot < 1f) { g.drawCenteredString(font, "LINKING...", width / 2, by + bh / 2 - 4, 0xFF000000 | col); return; }
         for (int[] d : new int[][]{{px, py}, {px + pw, py}, {px, py + ph}, {px + pw, py + ph}}) g.fill(d[0] - 3, d[1] - 3, d[0] + 3, d[1] + 3, 0xFF000000 | col);   // corner studs
-        int cardH = Math.min(150, ph - 40), cw = GachaArt.width(cardH);
+        g.fill(px + 6, py + 6, px + pw - 6, py + 8, 0x55000000 | col);                                    // title rule
+        int cardH = Math.min(150, ph - 60), cw = GachaArt.width(cardH);
         boolean own = s != null && s.stars() >= 0;
         GachaArt.draw(g, own ? GachaArt.face(c.id()) : GachaArt.back(c.rarity().ordinal()), px + 10, py + 10, cardH);
         stars(g, px + 10 + cw / 2, py + 14 + cardH, stars, 1.0f);
@@ -204,14 +237,17 @@ public class GachaScreen extends Screen {
         infoContent = lines.size() * 10; infoView = bottom - ty;
         infoScroll.limit(infoContent, infoView);
         g.enableScissor(tx, ty, tx + tw + 8, bottom);
-        int y = ty - infoScroll.offset();
+        int y = ty - infoScroll.offset(), shown = (int) Math.min(lines.size(), (open - 420) / 28 + 1);   // lines type in, one every 28 ms
+        int lineNo = 0;
         for (var l : lines) {
+            if (lineNo++ >= shown) break;
             int color = l.kind() == 0 ? 0xFF000000 | col : l.kind() == 2 ? 0xFFFFE9A0 : l.kind() == 3 ? 0xFFA8A8C0 : 0xFFE6E6F2;
             if (y > ty - 10 && y < bottom) g.drawString(font, l.text(), tx, y, color, l.kind() == 0);
             y += 10;
         }
         g.disableScissor();
-        infoScroll.bar(g, tx + tw + 4, ty, bottom - ty, lines.size() * 10);
+        infoBarX = tx + tw + 4; infoTop = ty;
+        infoScroll.bar(g, infoBarX, ty, bottom - ty, lines.size() * 10);
         g.drawString(font, "Click outside or press Esc to close", px + pw - 8 - font.width("Click outside or press Esc to close"), py + ph - 10, 0xFF707090, false);
     }
 
@@ -224,9 +260,9 @@ public class GachaScreen extends Screen {
     private int cardAt(double mx, double my) {
         int h = cardH(), w = GachaArt.width(h), step = w + 6, perRow = perRow(), x0 = gridX0(), y0 = viewTop() - scroll.offset();
         if (my < viewTop() - 2 || my > viewTop() + viewH() || mx < areaX()) return -1;
-        for (int i = 0; i < GachaCards.ALL.size(); i++) {
-            int x = x0 + (i % perRow) * step, y = y0 + (i / perRow) * (h + 28);
-            if (mx >= x && mx < x + w && my >= y && my < y + h) return i;
+        for (int pos = 0; pos < SHOWN.length; pos++) {
+            int x = x0 + (pos % perRow) * step, y = y0 + (pos / perRow) * (h + 28);
+            if (mx >= x && mx < x + w && my >= y && my < y + h) return SHOWN[pos];
         }
         return -1;
     }
@@ -241,12 +277,34 @@ public class GachaScreen extends Screen {
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
         if (info >= 0) {                                                                                     // the ability sheet is modal: a click outside it closes it
+            if (button == 0 && infoScroll.press(mx, my, infoBarX, infoTop, infoView, infoContent)) return true;
             int pw = infoW(), ph = infoH(), px = (width - pw) / 2, py = (height - ph) / 2;
             if (mx < px || mx > px + pw || my < py || my > py + ph) info = -1;
             return true;
         }
+        if (button == 0 && scroll.press(mx, my, width - 6, viewTop(), viewH(), contentH())) return true;     // 6.59.0: the grid's scrollbar can be dragged
         int i = cardAt(mx, my);
-        if (i >= 0) { ask(GachaNet.SELECT, i); ask(GachaNet.OPEN, 0); info = i; infoScroll.reset(); return true; }               // selecting only picks the card: it never spends or summons anything
+        if (i >= 0) {
+            ask(GachaNet.SELECT, i);                                                                          // one click only picks the card: it never spends or summons anything
+            long now = System.currentTimeMillis();
+            if (i == lastCard && now - lastClickMs < 450) { ask(GachaNet.OPEN, 0); info = i; infoScroll.reset(); infoOpenMs = System.currentTimeMillis(); lastCard = -1; }   // 6.59.0: a double click opens the ability sheet
+            else { lastCard = i; lastClickMs = now; }
+            return true;
+        }
         return super.mouseClicked(mx, my, button);
+    }
+
+    @Override
+    public boolean mouseDragged(double mx, double my, int button, double dx, double dy) {
+        if (info >= 0) { if (infoScroll.drag(my, infoTop, infoView, infoContent)) return true; }
+        else if (scroll.drag(my, viewTop(), viewH(), contentH())) return true;
+        return super.mouseDragged(mx, my, button, dx, dy);
+    }
+
+    @Override
+    public boolean mouseReleased(double mx, double my, int button) {
+        boolean a = infoScroll.release(), b = scroll.release();
+        if (a || b) return true;
+        return super.mouseReleased(mx, my, button);
     }
 }

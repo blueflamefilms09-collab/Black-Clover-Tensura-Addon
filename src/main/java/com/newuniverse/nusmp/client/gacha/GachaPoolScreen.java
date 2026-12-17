@@ -74,6 +74,19 @@ public final class GachaPoolScreen extends Screen {
         if (!hover.isEmpty()) g.renderTooltip(font, hover, mx, my);
     }
 
+    @Override public boolean mouseClicked(double mx, double my, int b) {
+        if (b == 0 && scroll.press(mx, my, width - 6, top(), viewH(), contentH())) return true;      // the scrollbar can be grabbed and dragged
+        return super.mouseClicked(mx, my, b);
+    }
+    @Override public boolean mouseDragged(double mx, double my, int b, double dx, double dy) {
+        if (scroll.drag(my, top(), viewH(), contentH())) return true;
+        return super.mouseDragged(mx, my, b, dx, dy);
+    }
+    @Override public boolean mouseReleased(double mx, double my, int b) {
+        if (scroll.release()) return true;
+        return super.mouseReleased(mx, my, b);
+    }
+
     @Override public boolean mouseScrolled(double mx, double my, double sx, double sy) {
         if (scroll.wheel(sy, contentH(), viewH())) return true;
         return super.mouseScrolled(mx, my, sx, sy);

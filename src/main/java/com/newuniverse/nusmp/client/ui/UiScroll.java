@@ -34,6 +34,36 @@ public final class UiScroll {
         return new int[]{span * off / (contentH - viewH), h};
     }
 
+    private boolean grabbed;
+    private int grabDy;
+
+    /** The offset that puts the thumb's top at {@code thumbTop} (pixels from the track top); pure, so the drag maths is tested. */
+    public static int offsetFor(int thumbTop, int contentH, int viewH) {
+        if (contentH <= viewH) return 0;
+        int span = viewH - thumb(0, contentH, viewH)[1];
+        if (span <= 0) return 0;
+        return clamp((int) Math.round(thumbTop * (double) (contentH - viewH) / span), contentH, viewH);
+    }
+
+    /** A press on the bar (a little wider than it is drawn): grabs the thumb, or jumps there when the track was hit. True when the press was on the bar. */
+    public boolean press(double mx, double my, int barX, int top, int viewH, int contentH) {
+        if (contentH <= viewH || mx < barX - 4 || mx > barX + 8 || my < top || my >= top + viewH) return false;
+        int[] t = thumb(offset, contentH, viewH);
+        grabDy = my >= top + t[0] && my < top + t[0] + t[1] ? (int) my - (top + t[0]) : t[1] / 2;
+        grabbed = true;
+        offset = offsetFor((int) my - grabDy - top, contentH, viewH);
+        return true;
+    }
+
+    /** A mouse drag after {@link #press}: moves the view with the thumb. True while the thumb is held. */
+    public boolean drag(double my, int top, int viewH, int contentH) {
+        if (!grabbed) return false;
+        offset = offsetFor((int) my - grabDy - top, contentH, viewH);
+        return true;
+    }
+
+    public boolean release() { boolean was = grabbed; grabbed = false; return was; }
+
     /** Draws the bar on the right edge of the view (nothing when the content fits). */
     public void bar(GuiGraphics g, int x, int y, int viewH, int contentH) {
         if (contentH <= viewH) return;

@@ -1,5 +1,19 @@
 # Changelog
 
+## 6.59.0: Gacha screen fixes (double-click sheet, grouped cards, stars, scrollbars), follower poison, skill names
+
+- FIXED: one click on a card only selects it (so you can pick who to summon); a DOUBLE click opens the ability sheet. The old single-click-opens-sheet behaviour is gone.
+- FIXED: the stars under every card now show (a dark plate behind the row, brighter empty stars); the detail card on the left and the ability sheet no longer run into the buttons or off the bottom.
+- FIXED: the grid scrollbar and the Pool browser's scrollbar (and the ability sheet's) can be grabbed and dragged with the mouse (new `UiScroll.press/drag/release`, tested).
+- CHANGED (display only): the card grid is grouped by rarity: SR (blue), SSR (purple), SSSR (gold), UR (orange), SUR (pink). Card ids and order in the data are untouched.
+- NEW: the ability sheet has its own background (rarity-coloured gradient, scan lines, light sweep, double frame) and a boot-up: it unrolls from a "LINKING..." scan line and its lines type in.
+- FIXED: followers took random "magicule poison" tick damage (Tensura's energy upkeep poisons beings whose magicule runs low, and a card's energy is set from its level). A follower can no longer receive Magicule Poisoning (`GachaFollowerEntity.canBeAffected`).
+- FIXED: the follower kit skills (80 of them: Monolith Stance, Canyon Heart, ...) showed their file names; 160 lang keys (name + description) added from the kit catalog.
+- NOT FIXED: the follower skill ICONS are still the old quality (needs the icon pass you asked for); the root cause of the low magicule was not traced further than the poison effect.
+- ADMIN: summon any card from the Gacha screen or `/multiverse` gacha admin tools; the poison fix is checked by summoning a follower and waiting a minute.
+- COST: client draw only (a few dozen fills per frame while the sheet is open), one effect check per follower; no packets.
+- TESTS: UiScrollTest extended (thumb drag maths); the Gacha screen itself needs Minecraft classes, so it is NOT compiled locally: CI is its first check. Not seen in a game.
+
 ## 6.58.0: Skill advancements, OP skill announcements, Sharingan line
 
 - NEW: "skill.acquired" quest event (`skill/SkillAcquire`): the first time a player really holds a skill (checked a tick after ManasCore's unlock event, so vetoed unlocks do not count). One advancement per registered skill in four new tabs (Skills and Awakenings, Skills II-IV; generated from the registry and the lang names, so a new skill is covered by re-running `tools/quests/gen_advancements.py`).
