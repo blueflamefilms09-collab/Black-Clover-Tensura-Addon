@@ -212,7 +212,7 @@ final class WeaponUpgrade {
     /** The flutter of the core glow (1 for a weapon without it): two slow sines multiplied, so it flickers rather than breathes. */
     static float flicker(WeaponRenderer.Mesh m, float time) {
         Data d = m.up;
-        if (d == null || !d.spec.idles("rune_flicker")) return 1f;
+        if (d == null || d.spec == null || !d.spec.idles("rune_flicker")) return 1f;
         float s = d.spec.flickerSpeed;
         return 1f + d.spec.flickerAmount * sin(time * s * 1.7f) * sin(time * s * 0.53f + 1.3f);
     }
@@ -230,7 +230,7 @@ final class WeaponUpgrade {
         VfxQuality q = PerfSettings.vfxQuality();
         UpgradeSpec s = d.spec;
         if (!d.orbits.isEmpty()) {
-            float turn = UpgradeConfig.orbits() && s.idles("orbit_parts") ? time : 0f;                  // off: the groups stand still at their start angle
+            float turn = s == null || UpgradeConfig.orbits() && s.idles("orbit_parts") ? time : 0f;      // ART-2: a plain mesh with `orbit` lines (no upgrade spec) always turns                  // off: the groups stand still at their start angle
             float k =com.newuniverse.nusmp.client.relics.item.VariantRules.pulse(time, mesh.glowSpeed, mesh.glowMin, mesh.glowMax, 1f);
             int g = com.newuniverse.nusmp.client.relics.item.VariantRules.channel(255, k);
             for (Orbit o : d.orbits) {
@@ -246,6 +246,7 @@ final class WeaponUpgrade {
                 pose.popPose();
             }
         }
+        if (s == null) return;                                                                          // ART-2: no upgrade spec = no veins / halo passes
         if (!UpgradeConfig.extraPasses() || mesh.glowTex == null || mesh.layers[WeaponRenderer.GLOW].isEmpty()) return;
         if (s.idles("flow_veins") && d.veinsTex != null) {
             emitWave(pose.last(), buffers.getBuffer(com.newuniverse.nusmp.client.SafeAdditive.additive(d.veinsTex)), mesh.layers[WeaponRenderer.GLOW], s, time, tone);
