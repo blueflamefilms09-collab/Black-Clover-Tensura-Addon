@@ -21,6 +21,12 @@ ITEMS = {
     'fenrir': ('brokenbond', 1.4, 0.0),
 }
 TILE = 16
+# spinning groups: npc -> [(object-name prefixes, degrees per tick, start phase)]. Each becomes an `orbit` group (layer 3, 4 ...) of the mesh turning about the vertical axis through the head (WeaponUpgrade.draw).
+SPIN = {
+    'ember_archmage': [(('orbit_ring', 'rune'), 2.0, 0.0), (('mote',), -3.0, 0.0)],
+    'hollow_star': [(('star',), 2.5, 0.0)],
+}
+SPIN_CENTRE = {'ember_archmage': 2.62, 'hollow_star': 2.74}      # the head's height (OZ of gacha_weapons_v4.py), Blender metres
 
 def material_tile(m):
     """16x16 RGBA tile of a material, and whether it glows."""
@@ -54,7 +60,9 @@ def export(npc):
     obs = [o for o in bpy.data.objects if o.type == 'MESH']
     if npc == 'winterfang':                           # the pair is two daggers side by side: the item is one of them (the follower holds it in both hands)
         obs = [o for o in obs if sum((o.matrix_world @ v.co).x for v in o.data.vertices) / max(1, len(o.data.vertices)) > 0]
+    spins = SPIN.get(npc, [])
     for ob in obs:
+        grp = next((gi for gi, (pre, _, _) in enumerate(spins) if ob.name.startswith(pre)), None)
         me = bmesh.new(); me.from_mesh(ob.data); me.transform(ob.matrix_world)
         bmesh.ops.triangulate(me, faces=me.faces[:], quad_method='BEAUTY', ngon_method='BEAUTY')
         bmesh.ops.join_triangles(me, faces=me.faces[:], angle_face_threshold=math.radians(1), angle_shape_threshold=math.radians(25))
@@ -66,9 +74,9 @@ def export(npc):
             vs = [v.co.copy() for v in f.verts]
             if len(vs) == 3: vs.append(vs[2].copy())
             elif len(vs) > 4: continue
-            quads.append((mats.index(m.name), vs, f.normal.copy()))
+            quads.append((mats.index(m.name), vs, f.normal.copy(), grp))
         me.free()
-    allv = np.array([[v[0], v[1], v[2]] for _, vs, _ in quads for v in vs])
+    allv = np.array([[v[0], v[1], v[2]] for _, vs, _, _ in quads for v in vs])
     zmin, zmax = allv[:, 2].min(), allv[:, 2].max(); xc = (allv[:, 0].min() + allv[:, 0].max()) / 2; yc = (allv[:, 1].min() + allv[:, 1].max()) / 2
     k = 100.0                                         # cm: one Blender metre = 100 units; `place` scales it to blocks
     height = (zmax - zmin) * k
@@ -79,7 +87,7 @@ def export(npc):
         skin[y:y + TILE, x:x + TILE] = t
         if glows[i]: gskin[y:y + TILE, x:x + TILE] = t
     lines = []; S = 9.0                               # texture repeats per Blender metre of the box projection
-    for mi, vs, n in quads:
+    for mi, vs, n, grp in quads:
         pts = [((v[0] - xc) * k, (v[2] - zmin) * k, -(v[1] - yc) * k) for v in vs]      # mesh space: y along the weapon, z toward the viewer
         nn = (n[0], n[2], -n[1])
         if npc == 'veil_empress':                          # a bow belly must face up-left like vanilla's (BowDisplayGuardTest): turn it half a turn about its limb axis
@@ -95,15 +103,22 @@ def export(npc):
         for a, b in zip(us, vv):
             coords.append((tx + 0.5 + min(a / sc, 1) * (TILE - 1), ty + 0.5 + min(b / sc, 1) * (TILE - 1)))
         row = lambda layer: 'q %d ' % layer + ' '.join('%.3f %.3f %.3f %.3f %.3f' % (p[0], p[1], p[2], c[0], c[1]) for p, c in zip(pts, coords)) + ' %.4f %.4f %.4f' % nn
+        if grp is not None: lines.append(row(3 + grp)); continue          # a spinning group: its own layer, glow handled by the orbit line
         lines.append(row(0))
         if glows[mi]: lines.append(row(2))
     scale = blocks / height
+    orbit = []
+    if spins:
+        cy = (SPIN_CENTRE[npc] - zmin) * k; cx = (0.0 - xc) * k; cz = -(0.0 - yc) * k       # the head sits on the Blender z axis
+        for gi, (_, speed, phase) in enumerate(spins):
+            orbit.append('orbit %d %.3f %.3f %.3f 0 1 0 %.3f %.3f 1' % (3 + gi, cx, cy, cz, speed, phase))
     head = ['# made in Blender (tools/blender/gacha_weapons_export.py from docs/owner/art/weapons/%s/weapon.glb); %d quads' % (npc, len(quads)),
-            'place 0.15000 0.13000 45.000 %.6f 0.000' % scale, 'grip 0.120', 'orient manual', 'glow FFFFFF 0.12 0.6 1.0']
+            'place 0.15000 0.13000 45.000 %.6f 0.000' % scale, 'grip 0.120', 'orient manual', 'glow FFFFFF 0.12 0.6 1.0'] + orbit
     os.makedirs(os.path.join(RES, 'weapon_meshes'), exist_ok=True); os.makedirs(os.path.join(RES, 'textures', 'entity', 'weapon'), exist_ok=True)
     open(os.path.join(RES, 'weapon_meshes', item + '.txt'), 'w', newline='\n').write('\n'.join(head + lines) + '\n')
     Image.fromarray(skin).save(os.path.join(RES, 'textures', 'entity', 'weapon', item + '.png'), optimize=True)
     Image.fromarray(gskin).save(os.path.join(RES, 'textures', 'entity', 'weapon', item + '_glow.png'), optimize=True)
+    if os.path.exists(os.path.join(RES, 'textures', 'item', item + '.png')): return      # keep the icon made by gacha_weapon_icons.py
     side = Image.open(os.path.join(ROOT, 'docs', 'owner', 'art', 'weapons', npc, 'weapon.png')).convert('RGBA')
     bb = side.getbbox() or (0, 0, side.width, side.height); c = side.crop(bb); s = 14 / max(c.size)
     c = c.resize((max(1, round(c.width * s)), max(1, round(c.height * s))), Image.NEAREST); icon = Image.new('RGBA', (16, 16), (0, 0, 0, 0)); icon.paste(c, ((16 - c.width) // 2, (16 - c.height) // 2), c)
