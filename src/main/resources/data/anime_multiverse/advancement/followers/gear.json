@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:tab/followers_gear",
+  "parent": "anime_multiverse:tab/skills",
   "display": {
     "icon": {
       "id": "anime_multiverse:emberwake_staff"

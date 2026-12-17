@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.75.1: fix the red build of 6.73.0 to 6.75.0 (too many advancement tabs)
+
+REPLACED: the ART-2 tab "Unlimited Gacha: Arms and Armour" made 23 advancement tabs (limit 22, owner rule 24 keeps tabs few). Its advancements now hang under the existing Skills tab (`followers/gear.json` parent is `tab/skills`); the empty tab head `tab/followers_gear.json` is gone. Every advancement id is unchanged, so no one loses progress.
+KEPT: all of 6.73.0, 6.74.0 and 6.75.0 (they never got a release because their build was red on this one test).
+TESTS: `AdvancementLayoutTest` passes locally. NOT DONE: the generator `tools/quests/adv_layout.py` still lists the old tab; re-running it would bring the tab back.
+
 ## 6.75.0: Summoner power rules and God grade
 
 NEW (from the owner's other session's Summoner pack, file 3): `skill/rules/SummonerPowerRules` (pure maths: raw hit by rank H..S, command x1.5/2/3, first 6 followers full damage then 35 %, health with 1,024 cap and the rest as damage reduction up to 80 %, card slots 10..90, blessings, God steps 0..4, pierce, Divine Verdict, Crushing Presence share, Spirit Power bar) plus `SummonerPowerRulesTest`.
