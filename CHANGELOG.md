@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.73.0: ART-2 merged: Gacha arms/armour advancements, recipes and boss drops
+
+NEW (owner yes): from lane ART-2, 16 advancements in a new tab "Unlimited Gacha: Arms and Armour" (head, 7 weapons, 7 armour sets, challenge "Arsenal of the Gacha"), 35 shapeless crafting recipes for the follower weapons and armour (boss trophies + netherite + a theme item), and drop rows on 7 boss tables (weapon 6%, each armour piece 4%; tables stay 9 rows, framework caps apply). The boss-to-gear pairing is the lane's lore guess.
+NOT MERGED: the lane's tail sway, weapon spin and Veilbow stages stay on `claude/lane-art-2` (owner earlier said to leave the sway; ask before merging them).
+COST: data only, no code, nothing per tick. TESTS: lane ran 60 advancement/lang and 24 recipe/drop test classes locally; CI runs the rest. NOT SEEN IN A GAME; not balanced.
+
 ## 6.72.4: client item extensions can no longer crash the start (mandatory guard)
 
 NEW: `client/ClientExt.register` is the one way the mod registers client item extensions: item by item, a duplicate is logged once and skipped (first claim stays) instead of killing the client. All 8 registration sites now use it. `ClientExtGuardTest` fails the build on any raw `registerItem(` in client code (passes locally). COST: none per tick, one try per armour/weapon item at start. KEPT: the 6.72.3 exclusion stays. NOT SEEN IN A GAME: still unverified until the client is started.
