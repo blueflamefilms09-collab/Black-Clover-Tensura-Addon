@@ -300,7 +300,8 @@ public final class ClientShot {
             case 21 -> { shot(mc, "system_1_status"); mc.setScreen(sysScreen(2)); stage = 22; wait = 25; }
             case 22 -> { shot(mc, "system_2_evolution"); mc.setScreen(sysScreen(1)); stage = 23; wait = 25; }
             case 23 -> { shot(mc, "system_3_skills"); mc.setScreen(sysScreen(8)); stage = 24; wait = 25; }
-            case 24 -> { shot(mc, "system_4_casts"); mc.setScreen(sysScreen(6)); stage = 25; wait = 25; }
+            case 24 -> { shot(mc, "system_4_casts"); if (mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen f) f.scrollCasts(9); stage = 32; wait = 8; }
+            case 32 -> { shot(mc, "system_4b_switches"); mc.setScreen(sysScreen(6)); stage = 25; wait = 25; }
             case 25 -> { shot(mc, "system_5_stats"); mc.setScreen(sysScreen(3)); stage = 26; wait = 25; }
             case 26 -> { shot(mc, "system_6_merge"); mc.setScreen(sysScreen(4)); stage = 27; wait = 25; }
             case 27 -> { shot(mc, "system_7_library"); mc.setScreen(sysScreen(5)); stage = 28; wait = 25; }

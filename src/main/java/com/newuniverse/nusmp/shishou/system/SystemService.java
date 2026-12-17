@@ -162,8 +162,13 @@ public final class SystemService {
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
             }
             case SystemNet.KIND_TOGGLE -> {                                                                            // 7.x: the Casts page switch "she may use this on her own"
-                if (SystemCastRules.Cast.byIndex(arg) == null) return;
-                s.setCastOff(SystemCastRules.toggleAuto(s.castOff(), arg));
+                if (arg >= 100) {                                                                                      // 100 + n: the behaviour switches (chatter, Top Priority, Forecast)
+                    if (arg - 100 >= SystemCastRules.SW_COUNT) return;
+                    s.setCastOff(SystemCastRules.toggleSwitch(s.castOff(), arg - 100));
+                } else {
+                    if (SystemCastRules.Cast.byIndex(arg) == null) return;
+                    s.setCastOff(SystemCastRules.toggleAuto(s.castOff(), arg));
+                }
                 dirty(server);
                 sendView(p, false, 0);
             }

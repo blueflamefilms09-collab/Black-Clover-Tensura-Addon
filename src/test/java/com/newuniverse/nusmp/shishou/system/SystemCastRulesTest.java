@@ -52,4 +52,17 @@ class SystemCastRulesTest {
         org.junit.jupiter.api.Assertions.assertEquals(m, SystemCastRules.toggleAuto(m, -1));
         org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, 99));
     }
+
+    @org.junit.jupiter.api.Test
+    void behaviourSwitchesAreIndependentOfCastBits() {
+        long m = SystemCastRules.toggleAuto(0L, 3);
+        m = SystemCastRules.toggleSwitch(m, SystemCastRules.SW_TOP_PRIORITY);
+        org.junit.jupiter.api.Assertions.assertTrue(SystemCastRules.switchOff(m, SystemCastRules.SW_TOP_PRIORITY));
+        org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.switchOff(m, SystemCastRules.SW_FORECAST));
+        org.junit.jupiter.api.Assertions.assertTrue(SystemCastRules.autoOff(m, 3));
+        org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, 4));
+        org.junit.jupiter.api.Assertions.assertEquals(m, SystemCastRules.toggleSwitch(m, 7));
+        org.junit.jupiter.api.Assertions.assertTrue(m > 0L);
+        org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, SystemCastRules.Cast.values().length + 5));
+    }
 }

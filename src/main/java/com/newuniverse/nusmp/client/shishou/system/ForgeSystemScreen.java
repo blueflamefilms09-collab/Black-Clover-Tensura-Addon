@@ -343,29 +343,58 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private int hoverCast = -1;
 
+    private static final String[] SW_NAME = {"Her chatter", "Top Priority", "Forecast"};
+    private static final String[] SW_COST = {"free", "40000 Authority", "150 Authority"};
+    private static final String[] SW_BODY = {
+            "She speaks in chat now and then: greetings, new skills, warnings.",
+            "A hit that would kill you leaves you at half health instead.",
+            "A quarter of the hits from creatures are predicted and missed."};
+
     private void casts(GuiGraphics g, int mx, int my) {
         SystemCastRules.Cast[] cs = SystemCastRules.Cast.values();
-        int rows = 7, max = Math.max(0, cs.length - rows);
+        int total = cs.length + SystemCastRules.SW_COUNT, rows = 7, max = Math.max(0, total - rows);
         castScroll = Math.max(0, Math.min(max, castScroll));
-        for (int k = 0; k < rows && castScroll + k < cs.length; k++) {
-            SystemCastRules.Cast c = cs[castScroll + k];
+        for (int k = 0; k < rows && castScroll + k < total; k++) {
+            int e = castScroll + k;
             double top = 100.5 + 46.8 * k;                                                 // row tops, measured (the rows are 41 high)
-            boolean own = owns(c.node);
             int ty = sy(top) + 4;
-            g.drawString(font, c.english, sx(128), ty, own ? WHITE : GREY, false);
-            String cost = c.cost + " Authority";
+            boolean isSw = e >= cs.length;
+            String name, cost, d, help;
+            boolean own, on;
+            int id;
+            if (!isSw) {
+                SystemCastRules.Cast c = cs[e];
+                own = owns(c.node);
+                name = c.english; cost = c.cost + " Authority";
+                d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "") : "Locked  -  needs " + c.node.english;
+                on = own && !SystemCastRules.autoOff(v.castOff(), e);
+                help = own ? "Switch: may she use this on her own when she takes control? You can still cast it yourself." : "Locked: needs " + c.node.english;
+                id = e;
+            } else {
+                int w = e - cs.length;
+                own = true;
+                name = SW_NAME[w]; cost = SW_COST[w]; d = SW_BODY[w] + (w > 0 && v.stage() < SystemState.STAGE_LADY ? " (System Lady only)" : "");
+                on = !SystemCastRules.switchOff(v.castOff(), w);
+                help = "Switch: " + SW_BODY[w];
+                id = 100 + w;
+            }
+            g.drawString(font, name, sx(128), ty, own ? (isSw ? 0xFFFFD98A : WHITE) : GREY, false);
             g.drawString(font, cost, sx(598) - font.width(cost), ty, own ? GOLD : GREY, false);
-            String d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "")
-                    : "Locked  -  needs " + c.node.english;
             g.drawString(font, font.plainSubstrByWidth(d, sx(560) - sx(128)), sx(128), ty + 9, own ? 0xFFA8F0D0 : 0xFF7F8FB0, false);
-            boolean on = own && !SystemCastRules.autoOff(v.castOff(), castScroll + k);
-            if (mx >= sx(622) && mx < sx(692) && my >= sy(top) && my < sy(top + 41)) { hoverCast = castScroll + k; tip[0] = c.english; tip[1] = own ? "Switch: may she use this on her own when she takes control? You can still cast it yourself." : "Locked: needs " + c.node.english; tip[2] = own ? (on ? "on  (click to turn off)" : "off  (click to turn on)") : null; }
+            if (mx >= sx(622) && mx < sx(692) && my >= sy(top) && my < sy(top + 41)) {
+                hoverCast = id;
+                tipWrap(name, help);
+                tip[5] = own ? (on ? "on  (click to turn off)" : "off  (click to turn on)") : null;
+            }
             g.blit(on ? TOGGLE_ON : TOGGLE_OFF, sx(622), sy(top + 6), sw(70), (int) (70 * 0.46 * K), 0, 0, on ? 268 : 260, on ? 124 : 120, on ? 268 : 260, on ? 124 : 120);
         }
-        small(g, max > 0 ? "Scroll for more. Switch = she may cast it on her own." : "Switch = she may cast it on her own.", 385, 451, WHITE, 1f, 560);
+        small(g, "Scroll for more. Switch = she may do it on her own.", 385, 451, WHITE, 1f, 560);
     }
 
     private int castScroll = 0;
+
+    /** for the screenshot scene: scrolls the Casts rows */
+    public void scrollCasts(int n) { castScroll = n; }
 
     /** the colour of an announcement by what it says: ranks gold, skills green, points cyan, losses red, the rest soft blue; the newest is brightest */
     private static int logColour(String t, boolean newest) {
@@ -451,7 +480,8 @@ public class ForgeSystemScreen extends SystemScreen {
             PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, hoverNode));
             return true;
         }
-        if (page == PAGE_CASTS && hoverCast >= 0 && owns(SystemCastRules.Cast.byIndex(hoverCast).node)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
+        if (page == PAGE_CASTS && hoverCast >= 100) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
+        if (page == PAGE_CASTS && hoverCast >= 0 && SystemCastRules.Cast.byIndex(hoverCast) != null && owns(SystemCastRules.Cast.byIndex(hoverCast).node)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TOGGLE, hoverCast)); return true; }
         if (page == PAGE_MERGE) {
             if (hoverNode >= 0) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_SCRAP, hoverNode)); return true; }
             if (mx >= sx(237) && mx < sx(532) && my >= sy(362) && my < sy(412)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CONSOLIDATE, 0)); onClose(); return true; }

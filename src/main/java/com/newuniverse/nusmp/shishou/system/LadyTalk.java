@@ -49,6 +49,7 @@ public final class LadyTalk {
     /** Says a line of this category (not within its pause for this player). {@code arg} fills a %s (a skill name). Returns true when a line was sent. */
     public static boolean say(ServerPlayer p, Cat c, long now, String arg) {
         if (p == null) return false;
+        if (p.getServer() != null && SystemCastRules.switchOff(SystemData.get(p.getServer()).state().castOff(), SystemCastRules.SW_CHATTER)) return false;      // the Orders switch: she stays quiet
         long[] last = LAST.computeIfAbsent(p.getUUID(), k -> new long[Cat.values().length]);
         if (c.pause > 0 && now - last[c.ordinal()] < c.pause && last[c.ordinal()] != 0L) return false;
         last[c.ordinal()] = now == 0L ? 1L : now;

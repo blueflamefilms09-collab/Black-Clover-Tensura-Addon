@@ -36,6 +36,8 @@ public final class SystemCommand {
                         .then(Commands.literal("revoke").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(nodeIds(), b)).executes(c -> node(c, false)))))
                 .then(Commands.literal("auto").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b))
                         .then(Commands.literal("on").executes(c -> auto(c, true))).then(Commands.literal("off").executes(c -> auto(c, false)))))
+                .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast"}, b))
+                        .then(Commands.literal("on").executes(c -> sw(c, true))).then(Commands.literal("off").executes(c -> sw(c, false)))))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
     }
@@ -92,6 +94,18 @@ public final class SystemCommand {
             return say(c, k.english + " set " + (on ? "on" : "off") + " for her own use.");
         }
         return fail(c, "Unknown cast: " + id);
+    }
+
+    /** /multiverse shishou system switch chatter|top_priority|forecast on|off: the behaviour switches of the Casts page. */
+    private static int sw(CommandContext<CommandSourceStack> c, boolean on) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        int i = switch (StringArgumentType.getString(c, "which")) { case "chatter" -> SystemCastRules.SW_CHATTER; case "top_priority" -> SystemCastRules.SW_TOP_PRIORITY; case "forecast" -> SystemCastRules.SW_FORECAST; default -> -1; };
+        if (i < 0) return fail(c, "Unknown switch.");
+        if (SystemCastRules.switchOff(s.castOff(), i) == !on) { done(c); return say(c, "Already " + (on ? "on" : "off") + "."); }
+        s.setCastOff(SystemCastRules.toggleSwitch(s.castOff(), i));
+        done(c);
+        return say(c, StringArgumentType.getString(c, "which") + " set " + (on ? "on" : "off") + ".");
     }
 
     private static int authority(CommandContext<CommandSourceStack> c) {
