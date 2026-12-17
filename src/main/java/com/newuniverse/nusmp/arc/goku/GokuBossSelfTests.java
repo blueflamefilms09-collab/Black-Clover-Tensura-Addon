@@ -307,6 +307,13 @@ public final class GokuBossSelfTests {
             List<String> bad = new ArrayList<>();
             // the three are in his move list
             for (String id : new String[]{GokuArts.CAGE, GokuArts.FLARE, GokuArts.DISC}) if (g.moveIndex(id) < 0) bad.add(id + " is not in his move list");
+            // Kienzan Boomerang first (4.x: the cage's blows can finish a small test foe, and a dead foe cannot be hit by the disc), along the line to the foe
+            Vec3 o = g.position().add(0, 1.1, 0);
+            Vec3 dir = foe.position().subtract(g.position()).multiply(1, 0, 1).normalize();
+            foe.invulnerableTime = 0;
+            int disc = GokuArts.discForTest(g, o, dir, 12.0);
+            if (disc < 1) bad.add("the Kienzan Boomerang hit nothing (" + disc + ")");
+            foe.setHealth(foe.getMaxHealth());
             // Solar Flare: the foe looks at him, so it is blinded
             int blinded = GokuArts.flareFire(g);
             boolean sees = foe.hasLineOfSight(g);
@@ -317,12 +324,6 @@ public final class GokuBossSelfTests {
             int cage = GokuArts.cageForTest(g, foe);
             if (cage < 1) bad.add("the Zanzoken Cage hit nothing (" + cage + ")");
             if (GokuArts.centreKept(g)) bad.add("the cage keeps its centre after firing");
-            // Kienzan Boomerang along the line to the foe
-            Vec3 o = g.position().add(0, 1.1, 0);
-            Vec3 dir = foe.position().subtract(g.position()).multiply(1, 0, 1).normalize();
-            foe.invulnerableTime = 0;
-            int disc = GokuArts.discForTest(g, o, dir, 12.0);
-            if (disc < 1) bad.add("the Kienzan Boomerang hit nothing (" + disc + ")");
             if (foe.getHealth() >= foe.getMaxHealth()) bad.add("the foe lost no health");
             // his own voice: the first line of the fight is said once and then rests (the chat text always goes out; a registered line is also sent as a sound)
             if (!BossSpeech.say(g, BossLines.GOKU, "intro")) bad.add("his intro line was not said");
