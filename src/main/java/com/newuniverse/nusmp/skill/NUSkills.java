@@ -316,4 +316,6 @@ public final class NUSkills {
     public static final int FOLLOWER_KITS = KitRegistry.registerAll(SKILLS);
     // ---- Unlimited Gacha, the OP stage (docs/unlimited_gacha.md, gacha/GachaStageRules): the Unique stays the weak stage; this Ultimate is what it evolves into. Registered last so no older order changes ----
     public static final DeferredHolder<ManasSkill, UnlimitedGachaSkill> UNLIMITED_GACHA_ULTIMATE = SKILLS.register("unlimited_gacha_ultimate", () -> UnlimitedGachaSkill.ultimate());
+    // ---- 6.70.0: Mana Sense, the Unlimited Gacha toggle. Registered last ----
+    public static final DeferredHolder<ManasSkill, ManaSenseSkill> MANA_SENSE_GACHA = SKILLS.register("mana_sense_gacha", ManaSenseSkill::new);
 }

@@ -21782,5 +21782,7 @@
   "anime_multiverse.skill.gleipnir_gleipnir_breaks": "Gleipnir Breaks",
   "anime_multiverse.skill.gleipnir_gleipnir_breaks.description": "The chain snaps and the wolf is free. One toggle wakes two passives: Unchained Hide and Fang of Fimbul. Three actives wait on the wheel: Spectral Fenrir Lunge, Chain Snap Nova and Fenrir Unleashed.",
   "anime_multiverse.skill.gleipnir_ragnarok_howl": "Ragnarok Howl",
-  "anime_multiverse.skill.gleipnir_ragnarok_howl.description": "A howl that ends the world. One toggle wakes two passives: Twilight Pelt and Storm Heart. Three actives wait on the wheel: Storm and Blizzard, Ragnarok Bolts and World-Ending Howl."
+  "anime_multiverse.skill.gleipnir_ragnarok_howl.description": "A howl that ends the world. One toggle wakes two passives: Twilight Pelt and Storm Heart. Three actives wait on the wheel: Storm and Blizzard, Ragnarok Bolts and World-Ending Howl.",
+  "anime_multiverse.skill.mana_sense_gacha": "Mana Sense",
+  "anime_multiverse.skill.mana_sense_gacha.description": "Unique. Toggle it to feel the mana around you: your action bar shows how dense the mana is here (1 thin, 6 richest), and so how high a roll can reach. Comes with Unlimited Gacha."
 }

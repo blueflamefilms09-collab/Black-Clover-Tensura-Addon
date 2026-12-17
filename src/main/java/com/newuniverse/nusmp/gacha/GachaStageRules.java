@@ -54,4 +54,22 @@ public final class GachaStageRules {
 
     /** The owner EP a follower's power is measured against at this stage. */
     public static double effectiveEp(Table t, double ownerEp) { return Math.max(0.0, ownerEp) * t.epShare(); }
+
+    /** 6.70.0 (owner): stage pity. {rarity ordinal, every N rolls}: when N rolls in a row stayed below the rarity, the next one is lifted to it. Unique: SSR every 30. Ultimate: SSSR 9, UR 25, SUR 55, EX 135. */
+    public static int[][] pity(Stage st) {
+        return switch (st) {
+            case UNIQUE -> new int[][]{{4, 30}};
+            case ULTIMATE -> new int[][]{{5, 9}, {6, 25}, {7, 55}, {8, 135}};
+            default -> new int[0][];
+        };
+    }
+
+    /** The roll after stage pity; {@code counters[k]} = rolls since the k-th tier was last reached, updated in place. Pure. */
+    public static int applyPity(Stage st, int rarity, int[] counters) {
+        int[][] t = pity(st);
+        int out = rarity;
+        for (int k = t.length - 1; k >= 0; k--) if (out < t[k][0] && counters[k] + 1 >= t[k][1]) { out = t[k][0]; break; }
+        for (int k = 0; k < t.length; k++) counters[k] = out >= t[k][0] ? 0 : counters[k] + 1;
+        return out;
+    }
 }

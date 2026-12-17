@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.70.0: Mana Sense toggle and stage pity (Unlimited Gacha)
+
+NEW: skill `mana_sense_gacha` (Mana Sense), a Tensura toggle given automatically to every Unlimited Gacha holder (both stages): while on, the action bar shows the mana density 1-6 every 3 s. Stage pity (server rule): Unique lifts the roll to SSR after 30 rolls below it; Ultimate lifts to SSSR after 9, UR after 25, SUR after 55, EX after 135 (counters per player, `GachaStageRules.pity/applyPity`).
+REPLACED: none. KEPT: old pity (UR/SUR by density) still runs first; Open Density toggle unchanged.
+COST: one skill lookup per holder per 3 s, one density read when toggled; no packets, no scans.
+TESTS: `GachaRecoverTest.stagePity` (passes locally); the skill itself is only checked by CI.
+NOT DONE: Lucky Aura, Card Summons, Summoner menu; icon is a copy of the Gacha icon; no admin command yet (use `/skilltest` grant mana_sense_gacha).
+
 ## 6.69.0: stage odds (first set) and Ultimate ten-roll floor
 
 - CHANGED (owner, first pass, numbers per roll at density 6): Unique: Error remainder 17%... precisely N 17%, R 25%, SR 40%, SSR 10%, rest Error (8%); tops out at SSR. Ultimate: SR 34%, SSR 28%, SSSR 20%, UR 11%, SUR 5%, EX 2%, never Error/N/R. The old table stays for the LEGACY stage (setting gachaStages off).

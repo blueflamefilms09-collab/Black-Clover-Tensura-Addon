@@ -162,12 +162,23 @@ public final class GachaService {
             GachaRules.Rarity r = GachaRules.roll(p.getRandom().nextInt(10000), d, s.pityUr(), s.pitySur(), p.getRandom().nextInt(10000), GachaStageRules.rates(tbl.stage()));
             GachaRules.Rarity floor = tbl.stage() == GachaStageRules.Stage.ULTIMATE ? GachaRules.Rarity.SSR : GachaRules.Rarity.SR;      // 6.69.0 (owner): an Ultimate ten-roll gives at least SSR
             if (n == GachaRules.TEN && i == n - 1 && out.stream().noneMatch(x -> x.rarity() >= floor.ordinal())) r = GachaRules.tenGuarantee(r, d, floor);
+            r = pity(s, tbl.stage(), r);                                                      // 6.70.0: stage pity (GachaStageRules.pity)
             r = GachaStageRules.clamp(r, tbl);                                                // the weak stage cannot draw above its ceiling (docs/unlimited_gacha.md)
             s.setPity(GachaRules.nextPity(r, d, s.pityUr(), s.pitySur()));
             out.add(award(p, s, r));
         }
         grow(p, n);
         GachaNet.send(p, new GachaNet.Reveal(d, out));
+    }
+
+    private static GachaRules.Rarity pity(GachaState s, GachaStageRules.Stage st, GachaRules.Rarity r) {
+        int n = GachaStageRules.pity(st).length;
+        if (n == 0) return r;
+        int[] c = new int[n];
+        for (int k = 0; k < n; k++) c[k] = (int) s.meta("pf" + k);
+        int out = GachaStageRules.applyPity(st, r.ordinal(), c);
+        for (int k = 0; k < n; k++) s.setMeta("pf" + k, c[k]);
+        return GachaRules.Rarity.of(out);
     }
 
     private static GachaNet.Result award(ServerPlayer p, GachaState s, GachaRules.Rarity r) {
@@ -281,9 +292,22 @@ public final class GachaService {
         if (o != null) { o.displayClientMessage(Component.literal(c.name() + " fell and is recovering (" + wait / 1200 + " min).").withStyle(ChatFormatting.GRAY), false); sendView(o, false); }
     }
 
+    /** 6.70.0 (owner): Mana Sense. Every 5 s a holder lacking the skill gets it; while it is toggled on, every 3 s the action bar shows the density. One skill lookup per holder per second. */
+    static void senseTick(ServerPlayer p) {
+        if (p.tickCount % 60 != 0 || !has(p)) return;
+        try {
+            Skills sk = SkillAPI.getSkillsFrom(p);
+            var id = NUSkills.MANA_SENSE_GACHA.getId();
+            var opt = sk.getSkill(id);
+            if (opt.isEmpty()) { if (p.tickCount % 100 == 0) sk.learnSkill(NUSkills.MANA_SENSE_GACHA.get().createDefaultInstance(), Component.literal("Mana Sense joins your Unlimited Gacha: toggle it to read the mana around you.").withStyle(ChatFormatting.AQUA)); return; }
+            if (opt.get().isToggled()) { int d = density(p); p.displayClientMessage(Component.literal("Mana density " + d + " / 6" + (d >= 6 ? " (richest)" : d <= 1 ? " (thin)" : "")).withStyle(ChatFormatting.AQUA), true); }
+        } catch (RuntimeException e) { /* skill system not ready: try again next time */ }
+    }
+
     /** Once a second per holder: keeps the flagged followers out in the player's own dimension and within 64 blocks (a missing one comes back beside the owner). */
     public static void playerTick(ServerPlayer p) {
         if (p.tickCount % 20 != 0 || p.getServer() == null) return;
+        senseTick(p);
         GachaState s = GachaData.get(p.getServer()).of(p.getUUID());
         List<String> want = s.activeIds();
         if (want.isEmpty()) return;
