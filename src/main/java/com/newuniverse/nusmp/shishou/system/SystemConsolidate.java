@@ -103,7 +103,7 @@ public final class SystemConsolidate {
             if (i.getSkill() == null || i.getSkill().getRegistryName() == null) continue;
             String id = i.getSkill().getRegistryName().toString();
             int max = Math.max(1, i.getMaxMastery());
-            all.add(new ConsolidateRules.Target(id, tier(i), i.getMastery() / max, i.isMastered()));
+            all.add(new ConsolidateRules.Target(id, tier(i), i.getMastery() / max, i.isMastered(p)));
             if (merging.contains(id) && tier(i) <= 2 && !ConsolidateRules.protectedId(id)) chosen.add(new ConsolidateRules.Candidate(id, tier(i), i.getMastery() / max));
         }
         ConsolidateRules.Target target = ConsolidateRules.pickTarget(all, merging);
