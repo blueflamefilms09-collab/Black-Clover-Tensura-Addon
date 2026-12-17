@@ -94,6 +94,9 @@ public final class SummonerSelfTests {
             if (com.newuniverse.nusmp.skill.rules.SummonerPowerRules.spiritMax(art.requiredStep()) < art.cost) return Result.fail("the bar of step " + art.requiredStep() + " cannot hold " + art.id);
         for (var st : com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.Stat.values())
             if (com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.bonus(st, 1.0e9) > st.cap + 1.0e-9) return Result.fail("a blessing passed its top value: " + st);
+        for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values())
+            if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(sp.id) < 0) return Result.fail("the grimoire catalogue lacks the creature " + sp.id);
+        if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.fuseResult("denka", "mousey") < 0) return Result.fail("the grimoire fuse table is broken");
         int moves = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);

@@ -59,7 +59,7 @@ public final class SummonerArts {
     public static void onPearlTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent.EnderPearl e) { blockTeleport(e); }
     public static void onChorusTeleport(net.neoforged.neoforge.event.entity.EntityTeleportEvent.ChorusFruit e) { blockTeleport(e); }
 
-    private static long waitLeft(ServerPlayer p, Art a) {
+    static long waitLeft(ServerPlayer p, Art a) {
         long end = p.getPersistentData().getLong(K_WAIT + a.ordinal());
         long left = end - p.level().getGameTime();
         return left > 40_000L ? 0L : left;   // a clock that went backwards (new world) never locks an art for long

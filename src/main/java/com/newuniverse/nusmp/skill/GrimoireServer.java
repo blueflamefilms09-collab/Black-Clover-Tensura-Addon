@@ -1,0 +1,279 @@
+package com.newuniverse.nusmp.skill;
+
+import com.newuniverse.nusmp.NUConfig;
+import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.skill.rules.SummonRules;
+import com.newuniverse.nusmp.skill.rules.SummonSpecies;
+import com.newuniverse.nusmp.skill.rules.SummonerArtRules;
+import com.newuniverse.nusmp.skill.rules.SummonerArtRules.Art;
+import com.newuniverse.nusmp.skill.rules.SummonerBlessingRules;
+import com.newuniverse.nusmp.skill.rules.SummonerBlessingRules.Stat;
+import com.newuniverse.nusmp.skill.rules.SummonerFightRules;
+import com.newuniverse.nusmp.skill.rules.SummonerPowerRules;
+import com.newuniverse.nusmp.skill.rules.SummonerRules;
+import com.newuniverse.nusmp.skill.rules.Tier;
+import com.newuniverse.nusmp.skill.rules.UltimateClass;
+import com.newuniverse.nusmp.skill.summon.SummonBeast;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireNet;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireView;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireView.Card;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireView.Hell;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireView.Line;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireView.Offer;
+import com.newuniverse.nusmp.skill.summon.grimoire.GrimoireView.Unit;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.storage.ep.IExistence;
+import io.github.manasmods.tensura.util.EnergyHelper;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Mob;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+import java.util.function.Consumer;
+
+/**
+ * Why: the Summoner's own screen, an open grimoire (pack file 8), draws only what the server tells it and asks for everything with one click packet. This class is that server side. It keeps the card book in the
+ * player's own data (a count per card of the 80-card story catalogue and the cards ever made), builds the {@link GrimoireView} from it and from the real followers, and answers every click after checking it again:
+ * the sender holds the Summoner, at most one click every 5 ticks ({@link GrimoireRules#clickAllowed}), every id must be in the catalogue, every number is cut into range, every entity id must be one of the
+ * sender's own followers. Built: Summon, Recall, Awaken (the skill's Awakening mode), Strengthen (the skill's mode, everyone in the field), Command (Deputize), Create (magicules only, no magic stones yet), Fuse
+ * (two different types, same rank, chapter 876), Order (Follow 16, Attack 28, Guard 8, Scout 16 blocks of looking for foes), Art (the God arts). Not possible yet and shown as such: Rename and Split and the secret
+ * fusions (file 9, waits for the owner), Passives (file 4), magic stones. A card without a creature in the mod can be made, held (it gives its blessing) and fused, but not summoned.
+ * Cost (rule 11): one small packet per click and one per second while the book is open (the client asks), at most 128 list entries; no tick work on the server.
+ */
+public final class GrimoireServer {
+    private GrimoireServer() {}
+
+    static final String K_BOOK = "nusmp_cardbook", K_FOUND = "nusmp_cardfound", K_AT = "nusmp_grim_at", K_ORDER = "nusmp_grim_order";
+    public static volatile Consumer<GrimoireView> clientView;
+
+    public static void register(RegisterPayloadHandlersEvent event) {
+        var r = event.registrar("1").optional();
+        r.playToServer(GrimoireNet.Req.TYPE, GrimoireNet.Req.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) onReq(sp, p.what(), p.a(), p.b(), p.n()); }));
+        r.playToClient(GrimoireNet.View.TYPE, GrimoireNet.View.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { Consumer<GrimoireView> c = clientView; if (c != null) c.accept(p.v()); }));
+    }
+
+    // ---------------------------------------------------------------- the card book
+    private static CompoundTag tag(ServerPlayer p, String key) {
+        var d = p.getPersistentData();
+        if (!d.contains(key, 10)) d.put(key, new CompoundTag());
+        return d.getCompound(key);
+    }
+
+    static int count(ServerPlayer p, String id) { return Math.max(0, tag(p, K_BOOK).getInt(id)); }
+
+    private static void add(ServerPlayer p, String id, int n) {
+        CompoundTag b = tag(p, K_BOOK);
+        int v = Math.max(0, b.getInt(id) + n);
+        if (v == 0) b.remove(id); else b.putInt(id, v);
+        if (n > 0) tag(p, K_FOUND).putBoolean(id, true);
+    }
+
+    private static int total(ServerPlayer p) {
+        int t = 0;
+        for (String id : GrimoireCatalog.IDS) t += count(p, id);
+        return t;
+    }
+
+    /** Blessing points of the cards in the book, or null when the book is empty (the stand-in then counts). */
+    static double[] bookPoints(ServerPlayer p, boolean growth) {
+        double[] pts = new double[Stat.values().length];
+        boolean any = false;
+        for (int i = 0; i < GrimoireCatalog.IDS.length; i++) {
+            int c = count(p, GrimoireCatalog.IDS[i]);
+            if (c > 0) { any = true; SummonerBlessingRules.addCards(pts, GrimoireCatalog.TYPE[i], GrimoireCatalog.RANK[i], c, growth); }
+        }
+        return any ? pts : null;
+    }
+
+    /** Followers of this creature that stand in the world as card followers. */
+    private static int out(ServerPlayer p, String id) {
+        int n = 0;
+        for (Mob m : Summons.owned(p)) if (m instanceof SummonBeast b && b.species().id.equals(id) && !SummonerPower.isGuest(m)) n++;
+        return n;
+    }
+
+    // ---------------------------------------------------------------- the view
+    private static double magicules(ServerPlayer p) {
+        IExistence e = TensuraStorages.getExistenceFrom(p);
+        return e == null ? 0.0 : e.getMagicule();
+    }
+
+    private static final String[] STAT_IDS = {"health", "attack", "armour", "speed", "mana", "regen"};
+    private static final String[] ART_IDS = {"muster", "territory", "awaken", "pact", "rion"};
+
+    static GrimoireView view(ServerPlayer p, ManasSkillInstance inst, NUSkill skill) {
+        Tier tier = skill.tier(inst, p);
+        double mf = NUSkill.masteryFrac(inst);
+        int step = Math.max(0, SummonerPowerRules.godStep(tier, mf));
+        boolean growth = SummonerPowerRules.godStep(tier, mf) >= 4;
+        int top = SummonerPowerRules.topRank(tier, mf), slots = SummonerPowerRules.slots(tier, mf), used = total(p), free = Math.max(0, slots - used);
+        UltimateClass cls = tier.ultimate() ? skill.ultimateClass() : null;
+        double scale = BalanceLaw.epScale(p, cls);
+        double mp = magicules(p), base = SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get());
+        List<Mob> field = Summons.owned(p);
+
+        List<Card> cards = new ArrayList<>();
+        List<Offer> offers = new ArrayList<>();
+        List<String> found = new ArrayList<>();
+        CompoundTag f = tag(p, K_FOUND);
+        for (int i = 0; i < GrimoireCatalog.IDS.length; i++) {
+            String id = GrimoireCatalog.IDS[i];
+            int rank = GrimoireCatalog.RANK[i], c = count(p, id);
+            boolean known = f.getBoolean(id);
+            if (known) found.add(id);
+            if (c > 0) {
+                int fr = SummonerFightRules.fightRank(rank, tier, mf, growth);
+                cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), 0, 0,
+                        SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), 0));
+            }
+            if (rank <= top) {
+                double cost = GrimoireRules.createCost(base, rank);
+                offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, 0, 0, known, free > 0 && mp >= cost));
+            }
+        }
+        List<Unit> army = new ArrayList<>();
+        for (Mob m : field) {
+            if (!(m instanceof SummonBeast b) || army.size() >= 100) continue;
+            int idx = GrimoireCatalog.index(b.species().id);
+            if (idx < 0) continue;
+            army.add(new Unit(m.getId(), b.species().id, "", GrimoireCatalog.TYPE[idx], GrimoireCatalog.RANK[idx], Summons.commandOf(m), Math.max(0f, Math.min(1f, m.getHealth() / Math.max(1f, m.getMaxHealth()))), 0));
+        }
+        double[] bless = SummonerBlessings.current(p);
+        List<Line> blessings = new ArrayList<>();
+        for (Stat s : Stat.values()) {
+            double v = bless[s.ordinal()];
+            blessings.add(new Line(STAT_IDS[s.ordinal()], v > 0 ? 2 : 1, (float) Math.max(0.0, Math.min(1.0, v / s.cap)),
+                    String.format(Locale.ROOT, s == Stat.ARMOUR ? "+%.1f" : "+%.0f%%", s == Stat.ARMOUR ? v : v * 100.0), 0));
+        }
+        int spirit = SummonerPower.spirit(p), godStep = SummonerPowerRules.godStep(tier, mf);
+        List<Line> arts = new ArrayList<>();
+        for (Art a : Art.values()) {
+            boolean open = godStep >= a.requiredStep();
+            arts.add(new Line(ART_IDS[a.ordinal()], !open ? 0 : 1, (float) Math.max(0.0, Math.min(1.0, spirit / (double) a.cost)), String.valueOf(a.cost), (int) Math.max(0L, SummonerArts.waitLeft(p, a) / 20L)));
+        }
+        int order = GrimoireRules.cleanOrder(p.getPersistentData().getInt(K_ORDER));
+        return new GrimoireView(tier.ultimate(), (float) mf, slots, step, spirit, SummonerPowerRules.spiritMax(godStep), mp, EnergyHelper.getMaxMagicule(p), field.size(), NUConfig.summonerMaxActive(), order,
+                new Hell(0, 0f, 100, 100), cards, army, offers, blessings, new ArrayList<>(), arts, found);
+    }
+
+    static void send(ServerPlayer p) {
+        ManasSkillInstance inst = SummonerSkill.holder(p);
+        if (inst == null || !(inst.getSkill() instanceof NUSkill s)) return;
+        PacketDistributor.sendToPlayer(p, new GrimoireNet.View(view(p, inst, s)));
+    }
+
+    /** Opens the book (or refreshes it): the card menu's open request calls this when the setting summonerScreen is grimoire. */
+    public static void open(ServerPlayer p) { send(p); }
+
+    // ---------------------------------------------------------------- the clicks
+    private static void say(ServerPlayer p, String text) { SkillUtil.fail(p, text); }
+
+    /** Every click, checked again. Never throws. */
+    public static void onReq(ServerPlayer p, int what, String a, String b, int n) {
+        if (p.getServer() == null || !p.isAlive() || what < 0 || what >= GrimoireView.KINDS) return;
+        long now = p.level().getGameTime();
+        if (!GrimoireRules.clickAllowed(now, p.getPersistentData().getLong(K_AT))) return;
+        p.getPersistentData().putLong(K_AT, now);
+        try {
+            ManasSkillInstance inst = SummonerSkill.holder(p);
+            if (inst == null || !(inst.getSkill() instanceof NUSkill skill)) return;
+            if (what != GrimoireView.OPEN) act(p, inst, skill, what, a == null ? "" : a, b == null ? "" : b, n);
+            send(p);
+        } catch (RuntimeException e) {
+            // a broken click never breaks the server
+        }
+    }
+
+    private static void act(ServerPlayer p, ManasSkillInstance inst, NUSkill skill, int what, String a, String b, int n) {
+        Tier tier = skill.tier(inst, p);
+        double mf = NUSkill.masteryFrac(inst);
+        switch (what) {
+            case GrimoireView.SUMMON -> {
+                int i = GrimoireCatalog.index(a);
+                SummonSpecies sp = SummonSpecies.byId(a);
+                if (i < 0) return;
+                if (sp == null) { say(p, "This card has no creature in the game yet."); return; }
+                int have = count(p, a), outNow = out(p, a), room = NUConfig.summonerMaxActive() - Summons.owned(p).size();
+                int k = Math.max(0, Math.min(Math.min(have - outNow, room), Math.max(1, Math.min(16, n))));
+                if (k <= 0) { say(p, have - outNow <= 0 ? "All cards of this kind are already in the field." : "There is no room left in the field."); return; }
+                Summons.call(p, sp, tier, k);
+            }
+            case GrimoireView.RECALL -> {
+                int gone = 0;
+                for (Mob m : Summons.owned(p)) {
+                    boolean mine = a.equals("*") || (!a.isEmpty() && m instanceof SummonBeast bb && bb.species().id.equals(a)) || (a.isEmpty() && n == m.getId());
+                    if (!mine) continue;
+                    SkillFx.burst(p.serverLevel(), m.position().add(0, m.getBbHeight() * 0.5, 0), false, 6, 0.3);
+                    m.discard();
+                    gone++;
+                }
+                if (gone == 0) say(p, "Nothing of that kind is in the field.");
+            }
+            case GrimoireView.AWAKEN -> skill.onPressed(inst, p, 0, SummonerRules.AWAKENING);          // the skill's own Awakening mode: unlock, wait and price are checked there
+            case GrimoireView.STRENGTHEN -> skill.onPressed(inst, p, 0, SummonerRules.STRENGTHEN);     // everyone in the field (per card comes later)
+            case GrimoireView.COMMAND -> {
+                for (Mob m : Summons.owned(p)) {
+                    if (m.getId() != n) continue;
+                    int now = Summons.deputize(p, m, tier.ultimate());
+                    if (now < 0) say(p, "That kind of follower already has its Generals.");
+                    return;
+                }
+                say(p, "That is not one of your followers.");
+            }
+            case GrimoireView.CREATE -> {
+                int i = GrimoireCatalog.index(a);
+                if (i < 0) return;
+                int rank = GrimoireCatalog.RANK[i];
+                if (rank > SummonerPowerRules.topRank(tier, mf)) { say(p, "Not open yet: raise your mastery."); return; }
+                int free = Math.max(0, SummonerPowerRules.slots(tier, mf) - total(p));
+                double unit = GrimoireRules.createCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get()), rank);
+                int k = GrimoireRules.createCount(n, free, magicules(p), unit);
+                if (k <= 0) { say(p, free <= 0 ? "Your book is full." : "Not enough magicules."); return; }
+                if (!SkillUtil.spendMagicules(p, unit * k)) return;
+                add(p, a, k);
+            }
+            case GrimoireView.FUSE -> {
+                int r = GrimoireRules.fuseResult(a, b);
+                if (r < 0) { say(p, "These two cards do not fuse."); return; }
+                boolean same = a.equals(b);
+                if (same || count(p, a) - out(p, a) < 1 || count(p, b) - out(p, b) < 1) { say(p, "Both cards must be free (not in the field)."); return; }
+                add(p, a, -1);        // both go and the result comes in one step: nothing can be doubled or lost between them
+                add(p, b, -1);
+                add(p, GrimoireCatalog.IDS[r], 1);
+            }
+            case GrimoireView.ORDER -> p.getPersistentData().putInt(K_ORDER, GrimoireRules.cleanOrder(n));
+            case GrimoireView.ART -> {
+                for (int i = 0; i < ART_IDS.length; i++) {
+                    if (!ART_IDS[i].equals(a)) continue;
+                    Component msg = SummonerArts.cast(p, Art.values()[i].id);
+                    p.displayClientMessage(msg, true);
+                    return;
+                }
+            }
+            case GrimoireView.PASSIVE -> say(p, "The passives of the book are not in the game yet.");
+            case GrimoireView.RENAME, GrimoireView.SPLIT -> say(p, "Names and secret fusions are not in the game yet.");
+            default -> { }
+        }
+    }
+
+    // ---------------------------------------------------------------- admin (rule 21 / 23)
+    /** {@code /multiverse summoner book give <id> <n>}: cards into the book of the caller, whatever the price (op). */
+    static int adminGive(ServerPlayer p, String id, int n) {
+        if (GrimoireCatalog.index(id) < 0) return 0;
+        add(p, id, Math.max(1, Math.min(90, n)));
+        return 1;
+    }
+
+    static void adminClear(ServerPlayer p) {
+        p.getPersistentData().remove(K_BOOK);
+        p.getPersistentData().remove(K_FOUND);
+    }
+}

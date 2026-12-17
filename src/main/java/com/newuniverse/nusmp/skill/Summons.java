@@ -330,6 +330,27 @@ final class Summons {
         return b;
     }
 
+    /** The grimoire's Summon click: {@code n} followers of the creature in a fan in front of the owner, as card followers (they take card slots like any card). Returns how many appeared. */
+    static int call(ServerPlayer owner, SummonSpecies sp, Tier tier, int n) {
+        ServerLevel level = owner.serverLevel();
+        Vec3 look = owner.getViewVector(1.0F);
+        Vec3 flat = new Vec3(look.x, 0, look.z);
+        Vec3 fwd = flat.lengthSqr() < 1.0e-4 ? new Vec3(0, 0, 1) : flat.normalize();
+        int made = 0;
+        for (int i = 0; i < n; i++) {
+            Mob mob = create(owner, SummonerPower.cardOf(sp), tier, 0, sp);
+            if (mob == null) continue;
+            double spread = n == 1 ? 0.0 : (i - (n - 1) / 2.0) * 0.55, cos = Math.cos(spread), sin = Math.sin(spread);
+            Vec3 dir = new Vec3(fwd.x * cos - fwd.z * sin, 0, fwd.x * sin + fwd.z * cos);
+            Vec3 spot = owner.position().add(dir.scale(2.4));
+            double y = owner.getY() + (sp.flying ? 1.0 : 0.0);
+            mob.moveTo(spot.x, y, spot.z, owner.getYRot() + 180.0F, 0.0F);
+            if (!level.noCollision(mob)) mob.moveTo(owner.getX(), y, owner.getZ(), owner.getYRot(), 0.0F);
+            if (level.addFreshEntity(mob)) { made++; track(owner, mob); SkillFx.burst(level, mob.position().add(0, mob.getBbHeight() * 0.5, 0), false, 6, 0.4); }
+        }
+        return made;
+    }
+
     /** Followers that take a card slot (a cast's guest does not). */
     static List<Mob> cards(ServerPlayer player) {
         List<Mob> all = owned(player);
@@ -557,7 +578,8 @@ final class Summons {
 
         // summons pick fights with monsters on their own, never with players (a PvP server must not see wolves hunting strangers);
         // they still defend their owner against a player through the ordinary tamed-animal AI
-        List<LivingEntity> foes = new ArrayList<>(SkillTargets.foes(player, player.position(), SummonRules.ENGAGE_RANGE));
+        double engage = NUConfig.summonerRealFighters() ? com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.engageRange(player.getPersistentData().getInt(GrimoireServer.K_ORDER)) : SummonRules.ENGAGE_RANGE;   // 6.76.0: the grimoire's order (Follow 16, Attack 28, Guard 8, Scout 16)
+        List<LivingEntity> foes = new ArrayList<>(SkillTargets.foes(player, player.position(), engage));
         foes.removeIf(f -> f instanceof net.minecraft.world.entity.player.Player);
         for (Mob m : mine) steer(m, player, foes);
     }

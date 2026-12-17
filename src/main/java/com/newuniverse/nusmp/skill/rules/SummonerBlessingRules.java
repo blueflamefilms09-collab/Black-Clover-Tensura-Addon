@@ -49,6 +49,14 @@ public final class SummonerBlessingRules {
         return p;
     }
 
+    /** Adds {@code count} cards of one type (0 insect .. 8 angel, 9 god = all stats, as in the grimoire) and rank to the points of each stat. A bad type or count adds nothing. */
+    public static void addCards(double[] pts, int type, int rank, int count, boolean growth) {
+        if (pts == null || pts.length < Stat.values().length || count <= 0 || type < 0 || type > 9) return;
+        Stat[] st = type < Family.values().length ? stats(Family.values()[type]) : Stat.values();
+        int per = SummonerPowerRules.cardPoints(rank, growth);
+        for (Stat s : st) pts[s.ordinal()] += (double) per * Math.min(count, 1000);
+    }
+
     /** The bonus of one stat: close to its top value, never above it, 0 for no points. */
     public static double bonus(Stat s, double points) { return SummonerPowerRules.blessing(points, s.cap); }
 }

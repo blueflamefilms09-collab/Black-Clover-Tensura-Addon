@@ -241,6 +241,25 @@ public final class SummonerPower {
                     p.displayClientMessage(m, false);
                     return 1;
                 }))))
+                .then(Commands.literal("book").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("give").then(Commands.argument("card", StringArgumentType.word()).then(Commands.argument("count", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 90)).executes(c -> {
+                            if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                            int ok = GrimoireServer.adminGive(p, StringArgumentType.getString(c, "card"), com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "count"));
+                            if (ok == 0) c.getSource().sendFailure(Component.literal("Unknown card."));
+                            else c.getSource().sendSuccess(() -> Component.literal("Cards added to your book."), true);
+                            return ok;
+                        }))))
+                        .then(Commands.literal("clear").executes(c -> {
+                            if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                            GrimoireServer.adminClear(p);
+                            c.getSource().sendSuccess(() -> Component.literal("Your book is empty."), true);
+                            return 1;
+                        })))
+                .then(Commands.literal("grimoire").executes(c -> {
+                    if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    GrimoireServer.open(p);
+                    return 1;
+                }))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2)).executes(c -> adminPower(c.getSource())));
     }
 
