@@ -92,7 +92,7 @@ final class SystemCast {
                 boss ? SystemCastRules.Cast.CORE_PIERCE : null,
                 SystemCastRules.Cast.CONVERGENCE, SystemCastRules.Cast.FINISHING_FLASH, SystemCastRules.Cast.DIMENSION_SWORD, SystemCastRules.Cast.INFERNO_BURST};
         for (SystemCastRules.Cast c : order) {
-            if (c == null || !s.has(c.node)) continue;
+            if (c == null || !s.has(c.node) || SystemCastRules.autoOff(s.castOff(), c.ordinal())) continue;
             if (exec(p, c.ordinal(), true)) return true;
         }
         return false;

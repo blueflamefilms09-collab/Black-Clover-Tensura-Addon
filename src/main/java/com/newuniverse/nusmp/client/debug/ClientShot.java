@@ -293,13 +293,15 @@ public final class ClientShot {
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 mc.setScreen(sysScreen(0));
-                stage = 21;
-                wait = 40;
+                stage = 31;
+                wait = 38;
             }
+            case 31 -> { shot(mc, "system_0_boot"); stage = 21; wait = 40; }
             case 21 -> { shot(mc, "system_1_status"); mc.setScreen(sysScreen(2)); stage = 22; wait = 25; }
             case 22 -> { shot(mc, "system_2_evolution"); mc.setScreen(sysScreen(1)); stage = 23; wait = 25; }
             case 23 -> { shot(mc, "system_3_skills"); mc.setScreen(sysScreen(8)); stage = 24; wait = 25; }
-            case 24 -> { shot(mc, "system_4_casts"); mc.setScreen(sysScreen(6)); stage = 25; wait = 25; }
+            case 24 -> { shot(mc, "system_4_casts"); if (mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen f) f.scrollCasts(9); stage = 32; wait = 8; }
+            case 32 -> { shot(mc, "system_4b_switches"); mc.setScreen(sysScreen(6)); stage = 25; wait = 25; }
             case 25 -> { shot(mc, "system_5_stats"); mc.setScreen(sysScreen(3)); stage = 26; wait = 25; }
             case 26 -> { shot(mc, "system_6_merge"); mc.setScreen(sysScreen(4)); stage = 27; wait = 25; }
             case 27 -> { shot(mc, "system_7_library"); mc.setScreen(sysScreen(5)); stage = 28; wait = 25; }
@@ -307,6 +309,13 @@ public final class ClientShot {
             case 29 -> {
                 shot(mc, "system_9_sword");
                 mc.setScreen(null);
+                var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;               // the on-screen System bar with made-up numbers
+                if (feed != null) feed.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(2, 12, 62000, false, 80, 0, 0));
+                stage = 30;
+                wait = 20;
+            }
+            case 30 -> {
+                shot(mc, "system_10_hud");
                 stage = 9;
                 wait = 10;
             }
@@ -407,7 +416,7 @@ public final class ClientShot {
         java.util.List<String> stats = java.util.List.of("Race: slime", "Existence points (EP): 42.0M", "Magicule: 1.2M / 3.5M", "Aura: 800.0K / 2.0M", "Spiritual health: 90.0K", "Health: 20 / 20",
                 "Armour: 18   Attack: 9", "Shinso System mastery: 100%", "Mobs killed: 1204   Deaths: 3", "Time played: 31 h   Walked: 88 km", "Damage dealt: 52.1K");
         return new com.newuniverse.nusmp.shishou.system.SystemNet.View(false, page, 2, 12, 8000L, 8800L, 40, 0x7FL, false, 2500, 2800, 3000, 5000, 30, 0, 0, 62000, false, log,
-                100, "《Good morning, Master.》", stats);
+                100, "《Good morning, Master.》", stats, 0b00100L);
     }
 
     private static void serverResync(Minecraft mc, Player p) {

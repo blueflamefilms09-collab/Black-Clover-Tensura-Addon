@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.54.0: Lane SYSTEM merged (Shinso System HUD, boot screen, Casts switches)
+
+- NEW (lane SYSTEM, 50 commits): System HUD bar (Authority in the Forge frame, tiny wielder-only packet every 5 s), boot lines on the Forge System window, crisp Skills / Evolve / Sword / Casts pages with a detail strip, Library and Log pages with real content, Casts switches that save (server state, packet kind TOGGLE; admin `/multiverse shishou system auto <cast> on|off` and `switch`).
+- REPLACED: `ForgeSystemScreen` is now the lane's version (it contains the boot screen, fit scaling and the Casts switches). My 6.46.0 version of it (dynamic-size frame) is kept as `docs/owner/ForgeSystemScreen_6.46.0.java.txt`, and `textures/gui/system/panel/frame.png` stays. KEPT: the old `SystemScreen` fallback and every other file. `FlatPropsConfig` keeps both sides' client switches.
+- COST: one tiny packet per wielder every 5 s; the screens draw only while open.
+- TESTS: SystemCastRulesTest and GuiMoveRegistryTest pass locally; the rest runs in CI (the lane had not run the full unit tests).
+- CAVEATS: not seen in a game; merged without compiling the screen, CI is the first compile.
+
 ## 6.53.2: Repository front page and docs map
 
 - NEW: a short, designed `README.md` (banner, badges, what is in it, install, build, where things are), `CONTRIBUTING.md`, `docs/INDEX.md` (map of the docs folder).

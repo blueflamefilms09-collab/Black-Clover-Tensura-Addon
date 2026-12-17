@@ -25,7 +25,7 @@ public class SystemScreen extends Screen {
     private static final String[] TABS = {"Status", "Skills", "Evolution", "Consolidation", "Library", "Announcements", "Stats", "Sword"};
     private static final int TAB_W = 38, TAB_STEP = 39, BOOT_TICKS = 56, ROWS = 11;
     private static final String[] BOOT_LINES = {"SHINSO SYSTEM", "Linking to Shishou ... OK", "Reading skills ... OK", "Reading magic stone value ... OK", "Evolution points ... OK", "Announce-san online."};
-    private static boolean bootShown;
+    protected static boolean bootShown;
     /** The evolver skills are the nodes before the sword's own abilities (ordinals are saved bits, appended). */
     private static final int EVOLVERS = SystemRules.Node.SWORD_SENSORY.ordinal();
     private static final int W = 340, H = 262, INK = 0xFF0B1430, CYAN = 0x5ACEEA, GOLD = 0xEFE589;
