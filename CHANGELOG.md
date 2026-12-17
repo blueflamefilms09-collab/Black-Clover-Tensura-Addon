@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.66.1: Gacha mode order corrected
+
+- CHANGED (owner): the Unlimited Gacha wheel is Roll x1, Roll x10, Collection, Summon, Recall.
+
 ## 6.66.0: Unlimited Gacha mode order, first-person roll animation
 
 - CHANGED (owner): the Unlimited Gacha wheel is now Roll x1, Roll x10, Summon, Collection, Recall (was Roll x1, Summon, Collection, Recall, Roll x10). Same actions; a mode you had selected may land on a different one once.
