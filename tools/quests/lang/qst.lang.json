@@ -1173,7 +1173,6 @@
   "advancement.anime_multiverse.bosses.nameless_lich.desc": "\"Kneel before the crown. All of you will serve me in the end.\" - Nameless, the Lich. Defeat Nameless on his Floating Island, the king of the dead Jean du Vix warned you about.",
   "advancement.anime_multiverse.bosses.nameless_sceptre.title": "The Hollow Sovereign's Sceptre",
   "advancement.anime_multiverse.bosses.nameless_sceptre.desc": "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
-<<<<<<< HEAD
   "advancement.anime_multiverse.skills.first.title": "Awakened",
   "advancement.anime_multiverse.skills.first.desc": "\"A skill is a promise the world keeps for you.\" - the Great Sage. Acquire your first skill.",
   "advancement.anime_multiverse.skills.learn_shishou.title": "Awakened: Shishou, the Teacher",
@@ -1349,9 +1348,7 @@
   "advancement.anime_multiverse.tab.skills_3.title": "Skills III",
   "advancement.anime_multiverse.tab.skills_3.desc": "The third shelf of skills.",
   "advancement.anime_multiverse.tab.skills_4.title": "Skills IV",
-  "advancement.anime_multiverse.tab.skills_4.desc": "The fourth shelf of skills."
-}
-=======
+  "advancement.anime_multiverse.tab.skills_4.desc": "The fourth shelf of skills.",
   "advancement.anime_multiverse.followers.gear.title": "Arms of the Gacha",
   "advancement.anime_multiverse.followers.gear.desc": "\"Every master of the Gacha carries something that was forged for no one else.\" Hold the weapon of any UR or SUR follower.",
   "advancement.anime_multiverse.followers.weapon_ember_archmage.title": "Armed: Emberwake Staff",
@@ -1387,4 +1384,3 @@
   "advancement.anime_multiverse.tab.followers_gear.title": "Unlimited Gacha: Arms and Armour",
   "advancement.anime_multiverse.tab.followers_gear.desc": "The weapons and armour sets of the UR and SUR followers."
 }
->>>>>>> 961663c18 (ART-2: advancements for the follower weapons and armour sets (new tab) [smoke-only])
