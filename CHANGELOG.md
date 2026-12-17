@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.84.0: Summoner party skills, Blank Card, Astrel + Silver Tongue deals (first steps)
+
+NEW (SUMMONER lane): all 30 party skills (11 heroes, Extra to Unique to Ultimate, Hell Mode only), the Blank Card (boss echoes, Rank A follower for 90 s, admin commands), the Astrel discovery (sleep under the open sky with a Rank A card of every type and echoes of five worlds), 3 party advancements + echo/Astrel advancements.
+NEW (SILVER-TONGUE lane, steps 1-5 of 7): the new Deal Maker skill Silver Tongue (setting `silverTongue`): deal store, the contract book (4 books), signing in one step, goods (items, skill copy/lend/give, attributes, deal power), debts, Mephisto and Client Under Contract skills, the desk and book screens, `/pact` admin commands, self-tests `pact.*`. Based on how TR Nightmare's Deal Maker works, own code/texts/art; no souls, no skill-to-crystal.
+FIXED while merging: Astrel needs the best card of each type up to Rank A (type 9 has none above 7); `skill.acquired` is in the advancement event contract; the 31 generated party "Learned:" advancements and shelf_6 were removed from the skills tab (it was 38 rows tall, limit 32); the contract screens are listed as fixed (non-movable) GUIs.
+NOT DONE: Miren NPC (own lane, comes after Silver Tongue); Silver Tongue steps 6-7 (Enter Mind, tricks, conditions/bounty/group/creature deals, Mephisto powers, voices: text only, no ElevenLabs credits spent); party unlock tasks; party skill icons are placeholders. Nothing seen in a game.
+
 ## 6.83.0: Summoner lane merged (models, Hell Mode, passives, shop scrolls)
 
 NEW (from the SUMMONER lane, build + smoke green): 56 creature models (`summon_<id>_new`, client setting `summoner.newModels`) and 43 new creatures (103 cards) with special and awakened moves, riding for Griff/Vespergriff/Solwing, Rion's own model; the 14 file-4 passives with switches; Hell Mode, Tensura magic, names, secret fusions, book in hand; skill scrolls in the witch shop; luck blessing +10; magic stones for Create; first party skills Limit Break (Krena) and Full Might (Dogora, Hell Mode only); 7 advancements in the Unlimited Gacha tab. New setting `summonerCardLoss` (default true): a fallen card follower loses its card (Spare Page returns it after 30 s).

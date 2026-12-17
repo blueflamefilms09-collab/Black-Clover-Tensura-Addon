@@ -155,6 +155,8 @@ public final class GuiMoveRegistry {
         fixed("client/ui/move/GuiMove.java", "the framework itself: it moves the others");
         fixed("client/ui/move/GuiMoveScreen.java", "the edit tool, drawn in raw screen pixels");
         fixed("client/summon/grimoire/GrimoireScreen.java", "the Summoner book: a full-screen book that scales to the window, so it is not moved");
+        fixed("client/pact/PactScreen.java", "the Silver Tongue contract desk: a full-screen scroll that scales to the window");
+        fixed("client/pact/PactBookScreen.java", "the Silver Tongue contract book: a full-screen book that scales to the window");
         fixed("client/ui/GuiScale.java", "the GUI Size framework: its hooks wrap the other GUIs");
         fixed("client/shishou/system/SystemClient.java", "the System Lady screen and story overlay: a centred full-screen window and a cutscene, not a HUD element");
         fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");

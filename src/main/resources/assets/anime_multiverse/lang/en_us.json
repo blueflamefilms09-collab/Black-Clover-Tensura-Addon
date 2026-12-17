@@ -22510,8 +22510,7 @@
   "anime_multiverse.skill.limit_break": "Limit Break",
   "anime_multiverse.skill.limit_break.description": "Krena's extra skill. Ten seconds of +25% damage and speed, then five seconds of weakness. Party skills work with Hell Mode on.",
   "anime_multiverse.skill.full_might": "Full Might",
-<<<<<<< HEAD
-  "anime_multiverse.skill.full_might.description": "Dogora's extra skill. The next hit lands three times as hard; it costs a fifth of your health and can never kill you. Party skills work with Hell Mode on.",
+  "anime_multiverse.skill.full_might.description": "Dogora's extra skill. Your next hit lands three times as hard; it costs a fifth of your health (it can never kill you). Party skills work with Hell Mode on.",
   "anime_multiverse.skill.sword_saint": "Sword Saint",
   "anime_multiverse.skill.sword_saint.description": "Krena's Unique. A saint of the sword: Limit Break, a slash, a flying sword, a fiery dive and a blade that heals. Party skills work with Hell Mode on.",
   "anime_multiverse.skill.heavenly_rider_emperor": "Heavenly Rider Emperor",
@@ -22642,10 +22641,7 @@
   "advancement.anime_multiverse.followers.summoner_party_unique.title": "A Hero's Own",
   "advancement.anime_multiverse.followers.summoner_party_unique.desc": "\"Mine now. Only mine.\" - Allen's party. Grow a party skill into its Unique.",
   "advancement.anime_multiverse.followers.summoner_party_emperor.title": "Emperor",
-  "advancement.anime_multiverse.followers.summoner_party_emperor.desc": "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero."
-}
-=======
-  "anime_multiverse.skill.full_might.description": "Dogora's extra skill. Your next hit lands three times as hard; it costs a fifth of your health (it can never kill you). Party skills work with Hell Mode on.",
+  "advancement.anime_multiverse.followers.summoner_party_emperor.desc": "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero.",
   "item.anime_multiverse.pact_contract": "Contract Book",
   "item.anime_multiverse.pact_contract_mephisto": "Contract Book (Mephisto)",
   "item.anime_multiverse.pact_contract_signed": "Signed Contract",
@@ -22659,4 +22655,3 @@
   "anime_multiverse.skill.client_under_contract": "Client Under Contract",
   "anime_multiverse.skill.client_under_contract.description": "Unique. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal."
 }
->>>>>>> origin/claude/lane-silver-tongue
