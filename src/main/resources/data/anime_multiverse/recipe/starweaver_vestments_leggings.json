@@ -1,0 +1,34 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "tag": "anime_multiverse:boss_trophies"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "minecraft:amethyst_shard"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:starweaver_vestments_leggings",
+    "count": 1
+  }
+}
