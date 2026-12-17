@@ -72,23 +72,73 @@ def emblem(d, key, c):
         for dx in (-46, 0, 46): d.polygon([(128 + dx - 8, 30), (128 + dx + 8, 30), (128 + dx + 22, 112), (128 + dx - 2, 112)], fill=(255, 250, 240, 235)) if False else None
         for i in range(3): d.polygon([(30 + i * 22, 20), (44 + i * 22, 20), (74 + i * 22, 236), (66 + i * 22, 236)], fill=(255, 245, 230, 200))
 
+def _mix(a, b, t): t = max(0.0, min(1.0, t)); return tuple(round(x + (y - x) * t) for x, y in zip(a, b))
+
+def _sprite(key, col, scale, tier=0):
+    """The emblem as crisp pixel art: drawn large, reduced to 32 px, colours posterised, alpha made hard, one dark outline pixel around it."""
+    from PIL import ImageOps
+    em = Image.new("RGBA", (S, S), (0, 0, 0, 0)); emblem(ImageDraw.Draw(em), key, col)
+    if tier >= 1:       # the Unique: a second, mirrored copy crossed behind it; the Ultimate: great feathered wings and a golden halo as well
+        back = Image.new("RGBA", (S, S), (0, 0, 0, 0)); bd = ImageDraw.Draw(back)
+        if tier == 2:
+            for sg in (-1, 1):
+                for k in range(5):
+                    a = math.radians(-58 + k * 24); L = 86 + k * 8
+                    bd.polygon([(128 + sg * 10, 150), (128 + sg * (10 + L * math.cos(a) * 1.0), 150 + L * math.sin(a) * 1.0 - 6), (128 + sg * (10 + (L - 10) * math.cos(a + 0.3)), 150 + (L - 10) * math.sin(a + 0.3))], fill=(255, 226, 140, 255) if k % 2 == 0 else (205, 150, 50, 255), outline=(110, 70, 10, 255))
+        from PIL import ImageOps
+        mir = ImageOps.mirror(em); dark = Image.new("RGBA", (S, S), (0, 0, 0, 0)); dark.paste(tuple(int(v * 0.62) for v in col) + (255,), mask=mir.getchannel("A"))
+        back.alpha_composite(dark, (-14, 6)) if tier == 1 else back.alpha_composite(dark, (-6, 4))
+        back.alpha_composite(em); em = back
+    n = max(8, round(32 * scale)); small = em.resize((n, n), Image.BOX)
+    rgb = ImageOps.posterize(small.convert("RGB"), 4); a = small.getchannel("A").point(lambda v: 255 if v > 110 else 0)
+    spr = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); off = (32 - n) // 2
+    layer = Image.new("RGBA", (n, n)); layer.paste(rgb, (0, 0)); layer.putalpha(a); spr.alpha_composite(layer, (off, off + (1 if scale < 1 else 0)))
+    px = spr.load(); out = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); op = out.load(); k = shade(col, 0.18)
+    for y in range(32):
+        for x in range(32):
+            if px[x, y][3]: op[x, y] = px[x, y]
+            elif any(0 <= x + dx < 32 and 0 <= y + dy < 32 and px[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): op[x, y] = k + (255,)
+    return out
+
 def make(H, tex):
     for key, name, col, glyph, sk in H:
         for sid, disp, tier, cls, desc, moves in sk:
-            big = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(big)
-            bg0, bg1 = shade(col, 0.28), shade(col, 0.62)
-            for y in range(S): f = y / (S - 1); d.line([0, y, S, y], fill=tuple(int(bg0[i] * (1 - f) + bg1[i] * f) for i in range(3)) + (255,))
-            if tier == 2:     # rays behind the emblem
-                for a in range(0, 360, 30): r = math.radians(a); d.polygon([(128, 128), (128 + 190 * math.cos(r - 0.07), 128 + 190 * math.sin(r - 0.07)), (128 + 190 * math.cos(r + 0.07), 128 + 190 * math.sin(r + 0.07))], fill=shade(col, 1.3) + (110,))
-            em = Image.new("RGBA", (S, S), (0, 0, 0, 0)); emblem(ImageDraw.Draw(em), key, col)
-            sh = Image.new("RGBA", (S, S), (0, 0, 0, 0)); sh.paste((0, 0, 0, 120), mask=em.getchannel("A")); big.alpha_composite(sh, (6, 8))
-            big.alpha_composite(em)
-            frame = [(150, 160, 175), (232, 190, 70), (255, 232, 140)][tier]
-            d = ImageDraw.Draw(big)
-            d.rectangle([0, 0, S - 1, S - 1], outline=frame + (255,), width=14); d.rectangle([14, 14, S - 15, S - 15], outline=shade(frame, 0.55) + (255,), width=8)
-            if tier >= 1:
-                for x, y in [(30, 30), (S - 30, 30), (30, S - 30), (S - 30, S - 30)]: d.ellipse([x - 12, y - 12, x + 12, y + 12], fill=frame + (255,), outline=shade(frame, 0.5) + (255,), width=3)
-            if tier == 2: d.polygon([(88, 22), (104, 4), (128, 22), (152, 4), (168, 22), (168, 38), (88, 38)], fill=(255, 220, 90, 255), outline=(150, 100, 20, 255))
-            im = big.resize((32, 32), Image.LANCZOS)
+            px = Image.new("RGB", (32, 32)); P = px.load(); cy = 13 if tier == 2 else 14
+            lo_c, hi_c = shade(col, 1.9), shade(col, 0.4)
+            for y in range(32):
+                for x in range(32):
+                    dx, dy = x - 15.5, y - cy; r = math.hypot(dx, dy)
+                    if tier == 0: c = _mix(shade(col, 0.55), shade(col, 0.12), r / 20)
+                    elif tier == 1: c = _mix(shade(col, 0.95), shade(col, 0.10), r / 16)
+                    else:
+                        c = _mix((58, 20, 88), (18, 8, 42), r / 19); ray = math.cos(8 * math.atan2(dy, dx))
+                        if r < 12.5: c = _mix(shade(col, 0.9), shade(col, 0.25), r / 12.5)
+                        elif r < 13.5: c = (168, 92, 16)
+                        elif r < 17 and ray > .75 + (r - 12) * .06: c = _mix((255, 210, 90), (138, 63, 168), (r - 12) / 5)
+                    P[x, y] = tuple(int(v) for v in c)
+            im = px.convert("RGBA"); sp = _sprite(key, col, 0.72 if tier == 0 else 0.9 if tier == 1 else 0.98, tier)
+            if tier == 2:   # a gold glow around the emblem
+                g = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); gp = g.load(); sl = sp.load()
+                for y in range(32):
+                    for x in range(32):
+                        if not sl[x, y][3] and any(0 <= x + dx < 32 and 0 <= y + dy < 32 and sl[x + dx, y + dy][3] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)): gp[x, y] = (255, 226, 130, 120)
+                im.alpha_composite(g)
+            im.alpha_composite(sp); P = im.load()
+            if tier >= 1:    # sparks that rise (like the Summoner's pages)
+                for x, y in ((4, 7), (27, 11), (6, 20), (25, 5)): P[x, y] = (255, 246, 200, 255)
+            if tier == 2:    # a crown over the emblem
+                for x in range(12, 20): P[x, 3] = (255, 214, 90, 255)
+                for x, y in ((12, 2), (15, 1), (16, 1), (19, 2)): P[x, y] = (255, 232, 140, 255)
+                P[15, 2] = P[16, 2] = (255, 90, 90, 255)
+            lo, hi, dk = [(("d8dde6", "7c8696", "232830")), (shade(col, 1.9), shade(col, 0.9), shade(col, 0.25)), (("ffe9a0", "d98b1e", "4a2408"))][tier]
+            lo = tuple(min(255, int(v)) for v in lo) if not isinstance(lo, str) else lo
+            def hx(v): return v if not isinstance(v, str) else tuple(int(v[i:i + 2], 16) for i in (0, 2, 4))
+            lo, hi, dk = hx(lo), hx(hi), hx(dk)
+            for i in range(32):
+                for q in ((i, 0), (0, i), (i, 31), (31, i)): P[q] = dk + (255,)
+            for i in range(1, 31):
+                P[i, 1] = P[1, i] = lo + (255,); P[i, 30] = P[30, i] = hi + (255,)
+            if tier == 1:
+                for q in ((2, 2), (29, 2), (2, 29), (29, 29)): P[q] = (255, 244, 190, 255)
             for xy in [(0, 0), (31, 0), (0, 31), (31, 31)]: im.putpixel(xy, (0, 0, 0, 0))
             im.save(os.path.join(tex, sid + ".png"))
