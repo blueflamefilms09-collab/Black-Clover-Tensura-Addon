@@ -159,6 +159,14 @@ public final class SummonerSpecialRunner {
     }
 
     // ---------------------------------------------------------------- awakened moves
+    /** Last Word: a falling follower uses its special move one last time (the wait is ignored). */
+    static void lastWord(SummonBeast f) {
+        var d = f.getPersistentData();
+        d.putLong(K_CD, 0L);
+        d.putLong(K_FORCE, f.level().getGameTime());
+        tick(f);
+    }
+
     /** Marks the follower so it uses its awakened move at game time {@code at}. False when its creature has none. */
     static boolean queueAwakened(Mob f, long at) {
         if (!(f instanceof SummonBeast b) || SummonerSpecials.awakenedOf(b.species()) == null || !f.getPersistentData().contains(SummonerPower.K_RANK)) return false;

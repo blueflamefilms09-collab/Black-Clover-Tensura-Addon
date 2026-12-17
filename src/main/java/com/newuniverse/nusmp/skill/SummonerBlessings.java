@@ -63,14 +63,14 @@ public final class SummonerBlessings {
     /** The blessing of each stat now for this player (indexed by {@link Stat#ordinal()}); all zero without the skill or with the setting off. */
     public static double[] current(ServerPlayer p) {
         double[] out = new double[Stat.values().length];
-        if (!NUConfig.summonerCardBlessings()) return out;
+        if (!NUConfig.summonerCardBlessings() || !com.newuniverse.nusmp.skill.rules.SummonerPassiveRules.on(SummonerPassives.offMask(p), com.newuniverse.nusmp.skill.rules.SummonerPassiveRules.P.OPEN_BOOK)) return out;   // Open Book: the passive that gives the blessings
         ManasSkillInstance inst = SummonerSkill.holder(p);
         if (inst == null || !(inst.getSkill() instanceof NUSkill n)) return out;
         Tier tier = n.tier(inst, p);
         boolean growth = SummonerPowerRules.godStep(tier, NUSkill.masteryFrac(inst)) >= 4;
         double[] pts = GrimoireServer.bookPoints(p, growth);                                  // the cards in the grimoire book; an empty book falls back to the stand-in below
         if (pts == null) pts = SummonerBlessingRules.points(cardsHeld(inst, tier.ultimate()), growth);
-        double keep = p.level().getGameTime() < p.getPersistentData().getLong("nusmp_blessing_penalty_until") ? 0.5 : 1.0;   // after a Phoenix Pact half of the blessings are gone for 5 minutes
+        double keep = (p.level().getGameTime() < p.getPersistentData().getLong("nusmp_blessing_penalty_until") ? 0.5 : 1.0) * (SummonerPassives.firstActive(p) ? 2.0 : 1.0);   // First Summoner doubles, a Phoenix Pact halves   // after a Phoenix Pact half of the blessings are gone for 5 minutes
         for (Stat s : Stat.values()) out[s.ordinal()] = SummonerBlessingRules.bonus(s, pts[s.ordinal()]) * keep;
         return out;
     }

@@ -350,6 +350,8 @@ final class Summons {
             double y = owner.getY() + (sp.flying ? 1.0 : 0.0);
             mob.moveTo(spot.x, y, spot.z, owner.getYRot() + 180.0F, 0.0F);
             if (!level.noCollision(mob)) mob.moveTo(owner.getX(), y, owner.getZ(), owner.getYRot(), 0.0F);
+            int stars = SummonerPassives.stars(owner, sp.id);
+            if (stars > 0 && mob.getCustomName() != null) mob.setCustomName(mob.getCustomName().copy().append(" " + "\u2605".repeat(stars)));   // Veteran Cards: a small mark in the name
             int plus = Math.max(0, Math.min(6, owner.getPersistentData().getCompound(GrimoireServer.K_PLUS).getInt(sp.id)));
             if (plus > 0) boostBoth(mob, STR_HP, STR_ATK, SummonerRules.strengthenBonus(plus));   // the card's own Strengthening level
             if (level.addFreshEntity(mob)) { made++; track(owner, mob); SkillFx.burst(level, mob.position().add(0, mob.getBbHeight() * 0.5, 0), false, 6, 0.4); }

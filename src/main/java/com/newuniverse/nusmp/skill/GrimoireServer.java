@@ -76,6 +76,9 @@ public final class GrimoireServer {
         if (n > 0) tag(p, K_FOUND).putBoolean(id, true);
     }
 
+    /** For the passives: cards in (or out of) the book, with the same rules as a Create click's result. */
+    static void addCard(ServerPlayer p, String id, int n) { if (GrimoireCatalog.index(id) >= 0) add(p, id, n); }
+
     private static int total(ServerPlayer p) {
         int t = 0;
         for (String id : GrimoireCatalog.IDS) t += count(p, id);
@@ -136,6 +139,9 @@ public final class GrimoireServer {
     private static final String[] STAT_IDS = {"health", "attack", "armour", "speed", "mana", "regen"};
     private static final String[] ART_IDS = {"muster", "territory", "awaken", "pact", "rion"};
 
+    /** The grimoire's passive ids are the pack's ids, but the book writes "harmony" and "veterans" for the two that the pack file calls Type Harmony and Veteran Cards. */
+    private static String passiveId(String a) { return a; }
+
     static GrimoireView view(ServerPlayer p, ManasSkillInstance inst, NUSkill skill) {
         Tier tier = skill.tier(inst, p);
         double mf = NUSkill.masteryFrac(inst);
@@ -161,7 +167,7 @@ public final class GrimoireServer {
             if (c > 0) {
                 int fr = SummonerFightRules.fightRank(rank, tier, mf, growth);
                 long wake = tag(p, K_WAKE).getLong(id) - nowTick;
-                cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), 0,
+                cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), SummonerPassives.stars(p, id),
                         SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), wake > 0 && wake < 200_000L ? (int) (wake / 20L) : 0));
             }
             if (rank <= top) {
@@ -185,6 +191,11 @@ public final class GrimoireServer {
             blessings.add(new Line(STAT_IDS[s.ordinal()], v > 0 ? 2 : 1, (float) Math.max(0.0, Math.min(1.0, v / s.cap)),
                     String.format(Locale.ROOT, s == Stat.ARMOUR ? "+%.1f" : "+%.0f%%", s == Stat.ARMOUR ? v : v * 100.0), 0));
         }
+        List<Line> passives = new ArrayList<>();
+        for (var pass : com.newuniverse.nusmp.skill.rules.SummonerPassiveRules.P.values()) {
+            boolean open = SummonerPassives.isOpen(p, inst, skill, pass), on = com.newuniverse.nusmp.skill.rules.SummonerPassiveRules.on(SummonerPassives.offMask(p), pass);
+            passives.add(new Line(pass.id, !open ? 0 : on ? 2 : 1, 0f, "", 0));
+        }
         int spirit = SummonerPower.spirit(p), godStep = SummonerPowerRules.godStep(tier, mf);
         List<Line> arts = new ArrayList<>();
         for (Art a : Art.values()) {
@@ -193,7 +204,7 @@ public final class GrimoireServer {
         }
         int order = GrimoireRules.cleanOrder(p.getPersistentData().getInt(K_ORDER));
         return new GrimoireView(tier.ultimate(), (float) mf, slots, step, spirit, SummonerPowerRules.spiritMax(godStep), mp, EnergyHelper.getMaxMagicule(p), field.size(), NUConfig.summonerMaxActive(), order,
-                new Hell(0, 0f, 100, 100), cards, army, offers, blessings, new ArrayList<>(), arts, found);
+                new Hell(0, 0f, 100, 100), cards, army, offers, blessings, passives, arts, found);
     }
 
     static void send(ServerPlayer p) {
@@ -317,7 +328,12 @@ public final class GrimoireServer {
                     return;
                 }
             }
-            case GrimoireView.PASSIVE -> say(p, "The passives of the book are not in the game yet.");
+            case GrimoireView.PASSIVE -> {
+                var pass = com.newuniverse.nusmp.skill.rules.SummonerPassiveRules.byId(passiveId(a));
+                if (pass == null) return;
+                if (!SummonerPassives.isOpen(p, inst, skill, pass)) { say(p, "That passive is not open yet."); return; }
+                SummonerPassives.setSwitch(p, pass, n != 0);
+            }
             case GrimoireView.RENAME, GrimoireView.SPLIT -> say(p, "Names and secret fusions are not in the game yet.");
             default -> { }
         }

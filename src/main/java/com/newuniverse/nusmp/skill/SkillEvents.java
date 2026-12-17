@@ -27,6 +27,7 @@ public final class SkillEvents {
                 int cap = SummonerSkill.capFor(player);
                 if (cap < SummonRules.HARD_CAP || player.tickCount % 100 == 7) Summons.tick(player, player.getServer(), cap);
             }
+            if (player.tickCount % 20 == 3 && (SummonerSkill.capFor(player) < SummonRules.HARD_CAP || player.getPersistentData().getInt(SummonerPassives.K_MASK) != 0)) SummonerPassives.tick(player);   // 6.76.0: the 14 passives
             if (player.tickCount % 20 == 9) SummonerWards.tick(player);                         // 6.76.0: Solarin's ward
             if (player.tickCount % 10 == 5) SummonerNests.tick(player);                         // 6.76.0: Tsubame's nest flight
             if (player.tickCount % 100 == 23) SummonerBlessings.refresh(player);                 // 6.76.0: the cards you hold make you stronger (setting summonerCardBlessings)
@@ -42,6 +43,7 @@ public final class SkillEvents {
      * cancel the death and stand the player back up in this very event: only a player who is really dead then loses their summons.
      */
     public static void onDeath(LivingDeathEvent event) {
+        try { SummonerPassives.onFollowerDeath(event); } catch (RuntimeException | LinkageError ignored) { /* a passive never breaks a death */ }
         try { SummonerPower.onKill(event); } catch (RuntimeException | LinkageError ignored) { /* the bar is never allowed to break a death */ }
         if (!(event.getEntity() instanceof ServerPlayer player) || event.isCanceled()) return;
         var server = player.getServer();
