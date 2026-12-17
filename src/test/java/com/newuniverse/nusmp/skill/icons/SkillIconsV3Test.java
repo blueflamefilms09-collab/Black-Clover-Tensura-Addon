@@ -79,6 +79,7 @@ class SkillIconsV3Test {
             String id = f.getName().substring(0, f.getName().length() - 4);
             if (com.newuniverse.nusmp.skill.kit.KitCatalog.rows().stream().anyMatch(r -> r.id().equals(id)
                     || r.passives().stream().anyMatch(q -> q.id().equals(id)) || r.actives().stream().anyMatch(q -> q.id().equals(id)))) continue; // follower-kit icons: tools/kit_icons/forge.py (docs/gacha/follower_kits.md), outside the repaint manifest
+            if (com.newuniverse.nusmp.skill.PartyTable.isParty(id)) continue; // party skills: icons come from tools/party/gen_party.py
             if (id.startsWith("ws_")) continue; // weapon-skill icons come from tools/gen_weapon_skill_icons.py (docs/weapon_skills.md), not from this repaint
             if (!m.containsKey(id) && !LEGACY.contains(id)) missing.add(id);
         }

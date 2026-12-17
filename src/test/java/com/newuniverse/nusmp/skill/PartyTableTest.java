@@ -1,0 +1,49 @@
+package com.newuniverse.nusmp.skill;
+
+import com.newuniverse.nusmp.skill.PartyTable.Def;
+import com.newuniverse.nusmp.skill.PartyTable.Move;
+import org.junit.jupiter.api.Test;
+
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashSet;
+import java.util.Set;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class PartyTableTest {
+    @Test void thirtySkillsAllUniqueAndEveryMoveBounded() {
+        assertEquals(30, PartyTable.ALL.size());
+        Set<String> ids = new HashSet<>();
+        for (Def d : PartyTable.ALL) {
+            assertTrue(ids.add(d.id()), d.id());
+            assertTrue(d.moves().length >= 1 && d.moves().length <= 8, d.id());
+            for (Move m : d.moves()) {
+                assertTrue(m.hits() >= 1 && m.hits() <= PartyTable.MAX_HITS, d.id() + "." + m.id());
+                assertTrue(m.cooldown() >= PartyTable.MIN_COOLDOWN, d.id() + "." + m.id());
+                assertTrue(m.power() >= 0 && m.power() <= 100, d.id() + "." + m.id() + " power");
+                assertTrue(m.range() >= 0 && m.range() <= 50, d.id() + "." + m.id() + " range");
+            }
+            assertEquals(d.tier() == 2, d.cls() != null, d.id() + " class only on ultimates");
+        }
+    }
+
+    @Test void theChainsMatchThePack() {
+        assertEquals("limit_break", PartyTable.ALL.get(0).id());
+        assertNotNull(PartyTable.byId("heavenly_rider_emperor"));
+        assertNull(PartyTable.byId("nope"));
+        assertEquals(2, PartyTable.byId("beast_god_fist").tier());
+        assertEquals(1, PartyTable.byId("fish_world_king").tier());
+        assertEquals(0.4, PartyTable.byId("saint").moves()[1].power(), 1e-9);
+    }
+
+    @Test void everySkillHasAnIconAndLang() throws Exception {
+        Path res = Path.of("src/main/resources/assets/anime_multiverse");
+        String lang = Files.readString(res.resolve("lang/en_us.json"));
+        for (String id : PartyTable.ids()) {
+            assertTrue(Files.isRegularFile(res.resolve("textures/skill/" + id + ".png")), id + " icon");
+            assertTrue(lang.contains("\"anime_multiverse.skill." + id + "\""), id + " name");
+            assertTrue(lang.contains("\"anime_multiverse.skill." + id + ".description\""), id + " description");
+        }
+    }
+}
