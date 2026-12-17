@@ -1,5 +1,11 @@
 # Changelog
 
+## 6.63.0: Follower recovery time depends on mastery and trust
+
+- REPLACED (owner): after a follower falls, the wait is its rarity's base time scaled by your mastery of Unlimited Gacha (up to -55%) and the follower's trust (up to -35%), never under 1 minute, never under a tenth of the base. The top rarity's base is now one hour (was 30 min): no mastery, no trust = 60 min; both maxed = 6 min. Other rarities keep their old bases.
+- TESTS: GachaRecoverTest. COST: one skill lookup per fall.
+- NOT FIXED: why the Crimson Sovereign died the moment he was summoned: 6.59.0 blocks the magicule-poison tick that killed followers, but nothing here proves that was his cause. Needs a test on the 6.59.0+ build.
+
 ## 6.62.0: Consolidation chat: pick which skills to scrap
 
 - CHANGED: the Consolidation offer is one short line per skill with its own [Take] button, plus [Take all] and [Keep them]; nothing runs out of the chat box any more. Taking one keeps the rest of the offer open. `/multiverse shishou consolidate <1-3|yes|no>`.

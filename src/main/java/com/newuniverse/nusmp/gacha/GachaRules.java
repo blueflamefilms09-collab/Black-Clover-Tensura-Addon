@@ -25,7 +25,15 @@ public final class GachaRules {
     /** A follower exists only from this rarity up (owner: followers start at single S rank). */
     public static final Rarity FIRST_FOLLOWER = Rarity.SR;
     public static final int[] SHARDS = {0, 1, 2, 5, 10, 25, 100, 400, 0};
-    public static final int[] RECOVER_TICKS = {0, 2400, 2400, 2400, 2400, 3600, 12000, 36000, 0};
+    public static final int[] RECOVER_TICKS = {0, 2400, 2400, 2400, 2400, 3600, 12000, 72000, 0};
+
+    /** 6.63.0 (owner): the wait after a fall depends on the player's mastery of the Gift (0..1) and the follower's trust (0..99): none of both = the full base (one hour for the top rarity), both maxed = a tenth. */
+    public static long recoverTicks(int rarityOrdinal, double mastery, int trust) {
+        int i = Math.max(0, Math.min(RECOVER_TICKS.length - 1, rarityOrdinal));
+        double m = Math.max(0.0, Math.min(1.0, mastery)), t = Math.max(0, Math.min(99, trust)) / 99.0;
+        double factor = Math.max(0.1, 1.0 - 0.55 * m - 0.35 * t);
+        return Math.max(1200L, Math.round(RECOVER_TICKS[i] * factor));
+    }
 
     public static int density(int density) { return Math.max(1, Math.min(6, density)); }
     public static int cap(int density) { return DENSITY_CAP[density(density) - 1]; }

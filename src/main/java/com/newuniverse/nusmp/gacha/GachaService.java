@@ -67,6 +67,16 @@ public final class GachaService {
         }
     }
 
+    /** The player's mastery of the Gift as 0..1 (0 when the skill or the player is missing). */
+    private static double masteryOf(ServerPlayer p) {
+        if (p == null) return 0.0;
+        try {
+            Skills sk = SkillAPI.getSkillsFrom(p);
+            ManasSkillInstance inst = sk.getSkill(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()).or(() -> sk.getSkill(NUSkills.UNLIMITED_GACHA.getId())).orElse(null);
+            return inst == null ? 0.0 : inst.getMastery() / Math.max(1, inst.getMaxMastery());
+        } catch (RuntimeException | LinkageError e) { return 0.0; }
+    }
+
     /** Admin tools (rule 23, {@code /multiverse gacha}): the player's record. */
     public static GachaState adminState(ServerPlayer p) { return st(p); }
 
@@ -252,7 +262,7 @@ public final class GachaService {
         mine(f.owner()).remove(c.id());
         GachaState s = GachaData.get(server).of(f.owner());
         s.setActive(c.id(), false);
-        long wait = Math.max(GachaRules.RECOVER_TICKS[c.rarity().ordinal()], 1200);
+        long wait = GachaRules.recoverTicks(c.rarity().ordinal(), masteryOf(server.getPlayerList().getPlayer(f.owner())), s.trust(c.id()));
         s.setRecover(c.id(), server.overworld().getGameTime() + wait);
         FollowerPerks.speak(f, true);
         ServerPlayer o = server.getPlayerList().getPlayer(f.owner());
