@@ -22628,5 +22628,12 @@
   "advancement.anime_multiverse.skills.learn_beast_god_fist.title": "Learned: Beast God Fist",
   "advancement.anime_multiverse.skills.learn_beast_god_fist.desc": "Acquire the skill Beast God Fist.",
   "advancement.anime_multiverse.skills.shelf_6.title": "Skill Shelf 6",
-  "advancement.anime_multiverse.skills.shelf_6.desc": "\"Every skill is a page in the book of the world.\" - the Great Sage. Acquire any skill."
+  "advancement.anime_multiverse.skills.shelf_6.desc": "\"Every skill is a page in the book of the world.\" - the Great Sage. Acquire any skill.",
+  "item.anime_multiverse.blank_card": "Blank Card",
+  "anime_multiverse.blank_card.tip1": "Right-click within 60 seconds of a boss falling to catch its echo.",
+  "anime_multiverse.blank_card.tip2": "With echoes kept, right-click to call one as a Rank A follower for 90 seconds.",
+  "advancement.anime_multiverse.followers.summoner_echo.title": "An Echo Caught",
+  "advancement.anime_multiverse.followers.summoner_echo.desc": "\"Nothing that is beaten is ever fully gone.\" - the Blank Card. Catch the echo of a fallen boss with a Blank Card.",
+  "advancement.anime_multiverse.followers.summoner_astrel.title": "Whom Do You Fight For?",
+  "advancement.anime_multiverse.followers.summoner_astrel.desc": "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds."
 }

@@ -622,6 +622,10 @@ add(SU + "art", SU + "awaken", "A God's Art", "\"A king's word is a law that wal
     "minecraft:nether_star", ev("summoner.art"), frame="challenge", xp=150)
 add(SU + "verdict", SU + "art", "Divine Verdict", "\"It was decided before you drew breath.\" - the Summoner of Beginnings. Let your army end a beaten foe with the Divine Verdict.",
     "minecraft:wither_skeleton_skull", ev("summoner.verdict"), frame="challenge", xp=150)
+add(SU + "echo", SU + "grimoire", "An Echo Caught", "\"Nothing that is beaten is ever fully gone.\" - the Blank Card. Catch the echo of a fallen boss with a Blank Card.",
+    "minecraft:white_banner", ev("summoner.echo"), xp=40)
+add(SU + "astrel", SU + "echo", "Whom Do You Fight For?", "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds.",
+    "minecraft:amethyst_shard", ev("summoner.astrel"), frame="challenge", xp=200)
 add(fo + "skill_scroll", fo + "first", "A Witch's Bargain", "\"Gold buys what the world forgot to hide.\" - the Black Market witch. Learn a skill from a scroll she sold you.",
     "minecraft:book", ev("shop.skill_scroll"), xp=40)
 
