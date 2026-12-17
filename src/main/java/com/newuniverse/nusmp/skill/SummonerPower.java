@@ -89,7 +89,7 @@ public final class SummonerPower {
         int rank = data.getInt(K_RANK), clsIdx = data.getInt(K_CLASS);
         UltimateClass cls = clsIdx >= 0 && clsIdx < UltimateClass.values().length ? UltimateClass.values()[clsIdx] : null;
         Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, data.getInt(K_TIER)))];
-        abilityMult *= SummonerPassives.damageFactor(owner, follower);   // Marching Order and the stars of Veteran Cards (read from the once-a-second cache)
+        abilityMult *= SummonerPassives.damageFactor(owner, follower) * SummonerMoveRunner.powerFactor(follower);   // Marching Order and the stars of Veteran Cards (read from the once-a-second cache)
         if (SummonerArts.inTerritory(owner, follower)) abilityMult *= com.newuniverse.nusmp.skill.rules.SummonerArtRules.TERRITORY_DAMAGE;   // King's Territory: +30 % for followers inside
         double raw = SummonerPowerRules.rawHit(tier, rank, Summons.commandOf(follower), abilityMult, NUConfig.summonerArmyPower());
         float scaled = BalanceLaw.damage(owner, target, (float) raw, data.getDouble(K_MASTERY), cls);   // K_CLASS is only written for an Ultimate tier, so a Unique's follower reads the plain law
@@ -157,6 +157,8 @@ public final class SummonerPower {
         return strike(follower, owner, target, target.getHealth() * 10.0f + 10.0f);
     }
 
+    static double epOf(LivingEntity e) { return ep(e); }
+
     private static double ep(LivingEntity e) {
         try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError ex) { return 0.0; }
     }
@@ -210,6 +212,7 @@ public final class SummonerPower {
         ServerPlayer owner = ownerOf(m);
         if (owner == null || event.getEntity() == owner) return;
         SummonerPassives.onKill(owner, m);
+        SummonerMoveRunner.onKill(owner, m);
         int step = stepOf(owner);
         if (step < 0) return;
         LivingEntity dead = event.getEntity();

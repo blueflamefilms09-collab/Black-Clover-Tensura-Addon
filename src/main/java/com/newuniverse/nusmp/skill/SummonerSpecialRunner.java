@@ -35,7 +35,8 @@ public final class SummonerSpecialRunner {
         var data = f.getPersistentData();
         if (!data.contains(SummonerPower.K_RANK)) return;
         Move m = SummonerSpecials.of(f.species());
-        if (m == null) return;
+        boolean generic = m == null && com.newuniverse.nusmp.skill.rules.SummonerMoves.of(f.species()) != null;   // the 43 followers of the new set run from the move table
+        if (m == null && !generic) return;
         ServerPlayer owner = SummonerPower.ownerOf(f);
         if (owner == null || !owner.isAlive() || owner.level() != level) return;
         long now = level.getGameTime();
@@ -43,13 +44,15 @@ public final class SummonerSpecialRunner {
         boolean target = t != null && t.isAlive() && t.level() == level && SkillTargets.isFoe(owner, t);
 
         ongoing(f, owner, level, data, now, t, target);                     // awakened moves that last: bites, dome, black hole, fire
+        SummonerMoveRunner.ongoing(f, owner, level, data, now, t, target);
         long aw = data.getLong(K_AWAKE_AT);                                 // an awakened move waits for its turn (All Awaken staggers them)
         if (aw > 0) {
             if (now < aw) return;
             data.putLong(K_AWAKE_AT, 0L);
-            awakened(f, owner, level, data, now, t, target);
+            if (generic) SummonerMoveRunner.awakened(f, owner, level, data, now, t, target); else awakened(f, owner, level, data, now, t, target);
             return;
         }
+        if (generic) { SummonerMoveRunner.special(f, owner, level, data, now, t, target); return; }
         int burst = data.getInt(K_BURST);                                   // a bite series that is running
         if (burst > 0) {
             if (target && f.distanceToSqr(t) <= 36.0) { SummonerPower.special(f, owner, t, m.mult()); data.putInt(K_BURST, burst - 1); }
@@ -169,7 +172,7 @@ public final class SummonerSpecialRunner {
 
     /** Marks the follower so it uses its awakened move at game time {@code at}. False when its creature has none. */
     static boolean queueAwakened(Mob f, long at) {
-        if (!(f instanceof SummonBeast b) || SummonerSpecials.awakenedOf(b.species()) == null || !f.getPersistentData().contains(SummonerPower.K_RANK)) return false;
+        if (!(f instanceof SummonBeast b) || (SummonerSpecials.awakenedOf(b.species()) == null && com.newuniverse.nusmp.skill.rules.SummonerMoves.of(b.species()) == null) || !f.getPersistentData().contains(SummonerPower.K_RANK)) return false;
         f.getPersistentData().putLong(K_AWAKE_AT, Math.max(1L, at));
         return true;
     }
@@ -211,6 +214,7 @@ public final class SummonerSpecialRunner {
             case BLACK_HOLE -> {
                 if (!target) return;
                 data.putLong(K_HOLE_UNTIL, now + a.ticks());
+                data.putDouble(SummonerMoveRunner.K_HOLE_R, 12.0);
                 data.putDouble(K_HX, t.getX()); data.putDouble(K_HY, t.getY()); data.putDouble(K_HZ, t.getZ());
                 SkillFx.ring(level, t.position(), a.range(), 0x7040B0);
             }
@@ -290,7 +294,7 @@ public final class SummonerSpecialRunner {
         if (data.getLong(K_HOLE_UNTIL) > now) {                              // Ellie's black hole: foes are pulled in, hit once a second
             net.minecraft.world.phys.Vec3 c = new net.minecraft.world.phys.Vec3(data.getDouble(K_HX), data.getDouble(K_HY), data.getDouble(K_HZ));
             int n = 0;
-            for (LivingEntity e : SkillTargets.foes(owner, c, 12.0)) {
+            for (LivingEntity e : SkillTargets.foes(owner, c, data.getDouble(SummonerMoveRunner.K_HOLE_R) > 0 ? data.getDouble(SummonerMoveRunner.K_HOLE_R) : 12.0)) {
                 if (n++ >= SummonerSpecials.MAX_TARGETS) break;
                 net.minecraft.world.phys.Vec3 pull = c.subtract(e.position()).scale(0.12);
                 e.push(pull.x, 0.0, pull.z);

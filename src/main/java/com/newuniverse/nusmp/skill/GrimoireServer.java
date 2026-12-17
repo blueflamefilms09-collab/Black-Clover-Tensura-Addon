@@ -170,7 +170,7 @@ public final class GrimoireServer {
                 cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), SummonerPassives.stars(p, id),
                         SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), wake > 0 && wake < 200_000L ? (int) (wake / 20L) : 0));
             }
-            if (rank <= top) {
+            if (rank <= top && GrimoireCatalog.creatable(i)) {
                 double cost = GrimoireRules.createCost(base, rank);
                 int need = stoneItem() == null ? 0 : GrimoireRules.stones(rank);
                 offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, need, need == 0 ? 0 : stones, known, free > 0 && mp >= cost && stones >= need));
@@ -298,7 +298,7 @@ public final class GrimoireServer {
             }
             case GrimoireView.CREATE -> {
                 int i = GrimoireCatalog.index(a);
-                if (i < 0) return;
+                if (i < 0 || !GrimoireCatalog.creatable(i)) { say(p, "That card cannot be made: it comes from a fusion or a quest."); return; }
                 int rank = GrimoireCatalog.RANK[i];
                 if (rank > SummonerPowerRules.topRank(tier, mf)) { say(p, "Not open yet: raise your mastery."); return; }
                 int free = Math.max(0, SummonerPowerRules.slots(tier, mf) - total(p));

@@ -97,6 +97,15 @@ public final class SummonerSelfTests {
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values())
             if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(sp.id) < 0) return Result.fail("the grimoire catalogue lacks the creature " + sp.id);
         if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.fuseResult("denka", "mousey") < 0) return Result.fail("the grimoire fuse table is broken");
+        int newOnes = 0;
+        for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
+            var pr = com.newuniverse.nusmp.skill.rules.SummonerMoves.of(sp);
+            if (pr == null) continue;
+            newOnes++;
+            for (var st : pr.special()) if (!com.newuniverse.nusmp.skill.rules.SummonerMoves.bounded(st)) return Result.fail("a special step of " + sp.id + " is out of bounds");
+            for (var st : pr.awakened()) if (!com.newuniverse.nusmp.skill.rules.SummonerMoves.bounded(st)) return Result.fail("an awakened step of " + sp.id + " is out of bounds");
+        }
+        if (newOnes != 43) return Result.fail("expected 43 followers on the move table, found " + newOnes);
         int moves = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);
@@ -115,7 +124,9 @@ public final class SummonerSelfTests {
         var type = com.newuniverse.nusmp.skill.summon.SummonEntities.BEAST;
         if (!type.isBound()) return Result.fail("anime_multiverse:summon_beast is not registered");
         for (com.newuniverse.nusmp.skill.rules.SummonSpecies sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
-            for (String f : new String[]{"geo/entity/summon_" + sp.id + ".geo.json", "animations/entity/summon_" + sp.id + ".animation.json", "textures/entity/summon_" + sp.id + ".png", "textures/entity/summon_" + sp.id + "_glowmask.png"}) {
+            for (String f : sp.ordinal() < 12 ? new String[]{"geo/entity/summon_" + sp.id + ".geo.json", "animations/entity/summon_" + sp.id + ".animation.json", "textures/entity/summon_" + sp.id + ".png", "textures/entity/summon_" + sp.id + "_glowmask.png",
+                    "geo/entity/summon_" + sp.id + "_new.geo.json", "animations/entity/summon_" + sp.id + "_new.animation.json", "textures/entity/summon_" + sp.id + "_new.png", "textures/entity/summon_" + sp.id + "_new_glowmask.png"}
+                    : new String[]{"geo/entity/summon_" + sp.id + "_new.geo.json", "animations/entity/summon_" + sp.id + "_new.animation.json", "textures/entity/summon_" + sp.id + "_new.png", "textures/entity/summon_" + sp.id + "_new_glowmask.png"}) {
                 if (SummonerSelfTests.class.getResource("/assets/anime_multiverse/" + f) == null) return Result.fail("missing asset " + f);
             }
         }

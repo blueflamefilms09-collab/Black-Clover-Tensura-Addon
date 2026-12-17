@@ -19,7 +19,51 @@ public enum SummonSpecies {
     ELLIE("ellie", 0.70, 1.10, 0.28, true, 0.6f, 1.00f, Blow.WEAKEN),
     OKIYOSAN("okiyosan", 0.90, 1.30, 0.28, true, 0.6f, 1.00f, Blow.WEAKEN),
     DRADRA("dradra", 2.20, 1.80, 0.30, true, 1.6f, 1.90f, Blow.FIRE),
-    MERUS("merus", 1.80, 1.60, 0.30, true, 0.7f, 1.80f, Blow.SLOW);
+    MERUS("merus", 1.80, 1.60, 0.30, true, 0.7f, 1.80f, Blow.SLOW),
+    // 6.76.0: the 43 followers with a finished model from the pack (appended: the number of a species is saved in the creature)
+    AGEHA("ageha", 1.40, 1.10, 0.30, true, 0.9f, 0.6f, Blow.SLOW),
+    ALIPON("alipon", 2.30, 1.70, 0.26, false, 0.7f, 0.5f, Blow.POISON),
+    ASHKAR("ashkar", 2.90, 2.10, 0.26, false, 0.7f, 2.0f, Blow.KNOCK),
+    ASTREL("astrel", 2.90, 2.10, 0.30, true, 1.6f, 1.6f, Blow.WEAKEN),
+    CINDER_SERAPH("cinder_seraph", 2.90, 2.10, 0.30, true, 0.8f, 2.2f, Blow.FIRE),
+    CINDERJAW("cinderjaw", 2.60, 1.90, 0.26, false, 1.2f, 0.9f, Blow.FIRE),
+    FENRATH("fenrath", 2.60, 1.90, 0.26, false, 1.0f, 1.4f, Blow.BITE),
+    FINNY("finny", 2.00, 1.50, 0.26, false, 1.2f, 0.7f, Blow.BITE),
+    FOLIO("folio", 2.30, 1.70, 0.26, false, 0.5f, 1.0f, Blow.NONE),
+    GENROCHI("genrochi", 2.60, 1.90, 0.26, false, 1.4f, 1.1f, Blow.NONE),
+    GILDMANTLE("gildmantle", 2.90, 2.10, 0.26, false, 1.6f, 1.3f, Blow.NONE),
+    GRIFF("griff", 2.30, 1.70, 0.30, true, 1.2f, 1.6f, Blow.NONE),
+    GURAHAN("gurahan", 2.90, 2.10, 0.26, false, 1.2f, 3.0f, Blow.FIRE),
+    HAWK("hawk", 1.40, 1.10, 0.30, true, 0.6f, 0.6f, Blow.NONE),
+    IGNIVAEL("ignivael", 2.90, 2.10, 0.30, true, 1.8f, 1.8f, Blow.FIRE),
+    KABUKO("kabuko", 0.50, 0.50, 0.26, false, 0.5f, 0.8f, Blow.NONE),
+    KIRIHA("kiriha", 2.90, 2.10, 0.30, true, 1.2f, 1.2f, Blow.SLOW),
+    LILIEN("lilien", 2.60, 1.90, 0.26, false, 0.6f, 1.2f, Blow.WEAKEN),
+    LUVANKA("luvanka", 2.90, 2.10, 0.26, false, 1.5f, 2.2f, Blow.KNOCK),
+    MACRIS("macris", 2.90, 2.10, 0.30, true, 2.2f, 1.6f, Blow.SLOW),
+    MAGRA("magra", 2.90, 2.10, 0.26, false, 1.8f, 2.0f, Blow.FIRE),
+    MAPO("mapo", 2.00, 1.50, 0.26, false, 0.5f, 0.9f, Blow.NONE),
+    MERUS_S("merus_s", 2.90, 2.10, 0.30, true, 0.8f, 2.3f, Blow.NONE),
+    MIRACANEL("miracanel", 2.60, 1.90, 0.26, false, 1.1f, 2.2f, Blow.NONE),
+    NETTLE("nettle", 2.30, 1.70, 0.26, false, 0.7f, 0.7f, Blow.NONE),
+    ONUBA("onuba", 2.90, 2.10, 0.26, false, 1.4f, 2.4f, Blow.KNOCK),
+    OROCHI("orochi", 2.60, 1.90, 0.26, false, 1.8f, 1.8f, Blow.POISON),
+    PECTAN("pectan", 2.90, 2.10, 0.26, false, 1.4f, 1.6f, Blow.NONE),
+    QUATRO("quatro", 2.90, 2.10, 0.30, true, 0.9f, 1.0f, Blow.NONE),
+    RION("rion", 2.90, 2.10, 0.26, false, 1.2f, 3.4f, Blow.KNOCK),
+    ROOK("rook", 2.60, 1.90, 0.26, false, 1.0f, 2.0f, Blow.KNOCK),
+    SKARN("skarn", 2.90, 2.10, 0.26, false, 1.2f, 2.2f, Blow.KNOCK),
+    SOLENNE("solenne", 2.90, 2.10, 0.30, true, 0.8f, 2.2f, Blow.NONE),
+    SOLWING("solwing", 2.90, 2.10, 0.30, true, 1.4f, 1.3f, Blow.FIRE),
+    SPIDEY("spidey", 1.70, 1.30, 0.26, false, 0.9f, 0.6f, Blow.SLOW),
+    TACOS("tacos", 2.60, 1.90, 0.26, false, 1.0f, 0.9f, Blow.NONE),
+    TIDEBELL("tidebell", 2.60, 1.90, 0.30, true, 0.9f, 1.0f, Blow.NONE),
+    TWINFANG("twinfang", 2.60, 1.90, 0.26, false, 1.0f, 1.2f, Blow.BITE),
+    UWABAMI("uwabami", 1.70, 1.30, 0.26, false, 1.5f, 0.6f, Blow.SLOW),
+    VAELITH("vaelith", 2.90, 2.10, 0.30, true, 1.6f, 1.6f, Blow.SLOW),
+    VESPERGRIFF("vespergriff", 2.60, 1.90, 0.30, true, 1.4f, 1.6f, Blow.NONE),
+    VEYRA("veyra", 2.60, 1.90, 0.26, false, 0.6f, 1.9f, Blow.WEAKEN),
+    ZEPHYRINE("zephyrine", 2.60, 1.90, 0.30, true, 0.9f, 0.9f, Blow.NONE);
 
     /** What a blow of the creature adds to its damage: nothing, a bite (bleeding-style weakness-free extra), poison, burning, slowness, weakness, a knock-back. */
     public enum Blow { NONE, BITE, POISON, FIRE, SLOW, WEAKEN, KNOCK }
@@ -40,6 +84,9 @@ public enum SummonSpecies {
         this.height = height;
         this.blow = blow;
     }
+
+    /** The flyers the owner (and one ally) may ride: Griff's special is being ridden (pack file 2), and its fused kin Vespergriff and Solwing carry riders too. */
+    public boolean rideable() { return this == GRIFF || this == VESPERGRIFF || this == SOLWING; }
 
     /** The species of a stored index, or null when it is out of range (a damaged save never crashes the creature). */
     public static SummonSpecies byIndex(int i) {

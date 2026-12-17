@@ -28,6 +28,7 @@ public final class SkillEvents {
                 if (cap < SummonRules.HARD_CAP || player.tickCount % 100 == 7) Summons.tick(player, player.getServer(), cap);
             }
             if (player.tickCount % 20 == 3 && (SummonerSkill.capFor(player) < SummonRules.HARD_CAP || player.getPersistentData().getInt(SummonerPassives.K_MASK) != 0)) SummonerPassives.tick(player);   // 6.76.0: the 14 passives
+            if (player.tickCount % 20 == 5) SummonerMoveRunner.playerTick(player);              // 6.76.0: anchor end, open sky, fusion, feather flight
             if (player.tickCount % 20 == 9) SummonerWards.tick(player);                         // 6.76.0: Solarin's ward
             if (player.tickCount % 10 == 5) SummonerNests.tick(player);                         // 6.76.0: Tsubame's nest flight
             if (player.tickCount % 100 == 23) SummonerBlessings.refresh(player);                 // 6.76.0: the cards you hold make you stronger (setting summonerCardBlessings)

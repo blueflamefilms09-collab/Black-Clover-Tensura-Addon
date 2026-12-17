@@ -143,6 +143,7 @@ public final class SummonerArts {
     // ---------------------------------------------------------------- Phoenix Pact (passive)
     /** A blow on a player: when it is deadly and the Pact is ready, it is refused, the player stands at half health with 3 s of protection, and every follower goes home. */
     public static void onIncomingDamage(LivingIncomingDamageEvent e) {
+        if (e.getEntity() instanceof ServerPlayer rp && !rp.level().isClientSide && rp.getPersistentData().getLong(SummonerMoveRunner.K_REVIVE_UNTIL) > 0 && SummonerMoveRunner.catchesDeath(rp, e)) return;   // Quatro's Phoenix Feather, Solwing's Second Sunrise
         if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide || !NUConfig.summonerGodSteps()) return;
         if (p.getPersistentData().getInt(SummonerPower.K_SPIRIT) < Art.PHOENIX_PACT.cost) return;   // the cheap exit for everybody else
         if (e.getAmount() < p.getHealth() + p.getAbsorptionAmount()) return;

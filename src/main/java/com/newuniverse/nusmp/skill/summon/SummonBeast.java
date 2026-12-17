@@ -204,6 +204,44 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         return super.doHurtTarget(target);
     }
 
+    // ---------------------------------------------------------------- riding (Griff, Vespergriff, Solwing: the owner and one ally, 6.76.0)
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(Player p, net.minecraft.world.InteractionHand hand) {
+        if (!level().isClientSide && species().rideable() && !isPerformer() && p instanceof ServerPlayer sp) {
+            UUID owner = ownerOf();
+            ServerPlayer op = owner == null || level().getServer() == null ? null : level().getServer().getPlayerList().getPlayer(owner);
+            boolean mine = owner != null && owner.equals(sp.getUUID()), friend = op != null && !mine && sp.isAlliedTo(op) && getControllingPassenger() != null;   // an ally may sit behind the owner
+            if ((mine || friend) && getPassengers().size() < 2 && !sp.isPassenger()) { sp.startRiding(this); return net.minecraft.world.InteractionResult.SUCCESS; }
+        }
+        return super.mobInteract(p, hand);
+    }
+
+    @Override protected boolean canAddPassenger(net.minecraft.world.entity.Entity e) { return species().rideable() && e instanceof Player && getPassengers().size() < 2; }
+
+    @Override
+    public LivingEntity getControllingPassenger() {
+        UUID owner = ownerOf();
+        for (net.minecraft.world.entity.Entity e : getPassengers()) if (e instanceof Player p && p.getUUID().equals(owner)) return p;
+        return null;
+    }
+
+    @Override
+    public void travel(net.minecraft.world.phys.Vec3 input) {
+        if (isAlive() && species().rideable() && getControllingPassenger() instanceof Player p) {
+            setYRot(p.getYRot()); yRotO = getYRot(); setXRot(p.getXRot() * 0.5F); setRot(getYRot(), getXRot()); yBodyRot = getYRot(); yHeadRot = getYRot();
+            double speed = getAttributeValue(Attributes.FLYING_SPEED) * 1.2;
+            net.minecraft.world.phys.Vec3 look = p.getLookAngle();
+            net.minecraft.world.phys.Vec3 move = net.minecraft.world.phys.Vec3.ZERO;
+            if (p.zza > 0) move = look.scale(speed); else if (p.zza < 0) move = look.scale(-speed * 0.4);
+            if (p.xxa != 0) move = move.add(new net.minecraft.world.phys.Vec3(-look.z, 0, look.x).normalize().scale(-p.xxa * speed * 0.5));
+            setNoGravity(true);
+            setDeltaMovement(move);
+            move(net.minecraft.world.entity.MoverType.SELF, move);
+            return;
+        }
+        super.travel(input);
+    }
+
     /** A creature that fights for its owner is on the owner's side: the owner, the owner's other followers and the owner's allies (the pack, file 3). */
     @Override
     public boolean isAlliedTo(net.minecraft.world.entity.Entity other) {

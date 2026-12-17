@@ -7,7 +7,11 @@ import org.junit.jupiter.api.Test;
 class GrimoireRulesTest {
     @Test
     void catalogueIsConsistentWithTheCreatures() {
-        assertEquals(80, GrimoireCatalog.IDS.length);
+        assertEquals(103, GrimoireCatalog.IDS.length);
+        assertEquals("astrel", GrimoireCatalog.IDS[88]);
+        assertFalse(GrimoireCatalog.creatable(88));    // found by a quest
+        assertFalse(GrimoireCatalog.creatable(95));    // a fusion
+        assertTrue(GrimoireCatalog.creatable(0));
         assertEquals(GrimoireCatalog.IDS.length, GrimoireCatalog.TYPE.length);
         assertEquals(GrimoireCatalog.IDS.length, GrimoireCatalog.RANK.length);
         for (int i = 0; i < GrimoireCatalog.IDS.length; i++) {

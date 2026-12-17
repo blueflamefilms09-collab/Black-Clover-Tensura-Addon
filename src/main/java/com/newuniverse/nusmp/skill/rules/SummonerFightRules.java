@@ -18,7 +18,10 @@ public final class SummonerFightRules {
     private static final int[] SPECIES_RANK = {7, 6, 7, 6, 7, 7, 7, 6, 6, 7, 6, 7};
 
     public static int speciesRank(SummonSpecies s) {
-        int i = s == null ? 0 : s.ordinal();
+        if (s == null) return 6;
+        int c = com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(s.id);   // the 43 later creatures take their rank from the catalogue (pack file 2)
+        if (c >= 0) return com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.RANK[c];
+        int i = s.ordinal();
         return i < SPECIES_RANK.length ? SPECIES_RANK[i] : 6;
     }
 

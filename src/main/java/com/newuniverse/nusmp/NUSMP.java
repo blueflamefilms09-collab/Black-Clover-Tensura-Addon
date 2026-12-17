@@ -342,6 +342,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.discovery.DiscoveryClient.init();                                                    // 1.27.0
             com.newuniverse.nusmp.client.ui.theme.UiThemeClient.init(modEventBus);                                           // 1.27.0: the anime GUI theme
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ui.theme.UiThemeOptions.SPEC, "nusmp/nusmp-ui-client.toml");
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.summon.SummonModelOptions.SPEC, "nusmp/nusmp-summoner-client.toml");   // 6.76.0: summoner.newModels (looks only)
             com.newuniverse.nusmp.client.ui.GuiScale.init(modEventBus, modContainer);                                         // GUI Size: nusmp/nusmp-gui-client.toml, key, config screen, screen and HUD hooks
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.fx.RelicFxOptions.SPEC, "nusmp/nusmp-relicfx-client.toml");     // 1.30.0: relic effects quality
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.ex.ExSingularityOptions.SPEC, "nusmp/nusmp-ex-singularity-client.toml");     // EX-Singularity look: exSingularity.prismatic / slotFrame / particles
@@ -496,7 +497,8 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGH, com.newuniverse.nusmp.thread.RougeFateEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.thread.ThreadSpells::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerArts::onIncomingDamage);
-        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerPassives::onIncomingDamage);   // 6.76.0: Shared Burden, Borrowed Wings, First Summoner
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerPassives::onIncomingDamage);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerMoveRunner::onIncomingDamage);   // 6.76.0: tether and anchor   // 6.76.0: Shared Burden, Borrowed Wings, First Summoner
         io.github.manasmods.manascore.skill.api.SkillEvents.ACTIVATE_SKILL.register((echoSkill, echoUser, echoKey, echoMode) -> { com.newuniverse.nusmp.skill.SummonerPassives.onActivate(echoSkill.get(), echoUser); return dev.architectury.event.EventResult.pass(); });   // 6.76.0: Echo of the Master
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerWards::onSpawn);                 // 6.76.0: Solarin's ward
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerArts::onEnderTeleport);          // 6.76.0: King's Territory

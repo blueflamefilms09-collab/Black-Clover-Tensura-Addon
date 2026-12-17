@@ -226,6 +226,7 @@ public final class SummonerPassives {
         ServerPlayer owner = SummonerPower.ownerOf(f);
         if (owner == null || !owner.isAlive()) return;
         long now = f.level().getGameTime();
+        if (!SummonerPower.isGuest(f)) SummonerMoveRunner.fallen(owner, f.species());   // Reprint, Angel's Tears and Rebirth bring the last ten back
         if (has(owner, P.LAST_WORD)) SummonerSpecialRunner.lastWord(f);
         if (has(owner, P.CHAIN) && Summons.commandOf(f) == SummonerRules.CMD_KING) {
             for (Mob m : Summons.owned(owner)) {

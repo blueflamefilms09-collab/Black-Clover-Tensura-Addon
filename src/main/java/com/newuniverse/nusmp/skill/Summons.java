@@ -306,13 +306,13 @@ final class Summons {
         return made;
     }
 
-    /** Descent of Rion: the old God as a huge Merus (his own model waits for the owner's yes) for 45 s, with God S numbers. Null when there is no room. */
+    /** Descent of Rion: the old God (his own model) for 45 s, with God S numbers. Null when there is no room. */
     static Mob rion(ServerPlayer owner, Tier tier) {
         ServerLevel level = owner.serverLevel();
         List<Mob> all = owned(owner);
         for (Mob m : all) if (m.getPersistentData().contains(SummonerSpecialRunner.K_RION)) m.discard();
         if (all.size() >= NUConfig.summonerMaxActive()) return null;
-        Mob b = create(owner, Card.BEAST, tier, 0, SummonSpecies.MERUS);
+        Mob b = create(owner, Card.BEAST, tier, 0, SummonSpecies.RION);   // Rion has his own model now (pack file 5)
         if (b == null) return null;
         var d = b.getPersistentData();
         d.putLong(UNTIL, level.getGameTime() + 900L);
@@ -366,6 +366,40 @@ final class Summons {
             if (m instanceof SummonBeast b && b.species() == sp && !SummonerPower.isGuest(m)) { boostBoth(m, STR_HP, STR_ATK, SummonerRules.strengthenBonus(level)); n++; }
         }
         return n;
+    }
+
+    /**
+     * Young of a follower (Alipon's eggs, Twinfang's second wolf, Vespergriff's young, Rook's pawns): {@code n} of the same creature, smaller, {@code power} times as strong, outside the card cap, for {@code ticks};
+     * never more than eight young per owner and never above summonerMaxActive. Returns how many appeared.
+     */
+    static int young(ServerPlayer owner, Mob parent, boolean pawns, int n, double power, int ticks) {
+        if (!(parent instanceof SummonBeast pb)) return 0;
+        ServerLevel level = owner.serverLevel();
+        int young = 0, total = 0;
+        for (Mob m : owned(owner)) { total++; if (m.getPersistentData().getBoolean(SummonerSpecialRunner.K_YOUNG)) young++; }
+        if (parent.getPersistentData().getBoolean(SummonerSpecialRunner.K_YOUNG)) return 0;   // a young one never makes young
+        int room = Math.min(Math.min(n, 8 - young), NUConfig.summonerMaxActive() - total);
+        Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, parent.getPersistentData().getInt(SummonerPower.K_TIER)))];
+        int made = 0;
+        for (int i = 0; i < room; i++) {
+            Mob y = create(owner, SummonerPower.cardOf(pb.species()), tier, 0, pb.species());
+            if (y == null) break;
+            var d = y.getPersistentData();
+            d.putLong(UNTIL, level.getGameTime() + Math.max(100, ticks));
+            d.putBoolean(SummonerPower.K_GUEST, true);
+            d.putBoolean(SummonerSpecialRunner.K_YOUNG, true);
+            d.putBoolean(SummonerSpecialRunner.K_CLONE, true);
+            d.putDouble(SummonerMoveRunner.K_POWER, Math.max(0.1, Math.min(1.0, power)));
+            if (pawns) d.putBoolean(SummonerMoveRunner.K_PAWN, true);
+            setBase(y, Attributes.SCALE, pawns ? 0.4 : power < 0.8 ? Math.max(0.4, power) : 1.0);
+            setBase(y, Attributes.MAX_HEALTH, Math.max(1.0, y.getMaxHealth() * Math.max(0.1, power)));
+            y.setHealth(y.getMaxHealth());
+            double ang = Math.PI * 2.0 * i / Math.max(1, room);
+            y.moveTo(parent.getX() + Math.cos(ang) * 2.0, parent.getY(), parent.getZ() + Math.sin(ang) * 2.0, parent.getYRot(), 0.0F);
+            if (!level.noCollision(y)) y.moveTo(parent.getX(), parent.getY(), parent.getZ(), parent.getYRot(), 0.0F);
+            if (level.addFreshEntity(y)) { track(owner, y); made++; }
+        }
+        return made;
     }
 
     /** Followers that take a card slot (a cast's guest does not). */

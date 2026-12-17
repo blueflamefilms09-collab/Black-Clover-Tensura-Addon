@@ -19,21 +19,28 @@ import software.bernie.geckolib.renderer.layer.AutoGlowingGeoLayer;
 public final class SummonBeastRenderer extends GeoEntityRenderer<SummonBeast> {
     private static final double CULL = 64.0;
     private static final ResourceLocation[] MODEL = new ResourceLocation[SummonSpecies.values().length], TEXTURE = new ResourceLocation[MODEL.length], ANIM = new ResourceLocation[MODEL.length];
+    private static final ResourceLocation[] OLD_MODEL = new ResourceLocation[MODEL.length], OLD_TEXTURE = new ResourceLocation[MODEL.length], OLD_ANIM = new ResourceLocation[MODEL.length];
+    /** The first twelve species have an old model; every later one only has the new one. */
+    private static final int OLD_COUNT = 12;
 
     static {
         for (SummonSpecies s : SummonSpecies.values()) {
             int i = s.ordinal();
-            MODEL[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "geo/entity/summon_" + s.id + ".geo.json");
-            TEXTURE[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/summon_" + s.id + ".png");
-            ANIM[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "animations/entity/summon_" + s.id + ".animation.json");
+            OLD_MODEL[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "geo/entity/summon_" + s.id + ".geo.json");
+            OLD_TEXTURE[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/summon_" + s.id + ".png");
+            OLD_ANIM[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "animations/entity/summon_" + s.id + ".animation.json");
+            MODEL[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "geo/entity/summon_" + s.id + "_new.geo.json");               // 6.76.0: the new model set (the glow mask is summon_<id>_new_glowmask.png)
+            TEXTURE[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/summon_" + s.id + "_new.png");
+            ANIM[i] = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "animations/entity/summon_" + s.id + "_new.animation.json");
         }
     }
 
     public SummonBeastRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new GeoModel<>() {
-            @Override public ResourceLocation getModelResource(SummonBeast e) { return MODEL[e.species().ordinal()]; }
-            @Override public ResourceLocation getTextureResource(SummonBeast e) { return TEXTURE[e.species().ordinal()]; }
-            @Override public ResourceLocation getAnimationResource(SummonBeast e) { return ANIM[e.species().ordinal()]; }
+            private boolean old(SummonBeast e) { return e.species().ordinal() < OLD_COUNT && !SummonModelOptions.newModels(); }
+            @Override public ResourceLocation getModelResource(SummonBeast e) { return (old(e) ? OLD_MODEL : MODEL)[e.species().ordinal()]; }
+            @Override public ResourceLocation getTextureResource(SummonBeast e) { return (old(e) ? OLD_TEXTURE : TEXTURE)[e.species().ordinal()]; }
+            @Override public ResourceLocation getAnimationResource(SummonBeast e) { return (old(e) ? OLD_ANIM : ANIM)[e.species().ordinal()]; }
         });
         this.shadowRadius = 0.6f;
         addRenderLayer(new AutoGlowingGeoLayer<>(this));
