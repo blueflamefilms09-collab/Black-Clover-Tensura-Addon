@@ -52,6 +52,8 @@ import java.util.UUID;
 public final class SummonBeast extends PathfinderMob implements GeoEntity {
     private static final EntityDataAccessor<Integer> SPECIES = SynchedEntityData.defineId(SummonBeast.class, EntityDataSerializers.INT);
     private static final EntityDataAccessor<Boolean> PERFORMER = SynchedEntityData.defineId(SummonBeast.class, EntityDataSerializers.BOOLEAN);
+    /** True while the follower casts a real Tensura skill (6.76.0): the client plays its "ability" clip. */
+    private static final EntityDataAccessor<Boolean> CASTING = SynchedEntityData.defineId(SummonBeast.class, EntityDataSerializers.BOOLEAN);
     private static final String K_SPECIES = "Species";
     /** The owner key of every summon (SummonerSkill.OWNER_KEY); a literal here because that class is package-private. */
     private static final String OWNER_KEY = "nusmp_owner";
@@ -107,6 +109,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         super.defineSynchedData(b);
         b.define(SPECIES, 0);
         b.define(PERFORMER, false);
+        b.define(CASTING, false);
     }
 
     @Override
@@ -160,6 +163,9 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
             if (--performerLife <= 0 || (tickCount % 10 == 0 && !performerOwnerNear())) discard();
         } else {
             if (species().flying && !isNoGravity()) setNoGravity(true);
+            boolean casting = com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.casting(this);
+            if (casting != entityData.get(CASTING)) entityData.set(CASTING, casting);
+            if (casting) { com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.tick(this, getTarget()); getNavigation().stop(); }   // a real Tensura skill: stand still and cast
             if ((tickCount + getId()) % 10 == 0) com.newuniverse.nusmp.skill.SummonerSpecialRunner.tick(this);   // 6.76.0: the creature's own special move (file 2), at most one check per ten ticks
         }
     }
@@ -304,7 +310,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         controllers.add(new AnimationController<SummonBeast>(this, "main", 4, state -> {
             SummonBeast b = state.getAnimatable();
             SummonSpecies s = b.species();
-            if (b.isPerformer()) return state.setAndContinue(RawAnimation.begin().thenPlay(clip(s, "ability")).thenLoop(clip(s, "idle")));
+            if (b.isPerformer() || b.entityData.get(CASTING)) return state.setAndContinue(RawAnimation.begin().thenPlay(clip(s, "ability")).thenLoop(clip(s, "idle")));
             return state.setAndContinue(RawAnimation.begin().thenLoop(clip(s, state.isMoving() ? "walk" : "idle")));
         }));
         controllers.add(new AnimationController<SummonBeast>(this, "attack", 0, state -> {

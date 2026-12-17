@@ -51,7 +51,7 @@ import java.util.function.Consumer;
 public final class GrimoireServer {
     private GrimoireServer() {}
 
-    static final String K_BOOK = "nusmp_cardbook", K_PLUS = "nusmp_cardplus", K_WAKE = "nusmp_cardwake", K_FOUND = "nusmp_cardfound", K_AT = "nusmp_grim_at", K_ORDER = "nusmp_grim_order";
+    static final String K_BOOK = "nusmp_cardbook", K_PLUS = "nusmp_cardplus", K_WAKE = "nusmp_cardwake", K_FOUND = "nusmp_cardfound", K_AT = "nusmp_grim_at", K_NICK = "nusmp_cardnick", K_OPEN_AT = "nusmp_grim_open", K_ORDER = "nusmp_grim_order";
     public static volatile Consumer<GrimoireView> clientView;
 
     public static void register(RegisterPayloadHandlersEvent event) {
@@ -81,7 +81,7 @@ public final class GrimoireServer {
 
     private static int total(ServerPlayer p) {
         int t = 0;
-        for (String id : GrimoireCatalog.IDS) t += count(p, id);
+        for (int i = 0; i < GrimoireCatalog.IDS.length; i++) t += count(p, GrimoireCatalog.IDS[i]) * (i >= GrimoireCatalog.FUSIONS_FROM ? 2 : 1);   // a named fusion keeps both of its cards asleep inside: two places
         return t;
     }
 
@@ -122,6 +122,35 @@ public final class GrimoireServer {
     }
 
     private static int plus(ServerPlayer p, String id) { return Math.max(0, Math.min(GrimoireRules.MAX_PLUS, tag(p, K_PLUS).getInt(id))); }
+
+    // ---------------------------------------------------------------- names (pack file 9, point 4) and the book in the hand (point 6)
+    static String nickOf(ServerPlayer p, String id) { return p.getPersistentData().getCompound(K_NICK).getString(id); }
+
+    private static void rename(ServerPlayer p, String id, String raw) {
+        if (!NUConfig.summonerNames()) { say(p, "Own names are switched off on this server."); return; }
+        String clean = GrimoireView.cleanName(raw == null ? "" : raw);
+        var d = p.getPersistentData();
+        if (!d.contains(K_NICK, 10)) d.put(K_NICK, new CompoundTag());
+        CompoundTag t = d.getCompound(K_NICK);
+        if (clean.isEmpty()) t.remove(id); else t.putString(id, clean);
+        for (Mob m : Summons.owned(p)) {
+            if (!(m instanceof SummonBeast b) || !b.species().id.equals(id) || SummonerPower.isGuest(m)) continue;
+            m.setCustomName(clean.isEmpty() ? Component.translatable("anime_multiverse.summoner.creatures." + id) : Component.literal(clean));
+            m.setCustomNameVisible(!clean.isEmpty());
+        }
+        if (!clean.isEmpty()) p.displayClientMessage(Component.literal(Component.translatable("anime_multiverse.summoner.creatures." + id).getString() + " is now called " + clean + "."), false);
+    }
+
+    /** Opens or refreshes the book: also the signal that the book is open (the client asks once a second while it is). */
+    private static void markOpen(ServerPlayer p) { p.getPersistentData().putLong(K_OPEN_AT, p.level().getGameTime()); }
+
+    /** Once a second for a Summoner: the owner and the team see the open grimoire next to the left hand while the screen is open (or a skill of the book was used in the last three seconds). */
+    static void bookTick(ServerPlayer p) {
+        ManasSkillInstance inst = SummonerSkill.holder(p);
+        boolean open = inst != null && p.level().getGameTime() - p.getPersistentData().getLong(K_OPEN_AT) < 60L;
+        var rule = switch (NUConfig.summonerBookVisible()) { case "everyone" -> com.newuniverse.nusmp.skill.summon.hell.BookViewers.Who.EVERYONE; case "owner" -> com.newuniverse.nusmp.skill.summon.hell.BookViewers.Who.OWNER; default -> com.newuniverse.nusmp.skill.summon.hell.BookViewers.Who.TEAM; };
+        com.newuniverse.nusmp.skill.summon.hell.BookNet.sync(p, open, inst != null && inst.getSkill() instanceof NUSkill n && n.tier(inst, p).ultimate(), rule);
+    }
 
     /** Followers of this creature that stand in the world as card followers. */
     private static int out(ServerPlayer p, String id) {
@@ -167,7 +196,7 @@ public final class GrimoireServer {
             if (c > 0) {
                 int fr = SummonerFightRules.fightRank(rank, tier, mf, growth);
                 long wake = tag(p, K_WAKE).getLong(id) - nowTick;
-                cards.add(new Card(id, "", GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), SummonerPassives.stars(p, id),
+                cards.add(new Card(id, nickOf(p, id), GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), SummonerPassives.stars(p, id),
                         SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), wake > 0 && wake < 200_000L ? (int) (wake / 20L) : 0));
             }
             if (rank <= top && GrimoireCatalog.creatable(i)) {
@@ -181,7 +210,7 @@ public final class GrimoireServer {
             if (!(m instanceof SummonBeast b) || army.size() >= 100) continue;
             int idx = GrimoireCatalog.index(b.species().id);
             if (idx < 0) continue;
-            army.add(new Unit(m.getId(), b.species().id, "", GrimoireCatalog.TYPE[idx], GrimoireCatalog.RANK[idx], Summons.commandOf(m), Math.max(0f, Math.min(1f, m.getHealth() / Math.max(1f, m.getMaxHealth()))), 0));
+            army.add(new Unit(m.getId(), b.species().id, nickOf(p, b.species().id), GrimoireCatalog.TYPE[idx], GrimoireCatalog.RANK[idx], Summons.commandOf(m), Math.max(0f, Math.min(1f, m.getHealth() / Math.max(1f, m.getMaxHealth()))), 0));
         }
         double[] bless = SummonerBlessings.current(p);
         List<Line> blessings = new ArrayList<>();
@@ -204,7 +233,7 @@ public final class GrimoireServer {
         }
         int order = GrimoireRules.cleanOrder(p.getPersistentData().getInt(K_ORDER));
         return new GrimoireView(tier.ultimate(), (float) mf, slots, step, spirit, SummonerPowerRules.spiritMax(godStep), mp, EnergyHelper.getMaxMagicule(p), field.size(), NUConfig.summonerMaxActive(), order,
-                new Hell(0, 0f, 100, 100), cards, army, offers, blessings, passives, arts, found);
+                SummonerHell.view(p, inst), cards, army, offers, blessings, passives, arts, found);
     }
 
     static void send(ServerPlayer p) {
@@ -214,7 +243,7 @@ public final class GrimoireServer {
     }
 
     /** Opens the book (or refreshes it): the card menu's open request calls this when the setting summonerScreen is grimoire. */
-    public static void open(ServerPlayer p) { send(p); }
+    public static void open(ServerPlayer p) { markOpen(p); send(p); }
 
     // ---------------------------------------------------------------- the clicks
     private static void say(ServerPlayer p, String text) { SkillUtil.fail(p, text); }
@@ -228,6 +257,7 @@ public final class GrimoireServer {
         try {
             ManasSkillInstance inst = SummonerSkill.holder(p);
             if (inst == null || !(inst.getSkill() instanceof NUSkill skill)) return;
+            markOpen(p);
             if (what != GrimoireView.OPEN) act(p, inst, skill, what, a == null ? "" : a, b == null ? "" : b, n);
             send(p);
         } catch (RuntimeException e) {
@@ -244,8 +274,13 @@ public final class GrimoireServer {
                 SummonSpecies sp = SummonSpecies.byId(a);
                 if (i < 0) return;
                 if (sp == null) { say(p, "This card has no creature in the game yet."); return; }
-                int have = count(p, a), outNow = out(p, a), room = NUConfig.summonerMaxActive() - Summons.owned(p).size();
-                int k = Math.max(0, Math.min(Math.min(have - outNow, room), Math.max(1, Math.min(16, n))));
+                boolean fusion = i >= GrimoireCatalog.FUSIONS_FROM;
+                int have = count(p, a), outNow = out(p, a), weight = Summons.owned(p).size(), fusionsOut = 0;
+                for (int j = GrimoireCatalog.FUSIONS_FROM; j < GrimoireCatalog.IDS.length; j++) fusionsOut += out(p, GrimoireCatalog.IDS[j]);
+                weight += fusionsOut;                                   // a named fusion takes two places in the field
+                int room = NUConfig.summonerMaxActive() - weight;
+                if (fusion && (!NUConfig.summonerFusions() || room < 2 || outNow >= 1 || fusionsOut >= 2)) { say(p, "A fusion needs two free places, and only two fusions may stand in the field (one of each kind)."); return; }
+                int k = fusion ? 1 : Math.max(0, Math.min(Math.min(have - outNow, room), Math.max(1, Math.min(16, n))));
                 if (k <= 0) { say(p, have - outNow <= 0 ? "All cards of this kind are already in the field." : "There is no room left in the field."); return; }
                 Summons.call(p, sp, tier, k);
             }
@@ -311,6 +346,14 @@ public final class GrimoireServer {
                 add(p, a, k);
             }
             case GrimoireView.FUSE -> {
+                String named = NUConfig.summonerFusions() ? GrimoireView.named(a, b) : null;
+                if (named != null && GrimoireCatalog.index(named) >= 0 && !a.equals(b)) {      // a secret fusion: exactly these two cards, whatever their rank
+                    if (count(p, a) - out(p, a) < 1 || count(p, b) - out(p, b) < 1) { say(p, "Both cards must be free (not in the field)."); return; }
+                    boolean first = !tag(p, K_FOUND).getBoolean(named);
+                    add(p, a, -1); add(p, b, -1); add(p, named, 1);
+                    if (first) discovered(p, named);
+                    return;
+                }
                 int r = GrimoireRules.fuseResult(a, b);
                 if (r < 0) { say(p, "These two cards do not fuse."); return; }
                 boolean same = a.equals(b);
@@ -334,9 +377,25 @@ public final class GrimoireServer {
                 if (!SummonerPassives.isOpen(p, inst, skill, pass)) { say(p, "That passive is not open yet."); return; }
                 SummonerPassives.setSwitch(p, pass, n != 0);
             }
-            case GrimoireView.RENAME, GrimoireView.SPLIT -> say(p, "Names and secret fusions are not in the game yet.");
+            case GrimoireView.RENAME -> { if (GrimoireCatalog.index(a) >= 0 && count(p, a) > 0) rename(p, a, b); }
+            case GrimoireView.SPLIT -> {
+                String[] parts = GrimoireView.parts(a);
+                if (parts == null || GrimoireCatalog.index(a) < 0 || count(p, a) < 1) return;
+                if (out(p, a) > 0) { say(p, "Recall it first."); return; }
+                add(p, a, -1); add(p, parts[0], 1); add(p, parts[1], 1);                       // both steps in one go: no card can be doubled
+            }
             default -> { }
         }
+    }
+
+    /** The first time a secret fusion is made: light, a sound and its name in large letters (it is saved for good in the found list by {@link #add}). */
+    private static void discovered(ServerPlayer p, String id) {
+        var name = Component.translatable("anime_multiverse.summoner.creatures." + id);
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitlesAnimationPacket(10, 60, 20));
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(name.copy().withStyle(net.minecraft.ChatFormatting.GOLD)));
+        p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal("A secret fusion")));
+        SkillFx.ring(p.serverLevel(), p.position(), 3.0, 0xFFE860);
+        SkillFx.sound(p.serverLevel(), p.position(), net.minecraft.sounds.SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, 1.0F, 1.0F);
     }
 
     // ---------------------------------------------------------------- admin (rule 21 / 23)

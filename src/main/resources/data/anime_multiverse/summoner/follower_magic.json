@@ -1,0 +1,637 @@
+{
+ "sucker": {
+  "special": {
+   "skills": [
+    "tensura:drain"
+   ],
+   "hold": 20,
+   "power": 1.0
+  }
+ },
+ "ageha": {
+  "special": {
+   "skills": [
+    "tensura:paralysing_breath"
+   ],
+   "hold": 20,
+   "power": 0.2
+  },
+  "awakened": {
+   "skills": [
+    "tensura:sleep_mist"
+   ],
+   "hold": 20,
+   "power": 0.0
+  }
+ },
+ "spidey": {
+  "special": {
+   "skills": [
+    "tensura:sticky_steel_thread"
+   ],
+   "hold": 0,
+   "power": 0.5
+  }
+ },
+ "pion": {
+  "special": {
+   "skills": [
+    "tensura:paralysing_breath"
+   ],
+   "hold": 10,
+   "power": 1.5
+  }
+ },
+ "alipon": {
+  "special": {
+   "skills": [
+    "tensura:acid_shell"
+   ],
+   "hold": 0,
+   "power": 1.0
+  }
+ },
+ "teddy": {
+  "awakened": {
+   "skills": [
+    "tensura:earth_lock"
+   ],
+   "hold": 0,
+   "power": 1.0
+  }
+ },
+ "hayate": {
+  "special": {
+   "skills": [
+    "tensura:wind_cutter"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "quatro": {
+  "special": {
+   "skills": [
+    "tensura:all_seeing_eye"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "mametaro": {
+  "special": {
+   "skills": [
+    "tensura:healing"
+   ],
+   "hold": 0,
+   "power": 0.0
+  },
+  "awakened": {
+   "skills": [
+    "trnightmare:healing_waters",
+    "tensura:healing_rain"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "mapo": {
+  "special": {
+   "skills": [
+    "tensura:antidote"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "peachy": {
+  "special": {
+   "skills": [
+    "tensura:healing_rain"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "solarin": {
+  "special": {
+   "skills": [
+    "tensura:barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:multilayer_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "marusu": {
+  "awakened": {
+   "skills": [
+    "tensura:earth_wall"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "sando": {
+  "special": {
+   "skills": [
+    "tensura:earth_lock"
+   ],
+   "hold": 0,
+   "power": 0.5
+  },
+  "awakened": {
+   "skills": [
+    "tensura:earth_jail"
+   ],
+   "hold": 0,
+   "power": 1.0
+  }
+ },
+ "steely": {
+  "special": {
+   "skills": [
+    "tensura:reinforced_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "rocanel": {
+  "special": {
+   "skills": [
+    "tensura:magic_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:solar_beam"
+   ],
+   "hold": 40,
+   "power": 15.0
+  }
+ },
+ "kabayaki": {
+  "special": {
+   "skills": [
+    "tensura:mud_hand"
+   ],
+   "hold": 0,
+   "power": 0.5
+  }
+ },
+ "genbu": {
+  "special": {
+   "skills": [
+    "tensura:ranged_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  },
+  "awakened": {
+   "skills": [
+    "trnightmare:multidimensional_barrier",
+    "tensura:multilayer_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "macris": {
+  "special": {
+   "skills": [
+    "tensura:freeze"
+   ],
+   "hold": 0,
+   "power": 5.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:blizzard"
+   ],
+   "hold": 60,
+   "power": 3.0
+  }
+ },
+ "obahiko": {
+  "special": {
+   "skills": [
+    "tensura:fire_bolt"
+   ],
+   "hold": 0,
+   "power": 1.0
+  }
+ },
+ "jack": {
+  "special": {
+   "skills": [
+    "tensura:light"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "dogu": {
+  "special": {
+   "skills": [
+    "tensura:curse_bind"
+   ],
+   "hold": 0,
+   "power": 0.5
+  }
+ },
+ "matsuhime": {
+  "awakened": {
+   "skills": [
+    "tensura:shadow_bind"
+   ],
+   "hold": 0,
+   "power": 0.5
+  }
+ },
+ "maria": {
+  "special": {
+   "skills": [
+    "tensura:stone_shot"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "ellie": {
+  "special": {
+   "skills": [
+    "tensura:gravity_field"
+   ],
+   "hold": 0,
+   "power": 2.0
+  },
+  "awakened": {
+   "skills": [
+    "trnightmare:black_hole",
+    "tensura:spatial_domination"
+   ],
+   "hold": 80,
+   "power": 4.0
+  }
+ },
+ "okiyosan": {
+  "special": {
+   "skills": [
+    "tensura:curse"
+   ],
+   "hold": 0,
+   "power": 3.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:curse_bind"
+   ],
+   "hold": 0,
+   "power": 1.0
+  }
+ },
+ "gurahan": {
+  "special": {
+   "skills": [
+    "tensura:hellfire"
+   ],
+   "hold": 0,
+   "power": 3.0
+  }
+ },
+ "dragon_h": {
+  "special": {
+   "skills": [
+    "tensura:fire_bolt"
+   ],
+   "hold": 0,
+   "power": 1.0
+  }
+ },
+ "upa": {
+  "special": {
+   "skills": [
+    "tensura:poisonous_breath"
+   ],
+   "hold": 20,
+   "power": 0.5
+  }
+ },
+ "uwabami": {
+  "special": {
+   "skills": [
+    "tensura:water_jail"
+   ],
+   "hold": 0,
+   "power": 0.8
+  }
+ },
+ "kodon": {
+  "special": {
+   "skills": [
+    "tensura:mud_spears"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "dradra": {
+  "special": {
+   "skills": [
+    "tensura:flame_breath"
+   ],
+   "hold": 30,
+   "power": 2.5
+  },
+  "awakened": {
+   "skills": [
+    "tensura:fire_storm"
+   ],
+   "hold": 0,
+   "power": 1.5
+  }
+ },
+ "orochi": {
+  "special": {
+   "skills": [
+    "tensura:poisonous_breath"
+   ],
+   "hold": 20,
+   "power": 3.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:water_cutter"
+   ],
+   "hold": 0,
+   "power": 4.0
+  }
+ },
+ "magra": {
+  "special": {
+   "skills": [
+    "tensura:flame_breath"
+   ],
+   "hold": 30,
+   "power": 4.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:hellfire"
+   ],
+   "hold": 0,
+   "power": 5.0
+  }
+ },
+ "merus": {
+  "special": {
+   "skills": [
+    "tensura:solar_rain"
+   ],
+   "hold": 0,
+   "power": 3.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:megiddo"
+   ],
+   "hold": 0,
+   "power": 12.0
+  }
+ },
+ "merus_s": {
+  "special": {
+   "skills": [
+    "tensura:electro_blast"
+   ],
+   "hold": 0,
+   "power": 5.0
+  }
+ },
+ "haori": {
+  "special": {
+   "skills": [
+    "tensura:magic_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "kiriha": {
+  "special": {
+   "skills": [
+    "tensura:sticky_steel_thread"
+   ],
+   "hold": 0,
+   "power": 0.5
+  }
+ },
+ "cinderjaw": {
+  "special": {
+   "skills": [
+    "tensura:magma_surge"
+   ],
+   "hold": 0,
+   "power": 3.0
+  }
+ },
+ "tidebell": {
+  "special": {
+   "skills": [
+    "tensura:healing_rain"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "veyra": {
+  "special": {
+   "skills": [
+    "tensura:solar_beam"
+   ],
+   "hold": 20,
+   "power": 4.0
+  }
+ },
+ "astrel": {
+  "special": {
+   "skills": [
+    "trnightmare:meteor_drop",
+    "tensura:thunder_rain"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "solenne": {
+  "special": {
+   "skills": [
+    "tensura:light"
+   ],
+   "hold": 0,
+   "power": 1.0
+  },
+  "awakened": {
+   "skills": [
+    "trnightmare:holy_cannon",
+    "tensura:solar_rain"
+   ],
+   "hold": 0,
+   "power": 3.0
+  }
+ },
+ "ashkar": {
+  "special": {
+   "skills": [
+    "tensura:hellfire"
+   ],
+   "hold": 0,
+   "power": 5.0
+  }
+ },
+ "skarn": {
+  "special": {
+   "skills": [
+    "tensura:earth_wall"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "vaelith": {
+  "special": {
+   "skills": [
+    "tensura:ice_breath"
+   ],
+   "hold": 30,
+   "power": 4.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:ice_blizzard"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "zephyrine": {
+  "special": {
+   "skills": [
+    "tensura:wind_blade"
+   ],
+   "hold": 0,
+   "power": 0.5
+  },
+  "awakened": {
+   "skills": [
+    "tensura:tornado_blade"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "gildmantle": {
+  "special": {
+   "skills": [
+    "tensura:reinforced_barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  }
+ },
+ "ignivael": {
+  "special": {
+   "skills": [
+    "tensura:flame_breath"
+   ],
+   "hold": 30,
+   "power": 3.0
+  },
+  "awakened": {
+   "skills": [
+    "trnightmare:meteor_swarm",
+    "tensura:flare_circle"
+   ],
+   "hold": 0,
+   "power": 10.0
+  }
+ },
+ "lilien": {
+  "special": {
+   "skills": [
+    "tensura:burden"
+   ],
+   "hold": 0,
+   "power": 4.0
+  },
+  "awakened": {
+   "skills": [
+    "trnightmare:black_hole",
+    "tensura:spatial_domination"
+   ],
+   "hold": 80,
+   "power": 3.0
+  }
+ },
+ "fenrath": {
+  "special": {
+   "skills": [
+    "tensura:wind_cutter"
+   ],
+   "hold": 0,
+   "power": 2.0
+  }
+ },
+ "genrochi": {
+  "special": {
+   "skills": [
+    "tensura:barrier"
+   ],
+   "hold": 0,
+   "power": 0.0
+  },
+  "awakened": {
+   "skills": [
+    "tensura:water_cutter"
+   ],
+   "hold": 0,
+   "power": 4.0
+  }
+ },
+ "cinder_seraph": {
+  "special": {
+   "skills": [
+    "tensura:hellfire"
+   ],
+   "hold": 0,
+   "power": 5.0
+  }
+ },
+ "miracanel": {
+  "awakened": {
+   "skills": [
+    "tensura:solar_beam"
+   ],
+   "hold": 40,
+   "power": 15.0
+  }
+ },
+ "solwing": {
+  "special": {
+   "skills": [
+    "tensura:fire_storm"
+   ],
+   "hold": 0,
+   "power": 3.0
+  }
+ }
+}

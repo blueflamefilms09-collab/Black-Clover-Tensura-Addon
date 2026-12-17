@@ -73,7 +73,7 @@ public final class SummonerPower {
             if (hp != null) {
                 double scale = BalanceLaw.epScale(owner, tier.ultimate() ? cls : null);
                 SummonerFightRules.HealthPlan plan = SummonerFightRules.healthPlan(rank, 0, scale, hp.getBaseValue());
-                hp.setBaseValue(plan.attribute());
+                hp.setBaseValue(Math.min(SummonerPowerRules.HP_ATTRIBUTE_CAP, plan.attribute() * hellPower(owner)));   // Hell Mode: the strength of the followers goes into their health too
                 mob.setHealth(mob.getMaxHealth());
                 if (plan.reduction() > 0) data.putDouble(K_REDUCE, plan.reduction());
             }
@@ -89,7 +89,7 @@ public final class SummonerPower {
         int rank = data.getInt(K_RANK), clsIdx = data.getInt(K_CLASS);
         UltimateClass cls = clsIdx >= 0 && clsIdx < UltimateClass.values().length ? UltimateClass.values()[clsIdx] : null;
         Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, data.getInt(K_TIER)))];
-        abilityMult *= SummonerPassives.damageFactor(owner, follower) * SummonerMoveRunner.powerFactor(follower);   // Marching Order and the stars of Veteran Cards (read from the once-a-second cache)
+        abilityMult *= hellPower(owner) * SummonerPassives.damageFactor(owner, follower) * SummonerMoveRunner.powerFactor(follower);   // Marching Order and the stars of Veteran Cards (read from the once-a-second cache)
         if (SummonerArts.inTerritory(owner, follower)) abilityMult *= com.newuniverse.nusmp.skill.rules.SummonerArtRules.TERRITORY_DAMAGE;   // King's Territory: +30 % for followers inside
         double raw = SummonerPowerRules.rawHit(tier, rank, Summons.commandOf(follower), abilityMult, NUConfig.summonerArmyPower());
         float scaled = BalanceLaw.damage(owner, target, (float) raw, data.getDouble(K_MASTERY), cls);   // K_CLASS is only written for an Ultimate tier, so a Unique's follower reads the plain law
@@ -159,6 +159,12 @@ public final class SummonerPower {
 
     static double epOf(LivingEntity e) { return ep(e); }
 
+    /** Hell Mode's power factor of the owner (0.70 to 1.25 and more), worked out once a second and kept in the player's data; 1 when Hell Mode is off. */
+    static double hellPower(ServerPlayer owner) {
+        double h = owner.getPersistentData().getDouble("nusmp_hell_power");
+        return h > 0 && NUConfig.summonerHellMode() ? h : 1.0;
+    }
+
     private static double ep(LivingEntity e) {
         try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError ex) { return 0.0; }
     }
@@ -211,6 +217,7 @@ public final class SummonerPower {
         if (!(event.getSource().getDirectEntity() instanceof Mob m) || !m.getPersistentData().contains(K_RANK)) return;
         ServerPlayer owner = ownerOf(m);
         if (owner == null || event.getEntity() == owner) return;
+        SummonerHell.onKill(owner, event.getEntity());   // Hell Mode points (a follower's kill)
         SummonerPassives.onKill(owner, m);
         SummonerMoveRunner.onKill(owner, m);
         int step = stepOf(owner);
@@ -225,11 +232,18 @@ public final class SummonerPower {
         }
     }
 
+    private static boolean striking;
+
+    /** True while the mod itself is hitting for a follower (so the Tensura-damage conversion leaves the blow alone). */
+    public static boolean isStriking() { return striking; }
+
     /** Hits {@code target} for a follower: the follower is the direct source, its owner the one who caused it. True when the target took damage. */
     public static boolean strike(Mob follower, ServerPlayer owner, LivingEntity target, float amount) {
         var types = follower.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
         DamageSource src = new DamageSource(types.getHolderOrThrow(DamageTypes.MOB_ATTACK), follower, owner);
-        boolean hit = target.hurt(src, amount);
+        boolean hit;
+        striking = true;
+        try { hit = target.hurt(src, amount); } finally { striking = false; }
         if (hit) follower.setLastHurtMob(target);
         return hit;
     }
@@ -330,6 +344,21 @@ public final class SummonerPower {
                     GrimoireServer.open(p);
                     return 1;
                 }))
+                .then(Commands.literal("hell").requires(s -> s.hasPermission(2))
+                        .executes(c -> {
+                            if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                            var inst = SummonerSkill.holder(p);
+                            if (inst == null) { c.getSource().sendFailure(Component.literal("You do not hold the Summoner.")); return 0; }
+                            var st = com.newuniverse.nusmp.skill.summon.hell.HellMode.state(p, inst);
+                            c.getSource().sendSuccess(() -> Component.literal("Hell Mode level " + st.level() + ", growth " + (int) Math.round(com.newuniverse.nusmp.skill.summon.hell.HellRules.growth(st.level()) * 100) + " %, followers " + (int) Math.round(com.newuniverse.nusmp.skill.summon.hell.HellRules.power(st.level()) * 100) + " %"), false);
+                            return 1;
+                        })
+                        .then(Commands.literal("set").then(Commands.argument("level", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 5000)).executes(c -> {
+                            if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                            com.newuniverse.nusmp.skill.summon.hell.HellMode.setLevel(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "level"));
+                            c.getSource().sendSuccess(() -> Component.literal("Hell Mode level set."), true);
+                            return 1;
+                        }))))
                 .then(Commands.literal("power").requires(s -> s.hasPermission(2)).executes(c -> adminPower(c.getSource())));
     }
 

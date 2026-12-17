@@ -124,7 +124,8 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
-    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS;
+    public static final ModConfigSpec.ConfigValue<String> SUMMONER_BOOK_VISIBLE;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
     public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
     public static final ModConfigSpec.IntValue SUMMONER_MAX_ACTIVE;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_SCREEN;
@@ -147,6 +148,11 @@ public final class NUConfig {
         SUMMONER_GOD_STEPS = b.comment("6.76.0: the God steps of Summoner of Beginnings (resistance and armour ignored, Crushing Presence, Divine Verdict, Army of One) and the Spirit Power bar that fills from follower kills. false = none of them. Needs summonerRealFighters.").define("summonerGodSteps", true);
         SUMMONER_SCREEN = b.comment("6.76.0: the Summoner's screen: grimoire = the open book (cards, create, fuse, army, power, God arts), old = the card menu of 6.71.0.").defineInList("summonerScreen", "grimoire", java.util.List.of("grimoire", "old"));
         SUMMONER_CARD_LOSS = b.comment("6.76.0: a card follower that falls loses its card from the book (the pack: Spare Page brings it back after 30 s, which only means something when a fallen card is lost). false = a fallen follower never costs its card.").define("summonerCardLoss", true);
+        SUMMONER_HELL_MODE = b.comment("6.76.0: Hell Mode (pack file 9): the Summoner's EP and mastery grow slower at the start and faster later, the followers are weaker at the start and stronger in the end; EP is never cut. false = normal growth and power 1.").define("summonerHellMode", true);
+        SUMMONER_TENSURA_MAGIC = b.comment("6.76.0: followers use real Tensura skills for their special and awakened moves (table follower_magic.json), the mod giving the damage number. false = only the mod's own moves.").define("summonerTensuraMagic", true);
+        SUMMONER_NAMES = b.comment("6.76.0: a player may give a card their own name in the grimoire.").define("summonerNames", true);
+        SUMMONER_FUSIONS = b.comment("6.76.0: the secret named fusions of the grimoire (Ignivael, Lilien, ...) are allowed.").define("summonerFusions", true);
+        SUMMONER_BOOK_VISIBLE = b.comment("6.76.0: who sees the open grimoire in a Summoner's hand: team, everyone or owner.").defineInList("summonerBookVisible", "team", java.util.List.of("team", "everyone", "owner"));
         SUMMONER_ARMY_POWER = b.comment("6.76.0: strength of all the Summoner's followers' hits, 0 to 5 (1 = the pack's numbers, 0 = they never beat the old plain hit).").defineInRange("summonerArmyPower", 1.0, 0.0, 5.0);
         SUMMONER_CARD_BLESSINGS = b.comment("6.76.0: every card the Summoner holds makes the player stronger (the heart of Allen's skill). false = no card blessing.").define("summonerCardBlessings", true);
         SUMMONER_MAX_ACTIVE = b.comment("6.76.0: most Summoner followers one player may have out at once, on top of the card cap of the Summoner skill (the server may lower it).").defineInRange("summonerMaxActive", 16, 1, 64);
@@ -455,6 +461,11 @@ public final class NUConfig {
     public static boolean summonerGodSteps() { return live(SUMMONER_GOD_STEPS) && live(SUMMONER_REAL_FIGHTERS); }
     public static boolean summonerGrimoire() { return "grimoire".equals(live(SUMMONER_SCREEN)) && live(SUMMONER_REAL_FIGHTERS); }
     public static boolean summonerCardLoss() { return live(SUMMONER_CARD_LOSS); }
+    public static boolean summonerHellMode() { return live(SUMMONER_HELL_MODE); }
+    public static boolean summonerTensuraMagic() { return live(SUMMONER_TENSURA_MAGIC) && live(SUMMONER_REAL_FIGHTERS); }
+    public static boolean summonerNames() { return live(SUMMONER_NAMES); }
+    public static boolean summonerFusions() { return live(SUMMONER_FUSIONS); }
+    public static String summonerBookVisible() { return live(SUMMONER_BOOK_VISIBLE); }
     public static boolean summonerSpecials() { return live(SUMMONER_SPECIALS); }
     public static boolean summonerCardBlessings() { return live(SUMMONER_CARD_BLESSINGS); }
     public static int summonerMaxActive() { return Math.max(1, Math.min(64, live(SUMMONER_MAX_ACTIVE))); }

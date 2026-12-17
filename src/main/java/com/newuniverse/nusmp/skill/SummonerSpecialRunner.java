@@ -67,6 +67,7 @@ public final class SummonerSpecialRunner {
         boolean needsFoe = m.kind() != SummonerSpecials.Kind.NEST && m.kind() != SummonerSpecials.Kind.WARD && m.kind() != SummonerSpecials.Kind.SOAK;
         if (needsFoe && (!target || f.distanceToSqr(t) > m.range() * m.range())) return;   // a move starts only against a foe in its reach
 
+        if (SummonerMagic.tryMagic(f, owner, target ? t : null, false)) { data.putLong(K_CD, now + m.cooldown()); return; }   // a real Tensura skill when the table has one
         boolean used = switch (m.kind()) {
             case TRIPLE_BITE -> {
                 if (f.distanceToSqr(t) > 25.0) yield false;
@@ -191,6 +192,7 @@ public final class SummonerSpecialRunner {
     private static void awakened(SummonBeast f, ServerPlayer owner, ServerLevel level, net.minecraft.nbt.CompoundTag data, long now, LivingEntity t, boolean target) {
         SummonerSpecials.Awakened a = SummonerSpecials.awakenedOf(f.species());
         if (a == null) return;
+        if (SummonerMagic.tryMagic(f, owner, target ? t : null, true)) return;
         switch (a.kind()) {
             case INSTANT_KILL -> {
                 if (!target || f.distanceToSqr(t) > a.range() * a.range()) return;

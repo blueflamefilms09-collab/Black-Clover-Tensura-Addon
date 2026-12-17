@@ -84,6 +84,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.MangekyoSkill.register(NeoForge.EVENT_BUS);                               // 5.63.0
         modEventBus.addListener(com.newuniverse.nusmp.skill.SummonerNet::registerPayloads);                          // 6.71.0: the Summoner card menu
         modEventBus.addListener(com.newuniverse.nusmp.skill.GrimoireServer::register);                                 // 6.76.0: the Summoner's open grimoire
+        com.newuniverse.nusmp.skill.summon.hell.HellBoot.init(modEventBus);                                          // 6.76.0: Hell Mode, follower magic, the grimoire in the hand
         modEventBus.addListener(com.newuniverse.nusmp.skill.FeelNet::registerPayloads);                           // 5.72.0: impact shake
         modEventBus.addListener(com.newuniverse.nusmp.realm.RealmTearNet::registerPayloads);                         // 5.76.0: realm tears drawn as rifts
         modEventBus.addListener(com.newuniverse.nusmp.skill.SharinganNet::registerPayloads);                      // 5.69.0: the eye state for viewers

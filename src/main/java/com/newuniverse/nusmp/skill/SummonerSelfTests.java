@@ -97,6 +97,13 @@ public final class SummonerSelfTests {
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values())
             if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(sp.id) < 0) return Result.fail("the grimoire catalogue lacks the creature " + sp.id);
         if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.fuseResult("denka", "mousey") < 0) return Result.fail("the grimoire fuse table is broken");
+        try (var in = SummonerSelfTests.class.getResourceAsStream("/data/anime_multiverse/summoner/follower_magic.json")) {
+            if (in == null) return Result.fail("follower_magic.json is missing");
+            var all = com.google.gson.JsonParser.parseReader(new java.io.InputStreamReader(in, java.nio.charset.StandardCharsets.UTF_8)).getAsJsonObject();
+            if (all.size() < 50) return Result.fail("follower_magic.json has only " + all.size() + " followers");
+            for (String id : all.keySet()) if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(id) < 0 && !id.equals("teddy")) return Result.fail("follower_magic.json names an unknown card: " + id);
+        } catch (java.io.IOException e) { return Result.fail("follower_magic.json cannot be read: " + e.getMessage()); }
+        if (!(com.newuniverse.nusmp.skill.summon.hell.HellRules.growth(1) < com.newuniverse.nusmp.skill.summon.hell.HellRules.growth(100) && com.newuniverse.nusmp.skill.summon.hell.HellRules.power(1) < com.newuniverse.nusmp.skill.summon.hell.HellRules.power(100))) return Result.fail("Hell Mode does not rise");
         int newOnes = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var pr = com.newuniverse.nusmp.skill.rules.SummonerMoves.of(sp);

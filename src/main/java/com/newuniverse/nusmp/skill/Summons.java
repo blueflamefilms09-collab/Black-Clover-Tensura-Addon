@@ -350,6 +350,13 @@ final class Summons {
             double y = owner.getY() + (sp.flying ? 1.0 : 0.0);
             mob.moveTo(spot.x, y, spot.z, owner.getYRot() + 180.0F, 0.0F);
             if (!level.noCollision(mob)) mob.moveTo(owner.getX(), y, owner.getZ(), owner.getYRot(), 0.0F);
+            String nick = GrimoireServer.nickOf(owner, sp.id);
+            if (!nick.isEmpty() && NUConfig.summonerNames()) { mob.setCustomName(Component.literal(nick)); mob.setCustomNameVisible(true); }   // the card's own name, over the head
+            if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(sp.id) >= com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.FUSIONS_FROM) {   // a named fusion: 1.6 times as strong
+                mob.getPersistentData().putDouble(SummonerMoveRunner.K_POWER, 1.6);
+                setBase(mob, Attributes.MAX_HEALTH, Math.min(1024.0, mob.getMaxHealth() * 1.6));
+                mob.setHealth(mob.getMaxHealth());
+            }
             int stars = SummonerPassives.stars(owner, sp.id);
             if (stars > 0 && mob.getCustomName() != null) mob.setCustomName(mob.getCustomName().copy().append(" " + "\u2605".repeat(stars)));   // Veteran Cards: a small mark in the name
             int plus = Math.max(0, Math.min(6, owner.getPersistentData().getCompound(GrimoireServer.K_PLUS).getInt(sp.id)));

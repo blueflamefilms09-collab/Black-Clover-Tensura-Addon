@@ -73,13 +73,15 @@ public final class SummonerMoveRunner {
         for (Step st : pr.special()) if (st.area() == Area.TARGET || st.area() == Area.TARGET_RADIUS || st.area() == Area.CONE || st.area() == Area.LINE || st.op() == Op.DASH || st.op() == Op.APPRAISE || st.op() == Op.TRACK || st.op() == Op.STING) needsFoe = true;
         if (needsFoe && (!target || f.distanceToSqr(t) > 24.0 * 24.0)) return;
         if (!needsFoe && f.species() != SummonSpecies.ROOK && !(target || owner.tickCount - owner.getLastHurtByMobTimestamp() < 200)) return;   // team and owner moves are for a fight
+        if (SummonerMagic.tryMagic(f, owner, target ? t : null, false)) { data.putLong(SummonerSpecialRunner.K_CD, now + pr.cooldown()); return; }   // a real Tensura skill when the table has one
         if (run(f, owner, level, data, now, t, target, pr.special())) data.putLong(SummonerSpecialRunner.K_CD, now + (SummonerArts.inTerritory(owner, f) ? pr.cooldown() / 2 : pr.cooldown()));
     }
 
     /** The awakened move (queued by Awakening, All Awaken or the grimoire). */
     static void awakened(SummonBeast f, ServerPlayer owner, ServerLevel level, CompoundTag data, long now, LivingEntity t, boolean target) {
         Pair pr = SummonerMoves.of(f.species());
-        if (pr != null) run(f, owner, level, data, now, t, target, pr.awakened());
+        if (pr == null || SummonerMagic.tryMagic(f, owner, target ? t : null, true)) return;
+        run(f, owner, level, data, now, t, target, pr.awakened());
     }
 
     /** The lasting parts, once per ten ticks. */
