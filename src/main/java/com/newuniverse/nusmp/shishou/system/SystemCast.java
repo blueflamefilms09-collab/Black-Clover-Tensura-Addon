@@ -75,6 +75,7 @@ final class SystemCast {
             case HIGH_SPEED_THOUGHT -> highSpeed(p, sl, c, now);
         };
         if (!did) return false;
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.cast");                                           // lane shinso-ui advancements (rule 24)
         SystemNet.sendFx(sl, c.ordinal(), p.position().add(0, 1.0, 0), p.getLookAngle());                          // lane shinso-ui: the cast's own effect (one small packet to players near)
         if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);

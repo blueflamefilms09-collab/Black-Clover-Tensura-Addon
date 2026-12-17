@@ -70,6 +70,7 @@ public final class ShishouAiGoal extends Goal {
         if (found == null) return;
         sword.setTarget(found);
         ServerPlayer o = sword.owner();
+        if (o != null) com.newuniverse.nusmp.skill.SkillAcquire.once(o, "shinso.ai", null);                       // the first time he picks a target alone (advancement)
         long now = sword.level().getGameTime();
         if (o != null && (found.getId() != tellId || now >= nextTell)) {                                // a thought to the wielder, at most once every five seconds
             tellId = found.getId();

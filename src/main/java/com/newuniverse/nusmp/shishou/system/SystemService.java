@@ -152,7 +152,7 @@ public final class SystemService {
                 SystemRules.Node n = SystemRules.Node.byOrdinal(arg);
                 SystemState.Buy r = s.buy(n);
                 switch (r) {
-                    case OK -> { s.announce("《" + n.english + " acquired.》"); say(p, "《" + n.english + " acquired.》", ChatFormatting.AQUA); }
+                    case OK -> { s.announce("《" + n.english + " acquired.》"); say(p, "《" + n.english + " acquired.》", ChatFormatting.AQUA); com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.evolve"); }
                     case FAILED_RETRY -> { s.announce("《Evolution failed. Try again.》"); say(p, "《Evolution failed. Try again.》", ChatFormatting.RED); }
                     case NO_POINTS -> say(p, "《Not enough Evolution points.》", ChatFormatting.GRAY);
                     case NEEDS_FIRST -> say(p, "《The earlier skill is needed first.》", ChatFormatting.GRAY);

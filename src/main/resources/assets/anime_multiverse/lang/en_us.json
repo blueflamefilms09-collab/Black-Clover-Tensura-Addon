@@ -21820,5 +21820,17 @@
   "advancement.anime_multiverse.followers.gear.title": "Arms of the Gacha",
   "advancement.anime_multiverse.followers.gear.desc": "\"Every master of the Gacha carries something that was forged for no one else.\" Hold the weapon of any UR or SUR follower.",
   "advancement.anime_multiverse.tab.followers_gear.title": "Unlimited Gacha: Arms and Armour",
-  "advancement.anime_multiverse.tab.followers_gear.desc": "The weapons and armour sets of the UR and SUR followers."
+  "advancement.anime_multiverse.tab.followers_gear.desc": "The weapons and armour sets of the UR and SUR followers.",
+  "advancement.anime_multiverse.skills.shinso_evolve.title": "First Form",
+  "advancement.anime_multiverse.skills.shinso_evolve.desc": "\"A new form is only a skill that stopped being afraid of the next.\" - Announce-san. Awaken or evolve a skill in the System window.",
+  "advancement.anime_multiverse.skills.shinso_cast.title": "Say It Out Loud",
+  "advancement.anime_multiverse.skills.shinso_cast.desc": "\"A skill unused is only a rumour.\" - Announce-san. Use any cast of the System.",
+  "advancement.anime_multiverse.skills.shinso_casts_10.title": "Ten Voices",
+  "advancement.anime_multiverse.skills.shinso_casts_10.desc": "\"Ten casts. I have started to recognise your breathing.\" - Announce-san. Use System casts ten times.",
+  "advancement.anime_multiverse.skills.shinso_library.title": "Reading Hour",
+  "advancement.anime_multiverse.skills.shinso_library.desc": "\"Open the book. It will not bite. Probably.\" - Announce-san. Study a book of the System Library.",
+  "advancement.anime_multiverse.skills.shinso_library_8.title": "The Whole Shelf",
+  "advancement.anime_multiverse.skills.shinso_library_8.desc": "\"Eight books, and not one dog-eared page. Admirable.\" - Announce-san. Study the Library eight times.",
+  "advancement.anime_multiverse.skills.shinso_sword_ai.title": "He Hunts Alone",
+  "advancement.anime_multiverse.skills.shinso_sword_ai.desc": "\"Throw me and watch. I choose my own.\" - Shishou. Let Shishou pick his own target after you throw him."
 }

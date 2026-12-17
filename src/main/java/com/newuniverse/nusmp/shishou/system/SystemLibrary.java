@@ -42,6 +42,7 @@ final class SystemLibrary {
             say(p, "《" + sk.name() + " learned.》", ChatFormatting.GOLD);
             sl.playSound(null, p.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.8f, 1.2f);
         }
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.library");                                        // a study try counts for the advancements (rule 24)
         SystemData.get(server).touch();
         SystemService.sendView(p, false, 4);
     }
