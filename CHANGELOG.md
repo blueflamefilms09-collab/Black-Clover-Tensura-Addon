@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.82.4: test bound for the new ward radii
+
+FIXED: `SummonerSpecialsTest` allowed awakened ranges up to 24; Tsubame Homing is 32 and Solarin gold ward 40, so the bound is 40. No game change.
+
 ## 6.82.3: lane tests brought in line
 
 FIXED: the Grimoire screen draws its dim background in `renderBackground` through `super.render` and is listed as a fixed (non-movable) GUI; scan tests follow the lane code (`Summons.cards`, Goku audit is an admin scan capped by its limit, Grimoire Create spends magicules itself); two rule tests corrected (Create cost at rank 2 is 2000, Rocanel beam range 24).
