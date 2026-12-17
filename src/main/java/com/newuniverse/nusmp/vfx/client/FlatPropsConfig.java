@@ -22,7 +22,7 @@ public final class FlatPropsConfig {
     private static final ModConfigSpec.BooleanValue HERO_SOLID_PARTS;
     private static final ModConfigSpec.BooleanValue BIG_BOWS;
     private static final ModConfigSpec.DoubleValue BOW_SCALE;
-    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_MERGED, SYSTEM_EVOLVE, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR;
+    private static final ModConfigSpec.BooleanValue SHIELD_STRAPS, CODEX_CONTENTS, WIKI_SEARCH, SYSTEM_FORGE, SYSTEM_MERGED, SYSTEM_EVOLVE, SYSTEM_BOOKS, SYSTEM_BOOT, SYSTEM_TILT, SYSTEM_POPOUT, GACHA_NPC_SKINS, GACHA_NPC_ARMOUR;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -46,6 +46,7 @@ public final class FlatPropsConfig {
         SYSTEM_FORGE = b.comment("The Shinso System windows are built on the Forge GUI art (frame, slots, tree). Off = the plain drawn windows.").define("systemForgeArt", true);
         SYSTEM_MERGED = b.comment("The Shinso System window has ONE \"Sword skills\" tab (System skills, casts and the sword abilities in sections, 45 slots). Off = the old separate Skills and Sword tabs.").define("systemMergedSkills", true);
         SYSTEM_EVOLVE = b.comment("The Shinso System Evolve window shows evolution LINES (a skill, its next form, what it needs, what it gives). Off = the old tree of circles.").define("systemEvolveLines", true);
+        SYSTEM_BOOKS = b.comment("The Shinso System Library is a bookshelf: click a book to open it and study it for skills. Off = the old three cards.").define("systemLibraryBooks", true);
         SYSTEM_BOOT = b.comment("The Shinso System screen's boot-up animation the first time it opens in a session (click or any key skips it). Off = straight to the window.").define("systemBoot", true);
         SYSTEM_TILT = b.comment("The Shinso System window tilts and floats toward the mouse. Off = a still window.").define("systemTilt", true);
         SYSTEM_POPOUT = b.comment("Tabs and cards of the Shinso System window pop out when the mouse is over them. Off = flat buttons.").define("systemPopOut", true);
@@ -68,6 +69,7 @@ public final class FlatPropsConfig {
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(SYSTEM_FORGE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setForge(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setMerged(SYSTEM_MERGED.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setMerged(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setEvolveLines(SYSTEM_EVOLVE.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setEvolveLines(true); }
+        try { com.newuniverse.nusmp.client.shishou.system.SystemLook.setBooks(SYSTEM_BOOKS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.setBooks(true); }
         try { com.newuniverse.nusmp.client.shishou.system.SystemLook.set(SYSTEM_BOOT.get(), SYSTEM_TILT.get(), SYSTEM_POPOUT.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.shishou.system.SystemLook.set(true, true, true); }
         try { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setArmourOn(GACHA_NPC_ARMOUR.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setArmourOn(true); }
         try { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setOn(GACHA_NPC_SKINS.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.client.gacha.GachaNpcLook.setOn(true); }

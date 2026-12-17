@@ -4,7 +4,7 @@ package com.newuniverse.nusmp.client.shishou.system;
 public final class SystemLook {
     private SystemLook() {}
 
-    private static volatile boolean boot = true, tilt = true, popOut = true, forge = true, merged = true, evolveLines = true;
+    private static volatile boolean boot = true, tilt = true, popOut = true, forge = true, merged = true, evolveLines = true, books = true;
 
     public static boolean boot() { return boot; }
     public static boolean tilt() { return tilt; }
@@ -16,6 +16,9 @@ public final class SystemLook {
     public static void setMerged(boolean m) { merged = m; }
     /** Lane shinso-ui: the Evolve window as evolution LINES (skill, next form, requirement, result). Off = the old tree of circles. */
     public static boolean evolveLines() { return evolveLines; }
+    /** Lane shinso-ui: the Library as a bookshelf you open and study. Off = the old three cards. */
+    public static boolean books() { return books; }
+    public static void setBooks(boolean b) { books = b; }
     public static void setEvolveLines(boolean m) { evolveLines = m; }
     public static void setForge(boolean f) { forge = f; }
     public static void set(boolean b, boolean t, boolean p) { boot = b; tilt = t; popOut = p; }

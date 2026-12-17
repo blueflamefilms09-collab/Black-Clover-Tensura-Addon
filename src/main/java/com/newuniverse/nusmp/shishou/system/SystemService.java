@@ -74,7 +74,7 @@ public final class SystemService {
     public static void onValue(MinecraftServer server, long value) {
         if (server == null || value <= 0L) return;
         SystemState s = st(server);
-        s.gainAuthority(server.overworld().getGameTime(), AuthorityRules.stoneGain(value));                    // 6.25.0: a meal also feeds her Authority
+        s.gainAuthority(server.overworld().getGameTime(), SystemLibraryRules.boostedGain(AuthorityRules.stoneGain(value), s.libLearned()));                    // 6.25.0: a meal also feeds her Authority
         int gained = s.addStone(value);
         ServerPlayer mw = onlineWielder(server);
         if (mw != null) growMastery(mw, SystemGate.mealShare(value) + gained * SystemGate.PER_RANK);          // 7.x: ranks fill the Shinso System's mastery (Potential Release needs it full)
@@ -137,7 +137,7 @@ public final class SystemService {
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
                 (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
                 shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
-                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff(), rec.learned()));
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff(), rec.learned(), s.libLearned(), SystemRules.seconds(Math.max(0L, s.libReadyAt() - now)), s.libFails()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -161,6 +161,7 @@ public final class SystemService {
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
             }
+            case SystemNet.KIND_STUDY -> SystemLibrary.study(p, arg);                                                   // lane shinso-ui: study a Library book (the server rolls, charges and rests)
             case SystemNet.KIND_CAST -> {                                                                              // lane shinso-ui: the Use button of a skill entry (the server checks node, lock, rest and Authority as for the key)
                 if (SystemCastRules.Cast.byIndex(arg) == null) return;
                 SystemCast.run(p, arg);

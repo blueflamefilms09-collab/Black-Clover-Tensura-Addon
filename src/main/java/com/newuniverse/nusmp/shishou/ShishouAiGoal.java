@@ -45,6 +45,13 @@ public final class ShishouAiGoal extends Goal {
         return found != null;
     }
 
+    /** The EP of a creature (Tensura's read), or an estimate from its health when it has none. Shared with the System Lady's targeting. */
+    public static double epOf(LivingEntity m) {
+        double e = -1.0;
+        try { IExistence ex = TensuraStorages.getExistenceFrom(m); if (ex != null) e = ex.getEP(); } catch (RuntimeException | LinkageError err) { e = -1.0; }
+        return e >= 0.0 ? e : ShishouAiRules.fallbackEp(m.getMaxHealth());
+    }
+
     private LivingEntity pick(ServerLevel sl, int range) {
         List<Mob> list = ShishouTargets.near(sl, Mob.class, sword.position(), range, ShishouAiRules.CAP, m -> m.isAlive() && !sword.isIgnored(m) && sword.isValidTarget(m));
         if (list.isEmpty()) return null;
@@ -52,9 +59,7 @@ public final class ShishouAiGoal extends Goal {
         for (int i = 0; i < list.size(); i++) {
             Mob m = list.get(i);
             d2[i] = m.distanceToSqr(sword);
-            double e = -1.0;
-            try { IExistence ex = TensuraStorages.getExistenceFrom(m); if (ex != null) e = ex.getEP(); } catch (RuntimeException | LinkageError err) { e = -1.0; }
-            ep[i] = e >= 0.0 ? e : ShishouAiRules.fallbackEp(m.getMaxHealth());
+            ep[i] = epOf(m);
         }
         int at = ShishouAiRules.best(ep, d2);
         return at < 0 ? null : list.get(at);

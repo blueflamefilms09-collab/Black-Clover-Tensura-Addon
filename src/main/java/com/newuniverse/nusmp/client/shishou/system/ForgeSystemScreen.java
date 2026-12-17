@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.newuniverse.nusmp.shishou.system.AuthorityRules;
 import com.newuniverse.nusmp.shishou.system.SystemCastRules;
 import com.newuniverse.nusmp.shishou.system.SystemEvolutionLines;
+import com.newuniverse.nusmp.shishou.system.SystemLibraryRules;
 import com.newuniverse.nusmp.shishou.system.SystemNet;
 import com.newuniverse.nusmp.shishou.system.SystemRules;
 import com.newuniverse.nusmp.shishou.system.SystemSkillCatalogue;
@@ -172,7 +173,7 @@ public class ForgeSystemScreen extends SystemScreen {
         RenderSystem.enableBlend();
         RenderSystem.defaultBlendFunc();
         g.setColor(1f, 1f, 1f, open);
-        g.blit(booting ? PANEL[PAGE_LOG] : (page == PAGE_EVOLVE && SystemLook.evolveLines()) ? FRAME : PANEL[page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
+        g.blit(booting ? PANEL[PAGE_LOG] : ((page == PAGE_EVOLVE && SystemLook.evolveLines()) || (page == PAGE_LIBRARY && SystemLook.books() && openBook >= 0)) ? FRAME : PANEL[page], x0, y0, DW, DH, 0, 0, PW, PH, PW, PH);
         g.setColor(1f, 1f, 1f, 1f);
         if (booting) {
             boot(g, tt);
@@ -429,6 +430,117 @@ public class ForgeSystemScreen extends SystemScreen {
         return true;
     }
 
+    // ---------------------------------------------------------------- the Library as a bookshelf (lane shinso-ui)
+    private int openBook = -1, hoverBook = -1;
+    private float bookOpenAt;
+    private static final double[] SHELF_Y = {187, 270, 352, 432};                 // the white shelf lines of the picture, measured
+
+    /** Panel-space left edge and top of book i on its shelf: two books per shelf, nudged in alternate rows so the shelf does not read as a grid. */
+    private static double bookX(int i) { int k = i / 2, j = i % 2; return j == 0 ? 96 + 12 * (k % 2) : 262 - 12 * (k % 2); }
+    private static double bookTop(int i) { return SHELF_Y[i / 2] - 62; }
+
+    private int wrap(GuiGraphics g, String t, double px, double py, int widthPanel, int color, int maxLines, int lineH) {
+        int n = 0;
+        for (var l : font.split(Component.literal(t), Math.max(8, (int) (widthPanel * K)))) {
+            if (n >= maxLines) break;
+            g.drawString(font, l, sx(px), sy(py) + n * lineH, color, false);
+            n++;
+        }
+        return n;
+    }
+
+    /** The bookshelf: eight books stand out of the picture's shelves (a book lifts when hovered, a gem marks a book read through); the three cards on the right tell the desk, the hovered book and what the Library gives. Click a book to open it. */
+    private void libraryBooks(GuiGraphics g, int mx, int my) {
+        if (openBook >= 0) { openedBook(g, mx, my); return; }
+        hoverBook = -1;
+        for (int i = 0; i < SystemLibraryRules.BOOKS; i++) {
+            double px = bookX(i), py = bookTop(i);
+            boolean hot = mx >= sx(px) && mx < sx(px + 24) && my >= sy(py - 6) && my < sy(py + 62);
+            if (hot) hoverBook = i;
+            int n = SystemLibraryRules.learnedIn(v.libLearned(), i);
+            int rgb = SystemSkillCatalogue.COLOURS[1 + i % (SystemSkillCatalogue.COLOURS.length - 1)];
+            double lift = hot ? 7 : 0;
+            g.fill(sx(px + 1), sy(py - lift + 2), sx(px + 25), sy(py + 62 - lift + 2), argb(0x000000, 0.35f));           // the shadow on the shelf
+            g.fill(sx(px), sy(py - lift), sx(px + 24), sy(py + 62 - lift), argb(rgb, hot ? 0.95f : 0.72f));
+            g.renderOutline(sx(px), sy(py - lift), sx(px + 24) - sx(px), sy(py + 62 - lift) - sy(py - lift), argb(hot ? 0xFFFFFF : 0xEFE589, 0.9f));
+            g.fill(sx(px + 3), sy(py - lift + 9), sx(px + 21), sy(py - lift + 11), argb(0xEFE589, 0.85f));                  // two gold bands
+            g.fill(sx(px + 3), sy(py - lift + 50), sx(px + 21), sy(py - lift + 52), argb(0xEFE589, 0.85f));
+            String ch = SystemLibraryRules.book(i).tag().substring(0, 1);
+            g.drawString(font, ch, sx(px + 12) - font.width(ch) / 2, sy(py - lift + 28) - 4, 0xFF0A1230, false);
+            if (n >= SystemLibraryRules.SKILLS_PER_BOOK) fillCircle(g, sx(px + 12), sy(py - lift - 4), sw(4), argb(0x78DCF5, 0.95f));
+            else if (n > 0) fillCircle(g, sx(px + 12), sy(py - lift - 4), sw(3), argb(0xEFE589, 0.95f));
+        }
+        long m = v.libLearned();
+        String[] title = {"Reading desk", hoverBook >= 0 ? SystemLibraryRules.book(hoverBook).title() : "The shelf", "What it gives"};
+        String[] sub = {v.libCool() > 0 ? "resting " + v.libCool() + " s" : "free  -  " + SystemLibraryRules.STUDY_COST + " points a try",
+                hoverBook >= 0 ? SystemLibraryRules.learnedIn(m, hoverBook) + " / " + SystemLibraryRules.SKILLS_PER_BOOK + " read  -  click to open" : "Click a book to open it",
+                SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " skills  -  " + (100 - (int) Math.round(SystemLibraryRules.restFactor(m) * 100)) + "% rests, " + (100 - (int) Math.round(SystemLibraryRules.discounted(100, m))) + "% cost"};
+        String[] tg = {"DSK", hoverBook >= 0 ? SystemLibraryRules.book(hoverBook).tag() : "LIB", "SKL"};
+        int[] ys = {168, 281, 394};
+        for (int i = 0; i < 3; i++) {
+            small(g, tg[i], 421, ys[i], i == 0 && v.libCool() > 0 ? GREY : CYAN, 2f, 110);
+            text(g, title[i], 498, ys[i] - 10, WHITE, false, 220);
+            text(g, sub[i], 498, ys[i] + 10, 0xFFA8F0D0, false, 220);
+        }
+        if (hoverBook >= 0) { hoverCast = 0; tip[0] = SystemLibraryRules.book(hoverBook).title(); tip[1] = SystemLibraryRules.book(hoverBook).a().name() + " and " + SystemLibraryRules.book(hoverBook).b().name(); }
+    }
+
+    /** The open book: two pages unfold from the spine; the left page has the cover tag, the title and the lore, the right page the two skills the book can teach, the Study button and the Close button. */
+    private void openedBook(GuiGraphics g, int mx, int my) {
+        SystemLibraryRules.Book b = SystemLibraryRules.book(openBook);
+        if (b == null) { openBook = -1; return; }
+        float e = Math.min(1f, (t() - bookOpenAt) / 12f);
+        float ease = 1f - (1f - e) * (1f - e) * (1f - e);
+        int rgb = SystemSkillCatalogue.COLOURS[1 + openBook % (SystemSkillCatalogue.COLOURS.length - 1)];
+        double half = 262 * ease;
+        g.fillGradient(sx(385 - half), sy(104), sx(385), sy(430), argb(0x13244E, 0.97f), argb(0x08122C, 0.97f));
+        g.fillGradient(sx(385), sy(104), sx(385 + half), sy(430), argb(0x13244E, 0.97f), argb(0x08122C, 0.97f));
+        g.renderOutline(sx(385 - half), sy(104), sx(385 + half) - sx(385 - half), sy(430) - sy(104), argb(0xEFE589, 0.85f));
+        g.fill(sx(384), sy(104), sx(386), sy(430), argb(0xEFE589, 0.7f));                                              // the spine
+        for (int k = 0; k < 4; k++) g.fill(sx(385 - half) + 2, sy(112 + k * 3), sx(385 - 6), sy(113 + k * 3), argb(rgb, 0.10f * (4 - k)));     // the page edges
+        if (ease < 0.9f) return;                                                                                     // the text appears once the pages are open
+        fillCircle(g, sx(200), sy(180), sw(46), argb(rgb, 0.40f));
+        g.renderOutline(sx(154), sy(134), sx(246) - sx(154), sy(226) - sy(134), argb(rgb, 0.0f));
+        small(g, b.tag(), 200, 180, WHITE, 2.4f, 90);
+        wrap(g, b.title(), 130, 244, 230, GOLD, 2, 10);
+        wrap(g, b.lore(), 130, 282, 236, 0xFFB8D4F0, 9, 10);
+        text(g, "Read " + SystemLibraryRules.learnedIn(v.libLearned(), openBook) + " of " + SystemLibraryRules.SKILLS_PER_BOOK, 130, 408, CYAN, false, 230);
+        for (int i = 0; i < SystemLibraryRules.SKILLS_PER_BOOK; i++) {
+            SystemLibraryRules.Skill sk = b.skill(i);
+            boolean got = SystemLibraryRules.learned(v.libLearned(), openBook, i);
+            double top = 124 + i * 84;
+            g.fill(sx(412), sy(top), sx(646), sy(top + 74), got ? argb(0x1E8CA8, 0.45f) : argb(0x0A1230, 0.6f));
+            g.renderOutline(sx(412), sy(top), sx(646) - sx(412), sy(top + 74) - sy(top), argb(got ? 0x78DCF5 : 0x5A6A90, got ? 0.9f : 0.5f));
+            text(g, sk.name(), 424, top + 16, got ? WHITE : GREY, false, 210);
+            wrap(g, sk.text(), 424, top + 28, 214, got ? 0xFFA8F0D0 : 0xFF7F8FB0, 2, 10);
+            text(g, got ? "learned" : "not yet read", 424, top + 62, got ? CYAN : GREY, false, 210);
+        }
+        String why = SystemLibraryRules.refusal(openBook, v.libLearned(), v.points(), v.libCool() > 0 ? 1L : 1L, v.libCool() > 0 ? 1L + v.libCool() * 20L : 0L);
+        boolean ready = why == null;
+        boolean hotStudy = mx >= sx(430) && mx < sx(630) && my >= sy(300) && my < sy(334);
+        g.fill(sx(430), sy(300), sx(630), sy(334), ready ? argb(0xEFE589, hotStudy ? 0.5f : 0.25f) : argb(0x0E1838, 0.7f));
+        g.renderOutline(sx(430), sy(300), sx(630) - sx(430), sy(334) - sy(300), argb(ready ? 0xEFE589 : 0x5A6A90, ready ? 0.95f : 0.55f));
+        centred(g, ready ? "STUDY  -  " + SystemLibraryRules.STUDY_COST + " points" : "STUDY", 530, 317, ready ? WHITE : GREY, 190);
+        String note = ready ? (v.libFails() >= SystemLibraryRules.PITY ? "The next try is certain." : "A try teaches half the time.") : why.replace("《", "").replace("》", "");
+        wrap(g, note, 430, 342, 200, ready ? 0xFFFFE9A8 : 0xFF9FB8D8, 2, 10);
+        boolean hotClose = mx >= sx(430) && mx < sx(630) && my >= sy(380) && my < sy(412);
+        g.fill(sx(430), sy(380), sx(630), sy(412), argb(0x0E1838, hotClose ? 0.95f : 0.75f));
+        g.renderOutline(sx(430), sy(380), sx(630) - sx(430), sy(412) - sy(380), argb(0xEFE589, hotClose ? 0.9f : 0.5f));
+        centred(g, "Close the book", 530, 396, hotClose ? WHITE : 0xFF9FB8D8, 190);
+    }
+
+    private boolean clickLibrary(double mx, double my) {
+        if (openBook < 0) {
+            if (hoverBook < 0) return false;
+            openBook = hoverBook;
+            bookOpenAt = t();
+            return true;
+        }
+        if (mx >= sx(430) && mx < sx(630) && my >= sy(300) && my < sy(334)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_STUDY, openBook)); return true; }
+        if ((mx >= sx(430) && mx < sx(630) && my >= sy(380) && my < sy(412)) || mx < sx(123) || mx > sx(647)) { openBook = -1; return true; }
+        return true;
+    }
+
     private void evolve(GuiGraphics g, int mx, int my) {
         for (int i = 0; i < TREE.length; i++) {
             SystemRules.Node n = TREE[i];
@@ -478,6 +590,7 @@ public class ForgeSystemScreen extends SystemScreen {
     }
 
     private void library(GuiGraphics g, int mx, int my) {
+        if (SystemLook.books()) { libraryBooks(g, mx, my); return; }
         SystemRules.Node[] ns = SystemRules.Node.values();
         int tree = 0, treeAll = 0, sword = 0, swordAll = 0;
         SystemRules.Node next = null;
@@ -675,6 +788,7 @@ public class ForgeSystemScreen extends SystemScreen {
         int[] tp = tabPages();
         int n = tp.length, w = DW / n, ty = y0 + DH + 2;
         if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(tp[i]); return true; } }
+        if (page == PAGE_LIBRARY && SystemLook.books()) return clickLibrary(mx, my);
         if (page == PAGE_EVOLVE && SystemLook.evolveLines()) return clickLine();
         if (page == PAGE_SKILLS && SystemLook.merged()) return clickSkill();
         if ((page == PAGE_EVOLVE || page == PAGE_SKILLS || page == PAGE_SWORD) && hoverNode >= 0) {
@@ -696,6 +810,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private void go(int i) {
         i = mapPage(i);
+        if (i != PAGE_LIBRARY) openBook = -1;
         page = i;
         scroll = 0;
         if (i != PAGE_CASTS) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_REFRESH, i));      // the Casts page needs no data from the server
@@ -713,6 +828,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     @Override
     public boolean keyPressed(int key, int scan, int mods) {
+        if (key == 256 && page == PAGE_LIBRARY && SystemLook.books() && openBook >= 0) { openBook = -1; return true; }         // Escape closes the open book first
         if ((page == PAGE_LOG || page == PAGE_STATS) && (key == 264 || key == 265)) { scroll += key == 264 ? 1 : -1; return true; }
         return super.keyPressed(key, scan, mods);
     }

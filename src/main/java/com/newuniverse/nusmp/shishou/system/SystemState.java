@@ -25,6 +25,8 @@ public final class SystemState {
     private double durability = SystemRules.DURABILITY_MAX;
     private final java.util.LinkedHashMap<String, Long> kinds = new java.util.LinkedHashMap<>(16, 0.75f, true);   // 7.x: per kind of creature, the kill tracker ({@link EvolutionRules}); at most MAX_TYPES kinds
     private long pointHundredths;                                                                                  // 7.x: the carried hundredths of an Evolution point
+    private long libLearned, libReadyAt;                                   // lane shinso-ui: the Library (learned skills mask, game time the desk is free again)
+    private int libFails;                                                       // failed study tries in a row (the pity counter)
     private long castOff;                                                  // 7.x: "she may use this cast on her own" switches, bit = cast ordinal, set = off
     private long wielderSeen;                                                // 7.x world event: game time the wielder was last online (0 = never)
     private boolean worldEventDone;                                           // 7.x: the 7-day event has spawned him
@@ -34,6 +36,14 @@ public final class SystemState {
     private boolean authLocked;
     private final ArrayDeque<String> log = new ArrayDeque<>();
 
+    public long libLearned() { return libLearned; }
+    public long libReadyAt() { return libReadyAt; }
+    public int libFails() { return libFails; }
+    public void libLearn(int book, int skill) { if (book >= 0 && book < SystemLibraryRules.BOOKS && skill >= 0 && skill < SystemLibraryRules.SKILLS_PER_BOOK) libLearned |= SystemLibraryRules.bit(book, skill); libFails = 0; }
+    public void libFail() { libFails = Math.min(SystemLibraryRules.PITY, libFails + 1); }
+    public void libRest(long until) { libReadyAt = Math.max(0L, until); }
+    /** Admin (rule 21): set or clear the Library state. */
+    public void adminLibrary(long learnedMask, long readyAt, int fails) { libLearned = Math.max(0L, learnedMask) & ((1L << (SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK)) - 1L); libReadyAt = Math.max(0L, readyAt); libFails = Math.max(0, Math.min(SystemLibraryRules.PITY, fails)); }
     public long stone() { return stone; }
     public int rank() { return rank; }
     public int points() { return points; }
@@ -138,6 +148,8 @@ public final class SystemState {
     }
 
     public void givePoints(int p) { points += Math.max(0, p); }
+    /** Lane shinso-ui: spends points (the Library); false and nothing taken when there are not enough. */
+    public boolean spendPoints(int n) { if (n < 0 || points < n) return false; points -= n; return true; }
     public void setStage(int s) { stage = Math.max(STAGE_NONE, Math.min(STAGE_GOD, s)); }
     public void countEcho() { echoes++; }
     /** A kill of a creature kind worth {@code baseH} hundredths at first: returns the whole points now earned (the rest is carried). */
@@ -236,6 +248,7 @@ public final class SystemState {
         m.put("relReady", releaseReadyAt); m.put("authUntil", authUntil); m.put("authDay", authDayStart); m.put("echoes", (long) echoes);
         m.put("wSeen", wielderSeen); m.put("cOff", castOff); m.put("ptH", pointHundredths); for (var e : kinds.entrySet()) m.put("k:" + e.getKey(), e.getValue()); m.put("evDone", worldEventDone ? 1L : 0L);
         m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
+        m.put("libL", libLearned); m.put("libR", libReadyAt); m.put("libP", (long) libFails);
         return m;
     }
 
@@ -262,6 +275,9 @@ public final class SystemState {
         s.pointHundredths = Math.max(0L, Math.min(99L, m.getOrDefault("ptH", 0L)));
         for (var e : m.entrySet()) if (e.getKey().startsWith("k:") && s.kinds.size() < EvolutionRules.MAX_TYPES && e.getValue() != null && e.getValue() > 0L) s.kinds.put(e.getKey().substring(2), e.getValue());
         s.worldEventDone = m.getOrDefault("evDone", 0L) != 0L;
+        s.libLearned = Math.max(0L, m.getOrDefault("libL", 0L)) & ((1L << (SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK)) - 1L);
+        s.libReadyAt = Math.max(0L, m.getOrDefault("libR", 0L));
+        s.libFails = (int) Math.max(0L, Math.min((long) SystemLibraryRules.PITY, m.getOrDefault("libP", 0L)));
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

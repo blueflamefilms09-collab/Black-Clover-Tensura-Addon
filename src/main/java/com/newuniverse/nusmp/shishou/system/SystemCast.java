@@ -56,7 +56,8 @@ final class SystemCast {
         if (!free && !SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return false; }
         long[] rest = READY.computeIfAbsent(p.getUUID(), k -> new long[SystemCastRules.Cast.values().length]);
         if (now < rest[c.ordinal()]) { if (!free) say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return false; }
-        if (!free && (s.authorityLocked(now) || s.authorityValue(now) < c.cost)) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + c.cost + ").》", ChatFormatting.GRAY); return false; }
+        long price = SystemLibraryRules.discounted(c.cost, s.libLearned());                                    // lane shinso-ui: the Library's Honed Return etc.
+        if (!free && (s.authorityLocked(now) || s.authorityValue(now) < price)) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + price + ").》", ChatFormatting.GRAY); return false; }
         boolean did = switch (c) {
             case INFERNO_BURST -> burst(p, sl, c);
             case CONVERGENCE -> convergence(p, sl, c);
@@ -74,9 +75,9 @@ final class SystemCast {
             case HIGH_SPEED_THOUGHT -> highSpeed(p, sl, c, now);
         };
         if (!did) return false;
-        if (!free) s.spendAuthority(now, c.cost);
+        if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
-        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought) / (free ? 3 : 1);
+        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned())) / (free ? 3 : 1);
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
         say(p, "《" + c.english + ".》", ChatFormatting.WHITE);

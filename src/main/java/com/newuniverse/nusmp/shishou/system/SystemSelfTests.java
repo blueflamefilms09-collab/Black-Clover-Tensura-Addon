@@ -49,6 +49,10 @@ public final class SystemSelfTests {
         if (SystemCastRules.Cast.values().length >= SystemCastRules.SW_BASE) return Result.fail("the casts reach the behaviour-switch bits");
         if (SystemSkillCatalogue.all().size() < SystemSkillCatalogue.SLOTS) return Result.fail("the merged Sword skills window has empty slots");
         for (SystemRules.Node n : SystemRules.Node.values()) if (n.ordinal() < SystemRules.Node.SWORD_SENSORY.ordinal() && java.util.Arrays.stream(SystemCastRules.Cast.values()).noneMatch(c -> c.node == n)) return Result.fail("the System skill " + n.english + " has no cast");
+        if (SystemLibraryRules.discounted(100L, -1L) < 100L - SystemLibraryRules.MAX_COST_CUT || SystemLibraryRules.boostedGain(100L, -1L) > 100L + SystemLibraryRules.MAX_AUTH_BOOST) return Result.fail("the Library gifts pass their ceilings");
+        SystemState lib = new SystemState();
+        lib.libLearn(1, 0);
+        if (!SystemLibraryRules.learned(SystemState.fromMap(lib.toMap(), null).libLearned(), 1, 0)) return Result.fail("the Library state does not round-trip");
         return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save, release and mastery-gate rules hold; every System skill has a cast and the Sword skills window is full");
     }
 }
