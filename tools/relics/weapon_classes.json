@@ -758,6 +758,12 @@
     "wavecaller_staff": {
       "class": "staff"
     },
+    "dark_master_staff": {
+      "class": "staff"
+    },
+    "nameless_sceptre": {
+      "class": "staff"
+    },
     "waning_moonblade": {
       "class": "shortsword"
     },
@@ -784,6 +790,36 @@
     },
     "brokenbond": {
       "class": "whip"
+    },
+    "cairnbreaker_maul": {
+      "class": "hammer"
+    },
+    "monolith_shield": {
+      "class": "shield"
+    },
+    "cantors_cinderstaff": {
+      "class": "staff"
+    },
+    "zephyrs_sigh": {
+      "class": "spear"
+    },
+    "aurora_tonic_tray": {
+      "class": "club"
+    },
+    "aurora_lantern": {
+      "class": "handitem"
+    },
+    "nightfalls_reach": {
+      "class": "bow"
+    },
+    "seraph_wing_halberd": {
+      "class": "glaive"
+    },
+    "timekeepers_bulwark": {
+      "class": "shield"
+    },
+    "sunbrand": {
+      "class": "longsword"
     },
     "wisp_staff": {
       "class": "staff"

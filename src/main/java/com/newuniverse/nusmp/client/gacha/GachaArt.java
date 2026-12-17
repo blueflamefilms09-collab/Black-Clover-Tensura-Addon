@@ -33,8 +33,8 @@ public final class GachaArt {
 
     /** The face of a card, or the shared back when the card has no art. */
     public static ResourceLocation face(String cardId) {
-        String k = KEY.get(cardId);
-        if (k == null) return BACK;
+        String k = KEY.getOrDefault(cardId, cardId);                         // 6.51.0: the 30 newer cards carry their own id as the art key (tools/gacha_card_faces.py)
+        if (cardId == null) return BACK;
         return FACE.computeIfAbsent(k, x -> ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/gacha/" + x + ".png"));
     }
 

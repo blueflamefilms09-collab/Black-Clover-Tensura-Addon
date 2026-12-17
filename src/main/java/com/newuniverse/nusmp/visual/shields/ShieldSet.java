@@ -19,10 +19,10 @@ public final class ShieldSet {
     /** The item ids (registry paths under anime_multiverse:), in the order the previews and the doc list them. */
     public static final List<String> IDS = List.of(
             "magebane_shield", "legendary_shield", "aegis_of_the_abyss", "celestial_support", "heros_shield", "thunder_shield", "calamity_wave_aegis",
-            "hylian_hero_shield");
+            "hylian_hero_shield", "bastion_aegis", "monolith_shield", "timekeepers_bulwark");
 
     /** Ids the class table (assets/anime_multiverse/weapon_classes.json) files under "shield" that are not held-up shields. */
-    public static final Set<String> CLASS_ONLY = Set.of("vassal_mirror", "black_sword_greed_shield", "bastion_aegis");      // ART-2 phase 4: bastion_aegis is a vanilla ShieldItem (blocks server side) outside the relic shield look
+    public static final Set<String> CLASS_ONLY = Set.of("vassal_mirror", "black_sword_greed_shield");
 
     /** The suffixes of the extra meshes of one shield (a curse form, the level-of-detail mesh, an orbiting piece of an upgraded mesh). */
     private static final String[] MESH_SUFFIXES = {"_curse", "_lod", "_orbit"};

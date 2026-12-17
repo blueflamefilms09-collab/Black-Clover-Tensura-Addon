@@ -31,7 +31,7 @@ class AdvancementDataTest {
 
     /** The folders the generator owns; convergence/ holds the older hidden advancements and is only checked for parsing. */
     private static final Set<String> OWNED = Set.of("tab", "start", "magic", "spells", "arcs", "bosses", "relics", "weapons", "dungeon",
-            "spirits", "squads", "world", "challenges", "future", "arc");
+            "spirits", "squads", "world", "challenges", "future", "arc", "followers");
 
     private static final Set<String> VANILLA_TRIGGERS = Set.of("minecraft:tick", "minecraft:impossible", "minecraft:inventory_changed",
             "minecraft:player_killed_entity", "minecraft:changed_dimension", "minecraft:location", "minecraft:consume_item",
@@ -41,7 +41,7 @@ class AdvancementDataTest {
     /** The event keys of the contract (docs/quests.md, the "event key" table). A key used in an advancement must be in this set. */
     private static final Set<String> EVENT_KEYS = Set.of(
             "grimoire.received", "grimoire.kingdom", "grimoire.opened", "ceremony.completed", "spell.cast", "spell.cast.signature", "spell.distinct",
-            "page.unlocked", "mastery.max", "wizard.questionnaire", "relic.obtained", "relic.equipped", "relic.grade",
+            "gacha.summon", "gacha.trust", "follower.gift", "follower.sworn", "page.unlocked", "mastery.max", "wizard.questionnaire", "relic.obtained", "relic.equipped", "relic.grade",
             "relic.forged", "relic.socketed", "relic.tier", "relic.djinn_bound", "relic.unique_ledger",
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
             "dungeon.floor_boss", "arena.entered", "arena.hourglass_used", "arena.victory", "boss.defeated", "boss.phase",

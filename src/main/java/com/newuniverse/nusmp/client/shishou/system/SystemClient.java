@@ -19,6 +19,8 @@ public final class SystemClient {
         modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.newuniverse.nusmp.shishou.linked.LinkedEntities.LICH.get(), LichRenderer::new));
         modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.newuniverse.nusmp.shishou.system.SystemLadyEntities.SYSTEM_LADY.get(), SystemLadyRenderer::new));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "shishou_system_scene"), SystemScene::render));
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "shishou_system_hud"), SystemHud::render));
+        SystemNet.clientHud = SystemHud::onHud;
         SystemNet.clientView = SystemClient::onView;
         SystemNet.clientCutscene = SystemScene::onBeat;
     }

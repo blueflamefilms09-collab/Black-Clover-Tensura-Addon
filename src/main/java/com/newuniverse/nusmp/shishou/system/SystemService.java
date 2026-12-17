@@ -137,7 +137,7 @@ public final class SystemService {
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
                 (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
                 shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
-                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of()));
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -160,6 +160,17 @@ public final class SystemService {
                 }
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
+            }
+            case SystemNet.KIND_TOGGLE -> {                                                                            // 7.x: the Casts page switch "she may use this on her own"
+                if (arg >= 100) {                                                                                      // 100 + n: the behaviour switches (chatter, Top Priority, Forecast)
+                    if (arg - 100 >= SystemCastRules.SW_COUNT) return;
+                    s.setCastOff(SystemCastRules.toggleSwitch(s.castOff(), arg - 100));
+                } else {
+                    if (SystemCastRules.Cast.byIndex(arg) == null) return;
+                    s.setCastOff(SystemCastRules.toggleAuto(s.castOff(), arg));
+                }
+                dirty(server);
+                sendView(p, false, 0);
             }
             case SystemNet.KIND_CONSOLIDATE -> SystemConsolidate.propose(p);                                          // 7.x: the Consolidation page asks her to look through the wielder's skills
             case SystemNet.KIND_SCRAP -> {
@@ -422,7 +433,17 @@ public final class SystemService {
     public static void playerTick(ServerPlayer p) {
         if (!ShishouData.bound() || (p.tickCount + p.getId()) % 100 != 0) return;
         syncSkills(p);
-        if (wielder(p)) chatter(p);
+        if (wielder(p)) { chatter(p); sendHud(p); }
+    }
+
+    /** The on-screen bar's numbers: one small packet to the wielder every 100 ticks. */
+    public static void sendHud(ServerPlayer p) {
+        MinecraftServer server = p.getServer();
+        if (server == null || !ShishouData.bound()) return;
+        SystemState s = st(server);
+        long now = p.level().getGameTime();
+        SystemNet.send(p, new SystemNet.Hud(s.stage(), s.rank(), (int) s.authorityValue(now), s.authorityLocked(now), Math.min(100, shinsoPercent(p)),
+                SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now))));
     }
 
     /** Every 100 ticks for the wielder: she notices a new skill, low health, and greets on the first check after login. One pass over the skill list (the player's own, small). */

@@ -35,7 +35,7 @@ public final class LadyPassives {
         if (s.stage() < SystemState.STAGE_LADY) return;
         long now = sl.getGameTime();
         float dmg = e.getAmount();
-        if (dmg >= p.getHealth() && now >= TOP_READY.getOrDefault(p.getUUID(), 0L) && !s.authorityLocked(now) && s.spendAuthority(now, TOP_PRIORITY_COST)) {       // Top Priority: Protect the Wielder
+        if (dmg >= p.getHealth() && !SystemCastRules.switchOff(s.castOff(), SystemCastRules.SW_TOP_PRIORITY) && now >= TOP_READY.getOrDefault(p.getUUID(), 0L) && !s.authorityLocked(now) && s.spendAuthority(now, TOP_PRIORITY_COST)) {       // Top Priority: Protect the Wielder
             TOP_READY.put(p.getUUID(), now + TOP_PRIORITY_REST);
             e.setCanceled(true);
             p.setHealth(Math.max(p.getHealth(), p.getMaxHealth() * 0.5f));
@@ -45,7 +45,7 @@ public final class LadyPassives {
             SystemData.get(p.getServer()).touch();
             return;
         }
-        if (e.getSource().getEntity() != null && dmg > 0f && p.getRandom().nextFloat() < FORECAST_CHANCE && !s.authorityLocked(now) && s.spendAuthority(now, FORECAST_COST)) {   // Forecast
+        if (e.getSource().getEntity() != null && dmg > 0f && !SystemCastRules.switchOff(s.castOff(), SystemCastRules.SW_FORECAST) && p.getRandom().nextFloat() < FORECAST_CHANCE && !s.authorityLocked(now) && s.spendAuthority(now, FORECAST_COST)) {   // Forecast
             e.setCanceled(true);
             p.displayClientMessage(Component.literal("《Predicted.》").withStyle(ChatFormatting.WHITE), true);
         }

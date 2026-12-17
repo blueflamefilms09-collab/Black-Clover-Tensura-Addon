@@ -219,6 +219,17 @@ OTHER = {
     "boss.kakashi.sabre": ("light", "glint star4 spark mote_soft", "E8F6FF"),
     "boss.kakashi.fire": ("fire", "ember flame_tongue spark soot_puff", "FF7A2E"),
     "boss.kakashi.thunder_god": ("light", "star4 glint spark mote_soft", "FFE27A"),
+    # Nameless, King of the Dead (the Lich, docs/owner/handoff/nameless.md): one theme per move family; white-violet fists, magenta chains, black-red fire, violet venom, grey gravity dust, white rune circles
+    "boss.nameless.fist": ("battle", "glint spark ash_flake mote_soft", "F2E8FF"),
+    "boss.nameless.chain": ("light", "electric_orb rune_bolt spark smoke_wisp", "D61CFF"),
+    "boss.nameless.hell": ("fire", "ember flame_tongue spark soot_puff", "D61C3A"),
+    "boss.nameless.venom": ("water", "droplet bubble smoke_wisp mote_soft", "7A3AD0"),
+    "boss.nameless.gravity": ("earth", "earth_chip sand_grain shard_crystal ash_flake", "5A4A7A"),
+    "boss.nameless.undead": ("space", "rune_eye glint star4 mote_soft", "EEEEFF"),
+    "boss.nameless.terror": ("space", "void_speck nebula_puff rune_eye mana_mote", "A010FF"),
+    "boss.nameless.space": ("space", "void_speck nebula_puff rune_eye mana_mote", "6A2AFF"),
+    "boss.nameless.grudge": ("light", "mana_mote glint star4 mote_soft", "FF3AFF"),
+    "boss.nameless.lock": ("light", "glint star4 spark mote_soft", "9A9DA4"),
     # dungeon
     "dungeon": ("space", "mote mana_mote glint mote_soft", "B8C8FF"),
     "dungeon.gate": ("space", "rune_key mana_mote glint mote_soft", "9F8FFF"),

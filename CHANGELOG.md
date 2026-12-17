@@ -1,5 +1,99 @@
 # Changelog
 
+## 6.55.0: Ten NPC weapons wired (art lane 1)
+
+- NEW (10 weapons, all from the NPC art lane): Cairnbreaker Maul, Monolith Shield (Stonehide); Cantor's Cinderstaff (Cinder Sage); Zephyr's Sigh spear (Gale Lancer); Aurora Tonic Tray, Aurora Lantern (Aurora Maid); Nightfall's Reach bow (Void Fletcher); Seraph Wing Halberd (War Doll); Timekeeper's Bulwark shield (Clockwork); Sunbrand longsword (Dawnbreaker). Each has a 3D mesh, glow texture, icon, Tensura engravings, grade, weapon class, Better Combat file (not for the two shields, which use the vanilla shield path) and lang entries. Shields get strap trim and blocking models; the bow gets the vanilla bow display and RELIC size.
+- ADMIN: creative tab and `/give anime_multiverse:<id>`.
+- KEPT: everything else; old items, meshes and bows untouched.
+- COST: one mesh per held weapon, no new tick work, no packets.
+- TESTS: weapon attributes, bow display/size, shield classes/frame/models/straps, weapon sizes, grip table, weapon classes pass locally; CI runs the rest.
+- CAVEATS: not seen in a game; NPC armours are not wired yet; lantern and tray size/grip are untested in hand; no advancements for these weapons yet.
+
+## 6.54.0: Lane SYSTEM merged (Shinso System HUD, boot screen, Casts switches)
+
+- NEW (lane SYSTEM, 50 commits): System HUD bar (Authority in the Forge frame, tiny wielder-only packet every 5 s), boot lines on the Forge System window, crisp Skills / Evolve / Sword / Casts pages with a detail strip, Library and Log pages with real content, Casts switches that save (server state, packet kind TOGGLE; admin `/multiverse shishou system auto <cast> on|off` and `switch`).
+- REPLACED: `ForgeSystemScreen` is now the lane's version (it contains the boot screen, fit scaling and the Casts switches). My 6.46.0 version of it (dynamic-size frame) is kept as `docs/owner/ForgeSystemScreen_6.46.0.java.txt`, and `textures/gui/system/panel/frame.png` stays. KEPT: the old `SystemScreen` fallback and every other file. `FlatPropsConfig` keeps both sides' client switches.
+- COST: one tiny packet per wielder every 5 s; the screens draw only while open.
+- TESTS: SystemCastRulesTest and GuiMoveRegistryTest pass locally; the rest runs in CI (the lane had not run the full unit tests).
+- CAVEATS: not seen in a game; merged without compiling the screen, CI is the first compile.
+
+## 6.53.2: Repository front page and docs map
+
+- NEW: a short, designed `README.md` (banner, badges, what is in it, install, build, where things are), `CONTRIBUTING.md`, `docs/INDEX.md` (map of the docs folder).
+- REPLACED: the root README is now the short front page. KEPT: the whole old README, word for word, as `docs/README_full.md`. Nothing else moved or deleted.
+- CAVEATS: docs only, no code change. GitHub repo description and topics could not be set from this session (settings writes are blocked); suggested topics: minecraft-mod, neoforge, tensura, black-clover, anime, geckolib.
+
+## 6.53.1: Gacha weapons fitted to the size, bow and shield rules (fix)
+
+- FIXED: 6.53.0 failed 11 tests for the new Gacha weapons. veilbow now holds like vanilla's bow and has a BowSize tier; bastion_aegis joins the shield generator (blocking model, vanilla shield display), sits upright (place angle 90) and has its own trim colour; rimefang_dagger got its thickened `weapon_meshes_sz` copy; grip golden refreshed. `ShieldClassesTest` allows the one non-relic shield.
+- KEPT: everything else; no other weapon touched. COST: none at runtime.
+- CAVEATS: not seen in a game.
+
+## 6.53.0: Lane ART-2 phase 4: seven Gacha follower weapons
+
+- NEW (lane ART-2, all Blender-made, rule 14): emberwake_staff, rimefang_dagger, starless_orrery, sanguine_regalia, brokenbond (whip class), veilbow (bow), bastion_aegis (shield, in `ShieldSet.IDS`); each with mesh, skin, glow, icon, model json, lang, WeaponGrades, weapon_classes, engravings (rule 6), Better Combat files (rule 13); creative tab; followers hold them. Admin: creative tab and `/give`.
+- KEPT: everything else. Merge: NUItems conflict resolved by keeping both sides (Nameless items and the seven new ones).
+- COST: one mesh per held weapon, no new entities, packets or ticks.
+- CAVEATS: the lane did not run the JUnit sweep; this release's CI is the first. Not seen in a game; moonblade items may not be in `WeaponRenderer.WEAPONS`. ART-1's ten NPC weapon items are staged on `claude/lane-art-1` and not yet registered.
+
+## 6.52.1: PNG recompression made safe (fix)
+
+- FIXED: 6.51.3 / 6.52.0 failed three asset tests (SpiritDiveMerge, ExSingularity, WindMc) because oxipng changed colour type and the RGB under transparent pixels. All PNGs except the card faces are restored and recompressed again with colour type, bit depth, palette and alpha handling left alone (`tools/png_recompress.py`), so pixels AND format stay identical.
+- COST: none at runtime; smaller jar only (about 14 MB lossless). KEPT: the quantised card faces.
+- CAVEATS: the jar may still be above the 450 MB cap; next lossless steps are mesh packing and ogg re-encode.
+
+## 6.52.0: Lanes merged: Nameless / Jean du Vix and follower body parts
+
+- NEW (lane NAMELESS): Jean du Vix NPC with his armour and quest, Nameless the Lich boss on a per-group Floating Island, Hollow Sovereign's Sceptre, `dark_master_staff` (Blender), `/multiverse nameless` admin command, self-tests `nameless.boss`, `nameless.loot`, `nameless.npc`.
+- NEW (lane ART-2): follower body parts (`GachaBodyParts`, `gacha_parts/*.geo.json`), client switches `visual.gachaNpcSkins` / `visual.gachaNpcArmour`.
+- NEW (advancements, rule 24): Bosses tab "King of the Dead" (defeat Nameless) and "The Hollow Sovereign's Sceptre" (pick it up).
+- REPLACED: `tools/npc_skin_kit/skin_kit.py` is now the guide's newer copy. KEPT: everything else; player-look tables gain `looks_nameless.json`.
+- COST: no new per-tick work from the merge itself; Nameless costs are in `docs/owner/handoff/nameless.md`.
+- TESTS: AdvancementDataTest, AdvancementLayoutTest pass locally; the rest runs in CI.
+- CAVEATS: not seen in a game; lanes SYSTEM and KIT-A are not merged yet; jar size to be checked against the 450 MB cap.
+
+## 6.51.3: size cut (rule 16): the jar was 493 MB, cap 450 MB
+
+REPLACED (lossless): 4,600 PNGs recompressed with oxipng (`tools/png_recompress.py`; pixels identical, checked on 300 random files; the Time Magic textures skipped, rule 3): about 25 MB. The 30 new card faces are now 256-colour PNGs (they are my own placeholder art, not yours): 52 MB -> 31 MB for the Gacha folder.
+KEPT: every asset, nothing removed. COST: none at run time.
+CAVEATS: the jar size after this is measured by CI; if it is still over 450 MB the next steps are in `docs/owner/size_audit.md` (mesh packing, ogg re-encode) and anything lossy waits for your yes.
+
+## 6.51.2: fixes for the 6.51.x build (two tests)
+
+FIXED: the follower advancements were one tab 63 rows tall (limit 32): the thirty newer cards now have their own tab "Unlimited Gacha: New Arrivals", and each KIT-B "Sworn to ..." sits under its "...'s Gift" (`followers/first_new` is the new tab root). The new Pool screen is registered as a fixed (non-HUD) GUI. Nothing else changed: this is the first 6.51.x build that is expected to pass the full test run, so it carries the whole Gacha rework (see 6.51.0 and 6.51.1).
+CAVEATS: not seen in a game.
+
+## 6.51.1: the KIT-B follower-gift advancements, merged into the one Gacha tab
+
+NEW (lane KIT-B, merged by hand): "A Follower's Gift" (first skill gift), "Sworn" (any follower at Sworn), and for the eight UR / SUR followers "<name>'s Gift" and "Sworn to <name>" (18 advancements). Events `follower.gift` and `follower.sworn` fire in `FollowerTrust.settle`. They sit in the single tab "Tensura: Unlimited Gacha" (KIT-B's own tab was dropped so there is one tab, not two; its first advancement became `followers/first_gift`).
+FIXED: 6.51.0 did not compile (a missing import in `GachaScreen`), so 6.51.1 is the first build that carries the whole Gacha rework. Also: `docs/owner/dimensions_guide.md`, how to reach each dimension and its boss (what was not found in code is marked).
+KEPT: everything in 6.51.0. COST: two event calls per gifted skill; nothing per tick. TESTS: `AdvancementDataTest` knows the two event keys.
+CAVEATS: not seen in a game.
+
+## 6.51.0: the Gacha rework (30 new cards, ability sheets, animated stars, a new item pool, a browse screen)
+
+NEW: 30 more Gacha followers (47 in all, appended after Fenrir; saved ids unchanged): 6 SR, 7 SSR, 6 SSSR, 6 UR, 5 SUR, all roles (Hearthguard Squire ... Grace of the First Dawn). Each has summon / fall lines, a right-click perk, rank-based stats and the always-on rank skills; they wear the shared rarity x role skins. Card faces are made by `tools/gacha_card_faces.py` (the rarity's gold frame, a role emblem, a name plate): a placeholder look until painted art exists.
+NEW: Collections: clicking a card (won or not) opens its ability sheet (stats, own skills with texts, rank skills, the perk); animated stars (the five-star row shimmers, no level number); the large card and the roll reveal no longer overlap the grid; a "Pool" button opens a screen that lists everything the Gacha can spin, by group, with tooltips.
+NEW: the item pool (`gacha/GachaPool`, `GachaPoolRules`): base Minecraft, base Tensura and the mod's own items, MOSTLY relics (70 per cent of the picks), Hero weapons and gems as extreme rares (about 0.3 per cent of draws, on par with an SUR card), passive Beast cores (6 per cent from the rare buckets up), Beast Wills extremely rare (about 0.01 per cent). Never: Jin's Devil Contract, Spirit Orbs, skills, Grimoires, Djinn (Magi) items.
+NEW: the 21 Hero weapons and the custom Magic Tool sword / spear / bow and the Wavecaller Staff can drop from the dungeon relic vault chest (6 per cent of chests).
+NEW (rule 24): 60 advancements for the 30 cards ("Called" and "Sworn" each).
+REPLACED: the Gacha's old "every item of the game" pool (the old code is gone from `GachaService`; the item rarity buckets are kept). KEPT: all 17 older cards, kits, stats, saves.
+TESTS: `GachaPoolRulesTest`, `GachaCardInfoTest`, `FollowerFlavourTest` (47 cards, Fenrir keeps slot 16); the `gacha` self-test builds the pool and checks that no banned item is in it.
+COST: the pool is built once (a registry pass, about 2000 items); each draw is one list pick; the ability sheet and the pool screen draw only what is visible; no new packets.
+CAVEATS: not seen in a game. The 30 new cards have no custom kit rows yet (they use their rank skills); the card art is procedural; "seals" was read as the Hero weapons and gems, "non-Jin Magi weapons" as the Hero weapons plus Magic Tool and the Wavecaller Staff: change them if you meant others. The creative tab by anime is next.
+
+## 6.50.0: the kit work (UR / SUR follower kits, 76 icons) and the follower advancements
+
+NEW (lane KIT-B, merged; details in `docs/owner/handoff/kit-b.md`): follower kits for the five ultra-rare / super-ultra-rare Gacha cards (Dawnbreaker Knight, Archmage of Embers, Winterfang, Sovereign of Hollow Stars, The Last Bulwark, Crimson Sovereign, Veil-Dancer Empress, Fenrir: extras, a unique and an ultimate each), ranks UR (x3.0) and SUR (x4.0), gifts for them at trust levels (the rest at Sworn), 76 skill icons (32 px and 64 px hd), a wiki chapter, design docs.
+NEW (rule 24): a tab "Tensura: Unlimited Gacha" with 35 advancements: calling each of the 17 followers ("Called: ...") and earning each one's full trust ("Sworn: ...", which hands over every skill it can gift), each with the follower's own line. Events `gacha.summon <card>` and `gacha.trust <card>:<level>` fired on the server when a follower is summoned and when its trust reaches a level.
+KEPT: all cards, kits, skills and icons; 6.49.x follower stats and always-on rank skills.
+TESTS: `AdvancementDataTest` knows the two event keys. COST: two event calls per summon / trust level-up; nothing per tick.
+CAVEATS: not seen in a game; the advancement generator deletes hand-made arc files, so the new files were added by running it and restoring those; the 55 kit skills themselves have no advancement of their own, only their follower cards.
+
+## 6.49.1: follower rank skills are always toggled on
+
+FIXED (owner): the Tensura resistance / nullification / regeneration skills a Gacha follower holds (6.49.0) are now switched on when it is summoned, like its kit passives. A skill that cannot be toggled stays as it is. COST: once per summon. CAVEATS: not seen in a game.
+
 ## 6.49.0: Gacha followers get Tensura-sized stats, resistances and their skills
 
 REPLACED (server setting `followerStatsV2`, default on; off = the old numbers): a follower's EP was the card level x 1000 clamped to half of YOUR EP and its health a slow logarithm (about 146 for a Void Fletcher). Now the EP is the full card level x 1000 (Wavecaller Adept 100,000; Void Fletcher 1,500,000, above Shizu and a Demon Lord; SUR cards 9,999,000), health is 50 x sqrt(1 + EP/1000) up to Minecraft's own cap of 1024 (Adept about 500, Void Fletcher and above 1024), damage 4 x sqrt(1 + EP/1000), armour 12/16/20/25/30, toughness 8..20 and knockback resistance 0.5..1.0 by rank (SR..SUR).

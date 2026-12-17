@@ -26,3 +26,10 @@ Same registry path as the lines above: `/skilltest grant <player> <id>` or `/ten
 - Archmage of Embers: `ember_phoenix_dart`, `ember_cinder_ward`, `ember_crown_flare`, `ember_phoenix_covenant`, `ember_rise_of_the_great_phoenix` (ultimate)
 - Winterfang: `winter_fang_rend`, `winter_hoarfrost_leap`, `winter_howl_of_the_white`, `winter_pack_alpha`, `winter_fimbulwinter_maw` (ultimate)
 Gifts: first extra at Close, unique + second extra at Bonded, ultimate + third extra at Sworn. Self-test `skill.kit` already covers them (it walks the whole catalog).
+Super-ultra-rare cards (lane KIT-B; Extra / Unique / Ultimate, same commands):
+- Sovereign of Hollow Stars: `hollow_dead_star_bolt`, `hollow_constellation_snare`, `hollow_orbit_ring_ward`, `hollow_void_step`, `hollow_cosmos`, `hollow_sovereign_of_stars`, `hollow_collapse_of_the_hollow_sun` and `hollow_the_cracked_galaxy` (ultimates)
+- The Last Bulwark: `bulwark_gate_slam`, `bulwark_bannerfall`, `bulwark_sigil_wall`, `bulwark_rubble_quake`, `bulwark_unbroken_gate`, `bulwark_siege_warden`, `bulwark_wall_that_does_not_fall`, `bulwark_holding_the_tide` (ultimates)
+- Crimson Sovereign: `sovereign_crimson_edge`, `sovereign_blade_crown`, `sovereign_bloody_decree`, `sovereign_sanguine_stride`, `sovereign_throne_of_swords`, `sovereign_crimson_blood_oath`, `sovereign_ten_thousand_swords_crown`, `sovereign_final_decree` (ultimates)
+- Veil-Dancer Empress: `veil_petal_shot`, `veil_pearl_mirror`, `veil_veil_step`, `veil_rosebloom_heal`, `veil_mirror_lake_court`, `veil_empress_of_petals`, `veil_ten_thousand_petal_arrows`, `veil_moonlit_empress` (ultimates)
+- Fenrir: `gleipnir_chain_lash`, `gleipnir_rending_pounce`, `gleipnir_frost_howl`, `gleipnir_storm_fang`, `gleipnir_chain_breakers_rage`, `gleipnir_wolf_of_final_winter`, `gleipnir_gleipnir_breaks`, `gleipnir_ragnarok_howl` (ultimates)
+Gifts at Sworn for SUR: the second unique, both ultimates and extras three and four (decision G-1).

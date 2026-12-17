@@ -226,6 +226,10 @@ BOSSES = [
 add(bo + "first", "root", "First Blood", "\"Every legend starts with one fallen giant.\" - a veteran hunter. Defeat any boss of the Multiverse.", "minecraft:iron_sword", ev("boss.defeated"), xp=40)
 for path, ttl, desc, icon, fr, xp in BOSSES:
     add(bo + path, bo + "first", ttl, desc, icon, boss_kill(path), frame=fr, xp=xp)
+add(bo + "nameless_lich", bo + "first", "King of the Dead", "\"Kneel before the crown. All of you will serve me in the end.\" - Nameless, the Lich. Defeat Nameless on his Floating Island, the king of the dead Jean du Vix warned you about.",
+    "anime_multiverse:nameless_sceptre", ev("boss.defeated", 1, "nameless_lich"), frame="challenge", xp=500)
+add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
+    "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
     AND(boss_kill("dante_zogratis"), boss_kill("vanica_zogratis"), boss_kill("zenon_zogratis")), frame="challenge", xp=400)
 add(bo + "count_3", bo + "first", "Bounty Hunter", "\"Three down. The guild has a name for you now.\" - the guildmaster. Defeat three bosses.", "minecraft:crossbow", ev("boss.defeated", 3), xp=60)
@@ -540,6 +544,89 @@ for arc, slot, ttl, what in FUTURE:
             "Coming soon: %s is not in the Multiverse yet. This advancement is granted by its death once it is made." % what,
             "minecraft:barrier", impossible(), frame="goal", xp=150, hidden=True, chat=True)
     a.future = True
+
+# ================================================================================================================ followers (6.50.0, rule 24)
+# The Unlimited Gacha followers (tidecaller + the kit cards). Events: gacha.summon <card> when a follower is called, gacha.trust <card>:<level> when its trust reaches a level (5 = Sworn).
+FOLLOWERS = [   # card id, name, in-character line (the follower's), icon
+    ("stonehide", "Stonehide Brute", "\"Hit me. Go on. I will tell you when it hurts.\"", "minecraft:shield"),
+    ("moonblade", "Moonblade Dancer", "\"Two blades, one moon. Keep up.\"", "minecraft:iron_sword"),
+    ("tidecaller", "Wavecaller Adept", "\"The tide answers to those who ask it kindly.\"", "minecraft:heart_of_the_sea"),
+    ("cinder_sage", "Cinder Sage", "\"Ash remembers every fire.\"", "minecraft:blaze_powder"),
+    ("gale_lancer", "Gale Lancer", "\"Faster than the wind, and twice as rude.\"", "minecraft:trident"),
+    ("aurora_maid", "Aurora Maid", "\"Your wounds are my business, master.\"", "minecraft:golden_apple"),
+    ("void_fletcher", "Void Fletcher", "\"Stars are watching. Name the target.\"", "minecraft:bow"),
+    ("war_doll", "War-Doll Seraph", "\"Orders received. Mercy not installed.\"", "minecraft:netherite_sword"),
+    ("clockwork", "Clockwork Golem", "\"Tick. Tock. Nothing passes.\"", "minecraft:clock"),
+    ("dawnbreaker", "Dawnbreaker Knight", "\"The dawn is not given. It is taken.\"", "minecraft:diamond_sword"),
+    ("ember_archmage", "Archmage of Embers", "\"I have burned worlds. Do not ask me twice.\"", "minecraft:fire_charge"),
+    ("winterfang", "Winterfang", "\"The cold has teeth.\"", "minecraft:snowball"),
+    ("hollow_star", "Sovereign of Hollow Stars", "\"Even a dead star keeps its orbit.\"", "minecraft:nether_star"),
+    ("last_bulwark", "The Last Bulwark", "\"Behind me. Always behind me.\"", "minecraft:netherite_chestplate"),
+    ("crimson_sovereign", "Crimson Sovereign", "\"Kneel, or be remembered.\"", "minecraft:redstone"),
+    ("veil_empress", "Veil-Dancer Empress", "\"Every petal is a verdict.\"", "minecraft:cherry_sapling"),
+    ("fenrir", "Fenrir", "\"I was chained once. Never again.\"", "minecraft:bone"),
+    # 6.51.0: the thirty newer cards (appended)
+    ("hearthguard", "Hearthguard Squire", "\"Keep close; the hearth's warm behind me.\"", "minecraft:shield"),
+    ("thornbow", "Thornbow Scout", "\"Eyes up. I'll mark the first one.\"", "minecraft:bow"),
+    ("dusk_acolyte", "Dusk Acolyte", "\"Rest easy. The dusk mends what the day broke.\"", "minecraft:golden_apple"),
+    ("ironvine", "Ironvine Duelist", "\"Vines or steel, I cut either.\"", "minecraft:diamond_sword"),
+    ("sparkwright", "Sparkwright Apprentice", "\"Hold still, I'm calibrating a spark!\"", "minecraft:blaze_powder"),
+    ("mistwalker", "Mistwalker Ranger", "\"The mist knows the way. Follow.\"", "minecraft:bow"),
+    ("emberwing_knight", "Emberwing Knight", "\"My wings are lit. Where do we burn?\"", "minecraft:diamond_sword"),
+    ("frostweaver", "Frostweaver", "\"A thread of winter, stitched to your will.\"", "minecraft:blaze_powder"),
+    ("sunpetal_cleric", "Sunpetal Cleric", "\"Sun on your shoulders, petals at your feet.\"", "minecraft:golden_apple"),
+    ("ravenshot", "Ravenshot", "\"One raven, one arrow. Pick a target.\"", "minecraft:bow"),
+    ("granite_warden", "Granite Warden", "\"Mountains don't move. Neither do I.\"", "minecraft:shield"),
+    ("tempest_dancer", "Tempest Dancer", "\"A storm in step! Keep up!\"", "minecraft:diamond_sword"),
+    ("runebound_scholar", "Runebound Scholar", "\"Sit, observe, and let the runes work.\"", "minecraft:blaze_powder"),
+    ("abyss_harpooner", "Abyss Harpooner", "\"From the deep, a harpoon. For you.\"", "minecraft:bow"),
+    ("stormcaller_regent", "Stormcaller Regent", "\"The sky owes me thunder. I collect.\"", "minecraft:blaze_powder"),
+    ("phoenix_vestal", "Phoenix Vestal", "\"Rise again. I'll light the way.\"", "minecraft:golden_apple"),
+    ("obsidian_juggernaut", "Obsidian Juggernaut", "\"Aim at me. Everything else lives.\"", "minecraft:shield"),
+    ("shadow_ronin", "Shadow Ronin", "\"A masterless blade serves you. Choose well.\"", "minecraft:diamond_sword"),
+    ("starforge_artificer", "Starforge Artificer", "\"I forged this star. Let me show you.\"", "minecraft:blaze_powder"),
+    ("dragonbane_templar", "Dragonbane Templar", "\"I have felled dragons. Name the next.\"", "minecraft:diamond_sword"),
+    ("tempest_archon", "Tempest Archon", "\"Hear the sky? It speaks through me.\"", "minecraft:blaze_powder"),
+    ("verdant_oracle", "Verdant Oracle", "\"The forest foretold you. Be well.\"", "minecraft:golden_apple"),
+    ("nightfall_huntress", "Nightfall Huntress", "\"The night is my quiver. Aim.\"", "minecraft:bow"),
+    ("titan_of_ash", "Titan of Ash", "\"I carry the mountain's last fire. Stand behind.\"", "minecraft:shield"),
+    ("celestial_lancer", "Celestial Lancer", "\"A spear of stars. Choose the one to fall.\"", "minecraft:diamond_sword"),
+    ("world_tree_guardian", "World-Tree Guardian", "\"Roots run deep. So does my oath.\"", "minecraft:nether_star"),
+    ("eclipse_queen", "Eclipse Queen", "\"When the sun hides, I reign.\"", "minecraft:nether_star"),
+    ("heavenpiercer", "Heavenpiercer", "\"My arrow has pierced heaven. Choose a foe.\"", "minecraft:nether_star"),
+    ("primordial_dragon", "Primordial Dragon", "\"*roar* Before kings, before gods, I was.\"", "minecraft:nether_star"),
+    ("grace_of_the_first_dawn", "Grace of the First Dawn", "\"All wounds close before the first light.\"", "minecraft:nether_star"),
+]
+fo = "followers/"
+NEW_FROM = 17   # 6.51.1: the thirty newer cards live in a second tab so no tab grows past the layout limit (AdvancementLayoutTest)
+add(fo + "first", None, "Unlimited Gacha", "\"Nothing is promised, and everything is possible.\" - the Unlimited Gacha. Call your first follower.",
+    "minecraft:amethyst_shard", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[:NEW_FROM]]), xp=20)
+add(fo + "first_new", None, "New Arrivals", "\"More came through the gate than anyone counted.\" - the Unlimited Gacha. Call one of the thirty newer followers.",
+    "minecraft:nether_star", ev_any(*[("gacha.summon", c[0]) for c in FOLLOWERS[NEW_FROM:]]), xp=20)
+for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
+    add(fo + cid, fo + ("first" if n_ < NEW_FROM else "first_new"), "Called: " + nm, line + " Call " + nm + " to your side.", ic, ev("gacha.summon", 1, cid), xp=15)
+    add(fo + cid + "_sworn", fo + cid, "Sworn: " + nm, line + " Earn " + nm + "'s full trust (Sworn) and receive every skill it can gift.", ic,
+        ev("gacha.trust", 1, cid + ":5"), frame="goal", xp=60)
+
+
+# lane KIT-B (merged 6.51.0): the gifts the UR / SUR followers hand over as trust grows. Events (gacha/FollowerTrust.settle): follower.gift <card> for every skill copy handed over, follower.sworn <card> once at Sworn.
+add(fo + "first_gift", fo + "first", "A Follower's Gift", "\"Take it. I have no use for it that you cannot give it a better one.\" - a follower of the Gacha. Be given a skill by a follower who trusts you.",
+    "minecraft:golden_apple", ev("follower.gift"), xp=25)
+add(fo + "sworn", fo + "first_gift", "Sworn", "\"My word is yours until the last page.\" - a follower of the Gacha. Raise any follower's trust to Sworn and receive its last gifts.",
+    "minecraft:lead", ev("follower.sworn"), frame="goal", xp=100)
+KIT_GIFTS = [
+    ("dawnbreaker", "Dawnbreaker Knight", "minecraft:honey_bottle", "\"The sun does not ask who deserves its light.\" - the Dawnbreaker Knight.", "\"Swear it by the dawn, and I will stand in front of you at every dusk.\" - the Dawnbreaker Knight."),
+    ("ember_archmage", "Archmage of Embers", "minecraft:blaze_powder", "\"A spark shared is a spark that never dies.\" - the Archmage of Embers.", "\"Burn beside me, and even the ashes will remember your name.\" - the Archmage of Embers."),
+    ("winterfang", "Winterfang", "minecraft:powder_snow_bucket", "\"The pack shares its kill. Eat.\" - Winterfang.", "\"You run with the pack now. The winter will not touch you.\" - Winterfang."),
+    ("hollow_star", "Sovereign of Hollow Stars", "minecraft:amethyst_shard", "\"Even a dead star gives light, if you are willing to be near it.\" - the Sovereign of Hollow Stars.", "\"The sky is empty, and I have chosen you to fill it.\" - the Sovereign of Hollow Stars."),
+    ("last_bulwark", "The Last Bulwark", "minecraft:shield", "\"A wall is only as good as the one it stands for.\" - the Last Bulwark.", "\"As long as I stand, you do not fall. This is my oath.\" - the Last Bulwark."),
+    ("crimson_sovereign", "Crimson Sovereign", "minecraft:netherite_scrap", "\"A king rewards loyalty. Do not mistake it for kindness.\" - the Crimson Sovereign.", "\"Kneel, and I will give you a place on my throne.\" - the Crimson Sovereign."),
+    ("veil_empress", "Veil-Dancer Empress", "minecraft:cherry_sapling", "\"A petal for a kindness. I never forget either.\" - the Veil-Dancer Empress.", "\"Dance with me beneath the moon, and the veils will keep you.\" - the Veil-Dancer Empress."),
+    ("fenrir", "Fenrir", "minecraft:chain", "*growl* \"Unchain me.\" - Fenrir. Free a chain-bound beast with your trust.", "\"The chain... breaks. At last.\" - Fenrir."),
+]
+for card, nm, icon, gift_line, sworn_line in KIT_GIFTS:
+    add(fo + "gift_" + card, fo + "first_gift", nm + "'s Gift", gift_line + " Be given a skill by %s." % nm, icon, ev("follower.gift", 1, card), xp=20)
+    add(fo + "sworn_" + card, fo + "gift_" + card, "Sworn to " + nm, sworn_line + " Raise %s's trust to Sworn." % nm, icon, ev("follower.sworn", 1, card), frame="challenge", xp=150)
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)

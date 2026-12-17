@@ -300,6 +300,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.companion.CompanionClient.init(modEventBus, modContainer);                           // companions: the talk screen, the speech bubbles, the sample companion's renderer, nusmp/nusmp-companions-client.toml
             com.newuniverse.nusmp.client.summon.SummonClient.init(modEventBus);                                              // 4.106.0 Summoner creatures: the renderer
             com.newuniverse.nusmp.client.devil.DevilClient.init(modEventBus, modContainer);                                  // 3.48.0 Devil Contract: the key, the HUD, the Weg layer (markings, horns, wings), the eye shade, nusmp/nusmp-devil-client.toml
+            com.newuniverse.nusmp.client.nameless.NamelessClient.init();                                                    // Nameless: the Veldanava menu screen
             com.newuniverse.nusmp.client.beastwill.BeastWillClient.init(modEventBus);                                       // 3.45.0 Beast Will: the keys, the HUD panel, the absorption screen
             com.newuniverse.nusmp.client.saiyan.SaiyanClient.init(modEventBus);                                             // 3.63.0 Saiyan: the two Ki keys, the HUD panel, Ki replacing Tensura's magicule bar
 

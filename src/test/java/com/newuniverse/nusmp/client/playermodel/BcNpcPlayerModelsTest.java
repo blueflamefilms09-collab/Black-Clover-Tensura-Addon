@@ -71,7 +71,7 @@ class BcNpcPlayerModelsTest {
     void theNpcTableIsMergedLastAndAddOnly() {
         List<String> f = PlayerLookTables.FILES;
         assertEquals("playermodel/looks.json", f.get(0));
-        assertTrue(f.indexOf("playermodel/looks_bc_npc.json") >= f.size() - 4, "appended near the end (only the devil, the Goku-Sinbad and the guide tables may follow): earlier files win a duplicate");
+        assertTrue(f.indexOf("playermodel/looks_bc_npc.json") >= f.size() - 5, "appended near the end (only the devil, the Goku-Sinbad, the guide and the Nameless tables may follow): earlier files win a duplicate");
         assertTrue(f.indexOf("playermodel/looks_bc_npc.json") > f.indexOf("playermodel/looks_bc.json"));
     }
 

@@ -47,6 +47,7 @@ public final class ArcSystem {
         com.newuniverse.nusmp.arc.realm.BossRealm.register(NeoForge.EVENT_BUS);                                 // grace, timeout, ride home, void rescue, login/death cleanup
         com.newuniverse.nusmp.arc.realm.BossRealmSelfTests.register();                                          // keys boss.realm.*
         com.newuniverse.nusmp.arc.kakashi.KakashiBoot.init(modBus, modContainer);                             // the Kakashi boss: settings file, cleanup events, keys kakashi.boss.*, voice sounds
+        com.newuniverse.nusmp.arc.nameless.NamelessBoot.init(modBus, modContainer);                           // Nameless: settings file, cleanup events, keys nameless.boss.*
         ArcSelfTests.register();                         // keys arc.*, expected by the server smoke test (SMOKE_EXPECT prefix "arc")
     }
 }

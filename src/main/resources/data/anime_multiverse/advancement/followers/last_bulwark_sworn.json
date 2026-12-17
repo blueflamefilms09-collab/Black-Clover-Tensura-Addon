@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/last_bulwark",
+  "display": {
+    "icon": {
+      "id": "minecraft:netherite_chestplate"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.last_bulwark_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.last_bulwark_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_last_bulwark_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "last_bulwark:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_last_bulwark_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

@@ -55,7 +55,7 @@ public final class ShieldStraps {
             Map.entry("thunder_shield", 0x69A9C7), Map.entry("calamity_wave_aegis", 0xEAC157), Map.entry("hylian_hero_shield", 0xE9C259),
             Map.entry("legendary_shield__chimera_viper_shield", 0x7EAD5E), Map.entry("legendary_shield__egg_shield", 0xAE7D3D), Map.entry("legendary_shield__leaf_shield", 0x8B954C),
             Map.entry("legendary_shield__light_metal_shield", 0x61D4E9), Map.entry("legendary_shield__needle_shield", 0x9C7A41), Map.entry("legendary_shield__orange_balloon_shield", 0xDD9051),
-            Map.entry("legendary_shield__slime_shield", 0xAC945A), Map.entry("legendary_shield__soul_eater_shield", 0xB664F0), Map.entry("legendary_shield__zombie_shield", 0x96C244));
+            Map.entry("legendary_shield__slime_shield", 0xAC945A), Map.entry("legendary_shield__soul_eater_shield", 0xB664F0), Map.entry("legendary_shield__zombie_shield", 0x96C244), Map.entry("bastion_aegis", 0xB8863B), Map.entry("monolith_shield", 0x8E9AA3), Map.entry("timekeepers_bulwark", 0xC9A24A));
 
     /** The trim colour of a mesh id (its own entry, else its item's, else {@link #DEFAULT_TRIM_RGB}). */
     public static int trimRgb(String meshId) {

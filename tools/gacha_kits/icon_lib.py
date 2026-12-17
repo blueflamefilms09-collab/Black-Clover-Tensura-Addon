@@ -162,3 +162,30 @@ def phoenix(d, x, y, s, body, wing, tip, streak):
     d.polygon([(x - 8 * s, y - 56 * s), (x + 8 * s, y - 56 * s), (x, y - 20 * s)], fill=(255, 220, 90, 255))
     for i in (-1, 0, 1): d.polygon([(x + i * 14 * s - 7 * s, y - 80 * s), (x + i * 14 * s + 7 * s, y - 80 * s), (x + i * 22 * s, y - 135 * s)], fill=tip)
     disc(d, x - 14 * s, y - 56 * s, 5 * s, (255, 255, 230, 255)); disc(d, x + 14 * s, y - 56 * s, 5 * s, (255, 255, 230, 255))
+
+def polish(em, accent, glow_r=26, glow_a=150):
+    """Depth pass for an emblem: coloured glow behind it, vertical light-to-dark shading, top-left rim light and a bottom-right shade edge."""
+    a = em.getchannel('A').point(lambda v: 255 if v > 40 else 0)
+    g = Image.new('RGBA', em.size, accent[:3] + (0,)); g.putalpha(a.filter(ImageFilter.MaxFilter(15)).filter(ImageFilter.GaussianBlur(glow_r)).point(lambda v: int(v * glow_a / 255)))
+    out = Image.new('RGBA', em.size, (0, 0, 0, 0)); out.alpha_composite(g)
+    shaded = em.copy(); px = shaded.load(); w, h = em.size
+    for y in range(h):
+        k = 1.22 - 0.44 * (y / h)
+        for x in range(w):
+            r, gg, b, al = px[x, y]
+            if al: px[x, y] = (min(255, int(r * k)), min(255, int(gg * k)), min(255, int(b * k)), al)
+    sm = a.filter(ImageFilter.MinFilter(9))
+    top = ImageChops_offset(sm, 5, 5); rim = ImageChops_sub(a, top)                   # edge pixels facing top-left
+    rimlayer = Image.new('RGBA', em.size, (255, 255, 255, 0)); rimlayer.putalpha(rim.point(lambda v: int(v * .55)))
+    bot = ImageChops_offset(sm, -5, -5); sh = ImageChops_sub(a, bot)
+    shlayer = Image.new('RGBA', em.size, (0, 0, 20, 0)); shlayer.putalpha(sh.point(lambda v: int(v * .35)))
+    out.alpha_composite(shaded); out.alpha_composite(shlayer); out.alpha_composite(rimlayer)
+    return out
+
+def ImageChops_offset(m, dx, dy):
+    from PIL import ImageChops
+    return ImageChops.offset(m, dx, dy)
+
+def ImageChops_sub(a, b):
+    from PIL import ImageChops
+    return ImageChops.subtract(a, b)

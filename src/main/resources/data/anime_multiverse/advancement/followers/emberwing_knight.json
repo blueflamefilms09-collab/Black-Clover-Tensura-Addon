@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.emberwing_knight.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.emberwing_knight.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_emberwing_knight": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "emberwing_knight"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_emberwing_knight"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

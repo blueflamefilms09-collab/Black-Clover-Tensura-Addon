@@ -33,6 +33,8 @@ EVENTS = [
     # key, arg meaning, where it is fired (hook point suggested to the Java side)
     ("grimoire.received", "magic id lower case (what the Java side sends)", "ceremony / altar grant (multiverse/Ceremony)"),
     ("grimoire.kingdom", "clover, spade, heart or diamond (extra key requested by the data side)", "same moment as grimoire.received, one event per grant (extra key)"),
+    ("follower.gift", "card id of the Gacha follower (extra key, lane KIT-B)", "every skill copy a follower hands the owner as trust grows (gacha/FollowerTrust.settle)"),
+    ("follower.sworn", "card id of the Gacha follower (extra key, lane KIT-B)", "once per card, when the Sworn gifts (trust level 5) arrive"),
     ("grimoire.opened", "-", "grimoire GUI open (GrimoireItem)"),
     ("ceremony.completed", "-", "multiverse/Ceremony after the grimoire is handed over"),
     ("spell.cast", "magic id = MagicType name lower case (flame, black_oil, world_tree ...)", "GrimoireBook.castPage success path"),

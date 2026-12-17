@@ -74,6 +74,7 @@ public final class FollowerTrust {
         int lb = FollowerTrustRules.level(before), la = FollowerTrustRules.level(after);
         if (why != null) say(p, Component.literal(f.cardInfo().name() + " " + why + " (trust " + after + ", " + FollowerTrustRules.NAMES[la] + ")").withStyle(delta < 0 ? ChatFormatting.RED : ChatFormatting.AQUA));
         if (la > lb) p.sendSystemMessage(Component.literal(f.cardInfo().name() + " now trusts you as " + FollowerTrustRules.NAMES[la] + ".").withStyle(ChatFormatting.GOLD));
+        for (int lv = lb + 1; lv <= la; lv++) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "gacha.trust", card + ":" + lv);       // 6.50.0: advancements
         settle(p, card);
     }
 
@@ -85,7 +86,11 @@ public final class FollowerTrust {
             ManasSkill sk = SkillAPI.getSkillRegistry().get(ResourceLocation.parse(g.skillId()));
             Skills skills = SkillAPI.getSkillsFrom(p);
             if (sk == null || skills == null) continue;
-            if (skills.getSkill(sk.getRegistryName()).isPresent() || skills.learnSkill(sk.createDefaultInstance(), Component.literal("A gift from " + GachaCards.ALL.get(GachaCards.index(card)).name()).withStyle(ChatFormatting.GOLD))) s.markGifted(card, g.skillId());
+            if (skills.getSkill(sk.getRegistryName()).isPresent() || skills.learnSkill(sk.createDefaultInstance(), Component.literal("A gift from " + GachaCards.ALL.get(GachaCards.index(card)).name()).withStyle(ChatFormatting.GOLD))) {
+                s.markGifted(card, g.skillId());
+                com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "follower.gift", card);                 // advancements: followers/first_gift, followers/gift_<card>
+                if (g.level() >= 5) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "follower.sworn", card);   // followers/sworn_<card>
+            }
         }
     }
 }

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/gale_lancer",
+  "display": {
+    "icon": {
+      "id": "minecraft:trident"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.gale_lancer_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.gale_lancer_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_gale_lancer_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "gale_lancer:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_gale_lancer_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}
