@@ -146,7 +146,7 @@ public final class GokuBossCommand {
         List<GokuBoss> all = GokuBoss.live();
         int rank = all.isEmpty() ? 0 : all.get(0).rank();
         for (CcGokuMoveTable.Row r : CcGokuMoveTable.ROWS) {
-            boolean in = CcGokuMoveTable.allowedAt(r.id(), rank), coded = !r.isNew() || CcGokuMoves.IMPLEMENTED.contains(r.id());
+            boolean in = CcGokuMoveTable.allowedAt(r.id(), rank), coded = !r.isNew() || CcGokuMoves.coded(r.id());
             ok(ctx, (in ? "[now] " : "      ") + r.id() + (r.isNew() ? " (new" + (coded ? "" : ", not coded yet") + ")" : "") + ": hit x" + r.hit() + ", at most " + Math.round(r.share() * 100) + " % of a player's health, wait " + r.waitSeconds() + " s, from " + r.fromForm() + (r.lastForm().isEmpty() ? "" : " to " + r.lastForm()));
         }
         return CcGokuMoveTable.ROWS.size();

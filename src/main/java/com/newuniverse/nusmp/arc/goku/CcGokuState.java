@@ -19,6 +19,8 @@ final class CcGokuState {
     Vec3 aim;
     final List<Vec3> mines = new ArrayList<>(MAX_MINES);
     long minesUntil;
+    /** The tick of the last Ultra Instinct counter (one every 4 s). */
+    long counterAt = -1000L;
     UUID bindVictim;
     long bindStart, bindUntil;
     /** Who was held when: never the same target twice within 60 s. */

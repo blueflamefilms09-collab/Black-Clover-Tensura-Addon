@@ -117,6 +117,8 @@ public class GokuBoss extends ArcBoss {
     private double adminEp = -1.0;
     /** The tick the last long move (a wait of 30 s or more) was started: at most one every 12 s. */
     private long lastLongAt = -100000L;
+    /** CC Goku: the Hakai's purple ball was hit during its warning (it fails), and Universe 7's Spirit Bomb has been used in this fight (once a fight). */
+    private boolean hakaiBroken, finalBombUsed;
     private List<Move> ccPool;
     private int ccPoolKey = -2;
     private GokuBossMath.Reading reading = new GokuBossMath.Reading(GokuBossMath.Preset.OVERPOWERED.floorEp(), GokuBossMath.Source.PRESET);
@@ -285,7 +287,7 @@ public class GokuBoss extends ArcBoss {
         omega.tick(sl);
         if (tickCount % 4 == 0) fx(sl);
         if (tickCount % 10 == 0) purgeForeign(sl);
-        if (bombDamage > 0f && !"spirit_bomb".equals(castId())) bombDamage = 0f;
+        if (bombDamage > 0f && !isBombCast(castId())) bombDamage = 0f;
         voiceTick();
     }
 
@@ -375,12 +377,16 @@ public class GokuBoss extends ArcBoss {
         if (i < 0) return -1;
         String id = chosen.id();
         if (cc() && !CcGokuMoveTable.longAllowed(id, tickCount, lastLongAt)) return -1;     // at most one long move (30 s wait or more) every 12 s; tried again at the next decision
+        if (CcGokuMoves.HAKAI.equals(id) && (CcGokuMoves.hakaiTarget(this) == null)) return -1;                                  // nothing summoned to send home
+        if (CcGokuMoves.FINAL_BOMB.equals(id) && (finalBombUsed || getHealth() >= getMaxHealth() * 0.10f)) return -1;             // once a fight, below 10 % health
         int f = rank();
         if (GokuMoves.KAIO.equals(id) && (f > kaioUpTo() || kaioActive())) return -1;      // tried again at the next decision
         if (GokuMoves.BOMB.equals(id) && f < bombFrom()) return -1;
         if (cc()) {
             CcGokuMoveTable.Row row = CcGokuMoveTable.row(id);
             if (row != null && row.isLong()) lastLongAt = tickCount;
+            if (CcGokuMoves.FINAL_BOMB.equals(id)) finalBombUsed = true;
+            if (CcGokuMoves.HAKAI.equals(id)) hakaiBroken = false;
         }
         return i;
     }
@@ -413,6 +419,9 @@ public class GokuBoss extends ArcBoss {
         lowSaid = false;
         seenCast = "";
         omega.fightStart();
+        finalBombUsed = false;
+        hakaiBroken = false;
+        lastLongAt = -100000L;
     }
 
     @Override
@@ -1009,14 +1018,31 @@ public class GokuBoss extends ArcBoss {
         if (landed && cc()) CcGokuMoves.onHurt(this, source);
         if (landed && omega.on()) omega.onHurt(source, dealt);
         if (landed && dealt >= getMaxHealth() * 0.06f) BossSpeech.say(this, BossLines.GOKU, "hurt_big");
-        if (landed && dealt > 0f && "spirit_bomb".equals(castId())) {
+        if (landed && dealt > 0f && isBombCast(castId())) {
             bombDamage += dealt;
-            if (bombDamage >= getMaxHealth() * BOMB_INTERRUPT) interruptBomb();
+            if (bombDamage >= getMaxHealth() * bombLimit(castId())) interruptBomb();
         }
+        if (landed && cc() && CcGokuMoves.HAKAI.equals(castId())) hakaiBroken = true;
         return landed;
     }
 
     /** A hard enough hit breaks the Spirit Bomb: the cast is dropped, he is dazed for 3 s and the players see it. */
+    private static boolean isBombCast(String id) { return "spirit_bomb".equals(id) || CcGokuMoves.FINAL_BOMB.equals(id); }
+
+    /** The share of his maximum health that breaks a Spirit Bomb charge: the old 2 %; CC Goku: 5 % (the old bomb) and 4 % (Universe 7's), 3 % when nobody is near to help. */
+    private float bombLimit(String id) {
+        if (!cc()) return BOMB_INTERRUPT;
+        int players = 0;
+        for (LivingEntity f : foes(48.0)) if (f instanceof Player) players++;
+        return players <= 1 ? 0.03f : CcGokuMoves.FINAL_BOMB.equals(id) ? 0.04f : 0.05f;
+    }
+
+    /** CC Goku: was he hit while the Hakai's purple ball formed? */
+    boolean hitDuringWindup() { return hakaiBroken; }
+
+    /** Sets his health without it counting as damage or healing (the strain of a Kaio-ken move). */
+    void setHealthQuiet(float to) { dpsBudget().bypass(() -> BossHealGuard.allow(() -> setHealth(to))); }
+
     private void interruptBomb() {
         bombDamage = 0f;
         interruptCast();
@@ -1053,6 +1079,7 @@ public class GokuBoss extends ArcBoss {
             per = d.perWindow();
             win = d.window();
         }
+        if (cc() && (source.is(DamageTypeTags.IS_EXPLOSION) || source.getDirectEntity() == null)) return false;     // CC: area attacks always hit him
         if (tickCount < dodgeReadyAt) return false;
         if (tickCount - windowStart > win) {
             windowStart = tickCount;
@@ -1070,6 +1097,7 @@ public class GokuBoss extends ArcBoss {
         }
         if (source.getEntity() instanceof ServerPlayer p) p.displayClientMessage(net.minecraft.network.chat.Component.literal("Goku's body moved on its own."), true);
         BossSpeech.say(this, BossLines.GOKU, "dodge");
+        if (cc() && GokuBossConfig.ccNewMoves()) CcGokuMoves.counter(this, source);        // the Ultra Instinct Counter: he dodges and hits back
         return true;
     }
 
