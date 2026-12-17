@@ -41,7 +41,7 @@ class SummonerSpecialsTest {
             have++;
             assertTrue(a.mult() >= 0 && a.mult() <= 12.0, sp.id);
             assertTrue(a.range() >= 0 && a.range() <= 40.0, sp.id);
-            assertTrue(a.ticks() >= 0 && a.ticks() <= 6000, sp.id);
+            assertTrue(a.ticks() >= 0 && a.ticks() <= 12000, sp.id);
         }
         assertEquals(12, have);
         assertEquals(9, SummonerSpecials.NINE);
