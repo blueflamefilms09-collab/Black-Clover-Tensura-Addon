@@ -345,6 +345,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private static final String[] SW_NAME = {"Her chatter", "Top Priority", "Forecast"};
     private static final String[] SW_COST = {"free", "40000 Authority", "150 Authority"};
+    private static final String[] SW_SHORT = {"She talks in chat now and then.", "Saves you from a killing hit.", "Dodges a quarter of the hits."};
     private static final String[] SW_BODY = {
             "She speaks in chat now and then: greetings, new skills, warnings.",
             "A hit that would kill you leaves you at half health instead.",
@@ -373,9 +374,9 @@ public class ForgeSystemScreen extends SystemScreen {
             } else {
                 int w = e - cs.length;
                 own = true;
-                name = SW_NAME[w]; cost = SW_COST[w]; d = SW_BODY[w] + (w > 0 && v.stage() < SystemState.STAGE_LADY ? " (System Lady only)" : "");
+                name = SW_NAME[w]; cost = SW_COST[w]; d = SW_SHORT[w];
                 on = !SystemCastRules.switchOff(v.castOff(), w);
-                help = "Switch: " + SW_BODY[w];
+                help = "Switch: " + SW_BODY[w] + (w > 0 && v.stage() < SystemState.STAGE_LADY ? " Only the System Lady can do this." : "");
                 id = 100 + w;
             }
             g.drawString(font, name, sx(128), ty, own ? (isSw ? 0xFFFFD98A : WHITE) : GREY, false);
