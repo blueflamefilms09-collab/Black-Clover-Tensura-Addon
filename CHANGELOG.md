@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.82.5: test bound for the Solarin ward length
+
+FIXED: `SummonerSpecialsTest` allowed awakened moves up to 6000 ticks; Solarin's gold ward lasts 12000 (10 min), so the bound is 12000. No game change.
+
 ## 6.82.4: test bound for the new ward radii
 
 FIXED: `SummonerSpecialsTest` allowed awakened ranges up to 24; Tsubame Homing is 32 and Solarin gold ward 40, so the bound is 40. No game change.
