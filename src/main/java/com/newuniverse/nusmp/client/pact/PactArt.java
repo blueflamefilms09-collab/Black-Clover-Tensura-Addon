@@ -24,7 +24,17 @@ final class PactArt {
 
     static Skin skin(boolean ultimate) { return ultimate ? ULTIMATE : UNIQUE; }
 
-    static ResourceLocation tex(String name) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/silver_tongue/" + name + ".png"); }
+    private static final java.util.Set<ResourceLocation> SMOOTH = new java.util.HashSet<>();
+
+    /** The pack's art is drawn 3 times as fine as the game's pixels and shown at a third of its size: with the game's default nearest-neighbour filter that shimmers and tears, so each texture is switched to linear filtering once. */
+    static ResourceLocation smooth(ResourceLocation t) {
+        if (SMOOTH.add(t)) {
+            try { Minecraft.getInstance().getTextureManager().getTexture(t).setFilter(true, false); } catch (RuntimeException e) { SMOOTH.remove(t); }
+        }
+        return t;
+    }
+
+    static ResourceLocation tex(String name) { return smooth(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/silver_tongue/" + name + ".png")); }
 
     static int frame(long ticks) { return (int) ((ticks / 3) % FRAMES); }
 
@@ -131,9 +141,18 @@ final class PactArt {
     static int lighten(int c, int n) { return 0xFF000000 | Math.min(255, (c >> 16 & 255) + n) << 16 | Math.min(255, (c >> 8 & 255) + n) << 8 | Math.min(255, (c & 255) + n); }
     static int darken(int c, int n) { return 0xFF000000 | Math.max(0, (c >> 16 & 255) - n) << 16 | Math.max(0, (c >> 8 & 255) - n) << 8 | Math.max(0, (c & 255) - n); }
 
+    /** One clean pass (a second shifted copy made the letters look doubled and smeared). */
     static void text(GuiGraphics g, Font f, String s, int x, int y, int col, boolean shadowLight) {
-        g.drawString(f, s, x + 1, y + 1, shadowLight ? 0x66FFF2D0 : 0x88000000, false);
         g.drawString(f, s, x, y, col, false);
+    }
+
+    /** Small centred text (a scaled font), for labels that would overlap at full size. */
+    static void small(GuiGraphics g, Font f, String s, int cx, int y, float scale, int col) {
+        g.pose().pushPose();
+        g.pose().translate(cx, y, 0);
+        g.pose().scale(scale, scale, 1f);
+        g.drawString(f, s, -f.width(s) / 2, 0, col, false);
+        g.pose().popPose();
     }
 
     static void centered(GuiGraphics g, Font f, String s, int cx, int y, int col, boolean shadowLight) {

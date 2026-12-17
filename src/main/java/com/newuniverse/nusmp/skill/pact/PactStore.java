@@ -40,6 +40,7 @@ public final class PactStore extends SavedData {
         /** The storage of the deal skills: one SNBT string for each slot ("" = empty), 135 slots (Mephisto 243). The page that opens next. */
         public final List<String> storage = new ArrayList<>();
         public int storagePage;
+        public long wagerDay; public int wagerCount;
     }
 
     /** What one partner still owes one maker. points = magicule / 1000. */
@@ -149,7 +150,7 @@ public final class PactStore extends SavedData {
             t.put("pending", pe);
             ListTag sl = new ListTag();
             for (String x : p.storage) sl.add(net.minecraft.nbt.StringTag.valueOf(x));
-            t.put("store", sl); t.putInt("page", p.storagePage);
+            t.put("store", sl); t.putInt("page", p.storagePage); t.putLong("wday", p.wagerDay); t.putInt("wn", p.wagerCount);
             pl.add(t);
         }
         tag.put("players", pl);
@@ -196,7 +197,7 @@ public final class PactStore extends SavedData {
             for (int j = 0; j < pe.size() && j < 200; j++) p.pending.add(pe.getCompound(j).copy());
             ListTag sl = t.getList("store", Tag.TAG_STRING);
             for (int j = 0; j < sl.size() && j < 243; j++) p.storage.add(sl.getString(j));
-            p.storagePage = t.getInt("page");
+            p.storagePage = t.getInt("page"); p.wagerDay = t.getLong("wday"); p.wagerCount = t.getInt("wn");
             s.players.put(t.getUUID("id"), p);
         }
         ListTag ll = tag.getList("log", Tag.TAG_COMPOUND);

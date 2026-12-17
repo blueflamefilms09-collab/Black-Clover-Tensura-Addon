@@ -22,7 +22,7 @@ public final class PactMephisto {
     /** Powers of Mephisto that are implemented and therefore listed. */
     public static boolean built(PactPower p) {
         if (!p.ultimateOnly) return true;
-        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM -> true; default -> false; };
+        return switch (p) { case DEFAULT, LIQUIDATE, ASSET_FREEZE, EXCHANGE, IRONCLAD, REWRITE, CONDUCT, HOUSE_WINS, GRAND_FINALE, TRUE_FORM, BLACKMAIL, MARIONETTE, COURT, NULL_AND_VOID, INSURANCE, SURRENDER, WINGS, COUNTEROFFER -> true; default -> false; };
     }
 
     /** Fifth One Free: a passive Mephisto always has. */
@@ -117,6 +117,51 @@ public final class PactMephisto {
                 return n > 0;
             }
             case TRUE_FORM -> { st.trueUntil = now + 1200; st.afterUntil = now + 2400; p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 1200, 0)); return true; }
+            case BLACKMAIL -> {
+                var foe = PactFight.aimed(p, 24);
+                if (foe == null) return false;
+                st.blackmailFoe = foe.getUUID(); st.blackmailUntil = now + 300;
+                return true;
+            }
+            case NULL_AND_VOID -> {
+                var foe = PactFight.aimed(p, 24);
+                if (foe == null) return false;
+                if (PactFight.ep(foe) > PactFight.ep(p) * 1.0 && !(foe instanceof net.minecraft.world.entity.Mob)) { for (var ef : new java.util.ArrayList<>(foe.getActiveEffects())) foe.addEffect(new MobEffectInstance(ef.getEffect(), ef.getDuration() / 2, ef.getAmplifier())); }
+                else foe.removeAllEffects();
+                return true;
+            }
+            case INSURANCE -> {
+                var ally = PactFight.aimed(p, 24);
+                var f = ally instanceof ServerPlayer sp && sp.isAlliedTo(p) ? sp : p;
+                PactFight.INSURED.put(f.getUUID(), new long[]{now + 6000, 0});
+                p.displayClientMessage(SkillMsg.t("pact.insured", "%s is insured for five minutes.", f.getDisplayName()), true);
+                return true;
+            }
+            case SURRENDER -> {
+                var foe = PactFight.aimed(p, 16);
+                if (!(foe instanceof net.minecraft.world.entity.Mob m) || !PactRules.surrenders(m.getHealth() / m.getMaxHealth(), PactFight.ep(p), PactFight.ep(m), com.newuniverse.nusmp.balance.BalanceLaw.isBoss(m), false, false)) { p.displayClientMessage(SkillMsg.t("pact.no_surrender", "Nobody here may surrender."), true); return false; }
+                m.setTarget(null);
+                if (m instanceof net.minecraft.world.entity.TamableAnimal t) t.tame(p);
+                m.setHealth(Math.max(m.getHealth(), m.getMaxHealth() * 0.3f));
+                m.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 100, 4));
+                return true;
+            }
+            case WINGS -> {
+                boolean on = !p.getPersistentData().getBoolean("nusmp_pact_wings");
+                p.getPersistentData().putBoolean("nusmp_pact_wings", on);
+                p.getAbilities().mayfly = on || p.isCreative() || p.isSpectator();
+                if (!on) p.getAbilities().flying = p.getAbilities().flying && (p.isCreative() || p.isSpectator());
+                p.onUpdateAbilities();
+                return true;
+            }
+            case MARIONETTE -> {
+                var foe = PactFight.aimed(p, 24);
+                if (foe == null || PactFight.STRINGS.size() >= 64) return false;
+                PactFight.STRINGS.put(foe.getUUID(), new Object[]{p.getUUID(), now + (com.newuniverse.nusmp.balance.BalanceLaw.isBoss(foe) ? 20L : 100L)});
+                return true;
+            }
+            case COURT -> { PactFight.COURTS.put(p.getUUID(), new double[]{now + 400, p.getX(), p.getY(), p.getZ()}); p.displayClientMessage(SkillMsg.t("pact.court", "The Court is in session: every blow in 24 blocks also hurts the one who strikes."), true); return true; }
+            case COUNTEROFFER -> { st.counterUntil = now + 10; return true; }
             default -> { return false; }
         }
     }
@@ -156,7 +201,11 @@ public final class PactMephisto {
         p.removeEffect(MobEffects.INVISIBILITY);
     }
 
-    public static void forget(ServerPlayer p) { leave(p); }
+    public static void forget(ServerPlayer p) {
+        leave(p);
+        if (p.getPersistentData().getBoolean("nusmp_pact_wings")) { p.getPersistentData().putBoolean("nusmp_pact_wings", false); if (!p.isCreative() && !p.isSpectator()) { p.getAbilities().mayfly = false; p.getAbilities().flying = false; p.onUpdateAbilities(); } }
+        PactFight.INSURED.remove(p.getUUID());
+    }
 
     /** Every 10 ticks: sneak, a partner who left, or 60 seconds bring the caster back. */
     static void tick(MinecraftServer server, long ticks) {

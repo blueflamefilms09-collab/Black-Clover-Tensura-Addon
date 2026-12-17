@@ -51,12 +51,20 @@ public final class PactFight {
         long instalmentsUntil; final List<double[]> parts = new ArrayList<>();       // {part amount, parts left}
         long honeyUntil; int witnessHits; long witnessUntil;
         int used;                                                                     // powers used, for Fifth One Free
+        long courtUntil; double cx, cy, cz; long bargainReady;
+        UUID blackmailFoe; long blackmailUntil; long counterUntil;
         double wall; long wallUntil; long houseUntil, trueUntil, afterUntil;           // Ironclad, House Always Wins, True Form (and the double price after it)
         final java.util.ArrayDeque<double[]> history = new java.util.ArrayDeque<>();   // Rewrite: {tick, x, y, z, health}
     }
 
     private static final Map<UUID, Seals> SEALS = new HashMap<>();
     private static final Map<UUID, State> STATES = new HashMap<>();
+    /** Insurance: victim -> {until tick, shield until tick}. */
+    static final Map<UUID, long[]> INSURED = new HashMap<>();
+    /** The Court: owner -> {until tick, x, y, z}. One per owner, at most the number of online Mephisto users. */
+    static final Map<UUID, double[]> COURTS = new HashMap<>();
+    /** Marionette: foe -> {caster least bits unused, until tick}; value holds the caster's UUID and the end tick. */
+    static final Map<UUID, Object[]> STRINGS = new HashMap<>();
     private static final ThreadLocal<Boolean> PAYING = new ThreadLocal<>();
 
     static State STATES_GET(ServerPlayer p) { return STATES.get(p.getUUID()); }
@@ -66,7 +74,7 @@ public final class PactFight {
     static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
     /** Logout, death, dimension change: forget everything of this player. */
-    public static void forget(UUID id) { STATES.remove(id); }
+    public static void forget(UUID id) { STATES.remove(id); COURTS.remove(id); STRINGS.values().removeIf(o -> id.equals(o[0])); }
 
     public static void forget(ServerPlayer p) { STATES.remove(p.getUUID()); PactMephisto.forget(p); }
 
@@ -290,6 +298,27 @@ public final class PactFight {
         if (server == null) return;
         long now = victim.level().getGameTime();
         float amount = e.getAmount();
+        long[] ins = vp == null ? null : INSURED.get(vp.getUUID());
+        if (ins != null) {
+            if (now >= ins[0]) INSURED.remove(vp.getUUID());
+            else if (now < ins[1]) { e.setCanceled(true); return; }
+            else if (vp.getHealth() - amount < vp.getMaxHealth() * 0.3f) { vp.setHealth(Math.min(vp.getMaxHealth(), vp.getHealth() + vp.getMaxHealth() * 0.4f)); ins[1] = now + 20; e.setCanceled(true); return; }
+        }
+        if (!COURTS.isEmpty() && src instanceof LivingEntity striker && amount > 0) {
+            for (var c : COURTS.values()) if (now < c[0] && striker.distanceToSqr(c[1], c[2], c[3]) < 576 && victim.distanceToSqr(c[1], c[2], c[3]) < 576) { PAYING.set(Boolean.TRUE); try { striker.hurt(striker.damageSources().magic(), amount * 0.1f); } finally { PAYING.remove(); } break; }
+        }
+        if (vp != null && PactService.isUltimate(vp) && PactConfig.tricks() && vp.getHealth() - amount <= 0 && amount > 0) {
+            State bs = state(vp.getUUID());
+            if (now >= bs.bargainReady) {
+                bs.bargainReady = now + 24000;
+                vp.setHealth(vp.getMaxHealth() * 0.3f);
+                IExistence bx = existence(vp);
+                if (bx != null) bx.setMagicule(0.0);
+                vp.displayClientMessage(Component.literal("Last Bargain: you stay at 30 % and pay all your magicule."), true);
+                e.setCanceled(true);
+                return;
+            }
+        }
         if (attacker != null && PactService.isMaker(attacker)) {
             PactStore st = PactStore.get(server);
             PactStore.Player d = st.player(attacker.getUUID());
@@ -308,6 +337,8 @@ public final class PactFight {
             State vs = STATES.get(vp.getUUID());
             if (vs != null) {
                 if (now < vs.wallUntil && vs.wall > 0 && amount > 0) { double[] r = PactRules.ironclad(amount, vs.wall); vs.wall = r[1]; if (r[0] <= 0) { e.setCanceled(true); return; } amount = (float) r[0]; }
+                if (now < vs.counterUntil && src instanceof LivingEntity al && amount > 0) { vs.counterUntil = 0; e.setCanceled(true); al.hurt(vp.damageSources().indirectMagic(vp, vp), (float) Math.min(amount * 1.5, PactRules.RAW_COUNTER_MAX * scale())); al.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6)); return; }
+                if (vs.blackmailFoe != null && now < vs.blackmailUntil && src instanceof LivingEntity bm && bm.getUUID().equals(vs.blackmailFoe)) bm.hurt(vp.damageSources().indirectMagic(vp, vp), bm.getMaxHealth() * (boss(bm) ? 0.005f : 0.03f));
                 if (vs.witnessHits > 0 && now < vs.witnessUntil) { vs.witnessHits--; e.setCanceled(true); vp.displayClientMessage(Component.literal("The clerk takes the blow."), true); return; }
                 if (now < vs.instalmentsUntil && amount > 0) { vs.parts.add(new double[]{PactRules.instalment(amount, 10, 0), 10}); e.setCanceled(true); return; }
                 if (vs.handshakeFoe != null && attacker != null && vs.handshakeFoe.equals(attacker.getUUID())) handshake(vp, attacker, amount, now);
@@ -340,6 +371,21 @@ public final class PactFight {
 
     // ------------------------------------------------------------------ the tick (every 10 ticks, returns at once when idle)
 
+    /** Every tick, but only while a Marionette runs: the foe moves as the caster moves. Returns at once otherwise. */
+    public static void fast(MinecraftServer server) {
+        if (STRINGS.isEmpty()) return;
+        for (var it = STRINGS.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            ServerPlayer c = server.getPlayerList().getPlayer((UUID) en.getValue()[0]);
+            if (c == null || !c.isAlive() || c.level().getGameTime() >= (long) en.getValue()[1]) { it.remove(); continue; }
+            var foe = c.serverLevel().getEntity(en.getKey());
+            if (!(foe instanceof LivingEntity f) || !f.isAlive()) { it.remove(); continue; }
+            Vec3 v = c.getDeltaMovement();
+            f.setDeltaMovement(v.x * 1.5, Math.max(f.getDeltaMovement().y, v.y), v.z * 1.5);
+            f.hurtMarked = true;
+        }
+    }
+
     public static void tick(MinecraftServer server) {
         long ticks = server.getTickCount();
         if (ticks % 10 != 3) return;
@@ -349,6 +395,7 @@ public final class PactFight {
             var data = p.getPersistentData();
             if (data.contains("nusmp_pact_loan_due") && wall >= data.getLong("nusmp_pact_loan_due")) settleLoan(p, data.getDouble("nusmp_pact_loan_amt"));
             if (PactService.isUltimate(p) && PactConfig.tricks()) { State h = state(p.getUUID()); h.history.addLast(new double[]{p.level().getGameTime(), p.getX(), p.getY(), p.getZ(), p.getHealth()}); while (h.history.size() > 6) h.history.removeFirst(); }
+            if (ticks % 20 == 3 && PactConfig.tricks() && PactService.isUltimate(p)) passives(server, p);
             State s = STATES.get(p.getUUID());
             if (s == null) continue;
             long now = p.level().getGameTime();
@@ -363,7 +410,29 @@ public final class PactFight {
                 if (!boss(m) || ticks % 20 == 3) m.setTarget(null);
             }
         }
+        if (!COURTS.isEmpty()) { long g = server.overworld().getGameTime(); COURTS.values().removeIf(c -> c[0] < g - 40); }
         if (ticks % 200 == 3 && !SEALS.isEmpty()) prune(server.overworld().getGameTime());
+    }
+
+    /** Mephisto's always-on part, once a second: Clause of Health (2 % health), Compound Interest (1 % magicule), Collateral (more max magicule for each running deal, 25 % at most). */
+    private static void passives(MinecraftServer server, ServerPlayer p) {
+        if (p.isAlive() && p.getHealth() < p.getMaxHealth()) p.heal(p.getMaxHealth() * (float) PactRules.healthClause(false, false));
+        IExistence ex = existence(p);
+        double max = maxMagicule(p);
+        if (ex != null && max > 0 && ex.getMagicule() < max) ex.setMagicule(Math.min(max, ex.getMagicule() + max * 0.01));
+        var st = PactStore.get(server);
+        int running = 0;
+        for (UUID id : st.active) { var d = st.deals.get(id); if (d != null && d.running() && d.maker.equals(p.getUUID())) running++; }
+        var inst = p.getAttribute(TensuraAttributes.MAX_MAGICULE);
+        if (inst != null) {
+            var id = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "pact_collateral");
+            double base = inst.getBaseValue(), want = base * (PactRules.collateral(running) - 1.0);
+            var cur = inst.getModifier(id);
+            if (cur == null ? want > 1e-6 : Math.abs(cur.amount() - want) > 1e-6) {
+                if (cur != null) inst.removeModifier(id);
+                if (want > 1e-6) inst.addTransientModifier(new net.minecraft.world.entity.ai.attributes.AttributeModifier(id, want, net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation.ADD_VALUE));
+            }
+        }
     }
 
     private static void settleLoan(ServerPlayer p, double borrowed) {

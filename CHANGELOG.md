@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.86.0: Silver Tongue lane update (screen fixes, Marionette, Wager, Court)
+
+- **NEW:** Silver Tongue lane up to c4f13d01: Marionette, `/pact wager` (Wager Table, magicule stakes), The Court (one fixed law), Last Bargain, six more Mephisto powers and three passives, 3 advancements in the skills tab.
+- **FIXED (owner's in-game test):** the skill key jumped into the deal desk, text overlapped, art glitched. Every key now opens the Deals home page, pack textures use linear filtering, text is drawn once, long home labels shrink. Not confirmed visually after the fix.
+- **KEPT:** everything from 6.85.1 (Grimoire crash fix, Create World fix). Miren not merged.
+- **COST:** see docs/owner/handoff/silver_tongue.md.
+- **NOT DONE:** Hostile Takeover, Forgery, Clerks, Encore, Debt Collector, Vault, Merger; conditions/bounty/group/creature deals; voices text only. Not seen in a game.
+
 ## 6.85.1: fix the Summoner book crashing the game when opened
 
 - **FIXED:** opening the Grimoire (Summoner book) crashed the client ("Narrating screen", `this.minecraft` is null). Minecraft calls the screen's `added()` before the screen is set up, and the page-turn sound used the not-yet-set `minecraft` field, so the screen was left half open. The book now takes the client from `Minecraft.getInstance()`.
