@@ -60,7 +60,7 @@ public class GachaScreen extends Screen {
     private int detailH() { return Math.min(200, height - 100); }       // 6.59.0: leaves room for the name line and the buttons underneath
     private boolean hasDetail() { return width >= 560; }
     private int areaX() { return hasDetail() ? 10 + GachaArt.width(detailH()) + 14 : 0; }
-    private int viewTop() { return 112; }
+    private int viewTop() { return 130; }
     private int viewH() { return Math.max(40, height - 34 - viewTop()); }
     private int rowH() { return cardH() + 28; }
     private int perRow() { int w = GachaArt.width(cardH()), step = w + 6; return Math.max(2, Math.min(8, (width - areaX() - 16) / step)); }
@@ -69,14 +69,15 @@ public class GachaScreen extends Screen {
 
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
-        g.fill(0, 0, width, height, 0xD0080614);
+        background(g);
         GachaNet.View v = GachaClient.view();
         int cx = width / 2;
         g.drawCenteredString(font, "Unlimited Gacha", cx, 8, 0xFFE9B0);
         if (v != null) {
-            g.drawCenteredString(font, "Mana density " + v.density() + "/6 (top rarity " + NAME[GachaRules.cap(v.density())] + ")   Rolls left " + v.rollsLeft() + "   Fate Shards " + v.shards()
-                    + "   MP " + v.mana() + "/" + v.maxMana() + "   Order: " + ORDERS[v.order() % 4] + (v.wide() ? "   OPEN DENSITY" : "") + (v.cooldownSecs() > 0 ? "   Ready in " + v.cooldownSecs() + " s" : ""), cx, 22, 0xB8C4FF);
-            g.drawCenteredString(font, "UR pity " + v.pityUr() + "/" + GachaRules.UR_HARD_PITY + "   SUR pity " + v.pitySur() + "/" + GachaRules.SUR_HARD_PITY, cx, 33, 0x8890B8);
+            // 6.77.1 (owner: the header text clipped): three short lines instead of one long one, and the results row sits below them
+            g.drawCenteredString(font, "Mana density " + v.density() + "/6 (top rarity " + NAME[GachaRules.cap(v.density())] + ")" + (v.wide() ? "   OPEN DENSITY" : "") + "   Rolls left " + v.rollsLeft() + "   Fate Shards " + v.shards(), cx, 20, 0xB8C4FF);
+            g.drawCenteredString(font, "MP " + v.mana() + "/" + v.maxMana() + "   Order: " + ORDERS[v.order() % 4] + (v.cooldownSecs() > 0 ? "   Ready in " + v.cooldownSecs() + " s" : ""), cx, 31, 0xB8C4FF);
+            g.drawCenteredString(font, "UR pity " + v.pityUr() + "/" + GachaRules.UR_HARD_PITY + "   SUR pity " + v.pitySur() + "/" + GachaRules.SUR_HARD_PITY, cx, 42, 0x8890B8);
         }
         reveal(g, areaX() + (width - areaX()) / 2);
         collection(g, v, mx, my);
@@ -84,20 +85,33 @@ public class GachaScreen extends Screen {
         super.render(g, mx, my, partial);
     }
 
-    private int cardH() { return Math.max(40, Math.min(84, (height - 28 - 112 - 8 - 2 * 26) / 2)); }
+    /** 6.77.1 (owner: custom backgrounds): a deep blue-violet gradient, a slow drifting star field (40 dots, no allocation) and a gold double frame; the same look for both stages. */
+    private void background(GuiGraphics g) {
+        g.fillGradient(0, 0, width, height, 0xF0120A2A, 0xF0050310);
+        float t = (System.currentTimeMillis() % 600000L) / 1000f;
+        for (int i = 0; i < 40; i++) {
+            int sx = (int) ((i * 97L + 31) % Math.max(1, width)), sy = (int) (((i * 57L + 13) % Math.max(1, height) + t * (2 + i % 5)) % Math.max(1, height));
+            int a = 0x30 + (int) (0x40 * (0.5 + 0.5 * Math.sin(t * 1.5 + i)));
+            g.fill(sx, sy, sx + 1 + (i % 3 == 0 ? 1 : 0), sy + 1 + (i % 3 == 0 ? 1 : 0), (a << 24) | 0xE9C8FF);
+        }
+        g.renderOutline(3, 3, width - 6, height - 6, 0xAAB8893A);
+        g.renderOutline(6, 6, width - 12, height - 12, 0x55E9B0FF);
+    }
+
+    private int cardH() { return Math.max(40, Math.min(84, (height - 28 - 130 - 8 - 2 * 26) / 2)); }
 
     private void reveal(GuiGraphics g, int cx) {
         GachaNet.Reveal r = GachaClient.reveal();
         if (r == null) return;
         float t = GachaClient.revealSeconds();
         List<GachaNet.Result> l = r.results();
-        int n = l.size(), h = 58, w = GachaArt.width(h), x0 = cx - n * (w + 4) / 2;
+        int n = l.size(), h = 50, w = GachaArt.width(h), x0 = cx - n * (w + 4) / 2;
         for (int i = 0; i < n; i++) {
             float k = Math.max(0f, Math.min(1f, (t - i * 0.25f) / 0.6f));
             if (k <= 0f) continue;
             GachaNet.Result res = l.get(i);
             int col = COL[Math.min(8, res.rarity())];
-            int x = x0 + i * (w + 4), y = 46;
+            int x = x0 + i * (w + 4), y = 56;
             int glow = (int) (70 * (1f - k) + 40) << 24;
             g.fill(x - 3, y - 3, x + w + 3, y + h + 3, glow | (col & 0xFFFFFF));
             int idx = res.card();
@@ -189,10 +203,10 @@ public class GachaScreen extends Screen {
         g.pose().pushPose(); g.pose().translate(cx, y, 0); g.pose().scale(scale, scale, 1f);
         g.fill(-max * sw / 2 - 2, -1, max * sw / 2 + 1, 9, 0xAA000000);                                  // 6.59.0: a dark plate behind the row, so the stars show on every card art
         for (int i = 0; i < max; i++) {
-            boolean on = i < won;
+            boolean on = i < won;      // 6.77.1 (owner: grey stars on the super rare cards): won stars are always bright gold, the others a thin dark outline star
             float k = on ? 0.72f + 0.28f * (float) Math.sin(t * 4f - i * 0.9f) : 0f;
             int a = (int) (255 * (on ? 0.8f + 0.2f * k : 0.85f)), r = on ? 255 : 130, gg = on ? (int) (190 + 60 * k) : 130, b = on ? (int) (60 + 90 * k) : 150;
-            g.drawString(font, "\u2605", -max * sw / 2 + i * sw, 0, (a << 24) | (r << 16) | (gg << 8) | b, on);
+            g.drawString(font, on ? "\u2605" : "\u2606", -max * sw / 2 + i * sw, 0, on ? ((a << 24) | (r << 16) | (gg << 8) | b) : 0xAA6A6A86, on);
         }
         g.pose().popPose();
     }

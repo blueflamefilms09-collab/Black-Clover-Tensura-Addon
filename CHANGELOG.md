@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.77.1: Gacha screen: no clipping, bright stars, custom background; card-art prompt
+
+NEW: custom animated background for the Unlimited Gacha screen (gradient, drifting star field, gold double frame; same look for both stages). `docs/owner/gacha_card_art_prompt.md`: a ready prompt for ChatGPT with the 30 cards that still show only a symbol.
+REPLACED: the header is three short lines and the results row moved down, so the status text no longer runs into the cards; won stars are always bright gold, unwon ones a thin dark outline star (they read as grey before).
+KEPT: everything else on the screen.
+COST: 40 small rectangles per frame on the screen only.
+TESTS: nothing new (client drawing; CI builds it).
+NOT DONE: real card art for the 30 symbol cards (needs the images from ChatGPT; I cannot paint them here), a separate background per stage (the screen does not know the stage), nothing seen in a game.
+
 ## 6.77.0: Gacha followers: real stats, gear, engravings; roll text; Waxing Moonblade; Mana Sense merged
 
 NEW: `FollowerGear`: every follower is summoned wearing armour and holding a weapon (the seven UR/SUR cards wear their own approved sets; every other card wears a vanilla set of its rank and a sword or bow by role), all engraved with Tensura engravings (the mod's own items through their engraving tables). Setting `followerGear` (default on). Mana Sense is now a sixth mode of Unlimited Gacha (both stages). Summoner summons get a real Tensura EP (health x 1000) with full magicule and aura.
