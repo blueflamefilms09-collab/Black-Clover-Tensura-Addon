@@ -37,7 +37,7 @@ public final class PactService {
 
     /** What the desk sends: everything the maker chose. Items of the maker's side come as inventory slots, the server turns them into goods. */
     public record Draft(String title, String print, String targetName, long hours, boolean oneTime, boolean noViolence, PactDeal.WayOut way,
-                        List<PactGood> targetGives, List<PactGood> targetGets, List<int[]> makerItems) {
+                        List<PactGood> targetGives, List<PactGood> targetGets, List<int[]> makerItems, String condMob, int condN) {
     }
 
     // ------------------------------------------------------------------ who is a deal maker
@@ -133,6 +133,12 @@ public final class PactService {
         deal.oneTime = d.oneTime(); deal.noViolence = d.noViolence(); deal.wayOut = d.way() == null ? PactDeal.WayOut.AGREED : d.way();
         long hours = Math.max(0L, Math.min(24L * 365, d.hours()));
         deal.durationMillis = hours * 3600_000L;
+        String cm = clean(d.condMob(), 60);
+        if (!cm.isEmpty()) {
+            var rl = ResourceLocation.tryParse(cm);
+            if (rl == null || !net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.containsKey(rl) || d.condN() < 1 || d.condN() > 500) return "bad_goods";
+            deal.condMob = cm; deal.condN = d.condN();
+        }
         deal.ultimate = ult; deal.createdAt = System.currentTimeMillis();
         for (PactGood g : gives) deal.targetGives.add(timed(g, hours));
         for (PactGood g : gets) deal.targetGets.add(timed(g, hours));
@@ -470,7 +476,7 @@ public final class PactService {
             if (!d.running()) continue;
             parties.add(d.maker);
             if (d.target != null) parties.add(d.target);
-            if (d.timeIsUp(now)) end(server, st, d, PactRules.End.DONE);
+            if (d.timeIsUp(now)) end(server, st, d, d.condN > 0 && d.condDone < d.condN ? PactRules.End.BROKEN_BY_TARGET : PactRules.End.DONE);
             else if (d.graceOver(now, PactConfig.graceTicks())) fault(server, st, d);
         }
         for (UUID u : parties) reconcile(online(server, u), st);
@@ -530,6 +536,23 @@ public final class PactService {
         }
     }
 
+    /** The partner killed something: counts toward the task of every running deal he is in. When the task is done the deal is kept and ends. */
+    public static void onKill(ServerPlayer killer, net.minecraft.world.entity.LivingEntity dead) {
+        MinecraftServer server = killer.getServer();
+        if (server == null || !PactConfig.enabled()) return;
+        PactStore st = PactStore.get(server);
+        String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).toString();
+        for (UUID id : new ArrayList<>(st.active)) {
+            PactDeal d = st.deals.get(id);
+            if (d == null || !d.running() || d.condN <= 0 || !killer.getUUID().equals(d.target) || !d.condMob.equals(type)) continue;
+            d.condDone++;
+            st.setDirty();
+            say(killer, "pact.task", "Deal %s: %s of %s.", d.number(), d.condDone, d.condN);
+            PactVoice.say(killer, "task_done");
+            if (d.condDone >= d.condN) end(server, st, d, PactRules.End.DONE);
+        }
+    }
+
     // ------------------------------------------------------------------ login
 
     public static void onLogin(ServerPlayer p) {
@@ -585,7 +608,7 @@ public final class PactService {
                 slots.add(new int[]{slot, tmpl.getCount()});
             } else gets.add(clean(g));
         }
-        return write(maker, new Draft(old.title, old.print, "", old.durationMillis / 3600_000L, false, old.noViolence, old.wayOut, gives, gets, slots));
+        return write(maker, new Draft(old.title, old.print, "", old.durationMillis / 3600_000L, false, old.noViolence, old.wayOut, gives, gets, slots, old.condMob, old.condN));
     }
 
     private static PactGood clean(PactGood g) { return new PactGood(g.kind(), g.id(), g.amount(), g.how(), g.hours(), ""); }

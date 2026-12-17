@@ -154,7 +154,7 @@ public final class PactNet {
         for (int i = 0; i < il.size() && i < PactDeal.MAX_GOODS; i++) items.add(new int[]{il.getCompound(i).getInt("slot"), il.getCompound(i).getInt("n")});
         int way = Math.max(0, Math.min(3, t.getInt("way")));
         PactService.Draft d = new PactService.Draft(t.getString("title"), t.getString("print"), t.getString("target"), Math.max(0, t.getLong("hours")), t.getBoolean("one"), t.getBoolean("nv"),
-                PactDeal.WayOut.values()[way], gives, gets, items);
+                PactDeal.WayOut.values()[way], gives, gets, items, t.getString("cmob"), t.getInt("cn"));
         return PactService.write(p, d);
     }
 
@@ -255,7 +255,7 @@ public final class PactNet {
             c.putString("other", isMaker ? (d.targetName.isEmpty() ? "anybody" : d.targetName) : d.makerName);
             c.putString("text", PactWords.sentence(d, PactService::nameOfId));
             c.putBoolean("one", d.oneTime); c.putBoolean("mayEnd", d.mayEnd(p.getUUID())); c.putInt("faults", d.faults); c.putDouble("debt", d.debt);
-            c.putLong("left", d.durationMillis <= 0 || !d.running() ? -1L : Math.max(0L, d.signedAt + d.durationMillis - System.currentTimeMillis()));
+            c.putString("task", d.condN > 0 ? d.condDone + "/" + d.condN + " " + PactService.nameOfId(d.condMob) : ""); c.putLong("left", d.durationMillis <= 0 || !d.running() ? -1L : Math.max(0L, d.signedAt + d.durationMillis - System.currentTimeMillis()));
             l.add(c);
         }
         t.put("deals", l);
@@ -290,6 +290,7 @@ public final class PactNet {
         rules.add(StringTag.valueOf("Way out: " + switch (d.wayOut) { case AGREED -> "when both agree"; case MAKER -> "the maker may end it"; case TARGET -> "you may end it"; case BOTH -> "either may end it"; }));
         if (d.noViolence) rules.add(StringTag.valueOf("No violence between the two of you"));
         rules.add(StringTag.valueOf(d.oneTime ? "One time: this book is used up" : "The maker may write it again for others"));
+        if (d.condN > 0) rules.add(StringTag.valueOf("Task: defeat " + d.condN + " x " + PactService.nameOfId(d.condMob) + " (" + d.condDone + " done)"));
         t.put("rules", rules);
         toClient(p, t);
     }

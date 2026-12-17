@@ -32,6 +32,8 @@ public final class PactDeal {
     public boolean red;                            // the server saw a very bad deal for the partner when it was written
     public boolean makerLocked;                    // the maker's items are inside the deal (taken from him when the book was written)
     public boolean makerWantsEnd, targetWantsEnd; // for WayOut.AGREED
+    public String condMob = "";                  // a task the partner must do: defeat condN of this entity type ("" = none)
+    public int condN, condDone;
     public double debt;                            // what the partner still owes the maker after BROKEN (points of magicule)
     public final List<PactGood> targetGives = new ArrayList<>();
     public final List<PactGood> targetGets = new ArrayList<>();

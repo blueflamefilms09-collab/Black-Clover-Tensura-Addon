@@ -51,6 +51,7 @@ public final class PactFight {
         long instalmentsUntil; final List<double[]> parts = new ArrayList<>();       // {part amount, parts left}
         long honeyUntil; int witnessHits; long witnessUntil;
         int used;                                                                     // powers used, for Fifth One Free
+        long forgeUntil; PactPower lastPower; long lastPowerAt;
         long courtUntil; double cx, cy, cz; long bargainReady;
         UUID blackmailFoe; long blackmailUntil; long counterUntil;
         double wall; long wallUntil; long houseUntil, trueUntil, afterUntil;           // Ironclad, House Always Wins, True Form (and the double price after it)
@@ -65,6 +66,8 @@ public final class PactFight {
     static final Map<UUID, double[]> COURTS = new HashMap<>();
     /** Marionette: foe -> {caster least bits unused, until tick}; value holds the caster's UUID and the end tick. */
     static final Map<UUID, Object[]> STRINGS = new HashMap<>();
+    /** Debt Collector: foe -> {owner uuid, until tick, next blow tick}. Hostile Takeover: mob -> {original owner uuid or null, until tick, taker uuid}. Both capped. */
+    static final Map<UUID, Object[]> HUNTS = new HashMap<>(), TAKEN = new HashMap<>();
     private static final ThreadLocal<Boolean> PAYING = new ThreadLocal<>();
 
     static State STATES_GET(ServerPlayer p) { return STATES.get(p.getUUID()); }
@@ -74,7 +77,7 @@ public final class PactFight {
     static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
     /** Logout, death, dimension change: forget everything of this player. */
-    public static void forget(UUID id) { STATES.remove(id); COURTS.remove(id); STRINGS.values().removeIf(o -> id.equals(o[0])); }
+    public static void forget(UUID id) { HUNTS.values().removeIf(o -> id.equals(o[0])); STATES.remove(id); COURTS.remove(id); STRINGS.values().removeIf(o -> id.equals(o[0])); }
 
     public static void forget(ServerPlayer p) { STATES.remove(p.getUUID()); PactMephisto.forget(p); }
 
@@ -122,7 +125,7 @@ public final class PactFight {
         boolean done = run(p, inst, power, ultimate, frac, now, st);
         if (!done) return;                                                         // nothing happened: nothing is paid and no wait starts
         if (price > 0) NUSkill.charge(inst, p, mode, price);
-        st.used++;
+        st.used++; st.lastPower = power; st.lastPowerAt = now;
         int wait = PactPower.waitTicks(power, ultimate, ultimate);
         if (wait > 0) NUSkill.cooldown(inst, mode, wait);
         NUSkill.grow(inst, p, 1.0 + power.costPercent);
@@ -337,6 +340,7 @@ public final class PactFight {
             State vs = STATES.get(vp.getUUID());
             if (vs != null) {
                 if (now < vs.wallUntil && vs.wall > 0 && amount > 0) { double[] r = PactRules.ironclad(amount, vs.wall); vs.wall = r[1]; if (r[0] <= 0) { e.setCanceled(true); return; } amount = (float) r[0]; }
+                if (now < vs.forgeUntil && amount > 0 && src instanceof LivingEntity fo) { vs.forgeUntil = 0; e.setCanceled(true); for (LivingEntity other : SkillTargets.foes(vp, vp.position(), 16)) if (other != fo) { other.hurt(vp.damageSources().indirectMagic(vp, vp), amount); break; } return; }
                 if (now < vs.counterUntil && src instanceof LivingEntity al && amount > 0) { vs.counterUntil = 0; e.setCanceled(true); al.hurt(vp.damageSources().indirectMagic(vp, vp), (float) Math.min(amount * 1.5, PactRules.RAW_COUNTER_MAX * scale())); al.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 6)); return; }
                 if (vs.blackmailFoe != null && now < vs.blackmailUntil && src instanceof LivingEntity bm && bm.getUUID().equals(vs.blackmailFoe)) bm.hurt(vp.damageSources().indirectMagic(vp, vp), bm.getMaxHealth() * (boss(bm) ? 0.005f : 0.03f));
                 if (vs.witnessHits > 0 && now < vs.witnessUntil) { vs.witnessHits--; e.setCanceled(true); vp.displayClientMessage(Component.literal("The clerk takes the blow."), true); return; }
@@ -370,6 +374,29 @@ public final class PactFight {
     }
 
     // ------------------------------------------------------------------ the tick (every 10 ticks, returns at once when idle)
+
+    private static void upkeep(MinecraftServer server) {
+        for (var it = HUNTS.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            ServerPlayer c = server.getPlayerList().getPlayer((UUID) en.getValue()[0]);
+            if (c == null || !c.isAlive() || c.level().getGameTime() >= (long) en.getValue()[1]) { it.remove(); continue; }
+            var foe = c.serverLevel().getEntity(en.getKey());
+            if (!(foe instanceof LivingEntity f) || !f.isAlive()) { it.remove(); continue; }
+            long now = c.level().getGameTime();
+            if (now >= (long) en.getValue()[2]) {
+                en.getValue()[2] = now + 60;
+                double raw = PactRules.RAW_COLLECTOR + PactRules.RAW_COLLECTOR_SEAL * sealsOn(f, now);
+                for (int i = 0; i < 2; i++) f.hurt(c.damageSources().indirectMagic(c, c), BalanceLaw.damage(c, f, (float) (raw * scale()), 1.0, null));
+            }
+        }
+        for (var it = TAKEN.entrySet().iterator(); it.hasNext(); ) {
+            var en = it.next();
+            ServerPlayer c = server.getPlayerList().getPlayer((UUID) en.getValue()[2]);
+            if (c != null && c.level().getGameTime() < (long) en.getValue()[1]) continue;
+            if (c != null && c.serverLevel().getEntity(en.getKey()) instanceof net.minecraft.world.entity.TamableAnimal t) { t.setOwnerUUID((UUID) en.getValue()[0]); t.setTarget(null); }
+            it.remove();
+        }
+    }
 
     /** Every tick, but only while a Marionette runs: the foe moves as the caster moves. Returns at once otherwise. */
     public static void fast(MinecraftServer server) {
@@ -410,6 +437,7 @@ public final class PactFight {
                 if (!boss(m) || ticks % 20 == 3) m.setTarget(null);
             }
         }
+        if (!HUNTS.isEmpty() || !TAKEN.isEmpty()) upkeep(server);
         if (!COURTS.isEmpty()) { long g = server.overworld().getGameTime(); COURTS.values().removeIf(c -> c[0] < g - 40); }
         if (ticks % 200 == 3 && !SEALS.isEmpty()) prune(server.overworld().getGameTime());
     }

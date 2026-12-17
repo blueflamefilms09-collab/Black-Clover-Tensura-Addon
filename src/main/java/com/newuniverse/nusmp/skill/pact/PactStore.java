@@ -39,7 +39,9 @@ public final class PactStore extends SavedData {
         public final List<CompoundTag> pending = new ArrayList<>();
         /** The storage of the deal skills: one SNBT string for each slot ("" = empty), 135 slots (Mephisto 243). The page that opens next. */
         public final List<String> storage = new ArrayList<>();
-        public int storagePage;
+        public int storagePage, vaultPage;
+        /** The Vault of Mephisto: 108 more places, one SNBT string each. */
+        public final List<String> vault = new ArrayList<>();
         public long wagerDay; public int wagerCount;
     }
 
@@ -125,7 +127,7 @@ public final class PactStore extends SavedData {
             t.putString("status", d.status.name()); t.putString("way", d.wayOut.name());
             t.putBoolean("one", d.oneTime); t.putBoolean("nv", d.noViolence); t.putBoolean("ult", d.ultimate); t.putBoolean("red", d.red);
             t.putLong("c", d.createdAt); t.putLong("s", d.signedAt); t.putLong("e", d.endedAt); t.putLong("dur", d.durationMillis);
-            t.putInt("f", d.faults); t.putLong("fa", d.faultAt); t.putBoolean("lock", d.makerLocked); t.putBoolean("mw", d.makerWantsEnd); t.putBoolean("tw", d.targetWantsEnd); t.putDouble("debt", d.debt);
+            t.putInt("f", d.faults); t.putLong("fa", d.faultAt); t.putBoolean("lock", d.makerLocked); t.putBoolean("mw", d.makerWantsEnd); t.putBoolean("tw", d.targetWantsEnd); t.putDouble("debt", d.debt); t.putString("cm", d.condMob); t.putInt("cn", d.condN); t.putInt("cd", d.condDone);
             t.put("gives", goods(d.targetGives)); t.put("gets", goods(d.targetGets));
             dl.add(t);
         }
@@ -150,7 +152,10 @@ public final class PactStore extends SavedData {
             t.put("pending", pe);
             ListTag sl = new ListTag();
             for (String x : p.storage) sl.add(net.minecraft.nbt.StringTag.valueOf(x));
-            t.put("store", sl); t.putInt("page", p.storagePage); t.putLong("wday", p.wagerDay); t.putInt("wn", p.wagerCount);
+            t.put("store", sl);
+            ListTag vl = new ListTag();
+            for (String x : p.vault) vl.add(net.minecraft.nbt.StringTag.valueOf(x));
+            t.put("vault", vl); t.putInt("vpage", p.vaultPage); t.putInt("page", p.storagePage); t.putLong("wday", p.wagerDay); t.putInt("wn", p.wagerCount);
             pl.add(t);
         }
         tag.put("players", pl);
@@ -173,7 +178,7 @@ public final class PactStore extends SavedData {
                 d.status = PactDeal.Status.valueOf(t.getString("status")); d.wayOut = PactDeal.WayOut.valueOf(t.getString("way"));
                 d.oneTime = t.getBoolean("one"); d.noViolence = t.getBoolean("nv"); d.ultimate = t.getBoolean("ult"); d.red = t.getBoolean("red");
                 d.createdAt = t.getLong("c"); d.signedAt = t.getLong("s"); d.endedAt = t.getLong("e"); d.durationMillis = t.getLong("dur");
-                d.faults = t.getInt("f"); d.faultAt = t.getLong("fa"); d.makerLocked = t.getBoolean("lock"); d.makerWantsEnd = t.getBoolean("mw"); d.targetWantsEnd = t.getBoolean("tw"); d.debt = t.getDouble("debt");
+                d.faults = t.getInt("f"); d.faultAt = t.getLong("fa"); d.makerLocked = t.getBoolean("lock"); d.makerWantsEnd = t.getBoolean("mw"); d.targetWantsEnd = t.getBoolean("tw"); d.debt = t.getDouble("debt"); d.condMob = t.getString("cm"); d.condN = t.getInt("cn"); d.condDone = t.getInt("cd");
                 readGoods(t.getList("gives", Tag.TAG_COMPOUND), d.targetGives); readGoods(t.getList("gets", Tag.TAG_COMPOUND), d.targetGets);
                 s.deals.put(d.id, d);
                 if (d.status == PactDeal.Status.OPEN || d.status == PactDeal.Status.RUNNING) s.active.add(d.id);
@@ -197,6 +202,9 @@ public final class PactStore extends SavedData {
             for (int j = 0; j < pe.size() && j < 200; j++) p.pending.add(pe.getCompound(j).copy());
             ListTag sl = t.getList("store", Tag.TAG_STRING);
             for (int j = 0; j < sl.size() && j < 243; j++) p.storage.add(sl.getString(j));
+            ListTag vl = t.getList("vault", Tag.TAG_STRING);
+            for (int j = 0; j < vl.size() && j < 108; j++) p.vault.add(vl.getString(j));
+            p.vaultPage = t.getInt("vpage");
             p.storagePage = t.getInt("page"); p.wagerDay = t.getLong("wday"); p.wagerCount = t.getInt("wn");
             s.players.put(t.getUUID("id"), p);
         }

@@ -47,6 +47,7 @@ public final class PactBoot {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> { PactVoice.forget(e.getEntity().getUUID()); PactDebts.forget(e.getEntity().getUUID()); if (e.getEntity() instanceof ServerPlayer sp) com.newuniverse.nusmp.skill.PactFight.forget(sp); });
         NeoForge.EVENT_BUS.addListener(PactBoot::onServerTick);
         NeoForge.EVENT_BUS.addListener(PactBoot::onDamage);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) -> { if (e.getSource().getEntity() instanceof ServerPlayer k) PactService.onKill(k, e.getEntity()); });
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(PactCommand.node()));
         PactSelfTests.register();
     }
