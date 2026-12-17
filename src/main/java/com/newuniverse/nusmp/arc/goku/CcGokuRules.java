@@ -47,6 +47,12 @@ public final class CcGokuRules {
       return Double.isFinite(v) && v > 0 ? v : fallback;
    }
 
+   /** The index of the form with this id, 0 (Base) when unknown. */
+   public static int indexOfId(String id) {
+      for (int i = 0; i < FORMS.size(); i++) if (FORMS.get(i).id().equals(id)) return i;
+      return 0;
+   }
+
    private static Form form(int i) {
       return FORMS.get(Math.max(0, Math.min(FORMS.size() - 1, i)));
    }

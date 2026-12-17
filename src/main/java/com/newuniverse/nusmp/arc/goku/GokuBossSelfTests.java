@@ -48,8 +48,12 @@ public final class GokuBossSelfTests {
         double strong = CcGokuRules.baseEp(5.0e12, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
         if (strong < 5.0e12 * 2.0 * GokuBossConfig.ccPlayerMultiplier() / 2.0 - 1.0) bad.add("he does not grow with a 5 trillion EP player: " + strong);
         for (int i = 0; i < GokuLadder.size(); i++) if (!CcGokuRules.FORMS.get(CcGokuRules.fromOldIndex(i)).id().equals(GokuLadder.step(i).id())) bad.add("old form " + i + " does not convert");
+        double cap = GokuEpCap.tensuraCap();
+        if (cap < 0.0 || Double.isNaN(cap)) bad.add("Tensura cap reads " + cap);
+        if (cap > 0.0 && CcGokuRules.written(CcGokuRules.trueEp(1.0e8, CcGokuRules.FORMS.size() - 1, cap, GokuBossConfig.ccCapMargin()), cap) > cap) bad.add("the written EP passes Tensura's cap");
+        if (cap > 0.0 && CcGokuRules.trueEp(1.0e8, CcGokuRules.FORMS.size() - 1, cap, 0.10) <= cap) bad.add("the last form does not stand above Tensura's cap " + cap);
         if (CcGokuRules.listed(GokuBossConfig.strongerThanGoku(), "anime_multiverse:goku_boss") && GokuBossConfig.strongerThanGoku().isBlank()) bad.add("the lore list reads wrong");
-        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku: 14 forms, EP rule (base " + String.format(java.util.Locale.ROOT, "%.3g", b) + "), old-save conversion and settings are in place (ccGoku=" + GokuBossConfig.ccGoku() + ")")
+        return bad.isEmpty() ? SelfTests.Result.ok("CC Goku: 14 forms, EP rule (base " + String.format(java.util.Locale.ROOT, "%.3g", b) + "), old-save conversion and settings are in place (ccGoku=" + GokuBossConfig.ccGoku() + ", Tensura base EP cap " + String.format(java.util.Locale.ROOT, "%.3g", cap) + ")")
                 : SelfTests.Result.fail(bad.size() + " problem(s): " + String.join(" | ", bad.subList(0, Math.min(5, bad.size()))));
     }
 

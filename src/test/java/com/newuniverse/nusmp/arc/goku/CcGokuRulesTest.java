@@ -78,6 +78,12 @@ class CcGokuRulesTest {
         assertEquals(4e9, CcGokuRules.trueEp(1e8, top, cap, 50), 1.0);
     }
 
+    @Test void idsMapToForms() {
+        for (int i = 0; i < CcGokuRules.FORMS.size(); i++) assertEquals(i, CcGokuRules.indexOfId(CcGokuRules.FORMS.get(i).id()));
+        assertEquals(0, CcGokuRules.indexOfId("nope"));
+        assertEquals(0, CcGokuRules.indexOfId(null));
+    }
+
     @Test void loreList() {
         assertFalse(CcGokuRules.listed("", "anime_multiverse:lucius"));
         assertFalse(CcGokuRules.listed(null, "x"));

@@ -109,6 +109,8 @@ public class GokuBoss extends ArcBoss {
     private int dimPlayers = 0;
     private boolean dimRead = false;
     private double lastEpWritten = -1.0;
+    /** CC Goku: the Base EP held for the fight (it only goes up, then is forgotten) and his TRUE EP in the form he is in (no ceiling; Tensura only holds {@link CcGokuRules#written} of it). */
+    private double ccHeld = 0.0, trueEp = 0.0;
     private GokuBossMath.Reading reading = new GokuBossMath.Reading(GokuBossMath.Preset.OVERPOWERED.floorEp(), GokuBossMath.Source.PRESET);
     private int players = 1;
     private boolean scanned, modsApplied;
@@ -522,11 +524,29 @@ public class GokuBoss extends ArcBoss {
         if (plain != cur + 1 || playerEp <= 0.0) return plain;                    // only a one-step change is made smarter
         int top = omega.ladderTop();
         int lastIdx = GokuBossConfig.omega() ? GokuLadder.last() : GokuLadder.CLASSIC_LAST;
+        if (GokuBossConfig.ccGoku()) return Math.max(plain, GokuLadder.target(cur, top, playerEp, ccTrueEp(cur), GokuBossConfig.maxFormSkip()));
         double mine = GokuBossConfig.epTame()
                 ? GokuEp.tamed(cur, lastIdx, GokuBossConfig.epStart(), GokuBossConfig.epEnd(), spawnBase(), GokuBossConfig.epCeiling(), GokuBossConfig.epMaxClimb())
                 : GokuEp.ep(cur, lastIdx, GokuBossConfig.epStart(), GokuBossConfig.epEnd());
         return Math.max(plain, GokuLadder.target(cur, top, playerEp, mine, GokuBossConfig.maxFormSkip()));
     }
+
+    /** CC Goku: his Base EP: the larger of ccBaseEp and ccPlayerMultiplier x the strongest player within {@link #SCAN_RADIUS} (read at the start and at every scan); in a fight it only goes up, out of a fight it is forgotten. */
+    private double ccBase() {
+        double strongest = GokuBossConfig.epScaling() ? playerEp : 0.0;
+        double b = CcGokuRules.baseEp(strongest, GokuBossConfig.ccBaseEp(), GokuBossConfig.ccPlayerMultiplier());
+        if (!fightActive()) { ccHeld = 0.0; return b; }
+        ccHeld = CcGokuRules.held(ccHeld, b);
+        return ccHeld;
+    }
+
+    /** CC Goku: his true EP in ladder step {@code idx} (the ladder step is turned into the CC form of the same id). */
+    private double ccTrueEp(int idx) {
+        return CcGokuRules.trueEp(ccBase(), CcGokuRules.indexOfId(GokuLadder.step(idx).id()), GokuEpCap.tensuraCap(), GokuBossConfig.ccCapMargin());
+    }
+
+    /** CC Goku: his true EP in his current form (0 before his first scan or with ccGoku off). For the admin command, the tests and the other bosses' rule. */
+    public double trueEp() { return trueEp; }
 
     /** 4.102.0 smart spawn: his Base EP from the players (heaviest share of all bosses), never below his own start. */
     private double spawnBase() {
@@ -556,6 +576,17 @@ public class GokuBoss extends ArcBoss {
     /** 4.102.0: his own Tensura Existence Points follow the form (once per form change, never per tick; see {@link GokuEp}). A creature without Tensura data is left alone. */
     private void applyEp(int idx) {
         if (!GokuBossConfig.epLadder() || level().isClientSide) return;
+        if (GokuBossConfig.ccGoku()) {
+            double t = ccTrueEp(idx);
+            trueEp = t;
+            double v = CcGokuRules.written(t, GokuEpCap.tensuraCap());          // Tensura clamps to its own cap: it gets the cap, the mod keeps the true number
+            if (v == lastEpWritten) return;
+            lastEpWritten = v;
+            try {
+                io.github.manasmods.tensura.util.EnergyHelper.setBaseMaxEP(this, v);
+            } catch (RuntimeException | LinkageError noTensuraData) { /* no Tensura data on this creature */ }
+            return;
+        }
         int top = GokuBossConfig.omega() ? GokuLadder.last() : GokuLadder.CLASSIC_LAST;
         double v = GokuBossConfig.epTame()
                 ? GokuEp.withPlayersCapped(GokuEp.tamed(idx, top, GokuBossConfig.epStart(), GokuBossConfig.epEnd(), spawnBase(), GokuBossConfig.epCeiling(), GokuBossConfig.epMaxClimb()),
@@ -957,6 +988,7 @@ public class GokuBoss extends ArcBoss {
         tag.putInt("GokuForm", formIdx());
         tag.putLong("GokuFight", fightTicks);
         tag.putBoolean("GokuBarBreak", barBreak);
+        if (trueEp > 0.0) tag.putDouble("GokuTrueEp", trueEp);
     }
 
     @Override
@@ -965,6 +997,7 @@ public class GokuBoss extends ArcBoss {
         entityData.set(FORM_IDX, GokuLadder.clamp(tag.getInt("GokuForm")));
         fightTicks = Math.max(0L, tag.getLong("GokuFight"));
         barBreak = tag.getBoolean("GokuBarBreak");
+        trueEp = Math.max(0.0, tag.getDouble("GokuTrueEp"));
         modsApplied = false;                                    // the transient modifiers are not saved: applied again on the first tick
         scanned = false;
     }
