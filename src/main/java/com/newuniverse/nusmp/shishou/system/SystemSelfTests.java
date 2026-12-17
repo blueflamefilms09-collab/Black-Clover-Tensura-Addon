@@ -44,6 +44,11 @@ public final class SystemSelfTests {
         if (SystemGate.releaseAllowed(true, false) || !SystemGate.releaseAllowed(true, true) || !SystemGate.releaseAllowed(false, false)) return Result.fail("the Potential Release mastery gate is wrong");
         if (!SystemGate.startsStory(true, true, SystemState.STAGE_SHINSO, false, 1.0) || SystemGate.startsStory(true, false, SystemState.STAGE_SHINSO, false, 0.0) || SystemGate.startsStory(true, true, SystemState.STAGE_LADY, false, 0.0)) return Result.fail("the System Lady story trigger is wrong");
         if (SystemGate.points(0.04, 100.0) != 4.0 || SystemGate.percent(50, 100) != 50) return Result.fail("the mastery share maths is wrong");
-        return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save, release and mastery-gate rules hold");
+        java.util.Set<String> castIds = new java.util.HashSet<>();
+        for (SystemCastRules.Cast c : SystemCastRules.Cast.values()) if (!castIds.add(c.id)) return Result.fail("two casts share the id " + c.id);
+        if (SystemCastRules.Cast.values().length >= SystemCastRules.SW_BASE) return Result.fail("the casts reach the behaviour-switch bits");
+        if (SystemSkillCatalogue.all().size() < SystemSkillCatalogue.SLOTS) return Result.fail("the merged Sword skills window has empty slots");
+        for (SystemRules.Node n : SystemRules.Node.values()) if (n.ordinal() < SystemRules.Node.SWORD_SENSORY.ordinal() && java.util.Arrays.stream(SystemCastRules.Cast.values()).noneMatch(c -> c.node == n)) return Result.fail("the System skill " + n.english + " has no cast");
+        return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save, release and mastery-gate rules hold; every System skill has a cast and the Sword skills window is full");
     }
 }

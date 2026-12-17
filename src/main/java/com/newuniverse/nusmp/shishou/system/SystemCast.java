@@ -34,9 +34,12 @@ final class SystemCast {
     private SystemCast() {}
 
     private static final Map<UUID, long[]> READY = new HashMap<>();
+    /** Lane shinso-ui: game tick until which Parallel Thought / High-Speed Thought shorten the rests, and the form each wielder wears (per UUID, dropped at logout). */
+    private static final Map<UUID, Long> PARALLEL_UNTIL = new HashMap<>(), FAST_UNTIL = new HashMap<>();
+    private static final Map<UUID, Integer> FORM = new HashMap<>();
 
-    static void forget(UUID id) { READY.remove(id); }
-    static void clear() { READY.clear(); }
+    static void forget(UUID id) { READY.remove(id); PARALLEL_UNTIL.remove(id); FAST_UNTIL.remove(id); FORM.remove(id); }
+    static void clear() { READY.clear(); PARALLEL_UNTIL.clear(); FAST_UNTIL.clear(); FORM.clear(); }
 
     private static void say(ServerPlayer p, String text, ChatFormatting c) { p.displayClientMessage(Component.literal(text).withStyle(c), true); }
 
@@ -64,10 +67,16 @@ final class SystemCast {
             case QUICK_ZONE -> quickZone(p, sl, c);
             case FINISHING_FLASH -> sword(p, sl, c);
             case SENSORY -> sensory(p, sl, c);
+            case PARALLEL_THOUGHT -> parallel(p, sl, c, rest, now);
+            case FORM_CHANGE -> form(p, sl);
+            case MANA_DOPPELGANGER -> doppelganger(p, sl, c);
+            case SKILL_TAKER -> skillTaker(p, sl, c);
+            case HIGH_SPEED_THOUGHT -> highSpeed(p, sl, c, now);
         };
         if (!did) return false;
         if (!free) s.spendAuthority(now, c.cost);
-        rest[c.ordinal()] = now + SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) / (free ? 3 : 1);
+        double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
+        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought) / (free ? 3 : 1);
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
         say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
@@ -253,6 +262,81 @@ final class SystemCast {
             sl.playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_NETHERITE.value(), SoundSource.PLAYERS, 1.0f, 0.7f);
         }
         say(p, "《Shishou merges with the wielder as armour.》", ChatFormatting.GOLD);
+        return true;
+    }
+
+    // ---------------------------------------------------------------- lane shinso-ui: the five casts of the nodes that had none
+    /** Parallel Thought: for 12 seconds every rest is halved and the ones running now are cut in half; a faint speed. One map write, no query. */
+    private static boolean parallel(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c, long[] rest, long now) {
+        PARALLEL_UNTIL.put(p.getUUID(), now + SystemCastRules.PARALLEL_TICKS);
+        for (int i = 0; i < rest.length; i++) if (i != c.ordinal() && rest[i] > now) rest[i] = now + (rest[i] - now) / 2;
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SystemCastRules.PARALLEL_TICKS, 0, false, false));
+        VfxSpawn.sendFollowing(sl, VfxShape.MIRROR_PANE, p, p.position(), 0xFF9FD8FF, 50, 1.1f);
+        sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 0.6f, 1.7f);
+        say(p, "《Parallel Thought: two lines of thought. Every cast rests half as long for 12 s.》", ChatFormatting.AQUA);
+        return true;
+    }
+
+    /** High-Speed Thought: 10 seconds of quick hands (haste, speed) and a further quarter off every rest. */
+    private static boolean highSpeed(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c, long now) {
+        FAST_UNTIL.put(p.getUUID(), now + SystemCastRules.FAST_TICKS);
+        p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, SystemCastRules.FAST_TICKS, 1, false, false));
+        p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SystemCastRules.FAST_TICKS, 1, false, false));
+        VfxSpawn.sendFollowing(sl, VfxShape.WATER_DRESS, p, p.position(), 0xFFB6F2FF, 40, 1.0f);
+        sl.playSound(null, p.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.PLAYERS, 0.9f, 1.9f);
+        say(p, "《High-Speed Thought: the world slows to a crawl.》", ChatFormatting.AQUA);
+        return true;
+    }
+
+    /** Form Transformation: each press changes Shishou into the next form for 30 seconds: Katana (strength), Rapier (speed and haste), Spear (resistance and jump). Effects only, they end by themselves. */
+    private static boolean form(ServerPlayer p, ServerLevel sl) {
+        int f = SystemCastRules.nextForm(FORM.getOrDefault(p.getUUID(), -1));
+        FORM.put(p.getUUID(), f);
+        List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> formEffects = List.of(MobEffects.DAMAGE_BOOST, MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.DAMAGE_RESISTANCE, MobEffects.JUMP);
+        for (var e : formEffects) p.removeEffect(e);
+        switch (f) {
+            case 0 -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 600, 1, false, true));
+            case 1 -> { p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 600, 2, false, true)); p.addEffect(new MobEffectInstance(MobEffects.DIG_SPEED, 600, 1, false, true)); }
+            default -> { p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 600, 1, false, true)); p.addEffect(new MobEffectInstance(MobEffects.JUMP, 600, 1, false, true)); }
+        }
+        VfxSpawn.sendFollowing(sl, VfxShape.WEAPON_CONSTRUCTS, p, p.position(), f == 0 ? 0xFFFFE9A8 : f == 1 ? 0xFFB6F2FF : 0xFFCFA8FF, 30, 1.0f);
+        sl.playSound(null, p.blockPosition(), SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.9f, 1.2f + f * 0.2f);
+        say(p, "《Form: " + SystemCastRules.FORMS[f] + " (30 s). Press again for the next form.》", ChatFormatting.GOLD);
+        return true;
+    }
+
+    /** Doppelganger Creation: three blades of mana, copies of the sword, strike the creature in sight at once (one query). */
+    private static boolean doppelganger(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        LivingEntity t = lookTarget(p, sl, c.range);
+        if (t == null) { say(p, "《No target in sight for the copies.》", ChatFormatting.GRAY); return false; }
+        for (int k = 0; k < 3; k++) hit(p, sl, t, c.raw);
+        Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
+        for (int k = 0; k < 3; k++) {
+            double a = k * Math.PI * 2 / 3;
+            VfxSpawn.send(sl, VfxShape.WEAPON_CONSTRUCTS, at.add(Math.cos(a) * 3, 1.5, Math.sin(a) * 3), at, 0xFFFFF4C2, 16, 0.9f);
+        }
+        sl.playSound(null, t.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.PLAYERS, 0.8f, 1.5f);
+        return true;
+    }
+
+    /** Skill Taker SP: takes the skill Skill Eater would get from the creature in sight (the steal table, always succeeding, and a borrowed skill of another mod when it has one). Nothing to take = nothing spent. */
+    private static boolean skillTaker(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        LivingEntity t = lookTarget(p, sl, c.range);
+        if (t == null) { say(p, "《No creature in sight to take a skill from.》", ChatFormatting.GRAY); return false; }
+        var data = com.newuniverse.nusmp.shishou.ShishouData.get();
+        var rec = data.record();
+        String id = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()).toString();
+        var row = com.newuniverse.nusmp.shishou.ShishouStealTable.lookup(id, t instanceof net.minecraft.world.entity.monster.Creeper k && k.isPowered());
+        String got = null;
+        if (row != null && rec.learn(row.skill())) got = row.skill().english();
+        var borrowed = com.newuniverse.nusmp.shishou.ShishouBorrow.steal(rec, t);
+        if (got == null && borrowed != null) got = borrowed.label();
+        if (got == null) { say(p, "《" + t.getName().getString() + " has no skill I can take.》", ChatFormatting.GRAY); return false; }
+        data.touch();
+        Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
+        VfxSpawn.send(sl, VfxShape.MIRROR_PANE, at, p.getEyePosition(), 0xFFFFD98A, 30, 1.0f);
+        sl.playSound(null, t.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.9f, 1.3f);
+        p.sendSystemMessage(Component.literal("《Skill Taker SP: " + got + " taken from " + t.getName().getString() + ".》").withStyle(ChatFormatting.LIGHT_PURPLE));
         return true;
     }
 }

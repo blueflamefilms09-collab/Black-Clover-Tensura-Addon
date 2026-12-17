@@ -416,7 +416,7 @@ public final class ClientShot {
         java.util.List<String> stats = java.util.List.of("Race: slime", "Existence points (EP): 42.0M", "Magicule: 1.2M / 3.5M", "Aura: 800.0K / 2.0M", "Spiritual health: 90.0K", "Health: 20 / 20",
                 "Armour: 18   Attack: 9", "Shinso System mastery: 100%", "Mobs killed: 1204   Deaths: 3", "Time played: 31 h   Walked: 88 km", "Damage dealt: 52.1K");
         return new com.newuniverse.nusmp.shishou.system.SystemNet.View(false, page, 2, 12, 8000L, 8800L, 40, 0x7FL, false, 2500, 2800, 3000, 5000, 30, 0, 0, 62000, false, log,
-                100, "《Good morning, Master.》", stats, 0b00100L);
+                100, "《Good morning, Master.》", stats, 0b00100L, 0x3FFFFFFFFFL);
     }
 
     private static void serverResync(Minecraft mc, Player p) {

@@ -38,6 +38,7 @@ public final class SystemCommand {
                         .then(Commands.literal("on").executes(c -> auto(c, true))).then(Commands.literal("off").executes(c -> auto(c, false)))))
                 .then(Commands.literal("switch").then(Commands.argument("which", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(new String[]{"chatter", "top_priority", "forecast"}, b))
                         .then(Commands.literal("on").executes(c -> sw(c, true))).then(Commands.literal("off").executes(c -> sw(c, false)))))
+                .then(Commands.literal("cast").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b)).executes(SystemCommand::castNow)))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
     }
@@ -133,6 +134,15 @@ public final class SystemCommand {
         if (grant) s.adminGrant(n); else s.adminRevoke(n);
         done(c);
         return say(c, (grant ? "Granted " : "Revoked ") + n.english + ".");
+    }
+
+    /** /multiverse shishou system cast <id>: runs that cast now for the command's player, free of Authority and of the release lock and ignoring its node (an admin test of every cast, rule 21/23). */
+    private static int castNow(CommandContext<CommandSourceStack> c) {
+        ServerPlayer p = c.getSource().getPlayer();
+        if (p == null) return fail(c, "Run this as a player.");
+        String id = StringArgumentType.getString(c, "cast");
+        for (SystemCastRules.Cast k : SystemCastRules.Cast.values()) if (k.id.equals(id)) return SystemCast.exec(p, k.ordinal(), true) ? say(c, k.english + " cast.") : fail(c, k.english + " did not cast (rest or no target).");
+        return fail(c, "Unknown cast: " + id);
     }
 
     private static int timers(CommandContext<CommandSourceStack> c) {

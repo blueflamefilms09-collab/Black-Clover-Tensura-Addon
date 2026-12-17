@@ -137,7 +137,7 @@ public final class SystemService {
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
                 (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
                 shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
-                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff()));
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff(), rec.learned()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -160,6 +160,10 @@ public final class SystemService {
                 }
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
+            }
+            case SystemNet.KIND_CAST -> {                                                                              // lane shinso-ui: the Use button of a skill entry (the server checks node, lock, rest and Authority as for the key)
+                if (SystemCastRules.Cast.byIndex(arg) == null) return;
+                SystemCast.run(p, arg);
             }
             case SystemNet.KIND_TOGGLE -> {                                                                            // 7.x: the Casts page switch "she may use this on her own"
                 if (arg >= 100) {                                                                                      // 100 + n: the behaviour switches (chatter, Top Priority, Forecast)
@@ -203,6 +207,18 @@ public final class SystemService {
         if (n == null || !com.newuniverse.nusmp.shishou.ShishouConfig.lockModes()) return true;
         MinecraftServer server = p.getServer();
         return server != null && st(server).has(n);
+    }
+
+    /** Lane shinso-ui: is this wheel entry (0..OWN-1 System/Release, then the sword modes, then the node casts) open for the wielder? Telekinesis, System and Potential Release always; a sword mode when {@link #modeUnlocked}; a cast when its node is owned. */
+    public static boolean wheelOpen(ServerPlayer p, int ownCount, int swordEnd, int index) {
+        if (index < ownCount) return true;
+        if (index >= swordEnd) {
+            SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(index - swordEnd);
+            MinecraftServer server = p.getServer();
+            return c != null && server != null && st(server).has(c.node);
+        }
+        com.newuniverse.nusmp.shishou.ShishouModes.Mode m = com.newuniverse.nusmp.shishou.ShishouModes.byIndex(index - ownCount);
+        return m == null || modeUnlocked(p, m.id());
     }
 
     /** One press of a node cast (Inferno Burst ... Guardian Armour); index into {@link SystemCastRules.Cast}. */

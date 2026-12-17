@@ -21,7 +21,13 @@ public final class SystemCastRules {
         QUICK_ZONE("quick_zone", "Quick Zone", SystemRules.Node.SPACE_TIME, 15_000, 900, 0.0, 12.0, 24),
         FINISHING_FLASH("finishing_flash", "Finishing Flash", SystemRules.Node.FINISHING_FLASH, 8_000, 300, 60.0, 32.0, 12),
         /** Shinso Sensory (owner 6.60.0): a custom Analytical Appraisal read-out of the creature in sight; costs little, harms nothing. Appended last. */
-        SENSORY("sensory", "Shinso Sensory", SystemRules.Node.HEAVENSIGHT, 1_500, 60, 0.0, 40.0, 1);
+        SENSORY("sensory", "Shinso Sensory", SystemRules.Node.HEAVENSIGHT, 1_500, 60, 0.0, 40.0, 1),
+        /** Lane shinso-ui (owner): the five nodes that had no use of their own get a cast each. Appended last: a cast index is a position and a bit of the "she may use it" mask. */
+        PARALLEL_THOUGHT("parallel_thought", "Parallel Thought", SystemRules.Node.PARALLEL_THOUGHT, 6_000, 900, 0.0, 0.0, 0),
+        FORM_CHANGE("form_change", "Form Transformation", SystemRules.Node.FORM_TRANSFORMATION, 4_000, 400, 0.0, 0.0, 0),
+        MANA_DOPPELGANGER("mana_doppelganger", "Doppelganger Creation", SystemRules.Node.DOPPELGANGER_MAX, 6_000, 300, 18.0, 24.0, 1),
+        SKILL_TAKER("skill_taker", "Skill Taker", SystemRules.Node.SKILL_TAKER_SP, 12_000, 2_400, 0.0, 24.0, 1),
+        HIGH_SPEED_THOUGHT("high_speed_thought", "High-Speed Thought", SystemRules.Node.HIGH_SPEED_THOUGHT, 5_000, 1_200, 0.0, 0.0, 0);
 
         public final String id, english;
         public final SystemRules.Node node;
@@ -65,6 +71,18 @@ public final class SystemCastRules {
 
     /** The rest of a cast in ticks: High-Speed Thought (the node) shortens every rest by a quarter. */
     public static int restTicks(Cast c, boolean highSpeedThought) { return (int) Math.round(c.cooldownTicks * (highSpeedThought ? 0.75 : 1.0)); }
+
+    /** Lane shinso-ui: how long Parallel Thought and High-Speed Thought (ticks) shorten the rests of every cast, and by what share (Parallel Thought halves them, High-Speed Thought takes a further quarter). */
+    public static final int PARALLEL_TICKS = 240, FAST_TICKS = 200;
+
+    /** The factor on a cast's rest while the thought casts run: 1 when none, 0.5 Parallel Thought, 0.75 High-Speed Thought, both multiply (never below a quarter). */
+    public static double thoughtFactor(boolean parallel, boolean highSpeed) { return (parallel ? 0.5 : 1.0) * (highSpeed ? 0.75 : 1.0); }
+
+    /** The three forms of Form Transformation, in the order a press changes them: id, name and the effect each gives (Strength + resistance, Speed + haste, Jump + reach by slow fall). */
+    public static final String[] FORMS = {"Katana", "Rapier", "Spear"};
+
+    /** The next form after {@code now} (wraps; a negative or unknown value starts at the first). */
+    public static int nextForm(int now) { return now < 0 || now + 1 >= FORMS.length ? 0 : now + 1; }
 
     /** Authority a Potential Release costs: nothing for the Unique (it has the sword's mana price), 20,000 once she is The System Lady (design A1). */
     public static long releaseAuthorityCost(int stage) { return stage >= SystemState.STAGE_LADY ? 20_000L : 0L; }

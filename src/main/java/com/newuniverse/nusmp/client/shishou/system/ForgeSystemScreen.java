@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.shishou.system.AuthorityRules;
 import com.newuniverse.nusmp.shishou.system.SystemCastRules;
 import com.newuniverse.nusmp.shishou.system.SystemNet;
 import com.newuniverse.nusmp.shishou.system.SystemRules;
+import com.newuniverse.nusmp.shishou.system.SystemSkillCatalogue;
 import com.newuniverse.nusmp.shishou.system.SystemState;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -26,6 +27,12 @@ public class ForgeSystemScreen extends SystemScreen {
     private static final String NS = "anime_multiverse";
     private static final String[] PAGES = {"status", "skills", "evolution", "consolidation", "library", "record", "record", "skills", "orders"};
     private static final String[] LABELS = {"Status", "Skills", "Evolve", "Merge", "Library", "Log", "Stats", "Sword", "Casts"};
+    /** Lane shinso-ui: with the merged window the Skills page is the one "Sword skills" tab and the old Sword tab is not offered (it still opens when the setting is off). */
+    private static final String MERGED_LABEL = "Sword skills";
+    private static final int[] TABS_ALL = {0, 1, 2, 3, 4, 5, 6, 7, 8}, TABS_MERGED = {0, 1, 2, 3, 4, 5, 6, 8};
+    private static int[] tabPages() { return SystemLook.merged() ? TABS_MERGED : TABS_ALL; }
+    private static String label(int page) { return page == PAGE_SKILLS && SystemLook.merged() ? MERGED_LABEL : LABELS[page]; }
+    private static int mapPage(int page) { return page == PAGE_SWORD && SystemLook.merged() ? PAGE_SKILLS : page; }
     private static final int PAGE_STATUS = 0, PAGE_SKILLS = 1, PAGE_EVOLVE = 2, PAGE_MERGE = 3, PAGE_LIBRARY = 4, PAGE_LOG = 5, PAGE_STATS = 6, PAGE_SWORD = 7, PAGE_CASTS = 8;
     private static final int PW = 768, PH = 512, DW = 432, DH = 288;
     private static final float K = DW / (float) PW;
@@ -66,7 +73,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     public ForgeSystemScreen(SystemNet.View v) {
         super(v);
-        this.page = Math.max(0, Math.min(PAGES.length - 1, v.page()));
+        this.page = mapPage(Math.max(0, Math.min(PAGES.length - 1, v.page())));
         this.booting = SystemLook.boot() && !bootShown;                            // the boot lines: typed once per session, any click or key skips
     }
 
@@ -168,7 +175,7 @@ public class ForgeSystemScreen extends SystemScreen {
         java.util.Arrays.fill(tip, null);
         switch (page) {
             case PAGE_STATUS -> status(g);
-            case PAGE_SKILLS -> grid(g, mx, my, false);
+            case PAGE_SKILLS -> { if (SystemLook.merged()) skills(g, mx, my); else grid(g, mx, my, false); }
             case PAGE_SWORD -> grid(g, mx, my, true);
             case PAGE_EVOLVE -> evolve(g, mx, my);
             case PAGE_MERGE -> merge(g, mx, my);
@@ -176,11 +183,11 @@ public class ForgeSystemScreen extends SystemScreen {
             case PAGE_CASTS -> casts(g, mx, my);
             default -> record(g, mx, my);
         }
-        centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : LABELS[page].toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
+        centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : label(page).toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
         tabs(g, mx, my);
         notice(g);
         g.pose().popPose();
-        if (hoverTree >= 0 || hoverNode >= 0 || hoverCast >= 0) tooltip(g, rawX, rawY);
+        if (hoverTree >= 0 || hoverNode >= 0 || hoverCast >= 0 || (page == PAGE_SKILLS && hoverSkill >= 0)) tooltip(g, rawX, rawY);
     }
 
     private float fit = 1f;
@@ -250,6 +257,86 @@ public class ForgeSystemScreen extends SystemScreen {
             g.drawString(font, c, sx(px + 29.5) - font.width(c) / 2, sy(py) + 18, own ? CYAN : can(n) ? GOLD : GREY, false);
         }
         detail(g, sword ? "Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
+    }
+
+    // ---------------------------------------------------------------- the merged "Sword skills" window (lane shinso-ui)
+    private int skillScroll = 0, hoverSkill = -1;
+
+    /** The 45 slots of the picture, filled from {@link SystemSkillCatalogue}: the System skills and their casts, then the sword's sections (Telekinesis, Sensory, Defence, Offence, Storage, Magic, Counsel, Akashic, Borrowed). The slot border takes the colour of its section; the wheel scrolls by a row. */
+    private void skills(GuiGraphics g, int mx, int my) {
+        List<SystemSkillCatalogue.Entry> all = SystemSkillCatalogue.all();
+        skillScroll = Math.max(0, Math.min(SystemSkillCatalogue.maxScroll(all.size()), skillScroll));
+        hoverSkill = -1;
+        for (int k = 0; k < SystemSkillCatalogue.SLOTS; k++) {
+            int idx = skillScroll * SystemSkillCatalogue.COLS + k;
+            if (idx >= all.size()) break;
+            SystemSkillCatalogue.Entry e = all.get(idx);
+            double px = 76.5 + (k % 9) * 69.6, py = 124.5 + (k / 9) * 70.75;                  // slot top-left, measured; the slots are 59 px wide
+            int rgb = SystemSkillCatalogue.COLOURS[e.section()];
+            boolean open = SystemSkillCatalogue.open(e, v.owned(), v.level(), v.learned());
+            boolean hot = mx >= sx(px) && mx < sx(px + 59) && my >= sy(py) && my < sy(py + 59);
+            boolean buy = (e.kind() == SystemSkillCatalogue.Kind.NODE || e.kind() == SystemSkillCatalogue.Kind.MODE_NODE) && !open && can(SystemRules.Node.byOrdinal(e.ref()));
+            boolean use = e.kind() == SystemSkillCatalogue.Kind.CAST && open;
+            if (hot) { hoverSkill = idx; skillTip(e, open, buy); }
+            g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(rgb, open ? 0.30f : buy ? (hot ? 0.28f : 0.14f) : 0.06f));
+            g.renderOutline(sx(px + 4), sy(py + 4), sx(px + 55) - sx(px + 4), sy(py + 55) - sy(py + 4), argb(rgb, open ? 0.85f : hot ? 0.8f : 0.35f));
+            if (use && hot) g.renderOutline(sx(px + 2), sy(py + 2), sx(px + 57) - sx(px + 2), sy(py + 57) - sy(py + 2), argb(0xFFFFFF, 0.7f));
+            String tg = e.tag();
+            g.drawString(font, tg, sx(px + 29.5) - font.width(tg) / 2, sy(py) + 6, open ? WHITE : GREY, false);
+            String st = switch (e.kind()) {
+                case NODE, MODE_NODE -> open ? "ok" : String.valueOf(SystemRules.Node.byOrdinal(e.ref()).cost);
+                case CAST -> open ? "USE" : "lock";
+                case SWORD -> open ? "ok" : "lock";
+            };
+            g.drawString(font, st, sx(px + 29.5) - font.width(st) / 2, sy(py) + 17, open ? (use ? GOLD : CYAN) : buy ? GOLD : GREY, false);
+        }
+        int max = SystemSkillCatalogue.maxScroll(all.size());
+        if (max > 0) {                                                                    // a small marker of the scroll: rows shown of the rows there are
+            String pos = (skillScroll + 1) + "/" + (max + 1);
+            small(g, pos, 700, 70, GREY, 1f, 60);
+        }
+        detail(g, "Hover a skill for its details. Gold = click to buy or use; the wheel scrolls.");
+    }
+
+    private void skillTip(SystemSkillCatalogue.Entry e, boolean open, boolean buy) {
+        java.util.Arrays.fill(tip, null);
+        tip[0] = e.name();
+        String sec = SystemSkillCatalogue.SECTIONS[e.section()];
+        switch (e.kind()) {
+            case NODE -> {
+                SystemRules.Node n = SystemRules.Node.byOrdinal(e.ref());
+                tip[2] = sec + (open ? "  -  owned" : "  -  " + n.cost + " points" + (buy ? " (click to buy)" : ""));
+                tip[1] = n.blurb;
+            }
+            case MODE_NODE -> {
+                SystemRules.Node n = SystemRules.Node.byOrdinal(e.ref());
+                tip[2] = sec + (open ? "  -  open" : "  -  " + n.cost + " points" + (buy ? " (click to buy)" : ""));
+                tip[1] = n.blurb;
+            }
+            case CAST -> {
+                SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(e.ref());
+                tip[2] = sec + (open ? "  -  click to use" : "  -  needs " + c.node.english);
+                tip[1] = c.cost + " Authority, rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? ", range " + (int) c.range : "");
+            }
+            case SWORD -> {
+                com.newuniverse.nusmp.shishou.ShishouSkill k = com.newuniverse.nusmp.shishou.ShishouSkill.byBit(e.ref());
+                tip[2] = sec + (open ? "  -  ready" : k != null && k.absorbed() ? "  -  Skill Eater must take it" : "  -  from sword level " + (k == null ? 0 : k.unlockLevel()));
+                tip[1] = k == null ? "" : (k.castable() ? k.manaCost() + " mana, rests " + (k.cooldown() / 20) + " s. Sneak + right click on the sword picks it." : "Always on once the sword has it.");
+            }
+        }
+    }
+
+    /** A click on the merged window: buy a node that is affordable, or use a cast that is owned (the server checks everything). */
+    private boolean clickSkill() {
+        List<SystemSkillCatalogue.Entry> all = SystemSkillCatalogue.all();
+        if (hoverSkill < 0 || hoverSkill >= all.size()) return false;
+        SystemSkillCatalogue.Entry e = all.get(hoverSkill);
+        boolean open = SystemSkillCatalogue.open(e, v.owned(), v.level(), v.learned());
+        switch (e.kind()) {
+            case NODE, MODE_NODE -> { if (!open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, e.ref())); return !open; }
+            case CAST -> { if (open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CAST, e.ref())); return open; }
+            default -> { return false; }
+        }
     }
 
     private void evolve(GuiGraphics g, int mx, int my) {
@@ -441,17 +528,24 @@ public class ForgeSystemScreen extends SystemScreen {
     }
 
     private void tabs(GuiGraphics g, int mx, int my) {
-        int n = PAGES.length, w = DW / n;
+        int[] tp = tabPages();
+        int n = tp.length, w = DW / n;
         int ty = y0 + DH + 2;
         hoverTab = -1;
-        for (int i = 0; i < n; i++) {
-            int tx = x0 + i * w;
+        for (int k = 0; k < n; k++) {
+            int i = tp[k];
+            int tx = x0 + k * w;
             boolean on = i == page, hot = mx >= tx && mx < tx + w - 2 && my >= ty && my < ty + 16;
             if (hot) hoverTab = i;
             g.fill(tx, ty, tx + w - 2, ty + 15, argb(on ? 0x2E8CAC : hot ? 0x1F3A6C : 0x0E1838, on ? 0.9f : 0.85f));
             g.renderOutline(tx, ty, w - 2, 15, argb(on || hot ? 0xEFE589 : 0xB89A4A, on ? 0.95f : hot ? 0.9f : 0.55f));
-            String s = font.plainSubstrByWidth(LABELS[i], w - 6);
-            g.drawString(font, s, tx + (w - 2) / 2 - font.width(s) / 2, ty + 4, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
+            String s = label(i);
+            float sc = Math.min(1f, (w - 6f) / Math.max(1, font.width(s)));                  // a long label (Sword skills) is drawn a little smaller instead of cut
+            g.pose().pushPose();
+            g.pose().translate(tx + (w - 2) / 2f, ty + 4 + (1f - sc) * 4f, 0);
+            g.pose().scale(sc, sc, 1f);
+            g.drawString(font, s, -font.width(s) / 2, 0, on || hot ? 0xFFFFFFFF : 0xFF9FB8D8, false);
+            g.pose().popPose();
         }
     }
 
@@ -475,8 +569,10 @@ public class ForgeSystemScreen extends SystemScreen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (booting) { booting = false; bootShown = true; return true; }
         mx = fx(mx, width); my = fx(my, height);
-        int n = PAGES.length, w = DW / n, ty = y0 + DH + 2;
-        if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(i); return true; } }
+        int[] tp = tabPages();
+        int n = tp.length, w = DW / n, ty = y0 + DH + 2;
+        if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(tp[i]); return true; } }
+        if (page == PAGE_SKILLS && SystemLook.merged()) return clickSkill();
         if ((page == PAGE_EVOLVE || page == PAGE_SKILLS || page == PAGE_SWORD) && hoverNode >= 0) {
             PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, hoverNode));
             return true;
@@ -495,6 +591,7 @@ public class ForgeSystemScreen extends SystemScreen {
     }
 
     private void go(int i) {
+        i = mapPage(i);
         page = i;
         scroll = 0;
         if (i != PAGE_CASTS) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_REFRESH, i));      // the Casts page needs no data from the server
@@ -505,7 +602,8 @@ public class ForgeSystemScreen extends SystemScreen {
         mx = fx(mx, width); my = fx(my, height);
         if (page == PAGE_LOG || page == PAGE_STATS) { scroll -= (int) Math.signum(syd) * 2; return true; }
         if (page == PAGE_CASTS && hoverTab < 0) { castScroll -= (int) Math.signum(syd); return true; }
-        if (hoverTab >= 0) { go(Math.floorMod(page + (syd > 0 ? -1 : 1), PAGES.length)); return true; }
+        if (page == PAGE_SKILLS && SystemLook.merged() && hoverTab < 0) { skillScroll -= (int) Math.signum(syd); return true; }
+        if (hoverTab >= 0) { int[] tp = tabPages(); int at = 0; for (int k = 0; k < tp.length; k++) if (tp[k] == page) at = k; go(tp[Math.floorMod(at + (syd > 0 ? -1 : 1), tp.length)]); return true; }
         return false;
     }
 
