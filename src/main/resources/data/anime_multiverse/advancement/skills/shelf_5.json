@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:root",
+  "parent": "anime_multiverse:tab/skills_4",
   "display": {
     "icon": {
       "id": "minecraft:book"
