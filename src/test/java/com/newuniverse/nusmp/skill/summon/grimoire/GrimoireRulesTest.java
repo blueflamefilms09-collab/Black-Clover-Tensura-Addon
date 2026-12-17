@@ -70,6 +70,6 @@ class GrimoireRulesTest {
         assertEquals(10, GrimoireRules.createCount(10, 50, 1e9, 10, 0, 0));   // a card that needs no stone
         assertEquals(1, GrimoireRules.nextPlus(0));
         assertEquals(6, GrimoireRules.nextPlus(6));
-        assertEquals(0, GrimoireRules.nextPlus(-9) - 1);
+        assertEquals(0, GrimoireRules.nextPlus(-9));
     }
 }
