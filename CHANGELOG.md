@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.82.1: fix the Summoner merge build
+
+FIXED: the Summoner lane's 2e commit had dropped the God-step code (`godStepHit`, `stepOf`, `spirit`, `spend`, `addSpirit`, `onKill`) from `SummonerPower`; restored from the 6.76 version. `hitValue`/`strike` made public (the summon beast calls them), missing `Mob` import added. No behaviour change otherwise.
+
 ## 6.82.0: Summoner grimoire + Goku forms merged
 
 NEW (merged from the SUMMONER lane): awakened moves for the summoned creatures (8 + Rocanel, Tsubame, Solarin, Merus, young hatch/sting, Descent of Rion, territory teleport block, Phoenix penalty) and the Grimoire screen with its server side, packets and card book.

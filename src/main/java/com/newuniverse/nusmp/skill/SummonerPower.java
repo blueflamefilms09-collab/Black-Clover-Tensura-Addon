@@ -83,7 +83,7 @@ public final class SummonerPower {
     }
 
     /** What a follower's blow does to {@code target}: the damage in HP, or a negative number when this follower has no fight numbers (use the old hit). */
-    static float hitValue(Mob follower, ServerPlayer owner, LivingEntity target, double todaysHit, double abilityMult) {
+    public static float hitValue(Mob follower, ServerPlayer owner, LivingEntity target, double todaysHit, double abilityMult) {
         var data = follower.getPersistentData();
         if (!NUConfig.summonerRealFighters() || !data.contains(K_RANK)) return -1f;
         int rank = data.getInt(K_RANK), clsIdx = data.getInt(K_CLASS);
@@ -155,8 +155,72 @@ public final class SummonerPower {
         return strike(follower, owner, target, target.getHealth() * 10.0f + 10.0f);
     }
 
+    private static double ep(LivingEntity e) {
+        try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError ex) { return 0.0; }
+    }
+
+    /**
+     * The God steps of the Ultimate on one hit (docs: pack file 3): the hit ignores a share of armour and Resistance (20 % per step up to all of it), Crushing Presence takes a share of max health once a second
+     * for the whole army, Divine Verdict ends a weaker, beaten foe. Never against a boss for the last two, never against a player at all.
+     */
+    private static double godStepHit(Mob follower, ServerPlayer owner, LivingEntity target, double fin, int step, long now) {
+        double hit = fin;
+        double armor = SummonerFightRules.armorFactor(fin, target.getArmorValue(), target.getAttributeValue(Attributes.ARMOR_TOUGHNESS));
+        var res = target.getEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE);
+        double left = armor * SummonerFightRules.resistFactor(res == null ? -1 : res.getAmplifier());
+        hit *= SummonerFightRules.pierceScale(left, SummonerPowerRules.pierce(step));
+        boolean boss = BalanceLaw.isBoss(target);
+        double ownerEp = ep(owner), targetEp = ep(target);
+        double frac = SummonerPowerRules.shred(step, ownerEp, targetEp, boss, false);
+        if (frac > 0.0 && SWARM.claimShred(target.getUUID(), now)) hit += frac * target.getMaxHealth();
+        double share = target.getMaxHealth() > 0 ? target.getHealth() / target.getMaxHealth() : 1.0;
+        if (SummonerPowerRules.verdict(step, ownerEp, targetEp, share, boss, false)) hit = Math.max(hit, target.getHealth() * 10.0 + 10.0);
+        return hit;
+    }
+
+    // ---------------------------------------------------------------- Spirit Power (the bar of the God arts)
+    /** Spirit Power of a player now (0 for a player without the Ultimate). Saved with the player. */
+    public static int spirit(ServerPlayer p) { return Math.max(0, p.getPersistentData().getInt(K_SPIRIT)); }
+
+    /** The God step of a player (-1 without the Ultimate). */
+    static int stepOf(ServerPlayer p) {
+        try {
+            ManasSkillInstance inst = SummonerSkill.holder(p);
+            if (inst == null || !(inst.getSkill() instanceof NUSkill n)) return -1;
+            return SummonerPowerRules.godStep(n.tier(inst, p), NUSkill.masteryFrac(inst));
+        } catch (RuntimeException e) { return -1; }
+    }
+
+    /** Takes {@code cost} from the bar (never below 0). */
+    static void spend(ServerPlayer p, int cost) { p.getPersistentData().putInt(K_SPIRIT, Math.max(0, spirit(p) - Math.max(0, cost))); }
+
+    /** Adds to the bar, never above the bar's size for the player's step. Returns the new value. */
+    static int addSpirit(ServerPlayer p, int gain, int step) {
+        int max = SummonerPowerRules.spiritMax(step), now = Math.min(max, spirit(p) + Math.max(0, gain));
+        p.getPersistentData().putInt(K_SPIRIT, now);
+        return now;
+    }
+
+    /** A death: when a follower of an Ultimate owner dealt the last blow, the owner's Spirit Power grows (60 for a foe of their own strength, much less for weak ones, 500 for a boss). */
+    public static void onKill(net.neoforged.neoforge.event.entity.living.LivingDeathEvent event) {
+        if (!NUConfig.summonerGodSteps() || !NUConfig.summonerRealFighters() || event.getEntity().level().isClientSide) return;
+        if (!(event.getSource().getDirectEntity() instanceof Mob m) || !m.getPersistentData().contains(K_RANK)) return;
+        ServerPlayer owner = ownerOf(m);
+        if (owner == null || event.getEntity() == owner) return;
+        int step = stepOf(owner);
+        if (step < 0) return;
+        LivingEntity dead = event.getEntity();
+        int gain = SummonerPowerRules.spiritGain(ep(owner), ep(dead), BalanceLaw.isBoss(dead));
+        if (gain <= 0) return;
+        int before = spirit(owner), now = addSpirit(owner, gain, step);
+        if (now != before && owner.tickCount - owner.getPersistentData().getInt("nusmp_spirit_msg") >= 20) {
+            owner.getPersistentData().putInt("nusmp_spirit_msg", owner.tickCount);
+            owner.displayClientMessage(Component.literal("Spirit Power " + now + " / " + SummonerPowerRules.spiritMax(step)), true);
+        }
+    }
+
     /** Hits {@code target} for a follower: the follower is the direct source, its owner the one who caused it. True when the target took damage. */
-    static boolean strike(Mob follower, ServerPlayer owner, LivingEntity target, float amount) {
+    public static boolean strike(Mob follower, ServerPlayer owner, LivingEntity target, float amount) {
         var types = follower.level().registryAccess().registryOrThrow(Registries.DAMAGE_TYPE);
         DamageSource src = new DamageSource(types.getHolderOrThrow(DamageTypes.MOB_ATTACK), follower, owner);
         boolean hit = target.hurt(src, amount);
