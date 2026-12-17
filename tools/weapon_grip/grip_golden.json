@@ -6303,6 +6303,30 @@
   "y": 148.53,
   "z": 0.586
  },
+ "veilbow_pull1": {
+  "class": "bow",
+  "fraction": 0.5,
+  "source": "class",
+  "x": 13.729,
+  "y": 148.53,
+  "z": 0.586
+ },
+ "veilbow_pull2": {
+  "class": "bow",
+  "fraction": 0.5,
+  "source": "class",
+  "x": 33.437,
+  "y": 148.53,
+  "z": 0.586
+ },
+ "veilbow_pull3": {
+  "class": "bow",
+  "fraction": 0.5,
+  "source": "class",
+  "x": 44.386,
+  "y": 148.53,
+  "z": 0.586
+ },
  "viola_of_moonlit_spirits": {
   "class": "handitem",
   "fraction": 0.5,
