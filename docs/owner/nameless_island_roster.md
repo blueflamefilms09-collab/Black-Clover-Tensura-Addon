@@ -69,3 +69,15 @@ See the reply: a shared Souls-style upgrade for the four bosses (combo chains wi
 - `/multiverse nameless_boss jean reset|finish|island|progress <player>`: skip or inspect Jean's quest, or go straight to the island.
 - `/multiverse nameless_boss grantpick|sceptre|menu|picks <player>`: rewards.
 - Normal route: find Jean du Vix, take his favour, kill undead mobs, sneak-right-click Jean.
+
+## Floor elites (added): floors 1, 3, 4, 5, 6, 7
+One elite per floor, two telegraphed moves each, Souls rules (lane/cone/ring shown first and locked for the last 8 ticks, hits capped by Brutal Souls, poise stagger with a riposte window, threat-table targeting, a gap-closer when you kite, +20% damage and shorter pauses under 40% health). Spawn with `/multiverse arc spawn <id>` or the admin list.
+| Floor | Elite (id) | Health | Move 1 | Move 2 |
+|---|---|---|---|---|
+| 1 | Zombie Captain (`zombie_captain`) | 4,000 | Rending Cleave (cone) | Ground Pound (ring, slow) |
+| 3 | Deadtiger Skeleton (`deadtiger_skeleton`) | 5,500 | Pounce (leap + ring) | Claw Rake (cone, weakness) |
+| 4 | Dragonoid Zombie Saber (`dragonoid_zombie_saber`) | 6,000 | Saber Rush (lane) | Drake Breath (cone, fire) |
+| 5 | Naga Skeleton (`naga_skeleton`) | 6,500 | Venom Lance (lane, poison) | Constrict (ring, slow) |
+| 6 | Orthros Zombie (`orthros_zombie`) | 7,000 | Twin Maul (leap + ring) | Hollow Howl (ring, weakness) |
+| 7 | Chimera Skeleton (`chimera_skeleton`) | 8,000 | Gore Charge (lane) | Chimera Breath (cone, wither) |
+Skins are recolours of the floor-boss skins (honest placeholder; hand-painted ones come later). Worst case per move: 1 foe query (12 victims), 1 dash, no spawns.

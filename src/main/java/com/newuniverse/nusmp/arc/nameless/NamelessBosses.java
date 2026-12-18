@@ -38,6 +38,18 @@ public final class NamelessBosses {
         ArcEntities.<ElderSpearer>boss("elder_zombie_spearer", ElderSpearer::new, 0.7f, 2.2f, new ArcLook("elder_zombie_spearer", 2.2f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), ElderSpearer::attributes);
         ArcRoster.register(LegendarySkeleton.CHARACTER);                                                              // floor 9: the skeleton knight (player-model look, looks_nameless.json)
         ArcEntities.<LegendarySkeleton>boss("legendary_skeleton", LegendarySkeleton::new, 0.8f, 2.4f, new ArcLook("legendary_skeleton", 2.4f, 1.4f, 2.0f, 0.9f, 3.0f, 2.0f, true), LegendarySkeleton::attributes);
+        ArcRoster.register(FloorElites.character("zombie_captain"));                                                          // floor elite
+        ArcEntities.<FloorElites.Captain>boss("zombie_captain", FloorElites.Captain::new, 0.7f, 2.1f, new ArcLook("zombie_captain", 2.1f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), () -> FloorElite.attributes(EliteMath.byId("zombie_captain")));
+        ArcRoster.register(FloorElites.character("deadtiger_skeleton"));                                                          // floor elite
+        ArcEntities.<FloorElites.Deadtiger>boss("deadtiger_skeleton", FloorElites.Deadtiger::new, 0.8f, 2.0f, new ArcLook("deadtiger_skeleton", 2.0f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), () -> FloorElite.attributes(EliteMath.byId("deadtiger_skeleton")));
+        ArcRoster.register(FloorElites.character("dragonoid_zombie_saber"));                                                          // floor elite
+        ArcEntities.<FloorElites.Saber>boss("dragonoid_zombie_saber", FloorElites.Saber::new, 0.8f, 2.4f, new ArcLook("dragonoid_zombie_saber", 2.4f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), () -> FloorElite.attributes(EliteMath.byId("dragonoid_zombie_saber")));
+        ArcRoster.register(FloorElites.character("naga_skeleton"));                                                          // floor elite
+        ArcEntities.<FloorElites.Naga>boss("naga_skeleton", FloorElites.Naga::new, 0.8f, 2.3f, new ArcLook("naga_skeleton", 2.3f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), () -> FloorElite.attributes(EliteMath.byId("naga_skeleton")));
+        ArcRoster.register(FloorElites.character("orthros_zombie"));                                                          // floor elite
+        ArcEntities.<FloorElites.Orthros>boss("orthros_zombie", FloorElites.Orthros::new, 0.9f, 1.8f, new ArcLook("orthros_zombie", 1.8f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), () -> FloorElite.attributes(EliteMath.byId("orthros_zombie")));
+        ArcRoster.register(FloorElites.character("chimera_skeleton"));                                                          // floor elite
+        ArcEntities.<FloorElites.Chimera>boss("chimera_skeleton", FloorElites.Chimera::new, 1.0f, 2.6f, new ArcLook("chimera_skeleton", 2.6f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), () -> FloorElite.attributes(EliteMath.byId("chimera_skeleton")));
     }
 
     /** Two of him never share an arena: a summoning closer than this (blocks, same dimension) to a standing one is refused. */

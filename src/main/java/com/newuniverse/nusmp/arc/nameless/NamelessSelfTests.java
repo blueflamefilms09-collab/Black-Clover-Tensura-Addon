@@ -35,6 +35,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.floor9.knight", NamelessSelfTests::knight);
         SelfTests.register("nameless.floor8.spearer", NamelessSelfTests::spearer);
         SelfTests.register("nameless.floor2.ogre", NamelessSelfTests::ogre);
+        SelfTests.register("nameless.floors.elites", NamelessSelfTests::elites);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -333,6 +334,41 @@ public final class NamelessSelfTests {
     }
 
     /** Floor 2: the Ogre Zombie is in the roster, can be summoned, all seven moves fire, and his call never raises more than the soldier cap (and they are removed). */
+    private static SelfTests.Result elites(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        ServerLevel level = server.overworld();
+        if (!level.hasChunkAt(level.getSharedSpawnPos())) return result(bad, "skipped the fight: the spawn chunk is not loaded");
+        int fired = 0;
+        for (EliteMath.Spec spec : EliteMath.SPECS) {
+            FloorElite boss = null;
+            LivingEntity aim = null;
+            try {
+                if (com.newuniverse.nusmp.arc.ArcRoster.byId(spec.id()) == null) { bad.add(spec.id() + " is not in the roster"); continue; }
+                ArcSpawner.Result r = ArcSpawner.summon(level, FloorElites.character(spec.id()), Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)).add(0, 0, 30 + spec.floor() * 6), 0f, List.of(), true);
+                boss = r.boss() instanceof FloorElite k ? k : null;
+                if (boss == null) { bad.add("could not summon " + spec.id()); continue; }
+                aim = EntityType.PIG.create(level);
+                if (aim == null) continue;
+                Vec3 p = boss.position().add(6, 0, 2);
+                aim.setPos(p.x, p.y, p.z);
+                if (boss.moveListForTest().size() != 2) bad.add(spec.id() + " has " + boss.moveListForTest().size() + " moves");
+                for (Move m : boss.moveListForTest()) {
+                    int total = Math.max(1, m.windUpTicks());
+                    for (int left : new int[]{total, total / 2, FloorElite.FREEZE, 1}) m.tell().tell(boss, aim, left, total);
+                    m.run().run(boss, aim);
+                    fired++;
+                }
+            } catch (RuntimeException e) {
+                bad.add(spec.id() + ": " + e);
+            } finally {
+                if (aim != null) aim.discard();
+                if (boss != null) boss.discard();
+            }
+        }
+        if (fired != EliteMath.SPECS.size() * 2 && bad.isEmpty()) bad.add("fired " + fired + " of " + EliteMath.SPECS.size() * 2);
+        return result(bad, "all " + EliteMath.SPECS.size() + " floor elites stand and both of their moves fire with their telegraphs");
+    }
+
     private static SelfTests.Result ogre(MinecraftServer server) {
         List<String> bad = new ArrayList<>();
         if (com.newuniverse.nusmp.arc.ArcRoster.byId(OgreZombie.ID) == null) bad.add("the Ogre Zombie is not in the roster");
