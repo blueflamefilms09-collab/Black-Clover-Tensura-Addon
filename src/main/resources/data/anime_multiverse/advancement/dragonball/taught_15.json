@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/taught_5",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.taught_15.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.taught_15.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_db_skill_15": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "db.skill",
+        "count": 15
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_db_skill_15"
+    ]
+  ],
+  "rewards": {
+    "experience": 400
+  }
+}

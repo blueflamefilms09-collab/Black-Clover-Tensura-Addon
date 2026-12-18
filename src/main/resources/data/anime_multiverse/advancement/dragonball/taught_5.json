@@ -2,34 +2,34 @@
   "parent": "anime_multiverse:dragonball/taught",
   "display": {
     "icon": {
-      "id": "minecraft:redstone"
+      "id": "minecraft:book"
     },
     "title": {
-      "translate": "advancement.anime_multiverse.dragonball.taught_bulma.title"
+      "translate": "advancement.anime_multiverse.dragonball.taught_5.title"
     },
     "description": {
-      "translate": "advancement.anime_multiverse.dragonball.taught_bulma.desc"
+      "translate": "advancement.anime_multiverse.dragonball.taught_5.desc"
     },
-    "frame": "task",
+    "frame": "goal",
     "show_toast": true,
-    "announce_to_chat": false,
+    "announce_to_chat": true,
     "hidden": false
   },
   "criteria": {
-    "e_db_skill_db_bulma": {
+    "e_db_skill_5": {
       "trigger": "anime_multiverse:event",
       "conditions": {
         "key": "db.skill",
-        "arg": "db_bulma"
+        "count": 5
       }
     }
   },
   "requirements": [
     [
-      "e_db_skill_db_bulma"
+      "e_db_skill_5"
     ]
   ],
   "rewards": {
-    "experience": 40
+    "experience": 150
   }
 }

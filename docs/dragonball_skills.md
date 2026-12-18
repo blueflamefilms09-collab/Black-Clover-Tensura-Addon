@@ -73,6 +73,6 @@ Sources as in chunk 1 (English Dragon Ball Wiki through its API; Android 17/18, 
 
 **Admin (rules 21, 23).** `/multiverse dragonball drop <player> [id]` forces a drop (random unowned or a named character), `give`/`list` as before; game rule `nusmpGokuSkillDropPercent`; setting `dragonBallCharacterSkills`.
 
-**Advancements.** Dragon Ball tab: `taught` (any skill taught by the fight) and 15 `taught_<character>`, each with an in-character quote, fed by the event `db.skill`.
+**Advancements.** Dragon Ball tab: `taught` (any skill taught by the fight), `taught_5` (five skills) and `taught_15` (all fifteen), in-character quotes, fed by the event `db.skill`.
 
 Still open: per-move icons, anime-look effects (MAIN's later request), and Goku's hair (waiting for which form and what is wrong).
