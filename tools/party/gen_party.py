@@ -100,12 +100,49 @@ hero("shia", "Shia", (255, 140, 90), "paw", [
 ])
 
 def jstr(s): return json.dumps(s)
+
+# ---- the passives (the toggle of the skill in the Tensura menu turns them all on or off, like the Veldanava skills): id, name, ATTR/EFFECT, key, amount, condition
+# ATTR amount: a fraction of the base value (attack_damage, movement_speed, max_health, attack_speed) or a flat number (armor, knockback_resistance, luck); EFFECT amount: the level.
+# An Extra holds the first two, a Unique the first three, an Ultimate all four; the numbers grow with the tier (x1, x1.5, x2).
+def P(i, n, t, k, a, c="ALWAYS"): return (i, n, t, k, a, c)
+PASS = {
+ "krena": [P("keen_edge", "Keen Edge", "ATTR", "attack_damage", 0.08), P("fleet_footed", "Fleet-Footed", "ATTR", "movement_speed", 0.06), P("phoenix_blood", "Phoenix Blood", "EFFECT", "regeneration", 0, "LOW_HP"), P("dragon_heart", "Dragon Heart", "ATTR", "max_health", 0.10)],
+ "dogora": [P("heavy_hands", "Heavy Hands", "ATTR", "attack_damage", 0.10), P("thick_hide", "Thick Hide", "ATTR", "armor", 2.0), P("berserker_blood", "Berserker's Blood", "ATTR", "attack_damage", 0.15, "LOW_HP"), P("fire_eater", "Fire Eater", "EFFECT", "fire_resistance", 0)],
+ "cecile": [P("spell_power", "Spell Power", "ATTR", "attack_damage", 0.08), P("star_sight", "Star Sight", "EFFECT", "night_vision", 0), P("feather_fall", "Feather Fall", "EFFECT", "slow_falling", 0), P("arcane_ward", "Arcane Ward", "EFFECT", "resistance", 0, "LOW_HP")],
+ "keel": [P("healing_hands", "Healing Hands", "EFFECT", "regeneration", 0), P("divine_skin", "Divine Skin", "ATTR", "max_health", 0.10), P("blessed_steps", "Blessed Steps", "ATTR", "movement_speed", 0.04), P("holy_ward", "Holy Ward", "EFFECT", "resistance", 0, "LOW_HP")],
+ "sophie": [P("spirit_friend", "Spirit Friend", "ATTR", "movement_speed", 0.05), P("natures_breath", "Nature's Breath", "EFFECT", "water_breathing", 0), P("forest_step", "Forest Step", "EFFECT", "jump_boost", 0), P("spring_blood", "Spring Blood", "EFFECT", "regeneration", 0)],
+ "formar": [P("eagle_eye", "Eagle Eye", "EFFECT", "night_vision", 0), P("steady_hand", "Steady Hand", "ATTR", "attack_speed", 0.08), P("light_feet", "Light Feet", "ATTR", "movement_speed", 0.06), P("hawks_focus", "Hawk's Focus", "ATTR", "luck", 1.0)],
+ "merle": [P("rock_skin", "Rock Skin", "ATTR", "armor", 3.0), P("golem_strength", "Golem Strength", "ATTR", "attack_damage", 0.08), P("steady_stance", "Steady Stance", "ATTR", "knockback_resistance", 0.4), P("mountain_heart", "Mountain Heart", "ATTR", "max_health", 0.10)],
+ "luke": [P("hungers_edge", "Hunger's Edge", "ATTR", "attack_damage", 0.10, "LOW_HP"), P("curse_skin", "Curse Skin", "ATTR", "armor", 2.0), P("dark_sight", "Dark Sight", "EFFECT", "night_vision", 0), P("shadow_step", "Shadow Step", "ATTR", "movement_speed", 0.05)],
+ "rosalina": [P("water_dancer", "Water Dancer", "EFFECT", "water_breathing", 0), P("swift_current", "Swift Current", "ATTR", "movement_speed", 0.08, "WATER"), P("lilting_voice", "Lilting Voice", "EFFECT", "regeneration", 0), P("sea_grace", "Sea Grace", "EFFECT", "jump_boost", 0)],
+ "igunomas": [P("water_born", "Water Born", "EFFECT", "water_breathing", 0), P("sea_strength", "Sea Strength", "ATTR", "attack_damage", 0.15, "WATER"), P("tide_speed", "Tide Speed", "ATTR", "movement_speed", 0.10, "WATER"), P("scaled_hide", "Scaled Hide", "ATTR", "armor", 2.0)],
+ "shia": [P("beast_claws", "Beast Claws", "ATTR", "attack_damage", 0.08), P("wild_legs", "Wild Legs", "ATTR", "movement_speed", 0.08), P("thick_fur", "Thick Fur", "ATTR", "armor", 2.0), P("beast_regen", "Beast Regen", "EFFECT", "regeneration", 0, "LOW_HP")],
+}
+# a second small move for each Extra (the Extras were a single press): from the hero's own kit
+EXTRA_MOVE = {
+ "limit_break": M("slash", "Slash", "STRIKE", 10, 4, 1, 4), "full_might": M("heavy_blow", "Heavy Blow", "STRIKE", 12, 4, 1, 6), "small_meteor": M("fire_bolt", "Fire Bolt", "STRIKE", 8, 30, 1, 3, "ignite=4"),
+ "drops_of_god": M("heal", "Heal", "HEAL", 0.25, 12, 1, 15, "one"), "great_spirit_manifestation": M("flame_spirit", "Flame Spirit", "AREA", 8, 5, 1, 10, "ignite=4"),
+ "arrow_of_light": M("far_sight", "Far Sight", "MARK", 0, 40, 1, 30, "glow=8"), "combine": M("rocket_arm", "Rocket Arm", "LINE", 10, 12, 1, 8), "hell_of_hunger": M("acid", "Acid", "STRIKE", 6, 16, 1, 6, "poison"),
+ "mermaid_songstress": M("cheer", "Cheer", "BUFF", 1.1, 0, 1, 40, "dur=15,team,free"), "overlords_fierce_slash": M("thrust", "Three-Step Thrust", "STRIKE", 6, 5, 3, 8),
+}
+TIER_SCALE = (1.0, 1.5, 2.0)
+_H2 = []
+for key, name, col, glyph, sk in H:
+    sk2 = []
+    for sid, disp, tier, cls, desc, moves in sk:
+        if sid in EXTRA_MOVE: moves = list(moves) + [EXTRA_MOVE[sid]]
+        ps = PASS[key][:2 + tier]
+        desc = desc + " Toggle it in the skill menu to switch on its passives: " + ", ".join(x[1] for x in ps) + "."
+        sk2.append((sid, disp, tier, cls, desc, moves))
+    _H2.append((key, name, col, glyph, sk2))
+H[:] = _H2
 # ---------------------------------------------------------------- PartyTable.java
 lines = []
 for key, name, col, glyph, sk in H:
     for sid, disp, tier, cls, desc, moves in sk:
         mv = ",\n            ".join("new Move(%s, %s, Kind.%s, %s, %s, %d, %d, %s)" % (jstr(m[0]), jstr(m[1]), m[2], float(m[3]), float(m[4]), m[5], m[6], jstr(m[7])) for m in moves)
-        lines.append('        new Def(%s, %s, %s, %d, %s, %s, %s,\n            new Move[]{\n            %s})' % (jstr(sid), jstr(disp), jstr(key), tier, jstr(cls) if cls else "null", jstr(desc), jstr(name), mv))
+        ps = ", ".join("new Passive(%s, %s, %s, %s, %s, %s)" % (jstr(x[0]), jstr(x[1]), jstr(x[2]), jstr(x[3]), float(x[4]) * (TIER_SCALE[tier] if x[3] not in ("luck",) else 1.0 + 0.5 * tier), jstr(x[5])) for x in PASS[key][:2 + tier])
+        lines.append('        new Def(%s, %s, %s, %d, %s, %s, %s,\n            new Move[]{\n            %s},\n            new Passive[]{%s})' % (jstr(sid), jstr(disp), jstr(key), tier, jstr(cls) if cls else "null", jstr(desc), jstr(name), mv, ps))
 java = '''package com.newuniverse.nusmp.skill;
 
 import java.util.ArrayList;
@@ -125,7 +162,9 @@ public final class PartyTable {
         public double num(String flag, double dflt) { for (String s : fx.split(",")) if (s.startsWith(flag + "=")) { try { return Double.parseDouble(s.substring(flag.length() + 1)); } catch (NumberFormatException e) { return dflt; } } return dflt; }
     }
     /** tier 0 extra, 1 unique, 2 ultimate; cls = ultimate class name (KING, LORD) or null. */
-    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves) {}
+    /** A passive under the skill's toggle: kind ATTR (an attribute: key, amount = a fraction of the base value, or a flat number for armor, knockback_resistance and luck) or EFFECT (a potion effect: key, amount = the level), when cond is ALWAYS, LOW_HP (health under 35 %) or WATER (in water). */
+    public record Passive(String id, String name, String kind, String key, double amount, String cond) {}
+    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves, Passive[] passives) {}
     public static final List<Def> ALL = List.of(
 ''' + ",\n".join(lines) + ''');
     public static Def byId(String id) { for (Def d : ALL) if (d.id().equals(id)) return d; return null; }
