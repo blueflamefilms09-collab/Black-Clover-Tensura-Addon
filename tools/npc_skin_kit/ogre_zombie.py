@@ -27,17 +27,17 @@ def skin(out):
 
 def armour():
     a = Armour({"b": ramp("#d8cfa8", .9), "c": ramp("#8a7e5a", 1.0), "i": ramp("#4a4858", 1.1), "t": ramp("#6a604a", 1.0), "k": ramp("#1a1814", 1.0), "w": ramp("#7a6a4a", 1.0), "r": ramp("#7a2a22", 1.0)}, 128)
-    # the big horn: one smooth curve (a cubic Bezier in the side plane: out of the brow, forward, then up and slightly back) cut into 12 tapering overlapping segments, each a box turned to the curve's slope;
+    # the big horn: one smooth curve (a cubic Bezier in the side plane: out of the brow, forward, then up and slightly back) cut into 8 tapering overlapping segments (a short, thick horn), each a box turned to the curve's slope;
     # dark ridge bands every third segment and a dark tip. (The mod's worn-armour parts are cubes only, so the curve is sampled into cubes.)
     import math
-    P = [(-3.0, 31.6), (-9.5, 32.0), (-11.0, 37.5), (-7.5, 41.5)]               # (z, y): z negative = in front of the face
+    P = [(-3.2, 31.8), (-7.0, 32.2), (-8.4, 35.2), (-6.4, 37.6)]               # (z, y): z negative = in front of the face
     def bez(t): return tuple((1-t)**3*P[0][k] + 3*(1-t)**2*t*P[1][k] + 3*(1-t)*t*t*P[2][k] + t**3*P[3][k] for k in (0, 1))
-    N = 12; wid = [5, 5, 5, 4, 4, 4, 3, 3, 3, 2, 2, 2]
+    N = 8; wid = [5, 5, 4, 4, 3, 3, 2, 2]
     for n in range(N):
         (z0, y0), (z1, y1) = bez(n / N), bez((n + 1) / N)
         ang = math.degrees(math.atan2(-(z1 - z0), (y1 - y0)))                  # lean from vertical towards the front (negative x turns the top forward)
         ln = max(2, round(math.hypot(z1 - z0, y1 - y0) + 1.4)); w = wid[n]
-        mat = "k" if n >= N - 2 else ("c" if n % 4 == 3 else "b")
+        mat = "k" if n >= N - 1 else ("c" if n % 3 == 2 else "b")
         a.box("armorHead", [-w / 2, y0, z0 - w / 2], [w, ln, w], wrap((w, ln, w), [mat] * ln, top=mat, bottom=mat), 0.0, [-ang, 0, 0], [0, y0, z0], seed=3 + n, mirror=False)
     a.box("armorHead", [3.2, 31.8, -2.4], [2, 2, 2], wrap((2, 2, 2), ["b", "k"], top="c"), .1, [0, 0, -24], [4, 32, -2], seed=6, mirror=False)
     # chest: rib bones over the stitched belly, shoulder scraps of iron, a rope belt with a skull, a ragged loincloth
