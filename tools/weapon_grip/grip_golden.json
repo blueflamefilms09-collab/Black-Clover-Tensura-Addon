@@ -911,6 +911,14 @@
   "y": 57.195,
   "z": 0.0
  },
+ "death_gaze": {
+  "class": "greatsword",
+  "fraction": 0.146,
+  "source": "directive",
+  "x": 0.0,
+  "y": 12.01,
+  "z": 0.0
+ },
  "deepwatch_harpoon": {
   "class": "spear",
   "fraction": 0.264,
@@ -1741,6 +1749,14 @@
   "source": "directive",
   "x": 0.0,
   "y": 76.559,
+  "z": 0.0
+ },
+ "elders_spear": {
+  "class": "spear",
+  "fraction": 0.3,
+  "source": "directive",
+  "x": 0.0,
+  "y": 62.2,
   "z": 0.0
  },
  "elsdocia": {

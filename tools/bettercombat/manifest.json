@@ -256,6 +256,16 @@
       "profile": "dagger",
       "source": "relic"
     },
+    "elders_spear": {
+      "class": "spear",
+      "profile": "spear",
+      "source": "table"
+    },
+    "death_gaze": {
+      "class": "greatsword",
+      "profile": "greatsword",
+      "source": "table"
+    },
     "dark_master_staff": {
       "class": "staff",
       "profile": "staff",

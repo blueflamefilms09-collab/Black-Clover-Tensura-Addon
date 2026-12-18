@@ -19,6 +19,42 @@
    "slim": false,
    "scale": 1.0,
    "extras": []
+  },
+  "legendary_skeleton": {
+   "skin": "legendary_skeleton",
+   "slim": false,
+   "scale": 1.2,
+   "extras": [
+    {
+     "model": "pmx_legendary_skeleton",
+     "texture": "pmx_legendary_skeleton",
+     "glow": false
+    }
+   ]
+  },
+  "elder_zombie_spearer": {
+   "skin": "elder_zombie_spearer",
+   "slim": false,
+   "scale": 1.15,
+   "extras": [
+    {
+     "model": "pmx_elder_zombie_spearer",
+     "texture": "pmx_elder_zombie_spearer",
+     "glow": false
+    }
+   ]
+  },
+  "ogre_zombie": {
+   "skin": "ogre_zombie",
+   "slim": false,
+   "scale": 1.5,
+   "extras": [
+    {
+     "model": "pmx_ogre_zombie",
+     "texture": "pmx_ogre_zombie",
+     "glow": false
+    }
+   ]
   }
  }
 }

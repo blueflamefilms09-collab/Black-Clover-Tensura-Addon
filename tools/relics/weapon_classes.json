@@ -758,6 +758,12 @@
     "wavecaller_staff": {
       "class": "staff"
     },
+    "elders_spear": {
+      "class": "spear"
+    },
+    "death_gaze": {
+      "class": "greatsword"
+    },
     "dark_master_staff": {
       "class": "staff"
     },
