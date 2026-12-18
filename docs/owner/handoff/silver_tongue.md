@@ -47,3 +47,6 @@ Infernal Body (30 % less fire damage; darkness and spiritual damage are not cove
 
 ## Villager deals
 A book that only gives items, pressed on a villager: taken at once, counted as a kept deal, Hero of the Village 30 min. Other creature deals (naming, submitting creatures) are not built.
+
+## Second in-game bug (owner's screenshot)
+Icons on the Deals page were vertical stripes: the strips lived in textures/skill/ with an animation .mcmeta, and the game did not give the screen the whole strip. The screen now draws copies in textures/gui/silver_tongue/icons/ (no .mcmeta; originals kept). Also fixed: labels overlapping (two short lines now) and the help box cutting its text (wrapped over two lines).
