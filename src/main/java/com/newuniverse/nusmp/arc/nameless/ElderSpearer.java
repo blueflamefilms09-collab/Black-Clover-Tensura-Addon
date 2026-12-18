@@ -237,4 +237,11 @@ public class ElderSpearer extends ArcBoss {
     }
 
     public List<Move> moveListForTest() { return moves(); }
+
+    @Override
+    public void die(net.minecraft.world.damagesource.DamageSource source) {
+        super.die(source);
+        if (!dead) return;
+        FloorLoot.pay(this, source, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.ELDERS_SPEAR.get()), "The Elder's spear clatters down beside you.");
+    }
 }

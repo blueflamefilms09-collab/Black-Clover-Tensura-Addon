@@ -241,4 +241,11 @@ public class LegendarySkeleton extends ArcBoss {
     public List<Move> moveListForTest() { return moves(); }
 
     public void forcePhaseForTest(int p) { entityData.set(PHASE_IDX, Math.max(0, Math.min(LegendaryMath.PHASES - 1, p))); }
+
+    @Override
+    public void die(net.minecraft.world.damagesource.DamageSource source) {
+        super.die(source);
+        if (!dead) return;
+        FloorLoot.pay(this, source, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.DEATH_GAZE.get()), "The Legendary Skeleton lets go of his greatsword: Death Gaze.");
+    }
 }

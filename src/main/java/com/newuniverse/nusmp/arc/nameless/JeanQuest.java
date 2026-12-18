@@ -74,7 +74,12 @@ public final class JeanQuest {
 
     /** Carries the player and the companions to the Floating Island arena (also the admin door). */
     public static boolean ascend(ServerPlayer p, List<ServerPlayer> companions) {
-        return ArcArenaTravel.enter(p, companions, NamelessBoss.CHARACTER);
+        boolean ok = ArcArenaTravel.enter(p, companions, NamelessBoss.CHARACTER);
+        if (ok) {
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "nameless.ascend");
+            for (ServerPlayer c : companions) com.newuniverse.nusmp.quests.NusmpEvents.fire(c, "nameless.ascend");
+        }
+        return ok;
     }
 
     /** Admin: forget the favour (stage none, progress 0). */

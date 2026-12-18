@@ -57,3 +57,8 @@ See the reply: a shared Souls-style upgrade for the four bosses (combo chains wi
 - New moves: Knight **Death Gaze** (long red lane, wither), Spearer **Chain Snare** (cone, slow + pull), Ogre **Body Slam** (leap, wide ring, knock-up).
 - Feints: the last hit of the Knight combo, Spearer triple thrust and similar chains sometimes comes late, so mashing a dodge gets punished.
 - Knight has a poise bar (stagger on foot, hyper armour while casting). Ogre and Spearer keep their existing poise.
+
+## Drops and advancements (added)
+- Legendary Skeleton, Elder Spearer: each qualifying fighter (max 16) rolls once at 5% for the boss's own weapon (Death Gaze / Elder's Spear), engraved. The Ogre has no weapon drop yet.
+- Advancements (Bosses tab, in-character quotes): The Necromancer's Favour (Jean carries you up), The Knight Who Would Not Lie Down, The Elder's Chains, Horn and Hunger; King of the Dead and the Sceptre were already there.
+- Cost: one roll per fighter per death, no ticking work.
