@@ -41,3 +41,22 @@ NEW: Marionette (the foe is pushed as you move for 5 s, bosses 1 s; capped at 64
 NEW powers: Forgery (the next blow on you within 10 s is turned on another foe), Clerks (up to 6 foes held by the sleeve: Slowness VI 15 s), Debt Collector (deviation: no bailiff entity; for 30 s two blows every 3 s, raw 12 + 0.8 per seal, on one foe, capped at 64 hunts), Hostile Takeover (tamed creatures of others within 24 blocks that have no more EP than you fight for you for 30 s, then go home), Encore (repeats the last power a deal partner used within 48 blocks in the last minute; at full strength, not 60 %), The Vault (deviation: not a door to a hall; a second chest of 108 places opened anywhere, not in a fight).
 NEW deal feature: a task on a deal ("Defeat N <mob>", picked from a list on the desk): the partner's kills count on the server, the deal is kept and ends when done, and breaks when the time limit runs out first. A book written for anybody with a task is the bounty.
 FINAL NOT-BUILT LIST (honest): Merger (two skills in one slot); group deals (up to 6 players); deals with creatures and villagers; the Edit passive; Infernal Body, Nobody Reads Mine, The Small Letters, Executor, Open Ledger, Devil's Luck, Intimidation, Company of Mine, Binding Contract and the other always-on passives; Good price (trader prices) and the three other always-on parts of Silver Tongue except Your Word; Wager Table screen, items/skills as stakes and the duel; payments in parts as a deal rule; awakening souls and names as goods; the TR Nightmare god-skills switch; voice recordings (text only, no credits spent); Last Bargain's other two price choices; The Court's choice of laws.
+
+## Passives added last
+Infernal Body (30 % less fire damage; darkness and spiritual damage are not covered, holy is not 15 % worse), Devil's Luck (one blow in ten misses a Mephisto; the Looting II part is not built), Executor (a foe that dies with your seals gives 5 % magicule back; the seals do not jump to the next foe).
+
+## Villager deals
+A book that only gives items, pressed on a villager: taken at once, counted as a kept deal, Hero of the Village 30 min. Other creature deals (naming, submitting creatures) are not built.
+
+## Second in-game bug (owner's screenshot)
+Icons on the Deals page were vertical stripes: the strips lived in textures/skill/ with an animation .mcmeta, and the game did not give the screen the whole strip. The screen now draws copies in textures/gui/silver_tongue/icons/ (no .mcmeta; originals kept). Also fixed: labels overlapping (two short lines now) and the help box cutting its text (wrapped over two lines).
+
+## Third in-game round
+- Text too small: the scroll and the book used to shrink to fit and never grew; they now scale UP to fill the window (at most 2.5x), so the text is as large as the window allows. Labels on the Deals page 0.85 instead of 0.7.
+- Icons: still animated (the screen steps through the 12 frames itself); the copies without .mcmeta only keep the game from cutting the strip.
+- Voices: NO recordings exist. By the owner's rule nothing is spent without a price and a yes; the lines show only as a short subtitle on the action bar. 135 lines x 2 languages = 270 recordings, 12,053 letters (English 8,387, Japanese 3,666). The ElevenLabs connector in this session could not read the account usage (it needs re-connecting with more access), so the exact price is not known. If 1 credit = 1 letter it is about 12,000 credits.
+
+Voice wiring: unfair_target now plays to the maker when the book he writes is a red deal (otherwise offer_sent). how_1 plays on first use.
+
+## Voices as chat messages (owner's decision, no recordings)
+Every voice line now appears as a chat message ("The Lady: ...", in the player's chosen voice and language) instead of an action-bar subtitle, and a Silver Tongue / Mephisto holder also gets an `idle` or `low_health` line now and then at random (about once in 7 minutes, limited to once in 10 / 5 minutes by PactVoice). No ElevenLabs credits were spent; recordings can be added later with the same ids.

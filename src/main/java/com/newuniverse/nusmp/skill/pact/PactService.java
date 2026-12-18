@@ -155,7 +155,7 @@ public final class PactService {
         ItemStack book = PactBookItem.make(deal, false);
         if (maker.getMainHandItem().isEmpty()) maker.setItemInHand(InteractionHand.MAIN_HAND, book); else maker.getInventory().placeItemBackInInventory(book);
         say(maker, "pact.written", "Your name is in the book. Hand it over: it is deal %s.", deal.number());
-        PactVoice.say(maker, "written");
+        PactVoice.say(maker, deal.red ? "unfair_target" : "written");
         return "";
     }
 
@@ -481,7 +481,10 @@ public final class PactService {
         }
         for (UUID u : parties) reconcile(online(server, u), st);
         PactDebts.sweep(server, st);
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) evolve(p);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            evolve(p);
+            if (isMaker(p) && p.getRandom().nextInt(90) == 0) PactVoice.say(p, p.getHealth() < p.getMaxHealth() * 0.3f ? "low_health" : "idle");   // now and then the voice speaks up in chat (about once in 7 minutes; the voice limiter keeps it rarer)
+        }
         if (now - lastPrune > 3600_000L) { lastPrune = now; prune(st, now); }
     }
 
@@ -540,6 +543,7 @@ public final class PactService {
     public static void onKill(ServerPlayer killer, net.minecraft.world.entity.LivingEntity dead) {
         MinecraftServer server = killer.getServer();
         if (server == null || !PactConfig.enabled()) return;
+        com.newuniverse.nusmp.skill.PactFight.onKill(killer, dead);
         PactStore st = PactStore.get(server);
         String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).toString();
         for (UUID id : new ArrayList<>(st.active)) {
@@ -633,6 +637,28 @@ public final class PactService {
         giver.setItemInHand(hand, ItemStack.EMPTY);
         say(taker, "pact.offered", "%s hands you a contract book. Read it: right click.", d.makerName);
         PactNet.sendBook(taker, d.id);
+        return "";
+    }
+
+    /** A deal with a villager: a book that only gives items (the maker's side) is taken at once, the book is used up, and the villager thanks him with Hero of the Village for 30 minutes (better prices). Never anybody with a task or something to give back. */
+    public static String villager(ServerPlayer maker, net.minecraft.world.entity.npc.Villager v, UUID dealId, ItemStack book, InteractionHand hand) {
+        MinecraftServer server = maker.getServer();
+        if (server == null) return "off";
+        PactStore st = PactStore.get(server);
+        PactDeal d = st.deals.get(dealId);
+        if (d == null || d.status != PactDeal.Status.OPEN || !d.maker.equals(maker.getUUID())) return "used";
+        if (!d.targetGives.isEmpty() || d.condN > 0) return "bad_goods";
+        for (PactGood g : d.targetGets) if (g.kind() != PactGood.Kind.ITEM) return "bad_goods";
+        if (!d.makerLocked) for (PactGood g : d.targetGets) if (!PactGoods.hasItem(maker, g)) return "goods_missing";
+        if (!d.makerLocked) for (PactGood g : d.targetGets) PactGoods.takeItem(maker, g);
+        d.makerLocked = false;
+        d.status = PactDeal.Status.KEPT; d.endedAt = System.currentTimeMillis(); d.targetName = "a villager";
+        st.touch(d);
+        st.player(maker.getUUID()).kept++;
+        st.log(d.id, "kept with a villager");
+        maker.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE, 36000, 0));
+        maker.setItemInHand(hand, ItemStack.EMPTY);
+        say(maker, "pact.villager", "The villager takes the gift. Better prices for 30 minutes.");
         return "";
     }
 

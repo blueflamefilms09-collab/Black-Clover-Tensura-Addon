@@ -112,7 +112,7 @@ public class PactScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         g.fill(0, 0, width, height, skin.ultimate() ? 0xE0060208 : 0xC00C0F18);
-        sc = Math.min(1f, Math.min((width - 4) / (float) PactArt.W, (height - 4) / (float) PactArt.H));
+        sc = Math.min(2.5f, Math.min((width - 4) / (float) PactArt.W, (height - 4) / (float) PactArt.H));   // the scroll fills the window (up to 2.5x), so the small text stays readable
         ox = (width - PactArt.W * sc) / 2f; oy = (height - PactArt.H * sc) / 2f;
         mxL = (mx - ox) / sc; myL = (my - oy) / sc;
         hits.clear();
@@ -169,17 +169,20 @@ public class PactScreen extends Screen {
         for (int i = 0; i < modes.length; i++) {
             int x = 124 + 42 * i;
             String n = modes[i][0] + (skin.ultimate() && i < 4 ? "_mephisto" : "");
-            ResourceLocation icon = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/silver_tongue/" + n + ".png");
+            ResourceLocation icon = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/silver_tongue/icons/" + n + ".png");   // a copy without the animation .mcmeta: the game cut the strip to one frame and smeared the rest into stripes
             boolean hot = over(x - 15, y - 15, 30, 30);
             g.blit(PactArt.smooth(icon), x - 15, y - 15 - (hot ? 1 : 0), 30, 30, 0f, (float) (f * 64), 64, 64, 64, 64 * PactArt.FRAMES);
-            PactArt.small(g, font, modes[i][1], x, y + 17, 0.7f, ink());
+            String[] words = modes[i][1].split(" ", 2);
+            PactArt.small(g, font, words[0], x, y + 17, 0.85f, ink());
+            if (words.length > 1) PactArt.small(g, font, words[1], x, y + 25, 0.85f, ink());
             hit(x - 18, y - 16, 36, 46, acts[i]);
         }
         PactArt.sunk(g, skin, 50, 143, PactArt.W - 50, 191);
         String[] h = PactClient.help();
         PactArt.text(g, font, "Make a Deal", 60, 148, ink(), skin.ultimate());
-        PactArt.text(g, font, font.plainSubstrByWidth(h[0].substring(14), 262), 60, 161, ink(), skin.ultimate());
-        PactArt.text(g, font, font.plainSubstrByWidth(h[1], 262), 60, 172, ink(), skin.ultimate());
+        List<net.minecraft.util.FormattedCharSequence> l0 = font.split(Component.literal(h[0].substring(13)), 268), l1 = font.split(Component.literal(h[1]), 268);
+        for (int i = 0; i < Math.min(2, l0.size()); i++) g.drawString(font, l0.get(i), 60, 159 + i * 9, ink(), false);
+        if (!l1.isEmpty()) g.drawString(font, l1.get(0), 60, 178, ink(), false);
         CompoundTag d = PactClient.desk;
         if (d.contains("running")) {
             PactArt.text(g, font, "Deals  " + d.getInt("running") + " of " + d.getInt("limit"), 60, 197, ink(), skin.ultimate());

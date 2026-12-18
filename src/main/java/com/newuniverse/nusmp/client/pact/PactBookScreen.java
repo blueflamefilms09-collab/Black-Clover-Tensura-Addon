@@ -58,7 +58,7 @@ public class PactBookScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         g.fill(0, 0, width, height, skin.ultimate() ? 0xE0060208 : 0xC00C0F18);
-        sc = Math.min(1f, Math.min((width - 4) / (float) PactArt.W, (height - 4) / (float) PactArt.H));
+        sc = Math.min(2.5f, Math.min((width - 4) / (float) PactArt.W, (height - 4) / (float) PactArt.H));   // the scroll fills the window (up to 2.5x), so the small text stays readable
         ox = (width - PactArt.W * sc) / 2f; oy = (height - PactArt.H * sc) / 2f;
         mxL = (mx - ox) / sc; myL = (my - oy) / sc;
         hits.clear();

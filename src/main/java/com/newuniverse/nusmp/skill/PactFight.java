@@ -76,6 +76,17 @@ public final class PactFight {
 
     static State state(UUID id) { return STATES.computeIfAbsent(id, k -> new State()); }
 
+    /** Executor: a foe that dies with your seals gives you 5 % of your magicule back (Mephisto). */
+    public static void onKill(ServerPlayer killer, LivingEntity dead) {
+        if (!PactConfig.tricks() || !PactService.isUltimate(killer)) return;
+        long now = killer.level().getGameTime();
+        if (!sealedBy(dead, killer.getUUID(), now)) return;
+        SEALS.remove(dead.getUUID());
+        IExistence ex = existence(killer);
+        double max = maxMagicule(killer);
+        if (ex != null && max > 0) ex.setMagicule(Math.min(max, ex.getMagicule() + max * 0.05));
+    }
+
     /** Logout, death, dimension change: forget everything of this player. */
     public static void forget(UUID id) { HUNTS.values().removeIf(o -> id.equals(o[0])); STATES.remove(id); COURTS.remove(id); STRINGS.values().removeIf(o -> id.equals(o[0])); }
 
@@ -336,7 +347,9 @@ public final class PactFight {
         if (vp != null && PactService.isMaker(vp)) {
             PactStore.Player d = PactStore.get(server).player(vp.getUUID());
             double word = PactRules.word(d.kept, d.broken, PactService.isUltimate(vp));
-            amount *= (float) PactRules.taken(word, false);
+            boolean ult = PactService.isUltimate(vp);
+            if (ult && PactConfig.tricks() && vp.getRandom().nextInt(10) == 0) { e.setCanceled(true); return; }                       // Devil's Luck: one blow in ten misses you
+            amount *= (float) PactRules.taken(word, ult && e.getSource().is(net.minecraft.tags.DamageTypeTags.IS_FIRE));            // Infernal Body: 30 % less fire
             State vs = STATES.get(vp.getUUID());
             if (vs != null) {
                 if (now < vs.wallUntil && vs.wall > 0 && amount > 0) { double[] r = PactRules.ironclad(amount, vs.wall); vs.wall = r[1]; if (r[0] <= 0) { e.setCanceled(true); return; } amount = (float) r[0]; }
