@@ -45,7 +45,7 @@ import java.util.List;
 public final class SummonerPassives {
     private SummonerPassives() {}
 
-    static final String K_OFF = "nusmp_passives_off", K_MASK = "nusmp_passives_open", K_MARCH = "nusmp_march", K_BACK = "nusmp_cardback", K_KILLS = "nusmp_cardkills", K_WINGS = "nusmp_wings", K_WINGS_UNTIL = "nusmp_wings_until",
+    static final String K_MASTER_OFF = "nusmp_passives_master_off", K_SETTLED = "nusmp_passives_settled", K_OFF = "nusmp_passives_off", K_MASK = "nusmp_passives_open", K_MARCH = "nusmp_march", K_BACK = "nusmp_cardback", K_KILLS = "nusmp_cardkills", K_WINGS = "nusmp_wings", K_WINGS_UNTIL = "nusmp_wings_until",
             K_FIRST_UNTIL = "nusmp_first_until", K_FIRST_READY = "nusmp_first_ready", K_ECHO_AT = "nusmp_echo_at", K_HARMONY_AT = "nusmp_harmony_at", K_KING_UNTIL = "nusmp_king_until", K_EYES = "nusmp_eyes_i";
     private static final ResourceLocation UNBROKEN = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "summoner_unbroken_line");
 
@@ -59,6 +59,7 @@ public final class SummonerPassives {
     private static int compute(ServerPlayer p) {
         ManasSkillInstance inst = SummonerSkill.holder(p);
         if (inst == null || !(inst.getSkill() instanceof NUSkill n)) return 0;
+        if (p.getPersistentData().getBoolean(K_MASTER_OFF)) return 0;      // the skill's own toggle in the Tensura menu is OFF: every passive is off
         boolean ult = n.tier(inst, p).ultimate();
         double mf = NUSkill.masteryFrac(inst);
         boolean mastered = inst.isMastered(p);
@@ -70,6 +71,15 @@ public final class SummonerPassives {
     /** Open (whatever the switch): for the Power page. */
     static boolean isOpen(ServerPlayer p, ManasSkillInstance inst, NUSkill n, P pass) {
         return SummonerPassiveRules.open(pass, n.tier(inst, p).ultimate(), NUSkill.masteryFrac(inst), inst.isMastered(p));
+    }
+
+    /** The skill's toggle button in the Tensura menu: ON = every passive that is open (and not switched off on the Passive page) runs; OFF = none. */
+    static void setMaster(ServerPlayer p, boolean on) {
+        p.getPersistentData().putBoolean(K_MASTER_OFF, !on);
+        p.getPersistentData().putBoolean(K_SETTLED, true);
+        p.getPersistentData().putInt(K_MASK, compute(p));
+        SummonerBlessings.refresh(p);
+        p.displayClientMessage(net.minecraft.network.chat.Component.literal("Summoner passives " + (on ? "on" : "off")).withStyle(on ? net.minecraft.ChatFormatting.GOLD : net.minecraft.ChatFormatting.GRAY), true);
     }
 
     static void setSwitch(ServerPlayer p, P pass, boolean on) {
@@ -87,6 +97,10 @@ public final class SummonerPassives {
     // ---------------------------------------------------------------- once a second
     static void tick(ServerPlayer p) {
         var d = p.getPersistentData();
+        if (!d.getBoolean(K_SETTLED)) {        // a player from before the toggle existed: the skill shows ON (the passives were on), once
+            ManasSkillInstance h = SummonerSkill.holder(p);
+            if (h != null) { h.setToggled(!d.getBoolean(K_MASTER_OFF)); d.putBoolean(K_SETTLED, true); }
+        }
         int mask = compute(p);
         d.putInt(K_MASK, mask);
         if (mask == 0 && d.getInt(K_OFF) == 0 && !d.getBoolean(K_WINGS) && d.getLong(K_FIRST_UNTIL) == 0) { releaseAll(p); return; }

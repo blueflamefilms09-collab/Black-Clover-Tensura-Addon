@@ -175,6 +175,11 @@ public class SummonerSkill extends NUSkill {
         if (now) Summons.perform(player, mode == BIRD ? com.newuniverse.nusmp.skill.rules.SummonSpecies.TSUBAME : com.newuniverse.nusmp.skill.rules.SummonSpecies.SOLARIN, tier(instance, player));   // 4.106.0: Tsubame (Bird) / Solarin (Grass) appear when the pulse turns on
     }
 
+    /** The skill's toggle button in the Tensura menu switches every passive the player has unlocked (file 4) on or off, like the Veldanava skills' master toggle. */
+    @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return NUConfig.summonerRealFighters(); }
+    @Override public void onToggleOn(ManasSkillInstance instance, LivingEntity entity) { if (entity instanceof ServerPlayer p) SummonerPassives.setMaster(p, true); }
+    @Override public void onToggleOff(ManasSkillInstance instance, LivingEntity entity) { if (entity instanceof ServerPlayer p) SummonerPassives.setMaster(p, false); }
+
     @Override
     public boolean canTick(ManasSkillInstance instance, LivingEntity entity) {
         CompoundTag tag = instance.getTag();
