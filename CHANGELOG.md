@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.89.0: Nameless island bosses (floors 9, 8, 2) + all 15 Dragon Ball character skills and CC Goku drops
+
+- **NEW (Nameless lane d30d69fd):** Legendary Skeleton (floor 9, 9,000 hp, mounted/foot/Unleash phases), Elder Spearer (floor 8, 8,000 hp), Ogre Zombie (floor 2), shared FloorBrain (threat targeting, gap-closers, feints), moves Death Gaze / Chain Snare / Body Slam, real Blender weapons `death_gaze` greatsword and `elders_spear` (engravings, Better Combat). Spawn: `/multiverse arc spawn legendary_skeleton|elder_zombie_spearer`. Roster doc: `docs/owner/nameless_island_roster.md`.
+- **REPLACED:** the cube sword in the Legendary Skeleton's armour extras (now the Death Gaze item).
+- **NEW (Goku lane f5b0d533):** moves/passives for the other 10 `db_*` characters (32 more), CC Goku drop (each player within 80 blocks, max 16, one roll per kill, game rule `nusmpGokuSkillDropPercent` default 12; a hit teaches the Unique form of a random unowned character skill), admin `/multiverse dragonball drop <player> [id]`, advancements `dragonball/taught`, `taught_5`, `taught_15`; `docs/dragonball_skills.md` with sources and cost.
+- **KEPT:** all old moves, ids and signature drops; Silver Tongue unchanged from 6.88.0.
+- **COST:** per move at most one dash plus 5-6 timed queries, no entity/block changes; Goku drop one bounded roll per kill (max 16 players).
+- **NOT DONE:** Nameless floors 1, 3-7, rooms/traps, drops, advancements, horse model, sounds; Dragon Ball per-move icons and the anime-look effects batch. Nothing seen in a game.
+
 ## 6.88.0: Dungeon Master and Linked Worlds removed (owner's request); Goku chunk 1; Silver Tongue voice lines
 
 - **REMOVED (owner asked):** the old Dungeon Master skeleton Lich spawn and the `anime_multiverse:linked_worlds` dimension (dimension + dimension_type json, `LinkedIsland`, `LinkedData`). Players saved there land in the overworld.
