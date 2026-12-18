@@ -33,11 +33,11 @@ public final class NamelessBosses {
         ArcRoster.register(NamelessBoss.CHARACTER);
         ArcEntities.<NamelessBoss>boss(NamelessBoss.ID, NamelessBoss::new, 1.0f, 3.0f, look(), NamelessBoss::attributes);
         ArcRoster.register(OgreZombie.CHARACTER);                                                                     // floor 2: the horned brute
-        ArcEntities.<OgreZombie>boss(OgreZombie.ID, OgreZombie::new, 1.1f, 3.0f, new ArcLook("ogre_zombie", 3.0f, 1.6f, 2.0f, 0.9f, 3.0f, 2.0f, true), OgreZombie::attributes);
+        ArcEntities.<OgreZombie>boss("ogre_zombie", OgreZombie::new, 1.1f, 3.0f, new ArcLook("ogre_zombie", 3.0f, 1.6f, 2.0f, 0.9f, 3.0f, 2.0f, true), OgreZombie::attributes);
         ArcRoster.register(ElderSpearer.CHARACTER);                                                                   // floor 8: the scarred spearwoman
-        ArcEntities.<ElderSpearer>boss(ElderSpearer.ID, ElderSpearer::new, 0.7f, 2.2f, new ArcLook("elder_zombie_spearer", 2.2f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), ElderSpearer::attributes);
+        ArcEntities.<ElderSpearer>boss("elder_zombie_spearer", ElderSpearer::new, 0.7f, 2.2f, new ArcLook("elder_zombie_spearer", 2.2f, 1.3f, 2.0f, 0.9f, 3.0f, 2.0f, true), ElderSpearer::attributes);
         ArcRoster.register(LegendarySkeleton.CHARACTER);                                                              // floor 9: the skeleton knight (player-model look, looks_nameless.json)
-        ArcEntities.<LegendarySkeleton>boss(LegendarySkeleton.ID, LegendarySkeleton::new, 0.8f, 2.4f, new ArcLook("legendary_skeleton", 2.4f, 1.4f, 2.0f, 0.9f, 3.0f, 2.0f, true), LegendarySkeleton::attributes);
+        ArcEntities.<LegendarySkeleton>boss("legendary_skeleton", LegendarySkeleton::new, 0.8f, 2.4f, new ArcLook("legendary_skeleton", 2.4f, 1.4f, 2.0f, 0.9f, 3.0f, 2.0f, true), LegendarySkeleton::attributes);
     }
 
     /** Two of him never share an arena: a summoning closer than this (blocks, same dimension) to a standing one is refused. */

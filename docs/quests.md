@@ -111,6 +111,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `butoh.dance` | - | butoh/ButohDance start |
 | `song.sung` | - | song/SongTicker first pulse |
 | `corpse.raised` | - | corpse/Corpses |
+| `nameless.ascend` | - | arc/nameless/JeanQuest (Jean carries the player to the Floating Island) |
 | `paladin.converted` | - | soul/Paladins |
 | `rouge.saved` | - | thread/RougeFateEvents |
 | `thread.trap` | - | thread trap sprung |
