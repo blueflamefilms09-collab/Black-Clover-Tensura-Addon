@@ -481,7 +481,10 @@ public final class PactService {
         }
         for (UUID u : parties) reconcile(online(server, u), st);
         PactDebts.sweep(server, st);
-        for (ServerPlayer p : server.getPlayerList().getPlayers()) evolve(p);
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            evolve(p);
+            if (isMaker(p) && p.getRandom().nextInt(90) == 0) PactVoice.say(p, p.getHealth() < p.getMaxHealth() * 0.3f ? "low_health" : "idle");   // now and then the voice speaks up in chat (about once in 7 minutes; the voice limiter keeps it rarer)
+        }
         if (now - lastPrune > 3600_000L) { lastPrune = now; prune(st, now); }
     }
 

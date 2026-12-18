@@ -57,3 +57,6 @@ Icons on the Deals page were vertical stripes: the strips lived in textures/skil
 - Voices: NO recordings exist. By the owner's rule nothing is spent without a price and a yes; the lines show only as a short subtitle on the action bar. 135 lines x 2 languages = 270 recordings, 12,053 letters (English 8,387, Japanese 3,666). The ElevenLabs connector in this session could not read the account usage (it needs re-connecting with more access), so the exact price is not known. If 1 credit = 1 letter it is about 12,000 credits.
 
 Voice wiring: unfair_target now plays to the maker when the book he writes is a red deal (otherwise offer_sent). how_1 plays on first use.
+
+## Voices as chat messages (owner's decision, no recordings)
+Every voice line now appears as a chat message ("The Lady: ...", in the player's chosen voice and language) instead of an action-bar subtitle, and a Silver Tongue / Mephisto holder also gets an `idle` or `low_health` line now and then at random (about once in 7 minutes, limited to once in 10 / 5 minutes by PactVoice). No ElevenLabs credits were spent; recordings can be added later with the same ids.

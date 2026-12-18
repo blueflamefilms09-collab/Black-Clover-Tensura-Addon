@@ -88,7 +88,7 @@ public final class PactClient {
         String text = l[lang == 1 ? 1 : 0];
         if (text == null || text.isEmpty()) return;
         String who = id.startsWith("pact_lady") ? "The Lady" : id.startsWith("pact_elder") ? "The Old Master" : "The Dealer";
-        Minecraft.getInstance().gui.setOverlayMessage(Component.literal(who + ": ").withStyle(ChatFormatting.GOLD).append(Component.literal(text).withStyle(ChatFormatting.WHITE)), false);
+        Minecraft.getInstance().player.displayClientMessage(Component.literal(who + ": ").withStyle(ChatFormatting.GOLD).append(Component.literal(text).withStyle(ChatFormatting.ITALIC, ChatFormatting.WHITE)), false);   // a chat message, no recording yet
     }
 
     private static Map<String, String[]> lines() {
