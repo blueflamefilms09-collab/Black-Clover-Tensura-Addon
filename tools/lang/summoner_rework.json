@@ -13,5 +13,6 @@
  "anime_multiverse.skill.msg.summoner.strengthened": "Strengthened %s summon(s).",
  "anime_multiverse.skill.msg.summoner.no_pair": "Synthesis needs two summons of the same card and rank (and below the top rank).",
  "anime_multiverse.skill.msg.summoner.synthesized": "Two cards became one: %s.",
- "anime_multiverse.skill.msg.summoner.merged": "Hawk Eye and Spirit Card are now part of your Summoner."
+ "anime_multiverse.skill.msg.summoner.merged": "Hawk Eye and Spirit Card are now part of your Summoner.",
+  "anime_multiverse.skill.msg.summoner.hakai": "Goku's Hakai still holds your summons away. Wait a little."
 }

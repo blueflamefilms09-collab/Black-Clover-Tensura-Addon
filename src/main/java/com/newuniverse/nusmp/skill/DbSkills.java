@@ -55,7 +55,7 @@ public final class DbSkills {
     }
 
     /** Dragon Ball rework phase 1: the old skills are removed unless the server sets {@code dragonBallLegacySkills = true}. Removed = not offered, not evolved, not usable, taken from players at login. */
-    public static boolean legacy() { return NUConfig.DB_LEGACY_SKILLS.get(); }
+    public static boolean legacy() { return NUConfig.DB_LEGACY_SKILLS.get() || NUConfig.DB_CHARACTER_SKILLS.get(); }
 
     /** The old skills may be used: not removed ({@link #legacy()}) and not switched off ({@code dragonBallEnabled}). */
     public static boolean active() { return NUConfig.DB_ENABLED.get() && legacy(); }

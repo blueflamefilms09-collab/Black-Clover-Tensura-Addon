@@ -33,3 +33,21 @@ A press: one entity query, at most 24 creatures hit, at most 24 projectiles remo
 * Simplified: Energy Landmine is an instant blast around you; Hellzone Grenade / Wolf Fang Fist / Volley / Chou Soukidan are bounded multi-hit moves on one target; Psychic Rock Throw does not move terrain; Capsule Toss gives a random buff set, no vehicles; Genius Intellect shortens the owner's own cooldowns by 30% and gives nearby allies Haste; Infinite Reactor refills 6% of the maximum Magicule each second (and the skill's own costs are 0); Evil Containment Wave locks and silences, it does not seal into an item; Goku's Autonomous Ultra Instinct is a dodge chance.
 * The header "Modes: N" of the owner's file does not always match the list under it; the skills have the listed modes.
 * Not seen in a running game: balance, the icons in the skill list.
+
+## Chunk 1 (lane GOKU): Goku, Vegeta, Gohan, Piccolo, Krillin get their canon moves
+
+The 15 character skills work again through the new SERVER setting `dragonBallCharacterSkills` (default true; `dragonBallLegacySkills` still exists). Everything old stays; the new rows are APPENDED to the end of each character so wheel/cooldown indices do not move. The Unique form keeps its first two actives and first passive (half strength); the Ultimate has the full set.
+
+Sources: English Dragon Ball Wiki through its MediaWiki API (`api.php`, Power_and_Abilities pages; the normal Fandom pages return 403). The Goku, Vegeta, Gohan, Piccolo and Krillin pages parse as item lists, so these five rows come from the wiki's technique names plus general canon knowledge, NOT from a clean per-technique list. Chiaotzu has no Power_and_Abilities page (not fetched). Japanese wiki not needed yet.
+
+| Character | New passives | New actives (dmg, range/radius, cost, cooldown s) |
+|---|---|---|
+| Goku | Kaio-ken (speed), Zenkai (rage), Ki Sense | Kamehameha (beam 80, 56 m, 2200, 9), Instant Transmission (rush 30, 26 m, 1500, 14), Dragon Fist (rush 100, 4200, 20), Spirit Bomb (blast 115, r12, 9000, 60), Solar Flare (blind+stun, 1200, 18) |
+| Vegeta | Scouter (sense), Gravity Trained (speed) | Spirit Breaking Cannon (beam 75, 3200, 14), Continuous Energy Bullet (barrage 12 x12, 2200, 11), Final Explosion (detonate 150, r13, self cost, 14000, 90) |
+| Gohan | Sense of Justice (sense), Hidden Potential (dodge) | Continuous Energy Bullet, Explosive Wave (blast 70, r10, 3000, 14), Father-Son Kamehameha (beam 130, 6500, 40) |
+| Piccolo | Namekian Senses | Explosive Demon Wave (blast 80, r10, 2600, 12), Stretching Punch (rush 45, 14 m, 1600, 9), Multi-Form (veil 55, 3800, 30) |
+| Krillin | Fighting Spirit (sense), Clever Footwork (speed) | Solar Flare, Scattering Bullet (barrage 14 x10, 2400, 12), Senzu Toss (heal allies r12, 1800, 25) |
+
+All numbers are before the character scale (Goku .97 ... Krillin .60). Worst-case cost is unchanged: every move uses the existing dispatcher caps (24 targets, 24 projectiles, 200 ticks of control, one passive scan per 20 ticks).
+
+Not done yet: the other ten characters, the CC Goku drops, the admin force-drop, advancements, per-move icons.
