@@ -43,6 +43,18 @@
      "glow": false
     }
    ]
+  },
+  "ogre_zombie": {
+   "skin": "ogre_zombie",
+   "slim": false,
+   "scale": 1.5,
+   "extras": [
+    {
+     "model": "pmx_ogre_zombie",
+     "texture": "pmx_ogre_zombie",
+     "glow": false
+    }
+   ]
   }
  }
 }
