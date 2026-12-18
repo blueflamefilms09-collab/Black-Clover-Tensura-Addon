@@ -46,7 +46,28 @@ public final class SpearerMoves {
                 .tell((b, t, left, total) -> laneTell(k(b), t, left, 16.0)).run((b, t) -> chainPull(k(b), t)));
         out.add(Move.builder(SpearerMath.RAIN, "Spear Rain").minPower(0).windUp(30).cooldown(220).range(0, 24).weight(3).recovery(34)
                 .tell((b, t, left, total) -> rainTell(k(b), t, left)).run((b, t) -> rain(k(b), t)));
+        out.add(Move.builder(SpearerMath.SNARE, "Chain Snare").minPower(0).windUp(22).cooldown(200).range(0, 10).weight(3).recovery(26)
+                .tell((b, t, left, total) -> coneTell(k(b), t, left)).run((b, t) -> snare(k(b), t)));
         return out;
+    }
+
+    /** A wide net of chains: everyone in the cone is slowed and dragged three blocks towards her. */
+    private static void snare(ElderSpearer b, LivingEntity t) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, 0), dir = flat(aim.subtract(b.position())), from = b.position();
+        b.clearLock();
+        b.swing(InteractionHand.OFF_HAND);
+        NamelessFx.burst(sl, NamelessFx.CHAIN, from.add(dir.scale(4.0)).add(0, 0.6, 0), 18, 3.0);
+        sl.playSound(null, b.blockPosition(), SoundEvents.CHAIN_PLACE, SoundSource.HOSTILE, 1.6f, 0.5f);
+        for (LivingEntity f : b.cone(from, dir, 10.0, 60.0)) {
+            if (!b.strike(f, b.base() * 1.0f, false)) continue;
+            f.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 50, 1, true, false));
+            Vec3 pull = from.subtract(f.position()).multiply(1, 0, 1);
+            if (pull.lengthSqr() > 9.0) {
+                Vec3 to = ZogratisBoss.groundOrNull(sl, f.position().add(pull.normalize().scale(3.0)));
+                if (to != null) f.teleportTo(to.x, to.y, to.z);
+            }
+        }
     }
 
     private static void laneTell(ElderSpearer b, LivingEntity t, int left, double reach) {
@@ -86,7 +107,7 @@ public final class SpearerMoves {
     private static void triple(ElderSpearer b, LivingEntity t) {
         Vec3 aim = b.aim(t, 0);
         for (int i = 0; i < 3; i++) {
-            final int d = i * 7;
+            final int d = i * 7 + ((i == 2 && b.getRandom().nextBoolean()) ? 7 : 0);                  // a feint: the last thrust sometimes comes late
             if (i == 0) thrust(b, t, 6.0, 1.2f, d);
             else b.later(d, () -> { b.aimLock = aim; thrust(b, t, 6.0, 1.2f, 0); });
         }

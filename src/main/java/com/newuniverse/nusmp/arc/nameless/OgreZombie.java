@@ -44,6 +44,8 @@ public class OgreZombie extends ArcBoss {
 
     private List<Move> book;
     final NamelessMath.Poise poise = new NamelessMath.Poise(140f);
+    final FloorBrain brain = new FloorBrain();
+    private static final java.util.Set<String> CLOSERS = java.util.Set.of(OgreMath.CHARGE, OgreMath.ROAR, OgreMath.RUBBLE, OgreMath.SLAM);
     private long staggerUntil, nextActAt;
     private final List<java.util.UUID> soldiers = new ArrayList<>();
     Vec3 aimLock;
@@ -51,7 +53,6 @@ public class OgreZombie extends ArcBoss {
     public OgreZombie(EntityType<? extends OgreZombie> type, Level level) {
         super(type, level);
         this.xpReward = 3000;
-    }
     }
 
     public static AttributeSupplier.Builder attributes() {
@@ -96,6 +97,7 @@ public class OgreZombie extends ArcBoss {
         int want = OgreMath.phaseOf(getHealth() / Math.max(1f, getMaxHealth()), phaseIdx());
         if (want > phaseIdx()) enterPhase(sl, want);
         poise.tick(now);
+        if (now % 20 == 0) brain.think(this, sl, now, foes(20.0));
         if (now % 40 == 0) pruneSoldiers(sl);
     }
 
@@ -157,6 +159,14 @@ public class OgreZombie extends ArcBoss {
         List<Move> sub = new ArrayList<>(bk.size());
         for (Move m : bk) if (OgreMath.openingPhase(m.id()) <= phaseIdx()) sub.add(m);
         if (sub.isEmpty()) return -1;
+        if (brain.kiting()) {                                                                       // kept at range: he answers with a charge, a slam or the rubble
+            List<Move> far = new ArrayList<>();
+            for (Move m : sub) if (CLOSERS.contains(m.id()) && moveEligible(m, s)) far.add(m);
+            if (!far.isEmpty()) {
+                int ci = super.chooseMove(far, s, t);
+                if (ci >= 0) { nextActAt = now + 12; return bk.indexOf(far.get(ci)); }
+            }
+        }
         int i = super.chooseMove(sub, s, t);
         if (i >= 0) nextActAt = now + NamelessMath.jitter(4, 8, n -> getRandom().nextInt(n)) + (long) (10 * OgreMath.pace(phaseIdx()));
         return i < 0 ? -1 : bk.indexOf(sub.get(i));
@@ -167,6 +177,7 @@ public class OgreZombie extends ArcBoss {
         float a = super.filterDamage(source, amount);
         if (a <= 0f) return a;
         long now = tickCount;
+        if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp0) brain.hurtBy(sp0.getUUID(), a, now);
         if (source.getEntity() instanceof Player) {
             boolean down = staggerUntil > now;
             if (down) a *= NamelessMath.RIPOSTE;

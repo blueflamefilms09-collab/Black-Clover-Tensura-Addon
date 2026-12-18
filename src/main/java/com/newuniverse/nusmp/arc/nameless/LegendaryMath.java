@@ -17,14 +17,14 @@ public final class LegendaryMath {
     public static final int GAZE_TICKS = 160;
 
     public static final String CHARGE = "knight_charge", TRAMPLE = "knight_trample", LANCE = "knight_lance", COMBO = "knight_combo", CLEAVE = "knight_cleave", WHIRL = "knight_whirl",
-            STRIKE = "knight_magic_strike", RUSH = "knight_rush";
-    public static final List<String> BOOK = List.of(CHARGE, TRAMPLE, LANCE, COMBO, CLEAVE, WHIRL, STRIKE, RUSH);
+            STRIKE = "knight_magic_strike", RUSH = "knight_rush", GAZE = "knight_gaze";
+    public static final List<String> BOOK = List.of(CHARGE, TRAMPLE, LANCE, COMBO, CLEAVE, WHIRL, STRIKE, RUSH, GAZE);
 
     /** The earliest phase a move may be used in. */
     public static int openingPhase(String id) {
         return switch (id) {
             case CHARGE, TRAMPLE, LANCE -> P_MOUNTED;
-            case COMBO, CLEAVE, WHIRL, STRIKE -> P_FOOT;
+            case COMBO, CLEAVE, WHIRL, STRIKE, GAZE -> P_FOOT;
             case RUSH -> P_UNLEASHED;
             default -> P_MOUNTED;
         };

@@ -46,7 +46,20 @@ public final class LegendaryMoves {
                 .tell((b, t, left, total) -> laneTell(k(b), t, left, 18.0)).run((b, t) -> thrust(k(b), t, 18.0, 1.6f, true)));
         out.add(Move.builder(LegendaryMath.RUSH, "Unleashed Rush").minPower(0).windUp(10).cooldown(140).range(5, 24).weight(5).recovery(30)
                 .tell((b, t, left, total) -> laneTell(k(b), t, left, 10.0)).run((b, t) -> rush(k(b), t)));
+        out.add(Move.builder(LegendaryMath.GAZE, "Death Gaze").minPower(0).windUp(30).cooldown(180).range(6, 24).weight(3).recovery(30)
+                .tell((b, t, left, total) -> laneTell(k(b), t, left, 20.0)).run((b, t) -> gaze(k(b), t)));
         return out;
+    }
+
+    /** Death Gaze: his one red eye burns a long lane (magic damage, then a short wither). The lane shows first and locks. */
+    private static void gaze(LegendarySkeleton b, LivingEntity t) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, 0), dir = flat(aim.subtract(b.position())), from = b.position();
+        b.clearLock();
+        b.getLookControl().setLookAt(aim.x, aim.y + 1, aim.z);
+        NamelessFx.line(sl, NamelessFx.HELL, from.add(0, 1.8, 0), from.add(dir.scale(20.0)).add(0, 1.0, 0), 14);
+        sl.playSound(null, b.blockPosition(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.HOSTILE, 1.2f, 0.8f);
+        for (LivingEntity f : b.lane(from, dir, 20.0, 1.0)) if (b.strike(f, b.base() * 1.8f, true)) f.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.WITHER, 60, 0));
     }
 
     private static void laneTell(LegendarySkeleton b, LivingEntity t, int left, double reach) {
@@ -103,14 +116,15 @@ public final class LegendaryMoves {
         Vec3 aim = b.aim(t, 0), dir = flat(aim.subtract(b.position()));
         b.clearLock();
         for (int i = 0; i < 3; i++) {
-            b.later(i * 9, () -> {
+            final int feint = (i == 2 && b.getRandom().nextBoolean()) ? 8 : 0;                         // a feint: the last slash sometimes comes late
+            b.later(i * 9 + feint, () -> {
                 Vec3 o = b.position();
                 b.swing(InteractionHand.MAIN_HAND);
                 NamelessFx.line(sl, NamelessFx.FIST, o.add(0, 1.0, 0), o.add(dir.scale(4.5)).add(0, 1.0, 0), 8);
                 sl.playSound(null, b.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.HOSTILE, 1.4f, 0.7f);
                 for (LivingEntity f : b.lane(o, dir, 4.5, 1.9)) if (b.strike(f, b.base() * 1.4f, false)) b.shove(f, o, 0.4);
             });
-            b.later(i * 9 + 5, () -> {                                                                   // Auto Magic Strike
+            b.later(i * 9 + 5 + feint, () -> {                                                           // Auto Magic Strike
                 Vec3 o = b.position();
                 NamelessFx.line(sl, NamelessFx.HELL, o.add(0, 1.0, 0), o.add(dir.scale(7.0)).add(0, 1.0, 0), 8);
                 for (LivingEntity f : b.lane(o, dir, 7.0, 1.1)) b.strike(f, b.base() * 0.7f, true);

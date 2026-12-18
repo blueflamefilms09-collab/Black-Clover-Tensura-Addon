@@ -13,8 +13,8 @@ public final class OgreMath {
     public static final String[] PHASE_NAMES = {"Brute", "Enraged"};
     public static final int SOLDIER_CAP = 4;
 
-    public static final String GORE = "ogre_gore", CHARGE = "ogre_charge", STOMP = "ogre_stomp", SWIPE = "ogre_swipe", ROAR = "ogre_roar", CALL = "ogre_call", RUBBLE = "ogre_rubble";
-    public static final List<String> BOOK = List.of(GORE, CHARGE, STOMP, SWIPE, ROAR, CALL, RUBBLE);
+    public static final String GORE = "ogre_gore", CHARGE = "ogre_charge", STOMP = "ogre_stomp", SWIPE = "ogre_swipe", ROAR = "ogre_roar", CALL = "ogre_call", RUBBLE = "ogre_rubble", SLAM = "ogre_slam";
+    public static final List<String> BOOK = List.of(GORE, CHARGE, STOMP, SWIPE, ROAR, CALL, RUBBLE, SLAM);
 
     public static int openingPhase(String id) { return RUBBLE.equals(id) ? P_ENRAGED : P_BRUTE; }
 

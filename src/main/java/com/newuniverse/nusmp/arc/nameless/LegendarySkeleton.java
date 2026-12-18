@@ -48,6 +48,9 @@ public class LegendarySkeleton extends ArcBoss {
 
     private List<Move> book;
     final LegendaryMath.Guard guard = new LegendaryMath.Guard();
+    final FloorBrain brain = new FloorBrain();
+    final NamelessMath.Poise poise = new NamelessMath.Poise(110f);
+    private static final java.util.Set<String> CLOSERS = java.util.Set.of(LegendaryMath.CHARGE, LegendaryMath.RUSH, LegendaryMath.STRIKE, LegendaryMath.GAZE);
     private long staggerUntil, nextActAt, lastDrain;
     Vec3 aimLock;
 
@@ -101,6 +104,9 @@ public class LegendarySkeleton extends ArcBoss {
     protected void bossTick() {
         super.bossTick();
         if (level().isClientSide || !(level() instanceof ServerLevel sl) || isDeadOrDying() || !fightActive()) return;
+        long nowT = tickCount;
+        poise.tick(nowT);
+        if (nowT % 20 == 0) brain.think(this, sl, nowT, foes(20.0));
         int want = LegendaryMath.phaseOf(getHealth() / Math.max(1f, getMaxHealth()), guard.broken(), phaseIdx());
         if (want > phaseIdx()) enterPhase(sl, want);
         if (phaseIdx() == LegendaryMath.P_UNLEASHED && tickCount - lastDrain >= 20) {              // Unleash Potential: his own health burns, once a second, down to the floor
@@ -135,6 +141,14 @@ public class LegendarySkeleton extends ArcBoss {
         int p = phaseIdx();
         for (Move m : bk) if (LegendaryMath.openingPhase(m.id()) <= p && p <= LegendaryMath.closingPhase(m.id())) sub.add(m);
         if (sub.isEmpty()) return -1;
+        if (brain.kiting()) {                                                                       // kept at range: he answers with a gap-closer or a ranged move
+            List<Move> far = new ArrayList<>();
+            for (Move m : sub) if (CLOSERS.contains(m.id()) && moveEligible(m, s)) far.add(m);
+            if (!far.isEmpty()) {
+                int ci = super.chooseMove(far, s, t);
+                if (ci >= 0) { nextActAt = now + 12; return bk.indexOf(far.get(ci)); }
+            }
+        }
         int i = super.chooseMove(sub, s, t);
         if (i >= 0) nextActAt = now + NamelessMath.jitter(4, 8, n -> getRandom().nextInt(n)) + (long) (10 * LegendaryMath.pace(p));
         return i < 0 ? -1 : bk.indexOf(sub.get(i));
@@ -148,7 +162,14 @@ public class LegendarySkeleton extends ArcBoss {
             boolean heavy = a > getMaxHealth() * 0.004f;
             if (guard.hit(LegendaryMath.guardOf(a, heavy))) a *= 1.0f;                                // the break itself is picked up by bossTick
         }
-        if (staggerUntil > tickCount) a *= 1.5f;                                                      // the punish window
+        long nowD = tickCount;
+        if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp) brain.hurtBy(sp.getUUID(), a, nowD);
+        if (staggerUntil > nowD) a *= NamelessMath.RIPOSTE;                                           // the punish window
+        else if (source.getEntity() instanceof Player && phaseIdx() != LegendaryMath.P_MOUNTED && poise.hit(NamelessMath.poiseOf(a, a > getMaxHealth() * 0.004f), nowD, state() == STATE_CASTING)) {
+            staggerUntil = nowD + 40;                                                                 // on foot a full poise bar breaks his guard (hyper armour while he winds up a move)
+            interruptCast();
+            if (level() instanceof ServerLevel sl2) NamelessFx.burst(sl2, NamelessFx.FIST, position().add(0, getBbHeight() * 0.6, 0), 14, 1.0);
+        }
         return a;
     }
 

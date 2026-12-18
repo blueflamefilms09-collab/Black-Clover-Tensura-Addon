@@ -1,0 +1,59 @@
+# The Floating Island of the Dead: who is in it, and how they fight
+
+Status of this list: **built** = in the mod now (compiles, passes CI, never seen in a running game); **planned** = in the pack's design, not built yet.
+Sources: the owner's pack (`2_FLOATING_ISLAND_DUNGEON.md`, `1_LICH_BOSS.md`) for names, floors and ideas; the English wiki page for Jean du Vix (ten-ken.fandom.com) for Jean. Nothing could not be fetched.
+
+## How the island works today
+You meet **Jean du Vix** (NPC), do his favour (put down 12 undead), then sneak-right-click him and he carries your group up to the **Floating Island of the Dead** (an arena where Nameless waits). The old Dungeon Master and the Linked Worlds dimension are removed. The floors below Nameless exist as bosses you can spawn with `/multiverse arc spawn <id>`; the floors' rooms and the stairs between them are **not built yet**.
+
+## Bosses (built)
+
+| Floor | Boss | Id | Health* | Style |
+|---|---|---|---|---|
+| 10 | **Nameless, King of the Dead** (the Lich) | `nameless_lich` | 24,000 (shows 10,000, see note) | caster, 4 phases |
+| 9 | **Legendary Skeleton** (the Skeleton Knight) | `legendary_skeleton` | 9,000 | mounted knight, then sword duelist |
+| 8 | **Elder Zombie Greater Spearer** | `elder_zombie_spearer` | 8,000 | spear + chains |
+| 2 | **Ogre Zombie** (the Horned Brute) | `ogre_zombie` | 9,500 | slow heavy brute + summoner |
+
+*The game caps max health at 10,000 for every arc boss (a shared Tensura/ManasCore limit), so Nameless shows 10,000 until main decides to lift the cap.
+
+### Shared Souls-like rules (all four)
+Every attack **telegraphs** where it will land (a lane, cone or ring) and the spot **locks for the last 8 ticks** (so a dodge is a read, not luck); **heavy moves leave a recovery window**; hits on a player are **capped** at a share of their health (`maxHitPercent`, default 50%: Brutal Souls, so a bad hit can cost half); a **poise bar** staggers them (a stagger gives +50% damage taken); phases never go backwards; effects and queries are bounded (no per-tick world scans).
+
+### Nameless, King of the Dead (floor 10): 4 phases, 16 moves
+- **Phase 1 The Untouchable:** attacks pass through him until his lock breaks (steal Space-Time Magic with the System Lady, destroy the 3 furnace cores, or the 15-minute safety timer).
+- **Moves, phase 1:** Bone Fist (one huge punch on a locked ring), Chain Lash (two wide chain sweeps), Hell Blast (three explosions in a line), Venom Bullet (a fan of poison bullets), Gravity Pressure (a crushing circle), Overlord Undead Summoning (raises up to 10 undead), Terror (cone of fear), Space Step (a blink).
+- **Phase 2 King of the Dead:** Curse Word (a spoken curse that kneels or silences), Four Elements (four timed elemental attacks), Dark Spears (marked spears from below), Grudge Scythe (heavy melee), Soul Drain (beam that drains), Netherworld Gate (a pit of hands).
+- **Phase 3 The Great Grudge:** berserk; Great Grudge Sphere (a sphere you must break with six hits), Law of Defilement (tears the grudge from his own undead).
+- **Phase 4 Last Grudge:** at 0 health he holds on for 12 s; a blast hits everyone outside the lights.
+- **Extras:** Mind Reading (he learns what you use most and dodges it), threat table (chooses whom to fight, punishes kiting and hiding behind cover), grudge pool and wisps, hyper armour while he winds up.
+- **Rewards:** every fighter with 1% of his health earns one Veldanava menu pick (a lich/undead skill of your choice) and a 3% roll for the Hollow Sovereign's Sceptre.
+
+### Legendary Skeleton (floor 9): 3 phases, 8 moves
+- **Mounted:** Charge (a 14-block rush), Trample (ring), Lance Thrust. His horse is a **guard bar** (120): hits fill it; break it (or reach 75% health) and he is thrown down for 2.5 s (+50% damage).
+- **On foot:** Sword Combo (three slashes, each followed by an **Auto Magic Strike** that hits by itself), Overhead Cleave (heavy), Whirl (ring), Magic Strike (a 18-block bolt).
+- **Unleash Potential (30% health):** red and black, +50% damage, faster; his own health burns 0.4%/s to a 3% floor; adds Unleashed Rush (dash + two slashes).
+- **Death Gaze (his sword):** each sword hit has a 3% chance of a heavy bleed (wither), never an instant kill.
+
+### Elder Zombie Greater Spearer (floor 8): 3 phases, 7 moves
+- **Spear:** Thrust, Triple Thrust, Sweep (ring), Leaping Stab (dash + slam).
+- **Chains (60% health):** Chain Sweep (two wide arcs), Chain Pull (a chain hooks the first player in a 16-block lane and drags them to her, slowness, then a thrust).
+- **Fury (25% health):** Spear Rain (five marks she draws first), +35% damage, faster.
+- **Undead regeneration:** 0.3% health/s, only while nobody has hurt her for 8 s (punishes stalling).
+
+### Ogre Zombie (floor 2): 2 phases, 7 moves
+- **Brute:** Horn Gore (heavy short lane), Horn Charge (up to 16 blocks), Stomp (ring + slow), Swipe (cone), Rotten Roar (weakness + slowness in 9 blocks), Call the Soldiers (3 zombie soldiers, at most 4 standing).
+- **Enraged (50% health):** +30% damage, faster, adds Rubble Fall (five marks). High poise (140).
+
+## Mobs and allies
+**Built:** Jean du Vix (quest NPC, base look + armour + Staff of the Dark Master); Nameless's summoned undead (up to 10, framework disciples) and Grudge wisps (up to 12); the Ogre's zombie soldiers (up to 4, fire-resistant, removed with him).
+**Planned (from the pack), not built:** floor 1 monster room (rune circles, 3 waves of zombie soldiers, skeleton warriors, armour ghouls); floor 2 wraiths, ghosts, spectres, zombie rats and dogs, the disguised-ghost trap; floor 3 Deadtiger Skeleton (+ skeletons, zombie beasts, falling floor); floor 4 Dragonoid Zombie Saber (armoured undead, swinging blades); floor 5 Naga Skeleton (snake and poison undead, poison mist room); floor 6 Orthros Zombie (zombie hounds in packs, locked doors); floor 7 Chimera Skeleton (mixed beasts, chain bridge); floor 9 camp (safe room), hellhound zombie, naga skeleton, dark paladin; the furnace room and Memory Cell of floor 10.
+
+## What I will improve next (the "mass improvement" pass)
+See the reply: a shared Souls-style upgrade for the four bosses (combo chains with feints, a gap-closer against kiting, hyper armour on heavy moves, party scaling, new moves per phase, intro and defeat moments), then the missing floor bosses as elite mobs with two moves each.
+
+## Souls-like improvement pass (added)
+- All three floor bosses now use a shared threat brain (`FloorBrain`): they pick targets by damage dealt, may go for a weak (<50% hp) player, and when a player keeps away they use their gap-closers instead of waiting.
+- New moves: Knight **Death Gaze** (long red lane, wither), Spearer **Chain Snare** (cone, slow + pull), Ogre **Body Slam** (leap, wide ring, knock-up).
+- Feints: the last hit of the Knight combo, Spearer triple thrust and similar chains sometimes comes late, so mashing a dodge gets punished.
+- Knight has a poise bar (stagger on foot, hyper armour while casting). Ogre and Spearer keep their existing poise.

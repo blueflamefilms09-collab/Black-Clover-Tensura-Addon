@@ -13,7 +13,7 @@ class SpearerMathTest {
     }
 
     @Test void movesOpenInTheirPhases() {
-        assertEquals(7, SpearerMath.BOOK.size());
+        assertEquals(8, SpearerMath.BOOK.size());
         assertEquals(SpearerMath.P_SPEAR, SpearerMath.openingPhase(SpearerMath.THRUST));
         assertEquals(SpearerMath.P_CHAINS, SpearerMath.openingPhase(SpearerMath.CHAIN_PULL));
         assertEquals(SpearerMath.P_FURY, SpearerMath.openingPhase(SpearerMath.RAIN));

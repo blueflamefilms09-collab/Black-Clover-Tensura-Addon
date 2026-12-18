@@ -45,7 +45,29 @@ public final class OgreMoves {
                 .tell((b, t, left, total) -> ringTell(k(b), left, 3.5)).run((b, t) -> call(k(b))));
         out.add(Move.builder(OgreMath.RUBBLE, "Rubble Fall").minPower(0).windUp(30).cooldown(220).range(0, 24).weight(3).recovery(34)
                 .tell((b, t, left, total) -> rubbleTell(k(b), t, left)).run((b, t) -> rubble(k(b), t)));
+        out.add(Move.builder(OgreMath.SLAM, "Body Slam").minPower(0).windUp(26).cooldown(190).range(5, 20).weight(3).recovery(44)
+                .tell((b, t, left, total) -> slamTell(k(b), t, left)).run((b, t) -> slam(k(b), t)));
         return out;
+    }
+
+    private static void slamTell(OgreZombie b, LivingEntity t, int left) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, left);
+        NamelessFx.ring(sl, NamelessFx.HELL, aim, 4.5, left <= OgreZombie.FREEZE ? 14 : 8);
+    }
+
+    /** He leaps and lands on the marked spot: a wide ring with a heavy knock-up. */
+    private static void slam(OgreZombie b, LivingEntity t) {
+        if (!(b.level() instanceof ServerLevel sl)) return;
+        Vec3 aim = b.aim(t, 0);
+        b.clearLock();
+        Vec3 stop = ZogratisBoss.groundOrNull(sl, aim);
+        if (stop != null) b.dash(stop);
+        b.swing(InteractionHand.MAIN_HAND);
+        NamelessFx.burst(sl, NamelessFx.FIST, aim.add(0, 0.4, 0), 24, 3.0);
+        NamelessFx.ring(sl, NamelessFx.HELL, aim, 4.5, 18);
+        sl.playSound(null, b.blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.HOSTILE, 1.6f, 0.5f);
+        for (LivingEntity f : b.foesAround(aim, 4.5)) if (b.strike(f, b.base() * 2.4f, false)) b.shove(f, aim, 1.3);
     }
 
     private static void laneTell(OgreZombie b, LivingEntity t, int left, double reach) {

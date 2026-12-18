@@ -15,12 +15,12 @@ public final class SpearerMath {
     public static final double REGEN_SHARE_PER_SECOND = 0.003, PULL_MAX = 14.0;
 
     public static final String THRUST = "spearer_thrust", TRIPLE = "spearer_triple", SWEEP = "spearer_sweep", LEAP = "spearer_leap", CHAIN_SWEEP = "spearer_chain_sweep",
-            CHAIN_PULL = "spearer_chain_pull", RAIN = "spearer_rain";
-    public static final List<String> BOOK = List.of(THRUST, TRIPLE, SWEEP, LEAP, CHAIN_SWEEP, CHAIN_PULL, RAIN);
+            CHAIN_PULL = "spearer_chain_pull", RAIN = "spearer_rain", SNARE = "spearer_snare";
+    public static final List<String> BOOK = List.of(THRUST, TRIPLE, SWEEP, LEAP, CHAIN_SWEEP, CHAIN_PULL, RAIN, SNARE);
 
     public static int openingPhase(String id) {
         return switch (id) {
-            case CHAIN_SWEEP, CHAIN_PULL -> P_CHAINS;
+            case CHAIN_SWEEP, CHAIN_PULL, SNARE -> P_CHAINS;
             case RAIN -> P_FURY;
             default -> P_SPEAR;
         };

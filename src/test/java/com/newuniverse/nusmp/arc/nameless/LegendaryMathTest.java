@@ -14,7 +14,7 @@ class LegendaryMathTest {
     }
 
     @Test void movesBelongToTheirPhases() {
-        assertEquals(8, LegendaryMath.BOOK.size());
+        assertEquals(9, LegendaryMath.BOOK.size());
         assertEquals(LegendaryMath.P_MOUNTED, LegendaryMath.closingPhase(LegendaryMath.CHARGE));
         assertEquals(LegendaryMath.P_UNLEASHED, LegendaryMath.closingPhase(LegendaryMath.COMBO));
         assertEquals(LegendaryMath.P_UNLEASHED, LegendaryMath.openingPhase(LegendaryMath.RUSH));

@@ -45,6 +45,8 @@ public class ElderSpearer extends ArcBoss {
 
     private List<Move> book;
     final NamelessMath.Poise poise = new NamelessMath.Poise(90f);
+    final FloorBrain brain = new FloorBrain();
+    private static final java.util.Set<String> CLOSERS = java.util.Set.of(SpearerMath.LEAP, SpearerMath.CHAIN_PULL, SpearerMath.RAIN);
     private long staggerUntil, nextActAt, lastRegen, lastHurt = -1000L;
     Vec3 aimLock;
 
@@ -99,6 +101,7 @@ public class ElderSpearer extends ArcBoss {
         int want = SpearerMath.phaseOf(getHealth() / Math.max(1f, getMaxHealth()), phaseIdx());
         if (want > phaseIdx()) enterPhase(sl, want);
         poise.tick(now);
+        if (now % 20 == 0) brain.think(this, sl, now, foes(20.0));
         if (now - lastRegen >= 20) {                                                                 // undead regeneration while nobody hurts her
             lastRegen = now;
             float step = SpearerMath.regenStep(getHealth(), getMaxHealth(), now, lastHurt);
@@ -132,6 +135,14 @@ public class ElderSpearer extends ArcBoss {
         List<Move> sub = new ArrayList<>(bk.size());
         for (Move m : bk) if (SpearerMath.openingPhase(m.id()) <= phaseIdx()) sub.add(m);
         if (sub.isEmpty()) return -1;
+        if (brain.kiting()) {                                                                       // kept at range: she answers with a gap-closer or the chain
+            List<Move> far = new ArrayList<>();
+            for (Move m : sub) if (CLOSERS.contains(m.id()) && moveEligible(m, s)) far.add(m);
+            if (!far.isEmpty()) {
+                int ci = super.chooseMove(far, s, t);
+                if (ci >= 0) { nextActAt = now + 12; return bk.indexOf(far.get(ci)); }
+            }
+        }
         int i = super.chooseMove(sub, s, t);
         if (i >= 0) nextActAt = now + NamelessMath.jitter(4, 8, n -> getRandom().nextInt(n)) + (long) (10 * SpearerMath.pace(phaseIdx()));
         return i < 0 ? -1 : bk.indexOf(sub.get(i));
@@ -143,6 +154,7 @@ public class ElderSpearer extends ArcBoss {
         if (a <= 0f) return a;
         long now = tickCount;
         lastHurt = now;
+        if (source.getEntity() instanceof net.minecraft.server.level.ServerPlayer sp0) brain.hurtBy(sp0.getUUID(), a, now);
         if (source.getEntity() instanceof Player) {
             boolean down = staggerUntil > now;
             if (down) a *= NamelessMath.RIPOSTE;

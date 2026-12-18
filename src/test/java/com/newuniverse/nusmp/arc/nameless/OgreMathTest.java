@@ -14,7 +14,7 @@ class OgreMathTest {
     }
 
     @Test void theRubbleOpensWhenEnragedAndTheBookIsComplete() {
-        assertEquals(7, OgreMath.BOOK.size());
+        assertEquals(8, OgreMath.BOOK.size());
         assertEquals(OgreMath.P_ENRAGED, OgreMath.openingPhase(OgreMath.RUBBLE));
         for (String id : OgreMath.BOOK) if (!OgreMath.RUBBLE.equals(id)) assertEquals(OgreMath.P_BRUTE, OgreMath.openingPhase(id), id);
     }
