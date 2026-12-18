@@ -76,3 +76,11 @@ Sources as in chunk 1 (English Dragon Ball Wiki through its API; Android 17/18, 
 **Advancements.** Dragon Ball tab: `taught` (any skill taught by the fight), `taught_5` (five skills) and `taught_15` (all fifteen), in-character quotes, fed by the event `db.skill`.
 
 Still open: per-move icons, anime-look effects (MAIN's later request), and Goku's hair (waiting for which form and what is wrong).
+
+## Anime-look effects (batch 1)
+
+Every active move of the 15 characters now also sends the matching anime Ki effect of the existing Ki library (`KiLayer`, `KI_*` shapes; previews in `docs/owner/handoff/dragonball_previews/`, rebuilt with `python tools/vfx_preview/preview.py ki_kamehameha ki_spirit_throw ki_dragon ki_afterimage ki_shockwave`). The mapping is `skill/DbAnimeFx.java`: all Kamehamehas = hand charge ball + white-hot beam with halo and rings; Spirit Bomb = big sphere overhead flying to the target and landing with a shockwave; Solar Flare = white flash; Instant Transmission, rushes, Afterimage, Multi-Form, Four Witches = afterimage with speed lines; Dragon Fist = golden dragon; God Bind, Evil Containment Wave, Telekinesis, Hoi-Poi Trap = golden binding rings; Barrages = orb volleys; Destructo Disc / Spirit Ball / Chou Soukidan = orb; barriers/heals = dome; Final Explosion / Farewell Mr. Tien = sphere + big shockwave. Beams keep the move's own colour (Galick Gun purple, Final Flash yellow, Special Beam Cannon orange, Dodon Ray yellow). Old effects stay; the setting `saiyan.classicVfx` (client) turns the new look off.
+
+Cost: at most 2 packets per cast through the effect budget (players within 96 blocks only), never per tick or per target. Client worst case per effect (quads, from the KiLayer doc): beam 75, sphere 46, shockwave 72, afterimage 32, barrier 26, bind 68, dragon 64, volley 42; the layer caps every effect at 100 quads.
+
+Honest caveats: these reuse the shapes built earlier from the owner's Goku reference; they are NOT yet custom-drawn per character. Not drawn as their own effect yet: Kaio-ken aura (a passive), Galick Gun / Final Flash / Special Beam Cannon spiral / Tri-Beam triangle pose, Destructo Disc spinning disc shape, Energy Landmine mines, the Hakai. Not seen in a game.
