@@ -29,3 +29,12 @@ def build(S):
         "minecraft:heart_of_the_sea", ev("goku.cc.bomb_broken", 1, "final"), frame="challenge", xp=200)
     add(DB + "beat_cc_goku", DB + "mastered", "I'll See You Next Time, When I'm Stronger", "\"Heh... that was a great fight. Thanks.\" - Goku. Beat Goku.",
         "minecraft:totem_of_undying", boss_kill("goku_boss"), frame="challenge", xp=300)
+
+
+    # chunk 2: the 15 character skills taught by the fight (db.skill event, arg = the skill id)
+    add(DB + "taught", DB + "beat_cc_goku", "A Student of the Z-Fighters", "\"Not bad. Here, let me show you something.\" - Goku. Learn any Dragon Ball character skill from the fight with Goku.",
+        "minecraft:enchanted_book", ev("db.skill", 1), frame="goal", xp=100)
+    add(DB + "taught_5", DB + "taught", "A Fighter of Many Schools", "\"Everyone has something to teach you, kid.\" - Master Roshi. Learn five different character skills.",
+        "minecraft:book", ev("db.skill", 5), frame="goal", xp=150)
+    add(DB + "taught_15", DB + "taught_5", "The Whole Z-Fighter Team", "\"We fight together, as one team!\" - Krillin. Learn all fifteen Dragon Ball character skills.",
+        "minecraft:nether_star", ev("db.skill", 15), frame="challenge", xp=400)

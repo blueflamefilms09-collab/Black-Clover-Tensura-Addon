@@ -51,3 +51,28 @@ Sources: English Dragon Ball Wiki through its MediaWiki API (`api.php`, Power_an
 All numbers are before the character scale (Goku .97 ... Krillin .60). Worst-case cost is unchanged: every move uses the existing dispatcher caps (24 targets, 24 projectiles, 200 ticks of control, one passive scan per 20 ticks).
 
 Not done yet: the other ten characters, the CC Goku drops, the admin force-drop, advancements, per-move icons.
+
+## Chunk 2: the other ten characters, the Goku drop, admin, advancements
+
+Sources as in chunk 1 (English Dragon Ball Wiki through its API; Android 17/18, Goten, Trunks, Tien, Yamcha, Roshi, Bulma had clean technique lists; Chiaotzu had no page, so his rows are from canon memory: Dodon Ray, paralysis, Self-Destruct). Rows are appended, nothing renamed.
+
+| Character | New |
+|---|---|
+| Android 18 | Cyborg Reflexes (speed), Energy Bullets (barrage 10 x10), Power Blast (blast 65, r8) |
+| Android 17 | Infinite Endurance (dodge), Energy Bullets, Power Blitz (rush 55 x5) |
+| Goten | Twin Hearts (speed), Kamehameha (beam 55), Ghost Kamikaze Attack (barrage 14 x8, homing) |
+| Trunks | Saiyan Pride (rage), Burning Attack (beam 65), Heat Dome Attack (blast 75, r11) |
+| Tien | Crane School Discipline (dodge), Solar Flare, Tri-Beam (beam 100, paralyze), Four Witches Technique (veil) |
+| Yamcha | Bandit Instinct (speed), Spirit Ball (disc 55, homing), Sokidan (barrage 12 x6) |
+| Chiaotzu | Psychic Resolve (death save), Dodon Ray (beam 45), Paralysis Gaze (psychic, paralyze) |
+| Roshi | Martial Wisdom (dodge), Kamehameha (beam 70), Solar Flare, Max Power Form (heal + shield) |
+| Future Trunks | Hope of the Timeline (rage), Heat Dome Attack, Sword Slash Rush (rush 60 x4) |
+| Bulma | Capsule Corp Tech, Rocket Launcher (blast 40, r7), Hoi-Poi Trap (hold, paralyze) |
+
+**CC Goku drop.** When CC Goku is beaten, every living player within 80 blocks (at most 16 per kill) gets ONE roll of `nusmpGokuSkillDropPercent` percent (default 12, 0 = never, 100 = always). A hit teaches the Unique form of one random character skill the player does not own yet (the player is told in chat; the Ultimate comes through the normal evolution). Done on the server only. Worst case per kill: 16 rolls, 16 skill grants, no packets beyond the normal skill sync. Existing signature drops are kept.
+
+**Admin (rules 21, 23).** `/multiverse dragonball drop <player> [id]` forces a drop (random unowned or a named character), `give`/`list` as before; game rule `nusmpGokuSkillDropPercent`; setting `dragonBallCharacterSkills`.
+
+**Advancements.** Dragon Ball tab: `taught` (any skill taught by the fight), `taught_5` (five skills) and `taught_15` (all fifteen), in-character quotes, fed by the event `db.skill`.
+
+Still open: per-move icons, anime-look effects (MAIN's later request), and Goku's hair (waiting for which form and what is wrong).

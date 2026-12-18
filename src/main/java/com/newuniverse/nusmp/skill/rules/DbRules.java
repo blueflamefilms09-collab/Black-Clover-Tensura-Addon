@@ -154,61 +154,103 @@ public final class DbRules {
             pas("infinite_reactor", "Infinite Reactor", Prim.REACTOR, 0, 0, 0, 0),
             act("energy_shield", "Energy Shield", false, 0, 14, m(Prim.GUARD, 0, 0, 0, 8, 0, 160, HEAL, 0xFF80FFFF)),
             act("high_speed_rush", "High Speed Rush", true, 0, 9, m(Prim.RUSH, 18, 14, 0, 7, 4, 20, STUTTER, 0xFFFFFFFF)),
-            fin("lazuli_destructo_disc", "Destructo-Disc", 0, 0, 60, 30, m(Prim.DISC, 100, 64, 1.4, 1, 8, 0, IGNORE_FRAMES | HOMING | BYPASS, 0xFFFFE040))));
+            fin("lazuli_destructo_disc", "Destructo-Disc", 0, 0, 60, 30, m(Prim.DISC, 100, 64, 1.4, 1, 8, 0, IGNORE_FRAMES | HOMING | BYPASS, 0xFFFFE040)),
+            // chunk 2
+            pas("cyborg_reflexes", "Cyborg Reflexes", Prim.SPEED, 0.25, 0.10, 0, 0),
+            act("lazuli_energy_bullets", "Energy Bullets", false, 0, 9, m(Prim.BARRAGE, 10, 30, 0, 10, 2, 0, HOMING, 0xFFFFE080)),
+            act("power_blast", "Power Blast", true, 0, 14, m(Prim.BLAST, 65, 30, 8, 24, 0, 0, SNAP, 0xFFFFD060))));
 
     public static final Spec ANDROID17 = new Spec("db_android17", "Lapis", "Lord of Barriers", "Park Ranger Defender", 0.76, "Android 17: peak defender of the Super Hero conflict", List.of(
             pas("perpetual_stamina", "Perpetual Stamina", Prim.STAMINA, 0, 0, 0, 0),
             act("lapis_energy_shield", "Energy Shield", false, 2200, 16, m(Prim.GUARD, 0, 0, 7, 10, 0, 200, FREEZE_PROJ, 0xFF40FF80)),
             act("android_kick", "Android Kick", true, 2800, 10, m(Prim.RUSH, 70, 18, 0, 1, 5, 0, IGNORE_FRAMES, 0xFF40FF80)),
-            fin("super_electric_strike", "Super Electric Strike", 22000, 15000, 110, 65, m(Prim.BLAST, 90, 0, 20, 24, 8, 140, PARALYZE | FREEZE_PROJ | BYPASS, 0xFF60FF40))));
+            fin("super_electric_strike", "Super Electric Strike", 22000, 15000, 110, 65, m(Prim.BLAST, 90, 0, 20, 24, 8, 140, PARALYZE | FREEZE_PROJ | BYPASS, 0xFF60FF40)),
+            // chunk 2
+            pas("infinite_endurance", "Infinite Endurance", Prim.DODGE, 0.20, 0.20, 0, 0),
+            act("lapis_energy_bullets", "Energy Bullets", false, 1800, 9, m(Prim.BARRAGE, 11, 32, 0, 10, 2, 0, HOMING, 0xFF40FF80)),
+            act("power_blitz", "Power Blitz", true, 3000, 12, m(Prim.RUSH, 55, 16, 0, 5, 4, 20, STUTTER | SNAP, 0xFF60FF60))));
 
     public static final Spec GOTEN = new Spec("db_goten", "Goten", "Lord of Inheritance", "Hybrid Prodigy", 0.70, "Goten (teen): 88 million in Super Hero", List.of(
             pas("prodigys_pace", "Prodigy's Pace", Prim.PACK, 0.12, 0, 24, 5),
             act("assault", "Assault!", false, 1600, 8, m(Prim.RUSH, 35, 16, 0, 3, 3, 20, SNAP | STUTTER, 0xFFFFA040)),
             act("energy_blast_volley", "Full Power Energy Blast Volley", true, 3000, 14, m(Prim.BARRAGE, 9, 30, 0, 12, 3, 50, STUN, 0xFFFFD060)),
-            fin("goten_super_kamehameha", "Super Kamehameha", 20000, 14000, 100, 60, m(Prim.BEAM, 100, 56, 2.6, 24, 12, 40, DEBT_BLAST | FREEZE_PROJ, 0xFF60C0FF))));
+            fin("goten_super_kamehameha", "Super Kamehameha", 20000, 14000, 100, 60, m(Prim.BEAM, 100, 56, 2.6, 24, 12, 40, DEBT_BLAST | FREEZE_PROJ, 0xFF60C0FF)),
+            // chunk 2
+            pas("twin_hearts", "Twin Hearts", Prim.SPEED, 0.25, 0.10, 0, 0),
+            act("goten_kamehameha", "Kamehameha", false, 1800, 9, m(Prim.BEAM, 55, 48, 1.6, 6, 4, 30, STUN, 0xFF60C0FF)),
+            act("ghost_kamikaze_attack", "Ghost Kamikaze Attack", true, 2400, 20, m(Prim.BARRAGE, 14, 28, 0, 8, 3, 30, HOMING | STUN, 0xFFE0C0FF))));
 
     public static final Spec TRUNKS = new Spec("db_trunks", "Trunks", "Lord of the Future", "Capsule Corp Heir", 0.72, "Trunks (teen): 95 million in Super Hero", List.of(
             pas("tactical_retreat", "Tactical Retreat", Prim.DEATHSAVE, 0.5, 0, 0, 0),
             act("trunks_high_speed_rush", "High Speed Rush", false, 1700, 8, m(Prim.RUSH, 30, 16, 0, 4, 4, 20, SNAP | STUTTER, 0xFFC090FF)),
             act("full_power_energy_wave", "Full Power Energy Wave", true, 3200, 15, m(Prim.BLAST, 60, 0, 12, 24, 3, 0, SNAP | STUTTER, 0xFFB080FF)),
-            fin("trunks_finish_buster", "Finish Buster", 21000, 14500, 100, 60, m(Prim.BLAST, 120, 40, 12, 24, 10, 0, DEBT_BLAST | SNAP, 0xFFFF80FF))));
+            fin("trunks_finish_buster", "Finish Buster", 21000, 14500, 100, 60, m(Prim.BLAST, 120, 40, 12, 24, 10, 0, DEBT_BLAST | SNAP, 0xFFFF80FF)),
+            // chunk 2
+            pas("saiyan_pride", "Saiyan Pride", Prim.RAGE, 0, 0, 14, 0),
+            act("burning_attack_trunks", "Burning Attack", false, 2300, 10, m(Prim.BEAM, 65, 48, 1.8, 8, 5, 30, 0, 0xFFFFA0FF)),
+            act("heat_dome_attack", "Heat Dome Attack", true, 3600, 20, m(Prim.BLAST, 75, 0, 11, 24, 3, 0, SNAP | STUTTER, 0xFFFFC080))));
 
     public static final Spec TIEN = new Spec("db_tien", "Tien", "Lord of the Crane", "Tri-Clops Grandmaster", 0.62, "Tien Shinhan, veteran, Super Hero tier three", List.of(
             pas("third_eye_vision", "Third Eye Vision", Prim.SENSE, 0.2, 0, 28, 0),
             act("ki_blast_cannon", "Ki Blast Cannon", false, 1800, 9, m(Prim.STOP, 50, 22, 4.0, 12, 0, 20, FREEZE_PROJ | SNAP, 0xFFFFFF80)),
             act("dodon_ray", "Dodon Ray", true, 2400, 10, m(Prim.BEAM, 75, 60, 0.7, 4, 3, 0, BYPASS, 0xFFFFE040)),
-            fin("neo_tri_beam", "Neo Tri-Beam", 20000, 14000, 110, 65, m(Prim.BEAM, 125, 58, 2.4, 24, 10, 100, BYPASS | PARALYZE | SELF_COST, 0xFFFFFF60))));
+            fin("neo_tri_beam", "Neo Tri-Beam", 20000, 14000, 110, 65, m(Prim.BEAM, 125, 58, 2.4, 24, 10, 100, BYPASS | PARALYZE | SELF_COST, 0xFFFFFF60)),
+            // chunk 2
+            pas("crane_school_discipline", "Crane School Discipline", Prim.DODGE, 0.25, 0.25, 0, 0),
+            act("solar_flare_tien", "Solar Flare", false, 1200, 16, m(Prim.STOP, 0, 14, 6, 12, 0, 80, BLIND | STUN, 0xFFFFFFC0)),
+            act("tri_beam", "Tri-Beam", true, 6000, 30, m(Prim.BEAM, 100, 52, 1.8, 12, 6, 40, BYPASS | PARALYZE, 0xFFFFFF60)),
+            act("four_witches_technique", "Four Witches Technique", false, 3800, 28, m(Prim.VEIL, 50, 12, 0, 4, 3, 0, STUTTER, 0xFFFFFFFF))));
 
     public static final Spec YAMCHA = new Spec("db_yamcha", "Yamcha", "Lord of the Wolf", "Desert Wolf", 0.45, "Yamcha, foundational Z-Fighter, Super Hero tier four", List.of(
             pas("desert_bandits_agility", "Desert Bandit's Agility", Prim.DODGE, 0.30, 0.30, 24, 0),
             act("yamcha_kamehameha", "Kamehameha", false, 1500, 10, m(Prim.BEAM, 48, 46, 1.4, 5, 8, 0, 0, 0xFF50B8FF)),
             act("wolf_fang_fist", "Wolf Fang Fist", true, 2000, 9, m(Prim.BARRAGE, 7, 6, 0, 10, 2, 30, BLEED | STUN, 0xFFFFA060)),
-            fin("chou_soukidan", "Chou Soukidan", 14000, 9500, 90, 50, m(Prim.DISC, 70, 48, 1.8, 6, 4, 20, HOMING | IGNORE_FRAMES, 0xFFFFFF60))));
+            fin("chou_soukidan", "Chou Soukidan", 14000, 9500, 90, 50, m(Prim.DISC, 70, 48, 1.8, 6, 4, 20, HOMING | IGNORE_FRAMES, 0xFFFFFF60)),
+            // chunk 2
+            pas("bandit_instinct", "Bandit Instinct", Prim.SPEED, 0.25, 0.10, 0, 0),
+            act("spirit_ball", "Spirit Ball", false, 2200, 12, m(Prim.DISC, 55, 44, 1.2, 1, 3, 10, HOMING, 0xFFFFFF80)),
+            act("sokidan", "Sokidan", true, 2600, 14, m(Prim.BARRAGE, 12, 40, 0, 6, 2, 0, HOMING, 0xFFFFFF60))));
 
     public static final Spec CHIAOTZU = new Spec("db_chiaotzu", "Chiaotzu", "Lord of Telekinesis", "Psychic Emperor", 0.42, "Chiaotzu, psychic Crane School fighter, Super Hero tier four", List.of(
             pas("psychic_float", "Psychic Float", Prim.FLOAT, 0, 0, 0, 0),
             act("telekinesis", "Telekinesis", false, 1800, 8, m(Prim.PSYCHIC, 0, 36, 0, 1, 3, 80, PARALYZE, 0xFFB0A0FF)),
             act("psychic_rock_throw", "Psychic Rock Throw", true, 2600, 12, m(Prim.PSYCHIC, 60, 36, 0, 6, 3, 20, SNAP, 0xFFB0A0FF)),
-            fin("farewell_mr_tien", "Farewell, Mr. Tien", 8000, 5000, 150, 90, m(Prim.DETONATE, 160, 4, 14, 24, 10, 60, SELF_COST | BYPASS, 0xFFFFFFFF))));
+            fin("farewell_mr_tien", "Farewell, Mr. Tien", 8000, 5000, 150, 90, m(Prim.DETONATE, 160, 4, 14, 24, 10, 60, SELF_COST | BYPASS, 0xFFFFFFFF)),
+            // chunk 2
+            pas("psychic_resolve", "Psychic Resolve", Prim.DEATHSAVE, 0.3, 0, 0, 0),
+            act("dodon_ray_chiaotzu", "Dodon Ray", false, 1800, 10, m(Prim.BEAM, 45, 52, 0.7, 3, 2, 0, BYPASS, 0xFFFFE040)),
+            act("paralysis_gaze", "Paralysis Gaze", true, 2200, 18, m(Prim.PSYCHIC, 0, 30, 0, 1, 3, 100, PARALYZE, 0xFFD0B0FF))));
 
     public static final Spec ROSHI = new Spec("db_roshi", "Roshi", "Lord of the Turtle School", "Turtle Hermit", 0.58, "Master Roshi, legendary Max Power form, Super Hero tier three", List.of(
             pas("hermits_wisdom", "Hermit's Wisdom", Prim.EXTEND, 0, 0, 16, 0),
             act("afterimage_strike", "Afterimage Strike", false, 1500, 12, m(Prim.VEIL, 40, 10, 0, 1, 2, 0, STUTTER, 0xFFFFFFFF)),
             act("roshi_evil_containment_wave", "Evil Containment Wave", true, 4200, 40, m(Prim.SEAL, 0, 34, 0, 1, 8, 120, SILENCE | PARALYZE | BURY, 0xFF60FF90)),
-            fin("max_power_kamehameha", "MAX Power Kamehameha", 20000, 14000, 120, 70, m(Prim.BEAM, 115, 70, 4.0, 24, 10, 40, FREEZE_PROJ | BYPASS, 0xFF60D8FF))));
+            fin("max_power_kamehameha", "MAX Power Kamehameha", 20000, 14000, 120, 70, m(Prim.BEAM, 115, 70, 4.0, 24, 10, 40, FREEZE_PROJ | BYPASS, 0xFF60D8FF)),
+            // chunk 2
+            pas("martial_wisdom", "Martial Wisdom", Prim.DODGE, 0.25, 0.25, 0, 0),
+            act("roshi_kamehameha", "Kamehameha", false, 2400, 9, m(Prim.BEAM, 70, 54, 2.2, 8, 5, 30, STUN, 0xFF60D8FF)),
+            act("roshi_solar_flare", "Solar Flare", false, 1300, 20, m(Prim.STOP, 0, 14, 6, 12, 0, 80, BLIND | STUN, 0xFFFFFFC0)),
+            act("max_power_form", "Max Power Form", true, 5000, 45, m(Prim.GUARD, 0, 0, 6, 8, 0, 160, HEAL | FREEZE_PROJ, 0xFFFFC060))));
 
     public static final Spec FUTURE_TRUNKS = new Spec("db_future_trunks", "Trunks", "Lord of Hope", "Timeline Savior", 0.80, "Future Trunks: the veteran of erased timelines, Super Hero tier two", List.of(
             pas("chronology_denial", "Chronology Denial", Prim.DEATHSAVE, 0.4, 1, 0, 0),
             act("burning_attack", "Burning Attack", false, 2200, 9, m(Prim.BEAM, 70, 52, 2.0, 8, 5, 30, 0, 0xFFFFA0FF)),
             act("future_finish_buster", "Finish Buster", true, 4000, 15, m(Prim.BLAST, 95, 40, 12, 24, 15, 0, DEBT_BLAST | SNAP, 0xFFFF80FF)),
-            fin("shining_sword_attack", "Shining Sword Attack", 24000, 16000, 120, 70, m(Prim.RUSH, 22, 20, 0, 8, 12, 40, STRIP | BYPASS | IGNORE_FRAMES | DEBT_BLAST, 0xFFD0A0FF))));
+            fin("shining_sword_attack", "Shining Sword Attack", 24000, 16000, 120, 70, m(Prim.RUSH, 22, 20, 0, 8, 12, 40, STRIP | BYPASS | IGNORE_FRAMES | DEBT_BLAST, 0xFFD0A0FF)),
+            // chunk 2
+            pas("hope_of_the_timeline", "Hope of the Timeline", Prim.RAGE, 0, 0, 16, 0),
+            act("heat_dome_future", "Heat Dome Attack", false, 3000, 14, m(Prim.BLAST, 80, 0, 11, 24, 4, 0, SNAP | STUTTER, 0xFFFFC0FF)),
+            act("sword_slash_rush", "Sword Slash Rush", true, 3400, 12, m(Prim.RUSH, 60, 18, 0, 4, 5, 20, IGNORE_FRAMES | STUTTER, 0xFFD0A0FF))));
 
     public static final Spec BULMA = new Spec("db_bulma", "Bulma", "Lord of Invention", "Genius Inventor", 0.30, "Bulma, support and technology, Super Hero tier five", List.of(
             pas("genius_intellect", "Genius Intellect", Prim.GENIUS, 0.3, 0, 20, 0),
             act("scan_mode_3d", "3D Scan Mode", false, 1200, 10, m(Prim.SCAN, 0, 48, 48, 24, 0, 0, 0, 0xFF60FFFF)),
             act("capsule_toss", "Capsule Toss", true, 1500, 20, m(Prim.CAPSULE, 0, 0, 14, 24, 0, 0, HEAL, 0xFFFFE0A0)),
-            fin("dragon_radar_ping", "Dragon Radar Ping", 12000, 8000, 100, 55, m(Prim.SCAN, 0, 64, 64, 24, 12, 60, REJECT | ARMOR_BREAK, 0xFF60FF80))));
+            fin("dragon_radar_ping", "Dragon Radar Ping", 12000, 8000, 100, 55, m(Prim.SCAN, 0, 64, 64, 24, 12, 60, REJECT | ARMOR_BREAK, 0xFF60FF80)),
+            // chunk 2
+            pas("capsule_corp_tech", "Capsule Corp Tech", Prim.STAMINA, 0, 0, 0, 0),
+            act("rocket_launcher", "Rocket Launcher", false, 1800, 12, m(Prim.BLAST, 40, 30, 7, 12, 0, 0, SNAP, 0xFFFFA040)),
+            act("hoi_poi_trap", "Hoi-Poi Trap", true, 2400, 25, m(Prim.STOP, 0, 18, 5, 12, 0, 80, FREEZE_PROJ | PARALYZE, 0xFFFFE0A0))));
 
     public static final List<Spec> SPECS = List.of(GOKU, VEGETA, GOHAN, PICCOLO, KRILLIN, ANDROID18, ANDROID17, GOTEN, TRUNKS, TIEN, YAMCHA, CHIAOTZU, ROSHI, FUTURE_TRUNKS, BULMA);
 

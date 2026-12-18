@@ -101,10 +101,72 @@ public final class DbSkills {
                                 .executes(c -> give(c.getSource(), EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"), false))
                                 .then(Commands.literal("unique").executes(c -> give(c.getSource(), EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"), false)))
                                 .then(Commands.literal("ultimate").executes(c -> give(c.getSource(), EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"), true))))))
+                .then(Commands.literal("drop").then(Commands.argument("player", EntityArgument.player())
+                        .executes(c -> adminDrop(c.getSource(), EntityArgument.getPlayer(c, "player"), null))
+                        .then(Commands.argument("id", StringArgumentType.word())
+                                .suggests((c, b) -> SharedSuggestionProvider.suggest(DbRules.SPECS.stream().map(Spec::id), b))
+                                .executes(c -> adminDrop(c.getSource(), EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"))))))
                 .then(Commands.literal("list").executes(c -> {
                     c.getSource().sendSuccess(() -> Component.literal(String.join(", ", DbRules.SPECS.stream().map(Spec::id).toList())), false);
                     return DbRules.SPECS.size();
                 }));
+    }
+
+
+    // ---------------------------------------------------------------- CC Goku drops (server side, bounded: 1 roll per player per kill, at most 16 players)
+    /** The players who get a roll when a boss dies at {@code pos}: alive, within 80 blocks, at most {@link #MAX_DROP_PLAYERS}. */
+    public static final int MAX_DROP_PLAYERS = 16;
+
+    /** One roll for one player: {@code percent} chance to learn the Unique form of one random character skill the player does not own yet. Returns the skill id given, or null. */
+    public static String rollDrop(ServerPlayer p, int percent, net.minecraft.util.RandomSource rng) {
+        if (!active() || percent <= 0 || rng.nextInt(100) >= Math.min(100, percent)) return null;
+        return dropRandom(p, rng);
+    }
+
+    /** Gives a random unowned character skill (Unique form) without rolling; used by the roll and by the admin command. Null when the player owns all 15 (or cannot learn). */
+    public static String dropRandom(ServerPlayer p, net.minecraft.util.RandomSource rng) {
+        Skills skills = SkillAPI.getSkillsFrom(p);
+        if (skills == null) return null;
+        List<Spec> free = new java.util.ArrayList<>();
+        for (Spec s : DbRules.SPECS) if (skills.getSkill(UNIQUE.get(s.id()).getId()).isEmpty() && skills.getSkill(ULTIMATE.get(s.id()).getId()).isEmpty()) free.add(s);
+        if (free.isEmpty()) return null;
+        Spec s = free.get(rng.nextInt(free.size()));
+        return grantUnique(p, skills, s) ? s.id() : null;
+    }
+
+    private static boolean grantUnique(ServerPlayer p, Skills skills, Spec s) {
+        DeferredHolder<ManasSkill, DbSkill> h = UNIQUE.get(s.id());
+        boolean ok = skills.learnSkill(h.get().createDefaultInstance(), Component.literal("The Saiyan's battle has taught you: " + h.get().getName().getString() + ".").withStyle(ChatFormatting.GOLD));
+        if (ok) com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "db.skill", s.id());                // the Dragon Ball tab advancements
+        return ok;
+    }
+
+    /** CC Goku died at {@code pos}: one roll for every nearby player. Returns how many learned a skill. */
+    public static int onGokuBeaten(net.minecraft.server.level.ServerLevel level, net.minecraft.world.phys.Vec3 pos) {
+        int percent = level.getGameRules().getInt(com.newuniverse.nusmp.NUGameRules.GOKU_SKILL_DROP_PERCENT);
+        int given = 0, seen = 0;
+        for (ServerPlayer p : level.players()) {
+            if (!p.isAlive() || p.isSpectator() || p.distanceToSqr(pos) > 80.0 * 80.0) continue;
+            if (++seen > MAX_DROP_PLAYERS) break;
+            if (rollDrop(p, percent, p.getRandom()) != null) given++;
+        }
+        return given;
+    }
+
+    private static int adminDrop(CommandSourceStack src, ServerPlayer p, String id) {
+        if (!legacy()) { src.sendFailure(Component.literal("The Dragon Ball character skills are off on this server (dragonBallCharacterSkills).")); return 0; }
+        String got;
+        if (id == null) got = dropRandom(p, p.getRandom());
+        else {
+            Spec s = DbRules.spec(id);
+            Skills skills = SkillAPI.getSkillsFrom(p);
+            if (s == null || !UNIQUE.containsKey(s.id()) || skills == null) { src.sendFailure(Component.literal("Unknown Dragon Ball skill '" + id + "'.")); return 0; }
+            got = skills.getSkill(UNIQUE.get(s.id()).getId()).isPresent() ? null : (grantUnique(p, skills, s) ? s.id() : null);
+        }
+        if (got == null) { src.sendFailure(Component.literal("Nothing dropped (already owned or not allowed).")); return 0; }
+        String name = got;
+        src.sendSuccess(() -> Component.literal("Dropped " + name + " to " + p.getName().getString() + "."), true);
+        return 1;
     }
 
     private static int give(CommandSourceStack src, ServerPlayer p, String id, boolean ultimate) {

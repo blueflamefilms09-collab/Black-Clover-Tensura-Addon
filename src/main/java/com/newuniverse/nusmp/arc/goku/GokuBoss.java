@@ -1229,6 +1229,7 @@ public class GokuBoss extends ArcBoss {
         give("anime_multiverse", "magic_stone", 12 + getRandom().nextInt(13));
         give("tensura", "gold_coin", 2 + getRandom().nextInt(3));
         give("anime_multiverse", "half_senzu_bean_charm", 1);
+        if (cc()) com.newuniverse.nusmp.skill.DbSkills.onGokuBeaten(level, position());      // one roll per nearby player for a Dragon Ball character skill (gamerule nusmpGokuSkillDropPercent)
     }
 
     private void give(String ns, String path, int n) {
