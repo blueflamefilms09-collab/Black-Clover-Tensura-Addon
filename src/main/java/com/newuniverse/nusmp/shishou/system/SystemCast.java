@@ -38,8 +38,8 @@ final class SystemCast {
     private static final Map<UUID, Long> PARALLEL_UNTIL = new HashMap<>(), FAST_UNTIL = new HashMap<>();
     private static final Map<UUID, Integer> FORM = new HashMap<>();
 
-    static void forget(UUID id) { READY.remove(id); PARALLEL_UNTIL.remove(id); FAST_UNTIL.remove(id); FORM.remove(id); }
-    static void clear() { READY.clear(); PARALLEL_UNTIL.clear(); FAST_UNTIL.clear(); FORM.clear(); }
+    static void forget(UUID id) { ANCHOR.remove(id); READY.remove(id); PARALLEL_UNTIL.remove(id); FAST_UNTIL.remove(id); FORM.remove(id); }
+    static void clear() { ANCHOR.clear(); READY.clear(); PARALLEL_UNTIL.clear(); FAST_UNTIL.clear(); FORM.clear(); }
 
     private static void say(ServerPlayer p, String text, ChatFormatting c) { p.displayClientMessage(Component.literal(text).withStyle(c), true); }
 
@@ -61,12 +61,12 @@ final class SystemCast {
         boolean did = switch (c) {
             case INFERNO_BURST -> burst(p, sl, c);
             case CONVERGENCE -> convergence(p, sl, c);
-            case DIMENSION_JUMP -> jump(p, sl, c);
+            case DIMENSION_JUMP -> jump(p, sl, c);  // shinso-rework: anchor jump (not a copy of Spatial Motion)
             case DIMENSION_SWORD -> sword(p, sl, c);
             case CORE_PIERCE -> pierce(p, sl, c);
             case GUARDIAN_ARMOUR -> armour(p, c);
             case QUICK_ZONE -> quickZone(p, sl, c);
-            case FINISHING_FLASH -> sword(p, sl, c);
+            case FINISHING_FLASH -> flash(p, sl, c, s.released(now));
             case SENSORY -> sensory(p, sl, c);
             case PARALLEL_THOUGHT -> parallel(p, sl, c, rest, now);
             case FORM_CHANGE -> form(p, sl);
@@ -172,15 +172,52 @@ final class SystemCast {
         return true;
     }
 
+    /** Dimension Jump (rework, novel ch 81): the first cast sets an anchor where the wielder stands; the next cast within {@link #ANCHOR_RANGE} blocks in the same dimension jumps back to it. One map per UUID, dropped at logout. */
+    static final double ANCHOR_RANGE = 128.0;
+    private static final Map<UUID, Object[]> ANCHOR = new HashMap<>();
+
     private static boolean jump(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
-        Vec3 eye = p.getEyePosition();
-        HitResult h = p.pick(c.range, 0f, false);
-        Vec3 to = h.getType() == HitResult.Type.MISS ? eye.add(p.getLookAngle().scale(c.range)) : h.getLocation().subtract(p.getLookAngle().scale(0.6));
-        Vec3 dest = new Vec3(to.x, to.y - p.getEyeHeight(), to.z);
-        if (!sl.noCollision(p.getBoundingBox().move(dest.subtract(p.position())))) { say(p, "《No room to land.》", ChatFormatting.GRAY); return false; }
-        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, p.position().add(0, 1, 0), p.position().add(0, 1, 0), 0xFFFFD700, 18, 1.2f);
+        Object[] a = ANCHOR.get(p.getUUID());
+        Vec3 now = p.position();
+        if (a == null || a[0] != sl.dimension() || ((Vec3) a[1]).distanceToSqr(now) > ANCHOR_RANGE * ANCHOR_RANGE) {
+            ANCHOR.put(p.getUUID(), new Object[]{sl.dimension(), now});
+            VfxSpawn.send(sl, VfxShape.SPACE_PORTAL, now.add(0, 1, 0), now.add(0, 2, 0), 0xFFFFD700, 30, 1.2f);
+            say(p, "《Anchor set. Cast Dimension Jump again to return to it (up to 128 blocks).》", ChatFormatting.GOLD);
+            return true;
+        }
+        Vec3 dest = (Vec3) a[1];
+        if (!sl.noCollision(p.getBoundingBox().move(dest.subtract(now)))) { ANCHOR.remove(p.getUUID()); say(p, "《The anchor is blocked. It is cleared.》", ChatFormatting.GRAY); return false; }
+        VfxSpawn.send(sl, VfxShape.SPACE_PORTAL, now.add(0, 1, 0), now.add(0, 2, 0), 0xFFFFD700, 20, 1.2f);
         p.teleportTo(dest.x, dest.y, dest.z);
-        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, dest.add(0, 1, 0), dest.add(0, 1, 0), 0xFFFFD700, 18, 1.2f);
+        p.fallDistance = 0.0f;
+        VfxSpawn.send(sl, VfxShape.SPACE_PORTAL, dest.add(0, 1, 0), dest.add(0, 2, 0), 0xFFFFD700, 20, 1.2f);
+        ANCHOR.remove(p.getUUID());
+        return true;
+    }
+
+    /** Finishing Flash (rework): the wielder dashes along the look line (at most 12 blocks, stops at a wall) and everything within 1.5 blocks of the line takes one cut, up to 8; twice as hard while Potential Release runs. One query. */
+    private static boolean flash(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c, boolean released) {
+        Vec3 eye = p.getEyePosition(), look = p.getLookAngle();
+        double len = c.range;
+        net.minecraft.world.phys.BlockHitResult wall = sl.clip(new net.minecraft.world.level.ClipContext(eye, eye.add(look.scale(len)), net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, p));
+        if (wall.getType() != HitResult.Type.MISS) len = Math.max(0.0, eye.distanceTo(wall.getLocation()) - 0.6);
+        int n = 0;
+        double raw = c.raw * (released ? 2.0 : 1.0);
+        for (LivingEntity t : sl.getEntitiesOfClass(LivingEntity.class, new AABB(eye, eye.add(look.scale(len))).inflate(1.5), x -> foe(p, x))) {
+            if (n >= c.cap) break;
+            Vec3 pt = t.getBoundingBox().getCenter();
+            double along = pt.subtract(eye).dot(look);
+            if (along < 0 || along > len || pt.distanceToSqr(eye.add(look.scale(along))) > 2.25) continue;
+            hit(p, sl, t, raw);
+            n++;
+        }
+        Vec3 from = p.position().add(0, 1, 0);
+        for (double d = len; d >= 1.0; d -= 0.5) {                                                         // land at the farthest free spot of the line
+            Vec3 shift = look.scale(d).multiply(1, 0, 1);
+            if (sl.noCollision(p.getBoundingBox().move(shift)) && sl.getWorldBorder().isWithinBounds(p.getBoundingBox().move(shift))) { p.teleportTo(p.getX() + shift.x, p.getY(), p.getZ() + shift.z); break; }
+        }
+        VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, from, p.position().add(0, 1, 0), 0xFFFFFFFF, 8, 1.4f);   // one white line
+        sl.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 0.6f);
         return true;
     }
 
@@ -312,9 +349,11 @@ final class SystemCast {
     private static boolean doppelganger(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
         LivingEntity t = lookTarget(p, sl, c.range);
         if (t == null) { say(p, "《No target in sight for the copies.》", ChatFormatting.GRAY); return false; }
-        for (int k = 0; k < 3; k++) hit(p, sl, t, c.raw);
+        // shinso-rework: real mana copies on the sword's own clone table (<=4 per cast, <=6 in the world, 5 s, each strikes every 10 ticks for 35 %); no longer three instant hits
+        int made = com.newuniverse.nusmp.shishou.ShishouLive.CLONES.spawn(p.getUUID(), t.getUUID(), 3, sl.getGameTime(), com.newuniverse.nusmp.shishou.ShishouRules.CLONE_LIFE, com.newuniverse.nusmp.shishou.ShishouRules.CLONES_PER_CAST, com.newuniverse.nusmp.shishou.ShishouRules.CLONES_GLOBAL);
+        if (made <= 0) { say(p, "《Too many copies are alive.》", ChatFormatting.GRAY); return false; }
         Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
-        for (int k = 0; k < 3; k++) {
+        for (int k = 0; k < made; k++) {
             double a = k * Math.PI * 2 / 3;
             VfxSpawn.send(sl, VfxShape.WEAPON_CONSTRUCTS, at.add(Math.cos(a) * 3, 1.5, Math.sin(a) * 3), at, 0xFFFFF4C2, 16, 0.9f);
         }

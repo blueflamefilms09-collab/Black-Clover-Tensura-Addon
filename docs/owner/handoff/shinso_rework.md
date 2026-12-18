@@ -66,3 +66,14 @@ Verdict totals for the 14 casts: WORKS 5 (Inferno, Dimension Sword, Skill Taker,
 ## Next chunks (order)
 
 1b fixes to the casts above, then 2 forms, 3 library, 4 skin, 5 takeover pop-up + mock-up, 6 test sweep. The owner's rules apply: nothing is deleted, replaced abilities keep their ids.
+
+## JOB 1b - fixes done (code, compiled only in CI)
+
+| Cast | Change | Kind |
+|---|---|---|
+| Finishing Flash | own `flash()`: dash along a 12 block line (wall-checked), one cut on <=8 foes within 1.5 blocks, x2 raw damage while Potential Release runs, one white line VFX. Range 32 -> 12, cap 12 -> 8 per the file. | REPLACED (id kept) |
+| Dimension Jump | anchor jump: first cast sets an anchor, the next one (same dimension, <=128 blocks) returns to it. No longer a copy of Spatial Motion. Anchor kept per UUID, cleared at logout. | REPLACED (id kept) |
+| Doppelganger Creation | spawns real copies on the sword's clone table (<=3 per cast, <=6 in the world, 5 s, 35 % strikes every 10 ticks) instead of three instant hits. | REPLACED (id kept) |
+| Inferno Burst | radius 9 -> 5, cap 16 -> 12 per the file. | REPLACED values |
+COST: Flash one box query (<=8 hits), Jump one map entry per wielder, Copies reuse the existing table (6 clones world cap, one hit per 10 ticks each). No new packets (the existing cast Fx packet).
+NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heavenly Eye toggle, Potential Release multi-cast and durability drain, SystemConsolidate read.

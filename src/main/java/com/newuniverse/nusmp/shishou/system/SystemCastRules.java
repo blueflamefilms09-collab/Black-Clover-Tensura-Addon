@@ -12,14 +12,14 @@ public final class SystemCastRules {
 
     /** The casts, in wheel order (append only). */
     public enum Cast {
-        INFERNO_BURST("inferno_burst", "Inferno Burst", SystemRules.Node.INFERNO_BURST, 8_000, 200, 24.0, 9.0, 16),
+        INFERNO_BURST("inferno_burst", "Inferno Burst", SystemRules.Node.INFERNO_BURST, 8_000, 200, 24.0, 5.0, 12),
         CONVERGENCE("convergence", "Convergence", SystemRules.Node.DOPPELGANGER_SP, 10_000, 240, 110.0, 5.0, 16),
         DIMENSION_JUMP("dimension_jump", "Dimension Jump", SystemRules.Node.SPACE_TIME, 5_000, 100, 0.0, 32.0, 0),
         DIMENSION_SWORD("dimension_sword", "Dimension Sword", SystemRules.Node.SPACE_TIME, 6_000, 120, 40.0, 24.0, 12),
         CORE_PIERCE("core_pierce", "Core Pierce", SystemRules.Node.HEAVENSIGHT, 25_000, 1_200, 0.0, 48.0, 1),
         GUARDIAN_ARMOUR("guardian_armour", "Guardian Armour", SystemRules.Node.FORM_TRANSFORMATION, 20_000, 2_400, 0.0, 0.0, 0),
         QUICK_ZONE("quick_zone", "Quick Zone", SystemRules.Node.SPACE_TIME, 15_000, 900, 0.0, 12.0, 24),
-        FINISHING_FLASH("finishing_flash", "Finishing Flash", SystemRules.Node.FINISHING_FLASH, 8_000, 300, 60.0, 32.0, 12),
+        FINISHING_FLASH("finishing_flash", "Finishing Flash", SystemRules.Node.FINISHING_FLASH, 8_000, 300, 60.0, 12.0, 8),
         /** Shinso Sensory (owner 6.60.0): a custom Analytical Appraisal read-out of the creature in sight; costs little, harms nothing. Appended last. */
         SENSORY("sensory", "Shinso Sensory", SystemRules.Node.HEAVENSIGHT, 1_500, 60, 0.0, 40.0, 1),
         /** Lane shinso-ui (owner): the five nodes that had no use of their own get a cast each. Appended last: a cast index is a position and a bit of the "she may use it" mask. */
