@@ -116,6 +116,7 @@ public final class WeaponEngravings {
             Map.entry("vassal_claw", List.of(e("swift", 2), e("severance", 2), e("energy_steal", 1))),   // lightest, fastest weapon; cuts open wounds; the gem feeds on what bleeds
             Map.entry("vassal_axe", List.of(e("severance", 2), e("crushing", 2), e("sturdy", 1))),   // cleaving arcs, heavy chops that break strength and guard, a body hardened by Brawn
             Map.entry("vassal_whip", List.of(e("swift", 1), e("enervation", 1), e("magic_interference", 1))),   // quick lash that binds and saps; takes hold of the power of monsters
+            Map.entry("ruyi_power_pole", List.of(e("crushing", 2), e("swift", 2), e("sturdy", 2))),   // Goku's Power Pole: extends at the wielder's call, a heavy, quick, unbreakable staff (rule 6)
             Map.entry("legendary_spear", List.of(e("holy_weapon", 2), e("barrier_piercing", 3), e("swift", 2), e("restoration", 1))),   // Motoyasu's Cardinal weapon: holy, a lance and beams that go through wards, the fast one of the four, and Time Reversal mends
             Map.entry("legendary_bow", List.of(e("holy_weapon", 2), e("barrier_piercing", 2), e("swift", 2), e("elemental_boost", 1))),   // Itsuki's Cardinal weapon: holy, arrows of light that go through wards, a quick draw, frost and fire in its rains
             Map.entry("vassal_staff", List.of(e("magic_weapon", 1), e("swift", 1), e("magic_interference", 1))),   // a casting focus; accelerated casting is its signature; Magic Prism and Float Mirror bend others' magic
