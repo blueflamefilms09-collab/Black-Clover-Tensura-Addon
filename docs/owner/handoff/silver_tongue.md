@@ -50,3 +50,8 @@ A book that only gives items, pressed on a villager: taken at once, counted as a
 
 ## Second in-game bug (owner's screenshot)
 Icons on the Deals page were vertical stripes: the strips lived in textures/skill/ with an animation .mcmeta, and the game did not give the screen the whole strip. The screen now draws copies in textures/gui/silver_tongue/icons/ (no .mcmeta; originals kept). Also fixed: labels overlapping (two short lines now) and the help box cutting its text (wrapped over two lines).
+
+## Third in-game round
+- Text too small: the scroll and the book used to shrink to fit and never grew; they now scale UP to fill the window (at most 2.5x), so the text is as large as the window allows. Labels on the Deals page 0.85 instead of 0.7.
+- Icons: still animated (the screen steps through the 12 frames itself); the copies without .mcmeta only keep the game from cutting the strip.
+- Voices: NO recordings exist. By the owner's rule nothing is spent without a price and a yes; the lines show only as a short subtitle on the action bar. 135 lines x 2 languages = 270 recordings, 12,053 letters (English 8,387, Japanese 3,666). The ElevenLabs connector in this session could not read the account usage (it needs re-connecting with more access), so the exact price is not known. If 1 credit = 1 letter it is about 12,000 credits.

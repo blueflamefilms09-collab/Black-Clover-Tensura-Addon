@@ -112,7 +112,7 @@ public class PactScreen extends Screen {
     @Override
     public void render(GuiGraphics g, int mx, int my, float partial) {
         g.fill(0, 0, width, height, skin.ultimate() ? 0xE0060208 : 0xC00C0F18);
-        sc = Math.min(1f, Math.min((width - 4) / (float) PactArt.W, (height - 4) / (float) PactArt.H));
+        sc = Math.min(2.5f, Math.min((width - 4) / (float) PactArt.W, (height - 4) / (float) PactArt.H));   // the scroll fills the window (up to 2.5x), so the small text stays readable
         ox = (width - PactArt.W * sc) / 2f; oy = (height - PactArt.H * sc) / 2f;
         mxL = (mx - ox) / sc; myL = (my - oy) / sc;
         hits.clear();
@@ -173,8 +173,8 @@ public class PactScreen extends Screen {
             boolean hot = over(x - 15, y - 15, 30, 30);
             g.blit(PactArt.smooth(icon), x - 15, y - 15 - (hot ? 1 : 0), 30, 30, 0f, (float) (f * 64), 64, 64, 64, 64 * PactArt.FRAMES);
             String[] words = modes[i][1].split(" ", 2);
-            PactArt.small(g, font, words[0], x, y + 17, 0.7f, ink());
-            if (words.length > 1) PactArt.small(g, font, words[1], x, y + 24, 0.7f, ink());
+            PactArt.small(g, font, words[0], x, y + 17, 0.85f, ink());
+            if (words.length > 1) PactArt.small(g, font, words[1], x, y + 25, 0.85f, ink());
             hit(x - 18, y - 16, 36, 46, acts[i]);
         }
         PactArt.sunk(g, skin, 50, 143, PactArt.W - 50, 191);
