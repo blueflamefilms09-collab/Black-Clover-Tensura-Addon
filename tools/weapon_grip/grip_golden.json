@@ -1751,6 +1751,14 @@
   "y": 76.559,
   "z": 0.0
  },
+ "elders_spear": {
+  "class": "spear",
+  "fraction": 0.3,
+  "source": "directive",
+  "x": 0.0,
+  "y": 62.2,
+  "z": 0.0
+ },
  "elsdocia": {
   "class": "greatsword",
   "fraction": 0.12,

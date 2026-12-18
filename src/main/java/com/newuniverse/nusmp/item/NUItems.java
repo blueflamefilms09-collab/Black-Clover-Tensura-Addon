@@ -106,6 +106,7 @@ public final class NUItems {
     public static final DeferredItem<MoonbladeItem> WAXING_MOONBLADE = ITEMS.register("waxing_moonblade", () -> new MoonbladeItem("waxing_moonblade", 9.0, -2.2f));   // 6.21.0: Moonblade Dancer's main blade
     public static final DeferredItem<DarkMasterStaffItem> DARK_MASTER_STAFF = ITEMS.register("dark_master_staff", DarkMasterStaffItem::new);   // Jean du Vix's staff (Blender mesh)
     public static final DeferredItem<DeathGazeItem> DEATH_GAZE = ITEMS.register("death_gaze", DeathGazeItem::new);   // the Legendary Skeleton's greatsword (Blender mesh)
+    public static final DeferredItem<EldersSpearItem> ELDERS_SPEAR = ITEMS.register("elders_spear", EldersSpearItem::new);   // the Elder Zombie Greater Spearer's spear (Blender mesh)
     public static final DeferredItem<NamelessSceptreItem> NAMELESS_SCEPTRE = ITEMS.register("nameless_sceptre", NamelessSceptreItem::new);   // Nameless: the Hollow Sovereign's Sceptre (3% drop)
     // ART-2 (wiring phase 4): the seven Blender weapons of the UR / SUR Gacha followers (docs/owner/art/weapons, tools/blender/gacha_weapons_export.py)
     public static final DeferredItem<GachaWeaponItem> EMBERWAKE_STAFF = ITEMS.register("emberwake_staff", () -> new GachaWeaponItem("emberwake_staff", 9.0, -2.7f, net.minecraft.ChatFormatting.GOLD));
@@ -192,7 +193,7 @@ public final class NUItems {
         for (RobeSet s : SETS) { l.add(s.hood()); l.add(s.chest()); l.add(s.legs()); l.add(s.boots()); }
         l.addAll(List.of(DEMON_SLASHER_KATANA, MIASMA_KATANA, SPELL_FORGED_RAPIER, SEVERING_GREATSWORD, DEMON_SLAYER, DEMON_DWELLER, DEMON_DESTROYER, LICHT_DWELLER, LICHT_DESTROYER, RIMEHEART_RUNEBLADE, ELSDOCIA));
         l.addAll(List.of(COMMUNICATION_DEVICE, RUNE_STONE, SPIRIT_CHARM, BOND_THREAD, FORTUNE_DIE,
-                GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE, NAMELESS_SCEPTRE, DARK_MASTER_STAFF, DEATH_GAZE,
+                GRIMOIRE_CHAIN, ANTI_BIRD_CHARM, RECOVERY_SALVE, WRITTEN_CONSENT, DEVIL_CONTRACT, GAUCHE_MIRROR, MAGIC_TOOL_SWORD, MAGIC_TOOL_SPEAR, MAGIC_TOOL_BOW, SPIRIT_LORD_SKILL, WAVECALLER_STAFF, WANING_MOONBLADE, WAXING_MOONBLADE, NAMELESS_SCEPTRE, DARK_MASTER_STAFF, DEATH_GAZE, ELDERS_SPEAR,
                 EMBERWAKE_STAFF, RIMEFANG_DAGGER, STARLESS_ORRERY, SANGUINE_REGALIA, BROKENBOND, VEILBOW, BASTION_AEGIS,
                 CAIRNBREAKER_MAUL, MONOLITH_SHIELD, CANTORS_CINDERSTAFF, ZEPHYRS_SIGH, AURORA_TONIC_TRAY, AURORA_LANTERN, NIGHTFALLS_REACH, SERAPH_WING_HALBERD, TIMEKEEPERS_BULWARK, SUNBRAND));
         l.addAll(List.of(PAINT_BRUSH, PAINT_PALETTE));                                          // 0.44

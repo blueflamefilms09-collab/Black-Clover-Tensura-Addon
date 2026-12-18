@@ -31,6 +31,18 @@
      "glow": false
     }
    ]
+  },
+  "elder_zombie_spearer": {
+   "skin": "elder_zombie_spearer",
+   "slim": false,
+   "scale": 1.15,
+   "extras": [
+    {
+     "model": "pmx_elder_zombie_spearer",
+     "texture": "pmx_elder_zombie_spearer",
+     "glow": false
+    }
+   ]
   }
  }
 }

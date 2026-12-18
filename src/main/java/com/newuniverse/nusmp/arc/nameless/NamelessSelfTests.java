@@ -33,6 +33,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.boss.poise", NamelessSelfTests::poise);
         SelfTests.register("nameless.npc.jean", NamelessSelfTests::jean);
         SelfTests.register("nameless.floor9.knight", NamelessSelfTests::knight);
+        SelfTests.register("nameless.floor8.spearer", NamelessSelfTests::spearer);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -293,5 +294,40 @@ public final class NamelessSelfTests {
             if (boss != null) boss.discard();
         }
         return result(bad, "the Legendary Skeleton stands, and all " + LegendaryMath.BOOK.size() + " of his moves fire with their telegraphs");
+    }
+
+    /** Floor 8: the Elder Zombie Greater Spearer is in the roster, can be summoned, and all seven of her moves fire with their telegraphs. */
+    private static SelfTests.Result spearer(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        if (com.newuniverse.nusmp.arc.ArcRoster.byId(ElderSpearer.ID) == null) bad.add("the Elder Zombie Greater Spearer is not in the roster");
+        if (SpearerMath.phaseOf(0.5f, 0) != SpearerMath.P_CHAINS || SpearerMath.phaseOf(0.2f, 0) != SpearerMath.P_FURY) bad.add("phase rules are wrong");
+        ServerLevel level = server.overworld();
+        if (!level.hasChunkAt(level.getSharedSpawnPos())) return result(bad, "skipped the fight: the spawn chunk is not loaded");
+        ElderSpearer boss = null;
+        try {
+            ArcSpawner.Result r = ArcSpawner.summon(level, ElderSpearer.CHARACTER, Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)).add(0, 0, 18), 0f, List.of(), true);
+            boss = r.boss() instanceof ElderSpearer k ? k : null;
+            if (boss == null) { bad.add("could not summon the Elder Zombie Greater Spearer"); return result(bad, ""); }
+            LivingEntity aim = EntityType.PIG.create(level);
+            if (aim == null) return SelfTests.Result.ok("skipped: no aim entity");
+            Vec3 p = boss.position().add(6, 0, 2);
+            aim.setPos(p.x, p.y, p.z);
+            int fired = 0;
+            for (Move m : boss.moveListForTest()) {
+                try {
+                    int total = Math.max(1, m.windUpTicks());
+                    for (int left : new int[]{total, total / 2, ElderSpearer.FREEZE, 1}) m.tell().tell(boss, aim, left, total);
+                    m.run().run(boss, aim);
+                    fired++;
+                } catch (RuntimeException e) {
+                    bad.add(m.id() + ": " + e);
+                }
+            }
+            if (fired != SpearerMath.BOOK.size() && bad.isEmpty()) bad.add("fired " + fired + " of " + SpearerMath.BOOK.size());
+            aim.discard();
+        } finally {
+            if (boss != null) boss.discard();
+        }
+        return result(bad, "the Elder Zombie Greater Spearer stands, and all " + SpearerMath.BOOK.size() + " of her moves fire with their telegraphs");
     }
 }

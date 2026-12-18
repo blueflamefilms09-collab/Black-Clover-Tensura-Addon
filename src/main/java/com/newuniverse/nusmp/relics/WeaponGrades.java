@@ -54,6 +54,7 @@ public final class WeaponGrades {
         e("magic_tool_sword", 0, "longsword");
         e("magic_tool_spear", 0, "spear");
         e("wavecaller_staff", 2, "staff");
+        e("elders_spear", 2, "spear");
         e("death_gaze", 3, "greatsword");
         e("dark_master_staff", 2, "staff");
         e("nameless_sceptre", 3, "staff");
