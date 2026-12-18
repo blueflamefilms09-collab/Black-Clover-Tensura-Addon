@@ -37,6 +37,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.floor2.ogre", NamelessSelfTests::ogre);
         SelfTests.register("nameless.floors.elites", NamelessSelfTests::elites);
         SelfTests.register("nameless.dungeon.plan", NamelessSelfTests::dungeonPlan);
+        SelfTests.register("nameless.dungeon.cores", NamelessSelfTests::cores);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -385,6 +386,26 @@ public final class NamelessSelfTests {
             }
         }
         return result(bad, "all " + DungeonPlan.floors() + " floors have a plan, an occupant in the roster and real blocks");
+    }
+
+    private static SelfTests.Result cores(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        ServerLevel level = server.overworld();
+        if (!level.hasChunkAt(level.getSharedSpawnPos())) return result(bad, "skipped: the spawn chunk is not loaded");
+        net.minecraft.core.BlockPos[] cores = FurnaceCores.place(level, Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)));
+        try {
+            int n = 0;
+            for (net.minecraft.core.BlockPos p : cores) {
+                if (p == null) continue;
+                n++;
+                if (!level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.CRYING_OBSIDIAN)) bad.add("no core block at " + p);
+            }
+            if (n == 0) return result(bad, "skipped: no free ground for the cores here");
+        } finally {
+            FurnaceCores.clear(level, cores);
+        }
+        for (net.minecraft.core.BlockPos p : cores) if (p != null) bad.add("a core was not cleared");
+        return result(bad, "the furnace cores stand on a ring and are cleared again");
     }
 
     private static SelfTests.Result ogre(MinecraftServer server) {

@@ -88,3 +88,6 @@ Skins are recolours of the floor-boss skins (honest placeholder; hand-painted on
 - Safe rooms: a hanging soul lantern in the store room of floors 2, 4, 6, 8 and the camp of floor 9 (decoration only for now: it does NOT yet keep undead out).
 - Floor 10: round hall radius 26, the Grudge Furnace (a blast furnace for now) and the Memory Cell (a respawn anchor for now).
 - NOT done: stairs between floors, traps (falling floor, poison mist, chain bridge, teleport trap), the monster-room waves and magic circles, real furnace cores, the skull-lantern undead repel, and an automatic full build of all ten floors inside the arena dimension (floors are built one at a time by an admin).
+
+## The Grudge Furnace cores (added)
+When the fight starts, three crying-obsidian cores stand on a ring (radius 11) round Nameless. Breaking all three breaks his Untouchable lock (the second way besides stealing Space-Time Magic); each break shows a burst and a sound. They are removed when the fight ends or he is removed, and only the exact stored positions count, so your own crying obsidian is never a core. Cost: 3 blocks per fight. The old 15-minute safety timer stays.

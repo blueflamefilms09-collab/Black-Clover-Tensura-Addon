@@ -84,6 +84,7 @@ public class NamelessBoss extends ArcBoss {
     final NamelessMath.Habit habit = new NamelessMath.Habit();
     final NamelessMath.Last last = new NamelessMath.Last();
     final NamelessMath.Furnace furnace = new NamelessMath.Furnace();
+    private final net.minecraft.core.BlockPos[] coreBlocks = new net.minecraft.core.BlockPos[NamelessMath.Furnace.CORES];
     final NamelessMath.Reader reader = new NamelessMath.Reader();
     final NamelessMath.Wisps wisps = new NamelessMath.Wisps();
     final NamelessMath.Sphere sphere = new NamelessMath.Sphere();
@@ -510,6 +511,12 @@ public class NamelessBoss extends ArcBoss {
         return true;
     }
 
+    /** Which core stands at this block, or -1. */
+    int coreIndexAt(net.minecraft.core.BlockPos p) {
+        for (int i = 0; i < coreBlocks.length; i++) if (p.equals(coreBlocks[i])) return i;
+        return -1;
+    }
+
     /** The furnace reports a broken core (0..2); the third breaks the lock. */
     public void furnaceCore(int index) {
         if (furnace.breakCore(index)) breakLock(NamelessMath.Cause.FURNACE);
@@ -712,6 +719,7 @@ public class NamelessBoss extends ArcBoss {
         last.reset();
         lock.reset();
         furnace.reset();
+        if (level() instanceof ServerLevel csl) { FurnaceCores.clear(csl, coreBlocks); System.arraycopy(FurnaceCores.place(csl, position()), 0, coreBlocks, 0, coreBlocks.length); }
         grudge = 0;
         berserk = false;
         lastBlasted = false;
@@ -733,6 +741,7 @@ public class NamelessBoss extends ArcBoss {
     }
 
     private void resetStates() {
+        if (level() instanceof ServerLevel csl) FurnaceCores.clear(csl, coreBlocks);
         aimLock = null;
         gravAt = null;
         gravUntil = 0L;
@@ -755,6 +764,7 @@ public class NamelessBoss extends ArcBoss {
     @Override
     public void remove(RemovalReason reason) {
         LIVE.remove(this);
+        if (level() instanceof ServerLevel csl) FurnaceCores.clear(csl, coreBlocks);
         super.remove(reason);
     }
 
