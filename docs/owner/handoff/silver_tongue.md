@@ -55,3 +55,5 @@ Icons on the Deals page were vertical stripes: the strips lived in textures/skil
 - Text too small: the scroll and the book used to shrink to fit and never grew; they now scale UP to fill the window (at most 2.5x), so the text is as large as the window allows. Labels on the Deals page 0.85 instead of 0.7.
 - Icons: still animated (the screen steps through the 12 frames itself); the copies without .mcmeta only keep the game from cutting the strip.
 - Voices: NO recordings exist. By the owner's rule nothing is spent without a price and a yes; the lines show only as a short subtitle on the action bar. 135 lines x 2 languages = 270 recordings, 12,053 letters (English 8,387, Japanese 3,666). The ElevenLabs connector in this session could not read the account usage (it needs re-connecting with more access), so the exact price is not known. If 1 credit = 1 letter it is about 12,000 credits.
+
+Voice wiring: unfair_target now plays to the maker when the book he writes is a red deal (otherwise offer_sent). how_1 plays on first use.

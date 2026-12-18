@@ -155,7 +155,7 @@ public final class PactService {
         ItemStack book = PactBookItem.make(deal, false);
         if (maker.getMainHandItem().isEmpty()) maker.setItemInHand(InteractionHand.MAIN_HAND, book); else maker.getInventory().placeItemBackInInventory(book);
         say(maker, "pact.written", "Your name is in the book. Hand it over: it is deal %s.", deal.number());
-        PactVoice.say(maker, "written");
+        PactVoice.say(maker, deal.red ? "unfair_target" : "written");
         return "";
     }
 
