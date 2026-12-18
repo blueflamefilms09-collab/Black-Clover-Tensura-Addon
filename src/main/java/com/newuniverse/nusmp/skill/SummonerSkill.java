@@ -55,8 +55,8 @@ public class SummonerSkill extends NUSkill {
 
     private int baseModes() { return NUConfig.summonerCanon() ? SummonerRules.MODES_CANON : NUConfig.summonerRework() ? SummonerRules.MODES : ultimate ? 5 : 3; }
     /** The last entry of the wheel is "Grimoire" (like the Shinso System's System mode): pressing it opens the grimoire. Appended, so every saved mode index keeps its meaning; gone when summonerScreen is not grimoire. */
-    private boolean isGrimoire(int mode) { return NUConfig.summonerGrimoire() && mode == baseModes(); }
-    @Override public int getModes(ManasSkillInstance instance) { return baseModes() + (NUConfig.summonerGrimoire() ? 1 : 0); }
+    private boolean isGrimoire(int mode) { return NUConfig.summonerGrimoire() && mode == 0; }   // like the Shinso System's "System": the first and only entry
+    @Override public int getModes(ManasSkillInstance instance) { return NUConfig.summonerGrimoire() ? 1 : baseModes(); }   // with the book on, the menu lists only "Grimoire"; every card is chosen inside the book
 
     private boolean listed(int mode) {
         if (NUConfig.summonerCanon()) return SummonerRules.listedCanon(mode, ultimate);
@@ -65,6 +65,7 @@ public class SummonerSkill extends NUSkill {
 
     @Override
     public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) {
+        if (NUConfig.summonerGrimoire()) return 0;
         int count = getModes(instance), m = mode;
         for (int i = 0; i < count; i++) {
             m = reverse ? (m + count - 1) % count : (m + 1) % count;
