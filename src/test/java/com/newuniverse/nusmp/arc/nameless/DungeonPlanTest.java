@@ -33,7 +33,7 @@ class DungeonPlanTest {
 
     @Test void hallIsRoundOnFloorTen() {
         assertEquals(DungeonPlan.Part.AIR, DungeonPlan.partAt(10, 0, 5, 0));
-        assertEquals(DungeonPlan.Part.NONE, DungeonPlan.partAt(10, 25, 5, 25), "a rectangle corner outside the circle is not part of the hall");
+        assertEquals(DungeonPlan.Part.NONE, DungeonPlan.partAt(10, -25, 5, 25), "a rectangle corner outside the circle is not part of the hall");
         assertEquals(DungeonPlan.Part.WALL, DungeonPlan.partAt(10, 0, 5, 25));
     }
 
