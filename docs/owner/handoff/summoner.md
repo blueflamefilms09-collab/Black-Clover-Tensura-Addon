@@ -166,3 +166,6 @@ The Summoner and Summoner of Beginnings now have the toggle button in the Tensur
 
 ## Chunk 10: the menu entry and the dying followers (owner test)
 The menu now lists only "Grimoire" (first and only entry), like the Shinso System. A test log showed a follower dying with "crazed to death": a damage type that is not ours (no such type in the mod's data), so it comes from Tensura. As a guard, a follower now ignores damage whose message id contains craz / insan / madness (`SummonerEcho.onFollowerHurt`). This is a guess from one log line: the true cause is not confirmed. If followers still die at once, send the new `latest.log` and the line of the death.
+
+## Chunk 11: a key for the grimoire
+Besides the "Grimoire" entry of the skill menu and the skill key, a dedicated key opens the book: default B (Controls > Multiverse of Anime > "Open the Summoner Grimoire"). It sends the existing OPEN request; the server checks the skill and answers with the book. Cost: one key poll per client tick, one packet per press (server limit one per 10 ticks).
