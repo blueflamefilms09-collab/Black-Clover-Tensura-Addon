@@ -503,6 +503,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerArts::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerPassives::onIncomingDamage);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onOutgoingDamage);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onFollowerHurt);   // followers shrug off the "crazed" damage seen in a test log
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onDeath);        // the Blank Card
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onWake);         // Astrel: sleep under the open sky   // party skills (pack file 6)
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerMoveRunner::onIncomingDamage);   // 6.76.0: tether and anchor   // 6.76.0: Shared Burden, Borrowed Wings, First Summoner

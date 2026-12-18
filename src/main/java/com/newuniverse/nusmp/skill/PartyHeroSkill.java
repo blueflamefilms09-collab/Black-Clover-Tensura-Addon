@@ -7,6 +7,12 @@ import com.newuniverse.nusmp.skill.PartyTable.Move;
 import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.core.Holder;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.ChatFormatting;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -56,6 +62,79 @@ public class PartyHeroSkill extends NUSkill {
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);
         SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040);
         grow(instance, p, 0.5 + 0.5 * def.tier());
+    }
+
+    // ------------------------------------------------------------------------------------------------------- the passives (the skill's toggle in the Tensura menu, like the Veldanava skills)
+    @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return def.passives().length > 0; }
+    @Override public boolean canTick(ManasSkillInstance instance, LivingEntity entity) { return true; }
+
+    @Override
+    public void onToggleOn(ManasSkillInstance instance, LivingEntity entity) {
+        if (!(entity instanceof ServerPlayer p)) return;
+        applyPassives(p, true);
+        StringBuilder names = new StringBuilder();
+        for (PartyTable.Passive q : def.passives()) names.append(names.length() == 0 ? "" : ", ").append(q.name());
+        p.displayClientMessage(Component.literal(def.name() + " passives on: " + names).withStyle(ChatFormatting.GOLD), true);
+    }
+
+    @Override
+    public void onToggleOff(ManasSkillInstance instance, LivingEntity entity) {
+        if (!(entity instanceof ServerPlayer p)) return;
+        applyPassives(p, false);
+        p.displayClientMessage(Component.literal(def.name() + " passives off").withStyle(ChatFormatting.GRAY), true);
+    }
+
+    @Override
+    public void onForgetSkill(ManasSkillInstance instance, LivingEntity entity) {
+        super.onForgetSkill(instance, entity);
+        if (entity instanceof ServerPlayer p) applyPassives(p, false);
+    }
+
+    /** Once a second while the skill is toggled on (and Hell Mode is on): the passives are refreshed, so the conditional ones (low health, in water) follow the player. Cost: at most 4 attribute checks and 4 effect refreshes per owner per second. */
+    @Override
+    public void onTick(ManasSkillInstance instance, LivingEntity entity) {
+        if (!(entity instanceof ServerPlayer p) || p.tickCount % 20 != 0 || !p.isAlive()) return;
+        applyPassives(p, instance.isToggled() && NUConfig.summonerHellMode());
+    }
+
+    private ResourceLocation modId(PartyTable.Passive q) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "party/" + def.id() + "/" + q.id()); }
+
+    private static Holder<Attribute> attr(String key) {
+        return switch (key) {
+            case "attack_damage" -> Attributes.ATTACK_DAMAGE; case "movement_speed" -> Attributes.MOVEMENT_SPEED; case "max_health" -> Attributes.MAX_HEALTH; case "armor" -> Attributes.ARMOR;
+            case "knockback_resistance" -> Attributes.KNOCKBACK_RESISTANCE; case "attack_speed" -> Attributes.ATTACK_SPEED; case "luck" -> Attributes.LUCK; default -> null;
+        };
+    }
+
+    private static Holder<MobEffect> effect(String key) {
+        return switch (key) {
+            case "regeneration" -> MobEffects.REGENERATION; case "fire_resistance" -> MobEffects.FIRE_RESISTANCE; case "night_vision" -> MobEffects.NIGHT_VISION; case "water_breathing" -> MobEffects.WATER_BREATHING;
+            case "jump_boost" -> MobEffects.JUMP; case "slow_falling" -> MobEffects.SLOW_FALLING; case "resistance" -> MobEffects.DAMAGE_RESISTANCE; default -> null;
+        };
+    }
+
+    private static boolean condition(String cond, ServerPlayer p) {
+        return switch (cond) { case "LOW_HP" -> p.getHealth() < p.getMaxHealth() * 0.35f; case "WATER" -> p.isInWaterOrBubble(); default -> true; };
+    }
+
+    /** Adds (on = true and the condition holds) or removes the skill's passives. Attribute modifiers are transient: they leave with the player's session and come back with the next tick. */
+    private void applyPassives(ServerPlayer p, boolean on) {
+        for (PartyTable.Passive q : def.passives()) {
+            boolean active = on && condition(q.cond(), p);
+            if (q.kind().equals("ATTR")) {
+                Holder<Attribute> h = attr(q.key()); if (h == null) continue;
+                AttributeInstance ai = p.getAttribute(h); if (ai == null) continue;
+                ResourceLocation id = modId(q);
+                if (active) {
+                    boolean flat = q.key().equals("armor") || q.key().equals("knockback_resistance") || q.key().equals("luck");
+                    AttributeModifier old = ai.getModifier(id);
+                    if (old == null || old.amount() != q.amount()) ai.addOrUpdateTransientModifier(new AttributeModifier(id, q.amount(), flat ? AttributeModifier.Operation.ADD_VALUE : AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
+                } else if (ai.getModifier(id) != null) ai.removeModifier(id);
+            } else if (active) {
+                Holder<MobEffect> h = effect(q.key()); if (h == null) continue;
+                p.addEffect(new MobEffectInstance(h, q.key().equals("night_vision") ? 260 : 60, (int) q.amount(), true, false, false));
+            }
+        }
     }
 
     // ------------------------------------------------------------------------------------------------------- the moves

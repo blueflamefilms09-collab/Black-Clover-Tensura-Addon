@@ -28,6 +28,20 @@ class PartyTableTest {
         }
     }
 
+    @Test void everySkillHasSeveralMovesAndPassivesThatGrowWithTheTier() {
+        for (Def d : PartyTable.ALL) {
+            if (d.tier() == 0) assertTrue(d.moves().length >= 2, d.id() + " an Extra has at least two moves");
+            assertEquals(Math.min(4, 2 + d.tier()), d.passives().length, d.id() + " passives");
+            for (PartyTable.Passive q : d.passives()) {
+                assertTrue(q.kind().equals("ATTR") || q.kind().equals("EFFECT"), q.id());
+                assertTrue(java.util.Set.of("ALWAYS", "LOW_HP", "WATER").contains(q.cond()), q.id());
+                if (q.kind().equals("ATTR")) assertTrue(q.amount() > 0 && q.amount() <= 8.0, d.id() + "." + q.id() + " amount");
+                else assertTrue(q.amount() >= 0 && q.amount() <= 2, d.id() + "." + q.id() + " level");
+            }
+        }
+        assertTrue(PartyTable.byId("sword_saint").passives()[0].amount() > PartyTable.byId("limit_break").passives()[0].amount());
+    }
+
     @Test void theChainsMatchThePack() {
         assertEquals("limit_break", PartyTable.ALL.get(0).id());
         assertNotNull(PartyTable.byId("heavenly_rider_emperor"));

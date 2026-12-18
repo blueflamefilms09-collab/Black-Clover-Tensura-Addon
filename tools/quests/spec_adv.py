@@ -688,7 +688,7 @@ SK_OP = {"shishou": "\"I am your sword, your teacher and your conscience. Do not
          "mangekyo_sharingan": "\"Only those who have lost what they loved may see this.\" - Itachi."}
 SK_PARENT = {"mangekyo_sharingan": "learn_sharingan", "kamui": "learn_mangekyo_sharingan"}
 _ids = _re.findall(r'SKILLS\.register\("([a-z0-9_]+)"', _SRC)
-_skip = {"sharingan", "mangekyo_sharingan", "kamui"} | {i for i, _t in _PARTY}   # the party skills get their own three advancements (followers tab) so the Skills tab stays short
+_skip = {"sharingan", "mangekyo_sharingan", "kamui", "mana_sense_gacha"} | {i for i, _t in _PARTY}   # the party skills get their own three advancements (followers tab) so the Skills tab stays short
 _plain = []
 for _id in _ids:
     if _id in _skip:

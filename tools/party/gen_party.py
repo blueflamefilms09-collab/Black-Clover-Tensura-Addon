@@ -100,12 +100,49 @@ hero("shia", "Shia", (255, 140, 90), "paw", [
 ])
 
 def jstr(s): return json.dumps(s)
+
+# ---- the passives (the toggle of the skill in the Tensura menu turns them all on or off, like the Veldanava skills): id, name, ATTR/EFFECT, key, amount, condition
+# ATTR amount: a fraction of the base value (attack_damage, movement_speed, max_health, attack_speed) or a flat number (armor, knockback_resistance, luck); EFFECT amount: the level.
+# An Extra holds the first two, a Unique the first three, an Ultimate all four; the numbers grow with the tier (x1, x1.5, x2).
+def P(i, n, t, k, a, c="ALWAYS"): return (i, n, t, k, a, c)
+PASS = {
+ "krena": [P("keen_edge", "Keen Edge", "ATTR", "attack_damage", 0.08), P("fleet_footed", "Fleet-Footed", "ATTR", "movement_speed", 0.06), P("phoenix_blood", "Phoenix Blood", "EFFECT", "regeneration", 0, "LOW_HP"), P("dragon_heart", "Dragon Heart", "ATTR", "max_health", 0.10)],
+ "dogora": [P("heavy_hands", "Heavy Hands", "ATTR", "attack_damage", 0.10), P("thick_hide", "Thick Hide", "ATTR", "armor", 2.0), P("berserker_blood", "Berserker's Blood", "ATTR", "attack_damage", 0.15, "LOW_HP"), P("fire_eater", "Fire Eater", "EFFECT", "fire_resistance", 0)],
+ "cecile": [P("spell_power", "Spell Power", "ATTR", "attack_damage", 0.08), P("star_sight", "Star Sight", "EFFECT", "night_vision", 0), P("feather_fall", "Feather Fall", "EFFECT", "slow_falling", 0), P("arcane_ward", "Arcane Ward", "EFFECT", "resistance", 0, "LOW_HP")],
+ "keel": [P("healing_hands", "Healing Hands", "EFFECT", "regeneration", 0), P("divine_skin", "Divine Skin", "ATTR", "max_health", 0.10), P("blessed_steps", "Blessed Steps", "ATTR", "movement_speed", 0.04), P("holy_ward", "Holy Ward", "EFFECT", "resistance", 0, "LOW_HP")],
+ "sophie": [P("spirit_friend", "Spirit Friend", "ATTR", "movement_speed", 0.05), P("natures_breath", "Nature's Breath", "EFFECT", "water_breathing", 0), P("forest_step", "Forest Step", "EFFECT", "jump_boost", 0), P("spring_blood", "Spring Blood", "EFFECT", "regeneration", 0)],
+ "formar": [P("eagle_eye", "Eagle Eye", "EFFECT", "night_vision", 0), P("steady_hand", "Steady Hand", "ATTR", "attack_speed", 0.08), P("light_feet", "Light Feet", "ATTR", "movement_speed", 0.06), P("hawks_focus", "Hawk's Focus", "ATTR", "luck", 1.0)],
+ "merle": [P("rock_skin", "Rock Skin", "ATTR", "armor", 3.0), P("golem_strength", "Golem Strength", "ATTR", "attack_damage", 0.08), P("steady_stance", "Steady Stance", "ATTR", "knockback_resistance", 0.4), P("mountain_heart", "Mountain Heart", "ATTR", "max_health", 0.10)],
+ "luke": [P("hungers_edge", "Hunger's Edge", "ATTR", "attack_damage", 0.10, "LOW_HP"), P("curse_skin", "Curse Skin", "ATTR", "armor", 2.0), P("dark_sight", "Dark Sight", "EFFECT", "night_vision", 0), P("shadow_step", "Shadow Step", "ATTR", "movement_speed", 0.05)],
+ "rosalina": [P("water_dancer", "Water Dancer", "EFFECT", "water_breathing", 0), P("swift_current", "Swift Current", "ATTR", "movement_speed", 0.08, "WATER"), P("lilting_voice", "Lilting Voice", "EFFECT", "regeneration", 0), P("sea_grace", "Sea Grace", "EFFECT", "jump_boost", 0)],
+ "igunomas": [P("water_born", "Water Born", "EFFECT", "water_breathing", 0), P("sea_strength", "Sea Strength", "ATTR", "attack_damage", 0.15, "WATER"), P("tide_speed", "Tide Speed", "ATTR", "movement_speed", 0.10, "WATER"), P("scaled_hide", "Scaled Hide", "ATTR", "armor", 2.0)],
+ "shia": [P("beast_claws", "Beast Claws", "ATTR", "attack_damage", 0.08), P("wild_legs", "Wild Legs", "ATTR", "movement_speed", 0.08), P("thick_fur", "Thick Fur", "ATTR", "armor", 2.0), P("beast_regen", "Beast Regen", "EFFECT", "regeneration", 0, "LOW_HP")],
+}
+# a second small move for each Extra (the Extras were a single press): from the hero's own kit
+EXTRA_MOVE = {
+ "limit_break": M("slash", "Slash", "STRIKE", 10, 4, 1, 4), "full_might": M("heavy_blow", "Heavy Blow", "STRIKE", 12, 4, 1, 6), "small_meteor": M("fire_bolt", "Fire Bolt", "STRIKE", 8, 30, 1, 3, "ignite=4"),
+ "drops_of_god": M("heal", "Heal", "HEAL", 0.25, 12, 1, 15, "one"), "great_spirit_manifestation": M("flame_spirit", "Flame Spirit", "AREA", 8, 5, 1, 10, "ignite=4"),
+ "arrow_of_light": M("far_sight", "Far Sight", "MARK", 0, 40, 1, 30, "glow=8"), "combine": M("rocket_arm", "Rocket Arm", "LINE", 10, 12, 1, 8), "hell_of_hunger": M("acid", "Acid", "STRIKE", 6, 16, 1, 6, "poison"),
+ "mermaid_songstress": M("cheer", "Cheer", "BUFF", 1.1, 0, 1, 40, "dur=15,team,free"), "overlords_fierce_slash": M("thrust", "Three-Step Thrust", "STRIKE", 6, 5, 3, 8),
+}
+TIER_SCALE = (1.0, 1.5, 2.0)
+_H2 = []
+for key, name, col, glyph, sk in H:
+    sk2 = []
+    for sid, disp, tier, cls, desc, moves in sk:
+        if sid in EXTRA_MOVE: moves = list(moves) + [EXTRA_MOVE[sid]]
+        ps = PASS[key][:2 + tier]
+        desc = desc + " Toggle it in the skill menu to switch on its passives: " + ", ".join(x[1] for x in ps) + "."
+        sk2.append((sid, disp, tier, cls, desc, moves))
+    _H2.append((key, name, col, glyph, sk2))
+H[:] = _H2
 # ---------------------------------------------------------------- PartyTable.java
 lines = []
 for key, name, col, glyph, sk in H:
     for sid, disp, tier, cls, desc, moves in sk:
         mv = ",\n            ".join("new Move(%s, %s, Kind.%s, %s, %s, %d, %d, %s)" % (jstr(m[0]), jstr(m[1]), m[2], float(m[3]), float(m[4]), m[5], m[6], jstr(m[7])) for m in moves)
-        lines.append('        new Def(%s, %s, %s, %d, %s, %s, %s,\n            new Move[]{\n            %s})' % (jstr(sid), jstr(disp), jstr(key), tier, jstr(cls) if cls else "null", jstr(desc), jstr(name), mv))
+        ps = ", ".join("new Passive(%s, %s, %s, %s, %s, %s)" % (jstr(x[0]), jstr(x[1]), jstr(x[2]), jstr(x[3]), float(x[4]) * (TIER_SCALE[tier] if x[3] not in ("luck",) else 1.0 + 0.5 * tier), jstr(x[5])) for x in PASS[key][:2 + tier])
+        lines.append('        new Def(%s, %s, %s, %d, %s, %s, %s,\n            new Move[]{\n            %s},\n            new Passive[]{%s})' % (jstr(sid), jstr(disp), jstr(key), tier, jstr(cls) if cls else "null", jstr(desc), jstr(name), mv, ps))
 java = '''package com.newuniverse.nusmp.skill;
 
 import java.util.ArrayList;
@@ -125,7 +162,9 @@ public final class PartyTable {
         public double num(String flag, double dflt) { for (String s : fx.split(",")) if (s.startsWith(flag + "=")) { try { return Double.parseDouble(s.substring(flag.length() + 1)); } catch (NumberFormatException e) { return dflt; } } return dflt; }
     }
     /** tier 0 extra, 1 unique, 2 ultimate; cls = ultimate class name (KING, LORD) or null. */
-    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves) {}
+    /** A passive under the skill's toggle: kind ATTR (an attribute: key, amount = a fraction of the base value, or a flat number for armor, knockback_resistance and luck) or EFFECT (a potion effect: key, amount = the level), when cond is ALWAYS, LOW_HP (health under 35 %) or WATER (in water). */
+    public record Passive(String id, String name, String kind, String key, double amount, String cond) {}
+    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves, Passive[] passives) {}
     public static final List<Def> ALL = List.of(
 ''' + ",\n".join(lines) + ''');
     public static Def byId(String id) { for (Def d : ALL) if (d.id().equals(id)) return d; return null; }
@@ -169,33 +208,10 @@ if extra:
     raw = body + ",\n" + ",\n".join("  %s: %s" % (json.dumps(k), json.dumps(v)) for k, v in extra) + "\n}\n"
 json.loads(raw); open(lp, "w").write(raw)
 
-# ---------------------------------------------------------------- icons (32px, rounded corners transparent, tier frame)
-def glyph_draw(d, g, c):
-    L = (255, 255, 255, 255); D = (20, 20, 30, 255)
-    if g == "sword": d.polygon([(15,5),(17,5),(17,19),(15,19)], fill=L); d.rectangle([11,19,21,21], fill=L); d.rectangle([15,21,17,26], fill=L)
-    elif g == "axe": d.rectangle([15,6,17,26], fill=L); d.polygon([(17,7),(24,10),(24,17),(17,15)], fill=L)
-    elif g == "star": d.polygon([(16,5),(19,13),(27,13),(21,18),(23,26),(16,21),(9,26),(11,18),(5,13),(13,13)], fill=L)
-    elif g == "cross": d.rectangle([14,6,18,26], fill=L); d.rectangle([8,12,24,16], fill=L)
-    elif g == "leaf": d.ellipse([9,7,23,25], fill=L); d.line([16,25,16,9], fill=c + (255,), width=1)
-    elif g == "bow": d.arc([6,6,26,26], 270, 90, fill=L, width=2); d.line([16,6,16,26], fill=L, width=1); d.polygon([(10,16),(20,15),(20,17)], fill=L)
-    elif g == "fist": d.rectangle([9,11,23,23], fill=L); d.rectangle([9,8,12,11], fill=L); d.rectangle([14,8,17,11], fill=L); d.rectangle([19,8,22,11], fill=L)
-    elif g == "skull": d.ellipse([8,6,24,22], fill=L); d.rectangle([12,20,20,26], fill=L); d.rectangle([11,12,14,16], fill=D); d.rectangle([18,12,21,16], fill=D)
-    elif g == "note": d.ellipse([8,19,16,26], fill=L); d.rectangle([15,7,17,23], fill=L); d.polygon([(17,7),(24,10),(24,13),(17,11)], fill=L)
-    elif g == "wave": d.arc([4,10,16,22], 180, 360, fill=L, width=3); d.arc([14,10,26,22], 180, 360, fill=L, width=3); d.arc([9,16,21,28], 0, 180, fill=L, width=3)
-    elif g == "paw": d.ellipse([10,15,22,26], fill=L); [d.ellipse([x,8,x+4,13], fill=L) for x in (7,12,17,22)]
-tex = os.path.join(RES, "assets/anime_multiverse/textures/skill")
-for key, name, col, glyph, sk in H:
-    for sid, disp, tier, cls, desc, moves in sk:
-        im = Image.new("RGBA", (32, 32), (0, 0, 0, 255)); d = ImageDraw.Draw(im)
-        for y in range(32):
-            f = 0.55 + 0.45 * (1 - y / 31.0); d.line([0, y, 31, y], fill=(int(col[0] * f), int(col[1] * f), int(col[2] * f), 255))
-        glyph_draw(d, glyph, col)
-        frame = [(40, 40, 50), (225, 190, 70), (255, 235, 140)][tier]
-        d.rectangle([0, 0, 31, 31], outline=frame + (255,)); d.rectangle([1, 1, 30, 30], outline=tuple(int(c * 0.6) for c in frame) + (255,))
-        if tier == 2:
-            for x, y in [(3,3),(28,3),(3,28),(28,28)]: d.point((x, y), fill=(255, 255, 255, 255))
-        for xy in [(0,0),(31,0),(0,31),(31,31)]: im.putpixel(xy, (0, 0, 0, 0))
-        im.save(os.path.join(tex, sid + ".png"))
+# ---------------------------------------------------------------- icons (tools/party/icons.py: one drawn emblem per hero, tier frame)
+import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import icons
+icons.make(H, os.path.join(RES, "assets/anime_multiverse/textures/skill"))
 
 # ---------------------------------------------------------------- shop rules: only extras are sold (the later forms are grown into), a skill with no earlier form is sold on its own
 rp = os.path.join(RES, "data/anime_multiverse/skill_shop/rules.json"); r = json.load(open(rp))

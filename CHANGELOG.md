@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.90.0: Summoner lane fixes (f643f022)
+
+- **NEW/FIXED:** Summoner menu lists only "Grimoire" first (d4da4efd); Grimoire toggle for the Summoner passives (a8c46e85); party skill toggles with their passives (99174e91); better party icons; crash fix for four empty glow masks (40d9b98d); guard so followers ignore the "crazed" damage seen in two test logs (f643f022).
+- **KEPT:** everything in 6.89.0. Merge kept main's version of the Echo rank clamp, Miren/Silver Tongue advancement files and `full_might` description.
+- **COST:** no new per-tick work.
+- **NOT DONE:** "crazed" death not reproduced; if followers still die, send latest.log of this jar. Nothing seen in a game.
+
 ## 6.89.0: Nameless island bosses (floors 9, 8, 2) + all 15 Dragon Ball character skills and CC Goku drops
 
 - **NEW (Nameless lane d30d69fd):** Legendary Skeleton (floor 9, 9,000 hp, mounted/foot/Unleash phases), Elder Spearer (floor 8, 8,000 hp), Ogre Zombie (floor 2), shared FloorBrain (threat targeting, gap-closers, feints), moves Death Gaze / Chain Snare / Body Slam, real Blender weapons `death_gaze` greatsword and `elders_spear` (engravings, Better Combat). Spawn: `/multiverse arc spawn legendary_skeleton|elder_zombie_spearer`. Roster doc: `docs/owner/nameless_island_roster.md`.

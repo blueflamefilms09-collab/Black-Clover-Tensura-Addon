@@ -53,7 +53,10 @@ public class SummonerSkill extends NUSkill {
 
     protected SummonerSkill(SkillType type, SkillText text, boolean ultimate) { super(type, text, ultimate); }
 
-    @Override public int getModes(ManasSkillInstance instance) { return NUConfig.summonerCanon() ? SummonerRules.MODES_CANON : NUConfig.summonerRework() ? SummonerRules.MODES : ultimate ? 5 : 3; }
+    private int baseModes() { return NUConfig.summonerCanon() ? SummonerRules.MODES_CANON : NUConfig.summonerRework() ? SummonerRules.MODES : ultimate ? 5 : 3; }
+    /** The last entry of the wheel is "Grimoire" (like the Shinso System's System mode): pressing it opens the grimoire. Appended, so every saved mode index keeps its meaning; gone when summonerScreen is not grimoire. */
+    private boolean isGrimoire(int mode) { return NUConfig.summonerGrimoire() && mode == 0; }   // like the Shinso System's "System": the first and only entry
+    @Override public int getModes(ManasSkillInstance instance) { return NUConfig.summonerGrimoire() ? 1 : baseModes(); }   // with the book on, the menu lists only "Grimoire"; every card is chosen inside the book
 
     private boolean listed(int mode) {
         if (NUConfig.summonerCanon()) return SummonerRules.listedCanon(mode, ultimate);
@@ -62,16 +65,18 @@ public class SummonerSkill extends NUSkill {
 
     @Override
     public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) {
+        if (NUConfig.summonerGrimoire()) return 0;
         int count = getModes(instance), m = mode;
         for (int i = 0; i < count; i++) {
             m = reverse ? (m + count - 1) % count : (m + 1) % count;
-            if (listed(m)) return m;
+            if (isGrimoire(m) || (!NUConfig.summonerGrimoire() && listed(m))) return m;   // with the grimoire on, the wheel holds only the book: the cards are picked inside it, like in the anime
         }
         return mode;
     }
 
     @Override
     public String getModeId(ManasSkillInstance instance, int mode) {
+        if (isGrimoire(mode)) return "summoner.grimoire";
         return "summoner." + switch (mode) {
             case BEAST -> "beast";
             case STONE -> "stone";
@@ -93,6 +98,7 @@ public class SummonerSkill extends NUSkill {
 
     @Override
     public Component getModeName(ManasSkillInstance instance, int mode) {
+        if (isGrimoire(mode)) return SkillMsg.mode("summoner.grimoire", "Grimoire");
         return switch (mode) {
             case BEAST -> SkillMsg.mode("summoner.beast", "Beast Card");
             case STONE -> SkillMsg.mode("summoner.stone", "Stone Card");
@@ -115,6 +121,7 @@ public class SummonerSkill extends NUSkill {
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
         if (!(entity instanceof ServerPlayer player) || !player.isAlive()) return;
+        if (NUConfig.summonerGrimoire()) { GrimoireServer.open(player); return; }   // any press opens the book (a mode saved from before, a card mode, sneak): the card is chosen and summoned inside it; the command /multiverse summoner menu does the same
         boolean canon = NUConfig.summonerCanon();
         if (mode >= BIRD || (canon && mode == STONE)) {
             if (!NUConfig.summonerRework() || (mode >= SummonerRules.INSECT && !canon) || (mode == SummonerRules.ANGEL && !ultimate)) {
@@ -168,6 +175,11 @@ public class SummonerSkill extends NUSkill {
         if (!now && mode == BIRD) HawkEyeSkill.clearSight(player);
         if (now) Summons.perform(player, mode == BIRD ? com.newuniverse.nusmp.skill.rules.SummonSpecies.TSUBAME : com.newuniverse.nusmp.skill.rules.SummonSpecies.SOLARIN, tier(instance, player));   // 4.106.0: Tsubame (Bird) / Solarin (Grass) appear when the pulse turns on
     }
+
+    /** The skill's toggle button in the Tensura menu switches every passive the player has unlocked (file 4) on or off, like the Veldanava skills' master toggle. */
+    @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return NUConfig.summonerRealFighters(); }
+    @Override public void onToggleOn(ManasSkillInstance instance, LivingEntity entity) { if (entity instanceof ServerPlayer p) SummonerPassives.setMaster(p, true); }
+    @Override public void onToggleOff(ManasSkillInstance instance, LivingEntity entity) { if (entity instanceof ServerPlayer p) SummonerPassives.setMaster(p, false); }
 
     @Override
     public boolean canTick(ManasSkillInstance instance, LivingEntity entity) {
