@@ -1,6 +1,7 @@
 """Party skill icons: one hand-built emblem per hero (drawn large and shaded, then reduced to 32 px), a background in the hero's colour and a frame that shows the tier
 (Extra: steel, Unique: gold with corner studs, Ultimate: gold double frame, rays and a crown). Used by gen_party.py."""
-import math, os
+import math, os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image, ImageDraw, ImageFilter
 
 S = 256   # drawing size; reduced to 32
@@ -79,7 +80,10 @@ GOLD, GOLD_D = (255, 214, 90, 255), (178, 128, 30, 255)
 def comp(name, col):
     """One drawable part on its own 256 canvas. Hero emblems reuse emblem(); the rest are drawn here."""
     im = Image.new("RGBA", (S, S), (0, 0, 0, 0)); d = ImageDraw.Draw(im); W = (255, 255, 255, 255); K = (25, 20, 35, 255)
-    if name in ("krena", "dogora", "cecile", "keel", "sophie", "formar", "merle", "luke", "rosalina", "igunomas", "shia"): emblem(d, name, col); return im
+    if name in ("krena", "dogora", "cecile", "keel", "sophie", "formar", "merle", "luke", "rosalina", "igunomas", "shia"):
+        import pixel_emblems; return pixel_emblems.draw(name).resize((S, S), Image.NEAREST)     # drawn pixel by pixel at 32 px, then blown up crisp so the reduction gives the same pixels back
+    if name in ("ghost", "slash"):
+        import pixel_emblems; return pixel_emblems.draw(name).resize((S, S), Image.NEAREST)
     if name == "burst":
         for a in range(0, 360, 20):
             r = math.radians(a); R = 124 if a % 40 == 0 else 86
@@ -145,7 +149,7 @@ def comp(name, col):
 # skill -> parts (back to front): (component, cx, cy, size) on the 256 canvas, size = the part's width as a share of the canvas
 PLAN = {
  "limit_break": [("burst", 128, 128, 1.0), ("krena", 128, 134, 0.9)], "sword_saint": [("halo", 128, 120, 0.92), ("krena", 128, 130, 0.92)],
- "heavenly_rider_emperor": [("wings", 128, 120, 1.0), ("dragon", 128, 100, 0.8), ("krena", 150, 160, 0.6)],
+ "heavenly_rider_emperor": [("wings", 128, 120, 1.0), ("halo", 128, 128, 0.8), ("krena", 128, 132, 0.98), ("crown", 128, 30, 0.26)],
  "full_might": [("burst", 128, 128, 1.0), ("dogora", 128, 132, 0.9)], "berserk_axe": [("flame", 120, 136, 0.9), ("dogora", 132, 126, 0.92)],
  "annihilation_emperor": [("burst", 128, 128, 1.0), ("flame", 128, 150, 0.9), ("dogora", 128, 120, 0.88), ("crown", 128, 46, 0.34)],
  "small_meteor": [("cecile", 128, 128, 1.0)], "great_mage": [("elements", 128, 128, 0.78), ("cecile", 128, 128, 0.58)],
@@ -153,17 +157,17 @@ PLAN = {
  "drops_of_god": [("keel", 128, 128, 1.0)], "saint": [("shield", 128, 132, 0.92), ("keel", 128, 126, 0.66)],
  "holy_emperor": [("wings", 128, 120, 1.0), ("keel", 128, 132, 0.78), ("halo", 128, 68, 0.36)],
  "great_spirit_manifestation": [("ghost", 128, 128, 0.9)], "spirit_caller": [("ghost", 170, 140, 0.56), ("sophie", 100, 134, 0.7)],
- "spirit_master": [("halo", 128, 128, 0.98), ("ghost", 128, 134, 0.7), ("elements", 128, 128, 0.98)],
+ "spirit_master": [("halo", 128, 128, 0.98), ("elements", 128, 128, 0.9), ("ghost", 128, 132, 0.62)],
  "arrow_of_light": [("beam", 128, 128, 1.0), ("formar", 128, 128, 0.96)], "eagle_bow": [("eagle", 128, 90, 0.7), ("formar", 128, 150, 0.8)],
- "bow_emperor": [("burst", 128, 128, 1.0), ("formar", 128, 136, 0.96), ("crown", 128, 40, 0.3)],
+ "bow_emperor": [("halo", 128, 128, 0.96), ("formar", 128, 130, 0.96)],
  "combine": [("chain", 128, 190, 1.0), ("merle", 128, 120, 0.82)], "golem_pilot": [("shield", 128, 130, 0.9), ("merle", 128, 126, 0.66)],
  "magic_rock_emperor": [("mountain", 128, 190, 1.0), ("beam", 128, 140, 1.0), ("merle", 128, 112, 0.7)],
  "hell_of_hunger": [("swirl", 128, 128, 1.0), ("luke", 128, 128, 0.7)], "curse_spirit_user": [("seal", 100, 128, 0.68), ("luke", 150, 132, 0.62)],
  "onmyoji": [("yinyang", 128, 128, 0.98), ("luke", 128, 128, 0.62), ("crown", 128, 32, 0.28)],
  "mermaid_songstress": [("wave", 128, 150, 1.0), ("rosalina", 128, 110, 0.78)], "song_princess": [("wave", 128, 160, 0.9), ("rosalina", 128, 116, 0.74), ("crown", 128, 36, 0.3)],
  "song_emperor": [("wings", 128, 120, 1.0), ("rosalina", 128, 130, 0.78), ("halo", 128, 124, 0.7)],
- "overlords_fierce_slash": [("wave", 128, 170, 0.9), ("slash", 128, 120, 1.0)], "fish_world_king": [("fish", 128, 190, 0.5), ("igunomas", 128, 118, 0.84), ("crown", 128, 34, 0.3)],
- "beast_god_fist": [("burst", 128, 128, 1.0), ("shia", 128, 130, 0.92), ("merle", 128, 136, 0.34)],
+ "overlords_fierce_slash": [("wave", 128, 170, 0.9), ("slash", 128, 120, 1.0)], "fish_world_king": [("igunomas", 128, 126, 1.0)],
+ "beast_god_fist": [("burst", 128, 128, 1.0), ("shia", 128, 132, 1.0)],
 }
 
 def _sprite(plan, col, scale=1.0):
@@ -177,7 +181,7 @@ def _sprite(plan, col, scale=1.0):
         part = part.resize((max(1, round(part.width * k)), max(1, round(part.height * k))), Image.LANCZOS)
         big.alpha_composite(part, (round(cx - part.width / 2), round(cy - part.height / 2)))
     n = max(8, round(32 * scale)); small = big.resize((n, n), Image.BOX)
-    rgb = ImageOps.posterize(small.convert("RGB"), 4); a = small.getchannel("A").point(lambda v: 255 if v > 100 else 0)
+    rgb = small.convert("RGB"); a = small.getchannel("A").point(lambda v: 255 if v > 100 else 0)
     spr = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); off = (32 - n) // 2
     layer = Image.new("RGBA", (n, n)); layer.paste(rgb, (0, 0)); layer.putalpha(a); spr.alpha_composite(layer, (off, off))
     px = spr.load(); out = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); op = out.load(); k = shade(col, 0.18)
