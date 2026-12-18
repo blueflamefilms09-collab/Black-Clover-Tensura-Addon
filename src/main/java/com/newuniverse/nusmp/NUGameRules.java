@@ -20,7 +20,7 @@ public final class NUGameRules {
 
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
             FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE;
-    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT;
+    public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
     public static void init() {
@@ -42,6 +42,7 @@ public final class NUGameRules {
         DEVIL_SEVER_ON_KILL = GameRules.register("devilSeverOnKill", c, GameRules.BooleanValue.create(true));                  // devil contracts phase 2: killing a fellow holder of the same shared devil severs that contract for good
         DRAGON_BALL_RANK_WISH = GameRules.register("nusmpDragonBallRankWish", c, GameRules.BooleanValue.create(true));   // 5.42.0: false = no Dragon Ball wish touches a Magic Knight rank (the road to the Wizard King)
         DRAGON_BALLS = GameRules.register("nusmpDragonBalls", c, GameRules.BooleanValue.create(true));   // 5.42.1: false = every Dragon Ball system is off (no summoning, no wishes, no scatter)
+        GOKU_SKILL_DROP_PERCENT = GameRules.register("nusmpGokuSkillDropPercent", c, GameRules.IntegerValue.create(12));   // CC Goku: percent chance, once per player per kill, that one Dragon Ball character skill is learned (0 = never, 100 = always)
         DENSITY_OVERRIDE = GameRules.register("nusmpDensityOverride", c, GameRules.IntegerValue.create(0));          // 6.42.0: 0 = mana density follows the place; 1-6 = every system that asks for a density gets this one (testing, servers)
         PVP_HIT_CAP_PERCENT = GameRules.register("nusmpPvpHitCapPercent", c, GameRules.IntegerValue.create(PVP_CAP_DEFAULT));
         SPELL_DAMAGE_PERCENT = GameRules.register("nusmpSpellDamagePercent", c, GameRules.IntegerValue.create(DAMAGE_DEFAULT));

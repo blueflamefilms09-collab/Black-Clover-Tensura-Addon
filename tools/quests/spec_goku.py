@@ -29,3 +29,27 @@ def build(S):
         "minecraft:heart_of_the_sea", ev("goku.cc.bomb_broken", 1, "final"), frame="challenge", xp=200)
     add(DB + "beat_cc_goku", DB + "mastered", "I'll See You Next Time, When I'm Stronger", "\"Heh... that was a great fight. Thanks.\" - Goku. Beat Goku.",
         "minecraft:totem_of_undying", boss_kill("goku_boss"), frame="challenge", xp=300)
+
+
+    # chunk 2: the 15 character skills taught by the fight (db.skill event, arg = the skill id)
+    QUOTE = {
+        "db_goku": ("Wukong's Spirit", "\"I'm Son Goku, and I'm a Saiyan raised on Earth!\" - Goku.", "minecraft:golden_apple"),
+        "db_vegeta": ("Prince of All Saiyans", "\"I am Vegeta, Prince of all Saiyans!\" - Vegeta.", "minecraft:lapis_lazuli"),
+        "db_gohan": ("The Hidden Beast", "\"I'll show you what a real Saiyan is!\" - Gohan.", "minecraft:book"),
+        "db_piccolo": ("Namekian Tactician", "\"Gohan... I'll protect you.\" - Piccolo.", "minecraft:emerald"),
+        "db_krillin": ("Earth's Strongest", "\"Destructo Disc!\" - Krillin.", "minecraft:clock"),
+        "db_android18": ("Infinite Energy", "\"I'm Android 18. Don't bother asking my name twice.\" - Android 18.", "minecraft:iron_ingot"),
+        "db_android17": ("Park Ranger", "\"I just want to live in peace with the animals.\" - Android 17.", "minecraft:oak_sapling"),
+        "db_goten": ("Little Brother", "\"Fusion... Ha!\" - Goten.", "minecraft:bread"),
+        "db_trunks": ("Capsule Corp Heir", "\"Sorry, but you picked the wrong Saiyan.\" - Trunks.", "minecraft:amethyst_shard"),
+        "db_tien": ("Three Eyes", "\"Tri-Beam!\" - Tien Shinhan.", "minecraft:ender_eye"),
+        "db_yamcha": ("Desert Wolf", "\"Wolf Fang Fist!\" - Yamcha.", "minecraft:bone"),
+        "db_chiaotzu": ("Psychic Emperor", "\"Goodbye, Tien!\" - Chiaotzu.", "minecraft:feather"),
+        "db_roshi": ("Turtle Hermit", "\"Kame... Hame... HA!\" - Master Roshi.", "minecraft:turtle_helmet"),
+        "db_future_trunks": ("Hope of the Future", "\"I've come from the future to save it.\" - Future Trunks.", "minecraft:clock"),
+        "db_bulma": ("Genius Inventor", "\"I'm Bulma, the beautiful genius!\" - Bulma.", "minecraft:redstone"),
+    }
+    add(DB + "taught", DB + "beat_cc_goku", "A Student of the Z-Fighters", "\"Not bad. Here, let me show you something.\" - Goku. Learn any Dragon Ball character skill from the fight with Goku.",
+        "minecraft:enchanted_book", ev("db.skill", 1), frame="goal", xp=100)
+    for sid, (title, quote, icon) in QUOTE.items():
+        add(DB + "taught_" + sid[3:], DB + "taught", title, quote + " Learn this character's skill.", icon, ev("db.skill", 1, sid), xp=40)

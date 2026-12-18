@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dragonball/taught",
+  "display": {
+    "icon": {
+      "id": "minecraft:clock"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dragonball.taught_future_trunks.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dragonball.taught_future_trunks.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_db_skill_db_future_trunks": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "db.skill",
+        "arg": "db_future_trunks"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_db_skill_db_future_trunks"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}
