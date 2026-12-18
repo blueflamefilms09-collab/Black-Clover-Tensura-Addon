@@ -55,6 +55,16 @@ public final class SummonerEcho {
         }
     }
 
+    /**
+     * Your own log showed a follower ("Hayate · Beast H") die with the message "crazed to death" within seconds: a damage type of another mod (Tensura's), not one of ours. A follower is a card creature the
+     * Summoner controls, so it takes no damage of that kind: the blow is cancelled before it lands (server side, one string check per hit on a follower, nothing for anyone else).
+     */
+    public static void onFollowerHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof com.newuniverse.nusmp.skill.summon.SummonBeast) || e.getEntity().level().isClientSide) return;
+        String id = e.getSource().getMsgId();
+        if (id != null && (id.contains("craz") || id.contains("insan") || id.contains("madness"))) e.setCanceled(true);
+    }
+
     // ---------------------------------------------------------------- the card in hand
     /** Right-click with a Blank Card. Returns true when the card was used up. */
     public static boolean use(ServerPlayer p) {
