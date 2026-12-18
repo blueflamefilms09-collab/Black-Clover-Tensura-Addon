@@ -44,6 +44,8 @@ public class LichBossEntity extends Monster {
     private final List<UUID> minions = new ArrayList<>();
     private int ward = WARD_MAX, idle, stagger;
     private boolean wardGone;
+    /** The old Dungeon Master is retired (owner, replaced by Nameless): any one that is ever created removes itself on its first server tick. */
+    public static final boolean INERT = true;
     private int collapse = -1;
 
     public LichBossEntity(EntityType<? extends LichBossEntity> type, Level level) {
@@ -95,6 +97,7 @@ public class LichBossEntity extends Monster {
     @Override
     protected void customServerAiStep() {
         super.customServerAiStep();
+        if (INERT) { discard(); return; }                       // 6.88: the Dungeon Master is replaced by Nameless, King of the Dead (arc/nameless); the type stays registered so ids never break, but it never acts
         if (!(level() instanceof ServerLevel sl)) return;
         bar.setProgress(Math.max(0f, getHealth() / getMaxHealth()));
         if (!wardGone) {

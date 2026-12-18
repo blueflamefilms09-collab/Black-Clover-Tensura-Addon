@@ -67,7 +67,7 @@ most 4064, `min_y + height` at most 2032, `logical_height` at most `height`, `co
 | Dimension id | min_y / height / logical | skylight / ceiling | effects | Map profile | Verdict |
 |---|---|---|---|---|---|
 | anime_multiverse:mega_dungeon (Mega-Dungeon floors) | 0 / 128 / 128 | no / yes | anime_multiverse:living_dungeon | roofed, Nether-like (cave layer) | valid, unchanged |
-| anime_multiverse:linked_worlds (Portal to the Linked Worlds: floating dungeon island, 6.8.0) | 0 / 256 / 256 | yes / no | minecraft:overworld | open sky, fixed twilight, plain top-down surface | valid, new |
+| anime_multiverse:linked_worlds (REMOVED 6.88: the Portal now leads to Nameless's island in arc_arena) | - | - | - | - | removed |
 | anime_multiverse:sanctuary (Floor 0 Hub) | -64 / 384 / 384 | yes / no | minecraft:overworld | surface | valid, unchanged |
 | anime_multiverse:labyrinth (the Spire's sky, old worlds) | 0 / 320 / 320 | yes / no | anime_multiverse:labyrinth | surface | valid, unchanged |
 | anime_multiverse:living_dungeon (removed dungeon, old worlds) | -64 / 192 / 192 | no / yes | anime_multiverse:living_dungeon | roofed | valid, unchanged |
