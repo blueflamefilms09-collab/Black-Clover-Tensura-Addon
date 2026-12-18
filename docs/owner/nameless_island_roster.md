@@ -62,3 +62,10 @@ See the reply: a shared Souls-style upgrade for the four bosses (combo chains wi
 - Legendary Skeleton, Elder Spearer: each qualifying fighter (max 16) rolls once at 5% for the boss's own weapon (Death Gaze / Elder's Spear), engraved. The Ogre has no weapon drop yet.
 - Advancements (Bosses tab, in-character quotes): The Necromancer's Favour (Jean carries you up), The Knight Who Would Not Lie Down, The Elder's Chains, Horn and Hunger; King of the Dead and the Sceptre were already there.
 - Cost: one roll per fighter per death, no ticking work.
+
+## How to test in game (admin, permission 2)
+- `/multiverse nameless_boss floor knight|spearer|ogre` spawns a floor boss where you stand.
+- `/multiverse nameless_boss spawn` spawns Nameless; `status`, `breaklock`, `clear`.
+- `/multiverse nameless_boss jean reset|finish|island|progress <player>`: skip or inspect Jean's quest, or go straight to the island.
+- `/multiverse nameless_boss grantpick|sceptre|menu|picks <player>`: rewards.
+- Normal route: find Jean du Vix, take his favour, kill undead mobs, sneak-right-click Jean.
