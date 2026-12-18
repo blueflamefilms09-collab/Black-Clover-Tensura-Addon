@@ -36,6 +36,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.floor8.spearer", NamelessSelfTests::spearer);
         SelfTests.register("nameless.floor2.ogre", NamelessSelfTests::ogre);
         SelfTests.register("nameless.floors.elites", NamelessSelfTests::elites);
+        SelfTests.register("nameless.dungeon.plan", NamelessSelfTests::dungeonPlan);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -367,6 +368,23 @@ public final class NamelessSelfTests {
         }
         if (fired != EliteMath.SPECS.size() * 2 && bad.isEmpty()) bad.add("fired " + fired + " of " + EliteMath.SPECS.size() * 2);
         return result(bad, "all " + EliteMath.SPECS.size() + " floor elites stand and both of their moves fire with their telegraphs");
+    }
+
+    private static SelfTests.Result dungeonPlan(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        for (int f = 1; f <= DungeonPlan.floors(); f++) {
+            String occ = DungeonPlan.occupant(f);
+            if (occ == null || com.newuniverse.nusmp.arc.ArcRoster.byId(occ) == null) bad.add("floor " + f + ": occupant " + occ + " is not in the roster");
+            long n = DungeonPlan.cellCount(f);
+            if (n < 1000 || n > 200_000) bad.add("floor " + f + ": " + n + " blocks");
+            int[] c = DungeonPlan.centre(f, DungeonPlan.occupantRoom(f));
+            if (c == null || DungeonPlan.partAt(f, c[0], 0, c[1]) != DungeonPlan.Part.AIR) bad.add("floor " + f + ": the occupant's room has no air at its centre");
+            for (String role : new String[]{"floor", "wall", "ceiling", "accent"}) {
+                var id = net.minecraft.resources.ResourceLocation.parse(DungeonBuilder.blockId(DungeonPlan.theme(f), role));
+                if (!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id)) bad.add("floor " + f + ": block " + id + " does not exist");
+            }
+        }
+        return result(bad, "all " + DungeonPlan.floors() + " floors have a plan, an occupant in the roster and real blocks");
     }
 
     private static SelfTests.Result ogre(MinecraftServer server) {

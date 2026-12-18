@@ -1,0 +1,121 @@
+package com.newuniverse.nusmp.arc.nameless;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.neoforge.event.tick.ServerTickEvent;
+
+import java.util.ArrayDeque;
+import java.util.Deque;
+
+/**
+ * Why: places one floor of the Floating Island dungeon in the world, slowly, from {@link DungeonPlan}: an admin builds a floor at a point ({@code /multiverse nameless_boss dungeon build}) and the
+ * walls, slab, ceiling and door openings appear over a few seconds, themed per floor, with the safe lantern in the safe rooms and the furnace and memory cell on floor 10. Bounds: at most
+ * {@link #PER_TICK} blocks a tick, one job per level at a time, at most {@link #MAX_QUEUE} jobs waiting server wide, the floor must be within loaded chunks, nothing is placed outside the floor's own
+ * box, and a job is dropped when its level unloads. Server only (no client class); no entity is spawned here.
+ */
+public final class DungeonBuilder {
+    private DungeonBuilder() {}
+
+    public static final int PER_TICK = 3000, MAX_QUEUE = 4;
+
+    private static final class Job {
+        final ServerLevel level;
+        final int floor;
+        final BlockPos origin;
+        final int[] bb;
+        int x, z, dy;
+        long placed;
+        final int h;
+        Job(ServerLevel level, int floor, BlockPos origin) {
+            this.level = level; this.floor = floor; this.origin = origin;
+            this.bb = DungeonPlan.bounds(floor); this.h = DungeonPlan.height(floor);
+            this.x = bb[0]; this.z = bb[1]; this.dy = -1;
+        }
+    }
+
+    private static final Deque<Job> QUEUE = new ArrayDeque<>();
+
+    /** Queues a floor build; returns a refusal text or null when queued. */
+    public static String start(ServerLevel level, int floor, BlockPos origin) {
+        if (floor < 1 || floor > DungeonPlan.floors()) return "There is no floor " + floor + " (1 to " + DungeonPlan.floors() + ").";
+        if (QUEUE.size() >= MAX_QUEUE) return "Too many floors are waiting to be built.";
+        for (Job j : QUEUE) if (j.level == level) return "A floor is already being built in this world; wait for it to finish.";
+        int[] bb = DungeonPlan.bounds(floor);
+        int y1 = origin.getY() + DungeonPlan.height(floor) + 1;
+        if (origin.getY() < level.getMinBuildHeight() + 2 || y1 >= level.getMaxBuildHeight()) return "That height does not fit the floor.";
+        for (int x = bb[0]; x <= bb[2] + 15; x += 16) for (int z = bb[1]; z <= bb[3] + 15; z += 16) {
+            int ax = origin.getX() + Math.min(x, bb[2]), az = origin.getZ() + Math.min(z, bb[3]);
+            if (!level.hasChunk(ax >> 4, az >> 4)) return "Part of the floor is in an unloaded area; stand nearer the middle of loaded ground.";
+        }
+        QUEUE.add(new Job(level, floor, origin));
+        return null;
+    }
+
+    public static int pending() { return QUEUE.size(); }
+
+    static void onTick(ServerTickEvent.Post e) {
+        Job j = QUEUE.peek();
+        if (j == null) return;
+        if (j.level.getServer() == null || !j.level.getServer().isRunning()) { QUEUE.clear(); return; }
+        int budget = PER_TICK;
+        DungeonLayoutData.Floor f = DungeonPlan.floor(j.floor);
+        while (budget > 0 && j.x <= j.bb[2]) {
+            DungeonPlan.Part p = DungeonPlan.partAt(j.floor, j.x, j.dy, j.z);
+            if (p != DungeonPlan.Part.NONE) {
+                j.level.setBlock(j.origin.offset(j.x, j.dy, j.z), stateFor(f.theme(), p, j.x, j.z, j.dy), 2);
+                j.placed++;
+                budget--;
+            }
+            if (++j.dy > j.h) { j.dy = -1; if (++j.z > j.bb[3]) { j.z = j.bb[1]; j.x++; } }
+        }
+        if (j.x > j.bb[2]) { QUEUE.poll(); finish(j); }
+    }
+
+    private static void finish(Job j) {
+        String safe = DungeonPlan.safeRoom(j.floor);
+        if (safe != null) {
+            int[] c = DungeonPlan.centre(j.floor, safe);
+            if (c != null) {
+                BlockPos at = j.origin.offset(c[0], DungeonPlan.height(j.floor) - 1, c[1]);
+                j.level.setBlock(at, Blocks.CHAIN.defaultBlockState(), 2);
+                j.level.setBlock(at.below(), Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2);
+            }
+        }
+        if (j.floor == 10) {
+            int[] f = DungeonPlan.centre(10, "furnace"), m = DungeonPlan.centre(10, "memory_cell");
+            if (f != null) j.level.setBlock(j.origin.offset(f[0], 0, f[1]), Blocks.BLAST_FURNACE.defaultBlockState(), 2);       // the Grudge Furnace (its cores come later)
+            if (m != null) j.level.setBlock(j.origin.offset(m[0], 0, m[1]), Blocks.RESPAWN_ANCHOR.defaultBlockState(), 2);       // the Memory Cell's anchor
+        }
+    }
+
+    static BlockState stateFor(String theme, DungeonPlan.Part p, int x, int z, int dy) {
+        return switch (p) {
+            case AIR, DOOR -> Blocks.AIR.defaultBlockState();
+            case FLOOR -> block(theme, "floor").defaultBlockState();
+            case CEILING -> block(theme, "ceiling").defaultBlockState();
+            default -> block(theme, ((x + z + dy) & 7) == 0 ? "accent" : "wall").defaultBlockState();
+        };
+    }
+
+    /** The vanilla block ids per theme and role (all exist in 1.21.1; an unknown id falls back to stone bricks). */
+    static String blockId(String theme, String role) {
+        return switch (theme) {
+            case "blue_ashlar" -> switch (role) { case "floor" -> "minecraft:polished_deepslate"; case "ceiling" -> "minecraft:deepslate_tiles"; case "accent" -> "minecraft:lapis_block"; default -> "minecraft:deepslate_bricks"; };
+            case "blue_ashlar_gold" -> switch (role) { case "floor" -> "minecraft:polished_deepslate"; case "ceiling" -> "minecraft:deepslate_tiles"; case "accent" -> "minecraft:gold_block"; default -> "minecraft:cracked_deepslate_bricks"; };
+            case "rooted_chains" -> switch (role) { case "floor" -> "minecraft:mud_bricks"; case "ceiling" -> "minecraft:packed_mud"; case "accent" -> "minecraft:chain"; default -> "minecraft:mud_bricks"; };
+            case "grudge_cavern" -> switch (role) { case "floor" -> "minecraft:blackstone"; case "ceiling" -> "minecraft:blackstone"; case "accent" -> "minecraft:crying_obsidian"; default -> "minecraft:polished_blackstone_bricks"; };
+            case "circuit_hall" -> switch (role) { case "floor" -> "minecraft:cobblestone"; case "ceiling" -> "minecraft:polished_blackstone"; case "accent" -> "minecraft:red_nether_bricks"; default -> "minecraft:polished_blackstone_bricks"; };
+            default -> "minecraft:stone_bricks";
+        };
+    }
+
+    private static Block block(String theme, String role) {
+        Block b = BuiltInRegistries.BLOCK.get(ResourceLocation.parse(blockId(theme, role)));
+        return b == Blocks.AIR ? Blocks.STONE_BRICKS : b;
+    }
+}

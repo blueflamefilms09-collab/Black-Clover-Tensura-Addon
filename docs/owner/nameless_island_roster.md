@@ -81,3 +81,10 @@ One elite per floor, two telegraphed moves each, Souls rules (lane/cone/ring sho
 | 6 | Orthros Zombie (`orthros_zombie`) | 7,000 | Twin Maul (leap + ring) | Hollow Howl (ring, weakness) |
 | 7 | Chimera Skeleton (`chimera_skeleton`) | 8,000 | Gore Charge (lane) | Chimera Breath (cone, wither) |
 Skins are recolours of the floor-boss skins (honest placeholder; hand-painted ones come later). Worst case per move: 1 foe query (12 victims), 1 dash, no spawns.
+
+## The floors themselves (added: structure builder)
+`dungeon_layout.json` (the pack's original room plan) is turned into `DungeonLayoutData.java` by `tools/nameless_dungeon/gen_layout.py`. `DungeonPlan` (pure) answers what block-kind belongs at any cell; `DungeonBuilder` places it, themed per floor (blue ashlar = deepslate + lapis, blue ashlar gold = + gold, rooted chains = mud, grudge cavern = blackstone, circuit hall = polished blackstone + red nether brick), 3,000 blocks a tick, one job per world, 4 queued server-wide, only on loaded ground.
+- Admin: `/multiverse nameless_boss dungeon build <1-10>` (centre where you stand), `dungeon populate <1-10>` (puts that floor's elite/boss where you stand), `dungeon status`.
+- Safe rooms: a hanging soul lantern in the store room of floors 2, 4, 6, 8 and the camp of floor 9 (decoration only for now: it does NOT yet keep undead out).
+- Floor 10: round hall radius 26, the Grudge Furnace (a blast furnace for now) and the Memory Cell (a respawn anchor for now).
+- NOT done: stairs between floors, traps (falling floor, poison mist, chain bridge, teleport trap), the monster-room waves and magic circles, real furnace cores, the skull-lantern undead repel, and an automatic full build of all ten floors inside the arena dimension (floors are built one at a time by an admin).
