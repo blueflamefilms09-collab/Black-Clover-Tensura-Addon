@@ -540,6 +540,7 @@ public final class PactService {
     public static void onKill(ServerPlayer killer, net.minecraft.world.entity.LivingEntity dead) {
         MinecraftServer server = killer.getServer();
         if (server == null || !PactConfig.enabled()) return;
+        com.newuniverse.nusmp.skill.PactFight.onKill(killer, dead);
         PactStore st = PactStore.get(server);
         String type = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(dead.getType()).toString();
         for (UUID id : new ArrayList<>(st.active)) {
