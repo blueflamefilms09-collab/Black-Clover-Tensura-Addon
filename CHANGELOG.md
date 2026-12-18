@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.88.0: Dungeon Master and Linked Worlds removed (owner's request); Goku chunk 1; Silver Tongue voice lines
+
+- **REMOVED (owner asked):** the old Dungeon Master skeleton Lich spawn and the `anime_multiverse:linked_worlds` dimension (dimension + dimension_type json, `LinkedIsland`, `LinkedData`). Players saved there land in the overworld.
+- **REPLACED:** the Linked Portal block and `/multiverse linked enter|leave` now carry the player to Nameless's floating island (block renamed "Portal to the Floating Island"); the Skill Taker break now breaks Nameless's lock.
+- **KEPT (inert, save compat):** entity id `dungeon_lich` / `LichBossEntity` (discards itself), `LinkedMobs`, `LinkedEntities`, `LichRenderer`.
+- **NEW:** Goku lane chunk 1 (dfb086be): Hakai 60 s summon ban, Sliding Kamehameha slide, Ruyi Power Pole engravings; setting `dragonBallCharacterSkills` (default on) with Goku +8, Vegeta +5, Gohan +5, Piccolo +4, Krillin +5 moves. Silver Tongue lane 5432de89: villager deals, bigger text, icon fixes, voice lines as chat messages (text only, no ElevenLabs credits spent).
+- **COST:** no new per-tick work; see lane docs in docs/owner/handoff/.
+- **NOT DONE:** the 10-floor Nameless dungeon (floors 9, 8, 2 first), rest of Nameless's moves; 10 more Dragon Ball characters, CC Goku drops, anime VFX; Silver Tongue Merger/group deals/voices. Nothing seen in a game.
+
 ## 6.87.0: Silver Tongue finished (lane 21f18f6d) + Miren, the Cardless (lane 0af3520b)
 
 - **NEW:** Silver Tongue lane final: deals, book, screens (with the in-game fix), 10 tricks, about 25 Mephisto powers, 6 passives, Enter Mind, evolution, Vault, Wager, deal tasks/bounty, advancements. Miren, the Cardless: entity, renderer, fight AI, trials 1-3, daily duel, card skins, wandering spawn, settings `summonerMiren`/`summonerMirenWander`, `/multiverse miren spawn|skip|reset|marks|end|win|status`, 6 advancements (followers tab), self-test `summoner.miren`.
