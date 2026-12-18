@@ -318,6 +318,7 @@ public class SummonerSkill extends NUSkill {
 
     /** The shared flow of a card: cooldown, cap, cost, creatures, effects, cooldown, mastery. */
     protected final void castCard(ManasSkillInstance instance, ServerPlayer player, Card card, int mode) {
+        if (SummonBan.blocked(player)) { SkillUtil.fail(player, SkillMsg.t("summoner.hakai", "Goku's Hakai still holds your summons away. Wait a little.")); return; }
         Tier tier = tier(instance, player);
         if (!SummonRules.available(card, tier)) {
             SkillUtil.fail(player, SkillMsg.t("summoner.lord_only", "Only the Summoner of Beginnings can call this card."));

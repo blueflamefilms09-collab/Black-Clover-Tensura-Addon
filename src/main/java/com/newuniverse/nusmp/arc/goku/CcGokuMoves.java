@@ -531,9 +531,10 @@ public final class CcGokuMoves {
         GokuFx.ring(sl, v.position(), 1.6, 0xB040FF, 14);
         sl.playSound(null, v.blockPosition(), SoundEvents.WITHER_BREAK_BLOCK, SoundSource.HOSTILE, 1.4f, 1.6f);
         java.util.UUID owner = v.getPersistentData().getUUID(OWNER_KEY);
-        v.discard();                                                                            // it goes home (the owner may call it again; the owner's own skill cooldown applies)
+        v.discard();                                                                            // it goes home, and its owner cannot call a summon for 60 s
+        com.newuniverse.nusmp.skill.SummonBan.ban(owner, sl.getGameTime(), sl.getGameTime() + 1200L);
         Player p = sl.getPlayerByUUID(owner);
-        if (p != null) p.displayClientMessage(net.minecraft.network.chat.Component.literal("Goku's Hakai sent your summon home. Call it again later."), true);
+        if (p != null) p.displayClientMessage(net.minecraft.network.chat.Component.literal("Goku's Hakai sent your summon home. You cannot call a summon for 60 seconds."), true);
     }
 
     // ================================================================ 15 Sliding Kamehameha
@@ -541,10 +542,11 @@ public final class CcGokuMoves {
         if (!(g.level() instanceof ServerLevel sl)) return;
         Vec3 from = g.position();
         Vec3 toT = t.position().subtract(from).multiply(1, 0, 1);
-        Vec3 spot = toT.lengthSqr() < 1e-4 ? null : ZogratisBoss.groundOrNull(sl, t.position().subtract(toT.normalize().scale(4.0)));
+        boolean through = t.isUsingItem() || t.getTags().contains("nusmp_channeling");        // the target is holding a beam / charging: he slides in along it, closer and faster
+        Vec3 spot = toT.lengthSqr() < 1e-4 ? null : ZogratisBoss.groundOrNull(sl, t.position().subtract(toT.normalize().scale(through ? 2.4 : 4.0)));
         if (spot != null && GokuArts.inLeash(g, spot) && g.blinkTo(spot)) GokuFx.kiAfterimage(sl, from, spot, 0xE8F0FF);   // he slides in with the beam already in his hands
         GokuFx.trail(sl, from.add(0, 1, 0), g.position().add(0, 1, 0), 0xE8F0FF);
-        g.later(8, () -> {
+        g.later(through ? 4 : 8, () -> {
             if (!g.isAlive() || !t.isAlive()) return;
             g.beamAlong(mid(t).subtract(g.getEyePosition()).normalize(), 36.0, 2.0, 4.8f, share(SLIDING, g), 0xE8F0FF, null);
         });
