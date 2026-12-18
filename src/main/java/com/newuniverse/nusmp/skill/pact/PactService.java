@@ -637,5 +637,27 @@ public final class PactService {
         return "";
     }
 
+    /** A deal with a villager: a book that only gives items (the maker's side) is taken at once, the book is used up, and the villager thanks him with Hero of the Village for 30 minutes (better prices). Never anybody with a task or something to give back. */
+    public static String villager(ServerPlayer maker, net.minecraft.world.entity.npc.Villager v, UUID dealId, ItemStack book, InteractionHand hand) {
+        MinecraftServer server = maker.getServer();
+        if (server == null) return "off";
+        PactStore st = PactStore.get(server);
+        PactDeal d = st.deals.get(dealId);
+        if (d == null || d.status != PactDeal.Status.OPEN || !d.maker.equals(maker.getUUID())) return "used";
+        if (!d.targetGives.isEmpty() || d.condN > 0) return "bad_goods";
+        for (PactGood g : d.targetGets) if (g.kind() != PactGood.Kind.ITEM) return "bad_goods";
+        if (!d.makerLocked) for (PactGood g : d.targetGets) if (!PactGoods.hasItem(maker, g)) return "goods_missing";
+        if (!d.makerLocked) for (PactGood g : d.targetGets) PactGoods.takeItem(maker, g);
+        d.makerLocked = false;
+        d.status = PactDeal.Status.KEPT; d.endedAt = System.currentTimeMillis(); d.targetName = "a villager";
+        st.touch(d);
+        st.player(maker.getUUID()).kept++;
+        st.log(d.id, "kept with a villager");
+        maker.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.HERO_OF_THE_VILLAGE, 36000, 0));
+        maker.setItemInHand(hand, ItemStack.EMPTY);
+        say(maker, "pact.villager", "The villager takes the gift. Better prices for 30 minutes.");
+        return "";
+    }
+
     private static boolean inFight(ServerPlayer p) { return p.tickCount - p.getLastHurtByMobTimestamp() < 200 && p.getLastHurtByMobTimestamp() > 0 || p.tickCount - p.getLastHurtMobTimestamp() < 200 && p.getLastHurtMobTimestamp() > 0; }
 }

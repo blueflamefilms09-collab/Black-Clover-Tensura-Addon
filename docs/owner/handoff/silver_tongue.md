@@ -44,3 +44,6 @@ FINAL NOT-BUILT LIST (honest): Merger (two skills in one slot); group deals (up 
 
 ## Passives added last
 Infernal Body (30 % less fire damage; darkness and spiritual damage are not covered, holy is not 15 % worse), Devil's Luck (one blow in ten misses a Mephisto; the Looting II part is not built), Executor (a foe that dies with your seals gives 5 % magicule back; the seals do not jump to the next foe).
+
+## Villager deals
+A book that only gives items, pressed on a villager: taken at once, counted as a kept deal, Hero of the Village 30 min. Other creature deals (naming, submitting creatures) are not built.

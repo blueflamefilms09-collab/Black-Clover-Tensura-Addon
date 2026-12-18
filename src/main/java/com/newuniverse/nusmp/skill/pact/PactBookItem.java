@@ -83,6 +83,12 @@ public class PactBookItem extends Item {
     @Override
     public InteractionResult interactLivingEntity(ItemStack stack, Player player, LivingEntity target, InteractionHand hand) {
         if (player.level().isClientSide) return target instanceof Player ? InteractionResult.SUCCESS : InteractionResult.PASS;
+        if (!player.level().isClientSide && player instanceof ServerPlayer g2 && target instanceof net.minecraft.world.entity.npc.Villager v && PactConfig.enabled()) {
+            UUID vid = dealOf(stack);
+            String why = vid == null ? "used" : PactService.villager(g2, v, vid, stack, hand);
+            if (!why.isEmpty()) g2.displayClientMessage(com.newuniverse.nusmp.skill.SkillMsg.t("pact.press." + why, PactNet.reason(why)).withStyle(ChatFormatting.RED), true);
+            return InteractionResult.SUCCESS;
+        }
         if (!(player instanceof ServerPlayer giver) || !(target instanceof ServerPlayer taker) || !PactConfig.enabled()) return InteractionResult.PASS;
         UUID id = dealOf(stack);
         if (id == null || giver == taker) return InteractionResult.PASS;
