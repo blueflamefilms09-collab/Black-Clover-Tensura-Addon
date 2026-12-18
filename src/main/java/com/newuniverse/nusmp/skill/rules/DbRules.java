@@ -89,34 +89,66 @@ public final class DbRules {
             pas("god_bind", "God Bind", Prim.BIND, 0, 0, 0, 0),
             act("energy_landmine", "Energy Landmine", false, 1800, 12, m(Prim.BLAST, 55, 0, 9, 24, 0, 0, SNAP, 0xFFFFB040)),
             act("evil_containment_wave", "Evil Containment Wave", true, 4200, 40, m(Prim.SEAL, 0, 36, 0, 1, 10, 100, SILENCE | PARALYZE | BURY, 0xFF60FF90)),
-            fin("god_kamehameha", "God Kamehameha", 24000, 16000, 120, 70, m(Prim.BEAM, 120, 64, 3.2, 24, 12, 40, BYPASS | DEBT_BLAST | FREEZE_PROJ, 0xFF40D0FF))));
+            fin("god_kamehameha", "God Kamehameha", 24000, 16000, 120, 70, m(Prim.BEAM, 120, 64, 3.2, 24, 12, 40, BYPASS | DEBT_BLAST | FREEZE_PROJ, 0xFF40D0FF)),
+            // chunk 1 (appended; the wheel keeps its old order): Dragon Ball Wiki, Goku
+            pas("kaioken", "Kaio-ken", Prim.SPEED, 0.30, 0.15, 0, 0),
+            pas("zenkai", "Zenkai", Prim.RAGE, 0, 0, 14, 0),
+            pas("ki_sense", "Ki Sense", Prim.SENSE, 0.20, 0, 28, 0),
+            act("kamehameha", "Kamehameha", false, 2200, 9, m(Prim.BEAM, 80, 56, 2.0, 12, 6, 40, STUN, 0xFF50C8FF)),
+            act("instant_transmission", "Instant Transmission", true, 1500, 14, m(Prim.RUSH, 30, 26, 0, 3, 3, 20, SNAP | STUTTER, 0xFFA0F0FF)),
+            act("dragon_fist", "Dragon Fist", false, 4200, 20, m(Prim.RUSH, 100, 18, 0, 1, 6, 30, IGNORE_FRAMES | STUN, 0xFFFFC040)),
+            act("spirit_bomb", "Spirit Bomb", true, 9000, 60, m(Prim.BLAST, 115, 40, 12, 24, 0, 60, SNAP | BYPASS, 0xFF90D0FF)),
+            act("solar_flare", "Solar Flare", false, 1200, 18, m(Prim.STOP, 0, 14, 6, 12, 0, 80, BLIND | STUN, 0xFFFFFFC0))));
 
     public static final Spec VEGETA = new Spec("db_vegeta", "Vegeta", "Lord of Pride", "Saiyan Prince", 0.95, "Vegeta: Super Saiyan Blue Evolved, Super Hero tier one", List.of(
             pas("royal_authority", "Royal Authority", Prim.AURA, 0, 0, 10, 2),
             pas("egos_fuel", "Ego's Fuel", Prim.EGO, 0, 0, 0, 0),
             act("galick_gun", "Galick Gun", false, 2600, 10, m(Prim.BEAM, 70, 56, 1.8, 8, 8, 80, REJECT | STUN, 0xFFB060FF)),
             act("big_bang_attack", "Big Bang Attack", true, 3600, 16, m(Prim.BLAST, 85, 44, 8, 24, 0, 0, SNAP | BYPASS, 0xFFFFE060)),
-            fin("final_flash", "Final Flash", 26000, 18000, 130, 80, m(Prim.BEAM, 130, 64, 4.2, 24, 15, 60, REJECT | BYPASS | FREEZE_PROJ, 0xFFFFD020))));
+            fin("final_flash", "Final Flash", 26000, 18000, 130, 80, m(Prim.BEAM, 130, 64, 4.2, 24, 15, 60, REJECT | BYPASS | FREEZE_PROJ, 0xFFFFD020)),
+            // chunk 1: Vegeta
+            pas("scouter", "Scouter", Prim.SENSE, 0.20, 0, 24, 0),
+            pas("gravity_trained", "Gravity Trained", Prim.SPEED, 0.25, 0.10, 0, 0),
+            act("spirit_breaking_cannon", "Spirit Breaking Cannon", false, 3200, 14, m(Prim.BEAM, 75, 44, 1.4, 6, 6, 50, STUN | ARMOR_BREAK, 0xFFE0A0FF)),
+            act("continuous_energy_bullet", "Continuous Energy Bullet", false, 2200, 11, m(Prim.BARRAGE, 12, 36, 0, 12, 2, 0, HOMING, 0xFFB080FF)),
+            act("final_explosion", "Final Explosion", true, 14000, 90, m(Prim.DETONATE, 150, 4, 13, 24, 8, 50, SELF_COST | BYPASS, 0xFFFFE080))));
 
     public static final Spec GOHAN = new Spec("db_gohan", "Gohan", "Lord of the Beast", "Half-Saiyan Scholar", 1.00, "Gohan Beast: the strongest mortal of the era, Super Hero tier one", List.of(
             pas("beasts_awakening", "Beast's Awakening", Prim.SPEED, 0.45, 0.25, 0, 0),
             pas("latent_rage", "Latent Rage", Prim.RAGE, 0, 0, 16, 0),
             act("masenko", "Masenko", false, 1800, 8, m(Prim.STOP, 60, 30, 3.0, 12, 0, 40, FREEZE_PROJ | SNAP, 0xFFFFC040)),
             act("super_kamehameha", "Super Kamehameha", true, 4400, 16, m(Prim.BEAM, 95, 60, 3.0, 24, 10, 80, FREEZE_PROJ | STUN, 0xFF50C8FF)),
-            fin("beast_special_beam_cannon", "Beast Special Beam Cannon", 30000, 20000, 140, 80, m(Prim.BEAM, 150, 72, 1.3, 24, 20, 100, BYPASS | IGNORE_FRAMES | PARALYZE | ARMOR_BREAK, 0xFFFF4040))));
+            fin("beast_special_beam_cannon", "Beast Special Beam Cannon", 30000, 20000, 140, 80, m(Prim.BEAM, 150, 72, 1.3, 24, 20, 100, BYPASS | IGNORE_FRAMES | PARALYZE | ARMOR_BREAK, 0xFFFF4040)),
+            // chunk 1: Gohan
+            pas("sense_of_justice", "Sense of Justice", Prim.SENSE, 0.20, 0, 24, 0),
+            pas("hidden_potential", "Hidden Potential", Prim.DODGE, 0.20, 0.30, 0, 0),
+            act("continuous_energy_bullet_gohan", "Continuous Energy Bullet", false, 2000, 11, m(Prim.BARRAGE, 12, 34, 0, 12, 2, 0, HOMING, 0xFFFFC040)),
+            act("explosive_wave", "Explosive Wave", true, 3000, 14, m(Prim.BLAST, 70, 0, 10, 24, 0, 0, SNAP, 0xFFFFD060)),
+            act("father_son_kamehameha", "Father-Son Kamehameha", true, 6500, 40, m(Prim.BEAM, 130, 62, 3.4, 24, 10, 70, FREEZE_PROJ | STUN | BYPASS, 0xFF70D8FF))));
 
     public static final Spec PICCOLO = new Spec("db_piccolo", "Piccolo", "Lord of Namek", "Namekian Tactician", 0.92, "Ultimate / Orange Piccolo, Super Hero tier one", List.of(
             pas("pride_of_namek", "Pride of Namek", Prim.CLEANSE_REGEN, 0.02, 0, 0, 0),
             pas("orange_awakening", "Orange Awakening", Prim.ORANGE, 0, 0, 0, 0),
             act("light_grenade", "Light Grenade", false, 2400, 10, m(Prim.BLAST, 90, 34, 11, 24, 0, 0, SNAP, 0xFFFFFF80)),
             act("hellzone_grenade", "Hellzone Grenade", true, 5200, 22, m(Prim.BARRAGE, 14, 40, 0, 10, 4, 50, STUN, 0xFFC0FF60)),
-            fin("special_beam_cannon", "Special Beam Cannon", 28000, 19000, 120, 70, m(Prim.BEAM, 135, 64, 0.9, 12, 25, 60, BYPASS | ARMOR_BREAK, 0xFFFFA030))));
+            fin("special_beam_cannon", "Special Beam Cannon", 28000, 19000, 120, 70, m(Prim.BEAM, 135, 64, 0.9, 12, 25, 60, BYPASS | ARMOR_BREAK, 0xFFFFA030)),
+            // chunk 1: Piccolo
+            pas("namekian_senses", "Namekian Senses", Prim.SENSE, 0.20, 0, 26, 0),
+            act("explosive_demon_wave", "Explosive Demon Wave", false, 2600, 12, m(Prim.BLAST, 80, 0, 10, 24, 0, 0, SNAP | STUN, 0xFFFFE0A0)),
+            act("stretching_punch", "Stretching Punch", false, 1600, 9, m(Prim.RUSH, 45, 14, 0, 1, 2, 20, IGNORE_FRAMES | STUN, 0xFF60C060)),
+            act("multi_form", "Multi-Form", true, 3800, 30, m(Prim.VEIL, 55, 12, 0, 3, 3, 0, STUTTER, 0xFF80E080))));
 
     public static final Spec KRILLIN = new Spec("db_krillin", "Krillin", "Lord of Technique", "Earth's Strongest", 0.60, "Krillin, veteran Z-Fighter, Super Hero tier three", List.of(
             pas("veterans_instinct", "Veteran's Instinct", Prim.DODGE, 0.30, 0.30, 0, 0),
             act("expanding_energy_blast", "Expanding Energy Blast", false, 1500, 9, m(Prim.STOP, 40, 24, 3.5, 12, 0, 30, FREEZE_PROJ | SNAP, 0xFFFFFFFF)),
             act("krillin_kamehameha", "Kamehameha", true, 2600, 12, m(Prim.BEAM, 55, 50, 1.6, 6, 4, 50, STUN, 0xFF60D0FF)),
-            fin("destructo_disc", "Destructo Disc", 14000, 9500, 80, 45, m(Prim.DISC, 105, 56, 1.4, 1, 6, 0, BYPASS | IGNORE_FRAMES | STRIP | HOMING, 0xFFFFF040))));
+            fin("destructo_disc", "Destructo Disc", 14000, 9500, 80, 45, m(Prim.DISC, 105, 56, 1.4, 1, 6, 0, BYPASS | IGNORE_FRAMES | STRIP | HOMING, 0xFFFFF040)),
+            // chunk 1: Krillin
+            pas("fighting_spirit", "Fighting Spirit", Prim.SENSE, 0.20, 0, 22, 0),
+            pas("clever_footwork", "Clever Footwork", Prim.SPEED, 0.20, 0.10, 0, 0),
+            act("solar_flare_krillin", "Solar Flare", false, 1200, 16, m(Prim.STOP, 0, 14, 6, 12, 0, 80, BLIND | STUN, 0xFFFFFFC0)),
+            act("scattering_bullet", "Scattering Bullet", false, 2400, 12, m(Prim.BARRAGE, 14, 34, 0, 10, 2, 0, HOMING, 0xFFFFF0A0)),
+            act("senzu_toss", "Senzu Toss", true, 1800, 25, m(Prim.CAPSULE, 0, 0, 12, 24, 0, 0, HEAL, 0xFF80FF80))));
 
     public static final Spec ANDROID18 = new Spec("db_android18", "Lazuli", "Lord of Infinite Energy", "Infinite Cyborg", 0.78, "Android 18: 300 trillion in the Super Hero conflict", List.of(
             pas("infinite_reactor", "Infinite Reactor", Prim.REACTOR, 0, 0, 0, 0),
