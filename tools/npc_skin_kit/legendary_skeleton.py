@@ -52,7 +52,7 @@ def armour():
     # shoulders: the left one big, the right smaller (one side different); gauntlets; a sleeve of dark plates
     a.box("armorLeftArm", [4.4, 22.4, -3.4], [6, 4, 7], wrap((6, 4, 7), ["p", "p", "p", "g"], top="p"), .2, [0, 0, -8], [5, 24, 0], seed=13, mirror=False)
     a.box("armorLeftArm", [5, 26, -2.4], [4, 2, 5], wrap((4, 2, 5), ["g", "p"], top="g"), .1, [0, 0, -8], [5, 24, 0], seed=14, mirror=False)
-    a.box("armorRightArm", [-9.6, 22.4, -2.6], [5, 3, 5], wrap((5, 3, 5), ["p", "p", "g"], top="p"), .2, [0, 0, 8], [-5, 24, 0], seed=15, mirror=False)
+    a.box("armorBody", [-9.6, 22.4, -2.6], [5, 3, 5], wrap((5, 3, 5), ["p", "p", "g"], top="p"), .2, [0, 0, 8], [-5, 24, 0], seed=15, mirror=False)
     a.box("armorRightArm", [-8, 12, -2], [4, 5, 4], wrap((4, 5, 4), ["gggg", "pppp", "pqqp", "pppp", "gggg"]), .4, seed=16)
     a.box("armorLeftArm", [4, 12, -2], [4, 5, 4], wrap((4, 5, 4), ["gggg", "pppp", "pqqp", "pppp", "gggg"]), .4, seed=17, mirror=False)
     # hips, cloth front, greaves, boots
@@ -60,11 +60,7 @@ def armour():
     a.box("skirtRight", [-4, 3, -3.6], [4, 9, 1], wrap((4, 9, 1), ["cccc"] * 7 + ["gggg", "qqqq"], back=["c"] * 9, side=["c"] * 9), .05, [-6, 0, 3], [-2, 13, -3], 19)
     a.box("armorRightLeg", [-4, 2, -2], [4, 10, 4], wrap((4, 10, 4), ["q"] * 10), .35, seed=20)
     a.box("armorRightBoot", [-4, 0, -2], [4, 6, 4], wrap((4, 6, 4), ["pppp", "pppp", "pqqp", "pppp", "gggg", "qqqq"]), .6, seed=21)
-    # the greatsword, held upright in the right hand beside the arm: a long dark blade with a violet edge, a gold guard and a bound grip (a Blender sword can replace it later)
-    a.box("armorRightArm", [-8, 6, -3.4], [3, 8, 3], wrap((3, 8, 3), ["q", "g", "q", "g", "q", "g", "q", "q"]), 0, seed=22, mirror=False)
-    a.box("armorRightArm", [-10, 14, -4.4], [7, 2, 5], wrap((7, 2, 5), ["gggggggg"[:7], "pppppppp"[:7]], top="g"), 0, seed=23, mirror=False)
-    a.box("armorRightArm", [-8, 16, -3.4], [3, 30, 3], wrap((3, 30, 3), ["sws"] * 24 + ["sws", "sws", "psp", "ppp", "ppp", "ppp"], side=["w"] * 30), 0, seed=24, mirror=False)
-    a.box("armorRightArm", [-8.3, 16, -3.7], [1, 30, 3], wrap((1, 30, 3), ["v"] * 30), 0, seed=25, mirror=False, lift=1)
+    # no sword here: Death Gaze is the weapon item (tools/blender/death_gaze_greatsword.py) that he holds; the game skips right-arm extras while he holds an item, so the right pauldron sits on the body
     return a
 
 if __name__ == "__main__":

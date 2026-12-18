@@ -54,6 +54,10 @@ public class LegendarySkeleton extends ArcBoss {
     public LegendarySkeleton(EntityType<? extends LegendarySkeleton> type, Level level) {
         super(type, level);
         this.xpReward = 3000;
+        if (!level.isClientSide) {                                                           // he holds Death Gaze (never dropped; the boss has its own drop table)
+            setItemSlot(net.minecraft.world.entity.EquipmentSlot.MAINHAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.item.NUItems.DEATH_GAZE.get()));
+            setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 0f);
+        }
     }
 
     public static AttributeSupplier.Builder attributes() {

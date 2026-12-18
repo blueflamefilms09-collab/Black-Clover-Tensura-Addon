@@ -758,6 +758,9 @@
     "wavecaller_staff": {
       "class": "staff"
     },
+    "death_gaze": {
+      "class": "greatsword"
+    },
     "dark_master_staff": {
       "class": "staff"
     },
