@@ -32,7 +32,7 @@ public final class FollowerMagic {
     public static void load(JsonObject all) {
         Map<String, Move> m = new HashMap<>();
         for (String id : all.keySet()) for (String slot : List.of("special", "awakened")) try {
-            JsonObject o = all.getAsJsonObject(id).getAsJsonObject(slot); if (o == null) continue; List<ResourceLocation> l = new ArrayList<>(); o.getAsJsonArray("skills").forEach(s -> l.add(ResourceLocation.parse(s.getAsString())));
+            JsonObject o = all.getAsJsonObject(id).getAsJsonObject(slot); if (o == null) continue; List<ResourceLocation> l = new ArrayList<>(); o.getAsJsonArray("skills").forEach(s -> { ResourceLocation r = ResourceLocation.parse(s.getAsString()); if (com.newuniverse.nusmp.NUConfig.summonerTrnightmareSkills() || !"trnightmare".equals(r.getNamespace())) l.add(r); });
             m.put(id + "/" + slot, new Move(List.copyOf(l), o.has("mode") ? o.get("mode").getAsInt() : 0, Math.clamp(o.has("hold") ? o.get("hold").getAsInt() : 0, 0, 200), Math.clamp(o.get("power").getAsDouble(), 0, 20)));
         } catch (RuntimeException e) { LOG.warn("follower_magic.json: {} {} is wrong: {}", id, slot, e.getMessage()); }
         table = Map.copyOf(m); BROKEN.clear();

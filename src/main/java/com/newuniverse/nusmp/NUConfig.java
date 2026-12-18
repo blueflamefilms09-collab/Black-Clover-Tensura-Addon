@@ -125,7 +125,7 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
-    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER;
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_ECHO_BOSSES;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_BOOK_VISIBLE;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
     public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
@@ -156,6 +156,7 @@ public final class NUConfig {
         SUMMONER_ECHO_BOSSES = b.comment("Entity ids (comma separated, e.g. minecraft:wither,minecraft:ender_dragon) whose echoes may be caught. Empty = every boss (tagged c:bosses, or 150 or more health). Never players, never followers.").define("summonerEchoBosses", "");
         SUMMONER_HELL_MODE = b.comment("6.76.0: Hell Mode (pack file 9): the Summoner's EP and mastery grow slower at the start and faster later, the followers are weaker at the start and stronger in the end; EP is never cut. false = normal growth and power 1.").define("summonerHellMode", true);
         SUMMONER_TENSURA_MAGIC = b.comment("6.76.0: followers use real Tensura skills for their special and awakened moves (table follower_magic.json), the mod giving the damage number. false = only the mod's own moves.").define("summonerTensuraMagic", true);
+        SUMMONER_TRN_SKILLS = b.comment("6.91.0: true = followers may use TR Nightmare skills (healing_waters, black_hole, meteor_drop, ...) for their special and awakened moves. false (default) = they use the Tensura skill listed next in follower_magic.json, or the mod's own move.").define("summonerTrnightmareSkills", false);
         SUMMONER_NAMES = b.comment("6.76.0: a player may give a card their own name in the grimoire.").define("summonerNames", true);
         SUMMONER_FUSIONS = b.comment("6.76.0: the secret named fusions of the grimoire (Ignivael, Lilien, ...) are allowed.").define("summonerFusions", true);
         SUMMONER_BOOK_VISIBLE = b.comment("6.76.0: who sees the open grimoire in a Summoner's hand: team, everyone or owner.").define("summonerBookVisible", "team", o -> o instanceof String);
@@ -474,6 +475,7 @@ public final class NUConfig {
     public static String summonerEchoBosses() { try { return SUMMONER_ECHO_BOSSES.get(); } catch (IllegalStateException e) { return ""; } }
     public static boolean summonerHellMode() { return live(SUMMONER_HELL_MODE); }
     public static boolean summonerTensuraMagic() { return live(SUMMONER_TENSURA_MAGIC) && live(SUMMONER_REAL_FIGHTERS); }
+    public static boolean summonerTrnightmareSkills() { return live(SUMMONER_TRN_SKILLS); }
     public static boolean summonerNames() { return live(SUMMONER_NAMES); }
     public static boolean summonerFusions() { return live(SUMMONER_FUSIONS); }
     public static String summonerBookVisible() { return live(SUMMONER_BOOK_VISIBLE); }

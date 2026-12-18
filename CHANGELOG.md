@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.91.0: summons stop using TR Nightmare skills (owner's request)
+
+- **CHANGED (owner asked):** followers no longer use TR Nightmare skills (healing_waters, multidimensional_barrier, black_hole, meteor_drop, holy_cannon, meteor_swarm) for special/awakened moves; each row already lists a Tensura skill next, so they use that. New SERVER setting `summonerTrnightmareSkills` (default false); true restores the old behaviour. `follower_magic.json` is unchanged.
+- **KEPT:** everything else, including the TR Nightmare compat entry and the Nightmare Souls code.
+- **COST:** none (the table is filtered once on load).
+- **NOT DONE:** not seen in a game; this does not remove the TR Nightmare mod itself from the pack.
+
 ## 6.90.0: Summoner lane fixes (f643f022)
 
 - **NEW/FIXED:** Summoner menu lists only "Grimoire" first (d4da4efd); Grimoire toggle for the Summoner passives (a8c46e85); party skill toggles with their passives (99174e91); better party icons; crash fix for four empty glow masks (40d9b98d); guard so followers ignore the "crazed" damage seen in two test logs (f643f022).
