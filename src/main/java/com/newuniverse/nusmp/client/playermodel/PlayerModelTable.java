@@ -16,7 +16,7 @@ public final class PlayerModelTable {
 
     /** 3.33.0: the Tier List bosses are people too; their looks are in looks_tier.json. Appended, never replacing the ids above. */
     public static final Set<String> ARC_BOSSES = java.util.stream.Stream.concat(ARC_BOSSES_BASE.stream(),
-            com.newuniverse.nusmp.arc.tier.TierRoster.ids().stream()).collect(java.util.stream.Collectors.toUnmodifiableSet());
+            java.util.stream.Stream.concat(com.newuniverse.nusmp.arc.tier.TierRoster.ids().stream(), java.util.stream.Stream.of("legendary_skeleton"))).collect(java.util.stream.Collectors.toUnmodifiableSet());   // + floor 9 of the Floating Island
 
     /** The entity ids (the path of the registry name) the kit draws besides the arcs' bosses. */
     public static final List<String> CONVERTED_ENTITIES = List.of("arc_npc", "dante_zogratis", "vanica_zogratis", "zenon_zogratis", "lucius_zogratis", "dark_disciple", "zogratis_clone",

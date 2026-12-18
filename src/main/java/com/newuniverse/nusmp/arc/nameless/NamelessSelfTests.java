@@ -32,6 +32,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.boss.lock", NamelessSelfTests::lock);
         SelfTests.register("nameless.boss.poise", NamelessSelfTests::poise);
         SelfTests.register("nameless.npc.jean", NamelessSelfTests::jean);
+        SelfTests.register("nameless.floor9.knight", NamelessSelfTests::knight);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -256,5 +257,41 @@ public final class NamelessSelfTests {
         }
         if (JeanQuestMath.stageAfter(JeanQuestMath.OFFERED, 12, 12) != JeanQuestMath.DONE) bad.add("the favour does not finish at its goal");
         return result(bad, "Nameless is fought on the Floating Island and the favour rules are wired");
+    }
+
+    /** Floor 9: the Legendary Skeleton is in the roster, can be summoned, has all eight telegraphed moves that fire, and its phase rules hold. */
+    private static SelfTests.Result knight(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        if (com.newuniverse.nusmp.arc.ArcRoster.byId(LegendarySkeleton.ID) == null) bad.add("the Legendary Skeleton is not in the roster");
+        if (LegendaryMath.phaseOf(0.2f, false, 0) != LegendaryMath.P_UNLEASHED || LegendaryMath.phaseOf(0.9f, true, 0) != LegendaryMath.P_FOOT) bad.add("phase rules are wrong");
+        ServerLevel level = server.overworld();
+        if (!level.hasChunkAt(level.getSharedSpawnPos())) return result(bad, "skipped the fight: the spawn chunk is not loaded");
+        var c = LegendarySkeleton.CHARACTER;
+        LegendarySkeleton boss = null;
+        try {
+            ArcSpawner.Result r = ArcSpawner.summon(level, c, Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)).add(0, 0, 14), 0f, List.of(), true);
+            boss = r.boss() instanceof LegendarySkeleton k ? k : null;
+            if (boss == null) { bad.add("could not summon the Legendary Skeleton"); return result(bad, ""); }
+            LivingEntity aim = EntityType.PIG.create(level);
+            if (aim == null) return SelfTests.Result.ok("skipped: no aim entity");
+            Vec3 p = boss.position().add(6, 0, 2);
+            aim.setPos(p.x, p.y, p.z);
+            int fired = 0;
+            for (Move m : boss.moveListForTest()) {
+                try {
+                    int total = Math.max(1, m.windUpTicks());
+                    for (int left : new int[]{total, total / 2, LegendarySkeleton.FREEZE, 1}) m.tell().tell(boss, aim, left, total);
+                    m.run().run(boss, aim);
+                    fired++;
+                } catch (RuntimeException e) {
+                    bad.add(m.id() + ": " + e);
+                }
+            }
+            if (fired != LegendaryMath.BOOK.size() && bad.isEmpty()) bad.add("fired " + fired + " of " + LegendaryMath.BOOK.size());
+            aim.discard();
+        } finally {
+            if (boss != null) boss.discard();
+        }
+        return result(bad, "the Legendary Skeleton stands, and all " + LegendaryMath.BOOK.size() + " of his moves fire with their telegraphs");
     }
 }

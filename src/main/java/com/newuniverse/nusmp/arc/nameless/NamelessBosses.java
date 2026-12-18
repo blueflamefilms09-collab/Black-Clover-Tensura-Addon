@@ -32,6 +32,8 @@ public final class NamelessBosses {
         done = true;
         ArcRoster.register(NamelessBoss.CHARACTER);
         ArcEntities.<NamelessBoss>boss(NamelessBoss.ID, NamelessBoss::new, 1.0f, 3.0f, look(), NamelessBoss::attributes);
+        ArcRoster.register(LegendarySkeleton.CHARACTER);                                                              // floor 9: the skeleton knight (player-model look, looks_nameless.json)
+        ArcEntities.<LegendarySkeleton>boss(LegendarySkeleton.ID, LegendarySkeleton::new, 0.8f, 2.4f, new ArcLook("legendary_skeleton", 2.4f, 1.4f, 2.0f, 0.9f, 3.0f, 2.0f, true), LegendarySkeleton::attributes);
     }
 
     /** Two of him never share an arena: a summoning closer than this (blocks, same dimension) to a standing one is refused. */

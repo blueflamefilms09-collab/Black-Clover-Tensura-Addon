@@ -19,6 +19,18 @@
    "slim": false,
    "scale": 1.0,
    "extras": []
+  },
+  "legendary_skeleton": {
+   "skin": "legendary_skeleton",
+   "slim": false,
+   "scale": 1.2,
+   "extras": [
+    {
+     "model": "pmx_legendary_skeleton",
+     "texture": "pmx_legendary_skeleton",
+     "glow": false
+    }
+   ]
   }
  }
 }
