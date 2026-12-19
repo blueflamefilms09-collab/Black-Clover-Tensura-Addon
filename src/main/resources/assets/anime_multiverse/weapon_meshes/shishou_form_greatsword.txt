@@ -1,5 +1,5 @@
 # FALLBACK form of Shishou built from the original hilt by tools/shishou/gen_shishou_forms.py (not made in Blender / Blockbench)
-place -0.05190 -0.07570 44.750 0.011365 0.000
+place -0.05190 -0.07570 44.750 0.016619 0.000
 grip 0.000
 glow 7FEBFF 0.1 0.55 1.0
 gripxyz 0.000 15.600 0.000

@@ -96,7 +96,7 @@ SW = 0.01222
 # greatsword: wider, longer, thicker blade, three cyan lines
 q = list(hilt); st = ramp(40.3, 150, 8, 10.5, 8.5, 1.5, tip=9)
 prism(st, dia, q); fuller(st, lambda hw, t, o: t * (1 - abs(o)), [-0.45, 0, 0.45], q, 0.6)
-build("shishou_form_greatsword", q, SW * 0.93)
+build("shishou_form_greatsword", q, SW * 1.36)
 
 rect = lambda hw, t: [(-hw, -t), (hw, -t), (hw, t), (-hw, t)]
 
@@ -128,7 +128,7 @@ for ry in (60, 100, 140):                                                   # go
 q += [xform(x, 0.7, 0.0, 168 - 27.7 * 0.7, 0.0) for n in EMBLEM for x in part(n)]
 head = [(180, 0, 1.0, 1.0), (190, 0, 5.5, 1.5), (208, 0, 10.0, 2.0), (230, 0, 9.0, 1.9), (252, 0, 4.5, 1.3), (270, 0, 0.05, 0.05)]
 prism(head, dia, q); fuller(head, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.7); fuller(head, lambda hw, t, o: t * (1 - abs(o)), [-0.5, 0.5], q, 0.4)
-build("shishou_form_spear", q, SW * 0.52)
+build("shishou_form_spear", q, SW * 1.02)
 
 # shield: a kite shield. Steel plate, a gold rim, a cyan line inside it, a raised midrib, and the original guard / ornament / head / gem as the large emblem
 OUT = [(-28, 80), (0, 84), (28, 80), (31, 50), (24, 22), (10, 0), (0, -9), (-10, 0), (-24, 22), (-31, 50)]
