@@ -114,7 +114,7 @@ public final class RobloxFx {
         if (len < 0.05f) return;
         dx /= len; dy /= len; dz /= len;
         float extend = RobloxMath.easeOut(age / 3f), fade = life(inst, age, 0f, 8f);
-        float w = inst.power * (0.35f + 0.65f * fade) * (1f + 0.06f * Mth.sin(age * 2.3f));
+        float w = (inst.power % 10f) * (0.35f + 0.65f * fade) * (1f + 0.06f * Mth.sin(age * 2.3f));
         float L = len * extend, hx = A[0] + dx * L, hy = A[1] + dy * L, hz = A[2] + dz * L;
         RobloxStyle.coreShell(buf, ctx, A[0], A[1], A[2], w * 2.4f, col, hotc, fade, true);
         if (L > 0.05f) {
@@ -193,7 +193,7 @@ public final class RobloxFx {
     // ------------------------------------------------------------------ KI_BLAST
     private static void kiBlast(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick);
-        int col = inst.color, hotc = hot(col, 0.85f), n = Mth.clamp(Math.round(inst.power), 1, 8);
+        int col = inst.color, hotc = hot(col, 0.85f), n = inst.power >= 10f ? 1 : Mth.clamp(Math.round(inst.power), 1, 8);
         rel(ctx, inst.from(ctx), A);
         rel(ctx, inst.to(ctx), B);
         float len = Mth.sqrt((B[0] - A[0]) * (B[0] - A[0]) + (B[1] - A[1]) * (B[1] - A[1]) + (B[2] - A[2]) * (B[2] - A[2]));
@@ -209,7 +209,9 @@ public final class RobloxFx {
                 float txx = A[0] + (ex - A[0]) * t0, tyy = A[1] + (ey - A[1]) * t0, tzz = A[2] + (ez - A[2]) * t0;
                 RobloxStyle.line(3, txx, tyy, tzz, pxx, pyy, pzz);
                 RobloxStyle.swoosh(buf, ctx, RobloxStyle.SWOOSH, VfxBlend.ADD, RobloxStyle.PATH, 3, 0.02f, 0.34f, 1.3f, -age * 0.5f, -age * 0.5f + 1f, a(col, 0.1f), a(hot(col, 0.3f), 0.9f));
-                RobloxStyle.coreShell(buf, ctx, pxx, pyy, pzz, 0.5f, col, hotc, 1f, false);
+                RobloxStyle.coreShell(buf, ctx, pxx, pyy, pzz, inst.power >= 10f ? 0.25f : 0.5f, col, hotc, 1f, false);
+                if (inst.power >= 10f)                                                          // the Destructo Disc: three bars turning flat round the core = a spinning saw
+                    for (int k = 0; k < 3; k++) { float ang = age * 0.9f + k * Mth.PI / 3f; RobloxStyle.streak(buf, pxx, pyy, pzz, Mth.cos(ang), 0f, Mth.sin(ang), 1.3f, 0.16f, a(hot(col, 0.4f), 0.95f)); }
             } else {
                 float p = (age - i * 1.2f - travel) / 5f;
                 if (p >= 1f) continue;

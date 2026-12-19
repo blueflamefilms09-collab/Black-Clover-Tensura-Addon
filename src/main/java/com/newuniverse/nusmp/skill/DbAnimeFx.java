@@ -64,7 +64,12 @@ public final class DbAnimeFx {
                     VfxSpawn.send(level, VfxShape.KI_CHARGE, hand, hand, rgb, 14, 0.8f);
                     VfxSpawn.send(level, VfxShape.KI_BEAM, hand, to, rgb, 26, (float) Math.max(0.6, Math.min(2.0, mv.radius() * 0.6)));
                 }
-                case BEAM -> VfxSpawn.send(level, VfxShape.KI_BEAM, hand, to, rgb, 22, (float) Math.max(0.6, Math.min(2.0, mv.radius() * 0.6 + 0.2)));
+                case BEAM -> {
+                    float w = (float) Math.max(0.6, Math.min(2.0, mv.radius() * 0.6 + 0.2));
+                    String id = mode.id();
+                    float style = id.contains("special_beam") ? 10f : (id.contains("tri_beam") ? 20f : 0f);       // KiLayer: +10 spiral, +20 triple
+                    VfxSpawn.send(level, VfxShape.KI_BEAM, hand, to, rgb, 22, w + style);
+                }
                 case SPIRIT_BOMB -> {
                     Vec3 up = p.position().add(0.0, p.getBbHeight() + 2.5, 0.0);
                     VfxSpawn.send(level, VfxShape.KI_SPHERE, up, to, 0xFF8CD8FF, 24, (float) Math.max(1.5, Math.min(4.0, mv.radius() * 0.3)));
@@ -84,7 +89,7 @@ public final class DbAnimeFx {
                     VfxSpawn.send(level, VfxShape.KI_SHOCKWAVE, c, c, rgb, 20, (float) Math.max(2.0, Math.min(10.0, mv.radius())));
                 }
                 case DOME -> VfxSpawn.send(level, VfxShape.KI_BARRIER, p.position().add(0.0, p.getBbHeight() * 0.6, 0.0), p.position().add(0.0, p.getBbHeight() * 0.6, 0.0), rgb, 24, (float) Math.max(2.0, Math.min(8.0, mv.radius() > 0 ? mv.radius() : 3.0)));
-                case DISC -> VfxSpawn.send(level, VfxShape.KI_BLAST, hand, to, rgb, 16, 1f);
+                case DISC -> VfxSpawn.send(level, VfxShape.KI_BLAST, hand, to, rgb, 18, 10f);         // power 10 = the spinning disc
                 case EXPLOSION -> {
                     Vec3 c = p.position();
                     VfxSpawn.send(level, VfxShape.KI_SPHERE, c.add(0.0, 1.0, 0.0), c.add(0.0, 1.0, 0.0), rgb, 20, 2.0f);
