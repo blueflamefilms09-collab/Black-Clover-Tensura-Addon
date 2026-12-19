@@ -1,19 +1,20 @@
 package com.newuniverse.nusmp.client.shishou;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.newuniverse.nusmp.client.SafeAdditive;
+import com.newuniverse.nusmp.client.aura.AuraRender;
+import com.newuniverse.nusmp.client.geo.GeoDraw;
+import com.newuniverse.nusmp.client.playermodel.ExtraModels;
+import com.newuniverse.nusmp.client.playermodel.PlayerAssets;
+import com.newuniverse.nusmp.client.playermodel.PlayerLook;
+import com.newuniverse.nusmp.client.prop.PropDraw;
 import com.newuniverse.nusmp.shishou.ShishouComponents;
 import com.newuniverse.nusmp.shishou.ShishouConfig;
 import com.newuniverse.nusmp.shishou.ShishouForms;
 import com.newuniverse.nusmp.shishou.ShishouItem;
-import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.PlayerModel;
-import net.minecraft.client.model.geom.EntityModelSet;
-import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.player.AbstractClientPlayer;
-import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
@@ -21,21 +22,16 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 
 /**
- * Why (owner, 2026-12-19): the Armour form of Form Transformation is a full set worn by the wielder. While the wielder holds Shishou in the Armour form (the form is on the held stack, so every client that
- * sees the stack sees the armour), this layer draws a helm, plate, arms and greaves in the sword's silver, gold and cyan, plus an additive cyan crack pass. Textures from tools/shishou/gen_shishou_armour.py
- * (a script, not an art app). Cost per wearer in view: two model renders (about 80 quads each) plus the glow pass; nothing drawn for anyone not in the form. NOT seen in a running game.
+ * Why (owner, 2026-12-19): the Armour form of Form Transformation is a real armour set built the way the owner's guide says (npc_skin_guide/02_ARMOUR.md, Hinata's style: double shells, big shoulders, hanging plates,
+ * the face left free, a circlet with cat ears, the sword's beast head on the chest, silver-grey plate with blue cracks as in the anime). It is the mod's own player-model "extras" geo ({@code geo/entity/pmx_shishou_armour.geo.json},
+ * bones x_head, x_body, x_arm_r ...; built by tools/shishou/gen_shishou_armour.py with the guide's kit) drawn on the vanilla parts of the player with the same {@link GeoDraw} the NPC looks use, plus an additive cyan glow of its cracks
+ * and gem. Drawn while the wielder holds Shishou in the Armour form (the form is on the held stack, so every client that sees it sees the armour). Cost per wearer in view: about 26 boxes (about 600 quads) and the glow pass; nothing
+ * for anyone not in the form. Not seen in a running game by its author: the client screenshot run (tag [clientshot]) shows it.
  */
 public final class ShishouArmourLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
-    private static final ResourceLocation L1 = tex("layer_1"), L2 = tex("layer_2"), G1 = tex("layer_1_glow"), G2 = tex("layer_2_glow");
-    private final HumanoidModel<AbstractClientPlayer> outer, inner;
+    private static final String MODEL = "pmx_shishou_armour";
 
-    private static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/shishou_armour/" + n + ".png"); }
-
-    public ShishouArmourLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, EntityModelSet models) {
-        super(parent);
-        outer = new HumanoidModel<>(models.bakeLayer(ModelLayers.PLAYER_OUTER_ARMOR));
-        inner = new HumanoidModel<>(models.bakeLayer(ModelLayers.PLAYER_INNER_ARMOR));
-    }
+    public ShishouArmourLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent, net.minecraft.client.model.geom.EntityModelSet models) { super(parent); }
 
     private static boolean worn(AbstractClientPlayer p) {
         if (!ShishouConfig.realForms()) return false;
@@ -43,18 +39,27 @@ public final class ShishouArmourLayer extends RenderLayer<AbstractClientPlayer, 
         return false;
     }
 
+    private ModelPart part(PlayerLook.Anchor a) {
+        PlayerModel<AbstractClientPlayer> m = getParentModel();
+        return switch (a) { case HEAD -> m.head; case BODY -> m.body; case ARM_R -> m.rightArm; case ARM_L -> m.leftArm; case LEG_R -> m.rightLeg; case LEG_L -> m.leftLeg; };
+    }
+
     @Override
     public void render(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, float swing, float amount, float partial, float age, float headYaw, float headPitch) {
         if (p.isInvisible() || p.isSpectator() || !worn(p)) return;
-        part(pose, buffers, light, p, outer, L1, G1, true);
-        part(pose, buffers, light, p, inner, L2, G2, false);
-    }
-
-    private void part(PoseStack pose, MultiBufferSource buffers, int light, AbstractClientPlayer p, HumanoidModel<AbstractClientPlayer> m, ResourceLocation tex, ResourceLocation glow, boolean main) {
-        getParentModel().copyPropertiesTo(m);
-        m.setAllVisible(true);
-        if (!main) { m.head.visible = false; m.hat.visible = false; m.leftArm.visible = false; m.rightArm.visible = false; }      // leggings only the body part + legs
-        m.renderToBuffer(pose, buffers.getBuffer(RenderType.armorCutoutNoCull(tex)), light, OverlayTexture.NO_OVERLAY, -1);
-        m.renderToBuffer(pose, buffers.getBuffer(SafeAdditive.additive(glow)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+        ExtraModels.Ready r = ExtraModels.of(MODEL);
+        if (r.empty()) return;
+        ResourceLocation tex = PlayerAssets.extraTexture(MODEL, false), glowTex = PlayerAssets.extraTexture(MODEL, true);
+        boolean glow = PlayerAssets.exists(glowTex);
+        var body = buffers.getBuffer(AuraRender.cutout(tex));
+        for (var e : r.views.entrySet()) {
+            ModelPart part = part(e.getKey());
+            pose.pushPose();
+            part.translateAndRotate(pose);
+            pose.translate(-part.x / 16f, -part.y / 16f, -part.z / 16f);
+            GeoDraw.draw(pose, body, e.getValue(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            if (glow) GeoDraw.draw(pose, buffers.getBuffer(AuraRender.additive(glowTex)), e.getValue(), null, 0f, GeoDraw.Space.PLAYER, PropDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            pose.popPose();
+        }
     }
 }

@@ -33,7 +33,7 @@ public final class SystemFxRules {
         put(SystemCastRules.Cast.MANA_DOPPELGANGER, Shape.GHOSTS, 0xB6F2FF, 0xFFFFFF, 28, 3f);
         put(SystemCastRules.Cast.SKILL_TAKER, Shape.MOTE_SPIRAL, 0xFFD98A, 0xC9A6FF, 36, 6f);
         put(SystemCastRules.Cast.HIGH_SPEED_THOUGHT, Shape.STREAKS, 0xB6F2FF, 0x7FA8FF, 24, 8f);
-        put(SystemCastRules.Cast.HEAVENLY_EYE, Shape.EYE, 0xFFE9A8, 0x7FE9FF, 36, 6f);
+        put(SystemCastRules.Cast.HEAVENLY_EYE, Shape.EYE, 0xFFFFFF, 0xC8CED6, 36, 6f);
         put(SystemCastRules.Cast.SLOW_SHIELD, Shape.DOME, 0x9FD8FF, 0xFFFFFF, 50, 6f);
     }
 

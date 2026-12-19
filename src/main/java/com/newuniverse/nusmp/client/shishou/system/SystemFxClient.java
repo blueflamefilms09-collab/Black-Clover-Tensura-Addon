@@ -55,6 +55,7 @@ public final class SystemFxClient {
         Minecraft mc = Minecraft.getInstance();
         SystemFxRules.Style st = SystemFxRules.style(f.cast());
         if (mc.level == null || st == null || !finite(f.x(), f.y(), f.z(), f.dx(), f.dy(), f.dz())) return;
+        SystemSightOverlay.onFx(f.cast(), f.x(), f.y(), f.z());                                            // the wielder's screen looks (Heavensight sketch, Quick Zone desaturation)
         Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
         double ddx = f.x() - cam.x, ddy = f.y() - cam.y, ddz = f.z() - cam.z;
         if (ddx * ddx + ddy * ddy + ddz * ddz > (double) SystemFxRules.RANGE * SystemFxRules.RANGE) return;
@@ -234,16 +235,14 @@ public final class SystemFxClient {
                 float sw = (float) Math.sin(age * 0.5f) * 3f;
                 line(ox + dx * 5 + rx * sw, oy - 1.5, oz + dz * 5 + rz * sw, ox + dx * 5 + rx * sw, oy + 2.5, oz + dz * 5 + rz * sw, 0.14f, STREAK, B, a);
             }
-            case EYE -> {                                                                                 // Heavenly Eye: an eye of light opens in front of the wielder, rays run out from its pupil
-                float d = 2.5f * size / 3f;
-                float open = ease(Math.min(1f, p * 2f));
-                bb(ox + dx * d, oy + dy * d, oz + dz * d, (1.0f + 1.4f * open) * size / 3f, (0.35f + 0.6f * open) * size / 3f, 0f, RING, A, a);
-                bb(ox + dx * d, oy + dy * d, oz + dz * d, 0.35f * size / 3f, 0.35f * size / 3f, 0f, DOT, B, a);
-                for (int k = 0; k < 8; k++) {
-                    double ang = k * Math.PI / 4 + age * 0.04;
-                    double rr = size * open;
-                    line(ox + dx * d, oy + dy * d, oz + dz * d, ox + dx * d + rx * Math.cos(ang) * rr, oy + dy * d + Math.sin(ang) * rr, oz + dz * d + rz * Math.cos(ang) * rr, 0.08f, STREAK, B, a * 0.7f);
+            case EYE -> {                                                                                 // Heavenly Eye (clip: "white spikes / tendrils shoot through the air"): white spikes radiate from the wielder, not an eye
+                float open = ease(Math.min(1f, p * 2.5f));
+                for (int k = 0; k < 10; k++) {
+                    double ang = k * Math.PI / 5 + 0.3, up = Math.sin(k * 1.7) * 0.5;
+                    double rr = size * (0.6 + 0.4 * rnd(k)) * open;
+                    line(ox, oy, oz, ox + Math.cos(ang) * rr * 1.2 * (dx * 0 + 1), oy + up * rr * 0.4, oz + Math.sin(ang) * rr * 1.2, 0.07f, STREAK, k % 2 == 0 ? A : B, a);
                 }
+                bb(ox, oy, oz, 0.5f * size / 3f, 0.5f * size / 3f, 0f, FLARE, A, a * 0.8f);
             }
             case DOME -> {                                                                                // Slow Shield: rings settle slowly round him and slow streaks hang in the air
                 for (int k = 0; k < 3; k++) {

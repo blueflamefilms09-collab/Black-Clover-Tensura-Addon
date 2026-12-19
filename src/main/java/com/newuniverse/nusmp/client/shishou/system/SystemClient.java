@@ -20,6 +20,7 @@ public final class SystemClient {
         modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) -> e.registerEntityRenderer(com.newuniverse.nusmp.shishou.system.SystemLadyEntities.SYSTEM_LADY.get(), SystemLadyRenderer::new));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "shishou_system_scene"), SystemScene::render));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "shishou_system_takeover"), SystemTakeover::render));
+        modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "shishou_system_sight"), SystemSightOverlay::render));
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "shishou_system_hud"), SystemHud::render));
         modBus.addListener((net.neoforged.neoforge.client.event.EntityRenderersEvent.AddLayers e) -> {                         // the worn Armour form of Form Transformation (every player skin)
             for (var skin : e.getSkins()) if (e.getSkin(skin) instanceof net.minecraft.client.renderer.entity.player.PlayerRenderer r) r.addLayer(new com.newuniverse.nusmp.client.shishou.ShishouArmourLayer(r, e.getEntityModels()));

@@ -253,7 +253,8 @@ public final class SystemService {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SystemRules.RELEASE_TICKS, 1, false, false));
         s.announce("《Unleash Potential.》");
         LadyTalk.say(p, LadyTalk.Cat.RELEASE, now);
-        VfxSpawn.sendFollowing(sl, VfxShape.SPIRIT_AURA, p, p.position().add(0, 1.0, 0), 0xFFFFE9A8, 60, 1.2f);       // Potential Release: a rising aura round the wielder, not a blast
+        VfxSpawn.sendFollowing(sl, VfxShape.SPIRIT_AURA, p, p.position().add(0, 1.0, 0), 0xFFFFF4C2, 80, 1.4f);
+        VfxSpawn.sendFollowing(sl, VfxShape.SPIRIT_AURA, p, p.position().add(0, 0.5, 0), 0xFF3A1A5A, 80, 1.8f);          // white-gold glow with "shadowy fire" at the edges (research C.2)       // Potential Release: a rising aura round the wielder, not a blast
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.6f);
         boolean story = SystemGate.startsStory(gateOn, mastered, s.stage(), SCENES.containsKey(p.getUUID()), p.getHealth() / Math.max(1.0f, p.getMaxHealth()));
         if (story) {

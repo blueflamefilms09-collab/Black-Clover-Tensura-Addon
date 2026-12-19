@@ -57,7 +57,8 @@ public final class ClientShot {
     private static long started;
     private static int ticks, stage, wait, joinedTicks;
     private static boolean created;
-    private static int undeadI;
+    private static int undeadI, fxI;
+    private static final String[] SHINSO_FX = {"inferno_burst", "convergence", "quick_zone", "heavenly_eye", "slow_shield", "finishing_flash", "dimension_sword", "skill_taker", "parallel_thought", "high_speed_thought"};
     private static volatile String summonResult = "";
 
     public static void init() {
@@ -316,9 +317,38 @@ public final class ClientShot {
             }
             case 30 -> {
                 shot(mc, "system_10_hud");
-                stage = 9;
+                stage = 40;
                 wait = 10;
             }
+            // ---- the Shinso world scene (owner, 2026-12-19: "test to see what it looks like"): the worn Armour form from the front and the back, then every reworked cast, each shot a few ticks after it fired
+            case 40 -> {
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                net.minecraft.world.item.ItemStack sw = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
+                sw.set(com.newuniverse.nusmp.shishou.ShishouComponents.FORM.get(), com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR.ordinal());
+                mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sw);
+                mc.player.connection.sendCommand("time set day");
+                mc.player.connection.sendCommand("summon minecraft:zombie ~ ~ ~5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
+                fxI = 0;
+                stage = 41;
+                wait = 40;
+            }
+            case 41 -> { shot(mc, "system_shinso_armour_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 42; wait = 20; }
+            case 42 -> { shot(mc, "system_shinso_armour_back"); stage = 43; wait = 5; }
+            case 43 -> {
+                if (fxI >= SHINSO_FX.length) {
+                    var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;                       // the takeover banner, with made-up numbers
+                    if (feed != null) feed.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(2, 12, 62000, false, 80, 0, 24));
+                    mc.options.setCameraType(CameraType.FIRST_PERSON);
+                    stage = 45;
+                    wait = 25;
+                } else {
+                    mc.player.connection.sendCommand("multiverse shishou system cast " + SHINSO_FX[fxI]);
+                    stage = 44;
+                    wait = 9;
+                }
+            }
+            case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 14; }
+            case 45 -> { shot(mc, "system_shinso_takeover"); stage = 9; wait = 10; }
             default -> {
                 say("done");
                 mc.stop();

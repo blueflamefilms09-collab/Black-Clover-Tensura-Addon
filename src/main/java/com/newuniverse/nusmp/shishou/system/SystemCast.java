@@ -166,12 +166,14 @@ final class SystemCast {
         if (t == null) { say(p, "《No target in sight.》", ChatFormatting.GRAY); return false; }
         Vec3 at = t.position();
         for (LivingEntity v : near(p, sl, at, c.range, c.cap)) hit(p, sl, v, c.raw);                       // five copies, five spells, one point: one combined hit per target
-        for (int i = 0; i < 4; i++) {
-            double a = i * Math.PI / 2;
-            Vec3 from = at.add(Math.cos(a) * 4, 2.5, Math.sin(a) * 4);
-            VfxSpawn.send(sl, VfxShape.THREAD_LINE, from, at.add(0, 1, 0), 0xFFFFE9A8, 14, 0.8f);          // four lines of light converge on one coordinate
+        Vec3 core = at.add(0, 1, 0);
+        VfxSpawn.send(sl, VfxShape.MAGIC_CIRCLE, at.add(0, 0.05, 0), at.add(0, 1.05, 0), 0xFFFF2A2A, 40, 2.4f);                     // the red magic circle the five spells converge on (clip, S2 ep 5)
+        for (int i = 0; i < 5; i++) {                                                                                 // five translucent copies, each firing in orange-red and golden flame
+            double a = i * Math.PI * 2 / 5;
+            Vec3 from = at.add(Math.cos(a) * 5, 3.2, Math.sin(a) * 5);
+            VfxSpawn.send(sl, VfxShape.FLAME_TRAIL, from, core, i % 2 == 0 ? 0xFFFF4500 : 0xFFFFC93C, 18, 1.0f);
         }
-        VfxSpawn.send(sl, VfxShape.SEAL_TRINITY, at.add(0, 0.5, 0), at.add(0, 0.5, 0), 0xFFFFC93C, 30, 1.6f);     // and the seals close round it
+        VfxSpawn.send(sl, VfxShape.WEAPON_CONSTRUCTS, at.add(0, 1.2, 0), core, 0xFFBFE8FF, 24, 1.2f);                    // the sword copies, white-blue, round the target
         return true;
     }
 
@@ -292,7 +294,7 @@ final class SystemCast {
             t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 3, false, false));
         }
         Vec3 at = p.position().add(0, 0.2, 0);
-        VfxSpawn.send(sl, VfxShape.WIND_RING, at, at, 0xFFFFD700, 40, 3.5f);                                  // gold rings spread over the ground: the zone
+        VfxSpawn.send(sl, VfxShape.WIND_RING, at, at, 0xFF9FB3C8, 40, 3.5f);                                  // gold rings spread over the ground: the zone
         return true;
     }
 
@@ -384,7 +386,7 @@ final class SystemCast {
         if (got == null) { say(p, "《" + t.getName().getString() + " has no skill I can take.》", ChatFormatting.GRAY); return false; }
         data.touch();
         Vec3 at = t.position().add(0, t.getBbHeight() / 2, 0);
-        VfxSpawn.send(sl, VfxShape.MIRROR_PANE, at, p.getEyePosition(), 0xFFFFD98A, 30, 1.0f);
+        VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, at, p.getEyePosition(), 0xFFDA70D6, 20, 1.2f);                     // a purple-magenta beam like a blade (clip)
         sl.playSound(null, t.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.9f, 1.3f);
         p.sendSystemMessage(Component.literal("《Skill Taker SP: " + got + " taken from " + t.getName().getString() + ".》").withStyle(ChatFormatting.LIGHT_PURPLE));
         return true;
@@ -402,8 +404,7 @@ final class SystemCast {
             try { IExistence tg = TensuraStorages.getExistenceFrom(all.get(i)); if (tg != null) ep = tg.getEP(); } catch (RuntimeException | LinkageError e) { ep = 0.0; }
             if (ep > bestEp) { bestEp = ep; best = all.get(i); }
         }
-        Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(2.0));
-        VfxSpawn.send(sl, VfxShape.MIRROR_PANE, at, p.getEyePosition(), 0xFFFFE9A8, 30, 1.2f);
+        for (int i = 0; i < Math.min(6, all.size()); i++) VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, p.getEyePosition(), all.get(i).position().add(0, all.get(i).getBbHeight() * 0.8, 0), 0xFFFFFFFF, 14, 0.8f);       // white spikes shoot through the air and pierce them (clip)
         p.sendSystemMessage(Component.literal("《Heavenly Eye》 " + all.size() + " marked" + (best == null ? "" : " | strongest: " + best.getName().getString() + " (EP " + Math.round(bestEp) + (BalanceLaw.isBoss(best) ? ", BOSS" : "") + ")")).withStyle(ChatFormatting.GOLD));
         return true;
     }
@@ -419,8 +420,7 @@ final class SystemCast {
                 pr.hurtMarked = true;
             }
         });
-        Vec3 at = p.position().add(0, 0.2, 0);
-        VfxSpawn.send(sl, VfxShape.WATER_RING, at, at, 0xFF9FD8FF, 40, 3.0f);
+        VfxSpawn.sendFollowing(sl, VfxShape.MAGIC_CIRCLE, p, p.position().add(0, 0.1, 0), 0xFF00FFFF, 120, 1.8f);                // a cyan shield glyph round the wielder (clip)
         say(p, "《Slow Shield: projectiles near you crawl for 6 s.》", ChatFormatting.AQUA);
         return true;
     }
