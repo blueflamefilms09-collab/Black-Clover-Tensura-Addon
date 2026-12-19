@@ -61,6 +61,7 @@ public final class PactVoice {
             t.putInt("lang", data.lang);
             t.putInt("vol", data.volume);
             PactNet.toClient(p, t);
+            if (data.lang == 0 && PactSounds.has(t.getString("id"))) PactSounds.play(p, t.getString("id"), data.volume);
             return true;
         } catch (RuntimeException noConnection) {
             return false;

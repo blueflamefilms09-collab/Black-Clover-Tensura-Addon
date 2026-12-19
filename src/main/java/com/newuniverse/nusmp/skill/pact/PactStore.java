@@ -40,6 +40,7 @@ public final class PactStore extends SavedData {
         /** The storage of the deal skills: one SNBT string for each slot ("" = empty), 135 slots (Mephisto 243). The page that opens next. */
         public final List<String> storage = new ArrayList<>();
         public int storagePage, vaultPage;
+        public boolean guideMaker, guideClient;
         /** The Vault of Mephisto: 108 more places, one SNBT string each. */
         public final List<String> vault = new ArrayList<>();
         public long wagerDay; public int wagerCount;
@@ -155,7 +156,7 @@ public final class PactStore extends SavedData {
             t.put("store", sl);
             ListTag vl = new ListTag();
             for (String x : p.vault) vl.add(net.minecraft.nbt.StringTag.valueOf(x));
-            t.put("vault", vl); t.putInt("vpage", p.vaultPage); t.putInt("page", p.storagePage); t.putLong("wday", p.wagerDay); t.putInt("wn", p.wagerCount);
+            t.put("vault", vl); t.putInt("vpage", p.vaultPage); t.putBoolean("gm", p.guideMaker); t.putBoolean("gc", p.guideClient); t.putInt("page", p.storagePage); t.putLong("wday", p.wagerDay); t.putInt("wn", p.wagerCount);
             pl.add(t);
         }
         tag.put("players", pl);
@@ -204,7 +205,7 @@ public final class PactStore extends SavedData {
             for (int j = 0; j < sl.size() && j < 243; j++) p.storage.add(sl.getString(j));
             ListTag vl = t.getList("vault", Tag.TAG_STRING);
             for (int j = 0; j < vl.size() && j < 108; j++) p.vault.add(vl.getString(j));
-            p.vaultPage = t.getInt("vpage");
+            p.vaultPage = t.getInt("vpage"); p.guideMaker = t.getBoolean("gm"); p.guideClient = t.getBoolean("gc");
             p.storagePage = t.getInt("page"); p.wagerDay = t.getLong("wday"); p.wagerCount = t.getInt("wn");
             s.players.put(t.getUUID("id"), p);
         }

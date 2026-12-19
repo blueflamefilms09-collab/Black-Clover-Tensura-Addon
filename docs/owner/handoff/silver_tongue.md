@@ -63,3 +63,10 @@ Every voice line now appears as a chat message ("The Lady: ...", in the player's
 
 ## Client Under Contract is an EXTRA skill (owner, servers cap Unique skills)
 It was registered as Unique; it is now Extra (it still costs nothing, is given by signing a deal and removed with the last deal). Same id, so nothing else changes. A player who already has it keeps it.
+
+## Round with the owner's friends (2026-12-19)
+- Voice recordings (owner's yes, small): 9 English lines, 3 voices x 3 moments (signed, warning, done), made with ElevenLabs library voices (Andrew for D'Arby, Beth for Akeno, Arkadius for Master Wu; invented performances, not the real actors), about 285 credits. Files sounds/pact/*.ogg, events pact.<id>, played only to the one player (setting: voice, loudness; English only). Every other line stays chat text. The voices are now called D'Arby (the gambler), Akeno and Master Wu (with Lloyd's manner) in the menu and in chat.
+- Guide book: each new maker gets a written book (8 pages) once, each new client a short one.
+- Layout: everything on the scroll and in the book is cut (scissor) at the paper edge; the Task button moved inside the paper.
+- Mastery: every signed deal gives the maker 100 mastery (Silver Tongue 1,000), and Mephisto now needs the mastery, 1,000,000 max magicule AND at least 10 counted deals (setting pactEvolveDeals, 0 = off).
+- Client Under Contract is Extra (c5d93af2).

@@ -295,6 +295,7 @@ public final class PactService {
             SkillAPI.getSkillsFrom(signer).learnSkill(NUSkills.CLIENT_UNDER_CONTRACT.get().createDefaultInstance(), SkillMsg.t("pact.client_got", "You are now a Client Under Contract.").withStyle(ChatFormatting.GOLD));
         }
         PactBookItem.sign(signer, d);
+        makerInstance(maker).ifPresent(i -> { if (!isUltimate(maker)) { i.addMasteryPoint(maker, 100); i.markDirty(); } });   // every signed deal teaches the maker: ten counted deals master Silver Tongue (1,000)
         reconcile(signer, st);
         reconcile(maker, st);
         say(signer, "pact.signed", "Signed. %s", PactWords.sentence(d, PactService::nameOfId));
@@ -483,6 +484,7 @@ public final class PactService {
         PactDebts.sweep(server, st);
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             evolve(p);
+            if (isMaker(p)) PactGuide.give(p, st, true); else if (hasClientSkill(p)) PactGuide.give(p, st, false);
             if (isMaker(p) && p.getRandom().nextInt(90) == 0) PactVoice.say(p, p.getHealth() < p.getMaxHealth() * 0.3f ? "low_health" : "idle");   // now and then the voice speaks up in chat (about once in 7 minutes; the voice limiter keeps it rarer)
         }
         if (now - lastPrune > 3600_000L) { lastPrune = now; prune(st, now); }
@@ -497,6 +499,9 @@ public final class PactService {
             double max;
             try { max = EnergyHelper.getMaxMagicule(p); } catch (RuntimeException | LinkageError e) { return; }
             if (max < 1_000_000.0) return;
+            PactStore store = PactStore.get(p.getServer());
+            int[] counts = store.player(p.getUUID()).partners.values().stream().mapToInt(Integer::intValue).toArray();
+            if (PactRules.countedDeals(counts) < PactConfig.evolveDeals()) return;                       // the contracts are what make a master
             ManasSkillInstance m = NUSkills.MEPHISTO.get().createDefaultInstance();
             m.getOrCreateTag().merge(st.get().getOrCreateTag().copy());
             if (!sk.learnSkill(m, SkillMsg.t("pact.evolved", "Silver Tongue has become Mephisto, Maestro of Bargains.").withStyle(ChatFormatting.GOLD))) return;
