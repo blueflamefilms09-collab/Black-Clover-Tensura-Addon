@@ -78,6 +78,14 @@ public abstract class NUSkill extends Skill {
         return out;
     }
 
+    /** 6.94.0 (owner): Tensura's skill menus read the ROOT colour of getColoredName (orange for a Unique), so the root wears the skill's own first colour; the per-letter wave stays on the letters. */
+    @Override
+    public MutableComponent getColoredName() {
+        int[] cs = nameColors();
+        if (cs == null || cs.length < 1) return super.getColoredName();
+        return getName().withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(cs[0] & 0xFFFFFF));
+    }
+
     /** Two or more RGB colours the skill's name cycles through (animated gradient); null = the plain name. */
     protected int[] nameColors() { return classColours(); }
 

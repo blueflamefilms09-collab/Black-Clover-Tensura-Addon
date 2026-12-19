@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.94.0: a quote for every skill, skill names keep their own colour in the Tensura menu
+
+- **REPLACED (text only, ids kept):** the advancement title + in-character quote of 93 skills (`tools/quests/skill_quotes.py`, applied by `apply_skill_quotes.py`). Silver Tongue is now "A Deal Has Been Made": "Welcome to my table. Every deal has a price, and I am very persuasive when it comes to deals." (also in `pact_lines.json`).
+- **NEW:** Tensura's skill menu read the orange class colour; `NUSkill.getColoredName()` now carries the skill's own colour (Unlimited Gacha blue/purple, Silver Tongue / Mephisto / Client Under Contract silver, every other skill its own palette). Setting `visual.skillNameColours` off restores the old look.
+- **KEPT:** everything from 6.93.0; the advancement generator was NOT re-run (it would drop hand-made files).
+- **COST:** none (text and one colour lookup).
+- **NOT DONE:** the Shinso sword starting at level 10 is by design (START_LEVEL); the Shinso lane was asked to start fresh swords at level 1. Docs voice lines in `docs/owner/silver_tongue_pack` still carry the old wording (no recordings exist). Not seen in a game.
+
 ## 6.93.0: Tensura Law Manipulation ("law domination") cannot touch this mod's effects
 
 - **NEW:** `devil/dual/LawGuard` cancels any effect removal that comes from Tensura's Law Manipulation (Abnormality Cleanse) when the effect is one of this mod's (`anime_multiverse:*`) or a marked devil effect. Setting `devilDual.immunity.lawDomination` (default on; off restores the old behaviour). Test `LawGuardTest` also fails the build if a data file puts a mod effect into Tensura's `affected_by_law_manipulation` tag.
