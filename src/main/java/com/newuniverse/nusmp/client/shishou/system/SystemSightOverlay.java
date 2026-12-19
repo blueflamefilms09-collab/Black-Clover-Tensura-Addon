@@ -36,10 +36,10 @@ public final class SystemSightOverlay {
         if (now >= until) { kind = 0; return; }
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.options.hideGui && false) return;
-        float in = Math.min(1f, (now - since) / 400f), out = Math.min(1f, (until - now) / 600f), k = Math.min(in, out);
+        float in = Math.min(1f, (now - since) / 150f), out = Math.min(1f, (until - now) / 600f), k = Math.min(in, out);
         int w = g.guiWidth(), h = g.guiHeight();
         if (kind == 1) {                                                                                   // Heavensight: a grey sketch look, dark edges, white trails
-            g.fill(0, 0, w, h, argb(0x8A9096, 0.34f * k));
+            g.fill(0, 0, w, h, argb(0x8A9096, 0.5f * k));
             g.fillGradient(0, 0, w, h / 4, argb(0x000000, 0.45f * k), argb(0x000000, 0f));
             g.fillGradient(0, h - h / 4, w, h, argb(0x000000, 0f), argb(0x000000, 0.45f * k));
             for (int i = 0; i < 6; i++) {                                                                 // white aura trails drifting across the picture
@@ -48,7 +48,7 @@ public final class SystemSightOverlay {
                 g.fill(x, y, x + 60, y + 1, argb(0xFFFFFF, 0.55f * k));
             }
         } else {                                                                                           // Quick Zone: the world drains to #9FB3C8 and holds still
-            g.fill(0, 0, w, h, argb(0x9FB3C8, 0.30f * k));
+            g.fill(0, 0, w, h, argb(0x9FB3C8, 0.42f * k));
             g.fillGradient(0, 0, w, h, argb(0x000000, 0.0f), argb(0x1A2A44, 0.22f * k));
         }
     }

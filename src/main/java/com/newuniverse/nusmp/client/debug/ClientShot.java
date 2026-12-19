@@ -323,17 +323,16 @@ public final class ClientShot {
             // ---- the Shinso world scene (owner, 2026-12-19: "test to see what it looks like"): the worn Armour form from the front and the back, then every reworked cast, each shot a few ticks after it fired
             case 40 -> {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                for (String c : new String[]{"item replace entity @s armor.head with minecraft:air", "item replace entity @s armor.feet with minecraft:air", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set day"}) mc.player.connection.sendCommand(c);
                 net.minecraft.world.item.ItemStack sw = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
                 sw.set(com.newuniverse.nusmp.shishou.ShishouComponents.FORM.get(), com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR.ordinal());
                 mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sw);
-                mc.player.connection.sendCommand("time set day");
-                mc.player.connection.sendCommand("summon minecraft:zombie ~ ~ ~5 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
                 fxI = 0;
                 stage = 41;
-                wait = 40;
+                wait = 80;
             }
-            case 41 -> { shot(mc, "system_shinso_armour_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 42; wait = 20; }
-            case 42 -> { shot(mc, "system_shinso_armour_back"); stage = 43; wait = 5; }
+            case 41 -> { mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword()); shot(mc, "system_shinso_armour_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 42; wait = 20; }
+            case 42 -> { mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword()); shot(mc, "system_shinso_armour_back"); stage = 43; wait = 5; }
             case 43 -> {
                 if (fxI >= SHINSO_FX.length) {
                     var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;                       // the takeover banner, with made-up numbers
@@ -341,13 +340,16 @@ public final class ClientShot {
                     mc.options.setCameraType(CameraType.FIRST_PERSON);
                     stage = 45;
                     wait = 25;
-                } else {
-                    mc.player.connection.sendCommand("multiverse shishou system cast " + SHINSO_FX[fxI]);
-                    stage = 44;
-                    wait = 9;
+                } else {                                                                                       // a clean field and one fresh target for every cast
+                    mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword());
+                    mc.player.connection.sendCommand("kill @e[type=!minecraft:player]");
+                    mc.player.connection.sendCommand("summon minecraft:zombie 150 -60 155 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
+                    stage = 47;
+                    wait = 8;
                 }
             }
-            case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 14; }
+            case 47 -> { mc.player.connection.sendCommand("multiverse shishou system cast " + SHINSO_FX[fxI]); stage = 44; wait = 16; }
+            case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 45; }
             case 45 -> { shot(mc, "system_shinso_takeover"); stage = 9; wait = 10; }
             default -> {
                 say("done");
@@ -450,6 +452,12 @@ public final class ClientShot {
     }
 
     private static int[] libShotXp() { int[] x = new int[com.newuniverse.nusmp.shishou.system.SystemLibraryRules.SKILLS]; x[0] = 30; x[2] = 10; return x; }
+
+    private static net.minecraft.world.item.ItemStack armourSword() {
+        net.minecraft.world.item.ItemStack sw = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
+        sw.set(com.newuniverse.nusmp.shishou.ShishouComponents.FORM.get(), com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR.ordinal());
+        return sw;
+    }
 
     private static void serverResync(Minecraft mc, Player p) {
         var server = mc.getSingleplayerServer();
