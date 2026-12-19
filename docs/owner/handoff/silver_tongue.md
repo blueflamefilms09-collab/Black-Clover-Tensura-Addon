@@ -70,3 +70,6 @@ It was registered as Unique; it is now Extra (it still costs nothing, is given b
 - Layout: everything on the scroll and in the book is cut (scissor) at the paper edge; the Task button moved inside the paper.
 - Mastery: every signed deal gives the maker 100 mastery (Silver Tongue 1,000), and Mephisto now needs the mastery, 1,000,000 max magicule AND at least 10 counted deals (setting pactEvolveDeals, 0 = off).
 - Client Under Contract is Extra (c5d93af2).
+
+## Icons redone (main's request)
+Silver Tongue, Mephisto and Client Under Contract icons are new 32 px pixel art in a steel palette (bright silver scales on a dark shaded steel disc, steel frame; Mephisto iron and crimson with horns; Client a sheet with a red seal), made by tools/pact/gen_deal_icons.py; the 12-frame strips (textures/skill/extra and anim) have a travelling glint. The old files are kept in textures/skill/classic/pact_old/. The name colour change to silver (6.94.0) is untouched.
