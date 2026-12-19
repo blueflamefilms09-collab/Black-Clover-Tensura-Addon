@@ -33,6 +33,7 @@ public final class NamelessEvents {
 
     static void onDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof NamelessBoss nb) {
+            nb.titleCard("THE LICH FALLS", "The dead are free", 0.5f);
             nb.payOnce();
         } else if (e.getEntity() instanceof ServerPlayer p) {
             forget(p);

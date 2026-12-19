@@ -94,3 +94,6 @@ When the fight starts, three crying-obsidian cores stand on a ring (radius 11) r
 
 ## Stairs between floors (added)
 Each floor's stairs room has a one-block ladder shaft at its centre (a hole in the slab, a hole in the ceiling of the floor below, a ladder and a wall pillar behind it). `/multiverse nameless_boss dungeon build_all` builds all ten floors one under the other from where you stand (floor 1 at your feet, about 150 blocks of depth, one job at a time at 3,000 blocks a tick), with the ladders in. A single `dungeon build <n>` leaves the holes but adds no ladder. Traps and the monster-room waves are still not built.
+
+## Nameless intro and defeat (added)
+At the start of the fight every player within 60 blocks gets the title card NAMELESS / King of the Dead, a Wither groan and a ring of hell fire; when he falls, THE LICH FALLS / The dead are free with a deep groan. Cost: at most 16 packets pairs, once each. Music is still not done.
