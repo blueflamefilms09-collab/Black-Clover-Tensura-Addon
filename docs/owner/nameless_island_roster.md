@@ -97,3 +97,6 @@ Each floor's stairs room has a one-block ladder shaft at its centre (a hole in t
 
 ## Nameless intro and defeat (added)
 At the start of the fight every player within 60 blocks gets the title card NAMELESS / King of the Dead, a Wither groan and a ring of hell fire; when he falls, THE LICH FALLS / The dead are free with a deep groan. Cost: at most 16 packets pairs, once each. Music is still not done.
+
+## The island arena, redone for character (added)
+Same footprint and fight rules, now: six tall broken watch-towers on the rim (gold bands, a rune block, a soul lantern on top), a jagged crown of bone blocks on the rim wall, eight rune spokes from the dais, a ring of glowing crying obsidian round the dais, patches of soul soil and sculk on the ground, twelve bone spikes in a ring, and scattered graves (a low wall, often with a skeleton skull on it). Low-end friendly: only static blocks, no entities, no animated blocks, a handful of light sources (the crying obsidian ring and the lanterns), about 14,000 blocks built once per site, no per-tick work. An arena that was already built in a world keeps its old look until its site is rebuilt.
