@@ -169,3 +169,6 @@ The menu now lists only "Grimoire" (first and only entry), like the Shinso Syste
 
 ## Chunk 11: a key for the grimoire
 Besides the "Grimoire" entry of the skill menu and the skill key, a dedicated key opens the book: default B (Controls > Multiverse of Anime > "Open the Summoner Grimoire"). It sends the existing OPEN request; the server checks the skill and answers with the book. Cost: one key poll per client tick, one packet per press (server limit one per 10 ticks).
+
+## Chunk 12: the party rework (owner yes: "SURE")
+New display names (lang only, ids unchanged) and new move lists for the party skills as in `party_rework_proposal.md`, behind the server setting `partyRework` (default true; false = the old move lists). New move kinds: Riposte (a blow taken within 1.5 s is turned back x2), Last Prayer (allies near you survive one deadly blow, back at half health, 60 s: my simpler form of the revive), Arcane Chain (jumps to 2 more foes within 6 blocks), backward dashes (Lightstep, Evasive Roll), bleed (poison). Everything stays bounded (cooldown >= 2 s, <= 16 foes x 6 hits). Admin: `/skilltest` covers every skill; the setting is the switch. NOT done in this chunk: the new icon scenes (the Unique and Ultimate still use the earlier scenes; old PNGs were not changed), a `/multiverse party ready` command.

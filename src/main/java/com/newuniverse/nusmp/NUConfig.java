@@ -125,7 +125,7 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
-    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS;
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_ECHO_BOSSES;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_BOOK_VISIBLE;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
     public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
@@ -152,6 +152,7 @@ public final class NUConfig {
         SUMMONER_CARD_LOSS = b.comment("6.76.0: a card follower that falls loses its card from the book (the pack: Spare Page brings it back after 30 s, which only means something when a fallen card is lost). false = a fallen follower never costs its card.").define("summonerCardLoss", true);
         SUMMONER_MIREN = b.comment("Miren, the Cardless (pack file 4): the rival summoner with three trials (rewards: a free Rank B card, passive 10 early, the Blank Card recipe), a daily card duel and card skins. false = she is gone and nothing of hers runs.").define("summonerMiren", true);
         SUMMONER_MIREN_WANDER = b.comment("Miren may walk up to a Summoner by herself (at most one visit per 5 minutes per player, she leaves after 10 minutes). false = she only comes when an admin runs /multiverse miren spawn.").define("summonerMirenWander", true);
+        PARTY_REWORK = b.comment("The reworked move lists of the party hero skills (3 to 5 distinct moves each, see docs/owner/handoff/party_rework_proposal.md). false = the old move lists of before the rework.").define("partyRework", true);
         SUMMONER_ECHO = b.comment("The Blank Card (pack file 4): bosses leave echoes a Blank Card can catch and call as a Rank A follower for 90 s; Astrel is found with them. false = no echoes, no drops.").define("summonerEcho", true);
         SUMMONER_ECHO_BOSSES = b.comment("Entity ids (comma separated, e.g. minecraft:wither,minecraft:ender_dragon) whose echoes may be caught. Empty = every boss (tagged c:bosses, or 150 or more health). Never players, never followers.").define("summonerEchoBosses", "");
         SUMMONER_HELL_MODE = b.comment("6.76.0: Hell Mode (pack file 9): the Summoner's EP and mastery grow slower at the start and faster later, the followers are weaker at the start and stronger in the end; EP is never cut. false = normal growth and power 1.").define("summonerHellMode", true);
@@ -469,6 +470,7 @@ public final class NUConfig {
     public static boolean summonerGodSteps() { return live(SUMMONER_GOD_STEPS) && live(SUMMONER_REAL_FIGHTERS); }
     public static boolean summonerGrimoire() { return "grimoire".equals(live(SUMMONER_SCREEN)) && live(SUMMONER_REAL_FIGHTERS); }
     public static boolean summonerCardLoss() { return live(SUMMONER_CARD_LOSS); }
+    public static boolean partyRework() { return live(PARTY_REWORK); }
     public static boolean summonerEcho() { return live(SUMMONER_ECHO); }
     public static boolean summonerMiren() { return live(SUMMONER_MIREN); }
     public static boolean summonerMirenWander() { return live(SUMMONER_MIREN_WANDER); }

@@ -10,7 +10,7 @@ import java.util.List;
 public final class PartyTable {
     private PartyTable() {}
     public static final int MAX_HITS = 6, MIN_COOLDOWN = 2;
-    public enum Kind { STRIKE, AREA, LINE, DASH, BUFF, MIGHT, HEAL, SHIELD, CLEANSE, MARK }
+    public enum Kind { STRIKE, AREA, LINE, DASH, BUFF, MIGHT, HEAL, SHIELD, CLEANSE, MARK, PARRY, PRAYER }
     /** id, shown name, kind of action, power (raw damage / multiplier / heal share), range or radius (blocks), hits, cooldown (seconds), fx flags ("a,b=3"). */
     public record Move(String id, String name, Kind kind, double power, double range, int hits, int cooldown, String fx) {
         public boolean has(String flag) { for (String s : fx.split(",")) if (s.equals(flag) || s.startsWith(flag + "=")) return true; return false; }
@@ -19,14 +19,24 @@ public final class PartyTable {
     /** tier 0 extra, 1 unique, 2 ultimate; cls = ultimate class name (KING, LORD) or null. */
     /** A passive under the skill's toggle: kind ATTR (an attribute: key, amount = a fraction of the base value, or a flat number for armor, knockback_resistance and luck) or EFFECT (a potion effect: key, amount = the level), when cond is ALWAYS, LOW_HP (health under 35 %) or WATER (in water). */
     public record Passive(String id, String name, String kind, String key, double amount, String cond) {}
-    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves, Passive[] passives) {}
+    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves, Move[] oldMoves, Passive[] passives) {}
     public static final List<Def> ALL = List.of(
-        new Def("limit_break", "Limit Break", "krena", 0, null, "Krena's extra skill. Ten seconds of +25% damage and speed, then five seconds of weakness. Toggle it in the skill menu to switch on its passives: Keen Edge, Fleet-Footed.", "Krena",
+        new Def("limit_break", "Blade Frenzy", "krena", 0, null, "Krena's extra skill. Ten seconds of +25% damage and speed, then five seconds of weakness. Toggle it in the skill menu to switch on its passives: Keen Edge, Fleet-Footed.", "Krena",
+            new Move[]{
+            new Move("frenzy", "Frenzy", Kind.BUFF, 1.25, 0.0, 1, 60, "dur=10,weak=5,speed"),
+            new Move("riposte", "Riposte", Kind.PARRY, 2.0, 0.0, 1, 12, "dur=1.5"),
+            new Move("wind_step", "Wind Step", Kind.DASH, 8.0, 6.0, 1, 6, "")},
             new Move[]{
             new Move("limit", "Limit Break", Kind.BUFF, 1.25, 0.0, 1, 60, "dur=10,weak=5,speed"),
             new Move("slash", "Slash", Kind.STRIKE, 10.0, 4.0, 1, 4, "")},
             new Passive[]{new Passive("keen_edge", "Keen Edge", "ATTR", "attack_damage", 0.08, "ALWAYS"), new Passive("fleet_footed", "Fleet-Footed", "ATTR", "movement_speed", 0.06, "ALWAYS")}),
-        new Def("sword_saint", "Sword Saint", "krena", 1, null, "Krena's Unique. A saint of the sword: Limit Break, a slash, a flying sword, a fiery dive and a blade that heals. Toggle it in the skill menu to switch on its passives: Keen Edge, Fleet-Footed, Phoenix Blood.", "Krena",
+        new Def("sword_saint", "Heaven-Cleaver", "krena", 1, null, "Krena's Unique. A saint of the sword: Limit Break, a slash, a flying sword, a fiery dive and a blade that heals. Toggle it in the skill menu to switch on its passives: Keen Edge, Fleet-Footed, Phoenix Blood.", "Krena",
+            new Move[]{
+            new Move("frenzy", "Frenzy", Kind.BUFF, 1.25, 0.0, 1, 60, "dur=10,weak=5,speed"),
+            new Move("crescent_wave", "Crescent Wave", Kind.LINE, 12.0, 24.0, 1, 6, ""),
+            new Move("phoenix_dive", "Phoenix Dive", Kind.DASH, 20.0, 12.0, 1, 12, "ignite=6"),
+            new Move("mending_edge", "Mending Edge", Kind.STRIKE, 8.0, 4.0, 1, 8, "selfheal=0.1"),
+            new Move("guard_break", "Guard Break", Kind.STRIKE, 14.0, 4.0, 1, 10, "breakshield")},
             new Move[]{
             new Move("limit", "Limit Break", Kind.BUFF, 1.25, 0.0, 1, 60, "dur=10,weak=5,speed"),
             new Move("slash", "Slash", Kind.STRIKE, 14.0, 4.0, 1, 3, ""),
@@ -34,7 +44,14 @@ public final class PartyTable {
             new Move("phoenix_break", "Phoenix Break", Kind.DASH, 20.0, 12.0, 1, 12, "ignite=6"),
             new Move("healing_sword", "Healing Sword", Kind.STRIKE, 8.0, 4.0, 1, 8, "selfheal=0.1")},
             new Passive[]{new Passive("keen_edge", "Keen Edge", "ATTR", "attack_damage", 0.12, "ALWAYS"), new Passive("fleet_footed", "Fleet-Footed", "ATTR", "movement_speed", 0.09, "ALWAYS"), new Passive("phoenix_blood", "Phoenix Blood", "EFFECT", "regeneration", 0.0, "LOW_HP")}),
-        new Def("heavenly_rider_emperor", "Heavenly Rider Emperor", "krena", 2, "KING", "Krena's Ultimate. The dragon rider: Dragon Aura, Super Charge, Dimension Cut and Karma Flight. Limit Break no longer weakens. Toggle it in the skill menu to switch on its passives: Keen Edge, Fleet-Footed, Phoenix Blood, Dragon Heart.", "Krena",
+        new Def("heavenly_rider_emperor", "Skyfall Dragon Emperor", "krena", 2, "KING", "Krena's Ultimate. The dragon rider: Dragon Aura, Super Charge, Dimension Cut and Karma Flight. Limit Break no longer weakens. Toggle it in the skill menu to switch on its passives: Keen Edge, Fleet-Footed, Phoenix Blood, Dragon Heart.", "Krena",
+            new Move[]{
+            new Move("frenzy", "Frenzy", Kind.BUFF, 1.25, 0.0, 1, 40, "dur=10,speed,free"),
+            new Move("dragon_aura", "Dragon Aura", Kind.BUFF, 1.4, 0.0, 1, 60, "dur=20,speed"),
+            new Move("super_charge", "Super Charge", Kind.DASH, 35.0, 20.0, 1, 16, ""),
+            new Move("dimension_cut", "Dimension Cut", Kind.STRIKE, 28.0, 6.0, 1, 14, "pierce"),
+            new Move("karma_flight", "Karma Flight", Kind.STRIKE, 25.0, 8.0, 1, 20, "karma"),
+            new Move("wyrm_call", "Wyrm Call", Kind.AREA, 30.0, 8.0, 1, 30, "target=30,lift")},
             new Move[]{
             new Move("limit", "Limit Break", Kind.BUFF, 1.25, 0.0, 1, 40, "dur=10,speed,free"),
             new Move("dragon_aura", "Dragon Aura", Kind.BUFF, 1.4, 0.0, 1, 60, "dur=20,speed"),
@@ -43,19 +60,35 @@ public final class PartyTable {
             new Move("karma_flight", "Karma Flight", Kind.STRIKE, 25.0, 8.0, 1, 20, "karma"),
             new Move("slash", "Slash", Kind.STRIKE, 14.0, 4.0, 1, 2, "")},
             new Passive[]{new Passive("keen_edge", "Keen Edge", "ATTR", "attack_damage", 0.16, "ALWAYS"), new Passive("fleet_footed", "Fleet-Footed", "ATTR", "movement_speed", 0.12, "ALWAYS"), new Passive("phoenix_blood", "Phoenix Blood", "EFFECT", "regeneration", 0.0, "LOW_HP"), new Passive("dragon_heart", "Dragon Heart", "ATTR", "max_health", 0.2, "ALWAYS")}),
-        new Def("full_might", "Full Might", "dogora", 0, null, "Dogora's extra skill. The next hit lands three times as hard; it costs a fifth of your health and can never kill you. Toggle it in the skill menu to switch on its passives: Heavy Hands, Thick Hide.", "Dogora",
+        new Def("full_might", "Titan's Wrath", "dogora", 0, null, "Dogora's extra skill. The next hit lands three times as hard; it costs a fifth of your health and can never kill you. Toggle it in the skill menu to switch on its passives: Heavy Hands, Thick Hide.", "Dogora",
+            new Move[]{
+            new Move("wrath_hit", "Wrath Hit", Kind.MIGHT, 3.0, 0.0, 1, 30, "cost=0.2"),
+            new Move("ground_cleave", "Ground Cleave", Kind.LINE, 10.0, 10.0, 1, 8, ""),
+            new Move("war_roar", "War Roar", Kind.AREA, 0.0, 6.0, 1, 20, "slow,dur=4")},
             new Move[]{
             new Move("might", "Full Might", Kind.MIGHT, 3.0, 0.0, 1, 30, "cost=0.2"),
             new Move("heavy_blow", "Heavy Blow", Kind.STRIKE, 12.0, 4.0, 1, 6, "")},
             new Passive[]{new Passive("heavy_hands", "Heavy Hands", "ATTR", "attack_damage", 0.1, "ALWAYS"), new Passive("thick_hide", "Thick Hide", "ATTR", "armor", 2.0, "ALWAYS")}),
-        new Def("berserk_axe", "Berserk Axe", "dogora", 1, null, "Dogora's Unique. Full Might, a heavy blow, a blast that breaks the ground and a five-hit slaughter. Toggle it in the skill menu to switch on its passives: Heavy Hands, Thick Hide, Berserker's Blood.", "Dogora",
+        new Def("berserk_axe", "Blood-Forged Reaver", "dogora", 1, null, "Dogora's Unique. Full Might, a heavy blow, a blast that breaks the ground and a five-hit slaughter. Toggle it in the skill menu to switch on its passives: Heavy Hands, Thick Hide, Berserker's Blood.", "Dogora",
+            new Move[]{
+            new Move("wrath_hit", "Wrath Hit", Kind.MIGHT, 3.0, 0.0, 1, 30, "cost=0.2"),
+            new Move("quake_break", "Quake Break", Kind.AREA, 14.0, 5.0, 1, 9, "lift"),
+            new Move("reavers_frenzy", "Reaver's Frenzy", Kind.STRIKE, 6.0, 4.0, 5, 10, ""),
+            new Move("chain_hook", "Chain Hook", Kind.AREA, 4.0, 10.0, 1, 12, "pull"),
+            new Move("bleeding_edge", "Bleeding Edge", Kind.STRIKE, 10.0, 4.0, 1, 8, "poison,dur=4")},
             new Move[]{
             new Move("might", "Full Might", Kind.MIGHT, 3.0, 0.0, 1, 30, "cost=0.2"),
             new Move("heavy_blow", "Heavy Blow", Kind.STRIKE, 16.0, 4.0, 1, 5, ""),
             new Move("blast_break", "Blast Break", Kind.AREA, 14.0, 5.0, 1, 9, "lift"),
             new Move("slaughter", "Slaughter", Kind.STRIKE, 6.0, 4.0, 5, 10, "")},
             new Passive[]{new Passive("heavy_hands", "Heavy Hands", "ATTR", "attack_damage", 0.15000000000000002, "ALWAYS"), new Passive("thick_hide", "Thick Hide", "ATTR", "armor", 3.0, "ALWAYS"), new Passive("berserker_blood", "Berserker's Blood", "ATTR", "attack_damage", 0.22499999999999998, "LOW_HP")}),
-        new Def("annihilation_emperor", "Annihilation Emperor", "dogora", 2, "KING", "Dogora's Ultimate. Exploding Flame Strike, Formation Breaker and the Asura Double Hit; fire heals him. Toggle it in the skill menu to switch on its passives: Heavy Hands, Thick Hide, Berserker's Blood, Fire Eater.", "Dogora",
+        new Def("annihilation_emperor", "Cataclysm Emperor", "dogora", 2, "KING", "Dogora's Ultimate. Exploding Flame Strike, Formation Breaker and the Asura Double Hit; fire heals him. Toggle it in the skill menu to switch on its passives: Heavy Hands, Thick Hide, Berserker's Blood, Fire Eater.", "Dogora",
+            new Move[]{
+            new Move("wrath_hit", "Wrath Hit", Kind.MIGHT, 3.0, 0.0, 1, 25, "cost=0.1"),
+            new Move("exploding_flame", "Exploding Flame Strike", Kind.AREA, 50.0, 6.0, 1, 25, "ignite=8"),
+            new Move("formation_breaker", "Formation Breaker", Kind.AREA, 10.0, 8.0, 1, 20, "breakshield"),
+            new Move("asura_double_hit", "Asura Double Hit", Kind.STRIKE, 22.0, 5.0, 2, 12, ""),
+            new Move("molten_hide", "Molten Hide", Kind.SHIELD, 40.0, 0.0, 1, 30, "dur=12,resist")},
             new Move[]{
             new Move("might", "Full Might", Kind.MIGHT, 3.0, 0.0, 1, 25, "cost=0.1"),
             new Move("exploding_flame", "Exploding Flame Strike", Kind.AREA, 50.0, 6.0, 1, 25, "ignite=8"),
@@ -63,12 +96,22 @@ public final class PartyTable {
             new Move("asura_double_hit", "Asura Double Hit", Kind.STRIKE, 22.0, 5.0, 2, 12, ""),
             new Move("heavy_blow", "Heavy Blow", Kind.STRIKE, 16.0, 4.0, 1, 3, "")},
             new Passive[]{new Passive("heavy_hands", "Heavy Hands", "ATTR", "attack_damage", 0.2, "ALWAYS"), new Passive("thick_hide", "Thick Hide", "ATTR", "armor", 4.0, "ALWAYS"), new Passive("berserker_blood", "Berserker's Blood", "ATTR", "attack_damage", 0.3, "LOW_HP"), new Passive("fire_eater", "Fire Eater", "EFFECT", "fire_resistance", 0.0, "ALWAYS")}),
-        new Def("small_meteor", "Small Meteor", "cecile", 0, null, "Cecile's extra skill. A small meteor falls where you look (24 damage, a 5-block blast). Toggle it in the skill menu to switch on its passives: Spell Power, Star Sight.", "Cecile",
+        new Def("small_meteor", "Falling Star", "cecile", 0, null, "Cecile's extra skill. A small meteor falls where you look (24 damage, a 5-block blast). Toggle it in the skill menu to switch on its passives: Spell Power, Star Sight.", "Cecile",
+            new Move[]{
+            new Move("star_drop", "Star Drop", Kind.AREA, 24.0, 5.0, 1, 60, "target=30,ignite=4"),
+            new Move("star_spark", "Star Spark", Kind.STRIKE, 8.0, 30.0, 1, 3, ""),
+            new Move("star_veil", "Star Veil", Kind.BUFF, 1.0, 0.0, 1, 20, "dur=3,speed")},
             new Move[]{
             new Move("meteor", "Small Meteor", Kind.AREA, 24.0, 5.0, 1, 60, "target=30,ignite=4"),
             new Move("fire_bolt", "Fire Bolt", Kind.STRIKE, 8.0, 30.0, 1, 3, "ignite=4")},
             new Passive[]{new Passive("spell_power", "Spell Power", "ATTR", "attack_damage", 0.08, "ALWAYS"), new Passive("star_sight", "Star Sight", "EFFECT", "night_vision", 0.0, "ALWAYS")}),
-        new Def("great_mage", "Great Mage", "cecile", 1, null, "Cecile's Unique. Small Meteor and bolts of fire, ice, lightning and light. Toggle it in the skill menu to switch on its passives: Spell Power, Star Sight, Feather Fall.", "Cecile",
+        new Def("great_mage", "Archmage of the Four Rings", "cecile", 1, null, "Cecile's Unique. Small Meteor and bolts of fire, ice, lightning and light. Toggle it in the skill menu to switch on its passives: Spell Power, Star Sight, Feather Fall.", "Cecile",
+            new Move[]{
+            new Move("star_drop", "Star Drop", Kind.AREA, 24.0, 5.0, 1, 60, "target=30,ignite=4"),
+            new Move("arcane_chain", "Arcane Chain", Kind.STRIKE, 10.0, 30.0, 1, 5, "chain=3"),
+            new Move("mana_ring", "Mana Ring", Kind.SHIELD, 20.0, 0.0, 1, 20, "dur=8"),
+            new Move("gravity_well", "Gravity Well", Kind.AREA, 3.0, 8.0, 1, 18, "pull,slow,dur=4"),
+            new Move("prism_bolt", "Prism Bolt", Kind.STRIKE, 12.0, 30.0, 1, 3, "ignite=3,slow")},
             new Move[]{
             new Move("meteor", "Small Meteor", Kind.AREA, 24.0, 5.0, 1, 60, "target=30,ignite=4"),
             new Move("fire_bolt", "Fire Bolt", Kind.STRIKE, 10.0, 30.0, 1, 2, "ignite=5"),
@@ -76,7 +119,14 @@ public final class PartyTable {
             new Move("lightning_bolt", "Lightning Bolt", Kind.STRIKE, 10.0, 30.0, 1, 2, "lift"),
             new Move("light_bolt", "Light Bolt", Kind.STRIKE, 10.0, 30.0, 1, 2, "undeadx2")},
             new Passive[]{new Passive("spell_power", "Spell Power", "ATTR", "attack_damage", 0.12, "ALWAYS"), new Passive("star_sight", "Star Sight", "EFFECT", "night_vision", 0.0, "ALWAYS"), new Passive("feather_fall", "Feather Fall", "EFFECT", "slow_falling", 0.0, "ALWAYS")}),
-        new Def("magic_emperor", "Magic Emperor", "cecile", 2, "LORD", "Cecile's Ultimate. Stored Magic, a Sharpened Mind, the Abyss and the Great Meteor. Toggle it in the skill menu to switch on its passives: Spell Power, Star Sight, Feather Fall, Arcane Ward.", "Cecile",
+        new Def("magic_emperor", "Astral Sovereign", "cecile", 2, "LORD", "Cecile's Ultimate. Stored Magic, a Sharpened Mind, the Abyss and the Great Meteor. Toggle it in the skill menu to switch on its passives: Spell Power, Star Sight, Feather Fall, Arcane Ward.", "Cecile",
+            new Move[]{
+            new Move("great_meteor", "Great Meteor", Kind.AREA, 60.0, 7.0, 1, 60, "target=40,ignite=6"),
+            new Move("abyss", "Abyss", Kind.AREA, 4.0, 10.0, 4, 25, "pull"),
+            new Move("store_magic", "Store Magic", Kind.MIGHT, 3.0, 0.0, 1, 25, "cost=0"),
+            new Move("sharpened_mind", "Sharpened Mind", Kind.BUFF, 1.3, 0.0, 1, 40, "dur=20,free"),
+            new Move("arcane_chain", "Arcane Chain", Kind.STRIKE, 10.0, 30.0, 1, 4, "chain=3"),
+            new Move("mana_ring", "Mana Ring", Kind.SHIELD, 30.0, 0.0, 1, 15, "dur=8")},
             new Move[]{
             new Move("store_magic", "Store Magic", Kind.MIGHT, 3.0, 0.0, 1, 25, "cost=0"),
             new Move("sharpened_mind", "Sharpened Mind", Kind.BUFF, 1.3, 0.0, 1, 40, "dur=20,free"),
@@ -84,12 +134,22 @@ public final class PartyTable {
             new Move("great_meteor", "Great Meteor", Kind.AREA, 60.0, 7.0, 1, 60, "target=40,ignite=6"),
             new Move("fire_bolt", "Fire Bolt", Kind.STRIKE, 10.0, 30.0, 1, 2, "ignite=5")},
             new Passive[]{new Passive("spell_power", "Spell Power", "ATTR", "attack_damage", 0.16, "ALWAYS"), new Passive("star_sight", "Star Sight", "EFFECT", "night_vision", 0.0, "ALWAYS"), new Passive("feather_fall", "Feather Fall", "EFFECT", "slow_falling", 0.0, "ALWAYS"), new Passive("arcane_ward", "Arcane Ward", "EFFECT", "resistance", 0.0, "LOW_HP")}),
-        new Def("drops_of_god", "Drops of God", "keel", 0, null, "Keel's extra skill. One full heal for a friend (or yourself). Five minutes to recover. Toggle it in the skill menu to switch on its passives: Healing Hands, Divine Skin.", "Keel",
+        new Def("drops_of_god", "Tears of the Saint", "keel", 0, null, "Keel's extra skill. One full heal for a friend (or yourself). Five minutes to recover. Toggle it in the skill menu to switch on its passives: Healing Hands, Divine Skin.", "Keel",
+            new Move[]{
+            new Move("tear", "Tear of the Saint", Kind.HEAL, 1.0, 12.0, 1, 300, "one"),
+            new Move("dawn_touch", "Dawn Touch", Kind.HEAL, 0.25, 12.0, 1, 15, "one"),
+            new Move("purify", "Purify", Kind.CLEANSE, 0.0, 12.0, 1, 12, "one")},
             new Move[]{
             new Move("drops", "Drops of God", Kind.HEAL, 1.0, 12.0, 1, 300, "one"),
             new Move("heal", "Heal", Kind.HEAL, 0.25, 12.0, 1, 15, "one")},
             new Passive[]{new Passive("healing_hands", "Healing Hands", "EFFECT", "regeneration", 0.0, "ALWAYS"), new Passive("divine_skin", "Divine Skin", "ATTR", "max_health", 0.1, "ALWAYS")}),
-        new Def("saint", "Saint", "keel", 1, null, "Keel's Unique. Drops of God, Heal, Cleanse, a Holy Wall and an Undead Break. Toggle it in the skill menu to switch on its passives: Healing Hands, Divine Skin, Blessed Steps.", "Keel",
+        new Def("saint", "Sanctuary Warden", "keel", 1, null, "Keel's Unique. Drops of God, Heal, Cleanse, a Holy Wall and an Undead Break. Toggle it in the skill menu to switch on its passives: Healing Hands, Divine Skin, Blessed Steps.", "Keel",
+            new Move[]{
+            new Move("tear", "Tear of the Saint", Kind.HEAL, 1.0, 12.0, 1, 300, "one"),
+            new Move("sanctuary", "Sanctuary", Kind.SHIELD, 30.0, 0.0, 1, 25, "dur=10"),
+            new Move("radiant_smite", "Radiant Smite", Kind.AREA, 18.0, 6.0, 1, 10, "undead"),
+            new Move("blessing", "Blessing", Kind.HEAL, 0.05, 12.0, 1, 30, "team,regen,dur=15"),
+            new Move("dawn_touch", "Dawn Touch", Kind.HEAL, 0.25, 12.0, 1, 12, "one")},
             new Move[]{
             new Move("drops", "Drops of God", Kind.HEAL, 1.0, 12.0, 1, 300, "one"),
             new Move("heal", "Heal", Kind.HEAL, 0.4, 12.0, 1, 8, "one"),
@@ -97,7 +157,13 @@ public final class PartyTable {
             new Move("holy_wall", "Holy Wall", Kind.SHIELD, 30.0, 0.0, 1, 25, "dur=10"),
             new Move("undead_break", "Undead Break", Kind.AREA, 18.0, 6.0, 1, 10, "undead")},
             new Passive[]{new Passive("healing_hands", "Healing Hands", "EFFECT", "regeneration", 0.0, "ALWAYS"), new Passive("divine_skin", "Divine Skin", "ATTR", "max_health", 0.15000000000000002, "ALWAYS"), new Passive("blessed_steps", "Blessed Steps", "ATTR", "movement_speed", 0.06, "ALWAYS")}),
-        new Def("holy_emperor", "Holy Emperor", "keel", 2, "LORD", "Keel's Ultimate. The Divine Herb Garden, Cure-All and a Holy Wall; he takes 30% less damage. Toggle it in the skill menu to switch on its passives: Healing Hands, Divine Skin, Blessed Steps, Holy Ward.", "Keel",
+        new Def("holy_emperor", "Seraph of the Garden", "keel", 2, "LORD", "Keel's Ultimate. The Divine Herb Garden, Cure-All and a Holy Wall; he takes 30% less damage. Toggle it in the skill menu to switch on its passives: Healing Hands, Divine Skin, Blessed Steps, Holy Ward.", "Keel",
+            new Move[]{
+            new Move("herb_garden", "Divine Herb Garden", Kind.HEAL, 0.05, 12.0, 1, 40, "team,regen,dur=20"),
+            new Move("cure_all", "Cure-All", Kind.CLEANSE, 1.0, 12.0, 1, 60, "team,heal"),
+            new Move("last_prayer", "Last Prayer", Kind.PRAYER, 0.5, 12.0, 1, 120, "dur=60"),
+            new Move("sanctuary", "Sanctuary", Kind.SHIELD, 60.0, 0.0, 1, 20, "dur=10,resist"),
+            new Move("radiant_smite", "Radiant Smite", Kind.AREA, 18.0, 6.0, 1, 8, "undead")},
             new Move[]{
             new Move("herb_garden", "Divine Herb Garden", Kind.HEAL, 0.05, 12.0, 1, 40, "team,regen,dur=20"),
             new Move("cure_all", "Cure-All", Kind.CLEANSE, 1.0, 12.0, 1, 60, "team,heal"),
@@ -105,12 +171,22 @@ public final class PartyTable {
             new Move("holy_wall", "Holy Wall", Kind.SHIELD, 60.0, 0.0, 1, 20, "dur=10,resist"),
             new Move("undead_break", "Undead Break", Kind.AREA, 18.0, 6.0, 1, 8, "undead")},
             new Passive[]{new Passive("healing_hands", "Healing Hands", "EFFECT", "regeneration", 0.0, "ALWAYS"), new Passive("divine_skin", "Divine Skin", "ATTR", "max_health", 0.2, "ALWAYS"), new Passive("blessed_steps", "Blessed Steps", "ATTR", "movement_speed", 0.08, "ALWAYS"), new Passive("holy_ward", "Holy Ward", "EFFECT", "resistance", 0.0, "LOW_HP")}),
-        new Def("great_spirit_manifestation", "Great Spirit Manifestation", "sophie", 0, null, "Sophie's extra skill. A great spirit rises around you for a moment and strikes the foes close by. Toggle it in the skill menu to switch on its passives: Spirit Friend, Nature's Breath.", "Sophie",
+        new Def("great_spirit_manifestation", "Spirit Awakening", "sophie", 0, null, "Sophie's extra skill. A great spirit rises around you for a moment and strikes the foes close by. Toggle it in the skill menu to switch on its passives: Spirit Friend, Nature's Breath.", "Sophie",
+            new Move[]{
+            new Move("spirit_burst", "Spirit Burst", Kind.AREA, 14.0, 6.0, 1, 40, "lift"),
+            new Move("wisp", "Wisp", Kind.HEAL, 0.2, 12.0, 1, 15, "one"),
+            new Move("gale_lift", "Gale Lift", Kind.AREA, 4.0, 6.0, 1, 12, "lift")},
             new Move[]{
             new Move("spirit", "Great Spirit", Kind.AREA, 14.0, 6.0, 1, 40, "lift"),
             new Move("flame_spirit", "Flame Spirit", Kind.AREA, 8.0, 5.0, 1, 10, "ignite=4")},
             new Passive[]{new Passive("spirit_friend", "Spirit Friend", "ATTR", "movement_speed", 0.05, "ALWAYS"), new Passive("natures_breath", "Nature's Breath", "EFFECT", "water_breathing", 0.0, "ALWAYS")}),
-        new Def("spirit_caller", "Spirit Caller", "sophie", 1, null, "Sophie's Unique. Two small spirits of fire and water: one burns, one heals. Toggle it in the skill menu to switch on its passives: Spirit Friend, Nature's Breath, Forest Step.", "Sophie",
+        new Def("spirit_caller", "Elemental Conductor", "sophie", 1, null, "Sophie's Unique. Two small spirits of fire and water: one burns, one heals. Toggle it in the skill menu to switch on its passives: Spirit Friend, Nature's Breath, Forest Step.", "Sophie",
+            new Move[]{
+            new Move("flame_spirit", "Flame Spirit", Kind.AREA, 10.0, 5.0, 1, 6, "ignite=5"),
+            new Move("tide_spirit", "Tide Spirit", Kind.HEAL, 0.2, 12.0, 1, 12, "team"),
+            new Move("wind_spirit", "Wind Spirit", Kind.BUFF, 1.0, 0.0, 1, 30, "dur=15,speed,team"),
+            new Move("earth_spirit", "Earth Spirit", Kind.SHIELD, 20.0, 0.0, 1, 25, "dur=10,resist"),
+            new Move("spirit_burst", "Spirit Burst", Kind.AREA, 14.0, 6.0, 1, 20, "lift")},
             new Move[]{
             new Move("spirit", "Great Spirit", Kind.AREA, 14.0, 6.0, 1, 40, "lift"),
             new Move("flame_spirit", "Flame Spirit", Kind.AREA, 10.0, 5.0, 1, 6, "ignite=5"),
@@ -118,7 +194,13 @@ public final class PartyTable {
             new Move("wind_spirit", "Wind Spirit", Kind.BUFF, 1.0, 0.0, 1, 30, "dur=15,speed,team"),
             new Move("earth_spirit", "Earth Spirit", Kind.SHIELD, 20.0, 0.0, 1, 25, "dur=10,resist")},
             new Passive[]{new Passive("spirit_friend", "Spirit Friend", "ATTR", "movement_speed", 0.07500000000000001, "ALWAYS"), new Passive("natures_breath", "Nature's Breath", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("forest_step", "Forest Step", "EFFECT", "jump_boost", 0.0, "ALWAYS")}),
-        new Def("spirit_master", "Spirit Master", "sophie", 2, "KING", "Sophie's Ultimate. Four great spirits, the Blessing of the Spirit God, the Spring of Life and the Prayer Dance. Toggle it in the skill menu to switch on its passives: Spirit Friend, Nature's Breath, Forest Step, Spring Blood.", "Sophie",
+        new Def("spirit_master", "Spirit Sovereign", "sophie", 2, "KING", "Sophie's Ultimate. Four great spirits, the Blessing of the Spirit God, the Spring of Life and the Prayer Dance. Toggle it in the skill menu to switch on its passives: Spirit Friend, Nature's Breath, Forest Step, Spring Blood.", "Sophie",
+            new Move[]{
+            new Move("four_spirits", "Four Great Spirits", Kind.AREA, 20.0, 8.0, 1, 30, "lift,ignite=4,slow"),
+            new Move("blessing", "Blessing of the Spirit God", Kind.BUFF, 1.3, 0.0, 1, 60, "dur=20,team,speed,free"),
+            new Move("spring_of_life", "Spring of Life", Kind.HEAL, 1.0, 12.0, 1, 90, "team"),
+            new Move("prayer_dance", "Prayer Dance", Kind.HEAL, 0.05, 12.0, 1, 40, "team,regen,resist,dur=15"),
+            new Move("wisp", "Wisp", Kind.HEAL, 0.2, 12.0, 1, 10, "one")},
             new Move[]{
             new Move("four_spirits", "Four Great Spirits", Kind.AREA, 20.0, 8.0, 1, 30, "lift,ignite=4,slow"),
             new Move("blessing", "Blessing of the Spirit God", Kind.BUFF, 1.3, 0.0, 1, 60, "dur=20,team,speed,free"),
@@ -126,19 +208,35 @@ public final class PartyTable {
             new Move("prayer_dance", "Prayer Dance", Kind.HEAL, 0.05, 12.0, 1, 40, "team,regen,resist,dur=15"),
             new Move("spirit", "Great Spirit", Kind.AREA, 14.0, 6.0, 1, 8, "lift")},
             new Passive[]{new Passive("spirit_friend", "Spirit Friend", "ATTR", "movement_speed", 0.1, "ALWAYS"), new Passive("natures_breath", "Nature's Breath", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("forest_step", "Forest Step", "EFFECT", "jump_boost", 0.0, "ALWAYS"), new Passive("spring_blood", "Spring Blood", "EFFECT", "regeneration", 0.0, "ALWAYS")}),
-        new Def("arrow_of_light", "Arrow of Light", "formar", 0, null, "Formar's extra skill. A shaft of light that passes through up to five foes (18 damage). Toggle it in the skill menu to switch on its passives: Eagle Eye, Steady Hand.", "Formar",
+        new Def("arrow_of_light", "Lightfall Arrow", "formar", 0, null, "Formar's extra skill. A shaft of light that passes through up to five foes (18 damage). Toggle it in the skill menu to switch on its passives: Eagle Eye, Steady Hand.", "Formar",
+            new Move[]{
+            new Move("piercing_light", "Piercing Light", Kind.LINE, 18.0, 40.0, 1, 12, "pierce5"),
+            new Move("far_sight", "Far Sight", Kind.MARK, 0.0, 40.0, 1, 25, "glow=8"),
+            new Move("lightstep", "Lightstep", Kind.DASH, 0.0, 6.0, 1, 8, "back")},
             new Move[]{
             new Move("arrow", "Arrow of Light", Kind.LINE, 18.0, 40.0, 1, 12, "pierce5"),
             new Move("far_sight", "Far Sight", Kind.MARK, 0.0, 40.0, 1, 30, "glow=8")},
             new Passive[]{new Passive("eagle_eye", "Eagle Eye", "EFFECT", "night_vision", 0.0, "ALWAYS"), new Passive("steady_hand", "Steady Hand", "ATTR", "attack_speed", 0.08, "ALWAYS")}),
-        new Def("eagle_bow", "Eagle Bow", "formar", 1, null, "Formar's Unique. Arrow of Light, Far Sight, a Fire Dragon Shot and a Hard Shot. Toggle it in the skill menu to switch on its passives: Eagle Eye, Steady Hand, Light Feet.", "Formar",
+        new Def("eagle_bow", "Hawk-Eyed Marksman", "formar", 1, null, "Formar's Unique. Arrow of Light, Far Sight, a Fire Dragon Shot and a Hard Shot. Toggle it in the skill menu to switch on its passives: Eagle Eye, Steady Hand, Light Feet.", "Formar",
+            new Move[]{
+            new Move("piercing_light", "Piercing Light", Kind.LINE, 18.0, 40.0, 1, 12, "pierce5"),
+            new Move("fire_dragon_shot", "Fire Dragon Shot", Kind.LINE, 16.0, 30.0, 1, 10, "ignite=6"),
+            new Move("hard_shot", "Hard Shot", Kind.STRIKE, 14.0, 40.0, 1, 6, "pierce"),
+            new Move("falcon_mark", "Falcon Mark", Kind.MARK, 0.0, 40.0, 1, 20, "glow=10,weak"),
+            new Move("evasive_roll", "Evasive Roll", Kind.DASH, 0.0, 5.0, 1, 6, "back")},
             new Move[]{
             new Move("arrow", "Arrow of Light", Kind.LINE, 18.0, 40.0, 1, 12, "pierce5"),
             new Move("far_sight", "Far Sight", Kind.MARK, 0.0, 40.0, 1, 25, "glow=10"),
             new Move("fire_dragon_shot", "Fire Dragon Shot", Kind.LINE, 16.0, 30.0, 1, 10, "ignite=6"),
             new Move("hard_shot", "Hard Shot", Kind.STRIKE, 14.0, 40.0, 1, 6, "pierce")},
             new Passive[]{new Passive("eagle_eye", "Eagle Eye", "EFFECT", "night_vision", 0.0, "ALWAYS"), new Passive("steady_hand", "Steady Hand", "ATTR", "attack_speed", 0.12, "ALWAYS"), new Passive("light_feet", "Light Feet", "ATTR", "movement_speed", 0.09, "ALWAYS")}),
-        new Def("bow_emperor", "Bow Emperor", "formar", 2, "LORD", "Formar's Ultimate. The Endless Quiver, Gale and Lightning, a Clear Mirror, a Barrage and the Falling Star Arrow. Toggle it in the skill menu to switch on its passives: Eagle Eye, Steady Hand, Light Feet, Hawk's Focus.", "Formar",
+        new Def("bow_emperor", "Celestial Archer-King", "formar", 2, "LORD", "Formar's Ultimate. The Endless Quiver, Gale and Lightning, a Clear Mirror, a Barrage and the Falling Star Arrow. Toggle it in the skill menu to switch on its passives: Eagle Eye, Steady Hand, Light Feet, Hawk's Focus.", "Formar",
+            new Move[]{
+            new Move("gale_barrage", "Gale Barrage", Kind.LINE, 10.0, 40.0, 3, 14, "pierce5"),
+            new Move("clear_mirror", "Clear Mirror", Kind.BUFF, 1.25, 0.0, 1, 40, "dur=15,free"),
+            new Move("falling_star", "Falling Star Arrow", Kind.LINE, 55.0, 50.0, 1, 40, "pierce5"),
+            new Move("skyline", "Skyline", Kind.BUFF, 1.0, 0.0, 1, 30, "dur=15,speed"),
+            new Move("piercing_light", "Piercing Light", Kind.LINE, 18.0, 40.0, 1, 3, "pierce5")},
             new Move[]{
             new Move("gale_lightning", "Gale and Lightning", Kind.BUFF, 1.2, 0.0, 1, 40, "dur=10,speed"),
             new Move("clear_mirror", "Clear Mirror", Kind.BUFF, 1.25, 0.0, 1, 40, "dur=15,free"),
@@ -146,19 +244,35 @@ public final class PartyTable {
             new Move("falling_star", "Falling Star Arrow", Kind.LINE, 55.0, 50.0, 1, 40, "pierce5"),
             new Move("arrow", "Arrow of Light", Kind.LINE, 18.0, 40.0, 1, 3, "pierce5")},
             new Passive[]{new Passive("eagle_eye", "Eagle Eye", "EFFECT", "night_vision", 0.0, "ALWAYS"), new Passive("steady_hand", "Steady Hand", "ATTR", "attack_speed", 0.16, "ALWAYS"), new Passive("light_feet", "Light Feet", "ATTR", "movement_speed", 0.12, "ALWAYS"), new Passive("hawks_focus", "Hawk's Focus", "ATTR", "luck", 2.0, "ALWAYS")}),
-        new Def("combine", "Combine", "merle", 0, null, "Merle's extra skill. The golem arm grabs and pulls foes in, then punches. Toggle it in the skill menu to switch on its passives: Rock Skin, Golem Strength.", "Merle",
+        new Def("combine", "Stone Embrace", "merle", 0, null, "Merle's extra skill. The golem arm grabs and pulls foes in, then punches. Toggle it in the skill menu to switch on its passives: Rock Skin, Golem Strength.", "Merle",
+            new Move[]{
+            new Move("golem_arm", "Golem Arm", Kind.AREA, 6.0, 8.0, 1, 20, "pull"),
+            new Move("rock_shell", "Rock Shell", Kind.SHIELD, 15.0, 0.0, 1, 20, "dur=8"),
+            new Move("rubble_throw", "Rubble Throw", Kind.LINE, 10.0, 12.0, 1, 8, "")},
             new Move[]{
             new Move("grab", "Golem Arm", Kind.AREA, 6.0, 8.0, 1, 20, "pull"),
             new Move("rocket_arm", "Rocket Arm", Kind.LINE, 10.0, 12.0, 1, 8, "")},
             new Passive[]{new Passive("rock_skin", "Rock Skin", "ATTR", "armor", 3.0, "ALWAYS"), new Passive("golem_strength", "Golem Strength", "ATTR", "attack_damage", 0.08, "ALWAYS")}),
-        new Def("golem_pilot", "Golem Pilot", "merle", 1, null, "Merle's Unique. The golem arm, a rocket arm, a vibration fist and a cold shell. Toggle it in the skill menu to switch on its passives: Rock Skin, Golem Strength, Steady Stance.", "Merle",
+        new Def("golem_pilot", "Colossus Engineer", "merle", 1, null, "Merle's Unique. The golem arm, a rocket arm, a vibration fist and a cold shell. Toggle it in the skill menu to switch on its passives: Rock Skin, Golem Strength, Steady Stance.", "Merle",
+            new Move[]{
+            new Move("golem_arm", "Golem Arm", Kind.AREA, 6.0, 8.0, 1, 20, "pull"),
+            new Move("rocket_arm", "Rocket Arm", Kind.LINE, 14.0, 12.0, 1, 8, ""),
+            new Move("vibration_fist", "Vibration Fist", Kind.AREA, 12.0, 4.0, 1, 8, "lift"),
+            new Move("shell_shield", "Shell Shield", Kind.SHIELD, 25.0, 0.0, 1, 25, "dur=10,resist"),
+            new Move("repair_kit", "Repair Kit", Kind.HEAL, 0.2, 0.0, 1, 40, "")},
             new Move[]{
             new Move("grab", "Golem Arm", Kind.AREA, 6.0, 8.0, 1, 20, "pull"),
             new Move("rocket_arm", "Rocket Arm", Kind.LINE, 14.0, 12.0, 1, 8, ""),
             new Move("vibration_fist", "Vibration Fist", Kind.AREA, 12.0, 4.0, 1, 8, "lift"),
             new Move("cold_shell", "Cold Shell", Kind.SHIELD, 25.0, 0.0, 1, 25, "dur=10,resist")},
             new Passive[]{new Passive("rock_skin", "Rock Skin", "ATTR", "armor", 4.5, "ALWAYS"), new Passive("golem_strength", "Golem Strength", "ATTR", "attack_damage", 0.12, "ALWAYS"), new Passive("steady_stance", "Steady Stance", "ATTR", "knockback_resistance", 0.6000000000000001, "ALWAYS")}),
-        new Def("magic_rock_emperor", "Magic Rock Emperor", "merle", 2, "KING", "Merle's Ultimate. The Descent of the Dungeon Master, a Super Combine, Eye Beams and the Rail Cannon. Toggle it in the skill menu to switch on its passives: Rock Skin, Golem Strength, Steady Stance, Mountain Heart.", "Merle",
+        new Def("magic_rock_emperor", "Mountain-King's Dominion", "merle", 2, "KING", "Merle's Ultimate. The Descent of the Dungeon Master, a Super Combine, Eye Beams and the Rail Cannon. Toggle it in the skill menu to switch on its passives: Rock Skin, Golem Strength, Steady Stance, Mountain Heart.", "Merle",
+            new Move[]{
+            new Move("dungeon_master", "Descent of the Dungeon Master", Kind.BUFF, 1.5, 0.0, 1, 90, "dur=30,resist,speed"),
+            new Move("super_combine", "Super Combine", Kind.SHIELD, 60.0, 0.0, 1, 30, "dur=15,resist"),
+            new Move("eye_beams", "Eye Beams", Kind.AREA, 6.0, 8.0, 3, 10, ""),
+            new Move("rail_cannon", "Rail Cannon", Kind.LINE, 65.0, 40.0, 1, 30, "pierce5"),
+            new Move("golem_arm", "Golem Arm", Kind.AREA, 6.0, 8.0, 1, 6, "pull")},
             new Move[]{
             new Move("dungeon_master", "Descent of the Dungeon Master", Kind.BUFF, 1.5, 0.0, 1, 90, "dur=30,resist,speed"),
             new Move("super_combine", "Super Combine", Kind.SHIELD, 60.0, 0.0, 1, 30, "dur=15,resist"),
@@ -166,57 +280,106 @@ public final class PartyTable {
             new Move("rail_cannon", "Rail Cannon", Kind.LINE, 65.0, 40.0, 1, 30, "pierce5"),
             new Move("rocket_arm", "Rocket Arm", Kind.LINE, 14.0, 12.0, 1, 4, "")},
             new Passive[]{new Passive("rock_skin", "Rock Skin", "ATTR", "armor", 6.0, "ALWAYS"), new Passive("golem_strength", "Golem Strength", "ATTR", "attack_damage", 0.16, "ALWAYS"), new Passive("steady_stance", "Steady Stance", "ATTR", "knockback_resistance", 0.8, "ALWAYS"), new Passive("mountain_heart", "Mountain Heart", "ATTR", "max_health", 0.2, "ALWAYS")}),
-        new Def("hell_of_hunger", "Hell of Hunger", "luke", 0, null, "Luke's extra skill. Foes within eight blocks grow weak and slow for ten seconds. Toggle it in the skill menu to switch on its passives: Hunger's Edge, Curse Skin.", "Luke",
+        new Def("hell_of_hunger", "Famine Curse", "luke", 0, null, "Luke's extra skill. Foes within eight blocks grow weak and slow for ten seconds. Toggle it in the skill menu to switch on its passives: Hunger's Edge, Curse Skin.", "Luke",
+            new Move[]{
+            new Move("hunger_aura", "Hunger Aura", Kind.AREA, 0.0, 8.0, 1, 30, "weak,slow,dur=10"),
+            new Move("ravenous_bite", "Ravenous Bite", Kind.STRIKE, 8.0, 4.0, 1, 10, "selfheal=0.15"),
+            new Move("fading_light", "Fading Light", Kind.AREA, 2.0, 8.0, 1, 20, "blind")},
             new Move[]{
             new Move("hunger", "Hell of Hunger", Kind.AREA, 0.0, 8.0, 1, 30, "weak,slow,dur=10"),
             new Move("acid", "Acid", Kind.STRIKE, 6.0, 16.0, 1, 6, "poison")},
             new Passive[]{new Passive("hungers_edge", "Hunger's Edge", "ATTR", "attack_damage", 0.1, "LOW_HP"), new Passive("curse_skin", "Curse Skin", "ATTR", "armor", 2.0, "ALWAYS")}),
-        new Def("curse_spirit_user", "Curse Spirit User", "luke", 1, null, "Luke's Unique. Hell of Hunger, acid, poison and darkness. Toggle it in the skill menu to switch on its passives: Hunger's Edge, Curse Skin, Dark Sight.", "Luke",
+        new Def("curse_spirit_user", "Hexbinder", "luke", 1, null, "Luke's Unique. Hell of Hunger, acid, poison and darkness. Toggle it in the skill menu to switch on its passives: Hunger's Edge, Curse Skin, Dark Sight.", "Luke",
+            new Move[]{
+            new Move("hunger_aura", "Hunger Aura", Kind.AREA, 0.0, 8.0, 1, 30, "weak,slow,dur=10"),
+            new Move("acid_spit", "Acid Spit", Kind.STRIKE, 8.0, 16.0, 1, 4, "poison"),
+            new Move("poison_cloud", "Poison Cloud", Kind.AREA, 5.0, 6.0, 1, 10, "poison"),
+            new Move("hex_mark", "Hex Mark", Kind.STRIKE, 15.0, 16.0, 3, 14, "noboss"),
+            new Move("spirit_ward", "Spirit Ward", Kind.SHIELD, 15.0, 0.0, 1, 20, "dur=8")},
             new Move[]{
             new Move("hunger", "Hell of Hunger", Kind.AREA, 0.0, 8.0, 1, 30, "weak,slow,dur=10"),
             new Move("acid", "Acid", Kind.STRIKE, 8.0, 16.0, 1, 4, "poison"),
             new Move("poison_cloud", "Poison Cloud", Kind.AREA, 5.0, 6.0, 1, 10, "poison"),
             new Move("darkness", "Darkness", Kind.AREA, 3.0, 8.0, 1, 14, "blind")},
             new Passive[]{new Passive("hungers_edge", "Hunger's Edge", "ATTR", "attack_damage", 0.15000000000000002, "LOW_HP"), new Passive("curse_skin", "Curse Skin", "ATTR", "armor", 3.0, "ALWAYS"), new Passive("dark_sight", "Dark Sight", "EFFECT", "night_vision", 0.0, "ALWAYS")}),
-        new Def("onmyoji", "Onmyoji", "luke", 2, "LORD", "Luke's Ultimate. Yin and Yang, a wall of the spirit god, the Poison Swamp Wave and the Killing Seal. Toggle it in the skill menu to switch on its passives: Hunger's Edge, Curse Skin, Dark Sight, Shadow Step.", "Luke",
+        new Def("onmyoji", "Grand Seer of Yin and Yang", "luke", 2, "LORD", "Luke's Ultimate. Yin and Yang, a wall of the spirit god, the Poison Swamp Wave and the Killing Seal. Toggle it in the skill menu to switch on its passives: Hunger's Edge, Curse Skin, Dark Sight, Shadow Step.", "Luke",
+            new Move[]{
+            new Move("yin_yang", "Yin and Yang", Kind.AREA, 0.0, 10.0, 1, 40, "weak,slow,dur=20,teamboost"),
+            new Move("spirit_wall", "Wall of the Spirit God", Kind.SHIELD, 40.0, 0.0, 1, 25, "dur=10,resist"),
+            new Move("swamp_wave", "Poison Swamp Wave", Kind.AREA, 8.0, 9.0, 1, 20, "poison"),
+            new Move("killing_seal", "Killing Seal", Kind.STRIKE, 15.0, 16.0, 2, 20, "noboss"),
+            new Move("hex_mark", "Hex Mark", Kind.STRIKE, 15.0, 16.0, 3, 10, "noboss")},
             new Move[]{
             new Move("yin_yang", "Yin and Yang", Kind.AREA, 0.0, 10.0, 1, 40, "weak,slow,dur=20,teamboost"),
             new Move("spirit_wall", "Wall of the Spirit God", Kind.SHIELD, 40.0, 0.0, 1, 25, "dur=10,resist"),
             new Move("swamp_wave", "Poison Swamp Wave", Kind.AREA, 8.0, 9.0, 1, 20, "poison"),
             new Move("killing_seal", "Killing Seal", Kind.STRIKE, 15.0, 16.0, 2, 20, "noboss")},
             new Passive[]{new Passive("hungers_edge", "Hunger's Edge", "ATTR", "attack_damage", 0.2, "LOW_HP"), new Passive("curse_skin", "Curse Skin", "ATTR", "armor", 4.0, "ALWAYS"), new Passive("dark_sight", "Dark Sight", "EFFECT", "night_vision", 0.0, "ALWAYS"), new Passive("shadow_step", "Shadow Step", "ATTR", "movement_speed", 0.1, "ALWAYS")}),
-        new Def("mermaid_songstress", "Mermaid Songstress", "rosalina", 0, null, "Rosalina's extra skill. A song that stops the foes around you for two seconds. Toggle it in the skill menu to switch on its passives: Water Dancer, Swift Current.", "Rosalina",
+        new Def("mermaid_songstress", "Siren's Hush", "rosalina", 0, null, "Rosalina's extra skill. A song that stops the foes around you for two seconds. Toggle it in the skill menu to switch on its passives: Water Dancer, Swift Current.", "Rosalina",
+            new Move[]{
+            new Move("hush", "Hush", Kind.AREA, 0.0, 10.0, 1, 40, "freeze"),
+            new Move("lullaby", "Lullaby", Kind.AREA, 0.0, 10.0, 1, 25, "slow,dur=6"),
+            new Move("tide_chant", "Tide Chant", Kind.BUFF, 1.0, 0.0, 1, 30, "dur=15,team,speed")},
             new Move[]{
             new Move("song", "Stopping Song", Kind.AREA, 0.0, 10.0, 1, 40, "freeze"),
             new Move("cheer", "Cheer", Kind.BUFF, 1.1, 0.0, 1, 40, "dur=15,team,free")},
             new Passive[]{new Passive("water_dancer", "Water Dancer", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("swift_current", "Swift Current", "ATTR", "movement_speed", 0.08, "WATER")}),
-        new Def("song_princess", "Song Princess", "rosalina", 1, null, "Rosalina's Unique. Cheer, March and Hymn: one song at a time. Toggle it in the skill menu to switch on its passives: Water Dancer, Swift Current, Lilting Voice.", "Rosalina",
+        new Def("song_princess", "Tidesong Maiden", "rosalina", 1, null, "Rosalina's Unique. Cheer, March and Hymn: one song at a time. Toggle it in the skill menu to switch on its passives: Water Dancer, Swift Current, Lilting Voice.", "Rosalina",
+            new Move[]{
+            new Move("aria_courage", "Aria of Courage", Kind.BUFF, 1.1, 0.0, 1, 30, "dur=20,team,free"),
+            new Move("hymn_tides", "Hymn of the Tides", Kind.HEAL, 0.02, 12.0, 1, 30, "team,regen,dur=20"),
+            new Move("marching_song", "Marching Song", Kind.BUFF, 1.0, 0.0, 1, 30, "dur=20,team,speed"),
+            new Move("dirge", "Dirge", Kind.AREA, 0.0, 10.0, 1, 25, "weak,dur=10")},
             new Move[]{
             new Move("song", "Stopping Song", Kind.AREA, 0.0, 10.0, 1, 40, "freeze"),
             new Move("cheer", "Cheer", Kind.BUFF, 1.1, 0.0, 1, 30, "dur=20,team,free"),
             new Move("march", "March", Kind.BUFF, 1.0, 0.0, 1, 30, "dur=20,team,speed"),
             new Move("hymn", "Hymn", Kind.HEAL, 0.02, 12.0, 1, 30, "team,regen,dur=20")},
             new Passive[]{new Passive("water_dancer", "Water Dancer", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("swift_current", "Swift Current", "ATTR", "movement_speed", 0.12, "WATER"), new Passive("lilting_voice", "Lilting Voice", "EFFECT", "regeneration", 0.0, "ALWAYS")}),
-        new Def("song_emperor", "Song Emperor", "rosalina", 2, "LORD", "Rosalina's Ultimate. The High Song, a Dance in the Sky and a Requiem for the dead. Toggle it in the skill menu to switch on its passives: Water Dancer, Swift Current, Lilting Voice, Sea Grace.", "Rosalina",
+        new Def("song_emperor", "Abyssal Choir Sovereign", "rosalina", 2, "LORD", "Rosalina's Ultimate. The High Song, a Dance in the Sky and a Requiem for the dead. Toggle it in the skill menu to switch on its passives: Water Dancer, Swift Current, Lilting Voice, Sea Grace.", "Rosalina",
+            new Move[]{
+            new Move("high_song", "High Song", Kind.BUFF, 1.4, 0.0, 1, 45, "dur=15,team,speed,free"),
+            new Move("sky_dance", "Dance in the Sky", Kind.BUFF, 1.0, 0.0, 1, 40, "dur=15,team,speed,resist"),
+            new Move("requiem", "Requiem", Kind.AREA, 8.0, 10.0, 3, 12, "undead"),
+            new Move("siren_chorus", "Siren Chorus", Kind.AREA, 0.0, 14.0, 1, 45, "freeze"),
+            new Move("hymn_tides", "Hymn of the Tides", Kind.HEAL, 0.02, 12.0, 1, 15, "team,regen,dur=20")},
             new Move[]{
             new Move("high_song", "High Song", Kind.BUFF, 1.4, 0.0, 1, 45, "dur=15,team,speed,free"),
             new Move("sky_dance", "Dance in the Sky", Kind.BUFF, 1.0, 0.0, 1, 40, "dur=15,team,speed,resist"),
             new Move("requiem", "Requiem", Kind.AREA, 8.0, 10.0, 3, 12, "undead"),
             new Move("song", "Stopping Song", Kind.AREA, 0.0, 10.0, 1, 10, "freeze")},
             new Passive[]{new Passive("water_dancer", "Water Dancer", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("swift_current", "Swift Current", "ATTR", "movement_speed", 0.16, "WATER"), new Passive("lilting_voice", "Lilting Voice", "EFFECT", "regeneration", 0.0, "ALWAYS"), new Passive("sea_grace", "Sea Grace", "EFFECT", "jump_boost", 0.0, "ALWAYS")}),
-        new Def("overlords_fierce_slash", "Overlord's Fierce Slash", "igunomas", 0, null, "Igunomas' extra skill. A wide slash of twenty damage. Toggle it in the skill menu to switch on its passives: Water Born, Sea Strength.", "Igunomas",
+        new Def("overlords_fierce_slash", "Sea-Lord's Slash", "igunomas", 0, null, "Igunomas' extra skill. A wide slash of twenty damage. Toggle it in the skill menu to switch on its passives: Water Born, Sea Strength.", "Igunomas",
+            new Move[]{
+            new Move("fierce_slash", "Fierce Slash", Kind.AREA, 20.0, 5.0, 1, 15, "arc"),
+            new Move("tide_step", "Tide Step", Kind.DASH, 0.0, 8.0, 1, 8, ""),
+            new Move("thrust", "Three-Step Thrust", Kind.STRIKE, 7.0, 5.0, 3, 8, "")},
             new Move[]{
             new Move("slash", "Fierce Slash", Kind.AREA, 20.0, 5.0, 1, 15, "arc"),
             new Move("thrust", "Three-Step Thrust", Kind.STRIKE, 6.0, 5.0, 3, 8, "")},
             new Passive[]{new Passive("water_born", "Water Born", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("sea_strength", "Sea Strength", "ATTR", "attack_damage", 0.15, "WATER")}),
-        new Def("fish_world_king", "Fish World King", "igunomas", 1, null, "Igunomas' Unique, the only one without an Ultimate. A slash, a three-step thrust, a leg sweep and the Water Dragon Break; stronger in water. Toggle it in the skill menu to switch on its passives: Water Born, Sea Strength, Tide Speed.", "Igunomas",
+        new Def("fish_world_king", "Leviathan Lord", "igunomas", 1, null, "Igunomas' Unique, the only one without an Ultimate. A slash, a three-step thrust, a leg sweep and the Water Dragon Break; stronger in water. Toggle it in the skill menu to switch on its passives: Water Born, Sea Strength, Tide Speed.", "Igunomas",
+            new Move[]{
+            new Move("fierce_slash", "Fierce Slash", Kind.AREA, 20.0, 5.0, 1, 15, "arc"),
+            new Move("whirlpool", "Whirlpool", Kind.AREA, 3.0, 6.0, 1, 14, "pull,slow,dur=4"),
+            new Move("water_dragon", "Water Dragon Break", Kind.LINE, 18.0, 16.0, 1, 12, "slow"),
+            new Move("riptide", "Riptide", Kind.DASH, 8.0, 12.0, 1, 9, ""),
+            new Move("leg_sweep", "Leg Sweep", Kind.AREA, 8.0, 4.0, 1, 8, "lift")},
             new Move[]{
             new Move("slash", "Fierce Slash", Kind.AREA, 20.0, 5.0, 1, 15, "arc"),
             new Move("thrust", "Three-Step Thrust", Kind.STRIKE, 7.0, 5.0, 3, 6, ""),
             new Move("leg_sweep", "Leg Sweep", Kind.AREA, 8.0, 4.0, 1, 8, "lift"),
             new Move("water_dragon", "Water Dragon Break", Kind.LINE, 18.0, 16.0, 1, 12, "slow")},
             new Passive[]{new Passive("water_born", "Water Born", "EFFECT", "water_breathing", 0.0, "ALWAYS"), new Passive("sea_strength", "Sea Strength", "ATTR", "attack_damage", 0.22499999999999998, "WATER"), new Passive("tide_speed", "Tide Speed", "ATTR", "movement_speed", 0.15000000000000002, "WATER")}),
-        new Def("beast_god_fist", "Beast God Fist", "shia", 2, "KING", "Shia's Ultimate, the only one without earlier forms. Six beasts as a combo, and the Beast God Form. Toggle it in the skill menu to switch on its passives: Beast Claws, Wild Legs, Thick Fur, Beast Regen.", "Shia",
+        new Def("beast_god_fist", "Primal Beast-God Fist", "shia", 2, "KING", "Shia's Ultimate, the only one without earlier forms. Six beasts as a combo, and the Beast God Form. Toggle it in the skill menu to switch on its passives: Beast Claws, Wild Legs, Thick Fur, Beast Regen.", "Shia",
+            new Move[]{
+            new Move("wind_claws", "Wind Claws", Kind.STRIKE, 8.0, 5.0, 5, 4, ""),
+            new Move("panther", "Panther", Kind.DASH, 30.0, 14.0, 1, 10, ""),
+            new Move("tiger", "Tiger", Kind.STRIKE, 25.0, 5.0, 1, 8, "pierce"),
+            new Move("bear", "Bear", Kind.AREA, 20.0, 4.0, 1, 12, "weak"),
+            new Move("wind_god", "Wind God", Kind.AREA, 24.0, 6.0, 1, 14, "lift"),
+            new Move("exploding_fists", "Endless Exploding Fists", Kind.STRIKE, 12.0, 5.0, 6, 20, ""),
+            new Move("beast_form", "Beast God Form", Kind.BUFF, 1.5, 0.0, 1, 90, "dur=30,speed,free")},
             new Move[]{
             new Move("wind_claws", "Wind Claws", Kind.STRIKE, 8.0, 5.0, 5, 4, ""),
             new Move("panther", "Panther", Kind.DASH, 30.0, 14.0, 1, 10, ""),

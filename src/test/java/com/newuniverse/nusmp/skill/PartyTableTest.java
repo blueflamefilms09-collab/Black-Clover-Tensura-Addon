@@ -18,7 +18,7 @@ class PartyTableTest {
         for (Def d : PartyTable.ALL) {
             assertTrue(ids.add(d.id()), d.id());
             assertTrue(d.moves().length >= 1 && d.moves().length <= 8, d.id());
-            for (Move m : d.moves()) {
+            for (Move m : java.util.stream.Stream.concat(java.util.Arrays.stream(d.moves()), java.util.Arrays.stream(d.oldMoves())).toList()) {
                 assertTrue(m.hits() >= 1 && m.hits() <= PartyTable.MAX_HITS, d.id() + "." + m.id());
                 assertTrue(m.cooldown() >= PartyTable.MIN_COOLDOWN, d.id() + "." + m.id());
                 assertTrue(m.power() >= 0 && m.power() <= 100, d.id() + "." + m.id() + " power");
@@ -30,7 +30,9 @@ class PartyTableTest {
 
     @Test void everySkillHasSeveralMovesAndPassivesThatGrowWithTheTier() {
         for (Def d : PartyTable.ALL) {
-            if (d.tier() == 0) assertTrue(d.moves().length >= 2, d.id() + " an Extra has at least two moves");
+            assertTrue(d.moves().length >= (d.tier() == 0 ? 3 : 3) || d.id().equals("beast_god_fist"), d.id() + " has at least three moves");
+            assertTrue(d.oldMoves().length >= 1, d.id() + " keeps its old list");
+            if (d.tier() == 2) assertTrue(d.moves().length >= 5 || d.id().equals("beast_god_fist"), d.id() + " an Ultimate has at least five moves");
             assertEquals(Math.min(4, 2 + d.tier()), d.passives().length, d.id() + " passives");
             for (PartyTable.Passive q : d.passives()) {
                 assertTrue(q.kind().equals("ATTR") || q.kind().equals("EFFECT"), q.id());
