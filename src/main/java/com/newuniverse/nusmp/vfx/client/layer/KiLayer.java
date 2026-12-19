@@ -215,7 +215,8 @@ public class KiLayer extends AbstractVfxLayer {
     private void blast(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         float age = inst.ageTicks(ctx.partialTick);
         int col = inst.color;
-        int n = Mth.clamp(Math.round(inst.power), 1, 8);
+        boolean disc = inst.power >= 10f;                                      // power 10 = a Destructo Disc: one spinning flat disc instead of orbs
+        int n = disc ? 1 : Mth.clamp(Math.round(inst.power), 1, 8);
         Vector3f a = ctx.rel(inst.from(ctx)), b = ctx.rel(inst.to(ctx));
         float len = a.distance(b);
         float travel = Mth.clamp(len / 6f, 2f, 6f);
@@ -232,7 +233,10 @@ public class KiLayer extends AbstractVfxLayer {
             if (t <= 1) {
                 Vector3f pos = lerp(a, end, t), tail = lerp(a, end, Math.max(0, t - 0.4f));
                 buf.beam(ctx, BEAM, VfxBlend.ADD, tail, pos, 0.04f, 0.34f, 1, 0, al(col, 0.1f), al(hot(col, 0.3f), 0.9f));
-                orb(ctx, buf, pos, 0.16f, col, 1);
+                if (disc) {
+                    if (buf.hasBudget(8)) buf.ring(RING, VfxBlend.ADD, VfxPose.facing(pos, new Vector3f(0.15f, 1f, 0.1f).normalize()), 0.28f, 0.62f, ctx.seg(12, 6), 3, age * 0.45f, al(hot(col, 0.5f), 0.95f));
+                    orb(ctx, buf, pos, 0.1f, col, 1);
+                } else orb(ctx, buf, pos, 0.16f, col, 1);
             } else {
                 float p = (age - i * 1.2f - travel) / 5f;
                 if (p >= 1) continue;
@@ -253,7 +257,8 @@ public class KiLayer extends AbstractVfxLayer {
         float len = a.distance(b);
         float extend = VfxAnim.easeOutCubic(Mth.clamp(age / 3f, 0, 1));
         float fade = life(inst, age, 0, 8);
-        float w = inst.power * (0.35f + 0.65f * fade) * (1 + 0.06f * Mth.sin(age * 2.3f));
+        int style = (int) (inst.power / 10f);                                   // 0 Kamehameha, 1 spiral (Special Beam Cannon), 2 triple (Tri-Beam); power % 10 = half-width
+        float w = (inst.power % 10f) * (0.35f + 0.65f * fade) * (1 + 0.06f * Mth.sin(age * 2.3f));
         Vector3f head = new Vector3f(dir).mul(len * extend).add(a);
 
         // the sphere at the hands
@@ -278,6 +283,26 @@ public class KiLayer extends AbstractVfxLayer {
                 float ph = Mth.frac(age * 0.09f + k / (float) rings);
                 Vector3f at = new Vector3f(dir).mul(len * extend * ph).add(a);
                 buf.ring(RING, VfxBlend.ADD, VfxPose.facing(at, dir), w * 1.2f, w * 1.9f, rs, 2, age * 0.05f, al(hot(col, 0.4f), 0.55f * (1 - ph) * fade));
+            }
+        }
+        if (style > 0 && len * extend > 0.05f) {
+            Vector3f u = new Vector3f(dir).cross(0, 1, 0);
+            if (u.lengthSquared() < 1e-6f) u.set(1, 0, 0);
+            u.normalize();
+            Vector3f v = new Vector3f(dir).cross(u).normalize();
+            if (style == 1) {                                                         // the corkscrew round the core: 14 sparks along a helix
+                int hn = ctx.seg(14, 6);
+                for (int i = 0; i < hn && buf.hasBudget(4); i++) {
+                    float t = (float) i / hn * extend, ph = t * len * 1.4f - age * 0.9f;
+                    Vector3f at = new Vector3f(dir).mul(len * t).add(a).add(new Vector3f(u).mul(Mth.cos(ph) * w * 1.7f)).add(new Vector3f(v).mul(Mth.sin(ph) * w * 1.7f));
+                    buf.billboard(ctx, SPARK, VfxBlend.ADD, at, 0.45f, ph, al(hot(col, 0.5f), 0.9f * fade));
+                }
+            } else {                                                                  // three thin beams at the corners of a triangle
+                for (int k = 0; k < 3 && buf.hasBudget(4); k++) {
+                    float ang = k * Mth.TWO_PI / 3f + age * 0.05f;
+                    Vector3f off = new Vector3f(u).mul(Mth.cos(ang) * w * 1.6f).add(new Vector3f(v).mul(Mth.sin(ang) * w * 1.6f));
+                    buf.beam(ctx, BEAM, VfxBlend.ADD, new Vector3f(a).add(off), new Vector3f(head).add(off), w * 0.5f, w * 0.5f, ctx.seg(4, 2), -age * 0.6f, al(hot(col, 0.8f), fade), al(hot(col, 0.8f), fade));
+                }
             }
         }
         // the ball at the head while it shoots out

@@ -53,6 +53,7 @@ final class DbMoves {
         };
         if (done && mv.has(DbRules.SELF_COST) && mv.prim() != DbRules.Prim.DETONATE) p.setHealth(Math.max(2f, p.getHealth() - p.getMaxHealth() * 0.25f));
         if (done) SkillFx.sound(level, p.position(), net.minecraft.sounds.SoundEvents.BEACON_ACTIVATE, 0.7f, 1.4f);
+        if (done) DbAnimeFx.play(level, p, mode, mv);                                  // the anime look (KI_* shapes), next to the old effects
         return done;
     }
 
