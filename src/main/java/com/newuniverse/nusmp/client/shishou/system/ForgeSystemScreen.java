@@ -92,16 +92,19 @@ public class ForgeSystemScreen extends SystemScreen {
         g.drawString(font, s, x, sy(py) - 4, color, false);
     }
 
+    /** A label never gets cut off now (owner: "needs the system lady" was clipped): too wide for its box, it shrinks to fit (down to 55 %), and only then is it trimmed. */
     private void centred(GuiGraphics g, String t, double cx, double cy, int color, int maxPanelW) {
-        String s = font.plainSubstrByWidth(t, Math.max(8, (int) (maxPanelW * K)));
-        g.drawString(font, s, sx(cx) - font.width(s) / 2, sy(cy) - 4, color, false);
+        small(g, t, cx, cy, color, 1f, maxPanelW);
     }
 
     private void small(GuiGraphics g, String t, double cx, double cy, int color, float scale, int maxPanelW) {
         g.pose().pushPose();
         g.pose().translate(sx(cx), sy(cy), 0);
-        g.pose().scale(scale, scale, 1f);
-        String s = font.plainSubstrByWidth(t, (int) (maxPanelW * K / scale));
+        float fit = scale;
+        int limit = Math.max(8, (int) (maxPanelW * K)), full = font.width(t);
+        if (full * fit > limit) fit = Math.max(0.55f * scale, limit / (float) full);          // shrink to fit instead of cutting the end off
+        g.pose().scale(fit, fit, 1f);
+        String s = font.plainSubstrByWidth(t, (int) (limit / fit));
         g.drawString(font, s, -font.width(s) / 2, -4, color, false);
         g.pose().popPose();
     }
@@ -435,9 +438,11 @@ public class ForgeSystemScreen extends SystemScreen {
     private float bookOpenAt;
     private static final double[] SHELF_Y = {187, 270, 352, 432};                 // the white shelf lines of the picture, measured
 
-    /** Panel-space left edge and top of book i on its shelf: two books per shelf, nudged in alternate rows so the shelf does not read as a grid. */
-    private static double bookX(int i) { int k = i / 2, j = i % 2; return j == 0 ? 96 + 12 * (k % 2) : 262 - 12 * (k % 2); }
-    private static double bookTop(int i) { return SHELF_Y[i / 2] - 62; }
+    // the shelf (owner, 2026-12-19): our own, drawn over the picture so no book overlaps its art: seven rows of four books, one concept per row (SystemLibraryRules.ROWS / LAYOUT)
+    private static final int SH_X = 104, SH_Y = 112, SH_ROW = 46, SH_COL = 84, SH_BOOK_X = 206;
+    private static double bookX(int slot) { return SH_BOOK_X + (slot % SystemLibraryRules.PER_ROW) * SH_COL; }
+    private static double bookBase(int slot) { return SH_Y + (slot / SystemLibraryRules.PER_ROW) * SH_ROW + SH_ROW - 6; }
+    private static int bookH(int book) { return 30 + (book * 7 % 9); }
 
     private int wrap(GuiGraphics g, String t, double px, double py, int widthPanel, int color, int maxLines, int lineH) {
         int n = 0;
@@ -449,40 +454,52 @@ public class ForgeSystemScreen extends SystemScreen {
         return n;
     }
 
-    /** The bookshelf: eight books stand out of the picture's shelves (a book lifts when hovered, a gem marks a book read through); the three cards on the right tell the desk, the hovered book and what the Library gives. Click a book to open it. */
+    /** The bookshelf: seven rows of four real books (one concept per row, a gem on a book read through, a letter on some), drawn on a panel of its own; a book lifts when hovered, a click opens it; the desk card is on the right. */
     private void libraryBooks(GuiGraphics g, int mx, int my) {
         if (openBook >= 0) { openedBook(g, mx, my); return; }
         hoverBook = -1;
-        for (int i = 0; i < SystemLibraryRules.BOOKS; i++) {
-            double px = bookX(i), py = bookTop(i);
-            boolean hot = mx >= sx(px) && mx < sx(px + 24) && my >= sy(py - 6) && my < sy(py + 62);
+        g.fillGradient(sx(SH_X - 6), sy(SH_Y - 6), sx(520), sy(SH_Y + 7 * SH_ROW + 2), argb(0x0B1530, 0.97f), argb(0x070E22, 0.97f));
+        g.renderOutline(sx(SH_X - 6), sy(SH_Y - 6), sx(520) - sx(SH_X - 6), sy(SH_Y + 7 * SH_ROW + 2) - sy(SH_Y - 6), argb(0x78DCF5, 0.6f));
+        for (int r = 0; r < SystemLibraryRules.ROWS.length; r++) {
+            int rgb = SystemSkillCatalogue.COLOURS[1 + r % (SystemSkillCatalogue.COLOURS.length - 1)];
+            double base = SH_Y + r * SH_ROW + SH_ROW - 6;
+            text(g, SystemLibraryRules.ROWS[r].toUpperCase(java.util.Locale.ROOT), SH_X + 4, base - 20, rgb | 0xFF000000, false, 90);
+            g.fill(sx(SH_X + 92), sy(base), sx(508), sy(base + 3), argb(0xD2DCEB, 0.85f));                          // the shelf board
+            g.fill(sx(SH_X + 92), sy(base + 3), sx(508), sy(base + 5), argb(0x283450, 0.9f));
+        }
+        for (int slot = 0; slot < SystemLibraryRules.LAYOUT.length; slot++) {
+            int i = SystemLibraryRules.LAYOUT[slot];
+            double px = bookX(slot), h = bookH(i), py = bookBase(slot) - h;
+            boolean hot = mx >= sx(px) && mx < sx(px + 30) && my >= sy(py - 8) && my < sy(py + h);
             if (hot) hoverBook = i;
             int n = SystemLibraryRules.learnedIn(v.libLearned(), i);
-            int rgb = SystemSkillCatalogue.COLOURS[1 + i % (SystemSkillCatalogue.COLOURS.length - 1)];
-            double lift = hot ? 7 : 0;
-            g.fill(sx(px + 1), sy(py - lift + 2), sx(px + 25), sy(py + 62 - lift + 2), argb(0x000000, 0.35f));           // the shadow on the shelf
-            g.fill(sx(px), sy(py - lift), sx(px + 24), sy(py + 62 - lift), argb(rgb, hot ? 0.95f : 0.72f));
-            g.renderOutline(sx(px), sy(py - lift), sx(px + 24) - sx(px), sy(py + 62 - lift) - sy(py - lift), argb(hot ? 0xFFFFFF : 0xEFE589, 0.9f));
-            g.fill(sx(px + 3), sy(py - lift + 9), sx(px + 21), sy(py - lift + 11), argb(0xEFE589, 0.85f));                  // two gold bands
-            g.fill(sx(px + 3), sy(py - lift + 50), sx(px + 21), sy(py - lift + 52), argb(0xEFE589, 0.85f));
-            String ch = SystemLibraryRules.book(i).tag().substring(0, 1);
-            g.drawString(font, ch, sx(px + 12) - font.width(ch) / 2, sy(py - lift + 28) - 4, 0xFF0A1230, false);
-            if (n >= SystemLibraryRules.SKILLS_PER_BOOK) fillCircle(g, sx(px + 12), sy(py - lift - 4), sw(4), argb(0x78DCF5, 0.95f));
-            else if (n > 0) fillCircle(g, sx(px + 12), sy(py - lift - 4), sw(3), argb(0xEFE589, 0.95f));
+            int rgb = SystemSkillCatalogue.COLOURS[1 + (slot / SystemLibraryRules.PER_ROW) % (SystemSkillCatalogue.COLOURS.length - 1)];
+            double lift = hot ? 6 : 0;
+            g.fill(sx(px + 1), sy(py - lift + 2), sx(px + 31), sy(py + h - lift + 2), argb(0x000000, 0.35f));
+            g.fill(sx(px), sy(py - lift), sx(px + 30), sy(py + h - lift), argb(rgb, (hot ? 0.95f : 0.55f + 0.05f * (i % 4))));
+            g.renderOutline(sx(px), sy(py - lift), sx(px + 30) - sx(px), sy(py + h - lift) - sy(py - lift), argb(hot ? 0xFFFFFF : 0xEFE589, 0.9f));
+            g.fill(sx(px + 3), sy(py - lift + 5), sx(px + 27), sy(py - lift + 8), argb(0xEFE589, 0.85f));                // two gold bands
+            g.fill(sx(px + 3), sy(py - lift + h - 11), sx(px + 27), sy(py - lift + h - 8), argb(0xEFE589, 0.85f));
+            if ((slot + i) % 3 != 1) {                                                                                  // a letter on some books, every so often
+                String ch = SystemLibraryRules.book(i).tag().substring(0, 1);
+                g.drawString(font, ch, sx(px + 15) - font.width(ch) / 2, sy(py - lift + h / 2) - 4, 0xFF0A1230, false);
+            }
+            if (n >= SystemLibraryRules.SKILLS_PER_BOOK) fillCircle(g, sx(px + 15), sy(py - lift - 4), sw(4), argb(0x78DCF5, 0.95f));
+            else if (n > 0) fillCircle(g, sx(px + 15), sy(py - lift - 4), sw(3), argb(0xEFE589, 0.95f));
         }
         long m = v.libLearned();
-        String[] title = {"Reading desk", hoverBook >= 0 ? SystemLibraryRules.book(hoverBook).title() : "The shelf", "What it gives"};
-        String[] sub = {v.libCool() > 0 ? "resting " + v.libCool() + " s" : "free  -  " + SystemLibraryRules.STUDY_COST + " points a try",
-                hoverBook >= 0 ? SystemLibraryRules.learnedIn(m, hoverBook) + " / " + SystemLibraryRules.SKILLS_PER_BOOK + " read  -  click to open" : "Click a book to open it",
-                SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " skills  -  " + (100 - (int) Math.round(SystemLibraryRules.restFactor(m) * 100)) + "% rests, " + (100 - (int) Math.round(SystemLibraryRules.discounted(100, m))) + "% cost"};
-        String[] tg = {"DSK", hoverBook >= 0 ? SystemLibraryRules.book(hoverBook).tag() : "LIB", "SKL"};
-        int[] ys = {168, 281, 394};
-        for (int i = 0; i < 3; i++) {
-            small(g, tg[i], 421, ys[i], i == 0 && v.libCool() > 0 ? GREY : CYAN, 2f, 110);
-            text(g, title[i], 498, ys[i] - 10, WHITE, false, 220);
-            text(g, sub[i], 498, ys[i] + 10, 0xFFA8F0D0, false, 220);
-        }
-        if (hoverBook >= 0) { hoverCast = 0; tip[0] = SystemLibraryRules.book(hoverBook).title(); tip[1] = SystemLibraryRules.book(hoverBook).a().name() + " and " + SystemLibraryRules.book(hoverBook).b().name(); }
+        text(g, "READING DESK", 536, 124, GOLD, false, 110);
+        text(g, v.libCool() > 0 ? "resting " + v.libCool() + " s" : "free - " + SystemLibraryRules.STUDY_COST + " pts a try", 536, 140, v.libCool() > 0 ? GREY : 0xFFA8F0D0, false, 110);
+        text(g, SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " read", 536, 160, CYAN, false, 110);
+        text(g, "Casts: -" + (100 - (int) Math.round(SystemLibraryRules.discounted(100L, m))) + "% cost", 536, 180, 0xFFA8F0D0, false, 110);
+        text(g, "-" + (100 - (int) Math.round(SystemLibraryRules.restFactor(m) * 100)) + "% rest, +" + SystemLibraryRules.damageBoost(m) + "% dmg", 536, 196, 0xFFA8F0D0, false, 110);
+        if (hoverBook >= 0) {
+            SystemLibraryRules.Book hb = SystemLibraryRules.book(hoverBook);
+            wrap(g, hb.title(), 536, 226, 112, WHITE, 3, 10);
+            text(g, SystemLibraryRules.learnedIn(m, hoverBook) + " / " + SystemLibraryRules.SKILLS_PER_BOOK + " read", 536, 266, CYAN, false, 110);
+            wrap(g, "Click to open", 536, 282, 112, GREY, 1, 10);
+            hoverCast = 0; tip[0] = hb.title(); tip[1] = hb.a().name() + " and " + hb.b().name();
+        } else wrap(g, "Click a book to open it.", 536, 226, 112, GREY, 2, 10);
     }
 
     /** The open book: two pages unfold from the spine; the left page has the cover tag, the title and the lore, the right page the two skills the book can teach, the Study button and the Close button. */
@@ -580,13 +597,13 @@ public class ForgeSystemScreen extends SystemScreen {
             small(g, tag(n), px + 38, py + 27, hot ? GOLD : WHITE, 1f, 70);
             small(g, "+" + SystemRules.scrapValue(n), px + 38, py + 47, CYAN, 1f, 70);
         }
-        centred(g, "Consolidation", 384, 190, GOLD, 170);
+        centred(g, "Consolidation", 384, 190, GOLD, 190);
         if (v.stage() >= SystemState.STAGE_LADY) {
-            small(g, "She lists skills you", 384, 218, GREY, 1f, 270);
-            small(g, "have fully mastered,", 384, 238, GREY, 1f, 270);
-            small(g, "you pick which to scrap.", 384, 258, GREY, 1f, 270);
-        } else small(g, "Needs the System Lady.", 384, 232, GREY, 1f, 270);
-        centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
+            small(g, "She lists skills you", 384, 218, GREY, 1f, 190);
+            small(g, "have fully mastered,", 384, 238, GREY, 1f, 190);
+            small(g, "you pick which to scrap.", 384, 258, GREY, 1f, 190);
+        } else { small(g, "Needs the", 384, 224, GREY, 1f, 190); small(g, "System Lady.", 384, 244, GREY, 1f, 190); }
+        centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 190);
     }
 
     private void library(GuiGraphics g, int mx, int my) {

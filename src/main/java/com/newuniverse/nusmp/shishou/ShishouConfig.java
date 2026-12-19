@@ -12,7 +12,7 @@ import java.util.Map;
  */
 public final class ShishouConfig {
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue TK_ATTACKS, ENABLED, VOICE, NATURAL, MINION_EATS_LOOT, MINION_AUTOCAST, HELD_AUTOCAST, ALLOW_BROADCAST, SENSE_NEUTRALS, PATROL, FEED, GRANT_SKILL, BOUNCE, FLURRY_FAST, REQUIRE_MASTERY, CAST_LOCK, LOCK_MODES, WORLD_EVENT, RELEASE_ON;
+    public static final ModConfigSpec.BooleanValue TK_ATTACKS, ENABLED, VOICE, NATURAL, MINION_EATS_LOOT, MINION_AUTOCAST, HELD_AUTOCAST, ALLOW_BROADCAST, SENSE_NEUTRALS, PATROL, FEED, GRANT_SKILL, BOUNCE, FLURRY_FAST, REQUIRE_MASTERY, REAL_FORMS, CAST_LOCK, LOCK_MODES, WORLD_EVENT, RELEASE_ON;
     /** Rework: the pet mode of the thrown sword, the canon passives of the new skills, and the compat switches (borrowed skills of other mods). */
     public static final ModConfigSpec.BooleanValue PET_MODE, CANON_PASSIVES, COMPAT, COMPAT_TENSURA, COMPAT_NIGHTMARES, COMPAT_MYSTICISM, COMPAT_MULTIVERSE;
     public static final ModConfigSpec.IntValue BORROW_GAP, EVENT_DAYS, CRYSTAL_SKILL_PERCENT, BEARER_PERMILLE, RELEASE_SCALE;
@@ -47,7 +47,7 @@ public final class ShishouConfig {
         RESERVE_DAYS = b.comment("Days a recovered, dormant sword is kept for its old wielder before anyone may claim it.").defineInRange("reserveDays", ShishouRules.RESERVE_DAYS, 0, 1000);
         b.pop();
         b.push("progress");
-        START_LEVEL = b.comment("The level Shishou is raised to at least (never lowered). The default 10 opens Tier 1 and the Multilayer Barrier from the start. 2.0.0 started at level 1.").defineInRange("startLevel", ShishouRules.START_LEVEL, 1, 60);
+        START_LEVEL = b.comment("The level a fresh Shishou is raised to at least (never lowered). Default 1: a new sword starts at level 1 and earns Tier 1 and the Multilayer Barrier by level. Raise it to start higher. (Replaces the old key startLevel, which defaulted to 10.)").defineInRange("freshStartLevel", ShishouRules.FRESH_LEVEL, 1, 60);
         EXP_PERCENT = b.comment("Experience he gains from kills, stones and feeding, in percent of the listed values (100 = as listed).").defineInRange("expPercent", 100, 10, 1000);
         WORLD_EVENT = b.comment("World event: after the world has run for worldEventDays Minecraft days (F3 Day), at the next dawn, Shishou is put into the overworld near a random player with a chat announcement, once, when no Shishou exists and no wielder has been in the world for 14 days. A failed attempt is retried at the next dawn.").define("worldEvent", true);
         EVENT_DAYS = b.comment("Days before the world event (see worldEvent).").defineInRange("worldEventDays", ShishouEvent.DEFAULT_DAYS, 1, 1000);
@@ -56,6 +56,7 @@ public final class ShishouConfig {
         RELEASE_ON = b.comment("Skill release: a player may let go of one of this mod's skills for stellar gold coins (the shop lady and /multiverse shishou release). false = off.").define("skillReleaseEnabled", true);
         RELEASE_SCALE = b.comment("Skill release price in percent of the listed one (Common 1, Extra 2, Unique 5, Ultimate 12 stellar gold coins). 0 = free.").defineInRange("skillReleasePriceScalePercent", 100, 0, 1000);
         LOCK_MODES = b.comment("The sword's modes (Sensory, Defence, Offence, Storage, Counsel, Magic, Akashic, Borrowed) must be unlocked with Evolution points in the Shinso System screen; only Telekinesis is always open. false = every mode is open as before.").define("lockModesBehindNodes", true);
+        REAL_FORMS = b.comment("Form Transformation really changes the sword: its model, damage, attack speed and reach (longsword, katana, spear, second blade, armour). false = the old version: only potion effects for 30 s.").define("shishouRealForms", true);
         CAST_LOCK = b.comment("The System node casts (Inferno Burst, Convergence, Dimension Jump/Sword, Core Pierce, Guardian Armour) work only while Potential Release runs or once you are The System Lady. Default false (7.x): they work whenever the node is owned and Authority is paid.").define("lockCastsBehindRelease", false);
         REQUIRE_MASTERY = b.comment("Potential Release (and the story that evolves the Shinso System into The System Lady) needs the Shinso System skill FULLY MASTERED. Mastery comes from the sword's ranks (the main source), meals, kills and pressing the System. false = the old behaviour: always usable, the story starts only at a quarter of the health.").define("requireShinsoMastery", true);
         WHEEL_ONLY_OPEN = b.comment("Scrolling the Shinso System skill's mode wheel shows only what you have unlocked (System, Potential Release, Telekinesis, the sword modes you bought, the casts whose skill you own), like the sword itself. false = the old wheel that lists every entry.").define("wheelShowsOnlyUnlocked", true);
@@ -133,6 +134,7 @@ public final class ShishouConfig {
     public static boolean releaseEnabled() { return get(RELEASE_ON); }
     public static int releaseScalePercent() { return get(RELEASE_SCALE); }
     public static boolean lockModes() { return get(LOCK_MODES); }
+    public static boolean realForms() { return get(REAL_FORMS); }
     public static boolean lockCasts() { return get(CAST_LOCK); }
     public static boolean requireMastery() { return get(REQUIRE_MASTERY); }
     public static boolean wheelOnlyOpen() { return get(WHEEL_ONLY_OPEN); }
@@ -187,7 +189,7 @@ public final class ShishouConfig {
     public static int huntScanTicks() { return get(HUNT_SCAN_TICKS); }
     public static int huntExamined() { return get(HUNT_EXAMINED); }
     public static int chargePercent() { return get(CHARGE_PERCENT); }
-    public static int startLevel() { return Math.max(ShishouRules.START_LEVEL, get(START_LEVEL)); }
+    public static int startLevel() { return Math.max(ShishouRules.FRESH_LEVEL, get(START_LEVEL)); }
     public static int expPercent() { return get(EXP_PERCENT); }
     /** The damage scale in percent, lifted by the power boost (the attack growth is the part that scales). */
     public static int damagePercent() { return (int) Math.min(1000, Math.round(get(DAMAGE_PERCENT) * powerBoost())); }

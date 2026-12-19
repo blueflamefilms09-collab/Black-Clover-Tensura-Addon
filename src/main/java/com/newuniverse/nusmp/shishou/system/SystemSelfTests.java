@@ -50,9 +50,13 @@ public final class SystemSelfTests {
         if (SystemSkillCatalogue.all().size() < SystemSkillCatalogue.SLOTS) return Result.fail("the merged Sword skills window has empty slots");
         for (SystemRules.Node n : SystemRules.Node.values()) if (n.ordinal() < SystemRules.Node.SWORD_SENSORY.ordinal() && java.util.Arrays.stream(SystemCastRules.Cast.values()).noneMatch(c -> c.node == n)) return Result.fail("the System skill " + n.english + " has no cast");
         if (SystemLibraryRules.discounted(100L, -1L) < 100L - SystemLibraryRules.MAX_COST_CUT || SystemLibraryRules.boostedGain(100L, -1L) > 100L + SystemLibraryRules.MAX_AUTH_BOOST) return Result.fail("the Library gifts pass their ceilings");
+        if (SystemLibraryRules.LAYOUT.length != SystemLibraryRules.BOOKS || SystemLibraryRules.ROWS.length * SystemLibraryRules.PER_ROW != SystemLibraryRules.BOOKS) return Result.fail("the Library shelf layout does not hold every book");
         SystemState lib = new SystemState();
         lib.libLearn(1, 0);
         if (!SystemLibraryRules.learned(SystemState.fromMap(lib.toMap(), null).libLearned(), 1, 0)) return Result.fail("the Library state does not round-trip");
+        java.util.Set<String> formIds = new java.util.HashSet<>();
+        for (com.newuniverse.nusmp.shishou.ShishouForms f : com.newuniverse.nusmp.shishou.ShishouForms.values()) if (!formIds.add(f.id) || (f.mesh != null && !f.mesh.startsWith("shishou_form_"))) return Result.fail("a sword form is listed twice or has a wrong mesh: " + f.id);
+        if (com.newuniverse.nusmp.shishou.ShishouForms.absorbed(100f) != 60f || com.newuniverse.nusmp.shishou.ShishouForms.next(com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR) != com.newuniverse.nusmp.shishou.ShishouForms.LONGSWORD) return Result.fail("the form cycle or the armour absorb is wrong");
         return Result.ok("2 System skills registered, rank, points, buy, retry, scrap, save, release and mastery-gate rules hold; every System skill has a cast and the Sword skills window is full");
     }
 }

@@ -77,7 +77,7 @@ class ShishouProgressionTest {
         ShishouRecord r = new ShishouRecord();
         r.refill(0L);
         double max = r.maxMana();
-        assertEquals(ShishouRules.maxMana(ShishouRules.START_LEVEL, 0), max, 1e-9, "a fresh record starts at the start level");
+        assertEquals(ShishouRules.maxMana(ShishouRules.FRESH_LEVEL, 0), max, 1e-9, "a fresh record starts at the start level");
         assertTrue(r.spend(0L, 50.0));
         assertEquals(max - 50.0, r.mana(0L), 1e-9);
         assertFalse(r.spend(0L, max), "cannot pay more than is there");
@@ -93,7 +93,7 @@ class ShishouProgressionTest {
     void experienceLevelsUpAndPaysTheSkillsOfTheTier() {
         ShishouRecord r = new ShishouRecord();
         ShishouRecord.Gain g = r.addExp(ShishouLevels.totalFor(21) - r.totalExp());
-        assertEquals(ShishouRules.START_LEVEL, g.from());
+        assertEquals(ShishouRules.FRESH_LEVEL, g.from());
         assertEquals(21, g.to());
         assertTrue(g.leveled());
         assertTrue(r.has(ShishouSkill.STOMACH));
@@ -143,11 +143,11 @@ class ShishouProgressionTest {
         bad.put("msteps", 9999L);
         bad.put("sel", 777L);
         ShishouRecord c = ShishouRecord.fromMap(bad);
-        assertEquals(ShishouLevels.totalFor(ShishouRules.START_LEVEL), c.totalExp(), "bad data never goes below the start level");
+        assertEquals(ShishouLevels.totalFor(ShishouRules.FRESH_LEVEL), c.totalExp(), "bad data never goes below the fresh level");
         assertEquals(ShishouRecord.validMask(), c.learned(), "only absorbed skill bits are kept");
         assertEquals(ShishouRules.MAX_STEPS, c.manaSteps());
         assertNull(c.selected());
-        assertEquals(ShishouRules.START_LEVEL, ShishouRecord.fromMap(null).level());
+        assertEquals(ShishouRules.FRESH_LEVEL, ShishouRecord.fromMap(null).level());
     }
 
     @Test

@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.95.0: Shinso rework chunk (real sword forms, level-1 start, Library shelf, Merge screen)
+
+- **NEW (Shinso lane f3d97a25 + d72ec06c):** Shinso sword forms with the original hilt on every form (greatsword, katana, daggers, spear, shield, armour; own damage/speed/reach; script-built meshes = fallback, not Blender/Blockbench; armour only absorbs, no worn model), `/multiverse shishou system form <id>`, setting `shishouRealForms`; Library shelf of 28 books in 7 rows of 4 (Combat, Defence, Magic, Skills, Authority, Evolution, Forms; 20 new books appended, 2 new bounded gifts: cast damage <= +30%, Forecast chance <= +25%), `/multiverse shishou system library learn|all|clear|rest|status`.
+- **REPLACED (old behaviour behind the setting):** the Form Transformation potion cast; Finishing Flash, Dimension Jump, Doppelganger Creation and Inferno Burst values.
+- **FIXED:** a fresh / creative Shinso sword starts at level 1 (old saves keep their level; config key `freshStartLevel`); Merge screen labels shrink to fit ("Needs the System Lady").
+- **KEPT:** everything from 6.94.1. Not merged: Silver Tongue lane (building), Summoner party rework (waits for the owner's yes).
+- **COST:** bounded by the lane's rules; no per-tick work added in this merge.
+- **NOT DONE:** System Lady skin, takeover pop-up, Library XP levelling, Heavenly Eye / Slow Shield / multi-cast, per-form Better Combat/engravings, armour worn render. Library shelf was wired before the owner approved the mock-up. Nothing seen in a game.
+
 ## 6.94.1: fix the 6.94.0 build (palette test)
 
 - **FIXED:** `SkillNamePaletteTest` still pinned Unlimited Gacha's old gold/pink; it now expects the blue/purple of 6.94.0, which turned the 6.94.0 build red (no release). Everything of 6.94.0 (skill quotes, own skill-name colours in the Tensura menu) ships here.

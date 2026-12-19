@@ -9,8 +9,8 @@ import java.util.Map;
  * This is the pure core: experience and levels, mana that refills LAZILY from a time stamp (nothing ticks), the absorbed-skill bits, the capped steps, and a flat map form for saving. Server thread only.
  */
 public final class ShishouRecord {
-    private long totalExp = ShishouLevels.totalFor(ShishouRules.START_LEVEL);
-    private double mana = ShishouRules.maxMana(ShishouRules.START_LEVEL, 0);
+    private long totalExp = ShishouLevels.totalFor(ShishouRules.FRESH_LEVEL);
+    private double mana = ShishouRules.maxMana(ShishouRules.FRESH_LEVEL, 0);
     private long manaStamp;
     private long learned;
     private int manaSteps, attackSteps;
@@ -55,7 +55,7 @@ public final class ShishouRecord {
     }
 
     /**
-     * Raises the sword to at least {@code minLevel} (never lowers anything): the fresh record starts at {@link ShishouRules#START_LEVEL}, and a config that asks for more raises it here. When the level rises the
+     * Raises the sword to at least {@code minLevel} (never lowers anything): the fresh record starts at {@link ShishouRules#FRESH_LEVEL}, and a config that asks for more raises it here. When the level rises the
      * pool is raised to the new maximum share it had (a full pool stays full). Returns true when the level rose.
      */
     public boolean raiseTo(int minLevel, long now) {
@@ -243,9 +243,9 @@ public final class ShishouRecord {
             int oldLevel = ShishouLevels.legacyLevelFor(exp);
             exp = Math.max(ShishouLevels.totalFor(oldLevel), exp);
         }
-        if (m == null || m.isEmpty()) exp = ShishouLevels.totalFor(ShishouRules.START_LEVEL);
-        r.totalExp = Math.min(ShishouLevels.capTotal(), Math.max(exp, ShishouLevels.totalFor(ShishouRules.START_LEVEL)));
-        double mm = Double.longBitsToDouble(get(m, "mana", Double.doubleToLongBits(ShishouRules.maxMana(ShishouRules.START_LEVEL, 0))));
+        if (m == null || m.isEmpty()) exp = ShishouLevels.totalFor(ShishouRules.FRESH_LEVEL);
+        r.totalExp = Math.min(ShishouLevels.capTotal(), Math.max(exp, ShishouLevels.totalFor(ShishouRules.FRESH_LEVEL)));
+        double mm = Double.longBitsToDouble(get(m, "mana", Double.doubleToLongBits(ShishouRules.maxMana(ShishouRules.FRESH_LEVEL, 0))));
         r.mana = Double.isNaN(mm) || mm < 0 ? 0.0 : mm;
         r.manaStamp = get(m, "stamp", 0L);
         r.learned = get(m, "learned", 0L) & validMask();
