@@ -3471,6 +3471,46 @@
   "y": 15.6,
   "z": 0.0
  },
+ "shishou_form_daggers": {
+  "class": "dagger",
+  "fraction": 0.294,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 15.6,
+  "z": 0.0
+ },
+ "shishou_form_greatsword": {
+  "class": "greatsword",
+  "fraction": 0.098,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 15.6,
+  "z": 0.0
+ },
+ "shishou_form_katana": {
+  "class": "katana",
+  "fraction": 0.11,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 15.6,
+  "z": 0.0
+ },
+ "shishou_form_shield": {
+  "class": "shield",
+  "fraction": 0.268,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 15.6,
+  "z": 0.0
+ },
+ "shishou_form_spear": {
+  "class": "spear",
+  "fraction": 0.063,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 15.6,
+  "z": 0.0
+ },
  "shroud_of_margins": {
   "class": "handitem",
   "fraction": 0.5,

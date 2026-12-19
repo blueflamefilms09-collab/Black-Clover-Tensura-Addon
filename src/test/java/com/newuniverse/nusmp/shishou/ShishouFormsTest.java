@@ -10,6 +10,8 @@ class ShishouFormsTest {
         for (int i = 0; i < ShishouForms.values().length; i++) f = ShishouForms.next(f);
         assertEquals(ShishouForms.LONGSWORD, f);
         assertEquals(ShishouForms.KATANA, ShishouForms.byOrdinal(1), "saved ordinals: append only");
+        assertEquals(ShishouForms.DAGGERS, ShishouForms.byOrdinal(3));
+        assertEquals(ShishouForms.ARMOUR, ShishouForms.byOrdinal(4));
         assertEquals(ShishouForms.LONGSWORD, ShishouForms.byOrdinal(99), "unknown = longsword");
         assertNull(ShishouForms.byId("nope"));
     }
@@ -27,6 +29,7 @@ class ShishouFormsTest {
     @Test void formsDifferInNumbers() {
         assertTrue(ShishouForms.SPEAR.reach > ShishouForms.LONGSWORD.reach, "the spear reaches further");
         assertTrue(ShishouForms.KATANA.speed > ShishouForms.LONGSWORD.speed, "the katana is quicker");
-        assertTrue(ShishouForms.TWIN.speed > ShishouForms.KATANA.speed && ShishouForms.TWIN.damageShare < ShishouForms.KATANA.damageShare, "the second blade is fastest and lightest");
+        assertTrue(ShishouForms.DAGGERS.speed > ShishouForms.KATANA.speed && ShishouForms.DAGGERS.damageShare < ShishouForms.KATANA.damageShare, "the daggers are fastest and lightest");
+        assertTrue(ShishouForms.GREATSWORD.damageShare > 0 && ShishouForms.SHIELD.absorb > 0 && ShishouForms.ARMOUR.absorb > ShishouForms.SHIELD.absorb, "greatsword hits hardest, armour guards more than the shield"));
     }
 }

@@ -47,12 +47,14 @@ public final class ShishouFormService {
         return set(p, f) ? f : null;
     }
 
-    /** The damage the wielder takes now: 60 % in the Armour form while the sword has the mana, else unchanged. */
+    /** The damage the wielder takes now: less in the Armour (40 %) and Shield (25 %) forms while the sword has the mana, else unchanged. */
     public static float armourDamage(ServerPlayer p, float damage) {
         if (!ShishouConfig.realForms() || damage <= 0f) return damage;
         ItemStack s = held(p);
-        if (s.isEmpty() || ShishouComponents.form(s) != ShishouForms.ARMOUR) return damage;
-        if (!ShishouData.get().record().spend(p.level().getGameTime(), ShishouForms.ARMOUR_MANA_PER_HIT)) return damage;
-        return ShishouForms.absorbed(damage);
+        if (s.isEmpty()) return damage;
+        ShishouForms f = ShishouComponents.form(s);
+        if (f.absorb <= 0.0) return damage;
+        if (!ShishouData.get().record().spend(p.level().getGameTime(), f.manaPerHit)) return damage;
+        return ShishouForms.absorbed(damage, f.absorb);
     }
 }

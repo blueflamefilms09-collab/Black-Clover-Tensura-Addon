@@ -90,3 +90,10 @@ NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heave
 | Armour look | **NOT BUILT**: no worn-armour render (silver plate, cat ears, blue cracks). The sword stays a longsword in the hand in this form. |
 | Engravings / Better Combat | **NOT PER FORM**: one item id means one engraving set (the existing `shishou` set) and one BC file. A per-form BC file needs separate item ids (13 identity checks use `ShishouItems.SHISHOU`); decision for MAIN/owner. |
 | Cost | one component write per change, one mana spend per absorbed hit, client picks a mesh id per frame (no allocation). |
+
+### JOB 2 - correction (owner, 2026-12-19: "you're changing the design of the sword, that's a no-no")
+- The recoloured katana / spear / Greed-blade meshes were **removed** (never released). Every form now uses the ORIGINAL sword's own hilt parts (pommel + grip, tang, guard, ornament, head, gem, collar) and its own skin; only the blade changes.
+- Forms (7 + base): Longsword (base), **Greatsword, Katana, Daggers (two small whole swords), Spear (shaft + leaf head), Shield (heater plate carrying the guard/head/gem emblem), Armour** (no worn render yet). Meshes `shishou_form_<x>` by `tools/shishou/gen_shishou_forms.py` - a **Python mesh builder = FALLBACK, not made in Blender / Blockbench**.
+- Numbers per form (`ShishouForms`): damage share, attack speed, reach; Armour absorbs 40 % (4 sword mana per hit), Shield 25 % (2 mana per hit).
+- Grip table: `EXTRA_CLASS` in `tools/weapon_grip/grip_table.py` + regenerated `weapon_grips.json` / `grip_golden.json`.
+- Known limits: held pose uses the longsword class (a shield is not held like a shield); daggers mesh is ~7,400 quads (two whole swords), heavier than the 5,000 of the base; Better Combat / engravings are still one set (same item id); a preview rendered in software, nothing seen in a game.
