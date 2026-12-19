@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.93.0: Tensura Law Manipulation ("law domination") cannot touch this mod's effects
+
+- **NEW:** `devil/dual/LawGuard` cancels any effect removal that comes from Tensura's Law Manipulation (Abnormality Cleanse) when the effect is one of this mod's (`anime_multiverse:*`) or a marked devil effect. Setting `devilDual.immunity.lawDomination` (default on; off restores the old behaviour). Test `LawGuardTest` also fails the build if a data file puts a mod effect into Tensura's `affected_by_law_manipulation` tag.
+- **CHECKED (from Tensura's jar, not in a game):** Law Manipulation's cleanse only removes effects in its tag (none of ours are in it); its Takeover mode takes over Tensura projectiles, not our followers or NPCs.
+- **KEPT:** everything from 6.92.0.
+- **COST:** a stack walk (max 24 frames) only when one of our effects is being removed on the server; no per-tick work.
+- **NOT DONE:** not seen in a game; immunity to the skill's own "given immunity" effects on other mods' effects is not covered.
+
 ## 6.92.0: Nameless dungeon (elites, builder, drops), Dragon Ball effects batches 1-2, Summoner party icons
 
 - **NEW (Nameless lane 72b9fa3c):** six floor elites (floors 1, 3-7, recoloured placeholder skins), dungeon structure builder with `/multiverse nameless_boss dungeon build|populate|status <floor>` (admin only, 3000 blocks/tick), ladder shafts between floors, furnace cores that break Nameless's lock, 5% engraved weapon drops (Death Gaze / Elder's Spear), 4 advancements, `/multiverse nameless_boss floor knight|spearer|ogre`.
