@@ -30,6 +30,6 @@ class ShishouFormsTest {
         assertTrue(ShishouForms.SPEAR.reach > ShishouForms.LONGSWORD.reach, "the spear reaches further");
         assertTrue(ShishouForms.KATANA.speed > ShishouForms.LONGSWORD.speed, "the katana is quicker");
         assertTrue(ShishouForms.DAGGERS.speed > ShishouForms.KATANA.speed && ShishouForms.DAGGERS.damageShare < ShishouForms.KATANA.damageShare, "the daggers are fastest and lightest");
-        assertTrue(ShishouForms.GREATSWORD.damageShare > 0 && ShishouForms.SHIELD.absorb > 0 && ShishouForms.ARMOUR.absorb > ShishouForms.SHIELD.absorb, "greatsword hits hardest, armour guards more than the shield"));
+        assertTrue(ShishouForms.GREATSWORD.damageShare > 0 && ShishouForms.SHIELD.absorb > 0 && ShishouForms.ARMOUR.absorb > ShishouForms.SHIELD.absorb, "greatsword hits hardest, armour guards more than the shield");
     }
 }
