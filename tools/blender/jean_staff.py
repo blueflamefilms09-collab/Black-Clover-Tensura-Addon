@@ -1,6 +1,5 @@
-"""Jean du Vix: the Staff of the Dark Master, made in Blender (owner: "make his staff with Blender, way better"). Minecraft-looking (square-ish low-poly, pixel bake): a gnarled dark
-wooden pole with a slight S bend and bone-and-gold rings, a leather-wrapped grip, an iron ferrule, side thorns swept like the manga art, a head of six curved black claws that cage a tall
-faceted purple soul crystal with a bright core and two orbiting shards, and a small skull charm hanging under the claws.
+"""Jean du Vix: the Staff of the Dark Master, made in Blender (owner: "make his staff with Blender, way better"; later: skull head, floating crystals, no side thorns, three variants). Minecraft-looking (square-ish low-poly, pixel bake): a gnarled dark
+wooden pole with a slight S bend and bone-and-gold rings, a leather-wrapped grip, an iron ferrule, side thorns swept like the manga art, a head that is a big blocky skull (eye sockets with violet sparks) with seven purple soul crystals floating round it (reworked: claws, caged crystal and charm replaced).
 Run: <bvenv>/bin/python -B tools/blender/jean_staff.py --trial DIR [--fast]    Worst case in game: one weapon mesh, far under bl_lib.QUAD_BUDGET; drawing cost only."""
 import math, os, sys, tempfile
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -35,27 +34,39 @@ def build(out):
         bl.lathe("grip_band%d" % i, [(4.1, y - 1.2), (4.5, y - 0.6), (4.5, y + 0.6), (4.1, y + 1.2)], gold, sides=6, part="bands")
     for i, y in enumerate((24, 104)):
         bl.lathe("bone_ring%d" % i, [(3.6, y - 2.5), (4.6, y - 1.5), (4.6, y + 1.5), (3.6, y + 2.5)], bone, sides=6, part="rings")
-    # thorns swept sideways like the manga art (three on the upper pole, alternating sides)
-    for i, (y, sx, sz) in enumerate(((110, 1, 0), (120, -1, 0.5), (129, 0.6, -1))):
-        bl.tube("thorn%d" % i, [(sx * 2, y, sz * 2), (sx * 8, y + 3, sz * 8), (sx * 14, y + 1.5, sz * 14), (sx * 19, y - 2, sz * 19)], 1.0, claw, sides=4, sub=3, part="thorns", taper=(2.0, 0.3))
-    # the head: a collar and six curved claws that cage the crystal, tips flaring outward
+    # the head (owner: "make the skull the top part and have purple crystals floating around it"): a real blocky skull on the collar, face to -z, crystals floating round it
     bl.lathe("collar", [(3.0, 134), (5.8, 137), (6.2, 141), (5.4, 144), (3.4, 146)], iron, sides=6, part="collar")
     bl.lathe("collar_gold", [(6.3, 140.6), (6.6, 141.6), (6.3, 142.6)], gold, sides=6, part="bands")
-    for i in range(6):
-        a = i * math.pi / 3 + 0.2
-        c, s = math.cos(a), math.sin(a)
-        pts = [(c * 5, 144, s * 5), (c * 9.5, 150, s * 9.5), (c * 10.5, 160, s * 10.5), (c * 8, 171, s * 8), (c * 12.5, 180, s * 12.5)]
-        bl.tube("claw%d" % i, pts, 1.0, claw, sides=4, sub=3, part="claws", taper=(2.4, 0.4))
-    bl.gem("gem", 7.5, gem, center=(0, 160, 0), depth=2.4, crown=0.9, sides=6, axis="y", part="gem")
-    bl.gem("gem_core", 3.2, core, center=(0, 161, 0), depth=2.0, crown=0.8, sides=6, axis="y", part="gem_core")
-    for i, (x, y, z) in enumerate(((17, 172, 6), (-15, 150, -9))):
-        bl.gem("shard%d" % i, 3.0, gem, center=(x, y, z), depth=1.8, crown=0.6, sides=4, axis="y", part="shards")
-    # a small skull charm hanging from the collar on a chain, like the pendant on his robe
-    bl.tube("charm_chain", [(5.5, 140, 0), (7.5, 134, 0.5), (8.0, 128, 0)], 0.6, iron, sides=4, sub=2, part="charm")
-    box("charm_skull", 5.6, 118, -3.0, 10.6, 127, 2.0, bone, "charm")
-    box("charm_jaw", 6.4, 114.5, -2.2, 9.8, 118, 1.2, bone, "charm")
-    box("charm_eye_a", 6.2, 122, -3.3, 7.6, 124.4, -3.0, void, "charm")
-    box("charm_eye_b", 8.6, 122, -3.3, 10.0, 124.4, -3.0, void, "charm")
+    box("skull_jaw", -4.2, 147, -4.5, 4.2, 152, 4.2, bone, "skull")
+    for i in range(5):                                                      # teeth: five separate blocks with dark gaps
+        x = -3.6 + i * 1.8
+        box("skull_tooth%d" % i, x, 150.2, -5.3, x + 1.2, 152.6, -4.5, bone, "skull")
+    box("skull_maxilla", -5.6, 152, -5.6, 5.6, 157, 5.4, bone, "skull")
+    box("skull_cranium", -7.0, 157, -6.4, 7.0, 169, 6.8, bone, "skull")
+    box("skull_cap", -5.6, 169, -5.0, 5.6, 171.4, 5.6, bone, "skull")
+    box("skull_brow", -6.6, 160.2, -7.2, 6.6, 162.4, -6.4, bone, "skull")
+    for i, sx in enumerate((-1, 1)):                                        # deep eye sockets with a violet spark inside
+        x0, x1 = (-5.4, -1.8) if sx < 0 else (1.8, 5.4)
+        box("skull_socket%d" % i, x0, 157.0, -7.0, x1, 160.6, -6.3, void, "skull")
+        cx = (x0 + x1) / 2
+        box("skull_spark%d" % i, cx - 0.8, 158.1, -7.3, cx + 0.8, 159.5, -7.0, core, "skull_spark")
+    box("skull_nose", -0.9, 153.6, -6.2, 0.9, 156.6, -5.5, void, "skull")
+    for i, y in enumerate((165.0, 167.5)):                                  # cracks across the brow: dark slits
+        box("skull_crack%d" % i, -2.0 + i * 3.0, y, -6.7, -0.9 + i * 3.0, y + 2.2, -6.4, void, "skull")
+    # violet soul crystals floating round the skull (no claws, no cage). Three owner-requested variants: --variant A (scattered), B (a halo ring), C (tiers and a gold crown)
+    V = sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv else "A"
+    if V == "B":                                                            # a halo: six crystals on a ring round the head, two tall ones above
+        ring = [(math.cos(i * math.pi / 3) * 17, 160 + 2.0 * math.sin(i * 1.7), math.sin(i * math.pi / 3) * 17, 3.4, 2.0) for i in range(6)]
+        crystals = ring + [(0, 184, 0, 4.2, 3.2), (0, 193, 0, 2.2, 1.6)]
+    elif V == "C":                                                          # tiers: three high, three low, one big in front-left, and a gold crown band on the skull
+        crystals = [(14, 182, 6, 3.6, 2.4), (-13, 186, -5, 3.0, 2.0), (2, 192, -12, 2.6, 1.8), (-17, 158, 8, 4.4, 2.8), (18, 150, -5, 3.8, 2.4), (-9, 146, -16, 2.8, 1.8), (20, 168, 12, 2.6, 1.6)]
+        box("skull_crown", -7.4, 168.0, -6.8, 7.4, 169.6, 7.2, gold, "bands")
+    else:
+        crystals = [(17, 156, 4, 4.6, 2.4), (-16, 166, 7, 4.0, 2.2), (11, 178, -12, 3.4, 2.0), (-12, 150, -14, 3.0, 1.8), (6, 186, 10, 2.6, 1.6), (-19, 178, -5, 2.4, 1.5), (18, 140, -9, 2.2, 1.4)]
+    for i, (x, y, z, r, d) in enumerate(crystals):
+        bl.gem("crystal%d" % i, r, gem, center=(x, y, z), depth=d, crown=0.8, sides=6 if i % 2 == 0 else 4, axis="y", part="crystals")
+    cx, cy, cz = crystals[0][:3]
+    bl.gem("crystal_core", 1.8, core, center=(cx, cy, cz), depth=1.2, crown=0.7, sides=6, axis="y", part="gem_core")
     hdr = os.path.join(tempfile.gettempdir(), "dark_master_staff_header.txt")
     with open(hdr, "w") as fh:
         fh.write("place 0.00000 0.00000 45.000 0.008000 0.000\ngrip 0.400\nglow FFFFFF 0.14 0.45 1.0\n")
@@ -66,4 +77,6 @@ if __name__ == "__main__":
     assert trial, "pass --trial DIR (nothing is written into the mod)"
     os.makedirs(trial, exist_ok=True)
     mesh, atlas, stats = build(dict(out_mesh=trial, out_skin=trial, preview=os.path.join(trial, "dark_master_staff_preview.png")))
+    import mesh_lib as ml
+    ml.preview(mesh, None, os.path.join(trial, "head_closeup.png"), atlas=atlas, normals="vertex", views=("profile", "edge", "back", "three_quarter"), focus=(134, 200))   # the head only, from four sides
     print(stats)
