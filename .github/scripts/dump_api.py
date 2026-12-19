@@ -97,6 +97,7 @@ for j, classes in per_jar.items():
             parts = m.group(1).split(".")
             g = "_".join(parts[:3] if parts[0] != "net" or parts[1] != "minecraft" else parts[:4])
             groups[g].write(chunk.rstrip() + "\n\n")
+coded = set()
 for j in jars:
     try:
         names = zipfile.ZipFile(j).namelist()
@@ -104,8 +105,8 @@ for j in jars:
         continue
     for n in names:
         c = n[:-6] if n.endswith(".class") else ""
-        if c and c not in seen and any(p.search(c) for p in code_patterns):
-            seen.add(c)
+        if c and c not in coded and any(p.search(c) for p in code_patterns):
+            coded.add(c)
             out = subprocess.run(["javap", "-c", "-p", "-constants", "-cp", j, c.replace("/", ".")], capture_output=True, text=True)
             groups["code_" + c.split("/")[-1]].write(out.stdout[:200000])
 os.makedirs(".github/api", exist_ok=True)

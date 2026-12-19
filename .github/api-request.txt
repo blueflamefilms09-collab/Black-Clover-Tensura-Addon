@@ -93,3 +93,4 @@ code:^io/github/manasmods/tensura/menu/container/SpatialStorageContainer$
 code:^io/github/manasmods/tensura/menu/SpatialBagMenu$
 code:^io/github/manasmods/tensura/ability/subclass/ISpatialStorage$
 code:^io/github/manasmods/tensura/ability/skill/unique/PredatorSkill$
+# (bytecode request re-run: a class already dumped as API is dumped as code too)
