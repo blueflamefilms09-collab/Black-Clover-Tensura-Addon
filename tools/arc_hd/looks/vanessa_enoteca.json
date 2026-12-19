@@ -1,0 +1,21 @@
+{
+ "id": "vanessa_enoteca",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/vanessa_enoteca.py",
+ "look": {
+  "skin": "vanessa_enoteca",
+  "slim": true,
+  "scale": 1.0507,
+  "glow": true,
+  "hair": "anime_long_open",
+  "hair_color": "#f5559f",
+  "extras": [
+   {
+    "model": "pmx_vanessa_enoteca",
+    "texture": "pmx_vanessa_enoteca",
+    "glow": true
+   }
+  ]
+ }
+}

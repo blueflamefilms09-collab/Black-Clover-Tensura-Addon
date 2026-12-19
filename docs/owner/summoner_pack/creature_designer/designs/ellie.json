@@ -1,0 +1,17 @@
+{
+ "id": "ellie",
+ "plan": "person",
+ "colors": {
+  "main": "#2b3268",
+  "accent": "#2b3268",
+  "dark": "#1c2148",
+  "white": "#f3f1f4",
+  "skin": "#f3e6e1",
+  "hair": "#e6c15c",
+  "brow": "#b8923c",
+  "eye": "#3fb8ae"
+ },
+ "options": {
+  "outfit": "doll"
+ }
+}

@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/shelf_3",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.learn_page_chrono_stasis.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.learn_page_chrono_stasis.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_page_chrono_stasis": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "page_chrono_stasis"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_page_chrono_stasis"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

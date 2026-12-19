@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/faces_2",
+  "display": {
+    "icon": {
+      "id": "minecraft:book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.arc.met_village_herbalist.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.arc.met_village_herbalist.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_arc_met_village_herbalist": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "arc.met",
+        "arg": "village_herbalist"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_arc_met_village_herbalist"
+    ]
+  ],
+  "rewards": {
+    "experience": 10
+  }
+}

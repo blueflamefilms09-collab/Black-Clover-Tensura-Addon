@@ -1,0 +1,38 @@
+{
+ "id": "hatch",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#d9d2c4",
+  "accent": "#2b2730",
+  "belly": "#f2ecdc",
+  "dark": "#2b2730",
+  "horn": "#1d1a22",
+  "eye": "#e33b3b",
+  "membrane": "#cfe3ee"
+ },
+ "options": {
+  "height": 17,
+  "abdomen": 12,
+  "length": 20,
+  "span": 26,
+  "ruff": true
+ },
+ "clear_wings": true,
+ "extras": [
+  {
+   "kind": "horns",
+   "bone": "head",
+   "at": [
+    2.2,
+    22,
+    -9
+   ],
+   "shape": "up",
+   "size": 1.6,
+   "length": 6,
+   "count": 3,
+   "color": "accent"
+  }
+ ]
+}

@@ -15,9 +15,9 @@ public final class GrimoireCarry {
     public record Pose(float right, float up, float forward, float yaw, float pitch, float roll, float scale) {}
 
     /** Dormant: hanging against the right hip / thigh, cover out to the side, slightly tilted, smaller. */
-    public static final Pose HIP = new Pose(0.42f, 0.55f, 0.0f, -90f, 0f, -8f, 0.84f);          // 0.29: 2x bigger, a little further out so it clears the leg
+    public static final Pose HIP = new Pose(0.27f, 0.53f, 0.0f, -90f, 0f, -8f, 0.84f);          // 1.27.0: tucked against the torso (was right 0.42, up 0.55; 0.29 had put it out to clear the leg)
     /** Dormant while sneaking (the hips drop). */
-    public static final Pose HIP_SNEAK = new Pose(0.42f, 0.41f, -0.1f, -90f, 0f, -8f, 0.84f);
+    public static final Pose HIP_SNEAK = new Pose(0.27f, 0.39f, -0.1f, -90f, 0f, -8f, 0.84f);   // 1.27.0: was right 0.42, up 0.41
     /** Summoned: beside the owner's right side, open and tilted steeply so its pages face up at them. */
     // 0.36: floats low beside the owner, lying open at a steep tilt (pages up toward the owner, reclining away), after the
     // owner's floating-grimoire references; 0.29's upright pose in front of the hand was (0.6, 1.12, 0.9, 15, -10, 0)
@@ -53,6 +53,39 @@ public final class GrimoireCarry {
         float t = travel(age);
         return toHand ? blend(hip, hand, t) : blend(hand, hip, t);
     }
+
+    // ---------------------------------------------------------------- smooth crouch (5.8.1)
+    /** Ticks a crouch takes to move a floating book between its standing and crouching pose (before 5.8.1 it jumped at once, which read as glitching when shift is used as a modifier key). */
+    public static final float SNEAK_TICKS = 4f;
+
+    /** Straight blend of two poses ({@code t} 0 = a, 1 = b), no lift. */
+    public static Pose mix(Pose a, Pose b, float t) {
+        return new Pose(lerp(a.right, b.right, t), lerp(a.up, b.up, t), lerp(a.forward, b.forward, t),
+                lerp(a.yaw, b.yaw, t), lerp(a.pitch, b.pitch, t), lerp(a.roll, b.roll, t), lerp(a.scale, b.scale, t));
+    }
+
+    /** The dormant pose for a crouch amount 0 (standing) .. 1 (crouching). */
+    public static Pose hip(float sneak) { return mix(HIP, HIP_SNEAK, clamp01(sneak)); }
+
+    /** The summoned pose for a crouch amount 0 (standing) .. 1 (crouching). */
+    public static Pose hand(float sneak) { return mix(HAND, HAND_SNEAK, clamp01(sneak)); }
+
+    /** {@link #trip(boolean, float, boolean)} with a smooth crouch amount (0..1) instead of a yes / no. */
+    public static Pose trip(boolean toHand, float age, float sneak) {
+        Pose hip = hip(sneak), hand = hand(sneak);
+        float t = travel(age);
+        return toHand ? blend(hip, hand, t) : blend(hand, hip, t);
+    }
+
+    /** Moves a crouch amount towards 1 (crouching) or 0 over {@link #SNEAK_TICKS}; {@code dt} is the ticks since the last call, a bad or huge gap snaps to the target. */
+    public static float sneakStep(float current, boolean sneaking, float dt) {
+        float target = sneaking ? 1f : 0f;
+        if (!(dt > 0f) || dt > 3f * SNEAK_TICKS) return target;
+        float step = dt / SNEAK_TICKS;
+        return current < target ? Math.min(target, current + step) : Math.max(target, current - step);
+    }
+
+    private static float clamp01(float v) { return v < 0f ? 0f : Math.min(v, 1f); }
 
     static float lerp(float a, float b, float t) { return a + (b - a) * t; }
 

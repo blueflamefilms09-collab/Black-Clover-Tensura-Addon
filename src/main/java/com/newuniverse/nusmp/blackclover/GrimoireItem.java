@@ -88,6 +88,14 @@ public class GrimoireItem extends Item {
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
 
+    /** 1.16.0: marks a grimoire as the fused one of a two-attribute mage ("FLAME:WATER", empty for none) and names a magic born of the pair. */
+    public static void setFusion(ItemStack stack, String fusion, String bornName) {
+        CompoundTag tag = data(stack);
+        if (fusion == null || fusion.isEmpty()) tag.remove("Fusion"); else tag.putString("Fusion", fusion);
+        if (bornName == null || bornName.isEmpty()) tag.remove("BornName"); else tag.putString("BornName", bornName);
+        stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
+    }
+
     private static final ThreadLocal<Object[]> LAST_LOOK = ThreadLocal.withInitial(() -> new Object[3]);
 
     /**
@@ -102,6 +110,23 @@ public class GrimoireItem extends Item {
         look(stack);                                                    // fills the memo for this data object
         Object[] memo = LAST_LOOK.get();
         return memo[0] == d ? (Integer) memo[2] : 0;
+    }
+
+    /** Client render copies only: draw this copy with the classic (cheap) book model. The floating-book renderer uses it for distant owners (level of detail). */
+    public static final String CLASSIC_VIEW = "ClassicView";
+
+    public static boolean classicView(ItemStack stack) {
+        CustomData d = stack.get(DataComponents.CUSTOM_DATA);
+        return d != null && d.contains(CLASSIC_VIEW);
+    }
+
+    /** A render-only copy of a grimoire drawn with the classic model. */
+    public static ItemStack withClassicView(ItemStack stack) {
+        ItemStack copy = stack.copy();
+        CompoundTag t = data(copy);
+        t.putBoolean(CLASSIC_VIEW, true);
+        copy.set(DataComponents.CUSTOM_DATA, CustomData.of(t));
+        return copy;
     }
 
     /** A render-only copy of a grimoire showing opening step {@code step}. */
@@ -122,7 +147,7 @@ public class GrimoireItem extends Item {
         CompoundTag t = d.copyTag();
         int seed = t.contains("LookSeed") ? t.getInt("LookSeed")
                 : t.hasUUID("Owner") ? (int) (t.getUUID("Owner").getMostSignificantBits() ^ t.getUUID("Owner").getLeastSignificantBits()) | 1 : 0;
-        BookLook look = BookLook.resolve(cover(stack).name(), t.getString("Magic"), t.getString("Canon"), seed);
+        BookLook look = BookLook.resolve(cover(stack).name(), t.getString("Magic"), t.getString("Canon"), seed, t.getString("Fusion"));
         memo[0] = d;
         memo[1] = look;
         memo[2] = t.getInt(OPEN_VIEW);
@@ -186,6 +211,7 @@ public class GrimoireItem extends Item {
     /** Gives the player's own grimoire of this magic a canon book's look (after binding a canon copy). */
     public static void applyCanon(ServerPlayer p, MagicType magic, String canon) {
         applyCanonLook(p, magic, canon);
+        if ("magna".equals(canon)) com.newuniverse.nusmp.firecast.FireCastBoot.grantBat(p);                      // fire casting: Magna's grimoire comes with Magna's Soul Bat (once per player; the creative tab has it too)
         if ("yami".equals(canon)) {                                                      // 0.54: Yami's grimoire comes with Yami's weapon, drawn out of the book
             com.newuniverse.nusmp.anim.SwordDraw.draw(p, com.newuniverse.nusmp.anim.SwordDraw.YAMI,
                     com.newuniverse.nusmp.item.MagicWeaponItem.bound(com.newuniverse.nusmp.item.NUItems.MIASMA_KATANA.get(), p));
@@ -236,10 +262,19 @@ public class GrimoireItem extends Item {
         if (!tag.contains("Magic")) return;
         if (!tag.hasUUID("Owner")) tooltip.add(Component.literal("Unbound - right-click to bind (creative/admin)").withStyle(ChatFormatting.DARK_GRAY));
         GrimoireCover cover = cover(stack);
-        tooltip.add(Component.literal(MagicType.byName(tag.getString("Magic")).displayName).withStyle(ChatFormatting.AQUA));
+        String[] fused = tag.getString("Fusion").split(":");
+        boolean fusion = fused.length == 2;
+        if (tag.contains("BornName") && fusion) {
+            tooltip.add(Component.literal(tag.getString("BornName") + " Magic").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD));
+            tooltip.add(Component.literal("Born of " + MagicType.byName(fused[0]).displayName + " and " + MagicType.byName(fused[1]).displayName).withStyle(ChatFormatting.LIGHT_PURPLE));
+        } else {
+            tooltip.add(Component.literal(com.newuniverse.nusmp.grimoire.CanonNaming.named(tag.getString("Canon"), MagicType.byName(tag.getString("Magic")).displayName)).withStyle(ChatFormatting.AQUA));   // the character's name in front of the magic
+            if (fusion) tooltip.add(Component.literal("Fused: " + MagicType.byName(fused[0]).displayName + " + " + MagicType.byName(fused[1]).displayName).withStyle(ChatFormatting.LIGHT_PURPLE));
+        }
         tooltip.add(Component.literal(cover.kingdom.displayName).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.literal(cover.lore).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
-        tooltip.add(Component.literal(String.format("Spell power x%.2f, cost x%.2f", cover.damage, cover.cost)).withStyle(ChatFormatting.DARK_GRAY));
+        if (com.newuniverse.nusmp.grimoire.CanonLeaves.on()) com.newuniverse.nusmp.grimoire.CanonTooltip.add(tooltip, cover);      // canon leaves: what the cover means, its luck or its devil's price
+        tooltip.add(Component.literal(String.format("Spell power x%.2f, cost x%.2f", cover.damage * com.newuniverse.nusmp.grimoire.GrimoireLeafPower.factor(cover), cover.cost * com.newuniverse.nusmp.grimoire.GrimoireLeafPower.costFactor(cover))).withStyle(ChatFormatting.DARK_GRAY));
         BookLook look = look(stack);
         if (look.canon() != null) tooltip.add(Component.literal("The grimoire of " + look.canon().owner).withStyle(ChatFormatting.GOLD, ChatFormatting.ITALIC));
         tooltip.add(Component.literal("Cover ornament: " + look.motif().displayName()).withStyle(ChatFormatting.DARK_GRAY));

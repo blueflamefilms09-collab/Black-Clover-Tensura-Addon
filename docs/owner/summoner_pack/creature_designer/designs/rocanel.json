@@ -1,0 +1,22 @@
+{
+ "id": "rocanel",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#9a9384",
+  "accent": "#b59a5a",
+  "belly": "#b8b1a0",
+  "dark": "#625c52",
+  "horn": "#cfc9bb",
+  "eye": "#62d8ff",
+  "glow": "#4fc3ff"
+ },
+ "options": {
+  "width": 22,
+  "tall": 19,
+  "hip": 16,
+  "head": 9,
+  "shield": 15,
+  "helm": true
+ }
+}

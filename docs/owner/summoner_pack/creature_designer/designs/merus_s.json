@@ -1,0 +1,25 @@
+{
+ "id": "merus_s",
+ "plan": "person",
+ "scale": 1.45,
+ "patterns": {
+  "main": "feather"
+ },
+ "colors": {
+  "main": "#f3f3f6",
+  "accent": "#fbfbfd",
+  "dark": "#f0d98a",
+  "skin": "#f2c9a2",
+  "hair": "#f6dc84",
+  "brow": "#c79a3a",
+  "eye": "#58c8ff",
+  "cloth": "#fbfaf5",
+  "gold": "#f0bd45",
+  "glow": "#fff0a0"
+ },
+ "options": {
+  "outfit": "angel",
+  "span": 28,
+  "pairs": 3
+ }
+}

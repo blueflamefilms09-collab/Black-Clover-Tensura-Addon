@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/primordial_dragon",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.primordial_dragon_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.primordial_dragon_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_primordial_dragon_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "primordial_dragon:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_primordial_dragon_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

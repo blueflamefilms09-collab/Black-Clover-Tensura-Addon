@@ -1,0 +1,39 @@
+{
+ "id": "onuba",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#2a2529",
+  "accent": "#7a1620",
+  "belly": "#3a3136",
+  "dark": "#161316",
+  "horn": "#8c8186",
+  "eye": "#ff3030",
+  "glow": "#ff2a3a"
+ },
+ "options": {
+  "width": 28,
+  "tall": 24,
+  "hip": 19,
+  "head": 10,
+  "arm": 9,
+  "leg": 9.5,
+  "sword": 40,
+  "shield": 20,
+  "helm": true
+ },
+ "extras": [
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    0,
+    40,
+    5
+   ],
+   "count": 7,
+   "size": 3.6,
+   "color": "glow"
+  }
+ ]
+}

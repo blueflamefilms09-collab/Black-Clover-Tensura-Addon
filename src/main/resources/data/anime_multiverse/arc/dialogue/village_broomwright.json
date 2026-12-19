@@ -1,0 +1,42 @@
+{
+  "_why": "5.34.0: the village witches of the Witches' Forest; plain voices that point at the Queen, the Magic Room Key and the gate ring.",
+  "character": "village_broomwright",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Sanded the handle three times and it still pulls left. Witches, hm.",
+        "key": "arc.dialogue.village_broomwright.1",
+        "first": true
+      },
+      {
+        "text": "You want a broom? Everyone wants a broom. Nobody wants the splinters.",
+        "key": "arc.dialogue.village_broomwright.2",
+        "first": true
+      }
+    ],
+    "hint": [
+      {
+        "text": "A broom is only as good as the wind under it. The Sky Citadel floors have good wind.",
+        "key": "arc.dialogue.village_broomwright.3"
+      },
+      {
+        "text": "The Queen does not fly. She does not need to.",
+        "key": "arc.dialogue.village_broomwright.4"
+      },
+      {
+        "text": "If a gate opens for you, mind the ring of logs. It is the logs that call us.",
+        "key": "arc.dialogue.village_broomwright.5"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Mind your head on the rafters.",
+        "key": "arc.dialogue.village_broomwright.6"
+      },
+      {
+        "text": "Fly safe, or at least fall soft.",
+        "key": "arc.dialogue.village_broomwright.7"
+      }
+    ]
+  }
+}

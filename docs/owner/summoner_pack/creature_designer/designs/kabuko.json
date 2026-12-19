@@ -1,0 +1,29 @@
+{
+ "id": "kabuko",
+ "plan": "plant",
+ "material": "cloth",
+ "colors": {
+  "main": "#f4f0ea",
+  "accent": "#d56aa0",
+  "belly": "#ffffff",
+  "dark": "#4a3040",
+  "leaf": "#4f9a3c",
+  "eye": "#6a3a5a"
+ },
+ "options": {
+  "height": 5,
+  "width": 15,
+  "tall": 15,
+  "leaves": 5,
+  "leaf": 12,
+  "face": 0.45,
+  "profile": [
+   0.35,
+   0.8,
+   1,
+   1,
+   0.8,
+   0.4
+  ]
+ }
+}

@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/learn_kamui",
+  "display": {
+    "icon": {
+      "id": "minecraft:iron_chestplate"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.susanoo.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.susanoo.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_kamui_susanoo": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "kamui.susanoo"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_kamui_susanoo"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

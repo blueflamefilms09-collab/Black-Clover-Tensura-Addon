@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.runebound_scholar.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.runebound_scholar.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_runebound_scholar": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "runebound_scholar"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_runebound_scholar"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

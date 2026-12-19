@@ -1,0 +1,1557 @@
+{
+ "units": "blocks; rooms are [x0,z0,x1,z1] around the island axis; walls are shared",
+ "island": {
+  "top_y": 198,
+  "bottom_y": 44,
+  "top_radius": 100,
+  "bottom_radius": 60,
+  "shell": 3
+ },
+ "estimated_blocks": {
+  "rooms": 159542,
+  "island_shell": 361911
+ },
+ "floors": [
+  {
+   "floor": 1,
+   "floor_y": 184,
+   "inner_height": 9,
+   "theme": "blue_ashlar",
+   "boss": "Magic-circle monster room",
+   "rooms": {
+    "stairs_in": [
+     -32,
+     -32,
+     -20,
+     -20
+    ],
+    "gallery": [
+     -20,
+     -32,
+     20,
+     -22
+    ],
+    "side_vault": [
+     20,
+     -32,
+     32,
+     -16
+    ],
+    "maze": [
+     -32,
+     -20,
+     -18,
+     10
+    ],
+    "store": [
+     -32,
+     10,
+     -18,
+     32
+    ],
+    "monster_hall": [
+     -18,
+     -22,
+     12,
+     -10
+    ],
+    "back_passage": [
+     -18,
+     -10,
+     -10,
+     32
+    ],
+    "boss_room": [
+     -10,
+     -10,
+     20,
+     20
+    ],
+    "treasury": [
+     -10,
+     20,
+     20,
+     32
+    ],
+    "exit_corridor": [
+     20,
+     -16,
+     32,
+     20
+    ],
+    "stairs_out": [
+     20,
+     20,
+     32,
+     32
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      -20,
+      -27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      20,
+      -27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      -3,
+      -22
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      -26,
+      -20
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      -25,
+      10
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      -18,
+      0
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      -18,
+      21
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      -14,
+      -10
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      1,
+      -10
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      5,
+      20
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      20,
+      5
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      26,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 2,
+   "floor_y": 172,
+   "inner_height": 9,
+   "theme": "blue_ashlar",
+   "boss": "Ogre Zombie",
+   "rooms": {
+    "stairs_in": [
+     20,
+     20,
+     32,
+     32
+    ],
+    "gallery": [
+     -20,
+     22,
+     20,
+     32
+    ],
+    "side_vault": [
+     -32,
+     16,
+     -20,
+     32
+    ],
+    "maze": [
+     18,
+     -10,
+     32,
+     20
+    ],
+    "store": [
+     18,
+     -32,
+     32,
+     -10
+    ],
+    "monster_hall": [
+     -12,
+     10,
+     18,
+     22
+    ],
+    "back_passage": [
+     10,
+     -32,
+     18,
+     10
+    ],
+    "boss_room": [
+     -20,
+     -20,
+     10,
+     10
+    ],
+    "treasury": [
+     -20,
+     -32,
+     10,
+     -20
+    ],
+    "exit_corridor": [
+     -32,
+     -20,
+     -20,
+     16
+    ],
+    "stairs_out": [
+     -32,
+     -32,
+     -20,
+     -20
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      20,
+      27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      -20,
+      27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      3,
+      22
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      26,
+      20
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      25,
+      -10
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      18,
+      0
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      18,
+      -21
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      14,
+      10
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      -1,
+      10
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      -5,
+      -20
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      -20,
+      -5
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      -26,
+      -20
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 3,
+   "floor_y": 160,
+   "inner_height": 9,
+   "theme": "blue_ashlar",
+   "boss": "Deadtiger Skeleton",
+   "rooms": {
+    "stairs_in": [
+     -32,
+     -32,
+     -20,
+     -20
+    ],
+    "gallery": [
+     -32,
+     -20,
+     -22,
+     20
+    ],
+    "side_vault": [
+     -32,
+     20,
+     -16,
+     32
+    ],
+    "maze": [
+     -20,
+     -32,
+     10,
+     -18
+    ],
+    "store": [
+     10,
+     -32,
+     32,
+     -18
+    ],
+    "monster_hall": [
+     -22,
+     -18,
+     -10,
+     12
+    ],
+    "back_passage": [
+     -10,
+     -18,
+     32,
+     -10
+    ],
+    "boss_room": [
+     -10,
+     -10,
+     20,
+     20
+    ],
+    "treasury": [
+     20,
+     -10,
+     32,
+     20
+    ],
+    "exit_corridor": [
+     -16,
+     20,
+     20,
+     32
+    ],
+    "stairs_out": [
+     20,
+     20,
+     32,
+     32
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      -27,
+      -20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      -27,
+      20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      -22,
+      -3
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      -20,
+      -26
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      10,
+      -25
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      0,
+      -18
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      21,
+      -18
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      -10,
+      -14
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      -10,
+      1
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      20,
+      5
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      5,
+      20
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      20,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 4,
+   "floor_y": 148,
+   "inner_height": 9,
+   "theme": "blue_ashlar_gold",
+   "boss": "Dragonoid Zombie Saber",
+   "rooms": {
+    "stairs_in": [
+     20,
+     20,
+     32,
+     32
+    ],
+    "gallery": [
+     22,
+     -20,
+     32,
+     20
+    ],
+    "side_vault": [
+     16,
+     -32,
+     32,
+     -20
+    ],
+    "maze": [
+     -10,
+     18,
+     20,
+     32
+    ],
+    "store": [
+     -32,
+     18,
+     -10,
+     32
+    ],
+    "monster_hall": [
+     10,
+     -12,
+     22,
+     18
+    ],
+    "back_passage": [
+     -32,
+     10,
+     10,
+     18
+    ],
+    "boss_room": [
+     -20,
+     -20,
+     10,
+     10
+    ],
+    "treasury": [
+     -32,
+     -20,
+     -20,
+     10
+    ],
+    "exit_corridor": [
+     -20,
+     -32,
+     16,
+     -20
+    ],
+    "stairs_out": [
+     -32,
+     -32,
+     -20,
+     -20
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      27,
+      20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      27,
+      -20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      22,
+      3
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      20,
+      26
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      -10,
+      25
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      0,
+      18
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      -21,
+      18
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      10,
+      14
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      10,
+      -1
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      -20,
+      -5
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      -5,
+      -20
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      -20,
+      -26
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 5,
+   "floor_y": 136,
+   "inner_height": 9,
+   "theme": "blue_ashlar_gold",
+   "boss": "Naga Skeleton",
+   "rooms": {
+    "stairs_in": [
+     -32,
+     -32,
+     -20,
+     -20
+    ],
+    "gallery": [
+     -20,
+     -32,
+     20,
+     -22
+    ],
+    "side_vault": [
+     20,
+     -32,
+     32,
+     -16
+    ],
+    "maze": [
+     -32,
+     -20,
+     -18,
+     10
+    ],
+    "store": [
+     -32,
+     10,
+     -18,
+     32
+    ],
+    "monster_hall": [
+     -18,
+     -22,
+     12,
+     -10
+    ],
+    "back_passage": [
+     -18,
+     -10,
+     -10,
+     32
+    ],
+    "boss_room": [
+     -10,
+     -10,
+     20,
+     20
+    ],
+    "treasury": [
+     -10,
+     20,
+     20,
+     32
+    ],
+    "exit_corridor": [
+     20,
+     -16,
+     32,
+     20
+    ],
+    "stairs_out": [
+     20,
+     20,
+     32,
+     32
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      -20,
+      -27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      20,
+      -27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      -3,
+      -22
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      -26,
+      -20
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      -25,
+      10
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      -18,
+      0
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      -18,
+      21
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      -14,
+      -10
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      1,
+      -10
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      5,
+      20
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      20,
+      5
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      26,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 6,
+   "floor_y": 124,
+   "inner_height": 9,
+   "theme": "blue_ashlar_gold",
+   "boss": "Orthros Zombie",
+   "rooms": {
+    "stairs_in": [
+     20,
+     20,
+     32,
+     32
+    ],
+    "gallery": [
+     -20,
+     22,
+     20,
+     32
+    ],
+    "side_vault": [
+     -32,
+     16,
+     -20,
+     32
+    ],
+    "maze": [
+     18,
+     -10,
+     32,
+     20
+    ],
+    "store": [
+     18,
+     -32,
+     32,
+     -10
+    ],
+    "monster_hall": [
+     -12,
+     10,
+     18,
+     22
+    ],
+    "back_passage": [
+     10,
+     -32,
+     18,
+     10
+    ],
+    "boss_room": [
+     -20,
+     -20,
+     10,
+     10
+    ],
+    "treasury": [
+     -20,
+     -32,
+     10,
+     -20
+    ],
+    "exit_corridor": [
+     -32,
+     -20,
+     -20,
+     16
+    ],
+    "stairs_out": [
+     -32,
+     -32,
+     -20,
+     -20
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      20,
+      27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      -20,
+      27
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      3,
+      22
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      26,
+      20
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      25,
+      -10
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      18,
+      0
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      18,
+      -21
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      14,
+      10
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      -1,
+      10
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      -5,
+      -20
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      -20,
+      -5
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      -26,
+      -20
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 7,
+   "floor_y": 112,
+   "inner_height": 9,
+   "theme": "rooted_chains",
+   "boss": "Chimera Skeleton",
+   "rooms": {
+    "stairs_in": [
+     -32,
+     -32,
+     -20,
+     -20
+    ],
+    "gallery": [
+     -32,
+     -20,
+     -22,
+     20
+    ],
+    "side_vault": [
+     -32,
+     20,
+     -16,
+     32
+    ],
+    "maze": [
+     -20,
+     -32,
+     10,
+     -18
+    ],
+    "store": [
+     10,
+     -32,
+     32,
+     -18
+    ],
+    "monster_hall": [
+     -22,
+     -18,
+     -10,
+     12
+    ],
+    "back_passage": [
+     -10,
+     -18,
+     32,
+     -10
+    ],
+    "boss_room": [
+     -10,
+     -10,
+     20,
+     20
+    ],
+    "treasury": [
+     20,
+     -10,
+     32,
+     20
+    ],
+    "exit_corridor": [
+     -16,
+     20,
+     20,
+     32
+    ],
+    "stairs_out": [
+     20,
+     20,
+     32,
+     32
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      -27,
+      -20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      -27,
+      20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      -22,
+      -3
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      -20,
+      -26
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      10,
+      -25
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      0,
+      -18
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      21,
+      -18
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      -10,
+      -14
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      -10,
+      1
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      20,
+      5
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      5,
+      20
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      20,
+      26
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 8,
+   "floor_y": 100,
+   "inner_height": 9,
+   "theme": "rooted_chains",
+   "boss": "Elder Zombie Greater Spearer",
+   "rooms": {
+    "stairs_in": [
+     20,
+     20,
+     32,
+     32
+    ],
+    "gallery": [
+     22,
+     -20,
+     32,
+     20
+    ],
+    "side_vault": [
+     16,
+     -32,
+     32,
+     -20
+    ],
+    "maze": [
+     -10,
+     18,
+     20,
+     32
+    ],
+    "store": [
+     -32,
+     18,
+     -10,
+     32
+    ],
+    "monster_hall": [
+     10,
+     -12,
+     22,
+     18
+    ],
+    "back_passage": [
+     -32,
+     10,
+     10,
+     18
+    ],
+    "boss_room": [
+     -20,
+     -20,
+     10,
+     10
+    ],
+    "treasury": [
+     -32,
+     -20,
+     -20,
+     10
+    ],
+    "exit_corridor": [
+     -20,
+     -32,
+     16,
+     -20
+    ],
+    "stairs_out": [
+     -32,
+     -32,
+     -20,
+     -20
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "gallery",
+     "at": [
+      27,
+      20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "side_vault",
+     "at": [
+      27,
+      -20
+     ]
+    },
+    {
+     "from": "gallery",
+     "to": "monster_hall",
+     "at": [
+      22,
+      3
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "maze",
+     "at": [
+      20,
+      26
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "store",
+     "at": [
+      -10,
+      25
+     ]
+    },
+    {
+     "from": "maze",
+     "to": "back_passage",
+     "at": [
+      0,
+      18
+     ]
+    },
+    {
+     "from": "store",
+     "to": "back_passage",
+     "at": [
+      -21,
+      18
+     ]
+    },
+    {
+     "from": "back_passage",
+     "to": "monster_hall",
+     "at": [
+      10,
+      14
+     ]
+    },
+    {
+     "from": "monster_hall",
+     "to": "boss_room",
+     "at": [
+      10,
+      -1
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "treasury",
+     "at": [
+      -20,
+      -5
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "exit_corridor",
+     "at": [
+      -5,
+      -20
+     ]
+    },
+    {
+     "from": "exit_corridor",
+     "to": "stairs_out",
+     "at": [
+      -20,
+      -26
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 9,
+   "floor_y": 88,
+   "inner_height": 10,
+   "theme": "grudge_cavern",
+   "boss": "Legendary Skeleton",
+   "rooms": {
+    "stairs_in": [
+     -32,
+     -32,
+     -20,
+     -20
+    ],
+    "camp": [
+     -20,
+     -32,
+     32,
+     -20
+    ],
+    "west_gallery": [
+     -32,
+     -20,
+     -20,
+     32
+    ],
+    "end_passage": [
+     -20,
+     20,
+     20,
+     32
+    ],
+    "boss_room": [
+     -20,
+     -20,
+     32,
+     20
+    ],
+    "stairs_out": [
+     20,
+     20,
+     32,
+     32
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "camp",
+     "at": [
+      -20,
+      -26
+     ]
+    },
+    {
+     "from": "stairs_in",
+     "to": "west_gallery",
+     "at": [
+      -26,
+      -20
+     ]
+    },
+    {
+     "from": "west_gallery",
+     "to": "end_passage",
+     "at": [
+      -20,
+      26
+     ]
+    },
+    {
+     "from": "camp",
+     "to": "boss_room",
+     "at": [
+      6,
+      -20
+     ]
+    },
+    {
+     "from": "boss_room",
+     "to": "stairs_out",
+     "at": [
+      26,
+      20
+     ]
+    }
+   ]
+  },
+  {
+   "floor": 10,
+   "floor_y": 52,
+   "inner_height": 26,
+   "theme": "circuit_hall",
+   "boss": "THE LICH (Nameless)",
+   "rooms": {
+    "stairs_in": [
+     20,
+     20,
+     32,
+     32
+    ],
+    "trap_corridor": [
+     20,
+     32,
+     32,
+     44
+    ],
+    "hall": [
+     -26,
+     -26,
+     26,
+     26
+    ],
+    "furnace": [
+     -50,
+     -10,
+     -26,
+     10
+    ],
+    "memory_cell": [
+     26,
+     -6,
+     40,
+     6
+    ]
+   },
+   "doors": [
+    {
+     "from": "stairs_in",
+     "to": "trap_corridor",
+     "at": [
+      26,
+      32
+     ]
+    },
+    {
+     "from": "hall",
+     "to": "furnace",
+     "at": [
+      -26,
+      0
+     ]
+    },
+    {
+     "from": "hall",
+     "to": "memory_cell",
+     "at": [
+      26,
+      0
+     ]
+    }
+   ],
+   "teleport": {
+    "from": "trap_corridor",
+    "to": "hall"
+   },
+   "hall_is_round_radius": 26
+  }
+ ]
+}

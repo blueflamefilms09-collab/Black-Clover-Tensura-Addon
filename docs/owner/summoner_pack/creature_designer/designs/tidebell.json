@@ -1,0 +1,32 @@
+{
+ "id": "tidebell",
+ "plan": "jelly",
+ "material": "cloth",
+ "colors": {
+  "main": "#5fb9d8",
+  "accent": "#f0c86a",
+  "belly": "#e6fbff",
+  "dark": "#23567a",
+  "eye": "#fff2b0",
+  "glow": "#c9fbff"
+ },
+ "options": {
+  "height": 26,
+  "bell": 24,
+  "arms": 8
+ },
+ "extras": [
+  {
+   "kind": "halo",
+   "bone": "body",
+   "at": [
+    0,
+    41,
+    0
+   ],
+   "radius": 5,
+   "size": 1.8,
+   "color": "accent"
+  }
+ ]
+}

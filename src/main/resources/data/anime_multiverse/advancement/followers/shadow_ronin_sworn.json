@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/shadow_ronin",
+  "display": {
+    "icon": {
+      "id": "minecraft:diamond_sword"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.shadow_ronin_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.shadow_ronin_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_shadow_ronin_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "shadow_ronin:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_shadow_ronin_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

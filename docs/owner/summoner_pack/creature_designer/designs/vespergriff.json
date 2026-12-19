@@ -1,0 +1,38 @@
+{
+ "id": "vespergriff",
+ "plan": "beast",
+ "material": "feather",
+ "scale": 1.25,
+ "colors": {
+  "main": "#e7b02e",
+  "accent": "#201a20",
+  "belly": "#f6e6bd",
+  "dark": "#1a151b",
+  "horn": "#2a2026",
+  "eye": "#ff5a3c",
+  "glow": "#ffe27a"
+ },
+ "options": {
+  "height": 21,
+  "length": 32,
+  "girth": 12,
+  "shoulder": 1.25,
+  "leg": 4.4,
+  "neck": 8,
+  "neck_up": 0.9,
+  "head": 9,
+  "beak": true,
+  "nose": false,
+  "teeth": 0,
+  "muzzle": 0.8,
+  "marks": "bands",
+  "tail": 26,
+  "tail_girth": 6,
+  "tail_up": 0.5,
+  "tail_blade": true,
+  "wings": "feather",
+  "span": 38,
+  "wing_depth": 18,
+  "mane": true
+ }
+}

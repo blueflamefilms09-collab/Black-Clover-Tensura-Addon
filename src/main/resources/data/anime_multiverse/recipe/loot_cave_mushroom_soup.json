@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "minecraft:brown_mushroom"
+    },
+    {
+      "item": "anime_multiverse:bone_shard"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:cave_mushroom_soup",
+    "count": 2
+  }
+}

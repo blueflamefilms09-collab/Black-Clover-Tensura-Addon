@@ -1,0 +1,52 @@
+{
+ "id": "macris",
+ "plan": "fish",
+ "material": "cloth",
+ "colors": {
+  "main": "#e8eef6",
+  "accent": "#9cc3ea",
+  "belly": "#ffffff",
+  "dark": "#5b6f95",
+  "horn": "#f4e7b5",
+  "eye": "#ffcf4a",
+  "glow": "#bfefff"
+ },
+ "options": {
+  "height": 14,
+  "length": 58,
+  "width": 20,
+  "tall": 17,
+  "whale": true,
+  "blunt": 0.78,
+  "fluke": 18,
+  "fin": 17,
+  "dorsal": 5
+ },
+ "scale": 1.25,
+ "extras": [
+  {
+   "kind": "halo",
+   "bone": "head",
+   "at": [
+    0,
+    28,
+    -18
+   ],
+   "radius": 7,
+   "size": 2,
+   "color": "horn"
+  },
+  {
+   "kind": "crystals",
+   "bone": "body",
+   "at": [
+    0,
+    22,
+    -4
+   ],
+   "count": 5,
+   "size": 2,
+   "color": "glow"
+  }
+ ]
+}

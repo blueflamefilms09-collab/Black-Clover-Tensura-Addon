@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:followers/weapon_crimson_sovereign",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:crimson_king"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.armour_crimson_sovereign.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.armour_crimson_sovereign.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_crimson_king_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:crimson_king_hood"
+          }
+        ]
+      }
+    },
+    "have_crimson_king": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:crimson_king"
+          }
+        ]
+      }
+    },
+    "have_crimson_king_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:crimson_king_leggings"
+          }
+        ]
+      }
+    },
+    "have_crimson_king_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:crimson_king_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_crimson_king_hood"
+    ],
+    [
+      "have_crimson_king"
+    ],
+    [
+      "have_crimson_king_leggings"
+    ],
+    [
+      "have_crimson_king_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

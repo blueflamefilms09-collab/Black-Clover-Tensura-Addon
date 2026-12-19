@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "HEH",
+    "MNM",
+    "HEH"
+  ],
+  "key": {
+    "H": { "item": "tensura:hihiirokane_ingot" },
+    "M": { "item": "tensura:high_magisteel_ingot" },
+    "E": { "item": "minecraft:echo_shard" },
+    "N": { "item": "minecraft:nether_star" }
+  },
+  "result": { "id": "anime_multiverse:genesis_seed", "count": 1 }
+}

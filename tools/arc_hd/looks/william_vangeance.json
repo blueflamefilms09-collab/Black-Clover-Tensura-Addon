@@ -1,0 +1,21 @@
+{
+ "id": "william_vangeance",
+ "source": "hand",
+ "size": 256,
+ "hair_reason": "painted by hand: tools/arc_hd/chars/william_vangeance.py",
+ "look": {
+  "skin": "william_vangeance",
+  "slim": true,
+  "scale": 1.088,
+  "glow": true,
+  "hair": "anime_swept",
+  "hair_color": "#f4f5fb",
+  "extras": [
+   {
+    "model": "pmx_william_vangeance",
+    "texture": "pmx_william_vangeance",
+    "glow": true
+   }
+  ]
+ }
+}

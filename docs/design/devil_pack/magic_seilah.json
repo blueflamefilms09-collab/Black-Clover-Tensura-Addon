@@ -1,0 +1,138 @@
+{
+  "devil": "seilah",
+  "magic_name": "Macro Curse",
+  "theme": "Goddess of the Chill Moon: give orders that bodies and books must obey.",
+  "colours": {
+    "primary": "#2B1E4F",
+    "secondary": "#3A5BA8",
+    "accent": "#E8C547"
+  },
+  "own_magic_buff": {
+    "stat": "control effect duration",
+    "percent": 0.2,
+    "why": "Macro is absolute command; she ordered even her own body past its limits."
+  },
+  "arts": [
+    {
+      "id": "book_fling",
+      "name": "Book Fling",
+      "type": "projectile",
+      "canon_basis": "Book Fling",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 5,
+      "range_blocks": 20,
+      "max_targets": 5,
+      "effect": "Throws a volley of 5 levitated books that home weakly on targets.",
+      "status_effects": [],
+      "counter": "Shields; fire burns books mid-air.",
+      "worst_case_cost": "5 projectiles."
+    },
+    {
+      "id": "library_heave",
+      "name": "Library Heave",
+      "type": "summon",
+      "canon_basis": "Library Heave",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 18,
+      "range_blocks": 16,
+      "max_targets": 6,
+      "effect": "Summons 6 books that orbit the holder for 6s, blocking one projectile each, then hurls them all at the nearest targets.",
+      "status_effects": [],
+      "counter": "Area damage clears the orbit; fire.",
+      "worst_case_cost": "6 summoned book entities, 6s."
+    },
+    {
+      "id": "macro_order",
+      "name": "Macro: Order",
+      "type": "projectile",
+      "canon_basis": "Macro (body control)",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 45,
+      "range_blocks": 14,
+      "max_targets": 1,
+      "effect": "Gives one order. A non-boss mob with 60 max health or less becomes the holder's ally for 8s. A player or larger mob is forced to stand still and drop guard for 1.5s instead. Bosses and demon Take Over users are immune.",
+      "status_effects": [
+        "slowness VI 1.5s",
+        "weakness II 1.5s"
+      ],
+      "counter": "Bosses and Take Over/demon-form users immune; cleanse; Anti-Magic.",
+      "worst_case_cost": "1 projectile, 1 target, 8s ally max."
+    },
+    {
+      "id": "macro_suspend",
+      "name": "Macro: Suspend",
+      "type": "zone",
+      "canon_basis": "Macro on objects (suspending books)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 14,
+      "range_blocks": 14,
+      "max_targets": 4,
+      "effect": "Lifts up to 4 targets 3 blocks into the air for 2s, then slams them down.",
+      "status_effects": [
+        "levitation 2s",
+        "slowness II 2s"
+      ],
+      "counter": "Heavy armor/knockback resistance shortens the lift; Anti-Magic.",
+      "worst_case_cost": "1 area check radius 3, 4 targets, 2s."
+    },
+    {
+      "id": "self_macro",
+      "name": "Self-Macro: Limit Release",
+      "type": "buff",
+      "canon_basis": "Self-Macro / Limiter Release",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 60,
+      "range_blocks": 0,
+      "max_targets": 0,
+      "effect": "Orders her own body past its limits for 15s, then the body pays for it.",
+      "status_effects": [
+        "strength II 15s",
+        "speed II 15s",
+        "resistance I 15s",
+        "weakness II 5s after"
+      ],
+      "counter": "Waiting out the 15s; Anti-Magic ends it early.",
+      "worst_case_cost": "1 buff, 20s total."
+    },
+    {
+      "id": "demon_eye",
+      "name": "Demon Eye",
+      "type": "beam",
+      "canon_basis": "Demon Eyes (palm eye blast)",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 20,
+      "range_blocks": 22,
+      "max_targets": 4,
+      "effect": "An eye opens on the palm inside kanji circles and fires a wide blast of energy through up to 4 targets.",
+      "status_effects": [
+        "slowness I 2s"
+      ],
+      "counter": "Breaking line of sight; mirror or reflection shields.",
+      "worst_case_cost": "1 beam (22 blocks, 1.5 wide), 4 hits."
+    }
+  ],
+  "ultimate": {
+    "id": "demonic_eye_unleashed",
+    "name": "Demonic Eye Unleashed",
+    "type": "ultimate",
+    "canon_basis": "Demonic Eye Unleashed (second transformation)",
+    "damage_scale": "extreme",
+    "mana_cost": "high",
+    "cooldown_s": 200,
+    "range_blocks": 26,
+    "max_targets": 8,
+    "effect": "Kanji wings form on both arms, eyes open on both palms, and she fires a combined blast that sweeps a 60-degree arc over 2s. Cosmetic cracks only, no block damage.",
+    "status_effects": [
+      "slowness II 3s",
+      "glowing 4s"
+    ],
+    "counter": "Staying out of the arc; strong shields; Anti-Magic during the 1s charge.",
+    "worst_case_cost": "1 sweeping beam check per 0.25s for 2s, 8 targets."
+  }
+}

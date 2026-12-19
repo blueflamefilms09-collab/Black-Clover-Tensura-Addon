@@ -1,0 +1,24 @@
+{
+ "id": "orochi",
+ "plan": "serpent",
+ "material": "scale",
+ "colors": {
+  "main": "#3f6b3a",
+  "accent": "#c9a43a",
+  "belly": "#d9cf96",
+  "dark": "#1d2c1e",
+  "horn": "#f0e6c8",
+  "eye": "#ff5a2a"
+ },
+ "options": {
+  "height": 26,
+  "girth": 12,
+  "segments": 11,
+  "step": 6,
+  "turns": 1.2,
+  "heads": 5,
+  "head": 8,
+  "horns": "back",
+  "teeth": 3
+ }
+}

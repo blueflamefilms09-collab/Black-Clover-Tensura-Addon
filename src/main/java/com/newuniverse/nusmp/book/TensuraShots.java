@@ -63,18 +63,36 @@ public final class TensuraShots {
     public static boolean fire(GrimoireBook book, ManasSkillInstance i, ServerPlayer p, int mode, Shot shot,
                                float damage, float speed, float knock, int burnTicks) {
         TensuraFlyingProjectile pr = create(shot, p.level(), p);
-        float dmg = damage * (float) GrimoireBook.cover(i).damage * (float) MagicGear.damageMult(p, book.magic)
+        float leaf = (float) com.newuniverse.nusmp.grimoire.GrimoireLeafPower.factor(GrimoireBook.cover(i));      // 4.83.0: leaf power
+        float dmg = damage * (float) GrimoireBook.cover(i).damage * leaf * (float) MagicGear.damageMult(p, book.magic)
                 * (GrimoireBook.inUnion(i, p) ? 1.1f : 1f) * GrimoireBook.size(i, p);
         pr.setSkill(p, i, book, mode);
-        pr.setDamage(Math.min(dmg, 28f));          // balance law: never above 14 hearts
+        pr.setDamage(Math.min(dmg, 28f * leaf));     // balance law: never above 14 hearts (a higher cover lifts the cap by its leaf power)
         if (knock > 0) pr.setKnockForce(knock);
         if (burnTicks > 0) pr.setBurnTicks(burnTicks);
         pr.setSpeed(speed);
         pr.setNoGravity(true);
-        pr.setPos(p.getEyePosition().add(p.getLookAngle().scale(0.6)));
+        pr.setPos(com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.gnome.Gnome.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, p.getEyePosition().add(p.getLookAngle().scale(0.6)))))));      // fire casting: the emitter's start (unchanged for every other caster)
         pr.shootFromRot(p.getLookAngle());
         p.level().addFreshEntity(pr);
         book.castCircle(p, 0.8f);
+        return true;
+    }
+
+    /** 5.89.0: Solomon's Spell Library: one free Tensura magic projectile from the caster, owned by their Solomon skill (so Tensura resistance and kill credit apply). False when they have no Solomon. */
+    public static boolean fireFree(ServerPlayer p, Shot shot, float damage, float speed) {
+        var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        var sol = com.newuniverse.nusmp.skill.NUSkills.SOLOMON.get();
+        var inst = skills.getSkill(sol.getRegistryName());
+        if (inst.isEmpty()) return false;
+        TensuraFlyingProjectile pr = create(shot, p.level(), p);
+        pr.setSkill(p, inst.get(), sol, 0);
+        pr.setDamage(Math.min(damage, 40f));
+        pr.setSpeed(speed);
+        pr.setNoGravity(true);
+        pr.setPos(p.getEyePosition().add(p.getLookAngle().scale(0.8)));
+        pr.shootFromRot(p.getLookAngle());
+        p.level().addFreshEntity(pr);
         return true;
     }
 

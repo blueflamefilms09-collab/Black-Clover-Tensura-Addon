@@ -1,0 +1,86 @@
+{
+  "devil": "lullaby",
+  "magic_name": "Mass Murder Curse Song",
+  "theme": "A skull flute from the Books of Zeref whose song curses everyone who hears it.",
+  "colours": {
+    "primary": "#1E2B12",
+    "secondary": "#6B4F2A",
+    "accent": "#FF6FB5"
+  },
+  "own_magic_buff": {
+    "stat": "debuff duration",
+    "percent": 0.1,
+    "why": "A death-curse delivered by sound."
+  },
+  "arts": [
+    {
+      "id": "dirge_note",
+      "name": "Dirge Note",
+      "type": "projectile",
+      "canon_basis": "Mass Murder Curse delivered by sound (single note NOT CANON)",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 5,
+      "range_blocks": 18,
+      "max_targets": 1,
+      "effect": "Fires a cursed note that weakens one target.",
+      "status_effects": [
+        "weakness I 4s"
+      ],
+      "counter": "Shields; distance.",
+      "worst_case_cost": "1 projectile."
+    },
+    {
+      "id": "lullaby_song",
+      "name": "Lullaby",
+      "type": "zone",
+      "canon_basis": "Lullaby's death song",
+      "damage_scale": "high",
+      "mana_cost": "high",
+      "cooldown_s": 120,
+      "range_blocks": 10,
+      "max_targets": 8,
+      "effect": "Channels a 3s song (holder cannot move). Hearers within 10 blocks wither and slow. If the song finishes, non-boss mobs with 20 max health or less die; players and others take damage capped at 30% of max health. Any hit on the holder cancels it.",
+      "status_effects": [
+        "wither II 3s",
+        "slowness II 3s"
+      ],
+      "counter": "Hitting the holder; leaving the 10 blocks; bosses take only the wither.",
+      "worst_case_cost": "1 area check per second for 3s, 8 targets."
+    },
+    {
+      "id": "root_grasp",
+      "name": "Root Grasp",
+      "type": "zone",
+      "canon_basis": "Etherious Form wooden body (move NOT CANON)",
+      "damage_scale": "mid",
+      "mana_cost": "mid",
+      "cooldown_s": 16,
+      "range_blocks": 12,
+      "max_targets": 4,
+      "effect": "Wooden roots burst up under 4 targets and grip them.",
+      "status_effects": [
+        "slowness IV 2s"
+      ],
+      "counter": "Fire burns roots; flight.",
+      "worst_case_cost": "4 root models, 2s."
+    },
+    {
+      "id": "three_eyed_gaze",
+      "name": "Three-Eyed Gaze",
+      "type": "aura",
+      "canon_basis": "Three eyes of its demon form (move NOT CANON)",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 24,
+      "range_blocks": 16,
+      "max_targets": 8,
+      "effect": "The three eyes open: enemies within 16 blocks glow for 6s.",
+      "status_effects": [
+        "glowing 6s"
+      ],
+      "counter": "Walls do not stop it; invisibility does not hide from it.",
+      "worst_case_cost": "1 area check radius 16, 8 targets."
+    }
+  ]
+}

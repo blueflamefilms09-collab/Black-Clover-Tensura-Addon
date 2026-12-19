@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/void_fletcher",
+  "display": {
+    "icon": {
+      "id": "minecraft:bow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.void_fletcher_sworn.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.void_fletcher_sworn.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_trust_void_fletcher_5": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.trust",
+        "arg": "void_fletcher:5"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_trust_void_fletcher_5"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

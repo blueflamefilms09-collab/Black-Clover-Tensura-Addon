@@ -46,11 +46,26 @@ import org.jetbrains.annotations.Nullable;
  * </ul>
  */
 public class MirrorDoubleEntity extends TamableAnimal {
-    private int life = 1200, rayCooldown = 40;
+    private int life = 1200, lifeMax = 1200, rayCooldown = 40;
     private float power = 1f;
 
     public MirrorDoubleEntity(EntityType<? extends TamableAnimal> type, Level level) {
         super(type, level);
+    }
+
+    /** 6.5.0: the Shadow Clone (Naruto line) is a Real Double with this tail in its name: drawn as the owner (not mirrored, no glass), no rays, pops into smoke on any hit. */
+    public static final String SHADOW_TAG = " (Shadow Clone)";
+
+    public boolean isShadow() { var n = getCustomName(); return n != null && n.getString().endsWith(SHADOW_TAG); }
+
+    /** A Shadow Clone: sized like a double, but one hit ends it and it never casts. */
+    public void setupShadow(ServerPlayer owner, float power, int lifeTicks) {
+        setup(owner, power, lifeTicks);
+        setCustomName(owner.getName().copy().append(SHADOW_TAG));
+        goalSelector.removeAllGoals(g -> g instanceof SummonBrain.Caster);
+        var hp = getAttribute(Attributes.MAX_HEALTH);
+        if (hp != null) hp.setBaseValue(1.0);
+        setHealth(1.0f);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -62,6 +77,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
     public void setup(ServerPlayer owner, float power, int lifeTicks) {
         this.power = power;
         this.life = lifeTicks;
+        this.lifeMax = Math.max(1, lifeTicks);
         tame(owner);
         var hp = getAttribute(Attributes.MAX_HEALTH);
         if (hp != null) hp.setBaseValue(Math.max(10, owner.getMaxHealth() * 0.5 * power));
@@ -73,6 +89,24 @@ public class MirrorDoubleEntity extends TamableAnimal {
         setDropChance(EquipmentSlot.MAINHAND, 0f);
         setCustomName(owner.getName().copy().append(" (Real Double)"));
         setCustomNameVisible(false);
+    }
+
+    /** Ticks this double has left, and the time it was given: the owner's double stack (docs/doubles_ui.md) draws them as a time bar. */
+    public int lifeLeft() { return Math.max(0, life); }
+
+    public int lifeMax() { return Math.max(1, lifeMax); }
+
+    /** The owner's roster (docs/doubles_ui.md) learns of the double when it enters a ticking level and forgets it when it leaves; nothing scans the world. */
+    @Override
+    public void onAddedToLevel() {
+        super.onAddedToLevel();
+        com.newuniverse.nusmp.doublesui.DoublesRoster.register(this);
+    }
+
+    @Override
+    public void onRemovedFromLevel() {
+        com.newuniverse.nusmp.doublesui.DoublesRoster.unregister(this);
+        super.onRemovedFromLevel();
     }
 
     @Override
@@ -101,6 +135,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
     protected void customServerAiStep() {
         super.customServerAiStep();
         LivingEntity t = getTarget();
+        if (isShadow()) return;
         if (--rayCooldown > 0 || t == null || !t.isAlive() || distanceToSqr(t) > 18 * 18 || !hasLineOfSight(t)) return;
         rayCooldown = 70;
         ray(t, 5f);
@@ -108,7 +143,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
 
     /** The owner cast a spell: the double casts it with them (a ray at the owner's target). */
     public void echo(@Nullable LivingEntity target) {
-        if (target == null || !target.isAlive() || target == getOwner() || distanceToSqr(target) > 24 * 24) return;
+        if (isShadow() || target == null || !target.isAlive() || target == getOwner() || distanceToSqr(target) > 24 * 24) return;
         ray(target, 4f);
     }
 
@@ -125,7 +160,10 @@ public class MirrorDoubleEntity extends TamableAnimal {
     /** Breaks into glass and is gone. */
     public void shatter() {
         if (isRemoved()) return;
-        if (level() instanceof ServerLevel sl) {
+        if (level() instanceof ServerLevel sl && isShadow()) {
+            VfxSpawn.send(sl, VfxShape.NARUTO_CLONE, position(), position(), 0xFFE8E8F0, 16, 1.0f);
+            sl.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE.value(), SoundSource.PLAYERS, 0.4f, 1.8f);
+        } else if (level() instanceof ServerLevel sl) {
             VfxSpawn.send(sl, VfxShape.MIRROR_SHATTER, position().add(0, 1, 0), position().add(0, 2, 0), 0xFFC8B0FF, 24, 1.2f);
             sl.playSound(null, blockPosition(), SoundEvents.GLASS_BREAK, SoundSource.PLAYERS, 1f, 1.1f);
         }
@@ -154,6 +192,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
     public void addAdditionalSaveData(CompoundTag tag) {
         super.addAdditionalSaveData(tag);
         tag.putInt("DoubleLife", life);
+        tag.putInt("DoubleLifeMax", lifeMax);
         tag.putFloat("DoublePower", power);
     }
 
@@ -161,6 +200,7 @@ public class MirrorDoubleEntity extends TamableAnimal {
     public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
         life = tag.contains("DoubleLife") ? tag.getInt("DoubleLife") : 0;
+        lifeMax = Math.max(life, tag.contains("DoubleLifeMax") ? tag.getInt("DoubleLifeMax") : 1200);
         power = tag.contains("DoublePower") ? tag.getFloat("DoublePower") : 1f;
     }
 }

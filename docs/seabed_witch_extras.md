@@ -1,0 +1,9 @@
+# Witches' Forest and Seabed Temple: the missing parts (5.49.0)
+
+**Built:** (1) Zarick (Chain Magic) and Zuta (Vine and Trap Magic) as real bosses, summoned with Vetto on the Despair Night of Gifso's game (optional kills; Vetto decides the win). 8 moves each: Heavy Chain, Scorpio Chain (Sting Pull: drags the target 8 blocks, poisons), Chain Lash, Snare, Spin, Cage, Shackle Rush, Chain Storm (guarded channel); Bind Vine (root 4 s), Trap Circle, Thorn Whip, Seed Volley, Vine Wall, Sleeping Decoy (pulls the party), Mana Drain, Overgrown Garden (guarded). Every move is shown on the floor first. (2) A wish choice for the game's winners (`/multiverse realm wish stones|gear|vitality|sigil`, clickable buttons, one pick within 5 minutes; the fixed prize is kept; `realms.templeWish`). (3) The Witch Queen concedes below 12% health (AI off, health held at 5%) and the players' last blow kills her, so her drops and quest credit still apply (`realms.queenYield`). (4) Optional full-moon entry rule for the Seabed Temple (`realms.seaFullMoon`, default OFF so existing gates keep working; operators, creative players exempt).
+
+**Source:** English fandom unreadable (HTTP 402); the kits follow the owner's design pack (docs/design/seabed_temple, docs/design/witches_forest).
+
+**NOT built (honest):** Salamander and the Double Invasion event, Red Thread of Fate, Water/Anti-Magic counters beyond being wet, custom Queen/priest/Zarick/Zuta models (Blender/Blockbench cannot run here; they wear the shared person body), the Mana Whirlpool entity and the Anti-Magic hole in the barrier, the tournament current mechanics, Met-advancements for the village witches, Vetto's two-phase rework.
+
+**Cost:** Zarick/Zuta add at most 2 bosses to a game that already has up to 4 priests and Vetto, only during the Despair Night, no block changes; the wish map holds at most 16 entries; the yield is one flag per Queen.

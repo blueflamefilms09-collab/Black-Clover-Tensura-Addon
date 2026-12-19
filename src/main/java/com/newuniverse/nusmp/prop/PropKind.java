@@ -91,5 +91,99 @@ public enum PropKind {
     COMPASS_1,
     COMPASS_2,
     MERCURY_1,
-    MERCURY_2
+    MERCURY_2,
+    SAND_1,
+    SAND_2,
+    RECOMBINATION_1,
+    RECOMBINATION_2,
+    /** 1.43.0: Unite Canis's shadow wolves (server: shadow.ShadowPackProps, painter: client.shadow.ShadowPackPainter). */
+    SHADOW_PACK_1,
+    /** 1.93.0: the constructs of Earth, Rock, Stone, Sandstone, Red Ochre and Mineral magic: golems, a sentinel, a sphinx, the prison cage, a totem, a crystal spire, thrown boulders and lances; the variant is {@link EarthConstruct#type} of the param (server: prop.EarthConstructProps, painter: client.prop.EarthPropPainter). */
+    EARTH_CONSTRUCT,
+    /** 1.93.0: the constructs of Shakudo (golem, bulwark), Scale (serpent, shield), Spike (pillar, urchin), Nail (bolt, hammer) and Hair Magic (tendril, cocoon) */
+    SHAKUDO_1,
+    SHAKUDO_2,
+    SCALE_1,
+    SCALE_2,
+    SPIKE_1,
+    SPIKE_2,
+    NAIL_1,
+    NAIL_2,
+    HAIR_1,
+    HAIR_2,
+    /** 1.93.0 magic rebuild: SONG_1 = note bolt (param 0) / metronome (param 1), SONG_2 = choir spirit; SOUND_1 = speaker stack, SOUND_2 = tuning-fork bolt; SOUL_1 = soul wisp, SOUL_2 = soul-flame orb;
+     *  SOUL_CORPSE_1 = marionette, SOUL_CORPSE_2 = grasping hands; MEMORY_1 = memory echo, MEMORY_2 = recollection orb (see prop.<Name>RebuildProps) */
+    SONG_1,
+    SONG_2,
+    SOUND_1,
+    SOUND_2,
+    SOUL_1,
+    SOUL_2,
+    SOUL_CORPSE_1,
+    SOUL_CORPSE_2,
+    MEMORY_1,
+    MEMORY_2,
+    /** 1.93.0 rebuild: the summons of Smoke (clone, serpent), Snow (golem, crystal), Wing (hawk, feather blade), Vortex (core, funnel), Air (blades, orb) and Ash (soldier, trap); the variant is in param */
+    SMOKE_1,
+    SNOW_1,
+    WING_1,
+    VORTEX_1,
+    AIR_1,
+    ASH_1,
+    /** 1.93.0 magic rebuild: Spatial (gate frame, rift), Mirror (standing mirror, double) and Permeation (phase echo, phase door) summon models */
+    SPATIAL_1,
+    SPATIAL_2,
+    MIRROR_1,
+    MIRROR_2,
+    PERMEATION_1,
+    PERMEATION_2,
+    /** 1.93.0 magic rebuild (appended): Transmutation (iron spike, sentinel, alchemic blade), Modification (tendril, test subject, needle), Mercury (cage), Recombination (the Black Bull, the drill) */
+    TRANSMUTATION_1, TRANSMUTATION_2, TRANSMUTATION_3,
+    MODIFICATION_1, MODIFICATION_2, MODIFICATION_3,
+    MERCURY_3,
+    RECOMBINATION_3, RECOMBINATION_4,
+    /** 1.93.0 (Water / Dark / Lightning / Flame rebuild): the sea dragon and the javelin; the black blade / crescent and the black moon / hole; the thunderbird and the lance; the flame lion and the phoenix (prop.WaterProps ... client.prop.WaterPropPainter ...) */
+    WATER_1,
+    WATER_2,
+    DARK_1,
+    DARK_2,
+    LIGHTNING_1,
+    LIGHTNING_2,
+    FLAME_1,
+    FLAME_2,
+    /** 1.93.0 nature-magic rebuild: one kind per magic, the variant is the low byte of the param (see prop.TreeProps and its siblings) */
+    TREE_1,
+    VINE_1,
+    PLANT_1,
+    POISON_PLANT_1,
+    MUD_1,
+    MUCUS_1,
+    /** Celestial Spirit Magic (UNUSED since the Celestial Gate, the keys and the Spirit King were removed; kept so the ordinals of the kinds after them do not shift): CELESTIAL_1 = a spirit stepping out of its circle, CELESTIAL_2 = the Gate / the Spirit King summon */
+    CELESTIAL_1,
+    CELESTIAL_2,
+    /** 1.99.0 Light and Bone Magic after the Black Clover wiki: one kind each, the variant is the low byte of the param (prop.LightJaProps / BoneJaProps, painters client.prop.LightJaPropPainter / BoneJaPropPainter) */
+    LIGHT_JA,
+    BONE_JA,
+    /** Scale casting (docs/magic/scale_casting.md): the ONE floating balance scale of a Scale Magic caster; the prop word is scalecast.ScaleCastRules (weights, tilt, aura), the work is scalecast.ScaleCastKit */
+    SCALE_BALANCE,
+    /** Fire casting (firecast.FireCastProps): FIRECAST_1 = Magna's tossed ball (variant 0) and Leopold's charge spiral (1); FIRECAST_2 = Fuegoleon's small Salamander on the shoulder (2) and its big dragon form (3); the variant is the low four bits of the param (painter client.prop.FireCastPropPainter) */
+    FIRECAST_1,
+    FIRECAST_2,
+    /** The Sylph (sylph.SylphProps): Yuno's wind Spirit Lord as a small winged girl beside the caster (variant 0) and her powered form above and behind (variant 1); the variant is the low four bits of the param (painter client.prop.SylphPropPainter) */
+    SYLPH_1,
+    /** Spirit of Space (spiritspace.SpiritSpaceProps): SPIRITSPACE_1 = the spirit, an orb that is a tear in reality (variant 0) or its powered wisp-dragon (1); SPIRITSPACE_2 = one ring of a spatial portal (variant 2 entrance, 3 exit); the variant is the low four bits of the param (painter client.prop.SpiritSpacePropPainter) */
+    SPIRITSPACE_1,
+    SPIRITSPACE_2,
+    /** Undine (undine.UndineProps): Noelle's water Spirit Lord as a casting companion; the variant is the low four bits of the param: 0 = the companion beside the caster, 1 = the full form on a ring of waves (painter client.prop.UndinePropPainter) */
+    UNDINE_1,
+    /** Spirit of Light (spiritlight.SpiritLightProps): SPIRIT_LIGHT_1 = the lion cub (variant 0) and the seraph (1); SPIRIT_LIGHT_2 = the piercing light beam (2) and the Glowing pulse ring (3); the variant is the low four bits of the param (painter client.prop.SpiritLightPropPainter) */
+    SPIRIT_LIGHT_1,
+    SPIRIT_LIGHT_2,
+    /** Spirit of Darkness (spiritdark.SpiritDarkProps): the shadow-wisp companion (variant 0) and the powered demon form (variant 1); the param word is spiritdark.SpiritDarkRules (painter client.prop.SpiritDarkPropPainter) */
+    SPIRITDARK_1,
+    /** The Gnome (gnome.GnomeProps): GNOME_1 = the stone companion beside an Earth Magic caster (variant 0) and the full-size stone giant that rises for the big earth pages (1); the variant is the low four bits of the param (painter client.prop.GnomePropPainter) */
+    GNOME_1,
+    /** Star Magic nodes (star.StarProps, docs/vfx_remake/star_ingame.md): STAR_NODE = one star a Star mage hangs in the world (param: the owner's placement index); STAR_PANE = the barrier of Quartile Scutum (param: share of its health left, 0 to 100; yaw: its facing). Painter client.prop.StarPropPainter */
+    STAR_NODE,
+    STAR_PANE
 }

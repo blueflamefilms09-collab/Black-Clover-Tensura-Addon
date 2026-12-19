@@ -1,0 +1,78 @@
+{
+  "devil": "walgner",
+  "magic_name": "Crow Magic",
+  "theme": "The rooster-masked devil: a crow at false dawn that freezes everyone who hears it, and the shadow that drags them away.",
+  "colours": { "primary": "#120C0C", "secondary": "#C62828", "accent": "#FFB300" },
+  "own_magic_buff": {
+    "stat": "status duration of own spells' debuffs",
+    "percent": 0.25,
+    "why": "Canon Crow paralyses; the holder's own debuffs bite longer."
+  },
+  "arts": [
+    {
+      "id": "walgner_dawn_crow",
+      "name": "Dawn Crow",
+      "type": "cone",
+      "canon_basis": "Crow: in Unite Mode: Gallus the host lets out a rooster crow that briefly paralyses all who hear it (english wiki, Walgner: Abilities).",
+      "damage_scale": "low",
+      "mana_cost": "mid",
+      "cooldown_s": 30,
+      "range_blocks": 12,
+      "max_targets": 6,
+      "effect": "A 90-degree, 12-block sound cone. Every enemy in it is frozen in place for a moment. Bosses only stagger. A target hit by Dawn Crow is immune to it for 15 s.",
+      "status_effects": ["slowness VI 1.5s (freeze)", "mining fatigue II 1.5s", "bosses: slowness II 0.5s"],
+      "counter": "Being behind or beside the holder; a deafness-style resistance or Anti-Magic cleanse; the 15 s immunity stops chain-stuns.",
+      "chant": "Cock-a-doodle... DOWN.",
+      "worst_case_cost": "One cone query, up to 6 status applications, a 15 s immunity flag per target."
+    },
+    {
+      "id": "walgner_shadow_drag",
+      "name": "Shadow Drag",
+      "type": "teleport",
+      "canon_basis": "After freezing Lilith and Nahamah with Gallus, Nacht drags them through shadow into another part of the castle (english wiki, Walgner: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 40,
+      "range_blocks": 10,
+      "max_targets": 2,
+      "effect": "Only works on up to 2 targets currently frozen by Dawn Crow within 10 blocks. The holder and those targets sink into shadow and rise together at a spot up to 20 blocks away in the holder's facing direction (first free ground found by one raycast). Splits a fight apart.",
+      "status_effects": ["blindness 1s on dragged targets"],
+      "counter": "Needs a fresh Dawn Crow first; bosses cannot be dragged.",
+      "chant": "This way.",
+      "worst_case_cost": "One raycast, up to 3 teleports."
+    },
+    {
+      "id": "walgner_herald",
+      "name": "Herald Familiar",
+      "type": "summon",
+      "canon_basis": "Nacht sends Walgner in small familiar form to go with Ralph and then to lead Dorothy to Moris (english wiki, Walgner: Biography).",
+      "damage_scale": "low",
+      "mana_cost": "low",
+      "cooldown_s": 45,
+      "range_blocks": 32,
+      "max_targets": 1,
+      "effect": "A small winged Walgner familiar flies to a chosen player within 32 blocks and leads them back toward the holder with a red particle trail for 20 s, or flies to a block and perches there for 20 s showing its spot to the holder's party. It cannot fight.",
+      "status_effects": [],
+      "counter": "It has 1 heart and can be swatted.",
+      "chant": "Go, Walgner.",
+      "worst_case_cost": "One flying mob with simple fly-to AI for 20 s."
+    },
+    {
+      "id": "walgner_gravestone_seal",
+      "name": "Gravestone Seal",
+      "type": "zone",
+      "canon_basis": "Monument of Atonement: Nacht, merged with Walgner and Plumede, closes a black tomb on himself and two devils (english wiki, Monument of Atonement; Walgner: Biography). Cut down to a short duel lock here.",
+      "damage_scale": "low",
+      "mana_cost": "high",
+      "cooldown_s": 120,
+      "range_blocks": 6,
+      "max_targets": 1,
+      "effect": "A black tomb (display model) closes around the holder and one target within 6 blocks. For 5 s both are rooted, cannot cast, and cannot be hit by anyone outside or each other. When it opens the target takes wither. Use to pull a key enemy out of a team fight at the cost of yourself.",
+      "status_effects": ["both: slowness VI 5s", "both: mining fatigue III 5s", "target on release: wither I 4s", "bosses: immune"],
+      "counter": "It removes the holder too, so it is a trade, not a win;Anti-Magic or a strong 'concept' magic breaks it early (canon: the seal was breached).",
+      "chant": "Lie here with me.",
+      "worst_case_cost": "One display model, two invulnerability flags, four statuses for 5 s."
+    }
+  ],
+  "ultimate": null
+}

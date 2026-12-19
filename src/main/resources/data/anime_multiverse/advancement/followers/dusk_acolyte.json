@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/first_new",
+  "display": {
+    "icon": {
+      "id": "minecraft:golden_apple"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.dusk_acolyte.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.dusk_acolyte.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_gacha_summon_dusk_acolyte": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "gacha.summon",
+        "arg": "dusk_acolyte"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_gacha_summon_dusk_acolyte"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}
