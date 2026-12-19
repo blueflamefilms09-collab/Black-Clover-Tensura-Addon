@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.92.0: Nameless dungeon (elites, builder, drops), Dragon Ball effects batches 1-2, Summoner party icons
+
+- **NEW (Nameless lane 72b9fa3c):** six floor elites (floors 1, 3-7, recoloured placeholder skins), dungeon structure builder with `/multiverse nameless_boss dungeon build|populate|status <floor>` (admin only, 3000 blocks/tick), ladder shafts between floors, furnace cores that break Nameless's lock, 5% engraved weapon drops (Death Gaze / Elder's Spear), 4 advancements, `/multiverse nameless_boss floor knight|spearer|ogre`.
+- **NEW (Goku lane 06fac17e):** anime Ki effects for every active move of the 15 Dragon Ball skills (Kamehameha, Spirit Bomb, Solar Flare, Instant Transmission, Dragon Fist, God Bind, Special Beam Cannon corkscrew, Tri-Beam, Destructo Disc ...), max 2 packets per cast; old effects kept.
+- **NEW (Summoner lane 8dcc632b):** party skill icons drawn pixel by pixel.
+- **KEPT:** everything from 6.91.0. The Shinso rework lane is NOT in this release yet (its latest build is red).
+- **COST:** dungeon builder is admin-command only; effects bounded in docs/dragonball_skills.md.
+- **NOT DONE:** Nameless traps, monster-room waves, intro/defeat scenes, music, sceptre, 36-skill table; Dragon Ball per-move icons, Goku hair (needs form + what is wrong); Shinso rework chunks 1b onward. Nothing seen in a game.
+
 ## 6.91.0: summons stop using TR Nightmare skills (owner's request)
 
 - **CHANGED (owner asked):** followers no longer use TR Nightmare skills (healing_waters, multidimensional_barrier, black_hole, meteor_drop, holy_cannon, meteor_swarm) for special/awakened moves; each row already lists a Tensura skill next, so they use that. New SERVER setting `summonerTrnightmareSkills` (default false); true restores the old behaviour. `follower_magic.json` is unchanged.
