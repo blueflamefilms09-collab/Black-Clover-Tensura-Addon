@@ -113,6 +113,7 @@ final class SystemCast {
 
     // ---------------------------------------------------------------- helpers
     private static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
+        if (p.getServer() != null) raw *= 1.0 + SystemLibraryRules.damageBoost(SystemData.get(p.getServer()).state().libLearned()) / 100.0;          // the Library's damage books
         float dmg = BalanceLaw.damage(p, t, (float) raw, 0.5);
         if (t instanceof Player) dmg = SystemCastRules.playerCapped(dmg, t.getMaxHealth());
         if (dmg > 0f) t.hurt(sl.damageSources().playerAttack(p), dmg);

@@ -9,13 +9,13 @@ package com.newuniverse.nusmp.shishou.system;
 public final class SystemLibraryRules {
     private SystemLibraryRules() {}
 
-    public static final int BOOKS = 8, SKILLS_PER_BOOK = 2, STUDY_COST = 2, CHANCE_PERCENT = 50, PITY = 2;
+    public static final int BOOKS = 28, SKILLS_PER_BOOK = 2, STUDY_COST = 2, CHANCE_PERCENT = 50, PITY = 2;
     public static final long STUDY_REST_TICKS = 6000L;
     /** The ceilings of the sums, so the gifts stay small however many books are read. */
-    public static final int MAX_COST_CUT = 25, MAX_REST_CUT = 25, MAX_AUTH_BOOST = 50;
+    public static final int MAX_COST_CUT = 25, MAX_REST_CUT = 25, MAX_AUTH_BOOST = 50, MAX_DAMAGE_BOOST = 30, MAX_GUARD_BOOST = 25;
 
     /** What a library skill does. COST / REST / AUTH are percentages that stack up to their ceilings; POINTS and MASTERY are paid once when the skill is learned. */
-    public enum Kind { COST, REST, AUTH, POINTS, MASTERY }
+    public enum Kind { COST, REST, AUTH, POINTS, MASTERY, DAMAGE, GUARD }
 
     public record Skill(String name, Kind kind, int value, String text) {}
 
@@ -39,7 +39,53 @@ public final class SystemLibraryRules {
             new Book("tithe_of_ash", "Tithe of Ash", "ASH", "The price of every flame, itemised. Short, bitter and very accurate.",
                     new Skill("Cheap Fire", Kind.COST, 5, "Every cast costs 5% less Authority."), new Skill("Slow Embers", Kind.REST, 5, "Every cast rests 5% less.")),
             new Book("lady_letters", "The Lady's Letters", "LAD", "Notes she left for whoever came after. They read as if she knew you would be the one.",
-                    new Skill("A Kind Word", Kind.POINTS, 3, "A gift of 3 Evolution points."), new Skill("A Steady Hand", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%."))};
+                    new Skill("A Kind Word", Kind.POINTS, 3, "A gift of 3 Evolution points."), new Skill("A Steady Hand", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%.")),
+            // shinso rework (owner, 2026-12-19): twenty more books, appended (bits are positions: never reorder)
+            new Book("keen_edges", "Primer of Keen Edges", "KEN", "How to put an edge on a thing that has none. The margins are all wrong and all useful.",
+                    new Skill("Sharpened Casts", Kind.DAMAGE, 5, "Every cast hits 5% harder."), new Skill("Steady Draw", Kind.REST, 5, "Every cast rests 5% less.")),
+            new Book("duelling_ledger", "Duelling Ledger", "DUL", "Forty duels, each with the moment it was won written beside it.",
+                    new Skill("Winning Beat", Kind.DAMAGE, 5, "Every cast hits 5% harder."), new Skill("Patience", Kind.COST, 5, "Every cast costs 5% less Authority.")),
+            new Book("war_of_thirty", "The War of Thirty Casts", "WAR", "One long battle told cast by cast. The author kept the count.",
+                    new Skill("Opening Volley", Kind.DAMAGE, 5, "Every cast hits 5% harder."), new Skill("Last Word", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%.")),
+            new Book("bulwark_manual", "Bulwark Manual", "BUL", "A builder's guide to walls that forgive mistakes.",
+                    new Skill("Forgiving Walls", Kind.GUARD, 5, "Forecast predicts 5% more hits."), new Skill("Well-laid Stone", Kind.COST, 5, "Every cast costs 5% less Authority.")),
+            new Book("book_of_shields", "Book of Shields", "SHI", "Every shield ever raised, ranked by how often it was dented.",
+                    new Skill("Raised in Time", Kind.GUARD, 5, "Forecast predicts 5% more hits."), new Skill("Dented, Not Broken", Kind.REST, 5, "Every cast rests 5% less.")),
+            new Book("quiet_guard", "The Quiet Guard", "QGU", "About the ones who stand watch and are never thanked.",
+                    new Skill("Watchful Eye", Kind.GUARD, 5, "Forecast predicts 5% more hits."), new Skill("Thanks, Late", Kind.POINTS, 2, "A gift of 2 Evolution points.")),
+            new Book("aegis_atlas", "Atlas of Aegises", "AEG", "Maps of places where nothing could get through.",
+                    new Skill("Closed Gate", Kind.GUARD, 5, "Forecast predicts 5% more hits."), new Skill("Held Line", Kind.DAMAGE, 5, "Every cast hits 5% harder.")),
+            new Book("flame_grammar", "Grammar of Flame", "FLM", "Verbs, nouns and the long word for 'too much fire'.",
+                    new Skill("Clean Burn", Kind.DAMAGE, 5, "Every cast hits 5% harder."), new Skill("Small Embers", Kind.COST, 5, "Every cast costs 5% less Authority.")),
+            new Book("tide_and_gale", "Tide and Gale", "TID", "Water and wind argued in the margins. Wind usually won.",
+                    new Skill("Fair Wind", Kind.REST, 5, "Every cast rests 5% less."), new Skill("Rising Tide", Kind.DAMAGE, 5, "Every cast hits 5% harder.")),
+            new Book("lexicon_of_light", "Lexicon of Light", "LEX", "A dictionary for a language that is mostly brightness.",
+                    new Skill("Bright Word", Kind.DAMAGE, 5, "Every cast hits 5% harder."), new Skill("Plain Speech", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%.")),
+            new Book("chain_of_skills", "The Chain of Skills", "CHN", "Skills that lead to skills that lead to skills. Do not start at the end.",
+                    new Skill("First Link", Kind.COST, 5, "Every cast costs 5% less Authority."), new Skill("Second Link", Kind.REST, 5, "Every cast rests 5% less.")),
+            new Book("borrowed_hands", "Borrowed Hands", "BOR", "Who may lend a skill, who may borrow it, and what it costs the lender.",
+                    new Skill("Open Palm", Kind.AUTH, 10, "Meals give 10% more Authority."), new Skill("Fair Loan", Kind.POINTS, 2, "A gift of 2 Evolution points.")),
+            new Book("tithe_book", "The Tithe Book", "TIT", "Authority is earned, spent, forgiven. In that order.",
+                    new Skill("Rounded Sums", Kind.AUTH, 10, "Meals give 10% more Authority."), new Skill("Forgiven Debt", Kind.COST, 5, "Every cast costs 5% less Authority.")),
+            new Book("ladys_accounts", "The Lady's Accounts", "ACC", "Neat columns in her handwriting. She was never once short.",
+                    new Skill("Balanced Books", Kind.AUTH, 10, "Meals give 10% more Authority."), new Skill("Spare Change", Kind.POINTS, 2, "A gift of 2 Evolution points.")),
+            new Book("ranks_and_stones", "Ranks and Stones", "RNK", "Stone value, rank, points. A table you could live by.",
+                    new Skill("Stone Sense", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%."), new Skill("Rank Notes", Kind.POINTS, 2, "A gift of 2 Evolution points.")),
+            new Book("second_form", "On the Second Form", "SEC", "Every skill that ever became something more, and what it gave up.",
+                    new Skill("Becoming", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%."), new Skill("Giving Up", Kind.COST, 5, "Every cast costs 5% less Authority.")),
+            new Book("forms_of_steel", "Forms of Steel", "FOS", "A swordsmith's catalogue: every shape a blade can hold.",
+                    new Skill("Held Shape", Kind.REST, 5, "Every cast rests 5% less."), new Skill("Honest Metal", Kind.DAMAGE, 5, "Every cast hits 5% harder.")),
+            new Book("katana_notes", "Notes on the Katana", "KAT", "Slimmer, curved, single-edged. The notes say 'quicker', underlined twice.",
+                    new Skill("Quick Draw", Kind.REST, 5, "Every cast rests 5% less."), new Skill("Clean Cut", Kind.DAMAGE, 5, "Every cast hits 5% harder.")),
+            new Book("spear_and_reach", "The Spear and Its Reach", "SPR", "Why distance is a kind of armour.",
+                    new Skill("Long Reach", Kind.DAMAGE, 5, "Every cast hits 5% harder."), new Skill("Safe Distance", Kind.GUARD, 5, "Forecast predicts 5% more hits.")),
+            new Book("worn_as_armour", "Worn as Armour", "WRN", "A chapter on being worn, written by something that enjoyed it.",
+                    new Skill("Plate and Seam", Kind.GUARD, 5, "Forecast predicts 5% more hits."), new Skill("Cat-eared Joke", Kind.MASTERY, 3, "The Shinso System mastery grows by 3%."))};
+
+    /** The shelf layout: seven rows of four, one concept per row (display order; a book's id and bits never move). */
+    public static final String[] ROWS = {"Combat", "Defence", "Magic", "Skills", "Authority", "Evolution", "Forms"};
+    public static final int[] LAYOUT = {0, 8, 9, 10, 11, 12, 13, 14, 6, 15, 16, 17, 2, 3, 18, 19, 1, 7, 20, 21, 4, 5, 22, 23, 24, 25, 26, 27};
+    public static final int PER_ROW = 4;
 
     public static Book book(int i) { return i >= 0 && i < SHELF.length ? SHELF[i] : null; }
 
@@ -51,6 +97,11 @@ public final class SystemLibraryRules {
     public static int learnedIn(long mask, int book) { return (learned(mask, book, 0) ? 1 : 0) + (learned(mask, book, 1) ? 1 : 0); }
 
     public static int learnedCount(long mask) { return Long.bitCount(mask & ((1L << (BOOKS * SKILLS_PER_BOOK)) - 1L)); }
+
+    /** Cast damage bonus (percent, up to {@link #MAX_DAMAGE_BOOST}) and the Forecast bonus (percent points, up to {@link #MAX_GUARD_BOOST}) the learned skills give. */
+    public static int damageBoost(long mask) { return Math.min(MAX_DAMAGE_BOOST, sum(mask, Kind.DAMAGE)); }
+
+    public static int guardBoost(long mask) { return Math.min(MAX_GUARD_BOOST, sum(mask, Kind.GUARD)); }
 
     private static int sum(long mask, Kind k) {
         int s = 0;

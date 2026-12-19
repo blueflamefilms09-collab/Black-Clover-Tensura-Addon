@@ -24,6 +24,24 @@ class SystemLibraryRulesTest {
     }
 
     @Test
+    void theLayoutIsSevenRowsOfFourAndPlacesEveryBookOnce() {
+        assertEquals(SystemLibraryRules.ROWS.length * SystemLibraryRules.PER_ROW, SystemLibraryRules.BOOKS, "every row is full");
+        assertEquals(SystemLibraryRules.BOOKS, SystemLibraryRules.LAYOUT.length);
+        Set<Integer> seen = new HashSet<>();
+        for (int b : SystemLibraryRules.LAYOUT) { assertTrue(b >= 0 && b < SystemLibraryRules.BOOKS); assertTrue(seen.add(b), "book " + b + " is on the shelf twice"); }
+        assertEquals("quiet_edge", SystemLibraryRules.book(0).id(), "the old books keep their positions (saved bits)");
+        assertEquals("lady_letters", SystemLibraryRules.book(7).id());
+    }
+
+    @Test
+    void damageAndGuardGiftsStayUnderTheirCeilings() {
+        assertEquals(0, SystemLibraryRules.damageBoost(0L));
+        assertEquals(0, SystemLibraryRules.guardBoost(0L));
+        assertTrue(SystemLibraryRules.damageBoost(-1L) > 0 && SystemLibraryRules.damageBoost(-1L) <= SystemLibraryRules.MAX_DAMAGE_BOOST);
+        assertTrue(SystemLibraryRules.guardBoost(-1L) > 0 && SystemLibraryRules.guardBoost(-1L) <= SystemLibraryRules.MAX_GUARD_BOOST);
+    }
+
+    @Test
     void allTheGiftsStayUnderTheirCeilings() {
         long all = -1L;
         assertTrue(SystemLibraryRules.discounted(100L, all) >= 100L - SystemLibraryRules.MAX_COST_CUT, "at most 25% off");
