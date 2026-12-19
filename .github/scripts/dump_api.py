@@ -15,11 +15,15 @@ import zipfile
 from collections import defaultdict
 
 patterns = []
+code_patterns = []     # lines "code:<regex>" also get a bytecode listing (javap -c -p), written to code_<name>.txt
 with open(".github/api-request.txt", encoding="utf-8") as f:
     for line in f:
         line = line.strip()
         if line and not line.startswith("#"):
-            patterns.append(re.compile(line))
+            if line.startswith("code:"):
+                code_patterns.append(re.compile(line[5:]))
+            else:
+                patterns.append(re.compile(line))
 
 roots = [os.path.expanduser("~/.gradle"), "build", os.path.expanduser("~/.m2")]
 jars = []
@@ -93,6 +97,17 @@ for j, classes in per_jar.items():
             parts = m.group(1).split(".")
             g = "_".join(parts[:3] if parts[0] != "net" or parts[1] != "minecraft" else parts[:4])
             groups[g].write(chunk.rstrip() + "\n\n")
+for j in jars:
+    try:
+        names = zipfile.ZipFile(j).namelist()
+    except Exception:
+        continue
+    for n in names:
+        c = n[:-6] if n.endswith(".class") else ""
+        if c and c not in seen and any(p.search(c) for p in code_patterns):
+            seen.add(c)
+            out = subprocess.run(["javap", "-c", "-p", "-constants", "-cp", j, c.replace("/", ".")], capture_output=True, text=True)
+            groups["code_" + c.split("/")[-1]].write(out.stdout[:200000])
 os.makedirs(".github/api", exist_ok=True)
 total = 0
 with tarfile.open(".github/api/api.tar.gz", "w:gz") as tar:
