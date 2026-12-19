@@ -115,3 +115,6 @@ NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heave
 - The shelf is drawn on its own panel over the picture (no overlap with the art's shelves), real book spines with gold bands, a letter on some, a gem on read books, desk card on the right. Click opens the book as before; study rules unchanged.
 - New gift kinds (bounded): DAMAGE (+5 % cast damage per skill, ceiling +30 %, applied in `SystemCast.hit`) and GUARD (+5 points Forecast chance per skill, ceiling +25, `LadyPassives`). Other new skills reuse cost / rest / Authority / points / mastery (existing ceilings).
 - Not seen on a screen. Admin: `/multiverse shishou system library learn|all|clear|rest|status` (book argument now 0-27).
+
+## JOB 4 - System Lady skin WIRED
+New slim 64x64 skin (`textures/entity/system_lady/skin_v2.png`, from `shinso_ui_previews/system_lady_new_skin.png`, `skin_check.py`: ok). The old `skin.png` stays; client setting `systemLadyNewSkin` (default on, off = old skin) in `FlatPropsConfig` / `SystemLook.ladySkinV2()`. Before/after picture: `docs/owner/handoff/shinso_ui_previews/system_lady_before_after.png`. Not seen in a game. The extra 3D hair geo (`pmx_system_lady_hair.*`) is NOT wired.

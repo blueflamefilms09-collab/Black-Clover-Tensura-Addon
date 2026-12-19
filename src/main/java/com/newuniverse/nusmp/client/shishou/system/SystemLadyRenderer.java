@@ -21,7 +21,7 @@ import org.joml.Matrix4f;
  * tools/shishou/gen_lady_art.py (a script, not an art app). Not seen in a running game by its author.
  */
 public class SystemLadyRenderer extends MobRenderer<SystemLadyEntity, PlayerModel<SystemLadyEntity>> {
-    private static final ResourceLocation SKIN = tex("skin"), WINGS = tex("wings"), HALO = tex("halo");
+    private static final ResourceLocation SKIN = tex("skin"), SKIN_V2 = tex("skin_v2"), WINGS = tex("wings"), HALO = tex("halo");
 
     private static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/system_lady/" + n + ".png"); }
 
@@ -30,7 +30,7 @@ public class SystemLadyRenderer extends MobRenderer<SystemLadyEntity, PlayerMode
         addLayer(new Glow(this));
     }
 
-    @Override public ResourceLocation getTextureLocation(SystemLadyEntity e) { return SKIN; }
+    @Override public ResourceLocation getTextureLocation(SystemLadyEntity e) { return SystemLook.ladySkinV2() ? SKIN_V2 : SKIN; }
 
     private static final class Glow extends RenderLayer<SystemLadyEntity, PlayerModel<SystemLadyEntity>> {
         Glow(RenderLayerParent<SystemLadyEntity, PlayerModel<SystemLadyEntity>> parent) { super(parent); }
