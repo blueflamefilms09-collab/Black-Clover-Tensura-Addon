@@ -21,6 +21,8 @@ public final class NamelessBoot {
         modBus.addListener(NamelessNet::registerPayloads);                                                              // the Veldanava menu packets
         JeanQuest.register(NeoForge.EVENT_BUS);                                                                         // Jean du Vix's favour: counts undead put down
         NamelessEvents.register(NeoForge.EVENT_BUS);                                                                    // he forgets a player on logout, death, dimension change and server stop
+        NeoForge.EVENT_BUS.addListener(FurnaceCores::onBreak);                                                          // the three furnace cores: breaking them breaks his lock
+        NeoForge.EVENT_BUS.addListener(DungeonBuilder::onTick);                                                         // places a dungeon floor a few thousand blocks a tick
         NamelessSelfTests.register();                                                                                   // keys nameless.boss.*
     }
 }

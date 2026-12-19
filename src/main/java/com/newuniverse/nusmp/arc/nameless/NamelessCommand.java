@@ -26,6 +26,23 @@ public final class NamelessCommand {
         return Commands.literal("nameless_boss").requires(s -> s.hasPermission(2))
                 .then(Commands.literal("spawn").executes(ctx -> spawn(ctx, null))
                         .then(Commands.argument("pos", Vec3Argument.vec3()).executes(ctx -> spawn(ctx, Vec3Argument.getVec3(ctx, "pos")))))
+                .then(Commands.literal("dungeon")
+                        .then(Commands.literal("build").then(Commands.argument("floor", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10)).executes(ctx -> {
+                            int fl = com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "floor");
+                            net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition());
+                            String no = DungeonBuilder.start(ctx.getSource().getLevel(), fl, at);
+                            return no != null ? fail(ctx, no) : ok(ctx, "Building floor " + fl + " (" + DungeonPlan.cellCount(fl) + " blocks, about " + (DungeonPlan.cellCount(fl) / DungeonBuilder.PER_TICK / 20 + 1) + " s) with its centre where you stand.");
+                        })))
+                        .then(Commands.literal("build_all").executes(ctx -> {
+                            String no = DungeonBuilder.startAll(ctx.getSource().getLevel(), net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()));
+                            return no != null ? fail(ctx, no) : ok(ctx, "Building all ten floors downward from here (floor 1 at your feet), joined by ladders. This takes about a minute and carves " + (DungeonPlan.floorY(1) - DungeonPlan.floorY(10)) + " blocks below you.");
+                        }))
+                        .then(Commands.literal("populate").then(Commands.argument("floor", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10)).executes(ctx -> populate(ctx, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "floor")))))
+                        .then(Commands.literal("status").executes(ctx -> ok(ctx, DungeonBuilder.pending() + " floor(s) waiting to be built."))))
+                .then(Commands.literal("floor")
+                        .then(Commands.literal("knight").executes(ctx -> floor(ctx, LegendarySkeleton.CHARACTER)))
+                        .then(Commands.literal("spearer").executes(ctx -> floor(ctx, ElderSpearer.CHARACTER)))
+                        .then(Commands.literal("ogre").executes(ctx -> floor(ctx, OgreZombie.CHARACTER))))
                 .then(Commands.literal("status").executes(NamelessCommand::status))
                 .then(Commands.literal("breaklock").executes(NamelessCommand::breakLock))
                 .then(Commands.literal("clear").executes(NamelessCommand::clear))
@@ -61,6 +78,21 @@ public final class NamelessCommand {
             case FAILED -> fail(ctx, "Nameless could not be summoned: " + NamelessConfig.globalCap() + " of him already stand, or there is no room here.");
             default -> fail(ctx, "Nameless could not be summoned (" + r.outcome() + ").");
         };
+    }
+
+    /** Admin: spawns one of the island's floor bosses where the admin stands (floor 9 knight, floor 8 spearer, floor 2 ogre). */
+    private static int floor(CommandContext<CommandSourceStack> ctx, com.newuniverse.nusmp.arc.ArcCharacter who) {
+        ArcSpawner.Result r = ArcSpawner.summon(ctx.getSource().getLevel(), who, ctx.getSource().getPosition(), ctx.getSource().getRotation().y, List.of(), true);
+        return r.outcome() == ArcSpawner.Outcome.SPAWNED ? ok(ctx, who.name() + " appears.") : fail(ctx, who.name() + " could not be summoned (" + r.outcome() + ").");
+    }
+
+    /** Admin: puts a floor's occupant (elite or boss) where the admin stands. */
+    private static int populate(CommandContext<CommandSourceStack> ctx, int floor) {
+        String id = DungeonPlan.occupant(floor);
+        com.newuniverse.nusmp.arc.ArcCharacter who = id == null ? null : com.newuniverse.nusmp.arc.ArcRoster.byId(id);
+        if (who == null) return fail(ctx, "Floor " + floor + " has no occupant registered.");
+        ArcSpawner.Result r = ArcSpawner.summon(ctx.getSource().getLevel(), who, ctx.getSource().getPosition(), ctx.getSource().getRotation().y, List.of(), true);
+        return r.outcome() == ArcSpawner.Outcome.SPAWNED ? ok(ctx, who.name() + " stands on floor " + floor + ".") : fail(ctx, who.name() + " could not be summoned (" + r.outcome() + ").");
     }
 
     private static int status(CommandContext<CommandSourceStack> ctx) {

@@ -35,6 +35,9 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.floor9.knight", NamelessSelfTests::knight);
         SelfTests.register("nameless.floor8.spearer", NamelessSelfTests::spearer);
         SelfTests.register("nameless.floor2.ogre", NamelessSelfTests::ogre);
+        SelfTests.register("nameless.floors.elites", NamelessSelfTests::elites);
+        SelfTests.register("nameless.dungeon.plan", NamelessSelfTests::dungeonPlan);
+        SelfTests.register("nameless.dungeon.cores", NamelessSelfTests::cores);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -333,6 +336,78 @@ public final class NamelessSelfTests {
     }
 
     /** Floor 2: the Ogre Zombie is in the roster, can be summoned, all seven moves fire, and his call never raises more than the soldier cap (and they are removed). */
+    private static SelfTests.Result elites(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        ServerLevel level = server.overworld();
+        if (!level.hasChunkAt(level.getSharedSpawnPos())) return result(bad, "skipped the fight: the spawn chunk is not loaded");
+        int fired = 0;
+        for (EliteMath.Spec spec : EliteMath.SPECS) {
+            FloorElite boss = null;
+            LivingEntity aim = null;
+            try {
+                if (com.newuniverse.nusmp.arc.ArcRoster.byId(spec.id()) == null) { bad.add(spec.id() + " is not in the roster"); continue; }
+                ArcSpawner.Result r = ArcSpawner.summon(level, FloorElites.character(spec.id()), Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)).add(0, 0, 30 + spec.floor() * 6), 0f, List.of(), true);
+                boss = r.boss() instanceof FloorElite k ? k : null;
+                if (boss == null) { bad.add("could not summon " + spec.id()); continue; }
+                aim = EntityType.PIG.create(level);
+                if (aim == null) continue;
+                Vec3 p = boss.position().add(6, 0, 2);
+                aim.setPos(p.x, p.y, p.z);
+                if (boss.moveListForTest().size() != 2) bad.add(spec.id() + " has " + boss.moveListForTest().size() + " moves");
+                for (Move m : boss.moveListForTest()) {
+                    int total = Math.max(1, m.windUpTicks());
+                    for (int left : new int[]{total, total / 2, FloorElite.FREEZE, 1}) m.tell().tell(boss, aim, left, total);
+                    m.run().run(boss, aim);
+                    fired++;
+                }
+            } catch (RuntimeException e) {
+                bad.add(spec.id() + ": " + e);
+            } finally {
+                if (aim != null) aim.discard();
+                if (boss != null) boss.discard();
+            }
+        }
+        if (fired != EliteMath.SPECS.size() * 2 && bad.isEmpty()) bad.add("fired " + fired + " of " + EliteMath.SPECS.size() * 2);
+        return result(bad, "all " + EliteMath.SPECS.size() + " floor elites stand and both of their moves fire with their telegraphs");
+    }
+
+    private static SelfTests.Result dungeonPlan(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        for (int f = 1; f <= DungeonPlan.floors(); f++) {
+            String occ = DungeonPlan.occupant(f);
+            if (occ == null || com.newuniverse.nusmp.arc.ArcRoster.byId(occ) == null) bad.add("floor " + f + ": occupant " + occ + " is not in the roster");
+            long n = DungeonPlan.cellCount(f);
+            if (n < 1000 || n > 200_000) bad.add("floor " + f + ": " + n + " blocks");
+            int[] c = DungeonPlan.centre(f, DungeonPlan.occupantRoom(f));
+            if (c == null || DungeonPlan.partAt(f, c[0], 0, c[1]) != DungeonPlan.Part.AIR) bad.add("floor " + f + ": the occupant's room has no air at its centre");
+            for (String role : new String[]{"floor", "wall", "ceiling", "accent"}) {
+                var id = net.minecraft.resources.ResourceLocation.parse(DungeonBuilder.blockId(DungeonPlan.theme(f), role));
+                if (!net.minecraft.core.registries.BuiltInRegistries.BLOCK.containsKey(id)) bad.add("floor " + f + ": block " + id + " does not exist");
+            }
+        }
+        return result(bad, "all " + DungeonPlan.floors() + " floors have a plan, an occupant in the roster and real blocks");
+    }
+
+    private static SelfTests.Result cores(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        ServerLevel level = server.overworld();
+        if (!level.hasChunkAt(level.getSharedSpawnPos())) return result(bad, "skipped: the spawn chunk is not loaded");
+        net.minecraft.core.BlockPos[] cores = FurnaceCores.place(level, Vec3.atBottomCenterOf(level.getSharedSpawnPos().above(2)));
+        try {
+            int n = 0;
+            for (net.minecraft.core.BlockPos p : cores) {
+                if (p == null) continue;
+                n++;
+                if (!level.getBlockState(p).is(net.minecraft.world.level.block.Blocks.CRYING_OBSIDIAN)) bad.add("no core block at " + p);
+            }
+            if (n == 0) return result(bad, "skipped: no free ground for the cores here");
+        } finally {
+            FurnaceCores.clear(level, cores);
+        }
+        for (net.minecraft.core.BlockPos p : cores) if (p != null) bad.add("a core was not cleared");
+        return result(bad, "the furnace cores stand on a ring and are cleared again");
+    }
+
     private static SelfTests.Result ogre(MinecraftServer server) {
         List<String> bad = new ArrayList<>();
         if (com.newuniverse.nusmp.arc.ArcRoster.byId(OgreZombie.ID) == null) bad.add("the Ogre Zombie is not in the roster");

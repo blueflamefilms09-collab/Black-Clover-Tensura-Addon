@@ -57,3 +57,40 @@ See the reply: a shared Souls-style upgrade for the four bosses (combo chains wi
 - New moves: Knight **Death Gaze** (long red lane, wither), Spearer **Chain Snare** (cone, slow + pull), Ogre **Body Slam** (leap, wide ring, knock-up).
 - Feints: the last hit of the Knight combo, Spearer triple thrust and similar chains sometimes comes late, so mashing a dodge gets punished.
 - Knight has a poise bar (stagger on foot, hyper armour while casting). Ogre and Spearer keep their existing poise.
+
+## Drops and advancements (added)
+- Legendary Skeleton, Elder Spearer: each qualifying fighter (max 16) rolls once at 5% for the boss's own weapon (Death Gaze / Elder's Spear), engraved. The Ogre has no weapon drop yet.
+- Advancements (Bosses tab, in-character quotes): The Necromancer's Favour (Jean carries you up), The Knight Who Would Not Lie Down, The Elder's Chains, Horn and Hunger; King of the Dead and the Sceptre were already there.
+- Cost: one roll per fighter per death, no ticking work.
+
+## How to test in game (admin, permission 2)
+- `/multiverse nameless_boss floor knight|spearer|ogre` spawns a floor boss where you stand.
+- `/multiverse nameless_boss spawn` spawns Nameless; `status`, `breaklock`, `clear`.
+- `/multiverse nameless_boss jean reset|finish|island|progress <player>`: skip or inspect Jean's quest, or go straight to the island.
+- `/multiverse nameless_boss grantpick|sceptre|menu|picks <player>`: rewards.
+- Normal route: find Jean du Vix, take his favour, kill undead mobs, sneak-right-click Jean.
+
+## Floor elites (added): floors 1, 3, 4, 5, 6, 7
+One elite per floor, two telegraphed moves each, Souls rules (lane/cone/ring shown first and locked for the last 8 ticks, hits capped by Brutal Souls, poise stagger with a riposte window, threat-table targeting, a gap-closer when you kite, +20% damage and shorter pauses under 40% health). Spawn with `/multiverse arc spawn <id>` or the admin list.
+| Floor | Elite (id) | Health | Move 1 | Move 2 |
+|---|---|---|---|---|
+| 1 | Zombie Captain (`zombie_captain`) | 4,000 | Rending Cleave (cone) | Ground Pound (ring, slow) |
+| 3 | Deadtiger Skeleton (`deadtiger_skeleton`) | 5,500 | Pounce (leap + ring) | Claw Rake (cone, weakness) |
+| 4 | Dragonoid Zombie Saber (`dragonoid_zombie_saber`) | 6,000 | Saber Rush (lane) | Drake Breath (cone, fire) |
+| 5 | Naga Skeleton (`naga_skeleton`) | 6,500 | Venom Lance (lane, poison) | Constrict (ring, slow) |
+| 6 | Orthros Zombie (`orthros_zombie`) | 7,000 | Twin Maul (leap + ring) | Hollow Howl (ring, weakness) |
+| 7 | Chimera Skeleton (`chimera_skeleton`) | 8,000 | Gore Charge (lane) | Chimera Breath (cone, wither) |
+Skins are recolours of the floor-boss skins (honest placeholder; hand-painted ones come later). Worst case per move: 1 foe query (12 victims), 1 dash, no spawns.
+
+## The floors themselves (added: structure builder)
+`dungeon_layout.json` (the pack's original room plan) is turned into `DungeonLayoutData.java` by `tools/nameless_dungeon/gen_layout.py`. `DungeonPlan` (pure) answers what block-kind belongs at any cell; `DungeonBuilder` places it, themed per floor (blue ashlar = deepslate + lapis, blue ashlar gold = + gold, rooted chains = mud, grudge cavern = blackstone, circuit hall = polished blackstone + red nether brick), 3,000 blocks a tick, one job per world, 4 queued server-wide, only on loaded ground.
+- Admin: `/multiverse nameless_boss dungeon build <1-10>` (centre where you stand), `dungeon populate <1-10>` (puts that floor's elite/boss where you stand), `dungeon status`.
+- Safe rooms: a hanging soul lantern in the store room of floors 2, 4, 6, 8 and the camp of floor 9 (decoration only for now: it does NOT yet keep undead out).
+- Floor 10: round hall radius 26, the Grudge Furnace (a blast furnace for now) and the Memory Cell (a respawn anchor for now).
+- NOT done: stairs between floors, traps (falling floor, poison mist, chain bridge, teleport trap), the monster-room waves and magic circles, real furnace cores, the skull-lantern undead repel, and an automatic full build of all ten floors inside the arena dimension (floors are built one at a time by an admin).
+
+## The Grudge Furnace cores (added)
+When the fight starts, three crying-obsidian cores stand on a ring (radius 11) round Nameless. Breaking all three breaks his Untouchable lock (the second way besides stealing Space-Time Magic); each break shows a burst and a sound. They are removed when the fight ends or he is removed, and only the exact stored positions count, so your own crying obsidian is never a core. Cost: 3 blocks per fight. The old 15-minute safety timer stays.
+
+## Stairs between floors (added)
+Each floor's stairs room has a one-block ladder shaft at its centre (a hole in the slab, a hole in the ceiling of the floor below, a ladder and a wall pillar behind it). `/multiverse nameless_boss dungeon build_all` builds all ten floors one under the other from where you stand (floor 1 at your feet, about 150 blocks of depth, one job at a time at 3,000 blocks a tick), with the ladders in. A single `dungeon build <n>` leaves the holes but adds no ladder. Traps and the monster-room waves are still not built.

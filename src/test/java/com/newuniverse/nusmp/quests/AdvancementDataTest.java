@@ -46,7 +46,7 @@ class AdvancementDataTest {
             "labyrinth.entered", "labyrinth.warden_defeated", "labyrinth.vault_opened", "labyrinth.seal_opened", "dungeon.entered",
             "dungeon.floor_boss", "arena.entered", "arena.hourglass_used", "arena.victory", "boss.defeated", "boss.phase",
             "spirit.contract", "devil.union", "squad.created", "squad.joined", "squad.captain", "squad.vice", "convergence.stage",
-            "convergence.anomaly", "magic.merged", "weapon.engraved", "weapon.genesis", "butoh.dance", "song.sung", "corpse.raised",
+            "convergence.anomaly", "magic.merged", "weapon.engraved", "weapon.genesis", "butoh.dance", "song.sung", "corpse.raised", "nameless.ascend",
             "paladin.converted", "rouge.saved", "thread.trap", "shadow.travel", "unite.mode", "time.stop",
             "mega.entered", "mega.sector_cleared", "mega.rested", "mega.crucible_choice", "mega.wanderer_survived",
             "mega.hub", "mega.aligned", "mega.floor", "mega.gear", "mega.system_quest", "mega.shadow", "mega.vessel",
@@ -97,7 +97,7 @@ class AdvancementDataTest {
         Set<String> out = new HashSet<>();
         Pattern pat = Pattern.compile("\\.build\\(\"([a-z0-9_]+)\"\\)");
         // 1.61.0: the bosses of the arcs are registered by ArcEntities.boss("id", ...), which builds the type with the id it is given
-        Pattern arc = Pattern.compile("ArcEntities\\.boss\\(\\s*\"([a-z0-9_]+)\"");
+        Pattern arc = Pattern.compile("ArcEntities\\.(?:<[A-Za-z0-9_]+>)?boss\\(\\s*\"([a-z0-9_]+)\"");
         try (Stream<Path> s = Files.walk(JAVA)) {
             for (Path p : s.filter(f -> f.toString().endsWith(".java")).toList()) {
                 String text = Files.readString(p);

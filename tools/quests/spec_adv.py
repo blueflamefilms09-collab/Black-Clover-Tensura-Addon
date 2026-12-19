@@ -228,6 +228,14 @@ for path, ttl, desc, icon, fr, xp in BOSSES:
     add(bo + path, bo + "first", ttl, desc, icon, boss_kill(path), frame=fr, xp=xp)
 add(bo + "nameless_lich", bo + "first", "King of the Dead", "\"Kneel before the crown. All of you will serve me in the end.\" - Nameless, the Lich. Defeat Nameless on his Floating Island, the king of the dead Jean du Vix warned you about.",
     "anime_multiverse:nameless_sceptre", ev("boss.defeated", 1, "nameless_lich"), frame="challenge", xp=500)
+add(bo + "nameless_ascend", bo + "first", "The Necromancer's Favour", "\"Take me to the island, and I will show you what is wrong with the dead.\" - Jean du Vix. Let Jean du Vix carry you up to Nameless's Floating Island.",
+    "anime_multiverse:dark_master_staff", ev("nameless.ascend"), xp=80)
+add(bo + "legendary_skeleton", bo + "nameless_ascend", "The Knight Who Would Not Lie Down", "\"He still guards the ninth floor, though nothing is left to guard.\" - Jean du Vix. Defeat the Legendary Skeleton.",
+    "anime_multiverse:death_gaze", boss_kill("legendary_skeleton"), frame="goal", xp=200)
+add(bo + "elder_zombie_spearer", bo + "nameless_ascend", "The Elder's Chains", "\"Her spear is faster than her chains, and her chains are faster than you.\" - Jean du Vix. Defeat the Elder Zombie Greater Spearer.",
+    "anime_multiverse:elders_spear", boss_kill("elder_zombie_spearer"), frame="goal", xp=200)
+add(bo + "ogre_zombie", bo + "nameless_ascend", "Horn and Hunger", "\"Do not let him hit you twice. Do not let him hit you once, if you can help it.\" - Jean du Vix. Defeat the Ogre Zombie.",
+    "minecraft:bone", boss_kill("ogre_zombie"), frame="goal", xp=200)
 add(bo + "nameless_sceptre", bo + "nameless_lich", "The Hollow Sovereign's Sceptre", "\"A sceptre of bone and violet fire... it hums with every soul it ever took.\" - Jean du Vix. Take the Hollow Sovereign's Sceptre from the fallen lich.",
     "anime_multiverse:nameless_sceptre", have("anime_multiverse:nameless_sceptre"), frame="challenge", xp=400)
 add(bo + "triad", bo + "dante_zogratis", "The Dark Triad Falls", "\"Three heads, one fall. The Dark Triad is no more.\" - the Wizard King. Defeat Dante, Vanica and Zenon.", "anime_multiverse:charter_grimoire_dante",
