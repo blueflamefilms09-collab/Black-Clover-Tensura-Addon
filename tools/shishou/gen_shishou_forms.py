@@ -12,6 +12,7 @@ PARTS = {"pommel_grip": (0, 1343), "tang": (1343, 24), "guard": (1367, 774), "or
 HILT = ["pommel_grip", "tang", "guard", "ornament", "head", "gem", "collar"]
 EMBLEM = ["tang", "guard", "ornament", "head", "gem", "collar"]
 FLAT, EDGE, CYAN = (13.4, 52.8), (16.4, 38.1), (35.5, 56.0)        # texels of the original skin: light steel, dark steel edge, cyan inlay
+GOLD, GOLD2 = (88.4, 13.7), (94.1, 7.3)                          # the guard's gold
 
 lines = [l.rstrip("\n") for l in open(SRC)]
 HEADER = [l for l in lines if l.startswith(("place", "grip", "glow"))]
@@ -26,7 +27,7 @@ def xform(q, sc=1.0, dx=0.0, dy=0.0, dz=0.0):
         out += ["%.3f" % (v[0] * sc + dx), "%.3f" % (v[1] * sc + dy), "%.3f" % (v[2] * sc + dz)] + ["%.3f" % x for x in v[3:]]
     return " ".join(out)
 
-def quad(layer, pts, uv, n):
+def quad(layer, pts, uv, n):  # one texel of the original skin per face
     s = ["qn", str(layer)]
     for p in pts: s += ["%.3f %.3f %.3f %.3f %.3f %.4f %.4f %.4f" % (p[0], p[1], p[2], uv[0], uv[1], n[0], n[1], n[2])]
     return " ".join(s)
@@ -43,7 +44,7 @@ def outward(pts, centre):
     if sum((mid[i] - centre[i]) * n[i] for i in range(3)) < 0: pts = pts[::-1]; n = [-x for x in n]
     return pts, n
 
-def prism(stations, section, out):
+def prism(stations, section, out, flat=FLAT, edge=EDGE):
     """stations: (y, cx, hw, t); section(hw, t) -> polygon [(x, z)]. Quads between stations; steel texels (flat faces light, edges dark)."""
     polys = [[(cx + x, y, z) for x, z in section(hw, t)] for y, cx, hw, t in stations]
     for i in range(len(polys) - 1):
@@ -51,7 +52,7 @@ def prism(stations, section, out):
         cen = [sum(p[k] for p in a + b) / len(a + b) for k in range(3)]
         for k in range(len(a)):
             pts, n = outward([a[k], a[(k + 1) % len(a)], b[(k + 1) % len(a)], b[k]], cen)
-            out.append(quad(0, pts, FLAT if abs(n[2]) > 0.5 else EDGE, n))
+            out.append(quad(0, pts, flat if abs(n[2]) > 0.5 else edge, n))
 
 def fuller(stations, faceZ, offsets, out, width=0.5):
     """cyan lines on both flat faces (body + glow layers), following the stations."""
@@ -97,44 +98,63 @@ q = list(hilt); st = ramp(40.3, 150, 8, 10.5, 8.5, 1.5, tip=9)
 prism(st, dia, q); fuller(st, lambda hw, t, o: t * (1 - abs(o)), [-0.45, 0, 0.45], q, 0.6)
 build("shishou_form_greatsword", q, SW * 0.93)
 
-# katana: curved single edge, one cyan line
-q = list(hilt); st = ramp(40.3, 135, 12, 4.4, 3.6, 0.9, tip=7, curve=-9.0)
-prism(st, kat, q); fuller(st, lambda hw, t, o: t, [0.35], q, 0.45)
-build("shishou_form_katana", q, SW * 0.97)
+rect = lambda hw, t: [(-hw, -t), (hw, -t), (hw, t), (-hw, t)]
 
-# daggers: two small whole swords side by side (every part of the original, scaled)
-q = []
-for dx in (-9.0, 9.0):
-    sc = 0.5; bst = ramp(40.3, 100, 5, 6.2, 4.6, 0.9, tip=6)
-    sub = []; prism(bst, dia, sub); fuller(bst, lambda hw, t, o: t * (1 - abs(o)), [0], sub, 0.5)
-    q += [xform(x, sc, dx) for x in hilt] + [xform(x, sc, dx) for x in sub]
-build("shishou_form_daggers", q, SW * 1.7)
+# katana: long, slim, single edge on the -x side, the tip bends toward the spine (+x), a cyan hamon along the edge and a midline groove
+q = list(hilt); st = []
+n = 14
+for i in range(n + 1):
+    f = i / n; st.append((40.3 + 112 * f, 16.0 * f ** 2, 3.6 - 0.5 * f, 0.85))
+st += [(152 + 2.5, 16.5 + 1.2, 1.6, 0.5), (152 + 6.5, 17.0 + 3.0, 0.05, 0.05)]      # kissaki: the angled point
+prism(st, kat, q); fuller(st, lambda hw, t, o: t, [0.25], q, 0.4); fuller(st, lambda hw, t, o: t, [-0.72], q, 0.22)
+build("shishou_form_katana", q, SW * 0.9)
 
-# spear: the hilt, a long shaft above the guard and a leaf head with a cyan midrib
-q = list(hilt); shaft = [(y, 0.0, 1.5, 1.5) for y in (40.3, 90, 140, 190)]
+# daggers: ONE Shishou hilt with a main dagger blade and two shorter prongs (a sai-style set), not two copies of the sword
+q = list(hilt)
+main = ramp(40.3, 100, 5, 5.4, 4.2, 0.9, tip=7)
+prism(main, dia, q); fuller(main, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.5)
+for side in (-1, 1):
+    pr = [(38 + 36 * f, side * (11 + 7 * f ** 2), 2.8 - 0.6 * f, 0.8) for f in (0, 0.25, 0.5, 0.75, 1.0)]
+    pr.append((78, side * 18.5, 0.05, 0.05))
+    prism(pr, dia, q); fuller(pr, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.3)
+build("shishou_form_daggers", q, SW * 1.45)
+
+# spear: the original grip is the butt, a long shaft, the guard / ornament / head / gem as the socket under a big leaf blade
+q = list(part("pommel_grip"))
+shaft = [(y, 0.0, 1.6, 1.6) for y in (27.5, 70, 120, 168)]
 prism(shaft, oct_, q)
-head = [(190, 0, 0.8, 0.8), (200, 0, 4.5, 1.3), (214, 0, 6.5, 1.5), (230, 0, 4.6, 1.2), (246, 0, 0.05, 0.05)]
-prism(head, dia, q); fuller(head, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.6)
-build("shishou_form_spear", q, SW * 0.62)
+for ry in (60, 100, 140):                                                   # gold bands
+    ring = [(ry, 0.0, 2.1, 2.1), (ry + 3.0, 0.0, 2.1, 2.1)]; prism(ring, oct_, q, GOLD, GOLD2)
+q += [xform(x, 0.7, 0.0, 168 - 27.7 * 0.7, 0.0) for n in EMBLEM for x in part(n)]
+head = [(180, 0, 1.0, 1.0), (190, 0, 5.5, 1.5), (208, 0, 10.0, 2.0), (230, 0, 9.0, 1.9), (252, 0, 4.5, 1.3), (270, 0, 0.05, 0.05)]
+prism(head, dia, q); fuller(head, lambda hw, t, o: t * (1 - abs(o)), [0], q, 0.7); fuller(head, lambda hw, t, o: t * (1 - abs(o)), [-0.5, 0.5], q, 0.4)
+build("shishou_form_spear", q, SW * 0.52)
 
-# shield: a heater plate (steel, cyan rim line) carrying the original guard / ornament / head / gem as its emblem
-OUT = [(-28, 72), (28, 72), (31, 50), (25, 22), (11, 3), (0, -5), (-11, 3), (-25, 22), (-31, 50)]
+# shield: a kite shield. Steel plate, a gold rim, a cyan line inside it, a raised midrib, and the original guard / ornament / head / gem as the large emblem
+OUT = [(-28, 80), (0, 84), (28, 80), (31, 50), (24, 22), (10, 0), (0, -9), (-10, 0), (-24, 22), (-31, 50)]
 q = []; T = 2.2
 cx = sum(p[0] for p in OUT) / len(OUT); cy = sum(p[1] for p in OUT) / len(OUT)
+def ring_strip(inner, outer, z, uv, layers=(0,)):
+    for k in range(len(OUT)):
+        a, b = OUT[k], OUT[(k + 1) % len(OUT)]
+        pa = (cx + (a[0] - cx) * outer, cy + (a[1] - cy) * outer); pb = (cx + (b[0] - cx) * outer, cy + (b[1] - cy) * outer)
+        ia = (cx + (a[0] - cx) * inner, cy + (a[1] - cy) * inner); ib = (cx + (b[0] - cx) * inner, cy + (b[1] - cy) * inner)
+        for side in (1, -1):
+            pts = [(pa[0], pa[1], z * side), (pb[0], pb[1], z * side), (ib[0], ib[1], z * side), (ia[0], ia[1], z * side)]
+            if side < 0: pts = pts[::-1]
+            for layer in layers: q.append(quad(layer, pts, uv, [0, 0, side]))
 for k in range(len(OUT)):
     a, b = OUT[k], OUT[(k + 1) % len(OUT)]
-    for z, side in ((T, 1), (-T, -1)):                               # front / back caps as fans of quads to the centre
+    for z, side in ((T, 1), (-T, -1)):
         pts = [(cx, cy, z), (a[0], a[1], z), (b[0], b[1], z), (cx, cy, z)]
         if side < 0: pts = pts[::-1]
         q.append(quad(0, pts, FLAT, [0, 0, side]))
     pts, n = outward([(a[0], a[1], -T), (b[0], b[1], -T), (b[0], b[1], T), (a[0], a[1], T)], (cx, cy, 0))
-    q.append(quad(0, pts, EDGE, n))
-    inset = 0.86                                                       # the cyan rim, inset from the edge on both faces
-    for side in (1, -1):
-        pa, pb = ((cx + (a[0] - cx) * inset, cy + (a[1] - cy) * inset, (T + 0.05) * side), (cx + (b[0] - cx) * inset, cy + (b[1] - cy) * inset, (T + 0.05) * side))
-        pts = [pa, pb, (pb[0], pb[1] - 1.2, pb[2]), (pa[0], pa[1] - 1.2, pa[2])]
-        if side < 0: pts = pts[::-1]
-        for layer in (0, 2): q.append(quad(layer, pts, CYAN, [0, 0, side]))
-sc = 0.62
-emb = [xform(x, sc, 0.0, 44 - 36 * sc, T + 0.3) for n in EMBLEM for x in part(n)]
-build("shishou_form_shield", q + emb, SW * 1.05)
+    q.append(quad(0, pts, GOLD2, n))
+ring_strip(0.90, 1.0, T + 0.06, GOLD)                                      # gold rim
+ring_strip(0.84, 0.87, T + 0.08, CYAN, (0, 2))                             # cyan line inside it
+rib = []; prism([(-6, 0, 1.4, 1.2), (84, 0, 1.4, 1.2)], rect, rib, FLAT, EDGE)
+q += [xform(x, 1.0, 0.0, 0.0, T + 0.7) for x in rib]                       # raised midrib
+sc = 0.95
+q += [xform(x, sc, 0.0, 46 - 36 * sc, T + 1.9) for n in EMBLEM for x in part(n)]
+build("shishou_form_shield", q, SW * 0.95)
