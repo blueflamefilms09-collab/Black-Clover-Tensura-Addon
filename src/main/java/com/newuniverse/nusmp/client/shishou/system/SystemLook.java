@@ -19,6 +19,10 @@ public final class SystemLook {
     /** Lane shinso-ui: the Library as a bookshelf you open and study. Off = the old three cards. */
     public static boolean books() { return books; }
     public static void setBooks(boolean b) { books = b; }
+    private static volatile boolean ladySkinV2 = true;
+    /** The System Lady's new skin (textures/entity/system_lady/skin_v2.png). Off = the old skin. */
+    public static boolean ladySkinV2() { return ladySkinV2; }
+    public static void setLadySkinV2(boolean b) { ladySkinV2 = b; }
     public static void setEvolveLines(boolean m) { evolveLines = m; }
     public static void setForge(boolean f) { forge = f; }
     public static void set(boolean b, boolean t, boolean p) { boot = b; tilt = t; popOut = p; }
