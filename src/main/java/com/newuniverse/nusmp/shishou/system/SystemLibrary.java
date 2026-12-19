@@ -46,4 +46,22 @@ final class SystemLibrary {
         SystemData.get(server).touch();
         SystemService.sendView(p, false, 4);
     }
+
+    /** Library XP: the wielder puts one Evolution point into a learned skill ({@code idx} = book * 2 + skill): +{@link SystemLibraryRules#XP_PER_POINT} XP, the effect grows with the level. Validated here (the packet only carries the index). */
+    static void train(ServerPlayer p, int idx) {
+        MinecraftServer server = p.getServer();
+        if (server == null || idx < 0 || idx >= SystemLibraryRules.SKILLS) return;
+        SystemState s = SystemData.get(server).state();
+        if ((s.libLearned() >>> idx & 1L) == 0L) { say(p, "《Read the book first.》", ChatFormatting.GRAY); return; }
+        int before = SystemLibraryRules.levelOf(s.libXp()[idx]);
+        if (s.libXp()[idx] >= SystemLibraryRules.MAX_XP) { say(p, "《That skill is at its highest level.》", ChatFormatting.GRAY); return; }
+        if (!s.spendPoints(1)) { say(p, "《Training costs 1 Evolution point (you have " + s.points() + ").》", ChatFormatting.GRAY); return; }
+        s.libAddXp(idx, SystemLibraryRules.XP_PER_POINT);
+        int after = SystemLibraryRules.levelOf(s.libXp()[idx]);
+        SystemLibraryRules.Skill sk = SystemLibraryRules.book(idx / SystemLibraryRules.SKILLS_PER_BOOK).skill(idx % SystemLibraryRules.SKILLS_PER_BOOK);
+        if (after > before) { s.announce("《Library: " + sk.name() + " reached level " + after + ".》"); say(p, "《" + sk.name() + " reached level " + after + ".》", ChatFormatting.GOLD); }
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.library");
+        SystemData.get(server).touch();
+        SystemService.sendView(p, false, 4);
+    }
 }

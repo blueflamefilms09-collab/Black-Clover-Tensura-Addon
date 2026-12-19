@@ -56,7 +56,7 @@ final class SystemCast {
         if (!free && !SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return false; }
         long[] rest = READY.computeIfAbsent(p.getUUID(), k -> new long[SystemCastRules.Cast.values().length]);
         if (now < rest[c.ordinal()]) { if (!free) say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return false; }
-        long price = SystemLibraryRules.discounted(c.cost, s.libLearned());                                    // lane shinso-ui: the Library's Honed Return etc.
+        long price = SystemLibraryRules.discounted(c.cost, s.libLearned(), s.libXp());                                    // lane shinso-ui: the Library's Honed Return etc.
         if (!free && (s.authorityLocked(now) || s.authorityValue(now) < price)) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + price + ").》", ChatFormatting.GRAY); return false; }
         boolean did = switch (c) {
             case INFERNO_BURST -> burst(p, sl, c);
@@ -79,7 +79,7 @@ final class SystemCast {
         SystemNet.sendFx(sl, c.ordinal(), p.position().add(0, 1.0, 0), p.getLookAngle());                          // lane shinso-ui: the cast's own effect (one small packet to players near)
         if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
-        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned())) / (free ? 3 : 1);
+        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned(), s.libXp())) / (free ? 3 : 1);
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
         say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
@@ -113,7 +113,7 @@ final class SystemCast {
 
     // ---------------------------------------------------------------- helpers
     private static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
-        if (p.getServer() != null) raw *= 1.0 + SystemLibraryRules.damageBoost(SystemData.get(p.getServer()).state().libLearned()) / 100.0;          // the Library's damage books
+        if (p.getServer() != null) raw *= 1.0 + SystemLibraryRules.damageBoost(SystemData.get(p.getServer()).state().libLearned(), SystemData.get(p.getServer()).state().libXp()) / 100.0;          // the Library's damage books
         float dmg = BalanceLaw.damage(p, t, (float) raw, 0.5);
         if (t instanceof Player) dmg = SystemCastRules.playerCapped(dmg, t.getMaxHealth());
         if (dmg > 0f) t.hurt(sl.damageSources().playerAttack(p), dmg);
@@ -167,9 +167,9 @@ final class SystemCast {
         for (int i = 0; i < 4; i++) {
             double a = i * Math.PI / 2;
             Vec3 from = at.add(Math.cos(a) * 4, 2.5, Math.sin(a) * 4);
-            VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, from, at.add(0, 1, 0), 0xFFFFE9A8, 14, 0.8f);
+            VfxSpawn.send(sl, VfxShape.THREAD_LINE, from, at.add(0, 1, 0), 0xFFFFE9A8, 14, 0.8f);          // four lines of light converge on one coordinate
         }
-        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at.add(0, 1, 0), at.add(0, 1, 0), 0xFFFFC93C, 30, 2.2f);
+        VfxSpawn.send(sl, VfxShape.SEAL_TRINITY, at.add(0, 0.5, 0), at.add(0, 0.5, 0), 0xFFFFC93C, 30, 1.6f);     // and the seals close round it
         return true;
     }
 
@@ -290,7 +290,7 @@ final class SystemCast {
             t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 3, false, false));
         }
         Vec3 at = p.position().add(0, 0.2, 0);
-        VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, at, at, 0xFFFFD700, 30, 3.5f);
+        VfxSpawn.send(sl, VfxShape.WIND_RING, at, at, 0xFFFFD700, 40, 3.5f);                                  // gold rings spread over the ground: the zone
         return true;
     }
 

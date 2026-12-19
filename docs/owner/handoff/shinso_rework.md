@@ -118,3 +118,9 @@ NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heave
 
 ## JOB 4 - System Lady skin WIRED
 New slim 64x64 skin (`textures/entity/system_lady/skin_v2.png`, from `shinso_ui_previews/system_lady_new_skin.png`, `skin_check.py`: ok). The old `skin.png` stays; client setting `systemLadyNewSkin` (default on, off = old skin) in `FlatPropsConfig` / `SystemLook.ladySkinV2()`. Before/after picture: `docs/owner/handoff/shinso_ui_previews/system_lady_before_after.png`. Not seen in a game. The extra 3D hair geo (`pmx_system_lady_hair.*`) is NOT wired.
+
+## Library XP / levelling + cast VFX (owner, 2026-12-19)
+- **Library XP:** every learned skill has XP 0-150 (levels 1-5 at 10 / 30 / 60 / 100 / 150). A study teaches level 1; `+XP 1pt` on the open book's skill puts 1 Evolution point in for +5 XP (server `SystemLibrary.train`, packet `KIND_TRAIN` carries only the skill index; the server checks the wielder, learned bit, points, cap). A skill's effect = its value x its level, still under the same ceilings (cost -25 %, rest -25 %, Authority +50 %, damage +30 %, Forecast +25). The open book shows `Level n / 5`, an XP bar and the button. Old saves read as level 1. The view packet grew by 56 bytes (one per skill), only when the window is asked for.
+- **Admin:** `/multiverse shishou system library xp <skill 0-55> <xp>`.
+- **Tests:** `SystemLibraryRulesTest.xpLevelsAndTheirEffectsStayBounded`; self-test `relic.shishou_system` extended (XP round-trip).
+- **Cast VFX (explosions replaced where they did not fit):** Convergence = four converging light lines + a closing trinity seal; Quick Zone = spreading gold rings; Potential Release = a rising aura round the wielder; Authority pulse = a lance of light to each foe; her Dimension Jump escape = a space portal. Inferno Burst stays a flame burst. Time Magic untouched. Not seen in a game.

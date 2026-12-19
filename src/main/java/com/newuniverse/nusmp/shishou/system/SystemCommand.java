@@ -41,6 +41,7 @@ public final class SystemCommand {
                 .then(Commands.literal("cast").then(Commands.argument("cast", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(SystemCastRules.Cast.values()).map(x -> x.id).toArray(String[]::new), b)).executes(SystemCommand::castNow)))
                 .then(Commands.literal("library")
                         .then(Commands.literal("learn").then(Commands.argument("book", IntegerArgumentType.integer(0, SystemLibraryRules.BOOKS - 1)).then(Commands.argument("skill", IntegerArgumentType.integer(0, SystemLibraryRules.SKILLS_PER_BOOK - 1)).executes(SystemCommand::libLearn))))
+                        .then(Commands.literal("xp").then(Commands.argument("skill", IntegerArgumentType.integer(0, SystemLibraryRules.SKILLS - 1)).then(Commands.argument("xp", IntegerArgumentType.integer(0, SystemLibraryRules.MAX_XP)).executes(SystemCommand::libXp))))
                         .then(Commands.literal("clear").executes(c -> libSet(c, 0L, "cleared")))
                         .then(Commands.literal("all").executes(c -> libSet(c, -1L, "all learned")))
                         .then(Commands.literal("rest").then(Commands.argument("seconds", IntegerArgumentType.integer(0, 86400)).executes(SystemCommand::libRest)))
@@ -162,6 +163,15 @@ public final class SystemCommand {
     }
 
     /** /multiverse shishou system library learn <book> <skill> | clear | all | rest <seconds> | status: the Library state for tests (rule 21/23). */
+    /** /multiverse shishou system library xp <skill 0-55> <xp>: learns the skill if needed and sets its XP (level = thresholds 10/30/60/100/150). */
+    private static int libXp(CommandContext<CommandSourceStack> c) {
+        SystemState s = state(c);
+        if (s == null) return fail(c, "No server.");
+        s.adminXp(IntegerArgumentType.getInteger(c, "skill"), IntegerArgumentType.getInteger(c, "xp"));
+        done(c);
+        return say(c, "Library skill " + IntegerArgumentType.getInteger(c, "skill") + " now level " + SystemLibraryRules.levelOf(s.libXp()[IntegerArgumentType.getInteger(c, "skill")]));
+    }
+
     private static int libLearn(CommandContext<CommandSourceStack> c) {
         SystemState s = state(c);
         if (s == null) return fail(c, "No server.");

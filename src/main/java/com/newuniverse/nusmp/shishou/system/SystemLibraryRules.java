@@ -99,23 +99,53 @@ public final class SystemLibraryRules {
     public static int learnedCount(long mask) { return Long.bitCount(mask & ((1L << (BOOKS * SKILLS_PER_BOOK)) - 1L)); }
 
     /** Cast damage bonus (percent, up to {@link #MAX_DAMAGE_BOOST}) and the Forecast bonus (percent points, up to {@link #MAX_GUARD_BOOST}) the learned skills give. */
+    public static int damageBoost(long mask, int[] xp) { return Math.min(MAX_DAMAGE_BOOST, sum(mask, xp, Kind.DAMAGE)); }
+
+    public static int guardBoost(long mask, int[] xp) { return Math.min(MAX_GUARD_BOOST, sum(mask, xp, Kind.GUARD)); }
+
     public static int damageBoost(long mask) { return Math.min(MAX_DAMAGE_BOOST, sum(mask, Kind.DAMAGE)); }
 
     public static int guardBoost(long mask) { return Math.min(MAX_GUARD_BOOST, sum(mask, Kind.GUARD)); }
 
-    private static int sum(long mask, Kind k) {
+    /** XP (owner, 2026-12-19): every learned skill levels up. XP 0..{@link #MAX_XP}; a point of Evolution puts {@link #XP_PER_POINT} in; a study teaches level 1 (XP {@link #THRESH}[0]); the effect of a skill is its value times its level (the ceilings above still hold). */
+    public static final int XP_PER_POINT = 5, MAX_XP = 150, MAX_LEVEL = 5, SKILLS = BOOKS * SKILLS_PER_BOOK;
+    public static final int[] THRESH = {10, 30, 60, 100, 150};
+
+    /** The level of a skill with this much XP (0 = not learned yet). */
+    public static int levelOf(int xp) { int l = 0; for (int t : THRESH) if (xp >= t) l++; return l; }
+
+    /** XP the next level needs (the max when at the top). */
+    public static int nextAt(int xp) { for (int t : THRESH) if (xp < t) return t; return MAX_XP; }
+
+    public static int skillIndex(int book, int skill) { return book * SKILLS_PER_BOOK + skill; }
+
+    /** The level of skill {@code idx} for a learned mask and an XP table (a missing table or a missing entry = level 1 for a learned skill). */
+    public static int levelAt(long mask, int[] xp, int idx) {
+        if (idx < 0 || idx >= SKILLS || (mask >>> idx & 1L) == 0L) return 0;
+        return Math.max(1, xp == null || idx >= xp.length ? 1 : levelOf(xp[idx]));
+    }
+
+    private static int sum(long mask, Kind k) { return sum(mask, null, k); }
+
+    private static int sum(long mask, int[] xp, Kind k) {
         int s = 0;
-        for (int b = 0; b < SHELF.length; b++) for (int i = 0; i < SKILLS_PER_BOOK; i++) if (learned(mask, b, i) && SHELF[b].skill(i).kind() == k) s += SHELF[b].skill(i).value();
+        for (int b = 0; b < SHELF.length; b++) for (int i = 0; i < SKILLS_PER_BOOK; i++) if (learned(mask, b, i) && SHELF[b].skill(i).kind() == k) s += SHELF[b].skill(i).value() * levelAt(mask, xp, skillIndex(b, i));
         return s;
     }
 
     /** The Authority cost of a cast after the library: cut by the learned percentages (never by more than the ceiling), never below one. */
+    public static long discounted(long cost, long mask, int[] xp) { return Math.max(1L, cost * (100 - Math.min(MAX_COST_CUT, sum(mask, xp, Kind.COST))) / 100L); }
+
     public static long discounted(long cost, long mask) { return Math.max(1L, cost * (100 - Math.min(MAX_COST_CUT, sum(mask, Kind.COST))) / 100L); }
 
     /** The factor on a cast's rest: 1 with nothing learned, down to 0.75. */
+    public static double restFactor(long mask, int[] xp) { return (100 - Math.min(MAX_REST_CUT, sum(mask, xp, Kind.REST))) / 100.0; }
+
     public static double restFactor(long mask) { return (100 - Math.min(MAX_REST_CUT, sum(mask, Kind.REST))) / 100.0; }
 
     /** The Authority a meal gives after the library: boosted by the learned percentages, up to +50%. */
+    public static long boostedGain(long gain, long mask, int[] xp) { return gain * (100 + Math.min(MAX_AUTH_BOOST, sum(mask, xp, Kind.AUTH))) / 100L; }
+
     public static long boostedGain(long gain, long mask) { return gain * (100 + Math.min(MAX_AUTH_BOOST, sum(mask, Kind.AUTH))) / 100L; }
 
     /** One study try. {@code roll} is 0..99 (from the server's random), {@code fails} the failures in a row so far. */
