@@ -32,7 +32,7 @@ public final class PactSelfTests {
     private static Result skills(MinecraftServer s) {
         var st = NUSkills.SILVER_TONGUE.get(); var me = NUSkills.MEPHISTO.get(); var cl = NUSkills.CLIENT_UNDER_CONTRACT.get();
         if (!"silver_tongue".equals(st.getRegistryName().getPath()) || !"mephisto".equals(me.getRegistryName().getPath()) || !"client_under_contract".equals(cl.getRegistryName().getPath())) return Result.fail("a deal skill has the wrong id");
-        if (st.getType() != Skill.SkillType.UNIQUE || me.getType() != Skill.SkillType.ULTIMATE || cl.getType() != Skill.SkillType.UNIQUE) return Result.fail("a deal skill has the wrong type");
+        if (st.getType() != Skill.SkillType.UNIQUE || me.getType() != Skill.SkillType.ULTIMATE || cl.getType() != Skill.SkillType.EXTRA) return Result.fail("a deal skill has the wrong type");
         if (me.ultimateClass() != UltimateClass.GOD) return Result.fail("Mephisto is not of the God class");
         if (st.getMaxMastery() != 1000) return Result.fail("Silver Tongue's mastery is " + st.getMaxMastery());
         for (var b : new net.neoforged.neoforge.registries.DeferredItem<?>[]{PactBoot.OPEN, PactBoot.OPEN_MEPHISTO, PactBoot.SIGNED, PactBoot.SIGNED_MEPHISTO}) if (!b.isBound()) return Result.fail("a contract book is not registered");

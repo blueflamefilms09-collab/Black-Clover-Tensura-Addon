@@ -22732,7 +22732,7 @@
   "anime_multiverse.skill.mephisto": "Mephisto, Maestro of Bargains",
   "anime_multiverse.skill.mephisto.description": "Ultimate. Silver Tongue evolved. Deals on a black contract book, 200 running deals, a bigger storage, and a tenfold stronger deal maker.",
   "anime_multiverse.skill.client_under_contract": "Client Under Contract",
-  "anime_multiverse.skill.client_under_contract.description": "Unique. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal.",
+  "anime_multiverse.skill.client_under_contract.description": "Extra. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal.",
   "advancement.anime_multiverse.skills.learn_silver_tongue.title": "A Deal Has Been Made",
   "advancement.anime_multiverse.skills.learn_silver_tongue.desc": "\"Welcome to my table. Every deal has a price, and I am very persuasive when it comes to deals.\" Acquire Silver Tongue.",
   "advancement.anime_multiverse.skills.learn_mephisto.title": "Maestro of Bargains",

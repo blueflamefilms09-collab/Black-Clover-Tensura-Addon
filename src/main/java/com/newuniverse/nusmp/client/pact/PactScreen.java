@@ -127,6 +127,7 @@ public class PactScreen extends Screen {
         PactArt.rods(g, skin, ticks);
         if (skin.ultimate() && !PactArt.fewer()) PactArt.blood(g, ticks);
         g.setColor(1f, 1f, 1f, 1f);
+        g.enableScissor(34, 8, 350, 226);   // nothing may be drawn outside the paper: everything below is cut at its edge
         header(g);
         switch (page) {
             case DESK -> desk(g, ticks);
@@ -137,11 +138,13 @@ public class PactScreen extends Screen {
         if (skin.ultimate() && page != DESK) eye(g);
         long since = System.currentTimeMillis() - PactClient.toastAt;
         if (since < 4000 && !PactClient.toast.isEmpty()) {
-            int w = font.width(PactClient.toast) + 12;
-            PactArt.raised(g, PactArt.W / 2 - w / 2, 205, PactArt.W / 2 + w / 2, 219, skin.ultimate() ? 0xFF5A1020 : 0xFF7A3A22, false);
-            PactArt.centered(g, font, PactClient.toast, PactArt.W / 2, 209, 0xFFFFF0D8, false);
+            String tt = font.plainSubstrByWidth(PactClient.toast, 280);
+            int w = font.width(tt) + 12;
+            PactArt.raised(g, PactArt.W / 2 - w / 2, 207, PactArt.W / 2 + w / 2, 221, skin.ultimate() ? 0xFF5A1020 : 0xFF7A3A22, false);
+            PactArt.centered(g, font, tt, PactArt.W / 2, 211, 0xFFFFF0D8, false);
         }
         if (overlayActive()) overlay(g);
+        g.disableScissor();
         g.pose().popPose();
     }
 
@@ -222,7 +225,7 @@ public class PactScreen extends Screen {
         // the switches
         String[] names = {"Time limit" + (hoursStep > 0 ? ": " + PactWords.duration(HOURS[hoursStep]).substring(4) : ""), "No violence", "Way out" + (way > 0 ? ": " + new String[]{"", "you", "them", "both"}[way] : ""), "One time"};
         boolean[] on = {hoursStep > 0, noViolence, way > 0, oneTime};
-        button(g, 310, 177, 366, 191, task == 0 ? "Task: none" : "Task " + TASK_N[task] + " " + TASK_MOB[task].substring(10), skin.button(), true, () -> task = (task + 1) % TASK_MOB.length);
+        button(g, 244, 193, 340, 205, font.plainSubstrByWidth(task == 0 ? "Task: none" : "Task: " + TASK_N[task] + " " + TASK_MOB[task].substring(10), 88), skin.button(), true, () -> task = (task + 1) % TASK_MOB.length);
         Runnable[] acts = {() -> hoursStep = (hoursStep + 1) % HOURS.length, () -> noViolence = !noViolence, () -> way = (way + 1) % 4, () -> oneTime = !oneTime};
         for (int i = 0; i < 4; i++) {
             int x = 50 + i * 74;
@@ -237,8 +240,8 @@ public class PactScreen extends Screen {
         field(g, 50, 176, 130, 188, title.isEmpty() && focus != 0 ? "Title (optional)" : title, focus == 0, 0);
         field(g, 50, 190, 130, 202, target.isEmpty() && focus != 1 ? "For (empty = anybody)" : target, focus == 1, 1);
         button(g, 140, 177, 236, 201, "Write the book", skin.accent() == 0xFFFF5458 ? 0xFFC4182C : 0xFFB01A22, !gives.isEmpty() || !gets.isEmpty(), this::writeBook);
-        button(g, 244, 177, 304, 191, "Fine print", skin.button(), true, () -> { printOpen = true; focus = 2; });
-        PactArt.text(g, font, "Your name goes in first.", 244, 195, ink(), skin.ultimate());
+        button(g, 244, 177, 304, 190, "Fine print", skin.button(), true, () -> { printOpen = true; focus = 2; });
+        PactArt.text(g, font, "Your name goes in first.", 140, 206, ink(), skin.ultimate());
         if (printOpen) printBox(g);
     }
 
@@ -465,7 +468,7 @@ public class PactScreen extends Screen {
 
     private void voicePage(GuiGraphics g) {
         PactArt.centered(g, font, "Voice and help", PactArt.W / 2, 50, ink(), skin.ultimate());
-        String[] v = {"Dealer", "Lady", "Old Master", "Off"};
+        String[] v = {"D'Arby", "Akeno", "Master Wu", "Off"};
         PactArt.text(g, font, "Voice:", 56, 54, ink(), skin.ultimate());
         for (int i = 0; i < 4; i++) { int ii = i; button(g, 56 + i * 68, 64, 118 + i * 68, 78, v[i], voice == i ? (skin.ultimate() ? 0xFFC4182C : 0xFFB01A22) : skin.button(), true, () -> { voice = ii; sendSettings(); }); }
         button(g, 56, 88, 124, 102, "English", lang == 0 ? 0xFFB01A22 : skin.button(), true, () -> { lang = 0; sendSettings(); });
@@ -473,7 +476,7 @@ public class PactScreen extends Screen {
         button(g, 214, 88, 228, 102, "-", skin.button(), true, () -> { vol = Math.max(0, vol - 10); sendSettings(); });
         PactArt.text(g, font, "Loudness " + vol + " %", 234, 91, ink(), skin.ultimate());
         button(g, 310, 88, 324, 102, "+", skin.button(), true, () -> { vol = Math.min(100, vol + 10); sendSettings(); });
-        button(g, 56, 108, 200, 122, offers ? "Others may press books on me" : "Nobody may press books on me", skin.button(), true, () -> { offers = !offers; sendSettings(); });
+        button(g, 56, 108, 250, 122, offers ? "Others may press books on me" : "Nobody may press books on me", skin.button(), true, () -> { offers = !offers; sendSettings(); });
         PactArt.sunk(g, skin, 50, 130, PactArt.W - 50, 196);
         String[] h = PactClient.help();
         for (int i = 0; i < h.length; i++) {

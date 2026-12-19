@@ -11,7 +11,7 @@ import java.util.List;
 public final class PactConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.BooleanValue SILVER_TONGUE, TRICKS, LOCK_EARLY, DEBT, MAJIN, WAGER, COURT_IN_PVP;
-    public static final ModConfigSpec.IntValue MAX_USERS, ACTIVE_DEALS, ACTIVE_DEALS_ULTIMATE, WAGER_DAILY, GRACE_SECONDS, GROWTH_MAX;
+    public static final ModConfigSpec.IntValue MAX_USERS, EVOLVE_DEALS, ACTIVE_DEALS, ACTIVE_DEALS_ULTIMATE, WAGER_DAILY, GRACE_SECONDS, GROWTH_MAX;
     public static final ModConfigSpec.DoubleValue MAX_SHARE, POWER;
     public static final ModConfigSpec.ConfigValue<List<? extends String>> PROTECTED;
 
@@ -24,6 +24,7 @@ public final class PactConfig {
         ACTIVE_DEALS_ULTIMATE = b.comment("Most running deals of a Mephisto maker.").defineInRange("pactActiveDealsUltimate", 200, 1, 5000);
         MAX_SHARE = b.comment("All deals of one player together take at most this share of his EP, magicule, aura and of each attribute (0.9 at the very most).").defineInRange("pactMaxShare", 0.5, 0.01, 0.9);
         POWER = b.comment("Multiplies the damage of every power of Silver Tongue and Mephisto (0 = none, 1 = as designed, up to 5).").defineInRange("pactPower", 1.0, 0.0, 5.0);
+        EVOLVE_DEALS = b.comment("Deals that count for growth (at most 3 per partner) a Silver Tongue needs before it may become Mephisto, on top of its mastery and 1,000,000 max magicule.").defineInRange("pactEvolveDeals", 10, 0, 1000);
         TRICKS = b.comment("false = only the deal maker is left, with none of the extra powers (the ten tricks and the powers of Mephisto). Deals are complete without them.").define("pactTricks", true);
         LOCK_EARLY = b.comment("true = what the maker promises is locked away when he writes the book; false = only when the book is signed.").define("pactLockEarly", true);
         DEBT = b.comment("true = a partner who breaks a deal owes the maker a debt. false = no debt.").define("pactDebt", true);
@@ -51,6 +52,7 @@ public final class PactConfig {
     public static int activeDeals(boolean ultimate) { return ultimate ? get(ACTIVE_DEALS_ULTIMATE) : get(ACTIVE_DEALS); }
     public static double maxShare() { return get(MAX_SHARE); }
     public static double power() { double v = get(POWER); return Double.isFinite(v) ? Math.max(0.0, Math.min(5.0, v)) : 1.0; }
+    public static int evolveDeals() { return get(EVOLVE_DEALS); }
     public static boolean lockEarly() { return get(LOCK_EARLY); }
     public static boolean debt() { return get(DEBT); }
     public static boolean majin() { return get(MAJIN); }

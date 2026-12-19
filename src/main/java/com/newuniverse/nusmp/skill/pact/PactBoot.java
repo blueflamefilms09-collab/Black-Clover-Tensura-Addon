@@ -40,6 +40,7 @@ public final class PactBoot {
         done = true;
         container.registerConfig(ModConfig.Type.SERVER, PactConfig.SPEC, "nusmp/nusmp-pact-server.toml");
         ITEMS.register(modBus);
+        PactSounds.SOUNDS.register(modBus);
         modBus.addListener(PactNet::registerPayloads);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) PactService.onLogin(p); });
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerRespawnEvent e) -> { if (e.getEntity() instanceof ServerPlayer p) PactService.onLogin(p); });

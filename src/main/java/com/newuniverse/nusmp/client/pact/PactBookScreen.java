@@ -71,6 +71,7 @@ public class PactBookScreen extends Screen {
         g.setColor(1f, 1f, 1f, fade);
         PactArt.whole(g, PactArt.tex("book_" + skin.suffix()), 0, 0, PactArt.W, PactArt.H, 1152, 696);
         g.setColor(1f, 1f, 1f, 1f);
+        g.enableScissor(40, 22, 344, 212);   // nothing outside the open book
         boolean signed = !d.getString("status").equals("OPEN");
         PactArt.centered(g, font, font.plainSubstrByWidth(d.getString("title"), 120), 110, 29, red, skin.ultimate());
         PactArt.centered(g, font, "a deal of " + d.getString("maker"), 110, 42, ink, skin.ultimate());
@@ -115,6 +116,7 @@ public class PactBookScreen extends Screen {
             PactArt.text(g, font, "Your name is written in for you.", 212, 190, skin.soft(), false);
         } else PactArt.text(g, font, d.getBoolean("mine") ? "Your own book. Hand it to somebody." : "This book is not for you to sign.", 212, 170, skin.soft(), false);
         PactArt.centered(g, font, "2 of 2", 274, 200, skin.soft(), false);
+        g.disableScissor();
         if (skin.ultimate()) {
             long t = ticks;
             for (int x : new int[]{22, PactArt.W - 22}) for (int y : new int[]{16, PactArt.H - 15}) PactArt.strip(g, PactArt.tex("demon"), x - 20, y - 20, 40, 120, PactArt.frame(t));
