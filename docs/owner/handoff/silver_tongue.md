@@ -73,3 +73,5 @@ It was registered as Unique; it is now Extra (it still costs nothing, is given b
 
 ## Icons redone (main's request)
 Silver Tongue, Mephisto and Client Under Contract icons are new 32 px pixel art in a steel palette (bright silver scales on a dark shaded steel disc, steel frame; Mephisto iron and crimson with horns; Client a sheet with a red seal), made by tools/pact/gen_deal_icons.py; the 12-frame strips (textures/skill/extra and anim) have a travelling glint. The old files are kept in textures/skill/classic/pact_old/. The name colour change to silver (6.94.0) is untouched.
+
+Icons, second pass (owner liked the ORIGINAL scales-and-contract icon, wanted it fine-tuned): redrawn crisp in the same composition (gold frame, scales, sealed contract; Mephisto indigo with the crown), no blur; Client Under Contract keeps its original sealed hand. The steel version of the first pass is in git history (30d3dbf9).
