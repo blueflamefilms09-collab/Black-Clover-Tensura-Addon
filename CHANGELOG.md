@@ -1,5 +1,14 @@
 # Changelog
 
+## 6.96.0: party skill rework, Silver Tongue lane (icons, voices, storage), System Lady skin
+
+- **REPLACED (old kept behind server setting `partyRework`=false):** the 30 party hero skills get new display names (ids unchanged, e.g. Sword Saint -> Heaven-Cleaver, Great Mage -> Archmage of the Four Rings, Curse Spirit User -> Hexbinder) and reworked move lists of 3-6 moves, evolutions add moves; new mechanics Riposte, Arcane Chain, backward dash, bleed. Last Prayer is a simpler version: allies near you survive one deadly blow and return at half health for 60 s. (Summoner lane a374faca; owner approved the merge.)
+- **NEW (Silver Tongue lane 91730d25):** new 32 px steel icons for Silver Tongue / Mephisto / Client Under Contract (old kept in `textures/skill/classic/pact_old/`), 9 recorded voice lines (owner-approved ElevenLabs credits), guide book, layout clipped to the paper, Mephisto also needs 10 counted deals (`pactEvolveDeals`), Client Under Contract is an Extra skill, deal storage on Tensura's spatial storage (old chest kept as fallback, old goods migrate in).
+- **NEW (Shinso lane c4951fb5, 2d1b9e87):** System Lady's new skin (old one behind client setting `systemLadyNewSkin`); the takeover pop-up is a mock-up only.
+- **KEPT:** everything from 6.95.0.
+- **COST:** bounded by each lane's rules; no per-tick world scans added in this merge.
+- **NOT DONE:** new icon scenes for the party Unique/Ultimate skills (old icons unchanged), `/multiverse party ready`, takeover pop-up code, Library levelling. Nothing seen in a game.
+
 ## 6.95.0: Shinso rework chunk (real sword forms, level-1 start, Library shelf, Merge screen)
 
 - **NEW (Shinso lane f3d97a25 + d72ec06c):** Shinso sword forms with the original hilt on every form (greatsword, katana, daggers, spear, shield, armour; own damage/speed/reach; script-built meshes = fallback, not Blender/Blockbench; armour only absorbs, no worn model), `/multiverse shishou system form <id>`, setting `shishouRealForms`; Library shelf of 28 books in 7 rows of 4 (Combat, Defence, Magic, Skills, Authority, Evolution, Forms; 20 new books appended, 2 new bounded gifts: cast damage <= +30%, Forecast chance <= +25%), `/multiverse shishou system library learn|all|clear|rest|status`.
