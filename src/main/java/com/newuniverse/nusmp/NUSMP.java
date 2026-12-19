@@ -261,6 +261,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.arc.ArcClient.init(modEventBus);                                                   // 1.58.0: renderers of the arc characters, spawn egg colours
             com.newuniverse.nusmp.vfx.client.VfxClientEvents.init(modEventBus);
             com.newuniverse.nusmp.client.grimoire.GrimoireClient.init(modEventBus);
+            com.newuniverse.nusmp.client.summon.grimoire.GrimoireKey.init(modEventBus);                                   // the Summoner grimoire key (B)
             com.newuniverse.nusmp.client.grimoire.GrimoireShelfClient.init(modEventBus);
             com.newuniverse.nusmp.client.grimoire.GrimoireFloatClient.init();
             com.newuniverse.nusmp.client.mode.ModeArmorClient.init(modEventBus);
