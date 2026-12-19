@@ -51,13 +51,12 @@ public final class ShishouArmourLayer extends RenderLayer<AbstractClientPlayer, 
         if (r.empty()) return;
         ResourceLocation tex = PlayerAssets.extraTexture(MODEL, false), glowTex = PlayerAssets.extraTexture(MODEL, true);
         boolean glow = PlayerAssets.exists(glowTex);
-        var body = buffers.getBuffer(AuraRender.cutout(tex));
         for (var e : r.views.entrySet()) {
             ModelPart part = part(e.getKey());
             pose.pushPose();
             part.translateAndRotate(pose);
             pose.translate(-part.x / 16f, -part.y / 16f, -part.z / 16f);
-            GeoDraw.draw(pose, body, e.getValue(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(tex)), e.getValue(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
             if (glow) GeoDraw.draw(pose, buffers.getBuffer(AuraRender.additive(glowTex)), e.getValue(), null, 0f, GeoDraw.Space.PLAYER, PropDraw.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
             pose.popPose();
         }
