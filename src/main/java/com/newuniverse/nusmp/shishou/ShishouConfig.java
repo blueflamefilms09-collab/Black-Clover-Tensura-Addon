@@ -47,7 +47,7 @@ public final class ShishouConfig {
         RESERVE_DAYS = b.comment("Days a recovered, dormant sword is kept for its old wielder before anyone may claim it.").defineInRange("reserveDays", ShishouRules.RESERVE_DAYS, 0, 1000);
         b.pop();
         b.push("progress");
-        START_LEVEL = b.comment("The level Shishou is raised to at least (never lowered). The default 10 opens Tier 1 and the Multilayer Barrier from the start. 2.0.0 started at level 1.").defineInRange("startLevel", ShishouRules.START_LEVEL, 1, 60);
+        START_LEVEL = b.comment("The level a fresh Shishou is raised to at least (never lowered). Default 1: a new sword starts at level 1 and earns Tier 1 and the Multilayer Barrier by level. Raise it to start higher. (Replaces the old key startLevel, which defaulted to 10.)").defineInRange("freshStartLevel", ShishouRules.FRESH_LEVEL, 1, 60);
         EXP_PERCENT = b.comment("Experience he gains from kills, stones and feeding, in percent of the listed values (100 = as listed).").defineInRange("expPercent", 100, 10, 1000);
         WORLD_EVENT = b.comment("World event: after the world has run for worldEventDays Minecraft days (F3 Day), at the next dawn, Shishou is put into the overworld near a random player with a chat announcement, once, when no Shishou exists and no wielder has been in the world for 14 days. A failed attempt is retried at the next dawn.").define("worldEvent", true);
         EVENT_DAYS = b.comment("Days before the world event (see worldEvent).").defineInRange("worldEventDays", ShishouEvent.DEFAULT_DAYS, 1, 1000);
@@ -189,7 +189,7 @@ public final class ShishouConfig {
     public static int huntScanTicks() { return get(HUNT_SCAN_TICKS); }
     public static int huntExamined() { return get(HUNT_EXAMINED); }
     public static int chargePercent() { return get(CHARGE_PERCENT); }
-    public static int startLevel() { return Math.max(ShishouRules.START_LEVEL, get(START_LEVEL)); }
+    public static int startLevel() { return Math.max(ShishouRules.FRESH_LEVEL, get(START_LEVEL)); }
     public static int expPercent() { return get(EXP_PERCENT); }
     /** The damage scale in percent, lifted by the power boost (the attack growth is the part that scales). */
     public static int damagePercent() { return (int) Math.min(1000, Math.round(get(DAMAGE_PERCENT) * powerBoost())); }

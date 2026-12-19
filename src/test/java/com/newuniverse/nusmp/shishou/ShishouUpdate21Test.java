@@ -159,7 +159,7 @@ class ShishouUpdate21Test {
             legacy.put("wmana", Double.doubleToLongBits(40.0));
             legacy.put("msteps", 3L);
             ShishouRecord r = ShishouRecord.fromMap(legacy);
-            assertTrue(r.level() >= Math.max(ShishouRules.START_LEVEL, oldLevel), "a 2.0.0 level " + oldLevel + " save loads as level " + r.level());
+            assertTrue(r.level() >= oldLevel, "a 2.0.0 level " + oldLevel + " save loads as level " + r.level());
             assertTrue(r.totalExp() >= exp || oldLevel == 100 || r.totalExp() == ShishouLevels.capTotal(), "experience is never lowered");
             assertEquals(17L, r.kills());
             assertEquals(9, r.wildKills());
@@ -173,8 +173,8 @@ class ShishouUpdate21Test {
             assertEquals(r.wildMana(), again.wildMana(), 1e-9);
         }
         ShishouRecord fresh = new ShishouRecord();
-        assertEquals(ShishouRules.START_LEVEL, fresh.level());
-        assertFalse(fresh.raiseTo(ShishouRules.START_LEVEL, 0L), "raiseTo never lowers and does nothing at the floor");
+        assertEquals(ShishouRules.FRESH_LEVEL, fresh.level());
+        assertFalse(fresh.raiseTo(ShishouRules.FRESH_LEVEL, 0L), "raiseTo never lowers and does nothing at the floor");
         assertTrue(fresh.raiseTo(30, 0L) && fresh.level() == 30);
         assertFalse(fresh.raiseTo(20, 0L), "never lowers");
         assertEquals(30, fresh.level());
@@ -410,7 +410,7 @@ class ShishouUpdate21Test {
     @Test
     void theNewConfigAndTheNewStateAreServerSideAndCleaned() throws IOException {
         String cfg = code(read("shishou/ShishouConfig.java"));
-        for (String k : new String[]{"\"shishouFeed\"", "\"grantUltimateSkill\"", "\"startLevel\"", "\"huntRadius\"", "\"huntScanTicks\"", "\"huntMaxExamined\"", "\"chargeSpeedPercent\"", "\"damageScalePercent\"", "\"expPercent\"", "\"feedPerClick\"", "\"feedGapTicks\"", "\"dormantAfterKills\""})
+        for (String k : new String[]{"\"shishouFeed\"", "\"grantUltimateSkill\"", "\"freshStartLevel\"", "\"huntRadius\"", "\"huntScanTicks\"", "\"huntMaxExamined\"", "\"chargeSpeedPercent\"", "\"damageScalePercent\"", "\"expPercent\"", "\"feedPerClick\"", "\"feedGapTicks\"", "\"dormantAfterKills\""})
             assertTrue(cfg.contains(k), "config key " + k);
         assertFalse(cfg.contains("Type.CLIENT"), "all server settings");
         String live = code(read("shishou/ShishouLive.java"));

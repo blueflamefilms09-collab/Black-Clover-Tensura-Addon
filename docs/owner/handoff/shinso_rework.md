@@ -98,3 +98,10 @@ NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heave
 - Grip table: `EXTRA_CLASS` in `tools/weapon_grip/grip_table.py` + regenerated `weapon_grips.json` / `grip_golden.json`.
 - Known limits: held pose uses the longsword class (a shield is not held like a shield); daggers mesh is ~7,400 quads (two whole swords), heavier than the 5,000 of the base; Better Combat / engravings are still one set (same item id); a preview rendered in software, nothing seen in a game.
 - Redesign after owner feedback (2026-12-19): katana now a real katana (long, slim, single edge, the tip bends toward the spine, kissaki, a cyan hamon line); daggers are ONE Shishou hilt with a main blade and two prongs (no more two identical swords); spear = original grip as the butt, long shaft with gold bands, the hilt's guard/ornament/head/gem as the socket under a big leaf blade; shield = kite plate with gold rim, cyan line, raised midrib and the large hilt emblem. Colours: only texels of the original skin (steel, cyan, gold).
+
+## Fresh sword starts at level 1 (MAIN request, owner report)
+- `ShishouRules.FRESH_LEVEL = 1`: a new record / creative-tab sword starts at level 1. `START_LEVEL = 10` stays only as the baseline of the attack curve (`heldAttack`: levels 1-10 all give the same 8.5, so **balance numbers do not change**) and as the old name for pre-2.1 saves.
+- Old saves keep their level and experience (the load only floors at the fresh level now; a save at 10 stays at 10).
+- Config key renamed `startLevel` -> `freshStartLevel` (default 1, a floor only if raised). The old key had 10 written into existing config files, so a new key is used; the old one is ignored.
+- Tier 1 skills (unlock level 1) work from level 1; Multilayer Barrier (unlock level 10) is now earned by level, not by the start floor.
+- Tests updated: ShishouProgressionTest, ShishouUpdate21Test.
