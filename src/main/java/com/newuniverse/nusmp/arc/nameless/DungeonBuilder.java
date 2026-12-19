@@ -30,6 +30,7 @@ public final class DungeonBuilder {
         final int[] bb;
         int x, z, dy;
         long placed;
+        boolean shaft;
         final int h;
         Job(ServerLevel level, int floor, BlockPos origin) {
             this.level = level; this.floor = floor; this.origin = origin;
@@ -41,10 +42,12 @@ public final class DungeonBuilder {
     private static final Deque<Job> QUEUE = new ArrayDeque<>();
 
     /** Queues a floor build; returns a refusal text or null when queued. */
-    public static String start(ServerLevel level, int floor, BlockPos origin) {
+    public static String start(ServerLevel level, int floor, BlockPos origin) { return start(level, floor, origin, true); }
+
+    private static String start(ServerLevel level, int floor, BlockPos origin, boolean strict) {
         if (floor < 1 || floor > DungeonPlan.floors()) return "There is no floor " + floor + " (1 to " + DungeonPlan.floors() + ").";
-        if (QUEUE.size() >= MAX_QUEUE) return "Too many floors are waiting to be built.";
-        for (Job j : QUEUE) if (j.level == level) return "A floor is already being built in this world; wait for it to finish.";
+        if (strict && QUEUE.size() >= MAX_QUEUE) return "Too many floors are waiting to be built.";
+        if (strict) for (Job j : QUEUE) if (j.level == level) return "A floor is already being built in this world; wait for it to finish.";
         int[] bb = DungeonPlan.bounds(floor);
         int y1 = origin.getY() + DungeonPlan.height(floor) + 1;
         if (origin.getY() < level.getMinBuildHeight() + 2 || y1 >= level.getMaxBuildHeight()) return "That height does not fit the floor.";
@@ -53,6 +56,19 @@ public final class DungeonBuilder {
             if (!level.hasChunk(ax >> 4, az >> 4)) return "Part of the floor is in an unloaded area; stand nearer the middle of loaded ground.";
         }
         QUEUE.add(new Job(level, floor, origin));
+        return null;
+    }
+
+    /** Queues all ten floors one under the other (floor 1 at {@code top}), joined by ladder shafts. */
+    public static String startAll(ServerLevel level, BlockPos top) {
+        if (!QUEUE.isEmpty()) return "Wait for the floors that are already queued.";
+        int n = DungeonPlan.floors();
+        for (int f = 1; f <= n; f++) {
+            BlockPos o = top.below(DungeonPlan.floorY(1) - DungeonPlan.floorY(f));
+            String no = start(level, f, o, false);
+            if (no != null) { QUEUE.clear(); return "Floor " + f + ": " + no; }
+            QUEUE.peekLast().shaft = true;
+        }
         return null;
     }
 
@@ -77,6 +93,15 @@ public final class DungeonBuilder {
     }
 
     private static void finish(Job j) {
+        int depth = DungeonPlan.shaftDepth(j.floor);
+        int[] sc = DungeonPlan.centre(j.floor, "stairs_out");
+        if (j.shaft && depth > 0 && sc != null) {                                                      // a ladder from this floor's air level down to the next floor's
+            for (int dy = -depth; dy <= 0; dy++) {
+                BlockPos at = j.origin.offset(sc[0], dy, sc[1]);
+                j.level.setBlock(at.east(), block(DungeonPlan.theme(j.floor), "wall").defaultBlockState(), 2);
+                j.level.setBlock(at, Blocks.LADDER.defaultBlockState().setValue(net.minecraft.world.level.block.LadderBlock.FACING, net.minecraft.core.Direction.WEST), 2);
+            }
+        }
         String safe = DungeonPlan.safeRoom(j.floor);
         if (safe != null) {
             int[] c = DungeonPlan.centre(j.floor, safe);

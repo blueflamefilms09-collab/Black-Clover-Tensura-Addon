@@ -91,3 +91,6 @@ Skins are recolours of the floor-boss skins (honest placeholder; hand-painted on
 
 ## The Grudge Furnace cores (added)
 When the fight starts, three crying-obsidian cores stand on a ring (radius 11) round Nameless. Breaking all three breaks his Untouchable lock (the second way besides stealing Space-Time Magic); each break shows a burst and a sound. They are removed when the fight ends or he is removed, and only the exact stored positions count, so your own crying obsidian is never a core. Cost: 3 blocks per fight. The old 15-minute safety timer stays.
+
+## Stairs between floors (added)
+Each floor's stairs room has a one-block ladder shaft at its centre (a hole in the slab, a hole in the ceiling of the floor below, a ladder and a wall pillar behind it). `/multiverse nameless_boss dungeon build_all` builds all ten floors one under the other from where you stand (floor 1 at your feet, about 150 blocks of depth, one job at a time at 3,000 blocks a tick), with the ladders in. A single `dungeon build <n>` leaves the holes but adds no ladder. Traps and the monster-room waves are still not built.

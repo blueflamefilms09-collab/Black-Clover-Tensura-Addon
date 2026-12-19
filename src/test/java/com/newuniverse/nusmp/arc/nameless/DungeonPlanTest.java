@@ -52,4 +52,17 @@ class DungeonPlanTest {
         assertNull(DungeonPlan.safeRoom(3));
         for (int f = 1; f <= 10; f++) for (String role : new String[]{"floor", "wall", "ceiling", "accent"}) assertTrue(DungeonBuilder.blockId(DungeonPlan.theme(f), role).startsWith("minecraft:"));
     }
+
+    @Test void ladderShaftsJoinTheFloors() {
+        int[] out = DungeonPlan.centre(1, "stairs_out"), in = DungeonPlan.centre(2, "stairs_in");
+        assertArrayEquals(out, in, "the stairs room of floor 2 is under the stairs room of floor 1");
+        assertEquals(DungeonPlan.Part.AIR, DungeonPlan.partAt(1, out[0], -1, out[1]), "the slab is open at the shaft");
+        assertEquals(DungeonPlan.Part.FLOOR, DungeonPlan.partAt(1, out[0] + 2, -1, out[1]));
+        assertEquals(DungeonPlan.Part.AIR, DungeonPlan.partAt(2, in[0], DungeonPlan.height(2), in[1]), "the ceiling is open at the shaft");
+        assertEquals(DungeonPlan.Part.CEILING, DungeonPlan.partAt(2, in[0] + 2, DungeonPlan.height(2), in[1]));
+        assertEquals(12, DungeonPlan.shaftDepth(1));
+        assertEquals(36, DungeonPlan.shaftDepth(9));
+        assertEquals(0, DungeonPlan.shaftDepth(10));
+        for (int f = 1; f < 10; f++) assertArrayEquals(DungeonPlan.centre(f, "stairs_out"), DungeonPlan.centre(f + 1, "stairs_in"), "floor " + f);
+    }
 }

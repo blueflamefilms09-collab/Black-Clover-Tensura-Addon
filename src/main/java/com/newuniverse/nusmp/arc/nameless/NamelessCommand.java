@@ -33,6 +33,10 @@ public final class NamelessCommand {
                             String no = DungeonBuilder.start(ctx.getSource().getLevel(), fl, at);
                             return no != null ? fail(ctx, no) : ok(ctx, "Building floor " + fl + " (" + DungeonPlan.cellCount(fl) + " blocks, about " + (DungeonPlan.cellCount(fl) / DungeonBuilder.PER_TICK / 20 + 1) + " s) with its centre where you stand.");
                         })))
+                        .then(Commands.literal("build_all").executes(ctx -> {
+                            String no = DungeonBuilder.startAll(ctx.getSource().getLevel(), net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()));
+                            return no != null ? fail(ctx, no) : ok(ctx, "Building all ten floors downward from here (floor 1 at your feet), joined by ladders. This takes about a minute and carves " + (DungeonPlan.floorY(1) - DungeonPlan.floorY(10)) + " blocks below you.");
+                        }))
                         .then(Commands.literal("populate").then(Commands.argument("floor", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10)).executes(ctx -> populate(ctx, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "floor")))))
                         .then(Commands.literal("status").executes(ctx -> ok(ctx, DungeonBuilder.pending() + " floor(s) waiting to be built."))))
                 .then(Commands.literal("floor")

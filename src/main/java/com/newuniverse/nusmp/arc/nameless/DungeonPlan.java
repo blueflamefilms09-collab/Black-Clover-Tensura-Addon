@@ -57,11 +57,20 @@ public final class DungeonPlan {
         DungeonLayoutData.Room r = roomAt(f, x, z);
         if (r == null) return Part.NONE;
         if (dy < -1 || dy > f.height()) return Part.NONE;
-        if (dy == -1) return Part.FLOOR;
-        if (dy == f.height()) return Part.CEILING;
+        if (dy == -1) return (floorNo < floors() && inShaft(floorNo, "stairs_out", x, z)) ? Part.AIR : Part.FLOOR;     // the ladder shaft leaves this floor here
+        if (dy == f.height()) return (floorNo > 1 && inShaft(floorNo, "stairs_in", x, z)) ? Part.AIR : Part.CEILING;   // ... and arrives through the ceiling of the floor below
         if (rim(f, r, x, z)) return (dy < DOOR_HEIGHT && inDoor(f, x, z)) ? Part.DOOR : Part.WALL;
         return Part.AIR;
     }
+
+    /** True on the single ladder column at the centre of a floor's stairs room. */
+    static boolean inShaft(int floorNo, String room, int x, int z) {
+        int[] c = centre(floorNo, room);
+        return c != null && c[0] == x && c[1] == z;
+    }
+
+    /** How many blocks the ladder shaft is long from this floor's air level to the next floor's (0 for the last floor). */
+    public static int shaftDepth(int floorNo) { return floorNo >= floors() ? 0 : floorY(floorNo) - floorY(floorNo + 1); }
 
     /** The centre column of a named room: {x, z}, or null. */
     public static int[] centre(int floorNo, String room) {
