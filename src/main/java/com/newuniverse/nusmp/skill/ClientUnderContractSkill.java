@@ -11,7 +11,7 @@ import net.minecraft.world.entity.LivingEntity;
  * Client Under Contract: the skill of the partner. Whoever signs a deal and is no deal maker gets it by himself and loses it with his last deal (the server does that in PactService). Costs nothing, can always be read.
  * Modes: 0 My Contracts, 1 Borrowed, 2 Storage, 3 End a Deal. Nobody has it together with Silver Tongue or Mephisto.
  */
-public class ClientUnderContractSkill extends NUSkill {
+public class ClientUnderContractSkill extends NUSkill implements io.github.manasmods.tensura.ability.subclass.ISpatialStorage {
     static final SkillText TEXT = SkillText.of("client_under_contract", "Client Under Contract",
             "Extra. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal.");
 
@@ -38,5 +38,11 @@ public class ClientUnderContractSkill extends NUSkill {
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive() || !PactConfig.enabled()) return;
         PactNet.open(p, mode == 3 ? 2 : mode == 2 ? 3 : 1, false);     // pages: 1 the list, 2 the list with End, 3 storage
+    }
+
+    /** Storage like the Predator's (owner): Tensura's own spatial storage, see {@link PactSpatial}. */
+    @Override
+    public io.github.manasmods.tensura.menu.container.SpatialStorageContainer getSpatialStorage(ManasSkillInstance instance, net.minecraft.core.HolderLookup.Provider registries) {
+        return com.newuniverse.nusmp.skill.pact.PactSpatial.container(instance, registries, false);
     }
 }

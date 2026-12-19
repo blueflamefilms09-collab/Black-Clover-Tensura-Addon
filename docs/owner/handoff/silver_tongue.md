@@ -75,3 +75,10 @@ It was registered as Unique; it is now Extra (it still costs nothing, is given b
 Silver Tongue, Mephisto and Client Under Contract icons are new 32 px pixel art in a steel palette (bright silver scales on a dark shaded steel disc, steel frame; Mephisto iron and crimson with horns; Client a sheet with a red seal), made by tools/pact/gen_deal_icons.py; the 12-frame strips (textures/skill/extra and anim) have a travelling glint. The old files are kept in textures/skill/classic/pact_old/. The name colour change to silver (6.94.0) is untouched.
 
 Icons, second pass (owner liked the ORIGINAL scales-and-contract icon, wanted it fine-tuned): redrawn crisp in the same composition (gold frame, scales, sealed contract; Mephisto indigo with the crown), no blur; Client Under Contract keeps its original sealed hand. The steel version of the first pass is in git history (30d3dbf9).
+
+## Storage like the Predator (owner: "YES YOU SHOULD") - REPLACED (old chest kept as fallback)
+- The Storage mode (Silver Tongue, Mephisto, Client Under Contract) now opens **Tensura's own spatial storage**, the system the Predator uses: `ISpatialStorage` implemented on the skills, `SpatialStorageContainer`, Tensura's screen with scroll bar, its sound, saved in the skill's own data ("SpatialStorage"). Read from the real bytecode (CI API dump), not guessed.
+- Size: 135 places (Mephisto 243), up to 256 per stack (Predator: 63 / 128). Code: `skill/pact/PactSpatial.java`.
+- Goods in the old paged chest are moved in the first time the new storage opens (nothing lost, nothing doubled); anything that does not fit stays in the old list. The old chest still opens for the Vault and when the player has no deal skill to hold the new one.
+- Not seen in a game. Risks: the Tensura screen's behaviour with 135/243 places (Predator has 63) - if it scrolls badly, lower `PLACES`.
+- Worst case: one container of <=243 stacks built per press, no ticking work, no extra packets beyond Tensura's one open packet.
