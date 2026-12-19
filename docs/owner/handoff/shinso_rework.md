@@ -77,3 +77,16 @@ Verdict totals for the 14 casts: WORKS 5 (Inferno, Dimension Sword, Skill Taker,
 | Inferno Burst | radius 9 -> 5, cap 16 -> 12 per the file. | REPLACED values |
 COST: Flash one box query (<=8 hits), Jump one map entry per wielder, Copies reuse the existing table (6 clones world cap, one hit per 10 ticks each). No new packets (the existing cast Fx packet).
 NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heavenly Eye toggle, Potential Release multi-cast and durability drain, SystemConsolidate read.
+
+## JOB 2 - Form Transformation as a real form change (first slice)
+
+| Part | State |
+|---|---|
+| Forms | `ShishouForms`: Longsword (base), Katana, Spear, Second Blade, Armour. Saved on the sword stack (`shishou_form` component). Keeps the cast id `form_change`; the old potion version is behind the server setting `shishouRealForms` (false = old). |
+| What changes | model (client picks `shishou__<form>` mesh from the stack), attack damage share, attack speed, reach (attribute event), Armour: wielder takes 40 % less damage, 4 sword mana per absorbed hit. Synced like any held item (component), so only players who see the stack see it. |
+| Admin | `/multiverse shishou system form <longsword\|katana\|spear\|twin\|armour>`; press the Form Transformation cast to cycle. |
+| Tests | `ShishouFormsTest` (cycle, ordinals, absorb, numbers differ, mesh + skin files shipped), self-test `relic.shishou_system` extended. |
+| **Models: FALLBACK, not new models.** Blender/Blockbench cannot run in this container. The three meshes are the mod's existing Blender-made meshes (hakurou katana, elders spear, Greed dual blade) copied and RECOLOURED to steel + cyan by `tools/shishou/gen_shishou_forms.py`. Not made in Blender or Blockbench for this change. |
+| Armour look | **NOT BUILT**: no worn-armour render (silver plate, cat ears, blue cracks). The sword stays a longsword in the hand in this form. |
+| Engravings / Better Combat | **NOT PER FORM**: one item id means one engraving set (the existing `shishou` set) and one BC file. A per-form BC file needs separate item ids (13 identity checks use `ShishouItems.SHISHOU`); decision for MAIN/owner. |
+| Cost | one component write per change, one mana spend per absorbed hit, client picks a mesh id per frame (no allocation). |

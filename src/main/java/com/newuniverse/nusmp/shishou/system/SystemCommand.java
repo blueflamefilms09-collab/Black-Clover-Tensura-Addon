@@ -45,6 +45,7 @@ public final class SystemCommand {
                         .then(Commands.literal("all").executes(c -> libSet(c, -1L, "all learned")))
                         .then(Commands.literal("rest").then(Commands.argument("seconds", IntegerArgumentType.integer(0, 86400)).executes(SystemCommand::libRest)))
                         .then(Commands.literal("status").executes(SystemCommand::libStatus)))
+                .then(Commands.literal("form").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(com.newuniverse.nusmp.shishou.ShishouForms.values()).map(x -> x.id).toArray(String[]::new), b)).executes(SystemCommand::formNow)))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
     }
@@ -143,6 +144,15 @@ public final class SystemCommand {
     }
 
     /** /multiverse shishou system cast <id>: runs that cast now for the command's player, free of Authority and of the release lock and ignoring its node (an admin test of every cast, rule 21/23). */
+    /** /multiverse shishou system form <longsword|katana|spear|twin|armour>: puts the sword in your hand into that form (rules 21, 23). */
+    private static int formNow(CommandContext<CommandSourceStack> c) {
+        ServerPlayer p = c.getSource().getPlayer();
+        if (p == null) return fail(c, "Run this as a player.");
+        com.newuniverse.nusmp.shishou.ShishouForms f = com.newuniverse.nusmp.shishou.ShishouForms.byId(StringArgumentType.getString(c, "id"));
+        if (f == null) return fail(c, "Unknown form.");
+        return com.newuniverse.nusmp.shishou.ShishouFormService.set(p, f) ? say(c, "Form: " + f.english) : fail(c, "Hold your Shishou sword.");
+    }
+
     private static int castNow(CommandContext<CommandSourceStack> c) {
         ServerPlayer p = c.getSource().getPlayer();
         if (p == null) return fail(c, "Run this as a player.");

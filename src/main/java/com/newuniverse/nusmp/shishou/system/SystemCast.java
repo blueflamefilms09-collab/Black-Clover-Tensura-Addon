@@ -330,6 +330,11 @@ final class SystemCast {
 
     /** Form Transformation: each press changes Shishou into the next form for 30 seconds: Katana (strength), Rapier (speed and haste), Spear (resistance and jump). Effects only, they end by themselves. */
     private static boolean form(ServerPlayer p, ServerLevel sl) {
+        if (com.newuniverse.nusmp.shishou.ShishouConfig.realForms()) {                                       // shinso rework: a real form change (model, damage, speed, reach)
+            if (com.newuniverse.nusmp.shishou.ShishouFormService.cycle(p) != null) return true;
+            say(p, "《Hold Shishou to change his form.》", ChatFormatting.GRAY);
+            return false;
+        }
         int f = SystemCastRules.nextForm(FORM.getOrDefault(p.getUUID(), -1));
         FORM.put(p.getUUID(), f);
         List<net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect>> formEffects = List.of(MobEffects.DAMAGE_BOOST, MobEffects.MOVEMENT_SPEED, MobEffects.DIG_SPEED, MobEffects.DAMAGE_RESISTANCE, MobEffects.JUMP);

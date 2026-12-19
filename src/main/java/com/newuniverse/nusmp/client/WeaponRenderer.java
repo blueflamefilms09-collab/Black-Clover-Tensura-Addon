@@ -177,6 +177,10 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
 
     /** The mesh id of a stack: Marid's Valor in its liquid state (1.24.0) draws the liquid blade; everything else is just {@code id}. */
     static String meshId(ItemStack stack, String id) {
+        if (stack.getItem() instanceof com.newuniverse.nusmp.shishou.ShishouItem) {                      // shinso rework: Form Transformation draws the form's own model
+            com.newuniverse.nusmp.shishou.ShishouForms f = com.newuniverse.nusmp.shishou.ShishouComponents.form(stack);
+            if (f.mesh != null && com.newuniverse.nusmp.shishou.ShishouConfig.realForms() && mesh(f.mesh) != null) return f.mesh;
+        }
         if (id.equals("marids_valor")) {
             net.minecraft.world.item.component.CustomData d = stack.get(net.minecraft.core.component.DataComponents.CUSTOM_DATA);
             if (d != null && d.copyTag().getCompound("nusmp_w1").getLong("state") == 1L) return "marids_valor_liquid";

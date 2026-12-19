@@ -31,6 +31,7 @@ public final class LadyPassives {
     public static void onIncoming(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide || !(p.level() instanceof ServerLevel sl)) return;
         if (!SystemService.wielder(p) || p.getServer() == null) return;
+        if (e.getAmount() > 0f) e.setAmount(com.newuniverse.nusmp.shishou.ShishouFormService.armourDamage(p, e.getAmount()));          // the Armour form of Form Transformation
         SystemState s = SystemData.get(p.getServer()).state();
         if (s.stage() < SystemState.STAGE_LADY) return;
         long now = sl.getGameTime();

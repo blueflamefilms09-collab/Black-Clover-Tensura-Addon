@@ -139,6 +139,7 @@ public final class ShishouEvents {
     /** Black Flame blocks natural health regeneration of its victim. */
     static void onHeal(LivingHealEvent e) { if (ShishouEffects.burning(e.getEntity())) e.setCanceled(true); }
 
+    private static final ResourceLocation FORM_DAMAGE = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_form_damage"), FORM_SPEED = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_form_speed"), FORM_REACH = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_form_reach");
     private static final ResourceLocation LEVEL_ATTACK = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_level_attack"), ARTS = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_arts"),
             ARTS_SPEED = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_arts_speed"), SHARING = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "shishou_sharing");
 
@@ -147,6 +148,12 @@ public final class ShishouEvents {
         ItemStack s = e.getItemStack();
         if (s.getItem() != ShishouItems.SHISHOU.get() || !ShishouConfig.enabled()) return;
         int level = ShishouComponents.level(s);
+        ShishouForms form = ShishouComponents.form(s);
+        if (form != ShishouForms.LONGSWORD && ShishouConfig.realForms()) {                                // Form Transformation: each form has its own damage, speed and reach
+            e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(FORM_DAMAGE, form.damageShare, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND);
+            e.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(FORM_SPEED, form.speed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+            e.addModifier(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(FORM_REACH, form.reach, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        }
         e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(LEVEL_ATTACK, ShishouRules.attackBonus(level, ShishouConfig.damagePercent()), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         if (ShishouConfig.skillOn(ShishouSkill.SWORD_ARTS_MASTERY) && ShishouSkill.SWORD_ARTS_MASTERY.available(level, 0L)) {
             e.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(ARTS_SPEED, ShishouRules.SPEED_ARTS_BONUS, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
