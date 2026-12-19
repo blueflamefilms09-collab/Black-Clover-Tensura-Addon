@@ -201,6 +201,7 @@ public class NamelessBoss extends ArcBoss {
             poise.tick(now);
             noteCast();
             if (now % 20 == 0) smarts(sl, now);
+            if (now % 20 == 0 && lock.up()) for (net.minecraft.core.BlockPos cp : coreBlocks) if (cp != null) NamelessFx.burst(sl, NamelessFx.HELL, Vec3.atCenterOf(cp).add(0, 1.0, 0), 4, 0.3);   // the cores glow: a small plume each second while the lock is up
             if (gravUntil > now) tickGravity(sl, now);
             tickPool(sl, now);
             if (drainUntil > now) tickDrain(sl, now);
@@ -445,7 +446,7 @@ public class NamelessBoss extends ArcBoss {
             }
             if (source.getEntity() instanceof ServerPlayer p && now - hintAt >= 200) {
                 hintAt = now;
-                p.sendSystemMessage(Component.literal("Your blow passes through him. Break his lock: steal his Space-Time Magic, or destroy the grudge furnace.").withStyle(net.minecraft.ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("Your blow passes through him! Break his lock: destroy the 3 glowing crying-obsidian cores on the ring round the arena (break each block), or steal his Space-Time Magic.").withStyle(net.minecraft.ChatFormatting.GRAY));
             }
             return 0f;
         }
