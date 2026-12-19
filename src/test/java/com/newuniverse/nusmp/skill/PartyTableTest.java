@@ -50,7 +50,7 @@ class PartyTableTest {
         assertNull(PartyTable.byId("nope"));
         assertEquals(2, PartyTable.byId("beast_god_fist").tier());
         assertEquals(1, PartyTable.byId("fish_world_king").tier());
-        assertEquals(0.4, PartyTable.byId("saint").moves()[1].power(), 1e-9);
+        assertEquals(0.4, PartyTable.byId("saint").oldMoves()[1].power(), 1e-9);
     }
 
     @Test void everySkillHasAnIconAndLang() throws Exception {
