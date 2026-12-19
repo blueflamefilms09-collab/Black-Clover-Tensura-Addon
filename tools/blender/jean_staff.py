@@ -46,22 +46,25 @@ def build(out):
     # the head (owner: "make the skull the top part and have purple crystals floating around it"): a real blocky skull on the collar, face to -z, crystals floating round it
     bl.lathe("collar", [(3.0, 134), (5.8, 137), (6.2, 141), (5.4, 144), (3.4, 146)], iron, sides=6, part="collar")
     bl.lathe("collar_gold", [(6.3, 140.6), (6.6, 141.6), (6.3, 142.6)], gold, sides=6, part="bands")
-    sbox("skull_jaw", -4.2, 147, -4.5, 4.2, 152, 4.2, bone, "skull")
-    for i in range(5):                                                      # teeth: five separate blocks with dark gaps
-        x = -3.6 + i * 1.8
-        sbox("skull_tooth%d" % i, x, 150.2, -5.3, x + 1.2, 152.6, -4.5, bone, "skull")
-    sbox("skull_maxilla", -5.6, 152, -5.6, 5.6, 157, 5.4, bone, "skull")
-    sbox("skull_cranium", -7.0, 157, -6.4, 7.0, 169, 6.8, bone, "skull")
-    sbox("skull_cap", -5.6, 169, -5.0, 5.6, 171.4, 5.6, bone, "skull")
-    sbox("skull_brow", -6.6, 160.2, -7.2, 6.6, 162.4, -6.4, bone, "skull")
-    for i, sx in enumerate((-1, 1)):                                        # deep eye sockets with a violet spark inside
-        x0, x1 = (-5.4, -1.8) if sx < 0 else (1.8, 5.4)
-        sbox("skull_socket%d" % i, x0, 157.0, -7.0, x1, 160.6, -6.3, void, "skull")
+    # the skull is the vanilla Minecraft skeleton-skull shape (owner): a plain cube head (22 x 22 x 22), two square eye sockets, a square nose, a mouth line with teeth; face to +z
+    F = 1.4                                                                 # bigger than vanilla but the same proportions
+    H = 11.0 * F
+
+    def fbox(name, x0, y0, z0, x1, y1, z1, material, part=None):
+        return box(name, x0 * F, 147 + (y0 - 147) * F, z0 * F, x1 * F, 147 + (y1 - 147) * F, z1 * F, material, part)
+    fbox("skull_head", -11, 147, -11, 11, 169, 11, bone, "skull")
+    for i, sx in enumerate((-1, 1)):
+        x0, x1 = (-8.4, -2.9) if sx < 0 else (2.9, 8.4)
+        fbox("skull_socket%d" % i, x0, 158.0, 11 - 0.4, x1, 163.5, 11 + 0.5, void, "skull")
         cx = (x0 + x1) / 2
-        sbox("skull_spark%d" % i, cx - 0.8, 158.1, -7.3, cx + 0.8, 159.5, -7.0, core, "skull_spark")
-    sbox("skull_nose", -0.9, 153.6, -6.2, 0.9, 156.6, -5.5, void, "skull")
-    for i, y in enumerate((165.0, 167.5)):                                  # cracks across the brow: dark slits
-        sbox("skull_crack%d" % i, -2.0 + i * 3.0, y, -6.7, -0.9 + i * 3.0, y + 2.2, -6.4, void, "skull")
+        fbox("skull_spark%d" % i, cx - 1.3, 159.3, 11 + 0.45, cx + 1.3, 161.9, 11 + 0.75, core, "skull_spark")
+    fbox("skull_nose", -1.4, 154.0, 11 - 0.4, 1.4, 157.0, 11 + 0.5, void, "skull")
+    fbox("skull_mouth", -6.4, 148.8, 11 - 0.4, 6.4, 152.0, 11 + 0.5, void, "skull")
+    for i in range(4):                                                      # four teeth across the mouth
+        x = -5.4 + i * 2.8
+        fbox("skull_tooth%d" % i, x, 148.8, 11 + 0.45, x + 1.6, 152.0, 11 + 0.85, bone, "skull")
+    fbox("skull_brow_l", -9.2, 164.2, 11 - 0.1, -2.2, 165.4, 11 + 0.35, bone, "skull")
+    fbox("skull_brow_r", 2.2, 164.2, 11 - 0.1, 9.2, 165.4, 11 + 0.35, bone, "skull")
     # violet soul crystals floating round the skull (no claws, no cage). Three owner-requested variants: --variant A (scattered), B (a halo ring), C (tiers and a gold crown)
     V = sys.argv[sys.argv.index("--variant") + 1] if "--variant" in sys.argv else "A"
     if V == "B":                                                            # a halo: six crystals on a ring round the head, two tall ones above
@@ -69,10 +72,10 @@ def build(out):
         crystals = ring + [(0, 184, 0, 4.2, 3.2), (0, 193, 0, 2.2, 1.6)]
     elif V == "C":                                                          # tiers: three high, three low, one big in front-left, and a gold crown band on the skull
         crystals = [(14, 182, 6, 3.6, 2.4), (-13, 186, -5, 3.0, 2.0), (2, 192, -12, 2.6, 1.8), (-17, 158, 8, 4.4, 2.8), (18, 150, -5, 3.8, 2.4), (-9, 146, -16, 2.8, 1.8), (20, 168, 12, 2.6, 1.6)]
-        sbox("skull_crown", -7.4, 168.0, -6.8, 7.4, 169.6, 7.2, gold, "bands")
+        fbox("skull_crown", -11.6, 166.4, -11.6, 11.6, 168.6, 11.6, gold, "bands")
     else:
         crystals = [(17, 156, 4, 4.6, 2.4), (-16, 166, 7, 4.0, 2.2), (11, 178, -12, 3.4, 2.0), (-12, 150, -14, 3.0, 1.8), (6, 186, 10, 2.6, 1.6), (-19, 178, -5, 2.4, 1.5), (18, 140, -9, 2.2, 1.4)]
-    crystals = [(x * 2.1, 146 + (y - 147) * 2.1, z * 2.1, r * 1.7, d * 1.7) for (x, y, z, r, d) in crystals]
+    crystals = [(x * 1.6, 147 + (y - 147) * 1.6, z * 1.6, r * 1.15, d * 1.15) for (x, y, z, r, d) in crystals]
     for i, (x, y, z, r, d) in enumerate(crystals):
         bl.gem("crystal%d" % i, r, gem, center=(x, y, z), depth=d, crown=0.8, sides=6 if i % 2 == 0 else 4, axis="y", part="crystals")
     cx, cy, cz = crystals[0][:3]
