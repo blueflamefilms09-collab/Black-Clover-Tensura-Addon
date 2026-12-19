@@ -343,7 +343,7 @@ public final class ClientShot {
                 } else {                                                                                       // a clean field and one fresh target for every cast
                     mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword());
                     mc.player.connection.sendCommand("kill @e[type=!minecraft:player]");
-                    mc.player.connection.sendCommand("summon minecraft:zombie 150 -60 155 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
+                    mc.player.connection.sendCommand("summon minecraft:iron_golem 150 -60 155 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
                     stage = 47;
                     wait = 8;
                 }
