@@ -118,6 +118,46 @@ PASS = {
  "igunomas": [P("water_born", "Water Born", "EFFECT", "water_breathing", 0), P("sea_strength", "Sea Strength", "ATTR", "attack_damage", 0.15, "WATER"), P("tide_speed", "Tide Speed", "ATTR", "movement_speed", 0.10, "WATER"), P("scaled_hide", "Scaled Hide", "ATTR", "armor", 2.0)],
  "shia": [P("beast_claws", "Beast Claws", "ATTR", "attack_damage", 0.08), P("wild_legs", "Wild Legs", "ATTR", "movement_speed", 0.08), P("thick_fur", "Thick Fur", "ATTR", "armor", 2.0), P("beast_regen", "Beast Regen", "EFFECT", "regeneration", 0, "LOW_HP")],
 }
+# ---- the rework (owner-approved proposal docs/owner/handoff/party_rework_proposal.md): new display names (lang only) and new move lists; the old lists stay as OLD behind the setting partyRework
+NEWNAME = {"limit_break": "Blade Frenzy", "sword_saint": "Heaven-Cleaver", "heavenly_rider_emperor": "Skyfall Dragon Emperor", "full_might": "Titan's Wrath", "berserk_axe": "Blood-Forged Reaver", "annihilation_emperor": "Cataclysm Emperor",
+ "small_meteor": "Falling Star", "great_mage": "Archmage of the Four Rings", "magic_emperor": "Astral Sovereign", "drops_of_god": "Tears of the Saint", "saint": "Sanctuary Warden", "holy_emperor": "Seraph of the Garden",
+ "great_spirit_manifestation": "Spirit Awakening", "spirit_caller": "Elemental Conductor", "spirit_master": "Spirit Sovereign", "arrow_of_light": "Lightfall Arrow", "eagle_bow": "Hawk-Eyed Marksman", "bow_emperor": "Celestial Archer-King",
+ "combine": "Stone Embrace", "golem_pilot": "Colossus Engineer", "magic_rock_emperor": "Mountain-King's Dominion", "hell_of_hunger": "Famine Curse", "curse_spirit_user": "Hexbinder", "onmyoji": "Grand Seer of Yin and Yang",
+ "mermaid_songstress": "Siren's Hush", "song_princess": "Tidesong Maiden", "song_emperor": "Abyssal Choir Sovereign", "overlords_fierce_slash": "Sea-Lord's Slash", "fish_world_king": "Leviathan Lord", "beast_god_fist": "Primal Beast-God Fist"}
+FRENZY = M("frenzy", "Frenzy", "BUFF", 1.25, 0, 1, 60, "dur=10,weak=5,speed")
+NEWMOVES = {
+ "limit_break": [FRENZY, M("riposte", "Riposte", "PARRY", 2, 0, 1, 12, "dur=1.5"), M("wind_step", "Wind Step", "DASH", 8, 6, 1, 6)],
+ "sword_saint": [FRENZY, M("crescent_wave", "Crescent Wave", "LINE", 12, 24, 1, 6), M("phoenix_dive", "Phoenix Dive", "DASH", 20, 12, 1, 12, "ignite=6"), M("mending_edge", "Mending Edge", "STRIKE", 8, 4, 1, 8, "selfheal=0.1"), M("guard_break", "Guard Break", "STRIKE", 14, 4, 1, 10, "breakshield")],
+ "heavenly_rider_emperor": [M("frenzy", "Frenzy", "BUFF", 1.25, 0, 1, 40, "dur=10,speed,free"), M("dragon_aura", "Dragon Aura", "BUFF", 1.4, 0, 1, 60, "dur=20,speed"), M("super_charge", "Super Charge", "DASH", 35, 20, 1, 16), M("dimension_cut", "Dimension Cut", "STRIKE", 28, 6, 1, 14, "pierce"), M("karma_flight", "Karma Flight", "STRIKE", 25, 8, 1, 20, "karma"), M("wyrm_call", "Wyrm Call", "AREA", 30, 8, 1, 30, "target=30,lift")],
+ "full_might": [M("wrath_hit", "Wrath Hit", "MIGHT", 3, 0, 1, 30, "cost=0.2"), M("ground_cleave", "Ground Cleave", "LINE", 10, 10, 1, 8), M("war_roar", "War Roar", "AREA", 0, 6, 1, 20, "slow,dur=4")],
+ "berserk_axe": [M("wrath_hit", "Wrath Hit", "MIGHT", 3, 0, 1, 30, "cost=0.2"), M("quake_break", "Quake Break", "AREA", 14, 5, 1, 9, "lift"), M("reavers_frenzy", "Reaver's Frenzy", "STRIKE", 6, 4, 5, 10), M("chain_hook", "Chain Hook", "AREA", 4, 10, 1, 12, "pull"), M("bleeding_edge", "Bleeding Edge", "STRIKE", 10, 4, 1, 8, "poison,dur=4")],
+ "annihilation_emperor": [M("wrath_hit", "Wrath Hit", "MIGHT", 3, 0, 1, 25, "cost=0.1"), M("exploding_flame", "Exploding Flame Strike", "AREA", 50, 6, 1, 25, "ignite=8"), M("formation_breaker", "Formation Breaker", "AREA", 10, 8, 1, 20, "breakshield"), M("asura_double_hit", "Asura Double Hit", "STRIKE", 22, 5, 2, 12), M("molten_hide", "Molten Hide", "SHIELD", 40, 0, 1, 30, "dur=12,resist")],
+ "small_meteor": [M("star_drop", "Star Drop", "AREA", 24, 5, 1, 60, "target=30,ignite=4"), M("star_spark", "Star Spark", "STRIKE", 8, 30, 1, 3), M("star_veil", "Star Veil", "BUFF", 1.0, 0, 1, 20, "dur=3,speed")],
+ "great_mage": [M("star_drop", "Star Drop", "AREA", 24, 5, 1, 60, "target=30,ignite=4"), M("arcane_chain", "Arcane Chain", "STRIKE", 10, 30, 1, 5, "chain=3"), M("mana_ring", "Mana Ring", "SHIELD", 20, 0, 1, 20, "dur=8"), M("gravity_well", "Gravity Well", "AREA", 3, 8, 1, 18, "pull,slow,dur=4"), M("prism_bolt", "Prism Bolt", "STRIKE", 12, 30, 1, 3, "ignite=3,slow")],
+ "magic_emperor": [M("great_meteor", "Great Meteor", "AREA", 60, 7, 1, 60, "target=40,ignite=6"), M("abyss", "Abyss", "AREA", 4, 10, 4, 25, "pull"), M("store_magic", "Store Magic", "MIGHT", 3, 0, 1, 25, "cost=0"), M("sharpened_mind", "Sharpened Mind", "BUFF", 1.3, 0, 1, 40, "dur=20,free"), M("arcane_chain", "Arcane Chain", "STRIKE", 10, 30, 1, 4, "chain=3"), M("mana_ring", "Mana Ring", "SHIELD", 30, 0, 1, 15, "dur=8")],
+ "drops_of_god": [M("tear", "Tear of the Saint", "HEAL", 1.0, 12, 1, 300, "one"), M("dawn_touch", "Dawn Touch", "HEAL", 0.25, 12, 1, 15, "one"), M("purify", "Purify", "CLEANSE", 0, 12, 1, 12, "one")],
+ "saint": [M("tear", "Tear of the Saint", "HEAL", 1.0, 12, 1, 300, "one"), M("sanctuary", "Sanctuary", "SHIELD", 30, 0, 1, 25, "dur=10"), M("radiant_smite", "Radiant Smite", "AREA", 18, 6, 1, 10, "undead"), M("blessing", "Blessing", "HEAL", 0.05, 12, 1, 30, "team,regen,dur=15"), M("dawn_touch", "Dawn Touch", "HEAL", 0.25, 12, 1, 12, "one")],
+ "holy_emperor": [M("herb_garden", "Divine Herb Garden", "HEAL", 0.05, 12, 1, 40, "team,regen,dur=20"), M("cure_all", "Cure-All", "CLEANSE", 1.0, 12, 1, 60, "team,heal"), M("last_prayer", "Last Prayer", "PRAYER", 0.5, 12, 1, 120, "dur=60"), M("sanctuary", "Sanctuary", "SHIELD", 60, 0, 1, 20, "dur=10,resist"), M("radiant_smite", "Radiant Smite", "AREA", 18, 6, 1, 8, "undead")],
+ "great_spirit_manifestation": [M("spirit_burst", "Spirit Burst", "AREA", 14, 6, 1, 40, "lift"), M("wisp", "Wisp", "HEAL", 0.2, 12, 1, 15, "one"), M("gale_lift", "Gale Lift", "AREA", 4, 6, 1, 12, "lift")],
+ "spirit_caller": [M("flame_spirit", "Flame Spirit", "AREA", 10, 5, 1, 6, "ignite=5"), M("tide_spirit", "Tide Spirit", "HEAL", 0.2, 12, 1, 12, "team"), M("wind_spirit", "Wind Spirit", "BUFF", 1.0, 0, 1, 30, "dur=15,speed,team"), M("earth_spirit", "Earth Spirit", "SHIELD", 20, 0, 1, 25, "dur=10,resist"), M("spirit_burst", "Spirit Burst", "AREA", 14, 6, 1, 20, "lift")],
+ "spirit_master": [M("four_spirits", "Four Great Spirits", "AREA", 20, 8, 1, 30, "lift,ignite=4,slow"), M("blessing", "Blessing of the Spirit God", "BUFF", 1.3, 0, 1, 60, "dur=20,team,speed,free"), M("spring_of_life", "Spring of Life", "HEAL", 1.0, 12, 1, 90, "team"), M("prayer_dance", "Prayer Dance", "HEAL", 0.05, 12, 1, 40, "team,regen,resist,dur=15"), M("wisp", "Wisp", "HEAL", 0.2, 12, 1, 10, "one")],
+ "arrow_of_light": [M("piercing_light", "Piercing Light", "LINE", 18, 40, 1, 12, "pierce5"), M("far_sight", "Far Sight", "MARK", 0, 40, 1, 25, "glow=8"), M("lightstep", "Lightstep", "DASH", 0, 6, 1, 8, "back")],
+ "eagle_bow": [M("piercing_light", "Piercing Light", "LINE", 18, 40, 1, 12, "pierce5"), M("fire_dragon_shot", "Fire Dragon Shot", "LINE", 16, 30, 1, 10, "ignite=6"), M("hard_shot", "Hard Shot", "STRIKE", 14, 40, 1, 6, "pierce"), M("falcon_mark", "Falcon Mark", "MARK", 0, 40, 1, 20, "glow=10,weak"), M("evasive_roll", "Evasive Roll", "DASH", 0, 5, 1, 6, "back")],
+ "bow_emperor": [M("gale_barrage", "Gale Barrage", "LINE", 10, 40, 3, 14, "pierce5"), M("clear_mirror", "Clear Mirror", "BUFF", 1.25, 0, 1, 40, "dur=15,free"), M("falling_star", "Falling Star Arrow", "LINE", 55, 50, 1, 40, "pierce5"), M("skyline", "Skyline", "BUFF", 1.0, 0, 1, 30, "dur=15,speed"), M("piercing_light", "Piercing Light", "LINE", 18, 40, 1, 3, "pierce5")],
+ "combine": [M("golem_arm", "Golem Arm", "AREA", 6, 8, 1, 20, "pull"), M("rock_shell", "Rock Shell", "SHIELD", 15, 0, 1, 20, "dur=8"), M("rubble_throw", "Rubble Throw", "LINE", 10, 12, 1, 8)],
+ "golem_pilot": [M("golem_arm", "Golem Arm", "AREA", 6, 8, 1, 20, "pull"), M("rocket_arm", "Rocket Arm", "LINE", 14, 12, 1, 8), M("vibration_fist", "Vibration Fist", "AREA", 12, 4, 1, 8, "lift"), M("shell_shield", "Shell Shield", "SHIELD", 25, 0, 1, 25, "dur=10,resist"), M("repair_kit", "Repair Kit", "HEAL", 0.2, 0, 1, 40, "")],
+ "magic_rock_emperor": [M("dungeon_master", "Descent of the Dungeon Master", "BUFF", 1.5, 0, 1, 90, "dur=30,resist,speed"), M("super_combine", "Super Combine", "SHIELD", 60, 0, 1, 30, "dur=15,resist"), M("eye_beams", "Eye Beams", "AREA", 6, 8, 3, 10), M("rail_cannon", "Rail Cannon", "LINE", 65, 40, 1, 30, "pierce5"), M("golem_arm", "Golem Arm", "AREA", 6, 8, 1, 6, "pull")],
+ "hell_of_hunger": [M("hunger_aura", "Hunger Aura", "AREA", 0, 8, 1, 30, "weak,slow,dur=10"), M("ravenous_bite", "Ravenous Bite", "STRIKE", 8, 4, 1, 10, "selfheal=0.15"), M("fading_light", "Fading Light", "AREA", 2, 8, 1, 20, "blind")],
+ "curse_spirit_user": [M("hunger_aura", "Hunger Aura", "AREA", 0, 8, 1, 30, "weak,slow,dur=10"), M("acid_spit", "Acid Spit", "STRIKE", 8, 16, 1, 4, "poison"), M("poison_cloud", "Poison Cloud", "AREA", 5, 6, 1, 10, "poison"), M("hex_mark", "Hex Mark", "STRIKE", 15, 16, 3, 14, "noboss"), M("spirit_ward", "Spirit Ward", "SHIELD", 15, 0, 1, 20, "dur=8")],
+ "onmyoji": [M("yin_yang", "Yin and Yang", "AREA", 0, 10, 1, 40, "weak,slow,dur=20,teamboost"), M("spirit_wall", "Wall of the Spirit God", "SHIELD", 40, 0, 1, 25, "dur=10,resist"), M("swamp_wave", "Poison Swamp Wave", "AREA", 8, 9, 1, 20, "poison"), M("killing_seal", "Killing Seal", "STRIKE", 15, 16, 2, 20, "noboss"), M("hex_mark", "Hex Mark", "STRIKE", 15, 16, 3, 10, "noboss")],
+ "mermaid_songstress": [M("hush", "Hush", "AREA", 0, 10, 1, 40, "freeze"), M("lullaby", "Lullaby", "AREA", 0, 10, 1, 25, "slow,dur=6"), M("tide_chant", "Tide Chant", "BUFF", 1.0, 0, 1, 30, "dur=15,team,speed")],
+ "song_princess": [M("aria_courage", "Aria of Courage", "BUFF", 1.1, 0, 1, 30, "dur=20,team,free"), M("hymn_tides", "Hymn of the Tides", "HEAL", 0.02, 12, 1, 30, "team,regen,dur=20"), M("marching_song", "Marching Song", "BUFF", 1.0, 0, 1, 30, "dur=20,team,speed"), M("dirge", "Dirge", "AREA", 0, 10, 1, 25, "weak,dur=10")],
+ "song_emperor": [M("high_song", "High Song", "BUFF", 1.4, 0, 1, 45, "dur=15,team,speed,free"), M("sky_dance", "Dance in the Sky", "BUFF", 1.0, 0, 1, 40, "dur=15,team,speed,resist"), M("requiem", "Requiem", "AREA", 8, 10, 3, 12, "undead"), M("siren_chorus", "Siren Chorus", "AREA", 0, 14, 1, 45, "freeze"), M("hymn_tides", "Hymn of the Tides", "HEAL", 0.02, 12, 1, 15, "team,regen,dur=20")],
+ "overlords_fierce_slash": [M("fierce_slash", "Fierce Slash", "AREA", 20, 5, 1, 15, "arc"), M("tide_step", "Tide Step", "DASH", 0, 8, 1, 8), M("thrust", "Three-Step Thrust", "STRIKE", 7, 5, 3, 8)],
+ "fish_world_king": [M("fierce_slash", "Fierce Slash", "AREA", 20, 5, 1, 15, "arc"), M("whirlpool", "Whirlpool", "AREA", 3, 6, 1, 14, "pull,slow,dur=4"), M("water_dragon", "Water Dragon Break", "LINE", 18, 16, 1, 12, "slow"), M("riptide", "Riptide", "DASH", 8, 12, 1, 9), M("leg_sweep", "Leg Sweep", "AREA", 8, 4, 1, 8, "lift")],
+}
+OLD = {sid: list(mv) for key, name, col, glyph, sk in H for sid, disp, tier, cls, desc, mv in sk}
+
 # a second small move for each Extra (the Extras were a single press): from the hero's own kit
 EXTRA_MOVE = {
  "limit_break": M("slash", "Slash", "STRIKE", 10, 4, 1, 4), "full_might": M("heavy_blow", "Heavy Blow", "STRIKE", 12, 4, 1, 6), "small_meteor": M("fire_bolt", "Fire Bolt", "STRIKE", 8, 30, 1, 3, "ignite=4"),
@@ -131,6 +171,8 @@ for key, name, col, glyph, sk in H:
     sk2 = []
     for sid, disp, tier, cls, desc, moves in sk:
         if sid in EXTRA_MOVE: moves = list(moves) + [EXTRA_MOVE[sid]]
+        OLD[sid] = list(moves)                       # the old list, kept behind partyRework = false
+        moves = NEWMOVES.get(sid, moves); disp = NEWNAME.get(sid, disp)
         ps = PASS[key][:2 + tier]
         desc = desc + " Toggle it in the skill menu to switch on its passives: " + ", ".join(x[1] for x in ps) + "."
         sk2.append((sid, disp, tier, cls, desc, moves))
@@ -141,8 +183,9 @@ lines = []
 for key, name, col, glyph, sk in H:
     for sid, disp, tier, cls, desc, moves in sk:
         mv = ",\n            ".join("new Move(%s, %s, Kind.%s, %s, %s, %d, %d, %s)" % (jstr(m[0]), jstr(m[1]), m[2], float(m[3]), float(m[4]), m[5], m[6], jstr(m[7])) for m in moves)
+        omv = ",\n            ".join("new Move(%s, %s, Kind.%s, %s, %s, %d, %d, %s)" % (jstr(m[0]), jstr(m[1]), m[2], float(m[3]), float(m[4]), m[5], m[6], jstr(m[7])) for m in OLD[sid])
         ps = ", ".join("new Passive(%s, %s, %s, %s, %s, %s)" % (jstr(x[0]), jstr(x[1]), jstr(x[2]), jstr(x[3]), float(x[4]) * (TIER_SCALE[tier] if x[3] not in ("luck",) else 1.0 + 0.5 * tier), jstr(x[5])) for x in PASS[key][:2 + tier])
-        lines.append('        new Def(%s, %s, %s, %d, %s, %s, %s,\n            new Move[]{\n            %s},\n            new Passive[]{%s})' % (jstr(sid), jstr(disp), jstr(key), tier, jstr(cls) if cls else "null", jstr(desc), jstr(name), mv, ps))
+        lines.append('        new Def(%s, %s, %s, %d, %s, %s, %s,\n            new Move[]{\n            %s},\n            new Move[]{\n            %s},\n            new Passive[]{%s})' % (jstr(sid), jstr(disp), jstr(key), tier, jstr(cls) if cls else "null", jstr(desc), jstr(name), mv, omv, ps))
 java = '''package com.newuniverse.nusmp.skill;
 
 import java.util.ArrayList;
@@ -155,7 +198,7 @@ import java.util.List;
 public final class PartyTable {
     private PartyTable() {}
     public static final int MAX_HITS = 6, MIN_COOLDOWN = 2;
-    public enum Kind { STRIKE, AREA, LINE, DASH, BUFF, MIGHT, HEAL, SHIELD, CLEANSE, MARK }
+    public enum Kind { STRIKE, AREA, LINE, DASH, BUFF, MIGHT, HEAL, SHIELD, CLEANSE, MARK, PARRY, PRAYER }
     /** id, shown name, kind of action, power (raw damage / multiplier / heal share), range or radius (blocks), hits, cooldown (seconds), fx flags ("a,b=3"). */
     public record Move(String id, String name, Kind kind, double power, double range, int hits, int cooldown, String fx) {
         public boolean has(String flag) { for (String s : fx.split(",")) if (s.equals(flag) || s.startsWith(flag + "=")) return true; return false; }
@@ -164,7 +207,7 @@ public final class PartyTable {
     /** tier 0 extra, 1 unique, 2 ultimate; cls = ultimate class name (KING, LORD) or null. */
     /** A passive under the skill's toggle: kind ATTR (an attribute: key, amount = a fraction of the base value, or a flat number for armor, knockback_resistance and luck) or EFFECT (a potion effect: key, amount = the level), when cond is ALWAYS, LOW_HP (health under 35 %) or WATER (in water). */
     public record Passive(String id, String name, String kind, String key, double amount, String cond) {}
-    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves, Passive[] passives) {}
+    public record Def(String id, String name, String hero, int tier, String cls, String desc, String heroName, Move[] moves, Move[] oldMoves, Passive[] passives) {}
     public static final List<Def> ALL = List.of(
 ''' + ",\n".join(lines) + ''');
     public static Def byId(String id) { for (Def d : ALL) if (d.id().equals(id)) return d; return null; }

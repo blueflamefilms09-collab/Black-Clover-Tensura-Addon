@@ -34,7 +34,7 @@ import java.util.List;
  */
 public class PartyHeroSkill extends NUSkill {
     static final int FOE_CAP = 16;
-    static final String K_BUFF_UNTIL = "nusmp_party_buff_until", K_BUFF_MUL = "nusmp_party_buff_mul", K_WEAK_UNTIL = "nusmp_party_weak_until", K_MIGHT = "nusmp_party_might", K_KARMA = "nusmp_party_karma";
+    static final String K_BUFF_UNTIL = "nusmp_party_buff_until", K_BUFF_MUL = "nusmp_party_buff_mul", K_WEAK_UNTIL = "nusmp_party_weak_until", K_MIGHT = "nusmp_party_might", K_KARMA = "nusmp_party_karma", K_PARRY = "nusmp_party_parry", K_PARRY_MUL = "nusmp_party_parry_mul", K_PRAYER = "nusmp_party_prayer";
 
     private final Def def;
 
@@ -44,18 +44,21 @@ public class PartyHeroSkill extends NUSkill {
     }
 
     @Override public UltimateClass ultimateClass() { return def.cls() == null ? null : UltimateClass.valueOf(def.cls()); }
-    @Override public int getModes(ManasSkillInstance instance) { return def.moves().length; }
+    @Override public int getModes(ManasSkillInstance instance) { return ms().length; }
     @Override public String getModeId(ManasSkillInstance instance, int mode) { return "party." + def.id() + "." + move(mode).id(); }
     @Override public Component getModeName(ManasSkillInstance instance, int mode) { return SkillMsg.mode("party." + def.id() + "." + move(mode).id(), move(mode).name()); }
 
-    private Move move(int mode) { return def.moves()[Math.floorMod(mode, def.moves().length)]; }
+    /** The move list: the reworked one, or the old one when the server setting partyRework is off. */
+    private Move[] ms() { return NUConfig.partyRework() ? def.moves() : def.oldMoves(); }
+
+    private Move move(int mode) { return ms()[Math.floorMod(mode, ms().length)]; }
 
     @Override
     public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
         if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
         if (!NUConfig.summonerHellMode()) { SkillUtil.fail(p, SkillMsg.t("party.off", "Party skills work only while Hell Mode is on.")); return; }
         Move mv = move(mode);
-        int m = Math.floorMod(mode, def.moves().length);
+        int m = Math.floorMod(mode, ms().length);
         if (instance.onCoolDown(m)) { SkillUtil.fail(p, SkillMsg.t("party.cooldown", "Still recovering.")); return; }
         if (!pay(instance, p, m, 60.0 + 20.0 * def.tier())) return;
         if (!run(this, instance, p, mv)) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
@@ -162,6 +165,14 @@ public class PartyHeroSkill extends NUSkill {
                 d.putDouble(K_MIGHT, mv.power());
                 return true;
             }
+            case PARRY -> {                       // Riposte: for a moment the next blow taken is turned back (see onHurt)
+                d.putLong(K_PARRY, now + (long) (mv.num("dur", 1.5) * 20)); d.putDouble(K_PARRY_MUL, mv.power());
+                return true;
+            }
+            case PRAYER -> {                      // Last Prayer: allies near you survive one deadly blow, back at half health
+                for (ServerPlayer a : allies(p, mv.range())) a.getPersistentData().putLong(K_PRAYER, now + (long) (mv.num("dur", 60) * 20));
+                return true;
+            }
             case SHIELD -> {
                 int ticks = (int) (mv.num("dur", 10) * 20);
                 p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, ticks, Math.max(0, (int) (mv.power() / 4.0) - 1), false, false));
@@ -218,7 +229,7 @@ public class PartyHeroSkill extends NUSkill {
                 }
             }
             case DASH -> {
-                Vec3 end = DMUtil.lookPoint(p, mv.range());
+                Vec3 end = mv.has("back") ? backPoint(p, mv.range()) : DMUtil.lookPoint(p, mv.range());
                 Vec3 dir = end.subtract(p.position());
                 for (LivingEntity e : SkillTargets.foes(p, p.position().add(dir.scale(0.5)), dir.length() / 2 + 2)) {
                     Vec3 to = e.position().subtract(p.position()); double len = dir.length(); if (len < 0.01) break;
@@ -242,6 +253,10 @@ public class PartyHeroSkill extends NUSkill {
                     * (mv.has("undeadx2") && e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) ? 2.0 : 1.0);
             if (mv.has("noboss") && e.getMaxHealth() > 400f) raw *= 0.5;
             for (int i = 0; i < hits; i++) if (raw > 0 && SkillDamage.hit(p, e, raw, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true;
+            if (mv.has("chain") && raw > 0) {       // Arcane Chain: the bolt jumps to the nearest foes of the first one (at most 2 more, 6 blocks)
+                int jumps = (int) mv.num("chain", 3) - 1;
+                for (LivingEntity j : SkillTargets.foes(p, e.position(), 6.0)) { if (j == e || jumps-- <= 0) continue; if (SkillDamage.hit(p, j, raw * 0.7, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true; }
+            }
             if (mv.num("ignite", 0) > 0) e.igniteForSeconds((float) mv.num("ignite", 0));
             int dur = (int) (mv.num("dur", 4) * 20);
             if (mv.has("slow")) e.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, dur, 1));
@@ -257,6 +272,11 @@ public class PartyHeroSkill extends NUSkill {
         if (mv.has("selfheal")) p.heal((float) (p.getMaxHealth() * mv.num("selfheal", 0.1)));
         if (mv.has("teamboost")) for (ServerPlayer a : allies(p, 12)) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, (int) (mv.num("dur", 10) * 20), 0, false, false));
         return any || !targets.isEmpty();
+    }
+
+    private static Vec3 backPoint(ServerPlayer p, double dist) {
+        Vec3 look = p.getViewVector(1.0F); Vec3 flat = new Vec3(look.x, 0, look.z);
+        return flat.lengthSqr() < 1.0e-4 ? p.position() : p.position().subtract(flat.normalize().scale(dist));
     }
 
     private static List<ServerPlayer> allies(ServerPlayer p, double r) {
@@ -276,6 +296,20 @@ public class PartyHeroSkill extends NUSkill {
         else if (now < d.getLong(K_WEAK_UNTIL)) e.setAmount(e.getAmount() * 0.75f);
     }
 
+    /** A blow on a player who holds Riposte (turned back x the move's power) or Last Prayer (one deadly blow is cancelled, the player is back at half health). Cost: two data reads per hit on a player. */
+    public static void onHurt(LivingIncomingDamageEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide) return;
+        CompoundTag d = p.getPersistentData();
+        if (!d.contains(K_PARRY) && !d.contains(K_PRAYER)) return;
+        long now = p.level().getGameTime();
+        if (now < d.getLong(K_PARRY) && e.getSource().getEntity() instanceof LivingEntity src && src != p) {
+            float back = (float) (e.getAmount() * Math.max(1.0, d.getDouble(K_PARRY_MUL)));
+            d.remove(K_PARRY); e.setCanceled(true); src.hurt(p.damageSources().playerAttack(p), back);
+            return;
+        }
+        if (now < d.getLong(K_PRAYER) && e.getAmount() >= p.getHealth()) { d.remove(K_PRAYER); e.setCanceled(true); p.setHealth(p.getMaxHealth() * 0.5f); }
+    }
+
     /** Admin: forget every buff. */
-    public static void clear(ServerPlayer p) { for (String k : new String[]{K_BUFF_UNTIL, K_BUFF_MUL, K_WEAK_UNTIL, K_MIGHT, K_KARMA}) p.getPersistentData().remove(k); }
+    public static void clear(ServerPlayer p) { for (String k : new String[]{K_BUFF_UNTIL, K_BUFF_MUL, K_WEAK_UNTIL, K_MIGHT, K_KARMA, K_PARRY, K_PRAYER}) p.getPersistentData().remove(k); }
 }
