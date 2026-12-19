@@ -42,6 +42,9 @@ def face(s, eyes, fid):
     for xw, xi in ((1, 2), (6, 5)):
         s.px("head", "front", xw, 4, "#f2f2f8"); s.px("head", "front", xi, 4, dark)
         s.px("head", "front", xw, 5, "#d4d2e2"); s.px("head", "front", xi, 5, light)
+    for y in (6, 7):                                                  # owner: no shaded triangles under the eyes: flat skin, then a small Minecraft mouth line
+        for x in range(8): s.px("head", "front", x, y, SKIN[2])
+    for x in (3, 4): s.px("head", "front", x, 7, "#b5705e")
 
 def build(n, fid, hair, shape, eyes, gi, name):
     s = Skin({"s": SKIN, "h": ramp(hair, 1.25), "k": ramp(hair, 1.25), "o": ramp(gi["gi"], 1.05), "b": ramp(gi["sash"], 1.1), "y": ramp("#f0c53a"), "u": ramp(gi["boot"], 1.1), "w": ramp("#eeeef4", .8)})

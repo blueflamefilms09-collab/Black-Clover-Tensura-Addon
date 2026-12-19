@@ -1,5 +1,10 @@
 # Changelog
 
+## 6.96.1: CC Goku face fix
+
+- **REPLACED (Goku lane e1ca3db3):** the face of all 14 CC Goku skins: eyes unchanged, the shaded triangles under the eyes removed, a small Minecraft mouth line added (`tools/goku_npc/make_goku_forms.py`, skins and sheet regenerated).
+- **KEPT:** everything from 6.96.0. **COST:** none (textures). **NOT DONE:** not seen in a game.
+
 ## 6.96.0: party skill rework, Silver Tongue lane (icons, voices, storage), System Lady skin
 
 - **REPLACED (old kept behind server setting `partyRework`=false):** the 30 party hero skills get new display names (ids unchanged, e.g. Sword Saint -> Heaven-Cleaver, Great Mage -> Archmage of the Four Rings, Curse Spirit User -> Hexbinder) and reworked move lists of 3-6 moves, evolutions add moves; new mechanics Riposte, Arcane Chain, backward dash, bleed. Last Prayer is a simpler version: allies near you survive one deadly blow and return at half health for 60 s. (Summoner lane a374faca; owner approved the merge.)
