@@ -491,8 +491,8 @@ public class ForgeSystemScreen extends SystemScreen {
         text(g, "READING DESK", 536, 124, GOLD, false, 110);
         text(g, v.libCool() > 0 ? "resting " + v.libCool() + " s" : "free - " + SystemLibraryRules.STUDY_COST + " pts a try", 536, 140, v.libCool() > 0 ? GREY : 0xFFA8F0D0, false, 110);
         text(g, SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " read", 536, 160, CYAN, false, 110);
-        text(g, "Casts: -" + (100 - (int) Math.round(SystemLibraryRules.discounted(100L, m))) + "% cost", 536, 180, 0xFFA8F0D0, false, 110);
-        text(g, "-" + (100 - (int) Math.round(SystemLibraryRules.restFactor(m) * 100)) + "% rest, +" + SystemLibraryRules.damageBoost(m) + "% dmg", 536, 196, 0xFFA8F0D0, false, 110);
+        text(g, "Casts: -" + (100 - (int) Math.round(SystemLibraryRules.discounted(100L, m, v.libXp()))) + "% cost", 536, 180, 0xFFA8F0D0, false, 110);
+        text(g, "-" + (100 - (int) Math.round(SystemLibraryRules.restFactor(m, v.libXp()) * 100)) + "% rest, +" + SystemLibraryRules.damageBoost(m, v.libXp()) + "% dmg", 536, 196, 0xFFA8F0D0, false, 110);
         if (hoverBook >= 0) {
             SystemLibraryRules.Book hb = SystemLibraryRules.book(hoverBook);
             wrap(g, hb.title(), 536, 226, 112, WHITE, 3, 10);
@@ -530,7 +530,19 @@ public class ForgeSystemScreen extends SystemScreen {
             g.renderOutline(sx(412), sy(top), sx(646) - sx(412), sy(top + 74) - sy(top), argb(got ? 0x78DCF5 : 0x5A6A90, got ? 0.9f : 0.5f));
             text(g, sk.name(), 424, top + 16, got ? WHITE : GREY, false, 210);
             wrap(g, sk.text(), 424, top + 28, 214, got ? 0xFFA8F0D0 : 0xFF7F8FB0, 2, 10);
-            text(g, got ? "learned" : "not yet read", 424, top + 62, got ? CYAN : GREY, false, 210);
+            int idx = SystemLibraryRules.skillIndex(openBook, i), xp = v.libXp() != null && idx < v.libXp().length ? v.libXp()[idx] : 0, lv = got ? Math.max(1, SystemLibraryRules.levelOf(xp)) : 0;
+            text(g, got ? "Level " + lv + " / " + SystemLibraryRules.MAX_LEVEL : "not yet read", 424, top + 62, got ? CYAN : GREY, false, 90);
+            if (got) {
+                int lo = lv <= 1 ? 0 : SystemLibraryRules.THRESH[lv - 2], hi = SystemLibraryRules.nextAt(xp);
+                float share = xp >= SystemLibraryRules.MAX_XP ? 1f : (xp - lo) / (float) Math.max(1, hi - lo);
+                g.fill(sx(506), sy(top + 58), sx(582), sy(top + 66), argb(0x0A1230, 0.9f));                                  // the XP bar
+                g.fill(sx(506), sy(top + 58), sx(506 + 76 * share), sy(top + 66), argb(0x78DCF5, 0.9f));
+                g.renderOutline(sx(506), sy(top + 58), sx(582) - sx(506), sy(top + 66) - sy(top + 58), argb(0xEFE589, 0.6f));
+                boolean canTrain = xp < SystemLibraryRules.MAX_XP && v.points() >= 1, hotT = mx >= sx(590) && mx < sx(640) && my >= sy(top + 54) && my < sy(top + 70);
+                g.fill(sx(590), sy(top + 54), sx(640), sy(top + 70), canTrain ? argb(0xEFE589, hotT ? 0.5f : 0.25f) : argb(0x0E1838, 0.7f));
+                g.renderOutline(sx(590), sy(top + 54), sx(640) - sx(590), sy(top + 70) - sy(top + 54), argb(canTrain ? 0xEFE589 : 0x5A6A90, 0.8f));
+                centred(g, xp >= SystemLibraryRules.MAX_XP ? "MAX" : "+XP 1pt", 615, top + 62, canTrain ? WHITE : GREY, 46);
+            }
         }
         String why = SystemLibraryRules.refusal(openBook, v.libLearned(), v.points(), v.libCool() > 0 ? 1L : 1L, v.libCool() > 0 ? 1L + v.libCool() * 20L : 0L);
         boolean ready = why == null;
@@ -552,6 +564,10 @@ public class ForgeSystemScreen extends SystemScreen {
             openBook = hoverBook;
             bookOpenAt = t();
             return true;
+        }
+        for (int i = 0; i < SystemLibraryRules.SKILLS_PER_BOOK; i++) {
+            double top = 124 + i * 84;
+            if (SystemLibraryRules.learned(v.libLearned(), openBook, i) && mx >= sx(590) && mx < sx(640) && my >= sy(top + 54) && my < sy(top + 70)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_TRAIN, SystemLibraryRules.skillIndex(openBook, i))); return true; }
         }
         if (mx >= sx(430) && mx < sx(630) && my >= sy(300) && my < sy(334)) { PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_STUDY, openBook)); return true; }
         if ((mx >= sx(430) && mx < sx(630) && my >= sy(380) && my < sy(412)) || mx < sx(123) || mx > sx(647)) { openBook = -1; return true; }

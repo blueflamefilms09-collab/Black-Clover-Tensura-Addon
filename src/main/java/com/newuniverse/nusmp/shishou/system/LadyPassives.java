@@ -46,7 +46,7 @@ public final class LadyPassives {
             SystemData.get(p.getServer()).touch();
             return;
         }
-        if (e.getSource().getEntity() != null && dmg > 0f && !SystemCastRules.switchOff(s.castOff(), SystemCastRules.SW_FORECAST) && p.getRandom().nextFloat() < FORECAST_CHANCE + SystemLibraryRules.guardBoost(s.libLearned()) / 100f && !s.authorityLocked(now) && s.spendAuthority(now, FORECAST_COST)) {   // Forecast
+        if (e.getSource().getEntity() != null && dmg > 0f && !SystemCastRules.switchOff(s.castOff(), SystemCastRules.SW_FORECAST) && p.getRandom().nextFloat() < FORECAST_CHANCE + SystemLibraryRules.guardBoost(s.libLearned(), s.libXp()) / 100f && !s.authorityLocked(now) && s.spendAuthority(now, FORECAST_COST)) {   // Forecast
             e.setCanceled(true);
             p.displayClientMessage(Component.literal("《Predicted.》").withStyle(ChatFormatting.WHITE), true);
         }

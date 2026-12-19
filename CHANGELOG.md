@@ -1,5 +1,13 @@
 # Changelog
 
+## 6.97.0: Shinso armour, effects, takeover banner, Library XP
+
+- **NEW (Shinso lane 51a9ea43):** Shishou armour as a worn geo model `pmx_shishou_armour` (26 boxes, circlet + cat ears, beast head + cyan gem chest, silver-grey plate; built with the NPC armour guide; `tools/blockbench/shishou_armour.bbmodel` written by script because Blockbench cannot run there = fallback), Heavenly Eye and Slow Shield casts, effects after the research clips (Heavenly Eye sketch screen + white spikes, Quick Zone drain, Convergence red circle + flame trails + sword copies, Skill Taker magenta beam, Slow Shield cyan glyph), takeover banner, Library XP. In-game screenshots in `docs/previews/ingame/`.
+- **REPLACED:** the lane's first vanilla-layer armour (never released).
+- **KEPT:** everything from 6.96.1.
+- **COST:** bounded by the lane's rules (effects per the perf budgets).
+- **NOT DONE / WEAK (lane saw them in game):** Finishing Flash line barely visible, Quick Zone blocky grey ring, Convergence flame trails faint, cat ears read as horns, screen looks are translucent washes; Potential Release multi-cast, per-form Better Combat/engravings, true ego control, Tensura-backing for Barrier/Magic Sense/Stealth.
+
 ## 6.96.1: CC Goku face fix
 
 - **REPLACED (Goku lane e1ca3db3):** the face of all 14 CC Goku skins: eyes unchanged, the shaded triangles under the eyes removed, a small Minecraft mouth line added (`tools/goku_npc/make_goku_forms.py`, skins and sheet regenerated).

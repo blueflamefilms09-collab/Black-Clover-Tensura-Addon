@@ -55,6 +55,7 @@ public final class SystemFxClient {
         Minecraft mc = Minecraft.getInstance();
         SystemFxRules.Style st = SystemFxRules.style(f.cast());
         if (mc.level == null || st == null || !finite(f.x(), f.y(), f.z(), f.dx(), f.dy(), f.dz())) return;
+        SystemSightOverlay.onFx(f.cast(), f.x(), f.y(), f.z());                                            // the wielder's screen looks (Heavensight sketch, Quick Zone desaturation)
         Vec3 cam = mc.gameRenderer.getMainCamera().getPosition();
         double ddx = f.x() - cam.x, ddy = f.y() - cam.y, ddz = f.z() - cam.z;
         if (ddx * ddx + ddy * ddy + ddz * ddz > (double) SystemFxRules.RANGE * SystemFxRules.RANGE) return;
@@ -233,6 +234,25 @@ public final class SystemFxClient {
                 }
                 float sw = (float) Math.sin(age * 0.5f) * 3f;
                 line(ox + dx * 5 + rx * sw, oy - 1.5, oz + dz * 5 + rz * sw, ox + dx * 5 + rx * sw, oy + 2.5, oz + dz * 5 + rz * sw, 0.14f, STREAK, B, a);
+            }
+            case EYE -> {                                                                                 // Heavenly Eye (clip: "white spikes / tendrils shoot through the air"): white spikes radiate from the wielder, not an eye
+                float open = ease(Math.min(1f, p * 2.5f));
+                for (int k = 0; k < 10; k++) {
+                    double ang = k * Math.PI / 5 + 0.3, up = Math.sin(k * 1.7) * 0.5;
+                    double rr = size * (0.6 + 0.4 * rnd(k)) * open;
+                    line(ox, oy, oz, ox + Math.cos(ang) * rr * 1.2 * (dx * 0 + 1), oy + up * rr * 0.4, oz + Math.sin(ang) * rr * 1.2, 0.07f, STREAK, k % 2 == 0 ? A : B, a);
+                }
+                bb(ox, oy, oz, 0.5f * size / 3f, 0.5f * size / 3f, 0f, FLARE, A, a * 0.8f);
+            }
+            case DOME -> {                                                                                // Slow Shield: rings settle slowly round him and slow streaks hang in the air
+                for (int k = 0; k < 3; k++) {
+                    float rr = size * (1f - 0.25f * k) * (0.7f + 0.3f * (float) Math.sin(age * 0.08f + k));
+                    bb(ox, oy - 0.8f + 0.7f * k, oz, rr, rr, (float) (Math.PI / 4), RING, k == 1 ? B : A, a * 0.8f);
+                }
+                for (int k = 0; k < 6; k++) {
+                    double ang = k * Math.PI / 3 + age * 0.03;
+                    line(ox + Math.cos(ang) * size * 0.8, oy + 2.2, oz + Math.sin(ang) * size * 0.8, ox + Math.cos(ang) * size * 0.8, oy - 0.8, oz + Math.sin(ang) * size * 0.8, 0.05f, STREAK, B, a * 0.6f);
+                }
             }
             case ORBITS -> {                                                                              // Parallel Thought: two rings of motes circle him, one tilted against the other
                 for (int k = 0; k < 2; k++) for (int i = 0; i < 6; i++) {
