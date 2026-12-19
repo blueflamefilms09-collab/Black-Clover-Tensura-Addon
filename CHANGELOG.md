@@ -1,5 +1,9 @@
 # Changelog
 
+## 6.94.1: fix the 6.94.0 build (palette test)
+
+- **FIXED:** `SkillNamePaletteTest` still pinned Unlimited Gacha's old gold/pink; it now expects the blue/purple of 6.94.0, which turned the 6.94.0 build red (no release). Everything of 6.94.0 (skill quotes, own skill-name colours in the Tensura menu) ships here.
+
 ## 6.94.0: a quote for every skill, skill names keep their own colour in the Tensura menu
 
 - **REPLACED (text only, ids kept):** the advancement title + in-character quote of 93 skills (`tools/quests/skill_quotes.py`, applied by `apply_skill_quotes.py`). Silver Tongue is now "A Deal Has Been Made": "Welcome to my table. Every deal has a price, and I am very persuasive when it comes to deals." (also in `pact_lines.json`).
