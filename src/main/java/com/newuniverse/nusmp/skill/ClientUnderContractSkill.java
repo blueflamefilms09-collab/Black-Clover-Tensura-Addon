@@ -13,9 +13,9 @@ import net.minecraft.world.entity.LivingEntity;
  */
 public class ClientUnderContractSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("client_under_contract", "Client Under Contract",
-            "Unique. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal.");
+            "Extra. You signed a deal. This skill shows what you gave, what you got and how long it runs, and lets you end the deals that have a way out for you. It leaves you with your last deal.");
 
-    public ClientUnderContractSkill() { super(SkillType.UNIQUE, TEXT, false); }
+    public ClientUnderContractSkill() { super(SkillType.EXTRA, TEXT, false); }
 
     @Override public int getModes(ManasSkillInstance instance) { return 4; }
 

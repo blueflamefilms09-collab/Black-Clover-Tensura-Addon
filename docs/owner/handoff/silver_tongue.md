@@ -60,3 +60,6 @@ Voice wiring: unfair_target now plays to the maker when the book he writes is a 
 
 ## Voices as chat messages (owner's decision, no recordings)
 Every voice line now appears as a chat message ("The Lady: ...", in the player's chosen voice and language) instead of an action-bar subtitle, and a Silver Tongue / Mephisto holder also gets an `idle` or `low_health` line now and then at random (about once in 7 minutes, limited to once in 10 / 5 minutes by PactVoice). No ElevenLabs credits were spent; recordings can be added later with the same ids.
+
+## Client Under Contract is an EXTRA skill (owner, servers cap Unique skills)
+It was registered as Unique; it is now Extra (it still costs nothing, is given by signing a deal and removed with the last deal). Same id, so nothing else changes. A player who already has it keeps it.
