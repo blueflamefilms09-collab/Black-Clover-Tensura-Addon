@@ -73,6 +73,8 @@ final class SystemCast {
             case MANA_DOPPELGANGER -> doppelganger(p, sl, c);
             case SKILL_TAKER -> skillTaker(p, sl, c);
             case HIGH_SPEED_THOUGHT -> highSpeed(p, sl, c, now);
+            case HEAVENLY_EYE -> heavenlyEye(p, sl, c);
+            case SLOW_SHIELD -> slowShield(p, sl, c);
         };
         if (!did) return false;
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.cast");                                           // lane shinso-ui advancements (rule 24)
@@ -385,6 +387,41 @@ final class SystemCast {
         VfxSpawn.send(sl, VfxShape.MIRROR_PANE, at, p.getEyePosition(), 0xFFFFD98A, 30, 1.0f);
         sl.playSound(null, t.blockPosition(), SoundEvents.ENCHANTMENT_TABLE_USE, SoundSource.PLAYERS, 0.9f, 1.3f);
         p.sendSystemMessage(Component.literal("《Skill Taker SP: " + got + " taken from " + t.getName().getString() + ".》").withStyle(ChatFormatting.LIGHT_PURPLE));
+        return true;
+    }
+
+    // ---------------------------------------------------------------- shinso rework: the two casts the research file names and the code lacked
+    /** Heavenly Eye: every creature within 35 blocks (one query, at most 64) glows through walls for 10 s; the strongest of the nearest eight is read out. */
+    private static boolean heavenlyEye(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        List<LivingEntity> all = near(p, sl, p.position(), c.range, c.cap);
+        if (all.isEmpty()) { say(p, "《Nothing hostile within sight.》", ChatFormatting.GRAY); return false; }
+        for (LivingEntity t : all) t.addEffect(new MobEffectInstance(MobEffects.GLOWING, 200, 0, false, false));
+        LivingEntity best = null; double bestEp = -1.0;
+        for (int i = 0; i < Math.min(8, all.size()); i++) {
+            double ep = 0.0;
+            try { IExistence tg = TensuraStorages.getExistenceFrom(all.get(i)); if (tg != null) ep = tg.getEP(); } catch (RuntimeException | LinkageError e) { ep = 0.0; }
+            if (ep > bestEp) { bestEp = ep; best = all.get(i); }
+        }
+        Vec3 at = p.getEyePosition().add(p.getLookAngle().scale(2.0));
+        VfxSpawn.send(sl, VfxShape.MIRROR_PANE, at, p.getEyePosition(), 0xFFFFE9A8, 30, 1.2f);
+        p.sendSystemMessage(Component.literal("《Heavenly Eye》 " + all.size() + " marked" + (best == null ? "" : " | strongest: " + best.getName().getString() + " (EP " + Math.round(bestEp) + (BalanceLaw.isBoss(best) ? ", BOSS" : "") + ")")).withStyle(ChatFormatting.GOLD));
+        return true;
+    }
+
+    /** Slow Shield: for 6 s, every 5 ticks, the projectiles within 6 blocks of the wielder (not the wielder's own, at most 32 per pulse) lose 60 % of their speed. One zone per cast, one box query per pulse. */
+    private static boolean slowShield(ServerPlayer p, ServerLevel sl, SystemCastRules.Cast c) {
+        com.newuniverse.nusmp.book.SpellRuntime.zone(sl, 120, 5, age -> {
+            if (com.newuniverse.nusmp.book.SpellRuntime.gone(p, sl)) return;
+            int n = 0;
+            for (net.minecraft.world.entity.projectile.Projectile pr : sl.getEntitiesOfClass(net.minecraft.world.entity.projectile.Projectile.class, p.getBoundingBox().inflate(c.range), x -> x.getOwner() != p && !x.onGround())) {
+                if (n++ >= c.cap) break;
+                pr.setDeltaMovement(pr.getDeltaMovement().scale(0.4));
+                pr.hurtMarked = true;
+            }
+        });
+        Vec3 at = p.position().add(0, 0.2, 0);
+        VfxSpawn.send(sl, VfxShape.WATER_RING, at, at, 0xFF9FD8FF, 40, 3.0f);
+        say(p, "《Slow Shield: projectiles near you crawl for 6 s.》", ChatFormatting.AQUA);
         return true;
     }
 }

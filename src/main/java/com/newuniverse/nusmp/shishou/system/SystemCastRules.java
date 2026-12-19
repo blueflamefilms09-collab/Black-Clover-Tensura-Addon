@@ -27,7 +27,10 @@ public final class SystemCastRules {
         FORM_CHANGE("form_change", "Form Transformation", SystemRules.Node.FORM_TRANSFORMATION, 4_000, 400, 0.0, 0.0, 0),
         MANA_DOPPELGANGER("mana_doppelganger", "Doppelganger Creation", SystemRules.Node.DOPPELGANGER_MAX, 6_000, 300, 18.0, 24.0, 1),
         SKILL_TAKER("skill_taker", "Skill Taker", SystemRules.Node.SKILL_TAKER_SP, 12_000, 2_400, 0.0, 24.0, 1),
-        HIGH_SPEED_THOUGHT("high_speed_thought", "High-Speed Thought", SystemRules.Node.HIGH_SPEED_THOUGHT, 5_000, 1_200, 0.0, 0.0, 0);
+        HIGH_SPEED_THOUGHT("high_speed_thought", "High-Speed Thought", SystemRules.Node.HIGH_SPEED_THOUGHT, 5_000, 1_200, 0.0, 0.0, 0),
+        /** Shinso rework (research D.3, owner 2026-12-19): Heavenly Eye marks up to 64 creatures within 35 blocks (glowing through walls, a read-out of the strongest); Slow Shield slows every projectile near the wielder for 6 s. Appended last. */
+        HEAVENLY_EYE("heavenly_eye", "Heavenly Eye", SystemRules.Node.HEAVENSIGHT, 4_000, 600, 0.0, 35.0, 64),
+        SLOW_SHIELD("slow_shield", "Slow Shield", SystemRules.Node.SPACE_TIME, 6_000, 900, 0.0, 6.0, 32);
 
         public final String id, english;
         public final SystemRules.Node node;

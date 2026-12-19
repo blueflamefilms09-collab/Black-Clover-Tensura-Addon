@@ -12,7 +12,7 @@ public final class SystemFxRules {
     public static final int MAX_LIVE = 24, MAX_QUADS = 20, RANGE = 48, MAX_LIFE = 60;
 
     /** The shapes, one per cast (a test keeps them one-to-one). Append only. */
-    public enum Shape { RING_BURST, CONVERGE, SLIT, BLADE, LANCE, SHELL, RIPPLE, FLASH_LINE, SCAN, ORBITS, BLADES_SPIN, GHOSTS, MOTE_SPIRAL, STREAKS }
+    public enum Shape { RING_BURST, CONVERGE, SLIT, BLADE, LANCE, SHELL, RIPPLE, FLASH_LINE, SCAN, ORBITS, BLADES_SPIN, GHOSTS, MOTE_SPIRAL, STREAKS, EYE, DOME }
 
     public record Style(Shape shape, int colourA, int colourB, int life, float size) {}
 
@@ -33,6 +33,8 @@ public final class SystemFxRules {
         put(SystemCastRules.Cast.MANA_DOPPELGANGER, Shape.GHOSTS, 0xB6F2FF, 0xFFFFFF, 28, 3f);
         put(SystemCastRules.Cast.SKILL_TAKER, Shape.MOTE_SPIRAL, 0xFFD98A, 0xC9A6FF, 36, 6f);
         put(SystemCastRules.Cast.HIGH_SPEED_THOUGHT, Shape.STREAKS, 0xB6F2FF, 0x7FA8FF, 24, 8f);
+        put(SystemCastRules.Cast.HEAVENLY_EYE, Shape.EYE, 0xFFE9A8, 0x7FE9FF, 36, 6f);
+        put(SystemCastRules.Cast.SLOW_SHIELD, Shape.DOME, 0x9FD8FF, 0xFFFFFF, 50, 6f);
     }
 
     private static void put(SystemCastRules.Cast c, Shape s, int a, int b, int life, float size) { STYLES[c.ordinal()] = new Style(s, a, b, Math.min(MAX_LIFE, life), size); }

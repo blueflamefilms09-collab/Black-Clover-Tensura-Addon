@@ -234,6 +234,27 @@ public final class SystemFxClient {
                 float sw = (float) Math.sin(age * 0.5f) * 3f;
                 line(ox + dx * 5 + rx * sw, oy - 1.5, oz + dz * 5 + rz * sw, ox + dx * 5 + rx * sw, oy + 2.5, oz + dz * 5 + rz * sw, 0.14f, STREAK, B, a);
             }
+            case EYE -> {                                                                                 // Heavenly Eye: an eye of light opens in front of the wielder, rays run out from its pupil
+                float d = 2.5f * size / 3f;
+                float open = ease(Math.min(1f, p * 2f));
+                bb(ox + dx * d, oy + dy * d, oz + dz * d, (1.0f + 1.4f * open) * size / 3f, (0.35f + 0.6f * open) * size / 3f, 0f, RING, A, a);
+                bb(ox + dx * d, oy + dy * d, oz + dz * d, 0.35f * size / 3f, 0.35f * size / 3f, 0f, DOT, B, a);
+                for (int k = 0; k < 8; k++) {
+                    double ang = k * Math.PI / 4 + age * 0.04;
+                    double rr = size * open;
+                    line(ox + dx * d, oy + dy * d, oz + dz * d, ox + dx * d + rx * Math.cos(ang) * rr, oy + dy * d + Math.sin(ang) * rr, oz + dz * d + rz * Math.cos(ang) * rr, 0.08f, STREAK, B, a * 0.7f);
+                }
+            }
+            case DOME -> {                                                                                // Slow Shield: rings settle slowly round him and slow streaks hang in the air
+                for (int k = 0; k < 3; k++) {
+                    float rr = size * (1f - 0.25f * k) * (0.7f + 0.3f * (float) Math.sin(age * 0.08f + k));
+                    bb(ox, oy - 0.8f + 0.7f * k, oz, rr, rr, (float) (Math.PI / 4), RING, k == 1 ? B : A, a * 0.8f);
+                }
+                for (int k = 0; k < 6; k++) {
+                    double ang = k * Math.PI / 3 + age * 0.03;
+                    line(ox + Math.cos(ang) * size * 0.8, oy + 2.2, oz + Math.sin(ang) * size * 0.8, ox + Math.cos(ang) * size * 0.8, oy - 0.8, oz + Math.sin(ang) * size * 0.8, 0.05f, STREAK, B, a * 0.6f);
+                }
+            }
             case ORBITS -> {                                                                              // Parallel Thought: two rings of motes circle him, one tilted against the other
                 for (int k = 0; k < 2; k++) for (int i = 0; i < 6; i++) {
                     double ang = i * Math.PI / 3 + age * (k == 0 ? 0.2 : -0.17);

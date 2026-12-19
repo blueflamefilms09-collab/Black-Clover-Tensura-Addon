@@ -134,3 +134,9 @@ New slim 64x64 skin (`textures/entity/system_lady/skin_v2.png`, from `shinso_ui_
 ## Armour set look (owner, 2026-12-19)
 - `client/shishou/ShishouArmourLayer.java` (added to every player skin in `SystemClient`): while the wielder holds Shishou in the Armour form (the form is on the held stack, so every client that sees it sees the set) a full set is drawn - helm, plate, arms, greaves - from `textures/entity/shishou_armour/layer_1|2.png` (silver plate, gold trim and shoulder crescents, cyan cracks) plus an additive cyan crack pass (`_glow`). Textures from `tools/shishou/gen_shishou_armour.py` = a Python painter, NOT an art app. Setting: `shishouRealForms`.
 - **Not built:** the cat-ear shapes on the helm (needs extra geometry), a Blender/Blockbench-made armour, a visible Armour look when the sword is not held. Not seen in a game. Cost: two humanoid armour model renders + one glow pass per wearer in view, nothing for anyone else.
+
+## Missing abilities built (audit: NOT BUILT)
+- **Heavenly Eye** (cast `heavenly_eye`, node Heavensight, 4,000 Authority, rest 30 s): marks up to 64 hostiles within 35 blocks (Glowing 10 s, seen through walls) and reads out the strongest of the nearest 8 (EP, boss flag). One box query, 64 effect applications, 8 EP reads. Own effect shape EYE.
+- **Slow Shield** (cast `slow_shield`, node Space-Time, 6,000 Authority, rest 45 s): 6 s zone; every 5 ticks the projectiles within 6 blocks (not the wielder's own, at most 32) lose 60 % of their speed. One zone per cast, one box query per pulse. Own effect shape DOME.
+- Appended to the cast list (ids kept stable); admin `/multiverse shishou system cast heavenly_eye|slow_shield`.
+- Still NOT built: Potential Release multi-cast x2, Convergence as a real multi-cast, Quick Zone time-slow (still potion effects), Tensura-skill backing for Barrier / Magic Sense / Stealth.
