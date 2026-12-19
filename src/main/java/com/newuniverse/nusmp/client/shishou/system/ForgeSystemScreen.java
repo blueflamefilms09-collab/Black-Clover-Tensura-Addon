@@ -92,16 +92,19 @@ public class ForgeSystemScreen extends SystemScreen {
         g.drawString(font, s, x, sy(py) - 4, color, false);
     }
 
+    /** A label never gets cut off now (owner: "needs the system lady" was clipped): too wide for its box, it shrinks to fit (down to 55 %), and only then is it trimmed. */
     private void centred(GuiGraphics g, String t, double cx, double cy, int color, int maxPanelW) {
-        String s = font.plainSubstrByWidth(t, Math.max(8, (int) (maxPanelW * K)));
-        g.drawString(font, s, sx(cx) - font.width(s) / 2, sy(cy) - 4, color, false);
+        small(g, t, cx, cy, color, 1f, maxPanelW);
     }
 
     private void small(GuiGraphics g, String t, double cx, double cy, int color, float scale, int maxPanelW) {
         g.pose().pushPose();
         g.pose().translate(sx(cx), sy(cy), 0);
-        g.pose().scale(scale, scale, 1f);
-        String s = font.plainSubstrByWidth(t, (int) (maxPanelW * K / scale));
+        float fit = scale;
+        int limit = Math.max(8, (int) (maxPanelW * K)), full = font.width(t);
+        if (full * fit > limit) fit = Math.max(0.55f * scale, limit / (float) full);          // shrink to fit instead of cutting the end off
+        g.pose().scale(fit, fit, 1f);
+        String s = font.plainSubstrByWidth(t, (int) (limit / fit));
         g.drawString(font, s, -font.width(s) / 2, -4, color, false);
         g.pose().popPose();
     }
@@ -580,13 +583,13 @@ public class ForgeSystemScreen extends SystemScreen {
             small(g, tag(n), px + 38, py + 27, hot ? GOLD : WHITE, 1f, 70);
             small(g, "+" + SystemRules.scrapValue(n), px + 38, py + 47, CYAN, 1f, 70);
         }
-        centred(g, "Consolidation", 384, 190, GOLD, 170);
+        centred(g, "Consolidation", 384, 190, GOLD, 190);
         if (v.stage() >= SystemState.STAGE_LADY) {
-            small(g, "She lists skills you", 384, 218, GREY, 1f, 270);
-            small(g, "have fully mastered,", 384, 238, GREY, 1f, 270);
-            small(g, "you pick which to scrap.", 384, 258, GREY, 1f, 270);
-        } else small(g, "Needs the System Lady.", 384, 232, GREY, 1f, 270);
-        centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 270);
+            small(g, "She lists skills you", 384, 218, GREY, 1f, 190);
+            small(g, "have fully mastered,", 384, 238, GREY, 1f, 190);
+            small(g, "you pick which to scrap.", 384, 258, GREY, 1f, 190);
+        } else { small(g, "Needs the", 384, 224, GREY, 1f, 190); small(g, "System Lady.", 384, 244, GREY, 1f, 190); }
+        centred(g, v.stage() >= SystemState.STAGE_LADY ? "Ask her to look" : "Locked", 384.5, 386, v.stage() >= SystemState.STAGE_LADY ? WHITE : GREY, 190);
     }
 
     private void library(GuiGraphics g, int mx, int my) {

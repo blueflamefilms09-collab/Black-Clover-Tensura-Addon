@@ -105,3 +105,7 @@ NOT DONE in 1b: Convergence multi-cast, Quick Zone time-slow, Slow Shield, Heave
 - Config key renamed `startLevel` -> `freshStartLevel` (default 1, a floor only if raised). The old key had 10 written into existing config files, so a new key is used; the old one is ignored.
 - Tier 1 skills (unlock level 1) work from level 1; Multilayer Barrier (unlock level 10) is now earned by level, not by the start floor.
 - Tests updated: ShishouProgressionTest, ShishouUpdate21Test.
+
+## Merge screen clipping + Library shelf redesign (owner via MAIN, 2026-12-19)
+- **Merge screen:** labels no longer cut off: `ForgeSystemScreen.small()`/`centred()` now shrink a too-wide label to fit (down to 55 %) before trimming; "Needs the System Lady." is two lines in a 190-unit box; every other Merge label uses the same box. Applies to every label of the screen (they all go through those two helpers). Not seen on a screen.
+- **Library:** mock-up first (rule 26): `docs/owner/handoff/shinso_library_mockup/library_shelf_mockup.png` (tool `tools/shishou/mock_library.py`). Plan after the owner says yes: 8 rows of 4 books (32 books, 64 study skills = the 64 bits of the saved mask), rows Combat / Defence / Magic / Skills / Authority / Evolution / Forms / Spirit; the existing 8 books and ids stay (placed by a layout table), 24 new books appended; study unlock rules unchanged. NOT wired yet.
