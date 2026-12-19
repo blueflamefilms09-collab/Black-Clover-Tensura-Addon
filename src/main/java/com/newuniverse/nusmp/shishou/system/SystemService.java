@@ -284,6 +284,7 @@ public final class SystemService {
         say(p, "《Authority transferred. I will act for you.》", ChatFormatting.WHITE);
         LadyTalk.say(p, LadyTalk.Cat.TAKEOVER_START, now);
         SystemLadyVoice.say(p, "authority_active", 100L);
+        sendHud(p);                                                                                                // the takeover banner starts at once
         sendView(p, false, 0);
     }
 

@@ -185,6 +185,7 @@ public final class GuiMoveRegistry {
         fixed("client/attune/MeditationScreen.java", "the meditation window: a modal choice of powers with two buttons that opens centred while the player sits still; it is closed in seconds, so there is nothing to move");
         fixed("client/hub/MultiverseHubScreen.java", "the Multiverse Hub: a full-window stage that scales itself to the window (HubLayout), so there is nothing to move");
         fixed("client/heroweapon/WeaponTrackerScreen.java", "the Weapon Tracker window: a modal list that opens centred and is scaled by the GUI Size framework; it is closed once the player has looked, so there is nothing to move");
+        fixed("client/shishou/system/SystemTakeover.java", "the System Lady takeover banner: a full-width designed panel across the top of the screen while her Authority acts (a few seconds); nothing to move or size");
         // GUI Size entries that GUI Move leaves alone (by id)
         fixed("gui_scale:weapon_tracker", "a modal list that opens centred: nothing to move");
         fixed("gui_scale:multiverse_status", "a full-window status book: nothing to move");
