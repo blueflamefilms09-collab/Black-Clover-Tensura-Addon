@@ -84,3 +84,6 @@
 ^top/theillusivec4/curios/.*$
 ^dev/ftb/.*$
 ^net/bettercombat/.*$
+
+# ---- Tensura: storages and menus (Silver Tongue storage like the Predator)
+^io/github/manasmods/tensura/.*([Ss]tomach|[Ss]torage|[Pp]redator|[Ss]patial|Menu|[Ii]nventory)[A-Za-z0-9_$]*$
