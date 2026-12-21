@@ -111,10 +111,38 @@ public final class DungeonBuilder {
                 j.level.setBlock(at.below(), Blocks.SOUL_LANTERN.defaultBlockState().setValue(net.minecraft.world.level.block.LanternBlock.HANGING, true), 2);
             }
         }
+        layTraps(j);
         if (j.floor == 10) {
             int[] f = DungeonPlan.centre(10, "furnace"), m = DungeonPlan.centre(10, "memory_cell");
             if (f != null) j.level.setBlock(j.origin.offset(f[0], 0, f[1]), Blocks.BLAST_FURNACE.defaultBlockState(), 2);       // the Grudge Furnace (its cores come later)
             if (m != null) j.level.setBlock(j.origin.offset(m[0], 0, m[1]), Blocks.RESPAWN_ANCHOR.defaultBlockState(), 2);       // the Memory Cell's anchor
+        }
+    }
+
+    /** The pack's traps, laid at the floor's slab level: falling floor (3, gallery), poison mist (5, gallery), chain bridge over water (7, gallery), teleport trap (10, corridor). */
+    private static void layTraps(Job j) {
+        String room = j.floor == 10 ? "trap_corridor" : "gallery";
+        int[] c = DungeonPlan.centre(j.floor, room);
+        if (c == null) return;
+        BlockPos at = j.origin.offset(c[0], -1, c[1]);
+        switch (j.floor) {
+            case 3 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.FALLING);
+            case 5 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.POISON);
+            case 10 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.TELEPORT);
+            case 7 -> {                                                                                   // a water pit across the gallery with a three-wide mud-brick bridge and chain posts
+                int hw = 8;
+                for (int x = -hw; x <= hw; x++) for (int z = -3; z <= 3; z++) {
+                    BlockPos p = at.offset(x, 0, z);
+                    for (int d = 0; d <= 3; d++) j.level.setBlock(p.below(d), d == 3 ? Blocks.MUD_BRICKS.defaultBlockState() : Blocks.WATER.defaultBlockState(), 2);
+                    if (Math.abs(z) <= 1) j.level.setBlock(p, Blocks.MUD_BRICK_SLAB.defaultBlockState(), 2);
+                }
+                for (int x = -hw; x <= hw; x += 4) for (int s = -1; s <= 1; s += 2) {
+                    BlockPos post = at.offset(x, 1, 2 * s);
+                    j.level.setBlock(post, Blocks.CHAIN.defaultBlockState(), 2);
+                    j.level.setBlock(post.above(), Blocks.CHAIN.defaultBlockState(), 2);
+                }
+            }
+            default -> { }
         }
     }
 

@@ -37,6 +37,10 @@ public final class NamelessCommand {
                             String no = DungeonBuilder.startAll(ctx.getSource().getLevel(), net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()));
                             return no != null ? fail(ctx, no) : ok(ctx, "Building all ten floors downward from here (floor 1 at your feet), joined by ladders. This takes about a minute and carves " + (DungeonPlan.floorY(1) - DungeonPlan.floorY(10)) + " blocks below you.");
                         }))
+                        .then(Commands.literal("trap")
+                                .then(Commands.literal("falling").executes(ctx -> trap(ctx, DungeonTraps.Kind.FALLING)))
+                                .then(Commands.literal("poison").executes(ctx -> trap(ctx, DungeonTraps.Kind.POISON)))
+                                .then(Commands.literal("teleport").executes(ctx -> trap(ctx, DungeonTraps.Kind.TELEPORT))))
                         .then(Commands.literal("populate").then(Commands.argument("floor", com.mojang.brigadier.arguments.IntegerArgumentType.integer(1, 10)).executes(ctx -> populate(ctx, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(ctx, "floor")))))
                         .then(Commands.literal("status").executes(ctx -> ok(ctx, DungeonBuilder.pending() + " floor(s) waiting to be built."))))
                 .then(Commands.literal("floor")
@@ -93,6 +97,13 @@ public final class NamelessCommand {
         if (who == null) return fail(ctx, "Floor " + floor + " has no occupant registered.");
         ArcSpawner.Result r = ArcSpawner.summon(ctx.getSource().getLevel(), who, ctx.getSource().getPosition(), ctx.getSource().getRotation().y, List.of(), true);
         return r.outcome() == ArcSpawner.Outcome.SPAWNED ? ok(ctx, who.name() + " stands on floor " + floor + ".") : fail(ctx, who.name() + " could not be summoned (" + r.outcome() + ").");
+    }
+
+    /** Admin: lays a 3x3 test tile of a trap under the admin's feet (the falling floor also gets its pit). */
+    private static int trap(CommandContext<CommandSourceStack> ctx, DungeonTraps.Kind kind) {
+        net.minecraft.core.BlockPos at = net.minecraft.core.BlockPos.containing(ctx.getSource().getPosition()).below();
+        DungeonTraps.lay(ctx.getSource().getLevel(), at.offset(4, 0, 0), kind);
+        return ok(ctx, "A " + kind.name().toLowerCase() + " trap tile lies 4 blocks east of you (step on it in survival).");
     }
 
     private static int status(CommandContext<CommandSourceStack> ctx) {
