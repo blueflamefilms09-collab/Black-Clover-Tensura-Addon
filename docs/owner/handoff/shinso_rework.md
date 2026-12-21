@@ -149,7 +149,7 @@ New slim 64x64 skin (`textures/entity/system_lady/skin_v2.png`, from `shinso_ui_
 
 ## Faint effects fixed (owner via MAIN, 2026-12-21) - seen in the real game with ClientShot
 Before pictures: `docs/previews/ingame/system_shinso_fx_*.jpg` of sha 51a9ea43; after pictures come from the next `[clientshot]` run (same names).
-- **Finishing Flash:** the cut is a thick white line with a bright core and a gold edge, longer-lived (24 ticks, was 10), a flare at both ends and six along it, plus a server-side thick lance. The rift disc where he lands was REMOVED (owner): the line is the effect.
+- **Finishing Flash:** the cut is a thick white line with a bright core and a gold edge, longer-lived (24 ticks, was 10), a flare at both ends and six along it. The server-side lance (a tall pillar of light) and the rift disc where he lands was REMOVED (owner): the line is the effect.
 - **Quick Zone:** the blocky grey ring (the server's wind-ring shape) is replaced by a clean magic circle `#9FB3C8`; the client ripples are now grey-blue (`#9FB3C8` / `#DDE8F5`); the screen drain is stronger (55 % wash + vignette).
 - **Convergence:** the flame trails are now spiralling fire spears, size 1.9 (was 1.0), 28 ticks; still 5 trails + circle + sword copies = 7 packets.
 - **Heavenly Eye screen look:** a 62 % grey wash, 70 % top and bottom vignette, sketch hatching every 14 px, twelve thick white trails. Real desaturation was NOT done (needs a post shader); this stays an approximation.

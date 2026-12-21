@@ -221,7 +221,6 @@ final class SystemCast {
             Vec3 shift = look.scale(d).multiply(1, 0, 1);
             if (sl.noCollision(p.getBoundingBox().move(shift)) && sl.getWorldBorder().isWithinBounds(p.getBoundingBox().move(shift))) { p.teleportTo(p.getX() + shift.x, p.getY(), p.getZ() + shift.z); break; }
         }
-        VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, from, p.position().add(0, 1, 0), 0xFFFFFFFF, 20, 2.8f);   // one thick white line
         sl.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 0.6f);
         return true;
     }
