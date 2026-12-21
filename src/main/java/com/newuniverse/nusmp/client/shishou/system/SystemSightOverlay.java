@@ -26,6 +26,9 @@ public final class SystemSightOverlay {
         else if (cast == SystemCastRules.Cast.QUICK_ZONE.ordinal()) { kind = 2; since = now; until = now + 4_000L; }
     }
 
+    /** Ends the screen look at once (the screenshot scene clears it between casts). */
+    public static void clear() { kind = 0; }
+
     public static void render(GuiGraphics g, DeltaTracker delta) { SafeCast.client("shishou.system_sight", () -> draw(g)); }
 
     private static int argb(int rgb, float a) { return (Math.max(0, Math.min(255, (int) (a * 255))) << 24) | (rgb & 0xFFFFFF); }
