@@ -8,10 +8,9 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 class DungeonTrapsTest {
-    @Test void markersAreDistinctWaxedCopperAndRoundTrip() {
+    @Test void markersAreDistinctAndRoundTrip() {
         Set<String> seen = new HashSet<>();
         for (DungeonTraps.Kind k : DungeonTraps.Kind.values()) {
-            assertTrue(k.block().startsWith("minecraft:waxed_"), k.name());
             assertTrue(seen.add(k.block()), "two traps share a marker");
             assertEquals(k, DungeonTraps.kindOf(k.block()));
         }
@@ -33,5 +32,14 @@ class DungeonTrapsTest {
         assertTrue(DungeonTraps.mayQueue(0, false));
         assertFalse(DungeonTraps.mayQueue(0, true));
         assertFalse(DungeonTraps.mayQueue(DungeonTraps.MAX_PENDING, false));
+    }
+
+    @Test void wavesAreBoundedAndTheirRoomsExist() {
+        int total = 0;
+        for (int w = 0; w < DungeonTraps.WAVE_COUNT; w++) total += DungeonTraps.waveSize(w);
+        assertEquals(15, total);
+        assertTrue(DungeonTraps.WAVE_REST > DungeonTraps.WAVE_COUNT * DungeonTraps.WAVE_GAP, "a room rests longer than its waves last");
+        assertNotNull(DungeonPlan.centre(1, "monster_hall"));
+        for (int f = 1; f <= 10; f++) if (DungeonPlan.safeRoom(f) != null) assertNotNull(DungeonPlan.centre(f, DungeonPlan.safeRoom(f)), "floor " + f);
     }
 }

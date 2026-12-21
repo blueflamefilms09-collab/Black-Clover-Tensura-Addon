@@ -102,10 +102,15 @@ At the start of the fight every player within 60 blocks gets the title card NAME
 Same footprint and fight rules, now: six tall broken watch-towers on the rim (gold bands, a rune block, a soul lantern on top), a jagged crown of bone blocks on the rim wall, eight rune spokes from the dais, a ring of glowing crying obsidian round the dais, patches of soul soil and sculk on the ground, twelve bone spikes in a ring, and scattered graves (a low wall, often with a skeleton skull on it). Low-end friendly: only static blocks, no entities, no animated blocks, a handful of light sources (the crying obsidian ring and the lanterns), about 14,000 blocks built once per site, no per-tick work. An arena already built in a world is repaired to the new look the next time someone enters it (arena build version 2; the other arenas only get missing blocks laid back, which is nothing).
 
 ## Traps (added)
-Each trap is shown by a marker block (waxed copper tiles: they never generate in vanilla), so nothing is saved and nothing scans the world; a player standing on a marker triggers it (one block lookup per player every 10 ticks).
+Each trap is shown by a marker block and only tiles the builder (or the admin command) laid and saved with the world can trigger, so vanilla copper in trial chambers does nothing; a player standing on a marker triggers it (one block lookup per player every 10 ticks).
 - **Floor 3, falling floor** (weathered copper tiles in the gallery): a gravel scrape, 0.7 s later the 3x3 patch drops into a 5-block pit (a few hearts of fall damage, never lethal at full health).
 - **Floor 5, poison mist** (oxidized copper tiles): poison and slowness while you stand on them.
 - **Floor 7, chain bridge**: the gallery becomes a water pit with a three-wide mud-brick-slab bridge and chain posts (blocks only; no swinging yet).
 - **Floor 10, teleport trap** (exposed copper plate in the corridor): throws you into Nameless's hall (80-tick cooldown per player).
 Built automatically with the floor (`dungeon build` / `build_all`). Admin test tiles: `/multiverse nameless_boss dungeon trap falling|poison|teleport` lays one 4 blocks east of you.
-Not done: the floor 1 magic-circle waves, swinging blades, and arrow traps.
+Not done: swinging blades and arrow traps. Tiles laid by the earlier build (a85c521ae) are not saved and are inert until the floor is rebuilt.
+
+## Safe rooms and the monster room (added)
+- **Safe circle** (copper block tiles under the skull lantern, floors 2, 4, 6, 8, 9): while you stand on it, undead lose you as a target and cannot pick you up. Bosses are not turned away.
+- **Floor 1 monster room** (chiseled deepslate circle): stepping on it raises three waves (4, 5, 6 zombies and skeletons, 10 s apart); the room then rests 5 minutes. At most 4 rooms at once on a server.
+- Admin: `/multiverse nameless_boss dungeon trap safe|waves`.

@@ -121,11 +121,15 @@ public final class DungeonBuilder {
 
     /** The pack's traps, laid at the floor's slab level: falling floor (3, gallery), poison mist (5, gallery), chain bridge over water (7, gallery), teleport trap (10, corridor). */
     private static void layTraps(Job j) {
-        String room = j.floor == 10 ? "trap_corridor" : "gallery";
+        String safe = DungeonPlan.safeRoom(j.floor);
+        int[] sr = safe == null ? null : DungeonPlan.centre(j.floor, safe);
+        if (sr != null) DungeonTraps.lay(j.level, j.origin.offset(sr[0], -1, sr[1]), DungeonTraps.Kind.SAFE);
+        String room = j.floor == 10 ? "trap_corridor" : j.floor == 1 ? "monster_hall" : "gallery";
         int[] c = DungeonPlan.centre(j.floor, room);
         if (c == null) return;
         BlockPos at = j.origin.offset(c[0], -1, c[1]);
         switch (j.floor) {
+            case 1 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.WAVES);
             case 3 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.FALLING);
             case 5 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.POISON);
             case 10 -> DungeonTraps.lay(j.level, at, DungeonTraps.Kind.TELEPORT);

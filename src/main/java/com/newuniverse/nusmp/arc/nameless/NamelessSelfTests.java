@@ -417,7 +417,10 @@ public final class NamelessSelfTests {
         }
         int[] c = DungeonPlan.centre(10, "trap_corridor"), h = DungeonPlan.centre(10, "hall");
         if (c == null || h == null || c[0] + DungeonTraps.TELEPORT_OFFSET[0] != h[0] || c[1] + DungeonTraps.TELEPORT_OFFSET[2] != h[1]) bad.add("the teleport offset does not lead from the corridor to the hall");
-        return result(bad, "the three trap markers exist and the teleport trap leads into the hall");
+        DungeonTraps.Spots spots = new DungeonTraps.Spots();
+        spots.tiles.put(42L, DungeonTraps.Kind.SAFE);
+        if (DungeonTraps.Spots.load(spots.save(new net.minecraft.nbt.CompoundTag(), server.registryAccess()), server.registryAccess()).tiles.get(42L) != DungeonTraps.Kind.SAFE) bad.add("a saved trap tile does not load back");
+        return result(bad, "the trap markers exist, saved tiles load back and the teleport trap leads into the hall");
     }
 
     private static SelfTests.Result ogre(MinecraftServer server) {
