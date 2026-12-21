@@ -361,7 +361,7 @@ public final class ClientShot {
                 boolean flash = "finishing_flash".equals(SHINSO_FX[fxI]);
                 stage = flash ? 80 : 44;                                                                          // the flash gets its own view turn (stage 80); stage 48 was never reached
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-                wait = flash ? 4 : 16;                                          // the flash is short and the wielder dashes away from it: shoot it at once
+                wait = flash ? 4 : "dimension_sword".equals(SHINSO_FX[fxI]) ? 6 : 16;                                          // the flash is short and the wielder dashes away from it: shoot it at once
             }
             case 48 -> { mc.player.connection.sendCommand("tp @s ~ ~ ~ 80 0"); stage = 44; wait = 9; }                    // the line runs ahead of him: turn the view 80 degrees so the line is seen from the side
             case 80 -> {                                                                                       // Finishing Flash: turn the local player 90 degrees client-side, the cut then lies across the view

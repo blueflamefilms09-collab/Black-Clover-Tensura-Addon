@@ -204,7 +204,7 @@ public final class SystemFxClient {
                 float launch = ease(Math.max(0f, Math.min(1f, (p - 0.3f) * 1.8f))), sa = a * (p > 0.8f ? (1f - p) * 5f : 1f);
                 for (int i = 0; i < 4; i++) {
                     double sp = i - 1.5, fan = sp * 0.07;
-                    double bx = ox + dx * 1.8 + rx * sp * 0.85, by = oy + 0.3 - Math.abs(sp) * 0.18, bz = oz + dz * 1.8 + rz * sp * 0.85;
+                    double bx = ox + dx * 0.6 + rx * sp * 1.7, by = oy + 0.6 - Math.abs(sp) * 0.18, bz = oz + dz * 0.6 + rz * sp * 1.7;
                     double ddx = dx + rx * fan, ddy = dy, ddz = dz + rz * fan, dl = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
                     ddx /= dl; ddy /= dl; ddz /= dl;
                     double th = launch * (size - 2.0), gx = bx + ddx * th, gy = by + ddy * th, gz = bz + ddz * th;       // the guard
