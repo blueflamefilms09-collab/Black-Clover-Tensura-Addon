@@ -57,7 +57,7 @@ public final class PactClient {
         switch (t.getString("op")) {
             case "open" -> {
                 int page = t.getInt("page");
-                if (page == 3) { ask("storage"); return; }
+                if (page == 3) { mc.setScreen(new PactVaultScreen(t.getBoolean("ult"))); return; }
                 mc.setScreen(new PactScreen(PactScreen.HOME, t.getBoolean("ult"), t.getBoolean("maker"), t.getInt("voice"), t.getInt("lang"), t.getInt("vol"), t.getBoolean("off")));
             }
             case "desk" -> desk = t;

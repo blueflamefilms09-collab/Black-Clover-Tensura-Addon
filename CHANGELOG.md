@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.5.0: Silver Tongue Vault of Contracts
+
+- **REPLACED (Silver Tongue lane 041528be1):** the Storage button (opened nothing in game) is now the Vault of Contracts: turn a vault wheel (drag or A/D, ticking + door clunk), then one small vault per contract, 4 per screen, with deal name, other player and state; click reads the contract. New client file `PactVaultScreen`, GuiMoveRegistry entry.
+- **KEPT:** old item storage and everything in it, now behind `/pact oldstorage` (op). Mephisto's Vault power unchanged.
+- **COST:** no new packet or server logic; uses the contract list the server already sends (max 60); client a few hundred fills per frame.
+- **NOT DONE:** not seen in a game; no mock-up shown to the owner first (rule 26).
+
 ## 7.4.1: Grimoire Power page open from the start
 
 - **CHANGED (Summoner lane 687c70e7):** the Power page (stat buffs and blessings) is open from the start (`POWER_AT` = 0). Fuse (10%) and Army (20%) still open by mastery; God only for the Ultimate.

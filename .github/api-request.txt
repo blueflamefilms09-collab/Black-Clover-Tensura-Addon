@@ -96,3 +96,6 @@ code:^io/github/manasmods/tensura/ability/skill/unique/PredatorSkill$
 # (bytecode request re-run: a class already dumped as API is dumped as code too)
 code:^io/github/manasmods/tensura/menu/SpatialStorageMenu$
 code:^io/github/manasmods/tensura/client/screen/SpatialStorageScreen$
+# ---- why does the Storage button open nothing: the client side of Tensura's open-storage packet
+code:^io/github/manasmods/tensura/network/s2c/ClientAccess$
+code:^io/github/manasmods/tensura/network/s2c/OpenSpatialStorageMenuPayload$
