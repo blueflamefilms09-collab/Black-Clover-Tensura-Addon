@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.0.0: Silver Tongue lane, Shinso effects made visible (version rolled over from 6.99)
+
+- **NEW (Silver Tongue lane 212992f1):** crisp original-composition icons for Silver Tongue / Mephisto / Client Under Contract, deal storage rebuilt on Tensura's Predator spatial storage (old chest kept as fallback, old goods migrate), scroll/book clip fix (the right half of the page was cut off), `[clientshot][shot-pact]` scene, a bytecode option in the API-dump workflow.
+- **FIXED (Shinso lane b06b7724 + 62130415, seen in the real game by the lane):** Convergence (big fire spears, red circle, sword copies), Heavenly Eye (62% grey wash, vignette, sketch hatching, white trails; still a wash, not shader desaturation), Quick Zone (clean blue-grey drain circle, no blocky ring), cat ears now short pointed triangles; Finishing Flash line re-shot after the lane fixed its scene (not yet judged).
+- **KEPT:** everything from 6.99.0. **COST:** Shinso screen look ~55 fills/frame for 10 s, wielder only; Flash 11 of 20 quads; Convergence 7 shapes per cast (12 s rest); nothing new on the server.
+- **NOT DONE:** new storage screen, recorded voices, guide book and the clip fix not seen in a game; Potential Release multi-cast, per-form Better Combat/engravings, true ego control; party Unique/Ultimate icons; creature sounds.
+
 ## 6.99.0: crystal drops, Last Prayer revive
 
 - **NEW (Summoner lane, pushed straight onto this branch by the lane at the owner's request):** Summoning Crystals drop from bosses and dungeon loot (a `LootTableLoadEvent` pool, no loot table files changed); Last Prayer is now a real revive for fallen allies (returning when they respawn); creature turnaround sheets for 48 creatures as study files in `docs/owner/card_art` (not in the jar).
