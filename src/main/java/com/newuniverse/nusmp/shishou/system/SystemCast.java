@@ -58,6 +58,7 @@ final class SystemCast {
         if (now < rest[c.ordinal()]) { if (!free) say(p, "《" + c.english + " is resting (" + SystemRules.seconds(rest[c.ordinal()] - now) + " s).》", ChatFormatting.GRAY); return false; }
         long price = SystemLibraryRules.discounted(c.cost, s.libLearned(), s.libXp());                                    // lane shinso-ui: the Library's Honed Return etc.
         if (!free && (s.authorityLocked(now) || s.authorityValue(now) < price)) { say(p, "《Not enough Authority for " + c.english + " (" + s.authorityValue(now) + " / " + price + ").》", ChatFormatting.GRAY); return false; }
+        Vec3 fxFrom = p.position().add(0, 1.0, 0), fxLook = p.getLookAngle();                                       // the cast's own effect starts where the wielder STOOD (a dash or a jump moves him before the packet is sent)
         boolean did = switch (c) {
             case INFERNO_BURST -> burst(p, sl, c);
             case CONVERGENCE -> convergence(p, sl, c);
@@ -78,7 +79,7 @@ final class SystemCast {
         };
         if (!did) return false;
         com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "shinso.cast");                                           // lane shinso-ui advancements (rule 24)
-        SystemNet.sendFx(sl, c.ordinal(), p.position().add(0, 1.0, 0), p.getLookAngle());                          // lane shinso-ui: the cast's own effect (one small packet to players near)
+        SystemNet.sendFx(sl, c.ordinal(), fxFrom, fxLook);                          // lane shinso-ui: the cast's own effect (one small packet to players near)
         if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
         rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned(), s.libXp())) / (free ? 3 : 1);
