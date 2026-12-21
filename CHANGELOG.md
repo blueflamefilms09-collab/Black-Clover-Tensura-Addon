@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.5.3: Shinso Finishing Flash seen, Dimension Sword blades, Takeover pill
+
+- **FIXED / CHANGED (Shinso lane 3037e46d):** Finishing Flash confirmed in the lane's screenshot as a horizontal cut (the earlier pictures were bad because the screenshot camera never turned; new stage 80 turns it). Dimension Sword draws 4 custom spectral blades in the Shinso make (silver blade, gold guard, cyan gem; 18 quads; they hang point-down and tip forward only while launching). The Takeover bar is a small pill (<=214x28).
+- **COST:** client only; 4 small blades per cast, 18 quads each cast, no new packets.
+- **NOT DONE / caveats:** the blades' final pose (3037e46d) was not yet seen in a picture when merged; the red/green marker dots are not distinguishable; no mock-up shown to the owner first (rules 7, 26); not played in a game.
+
 ## 7.5.2: Shinso Finishing Flash direction fix
 
 - **FIXED (Shinso lane b93335886):** effect packets now start where the wielder stood before the cast; the Finishing Flash line was drawn end-on from the landing spot (that is why it looked like a vertical beam). Includes the lane's debug log and start/end markers for the screenshot run, and new in-game screenshots (docs only).

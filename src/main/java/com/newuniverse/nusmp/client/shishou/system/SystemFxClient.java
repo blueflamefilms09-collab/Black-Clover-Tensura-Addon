@@ -96,6 +96,7 @@ public final class SystemFxClient {
             Live l = LIVE[i];
             if (l == null || l.st == null) continue;
             float age = now - l.born + partial;
+            if (DEBUG && l.cast == SystemCastRules.Cast.FINISHING_FLASH.ordinal() && now - l.born < 120) age = Math.min(age, 4f);   // screenshot run only: hold the cut at its bright start while the view turns
             if (age >= l.st.life()) { l.st = null; continue; }
             double ddx = l.x - camX, ddy = l.y - camY, ddz = l.z - camZ;
             if (ddx * ddx + ddy * ddy + ddz * ddz > (double) SystemFxRules.RANGE * SystemFxRules.RANGE) continue;
@@ -199,7 +200,22 @@ public final class SystemFxClient {
                 double cx = sx + (ex - sx) * t, cy = sy + (ey - sy) * t, cz = sz + (ez - sz) * t;
                 line(sx, sy, sz, cx, cy, cz, 0.55f * (1f - p), STREAK, B, a);
                 line(sx, sy, sz, cx, cy, cz, 0.2f, STREAK, A, a);
-                for (int i = 1; i <= 6; i++) { double u = t * i / 7.0; bb(sx + (ex - sx) * u, sy + (ey - sy) * u, sz + (ez - sz) * u, 0.35f, 0.35f, i, FLARE, A, a * (1f - p)); }
+                // four spectral blades in the Shinso make (silver blade, gold guard, cyan gem) hang in a fan, then fly along the cut (2 + 4x4 = 18 quads, inside the budget of 20)
+                float launch = ease(Math.max(0f, Math.min(1f, (p - 0.3f) * 1.8f))), sa = a * (p > 0.8f ? (1f - p) * 5f : 1f);
+                for (int i = 0; i < 4; i++) {
+                    double sp = i - 1.5, fan = sp * 0.07;
+                    double bx = ox + dx * 0.6 + rx * sp * 1.7, by = oy + 0.6 - Math.abs(sp) * 0.18, bz = oz + dz * 0.6 + rz * sp * 1.7;
+                    double ddx = dx + rx * fan, ddy = dy, ddz = dz + rz * fan, dl = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
+                    ddx /= dl; ddy /= dl; ddz /= dl;
+                    double th = launch * (size - 2.0), gx = bx + ddx * th, gy = by + 0.8 + ddy * th, gz = bz + ddz * th;  // the guard
+                    double tip = Math.min(1f, launch * 3f);                                                               // hang point-down (end-on they were dots), tip forward to fly
+                    double vx = ddx * tip, vy = ddy * tip - (1 - tip), vz = ddz * tip, vl = Math.max(1e-4, Math.sqrt(vx * vx + vy * vy + vz * vz));
+                    double tx = gx + vx / vl * 2.4, ty = gy + vy / vl * 2.4, tz = gz + vz / vl * 2.4;                     // the tip
+                    line(gx, gy, gz, tx, ty, tz, 0.42f, STREAK, B, sa);                                                  // blade glow
+                    line(gx, gy, gz, tx, ty, tz, 0.16f, STREAK, A, sa);                                                  // blade edge
+                    line(gx - rx * 0.32, gy, gz - rz * 0.32, gx + rx * 0.32, gy, gz + rz * 0.32, 0.12f, STREAK, 0xEFE589, sa);   // gold guard
+                    bb(gx, gy, gz, 0.3f, 0.3f, 0f, FLARE, 0x78DCF5, sa);           // the cyan gem
+                }
             }
             case LANCE -> {                                                                               // Core Pierce: one white lance flies out and a ring opens where it ends
                 double ex = ox + dx * size, ey = oy + dy * size, ez = oz + dz * size;
