@@ -362,7 +362,7 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
                 wait = "finishing_flash".equals(SHINSO_FX[fxI]) ? 3 : 16;                                          // the flash is short and the wielder dashes away from it: shoot it at once
             }
-            case 48 -> { mc.player.setYRot(mc.player.getYRot() + 80f); stage = 44; wait = 2; }                    // the line runs ahead of him: turn the view 80 degrees so the line is seen from the side
+            case 48 -> { mc.player.connection.sendCommand("tp @s ~ ~ ~ 80 0"); stage = 44; wait = 9; }                    // the line runs ahead of him: turn the view 80 degrees so the line is seen from the side
             case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 45; }
             case 45 -> { shot(mc, "system_shinso_takeover"); stage = 9; wait = 10; }
             default -> {

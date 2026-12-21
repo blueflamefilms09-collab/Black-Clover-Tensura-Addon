@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.5.2: Shinso Finishing Flash direction fix
+
+- **FIXED (Shinso lane b93335886):** effect packets now start where the wielder stood before the cast; the Finishing Flash line was drawn end-on from the landing spot (that is why it looked like a vertical beam). Includes the lane's debug log and start/end markers for the screenshot run, and new in-game screenshots (docs only).
+- **COST:** none (same packets, a different start point).
+- **NOT DONE:** the lane's screenshot run showed it; not checked by the owner in a real game.
+
 ## 7.5.1: Grimoire Make button shows why it is grey
 
 - **CHANGED (Summoner lane a8cda9ed):** when the Grimoire Make button is grey it shows a red reason line (book full / not enough magicules / not enough crystals).

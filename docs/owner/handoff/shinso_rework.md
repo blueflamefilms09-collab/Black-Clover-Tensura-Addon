@@ -155,3 +155,8 @@ Before pictures: `docs/previews/ingame/system_shinso_fx_*.jpg` of sha 51a9ea43; 
 - **Heavenly Eye screen look:** a 62 % grey wash, 70 % top and bottom vignette, sketch hatching every 14 px, twelve thick white trails. Real desaturation was NOT done (needs a post shader); this stays an approximation.
 - **Cat ears:** short and stepped (3-wide base, 2-wide middle, 1-wide tip), silver outside, cyan inside, nearly upright (4 degrees), no longer tall horns; armour is 28 boxes. `shishou_armour.bbmodel` regenerated.
 - **Worst-case cost:** screen look = about 55 fills a frame for 10 s, wielder only; Finishing Flash = 11 quads of the 20 allowed, one packet to players within 48 blocks, at most 24 effects alive; Convergence = 7 server shapes per cast, rest 12 s. All as before: no new entity, no scan, no chunk load.
+
+## Finishing Flash debug result (owner: "go ahead", 2026-12-21)
+- **Cause found with the in-game log:** `[clientshot] flash fx at 150.5 -59 162.5 dir 0 0 1 camera 150.5 -58.4 146.5` - the effect packet was sent AFTER the dash, so the cut started at the landing spot, 12 blocks ahead, and ran straight away from a camera standing behind: seen end-on it is a thin vertical sliver. Not a drawing bug.
+- **Fix:** `SystemCast.exec` now remembers where the wielder stood and where he looked BEFORE the cast runs and sends the effect from there (all casts; for Dimension Jump the slit now opens where he left). No damage, cost, rest or balance number changed.
+- The screenshot scene waits 9 ticks after the view turn (the command had not applied before the picture).
