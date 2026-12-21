@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.99.0: crystal drops, Last Prayer revive
+
+- **NEW (Summoner lane, pushed straight onto this branch by the lane at the owner's request):** Summoning Crystals drop from bosses and dungeon loot (a `LootTableLoadEvent` pool, no loot table files changed); Last Prayer is now a real revive for fallen allies (returning when they respawn); creature turnaround sheets for 48 creatures as study files in `docs/owner/card_art` (not in the jar).
+- **FIXED:** the Last Prayer listener names clashed with an inherited skill method (build fix inside the lane).
+- **KEPT:** everything from 6.98.0. **COST:** one loot-table event at load, no per-tick work added.
+- **NOT DONE:** the creatures still have no sounds; party Unique/Ultimate icons. Not seen in a game.
+
 ## 6.98.0: Summoning Crystals, card Discard, followers ignore attacker-less damage
 
 - **NEW (Summoner lane afd0bc9c):** nine rank-matched Summoning Crystals (`summon_crystal_h` .. `_s`) replace Tensura's magic stone as the cost of creating a grimoire card (craft: 4 amethyst shards = Rank H crystal, 3 of a rank = 1 of the next); admin `/multiverse summoner echo crystal <0-8>`. A Discard button on a card's page throws away one free copy of a card that has no creature (server-checked).
