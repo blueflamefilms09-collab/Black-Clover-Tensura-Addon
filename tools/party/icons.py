@@ -191,26 +191,61 @@ def _sprite(plan, col, scale=1.0):
             elif any(0 <= x + dx < 32 and 0 <= y + dy < 32 and px[x + dx, y + dy][3] for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))): op[x, y] = k + (255,)
     return out
 
+BAYER = ((0, 8, 2, 10), (12, 4, 14, 6), (3, 11, 1, 9), (15, 7, 13, 5))
+
+def _dither(a, b, t, x, y):
+    """Mix colour a to b by t (0..1) the pixel-art way: a 4 x 4 ordered dither between the two, not a smooth blend."""
+    return b if t * 16 > BAYER[y % 4][x % 4] + 0.5 else a
+
+def _lit(sp, col):
+    """Light from the upper left on the emblem: the lower right is darker, an edge facing the light gets a rim of light, a 2 px dither halo of the hero's colour sits outside."""
+    px = sp.load(); out = Image.new("RGBA", (32, 32), (0, 0, 0, 0)); op = out.load(); halo = []
+    for y in range(32):
+        for x in range(32):
+            c = px[x, y]
+            if c[3]:
+                f = 1.16 - 0.30 * ((x + y) / 62.0)
+                r, g, b = (min(255, int(v * f)) for v in c[:3])
+                dark = sum(c[:3]) < 90                                    # the outline stays an outline
+                if not dark and (x == 0 or y == 0 or px[x - 1, y][3] == 0 or px[x, y - 1][3] == 0): r, g, b = (min(255, v + 38) for v in (r, g, b))
+                op[x, y] = (r, g, b, 255)
+            elif any(0 <= x + dx < 32 and 0 <= y + dy < 32 and px[x + dx, y + dy][3] for dx in (-2, -1, 0, 1, 2) for dy in (-2, -1, 0, 1, 2)) and (x + y) % 2 == 0 and (x // 2 + y // 2) % 2 == 0:
+                halo.append((x, y))
+    return out
+
 def make(H, tex):
+    classic = os.path.join(tex, "classic", "party_v1"); os.makedirs(classic, exist_ok=True)
     for key, name, col, glyph, sk in H:
         for sid, disp, tier, cls, desc, moves in sk:
+            old = os.path.join(tex, sid + ".png"); keep = os.path.join(classic, sid + ".png")
+            if os.path.exists(old) and not os.path.exists(keep): Image.open(old).save(keep)      # the old picture stays as a backup (rule 2)
             px = Image.new("RGB", (32, 32)); P = px.load(); cy = 14
+            tones = [shade(col, f) for f in ((0.13, 0.20, 0.28, 0.36) if tier == 1 else (0.09, 0.14, 0.20, 0.27) if tier == 0 else (0.12, 0.18, 0.25, 0.32))]
+            if tier == 2: tones = [(18, 9, 38), (30, 14, 56), (44, 20, 76), (60, 30, 96)]
             for y in range(32):
                 for x in range(32):
-                    dx, dy = x - 15.5, y - cy; r = math.hypot(dx, dy)
-                    if tier == 0: c = _mix(shade(col, 0.55), shade(col, 0.12), r / 20)
-                    elif tier == 1: c = _mix(shade(col, 0.95), shade(col, 0.10), r / 16)
-                    else: c = _mix((58, 20, 88), (18, 8, 42), r / 19)
-                    P[x, y] = tuple(int(v) for v in c)
-            im = px.convert("RGBA"); sp = _sprite(PLAN[sid], col, 0.9 if tier == 0 else 0.96)
+                    t = max(0.0, min(1.0, 1.0 - math.hypot(x - 15.5, y - cy) / 22.0))          # 1 in the middle, 0 at the corners
+                    k = t * (len(tones) - 1); i = min(len(tones) - 2, int(k))
+                    P[x, y] = tones[min(len(tones) - 1, int(k + 0.5))]                           # four clean bands, no noise
+            im = px.convert("RGBA")
+            sp = _lit(_sprite(PLAN[sid], col, 1.0), col)
             im.alpha_composite(sp); P = im.load()
             if tier >= 1:
-                for x, y in ((4, 7), (27, 11), (6, 24), (26, 5)): P[x, y] = (255, 246, 200, 255)
+                for x, y in ((4, 6), (27, 10), (5, 24), (26, 5)):           # four-point sparkles
+                    for dx, dy in ((0, 0), (1, 0), (-1, 0), (0, 1), (0, -1)): P[x + dx, y + dy] = (255, 246, 210, 255) if (dx, dy) == (0, 0) else (200, 190, 150, 255)
+            if tier == 2:
+                for x in range(12, 20): P[x, 3] = (255, 214, 90, 255)
+                for x, y in ((12, 2), (15, 1), (16, 1), (19, 2)): P[x, y] = (255, 232, 140, 255)
+                P[15, 2] = P[16, 2] = (255, 90, 90, 255)
             lo, hi, dk = [((216, 221, 230), (124, 134, 150), (35, 40, 48)), (shade(col, 1.9), shade(col, 0.9), shade(col, 0.25)), ((255, 233, 160), (217, 139, 30), (74, 36, 8))][tier]
             lo, hi, dk = tuple(min(255, int(v)) for v in lo), tuple(int(v) for v in hi), tuple(int(v) for v in dk)
             for i in range(32):
                 for q in ((i, 0), (0, i), (i, 31), (31, i)): P[q] = dk + (255,)
             for i in range(1, 31):
                 P[i, 1] = P[1, i] = lo + (255,); P[i, 30] = P[30, i] = hi + (255,)
+                P[i, 2] = P[2, i] = shade(lo, 0.75) + (255,); P[i, 29] = P[29, i] = shade(hi, 0.8) + (255,)
+            for x in ((14, 17) if tier == 0 else (12, 15, 18) if tier == 1 else (10, 13, 16, 19, 21)):      # the ticks on the top edge, like the bar's frame
+                if tier == 2 and x == 21: x = 22
+                P[x, 1] = P[x + 1, 1] = (255, 255, 255, 255) if tier else lo + (255,)
             for xy in [(0, 0), (31, 0), (0, 31), (31, 31)]: im.putpixel(xy, (0, 0, 0, 0))
-            im.save(os.path.join(tex, sid + ".png"))
+            im.save(old)
