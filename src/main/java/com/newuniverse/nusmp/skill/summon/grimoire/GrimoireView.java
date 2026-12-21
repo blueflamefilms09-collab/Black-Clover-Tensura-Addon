@@ -20,7 +20,7 @@ public record GrimoireView(boolean ultimate, float mastery, int slots, int step,
     public record Line(String id, int state, float part, String value, int secs) {}
 
     /** What a click asks for. The server checks every one again. a, b = ids, n = number. RENAME: a = follower, b = new name, empty = the old name again. SPLIT: a = a named fusion. */
-    public static final int OPEN = 0, SUMMON = 1, RECALL = 2, AWAKEN = 3, STRENGTHEN = 4, COMMAND = 5, CREATE = 6, FUSE = 7, ORDER = 8, PASSIVE = 9, ART = 10, RENAME = 11, SPLIT = 12, KINDS = 13;
+    public static final int OPEN = 0, SUMMON = 1, RECALL = 2, AWAKEN = 3, STRENGTHEN = 4, COMMAND = 5, CREATE = 6, FUSE = 7, ORDER = 8, PASSIVE = 9, ART = 10, RENAME = 11, SPLIT = 12, DISCARD = 13, KINDS = 14;
 
     /** Named fusions are secrets. found (above) = the results this player has made at least once, saved for ever. Named fusions: first, second, result. They need exactly these two cards, whatever their rank. Both cards sleep inside, and Split gives them back. */
     public static final String[][] NAMED = {{"dradra", "vaelith", "ignivael"}, {"ellie", "okiyosan", "lilien"}, {"hayate", "cerorin", "fenrath"}, {"genbu", "orochi", "genrochi"}, {"merus", "gurahan", "cinder_seraph"}, {"rocanel", "mira", "miracanel"}, {"quatro", "zephyrine", "solwing"}, {"hatch", "griff", "vespergriff"}};

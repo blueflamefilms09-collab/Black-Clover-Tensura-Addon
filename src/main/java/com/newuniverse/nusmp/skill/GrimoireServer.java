@@ -96,21 +96,21 @@ public final class GrimoireServer {
         return any ? pts : null;
     }
 
-    // ---------------------------------------------------------------- magic stones (Tensura's own item; Rank E and above need them)
-    private static net.minecraft.world.item.Item stoneItem() {
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(net.minecraft.resources.ResourceLocation.parse("tensura:magic_stone")).orElse(null);
+    // ---------------------------------------------------------------- Summoning Crystals (one item per rank; Rank E and above need them)
+    private static net.minecraft.world.item.Item stoneItem(int rank) {
+        return rank >= 0 && rank < com.newuniverse.nusmp.item.NUItems.SUMMON_CRYSTALS.length ? com.newuniverse.nusmp.item.NUItems.SUMMON_CRYSTALS[rank].get() : null;
     }
 
-    private static int stonesHeld(ServerPlayer p) {
-        var item = stoneItem();
+    private static int stonesHeld(ServerPlayer p, int rank) {
+        var item = stoneItem(rank);
         if (item == null) return 0;
         int n = 0;
         for (var st : p.getInventory().items) if (st.is(item)) n += st.getCount();
         return n;
     }
 
-    private static void takeStones(ServerPlayer p, int n) {
-        var item = stoneItem();
+    private static void takeStones(ServerPlayer p, int rank, int n) {
+        var item = stoneItem(rank);
         if (item == null || n <= 0) return;
         for (var st : p.getInventory().items) {
             if (n <= 0) break;
@@ -119,6 +119,13 @@ public final class GrimoireServer {
             st.shrink(t);
             n -= t;
         }
+    }
+
+    /** Admin: give crystals of a rank (0 = H .. 8 = S). */
+    public static void giveCrystals(ServerPlayer p, int rank, int n) {
+        var item = stoneItem(rank); if (item == null) return;
+        var st = new net.minecraft.world.item.ItemStack(item, Math.max(1, Math.min(64, n)));
+        if (!p.getInventory().add(st)) p.drop(st, false);
     }
 
     private static int plus(ServerPlayer p, String id) { return Math.max(0, Math.min(GrimoireRules.MAX_PLUS, tag(p, K_PLUS).getInt(id))); }
@@ -181,7 +188,6 @@ public final class GrimoireServer {
         double scale = BalanceLaw.epScale(p, cls);
         double mp = magicules(p), base = SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get());
         List<Mob> field = Summons.owned(p);
-        int stones = stonesHeld(p);
         long nowTick = p.level().getGameTime();
 
         List<Card> cards = new ArrayList<>();
@@ -201,7 +207,7 @@ public final class GrimoireServer {
             }
             if (rank <= top && GrimoireCatalog.creatable(i)) {
                 double cost = GrimoireRules.createCost(base, rank);
-                int need = stoneItem() == null ? 0 : GrimoireRules.stones(rank);
+                int need = GrimoireRules.stones(rank); int stones = stonesHeld(p, rank);
                 offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, need, need == 0 ? 0 : stones, known, free > 0 && mp >= cost && stones >= need));
             }
         }
@@ -339,11 +345,11 @@ public final class GrimoireServer {
                 if (rank > SummonerPowerRules.topRank(tier, mf)) { say(p, "Not open yet: raise your mastery."); return; }
                 int free = Math.max(0, SummonerPowerRules.slots(tier, mf) - total(p));
                 double unit = GrimoireRules.createCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get()), rank);
-                int per = stoneItem() == null ? 0 : GrimoireRules.stones(rank);
-                int k = GrimoireRules.createCount(n, free, magicules(p), unit, stonesHeld(p), per);
-                if (k <= 0) { say(p, free <= 0 ? "Your book is full." : per > 0 && stonesHeld(p) < per ? "You need more magic stones of this rank." : "Not enough magicules."); return; }
+                int per = GrimoireRules.stones(rank);
+                int k = GrimoireRules.createCount(n, free, magicules(p), unit, stonesHeld(p, rank), per);
+                if (k <= 0) { say(p, free <= 0 ? "Your book is full." : per > 0 && stonesHeld(p, rank) < per ? "You need more Summoning Crystals of this rank." : "Not enough magicules."); return; }
                 if (!SkillUtil.spendMagicules(p, unit * k)) return;
-                takeStones(p, per * k);
+                takeStones(p, rank, per * k);
                 add(p, a, k);
             }
             case GrimoireView.FUSE -> {
@@ -378,6 +384,11 @@ public final class GrimoireServer {
                 if (pass == null) return;
                 if (!SummonerPassives.isOpen(p, inst, skill, pass)) { say(p, "That passive is not open yet."); return; }
                 SummonerPassives.setSwitch(p, pass, n != 0);
+            }
+            case GrimoireView.DISCARD -> {        // throw a free copy of a card that has no creature away
+                int di = GrimoireCatalog.index(a);
+                if (di < 0 || SummonSpecies.byId(a) != null || count(p, a) - out(p, a) < 1) { say(p, "Only a free card without a creature can be discarded."); return; }
+                add(p, a, -1);
             }
             case GrimoireView.RENAME -> { if (GrimoireCatalog.index(a) >= 0 && count(p, a) > 0) rename(p, a, b); }
             case GrimoireView.SPLIT -> {

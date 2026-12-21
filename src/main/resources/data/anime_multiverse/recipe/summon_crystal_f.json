@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "anime_multiverse:summon_crystal_g"
+    },
+    {
+      "item": "anime_multiverse:summon_crystal_g"
+    },
+    {
+      "item": "anime_multiverse:summon_crystal_g"
+    }
+  ],
+  "result": {
+    "id": "anime_multiverse:summon_crystal_f",
+    "count": 1
+  }
+}

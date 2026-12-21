@@ -22753,5 +22753,17 @@
   "advancement.anime_multiverse.followers.miren_skin.title": "Dressed in Ink",
   "advancement.anime_multiverse.followers.miren_skin.desc": "\"A card should look like it means it.\" - Miren. Buy a card skin from her.",
   "anime_multiverse.skill.msg.summoner.hakai": "Goku's Hakai still holds your summons away. Wait a little.",
-  "key.anime_multiverse.summoner_grimoire": "Open the Summoner Grimoire"
+  "key.anime_multiverse.summoner_grimoire": "Open the Summoner Grimoire",
+  "item.anime_multiverse.summon_crystal_h": "Rank H Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_g": "Rank G Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_f": "Rank F Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_e": "Rank E Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_d": "Rank D Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_c": "Rank C Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_b": "Rank B Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_a": "Rank A Summoning Crystal",
+  "item.anime_multiverse.summon_crystal_s": "Rank S Summoning Crystal",
+  "grimoire.anime_multiverse.discard": "Discard",
+  "grimoire.anime_multiverse.tip.discard": "Throw one free copy of this card away. Only cards that have no creature yet.",
+  "grimoire.anime_multiverse.why.discard": "Only a free card without a creature can be discarded."
 }
