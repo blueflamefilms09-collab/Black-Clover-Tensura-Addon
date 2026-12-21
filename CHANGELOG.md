@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.5.1: Grimoire Make button shows why it is grey
+
+- **CHANGED (Summoner lane a8cda9ed):** when the Grimoire Make button is grey it shows a red reason line (book full / not enough magicules / not enough crystals).
+- **NOT DONE:** the owner's "Make is grey despite many magicules" bug is NOT root-caused; the line is a diagnostic. Creatures still have no sounds. Not tried in Minecraft.
+- **COST:** none (one client text line).
+
 ## 7.5.0: Silver Tongue Vault of Contracts
 
 - **REPLACED (Silver Tongue lane 041528be1):** the Storage button (opened nothing in game) is now the Vault of Contracts: turn a vault wheel (drag or A/D, ticking + door clunk), then one small vault per contract, 4 per screen, with deal name, other player and state; click reads the contract. New client file `PactVaultScreen`, GuiMoveRegistry entry.
