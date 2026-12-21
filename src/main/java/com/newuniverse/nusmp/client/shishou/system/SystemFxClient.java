@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.client.shishou.system;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.newuniverse.nusmp.client.SafeAdditive;
+import com.newuniverse.nusmp.shishou.system.SystemCastRules;
 import com.newuniverse.nusmp.shishou.system.SystemFxRules;
 import com.newuniverse.nusmp.shishou.system.SystemNet;
 import net.minecraft.client.Camera;
@@ -27,6 +28,7 @@ public final class SystemFxClient {
     private SystemFxClient() {}
 
     private static final ResourceLocation TEX = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/vfx/system/fx.png");
+    private static final boolean DEBUG = System.getProperty("anime_multiverse.clientshot") != null;
     private static final int DOT = 0, RING = 1, STREAK = 2, FLARE = 3;
 
     private static final class Live {
@@ -66,6 +68,8 @@ public final class SystemFxClient {
         l.cast = f.cast(); l.st = st; l.x = f.x(); l.y = f.y(); l.z = f.z();
         l.dx = len < 1e-4 ? 0f : (float) (f.dx() / len); l.dy = len < 1e-4 ? 0f : (float) (f.dy() / len); l.dz = len < 1e-4 ? 1f : (float) (f.dz() / len);
         l.born = mc.level.getGameTime();
+        if (DEBUG && f.cast() == SystemCastRules.Cast.FINISHING_FLASH.ordinal())                              // the screenshot run: where the cut starts and which way it points
+            com.mojang.logging.LogUtils.getLogger().info("[clientshot] flash fx at {} {} {} dir {} {} {} camera {} {} {}", f.x(), f.y(), f.z(), l.dx, l.dy, l.dz, cam.x, cam.y, cam.z);
     }
 
     private static boolean finite(float... v) { for (float f : v) if (Float.isNaN(f) || Float.isInfinite(f)) return false; return true; }
@@ -227,6 +231,7 @@ public final class SystemFxClient {
                 line(ox, oy, oz, ex, ey, ez, w * 0.45f, STREAK, B, a);
                 line(ox, oy, oz, ex, ey, ez, 0.14f, STREAK, 0xFFFFFF, a);
                 bb(ox + dx * 1.5, oy + dy * 1.5, oz + dz * 1.5, 3.4f * (1f - p) + 0.8f, 3.4f * (1f - p) + 0.8f, 0f, FLARE, A, a);
+                if (DEBUG) { bb(ex, ey, ez, 1.2f, 1.2f, 0f, DOT, 0xFF2020, 1f); bb(ox, oy, oz, 1.2f, 1.2f, 0f, DOT, 0x20FF20, 1f); }          // screenshot run only: red = far end, green = start
                 bb(ex, ey, ez, 4.2f * (1f - p) + 0.6f, 4.2f * (1f - p) + 0.6f, age * 0.1f, FLARE, A, a);
                 for (int i = 1; i <= 6; i++) bb(ox + dx * size * i / 7, oy + dy * size * i / 7, oz + dz * size * i / 7, 0.9f, 0.9f, age * 0.2f, FLARE, B, a * 0.8f);
             }
