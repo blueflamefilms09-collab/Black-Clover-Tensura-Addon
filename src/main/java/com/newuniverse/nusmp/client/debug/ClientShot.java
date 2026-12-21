@@ -168,7 +168,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 40 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -289,6 +289,13 @@ public final class ClientShot {
                 stage = 16;
                 wait = 4;
             }
+            case 40 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.setScreen(pactScreen(0, false)); stage = 41; wait = 40; }      // Silver Tongue scroll: every page once (commit token [shot-pact])
+            case 41 -> { shot(mc, "pact_0_home"); mc.setScreen(pactScreen(1, false)); stage = 42; wait = 40; }
+            case 42 -> { shot(mc, "pact_1_desk"); mc.setScreen(pactScreen(2, false)); stage = 43; wait = 40; }
+            case 43 -> { shot(mc, "pact_2_list"); mc.setScreen(pactScreen(3, false)); stage = 44; wait = 40; }
+            case 44 -> { shot(mc, "pact_3_voice"); mc.setScreen(pactScreen(0, true)); stage = 45; wait = 40; }
+            case 45 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 46; wait = 40; }
+            case 46 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -404,6 +411,10 @@ public final class ClientShot {
      * the player's inventory changes for that menu only, so the client's own inventory stayed empty (the armour relics and the hero weapons were on the server and never in the pictures).
      * This closes whatever menu the server holds for the player and sends the whole inventory again.
      */
+    private static net.minecraft.client.gui.screens.Screen pactScreen(int page, boolean ultimate) {
+        return new com.newuniverse.nusmp.client.pact.PactScreen(page, ultimate, true, 0, 0, 100, false);
+    }
+
     private static net.minecraft.client.gui.screens.Screen sysScreen(int page) {
         var v = sysView(page);
         return com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen.available() ? new com.newuniverse.nusmp.client.shishou.system.ForgeSystemScreen(v) : new com.newuniverse.nusmp.client.shishou.system.SystemScreen(v);

@@ -59,6 +59,7 @@ jobs:
           set -o pipefail
           # lane KIT-A: the commit token [shot-followers] runs the follower scene only (ClientShot stage 12), skipping the undead and the hero weapons
           if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL 20m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
@@ -146,6 +147,26 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/followers_*
             git commit -m "In-game screenshots of the follower kits (from the client screenshot run) [skip ci]" || exit 0
+            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: Silver Tongue scroll pictures, committed to this branch (docs/previews/ingame)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import glob, os
+          from PIL import Image
+          os.makedirs('docs/previews/ingame', exist_ok=True)
+          for p in sorted(glob.glob('run/client/clientshot/pact_*.png')):
+              Image.open(p).convert('RGB').save('docs/previews/ingame/' + os.path.basename(p)[:-4] + '.jpg', quality=88)
+              print('pact shot', p)
+          PY
+          if ls docs/previews/ingame/pact_*.jpg >/dev/null 2>&1; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/previews/ingame/pact_*
+            git commit -m "In-game screenshots of the Silver Tongue scroll (from the client screenshot run) [skip ci]" || exit 0
             git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
