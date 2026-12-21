@@ -1,140 +1,140 @@
-[08:55:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
-[08:56:51] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was InventoryMenu, now InventoryMenu; inventory sent again
-[08:56:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has no hero weapon.
-[08:56:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Sword. They summon it with the summon key, or /multiverse hero summon.
-[08:56:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Sword]
-[08:56:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_sword: main hand holds anime_multiverse:legendary_sword
-[08:56:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_sword client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_sword 1=anime_multiverse:multiverse_wiki]
-[08:56:57] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_sword server: menu InventoryMenu, mode SURVIVAL, bound true, kind SWORD, summoned true, selected 0, stacks [0=anime_multiverse:legendary_sword 1=anime_multiverse:multiverse_wiki]
-[08:56:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Sword. Its level, forms and mastery are gone.
-[08:56:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Shield. They summon it with the summon key, or /multiverse hero summon.
-[08:56:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Shield]
-[08:57:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_shield: main hand holds anime_multiverse:legendary_shield
-[08:57:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_shield client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_shield 1=anime_multiverse:multiverse_wiki]
-[08:57:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_shield server: menu InventoryMenu, mode SURVIVAL, bound true, kind SHIELD, summoned true, selected 0, stacks [0=anime_multiverse:legendary_shield 1=anime_multiverse:multiverse_wiki]
-[08:57:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Shield. Its level, forms and mastery are gone.
-[08:57:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Spear. They summon it with the summon key, or /multiverse hero summon.
-[08:57:01] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Spear]
-[08:57:03] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_spear: main hand holds anime_multiverse:legendary_spear
-[08:57:03] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_spear client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_spear 1=anime_multiverse:multiverse_wiki]
-[08:57:03] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_spear server: menu InventoryMenu, mode SURVIVAL, bound true, kind SPEAR, summoned true, selected 0, stacks [0=anime_multiverse:legendary_spear 1=anime_multiverse:multiverse_wiki]
-[08:57:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Spear. Its level, forms and mastery are gone.
-[08:57:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Bow. They summon it with the summon key, or /multiverse hero summon.
-[08:57:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Bow]
-[08:57:07] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_bow: main hand holds anime_multiverse:legendary_bow
-[08:57:07] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_bow client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_bow 1=anime_multiverse:multiverse_wiki]
-[08:57:07] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_bow server: menu InventoryMenu, mode SURVIVAL, bound true, kind BOW, summoned true, selected 0, stacks [0=anime_multiverse:legendary_bow 1=anime_multiverse:multiverse_wiki]
-[08:57:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Bow. Its level, forms and mastery are gone.
-[08:57:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Hammer. They summon it with the summon key, or /multiverse hero summon.
-[08:57:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Hammer]
-[08:57:10] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_hammer: main hand holds anime_multiverse:vassal_hammer
-[08:57:10] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_hammer client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_hammer 1=anime_multiverse:multiverse_wiki]
-[08:57:10] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_hammer server: menu InventoryMenu, mode SURVIVAL, bound true, kind HAMMER, summoned true, selected 0, stacks [0=anime_multiverse:vassal_hammer 1=anime_multiverse:multiverse_wiki]
-[08:57:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Hammer. Its level, forms and mastery are gone.
-[08:57:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Claw. They summon it with the summon key, or /multiverse hero summon.
-[08:57:11] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Claw]
-[08:57:13] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_claw: main hand holds anime_multiverse:vassal_claw
-[08:57:13] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_claw client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_claw 1=anime_multiverse:multiverse_wiki]
-[08:57:13] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_claw server: menu InventoryMenu, mode SURVIVAL, bound true, kind CLAW, summoned true, selected 0, stacks [0=anime_multiverse:vassal_claw 1=anime_multiverse:multiverse_wiki]
-[08:57:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Claw. Its level, forms and mastery are gone.
-[08:57:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Axe. They summon it with the summon key, or /multiverse hero summon.
-[08:57:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Axe]
-[08:57:17] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_axe: main hand holds anime_multiverse:vassal_axe
-[08:57:17] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_axe client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_axe 1=anime_multiverse:multiverse_wiki]
-[08:57:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_axe server: menu InventoryMenu, mode SURVIVAL, bound true, kind AXE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_axe 1=anime_multiverse:multiverse_wiki]
-[08:57:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Axe. Its level, forms and mastery are gone.
-[08:57:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Whip. They summon it with the summon key, or /multiverse hero summon.
-[08:57:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Whip]
-[08:57:20] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_whip: main hand holds anime_multiverse:vassal_whip
-[08:57:20] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_whip client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_whip 1=anime_multiverse:multiverse_wiki]
-[08:57:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_whip server: menu InventoryMenu, mode SURVIVAL, bound true, kind WHIP, summoned true, selected 0, stacks [0=anime_multiverse:vassal_whip 1=anime_multiverse:multiverse_wiki]
-[08:57:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Whip. Its level, forms and mastery are gone.
-[08:57:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Staff. They summon it with the summon key, or /multiverse hero summon.
-[08:57:21] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Staff]
-[08:57:23] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_staff: main hand holds anime_multiverse:vassal_staff
-[08:57:23] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_staff client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_staff 1=anime_multiverse:multiverse_wiki]
-[08:57:23] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_staff server: menu InventoryMenu, mode SURVIVAL, bound true, kind STAFF, summoned true, selected 0, stacks [0=anime_multiverse:vassal_staff 1=anime_multiverse:multiverse_wiki]
-[08:57:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Staff. Its level, forms and mastery are gone.
-[08:57:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Gauntlet. They summon it with the summon key, or /multiverse hero summon.
-[08:57:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Gauntlet]
-[08:57:27] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_gauntlet: main hand holds anime_multiverse:vassal_gauntlet
-[08:57:27] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_gauntlet client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_gauntlet 1=anime_multiverse:multiverse_wiki]
-[08:57:27] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_gauntlet server: menu InventoryMenu, mode SURVIVAL, bound true, kind GAUNTLET, summoned true, selected 0, stacks [0=anime_multiverse:vassal_gauntlet 1=anime_multiverse:multiverse_wiki]
-[08:57:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Gauntlet. Its level, forms and mastery are gone.
-[08:57:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Projectile. They summon it with the summon key, or /multiverse hero summon.
-[08:57:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Projectile]
-[08:57:30] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_projectile: main hand holds anime_multiverse:vassal_projectile
-[08:57:30] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_projectile client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_projectile 1=anime_multiverse:multiverse_wiki]
-[08:57:30] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_projectile server: menu InventoryMenu, mode SURVIVAL, bound true, kind PROJECTILE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_projectile 1=anime_multiverse:multiverse_wiki]
-[08:57:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Projectile. Its level, forms and mastery are gone.
-[08:57:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Katana Arts] due to the lack of Magicule.
-[08:57:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Katana. They summon it with the summon key, or /multiverse hero summon.
-[08:57:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Katana]
-[08:57:33] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_katana: main hand holds anime_multiverse:vassal_katana
-[08:57:33] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_katana client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_katana 1=anime_multiverse:multiverse_wiki]
-[08:57:33] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_katana server: menu InventoryMenu, mode SURVIVAL, bound true, kind KATANA, summoned true, selected 0, stacks [0=anime_multiverse:vassal_katana 1=anime_multiverse:multiverse_wiki]
-[08:57:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Katana. Its level, forms and mastery are gone.
-[08:57:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Scythe Arts] due to the lack of Magicule.
-[08:57:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Scythe. They summon it with the summon key, or /multiverse hero summon.
-[08:57:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Scythe]
-[08:57:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_scythe: main hand holds anime_multiverse:vassal_scythe
-[08:57:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_scythe client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_scythe 1=anime_multiverse:multiverse_wiki]
-[08:57:37] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_scythe server: menu InventoryMenu, mode SURVIVAL, bound true, kind SCYTHE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_scythe 1=anime_multiverse:multiverse_wiki]
-[08:57:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Scythe. Its level, forms and mastery are gone.
-[08:57:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Fan Arts] due to the lack of Magicule.
-[08:57:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Fan. They summon it with the summon key, or /multiverse hero summon.
-[08:57:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Fan]
-[08:57:40] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_fan: main hand holds anime_multiverse:vassal_fan
-[08:57:40] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_fan client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_fan 1=anime_multiverse:multiverse_wiki]
-[08:57:40] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_fan server: menu InventoryMenu, mode SURVIVAL, bound true, kind FAN, summoned true, selected 0, stacks [0=anime_multiverse:vassal_fan 1=anime_multiverse:multiverse_wiki]
-[08:57:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Fan. Its level, forms and mastery are gone.
-[08:57:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Harpoon Arts] due to the lack of Magicule.
-[08:57:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Harpoon. They summon it with the summon key, or /multiverse hero summon.
-[08:57:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Harpoon]
-[08:57:43] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_harpoon: main hand holds anime_multiverse:vassal_harpoon
-[08:57:43] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_harpoon client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_harpoon 1=anime_multiverse:multiverse_wiki]
-[08:57:43] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_harpoon server: menu InventoryMenu, mode SURVIVAL, bound true, kind HARPOON, summoned true, selected 0, stacks [0=anime_multiverse:vassal_harpoon 1=anime_multiverse:multiverse_wiki]
-[08:57:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Harpoon. Its level, forms and mastery are gone.
-[08:57:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Chain Arts] due to the lack of Magicule.
-[08:57:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Chain. They summon it with the summon key, or /multiverse hero summon.
-[08:57:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Chain]
-[08:57:47] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_chain: main hand holds anime_multiverse:vassal_chain
-[08:57:47] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_chain client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_chain 1=anime_multiverse:multiverse_wiki]
-[08:57:47] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_chain server: menu InventoryMenu, mode SURVIVAL, bound true, kind CHAIN, summoned true, selected 0, stacks [0=anime_multiverse:vassal_chain 1=anime_multiverse:multiverse_wiki]
-[08:57:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Chain. Its level, forms and mastery are gone.
-[08:57:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Carriage Arts] due to the lack of Magicule.
-[08:57:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Carriage. They summon it with the summon key, or /multiverse hero summon.
-[08:57:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Carriage]
-[08:57:50] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_carriage: main hand holds anime_multiverse:vassal_carriage
-[08:57:50] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_carriage client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_carriage 1=anime_multiverse:multiverse_wiki]
-[08:57:50] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_carriage server: menu InventoryMenu, mode SURVIVAL, bound true, kind CARRIAGE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_carriage 1=anime_multiverse:multiverse_wiki]
-[08:57:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Carriage. Its level, forms and mastery are gone.
-[08:57:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Book Arts] due to the lack of Magicule.
-[08:57:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Book. They summon it with the summon key, or /multiverse hero summon.
-[08:57:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Book]
-[08:57:54] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_book: main hand holds anime_multiverse:vassal_book
-[08:57:54] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_book client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_book 1=anime_multiverse:multiverse_wiki]
-[08:57:54] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_book server: menu InventoryMenu, mode SURVIVAL, bound true, kind BOOK, summoned true, selected 0, stacks [0=anime_multiverse:vassal_book 1=anime_multiverse:multiverse_wiki]
-[08:57:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Book. Its level, forms and mastery are gone.
-[08:57:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Mirror Arts] due to the lack of Magicule.
-[08:57:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Mirror. They summon it with the summon key, or /multiverse hero summon.
-[08:57:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Mirror]
-[08:57:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_mirror: main hand holds anime_multiverse:vassal_mirror
-[08:57:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_mirror client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_mirror 1=anime_multiverse:multiverse_wiki]
-[08:57:57] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_mirror server: menu InventoryMenu, mode SURVIVAL, bound true, kind MIRROR, summoned true, selected 0, stacks [0=anime_multiverse:vassal_mirror 1=anime_multiverse:multiverse_wiki]
-[08:57:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Mirror. Its level, forms and mastery are gone.
-[08:57:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Musical Instrument Arts] due to the lack of Magicule.
-[08:57:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Musical Instrument. They summon it with the summon key, or /multiverse hero summon.
-[08:57:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Musical Instrument]
-[08:58:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_instrument: main hand holds anime_multiverse:vassal_instrument
-[08:58:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_instrument client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_instrument 1=anime_multiverse:multiverse_wiki]
-[08:58:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_instrument server: menu InventoryMenu, mode SURVIVAL, bound true, kind INSTRUMENT, summoned true, selected 0, stacks [0=anime_multiverse:vassal_instrument 1=anime_multiverse:multiverse_wiki]
-[08:58:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Musical Instrument. Its level, forms and mastery are gone.
-[08:58:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Sewing Set Arts] due to the lack of Magicule.
-[08:58:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Sewing Set. They summon it with the summon key, or /multiverse hero summon.
-[08:58:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Sewing Set]
-[08:58:04] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_sewing_set: main hand holds anime_multiverse:vassal_sewing_set
-[08:58:04] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_sewing_set client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_sewing_set 1=anime_multiverse:multiverse_wiki]
-[08:58:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_sewing_set server: menu InventoryMenu, mode SURVIVAL, bound true, kind SEWING_SET, summoned true, selected 0, stacks [0=anime_multiverse:vassal_sewing_set 1=anime_multiverse:multiverse_wiki]
-[08:58:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Sewing Set. Its level, forms and mastery are gone.
-[08:58:05] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was InventoryMenu, now InventoryMenu; inventory sent again
+[09:25:57] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[09:27:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was InventoryMenu, now InventoryMenu; inventory sent again
+[09:27:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has no hero weapon.
+[09:27:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Sword. They summon it with the summon key, or /multiverse hero summon.
+[09:27:31] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Sword]
+[09:27:33] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_sword: main hand holds anime_multiverse:legendary_sword
+[09:27:33] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_sword client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_sword 1=anime_multiverse:multiverse_wiki]
+[09:27:33] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_sword server: menu InventoryMenu, mode SURVIVAL, bound true, kind SWORD, summoned true, selected 0, stacks [0=anime_multiverse:legendary_sword 1=anime_multiverse:multiverse_wiki]
+[09:27:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Sword. Its level, forms and mastery are gone.
+[09:27:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Shield. They summon it with the summon key, or /multiverse hero summon.
+[09:27:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Shield]
+[09:27:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_shield: main hand holds anime_multiverse:legendary_shield
+[09:27:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_shield client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_shield 1=anime_multiverse:multiverse_wiki]
+[09:27:37] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_shield server: menu InventoryMenu, mode SURVIVAL, bound true, kind SHIELD, summoned true, selected 0, stacks [0=anime_multiverse:legendary_shield 1=anime_multiverse:multiverse_wiki]
+[09:27:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Shield. Its level, forms and mastery are gone.
+[09:27:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Spear. They summon it with the summon key, or /multiverse hero summon.
+[09:27:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Spear]
+[09:27:40] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_spear: main hand holds anime_multiverse:legendary_spear
+[09:27:40] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_spear client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_spear 1=anime_multiverse:multiverse_wiki]
+[09:27:40] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_spear server: menu InventoryMenu, mode SURVIVAL, bound true, kind SPEAR, summoned true, selected 0, stacks [0=anime_multiverse:legendary_spear 1=anime_multiverse:multiverse_wiki]
+[09:27:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Spear. Its level, forms and mastery are gone.
+[09:27:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Legendary Bow. They summon it with the summon key, or /multiverse hero summon.
+[09:27:41] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Legendary Bow]
+[09:27:44] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_bow: main hand holds anime_multiverse:legendary_bow
+[09:27:44] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_bow client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:legendary_bow 1=anime_multiverse:multiverse_wiki]
+[09:27:44] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero legendary_bow server: menu InventoryMenu, mode SURVIVAL, bound true, kind BOW, summoned true, selected 0, stacks [0=anime_multiverse:legendary_bow 1=anime_multiverse:multiverse_wiki]
+[09:27:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Legendary Bow. Its level, forms and mastery are gone.
+[09:27:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Hammer. They summon it with the summon key, or /multiverse hero summon.
+[09:27:45] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Hammer]
+[09:27:47] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_hammer: main hand holds anime_multiverse:vassal_hammer
+[09:27:47] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_hammer client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_hammer 1=anime_multiverse:multiverse_wiki]
+[09:27:47] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_hammer server: menu InventoryMenu, mode SURVIVAL, bound true, kind HAMMER, summoned true, selected 0, stacks [0=anime_multiverse:vassal_hammer 1=anime_multiverse:multiverse_wiki]
+[09:27:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Hammer. Its level, forms and mastery are gone.
+[09:27:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Claw. They summon it with the summon key, or /multiverse hero summon.
+[09:27:48] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Claw]
+[09:27:50] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_claw: main hand holds anime_multiverse:vassal_claw
+[09:27:50] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_claw client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_claw 1=anime_multiverse:multiverse_wiki]
+[09:27:50] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_claw server: menu InventoryMenu, mode SURVIVAL, bound true, kind CLAW, summoned true, selected 0, stacks [0=anime_multiverse:vassal_claw 1=anime_multiverse:multiverse_wiki]
+[09:27:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Claw. Its level, forms and mastery are gone.
+[09:27:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Axe. They summon it with the summon key, or /multiverse hero summon.
+[09:27:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Axe]
+[09:27:54] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_axe: main hand holds anime_multiverse:vassal_axe
+[09:27:54] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_axe client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_axe 1=anime_multiverse:multiverse_wiki]
+[09:27:54] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_axe server: menu InventoryMenu, mode SURVIVAL, bound true, kind AXE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_axe 1=anime_multiverse:multiverse_wiki]
+[09:27:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Axe. Its level, forms and mastery are gone.
+[09:27:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Whip. They summon it with the summon key, or /multiverse hero summon.
+[09:27:55] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Whip]
+[09:27:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_whip: main hand holds anime_multiverse:vassal_whip
+[09:27:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_whip client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_whip 1=anime_multiverse:multiverse_wiki]
+[09:27:57] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_whip server: menu InventoryMenu, mode SURVIVAL, bound true, kind WHIP, summoned true, selected 0, stacks [0=anime_multiverse:vassal_whip 1=anime_multiverse:multiverse_wiki]
+[09:27:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Whip. Its level, forms and mastery are gone.
+[09:27:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Staff. They summon it with the summon key, or /multiverse hero summon.
+[09:27:58] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Staff]
+[09:28:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_staff: main hand holds anime_multiverse:vassal_staff
+[09:28:00] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_staff client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_staff 1=anime_multiverse:multiverse_wiki]
+[09:28:00] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_staff server: menu InventoryMenu, mode SURVIVAL, bound true, kind STAFF, summoned true, selected 0, stacks [0=anime_multiverse:vassal_staff 1=anime_multiverse:multiverse_wiki]
+[09:28:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Staff. Its level, forms and mastery are gone.
+[09:28:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Gauntlet. They summon it with the summon key, or /multiverse hero summon.
+[09:28:02] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Gauntlet]
+[09:28:04] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_gauntlet: main hand holds anime_multiverse:vassal_gauntlet
+[09:28:04] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_gauntlet client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_gauntlet 1=anime_multiverse:multiverse_wiki]
+[09:28:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_gauntlet server: menu InventoryMenu, mode SURVIVAL, bound true, kind GAUNTLET, summoned true, selected 0, stacks [0=anime_multiverse:vassal_gauntlet 1=anime_multiverse:multiverse_wiki]
+[09:28:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Gauntlet. Its level, forms and mastery are gone.
+[09:28:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Projectile. They summon it with the summon key, or /multiverse hero summon.
+[09:28:05] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Projectile]
+[09:28:07] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_projectile: main hand holds anime_multiverse:vassal_projectile
+[09:28:07] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_projectile client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_projectile 1=anime_multiverse:multiverse_wiki]
+[09:28:07] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_projectile server: menu InventoryMenu, mode SURVIVAL, bound true, kind PROJECTILE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_projectile 1=anime_multiverse:multiverse_wiki]
+[09:28:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Projectile. Its level, forms and mastery are gone.
+[09:28:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Katana Arts] due to the lack of Magicule.
+[09:28:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Katana. They summon it with the summon key, or /multiverse hero summon.
+[09:28:08] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Katana]
+[09:28:10] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_katana: main hand holds anime_multiverse:vassal_katana
+[09:28:10] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_katana client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_katana 1=anime_multiverse:multiverse_wiki]
+[09:28:10] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_katana server: menu InventoryMenu, mode SURVIVAL, bound true, kind KATANA, summoned true, selected 0, stacks [0=anime_multiverse:vassal_katana 1=anime_multiverse:multiverse_wiki]
+[09:28:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Katana. Its level, forms and mastery are gone.
+[09:28:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Scythe Arts] due to the lack of Magicule.
+[09:28:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Scythe. They summon it with the summon key, or /multiverse hero summon.
+[09:28:12] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Scythe]
+[09:28:14] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_scythe: main hand holds anime_multiverse:vassal_scythe
+[09:28:14] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_scythe client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_scythe 1=anime_multiverse:multiverse_wiki]
+[09:28:14] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_scythe server: menu InventoryMenu, mode SURVIVAL, bound true, kind SCYTHE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_scythe 1=anime_multiverse:multiverse_wiki]
+[09:28:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Scythe. Its level, forms and mastery are gone.
+[09:28:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Fan Arts] due to the lack of Magicule.
+[09:28:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Fan. They summon it with the summon key, or /multiverse hero summon.
+[09:28:15] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Fan]
+[09:28:17] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_fan: main hand holds anime_multiverse:vassal_fan
+[09:28:17] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_fan client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_fan 1=anime_multiverse:multiverse_wiki]
+[09:28:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_fan server: menu InventoryMenu, mode SURVIVAL, bound true, kind FAN, summoned true, selected 0, stacks [0=anime_multiverse:vassal_fan 1=anime_multiverse:multiverse_wiki]
+[09:28:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Fan. Its level, forms and mastery are gone.
+[09:28:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Harpoon Arts] due to the lack of Magicule.
+[09:28:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Harpoon. They summon it with the summon key, or /multiverse hero summon.
+[09:28:18] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Harpoon]
+[09:28:20] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_harpoon: main hand holds anime_multiverse:vassal_harpoon
+[09:28:20] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_harpoon client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_harpoon 1=anime_multiverse:multiverse_wiki]
+[09:28:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_harpoon server: menu InventoryMenu, mode SURVIVAL, bound true, kind HARPOON, summoned true, selected 0, stacks [0=anime_multiverse:vassal_harpoon 1=anime_multiverse:multiverse_wiki]
+[09:28:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Harpoon. Its level, forms and mastery are gone.
+[09:28:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Chain Arts] due to the lack of Magicule.
+[09:28:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Chain. They summon it with the summon key, or /multiverse hero summon.
+[09:28:22] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Chain]
+[09:28:24] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_chain: main hand holds anime_multiverse:vassal_chain
+[09:28:24] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_chain client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_chain 1=anime_multiverse:multiverse_wiki]
+[09:28:24] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_chain server: menu InventoryMenu, mode SURVIVAL, bound true, kind CHAIN, summoned true, selected 0, stacks [0=anime_multiverse:vassal_chain 1=anime_multiverse:multiverse_wiki]
+[09:28:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Chain. Its level, forms and mastery are gone.
+[09:28:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Carriage Arts] due to the lack of Magicule.
+[09:28:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Carriage. They summon it with the summon key, or /multiverse hero summon.
+[09:28:25] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Carriage]
+[09:28:27] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_carriage: main hand holds anime_multiverse:vassal_carriage
+[09:28:27] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_carriage client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_carriage 1=anime_multiverse:multiverse_wiki]
+[09:28:27] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_carriage server: menu InventoryMenu, mode SURVIVAL, bound true, kind CARRIAGE, summoned true, selected 0, stacks [0=anime_multiverse:vassal_carriage 1=anime_multiverse:multiverse_wiki]
+[09:28:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Carriage. Its level, forms and mastery are gone.
+[09:28:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Book Arts] due to the lack of Magicule.
+[09:28:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Book. They summon it with the summon key, or /multiverse hero summon.
+[09:28:28] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Book]
+[09:28:30] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_book: main hand holds anime_multiverse:vassal_book
+[09:28:30] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_book client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_book 1=anime_multiverse:multiverse_wiki]
+[09:28:30] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_book server: menu InventoryMenu, mode SURVIVAL, bound true, kind BOOK, summoned true, selected 0, stacks [0=anime_multiverse:vassal_book 1=anime_multiverse:multiverse_wiki]
+[09:28:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Book. Its level, forms and mastery are gone.
+[09:28:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Mirror Arts] due to the lack of Magicule.
+[09:28:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Mirror. They summon it with the summon key, or /multiverse hero summon.
+[09:28:32] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Mirror]
+[09:28:34] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_mirror: main hand holds anime_multiverse:vassal_mirror
+[09:28:34] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_mirror client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_mirror 1=anime_multiverse:multiverse_wiki]
+[09:28:34] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_mirror server: menu InventoryMenu, mode SURVIVAL, bound true, kind MIRROR, summoned true, selected 0, stacks [0=anime_multiverse:vassal_mirror 1=anime_multiverse:multiverse_wiki]
+[09:28:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Mirror. Its level, forms and mastery are gone.
+[09:28:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Musical Instrument Arts] due to the lack of Magicule.
+[09:28:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Musical Instrument. They summon it with the summon key, or /multiverse hero summon.
+[09:28:35] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Musical Instrument]
+[09:28:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_instrument: main hand holds anime_multiverse:vassal_instrument
+[09:28:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_instrument client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_instrument 1=anime_multiverse:multiverse_wiki]
+[09:28:37] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_instrument server: menu InventoryMenu, mode SURVIVAL, bound true, kind INSTRUMENT, summoned true, selected 0, stacks [0=anime_multiverse:vassal_instrument 1=anime_multiverse:multiverse_wiki]
+[09:28:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Musical Instrument. Its level, forms and mastery are gone.
+[09:28:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Failed to acquire [Vassal Sewing Set Arts] due to the lack of Magicule.
+[09:28:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Bound Dev to the Vassal Sewing Set. They summon it with the summon key, or /multiverse hero summon.
+[09:28:38] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Replaced a slot on Armor Stand with [Vassal Sewing Set]
+[09:28:40] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_sewing_set: main hand holds anime_multiverse:vassal_sewing_set
+[09:28:40] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_sewing_set client: selected 0, menu InventoryMenu, stacks [0=anime_multiverse:vassal_sewing_set 1=anime_multiverse:multiverse_wiki]
+[09:28:40] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] hero vassal_sewing_set server: menu InventoryMenu, mode SURVIVAL, bound true, kind SEWING_SET, summoned true, selected 0, stacks [0=anime_multiverse:vassal_sewing_set 1=anime_multiverse:multiverse_wiki]
+[09:28:42] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Released Dev from the Vassal Sewing Set. Its level, forms and mastery are gone.
+[09:28:42] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was InventoryMenu, now InventoryMenu; inventory sent again
