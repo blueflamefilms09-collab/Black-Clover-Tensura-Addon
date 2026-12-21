@@ -36,7 +36,7 @@ Grimoires, relics, Djinn, Beast Wills, Gacha followers, dungeons and bosses, all
 
 1. Install **Minecraft 1.21.1** with **NeoForge 21.1+**.
 2. Install the required mods: **Tensura: Reincarnated 2.0.1.0+**, **ManasCore 4.0.0.2+**, Architectury, GeckoLib, SmartBrainLib and TerraBlender. Better Combat and Curios are optional and add melee swings and worn-relic slots.
-3. Download `multiverse-of-anime-7.2.0.jar` from the [**Releases**](../../releases) page (every green build publishes a pre-release).
+3. Download `multiverse-of-anime-7.3.0.jar` from the [**Releases**](../../releases) page (every green build publishes a pre-release).
 4. Put the jar in the `mods` folder of the **server and every player's client**.
 
 First steps in game: `/tensura edit <player> ability grant anime_multiverse:summoner` gives a skill; settings live in `world/serverconfig/` and `config/`.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.3.0: redrawn party icons, Finishing Flash clean-up
+
+- **REPLACED (Summoner lane d22920f0):** all 30 party skill icons redrawn (pixel-built, lit from the upper left; frame ticks: 2 Extra, 3 Unique, 5 Ultimate; sparkles on Unique/Ultimate, a crown on Ultimate). The old PNGs are kept in `textures/skill/classic/party_v1/` (all 30), but there is NO setting that switches back to them yet. Honest verdict of the lane: cleaner and more consistent, still code-drawn and below the Sharingan icon's detail; no animated glint strip; not checked in a game (no Minecraft in its container); no image-tool credits spent.
+- **CHANGED (Shinso lane 2b71a161):** Finishing Flash: the disc and the server lance (a tall pillar) are removed; what remains is a thin vertical beam, NOT the horizontal straight cut of the research clip (the lane is still working on the direction).
+- **KEPT:** everything from 7.2.0. **COST:** Flash = 1 packet, at most 11 quads; icons are textures.
+- **NOT DONE:** icon glint strips and an icon setting; Finishing Flash direction; creature sounds and moves. Not seen in a game.
+
 ## 7.2.0: 48 new creature models and species (Summoner lane)
 
 - **NEW (Summoner lane 3a0ba66e, pushed onto this branch by the lane at the owner's request):** 48 creature models built from the owner's turnaround sheets by `tools/creature_voxel/build_models.py` (a voxel-hull tool = script fallback, not Blender/Blockbench; they look coarse) and 48 new species with stats by rank.
