@@ -237,10 +237,9 @@ final class SystemCast {
             hit(p, sl, t, c.raw);
             n++;
         }
-        // a summoned blade of space: a gate opens before the wielder, spectral swords hang in it, one rift per 8 blocks cuts along the line (at most 3 rifts + 2 gates = 5 shapes)
+        // a summoned blade of space: a gate opens before the wielder, spectral swords hang in it, one rift per 8 blocks cuts along the line (at most 3 rifts + 1 gate = 4 shapes; the swords themselves are drawn by the client)
         Vec3 gate = eye.add(look.scale(1.8));
         VfxSpawn.send(sl, VfxShape.SPACE_PORTAL, gate, gate.add(look), 0xFFFFE9A8, 24, 1.6f);
-        VfxSpawn.send(sl, VfxShape.WEAPON_CONSTRUCTS, p.position().add(0, 1.2, 0), gate, 0xFFFFF4C2, 24, 1.2f);
         for (int i = 1; i <= 3; i++) { Vec3 pt = eye.add(look.scale(c.range * i / 3.0)); VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, pt, pt.add(look), 0xFFFFF4C2, 14, 1.0f); }
         sl.playSound(null, p.blockPosition(), SoundEvents.TRIDENT_RIPTIDE_3.value(), SoundSource.PLAYERS, 0.9f, 1.6f);
         return true;

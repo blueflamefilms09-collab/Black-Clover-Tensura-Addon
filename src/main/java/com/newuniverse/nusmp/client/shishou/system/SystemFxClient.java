@@ -200,7 +200,20 @@ public final class SystemFxClient {
                 double cx = sx + (ex - sx) * t, cy = sy + (ey - sy) * t, cz = sz + (ez - sz) * t;
                 line(sx, sy, sz, cx, cy, cz, 0.55f * (1f - p), STREAK, B, a);
                 line(sx, sy, sz, cx, cy, cz, 0.2f, STREAK, A, a);
-                for (int i = 1; i <= 6; i++) { double u = t * i / 7.0; bb(sx + (ex - sx) * u, sy + (ey - sy) * u, sz + (ez - sz) * u, 0.35f, 0.35f, i, FLARE, A, a * (1f - p)); }
+                // four spectral blades in the Shinso make (silver blade, gold guard, cyan gem) hang in a fan, then fly along the cut (2 + 4x4 = 18 quads, inside the budget of 20)
+                float launch = ease(Math.max(0f, Math.min(1f, (p - 0.3f) * 1.8f))), sa = a * (p > 0.8f ? (1f - p) * 5f : 1f);
+                for (int i = 0; i < 4; i++) {
+                    double sp = i - 1.5, fan = sp * 0.07;
+                    double bx = ox + dx * 1.8 + rx * sp * 0.85, by = oy + 0.3 - Math.abs(sp) * 0.18, bz = oz + dz * 1.8 + rz * sp * 0.85;
+                    double ddx = dx + rx * fan, ddy = dy, ddz = dz + rz * fan, dl = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
+                    ddx /= dl; ddy /= dl; ddz /= dl;
+                    double th = launch * (size - 2.0), gx = bx + ddx * th, gy = by + ddy * th, gz = bz + ddz * th;       // the guard
+                    double tx = gx + ddx * 2.4, ty = gy + ddy * 2.4, tz = gz + ddz * 2.4;                                 // the tip
+                    line(gx, gy, gz, tx, ty, tz, 0.26f, STREAK, B, sa * 0.8f);                                           // blade glow
+                    line(gx, gy, gz, tx, ty, tz, 0.10f, STREAK, A, sa);                                                  // blade edge
+                    line(gx - rx * 0.32, gy, gz - rz * 0.32, gx + rx * 0.32, gy, gz + rz * 0.32, 0.12f, STREAK, 0xEFE589, sa);   // gold guard
+                    bb(gx + ddx * 0.12, gy + ddy * 0.12, gz + ddz * 0.12, 0.18f, 0.18f, 0f, FLARE, 0x78DCF5, sa);           // the cyan gem
+                }
             }
             case LANCE -> {                                                                               // Core Pierce: one white lance flies out and a ring opens where it ends
                 double ex = ox + dx * size, ey = oy + dy * size, ez = oz + dz * size;
