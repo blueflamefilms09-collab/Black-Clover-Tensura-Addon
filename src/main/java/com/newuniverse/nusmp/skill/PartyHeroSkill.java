@@ -281,7 +281,7 @@ public class PartyHeroSkill extends NUSkill {
     private record Fall(long tick, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, Vec3 at) {}
     private static final java.util.Map<java.util.UUID, Fall> FALLS = new java.util.HashMap<>(), RISE = new java.util.HashMap<>();
 
-    public static void onPlayerDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+    public static void onPartyDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer d) || d.level().isClientSide) return;
         long now = d.server.overworld().getGameTime();
         FALLS.values().removeIf(f -> now - f.tick() > 1800); RISE.values().removeIf(f -> now - f.tick() > 1800);
@@ -299,7 +299,7 @@ public class PartyHeroSkill extends NUSkill {
     }
 
     /** The prayed-for player respawns: back where they fell, at half health. */
-    public static void onRespawn(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) {
+    public static void onPartyRespawn(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide) return;
         Fall f = RISE.remove(p.getUUID());
         if (f == null || p.server.overworld().getGameTime() - f.tick() > 1800) return;
