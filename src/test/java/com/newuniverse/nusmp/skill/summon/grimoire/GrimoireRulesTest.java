@@ -72,4 +72,22 @@ class GrimoireRulesTest {
         assertEquals(6, GrimoireRules.nextPlus(6));
         assertEquals(0, GrimoireRules.nextPlus(-9));
     }
+
+    @Test
+    void pagesOpenWithMasteryAndOnlyInsectAndBeastAreMadeDirectly() {
+        assertTrue(GrimoireRules.pageOpen(0, 0, false) && GrimoireRules.pageOpen(1, 0, false));
+        assertFalse(GrimoireRules.pageOpen(2, 0.05, false));
+        assertTrue(GrimoireRules.pageOpen(2, 0.10, false));
+        assertFalse(GrimoireRules.pageOpen(3, 0.19, false));
+        assertFalse(GrimoireRules.pageOpen(4, 0.34, false));
+        assertTrue(GrimoireRules.pageOpen(4, 0.35, false));
+        assertFalse(GrimoireRules.pageOpen(5, 1.0, false));
+        assertTrue(GrimoireRules.pageOpen(5, 0.0, true));
+        assertTrue(GrimoireRules.mayCreate(GrimoireCatalog.index("denka"), 0));           // insect
+        assertTrue(GrimoireRules.mayCreate(GrimoireCatalog.index("pochi"), 0));          // beast
+        assertFalse(GrimoireRules.mayCreate(GrimoireCatalog.index("kokko"), 1.0));       // bird: by fusion
+        assertFalse(GrimoireRules.mayCreate(GrimoireCatalog.index("dradra"), 1.0));      // dragon: by fusion
+        assertFalse(GrimoireRules.mayCreate(GrimoireCatalog.index("rook"), 0.3));        // an own follower: not before 60 %
+        assertTrue(GrimoireRules.mayCreate(GrimoireCatalog.index("rook"), 0.6));
+    }
 }

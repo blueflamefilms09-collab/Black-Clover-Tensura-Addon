@@ -24,7 +24,7 @@ class SummonerMovesTest {
             for (var st : pr.awakened()) assertTrue(SummonerMoves.bounded(st), s.id + " awakened");
             assertTrue(GrimoireCatalogHolder.has(s.id), s.id);
         }
-        assertEquals(43, n);
+        assertEquals(91, n);
     }
 
     @Test

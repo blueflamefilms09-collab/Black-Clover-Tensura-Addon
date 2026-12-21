@@ -113,7 +113,7 @@ public final class SummonerSelfTests {
             for (var st : pr.special()) if (!com.newuniverse.nusmp.skill.rules.SummonerMoves.bounded(st)) return Result.fail("a special step of " + sp.id + " is out of bounds");
             for (var st : pr.awakened()) if (!com.newuniverse.nusmp.skill.rules.SummonerMoves.bounded(st)) return Result.fail("an awakened step of " + sp.id + " is out of bounds");
         }
-        if (newOnes != 43) return Result.fail("expected 43 followers on the move table, found " + newOnes);
+        if (newOnes != 91) return Result.fail("expected 91 followers on the move table, found " + newOnes);
         int moves = 0;
         for (var sp : com.newuniverse.nusmp.skill.rules.SummonSpecies.values()) {
             var mv = com.newuniverse.nusmp.skill.rules.SummonerSpecials.of(sp);

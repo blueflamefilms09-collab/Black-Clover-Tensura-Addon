@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.4.0: Summoner fixes from the owner's test
+
+- **CHANGED (Summoner lane 2665ffd1):** cards that need no crystal (Rank H/G/F) cost no magicules and creative pays nothing; only Insect and Beast cards are made directly, other kinds come from fusing, the owner's extra followers need 60% mastery; grimoire pages open by mastery (Fuse 10%, Army 20%, Power 35%, God only for the Ultimate; the server refuses clicks on a shut page); the 48 new creatures get special and awakened moves (91 followers on the move table); card portraits for the 48 creatures.
+- **KEPT:** everything else.
+- **COST:** no new entities or packets; page checks are one server-side comparison per click.
+- **NOT DONE / caveats:** the mastery thresholds are the lane's own choice (owner may change them); not played in a game.
+
 ## 7.3.0: redrawn party icons, Finishing Flash clean-up
 
 - **REPLACED (Summoner lane d22920f0):** all 30 party skill icons redrawn (pixel-built, lit from the upper left; frame ticks: 2 Extra, 3 Unique, 5 Ultimate; sparkles on Unique/Ultimate, a crown on Ultimate). The old PNGs are kept in `textures/skill/classic/party_v1/` (all 30), but there is NO setting that switches back to them yet. Honest verdict of the lane: cleaner and more consistent, still code-drawn and below the Sharingan icon's detail; no animated glint strip; not checked in a game (no Minecraft in its container); no image-tool credits spent.
