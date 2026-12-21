@@ -85,3 +85,10 @@ Icons, second pass (owner liked the ORIGINAL scales-and-contract icon, wanted it
 
 ## Fix: scroll and book cut off on the right (owner screenshot, 2026-12-21)
 - Cause: the clip rectangle (`enableScissor`) works in screen coordinates and ignores the scale-up of the scroll, so everything right of a fixed line was cut ("Silver To", only two and a half icons). Now the rectangle is converted with the same scale and offset in `PactScreen` and `PactBookScreen`. No other cost change.
+
+## Storage is now the Vault of Contracts (owner, 2026-12-21) - REPLACED (the old item storage is kept, behind an admin command)
+- The Storage button / mode no longer opens an item storage (Tensura's screen opened nothing in game). It opens `PactVaultScreen`: a steel vault wheel. Turn it once round (drag with the mouse, or A / D, or the arrow keys), with a ticking sound each 30 degrees and an iron door clunk when it opens. Then every contract the player is a party to is a small vault, 4 per screen, with the deal's name, the other player's name, the state (in force / waiting / kept / broken) and the number; click a vault to read that contract (the contract book). Arrow keys or the < > buttons flip the pages. With 0 contracts there are 0 vaults ("Empty" frames), each deal brings one.
+- No new packet, no new server logic: it uses the contract list the server already sends (`op list`, at most 60 contracts, asked on opening and when the door opens). Client cost: a few hundred fills per frame.
+- Kept, not removed: the item storage code (`PactStorage`, `PactSpatial`, the Tensura spatial storage) and every item already in it. Admins (and the owner, permission 2) open it with `/pact oldstorage`. Mephisto's Vault power is unchanged.
+- Admin test: `/pact grant`, `/pact age`, and any deal made with `/pact` commands fill the vaults.
+- Not seen in a game. Sounds are the game's own (lever click, iron door, chain, page turn), no new audio file.

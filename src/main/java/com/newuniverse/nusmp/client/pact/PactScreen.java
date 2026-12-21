@@ -167,7 +167,7 @@ public class PactScreen extends Screen {
     private void home(GuiGraphics g, long ticks) {
         String[][] modes = {{"deal_creation", "Make a Deal"}, {"contract_book", "Contract Book"}, {"end_deal", "End a Deal"}, {"storage", "Storage"}};
         Runnable[] acts = {() -> { if (maker) { page = DESK; } else PactClient.toast("Only a deal maker can write a book."); }, () -> { page = LIST; endOnly = false; scroll = 0; },
-                () -> { page = LIST; endOnly = true; scroll = 0; }, () -> PactClient.ask("storage")};
+                () -> { page = LIST; endOnly = true; scroll = 0; }, () -> Minecraft.getInstance().setScreen(new PactVaultScreen(skin.ultimate()))};
         int y = skin.ultimate() ? 65 : 62, f = PactArt.frame(ticks);
         for (int i = 0; i < modes.length; i++) {
             int x = 124 + 42 * i;

@@ -71,6 +71,11 @@ public final class PactCommand {
                         .executes(c -> grant(c.getSource(), EntityArgument.getPlayer(c, "player"), false))
                         .then(Commands.literal("silver").executes(c -> grant(c.getSource(), EntityArgument.getPlayer(c, "player"), false)))
                         .then(Commands.literal("mephisto").executes(c -> grant(c.getSource(), EntityArgument.getPlayer(c, "player"), true)))))
+                .then(Commands.literal("oldstorage").requires(s -> s.hasPermission(2)).executes(c -> {      // the Storage button is the vault wheel now; this opens the old item storage (and the goods in it) so nothing is ever lost
+                    ServerPlayer me = c.getSource().getPlayerOrException();
+                    PactStorage.open(me);
+                    return msg(c.getSource(), "Opened the old item storage.");
+                }))
                 .then(Commands.literal("clear").requires(s -> s.hasPermission(2)).then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                     ServerPlayer p = EntityArgument.getPlayer(c, "player");
                     PactStore st = PactStore.get(c.getSource().getServer());
