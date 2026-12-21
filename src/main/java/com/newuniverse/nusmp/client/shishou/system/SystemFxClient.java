@@ -96,6 +96,7 @@ public final class SystemFxClient {
             Live l = LIVE[i];
             if (l == null || l.st == null) continue;
             float age = now - l.born + partial;
+            if (DEBUG && l.cast == SystemCastRules.Cast.FINISHING_FLASH.ordinal() && now - l.born < 120) age = Math.min(age, 4f);   // screenshot run only: hold the cut at its bright start while the view turns
             if (age >= l.st.life()) { l.st = null; continue; }
             double ddx = l.x - camX, ddy = l.y - camY, ddz = l.z - camZ;
             if (ddx * ddx + ddy * ddy + ddz * ddz > (double) SystemFxRules.RANGE * SystemFxRules.RANGE) continue;
