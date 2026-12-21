@@ -1,5 +1,9 @@
 # Changelog
 
+## 7.0.1: fix the 7.0.0 build (ClientShot stage clash)
+
+- **FIXED:** the Silver Tongue and Shinso lanes both used ClientShot stages 40-46; the Silver Tongue `pact` scene now uses 60-66 (it starts at 60). Everything of 7.0.0 ships here.
+
 ## 7.0.0: Silver Tongue lane, Shinso effects made visible (version rolled over from 6.99)
 
 - **NEW (Silver Tongue lane 212992f1):** crisp original-composition icons for Silver Tongue / Mephisto / Client Under Contract, deal storage rebuilt on Tensura's Predator spatial storage (old chest kept as fallback, old goods migrate), scroll/book clip fix (the right half of the page was cut off), `[clientshot][shot-pact]` scene, a bytecode option in the API-dump workflow.
