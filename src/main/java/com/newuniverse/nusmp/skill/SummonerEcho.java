@@ -165,6 +165,9 @@ public final class SummonerEcho {
                     c.getSource().sendSuccess(() -> Component.literal("Echo worlds: " + w.size()), true); return 1; })))
                 .then(Commands.literal("crystal").then(Commands.argument("rank", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 8)).executes(c -> { if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
                     GrimoireServer.giveCrystals(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "rank"), 16); c.getSource().sendSuccess(() -> Component.literal("16 Summoning Crystals of rank " + "HGFEDCBAS".charAt(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "rank"))), true); return 1; })))
+                .then(Commands.literal("plants").executes(c -> { if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    for (var it : new net.minecraft.world.item.Item[]{NUItems.VERDANT_HERB.get(), NUItems.MANA_FRUIT.get(), NUItems.CLEANSING_LEAF.get(), NUItems.VIGOR_SEED.get()}) p.getInventory().add(new ItemStack(it, 4));
+                    c.getSource().sendSuccess(() -> Component.literal("4 of each plant item."), true); return 1; }))
                 .then(Commands.literal("clear").executes(c -> { if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
                     for (String k : new String[]{K_FELL, K_FELL_TYPE, K_FELL_NAME, K_FELL_DIM, K_SAVED, K_WORLDS, K_WAIT, K_LIVE}) p.getPersistentData().remove(k);
                     c.getSource().sendSuccess(() -> Component.literal("Echoes cleared."), true); return 1; }))
