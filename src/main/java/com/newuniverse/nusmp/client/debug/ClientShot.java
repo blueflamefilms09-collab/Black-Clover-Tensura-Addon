@@ -358,11 +358,17 @@ public final class ClientShot {
             case 47 -> {
                 com.newuniverse.nusmp.client.shishou.system.SystemSightOverlay.clear();                          // the previous cast's screen look must not leak into this picture
                 mc.player.connection.sendCommand("multiverse shishou system cast " + SHINSO_FX[fxI]);
-                stage = 44;
+                boolean flash = "finishing_flash".equals(SHINSO_FX[fxI]);
+                stage = flash ? 80 : 44;                                                                          // the flash gets its own view turn (stage 80); stage 48 was never reached
                 mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);
-                wait = "finishing_flash".equals(SHINSO_FX[fxI]) ? 3 : 16;                                          // the flash is short and the wielder dashes away from it: shoot it at once
+                wait = flash ? 4 : 16;                                          // the flash is short and the wielder dashes away from it: shoot it at once
             }
             case 48 -> { mc.player.connection.sendCommand("tp @s ~ ~ ~ 80 0"); stage = 44; wait = 9; }                    // the line runs ahead of him: turn the view 80 degrees so the line is seen from the side
+            case 80 -> {                                                                                       // Finishing Flash: turn the local player 90 degrees client-side, the cut then lies across the view
+                float yaw = mc.player.getYRot() + 90f;
+                mc.player.setYRot(yaw); mc.player.yRotO = yaw; mc.player.setYHeadRot(yaw); mc.player.yHeadRotO = yaw; mc.player.yBodyRot = yaw; mc.player.yBodyRotO = yaw;
+                stage = 44; wait = 3;
+            }
             case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 45; }
             case 45 -> { shot(mc, "system_shinso_takeover"); stage = 9; wait = 10; }
             default -> {
