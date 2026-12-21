@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.2.0: 48 new creature models and species (Summoner lane)
+
+- **NEW (Summoner lane 3a0ba66e, pushed onto this branch by the lane at the owner's request):** 48 creature models built from the owner's turnaround sheets by `tools/creature_voxel/build_models.py` (a voxel-hull tool = script fallback, not Blender/Blockbench; they look coarse) and 48 new species with stats by rank.
+- **KEPT:** everything from 7.1.0. **COST:** models/species are data; no new per-tick work.
+- **NOT DONE:** the new creatures have no special moves and no sounds yet; the party icons are still being drawn (not in this release). Not seen in a game.
+
 ## 7.1.0: plant creatures that make magic items
 
 - **NEW (Summoner lane c6a9a35e):** every plant-type (Grass) creature of the grimoire is small (scale 0.6), never attacks and stays behind its owner; it makes the anime's magic items: Verdant Herb (heal), Mana Fruit (restores magicules), Cleansing Leaf (clears bad effects), Vigor Seed (strength and speed). About one item per 12-60 s per plant creature, at most 8 held. Admin: `/multiverse summoner echo plants`.
