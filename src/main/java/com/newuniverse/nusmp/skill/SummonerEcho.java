@@ -61,6 +61,7 @@ public final class SummonerEcho {
      */
     public static void onFollowerHurt(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof com.newuniverse.nusmp.skill.summon.SummonBeast) || e.getEntity().level().isClientSide) return;
+        if (e.getSource().getEntity() == null && e.getSource().getDirectEntity() == null && !e.getSource().is(net.minecraft.tags.DamageTypeTags.BYPASSES_INVULNERABILITY)) { e.setCanceled(true); return; }   // no attacker = the "random damage" of the test logs: ignored (the void and /kill still work)
         String id = e.getSource().getMsgId();
         if (id != null && (id.contains("craz") || id.contains("insan") || id.contains("madness"))) e.setCanceled(true);
     }
@@ -135,6 +136,8 @@ public final class SummonerEcho {
                 .then(Commands.literal("world").then(Commands.argument("dimension", StringArgumentType.greedyString()).executes(c -> { if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
                     ListTag w = p.getPersistentData().getList(K_WORLDS, 8); w.add(StringTag.valueOf(StringArgumentType.getString(c, "dimension"))); p.getPersistentData().put(K_WORLDS, w);
                     c.getSource().sendSuccess(() -> Component.literal("Echo worlds: " + w.size()), true); return 1; })))
+                .then(Commands.literal("crystal").then(Commands.argument("rank", com.mojang.brigadier.arguments.IntegerArgumentType.integer(0, 8)).executes(c -> { if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+                    GrimoireServer.giveCrystals(p, com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "rank"), 16); c.getSource().sendSuccess(() -> Component.literal("16 Summoning Crystals of rank " + "HGFEDCBAS".charAt(com.mojang.brigadier.arguments.IntegerArgumentType.getInteger(c, "rank"))), true); return 1; })))
                 .then(Commands.literal("clear").executes(c -> { if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
                     for (String k : new String[]{K_FELL, K_FELL_TYPE, K_FELL_NAME, K_FELL_DIM, K_SAVED, K_WORLDS, K_WAIT, K_LIVE}) p.getPersistentData().remove(k);
                     c.getSource().sendSuccess(() -> Component.literal("Echoes cleared."), true); return 1; }))

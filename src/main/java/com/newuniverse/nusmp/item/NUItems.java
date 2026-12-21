@@ -86,6 +86,15 @@ public final class NUItems {
     public static final DeferredItem<RelicItem> SHROUD_OF_MARGINS = relic("shroud_of_margins", RelicItem.Kind.MARGINS, Rarity.EPIC);
     public static final DeferredItem<RelicItem> CIRCLET_OF_THOUGHT = relic("circlet_of_quickened_thought", RelicItem.Kind.QUICKENED, Rarity.EPIC);
     public static final DeferredItem<Item> GRIMOIRE_SUMMONS = ITEMS.register("grimoire_summons", () -> new com.newuniverse.nusmp.wizard.GrimoireSummonsItem(new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON)));   // 1.6.0
+    // the Summoning Crystals (owner): one per card rank H G F E D C B A S, spent by the grimoire to create a card of that rank (Rank E and above); craft 4 amethyst shards -> H, 3 of a rank -> 1 of the next
+    public static final DeferredItem<Item>[] SUMMON_CRYSTALS = crystals();
+    @SuppressWarnings("unchecked")
+    private static DeferredItem<Item>[] crystals() {
+        DeferredItem<Item>[] out = new DeferredItem[9];
+        String letters = "hgfedcbas";
+        for (int i = 0; i < 9; i++) out[i] = ITEMS.register("summon_crystal_" + letters.charAt(i), () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
+        return out;
+    }
     // the Blank Card (pack file 4): catches the echo of a boss; right-click is handled by SummonerEcho
     public static final DeferredItem<Item> BLANK_CARD = ITEMS.register("blank_card", () -> new com.newuniverse.nusmp.skillshop.BlankCardItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
     // 6.76.0: the witch's skill scrolls (pack file 10): one per kind of skill; the shop rolls the skill when one is bought

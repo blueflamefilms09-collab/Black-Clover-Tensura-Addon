@@ -1,5 +1,12 @@
 # Changelog
 
+## 6.98.0: Summoning Crystals, card Discard, followers ignore attacker-less damage
+
+- **NEW (Summoner lane afd0bc9c):** nine rank-matched Summoning Crystals (`summon_crystal_h` .. `_s`) replace Tensura's magic stone as the cost of creating a grimoire card (craft: 4 amethyst shards = Rank H crystal, 3 of a rank = 1 of the next); admin `/multiverse summoner echo crystal <0-8>`. A Discard button on a card's page throws away one free copy of a card that has no creature (server-checked).
+- **CHANGED (a guess, cause unconfirmed):** summoned followers ignore ALL damage that has no attacker, except the void and `/kill`, to stop the random deaths ("crazed to death" etc.). Send `latest.log` if followers still die.
+- **KEPT:** everything from 6.97.0. **COST:** one damage-source check per hit on a follower; no per-tick work.
+- **NOT DONE:** no boss or dungeon drops of crystals yet; party Unique/Ultimate icons. Not seen in a game.
+
 ## 6.97.0: Shinso armour, effects, takeover banner, Library XP
 
 - **NEW (Shinso lane 51a9ea43):** Shishou armour as a worn geo model `pmx_shishou_armour` (26 boxes, circlet + cat ears, beast head + cyan gem chest, silver-grey plate; built with the NPC armour guide; `tools/blockbench/shishou_armour.bbmodel` written by script because Blockbench cannot run there = fallback), Heavenly Eye and Slow Shield casts, effects after the research clips (Heavenly Eye sketch screen + white spikes, Quick Zone drain, Convergence red circle + flame trails + sword copies, Skill Taker magenta beam, Slow Shield cyan glyph), takeover banner, Library XP. In-game screenshots in `docs/previews/ingame/`.

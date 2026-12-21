@@ -103,6 +103,7 @@ public final class GrimoireBook {
         if (GrimoireView.parts(k.id()) != null) button(g, x + 56, 190, 53, t("split"), k.out() == 0, t(k.out() == 0 ? "tip.split" : "why.split"), () -> ask.send(GrimoireView.SPLIT, k.id(), "", 1));
         else button(g, x + 56, 190, 53, t("summon_all"), free && room, !free ? t("why.all_out") : !room ? t("why.field") : t("tip.summon_all"), () -> ask.send(GrimoireView.SUMMON, k.id(), "", k.count() - k.out()));
         button(g, x + 112, 190, 54, t("recall"), out, out ? t("tip.recall") : t("why.none_out"), () -> ask.send(GrimoireView.RECALL, k.id(), "", 0));
+        button(g, x + 84, 222, 82, t("discard"), k.count() - k.out() > 0 && com.newuniverse.nusmp.skill.rules.SummonSpecies.byId(k.id()) == null, t("tip.discard"), () -> ask.send(GrimoireView.DISCARD, k.id(), "", 1));
         button(g, x, 206, 81, t("awaken"), out && calm, !out ? t("why.none_out") : !calm ? t("why.wait") + " " + time(k.awaken()) : t("tip.awaken"), () -> ask.send(GrimoireView.AWAKEN, k.id(), "", 0));
         button(g, x + 84, 206, 82, t("strengthen"), k.plus() < 6, k.plus() < 6 ? t("tip.strengthen") : t("why.max"), () -> ask.send(GrimoireView.STRENGTHEN, k.id(), "", 0));
     }
