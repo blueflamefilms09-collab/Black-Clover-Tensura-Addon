@@ -82,3 +82,6 @@ Icons, second pass (owner liked the ORIGINAL scales-and-contract icon, wanted it
 - Goods in the old paged chest are moved in the first time the new storage opens (nothing lost, nothing doubled); anything that does not fit stays in the old list. The old chest still opens for the Vault and when the player has no deal skill to hold the new one.
 - Not seen in a game. Risks: the Tensura screen's behaviour with 135/243 places (Predator has 63) - if it scrolls badly, lower `PLACES`.
 - Worst case: one container of <=243 stacks built per press, no ticking work, no extra packets beyond Tensura's one open packet.
+
+## Fix: scroll and book cut off on the right (owner screenshot, 2026-12-21)
+- Cause: the clip rectangle (`enableScissor`) works in screen coordinates and ignores the scale-up of the scroll, so everything right of a fixed line was cut ("Silver To", only two and a half icons). Now the rectangle is converted with the same scale and offset in `PactScreen` and `PactBookScreen`. No other cost change.
