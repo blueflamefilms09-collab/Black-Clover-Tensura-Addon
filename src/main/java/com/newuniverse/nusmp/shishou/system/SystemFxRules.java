@@ -25,8 +25,8 @@ public final class SystemFxRules {
         put(SystemCastRules.Cast.DIMENSION_SWORD, Shape.BLADE, 0xFFFFFF, 0x8FD8FF, 16, 16f);
         put(SystemCastRules.Cast.CORE_PIERCE, Shape.LANCE, 0xFFFFFF, 0xFFE9A8, 12, 24f);
         put(SystemCastRules.Cast.GUARDIAN_ARMOUR, Shape.SHELL, 0xFFD700, 0xFFF4C2, 40, 1.6f);
-        put(SystemCastRules.Cast.QUICK_ZONE, Shape.RIPPLE, 0x7FA8FF, 0xC9A6FF, 34, 12f);
-        put(SystemCastRules.Cast.FINISHING_FLASH, Shape.FLASH_LINE, 0xFFFFFF, 0xFFF4C2, 10, 30f);
+        put(SystemCastRules.Cast.QUICK_ZONE, Shape.RIPPLE, 0x9FB3C8, 0xDDE8F5, 40, 12f);
+        put(SystemCastRules.Cast.FINISHING_FLASH, Shape.FLASH_LINE, 0xFFFFFF, 0xFFF4C2, 24, 30f);
         put(SystemCastRules.Cast.SENSORY, Shape.SCAN, 0x7FE9FF, 0xFFFFFF, 30, 3f);
         put(SystemCastRules.Cast.PARALLEL_THOUGHT, Shape.ORBITS, 0x9FD8FF, 0xFFFFFF, 44, 1.8f);
         put(SystemCastRules.Cast.FORM_CHANGE, Shape.BLADES_SPIN, 0xFFE9A8, 0xC9A6FF, 30, 2.4f);

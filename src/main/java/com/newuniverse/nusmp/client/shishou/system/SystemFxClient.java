@@ -220,12 +220,15 @@ public final class SystemFxClient {
                 }
                 for (int i = 0; i < 16; i++) { double ang = i * Math.PI / 8 - age * 0.04; float r = size * ease(p); bb(ox + Math.cos(ang) * r, oy - 0.6, oz + Math.sin(ang) * r, 0.22f, 0.22f, 0f, DOT, i % 2 == 0 ? A : B, a); }
             }
-            case FLASH_LINE -> {                                                                          // Finishing Flash: a thin white line through everything, a cross flare at its root
+            case FLASH_LINE -> {                                                                          // Finishing Flash: one thick white cut through everything, a bright core, a cross flare at the root and a burst at the far end
                 double ex = ox + dx * size, ey = oy + dy * size, ez = oz + dz * size;
-                line(ox, oy, oz, ex, ey, ez, 0.12f + 0.5f * (1f - p), STREAK, A, a);
-                line(ox, oy, oz, ex, ey, ez, 0.06f, STREAK, B, a);
-                bb(ox + dx * 1.5, oy + dy * 1.5, oz + dz * 1.5, 2.5f * (1f - p) + 0.5f, 2.5f * (1f - p) + 0.5f, 0f, FLARE, A, a);
-                for (int i = 1; i <= 5; i++) bb(ox + dx * size * i / 6, oy + dy * size * i / 6, oz + dz * size * i / 6, 0.5f, 0.5f, age * 0.2f, FLARE, B, a * 0.7f);
+                float w = 0.45f + 1.1f * (1f - p);
+                line(ox, oy, oz, ex, ey, ez, w, STREAK, A, a);
+                line(ox, oy, oz, ex, ey, ez, w * 0.45f, STREAK, B, a);
+                line(ox, oy, oz, ex, ey, ez, 0.14f, STREAK, 0xFFFFFF, a);
+                bb(ox + dx * 1.5, oy + dy * 1.5, oz + dz * 1.5, 3.4f * (1f - p) + 0.8f, 3.4f * (1f - p) + 0.8f, 0f, FLARE, A, a);
+                bb(ex, ey, ez, 4.2f * (1f - p) + 0.6f, 4.2f * (1f - p) + 0.6f, age * 0.1f, FLARE, A, a);
+                for (int i = 1; i <= 6; i++) bb(ox + dx * size * i / 7, oy + dy * size * i / 7, oz + dz * size * i / 7, 0.9f, 0.9f, age * 0.2f, FLARE, B, a * 0.8f);
             }
             case SCAN -> {                                                                                // Shinso Sensory: frames of light travel forward and a vertical sweep reads what they pass
                 for (int k = 0; k < 3; k++) {

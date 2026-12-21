@@ -171,7 +171,7 @@ final class SystemCast {
         for (int i = 0; i < 5; i++) {                                                                                 // five translucent copies, each firing in orange-red and golden flame
             double a = i * Math.PI * 2 / 5;
             Vec3 from = at.add(Math.cos(a) * 5, 3.2, Math.sin(a) * 5);
-            VfxSpawn.send(sl, VfxShape.FLAME_TRAIL, from, core, i % 2 == 0 ? 0xFFFF4500 : 0xFFFFC93C, 18, 1.0f);
+            VfxSpawn.send(sl, VfxShape.FIRE_SPEAR, from, core, i % 2 == 0 ? 0xFFFF4500 : 0xFFFFC93C, 28, 1.9f);
         }
         VfxSpawn.send(sl, VfxShape.WEAPON_CONSTRUCTS, at.add(0, 1.2, 0), core, 0xFFBFE8FF, 24, 1.2f);                    // the sword copies, white-blue, round the target
         return true;
@@ -221,7 +221,8 @@ final class SystemCast {
             Vec3 shift = look.scale(d).multiply(1, 0, 1);
             if (sl.noCollision(p.getBoundingBox().move(shift)) && sl.getWorldBorder().isWithinBounds(p.getBoundingBox().move(shift))) { p.teleportTo(p.getX() + shift.x, p.getY(), p.getZ() + shift.z); break; }
         }
-        VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, from, p.position().add(0, 1, 0), 0xFFFFFFFF, 8, 1.4f);   // one white line
+        VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, from, p.position().add(0, 1, 0), 0xFFFFFFFF, 20, 2.8f);   // one thick white line
+        VfxSpawn.send(sl, VfxShape.SPATIAL_RIFT, p.position().add(0, 1, 0), p.position().add(0, 1, 0).add(look), 0xFFFFFFFF, 16, 1.6f);   // and a flash where he lands
         sl.playSound(null, p.blockPosition(), SoundEvents.PLAYER_ATTACK_SWEEP, SoundSource.PLAYERS, 1.0f, 0.6f);
         return true;
     }
@@ -294,7 +295,7 @@ final class SystemCast {
             t.addEffect(new MobEffectInstance(MobEffects.DIG_SLOWDOWN, 160, 3, false, false));
         }
         Vec3 at = p.position().add(0, 0.2, 0);
-        VfxSpawn.send(sl, VfxShape.WIND_RING, at, at, 0xFF9FB3C8, 40, 3.5f);                                  // gold rings spread over the ground: the zone
+        VfxSpawn.send(sl, VfxShape.MAGIC_CIRCLE, at, at.add(0, 1, 0), 0xFF9FB3C8, 50, 3.2f);                                  // gold rings spread over the ground: the zone
         return true;
     }
 

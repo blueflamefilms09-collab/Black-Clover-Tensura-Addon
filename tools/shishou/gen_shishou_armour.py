@@ -45,9 +45,10 @@ a.box("armorRightBoot", [-4, 0, -2], [4, 7, 4], boot, .45, seed=8)
 
 # ---- head: NO helmet. A gold circlet with a cyan brow gem and two cat ears (face stays free)
 a.box("armorHead", [-4, 30.1, -4], [8, 1, 8], {"front": ["gggvvggg"], "back": ["gggggggg"], "left": ["gggggggg"], "right": ["gggggggg"], "top": rows("q", 8, 8), "bottom": rows("q", 8, 8)}, .55, seed=2)
-for ox, rz, fr in ((-4.0, -6, ["ppv", "ppp", "ppp"]), (1.0, 6, ["vpp", "ppp", "ppp"])):                              # cat ears: a silver base with a cyan inner, and a tip
-    a.box("armorHead", [ox, 32.0, -1.6], [3, 3, 1], {"front": fr, "back": ["ppp"] * 3, "left": ["p"] * 3, "right": ["p"] * 3, "top": ["ppp"], "bottom": ["qqq"]}, 0, [0, 0, rz], [ox + 1.5, 32, -1], seed=4)
-    a.box("armorHead", [ox + 1.0, 35.0, -1.6], [1, 2, 1], {"front": ["p", "p"], "back": ["p", "p"], "left": ["p", "p"], "right": ["p", "p"], "top": ["p"], "bottom": ["q"]}, 0, [0, 0, rz], [ox + 1.5, 32, -1], seed=4)
+for ox, rz in ((-3.6, -4), (0.6, 4)):                                                                              # cat ears: short and triangular (a wide base, a narrower middle, a tip), silver outside, cyan inside
+    a.box("armorHead", [ox, 32.0, -1.6], [3, 2, 1], {"front": ["pvp", "vvv"], "back": ["ppp", "ppp"], "left": ["p", "p"], "right": ["p", "p"], "top": ["ppp"], "bottom": ["qqq"]}, 0, [0, 0, rz], [ox + 1.5, 32, -1], seed=4)
+    a.box("armorHead", [ox + 0.5, 34.0, -1.6], [2, 1, 1], {"front": ["vv"], "back": ["pp"], "left": ["p"], "right": ["p"], "top": ["pp"], "bottom": ["qq"]}, 0, [0, 0, rz], [ox + 1.5, 32, -1], seed=4)
+    a.box("armorHead", [ox + 1.0, 35.0, -1.6], [1, 1, 1], {"front": ["p"], "back": ["p"], "left": ["p"], "right": ["p"], "top": ["p"], "bottom": ["p"]}, 0, [0, 0, rz], [ox + 1.5, 32, -1], seed=4)
 
 a.save(os.path.join(A, "geo", "entity", "pmx_shishou_armour"), kit=True)
 tex = os.path.join(A, "textures", "entity", "pmx_shishou_armour.png")
