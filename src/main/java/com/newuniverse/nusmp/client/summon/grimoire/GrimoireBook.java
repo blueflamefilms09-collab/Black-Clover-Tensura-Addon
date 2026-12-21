@@ -126,6 +126,7 @@ public final class GrimoireBook {
         stat(g, t("price"), num(k.cost()), x, TOP + 165); String s = k.stones() == 0 ? t("no_stone") : t("stone") + " " + letter(k.rank()) + ": " + k.have() + " / " + k.stones(); g.text(s, x + PW - g.width(s), TOP + 165, 1, FULL | (stones ? GREEN : RED), false);
         String why = k.ok() ? t("tip.create") : !k.known() ? t("unknown") + " " + recipe(k.type()) : !stones ? t("why.stone") : v.mp() < k.cost() ? t("why.mp") : t("why.slots");
         for (int i = 0; i < 3; i++) { int n = new int[]{1, 5, 10}[i]; button(g, x + i * 56, 206, i == 2 ? 54 : 53, t("make") + " " + n, k.ok(), why, () -> ask.send(GrimoireView.CREATE, k.id(), "", n)); }
+        if (!k.ok()) para(g, why + (v.mp() < k.cost() ? " (" + num(v.mp()) + " / " + num(k.cost()) + ")" : ""), x, 228, PW, 2, RED);
     }
     private String recipe(int out) { for (int a = 0; a < 10; a++) for (int b = a + 1; b < 10; b++) if (GrimoireView.fuse(a, b) == out) return kind(a) + " + " + kind(b) + " = " + kind(out); return t("direct"); }
 

@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.5.2: Shinso Finishing Flash direction fix
+
+- **FIXED (Shinso lane b93335886):** effect packets now start where the wielder stood before the cast; the Finishing Flash line was drawn end-on from the landing spot (that is why it looked like a vertical beam). Includes the lane's debug log and start/end markers for the screenshot run, and new in-game screenshots (docs only).
+- **COST:** none (same packets, a different start point).
+- **NOT DONE:** the lane's screenshot run showed it; not checked by the owner in a real game.
+
+## 7.5.1: Grimoire Make button shows why it is grey
+
+- **CHANGED (Summoner lane a8cda9ed):** when the Grimoire Make button is grey it shows a red reason line (book full / not enough magicules / not enough crystals).
+- **NOT DONE:** the owner's "Make is grey despite many magicules" bug is NOT root-caused; the line is a diagnostic. Creatures still have no sounds. Not tried in Minecraft.
+- **COST:** none (one client text line).
+
 ## 7.5.0: Silver Tongue Vault of Contracts
 
 - **REPLACED (Silver Tongue lane 041528be1):** the Storage button (opened nothing in game) is now the Vault of Contracts: turn a vault wheel (drag or A/D, ticking + door clunk), then one small vault per contract, 4 per screen, with deal name, other player and state; click reads the contract. New client file `PactVaultScreen`, GuiMoveRegistry entry.
