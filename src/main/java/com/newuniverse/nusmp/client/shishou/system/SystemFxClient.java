@@ -207,12 +207,14 @@ public final class SystemFxClient {
                     double bx = ox + dx * 0.6 + rx * sp * 1.7, by = oy + 0.6 - Math.abs(sp) * 0.18, bz = oz + dz * 0.6 + rz * sp * 1.7;
                     double ddx = dx + rx * fan, ddy = dy, ddz = dz + rz * fan, dl = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
                     ddx /= dl; ddy /= dl; ddz /= dl;
-                    double th = launch * (size - 2.0), gx = bx + ddx * th, gy = by + ddy * th, gz = bz + ddz * th;       // the guard
-                    double tx = gx + ddx * 2.4, ty = gy + ddy * 2.4, tz = gz + ddz * 2.4;                                 // the tip
-                    line(gx, gy, gz, tx, ty, tz, 0.26f, STREAK, B, sa * 0.8f);                                           // blade glow
-                    line(gx, gy, gz, tx, ty, tz, 0.10f, STREAK, A, sa);                                                  // blade edge
+                    double th = launch * (size - 2.0), gx = bx + ddx * th, gy = by + 0.8 + ddy * th, gz = bz + ddz * th;  // the guard
+                    double tip = Math.min(1f, launch * 3f);                                                               // hang point-down (end-on they were dots), tip forward to fly
+                    double vx = ddx * tip, vy = ddy * tip - (1 - tip), vz = ddz * tip, vl = Math.max(1e-4, Math.sqrt(vx * vx + vy * vy + vz * vz));
+                    double tx = gx + vx / vl * 2.4, ty = gy + vy / vl * 2.4, tz = gz + vz / vl * 2.4;                     // the tip
+                    line(gx, gy, gz, tx, ty, tz, 0.42f, STREAK, B, sa);                                                  // blade glow
+                    line(gx, gy, gz, tx, ty, tz, 0.16f, STREAK, A, sa);                                                  // blade edge
                     line(gx - rx * 0.32, gy, gz - rz * 0.32, gx + rx * 0.32, gy, gz + rz * 0.32, 0.12f, STREAK, 0xEFE589, sa);   // gold guard
-                    bb(gx + ddx * 0.12, gy + ddy * 0.12, gz + ddz * 0.12, 0.18f, 0.18f, 0f, FLARE, 0x78DCF5, sa);           // the cyan gem
+                    bb(gx, gy, gz, 0.3f, 0.3f, 0f, FLARE, 0x78DCF5, sa);           // the cyan gem
                 }
             }
             case LANCE -> {                                                                               // Core Pierce: one white lance flies out and a ring opens where it ends
