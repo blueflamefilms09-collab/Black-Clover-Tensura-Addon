@@ -180,3 +180,6 @@ FIX (guess, cause unconfirmed): followers now ignore ALL damage that has no atta
 
 ## Chunk 14: crystal drops (owner)
 NEW: a boss killed by a player drops Summoning Crystals into the killer's inventory (rank from the boss's max health: 150 = E, doubling per rank up to S; 1-3 of that rank, 2-5 of the one below; follows the setting `summonerEcho`). The mod's dungeon loot tables (`pocket/*/boss`, `pocket/*/treasury`, `chests/hidden_cache`, `chests/labyrinth_pedestal`) get one extra pool of crystals added at load (`LootTableLoadEvent`, no table file changed): boss rooms ranks D-S, treasuries E-A, lower ranks more likely, 1-3 each. Cost: one check per boss death and one pool per table at load.
+
+## Chunk 15: Last Prayer is a real revive (owner: yes)
+Last Prayer (Seraph of the Garden) now also revives: an ally within 24 blocks who fell in the last 60 s is marked, and when they respawn (within 90 s of the prayer) they appear again where they fell, at half health. The earlier "survive one deadly blow" stays for allies who are still alive. Their dropped items stay where they fell (the usual death rules). State: two small maps of at most 64 entries (server thread only), cleaned after 90 s. Cooldown 120 s.

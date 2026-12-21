@@ -171,6 +171,8 @@ public class PartyHeroSkill extends NUSkill {
             }
             case PRAYER -> {                      // Last Prayer: allies near you survive one deadly blow, back at half health
                 for (ServerPlayer a : allies(p, mv.range())) a.getPersistentData().putLong(K_PRAYER, now + (long) (mv.num("dur", 60) * 20));
+                int back = markFallen(p);             // and a true revive: allies who fell in the last 60 s within 24 blocks come back when they respawn
+                if (back > 0) p.displayClientMessage(Component.literal("Last Prayer: " + back + " fallen ally" + (back > 1 ? "s" : "") + " will rise when they respawn."), true);
                 return true;
             }
             case SHIELD -> {
@@ -272,6 +274,40 @@ public class PartyHeroSkill extends NUSkill {
         if (mv.has("selfheal")) p.heal((float) (p.getMaxHealth() * mv.num("selfheal", 0.1)));
         if (mv.has("teamboost")) for (ServerPlayer a : allies(p, 12)) a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, (int) (mv.num("dur", 10) * 20), 0, false, false));
         return any || !targets.isEmpty();
+    }
+
+    // ---------------------------------------------------------------- Last Prayer: a real revive
+    /** Where and when a player last fell (at most 64 entries, entries older than 90 s are dropped). Server thread only. */
+    private record Fall(long tick, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dim, Vec3 at) {}
+    private static final java.util.Map<java.util.UUID, Fall> FALLS = new java.util.HashMap<>(), RISE = new java.util.HashMap<>();
+
+    public static void onPlayerDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer d) || d.level().isClientSide) return;
+        long now = d.server.overworld().getGameTime();
+        FALLS.values().removeIf(f -> now - f.tick() > 1800); RISE.values().removeIf(f -> now - f.tick() > 1800);
+        if (FALLS.size() < 64) FALLS.put(d.getUUID(), new Fall(now, d.level().dimension(), d.position()));
+    }
+
+    private static int markFallen(ServerPlayer caster) {
+        long now = caster.server.overworld().getGameTime(); int n = 0;
+        for (var en : new java.util.ArrayList<>(FALLS.entrySet())) {
+            Fall f = en.getValue();
+            if (now - f.tick() > 1200 || f.dim() != caster.level().dimension() || f.at().distanceToSqr(caster.position()) > 24 * 24 || en.getKey().equals(caster.getUUID())) continue;
+            RISE.put(en.getKey(), new Fall(now, f.dim(), f.at())); FALLS.remove(en.getKey()); n++;
+        }
+        return n;
+    }
+
+    /** The prayed-for player respawns: back where they fell, at half health. */
+    public static void onRespawn(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerRespawnEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide) return;
+        Fall f = RISE.remove(p.getUUID());
+        if (f == null || p.server.overworld().getGameTime() - f.tick() > 1800) return;
+        var level = p.server.getLevel(f.dim());
+        if (level == null) return;
+        p.teleportTo(level, f.at().x, f.at().y, f.at().z, p.getYRot(), p.getXRot());
+        p.setHealth(p.getMaxHealth() * 0.5f);
+        p.displayClientMessage(Component.literal("A prayer brings you back.").withStyle(ChatFormatting.GOLD), true);
     }
 
     private static Vec3 backPoint(ServerPlayer p, double dist) {
