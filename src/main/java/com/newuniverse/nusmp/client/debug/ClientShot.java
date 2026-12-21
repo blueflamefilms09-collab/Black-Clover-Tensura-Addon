@@ -352,6 +352,7 @@ public final class ClientShot {
                 com.newuniverse.nusmp.client.shishou.system.SystemSightOverlay.clear();                          // the previous cast's screen look must not leak into this picture
                 mc.player.connection.sendCommand("multiverse shishou system cast " + SHINSO_FX[fxI]);
                 stage = 44;
+                mc.options.setCameraType("finishing_flash".equals(SHINSO_FX[fxI]) ? CameraType.THIRD_PERSON_FRONT : CameraType.THIRD_PERSON_BACK);      // the flash runs ahead of him: from the front the line comes toward the camera
                 wait = "finishing_flash".equals(SHINSO_FX[fxI]) ? 3 : 16;                                          // the flash is short and the wielder dashes away from it: shoot it at once
             }
             case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 45; }
