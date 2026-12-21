@@ -79,8 +79,7 @@ class GrimoireRulesTest {
         assertFalse(GrimoireRules.pageOpen(2, 0.05, false));
         assertTrue(GrimoireRules.pageOpen(2, 0.10, false));
         assertFalse(GrimoireRules.pageOpen(3, 0.19, false));
-        assertFalse(GrimoireRules.pageOpen(4, 0.34, false));
-        assertTrue(GrimoireRules.pageOpen(4, 0.35, false));
+        assertTrue(GrimoireRules.pageOpen(4, 0.0, false));            // the Power page (stat buffs, blessings) is open from the start
         assertFalse(GrimoireRules.pageOpen(5, 1.0, false));
         assertTrue(GrimoireRules.pageOpen(5, 0.0, true));
         assertTrue(GrimoireRules.mayCreate(GrimoireCatalog.index("denka"), 0));           // insect

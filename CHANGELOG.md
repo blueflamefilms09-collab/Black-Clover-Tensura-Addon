@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.4.1: Grimoire Power page open from the start
+
+- **CHANGED (Summoner lane 687c70e7):** the Power page (stat buffs and blessings) is open from the start (`POWER_AT` = 0). Fuse (10%) and Army (20%) still open by mastery; God only for the Ultimate.
+- **COST:** none. **NOT DONE:** not played in a game.
+
 ## 7.4.0: Summoner fixes from the owner's test
 
 - **CHANGED (Summoner lane 2665ffd1):** cards that need no crystal (Rank H/G/F) cost no magicules and creative pays nothing; only Insect and Beast cards are made directly, other kinds come from fusing, the owner's extra followers need 60% mastery; grimoire pages open by mastery (Fuse 10%, Army 20%, Power 35%, God only for the Ultimate; the server refuses clicks on a shut page); the 48 new creatures get special and awakened moves (91 followers on the move table); card portraits for the 48 creatures.
