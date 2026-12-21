@@ -26,6 +26,18 @@ public final class GrimoireRules {
         return Math.max(0, Math.min(want, Math.min(Math.max(0, freeSlots), afford)));
     }
 
+    /** Pages open with the mastery of the skill (owner: not every page at once, like Allen learning his book): Cards and Create from the start, Fuse at 10 %, Army at 20 %, Power at 35 %, the God page for the Ultimate only. Tabs: 0 cards, 1 create, 2 fuse, 3 army, 4 power, 5 god. */
+    public static final double FUSE_AT = 0.10, ARMY_AT = 0.20, POWER_AT = 0.35, OWN_AT = 0.60;
+    public static boolean pageOpen(int tab, double mastery, boolean ultimate) {
+        return switch (tab) { case 2 -> ultimate || mastery >= FUSE_AT; case 3 -> ultimate || mastery >= ARMY_AT; case 4 -> ultimate || mastery >= POWER_AT; case 5 -> ultimate; default -> true; };
+    }
+
+    /** What can be made directly (the anime: Insect and Beast are made, every other kind comes from fusing; the owner's own followers, which are not in the anime, only at 60 % mastery). */
+    public static boolean mayCreate(int index, double mastery) {
+        if (index < 0 || index >= GrimoireCatalog.TYPE.length) return false;
+        return index < GrimoireCatalog.STORY ? GrimoireCatalog.TYPE[index] <= 1 : mastery >= OWN_AT;
+    }
+
     /** Magic stones one card of this rank needs: none up to Rank F, then 1 (E), 2 (D), 3 (C), 4 (B), 5 (A), 6 (S). */
     public static int stones(int rank) { return rank < 3 ? 0 : Math.min(6, rank - 2); }
 

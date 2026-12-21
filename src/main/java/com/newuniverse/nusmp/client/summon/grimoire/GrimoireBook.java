@@ -68,10 +68,10 @@ public final class GrimoireBook {
     private void tabs(Ink g) {
         int[] col = {0x8E2F2A, 0x2F6E4E, 0x6A3F8E, 0x2F5590, 0x9A6A20, 0x8A7420};
         for (int i = 0; i < TABS.length; i++) {
-            int x = 22 + i * 57, n = i, lift = i == tab || over(x, -HEAD, 54, 19) ? -HEAD : -2; boolean shut = i == GOD && !v.ultimate();
+            int x = 22 + i * 57, n = i, lift = i == tab || over(x, -HEAD, 54, 19) ? -HEAD : -2; boolean shut = !com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.pageOpen(i, v.mastery(), v.ultimate());
             g.fill(x, lift, 54, 24 - lift, FULL | (shut ? 0x55504A : col[i])); g.fill(x, lift, 54, 1, 0x66FFFFFF); g.fill(x, lift, 1, 14, 0x33FFFFFF); g.fill(x + 53, lift, 1, 14, 0x55000000);
             mid(g, t("tab." + TABS[i]), x, 54, lift + 3, i == tab ? GOLD : shut ? 0xA09A90 : CREAM, true);
-            hit(x, -HEAD, 54, 19, shut ? t("tip.god_shut") : t("tip.tab." + TABS[i]), () -> { if (!shut) turn(n); });
+            hit(x, -HEAD, 54, 19, shut ? t(i == GOD ? "tip.god_shut" : "tip.page_shut") : t("tip.tab." + TABS[i]), () -> { if (!shut) turn(n); });
         }
     }
     private void foot(Ink g) {
@@ -248,7 +248,7 @@ public final class GrimoireBook {
     private void leaf(int by) { int s = Math.max(0, Math.min(sheets - 1, sheet + by)); if (s != sheet) { sheet = s; turned = now; } }
     public boolean click(float x, float y) { keys = false; Hit h = at(x, y); if (h == null) { typing = null; return false; } h.click.run(); return true; }
     public boolean wheel(double dy) { if (sheets < 2) return false; leaf(dy > 0 ? -1 : 1); return true; }
-    public boolean tab(int by) { turn(Math.floorMod(tab + by, v.ultimate() ? 6 : 5)); return true; }
+    public boolean tab(int by) { int to = tab; for (int k = 0; k < 6; k++) { to = Math.floorMod(to + by, 6); if (com.newuniverse.nusmp.skill.summon.grimoire.GrimoireRules.pageOpen(to, v.mastery(), v.ultimate())) break; } turn(to); return true; }
     /** Arrow keys walk over everything that can be pressed, enter presses it: the book works without a mouse. */
     public boolean step(int by) { keys = true; focus = hits.isEmpty() ? -1 : Math.floorMod(focus < 0 ? TABS.length - (by < 0 ? 1 : 0) : focus + by, hits.size()); return true; }
     public boolean press() { if (!keys || focus < 0 || focus >= hits.size()) return false; hits.get(focus).click.run(); return true; }

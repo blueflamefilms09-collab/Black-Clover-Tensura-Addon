@@ -97,7 +97,7 @@ public final class GrimoireServer {
     }
 
     /** A starting hand and creative testing: a creative player pays nothing; any player makes the first few Rank H and G cards (fewer than 6 cards in the book) for free, so a new Summoner can always begin. */
-    private static boolean freeStart(ServerPlayer p, int rank) { return p.isCreative() || (rank <= 1 && total(p) < 6); }
+    private static boolean freeStart(ServerPlayer p, int rank) { return p.isCreative() || GrimoireRules.stones(rank) == 0; }   // creative pays nothing; a rank that needs no crystal (H, G, F) costs no magicules, only the level and a free slot
 
     // ---------------------------------------------------------------- Summoning Crystals (one item per rank; Rank E and above need them)
     private static net.minecraft.world.item.Item stoneItem(int rank) {
@@ -208,7 +208,7 @@ public final class GrimoireServer {
                 cards.add(new Card(id, nickOf(p, id), GrimoireCatalog.TYPE[i], rank, c, out(p, id), plus(p, id), SummonerPassives.stars(p, id),
                         SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), wake > 0 && wake < 200_000L ? (int) (wake / 20L) : 0));
             }
-            if (rank <= top && GrimoireCatalog.creatable(i)) {
+            if (rank <= top && GrimoireCatalog.creatable(i) && GrimoireRules.mayCreate(i, mf)) {
                 boolean fs = freeStart(p, rank);
                 double cost = fs ? 0.0 : GrimoireRules.createCost(base, rank);
                 int need = p.isCreative() ? 0 : GrimoireRules.stones(rank); int stones = stonesHeld(p, rank);
@@ -344,7 +344,7 @@ public final class GrimoireServer {
             }
             case GrimoireView.CREATE -> {
                 int i = GrimoireCatalog.index(a);
-                if (i < 0 || !GrimoireCatalog.creatable(i)) { say(p, "That card cannot be made: it comes from a fusion or a quest."); return; }
+                if (i < 0 || !GrimoireCatalog.creatable(i) || !GrimoireRules.mayCreate(i, mf)) { say(p, "That card cannot be made: in the book only Insect and Beast cards are made, the other kinds come from fusing."); return; }
                 int rank = GrimoireCatalog.RANK[i];
                 if (rank > SummonerPowerRules.topRank(tier, mf)) { say(p, "Not open yet: raise your mastery."); return; }
                 int free = Math.max(0, SummonerPowerRules.slots(tier, mf) - total(p));
@@ -357,6 +357,7 @@ public final class GrimoireServer {
                 add(p, a, k);
             }
             case GrimoireView.FUSE -> {
+                if (!GrimoireRules.pageOpen(2, mf, tier.ultimate())) { say(p, "The Fuse page opens as your mastery grows."); return; }
                 String named = NUConfig.summonerFusions() ? GrimoireView.named(a, b) : null;
                 if (named != null && GrimoireCatalog.index(named) >= 0 && !a.equals(b)) {      // a secret fusion: exactly these two cards, whatever their rank
                     if (count(p, a) - out(p, a) < 1 || count(p, b) - out(p, b) < 1) { say(p, "Both cards must be free (not in the field)."); return; }
@@ -374,7 +375,7 @@ public final class GrimoireServer {
                 add(p, GrimoireCatalog.IDS[r], 1);
                 com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "summoner.fuse", GrimoireCatalog.IDS[r]);   // advancements
             }
-            case GrimoireView.ORDER -> p.getPersistentData().putInt(K_ORDER, GrimoireRules.cleanOrder(n));
+            case GrimoireView.ORDER -> { if (!GrimoireRules.pageOpen(3, mf, tier.ultimate())) say(p, "The Army page opens as your mastery grows."); else p.getPersistentData().putInt(K_ORDER, GrimoireRules.cleanOrder(n)); }
             case GrimoireView.ART -> {
                 for (int i = 0; i < ART_IDS.length; i++) {
                     if (!ART_IDS[i].equals(a)) continue;
@@ -384,6 +385,7 @@ public final class GrimoireServer {
                 }
             }
             case GrimoireView.PASSIVE -> {
+                if (!GrimoireRules.pageOpen(4, mf, tier.ultimate())) { say(p, "The Power page opens as your mastery grows."); return; }
                 var pass = com.newuniverse.nusmp.skill.rules.SummonerPassiveRules.byId(passiveId(a));
                 if (pass == null) return;
                 if (!SummonerPassives.isOpen(p, inst, skill, pass)) { say(p, "That passive is not open yet."); return; }

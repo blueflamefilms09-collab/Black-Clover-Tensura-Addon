@@ -94,6 +94,56 @@ public final class SummonerMoves {
         TABLE.put(SummonSpecies.VESPERGRIFF, p(s(hit(4.0, 1), op(Op.STING, 0, 0, 0, 400, 0)), 240, s(op(Op.YOUNG, 0.5, 0, 6, 900, 6))));
         TABLE.put(SummonSpecies.VEYRA, p(s(new Step(Op.NONE, Area.TARGET, 4.0, 40.0, Eff.NONE, 0, 0, 1, 1)), 140, s(burst(48, 3.0, 1, Eff.NONE, 0, 0))));
         TABLE.put(SummonSpecies.ZEPHYRINE, p(s(burst(10, 0.5, 10, Eff.PUSH, 0, 0)), 200, s(op(Op.DOME, 0, 16, 0, 200, 0))));
+
+        // the 48 creatures of the turnaround sheets: the pack's "Mod: special / awakened" of file 2 as steps (where the pack has no row, the design choice of docs/owner/creature_reference.md)
+        TABLE.put(SummonSpecies.DENKA, p(s(op(Op.DASH, 0, 8, 0, 0, 0), hitFx(0.5, Eff.PIN, 0, 60)), 160, s(op(Op.YOUNG, 0.5, 0, 4, 200, 5))));
+        TABLE.put(SummonSpecies.HOPPER, p(s(burst(10, 0.3, 1, Eff.SLOW, 1, 80)), 200, s(burst(20, 0.3, 1, Eff.SLOW, 2, 160))));
+        TABLE.put(SummonSpecies.SUCKER, p(s(hit(1.0, 1), self(Eff.HEAL, 0.08, 0, 0)), 160, s(hit(1.0, 1), self(Eff.HEAL, 0.08, 0, 0), owner(Eff.HEAL, 0.05, 0, 0))));
+        TABLE.put(SummonSpecies.PION, p(s(hitFx(1.5, Eff.PIN, 0, 40)), 200, s(hit(6.0, 1))));
+        TABLE.put(SummonSpecies.MOUSEY, p(s(self(Eff.SPEED, 0, 1, 100)), 160, s(op(Op.YOUNG, 0.5, 0, 1, 600, 1))));
+        TABLE.put(SummonSpecies.MOLEY, p(s(around(3, 0.3, 1, Eff.PIN, 0, 60, MAX_FOES)), 200, s(around(3, 0.5, 1, Eff.PIN, 0, 60, MAX_FOES))));
+        TABLE.put(SummonSpecies.POCHI, p(s(hit(2.0, 1)), 160, s(op(Op.TRACK, 0, 24, 0, 1200, 0))));
+        TABLE.put(SummonSpecies.TAMA, p(s(hit(0.8, 3)), 160, s(self(Eff.INVIS, 0, 0, 120), hit(4.0, 1))));
+        TABLE.put(SummonSpecies.TEDDY, p(s(hit(2.5, 1)), 200, s(hitFx(1.0, Eff.PIN, 0, 60), hit(1.0, 3))));
+        TABLE.put(SummonSpecies.BACON, p(s(op(Op.DASH, 0, 12, 0, 0, 0), line(12, 2.0, 1, Eff.PUSH, 0, 0)), 200, s(op(Op.DASH, 0, 12, 0, 0, 0), line(12, 2.0, 1, Eff.PUSH, 0, 0), line(12, 2.0, 1, Eff.PUSH, 0, 0))));
+        TABLE.put(SummonSpecies.KOKKO, p(s(team(64, Eff.CLEANSE, 0, 0, 0)), 300, s(team(24, Eff.HEALTH, 0.10, 0, 1200), team(24, Eff.STRENGTH, 0, 0, 1200))));
+        TABLE.put(SummonSpecies.CHAPPY, p(s(burst(10, 0, 1, Eff.PUSH, 0, 0)), 200, s(op(Op.YOUNG, 0, 0, 3, 300, 3))));
+        TABLE.put(SummonSpecies.POPPO, p(s(owner(Eff.CLEANSE, 0, 0, 0)), 300, s(team(48, Eff.SPEED, 0, 0, 600))));
+        TABLE.put(SummonSpecies.HORO, p(s(op(Op.TRACK, 0, 64, 0, 600, 0)), 300, s(op(Op.TRACK, 0, 96, 0, 600, 0))));
+        TABLE.put(SummonSpecies.FRAN, p(s(self(Eff.SPEED, 0, 1, 200)), 200, s(op(Op.DASH, 0, 10, 0, 0, 0), line(10, 2.0, 1, Eff.PUSH, 0, 0))));
+        TABLE.put(SummonSpecies.KINTON, p(s(team(24, Eff.REGEN, 0, 1, 100)), 300, s(team(24, Eff.REGEN, 0, 1, 1200))));
+        TABLE.put(SummonSpecies.APPO, p(s(team(10, Eff.REGEN, 0, 1, 1200)), 300, s(team(10, Eff.REGEN, 0, 2, 3600))));
+        TABLE.put(SummonSpecies.MAMETARO, p(s(team(24, Eff.HEAL, 0.15, 0, 0)), 200, s(team(24, Eff.HEAL, 0.25, 0, 0))));
+        TABLE.put(SummonSpecies.TATER, p(s(team(24, Eff.REGEN, 0, 1, 200)), 300, s(team(24, Eff.REGEN, 0, 2, 400))));
+        TABLE.put(SummonSpecies.PEACHY, p(s(team(24, Eff.HEAL, 0.20, 0, 0)), 300, s(team(24, Eff.HEAL, 0.5, 0, 0), team(24, Eff.REGEN, 0, 1, 200))));
+        TABLE.put(SummonSpecies.MARUSU, p(s(self(Eff.RESIST, 0, 1, 160)), 200, s(burst(6, 2.0, 1, Eff.PUSH, 0, 0))));
+        TABLE.put(SummonSpecies.SANDO, p(s(hitFx(0, Eff.PIN, 0, 40)), 200, s(hitFx(0, Eff.PIN, 0, 200))));
+        TABLE.put(SummonSpecies.NEBA, p(s(self(Eff.RESIST, 0, 0, 100)), 300, s(op(Op.YOUNG, 0.5, 0, 1, 1200, 1))));
+        TABLE.put(SummonSpecies.WALLY, p(s(self(Eff.RESIST, 0, 1, 120)), 200, s(burst(5, 6.0, 1, Eff.NONE, 0, 0))));
+        TABLE.put(SummonSpecies.BRON, p(s(self(Eff.RESIST, 0, 1, 160)), 300, s(self(Eff.INVULN, 0, 0, 300))));
+        TABLE.put(SummonSpecies.STEELY, p(s(team(24, Eff.RESIST, 0, 0, 200)), 300, s(team(24, Eff.RESIST, 0, 1, 400))));
+        TABLE.put(SummonSpecies.AMAEBI, p(s(op(Op.YOUNG, 0.4, 0, 2, 600, 3)), 200, s(team(24, Eff.REGEN, 0.05, 1, 100))));
+        TABLE.put(SummonSpecies.KANIKAMA, p(s(team(24, Eff.RESIST, 0, 0, 200)), 240, s(op(Op.YOUNG, 1.5, 0, 5, 200, 5))));
+        TABLE.put(SummonSpecies.KABAYAKI, p(s(burst(8, 0, 1, Eff.SLOW, 1, 160)), 240, s(team(24, Eff.RESIST, 0, 1, 2400))));
+        TABLE.put(SummonSpecies.SHRIMP_E, p(s(hit(3.0, 2)), 200, s(hit(4.0, 3))));
+        TABLE.put(SummonSpecies.BELLY, p(s(team(24, Eff.SPEED, 0, 0, 600)), 300, s(team(24, Eff.SPEED, 0, 1, 1200))));
+        TABLE.put(SummonSpecies.OBAHIKO, p(s(hitFx(1.0, Eff.BURN, 0, 60)), 200, s(op(Op.REVIVE, 0, 0, 0, 0, 1))));
+        TABLE.put(SummonSpecies.DEKU_DOLL, p(s(hitFx(1.0, Eff.PIN, 0, 60)), 240, s(self(Eff.RESIST, 0, 1, 200), hit(3.0, 1))));
+        TABLE.put(SummonSpecies.JACK, p(s(op(Op.TRACK, 0, 16, 0, 600, 0)), 300, s(team(24, Eff.REGEN, 0, 2, 600))));
+        TABLE.put(SummonSpecies.DOGU, p(s(hitFx(0, Eff.PIN, 0, 40)), 240, s(op(Op.GUARD_REVIVE, 1.0, 0, 1, 6000, 0))));
+        TABLE.put(SummonSpecies.MATSUHIME, p(s(hit(0.2, 12)), 200, s(around(8, 0.5, 6, Eff.NONE, 0, 0, MAX_FOES))));
+        TABLE.put(SummonSpecies.MARIA, p(s(hit(2.0, 1)), 200, s(hit(1.0, 5))));
+        TABLE.put(SummonSpecies.DRAGON_H, p(s(hit(1.0, 1)), 160, s(burst(6, 0, 1, Eff.PIN, 0, 20))));
+        TABLE.put(SummonSpecies.KANAHEBI, p(s(op(Op.ANCHOR, 0.5, 0, 0, 160, 0)), 240, s(self(Eff.HEAL, 1.0, 0, 0))));
+        TABLE.put(SummonSpecies.MELON, p(s(hitFx(0.5, Eff.PIN, 0, 40)), 240, s(team(24, Eff.INVIS, 0, 0, 200))));
+        TABLE.put(SummonSpecies.UPA, p(s(burst(5, 0, 1, Eff.POISON, 1, 100)), 200, s(burst(2, 0, 1, Eff.PIN, 0, 40))));
+        TABLE.put(SummonSpecies.KODON, p(s(cone(8, 2.0, Eff.SLOW, 2, 120)), 240, s(cone(8, 0, Eff.PIN, 0, 120))));
+        TABLE.put(SummonSpecies.RING_D, p(s(hit(1.0, 1), self(Eff.RESIST, 0, 0, 100)), 240, s(team(24, Eff.SPEED, 0, 0, 600))));
+        TABLE.put(SummonSpecies.ARMOR_C, p(s(self(Eff.RESIST, 0, 2, 160)), 300, s(team(24, Eff.SHIELD, 0.2, 0, 0))));
+        TABLE.put(SummonSpecies.WEAPON_B, p(s(op(Op.DASH, 0, 12, 0, 0, 0), hit(3.0, 1)), 200, s(hit(5.0, 2))));
+        TABLE.put(SummonSpecies.GAISEI, p(s(team(24, Eff.SHIELD, 0.15, 0, 0)), 240, s(op(Op.BIG, 1.5, 0, 1, 600, 0))));
+        TABLE.put(SummonSpecies.HAORI, p(s(burst(8, 0, 1, Eff.BLIND, 0, 100)), 240, s(team(24, Eff.INVIS, 0, 0, 300))));
+        TABLE.put(SummonSpecies.HAGUN, p(s(team(24, Eff.RESIST, 0, 1, 200)), 240, s(op(Op.BIG, 1.5, 0, 1, 600, 0))));
     }
 
     public static Pair of(SummonSpecies s) { return s == null ? null : TABLE.get(s); }
