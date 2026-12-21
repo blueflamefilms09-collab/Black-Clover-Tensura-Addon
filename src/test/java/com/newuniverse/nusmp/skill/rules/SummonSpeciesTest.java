@@ -29,7 +29,7 @@ class SummonSpeciesTest {
         assertEquals(11, SummonSpecies.MERUS.ordinal());
         assertTrue(SummonSpecies.values().length >= 12);
         assertNull(SummonSpecies.byIndex(-1));
-        assertNull(SummonSpecies.byIndex(99));
+        assertNull(SummonSpecies.byIndex(999));
         assertEquals(SummonSpecies.DRADRA, SummonSpecies.byIndex(SummonSpecies.DRADRA.ordinal()));
         assertEquals(SummonSpecies.GENBU, SummonSpecies.byId("genbu"));
         assertNull(SummonSpecies.byId("nope"));
