@@ -46,6 +46,7 @@ public final class SummonerEcho {
         String id = BuiltInRegistries.ENTITY_TYPE.getKey(v.getType()).toString();
         boolean follower = SkillTargets.isSummon(m) || m.getPersistentData().getBoolean(SummonerEchoMarks.ECHO);
         if (!SummonerEchoRules.isBoss(v.getType().is(Tags.EntityTypes.BOSSES), v.getMaxHealth(), follower, id, NUConfig.summonerEchoBosses())) return;
+        dropCrystals(p, v);
         CompoundTag d = p.getPersistentData();
         d.putLong(K_FELL, p.level().getGameTime()); d.putString(K_FELL_TYPE, id); d.putString(K_FELL_NAME, v.getName().getString()); d.putString(K_FELL_DIM, p.level().dimension().location().toString());
         p.displayClientMessage(Component.literal("An echo of " + v.getName().getString() + " lingers. A Blank Card can catch it for 60 seconds."), true);
@@ -53,6 +54,32 @@ public final class SummonerEcho {
             ItemStack s = new ItemStack(NUItems.BLANK_CARD.get());
             if (!p.getInventory().add(s)) p.drop(s, false);
         }
+    }
+
+    // ---------------------------------------------------------------- Summoning Crystals from bosses and dungeons
+    /** A boss killed by a player drops Summoning Crystals into the killer's inventory: the rank grows with the boss's health (150 = Rank E, doubling each rank up to S), 1 to 3 of it and 2 to 5 of the rank below. One check per boss death. */
+    static void dropCrystals(ServerPlayer p, LivingEntity boss) {
+        float hp = boss.getMaxHealth();
+        int rank = Math.max(3, Math.min(8, 3 + (int) Math.floor(Math.log(Math.max(1f, hp) / SummonerEchoRules.BOSS_HEALTH) / Math.log(2))));
+        int n = 1 + p.getRandom().nextInt(3), low = 2 + p.getRandom().nextInt(4);
+        GrimoireServer.giveCrystals(p, rank, n);
+        GrimoireServer.giveCrystals(p, rank - 1, low);
+        p.displayClientMessage(Component.literal("The fallen boss leaves Summoning Crystals of rank " + "HGFEDCBAS".charAt(rank) + "."), true);
+    }
+
+    /** Dungeon boss rooms and treasuries (and the hidden caches) of the mod also hold Summoning Crystals: a boss room holds ranks D to S, a treasury ranks E to A, by weight (the lower rank is the more common). */
+    public static void onLoot(net.neoforged.neoforge.event.LootTableLoadEvent e) {
+        var id = e.getName();
+        if (!id.getNamespace().equals("anime_multiverse")) return;
+        String path = id.getPath();
+        int lo, hi;
+        if (path.startsWith("pocket/") && path.endsWith("/boss")) { lo = 5; hi = 8; }
+        else if ((path.startsWith("pocket/") && path.endsWith("/treasury")) || path.equals("chests/hidden_cache") || path.equals("chests/labyrinth_pedestal")) { lo = 3; hi = 6; }
+        else return;
+        var pool = net.minecraft.world.level.storage.loot.LootPool.lootPool().setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1));
+        for (int r = lo; r <= hi; r++) pool.add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(com.newuniverse.nusmp.item.NUItems.SUMMON_CRYSTALS[r].get()).setWeight(hi - r + 1)
+                .apply(net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(1, 3))));
+        e.getTable().addPool(pool.build());
     }
 
     /**
