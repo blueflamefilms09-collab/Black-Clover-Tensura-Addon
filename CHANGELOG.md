@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.1.0: plant creatures that make magic items
+
+- **NEW (Summoner lane c6a9a35e):** every plant-type (Grass) creature of the grimoire is small (scale 0.6), never attacks and stays behind its owner; it makes the anime's magic items: Verdant Herb (heal), Mana Fruit (restores magicules), Cleansing Leaf (clears bad effects), Vigor Seed (strength and speed). About one item per 12-60 s per plant creature, at most 8 held. Admin: `/multiverse summoner echo plants`.
+- **KEPT:** everything from 7.0.1. **COST:** one timer per plant creature, 8 items cap; no scans or chunk loads.
+- **NOT DONE:** creature sounds; party Unique/Ultimate icons. Not seen in a game.
+
 ## 7.0.1: fix the 7.0.0 build (ClientShot stage clash)
 
 - **FIXED:** the Silver Tongue and Shinso lanes both used ClientShot stages 40-46; the Silver Tongue `pact` scene now uses 60-66 (it starts at 60). Everything of 7.0.0 ships here.

@@ -149,6 +149,11 @@ final class Summons {
         data.putInt(CARD, card.ordinal());
         if (rank > 0) data.putInt(RANK, rank);
         mob.setPersistenceRequired();
+        if (species != null && isGrassSpecies(species)) {        // plant creatures: small, never attack, stay behind the owner and make magic items (see support)
+            setBase(mob, Attributes.SCALE, 0.6);
+            data.putBoolean(SUPPORT, true);
+            data.putLong(NEXT_ITEM, now + 600L);
+        }
         SummonerPower.stamp(owner, mob, species, tier, rank);   // 6.76.0: the pack's power (rank, EP health), only with summonerRealFighters
         return mob;
     }
@@ -679,7 +684,53 @@ final class Summons {
         for (Mob m : mine) steer(m, player, foes);
     }
 
+    static final String SUPPORT = "nusmp_support", NEXT_ITEM = "nusmp_support_next";
+
+    /** Grass-type creatures of the grimoire (the pack's plant cards). */
+    static boolean isGrassSpecies(SummonSpecies s) {
+        int i = com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(s.id);
+        return i >= 0 && com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.TYPE[i] == 3;
+    }
+
+    /** The item a plant creature makes: herbs heal, fruit restores magicules, the leaf cleanses, the seed gives strength and speed. */
+    private static net.minecraft.world.item.Item itemOf(String id) {
+        return switch (id) {
+            case "kinton", "appo", "tater" -> com.newuniverse.nusmp.item.NUItems.MANA_FRUIT.get();
+            case "mapo" -> com.newuniverse.nusmp.item.NUItems.CLEANSING_LEAF.get();
+            case "pectan", "solarin" -> com.newuniverse.nusmp.item.NUItems.VIGOR_SEED.get();
+            default -> com.newuniverse.nusmp.item.NUItems.VERDANT_HERB.get();
+        };
+    }
+
+    /**
+     * A plant creature (owner: smaller, never attacks, stays behind the owner and makes the magic items of the anime): no target, a spot two blocks behind the owner, and once every 60 s (shorter for a higher rank)
+     * one item (two from Rank B up) into the owner's inventory, never when the owner already carries 8 of it. Worst case: one item per plant creature per 10 to 60 s, at most 16 creatures.
+     */
+    private static void support(Mob m, ServerPlayer owner) {
+        m.setTarget(null);
+        m.setAggressive(false);
+        net.minecraft.world.phys.Vec3 look = owner.getViewVector(1.0F), flat = new net.minecraft.world.phys.Vec3(look.x, 0, look.z);
+        net.minecraft.world.phys.Vec3 spot = flat.lengthSqr() < 1.0e-4 ? owner.position() : owner.position().subtract(flat.normalize().scale(2.2));
+        double dist = Math.sqrt(m.distanceToSqr(owner));
+        if (dist > 16.0) m.teleportTo(spot.x, owner.getY(), spot.z);
+        else if (m.position().distanceToSqr(spot) > 2.25) m.getNavigation().moveTo(spot.x, spot.y, spot.z, 1.1);
+        long now = m.level().getGameTime();
+        var data = m.getPersistentData();
+        if (now < data.getLong(NEXT_ITEM) || !(m instanceof SummonBeast b)) return;
+        int idx = com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.index(b.species().id);
+        int rank = idx < 0 ? 0 : com.newuniverse.nusmp.skill.summon.grimoire.GrimoireCatalog.RANK[idx];
+        data.putLong(NEXT_ITEM, now + Math.max(200L, 1200L - 80L * rank));
+        var item = itemOf(b.species().id);
+        int held = 0;
+        for (var st : owner.getInventory().items) if (st.is(item)) held += st.getCount();
+        if (held >= 8) return;
+        var stack = new net.minecraft.world.item.ItemStack(item, rank >= 6 ? 2 : 1);
+        if (!owner.getInventory().add(stack)) owner.drop(stack, false);
+        owner.displayClientMessage(Component.literal(m.getDisplayName().getString() + " made " + stack.getHoverName().getString() + "."), true);
+    }
+
     private static void steer(Mob m, ServerPlayer owner, List<LivingEntity> foes) {
+        if (m.getPersistentData().getBoolean(SUPPORT)) { try { support(m, owner); } catch (RuntimeException ignored) { } return; }
         try {
             LivingEntity target = m.getTarget();
             if (target != null && (!target.isAlive() || target == owner || SkillTargets.isOwnedBy(target, owner.getUUID())

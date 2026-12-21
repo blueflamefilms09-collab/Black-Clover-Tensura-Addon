@@ -95,6 +95,11 @@ public final class NUItems {
         for (int i = 0; i < 9; i++) out[i] = ITEMS.register("summon_crystal_" + letters.charAt(i), () -> new Item(new Item.Properties().stacksTo(64).rarity(Rarity.UNCOMMON)));
         return out;
     }
+    // the magic items the plant creatures make (herb heals, fruit restores magicules, leaf cleanses, seed gives strength and speed)
+    public static final DeferredItem<Item> VERDANT_HERB = ITEMS.register("verdant_herb", () -> new com.newuniverse.nusmp.skillshop.GrassItem(new Item.Properties().stacksTo(16), com.newuniverse.nusmp.skillshop.GrassItem.Kind.HERB));
+    public static final DeferredItem<Item> MANA_FRUIT = ITEMS.register("mana_fruit", () -> new com.newuniverse.nusmp.skillshop.GrassItem(new Item.Properties().stacksTo(16), com.newuniverse.nusmp.skillshop.GrassItem.Kind.FRUIT));
+    public static final DeferredItem<Item> CLEANSING_LEAF = ITEMS.register("cleansing_leaf", () -> new com.newuniverse.nusmp.skillshop.GrassItem(new Item.Properties().stacksTo(16), com.newuniverse.nusmp.skillshop.GrassItem.Kind.LEAF));
+    public static final DeferredItem<Item> VIGOR_SEED = ITEMS.register("vigor_seed", () -> new com.newuniverse.nusmp.skillshop.GrassItem(new Item.Properties().stacksTo(16), com.newuniverse.nusmp.skillshop.GrassItem.Kind.SEED));
     // the Blank Card (pack file 4): catches the echo of a boss; right-click is handled by SummonerEcho
     public static final DeferredItem<Item> BLANK_CARD = ITEMS.register("blank_card", () -> new com.newuniverse.nusmp.skillshop.BlankCardItem(new Item.Properties().stacksTo(16).rarity(Rarity.RARE)));
     // 6.76.0: the witch's skill scrolls (pack file 10): one per kind of skill; the shop rolls the skill when one is bought

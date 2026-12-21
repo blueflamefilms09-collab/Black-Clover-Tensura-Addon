@@ -22765,5 +22765,14 @@
   "item.anime_multiverse.summon_crystal_s": "Rank S Summoning Crystal",
   "grimoire.anime_multiverse.discard": "Discard",
   "grimoire.anime_multiverse.tip.discard": "Throw one free copy of this card away. Only cards that have no creature yet.",
-  "grimoire.anime_multiverse.why.discard": "Only a free card without a creature can be discarded."
+  "grimoire.anime_multiverse.why.discard": "Only a free card without a creature can be discarded.",
+  "item.anime_multiverse.verdant_herb": "Verdant Herb",
+  "item.anime_multiverse.mana_fruit": "Mana Fruit",
+  "item.anime_multiverse.cleansing_leaf": "Cleansing Leaf",
+  "item.anime_multiverse.vigor_seed": "Vigor Seed",
+  "anime_multiverse.grass_item.herb": "Heals 20% of your health.",
+  "anime_multiverse.grass_item.fruit": "Restores 10% of your magicules.",
+  "anime_multiverse.grass_item.leaf": "Clears every bad effect.",
+  "anime_multiverse.grass_item.seed": "Strength and speed for a minute.",
+  "anime_multiverse.grass_item.made": "Made by a plant creature of the Summoner."
 }
