@@ -127,7 +127,7 @@ public class PactScreen extends Screen {
         PactArt.rods(g, skin, ticks);
         if (skin.ultimate() && !PactArt.fewer()) PactArt.blood(g, ticks);
         g.setColor(1f, 1f, 1f, 1f);
-        g.enableScissor(34, 8, 350, 226);   // nothing may be drawn outside the paper: everything below is cut at its edge
+        g.enableScissor((int) Math.floor(ox + 34 * sc), (int) Math.floor(oy + 8 * sc), (int) Math.ceil(ox + 350 * sc), (int) Math.ceil(oy + 226 * sc));   // screen coordinates: the scissor ignores the pose, so the scale and offset are applied by hand   // nothing may be drawn outside the paper: everything below is cut at its edge
         header(g);
         switch (page) {
             case DESK -> desk(g, ticks);

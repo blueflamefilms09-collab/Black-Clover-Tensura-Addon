@@ -71,7 +71,7 @@ public class PactBookScreen extends Screen {
         g.setColor(1f, 1f, 1f, fade);
         PactArt.whole(g, PactArt.tex("book_" + skin.suffix()), 0, 0, PactArt.W, PactArt.H, 1152, 696);
         g.setColor(1f, 1f, 1f, 1f);
-        g.enableScissor(40, 22, 344, 212);   // nothing outside the open book
+        g.enableScissor((int) Math.floor(ox + 40 * sc), (int) Math.floor(oy + 22 * sc), (int) Math.ceil(ox + 344 * sc), (int) Math.ceil(oy + 212 * sc));   // nothing outside the open book
         boolean signed = !d.getString("status").equals("OPEN");
         PactArt.centered(g, font, font.plainSubstrByWidth(d.getString("title"), 120), 110, 29, red, skin.ultimate());
         PactArt.centered(g, font, "a deal of " + d.getString("maker"), 110, 42, ink, skin.ultimate());
