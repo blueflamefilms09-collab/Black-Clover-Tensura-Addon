@@ -130,7 +130,7 @@ public final class SystemFxClient {
                 pose.translate(ox + l.dx * (0.6 + th) + rx * sp * 1.7, oy + 0.6 - Math.abs(sp) * 0.18 + l.dy * th, oz + l.dz * (0.6 + th) + rz * sp * 1.7);
                 pose.mulPose(com.mojang.math.Axis.YP.rotation((float) Math.atan2(l.dx, l.dz)));
                 pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90f * tip));
-                pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-135f));                                      // the model lies on the sprite diagonal: this turns it tip-down
+                pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(135f));                                       // the FIXED-frame model points to local +x at -135, so 135 turns it tip-down (seen in the screenshot run)
                 pose.scale(scale, scale, scale);
                 mc.getItemRenderer().renderStatic(sword, net.minecraft.world.item.ItemDisplayContext.FIXED, 0xF000F0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, i);
             }
