@@ -96,6 +96,9 @@ public final class GrimoireServer {
         return any ? pts : null;
     }
 
+    /** A starting hand and creative testing: a creative player pays nothing; any player makes the first few Rank H and G cards (fewer than 6 cards in the book) for free, so a new Summoner can always begin. */
+    private static boolean freeStart(ServerPlayer p, int rank) { return p.isCreative() || (rank <= 1 && total(p) < 6); }
+
     // ---------------------------------------------------------------- Summoning Crystals (one item per rank; Rank E and above need them)
     private static net.minecraft.world.item.Item stoneItem(int rank) {
         return rank >= 0 && rank < com.newuniverse.nusmp.item.NUItems.SUMMON_CRYSTALS.length ? com.newuniverse.nusmp.item.NUItems.SUMMON_CRYSTALS[rank].get() : null;
@@ -206,8 +209,9 @@ public final class GrimoireServer {
                         SummonerFightRules.healthPlan(fr, 0, scale, 30.0).attribute(), SummonerPowerRules.rawHit(tier, fr, 0, 1.0, NUConfig.summonerArmyPower()), wake > 0 && wake < 200_000L ? (int) (wake / 20L) : 0));
             }
             if (rank <= top && GrimoireCatalog.creatable(i)) {
-                double cost = GrimoireRules.createCost(base, rank);
-                int need = GrimoireRules.stones(rank); int stones = stonesHeld(p, rank);
+                boolean fs = freeStart(p, rank);
+                double cost = fs ? 0.0 : GrimoireRules.createCost(base, rank);
+                int need = p.isCreative() ? 0 : GrimoireRules.stones(rank); int stones = stonesHeld(p, rank);
                 offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, need, need == 0 ? 0 : stones, known, free > 0 && mp >= cost && stones >= need));
             }
         }
@@ -344,11 +348,11 @@ public final class GrimoireServer {
                 int rank = GrimoireCatalog.RANK[i];
                 if (rank > SummonerPowerRules.topRank(tier, mf)) { say(p, "Not open yet: raise your mastery."); return; }
                 int free = Math.max(0, SummonerPowerRules.slots(tier, mf) - total(p));
-                double unit = GrimoireRules.createCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get()), rank);
-                int per = GrimoireRules.stones(rank);
+                double unit = freeStart(p, rank) ? 0.0 : GrimoireRules.createCost(SummonRules.cost(SummonRules.Card.BEAST, NUConfig.SUMMON_MAGICULE_COST.get()), rank);
+                int per = p.isCreative() ? 0 : GrimoireRules.stones(rank);
                 int k = GrimoireRules.createCount(n, free, magicules(p), unit, stonesHeld(p, rank), per);
                 if (k <= 0) { say(p, free <= 0 ? "Your book is full." : per > 0 && stonesHeld(p, rank) < per ? "You need more Summoning Crystals of this rank." : "Not enough magicules."); return; }
-                if (!SkillUtil.spendMagicules(p, unit * k)) return;
+                if (unit > 0 && !SkillUtil.spendMagicules(p, unit * k)) return;
                 takeStones(p, rank, per * k);
                 add(p, a, k);
             }
