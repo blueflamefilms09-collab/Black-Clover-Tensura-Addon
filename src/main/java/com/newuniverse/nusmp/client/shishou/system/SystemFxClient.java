@@ -89,6 +89,7 @@ public final class SystemFxClient {
         float partial = e.getPartialTick().getGameTimeDeltaPartialTick(false);
         long now = mc.level.getGameTime();
         MultiBufferSource.BufferSource buffers = mc.renderBuffers().bufferSource();
+        swords(mc, buffers, now, partial);                                                             // real models first: they use their own render types
         RenderType rt = SafeAdditive.additive(TEX);
         vc = buffers.getBuffer(rt);
         mat = new PoseStack().last().pose();
@@ -105,6 +106,36 @@ public final class SystemFxClient {
         }
         buffers.endBatch(rt);
         vc = null;
+    }
+
+    /** Dimension Sword: four real Shinso swords (the item's own model) hang point-down in a fan, then tip forward and fly. ponytail: at most 3 casts drawn (12 models) within 24 blocks. */
+    private static void swords(Minecraft mc, MultiBufferSource.BufferSource buffers, long now, float partial) {
+        int casts = 0;
+        net.minecraft.world.item.ItemStack sword = null;
+        for (Live l : LIVE) {
+            if (l == null || l.st == null || l.st.shape() != SystemFxRules.Shape.BLADE || casts >= 3) continue;
+            float p = (now - l.born + partial) / l.st.life();
+            double ox = l.x - camX, oy = l.y - camY, oz = l.z - camZ;
+            if (p >= 1f || ox * ox + oy * oy + oz * oz > 576) continue;
+            casts++;
+            if (sword == null) sword = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
+            float rx = -l.dz, rz = l.dx, rl = (float) Math.sqrt(rx * rx + rz * rz);
+            if (rl > 1e-4f) { rx /= rl; rz /= rl; } else { rx = 1f; rz = 0f; }
+            float launch = ease(Math.max(0f, Math.min(1f, (p - 0.3f) * 1.8f))), tip = Math.min(1f, launch * 3f);
+            float scale = 2.2f * Math.min(1f, p * 6f) * (p > 0.85f ? (1f - p) / 0.15f : 1f);                     // grows in, shrinks out
+            double th = launch * (l.st.size() - 2.0);
+            for (int i = 0; i < 4; i++) {
+                double sp = i - 1.5;
+                PoseStack pose = new PoseStack();
+                pose.translate(ox + l.dx * (0.6 + th) + rx * sp * 1.7, oy + 0.6 - Math.abs(sp) * 0.18 + l.dy * th, oz + l.dz * (0.6 + th) + rz * sp * 1.7);
+                pose.mulPose(com.mojang.math.Axis.YP.rotation((float) Math.atan2(l.dx, l.dz)));
+                pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(-90f * tip));
+                pose.mulPose(com.mojang.math.Axis.ZP.rotationDegrees(-135f));                                      // the model lies on the sprite diagonal: this turns it tip-down
+                pose.scale(scale, scale, scale);
+                mc.getItemRenderer().renderStatic(sword, net.minecraft.world.item.ItemDisplayContext.FIXED, 0xF000F0, net.minecraft.client.renderer.texture.OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, i);
+            }
+        }
+        if (casts > 0) buffers.endBatch();
     }
 
     // ---------------------------------------------------------------- the quads
@@ -200,22 +231,6 @@ public final class SystemFxClient {
                 double cx = sx + (ex - sx) * t, cy = sy + (ey - sy) * t, cz = sz + (ez - sz) * t;
                 line(sx, sy, sz, cx, cy, cz, 0.55f * (1f - p), STREAK, B, a);
                 line(sx, sy, sz, cx, cy, cz, 0.2f, STREAK, A, a);
-                // four spectral blades in the Shinso make (silver blade, gold guard, cyan gem) hang in a fan, then fly along the cut (2 + 4x4 = 18 quads, inside the budget of 20)
-                float launch = ease(Math.max(0f, Math.min(1f, (p - 0.3f) * 1.8f))), sa = a * (p > 0.8f ? (1f - p) * 5f : 1f);
-                for (int i = 0; i < 4; i++) {
-                    double sp = i - 1.5, fan = sp * 0.07;
-                    double bx = ox + dx * 0.6 + rx * sp * 1.7, by = oy + 0.6 - Math.abs(sp) * 0.18, bz = oz + dz * 0.6 + rz * sp * 1.7;
-                    double ddx = dx + rx * fan, ddy = dy, ddz = dz + rz * fan, dl = Math.sqrt(ddx * ddx + ddy * ddy + ddz * ddz);
-                    ddx /= dl; ddy /= dl; ddz /= dl;
-                    double th = launch * (size - 2.0), gx = bx + ddx * th, gy = by + 0.8 + ddy * th, gz = bz + ddz * th;  // the guard
-                    double tip = Math.min(1f, launch * 3f);                                                               // hang point-down (end-on they were dots), tip forward to fly
-                    double vx = ddx * tip, vy = ddy * tip - (1 - tip), vz = ddz * tip, vl = Math.max(1e-4, Math.sqrt(vx * vx + vy * vy + vz * vz));
-                    double tx = gx + vx / vl * 2.4, ty = gy + vy / vl * 2.4, tz = gz + vz / vl * 2.4;                     // the tip
-                    line(gx, gy, gz, tx, ty, tz, 0.42f, STREAK, B, sa);                                                  // blade glow
-                    line(gx, gy, gz, tx, ty, tz, 0.16f, STREAK, A, sa);                                                  // blade edge
-                    line(gx - rx * 0.32, gy, gz - rz * 0.32, gx + rx * 0.32, gy, gz + rz * 0.32, 0.12f, STREAK, 0xEFE589, sa);   // gold guard
-                    bb(gx, gy, gz, 0.3f, 0.3f, 0f, FLARE, 0x78DCF5, sa);           // the cyan gem
-                }
             }
             case LANCE -> {                                                                               // Core Pierce: one white lance flies out and a ring opens where it ends
                 double ex = ox + dx * size, ey = oy + dy * size, ez = oz + dz * size;
