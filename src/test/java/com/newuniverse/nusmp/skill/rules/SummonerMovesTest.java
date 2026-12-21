@@ -11,6 +11,11 @@ class SummonerMovesTest {
         for (SummonSpecies s : SummonSpecies.values()) {
             var pr = SummonerMoves.of(s);
             if (s.ordinal() < 12) { assertNull(pr, s.id); assertNotNull(SummonerSpecials.of(s), s.id); continue; }
+            if (pr == null) {            // the 48 creatures of the turnaround sheets: a model and stats, their moves come later
+                assertTrue(java.nio.file.Files.isRegularFile(java.nio.file.Path.of("docs/owner/card_art/" + s.id + ".png")), s.id + " has no moves and no sheet");
+                assertTrue(GrimoireCatalogHolder.has(s.id), s.id);
+                continue;
+            }
             assertNotNull(pr, s.id);
             n++;
             assertTrue(pr.cooldown() >= 100, s.id);
