@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class SkillNamePaletteTest {
     @Test void themedAndHashedIdsDiffer() {
-        assertArrayEquals(new int[]{0xFFD54A, 0xFF5FD2}, SkillNamePalette.base("unlimited_gacha"));
+        assertArrayEquals(new int[]{0x4A8CFF, 0xB05CFF}, SkillNamePalette.base("unlimited_gacha"));   // 6.94.0 (owner): blue and purple
         Set<String> seen = new HashSet<>();
         for (String id : new String[]{"alpha_arc", "beta_sword", "gamma_veil", "delta_crown", "omega_loop", "zeta_mirror"}) seen.add(Arrays.toString(SkillNamePalette.base(id)));
         assertEquals(6, seen.size());

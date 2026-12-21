@@ -24,6 +24,43 @@ class SystemLibraryRulesTest {
     }
 
     @Test
+    void theLayoutIsSevenRowsOfFourAndPlacesEveryBookOnce() {
+        assertEquals(SystemLibraryRules.ROWS.length * SystemLibraryRules.PER_ROW, SystemLibraryRules.BOOKS, "every row is full");
+        assertEquals(SystemLibraryRules.BOOKS, SystemLibraryRules.LAYOUT.length);
+        Set<Integer> seen = new HashSet<>();
+        for (int b : SystemLibraryRules.LAYOUT) { assertTrue(b >= 0 && b < SystemLibraryRules.BOOKS); assertTrue(seen.add(b), "book " + b + " is on the shelf twice"); }
+        assertEquals("quiet_edge", SystemLibraryRules.book(0).id(), "the old books keep their positions (saved bits)");
+        assertEquals("lady_letters", SystemLibraryRules.book(7).id());
+    }
+
+    @Test
+    void xpLevelsAndTheirEffectsStayBounded() {
+        assertEquals(0, SystemLibraryRules.levelOf(9));
+        assertEquals(1, SystemLibraryRules.levelOf(10));
+        assertEquals(3, SystemLibraryRules.levelOf(60));
+        assertEquals(SystemLibraryRules.MAX_LEVEL, SystemLibraryRules.levelOf(SystemLibraryRules.MAX_XP));
+        assertEquals(SystemLibraryRules.MAX_XP, SystemLibraryRules.nextAt(SystemLibraryRules.MAX_XP));
+        assertEquals(30, SystemLibraryRules.nextAt(10));
+        assertEquals(0, SystemLibraryRules.levelAt(0L, null, 5), "an unlearned skill has no level");
+        assertEquals(1, SystemLibraryRules.levelAt(1L << 5, null, 5), "no table = level 1");
+        int[] top = new int[SystemLibraryRules.SKILLS]; java.util.Arrays.fill(top, SystemLibraryRules.MAX_XP);
+        assertTrue(SystemLibraryRules.discounted(100L, -1L, top) >= 100L - SystemLibraryRules.MAX_COST_CUT);
+        assertTrue(SystemLibraryRules.restFactor(-1L, top) >= 0.75 - 1e-9);
+        assertTrue(SystemLibraryRules.damageBoost(-1L, top) <= SystemLibraryRules.MAX_DAMAGE_BOOST);
+        assertTrue(SystemLibraryRules.guardBoost(-1L, top) <= SystemLibraryRules.MAX_GUARD_BOOST);
+        assertTrue(SystemLibraryRules.boostedGain(100L, -1L, top) <= 150L);
+        assertTrue(SystemLibraryRules.discounted(100L, 1L, top) < SystemLibraryRules.discounted(100L, 1L, null) || SystemLibraryRules.discounted(100L, 1L, null) == 100L, "a higher level never gives less");
+    }
+
+    @Test
+    void damageAndGuardGiftsStayUnderTheirCeilings() {
+        assertEquals(0, SystemLibraryRules.damageBoost(0L));
+        assertEquals(0, SystemLibraryRules.guardBoost(0L));
+        assertTrue(SystemLibraryRules.damageBoost(-1L) > 0 && SystemLibraryRules.damageBoost(-1L) <= SystemLibraryRules.MAX_DAMAGE_BOOST);
+        assertTrue(SystemLibraryRules.guardBoost(-1L) > 0 && SystemLibraryRules.guardBoost(-1L) <= SystemLibraryRules.MAX_GUARD_BOOST);
+    }
+
+    @Test
     void allTheGiftsStayUnderTheirCeilings() {
         long all = -1L;
         assertTrue(SystemLibraryRules.discounted(100L, all) >= 100L - SystemLibraryRules.MAX_COST_CUT, "at most 25% off");

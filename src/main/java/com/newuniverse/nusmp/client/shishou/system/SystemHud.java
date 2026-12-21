@@ -25,6 +25,18 @@ public final class SystemHud {
 
     private static ResourceLocation tex(String n) { return ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "textures/gui/system/hud/" + n + ".png"); }
 
+    /** The last numbers from the server, or null when stale (the takeover banner reads them). */
+    static SystemNet.Hud current() {
+        Minecraft mc = Minecraft.getInstance();
+        return hud == null || mc.level == null || mc.level.getGameTime() - at > STALE ? null : hud;
+    }
+
+    /** Game ticks since the numbers arrived (0 when none). */
+    static long ageTicks() {
+        Minecraft mc = Minecraft.getInstance();
+        return mc.level == null ? 0L : Math.max(0L, mc.level.getGameTime() - at);
+    }
+
     static void onHud(SystemNet.Hud h) {
         hud = h;
         Minecraft mc = Minecraft.getInstance();

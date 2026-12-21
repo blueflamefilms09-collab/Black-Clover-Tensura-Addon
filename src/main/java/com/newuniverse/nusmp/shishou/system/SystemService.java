@@ -74,7 +74,7 @@ public final class SystemService {
     public static void onValue(MinecraftServer server, long value) {
         if (server == null || value <= 0L) return;
         SystemState s = st(server);
-        s.gainAuthority(server.overworld().getGameTime(), SystemLibraryRules.boostedGain(AuthorityRules.stoneGain(value), s.libLearned()));                    // 6.25.0: a meal also feeds her Authority
+        s.gainAuthority(server.overworld().getGameTime(), SystemLibraryRules.boostedGain(AuthorityRules.stoneGain(value), s.libLearned(), s.libXp()));                    // 6.25.0: a meal also feeds her Authority
         int gained = s.addStone(value);
         ServerPlayer mw = onlineWielder(server);
         if (mw != null) growMastery(mw, SystemGate.mealShare(value) + gained * SystemGate.PER_RANK);          // 7.x: ranks fill the Shinso System's mastery (Potential Release needs it full)
@@ -137,7 +137,7 @@ public final class SystemService {
         SystemNet.send(p, new SystemNet.View(open, page, s.stage(), s.rank(), s.stone(), next, s.points(), s.owned(), s.spFailed(), (int) s.durability(now), SystemRules.DURABILITY_MAX,
                 (int) rec.mana(now), (int) rec.maxMana(), rec.level(), SystemRules.seconds(Math.max(0L, s.releaseUntil() - now)), SystemRules.seconds(Math.max(0L, s.authUntil() - now)), (int) s.authorityValue(now), s.authorityLocked(now), s.recent(SystemRules.VIEW_LOG),
                 shinsoPercent(p), SystemComments.pick(s.stage(), shinsoPercent(p), s.released(now), p.getHealth() / Math.max(1.0f, p.getMaxHealth()), s.rank(), now / 1200L + p.getId()),
-                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff(), rec.learned(), s.libLearned(), SystemRules.seconds(Math.max(0L, s.libReadyAt() - now)), s.libFails()));
+                page == 6 ? SystemStats.lines(p, shinsoPercent(p)) : List.of(), s.castOff(), rec.learned(), s.libLearned(), SystemRules.seconds(Math.max(0L, s.libReadyAt() - now)), s.libFails(), s.libXp().clone()));
     }
 
     // ---------------------------------------------------------------- the asks from the screen
@@ -161,7 +161,8 @@ public final class SystemService {
                 dirty(server);
                 sendView(p, false, n != null && n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? 7 : 2);
             }
-            case SystemNet.KIND_STUDY -> SystemLibrary.study(p, arg);                                                   // lane shinso-ui: study a Library book (the server rolls, charges and rests)
+            case SystemNet.KIND_STUDY -> SystemLibrary.study(p, arg);
+            case SystemNet.KIND_TRAIN -> SystemLibrary.train(p, arg);                                                 // Library XP: a point of Evolution into a learned skill                                                   // lane shinso-ui: study a Library book (the server rolls, charges and rests)
             case SystemNet.KIND_CAST -> {                                                                              // lane shinso-ui: the Use button of a skill entry (the server checks node, lock, rest and Authority as for the key)
                 if (SystemCastRules.Cast.byIndex(arg) == null) return;
                 SystemCast.run(p, arg);
@@ -252,7 +253,8 @@ public final class SystemService {
         p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, SystemRules.RELEASE_TICKS, 1, false, false));
         s.announce("《Unleash Potential.》");
         LadyTalk.say(p, LadyTalk.Cat.RELEASE, now);
-        VfxSpawn.sendFollowing(sl, VfxShape.FLAME_EXPLOSION, p, p.position().add(0, 1.0, 0), 0xFFFFE9A8, 30, 1.2f);
+        VfxSpawn.sendFollowing(sl, VfxShape.SPIRIT_AURA, p, p.position().add(0, 1.0, 0), 0xFFFFF4C2, 80, 1.4f);
+        VfxSpawn.sendFollowing(sl, VfxShape.SPIRIT_AURA, p, p.position().add(0, 0.5, 0), 0xFF3A1A5A, 80, 1.8f);          // white-gold glow with "shadowy fire" at the edges (research C.2)       // Potential Release: a rising aura round the wielder, not a blast
         sl.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 1.0f, 1.6f);
         boolean story = SystemGate.startsStory(gateOn, mastered, s.stage(), SCENES.containsKey(p.getUUID()), p.getHealth() / Math.max(1.0f, p.getMaxHealth()));
         if (story) {
@@ -283,6 +285,7 @@ public final class SystemService {
         say(p, "《Authority transferred. I will act for you.》", ChatFormatting.WHITE);
         LadyTalk.say(p, LadyTalk.Cat.TAKEOVER_START, now);
         SystemLadyVoice.say(p, "authority_active", 100L);
+        sendHud(p);                                                                                                // the takeover banner starts at once
         sendView(p, false, 0);
     }
 
@@ -358,7 +361,7 @@ public final class SystemService {
             Monster m = near.get(i);
             float dmg = BalanceLaw.damage(w, m, (float) SystemRules.AUTHORITY_RAW, 0.5);
             if (dmg > 0f) m.hurt(sl.damageSources().playerAttack(w), dmg);
-            if (i < 4) VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, m.position().add(0, 1, 0), m.position().add(0, 1, 0), 0xFFFFC93C, 16, 1.0f);
+            if (i < 4) VfxSpawn.send(sl, VfxShape.LIGHTNING_SPEAR, w.getEyePosition(), m.position().add(0, 1, 0), 0xFFFFFFFF, 16, 1.0f);
         }
         if (s.has(SystemRules.Node.SKILL_TAKER_SP)) {                                                       // Skill Taker: Nameless's Untouchable lock is taken (the Dungeon Master it first broke is retired)
             double reach = SystemRules.AUTHORITY_RANGE * 1.5;
@@ -372,7 +375,7 @@ public final class SystemService {
             back = back.lengthSqr() < 1e-4 ? new Vec3(0, 0, 1) : back.normalize();
             Vec3 to = w.position().add(back.scale(10));
             if (sl.noCollision(w.getBoundingBox().move(to.subtract(w.position())))) {
-                VfxSpawn.send(sl, VfxShape.FLAME_EXPLOSION, w.position().add(0, 1, 0), w.position().add(0, 1, 0), 0xFFFFD700, 20, 1.2f);
+                VfxSpawn.send(sl, VfxShape.SPACE_PORTAL, w.position().add(0, 1, 0), w.position().add(0, 2, 0), 0xFFFFD700, 20, 1.2f);
                 w.teleportTo(to.x, to.y, to.z);
             }
             w.setHealth(Math.max(w.getHealth(), w.getMaxHealth() * 0.5f));

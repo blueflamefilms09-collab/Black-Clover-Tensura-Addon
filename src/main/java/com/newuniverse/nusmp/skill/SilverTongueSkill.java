@@ -14,7 +14,7 @@ import net.minecraft.world.entity.LivingEntity;
  * (docs/owner/silver_tongue_pack/SILVER_TONGUE.md). The server decides everything: the skill only asks {@link PactNet} to open the page; the rules are in {@code skill/pact}. Modes (append-only): 0 Make a Deal,
  * 1 Contract Book, 2 End a Deal, 3 Storage. The extra powers are appended after them in later steps and only listed while the SERVER setting pactTricks is on. With silverTongue off every mode says so and does nothing.
  */
-public class SilverTongueSkill extends NUSkill {
+public class SilverTongueSkill extends NUSkill implements io.github.manasmods.tensura.ability.subclass.ISpatialStorage {
     static final SkillText TEXT = SkillText.of("silver_tongue", "Silver Tongue",
             "Unique. A deal maker: write a contract book (Make a Deal), hand it to somebody, and when they sign, everything in it changes hands at once. Contract Book lists your deals, End a Deal ends the ones with a way out, Storage keeps what waits for you. The more deals you keep, the stronger you are.");
 
@@ -90,5 +90,11 @@ public class SilverTongueSkill extends NUSkill {
         public Mephisto() { super(SkillType.ULTIMATE, MEPHISTO_TEXT, true); }
 
         @Override public UltimateClass ultimateClass() { return UltimateClass.GOD; }
+    }
+
+    /** Storage like the Predator's (owner): Tensura's own spatial storage, see {@link PactSpatial}. */
+    @Override
+    public io.github.manasmods.tensura.menu.container.SpatialStorageContainer getSpatialStorage(ManasSkillInstance instance, net.minecraft.core.HolderLookup.Provider registries) {
+        return com.newuniverse.nusmp.skill.pact.PactSpatial.container(instance, registries, ultimate);
     }
 }

@@ -1,5 +1,55 @@
 # Changelog
 
+## 6.98.0: Summoning Crystals, card Discard, followers ignore attacker-less damage
+
+- **NEW (Summoner lane afd0bc9c):** nine rank-matched Summoning Crystals (`summon_crystal_h` .. `_s`) replace Tensura's magic stone as the cost of creating a grimoire card (craft: 4 amethyst shards = Rank H crystal, 3 of a rank = 1 of the next); admin `/multiverse summoner echo crystal <0-8>`. A Discard button on a card's page throws away one free copy of a card that has no creature (server-checked).
+- **CHANGED (a guess, cause unconfirmed):** summoned followers ignore ALL damage that has no attacker, except the void and `/kill`, to stop the random deaths ("crazed to death" etc.). Send `latest.log` if followers still die.
+- **KEPT:** everything from 6.97.0. **COST:** one damage-source check per hit on a follower; no per-tick work.
+- **NOT DONE:** no boss or dungeon drops of crystals yet; party Unique/Ultimate icons. Not seen in a game.
+
+## 6.97.0: Shinso armour, effects, takeover banner, Library XP
+
+- **NEW (Shinso lane 51a9ea43):** Shishou armour as a worn geo model `pmx_shishou_armour` (26 boxes, circlet + cat ears, beast head + cyan gem chest, silver-grey plate; built with the NPC armour guide; `tools/blockbench/shishou_armour.bbmodel` written by script because Blockbench cannot run there = fallback), Heavenly Eye and Slow Shield casts, effects after the research clips (Heavenly Eye sketch screen + white spikes, Quick Zone drain, Convergence red circle + flame trails + sword copies, Skill Taker magenta beam, Slow Shield cyan glyph), takeover banner, Library XP. In-game screenshots in `docs/previews/ingame/`.
+- **REPLACED:** the lane's first vanilla-layer armour (never released).
+- **KEPT:** everything from 6.96.1.
+- **COST:** bounded by the lane's rules (effects per the perf budgets).
+- **NOT DONE / WEAK (lane saw them in game):** Finishing Flash line barely visible, Quick Zone blocky grey ring, Convergence flame trails faint, cat ears read as horns, screen looks are translucent washes; Potential Release multi-cast, per-form Better Combat/engravings, true ego control, Tensura-backing for Barrier/Magic Sense/Stealth.
+
+## 6.96.1: CC Goku face fix
+
+- **REPLACED (Goku lane e1ca3db3):** the face of all 14 CC Goku skins: eyes unchanged, the shaded triangles under the eyes removed, a small Minecraft mouth line added (`tools/goku_npc/make_goku_forms.py`, skins and sheet regenerated).
+- **KEPT:** everything from 6.96.0. **COST:** none (textures). **NOT DONE:** not seen in a game.
+
+## 6.96.0: party skill rework, Silver Tongue lane (icons, voices, storage), System Lady skin
+
+- **REPLACED (old kept behind server setting `partyRework`=false):** the 30 party hero skills get new display names (ids unchanged, e.g. Sword Saint -> Heaven-Cleaver, Great Mage -> Archmage of the Four Rings, Curse Spirit User -> Hexbinder) and reworked move lists of 3-6 moves, evolutions add moves; new mechanics Riposte, Arcane Chain, backward dash, bleed. Last Prayer is a simpler version: allies near you survive one deadly blow and return at half health for 60 s. (Summoner lane a374faca; owner approved the merge.)
+- **NEW (Silver Tongue lane 91730d25):** new 32 px steel icons for Silver Tongue / Mephisto / Client Under Contract (old kept in `textures/skill/classic/pact_old/`), 9 recorded voice lines (owner-approved ElevenLabs credits), guide book, layout clipped to the paper, Mephisto also needs 10 counted deals (`pactEvolveDeals`), Client Under Contract is an Extra skill, deal storage on Tensura's spatial storage (old chest kept as fallback, old goods migrate in).
+- **NEW (Shinso lane c4951fb5, 2d1b9e87):** System Lady's new skin (old one behind client setting `systemLadyNewSkin`); the takeover pop-up is a mock-up only.
+- **KEPT:** everything from 6.95.0.
+- **COST:** bounded by each lane's rules; no per-tick world scans added in this merge.
+- **NOT DONE:** new icon scenes for the party Unique/Ultimate skills (old icons unchanged), `/multiverse party ready`, takeover pop-up code, Library levelling. Nothing seen in a game.
+
+## 6.95.0: Shinso rework chunk (real sword forms, level-1 start, Library shelf, Merge screen)
+
+- **NEW (Shinso lane f3d97a25 + d72ec06c):** Shinso sword forms with the original hilt on every form (greatsword, katana, daggers, spear, shield, armour; own damage/speed/reach; script-built meshes = fallback, not Blender/Blockbench; armour only absorbs, no worn model), `/multiverse shishou system form <id>`, setting `shishouRealForms`; Library shelf of 28 books in 7 rows of 4 (Combat, Defence, Magic, Skills, Authority, Evolution, Forms; 20 new books appended, 2 new bounded gifts: cast damage <= +30%, Forecast chance <= +25%), `/multiverse shishou system library learn|all|clear|rest|status`.
+- **REPLACED (old behaviour behind the setting):** the Form Transformation potion cast; Finishing Flash, Dimension Jump, Doppelganger Creation and Inferno Burst values.
+- **FIXED:** a fresh / creative Shinso sword starts at level 1 (old saves keep their level; config key `freshStartLevel`); Merge screen labels shrink to fit ("Needs the System Lady").
+- **KEPT:** everything from 6.94.1. Not merged: Silver Tongue lane (building), Summoner party rework (waits for the owner's yes).
+- **COST:** bounded by the lane's rules; no per-tick work added in this merge.
+- **NOT DONE:** System Lady skin, takeover pop-up, Library XP levelling, Heavenly Eye / Slow Shield / multi-cast, per-form Better Combat/engravings, armour worn render. Library shelf was wired before the owner approved the mock-up. Nothing seen in a game.
+
+## 6.94.1: fix the 6.94.0 build (palette test)
+
+- **FIXED:** `SkillNamePaletteTest` still pinned Unlimited Gacha's old gold/pink; it now expects the blue/purple of 6.94.0, which turned the 6.94.0 build red (no release). Everything of 6.94.0 (skill quotes, own skill-name colours in the Tensura menu) ships here.
+
+## 6.94.0: a quote for every skill, skill names keep their own colour in the Tensura menu
+
+- **REPLACED (text only, ids kept):** the advancement title + in-character quote of 93 skills (`tools/quests/skill_quotes.py`, applied by `apply_skill_quotes.py`). Silver Tongue is now "A Deal Has Been Made": "Welcome to my table. Every deal has a price, and I am very persuasive when it comes to deals." (also in `pact_lines.json`).
+- **NEW:** Tensura's skill menu read the orange class colour; `NUSkill.getColoredName()` now carries the skill's own colour (Unlimited Gacha blue/purple, Silver Tongue / Mephisto / Client Under Contract silver, every other skill its own palette). Setting `visual.skillNameColours` off restores the old look.
+- **KEPT:** everything from 6.93.0; the advancement generator was NOT re-run (it would drop hand-made files).
+- **COST:** none (text and one colour lookup).
+- **NOT DONE:** the Shinso sword starting at level 10 is by design (START_LEVEL); the Shinso lane was asked to start fresh swords at level 1. Docs voice lines in `docs/owner/silver_tongue_pack` still carry the old wording (no recordings exist). Not seen in a game.
+
 ## 6.93.0: Tensura Law Manipulation ("law domination") cannot touch this mod's effects
 
 - **NEW:** `devil/dual/LawGuard` cancels any effect removal that comes from Tensura's Law Manipulation (Abnormality Cleanse) when the effect is one of this mod's (`anime_multiverse:*`) or a marked devil effect. Setting `devilDual.immunity.lawDomination` (default on; off restores the old behaviour). Test `LawGuardTest` also fails the build if a data file puts a mod effect into Tensura's `affected_by_law_manipulation` tag.

@@ -31,6 +31,16 @@ public final class ShishouComponents {
     public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> LEVEL =
             COMPONENTS.registerComponentType("shishou_level", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
 
+    /** Form Transformation: the form the stack is in ({@link ShishouForms} ordinal), 0 = longsword. Added by the shinso rework; a stack without it is a longsword. */
+    public static final DeferredHolder<DataComponentType<?>, DataComponentType<Integer>> FORM =
+            COMPONENTS.registerComponentType("shishou_form", b -> b.persistent(Codec.INT).networkSynchronized(ByteBufCodecs.VAR_INT));
+
+    /** The form of a stack (longsword when none). */
+    public static ShishouForms form(ItemStack stack) {
+        Integer f = stack.isEmpty() ? null : stack.get(FORM.get());
+        return f == null ? ShishouForms.LONGSWORD : ShishouForms.byOrdinal(f);
+    }
+
     /** The wielder written on a stack, or null (a bare stack, an unreadable value). */
     public static UUID owner(ItemStack stack) {
         String s = stack.isEmpty() ? null : stack.get(OWNER.get());

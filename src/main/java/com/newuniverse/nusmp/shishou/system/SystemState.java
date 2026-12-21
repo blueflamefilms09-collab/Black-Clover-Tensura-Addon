@@ -26,6 +26,7 @@ public final class SystemState {
     private final java.util.LinkedHashMap<String, Long> kinds = new java.util.LinkedHashMap<>(16, 0.75f, true);   // 7.x: per kind of creature, the kill tracker ({@link EvolutionRules}); at most MAX_TYPES kinds
     private long pointHundredths;                                                                                  // 7.x: the carried hundredths of an Evolution point
     private long libLearned, libReadyAt;                                   // lane shinso-ui: the Library (learned skills mask, game time the desk is free again)
+    private final int[] libXp = new int[SystemLibraryRules.SKILLS];            // Library XP per skill (index = book * 2 + skill), 0 = not learned
     private int libFails;                                                       // failed study tries in a row (the pity counter)
     private long castOff;                                                  // 7.x: "she may use this cast on her own" switches, bit = cast ordinal, set = off
     private long wielderSeen;                                                // 7.x world event: game time the wielder was last online (0 = never)
@@ -39,11 +40,15 @@ public final class SystemState {
     public long libLearned() { return libLearned; }
     public long libReadyAt() { return libReadyAt; }
     public int libFails() { return libFails; }
-    public void libLearn(int book, int skill) { if (book >= 0 && book < SystemLibraryRules.BOOKS && skill >= 0 && skill < SystemLibraryRules.SKILLS_PER_BOOK) libLearned |= SystemLibraryRules.bit(book, skill); libFails = 0; }
+    public int[] libXp() { return libXp; }
+    public void libAddXp(int idx, int xp) { if (idx >= 0 && idx < libXp.length && (libLearned >>> idx & 1L) != 0L) libXp[idx] = Math.max(SystemLibraryRules.THRESH[0], Math.min(SystemLibraryRules.MAX_XP, libXp[idx] + xp)); }
+    /** Admin (rule 21): set a learned skill's XP. */
+    public void adminXp(int idx, int xp) { if (idx >= 0 && idx < libXp.length) { libLearned |= 1L << idx; libXp[idx] = Math.max(SystemLibraryRules.THRESH[0], Math.min(SystemLibraryRules.MAX_XP, xp)); } }
+    public void libLearn(int book, int skill) { if (book >= 0 && book < SystemLibraryRules.BOOKS && skill >= 0 && skill < SystemLibraryRules.SKILLS_PER_BOOK) { libLearned |= SystemLibraryRules.bit(book, skill); libFails = 0;  int ix = SystemLibraryRules.skillIndex(book, skill); if (libXp[ix] < SystemLibraryRules.THRESH[0]) libXp[ix] = SystemLibraryRules.THRESH[0]; } }
     public void libFail() { libFails = Math.min(SystemLibraryRules.PITY, libFails + 1); }
     public void libRest(long until) { libReadyAt = Math.max(0L, until); }
     /** Admin (rule 21): set or clear the Library state. */
-    public void adminLibrary(long learnedMask, long readyAt, int fails) { libLearned = Math.max(0L, learnedMask) & ((1L << (SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK)) - 1L); libReadyAt = Math.max(0L, readyAt); libFails = Math.max(0, Math.min(SystemLibraryRules.PITY, fails)); }
+    public void adminLibrary(long learnedMask, long readyAt, int fails) { libLearned = Math.max(0L, learnedMask) & ((1L << (SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK)) - 1L); libReadyAt = Math.max(0L, readyAt); libFails = Math.max(0, Math.min(SystemLibraryRules.PITY, fails)); for (int i = 0; i < libXp.length; i++) libXp[i] = (libLearned >>> i & 1L) != 0L ? Math.max(SystemLibraryRules.THRESH[0], libXp[i]) : 0; }
     public long stone() { return stone; }
     public int rank() { return rank; }
     public int points() { return points; }
@@ -249,6 +254,7 @@ public final class SystemState {
         m.put("wSeen", wielderSeen); m.put("cOff", castOff); m.put("ptH", pointHundredths); for (var e : kinds.entrySet()) m.put("k:" + e.getKey(), e.getValue()); m.put("evDone", worldEventDone ? 1L : 0L);
         m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
         m.put("libL", libLearned); m.put("libR", libReadyAt); m.put("libP", (long) libFails);
+        for (int i = 0; i < libXp.length; i++) if (libXp[i] > 0) m.put("lx" + i, (long) libXp[i]);
         return m;
     }
 
@@ -278,6 +284,10 @@ public final class SystemState {
         s.libLearned = Math.max(0L, m.getOrDefault("libL", 0L)) & ((1L << (SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK)) - 1L);
         s.libReadyAt = Math.max(0L, m.getOrDefault("libR", 0L));
         s.libFails = (int) Math.max(0L, Math.min((long) SystemLibraryRules.PITY, m.getOrDefault("libP", 0L)));
+        for (int i = 0; i < SystemLibraryRules.SKILLS; i++) {                                                   // XP: an old save (a learned bit, no XP) reads as level 1
+            long x = m.getOrDefault("lx" + i, 0L);
+            s.libXp[i] = (s.libLearned >>> i & 1L) != 0L ? (int) Math.max(SystemLibraryRules.THRESH[0], Math.min((long) SystemLibraryRules.MAX_XP, x)) : 0;
+        }
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

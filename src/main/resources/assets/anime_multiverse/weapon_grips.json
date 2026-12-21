@@ -75,7 +75,12 @@
   "djinn_weapon_zagan": "staff",
   "djinn_weapon_zagan_dark": "staff",
   "djinn_weapon_zepar": "battleaxe",
-  "djinn_weapon_zepar_dark": "battleaxe"
+  "djinn_weapon_zepar_dark": "battleaxe",
+  "shishou_form_daggers": "dagger",
+  "shishou_form_greatsword": "greatsword",
+  "shishou_form_katana": "katana",
+  "shishou_form_shield": "shield",
+  "shishou_form_spear": "spear"
  },
  "fractions": {
   "djinn_weapon_haagenti": 0.15,

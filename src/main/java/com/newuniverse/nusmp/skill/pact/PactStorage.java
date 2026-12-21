@@ -19,7 +19,8 @@ final class PactStorage {
 
     static int slots(ServerPlayer p) { return PactService.isUltimate(p) ? 243 : 135; }
 
-    static void open(ServerPlayer p) { open(p, false); }
+    /** The Storage mode: Tensura's own spatial storage like the Predator (owner); the old paged chest only when the player has no deal skill that can hold it. */
+    static void open(ServerPlayer p) { if (!PactSpatial.open(p)) open(p, false); }
 
     /** The Vault: 108 more places (two pages), a hall of the Mephisto's own. Not a door to another place: a chest that opens anywhere (not during a fight). */
     static void open(ServerPlayer p, boolean vault) {

@@ -42,7 +42,7 @@ DJINN_KIND = {
     "kimaris": "lance", "amdusias": "rapier", "belial": "greatsword", "decarabia": "pincers", "seere": "sabre", "dantalion": "staff", "andromalius": "spear",
     "glasya_labolas": "claws", "haagenti": "cleaver", "crocell": "staff", "furcas": "halberd", "balam": "trident", "alloces": "longsword", "camio": "staff", "murmur": "mace",
 }
-EXTRA_CLASS = {"demon_slayer_sword": "greatsword"}          # id -> class for any other mesh weapon_classes.json does not list
+EXTRA_CLASS = {"demon_slayer_sword": "greatsword", "shishou_form_greatsword": "greatsword", "shishou_form_katana": "katana", "shishou_form_spear": "spear", "shishou_form_daggers": "dagger", "shishou_form_shield": "shield"}          # id -> class for any other mesh weapon_classes.json does not list
 
 # per-weapon fractions (share of the length from the butt) and points the finder cannot find; filled from the sheets of docs/weapon_grip/
 OVERRIDES = {

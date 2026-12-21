@@ -60,3 +60,25 @@ Voice wiring: unfair_target now plays to the maker when the book he writes is a 
 
 ## Voices as chat messages (owner's decision, no recordings)
 Every voice line now appears as a chat message ("The Lady: ...", in the player's chosen voice and language) instead of an action-bar subtitle, and a Silver Tongue / Mephisto holder also gets an `idle` or `low_health` line now and then at random (about once in 7 minutes, limited to once in 10 / 5 minutes by PactVoice). No ElevenLabs credits were spent; recordings can be added later with the same ids.
+
+## Client Under Contract is an EXTRA skill (owner, servers cap Unique skills)
+It was registered as Unique; it is now Extra (it still costs nothing, is given by signing a deal and removed with the last deal). Same id, so nothing else changes. A player who already has it keeps it.
+
+## Round with the owner's friends (2026-12-19)
+- Voice recordings (owner's yes, small): 9 English lines, 3 voices x 3 moments (signed, warning, done), made with ElevenLabs library voices (Andrew for D'Arby, Beth for Akeno, Arkadius for Master Wu; invented performances, not the real actors), about 285 credits. Files sounds/pact/*.ogg, events pact.<id>, played only to the one player (setting: voice, loudness; English only). Every other line stays chat text. The voices are now called D'Arby (the gambler), Akeno and Master Wu (with Lloyd's manner) in the menu and in chat.
+- Guide book: each new maker gets a written book (8 pages) once, each new client a short one.
+- Layout: everything on the scroll and in the book is cut (scissor) at the paper edge; the Task button moved inside the paper.
+- Mastery: every signed deal gives the maker 100 mastery (Silver Tongue 1,000), and Mephisto now needs the mastery, 1,000,000 max magicule AND at least 10 counted deals (setting pactEvolveDeals, 0 = off).
+- Client Under Contract is Extra (c5d93af2).
+
+## Icons redone (main's request)
+Silver Tongue, Mephisto and Client Under Contract icons are new 32 px pixel art in a steel palette (bright silver scales on a dark shaded steel disc, steel frame; Mephisto iron and crimson with horns; Client a sheet with a red seal), made by tools/pact/gen_deal_icons.py; the 12-frame strips (textures/skill/extra and anim) have a travelling glint. The old files are kept in textures/skill/classic/pact_old/. The name colour change to silver (6.94.0) is untouched.
+
+Icons, second pass (owner liked the ORIGINAL scales-and-contract icon, wanted it fine-tuned): redrawn crisp in the same composition (gold frame, scales, sealed contract; Mephisto indigo with the crown), no blur; Client Under Contract keeps its original sealed hand. The steel version of the first pass is in git history (30d3dbf9).
+
+## Storage like the Predator (owner: "YES YOU SHOULD") - REPLACED (old chest kept as fallback)
+- The Storage mode (Silver Tongue, Mephisto, Client Under Contract) now opens **Tensura's own spatial storage**, the system the Predator uses: `ISpatialStorage` implemented on the skills, `SpatialStorageContainer`, Tensura's screen with scroll bar, its sound, saved in the skill's own data ("SpatialStorage"). Read from the real bytecode (CI API dump), not guessed.
+- Size: 135 places (Mephisto 243), up to 256 per stack (Predator: 63 / 128). Code: `skill/pact/PactSpatial.java`.
+- Goods in the old paged chest are moved in the first time the new storage opens (nothing lost, nothing doubled); anything that does not fit stays in the old list. The old chest still opens for the Vault and when the player has no deal skill to hold the new one.
+- Not seen in a game. Risks: the Tensura screen's behaviour with 135/243 places (Predator has 63) - if it scrolls badly, lower `PLACES`.
+- Worst case: one container of <=243 stacks built per press, no ticking work, no extra packets beyond Tensura's one open packet.

@@ -20,6 +20,8 @@ public final class ShishouRules {
     public static final double LEGACY_MANA_BASE = 100.0, LEGACY_MANA_PER_LEVEL = 8.0, LEGACY_MANA_PER_STEP = 6.0;
 
     /** The level a fresh (and every migrated) Shishou starts at: Tier 1 is fully open and Multilayer Barrier (level 10) with it. The server config {@code progress.startLevel} may raise it. */
+    /** A fresh sword (creative tab, a new world) starts at level 1 (owner, 2026-12-19). {@link #START_LEVEL} stays the old baseline of the attack curve and the floor of pre-2.1 saves. */
+    public static final int FRESH_LEVEL = 1;
     public static final int START_LEVEL = 10;
 
     /** The mana pool: 250 + 14 per level + 10 per absorbed step. Level 10: 390; level 100 with all steps: 1850 (2.0.0: 188 and 1020). */

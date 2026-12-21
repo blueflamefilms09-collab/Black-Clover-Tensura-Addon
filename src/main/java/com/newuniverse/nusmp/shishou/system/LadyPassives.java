@@ -31,6 +31,7 @@ public final class LadyPassives {
     public static void onIncoming(LivingIncomingDamageEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p) || p.level().isClientSide || !(p.level() instanceof ServerLevel sl)) return;
         if (!SystemService.wielder(p) || p.getServer() == null) return;
+        if (e.getAmount() > 0f) e.setAmount(com.newuniverse.nusmp.shishou.ShishouFormService.armourDamage(p, e.getAmount()));          // the Armour form of Form Transformation
         SystemState s = SystemData.get(p.getServer()).state();
         if (s.stage() < SystemState.STAGE_LADY) return;
         long now = sl.getGameTime();
@@ -45,7 +46,7 @@ public final class LadyPassives {
             SystemData.get(p.getServer()).touch();
             return;
         }
-        if (e.getSource().getEntity() != null && dmg > 0f && !SystemCastRules.switchOff(s.castOff(), SystemCastRules.SW_FORECAST) && p.getRandom().nextFloat() < FORECAST_CHANCE && !s.authorityLocked(now) && s.spendAuthority(now, FORECAST_COST)) {   // Forecast
+        if (e.getSource().getEntity() != null && dmg > 0f && !SystemCastRules.switchOff(s.castOff(), SystemCastRules.SW_FORECAST) && p.getRandom().nextFloat() < FORECAST_CHANCE + SystemLibraryRules.guardBoost(s.libLearned(), s.libXp()) / 100f && !s.authorityLocked(now) && s.spendAuthority(now, FORECAST_COST)) {   // Forecast
             e.setCanceled(true);
             p.displayClientMessage(Component.literal("《Predicted.》").withStyle(ChatFormatting.WHITE), true);
         }

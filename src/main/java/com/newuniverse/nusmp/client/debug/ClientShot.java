@@ -57,7 +57,8 @@ public final class ClientShot {
     private static long started;
     private static int ticks, stage, wait, joinedTicks;
     private static boolean created;
-    private static int undeadI;
+    private static int undeadI, fxI;
+    private static final String[] SHINSO_FX = {"inferno_burst", "convergence", "quick_zone", "heavenly_eye", "slow_shield", "finishing_flash", "dimension_sword", "skill_taker", "parallel_thought", "high_speed_thought"};
     private static volatile String summonResult = "";
 
     public static void init() {
@@ -316,9 +317,40 @@ public final class ClientShot {
             }
             case 30 -> {
                 shot(mc, "system_10_hud");
-                stage = 9;
+                stage = 40;
                 wait = 10;
             }
+            // ---- the Shinso world scene (owner, 2026-12-19: "test to see what it looks like"): the worn Armour form from the front and the back, then every reworked cast, each shot a few ticks after it fired
+            case 40 -> {
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                for (String c : new String[]{"item replace entity @s armor.head with minecraft:air", "item replace entity @s armor.feet with minecraft:air", "kill @e[type=!minecraft:player]", "tp @s 150 -60 150 0 0", "time set day"}) mc.player.connection.sendCommand(c);
+                net.minecraft.world.item.ItemStack sw = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
+                sw.set(com.newuniverse.nusmp.shishou.ShishouComponents.FORM.get(), com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR.ordinal());
+                mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, sw);
+                fxI = 0;
+                stage = 41;
+                wait = 80;
+            }
+            case 41 -> { mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword()); shot(mc, "system_shinso_armour_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 42; wait = 20; }
+            case 42 -> { mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword()); shot(mc, "system_shinso_armour_back"); stage = 43; wait = 5; }
+            case 43 -> {
+                if (fxI >= SHINSO_FX.length) {
+                    var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;                       // the takeover banner, with made-up numbers
+                    if (feed != null) feed.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(2, 12, 62000, false, 80, 0, 24));
+                    mc.options.setCameraType(CameraType.FIRST_PERSON);
+                    stage = 45;
+                    wait = 25;
+                } else {                                                                                       // a clean field and one fresh target for every cast
+                    mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, armourSword());
+                    mc.player.connection.sendCommand("kill @e[type=!minecraft:player]");
+                    mc.player.connection.sendCommand("summon minecraft:iron_golem 150 -60 155 {NoAI:1b,Silent:1b,PersistenceRequired:1b}");
+                    stage = 47;
+                    wait = 8;
+                }
+            }
+            case 47 -> { mc.player.connection.sendCommand("multiverse shishou system cast " + SHINSO_FX[fxI]); stage = 44; wait = 16; }
+            case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); fxI++; stage = 43; wait = 45; }
+            case 45 -> { shot(mc, "system_shinso_takeover"); stage = 9; wait = 10; }
             default -> {
                 say("done");
                 mc.stop();
@@ -416,7 +448,15 @@ public final class ClientShot {
         java.util.List<String> stats = java.util.List.of("Race: slime", "Existence points (EP): 42.0M", "Magicule: 1.2M / 3.5M", "Aura: 800.0K / 2.0M", "Spiritual health: 90.0K", "Health: 20 / 20",
                 "Armour: 18   Attack: 9", "Shinso System mastery: 100%", "Mobs killed: 1204   Deaths: 3", "Time played: 31 h   Walked: 88 km", "Damage dealt: 52.1K");
         return new com.newuniverse.nusmp.shishou.system.SystemNet.View(false, page, 2, 12, 8000L, 8800L, 40, 0x7FL, false, 2500, 2800, 3000, 5000, 30, 0, 0, 62000, false, log,
-                100, "《Good morning, Master.》", stats, 0b00100L, 0x3FFFFFFFFFL, 0b0101L, 0, 0);
+                100, "《Good morning, Master.》", stats, 0b00100L, 0x3FFFFFFFFFL, 0b0101L, 0, 0, libShotXp());
+    }
+
+    private static int[] libShotXp() { int[] x = new int[com.newuniverse.nusmp.shishou.system.SystemLibraryRules.SKILLS]; x[0] = 30; x[2] = 10; return x; }
+
+    private static net.minecraft.world.item.ItemStack armourSword() {
+        net.minecraft.world.item.ItemStack sw = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
+        sw.set(com.newuniverse.nusmp.shishou.ShishouComponents.FORM.get(), com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR.ordinal());
+        return sw;
     }
 
     private static void serverResync(Minecraft mc, Player p) {

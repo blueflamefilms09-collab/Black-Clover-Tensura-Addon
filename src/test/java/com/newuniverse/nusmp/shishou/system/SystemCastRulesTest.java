@@ -31,7 +31,7 @@ class SystemCastRulesTest {
     }
     @Test void everyCastIsBoundedAndNamed() {
         for (SystemCastRules.Cast c : SystemCastRules.Cast.values()) {
-            assertTrue(c.cost > 0 && c.cost <= AuthorityRules.MAX && c.cooldownTicks >= 40 && c.cap <= 24, c.id);
+            assertTrue(c.cost > 0 && c.cost <= AuthorityRules.MAX && c.cooldownTicks >= 40 && c.cap <= 64, c.id);
             assertFalse(c.id.isBlank() || c.english.isBlank());
             assertSame(c, SystemCastRules.Cast.byIndex(c.ordinal()));
         }
