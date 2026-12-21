@@ -186,3 +186,6 @@ Last Prayer (Seraph of the Garden) now also revives: an ally within 24 blocks wh
 
 ## Standing reminder for the owner (every session that touches the Summoner)
 The creatures have NO SOUNDS of their own (no cry on summon, hit or death). The owner said it is fine for now; remind them every so often and ask whether to add a shared set per creature type. Also: 43+ catalogue cards have no model yet; the prompts to get their art are in `docs/owner/card_art_prompts.md`.
+
+## Chunk 16: creature art received (owner)
+The owner sent the turnaround sheets for the 48 creatures without a model: `docs/owner/card_art/<id>.png` (front, right profile, back; 2304 x 768), `docs/owner/card_art/Creature_Field_Guide.html` (the index) and `docs/owner/creature_reference.md` (colours, design choices, box budgets). Study files only: kept out of the jar (docs/ is not packaged). NEXT SESSION: build the 48 models from them with the pack's creature designer (10-40 boxes each, glow mask must have at least one lit pixel, four clips idle/walk/attack/ability), register the species (append-only) with the pack's rank sizes and moves, and show the owner before/after.
