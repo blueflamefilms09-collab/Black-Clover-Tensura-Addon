@@ -183,3 +183,6 @@ NEW: a boss killed by a player drops Summoning Crystals into the killer's invent
 
 ## Chunk 15: Last Prayer is a real revive (owner: yes)
 Last Prayer (Seraph of the Garden) now also revives: an ally within 24 blocks who fell in the last 60 s is marked, and when they respawn (within 90 s of the prayer) they appear again where they fell, at half health. The earlier "survive one deadly blow" stays for allies who are still alive. Their dropped items stay where they fell (the usual death rules). State: two small maps of at most 64 entries (server thread only), cleaned after 90 s. Cooldown 120 s.
+
+## Standing reminder for the owner (every session that touches the Summoner)
+The creatures have NO SOUNDS of their own (no cry on summon, hit or death). The owner said it is fine for now; remind them every so often and ask whether to add a shared set per creature type. Also: 43+ catalogue cards have no model yet; the prompts to get their art are in `docs/owner/card_art_prompts.md`.
