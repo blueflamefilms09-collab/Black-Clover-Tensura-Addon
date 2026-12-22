@@ -94,4 +94,5 @@ Q = {
 "wave_lash": ("The First Wave", "A single wave can still knock a ship over.", "a Tidecaller"),
 "wizard_king": ("The Wizard King", "I will be the one who protects them all. That is my magic.", "the Wizard King"),
 "wynn_fimbulvetr": ("Winter Without End", "Wynn Fimbulvetr. Let the last winter begin.", "Wynn"),
+"creator_of_avatars": ("More Than One Life", "One of me goes out to fight, one stays home, and every bruise is still mine to learn from.", None),
 }

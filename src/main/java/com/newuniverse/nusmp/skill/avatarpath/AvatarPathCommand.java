@@ -1,0 +1,105 @@
+package com.newuniverse.nusmp.skill.avatarpath;
+
+import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.builder.LiteralArgumentBuilder;
+import com.mojang.brigadier.context.CommandContext;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.newuniverse.nusmp.skill.NUSkills;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import net.minecraft.commands.CommandSourceStack;
+import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+
+import java.util.List;
+
+/**
+ * {@code /avatarpath list} and {@code /avatarpath name <number> <name>} for every player (their own avatars only);
+ * admins (level 2): {@code /avatarpath admin grant|list|age|clear <player>}.
+ */
+final class AvatarPathCommand {
+    private AvatarPathCommand() {}
+
+    static LiteralArgumentBuilder<CommandSourceStack> node() {
+        return Commands.literal("avatarpath")
+                .then(Commands.literal("list").executes(c -> list(c, c.getSource().getPlayerOrException())))
+                .then(Commands.literal("name").then(Commands.argument("number", IntegerArgumentType.integer(1))
+                        .then(Commands.argument("name", StringArgumentType.greedyString()).executes(AvatarPathCommand::name))))
+                .then(Commands.literal("return").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    AvatarFocus.end(p.server, p.getUUID(), null);
+                    return 1;
+                }))
+                .then(Commands.literal("focus").then(Commands.argument("number", IntegerArgumentType.integer(1)).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    AvatarRoster.Individual i = pick(c, p);
+                    if (i == null || !AvatarPathService.has(p) || !AvatarPathConfig.enabled()) return tell(c, "No such avatar, or the skill is not yours.");
+                    AvatarFocus.start(p, i);
+                    return 1;
+                })))
+                .then(Commands.literal("order").then(Commands.argument("number", IntegerArgumentType.integer(1)).then(Commands.argument("order", StringArgumentType.word())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(AvatarRecords.Order.values()).map(v -> v.name().toLowerCase(java.util.Locale.ROOT)), sb))
+                        .executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            AvatarRoster.Individual i = pick(c, p);
+                            if (i == null) return tell(c, "No such avatar.");
+                            AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(StringArgumentType.getString(c, "order")));
+                            return tell(c, i.name + ": " + i.order.name().toLowerCase(java.util.Locale.ROOT));
+                        }))))
+                .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
+                        .then(Commands.literal("grant").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            boolean ok = SkillAPI.getSkillsFrom(p).learnSkill(NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance(), Component.literal("Creator of Avatars granted."));
+                            return tell(c, ok ? "Granted." : "Not granted (already has it?).");
+                        })))
+                        .then(Commands.literal("list").then(Commands.argument("player", EntityArgument.player()).executes(c -> list(c, EntityArgument.getPlayer(c, "player")))))
+                        .then(Commands.literal("age").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("seconds", IntegerArgumentType.integer(1))
+                                .executes(c -> {
+                                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                                    int s = IntegerArgumentType.getInteger(c, "seconds");
+                                    AvatarPathService.owner(p).avatars.values().forEach(i -> { if (i.lost()) i.lostUntil = Math.max(1, i.lostUntil - s * 1000L); });
+                                    AvatarRoster.get(p.server).setDirty();
+                                    return tell(c, "Loss timers moved on by " + s + " s.");
+                                }))))
+                        .then(Commands.literal("clear").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            return tell(c, "Removed " + AvatarPathService.clear(p.server, p.getUUID()) + " avatars.");
+                        }))));
+    }
+
+    private static AvatarRoster.Individual pick(CommandContext<CommandSourceStack> c, ServerPlayer p) {
+        List<AvatarRoster.Individual> l = AvatarRoster.list(AvatarPathService.owner(p));
+        int n = IntegerArgumentType.getInteger(c, "number");
+        return n > l.size() || l.get(n - 1).lost() ? null : l.get(n - 1);
+    }
+
+    private static int tell(CommandContext<CommandSourceStack> c, String text) {
+        c.getSource().sendSuccess(() -> Component.literal(text), false);
+        return 1;
+    }
+
+    private static int list(CommandContext<CommandSourceStack> c, ServerPlayer p) {
+        List<AvatarRoster.Individual> l = AvatarRoster.list(AvatarPathService.owner(p));
+        if (l.isEmpty()) return tell(c, "No avatars.");
+        long now = System.currentTimeMillis();
+        for (int n = 0; n < l.size(); n++) tell(c, (n + 1) + ". " + l.get(n).name + " (#" + l.get(n).birth + "): " + AvatarPathService.state(l.get(n), now));
+        return l.size();
+    }
+
+    private static int name(CommandContext<CommandSourceStack> c) throws CommandSyntaxException {
+        ServerPlayer p = c.getSource().getPlayerOrException();
+        List<AvatarRoster.Individual> l = AvatarRoster.list(AvatarPathService.owner(p));
+        int n = IntegerArgumentType.getInteger(c, "number");
+        String name = AvatarRecords.cleanName(StringArgumentType.getString(c, "name"));
+        if (n > l.size() || name == null) return tell(c, "No such avatar, or an empty name.");
+        AvatarRoster.Individual i = l.get(n - 1);
+        var body = AvatarPathService.body(p.server, p.getUUID(), i);
+        i.name = name;
+        if (body != null) body.setCustomName(Component.literal(name));
+        else if (!i.out && !i.body.isEmpty()) i.body.putString("CustomName", Component.Serializer.toJson(Component.literal(name), p.registryAccess()));
+        AvatarRoster.get(p.server).setDirty();
+        return tell(c, "Named " + name + ".");
+    }
+}

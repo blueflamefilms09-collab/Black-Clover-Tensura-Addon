@@ -124,7 +124,7 @@ public final class PactGoods {
         Skill.SkillType t = s.getType();
         if (t != Skill.SkillType.COMMON && t != Skill.SkillType.EXTRA && t != Skill.SkillType.UNIQUE && t != Skill.SkillType.ULTIMATE) return false;
         String path = id.getPath();
-        if (path.equals("silver_tongue") || path.equals("mephisto") || path.equals("client_under_contract")) return false;
+        if (path.equals("silver_tongue") || path.equals("mephisto") || path.equals("client_under_contract") || path.equals("creator_of_avatars")) return false;   // the avatars are bound to their owner
         return !PactConfig.isProtected(id.toString()) && !PactConfig.isProtected(path);
     }
 

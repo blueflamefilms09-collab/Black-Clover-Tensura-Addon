@@ -1,5 +1,66 @@
 # Changelog
 
+## 7.11.1: Fix the build of 7.10.0 / 7.11.0 (tab height test)
+
+- **FIXED:** `AdvancementLayoutTest` still limited a tab to 32 rows, which the 9 merged tabs go over on purpose (Black Clover 127, Souls 116, Skills 87, Gacha 62). The limit is now 130 rows. 7.10.0 and 7.11.0 did not build because of this, so **use 7.11.1**; it contains everything of both.
+- **KEPT:** everything else. **COST:** none. **NOT DONE:** the merged tabs are tall and you scroll; if that is too much I can split Souls or Black Clover again.
+
+## 7.11.0: Grimoire and landmark advancements
+
+- **NEW (owner request):** 17 advancements, each with an in-character quote. **Synchronized** (Black Clover tab, one per grimoire magic: you receive a grimoire of it): Yuno (Wind), Yuno (Star), Asta (Anti-Magic), Noelle (Water), Gauche (Mirror), Julius (Time), Yami (Dark), Nacht (Shadow), Luck (Lightning), Charlotte (Briar), Mimosa (Plant). **Falna of** Hestia, Freya, Hephaestus and Loki (Elf and DanMachi tab, when you get that god's Unique skill). **Unique** (Skills tab: your first Unique skill, any of 25) and **Ultimate** (your first Ultimate skill, any of 37). Made by `tools/quests/add_landmarks.py` (idempotent, writes only its own files; the full advancement generator was not run).
+- **NEW:** `LandmarkAdvancementsTest` (every criterion names a real registered skill or magic, every text exists).
+- **KEPT:** every advancement and learn_* file; the party skills get none of their own on purpose (the owner asked for meaningful ones, not one per skill).
+- **COST:** none (data only; they use the existing "skill acquired" event, one check per first acquisition).
+- **NOT DONE / caveats:** a player who already holds a skill or grimoire does not get its advancement again (the event fires only the first time a skill is ever acquired); the character per magic comes from my own knowledge of the series, not looked up on a wiki (only 11 of the many magics are mapped; tell me any that are wrong or missing); the Unique / Ultimate lists were assembled by hand from the registry and the evolution table; not seen in a game.
+
+## 7.10.0: The advancement screen has 9 tabs instead of 22
+
+- **CHANGED (owner request):** only parent links and four tab titles changed, so no advancement was renamed, moved or removed and nobody loses progress. 22 tabs became 9: **Multiverse of Anime** (start, world, squads), **Black Clover** (the arcs, Magic, Spells, Character Pages and both "Faces of the Arcs"), **Skills** (Skills and Skills II to IV), **Souls** (all five soul tabs), **Unlimited Gacha** (both Gacha tabs), **Bosses and Trials**, **Dungeons**, **Relics and Weapons**, **Elf and DanMachi Sagas**. The old tab roots still exist as ordinary entries inside the new tabs (they are granted by themselves, so everything under them still shows).
+- **NEW:** `AdvancementTabsTest` (every parent exists, no cycles, exactly these nine tab roots, each granted by itself).
+- **KEPT:** every advancement file, id, reward and text (only the four host tab titles are shorter: Black Clover, Skills, Souls, Unlimited Gacha).
+- **COST:** none (data only).
+- **NOT DONE / caveats:** the layout was not looked at in a real advancement screen (merged tabs are wider and need scrolling); all nine tabs still share one background picture; the new advancements the owner asked for (grimoire "synchronized with ..." moments, first Unique and first Ultimate) are not in yet. Never re-run `tools/quests/gen_advancements.py` in full: it would put the old tab roots back and delete hand-made files.
+
+## 7.9.0: The Multiverse Guide (a plain written book) and a once-only starter gift
+
+- **NEW:** **The Multiverse Guide**, a vanilla written book with 9 designed pages (Start Here, the Gateway, your Grimoire, Skills, the Dungeon, Quests and Ranks, Stuck?, and a last page "To Be Continued": the road is still growing). Every new player gets it once on first join. Craft another with a Book + a Magic Stone (shapeless). Advancement "Page One" (start tab). Admin: `/multiverse guidebook give [player]` and `/multiverse guidebook reset <player>` (level 2).
+- **FIXED:** the one-time starter-book stamp now survives death (a respawned player is a new object; nothing carried the stamp over, which can hand the book out again).
+- **REPLACED:** the starter gift is now the plain Guide instead of the Wiki item. **KEPT:** the Multiverse Wiki item, its recipe, the Codex screen, the F7 Wiki tab, `/multiverse path`.
+- **COST:** one flag check per login; the book is item data, no ticking, no packets.
+- **NOT DONE / caveats:** not seen in a game (page lengths were checked by character count, not on screen); no smoke self-test for the book yet (a pure test keeps recipe and lang pages in step); the tutorial is the book plus the existing `/multiverse path`, not a guided walk-through.
+
+## 7.8.0: Creator of Avatars (Unique), slices 1 and 2
+
+- **NEW (Avatars lane fb89ecbf4):** Unique skill **Creator of Avatars** (`creator_of_avatars`). Slice 1: make / deploy / dismiss avatars on Tensura clone bodies, saved roster (wounds, gear, growth kept; a killed avatar is gone and its place reopens after 7 real days), sold as a scroll by the Old Witch to a buyer with Body Double mastered and 300,000 max EP (not in the random pool), skill-name colour, animated icon, advancement "More Than One Life". Slice 2: **Focus** (camera and keys move to the avatar; your own body stays put and can be hurt), **Return** (same mode, the comma key, or `/avatarpath return`), **Orders** (follow / hold / guard / retreat, saved), at most 3 avatars out at once.
+- **REPLACED:** nothing. **KEPT:** the old Avatar companion system (`avatar/*`, Genesis Core) and every id.
+- **ADMIN / SETTINGS:** `/skilltest grant <player> creator_of_avatars`; `/avatarpath list|name|focus|return|order`; `/avatarpath admin grant|list|age <seconds>|clear <player>` (level 2); server settings `avatarsPath`, `avatarMaxSlots`, `avatarFastTest`, `avatarAwake` (3), `avatarFocusRange` (48).
+- **COST (worst case):** per avatar out one entity and one body save every 5 s (100 players x 3 = 300 bodies = 3 saves a tick); per focused player one small input packet a tick up, at most one short hit ray a second; no quads of our own.
+- **NOT DONE / caveats:** nothing was played in a game; Focus, steering and the camera need a real client; races, Karma ladder, Customize, shared skills, Persona, Cloud, Projection, claims/PvP/teams and the God of Avatars are later slices; before the Carry step Dismiss keeps all items; a dragon-ball wish can still grant the skill. The lane noted one flaky smoke line (`magic.mana_method.lightning`) on one run.
+
+## 7.7.2: Shinso skill labels and held-form screenshots
+
+- **CHANGED (Shinso lane ebcf7abd1):** shorter names for the longest skills (Convergence shows as Converge); the held-form screenshot scene frames the forms fully with the first-person hand.
+- **COST:** none (text and screenshot scene only).
+- **NOT DONE / caveats:** not checked up close or from the side; not played by MAIN.
+
+## 7.7.1: Shinso forms sit in the hand, skill names on two lines
+
+- **FIXED (Shinso lane 1c2de7541):** the form meshes had no item model json, so the grip finder had no display data and the forms did not sit in the hand; now they do (offline preview shows the hand on the grip). Skill names are on two lines. A screenshot of each form held was added to the run.
+- **COST:** none (item model data and text layout).
+- **NOT DONE / caveats:** not seen in a game; hilt gaps may remain.
+
+## 7.7.0: Shinso forms as items, Library fix, System screen, armour passive
+
+- **NEW / REPLACED (Shinso lane 745d54e92, all reported by the lane as owner requests):** forms are separate items (katana, spear, daggers, greatsword, shield: own name, icon, Better Combat file, engravings; shield blocks in the off hand); per-form right click and armour bulwark; per-cast and per-form mastery (admin `/multiverse shishou system mastery`); thrown sword returns in form; sword also targets training dummies and Tensura creatures the wielder hits; reach grows with kills; per-weapon damage growth; engravings unlock by level (1/10/20/30/40); crystal prompt on the action bar; the two HUDs become one in the System panel; Library books each have their own colour/binding/emblem with fitting labels (letter spines replaced), skill pages no longer print the description twice; skill icons and short names instead of codes; a form picker and casts-left per skill in the System screen; skills costing 10,000+ start off for the System Lady (applied once to existing worlds too); Guardian Armour cast replaced by an armour-form passive. Form stack component replaced by items, chat crystal prompt replaced by the action bar.
+- **COST:** client and per-player server work only while Shinso is wielded; no new entities; the lane states no per-tick world scans.
+- **NOT DONE / caveats:** nothing seen in a game; hand placement and hilt gaps NOT done; damage growth and reach-by-kills are balance changes the lane reports as owner requests; screenshot run for the last commit failed (build is green); no mock-ups shown first.
+
+## 7.6.1: followers no longer die "crazed to death"
+
+- **FIXED (Summoner lane 55a1d4970):** attacker-less follower deaths (the "crazed to death" in the owner's 7.5.4 log) are now cancelled at LivingDeathEvent; `/kill` and the void still kill. The old damage guard missed this path.
+- **COST:** one event check on a death, no per-tick work, no packets.
+- **NOT DONE / caveats:** Tensura's actual cause is not confirmed; not tried in a game.
+
 ## 7.6.0: Nameless dungeon traps, safe circles, floor 1 waves
 
 - **NEW (Nameless lane f9d8cf54b):** dungeon traps (falling floor, poison mist, chain bridge, teleport trap) that fire only on saved tiles; safe circles; a floor 1 three-wave monster room; admin command `dungeon trap safe|waves`. Also since the last merge: Jean's staff version C skull, island arena redo (arena build version 2), furnace core hint and glow, a 300 s safety timer.

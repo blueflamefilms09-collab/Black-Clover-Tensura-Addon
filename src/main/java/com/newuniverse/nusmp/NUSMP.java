@@ -157,6 +157,7 @@ public class NUSMP {
         com.newuniverse.nusmp.gnome.GnomeBoot.init(modEventBus, modContainer);      // the Gnome (Earth Spirit): its sound events, nusmp/nusmp-gnome-server.toml (magic.gnome), the key packet, the events, self-test magic.gnome
 
         com.newuniverse.nusmp.firecast.FireCastBoot.init(modEventBus, modContainer);                                      // fire casting: Magna's Soul Bat, nusmp/nusmp-firecast-server.toml (magic.fireCasting), the key packet, the events, self-test magic.fire_casting
+        com.newuniverse.nusmp.skill.avatarpath.AvatarPathBoot.init(modContainer);                                        // Creator of Avatars: nusmp/nusmp-avatars-server.toml (avatarsPath)
         com.newuniverse.nusmp.skill.pact.PactBoot.init(modEventBus, modContainer);                                       // Silver Tongue / Mephisto: nusmp/nusmp-pact-server.toml (silverTongue)
         com.newuniverse.nusmp.companion.CompanionBoot.init(modEventBus, modContainer);                                  // companions: the talk screen, gifts / high five / stances / pouch, followers through dimensions, speech bubbles, the sample companion (Charmy), nusmp/nusmp-companions-server.toml (companions.enabled), the packets, the events, self-tests magic.companions.*
         com.newuniverse.nusmp.sylph.SylphBoot.init(modEventBus, modContainer);                                            // the Sylph: Yuno's wind Spirit Lord, her sounds, nusmp/nusmp-sylph-server.toml (magic.sylph), the key packet, the events, self-test magic.sylph
@@ -250,6 +251,7 @@ public class NUSMP {
         com.newuniverse.nusmp.core.xform.XformGuardSelfTests.register();                                    // self-tests xformguard.* (docs/transformation_fixes.md)
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.NUSkill::onLogin);                       // Ultimate classes: earned mastery moves to the class's max at the same fraction
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.compat.StarterWiki::onLogin);                 // 4.78.0: a new player gets the Wiki book once (starter.starterWiki)
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.compat.StarterWiki::onClone);                 // 7.9.0: the stamp survives death
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppingEvent e) -> com.newuniverse.nusmp.labyrinth.mega.StandIn.clear());      // 4.80.1: the self-test stand-ins hold a level; forget them when the server stops
         modEventBus.addListener(com.newuniverse.nusmp.anim.SwordDrawPayload::register);
         modEventBus.addListener(com.newuniverse.nusmp.anim.CastAnimPayload::register);                      // 0.54: casting body animations                      // 0.52: the grimoire sword draw
@@ -301,6 +303,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
+            com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
             com.newuniverse.nusmp.client.lords.LordClient.init(modEventBus);      // the Lord weapons: the mastery and Burden bars (the form key is Greed's R, forwarded)
             com.newuniverse.nusmp.vfx.client.LordVfxConfig.init(modEventBus, modContainer);      // lords.classicVfx (nusmp/nusmp-lords-vfx-client.toml): hides the drawn effects of the Lord weapons and Greed's hunger
@@ -509,6 +512,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onPartyRespawn);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onHurt);   // Riposte, Last Prayer
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onFollowerHurt);   // followers shrug off the "crazed" damage seen in a test log
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.newuniverse.nusmp.skill.SummonerEcho::onFollowerDeath);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onLoot);         // Summoning Crystals in dungeon loot
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onDeath);        // the Blank Card
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onWake);         // Astrel: sleep under the open sky   // party skills (pack file 6)
