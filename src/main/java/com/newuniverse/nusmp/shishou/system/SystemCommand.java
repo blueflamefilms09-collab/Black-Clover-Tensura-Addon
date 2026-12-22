@@ -46,7 +46,7 @@ public final class SystemCommand {
                         .then(Commands.literal("all").executes(c -> libSet(c, -1L, "all learned")))
                         .then(Commands.literal("rest").then(Commands.argument("seconds", IntegerArgumentType.integer(0, 86400)).executes(SystemCommand::libRest)))
                         .then(Commands.literal("status").executes(SystemCommand::libStatus)))
-                .then(Commands.literal("mastery").then(Commands.argument("points", IntegerArgumentType.integer(0, SystemCastRules.MASTERY_MAX)).executes(SystemCommand::mastery)))
+                .then(Commands.literal("skillmastery").then(Commands.argument("points", IntegerArgumentType.integer(0, SystemCastRules.MASTERY_MAX)).executes(SystemCommand::skillMastery)))
                 .then(Commands.literal("form").then(Commands.argument("id", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(Arrays.stream(com.newuniverse.nusmp.shishou.ShishouForms.values()).map(x -> x.id).toArray(String[]::new), b)).executes(SystemCommand::formNow)))
                 .then(Commands.literal("pet").executes(SystemCommand::pet))
                 .then(Commands.literal("timers").executes(SystemCommand::timers));
@@ -166,7 +166,7 @@ public final class SystemCommand {
     /** /multiverse shishou system library learn <book> <skill> | clear | all | rest <seconds> | status: the Library state for tests (rule 21/23). */
     /** /multiverse shishou system library xp <skill 0-55> <xp>: learns the skill if needed and sets its XP (level = thresholds 10/30/60/100/150). */
     /** Admin test: every cast and form move to this mastery. */
-    private static int mastery(com.mojang.brigadier.context.CommandContext<CommandSourceStack> c) {
+    private static int skillMastery(CommandContext<CommandSourceStack> c) {
         SystemData data = SystemData.get(c.getSource().getServer());
         int v = IntegerArgumentType.getInteger(c, "points");
         for (int i = 0; i < SystemCastRules.Cast.values().length; i++) data.state().setCastMastery(i, v);

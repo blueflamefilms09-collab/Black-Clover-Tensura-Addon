@@ -136,6 +136,8 @@ public class ShishouItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatableWithFallback("shishou.grade", "Akashic Relic - Grade: EX-Singularity").withStyle(Style.EMPTY.withColor(GRADE_RGB)));
         lines.add(Component.translatableWithFallback("shishou.tooltip.level", "Level %s", ShishouComponents.level(stack)).withStyle(net.minecraft.ChatFormatting.AQUA));
+        ShishouForms form = ShishouComponents.form(stack);
+        lines.add(Component.translatableWithFallback("shishou.tooltip.scaling", "Damage %s%%, growth x%s per level", Math.round((1.0 + form.damageShare) * 100.0), form.levelScaling()).withStyle(net.minecraft.ChatFormatting.GOLD));
         lines.add(Component.translatableWithFallback("shishou.tooltip.soulbound", "Soulbound. Only its wielder may hold it.").withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.stomach", "Right click: use the picked mode. Shift + right click: pick the next open mode (Stomach opens with its node).").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.keys", "Skills: his abilities are modes of your Shinso System skill (Tensura skill screen: mode key, skill key). No keys of his own.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
