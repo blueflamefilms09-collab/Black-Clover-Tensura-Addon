@@ -132,7 +132,7 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private static String shortName(String n) {
         return switch (n) {
-            case "Convergence" -> "Merge-in";
+            case "Convergence" -> "Converge";
             case "Doppelganger Creation" -> "Make Copy";
             case "Doppelganger" -> "Double";
             case "Stealth and Camouflage" -> "Stealth";
