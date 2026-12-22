@@ -13,6 +13,18 @@ public final class GrimoireRules {
 
     public static boolean clickAllowed(long now, long last) { return now < last || now - last >= CLICK_GAP_TICKS; }
 
+    /**
+     * Why Make is grey, the one rule for the server's "ok" and the book's red line (owner: "grey even with plenty of magicules"): the book used to say "Not found yet" for every card not made before,
+     * which hid the real reason, most often missing Summoning Crystals (Rank E and up). Checked in the server's own order: book space, crystals, magicules.
+     */
+    public static final int MAKE_OK = 0, MAKE_BOOK_FULL = 1, MAKE_CRYSTALS = 2, MAKE_MAGICULES = 3;
+
+    public static int makeBlock(int freeSlots, double magicules, double cost, int crystalsHeld, int crystalsNeeded) {
+        if (freeSlots <= 0) return MAKE_BOOK_FULL;
+        if (crystalsHeld < crystalsNeeded) return MAKE_CRYSTALS;
+        return magicules >= cost ? MAKE_OK : MAKE_MAGICULES;
+    }
+
     /** Magicules to create one card of this rank: the base card price, half as much again for each rank above H. */
     public static double createCost(double baseCost, int rank) {
         double b = Double.isFinite(baseCost) ? Math.max(0.0, baseCost) : 0.0;

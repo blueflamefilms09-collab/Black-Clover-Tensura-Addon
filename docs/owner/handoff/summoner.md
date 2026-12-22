@@ -213,3 +213,6 @@ The Make buttons are grey when the server's offer is not ok: no free place in th
 
 ## Followers dying "crazed to death" (7.5.4 log)
 The damage-event guard did not stop it, so the kill skips that event. Followers now cancel any attacker-less death (not /kill or the void), with health, spiritual health and harmful effects reset. Cause inside Tensura not confirmed; not tried in game. Cost: one check per follower death.
+
+## Create button grey: cause found (7.9.1)
+The server's gate was right; the book hid the reason. For any card not made before ("not found yet", that is every card at first) the red line printed "Not found yet: made directly" instead of the real block, and the Create page opened on the highest-rank card, which always needs Summoning Crystals (E and up; crafted from amethyst, 3 of a rank make the next, or dropped by bosses and dungeon chests). Now: one rule `GrimoireRules.makeBlock` (server ok), the red line never says "not found" for Make, the crystal line names the item and how to get it, the page opens on a card that can be made. Also the once-a-second refresh no longer counts as a click (a Make click within 5 ticks after it was dropped). Test: `GrimoireRulesTest.makeIsGreyOnlyForARealReason`. Not played in game.
