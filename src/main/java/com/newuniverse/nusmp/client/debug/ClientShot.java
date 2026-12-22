@@ -306,7 +306,15 @@ public final class ClientShot {
             case 65 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 66; wait = 40; }
             case 66 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
-                for (String s : new String[]{"firebolt", "ki", "summoner", "book_time"}) mc.player.connection.sendCommand("skilltest grant @s " + s);
+                var srv = mc.getSingleplayerServer();
+                if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
+                    var sp = srv.getPlayerList().getPlayer(p.getUUID());
+                    var ex = sp == null ? null : io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
+                    if (ex == null) return;
+                    ex.setMagicule(1.0e9);
+                    ex.markDirty();
+                    for (String s : new String[]{"firebolt", "ki", "summoner", "book_time"}) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "skilltest grant @s " + s);
+                });
                 stage = 201;
                 wait = 60;
             }
