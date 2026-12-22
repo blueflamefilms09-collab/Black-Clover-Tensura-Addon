@@ -1,2 +1,2 @@
-[05:10:23] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
-[05:10:36] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] ...sura edit @s ability grant anime_multiverse:summoner<--[HERE]
+[05:26:12] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[05:26:26] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Granted anime_multiverse:summoner to Dev
