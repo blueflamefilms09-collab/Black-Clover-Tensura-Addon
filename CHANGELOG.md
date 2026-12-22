@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.10.0: The advancement screen has 9 tabs instead of 22
+
+- **CHANGED (owner request):** only parent links and four tab titles changed, so no advancement was renamed, moved or removed and nobody loses progress. 22 tabs became 9: **Multiverse of Anime** (start, world, squads), **Black Clover** (the arcs, Magic, Spells, Character Pages and both "Faces of the Arcs"), **Skills** (Skills and Skills II to IV), **Souls** (all five soul tabs), **Unlimited Gacha** (both Gacha tabs), **Bosses and Trials**, **Dungeons**, **Relics and Weapons**, **Elf and DanMachi Sagas**. The old tab roots still exist as ordinary entries inside the new tabs (they are granted by themselves, so everything under them still shows).
+- **NEW:** `AdvancementTabsTest` (every parent exists, no cycles, exactly these nine tab roots, each granted by itself).
+- **KEPT:** every advancement file, id, reward and text (only the four host tab titles are shorter: Black Clover, Skills, Souls, Unlimited Gacha).
+- **COST:** none (data only).
+- **NOT DONE / caveats:** the layout was not looked at in a real advancement screen (merged tabs are wider and need scrolling); all nine tabs still share one background picture; the new advancements the owner asked for (grimoire "synchronized with ..." moments, first Unique and first Ultimate) are not in yet. Never re-run `tools/quests/gen_advancements.py` in full: it would put the old tab roots back and delete hand-made files.
+
 ## 7.9.0: The Multiverse Guide (a plain written book) and a once-only starter gift
 
 - **NEW:** **The Multiverse Guide**, a vanilla written book with 9 designed pages (Start Here, the Gateway, your Grimoire, Skills, the Dungeon, Quests and Ranks, Stuck?, and a last page "To Be Continued": the road is still growing). Every new player gets it once on first join. Craft another with a Book + a Magic Stone (shapeless). Advancement "Page One" (start tab). Admin: `/multiverse guidebook give [player]` and `/multiverse guidebook reset <player>` (level 2).

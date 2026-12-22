@@ -24,5 +24,6 @@
     [
       "tick"
     ]
-  ]
+  ],
+  "parent": "anime_multiverse:tab/souls_elements"
 }
