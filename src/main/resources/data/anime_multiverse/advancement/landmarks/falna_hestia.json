@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/sagas_more",
+  "display": {
+    "icon": {
+      "id": "minecraft:lapis_lazuli"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_hestia.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_hestia.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hestia": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hestia"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hestia"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

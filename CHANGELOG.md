@@ -1,5 +1,26 @@
 # Changelog
 
+## 7.11.1: Fix the build of 7.10.0 / 7.11.0 (tab height test)
+
+- **FIXED:** `AdvancementLayoutTest` still limited a tab to 32 rows, which the 9 merged tabs go over on purpose (Black Clover 127, Souls 116, Skills 87, Gacha 62). The limit is now 130 rows. 7.10.0 and 7.11.0 did not build because of this, so **use 7.11.1**; it contains everything of both.
+- **KEPT:** everything else. **COST:** none. **NOT DONE:** the merged tabs are tall and you scroll; if that is too much I can split Souls or Black Clover again.
+
+## 7.11.0: Grimoire and landmark advancements
+
+- **NEW (owner request):** 17 advancements, each with an in-character quote. **Synchronized** (Black Clover tab, one per grimoire magic: you receive a grimoire of it): Yuno (Wind), Yuno (Star), Asta (Anti-Magic), Noelle (Water), Gauche (Mirror), Julius (Time), Yami (Dark), Nacht (Shadow), Luck (Lightning), Charlotte (Briar), Mimosa (Plant). **Falna of** Hestia, Freya, Hephaestus and Loki (Elf and DanMachi tab, when you get that god's Unique skill). **Unique** (Skills tab: your first Unique skill, any of 25) and **Ultimate** (your first Ultimate skill, any of 37). Made by `tools/quests/add_landmarks.py` (idempotent, writes only its own files; the full advancement generator was not run).
+- **NEW:** `LandmarkAdvancementsTest` (every criterion names a real registered skill or magic, every text exists).
+- **KEPT:** every advancement and learn_* file; the party skills get none of their own on purpose (the owner asked for meaningful ones, not one per skill).
+- **COST:** none (data only; they use the existing "skill acquired" event, one check per first acquisition).
+- **NOT DONE / caveats:** a player who already holds a skill or grimoire does not get its advancement again (the event fires only the first time a skill is ever acquired); the character per magic comes from my own knowledge of the series, not looked up on a wiki (only 11 of the many magics are mapped; tell me any that are wrong or missing); the Unique / Ultimate lists were assembled by hand from the registry and the evolution table; not seen in a game.
+
+## 7.10.0: The advancement screen has 9 tabs instead of 22
+
+- **CHANGED (owner request):** only parent links and four tab titles changed, so no advancement was renamed, moved or removed and nobody loses progress. 22 tabs became 9: **Multiverse of Anime** (start, world, squads), **Black Clover** (the arcs, Magic, Spells, Character Pages and both "Faces of the Arcs"), **Skills** (Skills and Skills II to IV), **Souls** (all five soul tabs), **Unlimited Gacha** (both Gacha tabs), **Bosses and Trials**, **Dungeons**, **Relics and Weapons**, **Elf and DanMachi Sagas**. The old tab roots still exist as ordinary entries inside the new tabs (they are granted by themselves, so everything under them still shows).
+- **NEW:** `AdvancementTabsTest` (every parent exists, no cycles, exactly these nine tab roots, each granted by itself).
+- **KEPT:** every advancement file, id, reward and text (only the four host tab titles are shorter: Black Clover, Skills, Souls, Unlimited Gacha).
+- **COST:** none (data only).
+- **NOT DONE / caveats:** the layout was not looked at in a real advancement screen (merged tabs are wider and need scrolling); all nine tabs still share one background picture; the new advancements the owner asked for (grimoire "synchronized with ..." moments, first Unique and first Ultimate) are not in yet. Never re-run `tools/quests/gen_advancements.py` in full: it would put the old tab roots back and delete hand-made files.
+
 ## 7.9.0: The Multiverse Guide (a plain written book) and a once-only starter gift
 
 - **NEW:** **The Multiverse Guide**, a vanilla written book with 9 designed pages (Start Here, the Gateway, your Grimoire, Skills, the Dungeon, Quests and Ranks, Stuck?, and a last page "To Be Continued": the road is still growing). Every new player gets it once on first join. Craft another with a Book + a Magic Stone (shapeless). Advancement "Page One" (start tab). Admin: `/multiverse guidebook give [player]` and `/multiverse guidebook reset <player>` (level 2).

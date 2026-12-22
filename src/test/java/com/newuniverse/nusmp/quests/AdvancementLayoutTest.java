@@ -19,11 +19,11 @@ import org.junit.jupiter.api.Test;
 /**
  * Why (4.101.0): the game places an advancement purely from the shape of its tree, so the tab is only easy to move around in while no tab is a long single column. This reads the shipped
  * files, counts the rows (leaves) and columns (depth) of every tab the way the game's tidy-tree layout does, and fails if a tab grows taller than {@link #MAX_ROWS} rows or wider than
- * {@link #MAX_COLUMNS} columns, if there are more tabs than the screen has room for, or if a tab head lacks the shared background.
+ * {@link #MAX_COLUMNS} columns (7.11.1: the rows limit went from 32 to 130 when 22 tabs became 9 on purpose; the biggest merged tab, Black Clover, is 127 rows and scrolls), if there are more tabs than the screen has room for, or if a tab head lacks the shared background.
  */
 class AdvancementLayoutTest {
     private static final Path BASE = Path.of("src/main/resources/data/anime_multiverse/advancement");
-    static final int MAX_ROWS = 32, MAX_COLUMNS = 16, MAX_TABS = 22;
+    static final int MAX_ROWS = 130, MAX_COLUMNS = 16, MAX_TABS = 22;
 
     private static Map<String, JsonObject> load() throws IOException {
         Map<String, JsonObject> all = new HashMap<>();

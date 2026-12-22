@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/sagas_more",
+  "display": {
+    "icon": {
+      "id": "minecraft:lapis_lazuli"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_hephaestus.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_hephaestus.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "hephaestus": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "hephaestus"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hephaestus"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

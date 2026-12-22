@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/story",
+  "display": {
+    "icon": {
+      "id": "minecraft:enchanted_book"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.bcsync.star.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.bcsync.star.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "grimoire_star": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "grimoire_star"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "grimoire_star"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}
