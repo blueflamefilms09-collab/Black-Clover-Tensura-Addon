@@ -10,6 +10,7 @@ import io.github.manasmods.tensura.entity.human.CloneEntity;
 import io.github.manasmods.tensura.registry.entity.HumanEntityTypes;
 import io.github.manasmods.tensura.storage.TensuraStorages;
 import io.github.manasmods.tensura.util.EnergyHelper;
+import io.github.manasmods.tensura.util.SubordinateHelper;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -108,10 +109,12 @@ public final class AvatarPathService {
         c.setCustomName(Component.literal(i.name));
         stamp(c, p.getUUID(), i);
         i.out = true;
+        applyOrder(c, i.order);
         o.avatars.put(i.id, i);
         o.selected = i.id;
         snapshot(c, i);
         roster.setDirty();
+        if (awake(o) > AvatarPathConfig.awake()) dismiss(p.server, p.getUUID(), i);   // born, and waiting its turn
         return i;
     }
 
@@ -165,6 +168,7 @@ public final class AvatarPathService {
             i.out = false;
             return false;
         }
+        applyOrder(c, i.order);
         snapshot(c, i);
         AvatarRoster.get(p.server).setDirty();
         return true;
@@ -187,11 +191,45 @@ public final class AvatarPathService {
     /** Stores the avatar whole, wherever it is. An unloaded body is stored from its last save; the copy left behind is refused when it loads. */
     public static void dismiss(MinecraftServer server, UUID owner, AvatarRoster.Individual i) {
         CloneEntity c = body(server, owner, i);
-        if (c != null) snapshot(c, i);
+        if (c != null) {
+            AvatarFocus.leaving(server, c);
+            snapshot(c, i);
+        }
         i.out = false;
         i.generation++;
         AvatarRoster.get(server).setDirty();
         if (c != null) c.discard();
+    }
+
+    /** How many of this owner's avatars are out in the world (loaded or not). */
+    public static int awake(AvatarRoster.Owner o) {
+        return (int) o.avatars.values().stream().filter(i -> i.out).count();
+    }
+
+    /** Tensura's own subordinate commands. Guard watches the spot it was given and fights what attacks its side; Retreat comes to you and does not fight. */
+    public static void applyOrder(CloneEntity c, AvatarRecords.Order order) {
+        SubordinateHelper.setNeutral(c);
+        switch (order) {
+            case FOLLOW -> SubordinateHelper.setFollow(c);
+            case HOLD -> SubordinateHelper.setStay(c);
+            case GUARD -> {
+                SubordinateHelper.setWander(c);
+                c.setWanderPos(c.blockPosition());
+                SubordinateHelper.setProtect(c);
+            }
+            case RETREAT -> {
+                SubordinateHelper.setFollow(c);
+                SubordinateHelper.setPassive(c);
+            }
+        }
+    }
+
+    /** Gives the order and applies it to the body if it is loaded (not while its owner steers it: it applies when they return). */
+    public static void order(MinecraftServer server, UUID owner, AvatarRoster.Individual i, AvatarRecords.Order order) {
+        i.order = order;
+        CloneEntity c = body(server, owner, i);
+        if (c != null && !c.isStatic()) applyOrder(c, order);
+        AvatarRoster.get(server).setDirty();
     }
 
     /** Removes every record and loaded body of an owner (admin). */

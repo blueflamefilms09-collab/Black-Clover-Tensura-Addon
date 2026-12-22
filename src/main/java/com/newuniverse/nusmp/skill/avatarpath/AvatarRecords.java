@@ -30,6 +30,18 @@ public final class AvatarRecords {
         return now + (fastTest ? 60 : AvatarRules.lossSeconds(false)) * 1000L;
     }
 
+    /** What an avatar does while nobody steers it. Train and Work come with growth (slice 4). Saved by name. */
+    public enum Order {
+        FOLLOW, HOLD, GUARD, RETREAT;
+
+        public Order next() { return values()[(ordinal() + 1) % values().length]; }
+
+        public static Order of(String s) {
+            for (Order o : values()) if (o.name().equalsIgnoreCase(s)) return o;
+            return FOLLOW;
+        }
+    }
+
     /** A body may stay in the world only if its record is out and it carries the record's newest generation. */
     public static boolean bodyIsCurrent(boolean recordOut, int recordGeneration, int bodyGeneration) {
         return recordOut && recordGeneration == bodyGeneration;

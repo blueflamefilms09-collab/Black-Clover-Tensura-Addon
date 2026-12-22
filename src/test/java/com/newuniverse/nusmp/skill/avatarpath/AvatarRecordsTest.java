@@ -6,6 +6,15 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class AvatarRecordsTest {
     @Test
+    void ordersCycleAndReadBack() {
+        var o = AvatarRecords.Order.FOLLOW;
+        for (int i = 0; i < AvatarRecords.Order.values().length; i++) o = o.next();
+        org.junit.jupiter.api.Assertions.assertEquals(AvatarRecords.Order.FOLLOW, o);
+        org.junit.jupiter.api.Assertions.assertEquals(AvatarRecords.Order.GUARD, AvatarRecords.Order.of("guard"));
+        org.junit.jupiter.api.Assertions.assertEquals(AvatarRecords.Order.FOLLOW, AvatarRecords.Order.of(""));
+    }
+
+    @Test
     void namesPlacesAndGenerations() {
         assertNull(AvatarRecords.cleanName("  \u00a7c \n "));
         assertEquals("Ash", AvatarRecords.cleanName("\u00a7cAsh"));

@@ -302,6 +302,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
+            com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
             com.newuniverse.nusmp.client.lords.LordClient.init(modEventBus);      // the Lord weapons: the mastery and Burden bars (the form key is Greed's R, forwarded)
             com.newuniverse.nusmp.vfx.client.LordVfxConfig.init(modEventBus, modContainer);      // lords.classicVfx (nusmp/nusmp-lords-vfx-client.toml): hides the drawn effects of the Lord weapons and Greed's hunger

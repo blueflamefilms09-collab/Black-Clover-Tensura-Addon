@@ -13,7 +13,7 @@ import java.util.UUID;
 import java.util.function.DoublePredicate;
 import java.util.function.IntConsumer;
 
-/** The three key presses of slice 1. The skill class passes in its own price, cooldown and mastery calls. Server thread only. */
+/** The key presses of the skill. The skill class passes in its own price, cooldown and mastery calls. Server thread only. */
 public final class AvatarPathSkillOps {
     private AvatarPathSkillOps() {}
 
@@ -29,23 +29,35 @@ public final class AvatarPathSkillOps {
         if (mode == 0) { make(p, instance, o, all.size(), pay, cooldown, grow); return; }
         if (all.isEmpty()) { AvatarPathService.say(p, "none", "You have no avatar yet."); return; }
         if (p.isShiftKeyDown()) { choose(p, o, all); return; }
-        AvatarRoster.Individual looked = mode == 2 ? AvatarPathService.lookedAt(p, o) : null;
+        if (mode == 3 && AvatarFocus.focused(p.getUUID())) { AvatarFocus.end(p.server, p.getUUID(), null); return; }
+        AvatarRoster.Individual looked = mode >= 2 ? AvatarPathService.lookedAt(p, o) : null;
         AvatarRoster.Individual i = looked != null ? looked : o.selected == null ? all.getFirst() : o.avatars.getOrDefault(o.selected, all.getFirst());
         if (i.lost()) { AvatarPathService.say(p, "lost", "%s is gone (%s).", i.name, AvatarPathService.state(i, System.currentTimeMillis())); return; }
         if (mode == 1) {
             if (i.out) { AvatarPathService.say(p, "already_out", "%s is already out.", i.name); return; }
             Vec3 at = AvatarPathService.spot(p);
             if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
+            if (AvatarPathService.awake(o) >= AvatarPathConfig.awake()) { AvatarPathService.say(p, "awake_full", "Only %s avatars can be out at once. Dismiss one first.", AvatarPathConfig.awake()); return; }
             if (!pay.test(AvatarRules.DEPLOY_U.of(EnergyHelper.getMaxMagicule(p)))) return;
             if (!AvatarPathService.deploy(p, instance, i, at)) return;
             cooldown.accept(AvatarRules.DEPLOY_U.waitSeconds());
             AvatarPathService.say(p, "deployed", "%s stands beside you.", i.name);
+        } else if (mode == 3) {
+            AvatarFocus.start(p, i);
+        } else if (mode == 4) {
+            AvatarPathService.order(p.server, p.getUUID(), i, i.order.next());
+            AvatarPathService.say(p, "order", "%s: %s", i.name, AvatarPathSkillOps.orderName(i.order));
         } else {
             if (!i.out) { AvatarPathService.say(p, "already_stored", "%s is already stored.", i.name); return; }
             AvatarPathService.dismiss(p.server, p.getUUID(), i);
             cooldown.accept(AvatarRules.DISMISS_WAIT_SECONDS);
             AvatarPathService.say(p, "dismissed", "%s is stored.", i.name);
         }
+    }
+
+    static net.minecraft.network.chat.Component orderName(AvatarRecords.Order order) {
+        String key = order.name().toLowerCase(java.util.Locale.ROOT);
+        return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.order." + key, order.name().charAt(0) + key.substring(1));
     }
 
     private static void make(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Owner o, int used, DoublePredicate pay, IntConsumer cooldown, Runnable grow) {

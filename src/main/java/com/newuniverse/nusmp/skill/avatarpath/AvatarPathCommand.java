@@ -27,6 +27,27 @@ final class AvatarPathCommand {
                 .then(Commands.literal("list").executes(c -> list(c, c.getSource().getPlayerOrException())))
                 .then(Commands.literal("name").then(Commands.argument("number", IntegerArgumentType.integer(1))
                         .then(Commands.argument("name", StringArgumentType.greedyString()).executes(AvatarPathCommand::name))))
+                .then(Commands.literal("return").executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    AvatarFocus.end(p.server, p.getUUID(), null);
+                    return 1;
+                }))
+                .then(Commands.literal("focus").then(Commands.argument("number", IntegerArgumentType.integer(1)).executes(c -> {
+                    ServerPlayer p = c.getSource().getPlayerOrException();
+                    AvatarRoster.Individual i = pick(c, p);
+                    if (i == null || !AvatarPathService.has(p) || !AvatarPathConfig.enabled()) return tell(c, "No such avatar, or the skill is not yours.");
+                    AvatarFocus.start(p, i);
+                    return 1;
+                })))
+                .then(Commands.literal("order").then(Commands.argument("number", IntegerArgumentType.integer(1)).then(Commands.argument("order", StringArgumentType.word())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(AvatarRecords.Order.values()).map(v -> v.name().toLowerCase(java.util.Locale.ROOT)), sb))
+                        .executes(c -> {
+                            ServerPlayer p = c.getSource().getPlayerOrException();
+                            AvatarRoster.Individual i = pick(c, p);
+                            if (i == null) return tell(c, "No such avatar.");
+                            AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(StringArgumentType.getString(c, "order")));
+                            return tell(c, i.name + ": " + i.order.name().toLowerCase(java.util.Locale.ROOT));
+                        }))))
                 .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("grant").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
@@ -46,6 +67,12 @@ final class AvatarPathCommand {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
                             return tell(c, "Removed " + AvatarPathService.clear(p.server, p.getUUID()) + " avatars.");
                         }))));
+    }
+
+    private static AvatarRoster.Individual pick(CommandContext<CommandSourceStack> c, ServerPlayer p) {
+        List<AvatarRoster.Individual> l = AvatarRoster.list(AvatarPathService.owner(p));
+        int n = IntegerArgumentType.getInteger(c, "number");
+        return n > l.size() || l.get(n - 1).lost() ? null : l.get(n - 1);
     }
 
     private static int tell(CommandContext<CommandSourceStack> c, String text) {

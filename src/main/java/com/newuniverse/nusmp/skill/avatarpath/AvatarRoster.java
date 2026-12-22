@@ -28,6 +28,7 @@ public final class AvatarRoster extends SavedData {
         public int birth, generation;
         public String name = "";
         public boolean out;
+        public AvatarRecords.Order order = AvatarRecords.Order.FOLLOW;
         /** Clock time in ms when a destroyed avatar's place opens; 0 = alive. */
         public long lostUntil;
         public CompoundTag body = new CompoundTag();
@@ -82,6 +83,7 @@ public final class AvatarRoster extends SavedData {
                 a.putInt("generation", i.generation);
                 a.putString("name", i.name);
                 a.putBoolean("out", i.out);
+                a.putString("order", i.order.name());
                 a.putLong("lostUntil", i.lostUntil);
                 a.put("body", i.body);
                 a.putString("dimension", i.dimension);
@@ -111,6 +113,7 @@ public final class AvatarRoster extends SavedData {
                 i.generation = a.getInt("generation");
                 i.name = a.getString("name");
                 i.out = a.getBoolean("out");
+                i.order = AvatarRecords.Order.of(a.getString("order"));
                 i.lostUntil = a.getLong("lostUntil");
                 i.body = a.getCompound("body");
                 i.dimension = a.getString("dimension");

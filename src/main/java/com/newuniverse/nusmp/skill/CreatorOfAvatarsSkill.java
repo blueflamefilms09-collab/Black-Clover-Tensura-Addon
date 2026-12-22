@@ -13,21 +13,21 @@ import java.util.UUID;
 
 /**
  * Creator of Avatars (Unique): one mind, many real bodies (docs/owner/handoff/avatars_path). Each body is a Tensura clone ({@link ICloning}); the avatar itself lives in
- * the world's records. Modes (append-only): 0 Make Avatar (press twice), 1 Deploy, 2 Dismiss. Sneak and press Deploy or Dismiss to choose which avatar.
+ * the world's records. Modes (append-only): 0 Make Avatar (press twice), 1 Deploy, 2 Dismiss, 3 Focus/Return, 4 Orders. Sneak and press any but Make to choose which avatar.
  */
 public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     static final SkillText TEXT = SkillText.of("creator_of_avatars", "Creator of Avatars",
-            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Sneak and press Deploy to choose. /avatarpath name to name them.");
+            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Focus steers one from where you stand, and your real body can still be hurt. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. /avatarpath name to name them.");
 
-    public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2;
+    public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2, FOCUS = 3, ORDERS = 4;
 
     public CreatorOfAvatarsSkill() { super(SkillType.UNIQUE, TEXT); }
 
-    @Override public int getModes(ManasSkillInstance instance) { return 3; }
+    @Override public int getModes(ManasSkillInstance instance) { return 5; }
 
     @Override
     public String getModeId(ManasSkillInstance instance, int mode) {
-        return "creator_of_avatars." + switch (mode) { case DEPLOY -> "deploy"; case DISMISS -> "dismiss"; default -> "make_avatar"; };
+        return "creator_of_avatars." + switch (mode) { case DEPLOY -> "deploy"; case DISMISS -> "dismiss"; case FOCUS -> "focus"; case ORDERS -> "orders"; default -> "make_avatar"; };
     }
 
     @Override
@@ -35,6 +35,8 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
         return switch (mode) {
             case DEPLOY -> SkillMsg.mode("creator_of_avatars.deploy", "Deploy");
             case DISMISS -> SkillMsg.mode("creator_of_avatars.dismiss", "Dismiss");
+            case FOCUS -> SkillMsg.mode("creator_of_avatars.focus", "Focus / Return");
+            case ORDERS -> SkillMsg.mode("creator_of_avatars.orders", "Orders");
             default -> SkillMsg.mode("creator_of_avatars.make_avatar", "Make Avatar");
         };
     }

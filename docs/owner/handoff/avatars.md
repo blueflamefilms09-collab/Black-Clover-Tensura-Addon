@@ -35,3 +35,30 @@ Slice 1 places: 1, up to 3 at full mastery (the ladder adds the rest in slice 4)
 - Before the Carry step exists (slice 4), Dismiss keeps everything the avatar holds.
 - The preview shows race and cost only: no medium or trait exists before slices 4.
 - A dragon-ball wish for "any skill" can still grant it (a chosen wish, not the random pool).
+
+## Slice 2: Focus and Return, Orders, the awake limit
+
+### NEW
+- **Focus** (mode 4, or `/avatarpath focus <n>`): your camera moves to the avatar and your keys and mouse steer it (walk, sprint, jump, hit). Your real body stays put, can be hurt, and you are warned. Your own interactions (attack, use, break) are blocked while focused.
+- **Return**: the same mode again, the key **comma** (rebindable, "Return from avatar"), or `/avatarpath return`. Ends by itself if the avatar dies, is dismissed, gets too far, you die, log out, change dimension, or the server stops.
+- **Orders** (mode 5, or `/avatarpath order <n> follow|hold|guard|retreat`), saved with the avatar.
+- **Awake limit**: at most 3 avatars out at once; an avatar made above the limit is born stored.
+
+### REPLACED
+Nothing.
+
+### Admin and settings
+`avatarAwake` (3), `avatarFocusRange` (48, 16 to 64). No new game rule; `/skilltest` covers the skill.
+
+### COST (worst case)
+Per focused player: one input packet up to the server each tick (about 10 bytes), one look up per tick, at most one short hit ray a second. 100 players focused = 2,000 small packets a second in, none out per tick. No quads.
+
+### TESTS
+`AvatarRecordsTest.ordersCycleAndReadBack`; smoke `avatarpath.order`.
+
+### CAVEATS
+- **Focus, steering and the camera were never tried in a game.** They need a real client; the server smoke test cannot check them.
+- Focus only reaches avatars within 48 blocks (64 at most). Seeing further would mean moving the real body, which the spec forbids. Owner decision if this is not enough.
+- While focused you can attack with the avatar but not break, place or use anything with it, and it uses no skills.
+- Orders "train" and "work" come with growth (slice 4).
+- While focused the real body does not fall or get knocked back on the server (the client only reports movement for a body it is looking through). Damage is full.

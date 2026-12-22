@@ -19,6 +19,8 @@ public final class AvatarPathBoot {
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AvatarPathEvents::onDeath);
+        AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved
+        container.getEventBus().addListener(AvatarPathNet::register);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onStopping);
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.forget(e.getEntity().getUUID()));
         NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(AvatarPathCommand.node()));

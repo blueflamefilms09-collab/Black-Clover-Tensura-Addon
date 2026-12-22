@@ -31,7 +31,9 @@ final class AvatarPathEvents {
     /** A body that is not the record's current one (dismissed or replaced while unloaded) never comes back. */
     static void onJoin(EntityJoinLevelEvent e) {
         Ref r = ref(e.getEntity());
-        if (r != null && !r.current()) e.setCanceled(true);
+        if (r == null) return;
+        if (!r.current()) e.setCanceled(true);
+        else ((CloneEntity) e.getEntity()).setStatic(false);            // a body saved while it was being steered thinks for itself again
     }
 
     static void onLeave(EntityLeaveLevelEvent e) {

@@ -25,6 +25,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.skill", AvatarPathSelfTests::skill);
         SelfTests.register("avatarpath.store", AvatarPathSelfTests::store);
         SelfTests.register("avatarpath.body", AvatarPathSelfTests::body);
+        SelfTests.register("avatarpath.order", AvatarPathSelfTests::order);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -46,6 +47,19 @@ final class AvatarPathSelfTests {
         i.out = false; i.lostUntil = 10;
         if (a.owner(owner, 11).avatars.containsKey(i.id)) return Result.fail("a lost avatar's place did not open");
         return Result.ok("round trip and loss timer");
+    }
+
+    private static Result order(MinecraftServer s) {
+        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        AvatarPathService.applyOrder(c, AvatarRecords.Order.HOLD);
+        if (!c.isOrderedToSit()) return Result.fail("hold did not stop the body");
+        AvatarPathService.applyOrder(c, AvatarRecords.Order.GUARD);
+        if (c.isOrderedToSit() || !c.isWandering() || c.getBehaviour() != 3) return Result.fail("guard: sit=" + c.isOrderedToSit() + " wander=" + c.isWandering() + " behaviour=" + c.getBehaviour());
+        AvatarPathService.applyOrder(c, AvatarRecords.Order.RETREAT);
+        if (c.isWandering() || c.getBehaviour() != 1) return Result.fail("retreat: wander=" + c.isWandering() + " behaviour=" + c.getBehaviour());
+        AvatarPathService.applyOrder(c, AvatarRecords.Order.FOLLOW);
+        if (c.isWandering() || c.isOrderedToSit() || c.getBehaviour() != 0) return Result.fail("follow did not reset the body");
+        return Result.ok("hold, guard, retreat, follow");
     }
 
     private static Result body(MinecraftServer s) {
