@@ -132,6 +132,13 @@ public class ForgeSystemScreen extends SystemScreen {
 
     private static String shortName(String n) {
         return switch (n) {
+            case "Convergence" -> "Merge-in";
+            case "Doppelganger Creation" -> "Make Copy";
+            case "Doppelganger" -> "Double";
+            case "Stealth and Camouflage" -> "Stealth";
+            case "Water and Ice Magic" -> "Water Ice";
+            case "Spatial Motion (short)" -> "Short Hop";
+            case "Divine Sword Release" -> "Divine Sword";
             case "Form Transformation" -> "Form";
             case "Parallel Thought" -> "Parallel";
             case "Heavensight" -> "Heaven";

@@ -387,12 +387,14 @@ public final class ClientShot {
             case 45 -> { shot(mc, "system_shinso_takeover"); holdI = 0; stage = 83; wait = 10; }
             case 83 -> {                                                                                         // each weapon form in the hand: close up from the front, then first person (stages 83-86)
                 mc.options.hideGui = true;
-                mc.options.fov().set(30);
+                mc.options.fov().set(55);                                                   // wide enough for the whole body and the blade
+                mc.gui.getChat().clearMessages(false);
+                mc.options.hideGui = true;
                 mc.player.connection.sendCommand("kill @e[type=!player]");
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
                 holdForm(mc); stage = 84; wait = 25;
             }
-            case 84 -> { shot(mc, "system_hold_" + HOLD[holdI].id); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); stage = 85; wait = 20; }
+            case 84 -> { shot(mc, "system_hold_" + HOLD[holdI].id); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); stage = 85; wait = 20; }      // hideGui also hides the first-person hand
             case 85 -> { shot(mc, "system_hold_" + HOLD[holdI].id + "_fp"); holdI++; if (holdI < HOLD.length) { stage = 83; wait = 5; } else { mc.options.hideGui = false; stage = 9; wait = 10; } }
             default -> {
                 say("done");
