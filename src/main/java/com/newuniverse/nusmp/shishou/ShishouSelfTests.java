@@ -121,8 +121,9 @@ public final class ShishouSelfTests {
             if (ShishouService.spawnWild(level, at) != null) return Result.fail("a second sword was allowed after a recovery");
             ShishouService.claim(b, dormant);
             if (cap.form() != ShishouCap.Form.DORMANT) return Result.fail("another player took the sword that is kept for its wielder");
+            a.getInventory().clearContent();                                                     // the dead copy of the first claim: in the game it dissolves on its next tick
             ShishouService.claim(a, dormant);
-            if (cap.form() != ShishouCap.Form.HELD) return Result.fail("the wielder could not take the sword back");
+            if (cap.form() != ShishouCap.Form.HELD || ShishouService.heldStack(a).isEmpty()) return Result.fail("the wielder could not take the sword back");
             // throw and recall
             d.record().refill(level.getGameTime());
             if (!ShishouService.throwOut(a)) return Result.fail("the throw was refused");
