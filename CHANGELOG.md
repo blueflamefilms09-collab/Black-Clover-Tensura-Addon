@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.13.0: Shinso shield and guard counter, from the Shinso lane
+
+- **REPLACED:** the Shinso shield hold now uses the mod's real shield class (vanilla shield pose, blocking model, frame, no straps; off hand).
+- **NEW (balance, owner please check):** a blocked melee blow is **countered**: attack +4, knockback and slow on the attacker; rest 100 ticks (5 s), down to 20 ticks (1 s) with mastery; costs 10 sword mana. Server side, one check per blocked hit, no new packets.
+- **ALSO IN THE LANE:** the follow-up work since 7.7.2 (details in `docs/owner/handoff/shinso_rework.md`) and a server test that a thrown Shishou finds and hits a zombie.
+- **KEPT:** everything else of the Shinso kit.
+- **NOT DONE / caveats:** not played by a person; the counter numbers are the lane's own and have not been balance-tested. The lane's last server smoke run was green on its own branch.
+
 ## 7.12.0: The new F7 menu ("World Seal"), from the UI lane
 
 - **NEW (owner approved the look; menu screenshots seen by the owner):** World Seal kit (flat fills, ribbon tabs), **our own Skills tab** (only the skills you know, grouped by anime: Black Clover in full, DB, DM, ...), the Status tab in the new look, a **magical grimoire boot-up** (2.4 s, any key skips, setting to turn it off), a smooth font (Carlito TTF through one access-transformer line), shot scene `[shot-newui]` (stages 200-206). Tests: `SealLookTest`, `SkillSeriesTest`, `GrimoireBootTest`.

@@ -178,3 +178,4 @@ Guardian Armour (2026-12-22): REPLACED the 20,000 Authority cast with a passive 
 
 ## Placement (2026-12-22)
 Form meshes had no models/item/shishou_form_*.json, so the grip finder read no display transforms: added (copies of the item models). Skill grid names use two lines. Screenshot scene stages 83-85 shoot each form in hand.
+Shield (2026-12-22): a real shield-class item (vanilla shield pose, blocking model, frame, straps; off hand). Ability: a blocked melee blow is countered (attack + 4, knockback, slow; rest 5 s, down to 1 s with mastery; 10 sword mana).

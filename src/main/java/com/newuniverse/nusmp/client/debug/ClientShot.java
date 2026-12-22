@@ -63,7 +63,12 @@ public final class ClientShot {
             com.newuniverse.nusmp.shishou.ShishouForms.DAGGERS, com.newuniverse.nusmp.shishou.ShishouForms.GREATSWORD, com.newuniverse.nusmp.shishou.ShishouForms.SHIELD};
 
     private static void holdForm(Minecraft mc) {
-        mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.itemFor(HOLD[holdI])));
+        boolean shield = HOLD[holdI] == com.newuniverse.nusmp.shishou.ShishouForms.SHIELD;
+        if (shield) mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+        net.minecraft.world.InteractionHand hand = shield ? net.minecraft.world.InteractionHand.OFF_HAND : net.minecraft.world.InteractionHand.MAIN_HAND;
+        mc.player.setItemInHand(hand, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.itemFor(HOLD[holdI])));
+        mc.options.keyUse.setDown(shield);                                                                   // the client drops a block the moment the use key is up
+        if (shield) mc.player.startUsingItem(hand);
     }
 
     private static final String[] SHINSO_FX = {"inferno_burst", "convergence", "quick_zone", "heavenly_eye", "slow_shield", "finishing_flash", "dimension_sword", "skill_taker", "parallel_thought", "high_speed_thought"};
@@ -429,7 +434,7 @@ public final class ClientShot {
                 holdForm(mc); stage = 84; wait = 25;
             }
             case 84 -> { shot(mc, "system_hold_" + HOLD[holdI].id); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); stage = 85; wait = 20; }      // hideGui also hides the first-person hand
-            case 85 -> { shot(mc, "system_hold_" + HOLD[holdI].id + "_fp"); holdI++; if (holdI < HOLD.length) { stage = 83; wait = 5; } else { mc.options.hideGui = false; stage = 9; wait = 10; } }
+            case 85 -> { shot(mc, "system_hold_" + HOLD[holdI].id + "_fp"); holdI++; if (holdI < HOLD.length) { stage = 83; wait = 5; } else { mc.options.keyUse.setDown(false); mc.options.hideGui = false; stage = 9; wait = 10; } }
             default -> {
                 say("done");
                 mc.stop();

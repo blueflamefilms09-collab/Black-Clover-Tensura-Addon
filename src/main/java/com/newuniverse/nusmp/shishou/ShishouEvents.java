@@ -48,6 +48,7 @@ public final class ShishouEvents {
         bus.addListener(ShishouEvents::onDeath);
         bus.addListener(ShishouEvents::onDrops);
         bus.addListener(ShishouEvents::onIncomingDamage);
+        bus.addListener(com.newuniverse.nusmp.shishou.system.ShishouFormArts::onBlock);
         bus.addListener(ShishouEvents::onProjectile);
         bus.addListener(ShishouEvents::onTarget);
         bus.addListener(ShishouEvents::onHeal);

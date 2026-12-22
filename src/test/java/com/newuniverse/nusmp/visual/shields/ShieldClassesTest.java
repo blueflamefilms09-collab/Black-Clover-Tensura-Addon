@@ -86,7 +86,7 @@ class ShieldClassesTest {
         Set<String> relics = relicShieldIds();
         assertFalse(relics.isEmpty());
         for (String id : relics) assertTrue(ShieldSet.IDS.contains(id), id + " has Look.SHIELD but is not in ShieldSet: it needs the preset, the blocking model and the predicate");
-        for (String id : ShieldSet.IDS) if (!id.equals("legendary_shield") && !id.equals("bastion_aegis") && !id.equals("monolith_shield") && !id.equals("timekeepers_bulwark")) assertTrue(relics.contains(id), id + " is in ShieldSet but is not a relic of the shield look (and is not the hero Legendary Shield)");
+        for (String id : ShieldSet.IDS) if (!id.equals("legendary_shield") && !id.equals("bastion_aegis") && !id.equals("monolith_shield") && !id.equals("timekeepers_bulwark") && !id.equals("shishou_shield")) assertTrue(relics.contains(id), id + " is in ShieldSet but is not a relic of the shield look (and is not the hero Legendary Shield)");
     }
 
     @Test

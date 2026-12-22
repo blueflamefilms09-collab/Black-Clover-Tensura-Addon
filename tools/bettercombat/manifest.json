@@ -256,16 +256,6 @@
       "profile": "dagger",
       "source": "relic"
     },
-    "elders_spear": {
-      "class": "spear",
-      "profile": "spear",
-      "source": "table"
-    },
-    "death_gaze": {
-      "class": "greatsword",
-      "profile": "greatsword",
-      "source": "table"
-    },
     "dark_master_staff": {
       "class": "staff",
       "profile": "staff",
@@ -275,6 +265,11 @@
       "class": "glaive",
       "profile": "glaive",
       "source": "relic"
+    },
+    "death_gaze": {
+      "class": "greatsword",
+      "profile": "greatsword",
+      "source": "table"
     },
     "deepwatch_harpoon": {
       "class": "spear",
@@ -750,6 +745,11 @@
       "class": "scythe",
       "profile": "scythe",
       "source": "relic"
+    },
+    "elders_spear": {
+      "class": "spear",
+      "profile": "spear",
+      "source": "table"
     },
     "elsdocia": {
       "class": "greatsword",
@@ -1810,6 +1810,7 @@
     "nightfalls_reach": "ranged (bow): Better Combat only handles melee",
     "orc_tusk_ring": "hand item / charm / book / key: not a weapon",
     "recovery_salve": "hand item / charm / book / key: not a weapon",
+    "shishou_shield": "shield: no swing",
     "shroud_of_margins": "hand item / charm / book / key: not a weapon",
     "silver_eagles_galewing_bow": "ranged (bow): Better Combat only handles melee",
     "spirit_charm": "hand item / charm / book / key: not a weapon",

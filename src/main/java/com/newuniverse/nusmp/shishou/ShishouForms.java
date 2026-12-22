@@ -14,7 +14,7 @@ public enum ShishouForms {
     ARMOUR("armour", "Armour", -0.20, 0.0, -0.5, null, 0.40, 4.0),
     GREATSWORD("greatsword", "Greatsword", 0.35, -0.8, 0.5, "shishou_form_greatsword", 0.0, 0.0),
     /** Shield: a plate carrying the sword's emblem; 25 % off every hit, 2 sword mana each. */
-    SHIELD("shield", "Shield", -0.5, -0.4, -0.5, "shishou_form_shield", 0.25, 2.0);
+    SHIELD("shield", "Shield", -0.5, -0.4, -0.5, "shishou_shield", 0.25, 2.0);
 
     /** The Armour form's share and mana (kept for the tests). */
     public static final double ARMOUR_ABSORB = 0.40, ARMOUR_MANA_PER_HIT = 4.0;

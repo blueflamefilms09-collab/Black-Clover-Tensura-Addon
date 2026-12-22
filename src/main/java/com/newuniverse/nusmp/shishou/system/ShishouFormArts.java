@@ -65,6 +65,25 @@ public final class ShishouFormArts {
         data.touch();
     }
 
+    /** The shield's ability (owner): it blocks like any shield, and a blocked blow from close by is thrown back. Its own rest, shortened by mastery; an item cooldown would stop the blocking. */
+    public static void onBlock(net.neoforged.neoforge.event.entity.living.LivingShieldBlockEvent e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || !e.getBlocked() || !SystemCast.wielder(p)) return;
+        if (!(p.getUseItem().getItem() instanceof com.newuniverse.nusmp.shishou.ShishouFormItem i) || i.form != ShishouForms.SHIELD) return;
+        if (!(e.getDamageSource().getDirectEntity() instanceof LivingEntity foe) || !SystemCast.foe(p, foe)) return;                  // melee only: arrows are just blocked
+        ServerLevel sl = p.serverLevel();
+        long now = sl.getGameTime();
+        if (now < p.getPersistentData().getLong("nusmp_guard_ready") || !ShishouData.get().record().spend(now, 10.0)) return;
+        SystemData data = SystemData.get(p.getServer());
+        int m = data.state().formMastery(ShishouForms.SHIELD.ordinal());
+        p.getPersistentData().putLong("nusmp_guard_ready", now + Math.round(100 * SystemCastRules.masteryRest(m)));
+        data.state().setFormMastery(ShishouForms.SHIELD.ordinal(), m + 1);
+        data.touch();
+        SystemCast.hit(p, sl, foe, p.getAttributeValue(Attributes.ATTACK_DAMAGE) + 4.0);
+        foe.knockback(1.2, p.getX() - foe.getX(), p.getZ() - foe.getZ());
+        foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 60, 2));
+        VfxSpawn.send(sl, VfxShape.MAGIC_CIRCLE, p.position().add(0, 1.0, 0), p.position().add(0, 2.0, 0), 0xFF7FEBFF, 12, 1.2f);
+    }
+
     private static void push(ServerPlayer p, Vec3 v) { p.setDeltaMovement(v.x, 0.15, v.z); p.hurtMarked = true; }
 
     private static void line(ServerPlayer p, ServerLevel sl, Vec3 from, Vec3 dir, double range, double raw, int cap) {
