@@ -642,6 +642,11 @@ add(SU + "party_unique", SU + "party", "A Hero's Own", "\"Mine now. Only mine.\"
     "minecraft:diamond_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "1"]), frame="goal", xp=100)
 add(SU + "party_emperor", SU + "party_unique", "Emperor", "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero.",
     "minecraft:netherite_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "2"]), frame="challenge", xp=250)
+# Krena's own kit (docs/owner/summoner_pack/party/krena.md). Event (server): party.krena.move <move id>, fired by KrenaSkill when a move lands.
+add(SU + "krena_overlord", SU + "party_unique", "The Overlord's Blade", "\"One cut, and the guard is gone.\" - Krena. Land the Overlord Sword (Sword Saint, 25 % mastery).",
+    "minecraft:diamond_sword", ev("party.krena.move", 1, "overlord_sword"), frame="goal", xp=80)
+add(SU + "krena_rider", SU + "party_emperor", "Dragon Rider", "\"Hold on. We're going up.\" - Krena. Ride a friendly dragon follower with Mount Dragon.",
+    "minecraft:nether_star", ev("party.krena.move", 1, "mount_dragon"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

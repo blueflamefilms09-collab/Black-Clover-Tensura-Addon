@@ -36,7 +36,7 @@ public class PartyHeroSkill extends NUSkill {
     static final int FOE_CAP = 16;
     static final String K_BUFF_UNTIL = "nusmp_party_buff_until", K_BUFF_MUL = "nusmp_party_buff_mul", K_WEAK_UNTIL = "nusmp_party_weak_until", K_MIGHT = "nusmp_party_might", K_KARMA = "nusmp_party_karma", K_PARRY = "nusmp_party_parry", K_PARRY_MUL = "nusmp_party_parry_mul", K_PRAYER = "nusmp_party_prayer";
 
-    private final Def def;
+    protected final Def def;
 
     public PartyHeroSkill(Def def) {
         super(def.tier() == 0 ? SkillType.EXTRA : def.tier() == 1 ? SkillType.UNIQUE : SkillType.ULTIMATE, SkillText.of(def.id(), def.name(), def.desc()), def.tier() == 2);
@@ -49,7 +49,7 @@ public class PartyHeroSkill extends NUSkill {
     @Override public Component getModeName(ManasSkillInstance instance, int mode) { return SkillMsg.mode("party." + def.id() + "." + move(mode).id(), move(mode).name()); }
 
     /** The move list: the reworked one, or the old one when the server setting partyRework is off. */
-    private Move[] ms() { return NUConfig.partyRework() ? def.moves() : def.oldMoves(); }
+    protected Move[] ms() { return NUConfig.partyRework() ? def.moves() : def.oldMoves(); }
 
     private Move move(int mode) { return ms()[Math.floorMod(mode, ms().length)]; }
 
@@ -60,12 +60,25 @@ public class PartyHeroSkill extends NUSkill {
         Move mv = move(mode);
         int m = Math.floorMod(mode, ms().length);
         if (instance.onCoolDown(m)) { SkillUtil.fail(p, SkillMsg.t("party.cooldown", "Still recovering.")); return; }
-        if (!pay(instance, p, m, 60.0 + 20.0 * def.tier())) return;
-        if (!run(this, instance, p, mv)) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
+        Component lock = locked(instance, p, mv);
+        if (lock != null) { SkillUtil.fail(p, lock); return; }
+        if (!payFor(instance, p, m)) return;
+        Boolean own = custom(instance, p, mv);
+        if (!(own != null ? own : run(this, instance, p, mv))) { SkillUtil.fail(p, SkillMsg.t("party.nothing", "Nothing to use it on.")); return; }
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);
-        SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040);
+        fx(p, mv);
         grow(instance, p, 0.5 + 0.5 * def.tier());
     }
+
+    // ------------------------------------------------------------------------------------------------------- hooks for a hero with its own kit (KrenaSkill); the defaults are the shared behaviour
+    /** A reason the move cannot be used yet (shown to the player), or null. */
+    protected Component locked(ManasSkillInstance instance, ServerPlayer p, Move mv) { return null; }
+    /** Pays the cast; false = not paid. */
+    protected boolean payFor(ManasSkillInstance instance, ServerPlayer p, int mode) { return pay(instance, p, mode, 60.0 + 20.0 * def.tier()); }
+    /** A move the shared code does not know: true/false = done/nothing happened, null = run the shared move. */
+    protected Boolean custom(ManasSkillInstance instance, ServerPlayer p, Move mv) { return null; }
+    /** The cast look. */
+    protected void fx(ServerPlayer p, Move mv) { SkillUtil.castVfx(p, 0xFF000000 | (def.hero().hashCode() & 0xFFFFFF) | 0x404040); }
 
     // ------------------------------------------------------------------------------------------------------- the passives (the skill's toggle in the Tensura menu, like the Veldanava skills)
     @Override public boolean canBeToggled(ManasSkillInstance instance, LivingEntity entity) { return def.passives().length > 0; }
@@ -142,7 +155,7 @@ public class PartyHeroSkill extends NUSkill {
 
     // ------------------------------------------------------------------------------------------------------- the moves
 
-    private static boolean run(NUSkill skill, ManasSkillInstance inst, ServerPlayer p, Move mv) {
+    protected static boolean run(NUSkill skill, ManasSkillInstance inst, ServerPlayer p, Move mv) {
         CompoundTag d = p.getPersistentData();
         long now = p.level().getGameTime();
         double mastery = masteryFrac(inst);
