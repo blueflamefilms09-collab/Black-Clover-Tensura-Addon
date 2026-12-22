@@ -59,7 +59,7 @@ public final class AvatarExtras {
         AvatarRoster roster = AvatarRoster.get(p.server);
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         if (!unlocked(p, o)) return;
-        int slots = AvatarPathConfig.cloudSlots(), rows = Math.max(1, (slots + 8) / 9);
+        int slots = AvatarPathConfig.cloudSlots(o.god), rows = Math.max(1, (slots + 8) / 9);
         p.openMenu(new SimpleMenuProvider((id, inv, who) -> new CloudMenu(id, inv, o.cloud, rows, slots, roster::setDirty), Component.translatableWithFallback("container.anime_multiverse.avatar_cloud", "Avatar Cloud")));
         NusmpEvents.fire(p, "avatarpath.unlock", "cloud_opened");
     }
@@ -114,7 +114,7 @@ public final class AvatarExtras {
         if (held.isEmpty()) return;
         String why = reject(held);
         if (why != null) { AvatarPathService.say(p, "cloud_reject", "The Cloud does not carry %s.", why); return; }
-        for (int n = 0; n < AvatarPathConfig.cloudSlots(); n++) {
+        for (int n = 0; n < AvatarPathConfig.cloudSlots(o.god); n++) {
             if (!o.cloud.getItem(n).isEmpty()) continue;
             o.cloud.setItem(n, held.copy());
             c.setItemInHand(InteractionHand.MAIN_HAND, ItemStack.EMPTY);
@@ -129,7 +129,7 @@ public final class AvatarExtras {
     static void take(ServerPlayer p, AvatarRoster.Individual i, int slot) {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
-        if (!unlocked(p, o) || c == null || slot < 1 || slot > AvatarPathConfig.cloudSlots() || !c.getMainHandItem().isEmpty()) return;
+        if (!unlocked(p, o) || c == null || slot < 1 || slot > AvatarPathConfig.cloudSlots(o.god) || !c.getMainHandItem().isEmpty()) return;
         ItemStack s = o.cloud.getItem(slot - 1);
         if (s.isEmpty()) return;
         c.setItemInHand(InteractionHand.MAIN_HAND, s.copy());
@@ -146,24 +146,30 @@ public final class AvatarExtras {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         long now = System.currentTimeMillis();
         if (!o.bought.contains(AvatarRules.Unlock.PROJECTION)) { AvatarPathService.say(p, "need_step", "That needs a ladder step you have not bought."); return; }
-        if (o.projectUntil > 0) { end(p, o); return; }
-        if (now < o.projectReadyAt) { AvatarPathService.say(p, "project_wait", "Projection is ready in %s minutes.", (o.projectReadyAt - now) / 60_000 + 1); return; }
+        boolean second = o.projectUntil > 0 && o.god && o.projectedFrom.size() < AvatarRules.projectAtOnce(true) && !o.projectedFrom.contains(i.id.toString());
+        if (o.projectUntil > 0 && !second) { end(p, o); return; }
+        if (!second && now < o.projectReadyAt) { AvatarPathService.say(p, "project_wait", "Projection is ready in %s minutes.", (o.projectReadyAt - now) / 60_000 + 1); return; }
         CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
         if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return; }
         boolean fast = AvatarPathConfig.fastTest();
-        long seconds = fast ? 30 : AvatarPathConfig.projectSeconds() + (long) (Math.max(0, Math.min(1, mastery)) * 600);
-        o.projectHealth = p.getHealth() / Math.max(1, p.getMaxHealth());
-        o.projectUntil = now + seconds * 1000;
-        o.projectReadyAt = now + (fast ? 60 : AvatarRules.projectReuseSeconds(false)) * 1000;
-        for (Holder<Attribute> a : LENT) {
+        long seconds = fast ? 30 : (long) AvatarPathConfig.projectSeconds() * (o.god ? 2 : 1) + (long) (Math.max(0, Math.min(1, mastery)) * 600);
+        if (!second) {                                                  // the second form joins the first one's time
+            o.projectHealth = p.getHealth() / Math.max(1, p.getMaxHealth());
+            o.projectUntil = now + seconds * 1000;
+            o.projectReadyAt = now + (fast ? 60 : AvatarRules.projectReuseSeconds(o.god)) * 1000;
+        }
+        for (Holder<Attribute> a : LENT) {                              // the stronger of the two forms in each number
             AttributeInstance mine = p.getAttribute(a);
-            double extra = c.getAttributeValue(a) - p.getAttributeValue(a);
-            if (mine != null && extra > 0) mine.addOrUpdateTransientModifier(new AttributeModifier(MOD, extra, AttributeModifier.Operation.ADD_VALUE));
+            if (mine == null) continue;
+            AttributeModifier had = mine.getModifier(MOD);
+            double old = had == null ? 0 : had.amount(), extra = c.getAttributeValue(a) - (p.getAttributeValue(a) - old);
+            if (extra > old) mine.addOrUpdateTransientModifier(new AttributeModifier(MOD, extra, AttributeModifier.Operation.ADD_VALUE));
         }
         for (String id : i.traits) if (AvatarGrowth.learn(p, id)) o.projected.add(id);
+        o.projectedFrom.add(i.id.toString());
         AvatarRoster.get(p.server).setDirty();
         NusmpEvents.fire(p, "avatarpath.unlock", "projected");
-        AvatarPathService.say(p, "projected", "You wear %s's strength for %s seconds.", i.name, seconds);
+        AvatarPathService.say(p, "projected", "You wear %s's strength for %s seconds.", i.name, (o.projectUntil - now) / 1000);
     }
 
     /** Takes back everything lent. Damage taken stays: health is never above the share you had before. */
@@ -175,6 +181,7 @@ public final class AvatarExtras {
         }
         o.projected.forEach(id -> AvatarGrowth.forgetSkill(p, id));
         o.projected.clear();
+        o.projectedFrom.clear();
         o.projectUntil = 0;
         p.setHealth((float) Math.max(1, Math.min(before, o.projectHealth) * p.getMaxHealth()));
         AvatarRoster.get(p.server).setDirty();
@@ -187,9 +194,10 @@ public final class AvatarExtras {
         long now = System.currentTimeMillis();
         for (ServerPlayer p : server.getPlayerList().getPlayers()) {
             if (!AvatarRoster.get(server).knows(p.getUUID())) continue;
-            AvatarRoster.Owner o = AvatarRoster.get(server).owner(p.getUUID(), now);
+            AvatarRoster.Owner o = AvatarPathService.owner(p);
+            if (server.getTickCount() % 100 == 0) AvatarGod.tryEvolve(p, o);
             if (o.projectUntil > 0 && now >= o.projectUntil && p.isAlive()) end(p, o);
-            for (AvatarRoster.Individual i : o.avatars.values())
+            for (AvatarRoster.Individual i : AvatarRoster.list(o))
                 if (i.pendingUntil > 0 && now >= i.pendingUntil) AvatarPathService.destroy(p, i);
         }
     }

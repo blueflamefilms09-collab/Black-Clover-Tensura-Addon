@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.skill.avatarpath;
 
+import io.github.manasmods.manascore.skill.api.SkillAPI;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
 import com.newuniverse.nusmp.skill.NUSkills;
@@ -29,6 +30,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.growth", AvatarPathSelfTests::growth);
         SelfTests.register("avatarpath.cloud", AvatarPathSelfTests::cloud);
         SelfTests.register("avatarpath.possess", AvatarPathSelfTests::possess);
+        SelfTests.register("avatarpath.god", AvatarPathSelfTests::god);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -122,6 +124,37 @@ final class AvatarPathSelfTests {
         } finally {
             AvatarPossession.end(p, false);
             p.getInventory().clearContent();
+            roster.clear(p.getUUID());
+        }
+    }
+
+    /** Evolving swaps the skill, keeps the avatars and gives the God's numbers. */
+    private static Result god(MinecraftServer s) {
+        var p = SelfTests.standIn(s.overworld(), "avatar_god", 0.5, 100, 0.5);
+        var skills = SkillAPI.getSkillsFrom(p);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        var creator = NUSkills.CREATOR_OF_AVATARS.get().getRegistryName();
+        var god = NUSkills.GOD_OF_AVATARS.get().getRegistryName();
+        try {
+            skills.forgetSkill(god);
+            var instance = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            instance.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(instance);
+            AvatarRoster.Individual i = new AvatarRoster.Individual();
+            i.id = UUID.randomUUID();
+            i.name = "Ash";
+            roster.owner(p.getUUID(), 0).avatars.put(i.id, i);
+            if (!AvatarGod.evolve(p)) return Result.fail("could not evolve");
+            if (skills.getSkill(god).isEmpty() || skills.getSkill(creator).isPresent()) return Result.fail("the skills did not swap");
+            var o = AvatarPathService.owner(p);
+            if (!o.god || o.avatars.size() != 1) return Result.fail("god=" + o.god + " avatars=" + o.avatars.size());
+            int places = AvatarRecords.places(java.util.EnumSet.allOf(AvatarRules.Unlock.class), 1, true, 0, false);
+            if (places != 12) return Result.fail("places " + places);
+            return Result.ok("evolved, avatar kept, 12 places");
+        } finally {
+            skills.forgetSkill(god);
+            skills.forgetSkill(creator);
             roster.clear(p.getUUID());
         }
     }

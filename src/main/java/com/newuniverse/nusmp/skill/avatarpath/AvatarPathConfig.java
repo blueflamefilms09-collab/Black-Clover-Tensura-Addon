@@ -10,7 +10,7 @@ public final class AvatarPathConfig {
     private static final ModConfigSpec.BooleanValue PATH, FAST_TEST;
     private static final ModConfigSpec.IntValue MAX_SLOTS, AWAKE, FOCUS_RANGE, LOSS_DAYS, PROJECT_SECONDS, CLOUD_SLOTS;
     private static final ModConfigSpec.DoubleValue POWER;
-    private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY;
+    private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends Long>> LADDER;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> SHARED, TRAITS;
 
@@ -32,6 +32,7 @@ public final class AvatarPathConfig {
         POWER = b.comment("Multiplies all damage dealt by avatars.").defineInRange("avatarPower", 1.0, 0.0, 5.0);
         PERSONA_CHAT = b.comment("Avatars with a persona say short lines to their maker.").define("avatarPersonaChat", true);
         PICK_ANY = b.comment("You may also pick any Common, Extra or Resistance skill you have for an avatar. false = only the list below.").define("avatarPickCommonExtra", true);
+        NOVEL = b.comment("Powers from the later novel: Convergence (God of Avatars).").define("avatarNovel", false);
         SHARED = b.comment("Skills of yours that your avatars also get.").defineListAllowEmpty("avatarSharedSkills", tensura(
                 "physical_attack_resistance", "pain_resistance", "poison_resistance", "paralysis_resistance", "cold_resistance", "heat_resistance",
                 "spiritual_attack_resistance", "magic_resistance", "abnormal_condition_resistance", "magic_sense", "sense_heat_source", "sense_soundwave", "danger_sense"), () -> "tensura:magic_sense", o -> o instanceof String);
@@ -53,6 +54,9 @@ public final class AvatarPathConfig {
     public static int projectSeconds() { return get(PROJECT_SECONDS); }
     public static int cloudSlots() { return get(CLOUD_SLOTS); }
     public static double power() { return get(POWER); }
+    public static boolean novel() { return get(NOVEL); }
+    public static int awake(boolean god) { return god ? awake() * 2 : awake(); }
+    public static int cloudSlots(boolean god) { return god ? AvatarRules.cloudSlots(true, true) : cloudSlots(); }
     public static boolean pickAny() { return get(PICK_ANY); }
     public static boolean personaChat() { return get(PERSONA_CHAT); }
     public static java.util.List<? extends String> shared() { return get(SHARED); }
@@ -64,5 +68,5 @@ public final class AvatarPathConfig {
     }
 
     /** Milliseconds a destroyed avatar's place stays closed. */
-    public static long lossMillis() { return fastTest() ? 60_000L : get(LOSS_DAYS) * 86_400_000L; }
+    public static long lossMillis(boolean god) { return fastTest() ? 60_000L : (god ? Math.min(2, get(LOSS_DAYS)) : get(LOSS_DAYS)) * 86_400_000L; }
 }

@@ -33,7 +33,7 @@ public final class AvatarActions {
     public static void forget(UUID player) { LAST.remove(player); }
 
     public static void run(ServerPlayer p, String action, int number, String word) {
-        var held = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+        var held = AvatarPathService.held(p);
         if (held.isEmpty() || !AvatarPathConfig.enabled() || !p.isAlive() || p.isSpectator()) return;
         ManasSkillInstance instance = held.get();
         Integer last = LAST.get(p.getUUID());
@@ -50,6 +50,11 @@ public final class AvatarActions {
         }
         switch (action) {
             case "open" -> { send(p, true); return; }
+            case "refresh" -> { send(p, false); return; }
+            case "power" -> {
+                int mode = parse(word);
+                if (o.god && mode >= 6 && mode <= 10) instance.getSkill().onPressed(instance, p, 0, mode);
+            }
             case "buy" -> AvatarGrowth.buy(p);
             case "cloud" -> { AvatarExtras.openCloud(p); return; }
             case "return" -> {
@@ -81,6 +86,7 @@ public final class AvatarActions {
                     }
                     case "name" -> AvatarPathService.rename(p, i, word);
                     case "skill" -> AvatarGrowth.toggle(p, i, word);
+                    case "lend" -> { int from = parse(word); if (from >= 1 && from <= all.size()) AvatarGod.lend(p, instance, i, all.get(from - 1)); }
                     case "order" -> AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(word));
                     case "persona" -> {
                         if (!o.bought.contains(AvatarRules.Unlock.PERSONA)) { AvatarPathService.say(p, "need_step", "That needs a ladder step you have not bought."); break; }
@@ -112,7 +118,7 @@ public final class AvatarActions {
 
     /** One packet to this player with all the screen shows. {@code open} also opens it. */
     static void send(ServerPlayer p, boolean open) {
-        var held = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+        var held = AvatarPathService.held(p);
         if (held.isEmpty()) return;
         PacketDistributor.sendToPlayer(p, new AvatarPathNet.Web(state(p, held.get()), open));
     }
@@ -124,13 +130,14 @@ public final class AvatarActions {
         String name = TensuraStorages.getExistenceFrom(p).getName();
         t.putString("you", name == null || name.isEmpty() ? p.getGameProfile().getName() : name);
         t.putInt("places", AvatarPathService.places(instance, o));
+        t.putBoolean("god", o.god);
         t.putLong("karma", o.karma);
         t.putInt("bought", o.bought.size());
         AvatarRules.Unlock next = AvatarRules.next(o.bought);
         t.putLong("next", next == null ? -1 : AvatarPathConfig.price(next));
         t.putString("nextName", next == null ? "" : next.name());
         t.putBoolean("projecting", o.projectUntil > 0);
-        t.putInt("cloudSlots", o.bought.contains(AvatarRules.Unlock.CLOUD) ? AvatarPathConfig.cloudSlots() : 0);
+        t.putInt("cloudSlots", o.bought.contains(AvatarRules.Unlock.CLOUD) ? AvatarPathConfig.cloudSlots(o.god) : 0);
         int used = 0;
         for (int n = 0; n < o.cloud.getContainerSize(); n++) if (!o.cloud.getItem(n).isEmpty()) used++;
         t.putInt("cloudUsed", used);
@@ -159,12 +166,24 @@ public final class AvatarActions {
                 a.putString("held", c.getMainHandItem().isEmpty() ? "" : c.getMainHandItem().getHoverName().getString());
                 a.putString("where", c.level().dimension().location().getPath() + " " + (int) Math.sqrt(c.distanceToSqr(p)) + " m");
             }
+            if (o.god) see(p, c, i, a);
             list.add(a);
         }
         t.put("avatars", list);
         t.put("pickable", list(AvatarGrowth.pickable(p)));
         t.putBoolean("possessing", AvatarPossession.possessing(p));
         return t;
+    }
+
+    /** The All-Seeing Network: where each one is, what it is fighting, and whether an enemy is near (one box query per loaded body). */
+    private static void see(ServerPlayer p, CloneEntity c, AvatarRoster.Individual i, CompoundTag a) {
+        net.minecraft.core.BlockPos at = c != null ? c.blockPosition() : net.minecraft.core.BlockPos.of(i.pos);
+        if (!i.out || !(c != null ? c.level().dimension().location().toString() : i.dimension).equals(p.level().dimension().location().toString())) return;
+        a.putInt("dx", at.getX() - p.getBlockX());
+        a.putInt("dz", at.getZ() - p.getBlockZ());
+        if (c == null) return;
+        if (c.getTarget() != null) a.putString("sees", c.getTarget().getName().getString());
+        a.putBoolean("danger", !c.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, c.getBoundingBox().inflate(12), m -> m instanceof net.minecraft.world.entity.monster.Enemy).isEmpty());
     }
 
     private static ListTag list(List<String> ids) {

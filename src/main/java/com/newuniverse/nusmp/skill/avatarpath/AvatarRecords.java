@@ -26,7 +26,11 @@ public final class AvatarRecords {
 
     /** With the ladder steps bought so far. */
     public static int places(java.util.Set<AvatarRules.Unlock> bought, double mastery, int settingMax, boolean fastTest) {
-        int n = AvatarRules.slots(bought, mastery, false, settingMax);
+        return places(bought, mastery, false, settingMax, fastTest);
+    }
+
+    public static int places(java.util.Set<AvatarRules.Unlock> bought, double mastery, boolean god, int settingMax, boolean fastTest) {
+        int n = AvatarRules.slots(bought, mastery, god, settingMax);
         return fastTest ? Math.max(2, n) : n;
     }
 

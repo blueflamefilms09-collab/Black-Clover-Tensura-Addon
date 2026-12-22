@@ -94,6 +94,13 @@ final class AvatarPathCommand {
                                     AvatarGrowth.evolve(p, i, true);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("god").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            var o = AvatarPathService.owner(p);
+                            o.bought.addAll(List.of(AvatarRules.Unlock.values()));
+                            boolean done = AvatarGod.evolve(p);
+                            return tell(c, done ? "God of Avatars granted, ladder complete." : "Already a God (or it could not be learned).");
+                        })))
                         .then(Commands.literal("ready").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
                             AvatarPathService.owner(p).projectReadyAt = 0;

@@ -29,6 +29,10 @@ public final class AvatarCombat {
 
     static void second() { THIS_SECOND.clear(); }
 
+    private static com.newuniverse.nusmp.skill.rules.UltimateClass damageClass(boolean god) {
+        return god ? com.newuniverse.nusmp.skill.rules.UltimateClass.GOD : null;
+    }
+
     private static CloneEntity avatar(Entity e) {
         return AvatarPathService.isAvatar(e) ? (CloneEntity) e : null;
     }
@@ -56,8 +60,9 @@ public final class AvatarCombat {
         if (!mayHurt(c.getServer(), owner(c), e.getEntity())) { e.setCanceled(true); return; }
         if (e.getSource().getDirectEntity() != c) return;                       // a skill's projectile keeps its own numbers
         CompoundTag t = c.getPersistentData().getCompound(AvatarPathService.TAG);
-        float raw = (float) AvatarRules.raw(AvatarRules.meleeRaw(Math.max(1, t.getInt("stage"))), false);
-        e.setAmount((float) (BalanceLaw.damage(c, e.getEntity(), raw, t.getDouble("mastery"), null) * AvatarPathConfig.power()));
+        boolean god = AvatarGod.god(c.getServer(), owner(c));
+        float raw = (float) AvatarRules.raw(AvatarRules.meleeRaw(Math.max(1, t.getInt("stage"))), god);
+        e.setAmount((float) (BalanceLaw.damage(c, e.getEntity(), raw, t.getDouble("mastery"), damageClass(god)) * AvatarPathConfig.power()));
     }
 
     /** The final amount: half against players, and the legion limit on bosses and players. */
@@ -70,7 +75,7 @@ public final class AvatarCombat {
         if (player || boss) {
             String key = owner(c) + ":" + target.getId();
             double done = THIS_SECOND.getOrDefault(key, 0.0);
-            hit = AvatarRules.legionFit(hit, done, target.getMaxHealth(), boss, player, false);
+            hit = AvatarRules.legionFit(hit, done, target.getMaxHealth(), boss, player, c.getServer() != null && AvatarGod.god(c.getServer(), owner(c)));
             THIS_SECOND.put(key, done + hit);
         }
         e.setNewDamage((float) hit);
@@ -80,11 +85,16 @@ public final class AvatarCombat {
     static void signature(CloneEntity c, AvatarRoster.Individual i) {
         LivingEntity t = c.getTarget();
         if (t == null || !t.isAlive() || c.isStatic() || c.distanceToSqr(t) > 256 || !c.hasLineOfSight(t) || !(c.level() instanceof ServerLevel level)) return;
-        if (!mayHurt(level.getServer(), owner(c), t)) return;
-        AvatarRules.Family f = AvatarRules.Family.valueOf(i.family);
-        float raw = (float) AvatarRules.raw(AvatarRules.signatureRaw(f, AvatarRules.stage(i.evolutions)), false);
+        strike(c, i, t);
+    }
+
+    /** The signature strike itself: on its own every 8 s, or all at once in a God's Barrage. */
+    static void strike(CloneEntity c, AvatarRoster.Individual i, LivingEntity t) {
+        if (!(c.level() instanceof ServerLevel level) || !mayHurt(level.getServer(), owner(c), t)) return;
+        boolean god = AvatarGod.god(level.getServer(), owner(c));
+        float raw = (float) AvatarRules.raw(AvatarRules.signatureRaw(AvatarGod.family(c, i), AvatarRules.stage(i.evolutions)), god);
         Fx.spray(level, FxThemes.SKILL, FxOld.SOUL_FIRE_FLAME, t.getX(), t.getY(0.5), t.getZ(), 12, 0.3, 0.4, 0.3, 0.02);
-        float amount = (float) (BalanceLaw.damage(c, t, raw, c.getPersistentData().getCompound(AvatarPathService.TAG).getDouble("mastery"), null) * AvatarPathConfig.power());
+        float amount = (float) (BalanceLaw.damage(c, t, raw, c.getPersistentData().getCompound(AvatarPathService.TAG).getDouble("mastery"), damageClass(god)) * AvatarPathConfig.power());
         // indirect on purpose: the melee rule above must not rewrite it
         t.hurt(c.damageSources().source(net.minecraft.world.damagesource.DamageTypes.INDIRECT_MAGIC, null, c), amount);
     }

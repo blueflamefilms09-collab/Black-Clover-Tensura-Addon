@@ -13,7 +13,7 @@ public final class SkillNamePalette {
 
     private static final Object[][] THEMES = {
             // 6.94.0 (owner): the deal skills are silver, Unlimited Gacha is blue and purple (these come first so they win over the plain "gacha" gold/pink)
-            {"silver_tongue", 0xD8DEE8, 0x9AA6B8}, {"mephisto", 0xE4E8F0, 0x8E9AB0}, {"client_under_contract", 0xB8C0CC, 0x7C879A}, {"creator_of_avatars", 0x9FB6FF, 0xD5DEEE},
+            {"silver_tongue", 0xD8DEE8, 0x9AA6B8}, {"mephisto", 0xE4E8F0, 0x8E9AB0}, {"client_under_contract", 0xB8C0CC, 0x7C879A}, {"creator_of_avatars", 0x9FB6FF, 0xD5DEEE}, {"god_of_avatars", 0xC9A0FF, 0xFFD97A},
             {"unlimited_gacha", 0x4A8CFF, 0xB05CFF},
             {"gacha", 0xFFD54A, 0xFF5FD2}, {"shinso", 0x5FE8FF, 0xBFF6FF}, {"system", 0x5FE8FF, 0xBFF6FF},
             {"fire", 0xFF7A2A, 0xFFD04A}, {"flame", 0xFF7A2A, 0xFFD04A}, {"inferno", 0xFF5A2A, 0xFFC04A}, {"ember", 0xFF6A2A, 0xFFB84A},

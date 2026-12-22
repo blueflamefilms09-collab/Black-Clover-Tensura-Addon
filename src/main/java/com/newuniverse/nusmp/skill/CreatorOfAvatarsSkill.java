@@ -23,6 +23,8 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
 
     public CreatorOfAvatarsSkill() { super(SkillType.UNIQUE, TEXT); }
 
+    protected CreatorOfAvatarsSkill(SkillType type, SkillText text, boolean ultimate) { super(type, text, ultimate); }
+
     @Override public int getModes(ManasSkillInstance instance) { return 6; }
 
     @Override

@@ -52,7 +52,20 @@ public final class AvatarPathService {
     }
 
     static AvatarRoster.Owner owner(ServerPlayer p) {
-        return AvatarRoster.get(p.server).owner(p.getUUID(), System.currentTimeMillis());
+        AvatarRoster.Owner o = AvatarRoster.get(p.server).owner(p.getUUID(), System.currentTimeMillis());
+        boolean god = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName()).isPresent();
+        if (god != o.god) {
+            o.god = god;
+            AvatarRoster.get(p.server).setDirty();
+        }
+        return o;
+    }
+
+    /** The avatar skill this entity holds: the God's, else the Creator's. */
+    public static java.util.Optional<ManasSkillInstance> held(LivingEntity e) {
+        var skills = SkillAPI.getSkillsFrom(e);
+        var god = skills.getSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
+        return god.isPresent() ? god : skills.getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
     }
 
     private static double mastery(ManasSkillInstance instance) {
@@ -65,7 +78,7 @@ public final class AvatarPathService {
     }
 
     public static int places(ManasSkillInstance instance, AvatarRoster.Owner o) {
-        return AvatarRecords.places(o.bought, mastery(instance), AvatarPathConfig.maxSlots(), AvatarPathConfig.fastTest());
+        return AvatarRecords.places(o.bought, mastery(instance), o.god, AvatarPathConfig.maxSlots(), AvatarPathConfig.fastTest());
     }
 
     /** Health and attack of a body at a stage: a share of its maker's. */
@@ -132,7 +145,7 @@ public final class AvatarPathService {
         o.selected = i.id;
         snapshot(c, i);
         roster.setDirty();
-        if (awake(o) > AvatarPathConfig.awake()) dismiss(p.server, p.getUUID(), i);   // born, and waiting its turn
+        if (awake(o) > AvatarPathConfig.awake(o.god)) dismiss(p.server, p.getUUID(), i);   // born, and waiting its turn
         return i;
     }
 
@@ -172,8 +185,12 @@ public final class AvatarPathService {
     // ------------------------------------------------------------------ deploy / dismiss
     /** The same avatar back beside its owner, with its wounds and gear. */
     public static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, Vec3 at) {
+        return deploy(p, instance, i, p.serverLevel(), at);
+    }
+
+    static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, ServerLevel level, Vec3 at) {
         if (i.possessed) return false;
-        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), p.level());
+        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), level);
         c.load(i.body.copy());
         c.setUUID(UUID.randomUUID());
         c.moveTo(at.x, at.y, at.z, p.getYRot(), 0);
@@ -186,7 +203,7 @@ public final class AvatarPathService {
         CompoundTag t = c.getPersistentData().getCompound(TAG);
         t.putInt("stage", AvatarRules.stage(i.evolutions));
         t.putDouble("mastery", mastery(instance));
-        if (!p.level().addFreshEntity(c)) {
+        if (!level.addFreshEntity(c)) {
             i.out = false;
             return false;
         }
@@ -254,7 +271,7 @@ public final class AvatarPathService {
         }
         i.pendingUntil = 0;
         i.body = new CompoundTag();
-        i.lostUntil = System.currentTimeMillis() + AvatarPathConfig.lossMillis();
+        i.lostUntil = System.currentTimeMillis() + AvatarPathConfig.lossMillis(owner(p).god);
         AvatarRoster.get(p.server).setDirty();
         say(p, "destroyed", "%s was destroyed. Its place opens again later.", i.name);
     }
@@ -331,6 +348,7 @@ public final class AvatarPathService {
         AvatarRoster roster = AvatarRoster.get(server);
         ServerPlayer in = server.getPlayerList().getPlayer(owner);
         if (in != null) AvatarPossession.end(in, false);
+        AvatarGod.forget(server, owner);
         int n = 0;
         for (AvatarRoster.Individual i : AvatarRoster.list(roster.owner(owner, System.currentTimeMillis()))) {
             if (i.out) dismiss(server, owner, i);
@@ -360,11 +378,12 @@ public final class AvatarPathService {
     }
 
     public static boolean eligible(ServerPlayer p) {
+        if (SkillAPI.getSkillsFrom(p).getSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName()).isPresent()) return false;   // never both
         var bodyDouble = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath("tensura", "body_double"));
         return AvatarRules.canGetUnique(bodyDouble.isPresent() && bodyDouble.get().isMastered(p), EnergyHelper.getMaxEP(p));
     }
 
     static boolean has(LivingEntity e) {
-        return SkillAPI.getSkillsFrom(e).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName()).isPresent();
+        return held(e).isPresent();
     }
 }

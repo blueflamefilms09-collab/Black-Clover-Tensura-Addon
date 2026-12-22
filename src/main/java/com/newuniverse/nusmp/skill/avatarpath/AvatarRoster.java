@@ -55,6 +55,10 @@ public final class AvatarRoster extends SavedData {
 
     public static final class Owner {
         public int nextBirth = 1;
+        /** The maker holds God of Avatars. Kept here so the numbers are right while they are offline. */
+        public boolean god;
+        /** The avatars whose strength the real body wears now (two at most). */
+        public final List<String> projectedFrom = new ArrayList<>();
         public UUID selected;
         public long karma, hourStart, hourEarned, projectReadyAt, projectUntil;
         public double projectHealth = 1;
@@ -97,6 +101,8 @@ public final class AvatarRoster extends SavedData {
             CompoundTag t = new CompoundTag();
             t.putUUID("owner", uuid);
             t.putInt("nextBirth", o.nextBirth);
+            t.putBoolean("god", o.god);
+            t.put("projectedFrom", strings(o.projectedFrom));
             if (o.selected != null) t.putUUID("selected", o.selected);
             ListTag avatars = new ListTag();
             for (Individual i : o.avatars.values()) {
@@ -151,6 +157,8 @@ public final class AvatarRoster extends SavedData {
             Owner o = new Owner();
             o.nextBirth = Math.max(1, t.getInt("nextBirth"));
             if (t.hasUUID("selected")) o.selected = t.getUUID("selected");
+            o.god = t.getBoolean("god");
+            o.projectedFrom.addAll(strings(t, "projectedFrom"));
             o.karma = t.getLong("karma");
             o.hourStart = t.getLong("hourStart");
             o.hourEarned = t.getLong("hourEarned");

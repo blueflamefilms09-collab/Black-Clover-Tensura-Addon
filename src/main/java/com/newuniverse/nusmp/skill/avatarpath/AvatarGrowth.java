@@ -94,7 +94,7 @@ public final class AvatarGrowth {
         ServerPlayer owner = server.getPlayerList().getPlayer(t.getUUID("owner"));
         if (owner != null) {
             var mine = TensuraStorages.getExistenceFrom(c);
-            double cap = AvatarRules.avatarEpCap(EnergyHelper.getMaxEP(owner), false);
+            double cap = AvatarRules.avatarEpCap(EnergyHelper.getMaxEP(owner), o.god);
             double gain = EnergyHelper.getMaxEP(victim) * 0.1;
             if (gain > 0 && mine.getEP() < cap) {
                 mine.setEP(Math.min(cap, mine.getEP() + gain));
@@ -214,16 +214,16 @@ public final class AvatarGrowth {
     static Component refusal(ServerPlayer p, AvatarRoster.Owner o, AvatarRules.Family f) {
         if (f == AvatarRules.Family.HUMAN) return null;
         if (!o.bought.contains(AvatarRules.Unlock.CUSTOMIZE)) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_customize", "Other races need the Customize step.");
-        double ep = AvatarRules.makeNeedsEp(f, false);
+        double ep = AvatarRules.makeNeedsEp(f, o.god);
         if (EnergyHelper.getMaxEP(p) < ep) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_ep", "That race needs %s existence points.", (long) ep);
-        int need = AvatarRules.mediumCount(f, false);
+        int need = AvatarRules.mediumCount(f, o.god);
         ItemStack held = p.getItemInHand(InteractionHand.OFF_HAND);
         if (!held.is(medium(f)) || held.getCount() < need) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_medium", "Hold %s of its medium in your off hand (see the Mind Web).", need);
         return null;
     }
 
-    static void useMedium(ServerPlayer p, AvatarRules.Family f) {
-        if (f != AvatarRules.Family.HUMAN && !p.hasInfiniteMaterials()) p.getItemInHand(InteractionHand.OFF_HAND).shrink(AvatarRules.mediumCount(f, false));
+    static void useMedium(ServerPlayer p, AvatarRules.Family f, boolean god) {
+        if (f != AvatarRules.Family.HUMAN && !p.hasInfiniteMaterials()) p.getItemInHand(InteractionHand.OFF_HAND).shrink(AvatarRules.mediumCount(f, god));
     }
 
     /** Sets a body's race. An unknown race id leaves it as it was. */
@@ -248,7 +248,7 @@ public final class AvatarGrowth {
         if (next == null && now != null) next = now.getNextEvolutions(c).stream().findFirst().orElse(null);
         if (!(next instanceof TensuraRace target)) { AvatarPathService.say(p, "no_evolution", "%s has no further evolution.", i.name); return; }
         boolean last = target.getNextEvolutions(target.createDefaultInstance(), c).isEmpty();
-        if (!force && !met(c, now, target, AvatarRules.evolveFactor(AvatarRules.stage(i.evolutions + 1), last, false))) {
+        if (!force && !met(c, now, target, AvatarRules.evolveFactor(AvatarRules.stage(i.evolutions + 1), last, AvatarPathService.owner(p).god))) {
             AvatarPathService.say(p, "not_ready", "%s is not ready to evolve.", i.name);
             return;
         }

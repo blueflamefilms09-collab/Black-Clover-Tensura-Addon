@@ -21,7 +21,9 @@ import java.util.Locale;
  */
 public final class MindWebScreen extends Screen {
     private static final int W = 384, H = 232;
-    private static final int INK = 0xFF050A16, RIM = 0xFFCEDCEC, RIM2 = 0xFF5A7896, ACC = 0xFF78DEFF, TEXT = 0xFFE4F0FC, DIM = 0xFF849CB8, GLASS = 0xD7142E48, RED = 0xFFC84650;
+    private static final int TEXT = 0xFFE4F0FC, RED = 0xFFC84650;
+    /** Night blue and silver for the Creator, black violet and gold for the God. */
+    private int INK = 0xFF050A16, RIM = 0xFFCEDCEC, RIM2 = 0xFF5A7896, ACC = 0xFF78DEFF, DIM = 0xFF849CB8, GLASS = 0xD7142E48;
     private static final String[] TABS = {"Avatar", "Orders", "Skills", "Cloud"};
 
     private record Btn(int x, int y, int w, int h, Runnable run) {}
@@ -32,6 +34,7 @@ public final class MindWebScreen extends Screen {
     private net.minecraft.client.gui.components.EditBox naming;
     private int skillPage;
     private float scale;
+    private int age;
     private int left, top;
 
     public MindWebScreen(CompoundTag state) {
@@ -40,6 +43,12 @@ public final class MindWebScreen extends Screen {
     }
 
     void update(CompoundTag s) { state = s; }
+
+    /** The God's map is live: ask again every 2 s while it is open. */
+    @Override
+    public void tick() {
+        if (tab == 5 && state.getBoolean("god") && ++age % 40 == 0) ask("refresh", 0, "");
+    }
 
     /** Enter gives the chosen avatar the typed name; Escape closes the box. */
     @Override
@@ -78,7 +87,7 @@ public final class MindWebScreen extends Screen {
         g.fill(x, y + c, x + w, y + h - c, color);
     }
 
-    private static void box(GuiGraphics g, int x, int y, int w, int h, int c, int fill, int rim) {
+    private void box(GuiGraphics g, int x, int y, int w, int h, int c, int fill, int rim) {
         cut(g, x, y, w, h, c, rim);
         cut(g, x + 1, y + 1, w - 2, h - 2, Math.max(1, c - 1), INK);
         cut(g, x + 1, y + 1, w - 2, h - 2, Math.max(1, c - 1), fill);
@@ -144,6 +153,13 @@ public final class MindWebScreen extends Screen {
         g.pose().translate(left, top, 0);
         g.pose().scale(scale, scale, 1);
 
+        boolean god = state.getBoolean("god");
+        INK = god ? 0xFF0B0512 : 0xFF050A16;
+        RIM = god ? 0xFFF2D98A : 0xFFCEDCEC;
+        RIM2 = god ? 0xFF8A6A2A : 0xFF5A7896;
+        ACC = god ? 0xFFC9A0FF : 0xFF78DEFF;
+        DIM = god ? 0xFFA896BC : 0xFF849CB8;
+        GLASS = god ? 0xD72A1540 : 0xD7142E48;
         box(g, 2, 2, W - 4, H - 4, 11, INK, RIM);
         g.fill(13, 5, W - 13, 6, RIM2);
         g.fill(13, H - 6, W - 13, H - 5, RIM2);
@@ -155,12 +171,16 @@ public final class MindWebScreen extends Screen {
             hex(g, gem[0], gem[1], 4, RIM);
             hex(g, gem[0], gem[1], 2, ACC);
         }
-        centred(g, "CREATOR OF AVATARS", 115, 12, TEXT, 1f);
+        centred(g, god ? "GOD OF AVATARS" : "CREATOR OF AVATARS", 115, 12, god ? RIM : TEXT, 1f);
         g.fill(56, 23, 175, 24, RIM2);
         hex(g, 115, 23, 2, ACC);
         text(g, state.getString("you"), 16, 30, TEXT, 0.75f);
         text(g, state.getBoolean("projecting") ? "projecting" : "real body", 16, 38, DIM, 0.6f);
 
+        if (god) {
+            button(g, 180, 28, 40, 12, "Powers", tab == 4, mx, my, () -> tab = 4);
+            button(g, 180, 42, 40, 12, "Map", tab == 5, mx, my, () -> tab = 5);
+        }
         ListTag avatars = state.getList("avatars", Tag.TAG_COMPOUND);
         int places = Math.max(state.getInt("places"), avatars.size()), sel = Math.max(1, state.getInt("selected"));
         int cx = 113, cy = 118, rx = 78, ry = 56;
@@ -188,10 +208,11 @@ public final class MindWebScreen extends Screen {
                 default -> thread(g, cx, cy, x, y, RED, 1, 0, true);
             }
             if (n + 1 == sel) hex(g, x, y, 16, 0x9078DEFF);
-            icon(g, "race_" + v.getString("family").toLowerCase(Locale.ROOT), x - 14, y - 14, 28);
+            int size = places > 9 ? 20 : 28;                          // twelve places need smaller crystals
+            icon(g, "race_" + v.getString("family").toLowerCase(Locale.ROOT), x - size / 2, y - size / 2, size);
             if (!st.equals("out") && !st.equals("focus")) g.fill(x - 10, y - 10, x + 11, y + 11, st.equals("stored") ? 0x70050A16 : 0x90500010);
             centred(g, v.getString("name"), x, y + 14, TEXT, 0.6f);
-            centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
+            if (places <= 9) centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
             int number = n + 1;
             buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> ask("select", number, "")));
         }
@@ -227,6 +248,43 @@ public final class MindWebScreen extends Screen {
         boolean full = avatars.size() >= state.getInt("places");
         CompoundTag v = sel <= avatars.size() ? avatars.getCompound(sel - 1) : null;
         int y = py + 22;
+        if (tab == 4) {
+            String[] powers = {"Legion", "Barrage", "Body Swap", "Two Faces", "Convergence"};
+            text(g, v == null ? "No avatar yet." : "Chosen: " + v.getString("name"), px + 8, y, TEXT, 0.75f);
+            if (v == null) return;
+            for (int k = 0; k < powers.length; k++) {
+                String mode = String.valueOf(6 + k);
+                button(g, px + 8, y + 12 + k * 15, 132, 13, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
+            }
+            text(g, "Lend it the race power of:", px + 8, y + 92, DIM, 0.65f);
+            for (int k = 0, row = 0; k < avatars.size() && row < 8; k++) {
+                if (k + 1 == sel) continue;
+                String from = String.valueOf(k + 1);
+                button(g, px + 8 + (row % 2) * 67, y + 101 + (row / 2) * 14, 65, 12, avatars.getCompound(k).getString("name"), false, mx, my, () -> ask("lend", sel, from));
+                row++;
+            }
+            return;
+        }
+        if (tab == 5) {
+            int cx = px + pw / 2, cy = y + 50;                        // you in the middle, north up, 1 pixel = 4 blocks
+            box(g, cx - 62, cy - 48, 124, 96, 5, 0x60000000, RIM2);
+            hex(g, cx, cy, 3, RIM);
+            int line = y + 104;
+            for (int k = 0; k < avatars.size(); k++) {
+                CompoundTag a = avatars.getCompound(k);
+                if (!a.contains("dx")) continue;
+                boolean danger = a.getBoolean("danger");
+                int ax = cx + Math.max(-58, Math.min(58, a.getInt("dx") / 4)), ay = cy + Math.max(-44, Math.min(44, a.getInt("dz") / 4));
+                hex(g, ax, ay, 3, danger ? RED : ACC);
+                text(g, String.valueOf(k + 1), ax + 4, ay - 3, TEXT, 0.55f);
+                if (line < py + ph - 8) {
+                    String sees = a.getString("sees");
+                    text(g, (k + 1) + " " + a.getString("name") + (sees.isEmpty() ? (danger ? "  danger near" : "  quiet") : "  sees " + sees), px + 8, line, danger ? RED : DIM, 0.55f);
+                    line += 7;
+                }
+            }
+            return;
+        }
         if (tab == 3) {
             int slots = state.getInt("cloudSlots");
             text(g, slots == 0 ? "The Cloud opens on the ladder." : "Cloud  " + state.getInt("cloudUsed") + " / " + slots + " slots used", px + 8, y, TEXT, 0.7f);
@@ -327,7 +385,7 @@ public final class MindWebScreen extends Screen {
                 if (st.equals("dying")) button(g, px + 8, by + 32, 132, 14, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
             }
         }
-        if (!full) {
+        if (!full && tab == 0) {
             AvatarRules.Family f = AvatarRules.Family.values()[Math.floorMod(shownRace, AvatarRules.Family.values().length)];
             int by = py + ph - 46;
             text(g, "New avatar", px + 8, by - 8, DIM, 0.65f);

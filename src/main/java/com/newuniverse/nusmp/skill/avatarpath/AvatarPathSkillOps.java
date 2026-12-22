@@ -45,10 +45,11 @@ public final class AvatarPathSkillOps {
             if (i.out) { AvatarPathService.say(p, "already_out", "%s is already out.", i.name); return; }
             Vec3 at = AvatarPathService.spot(p);
             if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
-            if (AvatarPathService.awake(o) >= AvatarPathConfig.awake()) { AvatarPathService.say(p, "awake_full", "Only %s avatars can be out at once. Dismiss one first.", AvatarPathConfig.awake()); return; }
-            if (!pay.test(AvatarRules.DEPLOY_U.of(EnergyHelper.getMaxMagicule(p)))) return;
+            if (AvatarPathService.awake(o) >= AvatarPathConfig.awake(o.god)) { AvatarPathService.say(p, "awake_full", "Only %s avatars can be out at once. Dismiss one first.", AvatarPathConfig.awake(o.god)); return; }
+            var price = o.god ? AvatarRules.DEPLOY_X : AvatarRules.DEPLOY_U;
+            if (!pay.test(price.of(EnergyHelper.getMaxMagicule(p)))) return;
             if (!AvatarPathService.deploy(p, instance, i, at)) return;
-            cooldown.accept(AvatarRules.DEPLOY_U.waitSeconds());
+            cooldown.accept(price.waitSeconds());
             AvatarPathService.say(p, "deployed", "%s stands beside you.", i.name);
         } else if (mode == 3) {
             if (menu) AvatarFocus.start(p, i);                                        // the screen's Watch button: steer from where you stand
@@ -72,7 +73,7 @@ public final class AvatarPathSkillOps {
     private static void make(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Owner o, int used, DoublePredicate pay, IntConsumer cooldown, Runnable grow) {
         int places = AvatarPathService.places(instance, o);
         if (used >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", used, places); return; }
-        double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), false);
+        double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
         long now = p.level().getGameTime();
         Long first = CONFIRM.get(p.getUUID());
         if (first == null || now - first > CONFIRM_TICKS) {
@@ -99,9 +100,9 @@ public final class AvatarPathSkillOps {
         if (why != null) { p.displayClientMessage(why, true); return; }
         Vec3 at = AvatarPathService.spot(p);
         if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
-        double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), false);
+        double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
         if (!pay.test(cost)) return;
-        AvatarGrowth.useMedium(p, family);
+        AvatarGrowth.useMedium(p, family, o.god);
         AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, family);
         grow.run();
         AvatarPathService.say(p, "made", "%s is born.", i.name);
@@ -127,6 +128,7 @@ public final class AvatarPathSkillOps {
         AvatarRoster.Individual i = o.avatars.get(t.getUUID("id"));
         if (i == null || !AvatarRecords.bodyIsCurrent(i.out, i.generation, t.getInt("gen"))) return;
         if (strike) AvatarCombat.signature(clone, i);
+        if (save) AvatarGod.expire(clone);
         if (!save) return;
         AvatarGrowth.travel(clone, o, i);
         if (!clone.isStatic() && i.persona.retreats(clone.getHealth() / clone.getMaxHealth()) && i.order != AvatarRecords.Order.RETREAT)

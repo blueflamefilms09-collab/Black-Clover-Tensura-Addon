@@ -1,8 +1,6 @@
 package com.newuniverse.nusmp.skill.avatarpath;
 
-import com.newuniverse.nusmp.skill.NUSkills;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
-import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.tensura.entity.human.CloneEntity;
 import io.github.manasmods.tensura.registry.entity.HumanEntityTypes;
 import net.minecraft.core.BlockPos;
@@ -175,7 +173,7 @@ public final class AvatarPossession {
             i.possessed = false;
             if (killed) i.pendingUntil = System.currentTimeMillis() + AvatarRules.PENDING_DEATH_SECONDS * 1000L;
             else {
-                var held = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+                var held = AvatarPathService.held(p);
                 if (held.isPresent() && !i.body.isEmpty()) AvatarPathService.deploy(p, held.get(), i, p.position());    // it stays where you left it
             }
             roster.setDirty();
