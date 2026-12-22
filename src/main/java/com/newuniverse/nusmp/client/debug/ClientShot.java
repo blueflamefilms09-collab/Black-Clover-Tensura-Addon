@@ -370,9 +370,9 @@ public final class ClientShot {
                 stage = 44; wait = 3;
             }
             case 81 -> {                                                                                       // Dimension Sword again mid-flight, from 60 degrees round so the blades are not end-on
-                float yaw = mc.player.getYRot() + 60f;
+                float yaw = mc.player.getYRot() + 80f;
                 mc.player.setYRot(yaw); mc.player.yRotO = yaw; mc.player.setYHeadRot(yaw); mc.player.yHeadRotO = yaw; mc.player.yBodyRot = yaw; mc.player.yBodyRotO = yaw;
-                stage = 82; wait = 8;
+                stage = 82; wait = 3;
             }
             case 82 -> { shot(mc, "system_shinso_fx_dimension_sword_flying"); fxI++; stage = 43; wait = 45; }
             case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); if ("dimension_sword".equals(SHINSO_FX[fxI])) { stage = 81; wait = 1; } else { fxI++; stage = 43; wait = 45; } }
