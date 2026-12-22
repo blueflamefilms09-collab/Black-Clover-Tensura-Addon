@@ -22788,5 +22788,6 @@
   "item.anime_multiverse.shishou_greatsword": "Shishou (Greatsword Form)",
   "shishou.name.shield": "Shishou (Shield Form)",
   "item.anime_multiverse.shishou_shield": "Shishou (Shield Form)",
-  "shishou.tooltip.scaling": "Damage %s%%, growth x%s per level"
+  "shishou.tooltip.scaling": "Damage %s%%, growth x%s per level",
+  "shishou.tooltip.guard": "Hold right click to block. A blocked melee blow is thrown back."
 }

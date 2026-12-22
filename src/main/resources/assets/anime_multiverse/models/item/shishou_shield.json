@@ -2,126 +2,75 @@
   "parent": "minecraft:builtin/entity",
   "gui_light": "front",
   "textures": {
-    "particle": "anime_multiverse:item/shishou"
+    "particle": "anime_multiverse:item/shishou_shield"
   },
   "display": {
     "thirdperson_righthand": {
       "rotation": [
         0,
-        -90,
-        55
+        90,
+        0
       ],
       "translation": [
-        0,
-        4,
-        0.5
+        10,
+        6,
+        -4
       ],
       "scale": [
-        0.85,
-        0.85,
-        0.85
+        1.0,
+        1.0,
+        1.0
       ]
     },
     "thirdperson_lefthand": {
       "rotation": [
         0,
         90,
-        -55
+        0
       ],
       "translation": [
-        0,
-        4,
-        0.5
+        10,
+        6,
+        12
       ],
       "scale": [
-        0.85,
-        0.85,
-        0.85
+        1.0,
+        1.0,
+        1.0
       ]
     },
     "firstperson_righthand": {
       "rotation": [
         0,
-        -90,
-        25
+        180,
+        5
       ],
       "translation": [
-        1.13,
-        2.83,
-        0.81
+        -10,
+        2,
+        0
       ],
       "scale": [
-        0.572,
-        0.572,
-        0.572
+        1.25,
+        1.25,
+        1.25
       ]
     },
     "firstperson_lefthand": {
       "rotation": [
         0,
-        90,
-        -25
-      ],
-      "translation": [
-        1.13,
-        2.83,
-        0.81
-      ],
-      "scale": [
-        0.572,
-        0.572,
-        0.572
-      ]
-    },
-    "ground": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
-      "translation": [
-        0,
-        2,
-        0
-      ],
-      "scale": [
-        0.468,
-        0.468,
-        0.468
-      ]
-    },
-    "head": {
-      "rotation": [
-        0,
         180,
-        0
+        5
       ],
       "translation": [
-        0,
-        13,
-        7
-      ],
-      "scale": [
-        1,
-        1,
-        1
-      ]
-    },
-    "fixed": {
-      "rotation": [
-        0,
-        180,
-        0
-      ],
-      "translation": [
-        0,
+        10,
         0,
         0
       ],
       "scale": [
-        0.879,
-        0.879,
-        0.879
+        1.25,
+        1.25,
+        1.25
       ]
     },
     "gui": {
@@ -136,15 +85,69 @@
         0
       ],
       "scale": [
-        1,
-        1,
-        1
+        1.0,
+        1.0,
+        1.0
+      ]
+    },
+    "fixed": {
+      "rotation": [
+        0,
+        180,
+        0
+      ],
+      "translation": [
+        -2,
+        4,
+        -5
+      ],
+      "scale": [
+        0.5,
+        0.5,
+        0.5
+      ]
+    },
+    "ground": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        4,
+        4,
+        2
+      ],
+      "scale": [
+        0.25,
+        0.25,
+        0.25
+      ]
+    },
+    "head": {
+      "rotation": [
+        0,
+        0,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        1.0,
+        1.0,
+        1.0
       ]
     }
   },
-  "nusmp_display_preset": {
-    "length_blocks": 1.706,
-    "scale": 0.572,
-    "rule": "tools/relics/display_presets.py"
-  }
+  "overrides": [
+    {
+      "predicate": {
+        "blocking": 1
+      },
+      "model": "anime_multiverse:item/shishou_shield_blocking"
+    }
+  ]
 }
