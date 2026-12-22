@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.14.1: Fix the build of 7.14.0 (smoke list order)
+
+- **FIXED:** the Krena self-test prefix `skill.krena` was added after the final `tier` in the smoke list; four source-scan tests require `tier` to stay last. Moved it next to the other skill prefixes. Use 7.14.1 (it holds all of 7.14.0: the Summoner Grimoire fix and Krena's kit).
+- **COST:** none.
+
 ## 7.14.0: Summoner Grimoire fix + Krena's own kit (two hand-over packs imported)
 
 Both packs came from other sessions' unpushed branches (the owner's uploads), based on 7.9.0; merged here on top of 7.13.1. Their own version numbers (7.9.1 and 7.10.0) are folded into this one release.
