@@ -12,6 +12,7 @@ import com.newuniverse.nusmp.shishou.system.SystemState;
 import com.newuniverse.nusmp.shishou.system.SystemStats;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.world.item.Items;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.neoforge.network.PacketDistributor;
@@ -109,6 +110,18 @@ public class ForgeSystemScreen extends SystemScreen {
         g.pose().popPose();
     }
 
+    /** A picture for a skill, by what its name says. */
+    private static net.minecraft.world.item.Item skillIcon(String name) {
+        String n = name.toLowerCase(java.util.Locale.ROOT);
+        String[] keys = {"doppel", "form", "armour", "jump", "space", "spatial", "sword", "blade", "flash", "pierce", "inferno", "fire", "flame", "wind", "earth", "water", "ice", "dark", "heal", "purif", "poison", "lightning", "vibration",
+                "barrier", "shield", "repair", "regener", "eye", "sense", "sensory", "apprais", "conceal", "stealth", "thought", "telekin", "nennou", "zone", "converg", "taker", "eater", "sharing", "storage", "stomach", "index", "sanctuary", "evolution", "haki", "element", "regist", "authority"};
+        net.minecraft.world.item.Item[] items = {Items.ARMOR_STAND, Items.SMITHING_TABLE, Items.IRON_CHESTPLATE, Items.ENDER_PEARL, Items.ENDER_EYE, Items.ENDER_PEARL, Items.IRON_SWORD, Items.IRON_SWORD, Items.GLOWSTONE_DUST, Items.SPECTRAL_ARROW, Items.BLAZE_POWDER, Items.FIRE_CHARGE, Items.COAL,
+                Items.FEATHER, Items.DIRT, Items.WATER_BUCKET, Items.SNOWBALL, Items.INK_SAC, Items.GLISTERING_MELON_SLICE, Items.MILK_BUCKET, Items.SPIDER_EYE, Items.LIGHTNING_ROD, Items.NOTE_BLOCK,
+                Items.SHIELD, Items.SHIELD, Items.ANVIL, Items.GOLDEN_APPLE, Items.SPYGLASS, Items.COMPASS, Items.COMPASS, Items.WRITABLE_BOOK, Items.PHANTOM_MEMBRANE, Items.PHANTOM_MEMBRANE, Items.BOOK, Items.LEAD, Items.LEAD, Items.CLOCK, Items.MAGMA_CREAM, Items.FISHING_ROD, Items.BONE, Items.EMERALD, Items.CHEST, Items.CHEST, Items.BOOKSHELF, Items.BEACON, Items.EXPERIENCE_BOTTLE, Items.DRAGON_BREATH, Items.AMETHYST_SHARD, Items.NAME_TAG, Items.GOLD_INGOT};
+        for (int i = 0; i < keys.length; i++) if (n.contains(keys[i])) return items[i];
+        return Items.NETHER_STAR;
+    }
+
     private static String shortName(String n) {
         return switch (n) {
             case "Form Transformation" -> "Form";
@@ -203,7 +216,9 @@ public class ForgeSystemScreen extends SystemScreen {
         centred(g, page == PAGE_STATUS && v.stage() >= SystemState.STAGE_LADY ? "THE SYSTEM LADY" : label(page).toUpperCase(java.util.Locale.ROOT) + (page == PAGE_EVOLVE ? "   " + v.points() + " points" : ""), 385, 57, GOLD, 330);
         tabs(g, mx, my);
         notice(g);
+        if (picking) picker(g, mx, my);                                                     // inside the window's own transform, like every page
         g.pose().popPose();
+        if (picking) return;
         if (hoverTree >= 0 || hoverNode >= 0 || hoverCast >= 0 || (page == PAGE_SKILLS && hoverSkill >= 0)) tooltip(g, rawX, rawY);
     }
 
@@ -269,10 +284,9 @@ public class ForgeSystemScreen extends SystemScreen {
             if (hot) { hoverNode = i; tip[0] = n.english; tip[1] = n.blurb; tip[2] = own ? "owned" : n.cost + " Evolution points" + (can(n) ? "  (click to buy)" : ""); }
             if (own) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0x1E8CA8, 0.55f));
             else if (can(n)) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0xEFE589, hot ? 0.28f : 0.14f));
-            String tg = tag(n);
-            g.drawString(font, tg, sx(px + 29.5) - font.width(tg) / 2, sy(py) + 7, own ? 0xFFA8F0D0 : WHITE, false);
-            String c = own ? "ok" : String.valueOf(n.cost);
-            g.drawString(font, c, sx(px + 29.5) - font.width(c) / 2, sy(py) + 18, own ? CYAN : can(n) ? GOLD : GREY, false);
+            icon(g, new net.minecraft.world.item.ItemStack(skillIcon(n.english)), px + 29.5, py + 17, 24);
+            small(g, shortName(n.english), px + 29.5, py + 36, own ? 0xFFA8F0D0 : WHITE, 0.8f, 55);
+            small(g, own ? "ok" : String.valueOf(n.cost), px + 29.5, py + 49, own ? CYAN : can(n) ? GOLD : GREY, 0.8f, 55);
         }
         detail(g, sword ? "Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
     }
@@ -299,14 +313,14 @@ public class ForgeSystemScreen extends SystemScreen {
             g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(rgb, open ? 0.30f : buy ? (hot ? 0.28f : 0.14f) : 0.06f));
             g.renderOutline(sx(px + 4), sy(py + 4), sx(px + 55) - sx(px + 4), sy(py + 55) - sy(py + 4), argb(rgb, open ? 0.85f : hot ? 0.8f : 0.35f));
             if (use && hot) g.renderOutline(sx(px + 2), sy(py + 2), sx(px + 57) - sx(px + 2), sy(py + 57) - sy(py + 2), argb(0xFFFFFF, 0.7f));
-            String tg = e.tag();
-            g.drawString(font, tg, sx(px + 29.5) - font.width(tg) / 2, sy(py) + 6, open ? WHITE : GREY, false);
+            icon(g, new net.minecraft.world.item.ItemStack(skillIcon(e.name())), px + 29.5, py + 17, 24);
+            small(g, shortName(e.name().replace("Open ", "")), px + 29.5, py + 36, open ? WHITE : GREY, 0.8f, 55);
             String st = switch (e.kind()) {
                 case NODE, MODE_NODE -> open ? "ok" : String.valueOf(SystemRules.Node.byOrdinal(e.ref()).cost);
                 case CAST -> open ? "USE" : "lock";
                 case SWORD -> open ? "ok" : "lock";
             };
-            g.drawString(font, st, sx(px + 29.5) - font.width(st) / 2, sy(py) + 17, open ? (use ? GOLD : CYAN) : buy ? GOLD : GREY, false);
+            small(g, st, px + 29.5, py + 49, open ? (use ? GOLD : CYAN) : buy ? GOLD : GREY, 0.8f, 55);
         }
         int max = SystemSkillCatalogue.maxScroll(all.size());
         if (max > 0) {                                                                    // a small marker of the scroll: rows shown of the rows there are
@@ -334,7 +348,7 @@ public class ForgeSystemScreen extends SystemScreen {
             case CAST -> {
                 SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(e.ref());
                 tip[2] = sec + (open ? "  -  click to use" : "  -  needs " + c.node.english);
-                tip[1] = c.cost + " Authority, rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? ", range " + (int) c.range : "");
+                tip[1] = c.cost + " Authority (" + v.authority() / c.cost + " casts left), rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? ", range " + (int) c.range : "");
             }
             case SWORD -> {
                 com.newuniverse.nusmp.shishou.ShishouSkill k = com.newuniverse.nusmp.shishou.ShishouSkill.byBit(e.ref());
@@ -352,7 +366,10 @@ public class ForgeSystemScreen extends SystemScreen {
         boolean open = SystemSkillCatalogue.open(e, v.owned(), v.level(), v.learned());
         switch (e.kind()) {
             case NODE, MODE_NODE -> { if (!open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, e.ref())); return !open; }
-            case CAST -> { if (open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CAST, e.ref())); return open; }
+            case CAST -> {
+                if (open && e.ref() == SystemCastRules.Cast.FORM_CHANGE.ordinal()) { picking = true; return true; }
+                if (open) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_CAST, e.ref()));
+                return open; }
             default -> { return false; }
         }
     }
@@ -433,6 +450,46 @@ public class ForgeSystemScreen extends SystemScreen {
         if (nf < 0) return false;
         PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_BUY, l.form(nf).ordinal()));       // the server checks the prerequisite and the points and says why when it refuses
         return true;
+    }
+
+    // ---------------------------------------------------------------- the form picker (owner: no more pressing through seven forms)
+    private boolean picking;
+
+    private void picker(GuiGraphics g, int mx, int my) {
+        g.pose().pushPose();
+        g.pose().translate(0, 0, 300);
+        panel(g, 110, 190, 660, 330);
+        centred(g, "CHOOSE A FORM   (click outside to close)", 385, 208, GOLD, 520);
+        com.newuniverse.nusmp.shishou.ShishouForms[] f = com.newuniverse.nusmp.shishou.ShishouForms.values();
+        for (int i = 0; i < f.length; i++) {
+            double px = 124 + i * 75.5, py = 228;
+            boolean hot = mx >= sx(px) && mx < sx(px + 70) && my >= sy(py) && my < sy(py + 88);
+            g.fill(sx(px), sy(py), sx(px + 70), sy(py + 88), argb(0x2E8CAC, hot ? 0.55f : 0.2f));
+            g.renderOutline(sx(px), sy(py), sx(px + 70) - sx(px), sy(py + 88) - sy(py), argb(hot ? 0xFFFFFF : 0x78DCF5, 0.9f));
+            net.minecraft.world.item.ItemStack st = f[i] == com.newuniverse.nusmp.shishou.ShishouForms.ARMOUR ? new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.IRON_CHESTPLATE)
+                    : new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.itemFor(f[i]));
+            icon(g, st, px + 35, py + 34, 34);
+            centred(g, f[i] == com.newuniverse.nusmp.shishou.ShishouForms.LONGSWORD ? "Base" : f[i].english, px + 35, py + 72, WHITE, 66);
+        }
+        g.pose().popPose();
+    }
+
+    private boolean pickerClick(double mx, double my) {
+        com.newuniverse.nusmp.shishou.ShishouForms[] f = com.newuniverse.nusmp.shishou.ShishouForms.values();
+        for (int i = 0; i < f.length; i++)
+            if (mx >= sx(124 + i * 75.5) && mx < sx(194 + i * 75.5) && my >= sy(228) && my < sy(316)) PacketDistributor.sendToServer(new SystemNet.Req(SystemNet.KIND_FORM, i));
+        picking = false;
+        return true;
+    }
+
+    /** An item icon centred on a panel point, {@code size} panel units wide. */
+    private void icon(GuiGraphics g, net.minecraft.world.item.ItemStack st, double cx, double cy, double size) {
+        float es = (float) (sw(size) / 16.0);
+        g.pose().pushPose();
+        g.pose().translate(sx(cx), sy(cy), 0);
+        g.pose().scale(es, es, 1f);
+        g.renderItem(st, -8, -8);
+        g.pose().popPose();
     }
 
     // ---------------------------------------------------------------- the Library as a bookshelf (lane shinso-ui)
@@ -714,7 +771,7 @@ public class ForgeSystemScreen extends SystemScreen {
             if (!isSw) {
                 SystemCastRules.Cast c = cs[e];
                 own = owns(c.node);
-                name = c.english; cost = c.cost + " Authority";
+                name = c.english; cost = c.cost + " Authority  (" + v.authority() / c.cost + " casts)";
                 d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "") : "Locked  -  needs " + c.node.english;
                 on = own && !SystemCastRules.autoOff(v.castOff(), e);
                 help = own ? "Switch: may she use this on her own when she takes control? You can still cast it yourself." : "Locked: needs " + c.node.english;
@@ -844,6 +901,7 @@ public class ForgeSystemScreen extends SystemScreen {
     public boolean mouseClicked(double mx, double my, int button) {
         if (booting) { booting = false; bootShown = true; return true; }
         mx = fx(mx, width) - shiftX; my = fx(my, height) - shiftY;
+        if (picking) return pickerClick(mx, my);
         int[] tp = tabPages();
         int n = tp.length, w = DW / n, ty = y0 + DH + 2;
         if (my >= ty && my < ty + 16 && mx >= x0 && mx < x0 + DW) { int i = (int) ((mx - x0) / w); if (i >= 0 && i < n) { go(tp[i]); return true; } }

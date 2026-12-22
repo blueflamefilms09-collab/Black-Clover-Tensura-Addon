@@ -336,9 +336,20 @@ final class SystemCast {
     }
 
     /** Form Transformation: each press changes Shishou into the next form for 30 seconds: Katana (strength), Rapier (speed and haste), Spear (resistance and jump). Effects only, they end by themselves. */
+    private static final Map<UUID, com.newuniverse.nusmp.shishou.ShishouForms> WANT = new HashMap<>();
+
+    /** Form Transformation to a chosen form: the same node, rest and Authority as the cast. */
+    static void chooseForm(ServerPlayer p, int ordinal) {
+        com.newuniverse.nusmp.shishou.ShishouForms f = com.newuniverse.nusmp.shishou.ShishouForms.byOrdinal(ordinal);
+        if (f.ordinal() != ordinal) return;
+        WANT.put(p.getUUID(), f);
+        try { run(p, SystemCastRules.Cast.FORM_CHANGE.ordinal()); } finally { WANT.remove(p.getUUID()); }
+    }
+
     private static boolean form(ServerPlayer p, ServerLevel sl) {
         if (com.newuniverse.nusmp.shishou.ShishouConfig.realForms()) {                                       // shinso rework: a real form change (model, damage, speed, reach)
-            if (com.newuniverse.nusmp.shishou.ShishouFormService.cycle(p) != null) return true;
+            com.newuniverse.nusmp.shishou.ShishouForms want = WANT.get(p.getUUID());
+            if (want != null ? com.newuniverse.nusmp.shishou.ShishouFormService.set(p, want) : com.newuniverse.nusmp.shishou.ShishouFormService.cycle(p) != null) return true;
             say(p, "《Hold Shishou to change his form.》", ChatFormatting.GRAY);
             return false;
         }

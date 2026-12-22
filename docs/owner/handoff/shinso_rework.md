@@ -169,3 +169,6 @@ shishou_katana / spear / daggers / greatsword / shield are items (same component
 
 ## Sword engravings unlock by level (2026-12-22)
 Severance from level 1, magic interference 10, barrier piercing 20, magicule absorption 30, energy steal 40. Swords already engraved keep what they have. REPLACED: all five at once.
+
+## Four fixes the owner asked for (2026-12-22)
+Skill grids show an icon and short name (REPLACED three-letter codes); Form Transformation opens a picker in the System screen (the skill key still cycles); casts left shown per skill; skills costing 10,000+ start switched off for the System Lady, once also for existing worlds. Cost: one small packet per pick.

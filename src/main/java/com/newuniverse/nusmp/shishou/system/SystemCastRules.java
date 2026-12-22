@@ -50,6 +50,15 @@ public final class SystemCastRules {
 
     public static double masteryRest(int mastery) { return 1.0 - 0.8 * Math.max(0, Math.min(MASTERY_MAX, mastery)) / MASTERY_MAX; }
 
+    /** Owner: what costs this much or more, she does not use on her own until you switch it on. */
+    public static final long EXPENSIVE = 10_000L;
+
+    public static long defaultOff() {
+        long m = 0L;
+        for (Cast c : Cast.values()) if (c.cost >= EXPENSIVE) m |= 1L << c.ordinal();
+        return m;
+    }
+
     /** May this cast be used: the node is owned and the wielder is the System Lady or Potential Release is running. */
     public static boolean unlocked(boolean ownsNode, int stage, boolean released) { return unlocked(true, ownsNode, stage, released); }
 
