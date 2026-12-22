@@ -166,3 +166,6 @@ The four floating blades are the real Shinso item model (client only). Worst cas
 
 ## Forms as their own items (2026-12-22, owner testing)
 shishou_katana / spear / daggers / greatsword / shield are items (same components, record, soulbound rules); name says the form; shield goes to the off hand and blocks; right click per form (katana dash-cut, spear lunge, dagger blink, greatsword slam, armour bulwark; longsword keeps picked modes); thrown sword returns in the same form; per-cast and per-form mastery (rest 100% -> 20% over 100 uses; admin: /multiverse shishou system mastery <n>); thrown sword also targets training dummies and Tensura creatures you hit; reach = setting + kills/5, max 48. Cost per right click: 1 box query, <=10 hits, 1 effect packet. NOT seen in game. NOT done: hand placement / hilt gaps.
+
+## Sword engravings unlock by level (2026-12-22)
+Severance from level 1, magic interference 10, barrier piercing 20, magicule absorption 30, energy steal 40. Swords already engraved keep what they have. REPLACED: all five at once.
