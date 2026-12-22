@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.11.0: Grimoire and landmark advancements
+
+- **NEW (owner request):** 17 advancements, each with an in-character quote. **Synchronized** (Black Clover tab, one per grimoire magic: you receive a grimoire of it): Yuno (Wind), Yuno (Star), Asta (Anti-Magic), Noelle (Water), Gauche (Mirror), Julius (Time), Yami (Dark), Nacht (Shadow), Luck (Lightning), Charlotte (Briar), Mimosa (Plant). **Falna of** Hestia, Freya, Hephaestus and Loki (Elf and DanMachi tab, when you get that god's Unique skill). **Unique** (Skills tab: your first Unique skill, any of 25) and **Ultimate** (your first Ultimate skill, any of 37). Made by `tools/quests/add_landmarks.py` (idempotent, writes only its own files; the full advancement generator was not run).
+- **NEW:** `LandmarkAdvancementsTest` (every criterion names a real registered skill or magic, every text exists).
+- **KEPT:** every advancement and learn_* file; the party skills get none of their own on purpose (the owner asked for meaningful ones, not one per skill).
+- **COST:** none (data only; they use the existing "skill acquired" event, one check per first acquisition).
+- **NOT DONE / caveats:** a player who already holds a skill or grimoire does not get its advancement again (the event fires only the first time a skill is ever acquired); the character per magic comes from my own knowledge of the series, not looked up on a wiki (only 11 of the many magics are mapped; tell me any that are wrong or missing); the Unique / Ultimate lists were assembled by hand from the registry and the evolution table; not seen in a game.
+
 ## 7.10.0: The advancement screen has 9 tabs instead of 22
 
 - **CHANGED (owner request):** only parent links and four tab titles changed, so no advancement was renamed, moved or removed and nobody loses progress. 22 tabs became 9: **Multiverse of Anime** (start, world, squads), **Black Clover** (the arcs, Magic, Spells, Character Pages and both "Faces of the Arcs"), **Skills** (Skills and Skills II to IV), **Souls** (all five soul tabs), **Unlimited Gacha** (both Gacha tabs), **Bosses and Trials**, **Dungeons**, **Relics and Weapons**, **Elf and DanMachi Sagas**. The old tab roots still exist as ordinary entries inside the new tabs (they are granted by themselves, so everything under them still shows).

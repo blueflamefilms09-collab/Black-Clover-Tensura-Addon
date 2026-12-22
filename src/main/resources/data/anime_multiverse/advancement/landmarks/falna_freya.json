@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/sagas_more",
+  "display": {
+    "icon": {
+      "id": "minecraft:lapis_lazuli"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_freya.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.landmarks.falna_freya.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "freya": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "freya"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "freya"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}
