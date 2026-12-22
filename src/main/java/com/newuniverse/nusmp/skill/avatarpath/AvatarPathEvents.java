@@ -52,6 +52,7 @@ final class AvatarPathEvents {
         if (e.isCanceled()) return;
         Ref r = ref(e.getEntity());
         if (r == null || !r.current()) return;
+        AvatarPathService.syncGear((CloneEntity) e.getEntity());   // so that all of it drops
         r.avatar.out = false;
         r.avatar.generation++;
         r.avatar.lostUntil = AvatarRecords.lostUntil(System.currentTimeMillis(), AvatarPathConfig.fastTest());

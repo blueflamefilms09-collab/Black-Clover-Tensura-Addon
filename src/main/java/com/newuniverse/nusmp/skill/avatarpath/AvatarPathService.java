@@ -130,7 +130,18 @@ public final class AvatarPathService {
         c.getPersistentData().put(TAG, t);
     }
 
+    /**
+     * Tensura saves a humanoid's gear from its inventory container and, on load, overwrites the equipment slots from it. Gear set straight into a slot would be lost, so it is
+     * copied into the container. All slots are read first: every write to the container pushes the whole container back into the slots.
+     */
+    static void syncGear(CloneEntity c) {
+        var worn = new java.util.EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
+        for (EquipmentSlot slot : c.getAvailableSlots()) worn.put(slot, c.getItemBySlot(slot));
+        worn.forEach((slot, stack) -> c.inventory.setItem(c.getSlotId(slot), stack));
+    }
+
     static void snapshot(CloneEntity c, AvatarRoster.Individual i) {
+        syncGear(c);
         i.body = c.saveWithoutId(new CompoundTag());
         i.entity = c.getUUID();
         i.dimension = c.level().dimension().location().toString();

@@ -29,6 +29,7 @@ Slice 1 places: 1, up to 3 at full mastery (the ladder adds the rest in slice 4)
 `AvatarRulesTest` (the pack's), `AvatarRecordsTest`; smoke `avatarpath.skill/store/body`.
 
 ### CAVEATS
+- The first CI run showed gear lost on store (Tensura loads equipment from its inventory container); fixed in the next push.
 - Nothing was played in a game.
 - Avatars use Tensura's own clone AI (follow/stay by right-click) until Orders (slice 2). Claims, PvP, teams and friendly fire are slice 8.
 - Before the Carry step exists (slice 4), Dismiss keeps everything the avatar holds.

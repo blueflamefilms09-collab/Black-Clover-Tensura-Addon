@@ -53,10 +53,14 @@ final class AvatarPathSelfTests {
         a.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
         a.setHealth(a.getMaxHealth() - 3);
         a.getPersistentData().putString(AvatarPathService.TAG, "stamp");
-        CompoundTag saved = a.saveWithoutId(new CompoundTag());
+        a.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
+        AvatarRoster.Individual record = new AvatarRoster.Individual();
+        AvatarPathService.snapshot(a, record);
+        CompoundTag saved = record.body.copy();
         CloneEntity b = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
         b.load(saved);
-        if (!b.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.IRON_SWORD)) return Result.fail("the body lost its gear");
+        if (!b.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.IRON_SWORD)) return Result.fail("the body lost its held item");
+        if (!b.getItemBySlot(EquipmentSlot.CHEST).is(Items.LEATHER_CHESTPLATE)) return Result.fail("the body lost its worn armour");
         if (Math.abs(b.getHealth() - a.getHealth()) > 0.01) return Result.fail("the body healed in storage: " + b.getHealth() + " vs " + a.getHealth());
         if (!"stamp".equals(b.getPersistentData().getString(AvatarPathService.TAG))) return Result.fail("the body lost its stamp");
         return Result.ok("gear, wounds and stamp kept");
