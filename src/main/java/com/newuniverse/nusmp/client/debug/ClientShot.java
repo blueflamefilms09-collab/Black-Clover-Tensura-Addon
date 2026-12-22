@@ -58,6 +58,14 @@ public final class ClientShot {
     private static int ticks, stage, wait, joinedTicks;
     private static boolean created;
     private static int undeadI, fxI;
+    private static int holdI;
+    private static final com.newuniverse.nusmp.shishou.ShishouForms[] HOLD = {com.newuniverse.nusmp.shishou.ShishouForms.LONGSWORD, com.newuniverse.nusmp.shishou.ShishouForms.KATANA, com.newuniverse.nusmp.shishou.ShishouForms.SPEAR,
+            com.newuniverse.nusmp.shishou.ShishouForms.DAGGERS, com.newuniverse.nusmp.shishou.ShishouForms.GREATSWORD, com.newuniverse.nusmp.shishou.ShishouForms.SHIELD};
+
+    private static void holdForm(Minecraft mc) {
+        mc.player.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.itemFor(HOLD[holdI])));
+    }
+
     private static final String[] SHINSO_FX = {"inferno_burst", "convergence", "quick_zone", "heavenly_eye", "slow_shield", "finishing_flash", "dimension_sword", "skill_taker", "parallel_thought", "high_speed_thought"};
     private static volatile String summonResult = "";
 
@@ -376,7 +384,16 @@ public final class ClientShot {
             }
             case 82 -> { shot(mc, "system_shinso_fx_dimension_sword_flying"); fxI++; stage = 43; wait = 45; }
             case 44 -> { shot(mc, "system_shinso_fx_" + SHINSO_FX[fxI]); if ("dimension_sword".equals(SHINSO_FX[fxI])) { stage = 81; wait = 1; } else { fxI++; stage = 43; wait = 45; } }
-            case 45 -> { shot(mc, "system_shinso_takeover"); stage = 9; wait = 10; }
+            case 45 -> { shot(mc, "system_shinso_takeover"); holdI = 0; stage = 83; wait = 10; }
+            case 83 -> {                                                                                         // each weapon form in the hand: close up from the front, then first person (stages 83-86)
+                mc.options.hideGui = true;
+                mc.options.fov().set(30);
+                mc.player.connection.sendCommand("kill @e[type=!player]");
+                mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
+                holdForm(mc); stage = 84; wait = 25;
+            }
+            case 84 -> { shot(mc, "system_hold_" + HOLD[holdI].id); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.fov().set(70); stage = 85; wait = 20; }
+            case 85 -> { shot(mc, "system_hold_" + HOLD[holdI].id + "_fp"); holdI++; if (holdI < HOLD.length) { stage = 83; wait = 5; } else { mc.options.hideGui = false; stage = 9; wait = 10; } }
             default -> {
                 say("done");
                 mc.stop();

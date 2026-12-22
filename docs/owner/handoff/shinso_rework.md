@@ -175,3 +175,6 @@ Skill grids show an icon and short name (REPLACED three-letter codes); Form Tran
 
 Per-weapon damage: share of base x level growth: greatsword 135%/1.5, spear 100%/1.2, base 100%/1.0, katana 90%/0.9, armour 80%/0.7, daggers 55%/0.6, shield 50%/0.4.
 Guardian Armour (2026-12-22): REPLACED the 20,000 Authority cast with a passive of the armour form (Resistance II and Fire Resistance while held); the cast id stays registered but hidden.
+
+## Placement (2026-12-22)
+Form meshes had no models/item/shishou_form_*.json, so the grip finder read no display transforms: added (copies of the item models). Skill grid names use two lines. Screenshot scene stages 83-85 shoot each form in hand.
