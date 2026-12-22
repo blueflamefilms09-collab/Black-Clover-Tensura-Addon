@@ -160,3 +160,6 @@ Before pictures: `docs/previews/ingame/system_shinso_fx_*.jpg` of sha 51a9ea43; 
 - **Cause found with the in-game log:** `[clientshot] flash fx at 150.5 -59 162.5 dir 0 0 1 camera 150.5 -58.4 146.5` - the effect packet was sent AFTER the dash, so the cut started at the landing spot, 12 blocks ahead, and ran straight away from a camera standing behind: seen end-on it is a thin vertical sliver. Not a drawing bug.
 - **Fix:** `SystemCast.exec` now remembers where the wielder stood and where he looked BEFORE the cast runs and sends the effect from there (all casts; for Dimension Jump the slit now opens where he left). No damage, cost, rest or balance number changed.
 - The screenshot scene waits 9 ticks after the view turn (the command had not applied before the picture).
+
+## Dimension Sword blades (2026-12-21)
+The four floating blades are the real Shinso item model (client only). Worst case: 3 casts drawn per frame x 4 models (about 5k quads each model: up to 60k quads), within 24 blocks, about 2.2 s per cast (flight slowed at the owner's ask: 8 blocks over about 1.5 s; damage still lands at once). The flight itself has not been seen.

@@ -22,7 +22,7 @@ public final class SystemFxRules {
         put(SystemCastRules.Cast.INFERNO_BURST, Shape.RING_BURST, 0xFFC93C, 0xFF6A1F, 26, 7f);
         put(SystemCastRules.Cast.CONVERGENCE, Shape.CONVERGE, 0xFFF4C2, 0xFFD36B, 22, 9f);
         put(SystemCastRules.Cast.DIMENSION_JUMP, Shape.SLIT, 0x9FE8FF, 0x4F7BFF, 18, 2.2f);
-        put(SystemCastRules.Cast.DIMENSION_SWORD, Shape.BLADE, 0xFFFFFF, 0x8FD8FF, 26, 16f);
+        put(SystemCastRules.Cast.DIMENSION_SWORD, Shape.BLADE, 0xFFFFFF, 0x8FD8FF, 44, 16f);
         put(SystemCastRules.Cast.CORE_PIERCE, Shape.LANCE, 0xFFFFFF, 0xFFE9A8, 12, 24f);
         put(SystemCastRules.Cast.GUARDIAN_ARMOUR, Shape.SHELL, 0xFFD700, 0xFFF4C2, 40, 1.6f);
         put(SystemCastRules.Cast.QUICK_ZONE, Shape.RIPPLE, 0x9FB3C8, 0xDDE8F5, 40, 12f);
