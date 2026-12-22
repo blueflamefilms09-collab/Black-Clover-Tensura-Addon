@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.11.1: Fix the build of 7.10.0 / 7.11.0 (tab height test)
+
+- **FIXED:** `AdvancementLayoutTest` still limited a tab to 32 rows, which the 9 merged tabs go over on purpose (Black Clover 127, Souls 116, Skills 87, Gacha 62). The limit is now 130 rows. 7.10.0 and 7.11.0 did not build because of this, so **use 7.11.1**; it contains everything of both.
+- **KEPT:** everything else. **COST:** none. **NOT DONE:** the merged tabs are tall and you scroll; if that is too much I can split Souls or Black Clover again.
+
 ## 7.11.0: Grimoire and landmark advancements
 
 - **NEW (owner request):** 17 advancements, each with an in-character quote. **Synchronized** (Black Clover tab, one per grimoire magic: you receive a grimoire of it): Yuno (Wind), Yuno (Star), Asta (Anti-Magic), Noelle (Water), Gauche (Mirror), Julius (Time), Yami (Dark), Nacht (Shadow), Luck (Lightning), Charlotte (Briar), Mimosa (Plant). **Falna of** Hestia, Freya, Hephaestus and Loki (Elf and DanMachi tab, when you get that god's Unique skill). **Unique** (Skills tab: your first Unique skill, any of 25) and **Ultimate** (your first Ultimate skill, any of 37). Made by `tools/quests/add_landmarks.py` (idempotent, writes only its own files; the full advancement generator was not run).
