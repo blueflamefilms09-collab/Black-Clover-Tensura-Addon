@@ -16,7 +16,7 @@ Words: **S** = special move, **A** = awakened move. *(guess)* marks my own guess
 | **Miren, the Cardless** (rival NPC) | own idea (file 4) | - | `MirenTrials` (3 trials, duel, skins), `MirenEntity` | exists (`MirenRenderer`); person, owner preview per rule 18/25 *(check if given)* | none | n/a | n/a | *(check)* | `/multiverse miren spawn\|skip\|reset\|duel\|...` | partly |
 | **Hell Mode, magic, names, fusions** (file 9) | - | - | `SummonerHell`, `summon/hell/*`, 8 named fusions in `GrimoireView.NAMED` | book in hand (`BookNet`) | none | n/a | fusion cards in the catalogue | `summoner_verdict` *(guess: may be Hell Mode)* | Hell level via settings *(check)* | partly (slice 5 checks it) |
 | **Passives 1-14** (file 4) | Unique 1-5, Ultimate 6-14 | - *(pack's own design)* | all 14 defined in `SummonerPassiveRules`, switches on the Power page | Power page | none | n/a | n/a | none of their own | Power page switches; mastery via `/skilltest` | partly: defined; effects not checked one by one (slice 4) |
-| **Party skills** (file 6) | Extra / Unique / Ultimate | Allen's party, chapters 130-691 | 30 skills already in `PartyTable` (Krena, Dogora, Cecile, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia) with icons | n/a | none | yes (30 icons, second pass; old in `classic/party_v1`) | n/a | `summoner_party`, `summoner_party_unique`, `summoner_party_emperor` | `/skilltest` | partly: in the code, the owner's note says "not built", so slice 6 must check each one, Krena first |
+| **Party skills** (file 6) | Extra / Unique / Ultimate | Allen's party, chapters 130-691 | 30 skills already in `PartyTable` (Krena, Dogora, Cecile, Keel, Sophie, Formar, Merle, Luke, Rosalina, Igunomas, Shia) with icons | n/a | none | yes (30 icons, second pass; old in `classic/party_v1`) | n/a | `summoner_party`, `summoner_party_unique`, `summoner_party_emperor` | `/skilltest` | **own session** (party-skills session; files `PartyHeroSkill`, `PartyTable`, `tools/party/`, `summoner_pack/party/` are not touched here) |
 
 ## Followers (103 cards: 80 story, 15 own, 8 fusions)
 
@@ -133,4 +133,4 @@ Every card already has a creature (`SummonSpecies`, 103) and a move row (91 in `
 
 - Followers: 103. Models that are still script-made boxes (slice 3, pictures first): **48**. Card portraits missing: 0.
 - Sounds: 0 of 103 creatures have their own sounds (slice 2: reuse and pitch vanilla and Tensura sounds first, 5 events each; worst case 103 x 5 events, about 0 MB if only reused).
-- Slices: 1 done (7.9.1). Next: 2 sounds, 3 models (stop and show pictures), 4 passives and file-4 followers, 5 Hell Mode and fusions, 6 party skills (Krena first).
+- Slices: 1 done (7.9.1). Next: 2 sounds, 3 models (stop and show pictures), 4 passives and file-4 followers, 5 Hell Mode and fusions, 6 party skills: **own session**. Hell Mode (slice 5) stays here; `HellRules` / `HellMode` public methods stay as they are, the whole-mod ladder session builds on them.
