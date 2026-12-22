@@ -93,6 +93,24 @@ public final class SummonerEcho {
         if (id != null && (id.contains("craz") || id.contains("insan") || id.contains("madness"))) e.setCanceled(true);
     }
 
+    /**
+     * 7.5.4 logs still showed "crazed to death": that kill never passes the damage event above (Tensura ends the creature directly), so it is stopped at the death itself.
+     * Only attacker-less deaths; /kill and the void still work. One check per follower death.
+     */
+    public static void onFollowerDeath(net.neoforged.neoforge.event.entity.living.LivingDeathEvent e) {
+        if (!(e.getEntity() instanceof com.newuniverse.nusmp.skill.summon.SummonBeast b) || b.level().isClientSide) return;
+        var src = e.getSource();
+        String id = src.getMsgId();
+        if (src.getEntity() != null || src.getDirectEntity() != null || "genericKill".equals(id) || "outOfWorld".equals(id)) return;
+        e.setCanceled(true);
+        b.setHealth(b.getMaxHealth());
+        var soul = b.getAttribute(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_SPIRITUAL_HEALTH);
+        var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(b);
+        if (soul != null && ex != null) { ex.setSpiritualHealth(soul.getValue()); ex.markDirty(); }
+        for (var fx : java.util.List.copyOf(b.getActiveEffects())) if (fx.getEffect().value().getCategory() == net.minecraft.world.effect.MobEffectCategory.HARMFUL) b.removeEffect(fx.getEffect());
+        org.slf4j.LoggerFactory.getLogger("nusmp").debug("follower saved from attacker-less death: {}", id);
+    }
+
     // ---------------------------------------------------------------- the card in hand
     /** Right-click with a Blank Card. Returns true when the card was used up. */
     public static boolean use(ServerPlayer p) {

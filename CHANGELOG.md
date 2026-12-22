@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.6.1: followers no longer die "crazed to death"
+
+- **FIXED (Summoner lane 55a1d4970):** attacker-less follower deaths (the "crazed to death" in the owner's 7.5.4 log) are now cancelled at LivingDeathEvent; `/kill` and the void still kill. The old damage guard missed this path.
+- **COST:** one event check on a death, no per-tick work, no packets.
+- **NOT DONE / caveats:** Tensura's actual cause is not confirmed; not tried in a game.
+
 ## 7.6.0: Nameless dungeon traps, safe circles, floor 1 waves
 
 - **NEW (Nameless lane f9d8cf54b):** dungeon traps (falling floor, poison mist, chain bridge, teleport trap) that fire only on saved tiles; safe circles; a floor 1 three-wave monster room; admin command `dungeon trap safe|waves`. Also since the last merge: Jean's staff version C skull, island arena redo (arena build version 2), furnace core hint and glow, a 300 s safety timer.

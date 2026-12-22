@@ -210,3 +210,6 @@ CAVEAT: not played; the thresholds (10 / 20 / 35 / 60 %) are my choice, tell me 
 
 ## Create button grey (owner report)
 The Make buttons are grey when the server's offer is not ok: no free place in the book, not enough magicules for the price, or not enough crystals of that rank (E and up). The book now writes the reason in red under the buttons (with magicules / price), so the cause is visible. Not tried in game; cost: one text line per frame.
+
+## Followers dying "crazed to death" (7.5.4 log)
+The damage-event guard did not stop it, so the kill skips that event. Followers now cancel any attacker-less death (not /kill or the void), with health, spiritual health and harmful effects reset. Cause inside Tensura not confirmed; not tried in game. Cost: one check per follower death.
