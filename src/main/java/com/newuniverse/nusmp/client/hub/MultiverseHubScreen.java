@@ -657,7 +657,8 @@ public final class MultiverseHubScreen extends Screen {
         }
         Rect line = HubLayout.line();
         HubText.Fit t = over >= 0 ? (locked[over] ? lockHint[over] : desc[over]) : onBack ? backHint : keys;
-        g.drawCenteredString(font, t.shown(), line.x() + line.w() / 2, line.y(), UiMath.withAlpha(grim ? GrimoireSkin.DIM : over >= 0 || onBack ? UiTheme.TEXT : DIM, openA));
+        if (grim) g.drawString(font, t.shown(), line.x() + (line.w() - font.width(t.shown())) / 2, line.y(), UiMath.withAlpha(GrimoireSkin.DIM, openA), false);      // no shadow on parchment
+        else g.drawCenteredString(font, t.shown(), line.x() + line.w() / 2, line.y(), UiMath.withAlpha(over >= 0 || onBack ? UiTheme.TEXT : DIM, openA));
         return tip;
     }
 }
