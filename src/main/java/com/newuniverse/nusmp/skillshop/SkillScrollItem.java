@@ -80,11 +80,16 @@ public final class SkillScrollItem extends Item {
         List<String> all = all(), out = new ArrayList<>();
         Set<String> has = owned(p);
         for (String id : pool().forSale(all)) {
-            if (!pool().mayBuy(id, all, has)) continue;
+            if (!pool().mayBuy(id, all, has) || !meets(p, id)) continue;
             ManasSkill s = SkillAPI.getSkillRegistry().get(ResourceLocation.fromNamespaceAndPath(MOD, id));
             if (s != null && kindOf(s) == kind) out.add(id);
         }
         return out;
+    }
+
+    /** A skill with its own requirement is only rolled for, and learned by, a player who meets it. */
+    private static boolean meets(ServerPlayer p, String id) {
+        return !id.equals("creator_of_avatars") || com.newuniverse.nusmp.skill.avatarpath.AvatarPathConfig.enabled() && com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.eligible(p);
     }
 
     /** Fills a bought scroll with a skill (random among the candidates). False = nothing to sell this player: the purchase is refused and nothing is charged. */
@@ -103,7 +108,7 @@ public final class SkillScrollItem extends Item {
         String id = stack.get(SkillItems.BOOK_ID.get());
         if (id == null) { sp.displayClientMessage(Component.literal("This scroll is blank.").withStyle(ChatFormatting.GRAY), true); return InteractionResultHolder.fail(stack); }
         ManasSkill skill = SkillAPI.getSkillRegistry().get(ResourceLocation.fromNamespaceAndPath(MOD, id));
-        if (skill == null || !pool().mayBuy(id, all(), owned(sp))) { sp.displayClientMessage(Component.literal("You cannot learn this skill (you have it, or its last form).").withStyle(ChatFormatting.RED), true); return InteractionResultHolder.fail(stack); }
+        if (skill == null || !pool().mayBuy(id, all(), owned(sp)) || !meets(sp, id)) { sp.displayClientMessage(Component.literal("You cannot learn this skill (you have it or its last form, or you do not meet its requirement).").withStyle(ChatFormatting.RED), true); return InteractionResultHolder.fail(stack); }
         if (!SkillAPI.getSkillsFrom(sp).learnSkill(skill.createDefaultInstance(), Component.translatable("anime_multiverse.skill_scroll.learned").withStyle(ChatFormatting.GOLD))) {
             sp.displayClientMessage(Component.literal("The scroll crumbles in your hand, but nothing was learned: it is kept.").withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.fail(stack);

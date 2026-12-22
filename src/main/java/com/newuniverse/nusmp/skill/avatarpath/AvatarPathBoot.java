@@ -1,0 +1,27 @@
+package com.newuniverse.nusmp.skill.avatarpath;
+
+import net.neoforged.fml.ModContainer;
+import net.neoforged.fml.config.ModConfig;
+import net.neoforged.neoforge.common.NeoForge;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
+import net.neoforged.neoforge.event.entity.player.PlayerEvent;
+
+/** The one entry point of Creator of Avatars: its SERVER config, the body events, the command and the self-tests. */
+public final class AvatarPathBoot {
+    private AvatarPathBoot() {}
+
+    private static boolean done;
+
+    public static synchronized void init(ModContainer container) {
+        if (done) return;
+        done = true;
+        container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "nusmp/nusmp-avatars-server.toml");
+        NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
+        NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AvatarPathEvents::onDeath);
+        NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onStopping);
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.forget(e.getEntity().getUUID()));
+        NeoForge.EVENT_BUS.addListener((RegisterCommandsEvent e) -> e.getDispatcher().register(AvatarPathCommand.node()));
+        AvatarPathSelfTests.register();
+    }
+}

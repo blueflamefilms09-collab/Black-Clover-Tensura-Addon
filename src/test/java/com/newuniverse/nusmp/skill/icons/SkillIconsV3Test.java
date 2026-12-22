@@ -43,7 +43,9 @@ class SkillIconsV3Test {
             // 6.70.0: Mana Sense, the Unlimited Gacha toggle (a copy of the Gacha icon until it gets its own)
             "mana_sense_gacha",
             // Silver Tongue, Mephisto and Client Under Contract (docs/owner/silver_tongue_pack): painted by the owner's pack tools, animated from textures/skill/anim
-            "silver_tongue", "mephisto", "client_under_contract");
+            "silver_tongue", "mephisto", "client_under_contract",
+            // Creator of Avatars (docs/owner/handoff/avatars_path): the owner's pack icon, animated from textures/skill/extra
+            "creator_of_avatars");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();

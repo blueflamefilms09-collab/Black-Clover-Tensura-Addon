@@ -1,0 +1,23 @@
+package com.newuniverse.nusmp.skill.avatarpath;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class AvatarRecordsTest {
+    @Test
+    void namesPlacesAndGenerations() {
+        assertNull(AvatarRecords.cleanName("  \u00a7c \n "));
+        assertEquals("Ash", AvatarRecords.cleanName("\u00a7cAsh"));
+        assertEquals(AvatarRecords.NAME_MAX, AvatarRecords.cleanName("x".repeat(80)).length());
+        assertEquals(1, AvatarRecords.places(0, 0, false));
+        assertEquals(3, AvatarRecords.places(1, 0, false));
+        assertEquals(2, AvatarRecords.places(0, 0, true));
+        assertEquals(1, AvatarRecords.places(1, 1, false));
+        assertEquals(1000 + 7L * 86_400_000L, AvatarRecords.lostUntil(1000, false));
+        assertEquals(61_000, AvatarRecords.lostUntil(1000, true));
+        assertTrue(AvatarRecords.bodyIsCurrent(true, 3, 3));
+        assertFalse(AvatarRecords.bodyIsCurrent(true, 4, 3));   // an old body left in an unloaded chunk
+        assertFalse(AvatarRecords.bodyIsCurrent(false, 3, 3));  // dismissed
+    }
+}

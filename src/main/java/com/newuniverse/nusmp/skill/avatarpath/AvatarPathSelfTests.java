@@ -1,0 +1,64 @@
+package com.newuniverse.nusmp.skill.avatarpath;
+
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
+import com.newuniverse.nusmp.skill.NUSkills;
+import io.github.manasmods.tensura.ability.skill.Skill;
+import io.github.manasmods.tensura.entity.human.CloneEntity;
+import io.github.manasmods.tensura.registry.entity.HumanEntityTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+
+import java.util.UUID;
+
+/**
+ * Run by the CI server smoke test (prefix {@code avatarpath}): the skill is registered; a record survives a save and a load; a real Tensura clone body
+ * keeps its wounds, gear and stamp through the store and restore used by dismiss and deploy. No player is needed, and nothing is added to the world.
+ */
+final class AvatarPathSelfTests {
+    private AvatarPathSelfTests() {}
+
+    static void register() {
+        SelfTests.register("avatarpath.skill", AvatarPathSelfTests::skill);
+        SelfTests.register("avatarpath.store", AvatarPathSelfTests::store);
+        SelfTests.register("avatarpath.body", AvatarPathSelfTests::body);
+    }
+
+    private static Result skill(MinecraftServer s) {
+        var sk = NUSkills.CREATOR_OF_AVATARS.get();
+        if (!"creator_of_avatars".equals(sk.getRegistryName().getPath()) || sk.getType() != Skill.SkillType.UNIQUE) return Result.fail("wrong id or type");
+        return Result.ok("avatarsPath=" + AvatarPathConfig.enabled());
+    }
+
+    private static Result store(MinecraftServer s) {
+        AvatarRoster a = new AvatarRoster();
+        UUID owner = UUID.randomUUID();
+        AvatarRoster.Individual i = new AvatarRoster.Individual();
+        i.id = UUID.randomUUID(); i.birth = 2; i.generation = 5; i.name = "Ash"; i.out = true; i.body.putInt("Health", 7);
+        AvatarRoster.Owner o = a.owner(owner, 0);
+        o.nextBirth = 3; o.selected = i.id; o.avatars.put(i.id, i);
+        AvatarRoster.Owner b = AvatarRoster.load(a.save(new CompoundTag(), s.registryAccess()), s.registryAccess()).owner(owner, 0);
+        AvatarRoster.Individual j = b.avatars.get(i.id);
+        if (j == null || b.nextBirth != 3 || j.generation != 5 || !j.out || !"Ash".equals(j.name) || j.body.getInt("Health") != 7) return Result.fail("a record changed in a save and load");
+        i.out = false; i.lostUntil = 10;
+        if (a.owner(owner, 11).avatars.containsKey(i.id)) return Result.fail("a lost avatar's place did not open");
+        return Result.ok("round trip and loss timer");
+    }
+
+    private static Result body(MinecraftServer s) {
+        CloneEntity a = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        a.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        a.setHealth(a.getMaxHealth() - 3);
+        a.getPersistentData().putString(AvatarPathService.TAG, "stamp");
+        CompoundTag saved = a.saveWithoutId(new CompoundTag());
+        CloneEntity b = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        b.load(saved);
+        if (!b.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.IRON_SWORD)) return Result.fail("the body lost its gear");
+        if (Math.abs(b.getHealth() - a.getHealth()) > 0.01) return Result.fail("the body healed in storage: " + b.getHealth() + " vs " + a.getHealth());
+        if (!"stamp".equals(b.getPersistentData().getString(AvatarPathService.TAG))) return Result.fail("the body lost its stamp");
+        return Result.ok("gear, wounds and stamp kept");
+    }
+}

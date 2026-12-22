@@ -1,0 +1,61 @@
+package com.newuniverse.nusmp.skill;
+
+import com.newuniverse.nusmp.skill.avatarpath.AvatarPathConfig;
+import com.newuniverse.nusmp.skill.avatarpath.AvatarPathSkillOps;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.tensura.ability.subclass.ICloning;
+import io.github.manasmods.tensura.entity.human.CloneEntity;
+import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.LivingEntity;
+
+import java.util.UUID;
+
+/**
+ * Creator of Avatars (Unique): one mind, many real bodies (docs/owner/handoff/avatars_path). Each body is a Tensura clone ({@link ICloning}); the avatar itself lives in
+ * the world's records. Modes (append-only): 0 Make Avatar (press twice), 1 Deploy, 2 Dismiss. Sneak and press Deploy or Dismiss to choose which avatar.
+ */
+public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
+    static final SkillText TEXT = SkillText.of("creator_of_avatars", "Creator of Avatars",
+            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Sneak and press Deploy to choose. /avatarpath name to name them.");
+
+    public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2;
+
+    public CreatorOfAvatarsSkill() { super(SkillType.UNIQUE, TEXT); }
+
+    @Override public int getModes(ManasSkillInstance instance) { return 3; }
+
+    @Override
+    public String getModeId(ManasSkillInstance instance, int mode) {
+        return "creator_of_avatars." + switch (mode) { case DEPLOY -> "deploy"; case DISMISS -> "dismiss"; default -> "make_avatar"; };
+    }
+
+    @Override
+    public Component getModeName(ManasSkillInstance instance, int mode) {
+        return switch (mode) {
+            case DEPLOY -> SkillMsg.mode("creator_of_avatars.deploy", "Deploy");
+            case DISMISS -> SkillMsg.mode("creator_of_avatars.dismiss", "Dismiss");
+            default -> SkillMsg.mode("creator_of_avatars.make_avatar", "Make Avatar");
+        };
+    }
+
+    @Override
+    public void onPressed(ManasSkillInstance instance, LivingEntity entity, int slot, int mode) {
+        if (!(entity instanceof ServerPlayer p) || !p.isAlive()) return;
+        if (!AvatarPathConfig.enabled()) {
+            p.displayClientMessage(SkillMsg.t("avatarpath.off", "Creator of Avatars is switched off on this server."), true);
+            return;
+        }
+        if (instance.onCoolDown(mode)) return;
+        AvatarPathSkillOps.press(p, instance, mode, price -> charge(instance, p, mode, price), seconds -> cooldown(instance, mode, seconds * 20), () -> grow(instance, p, 1));
+    }
+
+    @Override
+    public void onCloneTick(CloneEntity clone, LivingEntity owner) {
+        AvatarPathSkillOps.cloneTick(clone);
+    }
+
+    public static void forget(UUID player) {
+        AvatarPathSkillOps.forget(player);
+    }
+}
