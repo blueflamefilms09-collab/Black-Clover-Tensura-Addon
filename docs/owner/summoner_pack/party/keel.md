@@ -35,7 +35,7 @@ Staff (3D). Engraving: `holy_weapon` (fits a priest).
 | Holy Prayer (75 %) | 聖祈 | kneel 2 s: next heal is area | rays from above | cd 30 **(proposal)** |
 
 ### Ultimate: Holy Emperor (7, LORD)
-Divine Herb Garden (field 12 blocks, 20 s, 5 %/s, kept), Cure-All (kept), Last Prayer (revive one fallen ally, cd 600 per [PACK]; now cd 120 in table: **owner to choose**), Sanctuary (shield 60, kept), Demon Break (kept), Holy Wall, Drop of God.
+Divine Herb Garden (field 12 blocks, 20 s, 5 %/s, kept), Cure-All (kept), Last Prayer (revive one fallen ally, cd 600 per [PACK]; now owner chose cd 600), Sanctuary (shield 60, kept), Demon Break (kept), Holy Wall, Drop of God.
 Passives kept; [PACK] passive "30 % less damage, 30 % more healing" to be added **(proposal)**.
 
 ## Costs, mastery, perf

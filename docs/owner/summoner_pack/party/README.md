@@ -69,7 +69,16 @@ Two different party skills in one team: +3 % each, at most +15 %. With a Summone
 ## Build order (owner's order)
 Krena → Dogora → Cecile → Sophie (reuses the Summoner follower code) → Keel → Formar → Merle → Luke → Rosalina → Igunomas → Shia.
 
-## Questions for the owner
+## Owner decisions (22 Dec 2026)
+1. Pelomas: **left out**.
+2. Helmios: **left out**.
+3. Igunomas: **switch to a spear** (replacement: same ids, spear moves, old moves behind a setting).
+4. Luke: **keep Hell of Hunger** as the extra skill; Poison Swamp moves into his Unique.
+5. Shia: **add Beast King Form** as a new Extra skill (new id `beast_king_form`, appended), leading into Beast God Fist.
+6. **(proposal)** numbers: **approved**. All damage still goes through BalanceLaw.
+7. Conflicts: **the old plan's numbers win**: Keel's revive cd 600 s, Formar's Barrage 30 arrows x3, Merle's giant golem 60 s.
+
+## Questions for the owner (answered above)
 1. **Pelomas** (merchant; talent Great Merchant (豪商) → Big Merchant (大商人); extra skill "Scales" (天秤), effect not described; not a fighter [P9][S9][P10]).
    Do you want a skill for him at all? If yes: a support/trade skill, or nothing until you say what it should do?
 2. **Helmios** (the Hero; talent Hero King (英雄王); the settings book lists S-Heal, S-Flight, S-Appraisal, S-Holy Spirit Sword and E-God-Cutting Sword [S9]).

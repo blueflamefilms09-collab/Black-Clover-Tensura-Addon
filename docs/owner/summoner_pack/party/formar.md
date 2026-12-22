@@ -29,7 +29,7 @@ Arrow of Light (18, through 5 foes, kept), Far Sight (marks, kept), Lightstep (k
 | Evasive Roll | | kept | | |
 
 ### Ultimate: Bow Emperor (8, LORD)
-Endless Quiver (passive: no arrows used), Gale and Lightning (instant draw 10 s), Clear Mirror (next 5 can't miss, kept), Barrage (30 arrows x3 per [PACK]; table has 10 x3: **owner to choose**), Falling Star Arrow (55, kept), Fire Dragon Shot, Hard Shot, Arrow of Light.
+Endless Quiver (passive: no arrows used), Gale and Lightning (instant draw 10 s), Clear Mirror (next 5 can't miss, kept), Barrage (30 arrows x3 per [PACK]; owner chose 30 x3), Falling Star Arrow (55, kept), Fire Dragon Shot, Hard Shot, Arrow of Light.
 
 ## Perf
 - Barrage: max 30 arrows alive per player, server cap 300, arrows removed on hit or after 3 s.

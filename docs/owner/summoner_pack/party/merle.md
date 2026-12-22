@@ -30,7 +30,7 @@ Golem Arm (right arm becomes a stone fist: +6 punch, pull; kept), Rock Shell (ke
 | Adamant | 金剛 | golem damage −50 % 5 s | cd 30 **(proposal)** |
 
 ### Ultimate: Magic Rock Emperor (8, KING)
-Descent of the Dungeon Master (golem x3 size 60 s, kept as 30 s in table: **owner to choose**), Super Combine (kept), Eye Beams, Light Wall [PACK], Rail Cannon (65, 2 s charge, kept), Rocket Arm, Piercing Fist, Repair.
+Descent of the Dungeon Master (golem x3 size 60 s, owner chose 60 s), Super Combine (kept), Eye Beams, Light Wall [PACK], Rail Cannon (65, 2 s charge, kept), Rocket Arm, Piercing Fist, Repair.
 
 ## Perf
 - 1 golem per player, server cap 16; the big form is the same entity scaled, no extra entity.

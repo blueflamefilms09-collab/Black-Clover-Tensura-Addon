@@ -18,7 +18,7 @@
 ## Kit plan
 Knuckles get a 3D model and a Better Combat fist file; engravings `severance` [GUESS].
 
-### (If owner says yes) Extra: Beast King Form — new id `beast_king_form`, appended (4)
+### Extra (owner said yes, 22 Dec): Beast King Form — new id `beast_king_form`, appended (4)
 Beast King Form (20 s: x1.2 size, +25 % attack **(proposal)**), Heavy Strike (強打, 12), Swift-Kill Strike (駿殺撃, dash 14), Crushing Strike (粉砕撃, armour −20 %, 14). All **(proposal)**.
 
 ### Ultimate: Beast God Fist (8, KING)

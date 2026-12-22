@@ -15,11 +15,11 @@
 ## Kit plan
 Weapon: talismans (paper item, no 3D weapon needed) + his bow (3D). Engravings on the bow: `magic_interference` [GUESS].
 
-### Extra (4) – waits for owner question 4
-Hell of Hunger (kept) OR Poison Swamp Tsunami (8, 9-block wave, kept from Ultimate). Plus Ravenous Bite, Fading Light (kept), Mud Shot (泥, slow, 8 **(proposal)**).
+### Extra (4) – owner chose Hell of Hunger (22 Dec)
+Hell of Hunger (kept). Plus Ravenous Bite, Fading Light (kept), Mud Shot (泥, slow, 8 **(proposal)**).
 
 ### Unique: Curse Spirit User (6)
-Acid Spit, Poison Cloud, Hex Mark (3 marks burst for 15, never on bosses: kept), Spirit Ward (kept), Dark Bolt (闇, 10 **(proposal)**), Mud Shot.
+Poison Swamp Tsunami (8, 9-block wave), Acid Spit, Poison Cloud, Hex Mark (3 marks burst for 15, never on bosses: kept), Spirit Ward (kept), Dark Bolt (闇, 10 **(proposal)**), Mud Shot.
 
 ### Ultimate: Onmyoji (8, LORD)
 Yin and Yang (foes −20 %, allies +20 %, kept), Wall of the Spirit God (kept), Poison Swamp Wave (kept), Killing Seal (talisman repeats 30 % of damage after 5 s, never ends a boss at once; kept), Shikigami (one paper spirit follower 20 s, uses Summoner follower code **(proposal)**), Hex Mark, Dark Bolt, Spirit Ward.

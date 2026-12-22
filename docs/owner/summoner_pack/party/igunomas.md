@@ -15,7 +15,7 @@
 ## Mod now
 `overlords_fierce_slash` ("Sea-Lord's Slash"), `fish_world_king` ("Leviathan Lord"). Unique only. 3 / 5.
 
-## Kit plan (two options, owner picks)
+## Kit plan (owner chose B, the spear, 22 Dec)
 - **A, keep**: as now; add moves below with a sword/trident.
 - **B, spear (replacement)**: same ids, moves become thrusts; weapon = a 3D spear (Better Combat spear file); engravings `severance`, `barrier_piercing` [GUESS].
 
