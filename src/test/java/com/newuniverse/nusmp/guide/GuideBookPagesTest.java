@@ -25,7 +25,9 @@ class GuideBookPagesTest {
         assertEquals(PAGES, pages.size());
         for (int i = 1; i <= PAGES; i++) {
             String key = "anime_multiverse.guidebook.page" + i;
-            assertEquals(key, pages.get(i - 1).getAsJsonObject().get("translate").getAsString());
+            // the game reads a recipe's book page as a STRING holding the component json (a bare object fails: "Not a string")
+            assertTrue(pages.get(i - 1).getAsJsonPrimitive().isString(), key + " must be a json string");
+            assertEquals(key, JsonParser.parseString(pages.get(i - 1).getAsString()).getAsJsonObject().get("translate").getAsString());
             assertTrue(lang.has(key), key);
             assertTrue(lang.get(key).getAsString().length() <= 320, key + " too long for one page");
         }

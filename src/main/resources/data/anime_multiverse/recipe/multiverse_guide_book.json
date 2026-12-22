@@ -17,33 +17,15 @@
         "title": "The Multiverse Guide",
         "author": "Multiverse of Anime",
         "pages": [
-          {
-            "translate": "anime_multiverse.guidebook.page1"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page2"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page3"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page4"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page5"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page6"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page7"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page8"
-          },
-          {
-            "translate": "anime_multiverse.guidebook.page9"
-          }
+          "{\"translate\":\"anime_multiverse.guidebook.page1\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page2\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page3\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page4\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page5\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page6\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page7\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page8\"}",
+          "{\"translate\":\"anime_multiverse.guidebook.page9\"}"
         ]
       }
     }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.13.1: Fix the Multiverse Guide crafting recipe
+
+- **FIXED:** the crafted Multiverse Guide (book + magic stone) never loaded: the game logged "Parsing error loading recipe multiverse_guide_book" because a recipe's book pages must be json strings, not objects. The book given at first login was never affected (it is built in code). `GuideBookPagesTest` now checks the page format.
+- **FOUND, not fixed:** the CI smoke job reports SUCCESS although its log holds about 257 "SMOKE FAIL" lines (this was already so before 7.9.0), e.g. many "no self-test with the prefix ... registry is not wired", Sandalphon / Israfil / Jibril / Solomon / Hercules "could not be granted", shishou, berserk, lords, gacha, skillbook shop, storm staff. So a green smoke does not mean the self-tests passed. See the owner report.
+- **COST:** none. **KEPT:** everything else.
+
 ## 7.13.0: Shinso shield and guard counter, from the Shinso lane
 
 - **REPLACED:** the Shinso shield hold now uses the mod's real shield class (vanilla shield pose, blocking model, frame, no straps; off hand).
