@@ -37,6 +37,7 @@ public final class ShishouHud {
         ShishouNet.AppraisalReply r = s == null ? null : ShishouClientState.readout();
         if (mc.player == null || mc.options.hideGui || s == null && !GuiMove.editing()) return;
         if (GuiMove.hidden(MOVE_ID)) return;
+        if (!GuiMove.editing() && com.newuniverse.nusmp.client.shishou.system.SystemHud.showing()) return;          // merged into the System's panel
         Font font = mc.font;
         List<String> lines = new ArrayList<>();
         if (r != null) readoutLines(font, r, lines);
@@ -95,6 +96,15 @@ public final class ShishouHud {
             g.pose().popPose();
             GuiMove.end(g, moved);
         }
+    }
+
+    /** The text rows the merged System panel shows under its bars: skill (and cooldown), open windows, the appraisal. */
+    public static void rows(Font font, ShishouNet.Sync s, List<String> out) {
+        ShishouSkill sel = s.selected() < 0 || s.selected() >= ShishouSkill.values().length ? null : ShishouSkill.values()[s.selected()];
+        if (sel != null) out.add(Component.translatableWithFallback(sel.langKey(), sel.english()).getString() + (s.cooldownShare() > 0 ? "  " + s.cooldownShare() + "%" : ""));
+        if (flagsOf(s) > 0) out.add(flagText(s));
+        ShishouNet.AppraisalReply r = ShishouClientState.readout();
+        if (r != null) readoutLines(font, r, out);
     }
 
     private static int flagsOf(ShishouNet.Sync s) { return s == null ? 0 : Integer.bitCount(s.flags() & 15); }
