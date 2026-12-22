@@ -1,0 +1,51 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "anime_multiverse:magic_stone"
+    }
+  ],
+  "result": {
+    "id": "minecraft:written_book",
+    "count": 1,
+    "components": {
+      "minecraft:written_book_content": {
+        "title": "The Multiverse Guide",
+        "author": "Multiverse of Anime",
+        "pages": [
+          {
+            "translate": "anime_multiverse.guidebook.page1"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page2"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page3"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page4"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page5"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page6"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page7"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page8"
+          },
+          {
+            "translate": "anime_multiverse.guidebook.page9"
+          }
+        ]
+      }
+    }
+  }
+}
