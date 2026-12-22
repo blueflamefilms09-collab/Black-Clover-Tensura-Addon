@@ -3495,17 +3495,17 @@
   "y": 15.6,
   "z": 0.0
  },
- "shishou_form_shield": {
-  "class": "shield",
-  "fraction": 0.265,
+ "shishou_form_spear": {
+  "class": "spear",
+  "fraction": 0.058,
   "source": "gripxyz",
   "x": 0.0,
   "y": 15.6,
   "z": 0.0
  },
- "shishou_form_spear": {
-  "class": "spear",
-  "fraction": 0.058,
+ "shishou_shield": {
+  "class": "shield",
+  "fraction": 0.265,
   "source": "gripxyz",
   "x": 0.0,
   "y": 15.6,
