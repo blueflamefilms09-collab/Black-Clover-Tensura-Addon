@@ -113,7 +113,9 @@ public final class AvatarGrowth {
     static boolean learn(LivingEntity e, String id) {
         ManasSkill s = skill(id);
         if (s == null || SkillAPI.getSkillsFrom(e).getSkill(s.getRegistryName()).isPresent()) return false;
-        return SkillAPI.getSkillsFrom(e).learnSkill(s.createDefaultInstance(), Component.empty());
+        var instance = s.createDefaultInstance();
+        instance.getOrCreateTag().putBoolean("NoMagiculeCost", true);      // Tensura would else take the learner's maximum magicule for good
+        return SkillAPI.getSkillsFrom(e).learnSkill(instance, Component.empty());
     }
 
     static void forgetSkill(LivingEntity e, String id) {
