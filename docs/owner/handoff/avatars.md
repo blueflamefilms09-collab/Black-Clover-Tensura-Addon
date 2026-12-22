@@ -83,3 +83,9 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 - Evolution: only EP requirements are scaled 1.5x/2x; requirements only a player can meet keep an avatar from evolving without the admin command. Only the default evolution branch is taken.
 - "Customize" chooses the race family; no face or body editing and no stat budget.
 
+
+## Possession, naming and skill picking (user feedback)
+
+**NEW:** Possess / Return (mode 4 of the wheel, Possess button on the Mind Web, comma key to come back): your body waits as a still clone, you stand in the avatar's place with its gear, health, strength and traits; your inventory is kept in your player data and given back. A blow to your waiting body pulls you back; death inside an avatar costs the avatar (30 s pending), not you. Items picked up inside are left on the ground where the avatar stands. Name button on the Mind Web (type, Enter). Skills tab: give or take each shareable skill per avatar (your Common, Extra and Resistance skills plus `avatarSharedSkills`; `avatarPickCommonExtra=false` limits to the list). Race: the arrows under "New avatar" (other races need the Customize step; admin: `/avatarpath admin unlock <player> 9`).
+**REPLACED:** skill mode "Focus" is now "Possess"; steering from afar stays as the screen's Watch button.
+**CAVEATS:** based on Tensura's own Possession and Body Double (TR Nightmares' code is not in this repo's build, not read). Your race and skin do not change while possessing; Curios/accessory slots and food stay yours. Server test `avatarpath.possess` covers the inventory round trip with a stand-in player; not played by a person.

@@ -130,14 +130,49 @@ public final class AvatarGrowth {
         return out;
     }
 
-    /** The allowed skills the maker has are lent to the body; ones no longer allowed or no longer the maker's are taken back. Never the Avatar skill itself. */
-    static void share(ServerPlayer p, CloneEntity c) {
-        List<String> had = strings(c.getPersistentData(), SHARED), now = new ArrayList<>();
-        for (String id : AvatarPathConfig.shared()) {
-            ManasSkill s = skill(id);
-            if (s == null || s instanceof com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill || SkillAPI.getSkillsFrom(p).getSkill(s.getRegistryName()).isEmpty()) continue;
-            if (learn(c, id) || had.contains(id)) now.add(id);
+    /** May this skill be given to avatars? The server's list, plus the maker's Common, Extra and Resistance skills. Never the two that make bodies. */
+    static boolean shareable(ManasSkill s) {
+        if (s == null || s instanceof com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill) return false;
+        ResourceLocation id = s.getRegistryName();
+        if (id.getPath().equals("body_double") || id.getPath().equals("possession")) return false;
+        if (AvatarPathConfig.shared().contains(id.toString())) return true;
+        if (!AvatarPathConfig.pickAny() || !(s instanceof io.github.manasmods.tensura.ability.skill.Skill t)) return false;
+        var type = t.getType();
+        return type == io.github.manasmods.tensura.ability.skill.Skill.SkillType.COMMON || type == io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA
+                || type == io.github.manasmods.tensura.ability.skill.Skill.SkillType.RESISTANCE;
+    }
+
+    /** The ids the maker owns and may give. */
+    static List<String> pickable(ServerPlayer p) {
+        return SkillAPI.getSkillsFrom(p).getLearnedSkills().stream().filter(s -> shareable(s.getSkill())).map(s -> s.getSkillId().toString()).sorted().limit(64).toList();
+    }
+
+    /** What this avatar gets: its picks, or until any are made the server's default list. */
+    static boolean wants(AvatarRoster.Individual i, String id) {
+        return i.chosen ? i.skills.contains(id) : AvatarPathConfig.shared().contains(id);
+    }
+
+    /** Turns one skill on or off for an avatar. The first change starts from what it has now. */
+    static void toggle(ServerPlayer p, AvatarRoster.Individual i, String id) {
+        List<String> mine = pickable(p);
+        if (!mine.contains(id)) return;
+        if (!i.chosen) {
+            mine.stream().filter(s -> wants(i, s)).forEach(i.skills::add);
+            i.chosen = true;
         }
+        if (!i.skills.remove(id)) i.skills.add(id);
+        CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
+        if (c != null) {
+            share(p, c, i);
+            AvatarPathService.snapshot(c, i);
+        }
+        AvatarRoster.get(p.server).setDirty();
+    }
+
+    /** The maker's wanted skills are lent to the body; ones no longer wanted or no longer the maker's are taken back. */
+    static void share(ServerPlayer p, CloneEntity c, AvatarRoster.Individual i) {
+        List<String> had = strings(c.getPersistentData(), SHARED), now = new ArrayList<>();
+        for (String id : pickable(p)) if (wants(i, id) && (learn(c, id) || had.contains(id))) now.add(id);
         had.stream().filter(id -> !now.contains(id)).forEach(id -> forgetSkill(c, id));
         ListTag out = new ListTag();
         now.forEach(id -> out.add(StringTag.valueOf(id)));

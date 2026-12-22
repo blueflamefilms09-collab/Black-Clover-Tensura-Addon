@@ -28,6 +28,11 @@ public final class AvatarPathSkillOps {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         List<AvatarRoster.Individual> all = AvatarRoster.list(o);
         boolean menu = AvatarActions.fromMenu;
+        if (AvatarPossession.possessing(p)) {                                        // only the way back works from inside an avatar
+            if (mode == 3) AvatarPossession.end(p, false);
+            else AvatarPathService.say(p, "busy_possessing", "Return to your own body first.");
+            return;
+        }
         if (mode == 0) { make(p, instance, o, all.size(), pay, cooldown, grow); return; }
         if (all.isEmpty()) { AvatarPathService.say(p, "none", "You have no avatar yet."); return; }
         if (p.isShiftKeyDown() && !menu) { choose(p, o, all); return; }
@@ -46,7 +51,8 @@ public final class AvatarPathSkillOps {
             cooldown.accept(AvatarRules.DEPLOY_U.waitSeconds());
             AvatarPathService.say(p, "deployed", "%s stands beside you.", i.name);
         } else if (mode == 3) {
-            AvatarFocus.start(p, i);
+            if (menu) AvatarFocus.start(p, i);                                        // the screen's Watch button: steer from where you stand
+            else AvatarPossession.start(p, instance, i);
         } else if (mode == 4) {
             AvatarPathService.order(p.server, p.getUUID(), i, i.order.next());
             AvatarPathService.say(p, "order", "%s: %s", i.name, AvatarPathSkillOps.orderName(i.order));

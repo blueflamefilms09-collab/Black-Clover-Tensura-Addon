@@ -17,7 +17,7 @@ import java.util.UUID;
  */
 public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     static final SkillText TEXT = SkillText.of("creator_of_avatars", "Creator of Avatars",
-            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Focus steers one from where you stand, and your real body can still be hurt. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: the ladder bought with Karma, races, traits, Cloud and Projection. /avatarpath name to name them.");
+            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Possess puts you inside one: your body waits where you left it, and a blow to it pulls you back. Watch steers one from afar. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: the ladder bought with Karma, races, traits, Cloud and Projection. /avatarpath name to name them.");
 
     public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2, FOCUS = 3, ORDERS = 4, WEB = 5;
 
@@ -35,7 +35,7 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
         return switch (mode) {
             case DEPLOY -> SkillMsg.mode("creator_of_avatars.deploy", "Deploy");
             case DISMISS -> SkillMsg.mode("creator_of_avatars.dismiss", "Dismiss");
-            case FOCUS -> SkillMsg.mode("creator_of_avatars.focus", "Focus / Return");
+            case FOCUS -> SkillMsg.mode("creator_of_avatars.focus", "Possess / Return");
             case ORDERS -> SkillMsg.mode("creator_of_avatars.orders", "Orders");
             case WEB -> SkillMsg.mode("creator_of_avatars.mind_web", "Mind Web");
             default -> SkillMsg.mode("creator_of_avatars.make_avatar", "Make Avatar");

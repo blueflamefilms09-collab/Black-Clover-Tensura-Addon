@@ -125,7 +125,7 @@ public final class AvatarPathService {
         body(c, p, 1);
         c.getPersistentData().getCompound(TAG).putDouble("mastery", mastery(instance));
         i.out = true;
-        AvatarGrowth.share(p, c);
+        AvatarGrowth.share(p, c, i);
         AvatarGrowth.birthTrait(p, c, o, i);
         applyOrder(c, i.order);
         o.avatars.put(i.id, i);
@@ -172,6 +172,7 @@ public final class AvatarPathService {
     // ------------------------------------------------------------------ deploy / dismiss
     /** The same avatar back beside its owner, with its wounds and gear. */
     public static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, Vec3 at) {
+        if (i.possessed) return false;
         CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), p.level());
         c.load(i.body.copy());
         c.setUUID(UUID.randomUUID());
@@ -189,7 +190,7 @@ public final class AvatarPathService {
             i.out = false;
             return false;
         }
-        AvatarGrowth.share(p, c);
+        AvatarGrowth.share(p, c, i);
         applyOrder(c, i.order);
         snapshot(c, i);
         AvatarRoster.get(p.server).setDirty();
@@ -302,6 +303,18 @@ public final class AvatarPathService {
         }
     }
 
+    /** Renames an avatar, out or stored. False when the name is empty after cleaning. */
+    static boolean rename(ServerPlayer p, AvatarRoster.Individual i, String raw) {
+        String name = AvatarRecords.cleanName(raw);
+        if (name == null) return false;
+        var body = body(p.server, p.getUUID(), i);
+        i.name = name;
+        if (body != null) body.setCustomName(Component.literal(name));
+        else if (!i.body.isEmpty()) i.body.putString("CustomName", Component.Serializer.toJson(Component.literal(name), p.registryAccess()));
+        AvatarRoster.get(p.server).setDirty();
+        return true;
+    }
+
     /** Gives the order and applies it to the body if it is loaded (not while its owner steers it: it applies when they return). */
     public static void order(MinecraftServer server, UUID owner, AvatarRoster.Individual i, AvatarRecords.Order order) {
         i.order = order;
@@ -316,6 +329,8 @@ public final class AvatarPathService {
     /** Removes every record and loaded body of an owner (admin). */
     public static int clear(MinecraftServer server, UUID owner) {
         AvatarRoster roster = AvatarRoster.get(server);
+        ServerPlayer in = server.getPlayerList().getPlayer(owner);
+        if (in != null) AvatarPossession.end(in, false);
         int n = 0;
         for (AvatarRoster.Individual i : AvatarRoster.list(roster.owner(owner, System.currentTimeMillis()))) {
             if (i.out) dismiss(server, owner, i);
@@ -326,6 +341,7 @@ public final class AvatarPathService {
     }
 
     public static String state(AvatarRoster.Individual i, long now) {
+        if (i.possessed) return "possessed";
         if (i.pendingUntil > 0) return "dying, " + Math.max(1, (i.pendingUntil - now) / 1000) + " s";
         if (i.lost()) {
             long s = Math.max(1, (i.lostUntil - now) / 1000);

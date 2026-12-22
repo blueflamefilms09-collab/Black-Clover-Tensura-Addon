@@ -22,13 +22,15 @@ import java.util.Locale;
 public final class MindWebScreen extends Screen {
     private static final int W = 384, H = 232;
     private static final int INK = 0xFF050A16, RIM = 0xFFCEDCEC, RIM2 = 0xFF5A7896, ACC = 0xFF78DEFF, TEXT = 0xFFE4F0FC, DIM = 0xFF849CB8, GLASS = 0xD7142E48, RED = 0xFFC84650;
-    private static final String[] TABS = {"Avatar", "Orders", "Cloud"};
+    private static final String[] TABS = {"Avatar", "Orders", "Skills", "Cloud"};
 
     private record Btn(int x, int y, int w, int h, Runnable run) {}
 
     private CompoundTag state;
     private final List<Btn> buttons = new ArrayList<>();
     private int tab, shownRace;
+    private net.minecraft.client.gui.components.EditBox naming;
+    private int skillPage;
     private float scale;
     private int left, top;
 
@@ -38,6 +40,27 @@ public final class MindWebScreen extends Screen {
     }
 
     void update(CompoundTag s) { state = s; }
+
+    /** Enter gives the chosen avatar the typed name; Escape closes the box. */
+    @Override
+    public boolean keyPressed(int key, int scan, int mods) {
+        if (naming != null) {
+            if (key == 256) { naming = null; return true; }
+            if (key == 257 || key == 335) {
+                if (!naming.getValue().isBlank()) ask("name", Math.max(1, state.getInt("selected")), naming.getValue());
+                naming = null;
+                return true;
+            }
+            naming.keyPressed(key, scan, mods);
+            return true;                                             // typing an E must not shut the screen
+        }
+        return super.keyPressed(key, scan, mods);
+    }
+
+    @Override
+    public boolean charTyped(char c, int mods) {
+        return naming != null ? naming.charTyped(c, mods) : super.charTyped(c, mods);
+    }
 
     @Override public boolean isPauseScreen() { return false; }
 
@@ -197,14 +220,14 @@ public final class MindWebScreen extends Screen {
     private void panel(GuiGraphics g, ListTag avatars, int sel, int mx, int my) {
         int px = 228, py = 12, pw = W - 12 - px, ph = H - 24;
         box(g, px, py, pw, ph, 7, GLASS, RIM);
-        for (int k = 0; k < 3; k++) {
-            int tx = px + 6 + k * 46, which = k;
-            button(g, tx, py + 5, 43, 12, TABS[k], tab == k, mx, my, () -> tab = which);
+        for (int k = 0; k < TABS.length; k++) {
+            int tx = px + 4 + k * 35, which = k;
+            button(g, tx, py + 5, 34, 12, TABS[k], tab == k, mx, my, () -> tab = which);
         }
         boolean full = avatars.size() >= state.getInt("places");
         CompoundTag v = sel <= avatars.size() ? avatars.getCompound(sel - 1) : null;
         int y = py + 22;
-        if (tab == 2) {
+        if (tab == 3) {
             int slots = state.getInt("cloudSlots");
             text(g, slots == 0 ? "The Cloud opens on the ladder." : "Cloud  " + state.getInt("cloudUsed") + " / " + slots + " slots used", px + 8, y, TEXT, 0.7f);
             icon(g, "avatar_cloud", px + pw / 2 - 20, y + 12, 40);
@@ -223,8 +246,29 @@ public final class MindWebScreen extends Screen {
         if (v == null) {
             text(g, "No avatar yet.", px + 8, y, TEXT, 0.8f);
         } else {
-            text(g, v.getString("name"), px + 8, y, TEXT, 1.1f);
-            text(g, "#" + v.getInt("birth"), px + pw - 20, y, DIM, 0.8f);
+            if (naming != null) naming.render(g, mx, my, 0);
+            else text(g, v.getString("name"), px + 8, y, TEXT, 1.1f);
+            button(g, px + pw - 42, y - 1, 36, 11, naming == null ? "Name" : "OK", naming != null, mx, my, () -> {
+                if (naming != null) { keyPressed(257, 0, 0); return; }
+                naming = new net.minecraft.client.gui.components.EditBox(font, px + 8, y - 1, 90, 12, Component.literal("Name"));
+                naming.setMaxLength(24);
+                naming.setValue(v.getString("name"));
+                naming.setFocused(true);
+            });
+        }
+        if (tab == 2) {
+            if (v == null) return;
+            ListTag all = state.getList("pickable", Tag.TAG_STRING), on = v.getList("skills", Tag.TAG_STRING);
+            java.util.Set<String> has = new java.util.HashSet<>();
+            for (int k = 0; k < on.size(); k++) has.add(on.getString(k));
+            text(g, all.isEmpty() ? "You have no skill that can be given." : "Click to give or take a skill:", px + 8, y + 14, DIM, 0.65f);
+            int pages = Math.max(1, (all.size() + 9) / 10), at = Math.floorMod(skillPage, pages);
+            for (int k = 0; k < 10 && at * 10 + k < all.size(); k++) {
+                String id = all.getString(at * 10 + k);
+                button(g, px + 8, y + 23 + k * 13, 132, 12, (has.contains(id) ? "\u2714 " : "") + nice(id), has.contains(id), mx, my, () -> ask("skill", sel, id));
+            }
+            if (pages > 1) button(g, px + 8, y + 156, 132, 12, "More " + (at + 1) + "/" + pages, false, mx, my, () -> skillPage++);
+            return;
         }
         if (tab == 1) {
             if (v == null) return;
@@ -268,7 +312,12 @@ public final class MindWebScreen extends Screen {
             } else {
                 String st = v.getString("state");
                 int by = y + 70;
-                button(g, px + 8, by, 65, 14, st.equals("focus") ? "Return" : "Focus", true, mx, my, () -> {
+                boolean inside = state.getBoolean("possessing");
+                button(g, px + 8, by, 65, 14, inside ? "Return" : "Possess", true, mx, my, () -> {
+                    ask("possess", sel, "");
+                    onClose();
+                });
+                button(g, px + 96, y + 58, 44, 11, st.equals("focus") ? "Stop" : "Watch", false, mx, my, () -> {
                     ask(st.equals("focus") ? "return" : "focus", sel, "");
                     if (st.equals("out")) onClose();
                 });
@@ -290,6 +339,8 @@ public final class MindWebScreen extends Screen {
             String need = f == AvatarRules.Family.HUMAN ? "no medium" : AvatarRules.mediumCount(f, false) + "x medium, off hand";
             text(g, need, px + 62, by + 10, DIM, 0.55f);
             if (ep > 0) text(g, String.format(Locale.ROOT, "%,.0f EP", ep), px + 62, by + 16, DIM, 0.55f);
+            if (f != AvatarRules.Family.HUMAN && state.getInt("bought") <= AvatarRules.Unlock.CUSTOMIZE.ordinal())
+                text(g, "Locked: buy Customize (step 6)", px + 8, by + 40, RED, 0.6f);
             button(g, px + 8, by + 24, 132, 14, "Make " + nice(f.name()), false, mx, my, () -> ask("make", 0, f.name()));
         }
     }

@@ -28,6 +28,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.order", AvatarPathSelfTests::order);
         SelfTests.register("avatarpath.growth", AvatarPathSelfTests::growth);
         SelfTests.register("avatarpath.cloud", AvatarPathSelfTests::cloud);
+        SelfTests.register("avatarpath.possess", AvatarPathSelfTests::possess);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -91,6 +92,38 @@ final class AvatarPathSelfTests {
             if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(AvatarGrowth.medium(f)).map(set -> set.size()).orElse(0) == 0) return Result.fail("no medium for " + f);
         }
         return Result.ok("refusals and 14 media tags");
+    }
+
+    /** Possess and return: while inside, you carry the avatar's gear and not your own; after, your own items are back, none lost, none doubled. */
+    private static Result possess(MinecraftServer s) {
+        var p = SelfTests.standIn(s.overworld(), "avatar_possess", 0.5, 100, 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        p.getInventory().clearContent();
+        p.getInventory().setItem(20, new ItemStack(Items.IRON_INGOT, 7));
+        CloneEntity body = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        body.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        AvatarRoster.Individual i = new AvatarRoster.Individual();
+        i.id = UUID.randomUUID();
+        i.name = "Ash";
+        i.out = true;
+        AvatarPathService.snapshot(body, i);
+        roster.owner(p.getUUID(), 0).avatars.put(i.id, i);
+        try {
+            if (!AvatarPossession.start(p, NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance(), i)) return Result.fail("could not possess");
+            if (!p.getMainHandItem().is(Items.IRON_SWORD) || p.getInventory().countItem(Items.IRON_INGOT) != 0) return Result.fail("inside the avatar the items are wrong");
+            AvatarPossession.end(p, false);
+            if (p.getInventory().countItem(Items.IRON_INGOT) != 7 || p.getInventory().countItem(Items.IRON_SWORD) != 0) return Result.fail("after returning: ingots " + p.getInventory().countItem(Items.IRON_INGOT) + ", swords " + p.getInventory().countItem(Items.IRON_SWORD));
+            if (AvatarPossession.possessing(p) || i.possessed) return Result.fail("still marked as possessing");
+            CloneEntity after = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+            after.load(i.body.copy());
+            if (!after.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.IRON_SWORD)) return Result.fail("the avatar lost its sword");
+            return Result.ok("own items back, the avatar kept its gear");
+        } finally {
+            AvatarPossession.end(p, false);
+            p.getInventory().clearContent();
+            roster.clear(p.getUUID());
+        }
     }
 
     private static Result order(MinecraftServer s) {

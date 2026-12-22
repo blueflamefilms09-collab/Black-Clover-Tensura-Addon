@@ -36,6 +36,11 @@ public final class AvatarRoster extends SavedData {
         public int evolutions;
         public AvatarRecords.Persona persona = AvatarRecords.Persona.CALM;
         public long pendingUntil;
+        /** Its maker is inside it right now. */
+        public boolean possessed;
+        /** The skills picked for it, when {@link #chosen}; otherwise the server's default list. */
+        public boolean chosen;
+        public final List<String> skills = new ArrayList<>();
         /** Traits still to choose from (kept, so leaving cannot reroll) and the traits it has. */
         public final List<String> offer = new ArrayList<>(), traits = new ArrayList<>();
         /** Karma deeds done, by thing, for the smaller repeat points. */
@@ -111,6 +116,9 @@ public final class AvatarRoster extends SavedData {
                 a.putInt("evolutions", i.evolutions);
                 a.putString("persona", i.persona.name());
                 a.putLong("pendingUntil", i.pendingUntil);
+                a.putBoolean("possessed", i.possessed);
+                a.putBoolean("chosen", i.chosen);
+                a.put("skills", strings(i.skills));
                 a.put("offer", strings(i.offer));
                 a.put("traits", strings(i.traits));
                 CompoundTag deeds = new CompoundTag();
@@ -171,6 +179,9 @@ public final class AvatarRoster extends SavedData {
                 i.evolutions = a.getInt("evolutions");
                 i.persona = AvatarRecords.Persona.of(a.getString("persona"));
                 i.pendingUntil = a.getLong("pendingUntil");
+                i.possessed = a.getBoolean("possessed");
+                i.chosen = a.getBoolean("chosen");
+                i.skills.addAll(strings(a, "skills"));
                 i.offer.addAll(strings(a, "offer"));
                 i.traits.addAll(strings(a, "traits"));
                 CompoundTag deeds = a.getCompound("deeds");

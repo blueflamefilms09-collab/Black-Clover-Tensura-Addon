@@ -44,11 +44,23 @@ public final class AvatarActions {
         AvatarRoster.Individual i = number >= 1 && number <= all.size() ? all.get(number - 1) : null;
         if (i != null) o.selected = i.id;
         double mastery = instance.getMaxMastery() <= 0 ? 0 : instance.getMastery() / instance.getMaxMastery();
+        if (AvatarPossession.possessing(p) && !action.equals("open") && !action.equals("return") && !action.equals("possess")) {
+            AvatarPathService.say(p, "busy_possessing", "Return to your own body first.");
+            return;
+        }
         switch (action) {
             case "open" -> { send(p, true); return; }
             case "buy" -> AvatarGrowth.buy(p);
             case "cloud" -> { AvatarExtras.openCloud(p); return; }
-            case "return" -> AvatarFocus.end(p.server, p.getUUID(), null);
+            case "return" -> {
+                AvatarFocus.end(p.server, p.getUUID(), null);
+                AvatarPossession.end(p, false);
+            }
+            case "possess" -> {
+                if (AvatarPossession.possessing(p)) AvatarPossession.end(p, false);
+                else if (i != null && !i.lost() && i.pendingUntil <= 0) AvatarPossession.start(p, instance, i);
+                return;
+            }
             case "make" -> {
                 for (AvatarRules.Family f : AvatarRules.Family.values())
                     if (f.name().equalsIgnoreCase(word))
@@ -67,6 +79,8 @@ public final class AvatarActions {
                         try { instance.getSkill().onPressed(instance, p, 0, mode); } finally { fromMenu = false; }
                         if (mode == 3) return;                                   // the camera has moved: leave the screen shut
                     }
+                    case "name" -> AvatarPathService.rename(p, i, word);
+                    case "skill" -> AvatarGrowth.toggle(p, i, word);
                     case "order" -> AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(word));
                     case "persona" -> {
                         if (!o.bought.contains(AvatarRules.Unlock.PERSONA)) { AvatarPathService.say(p, "need_step", "That needs a ladder step you have not bought."); break; }
@@ -136,6 +150,7 @@ public final class AvatarActions {
             a.putInt("stage", AvatarRules.stage(i.evolutions));
             a.put("offer", list(i.offer));
             a.put("traits", list(i.traits));
+            a.put("skills", list(AvatarGrowth.pickable(p).stream().filter(id -> AvatarGrowth.wants(i, id)).toList()));
             CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
             if (c != null) {
                 a.putFloat("health", c.getHealth() / c.getMaxHealth());
@@ -147,6 +162,8 @@ public final class AvatarActions {
             list.add(a);
         }
         t.put("avatars", list);
+        t.put("pickable", list(AvatarGrowth.pickable(p)));
+        t.putBoolean("possessing", AvatarPossession.possessing(p));
         return t;
     }
 

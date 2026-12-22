@@ -22790,7 +22790,7 @@
   "item.anime_multiverse.shishou_shield": "Shishou (Shield Form)",
   "shishou.tooltip.scaling": "Damage %s%%, growth x%s per level",
   "anime_multiverse.skill.creator_of_avatars": "Creator of Avatars",
-  "anime_multiverse.skill.creator_of_avatars.description": "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Focus steers one from where you stand, and your real body can still be hurt. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: the ladder bought with Karma, races, traits, Cloud and Projection. /avatarpath name to name them.",
+  "anime_multiverse.skill.creator_of_avatars.description": "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Possess puts you inside one: your body waits where you left it, and a blow to it pulls you back. Watch steers one from afar. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: the ladder bought with Karma, races, traits, Cloud and Projection. /avatarpath name to name them.",
   "anime_multiverse.skill.mode.creator_of_avatars.deploy": "Deploy",
   "anime_multiverse.skill.mode.creator_of_avatars.dismiss": "Dismiss",
   "anime_multiverse.skill.mode.creator_of_avatars.make_avatar": "Make Avatar",
@@ -22809,7 +22809,7 @@
   "anime_multiverse.skill.msg.avatarpath.destroyed": "%s was destroyed. Its place opens again later.",
   "advancement.anime_multiverse.skills.learn_creator_of_avatars.title": "More Than One Life",
   "advancement.anime_multiverse.skills.learn_creator_of_avatars.desc": "\"One of me goes out to fight, one stays home, and every bruise is still mine to learn from.\" Acquire Creator of Avatars.",
-  "anime_multiverse.skill.mode.creator_of_avatars.focus": "Focus / Return",
+  "anime_multiverse.skill.mode.creator_of_avatars.focus": "Possess / Return",
   "anime_multiverse.skill.mode.creator_of_avatars.orders": "Orders",
   "anime_multiverse.skill.msg.avatarpath.awake_full": "Only %s avatars can be out at once. Dismiss one first.",
   "anime_multiverse.skill.msg.avatarpath.order": "%s: %s",
@@ -22901,5 +22901,7 @@
   "advancement.anime_multiverse.skills.avatar_customize.title": "Another Face",
   "advancement.anime_multiverse.skills.avatar_customize.desc": "\"Same heart, different bones.\" Buy Customize on the Avatar ladder.",
   "advancement.anime_multiverse.skills.avatar_projected.title": "Borrowed From Myself",
-  "advancement.anime_multiverse.skills.avatar_projected.desc": "\"His strength is my strength. He earned it, I just wear it for a while.\" Project an avatar onto your own body."
+  "advancement.anime_multiverse.skills.avatar_projected.desc": "\"His strength is my strength. He earned it, I just wear it for a while.\" Project an avatar onto your own body.",
+  "anime_multiverse.skill.msg.avatarpath.busy_possessing": "Return to your own body first.",
+  "anime_multiverse.skill.msg.avatarpath.possessed": "You are %s. Press %s to return to your own body."
 }

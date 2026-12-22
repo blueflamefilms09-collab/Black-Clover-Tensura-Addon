@@ -72,7 +72,10 @@ public final class AvatarPathNet {
     static void register(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1").optional();
         r.playToServer(Input.TYPE, Input.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarFocus.input(p, payload); }));
-        r.playToServer(Return.TYPE, Return.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarFocus.end(p.server, p.getUUID(), null); }));
+        r.playToServer(Return.TYPE, Return.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) {
+            AvatarFocus.end(p.server, p.getUUID(), null);
+            AvatarPossession.end(p, false);
+        } }));
         r.playToServer(Act.TYPE, Act.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.run(p, payload.action(), payload.number(), payload.word()); }));
         r.playToClient(Web.TYPE, Web.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientWeb != null) clientWeb.accept(payload.state(), payload.open()); }));
         r.playToClient(Focus.TYPE, Focus.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { IntConsumer c = clientFocus; if (c != null) c.accept(payload.entity()); }));

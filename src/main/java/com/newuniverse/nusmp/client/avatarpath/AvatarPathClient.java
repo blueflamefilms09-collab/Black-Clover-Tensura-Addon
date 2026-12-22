@@ -37,8 +37,9 @@ public final class AvatarPathClient {
         Minecraft mc = Minecraft.getInstance();
         boolean back = false;
         while (RETURN.consumeClick()) back = true;
-        if (mc.player == null || mc.level == null || mc.getConnection() == null || entity < 0) return;
-        if (back) PacketDistributor.sendToServer(new AvatarPathNet.Return());
+        if (mc.player == null || mc.level == null || mc.getConnection() == null) return;
+        if (back) PacketDistributor.sendToServer(new AvatarPathNet.Return());     // out of a watched or a possessed body
+        if (entity < 0) return;
         float yaw = mc.player.getYRot(), pitch = mc.player.getXRot();
         if (mc.level.getEntity(entity) instanceof LivingEntity body) {       // looks smooth here; the server has the last word
             body.setYHeadRot(yaw);

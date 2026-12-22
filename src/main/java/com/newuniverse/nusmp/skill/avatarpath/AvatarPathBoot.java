@@ -26,6 +26,7 @@ public final class AvatarPathBoot {
             AvatarCombat.second();
             if (AvatarPathConfig.enabled()) AvatarExtras.second(e.getServer());
         });
+        AvatarPossession.register();                                     // also before onStopping: everyone is home before bodies are saved
         AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved
         container.getEventBus().addListener(AvatarPathNet::register);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onStopping);

@@ -30,6 +30,7 @@ final class AvatarPathCommand {
                 .then(Commands.literal("return").executes(c -> {
                     ServerPlayer p = c.getSource().getPlayerOrException();
                     AvatarFocus.end(p.server, p.getUUID(), null);
+                    AvatarPossession.end(p, false);
                     return 1;
                 }))
                 .then(Commands.literal("focus").then(Commands.argument("number", IntegerArgumentType.integer(1)).executes(c -> {
@@ -50,7 +51,7 @@ final class AvatarPathCommand {
                         }))))
                 .then(Commands.literal("web").executes(c -> { AvatarActions.run(c.getSource().getPlayerOrException(), "open", 0, ""); return 1; }))
                 .then(Commands.literal("do").then(Commands.argument("action", StringArgumentType.word())
-                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"buy", "cloud", "make", "deploy", "dismiss", "focus", "order", "persona", "evolve", "trait", "vessel", "send", "take", "project"}, sb))
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"buy", "cloud", "make", "possess", "skill", "deploy", "dismiss", "focus", "order", "persona", "evolve", "trait", "vessel", "send", "take", "project"}, sb))
                         .executes(c -> act(c, 0, ""))
                         .then(Commands.argument("number", IntegerArgumentType.integer(0)).executes(c -> act(c, IntegerArgumentType.getInteger(c, "number"), ""))
                                 .then(Commands.argument("word", StringArgumentType.word()).executes(c -> act(c, IntegerArgumentType.getInteger(c, "number"), StringArgumentType.getString(c, "word")))))))
@@ -133,14 +134,7 @@ final class AvatarPathCommand {
         ServerPlayer p = c.getSource().getPlayerOrException();
         List<AvatarRoster.Individual> l = AvatarRoster.list(AvatarPathService.owner(p));
         int n = IntegerArgumentType.getInteger(c, "number");
-        String name = AvatarRecords.cleanName(StringArgumentType.getString(c, "name"));
-        if (n > l.size() || name == null) return tell(c, "No such avatar, or an empty name.");
-        AvatarRoster.Individual i = l.get(n - 1);
-        var body = AvatarPathService.body(p.server, p.getUUID(), i);
-        i.name = name;
-        if (body != null) body.setCustomName(Component.literal(name));
-        else if (!i.out && !i.body.isEmpty()) i.body.putString("CustomName", Component.Serializer.toJson(Component.literal(name), p.registryAccess()));
-        AvatarRoster.get(p.server).setDirty();
-        return tell(c, "Named " + name + ".");
+        if (n > l.size() || !AvatarPathService.rename(p, l.get(n - 1), StringArgumentType.getString(c, "name"))) return tell(c, "No such avatar, or an empty name.");
+        return tell(c, "Named " + l.get(n - 1).name + ".");
     }
 }
