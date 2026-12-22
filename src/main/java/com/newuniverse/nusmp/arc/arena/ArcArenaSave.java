@@ -22,7 +22,7 @@ import java.util.UUID;
 public final class ArcArenaSave extends SavedData {
     public static final String NAME = "nusmp_arc_arena";
     /** Bump when an arena's formula or palette changes in a way that a built arena should be told about (the repair lays the missing and changed blocks). */
-    public static final int BUILD_VERSION = 1;
+    public static final int BUILD_VERSION = 2;   // 2: the Floating Island of the Dead was redone (towers, bone crown, spokes, graves); older sites are repaired to the new formula on the next visit
     /** The most chosen-boss entries kept (the oldest goes first), so a server that thousands once visited does not grow without end. */
     public static final int MAX_PICKS = 4096;
 

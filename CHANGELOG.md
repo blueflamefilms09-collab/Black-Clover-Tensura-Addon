@@ -1,5 +1,24 @@
 # Changelog
 
+## 7.6.0: Nameless dungeon traps, safe circles, floor 1 waves
+
+- **NEW (Nameless lane f9d8cf54b):** dungeon traps (falling floor, poison mist, chain bridge, teleport trap) that fire only on saved tiles; safe circles; a floor 1 three-wave monster room; admin command `dungeon trap safe|waves`. Also since the last merge: Jean's staff version C skull, island arena redo (arena build version 2), furnace core hint and glow, a 300 s safety timer.
+- **FIXED:** the earlier trap commit fired on vanilla waxed copper in trial chambers; traps now fire only on saved tiles. That earlier commit was never released on its own.
+- **COST:** no new packets; trap and wave work runs only inside the dungeon while players are in it (see the lane's notes in docs/owner/handoff).
+- **NOT DONE / caveats:** not played in a game.
+
+## 7.5.4: Dimension Sword drawn as real Shinso swords, slower flight
+
+- **REPLACED (Shinso lane 8491c712):** the Dimension Sword's four thin light-beam blades are now the real Shinso item model (client only, drawn via ItemRenderer), hanging point-down around the wielder and tipping forward to fly; the flight is slower and shorter (effect life 26 to 44 ticks, 8 blocks over about 30 ticks). The generic weapon constructs are removed from that effect only. Damage unchanged.
+- **COST (worst case, client only):** at most 3 casts drawn at once, 12 sword models, up to about 60,000 quads for about 2.2 s, within 24 blocks; the server sends one packet fewer per cast.
+- **NOT DONE / caveats:** the hanging pose is confirmed in the lane's screenshot; the flight is NOT seen (both mid-flight shots missed the swords); not played in a game; no mock-up shown to the owner first.
+
+## 7.5.3: Shinso Finishing Flash seen, Dimension Sword blades, Takeover pill
+
+- **FIXED / CHANGED (Shinso lane 3037e46d):** Finishing Flash confirmed in the lane's screenshot as a horizontal cut (the earlier pictures were bad because the screenshot camera never turned; new stage 80 turns it). Dimension Sword draws 4 custom spectral blades in the Shinso make (silver blade, gold guard, cyan gem; 18 quads; they hang point-down and tip forward only while launching). The Takeover bar is a small pill (<=214x28).
+- **COST:** client only; 4 small blades per cast, 18 quads each cast, no new packets.
+- **NOT DONE / caveats:** the blades' final pose (3037e46d) was not yet seen in a picture when merged; the red/green marker dots are not distinguishable; no mock-up shown to the owner first (rules 7, 26); not played in a game.
+
 ## 7.5.2: Shinso Finishing Flash direction fix
 
 - **FIXED (Shinso lane b93335886):** effect packets now start where the wielder stood before the cast; the Finishing Flash line was drawn end-on from the landing spot (that is why it looked like a vertical beam). Includes the lane's debug log and start/end markers for the screenshot run, and new in-game screenshots (docs only).

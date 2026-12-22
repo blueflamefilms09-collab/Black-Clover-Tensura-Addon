@@ -201,6 +201,7 @@ public class NamelessBoss extends ArcBoss {
             poise.tick(now);
             noteCast();
             if (now % 20 == 0) smarts(sl, now);
+            if (now % 20 == 0 && lock.up()) for (net.minecraft.core.BlockPos cp : coreBlocks) if (cp != null) NamelessFx.burst(sl, NamelessFx.HELL, Vec3.atCenterOf(cp).add(0, 1.0, 0), 4, 0.3);   // the cores glow: a small plume each second while the lock is up
             if (gravUntil > now) tickGravity(sl, now);
             tickPool(sl, now);
             if (drainUntil > now) tickDrain(sl, now);
@@ -445,7 +446,7 @@ public class NamelessBoss extends ArcBoss {
             }
             if (source.getEntity() instanceof ServerPlayer p && now - hintAt >= 200) {
                 hintAt = now;
-                p.sendSystemMessage(Component.literal("Your blow passes through him. Break his lock: steal his Space-Time Magic, or destroy the grudge furnace.").withStyle(net.minecraft.ChatFormatting.GRAY));
+                p.sendSystemMessage(Component.literal("Your blow passes through him! Break his lock: destroy the 3 glowing crying-obsidian cores on the ring round the arena (break each block), or steal his Space-Time Magic.").withStyle(net.minecraft.ChatFormatting.GRAY));
             }
             return 0f;
         }
@@ -704,6 +705,19 @@ public class NamelessBoss extends ArcBoss {
     /** A blink inside the arena (false when his body does not fit or the spot is outside it). */
     boolean warp(Vec3 dest) { return dest != null && withinLeash(dest) && blinkTo(dest); }
 
+    /** A title card for the players in the arena, plus a sound and a ring of fire: the intro and the defeat. Server only, once per fight start and once per death (<= 16 players). */
+    void titleCard(String title, String sub, float pitch) {
+        if (!(level() instanceof ServerLevel sl)) return;
+        int n = 0;
+        for (LivingEntity f : foes(60.0)) {
+            if (n++ >= 16 || !(f instanceof ServerPlayer p)) continue;
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetTitleTextPacket(Component.literal(title).withStyle(net.minecraft.ChatFormatting.DARK_PURPLE)));
+            p.connection.send(new net.minecraft.network.protocol.game.ClientboundSetSubtitleTextPacket(Component.literal(sub).withStyle(net.minecraft.ChatFormatting.GRAY)));
+        }
+        NamelessFx.ring(sl, NamelessFx.HELL, position(), 8.0, 24);
+        sl.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.WITHER_AMBIENT, net.minecraft.sounds.SoundSource.HOSTILE, 2.0f, pitch);
+    }
+
     // ================================================================ speech, fight start and end
     @Override
     protected void onFightStart() {
@@ -725,6 +739,7 @@ public class NamelessBoss extends ArcBoss {
         lastBlasted = false;
         finishQueued = false;
         restoredLast = false;
+        titleCard("NAMELESS", "King of the Dead", 1.0f);                                                    // intro: a card, a laugh, a ring of hell fire
         if (NamelessConfig.speak()) say("Welcome, little ones. Let us play.");
     }
 

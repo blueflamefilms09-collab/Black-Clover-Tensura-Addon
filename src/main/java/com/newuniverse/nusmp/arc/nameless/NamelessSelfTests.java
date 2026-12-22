@@ -38,6 +38,7 @@ public final class NamelessSelfTests {
         SelfTests.register("nameless.floors.elites", NamelessSelfTests::elites);
         SelfTests.register("nameless.dungeon.plan", NamelessSelfTests::dungeonPlan);
         SelfTests.register("nameless.dungeon.cores", NamelessSelfTests::cores);
+        SelfTests.register("nameless.dungeon.traps", NamelessSelfTests::traps);
         SelfTests.register("nameless.npc.island", NamelessSelfTests::island);
         SelfTests.register("nameless.loot.pool", NamelessSelfTests::lootPool);
         SelfTests.register("nameless.loot.sceptre", NamelessSelfTests::sceptre);
@@ -406,6 +407,20 @@ public final class NamelessSelfTests {
         }
         for (net.minecraft.core.BlockPos p : cores) if (p != null) bad.add("a core was not cleared");
         return result(bad, "the furnace cores stand on a ring and are cleared again");
+    }
+
+    private static SelfTests.Result traps(MinecraftServer server) {
+        List<String> bad = new ArrayList<>();
+        for (DungeonTraps.Kind k : DungeonTraps.Kind.values()) {
+            var b = DungeonTraps.block(k);
+            if (b == net.minecraft.world.level.block.Blocks.AIR) bad.add(k + ": the marker block " + k.block() + " does not exist");
+        }
+        int[] c = DungeonPlan.centre(10, "trap_corridor"), h = DungeonPlan.centre(10, "hall");
+        if (c == null || h == null || c[0] + DungeonTraps.TELEPORT_OFFSET[0] != h[0] || c[1] + DungeonTraps.TELEPORT_OFFSET[2] != h[1]) bad.add("the teleport offset does not lead from the corridor to the hall");
+        DungeonTraps.Spots spots = new DungeonTraps.Spots();
+        spots.tiles.put(42L, DungeonTraps.Kind.SAFE);
+        if (DungeonTraps.Spots.load(spots.save(new net.minecraft.nbt.CompoundTag(), server.registryAccess()), server.registryAccess()).tiles.get(42L) != DungeonTraps.Kind.SAFE) bad.add("a saved trap tile does not load back");
+        return result(bad, "the trap markers exist, saved tiles load back and the teleport trap leads into the hall");
     }
 
     private static SelfTests.Result ogre(MinecraftServer server) {
