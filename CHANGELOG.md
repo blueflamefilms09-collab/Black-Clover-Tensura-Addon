@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.12.0: The new F7 menu ("World Seal"), from the UI lane
+
+- **NEW (owner approved the look; menu screenshots seen by the owner):** World Seal kit (flat fills, ribbon tabs), **our own Skills tab** (only the skills you know, grouped by anime: Black Clover in full, DB, DM, ...), the Status tab in the new look, a **magical grimoire boot-up** (2.4 s, any key skips, setting to turn it off), a smooth font (Carlito TTF through one access-transformer line), shot scene `[shot-newui]` (stages 200-206). Tests: `SealLookTest`, `SkillSeriesTest`, `GrimoireBootTest`.
+- **REPLACED, only while the client setting `visual.newUi` is on (default on):** the ring view, its intro and the Skills launcher. Turn the setting off and the old menu comes back.
+- **KEPT:** the whole old menu, Tensura's skill window (linked at the bottom of the Skills page), every other screen, the HUD (no new HUD: owner rejected the HUD mock-up).
+- **COST:** client only: no packets, no server work. Menu frame about a few hundred flat fills; the boot-up under 1,500 fills per frame for 2.4 s.
+- **NOT DONE / caveats:** not clicked by a person; other GUI scales and window sizes unseen; a skill the series table does not know shows under "Multiverse". **Found, not fixed:** `/skilltest grant` says "Granted" even when learning fails for lack of magicule (`SkillAdmin.grant` ignores what `learnSkill` returns).
+
 ## 7.11.1: Fix the build of 7.10.0 / 7.11.0 (tab height test)
 
 - **FIXED:** `AdvancementLayoutTest` still limited a tab to 32 rows, which the 9 merged tabs go over on purpose (Black Clover 127, Souls 116, Skills 87, Gacha 62). The limit is now 130 rows. 7.10.0 and 7.11.0 did not build because of this, so **use 7.11.1**; it contains everything of both.

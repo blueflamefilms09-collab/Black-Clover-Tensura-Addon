@@ -13,6 +13,10 @@ import com.newuniverse.nusmp.elite.hub.HubNet;
 import com.newuniverse.nusmp.elite.hub.QuestText;
 import io.github.manasmods.tensura.client.screen.AbilityCategoriesScreen;
 import io.github.manasmods.tensura.util.EnergyHelper;
+import com.newuniverse.nusmp.book.GrimoireBook;
+import com.newuniverse.nusmp.skilltree.unique.LegacySkill;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
@@ -20,8 +24,11 @@ import net.minecraft.client.resources.language.I18n;
 import net.minecraft.world.effect.MobEffectInstance;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 /**
  * Why: the data of the list pages of the hub (Status, Quests, Multiverse, Settings, and the lock page), read from what the client already holds and cooked into a {@link HubListBody} once per open or refresh (never
@@ -108,13 +115,42 @@ final class HubCards {
         boolean fx = UiThemeOptions.hubFx(), motion = UiThemeOptions.motion();
         b.toggle(0xFFC0C8D8, tr("settings.fx"), tr(fx ? "settings.on" : "settings.off"), fx, () -> { UiThemeOptions.setFlag(UiThemeOptions.HUB_FX, !UiThemeOptions.hubFx()); host.refresh(); });
         b.toggle(0xFFC0C8D8, tr("settings.motion"), tr(motion ? "settings.on" : "settings.off"), motion, () -> { UiThemeOptions.setFlag(UiThemeOptions.MOTION, !UiThemeOptions.motion()); host.refresh(); });
+        boolean seal = UiThemeOptions.newUi();
+        b.toggle(0xFFC0C8D8, tr("settings.newui"), tr(seal ? "settings.on" : "settings.off"), seal, () -> { UiThemeOptions.setFlag(UiThemeOptions.NEW_UI, !UiThemeOptions.newUi()); host.refresh(); });
+        boolean boot = UiThemeOptions.bootAnimation();
+        if (seal) b.toggle(0xFFC0C8D8, tr("settings.boot"), tr(boot ? "settings.on" : "settings.off"), boot, () -> { UiThemeOptions.setFlag(UiThemeOptions.BOOT_ANIMATION, !UiThemeOptions.bootAnimation()); host.refresh(); });
+        if (seal && boot) b.row(0xFFC0C8D8, tr("settings.bootreplay"), "", true, () -> { MultiverseHubScreen.replayBoot(); host.open(new MultiverseHubScreen(null)); });
         boolean icons = UiThemeOptions.hubIcons();
         b.toggle(0xFFC0C8D8, tr("settings.icons"), tr(icons ? "settings.on" : "settings.off"), icons, () -> { UiThemeOptions.setFlag(UiThemeOptions.HUB_ICONS, !UiThemeOptions.hubIcons()); host.refresh(); });
         int size = UiThemeOptions.hubSize();
         b.row(0xFFC0C8D8, tr("settings.winsize"), size >= HubLayout.MAX_SIZE ? tr("settings.winsize.full") : tr("settings.winsize.note", size), true, () -> { UiThemeOptions.setHubSize(HubLayout.nextSize(UiThemeOptions.hubSize())); host.refresh(); });
-        b.row(0xFFC0C8D8, tr("settings.intro"), UiThemeOptions.hubIntroSeen() ? "" : tr("settings.intro.queued"), true, () -> { UiThemeOptions.setFlag(UiThemeOptions.HUB_INTRO_SEEN, false); host.refresh(); });
+        if (!seal) b.row(0xFFC0C8D8, tr("settings.intro"), UiThemeOptions.hubIntroSeen() ? "" : tr("settings.intro.queued"), true, () -> { UiThemeOptions.setFlag(UiThemeOptions.HUB_INTRO_SEEN, false); host.refresh(); });
         b.row(0xFFC0C8D8, tr("settings.size"), "", true, () -> host.open(new GuiSizeScreen(host.screen(), null)));
         b.row(0xFFC0C8D8, tr("settings.move"), "", true, () -> host.open(new GuiMoveScreen(host.screen())));
+        return b.build();
+    }
+
+    // ---------------------------------------------------------------- Skills (new look): only what the player knows, one card per anime
+    static HubListBody skills(Font font, int w, HubListBody.Host host) {
+        HubListBody.Builder b = new HubListBody.Builder(font, w);
+        Map<SkillSeries.Series, List<String>> groups = new EnumMap<>(SkillSeries.Series.class);
+        var storage = Minecraft.getInstance().player == null ? null : SkillAPI.getSkillsFrom(Minecraft.getInstance().player);
+        if (storage != null) {
+            for (ManasSkillInstance inst : new ArrayList<>(storage.getLearnedSkills())) {
+                var skill = inst.getSkill();
+                var id = skill.getRegistryName();
+                if (id == null || skill instanceof LegacySkill) continue;                                   // retired stubs are not skills the player has
+                var name = skill.getName();
+                String type = skill instanceof GrimoireBook ? "Grimoire" : skill.getClass().getSimpleName();
+                groups.computeIfAbsent(SkillSeries.of(id.getNamespace(), id.getPath(), type), k -> new ArrayList<>()).add(name == null ? id.getPath() : name.getString());
+            }
+        }
+        if (groups.isEmpty()) b.card(0xFFC0C8D8, tr("skills.none"), List.of(tr("skills.none.hint")), -1f, null);
+        groups.forEach((series, names) -> {
+            Collections.sort(names);
+            b.card(0xFF000000 | series.rgb, series.label, names, -1f, Integer.toString(names.size()));
+        });
+        b.row(0xFF9A7CFF, tr("skills.open"), "", true, () -> host.openWatched(new AbilityCategoriesScreen(AbilityCategoriesScreen.AbilityType.SKILL)));
         return b.build();
     }
 
