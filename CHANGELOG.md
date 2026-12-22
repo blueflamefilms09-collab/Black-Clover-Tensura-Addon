@@ -1,5 +1,28 @@
 # Changelog
 
+## 7.14.0: Summoner Grimoire fix + Krena's own kit (two hand-over packs imported)
+
+Both packs came from other sessions' unpushed branches (the owner's uploads), based on 7.9.0; merged here on top of 7.13.1. Their own version numbers (7.9.1 and 7.10.0) are folded into this one release.
+
+### From the Summoner pack (was 7.9.1): Grimoire Make button
+- **FIXED (cause found):** the Make button was grey for a real reason, but the book hid it. Every card you had not made before is "not found yet", and for those the red line only said "Not found yet: made directly". The real block was almost always missing **Summoning Crystals** (Rank E and up need 1 to 6; crafted from amethyst, 4 shards = Rank H and 3 of a rank = 1 of the next, or dropped by bosses and dungeon chests). The Create page also opened on the highest-rank card, which always needs crystals. Now the red line gives the real reason (crystals, magicules or a full book), the crystal line names the item and how to get it, and the page opens on the best card you can make now.
+- **FIXED:** the book's own once-a-second refresh counted as a click, so a Make click in the 5 ticks after it was silently thrown away. The refresh now has its own limit.
+- **NEW:** one rule for "why is Make grey" (`GrimoireRules.makeBlock`), used by the server; test `GrimoireRulesTest.makeIsGreyOnlyForARealReason` (the owner's case: plenty of magicules, no crystal) and a check that the button and Create always agree.
+- **KEPT:** all prices, crystal counts, slots and ids. No balance number changed.
+- **COST:** none new (one comparison per offer when the book refreshes).
+- **NOT DONE / caveats:** not played in a game. If Make is still grey with crystals in the main inventory (not the off-hand), free book space and enough magicules, tell me what the red line says.
+
+### From the Party pack (was 7.10.0): Krena's own kit, slice 1
+- **REPLACED (rule 5):** Krena's three skills (`limit_break`, `sword_saint`, `heavenly_rider_emperor`) now run her own class `KrenaSkill` instead of the shared template. Same ids, so old saves load. Moves: Extra 4 (Limit Break, Slash, Riposte, Wind Step), Unique 6 (True Slash, Flying Sword, Phoenix Break, Healing Sword, **Overlord Sword** at 25 % mastery, Guard Break at 75 %), Ultimate 8 (Limit Break with no weakness, Dragon Aura, **Mount Dragon**, Super Charge (30 blocks from a dragon's back), **Rider Dive** (only mounted), Dimension Cut, Karma Flight, Wyrm Call). Each move has its own effect shape and colour. Plan and sources: `docs/owner/summoner_pack/party/krena.md`.
+- **NEW:** costs 2 / 4 / 6 % of max magicules (floor 50 / 200 / 1,000) through `BalanceLaw.cost`; damage still through `SkillDamage` / `BalanceLaw` (owner-approved numbers). Mount Dragon rides the nearest friendly dragon follower of the Summoner (Dradra, Dragon) within 12 blocks; pressed again, she gets off.
+- **NEW:** advancements `followers/summoner_krena_overlord` (The Overlord's Blade) and `followers/summoner_krena_rider` (Dragon Rider), under the party advancements of the Followers tab (event `party.krena.move <move>`). Pure test `KrenaKitTest`; smoke self-test `skill.krena`.
+- **KEPT:** the shared party moves and both old move lists; server setting **`krenaKit`** (default true) = false gives the shared moves back (`partyRework` then picks which list). All other heroes unchanged (the new hooks in `PartyHeroSkill` default to the old behaviour). `tools/party/gen_party.py` now writes `KrenaSkill` for her ids.
+- **ADMIN:** `/skilltest grant|revoke|cooldowns|refill|mastery|check <player> limit_break|sword_saint|heavenly_rider_emperor` (from the registry); server setting `krenaKit`.
+- **COST (worst case):** one foe query (16 foes, 6 hits) or one 12-block follower query per cast and one effect packet to nearby players through the VFX budget; nothing ticks between casts; no new entities (she rides an existing follower).
+- **NOT DONE / caveats:** nothing was played in a game; not compiled locally (no JDK 21 here, CI is the build). The dragon is not steered by her (the Summoner's dragons are not rideable species, so she sits on it while it fights; making dragons steerable is the Summoner lane's file). Her own wyvern mount, the 3D great sword (Better Combat, engravings) and new skill icons are the next slices. Overlord Sword has no 1 s wind-up yet; "Dimension Cut ignores 50 % armour" is still only the shared `pierce` flag.
+
+- **CAVEATS (both packs):** neither was compiled or played by their authors; they are only checked by this release's CI. The rest of the party plan (Dogora ... Shia) is plan documents only, nothing built.
+
 ## 7.13.1: Fix the Multiverse Guide crafting recipe
 
 - **FIXED:** the crafted Multiverse Guide (book + magic stone) never loaded: the game logged "Parsing error loading recipe multiverse_guide_book" because a recipe's book pages must be json strings, not objects. The book given at first login was never affected (it is built in code). `GuideBookPagesTest` now checks the page format.
