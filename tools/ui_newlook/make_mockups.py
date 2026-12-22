@@ -233,7 +233,7 @@ def skills_tab(K, name, title, sub, chips):
     startrack(img, px + 22, y + 300, 298, .62, K["accent"], K, "Mastery", "620 / 1000")
     for i, (a, b) in enumerate([("Cost", "12% magicule"), ("Cooldown", "18 s"), ("Bound key", "slot 2")]):
         text(img, px + 22, y + 328 + i * 26, a, K["dim"]); text(img, px + 320, y + 328 + i * 26, b, K["text"], right=True)
-    for i, ln in enumerate(["Stops time in a small sphere.", "Allies inside keep moving;", "all else waits for you."]):
+    for i, ln in enumerate(["Stops time in a sphere.", "Allies inside keep moving;", "all else waits for you."]):
         text(img, px + 22, y + 424 + i * 22, ln, K["text"])
     button(img, px + 22, y + 516, 144, "Equip", K, True); button(img, px + 178, y + 516, 142, "Details", K)
     img.convert("RGB").save(OUT + name)
