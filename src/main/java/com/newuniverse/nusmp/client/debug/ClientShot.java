@@ -306,11 +306,11 @@ public final class ClientShot {
             case 65 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 66; wait = 40; }
             case 66 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
-                for (String s : new String[]{"firebolt", "ki", "summoner", "book_time"}) mc.player.connection.sendCommand("tensura edit @s ability grant anime_multiverse:" + s);
+                for (String s : new String[]{"firebolt", "ki", "summoner", "book_time"}) mc.player.connection.sendCommand("skilltest grant @s " + s);
                 stage = 201;
                 wait = 60;
             }
-            case 201 -> { mc.options.hideGui = false; mc.setScreen(new com.newuniverse.nusmp.client.hub.MultiverseHubScreen(null)); stage = 202; wait = 24; }
+            case 201 -> { mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.setScreen(new com.newuniverse.nusmp.client.hub.MultiverseHubScreen(null)); stage = 202; wait = 24; }
             case 202 -> { shot(mc, "system_newui_0_boot"); stage = 203; wait = 80; }
             case 203 -> { shot(mc, "system_newui_1_status"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.SKILLS); stage = 204; wait = 30; }
             case 204 -> { shot(mc, "system_newui_2_skills"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.CODEX); stage = 205; wait = 30; }
@@ -567,7 +567,8 @@ public final class ClientShot {
 
     /** Any screen the mod opens on joining (a questionnaire, a notice) is closed so the camera can see the body. */
     private static void keepClear(Minecraft mc) {
-        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)) mc.setScreen(null);
+        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
