@@ -17,6 +17,7 @@
 7. Quest-line and sigil bosses rework + model upgrade for all NPCs; Tensura armour study; Blender rebuild of all armours with before/after.
 
 ## May remove, ask first (nothing is removed until the owner answers yes)
+- Skill audit 2026-12-22: see `docs/owner/skill_audit.md` (sections A and B). Proposals only; the owner decides item by item.
 - `weapon_meshes/flat_parts_old/` (~42 MB raw): old weapon part files kept by the keep-the-old rule. Needs a yes.
 - Old/legacy sprite folders (`textures/skill_old`, any `*_old`): needs a check that nothing still references them, then a yes.
 - Lossy options (not done): 8-bit palette for weapon_vu textures, downscale 1024px weapon textures to 512px, lower ogg bitrate.
