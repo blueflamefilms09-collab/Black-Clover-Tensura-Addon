@@ -21,6 +21,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.language.I18n;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffectInstance;
 
 import java.util.ArrayList;
@@ -118,6 +119,8 @@ final class HubCards {
         boolean seal = UiThemeOptions.newUi();
         b.toggle(0xFFC0C8D8, tr("settings.newui"), tr(seal ? "settings.on" : "settings.off"), seal, () -> { UiThemeOptions.setFlag(UiThemeOptions.NEW_UI, !UiThemeOptions.newUi()); host.refresh(); });
         boolean boot = UiThemeOptions.bootAnimation();
+        boolean grim = UiThemeOptions.grimoireSkin();
+        if (seal) b.toggle(0xFFC0C8D8, tr("settings.grimoire"), tr(grim ? "settings.on" : "settings.off"), grim, () -> { UiThemeOptions.setFlag(UiThemeOptions.GRIMOIRE_SKIN, !UiThemeOptions.grimoireSkin()); host.refresh(); });
         if (seal) b.toggle(0xFFC0C8D8, tr("settings.boot"), tr(boot ? "settings.on" : "settings.off"), boot, () -> { UiThemeOptions.setFlag(UiThemeOptions.BOOT_ANIMATION, !UiThemeOptions.bootAnimation()); host.refresh(); });
         if (seal && boot) b.row(0xFFC0C8D8, tr("settings.bootreplay"), "", true, () -> { MultiverseHubScreen.replayBoot(); host.open(new MultiverseHubScreen(null)); });
         boolean icons = UiThemeOptions.hubIcons();
@@ -133,7 +136,9 @@ final class HubCards {
     // ---------------------------------------------------------------- Skills (new look): only what the player knows, one card per anime
     static HubListBody skills(Font font, int w, HubListBody.Host host) {
         HubListBody.Builder b = new HubListBody.Builder(font, w);
+        if (UiThemeOptions.grimoireSkin()) b.grimoire();
         Map<SkillSeries.Series, List<String>> groups = new EnumMap<>(SkillSeries.Series.class);
+        Map<SkillSeries.Series, ResourceLocation> icons = new EnumMap<>(SkillSeries.Series.class);   // the first grimoire's icon stands for Black Clover
         var storage = Minecraft.getInstance().player == null ? null : SkillAPI.getSkillsFrom(Minecraft.getInstance().player);
         if (storage != null) {
             for (ManasSkillInstance inst : new ArrayList<>(storage.getLearnedSkills())) {
@@ -142,12 +147,15 @@ final class HubCards {
                 if (id == null || skill instanceof LegacySkill) continue;                                   // retired stubs are not skills the player has
                 var name = skill.getName();
                 String type = skill instanceof GrimoireBook ? "Grimoire" : skill.getClass().getSimpleName();
-                groups.computeIfAbsent(SkillSeries.of(id.getNamespace(), id.getPath(), type), k -> new ArrayList<>()).add(name == null ? id.getPath() : name.getString());
+                var series = SkillSeries.of(id.getNamespace(), id.getPath(), type);
+                if (skill instanceof GrimoireBook book) icons.putIfAbsent(series, book.getSkillIcon());
+                groups.computeIfAbsent(series, k -> new ArrayList<>()).add(name == null ? id.getPath() : name.getString());
             }
         }
         if (groups.isEmpty()) b.card(0xFFC0C8D8, tr("skills.none"), List.of(tr("skills.none.hint")), -1f, null);
         groups.forEach((series, names) -> {
             Collections.sort(names);
+            b.next(series == SkillSeries.Series.TENSURA, icons.get(series));                          // grimoire skin: Tensura's long list has the right page
             b.card(0xFF000000 | series.rgb, series.label, names, -1f, Integer.toString(names.size()));
         });
         b.row(0xFF9A7CFF, tr("skills.open"), "", true, () -> host.openWatched(new AbilityCategoriesScreen(AbilityCategoriesScreen.AbilityType.SKILL)));

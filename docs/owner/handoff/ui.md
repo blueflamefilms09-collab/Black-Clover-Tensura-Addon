@@ -20,3 +20,8 @@ TESTS: SealLookTest, SkillSeriesTest, GrimoireBootTest, existing hub source-scan
 SEEN IN GAME: screenshot run of 2026-12-22 (`docs/previews/ingame/system_newui_*.jpg`): boot-up, Status, Skills with five series, Codex, Settings. Release with this code: v7.9.0-b1638.
 CAVEATS: not clicked by a person; other GUI scales and window sizes unseen; only one boot frame captured in game. A skill nothing maps shows under "Multiverse". "Gacha followers" and "Hell Mode" are our group names. Only the hub uses the new font. No 9-slice texture atlas: the kit is flat fills. The boot-up is 2.4 s (owner asked for a magical grimoire), not the 1.2 s of the first design. No HUD work (owner keeps Tensura's bars and said no main-screen UI unless needed).
 FOUND, not fixed (outside this lane): `/skilltest grant` answers "Granted" even when learning fails for lack of magicule (`skill/admin/SkillAdmin.grant` ignores what `learnSkill` returns).
+
+## Black Clover grimoire skin (owner: "Build grimoire skin")
+NEW: `client/ui/kit/GrimoireSkin`: on the Skills tab of the new menu: leather cover, parchment, spine fold, red ribbons, clover seal; the groups spread over two pages (Tensura and the "open Tensura's skill screen" button on the right), the grimoire's icon on the Black Clover card. CLIENT setting `visual.grimoireSkin` (default on), Settings row "Grimoire skin on Skills". REPLACED: the night look of that one tab (switch off to get it back). KEPT: every other tab, the old menu.
+COST: client only; about 1,300 flat fills and one 16x16 icon quad more than the night look, no allocation per frame.
+CAVEATS: only the Skills tab wears it.

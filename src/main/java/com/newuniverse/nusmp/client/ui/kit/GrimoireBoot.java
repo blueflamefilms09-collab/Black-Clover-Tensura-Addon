@@ -145,7 +145,7 @@ public final class GrimoireBoot {
     }
 
     /** Four heart shaped leaves on the diagonals with a gap between them, and a stem; drawn as one run per row and leaf. */
-    private static void clover(Fill f, int cx, int cy, int r, int rgb, float a) {
+    static void clover(Fill f, int cx, int cy, int r, int rgb, float a) {
         if (r < 3) return;
         for (int y = -r; y <= r; y++) {
             int from = 0;

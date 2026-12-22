@@ -81,7 +81,11 @@ public final class SealKit {
 
     /** A tab: a ribbon bookmark with a swallow tail. */
     public static void ribbon(GuiGraphics g, int x, int y, int w, int h, boolean active, float hover, float a) {
-        int fill = argb(active ? ACCENT2 : UiMath.mix(0xFF000000 | RIBBON, 0xFF000000 | ACCENT2, hover * 0.5f), a), line = argb(active ? HI : LINE, a);
+        ribbon(g, x, y, w, h, argb(active ? ACCENT2 : UiMath.mix(0xFF000000 | RIBBON, 0xFF000000 | ACCENT2, hover * 0.5f), a), argb(active ? HI : LINE, a));
+    }
+
+    /** The same ribbon in the given ARGB colours (the skins). */
+    public static void ribbon(GuiGraphics g, int x, int y, int w, int h, int fill, int line) {
         for (int row = 0; row < h; row++) {
             int x1 = x + w - SealGeom.tail(row, h);
             g.fill(x, y + row, x1, y + row + 1, row == 0 || row == h - 1 ? line : fill);

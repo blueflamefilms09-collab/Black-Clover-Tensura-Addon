@@ -25,7 +25,7 @@ public final class UiThemeOptions {
     public static final ModConfigSpec.BooleanValue HUB_ICONS;
     public static final ModConfigSpec.IntValue HUB_SIZE;
     // ---- visual.newUi / visual.bootAnimation: the World Seal look (client/ui/kit)
-    public static final ModConfigSpec.BooleanValue NEW_UI, BOOT_ANIMATION;
+    public static final ModConfigSpec.BooleanValue NEW_UI, BOOT_ANIMATION, GRIMOIRE_SKIN;
     // ---- ui.greatSpirit.*
     public static final ModConfigSpec.ConfigValue<String> GS_SKIN, GS_QUALITY, GS_NOTICE_CORNER;
     public static final ModConfigSpec.BooleanValue GS_NOTICES, GS_CLOVER_ICONS;
@@ -73,6 +73,8 @@ public final class UiThemeOptions {
         b.push("visual");
         NEW_UI = b.comment("The new menu look (World Seal): notched plates, the seal, ribbon tabs on the F7 Multiverse menu. false = the previous menus (the ring of nodes). Looks only.")
                 .define("newUi", true);
+        GRIMOIRE_SKIN = b.comment("The Black Clover grimoire skin on the Skills tab of the new F7 menu. false = the night look, as the other tabs. Looks only.")
+                .define("grimoireSkin", true);
         BOOT_ANIMATION = b.comment("The short boot-up of the new F7 menu (1.2 s, once per game session, any key or click skips it). false = it opens at once.")
                 .define("bootAnimation", true);
         b.pop();
@@ -137,6 +139,8 @@ public final class UiThemeOptions {
     }
 
     public static boolean newUi() { return get(NEW_UI); }
+
+    public static boolean grimoireSkin() { return get(GRIMOIRE_SKIN); }
 
     public static boolean bootAnimation() { return get(BOOT_ANIMATION); }
 
