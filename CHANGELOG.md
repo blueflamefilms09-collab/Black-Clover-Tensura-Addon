@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.8.0: Creator of Avatars (Unique), slices 1 and 2
+
+- **NEW (Avatars lane fb89ecbf4):** Unique skill **Creator of Avatars** (`creator_of_avatars`). Slice 1: make / deploy / dismiss avatars on Tensura clone bodies, saved roster (wounds, gear, growth kept; a killed avatar is gone and its place reopens after 7 real days), sold as a scroll by the Old Witch to a buyer with Body Double mastered and 300,000 max EP (not in the random pool), skill-name colour, animated icon, advancement "More Than One Life". Slice 2: **Focus** (camera and keys move to the avatar; your own body stays put and can be hurt), **Return** (same mode, the comma key, or `/avatarpath return`), **Orders** (follow / hold / guard / retreat, saved), at most 3 avatars out at once.
+- **REPLACED:** nothing. **KEPT:** the old Avatar companion system (`avatar/*`, Genesis Core) and every id.
+- **ADMIN / SETTINGS:** `/skilltest grant <player> creator_of_avatars`; `/avatarpath list|name|focus|return|order`; `/avatarpath admin grant|list|age <seconds>|clear <player>` (level 2); server settings `avatarsPath`, `avatarMaxSlots`, `avatarFastTest`, `avatarAwake` (3), `avatarFocusRange` (48).
+- **COST (worst case):** per avatar out one entity and one body save every 5 s (100 players x 3 = 300 bodies = 3 saves a tick); per focused player one small input packet a tick up, at most one short hit ray a second; no quads of our own.
+- **NOT DONE / caveats:** nothing was played in a game; Focus, steering and the camera need a real client; races, Karma ladder, Customize, shared skills, Persona, Cloud, Projection, claims/PvP/teams and the God of Avatars are later slices; before the Carry step Dismiss keeps all items; a dragon-ball wish can still grant the skill. The lane noted one flaky smoke line (`magic.mana_method.lightning`) on one run.
+
 ## 7.7.2: Shinso skill labels and held-form screenshots
 
 - **CHANGED (Shinso lane ebcf7abd1):** shorter names for the longest skills (Convergence shows as Converge); the held-form screenshot scene frames the forms fully with the first-person hand.

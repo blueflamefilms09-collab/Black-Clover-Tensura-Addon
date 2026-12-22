@@ -4,7 +4,7 @@ license="All rights reserved"
 
 [[mods]]
 modId="anime_multiverse"
-version = "7.7.2"
+version = "7.8.0"
 displayName="Anime Multiverse"
 logoFile="logo.png"
 logoBlur=false

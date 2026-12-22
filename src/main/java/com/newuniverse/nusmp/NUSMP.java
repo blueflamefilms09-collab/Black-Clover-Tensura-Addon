@@ -157,6 +157,7 @@ public class NUSMP {
         com.newuniverse.nusmp.gnome.GnomeBoot.init(modEventBus, modContainer);      // the Gnome (Earth Spirit): its sound events, nusmp/nusmp-gnome-server.toml (magic.gnome), the key packet, the events, self-test magic.gnome
 
         com.newuniverse.nusmp.firecast.FireCastBoot.init(modEventBus, modContainer);                                      // fire casting: Magna's Soul Bat, nusmp/nusmp-firecast-server.toml (magic.fireCasting), the key packet, the events, self-test magic.fire_casting
+        com.newuniverse.nusmp.skill.avatarpath.AvatarPathBoot.init(modContainer);                                        // Creator of Avatars: nusmp/nusmp-avatars-server.toml (avatarsPath)
         com.newuniverse.nusmp.skill.pact.PactBoot.init(modEventBus, modContainer);                                       // Silver Tongue / Mephisto: nusmp/nusmp-pact-server.toml (silverTongue)
         com.newuniverse.nusmp.companion.CompanionBoot.init(modEventBus, modContainer);                                  // companions: the talk screen, gifts / high five / stances / pouch, followers through dimensions, speech bubbles, the sample companion (Charmy), nusmp/nusmp-companions-server.toml (companions.enabled), the packets, the events, self-tests magic.companions.*
         com.newuniverse.nusmp.sylph.SylphBoot.init(modEventBus, modContainer);                                            // the Sylph: Yuno's wind Spirit Lord, her sounds, nusmp/nusmp-sylph-server.toml (magic.sylph), the key packet, the events, self-test magic.sylph
@@ -301,6 +302,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.gacha.GachaClient.init(modEventBus);      // 6.11.0: the Unlimited Gacha screen and follower renderer
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
+            com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
             com.newuniverse.nusmp.client.lords.LordClient.init(modEventBus);      // the Lord weapons: the mastery and Burden bars (the form key is Greed's R, forwarded)
             com.newuniverse.nusmp.vfx.client.LordVfxConfig.init(modEventBus, modContainer);      // lords.classicVfx (nusmp/nusmp-lords-vfx-client.toml): hides the drawn effects of the Lord weapons and Greed's hunger
