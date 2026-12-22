@@ -130,7 +130,7 @@ public final class GuiMoveRegistry {
         hud("scale_readout", "Scale weights", How.BEGIN, BC, 56, 110, 24, "client/scalecast/ScaleHud.java");
         hud("floor_card", "System floor report", How.LAYER, new Place(0, true, false, 0, 6), 6, 276, 120, "client/mega/system/FloorCardClient.java");
         hud("page_toast", "Page unlocked toast", How.LAYER, TC, 8, 300, 62, "client/ui/theme/PageUnlockOverlay.java");
-        hud("shishou_hud", "Shishou HUD", How.BEGIN, new Place(3, false, false, 6, 40), 6, 156, 80, "client/shishou/ShishouClient.java", "client/shishou/ShishouHud.java");
+        hud("shishou_hud", "Shishou HUD", How.BEGIN, new Place(3, false, false, 6, 40), 6, 156, 80, "client/shishou/ShishouClient.java", "client/shishou/ShishouHud.java", "client/shishou/system/SystemHud.java");
         hud("beastwill_hud", "Beast Will HUD", How.LAYER, new Place(0, false, true, 0, 0), 6, 176, 150, "client/beastwill/BeastWillClient.java");
         hud("devil_hud", "Devil Contract HUD", How.LAYER, new Place(1, false, true, 0, 0), 6, 164, 92, "client/devil/DevilClient.java");
         hud("saiyan_hud", "Saiyan HUD", How.LAYER, BR, 6, 150, 64, "client/saiyan/SaiyanClient.java");
