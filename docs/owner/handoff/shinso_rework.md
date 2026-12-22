@@ -162,4 +162,4 @@ Before pictures: `docs/previews/ingame/system_shinso_fx_*.jpg` of sha 51a9ea43; 
 - The screenshot scene waits 9 ticks after the view turn (the command had not applied before the picture).
 
 ## Dimension Sword blades (2026-12-21)
-The four floating blades are the real Shinso item model (client only). Worst case: 3 casts drawn per frame x 4 models (about 5k quads each model: up to 60k quads), within 24 blocks, about 1.3 s per cast. Not yet seen in a normal game.
+The four floating blades are the real Shinso item model (client only). Worst case: 3 casts drawn per frame x 4 models (about 5k quads each model: up to 60k quads), within 24 blocks, about 2.2 s per cast (flight slowed at the owner's ask: 8 blocks over about 1.5 s; damage still lands at once). The flight itself has not been seen.

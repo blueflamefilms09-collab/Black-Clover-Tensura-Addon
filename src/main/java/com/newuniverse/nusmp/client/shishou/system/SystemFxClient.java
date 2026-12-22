@@ -121,9 +121,9 @@ public final class SystemFxClient {
             if (sword == null) sword = new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.SHISHOU.get());
             float rx = -l.dz, rz = l.dx, rl = (float) Math.sqrt(rx * rx + rz * rz);
             if (rl > 1e-4f) { rx /= rl; rz /= rl; } else { rx = 1f; rz = 0f; }
-            float launch = ease(Math.max(0f, Math.min(1f, (p - 0.3f) * 1.8f))), tip = Math.min(1f, launch * 3f);
+            float launch = Math.max(0f, Math.min(1f, (p - 0.25f) * 1.5f)), tip = Math.min(1f, launch * 3f);
             float scale = 2.2f * Math.min(1f, p * 6f) * (p > 0.85f ? (1f - p) / 0.15f : 1f);                     // grows in, shrinks out
-            double th = launch * (l.st.size() - 2.0);
+            double th = launch * 8.0;                                                                              // slow and close (owner): 8 blocks over about 30 ticks, so the flight reads
             for (int i = 0; i < 4; i++) {
                 double sp = i - 1.5;
                 PoseStack pose = new PoseStack();
