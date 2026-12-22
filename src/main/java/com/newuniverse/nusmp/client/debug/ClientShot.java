@@ -313,6 +313,11 @@ public final class ClientShot {
                     if (ex == null) return;
                     ex.setMagicule(1.0e9);
                     ex.markDirty();
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    sp.server.getCommands().performPrefixedCommand(cmd, "gamemode creative @s");
+                    sp.server.getCommands().performPrefixedCommand(cmd, "attribute @s tensura:max_magicule base set 100000000");
+                    ex.setMagicule(1.0e8);
+                    ex.markDirty();
                     for (String s : new String[]{"firebolt", "ki", "summoner", "book_time"}) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "skilltest grant @s " + s);
                 });
                 stage = 201;
