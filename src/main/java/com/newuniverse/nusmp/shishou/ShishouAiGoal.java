@@ -41,7 +41,7 @@ public final class ShishouAiGoal extends Goal {
         if (o == null || o.level() != sl || !SystemService.swordAiOn(sl.getServer())) return false;
         LivingEntity cur = sword.getTarget();
         if (cur != null && cur.isAlive() && sword.isValidTarget(cur)) return false;                    // he already has a target: no flipping between foes
-        found = pick(sl, ShishouAiRules.range(ShishouConfig.minionLeash()));
+        found = pick(sl, ShishouAiRules.range(ShishouConfig.leash()));
         return found != null;
     }
 

@@ -73,7 +73,7 @@ public final class ShishouService {
         ShishouCap cap = ShishouData.get().cap();
         for (InteractionHand h : InteractionHand.values()) {
             ItemStack s = p.getItemInHand(h);
-            if (s.getItem() == ShishouItems.SHISHOU.get() && cap.validStack(ShishouComponents.token(s)) && cap.isOwner(p.getUUID())) return s;
+            if (s.getItem() instanceof ShishouItem && cap.validStack(ShishouComponents.token(s)) && cap.isOwner(p.getUUID())) return s;
         }
         return ItemStack.EMPTY;
     }
@@ -118,6 +118,11 @@ public final class ShishouService {
     /** Puts the sword in the wielder's main hand when it is free, else a free slot, else at their feet (an item that never despawns). */
     private static void give(ServerPlayer p, long token) {
         ItemStack s = newStack(token, p.getUUID(), ShishouData.get().record().level());
+        ShishouForms form = ShishouFormService.remembered(p);
+        if (form != ShishouForms.LONGSWORD) {
+            s = s.transmuteCopy(ShishouItems.itemFor(form));
+            s.set(ShishouComponents.FORM.get(), form.ordinal());
+        }
         if (p.getMainHandItem().isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, s);
         else if (!p.getInventory().add(s)) p.drop(s, false);
     }
@@ -399,6 +404,7 @@ public final class ShishouService {
             rec.gainMana(now, ShishouSkill.TELEKINESIS.manaCost());
             return false;
         }
+        ShishouFormService.remember(p, ShishouComponents.form(stack));
         stack.setCount(0);
         if (!sl.addFreshEntity(e)) {                                                         // could not place the body: the sword goes straight back to the hand
             long t = cap.recall();
@@ -772,7 +778,7 @@ public final class ShishouService {
         if (st == ShishouPet.State.RETREAT && before != ShishouPet.State.RETREAT) ShishouSpeech.say(owner, sl, ShishouVoiceLines.Group.LOWMANA);
         LivingEntity t = e.getTarget();
         if (t == null) return;
-        if (ShishouPet.tooFar(Math.sqrt(e.distanceToSqr(owner)), ShishouConfig.minionLeash(), e.order())) {
+        if (ShishouPet.tooFar(Math.sqrt(e.distanceToSqr(owner)), ShishouConfig.leash(), e.order())) {
             e.giveUp(t);                                                                       // too far from the wielder: this chase is over, he comes home
             e.setTarget(null);
         } else if (!e.isValidTarget(t)) e.setTarget(null);
@@ -1027,7 +1033,7 @@ public final class ShishouService {
         boolean holdsAny = false;
         for (InteractionHand h : InteractionHand.values()) {
             ItemStack s = p.getItemInHand(h);
-            if (s.getItem() == ShishouItems.SHISHOU.get() && d.cap().validStack(ShishouComponents.token(s))) holdsAny = true;
+            if (s.getItem() instanceof ShishouItem && d.cap().validStack(ShishouComponents.token(s))) holdsAny = true;
         }
         if (!holdsAny) return;                                                                // the readout is his: only while one holds him
         ShishouNet.AppraisalReply reply;
@@ -1054,7 +1060,7 @@ public final class ShishouService {
 
     private static ShishouNet.AppraisalReply itemReply(int id, ItemStack s, boolean wielder, ShishouData d) {
         if (s.isEmpty()) return new ShishouNet.AppraisalReply(id, 2, "", 0f, 0f, 0, 0, 0, "", false);
-        if (s.getItem() == ShishouItems.SHISHOU.get()) return selfReply(id, wielder, d);
+        if (s.getItem() instanceof ShishouItem) return selfReply(id, wielder, d);
         String key = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(s.getItem()).toString();
         long worth = ShishouFeed.value(ShishouFeedService.describe(s), s.getCount());                // what feeding it to him would pay (0 for what he does not eat)
 

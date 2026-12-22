@@ -146,7 +146,7 @@ public final class ShishouEvents {
     /** The stats the held sword gives: attack by level (capped), Sword Arts Mastery (a little speed and damage), Skill Sharing (a little walking speed); main hand only. Computed from the stack's own mirror. */
     static void onAttributes(ItemAttributeModifierEvent e) {
         ItemStack s = e.getItemStack();
-        if (s.getItem() != ShishouItems.SHISHOU.get() || !ShishouConfig.enabled()) return;
+        if (!(s.getItem() instanceof ShishouItem) || !ShishouConfig.enabled()) return;
         int level = ShishouComponents.level(s);
         ShishouForms form = ShishouComponents.form(s);
         if (form != ShishouForms.LONGSWORD && ShishouConfig.realForms()) {                                // Form Transformation: each form has its own damage, speed and reach
@@ -154,7 +154,7 @@ public final class ShishouEvents {
             e.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(FORM_SPEED, form.speed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
             e.addModifier(Attributes.ENTITY_INTERACTION_RANGE, new AttributeModifier(FORM_REACH, form.reach, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         }
-        e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(LEVEL_ATTACK, ShishouRules.attackBonus(level, ShishouConfig.damagePercent()), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
+        e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(LEVEL_ATTACK, ShishouRules.attackBonus(level, ShishouConfig.damagePercent()) * (ShishouConfig.realForms() ? form.levelScaling() : 1.0), AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
         if (ShishouConfig.skillOn(ShishouSkill.SWORD_ARTS_MASTERY) && ShishouSkill.SWORD_ARTS_MASTERY.available(level, 0L)) {
             e.addModifier(Attributes.ATTACK_SPEED, new AttributeModifier(ARTS_SPEED, ShishouRules.SPEED_ARTS_BONUS, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND);
             e.addModifier(Attributes.ATTACK_DAMAGE, new AttributeModifier(ARTS, ShishouRules.ARTS_DAMAGE_SHARE, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL), EquipmentSlotGroup.MAINHAND);

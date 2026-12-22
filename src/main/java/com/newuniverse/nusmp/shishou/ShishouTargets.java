@@ -30,12 +30,15 @@ public final class ShishouTargets {
     public static boolean hostileFor(Player wielder, LivingEntity t) {
         if (t == null || !t.isAlive() || t instanceof Player || t instanceof Npc || t instanceof AbstractVillager || t instanceof com.newuniverse.nusmp.shishou.ShishouEntity) return false;
         if (!(t instanceof Mob)) return false;
-        if (!(t instanceof Enemy) && t.getType().getCategory() != MobCategory.MONSTER) return false;
+        if (!(t instanceof Enemy) && t.getType().getCategory() != MobCategory.MONSTER && !dummy(t)) return false;
         if (t instanceof OwnableEntity o && o.getOwnerUUID() != null) return false;
         if (t instanceof TamableAnimal ta && ta.isTame()) return false;
         if (wielder != null && (wielder.isAlliedTo(t) || t.isAlliedTo(wielder))) return false;
         return true;
     }
+
+    /** A training dummy (Tensura's): not a monster, but made to be hit. */
+    private static boolean dummy(LivingEntity t) { return net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()).getPath().contains("dummy"); }
 
     /** A creature the pet sword must never strike: a player, an NPC or villager, another Shishou, a tamed or owned creature, an ally of the wielder. */
     public static boolean protectedKind(Player wielder, LivingEntity t) {
@@ -48,7 +51,8 @@ public final class ShishouTargets {
     /** May the pet sword attack this creature for this reason ({@link ShishouPet#mayAttack})? */
     public static boolean petMayAttack(ShishouPet.Reason reason, Player wielder, LivingEntity t) {
         if (t == null || !t.isAlive() || !(t instanceof Mob m)) return false;
-        boolean hostile = t instanceof Enemy || t.getType().getCategory() == MobCategory.MONSTER;
+        boolean hostile = t instanceof Enemy || t.getType().getCategory() == MobCategory.MONSTER || dummy(t)
+                || reason == ShishouPet.Reason.OWNER_HIT && "tensura".equals(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(t.getType()).getNamespace());
         return ShishouPet.mayAttack(reason, hostile, m.getTarget() == wielder && wielder != null, protectedKind(wielder, t));
     }
 

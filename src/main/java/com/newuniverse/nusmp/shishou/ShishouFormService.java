@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 
 /**
@@ -21,7 +22,7 @@ public final class ShishouFormService {
     /** The wielder's sword stack in a hand, or EMPTY. */
     public static ItemStack held(ServerPlayer p) {
         for (ItemStack s : new ItemStack[]{p.getMainHandItem(), p.getOffhandItem()}) {
-            if (s.getItem() == ShishouItems.SHISHOU.get() && ShishouData.bound() && ShishouData.get().cap().isOwner(p.getUUID()) && ShishouData.get().cap().validStack(ShishouComponents.token(s))) return s;
+            if (s.getItem() instanceof ShishouItem && ShishouData.bound() && ShishouData.get().cap().isOwner(p.getUUID()) && ShishouData.get().cap().validStack(ShishouComponents.token(s))) return s;
         }
         return ItemStack.EMPTY;
     }
@@ -30,7 +31,8 @@ public final class ShishouFormService {
     public static boolean set(ServerPlayer p, ShishouForms form) {
         ItemStack s = held(p);
         if (s.isEmpty()) return false;
-        s.set(ShishouComponents.FORM.get(), form.ordinal());
+        swap(p, s, form);
+        remember(p, form);
         if (p.level() instanceof ServerLevel sl) {
             VfxSpawn.sendFollowing(sl, VfxShape.WEAPON_CONSTRUCTS, p, p.position(), form == ShishouForms.ARMOUR ? 0xFFC0D1DB : 0xFFB6F2FF, 30, 1.0f);
             sl.playSound(null, p.blockPosition(), form == ShishouForms.ARMOUR ? SoundEvents.ARMOR_EQUIP_NETHERITE.value() : SoundEvents.ARMOR_EQUIP_CHAIN.value(), SoundSource.PLAYERS, 0.9f, 1.0f + form.ordinal() * 0.1f);
@@ -38,6 +40,26 @@ public final class ShishouFormService {
         p.displayClientMessage(Component.literal("《Form: " + form.english + ".》").withStyle(ChatFormatting.GOLD), true);
         return true;
     }
+
+    /** Changes the held stack into the item of {@code form} (same components); the shield goes to the off hand, a weapon back to the main hand. */
+    private static void swap(ServerPlayer p, ItemStack s, ShishouForms form) {
+        ItemStack next = s.transmuteCopy(ShishouItems.itemFor(form));
+        next.set(ShishouComponents.FORM.get(), form.ordinal());
+        InteractionHand has = p.getMainHandItem() == s ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+        InteractionHand want = form == ShishouForms.SHIELD ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        p.stopUsingItem();
+        if (has == want) p.setItemInHand(has, next);
+        else {
+            ItemStack other = p.getItemInHand(want);
+            p.setItemInHand(want, next);
+            p.setItemInHand(has, other);
+        }
+    }
+
+    /** The form is kept on the player, so a thrown sword comes back as it left. */
+    static void remember(ServerPlayer p, ShishouForms form) { p.getPersistentData().putInt("nusmp_shishou_form", form.ordinal()); }
+
+    static ShishouForms remembered(ServerPlayer p) { return ShishouForms.byOrdinal(p.getPersistentData().getInt("nusmp_shishou_form")); }
 
     /** The next form for a press (wraps). */
     public static ShishouForms cycle(ServerPlayer p) {

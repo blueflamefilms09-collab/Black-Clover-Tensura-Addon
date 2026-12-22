@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.particle.fx.FxSlot;
 import com.newuniverse.nusmp.particle.fx.ThemeKey;
 import com.newuniverse.nusmp.relics.ExSingularity;
 import com.newuniverse.nusmp.shishou.ShishouEntity;
+import com.newuniverse.nusmp.shishou.ShishouItem;
 import com.newuniverse.nusmp.shishou.ShishouItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
@@ -146,7 +147,7 @@ public final class ExSingularityClient {
         Entity en = e.getEntity();
         if (!en.level().isClientSide() || en.tickCount % 4 != 0 || !ExSingularityOptions.particles()) return;
         boolean body = en instanceof ShishouEntity;
-        if (!body && !(en instanceof ItemEntity ie && ie.getItem().getItem() == ShishouItems.SHISHOU.get())) return;
+        if (!body && !(en instanceof ItemEntity ie && ie.getItem().getItem() instanceof ShishouItem)) return;
         Minecraft mc = Minecraft.getInstance();
         if (mc.player == null || mc.isPaused() || en.distanceToSqr(mc.player) > LOOK_RANGE_SQ) return;
         mote((ClientLevel) en.level(), en.getX(), en.getY() + (body ? en.getBbHeight() * 0.3 : 0.1), en.getZ(), body ? 0.9 : 0.5, body ? 0.6 : 0.35, en.tickCount);

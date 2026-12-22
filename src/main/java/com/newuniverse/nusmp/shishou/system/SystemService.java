@@ -163,6 +163,7 @@ public final class SystemService {
             }
             case SystemNet.KIND_STUDY -> SystemLibrary.study(p, arg);
             case SystemNet.KIND_TRAIN -> SystemLibrary.train(p, arg);                                                 // Library XP: a point of Evolution into a learned skill                                                   // lane shinso-ui: study a Library book (the server rolls, charges and rests)
+            case SystemNet.KIND_FORM -> SystemCast.chooseForm(p, arg);                                              // the form picker: the same cast, to the form asked for
             case SystemNet.KIND_CAST -> {                                                                              // lane shinso-ui: the Use button of a skill entry (the server checks node, lock, rest and Authority as for the key)
                 if (SystemCastRules.Cast.byIndex(arg) == null) return;
                 SystemCast.run(p, arg);

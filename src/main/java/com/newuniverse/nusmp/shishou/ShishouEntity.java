@@ -350,7 +350,7 @@ public class ShishouEntity extends PathfinderMob {
         if (isMinion()) {
             ServerPlayer o = owner();
             if (o == null || o.level() != level()) return false;
-            int leash = ShishouConfig.minionLeash();
+            int leash = ShishouConfig.leash();
             if (ShishouConfig.petMode()) return petValid(o, t, leash);
             if (t.distanceToSqr(o) > (double) leash * leash) return false;
             return ShishouTargets.hostileFor(o, t);

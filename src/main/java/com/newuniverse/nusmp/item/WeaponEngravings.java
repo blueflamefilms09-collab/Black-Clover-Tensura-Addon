@@ -96,6 +96,11 @@ public final class WeaponEngravings {
             // 0.100: the reference-sheet weapons
             Map.entry("quicklings_ivy", List.of(e("swift", 2), e("magic_weapon", 1), e("enervation", 1))),               // living ivy, poisons and slows
             Map.entry("shishou", List.of(e("severance", 2), e("barrier_piercing", 2), e("magicule_absorption", 2), e("energy_steal", 1), e("magic_interference", 1))),   // Shishou, the talking sword (Akashic Relic): cuts clean, goes through wards, drinks the magic of what it eats
+            Map.entry("shishou_katana", List.of(e("severance", 2), e("barrier_piercing", 2), e("magicule_absorption", 2), e("energy_steal", 1), e("magic_interference", 1))),
+            Map.entry("shishou_spear", List.of(e("severance", 2), e("barrier_piercing", 2), e("magicule_absorption", 2), e("energy_steal", 1), e("magic_interference", 1))),
+            Map.entry("shishou_daggers", List.of(e("severance", 2), e("barrier_piercing", 2), e("magicule_absorption", 2), e("energy_steal", 1), e("magic_interference", 1))),
+            Map.entry("shishou_greatsword", List.of(e("severance", 2), e("barrier_piercing", 2), e("magicule_absorption", 2), e("energy_steal", 1), e("magic_interference", 1))),
+            Map.entry("shishou_shield", List.of(e("severance", 2), e("barrier_piercing", 2), e("magicule_absorption", 2), e("energy_steal", 1), e("magic_interference", 1))),
             Map.entry("magebane_longsword", List.of(e("magic_interference", 2), e("barrier_piercing", 2), e("magicule_absorption", 1))), // bane of mages
             Map.entry("prism_blade", List.of(e("holy_weapon", 2), e("elemental_boost", 2), e("barrier_piercing", 1))),   // a blade of refracted light
             Map.entry("thundercleave", List.of(e("elemental_boost", 2), e("crushing", 2), e("severance", 1))),           // a thunder-struck greatsword
@@ -194,7 +199,8 @@ public final class WeaponEngravings {
         if (list == null) return false;
         CustomData cd = stack.get(DataComponents.CUSTOM_DATA);
         boolean done = cd != null && cd.contains(FLAG);                          // 1.112.0 (lag audit): the marker is only ever set to true; no copy of the whole tag every second
-        if (done && !EngravingLock.on()) return false;
+        boolean sword = stack.getItem() instanceof com.newuniverse.nusmp.shishou.ShishouItem;
+        if (done && !EngravingLock.on() && !sword) return false;
         HolderLookup.RegistryLookup<Enchantment> lookup = registries.lookupOrThrow(Registries.ENCHANTMENT);
         boolean changed = false;
         for (Engraving g : list) {
@@ -202,12 +208,18 @@ public final class WeaponEngravings {
                     : ResourceLocation.fromNamespaceAndPath("tensura", g.id());
             Optional<? extends Holder<Enchantment>> h = lookup.get(ResourceKey.create(Registries.ENCHANTMENT, id));
             if (h.isEmpty()) continue;
+            if (sword && com.newuniverse.nusmp.shishou.ShishouComponents.level(stack) < swordUnlock(g.id())) continue;      // owner: the sword's engravings open as it levels
             int level = Math.max(1, Math.min(g.level(), h.get().value().getMaxLevel()));
             if (stack.getEnchantments().getLevel(h.get()) < level) { stack.enchant(h.get(), level); changed = true; }   // engravingLock: an engraved weapon gets a stripped engraving back
         }
         if (done) return changed;
         CustomData.update(DataComponents.CUSTOM_DATA, stack, (CompoundTag t) -> t.putBoolean(FLAG, true));
         return true;
+    }
+
+    /** The sword level an engraving of Shishou opens at; severance is his from the start. */
+    static int swordUnlock(String id) {
+        return switch (id) { case "magic_interference" -> 10; case "barrier_piercing" -> 20; case "magicule_absorption" -> 30; case "energy_steal" -> 40; default -> 1; };
     }
 
     /** Server player tick: once a second, engrave any of this mod's weapons in the inventory that aren't yet. */

@@ -160,6 +160,12 @@ public final class ShishouConfig {
     public static boolean minionEatsLoot() { return get(MINION_EATS_LOOT); }
     public static boolean minionAutoCast() { return get(MINION_AUTOCAST); }
     public static boolean heldAutoCast() { return get(HELD_AUTOCAST); }
+    /** Owner: his reach grows with the bond. One block for every five creatures he has killed, on top of the setting, never past 48. */
+    public static int leash() {
+        long kills = ShishouData.bound() ? ShishouData.get().record().kills() : 0L;
+        return (int) Math.min(48L, minionLeash() + kills / 5L);
+    }
+
     public static int minionLeash() { return get(MINION_LEASH); }
     public static boolean petMode() { return enabled() && get(PET_MODE); }
     public static boolean canonPassives() { return get(CANON_PASSIVES); }

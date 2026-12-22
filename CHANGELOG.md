@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.7.0: Shinso forms as items, Library fix, System screen, armour passive
+
+- **NEW / REPLACED (Shinso lane 745d54e92, all reported by the lane as owner requests):** forms are separate items (katana, spear, daggers, greatsword, shield: own name, icon, Better Combat file, engravings; shield blocks in the off hand); per-form right click and armour bulwark; per-cast and per-form mastery (admin `/multiverse shishou system mastery`); thrown sword returns in form; sword also targets training dummies and Tensura creatures the wielder hits; reach grows with kills; per-weapon damage growth; engravings unlock by level (1/10/20/30/40); crystal prompt on the action bar; the two HUDs become one in the System panel; Library books each have their own colour/binding/emblem with fitting labels (letter spines replaced), skill pages no longer print the description twice; skill icons and short names instead of codes; a form picker and casts-left per skill in the System screen; skills costing 10,000+ start off for the System Lady (applied once to existing worlds too); Guardian Armour cast replaced by an armour-form passive. Form stack component replaced by items, chat crystal prompt replaced by the action bar.
+- **COST:** client and per-player server work only while Shinso is wielded; no new entities; the lane states no per-tick world scans.
+- **NOT DONE / caveats:** nothing seen in a game; hand placement and hilt gaps NOT done; damage growth and reach-by-kills are balance changes the lane reports as owner requests; screenshot run for the last commit failed (build is green); no mock-ups shown first.
+
 ## 7.6.1: followers no longer die "crazed to death"
 
 - **FIXED (Summoner lane 55a1d4970):** attacker-less follower deaths (the "crazed to death" in the owner's 7.5.4 log) are now cancelled at LivingDeathEvent; `/kill` and the void still kill. The old damage guard missed this path.

@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.shishou.ShishouComponents;
 import com.newuniverse.nusmp.shishou.ShishouConcealment;
 import com.newuniverse.nusmp.shishou.ShishouConfig;
 import com.newuniverse.nusmp.shishou.ShishouEntities;
+import com.newuniverse.nusmp.shishou.ShishouItem;
 import com.newuniverse.nusmp.shishou.ShishouItems;
 import com.newuniverse.nusmp.shishou.ShishouNet;
 import com.newuniverse.nusmp.shishou.ShishouSkill;
@@ -47,7 +48,7 @@ public final class ShishouClient {
     }
 
     private static boolean holding(Minecraft mc) {
-        return mc.player != null && (mc.player.getMainHandItem().getItem() == ShishouItems.SHISHOU.get() || mc.player.getOffhandItem().getItem() == ShishouItems.SHISHOU.get());
+        return mc.player != null && (mc.player.getMainHandItem().getItem() instanceof ShishouItem || mc.player.getOffhandItem().getItem() instanceof ShishouItem);
     }
 
     static void onTick(ClientTickEvent.Post e) {
@@ -57,7 +58,7 @@ public final class ShishouClient {
         askTimer = 0;
         Entity looked = mc.crosshairPickEntity;
         if (looked != null) PacketDistributor.sendToServer(new ShishouNet.AppraiseRequest(looked.getId()));
-        else if (!mc.player.getOffhandItem().isEmpty() && mc.player.getOffhandItem().getItem() != ShishouItems.SHISHOU.get()) PacketDistributor.sendToServer(new ShishouNet.AppraiseRequest(-1));
+        else if (!mc.player.getOffhandItem().isEmpty() && !(mc.player.getOffhandItem().getItem() instanceof ShishouItem)) PacketDistributor.sendToServer(new ShishouNet.AppraiseRequest(-1));
     }
 
     /** The server opens Stomach over vanilla's chest menu with the title {@code shishou.storage.title}; the client draws it in the Akashic screen. Only the picture changes: same menu, same slots, same packets. */
@@ -72,7 +73,7 @@ public final class ShishouClient {
     /** Stat Concealment: anyone but the wielder who reads the tooltip of the sword sees a rusty sword. A stack with no wielder written (the creative tab) shows the truth. */
     static void onTooltip(ItemTooltipEvent e) {
         ItemStack s = e.getItemStack();
-        if (s.getItem() != ShishouItems.SHISHOU.get() || !ShishouConfig.skillOn(ShishouSkill.STAT_CONCEALMENT)) return;
+        if (!(s.getItem() instanceof ShishouItem) || !ShishouConfig.skillOn(ShishouSkill.STAT_CONCEALMENT)) return;
         UUID owner = ShishouComponents.owner(s);
         if (owner == null || e.getEntity() == null || owner.equals(e.getEntity().getUUID())) return;
         var lines = e.getToolTip();

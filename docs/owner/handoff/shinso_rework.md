@@ -163,3 +163,15 @@ Before pictures: `docs/previews/ingame/system_shinso_fx_*.jpg` of sha 51a9ea43; 
 
 ## Dimension Sword blades (2026-12-21)
 The four floating blades are the real Shinso item model (client only). Worst case: 3 casts drawn per frame x 4 models (about 5k quads each model: up to 60k quads), within 24 blocks, about 2.2 s per cast (flight slowed at the owner's ask: 8 blocks over about 1.5 s; damage still lands at once). The flight itself has not been seen.
+
+## Forms as their own items (2026-12-22, owner testing)
+shishou_katana / spear / daggers / greatsword / shield are items (same components, record, soulbound rules); name says the form; shield goes to the off hand and blocks; right click per form (katana dash-cut, spear lunge, dagger blink, greatsword slam, armour bulwark; longsword keeps picked modes); thrown sword returns in the same form; per-cast and per-form mastery (rest 100% -> 20% over 100 uses; admin: /multiverse shishou system skillmastery <n>); thrown sword also targets training dummies and Tensura creatures you hit; reach = setting + kills/5, max 48. Cost per right click: 1 box query, <=10 hits, 1 effect packet. NOT seen in game. NOT done: hand placement / hilt gaps.
+
+## Sword engravings unlock by level (2026-12-22)
+Severance from level 1, magic interference 10, barrier piercing 20, magicule absorption 30, energy steal 40. Swords already engraved keep what they have. REPLACED: all five at once.
+
+## Four fixes the owner asked for (2026-12-22)
+Skill grids show an icon and short name (REPLACED three-letter codes); Form Transformation opens a picker in the System screen (the skill key still cycles); casts left shown per skill; skills costing 10,000+ start switched off for the System Lady, once also for existing worlds. Cost: one small packet per pick.
+
+Per-weapon damage: share of base x level growth: greatsword 135%/1.5, spear 100%/1.2, base 100%/1.0, katana 90%/0.9, armour 80%/0.7, daggers 55%/0.6, shield 50%/0.4.
+Guardian Armour (2026-12-22): REPLACED the 20,000 Authority cast with a passive of the armour form (Resistance II and Fire Resistance while held); the cast id stays registered but hidden.

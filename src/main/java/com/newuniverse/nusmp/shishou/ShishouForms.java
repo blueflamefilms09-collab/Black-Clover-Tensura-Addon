@@ -27,6 +27,11 @@ public enum ShishouForms {
         this.id = id; this.english = english; this.damageShare = damageShare; this.speed = speed; this.reach = reach; this.mesh = mesh; this.absorb = absorb; this.manaPerHit = manaPerHit;
     }
 
+    /** How fast the damage grows with the sword's level (owner): the heavy blade grows most, the light and the defensive ones least. 1 = the longsword. */
+    public double levelScaling() {
+        return switch (this) { case GREATSWORD -> 1.5; case SPEAR -> 1.2; case LONGSWORD -> 1.0; case KATANA -> 0.9; case ARMOUR -> 0.7; case DAGGERS -> 0.6; case SHIELD -> 0.4; };
+    }
+
     public static ShishouForms byOrdinal(int i) { ShishouForms[] v = values(); return i >= 0 && i < v.length ? v[i] : LONGSWORD; }
 
     public static ShishouForms byId(String id) {

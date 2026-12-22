@@ -37,6 +37,7 @@ public final class ShishouComponents {
 
     /** The form of a stack (longsword when none). */
     public static ShishouForms form(ItemStack stack) {
+        if (stack.getItem() instanceof ShishouFormItem i) return i.form;
         Integer f = stack.isEmpty() ? null : stack.get(FORM.get());
         return f == null ? ShishouForms.LONGSWORD : ShishouForms.byOrdinal(f);
     }

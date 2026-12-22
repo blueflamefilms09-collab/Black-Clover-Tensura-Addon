@@ -50,7 +50,8 @@ public class ShishouItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatableWithFallback("item.anime_multiverse.shishou", "Shishou").withStyle(Style.EMPTY.withColor(NAME_RGB));
+        ShishouForms f = ShishouComponents.form(stack);
+        return Component.translatableWithFallback("shishou.name." + f.id, "Shishou (" + (f == ShishouForms.LONGSWORD ? "Base" : f.english) + " Form)").withStyle(Style.EMPTY.withColor(NAME_RGB));
     }
 
     // ---------------------------------------------------------------- the tick in an inventory
@@ -60,6 +61,11 @@ public class ShishouItem extends Item {
         if (level.isClientSide || !(entity instanceof ServerPlayer p)) return;
         boolean held = selected || p.getOffhandItem() == stack;
         SafeCast.tick("shishou.hold", () -> ShishouService.holderTick(p, stack, held));
+        if (held && p.tickCount % 40 == 0 && ShishouConfig.realForms() && ShishouComponents.form(stack) == ShishouForms.ARMOUR)      // Guardian Armour (owner): the armour form's own passive
+            SafeCast.tick("shishou.guardian", () -> {
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 60, 1, true, false, true));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
+            });
     }
 
     /** Every tick of the dropped item: never despawns, never destroyed by fire or explosions, rescued from the void, a copy dissolves. */
@@ -73,6 +79,10 @@ public class ShishouItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (ShishouComponents.form(stack) == ShishouForms.ARMOUR && !player.isShiftKeyDown() && ShishouConfig.realForms()) {      // the armour has its own move
+            if (!level.isClientSide && player instanceof ServerPlayer sp) SafeCast.tick("shishou.formart", () -> com.newuniverse.nusmp.shishou.system.ShishouFormArts.use(sp, ShishouForms.ARMOUR, this));
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (ShishouConfig.lockModes()) {                                                                 // 7.x: sneak + right click cycles the open modes, a right click uses the picked one
             if (!level.isClientSide && player instanceof ServerPlayer sp) SafeCast.tick("shishou.mode", () -> { if (sp.isShiftKeyDown()) SwordModes.cycle(sp); else SwordModes.use(sp); });
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
@@ -131,6 +141,8 @@ public class ShishouItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
         lines.add(Component.translatableWithFallback("shishou.grade", "Akashic Relic - Grade: EX-Singularity").withStyle(Style.EMPTY.withColor(GRADE_RGB)));
         lines.add(Component.translatableWithFallback("shishou.tooltip.level", "Level %s", ShishouComponents.level(stack)).withStyle(net.minecraft.ChatFormatting.AQUA));
+        ShishouForms form = ShishouComponents.form(stack);
+        lines.add(Component.translatableWithFallback("shishou.tooltip.scaling", "Damage %s%%, growth x%s per level", Math.round((1.0 + form.damageShare) * 100.0), form.levelScaling()).withStyle(net.minecraft.ChatFormatting.GOLD));
         lines.add(Component.translatableWithFallback("shishou.tooltip.soulbound", "Soulbound. Only its wielder may hold it.").withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.stomach", "Right click: use the picked mode. Shift + right click: pick the next open mode (Stomach opens with its node).").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.keys", "Skills: his abilities are modes of your Shinso System skill (Tensura skill screen: mode key, skill key). No keys of his own.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));

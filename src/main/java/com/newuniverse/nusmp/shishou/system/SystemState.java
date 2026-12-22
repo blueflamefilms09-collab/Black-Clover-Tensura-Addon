@@ -28,7 +28,7 @@ public final class SystemState {
     private long libLearned, libReadyAt;                                   // lane shinso-ui: the Library (learned skills mask, game time the desk is free again)
     private final int[] libXp = new int[SystemLibraryRules.SKILLS];            // Library XP per skill (index = book * 2 + skill), 0 = not learned
     private int libFails;                                                       // failed study tries in a row (the pity counter)
-    private long castOff;                                                  // 7.x: "she may use this cast on her own" switches, bit = cast ordinal, set = off
+    private long castOff = SystemCastRules.defaultOff();                                                  // 7.x: "she may use this cast on her own" switches, bit = cast ordinal, set = off
     private long wielderSeen;                                                // 7.x world event: game time the wielder was last online (0 = never)
     private boolean worldEventDone;                                           // 7.x: the 7-day event has spawned him
     private long durStamp, releaseUntil, releaseReadyAt, authUntil, authDayStart = -1_000_000L;
@@ -41,6 +41,14 @@ public final class SystemState {
     public long libReadyAt() { return libReadyAt; }
     public int libFails() { return libFails; }
     public int[] libXp() { return libXp; }
+
+    /** Mastery per cast (index = cast) and per weapon form's right click (index = form). */
+    private final int[] castUses = new int[SystemCastRules.Cast.values().length], formUses = new int[com.newuniverse.nusmp.shishou.ShishouForms.values().length];
+
+    public int castMastery(int i) { return i >= 0 && i < castUses.length ? castUses[i] : 0; }
+    public int formMastery(int i) { return i >= 0 && i < formUses.length ? formUses[i] : 0; }
+    public void setCastMastery(int i, int v) { if (i >= 0 && i < castUses.length) castUses[i] = Math.max(0, Math.min(SystemCastRules.MASTERY_MAX, v)); }
+    public void setFormMastery(int i, int v) { if (i >= 0 && i < formUses.length) formUses[i] = Math.max(0, Math.min(SystemCastRules.MASTERY_MAX, v)); }
     public void libAddXp(int idx, int xp) { if (idx >= 0 && idx < libXp.length && (libLearned >>> idx & 1L) != 0L) libXp[idx] = Math.max(SystemLibraryRules.THRESH[0], Math.min(SystemLibraryRules.MAX_XP, libXp[idx] + xp)); }
     /** Admin (rule 21): set a learned skill's XP. */
     public void adminXp(int idx, int xp) { if (idx >= 0 && idx < libXp.length) { libLearned |= 1L << idx; libXp[idx] = Math.max(SystemLibraryRules.THRESH[0], Math.min(SystemLibraryRules.MAX_XP, xp)); } }
@@ -251,10 +259,12 @@ public final class SystemState {
         m.put("stone", stone); m.put("rank", (long) rank); m.put("points", (long) points); m.put("owned", owned); m.put("stage", (long) stage);
         m.put("spFailed", spFailed ? 1L : 0L); m.put("dur", (long) durability); m.put("durStamp", durStamp); m.put("relUntil", releaseUntil);
         m.put("relReady", releaseReadyAt); m.put("authUntil", authUntil); m.put("authDay", authDayStart); m.put("echoes", (long) echoes);
-        m.put("wSeen", wielderSeen); m.put("cOff", castOff); m.put("ptH", pointHundredths); for (var e : kinds.entrySet()) m.put("k:" + e.getKey(), e.getValue()); m.put("evDone", worldEventDone ? 1L : 0L);
+        m.put("wSeen", wielderSeen); m.put("cOff", castOff); m.put("cOffD", 1L); m.put("ptH", pointHundredths); for (var e : kinds.entrySet()) m.put("k:" + e.getKey(), e.getValue()); m.put("evDone", worldEventDone ? 1L : 0L);
         m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
         m.put("libL", libLearned); m.put("libR", libReadyAt); m.put("libP", (long) libFails);
         for (int i = 0; i < libXp.length; i++) if (libXp[i] > 0) m.put("lx" + i, (long) libXp[i]);
+        for (int i = 0; i < castUses.length; i++) if (castUses[i] > 0) m.put("cm" + i, (long) castUses[i]);
+        for (int i = 0; i < formUses.length; i++) if (formUses[i] > 0) m.put("fm" + i, (long) formUses[i]);
         return m;
     }
 
@@ -277,7 +287,7 @@ public final class SystemState {
         s.authStamp = Math.max(0L, m.getOrDefault("authT", 0L));
         s.authLocked = m.getOrDefault("authLock", 0L) != 0L;
         s.wielderSeen = Math.max(0L, m.getOrDefault("wSeen", 0L));
-        s.castOff = Math.max(0L, m.getOrDefault("cOff", 0L));
+        s.castOff = Math.max(0L, m.getOrDefault("cOff", 0L)) | (m.containsKey("cOffD") ? 0L : SystemCastRules.defaultOff());      // once, for a world saved before this
         s.pointHundredths = Math.max(0L, Math.min(99L, m.getOrDefault("ptH", 0L)));
         for (var e : m.entrySet()) if (e.getKey().startsWith("k:") && s.kinds.size() < EvolutionRules.MAX_TYPES && e.getValue() != null && e.getValue() > 0L) s.kinds.put(e.getKey().substring(2), e.getValue());
         s.worldEventDone = m.getOrDefault("evDone", 0L) != 0L;
@@ -288,6 +298,8 @@ public final class SystemState {
             long x = m.getOrDefault("lx" + i, 0L);
             s.libXp[i] = (s.libLearned >>> i & 1L) != 0L ? (int) Math.max(SystemLibraryRules.THRESH[0], Math.min((long) SystemLibraryRules.MAX_XP, x)) : 0;
         }
+        for (int i = 0; i < s.castUses.length; i++) s.setCastMastery(i, (int) (long) m.getOrDefault("cm" + i, 0L));
+        for (int i = 0; i < s.formUses.length; i++) s.setFormMastery(i, (int) (long) m.getOrDefault("fm" + i, 0L));
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

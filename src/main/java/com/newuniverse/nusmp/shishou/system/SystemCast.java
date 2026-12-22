@@ -51,6 +51,7 @@ final class SystemCast {
         SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(index);
         MinecraftServer server = p.getServer();
         if (c == null || server == null || !(p.level() instanceof ServerLevel sl)) return false;
+        if (c.passive()) { if (!free) say(p, "《" + c.english + " is the armour form's passive now: take the armour form.》", ChatFormatting.GRAY); return false; }
         SystemState s = SystemData.get(server).state();
         long now = sl.getGameTime();
         if (!free && !SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return false; }
@@ -82,10 +83,11 @@ final class SystemCast {
         SystemNet.sendFx(sl, c.ordinal(), fxFrom, fxLook);                          // lane shinso-ui: the cast's own effect (one small packet to players near)
         if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
-        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned(), s.libXp())) / (free ? 3 : 1);
+        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned(), s.libXp()) * SystemCastRules.masteryRest(s.castMastery(c.ordinal()))) / (free ? 3 : 1);
+        if (!free) s.setCastMastery(c.ordinal(), s.castMastery(c.ordinal()) + 1);                                    // a use is a point of mastery
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
-        say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
+        say(p, "《" + c.english + ".》 mastery " + s.castMastery(c.ordinal()) + "%", ChatFormatting.WHITE);
         SystemService.sendView(p, false, 0);
         return true;
     }
@@ -100,10 +102,8 @@ final class SystemCast {
         if (foes.isEmpty()) return false;
         boolean boss = false;
         for (LivingEntity f : foes) if (BalanceLaw.isBoss(f)) boss = true;
-        boolean hurt = p.getHealth() < p.getMaxHealth() * 0.5f;
         SystemCastRules.Cast[] order = {
-                hurt ? SystemCastRules.Cast.GUARDIAN_ARMOUR : null,
-                foes.size() >= 4 ? SystemCastRules.Cast.QUICK_ZONE : null,
+                                foes.size() >= 4 ? SystemCastRules.Cast.QUICK_ZONE : null,
                 foes.size() >= 3 ? SystemCastRules.Cast.INFERNO_BURST : null,
                 boss ? SystemCastRules.Cast.CORE_PIERCE : null,
                 SystemCastRules.Cast.CONVERGENCE, SystemCastRules.Cast.FINISHING_FLASH, SystemCastRules.Cast.DIMENSION_SWORD, SystemCastRules.Cast.INFERNO_BURST};
@@ -115,7 +115,9 @@ final class SystemCast {
     }
 
     // ---------------------------------------------------------------- helpers
-    private static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
+    static boolean wielder(ServerPlayer p) { return SystemService.wielder(p); }
+
+    static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
         if (p.getServer() != null) raw *= 1.0 + SystemLibraryRules.damageBoost(SystemData.get(p.getServer()).state().libLearned(), SystemData.get(p.getServer()).state().libXp()) / 100.0;          // the Library's damage books
         float dmg = BalanceLaw.damage(p, t, (float) raw, 0.5);
         if (t instanceof Player) dmg = SystemCastRules.playerCapped(dmg, t.getMaxHealth());
@@ -123,7 +125,7 @@ final class SystemCast {
         return dmg;
     }
 
-    private static boolean foe(ServerPlayer p, LivingEntity e) { return e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p)); }
+    static boolean foe(ServerPlayer p, LivingEntity e) { return e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p)); }
 
     /** The creature the wielder looks at (best match along the look line), or null. One query. */
     private static LivingEntity lookTarget(ServerPlayer p, ServerLevel sl, double range) {
@@ -333,9 +335,20 @@ final class SystemCast {
     }
 
     /** Form Transformation: each press changes Shishou into the next form for 30 seconds: Katana (strength), Rapier (speed and haste), Spear (resistance and jump). Effects only, they end by themselves. */
+    private static final Map<UUID, com.newuniverse.nusmp.shishou.ShishouForms> WANT = new HashMap<>();
+
+    /** Form Transformation to a chosen form: the same node, rest and Authority as the cast. */
+    static void chooseForm(ServerPlayer p, int ordinal) {
+        com.newuniverse.nusmp.shishou.ShishouForms f = com.newuniverse.nusmp.shishou.ShishouForms.byOrdinal(ordinal);
+        if (f.ordinal() != ordinal) return;
+        WANT.put(p.getUUID(), f);
+        try { run(p, SystemCastRules.Cast.FORM_CHANGE.ordinal()); } finally { WANT.remove(p.getUUID()); }
+    }
+
     private static boolean form(ServerPlayer p, ServerLevel sl) {
         if (com.newuniverse.nusmp.shishou.ShishouConfig.realForms()) {                                       // shinso rework: a real form change (model, damage, speed, reach)
-            if (com.newuniverse.nusmp.shishou.ShishouFormService.cycle(p) != null) return true;
+            com.newuniverse.nusmp.shishou.ShishouForms want = WANT.get(p.getUUID());
+            if (want != null ? com.newuniverse.nusmp.shishou.ShishouFormService.set(p, want) : com.newuniverse.nusmp.shishou.ShishouFormService.cycle(p) != null) return true;
             say(p, "《Hold Shishou to change his form.》", ChatFormatting.GRAY);
             return false;
         }
