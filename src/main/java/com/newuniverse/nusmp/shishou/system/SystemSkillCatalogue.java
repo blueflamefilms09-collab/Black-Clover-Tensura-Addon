@@ -33,7 +33,7 @@ public final class SystemSkillCatalogue {
             if (n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal()) break;
             out.add(new Entry(Kind.NODE, n.ordinal(), 0, n.english, tag(n.english)));
         }
-        for (SystemCastRules.Cast c : SystemCastRules.Cast.values()) out.add(new Entry(Kind.CAST, c.ordinal(), 0, c.english, tag(c.english)));
+        for (SystemCastRules.Cast c : SystemCastRules.Cast.values()) if (!c.passive()) out.add(new Entry(Kind.CAST, c.ordinal(), 0, c.english, tag(c.english)));
         for (ShishouModes.Mode m : ShishouModes.Mode.values()) {
             int sec = sectionOf(m);
             SystemRules.Node node = SystemRules.nodeForMode(m.id());

@@ -61,6 +61,11 @@ public class ShishouItem extends Item {
         if (level.isClientSide || !(entity instanceof ServerPlayer p)) return;
         boolean held = selected || p.getOffhandItem() == stack;
         SafeCast.tick("shishou.hold", () -> ShishouService.holderTick(p, stack, held));
+        if (held && p.tickCount % 40 == 0 && ShishouConfig.realForms() && ShishouComponents.form(stack) == ShishouForms.ARMOUR)      // Guardian Armour (owner): the armour form's own passive
+            SafeCast.tick("shishou.guardian", () -> {
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE, 60, 1, true, false, true));
+                p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.FIRE_RESISTANCE, 60, 0, true, false, true));
+            });
     }
 
     /** Every tick of the dropped item: never despawns, never destroyed by fire or explosions, rescued from the void, a copy dissolves. */

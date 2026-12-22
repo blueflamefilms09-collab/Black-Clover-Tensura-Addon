@@ -174,3 +174,4 @@ Severance from level 1, magic interference 10, barrier piercing 20, magicule abs
 Skill grids show an icon and short name (REPLACED three-letter codes); Form Transformation opens a picker in the System screen (the skill key still cycles); casts left shown per skill; skills costing 10,000+ start switched off for the System Lady, once also for existing worlds. Cost: one small packet per pick.
 
 Per-weapon damage: share of base x level growth: greatsword 135%/1.5, spear 100%/1.2, base 100%/1.0, katana 90%/0.9, armour 80%/0.7, daggers 55%/0.6, shield 50%/0.4.
+Guardian Armour (2026-12-22): REPLACED the 20,000 Authority cast with a passive of the armour form (Resistance II and Fire Resistance while held); the cast id stays registered but hidden.

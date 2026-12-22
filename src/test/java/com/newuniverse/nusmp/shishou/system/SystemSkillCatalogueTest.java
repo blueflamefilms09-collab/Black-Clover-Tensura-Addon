@@ -18,7 +18,7 @@ class SystemSkillCatalogueTest {
         Set<String> seen = new HashSet<>();
         for (SystemSkillCatalogue.Entry e : all) assertTrue(seen.add(e.kind() + ":" + e.ref()), "listed twice: " + e.name());
         for (SystemRules.Node n : SystemRules.Node.values()) assertTrue(seen.contains((n.ordinal() >= SystemRules.Node.SWORD_SENSORY.ordinal() ? "MODE_NODE:" : "NODE:") + n.ordinal()), "node missing: " + n.english);
-        for (SystemCastRules.Cast c : SystemCastRules.Cast.values()) assertTrue(seen.contains("CAST:" + c.ordinal()), "cast missing: " + c.english);
+        for (SystemCastRules.Cast c : SystemCastRules.Cast.values()) if (!c.passive()) assertTrue(seen.contains("CAST:" + c.ordinal()), "cast missing: " + c.english);
         for (var s : ShishouModes.routed()) assertTrue(seen.contains("SWORD:" + s.bit()), "sword ability missing: " + s.english());
         assertEquals(0, SystemSkillCatalogue.maxScroll(45));
         assertEquals(1, SystemSkillCatalogue.maxScroll(53));

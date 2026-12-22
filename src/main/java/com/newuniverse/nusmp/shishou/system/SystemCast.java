@@ -51,6 +51,7 @@ final class SystemCast {
         SystemCastRules.Cast c = SystemCastRules.Cast.byIndex(index);
         MinecraftServer server = p.getServer();
         if (c == null || server == null || !(p.level() instanceof ServerLevel sl)) return false;
+        if (c.passive()) { if (!free) say(p, "《" + c.english + " is the armour form's passive now: take the armour form.》", ChatFormatting.GRAY); return false; }
         SystemState s = SystemData.get(server).state();
         long now = sl.getGameTime();
         if (!free && !SystemCastRules.unlocked(com.newuniverse.nusmp.shishou.ShishouConfig.lockCasts(), s.has(c.node), s.stage(), s.released(now))) { say(p, SystemCastRules.lockedLine(c, s.has(c.node)), ChatFormatting.GRAY); return false; }
@@ -101,10 +102,8 @@ final class SystemCast {
         if (foes.isEmpty()) return false;
         boolean boss = false;
         for (LivingEntity f : foes) if (BalanceLaw.isBoss(f)) boss = true;
-        boolean hurt = p.getHealth() < p.getMaxHealth() * 0.5f;
         SystemCastRules.Cast[] order = {
-                hurt ? SystemCastRules.Cast.GUARDIAN_ARMOUR : null,
-                foes.size() >= 4 ? SystemCastRules.Cast.QUICK_ZONE : null,
+                                foes.size() >= 4 ? SystemCastRules.Cast.QUICK_ZONE : null,
                 foes.size() >= 3 ? SystemCastRules.Cast.INFERNO_BURST : null,
                 boss ? SystemCastRules.Cast.CORE_PIERCE : null,
                 SystemCastRules.Cast.CONVERGENCE, SystemCastRules.Cast.FINISHING_FLASH, SystemCastRules.Cast.DIMENSION_SWORD, SystemCastRules.Cast.INFERNO_BURST};

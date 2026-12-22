@@ -758,7 +758,7 @@ public class ForgeSystemScreen extends SystemScreen {
             "A quarter of the hits from creatures are predicted and missed.", "When you are not controlling him, Shishou picks the highest-EP hostile in reach as his own target and attacks it, also when thrown by Telekinesis."};
 
     private void casts(GuiGraphics g, int mx, int my) {
-        SystemCastRules.Cast[] cs = SystemCastRules.Cast.values();
+        SystemCastRules.Cast[] cs = java.util.Arrays.stream(SystemCastRules.Cast.values()).filter(c -> !c.passive()).toArray(SystemCastRules.Cast[]::new);
         int total = cs.length + SystemCastRules.SW_COUNT, rows = 7, max = Math.max(0, total - rows);
         castScroll = Math.max(0, Math.min(max, castScroll));
         for (int k = 0; k < rows && castScroll + k < total; k++) {
@@ -773,9 +773,9 @@ public class ForgeSystemScreen extends SystemScreen {
                 own = owns(c.node);
                 name = c.english; cost = c.cost + " Authority  (" + v.authority() / c.cost + " casts)";
                 d = own ? "Ready  -  rests " + (c.cooldownTicks / 20) + " s" + (c.range > 0 ? "  -  range " + (int) c.range : "") : "Locked  -  needs " + c.node.english;
-                on = own && !SystemCastRules.autoOff(v.castOff(), e);
+                on = own && !SystemCastRules.autoOff(v.castOff(), c.ordinal());
                 help = own ? "Switch: may she use this on her own when she takes control? You can still cast it yourself." : "Locked: needs " + c.node.english;
-                id = e;
+                id = c.ordinal();
             } else {
                 int w = e - cs.length;
                 own = true;

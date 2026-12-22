@@ -42,6 +42,9 @@ public final class SystemCastRules {
             this.id = id; this.english = english; this.node = node; this.cost = cost; this.cooldownTicks = cooldownTicks; this.raw = raw; this.range = range; this.cap = cap;
         }
 
+        /** Owner: not a cast any more; it is the passive of the armour form. The constant stays (saved switches and rests go by position). */
+        public boolean passive() { return this == GUARDIAN_ARMOUR; }
+
         public static Cast byIndex(int i) { Cast[] v = values(); return i >= 0 && i < v.length ? v[i] : null; }
     }
 
