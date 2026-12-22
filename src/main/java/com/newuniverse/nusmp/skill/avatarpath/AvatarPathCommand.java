@@ -48,6 +48,12 @@ final class AvatarPathCommand {
                             AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(StringArgumentType.getString(c, "order")));
                             return tell(c, i.name + ": " + i.order.name().toLowerCase(java.util.Locale.ROOT));
                         }))))
+                .then(Commands.literal("web").executes(c -> { AvatarActions.run(c.getSource().getPlayerOrException(), "open", 0, ""); return 1; }))
+                .then(Commands.literal("do").then(Commands.argument("action", StringArgumentType.word())
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"buy", "cloud", "make", "deploy", "dismiss", "focus", "order", "persona", "evolve", "trait", "vessel", "send", "take", "project"}, sb))
+                        .executes(c -> act(c, 0, ""))
+                        .then(Commands.argument("number", IntegerArgumentType.integer(0)).executes(c -> act(c, IntegerArgumentType.getInteger(c, "number"), ""))
+                                .then(Commands.argument("word", StringArgumentType.word()).executes(c -> act(c, IntegerArgumentType.getInteger(c, "number"), StringArgumentType.getString(c, "word")))))))
                 .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("grant").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
@@ -63,10 +69,45 @@ final class AvatarPathCommand {
                                     AvatarRoster.get(p.server).setDirty();
                                     return tell(c, "Loss timers moved on by " + s + " s.");
                                 }))))
+                        .then(Commands.literal("karma").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("points", IntegerArgumentType.integer(0))
+                                .executes(c -> {
+                                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                                    AvatarPathService.owner(p).karma += IntegerArgumentType.getInteger(c, "points");
+                                    AvatarRoster.get(p.server).setDirty();
+                                    return tell(c, "Karma now " + AvatarPathService.owner(p).karma);
+                                }))))
+                        .then(Commands.literal("unlock").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("steps", IntegerArgumentType.integer(0, 9))
+                                .executes(c -> {
+                                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                                    var o = AvatarPathService.owner(p);
+                                    o.bought.clear();
+                                    o.bought.addAll(List.of(AvatarRules.Unlock.values()).subList(0, IntegerArgumentType.getInteger(c, "steps")));
+                                    AvatarRoster.get(p.server).setDirty();
+                                    return tell(c, "Ladder: " + o.bought);
+                                }))))
+                        .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("number", IntegerArgumentType.integer(1))
+                                .executes(c -> {
+                                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                                    var i = pick(c, p);
+                                    if (i == null) return tell(c, "No such avatar.");
+                                    AvatarGrowth.evolve(p, i, true);
+                                    return 1;
+                                }))))
+                        .then(Commands.literal("ready").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            AvatarPathService.owner(p).projectReadyAt = 0;
+                            AvatarRoster.get(p.server).setDirty();
+                            return tell(c, "Projection is ready.");
+                        })))
                         .then(Commands.literal("clear").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
                             return tell(c, "Removed " + AvatarPathService.clear(p.server, p.getUUID()) + " avatars.");
                         }))));
+    }
+
+    private static int act(CommandContext<CommandSourceStack> c, int number, String word) throws CommandSyntaxException {
+        AvatarActions.run(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "action"), number, word);
+        return 1;
     }
 
     private static AvatarRoster.Individual pick(CommandContext<CommandSourceStack> c, ServerPlayer p) {

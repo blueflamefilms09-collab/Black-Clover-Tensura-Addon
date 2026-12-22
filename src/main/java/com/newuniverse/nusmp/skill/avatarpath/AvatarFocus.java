@@ -192,6 +192,16 @@ public final class AvatarFocus {
             s.hurtAt = p.server.getTickCount();
             AvatarPathService.say(p, "focus_hurt", "Your real body is being hurt!");
         });
+        // without Mind Hub, what the steered body suffers reaches your mind as a short sickness
+        bus.addListener((LivingDamageEvent.Post e) -> {
+            if (!AvatarPathService.isAvatar(e.getEntity()) || e.getEntity().getServer() == null) return;
+            for (var entry : SESSIONS.entrySet()) {
+                if (!entry.getValue().body.equals(e.getEntity().getUUID())) continue;
+                ServerPlayer p = e.getEntity().getServer().getPlayerList().getPlayer(entry.getKey());
+                if (p != null && !AvatarPathService.owner(p).bought.contains(AvatarRules.Unlock.MIND_HUB))
+                    p.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.CONFUSION, 60, 0, false, false));
+            }
+        });
         bus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> {
             if (e.getEntity() instanceof ServerPlayer p) end(p.server, p.getUUID(), null);
             STARTED.remove(e.getEntity().getUUID());

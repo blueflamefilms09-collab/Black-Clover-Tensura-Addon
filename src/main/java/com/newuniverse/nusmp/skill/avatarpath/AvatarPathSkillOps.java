@@ -24,14 +24,17 @@ public final class AvatarPathSkillOps {
     public static void forget(UUID player) { CONFIRM.remove(player); }
 
     public static void press(ServerPlayer p, ManasSkillInstance instance, int mode, DoublePredicate pay, IntConsumer cooldown, Runnable grow) {
+        if (mode == 5) { AvatarActions.send(p, true); return; }
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         List<AvatarRoster.Individual> all = AvatarRoster.list(o);
+        boolean menu = AvatarActions.fromMenu;
         if (mode == 0) { make(p, instance, o, all.size(), pay, cooldown, grow); return; }
         if (all.isEmpty()) { AvatarPathService.say(p, "none", "You have no avatar yet."); return; }
-        if (p.isShiftKeyDown()) { choose(p, o, all); return; }
+        if (p.isShiftKeyDown() && !menu) { choose(p, o, all); return; }
         if (mode == 3 && AvatarFocus.focused(p.getUUID())) { AvatarFocus.end(p.server, p.getUUID(), null); return; }
-        AvatarRoster.Individual looked = mode >= 2 ? AvatarPathService.lookedAt(p, o) : null;
+        AvatarRoster.Individual looked = mode >= 2 && !menu ? AvatarPathService.lookedAt(p, o) : null;
         AvatarRoster.Individual i = looked != null ? looked : o.selected == null ? all.getFirst() : o.avatars.getOrDefault(o.selected, all.getFirst());
+        if (i.pendingUntil > 0) { AvatarPathService.say(p, "lost", "%s is gone (%s).", i.name, AvatarPathService.state(i, System.currentTimeMillis())); return; }
         if (i.lost()) { AvatarPathService.say(p, "lost", "%s is gone (%s).", i.name, AvatarPathService.state(i, System.currentTimeMillis())); return; }
         if (mode == 1) {
             if (i.out) { AvatarPathService.say(p, "already_out", "%s is already out.", i.name); return; }
@@ -61,7 +64,7 @@ public final class AvatarPathSkillOps {
     }
 
     private static void make(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Owner o, int used, DoublePredicate pay, IntConsumer cooldown, Runnable grow) {
-        int places = AvatarPathService.places(instance);
+        int places = AvatarPathService.places(instance, o);
         if (used >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", used, places); return; }
         double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), false);
         long now = p.level().getGameTime();
@@ -81,6 +84,23 @@ public final class AvatarPathSkillOps {
         AvatarPathService.say(p, "made", "%s is born.", i.name);
     }
 
+    /** Making a chosen race from the Mind Web: one click, the price and the medium checked first. */
+    static void makeFamily(ServerPlayer p, ManasSkillInstance instance, AvatarRules.Family family, DoublePredicate pay, Runnable grow) {
+        AvatarRoster.Owner o = AvatarPathService.owner(p);
+        int places = AvatarPathService.places(instance, o);
+        if (o.avatars.size() >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", o.avatars.size(), places); return; }
+        var why = AvatarGrowth.refusal(p, o, family);
+        if (why != null) { p.displayClientMessage(why, true); return; }
+        Vec3 at = AvatarPathService.spot(p);
+        if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
+        double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), false);
+        if (!pay.test(cost)) return;
+        AvatarGrowth.useMedium(p, family);
+        AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, family);
+        grow.run();
+        AvatarPathService.say(p, "made", "%s is born.", i.name);
+    }
+
     /** Sneak press: the next avatar becomes the chosen one. */
     private static void choose(ServerPlayer p, AvatarRoster.Owner o, List<AvatarRoster.Individual> all) {
         int at = 0;
@@ -91,13 +111,20 @@ public final class AvatarPathSkillOps {
         AvatarPathService.say(p, "chosen", "Chosen: %s (%s)", i.name, AvatarPathService.state(i, System.currentTimeMillis()));
     }
 
-    /** Every 5 seconds each body saves itself into its record, so an unloaded or crashed body is at most that old. */
+    /** Every 5 seconds each body saves itself into its record, so an unloaded or crashed body is at most that old; every 8 seconds a fighting one strikes. */
     public static void cloneTick(CloneEntity clone) {
-        if (clone.tickCount % AvatarPathService.SNAPSHOT_EVERY != 0 || !clone.isAlive() || !AvatarPathService.isAvatar(clone) || clone.getServer() == null) return;
+        boolean save = clone.tickCount % AvatarPathService.SNAPSHOT_EVERY == 0, strike = clone.tickCount % (AvatarRules.SIGNATURE_EVERY * 20) == 0;
+        if (!(save || strike) || !clone.isAlive() || !AvatarPathService.isAvatar(clone) || clone.getServer() == null) return;
         var t = clone.getPersistentData().getCompound(AvatarPathService.TAG);
         AvatarRoster roster = AvatarRoster.get(clone.getServer());
-        AvatarRoster.Individual i = roster.find(t.getUUID("owner"), t.getUUID("id"));
+        AvatarRoster.Owner o = roster.owner(t.getUUID("owner"), System.currentTimeMillis());
+        AvatarRoster.Individual i = o.avatars.get(t.getUUID("id"));
         if (i == null || !AvatarRecords.bodyIsCurrent(i.out, i.generation, t.getInt("gen"))) return;
+        if (strike) AvatarCombat.signature(clone, i);
+        if (!save) return;
+        AvatarGrowth.travel(clone, o, i);
+        if (!clone.isStatic() && i.persona.retreats(clone.getHealth() / clone.getMaxHealth()) && i.order != AvatarRecords.Order.RETREAT)
+            AvatarPathService.order(clone.getServer(), t.getUUID("owner"), i, AvatarRecords.Order.RETREAT);
         AvatarPathService.snapshot(clone, i);
         if (!AvatarPathConfig.enabled()) { AvatarPathService.dismiss(clone.getServer(), t.getUUID("owner"), i); return; }
         roster.setDirty();

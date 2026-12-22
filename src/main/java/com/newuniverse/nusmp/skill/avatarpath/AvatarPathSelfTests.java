@@ -26,6 +26,8 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.store", AvatarPathSelfTests::store);
         SelfTests.register("avatarpath.body", AvatarPathSelfTests::body);
         SelfTests.register("avatarpath.order", AvatarPathSelfTests::order);
+        SelfTests.register("avatarpath.growth", AvatarPathSelfTests::growth);
+        SelfTests.register("avatarpath.cloud", AvatarPathSelfTests::cloud);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -47,6 +49,42 @@ final class AvatarPathSelfTests {
         i.out = false; i.lostUntil = 10;
         if (a.owner(owner, 11).avatars.containsKey(i.id)) return Result.fail("a lost avatar's place did not open");
         return Result.ok("round trip and loss timer");
+    }
+
+    /** A clone keeps a race and a learned skill through the save used by dismiss; Karma and the ladder survive a restart. */
+    private static Result growth(MinecraftServer s) {
+        CloneEntity a = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        AvatarGrowth.race(a, net.minecraft.resources.ResourceLocation.parse(AvatarRules.Family.GOBLIN.baseRace));
+        if (!AvatarGrowth.learn(a, "tensura:strength")) return Result.fail("a body could not learn a skill");
+        AvatarRoster.Individual record = new AvatarRoster.Individual();
+        AvatarPathService.snapshot(a, record);
+        CloneEntity b = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        b.load(record.body.copy());
+        String race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(b).getRace().map(r -> r.getRaceId().toString()).orElse("none");
+        if (!race.equals(AvatarRules.Family.GOBLIN.baseRace)) return Result.fail("the race did not survive storage: " + race);
+        if (AvatarGrowth.learn(b, "tensura:strength")) return Result.fail("the learned skill did not survive storage");
+        AvatarRoster roster = new AvatarRoster();
+        UUID id = UUID.randomUUID();
+        AvatarRoster.Owner o = roster.owner(id, 0);
+        record.id = UUID.randomUUID();
+        AvatarGrowth.deed(o, record, AvatarRules.Deed.KILL, "minecraft:zombie", 1);
+        AvatarGrowth.deed(o, record, AvatarRules.Deed.KILL, "minecraft:zombie", 2);
+        o.bought.add(AvatarRules.Unlock.CARRY);
+        o.cloud.setItem(3, new ItemStack(Items.DIAMOND, 5));
+        o.avatars.put(record.id, record);
+        AvatarRoster.Owner back = AvatarRoster.load(roster.save(new CompoundTag(), s.registryAccess()), s.registryAccess()).owner(id, 3);
+        if (back.karma != 3000 || !back.bought.contains(AvatarRules.Unlock.CARRY) || back.cloud.getItem(3).getCount() != 5) return Result.fail("karma, ladder or cloud lost in a save: " + back.karma);
+        return Result.ok("race, skill, karma, ladder and cloud kept");
+    }
+
+    private static Result cloud(MinecraftServer s) {
+        if (AvatarExtras.reject(new ItemStack(Items.SHULKER_BOX)) == null || AvatarExtras.reject(new ItemStack(Items.BUNDLE)) == null) return Result.fail("a container got into the Cloud");
+        if (AvatarExtras.reject(new ItemStack(Items.IRON_SWORD)) != null) return Result.fail("a sword was refused");
+        for (AvatarRules.Family f : AvatarRules.Family.values()) {
+            if (f == AvatarRules.Family.HUMAN) continue;
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(AvatarGrowth.medium(f)).map(set -> set.size()).orElse(0) == 0) return Result.fail("no medium for " + f);
+        }
+        return Result.ok("refusals and 14 media tags");
     }
 
     private static Result order(MinecraftServer s) {

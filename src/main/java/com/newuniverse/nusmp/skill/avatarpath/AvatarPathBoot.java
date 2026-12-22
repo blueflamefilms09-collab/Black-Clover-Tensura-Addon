@@ -19,6 +19,13 @@ public final class AvatarPathBoot {
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AvatarPathEvents::onDeath);
+        NeoForge.EVENT_BUS.addListener(AvatarCombat::incoming);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, AvatarCombat::limit);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
+            if (e.getServer().getTickCount() % 20 != 0) return;
+            AvatarCombat.second();
+            if (AvatarPathConfig.enabled()) AvatarExtras.second(e.getServer());
+        });
         AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved
         container.getEventBus().addListener(AvatarPathNet::register);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onStopping);

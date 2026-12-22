@@ -21,7 +21,12 @@ public final class AvatarRecords {
 
     /** Places the owner may fill. Fast test gives at least the spec's 2. */
     public static int places(double mastery, int settingMax, boolean fastTest) {
-        int n = AvatarRules.slots(java.util.Set.of(), mastery, false, settingMax);   // the ladder's bought steps arrive with Karma (slice 4)
+        return places(java.util.Set.of(), mastery, settingMax, fastTest);
+    }
+
+    /** With the ladder steps bought so far. */
+    public static int places(java.util.Set<AvatarRules.Unlock> bought, double mastery, int settingMax, boolean fastTest) {
+        int n = AvatarRules.slots(bought, mastery, false, settingMax);
         return fastTest ? Math.max(2, n) : n;
     }
 
@@ -40,6 +45,29 @@ public final class AvatarRecords {
             for (Order o : values()) if (o.name().equalsIgnoreCase(s)) return o;
             return FOLLOW;
         }
+    }
+
+    /** How an avatar carries itself: shapes its orders and its short chat lines. */
+    public enum Persona {
+        CALM, PROUD, FIERCE, QUIET;
+
+        public static Persona of(String s) {
+            for (Persona p : values()) if (p.name().equalsIgnoreCase(s)) return p;
+            return CALM;
+        }
+
+        /** A calm one comes home when badly hurt; the others stay. */
+        public boolean retreats(double healthFraction) { return this == CALM && healthFraction < 0.35; }
+    }
+
+    /**
+     * May an avatar evolve? Every requirement must be met {@code factor} times over when it is a number (EP), and once when it is yes-or-no.
+     * {@code progress} is each requirement's own share met (1 = what a player needs); {@code numeric} says which can be scaled.
+     */
+    public static boolean evolutionMet(double[] progress, boolean[] numeric, double factor) {
+        for (int n = 0; n < progress.length; n++)
+            if (!(progress[n] >= (numeric[n] ? factor : 1.0) - 1e-6)) return false;
+        return true;
     }
 
     /** A body may stay in the world only if its record is out and it carries the record's newest generation. */

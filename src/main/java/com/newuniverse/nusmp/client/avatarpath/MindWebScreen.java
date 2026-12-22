@@ -1,0 +1,308 @@
+package com.newuniverse.nusmp.client.avatarpath;
+
+import com.newuniverse.nusmp.skill.avatarpath.AvatarPathNet;
+import com.newuniverse.nusmp.skill.avatarpath.AvatarRules;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceLocation;
+import net.neoforged.neoforge.network.PacketDistributor;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * The Mind Web (docs/owner/handoff/avatars_path/images/screen_creator.png): your body in the middle, every place a crystal on a soul thread, the ladder
+ * along the bottom, a glass panel for the chosen avatar. Fixed 384x232 layout, scaled down on small windows. It draws what the server sent and asks.
+ */
+public final class MindWebScreen extends Screen {
+    private static final int W = 384, H = 232;
+    private static final int INK = 0xFF050A16, RIM = 0xFFCEDCEC, RIM2 = 0xFF5A7896, ACC = 0xFF78DEFF, TEXT = 0xFFE4F0FC, DIM = 0xFF849CB8, GLASS = 0xD7142E48, RED = 0xFFC84650;
+    private static final String[] TABS = {"Avatar", "Orders", "Cloud"};
+
+    private record Btn(int x, int y, int w, int h, Runnable run) {}
+
+    private CompoundTag state;
+    private final List<Btn> buttons = new ArrayList<>();
+    private int tab, shownRace;
+    private float scale;
+    private int left, top;
+
+    public MindWebScreen(CompoundTag state) {
+        super(Component.translatable("anime_multiverse.screen.mind_web"));
+        this.state = state;
+    }
+
+    void update(CompoundTag s) { state = s; }
+
+    @Override public boolean isPauseScreen() { return false; }
+
+    private static void ask(String action, int number, String word) {
+        PacketDistributor.sendToServer(new AvatarPathNet.Act(action, number, word));
+    }
+
+    // ------------------------------------------------------------------ drawing
+    /** A filled shape with cut corners. */
+    private static void cut(GuiGraphics g, int x, int y, int w, int h, int c, int color) {
+        for (int i = 0; i < c; i++) {
+            g.fill(x + c - i, y + i, x + w - c + i, y + i + 1, color);
+            g.fill(x + c - i, y + h - 1 - i, x + w - c + i, y + h - i, color);
+        }
+        g.fill(x, y + c, x + w, y + h - c, color);
+    }
+
+    private static void box(GuiGraphics g, int x, int y, int w, int h, int c, int fill, int rim) {
+        cut(g, x, y, w, h, c, rim);
+        cut(g, x + 1, y + 1, w - 2, h - 2, Math.max(1, c - 1), INK);
+        cut(g, x + 1, y + 1, w - 2, h - 2, Math.max(1, c - 1), fill);
+    }
+
+    /** A pointed hexagon, the crystals and gems. */
+    private static void hex(GuiGraphics g, int x, int y, int r, int color) {
+        for (int dy = -r; dy <= r; dy++) {
+            int half = (int) Math.round(Math.min(r * 0.866, (r - Math.abs(dy)) * 1.732));
+            g.fill(x - half, y + dy, x + half + 1, y + dy + 1, color);
+        }
+    }
+
+    private static void thread(GuiGraphics g, int ax, int ay, int bx, int by, int color, int size, int dash, boolean broken) {
+        int n = Math.max(1, (int) Math.hypot(bx - ax, by - ay));
+        for (int i = 0; i < n; i++) {
+            float t = i / (float) n;
+            if (dash > 0 && (i / dash) % 2 == 1) continue;
+            if (broken && t > 0.42f && t < 0.58f) continue;
+            int x = Math.round(ax + (bx - ax) * t), y = Math.round(ay + (by - ay) * t);
+            g.fill(x, y, x + size, y + size, color);
+        }
+    }
+
+    private void icon(GuiGraphics g, String name, int x, int y, int size) {
+        int frame = (int) (System.currentTimeMillis() / 150 % 12);
+        g.blit(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png"), x, y, size, size, 0, frame * 64, 64, 64, 64, 768);
+    }
+
+    private void text(GuiGraphics g, String s, int x, int y, int color, float size) {
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(size, size, 1);
+        g.drawString(font, s, 0, 0, color, false);
+        g.pose().popPose();
+    }
+
+    private void centred(GuiGraphics g, String s, int x, int y, int color, float size) {
+        text(g, s, x - (int) (font.width(s) * size / 2), y, color, size);
+    }
+
+    private void button(GuiGraphics g, int x, int y, int w, int h, String label, boolean on, int mx, int my, Runnable run) {
+        boolean over = mx >= x && mx < x + w && my >= y && my < y + h;
+        box(g, x, y, w, h, 3, on ? 0x7078DEFF : over ? 0x4078DEFF : 0x60000000, on || over ? RIM : RIM2);
+        centred(g, label, x + w / 2, y + (h - 6) / 2, TEXT, 0.75f);
+        buttons.add(new Btn(x, y, w, h, run));
+    }
+
+    private static String nice(String s) {
+        String t = s.substring(s.indexOf(':') + 1).replace('_', ' ').toLowerCase(Locale.ROOT);
+        return t.isEmpty() ? t : Character.toUpperCase(t.charAt(0)) + t.substring(1);
+    }
+
+    @Override
+    public void renderBackground(GuiGraphics g, int mouseX, int mouseY, float partial) {
+        super.renderBackground(g, mouseX, mouseY, partial);
+        buttons.clear();
+        scale = Math.min(1f, Math.min(width / (float) W, height / (float) H));
+        left = (int) ((width - W * scale) / 2);
+        top = (int) ((height - H * scale) / 2);
+        int mx = (int) ((mouseX - left) / scale), my = (int) ((mouseY - top) / scale);
+        g.pose().pushPose();
+        g.pose().translate(left, top, 0);
+        g.pose().scale(scale, scale, 1);
+
+        box(g, 2, 2, W - 4, H - 4, 11, INK, RIM);
+        g.fill(13, 5, W - 13, 6, RIM2);
+        g.fill(13, H - 6, W - 13, H - 5, RIM2);
+        for (int s = 0; s < 55; s++) {                                        // stars
+            int x = 8 + (s * 97 + 31) % 210, y = 8 + (s * 53 + 17) % (H - 40);
+            g.fill(x, y, x + 1, y + 1, 0x30FFFFFF + ((s % 4) << 28));
+        }
+        for (int[] gem : new int[][]{{8, 8}, {W - 9, 8}, {8, H - 9}, {W - 9, H - 9}}) {
+            hex(g, gem[0], gem[1], 4, RIM);
+            hex(g, gem[0], gem[1], 2, ACC);
+        }
+        centred(g, "CREATOR OF AVATARS", 115, 12, TEXT, 1f);
+        g.fill(56, 23, 175, 24, RIM2);
+        hex(g, 115, 23, 2, ACC);
+        text(g, state.getString("you"), 16, 30, TEXT, 0.75f);
+        text(g, state.getBoolean("projecting") ? "projecting" : "real body", 16, 38, DIM, 0.6f);
+
+        ListTag avatars = state.getList("avatars", Tag.TAG_COMPOUND);
+        int places = Math.max(state.getInt("places"), avatars.size()), sel = Math.max(1, state.getInt("selected"));
+        int cx = 113, cy = 118, rx = 78, ry = 56;
+        for (int n = 0; n < places; n++) {
+            double a = -Math.PI / 2 + n * 2 * Math.PI / places;
+            int x = cx + (int) (rx * Math.cos(a)), y = cy + (int) (ry * Math.sin(a));
+            if (n >= avatars.size()) {
+                thread(g, cx, cy, x, y, 0x60849CB8, 1, 3, false);
+                hex(g, x, y, 10, 0xFF2A3A52);
+                hex(g, x, y, 9, INK);
+                centred(g, "+", x, y - 4, DIM, 1f);
+                continue;
+            }
+            CompoundTag v = avatars.getCompound(n);
+            String st = v.getString("state");
+            switch (st) {
+                case "focus" -> {
+                    thread(g, cx - 1, cy - 1, x - 1, y - 1, 0x4078DEFF, 3, 0, false);
+                    thread(g, cx, cy, x, y, 0xFFFFFFFF, 1, 0, false);
+                    float t = System.currentTimeMillis() % 900 / 900f;
+                    hex(g, (int) (cx + (x - cx) * t), (int) (cy + (y - cy) * t), 2, 0xFFFFFFFF);
+                }
+                case "out" -> thread(g, cx, cy, x, y, 0xB078DEFF, 1, 0, false);
+                case "stored" -> thread(g, cx, cy, x, y, 0x8078DEFF, 1, 2, false);
+                default -> thread(g, cx, cy, x, y, RED, 1, 0, true);
+            }
+            if (n + 1 == sel) hex(g, x, y, 16, 0x9078DEFF);
+            icon(g, "race_" + v.getString("family").toLowerCase(Locale.ROOT), x - 14, y - 14, 28);
+            if (!st.equals("out") && !st.equals("focus")) g.fill(x - 10, y - 10, x + 11, y + 11, st.equals("stored") ? 0x70050A16 : 0x90500010);
+            centred(g, v.getString("name"), x, y + 14, TEXT, 0.6f);
+            centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
+            int number = n + 1;
+            buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> ask("select", number, "")));
+        }
+        hex(g, cx, cy, 21, RIM);
+        hex(g, cx, cy, 19, INK);
+        icon(g, "mind_hub", cx - 14, cy - 17, 28);
+        centred(g, "YOU", cx, cy + 10, TEXT, 0.6f);
+
+        // the ladder: nine knots
+        int got = state.getInt("bought"), ly = H - 27;
+        for (int k = 0; k < 9; k++) {
+            int x = 22 + k * 17;
+            if (k > 0) g.fill(x - 17, ly, x, ly + 1, k < got ? ACC : 0x60849CB8);
+            hex(g, x, ly, 4, k < got ? ACC : DIM);
+            if (k >= got) hex(g, x, ly, 3, INK);
+        }
+        long price = state.getLong("next");
+        text(g, "Karma " + String.format(Locale.ROOT, "%,d", state.getLong("karma")) + (price < 0 ? "  ·  complete" : "  ·  " + nice(state.getString("nextName")) + " " + String.format(Locale.ROOT, "%,d", price)),
+                18, H - 19, DIM, 0.6f);
+        if (price >= 0) button(g, 172, H - 33, 40, 12, "Unlock", state.getLong("karma") >= price, mx, my, () -> ask("buy", 0, ""));
+
+        panel(g, avatars, sel, mx, my);
+        g.pose().popPose();
+    }
+
+    private void panel(GuiGraphics g, ListTag avatars, int sel, int mx, int my) {
+        int px = 228, py = 12, pw = W - 12 - px, ph = H - 24;
+        box(g, px, py, pw, ph, 7, GLASS, RIM);
+        for (int k = 0; k < 3; k++) {
+            int tx = px + 6 + k * 46, which = k;
+            button(g, tx, py + 5, 43, 12, TABS[k], tab == k, mx, my, () -> tab = which);
+        }
+        boolean full = avatars.size() >= state.getInt("places");
+        CompoundTag v = sel <= avatars.size() ? avatars.getCompound(sel - 1) : null;
+        int y = py + 22;
+        if (tab == 2) {
+            int slots = state.getInt("cloudSlots");
+            text(g, slots == 0 ? "The Cloud opens on the ladder." : "Cloud  " + state.getInt("cloudUsed") + " / " + slots + " slots used", px + 8, y, TEXT, 0.7f);
+            icon(g, "avatar_cloud", px + pw / 2 - 20, y + 12, 40);
+            if (slots == 0 || v == null) return;
+            button(g, px + 8, y + 58, 132, 14, "Open the Cloud", false, mx, my, () -> ask("cloud", 0, ""));
+            String held = v.getString("held");
+            text(g, held.isEmpty() ? v.getString("name") + "'s hand is empty" : v.getString("name") + " holds " + held, px + 8, y + 80, DIM, 0.65f);
+            button(g, px + 8, y + 90, 132, 14, "Send its held item", false, mx, my, () -> ask("send", sel, ""));
+            text(g, "Put slot into its empty hand:", px + 8, y + 112, DIM, 0.65f);
+            for (int k = 0; k < Math.min(slots, 27); k++) {
+                int slot = k + 1;
+                button(g, px + 8 + (k % 9) * 15, y + 122 + (k / 9) * 15, 13, 13, String.valueOf(slot), false, mx, my, () -> ask("take", sel, String.valueOf(slot)));
+            }
+            return;
+        }
+        if (v == null) {
+            text(g, "No avatar yet.", px + 8, y, TEXT, 0.8f);
+        } else {
+            text(g, v.getString("name"), px + 8, y, TEXT, 1.1f);
+            text(g, "#" + v.getInt("birth"), px + pw - 20, y, DIM, 0.8f);
+        }
+        if (tab == 1) {
+            if (v == null) return;
+            text(g, "Order", px + 8, y + 16, DIM, 0.7f);
+            String[] orders = {"follow", "hold", "guard", "retreat"};
+            for (int k = 0; k < 4; k++) {
+                String o = orders[k];
+                button(g, px + 8 + (k % 2) * 67, y + 25 + (k / 2) * 16, 65, 14, nice(o), v.getString("order").equalsIgnoreCase(o), mx, my, () -> ask("order", sel, o));
+            }
+            text(g, "Persona", px + 8, y + 62, DIM, 0.7f);
+            String[] personas = {"calm", "proud", "fierce", "quiet"};
+            for (int k = 0; k < 4; k++) {
+                String o = personas[k];
+                button(g, px + 8 + (k % 2) * 67, y + 71 + (k / 2) * 16, 65, 14, nice(o), v.getString("persona").equalsIgnoreCase(o), mx, my, () -> ask("persona", sel, o));
+            }
+            if (v.getString("state").equals("dying")) button(g, px + 8, y + 112, 132, 16, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
+            return;
+        }
+        if (v != null) {
+            String race = v.getString("race").isEmpty() ? nice(v.getString("family")) : nice(v.getString("race"));
+            String[][] rows = {{"Race", race + ", stage " + v.getInt("stage")}, {"EP", v.contains("ep") ? String.format(Locale.ROOT, "%,d", v.getLong("ep")) : "-"},
+                    {"Persona", nice(v.getString("persona"))}, {"Doing", v.contains("where") ? nice(v.getString("order")) + ", " + v.getString("where") : v.getString("line")}};
+            for (int k = 0; k < rows.length; k++) {
+                text(g, rows[k][0], px + 8, y + 14 + k * 9, DIM, 0.65f);
+                text(g, rows[k][1], px + 40, y + 14 + k * 9, TEXT, 0.65f);
+            }
+            int hw = v.contains("health") ? (int) (132 * Math.max(0, Math.min(1, v.getFloat("health")))) : 0;
+            g.fill(px + 8, y + 52, px + 140, y + 56, 0x90000000);
+            g.fill(px + 8, y + 52, px + 8 + hw, y + 56, 0xFFD23C46);
+            ListTag traits = v.getList("traits", Tag.TAG_STRING), offer = v.getList("offer", Tag.TAG_STRING);
+            StringBuilder own = new StringBuilder();
+            for (int k = 0; k < traits.size(); k++) own.append(k > 0 ? ", " : "").append(nice(traits.getString(k)));
+            text(g, "Own", px + 8, y + 60, DIM, 0.65f);
+            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 170), px + 30, y + 60, ACC, 0.65f);
+            if (!offer.isEmpty()) {
+                text(g, "Choose a trait:", px + 8, y + 69, TEXT, 0.65f);
+                for (int k = 0; k < offer.size(); k++) {
+                    int pick = k + 1;
+                    button(g, px + 8, y + 77 + k * 13, 132, 12, nice(offer.getString(k)), false, mx, my, () -> ask("trait", sel, String.valueOf(pick)));
+                }
+            } else {
+                String st = v.getString("state");
+                int by = y + 70;
+                button(g, px + 8, by, 65, 14, st.equals("focus") ? "Return" : "Focus", true, mx, my, () -> {
+                    ask(st.equals("focus") ? "return" : "focus", sel, "");
+                    if (st.equals("out")) onClose();
+                });
+                button(g, px + 75, by, 65, 14, st.equals("stored") ? "Deploy" : "Dismiss", false, mx, my, () -> ask(st.equals("stored") ? "deploy" : "dismiss", sel, ""));
+                button(g, px + 8, by + 16, 65, 14, state.getBoolean("projecting") ? "End" : "Project", state.getBoolean("projecting"), mx, my, () -> ask("project", sel, ""));
+                button(g, px + 75, by + 16, 65, 14, "Evolve", false, mx, my, () -> ask("evolve", sel, ""));
+                if (st.equals("dying")) button(g, px + 8, by + 32, 132, 14, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
+            }
+        }
+        if (!full) {
+            AvatarRules.Family f = AvatarRules.Family.values()[Math.floorMod(shownRace, AvatarRules.Family.values().length)];
+            int by = py + ph - 46;
+            text(g, "New avatar", px + 8, by - 8, DIM, 0.65f);
+            icon(g, "race_" + f.name().toLowerCase(Locale.ROOT), px + 22, by, 22);
+            button(g, px + 8, by + 5, 12, 12, "<", false, mx, my, () -> shownRace--);
+            button(g, px + 46, by + 5, 12, 12, ">", false, mx, my, () -> shownRace++);
+            text(g, nice(f.name()), px + 62, by + 1, TEXT, 0.75f);
+            double ep = AvatarRules.makeNeedsEp(f, false);
+            String need = f == AvatarRules.Family.HUMAN ? "no medium" : AvatarRules.mediumCount(f, false) + "x medium, off hand";
+            text(g, need, px + 62, by + 10, DIM, 0.55f);
+            if (ep > 0) text(g, String.format(Locale.ROOT, "%,.0f EP", ep), px + 62, by + 16, DIM, 0.55f);
+            button(g, px + 8, by + 24, 132, 14, "Make " + nice(f.name()), false, mx, my, () -> ask("make", 0, f.name()));
+        }
+    }
+
+    @Override
+    public boolean mouseClicked(double mouseX, double mouseY, int button) {
+        double x = (mouseX - left) / scale, y = (mouseY - top) / scale;
+        if (button == 0)
+            for (Btn b : new ArrayList<>(buttons))
+                if (x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h) {
+                    b.run.run();
+                    return true;
+                }
+        return super.mouseClicked(mouseX, mouseY, button);
+    }
+}

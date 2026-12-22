@@ -62,3 +62,24 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 - While focused you can attack with the avatar but not break, place or use anything with it, and it uses no skills.
 - Orders "train" and "work" come with growth (slice 4).
 - While focused the real body does not fall or get knocked back on the server (the client only reports movement for a body it is looking through). Damage is full.
+
+## Slices 3 to 8 (the rest of the skill, one build)
+
+**NEW:** shared skills (allowed list); Mind Hub (without it a hurt avatar makes you sick while you steer it); Personas (calm retreats, fierce attacks) with a short chat line; Karma and the nine-step ladder; random trait from the second place, one of three at 1,100,000; 15 race families with medium item tags and Tensura's evolution requirements (1.5x, 2x last step); 30 s of pending death with a vessel change (totem, off hand, returns as a Wight); Avatar Cloud; Projection; friendly-fire, team and PvP rules, BalanceLaw damage, legion limit, race signature strike; the Mind Web screen (skill mode 6 or `/avatarpath web`) with the icons; three advancements.
+**REPLACED:** nothing in the mod. Inside this skill: instant destruction on death is now the 30 s pending death; places now follow the ladder.
+**KEPT:** the old Avatar companion system, every existing id.
+
+**Admin:** `/avatarpath admin grant|list|age|clear|karma <player> <points>|unlock <player> <0-9>|evolve <player> <n>|ready <player>`; players: `/avatarpath web|list|name|focus|order|return|do <action> [n] [word]`.
+**Settings** (`nusmp-avatars-server.toml`): avatarLadder, avatarLossDays, avatarProjectSeconds, avatarCloudSlots, avatarPower, avatarPersonaChat, avatarSharedSkills, avatarTraits (plus the earlier ones). Data tags: `avatar_medium/<family>`, `avatar_vessel`, `no_avatar_cloud`.
+
+**COST (worst case):** at most 3 bodies awake a maker (setting); per body a save every 5 s and one strike every 8 s; once a second a look at each online player's records (9 at most); screen: one packet to one player per click, clicks limited to one in 4 ticks; no chunk loading, no new entity types; 12 particles a strike.
+
+**TESTS:** AvatarRulesTest, AvatarRecordsTest; self-tests `avatarpath.skill|store|body|order|growth|cloud`.
+
+**CAVEATS / not included:**
+- Nothing was played by a person. The screen was never seen in a game (only the mock-up was approved).
+- Projection lends health, attack, armour, speed and the avatar's traits. It does not copy the avatar's look or gear items (left out so nothing can be duplicated), its race skills, or use a separate capped magicule pool.
+- Start-race list tag, the God of Avatars and the novel extras are not built.
+- Evolution: only EP requirements are scaled 1.5x/2x; requirements only a player can meet keep an avatar from evolving without the admin command. Only the default evolution branch is taken.
+- "Customize" chooses the race family; no face or body editing and no stat budget.
+

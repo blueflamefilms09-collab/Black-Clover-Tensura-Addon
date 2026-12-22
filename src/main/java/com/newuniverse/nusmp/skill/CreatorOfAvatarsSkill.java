@@ -17,17 +17,17 @@ import java.util.UUID;
  */
 public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     static final SkillText TEXT = SkillText.of("creator_of_avatars", "Creator of Avatars",
-            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Focus steers one from where you stand, and your real body can still be hurt. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. /avatarpath name to name them.");
+            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Focus steers one from where you stand, and your real body can still be hurt. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: the ladder bought with Karma, races, traits, Cloud and Projection. /avatarpath name to name them.");
 
-    public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2, FOCUS = 3, ORDERS = 4;
+    public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2, FOCUS = 3, ORDERS = 4, WEB = 5;
 
     public CreatorOfAvatarsSkill() { super(SkillType.UNIQUE, TEXT); }
 
-    @Override public int getModes(ManasSkillInstance instance) { return 5; }
+    @Override public int getModes(ManasSkillInstance instance) { return 6; }
 
     @Override
     public String getModeId(ManasSkillInstance instance, int mode) {
-        return "creator_of_avatars." + switch (mode) { case DEPLOY -> "deploy"; case DISMISS -> "dismiss"; case FOCUS -> "focus"; case ORDERS -> "orders"; default -> "make_avatar"; };
+        return "creator_of_avatars." + switch (mode) { case DEPLOY -> "deploy"; case DISMISS -> "dismiss"; case FOCUS -> "focus"; case ORDERS -> "orders"; case WEB -> "mind_web"; default -> "make_avatar"; };
     }
 
     @Override
@@ -37,6 +37,7 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
             case DISMISS -> SkillMsg.mode("creator_of_avatars.dismiss", "Dismiss");
             case FOCUS -> SkillMsg.mode("creator_of_avatars.focus", "Focus / Return");
             case ORDERS -> SkillMsg.mode("creator_of_avatars.orders", "Orders");
+            case WEB -> SkillMsg.mode("creator_of_avatars.mind_web", "Mind Web");
             default -> SkillMsg.mode("creator_of_avatars.make_avatar", "Make Avatar");
         };
     }
@@ -52,6 +53,15 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
         AvatarPathSkillOps.press(p, instance, mode, price -> charge(instance, p, mode, price), seconds -> cooldown(instance, mode, seconds * 20), () -> grow(instance, p, 1));
     }
 
+    /** The price of a making from the Mind Web, paid the skill's way. */
+    public static boolean spend(ManasSkillInstance instance, ServerPlayer p, double price) {
+        return charge(instance, p, MAKE, price);
+    }
+
+    public static void practice(ManasSkillInstance instance, ServerPlayer p) {
+        grow(instance, p, 1);
+    }
+
     @Override
     public void onCloneTick(CloneEntity clone, LivingEntity owner) {
         AvatarPathSkillOps.cloneTick(clone);
@@ -59,5 +69,6 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
 
     public static void forget(UUID player) {
         AvatarPathSkillOps.forget(player);
+        com.newuniverse.nusmp.skill.avatarpath.AvatarActions.forget(player);
     }
 }
