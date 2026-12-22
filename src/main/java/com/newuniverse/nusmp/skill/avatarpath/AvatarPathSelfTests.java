@@ -51,18 +51,24 @@ final class AvatarPathSelfTests {
         return Result.ok("round trip and loss timer");
     }
 
+    private static boolean has(CloneEntity c, String id) {
+        return io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(c).getSkill(net.minecraft.resources.ResourceLocation.parse(id)).isPresent();
+    }
+
     /** A clone keeps a race and a learned skill through the save used by dismiss; Karma and the ladder survive a restart. */
     private static Result growth(MinecraftServer s) {
         CloneEntity a = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
         AvatarGrowth.race(a, net.minecraft.resources.ResourceLocation.parse(AvatarRules.Family.GOBLIN.baseRace));
-        if (!AvatarGrowth.learn(a, "tensura:strength")) return Result.fail("a body could not learn a skill");
+        String skill = "tensura:water_breathing";                                 // no goblin is born with it
+        boolean had = has(a, skill), ok = AvatarGrowth.learn(a, skill);
+        if (!ok) return Result.fail("a body could not learn a skill: registered=" + (io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.parse(skill)) != null) + " had=" + had);
         AvatarRoster.Individual record = new AvatarRoster.Individual();
         AvatarPathService.snapshot(a, record);
         CloneEntity b = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
         b.load(record.body.copy());
         String race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(b).getRace().map(r -> r.getRaceId().toString()).orElse("none");
         if (!race.equals(AvatarRules.Family.GOBLIN.baseRace)) return Result.fail("the race did not survive storage: " + race);
-        if (AvatarGrowth.learn(b, "tensura:strength")) return Result.fail("the learned skill did not survive storage");
+        if (!has(b, skill)) return Result.fail("the learned skill did not survive storage");
         AvatarRoster roster = new AvatarRoster();
         UUID id = UUID.randomUUID();
         AvatarRoster.Owner o = roster.owner(id, 0);
