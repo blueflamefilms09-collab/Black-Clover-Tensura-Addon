@@ -88,6 +88,7 @@ public final class MultiverseCommands {
         CommandDispatcher<CommandSourceStack> d = event.getDispatcher();
         LiteralArgumentBuilder<CommandSourceStack> root = Commands.literal("multiverse");
         root.then(com.newuniverse.nusmp.guide.PathCommand.node());                                                          // 5.38.0: /multiverse path (the road, what to do next)
+        root.then(com.newuniverse.nusmp.guide.GuideBook.node());                                                            // 7.9.0: /multiverse guidebook give|reset (admin)
         root.then(com.newuniverse.nusmp.realm.RealmCommand.node());                                                          // 5.33.0: /multiverse realm status|enter|home|tear|boss
         root.then(com.newuniverse.nusmp.elf.ElfCommand.node());   // 5.47.0: /multiverse elves status|join|decline|bond|release|start|stop
         d.register(com.newuniverse.nusmp.relics.RelicCommands.unattuneNode("unattune"));                                   // 5.32.0: /unattune [all|powers] for every player

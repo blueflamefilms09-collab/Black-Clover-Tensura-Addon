@@ -3,7 +3,6 @@ package com.newuniverse.nusmp.compat;
 import com.newuniverse.nusmp.NUConfig;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 
 /**
@@ -16,9 +15,16 @@ public final class StarterWiki {
 
     /** The stamp: set once the book was handed out. */
     static final String GIVEN = "anime_multiverse_starter_wiki";
+    /** Public name of the stamp for the admin reset command. */
+    public static final String GIVEN_KEY = GIVEN;
 
     /** Pure rule: hand out the book only when the setting is on and the player has no stamp yet. */
     static boolean shouldGive(boolean settingOn, CompoundTag persistent) { return settingOn && !persistent.getBoolean(GIVEN); }
+
+    /** 7.9.0: the stamp survives death (a clone is a new player object; its persistent data is not carried over by itself). */
+    public static void onClone(PlayerEvent.Clone e) {
+        if (e.getOriginal().getPersistentData().getBoolean(GIVEN)) e.getEntity().getPersistentData().putBoolean(GIVEN, true);
+    }
 
     public static void onLogin(PlayerEvent.PlayerLoggedInEvent e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
@@ -27,8 +33,7 @@ public final class StarterWiki {
         CompoundTag data = p.getPersistentData();
         if (!shouldGive(on, data)) return;
         data.putBoolean(GIVEN, true);
-        ItemStack book = new ItemStack(CompatItems.WIKI.get());
-        if (!p.getInventory().add(book)) p.drop(book, false);
+        com.newuniverse.nusmp.guide.GuideBook.give(p);   // 7.9.0: the plain written Guide is the starter book; the Wiki item stays craftable
         try { if (NUConfig.PATH_HINT.get()) com.newuniverse.nusmp.guide.PathCommand.onFirstLogin(p); } catch (RuntimeException notLoaded) { /* config not ready: no hint */ }
     }
 }

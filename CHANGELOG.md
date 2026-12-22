@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.9.0: The Multiverse Guide (a plain written book) and a once-only starter gift
+
+- **NEW:** **The Multiverse Guide**, a vanilla written book with 9 designed pages (Start Here, the Gateway, your Grimoire, Skills, the Dungeon, Quests and Ranks, Stuck?, and a last page "To Be Continued": the road is still growing). Every new player gets it once on first join. Craft another with a Book + a Magic Stone (shapeless). Advancement "Page One" (start tab). Admin: `/multiverse guidebook give [player]` and `/multiverse guidebook reset <player>` (level 2).
+- **FIXED:** the one-time starter-book stamp now survives death (a respawned player is a new object; nothing carried the stamp over, which can hand the book out again).
+- **REPLACED:** the starter gift is now the plain Guide instead of the Wiki item. **KEPT:** the Multiverse Wiki item, its recipe, the Codex screen, the F7 Wiki tab, `/multiverse path`.
+- **COST:** one flag check per login; the book is item data, no ticking, no packets.
+- **NOT DONE / caveats:** not seen in a game (page lengths were checked by character count, not on screen); no smoke self-test for the book yet (a pure test keeps recipe and lang pages in step); the tutorial is the book plus the existing `/multiverse path`, not a guided walk-through.
+
 ## 7.8.0: Creator of Avatars (Unique), slices 1 and 2
 
 - **NEW (Avatars lane fb89ecbf4):** Unique skill **Creator of Avatars** (`creator_of_avatars`). Slice 1: make / deploy / dismiss avatars on Tensura clone bodies, saved roster (wounds, gear, growth kept; a killed avatar is gone and its place reopens after 7 real days), sold as a scroll by the Old Witch to a buyer with Body Double mastered and 300,000 max EP (not in the random pool), skill-name colour, animated icon, advancement "More Than One Life". Slice 2: **Focus** (camera and keys move to the avatar; your own body stays put and can be hurt), **Return** (same mode, the comma key, or `/avatarpath return`), **Orders** (follow / hold / guard / retreat, saved), at most 3 avatars out at once.
