@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.6.0: Nameless dungeon traps, safe circles, floor 1 waves
+
+- **NEW (Nameless lane f9d8cf54b):** dungeon traps (falling floor, poison mist, chain bridge, teleport trap) that fire only on saved tiles; safe circles; a floor 1 three-wave monster room; admin command `dungeon trap safe|waves`. Also since the last merge: Jean's staff version C skull, island arena redo (arena build version 2), furnace core hint and glow, a 300 s safety timer.
+- **FIXED:** the earlier trap commit fired on vanilla waxed copper in trial chambers; traps now fire only on saved tiles. That earlier commit was never released on its own.
+- **COST:** no new packets; trap and wave work runs only inside the dungeon while players are in it (see the lane's notes in docs/owner/handoff).
+- **NOT DONE / caveats:** not played in a game.
+
 ## 7.5.4: Dimension Sword drawn as real Shinso swords, slower flight
 
 - **REPLACED (Shinso lane 8491c712):** the Dimension Sword's four thin light-beam blades are now the real Shinso item model (client only, drawn via ItemRenderer), hanging point-down around the wielder and tipping forward to fly; the flight is slower and shorter (effect life 26 to 44 ticks, 8 blocks over about 30 ticks). The generic weapon constructs are removed from that effect only. Damage unchanged.

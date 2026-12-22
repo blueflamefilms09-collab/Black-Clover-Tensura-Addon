@@ -26,13 +26,14 @@ public final class NamelessEvents {
         for (NamelessBoss b : NamelessBoss.live()) b.forget(p.getUUID());
     }
 
-    static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) { forget(p); NamelessReward.forget(p.getUUID()); } }
+    static void onLogout(PlayerEvent.PlayerLoggedOutEvent e) { if (e.getEntity() instanceof ServerPlayer p) { forget(p); NamelessReward.forget(p.getUUID()); DungeonTraps.forget(p.getUUID()); } }
 
     /** A winner who logged off with a pick pending gets the menu again. */
     static void onLogin(PlayerEvent.PlayerLoggedInEvent e) { if (e.getEntity() instanceof ServerPlayer p) NamelessReward.offer(p); }
 
     static void onDeath(LivingDeathEvent e) {
         if (e.getEntity() instanceof NamelessBoss nb) {
+            nb.titleCard("THE LICH FALLS", "The dead are free", 0.5f);
             nb.payOnce();
         } else if (e.getEntity() instanceof ServerPlayer p) {
             forget(p);

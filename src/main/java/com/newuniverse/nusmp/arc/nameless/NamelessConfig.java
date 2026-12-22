@@ -26,7 +26,7 @@ public final class NamelessConfig {
         UNTOUCHABLE = b.comment("The Untouchable lock: every attack passes through him until Space-Time Magic is stolen or the grudge furnace is broken. False: no lock, phase 2 from the start.")
                 .define("untouchable", true);
         AUTO_BREAK_SECONDS = b.comment("Safety net until the furnace room exists: the lock breaks by itself after this many seconds of fight (0 = never). The fight must always be finishable without the sword.")
-                .defineInRange("autoBreakSeconds", 900, 0, 7200);
+                .defineInRange("autoBreakSeconds", 300, 0, 7200);
         LAST_GRUDGE = b.comment("The Last Grudge ending: at 0 health he holds on for 12 s and a blast hits everyone outside the lights. False: he simply dies.").define("lastGrudge", true);
         POISE_MAX = b.comment("The poise bar of his guard: hits fill it, a full bar staggers him (he starts nothing and takes 50% more).").defineInRange("poiseMax", 100.0, 10.0, 1000.0);
         STAGGER_TICKS = b.comment("How long a broken guard lasts (20 ticks = 1 s).").defineInRange("staggerTicks", 50, 10, 200);

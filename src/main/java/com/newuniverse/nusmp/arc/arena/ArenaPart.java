@@ -20,7 +20,9 @@ public enum ArenaPart {
     // ---- things that stand on the ground and do not stop a walker
     CARPET(false), LANTERN(false), FLOWER_A(false), FLOWER_B(false), TALL_GRASS(false),
     // ---- the way home (a pad and the block that answers a click)
-    SIGIL_PAD(true), SIGIL(true);
+    SIGIL_PAD(true), SIGIL(true),
+    // ---- appended for the Floating Island of the Dead (character: graves with skulls, bone spikes, glowing crying obsidian, soul-soil and sculk patches)
+    GRAVE(true), SKULL(false), CRYING(true), BONE(true), SOUL_PATCH(true), SCULK_PATCH(true), TOWER_RUNE(true);
 
     private final boolean solid;
 

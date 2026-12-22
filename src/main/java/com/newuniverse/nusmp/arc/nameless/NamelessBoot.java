@@ -22,6 +22,10 @@ public final class NamelessBoot {
         JeanQuest.register(NeoForge.EVENT_BUS);                                                                         // Jean du Vix's favour: counts undead put down
         NamelessEvents.register(NeoForge.EVENT_BUS);                                                                    // he forgets a player on logout, death, dimension change and server stop
         NeoForge.EVENT_BUS.addListener(FurnaceCores::onBreak);                                                          // the three furnace cores: breaking them breaks his lock
+        NeoForge.EVENT_BUS.addListener(DungeonTraps::onPlayerTick);                                                    // the dungeon traps: a player standing on a marker block
+        NeoForge.EVENT_BUS.addListener(DungeonTraps::onChangeTarget);                                                  // safe circles turn undead away
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.server.ServerStoppedEvent e) -> DungeonTraps.clear());
+        NeoForge.EVENT_BUS.addListener(DungeonTraps::onServerTick);                                                    // the collapse of a falling floor, a moment after the scrape
         NeoForge.EVENT_BUS.addListener(DungeonBuilder::onTick);                                                         // places a dungeon floor a few thousand blocks a tick
         NamelessSelfTests.register();                                                                                   // keys nameless.boss.*
     }
