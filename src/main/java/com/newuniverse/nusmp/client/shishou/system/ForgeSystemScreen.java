@@ -139,10 +139,12 @@ public class ForgeSystemScreen extends SystemScreen {
 
     /** the strip at the bottom of Skills / Sword / Evolve: the full name, cost and state of what the cursor is on, crisp and inside the frame */
     private void detail(GuiGraphics g, String idle) {
+        if (tip[0] != null) return;
         g.fill(sx(104), sy(438), sx(666), sy(472), argb(0x050A1C, 0.88f));
         g.renderOutline(sx(104), sy(438), sx(666) - sx(104), sy(472) - sy(438), argb(0xB89A4A, 0.6f));
         int x = sx(112), w = sx(660) - x;
         if (tip[0] == null) { g.drawString(font, font.plainSubstrByWidth(idle, w), x, sy(448), WHITE, false); return; }
+        if (tip[0] != null) return;                                                                       // the hover tooltip already says it (owner: it was written twice, over the grid)
         g.drawString(font, font.plainSubstrByWidth(tip[0] + "  -  " + (tip[2] == null ? "" : tip[2]), w), x, sy(441) + 1, GOLD, false);
         g.drawString(font, font.plainSubstrByWidth(tip[1] == null ? "" : tip[1], w), x, sy(441) + 11, WHITE, false);
     }
@@ -458,49 +460,73 @@ public class ForgeSystemScreen extends SystemScreen {
     private void libraryBooks(GuiGraphics g, int mx, int my) {
         if (openBook >= 0) { openedBook(g, mx, my); return; }
         hoverBook = -1;
-        g.fillGradient(sx(SH_X - 6), sy(SH_Y - 6), sx(520), sy(SH_Y + 7 * SH_ROW + 2), argb(0x0B1530, 0.97f), argb(0x070E22, 0.97f));
-        g.renderOutline(sx(SH_X - 6), sy(SH_Y - 6), sx(520) - sx(SH_X - 6), sy(SH_Y + 7 * SH_ROW + 2) - sy(SH_Y - 6), argb(0x78DCF5, 0.6f));
+        panel(g, SH_X - 6, SH_Y - 6, 520, SH_Y + 7 * SH_ROW + 2);
+        panel(g, 526, SH_Y - 6, 700, SH_Y + 7 * SH_ROW + 2);                                                    // the desk has its own card, so no text lies across the picture's boxes
         for (int r = 0; r < SystemLibraryRules.ROWS.length; r++) {
             int rgb = SystemSkillCatalogue.COLOURS[1 + r % (SystemSkillCatalogue.COLOURS.length - 1)];
             double base = SH_Y + r * SH_ROW + SH_ROW - 6;
-            text(g, SystemLibraryRules.ROWS[r].toUpperCase(java.util.Locale.ROOT), SH_X + 4, base - 20, rgb | 0xFF000000, false, 90);
+            centred(g, SystemLibraryRules.ROWS[r].toUpperCase(java.util.Locale.ROOT), SH_X + 43, base - 14, rgb | 0xFF000000, 82);      // shrinks to fit, never cut
             g.fill(sx(SH_X + 92), sy(base), sx(508), sy(base + 3), argb(0xD2DCEB, 0.85f));                          // the shelf board
             g.fill(sx(SH_X + 92), sy(base + 3), sx(508), sy(base + 5), argb(0x283450, 0.9f));
         }
         for (int slot = 0; slot < SystemLibraryRules.LAYOUT.length; slot++) {
             int i = SystemLibraryRules.LAYOUT[slot];
-            double px = bookX(slot), h = bookH(i), py = bookBase(slot) - h;
-            boolean hot = mx >= sx(px) && mx < sx(px + 30) && my >= sy(py - 8) && my < sy(py + h);
+            double bw = 24 + (i * 5) % 11, h = bookH(i), px = bookX(slot) + (34 - bw) / 2.0, py = bookBase(slot) - h;
+            boolean hot = mx >= sx(px) && mx < sx(px + bw) && my >= sy(py - 8) && my < sy(py + h);
             if (hot) hoverBook = i;
             int n = SystemLibraryRules.learnedIn(v.libLearned(), i);
-            int rgb = SystemSkillCatalogue.COLOURS[1 + (slot / SystemLibraryRules.PER_ROW) % (SystemSkillCatalogue.COLOURS.length - 1)];
-            double lift = hot ? 6 : 0;
-            g.fill(sx(px + 1), sy(py - lift + 2), sx(px + 31), sy(py + h - lift + 2), argb(0x000000, 0.35f));
-            g.fill(sx(px), sy(py - lift), sx(px + 30), sy(py + h - lift), argb(rgb, (hot ? 0.95f : 0.55f + 0.05f * (i % 4))));
-            g.renderOutline(sx(px), sy(py - lift), sx(px + 30) - sx(px), sy(py + h - lift) - sy(py - lift), argb(hot ? 0xFFFFFF : 0xEFE589, 0.9f));
-            g.fill(sx(px + 3), sy(py - lift + 5), sx(px + 27), sy(py - lift + 8), argb(0xEFE589, 0.85f));                // two gold bands
-            g.fill(sx(px + 3), sy(py - lift + h - 11), sx(px + 27), sy(py - lift + h - 8), argb(0xEFE589, 0.85f));
-            if ((slot + i) % 3 != 1) {                                                                                  // a letter on some books, every so often
-                String ch = SystemLibraryRules.book(i).tag().substring(0, 1);
-                g.drawString(font, ch, sx(px + 15) - font.width(ch) / 2, sy(py - lift + h / 2) - 4, 0xFF0A1230, false);
+            int rgb = java.awt.Color.HSBtoRGB((i * 0.618034f) % 1f, 0.55f, hot ? 0.95f : 0.68f) & 0xFFFFFF;        // every book its own leather
+            double lift = hot ? 6 : 0, top = py - lift;
+            g.fill(sx(px + 2), sy(top + 3), sx(px + bw + 2), sy(py + h - lift + 2), argb(0x000000, 0.35f));
+            g.fill(sx(px), sy(top), sx(px + bw), sy(top + h), argb(rgb, 1f));
+            g.fill(sx(px), sy(top), sx(px + 4), sy(top + h), argb(0x000000, 0.3f));                                   // the rounded spine edge
+            g.fill(sx(px + bw - 2), sy(top + 1), sx(px + bw), sy(top + h - 1), argb(0xF4EBD0, 0.9f));                  // the page edge
+            g.renderOutline(sx(px), sy(top), sx(px + bw) - sx(px), sy(top + h) - sy(top), argb(hot ? 0xFFFFFF : 0x0A1230, 0.9f));
+            int gold = argb(0xEFE589, 0.95f);
+            switch (i % 4) {                                                                                           // four bindings
+                case 0 -> { g.fill(sx(px + 2), sy(top + 3), sx(px + bw - 2), sy(top + 5), gold); g.fill(sx(px + 2), sy(top + h - 5), sx(px + bw - 2), sy(top + h - 3), gold); }
+                case 1 -> { for (int k = 0; k < 3; k++) g.fill(sx(px + 4), sy(top + 3 + k * 3), sx(px + bw - 4), sy(top + 4 + k * 3), gold); }
+                case 2 -> g.renderOutline(sx(px + 4), sy(top + 3), sx(px + bw - 4) - sx(px + 4), sy(top + h - 3) - sy(top + 3), gold);
+                default -> { g.fill(sx(px), sy(top), sx(px + 6), sy(top + 6), gold); g.fill(sx(px + bw - 6), sy(top + h - 6), sx(px + bw), sy(top + h), gold); }
             }
-            if (n >= SystemLibraryRules.SKILLS_PER_BOOK) fillCircle(g, sx(px + 15), sy(py - lift - 4), sw(4), argb(0x78DCF5, 0.95f));
-            else if (n > 0) fillCircle(g, sx(px + 15), sy(py - lift - 4), sw(3), argb(0xEFE589, 0.95f));
+            float es = Math.max(0.5f, sw(20) / 16f);                                                                   // its own emblem: what the book is about
+            g.pose().pushPose();
+            g.pose().translate(sx(px + bw / 2), sy(top + h / 2 + 1), 0);
+            g.pose().scale(es, es, 1f);
+            g.renderItem(new net.minecraft.world.item.ItemStack(EMBLEMS[slot % EMBLEMS.length]), -8, -8);
+            g.pose().popPose();
+            if (n >= SystemLibraryRules.SKILLS_PER_BOOK) fillCircle(g, sx(px + bw / 2), sy(top - 4), sw(4), argb(0x78DCF5, 0.95f));
+            else if (n > 0) fillCircle(g, sx(px + bw / 2), sy(top - 4), sw(3), argb(0xEFE589, 0.95f));
         }
         long m = v.libLearned();
-        text(g, "READING DESK", 536, 124, GOLD, false, 110);
-        text(g, v.libCool() > 0 ? "resting " + v.libCool() + " s" : "free - " + SystemLibraryRules.STUDY_COST + " pts a try", 536, 140, v.libCool() > 0 ? GREY : 0xFFA8F0D0, false, 110);
-        text(g, SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " read", 536, 160, CYAN, false, 110);
-        text(g, "Casts: -" + (100 - (int) Math.round(SystemLibraryRules.discounted(100L, m, v.libXp()))) + "% cost", 536, 180, 0xFFA8F0D0, false, 110);
-        text(g, "-" + (100 - (int) Math.round(SystemLibraryRules.restFactor(m, v.libXp()) * 100)) + "% rest, +" + SystemLibraryRules.damageBoost(m, v.libXp()) + "% dmg", 536, 196, 0xFFA8F0D0, false, 110);
+        centred(g, "READING DESK", 613, 124, GOLD, 160);
+        centred(g, v.libCool() > 0 ? "resting " + v.libCool() + " s" : SystemLibraryRules.STUDY_COST + " points a try", 613, 146, v.libCool() > 0 ? GREY : 0xFFA8F0D0, 160);
+        centred(g, SystemLibraryRules.learnedCount(m) + " / " + SystemLibraryRules.BOOKS * SystemLibraryRules.SKILLS_PER_BOOK + " skills read", 613, 168, CYAN, 160);
+        centred(g, "Cast cost -" + (100 - (int) Math.round(SystemLibraryRules.discounted(100L, m, v.libXp()))) + "%", 613, 196, 0xFFA8F0D0, 160);
+        centred(g, "Rest -" + (100 - (int) Math.round(SystemLibraryRules.restFactor(m, v.libXp()) * 100)) + "%", 613, 214, 0xFFA8F0D0, 160);
+        centred(g, "Damage +" + SystemLibraryRules.damageBoost(m, v.libXp()) + "%", 613, 232, 0xFFA8F0D0, 160);
         if (hoverBook >= 0) {
             SystemLibraryRules.Book hb = SystemLibraryRules.book(hoverBook);
-            wrap(g, hb.title(), 536, 226, 112, WHITE, 3, 10);
-            text(g, SystemLibraryRules.learnedIn(m, hoverBook) + " / " + SystemLibraryRules.SKILLS_PER_BOOK + " read", 536, 266, CYAN, false, 110);
-            wrap(g, "Click to open", 536, 282, 112, GREY, 1, 10);
+            wrap(g, hb.title(), 536, 268, 156, WHITE, 3, 10);
+            centred(g, SystemLibraryRules.learnedIn(m, hoverBook) + " / " + SystemLibraryRules.SKILLS_PER_BOOK + " read", 613, 326, CYAN, 160);
             hoverCast = 0; tip[0] = hb.title(); tip[1] = hb.a().name() + " and " + hb.b().name();
-        } else wrap(g, "Click a book to open it.", 536, 226, 112, GREY, 2, 10);
+        } else wrap(g, "Click a book to open it.", 536, 268, 156, GREY, 3, 10);
     }
+
+    private void panel(GuiGraphics g, double x0, double y0, double x1, double y1) {
+        g.fillGradient(sx(x0), sy(y0), sx(x1), sy(y1), argb(0x0B1530, 0.98f), argb(0x070E22, 0.98f));
+        g.renderOutline(sx(x0), sy(y0), sx(x1) - sx(x0), sy(y1) - sy(y0), argb(0x78DCF5, 0.6f));
+    }
+
+    /** One emblem per shelf place, row by row (combat, defence, magic, skills, authority, evolution, forms). */
+    private static final net.minecraft.world.item.Item[] EMBLEMS = {
+            net.minecraft.world.item.Items.IRON_SWORD, net.minecraft.world.item.Items.BOW, net.minecraft.world.item.Items.CROSSBOW, net.minecraft.world.item.Items.TRIDENT,
+            net.minecraft.world.item.Items.SHIELD, net.minecraft.world.item.Items.IRON_CHESTPLATE, net.minecraft.world.item.Items.TURTLE_HELMET, net.minecraft.world.item.Items.OBSIDIAN,
+            net.minecraft.world.item.Items.BLAZE_POWDER, net.minecraft.world.item.Items.AMETHYST_SHARD, net.minecraft.world.item.Items.ENDER_PEARL, net.minecraft.world.item.Items.SNOWBALL,
+            net.minecraft.world.item.Items.EXPERIENCE_BOTTLE, net.minecraft.world.item.Items.SPYGLASS, net.minecraft.world.item.Items.COMPASS, net.minecraft.world.item.Items.FEATHER,
+            net.minecraft.world.item.Items.GOLDEN_HELMET, net.minecraft.world.item.Items.BELL, net.minecraft.world.item.Items.GOLD_INGOT, net.minecraft.world.item.Items.EMERALD,
+            net.minecraft.world.item.Items.NETHER_STAR, net.minecraft.world.item.Items.EGG, net.minecraft.world.item.Items.TOTEM_OF_UNDYING, net.minecraft.world.item.Items.DRAGON_BREATH,
+            net.minecraft.world.item.Items.NETHERITE_SWORD, net.minecraft.world.item.Items.IRON_AXE, net.minecraft.world.item.Items.FISHING_ROD, net.minecraft.world.item.Items.ARMOR_STAND};
 
     /** The open book: two pages unfold from the spine; the left page has the cover tag, the title and the lore, the right page the two skills the book can teach, the Study button and the Close button. */
     private void openedBook(GuiGraphics g, int mx, int my) {
