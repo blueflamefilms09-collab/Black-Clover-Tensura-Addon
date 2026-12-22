@@ -24,6 +24,8 @@ public final class UiThemeOptions {
     // ---- ui.hubIcons / ui.hubSize: Hub v2 (the custom node icons, the framed window)
     public static final ModConfigSpec.BooleanValue HUB_ICONS;
     public static final ModConfigSpec.IntValue HUB_SIZE;
+    // ---- visual.newUi / visual.bootAnimation: the World Seal look (client/ui/kit)
+    public static final ModConfigSpec.BooleanValue NEW_UI, BOOT_ANIMATION;
     // ---- ui.greatSpirit.*
     public static final ModConfigSpec.ConfigValue<String> GS_SKIN, GS_QUALITY, GS_NOTICE_CORNER;
     public static final ModConfigSpec.BooleanValue GS_NOTICES, GS_CLOVER_ICONS;
@@ -67,6 +69,12 @@ public final class UiThemeOptions {
         GS_CLOVER_ICONS = b.comment("Draw the 3/4/5-leaf clover frames around the icons of the mod's own menus (the tier comes from the grimoire cover).")
                 .define("cloverIcons", true);
         b.pop();
+        b.pop();
+        b.push("visual");
+        NEW_UI = b.comment("The new menu look (World Seal): notched plates, the seal, ribbon tabs on the F7 Multiverse menu. false = the previous menus (the ring of nodes). Looks only.")
+                .define("newUi", true);
+        BOOT_ANIMATION = b.comment("The short boot-up of the new F7 menu (1.2 s, once per game session, any key or click skips it). false = it opens at once.")
+                .define("bootAnimation", true);
         b.pop();
         SPEC = b.build();
     }
@@ -127,6 +135,10 @@ public final class UiThemeOptions {
             // the config is not loaded yet or the file cannot be written: nothing to do
         }
     }
+
+    public static boolean newUi() { return get(NEW_UI); }
+
+    public static boolean bootAnimation() { return get(BOOT_ANIMATION); }
 
     // ---------------------------------------------------------------- ui.greatSpirit.*
     public static GsSkin.Choice skinChoice() {

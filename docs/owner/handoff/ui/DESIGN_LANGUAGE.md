@@ -32,7 +32,7 @@ Stage 2 bakes each piece per skin into one small atlas (target under 64 KB per s
 Colour never carries meaning alone: locked = faded icon and no diamonds; active tab = slides out and changes colour; cooldown = shade and seconds.
 
 ## Type
-Minecraft's font for everything (localisation, resource packs, readability); titles at 2x-3x. No custom font in the first release.
+The new menu writes in a smooth TTF (Carlito, OFL, `assets/anime_multiverse/font/`), one definition per pixel density; glyphs it lacks fall back to Minecraft's. Owner: text must not look glitchy or pixelated.
 
 ## Motion
 * Hover: the plate line brightens in 3 ticks. Press: 1 px down.
@@ -66,12 +66,12 @@ A skin changes **material, palette, seal glyph, background texture, bar colour a
 | Avatars | four-element inlay | four-part ring |
 Only Core and Black Clover are drawn so far; the other rows are descriptions.
 
-## Boot-up (storyboard: `mockups/boot_storyboard.png`)
-1. 0.00 s dim, one star. 2. 0.25 s the seal ignites (`AMETHYST_BLOCK_RESONATE`). 3. 0.55 s seal turns, two rails draw. 4. 0.85 s the rails open into the plate. 5. 1.20 s ribbons drop in, content fades up (`BEACON_ACTIVATE`, quiet).
-* **Skip:** any key or mouse button jumps to the end; the input is used up.
-* **How often:** first F7 per game session (today's hub intro plays once per profile; that setting is kept for the old look).
-* **Off:** CLIENT setting `ui.bootAnimation = false`, or motion off.
-* **Cost:** nothing new loaded or allocated; at most about 30 quads a frame for 1.2 s, client only, no network.
+## Boot-up (preview: `mockups/boot_grimoire.gif`, drawn by the real code)
+Owner: super magical, like Black Clover. 2.4 s: a magic circle draws itself, the grimoire rises with an aura, opens, pages turn, letters lift off, a four-leaf clover bursts out and its light becomes the window.
+* **Skip:** any key or mouse button; the input is used up.
+* **How often:** first F7 per game session; "Play the boot-up again" on Settings.
+* **Off:** Settings "Grimoire boot-up" (`visual.bootAnimation`), or motion off.
+* **Cost:** under 1,500 flat fills in one batch on the worst frame (test budget 3,000), no textures, client only.
 
 ## Cost target for the shared kit (stage 2, to be measured)
 Window 9 quads, card 9, slot 10, bar up to 30, seal 2. A full Skills page (15 slots) stays under about 350 quads plus text, no per-frame allocation, no network beyond what the hub already asks for.

@@ -11,6 +11,12 @@
   "anime_multiverse.hub.mv.beastpage": "Beast Will pages",
   "anime_multiverse.hub.mv.beastpage.note": "How to get a Beast Will, its forms and your wills.",
   "anime_multiverse.hub.settings.icons": "Custom icons",
+  "anime_multiverse.hub.settings.boot": "Grimoire boot-up",
+  "anime_multiverse.hub.settings.bootreplay": "Play the boot-up again",
+  "anime_multiverse.hub.skills.none": "No skills yet",
+  "anime_multiverse.hub.skills.none.hint": "Skills you learn appear here, grouped by anime.",
+  "anime_multiverse.hub.skills.open": "Open Tensura's skill screen",
+  "anime_multiverse.hub.settings.newui": "New menu look",
   "anime_multiverse.hub.settings.winsize": "Window size",
   "anime_multiverse.hub.settings.winsize.note": "%s%% of the screen",
   "anime_multiverse.hub.settings.winsize.full": "the whole screen"

@@ -5,6 +5,8 @@ import com.newuniverse.nusmp.client.heroweapon.forms.BookLayout.Rect;
 import com.newuniverse.nusmp.client.multiverse.MultiverseStatusClient;
 import com.newuniverse.nusmp.client.ui.CodexScreen;
 import com.newuniverse.nusmp.client.ui.UiPoses;
+import com.newuniverse.nusmp.client.ui.kit.SealFont;
+import com.newuniverse.nusmp.client.ui.kit.SealKit;
 import com.newuniverse.nusmp.client.ui.theme.UiMath;
 import com.newuniverse.nusmp.client.ui.theme.UiPanel;
 import com.newuniverse.nusmp.client.ui.theme.UiTheme;
@@ -25,7 +27,7 @@ import java.util.function.ToIntFunction;
 
 /**
  * Why: the Multiverse Hub (docs/ui_hub.md), the new menu that takes over from the old Codex book and the Multiverse Status screen: a ring of eight nodes round a turning core (the Ascensions-style hub, drawn from
- * scratch out of fills and the mod's own magic-circle textures), a boot-up intro that plays once per profile, and one page per node. The Weapons page is a native page (the Weapon page redrawn in the hub's style, over
+ * scratch out of fills and the mod's own magic-circle textures), a boot-up intro that plays once per profile, and one page per node (the new look, {@code visual.newUi}, swaps the ring for ribbon tabs, boots with a grimoire and lists known skills itself). The Weapons page is a native page (the Weapon page redrawn in the hub's style, over
  * the same data and the same one validated packet as the old Codex page), Status / Quests / Multiverse / Settings are native list pages, Skills / Attunement open the mod's existing screens with the hub as their parent so
  * Esc comes back here, and, since Hub v2, the Codex is a native page too: {@link HubCodexBody} draws every page of the old Codex book inside the hub, behind a left navigation rail grouped into categories.
  * Everything is client only and read only: the server decides every rule, the screen draws and asks. The stage is a fixed 400 x 240 ({@link HubLayout}); since Hub v2 it is a framed window scaled to {@code ui.hubSize}
@@ -53,6 +55,8 @@ public final class MultiverseHubScreen extends Screen {
 
     private float startReal = Float.NaN, lastReal = Float.NaN, lastAge = -1f;
     private boolean introPlaying, introMarked;
+    private static boolean booted;                              // the new look's boot-up has played in this game session
+    private net.minecraft.client.gui.Font vanillaFont;
     private float rippleAt = -1000f, rippleX, rippleY;
     private float tabAt;                                        // the clock when the page opened (its fade-in)
 
@@ -76,7 +80,9 @@ public final class MultiverseHubScreen extends Screen {
         @Override public void openWatched(Screen child) { MultiverseHubClient.openAndReturn(child, MultiverseHubScreen.this); }
 
         @Override public void refresh() {
-            view = HubLayout.view(width, height, UiThemeOptions.hubSize());                    // the window size may have just changed on the Settings page
+            view = computeView();                                                              // the window size or the look may have just changed on the Settings page
+            pickFont();
+            cookTexts();
             codex.setView(view);
             cookPage();
         }
@@ -90,8 +96,27 @@ public final class MultiverseHubScreen extends Screen {
     public MultiverseHubScreen(Screen parent) {
         super(Component.translatable("anime_multiverse.hub.title"));
         this.parent = parent;
-        this.introPlaying = animated() && !UiThemeOptions.hubIntroSeen();
+        if (SealKit.on()) {                                     // the new look has no ring: it opens on Status
+            tab = HubNodes.Tab.STATUS;
+            introPlaying = animated() && UiThemeOptions.bootAnimation() && !booted;
+        } else {
+            introPlaying = animated() && !UiThemeOptions.hubIntroSeen();
+        }
     }
+
+    private HubLayout.View computeView() {
+        return SealKit.on() ? HubLayout.sealView(width, height, UiThemeOptions.hubSize()) : HubLayout.view(width, height, UiThemeOptions.hubSize());
+    }
+
+    /** Settings: play the new look's boot-up again. */
+    static void replayBoot() { booted = false; }
+
+    /** The new look writes in its smooth font; the old look keeps Minecraft's. */
+    private void pickFont() {
+        font = SealKit.on() ? SealFont.of(vanillaFont, minecraft.getWindow().getGuiScale() * view.scale()) : vanillaFont;
+    }
+
+    private static float introLength() { return SealKit.on() ? SealKit.BOOT : HubTimeline.INTRO; }
 
     /** Opens the hub on the Codex page whose tab title is {@code title} (null = the first page); no intro. The Wiki book and the Multiverse rows come in through here ({@link MultiverseHubClient#openCodex}). */
     public MultiverseHubScreen startOnCodex(String title) {
@@ -104,10 +129,15 @@ public final class MultiverseHubScreen extends Screen {
 
     private static boolean animated() { return UiTheme.motion() && UiThemeOptions.hubFx(); }
 
+    /** For the screenshot run ({@code ClientShot}): switch the page as a click on its ribbon would. */
+    public void showTab(HubNodes.Tab t) { select(t); }
+
     // ---------------------------------------------------------------- setup
     @Override
     protected void init() {
-        view = HubLayout.view(width, height, UiThemeOptions.hubSize());
+        vanillaFont = minecraft.font;
+        view = computeView();
+        pickFont();
         codex.setView(view);
         cookTexts();
         if (!weaponsAsked) {                                    // one open request for the weapon data (the server answers only when this client's copy is old)
@@ -168,7 +198,8 @@ public final class MultiverseHubScreen extends Screen {
     }
 
     private void markIntroSeen() {
-        if (introPlaying && !introMarked) {
+        if (introPlaying && SealKit.on()) booted = true;
+        else if (introPlaying && !introMarked) {
             introMarked = true;
             UiThemeOptions.setFlag(UiThemeOptions.HUB_INTRO_SEEN, true);
         }
@@ -189,7 +220,7 @@ public final class MultiverseHubScreen extends Screen {
     private Rect body() { return HubLayout.body(tab); }
 
     private void select(HubNodes.Tab t) {
-        if (t.launcher) {
+        if (launches(t)) {
             launch(t);
             return;
         }
@@ -204,6 +235,9 @@ public final class MultiverseHubScreen extends Screen {
         cookTitle();
         cookPage();
     }
+
+    /** In the new look Skills is the hub's own page (what the player knows); the old look opens Tensura's screen. */
+    private static boolean launches(HubNodes.Tab t) { return t.launcher && !(t == HubNodes.Tab.SKILLS && SealKit.on()); }
 
     private void selectCodexPage(int p) {
         codex.select(p);
@@ -224,6 +258,7 @@ public final class MultiverseHubScreen extends Screen {
         }
         switch (tab) {
             case STATUS -> list = HubCards.status(font, w);
+            case SKILLS -> list = HubCards.skills(font, w, host);
             case QUESTS -> list = HubCards.quests(font, w, host);
             case MULTIVERSE -> list = HubCards.multiverse(font, w, host);
             case SETTINGS -> list = HubCards.settings(font, w, host);
@@ -272,14 +307,14 @@ public final class MultiverseHubScreen extends Screen {
             rippleY = sy;
         }
         if (button == 0) {
-            boolean home = tab == null;
-            int n = home ? HubLayout.nodeAt(true, sx, sy) : HubLayout.stripNodeAt(sx, sy);
+            boolean home = tab == null, seal = SealKit.on();
+            int n = seal ? HubLayout.ribbonAt(sx, sy) : home ? HubLayout.nodeAt(true, sx, sy) : HubLayout.stripNodeAt(sx, sy);
             if (n >= 0) {
                 click();
                 select(HubNodes.at(n));
                 return true;
             }
-            if (!home && HubLayout.onBack(sx, sy)) {
+            if (!seal && !home && HubLayout.onBack(sx, sy)) {
                 click();
                 tab = null;
                 return true;
@@ -346,7 +381,7 @@ public final class MultiverseHubScreen extends Screen {
     /** Jumps the intro to its end. Returns true (the click or key that did it is used up). */
     private boolean skipIntro() {
         float real = UiTheme.realNow();
-        if (!Float.isNaN(startReal)) startReal = real - HubTimeline.INTRO;
+        if (!Float.isNaN(startReal)) startReal = real - introLength();
         introDone();
         return true;
     }
@@ -379,7 +414,7 @@ public final class MultiverseHubScreen extends Screen {
         if (tab != null) {
             int max = maxScroll(), bodyH = body().h();
             switch (key) {
-                case GLFW.GLFW_KEY_BACKSPACE -> { tab = null; return true; }
+                case GLFW.GLFW_KEY_BACKSPACE -> { if (SealKit.on()) select(HubNodes.Tab.STATUS); else tab = null; return true; }
                 case GLFW.GLFW_KEY_DOWN -> { scrollTarget = Mth.clamp(scrollTarget + 22f, 0f, max); return true; }
                 case GLFW.GLFW_KEY_UP -> { scrollTarget = Mth.clamp(scrollTarget - 22f, 0f, max); return true; }
                 case GLFW.GLFW_KEY_PAGE_DOWN -> { scrollTarget = Mth.clamp(scrollTarget + bodyH - 16, 0f, max); return true; }
@@ -414,7 +449,7 @@ public final class MultiverseHubScreen extends Screen {
         int n = tab.ordinal();
         for (int k = 0; k < HubNodes.COUNT; k++) {
             n = Math.floorMod(n + dir, HubNodes.COUNT);
-            if (!HubNodes.at(n).launcher) {
+            if (!launches(HubNodes.at(n))) {
                 select(HubNodes.at(n));
                 return;
             }
@@ -436,20 +471,20 @@ public final class MultiverseHubScreen extends Screen {
         float dt = Float.isNaN(lastReal) ? 0f : Math.min(3f, real - lastReal);
         lastReal = real;
         float age = fx ? real - startReal : 1e6f;
-        if (introPlaying && age >= HubTimeline.INTRO) introDone();
+        if (introPlaying && age >= introLength()) introDone();
         float introAge = introPlaying ? age : 1e6f;
         float openA = !fx || introPlaying ? 1f : HubTimeline.open(age);
         float now = fx ? real : 40f;
         if (introPlaying) {
             if (HubTimeline.crossed(lastAge, age, HubTimeline.SOUND_A)) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f));
-            if (HubTimeline.crossed(lastAge, age, HubTimeline.SOUND_B)) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BEACON_ACTIVATE, 1.9f));
+            if (HubTimeline.crossed(lastAge, age, SealKit.on() ? SealKit.BOOT - 2f : HubTimeline.SOUND_B)) minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.BEACON_ACTIVATE, 1.9f));
         }
         lastAge = age;
         if (Float.isNaN(tabAt)) tabAt = real;
 
         float sx = view.sx(mx), sy = view.sy(my);
-        boolean home = tab == null;
-        int over = introPlaying ? -1 : home ? HubLayout.nodeAt(true, sx, sy) : HubLayout.stripNodeAt(sx, sy);
+        boolean home = tab == null, seal = SealKit.on();
+        int over = introPlaying ? -1 : seal ? HubLayout.ribbonAt(sx, sy) : home ? HubLayout.nodeAt(true, sx, sy) : HubLayout.stripNodeAt(sx, sy);
         for (int i = 0; i < HubNodes.COUNT; i++) {
             float target = i == over ? 1f : 0f;
             hover[i] = fx ? UiMath.approach(hover[i], target, 0.3f, dt, 0.01f) : target;
@@ -464,9 +499,16 @@ public final class MultiverseHubScreen extends Screen {
         g.pose().pushPose();
         g.pose().translate(view.ox(), view.oy(), 0f);
         g.pose().scale(view.scale(), view.scale(), 1f);
-        HubFx.window(g, openA);                                                         // Hub v2: the frame of the window
-        g.enableScissor(view.wx(0f), view.wy(0f), view.wx(HubLayout.STAGE_W), view.wy(HubLayout.STAGE_H));   // the background never leaves the window
-        if (fx) HubFx.motes(g, motes, now, RING_COLOR, 0.8f * openA * HubTimeline.rings(introAge));
+        int left = seal ? -HubLayout.SIDE : 0;
+        if (seal && introPlaying) {                                                     // the boot-up: nothing else is drawn
+            SealKit.boot(g, left, 0, HubLayout.STAGE_W - left, HubLayout.STAGE_H, age);
+            g.pose().popPose();
+            return;
+        }
+        if (seal) SealKit.plate(g, left, 0, HubLayout.STAGE_W - left, HubLayout.STAGE_H, 17, SealKit.BG, SealKit.LINE, 0.95f * openA);
+        else HubFx.window(g, openA);                                                    // Hub v2: the frame of the window
+        g.enableScissor(view.wx(left), view.wy(0f), view.wx(HubLayout.STAGE_W), view.wy(HubLayout.STAGE_H));   // the background never leaves the window
+        if (fx && !seal) HubFx.motes(g, motes, now, RING_COLOR, 0.8f * openA * HubTimeline.rings(introAge));
         if (home) drawHome(g, now, introAge, openA, over, fx);
         else tip = drawTab(g, now, openA, over, sx, sy, fx);
         if (fx) {
@@ -514,6 +556,10 @@ public final class MultiverseHubScreen extends Screen {
 
     /** Draws the TAB view; returns the tooltip text (a cut text under the pointer) or null. */
     private String drawTab(GuiGraphics g, float now, float openA, int over, float sx, float sy, boolean fx) {
+        if (SealKit.on()) {
+            drawRibbons(g, now, openA, over, fx);
+            return drawPage(g, now, openA, over, sx, sy, fx, false);
+        }
         HubFx.backdrop(g, 220f, 122f, 112f, now, openA * 0.7f, 1f);                     // the quiet circle of the ring view, behind the page
         // ---- the strip: a faint line behind the nodes, the back button above them, the eight icon nodes
         int top = Math.round(HubLayout.stripY(0)), bottom = Math.round(HubLayout.stripY(HubNodes.COUNT - 1));
@@ -528,12 +574,38 @@ public final class MultiverseHubScreen extends Screen {
             HubFx.node(g, font, Math.round(nx), Math.round(ny), HubLayout.STRIP_NODE, HubNodes.at(i), 1f, hover[i], i == tab.ordinal(), locked[i], openA);
         }
         g.drawString(font, hubName, HubLayout.NAME_X, HubLayout.NAME_Y, UiMath.withAlpha(UiTheme.GOLD, 0.8f * openA), false);
+        return drawPage(g, now, openA, over, sx, sy, fx, onBack);
+    }
+
+    /** The new look's left side: the World Seal and one ribbon per tab. */
+    private void drawRibbons(GuiGraphics g, float now, float openA, int over, boolean fx) {
+        SealKit.seal(g, HubLayout.RIBBON_X + 12, 17, 15, fx ? now * 0.15f : 0f, openA);
+        g.drawString(font, hubName, HubLayout.RIBBON_X + 34, 13, UiMath.withAlpha(SealKit.HI, openA), false);
+        for (int i = 0; i < HubNodes.COUNT; i++) {
+            boolean active = i == tab.ordinal();
+            int x = HubLayout.RIBBON_X, y = HubLayout.ribbonY(i), w = HubLayout.RIBBON_W + (active ? HubLayout.RIBBON_OUT : 0);
+            SealKit.ribbon(g, x, y, w, HubLayout.RIBBON_H, active, hover[i], openA);
+            int color = locked[i] ? UiTheme.TEXT_FAINT : active ? SealKit.HI : UiMath.mix(0xFF000000 | SealKit.DIM, 0xFF000000 | SealKit.HI, hover[i]);
+            g.drawString(font, label[i].shown(), x + 7, y + 6, UiMath.withAlpha(color, openA), false);
+        }
+        SealKit.jewel(g, HubLayout.STAGE_W - 3, 3, 5, SealKit.ACCENT, openA);
+        SealKit.jewel(g, -HubLayout.SIDE + 3, HubLayout.STAGE_H - 3, 5, SealKit.ACCENT, openA);
+    }
+
+    /** The page itself (both looks share it; only the frame and the title differ). */
+    private String drawPage(GuiGraphics g, float now, float openA, int over, float sx, float sy, boolean fx, boolean onBack) {
         // ---- the page panel
         float pageA = fx ? HubTimeline.open(UiTheme.realNow() - tabAt) : 1f;
         float a = openA * pageA;
         Rect p = HubLayout.PANEL2;
-        UiPanel.panelScan(g, p.x(), p.y(), p.w(), p.h(), 0xFF000000 | tab.rgb, 0.7f, a, now);
-        UiPanel.heading(g, font, pageTitle.shown(), HubLayout.TITLE2.x(), HubLayout.TITLE2.y(), HubLayout.TITLE2.w(), tab.rgb);
+        if (SealKit.on()) {
+            SealKit.plate(g, p.x(), p.y(), p.w(), p.h(), 12, SealKit.PLATE, SealKit.LINE, a);
+            g.drawString(font, pageTitle.shown(), HubLayout.TITLE2.x(), HubLayout.TITLE2.y(), UiMath.withAlpha(SealKit.HI, a), false);
+            g.fill(HubLayout.TITLE2.x(), HubLayout.TITLE2.y() + 11, HubLayout.TITLE2.right(), HubLayout.TITLE2.y() + 12, UiMath.withAlpha(SealKit.LINE, 0.6f * a));
+        } else {
+            UiPanel.panelScan(g, p.x(), p.y(), p.w(), p.h(), 0xFF000000 | tab.rgb, 0.7f, a, now);
+            UiPanel.heading(g, font, pageTitle.shown(), HubLayout.TITLE2.x(), HubLayout.TITLE2.y(), HubLayout.TITLE2.w(), tab.rgb);
+        }
         Rect body = body();
         String tip = null;
         if (tab == HubNodes.Tab.CODEX && a > 0.02f) {

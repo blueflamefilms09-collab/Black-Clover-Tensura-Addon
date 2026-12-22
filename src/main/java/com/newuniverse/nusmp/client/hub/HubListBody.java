@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.client.hub;
 
+import com.newuniverse.nusmp.client.ui.kit.SealKit;
 import com.newuniverse.nusmp.client.ui.theme.UiBar;
 import com.newuniverse.nusmp.client.ui.theme.UiMath;
 import com.newuniverse.nusmp.client.ui.theme.UiPanel;
@@ -116,8 +117,13 @@ final class HubListBody {
     }
 
     private void drawCard(GuiGraphics g, Font font, Card c, int y, float now) {
-        UiPanel.well(g, 0, y, w, c.h, 0xFF000000 | c.rgb, 1f);
-        g.fill(0, y, 2, y + c.h, UiMath.withAlpha(c.rgb, 0.9f));
+        boolean seal = SealKit.on();
+        if (seal) {
+            SealKit.plate(g, 0, y, w, c.h, 8, SealKit.PLATE2, SealKit.LINE, 1f);
+        } else {
+            UiPanel.well(g, 0, y, w, c.h, 0xFF000000 | c.rgb, 1f);
+            g.fill(0, y, 2, y + c.h, UiMath.withAlpha(c.rgb, 0.9f));
+        }
         g.drawString(font, c.title.shown(), 6, y + PAD, 0xFF000000 | c.rgb, false);
         if (c.barText != null) g.drawString(font, c.barText, w - 4 - font.width(c.barText), y + PAD, UiTheme.TEXT_DIM, false);
         int ly = y + PAD + TITLE_H;
@@ -125,12 +131,16 @@ final class HubListBody {
             g.drawString(font, l.shown(), 6, ly, UiTheme.TEXT, false);
             ly += LINE_H;
         }
-        if (c.bar >= 0f) UiBar.draw(g, 6, ly + 1, w - 12, 4, c.bar, 0xFF000000 | c.rgb, now, 1f);
+        if (c.bar >= 0f) {
+            if (seal) SealKit.track(g, 6, ly + 1, w - 12, c.bar, c.rgb, 1f);
+            else UiBar.draw(g, 6, ly + 1, w - 12, 4, c.bar, 0xFF000000 | c.rgb, now, 1f);
+        }
     }
 
     private void drawRow(GuiGraphics g, Font font, Row r, int y, boolean hover, float now) {
         boolean hot = hover && r.enabled;
-        UiPanel.chip(g, 0, y, w, ROW_H, r.toggle && r.on, hot, 0xFF000000 | r.rgb);
+        if (SealKit.on()) SealKit.plate(g, 0, y, w, ROW_H, 5, hot ? SealKit.RIBBON : SealKit.PLATE2, hot ? SealKit.HI : SealKit.LINE, 1f);
+        else UiPanel.chip(g, 0, y, w, ROW_H, r.toggle && r.on, hot, 0xFF000000 | r.rgb);
         if (hot) UiPanel.hover(g, 1, y + 1, w - 2, ROW_H - 2, 1f, 0xFF000000 | r.rgb);
         int color = r.enabled ? UiTheme.TEXT : UiTheme.TEXT_FAINT;
         g.drawString(font, r.label.shown(), 5, y + (ROW_H - 8) / 2, color, false);
