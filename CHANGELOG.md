@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.7.2: Shinso skill labels and held-form screenshots
+
+- **CHANGED (Shinso lane ebcf7abd1):** shorter names for the longest skills (Convergence shows as Converge); the held-form screenshot scene frames the forms fully with the first-person hand.
+- **COST:** none (text and screenshot scene only).
+- **NOT DONE / caveats:** not checked up close or from the side; not played by MAIN.
+
 ## 7.7.1: Shinso forms sit in the hand, skill names on two lines
 
 - **FIXED (Shinso lane 1c2de7541):** the form meshes had no item model json, so the grip finder had no display data and the forms did not sit in the hand; now they do (offline preview shows the hand on the grip). Skill names are on two lines. A screenshot of each form held was added to the run.
