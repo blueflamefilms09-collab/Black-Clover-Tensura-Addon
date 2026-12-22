@@ -1,5 +1,11 @@
 # Changelog
 
+## 7.7.1: Shinso forms sit in the hand, skill names on two lines
+
+- **FIXED (Shinso lane 1c2de7541):** the form meshes had no item model json, so the grip finder had no display data and the forms did not sit in the hand; now they do (offline preview shows the hand on the grip). Skill names are on two lines. A screenshot of each form held was added to the run.
+- **COST:** none (item model data and text layout).
+- **NOT DONE / caveats:** not seen in a game; hilt gaps may remain.
+
 ## 7.7.0: Shinso forms as items, Library fix, System screen, armour passive
 
 - **NEW / REPLACED (Shinso lane 745d54e92, all reported by the lane as owner requests):** forms are separate items (katana, spear, daggers, greatsword, shield: own name, icon, Better Combat file, engravings; shield blocks in the off hand); per-form right click and armour bulwark; per-cast and per-form mastery (admin `/multiverse shishou system mastery`); thrown sword returns in form; sword also targets training dummies and Tensura creatures the wielder hits; reach grows with kills; per-weapon damage growth; engravings unlock by level (1/10/20/30/40); crystal prompt on the action bar; the two HUDs become one in the System panel; Library books each have their own colour/binding/emblem with fitting labels (letter spines replaced), skill pages no longer print the description twice; skill icons and short names instead of codes; a form picker and casts-left per skill in the System screen; skills costing 10,000+ start off for the System Lady (applied once to existing worlds too); Guardian Armour cast replaced by an armour-form passive. Form stack component replaced by items, chat crystal prompt replaced by the action bar.

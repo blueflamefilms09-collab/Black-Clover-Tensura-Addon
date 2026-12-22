@@ -110,6 +110,14 @@ public class ForgeSystemScreen extends SystemScreen {
         g.pose().popPose();
     }
 
+    /** A long name goes on two lines instead of shrinking until nobody can read it. */
+    private void twoLines(GuiGraphics g, String name, double cx, double y, int color) {
+        int cut = name.indexOf(' ') >= 0 ? name.indexOf(' ') : name.indexOf('-') >= 0 ? name.indexOf('-') + 1 : -1;
+        if (cut < 0) { small(g, name, cx, y + 5, color, 0.8f, 55); return; }
+        small(g, name.substring(0, cut).trim(), cx, y, color, 0.8f, 55);
+        small(g, name.substring(cut).trim(), cx, y + 10, color, 0.8f, 55);
+    }
+
     /** A picture for a skill, by what its name says. */
     private static net.minecraft.world.item.Item skillIcon(String name) {
         String n = name.toLowerCase(java.util.Locale.ROOT);
@@ -284,8 +292,8 @@ public class ForgeSystemScreen extends SystemScreen {
             if (hot) { hoverNode = i; tip[0] = n.english; tip[1] = n.blurb; tip[2] = own ? "owned" : n.cost + " Evolution points" + (can(n) ? "  (click to buy)" : ""); }
             if (own) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0x1E8CA8, 0.55f));
             else if (can(n)) g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(0xEFE589, hot ? 0.28f : 0.14f));
-            icon(g, new net.minecraft.world.item.ItemStack(skillIcon(n.english)), px + 29.5, py + 17, 24);
-            small(g, shortName(n.english), px + 29.5, py + 36, own ? 0xFFA8F0D0 : WHITE, 0.8f, 55);
+            icon(g, new net.minecraft.world.item.ItemStack(skillIcon(n.english)), px + 29.5, py + 14, 18);
+            twoLines(g, shortName(n.english), px + 29.5, py + 29, own ? 0xFFA8F0D0 : WHITE);
             small(g, own ? "ok" : String.valueOf(n.cost), px + 29.5, py + 49, own ? CYAN : can(n) ? GOLD : GREY, 0.8f, 55);
         }
         detail(g, sword ? "Sneak + right click on the sword picks an ability." : "Hover a skill for its details, click it to buy.");
@@ -313,14 +321,14 @@ public class ForgeSystemScreen extends SystemScreen {
             g.fill(sx(px + 4), sy(py + 4), sx(px + 55), sy(py + 55), argb(rgb, open ? 0.30f : buy ? (hot ? 0.28f : 0.14f) : 0.06f));
             g.renderOutline(sx(px + 4), sy(py + 4), sx(px + 55) - sx(px + 4), sy(py + 55) - sy(py + 4), argb(rgb, open ? 0.85f : hot ? 0.8f : 0.35f));
             if (use && hot) g.renderOutline(sx(px + 2), sy(py + 2), sx(px + 57) - sx(px + 2), sy(py + 57) - sy(py + 2), argb(0xFFFFFF, 0.7f));
-            icon(g, new net.minecraft.world.item.ItemStack(skillIcon(e.name())), px + 29.5, py + 17, 24);
-            small(g, shortName(e.name().replace("Open ", "")), px + 29.5, py + 36, open ? WHITE : GREY, 0.8f, 55);
+            icon(g, new net.minecraft.world.item.ItemStack(skillIcon(e.name())), px + 29.5, py + 14, 18);
+            twoLines(g, shortName(e.name().replace("Open ", "")), px + 29.5, py + 29, open ? WHITE : GREY);
             String st = switch (e.kind()) {
                 case NODE, MODE_NODE -> open ? "ok" : String.valueOf(SystemRules.Node.byOrdinal(e.ref()).cost);
                 case CAST -> open ? "USE" : "lock";
                 case SWORD -> open ? "ok" : "lock";
             };
-            small(g, st, px + 29.5, py + 49, open ? (use ? GOLD : CYAN) : buy ? GOLD : GREY, 0.8f, 55);
+            small(g, st, px + 29.5, py + 50, open ? (use ? GOLD : CYAN) : buy ? GOLD : GREY, 0.8f, 55);
         }
         int max = SystemSkillCatalogue.maxScroll(all.size());
         if (max > 0) {                                                                    // a small marker of the scroll: rows shown of the rows there are
