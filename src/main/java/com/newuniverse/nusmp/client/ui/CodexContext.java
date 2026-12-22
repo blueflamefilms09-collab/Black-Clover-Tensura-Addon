@@ -31,7 +31,10 @@ public final class CodexContext {
         g.enableScissor(Math.round(viewX + x0 * viewScale), Math.round(viewY + y0 * viewScale), Math.round(viewX + x1 * viewScale), Math.round(viewY + y1 * viewScale));
     }
 
-    public Font font() { return mc.font; }
+    /** The new menu look's smooth font, set by the hub; null = Minecraft's. */
+    public Font fontOverride;
+
+    public Font font() { return fontOverride != null ? fontOverride : mc.font; }
 
     public LivingEntity player() { return mc.player; }
 

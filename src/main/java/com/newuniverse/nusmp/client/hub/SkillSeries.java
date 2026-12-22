@@ -11,11 +11,11 @@ import java.util.Set;
 public final class SkillSeries {
     private SkillSeries() {}
 
-    /** In the order the page shows them; Black Clover first. */
+    /** In the order the page shows them; Black Clover first, Tensura last but one (its long list of resistances would push the rest off the page). */
     public enum Series {
-        BLACK_CLOVER("Black Clover", 0x7CF0B0), TENSURA("Tensura", 0x5CD8FF), DANMACHI("DM", 0xE8C468), DRAGON_BALL("DB", 0xFF9F6A), NARUTO("Naruto", 0xFF8A50), HELL_MODE("Hell Mode", 0x9A7CFF),
+        BLACK_CLOVER("Black Clover", 0x7CF0B0), DANMACHI("DM", 0xE8C468), DRAGON_BALL("DB", 0xFF9F6A), NARUTO("Naruto", 0xFF8A50), HELL_MODE("Hell Mode", 0x9A7CFF),
         FIRE_FORCE("Fire Force", 0xFF6A5A), BLEACH("Bleach", 0xC0C8D8), HUNTER("Hunter x Hunter", 0x8FE070), FATE("Fate", 0xFFD870), MEDAKA("Medaka Box", 0xD080E0), SWORD("Reincarnated as a Sword", 0x8FD0FF),
-        GLUTTONY("Berserk of Gluttony", 0xC05060), MAGI("Magi", 0xE0B050), BEAST_WILL("Beast Will", 0xB0A080), GACHA("Gacha followers", 0xF090C0), OTHER("Multiverse", 0xB39CF0);
+        GLUTTONY("Berserk of Gluttony", 0xC05060), MAGI("Magi", 0xE0B050), BEAST_WILL("Beast Will", 0xB0A080), GACHA("Gacha followers", 0xF090C0), TENSURA("Tensura", 0x5CD8FF), OTHER("Multiverse", 0xB39CF0);
 
         public final String label;
         public final int rgb;

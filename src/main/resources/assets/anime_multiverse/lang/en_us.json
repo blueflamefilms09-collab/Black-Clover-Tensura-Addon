@@ -20479,6 +20479,7 @@
   "anime_multiverse.hub.settings.bootreplay": "Play the boot-up again",
   "anime_multiverse.hub.skills.none": "No skills yet",
   "anime_multiverse.hub.skills.none.hint": "Skills you learn appear here, grouped by anime.",
+  "anime_multiverse.hub.footer.new": "Click a tab. Esc closes. Backspace goes to Status.",
   "anime_multiverse.hub.skills.open": "Open Tensura's skill screen",
   "anime_multiverse.hub.settings.newui": "New menu look",
   "anime_multiverse.hub.settings.winsize": "Window size",

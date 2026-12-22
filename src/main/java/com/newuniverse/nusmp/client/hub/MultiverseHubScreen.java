@@ -164,7 +164,7 @@ public final class MultiverseHubScreen extends Screen {
             desc[i] = HubText.fit(tr("tab." + t.key) + ": " + tr("desc." + t.key), HubLayout.LINE_W, w);
             lockHint[i] = HubText.fit(tr("tab." + t.key) + ": " + tr("locked." + t.key), HubLayout.LINE_W, w);
         }
-        keys = HubText.fit(tr("footer"), HubLayout.LINE_W, w);
+        keys = HubText.fit(SealKit.on() ? tr("footer.new") : tr("footer"), HubLayout.LINE_W, w);
         backHint = HubText.fit(tr("back"), HubLayout.LINE_W, w);
         hubName = tr("title").toUpperCase(Locale.ROOT);
         core1 = tr("core.1");
@@ -213,7 +213,7 @@ public final class MultiverseHubScreen extends Screen {
             facts();
             if (tab != null && locked[tab.ordinal()] != wasLocked) cookPage();                // the server's answer arrived: the Weapons page unlocks
         }
-        if (ticks % 20 == 0 && (tab == HubNodes.Tab.STATUS || tab == HubNodes.Tab.QUESTS) && !locked[tab.ordinal()]) cookPage();
+        if (ticks % 20 == 0 && (tab == HubNodes.Tab.STATUS || tab == HubNodes.Tab.QUESTS || tab == HubNodes.Tab.SKILLS && SealKit.on()) && !locked[tab.ordinal()]) cookPage();
     }
 
     // ---------------------------------------------------------------- pages
