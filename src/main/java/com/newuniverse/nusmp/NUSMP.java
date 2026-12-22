@@ -509,6 +509,7 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onPartyRespawn);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onHurt);   // Riposte, Last Prayer
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onFollowerHurt);   // followers shrug off the "crazed" damage seen in a test log
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.newuniverse.nusmp.skill.SummonerEcho::onFollowerDeath);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onLoot);         // Summoning Crystals in dungeon loot
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onDeath);        // the Blank Card
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onWake);         // Astrel: sleep under the open sky   // party skills (pack file 6)
