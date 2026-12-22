@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.9.1: the Grimoire Make button, fixed for real
+
+- **FIXED (cause found):** the Make button was grey for a real reason, but the book hid it. Every card you had not made before is "not found yet", and for those the red line only said "Not found yet: made directly". The real block was almost always missing **Summoning Crystals** (Rank E and up need 1 to 6; crafted from amethyst, 4 shards = Rank H and 3 of a rank = 1 of the next, or dropped by bosses and dungeon chests). The Create page also opened on the highest-rank card, which always needs crystals. Now the red line gives the real reason (crystals, magicules or a full book), the crystal line names the item and how to get it, and the page opens on the best card you can make now.
+- **FIXED:** the book's own once-a-second refresh counted as a click, so a Make click in the 5 ticks after it was silently thrown away. The refresh now has its own limit.
+- **NEW:** one rule for "why is Make grey" (`GrimoireRules.makeBlock`), used by the server; test `GrimoireRulesTest.makeIsGreyOnlyForARealReason` (the owner's case: plenty of magicules, no crystal) and a check that the button and Create always agree.
+- **KEPT:** all prices, crystal counts, slots and ids. No balance number changed.
+- **COST:** none new (one comparison per offer when the book refreshes).
+- **NOT DONE / caveats:** not played in a game. If Make is still grey with crystals in the main inventory (not the off-hand), free book space and enough magicules, tell me what the red line says.
+
 ## 7.9.0: The Multiverse Guide (a plain written book) and a once-only starter gift
 
 - **NEW:** **The Multiverse Guide**, a vanilla written book with 9 designed pages (Start Here, the Gateway, your Grimoire, Skills, the Dungeon, Quests and Ranks, Stuck?, and a last page "To Be Continued": the road is still growing). Every new player gets it once on first join. Craft another with a Book + a Magic Stone (shapeless). Advancement "Page One" (start tab). Admin: `/multiverse guidebook give [player]` and `/multiverse guidebook reset <player>` (level 2).

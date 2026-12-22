@@ -116,7 +116,7 @@ public final class GrimoireBook {
             mid(g, "" + letter(i), x, 16, TOP + 17, has ? CREAM : 0x7D7055, has); hit(x, TOP + 14, 16, 13, t("rank") + " " + letter(i) + (has ? "" : ": " + t("why.rank")), () -> { if (has) { rank = rank == r ? -1 : r; sheet = 0; } });
         }
         List<Offer> l = new ArrayList<>(v.offers().stream().filter(o -> rank < 0 || o.rank() == rank).toList()); l.sort((a, b) -> b.rank() != a.rank() ? b.rank() - a.rank() : a.type() - b.type());
-        Offer c = null; for (Offer o : l) if (o.id().equals(offer)) c = o; if (c == null && !l.isEmpty()) c = l.get(0); if (c != null) offer = c.id();
+        Offer c = null; for (Offer o : l) if (o.id().equals(offer)) c = o; if (c == null && !l.isEmpty()) c = l.stream().filter(Offer::ok).findFirst().orElse(l.get(0));   // open on the best card that can be made now, not a top-rank card that needs crystals if (c != null) offer = c.id();
         grid(g, l.size(), (i, x, y) -> { Offer o = l.get(i); tile(g, o.id(), o.type(), o.rank(), x, y, o.id().equals(offer), "", false, !o.known()); hit(x, y, 38, 50, o.known() ? name(o.id()) : t("unknown") + " " + recipe(o.type()), () -> offer = o.id()); });
         if (c == null) { para(g, t("no_offer"), LX + 4, TOP + 60, PW - 8, 4, SOFT); return; }
         final Offer k = c; int x = RX; boolean stones = k.have() >= k.stones();
@@ -124,7 +124,7 @@ public final class GrimoireBook {
         rule(g, x, TOP + 108); para(g, k.known() ? t("special." + k.id()) : t("unknown") + " " + recipe(k.type()), x, TOP + 113, PW, 3, SOFT);
         bar(g, x, TOP + 143, (float) (v.mp() / Math.max(1, v.mpMax())), 0x3F7AC0, t("mp"), num(v.mp()) + " / " + num(v.mpMax()));
         stat(g, t("price"), num(k.cost()), x, TOP + 165); String s = k.stones() == 0 ? t("no_stone") : t("stone") + " " + letter(k.rank()) + ": " + k.have() + " / " + k.stones(); g.text(s, x + PW - g.width(s), TOP + 165, 1, FULL | (stones ? GREEN : RED), false);
-        String why = k.ok() ? t("tip.create") : !k.known() ? t("unknown") + " " + recipe(k.type()) : !stones ? t("why.stone") : v.mp() < k.cost() ? t("why.mp") : t("why.slots");
+        String why = k.ok() ? t("tip.create") : !stones ? t("why.stone") : v.mp() < k.cost() ? t("why.mp") : t("why.slots");
         for (int i = 0; i < 3; i++) { int n = new int[]{1, 5, 10}[i]; button(g, x + i * 56, 206, i == 2 ? 54 : 53, t("make") + " " + n, k.ok(), why, () -> ask.send(GrimoireView.CREATE, k.id(), "", n)); }
         if (!k.ok()) para(g, why + (v.mp() < k.cost() ? " (" + num(v.mp()) + " / " + num(k.cost()) + ")" : ""), x, 228, PW, 2, RED);
     }
