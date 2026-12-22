@@ -158,7 +158,7 @@ public final class ShishouSpells {
     public static int vacuum(ServerLevel level, ServerPlayer who, int radius, int cap) {
         ShishouStorage st = ShishouData.get().storage();
         Vec3 at = who.position().add(0, 0.5, 0);
-        List<ItemEntity> items = ShishouTargets.near(level, ItemEntity.class, at, radius, cap * 2, ie -> ie.isAlive() && ie.getOwner() == null && ie.getItem().getItem() != ShishouItems.SHISHOU.get() && ShishouStorage.accepts(ie.getItem()));
+        List<ItemEntity> items = ShishouTargets.near(level, ItemEntity.class, at, radius, cap * 2, ie -> ie.isAlive() && ie.getOwner() == null && !(ie.getItem().getItem() instanceof ShishouItem) && ShishouStorage.accepts(ie.getItem()));
         int moved = 0;
         for (ItemEntity ie : items) {
             if (moved >= cap) break;

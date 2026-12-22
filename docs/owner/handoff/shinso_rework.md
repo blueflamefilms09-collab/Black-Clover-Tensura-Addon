@@ -163,3 +163,6 @@ Before pictures: `docs/previews/ingame/system_shinso_fx_*.jpg` of sha 51a9ea43; 
 
 ## Dimension Sword blades (2026-12-21)
 The four floating blades are the real Shinso item model (client only). Worst case: 3 casts drawn per frame x 4 models (about 5k quads each model: up to 60k quads), within 24 blocks, about 2.2 s per cast (flight slowed at the owner's ask: 8 blocks over about 1.5 s; damage still lands at once). The flight itself has not been seen.
+
+## Forms as their own items (2026-12-22, owner testing)
+shishou_katana / spear / daggers / greatsword / shield are items (same components, record, soulbound rules); name says the form; shield goes to the off hand and blocks; right click per form (katana dash-cut, spear lunge, dagger blink, greatsword slam, armour bulwark; longsword keeps picked modes); thrown sword returns in the same form; per-cast and per-form mastery (rest 100% -> 20% over 100 uses; admin: /multiverse shishou system mastery <n>); thrown sword also targets training dummies and Tensura creatures you hit; reach = setting + kills/5, max 48. Cost per right click: 1 box query, <=10 hits, 1 effect packet. NOT seen in game. NOT done: hand placement / hilt gaps.

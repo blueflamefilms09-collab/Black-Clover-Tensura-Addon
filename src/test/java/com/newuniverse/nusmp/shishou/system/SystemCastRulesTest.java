@@ -65,4 +65,10 @@ class SystemCastRulesTest {
         org.junit.jupiter.api.Assertions.assertTrue(m > 0L);
         org.junit.jupiter.api.Assertions.assertFalse(SystemCastRules.autoOff(m, SystemCastRules.Cast.values().length + 5));
     }
+
+    @Test void masteryShortensTheRestToAFifth() {
+        assertEquals(1.0, SystemCastRules.masteryRest(0), 1e-9);
+        assertEquals(0.6, SystemCastRules.masteryRest(50), 1e-9);
+        assertEquals(0.2, SystemCastRules.masteryRest(500), 1e-9);
+    }
 }

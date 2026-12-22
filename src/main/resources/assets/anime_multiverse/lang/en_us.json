@@ -22775,5 +22775,17 @@
   "anime_multiverse.grass_item.leaf": "Clears every bad effect.",
   "anime_multiverse.grass_item.seed": "Strength and speed for a minute.",
   "anime_multiverse.grass_item.made": "Made by a plant creature of the Summoner.",
-  "grimoire.anime_multiverse.tip.page_shut": "This page opens as your mastery of the skill grows."
+  "grimoire.anime_multiverse.tip.page_shut": "This page opens as your mastery of the skill grows.",
+  "shishou.name.longsword": "Shishou (Base Form)",
+  "shishou.name.katana": "Shishou (Katana Form)",
+  "item.anime_multiverse.shishou_katana": "Shishou (Katana Form)",
+  "shishou.name.spear": "Shishou (Spear Form)",
+  "item.anime_multiverse.shishou_spear": "Shishou (Spear Form)",
+  "shishou.name.daggers": "Shishou (Daggers Form)",
+  "item.anime_multiverse.shishou_daggers": "Shishou (Daggers Form)",
+  "shishou.name.armour": "Shishou (Armour Form)",
+  "shishou.name.greatsword": "Shishou (Greatsword Form)",
+  "item.anime_multiverse.shishou_greatsword": "Shishou (Greatsword Form)",
+  "shishou.name.shield": "Shishou (Shield Form)",
+  "item.anime_multiverse.shishou_shield": "Shishou (Shield Form)"
 }

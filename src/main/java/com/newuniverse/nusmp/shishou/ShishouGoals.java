@@ -92,12 +92,12 @@ public final class ShishouGoals {
         boolean minion = s.isMinion();
         ServerPlayer o = minion ? s.owner() : null;
         if (minion && (o == null || o.level() != sl)) return null;
-        double r = ShishouHunt.scanRadius(minion, ShishouConfig.huntRadius(), ShishouConfig.minionLeash());
+        double r = ShishouHunt.scanRadius(minion, ShishouConfig.huntRadius(), ShishouConfig.leash());
         Vec3 c = minion ? o.position() : s.position();
         if (s.isPet()) {                                                                      // pet mode: the radius and the centre come from his state (stay / guard / attack), none while he retreats
             ShishouPet.State st = s.petState();
             if (!ShishouPet.mayHunt(st)) return null;
-            r = ShishouPet.huntRadius(st, s.order(), ShishouConfig.minionLeash());
+            r = ShishouPet.huntRadius(st, s.order(), ShishouConfig.leash());
             if (r <= 0.0) return null;
             if (!ShishouPet.aroundOwner(st)) c = s.position();
         }

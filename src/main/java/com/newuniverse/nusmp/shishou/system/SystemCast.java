@@ -82,10 +82,11 @@ final class SystemCast {
         SystemNet.sendFx(sl, c.ordinal(), fxFrom, fxLook);                          // lane shinso-ui: the cast's own effect (one small packet to players near)
         if (!free) s.spendAuthority(now, price);
         double thought = SystemCastRules.thoughtFactor(PARALLEL_UNTIL.getOrDefault(p.getUUID(), 0L) > now, FAST_UNTIL.getOrDefault(p.getUUID(), 0L) > now);
-        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned(), s.libXp())) / (free ? 3 : 1);
+        rest[c.ordinal()] = now + (int) Math.round(SystemCastRules.restTicks(c, s.has(SystemRules.Node.HIGH_SPEED_THOUGHT)) * thought * SystemLibraryRules.restFactor(s.libLearned(), s.libXp()) * SystemCastRules.masteryRest(s.castMastery(c.ordinal()))) / (free ? 3 : 1);
+        if (!free) s.setCastMastery(c.ordinal(), s.castMastery(c.ordinal()) + 1);                                    // a use is a point of mastery
         s.announce("《" + c.english + ".》");
         SystemData.get(server).touch();
-        say(p, "《" + c.english + ".》", ChatFormatting.WHITE);
+        say(p, "《" + c.english + ".》 mastery " + s.castMastery(c.ordinal()) + "%", ChatFormatting.WHITE);
         SystemService.sendView(p, false, 0);
         return true;
     }
@@ -115,7 +116,9 @@ final class SystemCast {
     }
 
     // ---------------------------------------------------------------- helpers
-    private static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
+    static boolean wielder(ServerPlayer p) { return SystemService.wielder(p); }
+
+    static float hit(ServerPlayer p, ServerLevel sl, LivingEntity t, double raw) {
         if (p.getServer() != null) raw *= 1.0 + SystemLibraryRules.damageBoost(SystemData.get(p.getServer()).state().libLearned(), SystemData.get(p.getServer()).state().libXp()) / 100.0;          // the Library's damage books
         float dmg = BalanceLaw.damage(p, t, (float) raw, 0.5);
         if (t instanceof Player) dmg = SystemCastRules.playerCapped(dmg, t.getMaxHealth());
@@ -123,7 +126,7 @@ final class SystemCast {
         return dmg;
     }
 
-    private static boolean foe(ServerPlayer p, LivingEntity e) { return e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p)); }
+    static boolean foe(ServerPlayer p, LivingEntity e) { return e != p && e.isAlive() && !e.isAlliedTo(p) && !(e instanceof net.minecraft.world.entity.TamableAnimal t && t.isOwnedBy(p)); }
 
     /** The creature the wielder looks at (best match along the look line), or null. One query. */
     private static LivingEntity lookTarget(ServerPlayer p, ServerLevel sl, double range) {

@@ -45,6 +45,11 @@ public final class SystemCastRules {
         public static Cast byIndex(int i) { Cast[] v = values(); return i >= 0 && i < v.length ? v[i] : null; }
     }
 
+    /** Mastery (owner): a use is one point, 100 is mastered. The rest is full when the skill is new and a fifth of it when mastered. */
+    public static final int MASTERY_MAX = 100;
+
+    public static double masteryRest(int mastery) { return 1.0 - 0.8 * Math.max(0, Math.min(MASTERY_MAX, mastery)) / MASTERY_MAX; }
+
     /** May this cast be used: the node is owned and the wielder is the System Lady or Potential Release is running. */
     public static boolean unlocked(boolean ownsNode, int stage, boolean released) { return unlocked(true, ownsNode, stage, released); }
 

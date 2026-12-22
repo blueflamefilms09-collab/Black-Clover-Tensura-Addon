@@ -49,7 +49,7 @@ public final class ShishouPetGoals {
         private LivingEntity pick(ServerPlayer o, ShishouPet.Reason why, LivingEntity t, int stamp) {
             if (t == null || !ShishouPet.fresh(stamp, o.tickCount) || sword.isIgnored(t)) return null;
             if (!ShishouTargets.petMayAttack(why, o, t)) return null;
-            double line = ShishouConfig.minionLeash() + ShishouPet.FAR_SLACK + (sword.order() == ShishouPet.Order.ATTACK ? ShishouPet.ATTACK_EXTRA : 0.0);
+            double line = ShishouConfig.leash() + ShishouPet.FAR_SLACK + (sword.order() == ShishouPet.Order.ATTACK ? ShishouPet.ATTACK_EXTRA : 0.0);
             return o.distanceToSqr(t) <= line * line ? t : null;
         }
 

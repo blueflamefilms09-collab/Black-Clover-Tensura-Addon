@@ -50,7 +50,8 @@ public class ShishouItem extends Item {
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatableWithFallback("item.anime_multiverse.shishou", "Shishou").withStyle(Style.EMPTY.withColor(NAME_RGB));
+        ShishouForms f = ShishouComponents.form(stack);
+        return Component.translatableWithFallback("shishou.name." + f.id, "Shishou (" + (f == ShishouForms.LONGSWORD ? "Base" : f.english) + " Form)").withStyle(Style.EMPTY.withColor(NAME_RGB));
     }
 
     // ---------------------------------------------------------------- the tick in an inventory
@@ -73,6 +74,10 @@ public class ShishouItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
+        if (ShishouComponents.form(stack) == ShishouForms.ARMOUR && !player.isShiftKeyDown() && ShishouConfig.realForms()) {      // the armour has its own move
+            if (!level.isClientSide && player instanceof ServerPlayer sp) SafeCast.tick("shishou.formart", () -> com.newuniverse.nusmp.shishou.system.ShishouFormArts.use(sp, ShishouForms.ARMOUR, this));
+            return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);
+        }
         if (ShishouConfig.lockModes()) {                                                                 // 7.x: sneak + right click cycles the open modes, a right click uses the picked one
             if (!level.isClientSide && player instanceof ServerPlayer sp) SafeCast.tick("shishou.mode", () -> { if (sp.isShiftKeyDown()) SwordModes.cycle(sp); else SwordModes.use(sp); });
             return InteractionResultHolder.sidedSuccess(stack, level.isClientSide);

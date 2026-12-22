@@ -41,6 +41,14 @@ public final class SystemState {
     public long libReadyAt() { return libReadyAt; }
     public int libFails() { return libFails; }
     public int[] libXp() { return libXp; }
+
+    /** Mastery per cast (index = cast) and per weapon form's right click (index = form). */
+    private final int[] castUses = new int[SystemCastRules.Cast.values().length], formUses = new int[com.newuniverse.nusmp.shishou.ShishouForms.values().length];
+
+    public int castMastery(int i) { return i >= 0 && i < castUses.length ? castUses[i] : 0; }
+    public int formMastery(int i) { return i >= 0 && i < formUses.length ? formUses[i] : 0; }
+    public void setCastMastery(int i, int v) { if (i >= 0 && i < castUses.length) castUses[i] = Math.max(0, Math.min(SystemCastRules.MASTERY_MAX, v)); }
+    public void setFormMastery(int i, int v) { if (i >= 0 && i < formUses.length) formUses[i] = Math.max(0, Math.min(SystemCastRules.MASTERY_MAX, v)); }
     public void libAddXp(int idx, int xp) { if (idx >= 0 && idx < libXp.length && (libLearned >>> idx & 1L) != 0L) libXp[idx] = Math.max(SystemLibraryRules.THRESH[0], Math.min(SystemLibraryRules.MAX_XP, libXp[idx] + xp)); }
     /** Admin (rule 21): set a learned skill's XP. */
     public void adminXp(int idx, int xp) { if (idx >= 0 && idx < libXp.length) { libLearned |= 1L << idx; libXp[idx] = Math.max(SystemLibraryRules.THRESH[0], Math.min(SystemLibraryRules.MAX_XP, xp)); } }
@@ -255,6 +263,8 @@ public final class SystemState {
         m.put("authV", authority); m.put("authT", authStamp); m.put("authLock", authLocked ? 1L : 0L);
         m.put("libL", libLearned); m.put("libR", libReadyAt); m.put("libP", (long) libFails);
         for (int i = 0; i < libXp.length; i++) if (libXp[i] > 0) m.put("lx" + i, (long) libXp[i]);
+        for (int i = 0; i < castUses.length; i++) if (castUses[i] > 0) m.put("cm" + i, (long) castUses[i]);
+        for (int i = 0; i < formUses.length; i++) if (formUses[i] > 0) m.put("fm" + i, (long) formUses[i]);
         return m;
     }
 
@@ -288,6 +298,8 @@ public final class SystemState {
             long x = m.getOrDefault("lx" + i, 0L);
             s.libXp[i] = (s.libLearned >>> i & 1L) != 0L ? (int) Math.max(SystemLibraryRules.THRESH[0], Math.min((long) SystemLibraryRules.MAX_XP, x)) : 0;
         }
+        for (int i = 0; i < s.castUses.length; i++) s.setCastMastery(i, (int) (long) m.getOrDefault("cm" + i, 0L));
+        for (int i = 0; i < s.formUses.length; i++) s.setFormMastery(i, (int) (long) m.getOrDefault("fm" + i, 0L));
         if (lines != null) for (String l : lines) s.announce(l);
         return s;
     }

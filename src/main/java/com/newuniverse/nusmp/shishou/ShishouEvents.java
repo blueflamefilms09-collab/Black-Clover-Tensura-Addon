@@ -146,7 +146,7 @@ public final class ShishouEvents {
     /** The stats the held sword gives: attack by level (capped), Sword Arts Mastery (a little speed and damage), Skill Sharing (a little walking speed); main hand only. Computed from the stack's own mirror. */
     static void onAttributes(ItemAttributeModifierEvent e) {
         ItemStack s = e.getItemStack();
-        if (s.getItem() != ShishouItems.SHISHOU.get() || !ShishouConfig.enabled()) return;
+        if (!(s.getItem() instanceof ShishouItem) || !ShishouConfig.enabled()) return;
         int level = ShishouComponents.level(s);
         ShishouForms form = ShishouComponents.form(s);
         if (form != ShishouForms.LONGSWORD && ShishouConfig.realForms()) {                                // Form Transformation: each form has its own damage, speed and reach
