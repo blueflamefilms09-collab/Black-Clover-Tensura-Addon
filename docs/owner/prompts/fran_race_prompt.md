@@ -20,6 +20,9 @@ Already collected in `docs/research/shishou/SHISHOU_RESEARCH.md` (section on Fra
 4. How a player becomes this race (reincarnation choice, quest or item) and whether it is allowed with a grimoire; keep it behind a server setting so it can be switched off.
 5. Admin: a command to set the race and age the evolution (rule 23), `/skilltest` coverage for any new skill (rule 21), advancements under the "Reincarnated as a Sword / Shinso" tab through the generator (rule 24; never re-run `tools/quests/gen_advancements.py` in full), and skill-name colours.
 
+## Sword-first bonus (owner's words, from a voice message; ask me to confirm the exact rule before building)
+If a player who picks this race also gets the **Shinso sword** before anyone else can, they get **additional buffs**. "Before anyone else" is unclear, so ask me which one I mean: (a) any player of this race who owns the sword; (b) only the first player on the server who ever gets the sword while being this race; (c) getting it early in the game. Design the bond from the lore (Fran and the Teacher: shared double casting, Skill Share, the Teacher wrapping her as armour) and keep every buff behind a server setting. The state is per player UUID and decided on the server; if the sword is lost or given away the buff ends cleanly. Propose the buffs as a table and wait for my numbers (do not change balance without asking me).
+
 ## Hard rules
 - New work only; never delete or rename anything old; old behaviour stays behind a setting.
 - Server decides everything; no client classes in common code; per-player state by UUID (rule 9).
