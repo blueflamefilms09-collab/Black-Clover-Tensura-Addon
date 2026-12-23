@@ -339,6 +339,7 @@ public class NUSMP {
             com.newuniverse.nusmp.vfx.client.SolomonModelsConfig.init(modEventBus, modContainer);                            // 3.24.0: visual.solomonModels (CLIENT, default on): the 3D models of the Solomon ultimate; off = the flat sprites
             com.newuniverse.nusmp.vfx.client.UniqueUltimatesConfig.init(modEventBus, modContainer);                           // 3.29.0: visual.uniqueUltimates (CLIENT, default on): the ten Evolution Ultimates' own effects; off = their old generic ones
             com.newuniverse.nusmp.client.labyrinth.LabyrinthClient.init(modEventBus);                                        // 1.35.0: Labyrinth renderers, sky
+            com.newuniverse.nusmp.client.GrimoireHandClient.init(modEventBus);
             com.newuniverse.nusmp.client.loot.LootClient.init(modEventBus);                                                  // 1.99.0: the dungeon armour hides its vanilla box under the worn 3D model
             com.newuniverse.nusmp.client.saiyan.SaiyanArmorClient.init(modEventBus);                                         // the craftable Saiyan alloy set hides its vanilla box under the worn Blender models
             com.newuniverse.nusmp.client.gachaarmour.GachaArmourClient.init(modEventBus);                                    // ART-2 phase 5: the follower armour is worn as the same 3D armour

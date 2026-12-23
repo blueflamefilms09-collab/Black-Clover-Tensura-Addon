@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.17.0: Grimoire size in first person (player request)
+
+- **NEW (player request on CurseForge: "grimoires are WAY too big in first person"):** CLIENT setting `visual.grimoireHandScale` (file `nusmp/nusmp-ui-client.toml`, section `[ui]`, key `grimoireHandScale`, 0.2 to 1.5, default 1.0 = as before). It scales a grimoire held in the hand in first person only; third person and the inventory icon do not change. Covers the three grimoire item classes (spell grimoires, charter grimoires, summoner grimoires). Code: `client/GrimoireHandClient` (an item client extension, registered through `ClientExt`).
+- **KEPT:** everything else; at 1.0 nothing changes.
+- **COST:** client only; one translate and one scale per frame while a grimoire is held; no packets, no server work.
+- **NOT DONE / caveats:** **not seen in a game**: the pivot point (where it shrinks toward) is my estimate, so a small scale may sit slightly off; there is no row in the Settings screen yet, only the config file. Tell me the value you like and where it sits and I will adjust.
+- **Other player requests in this batch, no code change:** *faster devil mastery* already exists as server settings (`devil.mastery.gainRate` 0.1-10, `boost` default 3x since 5.7.0, `dailyCapMinutes` 360); *a Discord server* is yours to open (I can write the announcement); *clearer progression* is partly answered by the Multiverse Guide book (7.9.0) and the 9 advancement tabs (7.10.0), more can follow; *Genos* (One-Punch Man) is new content that needs a plan first.
+
 ## 7.16.1: Shishou self-test fixes (from the Shinso lane)
 
 - **FIXED (tests only):** the Shinso lane's follow-up: server self-tests `relic.shishou_system`, `relic.shishou_claim` and the new `relic.shishou_minion` (a thrown Shishou finds and hits a zombie) now pass; the form-cycle test wraps after the shield. No gameplay change.
