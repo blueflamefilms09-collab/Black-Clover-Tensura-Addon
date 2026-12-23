@@ -1,5 +1,8 @@
 package com.newuniverse.nusmp.client.avatarpath;
 
+import com.mojang.blaze3d.platform.NativeImage;
+import com.newuniverse.nusmp.client.veldanava.AnimatedIconTexture;
+import java.io.IOException;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarPathNet;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarRules;
 import net.minecraft.client.gui.GuiGraphics;
@@ -116,9 +119,20 @@ public final class MindWebScreen extends Screen {
         }
     }
 
+    /** The pictures are 64 px strips with an .mcmeta, which the game cuts to one frame on a plain blit, so each is shown through the animated texture. */
     private void icon(GuiGraphics g, String name, int x, int y, int size) {
-        int frame = (int) (System.currentTimeMillis() / 150 % 12);
-        g.blit(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png"), x, y, size, size, 0, frame * 64, 64, 64, 64, 768);
+        ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png");
+        var textures = minecraft.getTextureManager();
+        if (!(textures.getTexture(at, null) instanceof AnimatedIconTexture)) {
+            try (var in = minecraft.getResourceManager().open(at)) {
+                var made = AnimatedIconTexture.of(NativeImage.read(in), 3, false);
+                if (made == null) return;
+                textures.register(at, made);
+            } catch (IOException missing) {
+                return;
+            }
+        }
+        g.blit(at, x, y, size, size, 0, 0, 64, 64, 64, 64);
     }
 
     private void text(GuiGraphics g, String s, int x, int y, int color, float size) {
@@ -272,7 +286,7 @@ public final class MindWebScreen extends Screen {
             return;
         }
         if (tab == 5) {
-            int cx = px + pw / 2, cy = y + 50;                        // you in the middle, north up, 1 pixel = 4 blocks
+            int cx = px + pw / 2, cy = y + 50;                        // you in the middle, north up, 1 pixel = 1 block
             box(g, cx - 62, cy - 48, 124, 96, 5, 0x60000000, RIM2);
             hex(g, cx, cy, 3, RIM);
             int line = y + 104;
@@ -280,7 +294,7 @@ public final class MindWebScreen extends Screen {
                 CompoundTag a = avatars.getCompound(k);
                 if (!a.contains("dx")) continue;
                 boolean danger = a.getBoolean("danger");
-                int ax = cx + Math.max(-58, Math.min(58, a.getInt("dx") / 4)), ay = cy + Math.max(-44, Math.min(44, a.getInt("dz") / 4));
+                int ax = cx + Math.max(-58, Math.min(58, a.getInt("dx"))), ay = cy + Math.max(-44, Math.min(44, a.getInt("dz")));
                 hex(g, ax, ay, 3, danger ? RED : ACC);
                 text(g, String.valueOf(k + 1), ax + 4, ay - 3, TEXT, 0.55f);
                 if (line < py + ph - 8) {
