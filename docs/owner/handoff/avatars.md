@@ -96,3 +96,8 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **ADMIN:** `/avatarpath admin god <player>` (ladder + skill at once).
 **COST:** no per-tick work; once a second one box query per running Two Faces; Legion/Convergence move at most 12 bodies per press; the open Map sends one packet every 2 s to that player.
 **CAVEATS:** server test `avatarpath.god` covers only the evolution and place count; Legion, Barrage, Body Swap, Two Faces, Lending, Fortress and the screen have no test and were not played. Mode icons use the generic skill icon. Power Lending lends the other body's intrinsic skills and signature strike.
+
+## Follow-up: power tests, branch choice, icons
+
+**NEW:** server test `avatarpath.powers` (Legion and back, Two Faces numbers, Power Lending, Mind Fortress, Barrage, Body Swap's avatar side); Evolve offers the choice when a race leads to more than one; God power icons on the Powers buttons (from the pack's painter).
+**CAVEATS:** the test player cannot be teleported, so your own side of Body Swap is not tested; branch choice and the screen are not played.

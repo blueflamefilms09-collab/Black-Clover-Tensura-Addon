@@ -1,5 +1,7 @@
 package com.newuniverse.nusmp.skill.avatarpath;
 
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.util.EnergyHelper;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
@@ -31,6 +33,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.cloud", AvatarPathSelfTests::cloud);
         SelfTests.register("avatarpath.possess", AvatarPathSelfTests::possess);
         SelfTests.register("avatarpath.god", AvatarPathSelfTests::god);
+        SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -156,6 +159,82 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(god);
             skills.forgetSkill(creator);
             roster.clear(p.getUUID());
+        }
+    }
+
+    /** The God's powers on real bodies: Legion and back, Barrage, Body Swap, Two Faces, Power Lending, Mind Fortress. */
+    private static Result powers(MinecraftServer s) {
+        var level = s.overworld();
+        var spawn = level.getSharedSpawnPos();
+        var base = new net.minecraft.core.BlockPos(spawn.getX(), 200, spawn.getZ());
+        var floor = net.minecraft.core.BlockPos.betweenClosed(base.offset(-6, -1, -6), base.offset(6, -1, 6));
+        floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()));
+        var p = SelfTests.standIn(level, "avatar_powers", base.getX() + 0.5, base.getY(), base.getZ() + 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        var skills = SkillAPI.getSkillsFrom(p);
+        net.minecraft.world.entity.monster.Zombie zombie = null;
+        try {
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
+            if (!AvatarGod.evolve(p)) return Result.fail("could not evolve");
+            var held = AvatarPathService.held(p).orElse(null);
+            if (held == null) return Result.fail("no God skill held");
+            EnergyHelper.setMaxMagicule(p, 1_000_000);
+            var existence = TensuraStorages.getExistenceFrom(p);
+            existence.setMagicule(1_000_000);
+            var o = AvatarPathService.owner(p);
+            o.bought.addAll(java.util.EnumSet.allOf(AvatarRules.Unlock.class));
+            var one = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000);
+            var two = AvatarPathService.make(p, held, p.position().add(-2, 0, 0), 1000);
+            var three = AvatarPathService.make(p, held, p.position().add(0, 0, 2), 1000);
+            if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
+
+            AvatarPathService.dismiss(s, p.getUUID(), three);
+            if (!AvatarGod.legion(p, held, o, () -> true)) return Result.fail("Legion refused");
+            if (!one.out || !two.out || !three.out) return Result.fail("Legion did not call everyone");
+            AvatarGod.endLegion(p);
+            if (!one.out || !two.out || three.out) return Result.fail("after Legion: " + one.out + " " + two.out + " " + three.out);
+
+            CloneEntity a = AvatarPathService.body(s, p.getUUID(), one), b = AvatarPathService.body(s, p.getUUID(), two);
+            if (a == null || b == null) return Result.fail("bodies gone after Legion");
+            if (!AvatarGod.twoFaces(p, o, one, () -> true)) return Result.fail("Two Faces refused");
+            if (Math.abs(AvatarGod.facing(null, a, 10) - 7) > 0.01) return Result.fail("the Hero takes " + AvatarGod.facing(null, a, 10));
+            if (Math.abs(AvatarGod.facing(b, p, 10) - 13) > 0.01) return Result.fail("the Demon King hits " + AvatarGod.facing(b, p, 10));
+
+            two.family = AvatarRules.Family.ORC.name();
+            AvatarGod.lend(p, held, one, two);
+            if (AvatarGod.family(a, one) != AvatarRules.Family.ORC) return Result.fail("nothing was lent");
+
+            var mind = io.github.manasmods.tensura.registry.effect.TensuraMobEffects.getReference(io.github.manasmods.tensura.registry.effect.TensuraMobEffects.MIND_CONTROL);
+            a.addEffect(new net.minecraft.world.effect.MobEffectInstance(mind, 100));
+            if (a.hasEffect(mind)) return Result.fail("Mind Fortress let mind control through");
+
+            zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            zombie.setNoAi(true);
+            zombie.moveTo(p.getX(), p.getY(), p.getZ() + 4, 0, 0);
+            level.addFreshEntity(zombie);
+            p.setYRot(0);
+            p.setXRot(0);
+            p.setYHeadRot(0);
+            float before = zombie.getHealth();
+            if (!AvatarGod.barrage(p, o, () -> true)) return Result.fail("Barrage refused");
+            if (zombie.getHealth() >= before) return Result.fail("Barrage did no damage");
+
+            a.moveTo(p.getX() + 4, p.getY(), p.getZ(), 0, 0);
+            if (!AvatarGod.swap(p, held, one, () -> true)) return Result.fail("Body Swap refused");
+            CloneEntity swapped = AvatarPathService.body(s, p.getUUID(), one);
+            if (swapped == null || swapped.distanceToSqr(base.getX() + 0.5, base.getY(), base.getZ() + 0.5) > 4) return Result.fail("the avatar did not take your place");
+            return Result.ok("Legion, Two Faces, Lending, Fortress, Barrage and Body Swap work");
+        } finally {
+            if (zombie != null) zombie.discard();
+            AvatarGod.endLegion(p);
+            AvatarGod.forget(s, p.getUUID());
+            AvatarPathService.clear(s, p.getUUID());
+            skills.forgetSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
+            skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+            floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
         }
     }
 

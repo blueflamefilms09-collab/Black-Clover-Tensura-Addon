@@ -98,7 +98,7 @@ public final class AvatarActions {
                                     key.equals("calm") ? "I will take care of it, and of myself." : key.equals("proud") ? "Watch me. I do not run." : "Point me at them.")));
                         }
                     }
-                    case "evolve" -> AvatarGrowth.evolve(p, i, false);
+                    case "evolve" -> AvatarGrowth.evolve(p, i, false, word);
                     case "trait" -> AvatarGrowth.takeTrait(p, i, parse(word));
                     case "vessel" -> AvatarPathService.vessel(p, i);
                     case "send" -> AvatarExtras.send(p, i);
@@ -162,6 +162,7 @@ public final class AvatarActions {
             if (c != null) {
                 a.putFloat("health", c.getHealth() / c.getMaxHealth());
                 a.putString("race", RaceAPI.getRaceFrom(c).getRace().map(r -> r.getRaceId().toString()).orElse(""));
+                a.put("next", list(AvatarGrowth.next(c)));
                 a.putLong("ep", (long) EnergyHelper.getMaxEP(c));
                 a.putString("held", c.getMainHandItem().isEmpty() ? "" : c.getMainHandItem().getHoverName().getString());
                 a.putString("where", c.level().dimension().location().getPath() + " " + (int) Math.sqrt(c.distanceToSqr(p)) + " m");

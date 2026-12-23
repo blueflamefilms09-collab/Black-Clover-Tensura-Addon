@@ -35,6 +35,7 @@ public final class MindWebScreen extends Screen {
     private int skillPage;
     private float scale;
     private int age;
+    private boolean branches;
     private int left, top;
 
     public MindWebScreen(CompoundTag state) {
@@ -254,8 +255,10 @@ public final class MindWebScreen extends Screen {
             if (v == null) return;
             for (int k = 0; k < powers.length; k++) {
                 String mode = String.valueOf(6 + k);
-                button(g, px + 8, y + 12 + k * 15, 132, 13, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
+                button(g, px + 23, y + 12 + k * 15, 117, 13, powers[k], false, mx, my, () -> { ask("power", sel, mode); onClose(); });
+                icon(g, powers[k].toLowerCase(Locale.ROOT).replace(' ', '_'), px + 8, y + 12 + k * 15, 13);
             }
+            icon(g, "power_lending", px + 126, y + 88, 14);
             text(g, "Lend it the race power of:", px + 8, y + 92, DIM, 0.65f);
             for (int k = 0, row = 0; k < avatars.size() && row < 8; k++) {
                 if (k + 1 == sel) continue;
@@ -361,6 +364,15 @@ public final class MindWebScreen extends Screen {
             for (int k = 0; k < traits.size(); k++) own.append(k > 0 ? ", " : "").append(nice(traits.getString(k)));
             text(g, "Own", px + 8, y + 60, DIM, 0.65f);
             text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 170), px + 30, y + 60, ACC, 0.65f);
+            ListTag into = v.getList("next", Tag.TAG_STRING);
+            if (branches && into.size() > 1) {
+                text(g, "Evolve into:", px + 8, y + 69, TEXT, 0.65f);
+                for (int k = 0; k < into.size(); k++) {
+                    String id = into.getString(k);
+                    button(g, px + 8, y + 77 + k * 13, 132, 12, nice(id), false, mx, my, () -> { ask("evolve", sel, id); branches = false; });
+                }
+                return;
+            }
             if (!offer.isEmpty()) {
                 text(g, "Choose a trait:", px + 8, y + 69, TEXT, 0.65f);
                 for (int k = 0; k < offer.size(); k++) {
@@ -381,7 +393,7 @@ public final class MindWebScreen extends Screen {
                 });
                 button(g, px + 75, by, 65, 14, st.equals("stored") ? "Deploy" : "Dismiss", false, mx, my, () -> ask(st.equals("stored") ? "deploy" : "dismiss", sel, ""));
                 button(g, px + 8, by + 16, 65, 14, state.getBoolean("projecting") ? "End" : "Project", state.getBoolean("projecting"), mx, my, () -> ask("project", sel, ""));
-                button(g, px + 75, by + 16, 65, 14, "Evolve", false, mx, my, () -> ask("evolve", sel, ""));
+                button(g, px + 75, by + 16, 65, 14, "Evolve", false, mx, my, () -> { if (into.size() > 1) branches = true; else ask("evolve", sel, ""); });
                 if (st.equals("dying")) button(g, px + 8, by + 32, 132, 14, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
             }
         }

@@ -241,11 +241,28 @@ public final class AvatarGrowth {
      * The body must be out.
      */
     static void evolve(ServerPlayer p, AvatarRoster.Individual i, boolean force) {
+        evolve(p, i, force, "");
+    }
+
+    /** The races this body could become next. */
+    static List<String> next(CloneEntity c) {
+        var now = RaceAPI.getRaceFrom(c).getRace().orElse(null);
+        if (now == null) return List.of();
+        try {
+            return now.getNextEvolutions(c).stream().map(r -> String.valueOf(RaceAPI.getRaceRegistry().getId(r))).limit(6).toList();
+        } catch (RuntimeException e) {
+            return List.of();
+        }
+    }
+
+    static void evolve(ServerPlayer p, AvatarRoster.Individual i, boolean force, String wanted) {
         CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
         if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return; }
         ManasRaceInstance now = RaceAPI.getRaceFrom(c).getRace().orElse(null);
         var next = now == null ? null : now.getDefaultEvolution(c);
         if (next == null && now != null) next = now.getNextEvolutions(c).stream().findFirst().orElse(null);
+        if (now != null && !wanted.isEmpty())                             // a chosen branch, only if the race really leads there
+            next = now.getNextEvolutions(c).stream().filter(r -> wanted.equals(String.valueOf(RaceAPI.getRaceRegistry().getId(r)))).findFirst().orElse(null);
         if (!(next instanceof TensuraRace target)) { AvatarPathService.say(p, "no_evolution", "%s has no further evolution.", i.name); return; }
         boolean last = target.getNextEvolutions(target.createDefaultInstance(), c).isEmpty();
         if (!force && !met(c, now, target, AvatarRules.evolveFactor(AvatarRules.stage(i.evolutions + 1), last, AvatarPathService.owner(p).god))) {
