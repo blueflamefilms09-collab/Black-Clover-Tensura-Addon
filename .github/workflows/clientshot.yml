@@ -61,6 +61,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-followers]"* ]]; then export CLIENTSHOT_SCENE=followers; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-pact]"* ]]; then export CLIENTSHOT_SCENE=pact; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL 20m xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true

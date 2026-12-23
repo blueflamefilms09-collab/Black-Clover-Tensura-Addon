@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -349,6 +349,29 @@ public final class ClientShot {
             case 204 -> { mc.getToasts().clear(); shot(mc, "system_newui_2_skills"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.CODEX); stage = 205; wait = 30; }
             case 205 -> { shot(mc, "system_newui_3_wiki"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.SETTINGS); stage = 206; wait = 30; }
             case 206 -> { shot(mc, "system_newui_4_settings"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 100 -> {                                                                    // Creator of Avatars: three avatars, then the Mind Web (commit token [shot-avatars])
+                avatarScene(mc, p, sp -> {
+                    var creator = com.newuniverse.nusmp.skill.NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+                    creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+                    io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).learnSkill(creator);
+                    var roster = com.newuniverse.nusmp.skill.avatarpath.AvatarRoster.get(sp.server);
+                    roster.owner(sp.getUUID(), System.currentTimeMillis()).bought.addAll(java.util.EnumSet.allOf(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Unlock.class));
+                    var held = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).orElseThrow();
+                    var look = sp.getLookAngle().multiply(1, 0, 1).normalize();
+                    var side = new net.minecraft.world.phys.Vec3(-look.z, 0, look.x);
+                    for (int k = -1; k <= 1; k++) com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.make(sp, held, sp.position().add(look.scale(3)).add(side.scale(k * 1.5)), 1000);
+                });
+                stage = 101;
+                wait = 60;
+            }
+            case 101 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 102; wait = 20; }
+            case 102 -> { shot(mc, "system_avatars_0_world"); mc.options.setCameraType(CameraType.FIRST_PERSON); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
+            case 103 -> { shot(mc, "system_avatars_1_web"); avatarTab(mc, 2); stage = 104; wait = 15; }
+            case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
+            case 105 -> { shot(mc, "system_avatars_3_orders"); mc.setScreen(null); avatarScene(mc, p, sp -> { com.newuniverse.nusmp.skill.avatarpath.AvatarGod.evolve(sp); AvatarShots.open(sp); }); stage = 106; wait = 40; }
+            case 106 -> { shot(mc, "system_avatars_4_god"); avatarTab(mc, 4); stage = 107; wait = 15; }
+            case 107 -> { shot(mc, "system_avatars_5_powers"); avatarTab(mc, 5); stage = 108; wait = 60; }
+            case 108 -> { shot(mc, "system_avatars_6_map"); mc.setScreen(null); stage = 99; wait = 10; }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -598,10 +621,32 @@ public final class ClientShot {
         });
     }
 
+    private static final class AvatarShots {
+        static void open(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "open", 0, ""); }
+    }
+
+    private static void avatarScene(Minecraft mc, Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> run) {
+        var server = mc.getSingleplayerServer();
+        if (server != null) server.execute(() -> {
+            try {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp != null) run.accept(sp);
+            } catch (RuntimeException ex) {
+                LOG.error("[clientshot] the avatar scene threw", ex);
+            }
+        });
+    }
+
+    private static void avatarTab(Minecraft mc, int tab) {
+        if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showTab(tab);
+        else say("avatars: the Mind Web is not open");
+    }
+
     /** Any screen the mod opens on joining (a questionnaire, a notice) is closed so the camera can see the body. */
     private static void keepClear(Minecraft mc) {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
-                && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
