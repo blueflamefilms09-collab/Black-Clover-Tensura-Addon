@@ -113,3 +113,7 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **NEW:** painted human, goblin, merfolk, harpy, slime and dwarf bodies. New goblins start at 85 % height, new dwarves at 92 %.
 **CHANGED:** human avatars (the default) now wear the painted human instead of your skin; `avatarPaintedBodies=false` restores your skin for all.
 **CAVEATS:** harpies have feathers but no wings. Giant, wight and vampire still wear your skin.
+
+### Group 3 (owner approved the preview, 2026-12-23)
+**NEW:** painted giant, wight and vampire bodies, so all 15 races are painted. New giants start at 115 % height.
+**KEPT:** `avatarPaintedBodies=false` restores your own skin.

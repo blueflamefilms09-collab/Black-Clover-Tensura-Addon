@@ -14,6 +14,7 @@ class AvatarLooksTest {
     @Test
     void paintedBodiesHaveFilesAndTheirColours() throws Exception {
         String root = "src/main/resources/assets/anime_multiverse/";
+        for (var f : AvatarRules.Family.values()) assertTrue(AvatarLooks.BODIES.containsKey(f.name()), f + " has no painted body");
         for (var e : AvatarLooks.BODIES.entrySet()) {
             String family = e.getKey().toLowerCase(Locale.ROOT);
             // head pieces are optional (humans have none), but a model never comes without its texture

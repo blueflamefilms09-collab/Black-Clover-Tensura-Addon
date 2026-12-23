@@ -248,7 +248,7 @@ final class AvatarPathSelfTests {
         AvatarPathService.dress(c, i);
         if (Math.abs(c.getHeight() - 1.15f) > 0.001) return Result.fail("height " + c.getHeight());
         if (!"ELF".equals(AvatarPathService.look(c, i).family())) return Result.fail("an elf is not painted");
-        i.family = AvatarRules.Family.GIANT.name();
+        i.family = "NONE";
         if (!AvatarPathService.look(c, i).family().isEmpty()) return Result.fail("a race with no painted body must keep your skin");
         return Result.ok("height set, painted races only");
     }
