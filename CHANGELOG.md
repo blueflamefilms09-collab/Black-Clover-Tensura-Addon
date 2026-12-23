@@ -1,5 +1,10 @@
 # Changelog
 
+## 7.16.1: Shishou self-test fixes (from the Shinso lane)
+
+- **FIXED (tests only):** the Shinso lane's follow-up: server self-tests `relic.shishou_system`, `relic.shishou_claim` and the new `relic.shishou_minion` (a thrown Shishou finds and hits a zombie) now pass; the form-cycle test wraps after the shield. No gameplay change.
+- **KEPT:** everything else. **COST:** none.
+
 ## 7.16.0: Black Clover grimoire skin on the Skills tab (from the UI lane)
 
 - **NEW:** `client/ui/kit/GrimoireSkin`: the Skills tab of the new F7 menu looks like a grimoire (leather cover, parchment, spine fold, red ribbons, clover seal); the groups spread over two pages, with Tensura's "open skill screen" button on the right and the grimoire icon on the Black Clover card. CLIENT setting `visual.grimoireSkin` (default on) with a Settings row "Grimoire skin on Skills".
