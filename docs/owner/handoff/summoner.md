@@ -216,3 +216,6 @@ The damage-event guard did not stop it, so the kill skips that event. Followers 
 
 ## 48 creature models remade (replaces the voxel blobs)
 Jointed models built part by part from the turnaround sheets (tools/creature_voxel/build_parts.py + specs*.py), made with a script, not Blender or Blockbench. Card pictures are renders of the models. At most 24 boxes each; one 256 px texture. Not seen in the game. Preview: docs/owner/previews/creature_cards_48.png. NEW: none. REPLACED: 48 models, textures, animations, card pictures. KEPT: the older 55 creatures.
+
+## Ability gaps closed (owner: "the abilities and functions too")
+Appo, Kinton, Tater, Peachy (awakened) now restore magicule (instant share of max; 60 s cooldown so it is no battery). Teddy Crush pierces 30% armour. Pion Vital Stab executes weak non-boss foes. Moley digs the ore its sneaking owner looks at (6 blocks; claims, mayInteract and mobGriefing respected; one block per 5 s per mole). Still approximate: Mousey squeezing through gaps, Neba mimic, Poppo messages. Not tried in game.
