@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.18.0: The mode ladder (hand-over pack, built by another session) (Normal -> Trial -> Purgatory -> Abyss -> Hell)
+
+- **NEW:** a per-player **mode ladder** (`modeladder/*`, docs/mode_ladder.md). Each step up: foes hit harder (x1.25 to x2.5), your hits on foes are weaker (x0.9 to x0.6), more drops (+25 % to +100 %, stackable items only), a longer weakness after death (30 to 120 s), and EP growth that starts slow and ends faster than Normal. Hell uses the Summoner's Hell curve (no last level). EP is never cut.
+- **NEW:** climb by beating a boss with at least half your EP (trial seal) and `/multiverse mode climb`; step down free once a day with `/multiverse mode down` (the step's progress is lost).
+- **NEW:** 5 advancements in the challenges tab (Trial, Purgatory, Abyss, Hell, hidden Hell level 100).
+- **ADMIN / SETTINGS:** `/multiverse mode get|set|reset|seal <player>` (level 2); server file `nusmp-mode-ladder-server.toml`: `modeLadder.enabled` (true; false = the old game), `modeLadder.maxStep` (4). Self-tests `modeladder.*`.
+- **REPLACED:** nothing. **KEPT:** the Summoner's Hell Mode exactly as it was (the ladder never multiplies with it: the lower growth factor wins); every id; old saves load on Normal.
+- **COST:** per player per second two attribute reads/writes; per hit one map read; per kill two EP reads and at most one copy of the drop list. No scans, no packets.
+- **NOT DONE / caveats:** not played in a game; no screen or HUD yet (waiting for the owner's mock-up); no GuideBook line yet.
+- **MAIN merge notes:** imported from the owner's zip; I added its two advancement event keys (`mode.entered`, `mode.hell_level`) to the advancement contract test and `docs/quests.md`, and put `modeladder` in the smoke list before `tier`. Not compiled by its author: the first CI run may show small errors in `ModeLadder.java`.
+
 ## 7.17.0: Grimoire size in first person (player request)
 
 - **NEW (player request on CurseForge: "grimoires are WAY too big in first person"):** CLIENT setting `visual.grimoireHandScale` (file `nusmp/nusmp-ui-client.toml`, section `[ui]`, key `grimoireHandScale`, 0.2 to 1.5, default 1.0 = as before). It scales a grimoire held in the hand in first person only; third person and the inventory icon do not change. Covers the three grimoire item classes (spell grimoires, charter grimoires, summoner grimoires). Code: `client/GrimoireHandClient` (an item client extension, registered through `ClientExt`).

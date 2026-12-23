@@ -22893,7 +22893,7 @@
   "anime_multiverse.skill.msg.avatarpath.no_evolution": "%s has no further evolution.",
   "anime_multiverse.skill.msg.avatarpath.not_ready": "%s is not ready to evolve.",
   "anime_multiverse.skill.msg.avatarpath.evolved": "%s evolved.",
-  "anime_multiverse.skill.msg.avatarpath.need_customize": "Other races need the Customize step.",
+  "anime_multiverse.skill.msg.avatarpath.need_customize": "Unlock Customize first.",
   "anime_multiverse.skill.msg.avatarpath.need_ep": "That race needs %s existence points.",
   "anime_multiverse.skill.msg.avatarpath.need_medium": "Hold %s of its medium in your off hand (see the Mind Web).",
   "anime_multiverse.skill.msg.avatarpath.need_step": "That needs a ladder step you have not bought.",
@@ -22940,5 +22940,14 @@
   "anime_multiverse.skill.msg.avatarpath.two_faces": "%s is the Hero, %s the Demon King.",
   "anime_multiverse.skill.msg.avatarpath.novel_off": "Convergence is switched off on this server.",
   "anime_multiverse.skill.msg.avatarpath.converged": "Your avatars gather at %s.",
-  "anime_multiverse.skill.msg.avatarpath.need_customize": "Unlock Customize first."
+  "advancement.anime_multiverse.challenges.mode_trial.title": "The First Trial",
+  "advancement.anime_multiverse.challenges.mode_trial.desc": "\"Pain is the price of every step up.\" - the Gatekeeper. Climb from Normal to the Trial step of the mode ladder.",
+  "advancement.anime_multiverse.challenges.mode_purgatory.title": "Purgatory",
+  "advancement.anime_multiverse.challenges.mode_purgatory.desc": "\"Here the weak burn away and the strong are tempered.\" - the Gatekeeper. Climb to Purgatory.",
+  "advancement.anime_multiverse.challenges.mode_abyss.title": "Into the Abyss",
+  "advancement.anime_multiverse.challenges.mode_abyss.desc": "\"Look down long enough and it looks back.\" - the Gatekeeper. Climb to the Abyss.",
+  "advancement.anime_multiverse.challenges.mode_hell.title": "Welcome to Hell",
+  "advancement.anime_multiverse.challenges.mode_hell.desc": "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
+  "advancement.anime_multiverse.challenges.mode_hell_100.title": "Strongest in the End",
+  "advancement.anime_multiverse.challenges.mode_hell_100.desc": "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step."
 }
