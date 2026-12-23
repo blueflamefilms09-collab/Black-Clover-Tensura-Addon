@@ -340,8 +340,13 @@ public final class ClientShot {
                     var ss = sp == null ? null : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
                     say("newui skills on the server: " + (ss == null ? "no storage" : ss.getLearnedSkills().stream().map(i -> String.valueOf(i.getSkill().getRegistryName())).filter(n -> n.startsWith("anime_multiverse")).toList().toString()));
                 });
+                var server = mc.getSingleplayerServer();                                          // the grimoire guard strips a test grimoire after seconds: grant it again
+                if (server != null) server.execute(() -> {
+                    var sp = server.getPlayerList().getPlayer(p.getUUID());
+                    if (sp != null) server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "skilltest grant @s book_time");
+                });
                 hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.SKILLS); stage = 204; wait = 30; }
-            case 204 -> { shot(mc, "system_newui_2_skills"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.CODEX); stage = 205; wait = 30; }
+            case 204 -> { mc.getToasts().clear(); shot(mc, "system_newui_2_skills"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.CODEX); stage = 205; wait = 30; }
             case 205 -> { shot(mc, "system_newui_3_wiki"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.SETTINGS); stage = 206; wait = 30; }
             case 206 -> { shot(mc, "system_newui_4_settings"); mc.setScreen(null); stage = 99; wait = 10; }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once

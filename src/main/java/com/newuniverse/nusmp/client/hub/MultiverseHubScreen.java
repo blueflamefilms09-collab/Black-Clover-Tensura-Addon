@@ -5,6 +5,7 @@ import com.newuniverse.nusmp.client.heroweapon.forms.BookLayout.Rect;
 import com.newuniverse.nusmp.client.multiverse.MultiverseStatusClient;
 import com.newuniverse.nusmp.client.ui.CodexScreen;
 import com.newuniverse.nusmp.client.ui.UiPoses;
+import com.newuniverse.nusmp.client.ui.kit.GrimoireSkin;
 import com.newuniverse.nusmp.client.ui.kit.SealFont;
 import com.newuniverse.nusmp.client.ui.kit.SealKit;
 import com.newuniverse.nusmp.client.ui.theme.UiMath;
@@ -115,6 +116,9 @@ public final class MultiverseHubScreen extends Screen {
     private void pickFont() {
         font = SealKit.on() ? SealFont.of(vanillaFont, minecraft.getWindow().getGuiScale() * view.scale()) : vanillaFont;
     }
+
+    /** The Skills tab of the new look wears the Black Clover grimoire skin (setting {@code visual.grimoireSkin}). */
+    private boolean grimoire() { return tab == HubNodes.Tab.SKILLS && SealKit.on() && UiThemeOptions.grimoireSkin(); }
 
     private static float introLength() { return SealKit.on() ? SealKit.BOOT : HubTimeline.INTRO; }
 
@@ -505,7 +509,8 @@ public final class MultiverseHubScreen extends Screen {
             g.pose().popPose();
             return;
         }
-        if (seal) SealKit.plate(g, left, 0, HubLayout.STAGE_W - left, HubLayout.STAGE_H, 17, SealKit.BG, SealKit.LINE, 0.95f * openA);
+        if (grimoire()) GrimoireSkin.window(g, left, 0, HubLayout.STAGE_W - left, HubLayout.STAGE_H, HubLayout.BODY2.x() + HubLayout.BODY2.w() / 2, HubLayout.BODY2.y(), HubLayout.BODY2.bottom(), openA);
+        else if (seal) SealKit.plate(g, left, 0, HubLayout.STAGE_W - left, HubLayout.STAGE_H, 17, SealKit.BG, SealKit.LINE, 0.95f * openA);
         else HubFx.window(g, openA);                                                    // Hub v2: the frame of the window
         g.enableScissor(view.wx(left), view.wy(0f), view.wx(HubLayout.STAGE_W), view.wy(HubLayout.STAGE_H));   // the background never leaves the window
         if (fx && !seal) HubFx.motes(g, motes, now, RING_COLOR, 0.8f * openA * HubTimeline.rings(introAge));
@@ -579,15 +584,19 @@ public final class MultiverseHubScreen extends Screen {
 
     /** The new look's left side: the World Seal and one ribbon per tab. */
     private void drawRibbons(GuiGraphics g, float now, float openA, int over, boolean fx) {
-        SealKit.seal(g, HubLayout.RIBBON_X + 12, 17, 15, fx ? now * 0.15f : 0f, openA);
-        g.drawString(font, hubName, HubLayout.RIBBON_X + 34, 13, UiMath.withAlpha(SealKit.HI, openA), false);
+        boolean grim = grimoire();
+        if (grim) GrimoireSkin.seal(g, HubLayout.RIBBON_X + 12, 17, 15, openA);
+        else SealKit.seal(g, HubLayout.RIBBON_X + 12, 17, 15, fx ? now * 0.15f : 0f, openA);
+        g.drawString(font, hubName, HubLayout.RIBBON_X + 34, 13, UiMath.withAlpha(grim ? GrimoireSkin.INK : SealKit.HI, openA), false);
         for (int i = 0; i < HubNodes.COUNT; i++) {
             boolean active = i == tab.ordinal();
             int x = HubLayout.RIBBON_X, y = HubLayout.ribbonY(i), w = HubLayout.RIBBON_W + (active ? HubLayout.RIBBON_OUT : 0);
-            SealKit.ribbon(g, x, y, w, HubLayout.RIBBON_H, active, hover[i], openA);
-            int color = locked[i] ? UiTheme.TEXT_FAINT : active ? SealKit.HI : UiMath.mix(0xFF000000 | SealKit.DIM, 0xFF000000 | SealKit.HI, hover[i]);
+            if (grim) SealKit.ribbon(g, x, y, w, HubLayout.RIBBON_H, UiMath.withAlpha(active || hover[i] > 0.5f ? GrimoireSkin.RIBBON_HOT : GrimoireSkin.RIBBON, openA), UiMath.withAlpha(active ? GrimoireSkin.HI : GrimoireSkin.BRASS, openA));
+            else SealKit.ribbon(g, x, y, w, HubLayout.RIBBON_H, active, hover[i], openA);
+            int color = grim ? (locked[i] ? 0xC09080 : GrimoireSkin.CREAM) : locked[i] ? UiTheme.TEXT_FAINT : active ? SealKit.HI : UiMath.mix(0xFF000000 | SealKit.DIM, 0xFF000000 | SealKit.HI, hover[i]);
             g.drawString(font, label[i].shown(), x + 7, y + 6, UiMath.withAlpha(color, openA), false);
         }
+        if (grim) return;                                                               // the book draws its own jewels
         SealKit.jewel(g, HubLayout.STAGE_W - 3, 3, 5, SealKit.ACCENT, openA);
         SealKit.jewel(g, -HubLayout.SIDE + 3, HubLayout.STAGE_H - 3, 5, SealKit.ACCENT, openA);
     }
@@ -598,7 +607,11 @@ public final class MultiverseHubScreen extends Screen {
         float pageA = fx ? HubTimeline.open(UiTheme.realNow() - tabAt) : 1f;
         float a = openA * pageA;
         Rect p = HubLayout.PANEL2;
-        if (SealKit.on()) {
+        boolean grim = grimoire();
+        if (grim) {                                                                     // the parchment is the panel
+            g.drawString(font, pageTitle.shown(), HubLayout.TITLE2.x() + 20, HubLayout.TITLE2.y(), UiMath.withAlpha(GrimoireSkin.TITLE, a), false);
+            g.fill(HubLayout.TITLE2.x(), HubLayout.TITLE2.y() + 11, HubLayout.TITLE2.right(), HubLayout.TITLE2.y() + 12, UiMath.withAlpha(GrimoireSkin.BRASS, a));
+        } else if (SealKit.on()) {
             SealKit.plate(g, p.x(), p.y(), p.w(), p.h(), 12, SealKit.PLATE, SealKit.LINE, a);
             g.drawString(font, pageTitle.shown(), HubLayout.TITLE2.x(), HubLayout.TITLE2.y(), UiMath.withAlpha(SealKit.HI, a), false);
             g.fill(HubLayout.TITLE2.x(), HubLayout.TITLE2.y() + 11, HubLayout.TITLE2.right(), HubLayout.TITLE2.y() + 12, UiMath.withAlpha(SealKit.LINE, 0.6f * a));
@@ -640,11 +653,12 @@ public final class MultiverseHubScreen extends Screen {
         if (max > 0) {
             int sbx = body.right() + HubLayout.SCROLLBAR2_GAP, bar = Math.max(12, body.h() * body.h() / (max + body.h())), pos = (int) ((body.h() - bar) * (scroll / max));
             g.fill(sbx, body.y(), sbx + HubLayout.SCROLLBAR2_W, body.bottom(), UiMath.withAlpha(0xFFFFFF, 0.08f));
-            g.fill(sbx, body.y() + pos, sbx + HubLayout.SCROLLBAR2_W, body.y() + pos + bar, UiMath.withAlpha(tab.rgb, 0.85f));
+            g.fill(sbx, body.y() + pos, sbx + HubLayout.SCROLLBAR2_W, body.y() + pos + bar, UiMath.withAlpha(grim ? GrimoireSkin.BRASS : tab.rgb, 0.85f));
         }
         Rect line = HubLayout.line();
         HubText.Fit t = over >= 0 ? (locked[over] ? lockHint[over] : desc[over]) : onBack ? backHint : keys;
-        g.drawCenteredString(font, t.shown(), line.x() + line.w() / 2, line.y(), UiMath.withAlpha(over >= 0 || onBack ? UiTheme.TEXT : DIM, openA));
+        if (grim) g.drawString(font, t.shown(), line.x() + (line.w() - font.width(t.shown())) / 2, line.y(), UiMath.withAlpha(GrimoireSkin.DIM, openA), false);      // no shadow on parchment
+        else g.drawCenteredString(font, t.shown(), line.x() + line.w() / 2, line.y(), UiMath.withAlpha(over >= 0 || onBack ? UiTheme.TEXT : DIM, openA));
         return tip;
     }
 }

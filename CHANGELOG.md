@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.16.0: Black Clover grimoire skin on the Skills tab (from the UI lane)
+
+- **NEW:** `client/ui/kit/GrimoireSkin`: the Skills tab of the new F7 menu looks like a grimoire (leather cover, parchment, spine fold, red ribbons, clover seal); the groups spread over two pages, with Tensura's "open skill screen" button on the right and the grimoire icon on the Black Clover card. CLIENT setting `visual.grimoireSkin` (default on) with a Settings row "Grimoire skin on Skills".
+- **REPLACED:** the night look of that one tab, only while the skin is on (switch it off to get it back).
+- **KEPT:** every other tab, the old menu, the HUD.
+- **COST:** client only, about 1,300 flat fills and one 16x16 icon more than the night look; no allocation per frame, no packets, no server work.
+- **NOT DONE / caveats:** only the Skills tab wears it; seen in the lane's screenshot run, not clicked through by a person; other GUI scales unseen.
+
 ## 7.15.0: Creator of Avatars, the whole skill, and God of Avatars (from the Avatars lane)
 
 - **NEW:** the rest of **Creator of Avatars** (slices 3 to 8): shared skills, Mind Hub, Personas, Karma and the nine-step ladder, 15 race families, 30 s pending death with vessel change, the **Mind Web screen**, **Possess / Return** (your body waits as a still clone), naming from the screen, per-avatar skill picks. And **God of Avatars** (Ultimate, id `god_of_avatars`, reached by itself when Creator is mastered, the ladder is bought, max magicule is 2,000,000 and one avatar evolved twice): 12 places, Legion, Barrage, Body Swap, Power Lending, Two Faces, Mind Fortress, a live map, evolution branch choice, God power icons; Convergence is behind the setting `avatarNovel` (off). Advancement for God of Avatars.
