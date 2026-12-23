@@ -17,6 +17,7 @@ public final class AvatarPathBoot {
         done = true;
         container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "nusmp/nusmp-avatars-server.toml");
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
+        NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onTrack);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AvatarPathEvents::onDeath);
         NeoForge.EVENT_BUS.addListener(AvatarCombat::incoming);

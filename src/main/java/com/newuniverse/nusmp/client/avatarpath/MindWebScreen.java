@@ -1,5 +1,9 @@
 package com.newuniverse.nusmp.client.avatarpath;
 
+import com.newuniverse.nusmp.skill.avatarpath.AvatarLooks;
+import com.mojang.blaze3d.platform.NativeImage;
+import com.newuniverse.nusmp.client.veldanava.AnimatedIconTexture;
+import java.io.IOException;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarPathNet;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarRules;
 import net.minecraft.client.gui.GuiGraphics;
@@ -35,7 +39,7 @@ public final class MindWebScreen extends Screen {
     private int skillPage;
     private float scale;
     private int age;
-    private boolean branches;
+    private boolean branches, looks;
     private int left, top;
 
     public MindWebScreen(CompoundTag state) {
@@ -44,6 +48,11 @@ public final class MindWebScreen extends Screen {
     }
 
     void update(CompoundTag s) { state = s; }
+
+    /** For the screenshot run. */
+    public void showTab(int t) { tab = t; }
+
+    public void showLooks(boolean on) { looks = on; }
 
     /** The God's map is live: ask again every 2 s while it is open. */
     @Override
@@ -113,9 +122,20 @@ public final class MindWebScreen extends Screen {
         }
     }
 
+    /** The pictures are 64 px strips with an .mcmeta, which the game cuts to one frame on a plain blit, so each is shown through the animated texture. */
     private void icon(GuiGraphics g, String name, int x, int y, int size) {
-        int frame = (int) (System.currentTimeMillis() / 150 % 12);
-        g.blit(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png"), x, y, size, size, 0, frame * 64, 64, 64, 64, 768);
+        ResourceLocation at = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/avatars_path/" + name + ".png");
+        var textures = minecraft.getTextureManager();
+        if (!(textures.getTexture(at, null) instanceof AnimatedIconTexture)) {
+            try (var in = minecraft.getResourceManager().open(at)) {
+                var made = AnimatedIconTexture.of(NativeImage.read(in), 3, false);
+                if (made == null) return;
+                textures.register(at, made);
+            } catch (IOException missing) {
+                return;
+            }
+        }
+        g.blit(at, x, y, size, size, 0, 0, 64, 64, 64, 64);
     }
 
     private void text(GuiGraphics g, String s, int x, int y, int color, float size) {
@@ -269,7 +289,7 @@ public final class MindWebScreen extends Screen {
             return;
         }
         if (tab == 5) {
-            int cx = px + pw / 2, cy = y + 50;                        // you in the middle, north up, 1 pixel = 4 blocks
+            int cx = px + pw / 2, cy = y + 50;                        // you in the middle, north up, 1 pixel = 1 block
             box(g, cx - 62, cy - 48, 124, 96, 5, 0x60000000, RIM2);
             hex(g, cx, cy, 3, RIM);
             int line = y + 104;
@@ -277,7 +297,7 @@ public final class MindWebScreen extends Screen {
                 CompoundTag a = avatars.getCompound(k);
                 if (!a.contains("dx")) continue;
                 boolean danger = a.getBoolean("danger");
-                int ax = cx + Math.max(-58, Math.min(58, a.getInt("dx") / 4)), ay = cy + Math.max(-44, Math.min(44, a.getInt("dz") / 4));
+                int ax = cx + Math.max(-58, Math.min(58, a.getInt("dx"))), ay = cy + Math.max(-44, Math.min(44, a.getInt("dz")));
                 hex(g, ax, ay, 3, danger ? RED : ACC);
                 text(g, String.valueOf(k + 1), ax + 4, ay - 3, TEXT, 0.55f);
                 if (line < py + ph - 8) {
@@ -363,7 +383,23 @@ public final class MindWebScreen extends Screen {
             StringBuilder own = new StringBuilder();
             for (int k = 0; k < traits.size(); k++) own.append(k > 0 ? ", " : "").append(nice(traits.getString(k)));
             text(g, "Own", px + 8, y + 60, DIM, 0.65f);
-            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 170), px + 30, y + 60, ACC, 0.65f);
+            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 110), px + 30, y + 60, ACC, 0.65f);
+            if (looks) {
+                int size = java.util.Arrays.stream(AvatarLooks.SIZES).boxed().toList().indexOf(v.getInt("size"));
+                String[][] styles = {{"hair", "Hair: " + AvatarLooks.HAIR_NAMES[v.getInt("hair")], String.valueOf(v.getInt("hair"))},
+                        {"eyes", "Eyes: " + AvatarLooks.EYE_NAMES[v.getInt("eyes")], String.valueOf(v.getInt("eyes"))},
+                        {"height", "Height: " + v.getInt("size") + "%", String.valueOf(Math.max(0, size))}};
+                for (int k = 0; k < styles.length; k++) {
+                    String what = styles[k][0];
+                    int now = Integer.parseInt(styles[k][2]);
+                    button(g, px + 8, y + 70 + k * 15, 14, 13, "<", false, mx, my, () -> ask(what, sel, String.valueOf(now - 1)));
+                    centred(g, styles[k][1], px + 74, y + 73 + k * 15, TEXT, 0.7f);
+                    button(g, px + 126, y + 70 + k * 15, 14, 13, ">", false, mx, my, () -> ask(what, sel, String.valueOf(now + 1)));
+                }
+                button(g, px + 40, y + 118, 68, 13, "Done", false, mx, my, () -> looks = false);
+                return;
+            }
+            button(g, px + 108, y + 58, 32, 10, "Look", false, mx, my, () -> looks = true);
             ListTag into = v.getList("next", Tag.TAG_STRING);
             if (branches && into.size() > 1) {
                 text(g, "Evolve into:", px + 8, y + 69, TEXT, 0.65f);

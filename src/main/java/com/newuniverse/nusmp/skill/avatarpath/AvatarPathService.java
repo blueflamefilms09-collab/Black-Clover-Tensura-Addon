@@ -125,6 +125,7 @@ public final class AvatarPathService {
         CloneEntity c = BodyDoubleSkill.summonClone(instance, p, p.level(), magicule, magicule, CloneEntity.CopySkill.NONE, at);
         c.removeAllEffects();
         i.family = family.name();
+        i.size = family == AvatarRules.Family.GOBLIN ? 85 : family == AvatarRules.Family.DWARF ? 92 : 100;
         AvatarGrowth.race(c, ResourceLocation.parse(family.baseRace));
         // plain clothes of its own; the owner's inventory is never copied
         c.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
@@ -140,6 +141,7 @@ public final class AvatarPathService {
         i.out = true;
         AvatarGrowth.share(p, c, i);
         AvatarGrowth.birthTrait(p, c, o, i);
+        dress(c, i);
         applyOrder(c, i.order);
         o.avatars.put(i.id, i);
         o.selected = i.id;
@@ -209,9 +211,22 @@ public final class AvatarPathService {
         }
         AvatarGrowth.share(p, c, i);
         applyOrder(c, i.order);
+        dress(c, i);
         snapshot(c, i);
         AvatarRoster.get(p.server).setDirty();
         return true;
+    }
+
+    static AvatarPathNet.Look look(CloneEntity c, AvatarRoster.Individual i) {
+        return new AvatarPathNet.Look(c.getId(), AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes);
+    }
+
+    /** Gives the body its height and tells whoever can see it how to draw it. */
+    public static void dress(CloneEntity c, AvatarRoster.Individual i) {
+        c.setHeight(i.size / 100f);
+        c.setWidth(i.size / 100f);
+        c.refreshDimensions();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(c, look(c, i));
     }
 
     /** The loaded body of a record, or null (stored, or in an unloaded chunk). One index look up per level. */

@@ -101,3 +101,15 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 
 **NEW:** server test `avatarpath.powers` (Legion and back, Two Faces numbers, Power Lending, Mind Fortress, Barrage, Body Swap's avatar side); Evolve offers the choice when a race leads to more than one; God power icons on the Powers buttons (from the pack's painter).
 **CAVEATS:** the test player cannot be teleported, so your own side of Body Swap is not tested; branch choice and the screen are not played.
+
+## Painted bodies and looks (owner approved the first six on the preview, 2026-12-23)
+
+**NEW:** elf, orc, ogre, beastfolk, daemon and lizardman avatars wear their own painted body and head pieces; Mind Web > Look sets hair (8), eyes (6) and height (85-115 %) after Customize. The birth leather clothes are not drawn on them; other armour is. Server test `avatarpath.look`, unit test `AvatarLooksTest`.
+**KEPT:** `avatarPaintedBodies=false` gives every avatar your own skin as before. The nine other races keep your skin until their bodies are approved.
+**COST:** one small packet per avatar when a player starts seeing it; textures built once per race and colour choice.
+**CAVEATS:** head pieces were built by script, not Blockbench. Sitting and crouching poses of a painted avatar were not looked at.
+
+### Group 2 (owner approved the preview, 2026-12-23)
+**NEW:** painted human, goblin, merfolk, harpy, slime and dwarf bodies. New goblins start at 85 % height, new dwarves at 92 %.
+**CHANGED:** human avatars (the default) now wear the painted human instead of your skin; `avatarPaintedBodies=false` restores your skin for all.
+**CAVEATS:** harpies have feathers but no wings. Giant, wight and vampire still wear your skin.

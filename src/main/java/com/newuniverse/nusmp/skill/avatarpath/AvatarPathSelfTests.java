@@ -34,6 +34,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.possess", AvatarPathSelfTests::possess);
         SelfTests.register("avatarpath.god", AvatarPathSelfTests::god);
         SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
+        SelfTests.register("avatarpath.look", AvatarPathSelfTests::look);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -236,6 +237,20 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
         }
+    }
+
+    private static Result look(MinecraftServer s) {
+        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        AvatarRoster.Individual i = new AvatarRoster.Individual();
+        i.family = AvatarRules.Family.ELF.name();
+        i.hair = 2;
+        i.size = 115;
+        AvatarPathService.dress(c, i);
+        if (Math.abs(c.getHeight() - 1.15f) > 0.001) return Result.fail("height " + c.getHeight());
+        if (!"ELF".equals(AvatarPathService.look(c, i).family())) return Result.fail("an elf is not painted");
+        i.family = AvatarRules.Family.GIANT.name();
+        if (!AvatarPathService.look(c, i).family().isEmpty()) return Result.fail("a race with no painted body must keep your skin");
+        return Result.ok("height set, painted races only");
     }
 
     private static Result order(MinecraftServer s) {

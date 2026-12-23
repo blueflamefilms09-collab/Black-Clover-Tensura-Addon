@@ -22893,7 +22893,7 @@
   "anime_multiverse.skill.msg.avatarpath.no_evolution": "%s has no further evolution.",
   "anime_multiverse.skill.msg.avatarpath.not_ready": "%s is not ready to evolve.",
   "anime_multiverse.skill.msg.avatarpath.evolved": "%s evolved.",
-  "anime_multiverse.skill.msg.avatarpath.need_customize": "Other races need the Customize step.",
+  "anime_multiverse.skill.msg.avatarpath.need_customize": "Unlock Customize first.",
   "anime_multiverse.skill.msg.avatarpath.need_ep": "That race needs %s existence points.",
   "anime_multiverse.skill.msg.avatarpath.need_medium": "Hold %s of its medium in your off hand (see the Mind Web).",
   "anime_multiverse.skill.msg.avatarpath.need_step": "That needs a ladder step you have not bought.",
