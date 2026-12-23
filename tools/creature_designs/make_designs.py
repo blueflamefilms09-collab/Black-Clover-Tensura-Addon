@@ -95,7 +95,7 @@ person("armor_c", P("f9ebd3", "f6c332", "1e2a41", "30ebff", metal="f9ebd3"), arm
 person("gaisei", P("f3ebe5", "f3b224", "1e2c53", "30ebff", metal="f3b224"), armour=True, hair="none", face="none", wings=24, horns="back", skirt=8)
 person("bron", P("5b4533", "d2ac64", "33261c", "12efff", metal="9c5a32"), armour=True, hair="none", face="none")
 person("steely", P("7c8ba9", "9ba5bb", "1c2233", "12efff", metal="7c8ba9"), armour=True, hair="none", face="none")
-person("hagun", P("2d2543", "d3a33d", "1a1428", "ff4adc", skin="eadcc6", metal="443c62"), armour=True, face="calm", hair="short", horns="curved", skirt=5)
+person("hagun", P("2d2543", "d3a33d", "1a1428", "ff4adc", skin="eadcc6", metal="443c62"), armour=True, face="calm", hair="short", horns="curved", skirt=8)
 person("haori", P("261e3c", "e1bb55", "140f22", "ff4adc", skin="eee4e5", hair="eee4e5", cape="3b3155"), face="grin", hair="short", cape=True, skirt=9, horns="curved")
 person("maria", P("4c2542", "cc9ad6", "2a1226", "78ffcf", skin="f9ece2", hair="cc9ad6"), outfit="doll")
 person("matsuhime", P("95263d", "e2ba4d", "39263e", "78ffcf", skin="fcf1e3", hair="39263e", white="ab8eca"), outfit="kimono")
