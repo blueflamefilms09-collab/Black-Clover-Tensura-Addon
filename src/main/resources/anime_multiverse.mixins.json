@@ -9,7 +9,8 @@
     "LevelChunkGuardMixin",
     "ResourceLocationMixin",
     "HumanRaceEvolutionMixin",
-    "HeroWeaponEnchantableMixin"
+    "HeroWeaponEnchantableMixin",
+    "ChunkMapEmptyMixin"
   ],
   "client": [
     "client.ComingSoonTextMixin",
