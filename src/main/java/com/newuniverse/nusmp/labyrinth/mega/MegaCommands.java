@@ -36,6 +36,7 @@ public final class MegaCommands {
         mega.then(com.newuniverse.nusmp.labyrinth.mega.puzzle.PuzzleRegistry.command());         // puzzle: the puzzle rooms (list, info, apply, status, plan, clear, reset, verify)
         mega.then(com.newuniverse.nusmp.labyrinth.mega.lockdown.LockdownRegistry.command());   // lockdown: room lockdown and the ambush (status, rules, release, forget, ambush)
         mega.then(com.newuniverse.nusmp.labyrinth.mega.weekly.WeeklyCommand.command());       // weekly: this week's dungeon twists
+        mega.then(EmptyChunks.command());                                                   // prune: report / compact the empty chunks on disk
         mega.then(SelfTestCommand.command());                                               // selftest: the in-game self-tests the CI smoke test reads
         return mega;
     }

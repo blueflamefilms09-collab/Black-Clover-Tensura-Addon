@@ -1,6 +1,23 @@
 # Dungeon storage and lag: findings and priced options
 
-Branch `claude/lane-dungeon-storage`. **Nothing was built, changed or deleted.** Pick an option (bottom) and it gets built.
+Branch `claude/lane-dungeon-storage`. **Options A and B are built (owner's pick).** The findings below are from before the change.
+
+## What was built
+
+- **A.** Empty chunks in `mega_dungeon` are no longer saved, and are removed from disk when they become empty. A chunk is kept if it has any block, block entity, tick, structure, drained Tensura magicules or any data the code does not know. Setting `mega.skipEmptyChunks` in `world/serverconfig/nusmp/nusmp-labyrinth-mega-server.toml` (default true; false = the old behaviour).
+- **B.** `/multiverse mega prune` (permission 2) reports what can be freed and changes nothing. `/multiverse mega prune confirm` compacts the region files at the next server start; `prune cancel` takes it back. Each file is written beside the old one and then swapped in; an unreadable file is left alone. **Back up the world first.**
+- Code: `labyrinth/mega/EmptyChunks.java`, `mixin/ChunkMapEmptyMixin.java`. Tests: `EmptyChunksTest`, self-test `prune.empty_chunk`.
+
+**Measured** (same local smoke run as below):
+
+| | Before | After |
+|---|---|---|
+| A: new world, `mega_dungeon` | 162 MB | 9.2 MB |
+| B: the old test world, region files | 166.6 MB | 6.9 MB (38,842 of 40,339 chunks removed, about 1 s) |
+
+**Cost:** A checks one chunk tag per chunk save in the dungeon only, on the server thread, no packets. B's report runs on a background thread (one at a time) and holds one region file in memory; the compaction runs once, before the world opens.
+
+**Not checked:** no real client or players; the `prune` commands were not typed in a running game (the compaction was triggered by writing its marker file, the report logic is unit tested); whether a mod on your server needs the empty chunks. No advancements (a fix, no new content). Version and CHANGELOG not edited.
 
 ## Short answer
 
@@ -67,8 +84,6 @@ The cap is `party.maxParties` 64 (up to 256) and `mega.maxSectors` 1000 floors *
 
 **Recommendation:** A + B. Same floors, same gameplay, about a tenth of the disk. If the disk is nearly full today, back up and do C (`DELETE`) first.
 
-Not checked yet for A: that Minecraft 1.21.1 clears the disk entry through the normal save path as expected, and whether another installed mod needs those empty chunks.
-
 ## Job 3: lighter on computers
 
 **Storage format.** Smaller structure templates or stronger compression would not help much: real floor blocks are under 10 % of the floor data, and a nearly empty chunk still takes a whole 4 KB block on disk. Not saving it (A) is the format change that counts.
@@ -90,4 +105,5 @@ Not looked at: mob spawn caps, entity counts with players, client drawing cost (
 - **In this cloud session:** only the headless server and the repo's own Python generators (`tools/labyrinth/`) run. There is no game screen for hand building.
 
 ## Testing commands
-None added, since nothing was built. A and B would ship with a server setting and `/multiverse mega prune` (rules 21, 23).
+
+`/multiverse mega prune`, `prune confirm`, `prune cancel`; `/multiverse mega selftest` includes `prune.empty_chunk`.
