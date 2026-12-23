@@ -45,10 +45,39 @@ public final class AvatarPathNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** A button of the Mind Web: what, which avatar (by birth order in the list) and a word. */
+    public record Act(String action, int number, String word) implements CustomPacketPayload {
+        public static final Type<Act> TYPE = new Type<>(id("avatar_act"));
+        public static final StreamCodec<FriendlyByteBuf, Act> STREAM_CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeUtf(p.action(), 16);
+            buf.writeVarInt(p.number());
+            buf.writeUtf(p.word(), 32);
+        }, buf -> new Act(buf.readUtf(16), buf.readVarInt(), buf.readUtf(32)));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** What the Mind Web shows, sent to its one player when something changes. */
+    public record Web(net.minecraft.nbt.CompoundTag state, boolean open) implements CustomPacketPayload {
+        public static final Type<Web> TYPE = new Type<>(id("avatar_web"));
+        public static final StreamCodec<FriendlyByteBuf, Web> STREAM_CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeNbt(p.state());
+            buf.writeBoolean(p.open());
+        }, buf -> new Web(buf.readNbt(), buf.readBoolean()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** Set by the client. */
+    public static java.util.function.BiConsumer<net.minecraft.nbt.CompoundTag, Boolean> clientWeb;
+
     static void register(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("1").optional();
         r.playToServer(Input.TYPE, Input.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarFocus.input(p, payload); }));
-        r.playToServer(Return.TYPE, Return.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarFocus.end(p.server, p.getUUID(), null); }));
+        r.playToServer(Return.TYPE, Return.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) {
+            AvatarFocus.end(p.server, p.getUUID(), null);
+            AvatarPossession.end(p, false);
+        } }));
+        r.playToServer(Act.TYPE, Act.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.run(p, payload.action(), payload.number(), payload.word()); }));
+        r.playToClient(Web.TYPE, Web.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientWeb != null) clientWeb.accept(payload.state(), payload.open()); }));
         r.playToClient(Focus.TYPE, Focus.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { IntConsumer c = clientFocus; if (c != null) c.accept(payload.entity()); }));
     }
 }

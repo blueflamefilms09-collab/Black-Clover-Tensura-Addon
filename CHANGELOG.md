@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.15.0: Creator of Avatars, the whole skill, and God of Avatars (from the Avatars lane)
+
+- **NEW:** the rest of **Creator of Avatars** (slices 3 to 8): shared skills, Mind Hub, Personas, Karma and the nine-step ladder, 15 race families, 30 s pending death with vessel change, the **Mind Web screen**, **Possess / Return** (your body waits as a still clone), naming from the screen, per-avatar skill picks. And **God of Avatars** (Ultimate, id `god_of_avatars`, reached by itself when Creator is mastered, the ladder is bought, max magicule is 2,000,000 and one avatar evolved twice): 12 places, Legion, Barrage, Body Swap, Power Lending, Two Faces, Mind Fortress, a live map, evolution branch choice, God power icons; Convergence is behind the setting `avatarNovel` (off). Advancement for God of Avatars.
+- **ADMIN:** `/avatarpath admin grant|list|age|clear|karma|unlock|evolve|ready|god <player>`; players `/avatarpath web|list|name|focus|order|return|do`. Settings in `nusmp-avatars-server.toml` (avatarLadder, avatarLossDays, avatarProjectSeconds, avatarCloudSlots, avatarPower, avatarPersonaChat, avatarSharedSkills, avatarTraits, avatarNovel ...).
+- **REPLACED:** skill mode "Focus" is now "Possess" (watching from afar is the screen's Watch button). Inside the skill: instant destruction on death is now the 30 s pending death.
+- **KEPT:** the old Avatar companion system and every id.
+- **TESTS:** `AvatarRulesTest`, `AvatarRecordsTest`; self-tests `avatarpath.skill|store|body|order|growth|cloud|possess|god|powers` (9 of 9 green in the lane's smoke run).
+- **COST (worst case):** at most 3 bodies awake per maker (setting); per body a save every 5 s and one strike every 8 s; once a second a look at each online player's records; screen: one packet to one player per click (limited to one per 4 ticks), the open map one packet every 2 s to that player; Legion / Convergence move at most 12 bodies per press; no chunk loading, no new entity types.
+- **NOT DONE / caveats:** **nothing was played by a person**; the Mind Web screen was never seen in a game; your own side of Body Swap is untested; Projection lends stats and traits only (no look or gear); possession does not change race or skin; Customize = race family only; most God powers have only the lane's stand-in server tests. Details: `docs/owner/handoff/avatars.md`.
+
 ## 7.14.2: Fix the build of 7.14.0 / 7.14.1 (Krena event key)
 
 - **FIXED:** the two Krena advancements use the event key `party.krena.move`, which the advancement contract test did not know. Added it to the contract (test and `docs/quests.md`). Use 7.14.2: it holds all of 7.14.0 / 7.14.1 (Summoner Grimoire fix, Krena's kit, smoke list order).

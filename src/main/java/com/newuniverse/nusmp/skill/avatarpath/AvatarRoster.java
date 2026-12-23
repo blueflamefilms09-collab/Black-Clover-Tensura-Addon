@@ -31,6 +31,21 @@ public final class AvatarRoster extends SavedData {
         public AvatarRecords.Order order = AvatarRecords.Order.FOLLOW;
         /** Clock time in ms when a destroyed avatar's place opens; 0 = alive. */
         public long lostUntil;
+        /** Race family name, evolutions done, persona, and the time a killed avatar stops waiting (0 = not waiting). */
+        public String family = "HUMAN";
+        public int evolutions;
+        public AvatarRecords.Persona persona = AvatarRecords.Persona.CALM;
+        public long pendingUntil;
+        /** Its maker is inside it right now. */
+        public boolean possessed;
+        /** The skills picked for it, when {@link #chosen}; otherwise the server's default list. */
+        public boolean chosen;
+        public final List<String> skills = new ArrayList<>();
+        /** Traits still to choose from (kept, so leaving cannot reroll) and the traits it has. */
+        public final List<String> offer = new ArrayList<>(), traits = new ArrayList<>();
+        /** Karma deeds done, by thing, for the smaller repeat points. */
+        public final java.util.Map<String, Integer> deeds = new java.util.HashMap<>();
+        public String lastBiome = "", lastDimension = "";
         public CompoundTag body = new CompoundTag();
         public String dimension = "";
         public long pos;
@@ -40,7 +55,17 @@ public final class AvatarRoster extends SavedData {
 
     public static final class Owner {
         public int nextBirth = 1;
+        /** The maker holds God of Avatars. Kept here so the numbers are right while they are offline. */
+        public boolean god;
+        /** The avatars whose strength the real body wears now (two at most). */
+        public final List<String> projectedFrom = new ArrayList<>();
         public UUID selected;
+        public long karma, hourStart, hourEarned, projectReadyAt, projectUntil;
+        public double projectHealth = 1;
+        public final java.util.EnumSet<AvatarRules.Unlock> bought = java.util.EnumSet.noneOf(AvatarRules.Unlock.class);
+        /** Skills lent to the real body by Projection, taken back when it ends. */
+        public final List<String> projected = new ArrayList<>();
+        public final net.minecraft.world.SimpleContainer cloud = new net.minecraft.world.SimpleContainer(27);
         public final Map<UUID, Individual> avatars = new LinkedHashMap<>();
     }
 
@@ -56,6 +81,9 @@ public final class AvatarRoster extends SavedData {
         if (o.avatars.values().removeIf(i -> i.lost() && i.lostUntil <= now)) setDirty();
         return o;
     }
+
+    /** True when this player has a record at all (asking never creates one). */
+    public boolean knows(UUID id) { return owners.containsKey(id); }
 
     public Individual find(UUID owner, UUID avatar) {
         Owner o = owners.get(owner);
@@ -73,6 +101,8 @@ public final class AvatarRoster extends SavedData {
             CompoundTag t = new CompoundTag();
             t.putUUID("owner", uuid);
             t.putInt("nextBirth", o.nextBirth);
+            t.putBoolean("god", o.god);
+            t.put("projectedFrom", strings(o.projectedFrom));
             if (o.selected != null) t.putUUID("selected", o.selected);
             ListTag avatars = new ListTag();
             for (Individual i : o.avatars.values()) {
@@ -88,9 +118,32 @@ public final class AvatarRoster extends SavedData {
                 a.put("body", i.body);
                 a.putString("dimension", i.dimension);
                 a.putLong("pos", i.pos);
+                a.putString("family", i.family);
+                a.putInt("evolutions", i.evolutions);
+                a.putString("persona", i.persona.name());
+                a.putLong("pendingUntil", i.pendingUntil);
+                a.putBoolean("possessed", i.possessed);
+                a.putBoolean("chosen", i.chosen);
+                a.put("skills", strings(i.skills));
+                a.put("offer", strings(i.offer));
+                a.put("traits", strings(i.traits));
+                CompoundTag deeds = new CompoundTag();
+                i.deeds.forEach(deeds::putInt);
+                a.put("deeds", deeds);
+                a.putString("lastBiome", i.lastBiome);
+                a.putString("lastDimension", i.lastDimension);
                 avatars.add(a);
             }
             t.put("avatars", avatars);
+            t.putLong("karma", o.karma);
+            t.putLong("hourStart", o.hourStart);
+            t.putLong("hourEarned", o.hourEarned);
+            t.putLong("projectReadyAt", o.projectReadyAt);
+            t.putLong("projectUntil", o.projectUntil);
+            t.putDouble("projectHealth", o.projectHealth);
+            t.put("bought", strings(o.bought.stream().map(Enum::name).toList()));
+            t.put("projected", strings(o.projected));
+            t.put("cloud", net.minecraft.world.ContainerHelper.saveAllItems(new CompoundTag(), o.cloud.getItems(), registries));
             list.add(t);
         });
         tag.put("owners", list);
@@ -104,6 +157,18 @@ public final class AvatarRoster extends SavedData {
             Owner o = new Owner();
             o.nextBirth = Math.max(1, t.getInt("nextBirth"));
             if (t.hasUUID("selected")) o.selected = t.getUUID("selected");
+            o.god = t.getBoolean("god");
+            o.projectedFrom.addAll(strings(t, "projectedFrom"));
+            o.karma = t.getLong("karma");
+            o.hourStart = t.getLong("hourStart");
+            o.hourEarned = t.getLong("hourEarned");
+            o.projectReadyAt = t.getLong("projectReadyAt");
+            o.projectUntil = t.getLong("projectUntil");
+            o.projectHealth = t.getDouble("projectHealth");
+            for (String s : strings(t, "bought"))
+                for (AvatarRules.Unlock u : AvatarRules.Unlock.values()) if (u.name().equals(s)) o.bought.add(u);
+            o.projected.addAll(strings(t, "projected"));
+            net.minecraft.world.ContainerHelper.loadAllItems(t.getCompound("cloud"), o.cloud.getItems(), registries);
             for (Tag rawAvatar : t.getList("avatars", Tag.TAG_COMPOUND)) {
                 CompoundTag a = (CompoundTag) rawAvatar;
                 Individual i = new Individual();
@@ -118,11 +183,37 @@ public final class AvatarRoster extends SavedData {
                 i.body = a.getCompound("body");
                 i.dimension = a.getString("dimension");
                 i.pos = a.getLong("pos");
+                if (a.contains("family")) i.family = a.getString("family");
+                i.evolutions = a.getInt("evolutions");
+                i.persona = AvatarRecords.Persona.of(a.getString("persona"));
+                i.pendingUntil = a.getLong("pendingUntil");
+                i.possessed = a.getBoolean("possessed");
+                i.chosen = a.getBoolean("chosen");
+                i.skills.addAll(strings(a, "skills"));
+                i.offer.addAll(strings(a, "offer"));
+                i.traits.addAll(strings(a, "traits"));
+                CompoundTag deeds = a.getCompound("deeds");
+                for (String k : deeds.getAllKeys()) i.deeds.put(k, deeds.getInt(k));
+                i.lastBiome = a.getString("lastBiome");
+                i.lastDimension = a.getString("lastDimension");
                 o.avatars.put(i.id, i);
             }
             r.owners.put(t.getUUID("owner"), o);
         }
         return r;
+    }
+
+    private static ListTag strings(java.util.Collection<String> values) {
+        ListTag l = new ListTag();
+        values.forEach(v -> l.add(net.minecraft.nbt.StringTag.valueOf(v)));
+        return l;
+    }
+
+    private static List<String> strings(CompoundTag t, String key) {
+        ListTag l = t.getList(key, Tag.TAG_STRING);
+        List<String> out = new ArrayList<>();
+        for (int n = 0; n < l.size(); n++) out.add(l.getString(n));
+        return out;
     }
 
     /** The owner's records in birth order. */

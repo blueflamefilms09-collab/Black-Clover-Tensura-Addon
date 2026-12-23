@@ -356,4 +356,7 @@ public final class NUSkills {
     public static final DeferredHolder<ManasSkill, ClientUnderContractSkill> CLIENT_UNDER_CONTRACT = SKILLS.register("client_under_contract", ClientUnderContractSkill::new);
     // ---- Creator of Avatars (docs/owner/handoff/avatars_path, skill/avatarpath). Registered last ----
     public static final DeferredHolder<ManasSkill, CreatorOfAvatarsSkill> CREATOR_OF_AVATARS = SKILLS.register("creator_of_avatars", CreatorOfAvatarsSkill::new);
+
+    // ---- God of Avatars, the evolution of Creator of Avatars. Registered last ----
+    public static final DeferredHolder<ManasSkill, GodOfAvatarsSkill> GOD_OF_AVATARS = SKILLS.register("god_of_avatars", GodOfAvatarsSkill::new);
 }

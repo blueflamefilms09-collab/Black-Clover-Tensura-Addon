@@ -52,7 +52,20 @@ public final class AvatarPathService {
     }
 
     static AvatarRoster.Owner owner(ServerPlayer p) {
-        return AvatarRoster.get(p.server).owner(p.getUUID(), System.currentTimeMillis());
+        AvatarRoster.Owner o = AvatarRoster.get(p.server).owner(p.getUUID(), System.currentTimeMillis());
+        boolean god = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName()).isPresent();
+        if (god != o.god) {
+            o.god = god;
+            AvatarRoster.get(p.server).setDirty();
+        }
+        return o;
+    }
+
+    /** The avatar skill this entity holds: the God's, else the Creator's. */
+    public static java.util.Optional<ManasSkillInstance> held(LivingEntity e) {
+        var skills = SkillAPI.getSkillsFrom(e);
+        var god = skills.getSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
+        return god.isPresent() ? god : skills.getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
     }
 
     private static double mastery(ManasSkillInstance instance) {
@@ -62,6 +75,19 @@ public final class AvatarPathService {
     /** How many avatars this player may own right now. */
     public static int places(ManasSkillInstance instance) {
         return AvatarRecords.places(mastery(instance), AvatarPathConfig.maxSlots(), AvatarPathConfig.fastTest());
+    }
+
+    public static int places(ManasSkillInstance instance, AvatarRoster.Owner o) {
+        return AvatarRecords.places(o.bought, mastery(instance), o.god, AvatarPathConfig.maxSlots(), AvatarPathConfig.fastTest());
+    }
+
+    /** Health and attack of a body at a stage: a share of its maker's. */
+    static void body(CloneEntity c, ServerPlayer p, int stage) {
+        double share = AvatarRules.bodyShare(stage);
+        share(c, p, Attributes.MAX_HEALTH, share);
+        share(c, p, Attributes.ATTACK_DAMAGE, share);
+        c.setHealth(c.getMaxHealth());
+        c.getPersistentData().getCompound(TAG).putInt("stage", stage);
     }
 
     // ------------------------------------------------------------------ make
@@ -86,6 +112,10 @@ public final class AvatarPathService {
 
     /** Makes the body and its record. The magicule price is already paid; it becomes the avatar's own. */
     public static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule) {
+        return make(p, instance, at, magicule, AvatarRules.Family.HUMAN);
+    }
+
+    static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family) {
         AvatarRoster roster = AvatarRoster.get(p.server);
         AvatarRoster.Owner o = owner(p);
         AvatarRoster.Individual i = new AvatarRoster.Individual();
@@ -94,11 +124,8 @@ public final class AvatarPathService {
         i.name = AvatarRecords.cleanName(p.getGameProfile().getName() + " " + i.birth);
         CloneEntity c = BodyDoubleSkill.summonClone(instance, p, p.level(), magicule, magicule, CloneEntity.CopySkill.NONE, at);
         c.removeAllEffects();
-        RaceAPI.getRaceFrom(c).setRace(ResourceLocation.fromNamespaceAndPath("tensura", "human"), false);   // other races arrive with Customize (slice 4)
-        double share = AvatarRules.bodyShare(1);
-        share(c, p, Attributes.MAX_HEALTH, share);
-        share(c, p, Attributes.ATTACK_DAMAGE, share);
-        c.setHealth(c.getMaxHealth());
+        i.family = family.name();
+        AvatarGrowth.race(c, ResourceLocation.parse(family.baseRace));
         // plain clothes of its own; the owner's inventory is never copied
         c.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
         c.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.LEATHER_LEGGINGS));
@@ -108,13 +135,17 @@ public final class AvatarPathService {
         existence.markDirty();
         c.setCustomName(Component.literal(i.name));
         stamp(c, p.getUUID(), i);
+        body(c, p, 1);
+        c.getPersistentData().getCompound(TAG).putDouble("mastery", mastery(instance));
         i.out = true;
+        AvatarGrowth.share(p, c, i);
+        AvatarGrowth.birthTrait(p, c, o, i);
         applyOrder(c, i.order);
         o.avatars.put(i.id, i);
         o.selected = i.id;
         snapshot(c, i);
         roster.setDirty();
-        if (awake(o) > AvatarPathConfig.awake()) dismiss(p.server, p.getUUID(), i);   // born, and waiting its turn
+        if (awake(o) > AvatarPathConfig.awake(o.god)) dismiss(p.server, p.getUUID(), i);   // born, and waiting its turn
         return i;
     }
 
@@ -154,7 +185,12 @@ public final class AvatarPathService {
     // ------------------------------------------------------------------ deploy / dismiss
     /** The same avatar back beside its owner, with its wounds and gear. */
     public static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, Vec3 at) {
-        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), p.level());
+        return deploy(p, instance, i, p.serverLevel(), at);
+    }
+
+    static boolean deploy(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i, ServerLevel level, Vec3 at) {
+        if (i.possessed) return false;
+        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), level);
         c.load(i.body.copy());
         c.setUUID(UUID.randomUUID());
         c.moveTo(at.x, at.y, at.z, p.getYRot(), 0);
@@ -164,10 +200,14 @@ public final class AvatarPathService {
         i.generation++;
         i.out = true;
         stamp(c, p.getUUID(), i);
-        if (!p.level().addFreshEntity(c)) {
+        CompoundTag t = c.getPersistentData().getCompound(TAG);
+        t.putInt("stage", AvatarRules.stage(i.evolutions));
+        t.putDouble("mastery", mastery(instance));
+        if (!level.addFreshEntity(c)) {
             i.out = false;
             return false;
         }
+        AvatarGrowth.share(p, c, i);
         applyOrder(c, i.order);
         snapshot(c, i);
         AvatarRoster.get(p.server).setDirty();
@@ -193,12 +233,68 @@ public final class AvatarPathService {
         CloneEntity c = body(server, owner, i);
         if (c != null) {
             AvatarFocus.leaving(server, c);
+            if (!AvatarRoster.get(server).owner(owner, System.currentTimeMillis()).bought.contains(AvatarRules.Unlock.CARRY)) leaveBelongings(c);
             snapshot(c, i);
         }
         i.out = false;
         i.generation++;
         AvatarRoster.get(server).setDirty();
         if (c != null) c.discard();
+    }
+
+    /** Before the Carry step only the plain clothes go along: everything else stays where the body stood. */
+    private static void leaveBelongings(CloneEntity c) {
+        for (EquipmentSlot slot : c.getAvailableSlots()) {
+            ItemStack s = c.getItemBySlot(slot);
+            if (s.isEmpty() || s.is(Items.LEATHER_CHESTPLATE) || s.is(Items.LEATHER_LEGGINGS) || s.is(Items.LEATHER_BOOTS)) continue;
+            c.spawnAtLocation(s.copy());
+            c.setItemSlot(slot, ItemStack.EMPTY);
+        }
+    }
+
+    /** The 30 s are over: the avatar is gone, its gear drops once (where it fell if that is loaded, else beside its maker) and the place closes for a while. */
+    static void destroy(ServerPlayer p, AvatarRoster.Individual i) {
+        ServerLevel level = p.serverLevel();
+        BlockPos at = p.blockPosition();
+        ServerLevel fell = p.server.getLevel(net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.DIMENSION, ResourceLocation.parse(i.dimension)));
+        if (fell != null && fell.isLoaded(BlockPos.of(i.pos))) {
+            level = fell;
+            at = BlockPos.of(i.pos);
+        }
+        if (!i.body.isEmpty()) {
+            CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), level);
+            c.load(i.body.copy());
+            for (EquipmentSlot slot : c.getAvailableSlots()) {
+                ItemStack s = c.getItemBySlot(slot);
+                if (!s.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, s.copy());
+            }
+        }
+        i.pendingUntil = 0;
+        i.body = new CompoundTag();
+        i.lostUntil = System.currentTimeMillis() + AvatarPathConfig.lossMillis(owner(p).god);
+        AvatarRoster.get(p.server).setDirty();
+        say(p, "destroyed", "%s was destroyed. Its place opens again later.", i.name);
+    }
+
+    /** A killed avatar's remains become a vessel: the same one returns as a Wight. Uses one item of the vessel tag from the off hand. */
+    static void vessel(ServerPlayer p, AvatarRoster.Individual i) {
+        ItemStack held = p.getOffhandItem();
+        var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "avatar_vessel"));
+        if (i.pendingUntil <= 0 || i.body.isEmpty()) return;
+        if (!held.is(tag)) { say(p, "need_vessel", "Hold a vessel item in your off hand."); return; }
+        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), p.level());
+        c.load(i.body.copy());
+        c.moveTo(p.position());
+        AvatarGrowth.race(c, ResourceLocation.parse(AvatarRules.Family.WIGHT.baseRace));
+        c.setHealth(c.getMaxHealth() / 2);
+        i.family = AvatarRules.Family.WIGHT.name();
+        i.evolutions = 0;
+        syncGear(c);
+        i.body = c.saveWithoutId(new CompoundTag());
+        i.pendingUntil = 0;
+        if (!p.hasInfiniteMaterials()) held.shrink(1);
+        AvatarRoster.get(p.server).setDirty();
+        say(p, "vessel", "%s returns in a new vessel.", i.name);
     }
 
     /** How many of this owner's avatars are out in the world (loaded or not). */
@@ -224,17 +320,35 @@ public final class AvatarPathService {
         }
     }
 
+    /** Renames an avatar, out or stored. False when the name is empty after cleaning. */
+    static boolean rename(ServerPlayer p, AvatarRoster.Individual i, String raw) {
+        String name = AvatarRecords.cleanName(raw);
+        if (name == null) return false;
+        var body = body(p.server, p.getUUID(), i);
+        i.name = name;
+        if (body != null) body.setCustomName(Component.literal(name));
+        else if (!i.body.isEmpty()) i.body.putString("CustomName", Component.Serializer.toJson(Component.literal(name), p.registryAccess()));
+        AvatarRoster.get(p.server).setDirty();
+        return true;
+    }
+
     /** Gives the order and applies it to the body if it is loaded (not while its owner steers it: it applies when they return). */
     public static void order(MinecraftServer server, UUID owner, AvatarRoster.Individual i, AvatarRecords.Order order) {
         i.order = order;
         CloneEntity c = body(server, owner, i);
-        if (c != null && !c.isStatic()) applyOrder(c, order);
+        if (c != null && !c.isStatic()) {
+            applyOrder(c, order);
+            if (i.persona == AvatarRecords.Persona.FIERCE && order != AvatarRecords.Order.RETREAT) SubordinateHelper.setAggressive(c);
+        }
         AvatarRoster.get(server).setDirty();
     }
 
     /** Removes every record and loaded body of an owner (admin). */
     public static int clear(MinecraftServer server, UUID owner) {
         AvatarRoster roster = AvatarRoster.get(server);
+        ServerPlayer in = server.getPlayerList().getPlayer(owner);
+        if (in != null) AvatarPossession.end(in, false);
+        AvatarGod.forget(server, owner);
         int n = 0;
         for (AvatarRoster.Individual i : AvatarRoster.list(roster.owner(owner, System.currentTimeMillis()))) {
             if (i.out) dismiss(server, owner, i);
@@ -245,6 +359,8 @@ public final class AvatarPathService {
     }
 
     public static String state(AvatarRoster.Individual i, long now) {
+        if (i.possessed) return "possessed";
+        if (i.pendingUntil > 0) return "dying, " + Math.max(1, (i.pendingUntil - now) / 1000) + " s";
         if (i.lost()) {
             long s = Math.max(1, (i.lostUntil - now) / 1000);
             return s >= 86_400 ? String.format(Locale.ROOT, "lost, %.1f days", s / 86_400.0) : "lost, " + s + " s";
@@ -262,11 +378,12 @@ public final class AvatarPathService {
     }
 
     public static boolean eligible(ServerPlayer p) {
+        if (SkillAPI.getSkillsFrom(p).getSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName()).isPresent()) return false;   // never both
         var bodyDouble = SkillAPI.getSkillsFrom(p).getSkill(ResourceLocation.fromNamespaceAndPath("tensura", "body_double"));
         return AvatarRules.canGetUnique(bodyDouble.isPresent() && bodyDouble.get().isMastered(p), EnergyHelper.getMaxEP(p));
     }
 
     static boolean has(LivingEntity e) {
-        return SkillAPI.getSkillsFrom(e).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName()).isPresent();
+        return held(e).isPresent();
     }
 }

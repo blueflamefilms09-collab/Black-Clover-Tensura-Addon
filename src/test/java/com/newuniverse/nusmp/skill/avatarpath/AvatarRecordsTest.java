@@ -29,4 +29,16 @@ class AvatarRecordsTest {
         assertFalse(AvatarRecords.bodyIsCurrent(true, 4, 3));   // an old body left in an unloaded chunk
         assertFalse(AvatarRecords.bodyIsCurrent(false, 3, 3));  // dismissed
     }
+
+    @Test
+    void ladderPlacesPersonaAndEvolution() {
+        var bought = java.util.EnumSet.allOf(AvatarRules.Unlock.class);
+        assertEquals(7, AvatarRecords.places(bought, 0, 0, false));
+        assertEquals(9, AvatarRecords.places(bought, 1, 0, false));
+        assertTrue(AvatarRecords.Persona.of("calm").retreats(0.2));
+        assertFalse(AvatarRecords.Persona.of("proud").retreats(0.01));
+        assertTrue(AvatarRecords.evolutionMet(new double[]{1.5, 1}, new boolean[]{true, false}, 1.5));
+        assertFalse(AvatarRecords.evolutionMet(new double[]{1.4, 1}, new boolean[]{true, false}, 1.5));
+        assertFalse(AvatarRecords.evolutionMet(new double[]{2, 0}, new boolean[]{true, false}, 1.5));
+    }
 }
