@@ -1,0 +1,94 @@
+{
+ "id": "mousey",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#844129",
+  "accent": "#ab5c33",
+  "belly": "#f3d5a4",
+  "dark": "#4a2417",
+  "eye": "#ffcd19",
+  "glow": "#ffcd19",
+  "horn": "#f2e8d0",
+  "membrane": "#f3d5a4",
+  "shell": "#844129",
+  "leaf": "#4f9a35",
+  "pink": "#f18c8a"
+ },
+ "options": {
+  "height": 9,
+  "length": 11,
+  "girth": 9,
+  "leg": 3.4,
+  "head": 10,
+  "neck": 1,
+  "muzzle": 0.5,
+  "teeth": 0,
+  "ears": false,
+  "tail": 18,
+  "tail_girth": 1.4
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -7,
+    22,
+    -8
+   ],
+   "box": [
+    8,
+    9,
+    1.6
+   ],
+   "color": "main"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    7,
+    22,
+    -8
+   ],
+   "box": [
+    8,
+    9,
+    1.6
+   ],
+   "color": "main"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -7,
+    22,
+    -9
+   ],
+   "box": [
+    5,
+    6,
+    0.6
+   ],
+   "color": "pink"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    7,
+    22,
+    -9
+   ],
+   "box": [
+    5,
+    6,
+    0.6
+   ],
+   "color": "pink"
+  }
+ ],
+ "scale": 0.377
+}

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
 """Card portraits (128 x 128, transparent) for the grimoire book from the front view of the turnaround sheets: textures/gui/summoner/portrait/<id>.png. Run from the repo root."""
+# Superseded by build_parts.py (jointed models and rendered card pictures). Running this would overwrite them with the old voxel blobs.
+if __name__ == "__main__": raise SystemExit("use build_parts.py")
 import os
 from PIL import Image
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))

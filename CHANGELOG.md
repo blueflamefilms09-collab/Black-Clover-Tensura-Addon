@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.20.0: Avatars bodies + Look panel, and the 48 Summoner creatures rebuilt (two lanes merged)
+
+- **NEW (Avatars lane, to `96a8ac94` + previews):** painted bodies for human, goblin, merfolk, harpy, slime and dwarf avatars (earlier in this lane: elf, orc, ogre, beastfolk, daemon, lizardman); a Look panel (hair, eyes, height); the Mind Web icon-stripe fix and the God map zoom fix. Server/client setting `avatarPaintedBodies` (default on). **Changed:** human avatars no longer use your own skin unless `avatarPaintedBodies` is false; new goblins are 85 % and dwarves 92 % height. Giant, wight and vampire bodies are previews only, not painted yet.
+- **REPLACED (Summoner lane, `05b3a513`):** all 48 new creature models, textures, animations and card portraits, rebuilt with `creature_designer.py` (the tool the older followers used) in place of the dropped jointed version; iron-golem shapes for the 5 stone ones; plant summons 0.65 to 0.9 blocks. 7 move rows changed. The old versions are replaced as the owner asked in the lane (unverified by MAIN).
+- **NEW (Summoner lane):** ability fixes (magicule restore for Appo, Kinton, Tater, Peachy; Moley digs ores; Teddy armour pierce; Pion execute) and the follower "crazed to death" fix (followers no longer die with no attacker).
+- **KEPT:** everything else. `tools/blockbench/creatures` and `build_parts.py` stay in the repo from the dropped version (not removed: rule 2).
+- **COST:** per the lanes' docs; no new per-tick scans. Models are client assets (jar size about the same as 7.19.0).
+- **NOT DONE / caveats:** nothing here was seen in a game by MAIN. Humanoid summons are furthest from their card sheets (lane's words). The Avatars lane's painted-body switch changes how human avatars look for everyone on upgrade.
+
 ## 7.19.0: Step-by-step hints: find the Gateway, and a "next step" on every login
 
 - **NEW (owner: "step by step, with soft hints"):** `/multiverse path gateway` (anyone): tells you which way and about how far the nearest Overworld Gateway is ("about 450 blocks to the north-east", rounded to 50, never exact coordinates). This was the biggest hole: the Guide only said "find a Gateway". The "Find the Gateway" step on `/multiverse path` and page 3 of the Guide book now point at it.

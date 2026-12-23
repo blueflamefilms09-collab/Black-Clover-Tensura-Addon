@@ -20,3 +20,4 @@ javac.*.args
 
 # study copies of other mods: never ship
 npc_skin_guide/refs/
+tools/creature_designs/_out/

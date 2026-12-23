@@ -1,0 +1,30 @@
+{
+ "id": "poppo",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#646e8c",
+  "accent": "#b1b6ca",
+  "belly": "#eae7dd",
+  "dark": "#19464e",
+  "eye": "#ffde39",
+  "glow": "#ffde39",
+  "horn": "#dc6a5c",
+  "membrane": "#eae7dd",
+  "shell": "#646e8c",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 10,
+  "girth": 11,
+  "length": 15,
+  "neck": 2,
+  "head": 8,
+  "beak": 3,
+  "span": 15,
+  "feathers": 7,
+  "tail": 9
+ },
+ "extras": [],
+ "scale": 0.827
+}

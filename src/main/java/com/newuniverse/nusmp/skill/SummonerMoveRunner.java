@@ -72,7 +72,7 @@ public final class SummonerMoveRunner {
         boolean needsFoe = false;
         for (Step st : pr.special()) if (st.area() == Area.TARGET || st.area() == Area.TARGET_RADIUS || st.area() == Area.CONE || st.area() == Area.LINE || st.op() == Op.DASH || st.op() == Op.APPRAISE || st.op() == Op.TRACK || st.op() == Op.STING) needsFoe = true;
         if (needsFoe && (!target || f.distanceToSqr(t) > 24.0 * 24.0)) return;
-        if (!needsFoe && f.species() != SummonSpecies.ROOK && !(target || owner.tickCount - owner.getLastHurtByMobTimestamp() < 200)) return;   // team and owner moves are for a fight
+        if (!needsFoe && f.species() != SummonSpecies.ROOK && f.species() != SummonSpecies.MOLEY && !(target || owner.tickCount - owner.getLastHurtByMobTimestamp() < 200)) return;   // team and owner moves are for a fight
         if (SummonerMagic.tryMagic(f, owner, target ? t : null, false)) { data.putLong(SummonerSpecialRunner.K_CD, now + pr.cooldown()); return; }   // a real Tensura skill when the table has one
         if (run(f, owner, level, data, now, t, target, pr.special())) data.putLong(SummonerSpecialRunner.K_CD, now + (SummonerArts.inTerritory(owner, f) ? pr.cooldown() / 2 : pr.cooldown()));
     }
@@ -124,7 +124,10 @@ public final class SummonerMoveRunner {
         int n = 0;
         for (LivingEntity e : foes) {
             if (n++ >= Math.min(SummonerMoves.MAX_FOES, st.foes())) break;
+            AttributeInstance armour = st.eff() == Eff.PIERCE ? e.getAttribute(Attributes.ARMOR) : null;
+            if (armour != null) armour.addOrUpdateTransientModifier(new AttributeModifier(K_PIERCE, -0.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             if (st.mult() > 0) for (int i = 0; i < st.hits(); i++) { if (i > 0) e.invulnerableTime = 0; SummonerPower.special(f, owner, e, st.mult()); }
+            if (armour != null) armour.removeModifier(K_PIERCE);
             foe(e, st, f, owner, data);
         }
         if (st.area() == Area.CONE || st.area() == Area.SELF_RADIUS) SkillFx.ring(level, f.position(), Math.min(st.range(), 16.0), 0xC8A0FF);
@@ -184,6 +187,26 @@ public final class SummonerMoveRunner {
         }
     }
 
+    private static final ResourceLocation K_PIERCE = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "summon_pierce");
+
+    /** A share of the player's largest magicule store, never past it. */
+    private static void magicule(LivingEntity a, double share) {
+        if (!(a instanceof ServerPlayer p)) return;
+        var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(p);
+        double max = io.github.manasmods.tensura.util.EnergyHelper.getMaxMagicule(p);
+        ex.setMagicule(Math.min(max, ex.getMagicule() + max * share)); ex.markDirty();
+    }
+
+    /** The ore the sneaking owner looks at, broken for them: claims and protections see an ordinary block break by the owner, mobGriefing off stops it. */
+    private static boolean dig(ServerPlayer owner, ServerLevel level, double reach) {
+        if (!owner.isShiftKeyDown() || !level.getGameRules().getBoolean(net.minecraft.world.level.GameRules.RULE_MOBGRIEFING) || !owner.mayBuild()) return false;
+        if (!(owner.pick(reach, 0f, false) instanceof net.minecraft.world.phys.BlockHitResult hit) || hit.getType() != net.minecraft.world.phys.HitResult.Type.BLOCK) return false;
+        var pos = hit.getBlockPos(); var state = level.getBlockState(pos);
+        if (!state.is(net.neoforged.neoforge.common.Tags.Blocks.ORES) || state.getDestroySpeed(level, pos) < 0 || !level.mayInteract(owner, pos)) return false;
+        if (net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new net.neoforged.neoforge.event.level.BlockEvent.BreakEvent(level, pos, state, owner)).isCanceled()) return false;
+        return level.destroyBlock(pos, true, owner);
+    }
+
     private static void ally(LivingEntity a, Step st, SummonBeast f, CompoundTag data) {
         int ticks = st.ticks() <= 0 ? 100 : st.ticks();
         switch (st.eff()) {
@@ -194,6 +217,7 @@ public final class SummonerMoveRunner {
             case STRENGTH -> a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, ticks, st.amp(), true, true));
             case REGEN -> a.addEffect(new MobEffectInstance(MobEffects.REGENERATION, ticks, st.amp(), true, true));
             case CLEANSE -> cleanse(a);
+            case MAGICULE -> magicule(a, st.mult());
             case INVULN -> a.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, ticks, 4, true, true));
             case INVIS -> a.addEffect(new MobEffectInstance(MobEffects.INVISIBILITY, ticks, 0, true, false));
             case HEALTH -> a.addEffect(new MobEffectInstance(MobEffects.HEALTH_BOOST, ticks, st.amp(), true, true));
@@ -244,6 +268,7 @@ public final class SummonerMoveRunner {
     private static boolean op(SummonBeast f, ServerPlayer owner, ServerLevel level, CompoundTag data, long now, LivingEntity t, boolean target, Step st, Step[] all) {
         Tier tier = Tier.values()[Math.max(0, Math.min(Tier.values().length - 1, data.getInt(SummonerPower.K_TIER)))];
         switch (st.op()) {
+            case DIG -> { return dig(owner, level, st.range()); }
             case DASH -> {
                 if (!target) return false;
                 Vec3 from = f.position(), to = t.position();
