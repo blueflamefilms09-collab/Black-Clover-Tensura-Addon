@@ -22,6 +22,82 @@
   "arm": 6,
   "leg": 8
  },
- "extras": [],
- "scale": 0.624
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    -5,
+    26,
+    -5.7
+   ],
+   "box": [
+    3.4,
+    2.2,
+    0.5
+   ],
+   "color": "belly"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    -1.7,
+    28,
+    -5.7
+   ],
+   "box": [
+    3.4,
+    2.2,
+    0.5
+   ],
+   "color": "belly"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    1.7,
+    28,
+    -5.7
+   ],
+   "box": [
+    3.4,
+    2.2,
+    0.5
+   ],
+   "color": "belly"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    5,
+    26,
+    -5.7
+   ],
+   "box": [
+    3.4,
+    2.2,
+    0.5
+   ],
+   "color": "belly"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    44.6,
+    -3.5
+   ],
+   "box": [
+    5,
+    3,
+    5
+   ],
+   "color": "accent"
+  }
+ ],
+ "scale": 0.434
 }

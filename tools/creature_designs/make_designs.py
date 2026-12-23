@@ -133,6 +133,57 @@ D["ring_d"]["extras"] = [limb("body", [a[0], a[1], 0], [b[0], b[1], 0], 3.4, 3.4
     {"kind": "box", "bone": "body", "at": [0, 6, 0], "box": [4, 5, 3], "color": "eye"}, limb("body", [0, 12, 0], [0, 8, 0], 1.4, 1.4, "main"),
     *[limb("body", [k * 11, 27, 0], [k * 21, 31 - j * 4, 1], 3.6 - j * .4, 1.2, "belly") for k in (-1, 1) for j in range(3)]]
 
+# ---- shapes of their own, on the same designer (boxes, patterns, textures)
+def B(s, bone, c, size, mat="main", pat=None): s.box(bone, c, size, mat, pat)
+def irongolem(s, o):
+    """Minecraft's iron golem proportions (our own textures): long arms to the knees, wide chest, narrow waist, small head set forward."""
+    s.bone("body", "root", (0, 16, 0)); B(s, "body", (0, 27, 0), (18, 12, 11)); B(s, "body", (0, 18.5, 0), (9, 5, 6), "dark", "stone")
+    s.bone("head", "body", (0, 33, -2)); B(s, "head", (0, 38, -3.5), (8, 10, 8)); B(s, "head", (0, 35, -8.5), (2, 4, 2), "accent", "stone")
+    for k in (-1, 1): B(s, "head", (k * 2, 39, -7.6), (2, 1.6, .5), "eye", "eye")
+    for q, k in (("r", -1), ("l", 1)):
+        a = s.bone("arm_" + q, "body", (k * 11, 31, 0)); B(s, a, (k * 11, 25, 0), (4, 16, 6)); low = s.bone("arm_%s_low" % q, a, (k * 11, 17, 0)); B(s, low, (k * 11, 10, 0), (4.4, 14, 6.4))
+        g = s.bone("leg_" + q, "root", (k * 4, 16, 0)); B(s, g, (k * 4.2, 8, 0), (6, 16, 5))
+def bear(s, o):
+    s.bone("body", "root", (0, 7, 0)); B(s, "body", (0, 15, 0), (16, 16, 11))
+    for x, y in ((-5, 19), (-3, 17.4), (-1, 15.8), (1, 15.8), (3, 17.4), (5, 19)): B(s, "body", (x, y, -5.7), (2.2, 2.2, .5), "gold", "plain")
+    B(s, "body", (0, 10, 6), (4, 4, 3), "accent")
+    s.bone("head", "body", (0, 23, 0)); B(s, "head", (0, 28.5, -1), (12, 11, 10)); B(s, "head", (0, 26.6, -7), (6, 5, 2.6), "tan", "plain"); B(s, "head", (0, 28, -8.5), (2.4, 1.6, .5), "dark", "plain")
+    for k in (-1, 1): B(s, "head", (k * 3, 30.6, -6.2), (2, 1.8, .5), "eye", "eye"); B(s, "head", (k * 5, 35, -1), (3.6, 3.6, 2.4), "accent")
+    for q, k in (("r", -1), ("l", 1)):
+        a = s.bone("arm_" + q, "body", (k * 9, 21, 0)); B(s, a, (k * 10.5, 17, 0), (6, 9, 8), "accent"); B(s, a, (k * 11.5, 10, -.5), (6, 9, 7.6))
+        g = s.bone("leg_" + q, "root", (k * 4.5, 8, 0)); B(s, g, (k * 4.5, 3.5, 0), (6.5, 7, 8))
+        for i in (-1, 0, 1): B(s, a, (k * 11.5 + i * 1.8, 5.8, -4.5), (1.1, 1.6, 1), "tan", "plain"); B(s, g, (k * 4.5 + i * 2, .8, -4.4), (1.1, 1.6, 1), "tan", "plain")
+def hen(s, o):
+    s.bone("body", "root", (0, 6, 0)); B(s, "body", (0, 8, 1), (12, 9, 13)); B(s, "body", (0, 10, 9), (8, 7, 3))
+    s.bone("head", "body", (0, 12, -2)); B(s, "head", (0, 17, -3), (10, 10, 8)); B(s, "head", (0, 16, -8), (4, 2.6, 2.4), "horn", "plain"); B(s, "head", (0, 13.4, -7.6), (2.4, 3, 1.2), "comb", "plain")
+    for h, z in ((2.4, -5.4), (3.6, -3), (2.4, -.6)): B(s, "head", (0, 22 + h / 2, z), (2.4, h, 2.2), "comb", "plain")
+    for q, k in (("r", -1), ("l", 1)):
+        B(s, "head", (k * 2.8, 18.4, -7.1), (1.4, 2.4, .4), "dark", "plain")
+        w = s.bone("wing_" + q, "body", (k * 6, 11, 0)); B(s, w, (k * 7, 8.6, 1), (2, 6.4, 9))
+        g = s.bone("leg_" + q, "root", (k * 3, 4, 0)); B(s, g, (k * 3, 2, 0), (1.8, 4, 1.8), "horn", "plain"); B(s, g, (k * 3, .6, -1.4), (3.6, 1.2, 4.4), "horn", "plain")
+SHAPES = {i: irongolem for i in ("marusu", "wally", "neba", "sando", "dogu")}; SHAPES.update(teddy=bear, kokko=hen)
+D["kokko"]["material"] = "plain"
+D["teddy"]["colors"].update(main="#6b2f22", accent="#9a4525", gold="#ffcd19", tan="#f4dbb5"); D["teddy"]["material"] = "fur"
+for i in SHAPES: D[i]["extras"] = []
+# what makes each golem itself
+def ebox(i, bone, at, size, color): D[i]["extras"].append({"kind": "box", "bone": bone, "at": at, "box": size, "color": color})
+ebox("wally", "body", [0, 33.8, 0], [19, 2, 12], "grass"); ebox("wally", "head", [0, 43.6, -3.5], [9, 1.6, 9], "grass")
+for x, y in ((-6, 24), (0, 30), (6, 24)): ebox("sando", "body", [x, y, -5.7], [5, 2.4, .5], "accent")
+ebox("marusu", "body", [0, 27, -5.7], [3, 14, .5], "belly")
+D["neba"]["extras"] = [X("orbs", "body", [0, 36, 3], count=3, radius=10, size=3, color="accent")]
+for x in (-5, -1.7, 1.7, 5): ebox("dogu", "body", [x, 26 if abs(x) > 3 else 28, -5.7], [3.4, 2.2, .5], "belly")
+ebox("dogu", "head", [0, 44.6, -3.5], [5, 3, 5], "accent")
+D["weapon_b"]["extras"] += [limb("body", [-11, 27, -.4], [11, 27, -.4], 3, 3, "accent"), {"kind": "box", "bone": "body", "at": [0, 27, -1.6], "box": [7, 7, 2], "color": "dark"},
+    {"kind": "box", "bone": "body", "at": [0, 27, -2.8], "box": [3.6, 2.4, .5], "color": "eye"}, X("halo", "body", [0, 42, 0], radius=5, size=2.4, color="accent")]
+_make = cd.make
+def make_with_shape(path, out):
+    i = json.load(open(path))["id"]
+    if i not in SHAPES: return _make(path, out)
+    plan = json.load(open(path))["plan"]; old = getattr(cd.Model, plan); setattr(cd.Model, plan, SHAPES[i])
+    try: return _make(path, out)
+    finally: setattr(cd.Model, plan, old)
+cd.make = make_with_shape
+
 def build(i, out):
     d = dict(D[i]); target = HEIGHT_PX[info(i)[0]]
     path = os.path.join(HERE, "designs", i + ".json"); os.makedirs(os.path.dirname(path), exist_ok=True)

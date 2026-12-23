@@ -28,14 +28,14 @@
    "bone": "body",
    "at": [
     0,
-    24,
+    36,
     3
    ],
    "count": 3,
-   "radius": 9,
+   "radius": 10,
    "size": 3,
    "color": "accent"
   }
  ],
- "scale": 0.569
+ "scale": 0.372
 }

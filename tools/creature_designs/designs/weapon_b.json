@@ -87,7 +87,66 @@
    "w": 7,
    "d": 1.2,
    "color": "belly"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -11,
+    27,
+    -0.4
+   ],
+   "to": [
+    11,
+    27,
+    -0.4
+   ],
+   "w": 3,
+   "d": 3,
+   "color": "accent"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    27,
+    -1.6
+   ],
+   "box": [
+    7,
+    7,
+    2
+   ],
+   "color": "dark"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    27,
+    -2.8
+   ],
+   "box": [
+    3.6,
+    2.4,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "halo",
+   "bone": "body",
+   "at": [
+    0,
+    42,
+    0
+   ],
+   "radius": 5,
+   "size": 2.4,
+   "color": "accent"
   }
  ],
- "scale": 1.053
+ "scale": 0.939
 }

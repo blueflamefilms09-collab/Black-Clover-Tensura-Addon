@@ -27,17 +27,47 @@
    "kind": "box",
    "bone": "body",
    "at": [
-    0,
-    17,
-    4
+    -6,
+    24,
+    -5.7
    ],
    "box": [
-    19,
-    15,
-    10
+    5,
+    2.4,
+    0.5
    ],
-   "color": "belly"
+   "color": "accent"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    30,
+    -5.7
+   ],
+   "box": [
+    5,
+    2.4,
+    0.5
+   ],
+   "color": "accent"
+  },
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    6,
+    24,
+    -5.7
+   ],
+   "box": [
+    5,
+    2.4,
+    0.5
+   ],
+   "color": "accent"
   }
  ],
- "scale": 0.421
+ "scale": 0.279
 }

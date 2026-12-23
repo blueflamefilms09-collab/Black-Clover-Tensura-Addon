@@ -1,7 +1,7 @@
 {
  "id": "kokko",
  "plan": "bird",
- "material": "feather",
+ "material": "plain",
  "colors": {
   "main": "#fcf5f5",
   "accent": "#e31d2e",
@@ -30,5 +30,5 @@
   "tail_lift": 6
  },
  "extras": [],
- "scale": 0.47
+ "scale": 0.391
 }

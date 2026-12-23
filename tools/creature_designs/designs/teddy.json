@@ -3,7 +3,7 @@
  "plan": "beast",
  "material": "fur",
  "colors": {
-  "main": "#58271e",
+  "main": "#6b2f22",
   "accent": "#9a4525",
   "belly": "#9a4525",
   "dark": "#2e120e",
@@ -12,7 +12,9 @@
   "horn": "#f2e8d0",
   "membrane": "#9a4525",
   "shell": "#58271e",
-  "leaf": "#4f9a35"
+  "leaf": "#4f9a35",
+  "gold": "#ffcd19",
+  "tan": "#f4dbb5"
  },
  "options": {
   "height": 17,
@@ -30,37 +32,6 @@
   "tail_girth": 3,
   "ears": false
  },
- "extras": [
-  {
-   "kind": "box",
-   "bone": "head",
-   "at": [
-    -4.6,
-    25.5,
-    -13
-   ],
-   "box": [
-    3.6,
-    3.6,
-    2
-   ],
-   "color": "accent"
-  },
-  {
-   "kind": "box",
-   "bone": "head",
-   "at": [
-    4.6,
-    25.5,
-    -13
-   ],
-   "box": [
-    3.6,
-    3.6,
-    2
-   ],
-   "color": "accent"
-  }
- ],
- "scale": 0.899
+ "extras": [],
+ "scale": 0.707
 }
