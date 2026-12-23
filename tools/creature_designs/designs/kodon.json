@@ -1,0 +1,50 @@
+{
+ "id": "kodon",
+ "plan": "beast",
+ "material": "scale",
+ "colors": {
+  "main": "#165c43",
+  "accent": "#deb23a",
+  "belly": "#33ba95",
+  "dark": "#0e3c2d",
+  "eye": "#c3ff35",
+  "glow": "#c3ff35",
+  "horn": "#deb23a",
+  "membrane": "#33ba95",
+  "shell": "#165c43",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 16,
+  "length": 26,
+  "girth": 13,
+  "head": 10,
+  "neck": 8,
+  "muzzle": 0.8,
+  "horns": "back",
+  "ears": false,
+  "teeth": 2,
+  "tail": 20,
+  "tail_blade": true
+ },
+ "extras": [
+  {
+   "kind": "spikes",
+   "bone": "body",
+   "at": [
+    0,
+    24,
+    -10
+   ],
+   "to": [
+    0,
+    22,
+    14
+   ],
+   "count": 5,
+   "size": 3.4,
+   "color": "accent"
+  }
+ ],
+ "scale": 0.914
+}

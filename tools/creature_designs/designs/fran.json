@@ -1,0 +1,101 @@
+{
+ "id": "fran",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#1b1a2d",
+  "accent": "#da0c3b",
+  "belly": "#3d3a4a",
+  "dark": "#14131f",
+  "eye": "#ffde39",
+  "glow": "#ffde39",
+  "horn": "#3d3a4a",
+  "membrane": "#3d3a4a",
+  "shell": "#1b1a2d",
+  "leaf": "#4f9a35",
+  "casque": "#aa6e15",
+  "neckb": "#0e35da"
+ },
+ "options": {
+  "height": 20,
+  "girth": 15,
+  "length": 19,
+  "neck": 12,
+  "head": 7,
+  "beak": 4,
+  "span": 10,
+  "feathers": 5,
+  "tail": 7
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "head",
+   "from": [
+    0,
+    37,
+    -18
+   ],
+   "to": [
+    0,
+    43,
+    -15
+   ],
+   "w": 2.6,
+   "d": 8,
+   "color": "casque"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    22,
+    -10
+   ],
+   "to": [
+    0,
+    35,
+    -16
+   ],
+   "w": 4,
+   "d": 4,
+   "color": "neckb"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -1.8,
+    30,
+    -17
+   ],
+   "to": [
+    -1.8,
+    23,
+    -16
+   ],
+   "w": 1.8,
+   "d": 1.4,
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    1.8,
+    30,
+    -17
+   ],
+   "to": [
+    1.8,
+    23,
+    -16
+   ],
+   "w": 1.8,
+   "d": 1.4,
+   "color": "accent"
+  }
+ ],
+ "scale": 0.714
+}

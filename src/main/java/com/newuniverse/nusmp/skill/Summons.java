@@ -150,7 +150,7 @@ final class Summons {
         if (rank > 0) data.putInt(RANK, rank);
         mob.setPersistenceRequired();
         if (species != null && isGrassSpecies(species)) {        // plant creatures: small, never attack, stay behind the owner and make magic items (see support)
-            setBase(mob, Attributes.SCALE, 0.6);
+            setBase(mob, Attributes.SCALE, plantScale(species));
             data.putBoolean(SUPPORT, true);
             data.putLong(NEXT_ITEM, now + 600L);
         }
@@ -188,7 +188,7 @@ final class Summons {
         if (b == null) return;
         b.setSpecies(species);
         float scale = SummonSpecies.performerScale(tier);
-        if (scale != 1.0f) setBase(b, Attributes.SCALE, scale);
+        if (scale != 1.0f && !isGrassSpecies(species)) setBase(b, Attributes.SCALE, scale);
         b.makePerformer(owner.getUUID(), SummonSpecies.performerTicks(tier));
         Vec3 look = owner.getViewVector(1.0F);
         Vec3 flat = new Vec3(look.x, 0, look.z);
@@ -228,7 +228,7 @@ final class Summons {
         b.getPersistentData().putLong(UNTIL, level.getGameTime() + guestTicks(tier));
         b.getPersistentData().putBoolean(SummonerPower.K_GUEST, true);
         float scale = SummonSpecies.performerScale(tier);
-        if (scale != 1.0f) setBase(b, Attributes.SCALE, scale);
+        if (scale != 1.0f && !isGrassSpecies(species)) setBase(b, Attributes.SCALE, scale);
         Vec3 look = owner.getViewVector(1.0F);
         Vec3 flat = new Vec3(look.x, 0, look.z);
         Vec3 fwd = flat.lengthSqr() < 1.0e-4 ? new Vec3(0, 0, 1) : flat.normalize();
@@ -763,5 +763,14 @@ final class Summons {
 
     static Component countMessage(int removed) {
         return SkillMsg.t("summoner.recalled", "Recalled %s summon(s).", removed).withStyle(ChatFormatting.AQUA);
+    }
+
+    /** Owner's rule: a plant creature stands between 0.65 and 0.9 block, whatever its rank: easy to see, never a monster's size. Heights are the models' own. */
+    static double plantScale(SummonSpecies s) {
+        double h = switch (s.id) {
+            case "appo" -> 0.88; case "kinton" -> 0.69; case "mametaro" -> 1.15; case "tater" -> 1.51; case "mapo" -> 2.16; case "peachy" -> 2.32; case "solarin" -> 2.52; case "pectan" -> 2.39;
+            default -> 1.3;
+        };
+        return Math.max(0.65, Math.min(0.9, h * 0.6)) / h;
     }
 }

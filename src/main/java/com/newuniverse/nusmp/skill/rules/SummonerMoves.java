@@ -21,10 +21,10 @@ public final class SummonerMoves {
     public enum Area { TARGET, SELF_RADIUS, TARGET_RADIUS, CONE, LINE, TEAM, OWNER, SELF }
 
     /** What a step does besides damage. HEAL..REGEN, CLEANSE, INVULN, SKYLIGHT act on allies; the rest on foes. */
-    public enum Eff { NONE, SLOW, BLIND, WEAKEN, POISON, WITHER, FREEZE, BURN, PIN, GLOW, MELT, PUSH, SUN, SHIELD_BREAK, HEAL, SHIELD, RESIST, SPEED, STRENGTH, REGEN, CLEANSE, INVULN, INVIS, HEALTH }
+    public enum Eff { NONE, SLOW, BLIND, WEAKEN, POISON, WITHER, FREEZE, BURN, PIN, GLOW, MELT, PUSH, SUN, SHIELD_BREAK, HEAL, SHIELD, RESIST, SPEED, STRENGTH, REGEN, CLEANSE, INVULN, INVIS, HEALTH, MAGICULE, PIERCE }
 
     /** Special things that are not an area effect. */
-    public enum Op { NONE, DASH, YOUNG, BIG, SWAP, REVIVE, REFLECT, DOME, RING, HOLE, TETHER, FOOD, FEAST, REPAIR, FEATHERS, APPRAISE, TRACK, GUARD_REVIVE, SKY, FUSION, ANCHOR, STING, STORE_BEAM, EXECUTE, REPEAT, PAWNS }
+    public enum Op { NONE, DASH, YOUNG, BIG, SWAP, REVIVE, REFLECT, DOME, RING, HOLE, TETHER, FOOD, FEAST, REPAIR, FEATHERS, APPRAISE, TRACK, GUARD_REVIVE, SKY, FUSION, ANCHOR, STING, STORE_BEAM, EXECUTE, REPEAT, PAWNS, DIG }
 
     /**
      * One step. {@code mult}: multiple of the follower's hit (0 = no damage; for HEAL and SHIELD the share of max health), {@code range}: blocks, {@code ticks}: how long an effect lasts,
@@ -99,23 +99,23 @@ public final class SummonerMoves {
         TABLE.put(SummonSpecies.DENKA, p(s(op(Op.DASH, 0, 8, 0, 0, 0), hitFx(0.5, Eff.PIN, 0, 60)), 160, s(op(Op.YOUNG, 0.5, 0, 4, 200, 5))));
         TABLE.put(SummonSpecies.HOPPER, p(s(burst(10, 0.3, 1, Eff.SLOW, 1, 80)), 200, s(burst(20, 0.3, 1, Eff.SLOW, 2, 160))));
         TABLE.put(SummonSpecies.SUCKER, p(s(hit(1.0, 1), self(Eff.HEAL, 0.08, 0, 0)), 160, s(hit(1.0, 1), self(Eff.HEAL, 0.08, 0, 0), owner(Eff.HEAL, 0.05, 0, 0))));
-        TABLE.put(SummonSpecies.PION, p(s(hitFx(1.5, Eff.PIN, 0, 40)), 200, s(hit(6.0, 1))));
+        TABLE.put(SummonSpecies.PION, p(s(hitFx(1.5, Eff.PIN, 0, 40)), 200, s(op(Op.EXECUTE, 6.0, 8, 0, 0, 1))));
         TABLE.put(SummonSpecies.MOUSEY, p(s(self(Eff.SPEED, 0, 1, 100)), 160, s(op(Op.YOUNG, 0.5, 0, 1, 600, 1))));
-        TABLE.put(SummonSpecies.MOLEY, p(s(around(3, 0.3, 1, Eff.PIN, 0, 60, MAX_FOES)), 200, s(around(3, 0.5, 1, Eff.PIN, 0, 60, MAX_FOES))));
+        TABLE.put(SummonSpecies.MOLEY, p(s(op(Op.DIG, 0, 6, 0, 0, 1)), 100, s(around(3, 0.5, 1, Eff.PIN, 0, 60, MAX_FOES))));
         TABLE.put(SummonSpecies.POCHI, p(s(hit(2.0, 1)), 160, s(op(Op.TRACK, 0, 24, 0, 1200, 0))));
         TABLE.put(SummonSpecies.TAMA, p(s(hit(0.8, 3)), 160, s(self(Eff.INVIS, 0, 0, 120), hit(4.0, 1))));
-        TABLE.put(SummonSpecies.TEDDY, p(s(hit(2.5, 1)), 200, s(hitFx(1.0, Eff.PIN, 0, 60), hit(1.0, 3))));
+        TABLE.put(SummonSpecies.TEDDY, p(s(hitFx(2.5, Eff.PIERCE, 0, 0)), 200, s(hitFx(1.0, Eff.PIN, 0, 60), hit(1.0, 3))));
         TABLE.put(SummonSpecies.BACON, p(s(op(Op.DASH, 0, 12, 0, 0, 0), line(12, 2.0, 1, Eff.PUSH, 0, 0)), 200, s(op(Op.DASH, 0, 12, 0, 0, 0), line(12, 2.0, 1, Eff.PUSH, 0, 0), line(12, 2.0, 1, Eff.PUSH, 0, 0))));
         TABLE.put(SummonSpecies.KOKKO, p(s(team(64, Eff.CLEANSE, 0, 0, 0)), 300, s(team(24, Eff.HEALTH, 0.10, 0, 1200), team(24, Eff.STRENGTH, 0, 0, 1200))));
         TABLE.put(SummonSpecies.CHAPPY, p(s(burst(10, 0, 1, Eff.PUSH, 0, 0)), 200, s(op(Op.YOUNG, 0, 0, 3, 300, 3))));
         TABLE.put(SummonSpecies.POPPO, p(s(owner(Eff.CLEANSE, 0, 0, 0)), 300, s(team(48, Eff.SPEED, 0, 0, 600))));
         TABLE.put(SummonSpecies.HORO, p(s(op(Op.TRACK, 0, 64, 0, 600, 0)), 300, s(op(Op.TRACK, 0, 96, 0, 600, 0))));
         TABLE.put(SummonSpecies.FRAN, p(s(self(Eff.SPEED, 0, 1, 200)), 200, s(op(Op.DASH, 0, 10, 0, 0, 0), line(10, 2.0, 1, Eff.PUSH, 0, 0))));
-        TABLE.put(SummonSpecies.KINTON, p(s(team(24, Eff.REGEN, 0, 1, 100)), 300, s(team(24, Eff.REGEN, 0, 1, 1200))));
-        TABLE.put(SummonSpecies.APPO, p(s(team(10, Eff.REGEN, 0, 1, 1200)), 300, s(team(10, Eff.REGEN, 0, 2, 3600))));
+        TABLE.put(SummonSpecies.KINTON, p(s(team(24, Eff.MAGICULE, 0.05, 0, 0)), 1200, s(team(24, Eff.MAGICULE, 0.30, 0, 0))));
+        TABLE.put(SummonSpecies.APPO, p(s(team(24, Eff.MAGICULE, 0.10, 0, 0)), 1200, s(team(24, Eff.MAGICULE, 0.25, 0, 0))));
         TABLE.put(SummonSpecies.MAMETARO, p(s(team(24, Eff.HEAL, 0.15, 0, 0)), 200, s(team(24, Eff.HEAL, 0.25, 0, 0))));
-        TABLE.put(SummonSpecies.TATER, p(s(team(24, Eff.REGEN, 0, 1, 200)), 300, s(team(24, Eff.REGEN, 0, 2, 400))));
-        TABLE.put(SummonSpecies.PEACHY, p(s(team(24, Eff.HEAL, 0.20, 0, 0)), 300, s(team(24, Eff.HEAL, 0.5, 0, 0), team(24, Eff.REGEN, 0, 1, 200))));
+        TABLE.put(SummonSpecies.TATER, p(s(team(24, Eff.MAGICULE, 0.10, 0, 0)), 1200, s(team(24, Eff.MAGICULE, 0.20, 0, 0))));
+        TABLE.put(SummonSpecies.PEACHY, p(s(team(24, Eff.HEAL, 0.20, 0, 0)), 1200, s(team(24, Eff.MAGICULE, 0.50, 0, 0))));
         TABLE.put(SummonSpecies.MARUSU, p(s(self(Eff.RESIST, 0, 1, 160)), 200, s(burst(6, 2.0, 1, Eff.PUSH, 0, 0))));
         TABLE.put(SummonSpecies.SANDO, p(s(hitFx(0, Eff.PIN, 0, 40)), 200, s(hitFx(0, Eff.PIN, 0, 200))));
         TABLE.put(SummonSpecies.NEBA, p(s(self(Eff.RESIST, 0, 0, 100)), 300, s(op(Op.YOUNG, 0.5, 0, 1, 1200, 1))));
