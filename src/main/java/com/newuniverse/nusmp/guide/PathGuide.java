@@ -22,7 +22,7 @@ public final class PathGuide {
         s.add(new Step(ep >= 1_000, "Grow your soul (EP)",
                 "Everything is gated by EP, your Tensura energy. Hunt, evolve and use your skills to raise it; the Multiverse menu (F7) Status tab shows it."));
         s.add(new Step(enteredDungeon, "Find the Gateway and enter the Mega-Dungeon",
-                "Find a Labyrinth Gateway in the world and step through. Floor 0 is the Sanctuary Hub: talk to the people there, they explain the dungeon and sell things."));
+                "Find a Labyrinth Gateway in the Overworld and step through. Not sure where? Type /multiverse path gateway: it tells you which way and about how far. Floor 0 is the Sanctuary Hub: talk to the people there, they explain the dungeon and sell things."));
         s.add(new Step(hasGrimoire, "Get your grimoire",
                 "A grimoire calls a soul of " + (long) GRIMOIRE_EP + " EP or more. Visit the Tower Wizard (the questionnaire) or a Grimoire altar; ask Hub NPCs where."));
         s.add(new Step(ep >= 100_000 && enteredDungeon, "Delve: go down the floors",
@@ -47,5 +47,24 @@ public final class PathGuide {
     public static Step next(List<Step> steps) {
         for (Step st : steps) if (!st.done()) return st;
         return null;
+    }
+
+    /** 7.19.0: the eight compass words, from an offset (x east, z south, as in Minecraft). */
+    public static String compass(int dx, int dz) {
+        double deg = Math.toDegrees(Math.atan2(dx, -dz));   // 0 = north, 90 = east
+        if (deg < 0) deg += 360;
+        String[] names = {"north", "north-east", "east", "south-east", "south", "south-west", "west", "north-west"};
+        return names[(int) Math.floor((deg + 22.5) / 45) % 8];
+    }
+
+    /** 7.19.0: a distance a player can use without exact coordinates: rounded to 50 blocks (below 50: "less than 50"). */
+    public static String roughDistance(double blocks) {
+        if (blocks < 50) return "less than 50";
+        return "about " + (Math.round(blocks / 50.0) * 50);
+    }
+
+    /** The one-line pointer to a Gateway at this offset from the player. */
+    public static String gatewayHint(int dx, int dz) {
+        return "The nearest Gateway is " + roughDistance(Math.sqrt((double) dx * dx + (double) dz * dz)) + " blocks to the " + compass(dx, dz) + ".";
     }
 }

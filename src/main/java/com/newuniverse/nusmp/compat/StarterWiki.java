@@ -31,7 +31,7 @@ public final class StarterWiki {
         boolean on;
         try { on = NUConfig.STARTER_WIKI.get(); } catch (RuntimeException notLoaded) { on = true; }
         CompoundTag data = p.getPersistentData();
-        if (!shouldGive(on, data)) return;
+        if (!shouldGive(on, data)) { try { com.newuniverse.nusmp.guide.PathCommand.nudge(p); } catch (RuntimeException ignored) { /* a hint must never break a login */ } return; }
         data.putBoolean(GIVEN, true);
         com.newuniverse.nusmp.guide.GuideBook.give(p);   // 7.9.0: the plain written Guide is the starter book; the Wiki item stays craftable
         try { if (NUConfig.PATH_HINT.get()) com.newuniverse.nusmp.guide.PathCommand.onFirstLogin(p); } catch (RuntimeException notLoaded) { /* config not ready: no hint */ }

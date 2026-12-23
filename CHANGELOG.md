@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.19.0: Step-by-step hints: find the Gateway, and a "next step" on every login
+
+- **NEW (owner: "step by step, with soft hints"):** `/multiverse path gateway` (anyone): tells you which way and about how far the nearest Overworld Gateway is ("about 450 blocks to the north-east", rounded to 50, never exact coordinates). This was the biggest hole: the Guide only said "find a Gateway". The "Find the Gateway" step on `/multiverse path` and page 3 of the Guide book now point at it.
+- **NEW:** on every login after the first, one line names your next step ("Next step: Get your grimoire. (/multiverse path shows the whole road.)"). Uses the existing server setting `pathHint` (true); false = no hint.
+- **ADMIN / TESTS:** nothing new to grant: the command is public and read-only. Pure tests `PathGuideTest` (compass, rounding, step text).
+- **REPLACED:** nothing (the road, `/multiverse path` and the book keep working). **KEPT:** everything else.
+- **COST:** the Gateway pointer is the engine's own structure search (radius 64 chunks), limited to once per player per 60 s and once per server second overall (so at most about 1 search per second however many players ask); nothing runs per tick; the login line reads the player's own EP and two flags. No packets beyond chat lines.
+- **NOT DONE / caveats:** **locked doors are NOT built.** I recommend soft hints only until you decide the gates (the five questions at the end of `docs/owner/progression_plan.md`); locks touch the dungeon entry and need your list of what opens when. No F7 "next step" line yet (client screen, needs a mock-up), no Gateway compass item yet. Not seen in a game; the command and login line are only CI-checked.
+
 ## 7.18.0: The mode ladder (hand-over pack, built by another session) (Normal -> Trial -> Purgatory -> Abyss -> Hell)
 
 - **NEW:** a per-player **mode ladder** (`modeladder/*`, docs/mode_ladder.md). Each step up: foes hit harder (x1.25 to x2.5), your hits on foes are weaker (x0.9 to x0.6), more drops (+25 % to +100 %, stackable items only), a longer weakness after death (30 to 120 s), and EP growth that starts slow and ends faster than Normal. Hell uses the Summoner's Hell curve (no last level). EP is never cut.
