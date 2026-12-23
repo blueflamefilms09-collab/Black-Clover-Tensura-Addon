@@ -1,7 +1,7 @@
 # (bone, front x0, x1, y0, y1, side x0, x1 [, opts]) in sheet pixels; see build_parts.py
-def pair(bone, x0, x1, y0, y1, z0, z1, o={}):
+def pair(bone, x0, x1, y0, y1, z0, z1, o={}, cx=384):
     """Mirrored left and right of the front centre line."""
-    return [(bone + "_r", x0, x1, y0, y1, z0, z1, o), (bone + "_l", 768 - x1, 768 - x0, y0, y1, z0, z1, o)]
+    return [(bone + "_r", x0, x1, y0, y1, z0, z1, o), (bone + "_l", 2 * cx - x1, 2 * cx - x0, y0, y1, z0, z1, o)]
 
 SPECS = {
  "mousey": {"sc": 420, "parent": {"ear_r": "head", "ear_l": "head"}, "parts": [
@@ -45,3 +45,12 @@ SPECS = {
   ("tail6", 372, 406, 196, 250, 326, 366, {"color": (238, 255, 30), "flatback": True}),
  ]},
 }
+
+SPECS_DIR = None
+
+def creature(cx, sc, parts, parent=None):
+    """parts: ("2", bone, ...) is a mirrored left and right pair about the creature's own centre line."""
+    out = []
+    for p in parts:
+        out += pair(*p[1:8], p[8] if len(p) > 8 else {}, cx=cx) if p[0] == "2" else [p]
+    return {"cx": cx, "sc": sc, "parts": out, "parent": parent or {}}

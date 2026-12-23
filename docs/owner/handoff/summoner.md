@@ -213,3 +213,6 @@ The Make buttons are grey when the server's offer is not ok: no free place in th
 
 ## Followers dying "crazed to death" (7.5.4 log)
 The damage-event guard did not stop it, so the kill skips that event. Followers now cancel any attacker-less death (not /kill or the void), with health, spiritual health and harmful effects reset. Cause inside Tensura not confirmed; not tried in game. Cost: one check per follower death.
+
+## 48 creature models remade (replaces the voxel blobs)
+Jointed models built part by part from the turnaround sheets (tools/creature_voxel/build_parts.py + specs*.py), made with a script, not Blender or Blockbench. Card pictures are renders of the models. At most 24 boxes each; one 256 px texture. Not seen in the game. Preview: docs/owner/previews/creature_cards_48.png. NEW: none. REPLACED: 48 models, textures, animations, card pictures. KEPT: the older 55 creatures.

@@ -8,26 +8,29 @@ import argparse, json, math, os, sys
 from collections import Counter
 from PIL import Image
 sys.path.insert(0, os.path.dirname(__file__))
-from build_models import ROOT, SHEETS, RES, BG, info, panels, HEIGHT_PX
+from build_models import ROOT, SHEETS, RES, BG, info, HEIGHT_PX
 sys.path.insert(0, os.path.join(ROOT, "docs/owner/summoner_pack/creature_designer"))
 from skin_render import geo_quads, draw
 from specs import SPECS
+import glob, importlib
+for _f in sorted(glob.glob(os.path.join(os.path.dirname(os.path.abspath(__file__)), "specs_*.py"))): SPECS.update(importlib.import_module(os.path.basename(_f)[:-3]).SPECS)
 
 PX = 8          # sheet pixels per texel
 AW = 256
 
-def isbg(c): return abs(c[0] - BG[0]) + abs(c[1] - BG[1]) + abs(c[2] - BG[2]) <= 30
+def isbg(c): return abs(c[0] - BG[0]) + abs(c[1] - BG[1]) + abs(c[2] - BG[2]) <= 9
 
 def common(im):
-    c = Counter(p for p in im.getdata() if not isbg(p) and sum(p) > 90)
+    c = Counter(p for p in list(im.getdata()) if not isbg(p) and sum(p) > 90)
     return c.most_common(1)[0][0] if c else (60, 40, 30)
 
-def cut(panel, x0, x1, y0, y1, inset=9):
+def cut(panel, x0, x1, y0, y1, inset=9, holes=False):
     """The panel region as a small texture; background and outline pixels take the region's main colour."""
     ix = min(inset, (x1 - x0) // 4); iy = min(inset, (y1 - y0) // 4)
     c = panel.crop((x0 + ix, y0 + iy, x1 - ix, y1 - iy))
     w, h = max(1, round((x1 - x0) / PX)), max(1, round((y1 - y0) / PX))
     c = c.resize((w, h), Image.NEAREST); main = common(c)
+    if holes: return Image.merge("RGBA", (*c.split(), Image.frombytes("L", c.size, bytes(0 if isbg(p) else 255 for p in list(c.getdata())))))
     c.putdata([main if isbg(p) or sum(p) < 40 else p for p in c.getdata()])
     return c
 
@@ -37,23 +40,26 @@ def flat(col, w, h):
 
 def build(cid, out):
     spec = SPECS[cid]; rank, typ, glow = info(cid)
-    fr, sd, bk = panels(os.path.join(SHEETS, cid + ".png"))
+    full = Image.open(os.path.join(SHEETS, cid + ".png")).convert("RGB")   # side and back panels can overflow their 768 px: crop from the whole sheet
     top = min(p[3] for p in spec["parts"]); bot = max(p[4] for p in spec["parts"])
-    s = HEIGHT_PX[rank] * spec.get("scale", 1.15) / (bot - top); sc = spec["sc"]
+    s = HEIGHT_PX[rank] * spec.get("scale", 1.0) / (bot - top); sc = spec["sc"]
     faces, cubes = [], []                                    # textures to pack, cubes by bone
     for part in spec["parts"]:
         bone, fx0, fx1, y0, y1, sx0, sx1 = part[:7]; o = part[7] if len(part) > 7 else {}
-        front = cut(fr, fx0, fx1, y0, y1); main = o.get("color") or common(front)
-        side = flat(main, round((sx1 - sx0) / PX), front.height) if o.get("flatside") else cut(sd, *o.get("srect", (sx0, sx1, y0, y1)))
-        back = flat(main, front.width, front.height) if o.get("flatback") else cut(bk, 768 - fx1, 768 - fx0, y0, y1)
+        front = cut(full, fx0, fx1, y0, y1); main = o.get("color") or common(front)
+        side = flat(main, round((sx1 - sx0) / PX), front.height) if o.get("flatside") else cut(full, *(v + 768 if i < 2 else v for i, v in enumerate(o.get("srect", (sx0, sx1, y0, y1)))))
+        back = flat(main, front.width, front.height) if o.get("flatback") else cut(full, 2304 - fx1, 2304 - fx0, y0, y1)
         if o.get("color"): front = flat(o["color"], front.width, front.height)
         tw, td = front.width, side.width
         topc = o.get("top") or common(front.crop((0, 0, front.width, max(1, front.height // 4))))
         up = flat(shade(topc, 1.06), tw, td); down = flat(shade(main, 0.7), tw, td)
         f = {"north": front, "south": back, "east": side, "west": side.transpose(Image.FLIP_LEFT_RIGHT), "up": up, "down": down}
-        cube = {"origin": [round((fx0 - 384) * s, 3), round((bot - y1) * s, 3), round(-(sx1 - sc) * s, 3)], "size": [round((fx1 - fx0) * s, 3), round((y1 - y0) * s, 3), round((sx1 - sx0) * s, 3)], "uv": {}}
+        cube = {"origin": [round((fx0 - spec.get("cx", 384)) * s, 3), round((bot - y1) * s, 3), round(-(sx1 - sc) * s, 3)], "size": [round((fx1 - fx0) * s, 3), round((y1 - y0) * s, 3), round((sx1 - sx0) * s, 3)], "uv": {}}
         cubes.append((bone, cube))
-        for k, im in f.items(): faces.append((cube, k, im.convert("RGB")))
+        if o.get("cut", bone.startswith("wing") and not bone.startswith("wing_arm")):           # a flat cut-out: the sheet's own outline is the shape
+            f = {"north": cut(full, fx0, fx1, y0, y1, 0, True), "south": cut(full, 2304 - fx1, 2304 - fx0, y0, y1, 0, True)}
+            cube["origin"][2] = round(cube["origin"][2] + cube["size"][2] / 2, 3); cube["size"][2] = 0
+        for k, im in f.items(): faces.append((cube, k, im.convert("RGBA")))
     # shelf pack
     x = y = row = 0; place = {}
     for i in sorted(range(len(faces)), key=lambda i: -faces[i][2].height):
@@ -77,7 +83,7 @@ def build(cid, out):
         cs = [c for b, c in cubes if b == n]
         lo = [min(c["origin"][a] for c in cs) for a in range(3)]; hi = [max(c["origin"][a] + c["size"][a] for c in cs) for a in range(3)]
         mid = [(lo[a] + hi[a]) / 2 for a in range(3)]
-        if n.startswith(("leg", "arm", "claw")): pv = [mid[0], hi[1], mid[2]]
+        if n.startswith(("leg", "arm", "claw", "wing")): pv = [mid[0], hi[1], mid[2]]
         elif n.startswith("tail"): pv = [mid[0], lo[1], lo[2]]
         elif n.startswith(("head", "ear", "crest")): pv = [mid[0], lo[1], mid[2]]
         else: pv = mid
@@ -112,7 +118,7 @@ def anims(cid, names):
         elif n.startswith("leg"):
             p = k * (-1 if n[-1] in "24" else 1)
             walk[n] = rot(0.6, 0, [0, 28 * p, 0, -28 * p, 0])
-        elif n.startswith(("arm", "claw")):
+        elif n.startswith(("arm", "claw", "wing_arm")):
             idle[n] = rot(2.0, 2, [0, 3 * k, 0]); walk[n] = rot(0.6, 0, [0, -22 * k, 0, 22 * k, 0])
             attack[n] = rot(0.5, 0, [0, 25, -75, 0]); ability[n] = rot(0.9, 0, [0, -110, -110, 0])
         elif n.startswith("tail"):
@@ -131,7 +137,7 @@ def shot(quads, yaw, pitch, px, fill=0.92):
     V = np.array([p + i * u + j * v for p, u, v, *_ in quads for i in (0, 1) for j in (0, 1)]); lo, hi = V.min(0), V.max(0)
     r = float(np.linalg.norm(hi - lo)) / fill
     im = draw(quads, yaw, pitch, px / r, (r, r), (lo + hi) / 2, bg=(255, 0, 255)).convert("RGBA")
-    im.putdata([(0, 0, 0, 0) if p[:3] == (255, 0, 255) else p for p in im.getdata()])
+    im.putdata([(0, 0, 0, 0) if p[:3] == (255, 0, 255) else p for p in list(im.getdata())])
     return im
 
 def portrait(quads):
