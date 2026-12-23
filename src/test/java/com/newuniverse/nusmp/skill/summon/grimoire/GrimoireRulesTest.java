@@ -89,4 +89,17 @@ class GrimoireRulesTest {
         assertFalse(GrimoireRules.mayCreate(GrimoireCatalog.index("rook"), 0.3));        // an own follower: not before 60 %
         assertTrue(GrimoireRules.mayCreate(GrimoireCatalog.index("rook"), 0.6));
     }
+
+    @Test
+    void makeIsGreyOnlyForARealReason() {
+        // the owner's case: plenty of magicules, a Rank E card (1 crystal), no crystal held -> crystals, never "not found yet"
+        assertEquals(GrimoireRules.MAKE_CRYSTALS, GrimoireRules.makeBlock(10, 1e9, GrimoireRules.createCost(500, 3), 0, GrimoireRules.stones(3)));
+        assertEquals(GrimoireRules.MAKE_OK, GrimoireRules.makeBlock(10, 1e9, GrimoireRules.createCost(500, 3), 1, GrimoireRules.stones(3)));
+        assertEquals(GrimoireRules.MAKE_BOOK_FULL, GrimoireRules.makeBlock(0, 1e9, 0, 99, 0));
+        assertEquals(GrimoireRules.MAKE_MAGICULES, GrimoireRules.makeBlock(5, 100, 2000, 6, 6));
+        assertEquals(GrimoireRules.MAKE_OK, GrimoireRules.makeBlock(1, 0, 0, 0, 0));          // Rank H/G/F: free, only a slot is needed
+        // the button and Create agree: whenever the rule says ok, a click makes at least one card
+        for (int free = 0; free < 3; free++) for (int held = 0; held < 3; held++) for (double mp : new double[]{0, 999, 1e9})
+            assertEquals(GrimoireRules.makeBlock(free, mp, 1000, held, 1) == GrimoireRules.MAKE_OK, GrimoireRules.createCount(1, free, mp, 1000, held, 1) > 0);
+    }
 }

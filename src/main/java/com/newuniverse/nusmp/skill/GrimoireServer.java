@@ -212,7 +212,7 @@ public final class GrimoireServer {
                 boolean fs = freeStart(p, rank);
                 double cost = fs ? 0.0 : GrimoireRules.createCost(base, rank);
                 int need = p.isCreative() ? 0 : GrimoireRules.stones(rank); int stones = stonesHeld(p, rank);
-                offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, need, need == 0 ? 0 : stones, known, free > 0 && mp >= cost && stones >= need));
+                offers.add(new Offer(id, GrimoireCatalog.TYPE[i], rank, cost, need, need == 0 ? 0 : stones, known, GrimoireRules.makeBlock(free, mp, cost, stones, need) == GrimoireRules.MAKE_OK));
             }
         }
         List<Unit> army = new ArrayList<>();
@@ -262,8 +262,9 @@ public final class GrimoireServer {
     public static void onReq(ServerPlayer p, int what, String a, String b, int n) {
         if (p.getServer() == null || !p.isAlive() || what < 0 || what >= GrimoireView.KINDS) return;
         long now = p.level().getGameTime();
-        if (!GrimoireRules.clickAllowed(now, p.getPersistentData().getLong(K_AT))) return;
-        p.getPersistentData().putLong(K_AT, now);
+        boolean refresh = what == GrimoireView.OPEN;   // the book's own once-a-second refresh is limited on its own key, so it never eats a real click (a Make click right after it was dropped)
+        if (!GrimoireRules.clickAllowed(now, p.getPersistentData().getLong(refresh ? K_OPEN_AT : K_AT))) return;
+        if (!refresh) p.getPersistentData().putLong(K_AT, now);
         try {
             ManasSkillInstance inst = SummonerSkill.holder(p);
             if (inst == null || !(inst.getSkill() instanceof NUSkill skill)) return;

@@ -40,6 +40,7 @@ public final class ShishouSelfTests {
         SelfTests.register("relic.shishou_hunt", ShishouSelfTests::hunt);
         // rework (docs/items/shishou_rework.md): all four start with the smoke prefix relic.shishou
         SelfTests.register("relic.shishou_pet", ShishouSelfTests::pet);
+        SelfTests.register("relic.shishou_minion", ShishouSelfTests::minionFights);
         SelfTests.register("relic.shishou_canon", ShishouSelfTests::canon);
         SelfTests.register("relic.shishou_borrow", ShishouSelfTests::borrow);
         SelfTests.register("relic.shishou_abilities", ShishouSelfTests::abilities);
@@ -142,6 +143,63 @@ public final class ShishouSelfTests {
             for (ServerLevel l : server.getAllLevels()) if (cap.entity() != null && l.getEntity(cap.entity()) instanceof ShishouEntity se) {
                 se.expectRemoval();
                 se.discard();
+            }
+            cap.reset();
+            d.touch();
+            ShishouLive.clearAll();
+        }
+    }
+
+    // ================================================================ relic.shishou_minion: a thrown sword really attacks (owner: "all he does is float around")
+    private static Result minionFights(MinecraftServer server) {
+        if (!ShishouData.bound()) return Result.fail("the data is not bound to the server");
+        ShishouData d = ShishouData.get();
+        ShishouCap cap = d.cap();
+        ServerLevel level = server.overworld();
+        Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 12, 0);
+        ServerPlayer a = SelfTests.standIn(level, "shishou_m", at.x, at.y, at.z);
+        List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
+        try {
+            if (!ShishouConfig.enabled()) return Result.ok("skipped: relic.shishouEnabled is false");
+            cap.reset();
+            ShishouLive.clearAll();
+            ShishouEntity wild = ShishouService.spawnWild(level, at);
+            if (wild == null) return Result.fail("the wild sword did not spawn");
+            made.add(wild);
+            ShishouService.embed(wild, level.getSharedSpawnPos().below());
+            ShishouService.claim(a, wild);
+            d.record().refill(level.getGameTime());
+            if (!ShishouService.throwOut(a) || !(level.getEntity(cap.entity()) instanceof ShishouEntity sword)) return Result.fail("the throw was refused");
+            made.add(sword);
+            sword.pinOwner(a);
+            Zombie z = EntityType.ZOMBIE.create(level);
+            if (z == null) return Result.fail("no zombie");
+            z.moveTo(at.x + 6, at.y, at.z, 0, 0);
+            z.setPersistenceRequired();
+            z.setNoAi(true);
+            if (!level.addFreshEntity(z)) return Result.fail("the zombie was not added");
+            made.add(z);
+            for (var type : BuiltInRegistries.ENTITY_TYPE) {                                        // the Tensura training dummy, when there is one
+                ResourceLocation key = BuiltInRegistries.ENTITY_TYPE.getKey(type);
+                if (!"tensura".equals(key.getNamespace()) || !key.getPath().contains("dummy")) continue;
+                if (type.create(level) instanceof net.minecraft.world.entity.Mob dummy) {
+                    dummy.moveTo(at.x + 4, at.y, at.z, 0, 0);
+                    if (!sword.isValidTarget(dummy)) return Result.fail("the thrown sword ignores " + key);
+                }
+            }
+            float before = z.getHealth();
+            int ticks = 0;
+            while (ticks++ < 200 && z.getHealth() >= before && z.isAlive()) {
+                sword.tickCount++;
+                sword.tick();
+            }
+            if (z.isAlive() && z.getHealth() >= before) return Result.fail("200 ticks and no blow: target " + sword.getTarget() + ", state " + sword.petState() + ", order " + sword.order()
+                    + ", distance " + Math.round(sword.distanceTo(z)) + ", mana " + (int) d.record().mana(level.getGameTime()) + "/" + (int) d.record().maxMana());
+            return Result.ok("a thrown sword found a zombie 6 blocks off and hit it after " + ticks + " ticks");
+        } finally {
+            for (var e : made) if (!e.isRemoved()) {
+                if (e instanceof ShishouEntity se) se.expectRemoval();
+                e.discard();
             }
             cap.reset();
             d.touch();

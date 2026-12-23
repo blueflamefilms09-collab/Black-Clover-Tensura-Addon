@@ -47,6 +47,7 @@ final class HubCodexBody {
     /** Takes the pages and builds the rail. {@code startTitle} (may be null) picks the page whose tab title is that (the Wiki book opens on "Wiki"); otherwise the first page of the rail. */
     void opened(Font font, String startTitle) {
         CodexPages.opened();
+        ctx.fontOverride = font;
         pages = CodexPages.all();
         int n = pages.size();
         ids = new String[n];

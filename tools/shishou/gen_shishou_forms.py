@@ -157,4 +157,7 @@ rib = []; prism([(-6, 0, 1.4, 1.2), (84, 0, 1.4, 1.2)], rect, rib, FLAT, EDGE)
 q += [xform(x, 1.0, 0.0, 0.0, T + 0.7) for x in rib]                       # raised midrib
 sc = 0.95
 q += [xform(x, sc, 0.0, 46 - 36 * sc, T + 1.9) for n in EMBLEM for x in part(n)]
-build("shishou_form_shield", q, SW * 0.95)
+build("shishou_shield", q, SW * 0.95)
+_p = os.path.join(R, "weapon_meshes", "shishou_shield.txt")          # a shield mesh is upright (ShieldFrameTest)
+_s = open(_p).read().replace(" 44.750 ", " 90.000 ", 1)
+open(_p, "w").write(_s)

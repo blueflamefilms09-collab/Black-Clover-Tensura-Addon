@@ -5,9 +5,9 @@ from PIL import Image, ImageDraw
 
 R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "src", "main", "resources", "assets", "anime_multiverse")
 for form in ("katana", "spear", "daggers", "greatsword", "shield"):
-    skin = Image.open(os.path.join(R, "textures", "entity", "weapon", "shishou_form_%s.png" % form)).convert("RGBA")
+    skin = Image.open(os.path.join(R, "textures", "entity", "weapon", ("shishou_shield.png" if form == "shield" else "shishou_form_%s.png" % form))).convert("RGBA")
     quads = []
-    for line in open(os.path.join(R, "weapon_meshes", "shishou_form_%s.txt" % form)):
+    for line in open(os.path.join(R, "weapon_meshes", ("shishou_shield.txt" if form == "shield" else "shishou_form_%s.txt" % form))):
         t = line.split()
         if not t or t[0] != "qn" or t[1] != "0": continue
         v = [[float(x) for x in t[2 + i * 8: 10 + i * 8]] for i in range(4)]
