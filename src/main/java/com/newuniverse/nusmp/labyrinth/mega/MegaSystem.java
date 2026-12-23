@@ -60,6 +60,7 @@ public final class MegaSystem {
         com.newuniverse.nusmp.labyrinth.mega.flow.FlowRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.gear.GearRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.party.PartyRegistry.register(bus);
+        EmptyChunks.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);
         com.newuniverse.nusmp.labyrinth.mega.rift.RiftRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicsRegistry.register(bus);
         com.newuniverse.nusmp.labyrinth.mega.foundry.FoundryRegistry.register(bus);
