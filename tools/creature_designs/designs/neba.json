@@ -1,0 +1,41 @@
+{
+ "id": "neba",
+ "plan": "golem",
+ "material": "plain",
+ "colors": {
+  "main": "#4a637c",
+  "accent": "#6ca28d",
+  "belly": "#8ba4b5",
+  "dark": "#243244",
+  "eye": "#12efff",
+  "glow": "#12efff",
+  "horn": "#f2e8d0",
+  "membrane": "#8ba4b5",
+  "shell": "#4a637c",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "hip": 5,
+  "width": 20,
+  "tall": 15,
+  "head": 8,
+  "arm": 9,
+  "leg": 9
+ },
+ "extras": [
+  {
+   "kind": "orbs",
+   "bone": "body",
+   "at": [
+    0,
+    24,
+    3
+   ],
+   "count": 3,
+   "radius": 9,
+   "size": 3,
+   "color": "accent"
+  }
+ ],
+ "scale": 0.569
+}

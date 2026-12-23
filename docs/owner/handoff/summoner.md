@@ -220,3 +220,6 @@ Jointed models built part by part from the turnaround sheets (tools/creature_vox
 
 ## Ability gaps closed (owner: "the abilities and functions too")
 Appo, Kinton, Tater, Peachy (awakened) now restore magicule (instant share of max; 60 s cooldown so it is no battery). Teddy Crush pierces 30% armour. Pion Vital Stab executes weak non-boss foes. Moley digs the ore its sneaking owner looks at (6 blocks; claims, mayInteract and mobGriefing respected; one block per 5 s per mole). Still approximate: Mousey squeezing through gaps, Neba mimic, Poppo messages. Not tried in game.
+
+## Current models: made with creature_designer.py (supersedes both sections about the 48 above)
+Owner asked for the same tool as the older creatures (55 of their 56 models are exactly its output). tools/creature_designs/make_designs.py writes designs/<id>.json and installs models, textures, animations and card renders, scaled to rank height; up to 109 boxes each. Not Blockbench or Blender. The jointed sheet models, build_parts.py and tools/blockbench/creatures/*.bbmodel describe the previous version and are not used. Not seen in game. Humanoids and the ring and sword are the furthest from their sheets.

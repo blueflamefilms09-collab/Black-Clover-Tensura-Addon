@@ -1,0 +1,44 @@
+{
+ "id": "wally",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#844a2f",
+  "accent": "#c38252",
+  "belly": "#844a2f",
+  "dark": "#4a2416",
+  "eye": "#12efff",
+  "glow": "#12efff",
+  "horn": "#f2e8d0",
+  "membrane": "#844a2f",
+  "shell": "#844a2f",
+  "leaf": "#4f9a35",
+  "grass": "#6c931d"
+ },
+ "options": {
+  "hip": 9,
+  "width": 28,
+  "tall": 20,
+  "head": 8,
+  "arm": 7,
+  "leg": 7
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    30,
+    0
+   ],
+   "box": [
+    27,
+    3,
+    12
+   ],
+   "color": "grass"
+  }
+ ],
+ "scale": 0.55
+}

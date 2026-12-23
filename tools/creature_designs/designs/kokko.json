@@ -1,0 +1,34 @@
+{
+ "id": "kokko",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#fcf5f5",
+  "accent": "#e31d2e",
+  "belly": "#efdcca",
+  "dark": "#d8c4b0",
+  "eye": "#ffde39",
+  "glow": "#ffde39",
+  "horn": "#ffb020",
+  "membrane": "#efdcca",
+  "shell": "#fcf5f5",
+  "leaf": "#4f9a35",
+  "comb": "#e31d2e"
+ },
+ "options": {
+  "height": 11,
+  "girth": 13,
+  "length": 15,
+  "neck": 2,
+  "head": 9,
+  "beak": 3.5,
+  "crest": 3,
+  "span": 10,
+  "feathers": 5,
+  "feather_length": 7,
+  "tail": 7,
+  "tail_lift": 6
+ },
+ "extras": [],
+ "scale": 0.47
+}

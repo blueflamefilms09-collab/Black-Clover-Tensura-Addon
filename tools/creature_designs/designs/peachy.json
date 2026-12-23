@@ -1,0 +1,36 @@
+{
+ "id": "peachy",
+ "plan": "plant",
+ "material": "leaf",
+ "colors": {
+  "main": "#f99e8b",
+  "accent": "#f16c65",
+  "belly": "#fbb8a8",
+  "dark": "#1b2322",
+  "eye": "#72ffac",
+  "glow": "#72ffac",
+  "horn": "#f2e8d0",
+  "membrane": "#fbb8a8",
+  "shell": "#f99e8b",
+  "leaf": "#94ca4e"
+ },
+ "options": {
+  "height": 6,
+  "width": 18,
+  "tall": 19,
+  "leaves": 7,
+  "leaf": 9,
+  "profile": [
+   0.68,
+   0.95,
+   1,
+   0.86,
+   0.62,
+   0.66,
+   0.5
+  ],
+  "face": 0.72
+ },
+ "extras": [],
+ "scale": 1.23
+}

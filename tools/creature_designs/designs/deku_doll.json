@@ -1,0 +1,135 @@
+{
+ "id": "deku_doll",
+ "plan": "person",
+ "material": "cloth",
+ "colors": {
+  "main": "#8d542d",
+  "accent": "#723681",
+  "dark": "#362c3c",
+  "eye": "#78ffcf",
+  "glow": "#78ffcf",
+  "skin": "#d18a42",
+  "hair": "#8d542d",
+  "brow": "#8d542d",
+  "cloth": "#8d542d",
+  "gold": "#e2ba4d",
+  "metal": "#c5c9d3",
+  "belly": "#723681",
+  "horn": "#d3a33d",
+  "paper": "#f4ecd8",
+  "steel": "#c5c9d3",
+  "stone": "#8d8e9d",
+  "white": "#f3f1f4",
+  "sash": "#e2ba4d",
+  "cape": "#8d542d",
+  "pants": "#362c3c",
+  "chest": "#8d542d",
+  "ribbon": "#723681",
+  "lip": "#a33a3a",
+  "bone": "#e8dfc8",
+  "lace": "#f3f1f4",
+  "red": "#a41d22",
+  "obi": "#ab8eca",
+  "hem": "#e2ba4d",
+  "wax": "#f4ecd8",
+  "joint": "#362c3c"
+ },
+ "options": {
+  "outfit": "custom",
+  "face": "doll",
+  "hair": "none"
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    29,
+    0
+   ],
+   "box": [
+    11,
+    11,
+    10
+   ],
+   "color": "skin"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -2.7,
+    29.6,
+    -5.2
+   ],
+   "box": [
+    2.8,
+    2.2399999999999998,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    2.7,
+    29.6,
+    -5.2
+   ],
+   "box": [
+    2.8,
+    2.2399999999999998,
+    0.5
+   ],
+   "color": "eye"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    -2.7,
+    29.6,
+    -5.5
+   ],
+   "box": [
+    0.9,
+    0.7200000000000001,
+    0.5
+   ],
+   "color": "dark"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    2.7,
+    29.6,
+    -5.5
+   ],
+   "box": [
+    0.9,
+    0.7200000000000001,
+    0.5
+   ],
+   "color": "dark"
+  },
+  {
+   "kind": "box",
+   "bone": "head",
+   "at": [
+    0,
+    26,
+    -5.6
+   ],
+   "box": [
+    2,
+    1.8,
+    1.4
+   ],
+   "color": "hair"
+  }
+ ],
+ "scale": 0.348
+}

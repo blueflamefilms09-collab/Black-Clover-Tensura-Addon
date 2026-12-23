@@ -1,0 +1,53 @@
+{
+ "id": "appo",
+ "plan": "plant",
+ "material": "leaf",
+ "colors": {
+  "main": "#d61937",
+  "accent": "#8d0a27",
+  "belly": "#e8405a",
+  "dark": "#5d2b21",
+  "eye": "#72ffac",
+  "glow": "#72ffac",
+  "horn": "#f2e8d0",
+  "membrane": "#e8405a",
+  "shell": "#d61937",
+  "leaf": "#7bbe35"
+ },
+ "options": {
+  "height": 5,
+  "width": 17,
+  "tall": 17,
+  "leaves": 2,
+  "leaf": 7,
+  "profile": [
+   0.7,
+   0.92,
+   1,
+   1,
+   0.95,
+   0.82
+  ],
+  "face": 0.5
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    23,
+    0
+   ],
+   "to": [
+    2,
+    29,
+    0
+   ],
+   "w": 2,
+   "d": 2,
+   "color": "dark"
+  }
+ ],
+ "scale": 0.546
+}

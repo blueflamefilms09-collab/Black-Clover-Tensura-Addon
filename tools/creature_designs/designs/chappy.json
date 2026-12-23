@@ -1,0 +1,32 @@
+{
+ "id": "chappy",
+ "plan": "bird",
+ "material": "feather",
+ "colors": {
+  "main": "#c12728",
+  "accent": "#224382",
+  "belly": "#ee3d3e",
+  "dark": "#33333b",
+  "eye": "#ffde39",
+  "glow": "#ffde39",
+  "horn": "#33333b",
+  "membrane": "#ee3d3e",
+  "shell": "#c12728",
+  "leaf": "#4f9a35",
+  "tip": "#46dcc8"
+ },
+ "options": {
+  "height": 12,
+  "girth": 9,
+  "length": 14,
+  "neck": 2,
+  "head": 8,
+  "beak": 5,
+  "crest": 4,
+  "span": 16,
+  "tail": 17,
+  "tail_color": "mixed"
+ },
+ "extras": [],
+ "scale": 0.547
+}

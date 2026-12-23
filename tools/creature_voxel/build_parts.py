@@ -149,6 +149,7 @@ def portrait(quads):
     edge.alpha_composite(big); return edge
 
 if __name__ == "__main__":
+    if "--install" in sys.argv: raise SystemExit("superseded: use tools/creature_designs/make_designs.py --install")
     a = argparse.ArgumentParser(); a.add_argument("ids", nargs="*"); a.add_argument("--out"); a.add_argument("--install", action="store_true"); a = a.parse_args()
     assert a.install or a.out, "--out DIR for a preview, or --install"
     out = RES if a.install else a.out

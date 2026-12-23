@@ -1,0 +1,27 @@
+{
+ "id": "dogu",
+ "plan": "golem",
+ "material": "stone",
+ "colors": {
+  "main": "#c5634a",
+  "accent": "#8c342a",
+  "belly": "#ecc59d",
+  "dark": "#592b3d",
+  "eye": "#78ffcf",
+  "glow": "#78ffcf",
+  "horn": "#f2e8d0",
+  "membrane": "#ecc59d",
+  "shell": "#c5634a",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "hip": 8,
+  "width": 19,
+  "tall": 14,
+  "head": 11,
+  "arm": 6,
+  "leg": 8
+ },
+ "extras": [],
+ "scale": 0.624
+}

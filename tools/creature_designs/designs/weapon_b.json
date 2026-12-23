@@ -1,0 +1,93 @@
+{
+ "id": "weapon_b",
+ "plan": "jelly",
+ "material": "metal",
+ "colors": {
+  "main": "#fcf5e9",
+  "accent": "#e9b233",
+  "belly": "#bcd1ed",
+  "dark": "#5c7294",
+  "eye": "#30ebff",
+  "glow": "#30ebff",
+  "horn": "#f2e8d0",
+  "membrane": "#bcd1ed",
+  "shell": "#fcf5e9",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 24,
+  "bell": 2,
+  "arms": 0
+ },
+ "extras": [
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    24,
+    0
+   ],
+   "to": [
+    0,
+    2,
+    0
+   ],
+   "w": 6,
+   "d": 2,
+   "color": "main"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    0,
+    25,
+    0
+   ],
+   "to": [
+    0,
+    38,
+    0
+   ],
+   "w": 2.6,
+   "d": 2.6,
+   "color": "accent"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    -3,
+    27,
+    0
+   ],
+   "to": [
+    -17,
+    33,
+    1
+   ],
+   "w": 7,
+   "d": 1.2,
+   "color": "belly"
+  },
+  {
+   "kind": "limb",
+   "bone": "body",
+   "from": [
+    3,
+    27,
+    0
+   ],
+   "to": [
+    17,
+    33,
+    1
+   ],
+   "w": 7,
+   "d": 1.2,
+   "color": "belly"
+  }
+ ],
+ "scale": 1.053
+}

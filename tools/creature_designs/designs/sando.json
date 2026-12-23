@@ -1,0 +1,43 @@
+{
+ "id": "sando",
+ "plan": "golem",
+ "material": "plain",
+ "colors": {
+  "main": "#cd9d5b",
+  "accent": "#c57322",
+  "belly": "#f2e0bc",
+  "dark": "#626472",
+  "eye": "#12efff",
+  "glow": "#12efff",
+  "horn": "#f2e8d0",
+  "membrane": "#f2e0bc",
+  "shell": "#cd9d5b",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "hip": 6,
+  "width": 20,
+  "tall": 16,
+  "head": 7,
+  "arm": 7,
+  "leg": 6
+ },
+ "extras": [
+  {
+   "kind": "box",
+   "bone": "body",
+   "at": [
+    0,
+    17,
+    4
+   ],
+   "box": [
+    19,
+    15,
+    10
+   ],
+   "color": "belly"
+  }
+ ],
+ "scale": 0.421
+}

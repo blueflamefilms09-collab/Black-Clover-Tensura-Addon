@@ -1,6 +1,7 @@
 // Builds the 48 card creatures inside Blockbench (web app, driven with Playwright): groups and cubes through the editor's own API from the part
 // layout of tools/creature_voxel (build_parts.py), then saves a .bbmodel and exports the geo with Blockbench's Bedrock codec.
 //   node tools/blockbench/build_creatures.js [id ...]     (run build_parts.py --install first; needs web.blockbench.net)
+if (require.main === module) { console.log("superseded: the card creatures are now made by tools/creature_designs/make_designs.py; this script ignores cube rotation and would break them"); process.exit(1); }
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
 const ROOT = path.resolve(__dirname, '../..'), RES = path.join(ROOT, 'src/main/resources/assets/anime_multiverse');
