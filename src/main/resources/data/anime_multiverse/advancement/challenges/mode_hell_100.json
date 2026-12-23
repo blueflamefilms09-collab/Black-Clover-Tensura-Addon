@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:challenges/mode_hell",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.challenges.mode_hell_100.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.challenges.mode_hell_100.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": true
+  },
+  "criteria": {
+    "e_mode_hell_level_100": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mode.hell_level",
+        "arg": "100"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mode_hell_level_100"
+    ]
+  ],
+  "rewards": {
+    "experience": 1000
+  }
+}

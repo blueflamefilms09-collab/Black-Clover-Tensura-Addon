@@ -506,6 +506,17 @@ add(ch + "ten_pages_boss", ch + "root", "Armed and Ready", "Unlock ten pages and
     AND(ev("page.unlocked", 10), ev("boss.defeated", 3)), frame="goal", xp=150)
 add(ch + "lucius_all_stages", ch + "root", "Three Stages, One Life", "Push Lucius through all three stages.", "anime_multiverse:zogratis_hourglass",
     AND(ev("boss.phase", 1, "lucius:2"), ev("boss.phase", 1, "lucius:3")), frame="challenge", xp=400)
+# 7.10.0: the mode ladder (modeladder.ModeLadder fires mode.entered with the step's name once per player)
+add(ch + "mode_trial", ch + "root", "The First Trial", "\"Pain is the price of every step up.\" - the Gatekeeper. Climb from Normal to the Trial step of the mode ladder.",
+    "minecraft:iron_sword", ev("mode.entered", 1, "trial"), frame="goal", xp=50)
+add(ch + "mode_purgatory", ch + "mode_trial", "Purgatory", "\"Here the weak burn away and the strong are tempered.\" - the Gatekeeper. Climb to Purgatory.",
+    "minecraft:blaze_powder", ev("mode.entered", 1, "purgatory"), frame="goal", xp=100)
+add(ch + "mode_abyss", ch + "mode_purgatory", "Into the Abyss", "\"Look down long enough and it looks back.\" - the Gatekeeper. Climb to the Abyss.",
+    "minecraft:sculk_catalyst", ev("mode.entered", 1, "abyss"), frame="goal", xp=200)
+add(ch + "mode_hell", ch + "mode_abyss", "Welcome to Hell", "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
+    "minecraft:wither_skeleton_skull", ev("mode.entered", 1, "hell"), frame="challenge", xp=500)
+add(ch + "mode_hell_100", ch + "mode_hell", "Strongest in the End", "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step.",
+    "minecraft:nether_star", ev("mode.hell_level", 1, "100"), frame="challenge", hidden=True, xp=1000)
 
 # ================================================================================================= arcs and future
 ar = "arcs/"
