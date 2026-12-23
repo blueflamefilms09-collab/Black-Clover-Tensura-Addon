@@ -108,3 +108,8 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **KEPT:** `avatarPaintedBodies=false` gives every avatar your own skin as before. The nine other races keep your skin until their bodies are approved.
 **COST:** one small packet per avatar when a player starts seeing it; textures built once per race and colour choice.
 **CAVEATS:** head pieces were built by script, not Blockbench. Sitting and crouching poses of a painted avatar were not looked at.
+
+### Group 2 (owner approved the preview, 2026-12-23)
+**NEW:** painted human, goblin, merfolk, harpy, slime and dwarf bodies. New goblins start at 85 % height, new dwarves at 92 %.
+**CHANGED:** human avatars (the default) now wear the painted human instead of your skin; `avatarPaintedBodies=false` restores your skin for all.
+**CAVEATS:** harpies have feathers but no wings. Giant, wight and vampire still wear your skin.

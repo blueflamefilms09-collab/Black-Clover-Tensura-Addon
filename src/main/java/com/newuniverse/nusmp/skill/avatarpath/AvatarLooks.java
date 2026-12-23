@@ -8,13 +8,19 @@ public final class AvatarLooks {
 
     public record Body(boolean slim, int[] hair, int[] eyes) {}
 
-    public static final Map<String, Body> BODIES = Map.of(
-            "ELF", new Body(true, new int[]{0x9A723B, 0xB9944E, 0xD9BB6A, 0xF1D37F, 0xFFE390}, new int[]{0x1D5A3C, 0x54B06A}),
-            "ORC", new Body(false, new int[]{0x181720, 0x21202A, 0x2B2A35, 0x34323E, 0x3D3A47}, new int[]{0x7A2B10, 0xD9732C}),
-            "OGRE", new Body(false, new int[]{0x95929D, 0xB4B1BE, 0xD8D6DE, 0xF1EFF7, 0xFAF7FF}, new int[]{0x8A6A10, 0xE8C24A}),
-            "BEASTFOLK", new Body(true, new int[]{0x7B3110, 0x964A1C, 0xB06A30, 0xC58040, 0xD99853}, new int[]{0x8A6A10, 0xE8C24A}),
-            "DAEMON", new Body(false, new int[]{0x211638, 0x2C1E46, 0x3A2A55, 0x483461, 0x563E6D}, new int[]{0x8A1020, 0xFF4050}),
-            "LIZARDMAN", new Body(false, new int[]{0x193B3A, 0x224B46, 0x2F5A52, 0x39665B, 0x447363}, new int[]{0x8A6A10, 0xE8C24A}));
+    public static final Map<String, Body> BODIES = Map.ofEntries(
+            Map.entry("ELF", new Body(true, new int[]{0x9A723B, 0xB9944E, 0xD9BB6A, 0xF1D37F, 0xFFE390}, new int[]{0x1D5A3C, 0x54B06A})),
+            Map.entry("ORC", new Body(false, new int[]{0x181720, 0x21202A, 0x2B2A35, 0x34323E, 0x3D3A47}, new int[]{0x7A2B10, 0xD9732C})),
+            Map.entry("OGRE", new Body(false, new int[]{0x95929D, 0xB4B1BE, 0xD8D6DE, 0xF1EFF7, 0xFAF7FF}, new int[]{0x8A6A10, 0xE8C24A})),
+            Map.entry("BEASTFOLK", new Body(true, new int[]{0x7B3110, 0x964A1C, 0xB06A30, 0xC58040, 0xD99853}, new int[]{0x8A6A10, 0xE8C24A})),
+            Map.entry("DAEMON", new Body(false, new int[]{0x211638, 0x2C1E46, 0x3A2A55, 0x483461, 0x563E6D}, new int[]{0x8A1020, 0xFF4050})),
+            Map.entry("LIZARDMAN", new Body(false, new int[]{0x193B3A, 0x224B46, 0x2F5A52, 0x39665B, 0x447363}, new int[]{0x8A6A10, 0xE8C24A})),
+            Map.entry("HUMAN", new Body(false, new int[]{0x472318, 0x593222, 0x6A4630, 0x78543B, 0x866348}, new int[]{0x1F4F8A, 0x5B9AD9})),
+            Map.entry("GOBLIN", new Body(false, new int[]{0x2F1F16, 0x3D2B1F, 0x4A3A2A, 0x554533, 0x60503D}, new int[]{0x8A1020, 0xFF4050})),
+            Map.entry("MERFOLK", new Body(true, new int[]{0x07455F, 0x105E74, 0x1F7A8A, 0x2C939B, 0x3BACAC}, new int[]{0x6D3A78, 0xC679BD})),
+            Map.entry("HARPY", new Body(true, new int[]{0x8E3C72, 0xAB4F85, 0xC96A9A, 0xE07EA8, 0xF794B7}, new int[]{0x8A6A10, 0xE8C24A})),
+            Map.entry("SLIME", new Body(true, new int[]{0x2D629F, 0x3E82BF, 0x5AA8E0, 0x6FCAF9, 0x7EDCFF}, new int[]{0x1F4F8A, 0x5B9AD9})),
+            Map.entry("DWARF", new Body(false, new int[]{0x750F0E, 0x8F2319, 0xA8402C, 0xBC573C, 0xD0704E}, new int[]{0x1D5A3C, 0x54B06A})));
 
     public static final String[] HAIR_NAMES = {"Own", "Black", "Brown", "Blonde", "Red", "White", "Blue", "Pink"};
     public static final int[][] HAIR = {{0x181720, 0x21202A, 0x2B2A35, 0x34323E, 0x3D3A47}, {0x472318, 0x593222, 0x6A4630, 0x78543B, 0x866348}, {0x9A723B, 0xB9944E, 0xD9BB6A, 0xF1D37F, 0xFFE390}, {0x750F0E, 0x8F2319, 0xA8402C, 0xBC573C, 0xD0704E}, {0x95929D, 0xB4B1BE, 0xD8D6DE, 0xF1EFF7, 0xFAF7FF}, {0x192675, 0x26378F, 0x3A4FA8, 0x4A68BC, 0x5C84D0}, {0x8E3C72, 0xAB4F85, 0xC96A9A, 0xE07EA8, 0xF794B7}};

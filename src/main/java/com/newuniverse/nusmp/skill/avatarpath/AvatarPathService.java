@@ -125,6 +125,7 @@ public final class AvatarPathService {
         CloneEntity c = BodyDoubleSkill.summonClone(instance, p, p.level(), magicule, magicule, CloneEntity.CopySkill.NONE, at);
         c.removeAllEffects();
         i.family = family.name();
+        i.size = family == AvatarRules.Family.GOBLIN ? 85 : family == AvatarRules.Family.DWARF ? 92 : 100;
         AvatarGrowth.race(c, ResourceLocation.parse(family.baseRace));
         // plain clothes of its own; the owner's inventory is never copied
         c.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));

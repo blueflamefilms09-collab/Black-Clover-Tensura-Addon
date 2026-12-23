@@ -16,8 +16,8 @@ class AvatarLooksTest {
         String root = "src/main/resources/assets/anime_multiverse/";
         for (var e : AvatarLooks.BODIES.entrySet()) {
             String family = e.getKey().toLowerCase(Locale.ROOT);
-            assertTrue(new File(root + "geo/entity/pmx_avatar_" + family + ".geo.json").isFile(), family);
-            assertTrue(new File(root + "textures/entity/pmx_avatar_" + family + ".png").isFile(), family);
+            // head pieces are optional (humans have none), but a model never comes without its texture
+            assertTrue(new File(root + "geo/entity/pmx_avatar_" + family + ".geo.json").isFile() == new File(root + "textures/entity/pmx_avatar_" + family + ".png").isFile(), family);
             var image = ImageIO.read(new File(root + "textures/entity/avatar/" + family + ".png"));
             var colours = new HashSet<Integer>();
             for (int x = 0; x < image.getWidth(); x++) for (int y = 0; y < image.getHeight(); y++) colours.add(image.getRGB(x, y) & 0xFFFFFF);
