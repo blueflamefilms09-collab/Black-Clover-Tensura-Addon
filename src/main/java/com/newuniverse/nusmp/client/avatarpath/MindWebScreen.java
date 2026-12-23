@@ -45,6 +45,9 @@ public final class MindWebScreen extends Screen {
 
     void update(CompoundTag s) { state = s; }
 
+    /** For the screenshot run. */
+    public void showTab(int t) { tab = t; }
+
     /** The God's map is live: ask again every 2 s while it is open. */
     @Override
     public void tick() {
