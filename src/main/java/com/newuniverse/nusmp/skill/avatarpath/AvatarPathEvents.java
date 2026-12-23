@@ -28,6 +28,13 @@ final class AvatarPathEvents {
         return i == null ? new Ref(level.getServer(), t.getUUID("owner"), new AvatarRoster.Individual(), -1) : new Ref(level.getServer(), t.getUUID("owner"), i, t.getInt("gen"));
     }
 
+    /** Whoever starts to see an avatar is told how to draw it. */
+    static void onTrack(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking e) {
+        Ref r = ref(e.getTarget());
+        if (r != null && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look((CloneEntity) e.getTarget(), r.avatar));
+    }
+
     /** A body that is not the record's current one (dismissed or replaced while unloaded) never comes back. */
     static void onJoin(EntityJoinLevelEvent e) {
         Ref r = ref(e.getEntity());

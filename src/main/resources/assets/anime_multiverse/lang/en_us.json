@@ -22939,5 +22939,6 @@
   "anime_multiverse.skill.msg.avatarpath.two_near": "The chosen avatar and one more must be within 16 blocks.",
   "anime_multiverse.skill.msg.avatarpath.two_faces": "%s is the Hero, %s the Demon King.",
   "anime_multiverse.skill.msg.avatarpath.novel_off": "Convergence is switched off on this server.",
-  "anime_multiverse.skill.msg.avatarpath.converged": "Your avatars gather at %s."
+  "anime_multiverse.skill.msg.avatarpath.converged": "Your avatars gather at %s.",
+  "anime_multiverse.skill.msg.avatarpath.need_customize": "Unlock Customize first."
 }

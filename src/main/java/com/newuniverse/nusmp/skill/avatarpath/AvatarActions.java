@@ -86,6 +86,7 @@ public final class AvatarActions {
                     }
                     case "name" -> AvatarPathService.rename(p, i, word);
                     case "skill" -> AvatarGrowth.toggle(p, i, word);
+                    case "hair", "eyes", "height" -> restyle(p, o, i, action, parse(word));
                     case "lend" -> { int from = parse(word); if (from >= 1 && from <= all.size()) AvatarGod.lend(p, instance, i, all.get(from - 1)); }
                     case "order" -> AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(word));
                     case "persona" -> {
@@ -148,6 +149,9 @@ public final class AvatarActions {
             if (i.id.equals(o.selected)) t.putInt("selected", n);
             CompoundTag a = new CompoundTag();
             a.putString("name", i.name);
+            a.putInt("hair", i.hair);
+            a.putInt("eyes", i.eyes);
+            a.putInt("size", i.size);
             a.putInt("birth", i.birth);
             a.putString("family", i.family);
             a.putString("state", i.lost() ? "lost" : i.pendingUntil > 0 ? "dying" : AvatarFocus.focused(p.getUUID()) && i.id.equals(o.selected) ? "focus" : i.out ? "out" : "stored");
@@ -185,6 +189,19 @@ public final class AvatarActions {
         if (c == null) return;
         if (c.getTarget() != null) a.putString("sees", c.getTarget().getName().getString());
         a.putBoolean("danger", !c.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, c.getBoundingBox().inflate(12), m -> m instanceof net.minecraft.world.entity.monster.Enemy).isEmpty());
+    }
+
+    private static void restyle(ServerPlayer p, AvatarRoster.Owner o, AvatarRoster.Individual i, String what, int choice) {
+        if (!o.bought.contains(AvatarRules.Unlock.CUSTOMIZE)) { AvatarPathService.say(p, "need_customize", "Unlock Customize first."); return; }
+        if (what.equals("hair")) i.hair = Math.floorMod(choice, AvatarLooks.HAIR_NAMES.length);
+        else if (what.equals("eyes")) i.eyes = Math.floorMod(choice, AvatarLooks.EYE_NAMES.length);
+        else i.size = AvatarLooks.SIZES[Math.floorMod(choice, AvatarLooks.SIZES.length)];
+        AvatarRoster.get(p.server).setDirty();
+        CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
+        if (c != null) {
+            AvatarPathService.dress(c, i);
+            AvatarPathService.snapshot(c, i);
+        }
     }
 
     private static ListTag list(List<String> ids) {

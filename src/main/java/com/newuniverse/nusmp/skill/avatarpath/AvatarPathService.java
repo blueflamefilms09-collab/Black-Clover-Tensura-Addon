@@ -140,6 +140,7 @@ public final class AvatarPathService {
         i.out = true;
         AvatarGrowth.share(p, c, i);
         AvatarGrowth.birthTrait(p, c, o, i);
+        dress(c, i);
         applyOrder(c, i.order);
         o.avatars.put(i.id, i);
         o.selected = i.id;
@@ -209,9 +210,22 @@ public final class AvatarPathService {
         }
         AvatarGrowth.share(p, c, i);
         applyOrder(c, i.order);
+        dress(c, i);
         snapshot(c, i);
         AvatarRoster.get(p.server).setDirty();
         return true;
+    }
+
+    static AvatarPathNet.Look look(CloneEntity c, AvatarRoster.Individual i) {
+        return new AvatarPathNet.Look(c.getId(), AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes);
+    }
+
+    /** Gives the body its height and tells whoever can see it how to draw it. */
+    public static void dress(CloneEntity c, AvatarRoster.Individual i) {
+        c.setHeight(i.size / 100f);
+        c.setWidth(i.size / 100f);
+        c.refreshDimensions();
+        net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(c, look(c, i));
     }
 
     /** The loaded body of a record, or null (stored, or in an unloaded chunk). One index look up per level. */

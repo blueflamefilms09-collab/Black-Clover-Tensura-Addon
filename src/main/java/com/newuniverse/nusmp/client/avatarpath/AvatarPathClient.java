@@ -24,13 +24,19 @@ public final class AvatarPathClient {
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(RETURN));
         AvatarPathNet.clientFocus = id -> entity = id;
+        AvatarPathNet.clientLook = look -> AvatarCloneRenderer.LOOKS.put(look.entity(), look);
+        modBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, (net.neoforged.neoforge.client.event.EntityRenderersEvent.RegisterRenderers e) ->
+                e.registerEntityRenderer(io.github.manasmods.tensura.registry.entity.HumanEntityTypes.CLONE.get(), AvatarCloneRenderer::new));
         AvatarPathNet.clientWeb = (state, open) -> {
             Minecraft mc = Minecraft.getInstance();
             if (mc.screen instanceof MindWebScreen web) web.update(state);
             else if (open) mc.setScreen(new MindWebScreen(state));
         };
         NeoForge.EVENT_BUS.addListener(AvatarPathClient::tick);
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> entity = -1);
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
+            entity = -1;
+            AvatarCloneRenderer.LOOKS.clear();
+        });
     }
 
     private static void tick(ClientTickEvent.Post event) {

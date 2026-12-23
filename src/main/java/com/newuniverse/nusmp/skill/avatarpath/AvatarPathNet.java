@@ -39,6 +39,21 @@ public final class AvatarPathNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** How to draw one avatar: its race family ("" = your own skin) and colour choices. */
+    public record Look(int entity, String family, int hair, int eyes) implements CustomPacketPayload {
+        public static final Type<Look> TYPE = new Type<>(id("avatar_look"));
+        public static final StreamCodec<FriendlyByteBuf, Look> STREAM_CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeVarInt(p.entity());
+            buf.writeUtf(p.family(), 32);
+            buf.writeVarInt(p.hair());
+            buf.writeVarInt(p.eyes());
+        }, buf -> new Look(buf.readVarInt(), buf.readUtf(32), buf.readVarInt(), buf.readVarInt()));
+
+        @Override public Type<Look> type() { return TYPE; }
+    }
+
+    public static volatile java.util.function.Consumer<Look> clientLook;
+
     public record Focus(int entity) implements CustomPacketPayload {
         public static final Type<Focus> TYPE = new Type<>(id("avatar_focus"));
         public static final StreamCodec<FriendlyByteBuf, Focus> STREAM_CODEC = StreamCodec.of((buf, p) -> buf.writeVarInt(p.entity()), buf -> new Focus(buf.readVarInt()));
@@ -77,6 +92,7 @@ public final class AvatarPathNet {
             AvatarPossession.end(p, false);
         } }));
         r.playToServer(Act.TYPE, Act.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.run(p, payload.action(), payload.number(), payload.word()); }));
+        r.playToClient(Look.TYPE, Look.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientLook != null) clientLook.accept(payload); }));
         r.playToClient(Web.TYPE, Web.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientWeb != null) clientWeb.accept(payload.state(), payload.open()); }));
         r.playToClient(Focus.TYPE, Focus.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { IntConsumer c = clientFocus; if (c != null) c.accept(payload.entity()); }));
     }

@@ -359,14 +359,28 @@ public final class ClientShot {
                     var held = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).orElseThrow();
                     var look = sp.getLookAngle().multiply(1, 0, 1).normalize();
                     var side = new net.minecraft.world.phys.Vec3(-look.z, 0, look.x);
-                    for (int k = -1; k <= 1; k++) com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.make(sp, held, sp.position().add(look.scale(3)).add(side.scale(k * 1.5)), 1000);
+                    var server = sp.server;
+                    String[] races = {"ELF", "ORC", "OGRE", "BEASTFOLK", "DAEMON", "LIZARDMAN"};
+                    for (int k = 0; k < races.length; k++) {                // one of each painted race, in a row, facing us
+                        var at = sp.position().add(look.scale(4.5)).add(side.scale((k - 2.5) * 1.2));
+                        var i = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.make(sp, held, at, 1000);
+                        i.family = races[k];
+                        var c = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(server, sp.getUUID(), i);
+                        if (c == null) continue;
+                        c.setStatic(true);
+                        c.moveTo(at.x, at.y, at.z, sp.getYRot() + 180, 0);
+                        c.setYBodyRot(sp.getYRot() + 180);
+                        c.setYHeadRot(sp.getYRot() + 180);
+                        com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.dress(c, i);
+                    }
                 });
                 stage = 101;
                 wait = 60;
             }
-            case 101 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 102; wait = 20; }
-            case 102 -> { shot(mc, "system_avatars_0_world"); mc.options.setCameraType(CameraType.FIRST_PERSON); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
-            case 103 -> { shot(mc, "system_avatars_1_web"); avatarTab(mc, 2); stage = 104; wait = 15; }
+            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = 102; wait = 20; }
+            case 102 -> { shot(mc, "system_avatars_0_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
+            case 103 -> { shot(mc, "system_avatars_1_web"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showLooks(true); stage = 109; wait = 15; }
+            case 109 -> { shot(mc, "system_avatars_7_look"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showLooks(false); avatarTab(mc, 2); stage = 104; wait = 15; }
             case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
             case 105 -> { shot(mc, "system_avatars_3_orders"); mc.setScreen(null); avatarScene(mc, p, sp -> { com.newuniverse.nusmp.skill.avatarpath.AvatarGod.evolve(sp); AvatarShots.open(sp); }); stage = 106; wait = 40; }
             case 106 -> { shot(mc, "system_avatars_4_god"); avatarTab(mc, 4); stage = 107; wait = 15; }
