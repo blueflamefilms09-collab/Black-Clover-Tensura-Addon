@@ -47,6 +47,9 @@ public final class OrderRules {
     public static final Set<Rule> BUILT = EnumSet.allOf(Rule.class);
 
     /** Rebel needs no seal, no key and no price: whoever holds the skill has it. It keeps its mode number, because the numbers never move. */
+    /** Client: what the game rule nusmpOwnRingsFirstPerson last said. */
+    public static volatile boolean ownRingsSeen;
+
     public static boolean passive(Rule r) { return r == Rule.REBEL; }
 
     /** The rules a New Order can hold (its modes); Themis has all of them. */
@@ -273,6 +276,15 @@ public final class OrderRules {
     }
 
     /** The next open rule on the wheel from {@code mode}; {@code mode} itself when nothing else is open. */
+    public static int nextKey(int mode, boolean back, boolean themis, double mastery) {       // mode 0 = the Rule Wheel, mode m = rule m - 1
+        int n = (themis ? Rule.values().length : NEW_ORDER_MODES) + 1;
+        for (int i = 1; i <= n; i++) {
+            int m = Math.floorMod(mode + (back ? -i : i), n);
+            if (m == 0 || open(rule(m - 1), themis, mastery)) return m;
+        }
+        return mode;
+    }
+
     public static int next(int mode, boolean back, boolean themis, double mastery) {
         int n = themis ? Rule.values().length : NEW_ORDER_MODES;
         for (int i = 1; i <= n; i++) {

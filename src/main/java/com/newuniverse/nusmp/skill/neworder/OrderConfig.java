@@ -43,7 +43,7 @@ public final class OrderConfig {
     }
 
     /** The setting AND the live game rule {@code nusmpNewOrder}. */
-    public static boolean enabled(Level level) { return get(NEW_ORDER) && NUGameRules.newOrder(level); }
+    public static boolean enabled(Level level) { return NUGameRules.newOrder(level); }   // the game rule alone (owner): the config switch below no longer counts
     public static double power() { return get(POWER); }
     public static double bodyPower() { return get(BODY_POWER); }
     public static boolean bodyGear() { return get(BODY_GEAR); }

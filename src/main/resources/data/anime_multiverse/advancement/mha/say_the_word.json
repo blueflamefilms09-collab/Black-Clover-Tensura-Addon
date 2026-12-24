@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:tab/mha",
+  "display": {
+    "icon": {
+      "id": "minecraft:bell"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.say_the_word.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.say_the_word.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_new_order": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "new_order"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_new_order"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

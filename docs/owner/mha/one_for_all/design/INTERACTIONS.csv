@@ -1,0 +1,29 @@
+power,as,result,why,status
+Tensura skills in general,either,"One For All pays magicule but its hits are blows of the body, not magic","superhero power, not magic",ours
+Tensura theft skills,against you,cannot take it. One random open quirk sleeps for 5 minutes. Not while New Order's Rebel or the same thief did it in the last 5 minutes,story: it cannot be taken by force; Danger Sense was,ours
+Tensura copy skills,against you,refused with a message,one holder at a time,ours
+Tensura danger_sense,same player,both work. Ours dodges and overloads; theirs only warns. The name on screen is 'Danger Sense (One For All)',name clash,read in the mod's files
+Tensura anti_skill,against you,"everything stops, also Full Cowl; clocks and rests keep running",mod law,read in the mod's files
+Silence,against you,nothing: no words are spoken,,ours
+Damage caps (BalanceLaw),against players,"one move 40% of max health at most; one Overdrive 80%; holds 3 s at most, less each time",mod law,read in the mod's files
+Bosses,foe,"no pull, no throw, hold 1 s, Low Gear at half speed for 1 s, Transmission hold 0.5 s",mod law,ours
+New Order: Bind,against you,holds you as it holds others; Deku Overlay (evolved) breaks out,story: whips move a body that cannot move,ours
+New Order: a rule against striking,against you,counts for every Smash and kick,a Smash is a strike,ours
+New Order: Vacuum,against you,clears smoke; Float still works; the Gearshift clock runs twice as fast,no air to breathe,ours
+New Order: Rebel,you against them,"One For All steals nothing, so Rebel never answers",,read in the mod's files
+New Order and Themis: rules,you against them,"Gearshift cannot slow a rule, a seal or a dome, only bodies and shots",,ours
+"New Order, friend",ally,"Hero and Star: within 16 blocks of each other, recoil 25% smaller, seals rest 1 s less",story: feared together,ours
+Anti-Magic,against you,"cuts whips, chains, smoke and the Deku Overlay net. Full Cowl, Smash, Fa Jin and Gearshift on your own body stay",body strength is not magic,ours
+Anti-Magic swords,in your hand,"work; Full Cowl makes them faster and harder. A Smash uses the fist, not the sword",,ours
+Shinso sword,in your hand,as above. A Shinso shot fired while a gear is on is NOT made faster,it would be far too strong,ours
+Shinso shot,against you,Danger Sense warns; the dodge works once per rest. Catch cannot stop it,a sword growing longer is not a flying thing,ours
+Smoke Screen spell (book),either,"both can exist; they do not add up, the stronger blindness counts","same idea, other look",read in the mod's files
+Mana Zone and other sensing,against your smoke,someone who senses mana sees you in the smoke as a faint shape,smoke only blocks eyes,ours
+Spells that fly,against you,Catch stops small ones like arrows; big or boss spells only slow by half,,ours
+Relic or spell speed boosts,same player,"do not add to Gearshift: the larger counts, +120% at most",server load and fairness,ours
+Other fast-flight powers,same player,do not add to Float,,ours
+Time powers,against you,time stop beats Gearshift,speed is not time,ours
+Half-Cold Half-Hot,foe,ice holds you like any hold; a Smash or Fa Jin at 50% breaks out. Fire and ice do not stop smoke,,ours; that skill is a design too
+Friends and party,ally,"never hit, pulled or slowed. They can be saved with Blackwhip and lent a gear, and can switch both off",,"planned, not checked in code"
+Teleport,foe,"a teleport ends whip holds, Low Gear and Transmission",no pulling across the world,ours
+Claimed land and arenas,world,"no block ever breaks there, also with Shatter on",,"planned, not checked in code"

@@ -23,7 +23,7 @@ class AdvancementTabsTest {
     private static final TreeSet<String> TABS = new TreeSet<>(java.util.List.of(
             "root", "tab/story", "tab/skills", "tab/souls_elements", "tab/followers",
             "tab/bosses", "tab/dungeon", "tab/relics", "tab/sagas_more",
-            "tab/sword"));
+            "tab/sword", "tab/mha"));                                // Reincarnated as a Sword: the Black Cat; My Hero Academia: New Order
 
     private static Map<String, JsonObject> load() throws Exception {
         Map<String, JsonObject> m = new HashMap<>();
