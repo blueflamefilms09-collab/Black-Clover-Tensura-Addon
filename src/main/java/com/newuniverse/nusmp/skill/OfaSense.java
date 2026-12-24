@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.skill;
 
+import com.newuniverse.nusmp.balance.BalanceLaw;
 import com.newuniverse.nusmp.NUGameRules;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.skill.ofa.OfaRules;
