@@ -3,7 +3,7 @@
 ## 7.31.1: Summoner followers stop taking "tick, tick" damage and show their real names
 
 - **FIXED, the ticking damage:** a follower that used a Tensura skill got a share of your EP, and our code set a flag that Tensura reads as "this creature is not set up yet". On the next chunk load, dimension change or login Tensura reset the follower's maximum aura but kept the big aura. Aura above the maximum makes Tensura put Insanity on it: soul damage every two seconds with a hit sound, for ever (it "died", the 7.6.1 guard healed it, and it started again). The flag is no longer set; followers from older saves are brought back under their maximum when they load; and soul damage with no attacker, or from the follower's own side, is stopped before the sound.
-- **FIXED, the names:** 48 of the 55 followers (Mousey, Hopper, Chappy, ...) had no name in the language file, so the game showed the id. All 55 have one now, and a test fails if a new follower has none.
+- **FIXED, the names:** 48 of the 103 followers (Mousey, Hopper, Chappy, ...) had no name in the language file, so the game showed the id. All 103 have one now, and a test fails if a new follower has none.
 - **KEPT:** killing a follower still gives no EP (now through Tensura's `no_max_ep_plunder` tag); enemies' soul attacks still hurt followers; all numbers unchanged.
 - **COST:** one check when a follower loads and one per soul hit; no packets, nothing per tick.
 - **ADMIN / TESTS:** no new commands; self-test `summoner.calm` (gives a follower EP, saves and loads it, checks its aura and its soul health); `SummonSpeciesTest` names check.
