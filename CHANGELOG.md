@@ -1,5 +1,21 @@
 # Changelog
 
+## 7.35.4: Every move of a skill can be used
+
+- **FIXED, skills stuck on their first move:** the 27 skills of Allen's party, Creator of Avatars, God of Avatars, Silver-Tongue (and Mephisto) and Client Under Contract could only use their first move; switching moves always went back to it. All their moves can be reached now. The cause was one missing answer in the class all our skills share, so new skills cannot fall into it again.
+- **KEPT:** every number, move, cost, cooldown and look. Skills that had their own wheel keep it.
+- **COST:** none.
+- **ADMIN / TESTS:** no new commands; `/skilltest` works as before; `PartyWheelTest`.
+- **NOT DONE / caveats:** not played in a real game yet. Stronger party moves and weapon rules are a plan in the Summoner chat, waiting for the owner.
+
+## 7.35.3: Robes, hip plates and horns lean the right way
+
+- **FIXED, looks:** parts of 13 follower armours (Aurora Maid, Cinder Sage, Clockwork, Crimson Sovereign, Dawnbreaker, Ember Archmage, Gale Lancer, Hollow Star, Last Bulwark, Stonehide, Veil Empress, War Doll, Winterfang) and four dungeon characters (Jean du Vix, Legendary Skeleton, Elder Zombie Spearer, Ogre Zombie) were tilted the wrong way: robes and hip plates cut into the legs, horns bent inward. They flare out now, as they were designed.
+- **KEPT:** every colour, face, texture, part and number; only the angle of the wrong parts changed. Cloaks, hoods and hats that were already right are untouched.
+- **COST:** none (same models, same number of cubes).
+- **ADMIN / TESTS:** no new commands; `TiltedPartsTest` keeps robes and hip plates from leaning into the legs again.
+- **NOT DONE / caveats:** checked with the preview tool set to draw like the game, not seen in a real game yet.
+
 ## 7.35.2: The last failing server checks
 
 - **FIXED, monster squads:** when a squad's leader falls, the survivors now lose their nerve, as the rules of 1.99.0 say: the front line gets angry (25% faster, hits 30% harder), shooters and healers run. It never happened before, because the squad chose a new leader first. No number changed. Setting `moraleBreak` (`mixed`, `flee`, `enrage`).

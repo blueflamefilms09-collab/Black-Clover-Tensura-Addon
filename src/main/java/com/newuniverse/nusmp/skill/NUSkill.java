@@ -96,6 +96,10 @@ public abstract class NUSkill extends Skill {
     }
     private static final int[] ULTIMATE_COLOURS = {0xFFD34D, 0xFF5A3C, 0xFFD34D}, UNIQUE_COLOURS = {0x5CF0F0, 0xA58BFF, 0x5CF0F0}, EXTRA_COLOURS = {0xFFB347, 0xFFE27A, 0xFFB347};
 
+    /** Tensura's own answer is always 0, so a skill with several moves that forgets this could only ever use its first one (Allen's party, the avatars, the contracts). Default: turn through all of them. */
+    @Override
+    public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), Math.max(1, getModes(instance))); }
+
     /** 5.78.0: a skill that only gave getModeId showed the raw key in the Tensura menu; the name now falls back to the id's last word, spaced and capitalised. Skills that override this keep their own. */
     @Override
     public net.minecraft.network.chat.Component getModeName(ManasSkillInstance instance, int mode) {
