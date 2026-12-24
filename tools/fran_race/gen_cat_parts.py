@@ -1,4 +1,4 @@
-"""Black Cat ears and tail, three steps: writes preview geo + texture and renders front / side / back. Preview only, not wired into the mod.
+"""Black Cat ears and tail, three steps: writes preview geo + texture and renders front / side / back. With --assets it also writes the game files (assets/anime_multiverse/black_cat, textures/entity/black_cat_parts.png).
 Run: python tools/fran_race/gen_cat_parts.py OUT_DIR. Script-written cubes (no Blender or Blockbench in the session)."""
 import json, random, sys
 from pathlib import Path
@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT / "npc_skin_guide/tools"))
 import skin_render as sr
 
 FUR, STRIPE, INNER, GOLD = (30, 27, 38), (86, 74, 112), (122, 72, 100), (250, 196, 40)
-SW = {"fur": (0, FUR), "stripe": (16, STRIPE), "inner": (32, INNER)}
+SW = {"fur": (0, FUR), "stripe": (16, STRIPE), "inner": (32, INNER), "gold": (48, GOLD)}
 
 def texture():
     im = Image.new("RGBA", (64, 16)); r = random.Random(7)
@@ -31,7 +31,7 @@ def ear(side, step):
     for i, (w, s) in enumerate(rows[:-2]):          # inner ear: a thin plate just in front
         iw = w - 1.4
         out.append(cube((cx - iw / 2 + side * (s - w0 / 2 + w / 2) * 0.6, 32 + i, -2.15), (iw, 1, 0.2), "inner"))
-    return {"name": "ear_r" if side < 0 else "ear_l", "cubes": out}
+    return {"name": "ear_r" if side < 0 else "ear_l", "pivot": [side * 2, 32, -1], "cubes": out}
 
 def tail(step):
     """A chain of segments from the lower back (z+ is behind); each bends from the one before. Positive angle lifts the far end."""
@@ -48,6 +48,7 @@ def tail(step):
     return bones
 
 def geo(step):
+    assert step in (1, 2, 3)
     return {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": f"geometry.black_cat_{step}", "texture_width": 64, "texture_height": 16},
             "bones": [ear(-1, step), ear(1, step)] + tail(step)}]}
 
@@ -77,3 +78,7 @@ if __name__ == "__main__":
     sheet = Image.new("RGB", (rows[0].width, sum(r.height for r in rows) + 8)); y = 0
     for r in rows: sheet.paste(r, (0, y)); y += r.height + 4
     sheet.save(out / "black_cat_look_preview.png")
+    if "--assets" in sys.argv:
+        a = ROOT / "src/main/resources/assets/anime_multiverse"; (a / "black_cat").mkdir(exist_ok=True)
+        for step in (1, 2, 3): (a / f"black_cat/black_cat_{step}.geo.json").write_text(json.dumps(geo(step), indent=1) + "\n")
+        tex.save(a / "textures/entity/black_cat_parts.png")

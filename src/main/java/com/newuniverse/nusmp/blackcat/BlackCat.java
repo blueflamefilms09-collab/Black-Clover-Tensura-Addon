@@ -34,7 +34,10 @@ public final class BlackCat {
     private static final Logger LOG = LogUtils.getLogger();
     private static final ResourceLocation HUMAN = ResourceLocation.fromNamespaceAndPath("tensura", "human");
 
-    public static void init(IEventBus modBus) {
+    public static void init(IEventBus modBus, net.neoforged.fml.ModContainer container) {
+        container.registerConfig(net.neoforged.fml.config.ModConfig.Type.CLIENT, BlackCatLook.SPEC, "nusmp/nusmp-black-cat-client.toml");
+        modBus.addListener(BlackCatLook::registerPayloads);
+        BlackCatLook.register(NeoForge.EVENT_BUS);
         ConfigRegistry.registerConfig(new BlackCatConfig());          // before the race registry fills: the races read their stats from it
         BlackCatRaces.RACES.register(modBus);
         NeoForge.EVENT_BUS.addListener(BlackCatDeeds::onDamaged);

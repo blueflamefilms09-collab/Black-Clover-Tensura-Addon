@@ -12,4 +12,12 @@ Black Cat in Tensura's starting race menu; Beastfolk -> Black Cat evolution (mix
 
 **Cost:** nothing per tick; per damage/death event a type check, and a tag write only when a deed counts. No packets of its own.
 
-**Not done:** ears and tail, traits, black lightning, sword bond, advancements. Not seen in a game.
+**Not done:** traits, black lightning, sword bond, advancements. Not seen in a game.
+
+## Slice 2: ears and tail (look approved by the owner)
+
+**NEW:** `assets/anime_multiverse/black_cat/black_cat_1..3.geo.json`, `textures/entity/black_cat_parts.png`, `client/blackcat/BlackCatClient` (layer, twitch, sway, gold eyes at step 3),
+`blackcat/BlackCatLook` (step sync packet, client setting `nusmp/nusmp-black-cat-client.toml` `showCatParts` AUTO/ON/OFF; AUTO hides with TR Nightmares). **REPLACED:** nothing.
+**Models:** written by `tools/fran_race/gen_cat_parts.py` (script fallback: no Blender or Blockbench in the session, no .bbmodel).
+**Admin:** `/blackcat race` shows each step's look within a second. **Cost:** at most 26 cubes (~160 quads) per Black Cat in view, none past 64 blocks; one race check per player per second;
+a small packet only when the step changes or a player comes into view. **Not seen in a game.**
