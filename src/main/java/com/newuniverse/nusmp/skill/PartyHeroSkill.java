@@ -4,9 +4,12 @@ import com.newuniverse.nusmp.NUConfig;
 import com.newuniverse.nusmp.skill.PartyTable.Def;
 import com.newuniverse.nusmp.skill.PartyTable.Kind;
 import com.newuniverse.nusmp.skill.PartyTable.Move;
+import com.newuniverse.nusmp.skill.rules.PartyWeapons;
 import com.newuniverse.nusmp.skill.rules.UltimateClass;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.item.*;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -62,6 +65,8 @@ public class PartyHeroSkill extends NUSkill {
         Move mv = move(mode);
         int m = Math.floorMod(mode, ms().length);
         if (instance.onCoolDown(m)) { SkillUtil.fail(p, SkillMsg.t("party.cooldown", "Still recovering.")); return; }
+        PartyWeapons.Weapon need = NUConfig.partyWeapons() ? PartyWeapons.needed(def.hero(), mv.id()) : null;
+        if (need != null && !holds(p.getMainHandItem(), need) && !holds(p.getOffhandItem(), need)) { SkillUtil.fail(p, SkillMsg.t("party.weapon", "%s needs %s in your hand.", mv.name(), need.say)); return; }
         Component lock = locked(instance, p, mv);
         if (lock != null) { SkillUtil.fail(p, lock); return; }
         if (!payFor(instance, p, m)) return;
@@ -70,6 +75,16 @@ public class PartyHeroSkill extends NUSkill {
         cooldown(instance, m, Math.max(PartyTable.MIN_COOLDOWN, mv.cooldown()) * 20);
         fx(p, mv);
         grow(instance, p, 0.5 + 0.5 * def.tier());
+    }
+
+    private static boolean holds(ItemStack s, PartyWeapons.Weapon w) {
+        if (s.isEmpty()) return false;
+        var i = s.getItem();
+        boolean kind = switch (w) {
+            case SWORD -> i instanceof SwordItem; case AXE -> i instanceof AxeItem; case BOW -> i instanceof BowItem || i instanceof CrossbowItem;
+            case SPEAR -> i instanceof TridentItem; case STAFF -> false;
+        };
+        return kind || PartyWeapons.named(w, BuiltInRegistries.ITEM.getKey(i).getPath());
     }
 
     // ------------------------------------------------------------------------------------------------------- hooks for a hero with its own kit (KrenaSkill); the defaults are the shared behaviour
@@ -270,6 +285,8 @@ public class PartyHeroSkill extends NUSkill {
                     * (mv.has("undeadx2") && e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) ? 2.0 : 1.0);
             if (mv.has("noboss") && e.getMaxHealth() > 400f) raw *= 0.5;
             for (int i = 0; i < hits; i++) if (raw > 0 && SkillDamage.hit(p, e, raw, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true;
+            if (raw > 0 && now < d.getLong(DogoraSkill.K_DUAL) && SkillDamage.hit(p, e, raw * 0.5, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true;   // Dogora's second axe
+            if (raw > 0 && now < d.getLong(DogoraSkill.K_KAGU)) e.igniteForSeconds(4);                                                                              // Kagutsuchi
             if (mv.has("chain") && raw > 0) {       // Arcane Chain: the bolt jumps to the nearest foes of the first one (at most 2 more, 6 blocks)
                 int jumps = (int) mv.num("chain", 3) - 1;
                 for (LivingEntity j : SkillTargets.foes(p, e.position(), 6.0)) { if (j == e || jumps-- <= 0) continue; if (SkillDamage.hit(p, j, raw * 0.7, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true; }

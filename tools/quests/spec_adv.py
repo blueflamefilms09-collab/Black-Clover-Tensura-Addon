@@ -676,6 +676,11 @@ add(SU + "krena_overlord", SU + "party_unique", "The Overlord's Blade", "\"One c
     "minecraft:diamond_sword", ev("party.krena.move", 1, "overlord_sword"), frame="goal", xp=80)
 add(SU + "krena_rider", SU + "party_emperor", "Dragon Rider", "\"Hold on. We're going up.\" - Krena. Ride a friendly dragon follower with Mount Dragon.",
     "minecraft:nether_star", ev("party.krena.move", 1, "mount_dragon"), frame="challenge", xp=150)
+# Dogora's own kit (docs/owner/summoner_pack/party/dogora.md). Event (server): party.dogora.move <move id>, fired by DogoraSkill when a move lands. Hung under Krena's two, so the tab gets no new row.
+add(SU + "dogora_peerless", SU + "krena_overlord", "No One Beside It", "\"One swing. Stand back.\" - Dogora. Land Peerless Slash (Berserk Axe, 25 % mastery).",
+    "minecraft:blaze_powder", ev("party.dogora.move", 1, "peerless_slash"), frame="goal", xp=80)
+add(SU + "dogora_kagutsuchi", SU + "krena_rider", "The Fire God's Axe", "\"It burns. Good.\" - Dogora. Wake Kagutsuchi.",
+    "minecraft:fire_charge", ev("party.dogora.move", 1, "kagutsuchi"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

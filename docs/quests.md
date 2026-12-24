@@ -123,6 +123,7 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `arc.saga_clear` | saga id lower case (elf_reincarnation, spade_raid, wizard_king, seven_deadly_sins, danmachi) | a player's story closes a saga (every boss of it defeated), once per saga: arc/world/ArcWorldCredit.settle |
 | `arc.arena` | boss id lower case | a player is carried into a story arena by the Chronicle Sigil: arc/arena/ArcArenaTravel.enter |
 | `party.krena.move` | move id (e.g. `overlord_sword`) | Krena uses one of her own moves: skill/KrenaSkill |
+| `party.dogora.move` | move id (e.g. `peerless_slash`) | Dogora uses one of his own moves: skill/DogoraSkill |
 | `mode.entered` | step name (`trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
 | `mode.hell_level` | `100` | A player reaches Hell level 100: modeladder/ModeLadder |
 | `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
