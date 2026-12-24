@@ -23396,5 +23396,9 @@
   "advancement.anime_multiverse.dungeon.mega_stairs_earned_10.title": "Ten Honest Floors",
   "advancement.anime_multiverse.dungeon.mega_stairs_earned_10.desc": "\"One floor is luck. Ten is a habit.\" - an old dungeon explorer. Earn the stairs of ten floors.",
   "advancement.anime_multiverse.dungeon.mega_elite.title": "Bigger Than the Rest",
-  "advancement.anime_multiverse.dungeon.mega_elite.desc": "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon."
+  "advancement.anime_multiverse.dungeon.mega_elite.desc": "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
+  "anime_multiverse.skill.grimoire": "Grimoire",
+  "anime_multiverse.skill.grimoire.description": "Your grimoires in one skill. The modes are the pages of the open book; Next Book turns to your other one. Taking a grimoire in hand opens it.",
+  "anime_multiverse.skill.mode.grimoire_next_book": "Next Book",
+  "anime_multiverse.grimoire.one": "Your grimoires are one skill now: Grimoire."
 }
