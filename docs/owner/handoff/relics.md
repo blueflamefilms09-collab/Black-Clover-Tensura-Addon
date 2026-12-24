@@ -30,3 +30,4 @@
 - Not seen in a game. No admin command needed beyond /give. Changelog line: "Katanas remade, each with its own guard and particles, and worn in a sheath on the hip."
 - Owner: the carry look should apply to ALL weapons: preview in docs/owner/art/relics_carry first.
 - Not done: void origin, vassal_katana, white tiger, siderite, shishou form have no sheath yet (their meshes were not remade here).
+- 2026-12-24 16:55: carry/sheaths are KATANAS ONLY (owner); other weapons' carry waits until all redesigns are done. All 22 katanas have hip sheaths (tools/weaponkit/sheath_others.py for the five old looks). Owner: repetitive/useless relics may be merged, but propose a list first. Redesign batch 1 (five daggers, preview only): docs/owner/art/relics_daggers.
