@@ -21,6 +21,17 @@ Picture (drawn from the game's own shapes): `docs/owner/mha/flag_swords.png`.
 **TESTS** Run locally: OrderRulesTest 13, NewOrderLayerTest (with stand-in Minecraft classes) and 458 file-scan tests, all passed. Tests that need the game were not run; the full build is for release. Compile and server smoke: CI.
 
 **CAVEATS**
+- The owner approved the look from the picture ("Swords look good").
 - Not seen in a running game. The picture is an offline render of the same boxes, not an in-game screenshot.
 - Damage is read from the named weapon's own attack damage; enchantments and attributes added by other effects do not add to it.
 - Themis at 30% x 5 swords can reach 150% of weapon damage a second on one foe; one number in `OrderRules.swordShare` changes it.
+
+## New Order: the Giant as a copy of the player
+Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.png`.
+
+**NEW** A see-through copy of the owner, three times as tall, stands behind them in their pose with their held item (`client/neworder/GiantCopy`); its arm falls on the struck spot. Client setting `newOrder.giantCopy` (default true).
+**REPLACED** (with `giantCopy=true`): the Giant of air's blue figure and block fist.
+**KEPT** Both behind `giantCopy=false`; the warning ring, shock rings, sparks and ribbon; every number and all server code.
+**COST** One player model and one item more per standing Giant; one arm per blow, at most 16.
+**TESTS** NewOrderLayerTest with the setting both ways and 458 file-scan tests run locally; compile: CI. No server change, so no new self-test.
+**CAVEATS** Not seen in a game. No armour on the copy; its held item is solid, not see-through; it is not drawn while its owner is off screen.

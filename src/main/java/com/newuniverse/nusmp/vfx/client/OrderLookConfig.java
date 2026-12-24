@@ -8,13 +8,19 @@ public final class OrderLookConfig {
 
     public static final ModConfigSpec SPEC;
     private static final ModConfigSpec.DoubleValue SWORD_SIZE;
+    private static final ModConfigSpec.BooleanValue GIANT_COPY;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("newOrder");
         SWORD_SIZE = b.comment("Size of the flag swords of the Weapon rule as you see them (1 = as designed).").defineInRange("swordSize", 1.0, 0.3, 1.5);
+        GIANT_COPY = b.comment("The Giant rule: a see-through copy of its owner. false = the plain figure of air and its block fist.").define("giantCopy", true);
         b.pop();
         SPEC = b.build();
+    }
+
+    public static boolean giantCopy() {
+        try { return GIANT_COPY.get(); } catch (IllegalStateException notLoaded) { return true; }
     }
 
     /** Before the config is loaded (tests) the default stands in. */

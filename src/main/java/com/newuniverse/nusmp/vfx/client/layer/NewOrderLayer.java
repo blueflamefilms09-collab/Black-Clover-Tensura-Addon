@@ -37,8 +37,28 @@ public final class NewOrderLayer extends AbstractVfxLayer {
 
     /** How strongly the steel shows on this entity, 0 to 1 (the player renderer asks: client/neworder/SteelLayer). */
     public static float steel(int entity, float time) {
-        long[] s = STEEL.isEmpty() ? null : STEEL.get(entity);
+        return shows(STEEL, entity, time);
+    }
+
+    /** The Giants that stand, kept as the steel bodies are (client/neworder/GiantCopy draws them). */
+    private static final Map<Integer, long[]> GIANTS = new HashMap<>();
+    public static float giant(int entity, float time) { return shows(GIANTS, entity, time); }
+
+    /** A blow of a Giant on its way: whose, where, since when. */
+    public record Strike(int owner, net.minecraft.world.phys.Vec3 at, long start) {}
+    public static final int STRIKES = 16;
+    private static final java.util.List<Strike> STRIKING = new java.util.ArrayList<>();
+    public static java.util.List<Strike> strikes() { return STRIKING; }
+
+    private static float shows(Map<Integer, long[]> worn, int entity, float time) {
+        long[] s = worn.isEmpty() ? null : worn.get(entity);
         return s == null ? 0f : smooth((s[1] - time) / 8f) * smooth((time - s[2]) / 8f);
+    }
+
+    private static void wear(Map<Integer, long[]> worn, VfxInstance inst, long key, long now) {
+        worn.values().removeIf(s -> s[1] < now);
+        long[] was = worn.get(inst.payload.followEntity());
+        worn.put(inst.payload.followEntity(), new long[]{key, now + inst.duration, was == null ? now : was[2]});
     }
     private float frame = -1f;
     private long frameTick;
@@ -62,15 +82,21 @@ public final class NewOrderLayer extends AbstractVfxLayer {
             Live old = phase == OrderRules.FX_STAY ? live.get(key) : null;
             live.put(key, new Live(inst, old == null ? level.getGameTime() : old.since));
             if (OrderRules.fxRule(inst.seed) == Rule.BODY && OrderRules.fxShape(inst.seed) == OrderRules.BodyShape.TOUGH.ordinal()) {
-                STEEL.values().removeIf(s -> s[1] < level.getGameTime());
-                long[] was = STEEL.get(inst.payload.followEntity());
-                STEEL.put(inst.payload.followEntity(), new long[]{key, level.getGameTime() + inst.duration, was == null ? level.getGameTime() : was[2]});
+                wear(STEEL, inst, key, level.getGameTime());
             }
+            if (OrderRules.fxRule(inst.seed) == Rule.GIANT && OrderLookConfig.giantCopy()) wear(GIANTS, inst, key, level.getGameTime());
+        }
+        if (phase == OrderRules.FX_HIT && OrderRules.fxRule(inst.seed) == Rule.GIANT && OrderLookConfig.giantCopy()) {
+            STRIKING.removeIf(s -> level.getGameTime() - s.start > 60 || s.start > level.getGameTime());
+            var by = inst.payload.to();                                       // the blow is sent with where its owner stood
+            var owner = level.getNearestPlayer(by.x, by.y, by.z, 3, false);
+            if (owner != null && STRIKING.size() < STRIKES) STRIKING.add(new Strike(owner.getId(), inst.payload.from(), level.getGameTime()));
         }
         if (phase != OrderRules.FX_END) return;
         if (ended.size() > 128) ended.clear();
         ended.put(key, level.getGameTime());
         for (long[] s : STEEL.values()) if (s[0] == key) s[1] = Math.min(s[1], level.getGameTime() + 8);
+        for (long[] s : GIANTS.values()) if (s[0] == key) s[1] = Math.min(s[1], level.getGameTime() + 8);
     }
 
     @Override
@@ -198,7 +224,7 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                         mesh.ring(up(at, 0.45f), UP, size * (1f - 0.85f * t), 0.06f, PALE, segs);
                     }
                     float drop = Mth.clamp((age - OrderRules.GIANT_WARN_TICKS + 5f) / 5f, 0f, 1f), h = 7f * (1f - drop * drop);
-                    if (drop > 0f) {
+                    if (drop > 0f && !OrderLookConfig.giantCopy()) {          // else the arm of the copy falls (GiantCopy)
                         Vector3f f = up(at, 0.75f + h);
                         mesh.box(f, new Vector3f(side).mul(0.8f), new Vector3f(0, 0.7f, 0), new Vector3f(dir).mul(0.8f), 0xD08FC8FF);
                         for (int i = 0; i < 4; i++) mesh.box(up(f, -0.55f).add(new Vector3f(side).mul(0.6f - 0.4f * i)).add(new Vector3f(dir).mul(-0.75f)), new Vector3f(side).mul(0.17f), new Vector3f(0, 0.3f, 0), new Vector3f(dir).mul(0.25f), WHITE);
@@ -210,12 +236,14 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                 } else {                                                    // it stands behind you, three times your size, see-through
                     Vector3f g = new Vector3f(at).sub(new Vector3f(dir).mul(1.9f));
                     float k = 3f * in, sway = 0.04f * Mth.sin(age * 0.1f);
-                    part(g, side, dir, 0f, 1.13f + sway, 0f, 0.25f, 0.36f, 0.14f, k, 0x708FC8FF);
-                    part(g, side, dir, 0f, 1.74f + sway, 0f, 0.24f, 0.24f, 0.24f, k, 0x90B8DDFF);
-                    for (int i = -1; i <= 1; i += 2) {
-                        part(g, side, dir, 0.37f * i, 1.12f + sway, 0.05f, 0.11f, 0.37f, 0.12f, k, 0x808FC8FF);
-                        part(g, side, dir, 0.13f * i, 0.38f, 0f, 0.115f, 0.38f, 0.125f, k, 0x608FC8FF);
-                        part(g, side, dir, 0.09f * i, 1.77f + sway, 0.25f, 0.05f, 0.035f, 0.02f, k, WHITE);
+                    if (!OrderLookConfig.giantCopy()) {                        // the figure of air; the copy of the player is GiantCopy
+                        part(g, side, dir, 0f, 1.13f + sway, 0f, 0.25f, 0.36f, 0.14f, k, 0x708FC8FF);
+                        part(g, side, dir, 0f, 1.74f + sway, 0f, 0.24f, 0.24f, 0.24f, k, 0x90B8DDFF);
+                        for (int i = -1; i <= 1; i += 2) {
+                            part(g, side, dir, 0.37f * i, 1.12f + sway, 0.05f, 0.11f, 0.37f, 0.12f, k, 0x808FC8FF);
+                            part(g, side, dir, 0.13f * i, 0.38f, 0f, 0.115f, 0.38f, 0.125f, k, 0x608FC8FF);
+                            part(g, side, dir, 0.09f * i, 1.77f + sway, 0.25f, 0.05f, 0.035f, 0.02f, k, WHITE);
+                        }
                     }
                     gyro(row, up(g, 1.15f * k), 0.62f * k, 0.3f * in, age, col, segs, 2);
                     rising(g, 1.7f, 5f, age, col, seed, Math.round(14 * detail));
