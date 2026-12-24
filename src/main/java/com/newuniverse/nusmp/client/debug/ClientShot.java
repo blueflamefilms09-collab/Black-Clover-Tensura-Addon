@@ -365,7 +365,10 @@ public final class ClientShot {
             case 415 -> { whip(mc, p, true); stage = 416; wait = 20; }
             case 416 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_7_whip_hold"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 417; wait = 90; }
             case 417 -> { mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_8_float_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 418; wait = 30; }
-            case 418 -> { shot(mc, "ofa_9_float_front"); stage = 99; wait = 10; }
+            case 418 -> { shot(mc, "ofa_9_float_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); stage = 419; wait = 20; }
+            case 419 -> { floatPart(mc, p, 0); stage = 420; wait = 40; }
+            case 420 -> { shot(mc, "ofa_10_hover"); floatPart(mc, p, 12); stage = 421; wait = 4; }
+            case 421 -> { shot(mc, "ofa_11_dash"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -895,6 +898,24 @@ public final class ClientShot {
             skill.onRelease(i, sp, held, 0, 0);
             i.markDirty();
             say("ofa: smash held " + held);
+        });
+    }
+
+    /** Float: a tap (held 0, hover) or a hold (dash). */
+    private static void floatPart(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 2);
+            skill.onPressed(i, sp, 0, 2);
+            if (held > 0) skill.onHeld(i, sp, held, 2);
+            skill.onRelease(i, sp, held, 0, 2);
+            i.markDirty();
+            say("ofa: float held " + held + " flying " + sp.getAbilities().flying);
         });
     }
 

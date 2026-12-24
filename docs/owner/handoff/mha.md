@@ -81,3 +81,7 @@ Worst case: one press = one search, at most 8 hits and 4 effect packets; Full Co
 Switch part from 10% mastery (`/skilltest` sets mastery). Tap: pull a foe, grapple a block, save a friend. Hold: strike in front. Sneak and press: hold one foe. Five thin whips float round a holder with Blackwhip selected (hidden in their own first person). Advancements "Loose Threads", "Got You".
 Not built: swing, Hold Together. Not seen in game: grapple, save, strike.
 Worst case: a press is one search and at most 3 foes; a hold is one entity look-up a tick; floating whips are 1 small packet every half second per holder and at most 360 quads each.
+
+### Float (NEW, on #21, not released)
+Third part from 25% mastery. Tap: hover on/off (jump up, sneak down; 20 s and half speed until mastered, then no limit; 0.08% max magicule a second). Hold: dash where you look. No fall damage for 10 s after it ends. Advancement "Off the Ground".
+Not built: Fa Jin jet, combos, evolved speed. Worst case: 1 small packet every half second per floating holder, 16 cubes.

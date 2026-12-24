@@ -14,7 +14,7 @@ import java.util.Set;
 
 /** One For All: green lightning over the body and red lines on the limbs (Full Cowl), solid blocky rings of pushed air (the Smash). Nothing on the ground, nothing flat. At most 400 quads an effect. */
 public final class OfaLayer extends AbstractVfxLayer {
-    private static final int CAP = OrderMesh.MAX_QUADS * 4, AIR = 0xFFF4F8FF, SHADE = 0xFFC8E6D8, RED = 0xFFFF3A2E, GREEN = 0xFF5CF08A, STONE = 0xFF6E7688, STONE_LIT = 0xFF9AA2B4, CORE = 0xFFD8FFE6, BLACK = 0xFF14161E, TEAL = 0xFF4FE0C8;
+    private static final int CAP = OrderMesh.MAX_QUADS * 4, AIR = 0xFFF4F8FF, SHADE = 0xFFC8E6D8, RED = 0xFFFF3A2E, GREEN = 0xFF5CF08A, STONE = 0xFF6E7688, STONE_LIT = 0xFF9AA2B4, CORE = 0xFFD8FFE6, BLACK = 0xFF14161E, TEAL = 0xFF4FE0C8, PINK = 0xFFFF9AD0, PINK_LIT = 0xFFFFD6EC;
 
     private final OrderMesh mesh = new OrderMesh();
 
@@ -61,6 +61,20 @@ public final class OfaLayer extends AbstractVfxLayer {
                 float yaw = inst.followYaw(ctx);
                 if (Float.isNaN(yaw)) return;
                 floating(at, yaw * Mth.DEG_TO_RAD, (ctx.level.getGameTime() + ctx.partialTick) * 0.09f + inst.payload.followEntity());
+            }
+            case OfaRules.FX_HOVER -> {                                       // small cubes of pink air fall from the soles (the world's clock, so the effects join); no ring
+                float time = (ctx.level.getGameTime() + ctx.partialTick) * 0.06f;
+                for (int n = 0; n < 16; n++) {
+                    float fall = (time + n * 0.0625f) % 1f, a = n * 2.4f, r = 0.1f + fall * 0.22f;
+                    mesh.cube(new Vector3f(at).add(Mth.cos(a) * r + (n % 2 == 0 ? -0.14f : 0.14f), -fall * 0.9f, Mth.sin(a) * r), 0.055f * (1f - fall * 0.6f), n % 3 == 0 ? PINK_LIT : PINK);
+                }
+            }
+            case OfaRules.FX_DASH -> {                                        // four pink streaks behind the body
+                Vector3f back = ctx.rel(inst.to(ctx)).sub(at);
+                for (int n = 0; n < 4; n++) {
+                    Vector3f from = new Vector3f(at).add(n % 2 == 0 ? -0.35f : 0.35f, 0.5f + n * 0.3f, 0);
+                    mesh.bar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, n % 2 == 0 ? PINK : PINK_LIT);
+                }
             }
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
                 int id = (int) inst.payload.power();

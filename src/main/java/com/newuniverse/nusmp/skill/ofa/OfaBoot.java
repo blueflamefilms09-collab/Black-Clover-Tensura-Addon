@@ -44,6 +44,7 @@ public final class OfaBoot {
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             com.newuniverse.nusmp.skill.OfaWhip.tick(p);
+            com.newuniverse.nusmp.skill.OfaFloat.tick(p);
             if (p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
         });
         NeoForge.EVENT_BUS.addListener((LivingFallEvent e) -> {

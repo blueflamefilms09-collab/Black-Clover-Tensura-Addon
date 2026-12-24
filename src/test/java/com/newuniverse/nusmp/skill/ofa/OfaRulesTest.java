@@ -32,6 +32,8 @@ class OfaRulesTest {
     void blackwhipOpensAtTenAndGrows() {
         assertEquals(1, OfaRules.parts(0.09));
         assertEquals(2, OfaRules.parts(0.10));
+        assertEquals(2, OfaRules.parts(0.24));
+        assertEquals(3, OfaRules.parts(0.25));
         assertEquals(1, OfaRules.whips(false));
         assertEquals(3, OfaRules.whips(true));
     }
