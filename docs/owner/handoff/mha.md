@@ -45,3 +45,9 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 - KEPT: the rule wheel, hold/tap on the skill key.
 - Cost: client only while open, about 1000 flat quads for the flag; no server tick work. Admin: nothing new to test with (use `/skilltest`).
 - Not seen in a game yet.
+
+## New Order: own rings hidden in first person
+
+- CHANGED: in first person you no longer see the rings of your own orders round you. Others and third person are unchanged.
+- KEPT: the old look, with client setting `ownRingsFirstPerson = true`. Sanctuary's rings are unchanged (as before, it is never faded).
+- Not seen in a game yet.

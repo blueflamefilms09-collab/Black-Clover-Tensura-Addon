@@ -115,14 +115,16 @@ public final class NewOrderLayer extends AbstractVfxLayer {
         if (frameTick != ctx.level.getGameTime() || frame != ctx.partialTick) { frameTick = ctx.level.getGameTime(); frame = ctx.partialTick; full = 0; }
         Vector3f at = ctx.rel(inst.from(ctx));
         Rule rule = OrderRules.fxRule(inst.seed);
-        mesh.begin(age > 60f && own(inst, rule) ? out * 0.3f : out);
+        boolean mine = own(inst, rule);
+        mesh.begin(age > 60f && mine ? out * 0.3f : out);
+        mesh.noRings(mine && !OrderLookConfig.ownRings());
         float gap = Math.max(0f, at.length() - inst.power);                 // from a wide field you measure to its edge
         if (gap * gap > SIMPLE_BEYOND_SQR || ++full > FULL) mesh.ring(up(at, 0.3f), UP, inst.power * in, 0.08f + inst.power * 0.015f, inst.color, 20);
         else scene(rule, phase, at, phase == OrderRules.FX_HOLD ? ctx.rel(inst.to(ctx)).sub(at) : way(inst, ctx, at), inst.power, age, in, out, inst.color, ctx.detail, inst.seed);
         mesh.draw(buf);
     }
 
-    /** Your own runes, seen through your own eyes: after three seconds they turn faint, so you can see where you are going. */
+    /** Your own runes, seen through your own eyes: no rings round you, and after three seconds the rest turns faint, so you can see where you are going. */
     private static boolean own(VfxInstance inst, Rule rule) {
         var mc = net.minecraft.client.Minecraft.getInstance();
         return rule != Rule.SANCTUARY && mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId();
