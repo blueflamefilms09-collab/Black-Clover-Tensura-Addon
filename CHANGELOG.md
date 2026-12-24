@@ -1,5 +1,32 @@
 # Changelog
 
+## 7.38.0: Six more class armours, one Grimoire skill
+
+- **NEW, six class armours** (24 pieces, craftable): Sunvow (cleric: 30% more healing, 25% less damage from the undead), Stillpeak (monk: 6 more bare-hand damage, then 30% on top), Larksong (bard: Speed and Strength for you, your team and your avatars within 8 blocks), Gravebloom (necromancer: each kill gives back 15% health and 5% magicule), Hexbound (warlock: 20% of the damage you take goes back and the attacker is weakened), Cogwright (artificer: digs 25% faster and mends your gear). Two or three pieces give half. Players, avatars and mobs can wear them.
+- **NEW, 6 advancements**, one per set.
+- **NEW, one Grimoire skill:** all your books sit behind a single skill called Grimoire. Its moves are the pages of the open book, plus "Next Book" if you own two or more; taking a grimoire in hand opens it. The books and pages no longer fill up your skill list.
+- **KEPT:** the first 12 class armours; every book, page, mastery, cooldown and saved world. Keys already set to a book still work. The setting `grimoire.oneSkill` off brings the old list back.
+- **COST:** armours: a look at four armour slots per hit, heal and kill, and one small search every 3 seconds for a bard. Grimoire: one lookup every 5 ticks per player.
+- **ADMIN / TESTS:** `/classarmour give <player> <set|all>`, `/skilltest`; self-tests `classarmour.six`, `grimoire.one`.
+- **NOT DONE / caveats:** neither has been seen in a real game yet, and the armour bonuses are untested in play. The Grimoire skill still uses the Forbidden grimoire's icon, and has no advancement yet. A key set to a Grimoire page casts a different spell after Next Book. The armour models were made by a script, not in Blockbench.
+
+## 7.37.0: Black Cat races, New Order's new law, Dogora's own moves
+
+- **NEW, the Black Cat line** (Reincarnated as a Sword): three races, Black Cat, Black Tiger and Black Celestial Tiger Beastkin, with ears, a tail and (last step) gold eyes. Pick Black Cat at the start, or evolve into it from Beastfolk. Traits grow with each step: soft landings, quiet steps, night vision, a hunter's nose, black lightning on melee hits; the last step is immune to lightning.
+- **NEW, Black Thunder Awakening:** the skill of the last step (Awaken, Blackbolt Step, Thunder Fang).
+- **NEW, sword bond:** five buffs while a Black Cat wields the Shinso sword. **NEW, 8 advancements** in the tab "Reincarnated as a Sword".
+- **CHANGED, New Order:** the first ability opens the Rule Wheel, so the 18 rules moved up one mode (a key that held a rule now holds the one before it; pick it again on the wheel). New icons for New Order and Themis; rule markers sit on the right side; the sword in front of your eyes is hidden in first person.
+- **NEW, New Order passives:** half fall damage and knockback (a quarter with Themis), and names over foes in sight that you can switch on. **NEW, 18 advancements** in the tab "My Hero Academia" (they also give squad gold stars).
+- **CHANGED, New Order is on by default:** only the game rule `nusmpNewOrder` decides now; the old server setting no longer counts.
+- **NEW, a game rule for every skill** (`nusmpUse...`, not for grimoires): off means nobody can use that skill, but nobody loses it. All our rules sit under the heading "Multiverse of Anime" in the game rule screen.
+- **CHANGED, your own New Order rings** are hidden in first person (game rule `nusmpOwnRingsFirstPerson` shows them).
+- **REPLACED, Dogora's moves:** 4, 6 and 8 moves of its own with their own looks and unlocks, instead of the shared party moves. **NEW, 2 advancements.** The old moves come back with the setting `dogoraKit` off.
+- **CHANGED, party skills:** moves that are weapon blows or shots need that weapon in hand; buffs and heals never do. Without it you get a message and pay nothing. Setting `partyWeapons`.
+- **KEPT:** everything else, including damage numbers and saved worlds.
+- **COST:** a Black Cat costs at most 26 small cubes in view and one check every 2 seconds; the skill rules one read per rule each second; the weapon rule one check per press.
+- **ADMIN / TESTS:** `/blackcat status | race | deed | evolve | ready`, game rule `nusmpBlackCatFastEvolve`, `/skilltest`; self-tests `blackcat`, `skill.dogora`, `neworder`.
+- **NOT DONE / caveats:** New Order's menus were seen in a real client; its passives, the Black Cat line, the sword bond and Dogora's moves were not. The cat ears and tail were made by a script, not in Blockbench. Dogora's 3D great axe is not built.
+
 ## 7.36.0: The Juggernaut hunts whoever stays too long
 
 - **NEW, the Overstay Boss:** stay too long on one floor of the Mega-Dungeon (1 to 100) and the Dungeon notices you. Warnings at 10 and 13 minutes, the Juggernaut at 15 (14 on floors 51 to 100). Resting in a safe room stops the clock for up to 2 minutes; taking the stairs starts it over.

@@ -125,7 +125,7 @@ public final class NUConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_GAIN;                                                          // 5.22.0: one multiplier on how fast every mastery grows (skills, Saiyan forms, Lords, hero weapon forms)
     public static final ModConfigSpec.BooleanValue UC_FLAT_COSTS, UC_CLASS_MASTERY, UC_MASTERED_TIER, UC_MILESTONES, UC_CLASS_DAMAGE, SUMMONER_GOD_CLASS;
     public static final ModConfigSpec.DoubleValue UC_LATE_SHARE, UC_PLAIN_COST_PCT, UC_PLAIN_COST_REF;
-    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK, KRENA_KIT;
+    public static final ModConfigSpec.BooleanValue SUMMONER_REAL_FIGHTERS, SUMMONER_CARD_BLESSINGS, SUMMONER_SPECIALS, SUMMONER_GOD_STEPS, SUMMONER_CARD_LOSS, SUMMONER_HELL_MODE, SUMMONER_TENSURA_MAGIC, SUMMONER_NAMES, SUMMONER_FUSIONS, SUMMONER_ECHO, SUMMONER_MIREN, SUMMONER_MIREN_WANDER, SUMMONER_TRN_SKILLS, PARTY_REWORK, KRENA_KIT, DOGORA_KIT, PARTY_WEAPONS;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_ECHO_BOSSES;
     public static final ModConfigSpec.ConfigValue<String> SUMMONER_BOOK_VISIBLE;      // 6.76.0: the Summoner pack (docs/owner/summoner_pack)
     public static final ModConfigSpec.DoubleValue SUMMONER_ARMY_POWER;
@@ -153,6 +153,8 @@ public final class NUConfig {
         SUMMONER_MIREN = b.comment("Miren, the Cardless (pack file 4): the rival summoner with three trials (rewards: a free Rank B card, passive 10 early, the Blank Card recipe), a daily card duel and card skins. false = she is gone and nothing of hers runs.").define("summonerMiren", true);
         SUMMONER_MIREN_WANDER = b.comment("Miren may walk up to a Summoner by herself (at most one visit per 5 minutes per player, she leaves after 10 minutes). false = she only comes when an admin runs /multiverse miren spawn.").define("summonerMirenWander", true);
         PARTY_REWORK = b.comment("The reworked move lists of the party hero skills (3 to 5 distinct moves each, see docs/owner/handoff/party_rework_proposal.md). false = the old move lists of before the rework.").define("partyRework", true);
+        DOGORA_KIT = b.comment("Dogora's own kit (docs/owner/summoner_pack/party/dogora.md): 4 / 6 / 8 moves with their own looks, mastery unlocks and costs. false = his skills use the shared party moves again (partyRework decides which list).").define("dogoraKit", true);
+        PARTY_WEAPONS = b.comment("Party hero moves that are weapon blows or shots need that weapon in hand (sword, axe, staff, bow, trident); buffs, heals and the like never do. false = no weapon is ever needed.").define("partyWeapons", true);
         KRENA_KIT = b.comment("Krena's own kit (docs/owner/summoner_pack/party/krena.md): 4 / 6 / 8 moves with their own looks, Overlord Sword, mounting a dragon follower and the Rider Dive. false = her skills use the shared party moves again (partyRework decides which list).").define("krenaKit", true);
         SUMMONER_ECHO = b.comment("The Blank Card (pack file 4): bosses leave echoes a Blank Card can catch and call as a Rank A follower for 90 s; Astrel is found with them. false = no echoes, no drops.").define("summonerEcho", true);
         SUMMONER_ECHO_BOSSES = b.comment("Entity ids (comma separated, e.g. minecraft:wither,minecraft:ender_dragon) whose echoes may be caught. Empty = every boss (tagged c:bosses, or 150 or more health). Never players, never followers.").define("summonerEchoBosses", "");
@@ -472,6 +474,8 @@ public final class NUConfig {
     public static boolean summonerGrimoire() { return "grimoire".equals(live(SUMMONER_SCREEN)) && live(SUMMONER_REAL_FIGHTERS); }
     public static boolean summonerCardLoss() { return live(SUMMONER_CARD_LOSS); }
     public static boolean partyRework() { return live(PARTY_REWORK); }
+    public static boolean partyWeapons() { return live(PARTY_WEAPONS); }
+    public static boolean dogoraKit() { return live(DOGORA_KIT); }
     public static boolean krenaKit() { return live(KRENA_KIT); }
     public static boolean summonerEcho() { return live(SUMMONER_ECHO); }
     public static boolean summonerMiren() { return live(SUMMONER_MIREN); }

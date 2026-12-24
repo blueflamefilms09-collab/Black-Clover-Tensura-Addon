@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/themis",
+  "display": {
+    "icon": {
+      "id": "minecraft:anvil"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.grounded.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.grounded.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_grounded": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "grounded"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_grounded"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

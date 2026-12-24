@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -310,6 +310,30 @@ public final class ClientShot {
             case 64 -> { shot(mc, "pact_3_voice"); mc.setScreen(pactScreen(0, true)); stage = 65; wait = 40; }
             case 65 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 66; wait = 40; }
             case 66 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s new_order"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
+                    var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
+                    if (ex != null) { ex.setMagicule(1.0e8); ex.markDirty(); }
+                    for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
+                        if (i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill) { i.setMastery(i.getMaxMastery()); i.markDirty(); }
+                });
+                stage = 301; wait = 60;
+            }
+            case 301 -> { mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(false); stage = 302; wait = 25; }
+            case 302 -> { shot(mc, "neworder_1_wheel"); com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(true); stage = 303; wait = 25; }
+            case 303 -> { shot(mc, "neworder_2_orders"); mc.setScreen(new net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen(new net.minecraft.world.level.GameRules(), r -> mc.setScreen(null))); stage = 304; wait = 25; }
+            case 304 -> { shot(mc, "neworder_3_gamerules"); mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); speak(mc, p, "WEAPON"); stage = 305; wait = 60; }
+            case 305 -> { shot(mc, "neworder_4_swords"); speak(mc, p, "BODY"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 306; wait = 80; }
+            case 306 -> { shot(mc, "neworder_5_body_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 307; wait = 20; }
+            case 307 -> {
+                shot(mc, "neworder_6_body_third_person");
+                for (String drop : new String[]{"BODY", "WEAPON"}) net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.skill.neworder.OrderNet.Pick(com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(drop).ordinal(), true));
+                stage = 308; wait = 160;                                                  // a dropped seal rests before it can be spoken again
+            }
+            case 308 -> { speak(mc, p, "GIANT"); stage = 309; wait = 50; }
+            case 309 -> { shot(mc, "neworder_7_giant"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -406,7 +430,13 @@ public final class ClientShot {
             case 147 -> { shot(mc, "system_avatars_40_group3_hats"); style(mc, p, 180, new int[]{9, 25, 0, 0, 0}, new int[]{4, 27, 0, 0, 0}, new int[]{2, 28, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); stage = 148; wait = 20; }
             case 148 -> { shot(mc, "system_avatars_41_group3_backs"); style(mc, p, 0, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{2, 13, 0, 0, 19}, "HUMAN", "HUMAN", "ELF"); stage = 149; wait = 20; }
             case 149 -> { shot(mc, "system_avatars_42_group4"); style(mc, p, 180, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{17, 7, 0, 0, 18}, "HUMAN", "HUMAN", "HUMAN"); stage = 150; wait = 20; }
-            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
+            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 0, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, "HUMAN", "HUMAN", "HUMAN"); armour(mc, p, 0, 12, 13, 14); stage = 151; wait = 20; }
+            case 151 -> { shot(mc, "system_avatars_44_armour"); armour(mc, p, 0, 15, 16, 17); stage = 152; wait = 20; }
+            case 152 -> { shot(mc, "system_avatars_45_armour"); armour(mc, p, 180, 12, 13, 14); stage = 153; wait = 20; }
+            case 153 -> { shot(mc, "system_avatars_46_armour_backs"); armour(mc, p, 180, 15, 16, 17); stage = 154; wait = 20; }
+            case 154 -> { shot(mc, "system_avatars_47_armour_backs"); worn(mc, p, 15); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT); stage = 155; wait = 20; }
+            case 155 -> { shot(mc, "system_avatars_48_armour_player"); worn(mc, p, 17); stage = 156; wait = 20; }
+            case 156 -> { shot(mc, "system_avatars_49_armour_player"); worn(mc, p, -1); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
             case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
@@ -752,6 +782,14 @@ public final class ClientShot {
         });
     }
 
+    /** One class armour on the player (below 0: taken off again). */
+    private static void worn(Minecraft mc, Player p, int set) {
+        avatarScene(mc, p, sp -> {
+            if (set >= 0) com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(sp, com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.get(set));
+            else for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (slot.isArmor()) sp.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+        });
+    }
+
     /** The daemon beats its wings while it swings. */
     private static void wingBeat(Minecraft mc, Player p) {
         avatarScene(mc, p, sp -> {
@@ -769,7 +807,8 @@ public final class ClientShot {
     private static void keepClear(Minecraft mc) {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
-                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
@@ -790,6 +829,20 @@ public final class ClientShot {
 
     private static void hubTab(Minecraft mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab t) {
         if (mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen h) h.showTab(t);
+    }
+
+    private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
+        var server = mc.getSingleplayerServer();
+        if (server != null) server.execute(() -> { var sp = server.getPlayerList().getPlayer(p.getUUID()); if (sp != null) what.accept(sp); });
+    }
+
+    /** A rule of New Order pressed and held for its full second. */
+    private static void speak(Minecraft mc, net.minecraft.world.entity.player.Player p, String rule) {
+        onServer(mc, p, sp -> {
+            int mode = com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(rule).ordinal() + 1;
+            for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
+                if (i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill skill) { skill.onPressed(i, sp, 0, mode); skill.onHeld(i, sp, 20, mode); i.markDirty(); say("neworder: spoke " + rule); }
+        });
     }
 
     private static void shot(Minecraft mc, String name) {

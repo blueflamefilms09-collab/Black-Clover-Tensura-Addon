@@ -676,6 +676,11 @@ add(SU + "krena_overlord", SU + "party_unique", "The Overlord's Blade", "\"One c
     "minecraft:diamond_sword", ev("party.krena.move", 1, "overlord_sword"), frame="goal", xp=80)
 add(SU + "krena_rider", SU + "party_emperor", "Dragon Rider", "\"Hold on. We're going up.\" - Krena. Ride a friendly dragon follower with Mount Dragon.",
     "minecraft:nether_star", ev("party.krena.move", 1, "mount_dragon"), frame="challenge", xp=150)
+# Dogora's own kit (docs/owner/summoner_pack/party/dogora.md). Event (server): party.dogora.move <move id>, fired by DogoraSkill when a move lands. Hung under Krena's two, so the tab gets no new row.
+add(SU + "dogora_peerless", SU + "krena_overlord", "No One Beside It", "\"One swing. Stand back.\" - Dogora. Land Peerless Slash (Berserk Axe, 25 % mastery).",
+    "minecraft:blaze_powder", ev("party.dogora.move", 1, "peerless_slash"), frame="goal", xp=80)
+add(SU + "dogora_kagutsuchi", SU + "krena_rider", "The Fire God's Axe", "\"It burns. Good.\" - Dogora. Wake Kagutsuchi.",
+    "minecraft:fire_charge", ev("party.dogora.move", 1, "kagutsuchi"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",
@@ -789,7 +794,7 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 
-# The twelve class armours (classarmour), beside the avatars that can wear them.
+# The eighteen class armours (classarmour), beside the avatars that can wear them.
 CLASS_ARMOUR = [
     ('dawnward', 'Dawnward Plate', 'Dawnward', '"Stand behind me. The night ends here."'),
     ('nightfang', 'Nightfang Garb', 'Nightfang', '"You heard nothing. That was the last thing you heard."'),
@@ -803,6 +808,12 @@ CLASS_ARMOUR = [
     ('voidrune', 'Voidrune Vestments', 'Voidrune', '"Do not read it aloud. It reads back."'),
     ('lotus_shade', 'Lotus Shade Garb', 'Lotus Shade', '"You struck a flower. I am over here."'),
     ('coinveil', 'Coinveil Coat', 'Coinveil', '"Finders keepers. I am very good at finding."'),
+    ('sunvow', 'Sunvow Vestments', 'Sunvow', '"Kneel if you must. I will do the standing."'),
+    ('stillpeak', 'Stillpeak Stone', 'Stillpeak', '"I have hit nothing for forty years. Come here."'),
+    ('larksong', 'Larksong Tailcoat', 'Larksong', '"You die on the chorus. Do try to keep time."'),
+    ('gravebloom', 'Gravebloom Shroud', 'Gravebloom', '"Do not weep for them. They start work tonight."'),
+    ('hexbound', 'Hexbound Iron', 'Hexbound', '"Hit me. The one I owe is watching you now."'),
+    ('cogwright', 'Cogwright Brass', 'Cogwright', '"If it rattles, it runs. If it stops rattling, run."'),
 ]
 add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", "\"Clothes make the avatar. Or the one who made it.\" Make a chestplate of any class armour.",
     "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)
@@ -815,6 +826,30 @@ spec_arc.build(S)
 
 import spec_goku  # noqa: E402  CC Goku: the Dragon Ball branch
 spec_goku.build(S)
+
+# New Order (lane MHA, owner pack 2026-12-24): its own tab. Events: quests.NusmpEvents "neworder.set|<rule>" and "neworder.deed|<what>" (skill.NewOrderRuntime).
+mh = "mha/"
+add(mh + "say_the_word", "root", "Say the Word", "\"Name it, then tell it what is true.\" Get New Order.", "minecraft:bell", ev("skill.acquired", 1, "new_order"), xp=25)
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("two", "say_the_word", "Two at Once", "\"One hand, two laws.\" Have two rules standing.", "minecraft:paper", ev("neworder.deed", 1, "two"), "task"),
+    ("m25", "say_the_word", "The Sky Stands Up", "\"Stand up, big friend.\" Reach 25% mastery and open Giant.", "minecraft:feather", ev("neworder.deed", 1, "m25"), "task"),
+    ("m75", "m25", "Hands Off", "\"This one stays with me.\" Reach 75% mastery and open Rebel.", "minecraft:shield", ev("neworder.deed", 1, "m75"), "task"),
+    ("m100", "m75", "Every Word Counts", "\"I know exactly what to say.\" Reach 100% mastery.", "minecraft:writable_book", ev("neworder.deed", 1, "m100"), "goal"),
+    ("themis", "m100", "The Law Is Mine", "\"Here, I am the law.\" Evolve into Themis.", "minecraft:nether_star", ev("skill.acquired", 1, "themis"), "challenge"),
+    ("world", "themis", "One Rule for Everyone", "\"In this place, nobody does that.\" Set your first World of Order.", "minecraft:ender_eye", ev("neworder.set", 1, "world"), "goal"),
+    ("hold_breath", "say_the_word", "Hold Your Breath", "\"The air here is mine.\" Beat a foe inside your Vacuum.", "minecraft:glass_bottle", ev("neworder.deed", 1, "hold_breath"), "task"),
+    ("big_friend", "m25", "Big Friend", "\"Together now!\" Hit 3 foes with one punch of the air giant.", "minecraft:mace", ev("neworder.deed", 1, "big_friend"), "goal"),
+    ("return_to_sender", "say_the_word", "Return to Sender", "\"I believe this is yours.\" Beat a foe with its own shot, sent back by Catch.", "minecraft:arrow", ev("neworder.deed", 1, "return_to_sender"), "goal"),
+    ("bind", "say_the_word", "I Said Stay", "\"Stay right there.\" Hold a foe with Bind.", "minecraft:chain", ev("neworder.set", 1, "bind"), "task"),
+    ("warm_bath", "say_the_word", "Warm Bath", "\"Lovely temperature.\" Stand in lava for 10 seconds under Hazard.", "minecraft:lava_bucket", ev("neworder.deed", 1, "warm_bath"), "goal"),
+    ("air_walk", "say_the_word", "Mind the Gap", "\"The air is solid if I say so.\" Take 100 steps on air with Footing.", "minecraft:white_wool", ev("neworder.deed", 1, "air_walk"), "task"),
+    ("banana", "say_the_word", "Banana Peel", "\"Careful, the floor is slippery.\" Have 5 foes on Slick at once.", "minecraft:slime_ball", ev("neworder.deed", 1, "banana"), "goal"),
+    ("not_yours", "m75", "Not Yours", "\"You picked the wrong power to steal.\" Have Rebel throw back a thief.", "minecraft:iron_sword", ev("neworder.deed", 1, "not_yours"), "goal"),
+    ("refused", "themis", "No Means No", "\"No. No. And no.\" Turn away 10 bad effects with Refuse.", "minecraft:milk_bucket", ev("neworder.deed", 10, "refused"), "goal"),
+    ("grounded", "themis", "Everyone Stays Down", "\"Feet on the ground, all of you.\" Make a flying foe fall with Gravity.", "minecraft:anvil", ev("neworder.deed", 1, "grounded"), "goal"),
+    ("eight", "themis", "Room for Eight", "\"Behind me. All of you.\" Keep 8 friends safe with Sanctuary.", "minecraft:golden_apple", ev("neworder.deed", 1, "eight"), "challenge"),
+]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
 
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
 import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword tab

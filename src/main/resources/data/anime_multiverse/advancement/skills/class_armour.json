@@ -135,6 +135,66 @@
           }
         ]
       }
+    },
+    "have_sunvow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sunvow"
+          }
+        ]
+      }
+    },
+    "have_stillpeak": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:stillpeak"
+          }
+        ]
+      }
+    },
+    "have_larksong": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:larksong"
+          }
+        ]
+      }
+    },
+    "have_gravebloom": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:gravebloom"
+          }
+        ]
+      }
+    },
+    "have_hexbound": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:hexbound"
+          }
+        ]
+      }
+    },
+    "have_cogwright": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:cogwright"
+          }
+        ]
+      }
     }
   },
   "requirements": [
@@ -150,7 +210,13 @@
       "have_ironbreaker",
       "have_voidrune",
       "have_lotus_shade",
-      "have_coinveil"
+      "have_coinveil",
+      "have_sunvow",
+      "have_stillpeak",
+      "have_larksong",
+      "have_gravebloom",
+      "have_hexbound",
+      "have_cogwright"
     ]
   ],
   "rewards": {

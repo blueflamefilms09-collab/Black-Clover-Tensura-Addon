@@ -2,7 +2,7 @@ package com.newuniverse.nusmp.classarmour;
 
 import java.util.List;
 
-/** The twelve class armours in numbers. Pure: common to both sides and to tests. */
+/** The eighteen class armours in numbers. Pure: common to both sides and to tests. */
 public final class ClassArmourRules {
     private ClassArmourRules() {}
 
@@ -19,7 +19,13 @@ public final class ClassArmourRules {
         /** armour points, knockback resistance */ WARRIOR(6, 30),
         /** magic damage more */ SORCERER(20),
         /** jump strength, chance to dodge */ NINJA(40, 12),
-        /** chance of one more of each plain drop, how much closer mobs must be to notice a sneaker */ THIEF(25, 50);
+        /** chance of one more of each plain drop, how much closer mobs must be to notice a sneaker */ THIEF(25, 50),
+        /** healing received more, damage from the undead less */ CLERIC(30, 25),
+        /** bare-handed: damage points more, and percent on top */ MONK(6, 30),
+        /** blocks the song reaches */ BARD(8),
+        /** health and magicule back for a kill */ NECROMANCER(15, 5),
+        /** part of the damage taken that goes back, seconds the attacker is weakened */ WARLOCK(20, 4),
+        /** digging speed, durability points mended every 3 s */ ARTIFICER(25, 2);
 
         private final double[] full;
 
@@ -40,7 +46,9 @@ public final class ClassArmourRules {
             new Set("dawnward", HEAVY, 2, 0, 15, 33, Bonus.PALADIN), new Set("nightfang", LIGHT, 1, 0, 20, 25, Bonus.ASSASSIN), new Set("bloodtusk", MEDIUM, 1, 0, 15, 28, Bonus.BERSERKER),
             new Set("tidewarden", LIGHT, 1, 0, 25, 25, Bonus.MAGE), new Set("oni_guard", HEAVY, 2, 0, 15, 33, Bonus.SAMURAI), new Set("heartwood", LIGHT, 1, 0, 25, 25, Bonus.DRUID),
             new Set("skyfletch", LIGHT, 1, 0, 20, 25, Bonus.ARCHER), new Set("wildstalker", LIGHT, 1, 0, 20, 25, Bonus.RANGER), new Set("ironbreaker", HEAVY, 2, 0, 10, 33, Bonus.WARRIOR),
-            new Set("voidrune", LIGHT, 1, 0, 25, 25, Bonus.SORCERER), new Set("lotus_shade", LIGHT, 1, 0, 20, 25, Bonus.NINJA), new Set("coinveil", LIGHT, 1, 0, 20, 25, Bonus.THIEF));
+            new Set("voidrune", LIGHT, 1, 0, 25, 25, Bonus.SORCERER), new Set("lotus_shade", LIGHT, 1, 0, 20, 25, Bonus.NINJA), new Set("coinveil", LIGHT, 1, 0, 20, 25, Bonus.THIEF),
+            new Set("sunvow", MEDIUM, 1, 0, 25, 28, Bonus.CLERIC), new Set("stillpeak", MEDIUM, 1, 0, 15, 28, Bonus.MONK), new Set("larksong", LIGHT, 1, 0, 20, 25, Bonus.BARD),
+            new Set("gravebloom", LIGHT, 1, 0, 25, 25, Bonus.NECROMANCER), new Set("hexbound", MEDIUM, 1, 0, 20, 28, Bonus.WARLOCK), new Set("cogwright", MEDIUM, 1, 0, 10, 28, Bonus.ARTIFICER));
 
     /** How much of the bonus so many pieces give: nothing under two, the smaller version up to three, all of it with four. */
     public static double share(int pieces, double small) { return pieces >= 4 ? 1 : pieces >= 2 ? small : 0; }

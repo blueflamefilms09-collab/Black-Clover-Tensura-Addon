@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/say_the_word",
+  "display": {
+    "icon": {
+      "id": "minecraft:lava_bucket"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.warm_bath.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.warm_bath.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_warm_bath": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "warm_bath"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_warm_bath"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

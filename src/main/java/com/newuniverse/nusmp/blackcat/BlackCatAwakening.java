@@ -82,7 +82,7 @@ public final class BlackCatAwakening {
             boolean want = c.enabled && c.awakening && BlackCat.stepOf(p) == 3;
             boolean has = skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).isPresent();
             if (want == has) return;
-            if (want) skills.learnSkill(BlackCatSkills.BLACK_THUNDER.get().createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.black_cat.awakening.learned", "The black thunder answers you."));
+            if (want) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(BlackCatSkills.BLACK_THUNDER.get()), Component.translatableWithFallback("anime_multiverse.black_cat.awakening.learned", "The black thunder answers you."));
             else { end(p, false); skills.forgetSkill(BlackCatSkills.BLACK_THUNDER.getId()); }
         } catch (RuntimeException | LinkageError e) {
             com.mojang.logging.LogUtils.getLogger().warn("Black Thunder: skill not updated ({})", e.toString());
@@ -174,14 +174,10 @@ public final class BlackCatAwakening {
     }
 
     private static void step(ServerPlayer p, ManasSkillInstance instance, BlackCatConfig c) {
-        Vec3 look = p.getViewVector(1.0F), from = p.position();
-        double reach = Math.min(16, c.stepBlocks), went = 0;
-        // as far as the body fits, so it never ends inside a wall
-        for (double d = 0.5; d <= reach; d += 0.5) {
-            if (!p.level().noCollision(p, p.getBoundingBox().move(look.scale(d)))) break;
-            went = d;
-        }
-        Vec3 to = from.add(look.scale(went));
+        Vec3 from = p.position();
+        Vec3 move = BlackCatRules.dash(p.getViewVector(1.0F), Math.min(16, c.stepBlocks), p.onGround(), o -> p.level().noCollision(p, p.getBoundingBox().move(o)));
+        if (move == null) { fail(p, "no_room", "No room to step."); return; }          // no wait used
+        Vec3 to = from.add(move);
         List<LivingEntity> hit = p.level().getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(1.5),
                 t -> foe(p, t) && t.getBoundingBox().inflate(1.0).clip(from.add(0, 0.9, 0), to.add(0, 0.9, 0)).isPresent());
         for (LivingEntity t : hit.subList(0, Math.min(c.stepTargets, hit.size()))) t.hurt(p.damageSources().indirectMagic(p, p), (float) c.stepDamage);

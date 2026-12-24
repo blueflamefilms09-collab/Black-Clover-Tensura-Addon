@@ -55,6 +55,7 @@ public final class NewOrderEffects {
 
     private static final ResourceLocation HEAVY = id("heavy"), GROUNDED = id("grounded"), FOOTING = id("footing"), CUT = id("cut");
     private static final String HEAL_CUT = "nusmp_order_heal_cut", SAFE = "nusmp_order_safe", PUNISHED = "nusmp_order_punished", FREE_WARP = "nusmp_order_free_warp", THIEF = "nusmp_order_thief", NO_HEAL = "nusmp_order_no_heal", HEAL_THIEF = "nusmp_order_heal_thief";
+    private static final String CAUGHT = "nusmp_order_caught";
     private static final int SHOTS = 32, GIANT_BLOWS = 8;
     private static boolean echoing;
 
@@ -191,6 +192,7 @@ public final class NewOrderEffects {
     /** The caught shot takes up to three of your own arrows into itself. */
     private static void hold(ServerPlayer p, Standing s) {
         Projectile first = s.shots.get(0);
+        first.getPersistentData().putBoolean(CAUGHT, true);
         int joined = 0;
         if (first instanceof AbstractArrow lead) for (Projectile q : shots(p, p.position(), OrderRules.SHOT_REACH, true)) {
             if (joined >= OrderRules.JOINED_SHOTS) break;
@@ -270,6 +272,7 @@ public final class NewOrderEffects {
                 if (foe.isAlive()) hit(p, foe, s, SkillDamage.Kind.ATTACK);                                // the fist itself: only what is more than that blow counts
             }
             p.attackStrengthTicker = ready;
+            if (n >= 3) NewOrderRuntime.deed(p, "big_friend");
             SkillFx.sound(p.serverLevel(), at, SoundEvents.MACE_SMASH_GROUND, 1.0F, 0.7F);
         });
     }
@@ -310,6 +313,7 @@ public final class NewOrderEffects {
         p.fallDistance = 0;
         if (now % 3 != 0 || !p.onGround() || p.blockPosition().asLong() == s.step || !p.level().noCollision(p, p.getBoundingBox().move(0, -0.4, 0))) return;
         s.step = p.blockPosition().asLong();
+        if (++s.count == 100) NewOrderRuntime.deed(p, "air_walk");
         Vec3 at = new Vec3(p.getBlockX() + 0.5, p.getY(), p.getBlockZ() + 0.5);
         NewOrderRuntime.fx(p, null, at, at, s.rule, OrderRules.FX_HIT, 30, 1.0, p.getRandom().nextLong());
     }
@@ -319,7 +323,12 @@ public final class NewOrderEffects {
         switch (s.rule) {
             case BODY -> { if (s.is(BodyShape.MEND) && now > s.start && (now - s.start) % OrderRules.MEND_TICKS == 0) BalanceLaw.heal(p, (float) (p.getMaxHealth() * s.amount)); }
             case VACUUM -> vacuum(p, s, now);
-            case SLICK -> { for (LivingEntity foe : SkillTargets.foes(p, s.at, s.radius)) if (foe.onGround()) slip(p, foe, (now - s.start) % OrderRules.SLIP_TICKS == 0); }
+            case HAZARD -> { s.count = p.isInLava() ? s.count + 1 : 0; if (s.count == 10) NewOrderRuntime.deed(p, "warm_bath"); }
+            case SLICK -> {
+                int n = 0;
+                for (LivingEntity foe : SkillTargets.foes(p, s.at, s.radius)) if (foe.onGround()) { n++; slip(p, foe, (now - s.start) % OrderRules.SLIP_TICKS == 0); }
+                if (n >= 5) NewOrderRuntime.deed(p, "banana");
+            }
             case GRAVITY -> gravity(p, s);
             case SANCTUARY -> {
                 int n = 0;
@@ -327,6 +336,7 @@ public final class NewOrderEffects {
                     if (!friend(p, ally)) continue;
                     if (n++ >= OrderRules.SANCTUARY_ALLIES) break;
                     ally.getPersistentData().putLong(SAFE, p.level().getGameTime() + 25);
+                    if (n == 8 && s.count++ == 0) NewOrderRuntime.deed(p, "eight");
                     if (OrderConfig.sanctuaryBuffs()) { bless(p, ally, MobEffects.REGENERATION); bless(p, ally, MobEffects.DAMAGE_RESISTANCE); }
                 }
             }
@@ -375,6 +385,7 @@ public final class NewOrderEffects {
             if (!jump) NewOrderRuntime.buff(foe, Attributes.JUMP_STRENGTH, GROUNDED, -1.0);
             com.newuniverse.nusmp.book.EnergyBridge.effect(foe, "burden", 25, 0);                       // Tensura: heavier still, and falls hurt more
             if (foe.onGround()) continue;
+            if (flies(foe) && s.count++ == 0) NewOrderRuntime.deed(p, "grounded");
             foe.setDeltaMovement(foe.getDeltaMovement().x * 0.5, Math.min(foe.getDeltaMovement().y, -0.8), foe.getDeltaMovement().z * 0.5);
             foe.hurtMarked = true;
         }
@@ -525,6 +536,7 @@ public final class NewOrderEffects {
         s.themis = i.getSkill() instanceof NewOrderSkill n && n.isThemis();
         s.mastery = NUSkill.masteryFrac(i);
         hit(p, t, s, SkillDamage.Kind.MAGIC);
+        NewOrderRuntime.deed(p, "not_yours");
         NewOrderRuntime.fx(p, t, t.position(), t.position(), Rule.REBEL, OrderRules.FX_HIT, 24, 1.2, p.getRandom().nextLong());
         p.sendSystemMessage(SkillMsg.t("neworder.rebelled", "%s reached for %s. It turns on them.", t.getDisplayName(), i.getSkill().getName()).withStyle(ChatFormatting.GOLD));
         if (!(t instanceof ServerPlayer foe)) { com.newuniverse.nusmp.book.EnergyBridge.effect(t, "anti_skill", BalanceLaw.isBoss(t) ? 200 : 1200, 0); return; }
@@ -636,6 +648,16 @@ public final class NewOrderEffects {
     public static void onFall(LivingFallEvent e) {
         Standing s = NewOrderRuntime.get(e.getEntity(), Rule.BODY);
         if (s != null && s.is(BodyShape.SWIFT)) e.setDamageMultiplier(0f);
+        else e.setDamageMultiplier(e.getDamageMultiplier() * sturdy(e.getEntity()));
+    }
+
+    public static void onKnockback(net.neoforged.neoforge.event.entity.living.LivingKnockBackEvent e) { e.setStrength(e.getStrength() * sturdy(e.getEntity())); }
+
+    /** The true passive: what is left of a fall or a knockback for one who owns New Order (half) or Themis (a quarter). */
+    private static float sturdy(LivingEntity who) {
+        if (!(who instanceof ServerPlayer p) || !OrderConfig.enabled(p.level())) return 1f;
+        ManasSkillInstance i = NewOrderRuntime.order(p);
+        return i == null ? 1f : i.getSkill() instanceof NewOrderSkill n && n.isThemis() ? 0.25f : 0.5f;
     }
 
     public static void onHeal(LivingHealEvent e) {
@@ -658,6 +680,7 @@ public final class NewOrderEffects {
         s.next = now + OrderRules.REFUSE_EVERY_TICKS;
         e.setResult(MobEffectEvent.Applicable.Result.DO_NOT_APPLY);
         ServerPlayer p = (ServerPlayer) e.getEntity();
+        NewOrderRuntime.deed(p, "refused");
         NewOrderRuntime.fx(p, p, p.position(), p.position(), s.rule, OrderRules.FX_HIT, 20, 1.2, p.getRandom().nextLong());
     }
 
@@ -668,6 +691,12 @@ public final class NewOrderEffects {
 
     /** The way to New Order: the player who kills a boss may learn it (rare; the shop never sells it). */
     public static void onDeath(LivingDeathEvent e) {
+        if (e.getSource().getEntity() instanceof ServerPlayer k) {
+            var shot = e.getSource().getDirectEntity();
+            if (shot != null && shot.getPersistentData().getBoolean(CAUGHT)) NewOrderRuntime.deed(k, "return_to_sender");
+            Standing air = NewOrderRuntime.get(k, Rule.VACUUM);
+            if (air != null && e.getEntity().position().distanceToSqr(air.at) <= air.radius * air.radius) NewOrderRuntime.deed(k, "hold_breath");
+        }
         double chance = OrderConfig.bossDropPercent();
         if (chance <= 0 || !(e.getSource().getEntity() instanceof ServerPlayer p) || !BalanceLaw.isBoss(e.getEntity()) || e.getEntity() instanceof Player || !OrderConfig.enabled(p.level())) return;
         if (p.getRandom().nextDouble() * 100.0 >= chance) return;

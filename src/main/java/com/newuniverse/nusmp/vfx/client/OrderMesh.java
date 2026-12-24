@@ -27,9 +27,12 @@ public final class OrderMesh {
     private final float[] ahead = new float[MAX_QUADS];
     private float fade = 1f, before = 1f;
 
-    public OrderMesh begin(float fade) { count = 0; before = 1f; this.fade = Mth.clamp(fade, 0f, 1f); return this; }
+    public OrderMesh begin(float fade) { count = 0; before = 1f; noRings = false; this.fade = Mth.clamp(fade, 0f, 1f); return this; }
 
     public int quads() { return count; }
+    private boolean noRings;
+    /** Leaves out every ring of this effect that goes round a body; small ones (a sword's collar) stay. */
+    public void noRings(boolean on) { noRings = on; }
 
     /** What follows is drawn as if it stood this much nearer (0.8) than it does: a ripple on its water, the writing on its dome. 1 = where it is. */
     public void before(float share) { before = share; }
@@ -108,6 +111,7 @@ public final class OrderMesh {
 
     /** A standing ribbon of writing round an axis: navy with the writing in the colour of its rule (both are in the sheet; only the strength of {@code argb} counts). Read from the outside and the inside; the far half is darker. */
     public void ribbon(int row, Vector3f c, Vector3f axis, float r, float half, float turn, int argb, int segs) {
+        if (noRings && r > 0.3f) return;
         if (r <= 0.01f) return;
         Vector3f n = new Vector3f(axis).normalize(), x = side(n), y = new Vector3f(n).cross(x);
         float wraps = Math.max(1, Math.round(Mth.TWO_PI * r / (half * 2f * 16f)));
@@ -130,6 +134,7 @@ public final class OrderMesh {
 
     /** {@code arch}: only the half above the middle (a dome's arch; the rest would lie under the ground). */
     public void ring(Vector3f c, Vector3f axis, float r, float thick, int argb, int segs, boolean arch) {
+        if (noRings && r > 0.3f) return;
         if (r <= 0.01f || thick <= 0.001f) return;
         Vector3f n = new Vector3f(axis).normalize(), x = side(n), y = new Vector3f(n).cross(x);
         for (int i = 0; i < segs; i++) {
