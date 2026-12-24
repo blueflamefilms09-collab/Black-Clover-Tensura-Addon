@@ -31,21 +31,21 @@ The goal in one line: **a dungeon that is truly hard, gets harder with every flo
 - A new dimension cannot be made while the server runs. "Mini dimensions" have to be built as separate, far-away pockets inside `mega_dungeon`, each with its own sky, fog and rules. The pocket tombs already work this way.
 
 ## What the owner wants (work these out in full)
-Lines marked (confirm) were said out loud and are not final: write your recommended answer and mark it "owner to confirm".
+Lines marked **DECIDED** were settled by the owner on 2026-12-24: build on them, do not reopen them. Lines marked (confirm) are not final: write your recommended answer and mark it "owner to confirm".
 1. **Harder every floor.** Never easier than the floor before. Give a curve for monsters, elites, bosses and traps from floor 1 to the end.
 2. **No flying in the dungeon, for anyone** (confirm: admins in creative excepted). List every way to fly in this mod, Tensura and vanilla, and what the player sees when it is blocked.
 3. **Real walls and hallways.** Closed rooms joined by corridors, doors and turns; no room bleeding into the next.
 4. **Guaranteed monsters** on every floor instead of a chance.
 5. **The Overstay Boss.** One per floor band, far stronger than the floor, comes when a party stays too long and drives them on. Warnings, timing, how it hunts, how to escape it, what killing it pays.
-6. **One dungeon or two roads?** (confirm) Compare both; say what happens to parties already on a road.
-7. **Puzzle rooms become real escape rooms.** Locked in when you enter, no warp, no `/tpa`, no teleport until it is solved (confirm: only fully mastered teleport skills may work). **Safety is a must:** what happens on logout, crash, death, server restart, a player left behind, a puzzle that breaks. Nobody may ever be stuck for good.
+6. **DECIDED: one dungeon, not two roads.** Show how the Holy and Abyssal floors, themes and bosses fit into one road (nothing is removed), and what happens to parties already on a road: they must not lose their progress.
+7. **Puzzle rooms become real escape rooms.** Locked in when you enter, no warp, no `/tpa`, no teleport until it is solved (confirm: only fully mastered teleport skills may work). **Safety is a must:** what happens on logout, crash, death, server restart, a player left behind, a puzzle that breaks. **DECIDED: a player who logs out or crashes inside comes back outside the room, and the room resets.** Say what happens to party members still inside. Nobody may ever be stuck for good.
 8. **One kind of escape room per reward type:** Djinn, household vessels, hero weapons, Fairy Tail weapons, and one for each other big item family in the mod. Basic relics stay with the bosses.
-9. **What a puzzle door leads to** (confirm): 25 % skip gate, 25 % mini boss room, 50 % plain chest. Skip gates then appear only here. Say if you would change the numbers and why.
-10. **Djinn no longer drop from relic loot.** They come from their own rooms; a hidden mini boss has a chance, about 35 %, of a "Djinn core" (confirm: is this the Djinn Seal the mod has?).
+9. **What a puzzle door leads to. DECIDED: a mini boss room is the most common result, and a skip gate is rarer than 25 %** (skipping floors makes the dungeon easier); the rest is a chest. Propose the exact numbers. Skip gates then appear only here.
+10. **Djinn no longer drop from relic loot.** They come from their own rooms; a hidden mini boss has a chance, about 35 %, of a Djinn core. **DECIDED: a "Djinn core" is the Djinn Seal the mod already has;** do not invent a new item.
 11. **Hidden bosses in their own small worlds,** like the Double Dungeon in Solo Leveling: a huge room, written rules you must obey, a deadly price for breaking them.
 12. **All dungeon bosses redesigned:** floor bosses, mini bosses, hidden bosses, Overstay Bosses.
 13. **Relics:** nerf the ones that are too strong and take the EP boosts out, because everyone only wants those. List each relic you would change with old and new numbers. Never remove a relic.
-14. **Entry needs 50,000 EP** (confirm: today's difficulty protects players under 20,000 EP, so say what changes).
+14. **DECIDED: entry needs 50,000 maximum EP** (not current EP), and the rule that keeps the dungeon easy for players under 20,000 EP goes away. Say what changes in the difficulty curve, what happens to weaker players already inside, and whether a strong friend may bring them in (confirm).
 
 ## Bosses: who they can be
 - The owner named **Erza, Natsu, Gray, Lucy** (Fairy Tail) and **Sung Jinwoo** (Solo Leveling; Igris fits a hidden boss) as examples. Suggest at least 25 more from series that fit: Fairy Tail, Solo Leveling, DanMachi, Magi, Tensura, Sword Art Online, Overlord, Goblin Slayer, Made in Abyss, D&D and others, plus original ones.
@@ -57,7 +57,7 @@ Look at what makes fights and dungeons good: D&D dungeon design, traps, lairs an
 
 ## What the zip must contain
 1. **`01_PLAN.md`**: the new dungeon in plain words, two pages at most, for the owner to read.
-2. **`02_FLOORS_AND_DIFFICULTY.md` + `floors.json`**: floor bands, themes, guaranteed monsters, elites, the curve, the stairs rule (what must be done before you may go on), one road against two.
+2. **`02_FLOORS_AND_DIFFICULTY.md` + `floors.json`**: floor bands, themes, guaranteed monsters, elites, the curve, the stairs rule (what must be done before you may go on), and how the two roads become one.
 3. **`03_LAYOUT.md`**: how rooms, walls, hallways and doors fit; at least 10 floor plans as pictures; room and hallway sizes.
 4. **`04_BOSSES.md` + `bosses.json`**: one sheet per boss: who, where, look (with study pictures), weapon, arena, 2 to 4 phases, at least 6 different moves each with its warning, its counter and its cooldown, how the AI picks a move and a target, how it treats parties, runners and flyers, what it drops. No two bosses may share a move set. First set: 20 floor bosses, 12 mini bosses, 6 hidden bosses, 5 Overstay Bosses. Then say how the other floor bosses would follow in groups.
 5. **`05_MONSTERS.md`**: rosters per floor band, squads that work together, elites with special traits from floor 1.
