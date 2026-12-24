@@ -279,7 +279,7 @@ public final class AvatarCreatorScreen extends Screen {
                 }
                 centred(g, labels[k], 308, y + 3, custom || k == 4 ? TEXT : DIM, 0.7f);
             }
-            var body = AvatarLooks.BODIES.get(family);
+            var body = AvatarCloneRenderer.paint(family);
             if (body != null && state.getBoolean("painted")) {
                 swatch(g, 341, 45, hair == 0 ? body.hair()[2] : AvatarLooks.HAIR[hair - 1][2]);
                 swatch(g, 341, 60, eyes == 0 ? body.eyes()[1] : AvatarLooks.EYES[eyes - 1][1]);

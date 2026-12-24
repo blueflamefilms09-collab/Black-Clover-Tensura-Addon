@@ -172,4 +172,9 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 
 ### After the first in-game pictures (2026-12-24)
 **FIXED:** dungeon bosses dropped no Genesis Cores while `soulCoresEnabled` was off (its default), so a core could only be crafted; they drop now whenever `evolveAtForge` is on. The core was so large in first person that it hid the view. A possessed body showed the plain birth leather. Help texts of Quests and Essence left their frames.
-**WAITING FOR THE OWNER'S YES (preview only, not in the mod):** 10 hairstyles, 6 more outfits with free colours, an undead wight, flapping daemon wings: `docs/previews/avatar_looks/styles`. Built by script (rule 15 fallback), not in Blockbench.
+**WAITING FOR THE OWNER'S YES (preview only, not in the mod):** 10 hairstyles, 6 more outfits with free colours, flapping daemon wings (the owner wants changes to these first): `docs/previews/avatar_looks/styles`. Built by script (rule 15 fallback), not in Blockbench.
+
+### Undead wight (owner approved the preview, 2026-12-24)
+**REPLACED:** the look of wight avatars: half skull, bare ribs with a soul light, a skeleton arm, torn hood. **KEPT:** the old look with `avatarUndeadWight=false` (client).
+**FIXED:** ears, horns and hoods of avatars stayed up in the air when the avatar crouched.
+**COST:** at most 11 small boxes on a wight in view. **CAVEAT:** built by script, not in Blockbench.

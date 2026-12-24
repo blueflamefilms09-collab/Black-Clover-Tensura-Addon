@@ -15,7 +15,9 @@ class AvatarLooksTest {
     void paintedBodiesHaveFilesAndTheirColours() throws Exception {
         String root = "src/main/resources/assets/anime_multiverse/";
         for (var f : AvatarRules.Family.values()) assertTrue(AvatarLooks.BODIES.containsKey(f.name()), f + " has no painted body");
-        for (var e : AvatarLooks.BODIES.entrySet()) {
+        var bodies = new java.util.HashMap<>(AvatarLooks.BODIES);
+        bodies.put("WIGHT_UNDEAD", AvatarLooks.UNDEAD);
+        for (var e : bodies.entrySet()) {
             String family = e.getKey().toLowerCase(Locale.ROOT);
             // head pieces are optional (humans have none), but a model never comes without its texture
             assertTrue(new File(root + "geo/entity/pmx_avatar_" + family + ".geo.json").isFile() == new File(root + "textures/entity/pmx_avatar_" + family + ".png").isFile(), family);
