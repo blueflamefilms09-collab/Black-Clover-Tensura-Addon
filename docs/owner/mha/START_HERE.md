@@ -44,6 +44,7 @@ One skill at a time. Ask for: what the power does in the series with a source li
 1. **New Order, what is still open** (points 16 to 21 of the rework plan): names, Full Hero and Full Villain, the Giant as a copy of the player, fighting sword copies, a third God-grade stage, shapes for the other rules, the stars-and-stripes menu.
    Done in 7.25.0: Gravity stops flying but not jumping; Sanctuary gives buffs. Passed on by the Avatars chat, to confirm with the owner: some rules stay on instead of ending.
 2. **One For All**: Unique, one part per quirk, opened by mastery (Gear Shift, Danger Sense, Black Whip, Smoke Screen, Float, Fa Jin).
+   The research prompt is `docs/owner/prompts/one_for_all_prompt.md`. Older material: `docs/deku_luffy/` (lore file and a boss design, not built).
 3. Half-Cold Half-Hot, Overhaul, Decay, Erasure.
 
 The owner asked to be reminded of 2 and 3 once the current Ultimate skills are fine-tuned, so the owner decides when they start.
