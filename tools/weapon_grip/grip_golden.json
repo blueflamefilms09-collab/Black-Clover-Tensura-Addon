@@ -1641,10 +1641,10 @@
  },
  "doom_hammer": {
   "class": "hammer",
-  "fraction": 0.25,
-  "source": "class",
+  "fraction": 0.19,
+  "source": "gripxyz",
   "x": 0.0,
-  "y": -36.0,
+  "y": -40.8,
   "z": 0.0
  },
  "dragon_force_twin_fangs": {
@@ -2137,8 +2137,8 @@
  },
  "ignareths_forge_hammer": {
   "class": "hammer",
-  "fraction": 0.26,
-  "source": "directive",
+  "fraction": 0.224,
+  "source": "gripxyz",
   "x": 0.0,
   "y": 29.792,
   "z": 0.0
@@ -5753,8 +5753,8 @@
  },
  "vanguard_hammer": {
   "class": "hammer",
-  "fraction": 0.248,
-  "source": "directive",
+  "fraction": 0.226,
+  "source": "gripxyz",
   "x": -1.016,
   "y": 27.288,
   "z": -1.998

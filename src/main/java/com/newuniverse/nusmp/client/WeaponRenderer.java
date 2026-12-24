@@ -566,7 +566,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             String skin = "textures/entity/weapon/classic_katana/" + id;
             mesh = read(id, "weapon_meshes/classic_katana/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
         }
-        if (mesh == null && classicKatanas) {                                    // the same switch keeps the remade daggers' old looks
+        if (mesh == null && classicKatanas) {                                    // the same switch keeps the remade relics' old looks (daggers, hammers)
             String skin = "textures/entity/weapon/classic_relic/" + id;
             mesh = read(id, "weapon_meshes/classic_relic/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
         }
