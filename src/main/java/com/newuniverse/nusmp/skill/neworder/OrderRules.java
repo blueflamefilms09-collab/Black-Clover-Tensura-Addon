@@ -56,7 +56,7 @@ public final class OrderRules {
     public static String about(Rule r) {
         return switch (r) {
             case BODY -> "Your body is strong, tough, swift or mending.";
-            case WEAPON -> "Every blow strikes a second time.";
+            case WEAPON -> "Flag swords circle you and fight for you.";
             case GIANT -> "Your own giant of air strikes as you do.";
             case VACUUM -> "A dome where you decide what the air does.";
             case BIND -> "Chains hold them to the ground.";
@@ -85,7 +85,7 @@ public final class OrderRules {
                 case SWIFT -> "+%s%% speed and no fall damage";
                 case MEND -> "heals %s%% of your health every %s s";
             };
-            case WEAPON -> "each hit with the weapon you hold now strikes a second time";
+            case WEAPON -> "%s flag swords circle you and strike foes within %s blocks, each hit %s%% of your weapon's damage";
             case GIANT -> "swing at a spot up to %s blocks away: 1 s later its fist strikes there with your own blow, your weapon and your active effects";
             case VACUUM -> switch (shape) {
                 case AIRLESS -> "%s blocks round the spot: after 2 s every foe that breathes chokes: damage, Wither and Nausea. Never you";
@@ -124,6 +124,7 @@ public final class OrderRules {
                     case MEND -> new Object[]{share, MEND_TICKS / 20};
                 };
             }
+            case WEAPON -> new Object[]{swordCount(themis, mastery), (int) SWORD_REACH, Math.round(swordShare(themis, mastery) * 100)};
             case GIANT -> new Object[]{(int) GIANT_REACH};
             case VACUUM -> new Object[]{(int) Math.round(vacuumRadius(themis, mastery))};
             case VOLLEY -> new Object[]{VOLLEY_SHOTS};
@@ -137,6 +138,17 @@ public final class OrderRules {
             default -> new Object[0];
         };
     }
+
+    // ------------------------------------------------------------------ the flag swords of the Weapon rule
+    public static final double SWORD_REACH = 4;
+    /** 1 when the rule opens, 2 from 75 %, 3 mastered, 5 in Themis. */
+    public static int swordCount(boolean themis, double mastery) { return themis ? 5 : mastery >= 1.0 ? 3 : mastery >= 0.75 ? 2 : 1; }
+    /** Each sword's blow as a share of the named weapon's damage. */
+    public static double swordShare(boolean themis, double mastery) { return themis ? 0.30 : mastery >= 1.0 ? 0.25 : 0.20; }
+    /** 45 s when the rule opens (50 %), 60 s mastered, 90 s in Themis. */
+    public static int swordTicks(boolean themis, double mastery) { return themis ? 1800 : (int) Math.round(900 + 300 * Math.max(0, Math.min(1, (mastery - 0.5) * 2))); }
+    /** Ticks between two blows, so each sword strikes about once a second and they take turns. */
+    public static int swordGap(int swords) { return Math.max(1, (20 + swords - 1) / Math.max(1, swords)); }
 
     /** The words spoken for this shape. */
     public static String spoken(Rule r, int shape) {

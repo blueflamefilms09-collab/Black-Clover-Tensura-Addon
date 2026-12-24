@@ -137,4 +137,12 @@ class OrderRulesTest {
         }
         assertEquals(20, heals);
     }
+
+    @Test
+    void theFlagSwordsGrowAsAgreed() {
+        assertEquals(1, OrderRules.swordCount(false, 0.5)); assertEquals(3, OrderRules.swordCount(false, 1.0)); assertEquals(5, OrderRules.swordCount(true, 0));
+        assertEquals(900, OrderRules.swordTicks(false, 0.5)); assertEquals(1200, OrderRules.swordTicks(false, 1.0)); assertEquals(1800, OrderRules.swordTicks(true, 0));
+        assertEquals(0.20, OrderRules.swordShare(false, 0.5)); assertEquals(0.25, OrderRules.swordShare(false, 1.0)); assertEquals(0.30, OrderRules.swordShare(true, 0));
+        for (int n = 1; n <= 5; n++) assertTrue(OrderRules.swordGap(n) * n >= 20, "a sword strikes more than once a second");
+    }
 }

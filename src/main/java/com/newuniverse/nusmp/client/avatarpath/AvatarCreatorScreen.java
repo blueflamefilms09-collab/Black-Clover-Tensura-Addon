@@ -41,8 +41,10 @@ public final class AvatarCreatorScreen extends Screen {
     private final List<Btn> buttons = new ArrayList<>();
     private final int number;
     private CompoundTag state;
-    private AvatarRules.Family family = AvatarRules.Family.HUMAN;
-    private int hair, eyes, size = 100, build = 100, tab, skillPage, abilityPage, left, top;
+    /** A race of the server's list: one of Tensura's by its short name, another mod's by its id. */
+    private String family = "HUMAN", essence = "";
+    private final boolean fromMenu;
+    private int hair, eyes, size = 100, build = 100, weapon, tab, skillPage, abilityPage, racePage, left, top;
     private final Set<String> picks = new LinkedHashSet<>();
     private EditBox name;
     private String typed = "";
@@ -53,10 +55,12 @@ public final class AvatarCreatorScreen extends Screen {
     /** How many avatars there were when Create was pressed; -1 = not waiting. */
     private int before = -1;
 
-    public AvatarCreatorScreen(CompoundTag state, int number) {
+    /** {@code fromMenu}: closing goes back to the Avatar Menu; else straight back to the game. */
+    public AvatarCreatorScreen(CompoundTag state, int number, boolean fromMenu) {
         super(Component.literal("Avatar workshop"));
         this.state = state;
         this.number = number;
+        this.fromMenu = fromMenu;
         boolean god = state.getBoolean("god");
         INK = god ? 0xFF0B0512 : 0xFF050A16;
         RIM = god ? 0xFFF2D98A : 0xFFCEDCEC;
@@ -72,7 +76,7 @@ public final class AvatarCreatorScreen extends Screen {
     void update(CompoundTag s) {
         state = s;
         if (before >= 0 && s.getList("avatars", Tag.TAG_COMPOUND).size() > before) {       // it is born
-            minecraft.setScreen(new MindWebScreen(s));
+            minecraft.setScreen(fromMenu ? new MindWebScreen(s) : null);
             return;
         }
         before = -1;                                               // refused: the choices stay, and the server says why
@@ -86,7 +90,7 @@ public final class AvatarCreatorScreen extends Screen {
 
     /** For the screenshot run. */
     public void show(AvatarRules.Family f, int tab) {
-        if (number == 0) pick(f);
+        if (number == 0) pick(f.name());
         this.tab = tab;
     }
 
@@ -98,7 +102,7 @@ public final class AvatarCreatorScreen extends Screen {
     private void read() {
         CompoundTag v = avatar();
         if (v == null) return;
-        family = AvatarRules.Family.valueOf(v.getString("family"));
+        family = v.getString("family");
         hair = v.getInt("hair");
         eyes = v.getInt("eyes");
         size = v.getInt("size");
@@ -108,9 +112,9 @@ public final class AvatarCreatorScreen extends Screen {
         for (int k = 0; k < on.size(); k++) picks.add(on.getString(k));
     }
 
-    private void pick(AvatarRules.Family f) {
+    private void pick(String f) {
         family = f;
-        size = f == AvatarRules.Family.GOBLIN ? 85 : f == AvatarRules.Family.DWARF ? 92 : f == AvatarRules.Family.GIANT ? 115 : 100;
+        size = f.equals("GOBLIN") ? 85 : f.equals("DWARF") ? 92 : f.equals("GIANT") ? 115 : 100;
         abilityPage = 0;
     }
 
@@ -133,17 +137,23 @@ public final class AvatarCreatorScreen extends Screen {
         PacketDistributor.sendToServer(new AvatarPathNet.Act(action, number, word));
     }
 
-    /** Back to the Mind Web; an edited avatar keeps the typed name. */
+    private CompoundTag race() {
+        ListTag races = state.getList("races", Tag.TAG_COMPOUND);
+        for (int k = 0; k < races.size(); k++) if (races.getCompound(k).getString("key").equals(family)) return races.getCompound(k);
+        return new CompoundTag();
+    }
+
+    /** Back to where it was opened from; an edited avatar keeps the typed name. */
     private void back() {
         CompoundTag v = avatar();
         if (v != null && !name.getValue().isBlank() && !name.getValue().equals(v.getString("name"))) ask("name", number, name.getValue());
-        minecraft.setScreen(new MindWebScreen(state));
+        minecraft.setScreen(fromMenu ? new MindWebScreen(state) : null);
     }
 
     @Override public void onClose() { back(); }
 
     private void confirm() {
-        PacketDistributor.sendToServer(new AvatarPathNet.Create(family.name(), name.getValue(), hair, eyes, size, build, List.copyOf(picks).subList(0, Math.min(64, picks.size()))));
+        PacketDistributor.sendToServer(new AvatarPathNet.Create(family, name.getValue(), hair, eyes, size, build, weapon, essence, List.copyOf(picks).subList(0, Math.min(64, picks.size()))));
         before = state.getList("avatars", Tag.TAG_COMPOUND).size();
     }
 
@@ -217,7 +227,7 @@ public final class AvatarCreatorScreen extends Screen {
         int mx = (int) ((mouseX - left) / scale), my = (int) ((mouseY - top) / scale);
         boolean fresh = number == 0, custom = state.getBoolean("custom");
         ListTag races = state.getList("races", Tag.TAG_COMPOUND);
-        CompoundTag race = races.getCompound(family.ordinal()), v = avatar();
+        CompoundTag race = race(), v = avatar();
 
         g.pose().pushPose();
         g.pose().translate(left, top, 0);
@@ -229,13 +239,17 @@ public final class AvatarCreatorScreen extends Screen {
         // races
         box(g, 8, 26, 112, 176, 6, GLASS, RIM2);
         text(g, fresh ? "Race" : "Race (set at birth)", 14, 31, DIM, 0.65f);
-        for (AvatarRules.Family f : AvatarRules.Family.values()) {
-            int k = f.ordinal(), x = 12 + (k % 2) * 53, y = 40 + (k / 2) * 20;
-            boolean ok = races.getCompound(k).getBoolean("ok");
-            if (fresh) button(g, x, y, 51, 18, nice(f.name()), f == family, mx, my, () -> pick(f));
+        int perPage = races.size() > 16 ? 14 : 16, racePages = Math.max(1, (races.size() + perPage - 1) / perPage), page = Math.floorMod(racePage, racePages);
+        if (racePages > 1) button(g, 12, 181, 104, 15, "More races " + (page + 1) + "/" + racePages, false, mx, my, () -> racePage++);
+        for (int k = 0; k < perPage && page * perPage + k < races.size(); k++) {
+            CompoundTag r = races.getCompound(page * perPage + k);
+            String f = r.getString("key"), shown = font.plainSubstrByWidth(r.getString("name"), 66);
+            int x = 12 + (k % 2) * 53, y = 40 + (k / 2) * 20;
+            boolean ok = r.getBoolean("ok"), on = f.equals(family);
+            if (fresh) button(g, x, y, 51, 18, shown, on, mx, my, () -> pick(f));
             else {
-                box(g, x, y, 51, 18, 3, f == family ? 0x7078DEFF : 0x60000000, f == family ? RIM : 0x402A3A52);
-                centred(g, nice(f.name()), x + 25, y + 6, f == family ? TEXT : RIM2, 0.7f);
+                box(g, x, y, 51, 18, 3, on ? 0x7078DEFF : 0x60000000, on ? RIM : 0x402A3A52);
+                centred(g, shown, x + 25, y + 6, on ? TEXT : RIM2, 0.7f);
             }
             if (fresh && !ok) g.fill(x + 45, y + 3, x + 48, y + 6, RED);
         }
@@ -250,31 +264,50 @@ public final class AvatarCreatorScreen extends Screen {
 
         // looks or skills
         box(g, 240, 26, 136, 98, 6, GLASS, RIM2);
-        button(g, 244, 29, 63, 12, "Looks", tab == 0, mx, my, () -> tab = 0);
-        button(g, 309, 29, 63, 12, "Skills", tab == 1, mx, my, () -> tab = 1);
+        int tabs = fresh ? 3 : 2, tw = 128 / tabs;
+        for (int k = 0; k < tabs; k++) {
+            int which = k;
+            button(g, 244 + k * (tw + 1), 29, tw - 1, 12, new String[]{"Looks", "Skills", "Essence"}[k], tab == k, mx, my, () -> tab = which);
+        }
         if (tab == 0) {
-            String[] labels = {"Hair: " + AvatarLooks.HAIR_NAMES[hair], "Eyes: " + AvatarLooks.EYE_NAMES[eyes], "Height: " + size + "%", "Build: " + build + "%"};
-            for (int k = 0; k < 4; k++) {
-                int which = k, y = 45 + k * 16;
-                if (custom) {
+            String[] labels = {"Hair: " + AvatarLooks.HAIR_NAMES[hair], "Eyes: " + AvatarLooks.EYE_NAMES[eyes], "Height: " + size + "%", "Build: " + build + "%", "Weapon: " + AvatarLooks.WEAPONS[weapon]};
+            for (int k = 0; k < (fresh ? 5 : 4); k++) {
+                int which = k, y = 44 + k * 15;
+                if (custom || k == 4) {
                     button(g, 245, y, 14, 13, "<", false, mx, my, () -> change(which, -1));
                     button(g, 357, y, 14, 13, ">", false, mx, my, () -> change(which, 1));
                 }
-                centred(g, labels[k], 308, y + 3, custom ? TEXT : DIM, 0.7f);
+                centred(g, labels[k], 308, y + 3, custom || k == 4 ? TEXT : DIM, 0.7f);
             }
-            var body = AvatarLooks.BODIES.get(family.name());
+            var body = AvatarCloneRenderer.paint(family);
             if (body != null && state.getBoolean("painted")) {
-                swatch(g, 340, 46, hair == 0 ? body.hair()[2] : AvatarLooks.HAIR[hair - 1][2]);
-                swatch(g, 340, 62, eyes == 0 ? body.eyes()[1] : AvatarLooks.EYES[eyes - 1][1]);
+                swatch(g, 341, 45, hair == 0 ? body.hair()[2] : AvatarLooks.HAIR[hair - 1][2]);
+                swatch(g, 341, 60, eyes == 0 ? body.eyes()[1] : AvatarLooks.EYES[eyes - 1][1]);
             }
-            if (!custom) centred(g, "Unlock Customize (ladder step 6) to change", 308, 112, RED, 0.55f);
+            if (!custom) centred(g, "Unlock Customize (ladder step 6) to change", 308, 118, RED, 0.5f);
+        } else if (tab == 2) {
+            ListTag all = state.getList("essences", Tag.TAG_COMPOUND);
+            button(g, 245, 44, 126, 12, "None", essence.isEmpty(), mx, my, () -> essence = "");
+            for (int k = 0; k < Math.min(4, all.size()); k++) {
+                CompoundTag e = all.getCompound(k);
+                int have = e.getInt("have");
+                button(g, 245, 57 + k * 13, 126, 12, e.getString("name") + (have == 2 ? " (heart)" : have == 1 ? " (parts)" : ""), essence.equals(e.getString("id")), mx, my, () -> beast(e.getString("id")));
+                if (have == 0) g.fill(366, 60 + k * 13, 369, 63 + k * 13, RED);
+            }
+            text(g, "Uses 1 heart or 6 to 8 parts that you carry.", 246, 112, DIM, 0.5f);
         } else {
             List<String> all = strings(state, "pickable");
+            java.util.Set<String> uniques = new java.util.HashSet<>(strings(state, "uniques"));
             if (all.isEmpty()) text(g, "You have no skill that can be given.", 246, 48, DIM, 0.6f);
             int pages = Math.max(1, (all.size() + 4) / 5), at = Math.floorMod(skillPage, pages);
             for (int k = 0; k < 5 && at * 5 + k < all.size(); k++) {
                 String id = all.get(at * 5 + k);
-                button(g, 245, 44 + k * 13, 126, 12, (picks.contains(id) ? "\u2714 " : "") + skillName(id), picks.contains(id), mx, my, () -> {
+                button(g, 245, 44 + k * 13, 126, 12, (picks.contains(id) ? "\u2714 " : "") + skillName(id) + (uniques.contains(id) ? " \u2605" : ""), picks.contains(id), mx, my, () -> {
+                    if (!picks.contains(id) && uniques.contains(id) && picks.stream().filter(uniques::contains).count() >= state.getInt("uniqueLimit")) {
+                        note = Component.literal("At most " + state.getInt("uniqueLimit") + " Unique Skills (\u2605) for one avatar.");
+                        noteUntil = System.currentTimeMillis() + 4000;
+                        return;
+                    }
                     if (!picks.remove(id)) picks.add(id);
                     if (!fresh) ask("skill", number, id);
                 });
@@ -292,8 +325,9 @@ public final class AvatarCreatorScreen extends Screen {
             picks.forEach(id -> lines.add(skillName(id) + " (yours)"));
             if (v != null) strings(v, "traits").forEach(id -> lines.add(skillName(id) + " (trait)"));
         }
+        if (fresh && !essence.isEmpty()) lines.add("Skills of the " + nice(essence) + (essence.equals("CHIMERA") ? "" : " dragon"));
         lines.add("Signature strike (in fights)");
-        if (fresh) lines.add(state.getBoolean("traitChoice") ? "Then: choose 1 of 3 traits" : state.getBoolean("second") ? "+ 1 random trait" : "No trait yet (ladder step 3)");
+        if (fresh) lines.add(state.getBoolean("traitChoice") ? "Then: choose 1 of 3 traits" : state.getBoolean("second") ? "+ 1 random trait, perhaps a Unique Skill" : "No trait yet (ladder step 3)");
         int rows = 7, pages = Math.max(1, (lines.size() + rows - 1) / rows), at = Math.floorMod(abilityPage, pages);
         for (int k = 0; k < rows && at * rows + k < lines.size(); k++) text(g, font.plainSubstrByWidth(lines.get(at * rows + k), 200), 246, 142 + k * 8, TEXT, 0.6f);
         if (pages > 1) button(g, 342, 130, 30, 10, (at + 1) + "/" + pages, false, mx, my, () -> abilityPage++);
@@ -306,9 +340,9 @@ public final class AvatarCreatorScreen extends Screen {
             String need = String.format(Locale.ROOT, "%,d magicule", state.getLong("cost")) + (what != null ? ", " + medium + "x " + what.getDescription().getString() + " in off hand" : "") + (ep > 0 ? String.format(Locale.ROOT, ", %,d EP", ep) : "");
             text(g, font.plainSubstrByWidth(need, what != null ? 340 : 368), what != null ? 26 : 10, 206, race.getBoolean("ok") ? DIM : RED, 0.65f);
             if (what != null) item(g, font, what, medium, 9, 206, 0.9f);
-            if (family != AvatarRules.Family.HUMAN && !custom) text(g, "Other races need Customize (ladder step 6).", 26, 215, RED, 0.65f);
+            if (!family.equals("HUMAN") && !custom) text(g, "Other races need Customize (ladder step 6).", 26, 215, RED, 0.65f);
             boolean room = state.getList("avatars", Tag.TAG_COMPOUND).size() < state.getInt("places");
-            if (!room && (custom || family == AvatarRules.Family.HUMAN)) text(g, "No free place: all " + state.getInt("places") + " are used.", what != null ? 26 : 10, 215, RED, 0.65f);
+            if (!room && (custom || family.equals("HUMAN"))) text(g, "No free place: all " + state.getInt("places") + " are used.", what != null ? 26 : 10, 215, RED, 0.65f);
             button(g, 252, 207, 70, 17, before >= 0 ? "..." : "Create", race.getBoolean("ok") && room, mx, my, () -> confirm());
             button(g, 326, 207, 50, 17, "Cancel", false, mx, my, this::back);
         } else {
@@ -336,7 +370,7 @@ public final class AvatarCreatorScreen extends Screen {
 
     /** One item of the race's medium, a new one each second when several will do. */
     private net.minecraft.world.item.Item medium() {
-        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(com.newuniverse.nusmp.skill.avatarpath.AvatarGrowth.medium(family)).filter(set -> set.size() > 0)
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(com.newuniverse.nusmp.skill.avatarpath.AvatarGrowth.medium(AvatarRules.Family.valueOf(race().getString("mediumOf")))).filter(set -> set.size() > 0)
                 .map(set -> set.get((int) (System.currentTimeMillis() / 1000 % set.size())).value()).orElse(null);
     }
 
@@ -345,7 +379,17 @@ public final class AvatarCreatorScreen extends Screen {
         g.fill(x + 1, y + 1, x + 10, y + 10, 0xFF000000 | rgb);
     }
 
+    /** A dragonborn starts from the scaled body in its dragon's colour; every choice can still be changed. */
+    private void beast(String id) {
+        essence = id;
+        if (id.equals("CHIMERA")) { pick("BEASTFOLK"); return; }
+        pick("LIZARDMAN");
+        hair = id.equals("FIRE") ? 4 : id.equals("ICE") ? 6 : 3;
+        eyes = id.equals("FIRE") ? 4 : id.equals("ICE") ? 1 : 5;
+    }
+
     private void change(int which, int by) {
+        if (which == 4) { weapon = Math.floorMod(weapon + by, AvatarLooks.WEAPONS.length); return; }
         int[] sizes = AvatarLooks.SIZES;
         int step = java.util.Arrays.binarySearch(sizes, which == 2 ? size : build);
         if (which == 0) hair = Math.floorMod(hair + by, AvatarLooks.HAIR_NAMES.length);
@@ -365,8 +409,8 @@ public final class AvatarCreatorScreen extends Screen {
             preview = new CloneEntity(HumanEntityTypes.CLONE.get(), minecraft.level);
             preview.setId(PREVIEW_ID);
         }
-        boolean painted = state.getBoolean("painted") && AvatarLooks.BODIES.containsKey(family.name());
-        AvatarCloneRenderer.LOOKS.put(PREVIEW_ID, new AvatarPathNet.Look(PREVIEW_ID, painted ? family.name() : "", hair, eyes));
+        boolean painted = state.getBoolean("painted") && AvatarLooks.BODIES.containsKey(family);
+        AvatarCloneRenderer.LOOKS.put(PREVIEW_ID, new AvatarPathNet.Look(PREVIEW_ID, painted ? family : "", hair, eyes, race().getString("id")));
         preview.setHeight(size / 100f);
         preview.setWidth(size * build / 10000f);
         float angle = 180 + turn;
@@ -377,7 +421,10 @@ public final class AvatarCreatorScreen extends Screen {
     }
 
     @Override
-    public void removed() { AvatarCloneRenderer.LOOKS.remove(PREVIEW_ID); }
+    public void removed() {
+        AvatarCloneRenderer.LOOKS.remove(PREVIEW_ID);
+        AvatarPuppet.forget(PREVIEW_ID);
+    }
 
     @Override
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dx, double dy) {

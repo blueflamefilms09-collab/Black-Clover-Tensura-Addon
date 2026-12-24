@@ -7,6 +7,7 @@ import com.newuniverse.nusmp.labyrinth.mega.RegionTheme;
 import com.newuniverse.nusmp.labyrinth.mega.Sector;
 import com.newuniverse.nusmp.labyrinth.mega.enc.DepthConfig;
 import com.newuniverse.nusmp.labyrinth.mega.enc.DepthRules;
+import com.newuniverse.nusmp.labyrinth.mega.enc.ThreatMatchEvents;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.Instance;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicDef;
 import com.newuniverse.nusmp.labyrinth.mega.mechanics.MechanicLibrary;
@@ -156,8 +157,10 @@ public final class FloorInfo implements FloorListener {
             }
         }
         boolean boss = com.newuniverse.nusmp.labyrinth.mega.FloorMap.isBossFloor(floor);
+        ThreatMatchEvents.Shown match = ThreatMatchEvents.shown(p, floor);
         return new FloorCard(reason.code(), floor, previous, FloorInfoRules.up(previous, floor), depth.depth(), boss, themeId, themeName, themeDesc, align, danger,
-                depth.healthPct(), depth.damagePct(), depth.mind(), depth.xpTimes100(), mechOn, hidden, cap(floorMechs), cap(here));
+                depth.healthPct(), depth.damagePct(), depth.mind(), depth.xpTimes100(), mechOn, hidden, cap(floorMechs), cap(here),
+                match.recommendedEp(), match.healthTimes100(), match.damageTimes100());
     }
 
     private static List<FloorCard.Mech> cap(List<FloorCard.Mech> list) {

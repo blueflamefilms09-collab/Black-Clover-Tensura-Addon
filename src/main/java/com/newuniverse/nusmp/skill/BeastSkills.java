@@ -50,8 +50,8 @@ public final class BeastSkills {
     }
 
     /** The evolution check of one player (the caller runs it every 5 seconds); at most one evolution per call. */
-    static void evolve(ServerPlayer player, Skills skills) {
-        if (!NUConfig.BEAST_SKILLS_ENABLED.get()) return;
+    static boolean evolve(ServerPlayer player, Skills skills) {
+        if (!NUConfig.BEAST_SKILLS_ENABLED.get()) return false;
         for (Spec s : BeastSkillRules.SPECS) {
             ManasSkill base = UNIQUE.get(s.key()).get(), ult = ULTIMATE.get(s.key()).get();
             Optional<ManasSkillInstance> owned = skills.getSkill(base.getRegistryName());
@@ -59,9 +59,9 @@ public final class BeastSkills {
             double need = NUConfig.EVOLUTION_MIN_EP.get();
             IExistence ex = TensuraStorages.getExistenceFrom(player);
             if (need > 0 && (ex == null || ex.getEP() < need)) continue;
-            SkillEvolution.evolve(player, skills, owned.get(), ult);
-            return;
+            if (SkillEvolution.evolve(player, skills, owned.get(), ult)) return true;
         }
+        return false;
     }
 
     /**

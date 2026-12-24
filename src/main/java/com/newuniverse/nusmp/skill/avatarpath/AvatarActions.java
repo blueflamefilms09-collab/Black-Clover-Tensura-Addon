@@ -68,13 +68,20 @@ public final class AvatarActions {
         AvatarRoster.Individual i = number >= 1 && number <= all.size() ? all.get(number - 1) : null;
         if (i != null) o.selected = i.id;
         double mastery = instance.getMaxMastery() <= 0 ? 0 : instance.getMastery() / instance.getMaxMastery();
-        if (AvatarPossession.possessing(p) && !action.equals("open") && !action.equals("return") && !action.equals("possess")) {
+        if (AvatarPossession.possessing(p) && !action.equals("open") && !action.equals("workshop") && !action.equals("refresh") && !action.equals("map") && !action.equals("return") && !action.equals("possess")) {
             AvatarPathService.say(p, "busy_possessing", "Return to your own body first.");
             return;
         }
         switch (action) {
             case "open" -> { send(p, true); return; }
+            case "workshop" -> { send(p, true, !AvatarPossession.possessing(p)); return; }
             case "refresh" -> { send(p, false); return; }
+            case "map" -> {
+                CompoundTag t = state(p, instance);
+                AvatarMap.add(p, o.selected == null ? null : o.avatars.get(o.selected), t);
+                PacketDistributor.sendToPlayer(p, new AvatarPathNet.Web(t, false));
+                return;
+            }
             case "power" -> {
                 int mode = parse(word);
                 if (o.god && mode >= 6 && mode <= 10) instance.getSkill().onPressed(instance, p, 0, mode);
@@ -91,9 +98,8 @@ public final class AvatarActions {
                 return;
             }
             case "make" -> {
-                for (AvatarRules.Family f : AvatarRules.Family.values())
-                    if (f.name().equalsIgnoreCase(word))
-                        AvatarPathSkillOps.makeFamily(p, instance, f, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price), () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), one -> { });
+                String key = AvatarRaces.find(word);
+                if (key != null) AvatarPathSkillOps.makeFamily(p, instance, key, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price), () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), one -> { });
             }
             default -> {
                 if (i == null) break;
@@ -124,6 +130,7 @@ public final class AvatarActions {
                         }
                     }
                     case "evolve" -> AvatarGrowth.evolve(p, i, false, word);
+                    case "quest" -> { if (AvatarPathConfig.quests()) AvatarQuests.assign(p.server, i); }
                     case "trait" -> AvatarGrowth.takeTrait(p, i, parse(word));
                     case "vessel" -> AvatarPathService.vessel(p, i);
                     case "send" -> AvatarExtras.send(p, i);
@@ -148,12 +155,25 @@ public final class AvatarActions {
         if (tooFast(p)) return;
         ManasSkillInstance instance = held.get();
         AvatarRoster.Owner o = AvatarPathService.owner(p);
-        boolean custom = o.bought.contains(AvatarRules.Unlock.CUSTOMIZE);
-        for (AvatarRules.Family f : AvatarRules.Family.values())
-            if (f.name().equals(c.family()))
-                AvatarPathSkillOps.makeFamily(p, instance, f, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price),
-                        () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), i -> choices(p, i, c, custom));
+        boolean custom = custom(o);
+        String key = AvatarRaces.find(c.family());
+        AvatarEssence essence = AvatarEssence.of(c.essence());
+        int strength = essence == null ? 0 : essence.strength(p);
+        if (essence != null && strength == 0) { AvatarPathService.tell(p, essence.needs()); send(p, false); return; }
+        if (key != null) AvatarPathSkillOps.makeFamily(p, instance, key, price -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.spend(instance, p, price),
+                        () -> com.newuniverse.nusmp.skill.CreatorOfAvatarsSkill.practice(instance, p), i -> {
+            choices(p, i, c, custom);
+            if (essence == null) return;
+            i.essence = essence.name();
+            i.essenceStrength = strength;
+            essence.take(p, strength);
+        });
         send(p, false);
+    }
+
+    /** May looks be changed? */
+    private static boolean custom(AvatarRoster.Owner o) {
+        return AvatarPathConfig.free() || o.bought.contains(AvatarRules.Unlock.CUSTOMIZE);
     }
 
     static void choices(ServerPlayer p, AvatarRoster.Individual i, AvatarPathNet.Create c, boolean custom) {
@@ -165,9 +185,10 @@ public final class AvatarActions {
             if (AvatarLooks.isSize(c.size())) i.size = c.size();
             if (AvatarLooks.isSize(c.build())) i.build = c.build();
         }
+        i.weapon = Math.floorMod(c.weapon(), AvatarLooks.WEAPONS.length);
         List<String> mine = AvatarGrowth.pickable(p);
         i.chosen = true;
-        c.skills().stream().filter(mine::contains).distinct().forEach(i.skills::add);
+        c.skills().stream().filter(mine::contains).distinct().forEach(id -> { if (AvatarGrowth.roomFor(i, id)) i.skills.add(id); });
     }
 
     private static int parse(String s) {
@@ -247,23 +268,51 @@ public final class AvatarActions {
                 a.putString("held", c.getMainHandItem().isEmpty() ? "" : c.getMainHandItem().getHoverName().getString());
                 a.putString("where", c.level().dimension().location().getPath() + " " + (int) Math.sqrt(c.distanceToSqr(p)) + " m");
             }
-            if (o.god) see(p, c, i, a);
+            see(p, c, i, a);
+            AvatarEssence of = AvatarEssence.of(i.essence);
+            a.putString("familyName", of == null ? AvatarRaces.name(i.family) : of.title);
+            AvatarQuests.Quest q = AvatarQuests.of(i.quest);
+            if (q != null) {
+                a.putString("quest", AvatarQuests.line(q).getString());
+                a.putString("questHint", AvatarQuests.hint(q).getString());
+            }
+            a.putInt("questsDone", i.questsDone);
+            a.putLong("questWait", Math.max(0, i.questAt - now) / 1000);
             list.add(a);
         }
         t.put("avatars", list);
         t.putBoolean("painted", AvatarPathConfig.painted());
-        t.putBoolean("custom", o.bought.contains(AvatarRules.Unlock.CUSTOMIZE));
-        t.putBoolean("second", o.bought.contains(AvatarRules.Unlock.SECOND));
+        t.putBoolean("custom", custom(o));
+        t.putBoolean("free", AvatarPathConfig.free());
+        ListTag essences = new ListTag();
+        for (AvatarEssence e : AvatarEssence.values()) {
+            if (!e.exists()) continue;
+            CompoundTag x = new CompoundTag();
+            x.putString("id", e.name());
+            x.putString("name", e.title);
+            x.putInt("have", e.strength(p));
+            x.putInt("parts", e.parts);
+            essences.add(x);
+        }
+        t.put("essences", essences);
+        t.putInt("uniqueLimit", AvatarPathConfig.uniqueLimit());
+        t.put("uniques", list(mine.stream().filter(id -> AvatarGrowth.unique(io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.parse(id)))).toList()));
+        t.putBoolean("second", AvatarPathConfig.birthTraits() || o.bought.contains(AvatarRules.Unlock.SECOND));
         t.putBoolean("traitChoice", o.bought.contains(AvatarRules.Unlock.TRAIT_CHOICE));
         t.putLong("cost", Math.round(AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god)));
         t.put("defaults", list(mine.stream().filter(id -> AvatarPathConfig.shared().contains(id)).toList()));
         ListTag races = new ListTag();
-        for (AvatarRules.Family f : AvatarRules.Family.values()) {
+        for (String key : AvatarRaces.keys()) {
+            AvatarRules.Family f = AvatarRaces.family(key);
             CompoundTag r = new CompoundTag();
-            r.putBoolean("ok", AvatarGrowth.refusal(p, o, f) == null);
-            r.putInt("medium", f == AvatarRules.Family.HUMAN ? 0 : AvatarRules.mediumCount(f, o.god));
-            r.putLong("ep", (long) AvatarRules.makeNeedsEp(f, o.god));
-            r.put("abilities", list(AvatarGrowth.raceSkills(p, f)));
+            r.putString("key", key);
+            r.putString("id", AvatarRaces.id(key));
+            r.putString("mediumOf", f.name());
+            r.putString("name", AvatarRaces.name(key));
+            r.putBoolean("ok", AvatarGrowth.refusal(p, o, key) == null);
+            r.putInt("medium", AvatarPathConfig.free() || f == AvatarRules.Family.HUMAN ? 0 : AvatarRules.mediumCount(f, o.god));
+            r.putLong("ep", AvatarPathConfig.free() ? 0 : (long) AvatarRules.makeNeedsEp(f, o.god));
+            r.put("abilities", list(AvatarGrowth.raceSkills(p, key)));
             races.add(r);
         }
         t.put("races", races);
@@ -272,19 +321,20 @@ public final class AvatarActions {
         return t;
     }
 
-    /** The All-Seeing Network: where each one is, what it is fighting, and whether an enemy is near (one box query per loaded body). */
+    /** Where each one is, what it is fighting, and whether an enemy is near (one box query per loaded body). */
     private static void see(ServerPlayer p, CloneEntity c, AvatarRoster.Individual i, CompoundTag a) {
         net.minecraft.core.BlockPos at = c != null ? c.blockPosition() : net.minecraft.core.BlockPos.of(i.pos);
         if (!i.out || !(c != null ? c.level().dimension().location().toString() : i.dimension).equals(p.level().dimension().location().toString())) return;
         a.putInt("dx", at.getX() - p.getBlockX());
         a.putInt("dz", at.getZ() - p.getBlockZ());
         if (c == null) return;
+        a.putString("doing", c.isStatic() ? "steered" : c.getTarget() != null ? "fighting" : c.isUsingItem() ? "eating" : c.getDeltaMovement().horizontalDistanceSqr() > 0.0009 ? "walking" : "resting");
         if (c.getTarget() != null) a.putString("sees", c.getTarget().getName().getString());
         a.putBoolean("danger", !c.level().getEntitiesOfClass(net.minecraft.world.entity.Mob.class, c.getBoundingBox().inflate(12), m -> m instanceof net.minecraft.world.entity.monster.Enemy).isEmpty());
     }
 
     private static void restyle(ServerPlayer p, AvatarRoster.Owner o, AvatarRoster.Individual i, String what, int choice) {
-        if (!o.bought.contains(AvatarRules.Unlock.CUSTOMIZE)) { AvatarPathService.say(p, "need_customize", "Unlock Customize first."); return; }
+        if (!custom(o)) { AvatarPathService.say(p, "need_customize", "Unlock Customize first."); return; }
         if (what.equals("hair")) i.hair = Math.floorMod(choice, AvatarLooks.HAIR_NAMES.length);
         else if (what.equals("eyes")) i.eyes = Math.floorMod(choice, AvatarLooks.EYE_NAMES.length);
         else if (what.equals("height")) i.size = AvatarLooks.SIZES[Math.floorMod(choice, AvatarLooks.SIZES.length)];

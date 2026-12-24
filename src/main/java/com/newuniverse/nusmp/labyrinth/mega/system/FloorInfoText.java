@@ -73,6 +73,9 @@ public final class FloorInfoText {
     public static final String DEPTH = put("depth", "DEPTH %1$s: monsters +%2$s%% health and +%3$s%% damage, mind level %4$s, kills give x%5$s experience.");
     public static final String DEPTH_FLAT = put("depth.flat", "DEPTH %1$s: the first floor, monsters have their base strength.");
 
+    public static final String RECOMMENDED = put("depth.recommended", "MADE FOR ABOUT %1$s EP.");
+    public static final String MATCHED = put("depth.matched", "MATCHED: the dungeon answers your power. Monsters last x%1$s, hit you x%2$s and drop more.");
+
     // ---- the pop-up lines and the hints
     public static final String TOAST_MECH_NEW = put("toast.mech_new", "MECHANIC: %1$s");
     public static final String TOAST_MECH_DONE = put("toast.mech_done", "MECHANIC OVERCOME: %1$s");

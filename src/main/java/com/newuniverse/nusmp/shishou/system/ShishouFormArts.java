@@ -84,6 +84,12 @@ public final class ShishouFormArts {
         VfxSpawn.send(sl, VfxShape.MAGIC_CIRCLE, p.position().add(0, 1.0, 0), p.position().add(0, 2.0, 0), 0xFF7FEBFF, 12, 1.2f);
     }
 
+    /** A blow of the thrown base form, credited to the wielder like the other forms' moves. */
+    public static void thrownHit(ServerPlayer p, ServerLevel sl, LivingEntity t, float damage) {
+        SystemCast.hit(p, sl, t, damage);
+        sl.playSound(null, t.blockPosition(), SoundEvents.TRIDENT_HIT, SoundSource.PLAYERS, 0.8f, 1.3f);
+    }
+
     private static void push(ServerPlayer p, Vec3 v) { p.setDeltaMovement(v.x, 0.15, v.z); p.hurtMarked = true; }
 
     private static void line(ServerPlayer p, ServerLevel sl, Vec3 from, Vec3 dir, double range, double raw, int cap) {

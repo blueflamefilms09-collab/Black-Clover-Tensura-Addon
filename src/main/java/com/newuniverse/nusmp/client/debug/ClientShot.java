@@ -399,7 +399,13 @@ public final class ClientShot {
             case 118 -> { mc.getToasts().clear(); shot(mc, "system_avatars_14_create_god"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 119; wait = 30; }
             case 119 -> { avatarTab(mc, 4); stage = 107; wait = 15; }
             case 107 -> { shot(mc, "system_avatars_5_powers"); avatarTab(mc, 5); stage = 108; wait = 60; }
-            case 108 -> { shot(mc, "system_avatars_6_map"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 108 -> { shot(mc, "system_avatars_6_map"); avatarTab(mc, 6); stage = 120; wait = 15; }
+            case 120 -> { shot(mc, "system_avatars_15_quests"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::possess); stage = 121; wait = 40; }
+            case 121 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 122; wait = 20; }
+            case 122 -> { shot(mc, "system_avatars_16_possessed"); mc.options.setCameraType(CameraType.FIRST_PERSON); avatarScene(mc, p, AvatarShots::home); stage = 123; wait = 30; }
+            case 123 -> { shot(mc, "system_avatars_17_core"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::maker); stage = 124; wait = 30; }
+            case 124 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.LIZARDMAN, 2); mc.getToasts().clear(); stage = 125; wait = 15; }
+            case 125 -> { shot(mc, "system_avatars_18_essence"); mc.setScreen(null); stage = 99; wait = 10; }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -422,6 +428,7 @@ public final class ClientShot {
                 mc.setScreen(null);
                 var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;               // the on-screen System bar with made-up numbers
                 if (feed != null) feed.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(2, 12, 62000, false, 80, 0, 0));
+                com.newuniverse.nusmp.client.shishou.ShishouClientState.onSync(new com.newuniverse.nusmp.shishou.ShishouNet.Sync(5, 204, 320, com.newuniverse.nusmp.shishou.ShishouSkill.TELEKINETIC_GRASP.ordinal(), 40, 0, 60));      // the sword block of the same panel
                 stage = 30;
                 wait = 20;
             }
@@ -655,6 +662,12 @@ public final class ClientShot {
         }
         /** The answer of a button shows on the screen itself. */
         static void answer(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "evolve", 1, ""); }
+        static void possess(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "possess", 1, ""); }
+        /** Back in your own body, a Genesis Core in the hand. */
+        static void home(net.minecraft.server.level.ServerPlayer sp) {
+            com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "return", 0, "");
+            sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, com.newuniverse.nusmp.avatar.item.AvatarItems.coreStack());
+        }
         static void open(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "open", 0, ""); }
     }
 

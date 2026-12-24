@@ -16,6 +16,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.LivingEntityRenderer;
@@ -54,6 +55,12 @@ public final class AvatarCloneRenderer extends CloneRenderer {
     @Override
     public void render(CloneEntity e, float yaw, float partial, PoseStack pose, MultiBufferSource buffers, int light) {
         AvatarPathNet.Look look = LOOKS.get(e.getId());
+        if (look != null && !look.race().isEmpty() && AvatarPuppet.usable()) {
+            if (AvatarPuppet.of(e, look).draw(e.getHeight() * e.getScale(), yaw, partial, pose, buffers, light)) {
+                if (shouldShowName(e)) renderNameTag(e, e.getDisplayName(), pose, buffers, light, partial);
+                return;
+            }
+        }
         AvatarLooks.Body body = look == null ? null : AvatarLooks.BODIES.get(look.family());
         if (body == null) super.render(e, yaw, partial, pose, buffers, light);
         else (body.slim() ? slim : wide).render(e, yaw, partial, pose, buffers, light);
@@ -62,6 +69,17 @@ public final class AvatarCloneRenderer extends CloneRenderer {
     /** The creation screen's body (a negative id, never a real entity) wears no name tag. */
     @Override
     protected boolean shouldShowName(CloneEntity e) { return e.getId() >= 0 && super.shouldShowName(e); }
+
+    static ResourceLocation bodyTexture(AvatarPathNet.Look look) {
+        return texture("textures/entity/avatar/" + file(look.family()) + ".png", paint(look.family()), look.hair(), look.eyes());
+    }
+
+    private static boolean undead(String family) { return family.equals("WIGHT") && AvatarLookConfig.undeadWight(); }
+
+    private static String file(String family) { return undead(family) ? "wight_undead" : family.toLowerCase(java.util.Locale.ROOT); }
+
+    /** The painted body this client shows for a family; null for one that has none. */
+    static AvatarLooks.Body paint(String family) { return undead(family) ? AvatarLooks.UNDEAD : AvatarLooks.BODIES.get(family); }
 
     /** The texture at {@code path} with the chosen hair and eye colours. */
     private static ResourceLocation texture(String path, AvatarLooks.Body body, int hair, int eyes) {
@@ -107,18 +125,43 @@ public final class AvatarCloneRenderer extends CloneRenderer {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, CloneEntity e, float swing, float amount, float partial, float age, float headYaw, float headPitch) {
-            AvatarPathNet.Look look = LOOKS.get(e.getId());
-            if (e.isInvisible() || look == null) return;
-            String model = "pmx_avatar_" + look.family().toLowerCase(java.util.Locale.ROOT);
-            ExtraModels.Ready ready = ExtraModels.of(model);
-            var cubes = ready.empty() ? null : ready.views.get(PlayerLook.Anchor.HEAD);
-            if (cubes == null) return;
-            ResourceLocation tex = texture("textures/entity/" + model + ".png", AvatarLooks.BODIES.get(look.family()), look.hair(), 0);
-            var head = getParentModel().head;
+            pieces(LOOKS.get(e.getId()), e, getParentModel(), pose, buffers, light);
+        }
+    }
+
+    /** The same on a puppet, on top of the game's own player renderer. */
+    static final class PuppetPieces extends RenderLayer<net.minecraft.client.player.AbstractClientPlayer, PlayerModel<net.minecraft.client.player.AbstractClientPlayer>> {
+        PuppetPieces(net.minecraft.client.renderer.entity.player.PlayerRenderer parent) { super(parent); }
+
+        @Override
+        public void render(PoseStack pose, MultiBufferSource buffers, int light, net.minecraft.client.player.AbstractClientPlayer e, float swing, float amount, float partial, float age, float headYaw, float headPitch) {
+            if (e instanceof AvatarPuppet p && p.body() != null) pieces(p.look, e, getParentModel(), pose, buffers, light);
+        }
+    }
+
+    private static void pieces(AvatarPathNet.Look look, LivingEntity e, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (e.isInvisible() || look == null) return;
+        String model = "pmx_avatar_" + file(look.family());
+        ExtraModels.Ready ready = ExtraModels.of(model);
+        if (ready.empty()) return;
+        ResourceLocation tex = texture("textures/entity/" + model + ".png", paint(look.family()), look.hair(), 0);
+        ItemStack chest = e.getItemBySlot(EquipmentSlot.CHEST);
+        boolean armoured = !chest.isEmpty() && !chest.is(Items.LEATHER_CHESTPLATE);          // real armour covers what sits on the body and arms
+        for (var view : ready.views.entrySet()) {
+            if (armoured && view.getKey() != PlayerLook.Anchor.HEAD) continue;
+            ModelPart part = switch (view.getKey()) {
+                case HEAD -> body.head;
+                case BODY -> body.body;
+                case ARM_R -> body.rightArm;
+                case ARM_L -> body.leftArm;
+                case LEG_R -> body.rightLeg;
+                case LEG_L -> body.leftLeg;
+            };
+            var rest = part.getInitialPose();                     // the pieces are built round the standing pose, so a crouch moves them along
             pose.pushPose();
-            head.translateAndRotate(pose);
-            pose.translate(-head.x / 16f, -head.y / 16f, -head.z / 16f);
-            GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(tex)), cubes, null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+            part.translateAndRotate(pose);
+            pose.translate(-rest.x / 16f, -rest.y / 16f, -rest.z / 16f);
+            GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(tex)), view.getValue(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
             pose.popPose();
         }
     }
@@ -134,7 +177,7 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         @Override
         public ResourceLocation getTextureLocation(CloneEntity e) {
             AvatarPathNet.Look look = LOOKS.get(e.getId());
-            return texture("textures/entity/avatar/" + look.family().toLowerCase(java.util.Locale.ROOT) + ".png", AvatarLooks.BODIES.get(look.family()), look.hair(), look.eyes());
+            return bodyTexture(look);
         }
 
         @Override

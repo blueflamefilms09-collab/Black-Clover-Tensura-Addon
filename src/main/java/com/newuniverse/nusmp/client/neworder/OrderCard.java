@@ -38,7 +38,7 @@ final class OrderCard {
 
     static void plate(GuiGraphics g, int kind, int x, int y, int w, int h) { nine(g, x, y, w, h, 112 + kind * 16, 8, 16, 3); }
 
-    private static void icon(GuiGraphics g, int n, float x, float y, float size) {
+    static void icon(GuiGraphics g, int n, float x, float y, float size) {
         g.pose().pushPose();
         g.pose().translate(x, y, 0);
         g.pose().scale(size / 16f, size / 16f, 1f);
@@ -47,7 +47,7 @@ final class OrderCard {
     }
 
     /** The picture of one shape of a rule; -1 = the rule has only one. */
-    private static int icon(Rule r, int shape) { return switch (r) { case BODY -> shape; case VACUUM -> 4 + shape; case HAZARD -> 8 + shape; case WORLD -> 11 + shape; default -> -1; }; }
+    static int icon(Rule r, int shape) { return switch (r) { case BODY -> shape; case VACUUM -> 4 + shape; case HAZARD -> 8 + shape; case WORLD -> 11 + shape; default -> -1; }; }
 
     /** The golden frame with its cloth of stars and its striped hem; the cloth drifts slowly. */
     static void frame(GuiGraphics g, int x, int y, int w, int h, float time) {
@@ -116,7 +116,7 @@ final class OrderCard {
             top += row.tall() + 2;
         }
 
-        int third = (w - 20) / 3, seconds = OrderRules.ticks(r, s.themis, s.mastery, false) / 20;
+        int third = (w - 20) / 3, seconds = OrderText.seconds(r, s.themis, s.mastery);
         if (always) wide(font, g, FOREVER, top, w, Component.translatableWithFallback("anime_multiverse.neworder.always", "Always active. No seal, no price."), 0xFF7FE8E4);
         else if (!open) wide(font, g, STAR, top, w, Component.translatableWithFallback("anime_multiverse.neworder.opens", "opens at %s%% mastery", r.opens), 0xFFFFC74A);
         else {

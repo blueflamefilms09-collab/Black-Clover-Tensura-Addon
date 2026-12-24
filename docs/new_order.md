@@ -30,10 +30,10 @@ Times are "new skill to full mastery / Themis". A rule without a time stands unt
 | Hazard | 0% | until dropped | fire, freezing or drowning cannot hurt you |
 | Footing | 0% | until dropped | walk off an edge and the air carries you, jump again in the air to climb, sneak to come down. Real flight at full mastery and in Themis |
 | Slick | 0% | 15 to 30 s / 40 s | wet ground: foes are slow, slide and fall over |
-| Giant | 25% | until dropped | swing at a spot up to 12 blocks away: 1 s later the fist strikes there with your own full blow (weapon, enchantments and the effects you have switched on), at most 8 foes |
+| Giant | 25% | until dropped | swing at a spot up to 12 blocks away: 1 s later the fist strikes there with your own full blow (weapon, enchantments and the effects you have switched on), at most 8 foes. Looks like a see-through copy of you, three times as tall, with your held item (client setting `giantCopy=false`: the figure of air) |
 | Shove | 25% | at once | throws up to 6 foes back |
 | Heal Cut | 25% | 15 to 30 s / 40 s | cuts 15 to 30% of the target's full health away (a boss 5%) and it heals 40% less |
-| Weapon | 50% | until dropped | a second hit, at most twice a second |
+| Weapon | 50% | 45 s (50%), 60 s mastered, 90 s Themis | flag swords: 1, 2 from 75%, 3 mastered, 5 in Themis; each strikes a foe within 4 blocks in sight about once a second for 20 / 25 / 30% of the named weapon's damage. `flagSwords=false`: the old second hit, until dropped |
 | Volley | 50% | 15 to 30 s / 40 s | up to 8 of the shots you fire chase the foe you look at |
 | Wall | 50% | 12 to 30 s / 40 s | hard air in front of you, 20% of your health |
 | Catch | 75% | waits 10 s | stops the next enemy shot and sends it back |

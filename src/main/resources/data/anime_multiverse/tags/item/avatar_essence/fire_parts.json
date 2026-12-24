@@ -1,0 +1,33 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "iceandfire:fire_dragon_flesh",
+      "required": false
+    },
+    {
+      "id": "iceandfire:fire_dragon_blood",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_red",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_green",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_bronze",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonscales_gray",
+      "required": false
+    },
+    {
+      "id": "iceandfire:dragonbone",
+      "required": false
+    }
+  ]
+}

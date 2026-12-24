@@ -1,0 +1,34 @@
+{
+  "parent": "anime_multiverse:skills/soul_core",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:soul_forge"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.soul_forge_evolved.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.soul_forge_evolved.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_soul_forge_evolved": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "forge.evolved"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_soul_forge_evolved"
+    ]
+  ],
+  "rewards": {
+    "experience": 25
+  }
+}

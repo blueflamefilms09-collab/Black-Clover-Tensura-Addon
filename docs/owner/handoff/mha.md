@@ -1,0 +1,47 @@
+# Lane MHA hand-off (branch claude/lane-mha)
+
+## New Order: the Weapon rule's flag swords
+Picture (drawn from the game's own shapes): `docs/owner/mha/flag_swords.png`.
+
+**NEW**
+- Weapon rule: 3D layered flag swords (`vfx/client/FlagSword`) circle the owner and fight: 1 at 50%, 2 from 75% (our own step, the owner did not name it), 3 mastered, 5 in Themis. Stands 45 s / 60 s / 90 s. Reach 4 blocks, line of sight, about one blow per sword per second, 20 / 25 / 30% of the named weapon's damage.
+- Server setting `newOrder.flagSwords` (nusmp-neworder-server.toml, default true). Client setting `newOrder.swordSize` 0.3-1.5 (nusmp-neworder-client.toml).
+- Self-test `neworder.swords` (already under the `neworder` smoke prefix). Admin testing: `/skilltest` as before. No new advancement (same rule).
+
+**REPLACED**
+- With `flagSwords=true`: the "second hit" of the Weapon rule, "until dropped", and its light-blade look.
+
+**KEPT**
+- The old second hit and its look, behind `flagSwords=false`. Cost and upkeep of the rule unchanged.
+
+**COST (worst case, per owner with the rule up)**
+- Server: one small target search per turn (5 a second with 5 swords), at most 5 blows and 5 effect packets a second. No entities.
+- Client: at most 375 faces for the standing swords and 237 per strike (a strike lives 12 ticks), inside the layer's 12-effects-a-frame limit.
+
+**TESTS** Run locally: OrderRulesTest 13, NewOrderLayerTest (with stand-in Minecraft classes) and 458 file-scan tests, all passed. Tests that need the game were not run; the full build is for release. Compile and server smoke: CI.
+
+**CAVEATS**
+- The owner approved the look from the picture ("Swords look good").
+- Not seen in a running game. The picture is an offline render of the same boxes, not an in-game screenshot.
+- Damage is read from the named weapon's own attack damage; enchantments and attributes added by other effects do not add to it.
+- Themis at 30% x 5 swords can reach 150% of weapon damage a second on one foe; one number in `OrderRules.swordShare` changes it.
+
+## New Order: the Giant as a copy of the player
+Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.png`.
+
+**NEW** A see-through copy of the owner, three times as tall, stands behind them in their pose with their held item (`client/neworder/GiantCopy`); its arm falls on the struck spot. Client setting `newOrder.giantCopy` (default true).
+**REPLACED** (with `giantCopy=true`): the Giant of air's blue figure and block fist.
+**KEPT** Both behind `giantCopy=false`; the warning ring, shock rings, sparks and ribbon; every number and all server code.
+**COST** One player model and one item more per standing Giant; one arm per blow, at most 16.
+**TESTS** NewOrderLayerTest with the setting both ways and 458 file-scan tests run locally; compile: CI. No server change, so no new self-test.
+**CAVEATS** Not seen in a game. No armour on the copy; its held item is solid, not see-through; it is not drawn while its owner is off screen.
+
+## New Order: The Orders screen (stars-and-stripes menu)
+
+- NEW: a screen with every rule and form on a waving American flag design. Open the rule wheel (`;`), click "The Orders" in the top left. Click a form to put it on the skill key. Mouse wheel changes rule.
+- NEW: client setting `flagWaves` (false = the flag hangs still) in `nusmp/nusmp-neworder-client.toml`.
+- CHANGED: the pick packet now carries the chosen form; the server checks it is open before using it (network version 3).
+- FIXED: the wheel and rule card said the Weapon rule lasts until dropped; with flag swords it lasts 45 to 90 s.
+- KEPT: the rule wheel, hold/tap on the skill key.
+- Cost: client only while open, about 1000 flat quads for the flag; no server tick work. Admin: nothing new to test with (use `/skilltest`).
+- Not seen in a game yet.

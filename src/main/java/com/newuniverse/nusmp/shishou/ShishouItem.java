@@ -144,6 +144,7 @@ public class ShishouItem extends Item {
         ShishouForms form = ShishouComponents.form(stack);
         lines.add(Component.translatableWithFallback("shishou.tooltip.scaling", "Damage %s%%, growth x%s per level", Math.round((1.0 + form.damageShare) * 100.0), form.levelScaling()).withStyle(net.minecraft.ChatFormatting.GOLD));
         if (form == ShishouForms.SHIELD) lines.add(Component.translatableWithFallback("shishou.tooltip.guard", "Hold right click to block. A blocked melee blow is thrown back.").withStyle(net.minecraft.ChatFormatting.AQUA));
+        if (form == ShishouForms.LONGSWORD) lines.add(Component.translatableWithFallback("shishou.tooltip.throw", "Right click: throw. He hits what is in his path and flies back to you.").withStyle(net.minecraft.ChatFormatting.AQUA));
         lines.add(Component.translatableWithFallback("shishou.tooltip.soulbound", "Soulbound. Only its wielder may hold it.").withStyle(net.minecraft.ChatFormatting.GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.stomach", "Right click: use the picked mode. Shift + right click: pick the next open mode (Stomach opens with its node).").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));
         lines.add(Component.translatableWithFallback("shishou.tooltip.keys", "Skills: his abilities are modes of your Shinso System skill (Tensura skill screen: mode key, skill key). No keys of his own.").withStyle(net.minecraft.ChatFormatting.DARK_GRAY));

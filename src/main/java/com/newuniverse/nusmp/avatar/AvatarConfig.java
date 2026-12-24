@@ -20,7 +20,7 @@ public final class AvatarConfig {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("avatar");
         ENABLED = b.comment("Master switch of the whole Avatar system (Genesis Core use, spawning, outcomes).").define("enabled", true);
-        SOUL_CORES = b.comment("5.100.0: the Genesis (soul) Cores and the Soul Forge: making NPC Avatars. false (the default for now, the system is paused) = the cores do nothing, the Soul Forge refuses, no new cores drop; Avatars that already exist are left alone. true = the system as before.")
+        SOUL_CORES = b.comment("5.100.0: the Genesis (soul) Cores and the Soul Forge: making NPC Avatars. false (the default for now, the system is paused) = the cores do nothing, the Soul Forge refuses, no new cores drop (unless evolveAtForge in nusmp-avatar-soulforge-server.toml needs them); Avatars that already exist are left alone. true = the system as before.")
                 .define("soulCoresEnabled", false);
         MAX_AVATARS = b.comment("How many living Avatars one player can have at once.").defineInRange("maxAvatarsPerPlayer", 1, 1, 16);
         OUTCOME_TICKS = b.comment("Ticks from creation until the outcome roll (72000 = three in-game days).").defineInRange("outcomeTicks", 72000, 20, 24 * 72000);

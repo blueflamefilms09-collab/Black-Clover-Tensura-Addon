@@ -44,7 +44,7 @@ public final class SwordModes {
         int next = open.get((open.indexOf(cur) + 1) % open.size());
         PICK.put(p.getUUID(), next);
         ShishouModes.Mode m = ShishouModes.byIndex(next);
-        p.displayClientMessage(Component.literal("Sword mode: " + m.english() + (open.size() == 1 ? " (buy more in the System screen)" : "")).withStyle(ChatFormatting.AQUA), true);
+        p.displayClientMessage(Component.literal("Sword mode: " + (m == ShishouModes.Mode.TELEKINESIS && ShishouConfig.loyaltyThrow() ? "Throw" : m.english()) + (open.size() == 1 ? " (buy more in the System screen)" : "")).withStyle(ChatFormatting.AQUA), true);
     }
 
     /** Plain right click: use the picked mode. */

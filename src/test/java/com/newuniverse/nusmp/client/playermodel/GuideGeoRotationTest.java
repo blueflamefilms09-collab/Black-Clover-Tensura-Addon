@@ -32,6 +32,32 @@ class GuideGeoRotationTest {
         assertTrue(max > 8.5, "spread " + max);
     }
 
+    /** 7.30.0: Goku's hair shipped with the preview's signs (half as wide, the Super Saiyan 3 mane through his chest); every guide model must keep the game's: spikes spread wide, capes and manes hang behind. */
+    @Test
+    void gokuHairSpreadsAndCapesHangBehind() throws IOException {
+        for (String f : new String[]{"pmx_goku_cc_base_hair", "pmx_goku_cc_super_saiyan_hair", "pmx_goku_cc_ultra_instinct_sign_hair"}) assertTrue(reach(f, 0)[1] > 8, f + " spread");
+        for (String f : new String[]{"pmx_goku_cc_super_saiyan_3_hair", "pmx_gd_lucius", "pmx_gd_sinbad"}) {
+            double[] z = reach(f, 2);
+            assertTrue(z[1] > 5 && z[1] > -z[0] - 6, f + " hangs behind him: z " + z[0] + ".." + z[1]);
+        }
+    }
+
+    /** Smallest and largest coordinate of a model's turned cubes on one axis (0 x, 1 y, 2 z; the front is -z). */
+    private static double[] reach(String file, int axis) throws IOException {
+        double lo = 99, hi = -99;
+        JsonObject geo = JsonParser.parseString(Files.readString(Path.of("src/main/resources/assets/anime_multiverse/geo/entity/" + file + ".geo.json"))).getAsJsonObject().getAsJsonArray("minecraft:geometry").get(0).getAsJsonObject();
+        for (var be : geo.getAsJsonArray("bones")) for (var ce : be.getAsJsonObject().getAsJsonArray("cubes")) {
+            JsonObject c = ce.getAsJsonObject();
+            if (!c.has("rotation")) continue;
+            double[] o = arr(c.getAsJsonArray("origin")), s = arr(c.getAsJsonArray("size")), r = arr(c.getAsJsonArray("rotation")), p = arr(c.getAsJsonArray("pivot"));
+            for (int i = 0; i < 8; i++) {
+                double q = rotate(new double[]{o[0] + s[0] * (i & 1) - p[0], o[1] + s[1] * (i >> 1 & 1) - p[1], o[2] + s[2] * (i >> 2 & 1) - p[2]}, r)[axis] + p[axis];
+                lo = Math.min(lo, q); hi = Math.max(hi, q);
+            }
+        }
+        return new double[]{lo, hi};
+    }
+
     /** The game's turn in the y-up frame: Rz(rz) Ry(ry) Rx(rx) (GeoDraw.rotate under the y flip). */
     private static double[] rotate(double[] v, double[] r) {
         double x = Math.toRadians(r[0]), y = Math.toRadians(r[1]), z = Math.toRadians(r[2]);

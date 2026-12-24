@@ -33,6 +33,9 @@ public class GenesisCoreItem extends Item {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (level.isClientSide || !(player instanceof ServerPlayer sp)) return InteractionResultHolder.success(stack);
+        if (AvatarSoulForgeConfig.evolveAtForge() && (player.isShiftKeyDown() || !AvatarSoulForgeConfig.makesAvatars())) {
+            return com.newuniverse.nusmp.skill.SoulForgeEvolution.imbue(sp, stack) ? InteractionResultHolder.consume(player.getItemInHand(hand)) : InteractionResultHolder.fail(stack);
+        }
         if (!AvatarConfig.creationEnabled()) {
             sp.displayClientMessage(Component.literal("Soul Cores are paused on this server.").withStyle(ChatFormatting.RED), true);
             return InteractionResultHolder.fail(stack);
@@ -51,7 +54,7 @@ public class GenesisCoreItem extends Item {
 
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext ctx, List<Component> tip, TooltipFlag flag) {
-        tip.add(Component.translatableWithFallback("item.anime_multiverse.genesis_core.desc1", "Take it to a Soul Forge to design an Avatar. It is spent only when the Avatar is born.").withStyle(ChatFormatting.GRAY));
+        tip.add(Component.translatableWithFallback("item.anime_multiverse.genesis_core.desc1", "Use it to draw a part of your soul into it, then take it to a Soul Forge: it turns a mastered Unique Skill into its Ultimate.").withStyle(ChatFormatting.GRAY));
         tip.add(Component.literal("Found in the hearts of the dungeon's great beasts.").withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.ITALIC));
     }
 

@@ -39,15 +39,16 @@ public final class AvatarPathNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
-    /** How to draw one avatar: its race family ("" = your own skin) and colour choices. */
-    public record Look(int entity, String family, int hair, int eyes) implements CustomPacketPayload {
+    /** How to draw one avatar, or a player inside one: its race family ("" = your own skin), colour choices and race id ("" = draw it as it is again). */
+    public record Look(int entity, String family, int hair, int eyes, String race) implements CustomPacketPayload {
         public static final Type<Look> TYPE = new Type<>(id("avatar_look"));
         public static final StreamCodec<FriendlyByteBuf, Look> STREAM_CODEC = StreamCodec.of((buf, p) -> {
             buf.writeVarInt(p.entity());
             buf.writeUtf(p.family(), 32);
             buf.writeVarInt(p.hair());
             buf.writeVarInt(p.eyes());
-        }, buf -> new Look(buf.readVarInt(), buf.readUtf(32), buf.readVarInt(), buf.readVarInt()));
+            buf.writeUtf(p.race(), 128);
+        }, buf -> new Look(buf.readVarInt(), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readUtf(128)));
 
         @Override public Type<Look> type() { return TYPE; }
     }
@@ -72,17 +73,19 @@ public final class AvatarPathNet {
     }
 
     /** The creation screen's choices. */
-    public record Create(String family, String name, int hair, int eyes, int size, int build, java.util.List<String> skills) implements CustomPacketPayload {
+    public record Create(String family, String name, int hair, int eyes, int size, int build, int weapon, String essence, java.util.List<String> skills) implements CustomPacketPayload {
         public static final Type<Create> TYPE = new Type<>(id("avatar_create"));
         public static final StreamCodec<FriendlyByteBuf, Create> STREAM_CODEC = StreamCodec.of((buf, p) -> {
-            buf.writeUtf(p.family(), 16);
+            buf.writeUtf(p.family(), 128);          // a family, or another mod's race id
             buf.writeUtf(p.name(), 32);
             buf.writeVarInt(p.hair());
             buf.writeVarInt(p.eyes());
             buf.writeVarInt(p.size());
             buf.writeVarInt(p.build());
+            buf.writeVarInt(p.weapon());
+            buf.writeUtf(p.essence(), 16);
             buf.writeCollection(p.skills(), (b, s) -> b.writeUtf(s, 128));
-        }, buf -> new Create(buf.readUtf(16), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
+        }, buf -> new Create(buf.readUtf(128), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(16),
                 buf.readCollection(net.minecraft.network.FriendlyByteBuf.limitValue(java.util.ArrayList::new, 64), b -> b.readUtf(128))));
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }

@@ -12,7 +12,7 @@ import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
 import java.util.function.Consumer;
 
 /**
- * The small packets of New Order: UP {@link Pick} (the rule chosen on the wheel, or one to drop), DOWN {@link Seals} (what stands in the owner's own seals) and DOWN {@link Full} (no seal is free: ask which rule to drop). The server checks every pick (alive, owns the skill, the
+ * The small packets of New Order: UP {@link Pick} (the rule chosen on the wheel or in the Orders, or one to drop), DOWN {@link Seals} (what stands in the owner's own seals) and DOWN {@link Full} (no seal is free: ask which rule to drop). The server checks every pick (alive, owns the skill, the
  * rule is open, at most one pick in four ticks). Worst case: one packet of about 20 bytes each way per change, only to the owner.
  */
 public final class OrderNet {
@@ -21,9 +21,11 @@ public final class OrderNet {
     public static volatile Consumer<Seals> clientSeals;
     public static volatile Consumer<Full> clientFull;
 
-    public record Pick(int rule, boolean drop) implements CustomPacketPayload {
+    /** {@code shape}: the form to speak it in, -1 = as it is turned now. */
+    public record Pick(int rule, boolean drop, int shape) implements CustomPacketPayload {
+        public Pick(int rule, boolean drop) { this(rule, drop, -1); }
         public static final Type<Pick> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_pick"));
-        public static final StreamCodec<FriendlyByteBuf, Pick> STREAM_CODEC = StreamCodec.of((b, p) -> { b.writeByte(p.rule); b.writeBoolean(p.drop); }, b -> new Pick(b.readByte(), b.readBoolean()));
+        public static final StreamCodec<FriendlyByteBuf, Pick> STREAM_CODEC = StreamCodec.of((b, p) -> { b.writeByte(p.rule); b.writeBoolean(p.drop); b.writeByte(p.shape); }, b -> new Pick(b.readByte(), b.readBoolean(), b.readByte()));
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
@@ -53,8 +55,8 @@ public final class OrderNet {
     }
 
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
-        var r = event.registrar("2").optional();
-        r.playToServer(Pick.TYPE, Pick.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) NewOrderRuntime.pick(sp, p.rule(), p.drop()); }));
+        var r = event.registrar("3").optional();
+        r.playToServer(Pick.TYPE, Pick.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) NewOrderRuntime.pick(sp, p.rule(), p.drop(), p.shape()); }));
         r.playToClient(Seals.TYPE, Seals.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { Consumer<Seals> c = clientSeals; if (c != null) c.accept(p); }));
         r.playToClient(Full.TYPE, Full.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { Consumer<Full> c = clientFull; if (c != null) c.accept(p); }));
     }

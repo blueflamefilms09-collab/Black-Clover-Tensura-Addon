@@ -17,7 +17,7 @@ import java.util.UUID;
  */
 public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     static final SkillText TEXT = SkillText.of("creator_of_avatars", "Creator of Avatars",
-            "Unique. One mind, many real bodies. Make Avatar opens the workshop, where you shape a new person of its own: race, looks, name and skills; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Possess puts you inside one: your body waits where you left it, and a blow to it pulls you back. Watch steers one from afar. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: your avatars, the ladder bought with Karma, traits, Cloud and Projection.");
+            "Unique. One mind, many real bodies. Make Avatar opens the workshop, where you shape a new person of its own: race, looks, name, weapon and skills, or a beast's heart to shape it around; it wakes up far away. Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Possess puts you inside one: your body waits where you left it, and a blow to it pulls you back. Watch steers one from afar. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Avatar Menu shows your avatars, their quests, a map, the ladder bought with Karma, traits, Cloud and Projection.");
 
     public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2, FOCUS = 3, ORDERS = 4, WEB = 5;
 
@@ -39,7 +39,7 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
             case DISMISS -> SkillMsg.mode("creator_of_avatars.dismiss", "Dismiss");
             case FOCUS -> SkillMsg.mode("creator_of_avatars.focus", "Possess / Return");
             case ORDERS -> SkillMsg.mode("creator_of_avatars.orders", "Orders");
-            case WEB -> SkillMsg.mode("creator_of_avatars.mind_web", "Mind Web");
+            case WEB -> SkillMsg.mode("creator_of_avatars.mind_web", "Avatar Menu");
             default -> SkillMsg.mode("creator_of_avatars.make_avatar", "Make Avatar");
         };
     }

@@ -179,3 +179,6 @@ Guardian Armour (2026-12-22): REPLACED the 20,000 Authority cast with a passive 
 ## Placement (2026-12-22)
 Form meshes had no models/item/shishou_form_*.json, so the grip finder read no display transforms: added (copies of the item models). Skill grid names use two lines. Screenshot scene stages 83-85 shoot each form in hand.
 Shield (2026-12-22): a real shield-class item (vanilla shield pose, blocking model, frame, straps; off hand). Ability: a blocked melee blow is countered (attack + 4, knockback, slow; rest 5 s, down to 1 s with mastery; 10 sword mana).
+
+## Loyalty throw (2026-12-24, owner)
+REPLACED: Telekinesis throw as a hunting companion -> a throw that flies ~24 blocks along the look, hits up to 8 creatures each way (never players, tamed, villagers), and returns to its slot. Right click in the base form; Telekinesis is off the Tensura wheel. Server setting `loyaltyThrow` = false restores the companion. Cost while flying: 1 ray + 1 small box query a tick, one sword per world. Why the companion did nothing in the owner's world was NOT found. Side effect: Borrowed skills and the sword's auto-casts need the companion, so they do not fire while loyaltyThrow is on. Test: relic.shishou_throw.

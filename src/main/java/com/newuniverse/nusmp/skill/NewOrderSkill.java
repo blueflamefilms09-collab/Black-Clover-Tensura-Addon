@@ -50,6 +50,11 @@ public class NewOrderSkill extends NUSkill {
         return tag == null || n == 0 ? 0 : Math.floorMod(tag.getInt(SHAPE + r.id()), n);
     }
 
+    static void turn(ManasSkillInstance i, Rule r, int shape) {
+        i.getOrCreateTag().putInt(SHAPE + r.id(), shape);
+        i.markDirty();
+    }
+
     public static Component shapeName(Rule r, int shape) {
         return SkillMsg.mode("neworder." + r.id() + OrderRules.tail(r, shape), OrderRules.shapes(r)[shape]);
     }

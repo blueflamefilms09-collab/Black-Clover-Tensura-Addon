@@ -30,6 +30,7 @@ public final class SummonerSelfTests {
         SelfTests.register("summoner.canon", s -> canon());
         SelfTests.register("summoner.power", s -> power());                                     // 6.76.0: the pack's power numbers on the followers (docs/owner/summoner_pack)
         SelfTests.register("summoner.miren", SummonerSelfTests::miren);                          // Miren, the Cardless: entity, rosters, moves, advancements, setting
+        SelfTests.register("summoner.calm", SummonerSelfTests::calm);                            // 7.31.1: a reloaded follower is not driven insane by Tensura
         SelfTests.register("summoner.creatures", SummonerSelfTests::creatures);                  // 4.106.0: the Hell Mode creatures (docs/summoner_creatures.md)
     }
 
@@ -159,6 +160,34 @@ public final class SummonerSelfTests {
         b.setSkin(3);
         if (b.skin() != 3) return Result.fail("the card skin did not stick");
         return Result.ok("miren=" + NUConfig.summonerMiren() + ", wander=" + NUConfig.summonerMirenWander() + ", skins=" + com.newuniverse.nusmp.skill.rules.MirenRules.skinCount());
+    }
+
+    /** 7.31.1: a follower that got its owner's EP share and is saved and loaded again keeps its aura under its maximum, and soul damage without an attacker does nothing. */
+    private static Result calm(MinecraftServer server) {
+        var level = server.overworld();
+        var type = com.newuniverse.nusmp.skill.summon.SummonEntities.BEAST.get();
+        var owner = type.create(level); var first = type.create(level); var again = type.create(level);
+        if (owner == null || first == null || again == null) return Result.fail("the creature could not be made");
+        var at = level.getSharedSpawnPos();
+        try {
+            io.github.manasmods.tensura.util.EnergyHelper.setMaxAura(owner, 1_000_000); io.github.manasmods.tensura.util.EnergyHelper.setMaxMagicule(owner, 1_000_000);
+            first.setPos(at.getX() + 0.5, at.getY() + 2, at.getZ() + 0.5);
+            level.addFreshEntity(first);
+            com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.energy(first, owner, 0.25);
+            var tag = first.saveWithoutId(new net.minecraft.nbt.CompoundTag());
+            first.discard();
+            again.load(tag); again.setUUID(java.util.UUID.randomUUID());
+            level.addFreshEntity(again);
+            var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(again);
+            double max = io.github.manasmods.tensura.util.EnergyHelper.getMaxAura(again);
+            if (ex.getAura() < 1000) return Result.fail("the aura was not saved with the follower: " + ex.getAura());
+            if (ex.getAura() > max) return Result.fail("a loaded follower has more aura (" + ex.getAura() + ") than its maximum (" + max + "): Tensura would make it insane");
+            double soul = ex.getSpiritualHealth();
+            io.github.manasmods.tensura.damage.TensuraDamageHelper.directSpiritualHurt(again, null, 5f);
+            if (ex.getSpiritualHealth() < soul) return Result.fail("soul damage without an attacker hurt a follower");
+            if (io.github.manasmods.tensura.util.EnergyHelper.getEPGain(again) > 0) return Result.fail("a follower is worth EP: the no_max_ep_plunder tag is missing");
+            return Result.ok("aura " + Math.round(ex.getAura()) + " of " + Math.round(max));
+        } finally { first.discard(); again.discard(); }
     }
 
     private static Result creatures(MinecraftServer server) {

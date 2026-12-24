@@ -62,6 +62,11 @@ public final class SkillAdmin {
                 .then(Commands.literal("refill").then(Commands.argument("player", EntityArgument.player()).executes(c -> { refill(EntityArgument.getPlayer(c, "player")); return say(c, "Magicule refilled.", true); })))
                 .then(Commands.literal("mastery").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("id", StringArgumentType.word()).then(Commands.argument("value", StringArgumentType.word())
                         .executes(c -> mastery(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id"), StringArgumentType.getString(c, "value")))))))
+                .then(Commands.literal("forge").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                    com.newuniverse.nusmp.skill.SoulForgeEvolution.supply(p);
+                    return say(c, "Gave a soul core and the offerings. Mastered Unique Skills: " + com.newuniverse.nusmp.skill.SoulForgeEvolution.waiting(p), true);
+                })))
                 .then(Commands.literal("check").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("id", StringArgumentType.word())
                         .executes(c -> check(c, EntityArgument.getPlayer(c, "player"), StringArgumentType.getString(c, "id")))))));
     }

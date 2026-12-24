@@ -93,7 +93,7 @@ public final class GsBodies {
     // ================================================================================================ Sinbad
     public static final class Sinbad implements PlayerBody<ArcBoss> {
         private final PlayerBodies.Boss<ArcBoss> base = new PlayerBodies.Boss<ArcBoss>(false, false, -1) {
-            @Override protected String first(ArcBoss e) { return GsLooks.sinbad(idx(e)); }
+            @Override protected String first(ArcBoss e) { return PlayerAssets.bcId(GsLooks.sinbad(idx(e))); }
         };
 
         static int idx(ArcBoss e) { return e instanceof SinbadBoss s ? s.equipIdx() : 0; }
@@ -101,7 +101,7 @@ public final class GsBodies {
         @Override
         public PlayerLook look(ArcBoss e) {
             long gt = e.level().getGameTime();
-            return lookOf(GsLooks.sinbad(DjinnBossLayer.bodyIdx(e.getId(), idx(e), gt)));
+            return lookOf(PlayerAssets.bcId(GsLooks.sinbad(DjinnBossLayer.bodyIdx(e.getId(), idx(e), gt))));   // the guide look (7.30.0) while guideNpcLooks is on
         }
 
         @Override

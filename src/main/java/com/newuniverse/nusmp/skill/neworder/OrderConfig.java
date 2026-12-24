@@ -9,7 +9,7 @@ public final class OrderConfig {
     private OrderConfig() {}
 
     public static final ModConfigSpec SPEC;
-    private static final ModConfigSpec.BooleanValue NEW_ORDER, THEMIS, WORLD_PVP, REBEL, BODY_GEAR, BIND_CHAINS, CHAT_LINE, WORN_RUNES, GRAVITY_JUMP, SANCTUARY_BUFFS;
+    private static final ModConfigSpec.BooleanValue NEW_ORDER, THEMIS, WORLD_PVP, REBEL, BODY_GEAR, BIND_CHAINS, CHAT_LINE, WORN_RUNES, GRAVITY_JUMP, SANCTUARY_BUFFS, FLAG_SWORDS;
     private static final ModConfigSpec.DoubleValue POWER, BODY_POWER, WORLD_RADIUS, EVOLVE_EP, BOSS_DROP;
     private static final ModConfigSpec.IntValue MAX_FIELDS;
 
@@ -25,6 +25,7 @@ public final class OrderConfig {
         WORN_RUNES = b.comment("The runes of Body, Weapon, Hazard, Footing, Sanctuary, Refuse and the Giant stay round the player while the rule stands, and players who come near later see standing fields too (one small packet per rule every 5 s). false = they show for three seconds.").define("wornRunes", true);
         GRAVITY_JUMP = b.comment("Gravity: foes can still jump, they only cannot fly. false = as before 7.25: every foe is twice as heavy and cannot jump.").define("gravityJump", true);
         SANCTUARY_BUFFS = b.comment("Sanctuary also gives its owner and friends Regeneration I and Resistance I. false = only less damage, as before 7.25.").define("sanctuaryBuffs", true);
+        FLAG_SWORDS = b.comment("Weapon: flag swords circle the owner and fight on their own for a while. false = as before: the named weapon strikes a second time, until dropped.").define("flagSwords", true);
         THEMIS = b.comment("false = a mastered New Order does not evolve into Themis.").define("themis", true);
         EVOLVE_EP = b.comment("EP a mastered New Order needs to evolve into Themis (on top of the mod's own evolution setting).").defineInRange("evolveMinEp", 1_000_000.0, 0.0, 1.0E12);
         WORLD_RADIUS = b.comment("Radius of the World of Order in blocks, it grows to twice this at 100 % mastery, 48 at most.").defineInRange("worldRadius", 24.0, 8.0, 40.0);
@@ -50,6 +51,7 @@ public final class OrderConfig {
     public static boolean wornRunes() { return get(WORN_RUNES); }
     public static boolean gravityJump() { return get(GRAVITY_JUMP); }
     public static boolean sanctuaryBuffs() { return get(SANCTUARY_BUFFS); }
+    public static boolean flagSwords() { return get(FLAG_SWORDS); }
     public static boolean chatLine() { return get(CHAT_LINE); }
     public static boolean themis() { return get(THEMIS); }
     public static double evolveMinEp() { return get(EVOLVE_EP); }

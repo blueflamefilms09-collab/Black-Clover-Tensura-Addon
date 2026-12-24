@@ -221,6 +221,7 @@ public final class SystemService {
             return c != null && server != null && st(server).has(c.node);
         }
         com.newuniverse.nusmp.shishou.ShishouModes.Mode m = com.newuniverse.nusmp.shishou.ShishouModes.byIndex(index - ownCount);
+        if (m == com.newuniverse.nusmp.shishou.ShishouModes.Mode.TELEKINESIS && com.newuniverse.nusmp.shishou.ShishouConfig.loyaltyThrow()) return false;       // owner: the throw is the sword's own right click, not a slot
         return m == null || modeUnlocked(p, m.id());
     }
 

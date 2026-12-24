@@ -1,5 +1,88 @@
 # Changelog
 
+## 7.33.0: Six Summoner followers look like their card art
+
+- **REPLACED (Summoner lane, `bb258d18`; the owner: "Put all six in"):** the models, textures, glow, animations and card pictures of Mousey, Denka, Hopper, Amaebi, Chappy and Jack, now in the style of Minecraft's own mobs. Sources in `tools/blockbench/followers_v2` (put together in Blockbench by a script).
+- **KEPT:** the models they replace; the client setting `newModels = false` in `nusmp/nusmp-summoner-client.toml` draws them again (with the first 12 old followers). Skills, strength, sizes, names and ids are unchanged.
+- **COST:** 12 to 31 boxes per follower (before: 44 to 80); nothing on the server, no packets.
+- **ADMIN / TESTS:** no new commands; the existing self-tests `summoner.*` and `SummonSpeciesTest` cover the files.
+- **NOT DONE / caveats:** not seen in a real game; the other 97 followers are unchanged.
+
+## 7.32.0: The Orders, New Order's stars-and-stripes menu
+
+- **NEW (MHA lane, `cd1e8efb`):** a screen that shows every order of New Order and its forms, with cost, how long it lasts and its rest, and what stands in your seals now. Open the Rule Wheel (`;`) and click "The Orders" in the top left corner; click a form to put it on your skill key; the mouse wheel changes the rule. The American flag at the top waves.
+- **NEW:** client setting `newOrder.flagWaves` (false = the flag hangs still).
+- **FIXED:** the wheel and the card said the Weapon rule lasts until dropped; with flag swords it lasts 45 to 90 seconds.
+- **REPLACED:** the pick packet now also carries the chosen form (New Order network version 3: server and players both need this version); the server checks that the form is open.
+- **KEPT:** the Rule Wheel, hold and tap on the skill key, all numbers and ids.
+- **COST:** client only while the screen is open, about 1,000 flat quads for the flag; one small packet per click, at most one in four ticks; no server tick work.
+- **ADMIN / TESTS:** no new commands (`/skilltest` grants New Order); self-test `neworder.book`; `BookLayoutTest` proves that nothing overlaps or leaves its panel.
+- **NOT DONE / caveats:** not seen in a real game; no advancements for the screen.
+
+## 7.31.1: Summoner followers stop taking "tick, tick" damage and show their real names
+
+- **FIXED, the ticking damage:** a follower that used a Tensura skill got a share of your EP, and our code set a flag that Tensura reads as "this creature is not set up yet". On the next chunk load, dimension change or login Tensura reset the follower's maximum aura but kept the big aura. Aura above the maximum makes Tensura put Insanity on it: soul damage every two seconds with a hit sound, for ever (it "died", the 7.6.1 guard healed it, and it started again). The flag is no longer set; followers from older saves are brought back under their maximum when they load; and soul damage with no attacker, or from the follower's own side, is stopped before the sound.
+- **FIXED, the names:** 48 of the 103 followers (Mousey, Hopper, Chappy, ...) had no name in the language file, so the game showed the id. All 103 have one now, and a test fails if a new follower has none.
+- **KEPT:** killing a follower still gives no EP (now through Tensura's `no_max_ep_plunder` tag); enemies' soul attacks still hurt followers; all numbers unchanged.
+- **COST:** one check when a follower loads and one per soul hit; no packets, nothing per tick.
+- **ADMIN / TESTS:** no new commands; self-test `summoner.calm` (gives a follower EP, saves and loads it, checks its aura and its soul health); `SummonSpeciesTest` names check.
+- **NOT DONE / caveats:** not heard in a real game yet. The follower models are being redone in the Summoner chat.
+
+## 7.31.0: Shinso's throw comes back like Loyalty, New Order's Giant is a copy of you
+
+- **NEW (Shinso lane, `5688ea57`):** right click in the base form throws Shishou about 24 blocks along the look. He hits up to 8 enemies on the way out and up to 8 on the way back, with the wielder's attack damage, and returns to the slot he left. The numbers on the Shinso HUD are labelled under their bars.
+- **NEW (MHA lane, `feba66cb`):** the Giant rule shows a see-through copy of its owner, three times as tall, with their skin, pose and held item; its arm falls on the struck spot.
+- **REPLACED:** (with `loyaltyThrow=true`) the hunting companion that a throw sent out, and Telekinesis on the Tensura wheel; (with `giantCopy=true`) the blue air figure and its block fist.
+- **KEPT:** the companion throw: server `loyaltyThrow=false`; the air figure: client `newOrder.giantCopy=false`. All ids, New Order's numbers and server code are unchanged.
+- **COST:** throw: only while he flies, one ray and one box search (at most 3 blocks long) a tick, one sword per world, at most 8 blows each way. Giant: one player model and one item per standing Giant, at most 16 falling arms, drawn within 64 blocks; nothing on the server.
+- **ADMIN / TESTS:** no new commands; `/skilltest` for New Order; self-test `relic.shishou_throw` (hits at 6 and 12 blocks and is back in his slot); `NewOrderLayerTest`.
+- **NOT DONE / caveats:** neither was seen in a game. Borrowed skills and the sword's automatic casts need the companion, so they do not fire while `loyaltyThrow` is on. The throw never hits players, tamed animals or villagers. The Giant copy wears no armour, its item is solid, and it is not drawn while its owner is out of view.
+
+## 7.30.0: New Lucius and Sinbad, New Order's flag swords, Goku's hair fixed
+
+- **NEW:** Lucius Zogratis (first form) and Sinbad (while he wears no Djinn) rebuilt in the style of Miren: painted skin plus 3D hair, turban, fur collar, cloak, robes, jewellery and grimoire (`gd_lucius_zogratis`, `gd_gs_sinbad_base`). Lucius's clones follow him. He still glows white-blue while Julius holds the body.
+- **NEW (MHA lane, to `2a5ec902c`):** New Order's Weapon rule raises 3D flag swords that circle the owner and fight: 1, 2 from 75 %, 3 when mastered, 5 with Themis; about one blow per sword per second within 4 blocks for 20 / 25 / 30 % of the named weapon's damage; they stand 45 / 60 / 90 s.
+- **FIXED:** Goku's hair in all his new forms was drawn about half as wide in the game as in the approved pictures, and the Super Saiyan 3 mane went through his chest. The guide's preview turns parts the other way round than the game (the Asta bug of 6.48.2); the 15 `pmx_goku_*` models now carry the game's signs. A test guards it.
+- **REPLACED:** the look of those two bosses, and (with `flagSwords=true`) the Weapon rule's second hit and light-blade look.
+- **KEPT:** both old looks: client `bossLooks.guideNpcLooks=false` (also brings back the earlier Asta, Noelle and Charlotte); the old second hit: server `newOrder.flagSwords=false`. Lucius's second form and Sinbad's seven Djinn bodies are unchanged.
+- **SETTINGS:** server `newOrder.flagSwords`; client `newOrder.swordSize` (0.3 to 1.5).
+- **COST:** looks: 82 boxes for Lucius and 54 for Sinbad, fewer pixels than before, nothing on the server. Swords, worst case per owner: 5 small target searches, 5 blows and 5 effect packets a second, no entities; at most 375 faces standing and 237 per strike.
+- **ADMIN / TESTS:** the bosses' own spawn commands, `/skilltest`, self-test `neworder.swords`, `GuideLooksTest`, `GuideGeoRotationTest`.
+- **NOT DONE / caveats:** not seen in a game. The models were made with the skin kit's scripts, not in Blockbench. Five flag swords on one foe reach 150 % of the weapon's damage a second (`OrderRules.swordShare`).
+
+## 7.29.0: Avatars that live on their own, and evolving at the Soul Forge (Avatars lane, to `332edc64`)
+
+- **FIXED:** possessing an avatar left it standing beside you; now you take its place, look like it and carry its bag. Avatars no longer hold a target for ever. "Consume 5 X" now counts what the avatar itself eats or drinks. Dungeon bosses drop Genesis Cores again. The core no longer hides the view in first person. Ears, horns and hoods follow a crouching avatar.
+- **NEW:** keys `-` (make an avatar) and `=` (Avatar Menu); any starting race of the server's list; free race and look from the first avatar; birth gifts (a weapon out of 9, 16 bread, a random trait, 25 % for a random Unique Skill); lending Unique Skills (2 per avatar); essences (Fire / Ice / Lightning Dragonborn, Chimera); avatars fight with their own skills, heal and buff; a new avatar wakes up about 1,000 blocks away and lives there; a Map page; a Quests page (reward 25,000 Karma and EP); avatars on Follow go through portals with you; advancements `avatar_quest`, `soul_core`, `soul_forge_evolved`.
+- **REPLACED (owner asked):** the Soul Forge and the Genesis Core no longer make the old companion Avatars. A mastered Unique Skill of this mod becomes its Ultimate **only at a Soul Forge**, with a Genesis Core holding a part of your soul (use the core: 5 hearts) and an offering per skill. The wight avatar has a new undead look (owner approved the preview).
+- **KEPT:** companions already made, their code and ids. `forgeMakesAvatars=true` brings their creation back and `evolveAtForge=false` brings back evolving by itself (`nusmp-avatar-soulforge-server.toml`, also `evolutionOfferings`, `soulHealth`); `avatarUndeadWight=false` (client) is the old wight.
+- **SETTINGS:** avatarFreeCustomize, avatarSpawnDistance, avatarFarAwake, avatarStarterGear, avatarUseSkills, avatarPickUnique, avatarUniqueLimit, avatarBirthTraits, avatarBirthUniqueChance, avatarEvolveUniqueChance, avatarQuests, avatarFollowPortals; client: avatarPlayerLook.
+- **COST:** per loaded avatar one look per 10 ticks, at most one skill per 2 s, one quest look per 5 s. Far avatars keep at most 16 areas of 3 x 3 chunks awake on the whole server. A landing loads one chunk at a time, 4 tries. The map sends about 9 KB per 2 s, only to a player with that page open. Drawing: one player model per avatar in view.
+- **ADMIN / TESTS:** `/avatarpath admin quest <player> <number> <quest>|complete`, `/avatarpath admin unique <player> <number>`, `/skilltest forge <player>` (gives the soul core and the offerings). Self-tests `avatarpath.life`, `avatarpath.forge`.
+- **NOT DONE / caveats:** not played by a person. Races and items of other mods (Ice and Fire, TR Nightmares) are untested; a race mod that draws its own ears or horns may double ours (`avatarPaintedBodies=false`). The whole far landing is not tested end to end. The new hairstyles, outfits and daemon wings are previews only and wait for the owner's yes.
+
+## 7.28.0: Shinso corner display fix, Summoner pop-ups (Shinso and Summoner lanes)
+
+- **FIXED:** the System Lady / Shishou display in the corner. The sword block no longer overlaps the Authority line, the bars fill inside their frames, and long ability names shrink instead of being cut off.
+- **REPLACED:** the bar drawing (new `bar_frame_s.png`; the original pictures stay in the mod). XP is violet, mana is blue, the mana number sits under its own bar, and the picked skill reads "Ability: ...".
+- **NEW:** two advancements with a pop-up and a chat message, in the followers tab: "Summoner" and "Summoner of Beginnings", earned when the skill is acquired.
+- **KEPT:** the quiet `learn_summoner` advancement, all settings, commands and saves.
+- **COST:** drawing only: at most three small bars and a few text rows for the sword's wielder; nothing on the server.
+- **ADMIN / TESTS:** `/skilltest grant <player> <skill>` for the two skills, `/advancement grant` for the pop-ups. The corner display was checked in a client screenshot before its last small change (mana number, ability label).
+- **NOT DONE / caveats:** the pop-ups were not seen in a game.
+
+## 7.27.0: Threat Match (the dungeon answers strong players)
+
+- **NEW:** Threat Match, step 2 of the dungeon difficulty plan. A party stronger than the floor meets monsters that last longer; a player stronger than the floor is hit harder; those monsters drop more and think better (up to 2 mind levels higher). It only goes up: **a player with 20,000 EP or less is never matched, on any floor.** The numbers are the approved table: 100k EP on floor 10 = monsters last x1.91 and hit x1.20; 1M = x3.86 and x1.61; 10M = x6.55 and x2.00 (caps x8 and x2). Extra loot: half a roll per +100 % toughness.
+- **NEW:** the floor report says what EP the floor is made for, and, when you are matched, by how much.
+- **How it works:** a floor is made for 1,000 EP x its number. A party counts as half its strongest member and half its average (members within 48 blocks). Each player is hit by their own power only, so a weak friend of a strong player is not punished. Bosses, wandering bosses and followers are never matched. The single-hit limit (30 % of your health) still has the last word.
+- **NEW settings:** section `[threatMatch]` in `nusmp-labyrinth-mega-depth-server.toml` (`enabled`, `share`, `healthCap`, `damageShare`, `damageCap`, `dropShare`, `guardEp`, `epPerFloor`). `enabled = false` = the dungeon as it was.
+- **NEW admin:** game rule `nusmpThreatMatch`; `/multiverse mega balance threat [player] [floor]` prints every number behind a match; `balance expect` shows the match too.
+- **REPLACED:** nothing. **KEPT:** the depth rules, drops, hit limit and minds as they are for everyone at or below the floor's level.
+- **COST:** no tick work, no entities, no extra packets (three small numbers more on the floor report). Per hit in the dungeon a few logarithms; a party's power is worked out at most once a second per attacking player, at most 8 members.
+- **TESTS:** `ThreatMatchTest` (the 20k promise on 1,000 floors, every cell of the table), `FloorCardLinesTest`, self-test `enc.threat_match`. Doc `docs/labyrinth/threat_match.md`.
+- **NOT DONE / caveats:** not played. The monster's health bar is not longer: your hits take off less instead (same result, and a weaker player hitting the same monster is not slowed). Weapons and armour are not counted in a player's power. A hit that already does more than the matched toughness still kills in one blow.
+
 ## 7.26.0: Dungeon balance log (imported from the owner's pack; measures only, changes nothing)
 
 - **NEW:** the dungeon balance log. It records kills (how long monsters and bosses lived), damage players take, deaths, time on each floor and the players' EP and magicule into `<world>/nusmp/balance_log.csv`. Server file `nusmp-labyrinth-mega-depth-server.toml`, `[depth] balanceLog = true` (false = off), `balanceLogMaxMb = 20`.

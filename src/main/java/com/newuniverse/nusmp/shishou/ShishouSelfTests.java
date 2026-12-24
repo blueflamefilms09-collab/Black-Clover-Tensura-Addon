@@ -41,6 +41,7 @@ public final class ShishouSelfTests {
         // rework (docs/items/shishou_rework.md): all four start with the smoke prefix relic.shishou
         SelfTests.register("relic.shishou_pet", ShishouSelfTests::pet);
         SelfTests.register("relic.shishou_minion", ShishouSelfTests::minionFights);
+        SelfTests.register("relic.shishou_throw", ShishouSelfTests::loyaltyThrow);
         SelfTests.register("relic.shishou_canon", ShishouSelfTests::canon);
         SelfTests.register("relic.shishou_borrow", ShishouSelfTests::borrow);
         SelfTests.register("relic.shishou_abilities", ShishouSelfTests::abilities);
@@ -197,6 +198,65 @@ public final class ShishouSelfTests {
             if (z.isAlive() && z.getHealth() >= before) return Result.fail("200 ticks and no blow: target " + sword.getTarget() + ", state " + sword.petState() + ", order " + sword.order()
                     + ", distance " + Math.round(sword.distanceTo(z)) + ", mana " + (int) d.record().mana(level.getGameTime()) + "/" + (int) d.record().maxMana());
             return Result.ok("a thrown sword found a zombie 6 blocks off and hit it after " + ticks + " ticks");
+        } finally {
+            for (var e : made) if (!e.isRemoved()) {
+                if (e instanceof ShishouEntity se) se.expectRemoval();
+                e.discard();
+            }
+            cap.reset();
+            d.touch();
+            ShishouLive.clearAll();
+        }
+    }
+
+    // ================================================================ relic.shishou_throw: out, through a zombie and the training dummy, and back into the same slot
+    private static Result loyaltyThrow(MinecraftServer server) {
+        if (!ShishouData.bound()) return Result.fail("the data is not bound to the server");
+        if (!ShishouConfig.enabled() || !ShishouConfig.loyaltyThrow()) return Result.ok("skipped: the loyalty throw is off");
+        ShishouData d = ShishouData.get();
+        ShishouCap cap = d.cap();
+        ServerLevel level = server.overworld();
+        Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 14, 0);
+        ServerPlayer a = SelfTests.standIn(level, "shishou_t", at.x, at.y, at.z);
+        List<net.minecraft.world.entity.Entity> made = new ArrayList<>();
+        try {
+            cap.reset();
+            ShishouLive.clearAll();
+            ShishouEntity wild = ShishouService.spawnWild(level, at);
+            if (wild == null) return Result.fail("the wild sword did not spawn");
+            made.add(wild);
+            ShishouService.embed(wild, level.getSharedSpawnPos().below());
+            ShishouService.claim(a, wild);
+            d.record().refill(level.getGameTime());
+            a.setYRot(0f);
+            a.setXRot(0f);
+            a.setYHeadRot(0f);
+            Zombie z = EntityType.ZOMBIE.create(level);
+            io.github.manasmods.tensura.entity.human.golem.TrainingDummyEntity dummy = null;
+            if (BuiltInRegistries.ENTITY_TYPE.get(ResourceLocation.fromNamespaceAndPath("tensura", "training_dummy")).create(level) instanceof io.github.manasmods.tensura.entity.human.golem.TrainingDummyEntity td) dummy = td;
+            if (z == null || dummy == null) return Result.fail("no zombie or no training dummy");
+            z.setNoAi(true);
+            z.moveTo(at.x, at.y, at.z + 6, 0, 0);
+            dummy.moveTo(at.x, at.y, at.z + 12, 0, 0);
+            if (!level.addFreshEntity(z) || !level.addFreshEntity(dummy)) return Result.fail("the targets were not added");
+            made.add(z);
+            made.add(dummy);
+            float before = z.getHealth();
+            int slot = a.getInventory().selected;
+            ShishouService.throwRecall(a);
+            if (!(level.getEntity(cap.entity()) instanceof ShishouEntity sword)) return Result.fail("the throw was refused");
+            made.add(sword);
+            sword.pinOwner(a);
+            int ticks = 0;
+            while (ticks++ < 200 && !sword.isRemoved()) {
+                sword.tickCount++;
+                sword.tick();
+            }
+            if (z.isAlive() && z.getHealth() >= before) return Result.fail("he flew past the zombie");
+            if (dummy.lastDamageTaken <= 0f && dummy.damageTotal <= 0f) return Result.fail("he did no damage to the training dummy");
+            if (cap.form() != ShishouCap.Form.HELD || !sword.isRemoved()) return Result.fail("he did not come back in 200 ticks");
+            if (!(a.getInventory().getItem(slot).getItem() instanceof ShishouItem)) return Result.fail("he did not come back to the slot he left");
+            return Result.ok("thrown: hit a zombie at 6 blocks and the training dummy at 12, back in the same slot after " + ticks + " ticks");
         } finally {
             for (var e : made) if (!e.isRemoved()) {
                 if (e instanceof ShishouEntity se) se.expectRemoval();
