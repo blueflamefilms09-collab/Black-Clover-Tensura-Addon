@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "minecraft:honey_block"
+    }
+  },
+  "pattern": [
+    "M M",
+    "MTM",
+    "MMM"
+  ],
+  "result": {
+    "id": "anime_multiverse:heartwood",
+    "count": 1
+  }
+}

@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.35.0: Class armours, sorcerer outfits, hats and daemon wings for avatars
+
+- **NEW, class armours:** 12 sets (48 pieces) for players and avatars: Dawnward (paladin), Nightfang (assassin), Bloodtusk (berserker), Tidewarden (mage), Oni Guard (samurai), Heartwood (druid), Skyfletch (archer), Wildstalker (ranger), Ironbreaker (warrior), Voidrune (sorcerer), Lotus Shade (ninja), Coinveil (thief). Two pieces give half of the set's bonus, four give all of it; the tooltip shows the numbers. Recipes, engravings, icons and 13 advancements.
+- **NEW, avatar outfits:** 24 in all, among them seven sorcerers; the six new ones have tablets, beetles, flames, bolts, moon or skulls circling them. 12 cloth and 12 trim colours.
+- **NEW, avatar hairstyles and hats:** 22 hairstyles, and 12 hats that go with any outfit.
+- **NEW, daemon wings:** daemon avatars fold their wings on the ground and beat them in the air and in a fight. Off: client setting `avatarDaemonWings`.
+- **REPLACED:** the big shoulder pieces of five outfits are lower and smaller; the archer's hat; five hairstyles reworked; headgear on / off is now the choice of a hat (saved avatars look the same).
+- **FIXED:** a helmet worn alone is drawn on an avatar; the left arm and leg of follower armour are drawn mirrored; the worn-model library no longer draws a random stand-in over follower armour.
+- **KEPT:** every older outfit, hairstyle, race body and armour, every id and setting, and all saved avatars.
+- **COST:** server: four armour slots looked at per hit and kill, and once a second per player and avatar; no entities. Client, only in view: at most 50 boxes for a full armour set, 32 for an outfit with a hat, 68 for a hairstyle, 202 quads for wings. Details in `docs/owner/handoff/avatars.md`.
+- **ADMIN / TESTS:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (what the avatar wore is gone), `/avatarpath admin style <player> <number> <part> <choice>`; settings in `nusmp/nusmp-class-armour-server.toml` (`setBonus`, `bonusPercent`, `twoPiecePercent`); self-tests `classarmour.*`, `avatarpath.look`.
+- **NOT DONE / caveats:** the bonus numbers have not been balanced in play. The armours were seen in the game on avatars, not on a player. Horns and long ears stand through closed helmets. Long hair does not sway. The models were built by script, not in Blockbench or Blender. Still to come after previews: cleric, monk, bard, warlock, necromancer and artificer outfits.
+
 ## 7.34.0: No skipping in the dungeon
 
 - **NEW, no flying:** nobody flies in the Mega-Dungeon, whatever gave them flight. A flyer floats down without fall damage; flight comes back on leaving. Creative and spectator may fly. Off: game rule `nusmpDungeonNoFlight` or setting `noFlight`.

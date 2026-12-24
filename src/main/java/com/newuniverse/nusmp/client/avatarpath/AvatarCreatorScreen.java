@@ -45,6 +45,9 @@ public final class AvatarCreatorScreen extends Screen {
     private String family = "HUMAN", essence = "";
     private final boolean fromMenu;
     private int hair, eyes, size = 100, build = 100, weapon, tab, skillPage, abilityPage, racePage, left, top;
+    private AvatarLooks.Style style = AvatarLooks.Style.NONE;
+    /** The rows of the two looks tabs, by the name the server knows them by. */
+    private static final String[] BODY_ROWS = {"cut", "hair", "eyes", "height", "build"}, CLOTH_ROWS = {"outfit", "main", "trim", "hat", "weapon"};
     private final Set<String> picks = new LinkedHashSet<>();
     private EditBox name;
     private String typed = "";
@@ -89,7 +92,8 @@ public final class AvatarCreatorScreen extends Screen {
     }
 
     /** For the screenshot run. */
-    public void show(AvatarRules.Family f, int tab) {
+    public void show(AvatarRules.Family f, int tab, int... style) {
+        this.style = AvatarLooks.Style.of(style);
         if (number == 0) pick(f.name());
         this.tab = tab;
     }
@@ -105,6 +109,7 @@ public final class AvatarCreatorScreen extends Screen {
         family = v.getString("family");
         hair = v.getInt("hair");
         eyes = v.getInt("eyes");
+        style = AvatarLooks.Style.of(v.getIntArray("style"));
         size = v.getInt("size");
         build = v.getInt("build");
         picks.clear();
@@ -153,7 +158,7 @@ public final class AvatarCreatorScreen extends Screen {
     @Override public void onClose() { back(); }
 
     private void confirm() {
-        PacketDistributor.sendToServer(new AvatarPathNet.Create(family, name.getValue(), hair, eyes, size, build, weapon, essence, List.copyOf(picks).subList(0, Math.min(64, picks.size()))));
+        PacketDistributor.sendToServer(new AvatarPathNet.Create(family, name.getValue(), hair, eyes, size, build, weapon, essence, List.copyOf(picks).subList(0, Math.min(64, picks.size())), style));
         before = state.getList("avatars", Tag.TAG_COMPOUND).size();
     }
 
@@ -264,25 +269,32 @@ public final class AvatarCreatorScreen extends Screen {
 
         // looks or skills
         box(g, 240, 26, 136, 98, 6, GLASS, RIM2);
-        int tabs = fresh ? 3 : 2, tw = 128 / tabs;
+        int tabs = fresh ? 4 : 3, tw = 128 / tabs;
         for (int k = 0; k < tabs; k++) {
-            int which = k;
-            button(g, 244 + k * (tw + 1), 29, tw - 1, 12, new String[]{"Looks", "Skills", "Essence"}[k], tab == k, mx, my, () -> tab = which);
+            int which = new int[]{0, 3, 1, 2}[k];
+            button(g, 244 + k * (tw + 1), 29, tw - 1, 12, new String[]{"Looks", "Outfit", "Skills", "Essence"}[k], tab == which, mx, my, () -> tab = which);
         }
-        if (tab == 0) {
-            String[] labels = {"Hair: " + AvatarLooks.HAIR_NAMES[hair], "Eyes: " + AvatarLooks.EYE_NAMES[eyes], "Height: " + size + "%", "Build: " + build + "%", "Weapon: " + AvatarLooks.WEAPONS[weapon]};
-            for (int k = 0; k < (fresh ? 5 : 4); k++) {
-                int which = k, y = 44 + k * 15;
-                if (custom || k == 4) {
-                    button(g, 245, y, 14, 13, "<", false, mx, my, () -> change(which, -1));
-                    button(g, 357, y, 14, 13, ">", false, mx, my, () -> change(which, 1));
+        if (tab == 0 || tab == 3) {
+            String[] rows = tab == 0 ? BODY_ROWS : CLOTH_ROWS;
+            var body = state.getBoolean("painted") ? AvatarCloneRenderer.paint(family) : null;
+            for (int k = 0; k < rows.length; k++) {
+                String row = rows[k];
+                boolean weapons = row.equals("weapon"), on = custom || weapons;
+                if (weapons && !fresh) continue;                       // it is only born with one
+                int y = 44 + k * 15;
+                if (on) {
+                    button(g, 245, y, 14, 13, "<", false, mx, my, () -> change(row, -1));
+                    button(g, 357, y, 14, 13, ">", false, mx, my, () -> change(row, 1));
                 }
-                centred(g, labels[k], 308, y + 3, custom || k == 4 ? TEXT : DIM, 0.7f);
-            }
-            var body = AvatarCloneRenderer.paint(family);
-            if (body != null && state.getBoolean("painted")) {
-                swatch(g, 341, 45, hair == 0 ? body.hair()[2] : AvatarLooks.HAIR[hair - 1][2]);
-                swatch(g, 341, 60, eyes == 0 ? body.eyes()[1] : AvatarLooks.EYES[eyes - 1][1]);
+                centred(g, label(row), 304, y + 3, on ? TEXT : DIM, 0.7f);
+                if (body == null) continue;
+                switch (row) {
+                    case "hair" -> swatch(g, 344, y + 1, hair == 0 ? body.hair()[2] : AvatarLooks.HAIR[hair - 1][2]);
+                    case "eyes" -> swatch(g, 344, y + 1, eyes == 0 ? body.eyes()[1] : AvatarLooks.EYES[eyes - 1][1]);
+                    case "main" -> swatch(g, 344, y + 1, AvatarLooks.shown(body, style, 0));
+                    case "trim" -> swatch(g, 344, y + 1, AvatarLooks.shown(body, style, 1));
+                    default -> { }
+                }
             }
             if (!custom) centred(g, "Unlock Customize (ladder step 6) to change", 308, 118, RED, 0.5f);
         } else if (tab == 2) {
@@ -388,18 +400,38 @@ public final class AvatarCreatorScreen extends Screen {
         eyes = id.equals("FIRE") ? 4 : id.equals("ICE") ? 1 : 5;
     }
 
-    private void change(int which, int by) {
-        if (which == 4) { weapon = Math.floorMod(weapon + by, AvatarLooks.WEAPONS.length); return; }
+    private String label(String row) {
+        return switch (row) {
+            case "cut" -> "Hairstyle: " + AvatarLooks.CUTS[style.cut()];
+            case "hair" -> "Hair: " + AvatarLooks.HAIR_NAMES[hair];
+            case "eyes" -> "Eyes: " + AvatarLooks.EYE_NAMES[eyes];
+            case "height" -> "Height: " + size + "%";
+            case "build" -> "Build: " + build + "%";
+            case "outfit" -> "Outfit: " + AvatarLooks.OUTFITS[style.outfit()];
+            case "main" -> "Cloth: " + AvatarLooks.CLOTH_NAMES[style.main()];
+            case "trim" -> "Trim: " + AvatarLooks.CLOTH_NAMES[style.trim()];
+            case "hat" -> "Hat: " + AvatarLooks.HAT_NAMES[style.hat()];
+            default -> "Weapon: " + AvatarLooks.WEAPONS[weapon];
+        };
+    }
+
+    private void change(String row, int by) {
         int[] sizes = AvatarLooks.SIZES;
-        int step = java.util.Arrays.binarySearch(sizes, which == 2 ? size : build);
-        if (which == 0) hair = Math.floorMod(hair + by, AvatarLooks.HAIR_NAMES.length);
-        else if (which == 1) eyes = Math.floorMod(eyes + by, AvatarLooks.EYE_NAMES.length);
-        else if (which == 2) size = sizes[Math.floorMod(Math.max(0, step) + by, sizes.length)];
-        else build = sizes[Math.floorMod(Math.max(0, step) + by, sizes.length)];
-        if (number == 0) return;
-        String[] actions = {"hair", "eyes", "height", "build"};
-        int choice = which == 0 ? hair : which == 1 ? eyes : java.util.Arrays.binarySearch(sizes, which == 2 ? size : build);
-        ask(actions[which], number, String.valueOf(choice));
+        int part = AvatarLooks.Style.PARTS.indexOf(row), choice;
+        if (part >= 0) {
+            style = style.with(part, style.ints()[part] + by);
+            choice = style.ints()[part];
+        } else switch (row) {
+            case "hair" -> choice = hair = Math.floorMod(hair + by, AvatarLooks.HAIR_NAMES.length);
+            case "eyes" -> choice = eyes = Math.floorMod(eyes + by, AvatarLooks.EYE_NAMES.length);
+            case "height" -> size = sizes[choice = Math.floorMod(Math.max(0, java.util.Arrays.binarySearch(sizes, size)) + by, sizes.length)];
+            case "build" -> build = sizes[choice = Math.floorMod(Math.max(0, java.util.Arrays.binarySearch(sizes, build)) + by, sizes.length)];
+            default -> {
+                weapon = Math.floorMod(weapon + by, AvatarLooks.WEAPONS.length);
+                return;
+            }
+        }
+        if (number != 0) ask(row, number, String.valueOf(choice));
     }
 
     /** A body that only this screen sees, dressed the way the choices stand. */
@@ -410,7 +442,7 @@ public final class AvatarCreatorScreen extends Screen {
             preview.setId(PREVIEW_ID);
         }
         boolean painted = state.getBoolean("painted") && AvatarLooks.BODIES.containsKey(family);
-        AvatarCloneRenderer.LOOKS.put(PREVIEW_ID, new AvatarPathNet.Look(PREVIEW_ID, painted ? family : "", hair, eyes, race().getString("id")));
+        AvatarCloneRenderer.LOOKS.put(PREVIEW_ID, new AvatarPathNet.Look(PREVIEW_ID, painted ? family : "", hair, eyes, race().getString("id"), style));
         preview.setHeight(size / 100f);
         preview.setWidth(size * build / 10000f);
         float angle = 180 + turn;

@@ -99,6 +99,7 @@ public final class AvatarPathSkillOps {
 
     /** Every 5 seconds each body saves itself into its record, so an unloaded or crashed body is at most that old; every 8 seconds a fighting one strikes. */
     public static void cloneTick(CloneEntity clone) {
+        if (clone.tickCount % 20 == 0 && !clone.level().isClientSide && AvatarPathService.isAvatar(clone)) com.newuniverse.nusmp.classarmour.ClassArmourBonus.second(clone);
         boolean save = clone.tickCount % AvatarPathService.SNAPSHOT_EVERY == 0, strike = clone.tickCount % (AvatarRules.SIGNATURE_EVERY * 20) == 0;
         boolean think = (clone.tickCount + clone.getId()) % AvatarBrain.EVERY == 0;
         if (!(save || strike || think) || !clone.isAlive() || !AvatarPathService.isAvatar(clone) || clone.getServer() == null) return;

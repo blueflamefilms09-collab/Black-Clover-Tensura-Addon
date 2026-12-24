@@ -93,7 +93,7 @@ public final class GachaArmourItems {
     public static void addTo(CreativeModeTab.Output armour) { for (DeferredItem<GearItem> d : GEAR.values()) armour.accept(d.get()); }
 
     /** One piece: an ordinary armour item whose worn texture is the follower's own 128 x 128 armour sheet. */
-    public static final class GearItem extends ArmorItem {
+    public static class GearItem extends ArmorItem {
         private final SetDef set;
 
         public GearItem(Holder<ArmorMaterial> material, Type type, SetDef set, Properties p) {

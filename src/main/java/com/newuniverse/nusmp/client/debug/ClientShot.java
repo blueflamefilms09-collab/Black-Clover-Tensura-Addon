@@ -385,11 +385,31 @@ public final class ClientShot {
             case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
             case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
             case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
-            case 112 -> { shot(mc, "system_avatars_10_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
+            case 112 -> { shot(mc, "system_avatars_10_world"); style(mc, p, 0, new int[]{0, 7, 0, 0, 0}, new int[]{0, 8, 0, 0, 0}, new int[]{0, 9, 0, 0, 0}, "HUMAN", "ELF", "ORC"); stage = 126; wait = 20; }
+            case 126 -> { shot(mc, "system_avatars_19_outfits"); style(mc, p, 0, new int[]{0, 10, 0, 0, 0}, new int[]{0, 11, 0, 0, 0}, new int[]{0, 12, 0, 0, 0}, "MERFOLK", "HUMAN", "BEASTFOLK"); stage = 127; wait = 20; }
+            case 127 -> { shot(mc, "system_avatars_20_outfits"); style(mc, p, 0, new int[]{11, 1, 0, 0, 0}, new int[]{12, 2, 4, 0, 0}, new int[]{13, 3, 0, 0, 0}, "HUMAN", "HARPY", "GOBLIN"); stage = 128; wait = 20; }
+            case 128 -> { shot(mc, "system_avatars_21_outfits"); style(mc, p, 0, new int[]{14, 4, 9, 0, 0}, new int[]{15, 5, 0, 0, 0}, new int[]{16, 6, 0, 0, 0}, "VAMPIRE", "ELF", "HUMAN"); stage = 129; wait = 20; }
+            case 129 -> { shot(mc, "system_avatars_22_outfits"); style(mc, p, 180, new int[]{6, 7, 4, 0, 0}, new int[]{7, 12, 0, 0, 0}, new int[]{9, 8, 0, 0, 1}, "WIGHT", "SLIME", "DWARF"); stage = 130; wait = 20; }
+            case 130 -> { shot(mc, "system_avatars_23_backs"); style(mc, p, 0, new int[]{17, 13, 0, 0, 0}, new int[]{21, 14, 0, 0, 0}, new int[]{18, 15, 0, 0, 0}, "HUMAN", "ELF", "ORC"); stage = 135; wait = 20; }
+            case 135 -> { shot(mc, "system_avatars_28_outfits"); style(mc, p, 0, new int[]{22, 16, 0, 0, 0}, new int[]{0, 17, 0, 0, 0}, new int[]{20, 18, 0, 0, 0}, "HUMAN", "DAEMON", "BEASTFOLK"); stage = 136; wait = 20; }
+            case 136 -> { shot(mc, "system_avatars_29_outfits"); style(mc, p, 0, new int[]{21, 11, 8, 0, 8}, new int[]{17, 0, 0, 0, 9}, new int[]{19, 16, 0, 0, 2}, "HUMAN", "OGRE", "MERFOLK"); stage = 137; wait = 20; }
+            case 137 -> { shot(mc, "system_avatars_30_hats_mixed"); style(mc, p, 90, new int[]{21, 0, 0, 0, 5}, new int[]{9, 13, 0, 0, 0}, new int[]{17, 12, 0, 0, 13}, "HUMAN", "ELF", "HUMAN"); stage = 138; wait = 20; }
+            case 138 -> { shot(mc, "system_avatars_31_hats_side"); style(mc, p, 0, new int[]{4, 19, 0, 0, 0}, new int[]{5, 20, 0, 0, 0}, new int[]{6, 21, 0, 0, 0}, "HUMAN", "ELF", "HUMAN"); stage = 139; wait = 20; }
+            case 139 -> { shot(mc, "system_avatars_32_sorcerers"); style(mc, p, 0, new int[]{4, 22, 0, 0, 0}, new int[]{9, 23, 0, 0, 0}, new int[]{2, 24, 0, 0, 0}, "HUMAN", "ELF", "VAMPIRE"); stage = 140; wait = 20; }
+            case 140 -> { shot(mc, "system_avatars_33_sorcerers"); armour(mc, p, 0, 0, 1, 2); stage = 141; wait = 20; }
+            case 141 -> { shot(mc, "system_avatars_34_armour"); armour(mc, p, 0, 3, 4, 5); stage = 142; wait = 20; }
+            case 142 -> { shot(mc, "system_avatars_35_armour"); armour(mc, p, 0, 6, 7, 8); stage = 143; wait = 20; }
+            case 143 -> { shot(mc, "system_avatars_36_armour"); armour(mc, p, 0, 9, 10, 11); stage = 144; wait = 20; }
+            case 144 -> { shot(mc, "system_avatars_37_armour"); armour(mc, p, 180, 0, 4, 8); stage = 145; wait = 20; }
+            case 145 -> { shot(mc, "system_avatars_38_armour_backs"); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
+            case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
+            case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
+            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
             case 116 -> { mc.getToasts().clear(); avatarScene(mc, p, AvatarShots::answer); stage = 103; wait = 15; }
             case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
             case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); mc.getToasts().clear(); stage = 113; wait = 15; }
-            case 113 -> { shot(mc, "system_avatars_11_create"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 1); mc.getToasts().clear(); stage = 114; wait = 15; }
+            case 113 -> { shot(mc, "system_avatars_11_create"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 3, 14, 11, 4, 0, 1); mc.getToasts().clear(); stage = 134; wait = 15; }
+            case 134 -> { shot(mc, "system_avatars_27_create_outfit"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 1); mc.getToasts().clear(); stage = 114; wait = 15; }
             case 114 -> { shot(mc, "system_avatars_12_create_skills"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 115; wait = 30; }
             case 115 -> { avatarTab(mc, 2); stage = 104; wait = 15; }
             case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
@@ -693,6 +713,45 @@ public final class ClientShot {
                 var c = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), i);
                 if (c != null) com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.dress(c, i);
             }
+        });
+    }
+
+    /** Hairstyle, outfit and cloth colours for the three on show, turned by {@code turn} degrees from facing us. */
+    private static void style(Minecraft mc, Player p, float turn, int[] a, int[] b, int[] c, String... races) {
+        int[][] styles = {a, b, c};
+        avatarScene(mc, p, sp -> {
+            for (int k = 0; k < SHOWN.size(); k++) {
+                SHOWN.get(k).style = com.newuniverse.nusmp.skill.avatarpath.AvatarLooks.Style.of(styles[k]);
+                var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(k));
+                if (body == null) continue;
+                body.moveTo(body.getX(), body.getY(), body.getZ(), sp.getYRot() + 180 + turn, 0);
+                body.setYBodyRot(sp.getYRot() + 180 + turn);
+                body.setYHeadRot(sp.getYRot() + 180 + turn);
+            }
+        });
+        redress(mc, p, races);
+    }
+
+    /** Class armours on the three on show (none: they undress), turned by {@code turn} degrees from facing us. */
+    private static void armour(Minecraft mc, Player p, float turn, int... sets) {
+        avatarScene(mc, p, sp -> {
+            for (int k = 0; k < SHOWN.size(); k++) {
+                var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(k));
+                if (body == null) continue;
+                if (sets.length > k) com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(body, com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.get(sets[k]));
+                else for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (slot.isArmor()) body.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+                body.moveTo(body.getX(), body.getY(), body.getZ(), sp.getYRot() + 180 + turn, 0);
+                body.setYBodyRot(sp.getYRot() + 180 + turn);
+                body.setYHeadRot(sp.getYRot() + 180 + turn);
+            }
+        });
+    }
+
+    /** The daemon beats its wings while it swings. */
+    private static void wingBeat(Minecraft mc, Player p) {
+        avatarScene(mc, p, sp -> {
+            var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(1));
+            if (body != null) body.swing(net.minecraft.world.InteractionHand.MAIN_HAND);
         });
     }
 

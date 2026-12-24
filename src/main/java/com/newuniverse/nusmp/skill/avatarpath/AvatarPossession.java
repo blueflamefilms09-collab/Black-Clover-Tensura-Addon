@@ -223,7 +223,7 @@ public final class AvatarPossession {
         }
         AttributeInstance scale = p.getAttribute(Attributes.SCALE);
         if (scale != null) scale.removeModifier(MOD);
-        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new AvatarPathNet.Look(p.getId(), "", 0, 0, ""));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new AvatarPathNet.Look(p.getId(), "", 0, 0, "", AvatarLooks.Style.NONE));
         ListTag lent = r.getList("lent", Tag.TAG_STRING);
         for (int n = 0; n < lent.size(); n++) AvatarGrowth.forgetSkill(p, lent.getString(n));
 

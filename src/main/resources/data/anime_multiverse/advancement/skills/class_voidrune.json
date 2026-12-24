@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:voidrune"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_voidrune.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_voidrune.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_voidrune_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:voidrune_hood"
+          }
+        ]
+      }
+    },
+    "have_voidrune": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:voidrune"
+          }
+        ]
+      }
+    },
+    "have_voidrune_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:voidrune_leggings"
+          }
+        ]
+      }
+    },
+    "have_voidrune_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:voidrune_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_voidrune_hood"
+    ],
+    [
+      "have_voidrune"
+    ],
+    [
+      "have_voidrune_leggings"
+    ],
+    [
+      "have_voidrune_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

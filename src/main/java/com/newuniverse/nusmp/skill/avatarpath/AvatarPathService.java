@@ -192,7 +192,7 @@ public final class AvatarPathService {
      * Tensura saves a humanoid's gear from its inventory container and, on load, overwrites the equipment slots from it. Gear set straight into a slot would be lost, so it is
      * copied into the container. All slots are read first: every write to the container pushes the whole container back into the slots.
      */
-    static void syncGear(CloneEntity c) {
+    public static void syncGear(CloneEntity c) {
         var worn = new java.util.EnumMap<EquipmentSlot, ItemStack>(EquipmentSlot.class);
         for (EquipmentSlot slot : c.getAvailableSlots()) worn.put(slot, c.getItemBySlot(slot));
         worn.forEach((slot, stack) -> c.inventory.setItem(c.getSlotId(slot), stack));
@@ -247,7 +247,7 @@ public final class AvatarPathService {
 
     /** The same for a player who is inside the avatar. */
     static AvatarPathNet.Look look(int entity, AvatarRoster.Individual i) {
-        return new AvatarPathNet.Look(entity, AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes, i.race.isEmpty() ? AvatarRaces.id(i.family) : i.race);
+        return new AvatarPathNet.Look(entity, AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes, i.race.isEmpty() ? AvatarRaces.id(i.family) : i.race, i.style);
     }
 
     /** Gives the body its height and tells whoever can see it how to draw it. */
@@ -264,6 +264,12 @@ public final class AvatarPathService {
         for (ServerLevel level : server.getAllLevels())
             if (level.getEntity(i.entity) instanceof CloneEntity c && matches(c, owner, i)) return c;
         return null;
+    }
+
+    /** A player's avatar by its number in the list, if it stands in the world; else null. */
+    public static CloneEntity body(ServerPlayer p, int number) {
+        var all = AvatarRoster.list(owner(p));
+        return number < 1 || number > all.size() ? null : body(p.server, p.getUUID(), all.get(number - 1));
     }
 
     private static boolean matches(CloneEntity c, UUID owner, AvatarRoster.Individual i) {
