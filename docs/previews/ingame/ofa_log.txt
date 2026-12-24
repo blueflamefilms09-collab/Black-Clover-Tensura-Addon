@@ -1,6 +1,8 @@
-[16:23:49] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[16:23:53] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[16:23:58] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 12
-[16:24:02] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
-[16:24:07] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip pull yaw 0 pitch 5 held 0 grace false zombies [dz 0.0 0.0 8.0 hp 0]
-[16:24:20] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip hold yaw 0 pitch 5 held 77 grace false zombies [dz 0.0 0.0 8.0 hp 20]
+[16:38:15] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[16:38:19] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[16:38:24] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 12
+[16:38:28] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: smash held 0
+[16:38:35] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip pull yaw 0 pitch 5 held 0 grace true zombies
+[16:38:35] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 0
+[16:38:51] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: whip hold yaw 0 pitch 5 held 0 grace true zombies
+[16:38:52] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] ofa: client sees zombies 0
