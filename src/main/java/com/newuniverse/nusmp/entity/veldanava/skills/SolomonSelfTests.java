@@ -217,9 +217,10 @@ public final class SolomonSelfTests {
             if (spell.isCanceled() || Math.abs(spell.getAmount() - 6f) > 1.0E-4f) return Result.fail("the foreseen share of a spell is wrong (" + spell.getAmount() + ")");
             JudgmentState.write(p, JudgmentState.compose(4, 0b0100, false));
             var pre = new LivingDamageEvent.Pre(p, new DamageContainer(sl.damageSources().mobAttack(z), 50f));
+            boolean noPool = magiculeIsZero(p);                                         // asked first: the skin may spend the whole pool
             SolomonEvents.onDamagePre(pre);
             JudgmentState.write(p, 0);
-            if (pre.getNewDamage() != 50f && magiculeIsZero(p)) return Result.fail("Mana Skin changed a blow with no pool behind it");
+            if (pre.getNewDamage() != 50f && noPool) return Result.fail("Mana Skin changed a blow with no pool behind it");
             JudgmentState.write(p, JudgmentState.compose(4, 0b1000, false));
             p.addEffect(new MobEffectInstance(MobEffects.POISON, 100, 0));
             boolean poisoned = p.hasEffect(MobEffects.POISON);

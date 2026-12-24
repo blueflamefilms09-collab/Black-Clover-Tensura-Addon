@@ -29,9 +29,6 @@ import java.util.UUID;
 public final class SignatureSelfTests {
     private SignatureSelfTests() {}
 
-    /** Bosses that pay the default table: their own item is not designed yet (docs/owner/todo_and_removals.md). */
-    private static final java.util.Set<String> WITHOUT_OWN = java.util.Set.of("royal_examiner", "megicula");
-
     private static boolean registered;
 
     public static void register() {
@@ -68,11 +65,12 @@ public final class SignatureSelfTests {
                 if (why != null) return Result.fail(boss + ": " + why);
             }
         }
+        List<String> plain = new java.util.ArrayList<>();                          // bosses without an item of their own pay the default table
         for (String path : BossRegistry.paths()) {
-            if (WITHOUT_OWN.contains(path)) continue;
-            if (SignatureData.table(path) == null) return Result.fail("the boss " + path + " is in the boss registry but has no signature table");
+            if (SignatureData.table(path) == null) plain.add(path);
         }
-        return Result.ok(SignatureData.size() + " signature tables loaded; every item, effect and relic exists; every registered boss has a table");
+        if (!plain.isEmpty() && SignatureData.table(BossSigCatalog.DEFAULT) == null) return Result.fail("no default table for " + plain);
+        return Result.ok(SignatureData.size() + " signature tables loaded; every item, effect and relic exists; pay the default table: " + plain);
     }
 
     /** Null when the relic can be a one-of-one, else the reason. */

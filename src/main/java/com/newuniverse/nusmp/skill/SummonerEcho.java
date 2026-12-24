@@ -79,6 +79,10 @@ public final class SummonerEcho {
         var pool = net.minecraft.world.level.storage.loot.LootPool.lootPool().setRolls(net.minecraft.world.level.storage.loot.providers.number.ConstantValue.exactly(1));
         for (int r = lo; r <= hi; r++) pool.add(net.minecraft.world.level.storage.loot.entries.LootItem.lootTableItem(com.newuniverse.nusmp.item.NUItems.SUMMON_CRYSTALS[r].get()).setWeight(hi - r + 1)
                 .apply(net.minecraft.world.level.storage.loot.functions.SetItemCountFunction.setCount(net.minecraft.world.level.storage.loot.providers.number.UniformGenerator.between(1, 3))));
+        if (path.startsWith("pocket/")) {                                          // a tomb pays only inside the open tomb, like every other pool of its tables
+            String[] at = path.split("/");
+            pool.when(() -> new com.newuniverse.nusmp.labyrinth.mega.rift.pocket.InPocketCondition(at[1], com.newuniverse.nusmp.labyrinth.mega.rift.pocket.PocketRules.stageOf(at[2])));
+        }
         e.getTable().addPool(pool.build());
     }
 

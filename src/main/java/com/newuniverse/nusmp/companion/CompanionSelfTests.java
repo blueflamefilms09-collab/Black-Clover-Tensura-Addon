@@ -438,8 +438,7 @@ public final class CompanionSelfTests {
             // and through a real dimension change
             ServerLevel nether = server.getLevel(Level.NETHER);
             if (nether != null) {
-                nether.getChunk(p.blockPosition().getX() >> 4, p.blockPosition().getZ() >> 4);              // the chunk the player would stand in, loaded by the test
-                SelfTests.settle(nether);
+                SelfTests.ready(nether, p.getX(), p.getZ());                                                // the ground the player would stand on, loaded by the test
                 for (Entity e : new Entity[]{a, b, c}) if (e.isAlive() && !e.isRemoved()) e.teleportTo(at.x + 3, at.y, at.z);
                 int n = CompanionTravel.collect(p);
                 CompanionTravel.markArrived(p);
