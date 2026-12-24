@@ -947,8 +947,14 @@ public final class ClientShot {
         onServer(mc, p, sp -> {
             var near = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
             if (near.isEmpty()) { say("ofa: sense no zombie"); return; }
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            var src = sp.damageSources().mobAttack(near.getFirst());
+            say("ofa: sense state on " + (i != null && i.getOrCreateTag().getBoolean("OfaSense")) + " toggled " + (i != null && i.isToggled()) + " inv " + sp.getAbilities().invulnerable + " immune " + sp.isInvulnerableTo(src) + " time " + sp.invulnerableTime + " effects " + sp.getActiveEffects());
+            java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> spy = e -> say("ofa: sense event canceled " + e.isCanceled() + " amount " + e.getAmount() + " by " + e.getSource().getEntity());
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true, net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, spy);
             sp.invulnerableTime = 0;
             boolean hurt = sp.hurt(sp.damageSources().mobAttack(near.getFirst()), 4);
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(spy);
             say("ofa: sense hit hurt " + hurt + " health " + sp.getHealth() + " dodge rest " + sp.getPersistentData().getLong("nusmp_ofa_dodge") + " mode " + sp.gameMode.getGameModeForPlayer());
         });
     }
