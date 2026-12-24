@@ -299,3 +299,9 @@ The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09
 **TESTS:** new self-test `avatarpath.wear` (borrowed skills and their return, form, field, training, a real landing far away), `avatarpath.powers` (a far avatar goes home after Legion, Convergence), `avatarpath.order`.
 **SEEN IN GAME PICTURES:** the projected form, the Orders page, all 18 class armours on a player (system_avatars_50, 3, 51). **ALSO FIXED:** the self-tests' stand-in players looked 0 to 6 degrees aside at random, so the hero bow test failed now and then.
 **CAVEATS:** walking to a field and fights on Train were not watched in play. Harpies have no wings and long hair does not sway: new looks, they wait for a preview and the owner's yes.
+
+### Harpy wings and swaying hair (preview only, 2026-12-24, waiting for the owner's yes, NOT in the mod)
+All in `docs/previews/avatar_looks/styles/`, drawn by script (rule 15 fallback, not in Blockbench).
+- **Harpy wings:** `make_harpy_wings.py`, `sheet_harpy_wings.png`, `harpy_wings.gif`. Three rows of feathers and covering feathers on the daemon wing's joints and beat. 326 quads a harpy (a daemon's wings: 202).
+- **Swaying hair:** `make_hair_sway.py`, `sheet_hair_sway.png`, `sheet_hair_look_up.png`, `hair_sway.gif`. Seven styles, same boxes and colours, only the hanging parts move: Long, Ponytail, High ponytail, Twin tails, Hime cut, Twin braids, Side braid. Hair no longer goes through the back when the head looks up.
+- **When wiring:** one client setting each to switch them off; wings start behind a cape and are hidden under an elytra; the versions of the hair for hats and circlets need the same strands; arms still pass through braids and twin tails while running.
