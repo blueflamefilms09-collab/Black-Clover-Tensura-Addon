@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:heartwood"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_heartwood.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_heartwood.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_heartwood_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:heartwood_hood"
+          }
+        ]
+      }
+    },
+    "have_heartwood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:heartwood"
+          }
+        ]
+      }
+    },
+    "have_heartwood_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:heartwood_leggings"
+          }
+        ]
+      }
+    },
+    "have_heartwood_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:heartwood_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_heartwood_hood"
+    ],
+    [
+      "have_heartwood"
+    ],
+    [
+      "have_heartwood_leggings"
+    ],
+    [
+      "have_heartwood_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

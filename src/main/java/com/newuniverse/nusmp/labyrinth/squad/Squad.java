@@ -88,7 +88,7 @@ public final class Squad {
     private V2 centre = new V2(0, 0), leaderPos;
     private double yaw;
     private Cause broken = Cause.NONE;
-    private boolean leaderKnown;
+    private boolean leaderKnown, leaderFell;
     private final List<UUID> wards = new ArrayList<>();
 
     /** A squad of {@code size} members; {@code plan} may be null (a squad adopted from saved mobs); {@code armed} false switches the morale off for such a squad. */
@@ -256,8 +256,14 @@ public final class Squad {
     void memberDied(UUID mob) {
         Member m = members.get(mob);
         if (m == null || m.dead) return;
+        fell(m);
+    }
+
+    /** Counts a death; the fall of the leader is remembered, because a new one is elected before the morale is judged. */
+    private void fell(Member m) {
         m.dead = true;
         deaths++;
+        if (m.id.equals(leader)) leaderFell = true;
     }
 
     // ---------------------------------------------------------------- the think
@@ -293,13 +299,10 @@ public final class Squad {
             if (mob == null) return true;                                         // collected: gone
             Entity.RemovalReason why = mob.getRemovalReason();
             if (why != null) {
-                if (why.shouldDestroy() && !m.dead) deaths++;                      // killed or discarded in a way the death event did not report
+                if (why.shouldDestroy() && !m.dead) fell(m);                       // killed or discarded in a way the death event did not report
                 return true;                                                       // unloaded: out of the picture, the tag brings it back
             }
-            if (mob.isDeadOrDying() && !m.dead) {
-                m.dead = true;
-                deaths++;
-            }
+            if (mob.isDeadOrDying() && !m.dead) fell(m);
             return m.dead && !mob.isAlive();
         });
     }
@@ -400,12 +403,7 @@ public final class Squad {
     // ---------------------------------------------------------------- morale
     private void morale(ServerLevel level, List<Mob> alive, long now) {
         if (broken != Cause.NONE || !armed) return;
-        boolean leaderAlive = false;
-        if (leader != null) {
-            Member lm = members.get(leader);
-            leaderAlive = lm != null && !lm.dead && lm.mob() != null && lm.mob().isAlive();
-        }
-        Cause c = SquadMind.check(size, size - deaths, leaderKnown, leaderAlive, SquadConfig.get(SquadConfig.MORALE_FRACTION));
+        Cause c = SquadMind.check(size, size - deaths, leaderKnown, !leaderFell, SquadConfig.get(SquadConfig.MORALE_FRACTION));
         if (c == Cause.NONE) return;
         broken = c;
         brokeAt = now;

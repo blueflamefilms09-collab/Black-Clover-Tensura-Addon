@@ -1031,6 +1031,26 @@
     {
       "id": "anime_multiverse:wisteria_incense_sachet",
       "required": false
+    },
+    {
+      "id": "anime_multiverse:arcanists_notebook",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:botanists_notebook",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:historians_notebook",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:physicians_notebook",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:theologians_notebook",
+      "required": false
     }
   ]
 }

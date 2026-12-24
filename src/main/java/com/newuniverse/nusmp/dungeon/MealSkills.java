@@ -66,7 +66,7 @@ public final class MealSkills {
             if (plan.action() == SkillLease.Action.EXTEND) return Outcome.EXTENDED;
             boolean learned;
             try {
-                learned = skills.learnSkill(skill.createDefaultInstance(), Component.literal(lender == null || lender.isBlank() ? "The meal lends you " : lender + " lends you ").append(skill.getName()).append(".").withStyle(ChatFormatting.AQUA));
+                learned = skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(skill), Component.literal(lender == null || lender.isBlank() ? "The meal lends you " : lender + " lends you ").append(skill.getName()).append(".").withStyle(ChatFormatting.AQUA));
             } catch (RuntimeException refused) {
                 learned = skills.getSkill(id).isPresent();
             }

@@ -96,7 +96,7 @@ public final class HeroUseSelfTests {
                 if (pool.getMagicule() < before - 1e-6) bad.add("a refused technique kept its cost: " + before + " became " + pool.getMagicule());
                 HeroUse.clearCooldowns(p.getUUID());
                 if (!HeroUse.run(p, c, paidGood)) bad.add("a technique the stand-in could pay for was refused");
-                else if (before - pool.getMagicule() < max * 0.2) bad.add("a technique costing a quarter of the pool took only " + (before - pool.getMagicule()) + " of " + max);
+                else if (before - pool.getMagicule() < max * com.newuniverse.nusmp.heroweapon.HeroBuff.cost(0.25) * 0.8) bad.add("a technique costing a quarter of the pool took only " + (before - pool.getMagicule()) + " of " + max);
                 pool.setMagicule(max);
                 pool.markDirty();
             } else {

@@ -12,6 +12,12 @@ import static org.junit.jupiter.api.Assertions.*;
 
 /** The virtual skill loadout: which Tensura skills a mob presses and which it leaves alone, how many pages an Avatar's book has open, and which entry wins. */
 class LoadoutTest {
+    @Test
+    void ultimatePagesAreNeverOnAnAvatarsList() {
+        for (String id : new String[]{"ultimate_slash", "ultimate_star", "ultimate_soulcorpse"}) assertEquals(AvatarSkillList.Kind.NONE, AvatarSkillList.kind(id, 10.0), id);
+        assertEquals(AvatarSkillList.Kind.ATTACK, AvatarSkillList.kind("exploding_fireball", 10.0));
+    }
+
     // ---------------------------------------------------------------- skill roles
     @Test
     void fightingSkillsAreAttacks() {

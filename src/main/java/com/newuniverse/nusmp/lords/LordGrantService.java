@@ -49,7 +49,7 @@ public final class LordGrantService {
         boolean has = skills.getSkill(holder(s).getId()).isPresent();
         if (should && !has) {
             ManasSkill skill = holder(s).get();
-            skills.learnSkill(skill.createDefaultInstance(), Component.translatable("lords.msg.granted", skill.getName()).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+            skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(skill), Component.translatable("lords.msg.granted", skill.getName()).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
             return true;
         }
         if (!should && has && LordConfig.enabled()) {

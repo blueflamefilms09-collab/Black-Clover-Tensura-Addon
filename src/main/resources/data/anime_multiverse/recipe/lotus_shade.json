@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": {
+      "item": "minecraft:leather"
+    },
+    "T": {
+      "item": "minecraft:phantom_membrane"
+    }
+  },
+  "pattern": [
+    "M M",
+    "MTM",
+    "MMM"
+  ],
+  "result": {
+    "id": "anime_multiverse:lotus_shade",
+    "count": 1
+  }
+}

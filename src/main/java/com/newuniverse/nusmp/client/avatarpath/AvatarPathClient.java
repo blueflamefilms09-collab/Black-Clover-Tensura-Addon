@@ -59,6 +59,7 @@ public final class AvatarPathClient {
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> {
             entity = -1;
             AvatarCloneRenderer.LOOKS.clear();
+            AvatarWardrobe.trim(0);
             AvatarPuppet.forget(true);
         });
     }
@@ -90,7 +91,7 @@ public final class AvatarPathClient {
         while (MENU.consumeClick()) menu = true;
         while (RETURN.consumeClick()) back = true;
         if (mc.player == null || mc.level == null || mc.getConnection() == null) return;
-        if (mc.level.getGameTime() % 100 == 0) AvatarPuppet.forget(false);
+        if (mc.level.getGameTime() % 100 == 0) { AvatarPuppet.forget(false); AvatarWardrobe.trim(256); }
         if (make) PacketDistributor.sendToServer(new AvatarPathNet.Act("workshop", 0, ""));
         else if (menu) PacketDistributor.sendToServer(new AvatarPathNet.Act("open", 0, ""));
         if (back) PacketDistributor.sendToServer(new AvatarPathNet.Return());     // out of a watched or a possessed body

@@ -135,8 +135,9 @@ public final class LockdownDirector {
         Long cool = COOLDOWN.get(key);
         long coolLeft = cool == null ? 0L : Math.max(0L, cool - now);
         if (cool != null && coolLeft == 0L) COOLDOWN.remove(key);
+        boolean sure = GuaranteedSquads.is(s, r);                                          // 7.34.0: a room that always holds a squad skips the chance and the first floor of its rule
         LockdownMath.Facts f = new LockdownMath.Facts(true, level.getDifficulty() == Difficulty.PEACEFUL, Sanctuary.is(r.kind),
-                ready && rule.lock() && !REJECTED.containsKey(key), LockdownMath.chanceOk(s.seed, r.id, rule.chance()), depthOf(level, r), rule.minFloor(),
+                ready && rule.lock() && !REJECTED.containsKey(key), sure || LockdownMath.chanceOk(s.seed, r.id, rule.chance()), depthOf(level, r), sure ? 0 : rule.minFloor(),
                 LockdownMath.area(r.box.minX(), r.box.minZ(), r.box.maxX(), r.box.maxZ()), rule.minArea(), LockdownData.get(level.getServer()).isCleared(s.id, r.id),
                 isLocked(level, s, r), coolLeft, !party.isEmpty(), deep);
         return LockdownMath.decide(f);
@@ -238,6 +239,7 @@ public final class LockdownDirector {
             return ArmResult.no("no barrier block entity was created");
         }
         LOCKED.put(key, placed.get(0).asLong());
+        GuaranteedSquads.onWave(level, sector, room, wave.mobs());                           // 7.34.0: elites from floor 1
         armedTotal++;
         announce(level, sector, room, party, placed, waveCount);
         LOG.info("[anime_multiverse] Lockdown: room {} of sector {} ({}) is sealed: {} cells, {} waves of band {}, first wave {} monsters", room.id, sector.id, room.template, placed.size(), waveCount, waveBand.label(), wave.mobs().size());
@@ -349,6 +351,13 @@ public final class LockdownDirector {
     static BlockPos masterOf(int sectorId, int roomId) {
         Long l = LOCKED.get(LockdownMath.key(sectorId, roomId));
         return l == null ? null : BlockPos.of(l);
+    }
+
+    /** 7.34.0: will this room never seal (lockdown off, a rule that says no, an open plan)? Then {@link GuaranteedSquads} fills it with open doors. */
+    static boolean wontLock(Sector s, Room r) {
+        LockdownRule rule = LockdownRooms.ruleFor(r.template, r.kind);
+        return !LockdownConfig.enabled() || !rule.lock() || REJECTED.containsKey(LockdownMath.key(s.id, r.id))
+                || LockdownMath.area(r.box.minX(), r.box.minZ(), r.box.maxX(), r.box.maxZ()) < rule.minArea();
     }
 
     /** The reason a room cannot lock in this session, or null. */

@@ -48,7 +48,7 @@ public final class ShishouGrantService {
         Optional<ManasSkillInstance> inst = skills.getSkill(NUSkills.SHINSO_SYSTEM.getId());
         ShishouGrant.Verdict v = ShishouGrant.verdict(should, inst.isPresent());
         if (v == ShishouGrant.Verdict.GRANT) {
-            skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.translatableWithFallback("shishou.skill_msg.granted", "Shishou answers: the Unique skill Shinso System is yours.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
+            skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.SHINSO_SYSTEM.get()), Component.translatableWithFallback("shishou.skill_msg.granted", "Shishou answers: the Unique skill Shinso System is yours.").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD));
             com.newuniverse.nusmp.shishou.system.SystemService.guide(p, false);
         } else if (v == ShishouGrant.Verdict.REVOKE) {
             skills.forgetSkill(NUSkills.SHINSO_SYSTEM.getId(), Component.translatableWithFallback("shishou.skill_msg.revoked", "Shishou is no longer yours: the skill fades.").withStyle(ChatFormatting.GRAY));

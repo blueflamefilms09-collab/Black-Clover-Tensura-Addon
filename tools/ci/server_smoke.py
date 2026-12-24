@@ -351,7 +351,7 @@ class Smoke:
         # every system of the build must have registered at least one test (a registry that is not wired reports none and would pass silently)
         keys = [m.group(1) for m in self.SELFTEST_RE.finditer(text) if m.group(1) != "summary"]
         for prefix in [p.strip() for p in (self.args.expect_selftests or "").split(",") if p.strip()]:
-            n = sum(1 for k in keys if k.startswith(prefix + "."))
+            n = sum(1 for k in keys if (k == prefix or k.startswith((prefix + ".", prefix + "_"))))
             if n:
                 self.ok("selftests-" + prefix, "%d test(s) registered" % n)
             else:

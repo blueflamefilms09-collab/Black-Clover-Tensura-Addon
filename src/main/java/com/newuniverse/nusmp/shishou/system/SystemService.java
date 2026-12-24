@@ -449,9 +449,9 @@ public final class SystemService {
         var shinso = NUSkills.SHINSO_SYSTEM.getId();
         var lady = NUSkills.SYSTEM_LADY.getId();
         boolean hasS = skills.getSkill(shinso).isPresent(), hasL = skills.getSkill(lady).isPresent();
-        if (w && stage >= SystemState.STAGE_SHINSO && !hasS) skills.learnSkill(NUSkills.SHINSO_SYSTEM.get().createDefaultInstance(), Component.literal("《Shinso System online.》").withStyle(ChatFormatting.AQUA));
+        if (w && stage >= SystemState.STAGE_SHINSO && !hasS) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.SHINSO_SYSTEM.get()), Component.literal("《Shinso System online.》").withStyle(ChatFormatting.AQUA));
         if (w && stage >= SystemState.STAGE_SHINSO && !hasS) guide(p, false);
-        if (w && stage >= SystemState.STAGE_LADY && !hasL) skills.learnSkill(NUSkills.SYSTEM_LADY.get().createDefaultInstance(), Component.literal("《The System Lady is yours.》").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
+        if (w && stage >= SystemState.STAGE_LADY && !hasL) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.SYSTEM_LADY.get()), Component.literal("《The System Lady is yours.》").withStyle(ChatFormatting.WHITE, ChatFormatting.BOLD));
         if (w && stage >= SystemState.STAGE_LADY && !hasL) guide(p, true);
         if (!w && hasS) skills.forgetSkill(shinso, Component.literal("《The System leaves with the sword.》").withStyle(ChatFormatting.GRAY));
         if (!w && hasL) skills.forgetSkill(lady, Component.literal("《The System Lady leaves with the sword.》").withStyle(ChatFormatting.GRAY));

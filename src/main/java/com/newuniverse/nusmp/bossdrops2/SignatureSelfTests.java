@@ -65,10 +65,12 @@ public final class SignatureSelfTests {
                 if (why != null) return Result.fail(boss + ": " + why);
             }
         }
+        List<String> plain = new java.util.ArrayList<>();                          // bosses without an item of their own pay the default table
         for (String path : BossRegistry.paths()) {
-            if (SignatureData.table(path) == null) return Result.fail("the boss " + path + " is in the boss registry but has no signature table");
+            if (SignatureData.table(path) == null) plain.add(path);
         }
-        return Result.ok(SignatureData.size() + " signature tables loaded; every item, effect and relic exists; every registered boss has a table");
+        if (!plain.isEmpty() && SignatureData.table(BossSigCatalog.DEFAULT) == null) return Result.fail("no default table for " + plain);
+        return Result.ok(SignatureData.size() + " signature tables loaded; every item, effect and relic exists; pay the default table: " + plain);
     }
 
     /** Null when the relic can be a one-of-one, else the reason. */

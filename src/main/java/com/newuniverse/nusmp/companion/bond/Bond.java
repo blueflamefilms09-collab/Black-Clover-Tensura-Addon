@@ -232,6 +232,11 @@ public final class Bond {
         UUID ownerId = c.bondOwner();
         if (ownerId == null || !CompanionConfig.pouchUse() || !c.canCarry()) return;
         if (!(level.getPlayerByUUID(ownerId) instanceof ServerPlayer owner) || !owner.isAlive() || owner.isSpectator() || owner.distanceToSqr(self) > 12.0 * 12.0) return;
+        useFor(c, self, level, owner);
+    }
+
+    /** She looks at her owner's health and uses the best thing of the pouch when it is low ({@link #tick} found the owner beside her). */
+    public static void useFor(Companion c, LivingEntity self, ServerLevel level, ServerPlayer owner) {
         PersonState st = c.bond();
         long now = level.getGameTime();
         if (!CompanionRules.usePouchNow(true, st.useIt, owner.getHealth(), owner.getMaxHealth(), now, st.lastUse)) return;

@@ -168,7 +168,8 @@ public final class CreateSelfTests {
             if (!want.equals(got)) return "the finder's strip is not the carved corridor";
             if (grid.stripHeadroom(found.get(0)) != h) return "the finder measured a headroom of " + grid.stripHeadroom(found.get(0)) + ", not " + h;
 
-            // arm it through the real path
+            // arm it through the real path (it wants the whole search box loaded)
+            for (int cx = minX >> 4; cx <= maxX >> 4; cx++) for (int cz = minZ >> 4; cz <= maxZ >> 4; cz++) level.getChunk(cx, cz);
             TrapSite site = new TrapSite("selftest-" + family.id(), -1, -1, family, trigger, core, 77L + salt);
             site.depth = 20;
             site.threat = 3;

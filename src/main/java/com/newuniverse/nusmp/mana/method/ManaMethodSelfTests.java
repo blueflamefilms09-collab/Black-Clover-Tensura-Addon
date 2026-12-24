@@ -66,6 +66,7 @@ public final class ManaMethodSelfTests {
     }
 
     private static Result core(MinecraftServer server) {
+        if (!ManaMethodConfig.enabled()) return Result.ok("skipped: the rune spells are paused in this config");
         ServerLevel sl = server.overworld();
         sl.getChunk(0, 0);                                                          // a test may load a chunk; the game code never does
         // ---- the pages
@@ -262,6 +263,7 @@ public final class ManaMethodSelfTests {
     }
 
     private static Result charge(MinecraftServer server) {
+        if (!ManaMethodConfig.enabled()) return Result.ok("skipped: the rune spells are paused in this config");
         ServerLevel sl = server.overworld();
         sl.getChunk(0, 0);
         FakePlayer p = SelfTests.standIn(sl, "mana_method_charge", 8.5, 120, 8.5);
@@ -319,6 +321,7 @@ public final class ManaMethodSelfTests {
     }
 
     private static Result physical(MinecraftServer server) {
+        if (!ManaMethodConfig.enabled()) return Result.ok("skipped: the rune spells are paused in this config");
         ServerLevel sl = server.overworld();
         sl.getChunk(0, 0);
         FakePlayer p = SelfTests.standIn(sl, "mana_method_physical", 8.5, 120, 8.5);
@@ -401,6 +404,7 @@ public final class ManaMethodSelfTests {
     }
 
     private static Result lightning(MinecraftServer server) {
+        if (!ManaMethodConfig.enabled()) return Result.ok("skipped: the rune spells are paused in this config");
         ServerLevel sl = server.overworld();
         sl.getChunk(0, 0);
         FakePlayer p = SelfTests.standIn(sl, "mana_method_lightning", 8.5, 120, 8.5);

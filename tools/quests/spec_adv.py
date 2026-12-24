@@ -409,6 +409,14 @@ add(du + "mega_gear", du + "mega", "Standard Issue", "Find a graded piece of sta
 add(du + "mega_gear_rare", du + "mega_gear", "Rare Grade", "Find a Rare-grade piece of standard gear, made to turn magic aside.",
     "minecraft:diamond_sword", ev("mega.gear", arg="rare"), frame="goal", xp=60)
 
+# 7.34.0: no skipping (labyrinth.mega.goal): earned stairs, elites from floor 1
+add(du + "mega_stairs_earned", du + "mega", "Paid in Full", "\"No free floors down here. The stairs know who fought for them.\" - an old dungeon explorer. Finish a floor's goal and open its sealed stairs.",
+    "minecraft:trial_key", ev("mega.stairs_earned"), xp=30)
+add(du + "mega_stairs_earned_10", du + "mega_stairs_earned", "Ten Honest Floors", "\"One floor is luck. Ten is a habit.\" - an old dungeon explorer. Earn the stairs of ten floors.",
+    "minecraft:ominous_trial_key", ev("mega.stairs_earned", 10), frame="goal", xp=100)
+add(du + "mega_elite", du + "mega", "Bigger Than the Rest", "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
+    "minecraft:golden_sword", ev("mega.elite"), xp=30)
+
 # ============================================================================================================== spirits
 spi = "spirits/"
 add(spi + "charm", "root", "Spirit Charm", "Carry a Spirit Charm, the key to the spirits.", "anime_multiverse:spirit_charm", have("anime_multiverse:spirit_charm"),
@@ -775,6 +783,27 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
     add(fo + "armour_" + card, fo + "weapon_" + card, "Dressed: " + snm, "Gather all four pieces of the " + snm + ", the armour of " + nm + ".", "anime_multiverse:" + sid, have(*pieces), frame="goal", xp=60)
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
+
+# The twelve class armours (classarmour), beside the avatars that can wear them.
+CLASS_ARMOUR = [
+    ('dawnward', 'Dawnward Plate', 'Dawnward', '"Stand behind me. The night ends here."'),
+    ('nightfang', 'Nightfang Garb', 'Nightfang', '"You heard nothing. That was the last thing you heard."'),
+    ('bloodtusk', 'Bloodtusk Hides', 'Bloodtusk', '"Cut me again! I was only getting warm!"'),
+    ('tidewarden', 'Tidewarden Robes', 'Tidewarden', '"The tide goes out. It always comes back."'),
+    ('oni_guard', 'Oni Guard Armour', 'Oni Guard', '"One breath. One cut. Then bow."'),
+    ('heartwood', 'Heartwood Bark', 'Heartwood', '"Sit down. Let the roots do the work."'),
+    ('skyfletch', 'Skyfletch Leathers', 'Skyfletch', '"Look up. No, higher."'),
+    ('wildstalker', 'Wildstalker Gear', 'Wildstalker', '"It passed here an hour ago. It is limping."'),
+    ('ironbreaker', 'Ironbreaker Plate', 'Ironbreaker', '"Push. Go on. Push harder."'),
+    ('voidrune', 'Voidrune Vestments', 'Voidrune', '"Do not read it aloud. It reads back."'),
+    ('lotus_shade', 'Lotus Shade Garb', 'Lotus Shade', '"You struck a flower. I am over here."'),
+    ('coinveil', 'Coinveil Coat', 'Coinveil', '"Finders keepers. I am very good at finding."'),
+]
+add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", "\"Clothes make the avatar. Or the one who made it.\" Make a chestplate of any class armour.",
+    "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)
+for sid, full, nm, line in CLASS_ARMOUR:
+    add(sk + "class_" + sid, sk + "class_armour", "Dressed: " + full, line + " Gather all four pieces of the " + nm + " set.", "anime_multiverse:" + sid,
+        have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
 
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)

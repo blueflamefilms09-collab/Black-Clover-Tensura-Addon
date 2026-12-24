@@ -116,7 +116,7 @@ public final class AvatarActions {
                     }
                     case "name" -> AvatarPathService.rename(p, i, word);
                     case "skill" -> AvatarGrowth.toggle(p, i, word);
-                    case "hair", "eyes", "height", "build" -> restyle(p, o, i, action, parse(word));
+                    case "hair", "eyes", "height", "build", "cut", "outfit", "main", "trim", "hat" -> restyle(p, o, i, action, parse(word));
                     case "lend" -> { int from = parse(word); if (from >= 1 && from <= all.size()) AvatarGod.lend(p, instance, i, all.get(from - 1)); }
                     case "order" -> AvatarPathService.order(p.server, p.getUUID(), i, AvatarRecords.Order.of(word));
                     case "persona" -> {
@@ -182,6 +182,7 @@ public final class AvatarActions {
         if (custom) {
             i.hair = Math.floorMod(c.hair(), AvatarLooks.HAIR_NAMES.length);
             i.eyes = Math.floorMod(c.eyes(), AvatarLooks.EYE_NAMES.length);
+            i.style = c.style();
             if (AvatarLooks.isSize(c.size())) i.size = c.size();
             if (AvatarLooks.isSize(c.build())) i.build = c.build();
         }
@@ -246,6 +247,7 @@ public final class AvatarActions {
             a.putString("name", i.name);
             a.putInt("hair", i.hair);
             a.putInt("eyes", i.eyes);
+            a.putIntArray("style", i.style.ints());
             a.putInt("size", i.size);
             a.putInt("build", i.build);
             a.putInt("birth", i.birth);
@@ -334,9 +336,15 @@ public final class AvatarActions {
     }
 
     private static void restyle(ServerPlayer p, AvatarRoster.Owner o, AvatarRoster.Individual i, String what, int choice) {
-        if (!custom(o)) { AvatarPathService.say(p, "need_customize", "Unlock Customize first."); return; }
+        if (!custom(o)) AvatarPathService.say(p, "need_customize", "Unlock Customize first.");
+        else restyle(p, i, what, choice);
+    }
+
+    /** One choice of its looks, brought into range; who may ask is checked before. */
+    static void restyle(ServerPlayer p, AvatarRoster.Individual i, String what, int choice) {
         if (what.equals("hair")) i.hair = Math.floorMod(choice, AvatarLooks.HAIR_NAMES.length);
         else if (what.equals("eyes")) i.eyes = Math.floorMod(choice, AvatarLooks.EYE_NAMES.length);
+        else if (AvatarLooks.Style.PARTS.contains(what)) i.style = i.style.with(AvatarLooks.Style.PARTS.indexOf(what), choice);
         else if (what.equals("height")) i.size = AvatarLooks.SIZES[Math.floorMod(choice, AvatarLooks.SIZES.length)];
         else i.build = AvatarLooks.SIZES[Math.floorMod(choice, AvatarLooks.SIZES.length)];
         AvatarRoster.get(p.server).setDirty();

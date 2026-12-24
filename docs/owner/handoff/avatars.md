@@ -178,3 +178,60 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **REPLACED:** the look of wight avatars: half skull, bare ribs with a soul light, a skeleton arm, torn hood. **KEPT:** the old look with `avatarUndeadWight=false` (client).
 **FIXED:** ears, horns and hoods of avatars stayed up in the air when the avatar crouched.
 **COST:** at most 11 small boxes on a wight in view. **CAVEAT:** built by script, not in Blockbench.
+
+### Looks, second round (previews, 2026-12-24; the wings and both groups 1 were approved with "Add all of these" and are wired below)
+Owner's notes: many more outfit types in the D&D manner, hairstyles players really wear, the daemon wings look and move badly. All in `docs/previews/avatar_looks/styles/`, drawn by script (not in Blockbench).
+- **Daemon wings:** `make_wings.py`, `sheet_wings2.png`, `daemon_wings2.gif`. Arm, forearm, thumb claw, four fingers; the skin is stretched by scaling bones (`GeoAnim` has scale tracks). Folded, flap, glide.
+- **Outfits group 1:** `make_classes.py`: paladin, assassin, berserker, mage, samurai, druid (19 to 32 boxes each). Group 2: archer, ranger, warrior, sorcerer, ninja, rogue with more shape. Group 3: cleric, monk, bard, warlock, necromancer, artificer. The earlier six stay.
+- **Hair group 1:** `make_hair2.py`: fluffy, middle part, undercut, wolf cut, twin braids, hime cut. Group 2: curly, locs, mohawk, side braid, high ponytail, messy bun. The earlier ten stay.
+- **To settle when wiring:** capes and long hair must sway with the walk; which hairstyles show under a hat or hood; slim arms.
+
+### Hairstyles, outfits, cloth colours and daemon wings (in the mod, 2026-12-24)
+**APPROVAL:** the owner answered "Add all of these" to: add the new wings, these 6 outfits and these 6 hairstyles. The first 10 hairstyles and 6 outfits are in too: the owner was told they stay, but gave no separate yes to each of them.
+**NEW:** hairstyle (16), outfit (12: Kimono, Knight, Noble coat, Mage robe, Rogue, Fighter, Paladin, Assassin, Berserker, Wizard, Samurai, Druid), main cloth and trim colour (12 each, also on the race's own coat) and headgear on / off, in the creation screen and under Customize (new tab Outfit). Daemon avatars have wings: folded on the ground, one stretch about every 9 s, beating in the air and in a fight, spread when falling. Backs of outfits (capes, scarf, pelt) lift with the walk. "Own" is choice 0 everywhere, so avatars made before look as they did, apart from the wings.
+**REPLACED:** nothing. **KEPT:** every race body; ears, horns, snouts and beards stay on under a new hairstyle. The undead wight keeps its skull face.
+**RULES:** the hairs above a hood, hat or helmet (Assassin, Berserker, Wizard, Samurai) are hidden while the headgear is on. Real armour hides the outfit pieces it covers, a helmet hides the headgear.
+**Admin and settings:** `/avatarpath admin style <player> <number> cut|outfit|main|trim|hat|hair|eyes|height|build <choice>` (no ladder step needed); client setting `avatarDaemonWings` (false = no wings). Advancement: the existing `avatar_customize` stands for this; no new one.
+**COST (worst case, per avatar in view):** outfit at most 32 boxes, hairstyle at most 68 (Spiky; the others at most 17), wings 202 quads, and no server work per tick. Style: 5 small numbers more in the look packet, sent when it changes or comes into view. Textures: made once per look, all dropped past 256 (about 5 MB).
+**BUILT BY:** script (`bake_styles.py`), rule 15 fallback, not in Blockbench.
+**TESTS:** `AvatarLooksTest` (files, key colours, range, old saves), self-test `avatarpath.look` (style through the packet).
+**CAVEATS:** long hair does not sway. Next, preview first: outfits groups 2 and 3, hair group 2 (lists above).
+
+### Looks, third round: hats for everyone, outfits and hair group 2 (in the mod, 2026-12-24)
+**APPROVAL (owner):** the six outfits of group 2 ("the rest of them are actually good", with the archer hat to fix) and the high ponytail ("one of the best ones"). The owner asked for curly, locs, messy bun, mohawk and side braid to be reworked: the reworked ones are in, their pictures were sent, no yes yet.
+**NEW:** outfits Archer, Ranger, Warrior, Sorcerer, Ninja, Thief (18 in all); hairstyles Curly, Locs, Mohawk, Side braid, High ponytail, Messy bun (22 in all); **any hat with any outfit**: the row "Hat" has the outfit's own, none, and 12 hats (`AvatarLooks.HAT_NAMES`). A hat takes the cloth and trim colour.
+**REPLACED (asked for):** the big shoulders of the paladin, assassin, berserker, samurai and druid (now one low slim plate or layer), the archer's hat. Headgear on / off became the hat choice: 0 is still the outfit's own and 1 still none, so saved avatars look the same.
+**HAIR UNDER HATS:** `bake_styles.py` gives every hairstyle two more versions: `head_hat` (nothing above y 29.4, for a hat with a brim) and `head_band` (room for a circlet). Hoods and full helmets hide the 3D hair. Horns, ears and crests of a race that would stand through a hat are left out under one. `check_hats.py` measures that no closed hat lets the head through and draws `sheet_hats.png` and `sheet_mix.png`.
+**Admin:** `/avatarpath admin style <player> <number> hat <0-13>`, `outfit <0-18>`, `cut <0-22>`. **COST:** outfit and hat together at most 32 boxes, hair at most 68 as before; no server work per tick.
+**BUILT BY:** script, rule 15 fallback, not in Blockbench. **TESTS:** `AvatarLooksTest` (every hat has its files, own / none / named hat, hair versions). **CAVEAT:** long hair does not sway; the crystals of the sorcerer stand still.
+
+### Sorcerer types and the twelve class armours (in the mod, 2026-12-24)
+**APPROVAL:** the owner saw both previews and the list of buffs, and answered "Add both" to: put the six sorcerer types and the 12 armours with these buffs into the mod.
+**NEW, outfits:** Rune, Swarm, Ember, Storm, Star and Hex sorcerer (choices 19 to 24; the crystal Sorcerer stays). Their tablets, beetles, flames, bolts, moon and skulls circle the avatar once in 40 s, bob and glow.
+**NEW, armour:** 12 sets, 48 pieces, for players, avatars and anything else that wears armour. Put it on an avatar by sneaking and right-clicking it (its inventory). Worn model, own icon, shaped recipe, engravings, enchantable, in the armour tab.
+
+| Set | Class | Full set | Points | Made from |
+|---|---|---|---|---|
+| Dawnward | Paladin | 15% less damage taken, 1% health every 3 s | 20 | diamond, gold block |
+| Nightfang | Assassin | 30% more damage from behind | 15 | leather, ender pearl |
+| Bloodtusk | Berserker | up to 40% more damage the lower your health | 17 | iron, bone block |
+| Tidewarden | Mage | 1% of max magicule a second | 15 | leather, nautilus shell |
+| Oni Guard | Samurai | 20% faster attacks | 20 | diamond, redstone block |
+| Heartwood | Druid | 3% health every 3 s on grass, moss, podzol or leaves | 15 | leather, honey block |
+| Skyfletch | Archer | 25% more projectile damage, 60% less fall damage | 15 | leather, spectral arrow |
+| Wildstalker | Ranger | 15% faster, night vision | 15 | leather, emerald |
+| Ironbreaker | Warrior | 6 more armour, 30% less knockback | 20 | diamond, iron block |
+| Voidrune | Sorcerer | 20% more magic damage | 15 | leather, ender eye |
+| Lotus Shade | Ninja | 40% stronger jump, 12% chance to dodge a hit | 15 | leather, phantom membrane |
+| Coinveil | Thief | 25% chance of one more of each plain drop, mobs notice you sneaking at half the distance | 15 | leather, gold block |
+
+Two or three pieces give half; two pieces each of two sets give both halves (night vision comes with two pieces). The tooltip shows the server's numbers. Every number is mine, none was tested in play: judge the balance.
+**REPLACED:** nothing. **CHANGED:** a helmet alone is drawn on an avatar now (it was not). The left arm and leg of the follower armour items are drawn mirrored, as in their approved previews (the mirror flag in their files was ignored).
+**FIXED after the first in-game pictures:** the worn-model library drew a random stand-in (apron, shoes, side locks) over armour that has its own model; it skips the class armours and the follower armour items now (`ArmorItems.isLibraryArmor`).
+**Admin and settings:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (level 2; what the avatar wore is gone). SERVER `nusmp/nusmp-class-armour-server.toml`: `setBonus`, `bonusPercent` (0 to 300), `twoPiecePercent`. Attribute bonuses follow a changed setting when the armour is put on again.
+**Advancements:** `skills/class_armour` and one per set under it, beside the avatars.
+**SAFETY:** Coinveil never doubles gear, trophies, anything with a rarity or its own data, nor drops of players and avatars.
+**COST (worst case):** server: a look at four armour slots per hit, per kill, per mob that looks for a sneaker and per change of armour, plus once a second per player and per avatar; no entities, no packets of its own. Client: at most 50 boxes for a full set (Bloodtusk) and 26 for a sorcerer outfit, only in view; one baked model per set and slot.
+**BUILT BY:** script (`bake_armours.py`, `bake_styles.py`), rule 15 fallback, not in Blockbench or Blender.
+**TESTS:** `ClassArmourFilesTest`, `AvatarLooksTest`, self-tests `classarmour.player`, `.avatar`, `.drops` (in the smoke list).
+**CAVEATS:** a daemon's horns or an elf's ears stand through a closed helmet. Next, preview first: outfits group 3 (cleric, monk, bard, warlock, necromancer, artificer).

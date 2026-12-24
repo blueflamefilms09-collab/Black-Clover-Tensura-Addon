@@ -29,6 +29,7 @@ public final class LockdownText {
     public static final String WAVE = put(CHAT + "wave", "Wave %1$s of %2$s: more are coming.");
     public static final String CLEARED = put(CHAT + "cleared", "The room is cleared. The seals fade.");
     public static final String ESCAPED = put(CHAT + "escaped", "The room was left uncleared. Something will be waiting for you.");
+    public static final String SQUAD_CLEARED = put(CHAT + "squad_cleared", "The squad of this room is beaten.");   // 7.34.0
     public static final String TOAST_SEALED = put(TOAST + "sealed", "ROOM SEALED: WAVE %1$s OF %2$s");
     public static final String TOAST_WAVE = put(TOAST + "wave", "WAVE %1$s OF %2$s");
     public static final String TOAST_CLEARED = put(TOAST + "cleared", "ROOM CLEARED");

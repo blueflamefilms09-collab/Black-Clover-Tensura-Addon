@@ -142,7 +142,13 @@ final class GeometryCheck {
      */
     static List<String> clearance7(ServerLevel level, Result r, java.util.function.IntPredicate pieces) {
         Clearance7.Space space = ClearanceCarver.space(level);
-        List<String> bad = new ArrayList<>(Clearance7.check(r, space, pieces, 4));
+        Clearance7.Space cut = (x, y, z) -> {                                     // a chest, a barrel or a gate stays on purpose: it does not count against the doorway
+            if (space.free(x, y, z)) return true;
+            var bs = level.getBlockState(new net.minecraft.core.BlockPos(x, y, z));
+            String id = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(bs.getBlock()).toString();
+            return !id.equals("minecraft:bedrock") && !Clearance7.carvable(id, bs.hasBlockEntity());
+        };
+        List<String> bad = new ArrayList<>(Clearance7.check(r, cut, pieces, 4));
         for (Placed p : r.pieces) {
             if (p.shape.kind != RoomKind.STAIRWELL || !pieces.test(p.index)) continue;
             List<Vec> stands = ClearanceCarver.standsOf(level, p.box);

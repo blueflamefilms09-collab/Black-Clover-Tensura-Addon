@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:lotus_shade"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_lotus_shade.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_lotus_shade.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_lotus_shade_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:lotus_shade_hood"
+          }
+        ]
+      }
+    },
+    "have_lotus_shade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:lotus_shade"
+          }
+        ]
+      }
+    },
+    "have_lotus_shade_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:lotus_shade_leggings"
+          }
+        ]
+      }
+    },
+    "have_lotus_shade_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:lotus_shade_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_lotus_shade_hood"
+    ],
+    [
+      "have_lotus_shade"
+    ],
+    [
+      "have_lotus_shade_leggings"
+    ],
+    [
+      "have_lotus_shade_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

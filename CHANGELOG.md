@@ -1,5 +1,62 @@
 # Changelog
 
+## 7.35.2: The last failing server checks
+
+- **FIXED, monster squads:** when a squad's leader falls, the survivors now lose their nerve, as the rules of 1.99.0 say: the front line gets angry (25% faster, hits 30% harder), shooters and healers run. It never happened before, because the squad chose a new leader first. No number changed. Setting `moraleBreak` (`mixed`, `flee`, `enrage`).
+- **FIXED, Kotodama:** its Ultimate showed as open to everybody (it could never be cast without passing its gate). It now stays sealed until the gate is passed, like every other Ultimate.
+- **FIXED, pocket rifts:** the summon crystals in a tomb's treasure and boss loot follow the same rule as the rest of it: only inside the opened tomb.
+- **FIXED, tests:** the other checks were out of date or looked for a monster before the ground under it had finished loading.
+- **KEPT:** every number, skill, page, item and look.
+- **COST:** nothing new per tick.
+- **ADMIN / TESTS:** no new commands; `/multiverse mega selftest`.
+- **NOT DONE / caveats:** not played in a real game. Some arc bosses (among them the Royal Knights Examiner, Megicula and Zarick) still drop the general boss loot because their own item is not designed yet; the self-test `bossdrops2.tables` lists them. The newer Anti-Magic pages still cost magicules while the older ones cost Aura: waits for the owner.
+
+## 7.35.1: The server test tells the truth again, and the bugs it was hiding
+
+- **FIXED, skills that ate your magicules:** Tensura takes 100 or 1,000 of a player's MAXIMUM magicules for every skill learned, for good. This mod also made players pay for skills they did not earn: skills that come with a weapon, bond or contract, skills lent, moved or given back, and admin grants (`/skilltest grant` was refused to players too small to pay). Those are free now. Skills a player earns (angel cards, dragon wishes, evolutions, new grimoires) still cost what they did.
+- **FIXED, True Magic water** never went away: taking the block back left a water source. It is cleared now.
+- **FIXED, dungeon floors:** when two floor effects covered the same block, the magma, ice or other block of the first one could stay for good. The floor now goes back to what stood there first.
+- **FIXED, magic-eating dungeon bosses:** the shield they make from a quarter of a magic hit was used up by the same hit. It now goes up after that hit.
+- **FIXED:** five notebooks (Arcanist, Botanist, Historian, Physician, Theologian) can be worn in the charm slot; Kurozumi Orochi's scute drop named an item that no longer exists; the Earth traps of the pocket rifts show their dust; avatars no longer have Ultimate pages on their spell list.
+- **FIXED, the server test:** its mark was green even when checks failed (the result of the script was lost in a pipe), and it reported about 170 "not wired" failures that were not real. About 60 checks were out of date with the mod and have been brought up to date.
+- **KEPT:** every damage, health and price number, every skill, item, page and look.
+- **COST:** nothing per tick. The dungeon floor fix looks through the few floor effects running at that moment, once per block changed.
+- **ADMIN / TESTS:** no new commands; `/multiverse mega selftest` runs the same checks in the game.
+- **NOT DONE / caveats:** not played in a real game. Magicules already lost to such skills are not given back. 14 allies (eight Witch Village people, five Seabed Temple people, Genos) are still drawn with the plain default skin; their new look waits for the owner's yes.
+
+## 7.35.0: Class armours, sorcerer outfits, hats and daemon wings for avatars
+
+- **NEW, class armours:** 12 sets (48 pieces) for players and avatars: Dawnward (paladin), Nightfang (assassin), Bloodtusk (berserker), Tidewarden (mage), Oni Guard (samurai), Heartwood (druid), Skyfletch (archer), Wildstalker (ranger), Ironbreaker (warrior), Voidrune (sorcerer), Lotus Shade (ninja), Coinveil (thief). Two pieces give half of the set's bonus, four give all of it; the tooltip shows the numbers. Recipes, engravings, icons and 13 advancements.
+- **NEW, avatar outfits:** 24 in all, among them seven sorcerers; the six new ones have tablets, beetles, flames, bolts, moon or skulls circling them. 12 cloth and 12 trim colours.
+- **NEW, avatar hairstyles and hats:** 22 hairstyles, and 12 hats that go with any outfit.
+- **NEW, daemon wings:** daemon avatars fold their wings on the ground and beat them in the air and in a fight. Off: client setting `avatarDaemonWings`.
+- **REPLACED:** the big shoulder pieces of five outfits are lower and smaller; the archer's hat; five hairstyles reworked; headgear on / off is now the choice of a hat (saved avatars look the same).
+- **FIXED:** a helmet worn alone is drawn on an avatar; the left arm and leg of follower armour are drawn mirrored; the worn-model library no longer draws a random stand-in over follower armour.
+- **KEPT:** every older outfit, hairstyle, race body and armour, every id and setting, and all saved avatars.
+- **COST:** server: four armour slots looked at per hit and kill, and once a second per player and avatar; no entities. Client, only in view: at most 50 boxes for a full armour set, 32 for an outfit with a hat, 68 for a hairstyle, 202 quads for wings. Details in `docs/owner/handoff/avatars.md`.
+- **ADMIN / TESTS:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (what the avatar wore is gone), `/avatarpath admin style <player> <number> <part> <choice>`; settings in `nusmp/nusmp-class-armour-server.toml` (`setBonus`, `bonusPercent`, `twoPiecePercent`); self-tests `classarmour.*`, `avatarpath.look`.
+- **NOT DONE / caveats:** the bonus numbers have not been balanced in play. The armours were seen in the game on avatars, not on a player. Horns and long ears stand through closed helmets. Long hair does not sway. The models were built by script, not in Blockbench or Blender. Still to come after previews: cleric, monk, bard, warlock, necromancer and artificer outfits.
+
+## 7.34.0: No skipping in the dungeon
+
+- **NEW, no flying:** nobody flies in the Mega-Dungeon, whatever gave them flight. A flyer floats down without fall damage; flight comes back on leaving. Creative and spectator may fly. Off: game rule `nusmpDungeonNoFlight` or setting `noFlight`.
+- **NEW, earned stairs:** the stairs to the next floor stay sealed until the floor's goal is done: defeat the marked elite, find the floor key, hold the marked room for 45 seconds, or beat two squads (one goal on low floors, up to three past floor 700). Standing on sealed stairs tells you what is missing, the direction, the distance and the minutes left. They open by themselves after 10 minutes on the floor. The way back is always free; boss floors are unchanged. Off: game rule `nusmpEarnedStairs` or setting `earnedStairs`.
+- **NEW, squads that are always there:** 3 rooms on floors 1-10 up to 7 past floor 700 always hold a monster squad. Off: setting `guaranteedSquads`.
+- **REPLACED:** elites start on floor 1, not 401: one of those squads on floors 1-10, up to four past floor 400, has an elite that lasts 2.5x longer and hits 1.3x harder. Off: setting `elitesFromFloor1`.
+- **NEW:** three advancements in the dungeon tab (Paid in Full, Ten Honest Floors, Bigger Than the Rest).
+- **KEPT:** locked rooms, ambushes, the Dungeon Master's monsters, Threat Match, the single-hit limit, `/dungeon unstuck`, all other numbers.
+- **COST:** flight 4 checks a second per player in the dungeon; goals once a second per floor with players; a squad (5 to 8 monsters) once per room when a player walks in; at most one key item per floor. Details in `docs/labyrinth/no_skipping.md`.
+- **ADMIN / TESTS:** `/multiverse mega goal status | done | reset | squad | elite`; self-tests `mega.goal`, `mega.flight`; `StairsGoalTest`.
+- **NOT DONE / caveats:** not played in a real game yet. An elite's health bar does not show more health, it goes down 2.5x slower. Riding a flying creature is not stopped. Elites give no extra loot yet. Ordinary floors have no first-clear prize, so waiting out the 10 minutes only costs the advancement.
+
+## 7.33.1: the particle texture sheet no longer takes 1 GB (out-of-memory crash)
+
+- **FIXED:** the filter from 6.76.1 that should keep about 1,760 big effect pictures out of Minecraft's particle texture sheet never matched: it looked for `particle/<name>`, but in that sheet the game calls a sprite just `<name>`. So the sheet stayed 16384 x 16384 (about 1 GB of video memory, and about 550 MB of normal memory for the pictures) in every version since. The owner's 7.31.1 log ends with `java.lang.OutOfMemoryError` in Sodium's chunk builder: the computer had no memory left to give.
+- **KEPT:** every texture file and every particle; the effects that draw the big pictures load them directly, as before.
+- **COST:** less video memory and normal memory; nothing per tick.
+- **ADMIN / TESTS:** no new commands; `ParticleAtlasFilterTest` now tests the names and the matching the way the game does, and that the mod adds under 4 million pixels to the sheet.
+- **NOT DONE / caveats:** the log does not say which program or mod used how much memory, so other causes of the freezes are possible.
+
 ## 7.33.0: Six Summoner followers look like their card art
 
 - **REPLACED (Summoner lane, `bb258d18`; the owner: "Put all six in"):** the models, textures, glow, animations and card pictures of Mousey, Denka, Hopper, Amaebi, Chappy and Jack, now in the style of Minecraft's own mobs. Sources in `tools/blockbench/followers_v2` (put together in Blockbench by a script).

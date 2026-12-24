@@ -76,6 +76,7 @@ public final class VuSelfTests {
             RelicDef def = null;
             for (RelicDef d : Relics.all()) if (d.id().equals(id)) def = d;
             for (Act a : def.acts()) {
+                if (com.newuniverse.nusmp.stones.InfinityStone.isSlotAct(a.key()) || a.key().startsWith("cs_")) continue;      // the stones draw these themselves
                 if (actTable.steps(id, a.key()).isEmpty()) return SelfTests.Result.fail(id + " act " + a.key() + " has no effect");
             }
         }

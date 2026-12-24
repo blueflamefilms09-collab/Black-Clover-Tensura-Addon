@@ -89,10 +89,11 @@ public final class BasicGrimoireSelfTests {
             GrimoireBook b = book(bookPath);
             List<String> ids = BasicPages.addedTo(bookPath);
             if (b == null || ids.isEmpty()) return Result.fail(bookPath + ": no added pages");
-            int first = b.familyCount() - ids.size();
+            int first = 0;                                              // later releases append more pages after these
+            while (first < b.familyCount() && !b.page(first).id().equals(ids.get(0))) first++;
             for (int k = 0; k < ids.size(); k++) {
                 BookPage pg = b.page(first + k);
-                if (pg == null || !pg.id().equals(ids.get(k))) return Result.fail(bookPath + ": " + ids.get(k) + " is not appended last, in order");
+                if (pg == null || !pg.id().equals(ids.get(k))) return Result.fail(bookPath + ": " + ids.get(k) + " is not appended in order");
                 if (!seen.add(bookPath + "|" + pg.id())) return Result.fail(bookPath + ": " + pg.id() + " twice");
                 if (pg.cast() == null) return Result.fail(bookPath + ": " + pg.id() + " has no cast");
                 if (pg.cooldown() < 160) return Result.fail(bookPath + ": " + pg.id() + " has a cooldown of " + pg.cooldown() + " ticks, under the 160 that keeps a page cheap");

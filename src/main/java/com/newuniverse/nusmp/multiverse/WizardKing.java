@@ -105,7 +105,7 @@ public final class WizardKing {
         var skills = SkillAPI.getSkillsFrom(p);
         if (skills.getSkill(NUSkills.WIZARD_KING.getId()).isEmpty()) {
             ManasSkillInstance inst = NUSkills.WIZARD_KING.get().createDefaultInstance();
-            skills.learnSkill(inst, Component.literal("The Wizard King's awakening: the crown's own power is yours.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(inst), Component.literal("The Wizard King's awakening: the crown's own power is yours.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         }
         var c = p.position().add(0, 1, 0);
         VfxSpawn.send(p.serverLevel(), VfxShape.MAGIC_CIRCLE_EXPLOSION, c, c.add(0, 1, 0), 0xFFFFD86B, 40, 2.2f);

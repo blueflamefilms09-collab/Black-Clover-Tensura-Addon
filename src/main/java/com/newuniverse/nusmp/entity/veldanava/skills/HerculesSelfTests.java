@@ -144,7 +144,7 @@ public final class HerculesSelfTests {
             if (i == null || !(i.getSkill() instanceof HerculesSkill sk)) return Result.fail("the instance is not a Hercules skill");
             if (!JudgmentConfig.masterToggle()) return Result.ok("the master toggle is off in this config; nothing to check");
             if (!sk.canBeToggled(i, p)) return Result.fail("Hercules cannot be toggled with the master toggle on");
-            if (sk.getModes(i) != 6) return Result.fail("the wheel has " + sk.getModes(i) + " modes, not 6");
+            if (sk.getModes(i) < 6) return Result.fail("the wheel has only " + sk.getModes(i) + " modes");      // six actives, then the abilities added later
             if (!"earth_shattering_tremor".equals(sk.getModeId(i, 0)) || !"world_breaking_strike".equals(sk.getModeId(i, 5))) return Result.fail("the wheel does not start at the Tremor and end at the Strike");
 
             i.setToggled(true);

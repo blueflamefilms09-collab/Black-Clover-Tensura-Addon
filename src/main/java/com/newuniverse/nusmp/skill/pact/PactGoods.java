@@ -200,7 +200,7 @@ public final class PactGoods {
         if (g.how() == PactRules.How.LEND) {
             if (giverOrNull != null) {
                 Skills gs = SkillAPI.getSkillsFrom(giverOrNull);
-                if (gs.getSkill(sk.getRegistryName()).isEmpty()) gs.learnSkill(restore(sk, snap), SkillMsgs.back(sk.getName()));
+                if (gs.getSkill(sk.getRegistryName()).isEmpty()) gs.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(restore(sk, snap)), SkillMsgs.back(sk.getName()));
             } else if (giverPending != null) giverPending.pending.add(PactMail.skill(sk.getRegistryName().toString(), snap));
         }
     }

@@ -64,13 +64,16 @@ public final class LockdownRegistry {
         gameBus.addListener((ServerTickEvent.Post e) -> {
             LockdownDirector.onServerTick(e.getServer());
             DynamicAmbushDirector.onServerTick(e.getServer());
+            GuaranteedSquads.onServerTick(e.getServer());                                   // 7.34.0
         });
+        gameBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, GuaranteedSquads::onDeath);
         gameBus.addListener((AddReloadListenerEvent e) -> e.addListener(new LockdownRooms.Reload()));
         gameBus.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> DynamicAmbushDirector.forget(e.getEntity().getUUID()));
         gameBus.addListener((PlayerEvent.PlayerChangedDimensionEvent e) -> DynamicAmbushDirector.forget(e.getEntity().getUUID()));
         gameBus.addListener((ServerStoppedEvent e) -> {
             LockdownDirector.reset();
             DynamicAmbushDirector.reset();
+            GuaranteedSquads.reset();
         });
     }
 

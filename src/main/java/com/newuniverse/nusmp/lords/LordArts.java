@@ -16,7 +16,7 @@ import java.util.List;
  * Why: what each Lord weapon DOES, on the server only: the two new forms' arts (the right click of form 1 and form 2; form 0's right click is the old technique of {@code sinweapons}) and the four Lord's decrees.
  * Every art is bounded by construction: ONE box query ({@code relics.Fx.foesAround}, at most 24, hostile and PvP-legal only), a cut to {@link LordRules#MAX_ART_TARGETS} (the decrees {@link LordRules#MAX_TARGETS}),
  * one effect packet plus at most {@link LordFx#MAX_HIT_FLASHES} hit flashes, damage only through the balance law. Nothing is scheduled and nothing is kept: the cooldown is the caller's. Each method returns what it
- * did so the caller can charge the burden; {@link Result#fired} false means nobody was there and nothing is charged (a slam at nothing is free).
+ * did so the caller can charge the burden; {@link Result#fired} false means nobody was there and nothing is charged (the arts round the wielder; a slam or a shot down a lane is spent, hit or miss).
  */
 final class LordArts {
     private LordArts() {}

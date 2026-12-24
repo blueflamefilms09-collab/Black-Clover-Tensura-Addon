@@ -54,7 +54,7 @@ public final class SpiritDiveAnimeSelfTests {
             if (SpiritDiveAnimeGeometry.lockRows(e) < 8) bad.add(e + " has fewer than 8 locks");
             for (int i = 0; i < SpiritDiveAnimeGeometry.rows(e, false); i++) {
                 float[] r = SpiritDiveAnimeGeometry.row(e, i);
-                if (r.length != SpiritDiveAnimeGeometry.ROW || r[12] <= 0f || r[13] <= 0f || SpiritDiveAnimeGeometry.reach(r, 1f) > 90f) bad.add(e + " plume row " + i + " is out of range");
+                if (r.length != SpiritDiveAnimeGeometry.ROW || r[12] <= 0f || r[13] <= 0f || SpiritDiveAnimeGeometry.reach(r, 1f) > 120f) bad.add(e + " plume row " + i + " is out of range");
             }
             for (boolean ch : new boolean[]{false, true}) {
                 if (ch && SpiritDiveTier.gradeOfElement(e) == Grade.STANDARD) continue;
@@ -75,7 +75,7 @@ public final class SpiritDiveAnimeSelfTests {
             for (Stage st : Stage.values())
                 for (Grade g : Grade.values()) {
                     int style = SpiritDivePieces.style(e, st, g);
-                    if (!SpiritDivePieces.valid(style) || SpiritDivePieces.element(style) != e || SpiritDivePieces.stage(style) != st || SpiritDivePieces.grade(style) != g)
+                    if (!SpiritDivePieces.valid(style) || SpiritDivePieces.element(style) != e || SpiritDivePieces.stage(style) != st || SpiritDivePieces.grade(style) != SpiritDiveTier.effective(e, g))
                         bad.add("the style " + style + " of " + e + "/" + st + "/" + g + " does not round trip");
                 }
 

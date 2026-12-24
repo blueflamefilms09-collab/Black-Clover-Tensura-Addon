@@ -62,9 +62,9 @@ public final class ForgeHammer {
     static void grant(ServerPlayer p) {
         Skills sk = SkillAPI.getSkillsFrom(p);
         if (sk.getSkill(NUSkills.FORGE_LORD.getId()).isEmpty())
-            sk.learnSkill(NUSkills.FORGE_LORD.get().createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.forge.granted", "The hammer's will is yours: Lord of the Forge.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            sk.learnSkill(FreeLearn.of(NUSkills.FORGE_LORD.get()), Component.translatableWithFallback("anime_multiverse.forge.granted", "The hammer's will is yours: Lord of the Forge.").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
         if (sk.getSkill(NUSkills.FORGE_ANVIL.getId()).isEmpty())
-            sk.learnSkill(NUSkills.FORGE_ANVIL.get().createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.forge.anvil", "Forge Anvil takes your second Ultimate slot.").withStyle(ChatFormatting.GRAY));
+            sk.learnSkill(FreeLearn.of(NUSkills.FORGE_ANVIL.get()), Component.translatableWithFallback("anime_multiverse.forge.anvil", "Forge Anvil takes your second Ultimate slot.").withStyle(ChatFormatting.GRAY));
     }
 
     /** /multiverse forge rebind <player>: the hammer in that player's main hand is bound to them and the skills granted. Operator only. */

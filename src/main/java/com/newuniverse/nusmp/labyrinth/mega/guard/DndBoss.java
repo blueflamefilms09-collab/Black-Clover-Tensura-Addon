@@ -95,6 +95,15 @@ final class DndBoss {
 
     UUID executionTarget() { return execTarget; }
 
+    /** The eaten part of the blow {@link #incoming} just split, handed out once: the shield goes up after that blow, or the blow itself would use it up. */
+    float takeEaten() {
+        float e = eaten;
+        eaten = 0f;
+        return e;
+    }
+
+    private float eaten;
+
     private static boolean on() { return GuardConfig.get(GuardConfig.DND); }
 
     // ================================================================ the tick
@@ -171,6 +180,7 @@ final class DndBoss {
     // ================================================================ taking a blow
     /** Before the damage budget: a magical blow is part eaten (and becomes a shield); a hit during the Word of Ending counts towards breaking it. Returns the damage to apply. */
     float incoming(LabyrinthGuardianEntity g, DamageSource source, float amount) {
+        eaten = 0f;
         if (!on()) return amount;
         if (execTarget != null) execDamage += amount;
         if (profile.reflective() && source.is(DamageTypeTags.WITCH_RESISTANT_TO) && source.getEntity() instanceof Player thrower && thrower.isAlive()) {
@@ -181,7 +191,7 @@ final class DndBoss {
             boolean magical = source.is(DamageTypeTags.WITCH_RESISTANT_TO);
             float[] split = DndRules.absorb(amount, magical);
             if (split[1] > 0f) {
-                g.addShield(split[1]);
+                eaten = split[1];
                 return split[0];
             }
         }

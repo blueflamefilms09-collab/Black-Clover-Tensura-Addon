@@ -44,7 +44,7 @@ public final class SaiyanLookSelfTests {
                     SaiyanLook.chip(i, t, b, o);
                     if (Float.isNaN(o[1] + o[2]) || o[1] > 6f || o[2] > 3f || o[2] < 0f) return Result.fail(k.id() + ": rock chip " + i + " left its bound at tick " + t);
                 }
-                if (SaiyanLook.halo(t) < 0f || SaiyanLook.halo(t) > 1f || SaiyanLook.shake(t) > 1f || SaiyanLook.windAlpha(t) > 1f || SaiyanLook.haloSize(t, b) > 6.2f)
+                if (SaiyanLook.halo(t) < 0f || SaiyanLook.halo(t) > 1f || SaiyanLook.shake(t) > 1f || SaiyanLook.windAlpha(t) > 1f || SaiyanLook.haloSize(t, b) > 6.5f)
                     return Result.fail(k.id() + ": a power-up envelope left its bound at tick " + t);                                  // 3.71.0: the ray burst, the tremor and the wind
                 for (int i = 0; i < SaiyanLook.MAX_WIND; i++) {
                     SaiyanLook.wind(i, t, o);

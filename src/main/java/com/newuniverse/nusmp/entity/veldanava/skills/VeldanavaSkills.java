@@ -36,13 +36,16 @@ public final class VeldanavaSkills {
     public static boolean received(Player p) { return !chosen(p).isEmpty(); }
 
     /** Gives the skill, once. False when the card is not claimable, the player already took theirs, or the skill is missing. Server side. */
-    public static boolean grant(ServerPlayer p, String id) {
+    public static boolean grant(ServerPlayer p, String id) { return grant(p, id, true); }
+
+    /** {@code free} = false (the card a player earned): Tensura takes its usual price, 1,000 of the maximum magicules. */
+    static boolean grant(ServerPlayer p, String id, boolean free) {
         if (!JudgmentRules.claimable(id) || received(p)) return false;
         DeferredHolder<ManasSkill, ? extends ManasSkill> h = holder(id);
         if (h == null) return false;
         var skills = SkillAPI.getSkillsFrom(p);
         if (skills.getSkill(h.getId()).isEmpty()) {
-            boolean ok = skills.learnSkill(h.get().createDefaultInstance(), Component.literal("You are granted " + JudgmentRules.card(id).title() + ".").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
+            boolean ok = skills.learnSkill(free ? com.newuniverse.nusmp.skill.FreeLearn.of(h.get()) : h.get().createDefaultInstance(), Component.literal("You are granted " + JudgmentRules.card(id).title() + ".").withStyle(ChatFormatting.GOLD, ChatFormatting.BOLD));
             if (!ok) return false;
         }
         p.getPersistentData().putString(TAG_CHOICE, id);

@@ -40,7 +40,7 @@ public final class AvatarPathNet {
     }
 
     /** How to draw one avatar, or a player inside one: its race family ("" = your own skin), colour choices and race id ("" = draw it as it is again). */
-    public record Look(int entity, String family, int hair, int eyes, String race) implements CustomPacketPayload {
+    public record Look(int entity, String family, int hair, int eyes, String race, AvatarLooks.Style style) implements CustomPacketPayload {
         public static final Type<Look> TYPE = new Type<>(id("avatar_look"));
         public static final StreamCodec<FriendlyByteBuf, Look> STREAM_CODEC = StreamCodec.of((buf, p) -> {
             buf.writeVarInt(p.entity());
@@ -48,7 +48,8 @@ public final class AvatarPathNet {
             buf.writeVarInt(p.hair());
             buf.writeVarInt(p.eyes());
             buf.writeUtf(p.race(), 128);
-        }, buf -> new Look(buf.readVarInt(), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readUtf(128)));
+            buf.writeVarIntArray(p.style().ints());
+        }, buf -> new Look(buf.readVarInt(), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readUtf(128), AvatarLooks.Style.of(buf.readVarIntArray(8))));
 
         @Override public Type<Look> type() { return TYPE; }
     }
@@ -73,7 +74,7 @@ public final class AvatarPathNet {
     }
 
     /** The creation screen's choices. */
-    public record Create(String family, String name, int hair, int eyes, int size, int build, int weapon, String essence, java.util.List<String> skills) implements CustomPacketPayload {
+    public record Create(String family, String name, int hair, int eyes, int size, int build, int weapon, String essence, java.util.List<String> skills, AvatarLooks.Style style) implements CustomPacketPayload {
         public static final Type<Create> TYPE = new Type<>(id("avatar_create"));
         public static final StreamCodec<FriendlyByteBuf, Create> STREAM_CODEC = StreamCodec.of((buf, p) -> {
             buf.writeUtf(p.family(), 128);          // a family, or another mod's race id
@@ -85,8 +86,9 @@ public final class AvatarPathNet {
             buf.writeVarInt(p.weapon());
             buf.writeUtf(p.essence(), 16);
             buf.writeCollection(p.skills(), (b, s) -> b.writeUtf(s, 128));
+            buf.writeVarIntArray(p.style().ints());
         }, buf -> new Create(buf.readUtf(128), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readUtf(16),
-                buf.readCollection(net.minecraft.network.FriendlyByteBuf.limitValue(java.util.ArrayList::new, 64), b -> b.readUtf(128))));
+                buf.readCollection(net.minecraft.network.FriendlyByteBuf.limitValue(java.util.ArrayList::new, 64), b -> b.readUtf(128)), AvatarLooks.Style.of(buf.readVarIntArray(8))));
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 

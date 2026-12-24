@@ -19,7 +19,7 @@ public final class NUGameRules {
     private NUGameRules() {}
 
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
-            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, BLACK_CAT_FAST_EVOLVE;
+            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
@@ -49,6 +49,8 @@ public final class NUGameRules {
         SPELL_COOLDOWN_PERCENT = GameRules.register("nusmpSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
         NEW_ORDER = GameRules.register("nusmpNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
         THREAT_MATCH = GameRules.register("nusmpThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
+        EARNED_STAIRS = GameRules.register("nusmpEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)
+        DUNGEON_NO_FLIGHT = GameRules.register("nusmpDungeonNoFlight", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = players may fly in the Mega-Dungeon (the server setting noSkipping.noFlight must be on too)
         BLACK_CAT_FAST_EVOLVE = GameRules.register("nusmpBlackCatFastEvolve", c, GameRules.BooleanValue.create(false));   // true = every Black Cat evolution need is a tenth (testing)
     }
 
@@ -85,6 +87,8 @@ public final class NUGameRules {
     public static boolean dragonBalls(Level l) { return rule(l, DRAGON_BALLS, true); }
     public static boolean newOrder(Level l) { return rule(l, NEW_ORDER, true); }
     public static boolean threatMatch(Level l) { return rule(l, THREAT_MATCH, true); }
+    public static boolean earnedStairs(Level l) { return rule(l, EARNED_STAIRS, true); }
+    public static boolean dungeonNoFlight(Level l) { return rule(l, DUNGEON_NO_FLIGHT, true); }
     public static boolean dragonBallRankWish(Level l) { return rule(l, DRAGON_BALL_RANK_WISH, true); }
     public static boolean antiMagicEventOnly(Level l) { return NUConfig.ANTI_MAGIC_EVENT_ONLY.get() && rule(l, ANTI_MAGIC_EVENT_ONLY, true); }
 

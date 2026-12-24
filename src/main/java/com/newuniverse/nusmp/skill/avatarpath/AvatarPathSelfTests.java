@@ -200,10 +200,10 @@ final class AvatarPathSelfTests {
             var one = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000);
             var two = AvatarPathService.make(p, held, p.position().add(-2, 0, 0), 1000);
             var three = AvatarPathService.make(p, held, p.position().add(0, 0, 2), 1000);
-            AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, 0, "", java.util.List.of("tensura:not_owned")), true);
+            AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, 0, "", java.util.List.of("tensura:not_owned"), AvatarLooks.Style.of(3, 7, 4, 1, 0)), true);
             if (!"Chosen Name".equals(three.name) || three.size != 92 || three.build != 100 || !three.skills.isEmpty()) return Result.fail("creation choices not checked");
             String given = two.name;
-            AvatarActions.choices(p, two, new AvatarPathNet.Create("HUMAN", "  ", 0, 0, 100, 100, 0, "", java.util.List.of()), true);
+            AvatarActions.choices(p, two, new AvatarPathNet.Create("HUMAN", "  ", 0, 0, 100, 100, 0, "", java.util.List.of(), AvatarLooks.Style.NONE), true);
             if (!given.equals(two.name)) return Result.fail("a blank name must keep the given one");
             if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
 
@@ -429,9 +429,14 @@ final class AvatarPathSelfTests {
         AvatarPathService.dress(c, i);
         if (Math.abs(c.getHeight() - 1.15f) > 0.001) return Result.fail("height " + c.getHeight());
         if (!"ELF".equals(AvatarPathService.look(c, i).family())) return Result.fail("an elf is not painted");
+        i.style = AvatarLooks.Style.of(-1, 999, 4, 2, 1);          // out of range on purpose
+        var sent = AvatarPathService.look(c, i);
+        var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+        AvatarPathNet.Look.STREAM_CODEC.encode(buf, sent);
+        if (!sent.equals(AvatarPathNet.Look.STREAM_CODEC.decode(buf))) return Result.fail("the style does not survive the look packet");
         i.family = "NONE";
         if (!AvatarPathService.look(c, i).family().isEmpty()) return Result.fail("a race with no painted body must keep your skin");
-        return Result.ok("height set, painted races only");
+        return Result.ok("height set, style sent, painted races only");
     }
 
     private static Result order(MinecraftServer s) {

@@ -113,7 +113,7 @@ public final class SpawnFilterSelfTests {
         if (dry.allows("aquatic")) return fail("drowned things are native to the Necropolis");
         if (!dry.allows("undead")) return fail("the undead are not native to the Necropolis");
         if (!wet.allows("aquatic")) return fail("drowned things are not native to the Sunken Temple");
-        if (!SpawnFilterEvents.paletteFor("no_such_theme").open()) return fail("an unknown theme filters something");
+        for (String any : FactionRegistry.graph().ids()) if (!SpawnFilterEvents.paletteFor("no_such_theme").allows(any)) return fail("an unknown theme filters " + any);
         String guardian = FactionRegistry.factionOf(EntityType.GUARDIAN);
         if (!"aquatic".equals(guardian)) return fail("a guardian is not aquatic in the live tags (" + guardian + "), the live check below would be meaningless");
         String detail = "necropolis keeps out the aquatic and keeps the undead, sunken_temple takes the aquatic, an unknown theme is open";

@@ -322,12 +322,12 @@ public final class CompanionSelfTests {
             if (!p.getUUID().equals(c.bondOwner())) return Result.fail("she did not agree to walk with a friend");
             p.setHealth(3f);
             c.tickCount = 7;
-            Bond.tick(c);
+            Bond.useFor(c, c, level, p);
             if (p.getHealth() <= 3f || c.bond().pouch.get(1).getCount() != 1) return Result.fail("she did not use the beef on a low player: health " + p.getHealth());
             float after = p.getHealth();
             p.setHealth(3f);
             c.tickCount = 27;
-            Bond.tick(c);
+            Bond.useFor(c, c, level, p);
             if (p.getHealth() != 3f) return Result.fail("she used the pouch twice within 30 seconds (health " + p.getHealth() + ", was " + after + ")");
             c.talkChoose(p, "t:wait");
 
@@ -438,7 +438,7 @@ public final class CompanionSelfTests {
             // and through a real dimension change
             ServerLevel nether = server.getLevel(Level.NETHER);
             if (nether != null) {
-                nether.getChunk(p.blockPosition().getX() >> 4, p.blockPosition().getZ() >> 4);              // the chunk the player would stand in, loaded by the test
+                SelfTests.ready(nether, p.getX(), p.getZ());                                                // the ground the player would stand on, loaded by the test
                 for (Entity e : new Entity[]{a, b, c}) if (e.isAlive() && !e.isRemoved()) e.teleportTo(at.x + 3, at.y, at.z);
                 int n = CompanionTravel.collect(p);
                 CompanionTravel.markArrived(p);

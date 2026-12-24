@@ -83,7 +83,7 @@ public final class SkillAdmin {
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (sk == null || skills == null) return say(c, "Unknown skill: " + typed, false);
         if (skills.getSkill(sk.getRegistryName()).isPresent()) return say(c, p.getName().getString() + " already has " + sk.getRegistryName(), false);
-        skills.learnSkill(sk.createDefaultInstance(), Component.literal("Granted by an admin test"));
+        skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk), Component.literal("Granted by an admin test"));
         return say(c, "Granted " + sk.getRegistryName() + " to " + p.getName().getString(), true);
     }
 
@@ -96,7 +96,7 @@ public final class SkillAdmin {
             if (!SkillAdminRules.matches(id, filter)) continue;
             ManasSkill sk = skill(id);
             if (sk == null || skills.getSkill(sk.getRegistryName()).isPresent()) continue;
-            skills.learnSkill(sk.createDefaultInstance(), Component.literal("Granted by an admin test")); n++;
+            skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk), Component.literal("Granted by an admin test")); n++;
         }
         return say(c, "Granted " + n + " skills (cap " + SkillAdminRules.MAX_GRANT_ALL + ").", true);
     }

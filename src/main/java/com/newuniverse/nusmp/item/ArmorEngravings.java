@@ -52,7 +52,19 @@ public final class ArmorEngravings {
             Map.entry("bastion_plate", List.of(e("sturdy", 3), e("severance_protection", 1), e("magic_protection", 1))),              // the last bulwark
             Map.entry("crimson_king", List.of(e("sturdy", 2), e("vigor", 1), e("magic_protection", 1))),                              // a crimson king's regalia
             Map.entry("imperial_veil", List.of(e("magic_protection", 2), e("holy_coat", 1), e("vitality", 1))),                       // the veil-dancer empress
-            Map.entry("fenrir_bindings", List.of(e("swift", 1), e("vigor", 1))));                                                     // the broken bonds of the wolf   // bound to a devil: it drinks what it is struck with
+            Map.entry("fenrir_bindings", List.of(e("swift", 1), e("vigor", 1))),                                                     // the broken bonds of the wolf   // bound to a devil: it drinks what it is struck with
+            Map.entry("dawnward", List.of(e("holy_coat", 2), e("sturdy", 2), e("vitality", 1))),      // a paladin of the dawn
+            Map.entry("nightfang", List.of(e("swift", 2), e("vigor", 1))),      // a blade in the dark
+            Map.entry("bloodtusk", List.of(e("vigor", 2), e("sturdy", 1), e("vitality", 1))),      // it only gets angrier
+            Map.entry("tidewarden", List.of(e("magic_capacity", 2), e("elemental_resistance", 1), e("breathing_support", 1))),      // a mage of the tides
+            Map.entry("oni_guard", List.of(e("sturdy", 2), e("severance_protection", 1), e("vigor", 1))),      // lacquered plates against blades
+            Map.entry("heartwood", List.of(e("restoration", 2), e("vitality", 1), e("elemental_resistance", 1))),      // it is still growing
+            Map.entry("skyfletch", List.of(e("swift", 1), e("breathing_support", 1), e("vigor", 1))),      // light as its feathers
+            Map.entry("wildstalker", List.of(e("swift", 2), e("vigor", 1))),      // days on a trail
+            Map.entry("ironbreaker", List.of(e("sturdy", 3), e("energy_protection", 1), e("vitality", 1))),      // a wall that walks
+            Map.entry("voidrune", List.of(e("magic_capacity", 2), e("magic_protection", 1), e("magicule_absorption", 1))),      // it drinks spells
+            Map.entry("lotus_shade", List.of(e("swift", 2), e("spiritual_protection", 1))),      // a shadow is hard to hold
+            Map.entry("coinveil", List.of(e("swift", 1), e("vigor", 1), e("energy_protection", 1))));      // ready to run
 
     /**
      * The armour relics (head, chest and feet defs of the relic catalog) by item id: the relic defs of waves 3, 6, 7, 14 and 15 name no engravings of their own, so this table gives

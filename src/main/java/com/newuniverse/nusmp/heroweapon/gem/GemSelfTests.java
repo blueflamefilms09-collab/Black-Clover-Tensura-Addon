@@ -80,6 +80,7 @@ final class GemSelfTests {
         // the recipes, as the real recipe manager loaded them
         int recipes = 0;
         for (String id : GemCatalog.allItemIds()) {
+            if (id.equals(GemCatalog.HOLY_ID)) continue;                            // 4.37.2: found in dungeons only, its recipe is switched off
             ResourceLocation rl = ResourceLocation.fromNamespaceAndPath("anime_multiverse", id);
             Optional<RecipeHolder<?>> holder = server.getRecipeManager().byKey(rl);
             if (holder.isEmpty()) {

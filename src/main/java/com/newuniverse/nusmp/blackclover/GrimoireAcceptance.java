@@ -157,7 +157,7 @@ public final class GrimoireAcceptance {
         tag.putString("Magic", magic.name());
         if (devil != null) tag.putString("Devil", devil.name());
         if (!skills.learnSkill(inst, Component.literal("A grimoire has chosen you.").withStyle(ChatFormatting.GOLD))) {
-            for (var old : before) skills.learnSkill(old, Component.literal("Your grimoire returns to you.").withStyle(ChatFormatting.GOLD));
+            for (var old : before) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(old), Component.literal("Your grimoire returns to you.").withStyle(ChatFormatting.GOLD));
             player.sendSystemMessage(Component.literal(magic.displayName + " cannot be bound: a server rule on unique skills says another player already holds it. Your grimoire is unchanged; choose another magic.").withStyle(ChatFormatting.RED));
             return false;
         }

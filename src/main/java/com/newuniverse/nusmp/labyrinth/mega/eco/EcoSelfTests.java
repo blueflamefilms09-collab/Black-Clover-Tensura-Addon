@@ -316,7 +316,7 @@ public final class EcoSelfTests {
             mostMeat = Math.max(mostMeat, meat);
         }
         if (cap > 0 && meatKills == 0) return fail("no cut in " + kills + " kills of a zombie (undead chance " + undead.meatChance() + "): check the log for a faction drops warning");
-        if (stoneKills == 0 && EcoConfig.get(EcoConfig.STONE_THREAT_BONUS) > 0.0) return fail("no bonus stone in " + kills + " kills at threat " + threat + " (chance " + FactionLoot.stoneBonusChance(threat, EcoConfig.get(EcoConfig.STONE_THREAT_BONUS)) + ")");
+        if (stoneKills == 0 && !com.newuniverse.nusmp.elite.hub.Currency.stonesSuppressed() && EcoConfig.get(EcoConfig.STONE_THREAT_BONUS) > 0.0) return fail("no bonus stone in " + kills + " kills at threat " + threat + " (chance " + FactionLoot.stoneBonusChance(threat, EcoConfig.get(EcoConfig.STONE_THREAT_BONUS)) + ")");
         DamageSource noPlayer = level.damageSources().generic();
         for (int i = 0; i < 300; i++) {
             List<ItemEntity> out = new ArrayList<>();

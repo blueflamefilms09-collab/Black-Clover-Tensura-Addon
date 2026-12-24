@@ -1,0 +1,166 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.hair2_undercut",
+    "texture_width": 64,
+    "texture_height": 64,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "x_head",
+     "pivot": [
+      0,
+      24,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.3,
+        32,
+        -5
+       ],
+       "size": [
+        8,
+        2,
+        4
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 0.1,
+       "rotation": [
+        -14,
+        0,
+        3
+       ],
+       "pivot": [
+        -0.2999999999999998,
+        32,
+        -3.0
+       ]
+      },
+      {
+       "origin": [
+        -4.2,
+        32.8,
+        -2.6
+       ],
+       "size": [
+        8,
+        2,
+        4
+       ],
+       "uv": [
+        24,
+        0
+       ],
+       "inflate": 0.1,
+       "rotation": [
+        -6,
+        0,
+        3
+       ],
+       "pivot": [
+        -0.20000000000000018,
+        32.8,
+        -0.6000000000000001
+       ]
+      },
+      {
+       "origin": [
+        -4,
+        32.4,
+        0.8
+       ],
+       "size": [
+        8,
+        2,
+        4
+       ],
+       "uv": [
+        0,
+        6
+       ],
+       "inflate": 0.1,
+       "rotation": [
+        12,
+        0,
+        2
+       ],
+       "pivot": [
+        0.0,
+        32.4,
+        2.8
+       ]
+      },
+      {
+       "origin": [
+        -5,
+        30,
+        -4.8
+       ],
+       "size": [
+        2,
+        3,
+        6
+       ],
+       "uv": [
+        24,
+        6
+       ],
+       "inflate": 0.1,
+       "rotation": [
+        0,
+        0,
+        14
+       ],
+       "pivot": [
+        -4.0,
+        30,
+        -1.7999999999999998
+       ]
+      },
+      {
+       "origin": [
+        -4.8,
+        28.4,
+        -5.4
+       ],
+       "size": [
+        2,
+        4,
+        1
+       ],
+       "uv": [
+        40,
+        6
+       ],
+       "inflate": 0.1,
+       "rotation": [
+        0,
+        0,
+        8
+       ],
+       "pivot": [
+        -3.8,
+        28.4,
+        -4.9
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

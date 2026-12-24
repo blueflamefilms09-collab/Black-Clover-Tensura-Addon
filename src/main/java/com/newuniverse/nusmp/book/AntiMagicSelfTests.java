@@ -34,12 +34,12 @@ public final class AntiMagicSelfTests {
 
     private static Result aura(MinecraftServer server) {
         List<String> bad = new ArrayList<>();
-        AntiMagicBook book = new AntiMagicBook();
+        GrimoireBook book = com.newuniverse.nusmp.skill.NUSkills.BOOK_ANTI_MAGIC.get();
 
-        // ---- the price table covers every page of the book and nothing else
+        // ---- every page of the price table is in the book and costs no magicules
         for (int k = 0; k < book.familyCount(); k++) {
             String id = book.page(k).id();
-            if (!AntiMagicCosts.PAGES.containsKey(id)) bad.add("page " + id + " has no Aura price");
+            if (!AntiMagicCosts.PAGES.containsKey(id)) continue;                 // the pages of 5.x and the Ultimate have the ordinary price rules
             if (book.page(k).costPercent() > 0 || book.page(k).costFloor() > 0) bad.add("page " + id + " still has a magicule price");
         }
         for (String id : AntiMagicCosts.PAGES.keySet()) {

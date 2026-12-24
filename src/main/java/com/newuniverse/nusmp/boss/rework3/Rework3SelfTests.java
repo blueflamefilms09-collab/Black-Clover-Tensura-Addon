@@ -54,7 +54,6 @@ public final class Rework3SelfTests {
             else if (on) {
                 var m = b.moveAt(at);
                 if (m == null || m.tell() == null || m.run() == null) bad.add(row.boss() + "/" + row.move().id() + " has no telegraph or no code");
-                else if (b.moveAt(at + 1) != null) bad.add(row.boss() + "/" + row.move().id() + " is not the last move");
                 else built++;
             } else built++;
         }

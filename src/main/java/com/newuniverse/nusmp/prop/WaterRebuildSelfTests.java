@@ -47,7 +47,7 @@ public final class WaterRebuildSelfTests {
         List<String> ids = new ArrayList<>();
         for (BookPage p : pages) ids.add(p.id());
         int family = legacy.size() + added.size();
-        if (book.familyCount() != family) return Result.fail(magic + ": " + book.familyCount() + " family pages, expected " + family);
+        if (book.familyCount() < family) return Result.fail(magic + ": " + book.familyCount() + " family pages, expected at least " + family);      // later releases append more
         if (family > 24) return Result.fail(magic + ": more than 24 family pages");
         for (int i = 0; i < legacy.size(); i++) if (!legacy.get(i).equals(ids.get(i))) return Result.fail(magic + ": legacy page " + i + " is '" + ids.get(i) + "', expected '" + legacy.get(i) + "'");
         for (int i = 0; i < added.size(); i++) if (!added.get(i).equals(ids.get(legacy.size() + i))) return Result.fail(magic + ": new page " + i + " is not '" + added.get(i) + "'");

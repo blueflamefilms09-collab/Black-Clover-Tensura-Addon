@@ -73,7 +73,7 @@ public final class DevilSkillGrant {
     private static DualRules.Verdict one(Skills skills, ResourceLocation id, ManasSkill skill, boolean should, String gKey, String gText, String rKey, String rText) {
         DualRules.Verdict v = DualRules.verdict(should, skills.getSkill(id).isPresent());
         if (v == DualRules.Verdict.GRANT) {
-            skills.learnSkill(skill.createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.devil.dual." + gKey, gText).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(skill), Component.translatableWithFallback("anime_multiverse.devil.dual." + gKey, gText).withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
         } else if (v == DualRules.Verdict.REVOKE) {
             skills.forgetSkill(id, Component.translatableWithFallback("anime_multiverse.devil.dual." + rKey, rText).withStyle(ChatFormatting.GRAY));
         }

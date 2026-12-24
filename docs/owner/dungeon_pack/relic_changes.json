@@ -1,0 +1,29 @@
+{
+  "_note": "PROPOSALS ONLY. No relic is removed. Old numbers were read from the 7.22.0 code (file named per row). Every change goes behind one SERVER setting `relicRebalance2` (false = old numbers). EP = Tensura max magicules and max aura.",
+  "grade_ep_lift": {
+    "file": "relics/Grade.java (epBonus) + the summing cap of +25%",
+    "old": {"NORMAL": 0.0, "SPECIAL": 0.0, "RARE": 0.005, "UNIQUE": 0.01, "LEGEND": 0.025, "GOD": 0.06, "GENESIS": 0.12, "cap": 0.25},
+    "new": {"NORMAL": 0.0, "SPECIAL": 0.0, "RARE": 0.0, "UNIQUE": 0.0, "LEGEND": 0.0, "GOD": 0.0, "GENESIS": 0.0, "cap": 0.0},
+    "why": "The owner: everyone only wants relics for the EP. With the lift gone, relics are chosen for what they DO. Grade still decides looks, loot weight and Djinn-vessel rights."
+  },
+  "relics": [
+    {"id": "brooch_of_poeur", "name": "Brooch of Po'eur", "grade": "LEGEND", "file": "relics/wave/Wave16.java:52",
+     "old": "+8% max magicules (multiplied total)", "new": "+15% magicule regeneration (tensura:magicule_regeneration_multiplier)", "why": "EP boost out, a mage's comfort in."},
+    {"id": "old_masters_spellbook", "name": "Old Master's Spellbook", "grade": "UNIQUE", "file": "relics/wave/Wave18.java:81",
+     "old": "+8% max magicules (multiplied total)", "new": "-6% magic cost (tensura:magic_cost_multiplier)", "why": "EP boost out."},
+    {"id": "scepter_of_the_double_moon", "name": "Scepter of the Double Moon", "grade": "LEGEND", "file": "relics/wave/Wave22.java:58",
+     "old": "+8% max magicules (multiplied base)", "new": "+8% chant speed (tensura:chant_speed)", "why": "EP boost out."},
+    {"id": "the_bifrost", "name": "The Bifrost", "grade": "LEGEND", "file": "relics/wave/Wave22.java:124",
+     "old": "+10% max magicules (multiplied base)", "new": "+10% chant speed", "why": "EP boost out."},
+    {"id": "neket_robe", "name": "Neket's Practical Mage Robe", "grade": "RARE", "file": "relics/wave/Wave6.java:94",
+     "old": "+5% max magicules (multiplied total)", "new": "+8% magicule regeneration", "why": "EP boost out."},
+    {"id": "power_stone", "name": "The Power Stone", "grade": "GOD", "file": "relics/wave/Wave30.java:99, Wave30Stones.java:426",
+     "old": "+50% max magicules and +50% max aura (multiplied total), double regeneration", "new": "+0% pools; regeneration x1.5; its Gauntlet act unchanged", "why": "The single biggest EP boost in the relic system."},
+    {"id": "infinity_gauntlet_snap", "name": "The Infinity Gauntlet: The Snap", "grade": "GENESIS", "file": "relics/wave/Wave30Stones.java:381, Wave30Tune.java:127",
+     "old": "every hostile mob within 48 blocks loses 50% of current health, a boss 10% of max; once a game day", "new": "within 24 blocks; 25% of current health; a boss 5% of max; once a game day; never inside an escape room or a hidden world", "why": "Clears whole dungeon floors and boss adds in one press."},
+    {"id": "hand_of_vecna", "name": "Hand of Vecna", "grade": "GOD", "file": "relics/wave/Wave30Tune.java:71",
+     "old": "+7 attack, +3 armour, +2 toughness", "new": "+4 attack, +3 armour, +2 toughness", "why": "+7 flat attack on top of its acts is the highest flat melee bonus found."}
+  ],
+  "djinn_note": "The Djinn Maso phase also raises max magicules and aura by 25% (relics/djinn/DjinnEngine.java:656, DjinnPhaseRules.MASO_EP). That is a Djinn power, not a relic: rule 17 protects Djinn, so it is NOT changed here. Owner to decide.",
+  "not_done": "No full audit of every relic (there are hundreds across ~100 wave files). This list covers every relic with a direct max-magicule/max-aura modifier found by a code search, plus the two strongest God/Genesis effects seen. A full pass is a separate task."
+}

@@ -41,6 +41,7 @@ public final class Pages15SelfTests {
     }
 
     private static GrimoireBook book(String path) {
+        if (path.equals(NUSkills.BOOK_FORBIDDEN.getId().getPath())) return NUSkills.BOOK_FORBIDDEN.get();      // nobody rolls it, so it is not in the list
         for (var h : NUSkills.BOOKS) if (h.getId().getPath().equals(path)) return h.get();
         return null;
     }
@@ -74,7 +75,8 @@ public final class Pages15SelfTests {
             GrimoireBook b = book(path);
             if (b == null) return Result.fail(path + " is in the plan but is not a registered book");
             List<String> ids = Pages15.addedTo(path);
-            int n = ids.size(), first = b.familyCount() - n - com.newuniverse.nusmp.ultimate.UltimatePages.extraCount(path);      // Ultimate Magic appends ONE more page after these
+            int n = ids.size(), first = n > 0 ? 0 : b.familyCount() - com.newuniverse.nusmp.ultimate.UltimatePages.extraCount(path);                              // later releases (and Ultimate Magic) append more pages after these
+            while (n > 0 && first < b.familyCount() && !b.page(first).id().equals(ids.get(0))) first++;
             if (first < 1) return Result.fail(path + ": " + n + " added pages but only " + b.familyCount() + " family pages");
             for (int m = 0; m < first; m++) older.add(b.page(m).id());
             base.put(path, first);
@@ -89,10 +91,10 @@ public final class Pages15SelfTests {
             books[batch]++;
             for (int k = 0; k < n; k++) {
                 BookPage pg = b.page(first + k);
-                if (pg == null || !pg.id().equals(ids.get(k))) return Result.fail(path + ": " + ids.get(k) + " is not appended last, in order");
+                if (pg == null || !pg.id().equals(ids.get(k))) return Result.fail(path + ": " + ids.get(k) + " is not appended in order");
                 if (pg.cast() == null) return Result.fail(path + ": " + pg.id() + " has no handler");
                 if (!lang.contains(Pages15Rules.langKey(path, pg.id()))) return Result.fail(path + ": no lang text " + Pages15Rules.langKey(path, pg.id()) + " (merge tools/lang/pages15_batch" + batch + ".json)");
-                if (CharacterSets.hidden(basic, first + k)) return Result.fail(path + ": " + pg.id() + " is hidden in the basic grimoire");
+                if (CharacterSets.registry().exclusiveOwner(path, pg.id()) == null && CharacterSets.hidden(basic, first + k)) return Result.fail(path + ": " + pg.id() + " is hidden in the basic grimoire");
                 specs.add(new Pages15Rules.Spec(path, pg.id(), pg.name(), pg.costPercent(), pg.cooldown()));
                 pages[batch]++;
             }
