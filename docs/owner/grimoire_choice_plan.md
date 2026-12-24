@@ -46,3 +46,10 @@ All NEW. Nothing replaced; the full trial stays the default road.
 2. "Class": did the player mean the **magic** (my reading) or the **social class** (commoner / noble)? I can offer both on the chosen path.
 3. Should **Fate** give a small reward for trusting luck (a number: needs your word), or none?
 4. Keep the full trial as the default button, or make the quick paths the default?
+
+## Owner's answers (2026-12-24)
+1. **Leaves are rolled** on the chosen path (no pick setting needed: `wizard.choice.leaves` is dropped from the build, one less setting).
+2. **The chosen path picks the magic** (not the social class).
+3. and 4. not answered yet. Working assumptions until you say otherwise: **Fate gives no reward**, and **the full trial stays the default button**.
+
+Next step: a mock-up picture of the choice screen for your yes (rule 26), then the build.
