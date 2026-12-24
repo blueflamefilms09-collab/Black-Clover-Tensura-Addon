@@ -1,7 +1,7 @@
 package com.newuniverse.nusmp.firecast;
 
 import com.newuniverse.nusmp.book.CharacterSpells;
-import com.newuniverse.nusmp.book.FireBook;
+import com.newuniverse.nusmp.book.GrimoireBook;
 import com.newuniverse.nusmp.grimoire.CanonBook;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
@@ -106,7 +106,7 @@ public final class FireCastSelfTests {
             boolean four = b == CanonBook.MAGNA || b == CanonBook.MEREOLEONA || b == CanonBook.FUEGOLEON || b == CanonBook.LEOPOLD;
             if ((FireStyle.ofCanon(b.id()) != FireStyle.NONE) != four) return Result.fail(b.id() + " has the wrong style");
         }
-        FireBook fire = new FireBook();
+        GrimoireBook fire = com.newuniverse.nusmp.skill.NUSkills.BOOK_FIRE.get();
         String[] ids = {"exploding_fireball", "sol_linea", "calderos", "leo_rugiens", "spiral_flame", "wild_bursting_flame", "ignis_columna", "calidos_brachium", "crimson_lion_king", "flame_armour", "phoenix_flare"};
         for (int k = 0; k < ids.length; k++) if (fire.page(k) == null || !fire.page(k).id().equals(ids[k])) return Result.fail("Fire page " + k + " is not " + ids[k]);
         if (CharacterSpells.owners(fire, fire.page(3)) == null) return Result.fail("Leo Rugiens lost its character lock");

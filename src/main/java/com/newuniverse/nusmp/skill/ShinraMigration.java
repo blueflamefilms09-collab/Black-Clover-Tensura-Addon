@@ -28,7 +28,7 @@ final class ShinraMigration {
                 ManasSkillInstance fresh = NUSkills.HELL_WALKER.get().createDefaultInstance();
                 fresh.getOrCreateTag().merge(old.get().getOrCreateTag().copy());
                 fresh.setMastery(old.get().getMastery());
-                if (!skills.learnSkill(fresh, SkillMsg.t("shinra.folded", "Devil's Footprints is now part of your Shinra Kusakabe skill.").withStyle(ChatFormatting.GOLD))) return;
+                if (!skills.learnSkill(FreeLearn.of(fresh), SkillMsg.t("shinra.folded", "Devil's Footprints is now part of your Shinra Kusakabe skill.").withStyle(ChatFormatting.GOLD))) return;
             }
             skills.forgetSkill(old.get().getSkillId());
         } catch (RuntimeException ignored) { /* a skill list that cannot be changed now is looked at again in 5 seconds */ }

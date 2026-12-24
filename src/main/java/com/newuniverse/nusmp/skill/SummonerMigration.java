@@ -32,7 +32,7 @@ final class SummonerMigration {
 
             ManasSkillInstance target = SummonerSkill.holder(player);
             if (target == null) {
-                boolean learned = skills.learnSkill(NUSkills.SUMMONER.get().createDefaultInstance(),
+                boolean learned = skills.learnSkill(FreeLearn.of(NUSkills.SUMMONER.get()),
                         SkillMsg.t("summoner.merged", "Hawk Eye and Spirit Card are now part of your Summoner.").withStyle(ChatFormatting.GOLD));
                 if (!learned) return;
                 target = SummonerSkill.holder(player);

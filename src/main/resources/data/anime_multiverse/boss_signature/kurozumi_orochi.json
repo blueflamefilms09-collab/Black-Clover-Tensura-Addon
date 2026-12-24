@@ -32,7 +32,7 @@
       "max": 3
     },
     {
-      "item": "minecraft:scute",
+      "item": "minecraft:turtle_scute",
       "chance": 0.4,
       "min": 1,
       "max": 2

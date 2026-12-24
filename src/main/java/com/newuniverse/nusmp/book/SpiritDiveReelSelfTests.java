@@ -82,7 +82,7 @@ public final class SpiritDiveReelSelfTests {
             for (Stage st : Stage.values())
                 for (Grade g : Grade.values()) {
                     int style = SpiritDivePieces.style(e, st, g);
-                    if (!SpiritDivePieces.valid(style) || SpiritDivePieces.element(style) != e || SpiritDivePieces.stage(style) != st || SpiritDivePieces.grade(style) != g)
+                    if (!SpiritDivePieces.valid(style) || SpiritDivePieces.element(style) != e || SpiritDivePieces.stage(style) != st || SpiritDivePieces.grade(style) != SpiritDiveTier.effective(e, g))
                         bad.add("the style " + style + " of " + e + "/" + st + "/" + g + " does not round trip");
                 }
 

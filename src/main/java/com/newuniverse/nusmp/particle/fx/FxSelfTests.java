@@ -55,6 +55,7 @@ public final class FxSelfTests {
         double x = level.getSharedSpawnPos().getX() + 0.5, y = level.getSharedSpawnPos().getY() + 1.0, z = level.getSharedSpawnPos().getZ() + 0.5;
         ThemeKey flame = ThemeKey.of("magic.FLAME");
         try {
+            PerfBudgets.PARTICLES.take(-1L, 1);                                    // a fresh tick: the tests before this one may have spent the allowance
             FxConfig.force(true, true);
             int on = Fx.spray(level, flame, FxOld.END_ROD, x, y, z, 8, 0.2, 0.2, 0.2, 0.01);
             FxConfig.force(true, false);

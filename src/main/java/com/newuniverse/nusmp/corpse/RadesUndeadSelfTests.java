@@ -63,11 +63,13 @@ public final class RadesUndeadSelfTests {
             if (!CorpseEntities.SOUL_ZOMBIE.get().is(EntityTypeTags.UNDEAD)) return Result.fail("the soul zombie is not flagged undead");
             sb.append("5 undead + zombie registered and undead; ");
 
-            // 2. the pages: the two new ones are last, the old five kept their places
+            // 2. the pages: the two new ones come after the old ones, the old five kept their places
             GrimoireBook book = NUSkills.WIKI_ATTRIBUTE_BOOKS.get(MagicType.SOUL_CORPSE).get();
             List<BookPage> pages = book.pages();
             int fam = book.familyCount();
-            if (!pages.get(fam - 2).id().equals("corpse_david") || !pages.get(fam - 1).id().equals("corpse_michael_caesal")) return Result.fail("corpse_david and corpse_michael_caesal are not the last two family pages");
+            int david = 0;
+            while (david < fam && !pages.get(david).id().equals("corpse_david")) david++;
+            if (david < 10 || david + 1 >= fam || !pages.get(david + 1).id().equals("corpse_michael_caesal")) return Result.fail("corpse_david and corpse_michael_caesal do not follow the older family pages");
             String[] old = {"corpse_reanimate", "corpse_jimmy", "corpse_alfredo", "corpse_carl", "true_soul_corpse"};
             for (int i = 0; i < old.length; i++) if (!pages.get(5 + i).id().equals(old[i])) return Result.fail("the page " + old[i] + " moved from index " + (5 + i));
             if (!pages.get(6).name().equals("No.4 - Jimmy") || !pages.get(7).name().equals("No.2 - Alfredo") || !pages.get(8).name().equals("No.1 - Carl")) return Result.fail("a numbered page is not named No.N - Name");

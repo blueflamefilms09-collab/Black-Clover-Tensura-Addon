@@ -159,7 +159,7 @@ public final class TrueBlocks {
     }
 
     private static void takeBack(ServerLevel l, Entry e) {
-        if (l.getBlockState(e.pos).is(e.block)) DungeonGuard.internal(() -> l.removeBlock(e.pos, false));
+        if (l.getBlockState(e.pos).is(e.block)) DungeonGuard.internal(() -> l.setBlock(e.pos, Blocks.AIR.defaultBlockState(), 3));      // not removeBlock: that puts a water source back
     }
 
     /**

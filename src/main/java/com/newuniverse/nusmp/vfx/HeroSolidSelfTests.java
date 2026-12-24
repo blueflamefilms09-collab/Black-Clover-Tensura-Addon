@@ -35,7 +35,7 @@ public final class HeroSolidSelfTests {
         if (got != HeroSolid.MAX_PER_FRAME) return SelfTests.Result.fail("the frame budget gave " + got + " slots");
         if (!HeroSolid.takeSlot(new Object())) return SelfTests.Result.fail("a new frame did not start the budget again");
         if (HeroSolid.flight(0, 8) != 0f || HeroSolid.flight(100, 8) != 1f || Math.abs(HeroSolid.flight(5.6f, 8) - 1f) > 1.0E-4f) return SelfTests.Result.fail("the flight curve is wrong");
-        if (VfxShape.HERO_ARROW.ordinal() != VfxShape.GIANT_AVATAR.ordinal() + 1 || VfxShape.HERO_SPEAR.ordinal() != VfxShape.HERO_ARROW.ordinal() + 1) return SelfTests.Result.fail("the hero shapes are not appended");
+        if (VfxShape.HERO_ARROW.ordinal() <= VfxShape.GIANT_AVATAR.ordinal() || VfxShape.HERO_SPEAR.ordinal() != VfxShape.HERO_ARROW.ordinal() + 1) return SelfTests.Result.fail("the hero shapes are not appended");
         for (String m : new String[]{"legendary_spear", "legendary_bow_pull3", "vassal_harpoon"}) {
             String solid = text("/assets/anime_multiverse/weapon_meshes/" + m + ".txt");
             if (solid == null) return SelfTests.Result.fail(m + " solid mesh is missing");

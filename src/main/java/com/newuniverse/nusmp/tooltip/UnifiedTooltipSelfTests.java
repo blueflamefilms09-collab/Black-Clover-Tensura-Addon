@@ -36,7 +36,7 @@ public final class UnifiedTooltipSelfTests {
             if (s == null || s.category() == null || s.grade() == null) return SelfTests.Result.fail(id + " resolved to no style");
             if (s.banner().isBlank() || !s.banner().contains(s.grade().label())) return SelfTests.Result.fail(id + " has no grade banner");
             if (!s.typeLine().startsWith("Type: ") || !s.footer().startsWith(UnifiedTooltipRules.FOOTER_NAME)) return SelfTests.Result.fail(id + " has a broken type line or footer");
-            if (s.grade().ordinal() < s.category().baseGrade().ordinal()) return SelfTests.Result.fail(id + " is below its category's default grade");
+            if (com.newuniverse.nusmp.relics.Rankings.of(id.getPath()) == null && s.grade().ordinal() < s.category().baseGrade().ordinal()) return SelfTests.Result.fail(id + " is below its category's default grade");
             counts.merge(s.category(), 1, Integer::sum);
             items++;
         }

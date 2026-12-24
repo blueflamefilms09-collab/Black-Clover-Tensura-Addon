@@ -72,7 +72,7 @@ public final class ArgonautMerge {
             } else if (ArgonautMergeRules.grantsArgonaut(argonaut.isPresent(), hero.isPresent())) {
                 ManasSkillInstance fresh = NUSkills.ARGONAUT.get().createDefaultInstance();
                 fresh.getOrCreateTag().putBoolean(MIGRATED, true);
-                if (!skills.learnSkill(fresh, SkillMsg.t("argonaut.migrated", "Firebolt is now a mode of Argonaut.").withStyle(ChatFormatting.GOLD))) return false;
+                if (!skills.learnSkill(FreeLearn.of(fresh), SkillMsg.t("argonaut.migrated", "Firebolt is now a mode of Argonaut.").withStyle(ChatFormatting.GOLD))) return false;
             }
             skills.forgetSkill(firebolt.get().getSkillId());
             return true;
@@ -80,7 +80,7 @@ public final class ArgonautMerge {
         boolean was = holder.isPresent() && holder.get().getOrCreateTag().getBoolean(MIGRATED);
         if (ArgonautMergeRules.restores(merged, was, firebolt.isPresent())) {
             ManasSkillInstance back = NUSkills.FIREBOLT.get().createDefaultInstance();
-            if (!skills.learnSkill(back, SkillMsg.t("argonaut.restored", "Firebolt is its own skill again.").withStyle(ChatFormatting.GOLD))) return false;
+            if (!skills.learnSkill(FreeLearn.of(back), SkillMsg.t("argonaut.restored", "Firebolt is its own skill again.").withStyle(ChatFormatting.GOLD))) return false;
             holder.get().getOrCreateTag().remove(MIGRATED);
             holder.get().markDirty();
             return true;

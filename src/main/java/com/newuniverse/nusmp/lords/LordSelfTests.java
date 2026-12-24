@@ -200,9 +200,9 @@ public final class LordSelfTests {
                 }
             }
             if (fake.getFoodData().getFoodLevel() != food) return Result.fail("an art changed the food bar");
-            // an art at nothing is free
+            // an art that seeks foes round the wielder is free when nobody is there (a slam or a shot down a lane is spent, hit or miss)
             dummy.discard();
-            if (LordArts.art(fake, LordRules.Sin.SLOTH, 1, 0).fired()) return Result.fail("a slam at nothing fired");
+            if (LordArts.art(fake, LordRules.Sin.SLOTH, 2, 0).fired()) return Result.fail("the chains fired with nobody there");
             // the gate: a bound wielder reaches 100 and is refused, then the overload lets go
             LordService.clearAll();
             LordRules.Sin sin = LordRules.Sin.SLOTH;

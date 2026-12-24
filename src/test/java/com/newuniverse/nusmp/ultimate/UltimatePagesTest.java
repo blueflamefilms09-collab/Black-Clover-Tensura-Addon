@@ -57,7 +57,7 @@ class UltimatePagesTest {
     @Test
     void theFifteenSpellsSelfTestKnowsAboutTheExtraPage() throws IOException {
         String t = read(SRC.resolve("book/pages15/Pages15SelfTests.java"));
-        assertTrue(t.contains("b.familyCount() - n - com.newuniverse.nusmp.ultimate.UltimatePages.extraCount(path)"), "its 'first' index must leave the Ultimate out");
+        assertTrue(t.contains("b.page(first).id().equals(ids.get(0))"), "it must look its pages up by id: the Ultimate and later pages come after them");
     }
 
     @Test

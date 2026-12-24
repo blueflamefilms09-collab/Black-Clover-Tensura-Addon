@@ -75,7 +75,7 @@ public final class GrimoireKeeper {
             inst.getOrCreateTag().putString("Cover", GrimoireItem.cover(s).name());
             inst.getOrCreateTag().putInt("Leaves", GrimoireItem.cover(s).tier);
             if (d.contains("Devil")) inst.getOrCreateTag().putString("Devil", d.getString("Devil"));
-            if (SkillAPI.getSkillsFrom(p).learnSkill(inst, Component.literal("Your grimoire restores its magic.").withStyle(ChatFormatting.GOLD))) return;
+            if (SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(inst), Component.literal("Your grimoire restores its magic.").withStyle(ChatFormatting.GOLD))) return;
             if (p.tickCount % 12000 == 0) {
                 p.displayClientMessage(Component.literal("Your grimoire's magic could not return: a server rule on unique skills blocks it. "
                         + "Ask an admin.").withStyle(ChatFormatting.RED), false);

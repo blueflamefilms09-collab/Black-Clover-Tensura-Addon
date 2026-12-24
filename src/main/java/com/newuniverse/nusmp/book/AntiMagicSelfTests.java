@@ -34,7 +34,7 @@ public final class AntiMagicSelfTests {
 
     private static Result aura(MinecraftServer server) {
         List<String> bad = new ArrayList<>();
-        AntiMagicBook book = new AntiMagicBook();
+        GrimoireBook book = com.newuniverse.nusmp.skill.NUSkills.BOOK_ANTI_MAGIC.get();
 
         // ---- the price table covers every page of the book and nothing else
         for (int k = 0; k < book.familyCount(); k++) {

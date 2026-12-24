@@ -111,7 +111,7 @@ public final class SinSkillService {
         Skills skills = skillsOf(p);
         if (skills == null || skills.getSkill(holder(k).getId()).isPresent()) return false;
         ManasSkill skill = holder(k).get();
-        skills.learnSkill(skill.createDefaultInstance(), Component.translatableWithFallback("sinskill.msg.granted", "%s answers: its skill is yours.", skill.getName()).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
+        skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(skill), Component.translatableWithFallback("sinskill.msg.granted", "%s answers: its skill is yours.", skill.getName()).withStyle(ChatFormatting.DARK_PURPLE, ChatFormatting.BOLD));
         return true;
     }
 

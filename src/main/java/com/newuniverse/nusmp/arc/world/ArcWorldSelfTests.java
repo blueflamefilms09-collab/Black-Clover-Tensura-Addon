@@ -184,7 +184,8 @@ public final class ArcWorldSelfTests {
         ServerLevel hub = server.getLevel(Labyrinth.SANCTUARY_DIMENSION);
         if (hub == null) return fail("the Sanctuary dimension is not loaded");
         List<String> ids = new ArrayList<>();
-        for (ArcCharacter c : ArcRoster.npcs()) ids.add(c.id());
+        for (ArcCharacter c : ArcRoster.npcs())
+            if (!com.newuniverse.nusmp.realm.village.WitchVillage.isVillager(c.id()) && !com.newuniverse.nusmp.realm.village.SeabedTemple.isResident(c.id())) ids.add(c.id());      // they live elsewhere, like ArcHubNpcs
         HubPosts.Assignment a = HubPosts.assign(ids, ArcWorldConfig.hubGuide(), ChronicleSite.posts().size());
         if (!a.unplaced().isEmpty()) bad.add(a.unplaced().size() + " friendly characters found no post: " + a.unplaced());
         if (ChronicleSite.posts().size() < 40) bad.add("the Promenade has only " + ChronicleSite.posts().size() + " posts");

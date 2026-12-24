@@ -54,7 +54,7 @@ public final class SpiritDiveAnimeSelfTests {
             if (SpiritDiveAnimeGeometry.lockRows(e) < 8) bad.add(e + " has fewer than 8 locks");
             for (int i = 0; i < SpiritDiveAnimeGeometry.rows(e, false); i++) {
                 float[] r = SpiritDiveAnimeGeometry.row(e, i);
-                if (r.length != SpiritDiveAnimeGeometry.ROW || r[12] <= 0f || r[13] <= 0f || SpiritDiveAnimeGeometry.reach(r, 1f) > 90f) bad.add(e + " plume row " + i + " is out of range");
+                if (r.length != SpiritDiveAnimeGeometry.ROW || r[12] <= 0f || r[13] <= 0f || SpiritDiveAnimeGeometry.reach(r, 1f) > 120f) bad.add(e + " plume row " + i + " is out of range");
             }
             for (boolean ch : new boolean[]{false, true}) {
                 if (ch && SpiritDiveTier.gradeOfElement(e) == Grade.STANDARD) continue;

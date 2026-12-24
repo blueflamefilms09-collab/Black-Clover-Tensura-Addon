@@ -17,6 +17,7 @@ import net.minecraft.world.Difficulty;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.Mob;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.util.FakePlayer;
 
@@ -163,7 +164,7 @@ public final class LockdownSelfTests {
             EncounterDirector.forgetPlayer(p.getUUID());
 
             // a listener can cancel the lock
-            NeoForge.EVENT_BUS.addListener(veto);
+            NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, RoomLockdownEvent.class, veto);
             LockdownDirector.ArmResult vetoed;
             try {
                 vetoed = LockdownDirector.arm(mega, sector, room, rule, List.of(p), mega.getGameTime());
@@ -176,7 +177,7 @@ public final class LockdownSelfTests {
 
             // the real lock
             LockdownDirector.forgetRefusals();
-            NeoForge.EVENT_BUS.addListener(spy);
+            NeoForge.EVENT_BUS.addListener(EventPriority.NORMAL, false, RoomLockdownEvent.class, spy);      // the type is named: it cannot be read from a method reference
             LockdownDirector.ArmResult armed;
             try {
                 armed = LockdownDirector.arm(mega, sector, room, rule, List.of(p), mega.getGameTime());

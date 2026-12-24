@@ -57,7 +57,7 @@ public final class AvatarSkillList {
     public static Kind kind(String pageId, double costPercent) {
         if (pageId == null || pageId.isBlank()) return Kind.NONE;
         String id = pageId.toLowerCase(Locale.ROOT);
-        if (DENY.contains(id) || costPercent > MAX_COST_PERCENT) return Kind.NONE;
+        if (id.startsWith("ultimate_") || DENY.contains(id) || costPercent > MAX_COST_PERCENT) return Kind.NONE;
         if (UTILITY.contains(id)) return Kind.UTILITY;
         String[] tokens = id.split("_");
         boolean strike = id.endsWith("_strike") || id.equals("strike");

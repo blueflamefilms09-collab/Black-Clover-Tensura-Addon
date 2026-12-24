@@ -54,7 +54,7 @@ public final class GachaSelfTests {
         int idx = GachaCards.index("moonblade");
         f.setup(owner.getUUID(), idx, 1, 1000.0);
         f.tame(owner);
-        if (!f.isTame() || !f.isOwnedBy(owner)) return Result.fail("the follower is not tamed to its owner");
+        if (!f.isTame() || !owner.getUUID().equals(f.getOwnerUUID())) return Result.fail("the follower is not tamed to its owner");
         f.setOrder(GachaOrderMap.STAY);
         if (!f.isOrderedToSit()) return Result.fail("stay did not set Tensura's sit flag");
         f.setOrder(GachaOrderMap.GUARD);
@@ -85,7 +85,7 @@ public final class GachaSelfTests {
         var reg = SkillAPI.getSkillRegistry();
         if (!(reg.get(NUSkills.UNLIMITED_GACHA.getId()) instanceof com.newuniverse.nusmp.skill.UnlimitedGachaSkill)) return Result.fail("the Unlimited Gacha Unique is gone");
         if (!(reg.get(NUSkills.UNLIMITED_GACHA_ULTIMATE.getId()) instanceof com.newuniverse.nusmp.skill.UnlimitedGachaSkill u)) return Result.fail("unlimited_gacha_ultimate is not registered");
-        if (u.getModes(u.createDefaultInstance()) != 4) return Result.fail("the Ultimate stage must keep the four modes");
+        if (u.getModes(u.createDefaultInstance()) != 6) return Result.fail("the Ultimate stage must keep its six modes (roll, ten rolls, collection, summon, recall, sense)");
         if (!com.newuniverse.nusmp.skill.SkillEvolution.hasPath("unlimited_gacha", "unlimited_gacha_ultimate")) return Result.fail("the Unique does not evolve into the Ultimate");
         var weak = GachaStageRules.table(GachaStageRules.Stage.UNIQUE, GachaStageRules.DEFAULT_UNIQUE_CEILING, GachaStageRules.DEFAULT_UNIQUE_COST_MULT);
         var old = GachaStageRules.table(GachaStageRules.Stage.LEGACY, GachaStageRules.DEFAULT_UNIQUE_CEILING, GachaStageRules.DEFAULT_UNIQUE_COST_MULT);

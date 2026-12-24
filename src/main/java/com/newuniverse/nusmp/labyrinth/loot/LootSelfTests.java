@@ -152,7 +152,7 @@ final class LootSelfTests {
             ObjectArrayList<ItemStack> loot = roll(mega, EntityType.ZOMBIE, killer);
             if (loot == null) return "no loot context could be made";
             inDungeon += loot.size();
-            maxPer = Math.max(maxPer, loot.size());
+            maxPer = Math.max(maxPer, (int) loot.stream().filter(s -> !BuiltInRegistries.ITEM.getKey(s.getItem()).getPath().endsWith("_coin")).count());      // the coins come from their own table
             Set<String> ids = new HashSet<>();
             for (ItemStack s : loot) {
                 if (!ids.add(BuiltInRegistries.ITEM.getKey(s.getItem()).getPath())) return "a duplicate in one kill's loot";

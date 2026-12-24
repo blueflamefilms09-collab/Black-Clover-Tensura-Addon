@@ -16,7 +16,7 @@ public enum PocketElement {
     FROST("frost", "minecraft:snowflake", 0x9FE3FF, "minecraft:block.glass.break", "minecraft:freeze", "minecraft:slowness", 4, 1, 0, 0.10),
     LIGHTNING("lightning", "minecraft:electric_spark", 0xFFF07A, "minecraft:entity.lightning_bolt.impact", "minecraft:lightning_bolt", "minecraft:weakness", 4, 0, 0, 0.14),
     POISON("poison", "minecraft:sneeze", 0x8BE04A, "minecraft:entity.spider.hurt", "minecraft:magic", "minecraft:poison", 5, 0, 0, 0.05),
-    EARTH("earth", "minecraft:falling_dust", 0xB48A55, "minecraft:entity.iron_golem.damage", "minecraft:magic", "minecraft:slowness", 3, 2, 0, 0.08),
+    EARTH("earth", "minecraft:dust_plume", 0xB48A55, "minecraft:entity.iron_golem.damage", "minecraft:magic", "minecraft:slowness", 3, 2, 0, 0.08),
     WIND("wind", "minecraft:cloud", 0xCFEFE6, "minecraft:entity.phantom.flap", "minecraft:magic", "minecraft:levitation", 1, 0, 0, 0.05),
     DARK("dark", "minecraft:squid_ink", 0x6A2CA0, "minecraft:entity.wither.ambient", "minecraft:wither", "minecraft:darkness", 4, 0, 0, 0.08),
     LIGHT("light", "minecraft:end_rod", 0xFFF3B0, "minecraft:block.beacon.activate", "minecraft:magic", "minecraft:blindness", 2, 0, 0, 0.10),

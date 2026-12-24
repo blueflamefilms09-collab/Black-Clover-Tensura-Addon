@@ -111,7 +111,7 @@ public final class WeaponSkills {
             boolean held = skills.getSkill(h.getId()).isPresent();
             if (want && !held && NUConfig.WEAPON_SKILLS.get()) {
                 ManasSkill skill = h.get();
-                skills.learnSkill(skill.createDefaultInstance(), Component.translatableWithFallback("anime_multiverse.skill.msg.weapon.granted", "%s is now on your skill list.", skill.getName()).withStyle(ChatFormatting.GOLD));
+                skills.learnSkill(FreeLearn.of(skill), Component.translatableWithFallback("anime_multiverse.skill.msg.weapon.granted", "%s is now on your skill list.", skill.getName()).withStyle(ChatFormatting.GOLD));
             } else if (!want && held) {
                 skills.forgetSkill(h.getId(), Component.translatableWithFallback("anime_multiverse.skill.msg.weapon.revoked", "%s leaves your skill list.", h.get().getName()).withStyle(ChatFormatting.GRAY));
             }
@@ -166,7 +166,7 @@ public final class WeaponSkills {
         if (skills == null) { src.sendFailure(Component.literal("That player has no skill storage.")); return 0; }
         boolean held = skills.getSkill(h.getId()).isPresent();
         if (give == held) { src.sendFailure(Component.literal(p.getName().getString() + (give ? " already has it." : " does not have it."))); return 0; }
-        if (give) skills.learnSkill(h.get().createDefaultInstance(), Component.literal("You are granted " + h.get().getName().getString() + ".").withStyle(ChatFormatting.GOLD));
+        if (give) skills.learnSkill(FreeLearn.of(h.get()), Component.literal("You are granted " + h.get().getName().getString() + ".").withStyle(ChatFormatting.GOLD));
         else skills.forgetSkill(h.getId(), Component.literal(h.get().getName().getString() + " leaves your skill list.").withStyle(ChatFormatting.GRAY));
         src.sendSuccess(() -> Component.literal((give ? "Gave " : "Took ") + h.get().getName().getString() + (give ? " to " : " from ") + p.getName().getString() + "."), true);
         return 1;

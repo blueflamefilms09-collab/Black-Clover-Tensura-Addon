@@ -176,7 +176,7 @@ public final class DbSkills {
         DeferredHolder<ManasSkill, DbSkill> h = (ultimate ? ULTIMATE : UNIQUE).get(s.id());
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (skills.getSkill(h.getId()).isPresent()) { src.sendFailure(Component.literal(p.getName().getString() + " already has it.")); return 0; }
-        boolean ok = skills.learnSkill(h.get().createDefaultInstance(), Component.literal("You are granted " + h.get().getName().getString() + ".").withStyle(ChatFormatting.GOLD));
+        boolean ok = skills.learnSkill(FreeLearn.of(h.get()), Component.literal("You are granted " + h.get().getName().getString() + ".").withStyle(ChatFormatting.GOLD));
         if (!ok) { src.sendFailure(Component.literal("Could not give it.")); return 0; }
         src.sendSuccess(() -> Component.literal("Gave " + h.get().getName().getString() + " to " + p.getName().getString() + "."), true);
         return 1;

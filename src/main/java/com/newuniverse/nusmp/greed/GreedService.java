@@ -434,7 +434,7 @@ public final class GreedService {
         if (sk == null) return "greed.vault.none";
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (skills.getSkill(sk.getRegistryName()).isPresent()) return "greed.vault.have";
-        skills.learnSkill(sk.createDefaultInstance(), Component.translatableWithFallback("greed.vault.equipped", "Greed lends you a devoured skill.").withStyle(ChatFormatting.DARK_PURPLE));
+        skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(sk), Component.translatableWithFallback("greed.vault.equipped", "Greed lends you a devoured skill.").withStyle(ChatFormatting.DARK_PURPLE));
         return "greed.vault.ok";
     }
 

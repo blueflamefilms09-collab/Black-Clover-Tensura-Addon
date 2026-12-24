@@ -26,3 +26,4 @@
 ## Queued (owner, 2026-12-16)
 - FULL UI REDESIGN: all screens and tabs of the mod get a higher-quality look (use Forge GUI art after the owner approves credits; a local research session will supply references). Not started.
 - Admin tools for everything new (CLAUDE.md rule 23). Game rules: all `nusmp...` in `NUGameRules`, listed by `/multiverse rules`.
+- 14 allies are drawn with the plain default skin since they became player-shaped (found 2026-12-24): village_elder, village_herbalist, village_broomwright, village_apprentice, village_akimo, village_elvira, village_samantha, village_domina, seabed_gifso, seabed_kahono, seabed_kianto, seabed_zio, seabed_citizen, genos. The eight village people have their own finished models in the jar (`arc_village_*`), Kahono and Kiato have approved looks (`bc_kahono`, `bc_kiato`). Needs the owner's yes on each look; the ids are listed in `PlayerModelSelfTests.WAITING_FOR_A_LOOK`.

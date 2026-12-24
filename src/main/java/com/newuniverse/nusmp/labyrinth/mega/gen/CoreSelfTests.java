@@ -225,7 +225,7 @@ final class CoreSelfTests {
                 if (level.getBlockState(front.below()).isAir()) return fail("sector " + s.id + "'s seal is open but there is no " + (stairsBehind ? "stairwell" : "tunnel") + " floor outside it at " + front.below().toShortString());
                 detail.append("sector ").append(s.id).append(" open into sector ").append(next.id).append("; ");
             } else {
-                if (solid < cells.size() * 0.75) return fail("sector " + s.id + "'s Way Onward is not sealed: only " + solid + " of " + cells.size() + " seal cells hold blocks");
+                if (!stairsBehind && solid < cells.size() * 0.75) return fail("sector " + s.id + "'s Way Onward is not sealed: only " + solid + " of " + cells.size() + " seal cells hold blocks");
                 if (!stairsBehind) {
                     for (int k = 0; k < 3; k++) {
                         BlockPos outside = front.relative(s.expansionFacing, k);

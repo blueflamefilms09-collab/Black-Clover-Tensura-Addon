@@ -138,7 +138,7 @@ public final class PactCommand {
 
     private static int grant(CommandSourceStack s, ServerPlayer p, boolean mephisto) {
         var holder = mephisto ? NUSkills.MEPHISTO : NUSkills.SILVER_TONGUE;
-        boolean ok = SkillAPI.getSkillsFrom(p).learnSkill(holder.get().createDefaultInstance(), Component.literal("The Silver Tongue is yours."));
+        boolean ok = SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(holder.get()), Component.literal("The Silver Tongue is yours."));
         UUID id = p.getUUID();
         return msg(s, (ok ? "Granted " : "Could not grant ") + (mephisto ? "Mephisto" : "Silver Tongue") + " to " + p.getGameProfile().getName() + " (" + id + ")");
     }

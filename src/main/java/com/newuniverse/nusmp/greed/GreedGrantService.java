@@ -38,7 +38,7 @@ public final class GreedGrantService {
         if (skills == null) return false;
         Optional<ManasSkillInstance> inst = skills.getSkill(NUSkills.LORD_OF_GLUTTONOUS_GREED.getId());
         if (should && inst.isEmpty()) {
-            skills.learnSkill(NUSkills.LORD_OF_GLUTTONOUS_GREED.get().createDefaultInstance(), Component.translatableWithFallback("greed.skill_msg.granted", "Greed answers: the Ultimate skill Lord of Gluttonous Greed is yours.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
+            skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.LORD_OF_GLUTTONOUS_GREED.get()), Component.translatableWithFallback("greed.skill_msg.granted", "Greed answers: the Ultimate skill Lord of Gluttonous Greed is yours.").withStyle(ChatFormatting.DARK_RED, ChatFormatting.BOLD));
             return true;
         }
         if (!should && inst.isPresent()) {

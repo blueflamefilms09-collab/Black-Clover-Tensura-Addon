@@ -430,6 +430,8 @@ public class LabyrinthGuardianEntity extends FloorWardenEntity implements Budget
         if (level() instanceof ServerLevel resisting) effective = decennial.incoming(this, resisting, source, effective);   // 1.99.0: resistances by damage category, the signature mechanic
         effective = dnd.incoming(this, source, effective);                                         // 1.65.0: magic eaten, the Word of Ending's concentration
         boolean hit = dpsBudget.hurt(this, source, effective, x -> super.hurt(source, x));
+        float shieldAfter = dnd.takeEaten();
+        if (hit && shieldAfter > 0f && isAlive()) addShield(shieldAfter);
         if (hit && level() instanceof ServerLevel sl && isAlive()) {
             dnd.reacted(this, sl, source);                                                         // a legendary action between the party's turns
             decennial.afterHurt(this, sl, source, effective);                                      // 1.99.0: thorns

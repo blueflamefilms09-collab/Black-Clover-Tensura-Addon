@@ -58,7 +58,7 @@ final class AvatarPathCommand {
                 .then(Commands.literal("admin").requires(s -> s.hasPermission(2))
                         .then(Commands.literal("grant").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
-                            boolean ok = SkillAPI.getSkillsFrom(p).learnSkill(NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance(), Component.literal("Creator of Avatars granted."));
+                            boolean ok = SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.CREATOR_OF_AVATARS.get()), Component.literal("Creator of Avatars granted."));
                             return tell(c, ok ? "Granted." : "Not granted (already has it?).");
                         })))
                         .then(Commands.literal("list").then(Commands.argument("player", EntityArgument.player()).executes(c -> list(c, EntityArgument.getPlayer(c, "player")))))
