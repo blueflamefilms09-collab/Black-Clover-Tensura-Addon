@@ -81,9 +81,14 @@ final class AvatarLanding {
 
     /** Every 10 ticks. */
     static void tick(MinecraftServer server) {
+        tick(server, server.getPlayerList()::getPlayer);
+    }
+
+    /** {@code online} finds a player by id (a test's stand-in is on no player list). */
+    static void tick(MinecraftServer server, java.util.function.Function<UUID, ServerPlayer> online) {
         for (Iterator<Trip> it = TRIPS.iterator(); it.hasNext(); ) {
             Trip t = it.next();
-            ServerPlayer p = server.getPlayerList().getPlayer(t.owner);
+            ServerPlayer p = online.apply(t.owner);
             AvatarRoster.Individual i = AvatarRoster.get(server).find(t.owner, t.avatar);
             if (p == null || i == null || !i.landing) {                    // gone, or called to its maker's side meanwhile: it stays as it is, stored or out
                 if (i != null) i.landing = false;

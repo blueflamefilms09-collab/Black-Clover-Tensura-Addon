@@ -354,7 +354,7 @@ final class AvatarPathSelfTests {
             AvatarLanding.send(p, i);
             long[] next = {0};
             if (!wait(level, () -> {
-                if (System.nanoTime() > next[0]) { AvatarLanding.tick(s); next[0] = System.nanoTime() + 1_000_000_000L; }
+                if (System.nanoTime() > next[0]) { AvatarLanding.tick(s, id -> id.equals(p.getUUID()) ? p : s.getPlayerList().getPlayer(id)); next[0] = System.nanoTime() + 1_000_000_000L; }
                 return i.out;
             })) return Result.fail("it never arrived");
             double way = Math.sqrt(net.minecraft.core.BlockPos.of(i.pos).distSqr(p.blockPosition()));

@@ -461,12 +461,12 @@ public final class ClientShot {
             case 123 -> { shot(mc, "system_avatars_17_core"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::maker); stage = 124; wait = 30; }
             case 124 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.LIZARDMAN, 2); mc.getToasts().clear(); stage = 125; wait = 15; }
             case 125 -> { shot(mc, "system_avatars_18_essence"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::project); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 157; wait = 30; }
-            case 157 -> { shot(mc, "system_avatars_50_projected"); avatarScene(mc, p, AvatarShots::project); worn(mc, p, 0); suit = 0; stage = 158; wait = 20; }
+            case 157 -> { shot(mc, "system_avatars_50_projected"); avatarScene(mc, p, AvatarShots::project); worn(mc, p, 0); mc.options.hideGui = true; suit = 0; stage = 158; wait = 20; }
             case 158 -> {                                                                    // every class armour on the player, one after the other
                 shot(mc, "system_avatars_51_worn_" + (suit < 10 ? "0" : "") + suit);
                 boolean more = ++suit < com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.size();
                 worn(mc, p, more ? suit : -1);
-                if (!more) mc.options.setCameraType(CameraType.FIRST_PERSON);
+                if (!more) { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; }
                 stage = more ? 158 : 99;
                 wait = 15;
             }
