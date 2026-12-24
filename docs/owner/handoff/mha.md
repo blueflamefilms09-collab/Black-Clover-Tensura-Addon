@@ -59,3 +59,6 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 - REPLACED: the client setting `ownRingsFirstPerson` (never released) with the game rule `nusmpOwnRingsFirstPerson`.
 - CHANGED: New Order now follows only `nusmpNewOrder` (on by default); the server config `newOrder` no longer counts, so New Order is on unless the rule is off.
 - KEPT: every other rule and config. No new grimoire rules (owner: theme rules later).
+
+## Next power (owner, 2026-12-24): One For All
+The owner's design pack is in `docs/owner/mha/one_for_all/` (read `READ_ME_FIRST.md`). Not started; build after New Order's in-game check. The reference zip mentioned there is study-only and must never be committed.
