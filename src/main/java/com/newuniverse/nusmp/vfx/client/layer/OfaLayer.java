@@ -43,7 +43,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                 dir.normalize();
                 for (int r = 0; r < 3; r++) {
                     float t = k * 1.4f - r * 0.2f;
-                    if (t > 0 && t < 1) ring(new Vector3f(dir).mul(0.8f + t * len).add(at), dir, inst.power * (0.8f + t * 1.5f), 0.17f * (1f - t * 0.45f), 20, age * 0.2f + r);
+                    if (t > 0 && t < 1) ring(new Vector3f(dir).mul(0.8f + t * len).add(at), dir, inst.power * (0.35f + t * 0.75f), 0.08f * (1f - t * 0.45f), 14, age * 0.2f + r);
                 }
             }
             case OfaRules.FX_AIR -> {                                         // one bullet of air with a tail, inside a ring
