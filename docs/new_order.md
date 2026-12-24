@@ -26,7 +26,7 @@ Times are "new skill to full mastery / Themis". A rule without a time stands unt
 |---|---|---|---|
 | Body | 0% | until dropped | **Strong** (melee +5 to +76 and +20 to 40%, Themis 50%), **Tough** (+15 to +56 armor, up to +40 toughness, 15 to 30% less damage), **Swift** (+15 to 30% speed, no fall damage) or **Mend** (6 to 10% health every 20 s) |
 | Vacuum | 0% | 15 to 45 s / 60 s | a dome of 8 to 16 blocks (Themis 24), never against you or your friends. Four airs: **Airless** (damage, Wither, Nausea), **Poison** (Poison and Tensura magicule poison), **No Healing** (nobody in it heals), **Stolen Healing** (nobody in it heals, half goes to you) |
-| Bind | 0% | 6 s | chains to the ground: no walking, jumping, flying or casting. Bosses are held for a much shorter time (`BalanceLaw`) |
+| Bind | 0% | 5 s | chains to the ground: no walking, jumping, flying or casting. A player is held at most 3 s, a boss 1 s, less when chained again soon (`BalanceLaw`) |
 | Hazard | 0% | until dropped | fire, freezing or drowning cannot hurt you |
 | Footing | 0% | until dropped | walk off an edge and the air carries you, jump again in the air to climb, sneak to come down. Real flight at full mastery and in Themis |
 | Slick | 0% | 15 to 30 s / 40 s | wet ground: foes are slow, slide and fall over |

@@ -30,6 +30,14 @@ public final class NewOrderLayer extends AbstractVfxLayer {
     /** The looks the server sends again while a rule stands: the newest one of each key draws, on the clock of the first. */
     private final Map<Long, Live> live = new HashMap<>();
     private record Live(VfxInstance inst, long since) {}
+    /** Who has a body of steel right now: entity id -> the key of the rule and when its last look runs out. */
+    private static final Map<Integer, long[]> STEEL = new HashMap<>();
+
+    /** How strongly the steel shows on this entity, 0 to 1 (the player renderer asks: client/neworder/SteelLayer). */
+    public static float steel(int entity, float time) {
+        long[] s = STEEL.isEmpty() ? null : STEEL.get(entity);
+        return s == null ? 0f : smooth((s[1] - time) / 8f) * smooth((time - s[2]) / 8f);
+    }
     private float frame = -1f;
     private long frameTick;
     private int full;
@@ -51,10 +59,16 @@ public final class NewOrderLayer extends AbstractVfxLayer {
             if (live.size() > 128) live.values().removeIf(l -> l.inst.done());
             Live old = phase == OrderRules.FX_STAY ? live.get(key) : null;
             live.put(key, new Live(inst, old == null ? level.getGameTime() : old.since));
+            if (OrderRules.fxRule(inst.seed) == Rule.BODY && OrderRules.fxShape(inst.seed) == OrderRules.BodyShape.TOUGH.ordinal()) {
+                STEEL.values().removeIf(s -> s[1] < level.getGameTime());
+                long[] was = STEEL.get(inst.payload.followEntity());
+                STEEL.put(inst.payload.followEntity(), new long[]{key, level.getGameTime() + inst.duration, was == null ? level.getGameTime() : was[2]});
+            }
         }
         if (phase != OrderRules.FX_END) return;
         if (ended.size() > 128) ended.clear();
         ended.put(key, level.getGameTime());
+        for (long[] s : STEEL.values()) if (s[0] == key) s[1] = Math.min(s[1], level.getGameTime() + 8);
     }
 
     @Override
@@ -261,17 +275,21 @@ public final class NewOrderLayer extends AbstractVfxLayer {
             }
             case SLICK -> {                                                  // water that lies there: an uneven sheet, brighter patches that drift, light that glides over it, rings and drops
                 float r = size * in * out, flow = age * 0.09f;
-                mesh.puddle(up(at, 0.07f), r, 0.05f, flow, ICE, segs + 12);
+                mesh.puddle(up(at, 0.045f), r * 1.035f, 0.02f, flow, 0x90E6F6FF, segs + 12);              // the light edge of the water
+                mesh.before(0.95f);
+                mesh.puddle(up(at, 0.07f), r, 0.045f, flow, ICE, segs + 12);
                 mesh.before(0.9f);
-                for (int i = 0; i < 4; i++) {
-                    float a = i * 1.7f + age * 0.012f, d = r * (0.2f + 0.13f * i);
-                    mesh.puddle(up(at, 0.10f + 0.012f * i).add(Mth.cos(a) * d, 0, Mth.sin(a) * d), r * (0.38f - 0.05f * i), 0.02f, flow + i * 2f, 0x609ADCFF, 14);
+                mesh.puddle(up(at, 0.10f), r * 0.80f, 0.01f, flow, 0x302F6FC0, segs);             // deeper in the middle
+                mesh.before(0.85f);
+                for (int i = 0; i < 3; i++) {
+                    float a = i * 2.1f + age * 0.012f, d = r * (0.42f + 0.1f * i);
+                    mesh.puddle(up(at, 0.12f + 0.01f * i).add(Mth.cos(a) * d, 0, Mth.sin(a) * d), r * (0.24f - 0.04f * i), 0.01f, flow + i * 2f, 0x50B8EAFF, 12);
                 }
                 mesh.before(0.8f);
-                for (int i = 0; i < 7; i++) {                              // the shine: short curved strokes, all on the side the light comes from
-                    float u = Mth.frac(rnd(seed, i) + age * 0.006f), a = -2.3f + 1.5f * u, d = r * (0.25f + 0.55f * rnd(seed, i + 9)), l = 0.10f + 0.12f * rnd(seed, i + 18), glow = Mth.sin(u * Mth.PI);
-                    for (int k = 0; k < 2; k++)
-                        mesh.bar(new Vector3f(at.x + Mth.cos(a + l * k) * d, at.y + 0.17f, at.z + Mth.sin(a + l * k) * d), new Vector3f(at.x + Mth.cos(a + l * (k + 1)) * d, at.y + 0.17f, at.z + Mth.sin(a + l * (k + 1)) * d), 0.055f * glow * out, WHITE);
+                for (int i = 0; i < 9; i++) {                              // the shine: long thin strokes that follow the shore and glide
+                    float u = Mth.frac(rnd(seed, i) + age * 0.006f), a = -2.6f + 2.2f * u, d = r * (0.22f + 0.66f * rnd(seed, i + 9)), l = 0.09f + 0.09f * rnd(seed, i + 18), glow = Mth.sin(u * Mth.PI);
+                    for (int k = 0; k < 3; k++)
+                        mesh.bar(new Vector3f(at.x + Mth.cos(a + l * k) * d, at.y + 0.17f, at.z + Mth.sin(a + l * k) * d), new Vector3f(at.x + Mth.cos(a + l * (k + 1)) * d, at.y + 0.17f, at.z + Mth.sin(a + l * (k + 1)) * d), (k == 1 ? 0.045f : 0.026f) * glow * out, WHITE);
                 }
                 for (int i = 0; i < 3; i++) {                              // rings where a drop falls
                     float u = Mth.frac(age * 0.022f + i / 3f);
@@ -296,23 +314,26 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                     mesh.bar(p, new Vector3f(p).add(new Vector3f(dir).mul(0.7f)), 0.03f, i % 2 == 0 ? WHITE : col);
                 }
             }
-            case HEAL_CUT -> {                                               // a ring round the chest: half of the green crosses never get past it
-                Vector3f c = up(at, 1.75f);
-                mesh.ribbon(row, c, tilt(0.18f, 0.6f), 0.95f * in, 0.15f, age * 0.06f, col, segs);
-                mesh.ring(c, tilt(0.18f, 0.6f), 0.78f * in, 0.035f, WHITE, segs);
-                for (int i = 0; i < 6; i++) {
-                    float u = Mth.frac(age * 0.02f + i / 6f), a = i * 2.4f, y = 0.1f + 2.6f * u;
-                    float s = Math.min(1f, u * 5f) * (i % 2 == 0 ? Mth.clamp((1.75f - y) * 5f, 0f, 1f) : Mth.clamp((1f - u) * 6f, 0f, 1f)) * in;
-                    if (s <= 0.02f) continue;
-                    Vector3f p = new Vector3f(at.x + Mth.cos(a) * 0.62f, at.y + y, at.z + Mth.sin(a) * 0.62f);
-                    mesh.box(p, new Vector3f(0.15f * s, 0, 0), new Vector3f(0, 0.05f * s, 0), new Vector3f(0, 0, 0.05f * s), GREEN);
-                    mesh.box(p, new Vector3f(0.05f * s, 0, 0), new Vector3f(0, 0.15f * s, 0), new Vector3f(0, 0, 0.05f * s), GREEN);
-                }
+            case HEAL_CUT -> {                                               // a band round the chest: every healing cross breaks on it, and the wounds under it never close
                 Vector3f side = new Vector3f(-dir.z, 0, dir.x);
-                for (int i = 0; i < 3; i++) for (int k = -1; k <= 1; k += 2) {         // three red cuts across the body, front and back, that never close
-                    float beat = 0.03f + 0.012f * Mth.sin(age * 0.25f + i);
-                    Vector3f m = up(at, 1.45f - 0.38f * i).add(new Vector3f(dir).mul(0.16f * k));
-                    mesh.bar(new Vector3f(side).mul(-0.44f * in).add(m).add(0, 0.13f, 0), new Vector3f(side).mul(0.44f * in).add(m).add(0, -0.13f, 0), beat, i == 1 ? 0xFFFF8A78 : RED);
+                float wall = 1.32f;
+                mesh.ribbon(row, up(at, wall), tilt(0.10f, 0.6f), 0.66f * in, 0.085f, age * 0.05f, col, segs);
+                for (int i = 0; i < 5; i++) {
+                    float u = Mth.frac(age * 0.016f + i / 5f), a = i * 2.51f, x = at.x + Mth.cos(a) * 0.66f, z = at.z + Mth.sin(a) * 0.66f;
+                    if (u < 0.6f) { cross(new Vector3f(x, at.y + 0.1f + (wall - 0.25f) * u / 0.6f, z), side, 0.085f * Math.min(1f, u * 6f) * in, GREEN); continue; }
+                    float t = (u - 0.6f) / 0.4f;                         // broken: two halves fall apart, red
+                    for (int k = -1; k <= 1; k += 2)
+                        mesh.box(new Vector3f(side).mul(k * (0.05f + 0.22f * t)).add(x, at.y + wall - 0.15f + 0.25f * t - 0.9f * t * t, z), new Vector3f(side).mul(0.045f * (1f - t)).add(0, 0.04f * k * t, 0), new Vector3f(0, 0.028f * (1f - t), 0), new Vector3f(dir).mul(0.025f * (1f - t)), RED);
+                }
+                for (int i = 0; i < 3; i++) for (int k = -1; k <= 1; k += 2) {         // three cuts across the body, front and back: a dark edge, a burning heart
+                    float beat = 0.6f + 0.4f * Mth.sin(age * 0.18f + i * 1.3f), half = (0.24f - 0.03f * i) * in, y = 1.10f - 0.17f * i;
+                    Vector3f m = up(at, y).add(new Vector3f(dir).mul(0.145f * k));
+                    Vector3f l = new Vector3f(side).mul(-half).add(m).add(0, 0.07f, 0), h = new Vector3f(side).mul(half).add(m).add(0, -0.07f, 0);
+                    mesh.bar(l, h, 0.030f, 0xFF5A0D14);
+                    Vector3f push = new Vector3f(dir).mul(0.022f * k);
+                    mesh.bar(l.add(push), h.add(push), 0.010f + 0.010f * beat, 0xFFFF6A50);
+                    float d = Mth.frac(age * 0.03f + i * 0.37f + (k > 0 ? 0.5f : 0f));      // a red spark drips from its low end
+                    mesh.cube(new Vector3f(h).add(0, -0.9f * d * d, 0), 0.022f * (1f - d) * in, RED);
                 }
             }
             case WORLD, SANCTUARY -> {
@@ -332,21 +353,25 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                     rising(at, r * 0.8f, 5f, age * 0.4f, col, seed, Math.round(12 * detail));
                     break;
                 }
-                mesh.dome(at, r, 0xFF4B2BD6, 0.55f, age * 0.010f % 1f, 5, 24, false);          // the World: a sky of glass, the law written round it twice, pillars at its edge, the ban overhead
+                mesh.dome(at, r, 0xFF4B2BD6, 0.55f, age * 0.010f % 1f, 5, 20, false);          // the World: a sky of glass in a golden frame, the law written round it twice, pillars at its edge, the ban overhead
                 boolean inside = at.length() < r;
-                float edge = inside ? 0.95f : 1.03f;
-                mesh.before(0.8f);
-                mesh.ribbon(row, up(at, r * 0.15f), UP, r * 0.985f * edge, r * 0.05f, age * 0.006f, col, 32);
-                mesh.ribbon(row, up(at, r * 0.62f), UP, r * 0.785f * edge, r * 0.05f, -age * 0.008f, col, 24);
-                mesh.ring(up(at, r * 0.97f), UP, r * 0.19f, r * 0.012f, 0xFFFFC74A, 14);
+                float edge = inside ? 0.95f : 1.03f, build = smooth(age / 24f);
+                mesh.before(0.85f);
+                mesh.ring(up(at, r * 0.97f), UP, r * 0.19f, r * 0.012f, 0xFFFFC74A, 12);
                 for (int i = 0; i < 8; i++) {
                     float a = Mth.TWO_PI * i / 8f + 0.2f, c = Mth.cos(a), n = Mth.sin(a), h = r * 0.13f * smooth(age / 20f - i * 0.06f);
                     Vector3f p = new Vector3f(at.x + c * r * 0.88f, at.y + h, at.z + n * r * 0.88f), o = new Vector3f(c, 0, n).mul(r * 0.018f), w = new Vector3f(-n, 0, c).mul(r * 0.018f);
                     mesh.box(p, o, new Vector3f(0, h, 0), w, 0xFF2A2050);
-                    mesh.box(up(p, h), new Vector3f(o).mul(1.5f), new Vector3f(0, r * 0.008f, 0), new Vector3f(w).mul(1.5f), 0xFFFFC74A);
-                    mesh.cube(up(p, h + r * 0.035f + r * 0.006f * Mth.sin(age * 0.1f + i)), r * 0.014f, PALE);
+                    mesh.box(up(p, h), new Vector3f(o).mul(1.6f), new Vector3f(0, r * 0.010f, 0), new Vector3f(w).mul(1.6f), 0xFFFFC74A);
+                    for (int k = 0; k < 3; k++) {                              // a rib from every pillar to the golden crown
+                        float e0 = 0.30f + 1.02f * build * k / 3f, e1 = 0.30f + 1.02f * build * (k + 1) / 3f, d = r * 0.985f;
+                        mesh.bar(new Vector3f(at.x + c * Mth.cos(e0) * d, at.y + Mth.sin(e0) * d, at.z + n * Mth.cos(e0) * d), new Vector3f(at.x + c * Mth.cos(e1) * d, at.y + Mth.sin(e1) * d, at.z + n * Mth.cos(e1) * d), r * 0.0055f, 0xFFFFC74A);
+                    }
                 }
-                ban(shape, up(at, Math.max(6f, r * 0.33f)), Math.max(1.4f, r * 0.075f) * in, age);
+                mesh.before(0.8f);
+                mesh.ribbon(row, up(at, r * 0.15f), UP, r * 0.985f * edge, r * 0.05f, age * 0.006f, col, 28);
+                mesh.ribbon(row, up(at, r * 0.62f), UP, r * 0.785f * edge, r * 0.05f, -age * 0.008f, col, 22);
+                ban(shape, up(at, Math.max(6f, r * 0.34f)), Math.max(1.8f, r * 0.10f) * in, age);
             }
             case GRAVITY -> {                                                // a dark ball overhead, everything falls away from it
                 float r = size * in;
@@ -408,28 +433,26 @@ public final class NewOrderLayer extends AbstractVfxLayer {
         Vector3f side = new Vector3f(-dir.z, 0, dir.x);
         int segs = Math.max(10, Math.round(14 * detail));
         switch (OrderRules.BodyShape.values()[shape]) {
-            case STRONG -> {
+            case STRONG -> {                                                 // one small rune round each forearm, a few sparks from the fists
                 for (int i = -1; i <= 1; i += 2) {
-                    Vector3f arm = up(at, 0f).add(new Vector3f(side).mul(0.375f * i));
-                    for (int k = 0; k < 2; k++) mesh.ribbon(row, up(arm, 0.92f + 0.34f * k), tilt(0.16f * (k == 0 ? 1 : -1), age * 0.05f), (0.27f + 0.02f * k) * in, 0.075f, age * 0.09f * (k == 0 ? i : -i), col, segs);
-                    mesh.ring(up(arm, 0.74f), UP, (0.21f + 0.015f * Mth.sin(age * 0.2f)) * in, 0.03f, PALE, 10);
+                    Vector3f arm = up(at, 0f).add(new Vector3f(side).mul(0.36f * i));
+                    mesh.ribbon(row, up(arm, 0.92f), tilt(0.12f * i, age * 0.04f), 0.21f * in, 0.042f, age * 0.07f * i, col, segs);
                 }
-                rising(up(at, 0.6f), 0.7f, 1.2f, age, col, seed, Math.round(10 * detail));
+                rising(up(at, 0.7f), 0.5f, 0.7f, age, col, seed, Math.round(5 * detail));
             }
-            case TOUGH -> {
-                for (int k = 0; k < 2; k++) mesh.ribbon(row, up(at, 0.88f + 0.5f * k), UP, 0.56f * in, 0.09f, age * 0.03f * (k == 0 ? 1 : -1), col, 18);
-                for (int i = 0; i < 6; i++) {
-                    float a = Mth.TWO_PI * i / 6f + age * 0.02f, c = Mth.cos(a), n = Mth.sin(a);
-                    Vector3f p = new Vector3f(at.x + c * 0.68f * in, at.y + 1.13f + 0.03f * Mth.sin(age * 0.1f + i), at.z + n * 0.68f * in);
-                    mesh.box(p, new Vector3f(c, 0, n).mul(0.03f), new Vector3f(0, 0.17f * in, 0), new Vector3f(-n, 0, c).mul(0.15f * in), 0xFFB9BFD0);
-                    mesh.box(new Vector3f(p).add(c * 0.035f, 0, n * 0.035f), new Vector3f(c, 0, n).mul(0.012f), new Vector3f(0, 0.05f * in, 0), new Vector3f(-n, 0, c).mul(0.05f * in), col);
-                }
-            }
+            case TOUGH -> mesh.ribbon(row, up(at, 0.80f), UP, 0.40f * in, 0.05f, age * 0.025f, 0xFFD5DBE8, 18);             // a thin belt: the steel itself lies on the player (SteelLayer)
             case SWIFT -> {
                 for (int i = -1; i <= 1; i += 2) {
                     Vector3f leg = up(at, 0f).add(new Vector3f(side).mul(0.14f * i));
                     mesh.ribbon(row, up(leg, 0.42f + 0.05f * i), tilt(0.22f * i, age * 0.12f), 0.24f * in, 0.065f, age * 0.32f * i, col, segs);
-                    mesh.ring(up(leg, 0.14f), tilt(-0.2f * i, age * 0.15f), 0.2f * in, 0.022f, WHITE, 10);
+                }
+                float flap = 0.25f * Mth.sin(age * 0.35f);
+                for (int i = -1; i <= 1; i += 2) for (int k = 0; k < 4; k++) {         // a small wing on the outside of each ankle: four feathers, the top one longest, that beat
+                    float rise = 0.95f - 0.33f * k + flap * (1f - 0.2f * k), l = (0.26f - 0.04f * k) * in;
+                    Vector3f along = new Vector3f(dir).mul(-Mth.cos(rise)).add(0, Mth.sin(rise), 0).add(new Vector3f(side).mul(0.35f * i)).normalize();
+                    Vector3f out = new Vector3f(side).mul(i), wide = new Vector3f(along).cross(out).normalize().mul(0.046f * in);
+                    Vector3f root = up(at, 0.17f - 0.025f * k).add(new Vector3f(side).mul(0.27f * i)).sub(new Vector3f(dir).mul(0.05f));
+                    mesh.box(new Vector3f(along).mul(l).add(root), new Vector3f(along).mul(l), wide, new Vector3f(wide).cross(along).normalize().mul(0.010f * in), k == 0 ? WHITE : k % 2 == 0 ? 0xFFE3F4FF : 0xFFBFE6FF);
                 }
                 for (int i = 0; i < 8; i++) {                              // wind that runs off behind the feet
                     float u = Mth.frac(rnd(seed, i) + age * 0.06f), x = (rnd(seed, i + 20) - 0.5f) * 0.8f;
@@ -437,38 +460,89 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                     mesh.bar(p, new Vector3f(p).sub(new Vector3f(dir).mul(0.45f)), 0.018f * Mth.sin(u * Mth.PI) * in, i % 2 == 0 ? WHITE : 0xFF9ADCFF);
                 }
             }
-            case MEND -> {
-                for (int i = 0; i < 2; i++) {
-                    float u = Mth.frac(age * 0.012f + i * 0.5f);
-                    mesh.ribbon(row, up(at, 0.15f + 1.7f * u), tilt(0.12f, age * 0.05f), (0.62f - 0.1f * u) * in * Math.min(1f, Mth.sin(u * Mth.PI) * 3f), 0.08f, age * 0.05f, col, segs + 4);
+            case MEND -> {                                                   // two strands of green light climb round the body, one written ring climbs with them, small crosses rise off
+                for (int i = 0; i < 2; i++) for (int k = 0; k < 9; k++) {
+                    float u = Mth.frac(age * 0.010f) + k * 0.05f, v = u + 0.05f, a = u * 9f + i * Mth.PI, b = v * 9f + i * Mth.PI;
+                    if (v > 1.4f) continue;
+                    mesh.bar(new Vector3f(at.x + Mth.cos(a) * 0.52f, at.y + 0.1f + 1.4f * u, at.z + Mth.sin(a) * 0.52f), new Vector3f(at.x + Mth.cos(b) * 0.52f, at.y + 0.1f + 1.4f * v, at.z + Mth.sin(b) * 0.52f),
+                            0.022f * Mth.sin((k + 1) / 10f * Mth.PI) * Mth.clamp((1.4f - v) * 5f, 0f, 1f) * in, k > 5 ? 0xFFE6FFE0 : GREEN);
                 }
-                for (int i = 0; i < 6; i++) {
-                    float u = Mth.frac(age * 0.014f + i / 6f), a = i * 2.4f + age * 0.02f, z = Mth.sin(u * Mth.PI) * in;
-                    Vector3f p = new Vector3f(at.x + Mth.cos(a) * 0.7f, at.y + 0.2f + 1.9f * u, at.z + Mth.sin(a) * 0.7f);
-                    mesh.box(p, new Vector3f(0.09f * z, 0, 0), new Vector3f(0, 0.03f * z, 0), new Vector3f(0, 0, 0.03f * z), GREEN);
-                    mesh.box(p, new Vector3f(0.03f * z, 0, 0), new Vector3f(0, 0.09f * z, 0), new Vector3f(0, 0, 0.03f * z), GREEN);
+                float w = Mth.frac(age * 0.010f);
+                mesh.ribbon(row, up(at, 0.25f + 1.4f * w), tilt(0.10f, age * 0.04f), 0.56f * in * Math.min(1f, Mth.sin(w * Mth.PI) * 3f), 0.06f, age * 0.05f, col, segs + 4);
+                for (int i = 0; i < 5; i++) {
+                    float u = Mth.frac(age * 0.014f + i / 5f), a = i * 2.4f + age * 0.02f;
+                    cross(new Vector3f(at.x + Mth.cos(a) * 0.66f, at.y + 0.3f + 1.8f * u, at.z + Mth.sin(a) * 0.66f), side, 0.075f * Mth.sin(u * Mth.PI) * in, GREEN);
                 }
             }
         }
     }
 
-    /** What the World forbids hangs under its sky: a closed gate (warping), a broken spell ball (casting), crossed blades (striking), each behind a red bar. It always faces you. */
+    /** A small plus sign with a light heart, turned to {@code side}. */
+    private void cross(Vector3f p, Vector3f side, float s, int argb) {
+        if (s < 0.004f) return;
+        Vector3f deep = new Vector3f(side.z, 0, -side.x).mul(0.3f * s);
+        mesh.box(p, new Vector3f(side).mul(s), new Vector3f(0, 0.33f * s, 0), deep, argb);
+        mesh.box(p, new Vector3f(side).mul(0.33f * s), new Vector3f(0, s, 0), deep, argb);
+    }
+
+    /** What the World forbids hangs under its sky and always faces you, behind a red bar: somebody who steps into a gate (warping), a magicule with its sparks (casting), a sword (striking). */
     private void ban(int shape, Vector3f c, float r, float age) {
-        float a = age * 0.03f;
         Vector3f n = new Vector3f(-c.x, 0, -c.z);
         if (n.lengthSquared() < 1e-4f) n.set(0, 0, 1);
         n.normalize();
         Vector3f x = new Vector3f(n.z, 0, -n.x);
         mesh.before(0.6f);
-        mesh.ring(c, n, r, r * 0.09f, 0xFFFFC74A, 18);
-        Vector3f low = new Vector3f(x).mul(-0.7f * r).add(c).add(0, -0.7f * r, 0), high = new Vector3f(x).mul(0.7f * r).add(c).add(0, 0.7f * r, 0);
+        for (int i = 0; i < 2; i++) plate(flat(c, x, n, 0, 0, -0.12f * r), x, n, 0, 0, 0.72f * r, 0.72f * r, i * Mth.HALF_PI / 2f, 0xFF0E1435);       // the navy board behind the sign
+        mesh.before(0.59f);
+        mesh.ring(c, n, r, r * 0.09f, 0xFFFFC74A, 16);
         switch (shape) {
-            case OrderRules.WARPING -> { mesh.ball(c, r * 0.5f, 0xFF20104A, 1f, 1f, 2, 12); mesh.ring(c, tilt(0.6f, -a * 3f), r * 0.68f, r * 0.05f, 0xFFB98CFF, 16); }
-            case OrderRules.CASTING -> { for (int i = 0; i < 8; i++) { float b = i * Mth.HALF_PI / 2f + a * 2f, d = r * (0.38f + 0.1f * Mth.sin(age * 0.12f + i)); mesh.cube(new Vector3f(x).mul(Mth.cos(b) * d).add(c).add(0, Mth.sin(b) * d, 0), r * 0.1f, i % 2 == 0 ? 0xFF8FC8FF : PALE); } }
-            default -> { for (int i = -1; i <= 1; i += 2) { mesh.bar(new Vector3f(x).mul(-0.5f * i * r).add(c).add(0, -0.6f * r, 0), new Vector3f(x).mul(0.42f * i * r).add(c).add(0, 0.62f * r, 0), r * 0.06f, WHITE); mesh.bar(new Vector3f(x).mul(-0.52f * i * r).add(c).add(0, -0.3f * r, 0), new Vector3f(x).mul(-0.2f * i * r).add(c).add(0, -0.48f * r, 0), r * 0.05f, 0xFFFFC74A); } }
+            case OrderRules.WARPING -> {
+                Vector3f gate = flat(c, x, n, 0.22f * r, 0.02f * r, 0);
+                mesh.ball(gate, r * 0.50f, 0xFF7A3CFF, 0.55f, 1f, 1, 12);
+                mesh.before(0.58f);
+                mesh.ring(gate, n, r * 0.52f, r * 0.07f, 0xFFB06CFF, 12);
+                mesh.before(0.55f);
+                float step = 0.03f * r * Mth.sin(age * 0.15f);                 // the one who wants to leave: head, body, two legs, an arm already inside
+                plate(c, x, n, -0.40f * r + step, 0.34f * r, 0.13f * r, 0.13f * r, 0, WHITE);
+                plate(c, x, n, -0.40f * r + step, 0.03f * r, 0.12f * r, 0.17f * r, 0, WHITE);
+                plate(c, x, n, -0.16f * r + step, 0.10f * r, 0.17f * r, 0.055f * r, 0, WHITE);
+                plate(c, x, n, -0.52f * r + step, -0.30f * r, 0.06f * r, 0.19f * r, -0.4f, WHITE);
+                plate(c, x, n, -0.28f * r + step, -0.30f * r, 0.06f * r, 0.19f * r, 0.4f, WHITE);
+            }
+            case OrderRules.CASTING -> {
+                float beat = 1f + 0.06f * Mth.sin(age * 0.2f);
+                mesh.ball(c, r * 0.42f * beat, 0xFF5FC8FF, 0.45f, 1f, 2, 12);
+                mesh.before(0.57f);
+                plate(c, x, n, 0, 0, 0.15f * r * beat, 0.15f * r * beat, age * 0.04f, 0xFFEAF6FF);
+                plate(c, x, n, 0, 0, 0.15f * r * beat, 0.15f * r * beat, age * 0.04f + Mth.HALF_PI / 2f, 0xFFBFE0FF);
+                for (int i = 0; i < 9; i++) {                              // sparks on three crossing paths
+                    float q = i * Mth.TWO_PI / 3f + age * 0.07f, t = i / 3 * Mth.PI / 3f, u = Mth.cos(q) * 0.70f * r, v = Mth.sin(q) * 0.24f * r;
+                    float s = (i % 3 == 0 ? 0.095f : 0.065f) * r;
+                    plate(c, x, n, u * Mth.cos(t) - v * Mth.sin(t), u * Mth.sin(t) + v * Mth.cos(t), s, s, Mth.HALF_PI / 2f, i % 2 == 0 ? 0xFF9FD4FF : 0xFFC9A0FF);
+                }
+            }
+            default -> {
+                float t = -Mth.HALF_PI / 2f, d = 0.7071f * r;                   // the sword stands across the bar
+                plate(c, x, n, 0.20f * d, 0.20f * d, 0.10f * r, 0.46f * r, t, 0xFFDDE6F5);
+                mesh.before(0.57f);
+                plate(c, x, n, 0.20f * d, 0.20f * d, 0.028f * r, 0.44f * r, t, WHITE);
+                plate(c, x, n, 0.68f * d, 0.68f * d, 0.070f * r, 0.070f * r, 0, 0xFFDDE6F5);
+                plate(c, x, n, -0.31f * d, -0.31f * d, 0.26f * r, 0.055f * r, t, 0xFFFFC74A);
+                plate(c, x, n, -0.50f * d, -0.50f * d, 0.050f * r, 0.15f * r, t, 0xFF9A5A32);
+                plate(c, x, n, -0.70f * d, -0.70f * d, 0.085f * r, 0.085f * r, t, 0xFFFFC74A);
+            }
         }
         mesh.before(0.5f);
-        mesh.bar(low, high, r * 0.08f, RED);
+        mesh.bar(flat(c, x, n, -0.68f * r, 0.68f * r, 0.1f * r), flat(c, x, n, 0.68f * r, -0.68f * r, 0.1f * r), r * 0.075f, RED);
+    }
+
+    /** The point (right, high, near) of a sign that hangs at c. */
+    private static Vector3f flat(Vector3f c, Vector3f x, Vector3f n, float right, float high, float near) { return new Vector3f(x).mul(right).add(n.x * near, high, n.z * near).add(c); }
+
+    /** One thick piece of a sign: where, half its width and height, and how far it is turned. */
+    private void plate(Vector3f c, Vector3f x, Vector3f n, float right, float high, float wide, float tall, float turn, int col) {
+        float cs = Mth.cos(turn), sn = Mth.sin(turn);
+        mesh.box(flat(c, x, n, right, high, 0), new Vector3f(x).mul(cs * wide).add(0, sn * wide, 0), new Vector3f(x).mul(-sn * tall).add(0, cs * tall, 0), new Vector3f(n).mul(0.05f * Math.min(wide, tall) + 0.02f), col);
     }
 
     /** One block of the air giant: where it sits on a player-sized body, how big, times {@code k}. */

@@ -45,6 +45,7 @@ public final class OrderClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(WHEEL));
+        modBus.addListener(SteelLayer::addLayers);
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_seals"), (g, d) -> SafeCast.client("neworder.hud", () -> hud(g, d.getGameTimeDeltaPartialTick(true)))));
         OrderNet.clientSeals = s -> { seals = s.seals(); since = now(); };
         OrderNet.clientFull = f -> { Minecraft mc = Minecraft.getInstance(); if (mc.screen == null && mc.player != null) mc.setScreen(new OrderDropScreen(OrderRules.rule(f.rule()))); };

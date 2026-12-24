@@ -93,7 +93,7 @@ public final class OrderRules {
                 case NO_HEALING -> "%s blocks round the spot: no foe inside can heal at all";
                 default -> "%s blocks round the spot: no foe inside can heal, and half of what they would heal goes to you";
             };
-            case BIND -> "chained to the ground: cannot walk, jump, fly or cast";
+            case BIND -> "chained to the ground at most 5 s (a player 3 s, a boss 1 s): cannot walk, jump, fly or cast";
             case VOLLEY -> "shoot: up to %s of your shots chase the foe you look at";
             case CATCH -> "stops the next enemy shot that comes near and throws it back";
             case WALL -> "a wall %s blocks wide and %s high: stops foes and shots";

@@ -23084,7 +23084,7 @@
   "anime_multiverse.neworder.gives.vacuum.stolen_healing": "%s blocks round the spot: no foe inside can heal, and half of what they would heal goes to you",
   "anime_multiverse.skill.mode.neworder.vacuum.stolen_healing": "Stolen Healing",
   "anime_multiverse.skill.msg.neworder.spoken.vacuum.stolen_healing": "every healing here is mine",
-  "anime_multiverse.neworder.gives.bind": "chained to the ground: cannot walk, jump, fly or cast",
+  "anime_multiverse.neworder.gives.bind": "chained to the ground at most 5 s (a player 3 s, a boss 1 s): cannot walk, jump, fly or cast",
   "anime_multiverse.neworder.gives.volley": "shoot: up to %s of your shots chase the foe you look at",
   "anime_multiverse.neworder.gives.catch": "stops the next enemy shot that comes near and throws it back",
   "anime_multiverse.neworder.gives.wall": "a wall %s blocks wide and %s high: stops foes and shots",
