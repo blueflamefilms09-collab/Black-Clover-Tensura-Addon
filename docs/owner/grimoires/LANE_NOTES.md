@@ -19,14 +19,24 @@ Rejected: a true merge into one skill (every save converted, a second conversion
 - A key set to Grimoire page N casts a different spell after Next Book.
 - The Codex still lists each book's pages (that is wanted for now).
 
-## The new book model: PREVIEW, waiting for the owner's yes (nothing in the mod reads it)
+## Slice 2: the clover grimoires (the generator upgraded)
 
-Asked for by the owner on 2026-12-24: "rebuild my grimoires, in better quality, the way a grimoire would look, from Black Clover", and an animated version.
+Asked for by the owner on 2026-12-24: keep the page turning and the smooth opening and closing of the film, give every style its own book, and "upgrade the current grimoire generator" of the mod with it.
 
-- **Made in Blender** (`bpy` 5.3): `tools/blender/grimoire_clover.py` (model, painted covers, stills), `tools/blender/grimoire_clover_anim.py` (the film). Pictures: `docs/owner/grimoires/previews/`.
-- **What it is:** a slimmer book, a large raised clover / spade in a ring instead of the octagon plate, engraved corner mounts, a round spine with five bands, one clean stamped pattern per magic,
-  full pages (the old runes stop half-way across the page), a torn Asta book with cracks and a broken ring.
-- **Six looks drawn:** Fire, Wind four-leaf, Anti-Magic five-leaf, Water, Dark, Bone spade. The other magics each still need a pattern; heart, diamond and the special emblems still need a raised shape.
-- **If yes, it is a REPLACEMENT of the look** of `GrimoireRevampPlan`; the present book stays behind a client setting, as `visual.classicGrimoires` does for the first one. Item ids and icons stay.
-- **Cost:** 410 to 468 quads closed, 431 to 488 open. The mod's limit is 420 closed: trim it (inner faces of the page block and rings) before it goes in. Far owners keep the cheap classic book.
-- **Not known:** how it looks in the game's own light. The film's opening, page turning, circle and sparks are a target; today's game has three opening steps and its own ring and motes. Time Magic effects stay untouched.
+- **NEW:** every one of the 105 magics has its own book: one of nine shapes (bound, tall, torn, silk, cord, bone, plate, crystal, bark), its own leather, engraved cover, spine, handwriting, page picture and
+  spell circle. Named owners who share a magic have their own sheets (Mereoleona, Leopold, Magna, Langris, Karna, Floga, Gadjah, Lolopechka). Fusion books carry both parents' covers, cut diagonally.
+  All 14 covers have a raised emblem.
+- **NEW:** smooth opening and closing, six pages turning when the book opens, three on a change of spell, a circle and the magic's signs round the book, a flash on a cast.
+- **NEW:** client setting `visual.cloverGrimoires` in `nusmp/nusmp-grimoire-client.toml` (default true). false = the book of before, exactly. `visual.classicGrimoires` still wins over both.
+- **REPLACED (look only, behind that setting):** the one-shape revamp book, its three opening steps, rune ring and halo, for grimoires.
+- **KEPT:** the revamp and classic books and their code, item ids, inventory of magics and colours, cast bursts and flutter motes, Julius's drum, the two codexes, the cheap classic copy for owners 24 to 64 blocks away,
+  all Time Magic effects. While a picture is still being painted the book of before is shown for a moment.
+- **Removed:** only this lane's own film tool `tools/blender/grimoire_clover_anim.py` (never part of the mod); `tools/grimoire_revamp/preview_clover.py` replaces it.
+- **Made in Blender** (`bpy` 5.3): shapes `tools/blender/grimoire_clover.py`. The cover sheets are drawn by a script, `tools/blender/grimoire_designs.py`. Pictures come from the mod's own Java
+  (`tools/grimoire_revamp/DumpClover.java` + `preview_clover.py`), in `docs/owner/grimoires/previews/`.
+- **Cost, worst case:** at most 700 quads per open book within 24 blocks; nothing over the network, no server work, no entities. Painting a look takes about 10 ms, one at a time, on a background thread.
+  At most 128 looks are kept (0.44 MB of video memory each, 56 MB if all are in use). Jar: about 1.2 MB before compression.
+- **Admin:** `/multiverse grimoire canon <player> <book>` for the named books; any other look with
+  `/give @s anime_multiverse:grimoire[custom_data={Cover:"SPADE",Magic:"ICE"}]` (add `Fusion:"ICE:FLAME"` for a fused one).
+- **Tests:** `CloverGrimoireTest`.
+- **Not known:** how it looks in the game's own light and in first person; nothing was seen in a running game.

@@ -13,6 +13,7 @@ public final class GrimoireRevampConfig {
     private static final ModConfigSpec.BooleanValue CLASSIC;
     private static final ModConfigSpec.BooleanValue SMOOTH_SNEAK;
     private static final ModConfigSpec.BooleanValue SKILL_COLOURS;
+    private static final ModConfigSpec.BooleanValue CLOVER;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -25,6 +26,9 @@ public final class GrimoireRevampConfig {
                 .define("smoothSneak", true);
         SKILL_COLOURS = b.comment("Skill names are drawn in the colour of their class like the Skill Books mod (Extra amber, Unique aqua, Ultimate gold and crimson), as a slow colour wave. Off = plain names. Takes effect at once (5.89.0).")
                 .define("skillNameColours", true);
+        CLOVER = b.comment("The clover grimoires: every magic has its own book (shape, leather, cover, spine, handwriting, page picture and spell circle), it opens and closes smoothly and its pages really turn. "
+                + "Off = the grimoires as they were before (one book shape with a sigil, opening in three steps). classicGrimoires wins over this. Takes effect at once, no restart.")
+                .define("cloverGrimoires", true);
         b.pop();
         SPEC = b.build();
     }
@@ -39,6 +43,11 @@ public final class GrimoireRevampConfig {
     /** {@code visual.skillNameColours}; true while the file is not loaded. */
     public static boolean skillColours() {
         try { return SKILL_COLOURS.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.cloverGrimoires}, unless {@code visual.classicGrimoires} asks for the oldest look; true while the file is not loaded. */
+    public static boolean clover() {
+        try { return CLOVER.get() && !CLASSIC.get(); } catch (IllegalStateException notLoaded) { return true; }
     }
 
     /** {@code visual.classicGrimoires}; false while the file is not loaded (the safe default is the new look). */
