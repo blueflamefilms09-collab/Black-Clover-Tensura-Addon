@@ -141,12 +141,12 @@ final class HubCards {
         Map<SkillSeries.Series, ResourceLocation> icons = new EnumMap<>(SkillSeries.Series.class);   // the first grimoire's icon stands for Black Clover
         var storage = Minecraft.getInstance().player == null ? null : SkillAPI.getSkillsFrom(Minecraft.getInstance().player);
         if (storage != null) {
-            for (ManasSkillInstance inst : new ArrayList<>(storage.getLearnedSkills())) {
+            for (ManasSkillInstance inst : new ArrayList<>(com.newuniverse.nusmp.grimoireone.OneGrimoire.visible(storage.getLearnedSkills()))) {
                 var skill = inst.getSkill();
                 var id = skill.getRegistryName();
                 if (id == null || skill instanceof LegacySkill) continue;                                   // retired stubs are not skills the player has
                 var name = skill.getName();
-                String type = skill instanceof GrimoireBook ? "Grimoire" : skill.getClass().getSimpleName();
+                String type = skill instanceof GrimoireBook || skill instanceof com.newuniverse.nusmp.grimoireone.OneGrimoireSkill ? "Grimoire" : skill.getClass().getSimpleName();
                 var series = SkillSeries.of(id.getNamespace(), id.getPath(), type);
                 if (skill instanceof GrimoireBook book) icons.putIfAbsent(series, book.getSkillIcon());
                 groups.computeIfAbsent(series, k -> new ArrayList<>()).add(name == null ? id.getPath() : name.getString());

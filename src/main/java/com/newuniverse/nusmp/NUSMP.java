@@ -73,6 +73,7 @@ public class NUSMP {
         com.newuniverse.nusmp.admin.GameRuleList.register(NeoForge.EVENT_BUS);                                  // 6.36.0 (rule 23): /multiverse rules lists every nusmp game rule
         com.newuniverse.nusmp.devil.dual.LawGuard.register(NeoForge.EVENT_BUS);                                  // 6.93.0: Tensura Law Manipulation cannot strip this mod's effects
         com.newuniverse.nusmp.skill.admin.SkillAdminSelfTests.register();
+        com.newuniverse.nusmp.grimoireone.OneGrimoire.init(modEventBus, modContainer);                          // the one Grimoire skill (server setting grimoire.oneSkill, self-test grimoire.one)
         com.newuniverse.nusmp.multiverse.sections.SectionService.register(NeoForge.EVENT_BUS);                  // 6.30.0: the anime sections of the Sanctuary (Black Clover first)
         com.newuniverse.nusmp.multiverse.sections.SectionSelfTests.register();
         com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEvents.register(NeoForge.EVENT_BUS);           // Sandalphon's passives, the conditions, the sigil's execution

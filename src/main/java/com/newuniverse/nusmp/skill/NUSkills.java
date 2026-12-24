@@ -363,4 +363,9 @@ public final class NUSkills {
     // ---- New Order (docs/new_order.md, skill/neworder). Registered last ----
     public static final DeferredHolder<ManasSkill, NewOrderSkill> NEW_ORDER = SKILLS.register("new_order", NewOrderSkill::new);
     public static final DeferredHolder<ManasSkill, ThemisSkill> THEMIS = SKILLS.register("themis", ThemisSkill::new);
+
+    /** The one Grimoire skill: a face over the books, not a grimoire family (not in allGrimoireSkillIds). */
+    public static final DeferredHolder<ManasSkill, com.newuniverse.nusmp.grimoireone.OneGrimoireSkill> GRIMOIRE =
+            SKILLS.register("grimoire", com.newuniverse.nusmp.grimoireone.OneGrimoireSkill::new);
+
 }
