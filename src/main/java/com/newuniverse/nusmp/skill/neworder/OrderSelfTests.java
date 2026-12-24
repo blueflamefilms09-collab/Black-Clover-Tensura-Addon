@@ -16,7 +16,7 @@ final class OrderSelfTests {
             var order = NUSkills.NEW_ORDER.get(); var themis = NUSkills.THEMIS.get();
             if (!"new_order".equals(order.getRegistryName().getPath()) || !"themis".equals(themis.getRegistryName().getPath())) return Result.fail("wrong id");
             if (order.getType() != Skill.SkillType.UNIQUE || themis.getType() != Skill.SkillType.ULTIMATE || themis.ultimateClass() != UltimateClass.LORD) return Result.fail("wrong type or class");
-            if (order.getModes(order.createDefaultInstance()) != OrderRules.NEW_ORDER_MODES || themis.getModes(themis.createDefaultInstance()) != OrderRules.Rule.values().length) return Result.fail("wrong number of rules");
+            if (order.getModes(order.createDefaultInstance()) != OrderRules.NEW_ORDER_MODES + 1 || themis.getModes(themis.createDefaultInstance()) != OrderRules.Rule.values().length + 1) return Result.fail("wrong number of rules");
             if (OrderConfig.themis() && !SkillEvolution.hasPath("new_order", "themis")) return Result.fail("New Order does not evolve into Themis");
             return Result.ok("newOrder=" + OrderConfig.enabled(s.overworld()) + ", evolveMinEp=" + (long) OrderConfig.evolveMinEp() + ", maxFields=" + OrderConfig.maxFields());
         });

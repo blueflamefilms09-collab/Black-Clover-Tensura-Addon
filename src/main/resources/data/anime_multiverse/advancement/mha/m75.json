@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:mha/m25",
+  "display": {
+    "icon": {
+      "id": "minecraft:shield"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.m75.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.m75.desc"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_m75": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "arg": "m75"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_m75"
+    ]
+  ],
+  "rewards": {
+    "experience": 20
+  }
+}

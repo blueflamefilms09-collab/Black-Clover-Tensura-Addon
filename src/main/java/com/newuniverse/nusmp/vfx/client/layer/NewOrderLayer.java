@@ -99,6 +99,8 @@ public final class NewOrderLayer extends AbstractVfxLayer {
         for (long[] s : GIANTS.values()) if (s[0] == key) s[1] = Math.min(s[1], level.getGameTime() + 8);
     }
 
+    private final Vector3f face = new Vector3f();                            // the viewer's level look while their own effect is drawn in first person, else zero
+
     @Override
     public void render(VfxInstance inst, VfxRenderContext ctx, VfxVertexBuffer buf) {
         int phase = OrderRules.fxPhase(inst.seed);
@@ -116,7 +118,13 @@ public final class NewOrderLayer extends AbstractVfxLayer {
         Vector3f at = ctx.rel(inst.from(ctx));
         Rule rule = OrderRules.fxRule(inst.seed);
         boolean mine = own(inst, rule);
-        mesh.begin(age > 60f && mine ? out * 0.3f : out);
+        face.zero();
+        if (mine) {
+            var look = net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getLookVector();
+            face.set(look.x(), 0, look.z());
+            if (face.lengthSquared() > 1e-6f) face.normalize();
+        }
+        mesh.begin(age > 60f && mine && rule != Rule.WEAPON ? out * 0.3f : out);       // faint swords looked broken: they stay solid
         mesh.noRings(mine && !OrderRules.ownRingsSeen);
         float gap = Math.max(0f, at.length() - inst.power);                 // from a wide field you measure to its edge
         if (gap * gap > SIMPLE_BEYOND_SQR || ++full > FULL) mesh.ring(up(at, 0.3f), UP, inst.power * in, 0.08f + inst.power * 0.015f, inst.color, 20);
@@ -211,6 +219,7 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                     for (int i = 0; i < n; i++) {
                         float turn = age * 0.045f + Mth.TWO_PI * i / n;
                         Vector3f out1 = new Vector3f(Mth.cos(turn), 0, Mth.sin(turn)), tangent = new Vector3f(-out1.z, 0, out1.x);
+                        if (out1.dot(face) > 0.75f) continue;                  // a sword of your own right before your eyes
                         Vector3f hilt = up(at, 0.45f + 0.35f * in + 0.09f * Mth.sin(age * 0.11f + i * 2.1f)).add(new Vector3f(out1).mul(1.3f));
                         FlagSword.draw(mesh, hilt, new Vector3f(out1).mul(0.16f).add(0, 1, 0), tangent, scale, blade, n <= 3 && detail > 0.6f);
                         if (n <= 3) mesh.ring(up(hilt, -0.42f * scale), UP, 0.11f * scale, 0.012f, PALE, 10);

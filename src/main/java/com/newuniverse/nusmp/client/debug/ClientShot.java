@@ -820,7 +820,7 @@ public final class ClientShot {
     /** A rule of New Order pressed and held for its full second. */
     private static void speak(Minecraft mc, net.minecraft.world.entity.player.Player p, String rule) {
         onServer(mc, p, sp -> {
-            int mode = com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(rule).ordinal();
+            int mode = com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(rule).ordinal() + 1;
             for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
                 if (i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill skill) { skill.onPressed(i, sp, 0, mode); skill.onHeld(i, sp, 20, mode); i.markDirty(); say("neworder: spoke " + rule); }
         });

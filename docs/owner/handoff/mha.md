@@ -62,3 +62,12 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 
 ## Next power (owner, 2026-12-24): One For All
 The owner's design pack is in `docs/owner/mha/one_for_all/` (read `READ_ME_FIRST.md`). Not started; build after New Order's in-game check. The reference zip mentioned there is study-only and must never be committed.
+
+## New Order, fixes from the owner's v4 pack (2026-12-24)
+- CHANGED: the first ability (mode 0) opens the Rule Wheel; the `;` key still works. The 18 rules moved up one mode, so a key that already held a rule holds the one before it: pick it again on the wheel.
+- NEW: always-on passive (fall damage and knockback halved; Themis a quarter) and a toggle passive (names over foes in sight within 24 blocks, Themis 32).
+- NEW: 18 advancements in a My Hero Academia tab (shared background, as the tab tests require).
+- CHANGED: new New Order and Themis icons; the rule markers sit on the right side; swords stay solid and the one in front of your eyes is hidden in first person.
+- KEPT: the 3D balls. Matching them to the new rule icons is to be shown as a mock-up first.
+- Cost: names are client only (one sight line per named foe per frame, in range only); passives are one skill lookup per fall or knockback of a player.
+- Not seen in a game: passives, toggle, advancements.

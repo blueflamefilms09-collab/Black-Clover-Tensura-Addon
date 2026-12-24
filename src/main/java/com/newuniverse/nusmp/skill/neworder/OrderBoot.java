@@ -34,6 +34,7 @@ public final class OrderBoot {
         NeoForge.EVENT_BUS.addListener(EventPriority.LOW, NewOrderEffects::onIncoming);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onDamaged);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onFall);
+        NeoForge.EVENT_BUS.addListener(NewOrderEffects::onKnockback);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onHeal);
         NeoForge.EVENT_BUS.addListener(NewOrderEffects::onEffect);
         NeoForge.EVENT_BUS.addListener(EventPriority.HIGH, NewOrderEffects::onTeleport);
