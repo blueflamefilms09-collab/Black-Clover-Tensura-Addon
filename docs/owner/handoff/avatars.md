@@ -291,6 +291,7 @@ The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09
 - After Legion, avatars that came from far away stayed stored. Their places now stay loaded for those 20 s and they go home.
 - Body Swap into another dimension pulled the swapped avatar back through with you.
 - The bag now stacks equal items.
+- A new avatar on its way to its far landing place waits up to 30 s for that land to load (before: 10 s, then another place, so on a slow server it could end up beside you).
 
 **KEPT:** everything else. **SETTINGS** (`nusmp-avatars-server.toml`): `avatarLendAll` (false = traits only, as before), `avatarJobs` (false = the two orders only guard), `avatarConvergence` (takes the place of `avatarNovel`).
 **ADMIN:** `/avatarpath order <number> train|work`; the rest as before.

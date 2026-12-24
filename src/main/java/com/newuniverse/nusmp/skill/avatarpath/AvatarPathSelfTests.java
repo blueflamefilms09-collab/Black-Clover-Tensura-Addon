@@ -218,7 +218,7 @@ final class AvatarPathSelfTests {
             if (level.isLoaded(far)) return Result.fail("the far place is already loaded, the test says nothing");
             if (!AvatarGod.legion(p, held, o, () -> true)) return Result.fail("Legion refused");
             if (!one.out || !two.out || !three.out) return Result.fail("Legion did not call everyone");
-            if (!wait(level, () -> level.isLoaded(far))) return Result.fail("the far home was not kept for the legion");
+            if (!wait(level, 15, () -> level.isLoaded(far))) return Result.fail("the far home was not kept for the legion");
             AvatarGod.endLegion(p);
             if (!one.out || !two.out || three.out) return Result.fail("after Legion: " + one.out + " " + two.out + " " + three.out);
             if (!net.minecraft.core.BlockPos.of(two.pos).closerThan(far, 3)) return Result.fail("the far avatar went to " + net.minecraft.core.BlockPos.of(two.pos).toShortString());
@@ -271,9 +271,9 @@ final class AvatarPathSelfTests {
         }
     }
 
-    /** Lets chunks load as they would between ticks, 15 s at most. */
-    private static boolean wait(net.minecraft.server.level.ServerLevel level, java.util.function.BooleanSupplier until) {
-        long end = System.nanoTime() + 15_000_000_000L;
+    /** Lets chunks load as they would between ticks. */
+    private static boolean wait(net.minecraft.server.level.ServerLevel level, int seconds, java.util.function.BooleanSupplier until) {
+        long end = System.nanoTime() + seconds * 1_000_000_000L;
         while (!until.getAsBoolean()) {
             if (System.nanoTime() > end) return false;
             if (!level.getChunkSource().pollTask()) java.util.concurrent.locks.LockSupport.parkNanos(1_000_000);
@@ -353,10 +353,10 @@ final class AvatarPathSelfTests {
             if (AvatarPathConfig.spawnDistance() < 300) return Result.ok("borrowed skills, form, field and training work; far landing is off");
             AvatarLanding.send(p, i);
             long[] next = {0};
-            if (!wait(level, () -> {
+            if (!wait(level, 40, () -> {
                 if (System.nanoTime() > next[0]) { AvatarLanding.tick(s, id -> id.equals(p.getUUID()) ? p : s.getPlayerList().getPlayer(id)); next[0] = System.nanoTime() + 1_000_000_000L; }
                 return i.out;
-            })) return Result.fail("it never arrived");
+            })) return Result.fail("it never arrived: " + AvatarLanding.waiting());
             double way = Math.sqrt(net.minecraft.core.BlockPos.of(i.pos).distSqr(p.blockPosition()));
             if (way < 300) return Result.fail("it landed only " + (int) way + " blocks away");
             return Result.ok("borrowed skills, form, field, training and a landing " + (int) way + " blocks away work");
