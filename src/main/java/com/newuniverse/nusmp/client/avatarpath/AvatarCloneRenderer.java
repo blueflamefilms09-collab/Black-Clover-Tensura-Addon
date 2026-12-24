@@ -59,6 +59,10 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         else (body.slim() ? slim : wide).render(e, yaw, partial, pose, buffers, light);
     }
 
+    /** The creation screen's body (a negative id, never a real entity) wears no name tag. */
+    @Override
+    protected boolean shouldShowName(CloneEntity e) { return e.getId() >= 0 && super.shouldShowName(e); }
+
     /** The texture at {@code path} with the chosen hair and eye colours. */
     private static ResourceLocation texture(String path, AvatarLooks.Body body, int hair, int eyes) {
         ResourceLocation from = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, path);
@@ -132,6 +136,9 @@ public final class AvatarCloneRenderer extends CloneRenderer {
             AvatarPathNet.Look look = LOOKS.get(e.getId());
             return texture("textures/entity/avatar/" + look.family().toLowerCase(java.util.Locale.ROOT) + ".png", AvatarLooks.BODIES.get(look.family()), look.hair(), look.eyes());
         }
+
+        @Override
+        protected boolean shouldShowName(CloneEntity e) { return e.getId() >= 0 && super.shouldShowName(e); }
 
         @Override
         protected void scale(CloneEntity e, PoseStack pose, float partial) {

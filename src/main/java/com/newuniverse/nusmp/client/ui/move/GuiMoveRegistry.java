@@ -198,6 +198,7 @@ public final class GuiMoveRegistry {
         fixed("gui_scale:system_stats", "a full-window stat screen: nothing to move");
         fixed("gui_scale:arts_bar", "no layer of this name is registered anywhere in this mod, so there is nothing to move");
         fixed("client/avatarpath/MindWebScreen.java", "the Mind Web: a centred full screen that scales to the window, so it is not moved");
+        fixed("client/avatarpath/AvatarCreatorScreen.java", "the avatar workshop: a centred full screen that scales to the window, so it is not moved");
     }
 
     public static List<Element> all() { return Collections.unmodifiableList(ALL); }

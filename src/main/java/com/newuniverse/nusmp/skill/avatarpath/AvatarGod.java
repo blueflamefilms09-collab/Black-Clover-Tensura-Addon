@@ -142,7 +142,7 @@ public final class AvatarGod {
 
     // ------------------------------------------------------------------ Legion
     static boolean legion(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Owner o, java.util.function.BooleanSupplier pay) {
-        if (LEGIONS.containsKey(p.getUUID())) return false;
+        if (LEGIONS.containsKey(p.getUUID())) { AvatarPathService.say(p, "legion_here", "Your legion already stands with you."); return false; }
         List<AvatarRoster.Individual> all = o.avatars.values().stream().filter(AvatarGod::able).toList();
         if (all.isEmpty()) { AvatarPathService.say(p, "none", "You have no avatar yet."); return false; }
         Vec3 at = AvatarPathService.spot(p);
@@ -155,7 +155,8 @@ public final class AvatarGod {
             if (live != null) AvatarPathService.snapshot(live, i);
             backs.add(new Back(i.id, i.out, i.dimension, i.pos));
             if (i.out) AvatarPathService.dismiss(p.server, p.getUUID(), i);
-            AvatarPathService.deploy(p, instance, i, at);
+            Vec3 own = AvatarPathService.spot(p, backs.size() - 1);
+            AvatarPathService.deploy(p, instance, i, own == null ? at : own);
         }
         LEGIONS.put(p.getUUID(), new Legion(System.currentTimeMillis() + LEGION_SECONDS * 1000L, backs));
         AvatarPathService.say(p, "legion", "Your legion stands with you for %s seconds.", LEGION_SECONDS);
@@ -317,7 +318,7 @@ public final class AvatarGod {
                 if (level.getEntity(e.getKey()) instanceof CloneEntity c && AvatarPathService.isAvatar(c)) {
                     var t = c.getPersistentData().getCompound(AvatarPathService.TAG);
                     var i = AvatarRoster.get(server).find(t.getUUID("owner"), t.getUUID("id"));
-                    if (i != null) AvatarPathService.applyOrder(c, i.order);
+                    if (i != null) AvatarPathService.applyOrder(c, i);
                 }
         }
     }

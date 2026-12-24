@@ -13,11 +13,11 @@ import java.util.UUID;
 
 /**
  * Creator of Avatars (Unique): one mind, many real bodies (docs/owner/handoff/avatars_path). Each body is a Tensura clone ({@link ICloning}); the avatar itself lives in
- * the world's records. Modes (append-only): 0 Make Avatar (press twice), 1 Deploy, 2 Dismiss, 3 Focus/Return, 4 Orders. Sneak and press any but Make to choose which avatar.
+ * the world's records. Modes (append-only): 0 Make Avatar (opens the workshop), 1 Deploy, 2 Dismiss, 3 Focus/Return, 4 Orders. Sneak and press any but Make to choose which avatar.
  */
 public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     static final SkillText TEXT = SkillText.of("creator_of_avatars", "Creator of Avatars",
-            "Unique. One mind, many real bodies. Make Avatar fills an empty place with a new person of its own; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Possess puts you inside one: your body waits where you left it, and a blow to it pulls you back. Watch steers one from afar. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: the ladder bought with Karma, races, traits, Cloud and Projection. /avatarpath name to name them.");
+            "Unique. One mind, many real bodies. Make Avatar opens the workshop, where you shape a new person of its own: race, looks, name and skills; Dismiss stores it whole, wounds and gear; Deploy brings the same one back. A destroyed avatar is gone, and its place opens again only after seven days. Possess puts you inside one: your body waits where you left it, and a blow to it pulls you back. Watch steers one from afar. Orders: follow, hold, guard, retreat. Sneak and press Deploy to choose. Mind Web opens the screen: your avatars, the ladder bought with Karma, traits, Cloud and Projection.");
 
     public static final int MAKE = 0, DEPLOY = 1, DISMISS = 2, FOCUS = 3, ORDERS = 4, WEB = 5;
 
@@ -70,7 +70,6 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     }
 
     public static void forget(UUID player) {
-        AvatarPathSkillOps.forget(player);
         com.newuniverse.nusmp.skill.avatarpath.AvatarActions.forget(player);
     }
 }

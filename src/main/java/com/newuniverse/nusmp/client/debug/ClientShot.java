@@ -356,6 +356,8 @@ public final class ClientShot {
                     io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).learnSkill(creator);
                     var roster = com.newuniverse.nusmp.skill.avatarpath.AvatarRoster.get(sp.server);
                     roster.owner(sp.getUUID(), System.currentTimeMillis()).bought.addAll(java.util.EnumSet.allOf(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Unlock.class));
+                    roster.owner(sp.getUUID(), System.currentTimeMillis()).cloud.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                    roster.owner(sp.getUUID(), System.currentTimeMillis()).cloud.setItem(2, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE, 12));
                     var held = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).orElseThrow();
                     var look = sp.getLookAngle().multiply(1, 0, 1).normalize();
                     var side = new net.minecraft.world.phys.Vec3(-look.z, 0, look.x);
@@ -383,12 +385,19 @@ public final class ClientShot {
             case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
             case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
             case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
-            case 112 -> { shot(mc, "system_avatars_10_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
-            case 103 -> { shot(mc, "system_avatars_1_web"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showLooks(true); stage = 109; wait = 15; }
-            case 109 -> { shot(mc, "system_avatars_7_look"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showLooks(false); avatarTab(mc, 2); stage = 104; wait = 15; }
+            case 112 -> { shot(mc, "system_avatars_10_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
+            case 116 -> { mc.getToasts().clear(); avatarScene(mc, p, AvatarShots::answer); stage = 103; wait = 15; }
+            case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
+            case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); mc.getToasts().clear(); stage = 113; wait = 15; }
+            case 113 -> { shot(mc, "system_avatars_11_create"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 1); mc.getToasts().clear(); stage = 114; wait = 15; }
+            case 114 -> { shot(mc, "system_avatars_12_create_skills"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 115; wait = 30; }
+            case 115 -> { avatarTab(mc, 2); stage = 104; wait = 15; }
             case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
             case 105 -> { shot(mc, "system_avatars_3_orders"); mc.setScreen(null); avatarScene(mc, p, sp -> { com.newuniverse.nusmp.skill.avatarpath.AvatarGod.evolve(sp); AvatarShots.open(sp); }); stage = 106; wait = 40; }
-            case 106 -> { shot(mc, "system_avatars_4_god"); avatarTab(mc, 4); stage = 107; wait = 15; }
+            case 106 -> { shot(mc, "system_avatars_4_god"); avatarTab(mc, 3); stage = 117; wait = 15; }
+            case 117 -> { shot(mc, "system_avatars_13_cloud"); avatarScene(mc, p, AvatarShots::maker); stage = 118; wait = 30; }
+            case 118 -> { mc.getToasts().clear(); shot(mc, "system_avatars_14_create_god"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 119; wait = 30; }
+            case 119 -> { avatarTab(mc, 4); stage = 107; wait = 15; }
             case 107 -> { shot(mc, "system_avatars_5_powers"); avatarTab(mc, 5); stage = 108; wait = 60; }
             case 108 -> { shot(mc, "system_avatars_6_map"); mc.setScreen(null); stage = 99; wait = 10; }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
@@ -641,6 +650,11 @@ public final class ClientShot {
     }
 
     private static final class AvatarShots {
+        static void maker(net.minecraft.server.level.ServerPlayer sp) {
+            com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).ifPresent(i -> i.getSkill().onPressed(i, sp, 0, 0));
+        }
+        /** The answer of a button shows on the screen itself. */
+        static void answer(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "evolve", 1, ""); }
         static void open(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "open", 0, ""); }
     }
 
@@ -678,7 +692,7 @@ public final class ClientShot {
     private static void keepClear(Minecraft mc) {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
-                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {

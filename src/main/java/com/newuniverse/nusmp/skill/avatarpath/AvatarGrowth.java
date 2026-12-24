@@ -6,8 +6,8 @@ import io.github.manasmods.manascore.race.api.RaceAPI;
 import io.github.manasmods.manascore.skill.api.ManasSkill;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import io.github.manasmods.tensura.entity.human.CloneEntity;
+import io.github.manasmods.tensura.race.template.EvolutionRequirement;
 import io.github.manasmods.tensura.race.TensuraRace;
-import io.github.manasmods.tensura.storage.TensuraStorages;
 import io.github.manasmods.tensura.util.EnergyHelper;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
@@ -93,15 +93,22 @@ public final class AvatarGrowth {
         deed(o, i, boss ? AvatarRules.Deed.BOSS : AvatarRules.Deed.KILL, victim.getType().builtInRegistryHolder().key().location().toString(), System.currentTimeMillis());
         ServerPlayer owner = server.getPlayerList().getPlayer(t.getUUID("owner"));
         if (owner != null) {
-            var mine = TensuraStorages.getExistenceFrom(c);
-            double cap = AvatarRules.avatarEpCap(EnergyHelper.getMaxEP(owner), o.god);
-            double gain = EnergyHelper.getMaxEP(victim) * 0.1;
-            if (gain > 0 && mine.getEP() < cap) {
-                mine.setEP(Math.min(cap, mine.getEP() + gain));
-                mine.markDirty();
-            }
+            grow(c, EnergyHelper.getMaxEP(victim) * 0.1, AvatarRules.avatarEpCap(EnergyHelper.getMaxEP(owner), o.god));
         }
         roster.setDirty();
+    }
+
+    /** Raises the body's own maximum, which is what Tensura's evolutions ask for. Its current energy fills up by itself. */
+    static void grow(CloneEntity c, double gain, double cap) {
+        double add = Math.min(gain, cap - EnergyHelper.getBaseMaxEP(c));
+        if (add > 0) EnergyHelper.increaseMaxEP(c, add / 2);                    // Tensura adds the number to magicule and to aura
+    }
+
+    /** A kill made by its maker's own hand from inside it: the deed is the avatar's. */
+    static void possessedKill(ServerPlayer p, AvatarRoster.Individual i, LivingEntity victim) {
+        boolean boss = com.newuniverse.nusmp.balance.BalanceLaw.isBoss(victim);
+        deed(AvatarPathService.owner(p), i, boss ? AvatarRules.Deed.BOSS : AvatarRules.Deed.KILL, victim.getType().builtInRegistryHolder().key().location().toString(), System.currentTimeMillis());
+        AvatarRoster.get(p.server).setDirty();
     }
 
     // ------------------------------------------------------------------ skills
@@ -179,6 +186,17 @@ public final class AvatarGrowth {
         c.getPersistentData().put(SHARED, out);
     }
 
+    /** What a new body of this family knows by birth, for the creation screen. */
+    static List<String> raceSkills(ServerPlayer p, AvatarRules.Family f) {
+        var race = RaceAPI.getRaceRegistry().get(ResourceLocation.parse(f.baseRace));
+        if (race == null) return List.of();
+        try {
+            return race.getIntrinsicSkills(race.createDefaultInstance(), p).stream().map(s -> s.getRegistryName().toString()).toList();
+        } catch (RuntimeException e) {
+            return List.of();
+        }
+    }
+
     // ------------------------------------------------------------------ traits
     /** A new avatar's own trait: from the 500,000 step one at random; from 1,100,000 three are offered and the offer stays until one is taken. */
     static void birthTrait(ServerPlayer p, CloneEntity c, AvatarRoster.Owner o, AvatarRoster.Individual i) {
@@ -210,15 +228,20 @@ public final class AvatarGrowth {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "avatar_medium/" + f.name().toLowerCase(Locale.ROOT)));
     }
 
+    /** The name of one item of a tag, for a message. */
+    static Component example(TagKey<Item> tag) {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(tag).flatMap(set -> set.stream().findFirst()).map(h -> h.value().getDescription()).orElse(Component.literal("-"));
+    }
+
     /** Why this family cannot be made now, or null. Uses nothing up. */
     static Component refusal(ServerPlayer p, AvatarRoster.Owner o, AvatarRules.Family f) {
         if (f == AvatarRules.Family.HUMAN) return null;
-        if (!o.bought.contains(AvatarRules.Unlock.CUSTOMIZE)) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_customize", "Other races need the Customize step.");
+        if (!o.bought.contains(AvatarRules.Unlock.CUSTOMIZE)) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_customize_race", "Other races need the Customize step.");
         double ep = AvatarRules.makeNeedsEp(f, o.god);
         if (EnergyHelper.getMaxEP(p) < ep) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_ep", "That race needs %s existence points.", (long) ep);
         int need = AvatarRules.mediumCount(f, o.god);
         ItemStack held = p.getItemInHand(InteractionHand.OFF_HAND);
-        if (!held.is(medium(f)) || held.getCount() < need) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_medium", "Hold %s of its medium in your off hand (see the Mind Web).", need);
+        if (!held.is(medium(f)) || held.getCount() < need) return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.need_medium", "Hold its medium in your off hand: %s x %s.", need, example(medium(f)));
         return null;
     }
 
@@ -265,8 +288,9 @@ public final class AvatarGrowth {
             next = now.getNextEvolutions(c).stream().filter(r -> wanted.equals(String.valueOf(RaceAPI.getRaceRegistry().getId(r)))).findFirst().orElse(null);
         if (!(next instanceof TensuraRace target)) { AvatarPathService.say(p, "no_evolution", "%s has no further evolution.", i.name); return; }
         boolean last = target.getNextEvolutions(target.createDefaultInstance(), c).isEmpty();
-        if (!force && !met(c, now, target, AvatarRules.evolveFactor(AvatarRules.stage(i.evolutions + 1), last, AvatarPathService.owner(p).god))) {
-            AvatarPathService.say(p, "not_ready", "%s is not ready to evolve.", i.name);
+        Component missing = force ? null : missing(p, i, c, now, target, AvatarRules.evolveFactor(AvatarRules.stage(i.evolutions + 1), last, AvatarPathService.owner(p).god));
+        if (missing != null) {
+            AvatarPathService.say(p, "not_ready", "%s is not ready to evolve: %s", i.name, missing);
             return;
         }
         ResourceLocation id = RaceAPI.getRaceRegistry().getId(target);
@@ -279,18 +303,36 @@ public final class AvatarGrowth {
         AvatarPathService.say(p, "evolved", "%s evolved.", i.name);
     }
 
-    private static boolean met(CloneEntity c, ManasRaceInstance now, TensuraRace target, double factor) {
+    /** The first requirement still open, with how far it is, or null when the avatar may evolve. */
+    static Component missing(ServerPlayer p, AvatarRoster.Individual i, CloneEntity c, ManasRaceInstance now, TensuraRace target, double factor) {
         try {
-            var reqs = new ArrayList<>(target.getEvolutionRequirements(now, c).keySet());
-            double[] progress = new double[reqs.size()];
-            boolean[] numeric = new boolean[reqs.size()];
-            for (int n = 0; n < reqs.size(); n++) {
-                progress[n] = reqs.get(n).getProgress(now, c);
-                numeric[n] = reqs.get(n).getClass().getSimpleName().equals("EPRequirement");
+            for (var r : target.getEvolutionRequirements(now, c).keySet()) {
+                boolean number = r instanceof EvolutionRequirement.EPRequirement;
+                double done = progress(p, i, c, now, r), need = number ? factor : 1;
+                if (!AvatarRecords.evolutionMet(new double[]{done}, new boolean[]{number}, factor))
+                    return Component.empty().append(r.getRequirementComponent(now, c)).append(number && factor != 1 ? " x" + factor : "")
+                            .append(" (" + (int) Math.floor(Math.max(0, Math.min(0.99, done / need)) * 100) + "%)");
             }
-            return AvatarRecords.evolutionMet(progress, numeric, factor);
-        } catch (RuntimeException e) {       // a requirement only a player can answer
-            return false;
+            return null;
+        } catch (RuntimeException e) {
+            org.slf4j.LoggerFactory.getLogger(AvatarGrowth.class).warn("Evolution of avatar {} could not be checked", i.id, e);
+            return Component.literal("?");
         }
+    }
+
+    /**
+     * How far one requirement is met. Tensura asks some of them of players only and answers 0 for any other body, so an avatar answers in its own way: the bosses it has
+     * killed, the name it has from birth, the items its maker carries or has used, and its maker's awakening.
+     */
+    static double progress(ServerPlayer p, AvatarRoster.Individual i, CloneEntity c, ManasRaceInstance now, EvolutionRequirement r) {
+        if (r instanceof EvolutionRequirement.NamedRequirement) return 1;
+        if (r instanceof EvolutionRequirement.BossRequirement boss) return bosses(i) / (double) Math.max(1, boss.getRequirement());
+        double own = r.getProgress(now, c);
+        return r instanceof EvolutionRequirement.ItemCarryingRequirement || r instanceof EvolutionRequirement.ItemConsumeRequirement || r instanceof EvolutionRequirement.AwakenRequirement
+                ? Math.max(own, r.getProgress(now, p)) : own;
+    }
+
+    static int bosses(AvatarRoster.Individual i) {
+        return i.deeds.entrySet().stream().filter(e -> e.getKey().startsWith(AvatarRules.Deed.BOSS.name() + ":")).mapToInt(java.util.Map.Entry::getValue).sum();
     }
 }

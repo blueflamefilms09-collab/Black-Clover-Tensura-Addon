@@ -35,7 +35,7 @@ public final class AvatarRoster extends SavedData {
         public String family = "HUMAN";
         public int evolutions;
         /** Chosen looks: hair and eye colour (0 = the race's own) and height in percent. */
-        public int hair, eyes, size = 100;
+        public int hair, eyes, size = 100, build = 100;
         public AvatarRecords.Persona persona = AvatarRecords.Persona.CALM;
         public long pendingUntil;
         /** Its maker is inside it right now. */
@@ -51,6 +51,9 @@ public final class AvatarRoster extends SavedData {
         public CompoundTag body = new CompoundTag();
         public String dimension = "";
         public long pos;
+
+        /** The order it takes up again once healed, while it retreats on its own; null = none. */
+        public AvatarRecords.Order resume;
 
         public boolean lost() { return lostUntil > 0; }
     }
@@ -117,8 +120,10 @@ public final class AvatarRoster extends SavedData {
                 a.putInt("hair", i.hair);
                 a.putInt("eyes", i.eyes);
                 a.putInt("size", i.size);
+                a.putInt("build", i.build);
                 a.putBoolean("out", i.out);
                 a.putString("order", i.order.name());
+                if (i.resume != null) a.putString("resume", i.resume.name());
                 a.putLong("lostUntil", i.lostUntil);
                 a.put("body", i.body);
                 a.putString("dimension", i.dimension);
@@ -185,8 +190,10 @@ public final class AvatarRoster extends SavedData {
                 i.hair = a.getInt("hair");
                 i.eyes = a.getInt("eyes");
                 i.size = a.contains("size") ? a.getInt("size") : 100;
+                i.build = a.contains("build") ? a.getInt("build") : 100;
                 i.out = a.getBoolean("out");
                 i.order = AvatarRecords.Order.of(a.getString("order"));
+                if (a.contains("resume")) i.resume = AvatarRecords.Order.of(a.getString("resume"));
                 i.lostUntil = a.getLong("lostUntil");
                 i.body = a.getCompound("body");
                 i.dimension = a.getString("dimension");

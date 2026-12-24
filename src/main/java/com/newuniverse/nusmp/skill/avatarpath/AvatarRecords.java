@@ -51,6 +51,9 @@ public final class AvatarRecords {
         }
     }
 
+    /** Health share at which an avatar that came home hurt goes back to its order. */
+    public static final double HEALED = 0.8;
+
     /** How an avatar carries itself: shapes its orders and its short chat lines. */
     public enum Persona {
         CALM, PROUD, FIERCE, QUIET;

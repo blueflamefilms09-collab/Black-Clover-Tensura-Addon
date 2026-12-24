@@ -48,7 +48,13 @@ public final class AvatarPathService {
     }
 
     static void say(ServerPlayer p, String key, String fallback, Object... args) {
-        p.displayClientMessage(SkillMsg.t("avatarpath." + key, fallback, args), true);
+        tell(p, SkillMsg.t("avatarpath." + key, fallback, args));
+    }
+
+    /** On the action bar and, when a menu button caused it, on that menu too: the action bar is hidden behind an open screen. */
+    static void tell(ServerPlayer p, Component what) {
+        p.displayClientMessage(what, true);
+        AvatarActions.note(p, what);
     }
 
     static AvatarRoster.Owner owner(ServerPlayer p) {
@@ -92,7 +98,11 @@ public final class AvatarPathService {
 
     // ------------------------------------------------------------------ make
     /** A free spot for a body within 3 blocks of the owner, or null. */
-    static Vec3 spot(ServerPlayer p) {
+    static Vec3 spot(ServerPlayer p) { return spot(p, 0); }
+
+    /** The free spot after {@code skip} others, so a group does not stand in one block; the last one found when there are fewer. */
+    static Vec3 spot(ServerPlayer p, int skip) {
+        Vec3 last = null;
         AABB box = p.getType().getDimensions().makeBoundingBox(Vec3.ZERO);
         Vec3 look = Vec3.directionFromRotation(0, p.getYRot());
         BlockPos at = p.blockPosition();
@@ -103,11 +113,14 @@ public final class AvatarPathService {
                     BlockPos b = BlockPos.containing(p.getX() + dir.x * r, at.getY() + dy, p.getZ() + dir.z * r);
                     Vec3 v = Vec3.atBottomCenterOf(b);
                     if (!p.level().getBlockState(b.below()).getCollisionShape(p.level(), b.below()).isEmpty()
-                            && p.level().getFluidState(b).isEmpty() && p.level().noCollision(box.move(v))) return v;
+                            && p.level().getFluidState(b).isEmpty() && p.level().noCollision(box.move(v))) {
+                        last = v;
+                        if (skip-- <= 0) return v;
+                    }
                 }
             }
         }
-        return null;
+        return last;
     }
 
     /** Makes the body and its record. The magicule price is already paid; it becomes the avatar's own. */
@@ -116,6 +129,12 @@ public final class AvatarPathService {
     }
 
     static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family) {
+        return make(p, instance, at, magicule, family, i -> { });
+    }
+
+    /** {@code setup} carries the creation screen's choices; it runs before anything is shown, shared or saved. */
+    static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family,
+                                        java.util.function.Consumer<AvatarRoster.Individual> setup) {
         AvatarRoster roster = AvatarRoster.get(p.server);
         AvatarRoster.Owner o = owner(p);
         AvatarRoster.Individual i = new AvatarRoster.Individual();
@@ -126,6 +145,7 @@ public final class AvatarPathService {
         c.removeAllEffects();
         i.family = family.name();
         i.size = family == AvatarRules.Family.GOBLIN ? 85 : family == AvatarRules.Family.DWARF ? 92 : family == AvatarRules.Family.GIANT ? 115 : 100;
+        setup.accept(i);
         AvatarGrowth.race(c, ResourceLocation.parse(family.baseRace));
         // plain clothes of its own; the owner's inventory is never copied
         c.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
@@ -142,7 +162,7 @@ public final class AvatarPathService {
         AvatarGrowth.share(p, c, i);
         AvatarGrowth.birthTrait(p, c, o, i);
         dress(c, i);
-        applyOrder(c, i.order);
+        applyOrder(c, i);
         o.avatars.put(i.id, i);
         o.selected = i.id;
         snapshot(c, i);
@@ -155,7 +175,7 @@ public final class AvatarPathService {
         AttributeInstance inst = c.getAttribute(a);
         if (inst == null) return;
         List.copyOf(inst.getModifiers()).forEach(inst::removeModifier);
-        inst.setBaseValue(p.getAttributeValue(a) * share);
+        inst.setBaseValue((p.getAttributeValue(a) - AvatarExtras.lent(p, a)) * share);      // what an avatar lent you is not yours to share
     }
 
     private static void stamp(CloneEntity c, UUID owner, AvatarRoster.Individual i) {
@@ -210,7 +230,7 @@ public final class AvatarPathService {
             return false;
         }
         AvatarGrowth.share(p, c, i);
-        applyOrder(c, i.order);
+        applyOrder(c, i);
         dress(c, i);
         snapshot(c, i);
         AvatarRoster.get(p.server).setDirty();
@@ -224,7 +244,7 @@ public final class AvatarPathService {
     /** Gives the body its height and tells whoever can see it how to draw it. */
     public static void dress(CloneEntity c, AvatarRoster.Individual i) {
         c.setHeight(i.size / 100f);
-        c.setWidth(i.size / 100f);
+        c.setWidth(i.size * i.build / 10000f);
         c.refreshDimensions();
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(c, look(c, i));
     }
@@ -296,7 +316,7 @@ public final class AvatarPathService {
         ItemStack held = p.getOffhandItem();
         var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.ITEM, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "avatar_vessel"));
         if (i.pendingUntil <= 0 || i.body.isEmpty()) return;
-        if (!held.is(tag)) { say(p, "need_vessel", "Hold a vessel item in your off hand."); return; }
+        if (!held.is(tag)) { say(p, "need_vessel", "Hold a vessel in your off hand: %s.", AvatarGrowth.example(tag)); return; }
         CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), p.level());
         c.load(i.body.copy());
         c.moveTo(p.position());
@@ -335,6 +355,26 @@ public final class AvatarPathService {
         }
     }
 
+    /** Its order the way its persona carries it out: a fierce one attacks on its own, unless it was told to come home. */
+    static void applyOrder(CloneEntity c, AvatarRoster.Individual i) {
+        applyOrder(c, i.order);
+        if (i.persona == AvatarRecords.Persona.FIERCE && i.order != AvatarRecords.Order.RETREAT) SubordinateHelper.setAggressive(c);
+    }
+
+    /** The 5 s look at its wounds: a calm one comes home when badly hurt and takes its order up again once healed. */
+    static void wounds(MinecraftServer server, UUID owner, AvatarRoster.Individual i, double health) {
+        ServerPlayer p = server.getPlayerList().getPlayer(owner);
+        if (i.order != AvatarRecords.Order.RETREAT && i.persona.retreats(health)) {
+            AvatarRecords.Order was = i.order;
+            order(server, owner, i, AvatarRecords.Order.RETREAT);
+            i.resume = was;
+            if (p != null) say(p, "hurt_home", "%s is badly hurt and comes back to you.", i.name);
+        } else if (i.resume != null && health >= AvatarRecords.HEALED) {
+            order(server, owner, i, i.resume);
+            if (p != null) say(p, "healed", "%s has recovered: %s", i.name, AvatarPathSkillOps.orderName(i.order));
+        }
+    }
+
     /** Renames an avatar, out or stored. False when the name is empty after cleaning. */
     static boolean rename(ServerPlayer p, AvatarRoster.Individual i, String raw) {
         String name = AvatarRecords.cleanName(raw);
@@ -350,10 +390,10 @@ public final class AvatarPathService {
     /** Gives the order and applies it to the body if it is loaded (not while its owner steers it: it applies when they return). */
     public static void order(MinecraftServer server, UUID owner, AvatarRoster.Individual i, AvatarRecords.Order order) {
         i.order = order;
+        i.resume = null;
         CloneEntity c = body(server, owner, i);
         if (c != null && !c.isStatic()) {
-            applyOrder(c, order);
-            if (i.persona == AvatarRecords.Persona.FIERCE && order != AvatarRecords.Order.RETREAT) SubordinateHelper.setAggressive(c);
+            applyOrder(c, i);
         }
         AvatarRoster.get(server).setDirty();
     }

@@ -31,6 +31,11 @@ public final class AvatarLooks {
     public static final int[][] EYES = {{0x1F4F8A, 0x5B9AD9}, {0x1D5A3C, 0x54B06A}, {0x8A6A10, 0xE8C24A}, {0x8A1020, 0xFF4050}, {0x6D3A78, 0xC679BD}};
     public static final int[] SIZES = {85, 92, 100, 108, 115};
 
+    public static boolean isSize(int size) {
+        for (int s : SIZES) if (s == size) return true;
+        return false;
+    }
+
     /** A pixel (0xRRGGBB) of a body painted with the race's own colours, under the chosen ones. */
     public static int recolour(Body body, int hair, int eyes, int rgb) {
         if (hair > 0 && hair <= HAIR.length) for (int k = 0; k < body.hair.length; k++) if (rgb == body.hair[k]) return HAIR[hair - 1][k];
