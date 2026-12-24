@@ -21,6 +21,8 @@ Settings: `nusmp-labyrinth-mega-depth-server.toml`, section `[noSkipping]` (also
 
 **Why the elite numbers are not on the health bar:** other rules of the mod read a maximum health of 300 or more as "this is a boss". Like Threat Match, the hit is divided and the bar goes down slower.
 
+**When is an open squad beaten?** When none of it is left and at least half of it was killed. A squad that was swept away because the party ran off comes back when somebody walks in again.
+
 **Old worlds:** a floor is already open when the floor after the next exists (its party has been on).
 
 **Code:** `mega/goal/` (`StairsGoal` and `GoalText` pure, `DungeonGoals`, `GoalData`, `DungeonFlight`, `GoalCommand`), `mega/lockdown/SquadRooms` (pure) and `GuaranteedSquads`, `mega/enc/FloorElite`. Gate: `StairTravel.use`.
