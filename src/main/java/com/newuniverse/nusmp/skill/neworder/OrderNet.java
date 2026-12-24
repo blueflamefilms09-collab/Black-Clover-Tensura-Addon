@@ -1,0 +1,54 @@
+package com.newuniverse.nusmp.skill.neworder;
+
+import com.newuniverse.nusmp.skill.NewOrderRuntime;
+import net.minecraft.network.FriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.neoforged.neoforge.network.PacketDistributor;
+import net.neoforged.neoforge.network.event.RegisterPayloadHandlersEvent;
+
+import java.util.function.Consumer;
+
+/**
+ * The two small packets of New Order: UP {@link Pick} (the rule chosen on the wheel, or one to drop) and DOWN {@link Seals} (what stands in the owner's own seals). The server checks every pick (alive, owns the skill, the
+ * rule is open, at most one pick in four ticks). Worst case: one packet of about 20 bytes each way per change, only to the owner.
+ */
+public final class OrderNet {
+    private OrderNet() {}
+
+    public static volatile Consumer<Seals> clientSeals;
+
+    public record Pick(int rule, boolean drop) implements CustomPacketPayload {
+        public static final Type<Pick> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_pick"));
+        public static final StreamCodec<FriendlyByteBuf, Pick> STREAM_CODEC = StreamCodec.of((b, p) -> { b.writeByte(p.rule); b.writeBoolean(p.drop); }, b -> new Pick(b.readByte(), b.readBoolean()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    /** One seal: the rule in it (-1 = none), the ticks it still has and had (0 = until dropped), the ticks an empty seal still rests. */
+    public record Seal(int rule, int left, int total, int rest) {
+        public static final Seal EMPTY = new Seal(-1, 0, 0, 0);
+    }
+
+    public record Seals(Seal[] seals) implements CustomPacketPayload {
+        public static final int COUNT = OrderRules.GREAT_SLOTS + OrderRules.SMALL_SLOTS;
+        public static final Type<Seals> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_seals"));
+        public static final StreamCodec<FriendlyByteBuf, Seals> STREAM_CODEC = StreamCodec.of(
+                (b, p) -> { for (Seal s : p.seals) { b.writeByte(s.rule); b.writeVarInt(s.left); b.writeVarInt(s.total); b.writeVarInt(s.rest); } },
+                b -> {
+                    Seal[] s = new Seal[COUNT];
+                    for (int i = 0; i < COUNT; i++) s[i] = new Seal(b.readByte(), b.readVarInt(), b.readVarInt(), b.readVarInt());
+                    return new Seals(s);
+                });
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
+    public static void registerPayloads(RegisterPayloadHandlersEvent event) {
+        var r = event.registrar("1").optional();
+        r.playToServer(Pick.TYPE, Pick.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) NewOrderRuntime.pick(sp, p.rule(), p.drop()); }));
+        r.playToClient(Seals.TYPE, Seals.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { Consumer<Seals> c = clientSeals; if (c != null) c.accept(p); }));
+    }
+
+    public static void toClient(ServerPlayer p, Seals s) { if (p.connection != null) PacketDistributor.sendToPlayer(p, s); }
+}

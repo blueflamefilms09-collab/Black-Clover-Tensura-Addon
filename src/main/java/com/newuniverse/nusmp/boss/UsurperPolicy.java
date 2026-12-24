@@ -25,7 +25,7 @@ public final class UsurperPolicy {
     public record Plan(String copyId, int ticks, double drainFraction) {}
 
     /** Words that keep a skill from being copied: the immunities and the Usurper itself (a copy would stack on the boss's own set). */
-    private static final String[] DENY = {"nullification", "usurper", "anti_skill", "tuner", "immortal", "time_stop", "invulnerab"};
+    private static final String[] DENY = {"nullification", "usurper", "anti_skill", "tuner", "immortal", "time_stop", "invulnerab", "new_order", "themis"};
 
     /** Can this skill be copied? Resistances, common, extra and unique skills only, and never a denied one. */
     public static boolean copyable(Seen s) {
