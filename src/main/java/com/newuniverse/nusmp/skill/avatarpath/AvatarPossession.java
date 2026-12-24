@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.skill.avatarpath;
 
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.tensura.ability.subclass.ICloning;
 import io.github.manasmods.tensura.entity.human.CloneEntity;
 import io.github.manasmods.tensura.registry.entity.HumanEntityTypes;
 import net.minecraft.core.BlockPos;
@@ -16,6 +17,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -31,6 +33,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerInteractEvent;
 import net.neoforged.neoforge.event.server.ServerStoppingEvent;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 import java.util.UUID;
@@ -46,6 +49,17 @@ public final class AvatarPossession {
     private static final String KEY = "nusmpPossess", VESSEL = "nusmpVessel";
     private static final ResourceLocation MOD = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "avatar_possession");
     private static final List<Holder<Attribute>> STATS = List.of(Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE, Attributes.ARMOR, Attributes.MOVEMENT_SPEED);
+
+    /** Set while possession itself moves a player between dimensions: nobody follows that. Server thread only. */
+    static boolean moving;
+
+    /** The 5 s look at makers who are inside an avatar: what they see with its eyes is seen by it. */
+    static void look(MinecraftServer server) {
+        for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+            AvatarRoster.Individual i = inside(p);
+            if (i != null) AvatarQuests.check(p, i, null, p.serverLevel(), p.blockPosition());
+        }
+    }
 
     private static CompoundTag record(Player p) {
         CompoundTag persisted = p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
@@ -101,6 +115,9 @@ public final class AvatarPossession {
         i.out = false;
         i.possessed = true;
         roster.setDirty();
+        if (live != null) live.discard();                      // you are it now: nothing stays standing in its place
+        List<ItemStack> bag = AvatarKit.empty(body);
+        i.body = body.saveWithoutId(new CompoundTag());
 
         CloneEntity vessel = new CloneEntity(HumanEntityTypes.CLONE.get(), p.level());
         vessel.tame(p);
@@ -109,6 +126,10 @@ public final class AvatarPossession {
         vessel.setCustomName(p.getName());
         vessel.moveTo(p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getXRot());
         vessel.getPersistentData().putUUID(VESSEL, p.getUUID());
+        for (EquipmentSlot slot : vessel.getAvailableSlots()) {        // to be seen only: never in its bag, never dropped
+            vessel.setItemSlot(slot, p.getItemBySlot(slot).copy());
+            vessel.setDropChance(slot, 0);
+        }
 
         CompoundTag r = new CompoundTag();
         r.putUUID("avatar", i.id);
@@ -129,19 +150,34 @@ public final class AvatarPossession {
         bare(p);
         for (Holder<Attribute> a : STATS) {
             AttributeInstance mine = p.getAttribute(a);
-            if (mine != null) mine.addOrUpdateTransientModifier(new AttributeModifier(MOD, body.getAttributeValue(a) - p.getAttributeValue(a), AttributeModifier.Operation.ADD_VALUE));
+            // a clone needs twice a player's speed number to walk as fast as one
+            double its = a == Attributes.MOVEMENT_SPEED ? ICloning.getConvertedMovementSpeed(body.getAttributeValue(a), false) : body.getAttributeValue(a);
+            if (mine != null) mine.addOrUpdateTransientModifier(new AttributeModifier(MOD, its - p.getAttributeValue(a), AttributeModifier.Operation.ADD_VALUE));
         }
+        AttributeInstance scale = p.getAttribute(Attributes.SCALE);
+        if (scale != null) scale.addOrUpdateTransientModifier(new AttributeModifier(MOD, i.size / 100.0 - 1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE));
         p.getInventory().clearContent();
         for (EquipmentSlot slot : body.getAvailableSlots())
             if (p.canUseSlot(slot)) p.setItemSlot(slot, body.getItemBySlot(slot).copy());
-        p.teleportTo(there, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
+        for (ItemStack s : bag) if (!p.getInventory().add(s)) p.drop(s, false);
+        land(p, there, at.getX() + 0.5, at.getY(), at.getZ() + 0.5, p.getYRot(), p.getXRot());
         p.setHealth(Math.max(1, share * p.getMaxHealth()));
         ListTag lent = new ListTag();
         for (String id : i.traits) if (AvatarGrowth.learn(p, id)) lent.add(StringTag.valueOf(id));
         r.put("lent", lent);
         write(p, r);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, AvatarPathService.look(p.getId(), i));
         AvatarPathService.say(p, "possessed", "You are %s. Press %s to return to your own body.", i.name, Component.keybind("key.anime_multiverse.avatar_return"));
         return true;
+    }
+
+    /** A teleport that carries no speed and no fall along. */
+    private static void land(ServerPlayer p, ServerLevel level, double x, double y, double z, float yaw, float pitch) {
+        p.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+        moving = true;
+        try { p.teleportTo(level, x, y, z, yaw, pitch); } finally { moving = false; }
+        p.resetFallDistance();
+        p.hurtMarked = true;
     }
 
     private static ServerLevel level(MinecraftServer server, String dimension) {
@@ -158,9 +194,10 @@ public final class AvatarPossession {
         p.closeContainer();
         p.stopRiding();
 
-        // what the body wears and holds goes back with the avatar; anything else it picked up stays where it stands
+        // what the body wears and holds goes back with the avatar; anything else goes into its bag, and what does not fit stays where it stands
+        CloneEntity body = null;
         if (i != null && !i.body.isEmpty()) {
-            CloneEntity body = new CloneEntity(HumanEntityTypes.CLONE.get(), p.serverLevel());
+            body = new CloneEntity(HumanEntityTypes.CLONE.get(), p.serverLevel());
             body.load(i.body.copy());
             for (EquipmentSlot slot : body.getAvailableSlots()) {
                 ItemStack s = p.canUseSlot(slot) ? p.getItemBySlot(slot) : ItemStack.EMPTY;
@@ -169,19 +206,24 @@ public final class AvatarPossession {
             }
             body.setHealth(Math.max(1, p.getHealth() / Math.max(1, p.getMaxHealth()) * body.getMaxHealth()));
             AvatarPathService.syncGear(body);
+            AvatarGrowth.grow(body, i.gain, AvatarRules.avatarEpCap(io.github.manasmods.tensura.util.EnergyHelper.getMaxEP(p), AvatarPathService.owner(p).god));
+            i.gain = 0;
             body.moveTo(p.position());
-            i.body = body.saveWithoutId(new CompoundTag());
             i.dimension = p.level().dimension().location().toString();
             i.pos = p.blockPosition().asLong();
         }
         for (int n = 0; n < p.getInventory().getContainerSize(); n++) {
             ItemStack s = p.getInventory().removeItemNoUpdate(n);
-            if (!s.isEmpty()) net.minecraft.world.Containers.dropItemStack(p.level(), p.getX(), p.getY(), p.getZ(), s);
+            if (!s.isEmpty() && (body == null || !AvatarKit.store(body, s))) net.minecraft.world.Containers.dropItemStack(p.level(), p.getX(), p.getY(), p.getZ(), s);
         }
+        if (body != null) i.body = body.saveWithoutId(new CompoundTag());
         for (Holder<Attribute> a : STATS) {
             AttributeInstance mine = p.getAttribute(a);
             if (mine != null) mine.removeModifier(MOD);
         }
+        AttributeInstance scale = p.getAttribute(Attributes.SCALE);
+        if (scale != null) scale.removeModifier(MOD);
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new AvatarPathNet.Look(p.getId(), "", 0, 0, ""));
         ListTag lent = r.getList("lent", Tag.TAG_STRING);
         for (int n = 0; n < lent.size(); n++) AvatarGrowth.forgetSkill(p, lent.getString(n));
 
@@ -203,7 +245,7 @@ public final class AvatarPossession {
         float health = r.getFloat("health");
         write(p, null);
         if (vessel != null) vessel.discard();                  // an unloaded one is refused when it loads
-        p.teleportTo(home, r.getDouble("x"), r.getDouble("y"), r.getDouble("z"), r.getFloat("yaw"), r.getFloat("pitch"));
+        land(p, home, r.getDouble("x"), r.getDouble("y"), r.getDouble("z"), r.getFloat("yaw"), r.getFloat("pitch"));
         p.setHealth(Math.max(1, Math.min(health, p.getMaxHealth())));
         p.inventoryMenu.broadcastChanges();
         if (killed && i != null) AvatarPathService.say(p, "dying", "%s has fallen. You have %s seconds to give it a vessel.", i.name, AvatarRules.PENDING_DEATH_SECONDS);
@@ -227,6 +269,8 @@ public final class AvatarPossession {
             ServerPlayer p = v.getServer().getPlayerList().getPlayer(v.getPersistentData().getUUID(VESSEL));
             if (p == null || !possessing(p)) return;
             var source = e.getSource();
+            // it was left standing: a drop, a tight spot or your own blow does not count as an attack on it
+            if (source.is(DamageTypes.FALL) || source.is(DamageTypes.IN_WALL) || source.getEntity() == p) return;
             float amount = e.getAmount();
             end(p, false);
             AvatarPathService.say(p, "focus_hurt", "Your real body is being hurt!");

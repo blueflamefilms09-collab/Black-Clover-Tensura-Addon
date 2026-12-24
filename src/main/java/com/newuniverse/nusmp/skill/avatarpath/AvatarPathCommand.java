@@ -51,7 +51,7 @@ final class AvatarPathCommand {
                         }))))
                 .then(Commands.literal("web").executes(c -> { AvatarActions.run(c.getSource().getPlayerOrException(), "open", 0, ""); return 1; }))
                 .then(Commands.literal("do").then(Commands.argument("action", StringArgumentType.word())
-                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"buy", "cloud", "make", "possess", "skill", "deploy", "dismiss", "focus", "order", "persona", "evolve", "trait", "vessel", "send", "take", "project"}, sb))
+                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(new String[]{"buy", "cloud", "make", "possess", "skill", "deploy", "dismiss", "focus", "order", "persona", "evolve", "trait", "quest", "workshop", "vessel", "send", "take", "project"}, sb))
                         .executes(c -> act(c, 0, ""))
                         .then(Commands.argument("number", IntegerArgumentType.integer(0)).executes(c -> act(c, IntegerArgumentType.getInteger(c, "number"), ""))
                                 .then(Commands.argument("word", StringArgumentType.word()).executes(c -> act(c, IntegerArgumentType.getInteger(c, "number"), StringArgumentType.getString(c, "word")))))))
@@ -94,6 +94,30 @@ final class AvatarPathCommand {
                                     AvatarGrowth.evolve(p, i, true);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("number", IntegerArgumentType.integer(1))
+                                .then(Commands.literal("complete").executes(c -> {
+                                    ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                                    var i = pick(c, p);
+                                    var q = i == null ? null : AvatarQuests.of(i.quest);
+                                    if (q == null) return tell(c, "No such avatar, or it has no quest.");
+                                    AvatarQuests.complete(p, i, AvatarPathService.body(p.server, p.getUUID(), i), q);
+                                    return tell(c, "Completed " + q.id());
+                                }))
+                                .then(Commands.argument("quest", StringArgumentType.word())
+                                        .suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(AvatarQuests.ALL.stream().map(AvatarQuests.Quest::id), sb)).executes(c -> {
+                                    var i = pick(c, EntityArgument.getPlayer(c, "player"));
+                                    var q = AvatarQuests.of(StringArgumentType.getString(c, "quest"));
+                                    if (i == null || q == null) return tell(c, "No such avatar or quest.");
+                                    i.quest = q.id();
+                                    AvatarRoster.get(c.getSource().getServer()).setDirty();
+                                    return tell(c, i.name + ": " + q.line());
+                                })))))
+                        .then(Commands.literal("unique").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("number", IntegerArgumentType.integer(1)).executes(c -> {
+                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                            var i = pick(c, p);
+                            var body = i == null ? null : AvatarPathService.body(p.server, p.getUUID(), i);
+                            return tell(c, body != null && AvatarGrowth.rollUnique(p, body, i, 1) ? "It has a new Unique Skill." : "It must be out, below the limit, and the TRULY_UNIQUE rule off.");
+                        }))))
                         .then(Commands.literal("god").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                             ServerPlayer p = EntityArgument.getPlayer(c, "player");
                             var o = AvatarPathService.owner(p);

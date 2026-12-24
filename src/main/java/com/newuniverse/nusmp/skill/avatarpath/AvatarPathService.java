@@ -129,12 +129,13 @@ public final class AvatarPathService {
     }
 
     static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family) {
-        return make(p, instance, at, magicule, family, i -> { });
+        return make(p, instance, at, magicule, family.name(), i -> { });
     }
 
     /** {@code setup} carries the creation screen's choices; it runs before anything is shown, shared or saved. */
-    static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family,
+    static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, String key,
                                         java.util.function.Consumer<AvatarRoster.Individual> setup) {
+        AvatarRules.Family family = AvatarRaces.builtIn(key);
         AvatarRoster roster = AvatarRoster.get(p.server);
         AvatarRoster.Owner o = owner(p);
         AvatarRoster.Individual i = new AvatarRoster.Individual();
@@ -143,14 +144,15 @@ public final class AvatarPathService {
         i.name = AvatarRecords.cleanName(p.getGameProfile().getName() + " " + i.birth);
         CloneEntity c = BodyDoubleSkill.summonClone(instance, p, p.level(), magicule, magicule, CloneEntity.CopySkill.NONE, at);
         c.removeAllEffects();
-        i.family = family.name();
+        i.family = key;
         i.size = family == AvatarRules.Family.GOBLIN ? 85 : family == AvatarRules.Family.DWARF ? 92 : family == AvatarRules.Family.GIANT ? 115 : 100;
         setup.accept(i);
-        AvatarGrowth.race(c, ResourceLocation.parse(family.baseRace));
+        AvatarGrowth.race(c, ResourceLocation.parse(AvatarRaces.id(key)));
         // plain clothes of its own; the owner's inventory is never copied
         c.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
         c.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.LEATHER_LEGGINGS));
         c.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.LEATHER_BOOTS));
+        if (AvatarPathConfig.kit()) AvatarKit.give(c, key, i.weapon);
         var existence = TensuraStorages.getExistenceFrom(c);
         existence.setSkippingEPDrop(true);                       // killing an avatar is not an EP farm
         existence.markDirty();
@@ -202,6 +204,7 @@ public final class AvatarPathService {
         i.entity = c.getUUID();
         i.dimension = c.level().dimension().location().toString();
         i.pos = c.blockPosition().asLong();
+        i.race = RaceAPI.getRaceFrom(c).getRace().map(r -> r.getRaceId().toString()).orElse(i.race);
     }
 
     // ------------------------------------------------------------------ deploy / dismiss
@@ -221,6 +224,7 @@ public final class AvatarPathService {
         c.setSkill(instance);
         i.generation++;
         i.out = true;
+        i.landing = false;
         stamp(c, p.getUUID(), i);
         CompoundTag t = c.getPersistentData().getCompound(TAG);
         t.putInt("stage", AvatarRules.stage(i.evolutions));
@@ -238,7 +242,12 @@ public final class AvatarPathService {
     }
 
     static AvatarPathNet.Look look(CloneEntity c, AvatarRoster.Individual i) {
-        return new AvatarPathNet.Look(c.getId(), AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes);
+        return look(c.getId(), i);
+    }
+
+    /** The same for a player who is inside the avatar. */
+    static AvatarPathNet.Look look(int entity, AvatarRoster.Individual i) {
+        return new AvatarPathNet.Look(entity, AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes, i.race.isEmpty() ? AvatarRaces.id(i.family) : i.race);
     }
 
     /** Gives the body its height and tells whoever can see it how to draw it. */
@@ -268,6 +277,8 @@ public final class AvatarPathService {
         CloneEntity c = body(server, owner, i);
         if (c != null) {
             AvatarFocus.leaving(server, c);
+            ServerPlayer maker = server.getPlayerList().getPlayer(owner);
+            if (maker != null) AvatarQuests.check(maker, i, c, (ServerLevel) c.level(), c.blockPosition());      // what it has just seen still counts
             if (!AvatarRoster.get(server).owner(owner, System.currentTimeMillis()).bought.contains(AvatarRules.Unlock.CARRY)) leaveBelongings(c);
             snapshot(c, i);
         }
@@ -281,10 +292,12 @@ public final class AvatarPathService {
     private static void leaveBelongings(CloneEntity c) {
         for (EquipmentSlot slot : c.getAvailableSlots()) {
             ItemStack s = c.getItemBySlot(slot);
-            if (s.isEmpty() || s.is(Items.LEATHER_CHESTPLATE) || s.is(Items.LEATHER_LEGGINGS) || s.is(Items.LEATHER_BOOTS)) continue;
+            if (s.isEmpty() || s.is(Items.LEATHER_CHESTPLATE) || s.is(Items.LEATHER_LEGGINGS) || s.is(Items.LEATHER_BOOTS) || AvatarKit.own(s)) continue;
             c.spawnAtLocation(s.copy());
             c.setItemSlot(slot, ItemStack.EMPTY);
         }
+        syncGear(c);
+        for (ItemStack s : AvatarKit.empty(c)) if (!AvatarKit.own(s) || !AvatarKit.store(c, s)) c.spawnAtLocation(s);
     }
 
     /** The 30 s are over: the avatar is gone, its gear drops once (where it fell if that is loaded, else beside its maker) and the place closes for a while. */
@@ -299,6 +312,7 @@ public final class AvatarPathService {
         if (!i.body.isEmpty()) {
             CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), level);
             c.load(i.body.copy());
+            for (ItemStack s : AvatarKit.empty(c)) net.minecraft.world.Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, s);
             for (EquipmentSlot slot : c.getAvailableSlots()) {
                 ItemStack s = c.getItemBySlot(slot);
                 if (!s.isEmpty()) net.minecraft.world.Containers.dropItemStack(level, at.getX() + 0.5, at.getY() + 0.5, at.getZ() + 0.5, s.copy());
@@ -420,6 +434,7 @@ public final class AvatarPathService {
             long s = Math.max(1, (i.lostUntil - now) / 1000);
             return s >= 86_400 ? String.format(Locale.ROOT, "lost, %.1f days", s / 86_400.0) : "lost, " + s + " s";
         }
+        if (i.landing) return "on its way";
         return i.out ? "out" : "stored";
     }
 

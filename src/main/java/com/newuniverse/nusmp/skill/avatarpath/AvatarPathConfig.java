@@ -10,7 +10,9 @@ public final class AvatarPathConfig {
     private static final ModConfigSpec.BooleanValue PATH, FAST_TEST;
     private static final ModConfigSpec.IntValue MAX_SLOTS, AWAKE, FOCUS_RANGE, LOSS_DAYS, PROJECT_SECONDS, CLOUD_SLOTS;
     private static final ModConfigSpec.DoubleValue POWER;
-    private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL, PAINTED;
+    private static final ModConfigSpec.BooleanValue PERSONA_CHAT, PICK_ANY, NOVEL, PAINTED, FREE, KIT, SKILLS, UNIQUES, BIRTH_TRAIT, QUESTS, PORTAL;
+    private static final ModConfigSpec.IntValue DISTANCE, FAR_AWAKE, UNIQUE_LIMIT;
+    private static final ModConfigSpec.DoubleValue BIRTH_UNIQUE, EVOLVE_UNIQUE;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends Long>> LADDER;
     private static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> SHARED, TRAITS;
 
@@ -39,6 +41,18 @@ public final class AvatarPathConfig {
                 "spiritual_attack_resistance", "magic_resistance", "abnormal_condition_resistance", "magic_sense", "sense_heat_source", "sense_soundwave", "danger_sense"), () -> "tensura:magic_sense", o -> o instanceof String);
         TRAITS = b.comment("Personal traits a new avatar may be born with (from the 500,000 step; three to choose from at 1,100,000).").defineListAllowEmpty("avatarTraits", tensura(
                 "self_regeneration", "strength", "steel_strength", "strengthen_body", "thought_acceleration", "water_breathing", "eye_of_truth", "farsight", "sense_heat_source", "cold_resistance", "coercion"), () -> "tensura:strength", o -> o instanceof String);
+        FREE = b.comment("Race, looks and any starting race of other mods are free to choose from the first avatar. false = the old rules: the Customize step, existence points and a medium first.").define("avatarFreeCustomize", true);
+        DISTANCE = b.comment("A new avatar wakes up about this many blocks away from you. 0 = beside you, as before.").defineInRange("avatarSpawnDistance", 1000, 0, 10_000);
+        FAR_AWAKE = b.comment("Most far-away avatars on the whole server that keep a 3 x 3 chunk area awake around them while their maker is online. 0 = they sleep when nobody is near.").defineInRange("avatarFarAwake", 16, 0, 64);
+        KIT = b.comment("New avatars are born with a weapon and some food.").define("avatarStarterGear", true);
+        SKILLS = b.comment("Avatars use their race's, trait and lent skills in fights and keep helpful passives on. false = weapon and signature strike only.").define("avatarUseSkills", true);
+        UNIQUES = b.comment("You may lend your Unique Skills to avatars.").define("avatarPickUnique", true);
+        UNIQUE_LIMIT = b.comment("Most Unique Skills one avatar may have, born with or lent.").defineInRange("avatarUniqueLimit", 2, 0, 8);
+        BIRTH_TRAIT = b.comment("Every avatar is born with a random trait. false = only from the 500,000 step on, as before.").define("avatarBirthTraits", true);
+        BIRTH_UNIQUE = b.comment("Chance that an avatar is born with a random Unique Skill (from Tensura's own reincarnation list).").defineInRange("avatarBirthUniqueChance", 0.25, 0, 1);
+        EVOLVE_UNIQUE = b.comment("Chance that an avatar wins a random Unique Skill when it evolves.").defineInRange("avatarEvolveUniqueChance", 0.5, 0, 1);
+        QUESTS = b.comment("Avatars ask to see places; the quest completes by itself when they are there.").define("avatarQuests", true);
+        PORTAL = b.comment("Avatars ordered to follow you go through portals with you.").define("avatarFollowPortals", true);
         b.pop();
         SPEC = b.build();
     }
@@ -59,6 +73,18 @@ public final class AvatarPathConfig {
     public static boolean novel() { return get(NOVEL); }
     public static int awake(boolean god) { return god ? awake() * 2 : awake(); }
     public static int cloudSlots(boolean god) { return god ? AvatarRules.cloudSlots(true, true) : cloudSlots(); }
+    public static boolean free() { return get(FREE); }
+    public static int spawnDistance() { return get(DISTANCE); }
+    public static int farAwake() { return get(FAR_AWAKE); }
+    public static boolean kit() { return get(KIT); }
+    public static boolean useSkills() { return get(SKILLS); }
+    public static boolean pickUnique() { return get(UNIQUES); }
+    public static int uniqueLimit() { return get(UNIQUE_LIMIT); }
+    public static boolean birthTraits() { return get(BIRTH_TRAIT); }
+    public static double birthUnique() { return get(BIRTH_UNIQUE); }
+    public static double evolveUnique() { return get(EVOLVE_UNIQUE); }
+    public static boolean quests() { return get(QUESTS); }
+    public static boolean followPortals() { return get(PORTAL); }
     public static boolean pickAny() { return get(PICK_ANY); }
     public static boolean personaChat() { return get(PERSONA_CHAT); }
     public static java.util.List<? extends String> shared() { return get(SHARED); }

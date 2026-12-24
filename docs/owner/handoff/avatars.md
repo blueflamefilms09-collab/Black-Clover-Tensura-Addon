@@ -141,3 +141,40 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **KEPT:** every id, setting, command, price and saved avatar.
 **COST:** nothing new per tick; a hurt check inside the existing 5 s look at each body; the state packet grows by at most 27 small item entries.
 **TESTS:** new `selftest-avatarpath.tune`; `possess` and `powers` extended.
+
+### Play-test fixes: real possession, brains, quests, essences, Soul Forge (2026-12-24)
+**FIXED**
+- Possess left the avatar standing beside you: its body was saved but never taken out of the world. Now you take its place, look like it (first and third person), carry its bag, and any skill mode except the menu brings you back.
+- An avatar kept a target for ever. It now lets go of what it may not hurt, and of what it could neither hurt nor was hurt by for 10 s.
+- "Consume 5 X" counted only the maker. Now what the avatar eats or drinks counts, feed it with a right click or put the items into its bag: it consumes them itself, or Evolve uses them up.
+
+**NEW**
+- Two keys: `-` Make an avatar, `=` Avatar Menu (rebindable). The workshop closes to the game, not to the menu.
+- Any starting race of the server's reincarnation list, other mods' included. Race and looks are free from the first avatar.
+- Avatars are drawn through the game's own player renderer with their race set, so layers other mods draw for that race can show.
+- Birth: a weapon (choice of 9), 16 bread, a random trait, 25 % for a random Unique Skill (from Tensura's reincarnation list), 50 % at each evolution. You may lend Unique Skills (2 per avatar).
+- Essences: Fire / Ice / Lightning Dragonborn (Ice and Fire: 1 dragon heart, or 8 flesh, blood, scales or bones) and Chimera (1 daemon core or 6 Tensura beast parts). A heart gives 4 skills of the element, parts 2, plus resistances and a likelier Unique Skill. Tags `avatar_essence/<name>_heart|_parts`.
+- They fight with their race's, trait and lent skills, heal, buff, leap; passives stay on.
+- A new avatar wakes up about 1,000 blocks away (Overworld-like worlds), guards there and keeps its surroundings awake while you are online.
+- Map page for everybody: the ground round the avatar, you, distance, direction, what it does.
+- Quests page: each avatar wishes to see a place (ocean, mountain, snow, desert, jungle, village, labyrinth, Nether, End, Hell). It completes by itself when the avatar, or you inside it, is there or near; it is also looked at when you dismiss it. Reward 25,000 Karma and EP; a new wish after 10 minutes. Avatars on Follow go through portals with you.
+
+**REPLACED (owner asked)**
+- The Soul Forge and the Genesis Core no longer make the old companion Avatars. A mastered Unique Skill of this mod becomes its Ultimate only at a Soul Forge, with a Genesis Core holding a part of your own soul (use the core: 5 hearts) and an offering per skill. This covers New Order, Creator of Avatars, the Dragon Ball and Beast Will pairs and all others of the evolution table.
+
+**KEPT:** old companions already made, their code and ids; `forgeMakesAvatars=true` brings their creation back, `evolveAtForge=false` the evolution by itself (nusmp-avatar-soulforge-server.toml, also `evolutionOfferings`, `soulHealth`).
+**SETTINGS:** avatarFreeCustomize, avatarSpawnDistance, avatarFarAwake, avatarStarterGear, avatarUseSkills, avatarPickUnique, avatarUniqueLimit, avatarBirthTraits, avatarBirthUniqueChance, avatarEvolveUniqueChance, avatarQuests, avatarFollowPortals; client: avatarPlayerLook.
+**ADMIN:** `/avatarpath admin quest <player> <number> <quest>|complete`, `/avatarpath admin unique <player> <number>`, `/skilltest forge <player>` (soul core and offerings).
+**ADVANCEMENTS (skills tab):** avatar_quest, soul_core, soul_forge_evolved. Written by hand in the generated format.
+**COST:** each loaded avatar: one look per 10 ticks, at most one skill per 2 s; per 5 s one quest look (5 biomes or the structure lists of 49 loaded chunks). Far avatars: 16 areas of 3 x 3 chunks on the whole server at most. A landing loads one chunk at a time, 4 tries. Map: 2,304 height reads and about 9 KB per 2 s, only for a player with that page open. Drawing: one player model per avatar in view.
+**TESTS:** new `selftest-avatarpath.life` and `selftest-avatarpath.forge`; `possess` extended by them.
+**CAVEATS:** nobody played this yet. No other mod (Ice and Fire, TR Nightmares, Mysticism) was installed: their item ids and race looks are untested; a race mod that draws features on top may double our own ears or horns (`avatarPaintedBodies=false` leaves only theirs). The whole far landing is not tested end to end. Few monsters spawn round a far avatar while no player is near.
+
+### After the first in-game pictures (2026-12-24)
+**FIXED:** dungeon bosses dropped no Genesis Cores while `soulCoresEnabled` was off (its default), so a core could only be crafted; they drop now whenever `evolveAtForge` is on. The core was so large in first person that it hid the view. A possessed body showed the plain birth leather. Help texts of Quests and Essence left their frames.
+**WAITING FOR THE OWNER'S YES (preview only, not in the mod):** 10 hairstyles, 6 more outfits with free colours, flapping daemon wings (the owner wants changes to these first): `docs/previews/avatar_looks/styles`. Built by script (rule 15 fallback), not in Blockbench.
+
+### Undead wight (owner approved the preview, 2026-12-24)
+**REPLACED:** the look of wight avatars: half skull, bare ribs with a soul light, a skeleton arm, torn hood. **KEPT:** the old look with `avatarUndeadWight=false` (client).
+**FIXED:** ears, horns and hoods of avatars stayed up in the air when the avatar crouched.
+**COST:** at most 11 small boxes on a wight in view. **CAVEAT:** built by script, not in Blockbench.

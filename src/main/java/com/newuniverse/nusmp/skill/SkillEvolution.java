@@ -77,6 +77,12 @@ public final class SkillEvolution {
         Skills skills = SkillAPI.getSkillsFrom(player);
         ShinraMigration.run(player, skills);   // Shinra rework: Devil's Footprints is folded into Hell Walker (docs/shinra_rework.md)
 
+        check(player);
+    }
+
+    /** One look for a skill of this player that can evolve; at most one does. Also what the Soul Forge runs (SoulForgeEvolution decides whether an Ultimate may be reached now). */
+    static boolean check(ServerPlayer player) {
+        Skills skills = SkillAPI.getSkillsFrom(player);
         for (var path : paths().entrySet()) {
             ManasSkill base = path.getKey().get();
             ManasSkill ult = path.getValue().get();
@@ -94,30 +100,32 @@ public final class SkillEvolution {
                 }
                 continue;
             }
-            if (base == NUSkills.NEW_ORDER.get()) NewOrderRuntime.end(player);      // its rules end before the swap
-            evolve(player, skills, owned.get(), ult);
-            return; // one evolution per check
+            if (evolve(player, skills, owned.get(), ult)) return true; // one evolution per check
         }
-        DbSkills.evolve(player, skills);   // 3.56.0: the Dragon Ball pairs, kept in their own table
-        BeastSkills.evolve(player, skills);   // 3.58.0: the Beast Will pairs, kept in their own table
+        return DbSkills.evolve(player, skills)   // 3.56.0: the Dragon Ball pairs, kept in their own table
+                || BeastSkills.evolve(player, skills);   // 3.58.0: the Beast Will pairs, kept in their own table
     }
 
-    static void evolve(ServerPlayer player, Skills skills, ManasSkillInstance old, ManasSkill ult) {
+    static boolean evolve(ServerPlayer player, Skills skills, ManasSkillInstance old, ManasSkill ult) {
+        if (!SoulForgeEvolution.ready(player, old.getSkill(), ult)) return false;
+        if (old.getSkill() == NUSkills.NEW_ORDER.get()) NewOrderRuntime.end(player);      // its rules end before the swap
         ManasSkillInstance evolved = ult.createDefaultInstance();
         evolved.getOrCreateTag().merge(old.getOrCreateTag().copy()); // keep the saved data of the old skill
 
         boolean learned = skills.learnSkill(evolved, SkillMsg.t("evolution.learned", "Your skill has evolved!").withStyle(ChatFormatting.GOLD));
-        if (!learned) return;
+        if (!learned) return false;
+        SoulForgeEvolution.pay(player, old.getSkill(), ult);
         if (NUConfig.EVOLUTION_REPLACES_BASE.get()) skills.forgetSkill(old.getSkillId());
 
         player.serverLevel().playSound(null, player.blockPosition(), SoundEvents.UI_TOAST_CHALLENGE_COMPLETE, SoundSource.PLAYERS, 1.0F, 0.8F);
         var server = player.getServer();
-        if (server == null) return;
+        if (server == null) return true;
         server.getPlayerList().broadcastSystemMessage(
                 SkillMsg.t("voice", "[Voice of the World] ").withStyle(ChatFormatting.GOLD)
                         .append(SkillMsg.t("evolution.confirmed", "Confirmed. %s's Unique Skill %s has evolved into the Ultimate Skill %s.",
                                 player.getName().copy().withStyle(ChatFormatting.WHITE),
                                 old.getDisplayName().copy().withStyle(ChatFormatting.AQUA),
                                 ult.getName().copy().withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD)).withStyle(ChatFormatting.WHITE)), false);
+        return true;
     }
 }

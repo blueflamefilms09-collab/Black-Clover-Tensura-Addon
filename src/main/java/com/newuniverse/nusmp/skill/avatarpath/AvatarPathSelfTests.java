@@ -36,6 +36,8 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.god", AvatarPathSelfTests::god);
         SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
         SelfTests.register("avatarpath.look", AvatarPathSelfTests::look);
+        SelfTests.register("avatarpath.life", AvatarPathSelfTests::life);
+        SelfTests.register("avatarpath.forge", AvatarPathSelfTests::forge);
         SelfTests.register("avatarpath.tune", AvatarPathSelfTests::tune);
     }
 
@@ -198,10 +200,10 @@ final class AvatarPathSelfTests {
             var one = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000);
             var two = AvatarPathService.make(p, held, p.position().add(-2, 0, 0), 1000);
             var three = AvatarPathService.make(p, held, p.position().add(0, 0, 2), 1000);
-            AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, java.util.List.of("tensura:not_owned")), true);
+            AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, 0, "", java.util.List.of("tensura:not_owned")), true);
             if (!"Chosen Name".equals(three.name) || three.size != 92 || three.build != 100 || !three.skills.isEmpty()) return Result.fail("creation choices not checked");
             String given = two.name;
-            AvatarActions.choices(p, two, new AvatarPathNet.Create("HUMAN", "  ", 0, 0, 100, 100, java.util.List.of()), true);
+            AvatarActions.choices(p, two, new AvatarPathNet.Create("HUMAN", "  ", 0, 0, 100, 100, 0, "", java.util.List.of()), true);
             if (!given.equals(two.name)) return Result.fail("a blank name must keep the given one");
             if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
 
@@ -249,6 +251,123 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
             skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
+        }
+    }
+
+    /** A new avatar's own things: weapon, traits, essence, food, quest, target sense, and possession that leaves no second body. */
+    private static Result life(MinecraftServer s) {
+        var level = s.overworld();
+        var spawn = level.getSharedSpawnPos();
+        var base = new net.minecraft.core.BlockPos(spawn.getX() + 40, 200, spawn.getZ());
+        var floor = net.minecraft.core.BlockPos.betweenClosed(base.offset(-6, -1, -6), base.offset(6, -1, 6));
+        floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()));
+        var p = SelfTests.standIn(level, "avatar_life", base.getX() + 0.5, base.getY(), base.getZ() + 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        var skills = SkillAPI.getSkillsFrom(p);
+        net.minecraft.world.entity.monster.Zombie zombie = null;
+        try {
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
+            var held = AvatarPathService.held(p).orElse(null);
+            if (held == null) return Result.fail("no skill held");
+            var i = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000, "HUMAN", x -> { x.essence = "ICE"; x.essenceStrength = 2; x.weapon = 1; });
+            CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
+            if (c == null) return Result.fail("no body");
+            if (!AvatarKit.own(c.getMainHandItem()) || AvatarKit.count(c, Items.BREAD) != 16) return Result.fail("born without its gear: " + c.getMainHandItem());
+            long ice = AvatarEssence.ICE.attacks.stream().filter(i.traits::contains).count();
+            if (ice != AvatarEssence.FROM_HEART || !has(c, "tensura:cold_resistance")) return Result.fail("an ice heart gave " + i.traits);
+            if (AvatarGrowth.uniques(i) > AvatarPathConfig.uniqueLimit()) return Result.fail("too many unique skills");
+            for (AvatarEssence e : AvatarEssence.values()) if (e.attacks.stream().filter(id -> AvatarGrowth.skill(id) != null).count() < AvatarEssence.FROM_HEART) return Result.fail("too few skills exist for " + e);
+
+            ItemStack apple = new ItemStack(Items.APPLE, 3);
+            AvatarKit.eat(c, i, apple);
+            if (apple.getCount() != 2 || i.deeds.getOrDefault(AvatarGrowth.eaten(Items.APPLE), 0) != 1) return Result.fail("eating did not count");
+
+            zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            zombie.setNoAi(true);
+            zombie.moveTo(c.getX(), c.getY(), c.getZ() + 3, 0, 0);
+            level.addFreshEntity(zombie);
+            c.setTarget(zombie);
+            AvatarBrain.tick(c, i);
+            if (c.getTarget() != zombie) return Result.fail("it let go of a real enemy");
+            zombie.discard();
+            c.setTarget(zombie);
+            AvatarBrain.tick(c, i);
+            if (c.getTarget() != null) return Result.fail("it keeps a dead target");
+
+            for (AvatarQuests.Quest q : AvatarQuests.ALL) AvatarQuests.here(level, p.blockPosition(), q);           // every place id parses
+            var nether = s.getLevel(net.minecraft.world.level.Level.NETHER);
+            if (nether != null && !AvatarQuests.here(nether, net.minecraft.core.BlockPos.ZERO, AvatarQuests.of("nether"))) return Result.fail("the Nether is not the Nether");
+            i.quest = "nether";
+            if (AvatarQuests.check(p, i, c, level, c.blockPosition())) return Result.fail("a quest came true in the wrong world");
+            long karma = AvatarPathService.owner(p).karma;
+            if (nether != null && (!AvatarQuests.check(p, i, c, nether, c.blockPosition()) || i.questsDone != 1 || AvatarPathService.owner(p).karma <= karma)) return Result.fail("a quest did not come true");
+
+            CompoundTag seen = new CompoundTag();
+            AvatarMap.add(p, i, seen);
+            if (java.util.Arrays.stream(seen.getIntArray("map")).allMatch(v -> v == 0)) return Result.fail("the map is empty");
+
+            if (!AvatarPossession.start(p, held, i)) return Result.fail("could not possess");
+            if (!c.isRemoved() || AvatarPathService.body(s, p.getUUID(), i) != null) return Result.fail("a second body stayed behind");
+            AvatarPathSkillOps.press(p, held, 0, cost -> true, wait -> { }, () -> { });
+            if (AvatarPossession.possessing(p)) return Result.fail("a press did not bring you back");
+            CloneEntity back = AvatarPathService.body(s, p.getUUID(), i);
+            if (back == null || AvatarKit.count(back, Items.BREAD) != 16) return Result.fail("after returning its body or bag is gone");
+
+            AvatarLanding.send(p, i);
+            if (i.out || !i.landing || !back.isRemoved()) return Result.fail("it did not set out");
+            AvatarLanding.stop();
+            i.landing = false;
+            if (!AvatarPathService.deploy(p, held, i, p.position().add(2, 0, 0))) return Result.fail("an avatar whose journey was cut short cannot be called");
+            return Result.ok("gear, ice heart, food, targets, quests, map, possession and journey work");
+        } finally {
+            if (zombie != null) zombie.discard();
+            AvatarPossession.end(p, false);
+            AvatarPathService.clear(s, p.getUUID());
+            skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+            p.getInventory().clearContent();
+            floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
+        }
+    }
+
+    /** The Soul Forge: nothing without the price, another player's soul is refused, and the price is taken once. */
+    private static Result forge(MinecraftServer s) {
+        if (!com.newuniverse.nusmp.avatar.AvatarSoulForgeConfig.evolveAtForge()) return Result.ok("skipped: evolveAtForge is off");
+        if (com.newuniverse.nusmp.avatar.AvatarConfig.enabled() && !com.newuniverse.nusmp.avatar.item.GenesisCoreDrops.dropping()) return Result.fail("no boss drops the cores the forge asks for");
+        var p = SelfTests.standIn(s.overworld(), "avatar_forge", 0.5, 100, 0.5);
+        var skills = SkillAPI.getSkillsFrom(p);
+        var base = NUSkills.BOOK_MAKER.get();
+        var ult = NUSkills.ALL_FICTION.get();
+        var core = com.newuniverse.nusmp.avatar.item.AvatarItems.coreStack();
+        try {
+            p.getInventory().clearContent();
+            skills.forgetSkill(ult.getRegistryName());
+            var mine = base.createDefaultInstance();
+            mine.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            mine.setMastery(mine.getMaxMastery());
+            skills.learnSkill(mine);
+            EnergyHelper.setMaxMagicule(p, 50_000_000);
+            TensuraStorages.getExistenceFrom(p).setMagicule(50_000_000);
+            if (com.newuniverse.nusmp.skill.SoulForgeEvolution.ready(p, base, ult)) return Result.fail("it evolves away from the forge");
+            com.newuniverse.nusmp.skill.SoulForgeEvolution.use(p, p.blockPosition());
+            if (skills.getSkill(ult.getRegistryName()).isPresent()) return Result.fail("it evolved for nothing");
+            p.setHealth(p.getMaxHealth());
+            p.getInventory().add(core.copy());
+            if (!com.newuniverse.nusmp.skill.SoulForgeEvolution.imbue(p, p.getInventory().getItem(0)) || p.getHealth() >= p.getMaxHealth()) return Result.fail("no soul was given");
+            com.newuniverse.nusmp.skill.SoulForgeEvolution.use(p, p.blockPosition());
+            if (skills.getSkill(ult.getRegistryName()).isPresent()) return Result.fail("it evolved without the offering");
+            com.newuniverse.nusmp.skill.SoulForgeEvolution.supply(p);
+            com.newuniverse.nusmp.skill.SoulForgeEvolution.use(p, p.blockPosition());
+            if (skills.getSkill(ult.getRegistryName()).isEmpty()) return Result.fail("it did not evolve: " + com.newuniverse.nusmp.skill.SoulForgeEvolution.waiting(p));
+            int cores = p.getInventory().countItem(core.getItem());
+            if (cores != 1) return Result.fail("cores left: " + cores);
+            return Result.ok("refused, imbued, evolved, price taken once");
+        } finally {
+            skills.forgetSkill(ult.getRegistryName());
+            skills.forgetSkill(base.getRegistryName());
+            p.getInventory().clearContent();
         }
     }
 
