@@ -54,10 +54,11 @@ def hime(s):
     for n, x in enumerate((-4.8, -1.6, 1.6)): lock(a, [x, 9, 3.6], [3 if n < 2 else 3, 19, 2], [4, 0, 0], [0, 28, 4], n + 7, 0)
     a.box("armorHead", [-3.4, 25.4, 5.4], [7, 1, 1], "a", .1, mirror=False); a.box("armorHead", [-1, 24.4, 5.7], [2, 3, 1], "a", .1, mirror=False); return a
 GROUP1 = [("Fluffy", "fluffy", fluffy, "#8a5a38"), ("Middle part", "parted", parted, "#2b2a35"), ("Undercut", "undercut", undercut, "#c9ccd8"), ("Wolf cut", "wolf", wolf, "#a83a4a"), ("Twin braids", "braided", braids, "#c96a2c"), ("Hime cut", "hime", hime, "#3a2f58")]
-if __name__ == "__main__":
+def hair_sheet(group, path, prefix):
     PLAIN = ("#3f6a8a", "#d8d6c0", "#d9a93c", "#46382c", "#5a4632"); own = Image.open(os.path.join(D, "..", "bodies", "human.png")); cells = []
-    for n, head, extra, hc in GROUP1:
+    for n, head, extra, hc in group:
         s = base(PLAIN, HUMAN, hc, "folgen", ("#1f4f8a", "#5b9ad9")); s.mats["u"] = [tuple(int(c * .78) for c in q) for q in s.mats["h"]]
-        paint_head(s, head, "#1f4f8a", "#5b9ad9", "#33303c", "#b4b6c6"); s.img.paste(own.crop((0, 16, 64, 64)), (0, 16)); note("hair " + n, s.img)
-        stem = os.path.join(D, "hair2_" + head); s.save(stem + "_skin.png"); cells.append((n, turnaround(quads(s, extra(s), stem), 11, size=(24, 32), center=(0, 22, 0), yaws=(0, 35, 90, 180)).convert("RGB")))
-    grid(cells, 2, os.path.join(D, "sheet_hair2.png"))
+        paint_head(s, head, "#1f4f8a", "#5b9ad9", "#33303c", "#b4b6c6"); s.img.paste(own.crop((0, 16, 64, 64)), (0, 16)); note("hair " + n, s.img); a = extra(s); print("  boxes", sum(map(len, a.cubes.values())))
+        stem = os.path.join(D, prefix + head); s.save(stem + "_skin.png"); cells.append((n, turnaround(quads(s, a, stem), 11, size=(24, 32), center=(0, 22, 0), yaws=(0, 35, 90, 180)).convert("RGB")))
+    grid(cells, 2, path)
+if __name__ == "__main__": hair_sheet(GROUP1, os.path.join(D, "sheet_hair2.png"), "hair2_")

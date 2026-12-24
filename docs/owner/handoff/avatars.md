@@ -187,7 +187,7 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 - **To settle when wiring:** capes and long hair must sway with the walk; which hairstyles show under a hat or hood; slim arms.
 
 ### Hairstyles, outfits, cloth colours and daemon wings (in the mod, 2026-12-24)
-**APPROVAL:** the owner answered "Add all of these" to: add the new wings, these 6 outfits and these 6 hairstyles. The first 10 hairstyles and 6 outfits are in too: he was told they stay, but gave no separate yes to each of them.
+**APPROVAL:** the owner answered "Add all of these" to: add the new wings, these 6 outfits and these 6 hairstyles. The first 10 hairstyles and 6 outfits are in too: the owner was told they stay, but gave no separate yes to each of them.
 **NEW:** hairstyle (16), outfit (12: Kimono, Knight, Noble coat, Mage robe, Rogue, Fighter, Paladin, Assassin, Berserker, Wizard, Samurai, Druid), main cloth and trim colour (12 each, also on the race's own coat) and headgear on / off, in the creation screen and under Customize (new tab Outfit). Daemon avatars have wings: folded on the ground, one stretch about every 9 s, beating in the air and in a fight, spread when falling. Backs of outfits (capes, scarf, pelt) lift with the walk. "Own" is choice 0 everywhere, so avatars made before look as they did, apart from the wings.
 **REPLACED:** nothing. **KEPT:** every race body; ears, horns, snouts and beards stay on under a new hairstyle. The undead wight keeps its skull face.
 **RULES:** the hairs above a hood, hat or helmet (Assassin, Berserker, Wizard, Samurai) are hidden while the headgear is on. Real armour hides the outfit pieces it covers, a helmet hides the headgear.
@@ -196,3 +196,8 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 **BUILT BY:** script (`bake_styles.py`), rule 15 fallback, not in Blockbench.
 **TESTS:** `AvatarLooksTest` (files, key colours, range, old saves), self-test `avatarpath.look` (style through the packet).
 **CAVEATS:** long hair does not sway. Next, preview first: outfits groups 2 and 3, hair group 2 (lists above).
+
+### Looks, third round (previews only, 2026-12-24; the owner has not approved them yet)
+- **Outfits group 2:** `make_classes2.py`, `sheet_classes2.png`: archer, ranger, warrior, sorcerer, ninja, thief (the stronger rogue; the Rogue stays). 15 to 31 boxes.
+- **Hair group 2:** `make_hair3.py`, `sheet_hair3.png`: curly, locs, mohawk, side braid, high ponytail, messy bun. 7 to 28 boxes.
+- Wired in with one line each in `bake_styles.py`, plus their names and colours at the END of `CUTS` / `OUTFITS` / `OUTFIT_OWN` (saves keep the number).
