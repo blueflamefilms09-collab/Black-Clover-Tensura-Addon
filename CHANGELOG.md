@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.33.0: Six Summoner followers look like their card art
+
+- **REPLACED (Summoner lane, `bb258d18`; the owner: "Put all six in"):** the models, textures, glow, animations and card pictures of Mousey, Denka, Hopper, Amaebi, Chappy and Jack, now in the style of Minecraft's own mobs. Sources in `tools/blockbench/followers_v2` (put together in Blockbench by a script).
+- **KEPT:** the models they replace; the client setting `newModels = false` in `nusmp/nusmp-summoner-client.toml` draws them again (with the first 12 old followers). Skills, strength, sizes, names and ids are unchanged.
+- **COST:** 12 to 31 boxes per follower (before: 44 to 80); nothing on the server, no packets.
+- **ADMIN / TESTS:** no new commands; the existing self-tests `summoner.*` and `SummonSpeciesTest` cover the files.
+- **NOT DONE / caveats:** not seen in a real game; the other 97 followers are unchanged.
+
 ## 7.32.0: The Orders, New Order's stars-and-stripes menu
 
 - **NEW (MHA lane, `cd1e8efb`):** a screen that shows every order of New Order and its forms, with cost, how long it lasts and its rest, and what stands in your seals now. Open the Rule Wheel (`;`) and click "The Orders" in the top left corner; click a form to put it on your skill key; the mouse wheel changes the rule. The American flag at the top waves.
