@@ -98,7 +98,8 @@ public final class BlackCat {
                 .then(Commands.literal("ready").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                     BlackCatTraits.ready(EntityArgument.getPlayer(c, "player"));
                     BlackCatAwakening.ready(EntityArgument.getPlayer(c, "player"));
-                    return say(c, "Hunter's Nose, Death's Edge and Black Thunder are ready again");
+                    BlackCatBond.ready(EntityArgument.getPlayer(c, "player"));
+                    return say(c, "Hunter's Nose, Death's Edge, Black Thunder and the sword bond are ready again");
                 })))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }
@@ -119,7 +120,7 @@ public final class BlackCat {
         int step = stepOf(p);
         if (step == 0 || r == null) return say(c, p.getGameProfile().getName() + " is not on the Black Cat line");
         var t = r.getOrCreateTag();
-        return say(c, p.getGameProfile().getName() + ": step " + step + ", kills " + t.getInt(BlackCatDeeds.KILLS) + ", wicked " + t.getInt(BlackCatDeeds.WICKED) + ", edge " + t.getInt(BlackCatDeeds.EDGE));
+        return say(c, p.getGameProfile().getName() + ": step " + step + (BlackCatBond.active(p) ? ", sword bond on" : "") + ", kills " + t.getInt(BlackCatDeeds.KILLS) + ", wicked " + t.getInt(BlackCatDeeds.WICKED) + ", edge " + t.getInt(BlackCatDeeds.EDGE));
     }
 
     private static int set(CommandContext<CommandSourceStack> c, int step) throws com.mojang.brigadier.exceptions.CommandSyntaxException {

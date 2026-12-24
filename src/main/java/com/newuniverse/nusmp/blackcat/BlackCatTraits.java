@@ -91,7 +91,8 @@ final class BlackCatTraits {
         if (s == null) STATES.put(p.getUUID(), s = new State());
         if (++s.crouch != 40) return;
         BlackCatConfig c = BlackCatConfig.get();
-        if (c.noseRange <= 0 || !BlackCatRules.ready(now, s.noseAt, c.noseWaitSeconds * 20L) || step(p) < 1) return;
+        double wait = c.noseWaitSeconds * 20 * (c.sharedSkills && BlackCatBond.active(p) ? c.sharedNoseWait : 1);
+        if (c.noseRange <= 0 || !BlackCatRules.ready(now, s.noseAt, (long) wait) || step(p) < 1) return;
         double range = Math.min(c.noseRange, 32);
         List<LivingEntity> found = p.level().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(range), m -> m instanceof Enemy && m.isAlive() && m.distanceToSqr(p) <= range * range);
         if (found.isEmpty()) return;
@@ -114,7 +115,8 @@ final class BlackCatTraits {
         BlackCatConfig c = BlackCatConfig.get();
         AttributeInstance regen = p.getAttribute(TensuraAttributes.AURA_REGENERATION_MULTIPLIER);
         if (regen != null) {
-            if (step > 0 && c.kiBody > 0) regen.addOrUpdateTransientModifier(new AttributeModifier(KI, c.kiBody, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            double bonus = (step > 0 ? c.kiBody : 0) + (c.sharedSkills && BlackCatBond.active(p) ? c.sharedRegen : 0);
+            if (bonus > 0) regen.addOrUpdateTransientModifier(new AttributeModifier(KI, bonus, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
             else if (regen.getModifier(KI) != null) regen.removeModifier(KI);
         }
         // 15 s at a time, so it never reaches the last 10 s where night vision flickers
@@ -139,7 +141,9 @@ final class BlackCatTraits {
             if (step >= 2) e.setAmount(e.getAmount() * (float) Math.max(0, 1 - c.stormHide));
         }
         // melee only: the player is the direct cause and it is a plain attack, so no spell, arrow or bolt
+        if (e.getEntity() instanceof ServerPlayer hurt) e.setAmount(BlackCatBond.armour(hurt, e.getAmount()));
         if (!source.is(DamageTypes.PLAYER_ATTACK) || !(source.getDirectEntity() instanceof ServerPlayer p)) return;
+        e.setAmount(BlackCatBond.melee(p, e.getAmount()));          // the bond does not depend on the traits switch
         int step = step(p);
         if (step == 0) return;
         State s = STATES.get(p.getUUID());

@@ -84,6 +84,33 @@ public class BlackCatConfig extends ManasConfig {
     public int fangHealStopSeconds = 5;
     public int fangWaitSeconds = 12;
 
+    @Comment("Sword bond: a player of the line holding the Shinso sword as its wielder. false = no bond at all.")
+    public boolean swordBond = true;
+    @Comment("Twin Cast: after the sword casts a spell, the next melee hit within twinCastSeconds does more.")
+    public boolean twinCast = true;
+    public double twinCastDamage = 0.5;
+    public int twinCastSeconds = 5;
+    public int twinCastWaitSeconds = 8;
+    @Comment("Shared Skills: aura regeneration and melee bonus, and Hunter's Nose waits this share as long.")
+    public boolean sharedSkills = true;
+    public double sharedRegen = 0.25;
+    public double sharedMelee = 0.1;
+    public double sharedNoseWait = 0.5;
+    @Comment("Sword Armour: starts when a blow would leave less than this share of health; less damage for a while.")
+    public boolean swordArmour = true;
+    public double swordArmourBelow = 0.3;
+    public double swordArmourReduction = 0.3;
+    public int swordArmourSeconds = 10;
+    public int swordArmourWaitSeconds = 180;
+    @Comment("Black Thunder Blade: awakened sword hits use these instead of awakeningHit / awakeningJump, on this many foes.")
+    public boolean thunderBlade = true;
+    public double thunderBladeHit = 12;
+    public double thunderBladeJump = 4;
+    public int thunderBladeTargets = 3;
+    @Comment("Faster Bond Growth: evolution deeds count this many times.")
+    public boolean fasterGrowth = true;
+    public int fasterGrowthFactor = 2;
+
     public BlackCat BlackCat = new BlackCat();
     public BlackTiger BlackTiger = new BlackTiger();
     public CelestialTiger CelestialTiger = new CelestialTiger();

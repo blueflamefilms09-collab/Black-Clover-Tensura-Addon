@@ -40,3 +40,10 @@ It comes with step 3 and leaves with it. **REPLACED:** while awakened, the every
 
 A green "Server smoke test" does **not** mean the checks passed: recent runs on this branch and on `claude/new-session-hn036o` all log about 255-260 `SMOKE FAIL` lines and still end as success (compare the log, not the mark).
 All `blackcat.*` checks that ran were OK. One run (51552520266) never started the server (stopped at Gradle's `writeMinecraftClasspathServer`, 30 min timeout); this commit runs it again.
+
+## Slice 5: sword bond (numbers approved by the owner)
+
+**NEW:** `blackcat/BlackCatBond`: Twin Cast, Shared Skills, Sword Armour, Black Thunder Blade, Faster Bond Growth; on only for a Black Cat line player holding the Shinso sword as its wielder.
+**Shared file:** one line appended in `shishou/ShishouService` (after a successful spell). **REPLACED:** nothing. Each buff and number is in `nusmp/black_cat_race` (`swordBond=false` = off).
+**Admin:** `/blackcat ready <player>` clears the waits; `/blackcat status` shows "sword bond on". **Cost:** nothing ticks of its own; a wielder check on hits, deeds and the 2 s upkeep; at most 8 arc packets per awakened sword hit.
+**Own reading:** Twin Cast boosts the next ordinary melee hit; the self-test only checks the bond is off without the sword. **Not seen in a game, and the bond was never exercised with the sword in hand.**

@@ -161,14 +161,15 @@ public final class BlackCatAwakening {
     /** From the melee damage listener, while awakened: more damage, the lightning, and its jump to one neighbour. */
     static float melee(ServerPlayer p, LivingEntity target, float amount) {
         BlackCatConfig c = BlackCatConfig.get();
-        float out = (float) (amount * (1 + c.awakeningMelee) + c.awakeningHit);
-        double r = Math.min(8, c.awakeningJump);
+        boolean blade = BlackCatBond.blade(p);
+        double hit = blade ? c.thunderBladeHit : c.awakeningHit;
+        double r = Math.min(8, blade ? c.thunderBladeJump : c.awakeningJump);
         target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r), t -> t != target && foe(p, t) && t.distanceToSqr(target) <= r * r)
-                .stream().min(Comparator.comparingDouble(t -> t.distanceToSqr(target))).ifPresent(t -> {
-                    t.hurt(p.damageSources().indirectMagic(p, p), (float) c.awakeningHit);
+                .stream().sorted(Comparator.comparingDouble(t -> t.distanceToSqr(target))).limit(blade ? Math.min(8, c.thunderBladeTargets) : 1).forEach(t -> {
+                    t.hurt(p.damageSources().indirectMagic(p, p), (float) hit);
                     VfxSpawn.send((ServerLevel) t.level(), VfxShape.FX_LIGHTNING_ARC, target.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), VIOLET, 8, 1.0F);
                 });
-        return out;
+        return (float) (amount * (1 + c.awakeningMelee) + hit);
     }
 
     private static void step(ServerPlayer p, ManasSkillInstance instance, BlackCatConfig c) {

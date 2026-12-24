@@ -69,6 +69,7 @@ final class BlackCatSelfTests {
             if (BlackCat.stepOf(p) != 1) return Result.fail("the race was not set");
             if (!BlackCatDeeds.count(p, 1, BlackCatDeeds.KILLS, 3, -1L)) return Result.fail("a kill was not counted");
             if (BlackCatDeeds.count(p, 2, BlackCatDeeds.EDGE, 1, -1L)) return Result.fail("a Black Cat counted a Black Tiger deed");
+            if (BlackCatBond.active(p) || BlackCatBond.deeds(p) != 1 || BlackCatBond.melee(p, 10) != 10) return Result.fail("the sword bond is on without the sword");
             if (BlackCatConfig.get().traits && BlackCatTraits.step(p) != 1) return Result.fail("the traits do not see the step");
             return Result.ok("set, counted, the other step's deed refused");
         } finally {

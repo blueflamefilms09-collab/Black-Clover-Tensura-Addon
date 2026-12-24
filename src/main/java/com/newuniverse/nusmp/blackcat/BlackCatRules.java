@@ -30,6 +30,9 @@ public final class BlackCatRules {
     /** True when a once-per-{@code wait} trait may fire again; {@code last} 0 = never used. */
     static boolean ready(long now, long last, long wait) { return last == 0 || now - last >= wait || now < last; }
 
+    /** True while the game time {@code until} is still ahead (0 = nothing pending). */
+    static boolean waiting(long now, long until) { return until > now; }
+
     /** The curse deed: a wicked foe counts only if it is big enough and no second player ever hurt it. */
     public static boolean soloWickedKill(boolean wicked, double maxHealth, double minHealth, boolean otherPlayerHurtIt) {
         return wicked && maxHealth >= minHealth && !otherPlayerHurtIt;

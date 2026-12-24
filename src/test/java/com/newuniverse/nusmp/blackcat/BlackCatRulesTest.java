@@ -33,6 +33,8 @@ class BlackCatRulesTest {
 
     @org.junit.jupiter.api.Test
     void traitRules() {
+        org.junit.jupiter.api.Assertions.assertTrue(BlackCatRules.waiting(5, 6));
+        org.junit.jupiter.api.Assertions.assertFalse(BlackCatRules.waiting(6, 6));
         org.junit.jupiter.api.Assertions.assertEquals(2, BlackCatRules.lightning(1, 0, 2, 4));
         org.junit.jupiter.api.Assertions.assertEquals(4, BlackCatRules.lightning(3, 0, 2, 4));
         org.junit.jupiter.api.Assertions.assertEquals(0, BlackCatRules.lightning(3, 1, 2, 4));

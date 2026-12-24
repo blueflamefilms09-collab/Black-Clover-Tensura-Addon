@@ -100,16 +100,16 @@ public final class BlackCatDeeds {
             if (!d.contains(HURT_BY)) d.putString(HURT_BY, me);
             else if (!d.getString(HURT_BY).equals(me)) d.putString(HURT_BY, "");
         }
-        if (victim instanceof ServerPlayer p && SaiyanBloodRules.nearDeath(p.getHealth(), p.getMaxHealth())) count(p, 2, EDGE, 1, p.level().getGameTime());
+        if (victim instanceof ServerPlayer p && SaiyanBloodRules.nearDeath(p.getHealth(), p.getMaxHealth())) count(p, 2, EDGE, BlackCatBond.deeds(p), p.level().getGameTime());
     }
 
     static void onDeath(LivingDeathEvent e) {
         if (!(e.getSource().getEntity() instanceof ServerPlayer p) || e.getEntity() == p) return;
         LivingEntity v = e.getEntity();
-        if (SaiyanBloodRules.worthyKill(v instanceof Enemy, v.getMaxHealth(), v instanceof Player)) count(p, 1, KILLS, 1, -1L);
+        if (SaiyanBloodRules.worthyKill(v instanceof Enemy, v.getMaxHealth(), v instanceof Player)) count(p, 1, KILLS, BlackCatBond.deeds(p), -1L);
         CompoundTag d = v.getPersistentData();
         boolean helped = d.contains(HURT_BY) && !d.getString(HURT_BY).equals(p.getStringUUID());
-        if (BlackCatRules.soloWickedKill(v.getType().is(WICKED_FOES), v.getMaxHealth(), BlackCatConfig.get().wickedMinHealth, helped)) count(p, 1, WICKED, 1, -1L);
+        if (BlackCatRules.soloWickedKill(v.getType().is(WICKED_FOES), v.getMaxHealth(), BlackCatConfig.get().wickedMinHealth, helped)) count(p, 1, WICKED, BlackCatBond.deeds(p), -1L);
     }
 
     /** Adds to a counter if the player is at that step; {@code now >= 0} also enforces the gap between two counted survivals. Returns false if not counted. */
