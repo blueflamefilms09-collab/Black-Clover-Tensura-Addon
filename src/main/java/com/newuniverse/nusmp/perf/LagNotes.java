@@ -70,7 +70,7 @@ public final class LagNotes {
 
     private static void tick(MinecraftServer server) {
         if (!sampling) {
-            if (PerfSettings.lagNotes() && server.getTickCount() % 20 == 0 && server.getTickCount() >= next && server.getAverageTickTimeNanos() > SLOW_MS * 1_000_000L) start(LOG::warn);
+            if (PerfSettings.lagNotes() && server.getTickCount() % 20 == 0 && server.getTickCount() >= next && server.getAverageTickTimeNanos() > SLOW_MS * 1_000_000L) start(null);
             return;
         }
         if (tickStart == 0) return;                                          // switched on in the middle of a tick
@@ -81,9 +81,11 @@ public final class LagNotes {
         Consumer<String> out = to;
         clear();
         next = server.getTickCount() + GAP;
-        lines.forEach(out);
+        lines.forEach(LOG::warn);
+        if (out != null) lines.forEach(out);
     }
 
+    /** The note always goes into the log; {@code out} (or null) is told as well. */
     static void start(Consumer<String> out) {
         clear();
         to = out;

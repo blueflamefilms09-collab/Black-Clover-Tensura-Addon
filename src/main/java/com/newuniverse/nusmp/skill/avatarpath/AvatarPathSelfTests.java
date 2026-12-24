@@ -345,7 +345,9 @@ final class AvatarPathSelfTests {
         var skills = SkillAPI.getSkillsFrom(p);
         var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
         try {
-            skills.learnSkill(NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance());
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
             var held = AvatarPathService.held(p).orElse(null);
             if (held == null) return Result.fail("no skill held");
             var i = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000, "HUMAN", x -> { x.essence = "ICE"; x.essenceStrength = 2; x.weapon = 1; });
