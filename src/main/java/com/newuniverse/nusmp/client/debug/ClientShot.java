@@ -357,7 +357,7 @@ public final class ClientShot {
             case 407 -> { smash(mc, p, 12); stage = 408; wait = 5; }
             case 408 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 409; wait = 80; }
             case 409 -> { smash(mc, p, 0); stage = 410; wait = 5; }
-            case 410 -> { shot(mc, "ofa_5_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 411; wait = 90; }
+            case 410 -> { shot(mc, "ofa_5_first_person"); stage = 411; wait = 90; }                      // the whips too: from behind, the body hides them
             case 411 -> { whip(mc, p, false); stage = 412; wait = 6; }
             case 412 -> { shot(mc, "ofa_6_whip_pull"); stage = 413; wait = 260; }
             case 413 -> { whip(mc, p, true); stage = 414; wait = 10; }
