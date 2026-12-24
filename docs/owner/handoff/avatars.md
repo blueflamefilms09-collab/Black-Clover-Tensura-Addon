@@ -240,3 +240,9 @@ Two or three pieces give half; two pieces each of two sets give both halves (nig
 **BUILT BY:** script (`bake_armours.py`, `bake_styles.py`), rule 15 fallback, not in Blockbench or Blender.
 **TESTS:** `ClassArmourFilesTest`, `AvatarLooksTest`, self-tests `classarmour.player`, `.avatar`, `.drops` (in the smoke list).
 **CAVEATS:** a daemon's horns or an elf's ears stand through a closed helmet. Next, preview first: outfits group 3 (cleric, monk, bard, warlock, necromancer, artificer).
+
+## Tilted parts lean the right way in the game
+
+The game's model drawer turns boxes the other way about x and z than Blockbench and the preview renderer do (`GuideGeoRotationTest`, `tools/npc_redo/to_game.py`). Every avatar part was baked with the
+preview's signs, so feathers, collars, skirts, hair strands, horns and crests leant the opposite way in the game from the approved pictures, and so did the same parts on the class armours. `bake_styles.py` now
+converts each file as it is written; the 75 `pmx_avatar_*` files differ only in those signs (and the race files in their inner name). No cost: the same boxes are drawn. New check: `avatarPartsLeanTheWayThePreviewShowed`.

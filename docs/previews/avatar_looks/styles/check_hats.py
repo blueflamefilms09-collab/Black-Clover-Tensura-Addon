@@ -2,7 +2,8 @@
 import json, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from make_styles import *
-import numpy as np
+import numpy as np, tempfile
+sys.path.insert(0, os.path.join(D, "..", "..", "..", "..", "tools", "npc_redo")); from to_game import convert
 A = os.path.join(D, "..", "..", "..", "..", "src", "main", "resources", "assets", "anime_multiverse"); GEO, TEX, SKIN = (os.path.join(A, *p) for p in (("geo", "entity"), ("textures", "entity"), ("textures", "entity", "avatar")))
 FIT = dict(paladin="band", assassin="full", berserker="full", wizard="hat", samurai="full", druid="band", archer="hat", ranger="hat", warrior="full", sorcerer="band", ninja="full", thief="hat", cleric="hat", monk="hat", bard="hat", necromancer="full")
 def paint(img, main, trim, hair, eyes=("#1f4f8a", "#5b9ad9")):
@@ -10,10 +11,13 @@ def paint(img, main, trim, hair, eyes=("#1f4f8a", "#5b9ad9")):
     a = np.array(img.convert("RGBA")); k = (a[..., 1] == 0) & (a[..., 2] == 255) & (a[..., 0] <= 48) & (a[..., 3] > 0)
     for y, x in zip(*np.nonzero(k)): m, l = divmod(int(a[y, x, 0]), 8); a[y, x, :3] = pal[m][min(l, len(pal[m]) - 1)]
     return Image.fromarray(a)
+def baked(stem):
+    """The baked file with the preview renderer's signs again (bake_styles writes the game's)."""
+    t = os.path.join(tempfile.gettempdir(), f"pmx_avatar_{stem}.geo.json"); convert(os.path.join(GEO, f"pmx_avatar_{stem}.geo.json"), t); return t
 def model(stem, names, col):
     f = os.path.join(GEO, f"pmx_avatar_{stem}.geo.json")
     if not os.path.isfile(f): return []
-    skip = [b["name"] for b in json.load(open(f))["minecraft:geometry"][0]["bones"] if not names(b["name"])]
+    f = baked(stem); skip = [b["name"] for b in json.load(open(f))["minecraft:geometry"][0]["bones"] if not names(b["name"])]
     return geo_quads(f, paint(Image.open(os.path.join(TEX, f"pmx_avatar_{stem}.png")), *col), skip)
 def person(cut, wear, hat, col):
     s = Image.open(os.path.join(SKIN, "human.png")).convert("RGBA")
@@ -27,7 +31,7 @@ def person(cut, wear, hat, col):
 def leaks(hat):
     """Points of the painted hair's shell (half a pixel round the head) above the hat's edge that no part of the hat covers."""
     from skin_render import rot
-    cubes = json.load(open(os.path.join(GEO, f"pmx_avatar_hat_{hat}.geo.json")))["minecraft:geometry"][0]["bones"][0]["cubes"]; r = np.linspace(-4.49, 4.49, 19); bad = 0
+    cubes = json.load(open(baked("hat_" + hat)))["minecraft:geometry"][0]["bones"][0]["cubes"]; r = np.linspace(-4.49, 4.49, 19); bad = 0
     pts = [((x, 32.49, z), (0, 1, 0)) for x in r for z in r] + [(p, n) for y in np.linspace(31.2, 32.4, 6) for t in r for p, n in (((t, y, -4.49), (0, 0, -1)), ((t, y, 4.49), (0, 0, 1)), ((-4.49, y, t), (-1, 0, 0)), ((4.49, y, t), (1, 0, 0)))]
     for p, n in pts:
         hit = False
