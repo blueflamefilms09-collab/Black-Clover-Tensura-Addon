@@ -12,6 +12,8 @@ public final class DepthConfig {
     public static final ModConfigSpec.BooleanValue ENABLED, STRENGTH, SMARTS, DROPS, HIT_CAP;
     public static final ModConfigSpec.DoubleValue EASE, HIT_CAP_SHARE, BOSS_HIT_CAP_SHARE, STRENGTH_SCALE, SHARE_ALREADY_SCALED, DROP_ROLLS_MAX, DROP_COUNT_MAX, DROP_LUCK_MAX, XP_MAX, DROP_SCALE;
     public static final ModConfigSpec.ConfigValue<String> MIND_FLOORS;
+    public static final ModConfigSpec.BooleanValue BALANCE_LOG;          // 7.26.0: the balance log (BalanceLog)
+    public static final ModConfigSpec.IntValue BALANCE_LOG_MAX_MB;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -48,6 +50,10 @@ public final class DepthConfig {
                 .defineInRange("xpMax", DepthDropRules.DEFAULTS.xpMax(), 0.0, 20.0);
         DROP_SCALE = b.comment("Multiplies all four of the drop ceilings above. 0 = the deep floors drop what the shallow ones do.")
                 .defineInRange("dropScale", DepthDropRules.DEFAULTS.scale(), 0.0, 10.0);
+        BALANCE_LOG = b.comment("The balance log: records kills, damage taken, deaths and time per floor into <world>/nusmp/balance_log.csv. It changes no game number. false = nothing is recorded.")
+                .define("balanceLog", true);
+        BALANCE_LOG_MAX_MB = b.comment("The balance log stops writing when its file is bigger than this many megabytes.")
+                .defineInRange("balanceLogMaxMb", 20, 1, 1000);
         b.pop();
         SPEC = b.build();
     }

@@ -20,6 +20,7 @@ public final class EncRegistry {
         EncSelfTests.register();
         DepthSelfTests.register();                                                    // 1.89.0: the depth rule (stronger and smarter mobs the further from the Hub)
         EncFixSelfTests.register();                                                   // 1.94.0: enc.trigger (the Director meets a party within a bounded time) and enc.spawn (the monsters stand where they should)
+        BalanceLog.registerSelfTest();                                                // 7.26.0: the balance expectation reproduces the rundown's table
     }
 
     public static void register(IEventBus gameBus) {
@@ -42,6 +43,11 @@ public final class EncRegistry {
         gameBus.addListener(WandererDirector::onChangedDimension);
         gameBus.addListener(EncounterDirector::onServerStopped);
         gameBus.addListener(WandererDirector::onServerStopped);
+        gameBus.addListener(BalanceLog::onServerTick);                                  // 7.26.0: the balance log (measures, changes nothing)
+        gameBus.addListener(BalanceLog::onPlayerHurt);
+        gameBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, BalanceLog::onDeath);   // last: a death another system cancels (boss form change, revive) is not a kill
+        gameBus.addListener(BalanceLog::onLogout);
+        gameBus.addListener(BalanceLog::onServerStopping);
         gameBus.addListener((AddReloadListenerEvent e) -> e.addListener(new EncData.Reload()));
     }
 }
