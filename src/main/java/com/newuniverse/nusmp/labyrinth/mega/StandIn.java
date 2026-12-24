@@ -22,7 +22,11 @@ import java.util.UUID;
 public final class StandIn extends FakePlayer {
     private static final Map<UUID, StandIn> CACHE = new HashMap<>();
 
-    private StandIn(ServerLevel level, GameProfile profile) { super(level, profile); }
+    private StandIn(ServerLevel level, GameProfile profile) {
+        super(level, profile);
+        setYRot(0);                                                    // the game turns a new body and its head 0 to 6 degrees at random, and the aim follows the head
+        setYHeadRot(0);
+    }
 
     /** The stand-in of this profile in this level: the one made before when it is still for this level, else a new one. */
     public static StandIn get(ServerLevel level, GameProfile profile) {
