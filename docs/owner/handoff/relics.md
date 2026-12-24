@@ -2,3 +2,6 @@
 
 - 2026-12-24: brought in the hand-over (handoff/relics_redesigns, katanas, veilbow_brokenbond, OWNER_NOTES) from claude/lane-gacha-skills. Docs/art only. Nothing in the mod changed.
 - Waiting for the owner: which katana is "the Shinso one" (leave `vassal_katana` and `shishou_form_katana` alone until answered), and what to do first.
+- 2026-12-24: owner asked for one generator at the Void Origin katana's quality. `tools/weaponkit/` + `.claude/skills/weapon-look/`; 8 previews in `docs/owner/art/relics_samples/`. Not in the mod. Waiting for the owner's yes.
+- Owner also wants armours at the avatar creator outfits' quality (recent weak ones upgraded). Not started.
+- Owner's "why is the jar almost 500 MB?" passed to the main chat.
