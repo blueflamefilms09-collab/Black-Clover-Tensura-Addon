@@ -394,7 +394,14 @@ public final class ClientShot {
             case 135 -> { shot(mc, "system_avatars_28_outfits"); style(mc, p, 0, new int[]{22, 16, 0, 0, 0}, new int[]{0, 17, 0, 0, 0}, new int[]{20, 18, 0, 0, 0}, "HUMAN", "DAEMON", "BEASTFOLK"); stage = 136; wait = 20; }
             case 136 -> { shot(mc, "system_avatars_29_outfits"); style(mc, p, 0, new int[]{21, 11, 8, 0, 8}, new int[]{17, 0, 0, 0, 9}, new int[]{19, 16, 0, 0, 2}, "HUMAN", "OGRE", "MERFOLK"); stage = 137; wait = 20; }
             case 137 -> { shot(mc, "system_avatars_30_hats_mixed"); style(mc, p, 90, new int[]{21, 0, 0, 0, 5}, new int[]{9, 13, 0, 0, 0}, new int[]{17, 12, 0, 0, 13}, "HUMAN", "ELF", "HUMAN"); stage = 138; wait = 20; }
-            case 138 -> { shot(mc, "system_avatars_31_hats_side"); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
+            case 138 -> { shot(mc, "system_avatars_31_hats_side"); style(mc, p, 0, new int[]{4, 19, 0, 0, 0}, new int[]{5, 20, 0, 0, 0}, new int[]{6, 21, 0, 0, 0}, "HUMAN", "ELF", "HUMAN"); stage = 139; wait = 20; }
+            case 139 -> { shot(mc, "system_avatars_32_sorcerers"); style(mc, p, 0, new int[]{4, 22, 0, 0, 0}, new int[]{9, 23, 0, 0, 0}, new int[]{2, 24, 0, 0, 0}, "HUMAN", "ELF", "VAMPIRE"); stage = 140; wait = 20; }
+            case 140 -> { shot(mc, "system_avatars_33_sorcerers"); armour(mc, p, 0, 0, 1, 2); stage = 141; wait = 20; }
+            case 141 -> { shot(mc, "system_avatars_34_armour"); armour(mc, p, 0, 3, 4, 5); stage = 142; wait = 20; }
+            case 142 -> { shot(mc, "system_avatars_35_armour"); armour(mc, p, 0, 6, 7, 8); stage = 143; wait = 20; }
+            case 143 -> { shot(mc, "system_avatars_36_armour"); armour(mc, p, 0, 9, 10, 11); stage = 144; wait = 20; }
+            case 144 -> { shot(mc, "system_avatars_37_armour"); armour(mc, p, 180, 0, 4, 8); stage = 145; wait = 20; }
+            case 145 -> { shot(mc, "system_avatars_38_armour_backs"); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
             case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
@@ -723,6 +730,21 @@ public final class ClientShot {
             }
         });
         redress(mc, p, races);
+    }
+
+    /** Class armours on the three on show (none: they undress), turned by {@code turn} degrees from facing us. */
+    private static void armour(Minecraft mc, Player p, float turn, int... sets) {
+        avatarScene(mc, p, sp -> {
+            for (int k = 0; k < SHOWN.size(); k++) {
+                var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), SHOWN.get(k));
+                if (body == null) continue;
+                if (sets.length > k) com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(body, com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.get(sets[k]));
+                else for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (slot.isArmor()) body.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
+                body.moveTo(body.getX(), body.getY(), body.getZ(), sp.getYRot() + 180 + turn, 0);
+                body.setYBodyRot(sp.getYRot() + 180 + turn);
+                body.setYHeadRot(sp.getYRot() + 180 + turn);
+            }
+        });
     }
 
     /** The daemon beats its wings while it swings. */

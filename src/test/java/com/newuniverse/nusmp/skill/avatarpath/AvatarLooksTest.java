@@ -84,4 +84,11 @@ class AvatarLooksTest {
         }
         assertTrue(AvatarLooks.Style.of().equals(AvatarLooks.Style.NONE), "an old save has no style and keeps its race's own look");
     }
+
+    /** Each sorcerer type has its own things floating round it, on the bone the game turns. */
+    @Test
+    void sorcerersHaveSomethingFloating() throws Exception {
+        for (String outfit : AvatarLooks.OUTFITS)
+            if (outfit.endsWith(" sorcerer")) assertTrue(java.nio.file.Files.readString(java.nio.file.Path.of("src/main/resources/assets/anime_multiverse/geo/entity/pmx_avatar_wear_" + AvatarLooks.file(outfit) + ".geo.json")).contains("\"float_body\""), outfit);
+    }
 }

@@ -47,11 +47,12 @@ public final class AvatarLooks {
 
     /** Hairstyles and outfits; 0 is the race's own. The files are cut_ and wear_ plus the name in lower case (docs/previews/avatar_looks/styles/bake_styles.py). */
     public static final String[] CUTS = {"Own", "Short", "Layered", "Bob", "Soft", "Side-swept", "Spiky", "Ponytail", "Twin tails", "Long", "Buns", "Fluffy", "Middle part", "Undercut", "Wolf cut", "Twin braids", "Hime cut", "Curly", "Locs", "Mohawk", "Side braid", "High ponytail", "Messy bun"};
-    public static final String[] OUTFITS = {"Own", "Kimono", "Knight", "Noble coat", "Mage robe", "Rogue", "Fighter", "Paladin", "Assassin", "Berserker", "Wizard", "Samurai", "Druid", "Archer", "Ranger", "Warrior", "Sorcerer", "Ninja", "Thief"};
+    public static final String[] OUTFITS = {"Own", "Kimono", "Knight", "Noble coat", "Mage robe", "Rogue", "Fighter", "Paladin", "Assassin", "Berserker", "Wizard", "Samurai", "Druid", "Archer", "Ranger", "Warrior", "Sorcerer", "Ninja", "Thief", "Rune sorcerer", "Swarm sorcerer", "Ember sorcerer", "Storm sorcerer", "Star sorcerer", "Hex sorcerer"};
     /** The colours each outfit was designed in: main cloth and trim. */
     private static final int[][] OUTFIT_OWN = {{0, 0}, {0x7A1F33, 0xD9A93C}, {0x2C4F86, 0xD9A93C}, {0x26304F, 0xD9A93C}, {0x4B2F78, 0xE0B84A}, {0x3B3A42, 0xA8322C}, {0xC8642C, 0x2B2A35},
             {0xF0ECE0, 0xD9A93C}, {0x2B2A36, 0x9A2430}, {0x6A5038, 0xA8322C}, {0x2F3F8A, 0xE0B84A}, {0xA02A2A, 0xD9A93C}, {0x4A5A34, 0xC98A3A},
-            {0x4F7A3A, 0xD9A93C}, {0x46543A, 0xC98A3A}, {0x8A2F2A, 0xD9A93C}, {0x5A1F4A, 0xE0B84A}, {0x263352, 0xB23A34}, {0x5A2F4A, 0xD98A2C}};
+            {0x4F7A3A, 0xD9A93C}, {0x46543A, 0xC98A3A}, {0x8A2F2A, 0xD9A93C}, {0x5A1F4A, 0xE0B84A}, {0x263352, 0xB23A34}, {0x5A2F4A, 0xD98A2C},
+            {0x2A3F5A, 0xB98A4A}, {0x4A4A24, 0x8A6A2A}, {0x8A2418, 0xD9A93C}, {0x2F3F6A, 0xB9C0D4}, {0x2A2458, 0xD9B84A}, {0x2B2A30, 0x4F6A4A}};
     public static final String[] CLOTH_NAMES = {"Own", "White", "Grey", "Black", "Red", "Orange", "Gold", "Brown", "Green", "Teal", "Blue", "Purple", "Pink"};
     private static final int[] CLOTH = {0xE6E2D8, 0x8A8D9A, 0x2B2A35, 0x9A2A2A, 0xC8642C, 0xD9A93C, 0x6B4A34, 0x3F7A4A, 0x2A8088, 0x2F4F9A, 0x5A3590, 0xC96A9A};
     /** Headgear: 0 is the outfit's own, 1 none, then every hat there is, to go with any outfit. The files are hat_ plus {@link #HAT_FROM}. */

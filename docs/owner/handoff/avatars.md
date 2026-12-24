@@ -205,6 +205,32 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 **Admin:** `/avatarpath admin style <player> <number> hat <0-13>`, `outfit <0-18>`, `cut <0-22>`. **COST:** outfit and hat together at most 32 boxes, hair at most 68 as before; no server work per tick.
 **BUILT BY:** script, rule 15 fallback, not in Blockbench. **TESTS:** `AvatarLooksTest` (every hat has its files, own / none / named hat, hair versions). **CAVEAT:** long hair does not sway; the crystals of the sorcerer stand still.
 
-### Previews waiting for the owner's yes (2026-12-24)
-- **Sorcerer types:** `make_sorcerers.py`, `sheet_sorcerers.png`: rune, swarm, ember, storm, star, hex; the marks, the bare arms and the floating things follow the magic. The crystal sorcerer stays. When wired, the floating pieces get a bone of their own and circle slowly.
-- **Twelve wearable class armours:** `make_armours.py`, `sheet_armours1.png`, `sheet_armours2.png`: Dawnward (paladin), Nightfang (assassin), Bloodtusk (berserker), Tidewarden (mage), Oni Guard (samurai), Heartwood (druid), Skyfletch (archer), Wildstalker (ranger), Ironbreaker (warrior), Voidrune (sorcerer), Lotus Shade (ninja), Coinveil (thief). Four pieces each, for players and avatars. To build after the yes: items the way of `GachaArmourItems` / `GachaArmourClient`, set bonuses at 2 and 4 pieces, recipes, icons, engravings, admin command, advancements.
+### Sorcerer types and the twelve class armours (in the mod, 2026-12-24)
+**APPROVAL:** the owner saw both previews and the list of buffs, and answered "Add both" to: put the six sorcerer types and the 12 armours with these buffs into the mod.
+**NEW, outfits:** Rune, Swarm, Ember, Storm, Star and Hex sorcerer (choices 19 to 24; the crystal Sorcerer stays). Their tablets, beetles, flames, bolts, moon and skulls circle the avatar once in 40 s, bob and glow.
+**NEW, armour:** 12 sets, 48 pieces, for players, avatars and anything else that wears armour. Put it on an avatar by sneaking and right-clicking it (its inventory). Worn model, own icon, shaped recipe, engravings, enchantable, in the armour tab.
+
+| Set | Class | Full set | Points | Made from |
+|---|---|---|---|---|
+| Dawnward | Paladin | 15% less damage taken, 1% health every 3 s | 20 | diamond, gold block |
+| Nightfang | Assassin | 30% more damage from behind | 15 | leather, ender pearl |
+| Bloodtusk | Berserker | up to 40% more damage the lower your health | 17 | iron, bone block |
+| Tidewarden | Mage | 1% of max magicule a second | 15 | leather, nautilus shell |
+| Oni Guard | Samurai | 20% faster attacks | 20 | diamond, redstone block |
+| Heartwood | Druid | 3% health every 3 s on grass, moss, podzol or leaves | 15 | leather, honey block |
+| Skyfletch | Archer | 25% more projectile damage, 60% less fall damage | 15 | leather, spectral arrow |
+| Wildstalker | Ranger | 15% faster, night vision | 15 | leather, emerald |
+| Ironbreaker | Warrior | 6 more armour, 30% less knockback | 20 | diamond, iron block |
+| Voidrune | Sorcerer | 20% more magic damage | 15 | leather, ender eye |
+| Lotus Shade | Ninja | 40% stronger jump, 12% chance to dodge a hit | 15 | leather, phantom membrane |
+| Coinveil | Thief | 25% chance of one more of each plain drop, mobs notice you sneaking at half the distance | 15 | leather, gold block |
+
+Two or three pieces give half; two pieces each of two sets give both halves (night vision comes with two pieces). The tooltip shows the server's numbers. Every number is mine, none was tested in play: judge the balance.
+**REPLACED:** nothing. **CHANGED:** a helmet alone is drawn on an avatar now (it was not). The left arm and leg of the follower armour items are drawn mirrored, as in their approved previews (the mirror flag in their files was ignored).
+**Admin and settings:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (level 2; what the avatar wore is gone). SERVER `nusmp/nusmp-class-armour-server.toml`: `setBonus`, `bonusPercent` (0 to 300), `twoPiecePercent`. Attribute bonuses follow a changed setting when the armour is put on again.
+**Advancements:** `skills/class_armour` and one per set under it, beside the avatars.
+**SAFETY:** Coinveil never doubles gear, trophies, anything with a rarity or its own data, nor drops of players and avatars.
+**COST (worst case):** server: a look at four armour slots per hit, per kill, per mob that looks for a sneaker and per change of armour, plus once a second per player and per avatar; no entities, no packets of its own. Client: at most 50 boxes for a full set (Bloodtusk) and 26 for a sorcerer outfit, only in view; one baked model per set and slot.
+**BUILT BY:** script (`bake_armours.py`, `bake_styles.py`), rule 15 fallback, not in Blockbench or Blender.
+**TESTS:** `ClassArmourFilesTest`, `AvatarLooksTest`, self-tests `classarmour.player`, `.avatar`, `.drops` (in the smoke list).
+**CAVEATS:** a daemon's horns or an elf's ears stand through a closed helmet. Next, preview first: outfits group 3 (cleric, monk, bard, warlock, necromancer, artificer).

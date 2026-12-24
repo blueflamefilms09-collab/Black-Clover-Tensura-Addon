@@ -13,9 +13,9 @@ PIECES = [('_hood', ('armorHead',)), ('', ('armorBody', 'armorRightArm', 'armorL
 BG = (255, 0, 255)
 OUT = os.path.join(ROOT, 'src', 'main', 'resources', 'assets', 'anime_multiverse', 'textures', 'item')
 
-def icon(npc, bones):
-    geo = os.path.join(ROOT, 'docs', 'owner', 'art', 'npc_armour', npc, 'armour.geo.json')
-    img = Image.open(os.path.join(ROOT, 'docs', 'owner', 'art', 'npc_armour', npc, 'armour.png'))
+def icon(npc, bones, geo=None, png=None):
+    geo = geo or os.path.join(ROOT, 'docs', 'owner', 'art', 'npc_armour', npc, 'armour.geo.json')
+    img = Image.open(png or os.path.join(ROOT, 'docs', 'owner', 'art', 'npc_armour', npc, 'armour.png'))
     allb = [b['name'] for b in json.load(open(geo))['minecraft:geometry'][0]['bones']]
     q = sr.geo_quads(geo, img, skip=tuple(b for b in allb if b not in bones))
     im = sr.draw(q, yaw=0, pitch=0, scale=20, size=(30, 44), center=(0, 16, 0), bg=BG)

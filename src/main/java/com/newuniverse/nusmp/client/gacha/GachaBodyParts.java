@@ -36,7 +36,7 @@ public final class GachaBodyParts {
 
     /** Approved armour of a follower (assets gacha_armour/ID.geo.json + textures/entity/gacha/ID_armour.png), same baking and cost as the parts: at most 18 cubes per follower. */
     public static Parts armourPiece(String id, String slot) {
-        if (!GachaNpcLook.has(id)) return NONE;
+        if (!id.startsWith("class_") && !GachaNpcLook.has(id)) return NONE;             // class_: the class armours (classarmour)
         String key = id + "/" + slot;
         Parts p = PIECES.get(key);
         if (p == null) {
@@ -102,7 +102,7 @@ public final class GachaBodyParts {
                 float inf = c.has("inflate") ? c.get("inflate").getAsFloat() : 0f;
                 JsonArray uv = c.getAsJsonArray("uv");
                 // Bedrock y is up from the feet, vanilla y is down: flip and measure the box from its own pivot; the group sits on the vanilla part, so offsets are taken from the bone pivot
-                CubeListBuilder cb = CubeListBuilder.create().texOffs(uv.get(0).getAsInt(), uv.get(1).getAsInt())
+                CubeListBuilder cb = CubeListBuilder.create().texOffs(uv.get(0).getAsInt(), uv.get(1).getAsInt()).mirror(c.has("mirror") && c.get("mirror").getAsBoolean())
                         .addBox(o[0] - pv[0], pv[1] - o[1] - s[1], o[2] - pv[2], s[0], s[1], s[2], new CubeDeformation(inf));
                 PartPose pose = PartPose.offsetAndRotation(pv[0] - bp[0], bp[1] - pv[1], pv[2] - bp[2], (float) Math.toRadians(-rr[0]), (float) Math.toRadians(rr[1]), (float) Math.toRadians(-rr[2]));
                 group.addOrReplaceChild("c" + key + "_" + bone.get("name").getAsString() + "_" + (n++), cb, pose);

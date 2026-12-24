@@ -39,7 +39,7 @@ public final class GachaArmourClient {
             }
         };
         List<net.minecraft.world.item.Item> items = new java.util.ArrayList<>();
-        for (String id : GachaArmourItems.ids()) items.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", id)));
+        for (var ids : List.of(GachaArmourItems.ids(), com.newuniverse.nusmp.classarmour.ClassArmourItems.ids())) for (String id : ids) items.add(BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("anime_multiverse", id)));
         com.newuniverse.nusmp.client.ClientExt.register(e, ext, items.toArray(new net.minecraft.world.item.Item[0]));      // 6.72.4: never crash the client start over an item somebody else already claimed
     }
 

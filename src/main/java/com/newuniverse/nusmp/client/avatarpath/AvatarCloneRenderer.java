@@ -83,7 +83,7 @@ public final class AvatarCloneRenderer extends CloneRenderer {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, CloneEntity e, float swing, float amount, float partial, float age, float headYaw, float headPitch) {
-            for (EquipmentSlot s : new EquipmentSlot[]{EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
+            for (EquipmentSlot s : new EquipmentSlot[]{EquipmentSlot.HEAD, EquipmentSlot.CHEST, EquipmentSlot.LEGS, EquipmentSlot.FEET}) {
                 ItemStack worn = e.getItemBySlot(s);
                 if (!worn.isEmpty() && !worn.is(Items.LEATHER_CHESTPLATE) && !worn.is(Items.LEATHER_LEGGINGS) && !worn.is(Items.LEATHER_BOOTS)) {
                     super.render(pose, buffers, light, e, swing, amount, partial, age, headYaw, headPitch);
@@ -124,7 +124,10 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         parts(d.race(), d.raceTexture(), body, false, s.outfit() == 0 && !chestOn, s.outfit() == 0 && !chestOn, pose, buffers, light);
         if (d.outfit() != null) {
             parts(d.outfit(), d.outfitTexture(), body, AvatarLooks.BODIES.get(f).slim(), !chestOn, !chestOn && !legsOn, pose, buffers, light);
-            if (!chestOn) cape(d, body, pose, buffers, light, swing, amount);
+            if (!chestOn) {
+                cape(d, body, pose, buffers, light, swing, amount);
+                floats(d, body, pose, buffers);
+            }
         }
         if (!helmet) {
             if (d.hat() != null) head(ExtraModels.of(d.hat()).views.get(PlayerLook.Anchor.HEAD), d.hatTexture(), body, pose, buffers, light);
@@ -176,6 +179,18 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(go * (34 + 6 * net.minecraft.util.Mth.sin(swing * 0.66f))));
         pose.translate(0, -1 / 16f, -2.5f / 16f);
         GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(d.outfitTexture())), d.cape(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        pose.popPose();
+    }
+
+    /** A sorcerer's runes, beetles, flames ... circle the chest once in 40 s and bob a little; they glow. */
+    private static void floats(AvatarWardrobe.Dress d, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers) {
+        if (d.floats() == null) return;
+        float turn = net.minecraft.Util.getMillis() % 40000 / 40000f * net.minecraft.util.Mth.TWO_PI;
+        pose.pushPose();
+        body.body.translateAndRotate(pose);
+        pose.translate(0, net.minecraft.util.Mth.sin(turn * 10) / 16f, 0);
+        pose.mulPose(com.mojang.math.Axis.YP.rotation(turn));
+        GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(d.outfitTexture())), d.floats(), null, 0f, GeoDraw.Space.PLAYER, net.minecraft.client.renderer.LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
         pose.popPose();
     }
 

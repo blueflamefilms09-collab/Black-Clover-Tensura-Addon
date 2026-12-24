@@ -1,4 +1,4 @@
-"""Sorcerer types: the magic decides the marks, which arms are bare and what floats round them. Six types, for the owner's yes, not in the mod yet. (The crystal sorcerer of group 2 stays.)"""
+"""Sorcerer types: the magic decides the marks, which arms are bare and what floats round them. In the mod: bake_styles.py. (The crystal sorcerer of group 2 stays.)"""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from make_classes2 import *

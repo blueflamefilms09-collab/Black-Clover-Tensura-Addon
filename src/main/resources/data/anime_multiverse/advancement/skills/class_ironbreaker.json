@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:ironbreaker"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_ironbreaker.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_ironbreaker.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_ironbreaker_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:ironbreaker_hood"
+          }
+        ]
+      }
+    },
+    "have_ironbreaker": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:ironbreaker"
+          }
+        ]
+      }
+    },
+    "have_ironbreaker_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:ironbreaker_leggings"
+          }
+        ]
+      }
+    },
+    "have_ironbreaker_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:ironbreaker_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_ironbreaker_hood"
+    ],
+    [
+      "have_ironbreaker"
+    ],
+    [
+      "have_ironbreaker_leggings"
+    ],
+    [
+      "have_ironbreaker_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

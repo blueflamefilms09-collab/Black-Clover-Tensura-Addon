@@ -1,5 +1,5 @@
 """Twelve wearable class armours (helmet, chest, leggings, boots), own designs apart from the avatar outfits. Every part is a cube on a bone, so a player, an avatar and an armour stand wear the same thing.
-Leg cubes that end at y 6 or lower are the boots. For the owner's yes, not in the mod yet."""
+Leg cubes that end at y 6 or lower are the boots. In the mod: bake_armours.py."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from make_classes2 import *

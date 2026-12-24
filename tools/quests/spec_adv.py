@@ -776,6 +776,27 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 
+# The twelve class armours (classarmour), beside the avatars that can wear them.
+CLASS_ARMOUR = [
+    ('dawnward', 'Dawnward Plate', 'Dawnward', '"Stand behind me. The night ends here."'),
+    ('nightfang', 'Nightfang Garb', 'Nightfang', '"You heard nothing. That was the last thing you heard."'),
+    ('bloodtusk', 'Bloodtusk Hides', 'Bloodtusk', '"Cut me again! I was only getting warm!"'),
+    ('tidewarden', 'Tidewarden Robes', 'Tidewarden', '"The tide goes out. It always comes back."'),
+    ('oni_guard', 'Oni Guard Armour', 'Oni Guard', '"One breath. One cut. Then bow."'),
+    ('heartwood', 'Heartwood Bark', 'Heartwood', '"Sit down. Let the roots do the work."'),
+    ('skyfletch', 'Skyfletch Leathers', 'Skyfletch', '"Look up. No, higher."'),
+    ('wildstalker', 'Wildstalker Gear', 'Wildstalker', '"It passed here an hour ago. It is limping."'),
+    ('ironbreaker', 'Ironbreaker Plate', 'Ironbreaker', '"Push. Go on. Push harder."'),
+    ('voidrune', 'Voidrune Vestments', 'Voidrune', '"Do not read it aloud. It reads back."'),
+    ('lotus_shade', 'Lotus Shade Garb', 'Lotus Shade', '"You struck a flower. I am over here."'),
+    ('coinveil', 'Coinveil Coat', 'Coinveil', '"Finders keepers. I am very good at finding."'),
+]
+add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", "\"Clothes make the avatar. Or the one who made it.\" Make a chestplate of any class armour.",
+    "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)
+for sid, full, nm, line in CLASS_ARMOUR:
+    add(sk + "class_" + sid, sk + "class_armour", "Dressed: " + full, line + " Gather all four pieces of the " + nm + " set.", "anime_multiverse:" + sid,
+        have(*["anime_multiverse:" + sid + sfx for sfx in ("_hood", "", "_leggings", "_boots")]), frame="goal", xp=40)
+
 import spec_arc  # noqa: E402,F401  1.61.0: the characters of the arcs (tools/quests/arc_roster.txt)
 spec_arc.build(S)
 

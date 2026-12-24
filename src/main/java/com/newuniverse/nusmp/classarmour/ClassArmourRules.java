@@ -1,0 +1,56 @@
+package com.newuniverse.nusmp.classarmour;
+
+import java.util.List;
+
+/** The twelve class armours in numbers. Pure: common to both sides and to tests. */
+public final class ClassArmourRules {
+    private ClassArmourRules() {}
+
+    /** What a full set does, with its numbers (percent unless said otherwise), in the order the tooltip names them. */
+    public enum Bonus {
+        /** damage taken less, health back every 3 s */ PALADIN(15, 1),
+        /** damage from behind more */ ASSASSIN(30),
+        /** damage more at the edge of death */ BERSERKER(40),
+        /** magicule back a second */ MAGE(1),
+        /** attack speed */ SAMURAI(20),
+        /** health back every 3 s on living ground */ DRUID(3),
+        /** arrow damage more, fall damage less */ ARCHER(25, 60),
+        /** walking speed */ RANGER(15),
+        /** armour points, knockback resistance */ WARRIOR(6, 30),
+        /** magic damage more */ SORCERER(20),
+        /** jump strength, chance to dodge */ NINJA(40, 12),
+        /** chance of one more of each plain drop, how much closer mobs must be to notice a sneaker */ THIEF(25, 50);
+
+        private final double[] full;
+
+        Bonus(double... full) { this.full = full; }
+
+        public int count() { return full.length; }
+
+        public double full(int n) { return full[n]; }
+    }
+
+    /** Registry path of the chest piece, armour points (helmet..boots), toughness, knockback resistance, enchantability, how long it lasts, the bonus. */
+    public record Set(String id, int[] points, float toughness, float knockback, int enchant, int durability, Bonus bonus) {}
+
+    private static final int[] LIGHT = {2, 6, 5, 2}, MEDIUM = {2, 7, 5, 3}, HEAVY = {3, 8, 6, 3};       // iron, between, diamond
+
+    /** In the order of the registry and the creative tab; new ones go at the end. */
+    public static final List<Set> SETS = List.of(
+            new Set("dawnward", HEAVY, 2, 0, 15, 33, Bonus.PALADIN), new Set("nightfang", LIGHT, 1, 0, 20, 25, Bonus.ASSASSIN), new Set("bloodtusk", MEDIUM, 1, 0, 15, 28, Bonus.BERSERKER),
+            new Set("tidewarden", LIGHT, 1, 0, 25, 25, Bonus.MAGE), new Set("oni_guard", HEAVY, 2, 0, 15, 33, Bonus.SAMURAI), new Set("heartwood", LIGHT, 1, 0, 25, 25, Bonus.DRUID),
+            new Set("skyfletch", LIGHT, 1, 0, 20, 25, Bonus.ARCHER), new Set("wildstalker", LIGHT, 1, 0, 20, 25, Bonus.RANGER), new Set("ironbreaker", HEAVY, 2, 0, 10, 33, Bonus.WARRIOR),
+            new Set("voidrune", LIGHT, 1, 0, 25, 25, Bonus.SORCERER), new Set("lotus_shade", LIGHT, 1, 0, 20, 25, Bonus.NINJA), new Set("coinveil", LIGHT, 1, 0, 20, 25, Bonus.THIEF));
+
+    /** How much of the bonus so many pieces give: nothing under two, the smaller version up to three, all of it with four. */
+    public static double share(int pieces, double small) { return pieces >= 4 ? 1 : pieces >= 2 ? small : 0; }
+
+    /** The berserker's part of the bonus by health left: none at full health, all of it at a tenth or less. */
+    public static double rage(double health) { return Math.clamp((1 - health) / 0.9, 0, 1); }
+
+    /** Is someone standing at (dx, dz) from a target that faces {@code yaw} in the third of the circle behind it? */
+    public static boolean behind(double dx, double dz, float yaw) {
+        double far = Math.sqrt(dx * dx + dz * dz), r = Math.toRadians(yaw);
+        return far > 1e-4 && (-Math.sin(r) * dx + Math.cos(r) * dz) / far < -0.5;
+    }
+}

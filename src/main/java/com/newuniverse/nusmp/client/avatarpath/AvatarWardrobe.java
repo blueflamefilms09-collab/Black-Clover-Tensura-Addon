@@ -21,8 +21,8 @@ import java.util.Map;
 final class AvatarWardrobe {
     private AvatarWardrobe() {}
 
-    /** {@code outfit}, {@code hat}, {@code cut}: model names, null when there is none. {@code cape}: the part of the outfit that sways, or null. {@code raceHead}, {@code cutHead}: what is left of the race's head pieces and of the hair with the hat on, or null. */
-    record Dress(String race, ResourceLocation body, ResourceLocation raceTexture, String outfit, ResourceLocation outfitTexture, String hat, ResourceLocation hatTexture, String cut, ResourceLocation cutTexture, GeoModelData cape, GeoModelData raceHead, GeoModelData cutHead) {}
+    /** {@code outfit}, {@code hat}, {@code cut}: model names, null when there is none. {@code cape}: the part of the outfit that sways, or null. {@code floats}: what circles a sorcerer, or null. {@code raceHead}, {@code cutHead}: what is left of the race's head pieces and of the hair with the hat on, or null. */
+    record Dress(String race, ResourceLocation body, ResourceLocation raceTexture, String outfit, ResourceLocation outfitTexture, String hat, ResourceLocation hatTexture, String cut, ResourceLocation cutTexture, GeoModelData cape, GeoModelData floats, GeoModelData raceHead, GeoModelData cutHead) {}
 
     private static final Map<AvatarPathNet.Look, Dress> DRESSES = new HashMap<>();
     private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
@@ -60,7 +60,7 @@ final class AvatarWardrobe {
                     each(i, 0, rgb -> AvatarLooks.recolour(body, look.hair(), 0, s, rgb));
                     return i;
                 }),
-                outfit, outfit == null ? null : painted(outfit, colours, palette), hat, hat == null ? null : painted(hat, colours, palette), cut, cut == null ? null : painted(cut, colours, palette), bone(outfit, "sway_body"),
+                outfit, outfit == null ? null : painted(outfit, colours, palette), hat, hat == null ? null : painted(hat, colours, palette), cut, cut == null ? null : painted(cut, colours, palette), bone(outfit, "sway_body"), bone(outfit, "float_body"),
                 bone(race, fit == AvatarLooks.Fit.HAT || fit == AvatarLooks.Fit.FULL ? "head_hat" : "x_head"),
                 fit == AvatarLooks.Fit.FULL ? null : bone(cut, fit == AvatarLooks.Fit.HAT ? "head_hat" : fit == AvatarLooks.Fit.BAND ? "head_band" : "x_head"));
     }
