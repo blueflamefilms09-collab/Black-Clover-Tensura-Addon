@@ -21,6 +21,7 @@ Picture (drawn from the game's own shapes): `docs/owner/mha/flag_swords.png`.
 **TESTS** Run locally: OrderRulesTest 13, NewOrderLayerTest (with stand-in Minecraft classes) and 458 file-scan tests, all passed. Tests that need the game were not run; the full build is for release. Compile and server smoke: CI.
 
 **CAVEATS**
+- The owner approved the look from the picture ("Swords look good").
 - Not seen in a running game. The picture is an offline render of the same boxes, not an in-game screenshot.
 - Damage is read from the named weapon's own attack damage; enchantments and attributes added by other effects do not add to it.
 - Themis at 30% x 5 swords can reach 150% of weapon damage a second on one foe; one number in `OrderRules.swordShare` changes it.
