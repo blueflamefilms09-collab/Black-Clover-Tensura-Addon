@@ -21,24 +21,48 @@ import java.util.UUID;
 
 /**
  * Every button of the Mind Web and most of the command: an action name, the avatar's number (1 = first born) and a word. The server checks all of it
- * again; the client is only asking. At most one action in 4 ticks a player.
+ * again; the client is only asking. At most 12 actions a second a player.
  */
 public final class AvatarActions {
     private AvatarActions() {}
 
     /** Set while a menu action runs a skill mode, so the choice on the screen wins over what the player is looking at. Server thread only. */
     static boolean fromMenu;
-    private static final Map<UUID, Integer> LAST = new HashMap<>();
+    /** Clicks in the running second: {when it began, how many}. */
+    private static final Map<UUID, int[]> CLICKS = new HashMap<>();
+    private static final int CLICKS_A_SECOND = 12;
+    /** Whose button is being handled, and what it was told: the reply carries it to the screen. Server thread only. */
+    private static UUID asking;
+    private static net.minecraft.network.chat.Component note;
 
-    public static void forget(UUID player) { LAST.remove(player); }
+    public static void forget(UUID player) { CLICKS.remove(player); }
+
+    static void note(ServerPlayer p, net.minecraft.network.chat.Component what) {
+        if (p.getUUID().equals(asking)) note = what;
+    }
+
+    private static boolean tooFast(ServerPlayer p) {
+        int now = p.server.getTickCount();
+        int[] c = CLICKS.computeIfAbsent(p.getUUID(), k -> new int[]{now, 0});
+        if (now - c[0] >= 20 || now < c[0]) { c[0] = now; c[1] = 0; }
+        return ++c[1] > CLICKS_A_SECOND;
+    }
+
+    private static void asked(ServerPlayer p, Runnable work) {
+        asking = p.getUUID();
+        note = null;
+        try { work.run(); } finally { asking = null; note = null; }
+    }
 
     public static void run(ServerPlayer p, String action, int number, String word) {
+        asked(p, () -> act(p, action, number, word));
+    }
+
+    private static void act(ServerPlayer p, String action, int number, String word) {
         var held = AvatarPathService.held(p);
         if (held.isEmpty() || !AvatarPathConfig.enabled() || !p.isAlive() || p.isSpectator()) return;
         ManasSkillInstance instance = held.get();
-        Integer last = LAST.get(p.getUUID());
-        if (last != null && p.server.getTickCount() - last < 4 && p.server.getTickCount() >= last) return;
-        LAST.put(p.getUUID(), p.server.getTickCount());
+        if (tooFast(p)) return;
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         List<AvatarRoster.Individual> all = AvatarRoster.list(o);
         AvatarRoster.Individual i = number >= 1 && number <= all.size() ? all.get(number - 1) : null;
@@ -92,7 +116,7 @@ public final class AvatarActions {
                     case "persona" -> {
                         if (!o.bought.contains(AvatarRules.Unlock.PERSONA)) { AvatarPathService.say(p, "need_step", "That needs a ladder step you have not bought."); break; }
                         i.persona = AvatarRecords.Persona.of(word);
-                        AvatarPathService.order(p.server, p.getUUID(), i, i.order);
+                        AvatarPathService.order(p.server, p.getUUID(), i, i.resume != null ? i.resume : i.order);
                         if (AvatarPathConfig.personaChat() && i.persona != AvatarRecords.Persona.QUIET) {
                             String key = i.persona.name().toLowerCase(Locale.ROOT);
                             p.sendSystemMessage(net.minecraft.network.chat.Component.literal("<" + i.name + "> ").append(com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.line." + key,
@@ -115,11 +139,13 @@ public final class AvatarActions {
 
     /** The creation screen's Create button. Every choice is checked here; looks count only once Customize is bought. */
     public static void create(ServerPlayer p, AvatarPathNet.Create c) {
+        asked(p, () -> born(p, c));
+    }
+
+    private static void born(ServerPlayer p, AvatarPathNet.Create c) {
         var held = AvatarPathService.held(p);
         if (held.isEmpty() || !AvatarPathConfig.enabled() || !p.isAlive() || p.isSpectator() || AvatarPossession.possessing(p)) return;
-        Integer last = LAST.get(p.getUUID());
-        if (last != null && p.server.getTickCount() - last < 4 && p.server.getTickCount() >= last) return;
-        LAST.put(p.getUUID(), p.server.getTickCount());
+        if (tooFast(p)) return;
         ManasSkillInstance instance = held.get();
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         boolean custom = o.bought.contains(AvatarRules.Unlock.CUSTOMIZE);
@@ -132,7 +158,7 @@ public final class AvatarActions {
 
     static void choices(ServerPlayer p, AvatarRoster.Individual i, AvatarPathNet.Create c, boolean custom) {
         String name = AvatarRecords.cleanName(c.name());
-        if (!name.isEmpty()) i.name = name;
+        if (name != null) i.name = name;                      // left blank: the name it was given at birth stays
         if (custom) {
             i.hair = Math.floorMod(c.hair(), AvatarLooks.HAIR_NAMES.length);
             i.eyes = Math.floorMod(c.eyes(), AvatarLooks.EYE_NAMES.length);
@@ -177,6 +203,19 @@ public final class AvatarActions {
         int used = 0;
         for (int n = 0; n < o.cloud.getContainerSize(); n++) if (!o.cloud.getItem(n).isEmpty()) used++;
         t.putInt("cloudUsed", used);
+        ListTag cloud = new ListTag();
+        for (int k = 0; k < t.getInt("cloudSlots"); k++) {
+            var item = o.cloud.getItem(k);
+            CompoundTag c = new CompoundTag();
+            if (!item.isEmpty()) {
+                c.putString("id", net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item.getItem()).toString());
+                c.putInt("n", item.getCount());
+            }
+            cloud.add(c);
+        }
+        t.put("cloud", cloud);
+        if (note != null && p.getUUID().equals(asking)) t.putString("note", net.minecraft.network.chat.Component.Serializer.toJson(note, p.registryAccess()));
+        List<String> mine = AvatarGrowth.pickable(p);
         ListTag list = new ListTag();
         int n = 0;
         for (AvatarRoster.Individual i : o.avatars.values()) {
@@ -197,7 +236,7 @@ public final class AvatarActions {
             a.putInt("stage", AvatarRules.stage(i.evolutions));
             a.put("offer", list(i.offer));
             a.put("traits", list(i.traits));
-            a.put("skills", list(AvatarGrowth.pickable(p).stream().filter(id -> AvatarGrowth.wants(i, id)).toList()));
+            a.put("skills", list(mine.stream().filter(id -> AvatarGrowth.wants(i, id)).toList()));
             CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
             if (c != null) {
                 a.put("abilities", list(io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(c).getLearnedSkills().stream().map(s -> s.getSkillId().toString()).sorted().limit(64).toList()));
@@ -217,7 +256,7 @@ public final class AvatarActions {
         t.putBoolean("second", o.bought.contains(AvatarRules.Unlock.SECOND));
         t.putBoolean("traitChoice", o.bought.contains(AvatarRules.Unlock.TRAIT_CHOICE));
         t.putLong("cost", Math.round(AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god)));
-        t.put("defaults", list(AvatarGrowth.pickable(p).stream().filter(id -> AvatarPathConfig.shared().contains(id)).toList()));
+        t.put("defaults", list(mine.stream().filter(id -> AvatarPathConfig.shared().contains(id)).toList()));
         ListTag races = new ListTag();
         for (AvatarRules.Family f : AvatarRules.Family.values()) {
             CompoundTag r = new CompoundTag();
@@ -228,7 +267,7 @@ public final class AvatarActions {
             races.add(r);
         }
         t.put("races", races);
-        t.put("pickable", list(AvatarGrowth.pickable(p)));
+        t.put("pickable", list(mine));
         t.putBoolean("possessing", AvatarPossession.possessing(p));
         return t;
     }

@@ -122,3 +122,22 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **NEW:** a workshop screen with a turning preview, race list, name, hair, eyes, height, build, skills to give, and the list of abilities the avatar will have; the same screen edits an existing avatar (Customize). The make key and the free places on the Mind Web open it.
 **REPLACED:** the one-press / two-press creation and the "New avatar" arrows and "Look" arrows of the Mind Web.
 **COST:** nothing per tick; one packet per click. **Looks still need the Customize step** (admin: `/avatarpath admin unlock <player> 9`).
+
+### Fine-tuning pass over the whole skill (2026-12-24)
+**FIXED (it did not work before)**
+- Create with the name left blank broke the creation after the magicule was paid.
+- Giving a skill with a long id (such as Abnormal Condition Resistance) did not fit the button packet.
+- Kills only refilled an avatar's current energy, never its maximum, so it could not reach the EP an evolution asks for.
+- Tensura answers some evolution requirements for players only (bosses, carried and used items, awakening, name). An avatar now answers with its own boss kills and its name, and with its maker's items and awakening. These stand-ins are our choice, not Tensura's rule.
+- Possessing an avatar while wearing armour or holding a weapon subtracted your own gear from the avatar's numbers.
+- A calm avatar that came home hurt never took its order up again: it now does at 80 % health.
+- A fierce avatar lost its temper on every deploy, Legion and return from Watch.
+- Quick clicks were dropped: now 12 clicks a second a player (was one in 4 ticks).
+- Typing a name and then choosing another avatar renamed the wrong one.
+- Evolving during a Projection copied the borrowed strength into the avatar.
+
+**NEW:** the server's answer to a button shows on the screen itself; the workshop stays open with your choices when a creation is refused; it names and shows the medium item; the ladder explains each step on hover; the Cloud tab shows its items; "not ready to evolve" says what is missing; kills made while you possess an avatar earn it Karma; Legion bodies stand apart; the God's workshop wears the God's colours.
+**REPLACED:** the button layout of the Avatar tab (all actions stay visible while a trait waits to be chosen).
+**KEPT:** every id, setting, command, price and saved avatar.
+**COST:** nothing new per tick; a hurt check inside the existing 5 s look at each body; the state packet grows by at most 27 small item entries.
+**TESTS:** new `selftest-avatarpath.tune`; `possess` and `powers` extended.

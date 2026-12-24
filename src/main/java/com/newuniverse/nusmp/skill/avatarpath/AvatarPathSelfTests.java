@@ -15,6 +15,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -35,6 +36,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.god", AvatarPathSelfTests::god);
         SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
         SelfTests.register("avatarpath.look", AvatarPathSelfTests::look);
+        SelfTests.register("avatarpath.tune", AvatarPathSelfTests::tune);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -107,6 +109,10 @@ final class AvatarPathSelfTests {
         roster.clear(p.getUUID());
         p.getInventory().clearContent();
         p.getInventory().setItem(20, new ItemStack(Items.IRON_INGOT, 7));
+        ItemStack plate = new ItemStack(Items.DIAMOND_CHESTPLATE);
+        p.setItemSlot(EquipmentSlot.CHEST, plate);
+        var armour = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        plate.forEachModifier(EquipmentSlot.CHEST, (a, m) -> { if (a.is(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)) armour.addOrUpdateTransientModifier(m); });
         CloneEntity body = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
         body.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
         AvatarRoster.Individual i = new AvatarRoster.Individual();
@@ -118,6 +124,7 @@ final class AvatarPathSelfTests {
         try {
             if (!AvatarPossession.start(p, NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance(), i)) return Result.fail("could not possess");
             if (!p.getMainHandItem().is(Items.IRON_SWORD) || p.getInventory().countItem(Items.IRON_INGOT) != 0) return Result.fail("inside the avatar the items are wrong");
+            if (armour.getModifiers().stream().anyMatch(m -> m.amount() < 0)) return Result.fail("your own armour is held against the avatar: " + armour.getModifiers());
             AvatarPossession.end(p, false);
             if (p.getInventory().countItem(Items.IRON_INGOT) != 7 || p.getInventory().countItem(Items.IRON_SWORD) != 0) return Result.fail("after returning: ingots " + p.getInventory().countItem(Items.IRON_INGOT) + ", swords " + p.getInventory().countItem(Items.IRON_SWORD));
             if (AvatarPossession.possessing(p) || i.possessed) return Result.fail("still marked as possessing");
@@ -127,6 +134,7 @@ final class AvatarPathSelfTests {
             return Result.ok("own items back, the avatar kept its gear");
         } finally {
             AvatarPossession.end(p, false);
+            List.copyOf(armour.getModifiers()).forEach(armour::removeModifier);
             p.getInventory().clearContent();
             roster.clear(p.getUUID());
         }
@@ -192,6 +200,9 @@ final class AvatarPathSelfTests {
             var three = AvatarPathService.make(p, held, p.position().add(0, 0, 2), 1000);
             AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, java.util.List.of("tensura:not_owned")), true);
             if (!"Chosen Name".equals(three.name) || three.size != 92 || three.build != 100 || !three.skills.isEmpty()) return Result.fail("creation choices not checked");
+            String given = two.name;
+            AvatarActions.choices(p, two, new AvatarPathNet.Create("HUMAN", "  ", 0, 0, 100, 100, java.util.List.of()), true);
+            if (!given.equals(two.name)) return Result.fail("a blank name must keep the given one");
             if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
 
             AvatarPathService.dismiss(s, p.getUUID(), three);
@@ -238,6 +249,55 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
             skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
+        }
+    }
+
+    /** Growth that counts for evolution, requirements an avatar can meet, and an order that comes back after healing. */
+    private static Result tune(MinecraftServer s) {
+        var p = SelfTests.standIn(s.overworld(), "avatar_tune", 0.5, 100, 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        try {
+            CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+            EnergyHelper.setBaseMaxEP(c, 1000);
+            AvatarGrowth.grow(c, 400, 5000);
+            if (Math.abs(EnergyHelper.getBaseMaxEP(c) - 1400) > 1) return Result.fail("a kill gave " + (EnergyHelper.getBaseMaxEP(c) - 1000) + " of 400 EP");
+            AvatarGrowth.grow(c, 9000, 5000);
+            if (Math.abs(EnergyHelper.getBaseMaxEP(c) - 5000) > 1) return Result.fail("growth went to " + EnergyHelper.getBaseMaxEP(c) + ", the cap is 5000");
+
+            AvatarRoster.Individual i = new AvatarRoster.Individual();
+            i.id = UUID.randomUUID();
+            i.name = "Ash";
+            i.order = AvatarRecords.Order.GUARD;
+            var o = roster.owner(p.getUUID(), 0);
+            o.avatars.put(i.id, i);
+            AvatarGrowth.deed(o, i, AvatarRules.Deed.BOSS, "minecraft:wither", 1);
+            AvatarGrowth.deed(o, i, AvatarRules.Deed.BOSS, "minecraft:ender_dragon", 1);
+            var boss = new io.github.manasmods.tensura.race.template.EvolutionRequirement.BossRequirement(2);
+            if (AvatarGrowth.progress(p, i, c, null, boss) < 1) return Result.fail("two boss kills are " + AvatarGrowth.progress(p, i, c, null, boss) + " of two");
+
+            AvatarPathService.wounds(s, p.getUUID(), i, 0.2);
+            if (i.order != AvatarRecords.Order.RETREAT || i.resume != AvatarRecords.Order.GUARD) return Result.fail("hurt: " + i.order + " then " + i.resume);
+            AvatarPathService.wounds(s, p.getUUID(), i, 0.5);
+            AvatarRoster.Individual kept = AvatarRoster.load(roster.save(new CompoundTag(), s.registryAccess()), s.registryAccess()).find(p.getUUID(), i.id);
+            if (kept.order != AvatarRecords.Order.RETREAT || kept.resume != AvatarRecords.Order.GUARD) return Result.fail("half healed and saved: " + kept.order + " then " + kept.resume);
+            AvatarPathService.wounds(s, p.getUUID(), i, 0.9);
+            if (i.order != AvatarRecords.Order.GUARD || i.resume != null) return Result.fail("healed: " + i.order + " then " + i.resume);
+
+            i.persona = AvatarRecords.Persona.FIERCE;
+            AvatarPathService.applyOrder(c, AvatarRecords.Order.FOLLOW);
+            int plain = c.getBehaviour();
+            i.order = AvatarRecords.Order.FOLLOW;
+            AvatarPathService.applyOrder(c, i);
+            if (c.getBehaviour() == plain) return Result.fail("a fierce avatar loses its temper when deployed");
+
+            var long_ = new AvatarPathNet.Act("skill", 1, "tensura:abnormal_condition_resistance");
+            var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            AvatarPathNet.Act.STREAM_CODEC.encode(buf, long_);
+            if (!long_.equals(AvatarPathNet.Act.STREAM_CODEC.decode(buf))) return Result.fail("a long skill id does not fit the button packet");
+            return Result.ok("growth, bosses, wounds, temper and long ids");
+        } finally {
+            roster.clear(p.getUUID());
         }
     }
 

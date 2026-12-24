@@ -109,9 +109,10 @@ public final class AvatarExtras {
     static void send(ServerPlayer p, AvatarRoster.Individual i) {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
-        if (!unlocked(p, o) || c == null) return;
+        if (!unlocked(p, o)) return;
+        if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return; }
         ItemStack held = c.getItemInHand(InteractionHand.MAIN_HAND);
-        if (held.isEmpty()) return;
+        if (held.isEmpty()) { AvatarPathService.say(p, "hand_empty", "%s holds nothing.", i.name); return; }
         String why = reject(held);
         if (why != null) { AvatarPathService.say(p, "cloud_reject", "The Cloud does not carry %s.", why); return; }
         for (int n = 0; n < AvatarPathConfig.cloudSlots(o.god); n++) {
@@ -129,7 +130,9 @@ public final class AvatarExtras {
     static void take(ServerPlayer p, AvatarRoster.Individual i, int slot) {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         CloneEntity c = AvatarPathService.body(p.server, p.getUUID(), i);
-        if (!unlocked(p, o) || c == null || slot < 1 || slot > AvatarPathConfig.cloudSlots(o.god) || !c.getMainHandItem().isEmpty()) return;
+        if (!unlocked(p, o) || slot < 1 || slot > AvatarPathConfig.cloudSlots(o.god)) return;
+        if (c == null) { AvatarPathService.say(p, "need_out", "%s must be out beside you.", i.name); return; }
+        if (!c.getMainHandItem().isEmpty()) { AvatarPathService.say(p, "hand_full", "%s's hand is not empty.", i.name); return; }
         ItemStack s = o.cloud.getItem(slot - 1);
         if (s.isEmpty()) return;
         c.setItemInHand(InteractionHand.MAIN_HAND, s.copy());
@@ -141,6 +144,13 @@ public final class AvatarExtras {
     // ------------------------------------------------------------------ projection
     private static final ResourceLocation MOD = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "avatar_projection");
     private static final List<Holder<Attribute>> LENT = List.of(Attributes.MAX_HEALTH, Attributes.ATTACK_DAMAGE, Attributes.ARMOR, Attributes.MOVEMENT_SPEED);
+
+    /** How much of this number the player only wears through Projection. */
+    static double lent(ServerPlayer p, Holder<Attribute> a) {
+        AttributeInstance mine = p.getAttribute(a);
+        AttributeModifier had = mine == null ? null : mine.getModifier(MOD);
+        return had == null ? 0 : had.amount();
+    }
 
     static void project(ServerPlayer p, AvatarRoster.Individual i, double mastery) {
         AvatarRoster.Owner o = AvatarPathService.owner(p);

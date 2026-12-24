@@ -27,6 +27,10 @@ public final class MindWebScreen extends Screen {
     private static final int TEXT = 0xFFE4F0FC, RED = 0xFFC84650;
     /** Night blue and silver for the Creator, black violet and gold for the God. */
     private int INK = 0xFF050A16, RIM = 0xFFCEDCEC, RIM2 = 0xFF5A7896, ACC = 0xFF78DEFF, DIM = 0xFF849CB8, GLASS = 0xD7142E48;
+    /** What each ladder step gives, in the ladder's order. */
+    private static final String[] STEPS = {"A dismissed avatar keeps all the gear it carries.", "No more dizziness when an avatar you watch is hurt.",
+            "+1 place. New avatars are born with a trait.", "+1 place.", "+1 place. Personas shape how they fight.", "+1 place. Other races, and hair, eyes, height, build.",
+            "Wear an avatar's strength on your own body.", "+1 place. A store you and all avatars share.", "+1 place. Choose a new avatar's trait from three."};
     private static final String[] TABS = {"Avatar", "Orders", "Skills", "Cloud"};
 
     private record Btn(int x, int y, int w, int h, Runnable run) {}
@@ -40,13 +44,31 @@ public final class MindWebScreen extends Screen {
     private int age;
     private boolean branches;
     private int left, top;
+    private Component note;
+    private long noteUntil;
 
     public MindWebScreen(CompoundTag state) {
         super(Component.translatable("anime_multiverse.screen.mind_web"));
         this.state = state;
+        hear();
     }
 
-    void update(CompoundTag s) { state = s; }
+    void update(CompoundTag s) {
+        state = s;
+        hear();
+    }
+
+    /** What the server answered to the last click; shown on the screen for 5 s, because the action bar is hidden behind it. */
+    private void hear() {
+        if (!state.contains("note")) return;
+        note = Component.Serializer.fromJson(state.getString("note"), minecraftAccess());
+        noteUntil = System.currentTimeMillis() + 5000;
+        state.remove("note");
+    }
+
+    private static net.minecraft.core.HolderLookup.Provider minecraftAccess() {
+        return net.minecraft.client.Minecraft.getInstance().level.registryAccess();
+    }
 
     /** For the screenshot run. */
     public void showTab(int t) { tab = t; }
@@ -233,7 +255,11 @@ public final class MindWebScreen extends Screen {
             centred(g, v.getString("name"), x, y + 14, TEXT, 0.6f);
             if (places <= 9) centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
             int number = n + 1;
-            buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> ask("select", number, "")));
+            buttons.add(new Btn(x - 14, y - 14, 28, 34, () -> {
+                naming = null;                                          // a half typed name belongs to the one it was opened for
+                branches = false;
+                ask("select", number, "");
+            }));
         }
         hex(g, cx, cy, 21, RIM);
         hex(g, cx, cy, 19, INK);
@@ -254,6 +280,28 @@ public final class MindWebScreen extends Screen {
         if (price >= 0) button(g, 172, H - 33, 40, 12, "Unlock", state.getLong("karma") >= price, mx, my, () -> ask("buy", 0, ""));
 
         panel(g, avatars, sel, mx, my);
+        for (int k = 0; k < 9; k++) {
+            if (Math.abs(mx - (22 + k * 17)) > 6 || Math.abs(my - ly) > 6) continue;
+            var step = AvatarRules.Unlock.values()[k];
+            box(g, 14, ly - 30, 206, 22, 4, 0xC0000000, ACC);
+            text(g, (k + 1) + ". " + nice(step.name()) + (k < got ? "  (yours)" : k == got ? String.format(Locale.ROOT, "  %,d Karma", price) : "  (later)"), 20, ly - 27, TEXT, 0.65f);
+            text(g, STEPS[k], 20, ly - 19, DIM, 0.6f);
+        }
+        if (note != null && System.currentTimeMillis() < noteUntil) {
+            var lines = font.split(note, 300);
+            int h = 8 + Math.min(3, lines.size()) * 7;
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            box(g, 14, ly - 8 - h, 206, h, 4, 0xD0000000, RIM);
+            for (int k = 0; k < Math.min(3, lines.size()); k++) {
+                g.pose().pushPose();
+                g.pose().translate(20, ly - 3 - h + k * 7, 0);
+                g.pose().scale(0.65f, 0.65f, 1);
+                g.drawString(font, lines.get(k), 0, 0, TEXT, false);
+                g.pose().popPose();
+            }
+            g.pose().popPose();
+        }
         g.pose().popPose();
     }
 
@@ -315,10 +363,13 @@ public final class MindWebScreen extends Screen {
             String held = v.getString("held");
             text(g, held.isEmpty() ? v.getString("name") + "'s hand is empty" : v.getString("name") + " holds " + held, px + 8, y + 80, DIM, 0.65f);
             button(g, px + 8, y + 90, 132, 14, "Send its held item", false, mx, my, () -> ask("send", sel, ""));
-            text(g, "Put slot into its empty hand:", px + 8, y + 112, DIM, 0.65f);
+            text(g, "Click an item to put it into its hand:", px + 8, y + 112, DIM, 0.65f);
             for (int k = 0; k < Math.min(slots, 27); k++) {
                 int slot = k + 1;
-                button(g, px + 8 + (k % 9) * 15, y + 122 + (k / 9) * 15, 13, 13, String.valueOf(slot), false, mx, my, () -> ask("take", sel, String.valueOf(slot)));
+                CompoundTag item = state.getList("cloud", Tag.TAG_COMPOUND).getCompound(k);
+                int ix = px + 8 + (k % 9) * 15, iy = y + 122 + (k / 9) * 15;
+                button(g, ix, iy, 14, 14, "", false, mx, my, () -> { if (item.contains("id")) ask("take", sel, String.valueOf(slot)); });
+                if (item.contains("id")) AvatarCreatorScreen.item(g, font, net.minecraft.core.registries.BuiltInRegistries.ITEM.get(ResourceLocation.parse(item.getString("id"))), item.getInt("n"), ix + 1, iy + 1, 0.75f);
             }
             return;
         }
@@ -344,7 +395,7 @@ public final class MindWebScreen extends Screen {
             int pages = Math.max(1, (all.size() + 9) / 10), at = Math.floorMod(skillPage, pages);
             for (int k = 0; k < 10 && at * 10 + k < all.size(); k++) {
                 String id = all.getString(at * 10 + k);
-                button(g, px + 8, y + 23 + k * 13, 132, 12, (has.contains(id) ? "\u2714 " : "") + nice(id), has.contains(id), mx, my, () -> ask("skill", sel, id));
+                button(g, px + 8, y + 23 + k * 13, 132, 12, (has.contains(id) ? "\u2714 " : "") + AvatarCreatorScreen.skillName(id), has.contains(id), mx, my, () -> ask("skill", sel, id));
             }
             if (pages > 1) button(g, px + 8, y + 156, 132, 12, "More " + (at + 1) + "/" + pages, false, mx, my, () -> skillPage++);
             return;
@@ -379,10 +430,9 @@ public final class MindWebScreen extends Screen {
             g.fill(px + 8, y + 52, px + 8 + hw, y + 56, 0xFFD23C46);
             ListTag traits = v.getList("traits", Tag.TAG_STRING), offer = v.getList("offer", Tag.TAG_STRING);
             StringBuilder own = new StringBuilder();
-            for (int k = 0; k < traits.size(); k++) own.append(k > 0 ? ", " : "").append(nice(traits.getString(k)));
-            text(g, "Own", px + 8, y + 60, DIM, 0.65f);
-            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 40), px + 30, y + 60, ACC, 0.65f);
-            button(g, px + 100, y + 58, 40, 11, "Customize", false, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, sel)));
+            for (int k = 0; k < traits.size(); k++) own.append(k > 0 ? ", " : "").append(AvatarCreatorScreen.skillName(traits.getString(k)));
+            text(g, "Traits", px + 8, y + 60, DIM, 0.65f);
+            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 165), px + 30, y + 60, ACC, 0.65f);
             ListTag into = v.getList("next", Tag.TAG_STRING);
             if (branches && into.size() > 1) {
                 text(g, "Evolve into:", px + 8, y + 69, TEXT, 0.65f);
@@ -392,28 +442,30 @@ public final class MindWebScreen extends Screen {
                 }
                 return;
             }
-            if (!offer.isEmpty()) {
-                text(g, "Choose a trait:", px + 8, y + 69, TEXT, 0.65f);
-                for (int k = 0; k < offer.size(); k++) {
-                    int pick = k + 1;
-                    button(g, px + 8, y + 77 + k * 13, 132, 12, nice(offer.getString(k)), false, mx, my, () -> ask("trait", sel, String.valueOf(pick)));
-                }
-            } else {
-                String st = v.getString("state");
-                int by = y + 70;
-                boolean inside = state.getBoolean("possessing");
-                button(g, px + 8, by, 65, 14, inside ? "Return" : "Possess", true, mx, my, () -> {
+            String st = v.getString("state");
+            int by = y + 70;
+            boolean inside = state.getBoolean("possessing"), here = st.equals("out") || st.equals("focus"), gone = st.equals("lost") || st.equals("dying");
+            if (inside || !gone) {
+                button(g, px + 8, by, 65, 14, inside ? "Return" : "Possess", inside || here, mx, my, () -> {
                     ask("possess", sel, "");
-                    onClose();
+                    if (inside || here) onClose();
                 });
-                button(g, px + 60, y + 58, 38, 11, st.equals("focus") ? "Stop" : "Watch", false, mx, my, () -> {
+                button(g, px + 75, by, 65, 14, st.equals("stored") ? "Deploy" : "Dismiss", !inside && st.equals("stored"), mx, my, () -> ask(st.equals("stored") ? "deploy" : "dismiss", sel, ""));
+                button(g, px + 8, by + 16, 65, 14, st.equals("focus") ? "Stop watching" : "Watch", false, mx, my, () -> {
                     ask(st.equals("focus") ? "return" : "focus", sel, "");
                     if (st.equals("out")) onClose();
                 });
-                button(g, px + 75, by, 65, 14, st.equals("stored") ? "Deploy" : "Dismiss", false, mx, my, () -> ask(st.equals("stored") ? "deploy" : "dismiss", sel, ""));
-                button(g, px + 8, by + 16, 65, 14, state.getBoolean("projecting") ? "End" : "Project", state.getBoolean("projecting"), mx, my, () -> ask("project", sel, ""));
-                button(g, px + 75, by + 16, 65, 14, "Evolve", false, mx, my, () -> { if (into.size() > 1) branches = true; else ask("evolve", sel, ""); });
-                if (st.equals("dying")) button(g, px + 8, by + 32, 132, 14, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
+                button(g, px + 75, by + 16, 65, 14, "Customize", false, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, sel)));
+                button(g, px + 8, by + 32, 65, 14, state.getBoolean("projecting") ? "End projection" : "Project", state.getBoolean("projecting"), mx, my, () -> ask("project", sel, ""));
+                button(g, px + 75, by + 32, 65, 14, "Evolve", false, mx, my, () -> { if (into.size() > 1) branches = true; else ask("evolve", sel, ""); });
+            }
+            if (st.equals("dying")) button(g, px + 8, by, 132, 14, "Give a vessel (off hand)", true, mx, my, () -> ask("vessel", sel, ""));
+            else if (!offer.isEmpty() && !gone) {
+                text(g, "Choose a trait:", px + 8, by + 50, TEXT, 0.65f);
+                for (int k = 0; k < offer.size(); k++) {
+                    int pick = k + 1;
+                    button(g, px + 8, by + 57 + k * 12, 132, 11, AvatarCreatorScreen.skillName(offer.getString(k)), false, mx, my, () -> ask("trait", sel, String.valueOf(pick)));
+                }
             }
         }
         if (!full && tab == 0) {

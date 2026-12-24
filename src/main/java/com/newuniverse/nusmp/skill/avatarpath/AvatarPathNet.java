@@ -66,8 +66,8 @@ public final class AvatarPathNet {
         public static final StreamCodec<FriendlyByteBuf, Act> STREAM_CODEC = StreamCodec.of((buf, p) -> {
             buf.writeUtf(p.action(), 16);
             buf.writeVarInt(p.number());
-            buf.writeUtf(p.word(), 32);
-        }, buf -> new Act(buf.readUtf(16), buf.readVarInt(), buf.readUtf(32)));
+            buf.writeUtf(p.word(), 128);            // a skill or race id can be long
+        }, buf -> new Act(buf.readUtf(16), buf.readVarInt(), buf.readUtf(128)));
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 

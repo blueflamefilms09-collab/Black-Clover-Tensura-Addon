@@ -63,6 +63,11 @@ final class AvatarPathEvents {
                 && !(e.getEntity() instanceof net.minecraft.world.entity.player.Player) && !(e.getEntity() instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null)
                 && !AvatarPathService.isAvatar(e.getEntity()))
             AvatarGrowth.kill(killer.getServer(), killer, e.getEntity());
+        if (e.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p && e.getEntity() instanceof net.minecraft.world.entity.Mob mob
+                && !AvatarPathService.isAvatar(mob) && !(mob instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null)) {
+            AvatarRoster.Individual inside = AvatarPossession.inside(p);
+            if (inside != null) AvatarGrowth.possessedKill(p, inside, mob);
+        }
         Ref r = ref(e.getEntity());
         if (r == null || !r.current()) return;
         CloneEntity c = (CloneEntity) e.getEntity();

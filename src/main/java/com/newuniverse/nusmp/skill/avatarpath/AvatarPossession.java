@@ -63,6 +63,21 @@ public final class AvatarPossession {
         return record(p) != null;
     }
 
+    /** The avatar this player is inside, or null. */
+    static AvatarRoster.Individual inside(ServerPlayer p) {
+        CompoundTag r = record(p);
+        return r == null ? null : AvatarRoster.get(p.server).find(p.getUUID(), r.getUUID("avatar"));
+    }
+
+    /** What your worn items add goes off at once (the game would do it a tick later), so the avatar's numbers are measured against your bare ones. */
+    private static void bare(ServerPlayer p) {
+        for (EquipmentSlot slot : EquipmentSlot.values())
+            p.getItemBySlot(slot).forEachModifier(slot, (a, m) -> {
+                AttributeInstance mine = p.getAttribute(a);
+                if (mine != null) mine.removeModifier(m);
+            });
+    }
+
     // ------------------------------------------------------------------ in
     public static boolean start(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Individual i) {
         AvatarRoster roster = AvatarRoster.get(p.server);
@@ -111,6 +126,7 @@ public final class AvatarPossession {
         p.level().addFreshEntity(vessel);
 
         float share = body.getHealth() / Math.max(1, body.getMaxHealth());
+        bare(p);
         for (Holder<Attribute> a : STATS) {
             AttributeInstance mine = p.getAttribute(a);
             if (mine != null) mine.addOrUpdateTransientModifier(new AttributeModifier(MOD, body.getAttributeValue(a) - p.getAttributeValue(a), AttributeModifier.Operation.ADD_VALUE));

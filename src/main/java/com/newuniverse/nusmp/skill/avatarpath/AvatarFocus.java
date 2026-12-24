@@ -90,7 +90,7 @@ public final class AvatarFocus {
         if (c != null) {
             c.setStatic(false);
             AvatarRoster.Individual i = AvatarRoster.get(server).find(player, s.avatar);
-            if (i != null && c.isAlive()) AvatarPathService.applyOrder(c, i.order);
+            if (i != null && c.isAlive()) AvatarPathService.applyOrder(c, i);
         }
         ServerPlayer p = server.getPlayerList().getPlayer(player);
         if (p == null || p.connection == null) return;

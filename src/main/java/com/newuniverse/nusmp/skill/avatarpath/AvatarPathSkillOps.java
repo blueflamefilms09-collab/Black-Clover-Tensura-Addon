@@ -38,7 +38,7 @@ public final class AvatarPathSkillOps {
             if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
             if (AvatarPathService.awake(o) >= AvatarPathConfig.awake(o.god)) { AvatarPathService.say(p, "awake_full", "Only %s avatars can be out at once. Dismiss one first.", AvatarPathConfig.awake(o.god)); return; }
             var price = o.god ? AvatarRules.DEPLOY_X : AvatarRules.DEPLOY_U;
-            if (!pay.test(price.of(EnergyHelper.getMaxMagicule(p)))) return;
+            if (!pay.test(price.of(EnergyHelper.getMaxMagicule(p)))) { poor(p, price.of(EnergyHelper.getMaxMagicule(p))); return; }
             if (!AvatarPathService.deploy(p, instance, i, at)) return;
             cooldown.accept(price.waitSeconds());
             AvatarPathService.say(p, "deployed", "%s stands beside you.", i.name);
@@ -56,6 +56,10 @@ public final class AvatarPathSkillOps {
         }
     }
 
+    private static void poor(ServerPlayer p, double price) {
+        AvatarPathService.say(p, "no_magicule", "Not enough magicule: %s needed.", Math.round(price));
+    }
+
     static net.minecraft.network.chat.Component orderName(AvatarRecords.Order order) {
         String key = order.name().toLowerCase(java.util.Locale.ROOT);
         return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.order." + key, order.name().charAt(0) + key.substring(1));
@@ -68,11 +72,11 @@ public final class AvatarPathSkillOps {
         int places = AvatarPathService.places(instance, o);
         if (o.avatars.size() >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", o.avatars.size(), places); return; }
         var why = AvatarGrowth.refusal(p, o, family);
-        if (why != null) { p.displayClientMessage(why, true); return; }
+        if (why != null) { AvatarPathService.tell(p, why); return; }
         Vec3 at = AvatarPathService.spot(p);
         if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
         double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
-        if (!pay.test(cost)) return;
+        if (!pay.test(cost)) { poor(p, cost); return; }
         AvatarGrowth.useMedium(p, family, o.god);
         AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, family, setup);
         grow.run();
@@ -102,8 +106,7 @@ public final class AvatarPathSkillOps {
         if (save) AvatarGod.expire(clone);
         if (!save) return;
         AvatarGrowth.travel(clone, o, i);
-        if (!clone.isStatic() && i.persona.retreats(clone.getHealth() / clone.getMaxHealth()) && i.order != AvatarRecords.Order.RETREAT)
-            AvatarPathService.order(clone.getServer(), t.getUUID("owner"), i, AvatarRecords.Order.RETREAT);
+        if (!clone.isStatic()) AvatarPathService.wounds(clone.getServer(), t.getUUID("owner"), i, clone.getHealth() / clone.getMaxHealth());
         AvatarPathService.snapshot(clone, i);
         if (!AvatarPathConfig.enabled()) { AvatarPathService.dismiss(clone.getServer(), t.getUUID("owner"), i); return; }
         roster.setDirty();

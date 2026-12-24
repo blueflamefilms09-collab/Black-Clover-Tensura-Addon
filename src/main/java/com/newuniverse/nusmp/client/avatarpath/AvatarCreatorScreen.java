@@ -31,7 +31,9 @@ import java.util.Set;
  */
 public final class AvatarCreatorScreen extends Screen {
     private static final int W = 384, H = 232;
-    private static final int INK = 0xFF050A16, RIM = 0xFFCEDCEC, RIM2 = 0xFF5A7896, ACC = 0xFF78DEFF, DIM = 0xFF849CB8, TEXT = 0xFFE4F0FC, GLASS = 0xD7142E48, RED = 0xFFC84650;
+    private static final int TEXT = 0xFFE4F0FC, RED = 0xFFE0606A;
+    /** The Mind Web's own colours: night blue and silver, or the God's black violet and gold. */
+    private final int INK, RIM, RIM2, ACC, DIM, GLASS;
     private static final int PREVIEW_ID = -7_700_001;
 
     private record Btn(int x, int y, int w, int h, Runnable run) {}
@@ -46,11 +48,22 @@ public final class AvatarCreatorScreen extends Screen {
     private String typed = "";
     private CloneEntity preview;
     private float scale = 1, turn = 25;
+    private Component note;
+    private long noteUntil;
+    /** How many avatars there were when Create was pressed; -1 = not waiting. */
+    private int before = -1;
 
     public AvatarCreatorScreen(CompoundTag state, int number) {
         super(Component.literal("Avatar workshop"));
         this.state = state;
         this.number = number;
+        boolean god = state.getBoolean("god");
+        INK = god ? 0xFF0B0512 : 0xFF050A16;
+        RIM = god ? 0xFFF2D98A : 0xFFCEDCEC;
+        RIM2 = god ? 0xFF8A6A2A : 0xFF5A7896;
+        ACC = god ? 0xFFC9A0FF : 0xFF78DEFF;
+        DIM = god ? 0xFFA896BC : 0xFF849CB8;
+        GLASS = god ? 0xD72A1540 : 0xD7142E48;
         ListTag defaults = state.getList("defaults", Tag.TAG_STRING);
         for (int k = 0; k < defaults.size(); k++) picks.add(defaults.getString(k));
         read();
@@ -58,6 +71,16 @@ public final class AvatarCreatorScreen extends Screen {
 
     void update(CompoundTag s) {
         state = s;
+        if (before >= 0 && s.getList("avatars", Tag.TAG_COMPOUND).size() > before) {       // it is born
+            minecraft.setScreen(new MindWebScreen(s));
+            return;
+        }
+        before = -1;                                               // refused: the choices stay, and the server says why
+        if (s.contains("note")) {
+            note = Component.Serializer.fromJson(s.getString("note"), minecraft.level.registryAccess());
+            noteUntil = System.currentTimeMillis() + 6000;
+            s.remove("note");
+        }
         read();
     }
 
@@ -121,7 +144,7 @@ public final class AvatarCreatorScreen extends Screen {
 
     private void confirm() {
         PacketDistributor.sendToServer(new AvatarPathNet.Create(family.name(), name.getValue(), hair, eyes, size, build, List.copyOf(picks).subList(0, Math.min(64, picks.size()))));
-        minecraft.setScreen(new MindWebScreen(state));          // the server sends the new roster when it has made it
+        before = state.getList("avatars", Tag.TAG_COMPOUND).size();
     }
 
     // ------------------------------------------------------------------ drawing
@@ -163,7 +186,18 @@ public final class AvatarCreatorScreen extends Screen {
         return t.isEmpty() ? t : Character.toUpperCase(t.charAt(0)) + t.substring(1);
     }
 
-    private static String skillName(String id) {
+    /** An item picture inside a scaled screen. */
+    static void item(GuiGraphics g, net.minecraft.client.gui.Font font, net.minecraft.world.item.Item what, int count, int x, int y, float size) {
+        var stack = new net.minecraft.world.item.ItemStack(what, Math.max(1, count));
+        g.pose().pushPose();
+        g.pose().translate(x, y, 0);
+        g.pose().scale(size, size, 1);
+        g.renderItem(stack, 0, 0);
+        g.renderItemDecorations(font, stack, 0, 0);
+        g.pose().popPose();
+    }
+
+    static String skillName(String id) {
         var skill = SkillAPI.getSkillRegistry().get(ResourceLocation.parse(id));
         var shown = skill == null ? null : skill.getName();
         return shown == null ? nice(id) : shown.getString();
@@ -268,19 +302,42 @@ public final class AvatarCreatorScreen extends Screen {
         if (fresh) {
             int medium = race.getInt("medium");
             long ep = race.getLong("ep");
-            String need = String.format(Locale.ROOT, "%,d magicule", state.getLong("cost")) + (medium > 0 ? ", " + medium + "x medium in off hand" : "") + (ep > 0 ? String.format(Locale.ROOT, ", %,d EP", ep) : "");
-            text(g, need, 10, 206, race.getBoolean("ok") ? DIM : RED, 0.65f);
-            if (family != AvatarRules.Family.HUMAN && !custom) text(g, "Other races need Customize (ladder step 6).", 10, 215, RED, 0.65f);
+            var what = medium > 0 ? medium() : null;
+            String need = String.format(Locale.ROOT, "%,d magicule", state.getLong("cost")) + (what != null ? ", " + medium + "x " + what.getDescription().getString() + " in off hand" : "") + (ep > 0 ? String.format(Locale.ROOT, ", %,d EP", ep) : "");
+            text(g, font.plainSubstrByWidth(need, what != null ? 340 : 368), what != null ? 26 : 10, 206, race.getBoolean("ok") ? DIM : RED, 0.65f);
+            if (what != null) item(g, font, what, medium, 9, 206, 0.9f);
+            if (family != AvatarRules.Family.HUMAN && !custom) text(g, "Other races need Customize (ladder step 6).", 26, 215, RED, 0.65f);
             boolean room = state.getList("avatars", Tag.TAG_COMPOUND).size() < state.getInt("places");
-            if (!room) text(g, "No free place.", 10, 215, RED, 0.65f);
-            button(g, 252, 207, 70, 17, "Create", race.getBoolean("ok") && room, mx, my, () -> { if (race.getBoolean("ok") && room) confirm(); });
+            if (!room && (custom || family == AvatarRules.Family.HUMAN)) text(g, "No free place: all " + state.getInt("places") + " are used.", what != null ? 26 : 10, 215, RED, 0.65f);
+            button(g, 252, 207, 70, 17, before >= 0 ? "..." : "Create", race.getBoolean("ok") && room, mx, my, () -> confirm());
             button(g, 326, 207, 50, 17, "Cancel", false, mx, my, this::back);
         } else {
             text(g, "Changes apply at once. The name is saved on Done.", 10, 212, DIM, 0.65f);
             button(g, 306, 207, 70, 17, "Done", true, mx, my, this::back);
         }
         name.render(g, mx, my, partial);
+        if (note != null && System.currentTimeMillis() < noteUntil) {
+            var said = font.split(note, 330);
+            int h = 8 + Math.min(2, said.size()) * 7;
+            g.pose().pushPose();
+            g.pose().translate(0, 0, 200);
+            box(g, 8, 226 - h, 236, h, 4, 0xD0000000, RIM);
+            for (int k = 0; k < Math.min(2, said.size()); k++) {
+                g.pose().pushPose();
+                g.pose().translate(14, 230 - h + k * 7, 0);
+                g.pose().scale(0.65f, 0.65f, 1);
+                g.drawString(font, said.get(k), 0, 0, TEXT, false);
+                g.pose().popPose();
+            }
+            g.pose().popPose();
+        }
         g.pose().popPose();
+    }
+
+    /** One item of the race's medium, a new one each second when several will do. */
+    private net.minecraft.world.item.Item medium() {
+        return net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(com.newuniverse.nusmp.skill.avatarpath.AvatarGrowth.medium(family)).filter(set -> set.size() > 0)
+                .map(set -> set.get((int) (System.currentTimeMillis() / 1000 % set.size())).value()).orElse(null);
     }
 
     private void swatch(GuiGraphics g, int x, int y, int rgb) {
