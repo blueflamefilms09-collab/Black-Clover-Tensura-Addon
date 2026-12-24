@@ -14,5 +14,6 @@
   "message.anime_multiverse.mega.lockdown.status.none": "You are not in a room of the Mega-Dungeon.",
   "message.anime_multiverse.mega.lockdown.status.ambush": "Ambush ledger: heat %1$s of %2$s, cooldown %3$s s, %4$s fired in the window; verdict: %5$s.",
   "message.anime_multiverse.mega.lockdown.released": "Released %1$s locked room(s).",
-  "message.anime_multiverse.mega.lockdown.forgot": "Forgot the cleared mark of %1$s room(s); they can lock again."
+  "message.anime_multiverse.mega.lockdown.forgot": "Forgot the cleared mark of %1$s room(s); they can lock again.",
+  "message.anime_multiverse.mega.lockdown.squad_cleared": "The squad of this room is beaten."
 }

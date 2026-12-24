@@ -17,3 +17,7 @@ The pack was written in another chat and partly before the owner's decisions of 
 
 ## Still the owner's call
 Everything the pack marks "owner to confirm" that is not in the table above, every damage / health / drop number, and every relic change (`relic_changes.json`). Nothing in this folder has been built.
+
+## Built
+
+- 7.34.0: no skipping (file 02): no flying, earned stairs with four of the six goals, squads that are always there, elites from floor 1 (2.5x / 1.3x). Not built from it: three seals, floor puzzle, monster rex, elite traits, elite loot, the Dungeon Master's live monsters 8 to 4, the floor curve. See `docs/labyrinth/no_skipping.md`.

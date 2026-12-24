@@ -409,6 +409,14 @@ add(du + "mega_gear", du + "mega", "Standard Issue", "Find a graded piece of sta
 add(du + "mega_gear_rare", du + "mega_gear", "Rare Grade", "Find a Rare-grade piece of standard gear, made to turn magic aside.",
     "minecraft:diamond_sword", ev("mega.gear", arg="rare"), frame="goal", xp=60)
 
+# 7.34.0: no skipping (labyrinth.mega.goal): earned stairs, elites from floor 1
+add(du + "mega_stairs_earned", du + "mega", "Paid in Full", "\"No free floors down here. The stairs know who fought for them.\" - an old dungeon explorer. Finish a floor's goal and open its sealed stairs.",
+    "minecraft:trial_key", ev("mega.stairs_earned"), xp=30)
+add(du + "mega_stairs_earned_10", du + "mega_stairs_earned", "Ten Honest Floors", "\"One floor is luck. Ten is a habit.\" - an old dungeon explorer. Earn the stairs of ten floors.",
+    "minecraft:ominous_trial_key", ev("mega.stairs_earned", 10), frame="goal", xp=100)
+add(du + "mega_elite", du + "mega", "Bigger Than the Rest", "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
+    "minecraft:golden_sword", ev("mega.elite"), xp=30)
+
 # ============================================================================================================== spirits
 spi = "spirits/"
 add(spi + "charm", "root", "Spirit Charm", "Carry a Spirit Charm, the key to the spirits.", "anime_multiverse:spirit_charm", have("anime_multiverse:spirit_charm"),

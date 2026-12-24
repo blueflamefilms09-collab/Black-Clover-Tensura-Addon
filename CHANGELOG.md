@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.34.0: No skipping in the dungeon
+
+- **NEW, no flying:** nobody flies in the Mega-Dungeon, whatever gave them flight. A flyer floats down without fall damage; flight comes back on leaving. Creative and spectator may fly. Off: game rule `nusmpDungeonNoFlight` or setting `noFlight`.
+- **NEW, earned stairs:** the stairs to the next floor stay sealed until the floor's goal is done: defeat the marked elite, find the floor key, hold the marked room for 45 seconds, or beat two squads (one goal on low floors, up to three past floor 700). Standing on sealed stairs tells you what is missing, the direction, the distance and the minutes left. They open by themselves after 10 minutes on the floor. The way back is always free; boss floors are unchanged. Off: game rule `nusmpEarnedStairs` or setting `earnedStairs`.
+- **NEW, squads that are always there:** 3 rooms on floors 1-10 up to 7 past floor 700 always hold a monster squad. Off: setting `guaranteedSquads`.
+- **REPLACED:** elites start on floor 1, not 401: one of those squads on floors 1-10, up to four past floor 400, has an elite that lasts 2.5x longer and hits 1.3x harder. Off: setting `elitesFromFloor1`.
+- **NEW:** three advancements in the dungeon tab (Paid in Full, Ten Honest Floors, Bigger Than the Rest).
+- **KEPT:** locked rooms, ambushes, the Dungeon Master's monsters, Threat Match, the single-hit limit, `/dungeon unstuck`, all other numbers.
+- **COST:** flight 4 checks a second per player in the dungeon; goals once a second per floor with players; a squad (5 to 8 monsters) once per room when a player walks in; at most one key item per floor. Details in `docs/labyrinth/no_skipping.md`.
+- **ADMIN / TESTS:** `/multiverse mega goal status | done | reset | squad | elite`; self-tests `mega.goal`, `mega.flight`; `StairsGoalTest`.
+- **NOT DONE / caveats:** not played in a real game yet. An elite's health bar does not show more health, it goes down 2.5x slower. Riding a flying creature is not stopped. Elites give no extra loot yet. Ordinary floors have no first-clear prize, so waiting out the 10 minutes only costs the advancement.
+
 ## 7.33.1: the particle texture sheet no longer takes 1 GB (out-of-memory crash)
 
 - **FIXED:** the filter from 6.76.1 that should keep about 1,760 big effect pictures out of Minecraft's particle texture sheet never matched: it looked for `particle/<name>`, but in that sheet the game calls a sprite just `<name>`. So the sheet stayed 16384 x 16384 (about 1 GB of video memory, and about 550 MB of normal memory for the pictures) in every version since. The owner's 7.31.1 log ends with `java.lang.OutOfMemoryError` in Sodium's chunk builder: the computer had no memory left to give.

@@ -1470,5 +1470,11 @@
   "advancement.anime_multiverse.challenges.mode_hell.title": "Welcome to Hell",
   "advancement.anime_multiverse.challenges.mode_hell.desc": "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
   "advancement.anime_multiverse.challenges.mode_hell_100.title": "Strongest in the End",
-  "advancement.anime_multiverse.challenges.mode_hell_100.desc": "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step."
+  "advancement.anime_multiverse.challenges.mode_hell_100.desc": "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step.",
+  "advancement.anime_multiverse.dungeon.mega_stairs_earned.title": "Paid in Full",
+  "advancement.anime_multiverse.dungeon.mega_stairs_earned.desc": "\"No free floors down here. The stairs know who fought for them.\" - an old dungeon explorer. Finish a floor's goal and open its sealed stairs.",
+  "advancement.anime_multiverse.dungeon.mega_stairs_earned_10.title": "Ten Honest Floors",
+  "advancement.anime_multiverse.dungeon.mega_stairs_earned_10.desc": "\"One floor is luck. Ten is a habit.\" - an old dungeon explorer. Earn the stairs of ten floors.",
+  "advancement.anime_multiverse.dungeon.mega_elite.title": "Bigger Than the Rest",
+  "advancement.anime_multiverse.dungeon.mega_elite.desc": "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon."
 }

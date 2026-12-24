@@ -18,6 +18,10 @@ public final class DepthConfig {
     public static final ModConfigSpec.BooleanValue THREAT_MATCH;         // 7.27.0: Threat Match (ThreatMatchEvents)
     public static final ModConfigSpec.DoubleValue MATCH_SHARE, MATCH_HEALTH_CAP, MATCH_DAMAGE_SHARE, MATCH_DAMAGE_CAP, MATCH_DROP_SHARE, MATCH_GUARD_EP, MATCH_EP_PER_FLOOR;
 
+    public static final ModConfigSpec.BooleanValue GUARANTEED_SQUADS, ELITES, EARNED_STAIRS, NO_FLIGHT;   // 7.34.0: no skipping (goal.DungeonGoals, goal.DungeonFlight, lockdown.GuaranteedSquads, FloorElite)
+    public static final ModConfigSpec.DoubleValue ELITE_HEALTH, ELITE_DAMAGE;
+    public static final ModConfigSpec.IntValue STAIRS_MINUTES;
+
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
         b.push("depth");
@@ -76,6 +80,22 @@ public final class DepthConfig {
                 .defineInRange("damageCap", m.damageCap(), 1.0, 20.0);
         MATCH_DROP_SHARE = b.comment("Extra rolls of the monster's loot table for each +100% toughness.")
                 .defineInRange("dropShare", m.dropShare(), 0.0, 5.0);
+        b.pop();
+        b.push("noSkipping");
+        GUARANTEED_SQUADS = b.comment("7.34.0: every floor has a fixed number of rooms (3 on floors 1-10, up to 7 past floor 700) that always hold a monster squad. false = squads by chance only, as before.")
+                .define("guaranteedSquads", true);
+        ELITES = b.comment("Some of those squads (1 on floors 1-10, up to 4 past floor 400) are led by an elite. false = elites only from the Mob Foundry's elite tier on (floor 401), as before.")
+                .define("elitesFromFloor1", true);
+        ELITE_HEALTH = b.comment("How many times longer an elite lasts than the same monster (its health bar goes down that much slower).")
+                .defineInRange("eliteHealth", 2.5, 1.0, 20.0);
+        ELITE_DAMAGE = b.comment("How many times harder an elite hits. The single-hit ceiling (hitCapShare) still has the last word.")
+                .defineInRange("eliteDamage", 1.3, 1.0, 10.0);
+        EARNED_STAIRS = b.comment("The stairs to the next floor stay sealed until the floor's goal is done (not on boss floors; the way back is always free). false = free stairs, as before. The game rule nusmpEarnedStairs must be on too.")
+                .define("earnedStairs", true);
+        STAIRS_MINUTES = b.comment("Sealed stairs open by themselves after the party has spent this many minutes on the floor.")
+                .defineInRange("stairsOpenAfterMinutes", 10, 1, 120);
+        NO_FLIGHT = b.comment("Players cannot fly in the Mega-Dungeon (creative and spectator can). false = flying is allowed, as before. The game rule nusmpDungeonNoFlight must be on too.")
+                .define("noFlight", true);
         b.pop();
         SPEC = b.build();
     }
