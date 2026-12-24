@@ -86,7 +86,7 @@ def sorcerer(s):
     a.box(H, [-4.8, 29, -4.8], [10, 1, 10], {f: ["a" * 10] for f in ("front", "back", "left", "right")}, 0, **J); a.box(H, [-1, 28.6, -5.4], [2, 2, 1], "g", 0, **J); a.box(H, [-.5, 30.6, -5.2], [1, 2, 1], "a", 0, **J)
     for x, y, z, h in ((-9.5, 27, 1, 3), (8.5, 28, 1, 3), (-7.5, 32, 3.5, 2), (6.5, 33, 3.5, 2)): a.box(B, [x, y, z], [1, h, 1], "g", 0, [0, 45, 14 if x < 0 else -14], [x + .5, y + 1, z + .5], **J); a.box(B, [x, y + h - .3, z], [1, 1, 1], "a", -.2, [0, 45, 14 if x < 0 else -14], [x + .5, y + 1, z + .5], **J)
     # one wide sleeve, long coat tails open in front
-    a.box(LA, [3.9, 12.6, -3.2], [6, 6, 6], ring((6, 6, 6, 6), 6, "m", "a"), 0, **J); a.box(LA, [3.8, 22.4, -3], [6, 3, 6], ring((6, 6, 6, 6), 3, "m", "a") | {"top": solid(6, 6, "m")}, 0, [0, 0, -10], [5, 22, 0], **J)
+    a.box(LA, [4, 13.6, -2], [4, 3, 4], ring((4, 4, 4, 4), 3, "m", "a"), .5, **J); a.box(LA, [4, 22.6, -2], [4, 2, 4], ring((4, 4, 4, 4), 2, "m", "a") | {"top": solid(4, 4, "m")}, .45, [0, 0, -4], [5, 22, 0], **J)
     a.box(RL, [-4.7, 1.6, 1.8], [5, 10, 1], {f: hem(5, 10, "m", "a") for f in ("front", "back")} | {"left": ["m"] * 10, "right": ["a"] * 10}, 0, [9, 0, 0], [-2, 12, 2]); a.box(RL, [-5.1, 1.6, -2.5], [1, 10, 5], {f: hem(5, 10, "m", "a") for f in ("left", "right")} | {"front": ["a"] * 10, "back": ["m"] * 10}, 0, [0, 0, 9], [-4, 12, 0])
     a.box(RL, [-2.2, 4.6, -3], [2, 7, 1], {"front": ["cc"] * 5 + ["cg", "aa"], "back": ["cc"] * 7, "left": ["c"] * 7, "right": ["a"] * 7}, 0, [-6, 0, 0], [-1, 12, -2], **J)
     return a
@@ -99,10 +99,10 @@ def ninja(s):
     legs(s, [FULL("n")] * 6 + [FULL("w")] * 4 + [FULL("b")] * 2, [R4("nnnn", "nnnn", "nnnn", "nnnn")] * 5 + [FULL("a"), NL, R4("....", ".ii.", "....", "...."), R4("....", ".ii.", "....", "...."), FULL("a"), NL, NL])
     a = Armour(s.mats, 128)
     # cloth cap and face mask, metal brow plate, knot tails
-    a.box(H, [-4.8, 30.4, -4.8], [10, 3, 10], "m", -.1, **J); a.box(H, [-4.8, 23.2, -5], [10, 3, 1], {"front": ["m" * 10] * 3, "top": ["m" * 10]}, -.1, **J); a.box(H, [-4.8, 23.4, 4.2], [10, 8, 1], "m", -.1, **J)
-    for x in (-5.4, 4.6): a.box(H, [x, 23.2, -4.8], [1, 8, 10], {f: (["m" * 10] * 3 + (["..." + "m" * 7] if f == "right" else ["m" * 7 + "..."]) * 1 + ["m" * 10] * 4) if f == "right" else (["m" * 10] * 3 + ["m" * 7 + "..."] + ["m" * 10] * 4) for f in ("left", "right")} | {"front": ["m"] * 3 + ["."] + ["m"] * 4}, -.1, **J)
-    a.box(H, [-4.9, 30, -5.4], [10, 2, 1], {"front": ["aaaiiiiaaa", "aaaiaaiaaa"], "top": ["a" * 10], "bottom": ["a" * 10]}, 0, **J); a.box(H, [-5.6, 29.6, -4.6], [1, 2, 10], "a", 0, **J); a.box(H, [4.6, 29.6, -4.6], [1, 2, 10], "a", 0, **J); a.box(H, [-4.9, 29.6, 4.8], [10, 2, 1], "a", 0, **J)
-    for x, r, h in ((-1.6, 10, 7), (.6, -12, 6)): a.box(H, [x, 30 - h, 5.6], [1 if x < 0 else 1, h, 1], "a", 0, [22, 0, r], [x + .5, 30, 6], **J)
+    wrap = solid(8, 8, "m"); face = ["m" * 8] * 3 + ["m......m"] * 3 + ["m" * 8] * 2
+    a.box(H, [-4, 24, -4], [8, 8, 8], {"front": face, "back": wrap, "left": wrap, "right": wrap, "top": wrap, "bottom": wrap}, .55, **J)
+    a.box(H, [-4, 29.6, -4], [8, 1, 8], {f: ["a" * 8] for f in ("back", "left", "right")} | {"front": ["aaiiiiaa"]}, .75, **J)
+    for x, r, h in ((-1.6, 10, 5), (.6, -12, 4)): a.box(H, [x, 30 - h, 4.6], [1 if x < 0 else 1, h, 1], "a", 0, [14, 0, r], [x + .5, 30, 5], **J)
     # long scarf: wrap round the neck and two ragged tails
     a.box(B, [-5, 22, -3.4], [10, 3, 7], "a", 0, **J)
     for x, h, r, z in ((-4, 15, 5, 3.4), (.4, 12, -7, 3.8)): sheetbox(a, B, [x, 22.6 - h, z], [3, h, 1], rag(3, h, "a", 3, int(h)), [20, 0, r], [x + 1.5, 22.6, z], False)
@@ -126,7 +126,7 @@ def thief(s):
     # turned-up coat collar, half cloak over the left shoulder with a clasp
     a.box(B, [-4.8, 22.4, 2], [10, 4, 1], {"back": ["m" * 10] * 4, "front": ["a" * 10] * 4, "top": ["m" * 10]}, 0, [-14, 0, 0], [0, 23, 2], **J)
     for x in (1, -1): X = 3.8 if x > 0 else -4.8; a.box(B, [X, 22.4, -2.8], [1, 3, 5], {"left": ["..mmm", ".mmmm", "mmmmm"][::1], "right": ["mmm..", "mmmm.", "mmmmm"], "front": [".", "m", "m"]}, 0, [0, 0, -12 * x], [X, 23, 0], **J)
-    a.box(LA, [3.9, 13.6, -3.3], [6, 12, 7], {"left": hem(7, 12, "m", "a"), "front": hem(6, 12, "m", "a"), "back": hem(6, 12, "m", "a"), "top": solid(6, 7, "m")}, 0, [0, 0, 3], [5, 22, 0], **J); a.box(B, [2.6, 21.4, -3.4], [2, 2, 1], "g", 0, **J)
+    a.box(LA, [4, 20, -2], [4, 4, 4], ring((4, 4, 4, 4), 4, "m", "a") | {"top": solid(4, 4, "m")}, .5, [0, 0, -3], [5, 22, 0], **J); a.box(B, [2.6, 21.4, -3.4], [2, 2, 1], "g", 0, **J)
     sheetbox(a, B, [-1, 8.6, 2.9], [7, 14, 1], hem(7, 14, "m", "a"), [9, 0, 0], [2, 22.5, 3], False)
     # belts of pouches, bandolier of throwing knives, two hooked daggers, a coin purse
     for x, z in ((-4.8, -3), (-1.4, -3.2), (2.2, -3)): a.box(B, [x, 11.6, z], [2, 3, 1], {"front": ["ll", "ii" if z < -3.1 else "ll", "ll"], "top": ["ll"], "left": ["l"] * 3, "right": ["l"] * 3, "bottom": ["ll"]}, 0, **J)

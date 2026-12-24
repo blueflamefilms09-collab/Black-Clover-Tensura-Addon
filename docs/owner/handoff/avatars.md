@@ -200,4 +200,5 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 ### Looks, third round (previews only, 2026-12-24; the owner has not approved them yet)
 - **Outfits group 2:** `make_classes2.py`, `sheet_classes2.png`: archer, ranger, warrior, sorcerer, ninja, thief (the stronger rogue; the Rogue stays). 15 to 31 boxes.
 - **Hair group 2:** `make_hair3.py`, `sheet_hair3.png`: curly, locs, mohawk, side braid, high ponytail, messy bun. 7 to 28 boxes.
+- Owner feedback: the sorcerer sleeve, thief shoulder cloak and ninja hood were too big; now thin layers that follow the arm and head (`sheet_classes2_fixed.png`).
 - Wired in with one line each in `bake_styles.py`, plus their names and colours at the END of `CUTS` / `OUTFITS` / `OUTFIT_OWN` (saves keep the number).
