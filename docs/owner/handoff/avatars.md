@@ -300,8 +300,15 @@ The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09
 **SEEN IN GAME PICTURES:** the projected form, the Orders page, all 18 class armours on a player (system_avatars_50, 3, 51). **ALSO FIXED:** the self-tests' stand-in players looked 0 to 6 degrees aside at random, so the hero bow test failed now and then.
 **CAVEATS:** walking to a field and fights on Train were not watched in play. Harpies have no wings and long hair does not sway: new looks, they wait for a preview and the owner's yes.
 
-### Harpy wings and swaying hair (preview only, 2026-12-24, waiting for the owner's yes, NOT in the mod)
+### Harpy wings and swaying hair, previews (2026-12-24; the owner answered "Add both")
 All in `docs/previews/avatar_looks/styles/`, drawn by script (rule 15 fallback, not in Blockbench).
 - **Harpy wings:** `make_harpy_wings.py`, `sheet_harpy_wings.png`, `harpy_wings.gif`. Three rows of feathers and covering feathers on the daemon wing's joints and beat. 326 quads a harpy (a daemon's wings: 202).
 - **Swaying hair:** `make_hair_sway.py`, `sheet_hair_sway.png`, `sheet_hair_look_up.png`, `hair_sway.gif`. Seven styles, same boxes and colours, only the hanging parts move: Long, Ponytail, High ponytail, Twin tails, Hime cut, Twin braids, Side braid. Hair no longer goes through the back when the head looks up.
 - **When wiring:** one client setting each to switch them off; wings start behind a cape and are hidden under an elytra; the versions of the hair for hats and circlets need the same strands; arms still pass through braids and twin tails while running.
+
+### Harpy wings and swaying hair (in the mod, 2026-12-24)
+**NEW:** harpy avatars have feathered wings: folded on the ground, beating in the air and in a fight, spread when falling; behind a cape, hidden under an elytra. Seven long hairstyles swing when the avatar walks, turns, falls or tips its head, also under hats and circlets. **REPLACED:** the stiff hang of those seven styles (same boxes and colours). **KEPT:** daemon wings, every other style.
+**HOW:** `bake_sway.py` gives the hair files their joints and writes `avatar_harpy_feathers.geo.json`; `AvatarHair` and `AvatarWings` turn them. `bake_styles.py` calls it, so a new bake keeps the joints.
+**SETTINGS (client):** `avatarHarpyWings`, `avatarHairSway` (false = as before). **Admin:** the existing `/avatarpath admin style`. No new advancement: `avatar_customize` stands for looks.
+**COST (worst case, per avatar in view):** 326 quads of wings on a harpy, at most 16 joints and 8 boxes more on a head; no server work, no packets, nothing allocated per frame.
+**TESTS:** `AvatarHairTest`. **BUILT BY:** script (rule 15 fallback, not in Blockbench). **CAVEATS:** arms can pass through braids and twin tails while running; the wings keep their own pink, they do not take the chosen hair colour.
