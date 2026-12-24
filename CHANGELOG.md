@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.39.1: smaller pictures, same look
+
+- **SMALLER:** 4,181 pictures were compressed again without changing a pixel, 17.7 MB saved. Every one was compared with the old picture, including the colours under see-through parts. The Time Magic pictures and 82 pictures other branches are working on were left alone.
+- **FIXED, server test:** `enc.roll` failed now and then because a dungeon squad may grow past the spending limit of its encounter. The dungeon itself plays the same. `hero.weapon.bow` now says what it saw when it fails.
+- **KEPT:** everything else: weapon texture sizes, effects and sounds are untouched.
+- **COST:** none in the game.
+- **TOOL:** `python3 -B tools/optimize_pngs.py` (new `--skip` list; never touches the Time Magic pictures).
+
 ## 7.39.0: Black Thunder looks and works right, lag notes in the log
 
 - **FIXED, Blackbolt Step:** it did not move you when you looked down. It now runs level along the ground, climbs one block, and does not start its cooldown if you cannot move.
