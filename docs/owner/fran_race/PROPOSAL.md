@@ -173,3 +173,8 @@ Each one has its own server setting (on or off). The server decides; state is pe
 - 6 (CHANGED): advancements go under a **Reincarnated as a Sword** tab (one tab for the series, not one per feature), not the Skills tab.
 - 7: left to us: grimoires allowed, with a server setting to forbid them.
 - 1, 8 (a) and 9 stay as answered above.
+
+### Last answers (owner, typed 2026-12-24). Nothing is open any more
+- 1 and 5: names, ear size, tail and gold eyes exactly as this file says: ears and tail grow at step 2 (thicker, striped tail), gold eyes and the tail held high at step 3.
+- 8: the sword is a one-of-one weapon, so a Black Cat player gets the whole bond the minute they get the sword. It lasts while they are its wielder.
+- 9 (CHANGED): **all five** bond buffs: Twin Cast, Shared Skills, Sword Armour, Black Thunder Blade and Faster Bond Growth. The owner also said to buff them if needed, so choose strong numbers, put each one in the server config, and list them in the hand-over.
