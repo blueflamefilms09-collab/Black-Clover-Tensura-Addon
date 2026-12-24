@@ -197,8 +197,14 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 **TESTS:** `AvatarLooksTest` (files, key colours, range, old saves), self-test `avatarpath.look` (style through the packet).
 **CAVEATS:** long hair does not sway. Next, preview first: outfits groups 2 and 3, hair group 2 (lists above).
 
-### Looks, third round (previews only, 2026-12-24; the owner has not approved them yet)
-- **Outfits group 2:** `make_classes2.py`, `sheet_classes2.png`: archer, ranger, warrior, sorcerer, ninja, thief (the stronger rogue; the Rogue stays). 15 to 31 boxes.
-- **Hair group 2:** `make_hair3.py`, `sheet_hair3.png`: curly, locs, mohawk, side braid, high ponytail, messy bun. 7 to 28 boxes.
-- Owner feedback: the sorcerer sleeve, thief shoulder cloak and ninja hood were too big; now thin layers that follow the arm and head (`sheet_classes2_fixed.png`).
-- Wired in with one line each in `bake_styles.py`, plus their names and colours at the END of `CUTS` / `OUTFITS` / `OUTFIT_OWN` (saves keep the number).
+### Looks, third round: hats for everyone, outfits and hair group 2 (in the mod, 2026-12-24)
+**APPROVAL (owner):** the six outfits of group 2 ("the rest of them are actually good", with the archer hat to fix) and the high ponytail ("one of the best ones"). The owner asked for curly, locs, messy bun, mohawk and side braid to be reworked: the reworked ones are in, their pictures were sent, no yes yet.
+**NEW:** outfits Archer, Ranger, Warrior, Sorcerer, Ninja, Thief (18 in all); hairstyles Curly, Locs, Mohawk, Side braid, High ponytail, Messy bun (22 in all); **any hat with any outfit**: the row "Hat" has the outfit's own, none, and 12 hats (`AvatarLooks.HAT_NAMES`). A hat takes the cloth and trim colour.
+**REPLACED (asked for):** the big shoulders of the paladin, assassin, berserker, samurai and druid (now one low slim plate or layer), the archer's hat. Headgear on / off became the hat choice: 0 is still the outfit's own and 1 still none, so saved avatars look the same.
+**HAIR UNDER HATS:** `bake_styles.py` gives every hairstyle two more versions: `head_hat` (nothing above y 29.4, for a hat with a brim) and `head_band` (room for a circlet). Hoods and full helmets hide the 3D hair. Horns, ears and crests of a race that would stand through a hat are left out under one. `check_hats.py` measures that no closed hat lets the head through and draws `sheet_hats.png` and `sheet_mix.png`.
+**Admin:** `/avatarpath admin style <player> <number> hat <0-13>`, `outfit <0-18>`, `cut <0-22>`. **COST:** outfit and hat together at most 32 boxes, hair at most 68 as before; no server work per tick.
+**BUILT BY:** script, rule 15 fallback, not in Blockbench. **TESTS:** `AvatarLooksTest` (every hat has its files, own / none / named hat, hair versions). **CAVEAT:** long hair does not sway; the crystals of the sorcerer stand still.
+
+### Previews waiting for the owner's yes (2026-12-24)
+- **Sorcerer types:** `make_sorcerers.py`, `sheet_sorcerers.png`: rune, swarm, ember, storm, star, hex; the marks, the bare arms and the floating things follow the magic. The crystal sorcerer stays. When wired, the floating pieces get a bone of their own and circle slowly.
+- **Twelve wearable class armours:** `make_armours.py`, `sheet_armours1.png`, `sheet_armours2.png`: Dawnward (paladin), Nightfang (assassin), Bloodtusk (berserker), Tidewarden (mage), Oni Guard (samurai), Heartwood (druid), Skyfletch (archer), Wildstalker (ranger), Ironbreaker (warrior), Voidrune (sorcerer), Lotus Shade (ninja), Coinveil (thief). Four pieces each, for players and avatars. To build after the yes: items the way of `GachaArmourItems` / `GachaArmourClient`, set bonuses at 2 and 4 pieces, recipes, icons, engravings, admin command, advancements.

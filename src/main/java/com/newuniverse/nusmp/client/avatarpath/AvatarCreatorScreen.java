@@ -410,7 +410,7 @@ public final class AvatarCreatorScreen extends Screen {
             case "outfit" -> "Outfit: " + AvatarLooks.OUTFITS[style.outfit()];
             case "main" -> "Cloth: " + AvatarLooks.CLOTH_NAMES[style.main()];
             case "trim" -> "Trim: " + AvatarLooks.CLOTH_NAMES[style.trim()];
-            case "hat" -> "Headgear: " + AvatarLooks.HAT_NAMES[style.hat()];
+            case "hat" -> "Hat: " + AvatarLooks.HAT_NAMES[style.hat()];
             default -> "Weapon: " + AvatarLooks.WEAPONS[weapon];
         };
     }

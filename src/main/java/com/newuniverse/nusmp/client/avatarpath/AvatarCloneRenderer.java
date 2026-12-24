@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.client.avatarpath;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.newuniverse.nusmp.client.aura.AuraRender;
 import com.newuniverse.nusmp.client.geo.GeoDraw;
+import com.newuniverse.nusmp.client.geo.GeoModelData;
 import com.newuniverse.nusmp.client.playermodel.ExtraModels;
 import com.newuniverse.nusmp.client.playermodel.PlayerLook;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarLooks;
@@ -117,24 +118,32 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         AvatarLooks.Style s = look.style();
         ItemStack chest = e.getItemBySlot(EquipmentSlot.CHEST), legs = e.getItemBySlot(EquipmentSlot.LEGS);
         boolean chestOn = !chest.isEmpty() && !chest.is(Items.LEATHER_CHESTPLATE), legsOn = !legs.isEmpty() && !legs.is(Items.LEATHER_LEGGINGS);          // real armour covers what sits under it
-        boolean helmet = !e.getItemBySlot(EquipmentSlot.HEAD).isEmpty(), covered = s.covered() && !helmet;
+        boolean helmet = !e.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
         String f = look.family();
-        boolean crown = f.equals("WIGHT") && s.cut() > 0 || covered && (f.equals("WIGHT") || f.equals("SLIME") || f.equals("HARPY"));      // a hood or crest that would sit in the new hair or hat
-        parts(d.race(), d.raceTexture(), body, false, !crown, s.outfit() == 0 && !chestOn, s.outfit() == 0 && !chestOn, pose, buffers, light);
+        if (!(f.equals("WIGHT") && (s.cut() > 0 || d.hat() != null))) head(d.raceHead(), d.raceTexture(), body, pose, buffers, light);      // its hood would sit in the new hair or hat
+        parts(d.race(), d.raceTexture(), body, false, s.outfit() == 0 && !chestOn, s.outfit() == 0 && !chestOn, pose, buffers, light);
         if (d.outfit() != null) {
-            parts(d.outfit(), d.outfitTexture(), body, AvatarLooks.BODIES.get(f).slim(), s.hat() == 0 && !helmet, !chestOn, !chestOn && !legsOn, pose, buffers, light);
+            parts(d.outfit(), d.outfitTexture(), body, AvatarLooks.BODIES.get(f).slim(), !chestOn, !chestOn && !legsOn, pose, buffers, light);
             if (!chestOn) cape(d, body, pose, buffers, light, swing, amount);
         }
-        if (d.cut() != null) parts(d.cut(), d.cutTexture(), body, false, !covered && !helmet, false, false, pose, buffers, light);
+        if (!helmet) {
+            if (d.hat() != null) head(ExtraModels.of(d.hat()).views.get(PlayerLook.Anchor.HEAD), d.hatTexture(), body, pose, buffers, light);
+            head(d.cutHead(), d.cutTexture(), body, pose, buffers, light);
+        }
         if (f.equals("DAEMON") && AvatarLookConfig.daemonWings() && !chest.is(Items.ELYTRA)) AvatarWings.draw(e, look.entity() < 0, d.cape() != null && !chestOn, body.body, pose, buffers, light);
     }
 
-    private static void parts(String model, ResourceLocation tex, PlayerModel<?> body, boolean slim, boolean head, boolean torso, boolean legs, PoseStack pose, MultiBufferSource buffers, int light) {
+    private static void head(GeoModelData view, ResourceLocation tex, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers, int light) {
+        if (view != null) part(view, tex, body.head, 0, pose, buffers, light);
+    }
+
+    /** Everything of a model but its head pieces. */
+    private static void parts(String model, ResourceLocation tex, PlayerModel<?> body, boolean slim, boolean torso, boolean legs, PoseStack pose, MultiBufferSource buffers, int light) {
         ExtraModels.Ready ready = ExtraModels.of(model);
         if (ready.empty()) return;
         for (var view : ready.views.entrySet()) {
             PlayerLook.Anchor at = view.getKey();
-            if (!(at == PlayerLook.Anchor.HEAD ? head : at == PlayerLook.Anchor.LEG_R || at == PlayerLook.Anchor.LEG_L ? legs : torso)) continue;
+            if (at == PlayerLook.Anchor.HEAD || !(at == PlayerLook.Anchor.LEG_R || at == PlayerLook.Anchor.LEG_L ? legs : torso)) continue;
             ModelPart part = switch (at) {
                 case HEAD -> body.head;
                 case BODY -> body.body;
@@ -143,14 +152,18 @@ public final class AvatarCloneRenderer extends CloneRenderer {
                 case LEG_R -> body.rightLeg;
                 case LEG_L -> body.leftLeg;
             };
-            var rest = part.getInitialPose();                     // the pieces are built round the standing pose, so a crouch moves them along
             float in = !slim ? 0 : at == PlayerLook.Anchor.ARM_R ? 0.5f : at == PlayerLook.Anchor.ARM_L ? -0.5f : 0;      // sleeves are made for 4 pixel arms
-            pose.pushPose();
-            part.translateAndRotate(pose);
-            pose.translate((in - rest.x) / 16f, -rest.y / 16f, -rest.z / 16f);
-            GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(tex)), view.getValue(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
-            pose.popPose();
+            part(view.getValue(), tex, part, in, pose, buffers, light);
         }
+    }
+
+    private static void part(GeoModelData view, ResourceLocation tex, ModelPart part, float in, PoseStack pose, MultiBufferSource buffers, int light) {
+        var rest = part.getInitialPose();                     // the pieces are built round the standing pose, so a crouch moves them along
+        pose.pushPose();
+        part.translateAndRotate(pose);
+        pose.translate((in - rest.x) / 16f, -rest.y / 16f, -rest.z / 16f);
+        GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(tex)), view, null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        pose.popPose();
     }
 
     /** The cloth on the back lifts as the avatar walks, hinged at the shoulders. */

@@ -21,8 +21,8 @@ import java.util.Map;
 final class AvatarWardrobe {
     private AvatarWardrobe() {}
 
-    /** {@code outfit}, {@code cut}: model names, null when there is none. {@code cape}: the part of the outfit that sways, or null. */
-    record Dress(String race, ResourceLocation body, ResourceLocation raceTexture, String outfit, ResourceLocation outfitTexture, String cut, ResourceLocation cutTexture, GeoModelData cape) {}
+    /** {@code outfit}, {@code hat}, {@code cut}: model names, null when there is none. {@code cape}: the part of the outfit that sways, or null. {@code raceHead}, {@code cutHead}: what is left of the race's head pieces and of the hair with the hat on, or null. */
+    record Dress(String race, ResourceLocation body, ResourceLocation raceTexture, String outfit, ResourceLocation outfitTexture, String hat, ResourceLocation hatTexture, String cut, ResourceLocation cutTexture, GeoModelData cape, GeoModelData raceHead, GeoModelData cutHead) {}
 
     private static final Map<AvatarPathNet.Look, Dress> DRESSES = new HashMap<>();
     private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
@@ -52,14 +52,23 @@ final class AvatarWardrobe {
         String file = AvatarCloneRenderer.file(look.family()), race = "pmx_avatar_" + file, colours = "#" + file + "#" + look.hair() + "#" + look.eyes() + "#" + s;
         int[][] palette = AvatarLooks.palette(body, look.hair(), look.eyes(), s);
         String outfit = s.outfit() == 0 ? null : model("wear_" + AvatarLooks.file(AvatarLooks.OUTFITS[s.outfit()])), cut = s.cut() == 0 ? null : model("cut_" + AvatarLooks.file(AvatarLooks.CUTS[s.cut()]));
-        GeoModelData cape = outfit == null ? null : ExtraModels.of(outfit).model.view(b -> b.name.equals("sway_body"));
+        String hat = s.hatFrom() == null ? null : model("hat_" + AvatarLooks.file(s.hatFrom()));
+        AvatarLooks.Fit fit = s.fit();
         return new Dress(race, kept("body" + colours, () -> skin(look, body, file, palette)),
                 look.hair() == 0 && s.main() == 0 && s.trim() == 0 ? at("textures/entity/" + race + ".png") : kept(race + colours, () -> {
                     NativeImage i = read("textures/entity/" + race + ".png");
                     each(i, 0, rgb -> AvatarLooks.recolour(body, look.hair(), 0, s, rgb));
                     return i;
                 }),
-                outfit, outfit == null ? null : painted(outfit, colours, palette), cut, cut == null ? null : painted(cut, colours, palette), cape == null || cape.roots.isEmpty() ? null : cape);
+                outfit, outfit == null ? null : painted(outfit, colours, palette), hat, hat == null ? null : painted(hat, colours, palette), cut, cut == null ? null : painted(cut, colours, palette), bone(outfit, "sway_body"),
+                bone(race, fit == AvatarLooks.Fit.HAT || fit == AvatarLooks.Fit.FULL ? "head_hat" : "x_head"),
+                fit == AvatarLooks.Fit.FULL ? null : bone(cut, fit == AvatarLooks.Fit.HAT ? "head_hat" : fit == AvatarLooks.Fit.BAND ? "head_band" : "x_head"));
+    }
+
+    private static GeoModelData bone(String model, String name) {
+        if (model == null) return null;
+        GeoModelData v = ExtraModels.of(model).model.view(b -> b.name.equals(name));
+        return v.roots.isEmpty() ? null : v;
     }
 
     /** The name of a pieces model, or null for a style that is only painted. */

@@ -46,16 +46,21 @@ public final class AvatarLooks {
     }
 
     /** Hairstyles and outfits; 0 is the race's own. The files are cut_ and wear_ plus the name in lower case (docs/previews/avatar_looks/styles/bake_styles.py). */
-    public static final String[] CUTS = {"Own", "Short", "Layered", "Bob", "Soft", "Side-swept", "Spiky", "Ponytail", "Twin tails", "Long", "Buns", "Fluffy", "Middle part", "Undercut", "Wolf cut", "Twin braids", "Hime cut"};
-    public static final String[] OUTFITS = {"Own", "Kimono", "Knight", "Noble coat", "Mage robe", "Rogue", "Fighter", "Paladin", "Assassin", "Berserker", "Wizard", "Samurai", "Druid"};
+    public static final String[] CUTS = {"Own", "Short", "Layered", "Bob", "Soft", "Side-swept", "Spiky", "Ponytail", "Twin tails", "Long", "Buns", "Fluffy", "Middle part", "Undercut", "Wolf cut", "Twin braids", "Hime cut", "Curly", "Locs", "Mohawk", "Side braid", "High ponytail", "Messy bun"};
+    public static final String[] OUTFITS = {"Own", "Kimono", "Knight", "Noble coat", "Mage robe", "Rogue", "Fighter", "Paladin", "Assassin", "Berserker", "Wizard", "Samurai", "Druid", "Archer", "Ranger", "Warrior", "Sorcerer", "Ninja", "Thief"};
     /** The colours each outfit was designed in: main cloth and trim. */
     private static final int[][] OUTFIT_OWN = {{0, 0}, {0x7A1F33, 0xD9A93C}, {0x2C4F86, 0xD9A93C}, {0x26304F, 0xD9A93C}, {0x4B2F78, 0xE0B84A}, {0x3B3A42, 0xA8322C}, {0xC8642C, 0x2B2A35},
-            {0xF0ECE0, 0xD9A93C}, {0x2B2A36, 0x9A2430}, {0x6A5038, 0xA8322C}, {0x2F3F8A, 0xE0B84A}, {0xA02A2A, 0xD9A93C}, {0x4A5A34, 0xC98A3A}};
-    /** Hoods, hats and helmets that leave no room for the hair above them. */
-    private static final java.util.Set<String> COVERED = java.util.Set.of("Assassin", "Berserker", "Wizard", "Samurai");
+            {0xF0ECE0, 0xD9A93C}, {0x2B2A36, 0x9A2430}, {0x6A5038, 0xA8322C}, {0x2F3F8A, 0xE0B84A}, {0xA02A2A, 0xD9A93C}, {0x4A5A34, 0xC98A3A},
+            {0x4F7A3A, 0xD9A93C}, {0x46543A, 0xC98A3A}, {0x8A2F2A, 0xD9A93C}, {0x5A1F4A, 0xE0B84A}, {0x263352, 0xB23A34}, {0x5A2F4A, 0xD98A2C}};
     public static final String[] CLOTH_NAMES = {"Own", "White", "Grey", "Black", "Red", "Orange", "Gold", "Brown", "Green", "Teal", "Blue", "Purple", "Pink"};
     private static final int[] CLOTH = {0xE6E2D8, 0x8A8D9A, 0x2B2A35, 0x9A2A2A, 0xC8642C, 0xD9A93C, 0x6B4A34, 0x3F7A4A, 0x2A8088, 0x2F4F9A, 0x5A3590, 0xC96A9A};
-    public static final String[] HAT_NAMES = {"On", "Off"};
+    /** Headgear: 0 is the outfit's own, 1 none, then every hat there is, to go with any outfit. The files are hat_ plus {@link #HAT_FROM}. */
+    public static final String[] HAT_NAMES = {"Outfit's own", "None", "Winged circlet", "Hood and mask", "Wolf pelt", "Wizard hat", "Samurai helmet", "Antler crown", "Feather hat", "Ranger hat", "Horned helmet", "Gem circlet", "Ninja mask", "Bandana"};
+    /** The outfit each hat was made with, from choice 2 on. */
+    public static final String[] HAT_FROM = {"Paladin", "Assassin", "Berserker", "Wizard", "Samurai", "Druid", "Archer", "Ranger", "Warrior", "Sorcerer", "Ninja", "Thief"};
+    /** What a hat leaves of the hair: all of it, the hair cut to fit round a circlet or under a brim (bones of the hairstyle's file), or nothing. */
+    public enum Fit { BARE, BAND, HAT, FULL }
+    private static final Fit[] HAT_FIT = {Fit.BAND, Fit.FULL, Fit.FULL, Fit.HAT, Fit.FULL, Fit.BAND, Fit.HAT, Fit.HAT, Fit.FULL, Fit.BAND, Fit.FULL, Fit.HAT};
 
     /** The clothes and hairstyle of one avatar. Always in range: {@link #of} is the only way numbers from outside come in. */
     public record Style(int cut, int outfit, int main, int trim, int hat) {
@@ -78,7 +83,13 @@ public final class AvatarLooks {
             return of(v);
         }
 
-        public boolean covered() { return hat == 0 && COVERED.contains(OUTFITS[outfit]); }
+        /** The hat on the head, by its place in {@link #HAT_FROM}, or -1. */
+        private int worn() { return hat == 0 ? java.util.Arrays.asList(HAT_FROM).indexOf(OUTFITS[outfit]) : hat - 2; }
+
+        /** The outfit the hat on the head comes from, or null. */
+        public String hatFrom() { return worn() < 0 ? null : HAT_FROM[worn()]; }
+
+        public Fit fit() { return worn() < 0 ? Fit.BARE : HAT_FIT[worn()]; }
     }
 
     public static String file(String name) { return name.toLowerCase(java.util.Locale.ROOT).replace(' ', '_').replace('-', '_'); }
@@ -127,7 +138,7 @@ public final class AvatarLooks {
     public static int[][] palette(Body body, int hair, int eyes, Style s) {
         int[] h = hair > 0 ? HAIR[hair - 1] : body.hair, shaved = new int[5];
         for (int k = 0; k < 5; k++) shaved[k] = mix(h[k], .78, .78, .78, 0);
-        return new int[][]{body.skin, h, cloth(s.main, OUTFIT_OWN[s.outfit][0], 1.1), cloth(s.trim, OUTFIT_OWN[s.outfit][1], 1), shaved, eyes > 0 ? EYES[eyes - 1] : body.eyes, {mix(body.skin[2], 1, .87, .9, 6)}};
+        return new int[][]{body.skin, h, cloth(s.main, s.outfit == 0 ? body.main[2] : OUTFIT_OWN[s.outfit][0], 1.1), cloth(s.trim, s.outfit == 0 ? body.trim[2] : OUTFIT_OWN[s.outfit][1], 1), shaved, eyes > 0 ? EYES[eyes - 1] : body.eyes, {mix(body.skin[2], 1, .87, .9, 6)}};
     }
 
     private static int mix(int rgb, double r, double g, double b, int red) {
