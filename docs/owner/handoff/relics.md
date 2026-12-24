@@ -7,3 +7,4 @@
 - Owner's "why is the jar almost 500 MB?" passed to the main chat.
 - 2026-12-24: owner likes katana, greatsword, spear, scythe samples. Axe blade fixed; bow redone without spikes (A clean, B one wing), waiting. Staff and dagger not judged yet.
 - 2026-12-24: dagger approved. Staff: original head kept (sideways crescent, round moon, ring) on the new pole. Bow string side fixed (checked in the offline render, not in game). Bow A/B still open. Bows need pull1-3 meshes at port time.
+- 2026-12-24: owner picked bow B. Draw stages pull1-3 built (preview). Better Combat files for the 7 melee samples already exist (ids unchanged). The mod has NO Epic Fight data; owner wants Epic Fight compatible: add data/anime_multiverse/capabilities/weapons/*.json at port time, after checking Epic Fight's format.

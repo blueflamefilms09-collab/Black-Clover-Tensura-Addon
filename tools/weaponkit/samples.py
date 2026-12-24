@@ -91,19 +91,20 @@ def calamity_scythe():
     return w, 210, None
 
 
-def silver_eagles_galewing_bow(string_side, wing=False):
+def silver_eagles_galewing_bow(string_side, wing=True, pull=0.0):
     w = Weapon(9)
     s = string_side                                                      # +1 / -1: the x side the old string is on
     X = lambda x: -s * x
     wood = pal("5A6884", "C3CEE0", "FFFFFF", "FFFFFF")
     for up in (1, -1):
         Y = lambda y: 75 + up * y
-        limb = [(X(x), Y(y)) for x, y in ((4, 8), (7, 28), (2, 50), (-9, 66), (-13, 75))]
+        bend = lambda x, y: (X(x - 9 * pull * (y / 75) ** 2), Y(y))          # drawing bends the tips toward the string
+        limb = [bend(x, y) for x, y in ((4, 8), (7, 28), (2, 50), (-9, 66), (-13, 75))]
         w.blade(limb, pts((0, 4.2), (.7, 2.8), (1, .6)), edge="", th=2.4, seg=10, pal=wood, glow="BFF4FF", hamon=0, part="limb")
         if wing:                                                         # one smooth eagle wing along the back of the limb
-            w.blade([(X(x), Y(y)) for x, y in ((6, 12), (12, 30), (11, 50), (3, 68))], pts((0, 1), (.3, 4.5), (1, 0)), edge="a" if up * s < 0 else "b", th=1.0, seg=10,
+            w.blade([bend(x, y) for x, y in ((6, 12), (12, 30), (11, 50), (3, 68))], pts((0, 1), (.3, 4.5), (1, 0)), edge="a" if up * s < 0 else "b", th=1.0, seg=10,
                     pal=pal("6A7890", "B8C6DC", "F4FAFF", "FFFFFF"), hamon=1.6, glow="9FE8FF", part="wing")
-        w.blade([(X(-13), Y(75)), (X(-13), Y(-1))], con(.45), edge="", th=.45, seg=2, pal=pal("9FE8FF", "E8FBFF", "FFFFFF", "FFFFFF"), glow="9FE8FF", hamon=0, part="string")
+        w.blade([(X(-13 - 9 * pull), Y(75)), (X(-13 - 20 * pull), Y(-1))], con(.45), edge="", th=.45, seg=2, pal=pal("9FE8FF", "E8FBFF", "FFFFFF", "FFFFFF"), glow="9FE8FF", hamon=0, part="string")
     w.grip(64, 86, 9, ("2E6B58", "1F4A3D"), ("0E2A22", "1F5A48", "59A88A"))
     w.band(60, 5, 11, SILVER); w.band(85, 5, 11, SILVER); w.gem(94, 6, "7FF0C8", "FFFFFF", x=X(5))
     return w, 150, 75
@@ -171,6 +172,9 @@ def main(out):
         if grip_px is None:                                              # long hafts: hold the same share of the length as before
             grip_px = (grip[1] - y0) / (y1 - y0) * L
         quads, rows = export(w, i, models, old, grip, grip_px, L)
+        if cls == "bow":
+            for k, p in enumerate((.35, .7, 1.0), 1):
+                export(globals()[i](pull=p, **kw)[0], "%s_pull%d" % (i, k), models, old, grip, grip_px, L)
         new = V.load(os.path.join(models, i + ".txt"))
         disp = A.display(i); sc = V.gl.read_display(disp, "thirdperson_righthand")[2]
         span = lambda m: max(np.ptp(m["quads"][1][..., 1]), np.ptp(m["quads"][1][..., 0]) * 3.4) * m["place"][3] * sc * 1.04
