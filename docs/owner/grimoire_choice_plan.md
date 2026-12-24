@@ -81,3 +81,7 @@ One roll when Fate is taken: 70 % small (one-time +10 % mastery gain for 1 hour)
 - Social class should have an impact **across the whole mod**, not only the grimoire (EP, mastery, health, mana, prices, and the other systems).
 - Chosen path: owner is unsure whether to pick both magic and class. **My recommendation: pick the magic, roll the class** (if you could pick the class too, everyone would pick the best one and class would mean nothing; a rolled class is also what makes Fate and the full trial feel different). Waiting for the owner's word.
 - Asked: what other Black Clover systems could work across the mod (Beast Wills, Djinn, ...): ideas in the reply to the owner, to be picked.
+
+## Owner's answers, fourth message (2026-12-24)
+- **Decided:** the chosen path picks the MAGIC only; social class and the other stats are ROLLED. (Replaces the open question above.)
+- New direction: the grimoire becomes a journey (locate a Wizard Tower, quests, the Mystic of the Multiversal Realms, the Magic Knight entrance exam). Prompt for the other Claude: `docs/owner/prompts/wizard_tower_and_entrance_exam_prompt.md`. The build of the choice screen waits for that pack.
