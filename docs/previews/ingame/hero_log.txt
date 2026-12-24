@@ -1,1 +1,1 @@
-[16:37:56] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
+[16:48:58] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] server menu was ReincarnationMenu, now InventoryMenu; inventory sent again
