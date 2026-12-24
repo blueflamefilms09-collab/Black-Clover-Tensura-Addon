@@ -15,13 +15,14 @@ def lines_of(path, mouth, k, keep):
     for l in open(path).read().split('\n'):
         v = l.split()
         if not v: continue
-        if v[0] != 'q':
+        if v[0] not in ('q', 'qn'):
             if v[0] in ('glow', 'orient'): out.append(l)
             continue
-        q = np.array(v[2:22], float).reshape(4, 5)
+        n = 5 if v[0] == 'q' else 8                                  # q: x y z u v; qn: plus a normal per corner (kept as it is)
+        q = np.array(v[2:2 + 4 * n], float).reshape(4, n)
         if not keep(q[:, 1].mean(), int(v[1])): continue
         q[:, :3] = (q[:, :3] - mouth) * k
-        out.append('q %s %s %s' % (v[1], ' '.join('%.5f %.5f %.5f %.5f %.5f' % tuple(c) for c in q), ' '.join(v[22:])))
+        out.append(' '.join([v[0], v[1]] + ['%.5f' % x for x in q.ravel()] + v[2 + 4 * n:]))
     return out
 
 

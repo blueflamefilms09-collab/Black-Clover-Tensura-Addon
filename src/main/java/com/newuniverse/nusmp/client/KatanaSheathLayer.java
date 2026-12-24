@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.client.resources.PlayerSkin;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.ModelEvent;
@@ -61,7 +60,7 @@ public final class KatanaSheathLayer extends RenderLayer<AbstractClientPlayer, P
         pose.translate(MOUTH_X, MOUTH_Y, MOUTH_Z);
         pose.mulPose(HIP);
         draw(pose, buffers, light, mesh(katana, "saya", "sheath/" + katana + "__saya"));
-        if (!BuiltInRegistries.ITEM.getKey(p.getMainHandItem().getItem()).getPath().equals(katana)) draw(pose, buffers, light, mesh(katana, "hilt", katana));
+        if (!SheathSync.katana(p.getMainHandItem()).equals(katana)) draw(pose, buffers, light, mesh(katana, "hilt", katana));
         pose.popPose();
     }
 

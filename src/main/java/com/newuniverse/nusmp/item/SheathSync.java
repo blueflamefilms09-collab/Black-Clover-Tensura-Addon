@@ -30,7 +30,8 @@ public final class SheathSync {
     /** The katanas that have a sheath (weapon_meshes/sheath). */
     public static final Set<String> KATANAS = Set.of("demon_slasher_katana", "miasma_infused_katana", "bloodbound_katana", "hakurou_school_practice_katana", "selection_hopefuls_bokken",
             "katana_of_carnage", "katana_of_the_crimson_shogun", "shadowsteel_katana", "corpse_eater", "ilmare_gin_the_starlight_silver", "dragon_tooth_blade_red", "wavebreaker",
-            "kusanagi_the_grass_cutter", "hellblaze_the_demon_sin", "vassal_katana__soul_eater_katana", "vassal_katana__sakura_stone_katana", "legendary_sword__wind_king_katana");
+            "kusanagi_the_grass_cutter", "hellblaze_the_demon_sin", "void_origin_katana", "shishou_form_katana", "vassal_katana", "vassal_katana__white_tiger_katana", "vassal_katana__siderite_katana",
+            "vassal_katana__soul_eater_katana", "vassal_katana__sakura_stone_katana", "legendary_sword__wind_king_katana");
 
     /** Client side: entity id -> the katana it wears. Filled only by the packet. */
     public static final Map<Integer, String> WORN = new ConcurrentHashMap<>();
@@ -65,10 +66,17 @@ public final class SheathSync {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent e) -> SERVER.remove(e.getEntity().getUUID()));
     }
 
-    private static String katana(ItemStack stack) {
+    /** The sheathed katana this stack is (a hero weapon counts in its katana form, {@code <id>__<form>}), or "". */
+    public static String katana(ItemStack stack) {
         if (stack.isEmpty()) return "";
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(stack.getItem());
-        return id.getNamespace().equals("anime_multiverse") && KATANAS.contains(id.getPath()) ? id.getPath() : "";
+        if (!id.getNamespace().equals("anime_multiverse")) return "";
+        String path = id.getPath();
+        if (stack.getItem() instanceof com.newuniverse.nusmp.heroweapon.HeroWeaponItem) {
+            String form = com.newuniverse.nusmp.heroweapon.HeroComponents.form(stack);
+            if (!"base".equals(form)) path = path + "__" + form;
+        }
+        return KATANAS.contains(path) ? path : "";
     }
 
     private static String wears(ServerPlayer p) {
