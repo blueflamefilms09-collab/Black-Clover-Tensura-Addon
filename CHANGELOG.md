@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.29.0: Avatars that live on their own, and evolving at the Soul Forge (Avatars lane, to `332edc64`)
+
+- **FIXED:** possessing an avatar left it standing beside you; now you take its place, look like it and carry its bag. Avatars no longer hold a target for ever. "Consume 5 X" now counts what the avatar itself eats or drinks. Dungeon bosses drop Genesis Cores again. The core no longer hides the view in first person. Ears, horns and hoods follow a crouching avatar.
+- **NEW:** keys `-` (make an avatar) and `=` (Avatar Menu); any starting race of the server's list; free race and look from the first avatar; birth gifts (a weapon out of 9, 16 bread, a random trait, 25 % for a random Unique Skill); lending Unique Skills (2 per avatar); essences (Fire / Ice / Lightning Dragonborn, Chimera); avatars fight with their own skills, heal and buff; a new avatar wakes up about 1,000 blocks away and lives there; a Map page; a Quests page (reward 25,000 Karma and EP); avatars on Follow go through portals with you; advancements `avatar_quest`, `soul_core`, `soul_forge_evolved`.
+- **REPLACED (owner asked):** the Soul Forge and the Genesis Core no longer make the old companion Avatars. A mastered Unique Skill of this mod becomes its Ultimate **only at a Soul Forge**, with a Genesis Core holding a part of your soul (use the core: 5 hearts) and an offering per skill. The wight avatar has a new undead look (owner approved the preview).
+- **KEPT:** companions already made, their code and ids. `forgeMakesAvatars=true` brings their creation back and `evolveAtForge=false` brings back evolving by itself (`nusmp-avatar-soulforge-server.toml`, also `evolutionOfferings`, `soulHealth`); `avatarUndeadWight=false` (client) is the old wight.
+- **SETTINGS:** avatarFreeCustomize, avatarSpawnDistance, avatarFarAwake, avatarStarterGear, avatarUseSkills, avatarPickUnique, avatarUniqueLimit, avatarBirthTraits, avatarBirthUniqueChance, avatarEvolveUniqueChance, avatarQuests, avatarFollowPortals; client: avatarPlayerLook.
+- **COST:** per loaded avatar one look per 10 ticks, at most one skill per 2 s, one quest look per 5 s. Far avatars keep at most 16 areas of 3 x 3 chunks awake on the whole server. A landing loads one chunk at a time, 4 tries. The map sends about 9 KB per 2 s, only to a player with that page open. Drawing: one player model per avatar in view.
+- **ADMIN / TESTS:** `/avatarpath admin quest <player> <number> <quest>|complete`, `/avatarpath admin unique <player> <number>`, `/skilltest forge <player>` (gives the soul core and the offerings). Self-tests `avatarpath.life`, `avatarpath.forge`.
+- **NOT DONE / caveats:** not played by a person. Races and items of other mods (Ice and Fire, TR Nightmares) are untested; a race mod that draws its own ears or horns may double ours (`avatarPaintedBodies=false`). The whole far landing is not tested end to end. The new hairstyles, outfits and daemon wings are previews only and wait for the owner's yes.
+
 ## 7.28.0: Shinso corner display fix, Summoner pop-ups (Shinso and Summoner lanes)
 
 - **FIXED:** the System Lady / Shishou display in the corner. The sword block no longer overlaps the Authority line, the bars fill inside their frames, and long ability names shrink instead of being cut off.
