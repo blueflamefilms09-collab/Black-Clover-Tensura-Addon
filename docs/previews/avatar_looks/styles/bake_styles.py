@@ -3,8 +3,9 @@ AvatarLooks.paint turns them into the avatar's own skin, hair, eyes and cloth co
 import json, os, sys
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-import make_styles as S, make_classes as C, make_classes2 as C2, make_sorcerers as C3, make_hair2 as H2, make_hair3 as H3, make_wings as W
+import make_styles as S, make_classes as C, make_classes2 as C2, make_sorcerers as C3, make_classes3 as C4, make_classes4 as C5, make_hair2 as H2, make_hair3 as H3, make_wings as W
 from make_styles import *
+sys.path.insert(0, os.path.join(D, "..", "..", "..", "..", "tools", "npc_redo")); from to_game import convert      # preview signs <-> the game's: the game tilts the other way about x and z
 A = os.path.join(D, "..", "..", "..", "..", "src", "main", "resources", "assets", "anime_multiverse")
 SKIN, GEO, TEX = (os.path.join(A, *p) for p in (("textures", "entity", "avatar"), ("geo", "entity"), ("textures", "entity")))
 SKINM, HAIR, MAIN, TRIM, SHAVED, EYES, BLUSH = range(7)
@@ -51,7 +52,7 @@ def parts(a, stem):
         bones.remove(head); hat = stem.replace("_wear_", "_hat_"); img = Image.open(os.path.join(TEX, stem + ".png")); own = Image.new("RGBA", img.size)
         for c in head["cubes"]: u, v = c["uv"]; w, h, z = c["size"]; at = (u, v, u + 2 * (w + z), v + h + z); own.paste(img.crop(at), at[:2]); img.paste((0, 0, 0, 0), at)
         img.save(os.path.join(TEX, stem + ".png")); own.save(os.path.join(TEX, hat + ".png")); low = min(span(c)[0][1] for c in head["cubes"]); print("  hat, lowest", round(low, 1))
-        json.dump(dict(d, **{"minecraft:geometry": [dict(g, description=dict(g["description"], identifier="geometry." + hat), bones=[head])]}), open(hat + ".geo.json", "w"), separators=(",", ":"))
+        json.dump(dict(d, **{"minecraft:geometry": [dict(g, description=dict(g["description"], identifier="geometry." + hat), bones=[head])]}), open(hat + ".geo.json", "w"), separators=(",", ":")); convert(hat + ".geo.json", hat + ".geo.json")
     for b in bones:
         if b["name"] != "x_body": continue
         away = lambda c: (lambda m: abs(m[0]) >= 6.5 or m[1] >= 27)([c["origin"][i] + c["size"][i] / 2 for i in (0, 1)])
@@ -59,7 +60,7 @@ def parts(a, stem):
         if loose: b["cubes"] = [c for c in b["cubes"] if c not in loose]; bones.append({"name": "float_body", "pivot": [0, 24, 0], "cubes": loose}); print("  floating", len(loose))
         cape = [c for c in b["cubes"] if c["origin"][2] >= 2.5 and c["size"][1] >= 8 and c["size"][2] == 1 and c["size"][0] > 2 and c["size"][0] != c["size"][1]]     # a round shield stays put
         if cape: b["cubes"] = [c for c in b["cubes"] if c not in cape]; bones.append({"name": "sway_body", "pivot": [0, 23, 2.5], "cubes": cape})
-    json.dump(d, open(stem + ".geo.json", "w"), separators=(",", ":"))
+    json.dump(d, open(stem + ".geo.json", "w"), separators=(",", ":")); convert(stem + ".geo.json", stem + ".geo.json")
 
 def slim(img):
     """The same skin for 3 pixel arms: one middle column of each arm face is left out."""
@@ -73,7 +74,7 @@ def slim(img):
                 for n, c in enumerate(keep): out.paste(img.crop((x + c, y, x + c + 1, y + h)), (X + n, Y))
     return out
 
-for n, f, cols in [o for o in S.OUTFITS if o[1]] + [("Wizard" if g[0] == "Mage" else g[0], g[1], g[2]) for g in C.GROUP1 + C2.GROUP2 + C3.TYPES]:
+for n, f, cols in [o for o in S.OUTFITS if o[1]] + [("Wizard" if g[0] == "Mage" else g[0], g[1], g[2]) for g in C.GROUP1 + C2.GROUP2 + C3.TYPES + C4.GROUP3 + C5.GROUP4]:
     s = base(cols, HUMAN, "#6a4630", "folgen", ("#1f4f8a", "#5b9ad9")); s.mats.update(s=key(SKINM), m=key(MAIN), a=key(TRIM), w=ramp("#e2ddcf", .8))
     a = f(s); s.img.paste((0, 0, 0, 0), (0, 0, 64, 16)); stem = fname(n)
     s.img.save(os.path.join(SKIN, f"wear_{stem}.png")); slim(s.img).save(os.path.join(SKIN, f"wear_{stem}_slim.png"))
@@ -95,7 +96,7 @@ W.IMG.save(os.path.join(SKIN, "daemon_wings.png")); print({k: v for k, v in W.AT
 import glob
 for f in glob.glob(os.path.join(GEO, "pmx_avatar_*.geo.json")):
     if any(k in f for k in ("_cut_", "_wear_", "_hat_")): continue
-    d = json.load(open(f)); bones = d["minecraft:geometry"][0]["bones"]; head = next((b for b in bones if b["name"] == "x_head"), None); bones[:] = [b for b in bones if b["name"] != "head_hat"]
+    convert(f, f); d = json.load(open(f)); bones = d["minecraft:geometry"][0]["bones"]; head = next((b for b in bones if b["name"] == "x_head"), None); bones[:] = [b for b in bones if b["name"] != "head_hat"]
     keep = [c for c in head["cubes"] if span(c)[1][1] <= LINE + .3] if head else []
     if keep: bones.append({"name": "head_hat", "pivot": head["pivot"], "cubes": keep})
-    json.dump(d, open(f, "w"), separators=(",", ":"))
+    json.dump(d, open(f, "w"), separators=(",", ":")); convert(f, f)

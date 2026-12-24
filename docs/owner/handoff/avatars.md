@@ -205,6 +205,11 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 **Admin:** `/avatarpath admin style <player> <number> hat <0-13>`, `outfit <0-18>`, `cut <0-22>`. **COST:** outfit and hat together at most 32 boxes, hair at most 68 as before; no server work per tick.
 **BUILT BY:** script, rule 15 fallback, not in Blockbench. **TESTS:** `AvatarLooksTest` (every hat has its files, own / none / named hat, hair versions). **CAVEAT:** long hair does not sway; the crystals of the sorcerer stand still.
 
+### Outfits group 3: cleric, monk, bard, necromancer (in the mod, 2026-12-24)
+**APPROVAL:** the owner saw the preview sheet and answered "Add all four" to: put these four outfits into the mod. After that the cleric's sun ring became solid blocks and the bard's cap got a taller band.
+**NEW:** outfits Cleric, Monk, Bard, Necromancer (choices 25 to 28) and their headgear Sun ring cap, Straw hat, Plumed cap, Bone crown hood (hat choices 14 to 17), all appended last, so saved avatars keep their looks. Any hat goes with any outfit. **REPLACED:** nothing. **KEPT:** everything.
+**TEST IT:** `/avatarpath admin style <player> <number> outfit 25` (to 28), `... hat 14` (to 17). **BUILT BY:** script (`make_classes3.py`), rule 15 fallback, not in Blockbench. **COST:** no server work; at most 50 boxes per avatar, like the outfits before. **NOT DONE:** no wearable armour of these four.
+
 ### Sorcerer types and the twelve class armours (in the mod, 2026-12-24)
 **APPROVAL:** the owner saw both previews and the list of buffs, and answered "Add both" to: put the six sorcerer types and the 12 armours with these buffs into the mod.
 **NEW, outfits:** Rune, Swarm, Ember, Storm, Star and Hex sorcerer (choices 19 to 24; the crystal Sorcerer stays). Their tablets, beetles, flames, bolts, moon and skulls circle the avatar once in 40 s, bob and glow.
@@ -235,3 +240,16 @@ Two or three pieces give half; two pieces each of two sets give both halves (nig
 **BUILT BY:** script (`bake_armours.py`, `bake_styles.py`), rule 15 fallback, not in Blockbench or Blender.
 **TESTS:** `ClassArmourFilesTest`, `AvatarLooksTest`, self-tests `classarmour.player`, `.avatar`, `.drops` (in the smoke list).
 **CAVEATS:** a daemon's horns or an elf's ears stand through a closed helmet. Next, preview first: outfits group 3 (cleric, monk, bard, warlock, necromancer, artificer).
+
+## Tilted parts lean the right way in the game
+
+The game's model drawer turns boxes the other way about x and z than Blockbench and the preview renderer do (`GuideGeoRotationTest`, `tools/npc_redo/to_game.py`). Every avatar part was baked with the
+preview's signs, so feathers, collars, skirts, hair strands, horns and crests leant the opposite way in the game from the approved pictures. The 12 class armours (own models, drawn by `GachaBodyParts` with the same signs) had the fault too; `bake_armours.py` converts them now. `bake_styles.py` now
+converts each file as it is written; the 75 `pmx_avatar_*` files differ only in those signs (and the race files in their inner name). No cost: the same boxes are drawn. New check: `avatarPartsLeanTheWayThePreviewShowed`.
+
+### Outfits warlock and artificer (in the mod, 2026-12-24)
+
+**APPROVAL:** the owner saw the preview sheet and answered "Add both" to: put the warlock and artificer outfits into the mod.
+**NEW:** outfits Warlock and Artificer (choices 29, 30) and their headgear Ram horn band and Goggles (hat choices 18, 19), appended last; hair shows above and below both bands. **REPLACED:** nothing. **KEPT:** everything.
+**TEST IT:** `/avatarpath admin style <player> <number> outfit 29` (or 30), `... hat 18` (or 19). **BUILT BY:** script (`make_classes4.py`), rule 15 fallback, not in Blockbench. **COST:** no server work; at most 40 boxes for clothes and hat.
+**NOT DONE:** wearable armour for the last six classes (cleric, monk, bard, necromancer, warlock, artificer).
