@@ -19,3 +19,4 @@
 - COST: none new server side; same draw path, 260-680 quads per katana. No admin command (looks only).
 - CAVEATS: not seen in a game; no [clientshot] scene yet.
 - 2026-12-24: owner: katanas all looked the same; wants each unique, Demon Slayer style (bendy, chips). New sheet docs/owner/art/relics_katanas2, waiting for yes; then port 16 incl. Kusanagi + Hellblaze (owner: replace both; needs WeaponUpgrade skip unless classicKatanas, saya curve check) and fix katana tests.
+- 2026-12-24 (later): owner: keep miasma (= "Yami's Katana" in lang) wavy, crimson shogun, bokken; rest went too far, stay near the originals. Demon Slasher must match Yami's katana one for one, nothing added (the approved weaponkit sample is superseded). Sheets: docs/owner/art/relics_katanas3 (ORIGINAL vs calmer; Demon Slasher A exact copy, B curve flipped). Waiting. The mod on this branch still has the first weaponkit versions: replace or revert before release.

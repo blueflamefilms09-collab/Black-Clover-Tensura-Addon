@@ -91,55 +91,50 @@ def saw(f, n, depth, lo=.08, hi=.88):
 
 def shape(key):
     """(path, edge width, spine width, extra blade options)"""
+    if key == "demon_yami_a": return shape("miasma_infused_katana")
     path, wa, wb, kw = BASE, WA, WB, {}
     if key == "miasma_infused_katana":                                    # flame-wave: the whole blade ripples
         path = [(x + 3.2 * math.sin((y - 56) / 11) * min(1, (y - 56) / 25) * min(1, (204 - y) / 20), y) for x, y in ((float(np.interp(v, [q[1] for q in BASE], [q[0] for q in BASE])), v) for v in range(56, 204, 4))]
         kw = dict(seg=46)
-    elif key == "bloodbound_katana":                                      # saw-toothed edge
-        wa, kw = saw(pts((0, 6), (.86, 6), (1, 0)), 13, 4.6), dict(seg=80, hamon=1.2)
+    elif key == "bloodbound_katana":                                      # a few bites out of the edge
+        wa, kw = chips(WA, (.4, .58, .72), 2), dict(seg=60)
     elif key == "hakurou_school_practice_katana":                         # a used school blade: short, straight, blunt, two nicks
         path, wa, wb, kw = [(0, 56), (.3, 100), (1.6, 150), (3, 182)], chips(pts((0, 3.6), (.96, 3.4), (1, 2.6)), (.45, .71), 2), pts((0, 3), (.96, 3), (1, 2)), dict(seg=50)
     elif key == "selection_hopefuls_bokken":                              # thick round wood, rounded end
         wa = wb = pts((0, 4.4), (.93, 4.2), (1, 1.6))
         kw = dict(th=3.6)
-    elif key == "katana_of_carnage":                                      # butcher's cleaver: narrow root, huge chopping head, broken edge
-        path = [(0, 56), (.1, 100), (1.5, 150), (3, 196)]
-        wa = chips(pts((0, 3.5), (.3, 4.5), (.6, 8), (.84, 13), (.93, 12), (1, 1)), (.38, .52, .66, .8), 4.6, .03)
-        wb, kw = pts((0, 3.4), (.82, 4), (1, 6)), dict(seg=70)
+    elif key == "katana_of_carnage":                                      # heavier toward the point, notched
+        wa, kw = chips(pts((0, 4), (.6, 4.6), (.84, 6.6), (1, 0)), (.46, .66), 2.6), dict(seg=50)
     elif key == "katana_of_the_crimson_shogun":                           # great sword: long broad point
         path = [(0, 56), (.4, 95), (3.5, 142), (9, 180), (17, 214)]
         wa, wb = pts((0, 5), (.72, 4.6), (.8, 7.4), (1, 0)), pts((0, 3.6), (.75, 3.4), (.82, 1.8), (1, .4))
         kw = dict(seg=30)
-    elif key == "shadowsteel_katana":                                     # bendy: a thin whip blade that snakes
-        path = [(0, 56), (0, 76), (-9, 100), (8, 128), (-8, 156), (10, 182), (4, 205), (17, 214)]
-        wa, wb, kw = pts((0, 4), (.5, 3.2), (.9, 2.6), (1, 0)), pts((0, 3), (.9, 2), (1, .2)), dict(seg=64, hamon=1.2)
-    elif key == "corpse_eater":                                           # a hooked beak of a point
-        path = [(0, 56), (.2, 95), (2, 140), (6, 175), (8, 192), (4, 205), (-6, 207), (-10, 197)]
-        wa, wb, kw = chips(pts((0, 4.6), (.7, 5), (1, 0)), (.3, .5), 2.6), pts((0, 3.6), (.8, 3.4), (1, .2)), dict(seg=50)
-    elif key == "ilmare_gin_the_starlight_silver":                        # needle: a thin shaft ending in a star point
-        path = [(0, 56), (0, 120), (1, 170), (2.5, 204)]
-        wa = wb = pts((0, 3), (.14, 1.2), (.78, 1.1), (.88, 5), (1, 0))
-        kw = dict(seg=40, hamon=.8, edge="ab")
-    elif key == "dragon_tooth_blade_red":                                 # a fang: heavy root, hard curve, needle end
-        path = [(0, 56), (-2, 92), (1, 130), (11, 165), (27, 193)]
-        wa, wb, kw = pts((0, 7.5), (.3, 7), (.7, 4), (1, 0)), pts((0, 4.5), (.5, 3), (1, .2)), dict(seg=36, th=3)
-    elif key == "wavebreaker":                                            # the edge swells in breakers
-        wa = lambda u: (4 + 3.6 * abs(math.sin(u * math.pi * 4.5)) ** .5 * min(1, (1 - u) * 5)) * min(1, (1 - u) * 7)
+    elif key == "shadowsteel_katana":                                     # one slow shadow ripple
+        path, kw = [(0, 56), (-.5, 85), (-2, 112), (2.5, 145), (5, 175), (11, 200)], dict(seg=30)
+    elif key == "corpse_eater":
+        wa, kw = chips(WA, (.34, .62), 2), dict(seg=50)
+    elif key == "ilmare_gin_the_starlight_silver":                        # slender, a star point
+        path = [(0, 56), (.2, 100), (2, 150), (6, 204)]
+        wa = pts((0, 3.2), (.8, 2.6), (.89, 4.4), (1, 0))
+        wb, kw = pts((0, 2.6), (.8, 2.2), (.89, 3.2), (1, 0)), dict(seg=30)
+    elif key == "dragon_tooth_blade_red":                                 # a little heavier at the root, a fang's curve
+        path = [(0, 56), (0, 92), (2.5, 135), (8, 172), (16, 198)]
+        wa, wb, kw = pts((0, 5.4), (.6, 3.8), (1, 0)), pts((0, 3.8), (.7, 3), (1, .2)), dict(seg=24)
+    elif key == "wavebreaker":                                            # gentle swells along the edge
+        wa = lambda u: (4 + 1.2 * abs(math.sin(u * math.pi * 4.5))) * min(1, (1 - u) * 7)
         kw = dict(seg=54)
-    elif key == "kusanagi_the_grass_cutter":                              # leaf blade, double edged
-        path = [(0, 56), (0, 110), (1, 165), (4, 214)]
-        wa = wb = pts((0, 3), (.2, 2.6), (.62, 6.8), (.82, 5.4), (1, 0))
-        kw = dict(seg=36, edge="ab")
-    elif key == "hellblaze_the_demon_sin":                                # black blade that burns: ragged flame edge
-        wa = lambda u: (4.2 + (4.5 * (1 - (u * 7) % 1) if .1 < u < .86 else 0)) * min(1, (1 - u) * 7)
-        kw = dict(seg=70, hamon=1.6)
-    elif key == "soul_eater_katana":                                      # reaper tip: the point hooks back over the spine
-        path = [(0, 56), (.2, 95), (2, 140), (4, 175), (3, 196), (-5, 209), (-19, 208), (-27, 195)]
-        wa, wb, kw = pts((0, 4), (.55, 4), (.74, 8.5), (1, 0)), pts((0, 3.4), (.8, 3), (1, .2)), dict(seg=50)
-    elif key == "sakura_stone_katana":                                    # chipped stone
-        wa = chips(pts((0, 5), (.86, 4.6), (1, 0)), (.18, .29, .47, .55, .72, .9), 2.8)
-        wb, kw = chips(pts((0, 3.6), (.92, 3.2), (1, .2)), (.36, .64, .8), 1.8), dict(seg=70, th=2.4)
-    elif key == "wind_king_katana":                                       # long and slender, the point split in two
+    elif key == "kusanagi_the_grass_cutter":                              # long, swelling a little like a grass blade
+        path = [(0, 56), (.2, 95), (2.4, 145), (6, 185), (11, 214)]
+        wa, kw = pts((0, 3.6), (.3, 3.2), (.7, 5), (1, 0)), dict(seg=30)
+    elif key == "hellblaze_the_demon_sin":                                # low flame teeth on the edge
+        wa = lambda u: (4 + (1.6 * (1 - (u * 6) % 1) if .2 < u < .8 else 0)) * min(1, (1 - u) * 7)
+        kw = dict(seg=60, hamon=2.6)
+    elif key == "soul_eater_katana":                                      # a small hook at the point
+        path = [(0, 56), (.2, 95), (2.2, 140), (5.6, 175), (8, 196), (5, 205), (0, 202)]
+        wa, wb, kw = pts((0, 4), (.7, 4.2), (1, 0)), pts((0, 3.4), (.85, 3), (1, .2)), dict(seg=36)
+    elif key == "sakura_stone_katana":                                    # two nicks in the stone
+        wa, kw = chips(WA, (.45, .7), 1.6), dict(seg=50)
+    elif key == "wind_king_katana":                                       # long and slender
         path = [(0, 56), (.3, 100), (3, 150), (8, 190), (13, 218)]
         wa, wb, kw = pts((0, 3.6), (.8, 3), (1, 0)), pts((0, 3), (.9, 2.4), (1, .2)), dict(seg=30)
     return path, wa, wb, kw
@@ -147,6 +142,7 @@ def shape(key):
 
 def extras(w, key, S, path):
     """The one thing only this katana has."""
+    if key == "demon_yami_a": key = "miasma_infused_katana"
     X = lambda y: float(np.interp(y, [p[1] for p in path], [p[0] for p in path]))
     steel = pal(*S["steel"])
 
@@ -157,32 +153,17 @@ def extras(w, key, S, path):
         gold = pal(*metal(S["fit"]), "FFFFFF")
         spur([(3, 57), (10, 64), (11, 76), (7, 88)], 2.6, gold, "crest", "FFD060")
         spur([(-3, 57), (-9, 62), (-10, 70)], 2.2, gold, "crest", "FFD060")
-    elif key == "corpse_eater":
-        for y in range(92, 178, 17):
-            spur([(X(y) - .5, y), (X(y) + 6, y + 2), (X(y) + 8, y + 9)], 2.4, pal(S["steel"][0], S["teeth"], "FFFFFF", "FFFFFF"), "tooth")
-    elif key == "dragon_tooth_blade_red":                                 # horn spikes on the root of the spine
-        for k, y in enumerate((68, 86, 105)):
-            spur([(X(y), y), (X(y) + 8 - k, y + 5), (X(y) + 10 - k, y + 14 - k)], 3 - .5 * k)
-    elif key == "wavebreaker":                                            # one curling wave at the root
-        spur([(2, 66), (10, 76), (13, 88), (9, 96), (5, 91)], 3.4, seg=9)
-    elif key == "hellblaze_the_demon_sin":                                # flames licking off the spine
-        for k, y in enumerate((74, 104, 134, 162)):
-            spur([(X(y) - 1, y), (X(y) + 7, y + 8), (X(y) + 6, y + 17), (X(y) + 11, y + 26)], 3.4 - .4 * k, pal("2A0606", "8A1408", "FF6A20", "FFE090"), "flame", "FF7A20", seg=8)
-    elif key == "sakura_stone_katana":                                    # a flowering branch wound up the blade
-        br = [(X(y) + 6.5 * math.sin((y - 58) / 13), y) for y in range(58, 172, 6)]
-        w.blade(br, pts((0, 1.3), (1, .5)), edge="", th=1.4, seg=30, z=1.6, pal=pal("2A1410", "5A3428", "8A5A48", "8A5A48"), hamon=0, part="branch")
-        for x, y in br[2::3]:
-            w.gem(y, 5, S["blossoms"], "FFFFFF", x=x, part="blossom", glow=False)
-    elif key == "wind_king_katana":                                       # the second point and two wind fins
-        spur([(X(178) - 1, 178), (X(190) - 6, 192), (X(214) - 6, 214)], 2.4, seg=9)
-        for s_, ln in ((1, 30), (-1, 22)):
-            spur([(2 * s_, 58), (10 * s_, 64), (13 * s_, 62 + ln)], 3, pal("1E5A50", "7AB8AC", "E0FFF6", "FFFFFF"), "fin")
+    elif key == "corpse_eater":                                           # the small spine spikes and the eye it always had
+        for y in range(100, 180, 19):
+            spur([(X(y) + 1, y), (X(y) + 5, y + 3), (X(y) + 6, y + 8)], 1.6, pal(S["steel"][0], S["teeth"], "FFFFFF", "FFFFFF"), "tooth", seg=3)
+    elif key == "dragon_tooth_blade_red":                                 # one tooth on the root
+        spur([(X(70), 70), (X(70) + 7, 75), (X(70) + 8, 85)], 2.6)
+    elif key == "sakura_stone_katana":                                    # a few blossoms resting on the spine
+        for y in (74, 112, 150):
+            w.gem(y, 3.4, S["blossoms"], "FFFFFF", x=X(y) + 3.6, part="blossom", glow=False)
     elif key == "miasma_infused_katana":                                  # smoke tendrils off the guard
         for s_ in (1, -1):
             w.blade([(3 * s_, 58), (10 * s_, 68), (6 * s_, 80), (13 * s_, 94)], pts((0, 2), (1, 0)), edge="", th=.5, seg=8, pal=pal("2A0C50", "6A2AB0", "C090FF", "C090FF"), glow=S["glow"], hamon=0, part="smoke")
-    elif key == "bloodbound_katana":                                      # drops falling from the teeth
-        for y in (86, 118, 150):
-            w.gem(y - 8, 3.4, "C0101C", "FF8A8A", x=X(y) - 11, part="drop")
     elif key == "selection_hopefuls_bokken":                              # cloth tied round the root
         for y in (60, 66, 72):
             w.band(y, 3.6, 10.4, metal("D8CCB0"), part="cloth", d=8, x=X(y))
