@@ -131,12 +131,12 @@ class HeroKatanasTest {
 
     @Test
     void the461ThinnedBladesAreTheControl() throws IOException {
-        // the negative control for the two checks above: the meshes of 4.61.0 (kept in classic_thin) fail at least one of them in 5 of the 6 cases (Hellblaze was a katana already, only its guard was wide)
+        // the negative control for the two checks above: the meshes of 4.61.0 (kept in classic_thin) fail at least one of them in all but at most one case (Hellblaze was a katana already, only its guard was wide)
         int fail = 0;
         for (String id : all()) {
             if (bladeOverLength(thin(id)) > 1.0 / 25.0 || outlineOverLength(thin(id)) > 1.0 / 13.0) fail++;
         }
-        assertTrue(fail >= 5, fail + " of 6 old meshes are wide");
+        assertTrue(fail >= all().size() - 1, fail + " of " + all().size() + " old meshes are wide");
     }
 
     @Test

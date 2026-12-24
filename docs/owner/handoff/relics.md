@@ -15,6 +15,6 @@
 - KEPT: old meshes and skins in `classic_katana`, client setting `vassalForms.classicKatanas`. Ids, icons, Better Combat, engravings, balance unchanged.
 - CHANGED: orientation rule, a katana now bends toward its spine. It only flags; vassal, kusanagi, hellblaze katanas still bend the old way.
 - HELD: Kusanagi and Hellblaze (the game draws weapon_meshes/up, ask owner). Shishou and vassal katana (Shinso question).
-- TESTS changed: ThinKatanas body-quad floor 500 -> 200; HeroKatanas no longer holds the three remade forms to the old design.
+- TESTS changed: ThinKatanas body-quad floor 500 -> 120; HeroKatanas no longer holds the three remade forms to the old design.
 - COST: none new server side; same draw path, 260-680 quads per katana. No admin command (looks only).
 - CAVEATS: not seen in a game; no [clientshot] scene yet.
