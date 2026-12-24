@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.32.0: The Orders, New Order's stars-and-stripes menu
+
+- **NEW (MHA lane, `cd1e8efb`):** a screen that shows every order of New Order and its forms, with cost, how long it lasts and its rest, and what stands in your seals now. Open the Rule Wheel (`;`) and click "The Orders" in the top left corner; click a form to put it on your skill key; the mouse wheel changes the rule. The American flag at the top waves.
+- **NEW:** client setting `newOrder.flagWaves` (false = the flag hangs still).
+- **FIXED:** the wheel and the card said the Weapon rule lasts until dropped; with flag swords it lasts 45 to 90 seconds.
+- **REPLACED:** the pick packet now also carries the chosen form (New Order network version 3: server and players both need this version); the server checks that the form is open.
+- **KEPT:** the Rule Wheel, hold and tap on the skill key, all numbers and ids.
+- **COST:** client only while the screen is open, about 1,000 flat quads for the flag; one small packet per click, at most one in four ticks; no server tick work.
+- **ADMIN / TESTS:** no new commands (`/skilltest` grants New Order); self-test `neworder.book`; `BookLayoutTest` proves that nothing overlaps or leaves its panel.
+- **NOT DONE / caveats:** not seen in a real game; no advancements for the screen.
+
 ## 7.31.1: Summoner followers stop taking "tick, tick" damage and show their real names
 
 - **FIXED, the ticking damage:** a follower that used a Tensura skill got a share of your EP, and our code set a flag that Tensura reads as "this creature is not set up yet". On the next chunk load, dimension change or login Tensura reset the follower's maximum aura but kept the big aura. Aura above the maximum makes Tensura put Insanity on it: soul damage every two seconds with a hit sound, for ever (it "died", the 7.6.1 guard healed it, and it started again). The flag is no longer set; followers from older saves are brought back under their maximum when they load; and soul damage with no attacker, or from the follower's own side, is stopped before the sound.
