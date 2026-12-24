@@ -3,7 +3,7 @@
 **A huge add-on for Tensura: Reincarnated that puts powers, bosses, dungeons and gear from many anime into one Minecraft world.**
 
 > ## 💬 Join the Discord
-> **[Click here to join](PASTE_YOUR_DISCORD_LINK_HERE)**
+> **[Click here to join](https://discord.gg/xDzGfh7W5E)**
 >
 > Ask questions, report bugs, recommend skills, bosses and anime, and see what is being worked on.
 
@@ -76,7 +76,7 @@ These are plans, not promises. They can change, and there are no dates.
 - **Dungeon upgrades:** stronger elite enemies, new rules and deeper boss fights.
 - **Better looks:** new designs for the Hub characters and older bosses.
 
-**Want something added? [Tell us on Discord](PASTE_YOUR_DISCORD_LINK_HERE).**
+**Want something added? [Tell us on Discord](https://discord.gg/xDzGfh7W5E).**
 
 ---
 
@@ -108,7 +108,7 @@ Optional: **Curios** (slots for relics) and **Better Combat** (better weapon swi
 
 This mod is a **beta**. It is very big and updated often, so some things will be rough or unbalanced.
 
-**The best place to reach us is the [Discord](PASTE_YOUR_DISCORD_LINK_HERE).**
+**The best place to reach us is the [Discord](https://discord.gg/xDzGfh7W5E).**
 
 - **Bug:** tell us your mod version, what you did, and what happened. Add the crash report or `latest.log` if you have one.
 - **Idea:** tell us the anime, the character or skill, and what it should do.
