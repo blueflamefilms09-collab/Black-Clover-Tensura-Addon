@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.39.0: Black Thunder looks and works right, lag notes in the log
+
+- **FIXED, Blackbolt Step:** it did not move you when you looked down. It now runs level along the ground, climbs one block, and does not start its cooldown if you cannot move.
+- **FIXED, Black Thunder Awakening** is learned without a magicule price.
+- **REPLACED, Black Thunder looks:** the aura, awakening strike, step trail, jump arc and Thunder Fang are real 3D shapes now. The setting `awakeningCustomLook` off brings the old effects back.
+- **NEW, lag notes:** when the server falls under about 13 ticks a second, the log says which worlds and which kinds of creature took the time, for every mod installed. At most once a minute. Setting `lagNotes`.
+- **FIXED:** a false warning in the log about a missing human avatar model.
+- **KEPT:** everything else, including damage numbers and saved worlds.
+- **COST:** Black Thunder: at most 2,000 vertices per effect and one packet a second per awakened player. Lag notes: one flag read per creature tick; while sampling (5 seconds a minute at most) two clock reads per creature.
+- **ADMIN / TESTS:** `/multiverse perf lag` takes a sample now; self-test `avatarpath.load`; `LagNotesTest`.
+- **NOT DONE / caveats:** the new Black Thunder looks were not seen in a real game yet. The lag notes do not fix the lag of 24 December, they show its cause the next time. New ears and tail and more evolution steps for the Black Cat are not in this version.
+
 ## 7.38.0: Six more class armours, one Grimoire skill
 
 - **NEW, six class armours** (24 pieces, craftable): Sunvow (cleric: 30% more healing, 25% less damage from the undead), Stillpeak (monk: 6 more bare-hand damage, then 30% on top), Larksong (bard: Speed and Strength for you, your team and your avatars within 8 blocks), Gravebloom (necromancer: each kill gives back 15% health and 5% magicule), Hexbound (warlock: 20% of the damage you take goes back and the attacker is weakened), Cogwright (artificer: digs 25% faster and mends your gear). Two or three pieces give half. Players, avatars and mobs can wear them.
