@@ -1,5 +1,12 @@
 # Changelog
 
+## 7.21.0: All 15 avatar races painted (Avatars lane, to `3e62e0f4`)
+
+- **NEW:** painted giant, wight and vampire avatar bodies, so every one of the 15 avatar races now has its painted body (switch: `avatarPaintedBodies`, default on). New giants are 115 % height.
+- **REPLACED / KEPT:** nothing replaced; everything else kept.
+- **COST:** client assets and one height value per avatar; no new per-tick work.
+- **NOT DONE / caveats:** not seen in a game by MAIN (the lane's screenshots only). The lane reports about 84 self-tests printing `SMOKE FAIL` while the smoke job stays green (only `SMOKE_EXPECT` gates it): the smoke job needs fixing so it fails when self-tests fail; not started (needs the owner's yes).
+
 ## 7.20.0: Avatars bodies + Look panel, and the 48 Summoner creatures rebuilt (two lanes merged)
 
 - **NEW (Avatars lane, to `96a8ac94` + previews):** painted bodies for human, goblin, merfolk, harpy, slime and dwarf avatars (earlier in this lane: elf, orc, ogre, beastfolk, daemon, lizardman); a Look panel (hair, eyes, height); the Mind Web icon-stripe fix and the God map zoom fix. Server/client setting `avatarPaintedBodies` (default on). **Changed:** human avatars no longer use your own skin unless `avatarPaintedBodies` is false; new goblins are 85 % and dwarves 92 % height. Giant, wight and vampire bodies are previews only, not painted yet.

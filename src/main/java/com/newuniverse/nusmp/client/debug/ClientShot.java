@@ -382,7 +382,8 @@ public final class ClientShot {
             case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = 102; wait = 20; }
             case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
             case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
-            case 111 -> { shot(mc, "system_avatars_9_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
+            case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
+            case 112 -> { shot(mc, "system_avatars_10_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
             case 103 -> { shot(mc, "system_avatars_1_web"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showLooks(true); stage = 109; wait = 15; }
             case 109 -> { shot(mc, "system_avatars_7_look"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showLooks(false); avatarTab(mc, 2); stage = 104; wait = 15; }
             case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
