@@ -1,9 +1,28 @@
 # Changelog
 
+## 7.33.0: Six Summoner followers look like their card art
+
+- **REPLACED (Summoner lane, `bb258d18`; the owner: "Put all six in"):** the models, textures, glow, animations and card pictures of Mousey, Denka, Hopper, Amaebi, Chappy and Jack, now in the style of Minecraft's own mobs. Sources in `tools/blockbench/followers_v2` (put together in Blockbench by a script).
+- **KEPT:** the models they replace; the client setting `newModels = false` in `nusmp/nusmp-summoner-client.toml` draws them again (with the first 12 old followers). Skills, strength, sizes, names and ids are unchanged.
+- **COST:** 12 to 31 boxes per follower (before: 44 to 80); nothing on the server, no packets.
+- **ADMIN / TESTS:** no new commands; the existing self-tests `summoner.*` and `SummonSpeciesTest` cover the files.
+- **NOT DONE / caveats:** not seen in a real game; the other 97 followers are unchanged.
+
+## 7.32.0: The Orders, New Order's stars-and-stripes menu
+
+- **NEW (MHA lane, `cd1e8efb`):** a screen that shows every order of New Order and its forms, with cost, how long it lasts and its rest, and what stands in your seals now. Open the Rule Wheel (`;`) and click "The Orders" in the top left corner; click a form to put it on your skill key; the mouse wheel changes the rule. The American flag at the top waves.
+- **NEW:** client setting `newOrder.flagWaves` (false = the flag hangs still).
+- **FIXED:** the wheel and the card said the Weapon rule lasts until dropped; with flag swords it lasts 45 to 90 seconds.
+- **REPLACED:** the pick packet now also carries the chosen form (New Order network version 3: server and players both need this version); the server checks that the form is open.
+- **KEPT:** the Rule Wheel, hold and tap on the skill key, all numbers and ids.
+- **COST:** client only while the screen is open, about 1,000 flat quads for the flag; one small packet per click, at most one in four ticks; no server tick work.
+- **ADMIN / TESTS:** no new commands (`/skilltest` grants New Order); self-test `neworder.book`; `BookLayoutTest` proves that nothing overlaps or leaves its panel.
+- **NOT DONE / caveats:** not seen in a real game; no advancements for the screen.
+
 ## 7.31.1: Summoner followers stop taking "tick, tick" damage and show their real names
 
 - **FIXED, the ticking damage:** a follower that used a Tensura skill got a share of your EP, and our code set a flag that Tensura reads as "this creature is not set up yet". On the next chunk load, dimension change or login Tensura reset the follower's maximum aura but kept the big aura. Aura above the maximum makes Tensura put Insanity on it: soul damage every two seconds with a hit sound, for ever (it "died", the 7.6.1 guard healed it, and it started again). The flag is no longer set; followers from older saves are brought back under their maximum when they load; and soul damage with no attacker, or from the follower's own side, is stopped before the sound.
-- **FIXED, the names:** 48 of the 55 followers (Mousey, Hopper, Chappy, ...) had no name in the language file, so the game showed the id. All 55 have one now, and a test fails if a new follower has none.
+- **FIXED, the names:** 48 of the 103 followers (Mousey, Hopper, Chappy, ...) had no name in the language file, so the game showed the id. All 103 have one now, and a test fails if a new follower has none.
 - **KEPT:** killing a follower still gives no EP (now through Tensura's `no_max_ep_plunder` tag); enemies' soul attacks still hurt followers; all numbers unchanged.
 - **COST:** one check when a follower loads and one per soul hit; no packets, nothing per tick.
 - **ADMIN / TESTS:** no new commands; self-test `summoner.calm` (gives a follower EP, saves and loads it, checks its aura and its soul health); `SummonSpeciesTest` names check.

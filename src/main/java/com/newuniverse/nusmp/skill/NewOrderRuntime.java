@@ -310,7 +310,7 @@ public final class NewOrderRuntime {
     }
 
     /** The wheel asks: put this rule on the owner's skill keys, or drop it. */
-    public static void pick(ServerPlayer p, int mode, boolean drop) {
+    public static void pick(ServerPlayer p, int mode, boolean drop, int shape) {
         long now = p.level().getGameTime(), last = p.getPersistentData().getLong(PICKED);
         if (!p.isAlive() || now - last >= 0 && now - last < 4 || mode < 0 || mode >= Rule.values().length || !OrderConfig.enabled(p.level())) return;
         p.getPersistentData().putLong(PICKED, now);
@@ -320,6 +320,7 @@ public final class NewOrderRuntime {
         if (drop) { dropSaid(p, r); return; }
         if (OrderRules.passive(r)) { skill.onPressed(i, p, 0, mode); return; }           // says that it is always active
         if (!OrderRules.open(r, skill.themis(), NUSkill.masteryFrac(i))) { no(p, SkillMsg.t("neworder.locked", "You cannot speak this rule yet.")); return; }
+        if (shape >= 0 && shape < OrderRules.shapes(r).length && OrderRules.shapeOpen(r, shape, NUSkill.masteryFrac(i))) NewOrderSkill.turn(i, r, shape);
         var ability = TensuraStorages.getAbilityFrom(p);
         if (ability == null) return;
         var keys = ability.getAbilitySlots();

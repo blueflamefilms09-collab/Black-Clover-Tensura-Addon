@@ -22,6 +22,8 @@ public final class SummonBeastRenderer extends GeoEntityRenderer<SummonBeast> {
     private static final ResourceLocation[] MODEL = new ResourceLocation[SummonSpecies.values().length], TEXTURE = new ResourceLocation[MODEL.length], ANIM = new ResourceLocation[MODEL.length];
     private static final ResourceLocation[] OLD_MODEL = new ResourceLocation[MODEL.length], OLD_TEXTURE = new ResourceLocation[MODEL.length], OLD_ANIM = new ResourceLocation[MODEL.length];
     /** The first twelve species have an old model; every later one only has the new one. */
+    /** 7.x: redone in vanilla-mob style on the owner's yes; the model each replaced stays as summon_<id> and is drawn with newModels off. */
+    private static final java.util.Set<String> REDONE = java.util.Set.of("mousey", "denka", "hopper", "amaebi", "chappy", "jack");
     private static final int OLD_COUNT = 12;
 
     static {
@@ -52,7 +54,7 @@ public final class SummonBeastRenderer extends GeoEntityRenderer<SummonBeast> {
 
     public SummonBeastRenderer(EntityRendererProvider.Context ctx) {
         super(ctx, new GeoModel<>() {
-            private boolean old(SummonBeast e) { return e.species().ordinal() < OLD_COUNT && !SummonModelOptions.newModels(); }
+            private boolean old(SummonBeast e) { return (e.species().ordinal() < OLD_COUNT || REDONE.contains(e.species().id)) && !SummonModelOptions.newModels(); }
             @Override public ResourceLocation getModelResource(SummonBeast e) { return (old(e) ? OLD_MODEL : MODEL)[e.species().ordinal()]; }
             @Override public ResourceLocation getTextureResource(SummonBeast e) { return (old(e) ? OLD_TEXTURE : TEXTURE)[e.species().ordinal()]; }
             @Override public ResourceLocation getAnimationResource(SummonBeast e) { return (old(e) ? OLD_ANIM : ANIM)[e.species().ordinal()]; }
