@@ -35,6 +35,7 @@ final class AvatarPathEvents {
             net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look(e.getTarget().getId(), r.avatar));
         if (e.getTarget() instanceof net.minecraft.server.level.ServerPlayer other && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
             AvatarRoster.Individual i = AvatarPossession.inside(other);
+            if (i == null) i = AvatarExtras.worn(other);
             if (i != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look(other.getId(), i));
         }
     }

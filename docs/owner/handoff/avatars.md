@@ -79,7 +79,7 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **CAVEATS / not included:**
 - Nothing was played by a person. The screen was never seen in a game (only the mock-up was approved).
 - Projection lends health, attack, armour, speed and the avatar's traits. It does not copy the avatar's look or gear items (left out so nothing can be duplicated), its race skills, or use a separate capped magicule pool.
-- Start-race list tag, the God of Avatars and the novel extras are not built.
+- (Done later: the God of Avatars and Convergence, see the last sections.) The start-race list tag is not built.
 - Evolution: only EP requirements are scaled 1.5x/2x; requirements only a player can meet keep an avatar from evolving without the admin command. Only the default evolution branch is taken.
 - "Customize" chooses the race family; no face or body editing and no stat budget.
 
@@ -275,3 +275,25 @@ Two or three pieces give half. **REPLACED:** nothing. **KEPT:** the first 12 set
 ## Lag: what was found and what is new
 The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09:20:32 to 09:22:03), but not what caused it. **NEW:** when the server falls under about 13 ticks a second, the log gets a "lag note": time per tick, the slowest worlds and the slowest kinds of entity, of every mod (`perf/LagNotes.java`). Admin: `/multiverse perf lag` takes a sample now (chat and log). Setting: `lagNotes` in `nusmp-performance-common.toml`. **NEW:** self-test `avatarpath.load` measures what one fighting avatar costs per tick and fails above 3 ms. **FIXED:** the log warning about a missing human avatar model.
 **COST (worst case):** not sampling, one flag read per entity tick; sampling, two clock reads and one map look-up per entity tick for 100 ticks, at most once a minute; no packets, no entities.
+
+## Finishing the skill: borrowed powers, Train and Work, Convergence (2026-12-24)
+
+**ASKED:** "fully finish everything in this. So that the skill is fully functional."
+**NEW:**
+- Order **Train**: stays around its spot, attacks monsters it sees within 16 blocks, practises when there are none (about 14 % existence an hour, up to the usual cap), rests under half health.
+- Order **Work**: harvests ripe crops and nether wart within 8 blocks of its spot into its own bag and replants them; stops and tells you once when the bag is full. Claims see an ordinary block break by you; `mobGriefing` off stops it.
+- **Projection shows the avatar's form** on you, for everyone who sees you, and back when it ends.
+
+**REPLACED (what was wrong):**
+- Possession and Projection lent only the avatar's traits. Now every skill of its body you lack (race, essence, traits, lent ones), taken back at the end. Lent skills no longer count as unlocked: no quest, no announcement.
+- Projection after a death or a relog kept the skills but lost the strength. It now ends as a whole.
+- Convergence was on the God's wheel but switched off. It is on now, also in worlds that already exist (new setting name).
+- After Legion, avatars that came from far away stayed stored. Their places now stay loaded for those 20 s and they go home.
+- Body Swap into another dimension pulled the swapped avatar back through with you.
+- The bag now stacks equal items.
+
+**KEPT:** everything else. **SETTINGS** (`nusmp-avatars-server.toml`): `avatarLendAll` (false = traits only, as before), `avatarJobs` (false = the two orders only guard), `avatarConvergence` (takes the place of `avatarNovel`).
+**ADMIN:** `/avatarpath order <number> train|work`; the rest as before.
+**COST (worst case):** Train or Work: once per 5 s per avatar that is out, one monster search in a 32 block box, or 1,445 block reads and at most 8 crops cut. Legion: at most 12 small chunk tickets for 20 s. Projection: one look packet at the start and end to nearby players. No new entities, nothing per tick.
+**TESTS:** new self-test `avatarpath.wear` (borrowed skills and their return, form, field, training, a real landing far away), `avatarpath.powers` (a far avatar goes home after Legion, Convergence), `avatarpath.order`.
+**CAVEATS:** walking to a field and fights on Train were not watched in play. Harpies have no wings and long hair does not sway: new looks, they wait for a preview and the owner's yes.

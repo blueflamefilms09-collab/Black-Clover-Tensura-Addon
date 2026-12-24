@@ -117,6 +117,11 @@ final class AvatarLanding {
         level.getChunkSource().addRegionTicket(TICKET, at, 3, id);
     }
 
+    /** One chunk stays loaded for 10 s. */
+    static void hold(ServerLevel level, BlockPos at, UUID id) {
+        level.getChunkSource().addRegionTicket(TICKET, new ChunkPos(at), 1, id);
+    }
+
     /** Every 5 s: far bodies of online makers stay awake. */
     static void awake(MinecraftServer server) {
         int left = AvatarPathConfig.farAwake();

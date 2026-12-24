@@ -29,6 +29,9 @@ import java.util.UUID;
 public final class SkillAcquire {
     private SkillAcquire() {}
 
+    /** On a skill instance that is only borrowed for a while: no quest, no announcement. */
+    public static final String LENT = "nusmpLent";
+
     static final String SEEN = "nusmp_skill_seen";
     private record Pending(UUID player, String path) {}
     private static final ArrayDeque<Pending> QUEUE = new ArrayDeque<>();
@@ -39,7 +42,7 @@ public final class SkillAcquire {
         done = true;
         SkillEvents.UNLOCK_SKILL.register((instance, owner, message) -> {
             try {
-                if (owner instanceof ServerPlayer sp && instance != null && !sp.level().isClientSide) {
+                if (owner instanceof ServerPlayer sp && instance != null && !sp.level().isClientSide && !instance.getOrCreateTag().getBoolean(LENT)) {
                     synchronized (QUEUE) { if (QUEUE.size() < 64) QUEUE.add(new Pending(sp.getUUID(), instance.getSkillId().getPath())); }
                 }
             } catch (RuntimeException ignored) { /* a hook never breaks the unlock */ }

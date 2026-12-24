@@ -29,6 +29,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.MobBucketItem;
 import net.minecraft.world.item.SpawnEggItem;
 import net.minecraft.world.level.block.ShulkerBoxBlock;
+import net.neoforged.neoforge.network.PacketDistributor;
 
 import java.util.List;
 import java.util.Locale;
@@ -175,11 +176,27 @@ public final class AvatarExtras {
             double old = had == null ? 0 : had.amount(), extra = c.getAttributeValue(a) - (p.getAttributeValue(a) - old);
             if (extra > old) mine.addOrUpdateTransientModifier(new AttributeModifier(MOD, extra, AttributeModifier.Operation.ADD_VALUE));
         }
-        for (String id : i.traits) if (AvatarGrowth.learn(p, id)) o.projected.add(id);
+        o.projected.addAll(AvatarGrowth.lend(p, i, c));
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, AvatarPathService.look(p.getId(), i));
         o.projectedFrom.add(i.id.toString());
         AvatarRoster.get(p.server).setDirty();
         NusmpEvents.fire(p, "avatarpath.unlock", "projected");
         AvatarPathService.say(p, "projected", "You wear %s's strength for %s seconds.", i.name, (o.projectUntil - now) / 1000);
+    }
+
+    /** The avatar whose form this player wears through Projection (the latest of two), or null. */
+    static AvatarRoster.Individual worn(ServerPlayer p) {
+        AvatarRoster roster = AvatarRoster.get(p.server);
+        if (!roster.knows(p.getUUID())) return null;
+        AvatarRoster.Owner o = AvatarPathService.owner(p);
+        return o.projectUntil > 0 && !o.projectedFrom.isEmpty() ? o.avatars.get(java.util.UUID.fromString(o.projectedFrom.getLast())) : null;
+    }
+
+    /** Dying or leaving drops the lent numbers, so the skills and the form go with them. */
+    static void drop(net.minecraft.world.entity.player.Player who) {
+        if (!(who instanceof ServerPlayer p) || !AvatarRoster.get(p.server).knows(p.getUUID())) return;
+        AvatarRoster.Owner o = AvatarPathService.owner(p);
+        if (o.projectUntil > 0) end(p, o);
     }
 
     /** Takes back everything lent. Damage taken stays: health is never above the share you had before. */
@@ -193,6 +210,7 @@ public final class AvatarExtras {
         o.projected.clear();
         o.projectedFrom.clear();
         o.projectUntil = 0;
+        PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, new AvatarPathNet.Look(p.getId(), "", 0, 0, "", AvatarLooks.Style.NONE));
         p.setHealth((float) Math.max(1, Math.min(before, o.projectHealth) * p.getMaxHealth()));
         AvatarRoster.get(p.server).setDirty();
         AvatarPathService.say(p, "project_end", "The projection fades.");
