@@ -76,3 +76,8 @@ The owner's design pack is in `docs/owner/mha/one_for_all/` (read `READ_ME_FIRST
 NEW: skill `one_for_all` (power 5 to 100%, Full Cowl, Smash chain, Air Force, spinning kick, axe kick), Sore Arm effect, power key (Caps Lock + scroll), rule `nusmpUseOneForAll`, `/oneforall info|power`, 5 advancements, screenshot scene `[shot-ofa]`.
 Not built: the six quirks, evolved form, own screen and small display, passing on, Last Embers, Strand of Hair (only admins can grant it: `/skilltest grant <player> one_for_all`).
 Worst case: one press = one search, at most 8 hits and 4 effect packets; Full Cowl = 1 packet per half second per holder.
+
+### Blackwhip (NEW, on #21, not released)
+Switch part from 10% mastery (`/skilltest` sets mastery). Tap: pull a foe, grapple a block, save a friend. Hold: strike in front. Sneak and press: hold one foe. Five thin whips float round a holder with Blackwhip selected (hidden in their own first person). Advancements "Loose Threads", "Got You".
+Not built: swing, Hold Together. Not seen in game: grapple, save, strike.
+Worst case: a press is one search and at most 3 foes; a hold is one entity look-up a tick; floating whips are 1 small packet every half second per holder and at most 360 quads each.

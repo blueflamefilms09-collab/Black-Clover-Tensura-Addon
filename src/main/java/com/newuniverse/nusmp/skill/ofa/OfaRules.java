@@ -7,7 +7,7 @@ public final class OfaRules {
     public enum Move { PUNCH, KICK, UPPERCUT, HEADBUTT }
 
     public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20, WHIP_MOST = 3;
-    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7;
+    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7, FX_FLOAT = 8;
 
     /** The highest power that costs no health, by mastery 0..1. */
     public static int safe(double mastery) {

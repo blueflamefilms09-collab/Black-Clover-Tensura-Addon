@@ -55,6 +55,13 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
             }
             case OfaRules.FX_SPIN -> ring(new Vector3f(at).add(0, 0.9f, 0), new Vector3f(0, 1, 0), inst.power * (0.3f + 0.7f * k), 0.12f, 24, age * 0.6f);
+            case OfaRules.FX_FLOAT -> {                                       // five thin whips out of the back and shoulders, drifting round the body; hidden in your own first person
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                if (mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId()) return;
+                float yaw = inst.followYaw(ctx);
+                if (Float.isNaN(yaw)) return;
+                floating(at, yaw * Mth.DEG_TO_RAD, (ctx.level.getGameTime() + ctx.partialTick) * 0.09f + inst.payload.followEntity());
+            }
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
                 int id = (int) inst.payload.power();
                 var foe = id > 0 ? ctx.level.getEntity(id) : null;
@@ -83,6 +90,31 @@ public final class OfaLayer extends AbstractVfxLayer {
             }
         }
         mesh.draw(buf);
+    }
+
+    /** Each row: where it leaves the body (right, up), how far it reaches, how much it rises, its side. The clock is the world's, so the half-second effects join without a jump. */
+    private static final float[][] FLOAT = {{-.2f, 1.35f, 1.25f, .55f, -1}, {.2f, 1.35f, 1.25f, .55f, 1}, {0, 1.15f, 1.45f, .05f, 0}, {-.15f, .95f, 1.15f, -.55f, -1}, {.15f, .95f, 1.15f, -.55f, 1}};
+
+    private void floating(Vector3f feet, float yaw, float time) {
+        Vector3f right = new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw)), forward = new Vector3f(-Mth.sin(yaw), 0, Mth.cos(yaw));
+        for (int w = 0; w < FLOAT.length; w++) {
+            float[] f = FLOAT[w];
+            float ph = time + w * 1.3f;
+            float ex = f[4] * f[2] * (0.85f + 0.15f * Mth.sin(ph)) + (f[4] == 0 ? 0.35f * Mth.sin(ph) : 0), ey = f[1] + f[3] + 0.18f * Mth.sin(ph + 1), ez = 0.25f + 0.55f * Mth.cos(ph);
+            Vector3f last = null;
+            for (int i = 0; i <= 6; i++) {
+                float u = i / 6f, bend = Mth.sin(u * Mth.PI);
+                float x = Mth.lerp(u, f[0], ex) + Mth.sin(u * 6 + ph) * 0.16f * bend + Mth.sin(ph + u * 9) * 0.12f * u * u;
+                float y = Mth.lerp(u, f[1], ey) + Mth.cos(u * 6 + ph) * 0.16f * bend + Mth.cos(ph + u * 9) * 0.12f * u * u;
+                float z = Mth.lerp(u, -0.15f, ez) - 0.45f * bend;
+                Vector3f next = new Vector3f(feet).add(new Vector3f(right).mul(x)).add(0, y, 0).add(new Vector3f(forward).mul(z));
+                if (last != null) {
+                    mesh.bar(last, next, 0.028f, BLACK);
+                    mesh.bar(new Vector3f(last).add(0, 0.036f, 0), new Vector3f(next).add(0, 0.036f, 0), 0.01f, TEAL);
+                }
+                last = next;
+            }
+        }
     }
 
     /** A thick black rib with a bright teal edge, bending like rope; straight at both ends. */

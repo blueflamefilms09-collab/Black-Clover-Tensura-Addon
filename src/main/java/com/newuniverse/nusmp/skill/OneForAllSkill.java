@@ -34,7 +34,7 @@ public class OneForAllSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("one_for_all", "One For All",
             "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
 
-    private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken";
+    private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken", PART = "OfaPart";
     private static final ResourceLocation COWL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_cowl");
     private static final int MOST = 8;
 
@@ -64,6 +64,19 @@ public class OneForAllSkill extends NUSkill {
     @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(masteryFrac(instance)); }
     @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
 
+    /** The part switched to is remembered, so the whips can float round a holder who has Blackwhip selected. */
+    @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) {
+        int next = super.nextMode(e, i, mode, reverse);
+        remember(i, next);
+        return next;
+    }
+
+    private static void remember(ManasSkillInstance inst, int part) {
+        if (inst.getOrCreateTag().getInt(PART) == part) return;
+        inst.getOrCreateTag().putInt(PART, part);
+        inst.markDirty();
+    }
+
     private static boolean whipMode(ManasSkillInstance inst, int mode) { return mode == WHIP && OfaRules.parts(masteryFrac(inst)) > WHIP; }
 
     // ------------------------------------------------------------------ Smash
@@ -71,6 +84,7 @@ public class OneForAllSkill extends NUSkill {
     public void onPressed(ManasSkillInstance inst, LivingEntity e, int key, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return;
         inst.getOrCreateTag().putBoolean(SPOKEN, false);
+        remember(inst, mode);
         if (whipMode(inst, mode)) {
             if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaWhip.hold(inst, p); }
             return;
@@ -218,6 +232,8 @@ public class OneForAllSkill extends NUSkill {
         if (inst == null) return;
         if (inst.isToggled() && p.isAlive() && NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) cowl(inst, p);
         else uncowl(p);
+        if (p.isAlive() && !p.isSpectator() && !p.isInvisible() && inst.getOrCreateTag().getInt(PART) == WHIP && OfaRules.parts(masteryFrac(inst)) > WHIP && NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId()))
+            VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFF4FE0C8, 11, 1f, p.getId(), OfaRules.FX_FLOAT));
     }
 
     /** Full Cowl never runs over the safe power, so walking round never hurts. The attributes are transient; the lightning is one packet every half second. */
