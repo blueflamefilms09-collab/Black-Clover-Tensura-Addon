@@ -21,7 +21,7 @@ public final class PerfConfig {
 
     private static final ModConfigSpec.ConfigValue<String> VFX_QUALITY;
     private static final ModConfigSpec.IntValue MAX_PARTICLES, MAX_EFFECT_PACKETS, ENTITY_SCAN, RELIC_SCAN, PACKET_REFRESH, AURA_NEAR, AURA_FAR, AURA_MID;
-    private static final ModConfigSpec.BooleanValue PROBE;
+    private static final ModConfigSpec.BooleanValue PROBE, LAG_NOTES;
 
     private static final ModConfigSpec.ConfigValue<String> CLIENT_QUALITY;
     private static final ModConfigSpec.IntValue CLIENT_PARTICLES;
@@ -63,6 +63,8 @@ public final class PerfConfig {
         PROBE = b.comment("Switch the server performance probe on from the start (it times named sections of the biggest handlers and prints the ten most expensive with /multiverse perf report). "
                         + "Off by default; the commands /multiverse perf on and off do the same at run time.")
                 .define("enabled", false);
+        LAG_NOTES = b.comment("When the server falls behind (under about 13 ticks a second), write into the log which worlds and entities took the time, of every mod. At most once a minute.")
+                .define("lagNotes", true);
         b.pop();
         COMMON = b.build();
 
@@ -99,6 +101,7 @@ public final class PerfConfig {
             PerfSettings.setEntityScanInterval(ENTITY_SCAN.get());
             PerfSettings.setRelicScanInterval(RELIC_SCAN.get());
             PerfSettings.setPacketRefreshTicks(PACKET_REFRESH.get());
+            PerfSettings.setLagNotes(LAG_NOTES.get());
             boolean on = PROBE.get();
             if (on != PerfSettings.probeInConfig()) {                         // only a CHANGE of the file switches the probe: a command that turned it on or off is not undone by the next look
                 PerfSettings.setProbeInConfig(on);

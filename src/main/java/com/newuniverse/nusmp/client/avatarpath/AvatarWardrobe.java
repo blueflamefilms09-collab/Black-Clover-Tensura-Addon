@@ -49,13 +49,13 @@ final class AvatarWardrobe {
     private static Dress make(AvatarPathNet.Look look) {
         AvatarLooks.Body body = AvatarCloneRenderer.paint(look.family());
         AvatarLooks.Style s = look.style();
-        String file = AvatarCloneRenderer.file(look.family()), race = "pmx_avatar_" + file, colours = "#" + file + "#" + look.hair() + "#" + look.eyes() + "#" + s;
+        String file = AvatarCloneRenderer.file(look.family()), race = model(file), colours = "#" + file + "#" + look.hair() + "#" + look.eyes() + "#" + s;
         int[][] palette = AvatarLooks.palette(body, look.hair(), look.eyes(), s);
         String outfit = s.outfit() == 0 ? null : model("wear_" + AvatarLooks.file(AvatarLooks.OUTFITS[s.outfit()])), cut = s.cut() == 0 ? null : model("cut_" + AvatarLooks.file(AvatarLooks.CUTS[s.cut()]));
         String hat = s.hatFrom() == null ? null : model("hat_" + AvatarLooks.file(s.hatFrom()));
         AvatarLooks.Fit fit = s.fit();
         return new Dress(race, kept("body" + colours, () -> skin(look, body, file, palette)),
-                look.hair() == 0 && s.main() == 0 && s.trim() == 0 ? at("textures/entity/" + race + ".png") : kept(race + colours, () -> {
+                race == null ? null : look.hair() == 0 && s.main() == 0 && s.trim() == 0 ? at("textures/entity/" + race + ".png") : kept(race + colours, () -> {
                     NativeImage i = read("textures/entity/" + race + ".png");
                     each(i, 0, rgb -> AvatarLooks.recolour(body, look.hair(), 0, s, rgb));
                     return i;
