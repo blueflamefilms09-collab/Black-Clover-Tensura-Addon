@@ -18,7 +18,7 @@
     "dagger": { "len3p_min": 0.62, "len3p_max": 0.76, "len1p_min": 0.50, "len1p_max": 0.76, "bw_1p_min": 0.115, "bw_3p_min": 0.10, "bd_min": 0.045, "bw_1p_max": 0.40, "bd_max": 0.22 },
     "katana": { "len3p_min": 1.40, "len3p_max": 1.80, "len1p_min": 0.85, "len1p_max": 1.55, "bw_1p_min": 0.115, "bw_3p_min": 0.10, "bd_min": 0.055, "bw_1p_max": 0.40, "bd_max": 0.22 }
   },
-  "excluded": ["fairy_glitter_gauntlets", "fairy_heart_gauntlets",
+  "excluded": ["disintegration_dagger", "goblin_fang_dagger", "rimefang_dagger", "unicorn_dagger", "the_dagger_of_many_daggers", "dagger_of_betrayal", "fairy_glitter_gauntlets", "fairy_heart_gauntlets",
                "bloodbound_katana", "demon_slasher_katana", "miasma_infused_katana", "hakurou_school_practice_katana", "selection_hopefuls_bokken", "katana_of_carnage",
                "katana_of_the_crimson_shogun", "shadowsteel_katana", "void_origin_katana", "corpse_eater", "ilmare_gin_the_starlight_silver", "kusanagi_the_grass_cutter",
                "dragon_tooth_blade_red", "vassal_katana",

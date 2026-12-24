@@ -67,12 +67,12 @@ class WeaponSizesTest {
     void theRealDaggersAndKatanasAreAllCovered() throws IOException {
         Map<String, String> ids = ids();
         long daggers = ids.values().stream().filter(c -> c.equals("dagger")).count(), katanas = ids.values().stream().filter(c -> c.equals("katana")).count();
-        assertTrue(daggers >= 12, "daggers " + daggers);
+        assertTrue(daggers >= 6, "daggers " + daggers);                  // the six remade daggers keep their approved shapes and are excluded
         assertEquals(0, katanas, "katanas v2: every katana is a real, thin katana now and is excluded from the thickening (ThinKatanasTest checks its shape): " + ids);
-        assertTrue(ids.containsKey("unicorn_dagger"));
+        assertTrue(ids.containsKey("brooch_pin"), "" + ids);
         int variants = 0;
         for (String id : ids.keySet()) variants += variants(id).size();
-        assertTrue(variants >= 16, "variants " + variants);
+        assertTrue(variants >= 12, "variants " + variants);
     }
 
     @Test
@@ -92,7 +92,7 @@ class WeaponSizesTest {
                 checked++;
             }
         }
-        assertTrue(checked >= 16, "checked " + checked);
+        assertTrue(checked >= 12, "checked " + checked);
         assertEquals(List.of(), problems);
     }
 

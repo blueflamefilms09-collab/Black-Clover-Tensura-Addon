@@ -849,11 +849,11 @@
  },
  "dagger_of_betrayal": {
   "class": "dagger",
-  "fraction": 0.133,
-  "source": "handle",
-  "x": 0.001,
-  "y": 7.828,
-  "z": 0.0
+  "fraction": 0.206,
+  "source": "gripxyz",
+  "x": 0.0,
+  "y": 8.141,
+  "z": 0.001
  },
  "dark_master_staff": {
   "class": "staff",
@@ -1017,11 +1017,11 @@
  },
  "disintegration_dagger": {
   "class": "dagger",
-  "fraction": 0.06,
-  "source": "handle",
-  "x": 0.101,
-  "y": -3.612,
-  "z": 0.733
+  "fraction": 0.189,
+  "source": "gripxyz",
+  "x": 0.073,
+  "y": 3.712,
+  "z": -0.005
  },
  "divine_mercy": {
   "class": "bow",
@@ -1961,8 +1961,8 @@
  },
  "goblin_fang_dagger": {
   "class": "dagger",
-  "fraction": 0.154,
-  "source": "directive",
+  "fraction": 0.182,
+  "source": "gripxyz",
   "x": 0.0,
   "y": 3.444,
   "z": 0.0
@@ -3313,8 +3313,8 @@
  },
  "rimefang_dagger": {
   "class": "dagger",
-  "fraction": 0.12,
-  "source": "directive",
+  "fraction": 0.191,
+  "source": "gripxyz",
   "x": -0.238,
   "y": 18.54,
   "z": -0.5
@@ -3863,22 +3863,6 @@
   "y": 6.897,
   "z": 0.0
  },
- "sz/dagger_of_betrayal": {
-  "class": "dagger",
-  "fraction": 0.141,
-  "source": "handle",
-  "x": 0.0,
-  "y": 8.141,
-  "z": 0.001
- },
- "sz/disintegration_dagger": {
-  "class": "dagger",
-  "fraction": 0.211,
-  "source": "handle",
-  "x": 0.073,
-  "y": 3.712,
-  "z": -0.005
- },
  "sz/dragon_force_twin_fangs": {
   "class": "dagger",
   "fraction": 0.06,
@@ -3903,14 +3887,6 @@
   "y": 10.39,
   "z": 0.0
  },
- "sz/goblin_fang_dagger": {
-  "class": "dagger",
-  "fraction": 0.154,
-  "source": "directive",
-  "x": 0.0,
-  "y": 3.444,
-  "z": 0.0
- },
  "sz/primordial_hearth_blade": {
   "class": "dagger",
   "fraction": 0.171,
@@ -3927,22 +3903,6 @@
   "y": 26.812,
   "z": 0.018
  },
- "sz/rimefang_dagger": {
-  "class": "dagger",
-  "fraction": 0.12,
-  "source": "directive",
-  "x": -0.238,
-  "y": 18.54,
-  "z": -0.5
- },
- "sz/the_dagger_of_many_daggers": {
-  "class": "dagger",
-  "fraction": 0.06,
-  "source": "handle",
-  "x": -0.005,
-  "y": 1.598,
-  "z": 0.0
- },
  "sz/the_stabshroom": {
   "class": "dagger",
   "fraction": 0.156,
@@ -3958,14 +3918,6 @@
   "x": 0.0,
   "y": 11.237,
   "z": -0.473
- },
- "sz/unicorn_dagger": {
-  "class": "dagger",
-  "fraction": 0.109,
-  "source": "handle",
-  "x": 0.565,
-  "y": 4.594,
-  "z": 0.121
  },
  "sz/vassal_projectile": {
   "class": "dagger",
@@ -4001,9 +3953,9 @@
  },
  "the_dagger_of_many_daggers": {
   "class": "dagger",
-  "fraction": 0.06,
-  "source": "handle",
-  "x": -0.004,
+  "fraction": 0.201,
+  "source": "gripxyz",
+  "x": -0.005,
   "y": 1.598,
   "z": 0.0
  },
@@ -4449,11 +4401,11 @@
  },
  "unicorn_dagger": {
   "class": "dagger",
-  "fraction": 0.109,
-  "source": "handle",
-  "x": 0.592,
+  "fraction": 0.173,
+  "source": "gripxyz",
+  "x": 0.565,
   "y": 4.594,
-  "z": 0.13
+  "z": 0.121
  },
  "up/aurliels_seraph_halberd": {
   "class": "glaive",
