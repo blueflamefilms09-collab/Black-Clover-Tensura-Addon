@@ -340,7 +340,8 @@ final class GuardSelfTests {
             expect(Math.abs(g.getMaxHealth() - (float) GuardianScaling.health(base, per, FloorMap.threat(s.lastFloor()))) < 0.5f,
                     "max health " + g.getMaxHealth() + " is not the formula's " + GuardianScaling.health(base, per, FloorMap.threat(s.lastFloor())));
             expect(g.getHealth() >= g.getMaxHealth() - 0.5f, "a fresh Guardian is not at full health: " + g.getHealth());
-            double wantScale = GuardianScaling.scale(GuardConfig.get(GuardConfig.GUARDIAN_SCALE), FloorMap.threat(s.lastFloor()));
+            double wantScale = GuardianScaling.scale(GuardConfig.get(GuardConfig.GUARDIAN_SCALE), FloorMap.threat(s.lastFloor()))
+                    * (g.decennial().profile() == null ? 1.0 : g.decennial().profile().scale());
             expect(Math.abs(g.getScale() - (float) wantScale) < 1e-3f, "size " + g.getScale() + " is not the config's colossal " + wantScale);
             expect(Math.abs(g.getBbHeight() - 3.2f * (float) wantScale) < 0.05f, "the hitbox did not grow with the body: " + g.getBbHeight() + " high for scale " + wantScale);
             expect(g.getTags().contains(PeakAltarBlockEntity.BOSS_TAG) && g.getTags().contains(LabyrinthGuardianEntity.TAG), "the boss tags are missing: " + g.getTags());
@@ -585,6 +586,7 @@ final class GuardSelfTests {
             expect(pos.equals(guardian.anchor()) && guardian.sectorId() == s.id, "the Guardian is not bound to this altar and sector");
             expect(newCores(level, pos, s.id, existing).isEmpty(), "a core appeared before the Guardian died");
             guardian.removeTag(LabyrinthGuardianEntity.SECTOR_TAG);                    // the Metal Vessel and the gear drops of the other modules hang on this tag: a test must not make loot
+            guardian.restoreHealth(0f);                                                // a dead boss has no health left: with some left the Mythic Trait's guard ignores the event
             guardian.die(level.damageSources().genericKill());                         // the death event: the same method the game calls
             altar.pollNow(level);
             expect(altar.state() == AltarRules.State.DONE, "the altar is not DONE after the Guardian's death: " + altar.state());

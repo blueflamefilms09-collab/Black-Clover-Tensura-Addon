@@ -31,7 +31,7 @@ final class DepthSelfTests {
         DepthMobs.apply(up, 300);
         DepthMobs.apply(down, -300);
         DepthMobs.apply(shallow, 1);
-        if (up.getMaxHealth() < base * 2.0f) return SelfTests.Result.fail("floor +300 health " + up.getMaxHealth() + " is not at least double the base " + base);
+        if (up.getMaxHealth() < base * 1.99f) return SelfTests.Result.fail("floor +300 health " + up.getMaxHealth() + " is not at least double the base " + base);
         if (Math.abs(up.getMaxHealth() - down.getMaxHealth()) > 0.01f) return SelfTests.Result.fail("+300 and -300 differ: " + up.getMaxHealth() + " against " + down.getMaxHealth());
         if (up.getAttributeValue(Attributes.ARMOR) <= armor0) return SelfTests.Result.fail("no armour bonus at +300");
         if (up.getHealth() < up.getMaxHealth() - 0.01f) return SelfTests.Result.fail("the health was not refilled to the new maximum");

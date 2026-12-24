@@ -62,6 +62,7 @@ public final class WeaponSizesSelfTests {
             if ((!cls.equals("dagger") && !cls.equals("katana")) || rules.excluded.contains(id)) continue;
             WeaponSizeRule.Limits lim = rules.limits.get(cls);
             String model = text("models/item/" + id + ".json");
+            if (model == null && id.contains("__")) continue;                      // a drawn form of a weapon, not an item
             if (model == null) return SelfTests.Result.fail(id + ": no model json");
             JsonObject display = JsonParser.parseString(model).getAsJsonObject().getAsJsonObject("display");
             double s3 = display.getAsJsonObject("thirdperson_righthand").getAsJsonArray("scale").get(0).getAsDouble();

@@ -1,7 +1,7 @@
 package com.newuniverse.nusmp.sylph;
 
 import com.newuniverse.nusmp.book.CharacterSpells;
-import com.newuniverse.nusmp.book.WindBook;
+import com.newuniverse.nusmp.book.GrimoireBook;
 import com.newuniverse.nusmp.grimoire.CanonBook;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
@@ -90,11 +90,11 @@ public final class SylphSelfTests {
         if (SylphRules.pose(SylphRules.withPose(SylphRules.param(SylphRules.V_SMALL, 9), SylphMood.CRY)) != SylphMood.CRY) return Result.fail("the pose bits do not round trip");
 
         // the Wind book is as it was: the page and its lock
-        WindBook wind = new WindBook();
-        boolean zephyr = false;
-        for (int k = 0; k < wind.familyCount(); k++) if (wind.page(k) != null && wind.page(k).id().equals("spirit_of_zephyr")) zephyr = true;
-        if (!zephyr) return Result.fail("the Spirit of Zephyr page is gone from the Wind book");
-        var owners = CharacterSpells.owners(wind, wind.page(5));
+        GrimoireBook wind = com.newuniverse.nusmp.skill.NUSkills.BOOK_WIND.get();
+        int zephyr = -1;
+        for (int k = 0; k < wind.familyCount(); k++) if (wind.page(k) != null && wind.page(k).id().equals("spirit_of_zephyr")) zephyr = k;
+        if (zephyr < 0) return Result.fail("the Spirit of Zephyr page is gone from the Wind book");
+        var owners = CharacterSpells.owners(wind, wind.page(zephyr));
         if (owners == null || !owners.contains(CanonBook.YUNO)) return Result.fail("Spirit of Zephyr lost its character lock");
 
         // the rules

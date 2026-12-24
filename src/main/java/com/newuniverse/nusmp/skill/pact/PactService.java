@@ -292,7 +292,7 @@ public final class PactService {
         st.player(d.maker).partners.merge(signer.getUUID(), 1, Integer::sum);
         st.log(d.id, "signed by " + d.targetName);
         if (!hasClientSkill(signer) && !isMaker(signer)) {
-            SkillAPI.getSkillsFrom(signer).learnSkill(NUSkills.CLIENT_UNDER_CONTRACT.get().createDefaultInstance(), SkillMsg.t("pact.client_got", "You are now a Client Under Contract.").withStyle(ChatFormatting.GOLD));
+            SkillAPI.getSkillsFrom(signer).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.CLIENT_UNDER_CONTRACT.get()), SkillMsg.t("pact.client_got", "You are now a Client Under Contract.").withStyle(ChatFormatting.GOLD));
         }
         PactBookItem.sign(signer, d);
         makerInstance(maker).ifPresent(i -> { if (!isUltimate(maker)) { i.addMasteryPoint(maker, 100); i.markDirty(); } });   // every signed deal teaches the maker: ten counted deals master Silver Tongue (1,000)

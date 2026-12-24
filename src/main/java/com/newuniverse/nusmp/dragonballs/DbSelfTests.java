@@ -137,8 +137,8 @@ public final class DbSelfTests {
         s.wish(p, "I wish to be immortal");                                                       // refused, not used up
         if (s.wishesGranted != 0 || DbSession.of(set) != s) bad.add("a forbidden wish was granted");
         s.wish(p, "power up");
-        if (DbWishes.powerLevels(p) != WishRules.powerLevels(set)) bad.add("the power wish did not add its level (" + DbWishes.powerLevels(p) + ")");
-        if (p.getMaxHealth() < hp0 + WishRules.healthPerLevel() * WishRules.powerLevels(set) - 0.01f) bad.add("the health bonus is missing: " + p.getMaxHealth() + " from " + hp0);
+        if (DbWishes.powerLevels(p) != WishRules.powerLevels(set, DbConfig.overpowered())) bad.add("the power wish did not add its level (" + DbWishes.powerLevels(p) + ")");
+        if (p.getMaxHealth() < hp0 + WishRules.healthPerLevel() * WishRules.powerLevels(set, DbConfig.overpowered()) - 0.01f) bad.add("the health bonus is missing: " + p.getMaxHealth() + " from " + hp0);
         if (DbConfig.wishes(set) <= 1) {
             if (DbSession.of(set) != null) bad.add("the ritual did not end with its last wish");
             if (DbConfig.lockMinutes() > 0 && !DbManager.locked(server, set)) bad.add("the set is not locked after the wish");

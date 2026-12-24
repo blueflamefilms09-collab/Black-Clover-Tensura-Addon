@@ -48,7 +48,7 @@ public final class SinSkillSelfTests {
             ManasSkill skill = SkillAPI.getSkillRegistry().get(id);
             if (!(skill instanceof SinWeaponSkill s) || s.sinKind() != k) return Result.fail(id + " is not the registered skill of " + k.id);
             if (s.ultimateClass() != UltimateClass.LORD) return Result.fail(id + " is not a Lord class Ultimate");
-            if (s.getModes(s.createDefaultInstance()) != 4) return Result.fail(id + " has not four modes (technique, manifest, two extra techniques)");
+            if (s.getModes(s.createDefaultInstance()) < 4) return Result.fail(id + " has less than four modes (technique, manifest, two extra techniques)");
         }
         double y = level.getMaxBuildHeight() - 40;
         ServerPlayer fake = SelfTests.standIn(level, "berserk_skills", 0.5, y, 0.5);

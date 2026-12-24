@@ -73,7 +73,7 @@ public final class BossBarSelfTests {
         BossBarStatePayload.STREAM_CODEC.encode(buf, new BossBarStatePayload(s));
         BossBarState back = BossBarStatePayload.STREAM_CODEC.decode(buf).state();
         if (!back.equals(s)) return SelfTests.Result.fail("the state packet changed on the way: " + back + " != " + s);
-        if (BossBarState.differs(s, 100, back, 104) || !BossBarState.differs(s, 100, withPhase(s, 3), 104)) return SelfTests.Result.fail("the state diff is wrong");
+        if (BossBarState.differs(s, 100, back, 102) || !BossBarState.differs(s, 100, withPhase(s, 3), 104)) return SelfTests.Result.fail("the state diff is wrong");
 
         // ---- wired
         if (server.getCommands().getDispatcher().getRoot().getChild("multiverse") == null || server.getCommands().getDispatcher().findNode(List.of("multiverse", "bossbar", "preview")) == null)

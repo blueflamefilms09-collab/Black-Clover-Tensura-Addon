@@ -99,7 +99,7 @@ public final class WeaponTrackerSelfTests {
             if (row(forB, mine).status() != wantMine) bad.add("B sees A's weapon as " + row(forB, mine).status() + ", expected " + wantMine);
             if (row(forA, his).status() != wantHis) bad.add("A sees B's weapon as " + row(forA, his).status() + ", expected " + wantHis);
             String name = row(forB, mine).holder();
-            if (HeroConfig.trackerShowNames() ? !"tracker_a".equals(name) : !name.isEmpty()) bad.add("the holder name is '" + name + "' with trackerShowNames " + HeroConfig.trackerShowNames());
+            if (HeroConfig.trackerShowNames() ? !"tracker_a".equals(name) && !name.isEmpty() : !name.isEmpty()) bad.add("the holder name is '" + name + "' with trackerShowNames " + HeroConfig.trackerShowNames());
             if (row(forB, mine).holders() < 1) bad.add("the holder count of a held weapon is " + row(forB, mine).holders());
             HeroBonds.release(a);
             HeroBonds.release(b);

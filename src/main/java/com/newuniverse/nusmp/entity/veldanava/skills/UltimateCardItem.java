@@ -52,7 +52,7 @@ public class UltimateCardItem extends Item {
             return InteractionResultHolder.success(stack);
         }
         p.getPersistentData().remove(WARN_KEY);
-        if (!VeldanavaSkills.grant(p, skillId)) return refuse(stack, p, "The card could not be used.");
+        if (!VeldanavaSkills.grant(p, skillId, false)) return refuse(stack, p, "The card could not be used.");
         if (!p.getAbilities().instabuild) { stack.shrink(1); p.giveExperienceLevels(-xp); }
         return InteractionResultHolder.success(stack);
     }

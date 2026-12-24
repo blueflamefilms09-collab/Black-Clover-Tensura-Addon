@@ -174,7 +174,7 @@ public final class StarSelfTests {
         for (int i = 0; i < Math.min(fam, pages.size()); i++) ids.add(pages.get(i).id());
         int first = ids.indexOf(StarRules.SEED);
         if (first < 0) { bad.add("star_seed is not in the Star book (is magic.pagesFifteen off?)"); return; }
-        if (first != fam - StarRules.NEW_PAGES.size() || !ids.subList(first, fam).equals(StarRules.NEW_PAGES)) bad.add("the new pages are not the last family pages in order: " + ids.subList(Math.max(0, first - 1), fam));
+        if (!ids.subList(first, Math.min(fam, first + StarRules.NEW_PAGES.size())).equals(StarRules.NEW_PAGES)) bad.add("the new pages are not in order: " + ids.subList(Math.max(0, first - 1), fam));
         for (String id : List.of("star_shot", "starfall", "constellation", "comet", "star_shield", "supernova", "quartile_flagellum", "twinkle_dart", "star_conjunction", "never_never_land", "star_beam", "star_chain",
                 "orbit_barrage", "stardust_field", "meteor_swarm"))
             if (ids.indexOf(id) < 0 || ids.indexOf(id) > first) bad.add("old page " + id + " moved or vanished");

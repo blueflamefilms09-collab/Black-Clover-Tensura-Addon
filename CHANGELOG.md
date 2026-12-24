@@ -1,5 +1,18 @@
 # Changelog
 
+## 7.35.1: The server test tells the truth again, and the bugs it was hiding
+
+- **FIXED, skills that ate your magicules:** Tensura takes 100 or 1,000 of a player's MAXIMUM magicules for every skill learned, for good. This mod also made players pay for skills they did not earn: skills that come with a weapon, bond or contract, skills lent, moved or given back, and admin grants (`/skilltest grant` was refused to players too small to pay). Those are free now. Skills a player earns (angel cards, dragon wishes, evolutions, new grimoires) still cost what they did.
+- **FIXED, True Magic water** never went away: taking the block back left a water source. It is cleared now.
+- **FIXED, dungeon floors:** when two floor effects covered the same block, the magma, ice or other block of the first one could stay for good. The floor now goes back to what stood there first.
+- **FIXED, magic-eating dungeon bosses:** the shield they make from a quarter of a magic hit was used up by the same hit. It now goes up after that hit.
+- **FIXED:** five notebooks (Arcanist, Botanist, Historian, Physician, Theologian) can be worn in the charm slot; Kurozumi Orochi's scute drop named an item that no longer exists; the Earth traps of the pocket rifts show their dust; avatars no longer have Ultimate pages on their spell list.
+- **FIXED, the server test:** its mark was green even when checks failed (the result of the script was lost in a pipe), and it reported about 170 "not wired" failures that were not real. About 60 checks were out of date with the mod and have been brought up to date.
+- **KEPT:** every damage, health and price number, every skill, item, page and look.
+- **COST:** nothing per tick. The dungeon floor fix looks through the few floor effects running at that moment, once per block changed.
+- **ADMIN / TESTS:** no new commands; `/multiverse mega selftest` runs the same checks in the game.
+- **NOT DONE / caveats:** not played in a real game. Magicules already lost to such skills are not given back. 14 allies (eight Witch Village people, five Seabed Temple people, Genos) are still drawn with the plain default skin; their new look waits for the owner's yes.
+
 ## 7.35.0: Class armours, sorcerer outfits, hats and daemon wings for avatars
 
 - **NEW, class armours:** 12 sets (48 pieces) for players and avatars: Dawnward (paladin), Nightfang (assassin), Bloodtusk (berserker), Tidewarden (mage), Oni Guard (samurai), Heartwood (druid), Skyfletch (archer), Wildstalker (ranger), Ironbreaker (warrior), Voidrune (sorcerer), Lotus Shade (ninja), Coinveil (thief). Two pieces give half of the set's bonus, four give all of it; the tooltip shows the numbers. Recipes, engravings, icons and 13 advancements.

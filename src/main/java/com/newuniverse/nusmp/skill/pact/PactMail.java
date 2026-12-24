@@ -34,7 +34,7 @@ public final class PactMail {
                     case "give_skill" -> {
                         ManasSkill sk = id == null ? null : SkillAPI.getSkillRegistry().get(id);
                         var skills = SkillAPI.getSkillsFrom(p);
-                        if (sk != null && skills.getSkill(id).isEmpty() && skills.learnSkill(PactGoods.restore(sk, t.getString("snap")), PactGoods.SkillMsgs.back(sk.getName()))) n++;
+                        if (sk != null && skills.getSkill(id).isEmpty() && skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(PactGoods.restore(sk, t.getString("snap"))), PactGoods.SkillMsgs.back(sk.getName()))) n++;
                     }
                     case "forget_skill" -> {
                         if (id != null) { SkillAPI.getSkillsFrom(p).forgetSkill(id); n++; }

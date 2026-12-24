@@ -59,6 +59,7 @@ public final class MechanicsSelfTests {
     // ---------------------------------------------------------------- the scratch room
     private static void build(ServerLevel level) {
         for (int cx = (BOX.minX() - 2) >> 4; cx <= (BOX.maxX() + 2) >> 4; cx++) for (int cz = (BOX.minZ() - 2) >> 4; cz <= (BOX.maxZ() + 2) >> 4; cz++) level.getChunk(cx, cz);
+        SelfTests.settle(level);
         DungeonGuard.internal(() -> {
             BlockState air = Blocks.AIR.defaultBlockState(), stone = Blocks.STONE_BRICKS.defaultBlockState();
             for (int x = BOX.minX() - 5; x <= BOX.maxX() + 5; x++) for (int z = BOX.minZ() - 5; z <= BOX.maxZ() + 5; z++) {

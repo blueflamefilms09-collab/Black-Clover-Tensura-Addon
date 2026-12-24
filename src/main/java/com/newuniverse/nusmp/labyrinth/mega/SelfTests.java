@@ -66,11 +66,27 @@ public final class SelfTests {
     public static ServerLevel mega(MinecraftServer server) { return MegaDungeon.level(server); }
 
     /**
+     * Lets the chunks loaded so far in this tick finish: a chunk {@code getChunk} just returned still hides its entities ({@code level.getEntity} answers null) until the
+     * chunk source has run its waiting work. A test that loads chunks calls it before it looks for an entity by its id.
+     */
+    public static void settle(ServerLevel level) {
+        for (int i = 0; i < 4000 && level.getChunkSource().pollTask(); i++) { }
+    }
+
+    /** Loads the ground within 8 blocks of a stand-in (at most four chunks), so what a test puts beside it can be found. */
+    private static void ready(ServerLevel level, double x, double z) {
+        for (int cx = ((int) Math.floor(x) - 8) >> 4; cx <= ((int) Math.floor(x) + 8) >> 4; cx++)
+            for (int cz = ((int) Math.floor(z) - 8) >> 4; cz <= ((int) Math.floor(z) + 8) >> 4; cz++) level.getChunk(cx, cz);
+        settle(level);
+    }
+
+    /**
      * A fake player (a real {@code ServerPlayer} with no connection, survival, at the given position) with a STABLE profile per name, in the given
      * level. It is the stand-in for a person in a self-test. It cannot change dimension (no connection): create it IN the level the test needs.
      */
     public static FakePlayer player(ServerLevel level, String name, double x, double y, double z) {
         UUID id = UUID.nameUUIDFromBytes(("nusmp-selftest:" + name).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        ready(level, x, z);
         FakePlayer p = FakePlayerFactory.get(level, new GameProfile(id, name));
         p.setPos(x, y, z);
         p.setHealth(p.getMaxHealth());
@@ -83,6 +99,7 @@ public final class SelfTests {
      */
     public static FakePlayer standIn(ServerLevel level, String name, double x, double y, double z) {
         UUID id = UUID.nameUUIDFromBytes(("nusmp-selftest:" + name).getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        ready(level, x, z);
         StandIn p = StandIn.get(level, new GameProfile(id, name));
         p.setPos(x, y, z);
         p.setHealth(p.getMaxHealth());

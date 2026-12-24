@@ -276,6 +276,7 @@ public final class SoulCorpseCastSelfTests {
         for (int k = 0; k < SoulCorpseAccess.ORDER.size(); k++)
             if (!pages.get(k).id().equals(SoulCorpseAccess.ORDER.get(k))) return "page " + k + " is " + pages.get(k).id() + ", the table says " + SoulCorpseAccess.ORDER.get(k);
         for (BookPage pg : pages.subList(0, book.familyCount())) {
+            if (com.newuniverse.nusmp.ultimate.UltimateRegistry.isUltimatePage(pg.id())) continue;      // it has its own price rules
             if (pg.cast() == null) return pg.id() + " has no handler";
             if (pg.costPercent() <= 0 || pg.costPercent() > 35 || pg.costFloor() <= 0 || pg.cooldown() < 0 || pg.cooldown() > 20 * 60 * 20) return pg.id() + " has an odd cost or cooldown";
             boolean locked = CharacterSpells.owners(book, pg) != null;      // with corpse.numberedForAll (default) Rades's pages are open to every holder, else locked to him

@@ -84,7 +84,7 @@ public class SpiritLordSkill extends Skill {
         if (!type.equals("Anti") && !slots.claim(type, p.getUUID())) return type + " has already chosen another mage.";
         ManasSkillInstance inst = NUSkills.SPIRIT_LORD.get().createDefaultInstance();
         inst.getOrCreateTag().putString("Spirit", type);
-        if (!SkillAPI.getSkillsFrom(p).learnSkill(inst, Component.literal("A Spirit Lord answers you: " + type + ".").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))) {
+        if (!SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(inst), Component.literal("A Spirit Lord answers you: " + type + ".").withStyle(ChatFormatting.AQUA, ChatFormatting.BOLD))) {
             if (!type.equals("Anti")) slots.release(type);
             return "The spirit could not bind to you (another mod refused the skill).";
         }

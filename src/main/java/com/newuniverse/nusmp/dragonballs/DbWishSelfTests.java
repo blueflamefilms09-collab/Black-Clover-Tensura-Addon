@@ -97,6 +97,8 @@ public final class DbWishSelfTests {
     private static Result apply(MinecraftServer server) {
         ServerLevel ow = server.overworld();
         FakePlayer p = SelfTests.standIn(ow, "dbwish_apply", 8.5, 100, 8.5);
+        var room = p.getAttribute(io.github.manasmods.tensura.registry.attribute.TensuraAttributes.MAX_MAGICULE);
+        if (room != null) room.setBaseValue(100000.0);      // Tensura refuses a skill to someone too small to pay for it
         List<String> bad = new ArrayList<>();
         var skills = com.newuniverse.nusmp.dragonballs.WishCatalog.skillsFor(BallSet.SUPER);
         WishNames.Entry pick = null;

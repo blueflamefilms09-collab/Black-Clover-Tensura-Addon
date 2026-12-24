@@ -40,8 +40,8 @@ public final class ArgonautSelfTests {
         if (!(hero instanceof HerosArgonautSkill h)) return Result.fail("heros_argonaut is not registered as a HerosArgonautSkill");
         ManasSkillInstance ai = a.createDefaultInstance(), hi = h.createDefaultInstance();
         boolean merged = ArgonautMerge.enabled();
-        if (a.getModes(ai) != (merged ? 2 : 1)) return Result.fail("Argonaut has " + a.getModes(ai) + " modes with merge=" + merged);
-        if (h.getModes(hi) != (merged ? 3 : 2)) return Result.fail("Hero's Argonaut has " + h.getModes(hi) + " modes with merge=" + merged);
+        if (a.getModes(ai) != com.newuniverse.nusmp.skill.rules.ArgonautMergeRules.modes(false, merged, ArgonautMerge.canon())) return Result.fail("Argonaut has " + a.getModes(ai) + " modes with merge=" + merged);
+        if (h.getModes(hi) != com.newuniverse.nusmp.skill.rules.ArgonautMergeRules.modes(true, merged, ArgonautMerge.canon())) return Result.fail("Hero's Argonaut has " + h.getModes(hi) + " modes with merge=" + merged);
         if (!"argonaut.strike".equals(h.getModeId(hi, 0)) || !"argonaut.beam".equals(h.getModeId(hi, 1))) return Result.fail("an old Hero's Argonaut mode moved");
         if (merged && !"argonaut.firebolt".equals(h.getModeId(hi, 2))) return Result.fail("Hero's Argonaut mode 2 is not Firebolt");
         if (merged && !"argonaut.firebolt".equals(a.getModeId(ai, 1))) return Result.fail("Argonaut mode 1 is not Firebolt");

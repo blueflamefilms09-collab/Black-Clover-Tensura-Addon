@@ -72,7 +72,7 @@ public final class SinWeaponSelfTests {
             dummy.setNoAi(true);
             second.setNoAi(true);
             dummy.setPos(0.5, y, 3.5);
-            second.setPos(0.5, y, 6.5);
+            second.setPos(0.5, y, 8.5);
             level.addFreshEntity(dummy);
             level.addFreshEntity(second);
             for (SinRules.Kind k : SinRules.Kind.values()) {
@@ -89,7 +89,7 @@ public final class SinWeaponSelfTests {
                 if (fake.getHealth() < hp) return Result.fail(k.technique + " hurt its wielder");
                 if (k == SinRules.Kind.SLOTH) {
                     if (dummy.getActiveEffects().isEmpty()) return Result.fail("Dead Weight did not slow the zombie 3.5 blocks ahead");
-                    if (!second.getActiveEffects().isEmpty()) return Result.fail("Dead Weight reached 6.5 blocks (the radius is " + k.reach + ")");
+                    if (!second.getActiveEffects().isEmpty()) return Result.fail("Dead Weight reached 8.5 blocks (the radius is " + k.reach + ")");
                 } else if (dummy.getHealth() >= dummy.getMaxHealth()) {
                     return Result.fail(k.technique + " did not hurt the zombie ahead");
                 }

@@ -225,7 +225,9 @@ public final class SummonerSelfTests {
 
         ManasSkillInstance bi = b.createDefaultInstance(), li = l.createDefaultInstance();
         int baseModes = b.getModes(bi), lordModes = l.getModes(li);
-        if (NUConfig.summonerRework()) {
+        if (NUConfig.summonerGrimoire()) {                                        // the open grimoire replaces the wheel: one entry
+            if (baseModes != 1 || lordModes != 1) return Result.fail("with the grimoire on the mode counts are " + baseModes + " / " + lordModes + ", not 1 / 1");
+        } else if (NUConfig.summonerRework()) {
             int expect = NUConfig.summonerCanon() ? SummonerRules.MODES_CANON : SummonerRules.MODES;
             if (baseModes != expect || lordModes != expect) return Result.fail("mode counts " + baseModes + " / " + lordModes);
             int m = SummonerSkill.RECALL;

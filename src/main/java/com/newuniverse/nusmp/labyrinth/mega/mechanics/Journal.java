@@ -27,6 +27,8 @@ public final class Journal {
 
     private final ServerLevel level;
     private final Map<Long, BlockState> before = new LinkedHashMap<>();
+    /** The journals that hold blocks right now: when two effects change the same cell, the second remembers what stood there before the FIRST, or its restore would leave the first one's block for good. */
+    private static final java.util.Set<Journal> LIVE = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
     public Journal(ServerLevel level) { this.level = level; }
 
@@ -42,12 +44,21 @@ public final class Journal {
         if (!before.containsKey(key)) {
             if (before.size() >= MAX) return false;
             if (old.getDestroySpeed(level, pos) < 0.0f || level.getBlockEntity(pos) != null) return false;
-            before.put(key, old);
+            before.put(key, original(key, old));
+            LIVE.add(this);
         }
         if (old == state) return true;
         final BlockPos at = pos.immutable();
         DungeonGuard.internal(() -> level.setBlock(at, state, 3));
         return true;
+    }
+
+    private BlockState original(long key, BlockState now) {
+        for (Journal j : LIVE) {
+            BlockState first = j.level == level ? j.before.get(key) : null;
+            if (first != null) return first;
+        }
+        return now;
     }
 
     /** Sets a block only where the position is empty air (or already ours). The usual way to place a prop or a wall. */
@@ -62,6 +73,7 @@ public final class Journal {
     public void restore() {
         List<Map.Entry<Long, BlockState>> list = new ArrayList<>(before.entrySet());
         before.clear();
+        LIVE.remove(this);
         for (int i = list.size() - 1; i >= 0; i--) {
             BlockPos pos = BlockPos.of(list.get(i).getKey());
             BlockState old = list.get(i).getValue();

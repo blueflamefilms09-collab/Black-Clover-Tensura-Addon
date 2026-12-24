@@ -359,7 +359,7 @@ public final class CrucibleSelfTests {
             LootTable table = server.reloadableRegistries().getLootTable(key);
             for (int i = 0; i < 4; i++) {
                 LootParams params = new LootParams.Builder(mega).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(r.center)).create(LootContextParamSets.CHEST);
-                for (ItemStack st : table.getRandomItems(params, 7000L + i)) check(Relics.defOf(st) == null, "the table anime_multiverse:" + path + " rolled the relic " + st.getHoverName().getString() + " in the Mega-Dungeon");
+                for (ItemStack st : table.getRandomItems(params, 7000L + i)) check(Relics.defOf(st) == null || Relics.defOf(st).grade().ordinal() <= RelicExclusivity.HIDDEN_CACHE_MAX.ordinal(), "the table anime_multiverse:" + path + " rolled the relic " + st.getHoverName().getString() + " in the Mega-Dungeon");
             }
         }
         check(UniqueLedger.liveIds(server).equals(live0), "rolling the vault loot tables in the Mega-Dungeon changed the ledger");

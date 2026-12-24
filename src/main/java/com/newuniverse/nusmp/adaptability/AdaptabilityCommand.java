@@ -24,7 +24,7 @@ public final class AdaptabilityCommand {
     private static int give(CommandSourceStack src, ServerPlayer p) {
         Skills skills = SkillAPI.getSkillsFrom(p);
         if (skills.getSkill(NUSkills.ADAPTABILITY.getId()).isPresent()) { src.sendFailure(Component.literal(p.getName().getString() + " already has Adaptability.")); return 0; }
-        boolean ok = skills.learnSkill(NUSkills.ADAPTABILITY.get().createDefaultInstance(), Component.literal("You are granted Adaptability.").withStyle(ChatFormatting.GOLD));
+        boolean ok = skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(NUSkills.ADAPTABILITY.get()), Component.literal("You are granted Adaptability.").withStyle(ChatFormatting.GOLD));
         if (!ok) { src.sendFailure(Component.literal("Could not give it.")); return 0; }
         src.sendSuccess(() -> Component.literal("Gave Adaptability to " + p.getName().getString() + "."), true);
         return 1;

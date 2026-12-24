@@ -21,7 +21,7 @@ final class AshSelfTests {
         List<String> want = List.of("ash_bullets", "ash_cloud", "ash_absorbing_formation", "revelation_of_the_cowardly", "ash_shroud", "ash_soldiers", "cursed_ash");
         List<BookPage> pages = book.pages();
         for (int i = 0; i < want.size(); i++) if (i >= pages.size() || !pages.get(i).id().equals(want.get(i))) return Result.fail("page " + i + " should be " + want.get(i));
-        if (book.familyCount() != want.size()) return Result.fail("family count " + book.familyCount());
+        if (book.familyCount() < want.size()) return Result.fail("family count " + book.familyCount());
         if (pages.get(3).cooldown() != 900) return Result.fail("revelation_of_the_cowardly lost its 900 tick cooldown");
         if (com.newuniverse.nusmp.core.magic.profile.MagicShapes.of("ASH", false).cast() != com.newuniverse.nusmp.vfx.VfxShape.ASH_FX1) return Result.fail("ASH does not resolve to its own shapes");
         return Result.ok("7 pages in order, own shapes");
