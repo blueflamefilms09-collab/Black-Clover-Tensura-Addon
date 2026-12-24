@@ -101,7 +101,7 @@ public final class ShishouHud {
     /** The text rows the merged System panel shows under its bars: skill (and cooldown), open windows, the appraisal. */
     public static void rows(Font font, ShishouNet.Sync s, List<String> out) {
         ShishouSkill sel = s.selected() < 0 || s.selected() >= ShishouSkill.values().length ? null : ShishouSkill.values()[s.selected()];
-        if (sel != null) out.add(Component.translatableWithFallback(sel.langKey(), sel.english()).getString() + (s.cooldownShare() > 0 ? "  " + s.cooldownShare() + "%" : ""));
+        if (sel != null) out.add("Ability: " + Component.translatableWithFallback(sel.langKey(), sel.english()).getString() + (s.cooldownShare() > 0 ? "  " + s.cooldownShare() + "%" : ""));
         if (flagsOf(s) > 0) out.add(flagText(s));
         ShishouNet.AppraisalReply r = ShishouClientState.readout();
         if (r != null) readoutLines(font, r, out);

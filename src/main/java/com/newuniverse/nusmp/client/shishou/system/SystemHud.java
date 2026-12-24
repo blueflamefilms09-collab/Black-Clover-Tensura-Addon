@@ -17,13 +17,13 @@ import java.util.List;
 
 /**
  * Why: the System's bar on the screen: the name and rank, her Authority in the Forge GUI frame and gauge, and a thin mastery line under it, with the Potential Release / Transfer countdown when one runs. The server sends
- * the numbers to the wielder about every five seconds ({@link SystemNet.Hud}); this only draws them (one frame blit, one fill blit, two strings), hides itself when the numbers are stale (no wielder), when the System
+ * the numbers to the wielder about every five seconds ({@link SystemNet.Hud}); this only draws them (three small bars and a few strings), hides itself when the numbers are stale (no wielder), when the System
  * window is open or the GUI is hidden, and sits in the shared right-hand HUD column. Never decides anything.
  */
 public final class SystemHud {
     private SystemHud() {}
 
-    private static final ResourceLocation FRAME = tex("bar_frame"), FILL = tex("bar_fill");
+    private static final ResourceLocation FRAME = tex("bar_frame_s");                       // the bar art scaled down with a real filter (tools/shishou/gen_hud_bar.py)
     private static final int W = 128, H = 30, STALE = 400;
     private static SystemNet.Hud hud;
     private static long at;
@@ -53,14 +53,26 @@ public final class SystemHud {
 
     public static void render(GuiGraphics g, DeltaTracker delta) { SafeCast.client("shishou.systemhud", () -> draw(g)); }
 
-    private static void bar(GuiGraphics g, int x, int y, float share, float r, float gr, float b) {
-        g.blit(FRAME, x, y, W, 9, 0, 0, 738, 66, 738, 66);
-        float f = Math.max(0f, Math.min(1f, share));
-        int fw = (int) ((W - 7) * f);
-        if (fw <= 0) return;
-        g.setColor(r, gr, b, 1f);
-        g.blit(FILL, x + 3, y + 2, fw, 5, 0, 0, Math.max(1, (int) (678 * f)), 34, 678, 34);
-        g.setColor(1f, 1f, 1f, 1f);
+    /** One bar, 128 x 11: a dark track and the fill inside the frame's own opening (measured on the art; its ends tuck behind the two gems), then the frame over them. */
+    private static void bar(GuiGraphics g, int x, int y, float share, int top, int bottom) {
+        int fw = Math.round(112 * Math.max(0f, Math.min(1f, share)));
+        g.fill(x + 8, y + 2, x + 120, y + 9, 0xC00A1022);
+        if (fw > 0) {
+            g.fillGradient(x + 8, y + 2, x + 8 + fw, y + 9, top, bottom);
+            g.fill(x + 8, y + 3, x + 8 + fw, y + 4, 0x55FFFFFF);
+        }
+        com.mojang.blaze3d.systems.RenderSystem.enableBlend();
+        g.blit(FRAME, x, y, W, 11, 0, 0, 384, 33, 384, 33);
+    }
+
+    /** A row that is too long shrinks to the panel's width instead of losing its end. */
+    private static void fitted(GuiGraphics g, net.minecraft.client.gui.Font font, String line, int x, int y) {
+        float k = Math.min(1f, (W - 4) / (float) Math.max(1, font.width(line)));
+        g.pose().pushPose();
+        g.pose().translate(x, y + 4 * (1f - k), 0f);
+        g.pose().scale(k, k, 1f);
+        g.drawString(font, line, 0, 0, 0xFFCFE6F5, true);
+        g.pose().popPose();
     }
 
     private static void draw(GuiGraphics g) {
@@ -72,7 +84,7 @@ public final class SystemHud {
         ShishouNet.Sync s = com.newuniverse.nusmp.client.shishou.ShishouClientState.state();
         List<String> more = new ArrayList<>();
         if (s != null) com.newuniverse.nusmp.client.shishou.ShishouHud.rows(mc.font, s, more);
-        int total = H + (s == null ? 0 : 35 + more.size() * 10);
+        int total = H + (s == null ? 0 : 58 + more.size() * 10);                                  // the sword block starts a clear gap under the Authority line
         int[] spot = com.newuniverse.nusmp.client.hud.HudDock.take(com.newuniverse.nusmp.client.hud.HudDock.Side.RIGHT, g.guiWidth(), g.guiHeight(), W, total, new int[]{g.guiWidth() - W - 6, g.guiHeight() - total - 40});
         int x = spot[0], y = spot[1];
         if (GuiMove.hidden(com.newuniverse.nusmp.client.shishou.ShishouHud.MOVE_ID)) return;
@@ -84,10 +96,7 @@ public final class SystemHud {
         String rank = "Rank " + h.rank();
         g.drawString(font, rank, x + W - 2 - font.width(rank), y, 0xFFEFE589, true);
         int by = y + 11;
-        g.blit(FRAME, x, by, W, 12, 0, 0, 738, 66, 738, 66);
-        float f = Math.max(0f, Math.min(1f, h.authority() / (float) AuthorityRules.MAX));
-        int fw = (int) ((W - 7) * f);
-        if (fw > 0) g.blit(FILL, x + 3, by + 3, fw, 6, 0, 0, Math.max(1, (int) (678 * f)), 34, 678, 34);
+        bar(g, x, by, h.authority() / (float) AuthorityRules.MAX, 0xFFFFF3C4, 0xFFE0A030);
         String t = h.releaseSecs() > 0 ? "Release " + h.releaseSecs() + " s" : h.authoritySecs() > 0 ? "Transfer " + h.authoritySecs() + " s" : h.authLocked() ? "Authority locked" : "Authority " + h.authority();
         g.drawString(font, t, x + 2, by + 14, h.authLocked() ? 0xFF9FB8D8 : 0xFF7FE8FF, false);
         if (h.masteryPct() < 100) {
@@ -95,15 +104,16 @@ public final class SystemHud {
             g.drawString(font, m, x + W - 2 - font.width(m), by + 14, 0xFFEFE589, false);
         }
         if (s != null) {
-            int sy = y + H - 3;
-            g.drawString(font, "Shishou Lv " + s.level(), x + 2, sy, 0xFFE8F4FF, true);
-            String mana = s.mana() + " / " + s.maxMana();
-            g.drawString(font, mana, x + W - 2 - font.width(mana), sy, 0xFF7FE8FF, false);
-            bar(g, x, sy + 10, s.expShare() / 100f, 1.0f, 0.85f, 0.4f);                                        // experience, gold
+            g.fill(x + 2, y + 36, x + W - 2, y + 37, 0x66B89A4A);                                             // a gold rule between her block and the sword's
+            int sy = y + 40;
             boolean low = (s.flags() & ShishouNet.Sync.F_LOW) != 0;
-            bar(g, x, sy + 20, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 1.0f : 1f, low ? 0.35f : 1f, low ? 0.35f : 1f);   // mana
-            int ry = sy + 32;
-            for (String line : more) { g.drawString(font, font.plainSubstrByWidth(line, W - 4), x + 2, ry, 0xFFCFE6F5, true); ry += 10; }
+            g.drawString(font, "Shishou Lv " + s.level(), x + 2, sy, 0xFFD9B8FF, true);                        // each thing its own colour (owner): her gold, XP violet, mana blue
+            String mana = "Mana " + s.mana() + " / " + s.maxMana();
+            bar(g, x, sy + 10, s.expShare() / 100f, 0xFFD3A6FF, 0xFF7A3FE0);
+            bar(g, x, sy + 23, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 0xFFFF8A8A : 0xFF7FD8FF, low ? 0xFFB02A2A : 0xFF1F5FD8);
+            g.drawString(font, mana, x + 2, sy + 37, low ? 0xFFFF7A7A : 0xFF6FC0FF, true);                       // under its bar with its name (owner), like the Authority line
+            int ry = sy + 48;
+            for (String line : more) { fitted(g, font, line, x + 2, ry); ry += 10; }
         }
         GuiMove.end(g, moved);
     }
