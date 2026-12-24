@@ -90,7 +90,7 @@ public class OneForAllSkill extends NUSkill {
             float yaw = (b - (n - 1) / 2f) * 4f * (float) (Math.PI / 180);
             Vec3 end = t != null ? t.getBoundingBox().getCenter() : p.getEyePosition().add(p.getViewVector(1f).yRot(yaw).scale(16));
             if (t != null) SkillDamage.hit(p, t, OfaRules.smash(used) * 0.4, masteryFrac(inst), SkillDamage.Kind.ATTACK, inst);
-            fx(p, OfaRules.FX_AIR, p.getEyePosition().add(0, -0.3, 0), end, 8, 0.25f);
+            fx(p, OfaRules.FX_AIR, p.getEyePosition().add(0, -0.3, 0), end, 14, 0.45f);
         }
         after(inst, p, used, true);
         return true;
