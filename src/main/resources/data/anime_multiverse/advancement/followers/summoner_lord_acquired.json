@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:followers/summoner_acquired",
+  "parent": "anime_multiverse:followers/summoner_fuse",
   "display": {
     "icon": {
       "id": "minecraft:nether_star"

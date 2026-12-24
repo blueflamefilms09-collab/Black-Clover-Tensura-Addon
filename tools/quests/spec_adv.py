@@ -623,8 +623,6 @@ SU = "followers/summoner_"
 # Owner: acquiring the skill must be impossible to miss: a toast and a chat line, at the head of the Summoner's line (the Skills tab keeps its quiet one).
 add(SU + "acquired", fo + "first", "Summoner", "\"You have no book yet, only the pull of one. Answer it.\" - the Grimoire of Beginnings. Acquire the Summoner skill.",
     "minecraft:writable_book", ev("skill.acquired", 1, "summoner"), frame="goal", xp=40)
-add(SU + "lord_acquired", SU + "acquired", "Summoner of Beginnings", "\"The first page was yours all along.\" - the Grimoire of Beginnings. Acquire Summoner of Beginnings.",
-    "minecraft:nether_star", ev("skill.acquired", 1, "lord_of_summons"), frame="challenge", xp=200)
 add(SU + "grimoire", SU + "acquired", "The Grimoire", "\"Every name in this book once answered a call.\" - the Grimoire of Beginnings. Open the Summoner's grimoire.",
     "minecraft:enchanted_book", ev("summoner.grimoire"), xp=20)
 add(SU + "fuse", SU + "grimoire", "Two Become One", "\"Two pages, one verdict.\" - the Grimoire of Beginnings. Fuse two cards into a new one.",
@@ -635,6 +633,8 @@ add(SU + "art", SU + "awaken", "A God's Art", "\"A king's word is a law that wal
     "minecraft:nether_star", ev("summoner.art"), frame="challenge", xp=150)
 add(SU + "verdict", SU + "art", "Divine Verdict", "\"It was decided before you drew breath.\" - the Summoner of Beginnings. Let your army end a beaten foe with the Divine Verdict.",
     "minecraft:wither_skeleton_skull", ev("summoner.verdict"), frame="challenge", xp=150)
+add(SU + "lord_acquired", SU + "fuse", "Summoner of Beginnings", "\"The first page was yours all along.\" - the Grimoire of Beginnings. Acquire Summoner of Beginnings.",
+    "minecraft:nether_star", ev("skill.acquired", 1, "lord_of_summons"), frame="challenge", xp=200)
 add(SU + "echo", SU + "grimoire", "An Echo Caught", "\"Nothing that is beaten is ever fully gone.\" - the Blank Card. Catch the echo of a fallen boss with a Blank Card.",
     "minecraft:white_banner", ev("summoner.echo"), xp=40)
 add(SU + "astrel", SU + "echo", "Whom Do You Fight For?", "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds.",
