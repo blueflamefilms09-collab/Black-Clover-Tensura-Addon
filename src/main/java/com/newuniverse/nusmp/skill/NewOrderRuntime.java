@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.skill;
 import com.newuniverse.nusmp.skill.neworder.OrderConfig;
 import com.newuniverse.nusmp.skill.neworder.OrderNet;
 import com.newuniverse.nusmp.skill.neworder.OrderRules;
+import com.newuniverse.nusmp.skill.neworder.OrderText;
 import io.github.manasmods.manascore.skill.api.SkillAPI;
 import com.newuniverse.nusmp.skill.neworder.OrderRules.BodyShape;
 import com.newuniverse.nusmp.skill.neworder.OrderRules.Rule;
@@ -48,8 +49,7 @@ public final class NewOrderRuntime {
     /** Possessed bodies, fused beings, clones: they do not have one name, so a rule on them holds half as long. */
     static final TagKey<EntityType<?>> NO_SINGLE_NAME = TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("anime_multiverse", "no_single_name"));
     private static final ResourceLocation STRONG = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "new_order/strong"),
-            SWIFT = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "new_order/swift");
-    static final String QUIET = "OrderQuiet";
+            SWIFT = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "new_order/swift"), GEAR = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "new_order/gear");
     private static final String PICKED = "nusmp_order_picked";
 
     static final class Standing {
@@ -57,17 +57,16 @@ public final class NewOrderRuntime {
         final int slot;
         final long start;
         long end;                                   // = start: until dropped
-        final long fxKey;
+        long fxKey;
         ManasSkillInstance skill;
         int shape;
         boolean themis;
         double mastery, amount, radius;
         Vec3 at = Vec3.ZERO, look = Vec3.ZERO;
-        LivingEntity target;
+        LivingEntity target, prey;                  // the one the rule is set on; the one a Volley chases
         /** The named weapon itself: another one in the hand does not echo. */
         net.minecraft.world.item.ItemStack weapon = net.minecraft.world.item.ItemStack.EMPTY;
-        long next, footingSince;                    // when the rule may act again; since when it carries its owner
-        double lastY;
+        long next, step = Long.MIN_VALUE;            // when the rule may act again; the last block of air it carried its owner on
         /** The creatures that carry an attribute of this rule right now (Gravity), at most 24. */
         java.util.Set<LivingEntity> touched = java.util.Set.of();
         /** The caught shots, the first one leads. */
@@ -125,13 +124,13 @@ public final class NewOrderRuntime {
         if (!OrderRules.open(r, themis, mastery)) return no(p, SkillMsg.t("neworder.locked", "You cannot speak this rule yet."));
         Owner o = OWNERS.computeIfAbsent(p.getUUID(), k -> new Owner());
         if (o.of(r) != null) return false;
-        if (r == Rule.REBEL && !OrderConfig.rebel()) return no(p, SkillMsg.t("neworder.rebel_off", "Rebel is switched off on this server."));
-        long quiet = i.getOrCreateTag().getLong(QUIET);
-        if (now < quiet && quiet - now <= OrderRules.REBEL_QUIET_TICKS) return no(p, SkillMsg.t("neworder.quiet", "New Order is quiet for %s s.", seconds(quiet - now)));
         if (com.newuniverse.nusmp.entity.zogratis.SpellSeal.vetoesSkill(i, p)) return no(p, SkillMsg.t("neworder.silenced", "You cannot say the name."));
         if (now < o.wait[r.ordinal()]) return no(p, SkillMsg.t("neworder.wait", "%s cannot be spoken again for %s s.", r.title, seconds(o.wait[r.ordinal()] - now)));
         int slot = OrderRules.slot(r, o.taken(), o.rest, now, OrderRules.smallSlots(themis, mastery));
-        if (slot == -1) return no(p, SkillMsg.t("neworder.full", "Two rules already stand. Choose one to drop."));
+        if (slot == -1) {
+            OrderNet.toClient(p, new OrderNet.Full(r.ordinal()));               // the game asks which rule to drop
+            return no(p, SkillMsg.t("neworder.full", "Two rules already stand. Choose one to drop."));
+        }
         if (slot == -2) {
             long soonest = Long.MAX_VALUE;
             for (int k = 0; k < o.slots.length; k++) if (o.slots[k] == null && o.rest[k] > now) soonest = Math.min(soonest, o.rest[k]);
@@ -143,6 +142,7 @@ public final class NewOrderRuntime {
         s.themis = themis;
         s.mastery = mastery;
         s.shape = NewOrderSkill.shape(i, r);
+        s.fxKey = OrderRules.shaped(s.fxKey, s.shape);
         s.at = p.position();
         s.look = p.getViewVector(1.0F);
         Component refused = NewOrderEffects.aim(p, s);
@@ -152,7 +152,7 @@ public final class NewOrderRuntime {
         if (!NUSkill.pay(i, p, mode, DMUtil.cost(OrderRules.flat(r)))) return false;
 
         boolean vague = s.target != null && s.target.getType().is(NO_SINGLE_NAME);
-        s.end = now + OrderRules.ticks(r, mastery, vague);
+        s.end = now + (r == Rule.CATCH && s.shots.isEmpty() ? OrderRules.CATCH_WAIT_TICKS : OrderRules.ticks(r, themis, mastery, vague));
         o.dimension = p.level().dimension();
         o.mastery = mastery;
         o.slots[slot] = s;
@@ -162,41 +162,91 @@ public final class NewOrderRuntime {
         NewOrderEffects.start(p, s);
         say(p, s, vague);
         tell(p, o);
-        if (r == Rule.VOLLEY || r == Rule.SHOVE) finish(p, o, s);            // done in one stroke: only the seal and the rule rest now
+        if (r == Rule.SHOVE) finish(p, o, s);            // done in one stroke: only the seal and the rule rest now
         return true;
     }
 
     private static void body(ServerPlayer p, Standing s) {
-        s.amount = (s.themis && s.is(BodyShape.STRONG) ? OrderRules.THEMIS_STRONG : OrderRules.body(BodyShape.values()[s.shape], s.mastery)) * OrderConfig.bodyPower();
-        if (s.is(BodyShape.STRONG)) buff(p, Attributes.ATTACK_DAMAGE, STRONG, s.amount);
+        s.amount = OrderRules.body(BodyShape.values()[s.shape], s.themis, s.mastery) * OrderConfig.bodyPower();
+        double gear = OrderConfig.bodyGear() ? OrderConfig.bodyPower() : 0;
+        if (s.is(BodyShape.STRONG)) { buff(p, Attributes.ATTACK_DAMAGE, STRONG, s.amount); add(p, Attributes.ATTACK_DAMAGE, OrderRules.sword(s.themis, s.mastery) * gear); }
+        if (s.is(BodyShape.TOUGH)) {
+            add(p, Attributes.ARMOR, OrderRules.armour(s.themis, s.mastery) * gear);
+            add(p, Attributes.ARMOR_TOUGHNESS, OrderRules.toughness(s.themis, s.mastery) * gear);
+            add(p, Attributes.KNOCKBACK_RESISTANCE, OrderRules.steady(s.themis, s.mastery) * gear);
+        }
         if (s.is(BodyShape.SWIFT)) buff(p, Attributes.MOVEMENT_SPEED, SWIFT, s.amount);
     }
 
-    static void buff(LivingEntity e, Holder<Attribute> attribute, ResourceLocation id, double amount) {
+    static void buff(LivingEntity e, Holder<Attribute> attribute, ResourceLocation id, double amount) { buff(e, attribute, id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL); }
+
+    /** The plain points a Body adds, like a sword or a suit of armour would. */
+    private static void add(ServerPlayer p, Holder<Attribute> attribute, double points) { buff(p, attribute, GEAR, points, AttributeModifier.Operation.ADD_VALUE); }
+
+    static void buff(LivingEntity e, Holder<Attribute> attribute, ResourceLocation id, double amount, AttributeModifier.Operation how) {
         var a = e.getAttribute(attribute);
         if (a == null) return;
         a.removeModifier(id);
-        if (amount != 0) a.addTransientModifier(new AttributeModifier(id, amount, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+        if (amount != 0) a.addTransientModifier(new AttributeModifier(id, amount, how));
     }
 
-    /** The rule is spoken: everybody within 24 blocks reads it over the hotbar, and the effect starts. */
+    /** The rule is spoken: everybody within 24 blocks reads it (over the hotbar and in the chat), its owner reads what it gives, and the effect starts. */
     private static void say(ServerPlayer p, Standing s, boolean vague) {
         Component name = s.target != null ? s.target.getDisplayName() : switch (s.rule) {
-            case BODY, HAZARD, WEAPON, REBEL, SANCTUARY, REFUSE -> p.getDisplayName();
+            case BODY, HAZARD, WEAPON, SANCTUARY, REFUSE -> p.getDisplayName();
             case SLICK -> SkillMsg.t("neworder.name.ground", "Ground");
             case WORLD, GRAVITY -> SkillMsg.t("neworder.name.world", "World");
             case VOLLEY, CATCH -> SkillMsg.t("neworder.name.shot", "Shot");
             default -> SkillMsg.t("neworder.name.air", "Air");
         };
-        Component spoken = s.rule == Rule.WORLD ? NewOrderSkill.shapeName(s.rule, s.shape) : Component.translatableWithFallback("anime_multiverse.skill.msg.neworder.spoken." + s.rule.id(), s.rule.spoken);
+        Component spoken = Component.translatableWithFallback("anime_multiverse.skill.msg.neworder.spoken." + s.rule.id() + (OrderRules.manyWords(s.rule) ? OrderRules.tail(s.rule, s.shape) : ""), OrderRules.spoken(s.rule, s.shape));
         Component line = SkillMsg.t("neworder.set", "%s. From now on: %s.", name, spoken).withStyle(ChatFormatting.GOLD);
-        for (ServerPlayer near : SkillTargets.playersAround(p, p.position(), OrderRules.HEAR_BLOCKS)) SkillUtil.actionbar(near, line);
-        if (s.rule == Rule.BIND && s.target instanceof ServerPlayer foe) SkillUtil.actionbar(foe, SkillMsg.t("neworder.bound", "If you move, you will be held.").withStyle(ChatFormatting.RED));
-        if (vague) SkillUtil.actionbar(p, SkillMsg.t("neworder.vague", "It does not know which name is its own. The rule is weak.").withStyle(ChatFormatting.GRAY));
+        Component chat = !OrderConfig.chatLine() ? null : SkillMsg.t("neworder.imposed", "%s uses %s to impose a new rule: \"%s: %s\"", p.getDisplayName(), s.skill.getSkill().getName(), name, spoken).withStyle(ChatFormatting.GOLD);
+        boolean decree = s.themis && s.rule.great;                            // the great rules of Themis are heard by the whole server; their waits (10 s and more) bound it
+        if (chat != null && decree) p.server.getPlayerList().broadcastSystemMessage(SkillMsg.t("neworder.decree_title", "GOD-GRADE NEW ORDER").withStyle(ChatFormatting.LIGHT_PURPLE, ChatFormatting.BOLD).append(SkillMsg.t(s.rule == Rule.WORLD ? "neworder.decree_world" : "neworder.decree",
+                s.rule == Rule.WORLD ? " %s rewrites the law of this world: \"%s: %s!\"" : " %s commands, and reality obeys: \"%s: %s!\"", p.getDisplayName(), name, spoken).withStyle(st -> st.withColor(ChatFormatting.GOLD).withBold(false))), false);
+        for (ServerPlayer near : SkillTargets.playersAround(p, p.position(), OrderRules.HEAR_BLOCKS)) {
+            if (near != p) SkillUtil.actionbar(near, line);
+            if (chat != null && !decree) near.sendSystemMessage(chat);
+        }
+        boolean chained = s.rule == Rule.BIND && OrderConfig.bindChains();
+        if (s.rule == Rule.BIND && s.target instanceof ServerPlayer foe)
+            SkillUtil.actionbar(foe, (chained ? SkillMsg.t("neworder.chained", "Chains hold you to the ground.") : SkillMsg.t("neworder.bound", "If you move, you will be held.")).withStyle(ChatFormatting.RED));
+        Component rule = OrderRules.shapes(s.rule).length == 0 ? SkillMsg.mode("neworder." + s.rule.id(), s.rule.title) : NewOrderSkill.shapeName(s.rule, s.shape), gives = OrderText.gives(s.rule, s.shape, s.themis, s.mastery);
+        var mine = s.timed() ? SkillMsg.t("neworder.gives_for", "%s (%s s): %s", rule, seconds(s.end - s.start), gives) : SkillMsg.t("neworder.gives", "%s: %s", rule, gives);
+        if (vague) mine.append(" ").append(SkillMsg.t("neworder.vague", "It does not know which name is its own. The rule is weak."));
+        SkillUtil.actionbar(p, mine.withStyle(ChatFormatting.GOLD));
         SkillFx.sound(p.serverLevel(), p.position(), SoundEvents.ENCHANTMENT_TABLE_USE, 0.9F, 0.6F);
-        Entity follow = s.target != null ? s.target : s.rule == Rule.CATCH ? s.shots.get(0) : s.field() || s.rule == Rule.SHOVE || s.rule == Rule.VOLLEY ? null : p;
+        look(p, s, chained || s.rule == Rule.CATCH && s.shots.isEmpty() ? OrderRules.FX_HOLD : OrderRules.FX_START);
+    }
+
+    /** The look of a standing rule. What stays is sent again every five seconds, so those who come near later see it too. */
+    private static void look(ServerPlayer p, Standing s, int phase) {
+        Entity follow = s.target != null ? s.target : s.rule == Rule.CATCH && !s.shots.isEmpty() ? s.shots.get(0) : s.field() || s.rule == Rule.SHOVE || s.rule == Rule.VOLLEY ? null : p;
         Vec3 at = follow == null ? s.at : follow.position();
-        fx(p, follow, at, at.add(s.look), s.rule, OrderRules.FX_START, s.timed() ? (int) (s.end - s.start) : 60, s.radius > 0 ? s.radius : 1.1, s.fxKey);
+        fx(p, follow, at, s.rule == Rule.BIND && phase == OrderRules.FX_HOLD ? at.add(0, s.target.getBbHeight(), 0) : at.add(s.look), s.rule, phase, lasts(p, s), s.radius > 0 ? s.radius : 1.1, s.fxKey);
+    }
+
+    private static int lasts(ServerPlayer p, Standing s) {
+        int left = s.timed() ? (int) (s.end - p.level().getGameTime()) : Integer.MAX_VALUE;
+        return OrderConfig.wornRunes() && OrderRules.stays(s.rule) ? Math.min(left, OrderRules.WORN_TICKS + 20) : s.timed() ? left : 60;
+    }
+
+    /** Drops the rule and says when its seal is ready again. */
+    static void dropSaid(ServerPlayer p, Rule r) {
+        Owner o = OWNERS.get(p.getUUID());
+        if (drop(p, r)) SkillUtil.actionbar(p, SkillMsg.t("neworder.dropped_ready", "%s no longer stands. Its seal is ready again in %s s.", r.title, OrderRules.slotRestTicks(o.mastery) / 20).withStyle(ChatFormatting.GRAY));
+    }
+
+    /** Catch found its shot: the waiting look ends, the ball closes round the shot and the seal counts the hold. */
+    static void caught(ServerPlayer p, Standing s) {
+        long now = p.level().getGameTime();
+        s.end = now + OrderRules.ticks(s.rule, s.themis, s.mastery, false);
+        fx(p, null, s.at, s.at, s.rule, OrderRules.FX_END, 1, 0.1, s.fxKey);
+        s.fxKey = p.getRandom().nextLong();
+        Entity shot = s.shots.get(0);
+        fx(p, shot, shot.position(), shot.position(), s.rule, OrderRules.FX_START, (int) (s.end - now), s.radius, s.fxKey);
+        tell(p, OWNERS.get(p.getUUID()));
     }
 
     // ------------------------------------------------------------------ ending
@@ -217,8 +267,12 @@ public final class NewOrderRuntime {
         if (s.rule == Rule.WORLD) WORLDS.values().remove(s);              // by the rule, not the player: a respawn makes a new player object
         NewOrderEffects.stop(p, s);
         tell(p, o);
-        if (s.rule == Rule.BODY) { buff(p, Attributes.ATTACK_DAMAGE, STRONG, 0); buff(p, Attributes.MOVEMENT_SPEED, SWIFT, 0); }
-        if (s.rule != Rule.SHOVE && s.rule != Rule.VOLLEY && (!s.timed() || now < s.end)) fx(p, null, s.at, s.at, s.rule, OrderRules.FX_END, 1, 0.1, s.fxKey);
+        if (s.rule == Rule.BODY) {
+            buff(p, Attributes.ATTACK_DAMAGE, STRONG, 0);
+            buff(p, Attributes.MOVEMENT_SPEED, SWIFT, 0);
+            for (var a : java.util.List.of(Attributes.ATTACK_DAMAGE, Attributes.ARMOR, Attributes.ARMOR_TOUGHNESS, Attributes.KNOCKBACK_RESISTANCE)) add(p, a, 0);
+        }
+        if (s.rule != Rule.SHOVE && (!s.timed() || now < s.end)) fx(p, null, s.at, s.at, s.rule, OrderRules.FX_END, 1, 0.1, s.fxKey);
     }
 
     /** Ends one standing rule from inside its own effect (a bound foe was held, a wall broke, a thief was thrown back). */
@@ -244,9 +298,15 @@ public final class NewOrderRuntime {
         OrderNet.Seal[] out = new OrderNet.Seal[OrderNet.Seals.COUNT];
         for (int i = 0; i < out.length; i++) {
             Standing s = o.slots[i];
-            out[i] = s == null ? new OrderNet.Seal(-1, 0, 0, (int) Math.max(0, o.rest[i] - now)) : new OrderNet.Seal(s.rule.ordinal(), s.timed() ? (int) Math.max(0, s.end - now) : 0, (int) (s.end - s.start), 0);
+            out[i] = s == null ? new OrderNet.Seal(-1, 0, 0, 0, (int) Math.max(0, o.rest[i] - now)) : new OrderNet.Seal(s.rule.ordinal(), s.shape, s.timed() ? (int) Math.max(0, s.end - now) : 0, (int) (s.end - s.start), 0);
         }
         OrderNet.toClient(p, new OrderNet.Seals(out));
+    }
+
+    /** Themis, else New Order, of this player; null when they have neither. */
+    static ManasSkillInstance order(ServerPlayer p) {
+        var all = SkillAPI.getSkillsFrom(p);
+        return all.getSkill(NUSkills.THEMIS.getId()).or(() -> all.getSkill(NUSkills.NEW_ORDER.getId())).orElse(null);
     }
 
     /** The wheel asks: put this rule on the owner's skill keys, or drop it. */
@@ -254,11 +314,11 @@ public final class NewOrderRuntime {
         long now = p.level().getGameTime(), last = p.getPersistentData().getLong(PICKED);
         if (!p.isAlive() || now - last >= 0 && now - last < 4 || mode < 0 || mode >= Rule.values().length || !OrderConfig.enabled(p.level())) return;
         p.getPersistentData().putLong(PICKED, now);
-        var all = SkillAPI.getSkillsFrom(p);
-        ManasSkillInstance i = all.getSkill(NUSkills.THEMIS.getId()).or(() -> all.getSkill(NUSkills.NEW_ORDER.getId())).orElse(null);
+        ManasSkillInstance i = order(p);
         if (i == null || !(i.getSkill() instanceof NewOrderSkill skill)) return;
         Rule r = OrderRules.rule(mode);
-        if (drop) { if (drop(p, r)) SkillUtil.actionbar(p, SkillMsg.t("neworder.dropped", "%s no longer stands.", r.title).withStyle(ChatFormatting.GRAY)); return; }
+        if (drop) { dropSaid(p, r); return; }
+        if (OrderRules.passive(r)) { skill.onPressed(i, p, 0, mode); return; }           // says that it is always active
         if (!OrderRules.open(r, skill.themis(), NUSkill.masteryFrac(i))) { no(p, SkillMsg.t("neworder.locked", "You cannot speak this rule yet.")); return; }
         var ability = TensuraStorages.getAbilityFrom(p);
         if (ability == null) return;
@@ -291,6 +351,7 @@ public final class NewOrderRuntime {
             if (s == null) continue;
             if (s.timed() && now >= s.end || !NewOrderEffects.tick(p, s, now)) { finish(p, o, s); continue; }
             if ((now - s.start) % 20 == 0 && now > s.start) NewOrderEffects.second(p, s, now);
+            if (OrderRules.stays(s.rule) && now > s.start && (now - s.start) % OrderRules.WORN_TICKS == 0 && OrderConfig.wornRunes()) look(p, s, OrderRules.FX_STAY);
         }
         if ((now + p.getId()) % 20 == 0) upkeep(p, o);
     }

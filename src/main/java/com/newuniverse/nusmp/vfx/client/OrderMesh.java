@@ -24,18 +24,22 @@ public final class OrderMesh {
     private final long[] order = new long[MAX_QUADS];
     private final Vector3f p0 = new Vector3f(), p1 = new Vector3f(), p2 = new Vector3f(), p3 = new Vector3f();
     private int count;
-    private float fade = 1f;
+    private final float[] ahead = new float[MAX_QUADS];
+    private float fade = 1f, before = 1f;
 
-    public OrderMesh begin(float fade) { count = 0; this.fade = Mth.clamp(fade, 0f, 1f); return this; }
+    public OrderMesh begin(float fade) { count = 0; before = 1f; this.fade = Mth.clamp(fade, 0f, 1f); return this; }
 
     public int quads() { return count; }
+
+    /** What follows is drawn as if it stood this much nearer (0.8) than it does: a ripple on its water, the writing on its dome. 1 = where it is. */
+    public void before(float share) { before = share; }
 
     /** Draws far to near. A shape too many is left out at the add, never half drawn over the limit. */
     public void draw(VfxVertexBuffer buf) {
         for (int i = 0; i < count; i++) {
             int k = i * 12;
             float x = pos[k] + pos[k + 6], y = pos[k + 1] + pos[k + 7], z = pos[k + 2] + pos[k + 8];
-            order[i] = ((long) Float.floatToIntBits(x * x + y * y + z * z) << 32) | i;
+            order[i] = ((long) Float.floatToIntBits((x * x + y * y + z * z) * ahead[i]) << 32) | i;
         }
         Arrays.sort(order, 0, count);
         for (int n = count - 1; n >= 0; n--) {
@@ -55,6 +59,7 @@ public final class OrderMesh {
         pos[k] = a.x; pos[k + 1] = a.y; pos[k + 2] = a.z; pos[k + 3] = b.x; pos[k + 4] = b.y; pos[k + 5] = b.z;
         pos[k + 6] = c.x; pos[k + 7] = c.y; pos[k + 8] = c.z; pos[k + 9] = d.x; pos[k + 10] = d.y; pos[k + 11] = d.z;
         uv[t] = u0; uv[t + 1] = row / (float) ROWS + ROW_INSET; uv[t + 2] = u1; uv[t + 3] = (row + 1) / (float) ROWS - ROW_INSET;
+        ahead[count] = before * before;
         near[count] = c0; far[count] = c1;
         count++;
     }
@@ -106,6 +111,7 @@ public final class OrderMesh {
         if (r <= 0.01f) return;
         Vector3f n = new Vector3f(axis).normalize(), x = side(n), y = new Vector3f(n).cross(x);
         float wraps = Math.max(1, Math.round(Mth.TWO_PI * r / (half * 2f * 16f)));
+        boolean within = new Vector3f(n).mul(n.dot(c)).sub(c).lengthSquared() < r * r;      // you stand inside this ring: all of it is its bright side
         for (int i = 0; i < segs; i++) {
             float a0 = Mth.TWO_PI * i / segs + turn, a1 = Mth.TWO_PI * (i + 1) / segs + turn;
             float c0 = Mth.cos(a0), s0 = Mth.sin(a0), c1 = Mth.cos(a1), s1 = Mth.sin(a1);
@@ -114,7 +120,7 @@ public final class OrderMesh {
             boolean inside = m0.dot(o0) > 0f;
             float u0 = wraps * i / segs, u1 = wraps * (i + 1) / segs;
             if (inside) { u0 = -u0; u1 = -u1; }                           // so the words are not mirrored on the far side
-            int col = tint(argb | 0xFFFFFF, (inside ? 0.5f : 0.8f) + 0.3f * lit(o0.x, o0.y, o0.z), inside ? 0.75f : 1f);
+            int col = tint(argb | 0xFFFFFF, (inside ? within ? 0.95f : 0.5f : 0.8f) + 0.3f * lit(o0.x, o0.y, o0.z), inside && !within ? 0.75f : 1f);
             add(lift(m0, n, -half), lift(m1, n, -half), lift(m1, n, half), lift(m0, n, half), row, u0, u1, col, col);
         }
     }
@@ -160,6 +166,40 @@ public final class OrderMesh {
             int col = tint(argb, 0.45f + 0.5f * lit(nx, 0, nz), 1f);
             solid(new Vector3f(p.x, c.y - half, p.z), new Vector3f(q.x, c.y - half, q.z), new Vector3f(q.x, c.y + half, q.z), new Vector3f(p.x, c.y + half, p.z), col, col);
         }
+    }
+
+    /** A great dome of glass panels that is seen from the inside too, every second panel brighter; {@code whole} = the lower half as well. Strong at the ground, thin overhead, a band of light runs up it ({@code sweep} 0..1). */
+    public void dome(Vector3f c, float r, int argb, float strength, float sweep, int rings, int segs, boolean whole) {
+        if (r <= 0.01f) return;
+        float from = whole ? -1.2f : 0f, step = (1.4f - from) / rings;
+        for (int i = 0; i < rings; i++) {
+            float e0 = from + step * i, e1 = e0 + step, y0 = c.y + Mth.sin(e0) * r, y1 = c.y + Mth.sin(e1) * r, r0 = Mth.cos(e0) * r, r1 = Mth.cos(e1) * r, u = (i + 0.5f) / rings;
+            float light = strength * (1f - 0.6f * u) + 0.22f * Math.max(0f, 1f - Math.abs(u - sweep) * rings * 0.8f);
+            for (int s = 0; s < segs; s++) {
+                float a0 = Mth.TWO_PI * s / segs, a1 = Mth.TWO_PI * (s + 1) / segs, ca = Mth.cos(a0), sa = Mth.sin(a0), cb = Mth.cos(a1), sb = Mth.sin(a1);
+                int col = tint(((s + i) & 1) == 0 ? VfxVertexBuffer.whiten(argb, 0.25f) : argb, 1f, light * (((s + i) & 1) == 0 ? 1.25f : 0.75f));
+                solid(new Vector3f(c.x + ca * r0, y0, c.z + sa * r0), new Vector3f(c.x + cb * r0, y0, c.z + sb * r0), new Vector3f(c.x + cb * r1, y1, c.z + sb * r1), new Vector3f(c.x + ca * r1, y1, c.z + sa * r1), col, col);
+            }
+        }
+    }
+
+    /** A puddle: a thick sheet with an uneven edge that moves like water. */
+    public void puddle(Vector3f c, float r, float half, float phase, int argb, int segs) {
+        if (r <= 0.01f) return;
+        int n = segs & ~1, face = tint(argb, 0.95f, 1f);
+        for (int i = 0; i < n; i++) {
+            Vector3f p = shore(c, r, phase, i, n), q = shore(c, r, phase, i + 1, n);
+            if ((i & 1) == 0) solid(new Vector3f(c.x, c.y + half, c.z), p, q, shore(c, r, phase, i + 2, n), face, face);
+            float am = Mth.TWO_PI * (i + 0.5f) / n, nx = Mth.cos(am), nz = Mth.sin(am);
+            if (nx * (c.x + nx * r) + nz * (c.z + nz * r) >= 0f) continue;
+            int col = tint(argb, 0.55f + 0.45f * lit(nx, 0, nz), 1.3f);
+            solid(new Vector3f(p.x, c.y - half, p.z), new Vector3f(q.x, c.y - half, q.z), q, p, col, col);
+        }
+    }
+
+    private static Vector3f shore(Vector3f c, float r, float phase, int i, int n) {
+        float a = Mth.TWO_PI * (i % n) / n, d = r * (0.86f + 0.09f * Mth.sin(3f * a + 1.3f) + 0.05f * Mth.sin(5f * a - phase) + 0.03f * Mth.sin(2f * a + phase * 1.7f));
+        return new Vector3f(c.x + Mth.cos(a) * d, c.y + 0.05f, c.z + Mth.sin(a) * d);
     }
 
     /** A box: centre, three directions (their length = half the size along them). */

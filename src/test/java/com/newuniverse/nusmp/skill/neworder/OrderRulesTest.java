@@ -32,14 +32,18 @@ class OrderRulesTest {
     @Test
     void onlyThemisSpeaksTheFourLaws() {
         for (Rule r : Rule.values()) {
-            assertEquals(!r.themis, OrderRules.open(r, false, 1.0), r + " with a mastered New Order");
-            if (!r.themis) assertTrue(OrderRules.open(r, true, 0.0), r + " must stay open after the evolution");
+            assertEquals(!r.themis && !OrderRules.passive(r), OrderRules.open(r, false, 1.0), r + " with a mastered New Order");
+            if (!r.themis && !OrderRules.passive(r)) assertTrue(OrderRules.open(r, true, 0.0), r + " must stay open after the evolution");
         }
     }
 
     @Test
     void themisIsNeverWeaker() {
-        for (Rule r : Rule.values()) assertTrue(OrderRules.raw(r, true) >= OrderRules.raw(r, false), r.toString());
+        for (Rule r : Rule.values()) {
+            assertTrue(OrderRules.raw(r, true) >= OrderRules.raw(r, false), r.toString());
+            if (!r.themis) assertTrue(OrderRules.ticks(r, true, 0, false) >= OrderRules.ticks(r, false, 1, false), r + " stands shorter after the evolution");
+        }
+        assertTrue(OrderRules.vacuumRadius(true, 0) > OrderRules.vacuumRadius(false, 1));
         assertTrue(OrderRules.THEMIS_STRONG >= OrderRules.body(BodyShape.STRONG, 1.0));
     }
 
@@ -70,11 +74,55 @@ class OrderRulesTest {
 
     @Test
     void theSeedCarriesRulePhaseAndKey() {
-        for (Rule r : Rule.values()) for (int phase = 0; phase < 4; phase++) for (long key : new long[]{0, 1, -1, Long.MIN_VALUE, 987654321L}) {
+        for (Rule r : Rule.values()) for (int phase = 0; phase <= OrderRules.FX_STAY; phase++) for (long key : new long[]{0, 1, -1, Long.MIN_VALUE, 987654321L}) {
             long seed = OrderRules.fxSeed(key, r, phase);
             assertSame(r, OrderRules.fxRule(seed));
             assertEquals(phase, OrderRules.fxPhase(seed));
+            for (int shape = 0; shape < 4; shape++) assertEquals(shape, OrderRules.fxShape(OrderRules.fxSeed(OrderRules.shaped(key, shape), r, phase)));
             assertEquals(OrderRules.fxKey(OrderRules.fxSeed(key, r, OrderRules.FX_START)), OrderRules.fxKey(OrderRules.fxSeed(key, r, OrderRules.FX_END)), "the end must find its start");
         }
+    }
+
+    @Test
+    void theRulesGrowWithMastery() {
+        assertEquals(15 * 20, OrderRules.ticks(Rule.VACUUM, false, 0, false));
+        assertEquals(45 * 20, OrderRules.ticks(Rule.VACUUM, false, 1, false));
+        assertEquals(60 * 20, OrderRules.ticks(Rule.VACUUM, true, 0, false));
+        assertEquals(120 * 20, OrderRules.ticks(Rule.WORLD, true, 1, false));
+        assertEquals(OrderRules.ticks(Rule.BIND, false, 0, false), OrderRules.ticks(Rule.BIND, true, 1, false), "a hold never grows");
+        assertEquals(0, OrderRules.ticks(Rule.BODY, true, 1, false), "a Body stands until it is dropped");
+        assertEquals(48, OrderRules.worldRadius(40, 1), 1e-9, "never wider than one scan for foes");
+        for (double m = 0; m < 1; m += 0.25) {
+            assertTrue(OrderRules.vacuumRadius(false, m + 0.25) > OrderRules.vacuumRadius(false, m));
+            assertTrue(OrderRules.sword(false, m + 0.25) > OrderRules.sword(false, m) && OrderRules.armour(false, m + 0.25) > OrderRules.armour(false, m) && OrderRules.toughness(false, m + 0.25) > OrderRules.toughness(false, m));
+            assertTrue(OrderRules.healthCut(false, m + 0.25, false) >= OrderRules.healthCut(false, m, false));
+        }
+        assertFalse(OrderRules.flies(false, 0.99));
+        assertTrue(OrderRules.flies(false, 1) && OrderRules.flies(true, 0));
+    }
+
+    @Test
+    void everyRuleSaysWhatItGives() {
+        java.util.Set<Integer> rows = new java.util.HashSet<>();
+        for (Rule r : Rule.values()) {
+            int n = OrderRules.shapes(r).length;
+            assertTrue(n <= 4, "the effect packet has two bits for the shape");
+            for (int k = 0; k < Math.max(1, n); k++) {
+                Object[] numbers = OrderRules.numbers(r, k, false, 0.5, 1, true);
+                String text = OrderRules.gives(r, k);
+                assertEquals(text.replace("%%", "").split("%s", -1).length - 1, numbers.length, r + " " + k + ": " + text);
+                assertFalse(String.format(text, numbers).isBlank());
+                assertFalse(OrderRules.spoken(r, k).isBlank());
+                assertTrue(OrderRules.row(r, k) < 31, "the last row is plain white");
+                if (OrderRules.manyWords(r)) assertTrue(rows.add(OrderRules.row(r, k)), r + " " + k + " shares its writing");
+            }
+        }
+    }
+
+    @Test
+    void onlyAFittingSealMakesRoom() {
+        assertTrue(OrderRules.frees(Rule.GIANT, 0));
+        assertFalse(OrderRules.frees(Rule.GIANT, 2), "a great rule cannot use a small seal");
+        assertTrue(OrderRules.frees(Rule.SHOVE, 2));
     }
 }

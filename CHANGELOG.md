@@ -1,5 +1,16 @@
 # Changelog
 
+## 7.24.0: New Order and Themis, first rework from the owner's playtest
+
+- **NEW:** Vacuum has four airs (Airless, Poison, No Healing, Stolen Healing). Footing: walk, run and jump on air, real flight at full mastery and in Themis. Strong and Tough give real melee damage, armor and toughness that grow with mastery. A question on the screen asks which rule to drop when a third one is spoken. The Rule Wheel shows what a rule gives, how long it lasts and how to set it. Rules are spoken in chat; the great rules of Themis are heard by the whole server. `/neworder giveback`.
+- **REPLACED:** Bind holds at once with chains (`bindChains` off = the old waiting hold). Rebel is a true passive: no seal, nobody can steal or copy New Order, a thief loses every skill until it is given back (it was one blocked theft, then 5 minutes of silence). The Giant's fist strikes with your own full blow. Heal Cut also cuts full health. Vacuum no longer hurts you or your friends. World of Order hurts, slows, silences or weakens who breaks it. The looks of Slick (wet ground, no star), World of Order (glass dome, law bands, pillars, ban sign), Vacuum, Gravity, Sanctuary, Heal Cut and the four Bodies. Runes stay on the body (`wornRunes`).
+- **LONGER:** Vacuum 15 to 45 s (was 6 to 8; Themis 60), World of Order 45 to 120 s (was 20 to 30), Slick, Volley, Heal Cut up to 30 s (Themis 40 s), Wall up to 30 s (Themis 40 s), Gravity up to 20 s; the Giant stands until it is dropped. Vacuum 8 to 16 blocks (Themis 24); World of Order 24 to 48.
+- **FIXED:** Footing could get a player kicked for flying on a dedicated server. Volley and Catch only worked on shots already in the air when the rule was spoken: they now wait for the next ones.
+- **KEPT:** every rule, id, seal, price and setting; the drawings of the 18 approved writings are unchanged.
+- **COST:** at most 24 foes per search and one search a second per field, 40 fields per server, 8 blows per Giant swing, at most 400 quads per effect and 12 full effects a frame; standing looks are sent again every 5 s to players near.
+- **ADMIN / TESTS:** `/neworder rebel <owner> <thief>`; settings `bodyGear`, `bindChains`, `chatLine`, `wornRunes`; self-test `neworder.effects`; 4 new unit tests.
+- **NOT DONE / caveats:** not played in a game; the looks were checked in an offline preview. No new advancements (no new skill). Not built yet: the list in `docs/owner/new_order_rework_plan.md`.
+
 ## 7.23.0: Avatar workshop screen and the avatar fine-tuning pass (Avatars lane, PR #13)
 
 - **NEW:** an avatar workshop screen (live preview; race, name, hair, eyes, height, build, skills, the resulting ability list; also edits existing avatars); answers shown on the screens, the medium item shown, ladder hover text, Cloud item icons.
