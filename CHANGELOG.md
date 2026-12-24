@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.36.0: The Juggernaut hunts whoever stays too long
+
+- **NEW, the Overstay Boss:** stay too long on one floor of the Mega-Dungeon (1 to 100) and the Dungeon notices you. Warnings at 10 and 13 minutes, the Juggernaut at 15 (14 on floors 51 to 100). Resting in a safe room stops the clock for up to 2 minutes; taking the stairs starts it over.
+- **NEW, the Juggernaut** (DanMachi): a bone and claw hunter, a little faster than a sprinting player, eight moves that each show a warning and have an answer. At half health it hides in a shell and comes back faster. Health 3 times the floor's Guardian, hits 1.3 times as hard (floor 10: about 5,000 and 38). It leaves safe rooms alone and never heals.
+- **Three ways out:** take the stairs, last 6 minutes, or kill it. Killing it gives a Juggernaut Heart (nothing dropped it before), and it never comes to that floor again.
+- **NEW, 2 advancements** in the dungeon tab: "Run, Adventurer" and "Wound of the Dungeon".
+- **NEW, avatar looks** (from the Avatars chat): six outfits (cleric, monk, bard, necromancer, warlock, artificer), each with its own headgear; every headgear goes with every outfit and cloth and trim can be recoloured. **FIXED** with it: avatar parts and class armours that leaned the wrong way.
+- **KEPT:** everything else in the dungeon; the stairs still open by themselves after 10 minutes. Off switches: game rule `nusmpOverstayMinutes` 0, or the setting `overstayBoss`.
+- **COST:** one look per second at each floor with players on it, one Juggernaut per floor and six on the whole server; no chunk loading, no blocks changed (`docs/labyrinth/overstay.md`).
+- **ADMIN / TESTS:** `/multiverse mega overstay status | set <minutes> | summon | clear`; self-tests `mega.overstay_boss`, `mega.overstay_timer`; `OverstayTimerTest`.
+- **NOT DONE / caveats:** not played in a real game yet. The model and its movements were made by a script, not in Blockbench. The mod has no player titles, so the title is the name of the advancement. Floors above 100 have no hunter yet.
+
 ## 7.35.4: Every move of a skill can be used
 
 - **FIXED, skills stuck on their first move:** the 27 skills of Allen's party, Creator of Avatars, God of Avatars, Silver-Tongue (and Mephisto) and Client Under Contract could only use their first move; switching moves always went back to it. All their moves can be reached now. The cause was one missing answer in the class all our skills share, so new skills cannot fall into it again.

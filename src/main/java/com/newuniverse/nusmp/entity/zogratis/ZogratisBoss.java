@@ -411,6 +411,9 @@ public abstract class ZogratisBoss extends Monster implements com.newuniverse.nu
     /** A subclass that cannot take a target right now (a boss rising out of its well) says no. */
     protected boolean mayPickTarget() { return true; }
 
+    /** 7.36.0: a hunter without an arena (the Juggernaut): no healing, no leash, no "Return.", no reset; whoever sent it decides when it goes. */
+    protected boolean roams() { return false; }
+
     /** Keeps the distance the ready moves want: closes in, backs off, or circles the target. Does nothing while it casts. */
     private static final class Positioning extends Goal {
         private final ZogratisBoss boss;
@@ -644,6 +647,7 @@ public abstract class ZogratisBoss extends Monster implements com.newuniverse.nu
 
     /** Once a second: regeneration, the fighters, the leash, the abandon rule. */
     private void upkeep(ServerLevel sl, long t) {
+        if (roams()) return;
         if (getHealth() < getMaxHealth()) heal((float) (getMaxHealth() * tuning.regenFractionPerSecond()));
         if (tensuraKit != null && !tensuraKit.isEmpty() && t % 200 == 0) TensuraCaster.ensureMana(this, 2_000_000);
         Vec3 c = arenaCenter();

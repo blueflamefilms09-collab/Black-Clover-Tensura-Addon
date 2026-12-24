@@ -416,6 +416,11 @@ add(du + "mega_stairs_earned_10", du + "mega_stairs_earned", "Ten Honest Floors"
     "minecraft:ominous_trial_key", ev("mega.stairs_earned", 10), frame="goal", xp=100)
 add(du + "mega_elite", du + "mega", "Bigger Than the Rest", "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
     "minecraft:golden_sword", ev("mega.elite"), xp=30)
+# 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
+add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
+    "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)
+add(du + "mega_overstay_slain", du + "mega_overstay_escape", "Wound of the Dungeon", "\"A wall bleeds. The Dungeon learned to fear you today.\" - Ryu Lion. Kill the Juggernaut that hunts your floor.",
+    "anime_multiverse:juggernaut_heart", ev("mega.overstay_slain"), frame="challenge", xp=300, chat=True)
 
 # ============================================================================================================== spirits
 spi = "spirits/"
