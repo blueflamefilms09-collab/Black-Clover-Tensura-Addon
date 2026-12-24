@@ -32,6 +32,7 @@ import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+import net.neoforged.neoforge.event.entity.living.LivingEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 import java.io.Reader;
@@ -50,6 +51,7 @@ public final class BlackCatClient {
     private BlackCatClient() {}
 
     private static final Map<UUID, Integer> STEPS = new HashMap<>();
+    private static float pounce;
     private static final Map<Integer, Parts> CACHE = new HashMap<>();
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "textures/entity/black_cat_parts.png");
 
@@ -57,8 +59,19 @@ public final class BlackCatClient {
 
     @SubscribeEvent
     static void setup(FMLClientSetupEvent e) {
-        BlackCatLook.clientSink = (id, step) -> { if (step == 0) STEPS.remove(id); else STEPS.put(id, step); };
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> STEPS.clear());
+        BlackCatLook.clientSink = m -> {
+            if (m.step() == 0) STEPS.remove(m.player()); else STEPS.put(m.player(), m.step());
+            var me = Minecraft.getInstance().player;
+            if (me != null && me.getUUID().equals(m.player())) pounce = m.pounce();
+        };
+        // Pounce: the player's own movement is the client's. 2.2 turns "0.3 further" into the take-off speed that gives it (air drag eats most of a plain boost).
+        NeoForge.EVENT_BUS.addListener((LivingEvent.LivingJumpEvent jump) -> {
+            if (pounce <= 0 || jump.getEntity() != Minecraft.getInstance().player || !jump.getEntity().isSprinting()) return;
+            var v = jump.getEntity().getDeltaMovement();
+            double k = 1 + pounce * 2.2;
+            jump.getEntity().setDeltaMovement(v.x * k, v.y, v.z * k);
+        });
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); pounce = 0; });
     }
 
     @SubscribeEvent

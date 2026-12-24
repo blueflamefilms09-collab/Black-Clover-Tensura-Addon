@@ -22,6 +22,14 @@ public final class BlackCatRules {
         return fast ? Math.max(1, (configured + 9) / 10) : configured;
     }
 
+    /** Extra damage of the race's black lightning for a hit: {@code roll} is 0..n-1, only a 0 sparks. */
+    static double lightning(int step, int roll, double weak, double strong) {
+        return step < 1 || roll != 0 ? 0 : step == 1 ? weak : strong;
+    }
+
+    /** True when a once-per-{@code wait} trait may fire again; {@code last} 0 = never used. */
+    static boolean ready(long now, long last, long wait) { return last == 0 || now - last >= wait || now < last; }
+
     /** The curse deed: a wicked foe counts only if it is big enough and no second player ever hurt it. */
     public static boolean soloWickedKill(boolean wicked, double maxHealth, double minHealth, boolean otherPlayerHurtIt) {
         return wicked && maxHealth >= minHealth && !otherPlayerHurtIt;

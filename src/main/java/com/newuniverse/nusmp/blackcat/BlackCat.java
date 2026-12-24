@@ -42,6 +42,7 @@ public final class BlackCat {
         BlackCatRaces.RACES.register(modBus);
         NeoForge.EVENT_BUS.addListener(BlackCatDeeds::onDamaged);
         NeoForge.EVENT_BUS.addListener(BlackCatDeeds::onDeath);
+        BlackCatTraits.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(BlackCat::onCommands);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> syncMenu());
         BlackCatSelfTests.register();
@@ -92,6 +93,10 @@ public final class BlackCat {
                 .then(Commands.literal("deed").then(Commands.argument("player", EntityArgument.player())
                         .then(Commands.argument("deed", StringArgumentType.word()).suggests((c, b) -> SharedSuggestionProvider.suggest(List.of("wicked", "kills", "edge"), b))
                                 .then(Commands.argument("n", IntegerArgumentType.integer(-1000, 1000)).executes(BlackCat::deed)))))
+                .then(Commands.literal("ready").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
+                    BlackCatTraits.ready(EntityArgument.getPlayer(c, "player"));
+                    return say(c, "Hunter's Nose and Death's Edge are ready again");
+                })))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }
 

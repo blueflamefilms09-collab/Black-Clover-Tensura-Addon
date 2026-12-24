@@ -31,6 +31,34 @@ public class BlackCatConfig extends ManasConfig {
     @Comment("Step 3: edge-of-death survivals while a Black Tiger. 0 = not asked. Also needs Tensura's Awakening.")
     public int celestialNearDeath = 5;
 
+    @Comment("false = the line has no traits at all (no night eyes, lightning, immunity...).")
+    public boolean traits = true;
+    @Comment("Step 1+: share of fall damage taken away (0.5 = half).")
+    public double fallReduction = 0.5;
+    @Comment("Step 1+: night vision while it is dark around the player.")
+    public boolean nightEyes = true;
+    @Comment("Step 1+: Hunter's Nose range in blocks (sneak 2 s; hostile mobs glow for you only). 0 = off.")
+    public double noseRange = 12;
+    public int noseGlowSeconds = 5;
+    public int noseWaitSeconds = 20;
+    @Comment("Step 1+: aura regeneration bonus (0.1 = +10%).")
+    public double kiBody = 0.1;
+    @Comment("Step 1: one melee hit in this many adds the weak black lightning. 0 = off.")
+    public int sparkOneIn = 8;
+    public double sparkDamage = 2;
+    @Comment("Step 2+: the stronger black lightning, replaces the weak one. 0 = off.")
+    public int boltOneIn = 5;
+    public double boltDamage = 4;
+    @Comment("Step 2: share of lightning damage taken away. Step 3 takes none when lightningImmune.")
+    public double stormHide = 0.5;
+    public boolean lightningImmune = true;
+    @Comment("Step 2+: extra sprint-jump distance (0.3 = about 30% further). 0 = off.")
+    public double pounceDistance = 0.3;
+    @Comment("Step 2+: extra damage of the first hit after landing from a sprint-jump.")
+    public double pounceDamage = 0.2;
+    @Comment("Step 3: a killing blow leaves 1 HP, once per this many seconds. 0 = off.")
+    public int deathsEdgeWaitSeconds = 600;
+
     public BlackCat BlackCat = new BlackCat();
     public BlackTiger BlackTiger = new BlackTiger();
     public CelestialTiger CelestialTiger = new CelestialTiger();

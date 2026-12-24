@@ -12,7 +12,7 @@ Black Cat in Tensura's starting race menu; Beastfolk -> Black Cat evolution (mix
 
 **Cost:** nothing per tick; per damage/death event a type check, and a tag write only when a deed counts. No packets of its own.
 
-**Not done:** traits, black lightning, sword bond, advancements. Not seen in a game.
+**Not done:** black lightning, sword bond, advancements. Not seen in a game.
 
 ## Slice 2: ears and tail (look approved by the owner)
 
@@ -21,3 +21,10 @@ Black Cat in Tensura's starting race menu; Beastfolk -> Black Cat evolution (mix
 **Models:** written by `tools/fran_race/gen_cat_parts.py` (script fallback: no Blender or Blockbench in the session, no .bbmodel).
 **Admin:** `/blackcat race` shows each step's look within a second. **Cost:** at most 26 cubes (~160 quads) per Black Cat in view, none past 64 blocks; one race check per player per second;
 a small packet only when the step changes or a player comes into view. **Not seen in a game.**
+
+## Slice 3: traits (numbers approved by the owner)
+
+**NEW:** `blackcat/BlackCatTraits`: fall damage halved, quiet steps (no sculk), night vision in the dark, Hunter's Nose (glow for that player only), aura regen +10%, black lightning on melee hits
+(1 in 8 for +2 at step 1; 1 in 5 for +4 from step 2), Storm Hide, Pounce, lightning immunity and Death's Edge at step 3. **REPLACED:** nothing. All numbers in `nusmp/black_cat_race` (`traits=false` turns all off).
+**Admin:** `/blackcat ready <player>` clears the two waits. **Cost:** per Black Cat one check every 2 s; Hunter's Nose at most 16 mobs, one packet each, at most once per 20 s; lightning a few vanilla particles per proc.
+**Own reading:** lightning and pounce bonus work on plain melee attacks only; pounce distance is set by a take-off boost worked out from vanilla drag, **not measured in a game**.
