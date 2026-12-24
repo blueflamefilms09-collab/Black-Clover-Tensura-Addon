@@ -537,7 +537,8 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         boolean classicVassal = com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicVassalForms();      // 4.48.0: vassalForms.classic: the axe / book / carriage forms of before the v2 remodel
         boolean classicStyle = com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicStyleWave2();      // vassalForms.classicStyleWave2: the 14 weapons restyled in style wave 2 draw the meshes of before (weapon_meshes/classic_style)
         boolean classicStyle3 = com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicStyleWave3();      // vassalForms.classicStyleWave3: the weapons restyled in style wave 3 (spears, katanas, carriages, mirror, phoenix sword) draw the meshes of before (weapon_meshes/classic_style3)
-        if (classicStyle3 != classicStyle3Seen || classicStyle != classicStyleSeen || classic != classicSeen || greedClassic != greedClassicSeen || solid != solidSeen || hold != holdSeen || lordClassic != lordClassicSeen || classicVassal != classicVassalSeen) {           // 3.79.0: the setting was switched: read the meshes again (as a resource reload does)
+        boolean classicKatanas = com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas();      // vassalForms.classicKatanas: the katanas before the tools/weaponkit remake
+        if (classicKatanas != classicKatanasSeen || classicStyle3 != classicStyle3Seen || classicStyle != classicStyleSeen || classic != classicSeen || greedClassic != greedClassicSeen || solid != solidSeen || hold != holdSeen || lordClassic != lordClassicSeen || classicVassal != classicVassalSeen) {           // 3.79.0: the setting was switched: read the meshes again (as a resource reload does)
             classicSeen = classic;
             greedClassicSeen = greedClassic;
             lordClassicSeen = lordClassic;
@@ -546,6 +547,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             classicVassalSeen = classicVassal;
             classicStyleSeen = classicStyle;
             classicStyle3Seen = classicStyle3;
+            classicKatanasSeen = classicKatanas;
             MESHES.clear();
             WeaponGrip.clear();
             ItemStateVariants.clearCache();
@@ -559,6 +561,10 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         if (mesh == null && classicVassal && isRemodelledVassalForm(id)) {          // 4.48.0: the v2 remodel's old copies (tools/weaponmotion README, docs/vassal_forms_v2.md); a missing copy falls back to the new mesh
             String skin = "textures/entity/weapon/classic_vassal/" + id;
             mesh = read(id, "weapon_meshes/classic_vassal/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
+        }
+        if (mesh == null && classicKatanas) {                                    // an id without a copy falls through to its mesh
+            String skin = "textures/entity/weapon/classic_katana/" + id;
+            mesh = read(id, "weapon_meshes/classic_katana/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
         }
         if (mesh == null && classicStyle && isStyleWave2(id)) {                  // style wave 2: the old copies; a missing copy falls back to the new mesh
             String skin = "textures/entity/weapon/classic_style/" + id;
@@ -607,7 +613,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
     /** 4.65.0: the bows whose previous (shared-stave) look is archived in weapon_meshes/shared_stave and shown when visual.heroSolidParts is off. */
     private static final java.util.Set<String> SHARED_STAVE_BOWS = java.util.Set.of("legendary_bow_curse");
 
-    private static boolean classicSeen, greedClassicSeen, lordClassicSeen, solidSeen = true, holdSeen = true, classicVassalSeen, classicStyleSeen, classicStyle3Seen;
+    private static boolean classicSeen, greedClassicSeen, lordClassicSeen, solidSeen = true, holdSeen = true, classicVassalSeen, classicStyleSeen, classicStyle3Seen, classicKatanasSeen;
 
     /** Style wave 2: the ids whose look was rebuilt (docs/heroweapon/style/wave2.md); their old meshes and skins are in the classic_style folders. */
     private static final java.util.Set<String> STYLE_WAVE2 = java.util.Set.of("vassal_hammer", "vassal_claw", "vassal_axe", "vassal_whip", "vassal_staff", "vassal_gauntlet", "vassal_projectile", "vassal_book",

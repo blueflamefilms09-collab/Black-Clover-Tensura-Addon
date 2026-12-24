@@ -22,8 +22,8 @@ class HeroKatanasTest {
     private static final Path MESHES = RES.resolve("weapon_meshes");
     private static final Path SKINS = RES.resolve("textures/entity/weapon");
     private static final String HELL = "hellblaze_the_demon_sin__katana";
-    private static final List<String> FORMS = List.of("vassal_katana__white_tiger_katana", "vassal_katana__soul_eater_katana", "vassal_katana__siderite_katana",
-            "vassal_katana__sakura_stone_katana", "legendary_sword__wind_king_katana");
+    // soul eater, sakura stone and wind king were remade again with tools/weaponkit (their hero look is in classic_katana; ThinKatanas-style keeps are checked below)
+    private static final List<String> FORMS = List.of("vassal_katana__white_tiger_katana", "vassal_katana__siderite_katana");
     /** The lore each one carries as a real part of the mesh (the painted inlay is in the skin, so it is not a part). */
     private static final java.util.Map<String, List<String>> LORE = java.util.Map.of(
             "vassal_katana__white_tiger_katana", List.of("menuki", "tassel", "kashira_gem"),
@@ -186,6 +186,21 @@ class HeroKatanasTest {
             else if (l.startsWith("q ") || l.startsWith("qn ")) break;
         }
         return new String[]{place, glow, orient, grip};
+    }
+
+    @Test
+    void theWeaponkitRemakesKeepTheOldLookAndTheSameSpot() throws IOException {
+        List<Path> kept = new ArrayList<>();
+        try (var files = Files.list(MESHES.resolve("classic_katana"))) {
+            files.forEach(kept::add);
+        }
+        assertEquals(15, kept.size());
+        for (Path old : kept) {
+            String name = old.getFileName().toString();
+            assertTrue(Files.isRegularFile(SKINS.resolve("classic_katana/" + name.replace(".txt", ".png"))), name);
+            assertEquals(header(old)[0], header(MESHES.resolve(name))[0], name + ": the place line moved");
+            assertTrue(!Files.readString(old).equals(Files.readString(MESHES.resolve(name))), name);
+        }
     }
 
     @Test

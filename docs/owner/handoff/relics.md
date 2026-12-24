@@ -9,3 +9,12 @@
 - 2026-12-24: dagger approved. Staff: original head kept (sideways crescent, round moon, ring) on the new pole. Bow string side fixed (checked in the offline render, not in game). Bow A/B still open. Bows need pull1-3 meshes at port time.
 - 2026-12-24: owner picked bow B. Draw stages pull1-3 built (preview). Better Combat files for the 7 melee samples already exist (ids unchanged). The mod has NO Epic Fight data; owner wants Epic Fight compatible: add data/anime_multiverse/capabilities/weapons/*.json at port time, after checking Epic Fight's format.
 - 2026-12-24: owner corrected Epic Fight -> Better Combat (no Epic Fight work). 17 katana previews in docs/owner/art/relics_katanas (tools/weaponkit/katanas.py), waiting for owner's yes. Better Combat files already exist for all. Not redrawn: white tiger, siderite, void origin (own remakes), shishou_form + vassal_katana (Shinso question open).
+
+## Changelog text: katanas (2026-12-24, owner: "Put the katanas in")
+- REPLACED: models and skins of 15 katanas (Demon Slasher, Bloodbound, Miasma, Hakurou practice, Bokken, Carnage, Crimson Shogun, Shadowsteel, Corpse Eater, Ilmare, Dragon Tooth, Wavebreaker, Soul Eater, Sakura Stone, Wind King).
+- KEPT: old meshes and skins in `classic_katana`, client setting `vassalForms.classicKatanas`. Ids, icons, Better Combat, engravings, balance unchanged.
+- CHANGED: orientation rule, a katana now bends toward its spine. It only flags; vassal, kusanagi, hellblaze katanas still bend the old way.
+- HELD: Kusanagi and Hellblaze (the game draws weapon_meshes/up, ask owner). Shishou and vassal katana (Shinso question).
+- TESTS changed: ThinKatanas body-quad floor 500 -> 200; HeroKatanas no longer holds the three remade forms to the old design.
+- COST: none new server side; same draw path, 260-680 quads per katana. No admin command (looks only).
+- CAVEATS: not seen in a game; no [clientshot] scene yet.

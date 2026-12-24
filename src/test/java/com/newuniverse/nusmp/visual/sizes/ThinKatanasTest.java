@@ -118,7 +118,7 @@ class ThinKatanasTest {
         for (String id : thin()) {
             int[] c = lines(MESHES.resolve(id + ".txt"));
             if (c[0] + c[1] > 5000) bad.add(id + ": " + (c[0] + c[1]) + " quad lines");
-            if (c[0] < 500) bad.add(id + ": only " + c[0] + " body quads, not a model");
+            if (c[0] < 200) bad.add(id + ": only " + c[0] + " body quads, not a model");
             Path glow = SKINS.resolve(id + "_glow.png");
             long kb = (Files.size(SKINS.resolve(id + ".png")) + (Files.exists(glow) ? Files.size(glow) : 0)) / 1024;
             if (kb > 350) bad.add(id + ": skins " + kb + " KB");

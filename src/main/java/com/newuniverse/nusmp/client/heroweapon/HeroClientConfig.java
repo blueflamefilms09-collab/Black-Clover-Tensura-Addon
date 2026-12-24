@@ -28,6 +28,7 @@ public final class HeroClientConfig {
     public static final ModConfigSpec.BooleanValue CLASSIC_STYLE_WAVE2;
     public static final ModConfigSpec.BooleanValue CLASSIC_STYLE_WAVE3;
     /** 5.0.0: true (the default) does not draw the Vassal Carriage item in the hand while its carriage stands in the world (the carriage IS the weapon then); false keeps the item drawn. Looks only. */
+    public static final ModConfigSpec.BooleanValue CLASSIC_KATANAS;
     public static final ModConfigSpec.BooleanValue CARRIAGE_IN_WORLD;
     /** 5.0.0: true (the default) stacks the weapon, race and system panels in one column per side instead of each at its own place. false = every panel at the place it had before. Looks only. */
     public static final ModConfigSpec.BooleanValue UNIFIED_HUD;
@@ -59,6 +60,8 @@ public final class HeroClientConfig {
                 .define("classicStyleWave2", false);
         CLASSIC_STYLE_WAVE3 = b.comment("true = draw the weapons restyled in style wave 3 (Legendary spear and its curse look, Portal spear, Dragon Minute Hand; Siderite and White Tiger katana; War carriage and Queen's chariot; Yata mirror; Phoenix sword) with the models they had before. Only the look changes.")
                 .define("classicStyleWave3", false);
+        CLASSIC_KATANAS = b.comment("true = draw the 15 remade katanas (Demon Slasher, Bloodbound, Shadowsteel, ...) with the models they had before. Only the look changes.")
+                .define("classicKatanas", false);
         CARRIAGE_IN_WORLD = b.comment("true = while the Vassal Carriage stands in the world its item is not drawn in the wielder's hand (sneak + right click on the carriage picks it up). false = the item stays drawn. Only the look changes.")
                 .define("carriageInWorld", true);
         b.pop();
@@ -92,6 +95,8 @@ public final class HeroClientConfig {
     public static boolean classicStyleWave2() { return get(CLASSIC_STYLE_WAVE2); }
 
     public static boolean classicStyleWave3() { return get(CLASSIC_STYLE_WAVE3); }
+
+    public static boolean classicKatanas() { return get(CLASSIC_KATANAS); }
 
     public static boolean hud() { return get(HUD); }
 

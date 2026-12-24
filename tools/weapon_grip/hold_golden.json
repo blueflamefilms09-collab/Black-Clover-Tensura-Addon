@@ -1051,16 +1051,16 @@
  },
  "legendary_sword__wind_king_katana": {
   "tp_left": {
-   "arm": 0.262,
+   "arm": 0.264,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.017
   },
   "tp_right": {
-   "arm": 0.262,
+   "arm": 0.264,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.03
+   "float": 0.017
   }
  },
  "legendary_sword_curse": {
@@ -1527,16 +1527,16 @@
  },
  "vassal_katana__sakura_stone_katana": {
   "tp_left": {
-   "arm": 0.24,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   },
   "tp_right": {
-   "arm": 0.24,
+   "arm": 0.246,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   }
  },
  "vassal_katana__siderite_katana": {
@@ -1555,16 +1555,16 @@
  },
  "vassal_katana__soul_eater_katana": {
   "tp_left": {
-   "arm": 0.246,
+   "arm": 0.25,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   },
   "tp_right": {
-   "arm": 0.246,
+   "arm": 0.25,
    "body": 0.0,
    "extra": 0.0,
-   "float": 0.029
+   "float": 0.017
   }
  },
  "vassal_katana__white_tiger_katana": {

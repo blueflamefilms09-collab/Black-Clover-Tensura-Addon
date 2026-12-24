@@ -385,8 +385,8 @@
  },
  "bloodbound_katana": {
   "class": "katana",
-  "fraction": 0.255,
-  "source": "directive",
+  "fraction": 0.222,
+  "source": "gripxyz",
   "x": 0.01,
   "y": 0.668,
   "z": 0.102
@@ -793,8 +793,8 @@
  },
  "corpse_eater": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 14.729,
   "z": 0.101
@@ -977,8 +977,8 @@
  },
  "demon_slasher_katana": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.121,
+  "source": "gripxyz",
   "x": 0.011,
   "y": -8.399,
   "z": 0.102
@@ -1665,8 +1665,8 @@
  },
  "dragon_tooth_blade_red": {
   "class": "katana",
-  "fraction": 0.181,
-  "source": "directive",
+  "fraction": 0.222,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 20.77,
   "z": 0.101
@@ -2001,8 +2001,8 @@
  },
  "hakurou_school_practice_katana": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": 0.007,
   "y": 12.75,
   "z": 0.101
@@ -2145,8 +2145,8 @@
  },
  "ilmare_gin_the_starlight_silver": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 13.755,
   "z": 0.102
@@ -2169,16 +2169,16 @@
  },
  "katana_of_carnage": {
   "class": "katana",
-  "fraction": 0.231,
-  "source": "directive",
+  "fraction": 0.222,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 11.111,
   "z": 0.101
  },
  "katana_of_the_crimson_shogun": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 14.41,
   "z": 0.102
@@ -2809,8 +2809,8 @@
  },
  "legendary_sword__wind_king_katana": {
   "class": "longsword",
-  "fraction": 0.187,
-  "source": "directive",
+  "fraction": 0.235,
+  "source": "gripxyz",
   "x": 0.01,
   "y": 14.075,
   "z": 0.0
@@ -2993,8 +2993,8 @@
  },
  "miasma_infused_katana": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": 0.01,
   "y": -9.006,
   "z": 0.102
@@ -3417,8 +3417,8 @@
  },
  "selection_hopefuls_bokken": {
   "class": "katana",
-  "fraction": 0.126,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": -0.009,
   "y": 12.019,
   "z": -0.016
@@ -3457,8 +3457,8 @@
  },
  "shadowsteel_katana": {
   "class": "katana",
-  "fraction": 0.131,
-  "source": "directive",
+  "fraction": 0.12,
+  "source": "gripxyz",
   "x": 0.005,
   "y": 11.236,
   "z": 0.101
@@ -6073,8 +6073,8 @@
  },
  "vassal_katana__sakura_stone_katana": {
   "class": "katana",
-  "fraction": 0.288,
-  "source": "directive",
+  "fraction": 0.232,
+  "source": "gripxyz",
   "x": 0.007,
   "y": 13.744,
   "z": 0.0
@@ -6089,8 +6089,8 @@
  },
  "vassal_katana__soul_eater_katana": {
   "class": "katana",
-  "fraction": 0.264,
-  "source": "directive",
+  "fraction": 0.235,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 13.789,
   "z": -0.005
@@ -6793,11 +6793,11 @@
  },
  "wavebreaker": {
   "class": "longsword",
-  "fraction": 0.08,
-  "source": "override",
-  "x": 0.0,
-  "y": -3.66,
-  "z": 0.0
+  "fraction": 0.222,
+  "source": "gripxyz",
+  "x": 0.003,
+  "y": 10.91,
+  "z": 0.101
  },
  "waxing_moonblade": {
   "class": "longsword",
