@@ -1,20 +1,17 @@
-"""Class outfits, group 3: cleric, monk, bard, necromancer. Own designs; each has its own outline. For the owner's yes, not in the mod yet."""
-import math, os, sys
+"""Class outfits, group 3: cleric, monk, bard, necromancer. Own designs; each has its own outline. In the mod: bake_styles.py."""
+import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from make_sorcerers import *
 GOLD = ["#8a5a12", "#d9a93c", "#ffe58a", "#fff6c8", "#ffffff"]
-def plate(a, bone, x, y, z, rows, rot=(0, 0, 0), piv=None):
-    """a flat cut-out one thick, the same drawing on both sides"""
-    w, h = len(rows[0]), len(rows); a.box(bone, [x, y, z], [w, h, 1], {"front": rows, "back": [r[::-1] for r in rows]}, 0, list(rot), piv or [x + w / 2, y, z], **J)
-
 def cleric(s):
     """ivory vestment, one long stole down the front, a soft cap and a thin sun ring behind the head"""
     torso(s, [BODY("c")] * 9 + [BODY("c")] * 3, ["mmmm|mm.cc.mm|mmmm|mmmmmmmm"] + ["mmmm|mmmmmmmm|mmmm|mmmmmmmm"] * 6 + [BODY("a"), "bbbb|bbbbbbbb|bbbb|bbbbbbbb"] + [BODY("m")] * 3, ["mmmmmmmm"] * 3 + ["mm....mm"])
     for p in ("arm_r", "arm_l"): arm(s, p, [FULL("c")] * 11 + [SK()], [FULL("m")] * 7 + [NL] * 3 + [FULL("a"), NL])
     legs(s, [FULL("c")] * 9 + [FULL("b")] * 3, [NL] * 12); a = Armour({**s.mats, "t": ramp("#2f6f9a", 1.1), "g": GOLD}, 128)
     a.box(H, [-4, 30, -4], [8, 2, 8], {f: ["m" * 8, "a" * 8] for f in ("back", "left", "right")} | {"front": ["mmmggmmm", "aaaggaaa"], "top": solid(8, 8, "m")}, .8, **J); a.box(H, [-3, 32.8, -3], [6, 1, 6], "m", .2, **J)
-    n = 15; c = 7; sun = ["".join("g" if 4.6 <= math.hypot(x - c, y - c) <= 5.9 or (6 <= math.hypot(x - c, y - c) <= 7.1 and (x == c or y == c or abs(x - c) == abs(y - c))) else "." for x in range(n)) for y in range(n)]
-    plate(a, H, -7.5, 23.6, 5.4, sun)
+    a.mats["q"] = [hexrgb(c) for c in ("#a8741e", "#c8952e", "#d9b04a", "#ffe58a", "#fff6c8")]
+    ring8 = [(-3, 5, 6, 1), (-3, -6, 6, 1), (5, -3, 1, 6), (-6, -3, 1, 6)] + [(x, y, 2, 2) for x in (-5, 3) for y in (-5, 3)] + [(-.5, 6, 1, 2), (-.5, -8, 1, 2), (6, -.5, 2, 1), (-8, -.5, 2, 1)]
+    for x, y, w, h in ring8: a.box(H, [x, 31 + y, 5.4], [w, h, 1], "q", 0, **J)            # solid, so it is there from the side too
     for z, f in ((-3.2, "front"), (2.2, "back")): a.box(B, [-5, 19.6, z], [10, 5, 1], {q: hem(10, 5, "m", "a") for q in ("front", "back")} | {"left": ["m"] * 4 + ["a"], "right": ["m"] * 4 + ["a"], "top": ["m" * 10]}, 0, **J)      # short shoulder cape, part of the body
     for x in (-5, 4): a.box(B, [x, 19.6, -2.2], [1, 5, 5], {q: hem(5, 5, "m", "a") for q in ("left", "right")} | {"top": ["m"] * 5}, 0, **J)
     a.box(B, [-2.5, 21.6, -3.8], [5, 3, 1], {"front": ["ttttt", "tt.tt", "tg.gt"], "top": ["ttttt"], "left": ["t"] * 3, "right": ["t"] * 3}, 0, **J)
@@ -51,7 +48,7 @@ def bard(s):
     for p in ("arm_r", "arm_l"): arm(s, p, [FULL("c")] * 11 + [SK()], [R4("mamm", "mamm", "mamm", "mamm")] * 4 + [FULL("a"), NL, NL, NL, NL, FULL("m"), FULL("a"), NL])
     legs(s, [R4("nnnn", "nnnn", "nnnn", "nnnn")] * 7 + [FULL("b")] * 5, [R4("mamm", "mamm", "mamm", "mamm")] * 3 + [FULL("a")] + [NL] * 2 + [FULL("b"), R4("bbbb", "bggb", "bbbb", "bbbb")] + [NL] * 4); a = Armour({**s.mats, "l": ramp("#b06a34", 1.2), "o": ramp("#4a2c1c", 1.2), "x": ramp("#f2eee2", .8)}, 128)
     T = [0, 0, -7]; Q = [0, 31, 0]                                                       # cap: a band level with the brow, the soft crown leans to one side
-    a.box(H, [-4, 30, -4], [8, 1, 8], {f: ["a" * 8] for f in ("front", "back", "left", "right")}, .8, **J)
+    a.box(H, [-4, 30, -4], [8, 2, 8], {f: ["m" * 8, "a" * 8] for f in ("front", "back", "left", "right")} | {"top": solid(8, 8, "m")}, .8, **J)
     a.box(H, [-5.4, 31.4, -5.4], [12, 2, 11], {f: ["m" * w, "m" * w] for f, w in (("front", 12), ("back", 12), ("left", 11), ("right", 11))} | {"top": solid(12, 11, "m"), "bottom": solid(12, 11, "m")}, 0, T, Q, **J); a.box(H, [-3.4, 33.2, -4], [8, 1, 8], "m", 0, T, Q, **J)
     a.box(H, [-5.2, 31, -3.4], [1, 2, 2], "g", 0, **J)
     a.box(H, [-5.4, 32, -3], [1, 3, 10], {f: r if f == "right" else [q[::-1] for q in r] for f, r in (("right", ["....xxxx..", "xxxxxxxxxx", ".xxxxxxx.x"]), ("left", ["....xxxx..", "xxxxxxxxxx", ".xxxxxxx.x"]))} | {"top": ["x"] * 10}, 0, [24, -38, 0], [-5, 32, -3], **J)

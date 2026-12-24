@@ -205,6 +205,11 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 **Admin:** `/avatarpath admin style <player> <number> hat <0-13>`, `outfit <0-18>`, `cut <0-22>`. **COST:** outfit and hat together at most 32 boxes, hair at most 68 as before; no server work per tick.
 **BUILT BY:** script, rule 15 fallback, not in Blockbench. **TESTS:** `AvatarLooksTest` (every hat has its files, own / none / named hat, hair versions). **CAVEAT:** long hair does not sway; the crystals of the sorcerer stand still.
 
+### Outfits group 3: cleric, monk, bard, necromancer (in the mod, 2026-12-24)
+**APPROVAL:** the owner saw the preview sheet and answered "Add all four" to: put these four outfits into the mod. After that the cleric's sun ring became solid blocks and the bard's cap got a taller band.
+**NEW:** outfits Cleric, Monk, Bard, Necromancer (choices 25 to 28) and their headgear Sun ring cap, Straw hat, Plumed cap, Bone crown hood (hat choices 14 to 17), all appended last, so saved avatars keep their looks. Any hat goes with any outfit. **REPLACED:** nothing. **KEPT:** everything.
+**TEST IT:** `/avatarpath admin style <player> <number> outfit 25` (to 28), `... hat 14` (to 17). **BUILT BY:** script (`make_classes3.py`), rule 15 fallback, not in Blockbench. **COST:** no server work; at most 50 boxes per avatar, like the outfits before. **NOT DONE:** warlock, artificer; no wearable armour of these four.
+
 ### Sorcerer types and the twelve class armours (in the mod, 2026-12-24)
 **APPROVAL:** the owner saw both previews and the list of buffs, and answered "Add both" to: put the six sorcerer types and the 12 armours with these buffs into the mod.
 **NEW, outfits:** Rune, Swarm, Ember, Storm, Star and Hex sorcerer (choices 19 to 24; the crystal Sorcerer stays). Their tablets, beetles, flames, bolts, moon and skulls circle the avatar once in 40 s, bob and glow.

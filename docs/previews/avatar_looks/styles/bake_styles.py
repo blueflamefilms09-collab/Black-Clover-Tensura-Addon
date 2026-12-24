@@ -3,7 +3,7 @@ AvatarLooks.paint turns them into the avatar's own skin, hair, eyes and cloth co
 import json, os, sys
 import numpy as np
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
-import make_styles as S, make_classes as C, make_classes2 as C2, make_sorcerers as C3, make_hair2 as H2, make_hair3 as H3, make_wings as W
+import make_styles as S, make_classes as C, make_classes2 as C2, make_sorcerers as C3, make_classes3 as C4, make_hair2 as H2, make_hair3 as H3, make_wings as W
 from make_styles import *
 A = os.path.join(D, "..", "..", "..", "..", "src", "main", "resources", "assets", "anime_multiverse")
 SKIN, GEO, TEX = (os.path.join(A, *p) for p in (("textures", "entity", "avatar"), ("geo", "entity"), ("textures", "entity")))
@@ -73,7 +73,7 @@ def slim(img):
                 for n, c in enumerate(keep): out.paste(img.crop((x + c, y, x + c + 1, y + h)), (X + n, Y))
     return out
 
-for n, f, cols in [o for o in S.OUTFITS if o[1]] + [("Wizard" if g[0] == "Mage" else g[0], g[1], g[2]) for g in C.GROUP1 + C2.GROUP2 + C3.TYPES]:
+for n, f, cols in [o for o in S.OUTFITS if o[1]] + [("Wizard" if g[0] == "Mage" else g[0], g[1], g[2]) for g in C.GROUP1 + C2.GROUP2 + C3.TYPES + C4.GROUP3]:
     s = base(cols, HUMAN, "#6a4630", "folgen", ("#1f4f8a", "#5b9ad9")); s.mats.update(s=key(SKINM), m=key(MAIN), a=key(TRIM), w=ramp("#e2ddcf", .8))
     a = f(s); s.img.paste((0, 0, 0, 0), (0, 0, 64, 16)); stem = fname(n)
     s.img.save(os.path.join(SKIN, f"wear_{stem}.png")); slim(s.img).save(os.path.join(SKIN, f"wear_{stem}_slim.png"))
