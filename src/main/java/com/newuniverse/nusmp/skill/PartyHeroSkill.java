@@ -45,6 +45,8 @@ public class PartyHeroSkill extends NUSkill {
 
     @Override public UltimateClass ultimateClass() { return def.cls() == null ? null : UltimateClass.valueOf(def.cls()); }
     @Override public int getModes(ManasSkillInstance instance) { return ms().length; }
+    /** Without this ManasCore leaves the wheel on the first move, so a player only ever saw one. */
+    @Override public int nextMode(LivingEntity entity, ManasSkillInstance instance, int mode, boolean reverse) { return Math.floorMod(mode + (reverse ? -1 : 1), getModes(instance)); }
     @Override public String getModeId(ManasSkillInstance instance, int mode) { return "party." + def.id() + "." + move(mode).id(); }
     @Override public Component getModeName(ManasSkillInstance instance, int mode) { return SkillMsg.mode("party." + def.id() + "." + move(mode).id(), move(mode).name()); }
 
