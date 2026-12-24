@@ -23,14 +23,15 @@ For the new chat **"Relics Redesigns and Upgrades"** (the owner asked for it on 
 ## New looks made so far (offline renders, nothing is in the mod)
 | Picture | What | Owner |
 |---|---|---|
-| 03, 04 | White Tiger, Siderite, Void Origin katanas | wants the sparks kept; no final yes yet |
+| 03, 04 | White Tiger, Siderite, Void Origin katanas | wants the sparks kept; White Tiger: "Keep the new look" |
 | 05 | Veilbow | placement must be fixed; no word on the look yet |
 | 06 | Brokenbond | not shown yet |
 | 07 | Wavecaller Staff | "Beautiful. Genuinely beautiful." Hand placement goes back to the original's |
 | 08 | Moonblades (draft) | likes them; hilt side being fixed |
 | 09 | Emberwake Staff (draft) | likes the blazing orb; runes and a small Minecraft fire being added |
 
-**Check with the owner:** the three remade katanas left out parts of the old ones: White Tiger's tiger head, claws and tail; Siderite's floating rocks and loose cord; Void Origin's white pommel. The owner did not ask for that, so ask, or put them back.
+**White Tiger: decided.** The owner was asked whether the tiger head, claws and tail should come back and said "Keep the new look".
+**Still to check with the owner:** Siderite's new look leaves out the floating rocks and loose cord, and Void Origin's leaves out the white pommel. The owner was told, but only answered for White Tiger.
 
 Models, textures, build scripts, sizes and port steps: `docs/owner/art/follower_rework/weapons/katanas/DESIGN.md` and `.../veilbow_brokenbond/DESIGN.md`. All of the owner's weapon notes: `.../weapons/OWNER_NOTES.md`.
 

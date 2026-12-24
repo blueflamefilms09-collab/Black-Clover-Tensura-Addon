@@ -9,3 +9,4 @@
 - Remade katanas (White Tiger, Siderite, Void Origin): KEEP the floating sparks. The owner wants them. Do not remove them.
 - Nothing is removed automatically: only what the owner names. "Fewer particles" does not mean none. If a remake leaves out a part of the old weapon, say so and ask.
 - Katanas and relics move to the chat "Relics Redesigns and Upgrades" (docs/owner/handoff/relics_redesigns/README.md).
+- White Tiger katana: "Keep the new look" (no tiger head, claws or tail).
