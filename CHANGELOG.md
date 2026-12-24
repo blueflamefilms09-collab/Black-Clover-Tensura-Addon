@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.31.0: Shinso's throw comes back like Loyalty, New Order's Giant is a copy of you
+
+- **NEW (Shinso lane, `5688ea57`):** right click in the base form throws Shishou about 24 blocks along the look. He hits up to 8 enemies on the way out and up to 8 on the way back, with the wielder's attack damage, and returns to the slot he left. The numbers on the Shinso HUD are labelled under their bars.
+- **NEW (MHA lane, `feba66cb`):** the Giant rule shows a see-through copy of its owner, three times as tall, with their skin, pose and held item; its arm falls on the struck spot.
+- **REPLACED:** (with `loyaltyThrow=true`) the hunting companion that a throw sent out, and Telekinesis on the Tensura wheel; (with `giantCopy=true`) the blue air figure and its block fist.
+- **KEPT:** the companion throw: server `loyaltyThrow=false`; the air figure: client `newOrder.giantCopy=false`. All ids, New Order's numbers and server code are unchanged.
+- **COST:** throw: only while he flies, one ray and one box search (at most 3 blocks long) a tick, one sword per world, at most 8 blows each way. Giant: one player model and one item per standing Giant, at most 16 falling arms, drawn within 64 blocks; nothing on the server.
+- **ADMIN / TESTS:** no new commands; `/skilltest` for New Order; self-test `relic.shishou_throw` (hits at 6 and 12 blocks and is back in his slot); `NewOrderLayerTest`.
+- **NOT DONE / caveats:** neither was seen in a game. Borrowed skills and the sword's automatic casts need the companion, so they do not fire while `loyaltyThrow` is on. The throw never hits players, tamed animals or villagers. The Giant copy wears no armour, its item is solid, and it is not drawn while its owner is out of view.
+
 ## 7.30.0: New Lucius and Sinbad, New Order's flag swords, Goku's hair fixed
 
 - **NEW:** Lucius Zogratis (first form) and Sinbad (while he wears no Djinn) rebuilt in the style of Miren: painted skin plus 3D hair, turban, fur collar, cloak, robes, jewellery and grimoire (`gd_lucius_zogratis`, `gd_gs_sinbad_base`). Lucius's clones follow him. He still glows white-blue while Julius holds the body.
