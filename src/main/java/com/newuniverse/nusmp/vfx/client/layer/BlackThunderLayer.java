@@ -79,7 +79,7 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         }
         if (own) {                                                            // so you see that you are awakened: thin arcs climb at both edges of the view
             for (int w = -1; w <= 1; w += 2)
-                bolt(on(feet, dir, new float[]{w * 0.95f, 0.75f, 0.95f}, 1f), on(feet, dir, new float[]{w * (1.05f + 0.1f * off(beat, w, 9)), 1.5f, 1.15f}, 1f), 0.03f * p * k, 0.5f, 2, beat + 20 + w, 0.8f);
+                bolt(on(feet, dir, new float[]{w * 1.2f, 0.6f, 0.95f}, 1f), on(feet, dir, new float[]{w * (1.35f + 0.1f * off(beat, w, 9)), 1.2f, 1.05f}, 1f), 0.013f * p * k, 0.5f, 2, beat + 20 + w, 0.35f);
             return;
         }
         for (int w = -1; w <= 1; w += 2) {
