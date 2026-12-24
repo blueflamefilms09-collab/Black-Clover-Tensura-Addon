@@ -916,7 +916,11 @@ public final class ClientShot {
             if (!hold) skill.onRelease(i, sp, 0, 0, 1);
             sp.setShiftKeyDown(false);
             i.markDirty();
-            say("ofa: whip " + (hold ? "hold" : "pull"));
+            var seen = new StringBuilder();
+            for (var z : sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(48)))
+                seen.append(String.format(" [dz %.1f %.1f %.1f hp %.0f]", z.getX() - sp.getX(), z.getY() - sp.getY(), z.getZ() - sp.getZ(), z.getHealth()));
+            say("ofa: whip " + (hold ? "hold" : "pull") + " yaw " + (int) sp.getYRot() + " pitch " + (int) sp.getXRot() + " held " + sp.getPersistentData().getInt("nusmp_ofa_hold")
+                    + " grace " + sp.getPersistentData().contains(com.newuniverse.nusmp.skill.OfaWhip.GRACE) + " zombies" + seen);
         });
     }
 
