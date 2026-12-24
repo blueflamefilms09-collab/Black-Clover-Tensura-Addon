@@ -406,7 +406,13 @@ public final class ClientShot {
             case 147 -> { shot(mc, "system_avatars_40_group3_hats"); style(mc, p, 180, new int[]{9, 25, 0, 0, 0}, new int[]{4, 27, 0, 0, 0}, new int[]{2, 28, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); stage = 148; wait = 20; }
             case 148 -> { shot(mc, "system_avatars_41_group3_backs"); style(mc, p, 0, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{2, 13, 0, 0, 19}, "HUMAN", "HUMAN", "ELF"); stage = 149; wait = 20; }
             case 149 -> { shot(mc, "system_avatars_42_group4"); style(mc, p, 180, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{17, 7, 0, 0, 18}, "HUMAN", "HUMAN", "HUMAN"); stage = 150; wait = 20; }
-            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
+            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 0, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, "HUMAN", "HUMAN", "HUMAN"); armour(mc, p, 0, 12, 13, 14); stage = 151; wait = 20; }
+            case 151 -> { shot(mc, "system_avatars_44_armour"); armour(mc, p, 0, 15, 16, 17); stage = 152; wait = 20; }
+            case 152 -> { shot(mc, "system_avatars_45_armour"); armour(mc, p, 180, 12, 13, 14); stage = 153; wait = 20; }
+            case 153 -> { shot(mc, "system_avatars_46_armour_backs"); armour(mc, p, 180, 15, 16, 17); stage = 154; wait = 20; }
+            case 154 -> { shot(mc, "system_avatars_47_armour_backs"); worn(mc, p, 15); mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_FRONT); stage = 155; wait = 20; }
+            case 155 -> { shot(mc, "system_avatars_48_armour_player"); worn(mc, p, 17); stage = 156; wait = 20; }
+            case 156 -> { shot(mc, "system_avatars_49_armour_player"); worn(mc, p, -1); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
             case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
@@ -749,6 +755,14 @@ public final class ClientShot {
                 body.setYBodyRot(sp.getYRot() + 180 + turn);
                 body.setYHeadRot(sp.getYRot() + 180 + turn);
             }
+        });
+    }
+
+    /** One class armour on the player (below 0: taken off again). */
+    private static void worn(Minecraft mc, Player p, int set) {
+        avatarScene(mc, p, sp -> {
+            if (set >= 0) com.newuniverse.nusmp.classarmour.ClassArmourBoot.wear(sp, com.newuniverse.nusmp.classarmour.ClassArmourRules.SETS.get(set));
+            else for (var slot : net.minecraft.world.entity.EquipmentSlot.values()) if (slot.isArmor()) sp.setItemSlot(slot, net.minecraft.world.item.ItemStack.EMPTY);
         });
     }
 
