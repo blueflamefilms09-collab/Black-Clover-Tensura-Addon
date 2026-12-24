@@ -48,6 +48,9 @@ public final class BlackCatSkills {
         return skill;
     }
 
+    /** An entry that only names traits: pressing it does nothing, so a rule for it would do nothing either. */
+    public static boolean namesTrait(String id) { return ARTS.stream().anyMatch(a -> a.trait() && a.skill().getId().getPath().equals(id)); }
+
     /** Touches the class (and so the registration). */
     public static void init() { }
 }

@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.blackcat;
 
+import com.newuniverse.nusmp.NUGameRules;
 import com.newuniverse.nusmp.boss.rules.BossIdentity;
 import com.newuniverse.nusmp.quests.NusmpEvents;
 import com.newuniverse.nusmp.skill.BlackCatArtSkill;
@@ -26,6 +27,7 @@ import net.neoforged.neoforge.event.entity.living.LivingChangeTargetEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.tick.PlayerTickEvent;
+import net.neoforged.neoforge.registries.DeferredHolder;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -44,7 +46,8 @@ public final class BlackCatArts {
     private static final int VIOLET = 0xFF9650EB, CAP = 24, SIGHT = 8;
 
     private static final class State {
-        int rank, marks, charges;
+        int marks, charges;
+        boolean storm;
         long reflexAt, prowlUntil, markedAt, chargeUntil;
         UUID marked;
         double x, z, run;
@@ -65,6 +68,12 @@ public final class BlackCatArts {
     static int rank(ServerPlayer p) {
         BlackCatConfig c = BlackCatConfig.get();
         return c.enabled && c.raceSkills ? BlackCat.rankOf(p) : 0;
+    }
+
+    /** Has the player's rank this skill, and is its own game rule (nusmpUse...) on? */
+    private static boolean has(ServerPlayer p, DeferredHolder<ManasSkill, BlackCatArtSkill> skill) {
+        int rank = rank(p);
+        return rank > 0 && BlackCatSkills.ARTS.stream().anyMatch(a -> a.skill() == skill && rank >= a.rank()) && NUGameRules.skillOn(p.level(), skill.getId());
     }
 
     /** The race skills a rank has in the skill menu. */
@@ -92,9 +101,9 @@ public final class BlackCatArts {
 
     private static void tick(PlayerTickEvent.Post e) {
         if (!(e.getEntity() instanceof ServerPlayer p)) return;
-        if (p.tickCount % 40 == 0) { int rank = rank(p); if (rank == 0) STATES.remove(p.getUUID()); else state(p).rank = rank; }
+        if (p.tickCount % 40 == 0) { if (rank(p) == 0) STATES.remove(p.getUUID()); else state(p).storm = has(p, BlackCatSkills.STORM_CHARGE); }
         State s = STATES.get(p.getUUID());
-        if (s == null || s.rank < 4) return;
+        if (s == null || !s.storm) return;
         BlackCatConfig c = BlackCatConfig.get();
         long now = p.level().getGameTime();
         double ran = Math.hypot(p.getX() - s.x, p.getZ() - s.z);
@@ -119,11 +128,12 @@ public final class BlackCatArts {
 
     /** Cat Reflex: true when the hit misses. Only blows of somebody, never the void or a command. */
     static boolean dodge(ServerPlayer p, DamageSource source, float amount) {
-        if (amount <= 0 || source.getEntity() == null || source.getEntity() == p || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || p.invulnerableTime > 10 || rank(p) < 1) return false;
+        if (amount <= 0 || source.getEntity() == null || source.getEntity() == p || source.is(DamageTypeTags.BYPASSES_INVULNERABILITY) || p.invulnerableTime > 10) return false;
         BlackCatConfig c = BlackCatConfig.get();
-        State s = state(p);
+        State s = STATES.get(p.getUUID());
+        if (s == null) return false;
         long now = p.level().getGameTime();
-        if (!BlackCatRules.ready(now, s.reflexAt, c.reflexWaitSeconds * 20L) || p.getRandom().nextDouble() >= c.reflexChance) return false;
+        if (!BlackCatRules.ready(now, s.reflexAt, c.reflexWaitSeconds * 20L) || p.getRandom().nextDouble() >= c.reflexChance || !has(p, BlackCatSkills.CAT_REFLEX)) return false;
         s.reflexAt = now;
         VfxSpawn.send(p.serverLevel(), VfxShape.CAT_REFLEX, p.position(), source.getEntity().position(), VIOLET, 14, 1.0F);
         sound(p, SoundEvents.PLAYER_ATTACK_SWEEP, 0.7F, 1.7F);
@@ -133,8 +143,7 @@ public final class BlackCatArts {
 
     /** A melee hit: Shadow Prowl's opening blow and Predator's Mark. */
     static float strike(ServerPlayer p, LivingEntity t, float amount) {
-        int rank = rank(p);
-        if (rank < 2 || t.invulnerableTime > 10) return amount;          // a hit that does nothing uses nothing up
+        if (rank(p) < 2 || t.invulnerableTime > 10) return amount;          // a hit that does nothing uses nothing up
         BlackCatConfig c = BlackCatConfig.get();
         State s = state(p);
         long now = p.level().getGameTime();
@@ -149,18 +158,18 @@ public final class BlackCatArts {
         s.marked = t.getUUID();
         s.markedAt = now;
         int stacks = Math.min(s.marks, c.markMax);
-        if (rank >= 3 && stacks > 0) {
+        if (stacks > 0 && has(p, BlackCatSkills.PREDATORS_MARK)) {
             amount *= (float) (1 + stacks * c.markPerHit);
             VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_PREDATOR_MARK, t, t.position(), VIOLET, 18, Math.min(5, stacks) + Math.min(0.95F, t.getBbHeight() / 10));   // whole part = claw marks, rest = a tenth of its height
+            if (s.marks == c.markMax) NusmpEvents.fire(p, "blackcat.mark");
         }
-        if (stacks == c.markMax && s.marks == c.markMax) NusmpEvents.fire(p, "blackcat.mark");
         return amount;
     }
 
     /** Storm Charge: the damage of the held charges, let go by the hit {@link #strike} just counted; added after everything that multiplies. */
     static float discharge(ServerPlayer p, LivingEntity t) {
         State s = STATES.get(p.getUUID());
-        if (s == null || s.charges == 0 || !t.getUUID().equals(s.marked) || s.markedAt != p.level().getGameTime() || t.invulnerableTime > 10 || rank(p) < 4) return 0;
+        if (s == null || s.charges == 0 || !t.getUUID().equals(s.marked) || s.markedAt != p.level().getGameTime() || t.invulnerableTime > 10 || !has(p, BlackCatSkills.STORM_CHARGE)) return 0;
         float damage = (float) (s.charges * BlackCatConfig.get().stormChargeDamage);
         if (s.charges >= BlackCatConfig.get().stormChargeMax) NusmpEvents.fire(p, "blackcat.charge");
         s.charges = 0;
@@ -218,7 +227,7 @@ public final class BlackCatArts {
 
     /** Sovereign's Domain, once a second from the awakening. */
     static void domain(ServerPlayer p) {
-        if (rank(p) < BlackCatRules.RANKS) return;
+        if (!has(p, BlackCatSkills.SOVEREIGNS_DOMAIN)) return;
         BlackCatConfig c = BlackCatConfig.get();
         VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_SOVEREIGN_DOMAIN, p, p.position(), VIOLET, 24, (float) (Math.min(24, c.domainRange) / 10));
         for (LivingEntity t : foes(p, c.domainRange, SIGHT)) {

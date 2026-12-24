@@ -88,6 +88,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **KEPT, settings** (`config/nusmp/black_cat_race.toml`): `raceSkills = false` = no race skills; `replaceNightmaresEars = false` = TR Nightmares' ears and tail (ours hide by themselves); every number above has its own line.
 - **Cost:** server: a few numbers per player of the line, one distance a tick from rank 4; one effect packet a second while charges are held, one or two a second in the domain, one a marked hit; a roar or prowl searches once and touches at most
   24 foes, the domain at most 8 sight checks a second. Client: at most 400 quads an effect, 8 full ones a frame, one bolt past 48 blocks.
-- **Admin:** `/blackcat race <player> 1..6` gives the skills of a rank, `/blackcat ready <player>` ends every wait and fills Storm Charge, `/skilltest` covers all nine. Self-test `blackcat.skills`. Picture run: `[clientshot] [shot-blackcat]`, with
+- **Admin:** `/blackcat race <player> 1..6` gives the skills of a rank, `/blackcat ready <player>` ends every wait and fills Storm Charge, `/skilltest` covers all nine, and each of the six has its own game rule (`nusmpUseCatReflex` and so on; off = it does nothing). Self-test `blackcat.skills`. Picture run: `[clientshot] [shot-blackcat]`, with
   TR Nightmares in the client: add `[with-nightmares]`.
 - **Made by script:** icons and effects (no Blender or Blockbench in the session).
