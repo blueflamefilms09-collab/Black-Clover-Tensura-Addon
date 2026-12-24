@@ -194,10 +194,13 @@ class HeroKatanasTest {
         try (var files = Files.list(MESHES.resolve("classic_katana"))) {
             files.forEach(kept::add);
         }
-        assertEquals(15, kept.size());
+        assertEquals(17, kept.size());
         for (Path old : kept) {
             String name = old.getFileName().toString();
             assertTrue(Files.isRegularFile(SKINS.resolve("classic_katana/" + name.replace(".txt", ".png"))), name);
+            String id = name.replace(".txt", "");
+            for (String part : List.of("saya", "hilt")) assertTrue(Files.isRegularFile(MESHES.resolve("sheath/" + id + "__" + part + ".txt")), id + " has no sheath " + part);
+            assertTrue(Files.isRegularFile(SKINS.resolve("sheath/" + id + "__saya.png")), id);
             assertEquals(header(old)[0], header(MESHES.resolve(name))[0], name + ": the place line moved");
             assertTrue(!Files.readString(old).equals(Files.readString(MESHES.resolve(name))), name);
         }

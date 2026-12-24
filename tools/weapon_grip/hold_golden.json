@@ -1527,13 +1527,13 @@
  },
  "vassal_katana__sakura_stone_katana": {
   "tp_left": {
-   "arm": 0.246,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
    "float": 0.017
   },
   "tp_right": {
-   "arm": 0.246,
+   "arm": 0.248,
    "body": 0.0,
    "extra": 0.0,
    "float": 0.017

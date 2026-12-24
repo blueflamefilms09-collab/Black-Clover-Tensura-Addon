@@ -118,7 +118,7 @@ def shape(key):
         path, wa, wb, kw = [(0, 56), (.2, 90), (1.8, 135), (4.6, 172), (7, 192)], pts((0, 3.6), (.9, 3.4), (1, 1.4)), pts((0, 3.2), (.9, 3), (1, 1)), dict(seg=30, hamon=0, edge="", aura=None)
     elif key == "selection_hopefuls_bokken":                              # thick round wood, rounded end
         wa = wb = pts((0, 4.4), (.93, 4.2), (1, 1.6))
-        kw = dict(th=3.6)
+        kw = dict(th=2.8)
     elif key == "katana_of_carnage":                                      # smooth heavy war blade
         path = [(0, 56), (.2, 95), (2.4, 145), (6, 185), (11, 208)]
         wa, wb, kw = pts((0, 4.6), (.75, 6.4), (1, 0)), pts((0, 4), (.8, 3.6), (1, .4)), dict(seg=30)
@@ -134,10 +134,10 @@ def shape(key):
     elif key == "ilmare_gin_the_starlight_silver":                        # slender, a star point
         path = [(0, 56), (.2, 100), (2, 150), (6, 204)]
         wa = pts((0, 2.8), (.2, 1.8), (.76, 1.7), (.88, 5.4), (1, 0))
-        wb, kw = pts((0, 2.4), (.2, 1.5), (.76, 1.5), (.88, 4.4), (1, 0)), dict(seg=36, edge="ab")
+        wb, kw = pts((0, 2.4), (.2, 1.5), (.76, 1.5), (.88, 4.4), (1, 0)), dict(seg=36, edge="ab", th=.7)
     elif key == "dragon_tooth_blade_red":                                 # a little heavier at the root, a fang's curve
         path = [(0, 56), (-1, 92), (1.5, 132), (10, 168), (23, 196)]
-        wa, wb, kw = pts((0, 6.8), (.35, 5.8), (.75, 3.4), (1, 0)), pts((0, 3.8), (.7, 3), (1, .2)), dict(seg=24)
+        wa, wb, kw = pts((0, 6.2), (.35, 5.4), (.75, 3.2), (1, 0)), pts((0, 3.8), (.7, 3), (1, .2)), dict(seg=24)
     elif key == "wavebreaker":                                            # gentle swells along the edge
         wa = lambda u: (4 + 2.6 * abs(math.sin(u * math.pi * 4.5)) ** .5) * min(1, (1 - u) * 7)
         kw = dict(seg=54)

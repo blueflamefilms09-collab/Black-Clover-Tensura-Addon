@@ -23,3 +23,10 @@
 - 2026-12-24 16:38: sheets docs/owner/art/relics_katanas4 (16, one visible difference each). Yami's katana and Demon Slasher: WAIT, owner will send a picture of Yami's katana. Miasma (lang 'Yami's Katana') shown unchanged.
 - 2026-12-24 16:41: owner sent a picture of Yami's katana; Demon Slasher built from it (docs/owner/art/relics_katanas5). Owner asked to change sheet-4 #3 and #5: redone (relics_katanas6). All waiting for yes.
 - 2026-12-24 16:44: owner: #11/#13/#14 (sheet 7) fine; every katana needs its own guard; particles must match each sword's element; sakura needs real blossoms. Done in docs/owner/art/relics_katanas9 (+ sheath preview in relics_katanas8: Demon Slasher sheathed on the hip when not held; not wired yet). Waiting for yes before the mod.
+
+## 2026-12-24 16:50: owner said "put them all in"
+- 17 katanas are now the weaponkit looks (own guard + element particles). NEW: every one has a hip sheath (client/KatanaSheathLayer, item/SheathSync; hotbar or main hand). REPLACED: 17 katana looks, Hellblaze's off-hand sheath. KEPT: all old looks via vassalForms.classicKatanas (no hip sheath then).
+- Cost: server 9 slots per player twice a second, one small packet on change; client 2 draws per visible player within 32 blocks, under 1500 quads.
+- Not seen in a game. No admin command needed beyond /give. Changelog line: "Katanas remade, each with its own guard and particles, and worn in a sheath on the hip."
+- Owner: the carry look should apply to ALL weapons: preview in docs/owner/art/relics_carry first.
+- Not done: void origin, vassal_katana, white tiger, siderite, shishou form have no sheath yet (their meshes were not remade here).

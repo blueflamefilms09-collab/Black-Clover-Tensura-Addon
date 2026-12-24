@@ -793,7 +793,7 @@
  },
  "corpse_eater": {
   "class": "katana",
-  "fraction": 0.12,
+  "fraction": 0.115,
   "source": "gripxyz",
   "x": 0.006,
   "y": 14.729,
@@ -977,7 +977,7 @@
  },
  "demon_slasher_katana": {
   "class": "katana",
-  "fraction": 0.121,
+  "fraction": 0.127,
   "source": "gripxyz",
   "x": 0.011,
   "y": -8.399,
@@ -1665,7 +1665,7 @@
  },
  "dragon_tooth_blade_red": {
   "class": "katana",
-  "fraction": 0.222,
+  "fraction": 0.226,
   "source": "gripxyz",
   "x": 0.006,
   "y": 20.77,
@@ -2001,7 +2001,7 @@
  },
  "hakurou_school_practice_katana": {
   "class": "katana",
-  "fraction": 0.12,
+  "fraction": 0.23,
   "source": "gripxyz",
   "x": 0.007,
   "y": 12.75,
@@ -2041,8 +2041,8 @@
  },
  "hellblaze_the_demon_sin": {
   "class": "longsword",
-  "fraction": 0.154,
-  "source": "directive",
+  "fraction": 0.222,
+  "source": "gripxyz",
   "x": 0.0,
   "y": 19.749,
   "z": 0.0
@@ -2145,7 +2145,7 @@
  },
  "ilmare_gin_the_starlight_silver": {
   "class": "katana",
-  "fraction": 0.12,
+  "fraction": 0.118,
   "source": "gripxyz",
   "x": 0.006,
   "y": 13.755,
@@ -2169,7 +2169,7 @@
  },
  "katana_of_carnage": {
   "class": "katana",
-  "fraction": 0.222,
+  "fraction": 0.215,
   "source": "gripxyz",
   "x": 0.006,
   "y": 11.111,
@@ -2177,7 +2177,7 @@
  },
  "katana_of_the_crimson_shogun": {
   "class": "katana",
-  "fraction": 0.12,
+  "fraction": 0.112,
   "source": "gripxyz",
   "x": 0.006,
   "y": 14.41,
@@ -2193,8 +2193,8 @@
  },
  "kusanagi_the_grass_cutter": {
   "class": "katana",
-  "fraction": 0.203,
-  "source": "directive",
+  "fraction": 0.209,
+  "source": "gripxyz",
   "x": 0.006,
   "y": 24.725,
   "z": 0.101
@@ -2809,7 +2809,7 @@
  },
  "legendary_sword__wind_king_katana": {
   "class": "longsword",
-  "fraction": 0.235,
+  "fraction": 0.218,
   "source": "gripxyz",
   "x": 0.01,
   "y": 14.075,
@@ -3457,7 +3457,7 @@
  },
  "shadowsteel_katana": {
   "class": "katana",
-  "fraction": 0.12,
+  "fraction": 0.118,
   "source": "gripxyz",
   "x": 0.005,
   "y": 11.236,
@@ -6073,7 +6073,7 @@
  },
  "vassal_katana__sakura_stone_katana": {
   "class": "katana",
-  "fraction": 0.232,
+  "fraction": 0.196,
   "source": "gripxyz",
   "x": 0.007,
   "y": 13.744,

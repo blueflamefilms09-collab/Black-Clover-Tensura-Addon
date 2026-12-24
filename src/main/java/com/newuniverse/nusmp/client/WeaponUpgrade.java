@@ -104,6 +104,7 @@ final class WeaponUpgrade {
         WeaponRenderer.Mesh cached = UP.get(id);                                   // asked several times per frame for every weapon drawn: a map hit, nothing else
         if (cached != null) return cached == NONE ? null : cached;
         String base = UpgradeItems.baseId(id);
+        if ((base.equals("kusanagi_the_grass_cutter") || base.equals("hellblaze_the_demon_sin")) && !com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas()) return null;   // the weaponkit katana (not cached: the setting can flip)
         if (!UpgradeItems.has(base)) {
             UP.put(id, NONE);
             return null;
