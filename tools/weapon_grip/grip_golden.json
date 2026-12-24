@@ -2009,8 +2009,8 @@
  },
  "hammer_of_thunderbolts": {
   "class": "hammer",
-  "fraction": 0.24,
-  "source": "directive",
+  "fraction": 0.227,
+  "source": "gripxyz",
   "x": 0.0,
   "y": 28.715,
   "z": 0.0
@@ -3753,8 +3753,8 @@
  },
  "starsplitter_hammer": {
   "class": "hammer",
-  "fraction": 0.246,
-  "source": "directive",
+  "fraction": 0.221,
+  "source": "gripxyz",
   "x": 0.0,
   "y": 39.677,
   "z": 0.0
@@ -5444,7 +5444,7 @@
   "fraction": 0.24,
   "source": "directive",
   "x": 0.0,
-  "y": 16.427,
+  "y": 13.285,
   "z": 0.0
  },
  "up/hammer_of_thunderbolts_lod": {
@@ -5452,7 +5452,7 @@
   "fraction": 0.24,
   "source": "directive",
   "x": 0.0,
-  "y": 34.867,
+  "y": 30.559,
   "z": 0.0
  },
  "up/hellblaze_the_demon_sin": {
@@ -6596,15 +6596,15 @@
   "fraction": 0.25,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 40.614,
+  "y": 45.135,
   "z": 0.0
  },
  "vu/starsplitter_hammer_lod": {
   "class": "hammer",
-  "fraction": 0.25,
+  "fraction": 0.264,
   "source": "gripxyz",
   "x": 0.0,
-  "y": 40.614,
+  "y": 45.135,
   "z": 0.0
  },
  "vu/sword_of_the_first_dawn": {

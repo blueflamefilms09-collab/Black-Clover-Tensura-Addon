@@ -60,7 +60,7 @@ public final class HeroClientConfig {
                 .define("classicStyleWave2", false);
         CLASSIC_STYLE_WAVE3 = b.comment("true = draw the weapons restyled in style wave 3 (Legendary spear and its curse look, Portal spear, Dragon Minute Hand; Siderite and White Tiger katana; War carriage and Queen's chariot; Yata mirror; Phoenix sword) with the models they had before. Only the look changes.")
                 .define("classicStyleWave3", false);
-        CLASSIC_KATANAS = b.comment("true = draw the 17 remade katanas (Demon Slasher, Bloodbound, Kusanagi, Hellblaze, ...) and the remade daggers and hammers with the models they had before, without the hip sheath. Only the look changes.")
+        CLASSIC_KATANAS = b.comment("true = draw the 17 remade katanas (Demon Slasher, Bloodbound, Kusanagi, Hellblaze, ...) and the remade daggers and hammers with the plain models they had before, without the hip sheath. Only the look changes.")
                 .define("classicKatanas", false);
         CARRIAGE_IN_WORLD = b.comment("true = while the Vassal Carriage stands in the world its item is not drawn in the wielder's hand (sneak + right click on the carriage picks it up). false = the item stays drawn. Only the look changes.")
                 .define("carriageInWorld", true);

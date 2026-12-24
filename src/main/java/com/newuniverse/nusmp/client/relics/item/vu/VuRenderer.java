@@ -90,6 +90,7 @@ public final class VuRenderer {
 
     // ================================================================ loading
     static Entry entry(String meshId) {
+        if (meshId.startsWith("starsplitter_hammer") && com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas()) return null;   // the old-look switch (not cached: it can flip)
         Entry e = CACHE.get(meshId);
         if (e != null) return e == MISSING ? null : e;
         e = load(meshId);

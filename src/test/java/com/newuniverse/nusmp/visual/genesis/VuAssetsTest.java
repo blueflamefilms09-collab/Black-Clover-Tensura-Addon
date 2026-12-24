@@ -79,7 +79,8 @@ class VuAssetsTest {
             for (String m : VuCatalog.meshes(id)) {
                 VuMesh full = mesh("weapon_meshes_vu", m), lod = mesh("weapon_meshes_vu", m + "_lod");
                 int body = full.quads(VuMesh.BODY), welded = full.weldedVertices(VuMesh.BODY);
-                if (body < 2500) bad.add(m + ": only " + body + " body quads (floor 2500)");
+                int floor = m.equals("starsplitter_hammer") ? 1300 : 2500;            // the owner approved its blocky remake (tools/weaponkit/motion.py)
+                if (body < floor) bad.add(m + ": only " + body + " body quads (floor " + floor + ")");
                 if (welded > VuRules.MAX_VERTICES_GENESIS) bad.add(m + ": " + welded + " welded vertices (cap " + VuRules.MAX_VERTICES_GENESIS + ")");
                 int lq = lod.quads(VuMesh.BODY);
                 if (lq == 0 || lq > VuRules.LOD_RATIO_MAX * body) bad.add(m + ": LOD has " + lq + " of " + body + " body quads (cap 15%)");
