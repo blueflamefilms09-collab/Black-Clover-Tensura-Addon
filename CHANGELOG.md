@@ -1,5 +1,21 @@
 # Changelog
 
+## 7.22.0: New Order and Themis (imported from the owner's pack, off by default)
+
+- **NEW:** the Unique skill **New Order** (touch a thing, name it, give it a rule: 14 rules, 2 great slots) and the Ultimate **Themis, Lord of Divine Law** (4 more rules, 2 great slots, up to 2 small slots; the second small slot opens at 50 % mastery), with animated icons, one 3D effect layer, a rule wheel screen, advancements `learn_new_order` / `learn_themis`, docs `docs/new_order.md`, tools `tools/neworder/`, self-test prefix `neworder`.
+- **Switch:** server file `nusmp-neworder-server.toml`, `newOrder = false` by default: the skills are registered but do nothing until turned on (plus game rule `nusmpNewOrder`). Admin test: `/skilltest grant <player> new_order` or `themis`.
+- **REPLACED:** nothing. **KEPT:** everything; the new `VfxShape.NEW_ORDER` is appended last (the Ki test was updated for it).
+- **COST:** limits are set in code (see `docs/new_order.md`); not measured on a server.
+- **NOT DONE / caveats:** the author's build was compiled on a PC but never run in a game or server, and I (MAIN) have only had CI compile it. Not played. The skill is off by default for that reason.
+- **Owner decision:** the pack's Themis has 2 small slots with the second only at 50 % mastery; you picked "2 small". Say if both should open from the start.
+
+## 7.21.0: All 15 avatar races painted (Avatars lane, to `3e62e0f4`)
+
+- **NEW:** painted giant, wight and vampire avatar bodies, so every one of the 15 avatar races now has its painted body (switch: `avatarPaintedBodies`, default on). New giants are 115 % height.
+- **REPLACED / KEPT:** nothing replaced; everything else kept.
+- **COST:** client assets and one height value per avatar; no new per-tick work.
+- **NOT DONE / caveats:** not seen in a game by MAIN (the lane's screenshots only). The lane reports about 84 self-tests printing `SMOKE FAIL` while the smoke job stays green (only `SMOKE_EXPECT` gates it): the smoke job needs fixing so it fails when self-tests fail; not started (needs the owner's yes).
+
 ## 7.20.0: Avatars bodies + Look panel, and the 48 Summoner creatures rebuilt (two lanes merged)
 
 - **NEW (Avatars lane, to `96a8ac94` + previews):** painted bodies for human, goblin, merfolk, harpy, slime and dwarf avatars (earlier in this lane: elf, orc, ogre, beastfolk, daemon, lizardman); a Look panel (hair, eyes, height); the Mind Web icon-stripe fix and the God map zoom fix. Server/client setting `avatarPaintedBodies` (default on). **Changed:** human avatars no longer use your own skin unless `avatarPaintedBodies` is false; new goblins are 85 % and dwarves 92 % height. Giant, wight and vampire bodies are previews only, not painted yet.

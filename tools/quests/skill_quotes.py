@@ -1,6 +1,8 @@
 """6.94.0: one in-character title + quote for every custom skill's "learn_" advancement (owner: like Silver Tongue's). Applied to the lang file by apply_skill_quotes.py
 (the generator spec_adv.py is not re-run: it would drop hand-made files). id -> (title, quote, speaker)."""
 Q = {
+"new_order": ("The World Listens", "Say its name, then tell it what is true.", None),
+"themis": ("Lord of Divine Law", "I do not ask this place. I tell it.", None),
 "silver_tongue": ("A Deal Has Been Made", "Welcome to my table. Every deal has a price, and I am very persuasive when it comes to deals.", None),
 "adaptability": ("It Learns", "That blow will not work twice.", "Rimuru"),
 "adolla_burst": ("Burst of the Adolla", "Anti-magic is a wall. This is the hammer.", "Asta"),

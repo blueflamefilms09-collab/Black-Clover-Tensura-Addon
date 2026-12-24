@@ -21,6 +21,8 @@
  ],
  "skip": [
   "forbidden_magic",
+  "new_order",
+  "themis",
   "anti_magic_spirit_lord",
   "spirit_lord",
   "wizard_king",

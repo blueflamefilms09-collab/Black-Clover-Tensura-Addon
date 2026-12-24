@@ -133,6 +133,7 @@ public final class GuiMoveRegistry {
         hud("shishou_hud", "Shishou HUD", How.BEGIN, new Place(3, false, false, 6, 40), 6, 156, 80, "client/shishou/ShishouClient.java", "client/shishou/ShishouHud.java", "client/shishou/system/SystemHud.java");
         hud("beastwill_hud", "Beast Will HUD", How.LAYER, new Place(0, false, true, 0, 0), 6, 176, 150, "client/beastwill/BeastWillClient.java");
         hud("devil_hud", "Devil Contract HUD", How.LAYER, new Place(1, false, true, 0, 0), 6, 164, 92, "client/devil/DevilClient.java");
+        hud("order_seals", "New Order seals", How.BEGIN, BL, 8, 208, 58, "client/neworder/OrderClient.java");
         hud("saiyan_hud", "Saiyan HUD", How.LAYER, BR, 6, 150, 64, "client/saiyan/SaiyanClient.java");
         hud("doubles_stack", "Real Double stack", How.LAYER, new Place(0, false, false, 0, 124), 6, 116, 82, "client/doublesui/DoublesClient.java", "client/doublesui/DoublesOverlay.java");
         // ---------------- panels of screens (centred by default)
@@ -160,6 +161,7 @@ public final class GuiMoveRegistry {
         fixed("client/ui/codex/WikiBookScreen.java", "the searchable wiki book: a centred reader opened by the Wiki book, not a HUD");
         fixed("client/gacha/GachaPoolScreen.java", "the list of everything the Gacha can spin: a full-screen browser opened from the Gacha screen, not a HUD");
         fixed("client/summoner/SummonerScreen.java", "the Summoner card hand: a full-screen menu opened by a command, not a HUD");
+        fixed("client/neworder/OrderWheelScreen.java", "the rule wheel of New Order: a full-screen ring opened by its key, scaled to the window, not a HUD");
         fixed("client/pact/PactScreen.java", "the Silver Tongue / Mephisto scroll: a full-screen page opened by the skill key, scaled to the window, not a HUD");
         fixed("client/pact/PactVaultScreen.java", "the vault wheel and the contract vaults: a full-screen page opened by the Storage button, scaled to the window, not a HUD");
         fixed("client/pact/PactBookScreen.java", "the contract book a partner reads and signs: a full-screen page, not a HUD");

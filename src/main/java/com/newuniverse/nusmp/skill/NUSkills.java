@@ -359,4 +359,8 @@ public final class NUSkills {
 
     // ---- God of Avatars, the evolution of Creator of Avatars. Registered last ----
     public static final DeferredHolder<ManasSkill, GodOfAvatarsSkill> GOD_OF_AVATARS = SKILLS.register("god_of_avatars", GodOfAvatarsSkill::new);
+
+    // ---- New Order (docs/new_order.md, skill/neworder). Registered last ----
+    public static final DeferredHolder<ManasSkill, NewOrderSkill> NEW_ORDER = SKILLS.register("new_order", NewOrderSkill::new);
+    public static final DeferredHolder<ManasSkill, ThemisSkill> THEMIS = SKILLS.register("themis", ThemisSkill::new);
 }
