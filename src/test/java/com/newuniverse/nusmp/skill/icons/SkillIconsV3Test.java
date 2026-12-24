@@ -47,7 +47,9 @@ class SkillIconsV3Test {
             // Creator of Avatars (docs/owner/handoff/avatars_path): the owner's pack icon, animated from textures/skill/extra
             "creator_of_avatars", "god_of_avatars",
             // New Order and Themis (docs/new_order.md): painted by tools/neworder, animated from textures/skill/anim
-            "new_order", "themis");
+            "new_order", "themis",
+            // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
+            "one_for_all");
 
     private static Map<String, String[]> manifest() throws Exception {
         Map<String, String[]> m = new LinkedHashMap<>();
