@@ -38,10 +38,10 @@ GOLDS = {"L": lit(GILT, .55), "G": GILT, "D": dim(GILT, .3), "R": RED, "r": BLOO
 def crown(im, x, y, up=0, tall=True):                   # gold band, gold points, one big red gem, a red blade at each side; (x, y) = middle of the band's lower row
     px(im, ["....LG...."] * tall + [".G..LG..D.", "rGG.LG.GDr", "RLGLHRGGDR", "LGGGRRGGDD"], x - 5, y - 3 - tall - up, GOLDS)
 def fur(im, x, y, w=8): px(im, ["FFfFFFfFFf"[:w], ".Ff.FF.Ff."[:w]], x - w // 2, y, {"F": FUR, "f": FUR2}, False)
-def king(s, x, y, crowned=True, fx=None, flow=0, **k):  # behind him: cape, then hair down to the shoulders, so the red shows past his back
+def king(s, x, y, crowned=True, fx=None, **k):  # behind him: cape, then hair down to the shoulders, so the red shows past his back
     if k.get("eyes") is None: k.pop("eyes", None)
     ln = k.get("lean", 0); hx = x + ln; w = .7 * sin(tau * s.t); lay = Image.new("RGBA", (32, 32)); put = lambda p: lay.alpha_composite(shrink(p.im)); p = Pen()
-    p.poly([(hx - 3.4, y - 9.6), (hx + 2, y - 9.6), (x + 2.6 + w, y - .4), (x - 7.4 - flow + w, y - .4), (x - 7 - flow * .6, y - 6.4)], CAPE); p.poly([(hx - 3.4, y - 9.6), (hx - 2.4, y - 9.6), (x - 4.4 - flow + w, y - .4), (x - 7.4 - flow + w, y - .4), (x - 7 - flow * .6, y - 6.4)], lit(CAPE, .28)); p.poly([(x - 7.4 - flow + w, y - 1.4), (x + 2.6 + w, y - 1.4), (x + 2.6 + w, y - .4), (x - 7.4 - flow + w, y - .4)], GILT); put(p)
+    p.poly([(hx - 3.4, y - 9.6), (hx + 2, y - 9.6), (x + 2.6 + w, y - .4), (x - 7.4 + w, y - .4), (x - 7, y - 6.4)], CAPE); p.poly([(hx - 3.4, y - 9.6), (hx - 2.4, y - 9.6), (x - 4.4 + w, y - .4), (x - 7.4 + w, y - .4), (x - 7, y - 6.4)], lit(CAPE, .28)); p.poly([(x - 7.4 + w, y - 1.4), (x + 2.6 + w, y - 1.4), (x + 2.6 + w, y - .4), (x - 7.4 + w, y - .4)], GILT); put(p)
     p = Pen(); p.poly([(hx - 6, y - 15), (hx + 5.6, y - 15), (hx + 5, y - 8.4), (hx - 4.6, y - 8)], dim(KING.hair, .35)); put(p)
     body, h = figure(KING, x, y, s.t, **k); lay.alpha_composite(body)
     X, Y = round(x + ln * .5), round(y - 7); px(lay, ["Gg......G", "...G..G..", "...G..G.."], X - 5, Y - 1, {"G": GILT, "g": lit(GILT, .5)}, False); fur(lay, round(hx), round(y - 9.4))
@@ -99,7 +99,7 @@ def bloody_decree(f):                                    # the scroll with the c
 
 
 def sanguine_stride(f):                                  # a long low lunge, the greatsword out in front; two flat red ghosts of the same step where he was
-    s = scene("Extra", 5, (20, 13, 9.4)); d = ImageDraw.Draw(s.im); hx, hy = 19, 18.4
+    s = scene("Extra", 5, (20, 13, 9.4)); d = ImageDraw.Draw(s.im); hx, hy = 18.2, 18.4
     def runner():
         im = Image.new("RGBA", (32, 32)); put = lambda p: im.alpha_composite(shrink(p.im)); p = Pen()
         p.poly([(14, 14.6), (16, 15), (14.6, 21.4), (11, 21), (11.8, 17.6)], CAPE); p.poly([(14, 14.6), (14.8, 14.8), (12.2, 21.2), (11, 21), (11.8, 17.6)], lit(CAPE, .28)); put(p); p = Pen()
@@ -107,7 +107,7 @@ def sanguine_stride(f):                                  # a long low lunge, the
         p.poly([(14, 14), (19, 14.8), (17.4, 22.2), (12.8, 21.8)], BLACK); p.poly([(14, 14), (15.6, 14.2), (14.4, 22), (12.8, 21.8)], lit(BLACK, .4)); p.line([(13, 21), (17.4, 21.4)], GILT, 1.3); p.line([(17.4, 16), (16.6, 20)], GILT, 1); put(p)
         px(im, MINI8, 14, 8, {"H": KING.hair, "L": lit(KING.hair, .35), "D": dim(KING.hair, .4), "S": KING.skin, "R": KING.eye}); fur(im, 17, 14, 7); px(im, CROWN8, 14, 6, GOLDS); return im
     [px(s.im, GHOST, x, 9, {'r': c}) for x, c in ((0, (150, 16, 36)), (6, (228, 34, 50)))]
-    s.paste(runner()); p = Pen(); blade(p, hx, hy, pi / 2, 10.4, 1.7); s.put(p); p = Pen(); p.limb([(15.8, 17), (hx - .6, hy)], (104, 90, 112), 2.2); s.put(p); hand(s, hx, hy)
+    s.paste(runner()); p = Pen(); blade(p, hx, hy, pi / 2, 11.2, 1.7); s.put(p); p = Pen(); p.limb([(15.8, 17), (hx - .6, hy)], (104, 90, 112), 2.2); s.put(p); hand(s, hx, hy)
     p = Pen(); slash(p, 14.4, 17.6, 14, 1.8, 2.5, 2.4, RED); s.put(p); d.line((3, 5, 9, 5), fill=HOT); d.line((3, 7, 5, 7), fill=HOT); drop(s.im, 26, 23); return finish(s)
 
 
@@ -122,9 +122,9 @@ def throne_of_swords(f):                                 # he lifts his sword, t
         if row: p.poly([at(r0, -w), at(r1 - 1.6, -w), at(r1), at(r1 - 1.6, w), at(r0, w)], mix((128, 98, 114), HOT, hot * .6)); s.put(p, False); return
         L, R = mix((246, 240, 244), HOT, hot * .75), mix((184, 168, 186), RED, hot * .8)
         p.poly([at(r0, -w), at(r1 - 1.9, -w), at(r1), at(r0)], L if dy * -.5 + dx * .8 < 0.35 else R); p.poly([at(r0, w), at(r1 - 1.9, w), at(r1), at(r0)], R if dy * -.5 + dx * .8 < 0.35 else L); p.line([at(r0), at(r1 - 2.2)], RED if hot < .7 else W, .9)
-        p.line([at(r0, -w - .5), at(r0, w + .5)], GILT, 1.1); s.put(p)
+        p.line([at(r0, -w - .5 * (i0 > 1)), at(r0, w + .5 * (i0 > 1))], GILT, 1.1); s.put(p)
     [fan(i, abs(i), 1.1, 1) for i in (-3.5, -2.5, -1.5, -.5, .5, 1.5, 2.5, 3.5)]; [fan(i, abs(i), 1.15, 0) for i in (3, -3, 2, -2, 1, -1, 0)]
-    p = Pen(); p.poly([(8.6, 28), (8.6, 16.6), (11, 14), (21, 14), (23.4, 16.6), (23.4, 28)], GILT); p.poly([(9.8, 28), (9.8, 17), (11.6, 15), (20.4, 15), (22.2, 17), (22.2, 28)], (190, 22, 40)); p.poly([(9.8, 17), (11.6, 15), (13, 15), (11, 17.6), (11, 28), (9.8, 28)], (226, 60, 66)); s.put(p); p = Pen()
+    p = Pen(); p.poly([(7.6, 28), (7.6, 16), (10.4, 12.9), (21.6, 12.9), (24.4, 16), (24.4, 28)], GILT); p.poly([(8.8, 28), (8.8, 16.4), (11, 14), (21, 14), (23.2, 16.4), (23.2, 28)], (190, 22, 40)); p.poly([(8.8, 16.4), (11, 14), (12.6, 14), (10, 17), (10, 28), (8.8, 28)], (226, 60, 66)); s.put(p); p = Pen()
     for x, c in ((5.4, (92, 78, 98)), (22.6, (56, 48, 64))): p.rect(x, 24, x + 4, 28, c); p.rect(x, 23, x + 4, 24.4, GILT)
     s.put(p); y = 17 - round(lift) + down
     p = Pen(); p.poly([(12, y + 6), (20, y + 6), (21, 28), (11, 28)], BLACK); p.poly([(12, y + 6), (14, y + 6), (13.6, 28), (11, 28)], lit(BLACK, .35)); p.rect(14, y + 7, 18, 28, GILT); p.rect(15, y + 8, 17, 28, CAPE); s.put(p)
@@ -155,16 +155,15 @@ def crimson_blood_oath(f):                               # he lifts the sword up
 def rain_sword(im, x, tip, ln, back=0, hot=0, sunk=0):   # a sword of the rain, 3 wide, point down: gold pommel and guard, white edge, red core. back = the darker row behind
     c = {"G": GILT, "g": lit(GILT, .6), "W": mix(W, HOT, hot), "R": RED, "S": mix((184, 168, 186), RED, hot)} if not back else {"G": (150, 104, 52), "g": (150, 104, 52), "W": (134, 104, 122), "R": (110, 30, 48), "S": (104, 78, 96)}
     end = [] if sunk else [".RS", ".W."]; rows = [".g.", "GGG"] + ["WRS"] * max(0, ln - 2 - len(end)) + end; px(im, rows, x - 1, tip - len(rows) + 1, c)
-def big_crown(s, x, y, r, half=0):                       # his crown grown huge: one thick gold band, short points, red gems. half: 0 = back arc, 1 = front band
+def big_crown(s, x, y, r):                       # his crown grown huge: one thick gold band, short points, red gems.
     ry = r * .16; h = 1.6 + r * .15; E = lambda a, dy=0, k=1: (x + sin(a) * r * k, y + cos(a) * ry * k + dy); arc = [-pi / 2 + pi * i / 24 for i in range(25)]; p = Pen()
-    if not half: p.line([(x + sin(a) * (r - .8), y - .2 - cos(a) * ry * .6) for a in arc], dim(GILT, .5), 1.2); s.put(p); return
     for a in (-1.2, -.56, 0, .56, 1.2):
         q = E(a); w = r * .14 + .2; t = .9 + r * (.36 if a else .46); p.poly([(q[0] - w, q[1] + 1), (q[0] - .3, q[1] - t), (q[0] + .3, q[1] - t), (q[0] + w, q[1] + 1)], lit(GILT, .35) if a <= 0 else GILT)
-    p.poly([E(a) for a in arc] + [E(a, h) for a in arc[::-1]], GILT); p.poly([E(a) for a in arc] + [E(a, .9) for a in arc[::-1]], lit(GILT, .6)); p.poly([E(a, h - .9) for a in arc] + [E(a, h) for a in arc[::-1]], dim(GILT, .35)); s.put(p)
+    p.poly([E(a) for a in arc] + [E(a, h) for a in arc[::-1]], GILT); p.poly([E(a) for a in arc] + [E(a, .9) for a in arc[::-1]], lit(GILT, .6)); p.poly([E(a, h - .9) for a in arc] + [E(a, h) for a in arc[::-1]], dim(GILT, .35)); s.put(p); b = Pen(); b.poly([(x - r * .85, y + 1), (x - r * .85, y - r * .16), (x, y - r * .26), (x + r * .85, y - r * .16), (x + r * .85, y + 1), (x, y + ry + .6)], dim(GILT, .55)); s.put(b, False); s.put(p, False)   # behind the points: one unbroken darker arc
     if r > 5: q = E(0, h / 2); px(s.im, ["HR", "RR", "rr"][:2 + (r > 8)], q[0] - 1, q[1] - 1.1, GOLDS, False); [px(s.im, ["R", "r"], E(b, h / 2)[0] - .5, E(b, h / 2)[1] - .6, GOLDS, False) for b in (-.85, .85)]
 def ten_thousand_swords_crown(f):                        # the crown lifts off and grows (0-4), swords hang from it (5-6), all fall round him (7-9), stand in the ground (10-12), the crown comes home (13-15)
     s = scene("Ultimate", f, (16, 14, 9)); g = ease(span(f, 1, 4)) * (1 - ease(span(f, 12, 14.6))); hit = f in (9, 10); by = 17 + (f in (9, 10)); R = 4.4 + 5 * g; cy = 14 - 4.2 * g - (1 if f in (1, 14) else 0)
-    big = 2 <= f <= 13; big and big_crown(s, 16, cy, R, 0)
+    big = 2 <= f <= 13
     xs = ((5, 0), (9, 1), (22, 1), (26, 0))
     def tip(late): return {5: 18, 6: 20, 7: 21 - late, 8: 25 - late * 2}.get(f, 27)
     if 5 <= f <= 12: [rain_sword(s.im, x, {5: 20, 6: 23, 7: 25}.get(f, 27), {5: 8, 6: 11}.get(f, 12), 1, 0, f > 8) for x in (7, 24)]
@@ -173,7 +172,7 @@ def ten_thousand_swords_crown(f):                        # the crown lifts off a
     p = Pen(); p.poly([(13, by + 6), (19, by + 6), (18.4, 26), (13.6, 26)], BLACK); p.rect(13.4, 25, 18.6, 26, GILT); p.rect(13.6, 26, 15.4, 28, (74, 62, 80)); p.rect(16.6, 26, 18.4, 28, (52, 44, 58)); s.put(p)
     for sx in (-1, 1): a = pi / 2 * (.2 + 1.25 * up); q = (16 + sx * 3.2, by + 7.6); e = (q[0] + sx * sin(a) * 3, q[1] + cos(a) * 3); p = Pen(); p.limb([q, e], (92, 80, 100), 1.9); p.oval(q[0], q[1] - .4, 1, GILT); p.oval(*e, 1, KING.skin); s.put(p)
     px(s.im, MINI8, 12, by, {"H": KING.hair, "L": lit(KING.hair, .35), "D": dim(KING.hair, .4), "S": KING.skin, "R": HOT if 5 <= f < 12 else RED}); fur(s.im, 16, by + 6, 6)
-    if big: big_crown(s, 16, cy, R, 1)
+    if big: big_crown(s, 16, cy, R)
     else: px(s.im, CROWN8, 12, by - 2 - {1: 3, 14: 3}.get(f, 0), GOLDS)
     if 5 <= f <= 13:
         for x, late in xs: rain_sword(s.im, x, tip(late), {5: 6, 13: 4}.get(f, 8), 0, .8 if f == 13 else 0, f > 8)
