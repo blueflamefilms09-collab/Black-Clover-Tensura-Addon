@@ -55,11 +55,26 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 
 ## The whole lane, for the owner and admins
 
-- Three races: Black Cat -> Black Tiger -> Black Celestial Tiger Beastkin. Cat ears and tail; lightning traits; Black Thunder Awakening at step 3; five sword bond buffs while wielding the Shinso sword.
+- Six races (see round 2): Black Cat -> Shadow Cat -> Black Tiger -> Storm Tiger -> Celestial Tiger -> Thunder Sovereign. Cat ears and tail; lightning traits; Black Thunder Awakening from the Celestial Tiger on; five sword bond buffs while wielding the Shinso sword.
 - Commands (permission 2): `/blackcat status|race|deed|evolve|ready`. Game rule `nusmpBlackCatFastEvolve`. Settings: `config/nusmp/black_cat_race.toml`; looks: `nusmp/nusmp-black-cat-client.toml`.
 
 ## Owner fixes after 7.37.0
 
 - **Fixed:** Blackbolt Step moved zero blocks when looking down (the dash hit the floor); it now runs level on the ground, climbs one block, and uses no wait if it cannot move. The skill is now learned without a magicule price.
 - **REPLACED (looks only):** Black Thunder aura, awaken strike, step trail, jump arc and Thunder Fang are drawn by `vfx/client/layer/BlackThunderLayer` (5 new `VfxShape`s, appended). Old effects back with `awakeningCustomLook = false`. **Cost:** at most 2,000 vertices per effect; aura one packet a second per awakened player. Not seen in a game.
-- **Waiting for the owner:** new ears/tail (preview only), more evolution steps and the Demon Lord / True Hero step.
+
+## Owner round 2: six evolutions, new looks, small display (evolutions and numbers approved; looks waiting for the owner's yes)
+
+- **NEW:** three races `shadow_cat_beastkin`, `storm_tiger_beastkin`, `thunder_sovereign_beastkin` between and after the old three (old ids unchanged, so saved players keep their race). A rank is 1 to 6; traits still go by step
+  (1 = ranks 1-2, 2 = ranks 3-4, 3 = ranks 5-6). The last rank needs a True Demon Lord or True Hero; the Celestial Tiger no longer does. Awakening lasts 45 s for a Thunder Sovereign. **Names and numbers of the new ranks are our own, not canon.**
+- **NEW:** three advancements (`sword/shadow_cat`, `storm_tiger`, `thunder_sovereign`, event `blackcat.rank`); the three races are in the `tensura:beastfolk` tag.
+- **REPLACED:** race names shortened for Tensura's menu (Black Cat, Black Tiger, Celestial Tiger). Ears and tail reshaped, with springs: the tail lags behind turns, jumps and stops, the ears lie back in a run or fall.
+- **REPLACED:** black thunder effects v2: solid lit blocks with violet edges and a tiger of lightning (`BlackThunderLayer`, `BlackThunderTiger`, `OrderMesh`); skill icon (`tools/fran_race/gen_icon.py`). `awakeningCustomLook = false` still gives the first effects.
+- **REPLACED:** the sword's dagger form is one blade with one point, shown as "Dagger" (id and order unchanged); its item icon follows. The old mesh is in git history only, no setting.
+- **NEW:** small Shinso display (`SystemHud.compact`, ring with the sword's level and three thin bars). `compactShinso = false` in `nusmp/nusmp-multiverse-client.toml` gives the **KEPT** old panel.
+- **Cost:** at most 27 cubes and one spring step (10 floats a player) per Black Cat in view, none past 64 blocks; at most 2,000 vertices per thunder effect, 8 full ones a frame, one bolt past 48 blocks; no new packets.
+- **Admin:** `/blackcat race <player> 1..6`, `evolve`, `status` (rank and id), `deed`, `ready`. Picture run: commit tokens `[clientshot] [shot-blackcat]`.
+- **Models:** ears, tail and dagger are script-made (fallback: no Blender or Blockbench in the session).
+- **Open:** TR Nightmares draws its own ears and tail on every race in the `tensura:beastfolk` tag, ours included, so ours stay hidden there (`showCatParts = AUTO`) until the owner decides. Leaving the tag would stop theirs,
+  but Tensura's Godwolf Sense asks for that tag, so it would need a small mixin; what else TR Nightmares ties to the tag is unknown (its jar is not here).
+- **Not done:** race passives and extra skills (numbers go to the owner first).

@@ -1,4 +1,4 @@
-"""Black Cat lane (rule 24): the "Reincarnated as a Sword" tab. Events are fired by the blackcat package (NusmpEvents: blackcat.step 1..3, blackcat.awaken,
+"""Black Cat lane (rule 24): the "Reincarnated as a Sword" tab. Events are fired by the blackcat package (NusmpEvents: blackcat.step 1..3, blackcat.rank 1..6, blackcat.awaken,
 blackcat.deaths_edge, blackcat.bond, blackcat.twin_cast, blackcat.armour). Titles and texts are written in the voices of Fran and her teacher.
 """
 from spec_lib import ev
@@ -14,6 +14,12 @@ def build(S):
         "minecraft:tripwire_hook", ev("blackcat.step", 1, "2"), frame="goal", xp=60)
     add(SW + "celestial", SW + "black_tiger", "Black Celestial Tiger", "\"You did it yourself. I am so proud of you, Fran.\" - Teacher. Evolve into a Black Celestial Tiger Beastkin.",
         "minecraft:nether_star", ev("blackcat.step", 1, "3"), frame="challenge", xp=200)
+    add(SW + "shadow_cat", SW + "black_cat", "Out of the Shadow", "\"They laughed at us. Nn. Not tonight.\" - Fran. Grow into a Shadow Cat.",
+        "minecraft:ink_sac", ev("blackcat.rank", 1, "2"), xp=40)
+    add(SW + "storm_tiger", SW + "black_tiger", "Walk Through the Storm", "\"It hurts. Good. I am getting stronger.\" - Fran. Grow into a Storm Tiger.",
+        "minecraft:trident", ev("blackcat.rank", 1, "4"), frame="goal", xp=100)
+    add(SW + "thunder_sovereign", SW + "celestial", "The Thunder Kneels", "\"You went further than any Black Cat ever did. Lead them, Fran.\" - Teacher. Become a Thunder Sovereign.",
+        "minecraft:dragon_breath", ev("blackcat.rank", 1, "6"), frame="challenge", xp=400)
     add(SW + "black_thunder", SW + "celestial", "Black Thunder", "\"Awaken. Black Thunder Advent.\" - Fran. Use Black Thunder Awakening.",
         "minecraft:glowstone_dust", ev("blackcat.awaken"), frame="goal", xp=80)
     add(SW + "deaths_edge", SW + "black_cat", "Not Yet", "\"Nn. Still standing.\" - Fran. Let Death's Edge keep you alive.",

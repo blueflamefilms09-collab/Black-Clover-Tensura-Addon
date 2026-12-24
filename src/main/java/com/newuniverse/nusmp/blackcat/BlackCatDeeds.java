@@ -41,31 +41,32 @@ public final class BlackCatDeeds {
         return e != null && !e.level().isClientSide && NUGameRules.blackCatFastEvolve(e.level());
     }
 
-    /** The needs to evolve INTO this step (Tensura asks the target race). */
-    public static Map<EvolutionRequirement, Float> requirements(int step, LivingEntity entity) {
+    /** The needs to evolve INTO this rank (Tensura asks the target race). */
+    public static Map<EvolutionRequirement, Float> requirements(int rank, LivingEntity entity) {
         BlackCatConfig c = BlackCatConfig.get();
         boolean fast = fast(entity);
         Map<EvolutionRequirement, Float> out = new LinkedHashMap<>();
-        if (!c.enabled) {
-            out.put(new Deed("nusmp_bc_closed", 1, "closed", "This race is turned off on this server (%s / %s)"), 100.0F);
-        } else if (step == 1) {
-            out.put(new EvolutionRequirement.EPRequirement(1.0), 100.0F);          // from Tensura's Beastfolk: free
-        } else if (step == 2) {
-            int kills = BlackCatRules.need(c.tigerKills, fast), wicked = BlackCatRules.need(c.tigerWicked, fast);
-            out.put(new EvolutionRequirement.EPRequirement(fast ? c.tigerEp / 10 : c.tigerEp), 40.0F);
-            if (kills > 0) out.put(new Deed(KILLS, kills, "kills", "Worthy foes beaten: %s / %s"), 30.0F);
-            if (wicked > 0) out.put(new Deed(WICKED, wicked, "wicked", "Wicked foes beaten alone: %s / %s"), 30.0F);
-        } else {
-            int edge = BlackCatRules.need(c.celestialNearDeath, fast);
-            out.put(new EvolutionRequirement.EPRequirement(fast ? c.celestialEp / 10 : c.celestialEp), 40.0F);
-            if (edge > 0) out.put(new Deed(EDGE, edge, "edge", "Edge-of-death survivals: %s / %s"), 30.0F);
-            out.put(new EvolutionRequirement.AwakenRequirement(), 30.0F);
+        if (!c.enabled) out.put(new Deed("nusmp_bc_closed", 1, "closed", "This race is turned off on this server (%s / %s)"), 100.0F);
+        else switch (rank) {
+            case 1 -> out.put(new EvolutionRequirement.EPRequirement(1.0), 100.0F);          // from Tensura's Beastfolk: free
+            case 2 -> { ep(out, c.shadowEp, fast); deed(out, KILLS, c.shadowKills, fast, "kills", "Worthy foes beaten: %s / %s"); }
+            case 3 -> { ep(out, c.tigerEp, fast); deed(out, KILLS, c.tigerKills, fast, "kills", "Worthy foes beaten: %s / %s"); deed(out, WICKED, c.tigerWicked, fast, "wicked", "Wicked foes beaten alone: %s / %s"); }
+            case 4 -> { ep(out, c.stormEp, fast); deed(out, EDGE, c.stormNearDeath, fast, "edge", "Edge-of-death survivals: %s / %s"); }
+            case 5 -> { ep(out, c.celestialEp, fast); deed(out, EDGE, c.celestialNearDeath, fast, "edge", "Edge-of-death survivals: %s / %s"); }
+            default -> { ep(out, c.sovereignEp, fast); out.put(new EvolutionRequirement.AwakenRequirement(), 50.0F); }       // True Demon Lord or True Hero
         }
         // Tensura adds the weights up to 100, so a switched-off deed hands its share to the EP need
         float sum = 0;
         for (float w : out.values()) sum += w;
         if (sum < 100.0F) out.merge(out.keySet().iterator().next(), 100.0F - sum, Float::sum);
         return out;
+    }
+
+    private static void ep(Map<EvolutionRequirement, Float> out, double ep, boolean fast) { out.put(new EvolutionRequirement.EPRequirement(fast ? ep / 10 : ep), 40.0F); }
+
+    private static void deed(Map<EvolutionRequirement, Float> out, String key, int configured, boolean fast, String lang, String text) {
+        int need = BlackCatRules.need(configured, fast);
+        if (need > 0) out.put(new Deed(key, need, lang, text), 30.0F);
     }
 
     private static final class Deed extends EvolutionRequirement {
@@ -112,11 +113,11 @@ public final class BlackCatDeeds {
         if (BlackCatRules.soloWickedKill(v.getType().is(WICKED_FOES), v.getMaxHealth(), BlackCatConfig.get().wickedMinHealth, helped)) count(p, 1, WICKED, BlackCatBond.deeds(p), -1L);
     }
 
-    /** Adds to a counter if the player is at that step; {@code now >= 0} also enforces the gap between two counted survivals. Returns false if not counted. */
+    /** Adds to a counter if the player is at that step (either of its two ranks); {@code now >= 0} also enforces the gap between two counted survivals. Returns false if not counted. */
     static boolean count(ServerPlayer p, int step, String key, int by, long now) {
         try {
             ManasRaceInstance inst = RaceAPI.getRaceFrom(p).getRace().orElse(null);
-            if (inst == null || !BlackCatRaces.id(step).equals(inst.getRaceId())) return false;
+            if (inst == null || BlackCatRules.step(BlackCatRules.rank(inst.getRaceId().toString())) != step) return false;
             CompoundTag t = inst.getOrCreateTag();
             if (now >= 0) {
                 if (!SaiyanBloodRules.nearGapOver(now, t.contains(EDGE_AT) ? t.getLong(EDGE_AT) : -1L)) return false;

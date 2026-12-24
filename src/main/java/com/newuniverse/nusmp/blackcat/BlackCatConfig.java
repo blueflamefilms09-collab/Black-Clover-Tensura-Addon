@@ -18,20 +18,28 @@ public class BlackCatConfig extends ManasConfig {
     public boolean fromBeastfolk = true;
     @Comment("false = a Black Cat line player can not be given a grimoire.")
     public boolean allowGrimoire = true;
-    @Comment("Step 2: existence points.")
+    @Comment("Black Tiger: existence points.")
     public double tigerEp = 100000;
-    @Comment("Step 2: worthy hostile kills (10+ health) while a Black Cat. 0 = not asked.")
+    @Comment("Black Tiger: worthy hostile kills (10+ health) while a Shadow Cat. 0 = not asked.")
     public int tigerKills = 10;
-    @Comment("Step 2: wicked foes beaten with no other player helping. 0 = not asked.")
+    @Comment("Black Tiger: wicked foes beaten with no other player helping. 0 = not asked.")
     public int tigerWicked = 1;
     @Comment("A wicked foe (tag anime_multiverse:wicked_foes) needs at least this much health to count.")
     public double wickedMinHealth = 100;
-    @Comment("Step 3: existence points.")
+    @Comment("Celestial Tiger: existence points.")
     public double celestialEp = 400000;
-    @Comment("Step 3: edge-of-death survivals while a Black Tiger. 0 = not asked. Also needs Tensura's Awakening.")
+    @Comment("Celestial Tiger: edge-of-death survivals while a Storm Tiger. 0 = not asked.")
     public int celestialNearDeath = 5;
+    @Comment("Shadow Cat: existence points and worthy kills while a Black Cat.")
+    public double shadowEp = 30000;
+    public int shadowKills = 5;
+    @Comment("Storm Tiger: existence points and edge-of-death survivals while a Black Tiger.")
+    public double stormEp = 220000;
+    public int stormNearDeath = 2;
+    @Comment("Thunder Sovereign: existence points. Also needs a True Demon Lord or a True Hero.")
+    public double sovereignEp = 1000000;
 
-    @Comment("false = the line has no traits at all (no night eyes, lightning, immunity...).")
+    @Comment("In all settings below: step 1 = Black Cat and Shadow Cat, step 2 = Black Tiger and Storm Tiger, step 3 = Celestial Tiger and Thunder Sovereign. false = the line has no traits at all (no night eyes, lightning, immunity...).")
     public boolean traits = true;
     @Comment("Step 1+: share of fall damage taken away (0.5 = half).")
     public double fallReduction = 0.5;
@@ -62,6 +70,8 @@ public class BlackCatConfig extends ManasConfig {
     @Comment("Step 3: the Black Thunder Awakening skill. false = nobody has it.")
     public boolean awakening = true;
     public int awakeningSeconds = 30;
+    @Comment("The same for a Thunder Sovereign.")
+    public int sovereignAwakeningSeconds = 45;
     public int awakeningWaitSeconds = 120;
     @Comment("While awakened: movement speed and melee damage bonus (0.3 = +30%).")
     public double awakeningSpeed = 0.3;
@@ -117,6 +127,9 @@ public class BlackCatConfig extends ManasConfig {
     public BlackCat BlackCat = new BlackCat();
     public BlackTiger BlackTiger = new BlackTiger();
     public CelestialTiger CelestialTiger = new CelestialTiger();
+    public ShadowCat ShadowCat = new ShadowCat();
+    public StormTiger StormTiger = new StormTiger();
+    public ThunderSovereign ThunderSovereign = new ThunderSovereign();
 
     public String getFileName() { return "nusmp/black_cat_race"; }
 
@@ -159,6 +172,57 @@ public class BlackCatConfig extends ManasConfig {
     public static class CelestialTiger extends RaceConfig.Default {
         public double minAura = 400000, maxAura = 400000, minMagicule = 400000, maxMagicule = 400000, size = 0, maxHealth = 540, maxSpiritualHealth = 6340,
                 attack = 4, attackSpeed = 0.7, knockbackResistance = 0.2, movementSpeed = 0.11, swimSpeed = 1.0;
+        public double getMinAura() { return minAura; }
+        public double getMaxAura() { return maxAura; }
+        public double getMinMagicule() { return minMagicule; }
+        public double getMaxMagicule() { return maxMagicule; }
+        public double getSize() { return size; }
+        public double getMaxHealth() { return maxHealth; }
+        public double getMaxSpiritualHealth() { return maxSpiritualHealth; }
+        public double getAttack() { return attack; }
+        public double getAttackSpeed() { return attackSpeed; }
+        public double getKnockbackResistance() { return knockbackResistance; }
+        public double getMovementSpeed() { return movementSpeed; }
+        public double getSwimSpeed() { return swimSpeed; }
+    }
+
+    public static class ShadowCat extends RaceConfig.Default {
+        public double minAura = 30000, maxAura = 30000, minMagicule = 30000, maxMagicule = 30000, size = 0, maxHealth = 50, maxSpiritualHealth = 150,
+                attack = 1.5, attackSpeed = 0.2, knockbackResistance = 0.05, movementSpeed = 0.065, swimSpeed = 0.6;
+        public double getMinAura() { return minAura; }
+        public double getMaxAura() { return maxAura; }
+        public double getMinMagicule() { return minMagicule; }
+        public double getMaxMagicule() { return maxMagicule; }
+        public double getSize() { return size; }
+        public double getMaxHealth() { return maxHealth; }
+        public double getMaxSpiritualHealth() { return maxSpiritualHealth; }
+        public double getAttack() { return attack; }
+        public double getAttackSpeed() { return attackSpeed; }
+        public double getKnockbackResistance() { return knockbackResistance; }
+        public double getMovementSpeed() { return movementSpeed; }
+        public double getSwimSpeed() { return swimSpeed; }
+    }
+
+    public static class StormTiger extends RaceConfig.Default {
+        public double minAura = 220000, maxAura = 220000, minMagicule = 220000, maxMagicule = 220000, size = 0, maxHealth = 300, maxSpiritualHealth = 2000,
+                attack = 3.5, attackSpeed = 0.5, knockbackResistance = 0.15, movementSpeed = 0.09, swimSpeed = 0.85;
+        public double getMinAura() { return minAura; }
+        public double getMaxAura() { return maxAura; }
+        public double getMinMagicule() { return minMagicule; }
+        public double getMaxMagicule() { return maxMagicule; }
+        public double getSize() { return size; }
+        public double getMaxHealth() { return maxHealth; }
+        public double getMaxSpiritualHealth() { return maxSpiritualHealth; }
+        public double getAttack() { return attack; }
+        public double getAttackSpeed() { return attackSpeed; }
+        public double getKnockbackResistance() { return knockbackResistance; }
+        public double getMovementSpeed() { return movementSpeed; }
+        public double getSwimSpeed() { return swimSpeed; }
+    }
+
+    public static class ThunderSovereign extends RaceConfig.Default {
+        public double minAura = 1000000, maxAura = 1000000, minMagicule = 1000000, maxMagicule = 1000000, size = 0, maxHealth = 1000, maxSpiritualHealth = 12000,
+                attack = 6, attackSpeed = 0.9, knockbackResistance = 0.3, movementSpeed = 0.13, swimSpeed = 1.2;
         public double getMinAura() { return minAura; }
         public double getMaxAura() { return maxAura; }
         public double getMinMagicule() { return minMagicule; }

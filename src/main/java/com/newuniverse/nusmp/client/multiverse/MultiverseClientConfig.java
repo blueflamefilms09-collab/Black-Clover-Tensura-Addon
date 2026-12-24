@@ -10,6 +10,7 @@ public final class MultiverseClientConfig {
     public static final ModConfigSpec.ConfigValue<String> PANEL_RECT;
     public static final ModConfigSpec.BooleanValue BUTTON_FALLBACK;
     public static final ModConfigSpec.BooleanValue HIDE_HEAD_TEXT;
+    public static final ModConfigSpec.BooleanValue COMPACT_SHINSO;
     public static final ModConfigSpec.BooleanValue BEASTWILL_HUD;
     public static final ModConfigSpec.BooleanValue BEASTWILL_CONFIRM_IN_MENU;
     public static final ModConfigSpec.BooleanValue WEAPON_PAGE;
@@ -29,6 +30,7 @@ public final class MultiverseClientConfig {
         b.pop();
         b.push("hud");
         HIDE_HEAD_TEXT = b.comment("Hide every name, title or other text floating above players' heads.").define("hideHeadText", true);
+        COMPACT_SHINSO = b.comment("Small Shinso display in the corner: a ring with the sword's level and three thin bars (authority, experience, mana). Off: the old large panel.").define("compactShinso", true);
         b.pop();
         b.push("beastwill");
         BEASTWILL_HUD = b.comment("Draw the always-on Beast Will panel on the screen (the old look). Off: the Beast Will lives in the main menu (Multiverse status screen, Beast Will tab).")

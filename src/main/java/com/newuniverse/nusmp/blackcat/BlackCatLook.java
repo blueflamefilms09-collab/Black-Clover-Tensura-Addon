@@ -20,7 +20,7 @@ import java.util.UUID;
 import java.util.function.Consumer;
 
 /**
- * Why: other players' clients do not know a player's race, so the server tells them the step (0-3) that decides the ears and tail. Sent only on change (checked once a second per player) and when someone
+ * Why: other players' clients do not know a player's race, so the server tells them the rank (0-6) that decides the ears and tail. Sent only on change (checked once a second per player) and when someone
  * starts to see the player, to that player and those tracking them. Also the client setting that shows or hides the parts. No client class is named here.
  */
 public final class BlackCatLook {
@@ -59,13 +59,13 @@ public final class BlackCatLook {
     /** The step, with the pounce distance the player's own client applies (0 below step 2 or with traits off). */
     private static Step message(UUID id, int step) {
         BlackCatConfig c = BlackCatConfig.get();
-        return new Step(id, step, step >= 2 && c.traits ? (float) Math.max(0, Math.min(1, c.pounceDistance)) : 0);
+        return new Step(id, step, BlackCatRules.step(step) >= 2 && c.traits ? (float) Math.max(0, Math.min(1, c.pounceDistance)) : 0);
     }
 
     static void register(IEventBus bus) {
         bus.addListener((PlayerTickEvent.Post e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 20 != 0) return;
-            int step = BlackCat.stepOf(p);
+            int step = BlackCat.rankOf(p);
             if (step == SENT.getOrDefault(p.getUUID(), 0)) return;
             if (step == 0) SENT.remove(p.getUUID()); else SENT.put(p.getUUID(), step);
             PacketDistributor.sendToPlayersTrackingEntityAndSelf(p, message(p.getUUID(), step));

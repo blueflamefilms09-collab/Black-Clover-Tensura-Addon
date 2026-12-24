@@ -23,7 +23,7 @@ final class BlackCatSelfTests {
     }
 
     private static Result races(MinecraftServer server) {
-        for (int step = 1; step <= 3; step++) {
+        for (int step = 1; step <= BlackCatRules.RANKS; step++) {
             ManasRace race = RaceAPI.getRaceRegistry().get(BlackCatRaces.id(step));
             if (!(race instanceof DefaultRace d)) return Result.fail("step " + step + " is not a registered Tensura race");
             var c = d.getDefaultConfig();
@@ -33,7 +33,7 @@ final class BlackCatSelfTests {
             if (Race.ofTensuraRace(BlackCatRaces.id(step).toString()) != Race.BEASTFOLK) return Result.fail("step " + step + " is not counted as beastfolk");
             if (BlackCatDeeds.requirements(step, null).isEmpty()) return Result.fail("step " + step + " has no requirements");
         }
-        return Result.ok("three races registered, save and load, beastfolk family, requirements listed");
+        return Result.ok("six races registered, save and load, beastfolk family, requirements listed");
     }
 
     private static Result awakening(MinecraftServer server) {
@@ -42,10 +42,10 @@ final class BlackCatSelfTests {
         ServerLevel level = server.overworld();
         Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 2, 0);
         ServerPlayer p = SelfTests.standIn(level, "black_thunder", at.x, at.y, at.z);
-        var race = RaceAPI.getRaceRegistry().get(BlackCatRaces.id(3));
+        var race = RaceAPI.getRaceRegistry().get(BlackCatRaces.id(5));
         if (race == null || !race.getIntrinsicSkills(race.createDefaultInstance(), p).contains(skill.get())) return Result.fail("step 3 does not give the skill");
         var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
-        if (skills == null || !RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(3), false)) return Result.ok("race gives it; learning NOT exercised (the stand-in has no ManasCore storage)");
+        if (skills == null || !RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(5), false)) return Result.ok("race gives it; learning NOT exercised (the stand-in has no ManasCore storage)");
         try {
             BlackCatAwakening.reconcile(p);
             // some servers refuse skills to a stand-in (the same refusal the other skill tests report), so the learn and forget round trip is only checked when it takes

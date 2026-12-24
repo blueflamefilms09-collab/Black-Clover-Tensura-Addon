@@ -27,7 +27,6 @@ import net.minecraft.client.renderer.entity.player.PlayerRenderer;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
@@ -43,7 +42,7 @@ import java.util.Map;
 import java.util.UUID;
 
 /**
- * Why: draws the Black Cat ears, tail and (step 3) gold eyes on a player, from the data files {@code black_cat/black_cat_STEP.geo.json} (made by tools/fran_race/gen_cat_parts.py), with an ear twitch
+ * Why: draws the Black Cat ears, tail and (rank 5 and 6) gold eyes on a player, from the data files {@code black_cat/black_cat_RANK.geo.json} (made by tools/fran_race/gen_cat_parts.py), with an ear twitch
  * and a tail sway. Cost: at most 26 cubes (about 160 quads) per player on the line, nothing past 64 blocks, nothing for anyone else; the models are baked once.
  */
 @EventBusSubscriber(modid = NUSMP.MODID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
@@ -51,6 +50,7 @@ public final class BlackCatClient {
     private BlackCatClient() {}
 
     private static final Map<UUID, Integer> STEPS = new HashMap<>();
+    private static final Map<UUID, Sway> SWAYS = new HashMap<>();
     private static float pounce;
     private static final Map<Integer, Parts> CACHE = new HashMap<>();
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "textures/entity/black_cat_parts.png");
@@ -60,7 +60,7 @@ public final class BlackCatClient {
     @SubscribeEvent
     static void setup(FMLClientSetupEvent e) {
         BlackCatLook.clientSink = m -> {
-            if (m.step() == 0) STEPS.remove(m.player()); else STEPS.put(m.player(), m.step());
+            if (m.step() == 0) { STEPS.remove(m.player()); SWAYS.remove(m.player()); } else STEPS.put(m.player(), m.step());
             var me = Minecraft.getInstance().player;
             if (me != null && me.getUUID().equals(m.player())) pounce = m.pounce();
         };
@@ -71,7 +71,7 @@ public final class BlackCatClient {
             double k = 1 + pounce * 2.2;
             jump.getEntity().setDeltaMovement(v.x * k, v.y, v.z * k);
         });
-        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); pounce = 0; });
+        NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); SWAYS.clear(); pounce = 0; });
     }
 
     @SubscribeEvent
@@ -82,7 +82,7 @@ public final class BlackCatClient {
 
     private static boolean shown() {
         BlackCatLook.Show s = BlackCatLook.SHOW.get();
-        return s == BlackCatLook.Show.ON || s == BlackCatLook.Show.AUTO && !ModList.get().isLoaded("trnightmare");
+        return s == BlackCatLook.Show.ON || s == BlackCatLook.Show.AUTO && !net.neoforged.fml.ModList.get().isLoaded("trnightmare");
     }
 
     private static Parts parts(int step) {
@@ -122,11 +122,11 @@ public final class BlackCatClient {
             pivots.put(name, p);
             names.add(name);
         }
-        if (step == 3) {
+        if (step >= 5) {
             CubeListBuilder eyes = CubeListBuilder.create().texOffs(48, 0).addBox(-3, -4, -4.02F, 2, 2, 0).texOffs(48, 0).addBox(1, -4, -4.02F, 2, 2, 0);
             head.addOrReplaceChild("eyes", eyes, PartPose.ZERO);
         }
-        ModelPart baked = LayerDefinition.create(mesh, 64, 16).bakeRoot();
+        ModelPart baked = LayerDefinition.create(mesh, 128, 16).bakeRoot();
         List<ModelPart> ears = new ArrayList<>(), tail = new ArrayList<>();
         List<Float> earRest = new ArrayList<>();
         ModelPart at = baked.getChild("body");
@@ -147,6 +147,45 @@ public final class BlackCatClient {
         return new float[]{a.get(0).getAsFloat(), a.get(1).getAsFloat(), a.get(2).getAsFloat()};
     }
 
+    /** Springs of one player's tail and ears: each third of the tail chases the one before it, a little late and a little too far, so a turn, a jump or a stop runs through it. */
+    private static final class Sway {
+        final float[] side = new float[3], lift = new float[3];              // radians, each against the part before
+        private final float[] yaw = new float[3], yawSpeed = new float[3], up = new float[3], upSpeed = new float[3];
+        float ear;
+        private float earSpeed, last = Float.NaN;
+
+        void follow(float age, float bodyYaw, float fall, float run) {
+            float dt = age - last;
+            if (!(dt >= 0 && dt < 10)) {                                       // first sight, or not drawn for a while: start at rest
+                java.util.Arrays.fill(yaw, bodyYaw);
+                for (float[] a : new float[][]{yawSpeed, up, upSpeed, side, lift}) java.util.Arrays.fill(a, 0);
+                ear = earSpeed = 0;
+                last = age;
+                return;
+            }
+            if (dt <= 0) return;                                               // a second picture of the same moment (inventory)
+            last = age;
+            float liftTo = net.minecraft.util.Mth.clamp(-fall * 1.1F, -0.7F, 0.9F) + run * 0.35F, earTo = net.minecraft.util.Mth.clamp(run * 0.25F + Math.abs(fall) * 0.4F, 0, 0.6F);
+            int steps = (int) Math.ceil(dt / 0.5F);
+            float h = dt / steps;
+            for (int k = 0; k < steps; k++) {
+                for (int i = 0; i < 3; i++) {
+                    float before = i == 0 ? bodyYaw : yaw[i - 1], stiff = 0.16F - 0.035F * i;
+                    yawSpeed[i] = (yawSpeed[i] + net.minecraft.util.Mth.wrapDegrees(before - yaw[i]) * stiff * h) * (1 - 0.22F * h);
+                    yaw[i] += yawSpeed[i] * h;
+                    upSpeed[i] = (upSpeed[i] + ((i == 0 ? liftTo : up[i - 1]) - up[i]) * stiff * h) * (1 - 0.2F * h);
+                    up[i] += upSpeed[i] * h;
+                }
+                earSpeed = (earSpeed + (earTo - ear) * 0.3F * h) * (1 - 0.3F * h);
+                ear += earSpeed * h;
+            }
+            for (int i = 0; i < 3; i++) {
+                side[i] = net.minecraft.util.Mth.clamp(net.minecraft.util.Mth.wrapDegrees(yaw[i] - (i == 0 ? bodyYaw : yaw[i - 1])), -50, 50) * net.minecraft.util.Mth.DEG_TO_RAD;
+                lift[i] = net.minecraft.util.Mth.clamp(up[i], -0.8F, 1.1F) * (0.5F + 0.25F * i);
+            }
+        }
+    }
+
     private static final class Layer extends RenderLayer<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> {
         Layer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
 
@@ -159,9 +198,21 @@ public final class BlackCatClient {
             // a short ear twitch every few seconds, out of step between players
             float t = (age + (p.getUUID().hashCode() & 127)) % 110;
             float twitch = t < 8 ? (float) Math.sin(t / 8 * Math.PI) * 0.22F : 0;
-            for (int i = 0; i < parts.ears().size(); i++) parts.ears().get(i).zRot = twitch * parts.earRest().get(i);
-            float amount = 0.05F + Math.min(1, swingAmount) * 0.1F;
-            for (int i = 0; i < parts.tail().size(); i++) parts.tail().get(i).yRot = (float) Math.sin(age * 0.08F + swing * 0.5F - i * 0.6F) * amount;
+            Sway s = SWAYS.computeIfAbsent(p.getUUID(), k -> new Sway());
+            s.follow(age, net.minecraft.util.Mth.rotLerp(partial, p.yBodyRotO, p.yBodyRot), (float) p.getDeltaMovement().y, Math.min(1, swingAmount));
+            for (int i = 0; i < parts.ears().size(); i++) {
+                ModelPart ear = parts.ears().get(i);
+                ear.zRot = (twitch + s.ear * 0.5F) * parts.earRest().get(i);
+                ear.xRot = -s.ear;                                     // laid back by the wind of a run or a fall, and they spring up again
+            }
+            float amount = 0.04F + Math.min(1, swingAmount) * 0.06F;
+            int n = parts.tail().size();
+            for (int i = 0; i < n; i++) {
+                int third = Math.min(2, i * 3 / n);
+                ModelPart part = parts.tail().get(i);
+                part.yRot = s.side[third] * 3 / n + (float) Math.sin(age * 0.08F + swing * 0.5F - i * 0.6F) * amount;
+                part.xRot = part.getInitialPose().xRot + s.lift[third] * 3 / n + (float) Math.sin(age * 0.05F - i * 0.4F) * 0.02F;
+            }
             VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));
             int overlay = LivingEntityRenderer.getOverlayCoords(p, 0);
             draw(pose, buf, getParentModel().head, parts.head(), light, overlay);

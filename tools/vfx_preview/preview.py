@@ -180,6 +180,8 @@ def build(layers):
         os.makedirs(lo_dst, exist_ok=True)
         for name in ("LordRules.java", "LordVfxCodes.java"):
             shutil.copy(os.path.join(SRC, "com", "newuniverse", "nusmp", "lords", name), lo_dst)
+    if any(l.split(".")[-1] == "BlackThunderLayer" for l in layers):          # Black Thunder draws its solid blocks with New Order's mesh
+        shutil.copy(os.path.join(VFX, "client", "OrderMesh.java"), os.path.join(pkg, "client"))
     shutil.copy(os.path.join(HERE, "Preview.java"), gen)
     classes = os.path.join(BUILD, "classes")
     shutil.rmtree(classes, ignore_errors=True)

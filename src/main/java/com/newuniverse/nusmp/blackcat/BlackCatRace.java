@@ -14,27 +14,25 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * Why: one class for the three steps, on Tensura's own {@link DefaultRace}, so each step shows in Tensura's evolution screen with its own stats. Step 3 does not override the Awakening evolution on
- * purpose: Tensura would then evolve a Black Tiger on Awakening and skip the other needs; the Awakening is one of the listed requirements instead.
+ * Why: one class for the six ranks, on Tensura's own {@link DefaultRace}, so each rank shows in Tensura's evolution screen with its own stats. The last rank is not set as Tensura's
+ * Awakening evolution on purpose: Tensura would then evolve at once on Awakening and skip the EP need; the Awakening is one of the listed requirements instead.
  */
 public class BlackCatRace extends DefaultRace {
-    private final int step;
+    private final int rank;
 
-    public BlackCatRace(int step) {
-        super(step == 1 ? ManasRace.Difficulty.INTERMEDIATE : ManasRace.Difficulty.HARD);
-        this.step = step;
+    public BlackCatRace(int rank) {
+        super(rank <= 2 ? ManasRace.Difficulty.INTERMEDIATE : ManasRace.Difficulty.HARD);
+        this.rank = rank;
         applyDefaultAttributeModifiers();
     }
 
-    public int step() { return step; }
-
     public RaceConfig.Default getDefaultConfig() {
-        // the step field is still 0 while the super constructor runs
+        // the rank field is still 0 while the super constructor runs
         BlackCatConfig c = BlackCatConfig.get();
-        return step == 2 ? c.BlackTiger : step == 3 ? c.CelestialTiger : c.BlackCat;
+        return switch (rank) { case 2 -> c.ShadowCat; case 3 -> c.BlackTiger; case 4 -> c.StormTiger; case 5 -> c.CelestialTiger; case 6 -> c.ThunderSovereign; default -> c.BlackCat; };
     }
 
-    private ManasRace next() { return step == 3 ? null : BlackCatRaces.get(step + 1); }
+    private ManasRace next() { return rank == BlackCatRules.RANKS ? null : BlackCatRaces.get(rank + 1); }
 
     @Override
     public List<ManasRace> getNextEvolutions(ManasRaceInstance instance, LivingEntity entity) {
@@ -48,20 +46,20 @@ public class BlackCatRace extends DefaultRace {
 
     @Override
     public List<ManasRace> getPreviousEvolutions(ManasRaceInstance instance, LivingEntity entity) {
-        return step == 1 ? List.of() : List.of(BlackCatRaces.get(step - 1));
+        return rank == 1 ? List.of() : List.of(BlackCatRaces.get(rank - 1));
     }
 
-    /** Tensura's Beastfolk intrinsic skills (Beast Transformation, Self-Regeneration) on every step, and Black Thunder Awakening on step 3. */
+    /** Tensura's Beastfolk intrinsic skills (Beast Transformation, Self-Regeneration) on every rank, and Black Thunder Awakening from the Celestial Tiger on. */
     @Override
     public List<ManasSkill> getIntrinsicSkills(ManasRaceInstance instance, LivingEntity entity) {
         ManasRace beastfolk = RaceAPI.getRaceRegistry().get(ResourceLocation.fromNamespaceAndPath("tensura", "beastfolk"));
         List<ManasSkill> out = new java.util.ArrayList<>(beastfolk == null ? List.of() : beastfolk.getIntrinsicSkills(beastfolk.createDefaultInstance(), entity));
-        if (step == 3 && BlackCatConfig.get().awakening) out.add(com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER.get());
+        if (BlackCatRules.step(rank) == 3 && BlackCatConfig.get().awakening) out.add(com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER.get());
         return out;
     }
 
     @Override
     public Map<EvolutionRequirement, Float> getEvolutionRequirements(ManasRaceInstance instance, LivingEntity entity) {
-        return BlackCatDeeds.requirements(step, entity);
+        return BlackCatDeeds.requirements(rank, entity);
     }
 }

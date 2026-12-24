@@ -114,6 +114,7 @@ final class BlackCatTraits {
         int step = step(p);
         if (step > 0) {                                               // advancements: once each
             com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.step", String.valueOf(step));
+            com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.rank", String.valueOf(BlackCat.rankOf(p)));
             if (BlackCatBond.active(p)) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.bond", null);
         }
         BlackCatConfig c = BlackCatConfig.get();
