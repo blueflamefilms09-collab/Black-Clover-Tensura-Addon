@@ -37,6 +37,7 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
         SelfTests.register("avatarpath.look", AvatarPathSelfTests::look);
         SelfTests.register("avatarpath.life", AvatarPathSelfTests::life);
+        SelfTests.register("avatarpath.load", AvatarPathSelfTests::load);
         SelfTests.register("avatarpath.forge", AvatarPathSelfTests::forge);
         SelfTests.register("avatarpath.tune", AvatarPathSelfTests::tune);
     }
@@ -328,6 +329,50 @@ final class AvatarPathSelfTests {
             AvatarPathService.clear(s, p.getUUID());
             skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             p.getInventory().clearContent();
+            floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
+        }
+    }
+
+    /** What one fighting avatar costs the server per tick, everything included (Tensura's brain, its skills, ours). The limit is far above the usual so a busy test machine does not fail it. */
+    private static Result load(MinecraftServer s) {
+        var level = s.overworld();
+        var spawn = level.getSharedSpawnPos();
+        var base = new net.minecraft.core.BlockPos(spawn.getX() + 40, 220, spawn.getZ() + 20);
+        var floor = net.minecraft.core.BlockPos.betweenClosed(base.offset(-6, -1, -6), base.offset(6, -1, 6));
+        floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()));
+        var p = SelfTests.standIn(level, "avatar_load", base.getX() + 0.5, base.getY(), base.getZ() + 0.5);
+        AvatarRoster.get(s).clear(p.getUUID());
+        var skills = SkillAPI.getSkillsFrom(p);
+        var zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        try {
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
+            var held = AvatarPathService.held(p).orElse(null);
+            if (held == null) return Result.fail("no skill held");
+            var i = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000, "HUMAN", x -> { x.essence = "ICE"; x.essenceStrength = 2; x.weapon = 1; });
+            CloneEntity c = AvatarPathService.body(s, p.getUUID(), i);
+            if (c == null) return Result.fail("no body");
+            zombie.setNoAi(true);
+            zombie.setInvulnerable(true);
+            zombie.moveTo(c.getX(), c.getY(), c.getZ() + 3, 0, 0);
+            level.addFreshEntity(zombie);
+            c.setTarget(zombie);
+            long took = 0;
+            int warm = 100, ticks = 400;
+            for (int n = 0; n < warm + ticks && c.isAlive(); n++) {
+                long t0 = System.nanoTime();
+                c.tickCount++;
+                c.tick();
+                if (n >= warm) took += System.nanoTime() - t0;
+            }
+            if (!c.isAlive()) return Result.fail("it died while it was measured");
+            String cost = String.format(java.util.Locale.ROOT, "%.3f ms per tick", took / 1e6 / ticks);
+            return took / 1e6 / ticks > 3 ? Result.fail("one avatar costs " + cost) : Result.ok("one fighting avatar costs " + cost);
+        } finally {
+            if (zombie != null) zombie.discard();
+            AvatarPathService.clear(s, p.getUUID());
+            skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
             floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
         }
     }

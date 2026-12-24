@@ -32,7 +32,7 @@ public final class PerfSettings {
     private static volatile int auraMidCount = DEFAULT_AURA_MID_COUNT;
     private static volatile int clientParticlesPerTick = DEFAULT_CLIENT_PARTICLES_PER_TICK;
     private static volatile double bossCullGrowth = DEFAULT_BOSS_CULL_GROWTH;
-    private static volatile boolean probeInConfig;
+    private static volatile boolean probeInConfig, lagNotes = true;
 
     // ---------------------------------------------------------------- readers (hot paths)
     /** The quality in force on this machine: the client file's choice if it made one, else the common file's. */
@@ -71,6 +71,7 @@ public final class PerfSettings {
     public static double bossCullGrowth() { return bossCullGrowth; }
 
     public static boolean probeInConfig() { return probeInConfig; }
+    public static boolean lagNotes() { return lagNotes; }
 
     // ---------------------------------------------------------------- writers (the config loader, tests)
     public static void setCommonQuality(VfxQuality q) { commonQuality = q == null ? VfxQuality.HIGH : q; }
@@ -102,6 +103,7 @@ public final class PerfSettings {
     public static void setBossCullGrowth(double v) { bossCullGrowth = Math.max(0.0, Math.min(16.0, v)); }
 
     public static void setProbeInConfig(boolean v) { probeInConfig = v; }
+    public static void setLagNotes(boolean v) { lagNotes = v; }
 
     /** Back to the defaults (tests). */
     public static void resetDefaults() {
@@ -118,5 +120,6 @@ public final class PerfSettings {
         clientParticlesPerTick = DEFAULT_CLIENT_PARTICLES_PER_TICK;
         bossCullGrowth = DEFAULT_BOSS_CULL_GROWTH;
         probeInConfig = false;
+        lagNotes = true;
     }
 }
