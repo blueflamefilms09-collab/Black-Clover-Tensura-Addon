@@ -33,6 +33,12 @@ class BlackCatRulesTest {
 
     @org.junit.jupiter.api.Test
     void traitRules() {
+        var down = new net.minecraft.world.phys.Vec3(0.9, -0.43, 0).normalize();
+        java.util.function.Predicate<net.minecraft.world.phys.Vec3> floor = o -> o.y >= 0;
+        org.junit.jupiter.api.Assertions.assertEquals(8, BlackCatRules.dash(down, 8, true, floor).x, 1e-6);
+        java.util.function.Predicate<net.minecraft.world.phys.Vec3> ledge = o -> o.x < 3 ? o.y >= 0 : o.y >= 1;
+        org.junit.jupiter.api.Assertions.assertEquals(1, BlackCatRules.dash(down, 8, true, ledge).y, 1e-6);
+        org.junit.jupiter.api.Assertions.assertNull(BlackCatRules.dash(down, 8, true, o -> false));
         org.junit.jupiter.api.Assertions.assertTrue(BlackCatRules.waiting(5, 6));
         org.junit.jupiter.api.Assertions.assertFalse(BlackCatRules.waiting(6, 6));
         org.junit.jupiter.api.Assertions.assertEquals(2, BlackCatRules.lightning(1, 0, 2, 4));

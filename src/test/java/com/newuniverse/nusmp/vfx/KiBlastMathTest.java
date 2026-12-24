@@ -76,7 +76,9 @@ class KiBlastMathTest {
         assertEquals(VfxShape.KI_TRAIL.ordinal() + 4, VfxShape.WAVE_LASH.ordinal(), "the three Naruto shapes follow KI_TRAIL; the Wavecaller shapes are appended after them");
         assertEquals(VfxShape.NARUTO_CLONE.ordinal() + 1, VfxShape.WAVE_LASH.ordinal(), "WAVE_LASH follows the Naruto shapes");
         assertEquals(VfxShape.WAVE_AURA.ordinal() + 1, VfxShape.NEW_ORDER.ordinal(), "New Order (7.11.0) is appended after the Wavecaller shapes (6.14.0 / 6.15.0)");
-        assertEquals(VfxShape.ONE_FOR_ALL, v[v.length - 1], "One For All is appended after New Order");
+        assertEquals(VfxShape.NEW_ORDER.ordinal() + 1, VfxShape.BLACK_THUNDER_AURA.ordinal(), "the Black Cat lightning shapes are appended after New Order");
+        assertEquals(VfxShape.BLACK_THUNDER_ARC.ordinal() + 1, VfxShape.ONE_FOR_ALL.ordinal(), "One For All follows them");
+        assertEquals(VfxShape.ONE_FOR_ALL, v[v.length - 1], "and is the last one");
 
         String layer = code("vfx/client/layer/KiLayer.java");
         assertTrue(layer.contains("VfxShape.KI_TRAIL") && layer.contains("KiBlastFx.blast(inst, ctx, buf)") && layer.contains("KiBlastFx.trail(inst, ctx, buf)"));

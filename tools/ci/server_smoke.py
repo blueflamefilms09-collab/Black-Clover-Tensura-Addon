@@ -335,6 +335,24 @@ class Smoke:
         time.sleep(4)
         (self.ok if "reload" in r.lower() else self.fail)("reload", r.strip()[:160])
 
+    def phase_lag_note(self):
+        """/multiverse perf lag on a running server: the note reaches the log and names a world and an entity."""
+        self.run("forceload add 0 0")
+        self.run("summon minecraft:armor_stand 8 200 8 {NoGravity:1b,Tags:[\"smoke_lag\"]}")
+        time.sleep(1)
+        before = len(self.server.snapshot())
+        self.run("multiverse perf lag")
+        note = []
+        end = time.time() + 40
+        while time.time() < end and not any("minecraft:armor_stand:" in ln for ln in note):
+            time.sleep(1)
+            note = self.server.snapshot()[before:]
+        head = next((ln.split("lag note:", 1)[1].strip() for ln in note if "lag note:" in ln), "")
+        good = head and any("world minecraft:overworld:" in ln for ln in note) and any("minecraft:armor_stand:" in ln for ln in note)
+        (self.ok if good else self.fail if self.args.strict else self.skip)("lag-note", head or "no note in the log within 40 s")
+        self.run("kill @e[tag=smoke_lag]")
+        self.run("forceload remove 0 0")
+
     SELFTEST_RE = re.compile(r"^selftest (\S+) (OK|FAIL)[: ]\s*(.*)$", re.M)
 
     def phase_selftests(self):
@@ -783,6 +801,7 @@ class Smoke:
                 self.phase_floors()
                 self.phase_party()
                 self.phase_selftests()
+                self.phase_lag_note()
             self.scan_log("run")
             if self.args.restart and ran:
                 self.phase_restart()

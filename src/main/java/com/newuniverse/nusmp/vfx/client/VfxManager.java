@@ -137,6 +137,7 @@ public final class VfxManager {
         register(new ElementShapesLayer());
         register(new AuraLayer());
         register(new TimeMagicLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.BlackThunderLayer());
         register(new FireSpellLayer());
         register(new WaterSpellLayer());
         register(new WindSpellLayer());

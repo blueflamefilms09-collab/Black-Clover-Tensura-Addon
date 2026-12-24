@@ -11,7 +11,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Why: the owner cannot guess which part of the mod is slow. {@code /multiverse perf on|off|report|reset} (operators, permission level 2) switches the server-side {@link PerfProbe} and
+ * Why: the owner cannot guess which part of the mod is slow. {@code /multiverse perf on|off|report|reset|lag} (operators, permission level 2) switches the server-side {@link PerfProbe} and
  * prints its ten most expensive sections (name, calls, average, rolling average, maximum, milliseconds of work per second), the state of the per-tick budgets (how much was asked, granted and
  * dropped) and the active settings. It adds a {@code perf} child to the {@code /multiverse} root that {@code MultiverseCommands} registers: the command dispatcher merges two registrations of
  * the same literal, so that file does not change. The client has the twin {@code /anime_multiverse perf} ({@code client.perf.PerfClient}) for the client sections.
@@ -26,6 +26,7 @@ public final class PerfCommands {
                 .then(Commands.literal("on").executes(ctx -> switchTo(ctx, true)))
                 .then(Commands.literal("off").executes(ctx -> switchTo(ctx, false)))
                 .then(Commands.literal("report").executes(PerfCommands::report))
+                .then(Commands.literal("lag").executes(PerfCommands::lag))
                 .then(Commands.literal("reset").executes(PerfCommands::reset))
                 .then(Commands.literal("settings").executes(PerfCommands::settings))));
     }
@@ -45,6 +46,14 @@ public final class PerfCommands {
 
     private static int report(CommandContext<CommandSourceStack> ctx) {
         for (String line : serverReport()) say(ctx, line, ChatFormatting.AQUA);
+        return 1;
+    }
+
+    /** One sample now, told to whoever asked. */
+    private static int lag(CommandContext<CommandSourceStack> ctx) {
+        if (LagNotes.sampling()) return 0;
+        sayKey(ctx, "anime_multiverse.perf.server.lag", "Watching the server for 100 ticks...", ChatFormatting.GOLD);
+        LagNotes.start(line -> say(ctx, line, ChatFormatting.AQUA));
         return 1;
     }
 

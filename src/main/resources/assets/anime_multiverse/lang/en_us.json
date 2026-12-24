@@ -1,4 +1,5 @@
 {
+  "anime_multiverse.black_cat.awakening.no_room": "No room to step.",
   "subtitles.entity.anime_multiverse.zagred_word": "Zagred speaks",
   "subtitles.entity.anime_multiverse.zagred_seal": "Zagred commands stillness",
   "subtitles.entity.anime_multiverse.zagred_fall": "Zagred commands the fall",
@@ -23850,6 +23851,7 @@
   "anime_multiverse.skill.grimoire.description": "Your grimoires in one skill. The modes are the pages of the open book; Next Book turns to your other one. Taking a grimoire in hand opens it.",
   "anime_multiverse.skill.mode.grimoire_next_book": "Next Book",
   "anime_multiverse.grimoire.one": "Your grimoires are one skill now: Grimoire.",
+  "anime_multiverse.perf.server.lag": "Watching the server for 100 ticks...",
   "gamerule.nusmpUseOneForAll": "Skill: One For All",
   "effect.anime_multiverse.sore_arm": "Sore Arm",
   "key.anime_multiverse.ofa_power": "One For All: power (hold, then scroll)",

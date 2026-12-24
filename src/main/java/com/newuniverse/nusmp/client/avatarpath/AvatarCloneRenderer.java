@@ -121,7 +121,7 @@ public final class AvatarCloneRenderer extends CloneRenderer {
         boolean helmet = !e.getItemBySlot(EquipmentSlot.HEAD).isEmpty();
         String f = look.family();
         if (!(f.equals("WIGHT") && (s.cut() > 0 || d.hat() != null))) head(d.raceHead(), d.raceTexture(), body, pose, buffers, light);      // its hood would sit in the new hair or hat
-        parts(d.race(), d.raceTexture(), body, false, s.outfit() == 0 && !chestOn, s.outfit() == 0 && !chestOn, pose, buffers, light);
+        if (d.race() != null) parts(d.race(), d.raceTexture(), body, false, s.outfit() == 0 && !chestOn, s.outfit() == 0 && !chestOn, pose, buffers, light);
         if (d.outfit() != null) {
             parts(d.outfit(), d.outfitTexture(), body, AvatarLooks.BODIES.get(f).slim(), !chestOn, !chestOn && !legsOn, pose, buffers, light);
             if (!chestOn) {
