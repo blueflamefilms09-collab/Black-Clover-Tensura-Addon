@@ -227,3 +227,6 @@ Tuning (owner): plant summons now stand 0.65-0.9 block tall (Summons.plantScale;
 
 ## Six followers redone (owner: "put all six in")
 Mousey, Denka, Hopper, Amaebi, Chappy, Jack: vanilla-mob style (tools/blockbench/followers_v2: gen.py, build.js in Blockbench through its API, install.py), scaled to rank height, card pictures re-rendered. REPLACED; the previous models are kept as summon_<id> and drawn with the client setting summoner.newModels = false. No new cost: 12-31 boxes each, fewer than before. No new admin command or advancement (no new content). Not seen in game.
+
+## Party skills showed only one move (fixed)
+PartyHeroSkill had no `nextMode`, so the mode wheel never left the first move (all 27 skills, Krena's included). Fixed; no numbers changed. PartyWheelTest guards it. Not tried in game. The same omission exists in ClientUnderContract, SilverTongue, God/Creator of Avatars and Adolla Burst (other lanes, untouched).
