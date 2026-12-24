@@ -77,7 +77,11 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             if (s == e || own && Math.max(s[1], e[1]) > 1.1f) continue;
             bolt(on(feet, dir, s, 1.12f), on(feet, dir, e, 1.12f), 0.026f * p * k, 0.4f, 2, beat + i, 0.6f);
         }
-        if (own) return;
+        if (own) {                                                            // so you see that you are awakened: thin arcs climb at both edges of the view
+            for (int w = -1; w <= 1; w += 2)
+                bolt(on(feet, dir, new float[]{w * 0.95f, 0.75f, 0.95f}, 1f), on(feet, dir, new float[]{w * (1.05f + 0.1f * off(beat, w, 9)), 1.5f, 1.15f}, 1f), 0.03f * p * k, 0.5f, 2, beat + 20 + w, 0.8f);
+            return;
+        }
         for (int w = -1; w <= 1; w += 2) {
             Vector3f last = on(feet, dir, new float[]{w * 0.12f, 0.95f, -0.2f}, 1f);
             for (int i = 1; i <= 6; i++) {
@@ -94,19 +98,25 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         }
     }
 
-    /** The awakening: the strike, the blast, then the tiger rises behind her, roars, and leaps out over her head. */
+    /** The awakening: the strike, the blast, then the tiger forms over her head, roars, turns and leaps away. */
     private void burst(Vector3f feet, Vector3f dir, float age, float duration, float p, long beat, long seed) {
         boolean own = inHead(feet);
         float grow = back(seg(age, 7, 13)), gone = seg(age, duration - 5, duration), leap = ease(seg(age, duration - 9, duration));
         if (grow > 0 && gone < 1) {
             float roar = ease(seg(age, 12, 15)) * (1 - ease(seg(age, duration - 8, duration - 5)));
-            Vector3f at = new Vector3f(feet).add(0, (1.4f + 2.5f * Math.min(1, grow)) * p, 0).add(new Vector3f(dir).mul((-1.9f + 5.5f * leap) * p));
-            tiger.draw(at, dir, 0.19f * p * grow * (1 - gone), 6 + 50 * roar + 3 * roar * Mth.sin(age * 4f), 14 * roar - 10 * leap, age, seed, false);
-            Vector3f mouth = new Vector3f(at).add(new Vector3f(dir).mul(2.4f * p));
-            glowAt(at, 4.2f * p * grow * (1 - gone), 0.35f);
+            // over her head and a little ahead, never behind: your own third-person camera is there. It roars half turned to whoever watches, so everyone sees the face, then turns and leaps
+            Vector3f at = new Vector3f(feet).add(0, ((own ? 1.2f : 2.1f) + 1.6f * Math.min(1, grow)) * p, 0).add(new Vector3f(dir).mul(((own ? 4.4f : 0.8f) + 5f * leap) * p));
+            float turn = ease(seg(age, duration - 11, duration - 7));
+            Vector3f cam = new Vector3f(-at.x, 0, -at.z).div(Math.max(0.1f, (float) Math.hypot(at.x, at.z)));
+            Vector3f look = new Vector3f(-dir.z, 0, dir.x).add(cam.mul(0.55f)).normalize().lerp(dir, turn);
+            if (look.lengthSquared() < 1e-3f) look.set(dir); else look.normalize();
+            grow *= clear(at, 1.2f * p, 2.6f);
+            tiger.draw(at, look, 0.145f * p * grow * (1 - gone), 6 + 50 * roar + 3 * roar * Mth.sin(age * 4f), 14 * roar - 10 * leap, age, seed, false);
+            Vector3f mouth = new Vector3f(at).add(new Vector3f(look).mul(1.9f * p));
+            glowAt(at, 3.2f * p * grow * (1 - gone), 0.35f);
             for (int i = 0; i < 2; i++) {
                 float t = seg(age, 14 + i * 4, 21 + i * 4);
-                if (t > 0 && t < 1) mesh.ring(new Vector3f(mouth).add(new Vector3f(dir).mul(2.4f * t)), dir, (0.5f + 2.3f * t) * p, 0.1f * (1 - t), HOT, 14);
+                if (t > 0 && t < 1) mesh.ring(new Vector3f(mouth).add(new Vector3f(look).mul(2f * t)), look, (0.4f + 1.7f * t) * p, 0.09f * (1 - t) * clear(mouth, 1.5f, 1.5f), HOT, 14);
             }
         }
         float strike = 1 - ease(seg(age, 6, 10));
@@ -156,7 +166,8 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         }
         for (int i = 0; i < 3; i++) {
             float t = seg(age, 0.6f + i * 0.8f, 6.6f + i * 0.8f);
-            if (t > 0 && t < 1) mesh.ring(new Vector3f(a).lerp(b, 0.2f + 0.3f * i), way, (0.35f + 0.9f * ease(t)) * p, 0.07f * (1 - t), i == 1 ? HOT : RIM, 12);
+            Vector3f c = new Vector3f(a).lerp(b, 0.2f + 0.3f * i);
+            if (t > 0 && t < 1 && c.lengthSquared() > 4f) mesh.ring(c, way, (0.35f + 0.9f * ease(t)) * p, 0.07f * (1 - t), i == 1 ? HOT : RIM, 12);
         }
         blocks(a, seg(age, 0, 9), 6, 1.2f, 0.09f * p, seed + 3);
         float land = seg(age, 2.5f, duration);
@@ -230,9 +241,16 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
     private static float off(long seed, int i, int salt) { float h = ElementFx.hash(seed, i, salt) * 2 - 1; return Math.signum(h) * (0.35f + 0.65f * Math.abs(h)); }
 
     private void rod(Vector3f a, Vector3f b, float half, float glow) {
+        Vector3f near = new Vector3f(b).sub(a);                            // the point of the bar closest to the camera (the origin)
+        near.mul(Mth.clamp(-near.dot(a) / Math.max(1e-6f, near.lengthSquared()), 0f, 1f)).add(a);
+        half *= clear(near, 0.35f, 1.6f);
+        if (half <= 0.002f) return;
         mesh.rimmedBar(a, b, half, Math.max(0.012f, half * 0.38f), CORE, RIM);
         light(a, b, half * 5f + 0.08f, 0.5f * glow);
     }
+
+    /** 0 when the camera is within {@code r} of a piece, 1 from {@code r + over} on: nothing of the effect may cover the screen. */
+    private static float clear(Vector3f c, float r, float over) { return Mth.clamp((c.length() - r) / over, 0f, 1f); }
 
     /** Broken blocks thrown out of a point; they turn, fall and shrink. */
     private void blocks(Vector3f c, float t, int n, float far, float half, long seed) {
@@ -242,6 +260,8 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             float ang = i * 2.4f + ElementFx.hash(seed, i, 11), up = 0.25f + ElementFx.hash(seed, i, 12), d = far * (0.45f + 0.55f * ElementFx.hash(seed, i, 13)) * k, h = half * (0.6f + 0.6f * ElementFx.hash(seed, i, 14)) * (1 - t * t), turn = ang + t * 5;
             Vector3f at = new Vector3f(c).add(Mth.cos(ang) * d, up * far * 0.55f * k - 1.2f * t * t, Mth.sin(ang) * d);
             Vector3f x = new Vector3f(Mth.cos(turn), Mth.sin(turn) * 0.6f, Mth.sin(turn) * 0.8f).normalize(), y = new Vector3f(x).cross(0, 0, 1).normalize(), z = new Vector3f(x).cross(y);
+            h *= clear(at, 0.4f, 1.6f);
+            if (h <= 0.002f) continue;
             x.mul(h); y.mul(h); z.mul(h);
             if (i % 3 == 0) mesh.box(at, x, y, z, i % 2 == 0 ? HOT : RIM);
             else { mesh.rim(at, x, y, z, 0.022f, RIM); mesh.box(at, x, y, z, CORE); }

@@ -74,6 +74,7 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **NEW:** small Shinso display (`SystemHud.compact`, ring with the sword's level and three thin bars). `compactShinso = false` in `nusmp/nusmp-multiverse-client.toml` gives the **KEPT** old panel.
 - **Cost:** at most 27 cubes and one spring step (10 floats a player) per Black Cat in view, none past 64 blocks; at most 2,000 vertices per thunder effect, 8 full ones a frame, one bolt past 48 blocks; no new packets.
 - **Admin:** `/blackcat race <player> 1..6`, `evolve`, `status` (rank and id), `deed`, `ready`. Picture run: commit tokens `[clientshot] [shot-blackcat]`.
+- **Seen in a game (screenshot run):** the first run showed the awakening tiger and the step trail covering the caster's own third-person camera; the tiger now forms over her head, turned to the viewer, and every piece thins out near a camera. The preview has the caster's own cameras now (`*_own_*` scenes).
 - **Models:** ears, tail and dagger are script-made (fallback: no Blender or Blockbench in the session).
 - **Open:** TR Nightmares draws its own ears and tail on every race in the `tensura:beastfolk` tag, ours included, so ours stay hidden there (`showCatParts = AUTO`) until the owner decides. Leaving the tag would stop theirs,
   but Tensura's Godwolf Sense asks for that tag, so it would need a small mixin; what else TR Nightmares ties to the tag is unknown (its jar is not here).

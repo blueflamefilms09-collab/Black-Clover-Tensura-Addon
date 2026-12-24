@@ -110,6 +110,7 @@ public final class SystemHud {
         g.pose().pushPose();
         g.pose().translate(spot[0], spot[1], 0f);
         var font = mc.font;
+        g.fill(14, 0, CW, total, 0x800A1022);                                                            // a thin dark sheet, so the letters read over a bright weapon or snow
         g.fill(5, 4, 23, 23, 0xB00A1022);
         com.mojang.blaze3d.systems.RenderSystem.enableBlend();
         g.blit(RING, 0, 0, 28, 29, 0, 0, 84, 88, 84, 88);

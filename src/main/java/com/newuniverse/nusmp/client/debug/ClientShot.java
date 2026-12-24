@@ -337,7 +337,7 @@ public final class ClientShot {
             case 400 -> {                                                                    // the Black Cat race: ears and tail, the black thunder, the dagger and the small Shinso display (commit token [shot-blackcat])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
-                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 0", "blackcat race @s 1"})
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "difficulty normal", "clear @s", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 0", "blackcat race @s 1"})
                         sp.server.getCommands().performPrefixedCommand(cmd, c);
                 });
                 mc.setScreen(null);
@@ -356,23 +356,25 @@ public final class ClientShot {
             case 409 -> {
                 shot(mc, "blackcat_09_aura_first_person");
                 onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "summon minecraft:husk ~ ~ ~3 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:500}],Health:500f}"));
+                mc.options.hideGui = false;                                          // the hand is part of the first-person picture
                 stage = 410; wait = 30;
             }
             case 410 -> { thunder(mc, p, 2); stage = 411; wait = 7; }
             case 411 -> { shot(mc, "blackcat_10_fang_a"); stage = 412; wait = 6; }
-            case 412 -> { shot(mc, "blackcat_11_fang_b"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); onServer(mc, p, sp -> com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp)); stage = 413; wait = 20; }
+            case 412 -> { shot(mc, "blackcat_11_fang_b"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); onServer(mc, p, sp -> com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp)); stage = 413; wait = 20; }
             case 413 -> { thunder(mc, p, 2); stage = 414; wait = 8; }
             case 414 -> { shot(mc, "blackcat_12_fang_third_person"); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "kill @e[tag=shot]")); stage = 415; wait = 40; }
             case 415 -> { thunder(mc, p, 1); stage = 416; wait = 5; }
             case 416 -> {
                 shot(mc, "blackcat_13_step");
                 p.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, new net.minecraft.world.item.ItemStack(com.newuniverse.nusmp.shishou.ShishouItems.itemFor(com.newuniverse.nusmp.shishou.ShishouForms.DAGGERS)));
+                mc.options.hideGui = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 stage = 417; wait = 30;
             }
-            case 417 -> { shot(mc, "blackcat_14_dagger_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 418; wait = 15; }
-            case 418 -> { shot(mc, "blackcat_15_dagger_third_person"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); shinsoNumbers(true); stage = 419; wait = 10; }
-            case 419 -> { shot(mc, "blackcat_16_display_new"); shinsoNumbers(false); stage = 420; wait = 10; }
+            case 417 -> { shot(mc, "blackcat_14_dagger_first_person"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 418; wait = 15; }
+            case 418 -> { shot(mc, "blackcat_15_dagger_third_person"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shinsoNumbers(true); stage = 419; wait = 10; }
+            case 419 -> { shot(mc, "blackcat_16_display_new"); mc.getToasts().clear(); shinsoNumbers(false); stage = 420; wait = 10; }
             case 420 -> { shot(mc, "blackcat_17_display_old"); shinsoNumbers(true); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
