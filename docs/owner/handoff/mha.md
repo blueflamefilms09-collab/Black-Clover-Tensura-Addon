@@ -51,3 +51,11 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 - CHANGED: in first person you no longer see the rings of your own orders round you. Others and third person are unchanged.
 - KEPT: the old look, with client setting `ownRingsFirstPerson = true`. Sanctuary's rings are unchanged (as before, it is never faded).
 - Not seen in a game yet.
+
+## Game rules for skills, and a "Multiverse of Anime" heading
+
+- NEW: a game rule `nusmpUse<SkillName>` for every skill except grimoires (books, magic types, pages). Off = cannot be pressed or toggled, a toggled one turns off; the skill is kept. Always-on passive parts of a skill are NOT stopped.
+- NEW: the Edit Game Rules screen shows all of the mod's rules under "Multiverse of Anime" (top). Not seen in a game.
+- REPLACED: the client setting `ownRingsFirstPerson` (never released) with the game rule `nusmpOwnRingsFirstPerson`.
+- CHANGED: New Order now follows only `nusmpNewOrder` (on by default); the server config `newOrder` no longer counts, so New Order is on unless the rule is off.
+- KEPT: every other rule and config. No new grimoire rules (owner: theme rules later).

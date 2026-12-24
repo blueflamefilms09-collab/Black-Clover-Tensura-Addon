@@ -117,7 +117,7 @@ public final class NewOrderLayer extends AbstractVfxLayer {
         Rule rule = OrderRules.fxRule(inst.seed);
         boolean mine = own(inst, rule);
         mesh.begin(age > 60f && mine ? out * 0.3f : out);
-        mesh.noRings(mine && !OrderLookConfig.ownRings());
+        mesh.noRings(mine && !OrderRules.ownRingsSeen);
         float gap = Math.max(0f, at.length() - inst.power);                 // from a wide field you measure to its edge
         if (gap * gap > SIMPLE_BEYOND_SQR || ++full > FULL) mesh.ring(up(at, 0.3f), UP, inst.power * in, 0.08f + inst.power * 0.015f, inst.color, 20);
         else scene(rule, phase, at, phase == OrderRules.FX_HOLD ? ctx.rel(inst.to(ctx)).sub(at) : way(inst, ctx, at), inst.power, age, in, out, inst.color, ctx.detail, inst.seed);

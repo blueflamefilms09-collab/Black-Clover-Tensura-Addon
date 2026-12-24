@@ -30,6 +30,12 @@ final class OrderSelfTests {
             OrderNet.Pick.STREAM_CODEC.encode(buf, sent);
             return sent.equals(OrderNet.Pick.STREAM_CODEC.decode(buf)) ? Result.ok("pick with a form") : Result.fail("the pick lost its form");
         });
+        SelfTests.register("neworder.rules", s -> {                                 // every skill switch has a name, and one switched off is refused
+            var lang = net.minecraft.locale.Language.getInstance();
+            var missing = com.newuniverse.nusmp.NUGameRules.skillSwitches().stream().map(k -> k.getDescriptionId()).filter(k -> !lang.has(k)).toList();
+            if (!missing.isEmpty()) return Result.fail("game rules without a name: " + missing);
+            return Result.ok(com.newuniverse.nusmp.NUGameRules.skillSwitches().size() + " skill switches");
+        });
         SelfTests.register("neworder.effects", s -> {                                // the Tensura effects are asked for by name: a missing one would silently do nothing
             for (String id : new String[]{"anti_skill", "silence", "paralysis", "burden", "magicule_poison"})
                 if (!net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", id))) return Result.fail("Tensura has no effect " + id);

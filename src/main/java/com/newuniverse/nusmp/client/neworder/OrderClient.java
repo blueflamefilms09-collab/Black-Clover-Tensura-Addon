@@ -43,7 +43,11 @@ public final class OrderClient {
 
     private static OrderNet.Seal[] empty() { OrderNet.Seal[] s = new OrderNet.Seal[OrderNet.Seals.COUNT]; java.util.Arrays.fill(s, OrderNet.Seal.EMPTY); return s; }
 
+    /** For the client screenshot run: the rule wheel, or the Orders screen. */
+    public static void openForShot(boolean book) { Minecraft.getInstance().setScreen(book ? new OrderBookScreen(Rule.VACUUM) : new OrderWheelScreen()); }
+
     public static void init(IEventBus modBus) {
+        com.newuniverse.nusmp.client.GameRuleSection.register();
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(WHEEL));
         modBus.addListener(SteelLayer::addLayers);
         GiantCopy.init(modBus);

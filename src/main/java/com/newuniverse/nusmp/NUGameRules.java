@@ -23,6 +23,30 @@ public final class NUGameRules {
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
+    private static GameRules.Key<GameRules.BooleanValue> OWN_RINGS;
+    private static final java.util.Map<net.minecraft.resources.ResourceLocation, GameRules.Key<GameRules.BooleanValue>> SKILL_SWITCHES = new java.util.LinkedHashMap<>();
+
+    /** "sword_saint" -> "nusmpUseSwordSaint". */
+    public static String skillRule(String id) {
+        StringBuilder b = new StringBuilder("nusmpUse");
+        for (String part : id.split("_")) if (!part.isEmpty()) b.append(Character.toUpperCase(part.charAt(0))).append(part.substring(1));
+        return b.toString();
+    }
+
+    public static boolean skillOn(Level l, net.minecraft.resources.ResourceLocation skill) {
+        var key = SKILL_SWITCHES.get(skill);
+        return key == null || rule(l, key, true);
+    }
+
+    public static boolean anySkillOff(Level l) {
+        for (var key : SKILL_SWITCHES.values()) if (!rule(l, key, true)) return true;
+        return false;
+    }
+
+    public static java.util.Collection<GameRules.Key<GameRules.BooleanValue>> skillSwitches() { return SKILL_SWITCHES.values(); }
+
+    public static boolean ownRings(Level l) { return rule(l, OWN_RINGS, false); }
+
     public static void init() {
         if (ZAGRED_BOSS != null) return;
         GameRules.Category c = GameRules.Category.MISC;
@@ -50,6 +74,12 @@ public final class NUGameRules {
         NEW_ORDER = GameRules.register("nusmpNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
         THREAT_MATCH = GameRules.register("nusmpThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
         EARNED_STAIRS = GameRules.register("nusmpEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)
+        OWN_RINGS = GameRules.register("nusmpOwnRingsFirstPerson", c, GameRules.BooleanValue.create(false));   // true = you see the rings of your own orders round you in first person
+        for (var skill : com.newuniverse.nusmp.skill.NUSkills.SKILLS.getEntries()) {                            // one switch a skill; grimoires get theme rules later
+            String id = skill.getId().getPath();
+            if (id.startsWith("book_") || id.startsWith("grimoire") || id.startsWith("page_") || id.equals("new_order")) continue;   // New Order has nusmpNewOrder
+            SKILL_SWITCHES.put(skill.getId(), GameRules.register(skillRule(id), c, GameRules.BooleanValue.create(true)));
+        }
         DUNGEON_NO_FLIGHT = GameRules.register("nusmpDungeonNoFlight", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = players may fly in the Mega-Dungeon (the server setting noSkipping.noFlight must be on too)
     }
 
