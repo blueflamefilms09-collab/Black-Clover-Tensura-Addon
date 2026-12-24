@@ -296,4 +296,5 @@ The owner's log of 2026-12-24 (7.38.0) shows about 3 ticks a second for 91 s (09
 **ADMIN:** `/avatarpath order <number> train|work`; the rest as before.
 **COST (worst case):** Train or Work: once per 5 s per avatar that is out, one monster search in a 32 block box, or 1,445 block reads and at most 8 crops cut. Legion: at most 12 small chunk tickets for 20 s. Projection: one look packet at the start and end to nearby players. No new entities, nothing per tick.
 **TESTS:** new self-test `avatarpath.wear` (borrowed skills and their return, form, field, training, a real landing far away), `avatarpath.powers` (a far avatar goes home after Legion, Convergence), `avatarpath.order`.
+**SEEN IN GAME PICTURES:** the projected form, the Orders page, all 18 class armours on a player (system_avatars_50, 3, 51). **ALSO FIXED:** the self-tests' stand-in players looked 0 to 6 degrees aside at random, so the hero bow test failed now and then.
 **CAVEATS:** walking to a field and fights on Train were not watched in play. Harpies have no wings and long hair does not sway: new looks, they wait for a preview and the owner's yes.
