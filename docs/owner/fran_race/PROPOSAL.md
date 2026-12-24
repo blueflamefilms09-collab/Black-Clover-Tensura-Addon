@@ -162,3 +162,4 @@ Each one has its own server setting (on or off). The server decides; state is pe
 7. Grimoire: "maybe". Working default: allowed, with a server setting to forbid it.
 8. Not understood: explained, answer pending (recommendation: (a), whoever holds the sword right now).
 9. Bond buffs: yes ("?"): keep Twin Cast, Shared Skills, Sword Armour; Black Thunder Blade and Faster Bond Growth waiting for a clearer yes. Numbers come after a first try.
+- Answer 4 (owner, 2026-12-24): a MIX of A and B: small lightning traits on steps 1-2 (Storm Hide, Static Claws, as in section 3) AND the one Unique skill (Black Thunder Awakening) at step 3. This is what section 3 and 4 already describe. Answer 8 still pending (recommendation (a)).
