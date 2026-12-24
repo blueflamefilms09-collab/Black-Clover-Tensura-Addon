@@ -55,7 +55,7 @@ Asked for by the owner on 2026-12-24.
   eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
 - **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size.
 - **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
-  and a stem on pale ground.
+  on pale ground. The stems of the three-, four- and five-leaf emblems now grow out of the leaves.
 - **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.
 - **Back to before:** server setting `GRIMOIRE_UNIQUE_LOOKS` off = every book as drawn; `visual.cloverGrimoires` off = the older books.
 - **Admin:** `/anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>` (`own` = back to the rolled one).

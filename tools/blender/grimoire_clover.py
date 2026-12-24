@@ -225,9 +225,12 @@ def split(right, gap=.16):
 def loops(shape):
     pi = math.pi
     heart = [(x, y - 2.15) for x, y in leaf(0, 2.75, 4)]
-    if shape == "THREE_LEAF": return [[(-.16, -.2), (.16, -.2), (.22, -1.35), (.62, -2.3), (.12, -2.3), (-.12, -1.35)]] + [[(x, y + .12) for x, y in leaf(a, 1.52)] for a in (0, 2 * pi / 3.15, -2 * pi / 3.15)]
-    if shape == "FOUR_LEAF": return [leaf(pi / 4 + i * pi / 2, 1.62) for i in range(4)]
-    if shape == "FIVE_LEAF": return [[(x + .42 * math.sin(a), y + .42 * math.cos(a)) for x, y in leaf(a, 1.95, 4, .74)] for a in (i * 2 * pi / 5 for i in range(5))] + [[(-.10, -.9), (.10, -.9), (.34, -3.1), (-.02, -3.1)]]
+    # a clover hangs together: the leaves meet in a small knot, and the stem grows out of it with a bend
+    knot = lambda r: [(r * math.cos(i * pi / 4), r * math.sin(i * pi / 4)) for i in range(8)]
+    stem = lambda end, w: bez((-w, .1), (-w, -.9), (-w * .6, -1.6), (.30, end), 4) + bez((.30 + 2.6 * w, end + .06), (w * 1.6, -1.6), (w, -.9), (w, .1), 4)
+    if shape == "THREE_LEAF": return [stem(-2.75, .15), knot(.34)] + [leaf(a, 1.62) for a in (0, 2 * pi / 3.3, -2 * pi / 3.3)]
+    if shape == "FOUR_LEAF": return [stem(-3.0, .15), knot(.36)] + [[(x + .20 * math.sin(a), y + .20 * math.cos(a)) for x, y in leaf(a, 1.62, wide=.90)] for a in (pi / 4 + i * pi / 2 for i in range(4))]
+    if shape == "FIVE_LEAF": return [stem(-3.2, .14), knot(.50)] + [[(x + .30 * math.sin(a), y + .30 * math.cos(a)) for x, y in leaf(a, 1.95, 4, .74)] for a in (i * 2 * pi / 5 for i in range(5))]
     if shape == "SPADE": return [spade()]
     if shape == "DOUBLE_SPADE": return [spade(.68, -1.35, .35), spade(.68, 1.35, -.35)]
     if shape == "TRIPLE_SPADE": return [spade(.60, 0, 1.15), spade(.60, -1.4, -1.0), spade(.60, 1.4, -1.0)]
@@ -254,7 +257,7 @@ def emblem(k, shape):
         area = sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(pts, pts[1:] + pts[:1]))
         if area < 0: pts.reverse()
         mx, my = sum(p[0] for p in pts) / len(pts), sum(p[1] for p in pts) / len(pts)
-        k.solid(pts, 0, .16, em, dome=None if shape == "THREE_LEAF" and i == 0 else (mx, my, .34), open_=True)
+        k.solid(pts, 0, .16, em, dome=None if i == 0 and shape in ("THREE_LEAF", "FOUR_LEAF", "FIVE_LEAF") else (mx, my, .34), open_=True)
 
 
 def write(fh, name, k):
