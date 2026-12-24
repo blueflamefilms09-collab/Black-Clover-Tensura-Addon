@@ -22896,6 +22896,7 @@
   "advancement.anime_multiverse.landmarks.first_unique.desc": "\"There is only one of this in the whole world, and it is yours.\"",
   "advancement.anime_multiverse.landmarks.first_ultimate.title": "Ultimate",
   "advancement.anime_multiverse.landmarks.first_ultimate.desc": "\"Beyond Unique there is one more door, and you just walked through it.\"",
+  "shishou.tooltip.throw": "Right click: throw. He hits what is in his path and flies back to you.",
   "anime_multiverse.skill.msg.avatarpath.need_vessel": "Hold a vessel in your off hand: %s.",
   "anime_multiverse.skill.msg.avatarpath.vessel": "%s returns in a new vessel.",
   "anime_multiverse.skill.msg.avatarpath.ladder_done": "You have bought the whole ladder.",

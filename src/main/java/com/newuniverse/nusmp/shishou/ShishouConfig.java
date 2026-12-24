@@ -20,7 +20,7 @@ public final class ShishouConfig {
     public static final ModConfigSpec.IntValue DORMANT_KILLS, DORMANT_DAYS, RESERVE_DAYS, STEAL_SCALE, STORAGE_ROWS, MINION_LEASH,
             HUNT_RADIUS, HUNT_SCAN_TICKS, HUNT_EXAMINED, CHARGE_PERCENT, START_LEVEL, EXP_PERCENT, DAMAGE_PERCENT, FEED_PER_CLICK, FEED_GAP;
     /** Lane shinso-ui: the skill wheel (mode scroll) of the Shinso System skips what the wielder has not unlocked; the Shinso sword AI toggle (default on). */
-    public static final ModConfigSpec.BooleanValue WHEEL_ONLY_OPEN, SWORD_AI, LADY_AI;
+    public static final ModConfigSpec.BooleanValue WHEEL_ONLY_OPEN, SWORD_AI, LADY_AI, LOYALTY_THROW;
     private static final Map<ShishouSkill, ModConfigSpec.BooleanValue> SKILLS = new EnumMap<>(ShishouSkill.class);
 
     static {
@@ -61,6 +61,7 @@ public final class ShishouConfig {
         REQUIRE_MASTERY = b.comment("Potential Release (and the story that evolves the Shinso System into The System Lady) needs the Shinso System skill FULLY MASTERED. Mastery comes from the sword's ranks (the main source), meals, kills and pressing the System. false = the old behaviour: always usable, the story starts only at a quarter of the health.").define("requireShinsoMastery", true);
         WHEEL_ONLY_OPEN = b.comment("Scrolling the Shinso System skill's mode wheel shows only what you have unlocked (System, Potential Release, Telekinesis, the sword modes you bought, the casts whose skill you own), like the sword itself. false = the old wheel that lists every entry.").define("wheelShowsOnlyUnlocked", true);
         LADY_AI = b.comment("The System Lady's body (while her Authority acts) picks the highest-EP hostile near the wielder, moves to meet it and faces it instead of hovering at the shoulder. false = the old fixed shoulder spot.").define("systemLadyAi", true);
+        LOYALTY_THROW = b.comment("Throwing Shishou works like a Loyalty trident: he flies where you aim, hits what is in his path and comes back to your hand (right click in the base form). false = the old behaviour: Telekinesis sends him out as a hunting companion.").define("loyaltyThrow", true);
         SWORD_AI = b.comment("Shinso sword AI: when his owner is not controlling him, he picks the strongest hostile creature (highest EP) in reach as his own target and attacks it, also while thrown by Telekinesis. false = the old behaviour.").define("swordAi", true);
         b.pop();
         b.push("combat");
@@ -138,6 +139,7 @@ public final class ShishouConfig {
     public static boolean lockCasts() { return get(CAST_LOCK); }
     public static boolean requireMastery() { return get(REQUIRE_MASTERY); }
     public static boolean wheelOnlyOpen() { return get(WHEEL_ONLY_OPEN); }
+    public static boolean loyaltyThrow() { return get(LOYALTY_THROW); }
     public static boolean swordAi() { return get(SWORD_AI); }
     public static boolean ladyAi() { return get(LADY_AI); }
     public static boolean voice() { return get(VOICE); }

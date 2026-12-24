@@ -408,8 +408,70 @@ public class ShishouEntity extends PathfinderMob {
         serverTick();
     }
 
+    // ---------------------------------------------------------------- the loyalty throw
+    private static final int LOYAL_OUT_TICKS = 15, LOYAL_HITS = 8;
+    private static final double LOYAL_SPEED = 1.6, LOYAL_MAX_STEP = 3.0;                       // the step is also the length of the box he searches
+    private boolean loyal, loyalBack;
+    private int loyalTicks;
+    private float loyalDamage;
+    private Vec3 loyalDir = Vec3.ZERO;
+    private final java.util.Set<Integer> loyalStruck = new java.util.HashSet<>();
+
+    /** A thrown sword that flies straight out and comes back (no goals, no targets: nothing can talk him out of it). */
+    void beginLoyal(Vec3 look, float damage) {
+        loyal = true;
+        loyalDir = look.normalize();
+        loyalDamage = damage;
+        setNoAi(true);
+        setTarget(null);
+        setDeltaMovement(Vec3.ZERO);
+        setState(ShishouRules.STATE_AGGRO);
+    }
+
+    /** One tick of it: one ray, one small box, at most eight blows each way. About 24 blocks out, then home through anything. */
+    private void loyalTick(ServerLevel sl) {
+        ServerPlayer o = owner();
+        if (o == null || o.level() != sl) return;                                                  // bodyUpkeep brings him home
+        Vec3 from = position(), to;
+        loyalTicks++;
+        if (!loyalBack) {
+            to = from.add(loyalDir.scale(LOYAL_SPEED));
+            var wall = sl.clip(new net.minecraft.world.level.ClipContext(from, to, net.minecraft.world.level.ClipContext.Block.COLLIDER, net.minecraft.world.level.ClipContext.Fluid.NONE, this));
+            boolean hit = wall.getType() != net.minecraft.world.phys.HitResult.Type.MISS;
+            if (hit) to = wall.getLocation().subtract(loyalDir.scale(0.3));
+            loyalBlows(sl, o, from, to);
+            if (hit || loyalTicks >= LOYAL_OUT_TICKS) { loyalBack = true; loyalTicks = 0; loyalStruck.clear(); }
+        } else {
+            Vec3 home = o.position().add(0.0, 1.0, 0.0), way = home.subtract(from);
+            double d = way.length();
+            if (d < 1.6 || loyalTicks > 200) { ShishouService.recall(o); return; }
+            to = from.add(way.scale(Math.min(d, Math.min(LOYAL_MAX_STEP, LOYAL_SPEED + 0.05 * loyalTicks)) / d));
+            loyalBlows(sl, o, from, to);
+        }
+        Vec3 move = to.subtract(from);
+        if (move.lengthSqr() > 1.0e-6) {
+            setYRot((float) Math.toDegrees(Math.atan2(-move.x, move.z)));
+            yBodyRot = yHeadRot = getYRot();
+            setXRot((float) -Math.toDegrees(Math.atan2(move.y, move.horizontalDistance())));
+        }
+        setPos(to);
+        if (tickCount % 3 == 0) trail(sl);
+    }
+
+    private void loyalBlows(ServerLevel sl, ServerPlayer o, Vec3 from, Vec3 to) {
+        for (LivingEntity t : ShishouTargets.inPath(sl, this, o, from, to)) {
+            if (loyalStruck.size() >= LOYAL_HITS) return;
+            if (loyalStruck.add(t.getId())) com.newuniverse.nusmp.shishou.system.ShishouFormArts.thrownHit(o, sl, t, loyalDamage);
+        }
+    }
+
     private void serverTick() {
         ServerLevel sl = (ServerLevel) level();
+        if (loyal) {
+            if ((tickCount + getId()) % 20 == 0) ShishouService.bodyUpkeep(this, sl, sl.getGameTime());
+            if (!isRemoved()) loyalTick(sl);
+            return;
+        }
         long now = sl.getGameTime();
         if (strikeCooldown > 0) strikeCooldown--;
         if (bounceTicks > 0) bounceTicks--;
@@ -494,6 +556,7 @@ public class ShishouEntity extends PathfinderMob {
         tag.putBoolean("Minion", isMinion());
         if (ownerUuid != null) tag.putUUID("Owner", ownerUuid);
         tag.putInt("PetOrder", order.ordinal());
+        tag.putBoolean("Loyal", loyal);
     }
 
     @Override
@@ -505,5 +568,6 @@ public class ShishouEntity extends PathfinderMob {
         int s = tag.getInt("State");
         if (s == ShishouRules.STATE_DORMANT) makeDormant();
         else setState(ShishouRules.STATE_IDLE);
+        if (tag.getBoolean("Loyal")) { beginLoyal(Vec3.ZERO, 0f); loyalBack = true; }               // saved in mid flight: he comes straight home
     }
 }

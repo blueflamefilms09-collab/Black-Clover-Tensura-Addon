@@ -104,7 +104,7 @@ public final class ShishouGrantService {
         int level = rec.level();
         long learned = rec.learned();
         List<ShishouSkill> avail = ShishouModes.available(m, level, learned);
-        ShishouModes.Action a = ShishouModes.action(m, p.isShiftKeyDown(), avail.size(), ShishouConfig.petMode() && d.cap().form() == ShishouCap.Form.MINION);
+        ShishouModes.Action a = ShishouModes.action(m, p.isShiftKeyDown(), avail.size(), ShishouConfig.petMode() && !ShishouConfig.loyaltyThrow() && d.cap().form() == ShishouCap.Form.MINION);
         switch (a) {
             case ORDER -> ShishouService.cycleOrder(p);                                       // rework: Telekinesis + sneak while the sword is thrown (pet mode)
             case BORROW_CAST -> {

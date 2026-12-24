@@ -120,8 +120,9 @@ class ShishouSourceScanTest {
         int scans = 0;
         Matcher m = Pattern.compile("getEntitiesOfClass\\(").matcher(s);
         while (m.find()) scans++;
-        assertTrue(scans <= 4, "entity box queries stay in ShishouTargets.near, the clone cleanup, the hunt's one scan (ShishouGoals.scan) and the one aimed look of a throw (ShishouTargets.aimedPrey): " + scans);
+        assertTrue(scans <= 5, "entity box queries stay in ShishouTargets.near, the clone cleanup, the hunt's one scan (ShishouGoals.scan), the one aimed look of a throw (ShishouTargets.aimedPrey) and the flying sword's step (ShishouTargets.inPath): " + scans);
         assertTrue(code(read("shishou/ShishouTargets.java")).contains("cap"), "the scan helper is capped");
+        assertTrue(code(read("shishou/ShishouEntity.java")).contains("Math.min(LOYAL_MAX_STEP"), "the flying sword's step, and so its box, has a ceiling");
         // the only chunk load is the rare recovery
         Matcher c = Pattern.compile("getChunk\\(").matcher(s);
         int chunks = 0;
