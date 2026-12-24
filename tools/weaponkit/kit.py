@@ -115,7 +115,7 @@ class Weapon(Sword):
             sd = 1 if i % 2 == 0 else -1
             off = (wa if sd > 0 else wb)(s[k] / s[-1]) + 4 + 4 * R.random()
             m = np.array((*(c[k] + nrm[k] * sd * off), (R.random() - .5) * 6))
-            sz = .7 + .5 * R.random()
+            sz = (.7 + .5 * R.random()) * getattr(self, "mote_scale", 1.0)
             for ax in (np.array((1, 0, 0)), np.array((0, 0, 1))):
                 p = [m + ax * w / 2 * sz * sx + np.array((0, h / 2 * sz * sy, 0)) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
                 for o in (1, -1): self.quad("motes", p, self.rect(at, w, h), np.cross(ax, (0, 1, 0)) * o, 2)
