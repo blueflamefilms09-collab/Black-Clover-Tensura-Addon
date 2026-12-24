@@ -125,4 +125,16 @@ class OrderRulesTest {
         assertFalse(OrderRules.frees(Rule.GIANT, 2), "a great rule cannot use a small seal");
         assertTrue(OrderRules.frees(Rule.SHOVE, 2));
     }
+
+    /** Regeneration I heals when its time left is a multiple of 50. Renewed by the Sanctuary, it must heal as often as one that runs on: twice in 100 ticks. */
+    @Test
+    void sanctuaryDoesNotSpeedUpRegeneration() {
+        int heals = 0, left = OrderRules.BLESS_TICKS;
+        for (int t = 1; t <= 1000; t++) {
+            if (left % 50 == 0) heals++;
+            left--;
+            if (t % 20 == 0 && left <= OrderRules.BLESS_RENEW_TICKS) left = OrderRules.BLESS_TICKS;
+        }
+        assertEquals(20, heals);
+    }
 }

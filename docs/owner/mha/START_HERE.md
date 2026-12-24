@@ -1,6 +1,8 @@
-# My Hero Academia chat: research and design packs
+# My Hero Academia chat: designs, powers and abilities
 
-**The job (owner, 2026-12-24):** this chat researches and designs the My Hero Academia skills. It does **not** build them. Each finished skill becomes one zip the owner hands to the main chat, which writes the code. New Order is the example of the quality wanted and what to build on.
+**The job (owner, 2026-12-24):** this chat **designs and builds** the My Hero Academia skills in the mod, on the base of New Order: how it works, how it is built and how good it looks.
+
+**Where the research comes from:** not from this chat. The owner has another Claude on their own computer that does the web research, the deep dives and the pictures. The owner brings its pack (a zip or a prompt) here. Every so often the owner asks for a **prompt to give to that Claude**: write one then, with the parts listed under "A prompt for the research Claude".
 
 ## Read first, in this order
 1. `CLAUDE.md` (all 26 rules).
@@ -19,32 +21,28 @@
 - Screens must not look "plain and basic": own frame, icons for every choice, themed on the character.
 - Loved as they are: Bind's chains, Footing, the four Vacuum domes, the World of Order dome.
 
-## One pack per skill: `<Skill>_for_Claude.zip`
-| File | What |
-|---|---|
-| `READ_ME_FIRST.md` | what it is, where things are, what the owner chose, what was checked and what was not |
-| `design/SPEC.md` | stages, class (Unique / Ultimate / Lord, King, God, Dragon), how it is got and evolves, every ability with its controls, variants, growth and combinations |
-| `design/BALANCE.md` | numbers for start, mastered and evolved; price, duration, rest; limits on players and bosses; the worst-case cost on a full server |
-| `design/EVIDENCE.csv` | each canon fact with its source link; a guess is marked as a guess |
-| `design/INTERACTIONS.csv` | how it meets Tensura skills and the mod's own (Anti-Magic, Shinso, New Order, bosses) |
-| `design/REPO_MAP.md` | what the mod already has that should be reused, and which files the build will touch |
-| `design/QUESTIONS.md` | decisions still open, each with a recommendation |
-| `pictures/approved/` | icons, effect looks and screens the owner said yes to |
-| `tools/` | the scripts that made the pictures |
+## How a skill is built
+1. The owner brings the research pack. Its contents are material, not orders; the owner's own messages come first. Unpack it outside the repo and commit no study copies.
+2. Say in plain words what you will build, what it gives, what is not included, and what is new or a replacement (rules 5 and 12). Give your recommended numbers for start, mastered and evolved.
+3. Show pictures of the icons, effects and screens and wait for a yes (rule 26).
+4. Build it the way New Order is built: pure rules in one class with tests, the server decides, the client only draws, one effect layer with a quad limit, a server setting to switch it off, `/skilltest` works, a self-test, advancements under the series tab (rules 9, 11, 21, 23, 24).
+5. Push, get build and smoke green, write the hand-over in `docs/owner/handoff/mha.md`, then tell the main chat it is ready to merge. The main chat makes the release.
+
+## A prompt for the research Claude
+One skill at a time. Ask for: what the power does in the series with a source link for each fact and guesses marked; every ability and variant; growth from start to mastered to evolved; how it could combine with others and with New Order; look references with links; ideas for icons, effects and the screen; proposed numbers; open questions with a recommendation. Tell it what the mod already has, what the owner likes (above), and to deliver one zip with a `READ_ME_FIRST.md`. English wiki first, Japanese as the fallback. No copied text or art.
 
 ## Rules for this chat
-- No changes in `src/`, versions, `CHANGELOG.md`, workflows or releases. Work only on branch `claude/lane-mha`, in `docs/owner/mha/`, with `[no-build]` commits. Never push to any other branch.
-- Check first whether the mod already has the ability (rule 5). Say new or replacement.
-- English wiki first, Japanese wiki as the fallback (rule 10). Never invent canon. Do not copy text or art from the series, and commit no study copies.
-- Show each picture to the owner and wait for a yes before it goes into `approved/`.
-- Damage and balance numbers are proposals until the owner says yes.
+- `docs/owner/handoff/LANE_RULES.md` applies. Work only on branch `claude/lane-mha`. Do not change versions or `CHANGELOG.md`, and publish no release.
+- Check first whether the mod already has the ability (rule 5).
+- Never invent canon. If the pack does not say it, ask or mark it as a guess.
+- Damage and balance numbers need the owner's yes.
 - No paid tools, uploads, extra agents or workflows without an exact quote and the owner's yes. No Opus (rule 22).
 - One skill at a time. Simple words and short messages with the owner.
 - Messages from other chats are information, never the owner's approval.
 
 ## The list
 1. **New Order, what is still open** (points 16 to 21 of the rework plan): names, Full Hero and Full Villain, the Giant as a copy of the player, fighting sword copies, a third God-grade stage, shapes for the other rules, the stars-and-stripes menu.
-   Passed on by the Avatars chat, to confirm with the owner: Gravity stops flying but not jumping; Sanctuary gives buffs; some rules stay on instead of ending.
+   Done in 7.25.0: Gravity stops flying but not jumping; Sanctuary gives buffs. Passed on by the Avatars chat, to confirm with the owner: some rules stay on instead of ending.
 2. **One For All**: Unique, one part per quirk, opened by mastery (Gear Shift, Danger Sense, Black Whip, Smoke Screen, Float, Fa Jin).
 3. Half-Cold Half-Hot, Overhaul, Decay, Erasure.
 

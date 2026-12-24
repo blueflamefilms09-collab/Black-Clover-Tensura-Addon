@@ -177,6 +177,7 @@ public final class NewOrderEffects {
             }
             case WALL -> { if ((now & 1) == 0) return wall(p, s); }
             case FOOTING -> footing(p, s, now);
+            case GRAVITY -> { if (OrderConfig.gravityJump()) for (LivingEntity foe : s.touched) ground(foe); }
             default -> { }
         }
         return true;
@@ -321,6 +322,7 @@ public final class NewOrderEffects {
                     if (!friend(p, ally)) continue;
                     if (n++ >= OrderRules.SANCTUARY_ALLIES) break;
                     ally.getPersistentData().putLong(SAFE, p.level().getGameTime() + 25);
+                    if (OrderConfig.sanctuaryBuffs()) { bless(p, ally, MobEffects.REGENERATION); bless(p, ally, MobEffects.DAMAGE_RESISTANCE); }
                 }
             }
             default -> { }
@@ -360,16 +362,46 @@ public final class NewOrderEffects {
     private static void gravity(ServerPlayer p, Standing s) {
         Set<LivingEntity> now = new HashSet<>(SkillTargets.foes(p, s.at, s.radius));
         for (LivingEntity old : s.touched) if (!now.contains(old)) light(old);
+        boolean jump = OrderConfig.gravityJump();
         for (LivingEntity foe : now) {
-            NewOrderRuntime.buff(foe, Attributes.GRAVITY, HEAVY, 1.0);
-            NewOrderRuntime.buff(foe, Attributes.JUMP_STRENGTH, GROUNDED, -1.0);
             foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 1, false, false, true), p);
+            if (jump && !aloft(foe)) { NewOrderRuntime.buff(foe, Attributes.GRAVITY, HEAVY, 0); continue; }       // on its feet or in a jump: only slow
+            NewOrderRuntime.buff(foe, Attributes.GRAVITY, HEAVY, 1.0);
+            if (!jump) NewOrderRuntime.buff(foe, Attributes.JUMP_STRENGTH, GROUNDED, -1.0);
             com.newuniverse.nusmp.book.EnergyBridge.effect(foe, "burden", 25, 0);                       // Tensura: heavier still, and falls hurt more
             if (foe.onGround()) continue;
             foe.setDeltaMovement(foe.getDeltaMovement().x * 0.5, Math.min(foe.getDeltaMovement().y, -0.8), foe.getDeltaMovement().z * 0.5);
             foe.hurtMarked = true;
         }
         s.touched = now;
+    }
+
+    /** It flies, or is higher over the floor than a jump goes. */
+    private static boolean aloft(LivingEntity e) {
+        if (e.onGround() || e.isInWater() || e.isPassenger()) return false;
+        return flies(e) || e.level().noCollision(e, e.getBoundingBox().expandTowards(0, -OrderRules.JUMP_ROOM, 0));
+    }
+
+    private static boolean flies(LivingEntity e) {
+        return e.isFallFlying() || e instanceof Player p && p.getAbilities().flying || e.isNoGravity() || e instanceof net.minecraft.world.entity.FlyingMob || e instanceof net.minecraft.world.entity.animal.FlyingAnimal;
+    }
+
+    /** Every tick, no search: wings close and flight ends the moment it starts. A boss is only pulled once a second. */
+    private static void ground(LivingEntity e) {
+        if (!e.isAlive() || e.onGround() || !flies(e)) return;
+        if (e instanceof ServerPlayer f) {
+            if (f.isFallFlying()) f.stopFallFlying();
+            if (f.getAbilities().flying) { f.getAbilities().flying = false; f.onUpdateAbilities(); }
+        } else if (!BalanceLaw.isBoss(e)) {
+            Vec3 v = e.getDeltaMovement();
+            e.setDeltaMovement(v.x, Math.min(v.y, -0.4), v.z);
+        }
+    }
+
+    /** Level 1, and renewed only when it runs out: a renewal every second would make Regeneration heal faster than it should. */
+    private static void bless(ServerPlayer p, LivingEntity ally, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect) {
+        MobEffectInstance has = ally.getEffect(effect);
+        if (has == null || !has.isInfiniteDuration() && has.getDuration() <= OrderRules.BLESS_RENEW_TICKS) ally.addEffect(new MobEffectInstance(effect, OrderRules.BLESS_TICKS, 0, true, false, true), p);
     }
 
     private static void light(LivingEntity e) { NewOrderRuntime.buff(e, Attributes.GRAVITY, HEAVY, 0); NewOrderRuntime.buff(e, Attributes.JUMP_STRENGTH, GROUNDED, 0); }

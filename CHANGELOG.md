@@ -1,5 +1,14 @@
 # Changelog
 
+## 7.25.0: Gravity lets foes jump, Sanctuary gives buffs
+
+- **REPLACED:** Gravity (Themis): foes are slow and can jump, but cannot fly. Wings close, flight ends at once, flying creatures are pulled down (`gravityJump` off = no jumping and double weight, as before).
+- **NEW:** Sanctuary (Themis) gives you and your friends, 8 at most, Regeneration I and Resistance I while you stand within 16 blocks of its owner, on top of the 10 % less damage (`sanctuaryBuffs` off = only that).
+- **KEPT:** ids, prices, times, sizes and looks of both rules.
+- **COST:** Gravity: at most 24 foes per field, one look at a few flags per foe each tick, no search; a packet only when a player tries to fly. Sanctuary: no new search, two effects per friend every 5 s.
+- **ADMIN / TESTS:** `/skilltest grant <player> themis`; settings `gravityJump`, `sanctuaryBuffs`; one new unit test.
+- **NOT DONE / caveats:** not played in a game. The two effects last up to 6 s after you leave the Sanctuary. A flying boss is pulled down once a second, not held on the ground.
+
 ## 7.24.0: New Order and Themis, first rework from the owner's playtest
 
 - **NEW:** Vacuum has four airs (Airless, Poison, No Healing, Stolen Healing). Footing: walk, run and jump on air, real flight at full mastery and in Themis. Strong and Tough give real melee damage, armor and toughness that grow with mastery. A question on the screen asks which rule to drop when a third one is spoken. The Rule Wheel shows what a rule gives, how long it lasts and how to set it. Rules are spoken in chat; the great rules of Themis are heard by the whole server. `/neworder giveback`.

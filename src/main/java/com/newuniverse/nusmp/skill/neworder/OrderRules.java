@@ -70,8 +70,8 @@ public final class OrderRules {
             case SHOVE -> "The air throws foes back.";
             case HEAL_CUT -> "Its wounds stay open: less health, less healing.";
             case WORLD -> "One thing is forbidden here.";
-            case GRAVITY -> "Foes are heavy. Flyers fall.";
-            case SANCTUARY -> "Your friends take less damage.";
+            case GRAVITY -> "Foes are slow and nobody flies.";
+            case SANCTUARY -> "You and your friends heal and are harder to hurt.";
             case REFUSE -> "The next bad effect is turned away.";
         };
     }
@@ -104,8 +104,8 @@ public final class OrderRules {
             case SHOVE -> "throws back up to %s foes within %s blocks in front of you";
             case HEAL_CUT -> "cuts its health by %s%% (a boss: %s%%) and it heals %s%% less";
             case WORLD -> switch (shape) { case WARPING -> "foes here cannot warp away the first time they try"; case CASTING -> "foes here are hurt, slowed and silenced when they use a skill"; default -> "foes here are hurt, slowed and weakened when they strike"; };
-            case GRAVITY -> "%s blocks round this place: foes are slow, cannot jump, and flyers fall";
-            case SANCTUARY -> "up to %s friends within %s blocks take %s%% less damage";
+            case GRAVITY -> "%s blocks round this place: foes are slow and cannot fly. They can still jump";
+            case SANCTUARY -> "up to %s of you and your friends within %s blocks: Regeneration, Resistance and %s%% less damage";
             case REFUSE -> "stops the next bad effect, once every %s s";
         };
     }
@@ -216,6 +216,9 @@ public final class OrderRules {
     public static final int GIANT_WARN_TICKS = 20, GIANT_EVERY_TICKS = 60, ECHO_GAP_TICKS = 10, WARN_TICKS = 40, PUNISH_GAP_TICKS = 60, FREE_WARP_TICKS = 200, REFUSE_EVERY_TICKS = 400, WORN_TICKS = 100, SLIP_TICKS = 40;
     public static final double GIANT_REACH = 12, GIANT_HIT = 3, SLICK_RADIUS = 5, GRAVITY_RADIUS = 10, SANCTUARY_RADIUS = 16, SHOVE_REACH = 7, SHOT_REACH = 6, SHOT_MAX_SIZE = 3, WALL_HALF_WIDTH = 2.5, WALL_HEIGHT = 3, WALL_AHEAD = 2.5;
     public static final int SHOVE_FOES = 6, VOLLEY_SHOTS = 8, JOINED_SHOTS = 3, SANCTUARY_ALLIES = 8;
+    /** Sanctuary: how long its two effects last and when they are given again. Gravity: a foe with this much free air under it is not just jumping. */
+    public static final int BLESS_TICKS = 120, BLESS_RENEW_TICKS = 20;
+    public static final double JUMP_ROOM = 2.5;
 
     /** The World grows to twice its setting at 100 % mastery, never past 48 blocks (as far as one scan for foes reaches). */
     public static double worldRadius(double configured, double mastery) { return Math.min(48, configured * (1 + Math.max(0, Math.min(1, mastery)))); }

@@ -39,8 +39,8 @@ Times are "new skill to full mastery / Themis". A rule without a time stands unt
 | Catch | 75% | waits 10 s | stops the next enemy shot and sends it back |
 | Rebel | 0% | always | needs no seal. Nobody can steal or copy this skill: the thief is hurt and loses every skill (Tensura `anti_skill`) until they press the chat button or type `/neworder giveback`. Mobs lose their skills for 60 s, bosses for 10 s |
 | World of Order (Themis) | 0% | 45 to 120 s | a glass dome of 24 to 48 blocks with one ban for foes, shown 2 s before it starts: No Warping, No Casting (25%), No Striking (50%) |
-| Gravity (Themis) | 50% | 10 to 20 s | foes are heavy and flyers fall |
-| Sanctuary (Themis) | 0% | until dropped | up to 8 allies take 10% less damage |
+| Gravity (Themis) | 50% | 10 to 20 s | foes are slow and cannot fly; they can still jump |
+| Sanctuary (Themis) | 0% | until dropped | you and your allies (8 at most) get Regeneration I, Resistance I and take 10% less damage |
 | Refuse (Themis) | 0% | until dropped | turns away one bad effect every 20 s |
 
 A third rule asks which standing rule to drop. The great rules of Themis are announced to every player on the server, other rules to players within 24 blocks (`chatLine`).
@@ -57,7 +57,7 @@ All damage goes through `BalanceLaw`. A Themis hit is worked out by both laws an
 
 - `/skilltest grant <player> new_order` or `themis`
 - `/neworder info <player>`, `/neworder clear <player>`, `/neworder rebel <owner> <thief>` (plays the punishment for theft; level 2), `/neworder giveback` (every player)
-- Settings: `newOrder`, `power`, `bodyPower`, `themis`, `evolveMinEp`, `worldRadius`, `worldInPvp`, `rebel`, `bossDropPercent`, `maxFields`, and since 7.24.0 `bodyGear` (flat melee and armor of Strong and Tough), `bindChains`, `chatLine`, `wornRunes`: off = as before
+- Settings: `newOrder`, `power`, `bodyPower`, `themis`, `evolveMinEp`, `worldRadius`, `worldInPvp`, `rebel`, `bossDropPercent`, `maxFields`, and since 7.24.0 `bodyGear` (flat melee and armor of Strong and Tough), `bindChains`, `chatLine`, `wornRunes`: off = as before Since 7.25.0 `gravityJump` (false = foes cannot jump in Gravity) and `sanctuaryBuffs` (false = only less damage).
 
 ## Worst-case cost
 
