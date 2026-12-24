@@ -126,7 +126,7 @@ final class AvatarPuppet extends RemotePlayer {
             if (slot == EquipmentSlot.BODY) continue;
             ItemStack worn = s.getItemBySlot(slot);
             // the plain leather every avatar is born in would hide the painted outfit
-            if (painted && source.getType() != getType() && (worn.is(Items.LEATHER_CHESTPLATE) || worn.is(Items.LEATHER_LEGGINGS) || worn.is(Items.LEATHER_BOOTS))) worn = ItemStack.EMPTY;
+            if (painted && (worn.is(Items.LEATHER_CHESTPLATE) || worn.is(Items.LEATHER_LEGGINGS) || worn.is(Items.LEATHER_BOOTS))) worn = ItemStack.EMPTY;
             if (getItemBySlot(slot) != worn) setItemSlot(slot, worn);
         }
         useItem = s.getUseItem();

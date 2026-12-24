@@ -294,7 +294,7 @@ public final class AvatarCreatorScreen extends Screen {
                 button(g, 245, 57 + k * 13, 126, 12, e.getString("name") + (have == 2 ? " (heart)" : have == 1 ? " (parts)" : ""), essence.equals(e.getString("id")), mx, my, () -> beast(e.getString("id")));
                 if (have == 0) g.fill(366, 60 + k * 13, 369, 63 + k * 13, RED);
             }
-            text(g, "Uses 1 heart, or a stack of its parts, from your bag.", 246, 112, DIM, 0.5f);
+            text(g, "Uses 1 heart or 6 to 8 parts that you carry.", 246, 112, DIM, 0.5f);
         } else {
             List<String> all = strings(state, "pickable");
             java.util.Set<String> uniques = new java.util.HashSet<>(strings(state, "uniques"));

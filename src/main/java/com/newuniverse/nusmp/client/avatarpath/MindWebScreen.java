@@ -342,9 +342,9 @@ public final class MindWebScreen extends Screen {
     private void quests(GuiGraphics g, ListTag avatars, int sel, int px, int y, int mx, int my) {
         if (avatars.isEmpty()) { text(g, "No avatar yet.", px + 8, y, TEXT, 0.8f); return; }
         for (int k = 0; k < Math.min(avatars.size(), 6); k++) {
-            int n = avatars.size() <= 6 ? k : Math.min(Math.max(0, sel - 3), avatars.size() - 6) + k, row = y + k * 30, number = n + 1;
+            int n = avatars.size() <= 6 ? k : Math.min(Math.max(0, sel - 3), avatars.size() - 6) + k, row = y + k * 27, number = n + 1;
             CompoundTag v = avatars.getCompound(n);
-            box(g, px + 6, row, 132, 28, 4, number == sel ? 0x5078DEFF : 0x50000000, number == sel ? RIM : RIM2);
+            box(g, px + 6, row, 132, 26, 4, number == sel ? 0x5078DEFF : 0x50000000, number == sel ? RIM : RIM2);
             text(g, v.getString("name") + "  (" + v.getInt("questsDone") + " done)", px + 11, row + 3, TEXT, 0.6f);
             boolean has = !v.getString("quest").isEmpty();
             long wait = v.getLong("questWait");
@@ -353,8 +353,8 @@ public final class MindWebScreen extends Screen {
             text(g, v.getString("questHint"), px + 11, row + 19, DIM, 0.5f);
             button(g, px + 112, row + 2, 24, 9, "Skip", false, mx, my, () -> ask("quest", number, ""));
         }
-        text(g, "Bring it there, walk there inside it, or let it follow", px + 8, y + 184, DIM, 0.5f);
-        text(g, "you through a portal. Reward: Karma and EP.", px + 8, y + 190, DIM, 0.5f);
+        text(g, "Bring it there, walk there inside it, or let it follow", px + 8, y + 165, DIM, 0.5f);
+        text(g, "you through a portal. Reward: Karma and EP.", px + 8, y + 171, DIM, 0.5f);
     }
 
     private void map(GuiGraphics g, CompoundTag v, int px, int y) {
