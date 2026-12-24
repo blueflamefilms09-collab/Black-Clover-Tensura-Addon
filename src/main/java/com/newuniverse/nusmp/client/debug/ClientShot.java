@@ -952,6 +952,10 @@ public final class ClientShot {
             say("ofa: sense state on " + (i != null && i.getOrCreateTag().getBoolean("OfaSense")) + " toggled " + (i != null && i.isToggled()) + " inv " + sp.getAbilities().invulnerable + " immune " + sp.isInvulnerableTo(src) + " time " + sp.invulnerableTime + " effects " + sp.getActiveEffects());
             java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent> spy = e -> say("ofa: sense event canceled " + e.isCanceled() + " amount " + e.getAmount() + " by " + e.getSource().getEntity());
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, true, net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent.class, spy);
+            say("ofa: sense flags entity " + sp.isInvulnerable() + " dimension " + sp.isChangingDimension());
+            sp.setInvulnerable(false);                                      // the screenshot player is left immune; a real player is not
+            sp.hasChangedDimension();
+            say("ofa: sense immune now " + sp.isInvulnerableTo(src));
             sp.invulnerableTime = 0;
             boolean hurt = sp.hurt(sp.damageSources().mobAttack(near.getFirst()), 4);
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(spy);
