@@ -18,3 +18,11 @@ Status: **plan only, nothing built.** Source: owner's play test of 7.22.0 (the o
 - "Mix and match": which parts should the player choose? My suggestion: **what is named** (self / the thing you touch / an area), **what the rule does** (pick from the existing 14 plus 4 Themis effects), and **the shape of the area** (dome, wall, patch). Please confirm or give an example in the anime's terms.
 - Strength of the always-on Body buffs (my suggestion: about half of the sealed ones).
 - The first step I will take when you say yes: items 1 and 5 (text and feedback), then 4, then 3, then 2 (the big one, needs a mock-up of the naming screen first).
+
+## More requests (owner, 2026-12-24, second message)
+6. **Weapon rule:** the floating swords on the side look great, but they should be able to be made smaller; fine-tune: when used they make floating swords that do not last. Wanted: **spectral 3D copies of the weapon you hold**, floating around you for **about one minute**, **auto-attacking anything near you** (today the second hit only happens when you hit something yourself).
+7. **Dropping a rule:** when a third rule is tried ("Two rules already stand"), **a prompt pops up on screen asking which rule to drop** (click one), instead of making the player go back to the skill and drop one by hand. Today the way to drop is: sneak and press the skill key on that rule's mode, or right-click the rule on the Rule Wheel (`;`).
+
+### Plan for these (needs owner yes; numbers are proposals)
+- Weapon: up to 3 spectral copies (server cap, setting), each a real 3D model of the held item orbiting you, lasting 60 s, striking a foe within 4 blocks at most once a second each; damage through `BalanceLaw` (owner to approve the numbers; proposal: each copy hits for 25 % of the held weapon's damage). Cost bounded: at most 3 entities-as-visuals per player (client-drawn, not real entities), one scan of foes every 10 ticks per owner, only while the rule stands. A client setting scales the size of the swords (0.3 to 1.5).
+- Drop prompt: a small screen with the two standing rules as buttons (click = drop it and set the new one); one packet each way, validated on the server.
