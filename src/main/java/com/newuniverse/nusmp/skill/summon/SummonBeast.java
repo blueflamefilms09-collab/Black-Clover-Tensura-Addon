@@ -169,6 +169,7 @@ public final class SummonBeast extends PathfinderMob implements GeoEntity {
         if (isPerformer()) {
             if (--performerLife <= 0 || (tickCount % 10 == 0 && !performerOwnerNear())) discard();
         } else {
+            if (tickCount == 1) com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.calm(this);
             if (species().flying && !isNoGravity()) setNoGravity(true);
             boolean casting = com.newuniverse.nusmp.skill.summon.hell.FollowerMagic.casting(this);
             if (casting != entityData.get(CASTING)) entityData.set(CASTING, casting);

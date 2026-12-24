@@ -59,6 +59,12 @@ class SummonSpeciesTest {
     }
 
     @Test
+    void everySpeciesHasAName() throws Exception {
+        String lang = Files.readString(RES.resolve("lang/en_us.json"));
+        for (SummonSpecies s : SummonSpecies.values()) assertTrue(lang.contains("\"anime_multiverse.summoner.creatures." + s.id + "\""), s + " would show its id over its head");
+    }
+
+    @Test
     void everySpeciesHasItsModelSheetGlowAndFourClips() throws Exception {
         for (SummonSpecies s : SummonSpecies.values()) {
             String n = "summon_" + s.id + (s.ordinal() >= 12 ? "_new" : "");   // the 43 later creatures only have the new model

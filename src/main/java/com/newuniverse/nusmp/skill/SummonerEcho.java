@@ -94,6 +94,14 @@ public final class SummonerEcho {
     }
 
     /**
+     * Tensura's soul damage (Insanity and the like) never goes through the hurt events above: it takes soul health and plays the hit sound itself, every two seconds. A follower takes none without an
+     * attacker, nor from its own side; an enemy's soul attack still lands. True = stop it before the sound.
+     */
+    public static boolean ignoresSoulHurt(net.minecraft.world.entity.LivingEntity victim, net.minecraft.world.entity.Entity attacker) {
+        return victim instanceof com.newuniverse.nusmp.skill.summon.SummonBeast b && (attacker == null || attacker == b || b.isAlliedTo(attacker));
+    }
+
+    /**
      * 7.5.4 logs still showed "crazed to death": that kill never passes the damage event above (Tensura ends the creature directly), so it is stopped at the death itself.
      * Only attacker-less deaths; /kill and the void still work. One check per follower death.
      */

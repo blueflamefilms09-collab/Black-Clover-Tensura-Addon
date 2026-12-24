@@ -3,6 +3,7 @@ package com.newuniverse.nusmp.skill.summon.hell;
 import com.google.gson.JsonObject;
 import io.github.manasmods.manascore.skill.api.*;
 import io.github.manasmods.tensura.ability.magic.Magic;
+import io.github.manasmods.tensura.registry.effect.TensuraMobEffects;
 import io.github.manasmods.tensura.storage.TensuraStorages;
 import io.github.manasmods.tensura.storage.ep.IExistence;
 import io.github.manasmods.tensura.util.EnergyHelper;
@@ -53,7 +54,16 @@ public final class FollowerMagic {
     /** The follower's own EP: a share of its owner's, so Tensura treats it like a real creature. Call when it appears and when the owner's EP changes. It gives no EP when it dies. */
     public static void energy(LivingEntity follower, LivingEntity owner, double share) {
         double f = Math.clamp(share, 0, 1); EnergyHelper.setMaxMagicule(follower, Math.max(100, EnergyHelper.getBaseMaxMagicule(owner) * f)); EnergyHelper.setMaxAura(follower, Math.max(100, EnergyHelper.getBaseMaxAura(owner) * f));
-        IExistence e = TensuraStorages.getExistenceFrom(follower); e.setMagicule(EnergyHelper.getMaxMagicule(follower)); e.setAura(EnergyHelper.getMaxAura(follower)); e.setSpawnType(MobSpawnType.MOB_SUMMONED); e.setSkippingEPDrop(true); e.setPermanentOwner(owner.getUUID());
+        IExistence e = TensuraStorages.getExistenceFrom(follower); e.setMagicule(EnergyHelper.getMaxMagicule(follower)); e.setAura(EnergyHelper.getMaxAura(follower)); e.setSpawnType(MobSpawnType.MOB_SUMMONED); e.setPermanentOwner(owner.getUUID());
+        // never setSkippingEPDrop(true) here: Tensura reads it as "not set up yet", resets the maximum on the next chunk load and leaves the aura far above it = Insanity ("crazed"). The no_max_ep_plunder tag keeps kills worth 0 EP.
+    }
+
+    /** Aura or magicule above its maximum makes Tensura hurt the creature for ever (Insanity, magicule poison): bring both back under it. For followers saved by 7.31.0 and older. */
+    public static void calm(LivingEntity follower) {
+        IExistence e = TensuraStorages.getExistenceFrom(follower); double aura = EnergyHelper.getMaxAura(follower), magicule = EnergyHelper.getMaxMagicule(follower);
+        if (e.getAura() <= aura && e.getMagicule() <= magicule) return;
+        e.setAura(Math.min(e.getAura(), aura)); e.setMagicule(Math.min(e.getMagicule(), magicule)); e.markDirty();
+        follower.removeEffect(TensuraMobEffects.getReference(TensuraMobEffects.INSANITY)); follower.removeEffect(TensuraMobEffects.getReference(TensuraMobEffects.MAGICULE_POISON));
     }
 
     /** Starts the move. false = no skill of the row exists or works: use the mod's own version of the move. */
