@@ -76,8 +76,6 @@ These are plans, not promises. They can change, and there are no dates.
 - **Dungeon upgrades:** stronger elite enemies, new rules and deeper boss fights.
 - **Better looks:** new designs for the Hub characters and older bosses.
 
-**Want something added? [Tell us on Discord](https://discord.gg/xDzGfh7W5E).**
-
 ---
 
 ## How to install
@@ -108,13 +106,11 @@ Optional: **Curios** (slots for relics) and **Better Combat** (better weapon swi
 
 This mod is a **beta**. It is very big and updated often, so some things will be rough or unbalanced.
 
-**The best place to reach us is the [Discord](https://discord.gg/xDzGfh7W5E).**
+The best place to reach us is the Discord (link at the top of this page). You can also leave a comment here.
 
 - **Bug:** tell us your mod version, what you did, and what happened. Add the crash report or `latest.log` if you have one.
 - **Idea:** tell us the anime, the character or skill, and what it should do.
 - **Balance:** tell us your EP, the skill and the enemy.
-
-You can also leave a comment here.
 
 ---
 
