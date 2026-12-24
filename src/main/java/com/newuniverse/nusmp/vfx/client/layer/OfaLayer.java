@@ -63,7 +63,9 @@ public final class OfaLayer extends AbstractVfxLayer {
                 if (end.distanceSquared(start) > 40 * 40) return;
                 int n = phase == OfaRules.FX_WHIP3 ? 3 : 1;
                 float out = Mth.clamp(age / 3f, 0f, 1f);                       // it shoots out in three ticks
-                for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8);
+                var mc = net.minecraft.client.Minecraft.getInstance();                    // your own whips start at your feet of view: half as thick, or they fill the screen
+                float thick = mc.options.getCameraType().isFirstPerson() && mc.getCameraEntity() != null && inst.payload.followEntity() == mc.getCameraEntity().getId() ? 0.45f : 1f;
+                for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8, thick);
                 if (foe != null && out >= 1f) for (int c = 0; c < 2; c++) coil(new Vector3f(end).add(0, c * 0.34f - 0.3f, 0), foe.getBbWidth() * 0.75f);
             }
             case OfaRules.FX_BREAK -> {                                       // stone chunks burst out of the wall the foe is thrown at
@@ -84,7 +86,7 @@ public final class OfaLayer extends AbstractVfxLayer {
     }
 
     /** A thick black rib with a bright teal edge, bending like rope; straight at both ends. */
-    private void rope(Vector3f from, Vector3f to, float phase, int parts) {
+    private void rope(Vector3f from, Vector3f to, float phase, int parts, float thick) {
         Vector3f dir = new Vector3f(to).sub(from);
         if (dir.lengthSquared() < 0.01f) return;
         Vector3f side = (Math.abs(dir.y) > dir.length() * 0.95f ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0)).cross(dir).normalize(), up = new Vector3f(dir).cross(side).normalize();
@@ -92,8 +94,8 @@ public final class OfaLayer extends AbstractVfxLayer {
         for (int i = 1; i <= parts; i++) {
             float t = i / (float) parts, bend = Mth.sin(t * Mth.PI) * 0.45f;
             Vector3f next = new Vector3f(from).lerp(to, t).add(new Vector3f(side).mul(Mth.sin(t * 7f + phase) * bend)).add(new Vector3f(up).mul(Mth.cos(t * 7f + phase) * bend));
-            mesh.bar(last, next, 0.055f, BLACK);
-            mesh.bar(new Vector3f(last).add(0, 0.07f, 0), new Vector3f(next).add(0, 0.07f, 0), 0.018f, TEAL);
+            mesh.bar(last, next, 0.055f * thick, BLACK);
+            mesh.bar(new Vector3f(last).add(0, 0.07f * thick, 0), new Vector3f(next).add(0, 0.07f * thick, 0), 0.018f * thick, TEAL);
             last = next;
         }
     }
