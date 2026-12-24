@@ -518,6 +518,8 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onPartyDeath);   // Last Prayer: a real revive
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onPartyRespawn);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onHurt);   // Riposte, Last Prayer
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.DogoraSkill::onKnockBack);  // Fighting Spirit
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.DogoraSkill::onFire);       // Kagutsuchi
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onFollowerHurt);   // followers shrug off the "crazed" damage seen in a test log
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.newuniverse.nusmp.skill.SummonerEcho::onFollowerDeath);
         io.github.manasmods.tensura.event.TensuraEntityEvents.SPIRITUAL_HURT_EVENT.register((victim, attacker, amount, soul, body, source) ->   // the "tick, tick" on followers
@@ -599,6 +601,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.RemovedSkillsSelfTests.register();
         com.newuniverse.nusmp.skill.DbSkillSelfTests.register();                                  // 3.56.0
         com.newuniverse.nusmp.skill.BeastSkillSelfTests.register();                               // 3.58.0
+        com.newuniverse.nusmp.skill.DogoraSelfTests.register();
         com.newuniverse.nusmp.skill.KrenaSelfTests.register();                                    // Krena's own kit
         com.newuniverse.nusmp.skill.WeaponSkills.init();                                          // weapon skills (docs/weapon_skills.md): the grant hooks and the self-test weapon.skills
         com.newuniverse.nusmp.skill.ShinraSelfTests.register();                                   // Shinra rework: self-tests shinra.rules, shinra.skills (docs/shinra_rework.md)

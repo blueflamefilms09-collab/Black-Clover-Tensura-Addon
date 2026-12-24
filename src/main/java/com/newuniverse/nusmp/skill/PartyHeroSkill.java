@@ -285,6 +285,8 @@ public class PartyHeroSkill extends NUSkill {
                     * (mv.has("undeadx2") && e.getType().is(net.minecraft.tags.EntityTypeTags.UNDEAD) ? 2.0 : 1.0);
             if (mv.has("noboss") && e.getMaxHealth() > 400f) raw *= 0.5;
             for (int i = 0; i < hits; i++) if (raw > 0 && SkillDamage.hit(p, e, raw, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true;
+            if (raw > 0 && now < d.getLong(DogoraSkill.K_DUAL) && SkillDamage.hit(p, e, raw * 0.5, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true;   // Dogora's second axe
+            if (raw > 0 && now < d.getLong(DogoraSkill.K_KAGU)) e.igniteForSeconds(4);                                                                              // Kagutsuchi
             if (mv.has("chain") && raw > 0) {       // Arcane Chain: the bolt jumps to the nearest foes of the first one (at most 2 more, 6 blocks)
                 int jumps = (int) mv.num("chain", 3) - 1;
                 for (LivingEntity j : SkillTargets.foes(p, e.position(), 6.0)) { if (j == e || jumps-- <= 0) continue; if (SkillDamage.hit(p, j, raw * 0.7, mastery, SkillDamage.Kind.ATTACK, inst) > 0f) any = true; }

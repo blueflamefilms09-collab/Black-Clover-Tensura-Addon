@@ -18,7 +18,7 @@ public final class PartyWeapons {
 
     private static final Map<String, Rule> RULES = Map.of(
         "krena", new Rule(Weapon.SWORD, Set.of("slash", "guard_break", "flying_sword", "crescent_wave", "healing_sword", "mending_edge", "phoenix_dive", "phoenix_break", "riposte", "true_slash", "overlord_sword", "dimension_cut", "karma_flight", "rider_dive")),
-        "dogora", new Rule(Weapon.AXE, Set.of("heavy_blow", "ground_cleave", "reavers_frenzy", "bleeding_edge", "slaughter", "blast_break", "quake_break", "exploding_flame", "asura_double_hit", "formation_breaker")),
+        "dogora", new Rule(Weapon.AXE, Set.of("heavy_blow", "ground_cleave", "reavers_frenzy", "bleeding_edge", "slaughter", "blast_break", "quake_break", "exploding_flame", "asura_double_hit", "formation_breaker", "peerless_slash")),
         "cecile", new Rule(Weapon.STAFF, Set.of("star_drop", "meteor", "great_meteor", "abyss", "gravity_well", "arcane_chain", "prism_bolt")),
         "keel", new Rule(Weapon.STAFF, Set.of("radiant_smite", "undead_break")),
         "sophie", new Rule(Weapon.STAFF, Set.of("four_spirits")),
