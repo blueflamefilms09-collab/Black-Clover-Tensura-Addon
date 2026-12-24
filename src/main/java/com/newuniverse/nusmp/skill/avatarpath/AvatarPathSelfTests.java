@@ -335,6 +335,7 @@ final class AvatarPathSelfTests {
     /** The Soul Forge: nothing without the price, another player's soul is refused, and the price is taken once. */
     private static Result forge(MinecraftServer s) {
         if (!com.newuniverse.nusmp.avatar.AvatarSoulForgeConfig.evolveAtForge()) return Result.ok("skipped: evolveAtForge is off");
+        if (com.newuniverse.nusmp.avatar.AvatarConfig.enabled() && !com.newuniverse.nusmp.avatar.item.GenesisCoreDrops.dropping()) return Result.fail("no boss drops the cores the forge asks for");
         var p = SelfTests.standIn(s.overworld(), "avatar_forge", 0.5, 100, 0.5);
         var skills = SkillAPI.getSkillsFrom(p);
         var base = NUSkills.BOOK_MAKER.get();
