@@ -88,10 +88,11 @@ public final class OfaLayer extends AbstractVfxLayer {
                     Vector3f look = new Vector3f((float) v.x, (float) v.y, (float) v.z), right = new Vector3f(look).cross(0, 1, 0).normalize(), up = new Vector3f(right).cross(look);
                     Vector3f mid = ctx.rel(cam.getEyePosition(ctx.partialTick)).add(new Vector3f(look).mul(1.2f))
                             .add(new Vector3f(right).mul(Mth.sin(turn) * 0.65f)).add(new Vector3f(up).mul(Mth.cos(turn) * 0.34f));
-                    bolt(mid, right, up, 0.11f, colour);
+                    bolt(mid, right, up, 0.15f, colour);
                 } else {
                     Vector3f side = new Vector3f(-Mth.sin((float) foeYaw), 0, Mth.cos((float) foeYaw));
-                    bolt(new Vector3f(at).add(0, 2.15f, 0).add(new Vector3f(side).mul(0.45f)), new Vector3f(-side.z, 0, side.x), new Vector3f(0, 1, 0), 0.3f, colour);
+                    float yaw = cam == null ? 0 : cam.getViewYRot(ctx.partialTick) * Mth.DEG_TO_RAD;   // flat to the viewer, never edge-on
+                    bolt(new Vector3f(at).add(0, 2.15f, 0).add(new Vector3f(side).mul(0.45f)), new Vector3f(-Mth.cos(yaw), 0, -Mth.sin(yaw)), new Vector3f(0, 1, 0), 0.3f, colour);
                 }
             }
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
