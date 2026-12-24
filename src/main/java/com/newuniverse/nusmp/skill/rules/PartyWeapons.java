@@ -11,7 +11,7 @@ import java.util.regex.Pattern;
 public final class PartyWeapons {
     private PartyWeapons() {}
 
-    public enum Weapon { SWORD("a sword"), AXE("an axe"), STAFF("a staff or wand"), BOW("a bow or crossbow"), TRIDENT("a trident or sword");
+    public enum Weapon { SWORD("a sword"), AXE("an axe"), STAFF("a staff or wand"), BOW("a bow or crossbow"), SPEAR("a spear or trident");
         public final String say; Weapon(String say) { this.say = say; } }
 
     private record Rule(Weapon weapon, Set<String> moves) {}
@@ -23,7 +23,7 @@ public final class PartyWeapons {
         "keel", new Rule(Weapon.STAFF, Set.of("radiant_smite", "undead_break")),
         "sophie", new Rule(Weapon.STAFF, Set.of("four_spirits")),
         "formar", new Rule(Weapon.BOW, Set.of("piercing_light", "arrow", "fire_dragon_shot", "hard_shot", "gale_barrage", "barrage", "falling_star")),
-        "igunomas", new Rule(Weapon.TRIDENT, Set.of("fierce_slash", "slash", "thrust")));
+        "igunomas", new Rule(Weapon.SPEAR, Set.of("fierce_slash", "slash", "thrust")));
 
     /** The weapon this move of this hero needs, or null. */
     public static Weapon needed(String hero, String move) { Rule r = RULES.get(hero); return r != null && r.moves().contains(move) ? r.weapon() : null; }
@@ -32,11 +32,11 @@ public final class PartyWeapons {
     public static Set<String> listed(String hero) { Rule r = RULES.get(hero); return r == null ? Set.of() : r.moves(); }
 
     private static final Pattern P_SWORD = Pattern.compile("(sword|katana|blade|rapier)$"), P_AXE = Pattern.compile("(^|_|great|battle)axe$"), P_BOW = Pattern.compile("bow$"),
-        P_STAFF = Pattern.compile("(staff|wand|scepter|sceptre)$|^(staff|wand|scepter|sceptre)_of?_"), P_TRIDENT = Pattern.compile("trident$|(sword|katana|blade|rapier)$");
+        P_STAFF = Pattern.compile("(staff|wand|scepter|sceptre)$|^(staff|wand|scepter|sceptre)_of?_"), P_SPEAR = Pattern.compile("(spear|lance|trident)$");
 
     /** True when an item's id reads as that weapon, so this mod's and other mods' weapons count without a list (a staff charm or a bowl does not). */
     public static boolean named(Weapon w, String path) {
-        Pattern x = switch (w) { case SWORD -> P_SWORD; case AXE -> P_AXE; case STAFF -> P_STAFF; case BOW -> P_BOW; case TRIDENT -> P_TRIDENT; };
+        Pattern x = switch (w) { case SWORD -> P_SWORD; case AXE -> P_AXE; case STAFF -> P_STAFF; case BOW -> P_BOW; case SPEAR -> P_SPEAR; };
         return x.matcher(path).find();
     }
 }

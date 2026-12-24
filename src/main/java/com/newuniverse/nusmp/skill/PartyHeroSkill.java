@@ -82,7 +82,7 @@ public class PartyHeroSkill extends NUSkill {
         var i = s.getItem();
         boolean kind = switch (w) {
             case SWORD -> i instanceof SwordItem; case AXE -> i instanceof AxeItem; case BOW -> i instanceof BowItem || i instanceof CrossbowItem;
-            case TRIDENT -> i instanceof TridentItem || i instanceof SwordItem; case STAFF -> false;
+            case SPEAR -> i instanceof TridentItem; case STAFF -> false;
         };
         return kind || PartyWeapons.named(w, BuiltInRegistries.ITEM.getKey(i).getPath());
     }
