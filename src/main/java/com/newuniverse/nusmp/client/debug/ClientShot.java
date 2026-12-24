@@ -385,8 +385,8 @@ public final class ClientShot {
             case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
             case 112 -> { shot(mc, "system_avatars_10_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 103; wait = 40; }
             case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
-            case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); stage = 113; wait = 15; }
-            case 113 -> { shot(mc, "system_avatars_11_create"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 1); stage = 114; wait = 15; }
+            case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); mc.getToasts().clear(); stage = 113; wait = 15; }
+            case 113 -> { shot(mc, "system_avatars_11_create"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 1); mc.getToasts().clear(); stage = 114; wait = 15; }
             case 114 -> { shot(mc, "system_avatars_12_create_skills"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 115; wait = 30; }
             case 115 -> { avatarTab(mc, 2); stage = 104; wait = 15; }
             case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
