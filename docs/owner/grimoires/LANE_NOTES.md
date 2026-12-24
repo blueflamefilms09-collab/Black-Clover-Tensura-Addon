@@ -18,3 +18,15 @@ Rejected: a true merge into one skill (every save converted, a second conversion
 - Icon is a placeholder (the Forbidden grimoire icon). No advancement.
 - A key set to Grimoire page N casts a different spell after Next Book.
 - The Codex still lists each book's pages (that is wanted for now).
+
+## The new book model: PREVIEW, waiting for the owner's yes (nothing in the mod reads it)
+
+Asked for by the owner on 2026-12-24: "rebuild my grimoires, in better quality, the way a grimoire would look, from Black Clover", and an animated version.
+
+- **Made in Blender** (`bpy` 5.3): `tools/blender/grimoire_clover.py` (model, painted covers, stills), `tools/blender/grimoire_clover_anim.py` (the film). Pictures: `docs/owner/grimoires/previews/`.
+- **What it is:** a slimmer book, a large raised clover / spade in a ring instead of the octagon plate, engraved corner mounts, a round spine with five bands, one clean stamped pattern per magic,
+  full pages (the old runes stop half-way across the page), a torn Asta book with cracks and a broken ring.
+- **Six looks drawn:** Fire, Wind four-leaf, Anti-Magic five-leaf, Water, Dark, Bone spade. The other magics each still need a pattern; heart, diamond and the special emblems still need a raised shape.
+- **If yes, it is a REPLACEMENT of the look** of `GrimoireRevampPlan`; the present book stays behind a client setting, as `visual.classicGrimoires` does for the first one. Item ids and icons stay.
+- **Cost:** 410 to 468 quads closed, 431 to 488 open. The mod's limit is 420 closed: trim it (inner faces of the page block and rings) before it goes in. Far owners keep the cheap classic book.
+- **Not known:** how it looks in the game's own light. The film's opening, page turning, circle and sparks are a target; today's game has three opening steps and its own ring and motes. Time Magic effects stay untouched.
