@@ -19,7 +19,7 @@ public final class NUGameRules {
     private NUGameRules() {}
 
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
-            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, DUNGEON_NO_FLIGHT;
+            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH, EARNED_STAIRS, DUNGEON_NO_FLIGHT, BLACK_CAT_FAST_EVOLVE;
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT, OVERSTAY_MINUTES;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
@@ -52,6 +52,7 @@ public final class NUGameRules {
         EARNED_STAIRS = GameRules.register("nusmpEarnedStairs", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = dungeon stairs are never sealed (the server setting noSkipping.earnedStairs must be on too)
         DUNGEON_NO_FLIGHT = GameRules.register("nusmpDungeonNoFlight", c, GameRules.BooleanValue.create(true));   // 7.34.0: false = players may fly in the Mega-Dungeon (the server setting noSkipping.noFlight must be on too)
         OVERSTAY_MINUTES = GameRules.register("nusmpOverstayMinutes", c, GameRules.IntegerValue.create(15));   // 7.36.0: minutes on one dungeon floor until the Juggernaut comes (0 = never; the server setting noSkipping.overstayBoss must be on too)
+        BLACK_CAT_FAST_EVOLVE = GameRules.register("nusmpBlackCatFastEvolve", c, GameRules.BooleanValue.create(false));   // true = every Black Cat evolution need is a tenth (testing)
     }
 
     /** The server's mana density override (0 = none, else 1-6). */
@@ -83,6 +84,7 @@ public final class NUGameRules {
     // ---------------------------------------------------------------- on by default: config AND gamerule
     public static boolean grimoireRolls(Level l) { return NUConfig.GRIMOIRE_ENABLED.get() && rule(l, GRIMOIRE_ROLLS, true); }
     public static boolean skillEvolution(Level l) { return NUConfig.EVOLUTION_ENABLED.get() && rule(l, SKILL_EVOLUTION, true); }
+    public static boolean blackCatFastEvolve(Level l) { return rule(l, BLACK_CAT_FAST_EVOLVE, false); }
     public static boolean dragonBalls(Level l) { return rule(l, DRAGON_BALLS, true); }
     public static boolean newOrder(Level l) { return rule(l, NEW_ORDER, true); }
     public static boolean threatMatch(Level l) { return rule(l, THREAT_MATCH, true); }

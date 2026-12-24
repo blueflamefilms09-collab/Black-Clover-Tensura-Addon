@@ -1,0 +1,13 @@
+{
+  "anime_multiverse.race.black_cat_beastkin": "Black Cat Beastkin",
+  "anime_multiverse.race.black_cat_beastkin.description": "Quick, small and long looked down on: no Black Cat has evolved in centuries. Beat a wicked foe alone to break the curse.",
+  "anime_multiverse.race.black_tiger_beastkin": "Black Tiger Beastkin",
+  "anime_multiverse.race.black_tiger_beastkin.description": "The curse is broken: the cat has grown into a tiger.",
+  "anime_multiverse.race.black_celestial_tiger_beastkin": "Black Celestial Tiger Beastkin",
+  "anime_multiverse.race.black_celestial_tiger_beastkin.description": "The awakened form of the Black Cat tribe, clad in black thunder.",
+  "anime_multiverse.blackcat.need.kills": "Worthy foes beaten: %s / %s",
+  "anime_multiverse.blackcat.need.wicked": "Wicked foes beaten alone: %s / %s",
+  "anime_multiverse.blackcat.need.edge": "Edge-of-death survivals: %s / %s",
+  "anime_multiverse.blackcat.need.closed": "This race is turned off on this server (%s / %s)",
+  "gamerule.nusmpBlackCatFastEvolve": "Black Cat: fast evolution (testing)"
+}

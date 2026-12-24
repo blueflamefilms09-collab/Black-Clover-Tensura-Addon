@@ -9,6 +9,7 @@
     "LevelChunkGuardMixin",
     "ResourceLocationMixin",
     "HumanRaceEvolutionMixin",
+    "BeastfolkRaceEvolutionMixin",
     "HeroWeaponEnchantableMixin",
     "ChunkMapEmptyMixin"
   ],
