@@ -61,4 +61,12 @@ class ClassArmourFilesTest {
         assertTrue(ClassArmourRules.behind(2, 0, 90));          // yaw 90 looks to -x
         assertFalse(ClassArmourRules.behind(0, 0, 0));
     }
+
+    /** The model library dresses every armour item it knows nothing about in a stand-in; these have a model of their own and would wear both. */
+    @Test
+    void noStandInOverTheModel() throws Exception {
+        String library = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/client/relics/worn/lib/ArmorItems.java"));
+        String check = library.substring(library.indexOf("boolean isLibraryArmor"), library.indexOf("The ensemble of the stack worn"));
+        assertTrue(check.contains("GachaArmourItems.GearItem) return false"));
+    }
 }

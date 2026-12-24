@@ -227,6 +227,7 @@ Owner's notes: many more outfit types in the D&D manner, hairstyles players real
 
 Two or three pieces give half; two pieces each of two sets give both halves (night vision comes with two pieces). The tooltip shows the server's numbers. Every number is mine, none was tested in play: judge the balance.
 **REPLACED:** nothing. **CHANGED:** a helmet alone is drawn on an avatar now (it was not). The left arm and leg of the follower armour items are drawn mirrored, as in their approved previews (the mirror flag in their files was ignored).
+**FIXED after the first in-game pictures:** the worn-model library drew a random stand-in (apron, shoes, side locks) over armour that has its own model; it skips the class armours and the follower armour items now (`ArmorItems.isLibraryArmor`).
 **Admin and settings:** `/classarmour give <player> <set|all>`, `/classarmour avatar <player> <number> <set>` (level 2; what the avatar wore is gone). SERVER `nusmp/nusmp-class-armour-server.toml`: `setBonus`, `bonusPercent` (0 to 300), `twoPiecePercent`. Attribute bonuses follow a changed setting when the armour is put on again.
 **Advancements:** `skills/class_armour` and one per set under it, beside the avatars.
 **SAFETY:** Coinveil never doubles gear, trophies, anything with a rarity or its own data, nor drops of players and avatars.

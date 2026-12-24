@@ -43,7 +43,8 @@ public final class ArmorItems {
 
     /** Is this item one the library draws (an armour item of the mod's namespace that is not a relic)? */
     public static boolean isLibraryArmor(Item item) {
-        if (!(item instanceof ArmorItem) || item instanceof RelicArmorItem) return false;
+        if (!(item instanceof ArmorItem) || item instanceof RelicArmorItem
+                || item instanceof com.newuniverse.nusmp.gachaarmour.GachaArmourItems.GearItem) return false;             // follower and class armour bring their own worn model (GachaArmourClient)
         ResourceLocation id = BuiltInRegistries.ITEM.getKey(item);
         return id != null && "anime_multiverse".equals(id.getNamespace());
     }
