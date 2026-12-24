@@ -1,6 +1,5 @@
 package com.newuniverse.nusmp.client.avatarpath;
 
-import com.newuniverse.nusmp.skill.avatarpath.AvatarLooks;
 import com.mojang.blaze3d.platform.NativeImage;
 import com.newuniverse.nusmp.client.veldanava.AnimatedIconTexture;
 import java.io.IOException;
@@ -34,12 +33,12 @@ public final class MindWebScreen extends Screen {
 
     private CompoundTag state;
     private final List<Btn> buttons = new ArrayList<>();
-    private int tab, shownRace;
+    private int tab;
     private net.minecraft.client.gui.components.EditBox naming;
     private int skillPage;
     private float scale;
     private int age;
-    private boolean branches, looks;
+    private boolean branches;
     private int left, top;
 
     public MindWebScreen(CompoundTag state) {
@@ -51,8 +50,6 @@ public final class MindWebScreen extends Screen {
 
     /** For the screenshot run. */
     public void showTab(int t) { tab = t; }
-
-    public void showLooks(boolean on) { looks = on; }
 
     /** The God's map is live: ask again every 2 s while it is open. */
     @Override
@@ -213,6 +210,7 @@ public final class MindWebScreen extends Screen {
                 hex(g, x, y, 10, 0xFF2A3A52);
                 hex(g, x, y, 9, INK);
                 centred(g, "+", x, y - 4, DIM, 1f);
+                buttons.add(new Btn(x - 10, y - 10, 20, 20, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0))));
                 continue;
             }
             CompoundTag v = avatars.getCompound(n);
@@ -383,23 +381,8 @@ public final class MindWebScreen extends Screen {
             StringBuilder own = new StringBuilder();
             for (int k = 0; k < traits.size(); k++) own.append(k > 0 ? ", " : "").append(nice(traits.getString(k)));
             text(g, "Own", px + 8, y + 60, DIM, 0.65f);
-            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 110), px + 30, y + 60, ACC, 0.65f);
-            if (looks) {
-                int size = java.util.Arrays.stream(AvatarLooks.SIZES).boxed().toList().indexOf(v.getInt("size"));
-                String[][] styles = {{"hair", "Hair: " + AvatarLooks.HAIR_NAMES[v.getInt("hair")], String.valueOf(v.getInt("hair"))},
-                        {"eyes", "Eyes: " + AvatarLooks.EYE_NAMES[v.getInt("eyes")], String.valueOf(v.getInt("eyes"))},
-                        {"height", "Height: " + v.getInt("size") + "%", String.valueOf(Math.max(0, size))}};
-                for (int k = 0; k < styles.length; k++) {
-                    String what = styles[k][0];
-                    int now = Integer.parseInt(styles[k][2]);
-                    button(g, px + 8, y + 70 + k * 15, 14, 13, "<", false, mx, my, () -> ask(what, sel, String.valueOf(now - 1)));
-                    centred(g, styles[k][1], px + 74, y + 73 + k * 15, TEXT, 0.7f);
-                    button(g, px + 126, y + 70 + k * 15, 14, 13, ">", false, mx, my, () -> ask(what, sel, String.valueOf(now + 1)));
-                }
-                button(g, px + 40, y + 118, 68, 13, "Done", false, mx, my, () -> looks = false);
-                return;
-            }
-            button(g, px + 108, y + 58, 32, 10, "Look", false, mx, my, () -> looks = true);
+            text(g, own.isEmpty() ? "-" : font.plainSubstrByWidth(own.toString(), 40), px + 30, y + 60, ACC, 0.65f);
+            button(g, px + 100, y + 58, 40, 11, "Customize", false, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, sel)));
             ListTag into = v.getList("next", Tag.TAG_STRING);
             if (branches && into.size() > 1) {
                 text(g, "Evolve into:", px + 8, y + 69, TEXT, 0.65f);
@@ -423,7 +406,7 @@ public final class MindWebScreen extends Screen {
                     ask("possess", sel, "");
                     onClose();
                 });
-                button(g, px + 96, y + 58, 44, 11, st.equals("focus") ? "Stop" : "Watch", false, mx, my, () -> {
+                button(g, px + 60, y + 58, 38, 11, st.equals("focus") ? "Stop" : "Watch", false, mx, my, () -> {
                     ask(st.equals("focus") ? "return" : "focus", sel, "");
                     if (st.equals("out")) onClose();
                 });
@@ -434,20 +417,8 @@ public final class MindWebScreen extends Screen {
             }
         }
         if (!full && tab == 0) {
-            AvatarRules.Family f = AvatarRules.Family.values()[Math.floorMod(shownRace, AvatarRules.Family.values().length)];
-            int by = py + ph - 46;
-            text(g, "New avatar", px + 8, by - 8, DIM, 0.65f);
-            icon(g, "race_" + f.name().toLowerCase(Locale.ROOT), px + 22, by, 22);
-            button(g, px + 8, by + 5, 12, 12, "<", false, mx, my, () -> shownRace--);
-            button(g, px + 46, by + 5, 12, 12, ">", false, mx, my, () -> shownRace++);
-            text(g, nice(f.name()), px + 62, by + 1, TEXT, 0.75f);
-            double ep = AvatarRules.makeNeedsEp(f, false);
-            String need = f == AvatarRules.Family.HUMAN ? "no medium" : AvatarRules.mediumCount(f, false) + "x medium, off hand";
-            text(g, need, px + 62, by + 10, DIM, 0.55f);
-            if (ep > 0) text(g, String.format(Locale.ROOT, "%,.0f EP", ep), px + 62, by + 16, DIM, 0.55f);
-            if (f != AvatarRules.Family.HUMAN && state.getInt("bought") <= AvatarRules.Unlock.CUSTOMIZE.ordinal())
-                text(g, "Locked: buy Customize (step 6)", px + 8, by + 40, RED, 0.6f);
-            button(g, px + 8, by + 24, 132, 14, "Make " + nice(f.name()), false, mx, my, () -> ask("make", 0, f.name()));
+            int by = py + ph - 24;
+            button(g, px + 8, by, 132, 17, "Create a new avatar", true, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0)));
         }
     }
 

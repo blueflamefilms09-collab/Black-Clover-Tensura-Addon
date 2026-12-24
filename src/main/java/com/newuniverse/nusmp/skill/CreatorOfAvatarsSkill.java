@@ -70,7 +70,6 @@ public class CreatorOfAvatarsSkill extends NUSkill implements ICloning {
     }
 
     public static void forget(UUID player) {
-        AvatarPathSkillOps.forget(player);
         com.newuniverse.nusmp.skill.avatarpath.AvatarActions.forget(player);
     }
 }

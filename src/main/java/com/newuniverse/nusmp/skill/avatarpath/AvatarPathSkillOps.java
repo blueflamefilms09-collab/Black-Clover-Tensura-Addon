@@ -6,22 +6,13 @@ import io.github.manasmods.tensura.util.EnergyHelper;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.phys.Vec3;
 
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
-import java.util.UUID;
 import java.util.function.DoublePredicate;
 import java.util.function.IntConsumer;
 
 /** The key presses of the skill. The skill class passes in its own price, cooldown and mastery calls. Server thread only. */
 public final class AvatarPathSkillOps {
     private AvatarPathSkillOps() {}
-
-    /** Game time of the first press of Make Avatar, waiting for the second. */
-    private static final Map<UUID, Long> CONFIRM = new HashMap<>();
-    private static final int CONFIRM_TICKS = 200;
-
-    public static void forget(UUID player) { CONFIRM.remove(player); }
 
     public static void press(ServerPlayer p, ManasSkillInstance instance, int mode, DoublePredicate pay, IntConsumer cooldown, Runnable grow) {
         if (mode == 5) { AvatarActions.send(p, true); return; }
@@ -33,7 +24,7 @@ public final class AvatarPathSkillOps {
             else AvatarPathService.say(p, "busy_possessing", "Return to your own body first.");
             return;
         }
-        if (mode == 0) { make(p, instance, o, all.size(), pay, cooldown, grow); return; }
+        if (mode == 0) { AvatarActions.send(p, true, true); return; }          // the creation screen: nothing is made until it is confirmed there
         if (all.isEmpty()) { AvatarPathService.say(p, "none", "You have no avatar yet."); return; }
         if (p.isShiftKeyDown() && !menu) { choose(p, o, all); return; }
         if (mode == 3 && AvatarFocus.focused(p.getUUID())) { AvatarFocus.end(p.server, p.getUUID(), null); return; }
@@ -70,29 +61,9 @@ public final class AvatarPathSkillOps {
         return com.newuniverse.nusmp.skill.SkillMsg.t("avatarpath.order." + key, order.name().charAt(0) + key.substring(1));
     }
 
-    private static void make(ServerPlayer p, ManasSkillInstance instance, AvatarRoster.Owner o, int used, DoublePredicate pay, IntConsumer cooldown, Runnable grow) {
-        int places = AvatarPathService.places(instance, o);
-        if (used >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", used, places); return; }
-        double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
-        long now = p.level().getGameTime();
-        Long first = CONFIRM.get(p.getUUID());
-        if (first == null || now - first > CONFIRM_TICKS) {
-            CONFIRM.put(p.getUUID(), now);
-            AvatarPathService.say(p, "preview", "New avatar: Human, %s magicule. Press again within 10 s to make it.", Math.round(cost));
-            return;
-        }
-        CONFIRM.remove(p.getUUID());
-        Vec3 at = AvatarPathService.spot(p);
-        if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
-        if (!pay.test(cost)) return;
-        AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost);
-        cooldown.accept(10);
-        grow.run();
-        AvatarPathService.say(p, "made", "%s is born.", i.name);
-    }
-
     /** Making a chosen race from the Mind Web: one click, the price and the medium checked first. */
-    static void makeFamily(ServerPlayer p, ManasSkillInstance instance, AvatarRules.Family family, DoublePredicate pay, Runnable grow) {
+    static void makeFamily(ServerPlayer p, ManasSkillInstance instance, AvatarRules.Family family, DoublePredicate pay, Runnable grow,
+                           java.util.function.Consumer<AvatarRoster.Individual> setup) {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         int places = AvatarPathService.places(instance, o);
         if (o.avatars.size() >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", o.avatars.size(), places); return; }
@@ -103,7 +74,7 @@ public final class AvatarPathSkillOps {
         double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
         if (!pay.test(cost)) return;
         AvatarGrowth.useMedium(p, family, o.god);
-        AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, family);
+        AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, family, setup);
         grow.run();
         AvatarPathService.say(p, "made", "%s is born.", i.name);
     }

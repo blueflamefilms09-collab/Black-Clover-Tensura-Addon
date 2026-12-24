@@ -29,7 +29,9 @@ public final class AvatarPathClient {
                 e.registerEntityRenderer(io.github.manasmods.tensura.registry.entity.HumanEntityTypes.CLONE.get(), AvatarCloneRenderer::new));
         AvatarPathNet.clientWeb = (state, open) -> {
             Minecraft mc = Minecraft.getInstance();
-            if (mc.screen instanceof MindWebScreen web) web.update(state);
+            if (mc.screen instanceof AvatarCreatorScreen maker) maker.update(state);
+            else if (open && state.getBoolean("creator")) mc.setScreen(new AvatarCreatorScreen(state, 0));
+            else if (mc.screen instanceof MindWebScreen web) web.update(state);
             else if (open) mc.setScreen(new MindWebScreen(state));
         };
         NeoForge.EVENT_BUS.addListener(AvatarPathClient::tick);

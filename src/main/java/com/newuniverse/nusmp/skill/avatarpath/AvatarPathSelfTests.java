@@ -190,6 +190,8 @@ final class AvatarPathSelfTests {
             var one = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000);
             var two = AvatarPathService.make(p, held, p.position().add(-2, 0, 0), 1000);
             var three = AvatarPathService.make(p, held, p.position().add(0, 0, 2), 1000);
+            AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, java.util.List.of("tensura:not_owned")), true);
+            if (!"Chosen Name".equals(three.name) || three.size != 92 || three.build != 100 || !three.skills.isEmpty()) return Result.fail("creation choices not checked");
             if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
 
             AvatarPathService.dismiss(s, p.getUUID(), three);

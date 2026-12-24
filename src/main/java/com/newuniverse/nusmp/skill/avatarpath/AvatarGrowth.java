@@ -179,6 +179,17 @@ public final class AvatarGrowth {
         c.getPersistentData().put(SHARED, out);
     }
 
+    /** What a new body of this family knows by birth, for the creation screen. */
+    static List<String> raceSkills(ServerPlayer p, AvatarRules.Family f) {
+        var race = RaceAPI.getRaceRegistry().get(ResourceLocation.parse(f.baseRace));
+        if (race == null) return List.of();
+        try {
+            return race.getIntrinsicSkills(race.createDefaultInstance(), p).stream().map(s -> s.getRegistryName().toString()).toList();
+        } catch (RuntimeException e) {
+            return List.of();
+        }
+    }
+
     // ------------------------------------------------------------------ traits
     /** A new avatar's own trait: from the 500,000 step one at random; from 1,100,000 three are offered and the offer stays until one is taken. */
     static void birthTrait(ServerPlayer p, CloneEntity c, AvatarRoster.Owner o, AvatarRoster.Individual i) {

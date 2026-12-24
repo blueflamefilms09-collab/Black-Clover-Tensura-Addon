@@ -117,3 +117,8 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 ### Group 3 (owner approved the preview, 2026-12-23)
 **NEW:** painted giant, wight and vampire bodies, so all 15 races are painted. New giants start at 115 % height.
 **KEPT:** `avatarPaintedBodies=false` restores your own skin.
+
+### Creation screen (owner asked for a real menu, 2026-12-24)
+**NEW:** a workshop screen with a turning preview, race list, name, hair, eyes, height, build, skills to give, and the list of abilities the avatar will have; the same screen edits an existing avatar (Customize). The make key and the free places on the Mind Web open it.
+**REPLACED:** the one-press / two-press creation and the "New avatar" arrows and "Look" arrows of the Mind Web.
+**COST:** nothing per tick; one packet per click. **Looks still need the Customize step** (admin: `/avatarpath admin unlock <player> 9`).

@@ -71,6 +71,22 @@ public final class AvatarPathNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** The creation screen's choices. */
+    public record Create(String family, String name, int hair, int eyes, int size, int build, java.util.List<String> skills) implements CustomPacketPayload {
+        public static final Type<Create> TYPE = new Type<>(id("avatar_create"));
+        public static final StreamCodec<FriendlyByteBuf, Create> STREAM_CODEC = StreamCodec.of((buf, p) -> {
+            buf.writeUtf(p.family(), 16);
+            buf.writeUtf(p.name(), 32);
+            buf.writeVarInt(p.hair());
+            buf.writeVarInt(p.eyes());
+            buf.writeVarInt(p.size());
+            buf.writeVarInt(p.build());
+            buf.writeCollection(p.skills(), (b, s) -> b.writeUtf(s, 128));
+        }, buf -> new Create(buf.readUtf(16), buf.readUtf(32), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(), buf.readVarInt(),
+                buf.readCollection(net.minecraft.network.FriendlyByteBuf.limitValue(java.util.ArrayList::new, 64), b -> b.readUtf(128))));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     /** What the Mind Web shows, sent to its one player when something changes. */
     public record Web(net.minecraft.nbt.CompoundTag state, boolean open) implements CustomPacketPayload {
         public static final Type<Web> TYPE = new Type<>(id("avatar_web"));
@@ -91,6 +107,7 @@ public final class AvatarPathNet {
             AvatarFocus.end(p.server, p.getUUID(), null);
             AvatarPossession.end(p, false);
         } }));
+        r.playToServer(Create.TYPE, Create.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.create(p, payload); }));
         r.playToServer(Act.TYPE, Act.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer p) AvatarActions.run(p, payload.action(), payload.number(), payload.word()); }));
         r.playToClient(Look.TYPE, Look.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientLook != null) clientLook.accept(payload); }));
         r.playToClient(Web.TYPE, Web.STREAM_CODEC, (payload, ctx) -> ctx.enqueueWork(() -> { if (clientWeb != null) clientWeb.accept(payload.state(), payload.open()); }));

@@ -116,6 +116,12 @@ public final class AvatarPathService {
     }
 
     static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family) {
+        return make(p, instance, at, magicule, family, i -> { });
+    }
+
+    /** {@code setup} carries the creation screen's choices; it runs before anything is shown, shared or saved. */
+    static AvatarRoster.Individual make(ServerPlayer p, ManasSkillInstance instance, Vec3 at, double magicule, AvatarRules.Family family,
+                                        java.util.function.Consumer<AvatarRoster.Individual> setup) {
         AvatarRoster roster = AvatarRoster.get(p.server);
         AvatarRoster.Owner o = owner(p);
         AvatarRoster.Individual i = new AvatarRoster.Individual();
@@ -126,6 +132,7 @@ public final class AvatarPathService {
         c.removeAllEffects();
         i.family = family.name();
         i.size = family == AvatarRules.Family.GOBLIN ? 85 : family == AvatarRules.Family.DWARF ? 92 : family == AvatarRules.Family.GIANT ? 115 : 100;
+        setup.accept(i);
         AvatarGrowth.race(c, ResourceLocation.parse(family.baseRace));
         // plain clothes of its own; the owner's inventory is never copied
         c.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.LEATHER_CHESTPLATE));
@@ -224,7 +231,7 @@ public final class AvatarPathService {
     /** Gives the body its height and tells whoever can see it how to draw it. */
     public static void dress(CloneEntity c, AvatarRoster.Individual i) {
         c.setHeight(i.size / 100f);
-        c.setWidth(i.size / 100f);
+        c.setWidth(i.size * i.build / 10000f);
         c.refreshDimensions();
         net.neoforged.neoforge.network.PacketDistributor.sendToPlayersTrackingEntity(c, look(c, i));
     }
