@@ -6,6 +6,7 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "../../.."))
 sys.path[:0] = [os.path.join(ROOT, "tools/creature_voxel")]
 from build_parts import anims
+from build_models import HEIGHT_PX, info
 
 def rgb(h): return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
 def box(bone, x, y, z, w, h, d, col, **art):
@@ -136,6 +137,10 @@ def build(cid):
     done = ["root"]
     while len(done) < len(out): done += [b["name"] for b in out if b.get("parent") in done and b["name"] not in done]
     out.sort(key=lambda b: done.index(b["name"]))
+    k = HEIGHT_PX[info(cid)[0]] / max(c["origin"][1] + c["size"][1] for b in out for c in b.get("cubes", []))      # as tall as its rank, like the other followers
+    for b in out:
+        b["pivot"] = [round(v * k, 3) for v in b["pivot"]]
+        for c in b.get("cubes", []): c["origin"] = [round(v * k, 3) for v in c["origin"]]; c["size"] = [round(v * k, 3) for v in c["size"]]
     geo = {"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry.summon_" + cid, "texture_width": AW, "texture_height": H, "visible_bounds_width": 4, "visible_bounds_height": 4, "visible_bounds_offset": [0, 1, 0]}, "bones": out}]}
     f = lambda s: os.path.join(HERE, "summon_" + cid + s)
     json.dump(geo, open(f(".geo.json"), "w"), separators=(",", ":")); json.dump(anims(cid, [b["name"] for b in out[1:]]), open(f(".animation.json"), "w"), separators=(",", ":"))
