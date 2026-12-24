@@ -94,6 +94,17 @@ final class AvatarPathCommand {
                                     AvatarGrowth.evolve(p, i, true);
                                     return 1;
                                 }))))
+                        .then(Commands.literal("style").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("number", IntegerArgumentType.integer(1))
+                                .then(Commands.argument("part", StringArgumentType.word()).suggests((c, sb) -> net.minecraft.commands.SharedSuggestionProvider.suggest(STYLE_PARTS, sb))
+                                        .then(Commands.argument("choice", IntegerArgumentType.integer(0)).executes(c -> {
+                                            ServerPlayer p = EntityArgument.getPlayer(c, "player");
+                                            var i = pick(c, p);
+                                            String part = StringArgumentType.getString(c, "part");
+                                            if (i == null || !STYLE_PARTS.contains(part)) return tell(c, "No such avatar or part.");
+                                            AvatarActions.restyle(p, i, part, IntegerArgumentType.getInteger(c, "choice"));
+                                            return tell(c, i.name + ": hair " + AvatarLooks.HAIR_NAMES[i.hair] + ", eyes " + AvatarLooks.EYE_NAMES[i.eyes] + ", hairstyle " + AvatarLooks.CUTS[i.style.cut()] + ", outfit "
+                                                    + AvatarLooks.OUTFITS[i.style.outfit()] + ", main " + AvatarLooks.CLOTH_NAMES[i.style.main()] + ", trim " + AvatarLooks.CLOTH_NAMES[i.style.trim()] + ", headgear " + AvatarLooks.HAT_NAMES[i.style.hat()]);
+                                        }))))))
                         .then(Commands.literal("quest").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("number", IntegerArgumentType.integer(1))
                                 .then(Commands.literal("complete").executes(c -> {
                                     ServerPlayer p = EntityArgument.getPlayer(c, "player");
@@ -136,6 +147,8 @@ final class AvatarPathCommand {
                             return tell(c, "Removed " + AvatarPathService.clear(p.server, p.getUUID()) + " avatars.");
                         }))));
     }
+
+    private static final List<String> STYLE_PARTS = List.of("cut", "outfit", "main", "trim", "hat", "hair", "eyes", "height", "build");
 
     private static int act(CommandContext<CommandSourceStack> c, int number, String word) throws CommandSyntaxException {
         AvatarActions.run(c.getSource().getPlayerOrException(), StringArgumentType.getString(c, "action"), number, word);

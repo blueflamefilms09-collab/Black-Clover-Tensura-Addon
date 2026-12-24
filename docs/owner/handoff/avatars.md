@@ -179,9 +179,20 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **FIXED:** ears, horns and hoods of avatars stayed up in the air when the avatar crouched.
 **COST:** at most 11 small boxes on a wight in view. **CAVEAT:** built by script, not in Blockbench.
 
-### Looks, second round (previews only, 2026-12-24; the owner has not approved them yet)
+### Looks, second round (previews, 2026-12-24; the wings and both groups 1 were approved with "Add all of these" and are wired below)
 Owner's notes: many more outfit types in the D&D manner, hairstyles players really wear, the daemon wings look and move badly. All in `docs/previews/avatar_looks/styles/`, drawn by script (not in Blockbench).
 - **Daemon wings:** `make_wings.py`, `sheet_wings2.png`, `daemon_wings2.gif`. Arm, forearm, thumb claw, four fingers; the skin is stretched by scaling bones (`GeoAnim` has scale tracks). Folded, flap, glide.
 - **Outfits group 1:** `make_classes.py`: paladin, assassin, berserker, mage, samurai, druid (19 to 32 boxes each). Group 2: archer, ranger, warrior, sorcerer, ninja, rogue with more shape. Group 3: cleric, monk, bard, warlock, necromancer, artificer. The earlier six stay.
 - **Hair group 1:** `make_hair2.py`: fluffy, middle part, undercut, wolf cut, twin braids, hime cut. Group 2: curly, locs, mohawk, side braid, high ponytail, messy bun. The earlier ten stay.
 - **To settle when wiring:** capes and long hair must sway with the walk; which hairstyles show under a hat or hood; slim arms.
+
+### Hairstyles, outfits, cloth colours and daemon wings (in the mod, 2026-12-24)
+**APPROVAL:** the owner answered "Add all of these" to: add the new wings, these 6 outfits and these 6 hairstyles. The first 10 hairstyles and 6 outfits are in too: he was told they stay, but gave no separate yes to each of them.
+**NEW:** hairstyle (16), outfit (12: Kimono, Knight, Noble coat, Mage robe, Rogue, Fighter, Paladin, Assassin, Berserker, Wizard, Samurai, Druid), main cloth and trim colour (12 each, also on the race's own coat) and headgear on / off, in the creation screen and under Customize (new tab Outfit). Daemon avatars have wings: folded on the ground, one stretch about every 9 s, beating in the air and in a fight, spread when falling. Backs of outfits (capes, scarf, pelt) lift with the walk. "Own" is choice 0 everywhere, so avatars made before look as they did, apart from the wings.
+**REPLACED:** nothing. **KEPT:** every race body; ears, horns, snouts and beards stay on under a new hairstyle. The undead wight keeps its skull face.
+**RULES:** the hairs above a hood, hat or helmet (Assassin, Berserker, Wizard, Samurai) are hidden while the headgear is on. Real armour hides the outfit pieces it covers, a helmet hides the headgear.
+**Admin and settings:** `/avatarpath admin style <player> <number> cut|outfit|main|trim|hat|hair|eyes|height|build <choice>` (no ladder step needed); client setting `avatarDaemonWings` (false = no wings). Advancement: the existing `avatar_customize` stands for this; no new one.
+**COST (worst case, per avatar in view):** outfit at most 32 boxes, hairstyle at most 68 (Spiky; the others at most 17), wings 202 quads, and no server work per tick. Style: 5 small numbers more in the look packet, sent when it changes or comes into view. Textures: made once per look, all dropped past 256 (about 5 MB).
+**BUILT BY:** script (`bake_styles.py`), rule 15 fallback, not in Blockbench.
+**TESTS:** `AvatarLooksTest` (files, key colours, range, old saves), self-test `avatarpath.look` (style through the packet).
+**CAVEATS:** long hair does not sway. Next, preview first: outfits groups 2 and 3, hair group 2 (lists above).

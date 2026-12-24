@@ -24,11 +24,46 @@ class AvatarLooksTest {
             var image = ImageIO.read(new File(root + "textures/entity/avatar/" + family + ".png"));
             var colours = new HashSet<Integer>();
             for (int x = 0; x < image.getWidth(); x++) for (int y = 0; y < image.getHeight(); y++) colours.add(image.getRGB(x, y) & 0xFFFFFF);
-            for (int[] set : new int[][]{e.getValue().hair(), e.getValue().eyes()}) {
+            for (int[] set : new int[][]{e.getValue().hair(), e.getValue().eyes(), e.getValue().skin(), e.getValue().main(), e.getValue().trim()}) {
                 int found = 0;
                 for (int c : set) if (colours.contains(c)) found++;
                 assertTrue(found >= 2, family + " colours are not in the skin");
             }
         }
+    }
+
+    /** Every hairstyle and outfit has its files, and each key pixel in them stands for a colour the palette has. */
+    @Test
+    void stylesHaveFilesAndKnownKeys() throws Exception {
+        String root = "src/main/resources/assets/anime_multiverse/";
+        var files = new java.util.ArrayList<String>();
+        for (int k = 1; k < AvatarLooks.CUTS.length; k++) files.add("cut_" + AvatarLooks.file(AvatarLooks.CUTS[k]));
+        for (int k = 1; k < AvatarLooks.OUTFITS.length; k++) for (String arms : new String[]{"", "_slim"}) files.add("wear_" + AvatarLooks.file(AvatarLooks.OUTFITS[k]) + arms);
+        for (String f : files) {
+            var pictures = new java.util.ArrayList<File>(java.util.List.of(new File(root + "textures/entity/avatar/" + f + ".png")));
+            File model = new File(root + "geo/entity/pmx_avatar_" + f + ".geo.json"), pieces = new File(root + "textures/entity/pmx_avatar_" + f + ".png");
+            assertTrue(model.isFile() == pieces.isFile(), f);
+            if (pieces.isFile()) pictures.add(pieces);
+            for (File picture : pictures) {
+                var image = ImageIO.read(picture);
+                int keys = 0;
+                for (int x = 0; x < image.getWidth(); x++)
+                    for (int y = 0; y < image.getHeight(); y++) {
+                        int c = image.getRGB(x, y);
+                        if (c >>> 24 != 0 && AvatarLooks.material(c & 0xFFFFFF) >= 0) keys++;
+                    }
+                assertTrue(keys > 0, picture + " takes no chosen colour");
+            }
+        }
+    }
+
+    @Test
+    void stylesStayInRange() {
+        for (int[] bad : new int[][]{{}, {-1, -1, -1, -1, -1}, {999, 999, 999, 999, 999}, {Integer.MIN_VALUE, Integer.MAX_VALUE, 1, 2, 3, 4, 5, 6}}) {
+            AvatarLooks.Style s = AvatarLooks.Style.of(bad);
+            assertTrue(s.cut() >= 0 && s.cut() < AvatarLooks.CUTS.length && s.outfit() >= 0 && s.outfit() < AvatarLooks.OUTFITS.length && s.main() >= 0 && s.main() < AvatarLooks.CLOTH_NAMES.length && s.hat() >= 0 && s.hat() < 2);
+            for (var body : AvatarLooks.BODIES.values()) assertTrue(AvatarLooks.palette(body, 7, 5, s).length == 7);
+        }
+        assertTrue(AvatarLooks.Style.of().equals(AvatarLooks.Style.NONE), "an old save has no style and keeps its race's own look");
     }
 }

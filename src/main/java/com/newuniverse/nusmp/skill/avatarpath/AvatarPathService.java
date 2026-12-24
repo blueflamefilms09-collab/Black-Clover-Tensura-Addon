@@ -247,7 +247,7 @@ public final class AvatarPathService {
 
     /** The same for a player who is inside the avatar. */
     static AvatarPathNet.Look look(int entity, AvatarRoster.Individual i) {
-        return new AvatarPathNet.Look(entity, AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes, i.race.isEmpty() ? AvatarRaces.id(i.family) : i.race);
+        return new AvatarPathNet.Look(entity, AvatarPathConfig.painted() && AvatarLooks.BODIES.containsKey(i.family) ? i.family : "", i.hair, i.eyes, i.race.isEmpty() ? AvatarRaces.id(i.family) : i.race, i.style);
     }
 
     /** Gives the body its height and tells whoever can see it how to draw it. */

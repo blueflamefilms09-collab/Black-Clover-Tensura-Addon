@@ -1,18 +1,14 @@
 package com.newuniverse.nusmp.client.avatarpath;
 
-import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.newuniverse.nusmp.NUSMP;
 import com.newuniverse.nusmp.client.aura.AuraRender;
 import com.newuniverse.nusmp.client.geo.GeoDraw;
 import com.newuniverse.nusmp.client.playermodel.ExtraModels;
-import com.newuniverse.nusmp.client.playermodel.PlayerAssets;
 import com.newuniverse.nusmp.client.playermodel.PlayerLook;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarLooks;
 import com.newuniverse.nusmp.skill.avatarpath.AvatarPathNet;
 import io.github.manasmods.tensura.client.entity.human.CloneRenderer;
 import io.github.manasmods.tensura.entity.human.CloneEntity;
-import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.HumanoidArmorModel;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.model.geom.ModelLayers;
@@ -23,7 +19,6 @@ import net.minecraft.client.renderer.entity.LivingEntityRenderer;
 import net.minecraft.client.renderer.entity.layers.HumanoidArmorLayer;
 import net.minecraft.client.renderer.entity.layers.ItemInHandLayer;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
-import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -31,18 +26,17 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
-import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 
 /**
  * Draws an avatar of a painted race with that race's body, its head pieces and the chosen colours; every other clone (and every other avatar) is left to Tensura's renderer.
- * Cost per painted avatar in view: one player model, its armour, at most 12 small boxes. Textures are made once per race and colour choice and kept.
+ * Cost per painted avatar in view: one player model, its armour, at most 12 small boxes of its race, 32 of its outfit, 68 of its hairstyle and, for a daemon, 202 quads of wings. Textures are made
+ * once per look and kept (AvatarWardrobe).
  */
 public final class AvatarCloneRenderer extends CloneRenderer {
     /** What the server said about each entity id it shows us. */
     static final Map<Integer, AvatarPathNet.Look> LOOKS = new HashMap<>();
-    private static final Map<String, ResourceLocation> TEXTURES = new HashMap<>();
 
     private final Painted wide, slim;
 
@@ -70,36 +64,14 @@ public final class AvatarCloneRenderer extends CloneRenderer {
     @Override
     protected boolean shouldShowName(CloneEntity e) { return e.getId() >= 0 && super.shouldShowName(e); }
 
-    static ResourceLocation bodyTexture(AvatarPathNet.Look look) {
-        return texture("textures/entity/avatar/" + file(look.family()) + ".png", paint(look.family()), look.hair(), look.eyes());
-    }
+    static ResourceLocation bodyTexture(AvatarPathNet.Look look) { return AvatarWardrobe.of(look).body(); }
 
     private static boolean undead(String family) { return family.equals("WIGHT") && AvatarLookConfig.undeadWight(); }
 
-    private static String file(String family) { return undead(family) ? "wight_undead" : family.toLowerCase(java.util.Locale.ROOT); }
+    static String file(String family) { return undead(family) ? "wight_undead" : family.toLowerCase(java.util.Locale.ROOT); }
 
     /** The painted body this client shows for a family; null for one that has none. */
     static AvatarLooks.Body paint(String family) { return undead(family) ? AvatarLooks.UNDEAD : AvatarLooks.BODIES.get(family); }
-
-    /** The texture at {@code path} with the chosen hair and eye colours. */
-    private static ResourceLocation texture(String path, AvatarLooks.Body body, int hair, int eyes) {
-        ResourceLocation from = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, path);
-        if (hair == 0 && eyes == 0) return from;
-        return TEXTURES.computeIfAbsent(path + "#" + hair + "#" + eyes, key -> {
-            try (var in = Minecraft.getInstance().getResourceManager().open(from)) {
-                NativeImage image = NativeImage.read(in);
-                for (int x = 0; x < image.getWidth(); x++)
-                    for (int y = 0; y < image.getHeight(); y++) {
-                        int abgr = image.getPixelRGBA(x, y), rgb = (abgr & 0xFF) << 16 | (abgr & 0xFF00) | (abgr >> 16 & 0xFF);
-                        int to = AvatarLooks.recolour(body, hair, eyes, rgb);
-                        if (to != rgb) image.setPixelRGBA(x, y, abgr & 0xFF000000 | (to & 0xFF) << 16 | (to & 0xFF00) | to >> 16);
-                    }
-                return Minecraft.getInstance().getTextureManager().register("avatar_look", new DynamicTexture(image));
-            } catch (IOException missing) {
-                return from;
-            }
-        });
-    }
 
     /** The leather clothes every avatar is born in would hide the painted outfit, so they are not drawn; any other armour is. */
     private static final class Armour extends HumanoidArmorLayer<CloneEntity, PlayerModel<CloneEntity>, HumanoidArmorModel<CloneEntity>> {
@@ -125,7 +97,7 @@ public final class AvatarCloneRenderer extends CloneRenderer {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, CloneEntity e, float swing, float amount, float partial, float age, float headYaw, float headPitch) {
-            pieces(LOOKS.get(e.getId()), e, getParentModel(), pose, buffers, light);
+            pieces(LOOKS.get(e.getId()), e, getParentModel(), pose, buffers, light, swing, amount);
         }
     }
 
@@ -135,21 +107,35 @@ public final class AvatarCloneRenderer extends CloneRenderer {
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, net.minecraft.client.player.AbstractClientPlayer e, float swing, float amount, float partial, float age, float headYaw, float headPitch) {
-            if (e instanceof AvatarPuppet p && p.body() != null) pieces(p.look, e, getParentModel(), pose, buffers, light);
+            if (e instanceof AvatarPuppet p && p.body() != null) pieces(p.look, e, getParentModel(), pose, buffers, light, swing, amount);
         }
     }
 
-    private static void pieces(AvatarPathNet.Look look, LivingEntity e, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers, int light) {
+    private static void pieces(AvatarPathNet.Look look, LivingEntity e, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers, int light, float swing, float amount) {
         if (e.isInvisible() || look == null) return;
-        String model = "pmx_avatar_" + file(look.family());
+        AvatarWardrobe.Dress d = AvatarWardrobe.of(look);
+        AvatarLooks.Style s = look.style();
+        ItemStack chest = e.getItemBySlot(EquipmentSlot.CHEST), legs = e.getItemBySlot(EquipmentSlot.LEGS);
+        boolean chestOn = !chest.isEmpty() && !chest.is(Items.LEATHER_CHESTPLATE), legsOn = !legs.isEmpty() && !legs.is(Items.LEATHER_LEGGINGS);          // real armour covers what sits under it
+        boolean helmet = !e.getItemBySlot(EquipmentSlot.HEAD).isEmpty(), covered = s.covered() && !helmet;
+        String f = look.family();
+        boolean crown = f.equals("WIGHT") && s.cut() > 0 || covered && (f.equals("WIGHT") || f.equals("SLIME") || f.equals("HARPY"));      // a hood or crest that would sit in the new hair or hat
+        parts(d.race(), d.raceTexture(), body, false, !crown, s.outfit() == 0 && !chestOn, s.outfit() == 0 && !chestOn, pose, buffers, light);
+        if (d.outfit() != null) {
+            parts(d.outfit(), d.outfitTexture(), body, AvatarLooks.BODIES.get(f).slim(), s.hat() == 0 && !helmet, !chestOn, !chestOn && !legsOn, pose, buffers, light);
+            if (!chestOn) cape(d, body, pose, buffers, light, swing, amount);
+        }
+        if (d.cut() != null) parts(d.cut(), d.cutTexture(), body, false, !covered && !helmet, false, false, pose, buffers, light);
+        if (f.equals("DAEMON") && AvatarLookConfig.daemonWings() && !chest.is(Items.ELYTRA)) AvatarWings.draw(e, look.entity() < 0, d.cape() != null && !chestOn, body.body, pose, buffers, light);
+    }
+
+    private static void parts(String model, ResourceLocation tex, PlayerModel<?> body, boolean slim, boolean head, boolean torso, boolean legs, PoseStack pose, MultiBufferSource buffers, int light) {
         ExtraModels.Ready ready = ExtraModels.of(model);
         if (ready.empty()) return;
-        ResourceLocation tex = texture("textures/entity/" + model + ".png", paint(look.family()), look.hair(), 0);
-        ItemStack chest = e.getItemBySlot(EquipmentSlot.CHEST);
-        boolean armoured = !chest.isEmpty() && !chest.is(Items.LEATHER_CHESTPLATE);          // real armour covers what sits on the body and arms
         for (var view : ready.views.entrySet()) {
-            if (armoured && view.getKey() != PlayerLook.Anchor.HEAD) continue;
-            ModelPart part = switch (view.getKey()) {
+            PlayerLook.Anchor at = view.getKey();
+            if (!(at == PlayerLook.Anchor.HEAD ? head : at == PlayerLook.Anchor.LEG_R || at == PlayerLook.Anchor.LEG_L ? legs : torso)) continue;
+            ModelPart part = switch (at) {
                 case HEAD -> body.head;
                 case BODY -> body.body;
                 case ARM_R -> body.rightArm;
@@ -158,12 +144,26 @@ public final class AvatarCloneRenderer extends CloneRenderer {
                 case LEG_L -> body.leftLeg;
             };
             var rest = part.getInitialPose();                     // the pieces are built round the standing pose, so a crouch moves them along
+            float in = !slim ? 0 : at == PlayerLook.Anchor.ARM_R ? 0.5f : at == PlayerLook.Anchor.ARM_L ? -0.5f : 0;      // sleeves are made for 4 pixel arms
             pose.pushPose();
             part.translateAndRotate(pose);
-            pose.translate(-rest.x / 16f, -rest.y / 16f, -rest.z / 16f);
+            pose.translate((in - rest.x) / 16f, -rest.y / 16f, -rest.z / 16f);
             GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(tex)), view.getValue(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
             pose.popPose();
         }
+    }
+
+    /** The cloth on the back lifts as the avatar walks, hinged at the shoulders. */
+    private static void cape(AvatarWardrobe.Dress d, PlayerModel<?> body, PoseStack pose, MultiBufferSource buffers, int light, float swing, float amount) {
+        if (d.cape() == null) return;
+        float go = Math.min(1, amount);
+        pose.pushPose();
+        body.body.translateAndRotate(pose);
+        pose.translate(0, 1 / 16f, 2.5f / 16f);
+        pose.mulPose(com.mojang.math.Axis.XP.rotationDegrees(go * (34 + 6 * net.minecraft.util.Mth.sin(swing * 0.66f))));
+        pose.translate(0, -1 / 16f, -2.5f / 16f);
+        GeoDraw.draw(pose, buffers.getBuffer(AuraRender.cutout(d.outfitTexture())), d.cape(), null, 0f, GeoDraw.Space.PLAYER, light, OverlayTexture.NO_OVERLAY, 0xFFFFFFFF);
+        pose.popPose();
     }
 
     private static final class Painted extends LivingEntityRenderer<CloneEntity, PlayerModel<CloneEntity>> {
