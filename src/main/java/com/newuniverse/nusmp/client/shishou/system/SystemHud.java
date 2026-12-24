@@ -53,14 +53,10 @@ public final class SystemHud {
 
     public static void render(GuiGraphics g, DeltaTracker delta) { SafeCast.client("shishou.systemhud", () -> draw(g)); }
 
-    private static void bar(GuiGraphics g, int x, int y, float share, float r, float gr, float b) {
+    private static void bar(GuiGraphics g, int x, int y, float share, int top, int bottom) {
         g.blit(FRAME, x, y, W, 9, 0, 0, 738, 66, 738, 66);
-        float f = Math.max(0f, Math.min(1f, share));
-        int fw = (int) ((W - 7) * f);
-        if (fw <= 0) return;
-        g.setColor(r, gr, b, 1f);
-        g.blit(FILL, x + 3, y + 2, fw, 5, 0, 0, Math.max(1, (int) (678 * f)), 34, 678, 34);
-        g.setColor(1f, 1f, 1f, 1f);
+        int fw = (int) ((W - 7) * Math.max(0f, Math.min(1f, share)));
+        if (fw > 0) g.fillGradient(x + 3, y + 2, x + 3 + fw, y + 7, top, bottom);
     }
 
     private static void draw(GuiGraphics g) {
@@ -72,7 +68,7 @@ public final class SystemHud {
         ShishouNet.Sync s = com.newuniverse.nusmp.client.shishou.ShishouClientState.state();
         List<String> more = new ArrayList<>();
         if (s != null) com.newuniverse.nusmp.client.shishou.ShishouHud.rows(mc.font, s, more);
-        int total = H + (s == null ? 0 : 35 + more.size() * 10);
+        int total = H + (s == null ? 0 : 43 + more.size() * 10);                                  // the sword block starts a clear gap under the Authority line
         int[] spot = com.newuniverse.nusmp.client.hud.HudDock.take(com.newuniverse.nusmp.client.hud.HudDock.Side.RIGHT, g.guiWidth(), g.guiHeight(), W, total, new int[]{g.guiWidth() - W - 6, g.guiHeight() - total - 40});
         int x = spot[0], y = spot[1];
         if (GuiMove.hidden(com.newuniverse.nusmp.client.shishou.ShishouHud.MOVE_ID)) return;
@@ -95,14 +91,15 @@ public final class SystemHud {
             g.drawString(font, m, x + W - 2 - font.width(m), by + 14, 0xFFEFE589, false);
         }
         if (s != null) {
-            int sy = y + H - 3;
-            g.drawString(font, "Shishou Lv " + s.level(), x + 2, sy, 0xFFE8F4FF, true);
-            String mana = s.mana() + " / " + s.maxMana();
-            g.drawString(font, mana, x + W - 2 - font.width(mana), sy, 0xFF7FE8FF, false);
-            bar(g, x, sy + 10, s.expShare() / 100f, 1.0f, 0.85f, 0.4f);                                        // experience, gold
+            g.fill(x + 2, y + 36, x + W - 2, y + 37, 0x66B89A4A);                                             // a gold rule between her block and the sword's
+            int sy = y + 40;
             boolean low = (s.flags() & ShishouNet.Sync.F_LOW) != 0;
-            bar(g, x, sy + 20, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 1.0f : 1f, low ? 0.35f : 1f, low ? 0.35f : 1f);   // mana
-            int ry = sy + 32;
+            g.drawString(font, "Shishou Lv " + s.level(), x + 2, sy, 0xFFD9B8FF, true);                        // each thing its own colour (owner): her gold, XP violet, mana blue
+            String mana = s.mana() + " / " + s.maxMana();
+            g.drawString(font, mana, x + W - 2 - font.width(mana), sy, low ? 0xFFFF7A7A : 0xFF6FC0FF, true);
+            bar(g, x, sy + 10, s.expShare() / 100f, 0xFFD3A6FF, 0xFF7A3FE0);
+            bar(g, x, sy + 21, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 0xFFFF8A8A : 0xFF7FD8FF, low ? 0xFFB02A2A : 0xFF1F5FD8);
+            int ry = sy + 33;
             for (String line : more) { g.drawString(font, font.plainSubstrByWidth(line, W - 4), x + 2, ry, 0xFFCFE6F5, true); ry += 10; }
         }
         GuiMove.end(g, moved);
