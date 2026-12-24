@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.38.0: Six more class armours, one Grimoire skill
+
+- **NEW, six class armours** (24 pieces, craftable): Sunvow (cleric: 30% more healing, 25% less damage from the undead), Stillpeak (monk: 6 more bare-hand damage, then 30% on top), Larksong (bard: Speed and Strength for you, your team and your avatars within 8 blocks), Gravebloom (necromancer: each kill gives back 15% health and 5% magicule), Hexbound (warlock: 20% of the damage you take goes back and the attacker is weakened), Cogwright (artificer: digs 25% faster and mends your gear). Two or three pieces give half. Players, avatars and mobs can wear them.
+- **NEW, 6 advancements**, one per set.
+- **NEW, one Grimoire skill:** all your books sit behind a single skill called Grimoire. Its moves are the pages of the open book, plus "Next Book" if you own two or more; taking a grimoire in hand opens it. The books and pages no longer fill up your skill list.
+- **KEPT:** the first 12 class armours; every book, page, mastery, cooldown and saved world. Keys already set to a book still work. The setting `grimoire.oneSkill` off brings the old list back.
+- **COST:** armours: a look at four armour slots per hit, heal and kill, and one small search every 3 seconds for a bard. Grimoire: one lookup every 5 ticks per player.
+- **ADMIN / TESTS:** `/classarmour give <player> <set|all>`, `/skilltest`; self-tests `classarmour.six`, `grimoire.one`.
+- **NOT DONE / caveats:** neither has been seen in a real game yet, and the armour bonuses are untested in play. The Grimoire skill still uses the Forbidden grimoire's icon, and has no advancement yet. A key set to a Grimoire page casts a different spell after Next Book. The armour models were made by a script, not in Blockbench.
+
 ## 7.37.0: Black Cat races, New Order's new law, Dogora's own moves
 
 - **NEW, the Black Cat line** (Reincarnated as a Sword): three races, Black Cat, Black Tiger and Black Celestial Tiger Beastkin, with ears, a tail and (last step) gold eyes. Pick Black Cat at the start, or evolve into it from Beastfolk. Traits grow with each step: soft landings, quiet steps, night vision, a hunter's nose, black lightning on melee hits; the last step is immune to lightning.
