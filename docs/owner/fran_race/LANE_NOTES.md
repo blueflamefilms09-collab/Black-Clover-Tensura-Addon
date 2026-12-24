@@ -35,3 +35,8 @@ a small packet only when the step changes or a player comes into view. **Not see
 It comes with step 3 and leaves with it. **REPLACED:** while awakened, the every-hit lightning replaces the 1-in-5 proc. **KEPT:** everything else. All numbers in `nusmp/black_cat_race` (`awakening=false` removes the skill).
 **Effects** are the mod's own shapes (following black arcs, violet lightning, dark slash), so they differ from the preview drawing. **Admin:** `/skilltest` (from the registry), `/blackcat ready <player>`.
 **Cost:** per awakened player one aura write and one effect packet a second; one mob search per melee hit (3 blocks) and per dash. **Not seen in a game.**
+
+## CI note (for the main chat)
+
+A green "Server smoke test" does **not** mean the checks passed: recent runs on this branch and on `claude/new-session-hn036o` all log about 255-260 `SMOKE FAIL` lines and still end as success (compare the log, not the mark).
+All `blackcat.*` checks that ran were OK. One run (51552520266) never started the server (stopped at Gradle's `writeMinecraftClasspathServer`, 30 min timeout); this commit runs it again.
