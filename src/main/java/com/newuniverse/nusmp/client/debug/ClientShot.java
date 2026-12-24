@@ -425,7 +425,12 @@ public final class ClientShot {
             case 142 -> { shot(mc, "system_avatars_35_armour"); armour(mc, p, 0, 6, 7, 8); stage = 143; wait = 20; }
             case 143 -> { shot(mc, "system_avatars_36_armour"); armour(mc, p, 0, 9, 10, 11); stage = 144; wait = 20; }
             case 144 -> { shot(mc, "system_avatars_37_armour"); armour(mc, p, 180, 0, 4, 8); stage = 145; wait = 20; }
-            case 145 -> { shot(mc, "system_avatars_38_armour_backs"); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
+            case 145 -> { shot(mc, "system_avatars_38_armour_backs"); armour(mc, p, 0); style(mc, p, 0, new int[]{4, 25, 0, 0, 0}, new int[]{21, 26, 0, 0, 0}, new int[]{9, 27, 0, 0, 0}, "HUMAN", "ELF", "HUMAN"); stage = 146; wait = 20; }
+            case 146 -> { shot(mc, "system_avatars_39_group3"); style(mc, p, 0, new int[]{2, 28, 0, 0, 0}, new int[]{9, 13, 0, 0, 14}, new int[]{17, 12, 0, 0, 15}, "HUMAN", "ELF", "HUMAN"); stage = 147; wait = 20; }
+            case 147 -> { shot(mc, "system_avatars_40_group3_hats"); style(mc, p, 180, new int[]{9, 25, 0, 0, 0}, new int[]{4, 27, 0, 0, 0}, new int[]{2, 28, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); stage = 148; wait = 20; }
+            case 148 -> { shot(mc, "system_avatars_41_group3_backs"); style(mc, p, 0, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{2, 13, 0, 0, 19}, "HUMAN", "HUMAN", "ELF"); stage = 149; wait = 20; }
+            case 149 -> { shot(mc, "system_avatars_42_group4"); style(mc, p, 180, new int[]{4, 29, 0, 0, 0}, new int[]{9, 30, 0, 0, 0}, new int[]{17, 7, 0, 0, 18}, "HUMAN", "HUMAN", "HUMAN"); stage = 150; wait = 20; }
+            case 150 -> { shot(mc, "system_avatars_43_group4_backs"); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
             case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
