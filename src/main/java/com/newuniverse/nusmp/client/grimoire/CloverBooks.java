@@ -252,6 +252,11 @@ final class CloverBooks {
         }
     }
 
+    /** The closed book at the hip or on its way, {@code pose} in model units. */
+    static void closed(Book b, PoseStack.Pose pose, MultiBufferSource buffers, int light) {
+        CloverDraw.closed(PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light), CloverMesh.get(), b.design.body(), b.emblem);
+    }
+
     /** The open book and the pages in the air. {@code pose} is in model units; {@code leafAge} = ticks since each page began to turn, {@code leafBack} = it turns the other way. */
     static void book(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float[] leafAge, boolean[] leafBack, int light) {
         Pen pen = PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light);

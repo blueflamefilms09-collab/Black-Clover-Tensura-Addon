@@ -200,10 +200,11 @@ class Book:
 
 
 # ------------------------------------------------------------------ emblems: outlines about (0, 0), y up, about 2.4 in radius
-def leaf(angle, size, n=3):
+def leaf(angle, size, n=3, wide=1.0):
     """A clover leaf: a heart with its point at the middle, turned by angle (0 = up)."""
     half = bez((0, .12), (.30, .42), (.86, .62), (.80, 1.12), n + 1) + bez((.80, 1.12), (.74, 1.52), (.20, 1.56), (0, 1.22), n + 1)[1:]
     c, s = math.cos(-angle), math.sin(-angle)
+    half = [(x * wide, y) for x, y in half]
     return [((x * c - y * s) * size, (x * s + y * c) * size) for x, y in half + [(-x, y) for x, y in reversed(half[1:-1])]]
 
 
@@ -226,7 +227,7 @@ def loops(shape):
     heart = [(x, y - 2.15) for x, y in leaf(0, 2.75, 4)]
     if shape == "THREE_LEAF": return [[(-.16, -.2), (.16, -.2), (.22, -1.35), (.62, -2.3), (.12, -2.3), (-.12, -1.35)]] + [[(x, y + .12) for x, y in leaf(a, 1.52)] for a in (0, 2 * pi / 3.15, -2 * pi / 3.15)]
     if shape == "FOUR_LEAF": return [leaf(pi / 4 + i * pi / 2, 1.62) for i in range(4)]
-    if shape == "FIVE_LEAF": return [leaf(i * 2 * pi / 5, 1.52) for i in range(5)]
+    if shape == "FIVE_LEAF": return [leaf(i * 2 * pi / 5, 2.05, wide=.76) for i in range(5)]
     if shape == "SPADE": return [spade()]
     if shape == "DOUBLE_SPADE": return [spade(.68, -1.35, .35), spade(.68, 1.35, -.35)]
     if shape == "TRIPLE_SPADE": return [spade(.60, 0, 1.15), spade(.60, -1.4, -1.0), spade(.60, 1.4, -1.0)]

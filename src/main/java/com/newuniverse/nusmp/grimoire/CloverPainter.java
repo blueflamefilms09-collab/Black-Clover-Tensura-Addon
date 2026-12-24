@@ -52,10 +52,10 @@ public final class CloverPainter {
         int paper = paper(dark);
         for (int y = 0; y < EDGE[3]; y++) for (int x = 0; x < EDGE[2]; x++)
             put(out, EDGE, x, y, mul(paper, .60f + .13f * (y % 4 < 2 ? 1 : 0) + .16f * noise(seed + 5, x * .35f, y) + (y % 8 == 0 ? -.14f : 0)));
-        int metal = metal(look, coverA);
+        int metal = metal(look, coverA), emblem = lum(look.emblemColor()) < .16f ? BookPalette.mix(look.emblemColor(), 0x7A6C66, .24f) : look.emblemColor();      // pure black would swallow the shape of its leaves
         for (int y = 0; y < METAL[3]; y++) for (int x = 0; x < METAL[2]; x++) {
             put(out, METAL, x, y, mul(metal, .86f + .22f * noise(seed + 6, x / 5f, y / 5f) + .06f * (hash(seed, x, y) - .5f)));
-            put(out, EMBLEM, x, y, mul(look.emblemColor(), 1.12f - .26f * y / EMBLEM[3] + .10f * (noise(seed + 7, x / 4f, y / 4f) - .5f)));
+            put(out, EMBLEM, x, y, mul(emblem, 1.12f - .26f * y / EMBLEM[3] + .10f * (noise(seed + 7, x / 4f, y / 4f) - .5f)));
         }
         Leather plain = leather(design.leather());
         for (int y = 0; y < PLAIN[3]; y++) for (int x = 0; x < PLAIN[2]; x++) put(out, PLAIN, x, y, mul(coverA, .74f * grain(plain, design.leather(), seed + 8, x, y)));
@@ -119,14 +119,14 @@ public final class CloverPainter {
             if (ruin) {                                                                       // scratches show pale beside their cut; the leather is rubbed bare round the black clover
                 if (k == 3) c = mul(base, .30f);
                 else if (level(m, r, x - 1, y - 1) == 3) c = mul(base, 1.7f);
-                if (r == FRONT && rad < 2.15f + (noise(seed + 43, x / 9f, y / 9f) - .5f) * 1.1f) c = BookPalette.mix(c, 0x9A8470, .62f);
+                if (r == FRONT && rad < 2.35f + (noise(seed + 43, x / 9f, y / 9f) - .5f) * 1.1f) c = BookPalette.mix(c, 0x9A8470, .62f);
             } else if (k == 1) {
                 boolean lit = level(m, r, x - 1, y - 1) != 1, under = level(m, r, x + 1, y + 1) != 1;
                 c = mul(metal, .90f + .16f * noise(seed + 44, x / 6f, y / 6f) + (lit ? .16f : 0) - (under ? .20f : 0));
             } else {
                 if (k == 3) c = darkEmblem && r == FRONT ? BookPalette.mix(c, 0xB8A488, .55f) : mul(c, .56f);
                 else if (level(m, r, x + 2, y) == 3 || level(m, r, x, y + 2) == 3) c = mul(c, .8f);
-                if (k == 0 && darkEmblem && r == FRONT && rad < 1.75f) c = BookPalette.mix(c, 0xB8A488, .55f);      // a black emblem needs pale ground
+                if (k == 0 && darkEmblem && r == FRONT && rad < 1.8f) c = BookPalette.mix(c, 0xB8A488, .55f);      // a black emblem needs pale ground
                 if (level(m, r, x - 1, y - 1) == 1) c = mul(c, .58f);                          // the stamp's own shadow
             }
             if (db != null && Math.abs(seam) < .016f) c = mul(ma, seam < 0 ? 1.12f : .80f);

@@ -354,8 +354,13 @@ public final class GrimoireFloatClient {
                 // dormant or travelling: same placement as the in-hand transform, without the glow
                 pose.pushPose();
                 handTransform(pose);
-                pose.translate(0.5f, 0.5f, 0.5f);
-                mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, id);
+                if (clover != null) {                                      // drawn like the open book, so the shimmer of a rare one does not come and go (and does not hide the cover)
+                    pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
+                    CloverBooks.closed(clover, pose.last(), buffers, light);
+                } else {
+                    pose.translate(0.5f, 0.5f, 0.5f);
+                    mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, id);
+                }
                 pose.popPose();
                 if (e == null) strapTop = bookStrap(pose, buffers, light, clover == null ? null : clover.body);       // 0.35: the holster strap round the dormant book
             }

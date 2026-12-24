@@ -39,4 +39,7 @@ Asked for by the owner on 2026-12-24: keep the page turning and the smooth openi
 - **Admin:** `/multiverse grimoire canon <player> <book>` for the named books; any other look with
   `/give @s anime_multiverse:grimoire[custom_data={Cover:"SPADE",Magic:"ICE"}]` (add `Fusion:"ICE:FLAME"` for a fused one).
 - **Tests:** `CloverGrimoireTest`.
-- **Not known:** how it looks in the game's own light and in first person; nothing was seen in a running game.
+- **Seen in the real game client** (software drawing, on GitHub): hip, opening, page turning, open from both sides, own view, closing, in the hand and in the inventory, day and night; pictures
+  `docs/previews/ingame/system_grim_*.jpg`. To repeat it: a commit with `[clientshot] [shot-grimoires]` (`client/debug/GrimoireShots.java`, CI only).
+- **The shimmer of rare books** (four-leaf, forbidden) stays in the inventory and in the hand; the book at the hip and the summoned one are drawn without it, because it tinted black and green covers purple.
+- **Not checked:** shader packs, a frame-rate measurement with many players, sitting / swimming / flying poses.
