@@ -416,6 +416,11 @@ add(du + "mega_stairs_earned_10", du + "mega_stairs_earned", "Ten Honest Floors"
     "minecraft:ominous_trial_key", ev("mega.stairs_earned", 10), frame="goal", xp=100)
 add(du + "mega_elite", du + "mega", "Bigger Than the Rest", "\"That one is not like the others... good. I was getting bored.\" - a dungeon explorer. Defeat an elite of the Mega-Dungeon.",
     "minecraft:golden_sword", ev("mega.elite"), xp=30)
+# 7.36.0: the Overstay Boss (labyrinth.mega.overstay)
+add(du + "mega_overstay_escape", du + "mega", "Run, Adventurer", "\"Do not look back. If you can hear its claws, you are still alive.\" - Ryu Lion. Take the stairs while the Juggernaut hunts your floor.",
+    "minecraft:leather_boots", ev("mega.overstay_escape"), frame="goal", xp=80, chat=True)
+add(du + "mega_overstay_slain", du + "mega_overstay_escape", "Wound of the Dungeon", "\"A wall bleeds. The Dungeon learned to fear you today.\" - Ryu Lion. Kill the Juggernaut that hunts your floor.",
+    "anime_multiverse:juggernaut_heart", ev("mega.overstay_slain"), frame="challenge", xp=300, chat=True)
 
 # ============================================================================================================== spirits
 spi = "spirits/"
@@ -671,6 +676,11 @@ add(SU + "krena_overlord", SU + "party_unique", "The Overlord's Blade", "\"One c
     "minecraft:diamond_sword", ev("party.krena.move", 1, "overlord_sword"), frame="goal", xp=80)
 add(SU + "krena_rider", SU + "party_emperor", "Dragon Rider", "\"Hold on. We're going up.\" - Krena. Ride a friendly dragon follower with Mount Dragon.",
     "minecraft:nether_star", ev("party.krena.move", 1, "mount_dragon"), frame="challenge", xp=150)
+# Dogora's own kit (docs/owner/summoner_pack/party/dogora.md). Event (server): party.dogora.move <move id>, fired by DogoraSkill when a move lands. Hung under Krena's two, so the tab gets no new row.
+add(SU + "dogora_peerless", SU + "krena_overlord", "No One Beside It", "\"One swing. Stand back.\" - Dogora. Land Peerless Slash (Berserk Axe, 25 % mastery).",
+    "minecraft:blaze_powder", ev("party.dogora.move", 1, "peerless_slash"), frame="goal", xp=80)
+add(SU + "dogora_kagutsuchi", SU + "krena_rider", "The Fire God's Axe", "\"It burns. Good.\" - Dogora. Wake Kagutsuchi.",
+    "minecraft:fire_charge", ev("party.dogora.move", 1, "kagutsuchi"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",
@@ -784,7 +794,7 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 
-# The twelve class armours (classarmour), beside the avatars that can wear them.
+# The eighteen class armours (classarmour), beside the avatars that can wear them.
 CLASS_ARMOUR = [
     ('dawnward', 'Dawnward Plate', 'Dawnward', '"Stand behind me. The night ends here."'),
     ('nightfang', 'Nightfang Garb', 'Nightfang', '"You heard nothing. That was the last thing you heard."'),
@@ -798,6 +808,12 @@ CLASS_ARMOUR = [
     ('voidrune', 'Voidrune Vestments', 'Voidrune', '"Do not read it aloud. It reads back."'),
     ('lotus_shade', 'Lotus Shade Garb', 'Lotus Shade', '"You struck a flower. I am over here."'),
     ('coinveil', 'Coinveil Coat', 'Coinveil', '"Finders keepers. I am very good at finding."'),
+    ('sunvow', 'Sunvow Vestments', 'Sunvow', '"Kneel if you must. I will do the standing."'),
+    ('stillpeak', 'Stillpeak Stone', 'Stillpeak', '"I have hit nothing for forty years. Come here."'),
+    ('larksong', 'Larksong Tailcoat', 'Larksong', '"You die on the chorus. Do try to keep time."'),
+    ('gravebloom', 'Gravebloom Shroud', 'Gravebloom', '"Do not weep for them. They start work tonight."'),
+    ('hexbound', 'Hexbound Iron', 'Hexbound', '"Hit me. The one I owe is watching you now."'),
+    ('cogwright', 'Cogwright Brass', 'Cogwright', '"If it rattles, it runs. If it stops rattling, run."'),
 ]
 add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", "\"Clothes make the avatar. Or the one who made it.\" Make a chestplate of any class armour.",
     "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)
@@ -846,4 +862,7 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
 
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
+import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword tab
+spec_blackcat.build(S)
+
 adv_layout.apply(S)

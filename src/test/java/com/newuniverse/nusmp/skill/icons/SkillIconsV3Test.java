@@ -48,6 +48,8 @@ class SkillIconsV3Test {
             "creator_of_avatars", "god_of_avatars",
             // New Order and Themis (docs/new_order.md): painted by tools/neworder, animated from textures/skill/anim
             "new_order", "themis",
+            // Black Thunder Awakening (docs/owner/fran_race): painted by tools/fran_race/gen_awakening_preview.py, outside the repaint manifest
+            "black_thunder_awakening",
             // One For All: the owner's own icons (docs/owner/mha/one_for_all/pictures/approved/icons)
             "one_for_all");
 

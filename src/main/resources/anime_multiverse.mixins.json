@@ -9,6 +9,7 @@
     "LevelChunkGuardMixin",
     "ResourceLocationMixin",
     "HumanRaceEvolutionMixin",
+    "BeastfolkRaceEvolutionMixin",
     "HeroWeaponEnchantableMixin",
     "ChunkMapEmptyMixin"
   ],
@@ -16,7 +17,8 @@
     "client.ComingSoonTextMixin",
     "client.ComingSoonTooltipMixin",
     "client.FourKingdomsSlotMixin",
-    "client.PlayerModelMixin"
+    "client.PlayerModelMixin",
+    "client.OneGrimoireListMixin"
   ],
   "injectors": {
     "defaultRequire": 0

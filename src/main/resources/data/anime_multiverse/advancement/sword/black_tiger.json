@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:sword/black_cat",
+  "display": {
+    "icon": {
+      "id": "minecraft:tripwire_hook"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.sword.black_tiger.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.sword.black_tiger.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_blackcat_step_2": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "blackcat.step",
+        "arg": "2"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_blackcat_step_2"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}
