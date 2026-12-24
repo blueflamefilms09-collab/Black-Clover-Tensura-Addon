@@ -812,4 +812,7 @@ import spec_goku  # noqa: E402  CC Goku: the Dragon Ball branch
 spec_goku.build(S)
 
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
+import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword tab
+spec_blackcat.build(S)
+
 adv_layout.apply(S)

@@ -113,6 +113,7 @@ public final class BlackCatAwakening {
     }
 
     private static void start(ServerPlayer p) {
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "blackcat.awaken");
         BlackCatConfig c = BlackCatConfig.get();
         UNTIL.put(p.getUUID(), p.level().getGameTime() + c.awakeningSeconds * 20L);
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);

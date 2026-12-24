@@ -50,6 +50,7 @@ public final class BlackCatBond {
         if (s != null && c.twinCast && BlackCatRules.waiting(p.level().getGameTime(), s.twinUntil)) {
             bonus += c.twinCastDamage;
             s.twinUntil = 0;
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "blackcat.twin_cast");
         }
         return (float) (amount * (1 + bonus));
     }
@@ -64,6 +65,7 @@ public final class BlackCatBond {
             if (BlackCatRules.waiting(now, s.armourReadyAt) || p.getHealth() - amount >= p.getMaxHealth() * c.swordArmourBelow) return amount;
             s.armourUntil = now + c.swordArmourSeconds * 20L;
             s.armourReadyAt = now + c.swordArmourWaitSeconds * 20L;
+            com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "blackcat.armour");
             p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.black_cat.sword_armour", "The sword wraps around you."), true);
         }
         return (float) (amount * Math.max(0, 1 - c.swordArmourReduction));

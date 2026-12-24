@@ -112,6 +112,10 @@ final class BlackCatTraits {
 
     private static void upkeep(ServerPlayer p) {
         int step = step(p);
+        if (step > 0) {                                               // advancements: once each
+            com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.step", String.valueOf(step));
+            if (BlackCatBond.active(p)) com.newuniverse.nusmp.quests.NusmpEvents.fireOnce(p, "blackcat.bond", null);
+        }
         BlackCatConfig c = BlackCatConfig.get();
         AttributeInstance regen = p.getAttribute(TensuraAttributes.AURA_REGENERATION_MULTIPLIER);
         if (regen != null) {
@@ -178,5 +182,6 @@ final class BlackCatTraits {
         p.setHealth(1);
         p.invulnerableTime = 20;
         p.displayClientMessage(net.minecraft.network.chat.Component.translatable("anime_multiverse.black_cat.deaths_edge"), true);
+        com.newuniverse.nusmp.quests.NusmpEvents.fire(p, "blackcat.deaths_edge");
     }
 }

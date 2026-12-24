@@ -47,3 +47,13 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 **Shared file:** one line appended in `shishou/ShishouService` (after a successful spell). **REPLACED:** nothing. Each buff and number is in `nusmp/black_cat_race` (`swordBond=false` = off).
 **Admin:** `/blackcat ready <player>` clears the waits; `/blackcat status` shows "sword bond on". **Cost:** nothing ticks of its own; a wielder check on hits, deeds and the 2 s upkeep; at most 8 arc packets per awakened sword hit.
 **Own reading:** Twin Cast boosts the next ordinary melee hit; the self-test only checks the bond is off without the sword. **Not seen in a game, and the bond was never exercised with the sword in hand.**
+
+## Slice 6: advancements and docs
+
+**NEW:** tab "Reincarnated as a Sword" (`sword/`, 8 advancements, the shared tab background: `AdvancementLayoutTest` requires one for every tab, so rule 24's "own background" is not met), spec `tools/quests/spec_blackcat.py`; write only these with `python tools/fran_race/gen_sword_tab.py`.
+**Shared files (appended):** `spec_adv.py`, `adv_layout.py`, `gen_advancements.py` (owned dir), the two advancement tests. **REPLACED:** nothing. **Not done:** quest-book entries; nothing seen in a game.
+
+## The whole lane, for the owner and admins
+
+- Three races: Black Cat -> Black Tiger -> Black Celestial Tiger Beastkin. Cat ears and tail; lightning traits; Black Thunder Awakening at step 3; five sword bond buffs while wielding the Shinso sword.
+- Commands (permission 2): `/blackcat status|race|deed|evolve|ready`. Game rule `nusmpBlackCatFastEvolve`. Settings: `config/nusmp/black_cat_race.toml`; looks: `nusmp/nusmp-black-cat-client.toml`.
