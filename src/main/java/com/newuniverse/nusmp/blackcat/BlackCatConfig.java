@@ -111,6 +111,9 @@ public class BlackCatConfig extends ManasConfig {
     public boolean fasterGrowth = true;
     public int fasterGrowthFactor = 2;
 
+    @Comment("Black Thunder effects drawn as their own lightning and fang. false = the older borrowed effects.")
+    public boolean awakeningCustomLook = true;
+
     public BlackCat BlackCat = new BlackCat();
     public BlackTiger BlackTiger = new BlackTiger();
     public CelestialTiger CelestialTiger = new CelestialTiger();

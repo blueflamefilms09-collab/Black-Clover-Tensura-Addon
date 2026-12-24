@@ -24,27 +24,28 @@ def cube(o, s, c="fur"):
     return {"origin": list(o), "size": list(s), "uv": {f: {"uv": [x, 0], "uv_size": [max(1, round(a)), max(1, round(b))]} for f, (a, b) in size.items()}}
 
 def ear(side, step):
-    """A stepped triangle of cubes on the head (top of the head is y 32); side -1 right, +1 left."""
-    rows = [(3, 0), (2, 0.5), (1, 1)] if step == 1 else [(4, 0), (3, 0.5), (2, 1), (1, 1.5)]
-    w0 = rows[0][0]; cx = side * (3.9 - w0 / 2)
-    out = [cube((cx - w / 2 + side * (s - w0 / 2 + w / 2) * 0.6, 32 + i, -2), (w, 1, 1.5)) for i, (w, s) in enumerate(rows)]
-    for i, (w, s) in enumerate(rows[:-2]):          # inner ear: a thin plate just in front
-        iw = w - 1.4
-        out.append(cube((cx - iw / 2 + side * (s - w0 / 2 + w / 2) * 0.6, 32 + i, -2.15), (iw, 1, 0.2), "inner"))
-    return {"name": "ear_r" if side < 0 else "ear_l", "pivot": [side * 2, 32, -1], "cubes": out}
+    """A small stepped triangle near the side of the head (top of the head is y 32); side -1 right, +1 left. Step 3 gets a tiny extra tip."""
+    cx = side * 2.6
+    rows = [(2.6, 0.8), (1.8, 0.8), (1.0, 0.7)] + ([(0.5, 0.5)] if step == 3 else [])
+    out, y = [], 32.0
+    for i, (w, h) in enumerate(rows):
+        x = cx + side * i * 0.3                      # leans outwards
+        out.append(cube((x - w / 2, y, -1.6), (w, h, 0.9)))
+        if i < 2: out.append(cube((x - (w - 1.1) / 2, y, -1.72), (w - 1.1, h, 0.2), "inner"))
+        y += h
+    return {"name": "ear_r" if side < 0 else "ear_l", "pivot": [cx, 32, -1], "cubes": out}
 
 def tail(step):
-    """A chain of segments from the lower back (z+ is behind); each bends from the one before. Positive angle lifts the far end."""
-    thick = 2 if step == 1 else 3
-    bends = {1: [-45, -15, 20, 30, 30], 2: [-40, -10, 25, 30, 30, 15], 3: [15, 30, 25, 15, 0, -20]}[step]
+    """A thin chain from the lower back (z+ is behind): it drops, then sweeps up into a hooked tip. Positive angle lifts the far end."""
+    t, seg = (1.2 if step == 1 else 1.4), 2.0
+    bends = [-50, -15, 5, 15, 18, 18, 18, 22, 28, 32]          # each bends from the one before
     bones, z, parent = [], 2.0, None
     for i, a in enumerate(bends):
-        t = thick - (0.5 if i == len(bends) - 1 else 0)
-        cubes = [cube((-t / 2, 13 - t / 2, z - 0.3), (t, t, 3.6))]
-        if step > 1: cubes.append(cube((-t / 2 - 0.05, 13 - t / 2 - 0.05, z + 1.4), (t + 0.1, t + 0.1, 1.1), "stripe"))
+        cubes = [cube((-t / 2, 13 - t / 2, z - 0.35), (t, t, seg + 0.7), "fur")]
+        if step > 1 and i in (6, 8): cubes.append(cube((-t / 2 - 0.05, 13 - t / 2 - 0.05, z + 0.4), (t + 0.1, t + 0.1, 0.9), "stripe"))
         b = {"name": f"tail{i}", "pivot": [0, 13, z], "rotation": [a, 0, 0], "cubes": cubes}
         if parent: b["parent"] = parent
-        bones.append(b); parent = b["name"]; z += 3
+        bones.append(b); parent = b["name"]; z += seg
     return bones
 
 def geo(step):

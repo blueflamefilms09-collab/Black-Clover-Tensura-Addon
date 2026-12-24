@@ -33,6 +33,25 @@ public final class BlackCatRules {
     /** True while the game time {@code until} is still ahead (0 = nothing pending). */
     static boolean waiting(long now, long until) { return until > now; }
 
+    /**
+     * Where Blackbolt Step ends, as an offset: along the look, climbing up to one block, stopping before a wall. On the ground a downward look is flattened (it would hit the floor at
+     * once). Null when it cannot move at all.
+     */
+    static net.minecraft.world.phys.Vec3 dash(net.minecraft.world.phys.Vec3 look, double reach, boolean onGround, java.util.function.Predicate<net.minecraft.world.phys.Vec3> fits) {
+        var dir = onGround && look.y < 0 ? new net.minecraft.world.phys.Vec3(look.x, 0, look.z).normalize() : look;
+        if (dir.lengthSqr() < 0.5) return null;
+        net.minecraft.world.phys.Vec3 best = null;
+        double lift = 0;
+        for (double d = 0.5; d <= reach; d += 0.5) {
+            var at = dir.scale(d).add(0, lift, 0);
+            if (!fits.test(at)) {
+                if (lift < 1 && fits.test(at.add(0, 1 - lift, 0))) { at = at.add(0, 1 - lift, 0); lift = 1; } else break;
+            }
+            best = at;
+        }
+        return best;
+    }
+
     /** The curse deed: a wicked foe counts only if it is big enough and no second player ever hurt it. */
     public static boolean soloWickedKill(boolean wicked, double maxHealth, double minHealth, boolean otherPlayerHurtIt) {
         return wicked && maxHealth >= minHealth && !otherPlayerHurtIt;

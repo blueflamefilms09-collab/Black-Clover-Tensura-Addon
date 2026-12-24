@@ -585,7 +585,13 @@ public enum VfxShape {
     WAVE_AURA,
     // ---- New Order / Themis (docs/new_order.md), appended after WAVE_AURA, drawn by vfx.client.layer.NewOrderLayer: ONE shape for every rule. The rule, the phase (start / end / hit / speak) and a key that lets an
     // end packet find its effect ride in the seed (skill.neworder.OrderRules.fxSeed); power = the radius in blocks. Looks only.
-    NEW_ORDER;
+    NEW_ORDER,
+    // ---- Black Cat (Black Thunder Awakening), drawn by vfx.client.layer.BlackThunderLayer as real geometry: aura on the caster, the awaken strike, the step's trail, the fang bite, the jump between foes.
+    BLACK_THUNDER_AURA,
+    BLACK_THUNDER_BURST,
+    BLACK_THUNDER_STEP,
+    BLACK_THUNDER_FANG,
+    BLACK_THUNDER_ARC;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();
