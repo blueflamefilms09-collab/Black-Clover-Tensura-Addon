@@ -15,7 +15,7 @@ public final class MegaConfig {
     /** 1.58.0, the floor model: how many rooms one floor has ({@code mega.floorRooms}). */
     public static final ModConfigSpec.IntValue FLOOR_ROOMS;
     public static final ModConfigSpec SPEC;
-    public static final ModConfigSpec.BooleanValue EXPANSION, LAST_LANDING, EXPAND_AFTER_VAULT, KEEP_DIGGERS_OUT;
+    public static final ModConfigSpec.BooleanValue EXPANSION, LAST_LANDING, EXPAND_AFTER_VAULT, KEEP_DIGGERS_OUT, SKIP_EMPTY_CHUNKS;
     public static final ModConfigSpec.IntValue PIECES_PER_TICK, MAX_PIECES, MAX_SECTORS, ASSEMBLE_TRIES, MAX_LINK_MODULES, GEN_BUDGET_MS, AUTO_RETRIES;
 
     static {
@@ -45,6 +45,9 @@ public final class MegaConfig {
                 .defineInRange("floorRooms", 28, 18, 40);
         KEEP_DIGGERS_OUT = b.comment("3.48.2: Armorsauruses cannot enter the Mega-Dungeon (Tensura's dig-target search hung the server there for 60 seconds). false = the old behaviour.")
                 .define("keepDiggersOut", true);
+        SKIP_EMPTY_CHUNKS = b.comment("Chunks of the Mega-Dungeon that hold only air (no block, block entity, tick or other data) are not stored, and are removed from disk when they become empty. "
+                        + "They are rebuilt identically when needed. About 90 % of the dungeon on disk was such chunks. false = the old behaviour: every chunk is saved.")
+                .define("skipEmptyChunks", true);
         b.pop();
         SPEC = b.build();
     }

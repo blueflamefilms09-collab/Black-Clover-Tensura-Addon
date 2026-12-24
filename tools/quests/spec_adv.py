@@ -506,6 +506,17 @@ add(ch + "ten_pages_boss", ch + "root", "Armed and Ready", "Unlock ten pages and
     AND(ev("page.unlocked", 10), ev("boss.defeated", 3)), frame="goal", xp=150)
 add(ch + "lucius_all_stages", ch + "root", "Three Stages, One Life", "Push Lucius through all three stages.", "anime_multiverse:zogratis_hourglass",
     AND(ev("boss.phase", 1, "lucius:2"), ev("boss.phase", 1, "lucius:3")), frame="challenge", xp=400)
+# 7.10.0: the mode ladder (modeladder.ModeLadder fires mode.entered with the step's name once per player)
+add(ch + "mode_trial", ch + "root", "The First Trial", "\"Pain is the price of every step up.\" - the Gatekeeper. Climb from Normal to the Trial step of the mode ladder.",
+    "minecraft:iron_sword", ev("mode.entered", 1, "trial"), frame="goal", xp=50)
+add(ch + "mode_purgatory", ch + "mode_trial", "Purgatory", "\"Here the weak burn away and the strong are tempered.\" - the Gatekeeper. Climb to Purgatory.",
+    "minecraft:blaze_powder", ev("mode.entered", 1, "purgatory"), frame="goal", xp=100)
+add(ch + "mode_abyss", ch + "mode_purgatory", "Into the Abyss", "\"Look down long enough and it looks back.\" - the Gatekeeper. Climb to the Abyss.",
+    "minecraft:sculk_catalyst", ev("mode.entered", 1, "abyss"), frame="goal", xp=200)
+add(ch + "mode_hell", ch + "mode_abyss", "Welcome to Hell", "\"Slow at the start, no last level, strongest in the end.\" - the Gatekeeper. Climb to Hell, the top of the mode ladder.",
+    "minecraft:wither_skeleton_skull", ev("mode.entered", 1, "hell"), frame="challenge", xp=500)
+add(ch + "mode_hell_100", ch + "mode_hell", "Strongest in the End", "\"So you are still standing. Then Hell has nothing left to teach you.\" - the Gatekeeper. Reach level 100 on the Hell step.",
+    "minecraft:nether_star", ev("mode.hell_level", 1, "100"), frame="challenge", hidden=True, xp=1000)
 
 # ================================================================================================= arcs and future
 ar = "arcs/"
@@ -620,7 +631,10 @@ for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
 # Summoner / Summoner of Beginnings (lane SUMMONER, rule 24): filed in the Unlimited Gacha tab (the followers tab), no new tab.
 # Events (fired on the server): summoner.grimoire, summoner.fuse <card>, summoner.awaken <card>, summoner.art <art id>, summoner.verdict, shop.skill_scroll.
 SU = "followers/summoner_"
-add(SU + "grimoire", fo + "first", "The Grimoire", "\"Every name in this book once answered a call.\" - the Grimoire of Beginnings. Open the Summoner's grimoire.",
+# Owner: acquiring the skill must be impossible to miss: a toast and a chat line, at the head of the Summoner's line (the Skills tab keeps its quiet one).
+add(SU + "acquired", fo + "first", "Summoner", "\"You have no book yet, only the pull of one. Answer it.\" - the Grimoire of Beginnings. Acquire the Summoner skill.",
+    "minecraft:writable_book", ev("skill.acquired", 1, "summoner"), frame="goal", xp=40)
+add(SU + "grimoire", SU + "acquired", "The Grimoire", "\"Every name in this book once answered a call.\" - the Grimoire of Beginnings. Open the Summoner's grimoire.",
     "minecraft:enchanted_book", ev("summoner.grimoire"), xp=20)
 add(SU + "fuse", SU + "grimoire", "Two Become One", "\"Two pages, one verdict.\" - the Grimoire of Beginnings. Fuse two cards into a new one.",
     "minecraft:smithing_table", ev("summoner.fuse"), xp=40)
@@ -630,6 +644,8 @@ add(SU + "art", SU + "awaken", "A God's Art", "\"A king's word is a law that wal
     "minecraft:nether_star", ev("summoner.art"), frame="challenge", xp=150)
 add(SU + "verdict", SU + "art", "Divine Verdict", "\"It was decided before you drew breath.\" - the Summoner of Beginnings. Let your army end a beaten foe with the Divine Verdict.",
     "minecraft:wither_skeleton_skull", ev("summoner.verdict"), frame="challenge", xp=150)
+add(SU + "lord_acquired", SU + "fuse", "Summoner of Beginnings", "\"The first page was yours all along.\" - the Grimoire of Beginnings. Acquire Summoner of Beginnings.",
+    "minecraft:nether_star", ev("skill.acquired", 1, "lord_of_summons"), frame="challenge", xp=200)
 add(SU + "echo", SU + "grimoire", "An Echo Caught", "\"Nothing that is beaten is ever fully gone.\" - the Blank Card. Catch the echo of a fallen boss with a Blank Card.",
     "minecraft:white_banner", ev("summoner.echo"), xp=40)
 add(SU + "astrel", SU + "echo", "Whom Do You Fight For?", "\"Whom do you fight for?\" - Astrel, the Star Between. Find Astrel by sleeping under the open sky with a Rank A card of every type and echoes from five worlds.",
@@ -642,6 +658,11 @@ add(SU + "party_unique", SU + "party", "A Hero's Own", "\"Mine now. Only mine.\"
     "minecraft:diamond_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "1"]), frame="goal", xp=100)
 add(SU + "party_emperor", SU + "party_unique", "Emperor", "\"An emperor is a hero that nobody dared to stop.\" - Allen's party. Reach the Ultimate of a party hero.",
     "minecraft:netherite_sword", ev_any(*[("skill.acquired", i) for i, t in _PARTY if t == "2"]), frame="challenge", xp=250)
+# Krena's own kit (docs/owner/summoner_pack/party/krena.md). Event (server): party.krena.move <move id>, fired by KrenaSkill when a move lands.
+add(SU + "krena_overlord", SU + "party_unique", "The Overlord's Blade", "\"One cut, and the guard is gone.\" - Krena. Land the Overlord Sword (Sword Saint, 25 % mastery).",
+    "minecraft:diamond_sword", ev("party.krena.move", 1, "overlord_sword"), frame="goal", xp=80)
+add(SU + "krena_rider", SU + "party_emperor", "Dragon Rider", "\"Hold on. We're going up.\" - Krena. Ride a friendly dragon follower with Mount Dragon.",
+    "minecraft:nether_star", ev("party.krena.move", 1, "mount_dragon"), frame="challenge", xp=150)
 # Miren, the Cardless (lane MIREN, rule 24): same tab, hung under the last leaf so the tab stays within the 32-row limit (AdvancementLayoutTest). Events (server): miren.meet, miren.trial <1|2|3>, miren.duel, miren.skin.
 MI = "followers/miren_"
 add(MI + "meet", SU + "astrel", "Miren, the Cardless", "\"I lost my book, so I paint my cards in the air.\" - Miren. Speak to the rival summoner who paints her cards in the air.",

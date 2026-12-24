@@ -46,6 +46,14 @@ final class GoalAccess {
         return false;
     }
 
+    /** The mob's goal of this class, or null. */
+    static <T extends Goal> T find(Mob m, Class<T> type) {
+        GoalSelector g = goals(m);
+        if (g == null) return null;
+        for (WrappedGoal w : g.getAvailableGoals()) if (type.isInstance(w.getGoal())) return type.cast(w.getGoal());
+        return null;
+    }
+
     /** Adds the goal unless the mob already has one of its class. True when the mob has it afterwards. */
     static boolean add(Mob m, int priority, Goal goal) {
         GoalSelector g = goals(m);

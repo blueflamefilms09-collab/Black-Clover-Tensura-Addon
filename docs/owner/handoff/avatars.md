@@ -62,3 +62,82 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 - While focused you can attack with the avatar but not break, place or use anything with it, and it uses no skills.
 - Orders "train" and "work" come with growth (slice 4).
 - While focused the real body does not fall or get knocked back on the server (the client only reports movement for a body it is looking through). Damage is full.
+
+## Slices 3 to 8 (the rest of the skill, one build)
+
+**NEW:** shared skills (allowed list); Mind Hub (without it a hurt avatar makes you sick while you steer it); Personas (calm retreats, fierce attacks) with a short chat line; Karma and the nine-step ladder; random trait from the second place, one of three at 1,100,000; 15 race families with medium item tags and Tensura's evolution requirements (1.5x, 2x last step); 30 s of pending death with a vessel change (totem, off hand, returns as a Wight); Avatar Cloud; Projection; friendly-fire, team and PvP rules, BalanceLaw damage, legion limit, race signature strike; the Mind Web screen (skill mode 6 or `/avatarpath web`) with the icons; three advancements.
+**REPLACED:** nothing in the mod. Inside this skill: instant destruction on death is now the 30 s pending death; places now follow the ladder.
+**KEPT:** the old Avatar companion system, every existing id.
+
+**Admin:** `/avatarpath admin grant|list|age|clear|karma <player> <points>|unlock <player> <0-9>|evolve <player> <n>|ready <player>`; players: `/avatarpath web|list|name|focus|order|return|do <action> [n] [word]`.
+**Settings** (`nusmp-avatars-server.toml`): avatarLadder, avatarLossDays, avatarProjectSeconds, avatarCloudSlots, avatarPower, avatarPersonaChat, avatarSharedSkills, avatarTraits (plus the earlier ones). Data tags: `avatar_medium/<family>`, `avatar_vessel`, `no_avatar_cloud`.
+
+**COST (worst case):** at most 3 bodies awake a maker (setting); per body a save every 5 s and one strike every 8 s; once a second a look at each online player's records (9 at most); screen: one packet to one player per click, clicks limited to one in 4 ticks; no chunk loading, no new entity types; 12 particles a strike.
+
+**TESTS:** AvatarRulesTest, AvatarRecordsTest; self-tests `avatarpath.skill|store|body|order|growth|cloud`.
+
+**CAVEATS / not included:**
+- Nothing was played by a person. The screen was never seen in a game (only the mock-up was approved).
+- Projection lends health, attack, armour, speed and the avatar's traits. It does not copy the avatar's look or gear items (left out so nothing can be duplicated), its race skills, or use a separate capped magicule pool.
+- Start-race list tag, the God of Avatars and the novel extras are not built.
+- Evolution: only EP requirements are scaled 1.5x/2x; requirements only a player can meet keep an avatar from evolving without the admin command. Only the default evolution branch is taken.
+- "Customize" chooses the race family; no face or body editing and no stat budget.
+
+
+## Possession, naming and skill picking (user feedback)
+
+**NEW:** Possess / Return (mode 4 of the wheel, Possess button on the Mind Web, comma key to come back): your body waits as a still clone, you stand in the avatar's place with its gear, health, strength and traits; your inventory is kept in your player data and given back. A blow to your waiting body pulls you back; death inside an avatar costs the avatar (30 s pending), not you. Items picked up inside are left on the ground where the avatar stands. Name button on the Mind Web (type, Enter). Skills tab: give or take each shareable skill per avatar (your Common, Extra and Resistance skills plus `avatarSharedSkills`; `avatarPickCommonExtra=false` limits to the list). Race: the arrows under "New avatar" (other races need the Customize step; admin: `/avatarpath admin unlock <player> 9`).
+**REPLACED:** skill mode "Focus" is now "Possess"; steering from afar stays as the screen's Watch button.
+**CAVEATS:** based on Tensura's own Possession and Body Double (TR Nightmares' code is not in this repo's build, not read). Your race and skin do not change while possessing; Curios/accessory slots and food stay yours. Server test `avatarpath.possess` covers the inventory round trip with a stand-in player; not played by a person.
+
+## God of Avatars (Ultimate, id god_of_avatars)
+
+**NEW:** reached by itself when Creator is mastered, the whole ladder is bought, max magicule is 2,000,000 and one avatar has evolved twice (checked every 5 s); replaces Creator, avatars come along. 12 places, awake x2, damage x1.75 and class GOD, boss limit 4 %, lost place 2 days, Projection double length, twice a day, two forms at once, Cloud 27, cheaper/faster Deploy, God's own EP/medium/evolution numbers. Modes Legion, Barrage, Body Swap, Two Faces, Convergence (setting `avatarNovel`, off); Power Lending and the live Map from the Mind Web (black violet and gold); Mind Fortress passive. Advancement `skills/avatar_god`.
+**ADMIN:** `/avatarpath admin god <player>` (ladder + skill at once).
+**COST:** no per-tick work; once a second one box query per running Two Faces; Legion/Convergence move at most 12 bodies per press; the open Map sends one packet every 2 s to that player.
+**CAVEATS:** server test `avatarpath.god` covers only the evolution and place count; Legion, Barrage, Body Swap, Two Faces, Lending, Fortress and the screen have no test and were not played. Mode icons use the generic skill icon. Power Lending lends the other body's intrinsic skills and signature strike.
+
+## Follow-up: power tests, branch choice, icons
+
+**NEW:** server test `avatarpath.powers` (Legion and back, Two Faces numbers, Power Lending, Mind Fortress, Barrage, Body Swap's avatar side); Evolve offers the choice when a race leads to more than one; God power icons on the Powers buttons (from the pack's painter).
+**CAVEATS:** the test player cannot be teleported, so your own side of Body Swap is not tested; branch choice and the screen are not played.
+
+## Painted bodies and looks (owner approved the first six on the preview, 2026-12-23)
+
+**NEW:** elf, orc, ogre, beastfolk, daemon and lizardman avatars wear their own painted body and head pieces; Mind Web > Look sets hair (8), eyes (6) and height (85-115 %) after Customize. The birth leather clothes are not drawn on them; other armour is. Server test `avatarpath.look`, unit test `AvatarLooksTest`.
+**KEPT:** `avatarPaintedBodies=false` gives every avatar your own skin as before. The nine other races keep your skin until their bodies are approved.
+**COST:** one small packet per avatar when a player starts seeing it; textures built once per race and colour choice.
+**CAVEATS:** head pieces were built by script, not Blockbench. Sitting and crouching poses of a painted avatar were not looked at.
+
+### Group 2 (owner approved the preview, 2026-12-23)
+**NEW:** painted human, goblin, merfolk, harpy, slime and dwarf bodies. New goblins start at 85 % height, new dwarves at 92 %.
+**CHANGED:** human avatars (the default) now wear the painted human instead of your skin; `avatarPaintedBodies=false` restores your skin for all.
+**CAVEATS:** harpies have feathers but no wings. Giant, wight and vampire still wear your skin.
+
+### Group 3 (owner approved the preview, 2026-12-23)
+**NEW:** painted giant, wight and vampire bodies, so all 15 races are painted. New giants start at 115 % height.
+**KEPT:** `avatarPaintedBodies=false` restores your own skin.
+
+### Creation screen (owner asked for a real menu, 2026-12-24)
+**NEW:** a workshop screen with a turning preview, race list, name, hair, eyes, height, build, skills to give, and the list of abilities the avatar will have; the same screen edits an existing avatar (Customize). The make key and the free places on the Mind Web open it.
+**REPLACED:** the one-press / two-press creation and the "New avatar" arrows and "Look" arrows of the Mind Web.
+**COST:** nothing per tick; one packet per click. **Looks still need the Customize step** (admin: `/avatarpath admin unlock <player> 9`).
+
+### Fine-tuning pass over the whole skill (2026-12-24)
+**FIXED (it did not work before)**
+- Create with the name left blank broke the creation after the magicule was paid.
+- Giving a skill with a long id (such as Abnormal Condition Resistance) did not fit the button packet.
+- Kills only refilled an avatar's current energy, never its maximum, so it could not reach the EP an evolution asks for.
+- Tensura answers some evolution requirements for players only (bosses, carried and used items, awakening, name). An avatar now answers with its own boss kills and its name, and with its maker's items and awakening. These stand-ins are our choice, not Tensura's rule.
+- Possessing an avatar while wearing armour or holding a weapon subtracted your own gear from the avatar's numbers.
+- A calm avatar that came home hurt never took its order up again: it now does at 80 % health.
+- A fierce avatar lost its temper on every deploy, Legion and return from Watch.
+- Quick clicks were dropped: now 12 clicks a second a player (was one in 4 ticks).
+- Typing a name and then choosing another avatar renamed the wrong one.
+- Evolving during a Projection copied the borrowed strength into the avatar.
+
+**NEW:** the server's answer to a button shows on the screen itself; the workshop stays open with your choices when a creation is refused; it names and shows the medium item; the ladder explains each step on hover; the Cloud tab shows its items; "not ready to evolve" says what is missing; kills made while you possess an avatar earn it Karma; Legion bodies stand apart; the God's workshop wears the God's colours.
+**REPLACED:** the button layout of the Avatar tab (all actions stay visible while a trait waits to be chosen).
+**KEPT:** every id, setting, command, price and saved avatar.
+**COST:** nothing new per tick; a hurt check inside the existing 5 s look at each body; the state packet grows by at most 27 small item entries.
+**TESTS:** new `selftest-avatarpath.tune`; `possess` and `powers` extended.

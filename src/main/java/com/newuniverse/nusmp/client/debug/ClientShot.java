@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -310,6 +310,96 @@ public final class ClientShot {
             case 64 -> { shot(mc, "pact_3_voice"); mc.setScreen(pactScreen(0, true)); stage = 65; wait = 40; }
             case 65 -> { shot(mc, "pact_4_home_mephisto"); mc.setScreen(pactScreen(1, true)); stage = 66; wait = 40; }
             case 66 -> { shot(mc, "pact_5_desk_mephisto"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
+                var srv = mc.getSingleplayerServer();
+                if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
+                    var sp = srv.getPlayerList().getPlayer(p.getUUID());
+                    var ex = sp == null ? null : io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
+                    if (ex == null) return;
+                    ex.setMagicule(1.0e9);
+                    ex.markDirty();
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    sp.server.getCommands().performPrefixedCommand(cmd, "gamemode creative @s");
+                    sp.server.getCommands().performPrefixedCommand(cmd, "attribute @s tensura:max_magicule base set 100000000");
+                    ex.setMagicule(1.0e8);
+                    ex.markDirty();
+                    for (String s : new String[]{"firebolt", "ki", "summoner", "book_time"}) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "skilltest grant @s " + s);
+                });
+                stage = 201;
+                wait = 60;
+            }
+            case 201 -> { mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.setScreen(new com.newuniverse.nusmp.client.hub.MultiverseHubScreen(null)); stage = 202; wait = 24; }
+            case 202 -> { shot(mc, "system_newui_0_boot"); stage = 203; wait = 80; }
+            case 203 -> {
+                shot(mc, "system_newui_1_status");
+                var st = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(mc.player);
+                say("newui skills on the client: " + (st == null ? "no storage" : st.getLearnedSkills().stream().map(i -> String.valueOf(i.getSkill().getRegistryName())).filter(n -> n.startsWith("anime_multiverse")).toList().toString()));
+                var srv = mc.getSingleplayerServer();
+                if (srv != null) srv.execute(() -> {
+                    var sp = srv.getPlayerList().getPlayer(p.getUUID());
+                    var ss = sp == null ? null : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
+                    say("newui skills on the server: " + (ss == null ? "no storage" : ss.getLearnedSkills().stream().map(i -> String.valueOf(i.getSkill().getRegistryName())).filter(n -> n.startsWith("anime_multiverse")).toList().toString()));
+                });
+                var server = mc.getSingleplayerServer();                                          // the grimoire guard strips a test grimoire after seconds: grant it again
+                if (server != null) server.execute(() -> {
+                    var sp = server.getPlayerList().getPlayer(p.getUUID());
+                    if (sp != null) server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "skilltest grant @s book_time");
+                });
+                hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.SKILLS); stage = 204; wait = 30; }
+            case 204 -> { mc.getToasts().clear(); shot(mc, "system_newui_2_skills"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.CODEX); stage = 205; wait = 30; }
+            case 205 -> { shot(mc, "system_newui_3_wiki"); hubTab(mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab.SETTINGS); stage = 206; wait = 30; }
+            case 206 -> { shot(mc, "system_newui_4_settings"); mc.setScreen(null); stage = 99; wait = 10; }
+            case 100 -> {                                                                    // Creator of Avatars: three avatars, then the Mind Web (commit token [shot-avatars])
+                avatarScene(mc, p, sp -> {
+                    var creator = com.newuniverse.nusmp.skill.NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+                    creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+                    io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).learnSkill(creator);
+                    var roster = com.newuniverse.nusmp.skill.avatarpath.AvatarRoster.get(sp.server);
+                    roster.owner(sp.getUUID(), System.currentTimeMillis()).bought.addAll(java.util.EnumSet.allOf(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Unlock.class));
+                    roster.owner(sp.getUUID(), System.currentTimeMillis()).cloud.setItem(0, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.DIAMOND_SWORD));
+                    roster.owner(sp.getUUID(), System.currentTimeMillis()).cloud.setItem(2, new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.GOLDEN_APPLE, 12));
+                    var held = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).orElseThrow();
+                    var look = sp.getLookAngle().multiply(1, 0, 1).normalize();
+                    var side = new net.minecraft.world.phys.Vec3(-look.z, 0, look.x);
+                    var server = sp.server;
+                    String[] races = {"HUMAN", "GOBLIN", "MERFOLK"};            // only three can be out at once
+                    SHOWN.clear();
+                    for (int k = 0; k < races.length; k++) {                // one of each painted race, in a row, facing us
+                        var at = sp.position().add(look.scale(4.5)).add(side.scale((k - 1) * 1.3));
+                        var i = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.make(sp, held, at, 1000);
+                        i.family = races[k];
+                        SHOWN.add(i);
+                        var c = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(server, sp.getUUID(), i);
+                        if (c == null) continue;
+                        c.setStatic(true);
+                        c.moveTo(at.x, at.y, at.z, sp.getYRot() + 180, 0);
+                        c.setYBodyRot(sp.getYRot() + 180);
+                        c.setYHeadRot(sp.getYRot() + 180);
+                        com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.dress(c, i);
+                    }
+                });
+                stage = 101;
+                wait = 60;
+            }
+            case 101 -> { mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = true; p.setXRot(8); stage = 102; wait = 20; }
+            case 102 -> { shot(mc, "system_avatars_0_world"); redress(mc, p, "HARPY", "SLIME", "DWARF"); stage = 110; wait = 20; }
+            case 110 -> { shot(mc, "system_avatars_8_world"); redress(mc, p, "BEASTFOLK", "DAEMON", "LIZARDMAN"); stage = 111; wait = 20; }
+            case 111 -> { shot(mc, "system_avatars_9_world"); redress(mc, p, "GIANT", "WIGHT", "VAMPIRE"); stage = 112; wait = 20; }
+            case 112 -> { shot(mc, "system_avatars_10_world"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
+            case 116 -> { mc.getToasts().clear(); avatarScene(mc, p, AvatarShots::answer); stage = 103; wait = 15; }
+            case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
+            case 109 -> { if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.ELF, 0); mc.getToasts().clear(); stage = 113; wait = 15; }
+            case 113 -> { shot(mc, "system_avatars_11_create"); if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen maker) maker.show(com.newuniverse.nusmp.skill.avatarpath.AvatarRules.Family.DAEMON, 1); mc.getToasts().clear(); stage = 114; wait = 15; }
+            case 114 -> { shot(mc, "system_avatars_12_create_skills"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 115; wait = 30; }
+            case 115 -> { avatarTab(mc, 2); stage = 104; wait = 15; }
+            case 104 -> { shot(mc, "system_avatars_2_skills"); avatarTab(mc, 1); stage = 105; wait = 15; }
+            case 105 -> { shot(mc, "system_avatars_3_orders"); mc.setScreen(null); avatarScene(mc, p, sp -> { com.newuniverse.nusmp.skill.avatarpath.AvatarGod.evolve(sp); AvatarShots.open(sp); }); stage = 106; wait = 40; }
+            case 106 -> { shot(mc, "system_avatars_4_god"); avatarTab(mc, 3); stage = 117; wait = 15; }
+            case 117 -> { shot(mc, "system_avatars_13_cloud"); avatarScene(mc, p, AvatarShots::maker); stage = 118; wait = 30; }
+            case 118 -> { mc.getToasts().clear(); shot(mc, "system_avatars_14_create_god"); mc.setScreen(null); avatarScene(mc, p, AvatarShots::open); stage = 119; wait = 30; }
+            case 119 -> { avatarTab(mc, 4); stage = 107; wait = 15; }
+            case 107 -> { shot(mc, "system_avatars_5_powers"); avatarTab(mc, 5); stage = 108; wait = 60; }
+            case 108 -> { shot(mc, "system_avatars_6_map"); mc.setScreen(null); stage = 99; wait = 10; }
             case 20 -> {                                                                     // 7.x: the Shinso System screen with a made-up card, every page once
                 heroReady = false;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
@@ -560,9 +650,50 @@ public final class ClientShot {
         });
     }
 
+    private static final class AvatarShots {
+        static void maker(net.minecraft.server.level.ServerPlayer sp) {
+            com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.held(sp).ifPresent(i -> i.getSkill().onPressed(i, sp, 0, 0));
+        }
+        /** The answer of a button shows on the screen itself. */
+        static void answer(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "evolve", 1, ""); }
+        static void open(net.minecraft.server.level.ServerPlayer sp) { com.newuniverse.nusmp.skill.avatarpath.AvatarActions.run(sp, "open", 0, ""); }
+    }
+
+    private static void avatarScene(Minecraft mc, Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> run) {
+        var server = mc.getSingleplayerServer();
+        if (server != null) server.execute(() -> {
+            try {
+                var sp = server.getPlayerList().getPlayer(p.getUUID());
+                if (sp != null) run.accept(sp);
+            } catch (RuntimeException ex) {
+                LOG.error("[clientshot] the avatar scene threw", ex);
+            }
+        });
+    }
+
+    private static final java.util.List<com.newuniverse.nusmp.skill.avatarpath.AvatarRoster.Individual> SHOWN = new java.util.ArrayList<>();
+
+    private static void redress(Minecraft mc, Player p, String... races) {
+        avatarScene(mc, p, sp -> {
+            for (int k = 0; k < SHOWN.size(); k++) {
+                var i = SHOWN.get(k);
+                i.family = races[k];
+                var c = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), i);
+                if (c != null) com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.dress(c, i);
+            }
+        });
+    }
+
+    private static void avatarTab(Minecraft mc, int tab) {
+        if (mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen web) web.showTab(tab);
+        else say("avatars: the Mind Web is not open");
+    }
+
     /** Any screen the mod opens on joining (a questionnaire, a notice) is closed so the camera can see the body. */
     private static void keepClear(Minecraft mc) {
-        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)) mc.setScreen(null);
+        if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
@@ -579,6 +710,10 @@ public final class ClientShot {
             say("   verdict: " + ArmorSlotClient.verdict(p, s, slot));
         }
         for (Relics.Located l : Relics.locatedList(p)) say("   located: " + l.def().id() + " in " + l.where());
+    }
+
+    private static void hubTab(Minecraft mc, com.newuniverse.nusmp.client.hub.HubNodes.Tab t) {
+        if (mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen h) h.showTab(t);
     }
 
     private static void shot(Minecraft mc, String name) {

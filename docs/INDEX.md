@@ -143,6 +143,7 @@ Generated map of `docs/`. Start with the front page [README](../README.md) or th
 - [damage_scale_down.md](damage_scale_down.md): Damage scale-down: 10,000 a hit, 15,000 for one weapon, the Djinn band 4,000 to 8,000
 - [damage_scaling.md](damage_scaling.md): Damage scaling and the grimoire buff (3.90)
 - [demon_slayer_genesis_spec.md](demon_slayer_genesis_spec.md): The Genesis Demon-Slayer Sword (0.48)
+- [new_order.md](new_order.md): New Order and Themis (rules, wheel, settings, cost)
 - [devil_contract.md](devil_contract.md): Devil Contract system (3.48.0)
 - [devil_contract_guide.md](devil_contract_guide.md): Devil Contract System: implementation guide for this repo (NeoForge 21.1.234, Minecraft 1.21.1)
 - [devil_contract_phase2.md](devil_contract_phase2.md): Devil contracts, phase 2: rules of the pact

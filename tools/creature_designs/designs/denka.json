@@ -1,0 +1,27 @@
+{
+ "id": "denka",
+ "plan": "insect",
+ "material": "chitin",
+ "colors": {
+  "main": "#91bd45",
+  "accent": "#639324",
+  "belly": "#f3ecc5",
+  "dark": "#1d423b",
+  "eye": "#eeff1e",
+  "glow": "#eeff1e",
+  "horn": "#f2e8d0",
+  "membrane": "#f3ecc5",
+  "shell": "#91bd45",
+  "leaf": "#4f9a35"
+ },
+ "options": {
+  "height": 12,
+  "abdomen": 8,
+  "length": 12,
+  "head": 9,
+  "wings": false,
+  "reach": 11
+ },
+ "extras": [],
+ "scale": 0.432
+}

@@ -1,0 +1,35 @@
+{
+ "id": "tater",
+ "plan": "plant",
+ "material": "leaf",
+ "colors": {
+  "main": "#cc8d3e",
+  "accent": "#834d25",
+  "belly": "#e8b468",
+  "dark": "#5c351f",
+  "eye": "#72ffac",
+  "glow": "#72ffac",
+  "horn": "#f2e8d0",
+  "membrane": "#e8b468",
+  "shell": "#cc8d3e",
+  "leaf": "#3d732b"
+ },
+ "options": {
+  "height": 5,
+  "width": 18,
+  "tall": 17,
+  "leaves": 2,
+  "leaf": 12,
+  "profile": [
+   0.85,
+   1,
+   1,
+   0.96,
+   0.9,
+   0.8
+  ],
+  "face": 0.6
+ },
+ "extras": [],
+ "scale": 0.833
+}

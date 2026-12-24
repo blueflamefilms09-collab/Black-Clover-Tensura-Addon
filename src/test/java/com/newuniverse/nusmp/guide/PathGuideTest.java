@@ -24,4 +24,20 @@ class PathGuideTest {
         List<PathGuide.Step> s = PathGuide.steps(300_000, true, true, 250_000, 1_000_000);
         assertEquals("Hidden Sea Temple (1000000 EP)", PathGuide.next(s).title());
     }
+    @Test void compassPointsTheRightWay() {
+        assertEquals("north", PathGuide.compass(0, -100));
+        assertEquals("east", PathGuide.compass(100, 0));
+        assertEquals("south", PathGuide.compass(0, 100));
+        assertEquals("west", PathGuide.compass(-100, 0));
+        assertEquals("north-east", PathGuide.compass(100, -100));
+        assertEquals("south-west", PathGuide.compass(-100, 100));
+    }
+    @Test void distanceIsRoundedAndNeverExact() {
+        assertEquals("less than 50", PathGuide.roughDistance(20));
+        assertEquals("about 450", PathGuide.roughDistance(431));
+        assertEquals("The nearest Gateway is about 150 blocks to the east.", PathGuide.gatewayHint(150, 5));
+    }
+    @Test void gatewayStepPointsAtTheCommand() {
+        assertTrue(PathGuide.steps(0, false, false, 0, 0).get(1).how().contains("/multiverse path gateway"));
+    }
 }

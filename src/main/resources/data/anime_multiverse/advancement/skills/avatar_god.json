@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:skills/learn_creator_of_avatars",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.avatar_god.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.avatar_god.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_avatar_god": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "avatarpath.unlock",
+        "arg": "god"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_avatar_god"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

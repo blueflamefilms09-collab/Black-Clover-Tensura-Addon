@@ -86,6 +86,7 @@ public class NUSMP {
         modEventBus.addListener(com.newuniverse.nusmp.skill.SummonerNet::registerPayloads);                          // 6.71.0: the Summoner card menu
         modEventBus.addListener(com.newuniverse.nusmp.skill.GrimoireServer::register);                                 // 6.76.0: the Summoner's open grimoire
         com.newuniverse.nusmp.skill.summon.hell.HellBoot.init(modEventBus);                                          // 6.76.0: Hell Mode, follower magic, the grimoire in the hand
+        com.newuniverse.nusmp.modeladder.ModeLadder.init(modContainer);                                       // 7.10.0: the mode ladder Normal -> Hell (docs/mode_ladder.md)
         modEventBus.addListener(com.newuniverse.nusmp.skill.FeelNet::registerPayloads);                           // 5.72.0: impact shake
         modEventBus.addListener(com.newuniverse.nusmp.realm.RealmTearNet::registerPayloads);                         // 5.76.0: realm tears drawn as rifts
         modEventBus.addListener(com.newuniverse.nusmp.skill.SharinganNet::registerPayloads);                      // 5.69.0: the eye state for viewers
@@ -159,6 +160,7 @@ public class NUSMP {
         com.newuniverse.nusmp.firecast.FireCastBoot.init(modEventBus, modContainer);                                      // fire casting: Magna's Soul Bat, nusmp/nusmp-firecast-server.toml (magic.fireCasting), the key packet, the events, self-test magic.fire_casting
         com.newuniverse.nusmp.skill.avatarpath.AvatarPathBoot.init(modContainer);                                        // Creator of Avatars: nusmp/nusmp-avatars-server.toml (avatarsPath)
         com.newuniverse.nusmp.skill.pact.PactBoot.init(modEventBus, modContainer);                                       // Silver Tongue / Mephisto: nusmp/nusmp-pact-server.toml (silverTongue)
+        com.newuniverse.nusmp.skill.neworder.OrderBoot.init(modEventBus, modContainer);                                               // New Order / Themis: nusmp/nusmp-neworder-server.toml (newOrder, off by default), /neworder
         com.newuniverse.nusmp.companion.CompanionBoot.init(modEventBus, modContainer);                                  // companions: the talk screen, gifts / high five / stances / pouch, followers through dimensions, speech bubbles, the sample companion (Charmy), nusmp/nusmp-companions-server.toml (companions.enabled), the packets, the events, self-tests magic.companions.*
         com.newuniverse.nusmp.sylph.SylphBoot.init(modEventBus, modContainer);                                            // the Sylph: Yuno's wind Spirit Lord, her sounds, nusmp/nusmp-sylph-server.toml (magic.sylph), the key packet, the events, self-test magic.sylph
         com.newuniverse.nusmp.spiritspace.SpiritSpaceBoot.init(modEventBus, modContainer);                                // Spirit of Space: nusmp/nusmp-spiritspace-server.toml (magic.spiritSpace), the key packet, the sounds, the events, self-test magic.spirit_space
@@ -304,6 +306,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.shishou.system.SystemClient.init(modEventBus);      // 6.7.0: the System screen and the System Lady scene
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
             com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
+            com.newuniverse.nusmp.client.neworder.OrderClient.init(modEventBus);      // New Order / Themis: the rule wheel, its key and the seals on the screen
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
             com.newuniverse.nusmp.client.lords.LordClient.init(modEventBus);      // the Lord weapons: the mastery and Burden bars (the form key is Greed's R, forwarded)
             com.newuniverse.nusmp.vfx.client.LordVfxConfig.init(modEventBus, modContainer);      // lords.classicVfx (nusmp/nusmp-lords-vfx-client.toml): hides the drawn effects of the Lord weapons and Greed's hunger
@@ -339,6 +342,7 @@ public class NUSMP {
             com.newuniverse.nusmp.vfx.client.SolomonModelsConfig.init(modEventBus, modContainer);                            // 3.24.0: visual.solomonModels (CLIENT, default on): the 3D models of the Solomon ultimate; off = the flat sprites
             com.newuniverse.nusmp.vfx.client.UniqueUltimatesConfig.init(modEventBus, modContainer);                           // 3.29.0: visual.uniqueUltimates (CLIENT, default on): the ten Evolution Ultimates' own effects; off = their old generic ones
             com.newuniverse.nusmp.client.labyrinth.LabyrinthClient.init(modEventBus);                                        // 1.35.0: Labyrinth renderers, sky
+            com.newuniverse.nusmp.client.GrimoireHandClient.init(modEventBus);
             com.newuniverse.nusmp.client.loot.LootClient.init(modEventBus);                                                  // 1.99.0: the dungeon armour hides its vanilla box under the worn 3D model
             com.newuniverse.nusmp.client.saiyan.SaiyanArmorClient.init(modEventBus);                                         // the craftable Saiyan alloy set hides its vanilla box under the worn Blender models
             com.newuniverse.nusmp.client.gachaarmour.GachaArmourClient.init(modEventBus);                                    // ART-2 phase 5: the follower armour is worn as the same 3D armour
@@ -590,6 +594,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.RemovedSkillsSelfTests.register();
         com.newuniverse.nusmp.skill.DbSkillSelfTests.register();                                  // 3.56.0
         com.newuniverse.nusmp.skill.BeastSkillSelfTests.register();                               // 3.58.0
+        com.newuniverse.nusmp.skill.KrenaSelfTests.register();                                    // Krena's own kit
         com.newuniverse.nusmp.skill.WeaponSkills.init();                                          // weapon skills (docs/weapon_skills.md): the grant hooks and the self-test weapon.skills
         com.newuniverse.nusmp.skill.ShinraSelfTests.register();                                   // Shinra rework: self-tests shinra.rules, shinra.skills (docs/shinra_rework.md)
         com.newuniverse.nusmp.skill.icons.SkillIconSelfTests.register();                          // skill icon rework: skillicons.index, skillicons.bounds (docs/skill_icons_rework.md)

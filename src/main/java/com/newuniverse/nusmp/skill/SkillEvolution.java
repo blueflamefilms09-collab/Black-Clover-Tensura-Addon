@@ -57,6 +57,7 @@ public final class SkillEvolution {
         m.put(NUSkills.SONG_PRINCESS, NUSkills.SONG_EMPEROR);
         m.put(NUSkills.OVERLORDS_FIERCE_SLASH, NUSkills.FISH_WORLD_KING);
         // <<< party evolution
+        if (com.newuniverse.nusmp.skill.neworder.OrderConfig.themis()) m.put(NUSkills.NEW_ORDER, NUSkills.THEMIS);   // New Order (docs/new_order.md): needs its own, higher EP below
         if (NUConfig.shinraRework()) m.put(NUSkills.HELL_WALKER, NUSkills.ADOLLA_BURST);   // Shinra rework, appended: replaces the Hell Conqueror target above while the setting is on
         // Faith -> Goddess of Faith and the eight Faith gods were removed on the owner's word (docs/faith_removed.md)
         // 3.44.0: Six Eyes -> Limitless, Gold Experience -> Requiem and Vector Manipulation -> Black Wings were removed (Black Wings itself was removed later)
@@ -84,6 +85,7 @@ public final class SkillEvolution {
             if (skills.getSkill(ult.getRegistryName()).isPresent()) continue;
 
             double needEP = NUConfig.EVOLUTION_MIN_EP.get();
+            if (base == NUSkills.NEW_ORDER.get()) needEP = Math.max(needEP, com.newuniverse.nusmp.skill.neworder.OrderConfig.evolveMinEp());
             IExistence existence = TensuraStorages.getExistenceFrom(player);
             if (needEP > 0 && (existence == null || existence.getEP() < needEP)) {
                 if (player.tickCount % 6000 == 0) {
@@ -92,6 +94,7 @@ public final class SkillEvolution {
                 }
                 continue;
             }
+            if (base == NUSkills.NEW_ORDER.get()) NewOrderRuntime.end(player);      // its rules end before the swap
             evolve(player, skills, owned.get(), ult);
             return; // one evolution per check
         }

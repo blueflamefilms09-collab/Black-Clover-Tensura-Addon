@@ -1,5 +1,198 @@
 # Changelog
 
+## 7.28.0: Shinso corner display fix, Summoner pop-ups (Shinso and Summoner lanes)
+
+- **FIXED:** the System Lady / Shishou display in the corner. The sword block no longer overlaps the Authority line, the bars fill inside their frames, and long ability names shrink instead of being cut off.
+- **REPLACED:** the bar drawing (new `bar_frame_s.png`; the original pictures stay in the mod). XP is violet, mana is blue, the mana number sits under its own bar, and the picked skill reads "Ability: ...".
+- **NEW:** two advancements with a pop-up and a chat message, in the followers tab: "Summoner" and "Summoner of Beginnings", earned when the skill is acquired.
+- **KEPT:** the quiet `learn_summoner` advancement, all settings, commands and saves.
+- **COST:** drawing only: at most three small bars and a few text rows for the sword's wielder; nothing on the server.
+- **ADMIN / TESTS:** `/skilltest grant <player> <skill>` for the two skills, `/advancement grant` for the pop-ups. The corner display was checked in a client screenshot before its last small change (mana number, ability label).
+- **NOT DONE / caveats:** the pop-ups were not seen in a game.
+
+## 7.27.0: Threat Match (the dungeon answers strong players)
+
+- **NEW:** Threat Match, step 2 of the dungeon difficulty plan. A party stronger than the floor meets monsters that last longer; a player stronger than the floor is hit harder; those monsters drop more and think better (up to 2 mind levels higher). It only goes up: **a player with 20,000 EP or less is never matched, on any floor.** The numbers are the approved table: 100k EP on floor 10 = monsters last x1.91 and hit x1.20; 1M = x3.86 and x1.61; 10M = x6.55 and x2.00 (caps x8 and x2). Extra loot: half a roll per +100 % toughness.
+- **NEW:** the floor report says what EP the floor is made for, and, when you are matched, by how much.
+- **How it works:** a floor is made for 1,000 EP x its number. A party counts as half its strongest member and half its average (members within 48 blocks). Each player is hit by their own power only, so a weak friend of a strong player is not punished. Bosses, wandering bosses and followers are never matched. The single-hit limit (30 % of your health) still has the last word.
+- **NEW settings:** section `[threatMatch]` in `nusmp-labyrinth-mega-depth-server.toml` (`enabled`, `share`, `healthCap`, `damageShare`, `damageCap`, `dropShare`, `guardEp`, `epPerFloor`). `enabled = false` = the dungeon as it was.
+- **NEW admin:** game rule `nusmpThreatMatch`; `/multiverse mega balance threat [player] [floor]` prints every number behind a match; `balance expect` shows the match too.
+- **REPLACED:** nothing. **KEPT:** the depth rules, drops, hit limit and minds as they are for everyone at or below the floor's level.
+- **COST:** no tick work, no entities, no extra packets (three small numbers more on the floor report). Per hit in the dungeon a few logarithms; a party's power is worked out at most once a second per attacking player, at most 8 members.
+- **TESTS:** `ThreatMatchTest` (the 20k promise on 1,000 floors, every cell of the table), `FloorCardLinesTest`, self-test `enc.threat_match`. Doc `docs/labyrinth/threat_match.md`.
+- **NOT DONE / caveats:** not played. The monster's health bar is not longer: your hits take off less instead (same result, and a weaker player hitting the same monster is not slowed). Weapons and armour are not counted in a player's power. A hit that already does more than the matched toughness still kills in one blow.
+
+## 7.26.0: Dungeon balance log (imported from the owner's pack; measures only, changes nothing)
+
+- **NEW:** the dungeon balance log. It records kills (how long monsters and bosses lived), damage players take, deaths, time on each floor and the players' EP and magicule into `<world>/nusmp/balance_log.csv`. Server file `nusmp-labyrinth-mega-depth-server.toml`, `[depth] balanceLog = true` (false = off), `balanceLogMaxMb = 20`.
+- **NEW admin commands** (permission 2): `/multiverse mega balance expect <ep> <floor> [magicule]` prints the calculated fight with the server's current settings; `summary` shows what was measured per floor; `reset` clears the summary (the file is kept).
+- **NEW doc:** `docs/owner/handoff/dungeon_difficulty_research.md`, the plan for a harder dungeon. Only its first step (this log) is built.
+- **Changed while importing:** deaths are counted last, so a boss that cancels its death to change form, or a player who is revived, is not counted as a kill.
+- **REPLACED:** nothing. **KEPT:** everything; no game number changed.
+- **COST:** one floor read per player in the dungeon per second, one map update per hit on a player and per kill, one small file append every 30 s; no packets, no entities, no drawing. The file stops growing at 20 MB.
+- **TESTS:** `BalanceExpectTest`, self-test `enc.balance_expect`. Doc `docs/labyrinth/balance_log.md`.
+- **NOT DONE / caveats:** not played on a server. A monster's time alive restarts if its chunk unloads. Kills by followers, summons and avatars are not recorded.
+
+## 7.25.0: Gravity lets foes jump, Sanctuary gives buffs
+
+- **REPLACED:** Gravity (Themis): foes are slow and can jump, but cannot fly. Wings close, flight ends at once, flying creatures are pulled down (`gravityJump` off = no jumping and double weight, as before).
+- **NEW:** Sanctuary (Themis) gives you and your friends, 8 at most, Regeneration I and Resistance I while you stand within 16 blocks of its owner, on top of the 10 % less damage (`sanctuaryBuffs` off = only that).
+- **KEPT:** ids, prices, times, sizes and looks of both rules.
+- **COST:** Gravity: at most 24 foes per field, one look at a few flags per foe each tick, no search; a packet only when a player tries to fly. Sanctuary: no new search, two effects per friend every 5 s.
+- **ADMIN / TESTS:** `/skilltest grant <player> themis`; settings `gravityJump`, `sanctuaryBuffs`; one new unit test.
+- **NOT DONE / caveats:** not played in a game. The two effects last up to 6 s after you leave the Sanctuary. A flying boss is pulled down once a second, not held on the ground.
+
+## 7.24.0: New Order and Themis, first rework from the owner's playtest
+
+- **NEW:** Vacuum has four airs (Airless, Poison, No Healing, Stolen Healing). Footing: walk, run and jump on air, real flight at full mastery and in Themis. Strong and Tough give real melee damage, armor and toughness that grow with mastery. A question on the screen asks which rule to drop when a third one is spoken. The Rule Wheel shows what a rule gives, how long it lasts and how to set it. Rules are spoken in chat; the great rules of Themis are heard by the whole server. `/neworder giveback`.
+- **REPLACED:** Bind holds at once with chains (`bindChains` off = the old waiting hold). Rebel is a true passive: no seal, nobody can steal or copy New Order, a thief loses every skill until it is given back (it was one blocked theft, then 5 minutes of silence). The Giant's fist strikes with your own full blow. Heal Cut also cuts full health. Vacuum no longer hurts you or your friends. World of Order hurts, slows, silences or weakens who breaks it. The looks of Slick (wet ground, no star), World of Order (glass dome, law bands, pillars, ban sign), Vacuum, Gravity, Sanctuary, Heal Cut and the four Bodies. Runes stay on the body (`wornRunes`): one small one on each arm (Strong), brushed steel with a running light over the whole player (Tough), small wings on the ankles (Swift), climbing strands of light (Mend). The World's sign shows what is forbidden: a figure at a gate, a magicule, a sword.
+- **NEW LOOK:** the rule card and the drop question are drawn in stars and stripes (`OrderCard`, art from `tools/neworder/gen_card.py`), with a picture for every shape, what it costs, how long it lasts and the keys.
+- **LONGER:** Vacuum 15 to 45 s (was 6 to 8; Themis 60), World of Order 45 to 120 s (was 20 to 30), Slick, Volley, Heal Cut up to 30 s (Themis 40 s), Wall up to 30 s (Themis 40 s), Gravity up to 20 s; the Giant stands until it is dropped. Vacuum 8 to 16 blocks (Themis 24); World of Order 24 to 48.
+- **FIXED:** Footing could get a player kicked for flying on a dedicated server. Volley and Catch only worked on shots already in the air when the rule was spoken: they now wait for the next ones.
+- **KEPT:** every rule, id, seal, price and setting; the drawings of the 18 approved writings are unchanged.
+- **COST:** at most 24 foes per search and one search a second per field, 40 fields per server, 8 blows per Giant swing, at most 400 quads per effect and 12 full effects a frame; standing looks are sent again every 5 s to players near.
+- **ADMIN / TESTS:** `/neworder rebel <owner> <thief>`; settings `bodyGear`, `bindChains`, `chatLine`, `wornRunes`; self-test `neworder.effects`; 4 new unit tests.
+- **NOT DONE / caveats:** not played in a game; the looks were checked in an offline preview and the two screens in a mock-up. The steel does not show on your own arm in first person. No new advancements (no new skill). Not built yet: the list in `docs/owner/new_order_rework_plan.md`.
+
+## 7.23.0: Avatar workshop screen and the avatar fine-tuning pass (Avatars lane, PR #13)
+
+- **NEW:** an avatar workshop screen (live preview; race, name, hair, eyes, height, build, skills, the resulting ability list; also edits existing avatars); answers shown on the screens, the medium item shown, ladder hover text, Cloud item icons.
+- **FIXED:** blank-name creation, long skill ids in the button packet, avatar EP growth and evolution requirements, possession stats, retreat and fierce orders, dropped clicks.
+- **REPLACED:** one-press avatar creation and the arrow-only race / Look controls (now the workshop screen), and the Avatar tab button layout. **KEPT:** all ids, settings, commands, prices and saves (per the lane).
+- **COST:** screen only; no new per-tick work (see `docs/owner/handoff/avatars.md`).
+- **NOT DONE / caveats:** seen in screenshots and server tests only, not played by hand. No mock-up was shown to the owner before it was built (rule 26). The lane says the owner asked it to use Opus 5.6: unverified by MAIN (rule 22).
+
+## 7.22.0: New Order and Themis (imported from the owner's pack, off by default)
+
+- **NEW:** the Unique skill **New Order** (touch a thing, name it, give it a rule: 14 rules, 2 great slots) and the Ultimate **Themis, Lord of Divine Law** (4 more rules, 2 great slots, up to 2 small slots; the second small slot opens at 50 % mastery), with animated icons, one 3D effect layer, a rule wheel screen, advancements `learn_new_order` / `learn_themis`, docs `docs/new_order.md`, tools `tools/neworder/`, self-test prefix `neworder`.
+- **Switch:** server file `nusmp-neworder-server.toml`, `newOrder = false` by default: the skills are registered but do nothing until turned on (plus game rule `nusmpNewOrder`). Admin test: `/skilltest grant <player> new_order` or `themis`.
+- **REPLACED:** nothing. **KEPT:** everything; the new `VfxShape.NEW_ORDER` is appended last (the Ki test was updated for it).
+- **COST:** limits are set in code (see `docs/new_order.md`); not measured on a server.
+- **NOT DONE / caveats:** the author's build was compiled on a PC but never run in a game or server, and I (MAIN) have only had CI compile it. Not played. The skill is off by default for that reason.
+- **Owner decision:** the pack's Themis has 2 small slots with the second only at 50 % mastery; you picked "2 small". Say if both should open from the start.
+
+## 7.21.0: All 15 avatar races painted (Avatars lane, to `3e62e0f4`)
+
+- **NEW:** painted giant, wight and vampire avatar bodies, so every one of the 15 avatar races now has its painted body (switch: `avatarPaintedBodies`, default on). New giants are 115 % height.
+- **REPLACED / KEPT:** nothing replaced; everything else kept.
+- **COST:** client assets and one height value per avatar; no new per-tick work.
+- **NOT DONE / caveats:** not seen in a game by MAIN (the lane's screenshots only). The lane reports about 84 self-tests printing `SMOKE FAIL` while the smoke job stays green (only `SMOKE_EXPECT` gates it): the smoke job needs fixing so it fails when self-tests fail; not started (needs the owner's yes).
+
+## 7.20.0: Avatars bodies + Look panel, and the 48 Summoner creatures rebuilt (two lanes merged)
+
+- **NEW (Avatars lane, to `96a8ac94` + previews):** painted bodies for human, goblin, merfolk, harpy, slime and dwarf avatars (earlier in this lane: elf, orc, ogre, beastfolk, daemon, lizardman); a Look panel (hair, eyes, height); the Mind Web icon-stripe fix and the God map zoom fix. Server/client setting `avatarPaintedBodies` (default on). **Changed:** human avatars no longer use your own skin unless `avatarPaintedBodies` is false; new goblins are 85 % and dwarves 92 % height. Giant, wight and vampire bodies are previews only, not painted yet.
+- **REPLACED (Summoner lane, `05b3a513`):** all 48 new creature models, textures, animations and card portraits, rebuilt with `creature_designer.py` (the tool the older followers used) in place of the dropped jointed version; iron-golem shapes for the 5 stone ones; plant summons 0.65 to 0.9 blocks. 7 move rows changed. The old versions are replaced as the owner asked in the lane (unverified by MAIN).
+- **NEW (Summoner lane):** ability fixes (magicule restore for Appo, Kinton, Tater, Peachy; Moley digs ores; Teddy armour pierce; Pion execute) and the follower "crazed to death" fix (followers no longer die with no attacker).
+- **KEPT:** everything else. `tools/blockbench/creatures` and `build_parts.py` stay in the repo from the dropped version (not removed: rule 2).
+- **COST:** per the lanes' docs; no new per-tick scans. Models are client assets (jar size about the same as 7.19.0).
+- **NOT DONE / caveats:** nothing here was seen in a game by MAIN. Humanoid summons are furthest from their card sheets (lane's words). The Avatars lane's painted-body switch changes how human avatars look for everyone on upgrade.
+
+## 7.19.0: Step-by-step hints: find the Gateway, and a "next step" on every login
+
+- **NEW (owner: "step by step, with soft hints"):** `/multiverse path gateway` (anyone): tells you which way and about how far the nearest Overworld Gateway is ("about 450 blocks to the north-east", rounded to 50, never exact coordinates). This was the biggest hole: the Guide only said "find a Gateway". The "Find the Gateway" step on `/multiverse path` and page 3 of the Guide book now point at it.
+- **NEW:** on every login after the first, one line names your next step ("Next step: Get your grimoire. (/multiverse path shows the whole road.)"). Uses the existing server setting `pathHint` (true); false = no hint.
+- **ADMIN / TESTS:** nothing new to grant: the command is public and read-only. Pure tests `PathGuideTest` (compass, rounding, step text).
+- **REPLACED:** nothing (the road, `/multiverse path` and the book keep working). **KEPT:** everything else.
+- **COST:** the Gateway pointer is the engine's own structure search (radius 64 chunks), limited to once per player per 60 s and once per server second overall (so at most about 1 search per second however many players ask); nothing runs per tick; the login line reads the player's own EP and two flags. No packets beyond chat lines.
+- **NOT DONE / caveats:** **locked doors are NOT built.** I recommend soft hints only until you decide the gates (the five questions at the end of `docs/owner/progression_plan.md`); locks touch the dungeon entry and need your list of what opens when. No F7 "next step" line yet (client screen, needs a mock-up), no Gateway compass item yet. Not seen in a game; the command and login line are only CI-checked.
+
+## 7.18.0: The mode ladder (hand-over pack, built by another session) (Normal -> Trial -> Purgatory -> Abyss -> Hell)
+
+- **NEW:** a per-player **mode ladder** (`modeladder/*`, docs/mode_ladder.md). Each step up: foes hit harder (x1.25 to x2.5), your hits on foes are weaker (x0.9 to x0.6), more drops (+25 % to +100 %, stackable items only), a longer weakness after death (30 to 120 s), and EP growth that starts slow and ends faster than Normal. Hell uses the Summoner's Hell curve (no last level). EP is never cut.
+- **NEW:** climb by beating a boss with at least half your EP (trial seal) and `/multiverse mode climb`; step down free once a day with `/multiverse mode down` (the step's progress is lost).
+- **NEW:** 5 advancements in the challenges tab (Trial, Purgatory, Abyss, Hell, hidden Hell level 100).
+- **ADMIN / SETTINGS:** `/multiverse mode get|set|reset|seal <player>` (level 2); server file `nusmp-mode-ladder-server.toml`: `modeLadder.enabled` (true; false = the old game), `modeLadder.maxStep` (4). Self-tests `modeladder.*`.
+- **REPLACED:** nothing. **KEPT:** the Summoner's Hell Mode exactly as it was (the ladder never multiplies with it: the lower growth factor wins); every id; old saves load on Normal.
+- **COST:** per player per second two attribute reads/writes; per hit one map read; per kill two EP reads and at most one copy of the drop list. No scans, no packets.
+- **NOT DONE / caveats:** not played in a game; no screen or HUD yet (waiting for the owner's mock-up); no GuideBook line yet.
+- **MAIN merge notes:** imported from the owner's zip; I added its two advancement event keys (`mode.entered`, `mode.hell_level`) to the advancement contract test and `docs/quests.md`, and put `modeladder` in the smoke list before `tier`. Not compiled by its author: the first CI run may show small errors in `ModeLadder.java`.
+
+## 7.17.0: Grimoire size in first person (player request)
+
+- **NEW (player request on CurseForge: "grimoires are WAY too big in first person"):** CLIENT setting `visual.grimoireHandScale` (file `nusmp/nusmp-ui-client.toml`, section `[ui]`, key `grimoireHandScale`, 0.2 to 1.5, default 1.0 = as before). It scales a grimoire held in the hand in first person only; third person and the inventory icon do not change. Covers the three grimoire item classes (spell grimoires, charter grimoires, summoner grimoires). Code: `client/GrimoireHandClient` (an item client extension, registered through `ClientExt`).
+- **KEPT:** everything else; at 1.0 nothing changes.
+- **COST:** client only; one translate and one scale per frame while a grimoire is held; no packets, no server work.
+- **NOT DONE / caveats:** **not seen in a game**: the pivot point (where it shrinks toward) is my estimate, so a small scale may sit slightly off; there is no row in the Settings screen yet, only the config file. Tell me the value you like and where it sits and I will adjust.
+- **Other player requests in this batch, no code change:** *faster devil mastery* already exists as server settings (`devil.mastery.gainRate` 0.1-10, `boost` default 3x since 5.7.0, `dailyCapMinutes` 360); *a Discord server* is yours to open (I can write the announcement); *clearer progression* is partly answered by the Multiverse Guide book (7.9.0) and the 9 advancement tabs (7.10.0), more can follow; *Genos* (One-Punch Man) is new content that needs a plan first.
+
+## 7.16.1: Shishou self-test fixes (from the Shinso lane)
+
+- **FIXED (tests only):** the Shinso lane's follow-up: server self-tests `relic.shishou_system`, `relic.shishou_claim` and the new `relic.shishou_minion` (a thrown Shishou finds and hits a zombie) now pass; the form-cycle test wraps after the shield. No gameplay change.
+- **KEPT:** everything else. **COST:** none.
+
+## 7.16.0: Black Clover grimoire skin on the Skills tab (from the UI lane)
+
+- **NEW:** `client/ui/kit/GrimoireSkin`: the Skills tab of the new F7 menu looks like a grimoire (leather cover, parchment, spine fold, red ribbons, clover seal); the groups spread over two pages, with Tensura's "open skill screen" button on the right and the grimoire icon on the Black Clover card. CLIENT setting `visual.grimoireSkin` (default on) with a Settings row "Grimoire skin on Skills".
+- **REPLACED:** the night look of that one tab, only while the skin is on (switch it off to get it back).
+- **KEPT:** every other tab, the old menu, the HUD.
+- **COST:** client only, about 1,300 flat fills and one 16x16 icon more than the night look; no allocation per frame, no packets, no server work.
+- **NOT DONE / caveats:** only the Skills tab wears it; seen in the lane's screenshot run, not clicked through by a person; other GUI scales unseen.
+
+## 7.15.0: Creator of Avatars, the whole skill, and God of Avatars (from the Avatars lane)
+
+- **NEW:** the rest of **Creator of Avatars** (slices 3 to 8): shared skills, Mind Hub, Personas, Karma and the nine-step ladder, 15 race families, 30 s pending death with vessel change, the **Mind Web screen**, **Possess / Return** (your body waits as a still clone), naming from the screen, per-avatar skill picks. And **God of Avatars** (Ultimate, id `god_of_avatars`, reached by itself when Creator is mastered, the ladder is bought, max magicule is 2,000,000 and one avatar evolved twice): 12 places, Legion, Barrage, Body Swap, Power Lending, Two Faces, Mind Fortress, a live map, evolution branch choice, God power icons; Convergence is behind the setting `avatarNovel` (off). Advancement for God of Avatars.
+- **ADMIN:** `/avatarpath admin grant|list|age|clear|karma|unlock|evolve|ready|god <player>`; players `/avatarpath web|list|name|focus|order|return|do`. Settings in `nusmp-avatars-server.toml` (avatarLadder, avatarLossDays, avatarProjectSeconds, avatarCloudSlots, avatarPower, avatarPersonaChat, avatarSharedSkills, avatarTraits, avatarNovel ...).
+- **REPLACED:** skill mode "Focus" is now "Possess" (watching from afar is the screen's Watch button). Inside the skill: instant destruction on death is now the 30 s pending death.
+- **KEPT:** the old Avatar companion system and every id.
+- **TESTS:** `AvatarRulesTest`, `AvatarRecordsTest`; self-tests `avatarpath.skill|store|body|order|growth|cloud|possess|god|powers` (9 of 9 green in the lane's smoke run).
+- **COST (worst case):** at most 3 bodies awake per maker (setting); per body a save every 5 s and one strike every 8 s; once a second a look at each online player's records; screen: one packet to one player per click (limited to one per 4 ticks), the open map one packet every 2 s to that player; Legion / Convergence move at most 12 bodies per press; no chunk loading, no new entity types.
+- **NOT DONE / caveats:** **nothing was played by a person**; the Mind Web screen was never seen in a game; your own side of Body Swap is untested; Projection lends stats and traits only (no look or gear); possession does not change race or skin; Customize = race family only; most God powers have only the lane's stand-in server tests. Details: `docs/owner/handoff/avatars.md`.
+
+## 7.14.2: Fix the build of 7.14.0 / 7.14.1 (Krena event key)
+
+- **FIXED:** the two Krena advancements use the event key `party.krena.move`, which the advancement contract test did not know. Added it to the contract (test and `docs/quests.md`). Use 7.14.2: it holds all of 7.14.0 / 7.14.1 (Summoner Grimoire fix, Krena's kit, smoke list order).
+- **COST:** none.
+
+## 7.14.1: Fix the build of 7.14.0 (smoke list order)
+
+- **FIXED:** the Krena self-test prefix `skill.krena` was added after the final `tier` in the smoke list; four source-scan tests require `tier` to stay last. Moved it next to the other skill prefixes. Use 7.14.1 (it holds all of 7.14.0: the Summoner Grimoire fix and Krena's kit).
+- **COST:** none.
+
+## 7.14.0: Summoner Grimoire fix + Krena's own kit (two hand-over packs imported)
+
+Both packs came from other sessions' unpushed branches (the owner's uploads), based on 7.9.0; merged here on top of 7.13.1. Their own version numbers (7.9.1 and 7.10.0) are folded into this one release.
+
+### From the Summoner pack (was 7.9.1): Grimoire Make button
+- **FIXED (cause found):** the Make button was grey for a real reason, but the book hid it. Every card you had not made before is "not found yet", and for those the red line only said "Not found yet: made directly". The real block was almost always missing **Summoning Crystals** (Rank E and up need 1 to 6; crafted from amethyst, 4 shards = Rank H and 3 of a rank = 1 of the next, or dropped by bosses and dungeon chests). The Create page also opened on the highest-rank card, which always needs crystals. Now the red line gives the real reason (crystals, magicules or a full book), the crystal line names the item and how to get it, and the page opens on the best card you can make now.
+- **FIXED:** the book's own once-a-second refresh counted as a click, so a Make click in the 5 ticks after it was silently thrown away. The refresh now has its own limit.
+- **NEW:** one rule for "why is Make grey" (`GrimoireRules.makeBlock`), used by the server; test `GrimoireRulesTest.makeIsGreyOnlyForARealReason` (the owner's case: plenty of magicules, no crystal) and a check that the button and Create always agree.
+- **KEPT:** all prices, crystal counts, slots and ids. No balance number changed.
+- **COST:** none new (one comparison per offer when the book refreshes).
+- **NOT DONE / caveats:** not played in a game. If Make is still grey with crystals in the main inventory (not the off-hand), free book space and enough magicules, tell me what the red line says.
+
+### From the Party pack (was 7.10.0): Krena's own kit, slice 1
+- **REPLACED (rule 5):** Krena's three skills (`limit_break`, `sword_saint`, `heavenly_rider_emperor`) now run her own class `KrenaSkill` instead of the shared template. Same ids, so old saves load. Moves: Extra 4 (Limit Break, Slash, Riposte, Wind Step), Unique 6 (True Slash, Flying Sword, Phoenix Break, Healing Sword, **Overlord Sword** at 25 % mastery, Guard Break at 75 %), Ultimate 8 (Limit Break with no weakness, Dragon Aura, **Mount Dragon**, Super Charge (30 blocks from a dragon's back), **Rider Dive** (only mounted), Dimension Cut, Karma Flight, Wyrm Call). Each move has its own effect shape and colour. Plan and sources: `docs/owner/summoner_pack/party/krena.md`.
+- **NEW:** costs 2 / 4 / 6 % of max magicules (floor 50 / 200 / 1,000) through `BalanceLaw.cost`; damage still through `SkillDamage` / `BalanceLaw` (owner-approved numbers). Mount Dragon rides the nearest friendly dragon follower of the Summoner (Dradra, Dragon) within 12 blocks; pressed again, she gets off.
+- **NEW:** advancements `followers/summoner_krena_overlord` (The Overlord's Blade) and `followers/summoner_krena_rider` (Dragon Rider), under the party advancements of the Followers tab (event `party.krena.move <move>`). Pure test `KrenaKitTest`; smoke self-test `skill.krena`.
+- **KEPT:** the shared party moves and both old move lists; server setting **`krenaKit`** (default true) = false gives the shared moves back (`partyRework` then picks which list). All other heroes unchanged (the new hooks in `PartyHeroSkill` default to the old behaviour). `tools/party/gen_party.py` now writes `KrenaSkill` for her ids.
+- **ADMIN:** `/skilltest grant|revoke|cooldowns|refill|mastery|check <player> limit_break|sword_saint|heavenly_rider_emperor` (from the registry); server setting `krenaKit`.
+- **COST (worst case):** one foe query (16 foes, 6 hits) or one 12-block follower query per cast and one effect packet to nearby players through the VFX budget; nothing ticks between casts; no new entities (she rides an existing follower).
+- **NOT DONE / caveats:** nothing was played in a game; not compiled locally (no JDK 21 here, CI is the build). The dragon is not steered by her (the Summoner's dragons are not rideable species, so she sits on it while it fights; making dragons steerable is the Summoner lane's file). Her own wyvern mount, the 3D great sword (Better Combat, engravings) and new skill icons are the next slices. Overlord Sword has no 1 s wind-up yet; "Dimension Cut ignores 50 % armour" is still only the shared `pierce` flag.
+
+- **CAVEATS (both packs):** neither was compiled or played by their authors; they are only checked by this release's CI. The rest of the party plan (Dogora ... Shia) is plan documents only, nothing built.
+
+## 7.13.1: Fix the Multiverse Guide crafting recipe
+
+- **FIXED:** the crafted Multiverse Guide (book + magic stone) never loaded: the game logged "Parsing error loading recipe multiverse_guide_book" because a recipe's book pages must be json strings, not objects. The book given at first login was never affected (it is built in code). `GuideBookPagesTest` now checks the page format.
+- **FOUND, not fixed:** the CI smoke job reports SUCCESS although its log holds about 257 "SMOKE FAIL" lines (this was already so before 7.9.0), e.g. many "no self-test with the prefix ... registry is not wired", Sandalphon / Israfil / Jibril / Solomon / Hercules "could not be granted", shishou, berserk, lords, gacha, skillbook shop, storm staff. So a green smoke does not mean the self-tests passed. See the owner report.
+- **COST:** none. **KEPT:** everything else.
+
+## 7.13.0: Shinso shield and guard counter, from the Shinso lane
+
+- **REPLACED:** the Shinso shield hold now uses the mod's real shield class (vanilla shield pose, blocking model, frame, no straps; off hand).
+- **NEW (balance, owner please check):** a blocked melee blow is **countered**: attack +4, knockback and slow on the attacker; rest 100 ticks (5 s), down to 20 ticks (1 s) with mastery; costs 10 sword mana. Server side, one check per blocked hit, no new packets.
+- **ALSO IN THE LANE:** the follow-up work since 7.7.2 (details in `docs/owner/handoff/shinso_rework.md`) and a server test that a thrown Shishou finds and hits a zombie.
+- **KEPT:** everything else of the Shinso kit.
+- **NOT DONE / caveats:** not played by a person; the counter numbers are the lane's own and have not been balance-tested. The lane's last server smoke run was green on its own branch.
+
+## 7.12.0: The new F7 menu ("World Seal"), from the UI lane
+
+- **NEW (owner approved the look; menu screenshots seen by the owner):** World Seal kit (flat fills, ribbon tabs), **our own Skills tab** (only the skills you know, grouped by anime: Black Clover in full, DB, DM, ...), the Status tab in the new look, a **magical grimoire boot-up** (2.4 s, any key skips, setting to turn it off), a smooth font (Carlito TTF through one access-transformer line), shot scene `[shot-newui]` (stages 200-206). Tests: `SealLookTest`, `SkillSeriesTest`, `GrimoireBootTest`.
+- **REPLACED, only while the client setting `visual.newUi` is on (default on):** the ring view, its intro and the Skills launcher. Turn the setting off and the old menu comes back.
+- **KEPT:** the whole old menu, Tensura's skill window (linked at the bottom of the Skills page), every other screen, the HUD (no new HUD: owner rejected the HUD mock-up).
+- **COST:** client only: no packets, no server work. Menu frame about a few hundred flat fills; the boot-up under 1,500 fills per frame for 2.4 s.
+- **NOT DONE / caveats:** not clicked by a person; other GUI scales and window sizes unseen; a skill the series table does not know shows under "Multiverse". **Found, not fixed:** `/skilltest grant` says "Granted" even when learning fails for lack of magicule (`SkillAdmin.grant` ignores what `learnSkill` returns).
+
 ## 7.11.1: Fix the build of 7.10.0 / 7.11.0 (tab height test)
 
 - **FIXED:** `AdvancementLayoutTest` still limited a tab to 32 rows, which the 9 merged tabs go over on purpose (Black Clover 127, Souls 116, Skills 87, Gacha 62). The limit is now 130 rows. 7.10.0 and 7.11.0 did not build because of this, so **use 7.11.1**; it contains everything of both.

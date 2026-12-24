@@ -28,6 +28,13 @@ final class AvatarPathEvents {
         return i == null ? new Ref(level.getServer(), t.getUUID("owner"), new AvatarRoster.Individual(), -1) : new Ref(level.getServer(), t.getUUID("owner"), i, t.getInt("gen"));
     }
 
+    /** Whoever starts to see an avatar is told how to draw it. */
+    static void onTrack(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking e) {
+        Ref r = ref(e.getTarget());
+        if (r != null && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look((CloneEntity) e.getTarget(), r.avatar));
+    }
+
     /** A body that is not the record's current one (dismissed or replaced while unloaded) never comes back. */
     static void onJoin(EntityJoinLevelEvent e) {
         Ref r = ref(e.getEntity());
@@ -49,19 +56,32 @@ final class AvatarPathEvents {
         AvatarRoster.get(r.server).setDirty();
     }
 
-    /** Destroyed: gone for good (its gear drops once, by Tensura's own death), the place opens later. Pending death and the vessel change are slice 5. */
+    /** Killed: not gone yet. The body is kept for 30 s, in which its maker can give it a vessel; then it is destroyed ({@link AvatarPathService#destroy}). */
     static void onDeath(LivingDeathEvent e) {
         if (e.isCanceled()) return;
+        if (e.getSource().getEntity() instanceof CloneEntity killer && AvatarPathService.isAvatar(killer) && killer.getServer() != null
+                && !(e.getEntity() instanceof net.minecraft.world.entity.player.Player) && !(e.getEntity() instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null)
+                && !AvatarPathService.isAvatar(e.getEntity()))
+            AvatarGrowth.kill(killer.getServer(), killer, e.getEntity());
+        if (e.getSource().getEntity() instanceof net.minecraft.server.level.ServerPlayer p && e.getEntity() instanceof net.minecraft.world.entity.Mob mob
+                && !AvatarPathService.isAvatar(mob) && !(mob instanceof net.minecraft.world.entity.OwnableEntity pet && pet.getOwnerUUID() != null)) {
+            AvatarRoster.Individual inside = AvatarPossession.inside(p);
+            if (inside != null) AvatarGrowth.possessedKill(p, inside, mob);
+        }
         Ref r = ref(e.getEntity());
         if (r == null || !r.current()) return;
-        AvatarPathService.syncGear((CloneEntity) e.getEntity());   // so that all of it drops
+        CloneEntity c = (CloneEntity) e.getEntity();
+        e.setCanceled(true);
+        c.setHealth(1);
+        AvatarFocus.leaving(r.server, c);
+        AvatarPathService.snapshot(c, r.avatar);
         r.avatar.out = false;
         r.avatar.generation++;
-        r.avatar.lostUntil = AvatarRecords.lostUntil(System.currentTimeMillis(), AvatarPathConfig.fastTest());
-        r.avatar.body = new CompoundTag();
+        r.avatar.pendingUntil = System.currentTimeMillis() + AvatarRules.PENDING_DEATH_SECONDS * 1000L;
         AvatarRoster.get(r.server).setDirty();
+        c.discard();
         var p = r.server.getPlayerList().getPlayer(r.owner);
-        if (p != null) AvatarPathService.say(p, "destroyed", "%s was destroyed. Its place opens again later.", r.avatar.name);
+        if (p != null) AvatarPathService.say(p, "dying", "%s has fallen. You have %s seconds to give it a vessel.", r.avatar.name, AvatarRules.PENDING_DEATH_SECONDS);
     }
 
     /** A stop may not fire leave events: save every loaded body into its record first. */

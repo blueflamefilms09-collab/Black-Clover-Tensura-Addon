@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:challenges/mode_trial",
+  "display": {
+    "icon": {
+      "id": "minecraft:blaze_powder"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.challenges.mode_purgatory.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.challenges.mode_purgatory.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mode_entered_purgatory": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mode.entered",
+        "arg": "purgatory"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mode_entered_purgatory"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

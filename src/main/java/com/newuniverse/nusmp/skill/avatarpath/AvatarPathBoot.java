@@ -17,8 +17,20 @@ public final class AvatarPathBoot {
         done = true;
         container.registerConfig(ModConfig.Type.SERVER, AvatarPathConfig.SPEC, "nusmp/nusmp-avatars-server.toml");
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onJoin);
+        NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onTrack);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onLeave);
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOWEST, AvatarPathEvents::onDeath);
+        NeoForge.EVENT_BUS.addListener(AvatarCombat::incoming);
+        NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.LOW, AvatarCombat::limit);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.ServerTickEvent.Post e) -> {
+            if (e.getServer().getTickCount() % 20 != 0) return;
+            AvatarCombat.second();
+            if (!AvatarPathConfig.enabled()) return;
+            AvatarExtras.second(e.getServer());
+            AvatarGod.second(e.getServer());
+        });
+        AvatarGod.register();
+        AvatarPossession.register();                                     // also before onStopping: everyone is home before bodies are saved
         AvatarFocus.register();                                          // before onStopping: focus ends, then the bodies are saved
         container.getEventBus().addListener(AvatarPathNet::register);
         NeoForge.EVENT_BUS.addListener(AvatarPathEvents::onStopping);

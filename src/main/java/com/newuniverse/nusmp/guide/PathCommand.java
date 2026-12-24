@@ -23,7 +23,35 @@ public final class PathCommand {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
             show(p);
             return 1;
-        });
+        }).then(Commands.literal("gateway").executes(ctx -> { gateway(ctx.getSource().getPlayerOrException()); return 1; }));
+    }
+
+    /** Cost bound (rule 11): one structure search per player per 60 s, and at most one per server tick-second overall. The search is the engine's own /locate, radius 64 chunks. */
+    private static final int PLAYER_COOLDOWN_TICKS = 1200, GLOBAL_SPACING_TICKS = 20;
+    private static final String HINT_AT = "nusmp_gate_hint_at";
+    private static int lastSearchTick = Integer.MIN_VALUE / 2;
+
+    /** 7.19.0: /multiverse path gateway: which way and about how far the nearest Gateway is (a soft hint, never exact coordinates). */
+    public static void gateway(ServerPlayer p) {
+        int now = p.server.getTickCount();
+        long at = p.getPersistentData().getLong(HINT_AT);
+        if (at > now) at = 0;                                    // the tick counter restarted with the server
+        if (now - at < PLAYER_COOLDOWN_TICKS) { p.sendSystemMessage(Component.literal("Give it a minute, then ask again.").withStyle(net.minecraft.ChatFormatting.GRAY)); return; }
+        if (now - lastSearchTick < GLOBAL_SPACING_TICKS) { p.sendSystemMessage(Component.literal("The search is busy, try again in a moment.").withStyle(net.minecraft.ChatFormatting.GRAY)); return; }
+        net.minecraft.server.level.ServerLevel over = p.server.overworld();
+        if (p.level() != over) { p.sendSystemMessage(Component.literal("The Gateway stands in the Overworld. Go back there and ask again.").withStyle(net.minecraft.ChatFormatting.YELLOW)); return; }
+        p.getPersistentData().putLong(HINT_AT, now);
+        lastSearchTick = now;
+        net.minecraft.core.BlockPos gate = com.newuniverse.nusmp.labyrinth.gen.LabyrinthLocate.nearestGate(over, p.blockPosition());
+        if (gate == null) { p.sendSystemMessage(Component.literal("No Gateway within about 1000 blocks. Explore further and ask again.").withStyle(net.minecraft.ChatFormatting.YELLOW)); return; }
+        p.sendSystemMessage(Component.literal(PathGuide.gatewayHint(gate.getX() - p.getBlockX(), gate.getZ() - p.getBlockZ())).withStyle(net.minecraft.ChatFormatting.YELLOW));
+    }
+
+    /** 7.19.0: on every login after the first, one line naming the next step (setting pathHint). Reads the player's own state only. */
+    public static void nudge(ServerPlayer p) {
+        try { if (!NUConfig.PATH_HINT.get()) return; } catch (RuntimeException notLoaded) { return; }
+        PathGuide.Step next = PathGuide.next(stepsFor(p));
+        if (next != null) p.sendSystemMessage(Component.literal("Next step: " + next.title() + ". (/multiverse path shows the whole road.)").withStyle(net.minecraft.ChatFormatting.AQUA));
     }
 
     public static List<PathGuide.Step> stepsFor(ServerPlayer p) {

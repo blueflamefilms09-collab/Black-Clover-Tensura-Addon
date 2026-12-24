@@ -4,6 +4,8 @@ Method: a visual hull. A voxel exists where the front and the side silhouette bo
 every face samples ONE texel of a small palette texture (so the texture is a 64 x 64 palette, the glow mask the same palette with only the glow colour). Output per creature id:
 assets/anime_multiverse/geo/entity/summon_<id>_new.geo.json, animations/entity/summon_<id>_new.animation.json, textures/entity/summon_<id>_new.png and _new_glowmask.png.
 Run from the repo root: python tools/creature_voxel/build_models.py [id ...]   (no ids = all sheets). Needs pillow."""
+# Superseded by build_parts.py (jointed models and rendered card pictures). Running this would overwrite them with the old voxel blobs.
+if __name__ == "__main__": raise SystemExit("use build_parts.py")
 import json, math, os, re, sys
 from PIL import Image
 

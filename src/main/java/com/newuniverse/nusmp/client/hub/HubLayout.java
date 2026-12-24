@@ -138,6 +138,33 @@ public final class HubLayout {
         return new View(s, (winW - STAGE_W * s) / 2f, (winH - STAGE_H * s) / 2f);
     }
 
+    // ---------------------------------------------------------------- the World Seal look (visual.newUi): the same stage with {@link #SIDE} more units on its left for the ribbon tabs
+    public static final int SIDE = 56, RIBBON_X = -50, RIBBON_W = 84, RIBBON_H = 19, RIBBON_TOP = 36, RIBBON_PITCH = 22, RIBBON_OUT = 6;
+
+    /** As {@link #view(int, int, int)} for the wider stage; stage x 0 is still where the old stage starts, the ribbons sit left of it. */
+    public static View sealView(int winW, int winH, int pct) {
+        int stageW = STAGE_W + SIDE;
+        float w = Math.max(1, winW), h = Math.max(1, winH), full = Math.min(w / stageW, h / STAGE_H), s;
+        if (pct >= MAX_SIZE) s = Math.min(full, MAX_SCALE);
+        else {
+            int p = Math.max(MIN_SIZE, pct);
+            s = Math.min(w * p / 100f / STAGE_W, h * Math.min(100f, p * 70f / 62f) / 100f / STAGE_H);
+            s = Math.max(Math.min(s, p / (float) DEFAULT_SIZE), Math.min(MIN_READ_SCALE, full));
+            s = Math.min(Math.round(s * 8f) / 8f, full);
+        }
+        s = Math.max(MIN_SCALE, (float) Math.floor(s * 8f) / 8f);
+        return new View(s, (winW - stageW * s) / 2f + SIDE * s, (winH - STAGE_H * s) / 2f);
+    }
+
+    public static int ribbonY(int i) { return RIBBON_TOP + i * RIBBON_PITCH; }
+
+    /** The ribbon tab under the stage point, or -1. */
+    public static int ribbonAt(float sx, float sy) {
+        for (int i = 0; i < HubNodes.COUNT; i++)
+            if (sx >= RIBBON_X && sx < RIBBON_X + RIBBON_W && sy >= ribbonY(i) && sy < ribbonY(i) + RIBBON_H) return i;
+        return -1;
+    }
+
     /** The sizes the Settings page steps through (percent). */
     public static final int[] SIZE_STEPS = {50, 62, 75, 100};
 

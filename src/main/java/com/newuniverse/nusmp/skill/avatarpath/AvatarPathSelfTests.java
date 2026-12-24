@@ -1,5 +1,8 @@
 package com.newuniverse.nusmp.skill.avatarpath;
 
+import io.github.manasmods.tensura.storage.TensuraStorages;
+import io.github.manasmods.tensura.util.EnergyHelper;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
 import com.newuniverse.nusmp.skill.NUSkills;
@@ -12,6 +15,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 
+import java.util.List;
 import java.util.UUID;
 
 /**
@@ -26,6 +30,13 @@ final class AvatarPathSelfTests {
         SelfTests.register("avatarpath.store", AvatarPathSelfTests::store);
         SelfTests.register("avatarpath.body", AvatarPathSelfTests::body);
         SelfTests.register("avatarpath.order", AvatarPathSelfTests::order);
+        SelfTests.register("avatarpath.growth", AvatarPathSelfTests::growth);
+        SelfTests.register("avatarpath.cloud", AvatarPathSelfTests::cloud);
+        SelfTests.register("avatarpath.possess", AvatarPathSelfTests::possess);
+        SelfTests.register("avatarpath.god", AvatarPathSelfTests::god);
+        SelfTests.register("avatarpath.powers", AvatarPathSelfTests::powers);
+        SelfTests.register("avatarpath.look", AvatarPathSelfTests::look);
+        SelfTests.register("avatarpath.tune", AvatarPathSelfTests::tune);
     }
 
     private static Result skill(MinecraftServer s) {
@@ -47,6 +58,261 @@ final class AvatarPathSelfTests {
         i.out = false; i.lostUntil = 10;
         if (a.owner(owner, 11).avatars.containsKey(i.id)) return Result.fail("a lost avatar's place did not open");
         return Result.ok("round trip and loss timer");
+    }
+
+    private static boolean has(CloneEntity c, String id) {
+        return io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(c).getSkill(net.minecraft.resources.ResourceLocation.parse(id)).isPresent();
+    }
+
+    /** A clone keeps a race and a learned skill through the save used by dismiss; Karma and the ladder survive a restart. */
+    private static Result growth(MinecraftServer s) {
+        CloneEntity a = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        AvatarGrowth.race(a, net.minecraft.resources.ResourceLocation.parse(AvatarRules.Family.GOBLIN.baseRace));
+        String skill = "tensura:water_breathing";                                 // no goblin is born with it
+        boolean had = has(a, skill), ok = AvatarGrowth.learn(a, skill);
+        if (!ok) return Result.fail("a body could not learn a skill: registered=" + (io.github.manasmods.manascore.skill.api.SkillAPI.getSkillRegistry().get(net.minecraft.resources.ResourceLocation.parse(skill)) != null) + " had=" + had);
+        AvatarRoster.Individual record = new AvatarRoster.Individual();
+        AvatarPathService.snapshot(a, record);
+        CloneEntity b = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        b.load(record.body.copy());
+        String race = io.github.manasmods.manascore.race.api.RaceAPI.getRaceFrom(b).getRace().map(r -> r.getRaceId().toString()).orElse("none");
+        if (!race.equals(AvatarRules.Family.GOBLIN.baseRace)) return Result.fail("the race did not survive storage: " + race);
+        if (!has(b, skill)) return Result.fail("the learned skill did not survive storage");
+        AvatarRoster roster = new AvatarRoster();
+        UUID id = UUID.randomUUID();
+        AvatarRoster.Owner o = roster.owner(id, 0);
+        record.id = UUID.randomUUID();
+        AvatarGrowth.deed(o, record, AvatarRules.Deed.KILL, "minecraft:zombie", 1);
+        AvatarGrowth.deed(o, record, AvatarRules.Deed.KILL, "minecraft:zombie", 2);
+        o.bought.add(AvatarRules.Unlock.CARRY);
+        o.cloud.setItem(3, new ItemStack(Items.DIAMOND, 5));
+        o.avatars.put(record.id, record);
+        AvatarRoster.Owner back = AvatarRoster.load(roster.save(new CompoundTag(), s.registryAccess()), s.registryAccess()).owner(id, 3);
+        if (back.karma != 3000 || !back.bought.contains(AvatarRules.Unlock.CARRY) || back.cloud.getItem(3).getCount() != 5) return Result.fail("karma, ladder or cloud lost in a save: " + back.karma);
+        return Result.ok("race, skill, karma, ladder and cloud kept");
+    }
+
+    private static Result cloud(MinecraftServer s) {
+        if (AvatarExtras.reject(new ItemStack(Items.SHULKER_BOX)) == null || AvatarExtras.reject(new ItemStack(Items.BUNDLE)) == null) return Result.fail("a container got into the Cloud");
+        if (AvatarExtras.reject(new ItemStack(Items.IRON_SWORD)) != null) return Result.fail("a sword was refused");
+        for (AvatarRules.Family f : AvatarRules.Family.values()) {
+            if (f == AvatarRules.Family.HUMAN) continue;
+            if (net.minecraft.core.registries.BuiltInRegistries.ITEM.getTag(AvatarGrowth.medium(f)).map(set -> set.size()).orElse(0) == 0) return Result.fail("no medium for " + f);
+        }
+        return Result.ok("refusals and 14 media tags");
+    }
+
+    /** Possess and return: while inside, you carry the avatar's gear and not your own; after, your own items are back, none lost, none doubled. */
+    private static Result possess(MinecraftServer s) {
+        var p = SelfTests.standIn(s.overworld(), "avatar_possess", 0.5, 100, 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        p.getInventory().clearContent();
+        p.getInventory().setItem(20, new ItemStack(Items.IRON_INGOT, 7));
+        ItemStack plate = new ItemStack(Items.DIAMOND_CHESTPLATE);
+        p.setItemSlot(EquipmentSlot.CHEST, plate);
+        var armour = p.getAttribute(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR);
+        plate.forEachModifier(EquipmentSlot.CHEST, (a, m) -> { if (a.is(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)) armour.addOrUpdateTransientModifier(m); });
+        CloneEntity body = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        body.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_SWORD));
+        AvatarRoster.Individual i = new AvatarRoster.Individual();
+        i.id = UUID.randomUUID();
+        i.name = "Ash";
+        i.out = true;
+        AvatarPathService.snapshot(body, i);
+        roster.owner(p.getUUID(), 0).avatars.put(i.id, i);
+        try {
+            if (!AvatarPossession.start(p, NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance(), i)) return Result.fail("could not possess");
+            if (!p.getMainHandItem().is(Items.IRON_SWORD) || p.getInventory().countItem(Items.IRON_INGOT) != 0) return Result.fail("inside the avatar the items are wrong");
+            if (armour.getModifiers().stream().anyMatch(m -> m.amount() < 0)) return Result.fail("your own armour is held against the avatar: " + armour.getModifiers());
+            AvatarPossession.end(p, false);
+            if (p.getInventory().countItem(Items.IRON_INGOT) != 7 || p.getInventory().countItem(Items.IRON_SWORD) != 0) return Result.fail("after returning: ingots " + p.getInventory().countItem(Items.IRON_INGOT) + ", swords " + p.getInventory().countItem(Items.IRON_SWORD));
+            if (AvatarPossession.possessing(p) || i.possessed) return Result.fail("still marked as possessing");
+            CloneEntity after = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+            after.load(i.body.copy());
+            if (!after.getItemBySlot(EquipmentSlot.MAINHAND).is(Items.IRON_SWORD)) return Result.fail("the avatar lost its sword");
+            return Result.ok("own items back, the avatar kept its gear");
+        } finally {
+            AvatarPossession.end(p, false);
+            List.copyOf(armour.getModifiers()).forEach(armour::removeModifier);
+            p.getInventory().clearContent();
+            roster.clear(p.getUUID());
+        }
+    }
+
+    /** Evolving swaps the skill, keeps the avatars and gives the God's numbers. */
+    private static Result god(MinecraftServer s) {
+        var p = SelfTests.standIn(s.overworld(), "avatar_god", 0.5, 100, 0.5);
+        var skills = SkillAPI.getSkillsFrom(p);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        var creator = NUSkills.CREATOR_OF_AVATARS.get().getRegistryName();
+        var god = NUSkills.GOD_OF_AVATARS.get().getRegistryName();
+        try {
+            skills.forgetSkill(god);
+            var instance = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            instance.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(instance);
+            AvatarRoster.Individual i = new AvatarRoster.Individual();
+            i.id = UUID.randomUUID();
+            i.name = "Ash";
+            roster.owner(p.getUUID(), 0).avatars.put(i.id, i);
+            if (!AvatarGod.evolve(p)) return Result.fail("could not evolve");
+            if (skills.getSkill(god).isEmpty() || skills.getSkill(creator).isPresent()) return Result.fail("the skills did not swap");
+            var o = AvatarPathService.owner(p);
+            if (!o.god || o.avatars.size() != 1) return Result.fail("god=" + o.god + " avatars=" + o.avatars.size());
+            int places = AvatarRecords.places(java.util.EnumSet.allOf(AvatarRules.Unlock.class), 1, true, 0, false);
+            if (places != 12) return Result.fail("places " + places);
+            return Result.ok("evolved, avatar kept, 12 places");
+        } finally {
+            skills.forgetSkill(god);
+            skills.forgetSkill(creator);
+            roster.clear(p.getUUID());
+        }
+    }
+
+    /** The God's powers on real bodies: Legion and back, Barrage, Body Swap, Two Faces, Power Lending, Mind Fortress. */
+    private static Result powers(MinecraftServer s) {
+        var level = s.overworld();
+        var spawn = level.getSharedSpawnPos();
+        var base = new net.minecraft.core.BlockPos(spawn.getX(), 200, spawn.getZ());
+        var floor = net.minecraft.core.BlockPos.betweenClosed(base.offset(-6, -1, -6), base.offset(6, -1, 6));
+        floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.STONE.defaultBlockState()));
+        var p = SelfTests.standIn(level, "avatar_powers", base.getX() + 0.5, base.getY(), base.getZ() + 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        var skills = SkillAPI.getSkillsFrom(p);
+        net.minecraft.world.entity.monster.Zombie zombie = null;
+        try {
+            var creator = NUSkills.CREATOR_OF_AVATARS.get().createDefaultInstance();
+            creator.getOrCreateTag().putBoolean("NoMagiculeCost", true);
+            skills.learnSkill(creator);
+            if (!AvatarGod.evolve(p)) return Result.fail("could not evolve");
+            var held = AvatarPathService.held(p).orElse(null);
+            if (held == null) return Result.fail("no God skill held");
+            EnergyHelper.setMaxMagicule(p, 1_000_000);
+            var existence = TensuraStorages.getExistenceFrom(p);
+            existence.setMagicule(1_000_000);
+            var o = AvatarPathService.owner(p);
+            o.bought.addAll(java.util.EnumSet.allOf(AvatarRules.Unlock.class));
+            var one = AvatarPathService.make(p, held, p.position().add(2, 0, 0), 1000);
+            var two = AvatarPathService.make(p, held, p.position().add(-2, 0, 0), 1000);
+            var three = AvatarPathService.make(p, held, p.position().add(0, 0, 2), 1000);
+            AvatarActions.choices(p, three, new AvatarPathNet.Create("HUMAN", "Chosen Name", 1, 1, 92, 7, java.util.List.of("tensura:not_owned")), true);
+            if (!"Chosen Name".equals(three.name) || three.size != 92 || three.build != 100 || !three.skills.isEmpty()) return Result.fail("creation choices not checked");
+            String given = two.name;
+            AvatarActions.choices(p, two, new AvatarPathNet.Create("HUMAN", "  ", 0, 0, 100, 100, java.util.List.of()), true);
+            if (!given.equals(two.name)) return Result.fail("a blank name must keep the given one");
+            if (AvatarPathService.body(s, p.getUUID(), one) == null) return Result.fail("no body in the world");
+
+            AvatarPathService.dismiss(s, p.getUUID(), three);
+            if (!AvatarGod.legion(p, held, o, () -> true)) return Result.fail("Legion refused");
+            if (!one.out || !two.out || !three.out) return Result.fail("Legion did not call everyone");
+            AvatarGod.endLegion(p);
+            if (!one.out || !two.out || three.out) return Result.fail("after Legion: " + one.out + " " + two.out + " " + three.out);
+
+            CloneEntity a = AvatarPathService.body(s, p.getUUID(), one), b = AvatarPathService.body(s, p.getUUID(), two);
+            if (a == null || b == null) return Result.fail("bodies gone after Legion");
+            if (!AvatarGod.twoFaces(p, o, one, () -> true)) return Result.fail("Two Faces refused");
+            if (Math.abs(AvatarGod.facing(null, a, 10) - 7) > 0.01) return Result.fail("the Hero takes " + AvatarGod.facing(null, a, 10));
+            if (Math.abs(AvatarGod.facing(b, p, 10) - 13) > 0.01) return Result.fail("the Demon King hits " + AvatarGod.facing(b, p, 10));
+
+            two.family = AvatarRules.Family.ORC.name();
+            AvatarGod.lend(p, held, one, two);
+            if (AvatarGod.family(a, one) != AvatarRules.Family.ORC) return Result.fail("nothing was lent");
+
+            var mind = io.github.manasmods.tensura.registry.effect.TensuraMobEffects.getReference(io.github.manasmods.tensura.registry.effect.TensuraMobEffects.MIND_CONTROL);
+            a.addEffect(new net.minecraft.world.effect.MobEffectInstance(mind, 100));
+            if (a.hasEffect(mind)) return Result.fail("Mind Fortress let mind control through");
+
+            zombie = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+            zombie.setNoAi(true);
+            zombie.moveTo(p.getX(), p.getY(), p.getZ() + 4, 0, 0);
+            level.addFreshEntity(zombie);
+            p.setYRot(0);
+            p.setXRot(0);
+            p.setYHeadRot(0);
+            float before = zombie.getHealth();
+            if (!AvatarGod.barrage(p, o, () -> true)) return Result.fail("Barrage refused");
+            if (zombie.getHealth() >= before) return Result.fail("Barrage did no damage");
+
+            a.moveTo(p.getX() + 4, p.getY(), p.getZ(), 0, 0);
+            if (!AvatarGod.swap(p, held, one, () -> true)) return Result.fail("Body Swap refused");
+            CloneEntity swapped = AvatarPathService.body(s, p.getUUID(), one);
+            if (swapped == null || swapped.distanceToSqr(base.getX() + 0.5, base.getY(), base.getZ() + 0.5) > 4) return Result.fail("the avatar did not take your place");
+            return Result.ok("Legion, Two Faces, Lending, Fortress, Barrage and Body Swap work");
+        } finally {
+            if (zombie != null) zombie.discard();
+            AvatarGod.endLegion(p);
+            AvatarGod.forget(s, p.getUUID());
+            AvatarPathService.clear(s, p.getUUID());
+            skills.forgetSkill(NUSkills.GOD_OF_AVATARS.get().getRegistryName());
+            skills.forgetSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
+            floor.forEach(b -> level.setBlockAndUpdate(b, net.minecraft.world.level.block.Blocks.AIR.defaultBlockState()));
+        }
+    }
+
+    /** Growth that counts for evolution, requirements an avatar can meet, and an order that comes back after healing. */
+    private static Result tune(MinecraftServer s) {
+        var p = SelfTests.standIn(s.overworld(), "avatar_tune", 0.5, 100, 0.5);
+        AvatarRoster roster = AvatarRoster.get(s);
+        roster.clear(p.getUUID());
+        try {
+            CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+            EnergyHelper.setBaseMaxEP(c, 1000);
+            AvatarGrowth.grow(c, 400, 5000);
+            if (Math.abs(EnergyHelper.getBaseMaxEP(c) - 1400) > 1) return Result.fail("a kill gave " + (EnergyHelper.getBaseMaxEP(c) - 1000) + " of 400 EP");
+            AvatarGrowth.grow(c, 9000, 5000);
+            if (Math.abs(EnergyHelper.getBaseMaxEP(c) - 5000) > 1) return Result.fail("growth went to " + EnergyHelper.getBaseMaxEP(c) + ", the cap is 5000");
+
+            AvatarRoster.Individual i = new AvatarRoster.Individual();
+            i.id = UUID.randomUUID();
+            i.name = "Ash";
+            i.order = AvatarRecords.Order.GUARD;
+            var o = roster.owner(p.getUUID(), 0);
+            o.avatars.put(i.id, i);
+            AvatarGrowth.deed(o, i, AvatarRules.Deed.BOSS, "minecraft:wither", 1);
+            AvatarGrowth.deed(o, i, AvatarRules.Deed.BOSS, "minecraft:ender_dragon", 1);
+            var boss = new io.github.manasmods.tensura.race.template.EvolutionRequirement.BossRequirement(2);
+            if (AvatarGrowth.progress(p, i, c, null, boss) < 1) return Result.fail("two boss kills are " + AvatarGrowth.progress(p, i, c, null, boss) + " of two");
+
+            AvatarPathService.wounds(s, p.getUUID(), i, 0.2);
+            if (i.order != AvatarRecords.Order.RETREAT || i.resume != AvatarRecords.Order.GUARD) return Result.fail("hurt: " + i.order + " then " + i.resume);
+            AvatarPathService.wounds(s, p.getUUID(), i, 0.5);
+            AvatarRoster.Individual kept = AvatarRoster.load(roster.save(new CompoundTag(), s.registryAccess()), s.registryAccess()).find(p.getUUID(), i.id);
+            if (kept.order != AvatarRecords.Order.RETREAT || kept.resume != AvatarRecords.Order.GUARD) return Result.fail("half healed and saved: " + kept.order + " then " + kept.resume);
+            AvatarPathService.wounds(s, p.getUUID(), i, 0.9);
+            if (i.order != AvatarRecords.Order.GUARD || i.resume != null) return Result.fail("healed: " + i.order + " then " + i.resume);
+
+            i.persona = AvatarRecords.Persona.FIERCE;
+            AvatarPathService.applyOrder(c, AvatarRecords.Order.FOLLOW);
+            int plain = c.getBehaviour();
+            i.order = AvatarRecords.Order.FOLLOW;
+            AvatarPathService.applyOrder(c, i);
+            if (c.getBehaviour() == plain) return Result.fail("a fierce avatar loses its temper when deployed");
+
+            var long_ = new AvatarPathNet.Act("skill", 1, "tensura:abnormal_condition_resistance");
+            var buf = new net.minecraft.network.FriendlyByteBuf(io.netty.buffer.Unpooled.buffer());
+            AvatarPathNet.Act.STREAM_CODEC.encode(buf, long_);
+            if (!long_.equals(AvatarPathNet.Act.STREAM_CODEC.decode(buf))) return Result.fail("a long skill id does not fit the button packet");
+            return Result.ok("growth, bosses, wounds, temper and long ids");
+        } finally {
+            roster.clear(p.getUUID());
+        }
+    }
+
+    private static Result look(MinecraftServer s) {
+        CloneEntity c = new CloneEntity(HumanEntityTypes.CLONE.get(), s.overworld());
+        AvatarRoster.Individual i = new AvatarRoster.Individual();
+        i.family = AvatarRules.Family.ELF.name();
+        i.hair = 2;
+        i.size = 115;
+        AvatarPathService.dress(c, i);
+        if (Math.abs(c.getHeight() - 1.15f) > 0.001) return Result.fail("height " + c.getHeight());
+        if (!"ELF".equals(AvatarPathService.look(c, i).family())) return Result.fail("an elf is not painted");
+        i.family = "NONE";
+        if (!AvatarPathService.look(c, i).family().isEmpty()) return Result.fail("a race with no painted body must keep your skin");
+        return Result.ok("height set, painted races only");
     }
 
     private static Result order(MinecraftServer s) {

@@ -315,6 +315,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.WaveLashLayer());
         // Magi (Sinbad and the Djinn): MAGI_EQUIP, MAGI_AURA, MAGI_RUKH, MAGI_EXTREME, MAGI_PHASE, appended after LORD_GREED; the server settings sinbad_boss.magiVfx / djinn.magiVfx = false send none of them.
         register(new com.newuniverse.nusmp.vfx.client.layer.MagoiLayer());
+        // New Order / Themis: NEW_ORDER, appended after WAVE_AURA; the server setting newOrder = false sends none.
+        register(new com.newuniverse.nusmp.vfx.client.layer.NewOrderLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

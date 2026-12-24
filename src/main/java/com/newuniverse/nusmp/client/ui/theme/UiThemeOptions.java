@@ -24,6 +24,9 @@ public final class UiThemeOptions {
     // ---- ui.hubIcons / ui.hubSize: Hub v2 (the custom node icons, the framed window)
     public static final ModConfigSpec.BooleanValue HUB_ICONS;
     public static final ModConfigSpec.IntValue HUB_SIZE;
+    // ---- visual.newUi / visual.bootAnimation: the World Seal look (client/ui/kit)
+    public static final ModConfigSpec.BooleanValue NEW_UI, BOOT_ANIMATION, GRIMOIRE_SKIN;
+    public static final ModConfigSpec.DoubleValue GRIMOIRE_HAND_SCALE;
     // ---- ui.greatSpirit.*
     public static final ModConfigSpec.ConfigValue<String> GS_SKIN, GS_QUALITY, GS_NOTICE_CORNER;
     public static final ModConfigSpec.BooleanValue GS_NOTICES, GS_CLOVER_ICONS;
@@ -67,6 +70,16 @@ public final class UiThemeOptions {
         GS_CLOVER_ICONS = b.comment("Draw the 3/4/5-leaf clover frames around the icons of the mod's own menus (the tier comes from the grimoire cover).")
                 .define("cloverIcons", true);
         b.pop();
+        b.pop();
+        b.push("visual");
+        NEW_UI = b.comment("The new menu look (World Seal): notched plates, the seal, ribbon tabs on the F7 Multiverse menu. false = the previous menus (the ring of nodes). Looks only.")
+                .define("newUi", true);
+        GRIMOIRE_SKIN = b.comment("The Black Clover grimoire skin on the Skills tab of the new F7 menu. false = the night look, as the other tabs. Looks only.")
+                .define("grimoireSkin", true);
+        BOOT_ANIMATION = b.comment("The short boot-up of the new F7 menu (1.2 s, once per game session, any key or click skips it). false = it opens at once.")
+                .define("bootAnimation", true);
+        GRIMOIRE_HAND_SCALE = b.comment("7.17.0: the size of a grimoire held in the hand in FIRST person (player request: too big). 1.0 = as before, 0.5 = half the size. Third person and the inventory icon do not change. Looks only.")
+                .defineInRange("grimoireHandScale", 1.0, 0.2, 1.5);
         b.pop();
         SPEC = b.build();
     }
@@ -127,6 +140,15 @@ public final class UiThemeOptions {
             // the config is not loaded yet or the file cannot be written: nothing to do
         }
     }
+
+    public static boolean newUi() { return get(NEW_UI); }
+
+    public static boolean grimoireSkin() { return get(GRIMOIRE_SKIN); }
+
+    public static boolean bootAnimation() { return get(BOOT_ANIMATION); }
+
+    /** First-person size of a held grimoire, 0.2 to 1.5 (1 = as before). */
+    public static float grimoireHandScale() { try { return (float) Math.max(0.2, Math.min(1.5, GRIMOIRE_HAND_SCALE.get())); } catch (RuntimeException e) { return 1f; } }
 
     // ---------------------------------------------------------------- ui.greatSpirit.*
     public static GsSkin.Choice skinChoice() {

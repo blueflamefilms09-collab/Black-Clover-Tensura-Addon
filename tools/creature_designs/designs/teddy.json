@@ -1,0 +1,37 @@
+{
+ "id": "teddy",
+ "plan": "beast",
+ "material": "fur",
+ "colors": {
+  "main": "#6b2f22",
+  "accent": "#9a4525",
+  "belly": "#9a4525",
+  "dark": "#2e120e",
+  "eye": "#ffcd19",
+  "glow": "#ffcd19",
+  "horn": "#f2e8d0",
+  "membrane": "#9a4525",
+  "shell": "#58271e",
+  "leaf": "#4f9a35",
+  "gold": "#ffcd19",
+  "tan": "#f4dbb5"
+ },
+ "options": {
+  "height": 17,
+  "length": 22,
+  "girth": 17,
+  "shoulder": 1.35,
+  "leg": 6.5,
+  "head": 11,
+  "neck": 3,
+  "neck_up": 0.8,
+  "muzzle": 0.5,
+  "muzzle_width": 0.6,
+  "teeth": 1,
+  "tail": 4,
+  "tail_girth": 3,
+  "ears": false
+ },
+ "extras": [],
+ "scale": 0.707
+}
