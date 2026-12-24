@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.35.2: The last failing server checks
+
+- **FIXED, monster squads:** when a squad's leader falls, the survivors now lose their nerve, as the rules of 1.99.0 say: the front line gets angry (25% faster, hits 30% harder), shooters and healers run. It never happened before, because the squad chose a new leader first. No number changed. Setting `moraleBreak` (`mixed`, `flee`, `enrage`).
+- **FIXED, Kotodama:** its Ultimate showed as open to everybody (it could never be cast without passing its gate). It now stays sealed until the gate is passed, like every other Ultimate.
+- **FIXED, tests:** the other 17 checks were out of date or looked for a monster before the ground under it had finished loading.
+- **KEPT:** every number, skill, page, item and look.
+- **COST:** nothing new per tick.
+- **ADMIN / TESTS:** no new commands; `/multiverse mega selftest`.
+- **NOT DONE / caveats:** not played in a real game. Two bosses, the Royal Knights Examiner and Megicula, still drop the general boss loot because their own item is not designed yet. The newer Anti-Magic pages still cost magicules while the older ones cost Aura: waits for the owner.
+
 ## 7.35.1: The server test tells the truth again, and the bugs it was hiding
 
 - **FIXED, skills that ate your magicules:** Tensura takes 100 or 1,000 of a player's MAXIMUM magicules for every skill learned, for good. This mod also made players pay for skills they did not earn: skills that come with a weapon, bond or contract, skills lent, moved or given back, and admin grants (`/skilltest grant` was refused to players too small to pay). Those are free now. Skills a player earns (angel cards, dragon wishes, evolutions, new grimoires) still cost what they did.

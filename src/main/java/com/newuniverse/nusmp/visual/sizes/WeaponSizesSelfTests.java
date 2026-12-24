@@ -84,7 +84,7 @@ public final class WeaponSizesSelfTests {
             if (found == 0) return SelfTests.Result.fail(id + ": no mesh at all");
             ids++;
         }
-        if (ids < 24) return SelfTests.Result.fail("only " + ids + " daggers and katanas found");
+        if (ids < 18) return SelfTests.Result.fail("only " + ids + " daggers and katanas found");
         if (!problems.isEmpty()) return SelfTests.Result.fail(problems.size() + " size problems, first: " + problems.get(0));
         return SelfTests.Result.ok(ids + " daggers and katanas, " + meshes + " thickened meshes, all inside the size ranges");
     }

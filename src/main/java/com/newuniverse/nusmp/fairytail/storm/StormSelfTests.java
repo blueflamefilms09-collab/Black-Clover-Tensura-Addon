@@ -74,6 +74,7 @@ public final class StormSelfTests {
         if (cell == null) return Result.fail("no storm after the cast");
         Zombie z = EntityType.ZOMBIE.create(level);
         if (z == null) return Result.fail("no zombie");
+        SelfTests.ready(level, cell.from[0] + 1.0, cell.from[2]);
         z.setPos(cell.from[0] + 1.0, cell.from[1], cell.from[2]);
         z.setNoAi(true);
         z.setNoGravity(true);

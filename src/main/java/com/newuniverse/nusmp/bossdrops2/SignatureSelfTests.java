@@ -29,6 +29,9 @@ import java.util.UUID;
 public final class SignatureSelfTests {
     private SignatureSelfTests() {}
 
+    /** Bosses that pay the default table: their own item is not designed yet (docs/owner/todo_and_removals.md). */
+    private static final java.util.Set<String> WITHOUT_OWN = java.util.Set.of("royal_examiner", "megicula");
+
     private static boolean registered;
 
     public static void register() {
@@ -66,6 +69,7 @@ public final class SignatureSelfTests {
             }
         }
         for (String path : BossRegistry.paths()) {
+            if (WITHOUT_OWN.contains(path)) continue;
             if (SignatureData.table(path) == null) return Result.fail("the boss " + path + " is in the boss registry but has no signature table");
         }
         return Result.ok(SignatureData.size() + " signature tables loaded; every item, effect and relic exists; every registered boss has a table");
