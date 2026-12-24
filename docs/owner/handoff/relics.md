@@ -18,3 +18,4 @@
 - TESTS changed: ThinKatanas body-quad floor 500 -> 120; HeroKatanas no longer holds the three remade forms to the old design.
 - COST: none new server side; same draw path, 260-680 quads per katana. No admin command (looks only).
 - CAVEATS: not seen in a game; no [clientshot] scene yet.
+- 2026-12-24: owner: katanas all looked the same; wants each unique, Demon Slayer style (bendy, chips). New sheet docs/owner/art/relics_katanas2, waiting for yes; then port 16 incl. Kusanagi + Hellblaze (owner: replace both; needs WeaponUpgrade skip unless classicKatanas, saya curve check) and fix katana tests.
