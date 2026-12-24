@@ -57,3 +57,9 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 
 - Three races: Black Cat -> Black Tiger -> Black Celestial Tiger Beastkin. Cat ears and tail; lightning traits; Black Thunder Awakening at step 3; five sword bond buffs while wielding the Shinso sword.
 - Commands (permission 2): `/blackcat status|race|deed|evolve|ready`. Game rule `nusmpBlackCatFastEvolve`. Settings: `config/nusmp/black_cat_race.toml`; looks: `nusmp/nusmp-black-cat-client.toml`.
+
+## Owner fixes after 7.37.0
+
+- **Fixed:** Blackbolt Step moved zero blocks when looking down (the dash hit the floor); it now runs level on the ground, climbs one block, and uses no wait if it cannot move. The skill is now learned without a magicule price.
+- **REPLACED (looks only):** Black Thunder aura, awaken strike, step trail, jump arc and Thunder Fang are drawn by `vfx/client/layer/BlackThunderLayer` (5 new `VfxShape`s, appended). Old effects back with `awakeningCustomLook = false`. **Cost:** at most 2,000 vertices per effect; aura one packet a second per awakened player. Not seen in a game.
+- **Waiting for the owner:** new ears/tail (preview only), more evolution steps and the Demon Lord / True Hero step.

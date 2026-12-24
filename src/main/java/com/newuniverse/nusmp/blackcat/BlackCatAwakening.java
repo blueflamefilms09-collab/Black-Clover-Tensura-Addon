@@ -119,6 +119,7 @@ public final class BlackCatAwakening {
         AttributeInstance speed = p.getAttribute(Attributes.MOVEMENT_SPEED);
         if (speed != null) speed.addOrUpdateTransientModifier(new AttributeModifier(SPEED, c.awakeningSpeed, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
         arcs(p);
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_BURST, p.position(), p.position(), VIOLET, 14, 1.0F);
         sound(p, 1.4F);
     }
 
@@ -168,7 +169,7 @@ public final class BlackCatAwakening {
         target.level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(r), t -> t != target && foe(p, t) && t.distanceToSqr(target) <= r * r)
                 .stream().sorted(Comparator.comparingDouble(t -> t.distanceToSqr(target))).limit(blade ? Math.min(8, c.thunderBladeTargets) : 1).forEach(t -> {
                     t.hurt(p.damageSources().indirectMagic(p, p), (float) hit);
-                    VfxSpawn.send((ServerLevel) t.level(), VfxShape.FX_LIGHTNING_ARC, target.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), VIOLET, 8, 1.0F);
+                    VfxSpawn.send((ServerLevel) t.level(), look(VfxShape.BLACK_THUNDER_ARC, VfxShape.FX_LIGHTNING_ARC), target.getBoundingBox().getCenter(), t.getBoundingBox().getCenter(), VIOLET, 8, 1.0F);
                 });
         return (float) (amount * (1 + c.awakeningMelee) + hit);
     }
@@ -183,7 +184,7 @@ public final class BlackCatAwakening {
         for (LivingEntity t : hit.subList(0, Math.min(c.stepTargets, hit.size()))) t.hurt(p.damageSources().indirectMagic(p, p), (float) c.stepDamage);
         p.teleportTo(to.x, to.y, to.z);
         p.fallDistance = 0;
-        VfxSpawn.send(p.serverLevel(), VfxShape.LIGHTNING_SPEAR, from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 10, 1.2F);
+        VfxSpawn.send(p.serverLevel(), look(VfxShape.BLACK_THUNDER_STEP, VfxShape.LIGHTNING_SPEAR), from.add(0, 0.9, 0), to.add(0, 0.9, 0), VIOLET, 10, 1.2F);
         sound(p, 1.8F);
         BlackThunderSkill.rest(instance, 1, c.stepWaitSeconds * 20);
     }
@@ -197,14 +198,18 @@ public final class BlackCatAwakening {
         t.hurt(p.damageSources().indirectMagic(p, p), (float) c.fangDamage);
         NO_HEAL.put(t.getUUID(), p.level().getGameTime() + c.fangHealStopSeconds * 20L);
         Vec3 mid = t.getBoundingBox().getCenter(), side = p.getViewVector(1.0F).cross(new Vec3(0, 1, 0)).normalize().scale(0.6);
-        VfxSpawn.send(p.serverLevel(), VfxShape.DARK_SLASH_DIMENSION, mid.add(side).add(0, 0.9, 0), mid.subtract(side).add(0, -0.9, 0), VIOLET, 10, 0.8F);
+        if (c.awakeningCustomLook) VfxSpawn.send(p.serverLevel(), VfxShape.BLACK_THUNDER_FANG, p.getEyePosition(), mid, VIOLET, 14, (float) Math.max(0.8, Math.min(2, t.getBbHeight() / 1.8)));
+        else VfxSpawn.send(p.serverLevel(), VfxShape.DARK_SLASH_DIMENSION, mid.add(side).add(0, 0.9, 0), mid.subtract(side).add(0, -0.9, 0), VIOLET, 10, 0.8F);
         sound(p, 0.8F);
         BlackThunderSkill.rest(instance, 2, c.fangWaitSeconds * 20);
     }
 
+    private static VfxShape look(VfxShape custom, VfxShape old) { return BlackCatConfig.get().awakeningCustomLook ? custom : old; }
+
     /** Black arcs that follow the player (a power above 1.5 draws this shape black). */
     private static void arcs(ServerPlayer p) {
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.LIGHTNING_FIEND, p, p.position().add(0, 1, 0), VIOLET, 22, 1.6F);
+        if (BlackCatConfig.get().awakeningCustomLook) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BLACK_THUNDER_AURA, p, p.position(), VIOLET, 22, 1.0F);
+        else VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.LIGHTNING_FIEND, p, p.position().add(0, 1, 0), VIOLET, 22, 1.6F);
     }
 
     private static void sound(ServerPlayer p, float pitch) {
