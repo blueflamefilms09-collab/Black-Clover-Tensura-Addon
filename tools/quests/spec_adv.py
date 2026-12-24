@@ -620,7 +620,12 @@ for n_, (cid, nm, line, ic) in enumerate(FOLLOWERS):
 # Summoner / Summoner of Beginnings (lane SUMMONER, rule 24): filed in the Unlimited Gacha tab (the followers tab), no new tab.
 # Events (fired on the server): summoner.grimoire, summoner.fuse <card>, summoner.awaken <card>, summoner.art <art id>, summoner.verdict, shop.skill_scroll.
 SU = "followers/summoner_"
-add(SU + "grimoire", fo + "first", "The Grimoire", "\"Every name in this book once answered a call.\" - the Grimoire of Beginnings. Open the Summoner's grimoire.",
+# Owner: acquiring the skill must be impossible to miss: a toast and a chat line, at the head of the Summoner's line (the Skills tab keeps its quiet one).
+add(SU + "acquired", fo + "first", "Summoner", "\"You have no book yet, only the pull of one. Answer it.\" - the Grimoire of Beginnings. Acquire the Summoner skill.",
+    "minecraft:writable_book", ev("skill.acquired", 1, "summoner"), frame="goal", xp=40)
+add(SU + "lord_acquired", SU + "acquired", "Summoner of Beginnings", "\"The first page was yours all along.\" - the Grimoire of Beginnings. Acquire Summoner of Beginnings.",
+    "minecraft:nether_star", ev("skill.acquired", 1, "lord_of_summons"), frame="challenge", xp=200)
+add(SU + "grimoire", SU + "acquired", "The Grimoire", "\"Every name in this book once answered a call.\" - the Grimoire of Beginnings. Open the Summoner's grimoire.",
     "minecraft:enchanted_book", ev("summoner.grimoire"), xp=20)
 add(SU + "fuse", SU + "grimoire", "Two Become One", "\"Two pages, one verdict.\" - the Grimoire of Beginnings. Fuse two cards into a new one.",
     "minecraft:smithing_table", ev("summoner.fuse"), xp=40)

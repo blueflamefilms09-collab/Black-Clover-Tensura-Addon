@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:followers/summoner_acquired",
+  "display": {
+    "icon": {
+      "id": "minecraft:nether_star"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.followers.summoner_lord_acquired.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.followers.summoner_lord_acquired.desc"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_skill_acquired_lord_of_summons": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "skill.acquired",
+        "arg": "lord_of_summons"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_skill_acquired_lord_of_summons"
+    ]
+  ],
+  "rewards": {
+    "experience": 200
+  }
+}

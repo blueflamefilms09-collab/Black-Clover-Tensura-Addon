@@ -1,5 +1,5 @@
 {
-  "parent": "anime_multiverse:followers/first",
+  "parent": "anime_multiverse:followers/summoner_acquired",
   "display": {
     "icon": {
       "id": "minecraft:enchanted_book"
