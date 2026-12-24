@@ -45,3 +45,11 @@ Loved the wheel. Asked:
 - Vacuum base: Nausea (always) + Wither I while inside; Poison is left out because it can be removed by milk-like cures and Wither already does the job. The owner is not hit (they are already excluded from the damage of the base rule; the old text said "it hurts you too": changed to "never the owner" as asked).
 - Radius: 4 blocks at 0 % mastery, +4 at 100 %; Themis ×2.5, capped by `worldRadius`-style server setting. Cost bounded by the existing per-tick caps (`maxFields`, one scan every 10 ticks).
 - Variant "Healing": while inside the dome all healing received by anyone except the owner is cancelled and 50 % of it goes to the owner (proposal; owner to confirm absorb vs only cancel).
+
+## New Order screen and combinations (owner, 2026-12-24, fifth message)
+12. The **variants / mix-and-match idea applies to EVERY rule**, not only Vacuum.
+13. New Order gets its **own hero-style menu** (like the Shinso system screens), themed **stars and stripes / the American flag**, showing **all the combinations** a player can make. Rule 26 applies: **mock-up first**, unique design, built from the existing UI kit.
+14. Every combination a player can make must be **high quality** (looks and function).
+15. **Bind** (and anything that looks like it) needs a looks pass: the owner is sending a **screenshot**; waiting for it.
+### How to keep 14 honest
+"Every combination" is only finite if the combinations are written down. Proposal: one table (rule x variant x shape), a fixed list of allowed combinations (target: at most about 60), each with a looks check and a self-test line, shown on the new screen. Anything not in the table is not allowed, so nothing untested can be made.
