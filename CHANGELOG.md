@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.33.1: the particle texture sheet no longer takes 1 GB (out-of-memory crash)
+
+- **FIXED:** the filter from 6.76.1 that should keep about 1,760 big effect pictures out of Minecraft's particle texture sheet never matched: it looked for `particle/<name>`, but in that sheet the game calls a sprite just `<name>`. So the sheet stayed 16384 x 16384 (about 1 GB of video memory, and about 550 MB of normal memory for the pictures) in every version since. The owner's 7.31.1 log ends with `java.lang.OutOfMemoryError` in Sodium's chunk builder: the computer had no memory left to give.
+- **KEPT:** every texture file and every particle; the effects that draw the big pictures load them directly, as before.
+- **COST:** less video memory and normal memory; nothing per tick.
+- **ADMIN / TESTS:** no new commands; `ParticleAtlasFilterTest` now tests the names and the matching the way the game does, and that the mod adds under 4 million pixels to the sheet.
+- **NOT DONE / caveats:** the log does not say which program or mod used how much memory, so other causes of the freezes are possible.
+
 ## 7.33.0: Six Summoner followers look like their card art
 
 - **REPLACED (Summoner lane, `bb258d18`; the owner: "Put all six in"):** the models, textures, glow, animations and card pictures of Mousey, Denka, Hopper, Amaebi, Chappy and Jack, now in the style of Minecraft's own mobs. Sources in `tools/blockbench/followers_v2` (put together in Blockbench by a script).
