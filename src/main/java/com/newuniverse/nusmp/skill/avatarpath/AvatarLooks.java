@@ -31,6 +31,9 @@ public final class AvatarLooks {
     public static final int[][] EYES = {{0x1F4F8A, 0x5B9AD9}, {0x1D5A3C, 0x54B06A}, {0x8A6A10, 0xE8C24A}, {0x8A1020, 0xFF4050}, {0x6D3A78, 0xC679BD}};
     public static final int[] SIZES = {85, 92, 100, 108, 115};
 
+    /** What an avatar is born holding; choice 0 is its race's own weapon (AvatarKit). */
+    public static final String[] WEAPONS = {"Own", "Long Sword", "Katana", "Great Sword", "Spear", "Dagger", "Axe", "Scythe", "Bow"};
+
     public static boolean isSize(int size) {
         for (int s : SIZES) if (s == size) return true;
         return false;

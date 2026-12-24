@@ -1,0 +1,57 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "tensura:beast_horn",
+      "required": false
+    },
+    {
+      "id": "tensura:blade_tiger_tail",
+      "required": false
+    },
+    {
+      "id": "tensura:serpent_scale",
+      "required": false
+    },
+    {
+      "id": "tensura:armorsaurus_scale",
+      "required": false
+    },
+    {
+      "id": "tensura:giant_bat_wing",
+      "required": false
+    },
+    {
+      "id": "tensura:spider_fang",
+      "required": false
+    },
+    {
+      "id": "tensura:centipede_stinger",
+      "required": false
+    },
+    {
+      "id": "tensura:giant_ant_carapace",
+      "required": false
+    },
+    {
+      "id": "tensura:charybdis_scale",
+      "required": false
+    },
+    {
+      "id": "tensura:unicorn_horn",
+      "required": false
+    },
+    {
+      "id": "tensura:sissie_tooth",
+      "required": false
+    },
+    {
+      "id": "tensura:insectar_carapace",
+      "required": false
+    },
+    {
+      "id": "tensura:knight_spider_carapace",
+      "required": false
+    }
+  ]
+}

@@ -19,9 +19,8 @@ public final class AvatarPathSkillOps {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         List<AvatarRoster.Individual> all = AvatarRoster.list(o);
         boolean menu = AvatarActions.fromMenu;
-        if (AvatarPossession.possessing(p)) {                                        // only the way back works from inside an avatar
-            if (mode == 3) AvatarPossession.end(p, false);
-            else AvatarPathService.say(p, "busy_possessing", "Return to your own body first.");
+        if (AvatarPossession.possessing(p)) {                                        // from inside an avatar every mode but the menu is the way back
+            AvatarPossession.end(p, false);
             return;
         }
         if (mode == 0) { AvatarActions.send(p, true, true); return; }          // the creation screen: nothing is made until it is confirmed there
@@ -66,21 +65,26 @@ public final class AvatarPathSkillOps {
     }
 
     /** Making a chosen race from the Mind Web: one click, the price and the medium checked first. */
-    static void makeFamily(ServerPlayer p, ManasSkillInstance instance, AvatarRules.Family family, DoublePredicate pay, Runnable grow,
+    static void makeFamily(ServerPlayer p, ManasSkillInstance instance, String key, DoublePredicate pay, Runnable grow,
                            java.util.function.Consumer<AvatarRoster.Individual> setup) {
         AvatarRoster.Owner o = AvatarPathService.owner(p);
         int places = AvatarPathService.places(instance, o);
         if (o.avatars.size() >= places) { AvatarPathService.say(p, "full", "No free place (%s of %s used).", o.avatars.size(), places); return; }
-        var why = AvatarGrowth.refusal(p, o, family);
+        var why = AvatarGrowth.refusal(p, o, key);
         if (why != null) { AvatarPathService.tell(p, why); return; }
+        boolean far = AvatarLanding.far(p);
         Vec3 at = AvatarPathService.spot(p);
+        if (at == null && far) at = p.position();
         if (at == null) { AvatarPathService.say(p, "no_room", "There is no room beside you."); return; }
         double cost = AvatarRules.makeCost(EnergyHelper.getMaxMagicule(p), o.god);
         if (!pay.test(cost)) { poor(p, cost); return; }
-        AvatarGrowth.useMedium(p, family, o.god);
-        AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, family, setup);
+        AvatarGrowth.useMedium(p, AvatarRaces.family(key), o.god);
+        AvatarRoster.Individual i = AvatarPathService.make(p, instance, at, cost, key, setup);
         grow.run();
-        AvatarPathService.say(p, "made", "%s is born.", i.name);
+        if (far && i.out) {
+            AvatarLanding.send(p, i);
+            AvatarPathService.say(p, "made_far", "%s is born, far from here. It will wake up in a moment.", i.name);
+        } else AvatarPathService.say(p, "made", "%s is born.", i.name);
     }
 
     /** Sneak press: the next avatar becomes the chosen one. */
@@ -96,17 +100,22 @@ public final class AvatarPathSkillOps {
     /** Every 5 seconds each body saves itself into its record, so an unloaded or crashed body is at most that old; every 8 seconds a fighting one strikes. */
     public static void cloneTick(CloneEntity clone) {
         boolean save = clone.tickCount % AvatarPathService.SNAPSHOT_EVERY == 0, strike = clone.tickCount % (AvatarRules.SIGNATURE_EVERY * 20) == 0;
-        if (!(save || strike) || !clone.isAlive() || !AvatarPathService.isAvatar(clone) || clone.getServer() == null) return;
+        boolean think = (clone.tickCount + clone.getId()) % AvatarBrain.EVERY == 0;
+        if (!(save || strike || think) || !clone.isAlive() || !AvatarPathService.isAvatar(clone) || clone.getServer() == null) return;
         var t = clone.getPersistentData().getCompound(AvatarPathService.TAG);
         AvatarRoster roster = AvatarRoster.get(clone.getServer());
         AvatarRoster.Owner o = roster.owner(t.getUUID("owner"), System.currentTimeMillis());
         AvatarRoster.Individual i = o.avatars.get(t.getUUID("id"));
         if (i == null || !AvatarRecords.bodyIsCurrent(i.out, i.generation, t.getInt("gen"))) return;
+        if (think) AvatarBrain.tick(clone, i);
         if (strike) AvatarCombat.signature(clone, i);
         if (save) AvatarGod.expire(clone);
         if (!save) return;
         AvatarGrowth.travel(clone, o, i);
         if (!clone.isStatic()) AvatarPathService.wounds(clone.getServer(), t.getUUID("owner"), i, clone.getHealth() / clone.getMaxHealth());
+        AvatarBrain.passives(clone);
+        AvatarKit.hunger(clone, i);
+        AvatarQuests.check(clone.getServer().getPlayerList().getPlayer(t.getUUID("owner")), i, clone, (net.minecraft.server.level.ServerLevel) clone.level(), clone.blockPosition());
         AvatarPathService.snapshot(clone, i);
         if (!AvatarPathConfig.enabled()) { AvatarPathService.dismiss(clone.getServer(), t.getUUID("owner"), i); return; }
         roster.setDirty();

@@ -55,6 +55,22 @@ public final class AvatarRoster extends SavedData {
         /** The order it takes up again once healed, while it retreats on its own; null = none. */
         public AvatarRecords.Order resume;
 
+        /** The race id its body has now (it changes as it evolves), so it can be drawn while its maker wears it. */
+        public String race = "";
+        /** Existence won while its maker wore it, added to its body when it stands on its own again. */
+        public double gain;
+        /** The place it wishes to see now (AvatarQuests id, "" = none), when it may wish again, and how many came true. */
+        public String quest = "";
+        public long questAt;
+        public int questsDone;
+        /** What it was chosen to be born holding; only read at birth. */
+        public int weapon;
+        /** The beast it was shaped around (AvatarEssence, "" = none), and from a heart (2) or lesser parts (1); the strength is only read at birth. */
+        public String essence = "";
+        public int essenceStrength;
+        /** Not in the world yet: on its way to a far landing place. */
+        public boolean landing;
+
         public boolean lost() { return lostUntil > 0; }
     }
 
@@ -142,6 +158,12 @@ public final class AvatarRoster extends SavedData {
                 a.put("deeds", deeds);
                 a.putString("lastBiome", i.lastBiome);
                 a.putString("lastDimension", i.lastDimension);
+                a.putString("race", i.race);
+                a.putDouble("gain", i.gain);
+                a.putString("quest", i.quest);
+                a.putString("essence", i.essence);
+                a.putLong("questAt", i.questAt);
+                a.putInt("questsDone", i.questsDone);
                 avatars.add(a);
             }
             t.put("avatars", avatars);
@@ -211,6 +233,12 @@ public final class AvatarRoster extends SavedData {
                 for (String k : deeds.getAllKeys()) i.deeds.put(k, deeds.getInt(k));
                 i.lastBiome = a.getString("lastBiome");
                 i.lastDimension = a.getString("lastDimension");
+                i.race = a.getString("race");
+                i.gain = a.getDouble("gain");
+                i.quest = a.getString("quest");
+                i.essence = a.getString("essence");
+                i.questAt = a.getLong("questAt");
+                i.questsDone = a.getInt("questsDone");
                 o.avatars.put(i.id, i);
             }
             r.owners.put(t.getUUID("owner"), o);

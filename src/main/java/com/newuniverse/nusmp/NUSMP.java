@@ -326,6 +326,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.aura.DiveClient.init(modEventBus, modContainer);                                      // Spirit Dive remake: client config nusmp/nusmp-spiritdive-client.toml, the first person flaming arm, the particle trail
             com.newuniverse.nusmp.client.aura.FuegoleonArmSparks.init();                                                       // Fuegoleon's flame arm (Djinn look): the spark particles off the arm
 
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.avatarpath.AvatarLookConfig.SPEC, "nusmp/nusmp-avatar-look-client.toml");
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.song.SongClientConfig.SPEC, "nusmp/nusmp-song-client.toml");
             com.newuniverse.nusmp.client.butoh.DanceClient.register(NeoForge.EVENT_BUS);
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.portal.SpatialPortalConfig.SPEC, "nusmp/nusmp-spatial-portal.toml");

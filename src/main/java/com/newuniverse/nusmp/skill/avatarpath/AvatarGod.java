@@ -73,12 +73,20 @@ public final class AvatarGod {
     }
 
     // ------------------------------------------------------------------ getting it
+    /** The Soul Forge asks. */
+    public static boolean tryEvolve(ServerPlayer p) {
+        return AvatarRoster.get(p.server).knows(p.getUUID()) && tryEvolve(p, AvatarPathService.owner(p));
+    }
+
     /** Creator mastered, the whole ladder, 2 million max magicule, one avatar evolved twice. Looked at every 5 s. */
-    static void tryEvolve(ServerPlayer p, AvatarRoster.Owner o) {
+    static boolean tryEvolve(ServerPlayer p, AvatarRoster.Owner o) {
         var held = SkillAPI.getSkillsFrom(p).getSkill(NUSkills.CREATOR_OF_AVATARS.get().getRegistryName());
-        if (o.god || held.isEmpty() || AvatarPossession.possessing(p) || o.projectUntil > 0 || AvatarFocus.focused(p.getUUID())) return;
+        if (o.god || held.isEmpty() || AvatarPossession.possessing(p) || o.projectUntil > 0 || AvatarFocus.focused(p.getUUID())) return false;
         int best = o.avatars.values().stream().mapToInt(i -> AvatarRules.stage(i.evolutions)).max().orElse(0);
-        if (AvatarRules.canEvolve(held.get().isMastered(p), AvatarRules.next(o.bought) == null, EnergyHelper.getMaxMagicule(p), best)) evolve(p);
+        if (AvatarRules.canEvolve(held.get().isMastered(p), AvatarRules.next(o.bought) == null, EnergyHelper.getMaxMagicule(p), best)
+                || !com.newuniverse.nusmp.skill.SoulForgeEvolution.ready(p, NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get()) || !evolve(p)) return false;
+        com.newuniverse.nusmp.skill.SoulForgeEvolution.pay(p, NUSkills.CREATOR_OF_AVATARS.get(), NUSkills.GOD_OF_AVATARS.get());
+        return true;
     }
 
     /** Becomes the God: the avatars, the ladder and the Cloud are keyed by UUID and come along. Also the admin's shortcut. */
@@ -237,7 +245,7 @@ public final class AvatarGod {
     /** The family whose signature strike a body uses now. */
     static AvatarRules.Family family(CloneEntity c, AvatarRoster.Individual i) {
         CompoundTag data = c.getPersistentData();
-        return AvatarRules.Family.valueOf(data.getLong(LENT_UNTIL) > System.currentTimeMillis() ? data.getString(LENT_FAMILY) : i.family);
+        return AvatarRaces.family(data.getLong(LENT_UNTIL) > System.currentTimeMillis() ? data.getString(LENT_FAMILY) : i.family);
     }
 
     /** Takes a run-out lent power back (the body's 5 s look at itself). */

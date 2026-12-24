@@ -18,6 +18,9 @@ import java.util.Locale;
 public final class AvatarSoulForgeConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.ConfigValue<String> CREATION_UI, CORE_USE;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends String>> OFFERINGS;
+    private static final ModConfigSpec.BooleanValue EVOLVE, AVATARS;
+    private static final ModConfigSpec.DoubleValue SOUL_HEALTH;
     public static final ModConfigSpec.BooleanValue CHOSEN_SKILLS_SECURE, EFFECTS, BOUND_SKILLS;
     public static final ModConfigSpec.IntValue MAX_APTITUDES, RITUAL_SECONDS, MAX_OPEN_MINUTES, BIRTH_TICKS, AWAKENING_EXTRA_CORES, APTITUDE_ROLLS,
             START_GAP_SECONDS, ROLL_GAP_MS, ACTION_GAP_MS, FINALIZE_GAP_MS;
@@ -31,6 +34,15 @@ public final class AvatarSoulForgeConfig {
                 .define("creationUi", "soulforge");
         CORE_USE = b.comment("What the Genesis Core does when used on its own: \"forge\" (default: it only works at a Soul Forge; elsewhere it shows a hint) or \"item\" (the old direct use).")
                 .define("coreUse", "forge");
+        EVOLVE = b.comment("Unique Skills of this mod become Ultimate only at a Soul Forge: full mastery, a Genesis Core with a part of your own soul, and the skill's offering. false = by themselves at full mastery, as before.")
+                .define("evolveAtForge", true);
+        AVATARS = b.comment("The Soul Forge and the Genesis Core still make the old companion Avatars (when the player has no skill to evolve there). Off: Creator of Avatars has taken that over. Avatars that exist stay.")
+                .define("forgeMakesAvatars", false);
+        SOUL_HEALTH = b.comment("Health (2 = one heart) that giving a part of your soul to a Genesis Core costs.").defineInRange("soulHealth", 10.0, 0.0, 1000.0);
+        OFFERINGS = b.comment("What each skill asks for at the forge besides the soul core: \"skill=item*count\". \"*\" is every skill not named. Unknown items fall back to the default.")
+                .defineListAllowEmpty("evolutionOfferings", java.util.List.of("*=minecraft:nether_star*1", "creator_of_avatars=anime_multiverse:genesis_core*2", "new_order=minecraft:enchanted_book*1",
+                        "book_maker=minecraft:writable_book*1", "hell_walker=minecraft:blaze_rod*16", "devils_footprints=minecraft:blaze_rod*16", "summoner=minecraft:ender_eye*8",
+                        "argonaut=minecraft:bell*1", "unbreakable_will=minecraft:totem_of_undying*1", "unlimited_gacha=minecraft:emerald_block*8"), () -> "skill=minecraft:nether_star*1", o -> o instanceof String);
         MAX_APTITUDES = b.comment("The most Magic Aptitudes one Avatar can carry (hand picked plus the free roll).").defineInRange("maxAptitudes", 2, 0, 8);
         RITUAL_SECONDS = b.comment("Seconds the player stands locked while the circle draws, before the Soul Forge screen opens.").defineInRange("ritualSeconds", 4, 1, 30);
         MAX_OPEN_MINUTES = b.comment("The most minutes one ritual may keep the screen open (and the player locked) before it is cancelled.").defineInRange("maxOpenMinutes", 10, 1, 60);
@@ -73,6 +85,11 @@ public final class AvatarSoulForgeConfig {
 
     /** True when the Genesis Core opens the creation on its own (the old way); the default is that it needs a Soul Forge. */
     public static boolean coreWorksAlone() { return "item".equals(get(CORE_USE).strip().toLowerCase(Locale.ROOT)); }
+
+    public static boolean evolveAtForge() { return get(EVOLVE); }
+    public static boolean makesAvatars() { return get(AVATARS); }
+    public static float soulHealth() { return get(SOUL_HEALTH).floatValue(); }
+    public static java.util.List<? extends String> offerings() { return get(OFFERINGS); }
 
     public static boolean boundSkills() { return get(BOUND_SKILLS); }
 

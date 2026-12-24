@@ -71,12 +71,15 @@ public final class MindWebScreen extends Screen {
     }
 
     /** For the screenshot run. */
-    public void showTab(int t) { tab = t; }
+    public void showTab(int t) {
+        tab = t;
+        if (t == 5) ask("map", 0, "");
+    }
 
-    /** The God's map is live: ask again every 2 s while it is open. */
+    /** The map is live: ask again every 2 s while it is open. */
     @Override
     public void tick() {
-        if (tab == 5 && state.getBoolean("god") && ++age % 40 == 0) ask("refresh", 0, "");
+        if (tab == 5 && ++age % 40 == 0) ask("map", 0, "");
     }
 
     /** Enter gives the chosen avatar the typed name; Escape closes the box. */
@@ -217,10 +220,9 @@ public final class MindWebScreen extends Screen {
         text(g, state.getString("you"), 16, 30, TEXT, 0.75f);
         text(g, state.getBoolean("projecting") ? "projecting" : "real body", 16, 38, DIM, 0.6f);
 
-        if (god) {
-            button(g, 180, 28, 40, 12, "Powers", tab == 4, mx, my, () -> tab = 4);
-            button(g, 180, 42, 40, 12, "Map", tab == 5, mx, my, () -> tab = 5);
-        }
+        button(g, 180, 28, 40, 12, "Quests", tab == 6, mx, my, () -> tab = 6);
+        button(g, 180, 42, 40, 12, "Map", tab == 5, mx, my, () -> showTab(5));
+        if (god) button(g, 180, 56, 40, 12, "Powers", tab == 4, mx, my, () -> tab = 4);
         ListTag avatars = state.getList("avatars", Tag.TAG_COMPOUND);
         int places = Math.max(state.getInt("places"), avatars.size()), sel = Math.max(1, state.getInt("selected"));
         int cx = 113, cy = 118, rx = 78, ry = 56;
@@ -232,7 +234,7 @@ public final class MindWebScreen extends Screen {
                 hex(g, x, y, 10, 0xFF2A3A52);
                 hex(g, x, y, 9, INK);
                 centred(g, "+", x, y - 4, DIM, 1f);
-                buttons.add(new Btn(x - 10, y - 10, 20, 20, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0))));
+                buttons.add(new Btn(x - 10, y - 10, 20, 20, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0, true))));
                 continue;
             }
             CompoundTag v = avatars.getCompound(n);
@@ -250,7 +252,7 @@ public final class MindWebScreen extends Screen {
             }
             if (n + 1 == sel) hex(g, x, y, 16, 0x9078DEFF);
             int size = places > 9 ? 20 : 28;                          // twelve places need smaller crystals
-            icon(g, "race_" + v.getString("family").toLowerCase(Locale.ROOT), x - size / 2, y - size / 2, size);
+            icon(g, "race_" + icon(v.getString("family")), x - size / 2, y - size / 2, size);
             if (!st.equals("out") && !st.equals("focus")) g.fill(x - 10, y - 10, x + 11, y + 11, st.equals("stored") ? 0x70050A16 : 0x90500010);
             centred(g, v.getString("name"), x, y + 14, TEXT, 0.6f);
             if (places <= 9) centred(g, v.getString("line"), x, y + 20, st.equals("lost") || st.equals("dying") ? RED : DIM, 0.55f);
@@ -305,6 +307,88 @@ public final class MindWebScreen extends Screen {
         g.pose().popPose();
     }
 
+    /** Another mod's race has no picture of ours: the plain one. */
+    private static String icon(String family) { return family.contains(":") ? "human" : family.toLowerCase(Locale.ROOT); }
+
+    private static final ResourceLocation MAP = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "dynamic/avatar_map");
+    private CompoundTag mapped;
+
+    /** The server's ground colours as one small texture, made again only when a new answer came. */
+    private boolean mapTexture() {
+        int[] ground = state.getIntArray("map");
+        if (ground.length != 48 * 48) return false;
+        if (mapped == state) return true;
+        NativeImage image = new NativeImage(48, 48, false);
+        for (int k = 0; k < ground.length; k++) {
+            int c = ground[k] == 0 ? 0xFF0A1220 : ground[k];
+            image.setPixelRGBA(k % 48, k / 48, c & 0xFF00FF00 | (c & 0xFF) << 16 | c >> 16 & 0xFF);
+        }
+        minecraft.getTextureManager().register(MAP, new net.minecraft.client.renderer.texture.DynamicTexture(image));
+        mapped = state;
+        return true;
+    }
+
+    @Override
+    public void removed() {
+        if (mapped != null) minecraft.getTextureManager().release(MAP);
+        mapped = null;
+    }
+
+    private static String way(int dx, int dz) {
+        String[] names = {"south", "south-west", "west", "north-west", "north", "north-east", "east", "south-east"};
+        return names[Math.floorMod((int) Math.round(Math.toDegrees(Math.atan2(-dx, dz)) / 45), 8)];
+    }
+
+    private void quests(GuiGraphics g, ListTag avatars, int sel, int px, int y, int mx, int my) {
+        if (avatars.isEmpty()) { text(g, "No avatar yet.", px + 8, y, TEXT, 0.8f); return; }
+        for (int k = 0; k < Math.min(avatars.size(), 6); k++) {
+            int n = avatars.size() <= 6 ? k : Math.min(Math.max(0, sel - 3), avatars.size() - 6) + k, row = y + k * 30, number = n + 1;
+            CompoundTag v = avatars.getCompound(n);
+            box(g, px + 6, row, 132, 28, 4, number == sel ? 0x5078DEFF : 0x50000000, number == sel ? RIM : RIM2);
+            text(g, v.getString("name") + "  (" + v.getInt("questsDone") + " done)", px + 11, row + 3, TEXT, 0.6f);
+            boolean has = !v.getString("quest").isEmpty();
+            long wait = v.getLong("questWait");
+            text(g, has ? "\"" + v.getString("quest") + "\"" : wait > 0 ? "Content. A new wish in " + (wait / 60 + 1) + " min." : "Thinking of a wish...", px + 11, row + 11, has ? ACC : DIM, 0.55f);
+            if (!has) continue;
+            text(g, v.getString("questHint"), px + 11, row + 19, DIM, 0.5f);
+            button(g, px + 112, row + 2, 24, 9, "Skip", false, mx, my, () -> ask("quest", number, ""));
+        }
+        text(g, "Bring it there, walk there inside it, or let it follow", px + 8, y + 184, DIM, 0.5f);
+        text(g, "you through a portal. Reward: Karma and EP.", px + 8, y + 190, DIM, 0.5f);
+    }
+
+    private void map(GuiGraphics g, CompoundTag v, int px, int y) {
+        int size = 132, x = px + 6;
+        box(g, x - 1, y - 1, size + 2, size + 2, 2, 0x60000000, RIM);
+        if (mapTexture()) g.blit(MAP, x, y, size, size, 0, 0, 48, 48, 48, 48);
+        else centred(g, "Looking...", x + size / 2, y + size / 2, DIM, 0.7f);
+        int cx = x + size / 2, cy = y + size / 2;
+        boolean you = state.getBoolean("mapYou"), sameWorld = v != null && v.contains("dx");
+        hex(g, cx, cy, 4, 0xFF000000);
+        hex(g, cx, cy, 3, you ? RIM : v != null && v.getBoolean("danger") ? RED : ACC);
+        text(g, "N", cx - 2, y + 2, TEXT, 0.6f);
+        if (v == null) { text(g, "This is you. No avatar yet.", px + 8, y + size + 5, TEXT, 0.65f); return; }
+        if (!you && sameWorld) {                                            // you, where you are, or at the edge on your side
+            double tx = -v.getInt("dx") * size / 96.0, ty = -v.getInt("dz") * size / 96.0, far = Math.max(Math.abs(tx), Math.abs(ty)), room = size / 2.0 - 6;
+            if (far > room) { tx *= room / far; ty *= room / far; }
+            hex(g, cx + (int) tx, cy + (int) ty, 4, 0xFF000000);
+            hex(g, cx + (int) tx, cy + (int) ty, 3, RIM);
+            text(g, "you", cx + (int) tx - 5, cy + (int) ty + 5, TEXT, 0.5f);
+        }
+        int line = y + size + 5;
+        text(g, v.getString("name") + ": " + (v.getString("doing").isEmpty() ? v.getString("line") : v.getString("doing")) + (v.getString("sees").isEmpty() ? "" : " " + v.getString("sees")), px + 8, line, TEXT, 0.65f);
+        if (sameWorld) {
+            int dx = v.getInt("dx"), dz = v.getInt("dz"), blocks = (int) Math.hypot(dx, dz);
+            text(g, String.format(Locale.ROOT, "%,d blocks %s of you", blocks, way(dx, dz)), px + 8, line + 8, DIM, 0.6f);
+        } else text(g, you ? "The map shows you: it is not in a loaded place." : "In another world: " + nice(v.getString("where")), px + 8, line + 8, DIM, 0.6f);
+        if (v.contains("health")) {
+            g.fill(px + 8, line + 17, px + 138, line + 20, 0x90000000);
+            g.fill(px + 8, line + 17, px + 8 + (int) (130 * Math.max(0, Math.min(1, v.getFloat("health")))), line + 20, 0xFFD23C46);
+        }
+        text(g, "Order: " + nice(v.getString("order")) + (v.getBoolean("danger") ? "   monsters near" : ""), px + 8, line + 23, v.getBoolean("danger") ? RED : DIM, 0.6f);
+        if (!v.getString("quest").isEmpty()) text(g, "Wish: " + v.getString("quest"), px + 8, line + 31, ACC, 0.55f);
+    }
+
     private void panel(GuiGraphics g, ListTag avatars, int sel, int mx, int my) {
         int px = 228, py = 12, pw = W - 12 - px, ph = H - 24;
         box(g, px, py, pw, ph, 7, GLASS, RIM);
@@ -334,26 +418,8 @@ public final class MindWebScreen extends Screen {
             }
             return;
         }
-        if (tab == 5) {
-            int cx = px + pw / 2, cy = y + 50;                        // you in the middle, north up, 1 pixel = 1 block
-            box(g, cx - 62, cy - 48, 124, 96, 5, 0x60000000, RIM2);
-            hex(g, cx, cy, 3, RIM);
-            int line = y + 104;
-            for (int k = 0; k < avatars.size(); k++) {
-                CompoundTag a = avatars.getCompound(k);
-                if (!a.contains("dx")) continue;
-                boolean danger = a.getBoolean("danger");
-                int ax = cx + Math.max(-58, Math.min(58, a.getInt("dx"))), ay = cy + Math.max(-44, Math.min(44, a.getInt("dz")));
-                hex(g, ax, ay, 3, danger ? RED : ACC);
-                text(g, String.valueOf(k + 1), ax + 4, ay - 3, TEXT, 0.55f);
-                if (line < py + ph - 8) {
-                    String sees = a.getString("sees");
-                    text(g, (k + 1) + " " + a.getString("name") + (sees.isEmpty() ? (danger ? "  danger near" : "  quiet") : "  sees " + sees), px + 8, line, danger ? RED : DIM, 0.55f);
-                    line += 7;
-                }
-            }
-            return;
-        }
+        if (tab == 5) { map(g, v, px, y); return; }
+        if (tab == 6) { quests(g, avatars, sel, px, y, mx, my); return; }
         if (tab == 3) {
             int slots = state.getInt("cloudSlots");
             text(g, slots == 0 ? "The Cloud opens on the ladder." : "Cloud  " + state.getInt("cloudUsed") + " / " + slots + " slots used", px + 8, y, TEXT, 0.7f);
@@ -418,7 +484,7 @@ public final class MindWebScreen extends Screen {
             return;
         }
         if (v != null) {
-            String race = v.getString("race").isEmpty() ? nice(v.getString("family")) : nice(v.getString("race"));
+            String race = v.getString("race").isEmpty() ? v.getString("familyName") : nice(v.getString("race"));
             String[][] rows = {{"Race", race + ", stage " + v.getInt("stage")}, {"EP", v.contains("ep") ? String.format(Locale.ROOT, "%,d", v.getLong("ep")) : "-"},
                     {"Persona", nice(v.getString("persona"))}, {"Doing", v.contains("where") ? nice(v.getString("order")) + ", " + v.getString("where") : v.getString("line")}};
             for (int k = 0; k < rows.length; k++) {
@@ -455,7 +521,7 @@ public final class MindWebScreen extends Screen {
                     ask(st.equals("focus") ? "return" : "focus", sel, "");
                     if (st.equals("out")) onClose();
                 });
-                button(g, px + 75, by + 16, 65, 14, "Customize", false, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, sel)));
+                button(g, px + 75, by + 16, 65, 14, "Customize", false, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, sel, true)));
                 button(g, px + 8, by + 32, 65, 14, state.getBoolean("projecting") ? "End projection" : "Project", state.getBoolean("projecting"), mx, my, () -> ask("project", sel, ""));
                 button(g, px + 75, by + 32, 65, 14, "Evolve", false, mx, my, () -> { if (into.size() > 1) branches = true; else ask("evolve", sel, ""); });
             }
@@ -470,7 +536,7 @@ public final class MindWebScreen extends Screen {
         }
         if (!full && tab == 0) {
             int by = py + ph - 24;
-            button(g, px + 8, by, 132, 17, "Create a new avatar", true, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0)));
+            button(g, px + 8, by, 132, 17, "Create a new avatar", true, mx, my, () -> minecraft.setScreen(new AvatarCreatorScreen(state, 0, true)));
         }
     }
 

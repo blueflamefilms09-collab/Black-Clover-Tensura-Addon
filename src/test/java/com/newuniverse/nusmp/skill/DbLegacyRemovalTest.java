@@ -27,7 +27,7 @@ class DbLegacyRemovalTest {
     @Test void everyEntryPointReadsTheSwitch() throws Exception {
         String skills = read(S + "skill/DbSkills.java");
         assertTrue(skills.contains("requires(c -> c.hasPermission(2) && legacy())"), "the command node is hidden while removed");
-        assertTrue(skills.contains("static void evolve(ServerPlayer player, Skills skills) {") && skills.contains("if (!active()) return;"), "no evolution while removed");
+        assertTrue(skills.contains("static boolean evolve(ServerPlayer player, Skills skills) {") && skills.contains("if (!active()) return false;"), "no evolution while removed");
         assertTrue(skills.contains("public static void onLogin(PlayerEvent.PlayerLoggedInEvent e)") && skills.contains("legacy()) return;"), "login revokes only while removed");
         assertTrue(skills.contains("skills.forgetSkill(h.getId())"), "revoked through the normal forget path (clears the passives)");
         String skill = read(S + "skill/DbSkill.java");

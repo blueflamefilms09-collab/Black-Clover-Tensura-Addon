@@ -79,8 +79,8 @@ public final class DbSkills {
     }
 
     /** The evolution check of one player (the caller runs it every 5 seconds); at most one evolution per call. */
-    static void evolve(ServerPlayer player, Skills skills) {
-        if (!active()) return;
+    static boolean evolve(ServerPlayer player, Skills skills) {
+        if (!active()) return false;
         for (Spec s : DbRules.SPECS) {
             ManasSkill base = UNIQUE.get(s.id()).get(), ult = ULTIMATE.get(s.id()).get();
             Optional<ManasSkillInstance> owned = skills.getSkill(base.getRegistryName());
@@ -88,9 +88,9 @@ public final class DbSkills {
             double need = NUConfig.EVOLUTION_MIN_EP.get();
             IExistence ex = TensuraStorages.getExistenceFrom(player);
             if (need > 0 && (ex == null || ex.getEP() < need)) continue;
-            SkillEvolution.evolve(player, skills, owned.get(), ult);
-            return;
+            if (SkillEvolution.evolve(player, skills, owned.get(), ult)) return true;
         }
+        return false;
     }
 
     public static LiteralArgumentBuilder<CommandSourceStack> node() {

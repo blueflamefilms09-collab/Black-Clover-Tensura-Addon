@@ -32,7 +32,52 @@ final class AvatarPathEvents {
     static void onTrack(net.neoforged.neoforge.event.entity.player.PlayerEvent.StartTracking e) {
         Ref r = ref(e.getTarget());
         if (r != null && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p)
-            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look((CloneEntity) e.getTarget(), r.avatar));
+            net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look(e.getTarget().getId(), r.avatar));
+        if (e.getTarget() instanceof net.minecraft.server.level.ServerPlayer other && e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) {
+            AvatarRoster.Individual i = AvatarPossession.inside(other);
+            if (i != null) net.neoforged.neoforge.network.PacketDistributor.sendToPlayer(p, AvatarPathService.look(other.getId(), i));
+        }
+    }
+
+    /** Its maker hands it something to eat or drink: it consumes it there and then. Sneak to do anything else with it in hand. */
+    static void onFeed(net.neoforged.neoforge.event.entity.player.PlayerInteractEvent.EntityInteract e) {
+        Ref r = ref(e.getTarget());
+        if (r == null || !r.current() || !r.owner.equals(e.getEntity().getUUID()) || e.getEntity().isSecondaryUseActive() || !AvatarKit.edible(e.getItemStack())) return;
+        net.minecraft.world.item.ItemStack held = e.getItemStack();
+        AvatarKit.eat((CloneEntity) e.getTarget(), r.avatar, e.getEntity().hasInfiniteMaterials() ? held.copy() : held);
+        e.setCancellationResult(net.minecraft.world.InteractionResult.SUCCESS);
+        e.setCanceled(true);
+    }
+
+    /** Bodies on Follow come along when their maker goes to another dimension: they were at your heels, so they step through too. */
+    static void onPortal(net.neoforged.neoforge.event.entity.player.PlayerEvent.PlayerChangedDimensionEvent e) {
+        if (!(e.getEntity() instanceof net.minecraft.server.level.ServerPlayer p) || !AvatarPathConfig.enabled() || !AvatarPathConfig.followPortals() || AvatarPossession.moving || AvatarPossession.possessing(p)
+                || !AvatarRoster.get(p.server).knows(p.getUUID())) return;
+        com.newuniverse.nusmp.book.SpellRuntime.later(p.serverLevel(), 5, () -> follow(p, e.getFrom()));
+    }
+
+    private static void follow(net.minecraft.server.level.ServerPlayer p, net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> from) {
+        var held = AvatarPathService.held(p);
+        if (held.isEmpty() || p.hasDisconnected() || !p.isAlive()) return;
+        int n = 0;
+        for (AvatarRoster.Individual i : AvatarRoster.list(AvatarPathService.owner(p))) {
+            CloneEntity c = i.out && i.order == AvatarRecords.Order.FOLLOW ? AvatarPathService.body(p.server, p.getUUID(), i) : null;
+            if (c == null || c.isStatic() || c.level().dimension() != from || c.level() == p.level()) continue;
+            net.minecraft.world.phys.Vec3 at = AvatarPathService.spot(p, n++);
+            AvatarPathService.snapshot(c, i);
+            i.out = false;
+            i.generation++;
+            c.discard();
+            AvatarPathService.deploy(p, held.get(), i, at == null ? p.position() : at);
+        }
+    }
+
+    /** What an avatar eats or drinks counts for its evolution. */
+    static void onEat(net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent.Finish e) {
+        Ref r = ref(e.getEntity());
+        if (r == null || !r.current()) return;
+        r.avatar.deeds.merge(AvatarGrowth.eaten(e.getItem().getItem()), 1, Integer::sum);
+        AvatarRoster.get(r.server).setDirty();
     }
 
     /** A body that is not the record's current one (dismissed or replaced while unloaded) never comes back. */
@@ -86,6 +131,7 @@ final class AvatarPathEvents {
 
     /** A stop may not fire leave events: save every loaded body into its record first. */
     static void onStopping(ServerStoppingEvent e) {
+        AvatarLanding.stop();
         for (ServerLevel level : e.getServer().getAllLevels())
             for (Entity entity : level.getAllEntities()) {
                 Ref r = ref(entity);

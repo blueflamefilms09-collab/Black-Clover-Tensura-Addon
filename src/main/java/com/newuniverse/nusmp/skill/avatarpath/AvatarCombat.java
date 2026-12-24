@@ -37,7 +37,7 @@ public final class AvatarCombat {
         return AvatarPathService.isAvatar(e) ? (CloneEntity) e : null;
     }
 
-    private static UUID owner(CloneEntity c) {
+    static UUID owner(CloneEntity c) {
         return c.getPersistentData().getCompound(AvatarPathService.TAG).getUUID("owner");
     }
 
