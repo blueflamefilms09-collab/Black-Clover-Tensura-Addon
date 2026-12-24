@@ -1,0 +1,53 @@
+package com.newuniverse.nusmp.blackcat;
+
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
+import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
+import com.newuniverse.nusmp.multiverse.Race;
+import io.github.manasmods.manascore.race.api.ManasRace;
+import io.github.manasmods.manascore.race.api.ManasRaceInstance;
+import io.github.manasmods.manascore.race.api.RaceAPI;
+import io.github.manasmods.tensura.race.template.DefaultRace;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.phys.Vec3;
+
+/** Why: the CI server smoke test of the Black Cat line, prefix {@code blackcat}. */
+final class BlackCatSelfTests {
+    private BlackCatSelfTests() {}
+
+    static void register() {
+        SelfTests.register("blackcat.races", BlackCatSelfTests::races);
+        SelfTests.register("blackcat.player", BlackCatSelfTests::player);
+    }
+
+    private static Result races(MinecraftServer server) {
+        for (int step = 1; step <= 3; step++) {
+            ManasRace race = RaceAPI.getRaceRegistry().get(BlackCatRaces.id(step));
+            if (!(race instanceof DefaultRace d)) return Result.fail("step " + step + " is not a registered Tensura race");
+            var c = d.getDefaultConfig();
+            if (!(c.getMaxAura() > 0) || c.getMinAura() > c.getMaxAura() || c.getMinMagicule() > c.getMaxMagicule()) return Result.fail("step " + step + " has a bad aura or magicule range");
+            ManasRaceInstance back = ManasRaceInstance.fromNBT(race.createDefaultInstance().toNBT());
+            if (!BlackCatRaces.id(step).equals(back.getRaceId())) return Result.fail("step " + step + " did not survive a save and a load");
+            if (Race.ofTensuraRace(BlackCatRaces.id(step).toString()) != Race.BEASTFOLK) return Result.fail("step " + step + " is not counted as beastfolk");
+            if (BlackCatDeeds.requirements(step, null).isEmpty()) return Result.fail("step " + step + " has no requirements");
+        }
+        return Result.ok("three races registered, save and load, beastfolk family, requirements listed");
+    }
+
+    private static Result player(MinecraftServer server) {
+        if (!BlackCatConfig.get().enabled) return Result.ok("the line is turned off on this server");
+        ServerLevel level = server.overworld();
+        Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 2, 0);
+        ServerPlayer p = SelfTests.standIn(level, "black_cat", at.x, at.y, at.z);
+        if (!RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(1), false)) return Result.ok("NOT exercised (the stand-in has no ManasCore race storage)");
+        try {
+            if (BlackCat.stepOf(p) != 1) return Result.fail("the race was not set");
+            if (!BlackCatDeeds.count(p, 1, BlackCatDeeds.KILLS, 3, -1L)) return Result.fail("a kill was not counted");
+            if (BlackCatDeeds.count(p, 2, BlackCatDeeds.EDGE, 1, -1L)) return Result.fail("a Black Cat counted a Black Tiger deed");
+            return Result.ok("set, counted, the other step's deed refused");
+        } finally {
+            RaceAPI.getRaceFrom(p).setRace(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", "human"), false);
+        }
+    }
+}

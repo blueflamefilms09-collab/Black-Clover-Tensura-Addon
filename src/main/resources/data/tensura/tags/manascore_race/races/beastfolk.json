@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "anime_multiverse:black_cat_beastkin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:black_tiger_beastkin",
+      "required": false
+    },
+    {
+      "id": "anime_multiverse:black_celestial_tiger_beastkin",
+      "required": false
+    }
+  ]
+}

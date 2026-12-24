@@ -1,1 +1,25 @@
-[02Dec2026 21:25:36.981] [nusmp-dbvoice-recogniser/WARN] [com.newuniverse.nusmp.dragonballs.voice.BoundedEngine/]: [dbvoice] the recogniser failed on one utterance: java.lang.IllegalStateException: boom
+[24Dec2026 06:27:30.365] [nusmp-dbvoice-recogniser/WARN] [com.newuniverse.nusmp.dragonballs.voice.BoundedEngine/]: [dbvoice] the recogniser failed on one utterance: java.lang.IllegalStateException: boom
+[24Dec2026 06:27:39.476] [Test worker/WARN] [com.newuniverse.nusmp.labyrinth.mega.EmptyChunks/]: [anime_multiverse] r.2.0.mca was left as it is: java.util.zip.ZipException: incorrect header check
+[24Dec2026 06:27:39.479] [Test worker/WARN] [com.newuniverse.nusmp.labyrinth.mega.EmptyChunks/]: [anime_multiverse] r.2.0.mca was left as it is: java.util.zip.ZipException: incorrect header check
+[24Dec2026 06:32:10.406] [Test worker/DEBUG] [io.netty.util.internal.logging.InternalLoggerFactory/]: Using SLF4J as the default logging framework
+[24Dec2026 06:32:10.409] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.level: simple
+[24Dec2026 06:32:10.409] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetector/]: -Dio.netty.leakDetection.targetRecords: 4
+[24Dec2026 06:32:10.426] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: -Dio.netty.noUnsafe: false
+[24Dec2026 06:32:10.426] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: Java version: 21
+[24Dec2026 06:32:10.428] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.theUnsafe: available
+[24Dec2026 06:32:10.428] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.copyMemory: available
+[24Dec2026 06:32:10.429] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: sun.misc.Unsafe.storeFence: available
+[24Dec2026 06:32:10.429] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.Buffer.address: available
+[24Dec2026 06:32:10.430] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.Bits.unaligned: available, true
+[24Dec2026 06:32:10.432] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent0/]: java.nio.DirectByteBuffer.<init>(long, {int,long}): unavailable
+[24Dec2026 06:32:10.432] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: sun.misc.Unsafe: available
+[24Dec2026 06:32:10.434] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: maxDirectMemory: 536870912 bytes (maybe)
+[24Dec2026 06:32:10.434] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.tmpdir: /tmp (java.io.tmpdir)
+[24Dec2026 06:32:10.434] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.bitMode: 64 (sun.arch.data.model)
+[24Dec2026 06:32:10.435] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.maxDirectMemory: -1 bytes
+[24Dec2026 06:32:10.435] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.uninitializedArrayAllocationThreshold: -1
+[24Dec2026 06:32:10.436] [Test worker/DEBUG] [io.netty.util.internal.CleanerJava9/]: java.nio.ByteBuffer.cleaner(): available
+[24Dec2026 06:32:10.436] [Test worker/DEBUG] [io.netty.util.internal.PlatformDependent/]: -Dio.netty.noPreferDirect: false
+[24Dec2026 06:32:10.443] [Test worker/DEBUG] [io.netty.buffer.AbstractByteBuf/]: -Dio.netty.buffer.checkAccessible: true
+[24Dec2026 06:32:10.443] [Test worker/DEBUG] [io.netty.buffer.AbstractByteBuf/]: -Dio.netty.buffer.checkBounds: true
+[24Dec2026 06:32:10.444] [Test worker/DEBUG] [io.netty.util.ResourceLeakDetectorFactory/]: Loaded default ResourceLeakDetector: io.netty.util.ResourceLeakDetector@469011df
