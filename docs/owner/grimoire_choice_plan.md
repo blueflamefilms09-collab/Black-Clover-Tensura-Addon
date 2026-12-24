@@ -75,3 +75,9 @@ One roll when Fate is taken: 70 % small (one-time +10 % mastery gain for 1 hour)
 
 ### Not yet known
 "Make certain aspects of the Black Clover system function for my mod entirely": which aspects? (to be asked)
+
+## Owner's answers, third message (2026-12-24)
+- **Fate reward: yes** (the proposal above: 70 % small, 25 % medium, 5 % big permanent +5 % EP gain once per player). Numbers can still be retuned by server setting.
+- Social class should have an impact **across the whole mod**, not only the grimoire (EP, mastery, health, mana, prices, and the other systems).
+- Chosen path: owner is unsure whether to pick both magic and class. **My recommendation: pick the magic, roll the class** (if you could pick the class too, everyone would pick the best one and class would mean nothing; a rolled class is also what makes Fate and the full trial feel different). Waiting for the owner's word.
+- Asked: what other Black Clover systems could work across the mod (Beast Wills, Djinn, ...): ideas in the reply to the owner, to be picked.
