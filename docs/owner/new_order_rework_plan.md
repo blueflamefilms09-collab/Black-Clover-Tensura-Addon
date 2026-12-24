@@ -53,3 +53,8 @@ Loved the wheel. Asked:
 15. **Bind** (and anything that looks like it) needs a looks pass: the owner is sending a **screenshot**; waiting for it.
 ### How to keep 14 honest
 "Every combination" is only finite if the combinations are written down. Proposal: one table (rule x variant x shape), a fixed list of allowed combinations (target: at most about 60), each with a looks check and a self-test line, shown on the new screen. Anything not in the table is not allowed, so nothing untested can be made.
+
+## Bind screenshot (owner, 2026-12-24)
+Screenshot: Training Dummy, line "From now on: you shall not move.", the seal bar at the lower left shows **Body** and **Bind 6 s**. So **the rule DID set** (the holding works; Body and Bind were standing). The look of Bind: a flat gold ring lying on the ground round the target's feet with thin posts and four gold balls, and a gold halo above the head.
+Owner: "anything that looks like this needs fine tuning".
+Reading and proposal (needs owner yes, preview first, rule 26): the flat ring on the ground reads as a painted disc (the owner's look rules say nothing painted on the ground). Replace with **3D written chains/bands wrapping the body** at three heights (ankles, waist, neck) that tighten and glow while the target is held, small gold links, the halo kept smaller; no flat disc. The same pass applies to any rule whose look is a flat ring on the ground (check Hazard, Slick, Footing, Vacuum, Gravity and others) so they stand up in 3D.
