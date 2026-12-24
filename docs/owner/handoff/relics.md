@@ -36,3 +36,4 @@
 - Katana server smoke test passed (88891d0c).
 - Merge ideas sent to the owner (nothing merged until they name it): 1) direwolf_fang_spear + lizardman_scouts_spear (identical stats); 2) cairnbreaker_maul + golem_maul (two plain stone mauls; check roster/recipe drops); 3) emberwake_staff + cantors_cinderstaff (two fire staves, weaker case: different users). Saves well under 1 MB.
 - 2026-12-24: owner: "merge spears and mauls". REPLACED: lizardman_scouts_spear -> direwolf_fang_spear, cairnbreaker_maul -> golem_maul (the old two stay registered for saves; not rolled, paid out or listed). Not merged: the two fire staves. Changelog: "Two duplicate weapons were merged into their twins."
+- 2026-12-24: hammers preview (batch 2, not in the mod): docs/owner/art/relics_hammers. Waiting for the owner.
