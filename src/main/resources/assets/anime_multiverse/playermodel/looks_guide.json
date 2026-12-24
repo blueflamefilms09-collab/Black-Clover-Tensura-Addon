@@ -1,6 +1,6 @@
 {
  "version": 1,
- "note": "The approved looks of npc_skin_guide (owner, 2026-12-16, rule 25): Asta, Noelle and Charlotte painted with the guide's kit. Ids gd_<old look id>; used instead of the bc_ looks while the client option bossLooks.guideNpcLooks is on (GuideLooks, PlayerAssets.bcId). Source: npc_skin_guide/examples/make_examples.py.",
+ "note": "The approved looks of npc_skin_guide (owner, 2026-12-16, rule 25): Asta, Noelle and Charlotte painted with the guide's kit. Ids gd_<old look id>; used instead of the bc_ looks while the client option bossLooks.guideNpcLooks is on (GuideLooks, PlayerAssets.bcId). Source: npc_skin_guide/examples/make_examples.py. 7.30.0: Lucius (first form) and Sinbad (without a Djinn), source tools/npc_redo/make_lucius_sinbad.py + to_game.py.",
  "looks": {
   "gd_asta": {
    "skin": "gd_asta",
@@ -34,6 +34,31 @@
     {
      "model": "pmx_gd_charlotte_armour",
      "texture": "pmx_gd_charlotte_armour",
+     "glow": false
+    }
+   ]
+  },
+  "gd_lucius_zogratis": {
+   "skin": "gd_lucius_zogratis",
+   "slim": false,
+   "scale": 1.12,
+   "extras": [
+    {
+     "model": "pmx_gd_lucius",
+     "texture": "pmx_gd_lucius",
+     "glow": true
+    }
+   ],
+   "glow": true
+  },
+  "gd_gs_sinbad_base": {
+   "skin": "gd_gs_sinbad_base",
+   "slim": false,
+   "scale": 1.04,
+   "extras": [
+    {
+     "model": "pmx_gd_sinbad",
+     "texture": "pmx_gd_sinbad",
      "glow": false
     }
    ]

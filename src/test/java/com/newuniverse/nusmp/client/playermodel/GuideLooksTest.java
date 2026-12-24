@@ -10,13 +10,13 @@ import java.nio.file.Files;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/** 6.44.0: the three approved guide looks exist, their geo ids match their files and their pictures match the geo's texture size. */
+/** 6.44.0: the approved guide looks exist, their geo ids match their files and their pictures match the geo's texture size. */
 class GuideLooksTest {
     private static final String A = "src/main/resources/assets/anime_multiverse/";
 
     @Test
     void everyGuideLookIsComplete() throws Exception {
-        assertEquals(3, GuideLooks.oldIds().size());
+        assertEquals(5, GuideLooks.oldIds().size());
         JsonObject root = JsonParser.parseString(Files.readString(new File(A + "playermodel/looks_guide.json").toPath())).getAsJsonObject().getAsJsonObject("looks");
         for (String old : GuideLooks.oldIds()) {
             String id = GuideLooks.of(old);

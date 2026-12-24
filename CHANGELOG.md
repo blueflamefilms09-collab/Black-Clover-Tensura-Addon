@@ -1,5 +1,17 @@
 # Changelog
 
+## 7.30.0: New Lucius and Sinbad, New Order's flag swords, Goku's hair fixed
+
+- **NEW:** Lucius Zogratis (first form) and Sinbad (while he wears no Djinn) rebuilt in the style of Miren: painted skin plus 3D hair, turban, fur collar, cloak, robes, jewellery and grimoire (`gd_lucius_zogratis`, `gd_gs_sinbad_base`). Lucius's clones follow him. He still glows white-blue while Julius holds the body.
+- **NEW (MHA lane, to `2a5ec902c`):** New Order's Weapon rule raises 3D flag swords that circle the owner and fight: 1, 2 from 75 %, 3 when mastered, 5 with Themis; about one blow per sword per second within 4 blocks for 20 / 25 / 30 % of the named weapon's damage; they stand 45 / 60 / 90 s.
+- **FIXED:** Goku's hair in all his new forms was drawn about half as wide in the game as in the approved pictures, and the Super Saiyan 3 mane went through his chest. The guide's preview turns parts the other way round than the game (the Asta bug of 6.48.2); the 15 `pmx_goku_*` models now carry the game's signs. A test guards it.
+- **REPLACED:** the look of those two bosses, and (with `flagSwords=true`) the Weapon rule's second hit and light-blade look.
+- **KEPT:** both old looks: client `bossLooks.guideNpcLooks=false` (also brings back the earlier Asta, Noelle and Charlotte); the old second hit: server `newOrder.flagSwords=false`. Lucius's second form and Sinbad's seven Djinn bodies are unchanged.
+- **SETTINGS:** server `newOrder.flagSwords`; client `newOrder.swordSize` (0.3 to 1.5).
+- **COST:** looks: 82 boxes for Lucius and 54 for Sinbad, fewer pixels than before, nothing on the server. Swords, worst case per owner: 5 small target searches, 5 blows and 5 effect packets a second, no entities; at most 375 faces standing and 237 per strike.
+- **ADMIN / TESTS:** the bosses' own spawn commands, `/skilltest`, self-test `neworder.swords`, `GuideLooksTest`, `GuideGeoRotationTest`.
+- **NOT DONE / caveats:** not seen in a game. The models were made with the skin kit's scripts, not in Blockbench. Five flag swords on one foe reach 150 % of the weapon's damage a second (`OrderRules.swordShare`).
+
 ## 7.29.0: Avatars that live on their own, and evolving at the Soul Forge (Avatars lane, to `332edc64`)
 
 - **FIXED:** possessing an avatar left it standing beside you; now you take its place, look like it and carry its bag. Avatars no longer hold a target for ever. "Consume 5 X" now counts what the avatar itself eats or drinks. Dungeon bosses drop Genesis Cores again. The core no longer hides the view in first person. Ears, horns and hoods follow a crouching avatar.
