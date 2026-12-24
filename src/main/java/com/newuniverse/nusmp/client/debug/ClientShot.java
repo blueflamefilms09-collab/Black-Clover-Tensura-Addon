@@ -357,7 +357,11 @@ public final class ClientShot {
             case 407 -> { smash(mc, p, 12); stage = 408; wait = 5; }
             case 408 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 409; wait = 80; }
             case 409 -> { smash(mc, p, 0); stage = 410; wait = 5; }
-            case 410 -> { shot(mc, "ofa_5_first_person"); stage = 99; wait = 10; }
+            case 410 -> { shot(mc, "ofa_5_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 411; wait = 90; }
+            case 411 -> { whip(mc, p, false); stage = 412; wait = 6; }
+            case 412 -> { shot(mc, "ofa_6_whip_pull"); stage = 413; wait = 260; }
+            case 413 -> { whip(mc, p, true); stage = 414; wait = 10; }
+            case 414 -> { shot(mc, "ofa_7_whip_hold"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -887,6 +891,32 @@ public final class ClientShot {
             skill.onRelease(i, sp, held, 0, 0);
             i.markDirty();
             say("ofa: smash held " + held);
+        });
+    }
+
+    /** Blackwhip on a foe 8 blocks ahead: a tap (pull), or sneak and press (hold). */
+    private static void whip(Minecraft mc, net.minecraft.world.entity.player.Player p, boolean hold) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var cmd = sp.createCommandSourceStack().withPermission(2);
+            sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[type=zombie]");
+            sp.setXRot(5);
+            sp.server.getCommands().performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^8 {NoAI:1b,PersistenceRequired:1b}");
+        });
+        p.setXRot(5);
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 1);
+            sp.setShiftKeyDown(hold);
+            skill.onPressed(i, sp, 0, 1);
+            if (!hold) skill.onRelease(i, sp, 0, 0, 1);
+            sp.setShiftKeyDown(false);
+            i.markDirty();
+            say("ofa: whip " + (hold ? "hold" : "pull"));
         });
     }
 

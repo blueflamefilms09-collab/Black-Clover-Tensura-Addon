@@ -1568,5 +1568,9 @@
   "advancement.anime_multiverse.mha.ofa_head.title": "Head First",
   "advancement.anime_multiverse.mha.ofa_head.desc": "\"No arms? Use your head.\" Beat a foe with the headbutt.",
   "advancement.anime_multiverse.mha.ofa_wall.title": "Through the Wall",
-  "advancement.anime_multiverse.mha.ofa_wall.desc": "\"SMASH!\" Punch a foe into a wall."
+  "advancement.anime_multiverse.mha.ofa_wall.desc": "\"SMASH!\" Punch a foe into a wall.",
+  "advancement.anime_multiverse.mha.ofa_whip.title": "Loose Threads",
+  "advancement.anime_multiverse.mha.ofa_whip.desc": "\"It just burst out of me!\" Use Blackwhip.",
+  "advancement.anime_multiverse.mha.ofa_save.title": "Got You",
+  "advancement.anime_multiverse.mha.ofa_save.desc": "\"I have got you. You are safe now.\" Catch a falling friend with Blackwhip."
 }

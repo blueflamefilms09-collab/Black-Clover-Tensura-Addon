@@ -6,8 +6,8 @@ public final class OfaRules {
 
     public enum Move { PUNCH, KICK, UPPERCUT, HEADBUTT }
 
-    public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20;
-    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5;
+    public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20, WHIP_MOST = 3;
+    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7;
 
     /** The highest power that costs no health, by mastery 0..1. */
     public static int safe(double mastery) {
@@ -28,6 +28,10 @@ public final class OfaRules {
 
     /** Health paid for a Smash over the safe power: 0.2% of max health a point. */
     public static float healthCost(int power, int safe, float maxHealth) { return Math.max(0, power - safe) * 0.002f * maxHealth; }
+
+    /** How many parts the toggle of modes offers: Smash, then Blackwhip from 10% mastery. */
+    public static int parts(double mastery) { return mastery * 100 + 1e-6 >= 10 ? 2 : 1; }
+    public static int whips(boolean mastered) { return mastered ? WHIP_MOST : 1; }
 
     public static Move move(int step) { return Move.values()[Math.floorMod(step, Move.values().length)]; }
     /** Kick and headbutt use no arm: they still work with a Sore Arm and give none. */

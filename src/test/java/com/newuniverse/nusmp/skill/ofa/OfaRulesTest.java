@@ -27,4 +27,12 @@ class OfaRulesTest {
         assertEquals(0f, OfaRules.healthCost(20, 45, 20));
         assertEquals(OfaRules.Move.PUNCH, OfaRules.move(4));
     }
+
+    @Test
+    void blackwhipOpensAtTenAndGrows() {
+        assertEquals(1, OfaRules.parts(0.09));
+        assertEquals(2, OfaRules.parts(0.10));
+        assertEquals(1, OfaRules.whips(false));
+        assertEquals(3, OfaRules.whips(true));
+    }
 }

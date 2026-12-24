@@ -14,7 +14,7 @@ import java.util.Set;
 
 /** One For All: green lightning over the body and red lines on the limbs (Full Cowl), solid blocky rings of pushed air (the Smash). Nothing on the ground, nothing flat. At most 400 quads an effect. */
 public final class OfaLayer extends AbstractVfxLayer {
-    private static final int CAP = OrderMesh.MAX_QUADS * 4, AIR = 0xFFF4F8FF, SHADE = 0xFFC8E6D8, RED = 0xFFFF3A2E, GREEN = 0xFF5CF08A, STONE = 0xFF6E7688, STONE_LIT = 0xFF9AA2B4, CORE = 0xFFD8FFE6;
+    private static final int CAP = OrderMesh.MAX_QUADS * 4, AIR = 0xFFF4F8FF, SHADE = 0xFFC8E6D8, RED = 0xFFFF3A2E, GREEN = 0xFF5CF08A, STONE = 0xFF6E7688, STONE_LIT = 0xFF9AA2B4, CORE = 0xFFD8FFE6, BLACK = 0xFF14161E, TEAL = 0xFF4FE0C8;
 
     private final OrderMesh mesh = new OrderMesh();
 
@@ -29,7 +29,7 @@ public final class OfaLayer extends AbstractVfxLayer {
         Vector3f at = ctx.rel(inst.from(ctx));
         if (at.lengthSquared() > 48 * 48) return;
         int phase = (int) inst.seed;
-        mesh.begin(phase == OfaRules.FX_COWL ? 1f : 1f - k * k);
+        mesh.begin(phase == OfaRules.FX_COWL || phase >= OfaRules.FX_WHIP ? 1f : 1f - k * k);
         switch (phase) {
             case OfaRules.FX_COWL -> {
                 var mc = net.minecraft.client.Minecraft.getInstance();
@@ -55,6 +55,18 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
             }
             case OfaRules.FX_SPIN -> ring(new Vector3f(at).add(0, 0.9f, 0), new Vector3f(0, 1, 0), inst.power * (0.3f + 0.7f * k), 0.12f, 24, age * 0.6f);
+            case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
+                int id = (int) inst.payload.power();
+                var foe = id > 0 ? ctx.level.getEntity(id) : null;
+                if (id > 0 && foe == null) return;
+                Vector3f end = ctx.rel(foe != null ? foe.getPosition(ctx.partialTick).add(0, foe.getBbHeight() * 0.55, 0) : inst.payload.to());
+                Vector3f start = new Vector3f(at).add(0, 1.15f, 0);
+                if (end.distanceSquared(start) > 40 * 40) return;
+                int n = phase == OfaRules.FX_WHIP3 ? 3 : 1;
+                float out = Mth.clamp(age / 3f, 0f, 1f);                       // it shoots out in three ticks
+                for (int w = 0; w < n; w++) rope(start, new Vector3f(start).lerp(end, out), age * 0.5f + w * 2.1f, n == 1 ? 10 : 8);
+                if (foe != null && out >= 1f) for (int c = 0; c < 2; c++) coil(new Vector3f(end).add(0, c * 0.34f - 0.3f, 0), foe.getBbWidth() * 0.75f);
+            }
             case OfaRules.FX_BREAK -> {                                       // stone chunks burst out of the wall the foe is thrown at
                 var random = new java.util.Random(inst.payload.followEntity() + (long) (at.x * 31));
                 for (int n = 0; n < 20; n++) {
@@ -70,6 +82,29 @@ public final class OfaLayer extends AbstractVfxLayer {
             }
         }
         mesh.draw(buf);
+    }
+
+    /** A thick black rib with a bright teal edge, bending like rope; straight at both ends. */
+    private void rope(Vector3f from, Vector3f to, float phase, int parts) {
+        Vector3f dir = new Vector3f(to).sub(from);
+        if (dir.lengthSquared() < 0.01f) return;
+        Vector3f side = (Math.abs(dir.y) > dir.length() * 0.95f ? new Vector3f(1, 0, 0) : new Vector3f(0, 1, 0)).cross(dir).normalize(), up = new Vector3f(dir).cross(side).normalize();
+        Vector3f last = new Vector3f(from);
+        for (int i = 1; i <= parts; i++) {
+            float t = i / (float) parts, bend = Mth.sin(t * Mth.PI) * 0.45f;
+            Vector3f next = new Vector3f(from).lerp(to, t).add(new Vector3f(side).mul(Mth.sin(t * 7f + phase) * bend)).add(new Vector3f(up).mul(Mth.cos(t * 7f + phase) * bend));
+            mesh.bar(last, next, 0.055f, BLACK);
+            mesh.bar(new Vector3f(last).add(0, 0.07f, 0), new Vector3f(next).add(0, 0.07f, 0), 0.018f, TEAL);
+            last = next;
+        }
+    }
+
+    private void coil(Vector3f c, float r) {
+        for (int i = 0; i < 8; i++) {
+            float a = Mth.TWO_PI * i / 8, b = Mth.TWO_PI * (i + 1) / 8;
+            Vector3f from = new Vector3f(Mth.cos(a) * r, 0, Mth.sin(a) * r).add(c), to = new Vector3f(Mth.cos(b) * r, 0.04f, Mth.sin(b) * r).add(c);
+            mesh.bar(from, to, 0.05f, i % 2 == 0 ? BLACK : TEAL);
+        }
     }
 
     private void ring(Vector3f c, Vector3f axis, float r, float half, int n, float turn) {

@@ -42,10 +42,13 @@ public final class OfaBoot {
         EFFECTS.register(modBus);
         modBus.addListener(OfaNet::registerPayloads);
         NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
-            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
+            if (!(e.getEntity() instanceof ServerPlayer p)) return;
+            com.newuniverse.nusmp.skill.OfaWhip.tick(p);
+            if (p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
         });
         NeoForge.EVENT_BUS.addListener((LivingFallEvent e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
+            if (p.getPersistentData().getLong(com.newuniverse.nusmp.skill.OfaWhip.GRACE) > p.level().getGameTime()) { e.setCanceled(true); return; }
             var i = OneForAllSkill.of(p);
             if (i != null && i.isToggled() && OneForAllSkill.power(i) >= OfaRules.FALL_FREE_FROM && com.newuniverse.nusmp.NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) e.setCanceled(true);
         });

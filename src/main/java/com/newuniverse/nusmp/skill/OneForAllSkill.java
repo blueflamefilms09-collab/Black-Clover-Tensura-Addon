@@ -27,12 +27,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. The six quirks, the evolved form, the screen and passing it on are not built yet.
+ * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}; the other five quirks, the evolved form, the screen and passing it on are not built yet.
  * All decided on the server; a press is at most one search and {@value #MOST} hits.
  */
 public class OneForAllSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("one_for_all", "One For All",
-            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
+            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
 
     private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken";
     private static final ResourceLocation COWL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_cowl");
@@ -58,11 +58,23 @@ public class OneForAllSkill extends NUSkill {
 
     private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
 
+    // ------------------------------------------------------------------ the parts
+    public static final int SMASH = 0, WHIP = 1;
+
+    @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(masteryFrac(instance)); }
+    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
+
+    private static boolean whipMode(ManasSkillInstance inst, int mode) { return mode == WHIP && OfaRules.parts(masteryFrac(inst)) > WHIP; }
+
     // ------------------------------------------------------------------ Smash
     @Override
     public void onPressed(ManasSkillInstance inst, LivingEntity e, int key, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return;
         inst.getOrCreateTag().putBoolean(SPOKEN, false);
+        if (whipMode(inst, mode)) {
+            if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaWhip.hold(inst, p); }
+            return;
+        }
         if (p.isShiftKeyDown()) {                                             // Shoot Style: spin round, a leg, so a Sore Arm does not matter
             inst.getOrCreateTag().putBoolean(SPOKEN, true);
             int used = ready(inst, p);
@@ -79,6 +91,7 @@ public class OneForAllSkill extends NUSkill {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return false;
         if (heldTicks < OfaRules.AIR_FORCE_HOLD || inst.getOrCreateTag().getBoolean(SPOKEN)) return true;
         inst.getOrCreateTag().putBoolean(SPOKEN, true);
+        if (whipMode(inst, mode)) { OfaWhip.strike(inst, p); return true; }
         if (sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); return true; }
         int used = ready(inst, p);
         if (used == 0) return true;
@@ -100,6 +113,7 @@ public class OneForAllSkill extends NUSkill {
     @Override
     public void onRelease(ManasSkillInstance inst, LivingEntity e, int heldTicks, int keyNumber, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p) || inst.getOrCreateTag().getBoolean(SPOKEN) || heldTicks >= OfaRules.AIR_FORCE_HOLD) return;
+        if (whipMode(inst, mode)) { OfaWhip.tap(inst, p); return; }
         CompoundTag tag = inst.getOrCreateTag();
         boolean falling = !p.onGround() && !p.isInWater() && p.fallDistance > 0.5f;
         long now = p.level().getGameTime();
