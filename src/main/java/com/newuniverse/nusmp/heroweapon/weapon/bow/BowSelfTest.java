@@ -99,12 +99,13 @@ final class BowSelfTest {
             if (dummy == null) return fail(List.of("could not create the dummy"));
             dummy.moveTo(fp.getX(), ground, fp.getZ() + 8.0, 180f, 0f);
             dummy.setNoAi(true);
-            level.addFreshEntity(dummy);
+            boolean joined = level.addFreshEntity(dummy);
 
             // the targeting rules find the husk in the line of a shot
             Vec3 eye = fp.getEyePosition();
             List<LivingEntity> line = Foes.along(c, eye, eye.add(fp.getViewVector(1f).scale(20.0)), 0.45, 16);   // not only the first: a creature that wandered in between is no fault
-            if (!line.contains(dummy)) bad.add("the line of a shot does not find the husk eight blocks ahead (the targeting rules or the aim are wrong)");
+            if (!line.contains(dummy)) bad.add("the line of a shot does not find the husk eight blocks ahead: joined " + joined + ", alive " + dummy.isAlive() + ", allied " + dummy.isAlliedTo(fp)
+                    + ", husk " + dummy.getBoundingBox() + ", eye " + eye + ", look " + fp.getViewVector(1f) + ", found " + line.size() + " of " + c.along(eye, eye.add(fp.getViewVector(1f).scale(20.0)), 0.45).size() + " in the line");
 
             // a tap must not shoot, a full draw must
             logic.onTick(c);
