@@ -1,10 +1,10 @@
-[17:13:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Mission complete: Nn. A Black Cat  +1 gold star
-[17:14:03] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: look AUTO
-[17:14:03] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Black Thunder Awakening] has been acquired.
-[17:14:09] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 0 pressed
-[17:14:09] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [Black Thunder]
-[17:14:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [Black Thunder]
-[17:14:09] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Mission complete: Black Thunder  +2 gold stars
-[17:14:15] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 2 pressed
-[17:14:17] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 2 pressed
-[17:14:19] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 1 pressed
+[17:28:47] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Mission complete: Nn. A Black Cat  +1 gold star
+[17:28:52] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: look AUTO
+[17:28:52] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] [Black Thunder Awakening] has been acquired.
+[17:28:59] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 0 pressed
+[17:28:59] [Server thread/INFO] [minecraft/MinecraftServer]: Dev has reached the goal [Black Thunder]
+[17:28:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Dev has reached the goal [Black Thunder]
+[17:28:59] [Render thread/INFO] [minecraft/ChatComponent]: [System] [CHAT] Mission complete: Black Thunder  +2 gold stars
+[17:29:04] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 2 pressed
+[17:29:06] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 2 pressed
+[17:29:09] [Server thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] blackcat: mode 1 pressed
