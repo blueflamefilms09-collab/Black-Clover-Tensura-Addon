@@ -366,12 +366,12 @@ public final class ClientShot {
             case 416 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_7_whip_hold"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 417; wait = 90; }
             case 417 -> { mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_8_float_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 418; wait = 30; }
             case 418 -> { shot(mc, "ofa_9_float_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); stage = 419; wait = 20; }
-            case 419 -> { onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); floatPart(mc, p, 0); stage = 420; wait = 40; }
+            case 419 -> { onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); floatPart(mc, p, 0); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "kill @e[type=zombie]")); stage = 420; wait = 40; }
             case 420 -> { shot(mc, "ofa_10_hover"); floatPart(mc, p, 12); stage = 421; wait = 4; }
             case 421 -> { shot(mc, "ofa_11_dash"); mc.options.setCameraType(CameraType.FIRST_PERSON); sense(mc, p); stage = 422; wait = 22; }
-            case 422 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 423; wait = 30; }
-            case 423 -> { shot(mc, "ofa_13_sense_dodge"); stage = 424; wait = 60; }
-            case 424 -> { onServer(mc, p, sp -> say("ofa: sense dodge rest until " + sp.getPersistentData().getLong("nusmp_ofa_dodge") + " health " + sp.getHealth() + " mode " + sp.gameMode.getGameModeForPlayer())); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 99; wait = 10; }
+            case 422 -> { hit(mc, p); stage = 423; wait = 4; }
+            case 423 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 424; wait = 4; }
+            case 424 -> { shot(mc, "ofa_13_sense_dodge"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -937,9 +937,19 @@ public final class ClientShot {
             sp.onUpdateAbilities();
             var cmd = sp.server.getCommands();
             var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
-            cmd.performPrefixedCommand(src, "kill @e[type=zombie]");
             sp.setXRot(10);
-            cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^4 ^ ^1 {ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+            cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^4 ^ ^1 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+        });
+    }
+
+    /** A real mob attack from that zombie: with Danger Sense on it is dodged and the bolt shows. */
+    private static void hit(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        onServer(mc, p, sp -> {
+            var near = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+            if (near.isEmpty()) { say("ofa: sense no zombie"); return; }
+            sp.invulnerableTime = 0;
+            boolean hurt = sp.hurt(sp.damageSources().mobAttack(near.getFirst()), 4);
+            say("ofa: sense hit hurt " + hurt + " health " + sp.getHealth() + " dodge rest " + sp.getPersistentData().getLong("nusmp_ofa_dodge") + " mode " + sp.gameMode.getGameModeForPlayer());
         });
     }
 
