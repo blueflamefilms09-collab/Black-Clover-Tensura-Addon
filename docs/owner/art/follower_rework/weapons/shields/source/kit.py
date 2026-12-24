@@ -173,7 +173,7 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
                     if any(o in gs and o is not g for o in e.link_faces): continue
                     kind = 0
                     if others:
-                        kind = 1 if (others[0].calc_center_median() - e.verts[0].co).dot(f.normal) < -1e-4 else -1
+                        kind = 0 if others[0].normal.dot(f.normal) > 0.96 else 1 if (others[0].calc_center_median() - e.verts[0].co).dot(f.normal) < -1e-4 else -1   # a slight bend is no edge
                     edges.append((e.verts[0].co.copy(), e.verts[1].co.copy(), kind))
             groups.append(dict(layer=layer, mat=mats, n=f.normal.copy(), faces=[[v.co.copy() for v in g.verts] for g in grp], edges=edges, name=ob.name))
             if layer == 0:
@@ -303,13 +303,16 @@ def silhouette(axis="z"):
 
 def halo(mask_fn, x0, y0, x1, y1, reach, ramp, d=1.0, flame=0.0, peak=150):
     """A soft glow card as an rgba pixel array: distance to the silhouette mask_fn(x, y), in stepped levels, with licking upward tongues (flame)."""
-    from scipy.ndimage import distance_transform_edt
     w, hh = int(round((x1 - x0) * d)), int(round((y1 - y0) * d))
     M = np.array([[mask_fn(x0 + (i + .5) / d, y1 - (j + .5) / d) for i in range(w)] for j in range(hh)], bool)
-    dist = distance_transform_edt(~M) / d
+    on = np.argwhere(M)
+    dist = np.array([[0 if M[j, i] else math.sqrt(((on - (j, i)) ** 2).sum(1).min()) / d for i in range(w)] for j in range(hh)])
+    pad = np.pad(M, 1)
+    deep = pad[1:-1, 1:-1] & pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]      # nothing under the body: no wasted light, no tint from behind
     out = np.zeros((hh, w, 4), np.float32)
     for j in range(hh):
         for i in range(w):
+            if deep[j, i]: continue
             x, y = x0 + (i + .5) / d, y1 - (j + .5) / d
             k = 1 - dist[j, i] / reach
             if flame:
@@ -325,7 +328,7 @@ def halo(mask_fn, x0, y0, x1, y1, reach, ramp, d=1.0, flame=0.0, peak=150):
 def write(folder, item, quads, skin, glow, place, header):
     """The mod's weapon_meshes text format plus the two skins."""
     os.makedirs(folder, exist_ok=True)
-    L = ["# %s: PREVIEW, not in the mod. Modelled by script in Blender's Python module (docs/owner/art/follower_rework/weapons/aegis_regalia/source)" % item, "place " + place] + header
+    L = ["# %s: PREVIEW, not in the mod. Modelled by script in Blender's Python module (docs/owner/art/follower_rework/weapons/shields/source)" % item, "place " + place] + header
     n = {}
     for layer, pts, nn, hot in quads:
         row = " ".join("%.3f %.3f %.3f %.3f %.3f" % p for p in pts) + " %.3f %.3f %.3f" % nn

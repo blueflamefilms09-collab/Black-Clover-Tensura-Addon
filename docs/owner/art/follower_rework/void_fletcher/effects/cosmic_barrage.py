@@ -25,6 +25,6 @@ def effect(m, t):
         boom = (t - t0) / 8
         if boom < 1: shards(m, c, .35 + 1.1 * ease(boom), 6, .5 * (1 - boom), j)
         top = add(f, (0, 2.65 + .06 * sin(t * .3 + j), 0)); k = hit * (1 - end)
-        if k > .03: star(m, top, .8 * k, t * .10, (0, 0, 1) if j % 2 else (.3, 0, 1)); m.ring(top, (.25 * sin(t * .1), .2, 1), .4 * k, .045, GOLD, 8); m.glow(top, .8 * k, VIO, .8)
+        if k > .03: star(m, top, .95 * k, t * .10, (-.6, 0, 1) if j % 2 else (-1, 0, .7)); m.ring(top, (-.8 + .25 * sin(t * .1), .2, 1), .46 * k, .04, GOLD, 8); m.glow(top, .7 * k, VIO, .3)
         if end > 0: shards(m, add(top, (0, -end * end * 1.8, 0)), .2 + end * .8, 7, .5 * (1 - end * .8), j + 7, up=-.1)
         if j < 3 and 0 < k: line(m, top, add(FOES[j + 1], (0, 2.65, 0)), .024, LIT, clamp((t - 27) / 3) * (1 - ease((t - 36) / 5)))

@@ -4,7 +4,7 @@
 
 Low-poly parts are built as Blender meshes through bpy (scripted, headless; nobody modelled by hand in the Blender window). The pixel skins
 are painted by the functions below, 2 texels per model unit, and the mod's weapon-mesh text is exported from the Blender meshes.
-Units: y along the weapon, x across, z through it; 1 unit = SCALE blocks. Layers: 0 body, 2 additive glow. Nothing floats or turns.
+Units: y along the weapon, x across, z through it; 1 unit = SCALE blocks. Layers: 0 body, 2 additive glow, 3 two small slow splinters.
 Both swords share ONE orientation: cutting edge and the solid arc of the crescent guard on -x, spine and the open side on +x."""
 import math
 import os
@@ -32,12 +32,12 @@ LOOK = {
     "waxing_moonblade": dict(
         length=43.0, width=5.0, bend=7.5, lit=(0.36, 0.92), glow="FFFFFF", pulse=(0.09, 0.62, 1.0), name="wax",
         light=c("F6F4EA"), mid=c("CDD6EA"), dark=c("3E4B80"), deep=c("2C3664"), edge=c("FFFFFF"),
-        trim=c("E9B949"), trim_hi=c("FFE9A0"), trim_lo=c("8F5F22"), wrap=c("28346B"), wrap_hi=c("4C62AC"), ray=c("E8DDBB"),
+        trim=c("E9B949"), trim_hi=c("FFE9A0"), trim_lo=c("8F5F22"), wrap=c("28346B"), wrap_hi=c("4C62AC"), wrap_lo=c("7A5230"), ray=c("E8DDBB"),
         aura=c("FFD26A"), aura2=c("FFF6D8"), moon=c("FFF7DA"), moon_lo=c("7C6A54"), inlay=c("FFD878")),
     "waning_moonblade": dict(
         length=35.0, width=4.3, bend=7.0, lit=(0.40, 0.10), glow="FFFFFF", pulse=(0.07, 0.55, 1.0), name="wan",
         light=c("B9A8FF"), mid=c("8272D6"), dark=c("272A4E"), deep=c("161831"), edge=c("F1ECFF"),
-        trim=c("A9A6CE"), trim_hi=c("EEEBFF"), trim_lo=c("4B4775"), wrap=c("3A2468"), wrap_hi=c("6A47B0"), ray=c("8C86B5"),
+        trim=c("A9A6CE"), trim_hi=c("EEEBFF"), trim_lo=c("4B4775"), wrap=c("3A2468"), wrap_hi=c("6A47B0"), wrap_lo=c("23163E"), ray=c("8C86B5"),
         aura=c("7A4DFF"), aura2=c("CDBBFF"), moon=c("DCD0FF"), moon_lo=c("2A2450"), inlay=c("A98BFF")),
 }
 
@@ -120,9 +120,13 @@ def blade(W):
     ts = [i / n for i in range(n)] + [0.955, 0.98, 1.0]
 
     def at(t):          # centre x, distance to the edge, distance to the spine. The spine is one clean arc and carries the point; the edge sweeps up to meet it
-        w = L["width"] * (0.90 + 0.16 * math.sin(math.pi * min(1, t * 1.1)) ** 2) * max(0.0, 1 - t ** 3.6) ** 0.85
+        w = L["width"] * (0.90 + 0.16 * math.sin(math.pi * t)) * max(0.0, 1 - t ** 3.6) ** 0.85
         return m * (L["bend"] * (t ** 2 - 0.12 * math.sin(math.pi * t)) + L["width"] * 0.40) - m * w * 0.40, w * 0.60, w * 0.40
 
+    edge = np.array([[at(i / 40)[0] - m * at(i / 40)[1], L["length"] * i / 40] for i in range(41)])
+    v = np.diff(edge, axis=0)
+    assert (v[:-1, 0] * v[1:, 1] - v[:-1, 1] * v[1:, 0] < 1e-9).all(), "the cutting edge is not one convex curve"
+    assert all(M * (at(i / 40)[1] + at(i / 40)[2]) <= 0 for i in range(41)) and abs(at(1)[1]) < 1e-9, "edge side or point"
     lanes = ((-1.0, 0.0), (-0.52, 0.34), (0.16, 0.80), (1.0, 0.52))          # (share of half-width, half thickness): edge, bevel line, ridge, spine
     ws = L["width"] * 1.12
 
@@ -337,11 +341,42 @@ def hilt(W):
         d = abs(a - 2.5) + abs(b - 3.5)
         if d <= 2:
             return L["ray"] * (0.9 + 0.2 * hsh(a, b, 3)), None
-        return L["wrap"] * 0.6 if d <= 3 else L["wrap_hi"] if d == 4 else L["wrap"], None
+        return L["wrap_lo"] if d <= 3 else L["wrap_hi"] if d == 4 else L["wrap"], None
     lathe(W, "grip", [(2.2, 1.45, 1.15), (5.0, 1.6, 1.25), (8.5, 1.45, 1.15), (12.6, 1.6, 1.25)], wrap, caps=(False, False))
+    lathe(W, "fittings", [(6.95, 1.55, 1.25), (7.05, 1.8, 1.45), (7.75, 1.8, 1.45), (7.85, 1.55, 1.25)], metal(W, 13), caps=(False, False))     # the shipped middle ring
     # pommel: a faceted cap and a small moonstone
     lathe(W, "fittings", [(0.4, 1.3, 1.1), (1.0, 2.05, 1.65), (2.0, 2.05, 1.65), (2.7, 1.55, 1.25)], metal(W, 14))
     lathe(W, "bead", [(-1.5, 0.25, 0.25), (-0.7, 1.0, 1.0), (0.2, 1.0, 1.0), (0.6, 0.5, 0.5)], lambda s, t, p: (L["moon"], (L["aura"] + L["aura2"]) * 0.35), n=6, glow=True, caps=(True, False))
+
+
+def emblem(W):
+    """What the shipped guards carried, kept small: short sun rays (Waxing, on the solid arc) and two horns (Waning, on the collar)."""
+    def spike(pts, r0):
+        pts = [np.array([*p, 0.0]) for p in pts]
+        rows = []
+        for i, p in enumerate(pts):
+            d = pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]
+            side = np.array([-d[1], d[0], 0]) / np.linalg.norm(d)
+            r = r0 * (1 - i / (len(pts) - 1)) + 0.03
+            rows.append([p + side * r, p + [0, 0, r * 0.8], p - side * r, p - [0, 0, r * 0.8]])
+        W.chart("guard", loft(rows, close=True), metal(W, 21), glow=False)
+    if W.L["name"] == "wax":
+        for deg in (-54, -27, 0, 27, 54):
+            d = np.array([M * math.cos(math.radians(deg)), math.sin(math.radians(deg))])
+            spike([C[:2] + d * (R - 0.3), C[:2] + d * (R + (1.8 if deg == 0 else 1.4))], 0.75)
+    else:
+        for sx in (-1, 1):
+            spike([(sx * 2.4, 25.6), (sx * 3.9, 26.1), (sx * 4.6, 27.4), (sx * 4.4, 29.0)], 0.75)
+
+
+def splinters(W):
+    """Two small splinters of moonstone near the spine side of the lower blade; one slow turning group (the first draft had three, larger and faster)."""
+    W.orbit = (0.4, 27.0 + W.L["length"] * 0.30, 0.0)
+    for k, h in enumerate((1.25, 0.95)):
+        a = math.pi * k + 0.5
+        o = np.array(W.orbit) + [4.4 * math.cos(a), (k - 0.5) * 6.5, 4.4 * math.sin(a)]
+        rows = [[o + [r * math.cos(b), dy, r * math.sin(b)] for b in (0, math.pi / 2, math.pi, 3 * math.pi / 2)] for dy, r in ((-h, 0.02), (h * 0.25, 0.36), (h, 0.02))]
+        W.chart("splinter", loft(rows, close=True), lambda s, t, p: (W.L["inlay"] * 0.9, W.L["aura"] * 0.15), layer=3)
 
 
 # ---------------------------------------------------------------- Blender objects and export
@@ -410,7 +445,8 @@ def to_blender(W, tex, glo):
 def export(W, obs):
     L = W.L
     lines = ["# PREVIEW, made with Blender %s through bpy (docs/owner/art/follower_rework/weapons/moonblades_v2/moonblades.py)" % bpy.app.version_string,
-             "place 0.15000 0.13000 45.000 %.6f 0.000" % SCALE, "grip 0.120", "gripxyz 0 7.4 0", "orient manual", "glow %s %.3f %.2f %.2f" % (L["glow"], *L["pulse"])]
+             "place 0.15000 0.13000 45.000 %.6f 0.000" % SCALE, "grip 0.120", "gripxyz 0 7.4 0", "orient manual", "glow %s %.3f %.2f %.2f" % (L["glow"], *L["pulse"]),
+             "orbit 3 %.3f %.3f %.3f 0 1 0 0.8 0 1" % W.orbit]
     count = {}
 
     def emit(layer, ps, uvs, n):
@@ -432,7 +468,7 @@ def export(W, obs):
                 emit(layer, ps[::-1], uvs[::-1], -f.normal)
             if layer == 0 and gl[f.index].value & 1:
                 emit(2, ps, uvs, f.normal)
-    drawn = count[0] + count[2]
+    drawn = count[0] + count[2] + 2 * count[3]
     assert sum(count.values()) <= 1100 and drawn <= 1200, count                       # the old meshes: 1180 / 1196
     open(os.path.join(OUT, W.id + ".txt"), "w").write("\n".join(lines) + "\n")
     ys = [v.co[1] for ob in obs if ob["layer"] == 0 for v in ob.data.vertices]
@@ -445,7 +481,7 @@ def main():
     bpy.context.preferences.filepaths.save_version = 0
     for wid in LOOK:
         W = Weapon(wid)
-        for part in (blade, guard, hilt):
+        for part in (blade, guard, hilt, emblem, splinters):
             part(W)
         W.pack()
         imgs = []

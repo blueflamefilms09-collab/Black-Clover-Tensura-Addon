@@ -27,18 +27,23 @@ def mesh(name, verts, faces):
 drum("pommel_low", "gold", 0, 1.2, .5, 1.5); drum("pommel", "gold", 1.2, 2.4, 1.5, .9); disc("pommel_sun", "sun", 1.2, .75, 1.55)
 for k in range(5): z = 2.4 + k * 1.9; drum(f"grip{k}", "wrap", z, z + 1.5, .95, 1.05, .8); drum(f"ring{k}", "gold", z + 1.5, z + 1.9, 1.15, 1.15, .85)
 drum("collar", "deep", 11.9, 13, 1.2, 1.9, .8)
-# guard: a sun, and a wing of four feathers to each side that sweep towards the blade
+# guard: a sun, and a wing of two feathers over a gold horn to each side that sweep towards the blade
 G = 14.6; disc("hub", "deep", G, 2.5, 1.0); disc("hub_rim", "gold", G, 2.1, 1.25); disc("hub_sun", "sun", G, 1.35, 1.5)
 for s in (1, -1):
     box(f"arm{s}", "gold", (3.6 * s, 0, G - .3), (4.6, 1.5, 1.6), -.16 * s)
-    for i, (ln, lean, up, m) in enumerate(((8.2, .30, .9, "white"), (6.6, .16, -.1, "white"), (4.8, .02, -1.1, "gold"))):       # long over short, like a folded wing
+    for i, (ln, lean, up, m) in enumerate(((8.2, .30, .9, "white"), (6.6, .16, -.1, "white"))):       # long over short, like a folded wing
         c, q = math.cos(lean), math.sin(lean); at = np.array([2.2, 0, G + up]); d = np.array([c, 0, q]); p = np.array([-q, 0, c]); a, b, e = at, at + d * ln, at + d * (ln + 1.8) + p * .5; h, t = .62, .55 - .08 * i
         V = [tuple(np.array(v) * (s, 1, 1) + (0, y * t, 0)) for y in (1, -1) for v in (a - p * h, b - p * h, e, b + p * h, a + p * h)]
         tipm = "orange" if m == "white" else "gold"; F = [((0, 1, 3, 4), m), ((1, 2, 3), tipm), ((5, 9, 8, 6), m), ((6, 8, 7), tipm), ((0, 5, 6, 1), "gold"), ((1, 6, 7, 2), tipm), ((2, 7, 8, 3), tipm), ((3, 8, 9, 4), "gold")]
         mesh(f"feather{s}{i}", V, F)
-for k in (1, 2, 3): a = math.pi * k / 4; bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.75, radius2=0, depth=2.4, location=(math.cos(a) * 3.3, 0, G + math.sin(a) * 3.3), rotation=(0, math.pi / 2 - a, 0)); done(f"ray{k}", "gold")
+    # from the shipped Sunbrand: a gold horn that sweeps out and up, a lit gem on its end
+    H = [(1.8, -1.3, 1.1, .8), (5.2, -2.3, .85, .65), (8.4, -2.0, .6, .5), (10.9, -.5, .28, .3)]; V = [(s * x, y * t, G + z + e * w) for x, z, w, t in H for y, e in ((1, -1), (1, 1), (-1, 1), (-1, -1))]
+    mesh(f"horn{s}", V, [((i * 4 + k, i * 4 + (k + 1) % 4, i * 4 + 4 + (k + 1) % 4, i * 4 + 4 + k), "gold") for i in range(3) for k in range(4)] + [((0, 1, 2, 3), "gold"), ((12, 13, 14, 15), "gold")])
+    for up in (1, -1): bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.85, radius2=0, depth=1.1, location=(11.3 * s, 0, G + .1 + .55 * up), rotation=(0 if up > 0 else math.pi, 0, 0)); done(f"horn_gem{s}{up}", "sun")
+    bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=1.0, radius2=0, depth=3.6, location=(2.35 * s, 0, 19.4), rotation=(0, .1 * s, 0)); done(f"claw{s}", "gold")      # the claws that hold the blade
+for k in (48, 90, 132, 212, 237, 303, 328): a = math.radians(k); bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=.75, radius2=0, depth=2.8, location=(math.cos(a) * 3.4, 0, G + math.sin(a) * 3.4), rotation=(0, math.pi / 2 - a, 0)); done(f"ray{k}", "gold")
 # blade: ricasso, a white blade with a warm edge, and one groove of light down each face
-Z = [15.5, 18.5, 19.5, 24, 29, 34, 38, 41.5, 44, 46]; HW = [1.9, 1.9, 3.3, 3.1, 3.0, 2.9, 2.75, 2.2, 1.2, .02]; BV = [.5, .5, 1, 1, 1, 1, 1, .85, .5, .01]; TH = [.75, .75, .75, .72, .68, .64, .6, .52, .36, .02]; GR = [.3, .3, .85, .85, .8, .75, .65, .45, .2, .005]
+Z = [15.5, 18.5, 19.5, 24, 29, 34, 38, 41.5, 44, 46]; HW = [1.9, 1.9, 3.3, 3.1, 3.0, 2.9, 2.75, 2.2, 1.2, .02]; BV = [.5, .5, 1, 1, 1, 1, 1, .85, .5, .01]; TH = [.75, .75, .75, .72, .68, .64, .6, .52, .36, .02]; GR = [.3, .3, 1.25, 1.25, 1.2, 1.1, .95, .65, .25, .005]
 V, F = [], []
 for z, w, b, t, g in zip(Z, HW, BV, TH, GR): V += [(-w, 0, z), (-w + b, t, z), (-g, t, z), (0, t * .7, z), (g, t, z), (w - b, t, z), (w, 0, z), (w - b, -t, z), (g, -t, z), (0, -t * .7, z), (-g, -t, z), (-w + b, -t, z)]
 for i in range(len(Z) - 1):

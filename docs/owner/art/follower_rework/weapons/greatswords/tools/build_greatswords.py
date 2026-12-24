@@ -37,23 +37,18 @@ def lin(pts):
 
 
 def relief(polys, w, hh, ramp, holes=(), line=None):
-    """A pixel sprite from outlines (sprite pixels, y down), shaded like pixel art: lit upper-left rim, dark lower-right rim, body in two steps, an optional inlaid line."""
+    """A pixel sprite from outlines (sprite pixels, y down), shaded like pixel art: lit upper-left rim, dark lower-right rim, the body in three steps from light to dark, no speckle; an optional inlaid line."""
     k = 8; im = Image.new("L", (w * k, hh * k)); d = ImageDraw.Draw(im)
     for p in polys: d.polygon([(x * k, y * k) for x, y in p], fill=255)
     for p in holes: d.polygon([(x * k, y * k) for x, y in p], fill=0)
     m = np.asarray(im, float).reshape(hh, k, w, k).mean((1, 3)) > 127
     on = lambda x, y: 0 <= x < w and 0 <= y < hh and m[y, x]
     r = [rgb(c) for c in ramp]; a = np.zeros((hh, w, 4))
-    for y in range(hh):
-        for x in range(w):
+    for x in range(w):
+        for y in range(hh):
             if not m[y, x]: continue
-            if not on(x, y - 1): c = r[4]
-            elif not on(x, y + 1): c = r[0]
-            elif not on(x - 1, y): c = r[3]
-            elif not on(x + 1, y): c = r[1]
-            elif not on(x, y - 2) or not on(x - 1, y - 1): c = r[3]
-            elif not on(x, y + 2): c = r[1]
-            else: c = r[2] if h(x, y, 3) > .18 else r[1]
+            u = next(k for k in range(hh + 1) if not on(x, y - 1 - k)); d = next(k for k in range(hh + 1) if not on(x, y + 1 + k)); f = u / max(1, u + d)      # place between the upper and the lower rim
+            c = r[4] if u == 0 else r[0] if d == 0 else r[3] if f < .3 or not on(x - 1, y) else r[1] if f > .7 or not on(x + 1, y) else r[2]
             a[y, x] = [*c, 255]
     if line:
         for x, y, c in line:
@@ -65,11 +60,11 @@ class Great(bk.Sword):
     # ================================================================ the blade
     def section(self, y):
         """The front half of the cut at height y: seven strips between eight points (x, z). The two middle points are the lips of the slot (or meet in the fuller)."""
-        S = self.S; a, b, s, g, t = S["xl"](y), S["xr"](y), S["mid"](y), S["gap"](y), S["t"](y)
+        S = self.S; a, b, s, g, t = S["xl"](y), S["xr"](y), S["mid"](y), S["gap"](y), S["t"](y); bb = S.get("base_r", S["xr"])(y)      # base_r: the edge without its barbs, so the bevel line stays straight
         w = b - a; bv = min(S["bevel"], .3 * w); f = min(S["fuller"], .16 * w)
-        s = min(max(s, a + bv + f + g / 2), b - bv - f - g / 2) if w > 1 else (a + b) / 2
+        s = min(max(s, a + bv + f + g / 2), bb - bv - f - g / 2) if w > 1 else (a + b) / 2
         lip = t * (.8 if g > 0 else .55)
-        return [(a, 0.), (a + bv, t), (max(a + bv, s - g / 2 - f), t), (s - g / 2, lip), (s + g / 2, lip), (min(b - bv, s + g / 2 + f), t), (b - bv, t), (b, 0.)]
+        return [(a, 0.), (a + bv, t), (max(a + bv, s - g / 2 - f), t), (s - g / 2, lip), (s + g / 2, lip), (min(bb - bv, s + g / 2 + f), t), (bb - bv, t), (b, 0.)]
 
     def blade(self):
         S = self.S; ys = S["ys"]; n = int(L - Y0); xs = [v[0] for y in ys for v in self.section(y)]
@@ -134,7 +129,7 @@ class Great(bk.Sword):
         r = [rgb(c) for c in ramp]; a = np.zeros((hh, w, 4)); a[..., 3] = 255
         for y in range(hh):
             for x in range(w):
-                c = r[4] if y == 0 else r[0] if y == hh - 1 and hh > 2 else r[3] if y == 1 and hh > 4 else r[1] if h(x, y, hh) < .16 else r[2]
+                c = r[4] if y == 0 else r[0] if y == hh - 1 and hh > 2 else r[3] if y == 1 and hh > 4 else r[1] if y >= hh * .66 and hh > 3 else r[2]
                 if rivet and x % rivet == rivet // 2 and y == hh // 2: c = r[4]
                 a[y, x, :3] = c
         return a
@@ -199,12 +194,12 @@ class Great(bk.Sword):
                 d = P[min(i + 1, len(P) - 1)] - P[max(0, i - 1)]; nn = np.array((d[1], -d[0])) * sg; nn = nn / np.linalg.norm(nn); N.append(np.array((sg, .15)) if S.get("hug") and P[i][1] < 182 else nn)
             N[-1] = np.array((0, 1.))
             s = np.concatenate([[0], np.cumsum([np.linalg.norm(b - a) for a, b in zip(P, P[1:])])]); side[nm] = (P, N, s); n = max(n, math.ceil(s[-1]))
-        a, g = np.zeros((Hf, n, 4)), np.zeros((Hf, n, 4)); col, core = rgb(S["aura"]), rgb(S["glow"])
-        top = [S["flame"](c) for c in range(n)]
+        a, g = np.zeros((Hf, n, 4)), np.zeros((Hf, n, 4)); col, core = rgb(S["aura"]), rgb(S.get("aura_core", S["glow"]))
+        top = [max(1.6, S["flame"](c)) for c in range(n)]; hi = S.get("aura_max", 140)         # never below 1.6 pixels, or the line at the edge breaks up
         for c in range(n):
             for r in range(Hf):
                 t = top[max(0, c - r)]
-                if r < t: k = 1 - r / t; g[r, c] = [*mix(col, core, k * 1.2 - .35), round((24 + 116 * k ** 1.6) * min(1, c / 9))]
+                if r < t: k = 1 - r / t; g[r, c] = [*mix(col, core, k * 1.2 - .35), round((.17 * hi + .83 * hi * k ** 1.6) * min(1, c / 9))]
         at = self.alloc(a, g)
         for P, N, s in side.values():
             sc = (n - .04) / s[-1]
@@ -220,15 +215,21 @@ class Great(bk.Sword):
                     p.append((S["mid"](y), y, sz * (S["t"](y) * .6 + depth * o))); uv.append((at[0] + min(n - .02, y - Y0), at[1] + .02 + 7.96 * o))
                 for o in (1, -1): self.quad("aura", p, uv, (o, 0, 0), 2)
 
-    def cross(self, img, x, y, z, k, body=None):
-        """A small light standing free: two crossed pixel cards."""
+    def rivet(self, x, y, thick, ramp, s=3):
+        """A real rivet: a small block that goes through the guard and stands proud on both faces."""
+        a = np.zeros((s, s, 4)); a[..., 3] = 255; a[..., :3] = rgb(ramp[3]); a[0, :, :3] = rgb(ramp[4]); a[-1, :, :3] = rgb(ramp[1])
+        self.flat("rivet", a, x, y, thick)
+
+    def cross(self, img, x, y, z, k, tilt=0.0):
+        """A small light standing free: two crossed pixel cards, leaning by tilt degrees in the sword's plane."""
         key = id(img)
         if not hasattr(self, "_c"): self._c = {}
         if key not in self._c: self._c[key] = self.alloc(np.zeros_like(img), img)
         at = self._c[key]; hh, w = img.shape[:2]
-        for ax in (np.array((1., 0, 0)), np.array((0, 0, 1.))):
-            p = [np.array((x, y, z)) + ax * w / 2 * k * sx + np.array((0, hh / 2 * k * sy, 0)) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
-            nn = np.cross(ax, (0, 1, 0))
+        t = math.radians(tilt); up = np.array((math.sin(t), math.cos(t), 0))
+        for ax in (np.array((math.cos(t), -math.sin(t), 0)), np.array((0, 0, 1.))):
+            p = [np.array((x, y, z)) + ax * w / 2 * k * sx + up * hh / 2 * k * sy for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
+            nn = np.cross(ax, up)
             for o in (nn, -nn): self.quad("motes", p, self.rect(at, w, hh), o, 2)
 
     def build(self):
@@ -253,58 +254,60 @@ def steel(r, c, x, y, k, X, seed, light=0):
 
 
 # ================================================================ the three swords
-GOLD, BRONZE = ("6B4312", "A8721F", "D9A53A", "F2CB62", "FFF0B0"), ("4A2C14", "7E5020", "B47B2E", "DDA548", "FFE2A0")
+GOLD, OLDGOLD = ("6B4312", "A8721F", "D9A53A", "F2CB62", "FFF0B0"), ("5E3F10", "9A6C1E", "CEA03C", "E8C25E", "FFEDAA")
 
 
 def severing():
-    """A blade that has been cut in two and still holds: a long open slot with a rod of light in it, a single clipped point, eight small swords for Sword Rain."""
+    """A blade that has been cut in two and still holds: a long open slot on the centre line with a rod of light in it (three bright beads, as on the old strip), a spear point, eight blades engraved, four in the air."""
     R = [rgb(c) for c in ("56658C", "8595BA", "BCC8DE", "D6DFEE", "EEF3FB", "FFFFFF")]; blue = "56B8FF"
-    xl = lin([(54, -12), (61, -15), (68, -13), (168, -13), (200, 7)]); xr = lin([(54, 12), (61, 15), (68, 13), (186, 13), (200, 7)])
-    gap = lin([(74, 0), (80, 4.2), (158, 4.2), (166, 0)])
-    glyph = {(0, 2), (1, 1), (1, 2), (1, 3), (2, 2), (3, 2), (4, 2), (5, 2), (6, 2)}                          # a sword: pommel, guard, blade
+    xr = lin([(54, 12.5), (61, 16.5), (68, 14.6), (174, 14.2), (200, 0)]); xl = lambda y: -xr(y)
+    gap = lin([(74, 0), (80, 4.2), (160, 4.2), (168, 0)])
+    glyph = {(0, 0), (1, 0), (2, 0), (3, -1), (3, 0), (3, 1), (3, -2), (3, 2), (2, -2), (2, 2), *[(i, 0) for i in range(4, 14)], *[(i, 1) for i in range(4, 11)]}           # a sword along the blade: grip, guard, blade
     def paint(c, x, y, k, X):
         col = R[steel(R, c, x, y, k, X, 1)]; g = None
-        if k == 0 and x < X[0] + 1: g = [*rgb(blue), 90]
-        if k in (2, 3, 4): g = [*rgb(blue), 110 if gap(y) > 0 else 40]; col = mix(col, rgb(blue), .28)
-        for i in range(8):                                                                       # the eight blades engraved in the wide flat
-            gy, gx = c - (24 + i * 11), int(math.floor(x + 7.5))
-            if (gy, gx) in glyph: col = rgb("DDF4FF"); g = [*rgb(blue), 235]
-            elif (gy - 1, gx - 1) in glyph and k == 1: col = R[1]
+        if x < X[0] + 1 or x > X[7] - 1: g = [*rgb(blue), 90]
+        if k in (2, 3, 4) and y > 60: g = [*rgb(blue), 110 if gap(y) > 0 else 40]; col = mix(col, rgb(blue), .28)
+        if k in (1, 5) and 66 < y < 172: col = R[3 if (c + int(x) * 2) % 46 < 6 else 2]           # calm steel under the engraving, so the cuts read
+        for i in range(8):                                                                       # Sword Rain's eight blades, four on each side of the slot: a shallow cut, fading toward the point
+            sd = -1 if i % 2 else 1; gy, gx = c - (26 + i // 2 * 23 + (i % 2) * 8), sd * (math.floor(x) + .5 - sd * 6.5)
+            f = 1 - .2 * (i // 2)
+            if (gy, round(gx)) in glyph and k in (1, 5): col = mix(R[2], rgb("3E62A8"), .85 * f); g = [*rgb(blue), round(34 * f)]
         return col, g
     def hilt(sw):
-        n, m = 57, 27; f = lambda p: [(n - x, y) for x, y in p]
-        wing = [(28.5, 15), (17, 12), (7, 6), (2, 0), (3, 9), (10, 17), (20, 21), (28.5, 22)]; low = [(28.5, 14), (21, 15), (17, 19), (21, 23), (28.5, 25)]
+        n, m = 63, 27; f = lambda p: [(n - x, y) for x, y in p]
+        wing = [(31.5, 14), (19, 12), (8, 6), (2, 0), (3, 9), (10, 17), (21, 22), (31.5, 23)]; low = [(31.5, 14), (24, 15), (20, 19), (24, 23), (31.5, 25)]
         sw.flat("guard", relief([wing, f(wing)], n, m, GOLD), 0, 51.5, 4.6)
         sw.flat("guard", relief([low, f(low)], n, m, GOLD), 0, 51.5, 6.4)
+        for sx, sy in ((19.5, 17.5), (13, 14.5), (7.5, 9.5)):                                    # the studs of the old crossbar
+            for sg in (1, -1): sw.rivet(sg * (n / 2 - sx), 51.5 + m / 2 - sy, 5.8, GOLD)
         lan = [(6, 28), (1, 24), (0, 14), (4, 10), (6, 0), (8, 0), (10, 10), (14, 14), (13, 24), (8, 28)]                     # langets: gold tongues that clamp the blade
         sw.flat("langet", relief([lan], 14, 28, GOLD), 0, 59, 7.8)
         sw.gem(0, 56, 9, 11, 3.9, 1.9, ("0E3A8C", "1C62C8", "3C96F2", "86CCFF", "DDF4FF"))
         sw.ring(45, 48.5, 10.5, 9, GOLD); sw.ring(6.5, 9, 10, 8.6, GOLD); sw.ring(0, 6.5, 6, 5, GOLD, w1=12, d1=9, c=1.4)
         sw.gem(0, 4.6, 5, 5, 3.7, 1.3, ("0E3A8C", "1C62C8", "3C96F2", "86CCFF", "DDF4FF"))
         sw.grip(8, 7, ("2B1A12", "4A2E1C"), ("5E3A20", "8A5A32", "C08A50"), 7, 3.0)
-        s = lambda y: S["mid"](y)
-        sw.tube("rod", [(s(y), y, 0) for y in (75.5, 82, 120, 156, 164.5)], [0, .8, .8, .8, 0], 0, 2.0)
-    img = bk.sprite(["..W..", "..W..", ".cWc.", ".cWc.", ".cWc.", ".cWc.", "cWWWc", "..c..", "..c.."], {"c": "2F7FE0", "W": "CDEBFF"})
-    def air(sw):                                                                                 # Sword Rain: eight small swords of light keep pace with the blade
-        for i in range(8):
-            y = 78 + i * 14.5; sd = -1 if i % 2 else 1
-            sw.cross(img, (S["hull_r"](y) + 11 if sd > 0 else S["hull_l"](y) - 11) + 2 * h(i, 5), y, (h(i, 7) - .5) * 9, .85)
-    S = dict(id="severing_greatsword", blocks=2.75, seed=1, xl=xl, xr=xr, hull_l=xl, hull_r=xr, mid=lin([(54, 0), (70, 4), (166, 4), (200, 7)]), gap=gap, t=lin([(54, 2.6), (166, 2.0), (190, 1.5), (200, .1)]),
-             bevel=5.5, fuller=1.6, ys=[54, 61, 68, 74, 77, 80, 100, 120, 140, 158, 162, 166, 168, 178, 186, 193, 200], paint=paint, lit=lambda k, a, b: k in (0, 1, 2, 4) or k == 3 and a >= 66,
+        sw.tube("rod", [(0, y, 0) for y in (75, 82, 120, 158, 167)], [0, .7, .7, .7, 0], 1, 1.9)
+        for y in (88, 120, 151): sw.tube("rod_bead", [(0, y + e, 0) for e in (-11, -7, 7, 11)], [.3, 1.25, 1.25, .3], 0, 1.7)            # the three bright segments of the old strip
+    img = bk.sprite(["...W...", "..cWc..", "..cWc..", "..cWc..", "..cWc..", "..cWc..", "..cWc..", "..cWc..", "..cWc..", "..cWc..", "cWWWWWc", "c..W..c", "...c...", "...W..."], {"c": "2F7FE0", "W": "CDEBFF"})
+    def air(sw):                                                                                 # Sword Rain: four swords of light keep pace with the blade
+        for y, x, z, k, a in ((90, 27, 3, 1.0, 9), (108, -25, -4, 1.25, -5), (139, 24, -3, 1.35, 4), (160, -26, 4, .95, -11)): sw.cross(img, x, y, z, k, a)
+    S = dict(id="severing_greatsword", blocks=3.0, seed=1, xl=xl, xr=xr, hull_l=xl, hull_r=xr, mid=lambda y: 0.0, gap=gap, t=lin([(54, 2.6), (166, 2.0), (190, 1.5), (200, .1)]),
+             bevel=5.5, fuller=1.6, ys=[54, 61, 68, 74, 77, 80, 100, 120, 140, 160, 164, 168, 174, 182, 191, 200], paint=paint, lit=lambda k, a, b: k in (0, 1, 2, 4, 5, 6) or k == 3 and a >= 66,
              core="rod", hot="E8F8FF", glow=blue, aura="2A6CFF", hilt=hilt, air=air, flame=lambda c: 4.6 + 1.6 * math.sin(c * .16) + 1.0 * math.sin(c * .41), pulse="0.10 0.5 1.0")
     return S
 
 
 def thunder():
-    """Storm-black steel split by a lightning-shaped crack with the bolt still in it; back-swept barbs, bolt quillons, and two stones for its two charges."""
+    """Storm-black steel split by a lightning-shaped crack with the bolt still in it; low back-swept barbs, gold inlays along both edges, a block-ended gold crossbar with a bolt on each end, and two stones for its two charges."""
     R = [rgb(c) for c in ("0C1722", "162838", "22394C", "35566C", "6FA3B8", "E8FFFF")]; cy = "7FF0FF"
-    zig = [(94, 0), (104, 4.5), (108, -1), (122, -5.5), (127, 1), (142, 5.5), (147, -1), (160, -4.5), (165, 1), (178, 3)]
-    mid = lin([(54, 0), *zig, (200, -1)]); gap = lin([(94, 0), (99, 3), (108, 3.6), (165, 3.2), (178, 0)])
+    zig = [(92, 2.5), (104, 4.5), (108, -1), (122, -5.5), (127, 1), (142, 5.5), (147, -1), (160, -4.5), (165, 1), (178, 3.5), (182, 0), (194, -1)]
+    vein = [(58, 0), (64, 2.5), (70, 0), (76, -2.5), (83, 0)]                                    # the bolt starts at the guard stone and runs behind the two ricasso stones
+    mid = lin([(54, 0), *vein, *zig, (200, -1)]); gap = lin([(88, 0), (104, 3.4), (165, 3.2), (186, 0)])
     hl = lin([(54, -12), (70, -11), (150, -15), (172, -15.5), (200, -1)]); hr = lin([(54, 12), (70, 11), (150, 14), (176, 14), (200, -1)])
     barb = []
-    for y in (84, 108, 132, 156): b = hr(y); barb += [(y, b - 1.5), (y + 13, hr(y + 13) + 4.5), (y + 14, hr(y + 14) - 1.5)]        # four barbs that point up the blade
+    for y in (92, 114, 136, 158): barb += [(y - 1, hr(y - 1)), (y, hr(y) + 2.8), (y + 13, hr(y + 13))]                                  # four low barbs: steep toward the guard, a long clean slope toward the point
     xr = lin([(54, 12), (70, 11), *barb, (176, 14), (200, -1)])
-    ys = sorted({54., 62., 70., 78., *[p[0] for p in zig], 99., *[p[0] for p in barb], 172., 176., 188., 200.})
+    ys = sorted({54., *[float(p[0]) for p in vein + zig + barb], 88., 186., 200.})
     veins = {}
     for i, (y0_, x_, d) in enumerate(((101, 4, 1), (112, -4, -1), (125, -4, -1), (134, 4, 1), (145, 5, 1), (155, -4, -1), (167, 0, 1))):       # thin forks running from the crack into the flats
         x, y = float(x_), y0_
@@ -312,50 +315,68 @@ def thunder():
             veins[(int(y - Y0), math.floor(x))] = j; y += 1; x += d * (1 if (j + i) % 3 else 0)
     def paint(c, x, y, k, X):
         v = steel(R, c, x, y, k, X, 2); col = R[v]; g = None
-        near = min(abs(x - X[3]), abs(x - X[4])) if 93 < y < 179 else 99
-        if near < 6 and k in (1, 5): col = mix(col, rgb("2C86A8"), .2 * math.ceil(3 * (1 - near / 6)))
-        if k in (2, 3, 4) and near < 9: col = rgb("9DEBFF") if near < 1 else rgb("3AA9CC"); g = [*rgb(cy), 200 if near < 1 else 90]
+        near = min(abs(x - X[3]), abs(x - X[4])); f = min(1, max(0, (y - 56) / 34)) * min(1, max(0, (198 - y) / 26))                     # the light in the steel grows from the guard and dies toward the point
+        if near < 6 and k in (1, 5): col = mix(col, rgb("2C86A8"), .2 * f * math.ceil(3 * (1 - near / 6)))
+        if k in (2, 3, 4) and 57 < y < 195: a = near < 1; col = mix(col, rgb("9DEBFF" if a else "3AA9CC"), .55 + .45 * f if a else .3 + .7 * f); g = [*rgb(cy), (110 + 90 * f) if a else 30 + 60 * f]
         elif (c, math.floor(x)) in veins and k in (1, 5): j = veins[(c, math.floor(x))]; col = rgb("B8F6FF" if j < 4 else "5CC9E4"); g = [*rgb(cy), 210 - 16 * j]
-        elif x < X[0] + 1 or x > X[7] - 1: g = [*rgb(cy), 100]
-        if y < 92 and k in (1, 5) and c % 4 == 1 and abs(abs(x) - 7) < .6: col = rgb("DDA548")                                  # bronze studs down the ricasso
+        elif x < X[0] + 1 or x > X[7] - 1: g = [*rgb(cy), 100 * min(1, (y - 54) / 30)]
+        e = min(x - hl(y), hr(y) - x); j = (c - 6) % 14                                          # the gold inlays of the old blade, along both bevels up to the shoulder
+        if 6 <= c < 118 and 1.4 < e <= 5.4 and j < 7:
+            col = rgb("0A131C") if j in (0, 6) or e > 4.6 else rgb(OLDGOLD[3 if e < 2.4 else 2 if j < 4 else 1]); g = None
         return col, g
     def hilt(sw):
-        n, m = 61, 34; f = lambda p: [(n - x, y) for x, y in p]
-        bolt = [(30.5, 14), (19, 15), (22, 7), (9, 9), (1, 0), (5, 17), (14, 15), (11, 24), (30.5, 24)]       # each quillon is a lightning bolt that turns up the blade
-        sw.flat("guard", relief([bolt, f(bolt)], n, m, BRONZE), 0, 53, 4.6)
+        n, m = 65, 40; f = lambda p: [(n - x, y) for x, y in p]; G = OLDGOLD
+        bar = [(32.5, 20), (10, 20), (10, 28), (32.5, 28)]; tine = [(10, 20), (4.5, 20), (6.5, 11), (3, 11), (9.5, 0), (8.5, 7.5), (12.5, 7.5)]      # the old crossbar, and a lightning bolt that stands on each end block
+        sw.flat("guard", relief([bar, f(bar)], n, m, G), 0, 55, 4.6); sw.flat("guard", relief([tine, f(tine)], n, m, G), 0, 55, 3.4)
+        blk = relief([[(0, 0), (11, 0), (11, 13), (0, 13)]], 11, 13, G)
+        for sg in (1, -1):
+            sw.flat("guard", blk, sg * 25, 51, 7.6)
+            for x in (12, 16.5): sw.rivet(sg * x, 51, 5.8, G)
         hub = [(9, 0), (15, 4), (18, 11), (15, 18), (9, 22), (3, 18), (0, 11), (3, 4)]
-        sw.flat("guard", relief([hub], 18, 22, BRONZE), 0, 51, 7.4)
-        sw.gem(0, 51, 9, 11, 3.7, 1.9, ("0B4A66", "1484A8", "35C6E8", "9CF2FF", "F0FFFF"))
+        sw.flat("guard", relief([hub], 18, 22, G), 0, 51, 7.4)
+        st = ("0B4A66", "1484A8", "35C6E8", "9CF2FF", "F0FFFF")
+        sw.gem(0, 51, 9, 11, 3.7, 1.9, st)
         for y in (70, 83):                                                                      # the two charges
-            sw.flat("setting", relief([[(6, 0), (12, 6), (6, 12), (0, 6)]], 12, 12, BRONZE), 0, y, 6.4); sw.gem(0, y, 6.5, 6.5, 3.2, 1.6, ("0B4A66", "1484A8", "35C6E8", "9CF2FF", "F0FFFF"))
-        sw.ring(43.5, 46, 10.5, 9, BRONZE); sw.ring(39.5, 41, 9.6, 8.6, BRONZE); sw.ring(7.5, 10, 10, 8.6, BRONZE); sw.ring(1.8, 7.5, 13, 10, BRONZE, rivet=3); sw.ring(0, 1.8, 9, 7, BRONZE, w1=12, d1=9)
-        sw.gem(0, 4.7, 5, 5, 5, 1.0, ("0B4A66", "1484A8", "35C6E8", "9CF2FF", "F0FFFF"))
-        sw.grip(8, 7, ("0D1420", "18243A"), ("1C2C4A", "2E4870", "5C86B8"), 7, 2.8)
-        sw.tube("bolt", [(mid(y), y, 0) for y in [95.5, 99] + [p[0] for p in zig[1:-1]] + [176.5]], [0, .7] + [.95] * (len(zig) - 2) + [0], 0, 2.1)
-    def air(sw):                                                                                 # arcs that leap off the steel and strike it again
-        for i, (y, sd, z) in enumerate(((98, -1, 1), (118, 1, -1), (139, -1, -1), (160, 1, 1), (180, -1, 1))):
+            sw.flat("setting", relief([[(5, 0), (10, 5), (5, 10), (0, 5)]], 10, 10, G), 0, y, 6.4); sw.gem(0, y, 6, 6, 3.2, 1.6, st)
+        sw.ring(43.5, 46, 10.5, 9, G); sw.ring(7.5, 10, 10, 8.6, G); sw.ring(1.8, 7.5, 13, 10, G, rivet=3); sw.ring(0, 1.8, 9, 7, G, w1=12, d1=9)
+        sw.gem(0, 4.7, 5, 5, 5, 1.0, st)
+        turns, bh = 5, 3.0; sw.grip(8, 7, ("0D1420", "18243A"), ("1C2C4A", "2E4870", "5C86B8"), turns, bh); p = (GRIP[1] - GRIP[0] - bh) / turns
+        t = np.zeros((2, 8, 4)); t[..., 3] = 255
+        for i, c in enumerate((G[4], G[3], G[2], G[1])): t[:, i * 2:i * 2 + 2, :3] = rgb(c)
+        at = sw.alloc(t)
+        for j, (ox, oz) in ((1, (0, 1)), (3, (-1, 0)), (5, (0, -1)), (7, (1, 0))):                  # gold diamond studs between the cord bands, on all four sides
+            for i in range(turns):
+                y = GRIP[0] + p * (i + (j + .5) / 8) + bh / 2 + p / 2
+                if not GRIP[0] + 2 < y < GRIP[1] - 3: continue
+                o = np.array((ox, 0, oz), float); s_ = np.array((oz, 0, -ox), float); c_ = o * (4.05 if ox else 3.55) + (0, y, 0); E = [c_ + s_ * 2 * a + np.array((0, 2 * b, 0)) for a, b in ((0, 1), (1, 0), (0, -1), (-1, 0))]; top = c_ + o * 1.2
+                for q in range(4):
+                    u = at[0] + (0, 3, 2, 1)[q] * 2; sw.quad("stud", [E[q], E[(q + 1) % 4], top, top], [(u + .2, at[1] + .2), (u + 1.8, at[1] + .2), (u + 1.8, at[1] + 1.8), (u + 1.8, at[1] + 1.8)], (E[q] + E[(q + 1) % 4]) / 2 - c_ + o)
+        by = sorted({88., 96., 186., *[float(p_[0]) for p_ in zig if 90 < p_[0] < 186]})
+        sw.tube("bolt", [(mid(y), y, 0) for y in by], [gap(y) * (.29 if 100 < y < 170 else .46) for y in by], 0, 2.0)
+    def air(sw):                                                                                 # three arcs that leap off the steel and strike it again; both feet stand inside the edge
+        for i, (y, sd, z) in enumerate(((100, -1, 1), (134, 1, -1), (166, -1, 1))):
             f = hl if sd < 0 else hr; pts = []
-            for j in range(6):
-                u = j / 5; b = math.sin(math.pi * u) * 7.5 + (1.6 if j % 2 else -1.2) * (0 < j < 5)
-                yy = min(199, y + 17 * u); pts.append((f(yy) - sd * 1.5 + sd * b, yy, z * math.sin(math.pi * u) * 4 + (h(i, j) - .5) * 1.5))
-            sw.tube("arc", pts, [.1, .5, .6, .6, .45, 0], 0, 2.2)
-        spark = bk.sprite([".c.", "cWc", ".c."], {"c": "39A9E0", "W": "E8FFFF"})
-        for i in range(6): y = 90 + i * 18; sd = 1 if i % 2 else -1; sw.cross(spark, (hr(y) + 8 if sd > 0 else hl(y) - 8) + 3 * h(i, 1), y, (h(i, 2) - .5) * 10, .8)
-    return dict(id="thundercleave", blocks=2.52, seed=2, xl=hl, xr=xr, hull_l=hl, hull_r=lambda y: hr(y) - 1.5 * (70 < y < 171), mid=mid, gap=gap, t=lin([(54, 2.6), (170, 2.1), (188, 1.5), (200, .1)]), bevel=4.5, fuller=1.5, ys=ys,
-                paint=paint, lit=lambda k, a, b: k in (0, 1, 5, 6) and b > 90 or k in (2, 3, 4) and a >= 94, core="rod", hot="EFFFFF", glow=cy, aura="2F8CFF", hilt=hilt, air=air,
-                flame=lambda c: 3.4 + 4.2 * (c % 16 < 4) + 1.2 * math.sin(c * .4), fins=(7.0, 5.5), pulse="0.20 0.45 1.0")
+            for j, (u, b) in enumerate(((0, -3), (.16, 3), (.4, 7.5), (.52, 5), (.8, 8.5), (.9, 3), (1, -3))):
+                yy = y + 23 * u; pts.append((f(yy) + sd * b, yy, z * max(0, b) * .3))
+            sw.tube("arc", pts, [.75, .85, .9, .9, .85, .8, .75], 0, 2.0)
+        spark = bk.sprite(["..W", ".Wc", "WWW", "cW.", "W.."], {"c": "39A9E0", "W": "E8FFFF"})      # a chip of lightning, not a plus sign
+        for y, x, z, k, a in ((92, 22, 3, 1.0, 0), (118, -25, -3, 1.5, 15), (160, 25, 4, 1.25, -20), (184, 17, -2, .8, 10)): sw.cross(spark, x, y, z, k, a)
+    return dict(id="thundercleave", blocks=2.52, seed=2, xl=hl, xr=xr, hull_l=hl, hull_r=hr, base_r=hr, mid=mid, gap=gap, t=lin([(54, 2.6), (170, 2.1), (188, 1.5), (200, .1)]), bevel=4.5, fuller=1.5, ys=ys,
+                paint=paint, lit=lambda k, a, b: True, core="rod", hot="EFFFFF", glow=cy, aura="2F8CFF", hilt=hilt, air=air,
+                flame=lambda c: 4.0 + 2.2 * (1 - (c % 24) / 24) + .8 * math.sin(c * .4), fins=(7.0, 5.5), pulse="0.20 0.45 1.0")
 
 
 def destroyer():
-    """A worn slab of black iron that widens to a broken point: bites out of the edge, holes that show the void, a red vein, a four-leaf guard, black shards of anti magic."""
+    """A worn slab of black iron that widens to a broken point: bites out of the edge, three staggered holes that show the void, a dim red crack from hole to hole, a big four-leaf clover, black shards of anti magic."""
     R = [rgb(c) for c in ("0B090E", "17131B", "241E2A", "352D3D", "5E5468", "A79FB2")]; red = "FF2A3C"
-    hl = lin([(54, -10), (62, -11), (160, -15.5), (182, -16), (196, -4), (200, 5)]); hr = lin([(54, 10), (62, 11), (160, 14), (186, 14.5), (200, 5)])
-    nl = [(92, 0), (95, 3.4), (98, 2.2), (101, 0), (139, 0), (142, 4.4), (147, 1.6), (150, 0), (170, 0), (173, 3), (175, 0)]; nr = [(112, 0), (114, 3), (117, 3.6), (120, 0), (160, 0), (163, 2.6), (166, 0)]
+    hl = lin([(54, -11), (62, -12), (160, -15.5), (182, -16), (196, -4), (200, 5)]); hr = lin([(54, 11), (62, 12), (160, 14.5), (186, 14.5), (200, 5)])
+    nl = [(116, 0), (119, 3.6), (122, 2.2), (126, 0), (178, 0), (181, 2.6), (183, 0)]; nr = [(95, 0), (98, 3), (101, 3.4), (104, 0), (157, 0), (160, 4), (165, 1.4), (168, 0)]
     dl, dr = lin([(54, 0), *nl, (200, 0)]), lin([(54, 0), *nr, (200, 0)])
     xl, xr = lambda y: hl(y) + dl(y), lambda y: hr(y) - dr(y)
-    holes = [(100, 0), (102, 3.4), (106, 5.2), (109, 3.0), (112, 0), (150, 0), (152, 4.2), (156, 9.5), (160, 7.5), (164, 10.5), (168, 5), (171, 0)]
-    gap, mid = lin([(54, 0), *holes, (200, 0)]), lin([(54, 0), (98, 0), (106, -1.5), (114, 0), (148, 0), (158, 1.5), (172, 0), (190, 0), (200, 5)])
-    ys = sorted({54., 62., 76., 88., 128., 182., 186., 191., 196., 200., *[float(p[0]) for p in nl + nr + holes]})
+    holes = [(91, 0), (93, 4.5), (98, 7.4), (103, 5.5), (106, 0), (118, 0), (120, 5), (126, 8.2), (131, 5.2), (134, 0), (146, 0), (149, 6), (155, 11.5), (160, 9.5), (165, 12), (170, 6), (174, 0)]
+    gap, mid = lin([(54, 0), *holes, (200, 0)]), lin([(54, 0), (84, 0), (92, -4), (105, -4), (119, 4.4), (133, 4.4), (147, -3.5), (173, -3.5), (188, 0), (200, 5)])
+    rims = [(91, 106), (118, 134), (146, 174)]
+    ys = sorted({54., 62., 76., 84., 112., 140., 186., 188., 191., 196., 200., *[float(p[0]) for p in nl + nr + holes]})
     def paint(c, x, y, k, X):
         v = steel(R, c, x, y, k, X, 3); col = R[v]; g = None
         if (k in (0, 6)) and h(c // 2, int(x), 4) < .12: col = R[max(1, v - 2)]                       # a chipped, unpolished edge
@@ -366,50 +387,58 @@ def destroyer():
         hole = gap(y) > 0
         if k in (2, 3, 4):
             if hole: col = rgb("8E1626"); g = [*rgb(red), 170]
-            elif y > 66: a = abs(x - (X[3] + X[4]) / 2) < 1.0; col = rgb("E0283A" if a else "5A0F1C"); g = [*rgb(red), 215 if a else 70]
+            elif 82 < y < 187:                                                                    # an uneven crack, one pixel wide: bright where it leaves a hole, almost out between them
+                d = min(min(abs(y - a), abs(y - b)) for a, b in rims); f = max(.16, 1 - d / 7); a = abs(x - (X[3] + X[4]) / 2 - (1 if h(c // 3, 31) > .6 else -1 if h(c // 3, 31) < .3 else 0)) < .55
+                if a and (f > .4 or h(c // 2, 33) > .25): col = mix(rgb("4A0D18"), rgb("E0283A"), f); g = [*rgb(red), 40 + 170 * f]
         elif k in (1, 5) and y > 66:
             d = min(abs(x - X[2]), abs(x - X[5]))
-            if hole and d < 2.5 or h(c // 3, int(x), 21) < .5 * max(0, 1 - d / 3.5): col = mix(col, rgb("7A1424"), .7); g = [*rgb(red), 60]            # the vein bleeds into the iron
+            if hole and (d < 1 or h(c // 3, int(x), 21) < .5 * max(0, 1 - d / 3.5)): col = mix(col, rgb("7A1424"), .7); g = [*rgb(red), 50]            # the vein bleeds into the iron
         return col, g
     def hilt(sw):
-        n = 41; c0 = n / 2; polys = []; holes_ = []
-        for q in range(4):
-            a = math.pi / 4 + q * math.pi / 2; ca, sa = math.cos(a), math.sin(a)
-            loc = [(2, 0), (6, 5.4), (11, 8.8), (16, 8.4), (18.6, 4.6), (16.2, 0), (18.6, -4.6), (16, -8.4), (11, -8.8), (6, -5.4)]                                 # a heart-shaped leaf
-            polys.append([(c0 + ca * u - sa * v, c0 + sa * u + ca * v) for u, v in loc])
-            holes_.append([(c0 + ca * u - sa * v, c0 + sa * u + ca * v) for u, v in ((8, 0), (11, 2.4), (13.6, 0), (11, -2.4))])
-        IRON = ("0D0A10", "1C1721", "30283A", "4C4259", "8E839C")
-        img = relief(polys, n, n, IRON, holes_); g = np.zeros_like(img)
-        on = img[..., 3] > 0
-        for y in range(1, n - 1):                                                                # a red light round the cut in each leaf
-            for x in range(1, n - 1):
-                if on[y, x] and any(math.hypot(x + .5 - c0 - 11 * math.cos(math.pi / 4 + q * math.pi / 2), y + .5 - c0 - 11 * math.sin(math.pi / 4 + q * math.pi / 2)) < 3.6 for q in range(4)):
-                    img[y, x, :3] = rgb("8A1626"); g[y, x] = [*rgb(red), 120]
-        sw.flat("clover", img, 0, 53, 4.8, g)
-        sw.flat("hub", relief([[(8, 0), (14, 2), (16, 8), (14, 14), (8, 16), (2, 14), (0, 8), (2, 2)]], 16, 16, IRON), 0, 53, 7.6)
-        sw.gem(0, 53, 8, 8, 3.8, 1.8, ("3A0610", "7E0E1E", "C81A2E", "FF4A54", "FFC0B8"))
-        sw.ring(43, 45.5, 10, 9, IRON); sw.ring(7, 9.5, 10, 9, IRON); sw.ring(2.5, 7, 12.5, 10.5, IRON, rivet=4); sw.ring(0, 2.5, 5, 4, IRON, w1=11.5, d1=9.5)
+        n, cy = 48, 61; c0 = n / 2                                                              # the old clover: four heart-shaped leaves on the diagonals, half again as wide as the blade
+        def leaf(x, y):
+            for q in range(4):
+                a = math.pi / 4 + q * math.pi / 2; u = (x - c0) * math.cos(a) + (y - c0) * math.sin(a); v = abs((y - c0) * math.cos(a) - (x - c0) * math.sin(a))
+                if (math.hypot(u - 17.3, v - 5.2) < 7.8 or 1 < u < 17 and v < u * .82) and not (u > 21 and v < (u - 21) * .7): return True
+            return False
+        on = np.array([[leaf(x + .5, y + .5) for x in range(n)] for y in range(n)]); I = [rgb(c) for c in ("0D0A10", "1C1721", "2B2433", "5A5068", "A096AE")]
+        img, g = np.zeros((n, n, 4)), np.zeros((n, n, 4)); off = [(x, y) for y in range(-1, n + 1) for x in range(-1, n + 1) if not (0 <= x < n and 0 <= y < n and on[y, x])]; O = np.array(off, float)
+        for y in range(n):
+            for x in range(n):
+                if not on[y, x]: continue
+                D = O - (x, y); q = np.hypot(D[:, 0], D[:, 1]); d = q.min(); w = D[q.argmin()]; lit = -(w[0] + 1.4 * w[1]) < 0                 # which way the nearest edge lies: rims that face down are darker
+                img[y, x] = [*(I[4 if not lit else 3] if d < 1.2 else I[2] if d < 3 else I[1]), 255]
+                if 4 <= d < 4.9: img[y, x, :3] = rgb("64131F"); g[y, x] = [*rgb(red), 34]                                                # a thin dark-red line inside each leaf
+        sw.flat("clover", img, 0, cy, 4.8, g)
+        IRON = ("0D0A10", "1C1721", "30283A", "5A5068", "A096AE")
+        star = np.zeros((21, 21, 4)); sg = np.zeros((21, 21, 4))                                    # the red four-point star of the old hub
+        for y in range(21):
+            for x in range(21):
+                u, v = sorted((abs(x - 10), abs(y - 10))); e = v + 1.5 * u
+                if e <= 10.4: star[y, x] = [*rgb("E0283A" if e < 5 else "B0182A" if e < 8.2 else "7A101E"), 255]; sg[y, x] = [*rgb(red), 90 if e < 8 else 50]
+        sw.flat("star", star, 0, cy, 6.4, sg)
+        sw.gem(0, cy, 7, 7, 3.2, 2.0, ("3A0610", "7E0E1E", "C81A2E", "FF4A54", "FFC0B8"))
+        sw.ring(43, 45.5, 10, 9, IRON); sw.ring(45.5, 58, 7.4, 6, IRON); sw.ring(7, 9.5, 10, 9, IRON); sw.ring(2.5, 7, 12.5, 10.5, IRON, rivet=4); sw.ring(0, 2.5, 5, 4, IRON, w1=11.5, d1=9.5)
         sw.gem(0, 4.8, 4, 4, 5.2, .9, ("3A0610", "7E0E1E", "C81A2E", "FF4A54", "FFC0B8"))
-        sw.grip(8, 7, ("1A1418", "2A2026"), ("8B8078", "B9AEA2", "E4DACB"), 8, 3.2)                              # an old bandage
+        sw.grip(8, 7, ("0D0A10", "17121A"), ("17131B", "2E2734", "5E5468"), 8, 3.2)                              # black, as it was
     def air(sw):                                                                                 # black shards torn from the bites, each with a red heart line
-        a = np.zeros((4, 4, 4)); a[..., 3] = 255; g = np.zeros((4, 4, 4))
-        for y in range(4):
-            for x in range(4): a[y, x, :3] = rgb("1C141F" if x < 2 else "3A2C3E")
-        a[:, 0, :3] = rgb("C81A2E"); g[:, 0] = [*rgb(red), 230]
-        at = sw.alloc(a, g); uv = [(at[0] + .1, at[1] + .1), (at[0] + 3.9, at[1] + .1), (at[0] + 3.9, at[1] + 3.9), (at[0] + .1, at[1] + 3.9)]
-        for i, (y, sd, r) in enumerate(((96, -1, 1.7), (108, -1, 1.1), (118, 1, 1.6), (131, 1, 1.0), (146, -1, 2.1), (155, -1, 1.2), (165, 1, 1.5), (176, -1, 1.7), (184, 1, 1.1))):
-            x = (hr(y) + 4.5 if sd > 0 else hl(y) - 4.5) + sd * 4 * h(i, 3); z = (h(i, 9) - .5) * 7; t = np.array((x + sd * r, y + r * 2.6, z)); b = np.array((x - sd * r * .4, y - r * 1.7, z))
+        a = np.zeros((8, 8, 4)); a[..., 3] = 255; g = np.zeros((8, 8, 4))
+        a[:, :4, :3] = rgb("1E1724"); a[:, 4:, :3] = rgb("5E5068"); a[0, :, :3] = rgb("8A1626"); g[0, :] = [*rgb(red), 150]
+        at = sw.alloc(a, g)
+        for i, (y, sd, r) in enumerate(((101, 1, 2.7), (121, -1, 3.3), (143, 1, 2.3), (163, 1, 3.6), (181, -1, 2.6))):
+            x = (hr(y) + 7 if sd > 0 else hl(y) - 7) + sd * 4 * h(i, 3); z = (h(i, 9) - .5) * 7; t = np.array((x + sd * r, y + r * 2.6, z)); b = np.array((x - sd * r * .4, y - r * 1.7, z))
             E = [np.array((x + r * u, y, z + r * v)) for u, v in ((1, 0), (0, 1), (-1, 0), (0, -1))]
             for j in range(4):
+                u0 = at[0] + (4 if (j in (1, 2)) == (sd > 0) else 0); uv = [(u0 + .1, at[1] + .4), (u0 + 3.9, at[1] + .4), (u0 + 3.9, at[1] + 7.9), (u0 + .1, at[1] + 7.9)]       # two dark and two lighter facets, a red waist
                 o = (E[j] + E[(j + 1) % 4]) / 2 - (x, y, z)
                 for ap in (t, b):
                     for ly, e in ((0, 1), (2, 1.04)):
                         cc = np.array((x, y, z)); q = [cc + (p - cc) * e for p in (E[j], E[(j + 1) % 4], ap, ap)]
                         sw.quad("shard" + ("_light" if ly else ""), q, uv, o + (0, (1 if ap is t else -1) * .3, 0), ly)
-        ember = bk.sprite(["c.", "Wc", "c."], {"c": "C01428", "W": "FF8A70"})
-        for i in range(7): y = 76 + i * 17; sd = -1 if i % 2 else 1; sw.cross(ember, (hr(y) + 7 if sd > 0 else hl(y) - 7) + sd * 4 * h(i, 13), y, (h(i, 14) - .5) * 9, .8)
-    return dict(id="demon_destroyer_sword", blocks=2.75, seed=3, xl=xl, xr=xr, hull_l=xl, hull_r=xr, hug=True, mid=mid, gap=gap, t=lin([(54, 2.9), (180, 2.5), (196, 1.5), (200, .1)]), bevel=4.6, fuller=1.7, ys=ys,
-                paint=paint, lit=lambda k, a, b: k in (1, 2, 3, 4, 5) and a >= 62, core="void", hot="FFD0C0", glow=red, aura="B00A2A", hilt=hilt, air=air,
+        ember = bk.sprite(["..c", ".cW", "cWW", "cWc", ".c."], {"c": "6E0812", "W": "CC2620"})        # a lick of flame
+        for y, x, z, k, a in ((92, -21, 3, 1.0, -8), (133, 25, -3, 1.5, 12), (150, -26, 4, 1.2, -15), (190, 13, 2, .8, 0)): sw.cross(ember, x, y, z, k, a)
+    return dict(id="demon_destroyer_sword", blocks=2.98, hand=24, seed=3, xl=xl, xr=xr, hull_l=xl, hull_r=xr, hug=True, mid=mid, gap=gap, t=lin([(54, 2.9), (180, 2.5), (196, 1.5), (200, .1)]), bevel=4.0, fuller=1.2, ys=ys,
+                paint=paint, lit=lambda k, a, b: k in (1, 2, 3, 4, 5) and a >= 62, core="void", hot="FFD0C0", glow=red, aura="5A000C", aura_core="98000F", aura_max=88, hilt=hilt, air=air,
                 flame=lambda c: 3.6 + 2.4 * math.sin(c * .31) + 2.2 * math.sin(c * .77 + 1) * (c % 3 > 0), fins=(8.5, 6.0), pulse="0.09 0.5 1.0")
 
 
@@ -466,7 +495,7 @@ def export(sw):
     ds = json.load(open(os.path.join(MOD, "models/item", idn + ".json")))["display"]["thirdperson_righthand"]["scale"][0]
     sc = S["blocks"] / (L * ds); o_ = .5 - L * sc / 2 * math.cos(math.pi / 4)                # the sword's middle on the item's middle
     head = ["# PREVIEW, not in the mod: docs/owner/art/follower_rework/weapons/greatswords/tools/build_greatswords.py (scripted bpy %s)" % bpy.app.version_string,
-            "place %.5f %.5f 45.000 %.6f 0.000" % (o_, o_, sc), "grip %.3f" % (33 / L), "orient manual", "gripxyz 0.000 33.000 0.000", "glow FFFFFF " + S["pulse"]] + ["# part %s %d %d" % i for i in info]
+            "place %.5f %.5f 45.000 %.6f 0.000" % (o_, o_, sc), "grip %.3f" % (S.get("hand", 33) / L), "orient manual", "gripxyz 0.000 %.3f 0.000" % S.get("hand", 33), "glow FFFFFF " + S["pulse"]] + ["# part %s %d %d" % i for i in info]
     open(os.path.join(OUT, idn + ".txt"), "w").write("\n".join(head + lines) + "\n")
     print(idn, "quads", q0, {k: sum(q[1] == k for q in sw.q) for k in (0, 1, 2)}, "skin", AT, "x", rows, "rows used", sw.y + sw.row)
 

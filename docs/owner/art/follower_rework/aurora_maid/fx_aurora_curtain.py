@@ -1,7 +1,7 @@
 """Aurora Curtain: her ribbon coils down into a bell round her, closed by a lily, and bursts into petals (guard, 5 s Resistance)"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from aurora_fx import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 40, (6, 17, 33), 7.4, (0, 1.65, 0), -28
+DURATION, MOMENTS, SIZE, CENTER, YAW = 40, (6, 17, 33), 8.7, (0, 1.75, 0), -28
 
 def pose(t): k = ease(t / 6) * (1 - ease((t - 28) / 8)); return {"arm_r": [30 + 10 * k, 16 + 22 * k, 0], "arm_l": [80, 22 + 12 * k, 0]}
 

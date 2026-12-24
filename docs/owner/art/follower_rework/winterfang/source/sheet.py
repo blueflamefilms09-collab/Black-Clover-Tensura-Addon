@@ -9,6 +9,10 @@ def close(spec):
     for label, yaw, pitch, c, size in (("face", 0, 3, (0, 1.7, 0), 1.15), ("face, three-quarter", 40, 8, (0, 1.68, 0), 1.3), ("from his left", -50, 10, (0, 1.2, 0), 2.1), ("tail and mane", 150, 14, (0, 1.05, -.4), 2.3)):
         v = P.View(390, 460, yaw, pitch, size, c); f.draw(v); tiles.append((label, v.image()))
     return P.sheet(tiles, 4, f.name + ": close", "")
+def look(spec):                                                # P.look, but one fixed scale, so before and after can be compared
+    f = P.Follower(spec); tiles = []
+    for label, yaw, pitch in (("front", 0, 5), ("three-quarter", 35, 14), ("right side", 90, 5), ("back", 180, 5)): v = P.View(390, 520, yaw, pitch, 2.35, (0, 1.12, -.12)); f.draw(v); tiles.append((label, v.image()))
+    return P.sheet(tiles, 4, f.name, f"{f.cubes} cubes on top of the skin, weapon {f.weapon_quads} quads each")
 def swing(spec):
     f = P.Follower(spec); tiles = []
     for name, k in (("right arm and left leg 45 forward", 1), ("the other way", -1)):
@@ -31,5 +35,5 @@ if __name__ == "__main__":
     a = sys.argv[1:]
     if a[0] == "effect": im = effect(a[1], a[3]); out = a[2]
     elif a[0] == "pair": x, y = P.Image.open(a[1]), P.Image.open(a[2]); im = P.Image.new("RGB", (max(x.width, y.width), x.height + y.height)); im.paste(x, (0, 0)); im.paste(y, (0, x.height)); out = a[3]
-    else: im = {"look": P.look, "close": close, "swing": swing}[a[0]](a[1]); out = a[2]
+    else: im = {"look": look, "close": close, "swing": swing}[a[0]](a[1]); out = a[2]
     im.save(out); print("wrote", out)

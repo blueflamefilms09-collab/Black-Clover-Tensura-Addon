@@ -2,10 +2,11 @@
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seraph import *
 DURATION, MOMENTS = 58, (13, 31, 47)
-VIEWS = ((-50, 8, 11.5, (0, 3.7, .2)), (-56, 14, 21, (0, 2.6, 10.5)), (-56, 14, 21, (0, 2.6, 10.5))); BACK = (-160, 24, 17, (0, 2.0, 8))
+VIEWS = ((-50, 8, 13, (0, 4.2, .2)), (-56, 14, 21, (0, 2.6, 10.5)), (-56, 14, 21, (0, 2.6, 10.5))); BACK = (-160, 24, 17, (0, 2.0, 8))
 N, STEP = 7, 2.9                                             # seven windows on 22 blocks
 def swing(t): return np.radians(mix(118, 4, heavy((t - 14) / 6)) if t > 14 else 118 - 8 * sin(t * .3) * (1 - t / 14))
-def pose(t): k = heavy((t - 14) / 6); return {"arm_r": [mix(150, 74, k), 0, -8], "arm_l": [mix(146, 70, k), -14, 0]}
+def arm(t): return 101 - 90 + float(np.degrees(swing(t)))     # the halberd stands 101 degrees off a hanging arm (its item display), so her own halberd lies inside the great one
+def pose(t): return {"arm_r": [arm(t), 0, 0], "arm_l": [arm(t) - 6, -16, 0]}
 
 def window(m, z, h, crack, k):
     """a lancet window that stands along the lane: gold frame, six lights of coloured glass, a white star; the pillar is shared with the next one. Broken: the glass flies, the frame comes apart and sinks"""
@@ -28,7 +29,7 @@ def window(m, z, h, crack, k):
         for j in range(5): a = j * 2.4 + k; e = ease(crack); m.gem((sin(a) * 1.8 * e, .6 + .75 * j * q + (.7 * e - 2.4 * heavy(crack)) * (.6 + .2 * j), z + cos(a) * (.6 + .8 * e)), (sin(a), 1.2 - e, cos(a)), .34 * (1 - .75 * crack), 1.25 * (1 - .6 * crack), (NAVY, SKY, HOT, CORE, PORC)[j], a + crack * 5, lit=j != 2)
 
 def effect(m, t):
-    build, gone = ease(t / 12), ease((t - 21) / 6); a = swing(t); hand = V(-.55 * (1 - heavy((t - 14) / 6)), 1.75, .35); d = V(0, sin(a), cos(a)); e = V(0, -cos(a), sin(a)); x = V(1., 0, 0)     # d = along the glaive, e = its cutting side
+    build, gone = ease(t / 12), ease((t - 21) / 6); a = swing(t); th = np.radians(arm(t)); hand = V(-.31, 1.375 - .55 * cos(th), .55 * sin(th)); d = V(0, sin(a), cos(a)); e = V(0, -cos(a), sin(a)); x = V(1., 0, 0)     # d = along the glaive, e = its cutting side
     at = lambda along, side=0.: hand + d * along + e * side
     # 1 the great glaive: shaft, collars, rose window with the core, a blade of five porcelain plates with a white edge. It comes together from its pieces
     if gone < 1:
@@ -39,6 +40,7 @@ def effect(m, t):
             u = k / 4; c = at(4.1 + k * .62, -.12 + .5 * u * u - .12 * k) + V((k & 1) * 2 - 1., .4, 0) * (f * 2.2 + gone * 1.6) * (.6 + .2 * k); wide = (.42, .5, .46, .36, .2)[k] * (1 - gone); q = .34 * (1 - .5 * f)
             lean = unit(d + e * (-.12 + .16 * k * .4)); s = unit(np.cross(x, lean)); s = s if s @ e > 0 else -s
             m.box(c, lean * q, s * wide, x * .09, PORC); m.box(c + s * wide, lean * q, s * .06, x * .05, HOT, lit=False); m.box(c - s * wide * .55, lean * q, s * .05, x * .12, GOLD)
+            if k == 4: m.gem(c + lean * (q + .2) + s * .06, lean, .19 * (1 - gone), 1.0 * build, HOT, lit=False)      # the point
         for k in range(3): feather(m, at(3.5 + k * .28, -.35), -e + d * (.2 + .45 * k), x, 1.15 * build * (1 - gone), .26)             # the wing on its back
     # 2 halo blades wind down the shaft while it gathers, against the glaive's own turn
     if t < 17:

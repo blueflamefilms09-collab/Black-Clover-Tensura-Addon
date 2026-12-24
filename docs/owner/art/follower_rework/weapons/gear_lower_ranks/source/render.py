@@ -1,4 +1,4 @@
-"""OFFLINE previews of the weapon mesh files (never in-game pictures).   <python with bpy> render.py sheet|hand|close [id ...]   -> ../renders/
+"""OFFLINE previews of the weapon mesh files (never in-game pictures).   <python with bpy> render.py sheet|hand|aura|distance|overview [id ...]   -> ../renders/
 
 Blender (Cycles) only as a rasteriser: it draws the .txt / .png files of ../meshes (AFTER) and of the mod (BEFORE) the way client/WeaponRenderer does: nearest texels,
 vanilla's two-light item shading, backfaces culled, the glow layer and the light cards added on top (colour x alpha). Orbit groups stand at their start angle.
@@ -34,7 +34,6 @@ INFO = {
     "timekeepers_bulwark": ("clockwork", 0, "sword:diamond", "timekeepers_bulwark", 0, "Clockwork Golem (SSSR tank) - Timekeeper's Bulwark"),
 }
 SHIELDS = {"monolith_shield", "timekeepers_bulwark"}
-STAFFS = {"cantors_cinderstaff", "aurora_crook"}
 
 
 def reset(bg):
@@ -141,7 +140,7 @@ class Weapon:
     def __init__(self, item, old=False, suffix=""):
         d = os.path.join(MOD, "weapon_meshes") if old else NEW
         sk = os.path.join(MOD, "textures", "entity", "weapon") if old else NEW
-        self.lay, self.grip, self.gripxyz = {}, None, None
+        self.lay, self.grip, self.gripxyz, self.orb = {}, None, None, {}
         for line in open(os.path.join(d, item + suffix + ".txt")):
             v = line.split()
             if not v:
@@ -152,6 +151,9 @@ class Weapon:
                 self.grip = float(v[1])
             elif v[0] == "gripxyz":
                 self.gripxyz = Vector([float(x) for x in v[1:4]])
+            elif v[0] == "orbit":                                          # start angle of a turning group
+                c, ax = Vector([float(x) for x in v[2:5]]), Vector([float(x) for x in v[5:8]])
+                self.orb[int(v[1])] = T(c) @ Matrix.Rotation(R(float(v[9])), 4, ax) @ T(-c)
             elif v[0] == "glow":
                 self.glow = tuple(int(v[1][i:i + 2], 16) / 255 * float(v[4]) for i in (0, 2, 4))
             elif v[0] in ("q", "qn"):
@@ -168,9 +170,11 @@ class Weapon:
         P = np.concatenate([q[:, :3] for l in self.lay.values() for q, _ in l])
         self.box = P.min(0), P.max(0)
 
-    def objects(self, M):
-        body, glow = material(image(self.skin)), material(image(self.gtex), self.glow) if self.gtex else None
+    def objects(self, M, pulse=1.0):
+        body, glow = material(image(self.skin)), material(image(self.gtex), tuple(c * pulse for c in self.glow)) if self.gtex else None
+        M0 = M
         for l, qs in self.lay.items():
+            M = M0 @ self.orb.get(l, Matrix.Identity(4))
             uv = lambda a: np.concatenate([a[:, :3], a[:, 3:] / 128], 1)
             if l != 2:
                 mesh_obj([uv(a) for a, _ in qs], body, f"b{l}").matrix_world = M
@@ -211,10 +215,10 @@ def font(n):
     return ImageFont.load_default(n)
 
 
-def view(w, yaw, pitch, size, bg=BG, ctr=None, span=None):
+def view(w, yaw, pitch, size, bg=BG, ctr=None, span=None, pulse=1.0):
     """one tile of a weapon standing upright (mesh space)"""
     reset(bg)
-    w.objects(Matrix.Identity(4))
+    w.objects(Matrix.Identity(4), pulse)
     lo, hi = w.box
     c = Vector(ctr) if ctr else Vector((lo + hi) / 2)
     span = span or (hi[1] - lo[1]) * 1.06
@@ -231,20 +235,21 @@ def label(im, text, sub=None, n=17):
     return im
 
 
-HEAD = dict(cantors_cinderstaff=((0, 71, 0), 38), aurora_crook=((7, 69, 0), 40), zephyrs_sigh=((0, 95, 0), 48), seraph_wing_halberd=((0, 95, 0), 46), sunbrand=((0, 6, 0), 48),
-            nightfalls_reach=((0, 0, 0), 34), cairnbreaker_maul=((0, 50, 0), 34), monolith_shield=((0, 0, 0), 52), timekeepers_bulwark=((0, 0, 0), 52))
+HEAD = dict(cantors_cinderstaff=((0, 75, 0), 38), aurora_crook=((-7, 69, 0), 40), zephyrs_sigh=((0, 95, 0), 48), seraph_wing_halberd=((0, 101, 0), 60), sunbrand=((0, 6, 0), 48),
+            nightfalls_reach=((0, 0, 0), 34), cairnbreaker_maul=((0, 50, 0), 38), monolith_shield=((0, 0, 0), 52), timekeepers_bulwark=((0, 0, 0), 52))
 
 
 def sheet(item):
     old, new = Weapon(INFO[item][3], True), Weapon(item)
     fy, H = INFO[item][4], 860
-    wide = 430 if item in SHIELDS or item == "sunbrand" or item == "seraph_wing_halberd" else 330
+    wide = 430 if item in SHIELDS or item == "sunbrand" or item in ("seraph_wing_halberd", "cairnbreaker_maul") else 330
     if item in SHIELDS:
         H = 520
-    t = [label(view(old, fy, 0, (wide, H)), "BEFORE", "registered model, no follower holds it"), label(view(new, fy, 0, (wide, H)), "AFTER front"),
-         label(view(new, fy + 90, 0, (wide - 60, H)), "side"), label(view(new, fy + (145 if item in SHIELDS else 35), 16, (wide, H)), "back 3/4" if item in SHIELDS else "3/4")]
+    fn = 180 if item == "nightfalls_reach" else fy
+    t = [label(view(old, fy, 0, (wide, H)), "BEFORE", "registered model, no follower holds it"), label(view(new, fn, 0, (wide, H)), "AFTER front"),
+         label(view(new, fn + 90, 0, (wide - 60, H)), "side"), label(view(new, fn + (145 if item in SHIELDS else 35), 16, (wide, H)), "back 3/4" if item in SHIELDS else "3/4")]
     c, sp = HEAD[item]
-    t.append(label(view(new, fy + 28, 14, (H if H < 600 else 700, H), ctr=c, span=sp), "close"))
+    t.append(label(view(new, fn + 28, 14, (H if H < 600 else 700, H), ctr=c, span=sp), "close"))
     save(t, INFO[item][5], item + "_sheet.png")
 
 
@@ -296,7 +301,7 @@ SHIELD_L = dict(r=(0, 90, 0), t=(10, 6, 12), s=1.0)
 SHIELD_R = dict(r=(0, 90, 0), t=(10, 6, -4), s=1.0)
 
 
-def held(M, disp, left=False, item=None, grip=None, turn=0, slim=False):
+def held(M, disp, left=False, item=None, grip=None, slim=False):
     """item space -> world for a stack in the hand of arm matrix M (ItemInHandLayer + ItemTransform.apply); grip (item space) lands in the fist, as WeaponRenderer's grip rule does"""
     i = -1 if left else 1
     px = Matrix.Scale(16, 4)
@@ -305,8 +310,6 @@ def held(M, disp, left=False, item=None, grip=None, turn=0, slim=False):
     if grip is not None:
         fist = M @ Vector(((-1 if not slim else -.5) * i, 9.0, 0))
         base = T(fist - base @ grip) @ base
-        if turn:
-            base = T(fist) @ Rx(turn) @ T(-fist) @ base
     return WORLD @ base
 
 
@@ -334,52 +337,136 @@ def vanilla(kind, M):
     mesh_obj(F, material(image(path), cull=False), "vanilla").matrix_world = M
 
 
-def hold(item, what):
+def hold(item, what, suffix=""):
+    """what: today, old or after; suffix: the bow's draw stage (the arms go up with it). Returns the box of what is held, in the world."""
     npc, slim, today, oldid = INFO[item][:4]
     reset(DAY)
     ra, la, legs = [-18, 0, 4], [2, 0, -4], (8, -8)
-    if what == "after":
-        if item in STAFFS:
-            ra = [-38, 0, 6]
-        if item == "nightfalls_reach":
-            ra, la = [-90, -6, 0], [-88, 40, 0]
+    if suffix:
+        ra, la = [-90, -6, 0], [-88, 40, 0]
     if item in SHIELDS and what != "today":
         la = [-22, 10, -4]
     Mr, Ml = figure(npc, slim, ra, la, legs)
+    if today and (what == "today" or npc == "clockwork"):               # the Golem keeps his sword next to the shield
+        vanilla(today, held(Mr, BOW if today == "bow" else HANDHELD))
     if what == "today":
-        if today:
-            vanilla(today, held(Mr, BOW if today == "bow" else HANDHELD))
-        elif item == "monolith_shield":
+        if item == "monolith_shield":
             vanilla("sword:iron", held(Mr, HANDHELD))
-        return
+        return None
     ids = [(item if what == "after" else oldid, item in SHIELDS)]
     if npc == "stonehide":                                              # he carries both
         ids = [("cairnbreaker_maul", False), ("monolith_shield", True)]
+    box = None
     for i, sh in ids:
-        w = Weapon(i, what != "after", "_pull3" if i == "nightfalls_reach" and what == "after" else "")
-        if sh:
-            w.objects(held(Ml, SHIELD_L, True) @ w.item())
+        w = Weapon(i, what != "after", suffix)
+        P = np.concatenate([q[:, :3] for l, qs in w.lay.items() if l < 3 for q, _ in qs])
+        if sh:                                                          # ShieldFrame.fit + ARM_GAP: a shield ignores the mesh's place line
+            lo, hi = P.min(0), P.max(0)
+            f = min(1.1 / (hi[0] - lo[0]), 1.0 / (hi[1] - lo[1]))
+            z = 2 / 16 - f * hi[2]
+            z += max(0, -.25 - (z + f * lo[2]))
+            M = held(Ml, SHIELD_L, True) @ T((-f * (lo[0] + hi[0]) / 2, -f * (lo[1] + hi[1]) / 2, z + .14)) @ Matrix.Scale(f, 4)
         else:
-            g = w.item() @ w.gripxyz
-            w.objects(held(Mr, BOW if "nightfall" in i else HANDHELD, grip=g, turn=(TURN.get(i, 0) if what == "after" else 0), slim=slim) @ w.item())
+            M = held(Mr, BOW if "nightfall" in i else HANDHELD, grip=w.item() @ w.gripxyz, slim=slim) @ w.item()
+        w.objects(M)
+        if i == item or box is None:
+            q = np.array([M @ Vector(p) for l, qs in w.lay.items() for g, _ in qs for p in g[:, :3]])
+            box = q.min(0), q.max(0)
+    return box
 
 
-TURN = dict(cantors_cinderstaff=-110, aurora_crook=-110)               # followers only: a caster at rest carries the staff upright
+def side(item, suffix="", h=760):
+    """from the side, framed so that the whole weapon fits, tip and butt"""
+    lo, hi = hold(item, "after", suffix)
+    z0, z1 = min(lo[2], -.45) - .15, max(hi[2], .45) + .15
+    wide = int(h * min(1.75, max(.8, (z1 - z0) / 2.35)))
+    span = max(2.35, (z1 - z0) * h / wide)
+    c = (z0 + z1) / 2
+    d = span / 2 / math.tan(R(8))
+    return shoot(((-d if item in SHIELDS else d), 1.02, c), (0, 1.02, c), 0, (wide, h), os.path.join(TMP, "h.png"), fov=16)
 
 
 def hand(item):
     out = []
-    for what, t, s in (("today", "TODAY IN GAME", "stand-in for the vanilla item" if INFO[item][2] or item == "monolith_shield" else "empty hands"), ("old", "EXISTING MODEL", "registered, but not given to followers"), ("after", "REMADE", None)):
+    bow = item == "nightfalls_reach"
+    front = lambda: shoot(Vector((1.6, 1.55, -5.4)), (.1, 1.12, -.12), 0, (520, 760), os.path.join(TMP, "h.png"), fov=29)
+    note = {"timekeepers_bulwark": "his sword stays in the right hand"}.get(item)
+    for what, t, s in (("today", "TODAY IN GAME", "stand-in for the vanilla item" if INFO[item][2] or item == "monolith_shield" else "empty hands"), ("old", "EXISTING MODEL", "registered, but not given to followers"), ("after", "REMADE", "same pose, at rest" if bow else note)):
         hold(item, what)
-        eye = Vector((1.6, 1.55, -5.4))
-        a = shoot(eye, (.1, 1.12, -.12), 0, (520, 760), os.path.join(TMP, "h.png"), fov=29)
-        out.append(label(a, t, s))
-        if what == "after":
-            b = shoot((5.6, 1.4, -.9), (0, 1.12, -.3), 0, (520, 760), os.path.join(TMP, "h.png"), fov=29)
-            out.append(label(b, "REMADE, side"))
+        out.append(label(front(), t, s))
+    if item in SHIELDS:                                                 # 3/4 from his shield side, where the face shows
+        out.append(label(shoot(Vector((-5.0, 1.75, -3.4)), (-.15, 1.08, -.1), 0, (560, 760), os.path.join(TMP, "h.png"), fov=27), "REMADE, 3/4 front"))
+    out.append(label(side(item), "REMADE, side"))
+    if bow:
+        hold(item, "after", "_pull3")
+        out += [label(front(), "REMADE, full draw"), label(side(item, "_pull3"), "full draw, side")]
     save(out, INFO[item][5] + "   in hand", item + "_hand.png", "Offline render on a box figure with the follower's real skin (no armour), held by the item's display transform. Not an in-game picture.")
 
 
+SKY = ((.62, .74, .95), (.47, .65, .98))
+
+
+def aura(items):
+    """every weapon's glow on a dark and on a sky background, at the top and at the low end of its pulse"""
+    rows = []
+    for i in items:
+        w = Weapon(i)
+        low = [float(l.split()[3]) for l in open(os.path.join(NEW, i + ".txt")) if l.startswith("glow")][0]
+        c, sp = HEAD[i]
+        y = 90 if i == "nightfalls_reach" else 0
+        row = [label(view(w, y + 25, 10, (300, 300), bg, c, sp, p), t, n=13) for bg, p, t in ((BG, 1, i), (BG, low, "low pulse %.2f" % low), (SKY, 1, "sky"), (SKY, low, "sky, low pulse"))]
+        im = Image.new("RGB", (1212, 300))
+        for n, t in enumerate(row):
+            im.paste(t, (n * 304, 0))
+        rows.append(im)
+    for n in range(0, len(rows), 5):
+        g = rows[n:n + 5]
+        im = Image.new("RGB", (1212, 304 * len(g)))
+        for j, q in enumerate(g):
+            im.paste(q, (0, j * 304))
+        save([im], "Glow at both ends of its pulse, dark and sky", f"glow_check_{n // 5 + 1}.png", "Offline render of the mesh files. Not an in-game picture.")
+
+
+def distance(items):
+    """all nine 64 pixels tall, as they would be drawn a few blocks away: real size, then the same pixels enlarged"""
+    row = []
+    for bg in (BG, SKY):
+        im = Image.new("RGB", (9 * 72, 64), tuple(int(255 * c) for c in bg[0]))
+        for n, i in enumerate(items):
+            im.paste(view(Weapon(i), 90 + 20 if i == "nightfalls_reach" else 20, 6, (72, 64), bg), (n * 72, 0))
+        row.append(im)
+    a = Image.new("RGB", (9 * 72 * 3, 64 * 2 + 64 * 3 * 2 + 12), (14, 15, 20))
+    a.paste(row[0], (0, 0)); a.paste(row[1], (9 * 72 + 8, 0))
+    for n, q in enumerate(row):
+        a.paste(q.resize((q.width * 3, q.height * 3), Image.NEAREST), (0, 64 + 8 + n * 196))
+    save([a], "All nine at 64 pixels high (top: real size, below: the same pixels three times larger)", "distance_64px.png", "Offline render of the mesh files. Not an in-game picture.")
+
+
+def overview(items):
+    """before / after of all nine, cut from the finished sheets"""
+    cell, H = (616, 560), 520
+    im = Image.new("RGB", (cell[0] * 3 + 16, 70 + cell[1] * 3), (14, 15, 20))
+    d = ImageDraw.Draw(im)
+    d.text((12, 8), "Lower-rank follower weapons: BEFORE (shipped model) and AFTER (remake)", fill=(245, 240, 225), font=font(24))
+    d.text((12, 40), "Offline Blender renders of the mesh files, not in-game pictures. Before and after are not to one scale.", fill=(150, 155, 170), font=font(14))
+    for n, i in enumerate(items):
+        s = Image.open(os.path.join(OUT, i + "_sheet.png"))
+        h = s.height - 62
+        wide = 430 if h < 600 or i in ("sunbrand", "seraph_wing_halberd", "cairnbreaker_maul") else 330
+        x, y = 12 + n % 3 * cell[0], 66 + n // 3 * cell[1]
+        d.text((x, y), INFO[i][5].split(" - ")[1], fill=(240, 236, 225), font=font(18))
+        for j in (0, 1):
+            t = s.crop((j * (wide + 4), 36, j * (wide + 4) + wide, 36 + h))
+            k = min(300 / t.width, H / t.height)
+            t = t.resize((int(t.width * k), int(t.height * k)), Image.LANCZOS)
+            im.paste(t, (x + j * 304 + (300 - t.width) // 2, y + 28 + (H - t.height) // 2))
+    im.save(os.path.join(OUT, "overview_before_after.png"), optimize=True)
+
+
 if __name__ == "__main__":
-    for i in sys.argv[2:] or INFO:
-        {"sheet": sheet, "hand": hand}[sys.argv[1]](i)
+    what, items = sys.argv[1], sys.argv[2:] or list(INFO)
+    if what in ("sheet", "hand"):
+        for i in items:
+            {"sheet": sheet, "hand": hand}[what](i)
+    else:
+        {"aura": aura, "distance": distance, "overview": overview}[what](items)

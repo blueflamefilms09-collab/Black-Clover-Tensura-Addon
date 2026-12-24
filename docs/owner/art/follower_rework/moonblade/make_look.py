@@ -4,18 +4,18 @@ import json, math, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(D, *[".."] * 5, "npc_skin_guide", "tools"))
 from skin_kit import *; from heads import paint_head
 import numpy as np
-SKIN = ["#a8705f", "#cf9a80", "#ecc3a2", "#f8d9bd", "#ffeeda"]
-M = {"s": SKIN, "h": ramp("#4a3763", 1.35), "k": ramp("#a8263a", 1.2), "g": ramp("#c9ccdc", .9), "i": ramp("#3b3c8c", 1.15), "w": ramp("#cdc8e4", .75), "m": ramp("#8f94ab", 1.15), "n": ramp("#2b2745", 1.2), "o": ramp("#d2a544", 1.0),
-     "l": ["#8f7bd8", "#b19ff0", "#cabdfa", "#e2daff", "#f6f3ff"]}      # l = moonlight: the only material of the glow mask
+SKIN = ["#b98474", "#d9ab92", "#f0cdb4", "#f8dfcd", "#fff0e4"]      # his fair skin of today
+M = {"s": SKIN, "h": ramp("#43345a", 1.35), "k": ramp("#a8263a", 1.2), "g": ramp("#c9ccdc", .9), "i": ramp("#3b3c8c", 1.15), "b": ramp("#3a72ae", 1.1), "e": ramp("#5a3a28", .9), "w": ramp("#cdc8e4", .75), "m": ramp("#8f94ab", 1.15), "n": ramp("#2b2745", 1.2), "o": ramp("#d2a544", 1.0),
+     "l": ["#8f7bd8", "#b19ff0", "#cabdfa", "#e2daff", "#f6f3ff"]}      # l = moonlight: the only material of the glow mask; b = the blue and e = the belt leather he wears today
 
 def skin():
-    s = Skin(M); paint_head(s, "asta", "#4b2f8a", "#9a78e6", "#231934", "#b4aecb")
+    s = Skin(M); paint_head(s, "asta", "#2c6cb4", "#6cbcf4", "#231934", "#b4aecb"); [s.px("head", "front", x, y, c) for x, y, c in ((1, 6, "#eea999"), (6, 6, "#eea999"), (3, 7, "#c9807c"), (4, 7, "#c9807c"))]      # his blue eyes, cheeks and mouth
     r4, blank = lambda a, f, b=None: f"{a}|{f}|{a}|{b or a * 2}", "....|........|....|........"
-    s.strip("body", [r4("iiii", "iwssssni"), r4("iiii", "iiwssnii"), r4("iiii", "iiiwniii")] + [r4("iiii", "iiiiniii")] * 5 + [r4("nnnn", "nnnnnnnn")] * 2 + [r4("iiii", "iiiiiiii")] * 2, seed=3)
-    s.cap("body", "top", ["iiiiiiii"] * 3 + ["iwsssswi"]); s.cap("body", "bottom", ["nnnnnnnn"] * 4)
+    s.strip("body", [r4("bbbb", "bwssssnb"), r4("bbbb", "bbwssnbb"), r4("bbbb", "bbbwnbbb")] + [r4("bbbb", "bbbbnbbb")] * 5 + [r4("nnnn", "nnnnnnnn")] * 2 + [r4("iiii", "iiiiiiii")] * 2, seed=3)
+    s.cap("body", "top", ["bbbbbbbb"] * 3 + ["bwsssswb"]); s.cap("body", "bottom", ["nnnnnnnn"] * 4)
     s.strip("body", [r4("wwww", "ww....ww", "wwwwwwww"), r4("....", ".ww..ww.", "...ww..."), r4("....", "..w.w...")] + [blank] * 5 + [blank] * 2 + [r4("iiii", "iii..iii"), r4("wwww", "www..www")], over=True, seed=8, lift=1)
     a4 = lambda m: f"{m * 4}|{m * 4}|{m * 4}|{m * 4}"
-    s.strip("arm_r", [a4("i")] * 6 + [a4("s"), a4("n"), a4("n"), a4("n"), a4("s"), a4("s")], seed=5); s.cap("arm_r", "top", ["iiii"] * 4); s.cap("arm_r", "bottom", ["ssss"] * 4)
+    s.strip("arm_r", [a4("b")] * 6 + [a4("s"), a4("n"), a4("n"), a4("n"), a4("s"), a4("s")], seed=5); s.cap("arm_r", "top", ["bbbb"] * 4); s.cap("arm_r", "bottom", ["ssss"] * 4)
     s.strip("arm_r", ["....|....|....|...."] * 6 + [a4("m"), "k..k|.kk.|k..k|.kk.", ".kk.|k..k|.kk.|k..k", a4("m"), "....|nn..|....|..nn", "....|....|....|...."], over=True, seed=7, lift=1)
     s.strip("leg_r", [a4("i")] * 7 + [a4("n")] * 5, seed=6); s.cap("leg_r", "top", ["iiii"] * 4); s.cap("leg_r", "bottom", ["nnnn"] * 4)
     s.strip("leg_r", ["....|....|....|...."] * 7 + ["k..k|.kk.|k..k|.kk.", ".kk.|k..k|.kk.|k..k", "k..k|.kk.|k..k|.kk.", "oooo|oooo|oooo|oooo", "m..m|mmmm|m..m|...."], over=True, seed=2, lift=1)
@@ -69,11 +69,12 @@ def hair():
 
 def armour():
     p = Parts(M); B = "armorBody"; t = lambda b, *a, **k: p.box(b, *a, mirror=False, **k)
+    STRAP = ["kgbbbbbb", "nggbbbbb", "bnggbbbb", "bbnggbbb", "bbbnggbb", "bbbbnggb"]      # his silver strap with the red stud, from the left shoulder down
     # breastplate: a dark under-shell, a grey plate with a crescent, a belly plate that stands under it
-    crescent = ["mmmmmmmm", "mmmlllmm", "mmllmmmm", "mmlmmmmm", "mmllmmmm", "mmmlllmm", "mmmmmmmm"]
-    t(B, [-4, 16.4, -2], [8, 6, 4], {"front": ["n" * 8] * 6, "left": ["nnnn"] * 6, "right": ["nnnn"] * 6, "top": ["n" * 8] * 4, "back": ["bnnwwnnb".replace("b", "m"), "nmwwnnmn", "nnwmmnnn", "nnwmmnnn", "nmwwnnmn", "mnnwwnnm"]}, .42, seed=2); t(B, [-4, 16.6, -3.05], [8, 7, 1], {"front": [r.replace("m", "g") if i == 0 else r for i, r in enumerate(crescent)], "left": ["m"] * 7, "right": ["m"] * 7, "top": ["g" * 8], "bottom": ["m" * 8]}, .16, seed=3, lift=1); t(B, [-3, 14.6, -2.9], [6, 2, 1], "m", .1, [-9, 0, 0], [0, 16.6, -2.4], seed=4)
+    crescent = ["mmmmmmmm", "mmmlllmm", "mmllkkmm", "mmlmkkmm", "mmllkkmm", "mmmlllmm", "mmmmmmmm"]
+    t(B, [-4, 16.4, -2], [8, 6, 4], {"front": ["n" * 8] * 6, "left": ["nnnn"] * 6, "right": ["nnnn"] * 6, "top": ["n" * 8] * 4, "back": STRAP}, .42, seed=2); t(B, [-4, 16.6, -3.05], [8, 7, 1], {"front": [r.replace("m", "g") if i == 0 else r for i, r in enumerate(crescent)], "left": ["m"] * 7, "right": ["m"] * 7, "top": ["g" * 8], "bottom": ["m" * 8]}, .16, seed=3, lift=1); t(B, [-3, 14.6, -2.9], [6, 2, 1], "m", .1, [-9, 0, 0], [0, 16.6, -2.4], seed=4)
     # red cord belt with a bow at his right hip
-    t(B, [-4, 13, -2], [8, 2, 4], {f: ["kkkkkkkk"[:w], "knkknkkn"[:w]] for f, w in (("front", 8), ("back", 8), ("left", 4), ("right", 4))}, .62, seed=5); t(B, [-3.6, 12.6, -3.6], [2, 3, 1], "k", .1, [0, 0, 18], [-2.6, 14, -3], seed=6)
+    t(B, [-4, 13, -2], [8, 2, 4], {f: ["kkkkkkkk"[:w], "eeeooeee"[:w] if w > 4 else "eeee"] for f, w in (("front", 8), ("back", 8), ("left", 4), ("right", 4))}, .62, seed=5); t(B, [-3.6, 12.6, -3.6], [2, 3, 1], "k", .1, [0, 0, 18], [-2.6, 14, -3], seed=6)
     # split coat: long at the back, one long panel on his left, one short on his right. Two pieces each, so it bends
     p.hang("sway_coat", (-2.3, 13.4, 2.6), [(4, 9, 1, 16)], [cloth(4, 9, 1, edge="l")], side=5, seed=50); p.hang("sway_coat", (2.3, 13.4, 2.6), [(4, 11, 1, 24)], [cloth(4, 11, 1, edge="r")], side=-6, seed=52)
     for x, l, a in ((4.7, 10, -20), (-4.7, 6, 17)): t("sway_coat", [x - .5, 13.4 - l, -2], [1, l, 4], {f: cloth(4, l, 1)["front"] for f in ("left", "right")} | {"front": ["w"] * l, "back": ["w"] * l, "bottom": ["w"] * 4}, .05, [0, 0, a], [x, 13.4, 0], seed=int(x + 60), lift=1)
@@ -82,17 +83,18 @@ def armour():
     t("sway_charm", [4.9, 11.2, -3.2], [1, 3, 1], "k", -.2, None, None, seed=8); half = ["nnll", "nlll", "nlwl", "nnll"]
     t("sway_charm", [3.4, 7.6, -4.7], [4, 4, 4], {"front": half, "back": [r[::-1] for r in half], "left": ["llll", "lwll", "lllw", "llll"], "right": ["nnnn", "ninn", "nnni", "nnnn"], "top": ["nnll"] * 4, "bottom": ["nnll"] * 4}, 0, [0, -20, 0], [5.4, 9.6, -2.7], seed=9, lift=0); t("sway_charm", [4.9, 4.6, -3.2], [1, 3, 1], "k", .1, None, None, seed=10)
     # wide sleeves with a pale hem; a layered crescent pauldron on the right shoulder only
-    p.box("armorRightArm", [-8, 17.4, -2], [4, 6, 4], "i", .38, seed=11); p.box("armorRightArm", [-8.7, 15.6, -2.5], [5, 2, 5], {f: ["wwwww", "owowo"] for f in ("front", "back", "left", "right")} | {"bottom": ["nnnnn"] * 5, "top": ["wwwww"] * 5}, .22, [0, 0, 5], [-6, 17.6, 0], seed=12, lift=1)
+    p.box("armorRightArm", [-8, 17.4, -2], [4, 6, 4], {f: ["gggg", "mmmm"] + ["bbbb"] * 4 for f in ("front", "back", "left", "right")} | {"top": ["gggg"] * 4, "bottom": ["nnnn"] * 4}, .38, seed=11); p.box("armorRightArm", [-8.7, 15.6, -2.5], [5, 2, 5], {f: ["wwwww", "owowo"] for f in ("front", "back", "left", "right")} | {"bottom": ["nnnnn"] * 5, "top": ["wwwww"] * 5}, .22, [0, 0, 5], [-6, 17.6, 0], seed=12, lift=1)
     t("armorRightArm", [-9, 22.6, -2.5], [5, 2, 5], {f: ["ggggg", "mmmmm"] for f in ("front", "back", "left", "right")} | {"top": ["ggggg"] * 5}, .25, [0, 0, 10], [-5, 23.4, 0], seed=13); t("armorRightArm", [-9.6, 20.6, -2], [1, 3, 4], {"right": ["mllm", "lmmm", "mllm"], "front": ["g"] * 3, "back": ["g"] * 3, "top": ["g"] * 4}, .3, [0, 0, 20], [-9, 23, 0], seed=14)
     # hakama: full at the knee, tied under it
-    p.box("armorRightLeg", [-4, 4.8, -2], [4, 6, 4], {f: ["iiii"] * 5 + ["kkkk"] for f in ("front", "back", "left", "right")} | {"bottom": ["nnnn"] * 4}, .42, seed=15)
+    p.box("armorRightLeg", [-4, 4.8, -2], [4, 6, 4], {f: ["eeee"] + ["iiii"] * 3 + ["wwww", "kkkk"] for f in ("front", "back", "left", "right")} | {"bottom": ["nnnn"] * 4}, .42, seed=15)
     p.write("moonblade_armour", ["armorBody", "armorRightArm", "armorLeftArm", "armorRightLeg", "armorLeftLeg", "sway_coat", "sway_charm"])
 
 def specs():
-    W = "weapon_snapshot/"; sword = lambda hand, n, tilt, L, new, tw=0: {"hand": hand, "mesh": (W if new else "assets:weapon_meshes/") + f"{n}_moonblade.txt", **{k: (W if new else "assets:textures/entity/weapon/") + f"{n}_moonblade{x}.png" for k, x in (("tex", ""), ("glow", "_glow"))}, "length": L, "grip": .12, "tilt": tilt, "twist": tw}
+    # tilt 100, the lengths and the grips are worked out from models/item/w*_moonblade.json (0 -90 55, scale .85) and the meshes' own place and grip lines: the same turn and hand point for both hands, old and new
+    W = "weapon_snapshot/"; sword = lambda hand, n, L, new, grip=.12: {"hand": hand, "mesh": (W if new else "assets:weapon_meshes/") + f"{n}_moonblade.txt", **{k: (W if new else "assets:textures/entity/weapon/") + f"{n}_moonblade{x}.png" for k, x in (("tex", ""), ("glow", "_glow"))}, "length": L, "grip": grip, "tilt": 100}
     pose = {"arm_r": [18, 30, 0], "arm_l": [-10, 22, 0], "leg_r": [-8, 3, 0], "leg_l": [10, 3, 0]}
-    old = {"name": "BEFORE: the Moonblade Dancer as he is in the mod", "skin": "assets:textures/entity/gacha/moonblade_dancer.png", "pose": pose, "weapons": [sword("r", "waxing", 80, 1.2, 0), sword("l", "waning", 120, 1.2, 0)]}
-    new = {"name": "AFTER: Moonblade Dancer (proposal)", "skin": "moonblade.png", "pose": pose, "pieces": [{"geo": f"moonblade_{k}.geo.json", "tex": f"moonblade_{k}.png", "glow": f"moonblade_{k}_glow.png"} for k in ("parts", "armour")], "weapons": [sword("r", "waxing", 80, 1.33, 1), sword("l", "waning", 120, 1.19, 1)]}
+    old = {"name": "BEFORE: the Moonblade Dancer as he is in the mod", "skin": "assets:textures/entity/gacha/moonblade_dancer.png", "pose": pose, "weapons": [sword("r", "waxing", 1.1, 0), sword("l", "waning", 1.1, 0)]}
+    new = {"name": "AFTER: Moonblade Dancer (proposal)", "skin": "moonblade.png", "pose": pose, "pieces": [{"geo": f"moonblade_{k}.geo.json", "tex": f"moonblade_{k}.png", "glow": f"moonblade_{k}_glow.png"} for k in ("parts", "armour")], "weapons": [sword("r", "waxing", 1.25, 1, .124), sword("l", "waning", 1.11, 1, .14)]}
     for n, s in (("before", old), ("after", new)): json.dump(s, open(os.path.join(D, n + ".json"), "w"), indent=1)
 
 if __name__ == "__main__": skin(); hair(); armour(); specs()

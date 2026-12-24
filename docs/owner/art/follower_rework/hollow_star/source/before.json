@@ -1,5 +1,34 @@
-{"name": "BEFORE: the Sovereign of Hollow Stars as she is in the mod today",
- "skin": "assets:textures/entity/gacha/hollow_star.png", "slim": true,
- "pose": {"arm_r": [48, 6, 0], "arm_l": [-6, 6, 0]},
- "pieces": [{"geo": "assets:gacha_armour/hollow_star.geo.json", "tex": "assets:textures/entity/gacha/hollow_star_armour.png"}],
- "weapons": [{"hand": "r", "mesh": "assets:weapon_meshes/starless_orrery.txt", "tex": "assets:textures/entity/weapon/starless_orrery.png", "glow": "assets:textures/entity/weapon/starless_orrery_glow.png", "length": 1.75, "grip": 0.35, "tilt": 58}]}
+{
+ "name": "BEFORE: the Sovereign of Hollow Stars as she is in the mod today",
+ "skin": "assets:textures/entity/gacha/hollow_star.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   62,
+   10,
+   0
+  ],
+  "arm_l": [
+   14,
+   14,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "assets:gacha_armour/hollow_star.geo.json",
+   "tex": "assets:textures/entity/gacha/hollow_star_armour.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "assets:weapon_meshes/starless_orrery.txt",
+   "tex": "assets:textures/entity/weapon/starless_orrery.png",
+   "glow": "assets:textures/entity/weapon/starless_orrery_glow.png",
+   "length": 1.62,
+   "grip": 0.12,
+   "tilt": 100
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 import math, os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path[:0] = [D, os.path.join(D, "..", "_tool")]
 import preview as P
-for n in ("lunar_eclipse", "eclipse_step", "moonlit_waltz"):
+for n in sys.argv[1:] or ("lunar_eclipse", "eclipse_step", "moonlit_waltz"):
     e = P.load(os.path.join(D, f"fx_{n}.py")); c = P.V(e.CENTER) * (1, 0, 1); eyes = [c + P.V(math.sin(a) * d, h, math.cos(a) * d) for a in [k * math.pi / 3 for k in range(6)] for h in (1.6, 8) for d in (6, 16)]
     r = [max((m.count(), len(m.halos)) for m in (P.build(e, t / 2, eye) for eye in eyes)) for t in range(e.DURATION * 2 + 1)]
     peak = max(r); print(n, "peak", peak[0], "quads at tick", r.index(peak) / 2, "| at the shown moments", [r[t * 2][0] for t in e.MOMENTS], "| at the end", r[-1][0], flush=True)

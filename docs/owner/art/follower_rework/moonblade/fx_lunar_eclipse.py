@@ -12,7 +12,7 @@ def effect(m, t):
     if t < 23 or brk > .05: m.ball(C, (1.25 * up if t < 23 else .8 * (1 - end)) * (1 + .04 * sin(t * .8)), WHITE if t >= 23 else 0xFFFFE08A, 1, 1, 3, 12)
     # 2 the moon comes in from his left on an arc and closes over the sun; its lit side always looks at the sun
     if t < 29: off = V(4.2 * (1 - slide), 1.1 * sin(pi * slide), -1.2 * (1 - slide)); moon(m, C + off, 1.5 * ease(t / 7), -off if slide < .97 else (0, 1, 0), dark=NIGHT, lit=SILVER if slide < .97 else NIGHT, rings=5, segs=10, turn=t * .05)
-    elif brk < .97: moon(m, C, 1.5, (0, 1, 0), rings=3, segs=8, turn=1.45, brk=max(.02, brk))
+    elif brk < .97: moon(m, C, 1.5, (0, 1, 0), dark=VIOLET, rings=3, segs=8, turn=1.45, brk=max(.02, brk))
     # 3 corona: a ring and twelve flares, only at totality; they jump out and are the first thing to go
     if total and brk < .7:
         q = t * .06; g = total * (1 - brk / .7); m.ring(C, (.55 * sin(q), .35, 1), 1.95 + 1.9 * brk, .09 * g, GOLD, 16, lit=False)

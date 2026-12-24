@@ -1,28 +1,17 @@
-"""Sovereign of Hollow Stars rework, PREVIEW ONLY: skin, hair, crown, halo, robe and ribbons, glow masks.
-Script-made with npc_skin_guide/tools (skin_kit.py, heads.py): the rule 15 fallback, not Blockbench, not Blender. Run: python3 -B build_look.py   -> ../model/"""
-import json, math, os, sys
+"""Sovereign of Hollow Stars rework, PREVIEW ONLY: hair, hat with its ring of dead stars, robe, glow masks. The skin is the shipped one, copied without a change.
+Script-made with npc_skin_guide/tools/skin_kit.py: the rule 15 fallback, not Blockbench, not Blender. Run: python3 -B build_look.py   -> ../model/"""
+import json, math, os, shutil, sys
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, *[".."] * 6)); OUT = os.path.join(HERE, "..", "model")
 sys.path.insert(0, os.path.join(ROOT, "npc_skin_guide", "tools"))
 import numpy as np
 from PIL import Image
-from skin_kit import Skin, Armour, ramp, hexrgb
-from heads import paint_head
+from skin_kit import Armour, ramp, hexrgb
 
+# v k g p w = the shipped set's own colours (tools/npc_skin_kit/make_gacha_armour.py), h = the shipped skin's hair, l = the card's pale cloth, d = dead star, x n = the light in the hollow chest
 GLOW = {"x": ["#3a1c8c", "#6434d0", "#8f5cff", "#b78cff", "#dcc4ff"], "n": ["#b9a4ff", "#d8ccff", "#efe8ff", "#ffffff", "#ffffff"]}
-MATS = {"s": ["#a5889e", "#c3a5b4", "#dfc6cc", "#eedadb", "#f8eae8"], "h": ["#6f6a8c", "#938eae", "#b5b0cb", "#d3cfe2", "#ecebf4"], "c": ["#0d0a1e", "#15112f", "#1e1941", "#2a2356", "#382f6e"],
-        "l": ["#8d82b8", "#aea4d2", "#cdc5e8", "#e2dcf4", "#f5f2fc"], "g": ["#7c6a58", "#a8916f", "#cdb68a", "#e6d6b0", "#f7efd6"], "d": ["#221c28", "#352c3a", "#4c404e", "#665766", "#857584"], "k": ["#07050f", "#0b0818", "#100c22", "#16112d", "#1d173a"], **GLOW}
-
-def skin():
-    s = Skin({k: v for k, v in MATS.items() if k not in "xnd"}, slim=True); paint_head(s, "noelle", "#4a2fb0", "#b9a0ff", "#3a3358")
-    s.strip("body", ["cccc|cccssccc|cccc|cccccccc"] + ["cccc|cckkkkcc|cccc|cccccccc"] * 7 + ["cccc|cccccccc|cccc|cccccccc", "cccc|ccckkccc|cccc|cccccccc", "cccc|ccckkccc|cccc|cccccccc", "cccc|cckkkkcc|cccc|cccccccc"], seed=4)
-    s.cap("body", "top", ["cccccccc"] * 4); s.cap("body", "bottom", ["cccccccc"] * 4); N = "....|........|....|........"
-    s.strip("body", ["....|ll....ll|....|..llll..", "l..l|l......l|l..l|...ll...", "l..l|........|l..l|........"] + [N] * 5 + ["....|g......g|....|........", ".gg.|.g....g.|.gg.|gg....gg", "g..g|..g..g..|g..g|..gggg..", "....|...gg...|....|........"], over=True, seed=9, lift=1)
-    s.strip("arm_r", ["cccc|ccc|cccc|ccc"] * 8 + ["kkkk|kkk|kkkk|kkk", "ssss|sss|ssss|sss", "ssss|sss|ssss|sss", "kkss|ksk|sskk|ksk"], seed=5, folds=.2); s.cap("arm_r", "top", ["ccc"] * 4); s.cap("arm_r", "bottom", ["sss"] * 4)
-    s.strip("arm_r", ["....|...|....|..."] * 9 + ["gggg|ggg|gggg|ggg"] + ["....|...|....|..."] * 2, over=True, seed=7, lift=1)
-    s.strip("leg_r", ["cccc|cccc|cccc|cccc"] * 6 + ["kkkk|kkkk|kkkk|kkkk"] * 6, seed=6); s.cap("leg_r", "top", ["cccc"] * 4); s.cap("leg_r", "bottom", ["kkkk"] * 4)
-    s.strip("leg_r", ["....|....|....|...."] * 2 + ["....|.g..|....|....", "....|g.g.|....|....", "....|.g..|....|...."] + ["....|....|....|...."] * 7, over=True, seed=2, lift=1)
-    s.save(os.path.join(OUT, "hollow_star.png"))
+MATS = {"v": ramp("#3a2f86", 1.1), "k": ramp("#14103a", 1.2), "g": ramp("#e8c460", 1.1), "p": ramp("#8a6ae0", 1.1), "w": ramp("#fff8d8", 1.0), "h": ["#7a6aa5", "#9684c6", "#b9a6e8", "#d4bcff", "#dcc1ff"],
+        "l": ["#8d82b8", "#aea4d2", "#cdc5e8", "#e2dcf4", "#f5f2fc"], "d": ["#4b4660", "#68627e", "#87819c", "#a5a0b8", "#c4c0d2"], **GLOW}
 
 # ---------------------------------------------------------------- turned cubes: a strip from point a (top, its pivot) to point b
 def euler(R): return [round(math.degrees(v), 2) + 0. for v in (-math.atan2(R[2, 1], R[2, 2]), math.asin(max(-1, min(1, -R[2, 0]))), -math.atan2(R[1, 0], R[0, 0]))]     # the inverse of skin_render.rot: Z * Y * X
@@ -43,18 +32,6 @@ def point(m, cut=3):
             if a > 1: n = max(1, a - 1 - (cut - 1 - i) * (a - 1) // cut); R[b - cut + i if b > cut else i + 1] = m * max(1, a * (cut - i) // (cut + 1)) + "." * (a - max(1, a * (cut - i) // (cut + 1)))
         return R
     return lambda w, h, d: sides(fn, w, h, d, None) | {"top": [m * w] * d}
-def silk(end):
-    """the veil cloth: pale silk, one thin gold selvedge, a star stitched in now and then; end = the torn tip."""
-    def fn(a, b):
-        R = [list("l" * a) for _ in range(b)]
-        if a > 1:
-            for y in range(b): R[y][0] = "g" if y % 4 != 3 else "l"
-        if a > 2 and b > 3: R[b // 2][a - 1] = "x"
-        if end:
-            for i in range(min(3, b - 1)):
-                for c in range(a - (2 - i) if a > 2 - i else 1, a): R[b - 3 + i if b > 3 else i][c - 1 if i == 0 else c - 1] = "."
-        return ["".join(r) for r in R]
-    return lambda w, h, d: sides(fn, w, h, d, None) | {"top": ["l" * w] * d, "bottom": ["l" * w] * d}
 def hem(w, h, m, miss, stars=(), edge="g"):
     """hanging cloth: miss[c] pixels torn away under column c, an edge line, and small stitched stars."""
     R = [list(m * w) for _ in range(h)]
@@ -69,70 +46,82 @@ def cloth(w, h, d, m, miss, stars=(), top=None, edge="g"): return {"front": hem(
 GROUPS = {}
 def group(a, name, bone, build, motion): n = len(a.cubes[bone]); build(); GROUPS[name] = {"bone": bone, "cubes": [n, len(a.cubes[bone]) - 1], "motion": motion}
 
-HC, HR, HN = np.array((0, 32.5, 6.2)), 10.5, np.array((.22, .30, 1.))                           # halo: centre, radius, axis (it leans back and to one side, as the orbits on the card)
-def halo_frame(): z = HN / np.linalg.norm(HN); x = np.cross((0, 1, 0), z); x /= np.linalg.norm(x); return x, np.cross(z, x), z
-def on_halo(deg, r=HR): x, y, _ = halo_frame(); t = math.radians(deg); return HC + (x * math.cos(t) + y * math.sin(t)) * r
+def night(w, h, m="v", n=17, edge="", s=0):
+    """star cloth: a pale star now and then; edge = sides drawn in gold: t b l r."""
+    R = [["w" if (x * 7 + y * 5 + s) % n == 0 else m for x in range(w)] for y in range(h)]
+    for y in range(h):
+        for x in range(w):
+            if ("t" in edge and y == 0) or ("b" in edge and y == h - 1) or ("l" in edge and x == 0) or ("r" in edge and x == w - 1): R[y][x] = "g"
+    return ["".join(r) for r in R]
+def block(w, h, d, m="v", n=17, edge="", s=0, top=None): return {"front": night(w, h, m, n, edge, s), "back": night(w, h, m, n, edge, s + 3), "left": night(d, h, m, n, edge, s + 6), "right": night(d, h, m, n, edge, s + 8), "top": [(top or m) * w] * d, "bottom": ["k" * w] * d}
+
+HC, HR, HN = np.array((.4, 38.0, .5)), 8.6, np.array((-.24, 1., .30))                           # the ring round the hat: centre, radius, axis
+def on_ring(deg): z = HN / np.linalg.norm(HN); x = np.cross((0, 0, 1), z); x /= np.linalg.norm(x); t = math.radians(deg); return HC + (x * math.cos(t) + np.cross(z, x) * math.sin(t)) * HR, z
 
 def parts():
-    a = Armour(MATS); H, B = "armorHead", "armorBody"
-    # hair: parted fringe, side locks (her left one reaches the waist), a fall of six locks at six angles
-    for i, (p, q, w) in enumerate((((-1.2, 32.6, -4.4), (-3.9, 28.4, -5.0), 3), ((.6, 32.6, -4.5), (2.6, 29.2, -5.2), 3), ((2.6, 32.4, -4.4), (4.8, 27.4, -4.9), 2))): strap(a, H, p, q, w, 1, point("h", 2), over=.4, seed=i + 2, lift=1)
-    path(a, H, [(-4.7, 31, -3.4), (-5.2, 24.6, -3.8), (-4.8, 18.6, -4.4)], 2, 1, plain("h"), point("h"), (-.5, 0, -1), 5)
-    path(a, H, [(4.8, 31, -3.0), (5.4, 23.6, -3.6), (5.0, 16.4, -4.6)], 2, 2, plain("h"), point("h"), (.5, 0, -1), 7)
-    group(a, "hair_fall", H, lambda: [path(a, H, pts, w, 1, plain("h"), point("h", 4), (0, 0, 1), 10 + 2 * i, lift=-1 if i % 2 else 0) for i, (pts, w) in enumerate((
-        ([(-2.4, 31.5, 4.3), (-3.6, 21, 6.4), (-6.2, 11.5, 8.0)], 4), ([(2.2, 31.5, 4.5), (3.4, 20, 7.0), (4.4, 9, 7.4)], 4), ([(0, 32, 4.4), (.2, 21, 7.6), (-1.4, 7, 9.6)], 4)))], "sway 4 deg back and side, each lower length 8 ticks later, period 70")
-    # crown: a thin circlet with a star stone, five needle spires, the tallest off centre
-    a.box(H, [-4.5, 29.8, -4.5], [9, 1, 9], {"front": ["gggnnnggg"[:9]], "back": ["g" * 9], "left": ["g" * 9], "right": ["g" * 9]}, .25, mirror=False, seed=3, lift=1)
-    for i, (x, n, out) in enumerate(((-4, 4, -2.2), (-2, 6, -1.2), (.4, 9, .2), (2.4, 6, 1.4), (4.2, 4, 2.4))): strap(a, H, (x + out, 30.6 + n, -4.0 + abs(x) * .25), (x, 30.6, -4.6 + abs(x) * .25), 1, 1, lambda w, h, d: sides(lambda p, q: ["n" * p] + ["g" * p] * (q - 1), w, h, d, "g"), over=0, seed=20 + i, inflate=-.18, lift=1)
-    # the veil: over her right side and back only, lace at the end
-    lace = lambda w, h: ["g" * w] + ["l" * w] * (h - 4) + ["".join("l." [(x + y) % 2] for x in range(w)) for y in range(2)] + ["".join("gl.l"[x % 4] for x in range(w))]
-    group(a, "veil", H, lambda: (a.box(H, [-5.2, 19.6, -2.2], [1, 13, 7], {"right": lace(7, 13), "left": lace(7, 13), "front": lace(1, 13), "back": lace(1, 13)}, 0, [4, 0, 7], [-4.6, 32, 0], mirror=False, seed=26),
-                                 a.box(H, [-5, 18.8, 4.9], [6, 14, 1], {"front": lace(6, 14), "back": lace(6, 14), "left": lace(1, 14), "right": lace(1, 14)}, 0, [13, 0, 5], [-2, 32, 5], mirror=False, seed=27),
-                                 a.box(H, [-4.6, 32.2, -3.4], [7, 1, 8], {f: ["l" * w] for f, w in (("front", 7), ("back", 7), ("left", 8), ("right", 8))} | {"top": ["lllllll"] * 7 + ["ggggggg"]}, .1, [-3, 0, 4], [0, 32, 0], mirror=False, seed=28)), "sway 3 deg, period 84")
-    # the broken halo: a quarter of the ring is missing; six dead stars sit on it
-    x, y, z = halo_frame(); segs = [-32 + 30 * k for k in range(9)]
-    group(a, "halo_ring", H, lambda: [strap(a, H, on_halo(t + 15, HR / math.cos(math.radians(15))), on_halo(t - 15, HR / math.cos(math.radians(15))), 1, 1, plain("g"), z, over=-.3, seed=30 + i, inflate=-.12) for i, t in enumerate(segs)], "turns 0.4 deg a tick round its own axis")
-    def star(t, n, spin, big):
-        c = on_halo(t); body = {f: ["d" * n] * n for f in ("front", "back", "left", "right", "top", "bottom")}; crack = dict(body, front=["d" * n] * (n // 2) + ["x" + "d" * (n - 1)] + ["d" * n] * (n - n // 2 - 1), right=["dx" + "d" * (n - 2)] + ["d" * n] * (n - 1))
-        for k in range(2 if big else 1): a.box(H, list(c - n / 2), [n] * 3, crack if k == 0 else body, .35 if big and k == 0 else 0, [spin + 45 * k, 45 * k + 10, spin * .5 + 45 * (1 - k)], list(c), mirror=False, seed=40 + int(t) % 9 + k)
-    group(a, "dead_stars", H, lambda: [star(*s) for s in ((-40, 3, 20, True), (12, 2, 35, False), (62, 3, 10, True), (112, 2, 50, False), (158, 3, 30, True), (206, 2, 15, False))], "each turns 1 to 2 deg a tick, the other way than the ring")
+    a = Armour(MATS); H = "armorHead"
+    def pinned(w, h, d): f = point("h", 2)(w, h, d); return f | {"front": ["ghh", "hgh"] + f["front"][2:]}                                # the two gold pins of the shipped skin, on the lock that now covers them
+    for i, (p, q, w) in enumerate((((-1.6, 31.6, -4.5), (-3.9, 27.9, -5.0), 3), ((.4, 31.8, -4.6), (-.2, 28.9, -5.2), 3), ((3.2, 31.6, -4.5), (4.6, 27.0, -4.9), 2))): strap(a, H, p, q, w, 1, pinned if i == 1 else point("h", 2), over=.3, seed=i + 2, lift=1)
+    path(a, H, [(-4.8, 31, -3.0), (-5.3, 25.0, -3.6), (-4.9, 19.4, -4.6)], 2, 1, plain("h"), point("h"), (-.5, 0, -1), 5, lift=1)
+    path(a, H, [(4.8, 31, -3.0), (5.5, 24.4, -3.6), (5.0, 17.0, -4.8)], 2, 2, plain("h"), point("h"), (.5, 0, -1), 7, lift=1)
+    a.box(H, [4.5, 25.4, -5.4], [3, 1, 3], "g", -.1, [0, 12, 5], [5.5, 25.9, -3.8], mirror=False, seed=9)                 # gold band on the longer lock, like the pins in her hair
+    group(a, "hair_fall", H, lambda: [path(a, H, pts, w, 1, plain("h"), point("h", 4), (0, 0, 1), 10 + 2 * i, lift=0 if i % 2 else 1) for i, (pts, w) in enumerate((
+        ([(-2.6, 30.8, 4.3), (-3.8, 22, 5.6), (-5.8, 13.5, 6.8)], 4), ([(2.6, 30.8, 4.4), (3.6, 21.5, 5.8), (5.0, 12, 6.4)], 4), ([(0, 31, 4.6), (.2, 21.5, 6.4), (-.8, 9.5, 7.6)], 4)))], "sway 4 deg back and sideways, the lower lengths 8 ticks later, period 70")
     a.save(os.path.join(OUT, "hollow_star_parts"), kit=True); [g.update(file="hollow_star_parts", bone=Armour.KIT[g["bone"]]) for g in GROUPS.values()]; return a
 
 def armour():
-    a = Armour(MATS); B, RA, LA, RL, LL = "armorBody", "armorRightArm", "armorLeftArm", "armorRightLeg", "armorLeftLeg"; one = lambda *k, **q: a.box(*k, mirror=False, **q)
-    # the hollow chest: a deep plate with the galaxy, a round frame one pixel in front of it, a bright core between them
-    one(B, [-3, 14.8, -2.7], [6, 7, 1], {"front": ["kkxkkk", "kxxxkk", "xxkkxk", "xkknxx", "kxkkxx", "kkxxxk", "nkkxkk"]}, .05, seed=1)
-    one(B, [-4, 13.8, -3.9], [8, 9, 1], {"front": ["..gggg..", ".g....g.", "g......g", "g......g", "g......g", "g......g", "g......g", ".g....g.", "..gggg.."], "back": ["..gggg..", ".g....g.", "g......g", "g......g", "g......g", "g......g", "g......g", ".g....g.", "..gggg.."],
-        "left": ["."] * 2 + ["g"] * 5 + ["."] * 2, "right": ["."] * 2 + ["g"] * 5 + ["."] * 2, "top": ["..gggg.."], "bottom": ["..gggg.."]}, .1, seed=2, lift=1)
-    one(B, [-1, 17.3, -3.2], [2, 2, 1], "n", -.25, [0, 0, 45], [0, 18.3, -2.7], seed=3)
-    # high collar, open in front; low belt with a hanging star
-    one(B, [-4.5, 21.8, -2.5], [9, 3, 5], {"front": ["lll...lll", "llg...gll", "lg.....gl"], "back": ["g" * 9, "l" * 9, "l" * 9], "left": ["ggggg", "lllll", "lllll"], "right": ["ggggg", "lllll", "lllll"]}, .35, seed=4)
-    one(B, [-4.5, 11.2, -2.5], [9, 2, 5], {"front": ["ggcccccgg", "..ggngg.."], "back": ["ccccccccc", "ggggggggg"], "left": ["ccccc", "ggggg"], "right": ["ccccc", "ggggg"]}, .3, seed=5)
-    # night cloak at the back in three falls, stars stitched in, edge torn
-    st = [(1, 3), (4, 6), (2, 10), (5, 13), (3, 16)]
-    group(a, "cloak", B, lambda: (one(B, [-3.5, 1.2, 2.6], [7, 21, 1], cloth(7, 21, 1, "c", [0, 1, 3, 2, 0, 2, 1], st), 0, [9, 0, 0], [0, 22, 3], seed=6), one(B, [-6.4, 2.4, 2.3], [5, 19, 1], cloth(5, 19, 1, "c", [4, 2, 0, 1, 3], st[1:]), 0, [13, 0, 10], [-3, 21.6, 3], seed=7), one(B, [1.4, 2.0, 2.3], [5, 19, 1], cloth(5, 19, 1, "c", [2, 0, 1, 3, 5], st[:3]), 0, [15, 0, -10], [3, 21.6, 3], seed=8)), "breathes outward 3 to 5 deg, periods 80, 74, 90")
-    # four silk ribbons that ignore gravity: her outline
-    R = {"ribbon_right_high": [(-3.5, 21, 3.4), (-9.6, 17.6, 6.4), (-15.6, 19.6, 7.6), (-19.6, 16.4, 6.6)], "ribbon_left_high": [(3.5, 21, 3.4), (9.4, 16.2, 6.6), (15.4, 16.8, 8.4), (20.2, 21.4, 8.0)],
-         "ribbon_right_low": [(-3.6, 13.4, 3.2), (-8.8, 8.6, 6.0), (-14.8, 8.0, 7.0), (-18.6, 3.8, 5.8)], "ribbon_left_low": [(3.6, 13.4, 3.2), (8.2, 7.4, 6.4), (13.8, 5.0, 7.8), (18.6, 7.4, 7.4)]}
-    for i, (n, pts) in enumerate(R.items()): group(a, n, B, lambda: path(a, B, pts, 3, 1, silk(False), silk(True), (0, 1, .55) if i < 2 else (0, 1, .8), 10 + 3 * i), "a wave runs along the three lengths, 9 deg, period %d" % (96 + 8 * i))
-    # her right arm carries the cloth: a double mantle and a sleeve that hangs far below the wrist; the left arm only a crescent plate and a narrow cuff
-    one(RA, [-8.0, 20.2, -3], [5, 4, 6], cloth(5, 4, 6, "l", [0, 1, 0, 0, 1], top="l"), .25, [0, 0, 9], [-5, 24, 0], seed=2, lift=1)
-    one(RA, [-8.2, 17.2, -2.5], [4, 5, 5], cloth(4, 5, 5, "c", [1, 0, 0, 1], [(1, 1)]), .1, [0, 0, 11], [-5, 24, 0], seed=4)
-    one(RA, [-7.5, 12.4, -2.5], [4, 5, 5], {f: hem(4 if f in ("front", "back") else 5, 5, "l", [0, 1, 0, 0]) for f in ("front", "back", "left", "right")} | {"top": ["llll"] * 5}, .3, seed=5)
-    group(a, "sleeve", RA, lambda: (one(RA, [-7.6, 4.4, 1.6], [4, 11, 1], cloth(4, 11, 1, "l", [3, 1, 0, 2], [(1, 6)]), 0, [22, 0, 4], [-5.6, 15, 2], seed=6), one(RA, [-8.4, 6.4, -1.6], [1, 9, 4], cloth(1, 9, 4, "l", [2, 0, 1, 3]), 0, [6, 0, 15], [-7.6, 15, 0], seed=7)), "hangs, follows the arm 6 ticks late, 7 deg")
-    crescent = ["gg...gg", "ggg.ggg", ".ggggg.", "..ggg.."]
-    one(LA, [3.8, 21.0, -3.5], [5, 4, 7], {"left": crescent, "right": crescent, "front": ["..ggg", "..ggg", "...gg", "....g"], "back": ["ggg..", "ggg..", "gg...", "g...."], "top": ["...gg"] * 7}, .1, [0, 0, -14], [5, 24, 0], seed=8, lift=1)
-    one(LA, [3.6, 12.2, -2.5], [4, 4, 5], {f: hem(4 if f in ("front", "back") else 5, 4, "l", [0]) for f in ("front", "back", "left", "right")} | {"top": ["llll"] * 5}, .2, seed=9)
-    # skirt: night panels at the sides, a pale over-panel only on her right; open in front
-    one(RL, [-4.7, 2.2, -2.6], [4, 10, 5], {"front": hem(4, 10, "c", [2, 1, 0, 4], [(1, 5)]), "right": hem(5, 10, "c", [2, 0, 1, 3, 2], [(3, 3)]), "back": hem(4, 10, "c", [0, 1, 0, 2])}, .2, [0, 0, 7], [-2, 12, 0], seed=15)
-    one(LL, [.7, 2.2, -2.6], [4, 10, 5], {"front": hem(4, 10, "c", [5, 1, 0, 2], [(2, 4)]), "left": hem(5, 10, "c", [2, 3, 1, 0, 2], [(1, 6)]), "back": hem(4, 10, "c", [2, 0, 1, 0])}, .2, [0, 0, -7], [2, 12, 0], seed=16)
-    one(RL, [-6.0, 1.0, -3.4], [1, 11, 6], cloth(1, 11, 6, "l", [1, 0, 2, 4, 1, 3], top="l"), 0, [0, 0, 14], [-4.6, 12, 0], seed=17)
-    # crescent moon charm on its chain, left hip
-    group(a, "moon_charm", LL, lambda: (one(LL, [4.6, 8.6, -4], [1, 4, 1], {f: ["g", ".", "g", "."] for f in ("front", "back", "left", "right")}, -.15, [0, 0, -6], [5, 12, -3], seed=18), one(LL, [3.6, 4.6, -4.1], [4, 4, 1], {f: r for f, r in (("front", [".gg.", "gg..", "gg.n", ".gg."]), ("back", [".gg.", "..gg", "n.gg", ".gg."]))} | {"left": [".", ".", "g", "."], "right": [".", "g", "g", "."], "top": [".gg."], "bottom": [".gg."]}, 0, [0, 18, -6], [5, 12, -3], seed=19)), "swings 9 deg, period 46")
-    # silver-white boots; her left greave climbs to the knee and ends in a point
-    boot = lambda h: {"front": ["g..g", "llll"][:1] + ["llll"] * (h - 2) + ["gggg"], "back": ["gggg"] + ["llll"] * (h - 1), "left": ["g..gg"] + ["lllll"] * (h - 2) + ["ggggg"], "right": ["gg..g"] + ["lllll"] * (h - 2) + ["ggggg"], "top": ["llll"] * 5, "bottom": ["kkkk"] * 5}
-    one("armorRightBoot", [-4, 0, -2.6], [4, 4, 5], boot(4), .25, seed=21); one("armorLeftBoot", [0, 0, -2.6], [4, 4, 5], boot(4), .25, seed=22)
-    one("armorLeftBoot", [.5, 3.6, -3.2], [3, 6, 1], {"front": [".g.", "glg", "glg", "lll", "lxl", "ggg"], "left": ["."] + ["g"] * 5, "right": ["."] + ["g"] * 5, "back": [".g."] + ["ggg"] * 5}, .1, [-5, 0, 0], [2, 4, -2.6], seed=23, lift=1)
+    a = Armour(MATS); H, B, RA, LA, RL, LL = "armorHead", "armorBody", "armorRightArm", "armorLeftArm", "armorRightLeg", "armorLeftLeg"; one = lambda *k, **q: a.box(*k, mirror=False, **q)
+    # ---- the hat: the shipped one, taller, its cone in one bent line instead of a stair; brim, gold band, star cloth, violet end with the white tip
+    brim = block(14, 1, 14, edge="t"); brim["top"] = night(14, 14, n=23, edge="tblr"); brim["bottom"] = ["k" * 14] * 14
+    one(H, [-7, 32.2, -7], [14, 1, 14], brim, 0, [4, 0, 0], [0, 32.2, 0], seed=3)
+    one(H, [-4.5, 33.0, -4.5], [9, 3, 9], block(9, 3, 9, edge="b"), 0, seed=4)
+    one(H, [-1.5, 32.9, -5.4], [3, 3, 1], {"front": [".g.", "gng", ".g."], "back": ["ggg"] * 3, "left": [".", "g", "."], "right": [".", "g", "."], "top": [".g."], "bottom": [".g."]}, 0, [0, 0, 0], [0, 34, -5], seed=5, lift=1)      # star clasp on the band
+    cone = [(0, 35.7, 0), (.3, 39.0, .7), (1.1, 42.1, 2.0), (2.7, 44.7, 3.9), (4.9, 46.0, 5.8)]
+    def tier(m, s, top): return lambda w, h, d: block(w, h, d, m, 17, "", s, top)
+    group(a, "hat_tip", H, lambda: [strap(a, H, cone[i + 1], cone[i], w, w, tier(m, i, t), over=.5, seed=5 + i) for i, (w, m, t) in enumerate(((7, "v", "v"), (5, "v", "v"), (4, "v", "v"), (3, "p", "w")))], "the last two lengths nod 3 deg, period 66")
+    group(a, "hat_star", H, lambda: (strap(a, H, (5.2, 45.7, 6.0), (5.3, 42.2, 6.4), 1, 1, lambda w, h, d: sides(lambda p, q: ["g" * p if y % 2 == 0 else "." * p for y in range(q)], w, h, d), over=0, seed=9, inflate=-.25),
+                                     one(H, [4.0, 39.7, 5.2], [3, 3, 1], {"front": [".g.", "gng", ".g."], "back": [".g.", "gng", ".g."], "left": [".", "g", "."], "right": [".", "g", "."], "top": [".g."], "bottom": [".g."]}, .05, [8, -30, 0], [5.4, 42.2, 6.0], seed=10, lift=1)), "swings 10 deg, period 44")
+    # ---- the broken halo of the card, worn as an orrery round the hat: a gold ring with a gap, five dead stars, one of them cracked open
+    _, z = on_ring(0); far = 1 / math.cos(math.radians(16)); at = [140 + 32 * k for k in range(9)]
+    def link(t): p, q = [HC + (on_ring(t + s)[0] - HC) * far for s in (16, -16)]; strap(a, H, p, q, 1, 1, plain("g"), z, over=-.3, seed=30 + int(t) % 7, inflate=-.22, lift=1)
+    group(a, "halo_ring", H, lambda: [link(t) for t in at], "turns 0.5 deg a tick round its own leaning axis")
+    def star(t, n, spin, open_):
+        c, _ = on_ring(t); body = {f: ["dk" + "d" * (n - 2)] + ["d" * n] * (n - 2) + ["d" * (n - 1) + "k"] if n > 2 else ["dd", "kd"] for f in ("front", "back", "left", "right", "top", "bottom")}
+        if open_: body.update(front=["ddd", "dxn", "ddx"], right=["ddd", "xdd", "nxd"], left=["ddd", "nxd", "xdd"])
+        one(H, list(c - n / 2), [n] * 3, body, .1, [spin, spin * 1.7 + 20, 30], list(c), seed=40 + int(t) % 9, lift=0)
+    group(a, "dead_stars", H, lambda: [star(*s) for s in ((236, 3, 20, True), (150, 2, 35, False), (300, 2, 10, False), (10, 3, 50, False), (192, 2, 30, False))], "ride the ring, each turns 1 to 2 deg a tick on its own axis")
+    # ---- robe body with the gold clasps, short star mantle, and the hollow in her chest
+    robe = night(8, 12, edge="lrb"); robe = [r[:3] + ("gg" if y % 3 == 0 else "kk") + r[5:] for y, r in enumerate(robe)]
+    one(B, [-4, 12, -2], [8, 12, 4], block(8, 12, 4, edge="lrb") | {"front": robe}, .55, seed=8)
+    one(B, [-6, 20.4, -3.4], [12, 4, 7], block(12, 4, 7, n=13, edge="b"), .05, seed=12)
+    one(B, [-5, 18.6, -3], [10, 3, 6], {f: hem(w, 3, "l", [1, 0, 0, 1, 0]) for f, w in (("front", 10), ("back", 10), ("left", 6), ("right", 6))}, .1, seed=13)      # pale cloth under the mantle
+    one(B, [-3, 15.9, -4.0], [6, 6, 1], {"front": [".kxxk.", "xkkkxx", "xkxnkx", "xknxkx", "xxkkkx", ".kxxk."]}, .1, seed=1)
+    ring = ["..gggg..", ".gg..gg.", "gg....gg", "g......g", "g......g", "gg....gg", ".gg..gg.", "..gggg.."]
+    one(B, [-4, 14.9, -4.6], [8, 8, 1], {"front": ring, "back": ring, "left": ["."] * 2 + ["g"] * 4 + ["."] * 2, "right": ["."] * 2 + ["g"] * 4 + ["."] * 2, "top": ["..gggg.."], "bottom": ["..gggg.."]}, 0, seed=2, lift=1)
+    # ---- gold sash with its tail, two open robe flaps with violet lining, crescent moon charm
+    one(B, [-4.6, 12.4, -2.6], [9, 2, 5], {"front": ["ggggggggg", "gwgggggwg"], "back": ["g" * 9] * 2, "left": ["ggggg"] * 2, "right": ["ggggg"] * 2, "top": ["g" * 9] * 5, "bottom": ["g" * 9] * 5}, .1, seed=13)
+    flap = lambda s: {"front": night(4, 12, edge="lrb", s=s), "back": ["pppp"] * 12, "left": ["g"] * 12, "right": ["g"] * 12, "bottom": ["gggg"]}
+    group(a, "robe_flaps", B, lambda: (one(B, [-4.6, .7, -3.6], [4, 12, 1], flap(2), .05, [-3, 0, 6], [-2.5, 12.5, -3], seed=9), one(B, [.6, .7, -3.6], [4, 12, 1], flap(5), .05, [-3, 0, -6], [2.5, 12.5, -3], seed=10)), "swing 3 deg against each other, period 62")
+    one(B, [-1, 2.2, -3.1], [2, 10, 1], {"front": ["gg" if y % 3 == 1 else "kk" for y in range(10)], "bottom": ["gg"]}, 0, seed=8)              # the dark opening with its gold clasps, moved below the sash because the hollow chest sits where it was
+    group(a, "sash_tail", B, lambda: one(B, [1.5, 3.4, -4.6], [1, 9, 1], {f: ["g"] * 9 for f in ("front", "back", "left", "right")}, 0, [-4, 0, -5], [2, 12.4, -4], seed=14, lift=1), "swings 6 deg, period 50")
+    moon = [".gg.", "gg..", "gg.n", ".gg."]
+    group(a, "moon_charm", B, lambda: (one(B, [5.4, 9.0, -2.6], [1, 4, 1], {f: ["g", ".", "g", "."] for f in ("front", "back", "left", "right")}, -.2, [0, 0, 6], [5.9, 13, -2], seed=18), one(B, [4.6, 5.3, -2.7], [4, 4, 1], {"front": moon, "back": [r[::-1] for r in moon], "left": [".", ".", "g", "."], "right": [".", "g", "g", "."], "top": [".gg."], "bottom": [".gg."]}, 0, [0, 18, 6], [5.9, 13, -2], seed=19, lift=1)), "swings 9 deg, period 46")
+    # ---- star-sky cloak in three falls with the gold hem
+    fall = lambda w, h, s: {"front": ["k" * w] * h, "back": night(w, h, "k", 13, "b", s), "left": night(1, h, "k", 99, "b", 1), "right": night(1, h, "k", 99, "b", 1), "bottom": ["g" * w]}
+    group(a, "cloak", B, lambda: (one(B, [-3.5, .4, 2.6], [7, 21, 1], fall(7, 21, 0), 0, [5, 0, 0], [0, 21.4, 3], seed=6), one(B, [-6.0, 1.6, 2.4], [4, 19, 1], fall(4, 19, 5), 0, [8, 0, 7], [-3.4, 20.6, 3], seed=7), one(B, [2.0, 1.6, 2.4], [4, 19, 1], fall(4, 19, 9), 0, [8, 0, -7], [3.4, 20.6, 3], seed=8)), "breathes out 3 to 5 deg, periods 80, 74, 90")
+    # ---- two pale veils from the shoulders, the card's floating cloth, kept short
+    veil = lambda w, h, d: {f: (["g" * (w if f in ("front", "back") else d)] + hem(w if f in ("front", "back") else d, h - 1, "l", [0, 1, 0], [(1, 3)] if f in ("front", "back") else (), "l")) for f in ("front", "back", "left", "right")}
+    end = lambda w, h, d: {f: hem(w if f in ("front", "back") else d, h, "l", [3, 0, 1], (), "g") for f in ("front", "back", "left", "right")}
+    for n, sx, k in (("veil_right", -1, 12), ("veil_left", 1, 15)): group(a, n, B, lambda: path(a, B, [(sx * 5.4, 20.6, 3.4), (sx * 8.0, 13.6, 5.6), (sx * (9.4 if sx < 0 else 10.2), 6.6 if sx < 0 else 8.4, 8.4)], 3, 1, veil, end, (sx * .5, 0, 1), k, lift=0), "a slow wave along both lengths, 6 deg, period %d" % (88 + k))
+    # ---- sleeves with gold borders, violet flared cuffs, and a hanging bell of cloth under each
+    one(RA, [-8.1, 14, -2.1], [4, 10, 4], block(4, 10, 4, edge="lrtb"), .3, seed=15); one(LA, [4.1, 14, -2.1], [4, 10, 4], block(4, 10, 4, edge="lrtb"), .3, seed=15)
+    cuff = {f: ["g" * 5, "ppppp", ".p.p."] for f in ("front", "back", "left", "right")} | {"top": ["ggggg"] * 5}
+    one(RA, [-8.5, 13.6, -2.5], [5, 3, 5], cuff, .2, seed=16, lift=1); one(LA, [3.5, 13.6, -2.5], [5, 3, 5], cuff, .2, seed=16, lift=1)
+    bell = {"front": ["v" * 4] * 7, "back": night(4, 7, edge="b"), "left": ["v"] * 6 + ["g"], "right": ["v"] * 6 + ["g"], "bottom": ["gggg"]}
+    group(a, "sleeve_right", RA, lambda: one(RA, [-8.0, 8.8, 1.8], [4, 7, 1], bell, .05, [18, 0, 3], [-6, 15.5, 2.4], seed=17), "hangs, follows the arm 6 ticks late"); group(a, "sleeve_left", LA, lambda: one(LA, [4.0, 8.8, 1.8], [4, 7, 1], bell, .05, [18, 0, -3], [6, 15.5, 2.4], seed=17), "hangs, follows the arm 6 ticks late")
+    # ---- cloth boots, gold striped, with a pale toe cap
+    boot = {f: ["gggg", "gkkg", "gkkg", "gkkg", "gkkg", "gggg"] for f in ("front", "back", "left", "right")} | {"bottom": ["kkkk"] * 4, "top": ["gggg"] * 4}
+    one("armorRightBoot", [-4, 0, -2], [4, 6, 4], boot, .45, seed=16); one("armorLeftBoot", [0, 0, -2], [4, 6, 4], boot, .45, seed=16)
     a.save(os.path.join(OUT, "hollow_star_armour")); [g.setdefault("file", "hollow_star_armour") for g in GROUPS.values()]; return a
 
 def glow(a, name):
@@ -144,5 +133,5 @@ def glow(a, name):
     g.save(os.path.join(OUT, name + "_glow.png")); return n, t
 
 if __name__ == "__main__":
-    skin(); p, q = parts(), armour(); n = [sum(len(c) for c in x.cubes.values()) for x in (p, q)]; g = [glow(p, "hollow_star_parts"), glow(q, "hollow_star_armour")]
+    shutil.copy(os.path.join(ROOT, "src/main/resources/assets/anime_multiverse/textures/entity/gacha/hollow_star.png"), os.path.join(OUT, "hollow_star.png")); p, q = parts(), armour(); n = [sum(len(c) for c in x.cubes.values()) for x in (p, q)]; g = [glow(p, "hollow_star_parts"), glow(q, "hollow_star_armour")]
     json.dump(GROUPS, open(os.path.join(OUT, "moving_groups.json"), "w"), indent=1); print("cubes", n, sum(n), "glow", g); assert sum(n) <= 80, "SUR limit is 80 cubes"; assert sum(x for x, _ in g) / sum(x for _, x in g) < .05, "glow over 5 %"

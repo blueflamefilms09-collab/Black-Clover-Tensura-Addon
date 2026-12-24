@@ -11,6 +11,9 @@ class Placed(P.Follower):
         pose = dict(pose or {}); off, spin = pose.pop("at", ((0, 0, 0), 0)); a = math.radians(spin); M = np.array([[math.cos(a), 0, math.sin(a)], [0, 1, 0], [-math.sin(a), 0, math.cos(a)]]); off = np.array(off, float)
         class Moved: eye, light = (view.eye - off) @ M, view.light; quad = staticmethod(lambda pts, *r, **k: view.quad(pts @ M.T + off, *r, **k))
         super().draw(Moved, pose)
+    def mesh(self, path, tex, glow, length, grip, place, hand):
+        """the game's hand point (vanilla ItemInHandLayer: 1 out, 10 down, 2 forward from the shoulder, in pixels) in place of the tool's"""
+        d = np.array([1 / 16 * (1 if hand == "arm_l" else -1), -10 / 16 + .55, 2 / 16 - .02]); super().mesh(path, tex, glow, length, grip, lambda p: place(p) + d, hand)
 P.Follower = Placed
 
 def stack(ims, path): o = Image.new("RGB", (max(i.width for i in ims), sum(i.height for i in ims)), (18, 20, 28)); y = 0; [(o.paste(i, (0, y)), y := y + i.height) for i in ims]; o.save(path); print("wrote", path, o.size)
@@ -30,10 +33,17 @@ def moved(t, walk=0.):
     q = os.path.join(tmp, "f.json"); json.dump(s, open(q, "w")); return P.Follower(q)
 
 want = sys.argv[1:] or ["look", "motion", "effects"]
-if "look" in want: stack([P.look(at("before.json")), P.look(at("after.json"))], at("look_before_after.png"))
+def look(spec):
+    """like the tool's look, with room for the whole sword and a row of close-ups. Same cameras for before and after."""
+    f = P.Follower(at(spec)); tiles = []
+    for label, yaw, pitch, across, c in (("front", 0, 5, 2.6, (0, 1.2, 0)), ("three-quarter", 35, 14, 2.6, (0, 1.2, 0)), ("right side", 90, 5, 3.0, (0, 1.2, .08)), ("back", 180, 5, 2.6, (0, 1.2, 0)),
+                                         ("face and plate", 14, 6, 1.1, (0, 1.5, 0)), ("right hand, Waxing", 62, 12, .95, (-.6, .95, .35)), ("left hand, Waning", -62, 12, .95, (.5, .9, .1)), ("belt and back strap", 200, 10, 1.25, (0, 1.15, 0))):
+        v = P.View(440, 500, yaw, pitch, across, c); f.draw(v); tiles.append((label, v.image()))
+    return P.sheet(tiles, 4, f.name, f"{f.cubes} cubes on top of the skin, both swords together {1672 if 'AFTER' in f.name else 2376} quads")
+if "look" in want: stack([look("before.json"), look("after.json")], at("look_before_after.png"))
 if "motion" in want:
     tiles = []
-    for label, t, walk in (("idle, tick 0", 0, 0), ("idle, tick 20", 20, 0), ("idle, tick 45", 45, 0), ("limbs at 45 degrees", 10, 1.)): v = P.View(390, 520, 125 if not walk else 60, 10, 2.5, (0, 1.15, 0)); moved(t, walk).draw(v); tiles.append((label, v.image()))
+    for label, t, walk in (("idle, tick 0", 0, 0), ("idle, tick 20", 20, 0), ("idle, tick 45", 45, 0), ("limbs at 45 degrees", 10, 1.)): v = P.View(390, 520, 125 if not walk else 60, 10, 2.9, (-.05, 1.15, .15)); moved(t, walk).draw(v); tiles.append((label, v.image()))
     P.sheet(tiles, 4, "Moonblade Dancer: hair, headband ends, coat and moon charm move on their own", "Angles and speeds are in DESIGN.md.").save(at("motion.png")); print("wrote motion.png")
 if "effects" in want:
     for n in ("lunar_eclipse", "eclipse_step", "moonlit_waltz"): P.effect(at(f"fx_{n}.py"), at("after.json")).save(at(f"fx_{n}.png")); print("wrote", n)

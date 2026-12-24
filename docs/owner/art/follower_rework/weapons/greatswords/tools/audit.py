@@ -90,7 +90,7 @@ if __name__ == "__main__":
         if not (os.path.exists(f) and os.path.exists(sk + ".png")): print("NO FILE", i, f); continue
         m = load(f); r = res[i] = measure(i, m); print(i, r, flush=True)
         a = side(m, sk, scale(i), 620, 190, max(2.4, r["blocks"] * 1.1)); b = side(m, sk, scale(i), 620, 70, max(2.4, r["blocks"] * 1.1), edge_on=True, bg=V.DARK)
-        tiles.append(V.grid([[V.label(a, i, "%.2f blocks, blade %.2f wide, %.3f thick | %d quads, %d glow" % (r["blocks"], r["blade_w"], r["blade_t"], r["quads"], r["glow"]))], [b]], 1))
+        tiles.append(V.grid([[V.label(a, i, "%.2f blocks, blade %.2f wide, %.3f thick | %d quads, %d glow" % (r["blocks"], r["blade_w"], r["blade_t"], r["quads"], r["glow"]))], [V.label(b, "OFFLINE RENDER, not in-game", size=9)]], 1))
     json.dump(res, open(os.path.join(OUT, "renders/audit.json"), "w"), indent=1)
     for n, k in enumerate(range(0, len(tiles), 12)):
         V.grid([tiles[j:j + 2] for j in range(k, min(k + 12, len(tiles)), 2)]).save(os.path.join(OUT, "renders/audit_%d.png" % (n + 1)), optimize=True)

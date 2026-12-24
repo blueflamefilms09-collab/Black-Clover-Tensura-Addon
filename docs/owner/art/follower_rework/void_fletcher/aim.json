@@ -11,7 +11,7 @@
   "arm_l": [
    88,
    0,
-   -38
+   38
   ],
   "leg_r": [
    14,
@@ -42,7 +42,7 @@
    "mesh": "weapon/nightfalls_reach_pull3.txt",
    "tex": "weapon/nightfalls_reach.png",
    "glow": "weapon/nightfalls_reach_glow.png",
-   "length": 1.75,
+   "length": 1.2,
    "grip": 0.5,
    "tilt": 90,
    "twist": 90

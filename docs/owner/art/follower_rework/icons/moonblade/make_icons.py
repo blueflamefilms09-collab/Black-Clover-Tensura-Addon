@@ -2,23 +2,31 @@
 Draws his proposed new look (../../moonblade/look_before_after.png) with the shared kit's pen; the dancer, the moon and the eclipse are drawn here."""
 import os, sys; sys.dont_write_bytecode = True; HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, "..", "_kit"))
 from icon_kit import *
-VIOLET, PALE, SUN, SILVER = (150, 104, 255), (196, 178, 255), (255, 206, 92), (214, 218, 238)
+VIOLET, PALE, SUN, SILVER, CYAN = (150, 104, 255), (196, 178, 255), (255, 206, 92), (214, 218, 238), (74, 226, 244)
 SKIN, HAIR, SLEEVE, PANTS, RED, CUFF = (226, 170, 128), (128, 88, 176), (74, 74, 190), (62, 62, 164), (222, 48, 60), (246, 240, 228)
 FACE = ["..LLHHHH..", ".LLHHHHHD.", "LLHHLHHHHD", "RRRLRRRRRr", "HHLHHDHHHD", "HHSHSSSHHD", "HSWBSSWBHD", "HSWBSSWBHD", "HSSSSSSsHD", "H.SSMMs.HD", "H.......D."]
 BACK = ["..LLHHHH..", ".LLHHHHHD.", "LLHHHHHHHD", "LHHHDHHDHD", "RRRRRRRRRr", "LHHHDHHDHD", "LHHDHHHDHD", "LHHDHHHDHD", "HHHDHHDHHD", ".HHDHHDHD.", "..HD..HD.."]
 
 
-def dancer(x, y, t, arms=(-.5, .5), hold=(-.6, .6), legs=(-.2, .2), lean=0, back=False, flip=False, shut=False, glow=None, front=(0, 1), tail=0, blades=True):
-    """feet at (x, y), 20 high. arms / hold / legs as in the kit (0 = down, + = right, pi = up). back: seen from behind. tail lifts the ponytail."""
+def moonblade(p, x, y, a, gold, out, ln=12.5, wide=1.5):
+    """one of his two swords, grip at (x, y), pointing along a. Sharp pale edge on the outside of the curve, night-blue spine inside, little moon in the guard. out = where the edge faces (-1 left, 1 right)."""
+    c, tr = (SUN, GOLD) if gold else (VIOLET, SILVER); d, n = (sin(a), cos(a)), (cos(a), -sin(a)); k = -1 if n[0] * out - n[1] * .35 > 0 else 1
+    at = lambda v, w=0: (x + d[0] * v + n[0] * w * k, y + d[1] * v + n[1] * w * k); u = [i / 10 for i in range(11)]; h = wide * max(1, ln / 13); row = lambda w0, w1, b: [at(1.5 + (ln - 1.5) * q, w0 + (w1 - w0) * q ** 3 + b * q ** 2) for q in u]
+    p.poly(row(-h, 0, 3.2) + row(h, 0, 3.2)[::-1], dim(c, .34)); p.poly(row(-h, 0, 3.2) + row(h * .23, 0, 3.2)[::-1], c); p.poly(row(-h, 0, 3.2) + row(-h * .3, 0, 3.2)[::-1], lit(c, .8))
+    p.line([at(-2.4), at(.4)], (70, 58, 130), 1.4); p.line([at(1.2, -2), at(1.2, 2)], tr, 1.4); p.oval(*at(1.2), .8, W)
+
+
+def dancer(x, y, t, arms=(-.5, .5), hold=(-.6, .6), legs=(-.2, .2), lean=0, back=False, flip=False, shut=False, glow=None, front=(0, 1), tail=0, ln=12.5, edge=(1, 1), reach=5):
+    """feet at (x, y), 20 high. arms / hold / legs as in the kit (0 = down, + = right, pi = up). The gold Waxing blade is always in his right hand, the violet Waning in his left. back: seen from behind. tail lifts the ponytail. ln = blade length (0: the blades are the cut that is drawn over him), edge -1 = that blade turned over. reach = arm length."""
     x = 32 - x if flip else x; im = Image.new("RGBA", (32, 32)); hx, top = x + lean, y - 20.4
     put = lambda p: im.alpha_composite(shrink(p.im))
     def pony():
-        p = Pen(); lock(p, hx - 1, top + .8, 10, 1.5 + tail, 2.3, dim(HAIR, .3), t, 0, 8 - tail); lock(p, hx - 1, top + .1, 9, 1.5 + tail, 1.4, lit(HAIR, .12), t, 0, 7 - tail); p.oval(hx - 1.4, top + .4, 1.5, RED); put(p)
+        p = Pen(); lock(p, hx - 1, top + .8, 10 + min(tail, 0), 1.5 + tail, 2.3, dim(HAIR, .3), t, 0, 8 - tail); lock(p, hx - 1, top + .1, 9 + min(tail, 0), 1.5 + tail, 1.4, lit(HAIR, .12), t, 0, 7 - tail); p.oval(hx - 1.4, top + .4, 1.5, RED); put(p)
     def arm(i):
-        a = arms[i]; X, Y = x + lean * .7 + (-3 if i == 0 else 3), y - 9.3; e = (X + sin(a) * 2.4, Y + cos(a) * 2.4); h = (X + sin(a) * 5, Y + cos(a) * 5); c = SLEEVE if i == 0 else dim(SLEEVE, .22)
-        if blades: p = Pen(); weapon(p, ("curved", VIOLET, SILVER) if i == 0 else ("curved", SUN, GOLD), *h, hold[i], .92); put(p)
-        p = Pen(); p.limb([(X, Y), e], c, 2.8); p.oval(X + sin(a) * 3.5, Y + cos(a) * 3.5, 1.35, CUFF); p.oval(*h, 1.25, SKIN)
-        if i == 0: p.oval(X, Y - .3, 1.9, SILVER); p.oval(X - .5, Y - .8, .9, W)                                       # one silver shoulder plate
+        a = arms[i]; X, Y = x + lean * .7 + (-3 if i == 0 else 3), y - 9.3; at = lambda v: (X + sin(a) * v, Y + cos(a) * v); e, h = at(reach - 2.6), at(reach); c = SLEEVE if i == 0 else dim(SLEEVE, .22); right = (i == 0) != back
+        if ln: p = Pen(); moonblade(p, *h, hold[i], right, (2 * i - 1) * edge[i], ln); put(p)
+        p = Pen(); p.limb([(X, Y), e], c, 2.8); p.oval(*at(reach - 1.5), 1.35, CUFF); p.oval(*h, 1.25, SKIN)
+        if right: p.oval(X, Y - .3, 1.9, SILVER); p.oval(X - .5, Y - .8, .9, W)                                       # one silver shoulder plate
         put(p)
     if not back: pony()
     [arm(i) for i in (0, 1) if i not in front]; p = Pen()
@@ -39,45 +47,67 @@ def phase_moon(s, x, y, r, f):                            # new at frame 0, full
     v = [i / 16 * 2 - 1 for i in range(17)]; w = [(max(0, 1 - i * i)) ** .5 * (r + .3) for i in v]; far, k = (-1, cos(q)) if q <= pi else (1, -cos(q))
     p.poly([(x + far * h, y + i * r) for i, h in zip(v, w)] + [(x + k * h, y + i * r) for i, h in list(zip(v, w))[::-1]], (50, 46, 104))
     s.im.alpha_composite(shrink(p.im, False))
+    if f in (7, 8, 9): p = Pen(); slash(p, x, y, r + .8, 1.2, 2.6, 1.6, CYAN, False); slash(p, x, y, r + .8, -1.2, -2.6, 1.6, CYAN, False); s.put(p, False)       # cyan edge light at full moon
 
 
-def petals(s, items):                                     # two-tone petals, placed by pixel
-    for x, y, c in items: px(s.im, [".L", "Cd"] if int(x + y) % 2 else ["L.", "Cd"], x - 1, y - 1, {"L": lit(c, .7), "C": c, "d": dim(c, .3)})
+def dots(s, f):                                           # the old icon's three moon dots, two violet and one silver; the angles leave the hands and blades free at full moon
+    for a, c in ((200, VIOLET), (340, SILVER), (142, VIOLET)):
+        a = tau * (a / 360 + (f - 7.5) / F); x, y = 16 + max(-10, min(10, 14 * cos(a))), 15 + max(-10, min(9, 13 * sin(a))); px(s.im, ["LC", "Cd"], x - 1, y - 1, {"L": lit(c, .7), "C": c, "d": dim(c, .3)})
+
+
+def cyan_glint(im, f):                                    # the old icon's cyan: the light that runs round the violet frame (same path as the kit's white one)
+    q = [(x, 2) for x in range(2, 30)] + [(29, y) for y in range(3, 30)] + [(x, 29) for x in range(28, 1, -1)] + [(2, y) for y in range(28, 2, -1)]
+    for i in range(11): im.putpixel(q[(int(f / F * len(q)) - i) % len(q)], mix(CYAN, PALE, max(0, i - 6) / 5))
+    return im
+
+
+POSES = dict(
+    low=dict(arms=(.75, -.75), hold=(1.25, -1.25), edge=(-1, -1), legs=(-.5, .5), shut=True), gold=dict(arms=(-1.7, .7), hold=(-1.9, .9), legs=(-.5, .6), lean=-1), goldend=dict(arms=(-1.1, .9), hold=(-.8, 1.2), legs=(-.5, .5), tail=1),
+    turn=dict(arms=(-1.5, 1.5), hold=(-1.6, 1.6), legs=(-.2, .4), tail=3), rear=dict(arms=(-1.5, 1.5), hold=(-1.7, 1.7), legs=(-.3, .3), back=True, tail=4),
+    cross=dict(arms=(-2.5, 2.5), hold=(2.21, -2.21), ln=21, edge=(-1, -1), legs=(-.4, .4), tail=-6, reach=8.8), open=dict(arms=(-1.2, 1.2), hold=(-.8, .8), legs=(-.6, .6), glow=(180, 130, 255), tail=4, ln=0), after=dict(arms=(-.9, .9), hold=(-.75, .75), legs=(-.3, .3), tail=2, ln=10),
+    vio=dict(arms=(-.7, 1.7), hold=(-.9, 1.9), legs=(-.6, .5), lean=1), vioend=dict(arms=(-.9, 1.1), hold=(-1.2, .8), legs=(-.5, .5), tail=1), close=dict(arms=(-.5, .5), hold=(-.1, .1), legs=(-.4, .4), shut=True))
+SEQ = ("low", "low", "gold", "gold", "goldend", "turn", "rear", "cross", "cross", "open", "after", "vio", "vio", "vioend", "close", "low")
 
 
 def phase_dancer(f):
-    """0-1 low under a dark moon, blades crossed; 2-4 the gold blade cuts right as the moon waxes; 5-6 he spins up; 7-10 full moon, the great crossed cut; 11-12 the violet blade cuts left; 13-15 lands"""
-    s = Scene("Unique", PALE, f, floor=(92, 104, 176), sky=(44, 74, 190)); phase_moon(s, 16, 14.6, 11.4, f)
-    if 7 <= f <= 9: s.e.ellipse((4, 2, 28, 26), outline=(60, 50, 100), width=1)
-    s.bake(); hop = {4: 1, 5: 2, 6: 3, 7: 3, 8: 3, 9: 3, 10: 2, 11: 1}.get(f, 0); y = 27.6 - hop; g = lambda k: dict(
-        low=dict(arms=(.75, -.75), hold=(1.9, -2.6), legs=(-.5, .5), shut=True), gold=dict(arms=(-.7, 1.7), hold=(-.9, 1.9), legs=(-.6, .5), lean=1), goldend=dict(arms=(-1.1, 2.3), hold=(-1.5, 2.7), legs=(-.5, .6)),
-        left=dict(arms=(-1.3, 1.3), hold=(-1.3, 1.3), legs=(-.2, .5), flip=True, tail=3), rear=dict(arms=(-1.5, 1.5), hold=(-1.9, 1.9), legs=(-.3, .3), back=True, tail=4),
-        full=dict(arms=(-2.2, 2.2), hold=(-2.95, 2.3), legs=(-.7, .5), glow=(180, 130, 255), tail=5), vio=dict(arms=(-1.7, .7), hold=(-1.9, .9), legs=(-.5, .6), lean=-1, tail=2), vioend=dict(arms=(-1.1, .9), hold=(-.9, 1.2), legs=(-.5, .5)), close=dict(arms=(-.5, .5), hold=(.1, -.6), legs=(-.4, .4), shut=True))[k]
-    seq = ("low", "low", "gold", "gold", "goldend", "left", "rear", "full", "full", "full", "full", "vio", "vio", "vioend", "close", "low"); ang = tau * f / F
-    petals(s, [(16 + 10.5 * cos(ang + tau * i / 5), 14.5 + 9.5 * sin(ang + tau * i / 5), ((250, 150, 206), PALE)[i % 2]) for i in range(5)])
-    dx = {2: 0, 3: 1, 11: 0, 12: -1}.get(f, 0); s.paste(dancer(16 + dx, y, s.t * 1, **g(seq[f])))
-    if f in (5, 6): 
-        p = Pen(); q = [(16 + 11 * cos(pi * i / 24), y - 6.6 + 4 * sin(pi * i / 24)) for i in range(25)]; k = 10 if f == 5 else 15             # both blades as one spinning ring
-        for c, w in ((SUN, q[:k + 1]), (VIOLET, q[k:])): p.line(w, dim(c, .2), 2.6); p.line([(a, b - .5) for a, b in w], lit(c, .65), 1)
+    """0-1 low under a dark moon, blades crossed; 2-4 the gold blade cuts as the moon waxes; 5-6 he spins; 7-8 full moon, blades crossed before it (the old icon's sign); 9-10 the great crossed cut; 11-13 the violet blade cuts as it wanes; 14-15 lands"""
+    pose = SEQ[f]; near = pose == "cross"; s = Scene("Unique", PALE, f, floor=(92, 104, 176), sky=(44, 74, 190)); phase_moon(s, 16, 14.6, 11.4, f); s.bake()
+    if f == 10: p = Pen(); slash(p, 16, 14.6, 12.4, 1.1, 2.8, 2.4, SUN); s.put(p)                                       # the cut fades behind him
+    dots(s, f); y = 34.6 if near else 27.6 - {4: 1, 5: 2, 6: 3, 9: 2, 10: 2}.get(f, 0); s.paste(dancer(16 + {3: -1, 12: 1}.get(f, 0), y, s.t, **POSES[pose]))
+    if f in (5, 6):                                       # both blades as one ring of light round him, gold on his right
+        p = Pen(); q = [(16 + 11 * cos(pi * i / 24), y - 6.6 + 4 * sin(pi * i / 24)) for i in range(25)]; k = 14 if f == 5 else 10
+        for c, w in zip((VIOLET, SUN) if f == 5 else (SUN, VIOLET), (q[:k + 1], q[k:])): p.line(w, dim(c, .2), 2.6); p.line([(a, b - .5) for a, b in w], lit(c, .65), 1)
         s.put(p)
-    if f in (2, 3, 4): u = (f - 2) / 2; p = Pen(); slash(p, 13, 18, 14, .3 + .5 * u, 2.2 + .7 * u, (5.4, 4.8, 2.4)[f - 2], SUN); s.put(p)
-    if f in (11, 12, 13): u = (f - 11) / 2; p = Pen(); slash(p, 19, 18, 14, -.3 - .5 * u, -2.2 - .7 * u, (5.4, 4.8, 2.4)[f - 11], VIOLET); s.put(p)
-    if 8 <= f <= 10:
-        for i, (a, c) in enumerate(((2.3, SUN), (.84, VIOLET))):
-            p = Pen(); cut(p, 16, 20, a, (30, 31, 27)[f - 8], (5, 3.8, 1.8)[f - 8], c, 3 if i else -3); s.put(p)
-        if f == 8: p = Pen(); burst(p, 16, 20, 7, PALE); s.put(p)
-    return s.done()
+    if f in (2, 3, 4): u = (f - 2) / 2; p = Pen(); slash(p, 19, 18, 14, -.3 - .5 * u, -2.2 - .7 * u, (5.4, 4.8, 2.4)[f - 2], SUN); s.put(p)
+    if f in (11, 12, 13): u = (f - 11) / 2; p = Pen(); slash(p, 13, 18, 14, .3 + .5 * u, 2.2 + .7 * u, (5.4, 4.8, 2.4)[f - 11], VIOLET); s.put(p)
+    if near: p = Pen(); burst(p, 16, 11.6, 2.6 if f == 7 else 4, SUN); s.put(p)          # the gold stone where the blades meet
+    if f == 9:
+        for a, c, b in ((.84, VIOLET, -3), (2.3, SUN, 3)): p = Pen(); cut(p, 16, 19, a, 31, 4.6, c, b); s.put(p)
+        p = Pen(); burst(p, 16, 19, 6, SUN); s.put(p)
+    return cyan_glint(s.done(), f)
+
+
+DASH = ["..HHHHH.", ".LLHHHHH", "LLHHHHHD", "RRRRRRRr", "HHLHHHHD", "HHSSWBSW", "HHSSWBSW", ".HSSSSSS", "..sSSSS."]
+
+
+def dasher(s):
+    """He faces right and leans into the dash: right arm (near, gold blade) low in front, left arm (far, violet blade) high in front."""
+    a, hr, hl = 2.2, (17, 22), (17.4, 13.8)
+    p = Pen(); lock(p, 8.6, 10.6, 5.4, 0, 1.9, HAIR, .1, 0, 3); s.put(p)                                              # ponytail
+    p = Pen(); moonblade(p, *hl, a, False, -1, 13, 1.8); s.put(p); p = Pen(); p.limb([(12.6, 19), (15.8, 15.8)], dim(SLEEVE, .1), 2.4); p.oval(*hl, 1.4, SKIN); s.put(p)
+    p = Pen(); p.limb([(10.4, 22), (13.2, 25), (15, 26)], PANTS, 3.4); p.rect(13.6, 26, 17.2, 27.6, GOLD, .3)    # one Pen for the whole body, so no black line cuts it: front leg
+    p.limb([(9.4, 22), (6.4, 25)], PANTS, 3); p.poly([(5.6, 24.2), (7.2, 26.2), (4.6, 28), (3, 26.6)], dim(GOLD, .25))         # trailing leg
+    p.poly([(9.4, 17), (14, 17), (11.8, 22), (7.8, 21)], SILVER); p.poly([(12.4, 17), (14, 17), (11.8, 22), (10.6, 21.6)], dim(SILVER, .4)); p.line([(8.4, 21), (12, 22)], RED, 1.5); s.put(p)
+    px(s.im, DASH, 8, 8, {"H": HAIR, "L": lit(HAIR, .36), "D": dim(HAIR, .4), "R": RED, "r": dim(RED), "S": SKIN, "s": dim(SKIN, .25), "W": W, "B": (112, 60, 226)})
+    p = Pen(); moonblade(p, *hr, a, True, -1, 13, 1.8); s.put(p); p = Pen(); p.limb([(11, 19), (14.6, 21.4)], SLEEVE, 2.6); p.oval(11, 18.8, 1.7, W); p.oval(*hr, 1.4, SKIN); s.put(p)
 
 
 def eclipse_step(f):
-    """Still. He bursts out of a black sun with both blades, two trails of moon and sun light behind him."""
-    s = Scene("Extra", SUN, 0, sky=(54, 60, 170)); cx, cy, r, n = 13.6, 13, 7.8, 12
-    q = lambda i, k: (cx + sin(i * pi / n) * (r + (4 if i % 4 == 0 else 2.6 if i % 2 == 0 else .6) * k), cy - cos(i * pi / n) * (r + (4 if i % 4 == 0 else 2.6 if i % 2 == 0 else .6) * k)); p = Pen()
-    for c, a in ((SUN, 0), (VIOLET, n)):                  # the sun's fire on the right, the moon's on the left, he is in the gap
-        for col, k in ((dim(c, .4), 1), (c, .7), (lit(c, .6), .35)): p.poly([(cx, cy)] + [q(i, k) for i in range(a, a + n + 1)], col)
-    p.oval(cx, cy, r, W); p.oval(cx, cy, r - 1.1, (16, 10, 40)); p.oval(cx - 2.6, cy - 3, 3.4, (38, 26, 82)); s.put(p)
-    for y0, y1, c in ((21, 21, VIOLET), (26, 25, SUN)): p = Pen(); p.poly([(3, y0), (15, y1 - 1.6), (15, y1 + 1.6), (3, y0 + 1)], c); p.poly([(5, y0 + .3), (15, y1 - 1), (15, y1 + .1)], lit(c, .75)); s.put(p)
-    s.paste(dancer(18.6, 30.4, .15, arms=(-.9, 2.3), hold=(-1.5, 2.6), legs=(-.9, .7), lean=1, tail=-1.5)); return s.done()
+    """Still. Three big shapes: one eclipse, the dancer leaping out of it, his two parallel blades (the old icon's pair), which cut the moon's silver crescent in two."""
+    s = Scene("Extra", SUN, 0, sky=(54, 60, 170)); cx, cy, r = 19, 12.6, 9.2
+    p = Pen(); p.oval(cx, cy, r, SUN); p.oval(cx + .2, cy + .2, r - 1.7, (46, 32, 100)); slash(p, cx, cy, r, .7, 3.05, 3.6, SILVER, False); s.put(p)
+    for q, c in (([(3, 18.6), (8.8, 14.2), (8.8, 17)], VIOLET), ([(3, 23.4), (8.4, 18.8), (8.2, 21.6)], SUN)): p = Pen(); p.poly(q, c); s.put(p)             # two speed trails
+    dasher(s); return s.done()
 
 
 ICONS = [("eclipse_step", "Eclipse Step", "Extra", "He dashes through the gap between moon and sun, cuts and blinds everything in the path, and comes out faster.", eclipse_step),
@@ -85,4 +115,4 @@ ICONS = [("eclipse_step", "Eclipse Step", "Extra", "He dashes through the gap be
 if __name__ == "__main__":
     done = []
     for sid, name, kind, line, fn in ICONS: fr = save(HERE, sid, kind, fn); done.append((sid, name, kind, line, fr)); print(sid, kind, len(fr), "frames", f"{moves(fr):.0%} moves" if len(fr) > 1 else "")
-    sheet(done, os.path.join(HERE, "sheet"), "Moonblade Dancer icons (scripted pixel art, preview only)", steps=(0, 3, 8, 11))
+    sheet(done, os.path.join(HERE, "sheet"), "Moonblade Dancer icons (scripted pixel art, preview only)", steps=(0, 3, 8, 12))

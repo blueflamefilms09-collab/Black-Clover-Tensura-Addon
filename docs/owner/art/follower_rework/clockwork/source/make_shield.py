@@ -1,44 +1,47 @@
-"""Timekeeper's Bulwark in the golem's own bronze, brass and crimson, inside the 2000-quad budget. PREVIEW ONLY.   <python with bpy> make_shield.py  -> ../model/timekeepers_bulwark*
-Geometry made in Blender's python module (bpy) with the weapons lane's kit (weapons/gear_lower_ranks/source/kit.py, read only); pixels painted by script. Design after that lane's shield."""
+"""Timekeeper's Bulwark, the ONE design for the golem and the item. PREVIEW ONLY.   <python with bpy> make_shield.py  -> ../model/timekeepers_bulwark*
+Geometry made in Blender's python module (bpy) with the weapons lane's kit (weapons/gear_lower_ranks/source/kit.py, read only); pixels painted by script in the skin's own ramps, one texel = 1/16 block.
+From today's item: the plank-like cream face, four copper corner blocks, a dark and a gold hand, the bright square hub. From the weapons lane's version: steel planks behind, small cogs on the corners."""
 import os, sys
 sys.dont_write_bytecode = True
-HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "model"); sys.path.insert(0, os.path.join(HERE, "..", "..", "weapons", "gear_lower_ranks", "source"))
+HERE = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(HERE, "..", "model"); sys.path[:0] = [HERE, os.path.join(HERE, "..", "..", "weapons", "gear_lower_ranks", "source")]
 import bpy, numpy as np
 from math import sin, cos, pi, radians as rad
 from kit import Kit, Mat
-BRONZE, BRASS, IRON = "3a2018 5a3524 7c4b30 99643f b98256 d8a878", "4a2c14 7d5220 a97830 d3a045 ecc56c ffe9a6", "1f1618 32252a 4b3737 675050 8c7470 b09a94"
-CRIM = "3c0d1a 5e1522 801f2b 9c2833 bd4640 dd7058"
-
+from make_look import M as RAMPS
 _add = Kit.add
-Kit.add = lambda self, bm, mat, name, layer=0, density=1.0, hidden=False: _add(self, bm, mat, name, layer, density * .5, hidden)     # texels of 1/20 block instead of 1/40: close to the skin's 1/16
+Kit.add = lambda self, bm, mat, name, layer=0, density=1.0, hidden=False: _add(self, bm, mat, name, layer, .4, hidden)     # .4 texel per 1/40 block = the skin's 1/16
 
-def cog(n, r0, r1, c=(0, 0)):
-    return [(c[0] + q * cos(2 * pi * i / n + d * pi / n), c[1] + q * sin(2 * pi * i / n + d * pi / n)) for i in range(n) for d, q in ((-.66, r0), (-.42, r1), (.42, r1), (.66, r0))]
+def mat(m, **kw): return Mat(" ".join("%02x%02x%02x" % tuple(c) if not isinstance(c, str) else c[1:] for c in RAMPS[m]), amp=0, base=kw.pop("base", .5), **kw)      # flat steps by direction and edge, no noise
+def cog(n, r0, r1, w):
+    """n square teeth: straight flanks, `w` half wide"""
+    P = []
+    for i in range(n):
+        a = 2 * pi * i / n; c, s = cos(a), sin(a); b = (r0 * r0 - w * w) ** .5; P += [(c * x - s * y, s * x + c * y) for x, y in ((b, -w), (r1, -w), (r1, w), (b, w))]
+    return P
 
 def shield():
-    k = Kit("timekeepers_bulwark"); bz, br, ir, cr = Mat(BRONZE, amp=.14), Mat(BRASS), Mat(IRON), Mat(CRIM, "wrap", .12); lamp = Mat("f0861c ffd674", glow=("ffae38", .9))
-    k.prism(cog(16, 20.4, 24), -.6, 1.9, bz, "cog", .4)
-    def dial(P, n):
-        r, a = np.hypot(P[:, 0], P[:, 1]), np.degrees(np.arctan2(P[:, 0], P[:, 1])) % 360; f = P[:, 2] > .5; q = np.abs((a + 45) % 90 - 45); w = np.abs((a + 15) % 30 - 15) * np.pi / 180 * r
-        yield f & (np.abs(r - 15.4) < .8), "7d5220", 0
-        yield f & (r > 9.2) & (r < 14) & (w < np.where(q < 12, 1.7, 1.15)), "8a5a30", 0
-        yield f & (np.abs(r - 7.8) < .6), "d3a045", 0
-    k.lathe([(0, 16.4), (2.0, 16.4)], Mat("a89468 c6b488 dccfae ece2c6 f8f1dc", "stone", .08, .62, decal=dial), "dial", 20, rot=(90, 0, 0), phase=0, caps=(False, True), density=2.0)     # the dial keeps 1/40, or its hour marks turn to mush
-
-    k.ring(17.8, 1.9, br, "rim", 24, 6, (0, 0, 1.3))
-    for i in range(4): a = rad(90 * i); k.box((17.8 * cos(a), 17.8 * sin(a), 3.2), (2.2, 2.2, 1.2), lamp, f"lamp{i}", (0, 0, 45), .25)
-    for i in range(4):                                       # four wheels let into the rim, each on a pin
-        a = rad(90 * i + 45); c = (21.6 * cos(a), 21.6 * sin(a), 2.0); k.prism(cog(8, 4.2, 5.4), 0, 1.0, br, f"wheel{i}", .25, c); k.box((c[0], c[1], 3.4), (2.4, 2.4, .9), ir, f"pin{i}", (0, 0, 45), .3)
-    def hand(L, w, name, layer, speed, phase, z):
-        k.prism([(-w * .5, -3.4), (w * .5, -3.4), (w * .45, L * .5), (w * 1.7, L * .62), (0, L), (-w * 1.7, L * .62), (-w * .45, L * .5)], z, .8, Mat("1f1618 32252a 4b3737 5a4038 6e5044 8a6a58"), name, .16, layer=layer)
-        k.orbit(layer, (0, 0, 0), (0, 0, 1), speed, phase)
-    hand(9.0, 2.2, "hour", 3, -.10, 58, 2.3); hand(13.6, 1.6, "minute", 4, -1.2, -50, 3.4)
-    k.lathe([(1.9, 4.2), (4.6, 3.6), (5.2, 2.4)], br, "hub", 10, rot=(90, 0, 0)); k.gem((0, 0, 5.4), 2.1, lamp, "core", 1, (1, 1, .7))
-    for x, l, a in ((-3.2, 15, -7), (1.6, 11, 5)):           # crimson ribbon ends under the rim, the sash's cloth
-        k.box((x, -20 - l / 2, 2.0), (4.2, l, .7), cr, f"sash{x}", (0, 0, a), .2); k.box((x + .12 * l / 2 * (1 if a > 0 else -1), -20 - l + 1.6, 2.0), (4.5, 1.2, .95), br, f"hem{x}", (0, 0, a), .2)
-    for a in (0, 90): k.box((0, 0, -2.6), (38, 4.4, 1.6), ir, f"brace{a}", (0, 0, a), .35)
-    k.box((0, 0, -4.6), (2.4, 12.5, 2.2), cr, "grip", bevel=.4)
-    for y in (-7, 7): k.box((0, y, -4), (4.2, 2.2, 2.8), br, f"mount{y}", bevel=.4)
+    k = Kit("timekeepers_bulwark"); br, bz, ir, st, cu, cr = (mat(m) for m in "gbdskc"); lamp = Mat("ffae38 ffd674 fff3c0", amp=0, glow=("ffae38", .8))
+    k.prism(cog(12, 20.4, 24, 3), -.6, 1.9, bz, "cog")
+    planks = lambda P, n: [((P[:, 2] > .5) & (np.floor((P[:, 1] + 16.25) / 2.5) % 3 == 0), "%02x%02x%02x" % tuple(RAMPS["w"][2]), 0)]
+    disc = lambda r, n=16: [(r * cos(2 * pi * (i + .5) / n), r * sin(2 * pi * (i + .5) / n)) for i in range(n)]
+    k.prism(disc(17), 1.6, .6, mat("w", base=.55, decal=planks), "dial")
+    k.ring(18.4, 2.0, br, "rim", 16, 4, (0, 0, 1.4), (0, 0, 11.25)); k.ring(15.9, .9, ir, "inner", 16, 4, (0, 0, 2.2), (0, 0, 11.25))
+    for i in range(12):                                       # straight raised marks in dark iron: 4 thick, 8 thin
+        a = rad(30 * i); q = i % 3 == 0; r = 12.2 if q else 12.8; k.box((r * sin(a), r * cos(a), 2.6), (3.2, 5.0, 1.2) if q else (1.5, 3.6, 1.2), ir, f"mark{i}", (0, 0, -30 * i))
+    for i in range(4):                                       # today's copper corner blocks, a small cog and a steel pin on each
+        a = rad(90 * i + 45); x, y = 19.6 * cos(a), 19.6 * sin(a); k.box((x, y, 1.6), (8, 8, 4.8), cu, f"corner{i}", (0, 0, 45)); k.prism(cog(6, 2.6, 3.8, .95), 4.5, .5, br, f"wheel{i}", 0, (x, y, 0)); k.box((x, y, 5.4), (1.9, 1.9, .9), st, f"pin{i}", (0, 0, 45))
+    def hand(clock, L, w, m, name, layer, speed, z):          # modelled at its resting hour, so 10:10 without the game's turning; the orbit then moves it
+        a = rad(clock); p = [(-w, -3), (w, -3), (w, L * .68), (w * 2.1, L * .68), (0, L), (-w * 2.1, L * .68), (-w, L * .68)]; k.prism([(x * cos(a) + y * sin(a), -x * sin(a) + y * cos(a)) for x, y in p], z, .45, m, name, layer=layer); k.orbit(layer, (0, 0, 0), (0, 0, 1), speed, 0)
+    hand(305, 10.5, 1.1, mat("d", base=.3), "hour", 3, -.10, 3.8); hand(60, 14.2, .85, br, "minute", 4, -1.2, 5.0)
+    k.box((0, 0, 4.2), (6.4, 6.4, 3.4), br, "hub"); k.box((0, 0, 6.2), (3.4, 3.4, 1.4), lamp, "core")
+    for i, x in enumerate((-12, -6, 0, 6, 12)): k.box((x, 0, -3.0), (5.2, 2 * (15.5 ** 2 - (abs(x) * .85) ** 2) ** .5, 1.0), st, f"plank{i}")
+    for y in (-10.2, 10.2): k.box((0, y, -4.0), (29, 3.4, 1.4), ir, f"brace{y}"); [k.box((x, y, -4.9), (1.6, 1.6, .6), br, f"stud{y}{x}") for x in (-1, 5, 12)]
+    # the grip: a crimson bar as far behind the plate as a closed fist is deep, on two brass arms from the braces; a crimson pad where the forearm lies
+    X, Z = -10, -12.2; k.box((X, 0, Z), (2.6, 21, 2.6), cr, "grip")
+    for y in (-10.2, 10.2): k.box((X, y, (Z - 1.4 - 4) / 2), (3.4, 3.0, -Z + 1.4 - 4), br, f"mount{y}")
+    k.box((X - 4, 10.2, -7), (3, 3, 5), br, "rest"); k.box((X - 4, 10.2, -10.5), (5.4, 5.4, 2.4), cr, "pad")
+    for x, l, a in ((-3.4, 15, -5), (2.6, 11, 5)):            # the sash's crimson with a gold hem
+        s, c = sin(rad(a)), cos(rad(a)); at = lambda d: (x + s * d, -21 - c * d, 1.4); k.box(at(l / 2), (5, l, .9), cr, f"ribbon{x}", (0, 0, a)); k.box(at(l - 2.2), (5.3, 1.6, 1.3), br, f"hem{x}", (0, 0, a))
     return k
 
 if __name__ == "__main__":

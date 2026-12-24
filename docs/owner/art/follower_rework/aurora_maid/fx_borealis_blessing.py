@@ -13,16 +13,19 @@ def effect(m, t):
     for i in range(6 if left > 0 else 0):
         a = t * .05 + tau * i / 6; o = V(cos(a), 0, sin(a)) * s * (.8 + 1.6 * gone); m.bar(C + o + V(0, -s * .8, 0), C + o * .92 + V(0, s * .8, 0), .07 * s * left * (1 - gone) + .004, GOLD)
     left > 0 and m.gem(C + V(0, s * (1.25 + gone), 0), (0, 1, 0), s * .95 * left * (1 - .7 * gone), s * 1.1 * left, GOLD, t * .05); left > 0 and m.ring(C + V(0, -s * .85, 0), (0, 1, 0), s * (.85 + gone), .09 * s * left, GOLD, 8)
-    # the aurora: three long folded curtains, each its own radius and drift, let out from the lamp. Hot hem, aqua body, half-clear violet and pink crown. They tear fold by fold.
+    # the aurora: three long folded curtains, each its own radius and drift, let out from the lamp. Hot hem, aqua body, half-clear violet and pink crown in uneven peaks. They tear fold by fold.
     if spread > 0 and left > 0:
         for b in range(3):
-            P, n = [], 7
-            for i in range(n + 1): a = tau * b / 3 + (.25 + 1.75 * spread) * i / n + t * (.012, -.009, .016)[b]; r = .9 + spread * (6.6 + 1.1 * b + (.75 if i % 2 else -.45) * (1 + .25 * sin(t * .2 + i))); P.append(V(cos(a) * r, 5.4 - .9 * spread + .55 * b * spread + .35 * sin(i * .9 + b - t * .17), sin(a) * r))
-            for i in range(n):
-                f = b * n + i; g = min(1, max(0, gone * 1.8 - .8 * ((f * 8) % 21) / 21)); o = unit((P[i] + P[i + 1]) / 2 * V(1, 0, 1)); c = (P[i] + P[i + 1]) / 2 + o * g * .9; d = (P[i + 1] - P[i]) / 2 * (1 - .6 * g) * left; up = V(0, 1, 0) + o * .16; nn = unit(np.cross(d, up)) * .1
-                tall = (1.05 + .4 * sin(i * 1.9 + b + t * .19)) * (.35 + .65 * spread) * (1 - .55 * g) * left; crown = tall * (.62 + .3 * sin(i * 2.6 + t * .11))
-                m.box(c + up * (tall - 1.6 * g), d, up * tall, nn, (TEAL, AQUA)[f % 2]); m.box(c + up * (2 * tall + crown + 1.5 * g), d * .97, up * crown, nn * .8, ((VIOLET, PINK)[(i // 2 + b) % 2] & 0xFFFFFF) | 0xC8000000)
-                if g < .4: m.box(c - V(0, .09, 0), d * 1.01, V(0, .1, 0), nn * 1.4, HOT, lit=False)
+            n, E = 11, ([], [], [], [], [])
+            for i in range(n + 1):
+                a = tau * b / 3 + .95 + (.2 + 1.7 * spread) * i / n + t * (.006, -.005, .008)[b]; r = .9 + spread * (6.6 + 1.0 * b + (.55 if i % 2 else -.45) * (1 + .3 * sin(t * .2 + i)))
+                o, y = V(cos(a), 0, sin(a)), 5.6 - .8 * spread + .55 * b * spread + .4 * sin(i * .8 + b - t * .17); k3 = (.3 + .7 * spread) * left; end = .35 + .65 * sin(pi * i / n)
+                h = [-.16, 0, 1.25 + .35 * sin(i * 1.7 + b + t * .19), 0, 0]; h[3] = h[2] + 1.05 * end + .3 * sin(i * 2.6 + t * .11); h[4] = h[3] + (1.25 * end + .55 * sin(i * 2.1 + 2 * b + t * .13)) * (1 if i % 2 else .55)
+                for e, q in zip(E, h): e.append(o * (r + .12 * q * k3) + V(0, y + q * k3, 0))
+            def torn(up): return lambda i: (lambda g: None if g <= 0 else (unit(E[1][i] * V(1, 0, 1)) * g * .9 + V(0, up * g, 0), (1 - .6 * g) * left))(min(1, max(0, gone * 1.8 - .8 * (((b * n + i) * 8) % 33) / 33)))
+            c = lambda *two: lambda i: two[(i // 2 + b) % 2]
+            sheet(m, E[1], E[2], .07, lambda i: (TEAL, AQUA)[(i + b) % 2], True, (False, False), torn(-1.4)); sheet(m, E[2], E[3], .06, c(0xE0A88CF0, 0xE08C7BE6), True, (False, False), torn(.6)); sheet(m, E[3], E[4], .05, c(0xA8EE9AD8, 0xA8C58CE8), True, (False, True), torn(1.6))
+            if gone < .2: sheet(m, E[0], E[1], .1, lambda i: HOT, False, (True, False))
     # who is helped: small lilies on the ground mark the ten blocks, drops of the draught fall inside them at their own pace
     if spread > .3:
         z = ease((t - 12) / 8) * (1 - gone)

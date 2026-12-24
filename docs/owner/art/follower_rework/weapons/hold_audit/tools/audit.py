@@ -1,6 +1,6 @@
 """Where the hand really is on every weapon of the mod: numbers only (render.py draws). Changes nothing; reads the shipped meshes and model jsons.
 
-    python -B audit.py            -> ../audit.json (needs numpy, pillow, numba; ~3 min)
+    python -B audit.py            -> ../audit.json (needs numpy; ~3 min)
 
 It mirrors what the GAME does with default settings, which is not always what tools/weapon_grip/hold_audit.py assumes:
   * the mesh drawn: weapon_meshes_vu, weapon_meshes/up, the thickened _sz copy, else weapon_meshes
@@ -96,9 +96,17 @@ def jsn(i):
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else None
 
 
+SHIELDS = set(re.findall(r'"(\w+)"', re.search(r"IDS = List\.of\((.*?)\);", open(os.path.join(ROOT, "src/main/java/com/newuniverse/nusmp/visual/shields/ShieldSet.java"), encoding="utf-8").read(), re.S)[1]))
+
+
+def is_shield(mesh_id):
+    """ShieldSet.isShieldMesh, read from the Java list (hold_audit.shield_mesh misses the four newest shields)."""
+    return re.sub(r"(_curse|_lod|_orbit)+$", "", mesh_id.split("__")[0]) in SHIELDS
+
+
 def item_json(mesh_id):
     """The json of the ITEM the mesh belongs to (what vanilla applies)."""
-    for c in ha.model_ids(mesh_id, True):
+    for c in ha.model_ids(mesh_id, True) + ["legendary_bow"] * mesh_id.startswith("legendary_bow_curse"):
         j = jsn(c)
         if j is not None: return c, j
     return mesh_id, {}
@@ -140,6 +148,34 @@ def inside(p):
     return out
 
 
+ORDER = ((3, 0, 1, 2), (4, 5, 6, 7), (0, 4, 7, 3), (1, 2, 6, 5), (3, 7, 6, 2), (0, 1, 5, 4))
+
+
+def json_quads(i):
+    """The boxes of a block-style model json, turned into the unit cube: [(name, 6 x 4 x 3)]."""
+    out = []
+    for e in jsn(i)["elements"]:
+        a, b = np.array(e["from"]) / 16, np.array(e["to"]) / 16; r = e.get("rotation")
+        c = np.array([[x, y, z] for z in (a[2], b[2]) for x, y in ((a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1]))])
+        if r:
+            assert r["axis"] == "z"; o = np.array(r["origin"]) / 16; t = math.radians(r["angle"]); R = np.array([[math.cos(t), -math.sin(t), 0], [math.sin(t), math.cos(t), 0], [0, 0, 1]]); c = (c - o) @ R.T + o
+        out.append((e.get("name", "-"), c[np.array(ORDER)]))
+    return out
+
+
+def audit_json(i):
+    """Vanilla draws it: no grip shift, the display block alone decides."""
+    parts = json_quads(i); d = vanilla_display(jsn(i)); r = dict(id=i, kind="json", item=i); r["class"] = "staff"
+    q = np.concatenate([p for _, p in parts]); grip = np.concatenate([p for n, p in parts if "grip" in n]).reshape(-1, 3)
+    up = np.array([math.sqrt(.5), math.sqrt(.5), 0]); al = lambda p: p @ up; lo, hi = al(q.reshape(-1, 3)).min(), al(q.reshape(-1, 3)).max(); s = d[0][2]
+    r["length"] = round(float(hi - lo) * s, 2); r["range"] = [CLS["classes"]["staff"][k] for k in ("min", "max")]; g0, g1 = al(grip).min(), al(grip).max(); r["handle"] = [round(float((t - lo) / (hi - lo)), 3) for t in (g0, g1)]
+    for c, n in enumerate(ha.CTX[:2]):
+        h = np.array(gl.hand_point(*d[c], left=c == 1)); t = float(al(h)); axis = np.array([.5, .5, .5]) + up * (t - al(np.array([.5, .5, .5])))
+        sm = ha.surface(q, 1.0); p = ha.to_hand(d[c], c == 1, sm)
+        r[n] = dict(at=round((t - lo) / (hi - lo), 3), along_off=round(float(t - g1 if t > g1 else t - g0 if t < g0 else 0) * s, 3), side_off=round(float(max(0, np.linalg.norm(h - axis) - .069)) * s, 3), gap=round(float(np.linalg.norm(p, axis=1).min()), 3), **{a: round(b, 1) for a, b in inside(to_body(p, c == 1)).items()}, arm=round(ha.arm_reach(p, c == 1), 2))
+    return r
+
+
 def files():
     """[(mesh id as the game knows it, item-like id, path, kind)] for everything a default client draws."""
     out = []; W = os.path.join(A, "weapon_meshes"); V = os.path.join(A, "weapon_meshes_vu")
@@ -165,6 +201,20 @@ def grip_for(gid, i, kind, m, cls, body):
     return gl.grip_point([tuple(p) for p in body], cls, row["grip"], override=tab.get(i, tab.get(base)), directive=dr, explicit=ex)
 
 
+WRAP = dict(vassal_gauntlet=(((1, 0, 0), (0, 0, 1), (0, -1, 0)), (.0115, .0115, .0115), 2), vassal_claw=(((0, 0, -1), (1, 0, 0), (0, -1, 0)), (.0085, .0085, .0115), 3),
+            black_sword_greed_gauntlets=(((0, 0, 1), (-1, 0, 0), (0, -1, 0)), (.0145,) * 3, 0), black_sword_greed_gauntlets_left=(((0, 0, -1), (1, 0, 0), (0, -1, 0)), (.0145,) * 3, 0))
+
+
+def wrap_key(i): return i if i in WRAP else i.split("__")[0]
+
+
+def to_glove(i, p, left):
+    """HandWrap's matrices (JOML lists them by column, so the rows here are the transposed table)."""
+    R, s, mouth = WRAP[wrap_key(i)]; q = (p * s) @ np.array(R, float).T
+    if left and wrap_key(i).startswith("vassal"): q = q * [-1, -1, 1]
+    return q + [0, -2 / 16, (10 - mouth) / 16]
+
+
 def coverage(cam):
     """Share of a 16:9 screen the weapon's samples hit, and whether the crosshair is covered."""
     z = -cam[:, 2]; ok = z > 0.05; t = math.tan(math.radians(35)); x, y = cam[ok, 0] / z[ok] / t / (16 / 9), cam[ok, 1] / z[ok] / t
@@ -180,7 +230,7 @@ def audit(gid, i, path, kind):
     r["item"], j = item_json(i); disp = vanilla_display(j)
     fit = kind == "base" and ha.applies(i); assumed = game_display(gid, fit)
     # what the loader does to the mesh (WeaponNormaliser); a shield, a worn or a manual mesh is left alone
-    shield = ha.shield_mesh(i); worn = i.split("__")[0] in ha.WORN or i in ("black_sword_greed_gauntlets", "black_sword_greed_gauntlets_left")
+    shield = is_shield(i); worn = i.split("__")[0] in ha.WORN or i in ("black_sword_greed_gauntlets", "black_sword_greed_gauntlets_left")
     k = pl[3]; pts = body.reshape(-1, 3); y0, y1 = pts[:, 1].min(), pts[:, 1].max(); L = y1 - y0; s3 = disp[0][2]
     r["length"] = round(L * k * s3, 2); r["wide"] = round(float(pts[:, 0].max() - pts[:, 0].min()) * k * s3, 2); r["deep"] = round(float(pts[:, 2].max() - pts[:, 2].min()) * k * s3, 2)
     row = CLS["classes"].get(true_cls) or {}; r["range"] = [row.get("min"), row.get("max")]; bk = 1.0
@@ -194,10 +244,14 @@ def audit(gid, i, path, kind):
         if shield:
             f = ha.shield_fit(tuple(float(t) for t in (m["all"][..., 0].min(), m["all"][..., 0].max(), m["all"][..., 1].min(), m["all"][..., 1].max(), m["all"][..., 2].min(), m["all"][..., 2].max())))
             sm = ha.surface(m["all"], f[0]) * f[0] + np.array(f[1:])
-            r["length"], r["wide"], r["deep"] = [round(float(np.ptp(sm[:, c])) * s3, 2) for c in (1, 0, 2)]
+            r["fit"] = [round(float(t), 6) for t in f]; r["length"], r["wide"], r["deep"] = [round(float(np.ptp(sm[:, c])) * s3, 2) for c in (1, 0, 2)]
             for c, n in ((0, "tp_right"), (1, "tp_left")):
                 q = ha.to_hand(disp[c], c == 1, sm); van = ha.to_hand(disp[c], c == 1, ha.vanilla_shield_points())
                 r[n] = dict(gap=round(float(np.linalg.norm(q, axis=1).min()), 3), vanilla_gap=round(float(np.linalg.norm(van, axis=1).min()), 3), **{a: round(b, 1) for a, b in inside(to_body(q, c == 1)).items()})
+        else:
+            for n in ("tp_right", "tp_left"):                    # HandWrap: the glove round the arm (2 px in front of the arm's axis is the hand origin)
+                q = to_glove(i, ha.surface(body, WRAP[wrap_key(i)][1][0]), n == "tp_left"); near = q[(q[:, 2] > 0) & (q[:, 2] < .25)]
+                r[n] = dict(gap=round(float(np.linalg.norm(q, axis=1).min()), 3), off_axis=[round(float((near[:, k].min() + near[:, k].max()) / 2 + (.125 if k == 1 else 0)), 3) for k in (0, 1)] if len(near) else None, past_fist=round(float(-q[:, 2].min()), 2))
         return r
     # orientation: the loader's own detector
     raw = [(0, [tuple(p) for p in q], None) for q in body]; me = wo.measure(raw, k)
@@ -240,7 +294,7 @@ def audit(gid, i, path, kind):
         if fp:
             ap = L * k * dv[2]; kk = max(.4, 1.725 / ap) if ap > 1.725 else 1.0
             if bk > 1: kk *= min(bk, max(1, 1.2 / (L * k * .68)))
-        piv = land if fp else tgt; cc = piv + kk * (cc - piv); q = ha.to_hand(dv, left, cc); R, t, s = ha.entry(dv, left); o = r[n] = {}
+        piv = land if fp else tgt; cc = piv + kk * (cc - piv); q = ha.to_hand(dv, left, cc); R, t, s = ha.entry(dv, left); o = r[n] = dict(put=[round(float(x), 5) for x in (*shift, *piv, kk)])
         o["tip"] = [round(float(x), 2) for x in R @ up]; o["edge"] = [round(float(x), 2) for x in R @ fw]
         if fp:
             cam = q + np.array([-gl.HAND_FP[0] if left else gl.HAND_FP[0], gl.HAND_FP[1], gl.HAND_FP[2]])
@@ -271,5 +325,6 @@ if __name__ == "__main__":
         if only and f[1] not in only: continue
         try: res[f[1]] = audit(*f)
         except Exception as e: res[f[1]] = dict(id=f[1], error=repr(e)); print(f[1], repr(e), flush=True)
+    if not only or "wavecaller_staff" in only: res["wavecaller_staff"] = audit_json("wavecaller_staff")
     if only: print(json.dumps(res, indent=1))
     else: json.dump(res, open(os.path.join(OUT, "audit.json"), "w"), separators=(",", ":")); print(len(res), "meshes")

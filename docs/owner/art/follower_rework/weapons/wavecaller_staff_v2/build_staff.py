@@ -290,6 +290,7 @@ def build():
         n, b = basis(ax, np.array([0, 0, 1.0]))
         for start in ((0.0, math.pi) if k == 0 else (0.6,)):
             th = [start + (math.pi * 0.86 if k == 0 else math.pi * 1.5) * i / 14 for i in range(15)]
+            if k: th.reverse()                                                # this one turns the other way: its bright head leads
             ribbon([tuple(ORB + 12.6 * (n * math.cos(t) + b * math.sin(t))) for t in th], lambda i: ax, 3 if k == 0 else 2, stream)
     # orbit 7: the current that climbs the shaft (a helix that turns looks as if it rises), with droplets
     part("current", 7)
@@ -322,8 +323,8 @@ ORBITS = {3: (ORB, (0, 1, 0), 1.6), 4: (ORB, norm((0.3, -1, 0.2)), 2.2), 5: (ORB
 # (cube y 3.5 on the staff axis, turned -45 degrees about 8,8 = 0.3011, 0.3011, 0.5).
 WRAP = 0.5 - 4.5 / 16 * math.sqrt(0.5)
 PLACE = WRAP - GRIP_Y * SCALE * math.sqrt(0.5)
-# WeaponRenderer (GripMath) moves the point `gripxyz` onto H = handPoint(display). The original's wrap does not lie on H but 1.2 pixels further
-# up the arm, inside the fist, so gripxyz names the mesh point that is on H once the wrap is right: the game's shift is then zero.
+# WeaponRenderer (GripMath) moves the point `gripxyz` onto H = handPoint(display). The middle of the original's wrap does not lie on H but
+# 1.2 pixels further up the arm, at the front face of the fist: about half of the wrap is in the hand, half shows in front. So gripxyz names the mesh point that is on H once the wrap is right: the game's shift is then zero.
 def grip_point(rz=55, t=(0, 4, 0.5), s=0.85):
     c, n = math.cos(math.radians(rz)), math.sin(math.radians(rz))          # H = 0.5 - R^-1 t / s with R = Ry(-90) Rz(rz)
     a, b = t[2] / 16 / s, t[1] / 16 / s                                    # Ry(90) t = (t.z, t.y, -t.x)

@@ -1,5 +1,6 @@
 {"name": "Clockwork Golem, AFTER (proposal)", "skin": "../model/clockwork.png", "slim": false,
- "pose": {"arm_r": [14, 10, 0], "arm_l": [44, 22, 0]},
+ "pose": {"arm_r": [10, 16, 0], "arm_l": [35, 36, 0]},
  "pieces": [{"geo": "../model/clockwork_parts.geo.json", "tex": "../model/clockwork_parts.png", "glow": "../model/clockwork_parts_glow.png"},
-            {"geo": "../model/clockwork_armour.geo.json", "tex": "../model/clockwork_armour.png"}],
- "weapons": [{"hand": "l", "mesh": "../model/timekeepers_bulwark.txt", "tex": "../model/timekeepers_bulwark.png", "glow": "../model/timekeepers_bulwark_glow.png", "length": 1.4, "grip": 0.56, "tilt": 52, "twist": 90}]}
+            {"geo": "../model/clockwork_armour.geo.json", "tex": "../model/clockwork_armour.png"},
+            {"geo": "../model/clockwork_steam.geo.json", "tex": "../model/clockwork_steam.png"}],
+ "weapons": [{"hand": "l", "mesh": "../model/timekeepers_bulwark.txt", "tex": "../model/timekeepers_bulwark.png", "glow": "../model/timekeepers_bulwark_glow.png", "length": 1.2}]}

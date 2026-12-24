@@ -1,7 +1,7 @@
 """Like `preview.py effect`, but each moment has its own camera (VIEWS) and there is a third row from behind (BACK). Drawing, budget check and labels come from the shared tool.
 python3 -B render_effect.py ../effects/<move>.py ../renders/<move>.png"""
 import os, sys
-H = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True; sys.path.insert(0, os.path.join(H, "..", "..", "_tool")); import preview as p
+sys.dont_write_bytecode = True; from doll import p, H
 from math import sin, cos
 e, f, tiles = p.load(sys.argv[1]), p.Follower(os.path.join(H, "look_after.json")), []
 f.pose = {}                                                   # the moves pose her themselves

@@ -4,8 +4,8 @@
  "slim": false,
  "pose": {
   "arm_r": [
-   28,
-   30,
+   62,
+   24,
    0
   ],
   "arm_l": [
@@ -32,9 +32,9 @@
    "mesh": "dawnlight.txt",
    "tex": "dawnlight.png",
    "glow": "dawnlight_glow.png",
-   "length": 2.3,
+   "length": 1.8,
    "grip": 0.16,
-   "tilt": 66
+   "tilt": 100
   }
  ]
 }

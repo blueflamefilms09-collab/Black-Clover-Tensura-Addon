@@ -185,18 +185,11 @@ def shot(quads, eye, target, size, ortho=None, fov=40, bg=BG, up="Y", lift=0.0, 
     bpy.ops.render.render(write_still=True); return Image.open(r.filepath).convert("RGBA").copy()
 
 
-def sheet(name, tiles, note):
-    f, g = ImageFont.load_default(17), ImageFont.load_default(13)
-    W, Hh = sum(t.width for _, t in tiles) + 6 * (len(tiles) - 1), max(t.height for _, t in tiles)
-    im = Image.new("RGB", (W, Hh + 56), (22, 24, 34)); x = 0; d = ImageDraw.Draw(im)
-    for lab, t in tiles: im.paste(t.convert("RGB"), (x, 30)); d.text((x + 8, 5), lab, font=f, fill=(244, 200, 92)); x += t.width + 6
-    d.text((8, Hh + 35), note + "  Offline Blender render, not the game.", font=g, fill=(150, 160, 180)); im.save(os.path.join(HERE, name + ".png"), optimize=True); print("wrote", name, flush=True)
-
-
 # ---------------------------------------------------------------- the sheets
 def upright(new, t=6.0):
     """The staff alone, standing, in blocks, butt at y = 0, the open fork toward the viewer. new: 0 original, 1 version 1, 2 this one."""
-    if new: q, m = staff(t, V1 if new == 1 else HERE); return place(q, S(m["place"][3]) @ Ro("y", 90 if new == 1 else 0))
+    # version 1's file was exported a quarter turn round (its FORK_TURN): -90 undoes it, +90 would show its back
+    if new: q, m = staff(t, V1 if new == 1 else HERE); return place(q, S(m["place"][3]) @ Ro("y", -90 if new == 1 else 0))
     return place(old_staff(), T(0, 1.0, 0) @ Ro("z", 45) @ T(-.5, -.5, -.5))
 
 
@@ -214,12 +207,20 @@ def rows(name, rws, note):
 
 def check():
     """The middle of the new red wrap must lie on the middle of the original's in all seven contexts, and both axes must be parallel."""
+    WRAP = .5 - 4.5 / 16 * math.sqrt(.5)
     for key in TODAY:
         D, M = display(key), display(key) @ in_cube(key)
         old, new = [D @ np.array([c, c, .5, 1]) for c in (.5 - 4.5 / 16 * math.sqrt(.5), .9)], [M @ np.array([0, y, 0, 1]) for y in (51, 150)]
         a, b = [(v[1] - v[0])[:3] / np.linalg.norm((v[1] - v[0])[:3]) for v in (old, new)]
         off, ang = np.linalg.norm((old[0] - new[0])[:3]), math.degrees(math.acos(min(1, a @ b)))
         print("%-22s wrap offset %.4f block, axis angle %.2f deg" % (key, off, ang)); assert off < .002 and ang < .1, key
+        if key.startswith("third"):                                           # the same in the arm's own pixels (the arm's front face is z = -2)
+            i = -1 if key.endswith("lefthand") else 1
+            H = S(16) @ Ro("x", -90) @ Ro("y", 180) @ T(i / 16, .125, -.625)
+            px = lambda m, *p: "(%.2f, %.2f, %.2f)" % tuple((H @ m @ np.array(p + (1,)))[:3])
+            print("   arm pixels: wrap middle old %s new %s; new wrap ends %s %s" % (px(D, WRAP, WRAP, .5), px(M, 0, 51, 0), px(M, 0, 41, 0), px(M, 0, 61, 0)))
+    body = [{tuple(np.round(p[:, :3], 2).ravel() + 0.0) for k, p, _ in place(upright(n), S(1 / .0152)) if k == "body"} for n in (1, 2)]
+    print("version 1 quads (body and moving parts, seen from the same side) that version 2 has too: %d of %d; the rest are the 7 dropped drops, 6 quads each" % (len(body[0] & body[1]), len(body[0])))
 
 
 POSE = {"right_arm": (-18, 0, 3), "left_arm": (-18, 0, -3)}
@@ -238,8 +239,10 @@ def main(want):
     def fp(new, left=False):
         return shot(place(item(new, "firstperson_" + ("left" if left else "right") + "hand"), T(-.56 if left else .56, -.52, -.72)), (0, 0, 0), (0, 0, -1), (843, 474), fov=70)
     if go("before_after"):
-        sheet("before_after", [("ORIGINAL front", alone(0, 0)), ("ORIGINAL side", alone(0, 90)), ("VERSION 1 front", alone(1, 0)), ("VERSION 2 front", alone(2, 0)), ("VERSION 1 3/4", alone(1, 38, pitch=12)), ("VERSION 2 3/4", alone(2, 38, pitch=12)), ("VERSION 2 side", alone(2, 90))],
-              "Same scale (2.75 blocks high). Version 2 is the approved look with fewer aura shells and loose drops.")
+        head = lambda new, yaw, pitch=0: alone(new, yaw, (537, 560), 2.0, 1.15, pitch)
+        rows("before_after", [[("ORIGINAL front", alone(0, 0)), ("ORIGINAL side", alone(0, 90)), ("VERSION 1 front", alone(1, 0)), ("VERSION 2 front", alone(2, 0)), ("VERSION 1 3/4", alone(1, 38, pitch=12)), ("VERSION 2 3/4", alone(2, 38, pitch=12)), ("VERSION 2 side", alone(2, 90))],
+                              [("VERSION 1 head", head(1, 0)), ("VERSION 2 head", head(2, 0)), ("VERSION 1 head 3/4", head(1, 38, 12)), ("VERSION 2 head 3/4", head(2, 38, 12))]],
+             "Quads in the file 1870 -> 1556, drawn per frame 2324 -> 1968 (version 1 -> 2). Same moment, same side, same scale per row; body and streams identical, aura in 2 steps, 8 drops for 15.")
     if go("placement"):
         hand = (WORLD @ bone("right_arm", POSE) @ np.array([-1, 9, -2, 1]))[:3]
         rws = [[("%s, third person %s" % (w, n), fig(i, y, (0, 1.2, dz))) for n, y, dz in (("front", 0, 0), ("side", 90, -.62)) for i, w in enumerate(WHO)],

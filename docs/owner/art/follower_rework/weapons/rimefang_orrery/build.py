@@ -163,13 +163,13 @@ def rimefang():
     w = W("rimefang_dagger"); R = w.rnd
     ICE = [hexc(c) for c in ("12305f", "1d5796", "2f8dcc", "67c4ec", "b8ecfb", "f2feff")]; ST = [hexc(c) for c in ("1c2433", "3b4a60", "71859c", "b3c4d3", "eaf4fa")]
     WR = [hexc(c) for c in ("101c40", "1b3168", "2a4c96", "4673c4")]; CY = hexc("5fe0ff"); O = 0 * CY
-    Y0, LEN = 18.0, 27.0
+    Y0, LEN = 19.6, 25.4
     # the fang: (t, edge x, ridge x, back x, half thickness); the edge bellies forward, the tip sweeps back
-    st = [(0, -2.6, .1, 2.6, 1.2), (.14, -2.95, .1, 2.6, 1.25), (.32, -3.15, .0, 2.5, 1.15), (.50, -3.0, .0, 2.4, 1.0), (.66, -2.55, .05, 2.2, .85), (.80, -1.75, .3, 1.9, .65), (.91, -.65, .7, 1.65, .4), (1, 1.3, 1.3, 1.3, 0)]
+    st = [(0, -1.7, .1, 1.7, 1.1), (.13, -3.15, .1, 2.85, 1.25), (.32, -3.45, .0, 2.9, 1.15), (.50, -3.3, .0, 2.7, 1.0), (.66, -2.7, .05, 2.35, .85), (.80, -1.85, .3, 2.0, .65), (.91, -.7, .7, 1.65, .4), (1, 1.3, 1.3, 1.3, 0)]
     def at(t):
         for a, b in zip(st, st[1:]):
             if a[0] <= t <= b[0]: q = (t - a[0]) / (b[0] - a[0]); return [a[i] + (b[i] - a[i]) * q for i in range(1, 5)]
-    X0, RW, RH = -3.5, 13, 54                                                          # the blade is painted at two texels a unit
+    X0, RW, RH = -3.5, 13, 51                                                          # the blade is painted at two texels a unit
     def blade(i, j):
         yi = RH - 1 - j; y = (yi + .5) / 2; t = min(.999, y / LEN); e, r, b, _ = at(t); px = X0 + (i + .5) / 2; d, back, q = px - e, b - px, y / LEN
         if d < .55: c, g = ICE[5], CY * .4                                            # the honed edge
@@ -178,14 +178,13 @@ def rimefang():
         elif px < r: c, g = mix(ICE[2], ICE[3], .15 + .85 * q), None                   # the lit bevel, paler toward the point
         else: c, g = mix(ICE[1], ICE[2], .35 + .65 * q), None                          # the shaded face behind the ridge
         if d >= 1.05 and back >= .6 and (2 * i + yi) % 22 < 2 : c = mix(c, ICE[4], .45)  # a few long cracks of light deep in the ice
-        v = r + .55 + .35 * math.sin(y * .55)                                         # the frost vein wanders just behind the ridge
-        if 2 < y < 21 and abs(px - v) < .26: c, g = ICE[5], CY * .9
-        elif 2 < y < 21 and abs(px - v) < .76: g = CY * .16
+        if i == 7 and 1.5 < y < 19.5: c, g = ICE[3], CY * .42 * min(1, (19.5 - y) / 5)      # one thin, unbroken, mid-cyan frost vein; pure white stays on the edge
         return c, g
     fr = w.region(RW, RH, blade)
     def faces(grow=0.0, layer=0, flip=1, uvf=None, tip=0.0):
         F = []
-        rows = [(Y0 + t * LEN + (tip if t == 1 else -grow if t == 0 else 0), e - grow, r, b + grow, h + grow) for t, e, r, b, h in st]
+        k = lambda t: min(1, (1 - t) * 2.2)                                          # a shell thins out toward the point and ends in a point of its own, just past the real one
+        rows = [(Y0 + t * LEN + (tip if t == 1 else -grow if t == 0 else 0), e - grow * k(t), r, b + grow * k(t), h + grow * k(t)) for t, e, r, b, h in st]
         for a, b in zip(rows, rows[1:]):
             for s in (1, -1):
                 for l in (1, 2):
@@ -195,55 +194,55 @@ def rimefang():
     w.part("fang_blade", 0, faces(uvf=lambda q, a, b: (fr[0] + min(RW - .02, max(.02, (q[0] - X0) * 2)), fr[1] + min(RH - .02, max(.02, RH - (q[1] - Y0) * 2)))))
     w.part("fang_glow", 2, faces(uvf=lambda q, a, b: (fr[0] + min(RW - .02, max(.02, (q[0] - X0) * 2)), fr[1] + min(RH - .02, max(.02, RH - (q[1] - Y0) * 2)))))
     # frost aura: two inside-out shells, a tight bright rim and a fainter one
-    for nm, grow, c in (("aura_rim", .4, hexc("2a86b0")), ("aura_mid", 1.0, hexc("12465f"))):
+    for nm, grow, c in (("aura_rim", .24, hexc("2a86b0")), ("aura_mid", .62, hexc("0d3850"))):
         a = w.region(1, 12, lambda i, j, c=c: (None, c * (.55 + .45 * (1 - j / 12)) * (1.0 if j % 3 else .8)))
-        w.part(nm, 2, faces(grow, 2, -1, lambda q, s0, s1, a=a: (a[0] + .5, a[1] + 12 - min(11.9, max(.1, (q[1] - Y0) / LEN * 12))), tip=grow * 1.6))
+        w.part(nm, 2, faces(grow, 2, -1, lambda q, s0, s1, a=a: (a[0] + .5, a[1] + 12 - min(11.9, max(.1, (q[1] - Y0) / LEN * 12))), tip=grow * 1.5))
     # rime crystals growing out of the spine, biggest at the root
     cr = w.region(8, 8, lambda i, j: (ramp([ICE[5], ICE[4], ICE[3], ICE[2]], j / 8 + (.18 if i % 2 else 0)), CY * (.8 - .09 * j) * (1 if i % 2 else .6)))
-    for k, (y, h, r, lean, z) in enumerate(((22.6, 5.6, 1.0, .55, 0), (26.4, 4.0, .8, .5, 0), (29.6, 2.7, .6, .45, 0), (23.4, 2.9, .5, 1.0, .8), (23.4, 2.9, .5, 1.0, -.8))):
-        x0 = at(min(.99, (y - Y0) / LEN))[2] - .7
-        for ly in (0, 2): w.turned("rime_%d%s" % (k, "_glow" if ly else ""), [(r * .8, 0), (r, h * .35), (0, h)], cr, n=4, layer=ly, at=(x0, y, z), axis=(lean, 1, z * .35))
-    # the wolf mask guard: ears swept up as the quillons, the blade rises between them
-    F_, G_ = hexc("e9f1f8"), hexc("c3d2e2"); D = hexc("8ea2ba")
-    pal = {"S": (ST[2], None), "s": (ST[1], None), "H": (ST[4], None), "I": (ICE[2], CY * .25), "i": (ICE[3], CY * .4), "W": (F_, None), "w": (G_, None), "D": (D, None), "k": (hexc("1a2a44"), None), "E": (hexc("d8fbff"), hexc("7ff0ff")), "N": (hexc("14203a"), None)}
-    art = ["S.........S",
-           "SH.......HS",
-           "SiH.....HiS",
-           "sIiS.w.SiIs",
-           ".sISwWwSIs.",
-           "..DWWwWWD..",
-           "..kkWwWkk..",
-           "..DEwWwED..",
-           "...DWWWD...",
-           "....WWW....",
-           "....DND....",
-           ".....D....."]
-    w.plate("wolf_guard", art, pal, -5.5, 24.5, -1.3, 1.3)
-    eye = w.region(1, 1, lambda i, j: (None, hexc("9ff4ff")))
-    w.part("eyes_glow", 2, [([V(x, 16.5, s * 1.3), V(x + 1, 16.5, s * 1.3), V(x + 1, 17.5, s * 1.3), V(x, 17.5, s * 1.3)], [(eye[0] + .5, eye[1] + .5)] * 4, V(0, 0, s)) for x in (-2.5, 1.5) for s in (1, -1)])
-    mz = w.region(12, 5, lambda i, j: ((hexc("14203a") if j == 4 and i % 6 in (2, 3) else F_ if j < 3 else G_), None))
-    for s in (1, -1): w.turned("muzzle_%d" % s, [(1.2, 13.4), (1.4, 14.6), (.9, 18.2)], mz, n=4, at=(0, 0, s * 1.25), squash=.75)
+    for k, (y, h, r, lean) in enumerate(((28.6, 3.6, .80, .55), (31.2, 2.9, .68, .52), (33.5, 2.3, .57, .49), (35.5, 1.8, .47, .46), (37.2, 1.3, .38, .43))):      # one clean row, each smaller than the last
+        x0 = at((y - Y0) / LEN)[2] - .5
+        for ly in (0, 2): w.turned("rime_%d%s" % (k, "_glow" if ly else ""), [(r * .8, 0), (r, h * .35), (0, h)], cr, n=4, layer=ly, at=(x0, y, 0), axis=(lean, 1, 0))
+    for s in (1, -1):                                                                # the two flared ice barbs of the shipped dagger, one each side of the blade root
+        for ly in (0, 2): w.turned("ice_barb_%d%s" % (s, "_glow" if ly else ""), [(.95, 0), (.8, .9), (0, 3.2)], cr, n=4, layer=ly, at=(s * 2.1, 25.3, 0), axis=(s, -.42, 0), squash=.7)
+    # the wolf mask guard: a modelled head (brow, cheeks, muzzle on both faces), two slim ears as the quillons, and the shipped steel crossguard as a slim bar under it
+    WH, GR, DK = hexc("eef5fb"), hexc("b4c6d9"), hexc("7489a4"); NK = hexc("14203a")
+    pal = {"W": (WH, None), "G": (GR, None), "D": (DK, None), "k": (NK, None), "E": (ICE[3], CY * .85)}
+    face = ["WWGGGGWW", "WWWGGWWW", "WWWGGWWW", "WWWWWWWW", "GkkWWkkG", "kEEWWEEk", "WkEGGEkW", "WWWGGWWW", "GWWWWWWG", "GWWWWWWG", "GGWWWWGG", "DGGWWGGD", "DDGGGGDD"]
+    side = ["GDDDDDDG", "GDDDDDDG", "GDDDDDDG", "GGDDDDGG", "kGGDDGGk", "kWGDDGWk", "WWGGGGWW", "WWWGGWWW", "WWWGGWWW", "GWWWWWWG", "DGWWWWGD", "DDGWWGDD", "DDDGGDDD"]
+    hd = w.region(32, 13, lambda i, j: pal[(face, side)[i // 8 % 2][j][i % 8]])
+    sq = lambda y, hx, hz: [V(-hx, y, hz), V(hx, y, hz), V(hx, y, -hz), V(-hx, y, -hz)]
+    skull = [sq(14.3, 1.0, 1.15), sq(15.6, 1.75, 1.5), sq(17.0, 2.4, 1.75), sq(18.6, 2.3, 1.75), sq(20.0, 1.85, 1.5), sq(21.0, 1.1, 1.25)]
+    w.loft("wolf_head", skull, hd); w.loft("wolf_eyes", skull, hd, layer=2, caps=(False, False), keep=lambda p, o: abs(o[2]) > abs(o[0]) and 17 < p[1] < 20)
+    mz = w.region(8, 6, lambda i, j: (NK if j == 0 else (WH, WH, GR, GR, DK, DK, GR, GR)[i] if j < 5 else WH, None))
+    for s in (1, -1):
+        bx = lambda z, hx, y0, y1: [V(-hx, y1, s * z), V(hx, y1, s * z), V(hx, y0, s * z), V(-hx, y0, s * z)]
+        w.loft("muzzle_%d" % s, [bx(1.4, .95, 14.7, 17.7), bx(2.3, .8, 14.7, 16.9), bx(3.0, .6, 14.8, 16.3), bx(3.2, .38, 15.5, 16.2)], mz)
+        er = w.region(8, 6, lambda i, j: (ST[1] if j < 1 else ICE[2] if i in (0, 5) and j > 1 else WH if i in (0, 1, 4, 5) else GR if i % 2 else DK, None))
+        w.turned("ear_%d" % s, [(1.15, 0), (.95, 1.2), (.5, 2.6), (0, 3.9)], er, n=4, at=(s * 1.45, 18.6, 0), axis=(s, .85, 0))
+        w.turned("cheek_%d" % s, [(.75, 0), (.6, .6), (0, 1.3)], er, n=4, at=(s * 1.7, 16.7, 0), axis=(s, -.75, 0))
+    cb = w.region(8, 10, lambda i, j: (ST[(3, 4, 2, 1, 2, 3, 2, 1)[i] - (j in (0, 9)) * (i in (0, 1))], None))
+    w.loft("crossguard", [[V(x, 13.8 + y, z) for y, z in ((h, -d), (h, d), (-h, d), (-h, -d))] for x, h, d in ((-4.5, .3, .5), (-3.5, .45, .85), (3.5, .45, .85), (4.5, .3, .5))], cb)
     # grip, bands, claw pommel
     gr = w.region(8, 9, lambda i, j: (WR[(3, 2, 1, 1)[(i + j) % 4]], None))
-    w.turned("grip", [(1.25, 5), (1.45, 9), (1.25, 14)], gr, n=8)
+    w.turned("grip", [(1.25, 4.2), (1.45, 8.8), (1.25, 13.6)], gr, n=8)
     bd = w.region(8, 2, lambda i, j: (ST[4 - j * 2 - (i % 3 == 0)], None))
-    for k, (y, r) in enumerate(((4.6, 1.75), (13.0, 1.8))): w.turned("band_%d" % k, [(r * .85, y - .2), (r, y + .3), (r * .9, y + 1.0)], bd, n=8)
+    for k, (y, r) in enumerate(((4.2, 1.7), (7.0, 1.72), (10.6, 1.72))): w.turned("band_%d" % k, [(r * .85, y - .2), (r, y + .15), (r * .88, y + .7)], bd, n=8)
     cl = w.region(4, 5, lambda i, j: (ST[min(4, 1 + j // 1)] if i % 2 else ST[min(4, j + 0)], None))
     for k in range(4):
         a = math.tau * (k + .5) / 4; c, s = math.cos(a), math.sin(a)
-        w.tube("claw_%d" % k, [(c * 1.2, 4.8, s * 1.2), (c * 2.0, 3.2, s * 2.0), (c * 1.75, 1.4, s * 1.75), (c * .9, .3, s * .9)], [.42, .4, .3, .05], cl, up=(0, 0, 1) if abs(c) > .5 else (1, 0, 0))
+        w.tube("claw_%d" % k, [(c * 1.2, 4.3, s * 1.2), (c * 1.9, 2.9, s * 1.9), (c * 1.65, 1.3, s * 1.65), (c * .85, .3, s * .85)], [.42, .4, .3, .05], cl, up=(0, 0, 1) if abs(c) > .5 else (1, 0, 0))
     gem = w.region(6, 6, lambda i, j: (ICE[5 - (i + j) % 3], CY * (.75 if (i + j) % 3 == 0 else .4)))
-    for ly in (0, 2): w.turned("heart_ice" + ("_glow" if ly else ""), [(0, 0), (1.35, 2.2), (0, 5.0)], gem, n=6, layer=ly)
+    for ly in (0, 2): w.turned("heart_ice" + ("_glow" if ly else ""), [(0, 0), (1.3, 2.0), (0, 4.4)], gem, n=6, layer=ly)
     # cold breath: soft pixel cards crossed through the blade (wisps), and shards that circle the blade root
     def mist(i, j):
         u, v = (i + .5) / 16 * 2 - 1, (j + .5) / 30; wob = .22 * math.sin(v * 9) * v
         f = max(0, 1 - abs(u - wob) * 1.25) ** 1.6 * math.sin(math.pi * min(1, v * 1.05)) ** .8; f *= .8 + .2 * math.sin(i * 1.1 + j * .7)
-        return None, hexc("17587c") * f
-    ms = w.region(16, 30, mist); w.cards("cold_breath", ms, [[V(c * -8, 15, s * -8), V(c * 8, 15, s * 8), V(c * 8 + 1, 47, s * 8), V(c * -8 + 1, 47, s * -8)] for c, s in ((1, 0), (0, 1))])
+        return None, hexc("123f5a") * f
+    ms = w.region(16, 30, mist); w.cards("cold_breath", ms, [[V(c * -8, 18, s * -8), V(c * 8, 18, s * 8), V(c * 8 + 1, 47, s * 8), V(c * -8 + 1, 47, s * -8)] for c, s in ((1, 0), (0, 1))])
     for k in range(5):
-        a = math.tau * k / 5 + .3; rr = 5.0 + (k % 2) * .9; y = 26 + k * 2.8
+        a = math.tau * k / 5 + math.radians(54); rr = 7.6 - k * .3; y = 37.5 + k * 1.9               # wide and high, round the narrow point: clear of the root, and a passing shard hides little of the blade
         w.turned("shard_%d" % k, [(0, -1.5), (.62, 0), (0, 1.9 + .5 * (k % 2))], cr, n=4, layer=3, at=(math.cos(a) * rr, y, math.sin(a) * rr), axis=(.25 * math.cos(a), 1, .25 * math.sin(a)))
-    w.save(.85, ["gripxyz 0 9 0", "orbit 3 0 0 0 0 1 0 1.6 0 1"])
+    w.save(.80, ["gripxyz 0 %.3f 0" % (.0960 * 45 / .80), "orbit 3 0 0 0 0 1 0 1.6 0 1"])
 
 
 # ================================================================ Starless Orrery
@@ -262,72 +261,73 @@ def orrery():
     sh = w.region(8, H, shaft); w.turned("shaft", [(.92, 6), (1.0, 36), (.86, 62)], sh, n=8)
     w.turned("shaft_stars", [(.93, 6), (1.01, 36), (.87, 62)], sh, n=8, layer=2)
     gd = w.region(8, 3, lambda i, j: (GO[(4, 3, 1)[j] - (i % 4 == 0)], None))
-    for k, (y, r, h) in enumerate(((6, 1.5, 1.0), (26, 1.45, .9), (43, 1.45, .9), (58, 1.4, .8))): w.turned("band_%d" % k, [(r * .8, y - .3), (r, y), (r, y + h), (r * .75, y + h + .5)], gd, n=8)
+    for k, (y, r, h) in enumerate(((6, 1.5, 1.0), (26, 1.45, .9), (34.5, 1.5, .8), (43, 1.45, .9), (58, 1.4, .8))): w.turned("band_%d" % k, [(r * .8, y - .3), (r, y), (r, y + h), (r * .75, y + h + .5)], gd, n=8)
     wr = w.region(8, 16, lambda i, j: (GO[2] if (i + j) % 8 == 0 else VI[(0, 1, 1, 0)[(i + j) % 4]], None)); w.turned("grip_wrap", [(1.2, 27.2), (1.32, 35), (1.2, 42.8)], wr, n=8)
     sp = w.region(4, 7, lambda i, j: (GO[min(4, 1 + (i % 2) + (j > 3) + (j > 5))], None)); w.turned("foot_spike", [(0, 0), (.75, 3.4), (1.3, 5.2), (1.05, 6)], sp, n=4)
     # neck: a gold calyx, then the crescent that cradles the dark star
     ck = w.region(8, 6, lambda i, j: (GO[max(0, min(4, (3 if i % 2 else 2) + (j < 1) - (j > 3)))], None))
     w.turned("calyx", [(1.0, 60), (1.9, 61.2), (1.15, 62.6), (1.5, 64.6), (2.3, 66.0), (1.3, 66.6)], ck, n=8)
-    nv = w.region(6, 3, lambda i, j: (VI[4 - j], GV * (1 - .25 * j)))
-    for ly in (0, 2): w.turned("neck_gem" + ("_glow" if ly else ""), [(0, 64.9), (1.15, 67.4), (0, 70.4)], nv, n=6, layer=ly)
-    hn = w.region(8, 24, lambda i, j: (GO[max(0, (3, 2, 1, 1, 2, 3, 4, 3)[i] - (j % 8 == 5))], None))      # 8 texels round: two to a face, so every face has a lit and a shaded half
-    inl = w.region(4, 24, lambda i, j: (None, GV * (1.0 if j % 4 < 2 else .55)))                              # moonlight on the face that looks at the dark star
+    nv = w.region(6, 3, lambda i, j: (VI[3 - j], GV * (.6 - .15 * j)))
+    for ly in (0, 2): w.turned("neck_gem" + ("_glow" if ly else ""), [(0, 64.9), (1.2, 67.0), (0, 69.2)], nv, n=6, layer=ly)
+    hn = w.region(8, 24, lambda i, j: (GO[max(0, (3, 2, 1, 1, 2, 3, 3, 3)[i] - (j % 8 == 5))], None))      # 8 texels round: two to a face, so every face has a lit and a shaded half
+    inl = w.region(4, 24, lambda i, j: (None, GV * (.3 if j % 4 < 2 else .14)))                              # moonlight on the face that looks at the dark star
     inner = lambda p, out: out @ (ctr - p) > .5 * np.linalg.norm(out) * np.linalg.norm(ctr - p)
-    for s in (1, -1):                                                                # the two long horns (x) : a crescent moon seen from the front
-        th = [math.radians(d) for d in range(-90, 63, 14)]; m = len(th) - 1
-        P = [(s * math.cos(a) * 11.2, C + math.sin(a) * 11.2 + .6, 0) for a in th]; r = [.45 + .75 * math.sin(math.pi * min(1, .12 + .88 * (i / m)) ** .8) if i < m else .02 for i in range(m + 1)]
-        w.tube("crescent_%d" % s, P, r, hn, wide=.75); w.tube("moonlight_%d" % s, P, r, inl, layer=2, wide=.75, keep=inner)
-        th = [math.radians(d) for d in range(-90, -9, 16)]; m = len(th) - 1          # the two short horns (z)
-        w.tube("claw_%d" % s, [(0, C + math.sin(a) * 11.2 + .6, s * math.cos(a) * 11.2) for a in th], [.75, .75, .7, .6, .4, .02], hn, up=(1, 0, 0), wide=.75)
-        w.turned("barb_%d" % s, [(.55, 0), (.45, 1.2), (0, 4.2)], gd, n=4, at=(s * 11.7, C - 1.0, 0), axis=(s, .8, 0))
-    # the dark star: near-black, a few lit specks, a swirl; round it three inside-out shells = an eclipse corona
+    RC, D = 11.8, math.sqrt(.5); A, B = V(D, 0, -D), V(D, 0, D)                        # the cradle stands at 45 degrees, as the shipped claws did: nothing crosses the star from the front or the side
+    arc = lambda d, a: ctr + d * (math.cos(a) * RC) + V(0, math.sin(a) * RC + .6, 0)
+    for s in (1, -1):
+        th = [math.radians(d) for d in range(-90, 63, 14)]; m = len(th) - 1           # the two long horns: a crescent moon
+        P = [arc(A * s, a) for a in th]; r = [.45 + .75 * math.sin(math.pi * min(1, .12 + .88 * (i / m)) ** .8) if i < m else .02 for i in range(m + 1)]
+        w.tube("crescent_%d" % s, P, r, hn, wide=.75, up=B); w.tube("moonlight_%d" % s, P, r, inl, layer=2, wide=.75, keep=inner, up=B)
+        th = [math.radians(d) for d in range(-90, -49, 8)]                            # the two short horns
+        w.tube("claw_%d" % s, [arc(B * s, a) for a in th], [.75, .75, .7, .6, .4, .02], hn, up=A, wide=.75)
+    # the shipped staff's main feature, slim: a violet crystal ring with a gold outer rim, round the dark star
+    ring = lambda q: [ctr + (A * math.cos(math.tau * k / 20) + V(0, 1, 0) * math.sin(math.tau * k / 20)) * q for k in range(20)]
+    radial = lambda p, o: o @ (p - ctr) / np.linalg.norm(o) / np.linalg.norm(p - ctr)      # the two faces hidden between ring and rim are left out
+    fac = [[R.random() for _ in range(48)] for _ in range(8)]
+    rg = w.region(8, 48, lambda i, j: (VI[4] if fac[i][j] > .95 else ramp(VI[1:4], .15 + .5 * fac[i // 2 * 2][j // 3 * 3] + (.25 if i % 2 else 0)), GV * (.42 if fac[i][j] > .8 else .16)))
+    for ly in (0, 2): w.tube("crystal_ring" + ("_glow" if ly else ""), ring(6.95), .75, rg, closed=True, up=B, wide=.75, layer=ly, keep=lambda p, o: radial(p, o) < .5)
+    gr = w.region(4, 24, lambda i, j: (GO[3 if j % 6 == 0 else (2, 3, 2, 1)[i]], None)); w.tube("gold_rim", ring(7.95), .3, gr, closed=True, up=B, wide=2.3, keep=lambda p, o: radial(p, o) > -.5)
+    th = w.region(8, 8, lambda i, j: (ramp([VI[4], VI[3], VI[2], VI[1]], j / 8 + (.15 if i % 2 else 0)), GV * (.5 - .05 * j)))
+    for k, d in enumerate((V(1, 0, 0), V(-1, 0, 0), V(0, 0, 1), V(0, 0, -1))):          # the violet thorns beside the void
+        for ly in (0, 2): w.turned("thorn_%d%s" % (k, "_glow" if ly else ""), [(.5, 0), (.85, 1.8), (0, 6.6)], th, n=4, layer=ly, at=ctr + d * 2.3 + V(0, -10.4, 0), axis=d * .66 + V(0, 1, 0))
+    # the dark star is a real hole: only the far inside of the ball is drawn (its near side is culled), so the four-point star hangs in the middle of the void and shows from every side
     def ball(i, j):
         k = R.random(); s = math.sin(i / 32 * math.tau * 2 + j * .5)
         c = mix(hexc("06030f"), hexc("1d0b45"), max(0, s) * .8)
-        return (VI[4], V(235, 215, 255)) if k > .955 else (c, GV * .14 if s > .5 else None)
+        return (VI[2], GV * .6) if k > .975 else (c, GV * .1 if s > .5 else None)
     bl = w.region(36, 21, ball); sph = lambda r, n=6: [(r * math.sin(math.pi * k / n), -r * math.cos(math.pi * k / n)) for k in range(n + 1)]
-    w.turned("dark_star", sph(4.7, 7), bl, n=12, at=ctr); w.turned("dark_star_lights", sph(4.72, 7), bl, n=12, layer=2, at=ctr)
-    for nm, r, c in (("corona_inner", 5.25, hexc("c79bff")), ("corona_mid", 6.0, hexc("5a22b8")), ("corona_wide", 7.6, hexc("24104e"))):
+    w.turned("dark_star", sph(4.7, 7), bl, n=12, at=ctr, inside_out=True); w.turned("dark_star_lights", sph(4.68, 7), bl, n=12, layer=2, at=ctr, inside_out=True)
+    cs = w.region(4, 4, lambda i, j: (hexc("fff6e0"), hexc("fff6e0") * (1 if j else .8)))
+    for k, (a, L, q) in enumerate(((V(0, 1, 0), 2.9, .5), (V(1, 0, 0), 1.9, .42), (V(0, 0, 1), 1.9, .42))):
+        for ly in (0, 2): w.turned("void_star_%d%s" % (k, "_glow" if ly else ""), [(0, -L), (q, 0), (0, L)], cs, n=4, layer=ly, at=ctr, axis=a)
+    for nm, r, c in (("corona_inner", 5.15, hexc("7038d8")), ("corona_mid", 5.8, hexc("3c1784")), ("corona_wide", 7.4, hexc("180a38"))):
         a = w.region(2, 2, lambda i, j, c=c: (None, c * (1 if (i + j) % 2 else .86))); w.turned(nm, sph(r, 6), a, n=10, layer=2, at=ctr, inside_out=True)
-    # group 3: the violet armillary ring with gold beads and a light disc, tipped, turning about its own axle
     def frame(tx, tz): a = V(math.sin(tz), math.cos(tz) * math.cos(tx), math.sin(tx)); a /= np.linalg.norm(a); u = np.cross(a, V(0, 0, 1)); u /= np.linalg.norm(u); return a, u, np.cross(u, a)
-    a3, u3, v3 = frame(math.radians(24), math.radians(-22)); on = lambda u, v, r, t: ctr + (u * math.cos(t) + v * math.sin(t)) * r
-    rg = w.region(4, 24, lambda i, j: (VI[4] if j % 6 == 0 else VI[3 if i % 2 else 2], GV * (.9 if j % 6 == 0 else .5)))
-    w.tube("armillary", [on(u3, v3, 7.7, math.tau * k / 24) for k in range(24)], .3, rg, layer=3, closed=True, up=a3)
-    for k in range(4): w.turned("bead_%d" % k, [(0, -.95), (.75, 0), (0, .95)], gd, n=4, layer=3, at=on(u3, v3, 7.7, math.tau * k / 4), axis=a3)
-    def disc(i, j): f = (j + .5) / 4; return None, ramp([hexc("ffd9a0"), hexc("b45cff"), hexc("4a1ea0"), hexc("10062a")], f) * (.42 + .18 * math.sin(i * 1.7 + j))
-    dr = w.region(16, 4, disc); F = []
-    for k in range(16):
-        t0, t1 = math.tau * k / 16, math.tau * (k + 1) / 16; q = [on(u3, v3, 5.0, t0), on(u3, v3, 5.0, t1), on(u3, v3, 7.6, t1), on(u3, v3, 7.6, t0)]; uv = [(dr[0] + k + .02, dr[1]), (dr[0] + k + .98, dr[1]), (dr[0] + k + .98, dr[1] + 4), (dr[0] + k + .02, dr[1] + 4)]
-        F += [(q, uv, a3), (q, uv, -a3)]
-    w.part("light_disc", 3, F)
-    # group 4: five gold stars on a second, counter-tipped orbit, each with a fading comet tail
-    a4, u4, v4 = frame(math.radians(-16), math.radians(14)); RO = 9.4
-    sr = w.region(4, 4, lambda i, j: (GO[4 if j < 2 else 3], GG * (.75 if j < 2 else .4)))
-    tail = w.region(12, 1, lambda i, j: (None, GG * (1 - i / 12) ** 1.6 * .8))
+    on = lambda u, v, r, t: ctr + (u * math.cos(t) + v * math.sin(t)) * r
+    # group 3: five gold stars on a wide orbit (as wide as the shipped one), clear of the crescent, each with a short, dim comet tail
+    a4, u4, v4 = frame(math.radians(-9), math.radians(8)); RO = 15.2
+    sr = w.region(4, 4, lambda i, j: (GO[4 if j < 2 else 3], GG * (.6 if j < 2 else .35)))
+    tail = w.region(12, 1, lambda i, j: (None, GG * (1 - i / 12) ** 1.6 * .4))
     for k in range(5):
-        t = math.tau * k / 5; c = on(u4, v4, RO, t); out = (c - ctr) / RO; F = []; side = np.cross(a4, out)
-        for q in range(4):                                                           # a four-pointed star: long points up/down and along the path, thin through
-            p0 = [a4 * 3.3, side * 2.5, a4 * -3.3, side * -2.5][q]; ds = [a4, side, -a4, -side]
-            for e in (1, -1):
-                n = (ds[(q + e) % 4]) * .72
-                for z in (1, -1): F.append(([c + p0, c + n + ds[q] * .72, c + out * .9 * z], [(sr[0] + .5, sr[1] + .3), (sr[0] + 3.5, sr[1] + 2), (sr[0] + 1.5 + (e > 0), sr[1] + 3.5)], out * z + ds[q] * .3 + ds[(q + e) % 4] * .3))
-        w.part("star_%d" % k, 4, F); F = []
-        for m in range(3):
-            t0, t1 = t - .12 - m * .28, t - .12 - (m + 1) * .28; h0, h1 = .55 * (1 - m / 3) + .05, .55 * (1 - (m + 1) / 3) + .05
-            q = [on(u4, v4, RO, t0) - a4 * h0, on(u4, v4, RO, t1) - a4 * h1, on(u4, v4, RO, t1) + a4 * h1, on(u4, v4, RO, t0) + a4 * h0]; uv = [(tail[0] + 4 * m, tail[1] + .5), (tail[0] + 4 * m + 4, tail[1] + .5)]; uv += uv[::-1]
+        t = math.tau * k / 5 + math.radians(54); c = on(u4, v4, RO, t); out = (c - ctr) / RO; F = []; side = np.cross(a4, out)
+        for q, (ax_, L, th_) in enumerate(((a4, 4.6, .95), (side, 3.3, .9), (out, 3.3, .9))): w.turned("star_%d_%d" % (k, q), [(0, -L), (th_, 0), (0, L)], sr, n=4, layer=3, at=c, axis=ax_)      # points every way, so it is a star from any side
+        for m in range(2):
+            t0, t1 = t - .1 - m * .17, t - .1 - (m + 1) * .17; h0, h1 = .4 * (1 - m / 2) + .05, .4 * (1 - (m + 1) / 2) + .05
+            q = [on(u4, v4, RO, t0) - a4 * h0, on(u4, v4, RO, t1) - a4 * h1, on(u4, v4, RO, t1) + a4 * h1, on(u4, v4, RO, t0) + a4 * h0]; uv = [(tail[0] + 6 * m, tail[1] + .5), (tail[0] + 6 * m + 6, tail[1] + .5)]; uv += uv[::-1]
             F += [(q, uv, out), (q, uv, -out)]
-        w.part("tail_%d" % k, 4, F)
+        w.part("tail_%d" % k, 3, F)
     # the aura: soft violet pixel light round the head, and a faint sheath of light down the upper shaft
     def aura(i, j):
-        x, y = (i + .5) / 15 - 1, (j + .5) / 15 - 1; r = math.hypot(x, y); f = max(0, 1 - r) ** 1.5 * (1 + .25 * math.cos(8 * math.atan2(y, x)))
-        return None, mix(hexc("5a28c0"), hexc("8a4af0"), 1 - r) * round(min(1, f) * 7) / 7 * .62
+        # clear in the middle: the cards run through the hollow star, which must stay black
+        x, y = (i + .5) / 15 - 1, (j + .5) / 15 - 1; r = math.hypot(x, y); f = 0 if r < .3 else max(0, 1 - r) ** 1.5 * (1 + .25 * math.cos(8 * math.atan2(y, x)))
+        return None, mix(hexc("5a28c0"), hexc("8a4af0"), 1 - r) * round(min(1, f) * 7) / 7 * .33
     au = w.region(30, 30, aura); d = 17.0
     w.cards("star_aura", au, [[ctr + (-e - f) * d, ctr + (e - f) * d, ctr + (e + f) * d, ctr + (-e + f) * d] for e, f in ((V(1, 0, 0), V(0, 1, 0)), (V(0, 0, 1), V(0, 1, 0)), (V(1, 0, 0), V(0, 0, 1)))])
     for nm, r, c in (("sheath_rim", .4, hexc("4a22a0")), ("sheath_wide", 1.1, hexc("1c0c44"))):
         a = w.region(1, 14, lambda i, j, c=c: (None, c * (1 - j / 14))); w.turned(nm, [(.95 + r, 40), (.9 + r, 60), (1.3 + r, 64)], a, n=8, layer=2, inside_out=True)
+    TOP = max((o.data.vertices[i].co.z for o in w.parts if o["layer"] == 0 for i in range(len(o.data.vertices)))); LS = 1.681 * TOP / C                # the dark star sits exactly as far from the foot as the shipped void (1.681)
     ax = lambda a, sp: "%.3f %.3f %.3f %.4f %.4f %.4f %.2f 0 1" % (*ctr, *a, sp)
-    w.save(2.2, ["gripxyz 0 35 0", "orbit 3 " + ax(a3, -1.2), "orbit 4 " + ax(a4, 2.2)], glow=(.08, .75, 1.0))
+    w.save(LS, ["gripxyz 0 %.3f 0" % (.2280 * TOP / LS), "orbit 3 " + ax(a4, 2.2)], glow=(.08, .75, 1.0))
 
 
 def display(item, **ctx):
@@ -340,5 +340,5 @@ def display(item, **ctx):
 
 if __name__ == "__main__":
     rimefang(); orrery()
-    # first person: the staff is held more upright, so the dark star is inside the view (with the shipped entry the head is off the screen)
-    display("starless_orrery", firstperson_righthand=([0, -90, 60], [1.13, 3.2, 1.13], .6), firstperson_lefthand=([0, 90, -60], [1.13, 3.2, 1.13], .6))
+    # first person: only the tilt changes (25 to 60 degrees), the least that brings the whole head into view; translation, scale and grip stay. The game hangs the hand on the tilt, so it still lands about 0.15 block nearer (question for the owner in DESIGN.md)
+    display("starless_orrery", firstperson_righthand=([0, -90, 60], [1.13, 3.2, 1.13], .68), firstperson_lefthand=([0, 90, -60], [1.13, 3.2, 1.13], .68))

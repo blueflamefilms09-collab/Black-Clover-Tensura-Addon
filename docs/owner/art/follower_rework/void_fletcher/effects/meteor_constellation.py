@@ -26,7 +26,7 @@ def effect(m, t):
         g0 = (x, .35, AIM[2] + z); a0 = add(sky(LIMB[(i * 3 + 3) % 7], 0), (0, -.6, 0)); q = (t - t0) / 9; d = norm(sub(g0, a0)); big = 1.25 if i == 0 else 1.
         if 0 < q < 1:                                                             # a meteor: black stone, a crust of crystal turning on it, three tongues of violet fire
             p = mix(a0, g0, q ** 1.5); r = .62 * big * ease(q * 4); m.ball(p, r, VOID, 1, 1, 2, 8); x1, y1 = m.across(d)
-            for k in range(4): b = t * .35 + k * tau / 4; m.gem(add(p, x1 * cos(b) + y1 * sin(b), r * .85), add(x1 * cos(b) + y1 * sin(b), d, .6), r * .3, r * 1.2, (LIT, VIO)[k % 2], b, k % 2 == 1)
+            for k in range(3): b = t * .35 + k * tau / 3; m.gem(add(p, x1 * cos(b) + y1 * sin(b), r * .85), add(x1 * cos(b) + y1 * sin(b), d, .6), r * .3, r * 1.2, (LIT, VIO)[k % 2], b, k % 2 == 1)
             for k in range(3): b = -t * .5 + k * tau / 3; spike(m, add(p, x1 * cos(b) + y1 * sin(b), r * .35), tuple(-v for v in d), r * .55, r * (3.2 + .8 * sin(t * 1.3 + k * 2)), fade((VIO, DEEP, LIT)[k], .85), b, False)
             if q > .3 and i % 3 == 0: m.glow(p, 1.5 * big, VIO, .8)
         h = (t - t0 - 9) / 9.5

@@ -9,7 +9,7 @@ import math
 from dataclasses import dataclass, field
 
 from alphabets import ELEMENTS
-from art import CELL, COLS, MOTE, THREAD
+from art import BAND_H, CELL, COLS, MOTE, THREAD
 
 BUDGET = 60
 
@@ -85,8 +85,12 @@ def ring(el, r, size, n=10, c=(0, 0, 0), tilt=20, yaw=20, speed=.8, wave=0, wave
     return [p]
 
 
+def ribbon_runes(r, width, sweep=360): return round(math.radians(sweep) * r / (width * CELL / BAND_H))
+
+
 def hoop(el, r, width, c=(0, 0, 0), tilt=20, yaw=20, speed=.8, segs=20, start=0, sweep=360, runes=10, first=0, lift=0):
-    """The ribbon: runes between the element's own borders. sweep < 360 makes a piece of it."""
+    """The ribbon: runes between the element's own borders. sweep < 360 makes a piece of it.
+    A rune keeps its shape when runes = 6.28 * r * (sweep / 360) / (width * .75); ribbon_runes() works that out."""
     nrm, a, b = frame(tilt, yaw)
     p, o = Part(c, nrm, speed), add(c, mul(nrm, lift))
     h = mul(nrm, width / 2)
@@ -112,17 +116,20 @@ def spiral(el, r0, r1, y0, y1, turns, n, size, c=(0, 0, 0), speed=.6, phase=0, s
         climb = (y1 - y0) / (math.radians(360 * turns) * max(.1, (r0 + r1) / 2))
         right = norm(V(math.cos(t), climb, -math.sin(t)))
         card(p, el, (first + i) % 10, add(c, V(out[0] * r, y0 + (y1 - y0) * k, out[2] * r)), right, cross(out, right), size + ((s1 or size) - size) * k)
-    if stem: _helix(p, el + "_glyphs", c, r0 - .15, r1 - .15, y0, y1, turns, stem, 2.4, 2.4, phase, lambda i: cell(THREAD))
+    if stem: _helix(p, el + "_glyphs", c, r0 - .15, r1 - .15, y0, y1, turns, stem, 2.4, 2.4, phase, lambda i: cell(THREAD), even=True)
     return [p]
 
 
-def _helix(p, name, c, r0, r1, y0, y1, turns, segs, w0, w1, phase, uv):
+def _helix(p, name, c, r0, r1, y0, y1, turns, segs, w0, w1, phase, uv, even=False):
     """A strip wound round the pole, w0 to w1 wide."""
     def at(k):
         t, r = math.radians(phase + 360 * turns * k), r0 + (r1 - r0) * k
         return add(c, V(math.sin(t) * r, y0 + (y1 - y0) * k, math.cos(t) * r)), V(0, (w0 + (w1 - w0) * k) / 2, 0)
+    ks = [0.]                                              # each piece is as long as the strip is wide there, so the runes keep their shape as it opens
+    w, r = (lambda k: w0 + (w1 - w0) * k), (lambda k: math.hypot(r0 + (r1 - r0) * k, (y1 - y0) / math.radians(360 * turns)))
+    for i in range(segs): ks.append(ks[-1] + (1 if even else w(ks[-1]) / r(ks[-1])))
     for i in range(segs):
-        (a, h), (b, g) = at(i / segs), at((i + 1) / segs)
+        (a, h), (b, g) = at(ks[i] / ks[-1]), at(ks[i + 1] / ks[-1])
         quad(p, name, add(a, mul(h, -1)), add(b, mul(g, -1)), add(b, g), add(a, h), uv(i))
 
 
@@ -161,11 +168,11 @@ def column(el, x, y0, y1, n, size, c=(0, 0, 0), s1=None, sway=0, line=0, first=0
     return [p]
 
 
-def broken_orbit(el, r, width, pieces, c=(0, 0, 0), speed=.9, segs=4):
+def broken_orbit(el, r, width, pieces, c=(0, 0, 0), speed=.9, segs=None):
     """Torn pieces of the ribbon, each on its own tilt: pieces = [(start, sweep, tilt, yaw, first rune, runes)]. They turn together."""
     out = Part(c, V(0, 1, 0), speed)
     for start, sweep, tilt, yaw, first, runes in pieces:
-        out.quads += hoop(el, r, width, c, tilt, yaw, 0, segs, start, sweep, runes, first)[0].quads
+        out.quads += hoop(el, r, width, c, tilt, yaw, 0, segs or runes, start, sweep, runes, first)[0].quads
     return [out]
 
 
@@ -213,39 +220,38 @@ def count(parts): return sum(len(p.quads) for p in parts)
 
 
 def to_mesh(parts, place, first_layer=3):
-    """Lines for a weapon mesh file: moving parts as orbit layers (3 and up), still parts on the body layer 0 and glow layer 1.
+    """Lines for a weapon mesh file: every part becomes an orbit layer (3 and up); a still part is one with speed 0. That keeps the magic out of
+    the layers the game measures for grip, length and size, so the hold does not move.
     `place` = {texture name: (x, y, w, h, skin size)}: where that picture was pasted in the weapon's skin and glow map, in pixels."""
     out, layer = [], first_layer
     for p in parts:
-        layers = [0, 1]
-        if p.speed:
-            out.append("orbit %d %.4f %.4f %.4f %.4f %.4f %.4f %.3f 0 1" % (layer, *p.pivot, *p.axis, p.speed))
-            layers, layer = [layer], layer + 1
+        out.append("orbit %d %.4f %.4f %.4f %.4f %.4f %.4f %.3f 0 1" % (layer, *p.pivot, *p.axis, p.speed))
         for tex, (bl, br, tr, tl), (u0, v0, u1, v1) in p.quads:
             x, y, w, h, s = place[tex]
             U, W = (lambda u: (x + u * w) / s * 128), (lambda v: (y + v * h) / s * 128)
             n = norm(cross(add(br, mul(bl, -1)), add(tl, mul(bl, -1))))
             verts = [(*bl, U(u0), W(v1)), (*br, U(u1), W(v1)), (*tr, U(u1), W(v0)), (*tl, U(u0), W(v0))]
-            for L in layers: out.append("q %d %s %.4f %.4f %.4f" % (L, " ".join("%.4f" % f for q in verts for f in q), *n))
+            out.append("q %d %s %.4f %.4f %.4f" % (layer, " ".join("%.4f" % f for q in verts for f in q), *n))
+        layer += 1
     return out
 
 
 # One sample per element, no two the same. The staff builders pick from these ideas, they are not a rule. Pole radius .6, head at y = 0.
 SAMPLES = {
-    "fire": ("tilted ring, ribbon", lambda: hoop("fire", 6.2, 2.7, tilt=20, yaw=25)),
-    "water": ("rolling tide ring", lambda: ring("water", 6.2, 2.5, 10, tilt=6, yaw=10, wave=1.5, waves=2)),
+    "fire": ("tilted ring, ribbon", lambda: hoop("fire", 6.2, 2.7, tilt=20, yaw=25, runes=20)),
+    "water": ("rolling tide ring", lambda: ring("water", 6.4, 2.2, 10, c=(0, -.6, 0), tilt=8, yaw=10, wave=1.3, waves=2, motes=True)),
     "ice": ("snow-crystal dial", lambda: dial("ice", 7.4, 2.2, 6, c=(0, 0, -1.7), speed=.25, at=.80)),
-    "storm": ("broken orbit, three torn pieces", lambda: broken_orbit("storm", 6.4, 2.7, [(15, 85, 26, 40, 0, 3), (140, 65, -24, 20, 3, 2), (250, 85, 10, 100, 6, 3)], segs=6)),
-    "wind": ("wound ribbon, opening like a funnel", lambda: coil("wind", 1.5, 7.2, -9.5, 3.4, 2.1, 1.5, 3.4, speed=1.1, segs=28, phase=60)),
+    "storm": ("broken orbit, three torn pieces", lambda: broken_orbit("storm", 6.4, 2.7, [(212, 92, 34, 5, 0, 5), (335, 74, 10, 60, 5, 4), (88, 92, 26, -30, 5, 5)])),
+    "wind": ("wound ribbon, opening like a funnel", lambda: coil("wind", 1.6, 6.0, -10.5, 3.0, 2.0, 1.4, 3.2, speed=1.1, segs=30, copies=3, phase=60)),
     "earth": ("engraved in the pole", lambda: engraved("earth", .95, -13.4, -4.6, 5, 1.55, faces=4)),
-    "light": ("halo lying above the head", lambda: dial("light", 6.6, 1.5, 8, c=(0, 4.6, 0), tilt=32, yaw=0, speed=.35, at=.83)),
+    "light": ("halo lying above the head", lambda: dial("light", 6.6, 1.5, 8, c=(0, 3.7, 0), tilt=30, yaw=0, speed=.35, at=.83)),
     "dark": ("short arc, closing like an eclipse", lambda: arc("dark", 6.4, -150, 60, 8, 1.5, c=(0, 0, -1), ease=.75, line=.16)),
     "blood": ("drip column", lambda: column("blood", 0, -4.4, -13.6, 5, 2.5, s1=1.2, line=.2, c=(3.1, 0, 0)) + column("blood", 0, -3.6, -8.6, 3, 1.9, s1=1.1, line=.16, c=(-2.9, 0, 0), first=5)),
-    "moon": ("phases in a low arc", lambda: arc("moon", 7.0, 118, 242, 7, 2.1, c=(0, .6, 0), ease=.25, order=[0, 1, 2, 3, 4, 7, 9])),
+    "moon": ("phases in a low arc", lambda: arc("moon", 7.7, 112, 248, 7, 2.1, c=(0, 2.2, 1.6), ease=.25, order=[0, 1, 2, 3, 4, 7, 9])),
     "star": ("constellation", lambda: chart("star", [(-6.6, -3.4, 1), (-5.6, 1.6, -1), (-2.4, 5.4, .6), (2.0, 6.6, -.6), (5.4, 3.4, 1), (6.4, -1.6, -1), (3.4, -5.6, .6)], 2.1)),
-    "soul": ("double helix, two flights", lambda: spiral("soul", 2.9, 2.9, -13.6, -4.6, .9, 6, 2.1, speed=.5, phase=-60) + spiral("soul", 2.9, 2.9, -13.6, -4.6, -.9, 6, 2.1, speed=.5, phase=120, first=5)),
+    "soul": ("double helix, two flights", lambda: spiral("soul", 3.3, 3.3, -13.6, -4.6, .9, 6, 1.9, speed=.5, phase=-60, stem=8) + spiral("soul", 3.3, 3.3, -13.6, -4.6, -.9, 6, 1.9, speed=.5, phase=120, first=5, stem=8)),
     "nature": ("vine climbing the pole", lambda: spiral("nature", 1.5, 6.2, -14, 2.0, 1.75, 9, 1.8, s1=2.5, speed=.35, phase=-40, stem=20)),
-    "mind": ("two crossed rings", lambda: hoop("mind", 6.9, 2.0, tilt=58, yaw=65, segs=15, speed=.5) + hoop("mind", 5.6, 1.7, tilt=-52, yaw=65, segs=15, speed=-.7)),
+    "mind": ("two crossed rings", lambda: hoop("mind", 6.9, 2.0, tilt=58, yaw=65, segs=15, speed=.5, runes=30) + hoop("mind", 5.6, 1.6, tilt=-52, yaw=65, segs=15, runes=30, speed=-.7)),
     "venom": ("serpent line", lambda: column("venom", 0, -14, 6.4, 9, 1.8, s1=2.3, sway=4.0, line=.3, c=(0, 0, -1.2))),
 }
 

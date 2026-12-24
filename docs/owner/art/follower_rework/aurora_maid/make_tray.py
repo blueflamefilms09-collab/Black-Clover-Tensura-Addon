@@ -6,7 +6,7 @@ import numpy as np
 from PIL import Image
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(D, *[".."] * 5, "npc_skin_guide", "tools"))
 from skin_kit import ramp
-MAT = {"silver": ("#c3cbd9", 0), "gold": ("#dcae55", 0), "glass": ("#8fe6dc", 0), "draught": ("#4fe3c4", 1), "white": ("#eeecf6", 0), "teal": ("#1f7f78", 0), "tea": ("#ee9ad8", 1)}
+MAT = {"silver": ("#c3cbd9", 0), "gold": ("#dcae55", 0), "glass": ("#8fe6dc", 0), "draught": ("#4fe3c4", 1), "white": ("#eeecf6", 0), "teal": ("#1f7f78", 0), "tea": ("#ee9ad8", 1), "cork": ("#6b4430", 0)}
 bpy.ops.wm.read_factory_settings(use_empty=True)
 mats = {n: bpy.data.materials.new(n) for n in MAT}
 for n, m in mats.items(): m.diffuse_color = (*[int(MAT[n][0][i:i + 2], 16) / 255 for i in (1, 3, 5)], 1)
@@ -15,15 +15,16 @@ def done(name, mat, bevel=0):
 def drum(name, mat, z, h, r0, r1, n=8): bpy.ops.mesh.primitive_cone_add(vertices=n, radius1=r0, radius2=r1, depth=h, location=(0, 0, z + h / 2), rotation=(0, 0, math.pi / n)); return done(name, mat)
 def box(name, mat, at, size, turn=0, lean=0): bpy.ops.mesh.primitive_cube_add(size=1, location=at, scale=size, rotation=(0, lean, turn)); return done(name, mat)
 # units: 1 = 1/16 block. Tray: plate, raised rim of eight silver bars with gold corner studs, two handles
-drum("plate", "silver", 0, .6, 4.4, 5.2); drum("foot", "gold", -.5, .5, 2.2, 2.6)
+drum("plate", "silver", 0, .6, 4.4, 5.2); drum("inlay", "gold", .6, .1, 4.7, 4.7); drum("mirror", "silver", .7, .06, 3.7, 3.7); drum("foot", "gold", -.5, .5, 2.2, 2.6)
 for k in range(8):
     a = k * math.pi / 4; box(f"rim{k}", "silver", (5.1 * math.cos(a), 5.1 * math.sin(a), .8), (.7, 4.3, .7), a); b = a + math.pi / 8; box(f"stud{k}", "gold", (5.5 * math.cos(b), 5.5 * math.sin(b), .85), (.9, .9, .9), b)
 for s in (1, -1): box(f"handle{s}", "gold", (6.3 * s, 0, 1), (.7, 3.2, .7)); [box(f"arm{s}{y}", "gold", (5.8 * s, y, 1), (1, .6, .6)) for y in (1.3, -1.3)]
-# draught: bright liquid under a clear shoulder, collar, stopper, bow
+# draught as on the shipped Aurora Tonic Tray: round bulb with the white-and-gold label band, clear shoulder, gold collar, cork, and its drifting sparks; the bow is the card's
 C = (-1.2, .6)
-for o in (drum("liquid_low", "draught", .6, 1, 1.3, 2.1), drum("liquid", "draught", 1.6, 1.7, 2.1, 2.1), drum("shoulder", "glass", 3.3, 1.2, 2.1, .8), drum("neck", "glass", 4.5, 1.2, .75, .75, 6), drum("collar", "gold", 5.6, .5, 1.05, 1.05), drum("stopper", "glass", 6.1, 1.3, .9, .3, 6)): o.location.x += C[0]; o.location.y += C[1]
-for s in (1, -1): box(f"bow{s}", "white", (C[0] + 1.0 * s, C[1] - .95, 4.9), (1.7, .5, 1.1), 0, .35 * s)
-box("bowknot", "teal", (C[0], C[1] - 1.1, 4.9), (.7, .7, .7))
+for o in (drum("bulb_low", "draught", .7, .9, 1.3, 2.3), drum("bulb", "draught", 1.6, .8, 2.3, 2.55), drum("label", "white", 2.4, .9, 2.65, 2.65), drum("label_line", "gold", 2.7, .3, 2.72, 2.72), drum("bulb_top", "draught", 3.3, .7, 2.5, 2.0), drum("shoulder", "glass", 4.0, 1.1, 2.0, .8), drum("neck", "glass", 5.1, 1.5, .75, .75, 6), drum("collar", "gold", 6.5, .5, 1.1, 1.1), drum("cork", "cork", 7.0, .9, .8, 1.0, 6)): o.location.x += C[0]; o.location.y += C[1]
+for s in (1, -1): box(f"bow{s}", "white", (C[0] + 1.0 * s, C[1] - .95, 5.9), (1.7, .5, 1.1), 0, .35 * s)
+box("bowknot", "teal", (C[0], C[1] - 1.1, 5.9), (.7, .7, .7))
+for i, (x, y, z, s, n) in enumerate(((2.4, 1.6, 3.4, .55, "white"), (3.2, .4, 5.0, .5, "white"), (1.9, -1.6, 6.3, .45, "white"), (3.0, 2.2, 2.0, .7, "tea"))): box(f"spark{i}", n, (x, y, z), (s, s, s), .6, .6)
 # the cup of the Cleansing Tea
 for o in (drum("saucer", "white", .6, .3, 1.5, 1.5), drum("cup", "white", .9, 1.3, .8, 1.15), drum("tea", "tea", 2.2, .08, .9, .9)): o.location.x += 2.6; o.location.y -= 1.5
 box("cup_ear", "gold", (4.0, -1.5, 1.6), (.6, .35, .8))

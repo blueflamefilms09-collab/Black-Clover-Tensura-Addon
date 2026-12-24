@@ -1,35 +1,43 @@
-"""Grand Chime (ultimate): the tower's bell is built over its head from ten staves and struck three times (gather, toll, break)"""
+"""Grand Chime (ultimate): a belfry rises astride it, a bell closes from ten staves and tolls three times (gather, toll, break)"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from fx import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 58, (9, 27, 47), 14, (0, 2.9, 0), -30
+DURATION, MOMENTS, SIZE, CENTER, YAW = 58, (10, 27, 47), 15, (0, 3.6, 0), -30
 TOLL, BREAK, TOP = (16, 23, 30), 41, 6.3
-SHAPE = ((0, .62), (-.45, 1.0), (-1.35, 1.18), (-2.0, 1.62), (-2.3, 1.95))                      # (below the crown, radius): a bell's line
-def pose(t): k = ease(t / 10); d = max([0] + [1 - (t - x) / 5 for x in TOLL if 0 <= t - x < 5]); return {"arm_r": [30 + 135 * k - 25 * d, 14, 0], "arm_l": [44 + 20 * k, 22, 0]}
+SHAPE = ((0, .62), (-.45, 1.0), (-1.35, 1.18), (-2.0, 1.62), (-2.22, 1.88), (-2.34, 1.96))        # (below the crown, radius): a bell's line; the last thin band is the lip
+def pose(t): k = ease(t / 10); d = max([0] + [1 - (t - x) / 5 for x in TOLL if 0 <= t - x < 5]); return {"arm_r": [30 + 120 * k - 25 * d, 16, 0]}
 
 def effect(m, t):
-    gone = clamp((t - BREAK) / 14); ring = [t - x for x in TOLL if t >= x]; hit = max([0] + [1 - q / 6 for q in ring if q < 6]); sway = .16 * sin((t - TOLL[0]) * tau / 14) * clamp(1 - (t - 38) / 6) if t > TOLL[0] else 0
-    tilt = lambda x, y, z: (x * cos(sway) - y * sin(sway), TOP + x * sin(sway) + y * cos(sway), z); S = 10
-    for k in range(S):                                         # ten staves fly in from all round and close; at the end each falls outward as one piece
-        j = ease((t - k * .55) / 8); a0, a1 = tau * k / S, tau * (k + 1) / S; am = (a0 + a1) / 2; out = 3.2 * (1 - j) + 5.0 * gone * (.8 + .3 * sin(k * 2.3)); dy = 1.6 * (1 - j) + 1.2 * gone - 6.4 * gone * gone; s = j * (1 - .45 * gone); roll = 1.5 * gone
+    gone = clamp((t - BREAK) / 14); ring = [t - x for x in TOLL if t >= x]; hit = max([0] + [1 - q / 6 for q in ring if q < 6]); sway = .16 * sin((t - TOLL[0]) * tau / 14) * clamp(1 - (t - 38) / 6) if t > TOLL[0] else 0; O = (0, 0, 0)
+    tilt = lambda x, y, z: V(x * cos(sway) - y * sin(sway), TOP + x * sin(sway) + y * cos(sway), z); S = 10
+    for k in range(S):                                         # ten staves fly in from all round and close; at the end each tips over its own way and falls to the ground
+        j = ease((t - k * .55) / 8); a0, a1 = tau * k / S, tau * (k + 1) / S; am = (a0 + a1) / 2; o = V(sin(am), 0, cos(am)); side = V(cos(am), 0, -sin(am)); w = .8 + .35 * sin(k * 2.3); s = j * (1 - .25 * gone)
         if j <= .02 or gone >= 1: continue
-        def pt(a, i, o=0.):
-            y, r = SHAPE[i]; y, r = (y + 1.2) * cos(roll) - (r - 1.2) * sin(roll) - 1.2, (y + 1.2) * sin(roll) + (r - 1.2) * cos(roll) + 1.2; r = r * s + o
-            return tilt(sin(a) * r + sin(am) * out, y * s + dy, cos(a) * r + cos(am) * out)
-        for i in range(4):
-            y, r = SHAPE[i]; y2, r2 = SHAPE[i + 1]; n = (sin(am) * (y - y2), (r2 - r), cos(am) * (y - y2)); q = [pt(a0, i), pt(a1, i), pt(a1, i + 1), pt(a0, i + 1)]; col = (GOLD, BRASS if k & 1 else 0xFFBE8740, BRASS if k & 1 else 0xFFBE8740, GOLD)[i]
-            m.face(q, HOT if i == 3 and hit > .3 else col, n, lit=not (i == 3 and hit > .3)); i in (1, 2, 3) and m.face(q[::-1], EMBER if hit > .3 else INK, [-v for v in n], lit=hit <= .3)
-    keep = ease(t / 8) * (1 - rise(gone * 1.8))
-    if keep > .04:
-        # yoke and crown: an iron beam with crimson-bound ends, which does not swing with the bell
-        m.box((0, TOP + .42, 0), (1.55 * keep, 0, 0), (0, .16, 0), (0, 0, .2), INK); [m.box((x * keep, TOP + .42, 0), (.16, 0, 0), (0, .24, 0), (0, 0, .28), CRIM) for x in (-1.45, 1.45)]; m.bar(tilt(0, -.05, 0), (0, TOP + .3, 0), .2 * keep, GOLD)
-        # the clapper: swings against the bell, and its head is the hot heart
-        cl = -2.6 * sway + .5 * sin(t * .3) * clamp(1 - (t - 8) / 8); b = tilt(sin(cl) * 2.45, -cos(cl) * 2.45, 0); m.bar(tilt(0, -.4, 0), b, .07, BRONZE); m.gem(b, (0, 1, 0), .34 * keep, .9 * keep, HOT, t * .1, lit=False); m.glow(b, (.9 + .9 * hit) * keep, 0xFFFFA030, .6 + .4 * hit)
-    if BREAK > t > 11: m.ring(tilt(0, -1.30, 0), (-sin(sway), cos(sway), 0), 1.24, .10, GOLD, 10)      # the band that holds the staves together
-    # each toll is one thick toothed hoop: it drops from the bell's mouth to the ground and runs out to ten blocks, low enough to jump
+        mid = tilt(0, -1.2, 0) + o * 1.25; T = spin(side + o * .5 * sin(k * 1.7), 2.6 * gone * w); go = o * (3.2 * (1 - j) + 3.4 * gone * w) + V(0, 1.6 * (1 - j) + 1.0 * gone - 15 * gone * gone * w, 0); go[1] = max(go[1], .35 - mid[1])
+        pt = lambda a, i: (tilt(sin(a) * SHAPE[i][1], SHAPE[i][0], cos(a) * SHAPE[i][1]) - mid) * s @ T + mid + go
+        for i in range(5):
+            (y, r), (y2, r2) = SHAPE[i], SHAPE[i + 1]; n = V(sin(am) * (y - y2), r2 - r, cos(am) * (y - y2)) @ T; q = [pt(a0, i), pt(a1, i), pt(a1, i + 1), pt(a0, i + 1)]; body = (BRASS, TAN)[k % 2]; hot = i == 4 and hit > .3
+            m.face(q, HOT if hot else (GOLD, body, TAN if k % 2 else BRONZE, body, GOLD)[i], n, lit=not hot); i > 1 and m.face(q[::-1], UMBER if i < 4 else INK, -n)
+    keep, up = 1 - rise(gone * 1.6), ease(t / 9)
+    # the belfry: two iron-shod bronze posts from the ground, a beam on them that carries the bell, and the golem's own pointed roof on top. It folds outwards at the end
+    if gone < 1:
+        for s in (-1, 1):
+            a = 1.5 * rise(gone * 1.25); d, x = V(s * sin(a), cos(a), 0), V(cos(a), -s * sin(a), 0); f = V(s * 2.75, 0, 0); h = 6.95 * up; z = V(0, 0, .24)
+            block(m, f + d * .3, x * .42, d * .3, z * 1.75, INK); block(m, f + d * (.6 + h * .27), x * .24, d * h * .27, z, BRONZE); block(m, f + d * h * .79, x * .24, d * h * .21, z, TAN); block(m, f + d * h * .57, x * .30, d * .12, z * 1.25, COPPER)
+        if up > .6 and gone < .75:
+            k = (up - .6) / .4; y = TOP + .62 - 9 * gone * gone; g = 1 - gone
+            block(m, (0, y, 0), (3.1 * k * g, 0, 0), (0, .17, 0), (0, 0, .24), IRON); [m.box((x * k * g, y, 0), (.16, 0, 0), (0, .25, 0), (0, 0, .32), CRIM) for x in (-2.0, 2.0)]
+            b = V(0, y + .2, 0); e = [b + V(x * 3.3 * k * g, 0, z * .95 * g) for x, z in ((-1, 1), (1, 1), (1, -1), (-1, -1))]; r = b + V(0, 1.7 * k, 0)
+            for i in range(4):
+                p, q = e[i], e[(i + 1) % 4]; c = (p + q) / 2 - b; p2, q2 = p * .5 + r * .5, q * .5 + r * .5; n = V(c[0] / (c @ c), 1 / (1.7 * k), c[2] / (c @ c)); m.face([p, q, q2, p2], BRONZE, n); m.face([p2, q2, r, r], TAN, n)
+            m.gem(r + V(0, .1, 0), (0, 1, 0), .16, .9 * k, GOLD)
+            if gone <= .1: m.bar(tilt(0, -.05, 0), (0, y - .1, 0), .16, GOLD)
+    if keep > .04 and t > 5:                                   # the clapper: its head is the amber lamp
+        cl = -2.6 * sway; b = tilt(sin(cl) * 2.45, -cos(cl) * 2.45, 0) - V(0, 12 * gone * gone, 0); gone < .1 and m.bar(tilt(0, -.4, 0), b, .07, BRONZE)
+        if b[1] > .3: m.gem(b, (0, 1, 0), .32 * keep, .8 * keep, AMBER, t * .1, lit=False); m.glow(b, (.8 + .5 * hit) * keep, 0xFFFFA030, .5 + .3 * hit)
+    # each toll drops one lying gear from the bell's mouth; it runs out to ten blocks, low enough to jump, and only the outer edge of its teeth is lit
     for i, q in enumerate(ring):
         p = q / 14
-        if p >= 1: continue
-        r, y, th = 1.7 + 8.3 * (1 - (1 - p) ** 1.7), .28 + 3.4 * (1 - p) ** 5, .20 * (1 - p * p) ** .5; turn = (.03, -.03, .03)[i] * t; col = (GOLD, BRASS, GOLD)[i]
-        m.ring((0, y, 0), (0, 1, 0), r, th, col, 24)
-        for k in range(12): a = turn + tau * k / 12; b = 1.9 if k % 3 == 0 else 1.15; m.box(polar((0, 0, 0), a, r, y + th * .9), (cos(a) * th * 1.5, 0, -sin(a) * th * 1.5), (0, th * b, 0), (sin(a) * th * .8, 0, cos(a) * th * .8), HOT if k % 3 == 0 else AMBER, lit=False)
-    if t > BREAK: bits(m, (0, 4.6, 0), t - BREAK, 12, .34, (GOLD, INK, CREAM), .12, .12)
+        if p < 1: r, y, th = 1.7 + 7.9 * (1 - (1 - p) ** 1.7), .3 + 3.4 * (1 - p) ** 5, 1 - .75 * p ** 3; gear(m, (0, y, 0), r, .17 * th, 16, (.02, -.02, .02)[i] * t, (BRASS, TAN), GOLD, None, 1 - .42 * th / r, .42 * th, AMBER)
+    if t > TOLL[0]:                                            # its two stacks blow off with every toll
+        for x in (-.6, .6): steam(m, (x, 2.0, -.42), min(ring) if ring else 0, 2, .3, .16, 7)
+    if t > BREAK: bits(m, (0, 4.6, 0), t - BREAK, 8, .34, (GOLD, INK, CREAM), .12, .12)

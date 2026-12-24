@@ -1,0 +1,39 @@
+{
+ "name": "Crimson Sovereign AFTER (proposal): all of today kept, plus long hair, crown blades, the throne of swords, wind-blown cape, fur, star, chains",
+ "skin": "../model/crimson_sovereign.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   18,
+   4,
+   0
+  ],
+  "arm_l": [
+   -6,
+   6,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/crimson_sovereign_parts.geo.json",
+   "tex": "../model/crimson_sovereign_parts.png"
+  },
+  {
+   "geo": "../model/crimson_sovereign_armour.geo.json",
+   "tex": "../model/crimson_sovereign_armour.png",
+   "glow": "../model/crimson_sovereign_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../../weapons/aegis_regalia/model/sanguine_regalia.txt",
+   "tex": "../../weapons/aegis_regalia/model/sanguine_regalia.png",
+   "glow": "../../weapons/aegis_regalia/model/sanguine_regalia_glow.png",
+   "length": 1.27,
+   "grip": 0.12,
+   "tilt": 100
+  }
+ ]
+}

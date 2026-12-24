@@ -59,13 +59,13 @@ def parts():
         for k in range(8):
             a.box(B, [-3, 37.4, 7.2], [6, 1, 1], {f: ["gGggGg"] for f in ("front", "back", "top", "bottom")} | {"left": ["g"], "right": ["g"]}, 0, [0, 0, 45 * k], c, seed=2, mirror=False)
         for k in range(8):
-            h = 4 if k % 2 == 0 else 2; F = ["g"] * (h - 1) + ["G"]; a.box(B, [-.5, 38.8, 7.2], [1, h, 1], {f: F[::-1] for f in SIDES} | {"top": ["g"], "bottom": ["G"]}, 0, [0, 0, 45 * k], c, seed=3, mirror=False)
+            h = 3 if k % 2 == 0 else 2; F = ["g"] * (h - 1) + ["G"]; a.box(B, [-.5, 38.8, 7.2], [1, h, 1], {f: F[::-1] for f in SIDES} | {"top": ["g"], "bottom": ["G"]}, 0, [0, 0, 45 * k], c, seed=3, mirror=False)
     def wing(s):                                                   # s = 1 his right (-x). A gold-shod arm, five long feathers, two short ones over the root
         def go():
-            root = np.array([-2.6 * s, 20.5, 4.0]); up = 152; tip = hang(a, B, root, 2, 11, 2, {f: ["wg", "ww", "gg", "ww", "ww", "ww", "gg", "ww", "ww", "gg", "gg"] for f in SIDES} | {"bottom": ["gg"] * 2, "top": ["gg"] * 2}, -4, 0, up * s, 4)
-            for i, (t, ang, h) in enumerate(((.10, 22, 9), (.36, 38, 11), (.62, 58, 13), (.84, 82, 14), (1.0, 108, 13))):
-                p = root + (tip - root) * t + (0, 0, .7 + .2 * i); hang(a, B, p, 3, h, 1, feather(3, h, 2), 16, 0, ang * s, 11 + i, 1)
-            for i, (t, ang, h) in enumerate(((.45, 44, 6), (.86, 70, 7))):
+            root = np.array([-2.4 * s, 20.0, 4.0]); up = 138; tip = hang(a, B, root, 2, 11, 2, {f: ["wg", "ww", "gg", "ww", "ww", "ww", "gg", "ww", "ww", "gg", "gg"] for f in SIDES} | {"bottom": ["gg"] * 2, "top": ["gg"] * 2}, -4, 0, up * s, 4)
+            for i, (t, ang, h) in enumerate(((.10, 30, 8), (.34, 52, 10), (.58, 76, 13), (.80, 100, 15), (1.0, 124, 14))):
+                p = root + (tip - root) * t + (0, 0, .7 + .2 * i); w = 4 if i in (1, 2, 3) else 3; hang(a, B, p, w, h, 1, feather(w, h, 2), 16 - 4 * i, 0, ang * s, 11 + i, 1)
+            for i, (t, ang, h) in enumerate(((.42, 62, 6), (.80, 92, 7))):
                 p = root + (tip - root) * t + (0, 0, -.35 - .3 * i); hang(a, B, p, 3, h, 1, feather(3, h, 2), 12, 0, ang * s, 21 + i, 1)
         return go
     def cape():                                                    # sunrise cape: a sun on the back, gold hem, side panels that flare
@@ -76,15 +76,16 @@ def parts():
         for s in (1, -1): hang(a, B, (-4.4 * s, 22.6, 2.9), 5, 20, 1, cl(["ooooo"] * 17 + ["ggggg", "ccccc", "c.c.c"]), 15, 0, 13 * s, 8)
     def sash():                                                    # only on his left hip: the cream cloth with half a sun, blown outwards as on the card
         F = ["ggggg", "ccccc", "ccccc", "ccccg", "ccgcg", "cccgg", "cgggg", "cccgg", "ccgcg", "ccccg", "ccccc", "ooooo", "o.o.o"]
-        hang(a, B, (4.4, 12.6, .6), 5, 13, 1, {"front": F, "back": F, "left": [r[-1] for r in F], "right": [r[0] for r in F]}, 12, 62, -30, 9, 1)
+        hang(a, B, (4.4, 12.6, .6), 5, 13, 1, {"front": F, "back": F, "left": [r[-1] for r in F], "right": [r[0] for r in F]}, 14, 18, -24, 9, 1)
     for name, make in (("hair", hair), ("halo", halo), ("wing_r", wing(1)), ("wing_l", wing(-1)), ("cape", cape), ("sash", sash)): group(name, make)
     a.save(out("dawnbreaker_parts"), kit=True); print("moving groups (cube numbers):", groups); return a
 
 def plate():
     a = Armour({**MATS, **EXTRA}, 128); H, B, R, L, S = "armorHead", "armorBody", "armorRightArm", "armorRightLeg", "armorRightBoot"
     # helm: open-faced, brow band, crest, and the slatted visor pushed up
-    a.box(H, [-4.5, 30, -4.5], [9, 4, 9], {"front": ["wwwwwwwww", "wwwwwwwww", "ggggggggg", "g..g.g..g"], "back": ["wwwwwwwww"] * 3 + ["ggggggggg"], "left": ["wwwwwwwww"] * 3 + ["ggggggggg"], "right": ["wwwwwwwww"] * 3 + ["ggggggggg"], "top": ["wwwwgwwww"] * 9}, .25, seed=2)
-    a.box(H, [-.5, 34, -4.5], [1, 2, 9], {f: ["g" * (9 if f in ("left", "right") else 1)] * 2 for f in SIDES} | {"top": ["g"] * 9}, .1, [6, 0, 0], [0, 34, 0], seed=3, lift=1)
+    a.box(H, [-4.5, 30, -4.5], [9, 4, 9], {"front": ["wwwwwwwww", "wwwwwwwww", "gggoGoggg", "g..g.g..g"], "back": ["wwwwwwwww"] * 3 + ["ggggggggg"], "left": ["wwwwwwwww"] * 3 + ["ggggggggg"], "right": ["wwwwwwwww"] * 3 + ["ggggggggg"], "top": ["wwwwgwwww"] * 9}, .25, seed=2)
+    for k in range(-2, 3):                                         # the five-ray sun crown he wears today, now behind the pushed-up visor
+        h = 5 - abs(k); a.box(H, [1.9 * k - .5, 34.0, -2.6], [1, h, 1], {f: ["G"] + ["g"] * (h - 1) for f in SIDES} | {"top": ["G"]}, .12, [0, 0, 11 * k], [1.9 * k, 34.0, -2.1], seed=3, mirror=False)
     v = ["wwwwwwwww", "wkwkwkwkw", "wkwkwkwkw", "ggggggggg"]; a.box(H, [-4.5, 32.2, -5.6], [9, 4, 2], {"front": v, "back": v, "left": ["ww", "ww", "ww", "gg"], "right": ["ww", "ww", "ww", "gg"], "top": ["wwwwwwwww"] * 2, "bottom": ["ggggggggg"] * 2}, .3, [26, 0, 0], [0, 32.2, -4.4], seed=4, lift=1)
     # sun rosette and three feathers, only on his right temple
     for k in (0, 45): a.box(H, [-6.0, 29.0, -2.4], [1, 3, 3], {f: ["ggg", "gGg", "ggg"] if f in ("left", "right") else ["g"] * 3 for f in SIDES} | {"top": ["g"] * 3, "bottom": ["g"] * 3}, .02 * (k > 0), [k, 0, 0], [-5.5, 30.5, -.9], seed=5, mirror=False)
@@ -94,7 +95,7 @@ def plate():
     a.box(B, [-4.5, 15.2, -2.8], [9, 8, 6], {"front": c, "back": ["wwwwwwwww"] * 7 + ["ggggggggg"], "left": ["wwwwww"] * 7 + ["gggggg"], "right": ["wwwwww"] * 7 + ["gggggg"], "top": ["wggggggww"] * 6}, .12, seed=6)
     a.box(B, [-3.5, 23.0, -3.0], [7, 1, 6], "g", .25, seed=7)
     a.box(B, [-1.5, 17.7, -4.1], [3, 3, 1], {"front": ["gGg", "GGG", "gGg"], "back": ["ggg"] * 3, "left": ["g"] * 3, "right": ["g"] * 3, "top": ["ggg"], "bottom": ["ggg"]}, .1, seed=8, mirror=False)
-    a.box(B, [-2, 17.2, -3.8], [4, 4, 1], "g", 0, [0, 0, 45], [0, 19.2, -3.3], seed=9)
+    a.box(B, [-2, 17.2, -3.8], [4, 4, 1], "o", 0, [0, 0, 45], [0, 19.2, -3.3], seed=9)
     a.box(B, [-4.5, 11.8, -2.8], [9, 2, 6], {"front": ["kkkgggkkk", "kkkgggkkk"], "back": ["kkkkkkkkk"] * 2, "left": ["kkkkkk"] * 2, "right": ["kkkkkk"] * 2, "top": ["kkkkkkkkk"] * 6, "bottom": ["kkkkkkkkk"] * 6}, .2, seed=10)
     # tabard: white cloth, gold hem, a rising sun
     t = ["wwwww", "wwwww", "wwgww", "gwgwg", "wgggw", "ggggg", "ooooo", "ooooo", "ggggg", ".ggg."]
@@ -102,7 +103,7 @@ def plate():
     # arms: three pauldron lames, a fluted vambrace with a gold cuff
     P = lambda w, d, rows: {"front": [r * w for r in rows], "back": [r * w for r in rows], "left": [r * d for r in rows], "right": [r * d for r in rows]}
     a.box(R, [-9.4, 21.6, -3.5], [6, 3, 7], P(6, 7, "wwg") | {"top": ["wwwwww", "wggggw", "wgwwgw", "wgwwgw", "wgwwgw", "wggggw", "wwwwww"]}, .15, [0, 0, 14], [-5, 23, 0], seed=12, lift=1)
-    a.box(R, [-9.0, 19.6, -3.0], [5, 2, 6], P(5, 6, "wg") | {"top": ["wwwww"] * 6}, .15, [0, 0, 8], [-5, 23, 0], seed=13)
+    a.box(R, [-9.0, 19.6, -3.0], [5, 2, 6], P(5, 6, "go") | {"top": ["wwwww"] * 6}, .15, [0, 0, 8], [-5, 23, 0], seed=13)
     a.box(R, [-8.5, 12.6, -2.5], [5, 5, 5], P(5, 5, "gwwwg") | {"top": ["ggggg"] * 5, "bottom": ["ggggg"] * 5}, .1, seed=14)
     a.box(R, [-9.4, 15.4, -1.5], [1, 3, 3], {f: ["w" * (3 if f in ("left", "right") else 1)] * 2 + ["g" * (3 if f in ("left", "right") else 1)] for f in SIDES} | {"top": ["g"] * 3, "bottom": ["g"] * 3}, .1, [0, 0, 16], [-8.6, 15.4, 0], seed=15, lift=1)
     # legs: hip lame, knee cop with a point, sabaton

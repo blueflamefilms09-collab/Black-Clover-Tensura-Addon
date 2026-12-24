@@ -29,10 +29,10 @@ def region(w, h, paint, side, seed):
 # paints: j counts from the tip end of a bar. Hard steps of a ramp, light on one long edge, dark on the other
 def wood(s, i, j, w, h, sd):
     k = 2 + (i == 0) - (i == w - 1 and w > 1) + (rnd(i, j // 3, s, sd) > .72) - (rnd(i, j // 2, s, sd, 7) > .8); crack = (j + 2 * i + sd * 3 + s) % 11
-    if s < 4 and w > 2 and i == (1 + (j // 3 + sd) % (w - 1)) and crack in (3, 4, 5): return EMBER[2 + (crack == 4)], True
+    if s < 4 and w > 2 and i == 1 + sd % (w - 1) and crack in (3, 4) and (sd + s) % 3 == 0: return EMBER[crack == 3], False   # a few dull, dead cracks: the bright yellow belongs to the coal
     return WOOD[max(0, min(4, k))], False
 def bark(s, i, j, w, h, sd): return WOOD[max(0, min(4, 3 - (j * 3 // max(1, h)) + (i == 0) + (rnd(i, j, s, sd) > .8)))], False
-def tip(s, i, j, w, h, sd): return (EMBER[3 - (j > 0)], True) if j < 2 and s < 4 else (WOOD[1 + (i == 0)], False)
+def tip(s, i, j, w, h, sd): return EMBER[1] if j == 0 and s < 4 else WOOD[(j > 1) + (i == 0)], False
 def cord(s, i, j, w, h, sd): return RED[[3, 2, 1][(j + i) % 3]], False
 def gold(s, i, j, w, h, sd): return GOLD[3 if i == 0 or j == 0 else 1 if i == w - 1 or j == h - 1 else 2], False
 def heart(s, i, j, w, h, sd): e = min(i, j, w - 1 - i, h - 1 - j); return EMBER[min(5, 3 + e + (rnd(i, j, s) > .7))], True
@@ -63,24 +63,24 @@ def limb(name, pts, h0, h1, paint=wood, seed=0, twist=.12, last=None):
 # shaft: grown, not turned. Small bends, a knot at each, a stump of a twig here and there
 S = [(0, 0, 0), (.9, 8, .4), (-.3, 17, -.5), (.4, 25, .2), (0, 34, 0), (-1.0, 41, .6), (0, 47, 0)]
 limb("shaft", S, 1.45, 1.7, seed=1)
-for i, (x, y, z) in enumerate(S[1:-1]): block(f"knot{i}", Matrix.Translation((x, y, z)) @ Matrix.Rotation(.5 + i, 4, "Y") @ Matrix.Rotation(.2, 4, "X"), (2.1, 1.2, 2.0), bark, i) if i != 1 else None
-bar("twig0", (.4, 30, .1), (4.2, 34, 1.4), .8, tip); bar("twig1", (-.6, 41, .5), (-4.4, 44, 2.2), .8, tip, 1); bar("twig2", (.2, 35, 0), (-1.8, 38, -3.6), .7, tip, 2)
+for i, (x, y, z) in enumerate(S[1:-1]): block(f"knot{i}", Matrix.Translation((x, y, z)) @ Matrix.Rotation(.5 + i, 4, "Y") @ Matrix.Rotation(.2, 4, "X"), (2.1, 1.2, 2.0), bark, i) if i != 2 else None
+bar("twig0", (.4, 30, .1), (4.2, 34, 1.4), .8, tip); bar("twig1", (-.6, 41, .5), (-3.6, 43.8, 1.8), .8, tip, 1)
 for k in range(3): a = k * math.tau / 3 + .4; bar(f"root{k}", (0, 2.2, 0), (2.6 * math.cos(a), -1.6, 2.6 * math.sin(a)), .85, bark, k)
 # the hand's place: crimson cord between two gold bands, a tassel
-bar("wrap", (-.1, 14, -.1), (0, 24, .1), 2.0, cord, over=0); bar("band0", (0, 13, -.1), (0, 14.2, -.1), 2.4, gold, over=0); bar("band1", (.2, 23.8, 0), (.2, 25, 0), 2.4, gold, 1, over=0)
-bar("string", (2.2, 13.6, .4), (3.4, 10.5, .8), .4, cord, 1, over=0); bar("tassel_head", (3.4, 10.8, .8), (3.5, 9.2, .8), 1.0, gold, 2, over=0); bar("tassel", (3.5, 9.3, .8), (3.7, 4, .9), .9, cord, 2, over=0)
+bar("wrap", (.3, 19, -.3), (.3, 29, .1), 2.0, cord, over=0); bar("band0", (.1, 18, -.3), (.1, 19.2, -.3), 2.4, gold, over=0); bar("band1", (.2, 28.8, .1), (.2, 30, .1), 2.4, gold, 1, over=0)
+bar("string", (2.2, 18.6, .4), (3.2, 15.5, .8), .4, cord, 1, over=0); bar("tassel_head", (3.2, 15.8, .8), (3.3, 14.2, .8), 1.0, gold, 2, over=0); bar("tassel", (3.3, 14.3, .8), (3.5, 9.6, .9), .9, cord, 2, over=0)
 # the crook: one great hook that curls over the ember, a short prong against it, two claws in front and behind
-C = Vector((2.4, 58.5, 0)); R = 9.4
+C = Vector((2.0, 56.6, 0)); R = 7.3
 hook = [(C.x + R * (1 - .012 * i) * math.cos(math.radians(a)), C.y + R * 1.06 * math.sin(math.radians(a)), .9 * math.sin(i * 1.7)) for i, a in enumerate((-112, -146, 180, 144, 108, 72, 38, 12))]
-limb("hook", [(0, 46.5, 0)] + hook, 2.1, 1.0, seed=3, twist=.2, last=tip)
-limb("prong", [(0, 47, 0), (5, 48.6, .5), (10.2, 51.6, .2), (12.6, 55.8, -.4)], 1.6, .8, seed=5, last=tip)
-for s in (1, -1): limb(f"claw{s}", [(.3, 47.5, .8 * s), (2.0, 50.5, 5.4 * s), (2.6, 55.5, 7.4 * s), (2.6, 60, 6.4 * s)], 1.3, .7, seed=7 + s, last=tip)
-for i, a in enumerate((166, 124, 86)): q = math.radians(a); bar(f"thorn{i}", C + Vector((math.cos(q), math.sin(q), 0)) * 9.6, C + Vector((math.cos(q + .35), math.sin(q + .35), .1 * (i - 1))) * 14.2, .75, tip, 3 + i)
+limb("hook", [(0, 46.5, 0)] + hook, 1.9, .9, seed=3, twist=.2, last=tip)
+limb("prong", [(0, 47, 0), (4.4, 48.4, .4), (8.4, 50.8, .2), (10.0, 53.8, -.3)], 1.5, .8, seed=5)
+for s in (1, -1): limb(f"claw{s}", [(.3, 47.5, .8 * s), (1.7, 50.2, 4.6 * s), (2.1, 54, 6.0 * s), (2.1, 57, 5.4 * s)], 1.2, .7, seed=7 + s)
+for i, a in enumerate((132,)): q = math.radians(a); bar(f"thorn{i}", C + Vector((math.cos(q), math.sin(q), 0)) * 7.4, C + Vector((math.cos(q + .35), math.sin(q + .35), .1 * (i - 1))) * 11.2, .75, tip, 3 + i)
 # the ember: a coal that broke open. Bright heart, crust plates standing off it, sparks that circle (orbit groups 3 and 4 of the mesh file)
 turned = lambda a, b, c: Matrix.Rotation(a, 4, "Y") @ Matrix.Rotation(b, 4, "X") @ Matrix.Rotation(c, 4, "Z"); at = Matrix.Translation(C)
-block("ember_heart", at @ turned(.6, .6, .3), (3, 3, 3), heart, 0, 3)
-for i, (n, sz) in enumerate((((1, .4, .3), 2.2), ((-1, .2, .5), 2.0), ((.1, 1, -.2), 2.3), ((.2, -1, .3), 2.1), ((.3, .3, -1), 2.2), ((-.4, -.3, 1), 1.9))): v = Vector(n).normalized(); block(f"crust{i}", Matrix.Translation(C + v * 3.9) @ Vector((0, 1, 0)).rotation_difference(v).to_matrix().to_4x4() @ Matrix.Rotation(i, 4, "Y"), (sz, .8, sz * .8), crust, i, 3)
-for i in range(6): a = i * math.tau / 6; block(f"spark{i}", Matrix.Translation(C + Vector((6.1 * math.cos(a), (i % 3 - 1) * 2.6, 6.1 * math.sin(a)))) @ turned(a, .7, .5), (.55, .55 + .3 * (i % 2), .55), spark, i, 4)
+block("ember_heart", at @ turned(.6, .6, .3), (2.6, 2.6, 2.6), heart, 0, 3)
+for i, (n, sz) in enumerate((((1, .4, .3), 2.2), ((-1, .2, .5), 2.0), ((.1, 1, -.2), 2.3), ((.2, -1, .3), 2.1), ((.3, .3, -1), 2.2), ((-.4, -.3, 1), 1.9))): v = Vector(n).normalized(); block(f"crust{i}", Matrix.Translation(C + v * 3.4) @ Vector((0, 1, 0)).rotation_difference(v).to_matrix().to_4x4() @ Matrix.Rotation(i, 4, "Y"), (sz * .85, .7, sz * .7), crust, i, 3)
+for i in range(6): a = i * math.tau / 6; block(f"spark{i}", Matrix.Translation(C + Vector((9.4 * math.cos(a), (i % 3 - 1) * 2.4, 9.4 * math.sin(a)))) @ turned(a, .7, .5), (.8, .8 + .5 * (i % 2), .8), spark, i, 4)
 
 I = {}
 for n, a in (("", img), ("_glow", glo)):
@@ -96,7 +96,7 @@ for o in bpy.context.scene.objects:                          # exported from the
         row = " ".join(f"{p.x:.3f} {p.y:.3f} {p.z:.3f} {t[0] * 128:.3f} {(1 - t[1]) * 128:.3f}" for p, t in zip(P, T)) + f" {n.x:.4f} {n.y:.4f} {n.z:.4f}"; L = o["layer"]; quads.append(f"q {L} " + row)
         if L < 3 and glo[int(y0 + .1):int(y1 - .1) + 1, int(x0 + .1):int(x1 - .1) + 1, 3].any(): quads.append("q 2 " + row)
 ys = [float(l.split()[k]) for l in quads for k in (3, 8, 13, 18)]; LEN = max(ys) - min(ys); SC = 1.28 / 64 / LEN * 70; k = math.cos(math.pi / 4); drawn = len(quads) + sum(l[2] in "34" for l in quads)
-open(os.path.join(OUT, ID + ".txt"), "w", newline="\n").write("\n".join([f"# PREVIEW, not in the mod: docs/owner/art/follower_rework/cinder_sage/source/build_staff.py; {len(quads)} quads", f"place {.5 - LEN * SC / 2 * k:.5f} {.5 - LEN * SC / 2 * k:.5f} 45.000 {SC:.6f} 0.000", "gripxyz 0 19 0", "orient manual", "glow FFFFFF 0.10 0.72 1.0",
+open(os.path.join(OUT, ID + ".txt"), "w", newline="\n").write("\n".join([f"# PREVIEW, not in the mod: docs/owner/art/follower_rework/cinder_sage/source/build_staff.py; {len(quads)} quads", f"place {.5 - LEN * SC / 2 * k:.5f} {.5 - LEN * SC / 2 * k:.5f} 45.000 {SC:.6f} 0.000", "gripxyz .3 24 0", "orient manual", "glow FFFFFF 0.10 0.72 1.0",
     f"orbit 3 {C.x:.2f} {C.y:.2f} 0 0.2 1 0.1 1.500 0.000 1", f"orbit 4 {C.x:.2f} {C.y:.2f} 0 0 1 0 -3.000 0.000 1"] + quads) + "\n")
 bpy.context.preferences.filepaths.save_version = 0; bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(os.path.join(OUT, ID + ".blend"))); bpy.ops.export_scene.gltf(filepath=os.path.abspath(os.path.join(OUT, ID + ".glb")), export_format="GLB")
 assert drawn <= 2000; print("quads", len(quads), "drawn", drawn, "length", round(LEN, 1), "sheet", shelf)

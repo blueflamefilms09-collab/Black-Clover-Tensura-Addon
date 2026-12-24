@@ -62,7 +62,7 @@ crown bolt | king of the high air          | L0,13-14,13 L0,13-0,4-5,8-9,0-7,6-1
 gust       | the push                      | L0,4-9,4-12,2-10,0-7,1 L0,8-14,8 L0,12-6,12-9,14
 funnel     | the sky's finger              | L0,0-14,0 L2,4-12,4 L4,8-11,8 L5,11-9,11 L7,14-8,14
 feather    | weight given up               | Q1,14-3,2-13,0 Q13,0-14,9-5,9 S4,13-11,3 L5,9-3,12
-wing       | the wind owned                | L0,1-14,1 L0,1-3,6-13,6 L3,6-6,11-11,11 L6,11-8,14
+wing       | the wind owned                | M7,7-4,1-0,0 M0,0-0,7-3,10 M4,5-4,9 M7,7-7,14
 weathervane | it always knows        | L7,0-7,14 L2,5-13,5 L10,2-13,5-10,8 L0,2-2,5-0,8 L4,14-10,14
 kite       | held by one thread            | M7,0-1,5-7,11 D7,5 S8,12-10,13-8,14-6,15
 breath     | the living wind               | Q0,3-7,-3-14,3 Q2,8-7,3-12,8 Q4,13-7,9-10,13

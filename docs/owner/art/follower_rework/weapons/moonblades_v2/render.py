@@ -227,17 +227,17 @@ INK = (255, 120, 96)
 
 def before_after():
     tiles = []
-    W, H, SPAN = 330, 860, 1.62
+    W, H, SPAN = 330, 860, 1.70
     for wid in IDS:
         for old in (True, False):
             body, place, _ = load(wid, old)
-            edge = min(p[0] for q in body["body"] for p in q if 38 < p[1] < 46)
+            edge = min(p[0] for q in body["body"] for p in q if 44 < p[1] < 52)
             for vn, yaw in (("front", 0), ("side", -90)):
                 scene(W, H)
                 weapon(wid, old)
-                im = shoot("s", (0, .66, 0), yaw, 0, 6, ortho=SPAN)
+                im = shoot("s", (0, .70, 0), yaw, 0, 6, ortho=SPAN)
                 d, k = ImageDraw.Draw(im), H / SPAN
-                y = H / 2 - (43 * place[3] - .66) * k
+                y = H / 2 - (48 * place[3] - .70) * k
                 if vn == "front":                                            # the arrow's head touches the cutting edge
                     x = W / 2 + edge * place[3] * k - 4
                     d.line((x - 62, y, x - 12, y), fill=INK, width=4)
@@ -258,7 +258,7 @@ def in_hand():
         for vn, yaw, pitch in (("front", 180, 4), ("three-quarter", 142, 8), ("side", 90, 2)):
             scene(560, 660)
             figure(pose)
-            tiles.append((shoot("h", (0, 1.0, -.3 if vn != "front" else 0), yaw, pitch, 7.4, lens=88), "%s, %s" % (vn, pn)))
+            tiles.append((shoot("h", (0, 1.02, -.3 if vn != "front" else 0), yaw, pitch, 7.4, lens=94), "%s, %s" % (vn, pn)))
     sheet(tiles, 3, "Held by the Moonblade Dancer: Waxing in the main hand, Waning in the off hand", "in_hand.png")
 
 

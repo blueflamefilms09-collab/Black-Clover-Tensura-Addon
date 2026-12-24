@@ -1,4 +1,4 @@
-"""Shield renders, before and after: <python with bpy> render.py audit | renders <id>... | sheets      -> ../renders, ../*.png
+"""Shield renders, before and after: <python with bpy> render_shields.py audit | view <id> <view | +view (after only)>... | sheets      -> ../renders, ../*.png
 The camera, light, figure and hand transforms are the ones of ../../aegis_regalia/source/render.py (Blender Cycles drawing the mod-format mesh files with the game's formula).
 Not a screenshot of the game."""
 import json, os, sys
@@ -91,9 +91,25 @@ def audit():
         grid(os.path.join(HERE, "..", name + ".png"), "Shields in the mod today" if "forms" not in name else "Legendary Shield: its other forms today", t, 6)
 
 
+NAMES = {"aegis_of_the_abyss": "Aegis of the Abyss", "heros_shield": "Hero's Shield", "thunder_shield": "Thunder Shield"}
+VIEWS = [("front", "front"), ("three", "three quarter"), ("side", "side"), ("back", "back"), ("hold_block", "raised"), ("hold", "lowered"), ("first_block", "first person, raised")]
+
+
+def sheets():
+    """One before / after sheet a shield from the single renders, and the overview."""
+    pic = lambda i, v, w: Image.open(os.path.join(OUT, "%s_%s_%s.png" % (i, v, w)))
+    fit = lambda im, hh: im.resize((im.width * hh // im.height, hh), Image.LANCZOS)
+    for i, n in NAMES.items():
+        t = [("%s %s" % (w.upper(), lab), fit(pic(i, v, w), 400)) for w in ("before", "after") for v, lab in VIEWS[:6]]
+        t += [("%s %s" % (w.upper(), VIEWS[6][1]), fit(pic(i, "first_block", w), 200)) for w in ("before", "after")] + [("AFTER close", fit(pic(i, "detail", "after"), 356)), ("AFTER, glow cards off", fit(pic(i, "noaura", "after"), 400)), ("AFTER, day sky", fit(pic(i, "hold_block_day", "after"), 400))]
+        grid(os.path.join(HERE, "..", i + "_before_after.png"), "%s: before %d quads, after %d" % (n, sum(quads(i).values()), sum(quads(i, True).values())), t, 6)
+    grid(os.path.join(HERE, "..", "overview_before_after.png"), "The three remade shields", [("%s %s" % (w.upper(), n), fit(pic(i, v, w), 480)) for v in ("front", "hold_block") for i, n in NAMES.items() for w in ("before", "after")], 6)
+
+
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     if sys.argv[1] == "audit": audit()
+    elif sys.argv[1] == "sheets": sheets()
     elif sys.argv[1] == "view":                                              # view <id> <view> ...   (+view: after only)
         for v in sys.argv[3:]:
             for new in ((True,) if v[0] == "+" else (False, True)):

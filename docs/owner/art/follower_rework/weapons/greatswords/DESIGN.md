@@ -1,8 +1,9 @@
 # Greatswords: audit of all 34, and the worst three remade (PREVIEW, nothing is in the mod)
 
-Look at `renders/overview.png` first, then `renders/<id>_before_after.png` (front, on the edge, hilt / guard / blade close-ups, in hand from front / side / back).
+Look at `renders/overview.png` first, then `renders/<id>_before_after.png` (front, on the edge, hilt / guard / blade close-ups, in hand from front / side / back in the dark and in daylight, the hand on the grip).
+`renders/next_to_genesis.png` puts the three next to the Genesis Demon-Slayer at one scale.
 `renders/audit_1.png` to `audit_3.png` show every current greatsword; the measurements are in `renders/audit.json`.
-All pictures are **offline renders**, not in-game screenshots. They use the mod's real mesh and skin files, vanilla's item lights and hand transform, and the glow at the top of its pulse.
+All pictures are **offline renders**, not in-game screenshots; the note is on the pictures too. They use the mod's real mesh and skin files, vanilla's item lights and hand transform, and the glow at the top of its pulse.
 
 ## Audit
 
@@ -50,41 +51,66 @@ The crimson void in the Demon swords' holes is a stand-in picture; the game draw
 
 ## The three remakes
 
-Shared: 200 skin pixels long, one pixel the same size everywhere, a real cross-section (cutting bevels, flats, fuller) that thins to the point, an eight-sided grip with a raised band wound round it, a layered guard, cut stones with facets.
+Shared: 200 skin pixels long, one pixel the same size everywhere, a real cross-section (cutting bevels, flats, fuller) that thins to the point, an eight-sided grip with a raised band wound round it, a layered guard, cut stones with facets. Metal is shaded by direction (light upper rim, mid body, dark underside); there is no random speckle on it.
 
 | | Severing Greatsword | Thundercleave | Demon-Destroyer Sword |
 |---|---|---|---|
 | idea | a blade that was cut through and still holds | the lightning is still inside the crack | worn iron that eats magic |
-| blade | bright steel, one clipped point | storm-black, wider toward the point, four back-swept barbs | black, widens to a broken point, five bites out of the edges |
-| real opening | a long slot with a rod of light in it | a zigzag crack with a solid bolt in it | two torn holes onto the crimson void |
-| lore marks | eight engraved swords for Sword Rain's eight blades | two stones in the ricasso for its two charges, bronze studs | red vein bleeding into the iron, rust, old cuts |
-| guard | gold wings, blue stone, gold tongue on the blade | two bronze lightning bolts | four-leaf clover with a cut in each leaf, red stone |
-| grip | brown leather | dark blue cord, bronze rings | old bandage |
-| floats beside it | eight small swords of light | five arcs that leave the steel and strike it again | nine black shards with a red edge, embers |
-| length in hand | 2.75 (was 3.33) | 2.52 (as today) | 2.75 (was 2.98) |
-| blade width | 0.36 (was 0.61) | 0.36 (as today) | 0.42 (was 0.47) |
+| blade | bright steel, spear point, everything on one centre line | storm-black, slightly wider toward the point, four low back-swept barbs (steep side toward the guard, long slope toward the tip) | black, widens to a broken point, four bites out of the edges |
+| real opening | one long slot with a rod of light in it, three bright beads on the rod | a zigzag crack with a solid bolt in it, both taper to nothing together | three staggered holes onto the crimson void: one below the middle, one above, the big one below near the tip |
+| marks | Sword Rain's eight blades, cut shallow and dim, four on each side of the slot, fading toward the tip | gold inlays along both bevels to the shoulder; two stones in the ricasso for its two charges, the bolt runs behind them from the guard stone to the point | a one-pixel uneven crack from hole to hole, brightest at the rims, ending before the tip; rust, old cuts |
+| guard | gold wings with six rivets, blue stone, gold tongue pointing into the slot | the gold crossbar with block ends and rivets, a small lightning bolt standing on each block | a four-leaf clover 0.72 blocks wide (the blade is 0.46), light iron rim, thin dark-red inner line, the red four-point star under the stone |
+| grip | brown leather | dark blue cord with gold diamond studs between the bands | black |
+| floats beside it | four small swords of light, each its own size, distance and lean | three arcs with both feet in the steel, four chips of lightning | five black shards with a red waist, four embers |
+| length in hand | 3.00 (was 3.33) | 2.52 (same) | 2.98 (same) |
+| blade width | 0.43 (was 0.61) | 0.36 (same) | 0.46 (was 0.47) |
+
+**Where the hand sits**, measured from the hand to the butt, in blocks, old / new: Severing 0.52 / 0.50, Thundercleave 0.37 / 0.42, Destroyer 0.19 / 0.36. The Destroyer's old grip was a short stub with a gap before the guard; the new grip is longer at the butt end, and the hand stays just below the clover as before. Each sheet has a close view of the hand on the grip, before and after.
+
+## Left out, sword by sword
+
+Compared with the shipped meshes and skins, part by part.
+
+**Severing Greatsword**
+- Kept or put back: gold guard with its studs, square blue stones in guard and pommel (now cut stones), brown grip, spear point, blue strip with three bright segments (now the rod with three beads), grey steel, blue glow.
+- Left out: part of the **width** (0.61 to 0.43). At 0.61 it was the plank the audit marked down.
+- Left out: part of the **length** (3.33 to 3.00). 3.00 is the limit of the greatsword class.
+- Changed: the **straight crossbar with block ends** is now a pair of wings, 0.95 blocks across (was about 1.08). The straight bar stays on Thundercleave, so the two do not share a guard. If you want the straight bar here too, say so.
+- Changed: the blue strip was painted on; it is now an opening with light in it.
+
+**Thundercleave**
+- Kept or put back: gold colour (CEA03C), straight crossbar with block ends and studs, gold inlays on both edges, gold grip studs, cyan stones, the bolt from guard to point, dark blue grip, size.
+- Changed: four studs in a line on each side of the grip instead of five, now real raised diamonds.
+- Changed: the crossbar is 0.82 blocks across (was about 0.88).
+- Nothing else is left out.
+
+**Demon-Destroyer Sword**
+- Kept or put back: three staggered holes, the big four-leaf clover, the red star, black grip, chipped broken point, length, black iron.
+- Changed: the clover is 0.72 blocks across (was about 0.72); its leaves are hearts instead of plain rounds, and it closes over the four square gaps the old one had between the leaves.
+- Changed: the holes have torn outlines instead of square ones. The old pommel block is smaller and has a red stone.
+- Left out: the empty gap between grip and guard, which was a fault.
 
 ## Glow and aura
 
 Everything uses the mesh file's existing layers (0 body, 1 void, 2 additive glow that pulses), so the renderer needs **no new Java**.
 
-1. **Light in the steel:** a copy of the lit blade strips 0.07 pixel above the face; the glow skin lights the edge, slot, veins and marks.
+1. **Light in the steel:** a copy of the lit blade strips 0.07 pixel above the face; the glow skin lights the edge, slot, veins and marks. On Thundercleave it grows from the guard and dies toward the point, so no panel edge shows.
 2. **Solid light:** the rod, the bolt and the arcs are four-sided bars in the body layer with a wider see-through bar round them. They stay visible in daylight, where additive light almost vanishes.
-3. **Aura:** a skirt of light round the outline (7 to 8.5 pixels) and a fin on each flat (5.5 to 6), so it shows from the front and on the edge. It fades in whole pixels: calm waves on Severing, long teeth on Thundercleave, ragged flame on the Destroyer.
-4. **Small lights** beside the blade. They stand still and only pulse. Moving them needs the `up/` orbit files, see "To decide".
+3. **Aura:** a skirt of light round the outline (7 to 8.5 pixels) and a fin on each flat (5.5 to 6), so it shows from the front and on the edge. Calm waves on Severing, slow teeth on Thundercleave, ragged flame on the Destroyer. It is never thinner than 1.6 pixels, so the line along the edge has no gaps.
+4. **Small lights** beside the blade: four to nine per sword. They stand still and only pulse. Moving them needs the `up/` orbit files, see "To decide". They are part of the mesh, not particles.
 
-Pulse speed is the old one or close: Severing slow, Thundercleave quick, Destroyer slow (it had none). No flashing. Aura alpha is at most 140 of 255 at the blade. Every clear glow pixel is black, as the safe-additive rule wants.
+Pulse speed is the old one or close: Severing slow, Thundercleave quick, Destroyer slow (it had none). No flashing. Aura alpha at the blade is at most 140 of 255, on the Destroyer 88 in deep crimson. Additive red over a light sky always turns a little pink; it is now a thin faint edge, not a band.
 
 ## Budget
 
 | | body | void | glow | total | before | skin + glow file |
 |---|---|---|---|---|---|---|
-| Severing Greatsword | 688 | 0 | 336 | 1024 | 88 | 4 KB |
-| Thundercleave | 1120 | 0 | 688 | 1808 | 92 | 8 KB |
-| Demon-Destroyer Sword | 1034 | 28 | 650 | 1712 | 140 | 7 KB |
+| Severing Greatsword | 758 | 0 | 408 | 1166 | 88 | 4 KB |
+| Thundercleave | 1108 | 0 | 738 | 1846 | 92 | 7 KB |
+| Demon-Destroyer Sword | 1056 | 42 | 634 | 1732 | 140 | 7 KB |
 
-The builder stops above 1900; the rework standard allows 2000 and the game caps a mesh at 3000. Worst case: 1808 quads a frame for each visible holder. No packets, ticks or entities.
-This is 12 to 20 times the old meshes, which were nearly empty. For crowds the port should add a low-detail copy (body only, about 700 to 1100 quads, or the old mesh).
+The builder stops above 1900; the rework standard allows 2000 and the game caps a mesh at 3000. Worst case: 1846 quads a frame for each visible holder. No packets, ticks or entities.
+This is 12 to 20 times the old meshes, which were nearly empty. For crowds the port should add a low-detail copy (body only, or the old mesh).
 
 ## How it was made (rules 14 and 15)
 
@@ -102,9 +128,9 @@ Checked on the files: winding and normals agree on every quad (the game hides ba
 1. Copy the three current meshes and skins to a new `classic_greatswords` folder and add a client setting that draws them (rule 2). `plainMesh` in `WeaponRenderer.java` already has this pattern for the style waves.
 2. Copy `models/<id>.txt` to `weapon_meshes/` and both PNGs to `textures/entity/weapon/`. The Destroyer's `_glow.png` is a new file. Icons, item models, ids, engravings and Better Combat files stay.
 3. Remove the three from the output list of `tools/gen_weapon_models.py`, and `thundercleave` from `tools/relics/weapon_fixes.json`, or the next run overwrites or rescales them. Move the builder and the shared helpers to `tools/blender/`.
-4. Check `tools/relics/test_weapon_scale.py` and `retarget_weapon_sizes.py`: Severing drops from 3.33 to 2.75 blocks, the Destroyer from 2.98 to 2.75. This is only the picture; the attack reach does not change.
+4. Check `tools/relics/test_weapon_scale.py` and `retarget_weapon_sizes.py`: Severing drops from 3.33 to 3.00 blocks; the other two keep their length. This is only the picture; the attack reach does not change.
 5. Regenerate the grip table and golden (`grip_table.py --write`), run `scan_textures.py`, `MeshCapTest`, `WeaponAttributesTest` and the self-tests, then `[clientshot]` for first and third person.
-6. The three display presets (`tools/relics/display_presets.py`) set the first-person size from the old length, so check them for the two that got shorter.
+6. The three display presets (`tools/relics/display_presets.py`) set the first-person size from the old length, so check it for Severing. Check the Destroyer too, because its hand point moved.
 
 ## To decide
 

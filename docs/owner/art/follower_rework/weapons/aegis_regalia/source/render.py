@@ -281,7 +281,7 @@ def sheet(item, title, rows):
             s.paste(i, (x, y + 26))
             x += i.width + 8
         y += max(i.height for _, i in r) + 34
-    s.save(os.path.join(HERE, "..", item + "_sheet.png"), optimize=True)
+    s.save(os.path.join(HERE, "..", item + "_sheet.png"))
 
 
 def sheets():

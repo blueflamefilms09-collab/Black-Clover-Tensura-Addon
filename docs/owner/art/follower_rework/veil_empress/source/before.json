@@ -1,0 +1,28 @@
+{
+ "name": "BEFORE: the Veil-Dancer Empress as she is in the mod today",
+ "skin": "assets:textures/entity/gacha/veil_empress.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   24,
+   6,
+   0
+  ],
+  "arm_l": [
+   6,
+   8,
+   0
+  ]
+ },
+ "veilbow": "old",
+ "pieces": [
+  {
+   "geo": "assets:gacha_parts/veil_empress.geo.json",
+   "tex": "assets:textures/entity/gacha/veil_empress_parts.png"
+  },
+  {
+   "geo": "assets:gacha_armour/veil_empress.geo.json",
+   "tex": "assets:textures/entity/gacha/veil_empress_armour.png"
+  }
+ ]
+}

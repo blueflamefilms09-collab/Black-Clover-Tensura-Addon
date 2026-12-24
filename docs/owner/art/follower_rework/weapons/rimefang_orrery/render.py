@@ -152,7 +152,9 @@ def figure(when, item, both, pose=(-18, 0, -18), slim=False, skin="winterfang", 
         place, d, g, _ = grip_shift(when, item, "thirdperson_lefthand" if left else "thirdperson_righthand")
         hand = W @ T((sx * 5 - (sx * .5 if slim else 0)) / 16, (2.5 if slim else 2) / 16, 0) @ rot
         hold = hand @ R("X", -90) @ R("Y", 180) @ T(-sx / 16, .125, -.625)
-        weapon(when, item, hold @ disp_matrix(d, left) @ T(*G.shift_for(place, g, G.hand_point(*d, left))), time)
+        M = hold @ disp_matrix(d, left) @ T(*G.shift_for(place, g, G.hand_point(*d, left))); weapon(when, item, M, time)
+        if not left: at = (M @ np.array([*G.cube_point(place, *g), 1]))[:3]
+    return at                                                                       # where the right fist holds it, in the world
 
 
 def reset(bg):
@@ -188,7 +190,9 @@ def upright(when, item, size, yaw=0, pitch=0, bg=DARK, zoom=None, time=0.0):
 
 
 def held(when, item, size, yaw, **k):
-    reset(MID); h, cy, cz = k.pop("frame", (2.6, 1.05, 0)); figure(when, item, item == "rimefang_dagger", **k); return shoot(size, (0, cy, cz), yaw, 8, h)
+    reset(MID); h, cy, cz = k.pop("frame", (2.6, 1.05, 0)); close = k.pop("close", None); at = figure(when, item, item == "rimefang_dagger", **k); print(when, item, "fist at", np.round(at, 4))
+    if close: return shoot(size, at + np.array([0, .05, 0]), yaw, 15, close)
+    return shoot(size, (0, cy, cz), yaw, 8, h)
 
 
 def first(when, item, size, time=0.0):
@@ -221,5 +225,5 @@ if __name__ == "__main__":
         rows = [[upright(w, item, sz), upright(w, item, sz, 35, 12, time=9), upright(w, item, sz, 90, time=20)] for w in whens]
         sheet(rows, ["front", "three-quarter", "side"], [w.upper() for w in whens], os.path.join(HERE, name + ("_before_after.png" if len(whens) > 1 else "_%s.png" % whens[0])), NOTE)
         fr = (2.4, 1.05, .35) if dag else (3.0, 1.15, .6); k = dict(skin=skin, slim=slim)
-        rows = [[held(w, item, (400, 620), 0, **k), held(w, item, (620, 620), -52, pose=(-60, 0, -35), time=12, frame=fr, **k), held(w, item, (620, 620), -90, time=25, frame=fr, **k), first(w, item, (1100, 620))] for w in whens]
-        sheet(rows, ["held, front", "held, arm raised", "held, side", "first person"], [w.upper() for w in whens], os.path.join(HERE, name + ("_in_hand_before_after.png" if len(whens) > 1 else "_in_hand_%s.png" % whens[0])), NOTE)
+        rows = [[held(w, item, (400, 620), 0, **k), held(w, item, (620, 620), -52, pose=(-60, 0, -35), time=12, frame=fr, **k), held(w, item, (620, 620), -90, time=25, frame=fr, **k), held(w, item, (620, 620), -70, pose=(-60, 0, -18), close=1.05 if dag else 1.2, time=12, **k), first(w, item, (1100, 620))] for w in whens]
+        sheet(rows, ["held, front", "held, arm raised", "held, side", "close: the fist on the grip", "first person"], [w.upper() for w in whens], os.path.join(HERE, name + ("_in_hand_before_after.png" if len(whens) > 1 else "_in_hand_%s.png" % whens[0])), NOTE)

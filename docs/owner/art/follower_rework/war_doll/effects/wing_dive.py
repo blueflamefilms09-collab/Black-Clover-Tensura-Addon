@@ -3,7 +3,7 @@ import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from seraph import *
 DURATION, MOMENTS = 34, (8, 17, 27)
 VIEWS = ((-30, 12, 6.4, (0, 1.7, 0)), (-62, 12, 8.4, (0, 1.3, -1.8)), (-30, 12, 6.4, (0, 1.6, -.2))); BACK = (-150, 18, 7.5, (0, 1.5, -.6))
-def pose(t): k = ease((t - 9) / 4) * (1 - ease((t - 21) / 5)); return {"arm_r": [42 + 45 * k, 0, -40 + 40 * k], "arm_l": [10 - 45 * k, 14, 0], "leg_r": [-22 * k, 0, 0], "leg_l": [-34 * k, 0, 0]}
+def pose(t): k = ease((t - 9) / 4) * (1 - ease((t - 21) / 5)); return {"arm_r": [26 - 14 * k, 6, -24 * (1 - k)], "arm_l": [10 - 45 * k, 14, 0], "leg_r": [-22 * k, 0, 0], "leg_l": [-34 * k, 0, 0]}
 
 def effect(m, t):
     # she is the origin and the world runs past her: what stays behind on the 12 block way slides to -z
