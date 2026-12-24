@@ -54,6 +54,19 @@ class FloorCardLinesTest {
         assertTrue(t.indexOf("TITLE") < t.indexOf("THEME:") && t.indexOf("THEME:") < t.indexOf("FLOOR MECHANICS") && t.indexOf("FLOOR MECHANICS") < t.indexOf("DEPTH 12"), "order");
     }
 
+    @Test void threatMatchIsShownOnlyWhenItIsOnAndOnlyClaimsAMatchThatExists() {
+        assertFalse(text(FloorCardLines.compose(holy(), FloorCardLines.english(), "", false)).contains("MADE FOR"));
+        String fair = text(FloorCardLines.compose(matched(100, 100), FloorCardLines.english(), "", false));
+        assertTrue(fair.contains("MADE FOR ABOUT 12,000 EP.") && !fair.contains("MATCHED"), fair);
+        String strong = text(FloorCardLines.compose(matched(386, 161), FloorCardLines.english(), "", false));
+        assertTrue(strong.contains("MATCHED: the dungeon answers your power. Monsters last x3.86, hit you x1.61 and drop more."), strong);
+    }
+
+    private static FloorCard matched(int health, int damage) {
+        return new FloorCard(FloorInfoRules.Reason.ARRIVE.code(), 12, 11, true, 12, false, "necropolis", "Necropolis", "A city of the dead.", "neutral", 110, 12, 8, 1, 109, true, 0,
+                List.of(), List.of(), 12_000, health, damage);
+    }
+
     @Test void theAbyssalRoadGoesDown() {
         FloorCard c = new FloorCard(FloorInfoRules.Reason.ARRIVE.code(), -7, 0, false, 7, false, "necropolis", "Necropolis", "A city of the dead.", "abyssal_only", 110, 2, 1, 1, 102, true, 0,
                 List.of(), List.of());

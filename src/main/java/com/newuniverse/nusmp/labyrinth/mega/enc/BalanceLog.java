@@ -14,6 +14,7 @@ import com.newuniverse.nusmp.labyrinth.mega.system.FloorInfo;
 import io.github.manasmods.tensura.util.EnergyHelper;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
@@ -79,9 +80,9 @@ public final class BalanceLog {
 
     private static Agg agg(int floor) { return FLOORS.computeIfAbsent(floor, k -> new Agg()); }
 
-    private static double ep(LivingEntity e) { try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError x) { return 0; } }
+    static double ep(LivingEntity e) { try { return EnergyHelper.getMaxEP(e); } catch (RuntimeException | LinkageError x) { return 0; } }
 
-    private static double magicule(LivingEntity e) { try { return EnergyHelper.getMaxMagicule(e); } catch (RuntimeException | LinkageError x) { return 0; } }
+    static double magicule(LivingEntity e) { try { return EnergyHelper.getMaxMagicule(e); } catch (RuntimeException | LinkageError x) { return 0; } }
 
     private static void row(long time, String kind, int floor, String who, boolean boss, double ep, double mag, double seconds, double maxHealth, double dmg, int hits, int deaths, int kills) {
         PENDING.add(String.format(java.util.Locale.ROOT, "%d,%s,%d,%s,%b,%.0f,%.0f,%.1f,%.1f,%.1f,%d,%d,%d", time, kind, floor, who.replace(',', ' '), boss, ep, mag, seconds, maxHealth, dmg, hits, deaths, kills));
@@ -211,12 +212,27 @@ public final class BalanceLog {
                                         .executes(ctx -> expect(ctx.getSource(), DoubleArgumentType.getDouble(ctx, "ep"), DoubleArgumentType.getDouble(ctx, "ep"), IntegerArgumentType.getInteger(ctx, "floor")))
                                         .then(Commands.argument("magicule", DoubleArgumentType.doubleArg(0))
                                                 .executes(ctx -> expect(ctx.getSource(), DoubleArgumentType.getDouble(ctx, "ep"), DoubleArgumentType.getDouble(ctx, "magicule"), IntegerArgumentType.getInteger(ctx, "floor")))))))
+                .then(Commands.literal("threat").executes(ctx -> threat(ctx.getSource(), ctx.getSource().getPlayerOrException(), 0))
+                        .then(Commands.argument("player", EntityArgument.player()).executes(ctx -> threat(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), 0))
+                                .then(Commands.argument("floor", IntegerArgumentType.integer())
+                                        .executes(ctx -> threat(ctx.getSource(), EntityArgument.getPlayer(ctx, "player"), IntegerArgumentType.getInteger(ctx, "floor"))))))
                 .then(Commands.literal("summary").executes(ctx -> summary(ctx.getSource())))
                 .then(Commands.literal("reset").executes(ctx -> { FLOORS.clear(); return say(ctx.getSource(), "balance summary cleared (the CSV file is kept)"); }));
     }
 
     private static int say(CommandSourceStack s, String text) {
         s.sendSuccess(() -> Component.literal(text), false);
+        return 1;
+    }
+
+    /** Threat Match of a player on a floor (0 = the floor they stand on). */
+    private static int threat(CommandSourceStack src, ServerPlayer p, int floor) {
+        int f = floor != 0 ? floor : FloorInfo.floorOf(p);
+        if (f == 0) {
+            src.sendFailure(Component.literal("That player is not on a floor of the Mega-Dungeon. Give one: /multiverse mega balance threat <player> <floor>"));
+            return 0;
+        }
+        for (String line : ThreatMatchEvents.describe(p, f)) say(src, line);
         return 1;
     }
 
@@ -228,6 +244,10 @@ public final class BalanceLog {
         say(src, String.format(java.util.Locale.ROOT, " average monster: %.0f health, %.1f per hit -> %d hit(s) to kill (before Vital Strike, armour and its type)", f.mobHealth(), f.mobHit(), f.hitsToKill()));
         say(src, String.format(java.util.Locale.ROOT, " guardian: %,.0f effective health, %.0f base hit; shortest fight %.0f s plus phase changes", f.bossHealth(), f.bossHit(), f.bossShortestSeconds()));
         say(src, String.format(java.util.Locale.ROOT, " one monster hit is capped at %.0f%% of the player's max health", p.hitCapShare() * 100));
+        ThreatMatch.Params m = ThreatMatchEvents.params();
+        double r = ThreatMatch.ratio(ThreatMatch.power(ep, magicule, m), f.floor(), m);
+        if (ThreatMatchEvents.on(src.getLevel())) say(src, String.format(java.util.Locale.ROOT, " Threat Match (alone): monsters last x%.2f and hit x%.2f -> %d hit(s) to kill", ThreatMatch.health(r, m), ThreatMatch.damage(r, m),
+                (int) Math.ceil(f.mobHealth() * ThreatMatch.health(r, m) / Math.max(0.001, f.skillHit()))));
         Agg a = FLOORS.get(Math.abs(floor) == 0 ? 1 : floor);
         if (a != null) say(src, " measured here: " + line(floor, a));
         return 1;

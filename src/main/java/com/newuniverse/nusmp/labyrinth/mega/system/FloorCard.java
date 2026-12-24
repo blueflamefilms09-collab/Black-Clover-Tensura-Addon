@@ -29,10 +29,19 @@ import java.util.List;
  * @param hiddenRooms how many planned room, zone and boss mechanics have not shown themselves yet
  * @param floorMechs  the floor-wide mechanics
  * @param hereMechs   the room, zone and boss mechanics that are active where the player stands
+ * @param recommendedEp the EP the floor is made for, 0 when Threat Match is off (no line then)
+ * @param matchHealth100 how many times longer monsters last against this party, times 100 (100 = not matched)
+ * @param matchDamage100 how many times harder monsters hit this player, times 100 (100 = not matched)
  */
 public record FloorCard(int reason, int floor, int previous, boolean up, int depth, boolean boss, String themeId, String themeName, String themeDesc, String align,
                         int dangerHundredths, int healthPct, int damagePct, int mind, int xpTimes100, boolean mechanicsOn, int hiddenRooms,
-                        List<Mech> floorMechs, List<Mech> hereMechs) {
+                        List<Mech> floorMechs, List<Mech> hereMechs, int recommendedEp, int matchHealth100, int matchDamage100) {
+
+    /** A card without Threat Match (it was the whole card before 7.27.0). */
+    public FloorCard(int reason, int floor, int previous, boolean up, int depth, boolean boss, String themeId, String themeName, String themeDesc, String align,
+                     int dangerHundredths, int healthPct, int damagePct, int mind, int xpTimes100, boolean mechanicsOn, int hiddenRooms, List<Mech> floorMechs, List<Mech> hereMechs) {
+        this(reason, floor, previous, up, depth, boss, themeId, themeName, themeDesc, align, dangerHundredths, healthPct, damagePct, mind, xpTimes100, mechanicsOn, hiddenRooms, floorMechs, hereMechs, 0, 100, 100);
+    }
 
     /** The most mechanics a card carries in each list (the card is a window, not a manual; the rest is a "+N more" line). */
     public static final int MAX_MECHS = 6;
