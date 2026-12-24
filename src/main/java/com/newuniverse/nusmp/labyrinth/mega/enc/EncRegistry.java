@@ -20,6 +20,8 @@ public final class EncRegistry {
         EncSelfTests.register();
         DepthSelfTests.register();                                                    // 1.89.0: the depth rule (stronger and smarter mobs the further from the Hub)
         EncFixSelfTests.register();                                                   // 1.94.0: enc.trigger (the Director meets a party within a bounded time) and enc.spawn (the monsters stand where they should)
+        ThreatMatchEvents.registerSelfTest();                                         // 7.27.0: Threat Match (20,000 EP is never matched, the table, the better mind)
+        BalanceLog.registerSelfTest();                                                // 7.26.0: the balance expectation reproduces the rundown's table
     }
 
     public static void register(IEventBus gameBus) {
@@ -30,6 +32,7 @@ public final class EncRegistry {
         gameBus.addListener(EncounterDirector::onJoin);
         gameBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, DepthDrops::onDrops);                                       // 1.91.0: better drops the deeper (or higher) the floor
         gameBus.addListener(DepthDrops::onExperience);
+        gameBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, ThreatMatchEvents::onIncoming);               // 7.27.0: Threat Match; must stay right above the hit cap, which has the last word
         gameBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, DungeonHitCap::onIncoming);                   // 5.28.0: no single hit takes more than a share of a player's health
         gameBus.addListener(DepthMobs::onJoin);                                         // 1.89.0: the depth rule: strength and mind for every hostile mob born in the Mega-Dungeon
         gameBus.addListener(WandererDirector::onJoin);
@@ -42,6 +45,13 @@ public final class EncRegistry {
         gameBus.addListener(WandererDirector::onChangedDimension);
         gameBus.addListener(EncounterDirector::onServerStopped);
         gameBus.addListener(WandererDirector::onServerStopped);
+        gameBus.addListener(BalanceLog::onServerTick);                                  // 7.26.0: the balance log (measures, changes nothing)
+        gameBus.addListener(BalanceLog::onPlayerHurt);
+        gameBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, BalanceLog::onDeath);   // last: a death another system cancels (boss form change, revive) is not a kill
+        gameBus.addListener(BalanceLog::onLogout);
+        gameBus.addListener(ThreatMatchEvents::onLogout);
+        gameBus.addListener(ThreatMatchEvents::onServerStopped);
+        gameBus.addListener(BalanceLog::onServerStopping);
         gameBus.addListener((AddReloadListenerEvent e) -> e.addListener(new EncData.Reload()));
     }
 }

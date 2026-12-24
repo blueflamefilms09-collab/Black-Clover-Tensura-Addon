@@ -98,6 +98,7 @@ public final class DepthDrops {
 
         // 2. the mob's own loot table again, raw (no global loot modifiers), with extra luck
         int rolls = DepthDropRules.extraRolls(depth, p, rnd.nextDouble());
+        rolls += ThreatMatchEvents.extraRolls(killer, floor, rnd.nextDouble());                       // 7.27.0: a matched floor pays for its tougher monsters
         List<ItemStack> extra = rollExtra(level, mob, e.getSource(), killer, rolls, DepthDropRules.luckBonus(depth, p));
         for (ItemStack s : extra) e.getDrops().add(new ItemEntity(level, mob.getX(), mob.getY() + 0.3, mob.getZ(), s));
         return extra.size();

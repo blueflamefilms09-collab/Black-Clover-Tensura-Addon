@@ -19,7 +19,7 @@ public final class NUGameRules {
     private NUGameRules() {}
 
     public static GameRules.Key<GameRules.BooleanValue> ZAGRED_BOSS, KOTODAMA_BOSS_REWARD, GRIEF_BLOCKS, WORLD_TREE_TREES_STAY, GOD_TIER_AFFECTS_PLAYERS, ADMIN_SKILL_TEST,
-            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER;
+            FORBIDDEN_START, ANNOUNCE_THREE_LEAF, GRIMOIRE_ROLLS, SKILL_EVOLUTION, ANTI_MAGIC_EVENT_ONLY, GOD_OF_ORDER, DEVIL_SEVER_ON_KILL, DRAGON_BALL_RANK_WISH, DRAGON_BALLS, SKILL_ANNOUNCE, NEW_ORDER, THREAT_MATCH;
     public static GameRules.Key<GameRules.IntegerValue> DENSITY_OVERRIDE, PVP_HIT_CAP_PERCENT, SPELL_DAMAGE_PERCENT, SPELL_COOLDOWN_PERCENT, GOKU_SKILL_DROP_PERCENT;
     static final int PVP_CAP_DEFAULT = 40, DAMAGE_DEFAULT = 100, COOLDOWN_DEFAULT = 60;
 
@@ -48,6 +48,7 @@ public final class NUGameRules {
         SPELL_DAMAGE_PERCENT = GameRules.register("nusmpSpellDamagePercent", c, GameRules.IntegerValue.create(DAMAGE_DEFAULT));
         SPELL_COOLDOWN_PERCENT = GameRules.register("nusmpSpellCooldownPercent", c, GameRules.IntegerValue.create(COOLDOWN_DEFAULT));
         NEW_ORDER = GameRules.register("nusmpNewOrder", c, GameRules.BooleanValue.create(true));   // New Order / Themis: false = the skills do nothing (the server setting newOrder must be on too)
+        THREAT_MATCH = GameRules.register("nusmpThreatMatch", c, GameRules.BooleanValue.create(true));   // 7.27.0: false = dungeon monsters are the same for every player (the server setting threatMatch.enabled must be on too)
     }
 
     /** The server's mana density override (0 = none, else 1-6). */
@@ -81,6 +82,7 @@ public final class NUGameRules {
     public static boolean skillEvolution(Level l) { return NUConfig.EVOLUTION_ENABLED.get() && rule(l, SKILL_EVOLUTION, true); }
     public static boolean dragonBalls(Level l) { return rule(l, DRAGON_BALLS, true); }
     public static boolean newOrder(Level l) { return rule(l, NEW_ORDER, true); }
+    public static boolean threatMatch(Level l) { return rule(l, THREAT_MATCH, true); }
     public static boolean dragonBallRankWish(Level l) { return rule(l, DRAGON_BALL_RANK_WISH, true); }
     public static boolean antiMagicEventOnly(Level l) { return NUConfig.ANTI_MAGIC_EVENT_ONLY.get() && rule(l, ANTI_MAGIC_EVENT_ONLY, true); }
 

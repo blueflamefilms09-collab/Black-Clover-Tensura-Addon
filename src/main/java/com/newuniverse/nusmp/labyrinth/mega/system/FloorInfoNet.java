@@ -54,6 +54,9 @@ public final class FloorInfoNet {
             b.writeVarInt(c.hiddenRooms());
             writeMechs(b, c.floorMechs());
             writeMechs(b, c.hereMechs());
+            b.writeVarInt(c.recommendedEp());
+            b.writeVarInt(c.matchHealth100());
+            b.writeVarInt(c.matchDamage100());
         }
 
         static Card read(FriendlyByteBuf b) {
@@ -76,7 +79,7 @@ public final class FloorInfoNet {
             int hidden = b.readVarInt();
             List<FloorCard.Mech> floorMechs = readMechs(b);
             List<FloorCard.Mech> hereMechs = readMechs(b);
-            return new Card(new FloorCard(reason, floor, previous, up, depth, boss, themeId, themeName, themeDesc, align, danger, health, damage, mind, xp, on, hidden, floorMechs, hereMechs));
+            return new Card(new FloorCard(reason, floor, previous, up, depth, boss, themeId, themeName, themeDesc, align, danger, health, damage, mind, xp, on, hidden, floorMechs, hereMechs, b.readVarInt(), b.readVarInt(), b.readVarInt()));
         }
 
         private static void writeMechs(FriendlyByteBuf b, List<FloorCard.Mech> list) {

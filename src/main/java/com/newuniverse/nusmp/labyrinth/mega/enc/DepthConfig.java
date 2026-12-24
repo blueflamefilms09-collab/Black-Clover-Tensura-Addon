@@ -12,6 +12,11 @@ public final class DepthConfig {
     public static final ModConfigSpec.BooleanValue ENABLED, STRENGTH, SMARTS, DROPS, HIT_CAP;
     public static final ModConfigSpec.DoubleValue EASE, HIT_CAP_SHARE, BOSS_HIT_CAP_SHARE, STRENGTH_SCALE, SHARE_ALREADY_SCALED, DROP_ROLLS_MAX, DROP_COUNT_MAX, DROP_LUCK_MAX, XP_MAX, DROP_SCALE;
     public static final ModConfigSpec.ConfigValue<String> MIND_FLOORS;
+    public static final ModConfigSpec.BooleanValue BALANCE_LOG;          // 7.26.0: the balance log (BalanceLog)
+    public static final ModConfigSpec.IntValue BALANCE_LOG_MAX_MB;
+
+    public static final ModConfigSpec.BooleanValue THREAT_MATCH;         // 7.27.0: Threat Match (ThreatMatchEvents)
+    public static final ModConfigSpec.DoubleValue MATCH_SHARE, MATCH_HEALTH_CAP, MATCH_DAMAGE_SHARE, MATCH_DAMAGE_CAP, MATCH_DROP_SHARE, MATCH_GUARD_EP, MATCH_EP_PER_FLOOR;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -48,6 +53,29 @@ public final class DepthConfig {
                 .defineInRange("xpMax", DepthDropRules.DEFAULTS.xpMax(), 0.0, 20.0);
         DROP_SCALE = b.comment("Multiplies all four of the drop ceilings above. 0 = the deep floors drop what the shallow ones do.")
                 .defineInRange("dropScale", DepthDropRules.DEFAULTS.scale(), 0.0, 10.0);
+        BALANCE_LOG = b.comment("The balance log: records kills, damage taken, deaths and time per floor into <world>/nusmp/balance_log.csv. It changes no game number. false = nothing is recorded.")
+                .define("balanceLog", true);
+        BALANCE_LOG_MAX_MB = b.comment("The balance log stops writing when its file is bigger than this many megabytes.")
+                .defineInRange("balanceLogMaxMb", 20, 1, 1000);
+        b.pop();
+        ThreatMatch.Params m = ThreatMatch.Params.DEFAULTS;
+        b.push("threatMatch");
+        THREAT_MATCH = b.comment("Threat Match: dungeon monsters (not bosses) last longer against a party that is stronger than the floor, hit a player who is stronger than the floor harder, and drop more. It only goes up. false = every player meets the same monsters, as before 7.27.0. Also a game rule: nusmpThreatMatch.")
+                .define("enabled", true);
+        MATCH_GUARD_EP = b.comment("A player with this much EP or less is never matched, on any floor.")
+                .defineInRange("guardEp", m.guardEp(), 1000.0, 1.0e9);
+        MATCH_EP_PER_FLOOR = b.comment("The EP a floor is made for is this times its number (floor 10 = 10,000 EP).")
+                .defineInRange("epPerFloor", m.epPerFloor(), 1.0, 1.0e7);
+        MATCH_SHARE = b.comment("How much of the difference in power becomes monster toughness (1.0 = all of it, 0 = none).")
+                .defineInRange("share", m.share(), 0.0, 2.0);
+        MATCH_HEALTH_CAP = b.comment("The most times longer a matched monster can last.")
+                .defineInRange("healthCap", m.healthCap(), 1.0, 100.0);
+        MATCH_DAMAGE_SHARE = b.comment("How much of the difference in power becomes monster damage. The single-hit ceiling (hitCapShare) still has the last word.")
+                .defineInRange("damageShare", m.damageShare(), 0.0, 2.0);
+        MATCH_DAMAGE_CAP = b.comment("The most times harder a matched monster can hit.")
+                .defineInRange("damageCap", m.damageCap(), 1.0, 20.0);
+        MATCH_DROP_SHARE = b.comment("Extra rolls of the monster's loot table for each +100% toughness.")
+                .defineInRange("dropShare", m.dropShare(), 0.0, 5.0);
         b.pop();
         SPEC = b.build();
     }

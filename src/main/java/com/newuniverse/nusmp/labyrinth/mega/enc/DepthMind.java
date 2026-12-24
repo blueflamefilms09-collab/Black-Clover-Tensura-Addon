@@ -31,8 +31,8 @@ import java.util.Random;
  */
 final class DepthMind extends Goal {
     private final Mob mob;
-    private final int mind;
-    private final int every;
+    private int mind;
+    private int every;
     private int phase;
     private final Random rnd = new Random();
 
@@ -58,6 +58,15 @@ final class DepthMind extends Goal {
         this.every = DepthRules.thinkEvery(mind);
         this.phase = new Random(mob.getUUID().getLeastSignificantBits()).nextInt(every);       // mobs of one pack do not all think on the same tick
     }
+
+    /** 7.27.0: Threat Match gives a monster a better mind when a much stronger party hits it; a mind never gets worse. */
+    void raise(int to) {
+        if (to <= mind) return;
+        mind = to;
+        every = DepthRules.thinkEvery(to);
+    }
+
+    int level() { return mind; }
 
     @Override public boolean canUse() { return mob.isAlive() && !mob.level().isClientSide; }
 

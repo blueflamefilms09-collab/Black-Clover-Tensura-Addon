@@ -82,6 +82,11 @@ public final class FloorCardLines {
             out.add(new Line(Kind.DEPTH, tr.get(FloorInfoText.DEPTH, "DEPTH %1$s: monsters +%2$s%% health and +%3$s%% damage, mind level %4$s, kills give x%5$s experience.",
                     c.depth(), c.healthPct(), c.damagePct(), c.mind(), FloorInfoRules.times(c.xpTimes100()))));
         }
+        if (c.recommendedEp() > 0) {
+            out.add(new Line(Kind.DEPTH, tr.get(FloorInfoText.RECOMMENDED, "MADE FOR ABOUT %1$s EP.", String.format(Locale.ROOT, "%,d", c.recommendedEp()))));
+            if (c.matchHealth100() > 100 || c.matchDamage100() > 100) out.add(new Line(Kind.DEPTH, tr.get(FloorInfoText.MATCHED,
+                    "MATCHED: the dungeon answers your power. Monsters last x%1$s, hit you x%2$s and drop more.", FloorInfoRules.times(c.matchHealth100()), FloorInfoRules.times(c.matchDamage100()))));
+        }
         if (withFoot) {
             if (keyName != null && !keyName.isEmpty()) out.add(new Line(Kind.FOOT, tr.get(FloorInfoText.HINT, "Press %1$s, or type /dungeon floor, to read this again.", keyName)));
             out.add(new Line(Kind.FOOT, tr.get(FloorInfoText.FOOT_STUCK, "Stuck? Type /dungeon unstuck.")));

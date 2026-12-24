@@ -46,5 +46,6 @@ One skill at a time. Ask for: what the power does in the series with a source li
 2. **One For All**: Unique, one part per quirk, opened by mastery (Gear Shift, Danger Sense, Black Whip, Smoke Screen, Float, Fa Jin).
    The research prompt is `docs/owner/prompts/one_for_all_prompt.md`. Older material: `docs/deku_luffy/` (lore file and a boss design, not built).
 3. Half-Cold Half-Hot, Overhaul, Decay, Erasure.
+   The research prompt for Half-Cold Half-Hot is `docs/owner/prompts/half_cold_half_hot_prompt.md`.
 
 The owner asked to be reminded of 2 and 3 once the current Ultimate skills are fine-tuned, so the owner decides when they start.

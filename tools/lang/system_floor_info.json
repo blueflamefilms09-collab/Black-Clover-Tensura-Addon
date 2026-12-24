@@ -38,6 +38,8 @@
   "message.anime_multiverse.mega.system.floor.mech.scope.boss": "boss arena",
   "message.anime_multiverse.mega.system.floor.depth": "DEPTH %1$s: monsters +%2$s%% health and +%3$s%% damage, mind level %4$s, kills give x%5$s experience.",
   "message.anime_multiverse.mega.system.floor.depth.flat": "DEPTH %1$s: the first floor, monsters have their base strength.",
+  "message.anime_multiverse.mega.system.floor.depth.recommended": "MADE FOR ABOUT %1$s EP.",
+  "message.anime_multiverse.mega.system.floor.depth.matched": "MATCHED: the dungeon answers your power. Monsters last x%1$s, hit you x%2$s and drop more.",
   "message.anime_multiverse.mega.system.floor.toast.mech_new": "MECHANIC: %1$s",
   "message.anime_multiverse.mega.system.floor.toast.mech_done": "MECHANIC OVERCOME: %1$s",
   "message.anime_multiverse.mega.system.floor.toast.mech_end": "MECHANIC ENDED: %1$s",

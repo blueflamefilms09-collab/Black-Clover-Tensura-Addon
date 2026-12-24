@@ -164,3 +164,17 @@ Each one has its own server setting (on or off). The server decides; state is pe
 9. Bond buffs: yes ("?"): keep Twin Cast, Shared Skills, Sword Armour; Black Thunder Blade and Faster Bond Growth waiting for a clearer yes. Numbers come after a first try.
 - Answer 4 (owner, 2026-12-24): a MIX of A and B: small lightning traits on steps 1-2 (Storm Hide, Static Claws, as in section 3) AND the one Unique skill (Black Thunder Awakening) at step 3. This is what section 3 and 4 already describe. Answer 8 still pending (recommendation (a)).
 - Owner (2026-12-24): "do what you think is best for the rest" -> answer 8 = (a) (whoever holds the sword right now, buffs end when it changes hands); answer 7 = grimoire allowed with a server setting to forbid. ALL 9 QUESTIONS NOW ANSWERED. Next: a lane to build it (needs the owner's yes to open, rule 22); TR Nightmares ears/tail research comes first inside that lane.
+
+## Owner's newer answers (2026-12-24, typed later the same day). THESE WIN over everything above
+- 2: three real Tensura races (same as before).
+- 3: novel-only steps are fine, and filler steps or abilities of our own are fine too, as long as they make sense for the race. Mark them as our own in the docs.
+- 4 (CHANGED): the black lightning is an **intrinsic skill of the race itself**, not a separate Unique skill. The race gives it and it leaves with the race. MAIN's reading: weak at step 1, stronger at step 2, the full Black Thunder Awakening at step 3. Still close range only.
+- 5 (CHANGED): **one set colour that players cannot change.** No colour-pick screen. Ear size, tail length and the gold eyes are not decided: show them in the preview picture.
+- 6 (CHANGED): advancements go under a **Reincarnated as a Sword** tab (one tab for the series, not one per feature), not the Skills tab.
+- 7: left to us: grimoires allowed, with a server setting to forbid them.
+- 1, 8 (a) and 9 stay as answered above.
+
+### Last answers (owner, typed 2026-12-24). Nothing is open any more
+- 1 and 5: names, ear size, tail and gold eyes exactly as this file says: ears and tail grow at step 2 (thicker, striped tail), gold eyes and the tail held high at step 3.
+- 8: the sword is a one-of-one weapon, so a Black Cat player gets the whole bond the minute they get the sword. It lasts while they are its wielder.
+- 9 (CHANGED): **all five** bond buffs: Twin Cast, Shared Skills, Sword Armour, Black Thunder Blade and Faster Bond Growth. The owner also said to buff them if needed, so choose strong numbers, put each one in the server config, and list them in the hand-over.

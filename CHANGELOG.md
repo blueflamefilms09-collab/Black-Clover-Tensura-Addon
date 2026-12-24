@@ -1,5 +1,28 @@
 # Changelog
 
+## 7.27.0: Threat Match (the dungeon answers strong players)
+
+- **NEW:** Threat Match, step 2 of the dungeon difficulty plan. A party stronger than the floor meets monsters that last longer; a player stronger than the floor is hit harder; those monsters drop more and think better (up to 2 mind levels higher). It only goes up: **a player with 20,000 EP or less is never matched, on any floor.** The numbers are the approved table: 100k EP on floor 10 = monsters last x1.91 and hit x1.20; 1M = x3.86 and x1.61; 10M = x6.55 and x2.00 (caps x8 and x2). Extra loot: half a roll per +100 % toughness.
+- **NEW:** the floor report says what EP the floor is made for, and, when you are matched, by how much.
+- **How it works:** a floor is made for 1,000 EP x its number. A party counts as half its strongest member and half its average (members within 48 blocks). Each player is hit by their own power only, so a weak friend of a strong player is not punished. Bosses, wandering bosses and followers are never matched. The single-hit limit (30 % of your health) still has the last word.
+- **NEW settings:** section `[threatMatch]` in `nusmp-labyrinth-mega-depth-server.toml` (`enabled`, `share`, `healthCap`, `damageShare`, `damageCap`, `dropShare`, `guardEp`, `epPerFloor`). `enabled = false` = the dungeon as it was.
+- **NEW admin:** game rule `nusmpThreatMatch`; `/multiverse mega balance threat [player] [floor]` prints every number behind a match; `balance expect` shows the match too.
+- **REPLACED:** nothing. **KEPT:** the depth rules, drops, hit limit and minds as they are for everyone at or below the floor's level.
+- **COST:** no tick work, no entities, no extra packets (three small numbers more on the floor report). Per hit in the dungeon a few logarithms; a party's power is worked out at most once a second per attacking player, at most 8 members.
+- **TESTS:** `ThreatMatchTest` (the 20k promise on 1,000 floors, every cell of the table), `FloorCardLinesTest`, self-test `enc.threat_match`. Doc `docs/labyrinth/threat_match.md`.
+- **NOT DONE / caveats:** not played. The monster's health bar is not longer: your hits take off less instead (same result, and a weaker player hitting the same monster is not slowed). Weapons and armour are not counted in a player's power. A hit that already does more than the matched toughness still kills in one blow.
+
+## 7.26.0: Dungeon balance log (imported from the owner's pack; measures only, changes nothing)
+
+- **NEW:** the dungeon balance log. It records kills (how long monsters and bosses lived), damage players take, deaths, time on each floor and the players' EP and magicule into `<world>/nusmp/balance_log.csv`. Server file `nusmp-labyrinth-mega-depth-server.toml`, `[depth] balanceLog = true` (false = off), `balanceLogMaxMb = 20`.
+- **NEW admin commands** (permission 2): `/multiverse mega balance expect <ep> <floor> [magicule]` prints the calculated fight with the server's current settings; `summary` shows what was measured per floor; `reset` clears the summary (the file is kept).
+- **NEW doc:** `docs/owner/handoff/dungeon_difficulty_research.md`, the plan for a harder dungeon. Only its first step (this log) is built.
+- **Changed while importing:** deaths are counted last, so a boss that cancels its death to change form, or a player who is revived, is not counted as a kill.
+- **REPLACED:** nothing. **KEPT:** everything; no game number changed.
+- **COST:** one floor read per player in the dungeon per second, one map update per hit on a player and per kill, one small file append every 30 s; no packets, no entities, no drawing. The file stops growing at 20 MB.
+- **TESTS:** `BalanceExpectTest`, self-test `enc.balance_expect`. Doc `docs/labyrinth/balance_log.md`.
+- **NOT DONE / caveats:** not played on a server. A monster's time alive restarts if its chunk unloads. Kills by followers, summons and avatars are not recorded.
+
 ## 7.25.0: Gravity lets foes jump, Sanctuary gives buffs
 
 - **REPLACED:** Gravity (Themis): foes are slow and can jump, but cannot fly. Wings close, flight ends at once, flying creatures are pulled down (`gravityJump` off = no jumping and double weight, as before).
