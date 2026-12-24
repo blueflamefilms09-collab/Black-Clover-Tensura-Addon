@@ -123,7 +123,10 @@ public final class ShishouService {
             s = s.transmuteCopy(ShishouItems.itemFor(form));
             s.set(ShishouComponents.FORM.get(), form.ordinal());
         }
-        if (p.getMainHandItem().isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, s);
+        int slot = p.getPersistentData().getInt("nusmp_shishou_slot") - 1;
+        p.getPersistentData().remove("nusmp_shishou_slot");
+        if (slot >= 0 && slot < p.getInventory().getContainerSize() && p.getInventory().getItem(slot).isEmpty()) p.getInventory().setItem(slot, s);
+        else if (p.getMainHandItem().isEmpty()) p.setItemInHand(InteractionHand.MAIN_HAND, s);
         else if (!p.getInventory().add(s)) p.drop(s, false);
     }
 
@@ -355,8 +358,18 @@ public final class ShishouService {
         ShishouData d = ShishouData.get();
         if (!d.cap().isOwner(p.getUUID())) return;
         if (d.cap().form() == ShishouCap.Form.MINION) recall(p);
-        else if (d.cap().form() == ShishouCap.Form.HELD && !heldStack(p).isEmpty()) throwOut(p);
+        else if (d.cap().form() == ShishouCap.Form.HELD && !heldStack(p).isEmpty()) { if (ShishouConfig.loyaltyThrow()) throwLoyal(p); else throwOut(p); }
         else p.displayClientMessage(Component.translatableWithFallback("shishou.msg.hold_throw", "Hold me to throw me.").withStyle(ChatFormatting.GRAY), true);
+    }
+
+    /** Owner: a throw that needs no mind of his own. Out along the look, through what stands there, and back to the slot he left. */
+    static boolean throwLoyal(ServerPlayer p) {
+        float damage = (float) p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE);          // read while he is still in the hand
+        int slot = p.getOffhandItem() == heldStack(p) ? net.minecraft.world.entity.player.Inventory.SLOT_OFFHAND : p.getInventory().selected;
+        if (!throwOut(p) || !(p.serverLevel().getEntity(ShishouData.get().cap().entity()) instanceof ShishouEntity e)) return false;
+        p.getPersistentData().putInt("nusmp_shishou_slot", slot + 1);
+        e.beginLoyal(p.getLookAngle(), damage);
+        return true;
     }
 
     /** The Counsel mode: one action-bar line of what he is (level, experience share, mana).  */

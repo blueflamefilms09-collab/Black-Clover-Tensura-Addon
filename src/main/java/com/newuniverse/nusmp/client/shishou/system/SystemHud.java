@@ -24,7 +24,7 @@ public final class SystemHud {
     private SystemHud() {}
 
     private static final ResourceLocation FRAME = tex("bar_frame_s");                       // the bar art scaled down with a real filter (tools/shishou/gen_hud_bar.py)
-    private static final int W = 128, H = 30, STALE = 400;
+    private static final int W = 128, H = 34, STALE = 400;
     private static SystemNet.Hud hud;
     private static long at;
 
@@ -84,7 +84,8 @@ public final class SystemHud {
         ShishouNet.Sync s = com.newuniverse.nusmp.client.shishou.ShishouClientState.state();
         List<String> more = new ArrayList<>();
         if (s != null) com.newuniverse.nusmp.client.shishou.ShishouHud.rows(mc.font, s, more);
-        int total = H + (s == null ? 0 : 58 + more.size() * 10);                                  // the sword block starts a clear gap under the Authority line
+        boolean mastery = h.masteryPct() < 100;
+        int total = H + (mastery ? 11 : 0) + (s == null ? 0 : 68 + more.size() * 10);                                  // the sword block starts a clear gap under the Authority line
         int[] spot = com.newuniverse.nusmp.client.hud.HudDock.take(com.newuniverse.nusmp.client.hud.HudDock.Side.RIGHT, g.guiWidth(), g.guiHeight(), W, total, new int[]{g.guiWidth() - W - 6, g.guiHeight() - total - 40});
         int x = spot[0], y = spot[1];
         if (GuiMove.hidden(com.newuniverse.nusmp.client.shishou.ShishouHud.MOVE_ID)) return;
@@ -98,21 +99,25 @@ public final class SystemHud {
         int by = y + 11;
         bar(g, x, by, h.authority() / (float) AuthorityRules.MAX, 0xFFFFF3C4, 0xFFE0A030);
         String t = h.releaseSecs() > 0 ? "Release " + h.releaseSecs() + " s" : h.authoritySecs() > 0 ? "Transfer " + h.authoritySecs() + " s" : h.authLocked() ? "Authority locked" : "Authority " + h.authority();
-        g.drawString(font, t, x + 2, by + 14, h.authLocked() ? 0xFF9FB8D8 : 0xFF7FE8FF, false);
-        if (h.masteryPct() < 100) {
-            String m = h.masteryPct() + "%";
-            g.drawString(font, m, x + W - 2 - font.width(m), by + 14, 0xFFEFE589, false);
+        g.drawString(font, t, x + 2, by + 14, h.authLocked() ? 0xFF9FB8D8 : 0xFFFFD37A, true);
+        int top = y + H + 6;
+        if (mastery) {                                                                                    // it stood here as a bare "80%" (owner: nobody could tell what it was)
+            g.drawString(font, "System mastery " + h.masteryPct() + "%", x + 2, by + 25, 0xFFEFE589, true);
+            top += 11;
         }
         if (s != null) {
-            g.fill(x + 2, y + 36, x + W - 2, y + 37, 0x66B89A4A);                                             // a gold rule between her block and the sword's
-            int sy = y + 40;
+            g.fill(x + 2, top, x + W - 2, top + 1, 0x66B89A4A);                                             // a gold rule between her block and the sword's
+            int sy = top + 4;
             boolean low = (s.flags() & ShishouNet.Sync.F_LOW) != 0;
-            g.drawString(font, "Shishou Lv " + s.level(), x + 2, sy, 0xFFD9B8FF, true);                        // each thing its own colour (owner): her gold, XP violet, mana blue
+            g.drawString(font, "Shishou", x + 2, sy, 0xFFE8F4FF, true);                                       // built like her block: name and level, then each bar with its own number under it, in its colour
+            String lv = "Level " + s.level();
+            g.drawString(font, lv, x + W - 2 - font.width(lv), sy, 0xFFEFE589, true);
+            g.drawString(font, "XP " + s.expShare() + "%", x + 2, sy + 23, 0xFFD3A6FF, true);
             String mana = "Mana " + s.mana() + " / " + s.maxMana();
             bar(g, x, sy + 10, s.expShare() / 100f, 0xFFD3A6FF, 0xFF7A3FE0);
-            bar(g, x, sy + 23, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 0xFFFF8A8A : 0xFF7FD8FF, low ? 0xFFB02A2A : 0xFF1F5FD8);
-            g.drawString(font, mana, x + 2, sy + 37, low ? 0xFFFF7A7A : 0xFF6FC0FF, true);                       // under its bar with its name (owner), like the Authority line
-            int ry = sy + 48;
+            bar(g, x, sy + 34, s.maxMana() <= 0 ? 0f : s.mana() / (float) s.maxMana(), low ? 0xFFFF8A8A : 0xFF7FD8FF, low ? 0xFFB02A2A : 0xFF1F5FD8);
+            g.drawString(font, mana, x + 2, sy + 47, low ? 0xFFFF7A7A : 0xFF6FC0FF, true);                       // under its bar with its name (owner), like the Authority line
+            int ry = sy + 58;
             for (String line : more) { fitted(g, font, line, x + 2, ry); ry += 10; }
         }
         GuiMove.end(g, moved);
