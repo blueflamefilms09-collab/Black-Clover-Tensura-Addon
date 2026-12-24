@@ -84,6 +84,11 @@ public final class ShishouTargets {
         return near(level, Mob.class, center, radius, cap, m -> hostileFor(wielder, m));
     }
 
+    /** What the flying sword passes through in one tick: a box one step long (at most three blocks), one sword in the world, only while he is in the air. */
+    static List<LivingEntity> inPath(ServerLevel level, ShishouEntity sword, Player wielder, Vec3 from, Vec3 to) {
+        return level.getEntitiesOfClass(LivingEntity.class, new AABB(from, to).inflate(0.8), x -> x != sword && x.isAlive() && !protectedKind(wielder, x));
+    }
+
     /** The creature nearest to the wielder's look line within 32 blocks that the sword may hunt, or null. */
     public static net.minecraft.world.entity.Mob aimedPrey(net.minecraft.server.level.ServerPlayer p, ShishouEntity sword, Vec3 look) {
         net.minecraft.world.phys.AABB box = p.getBoundingBox().expandTowards(look.scale(32.0)).inflate(3.0);

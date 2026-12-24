@@ -410,7 +410,7 @@ public class ShishouEntity extends PathfinderMob {
 
     // ---------------------------------------------------------------- the loyalty throw
     private static final int LOYAL_OUT_TICKS = 15, LOYAL_HITS = 8;
-    private static final double LOYAL_SPEED = 1.6;
+    private static final double LOYAL_SPEED = 1.6, LOYAL_MAX_STEP = 3.0;                       // the step is also the length of the box he searches
     private boolean loyal, loyalBack;
     private int loyalTicks;
     private float loyalDamage;
@@ -445,7 +445,7 @@ public class ShishouEntity extends PathfinderMob {
             Vec3 home = o.position().add(0.0, 1.0, 0.0), way = home.subtract(from);
             double d = way.length();
             if (d < 1.6 || loyalTicks > 200) { ShishouService.recall(o); return; }
-            to = from.add(way.scale(Math.min(d, LOYAL_SPEED + 0.05 * loyalTicks) / d));
+            to = from.add(way.scale(Math.min(d, Math.min(LOYAL_MAX_STEP, LOYAL_SPEED + 0.05 * loyalTicks)) / d));
             loyalBlows(sl, o, from, to);
         }
         Vec3 move = to.subtract(from);
@@ -459,7 +459,7 @@ public class ShishouEntity extends PathfinderMob {
     }
 
     private void loyalBlows(ServerLevel sl, ServerPlayer o, Vec3 from, Vec3 to) {
-        for (LivingEntity t : sl.getEntitiesOfClass(LivingEntity.class, new net.minecraft.world.phys.AABB(from, to).inflate(0.8), x -> x != this && x.isAlive() && !ShishouTargets.protectedKind(o, x))) {
+        for (LivingEntity t : ShishouTargets.inPath(sl, this, o, from, to)) {
             if (loyalStruck.size() >= LOYAL_HITS) return;
             if (loyalStruck.add(t.getId())) com.newuniverse.nusmp.shishou.system.ShishouFormArts.thrownHit(o, sl, t, loyalDamage);
         }
