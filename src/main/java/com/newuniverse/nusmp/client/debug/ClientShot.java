@@ -439,8 +439,8 @@ public final class ClientShot {
             case 156 -> { shot(mc, "system_avatars_49_armour_player"); worn(mc, p, -1); mc.options.setCameraType(net.minecraft.client.CameraType.FIRST_PERSON); armour(mc, p, 0); style(mc, p, 150, new int[]{0, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{12, 11, 3, 0, 1}, "HUMAN", "DAEMON", "HUMAN"); stage = 131; wait = 20; }
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
-            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 180, new int[]{9, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); stage = 159; wait = 20; }
-            case 159 -> { shot(mc, "system_avatars_52_harpy_folded"); stage = 165; wait = 32; }      // it stretches its wings for 29 ticks now and then: one of the two pictures shows them folded
+            case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 180, new int[]{9, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); stage = 159; wait = 70; }
+            case 159 -> { shot(mc, "system_avatars_52_harpy_folded"); stage = 165; wait = 70; }      // the beat before keeps them open 30 ticks, and it stretches 29 of every 180: one of the two pictures shows them folded
             case 165 -> { shot(mc, "system_avatars_58_harpy_folded"); push(mc, p, .7, .1, 0); wingBeat(mc, p); stage = 160; wait = 6; }
             case 160 -> { shot(mc, "system_avatars_53_hair_moving"); push(mc, p, 0, .45, 0); stage = 161; wait = 4; }
             case 161 -> { shot(mc, "system_avatars_54_in_the_air"); stage = 162; wait = 5; }
