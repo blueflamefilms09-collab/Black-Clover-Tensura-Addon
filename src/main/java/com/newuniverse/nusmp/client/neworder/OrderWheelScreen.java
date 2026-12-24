@@ -5,14 +5,12 @@ import com.newuniverse.nusmp.skill.NewOrderSkill;
 import com.newuniverse.nusmp.skill.neworder.OrderNet;
 import com.newuniverse.nusmp.skill.neworder.OrderRules;
 import com.newuniverse.nusmp.skill.neworder.OrderRules.Rule;
-import com.newuniverse.nusmp.skill.neworder.OrderText;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.neoforged.neoforge.network.PacketDistributor;
 
@@ -22,9 +20,9 @@ final class OrderWheelScreen extends Screen {
     private static final ResourceLocation PILLAR = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/neworder/pillar.png");
     static final int DIAL_SIZE = 192, DIAL_FRAMES = 12;
 
-    private final ManasSkillInstance skill = OrderClient.skill();
-    private final boolean themis = skill != null && skill.getSkill() instanceof NewOrderSkill n && n.isThemis();
-    private final double mastery = skill == null ? 0 : Mth.clamp(skill.getMastery() / (double) Math.max(1, skill.getMaxMastery()), 0, 1);
+    final ManasSkillInstance skill = OrderClient.skill();
+    final boolean themis = skill != null && skill.getSkill() instanceof NewOrderSkill n && n.isThemis();
+    final double mastery = skill == null ? 0 : Mth.clamp(skill.getMastery() / (double) Math.max(1, skill.getMaxMastery()), 0, 1);
     private final int count = themis ? Rule.values().length : OrderRules.NEW_ORDER_MODES;
     private int chosen;
     private float time;
@@ -97,51 +95,10 @@ final class OrderWheelScreen extends Screen {
         }
         text(font, g, Component.translatableWithFallback("anime_multiverse.neworder.help", "Point at a rule to read it    Click: put it on your skill key, then HOLD that key 1 second    Right click: drop it"), cx, height - 14, width * 0.96f, 0xFFDDE2F2);
         int over = under(mouseX, mouseY);
-        if (over >= 0) card(g, OrderRules.rule(over), seatX(over), seatY(over));
+        if (over >= 0) OrderCard.rule(font, g, OrderRules.rule(over), seatX(over), seatY(over), seat(), width, height, time, this);
     }
 
-    /** What the rule gives, shape by shape with your own numbers (gold = the shape a tap has chosen), and how to use it. Beside the seat, towards the middle. */
-    private void card(GuiGraphics g, Rule r, float seatX, float seatY) {
-        boolean open = OrderRules.open(r, themis, mastery);
-        int wide = Math.min(190, width / 2 - 20), now = NewOrderSkill.shape(skill, r), shapes = OrderRules.shapes(r).length;
-        java.util.List<FormattedCharSequence> lines = new java.util.ArrayList<>();
-        java.util.List<Integer> colours = new java.util.ArrayList<>();
-        java.util.function.BiConsumer<Component, Integer> add = (t, c) -> { for (FormattedCharSequence l : font.split(t, wide - 16)) { lines.add(l); colours.add(c); } };
-        add.accept(name(r).copy().withStyle(net.minecraft.ChatFormatting.BOLD), OrderClient.colour(r));
-        for (int k = 0; k < Math.max(1, shapes); k++) {
-            Component gives = OrderText.gives(r, k, themis, mastery);
-            add.accept(shapes == 0 ? gives : NewOrderSkill.shapeName(r, k).copy().append(": ").append(gives), shapes == 0 ? 0xFFFFFFFF : !OrderRules.shapeOpen(r, k, mastery) ? 0xFF7A8098 : k == now ? 0xFFFFD873 : 0xFFDDE2F2);
-        }
-        if (OrderRules.passive(r)) add.accept(Component.translatableWithFallback("anime_multiverse.neworder.always", "Always active. No seal, no price."), 0xFF7FE8E4);
-        else add.accept(open ? price(r).copy().append(", ").append(rest(r)) : Component.translatableWithFallback("anime_multiverse.neworder.opens", "opens at %s%% mastery", r.opens), 0xFF9AA0B4);
-        if (open) add.accept(Component.translatableWithFallback("anime_multiverse.neworder.how", "HOLD your skill key 1 full second to set it."), 0xFF7FE8E4);
-        if (open && shapes > 0) add.accept(Component.translatableWithFallback("anime_multiverse.neworder.how_shape", "Tap the key to change its shape."), 0xFF7FE8E4);
-        if (open) add.accept(Component.translatableWithFallback("anime_multiverse.neworder.how_drop", "Sneak and press the key to drop it."), 0xFF7FE8E4);
-
-        int tall = lines.size() * 10 + 12, x = (int) (seatX < width / 2f ? seatX + seat() * 0.8f : seatX - seat() * 0.8f - wide), y = Mth.clamp((int) seatY - tall / 2, 4, Math.max(4, height - tall - 4));
-        x = Mth.clamp(x, 4, Math.max(4, width - wide - 4));
-        g.pose().pushPose();
-        g.pose().translate(0, 0, 300);
-        plate(g, x, y, wide, tall, OrderClient.colour(r));
-        for (int k = 0; k < lines.size(); k++) g.drawString(font, lines.get(k), x + 8, y + 7 + k * 10, colours.get(k));
-        g.pose().popPose();
-    }
-
-    /** The navy plate of the wheel's own dial: a gold edge, a thin line in the colour of the rule, a gold stud in every corner. */
-    static void plate(GuiGraphics g, int x, int y, int w, int h, int colour) {
-        g.fill(x, y, x + w, y + h, 0xFF8A6420);
-        g.fill(x + 1, y + 1, x + w - 1, y + h - 1, 0xFFFFC74A);
-        g.fillGradient(x + 2, y + 2, x + w - 2, y + h - 2, 0xFF131B45, 0xFF070B22);
-        g.renderOutline(x + 4, y + 4, w - 8, h - 8, colour & 0x60FFFFFF);
-        for (int i = 0; i < 4; i++) {
-            int cx = i % 2 == 0 ? x + 1 : x + w - 2, cy = i < 2 ? y + 1 : y + h - 2;
-            g.fill(cx - 3, cy - 1, cx + 4, cy + 2, 0xFFFFE6A8);
-            g.fill(cx - 1, cy - 3, cx + 2, cy + 4, 0xFFFFE6A8);
-            g.fill(cx - 1, cy - 1, cx + 2, cy + 2, 0xFF8A6420);
-        }
-    }
-
-    private static Component about(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.about." + r.id(), OrderRules.about(r)); }
+    static Component about(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.about." + r.id(), OrderRules.about(r)); }
 
     private static Component price(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.price", "%s magicule or more", OrderRules.flat(r)); }
 
