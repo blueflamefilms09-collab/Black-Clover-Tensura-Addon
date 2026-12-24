@@ -1,0 +1,77 @@
+{
+  "parent": "anime_multiverse:skills/class_armour",
+  "display": {
+    "icon": {
+      "id": "anime_multiverse:sunvow"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.skills.class_sunvow.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.skills.class_sunvow.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "have_sunvow_hood": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sunvow_hood"
+          }
+        ]
+      }
+    },
+    "have_sunvow": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sunvow"
+          }
+        ]
+      }
+    },
+    "have_sunvow_leggings": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sunvow_leggings"
+          }
+        ]
+      }
+    },
+    "have_sunvow_boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "anime_multiverse:sunvow_boots"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "have_sunvow_hood"
+    ],
+    [
+      "have_sunvow"
+    ],
+    [
+      "have_sunvow_leggings"
+    ],
+    [
+      "have_sunvow_boots"
+    ]
+  ],
+  "rewards": {
+    "experience": 40
+  }
+}

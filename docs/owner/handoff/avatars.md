@@ -253,3 +253,21 @@ converts each file as it is written; the 75 `pmx_avatar_*` files differ only in 
 **NEW:** outfits Warlock and Artificer (choices 29, 30) and their headgear Ram horn band and Goggles (hat choices 18, 19), appended last; hair shows above and below both bands. **REPLACED:** nothing. **KEPT:** everything.
 **TEST IT:** `/avatarpath admin style <player> <number> outfit 29` (or 30), `... hat 18` (or 19). **BUILT BY:** script (`make_classes4.py`), rule 15 fallback, not in Blockbench. **COST:** no server work; at most 40 boxes for clothes and hat.
 **NOT DONE:** wearable armour for the last six classes (cleric, monk, bard, necromancer, warlock, artificer).
+
+### Six more class armours: cleric, monk, bard, necromancer, warlock, artificer (2026-12-24)
+
+**ASKED:** "make armours with buffs for the six new classes", then "push what you have so far to the main". The owner was sent the preview sheet and has not commented on the looks.
+**NEW:** 6 sets, 24 pieces, with their own designs (not the outfits), worn models, icons, shaped recipes, engravings, enchantable, in the armour tab. Players, avatars and mobs can wear them.
+
+| Set | Class | Full set | Points | Made from |
+|---|---|---|---|---|
+| Sunvow | Cleric | 30% more from every healing, 25% less damage from the undead | 17 | iron, glowstone |
+| Stillpeak | Monk | bare hands: 6 more damage, then 30% on top | 17 | iron, mossy cobblestone |
+| Larksong | Bard | Speed I and Strength I for the wearer, their team and their avatars within 8 blocks | 15 | leather, jukebox |
+| Gravebloom | Necromancer | each kill gives back 15% health and 5% magicule | 15 | leather, soul lantern |
+| Hexbound | Warlock | 20% of the damage taken goes back, the attacker is weakened for 4 s | 17 | iron, crying obsidian |
+| Cogwright | Artificer | digs 25% faster, worn and held gear mends 2 points every 3 s | 17 | iron, piston |
+
+Two or three pieces give half. **REPLACED:** nothing. **KEPT:** the first 12 sets, unchanged. **Admin and settings:** as before (`/classarmour give <player> <set|all>`, `/classarmour avatar ...`, `nusmp-class-armour-server.toml`). **Advancements:** one per set, and `skills/class_armour` counts them.
+**COST (worst case):** server: a look at four armour slots per hit, heal and kill; a bard searches a box of at most 16 blocks around them every 3 s and cheers eight friends at most; no entities, only vanilla effect packets. Client: at most 67 boxes for a full set (Gravebloom).
+**BUILT BY:** script (`make_armours2.py`, `bake_armours.py`), rule 15 fallback, not in Blockbench or Blender. **TESTS:** `ClassArmourFilesTest`, self-tests `classarmour.player`, `.avatar`, `.six`. **CAVEATS:** not seen in the game yet (shots system_avatars_44 to 49 are ready); the numbers are untested in play. No version bump or changelog entry.

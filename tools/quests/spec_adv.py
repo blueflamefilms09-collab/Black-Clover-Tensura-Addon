@@ -794,7 +794,7 @@ for card, nm, wid, wnm, sid, snm, line in GACHA_GEAR:
 add(fo + "arsenal", fo + "gear", "Arsenal of the Gacha", "\"Seven masters, seven weapons, and not one of them would lend you theirs.\" Hold the weapon of every UR and SUR follower.",
     "anime_multiverse:emberwake_staff", have(*["anime_multiverse:" + g[2] for g in GACHA_GEAR]), frame="challenge", xp=200)
 
-# The twelve class armours (classarmour), beside the avatars that can wear them.
+# The eighteen class armours (classarmour), beside the avatars that can wear them.
 CLASS_ARMOUR = [
     ('dawnward', 'Dawnward Plate', 'Dawnward', '"Stand behind me. The night ends here."'),
     ('nightfang', 'Nightfang Garb', 'Nightfang', '"You heard nothing. That was the last thing you heard."'),
@@ -808,6 +808,12 @@ CLASS_ARMOUR = [
     ('voidrune', 'Voidrune Vestments', 'Voidrune', '"Do not read it aloud. It reads back."'),
     ('lotus_shade', 'Lotus Shade Garb', 'Lotus Shade', '"You struck a flower. I am over here."'),
     ('coinveil', 'Coinveil Coat', 'Coinveil', '"Finders keepers. I am very good at finding."'),
+    ('sunvow', 'Sunvow Vestments', 'Sunvow', '"Kneel if you must. I will do the standing."'),
+    ('stillpeak', 'Stillpeak Stone', 'Stillpeak', '"I have hit nothing for forty years. Come here."'),
+    ('larksong', 'Larksong Tailcoat', 'Larksong', '"You die on the chorus. Do try to keep time."'),
+    ('gravebloom', 'Gravebloom Shroud', 'Gravebloom', '"Do not weep for them. They start work tonight."'),
+    ('hexbound', 'Hexbound Iron', 'Hexbound', '"Hit me. The one I owe is watching you now."'),
+    ('cogwright', 'Cogwright Brass', 'Cogwright', '"If it rattles, it runs. If it stops rattling, run."'),
 ]
 add(sk + "class_armour", sk + "learn_creator_of_avatars", "Dress for the Part", "\"Clothes make the avatar. Or the one who made it.\" Make a chestplate of any class armour.",
     "anime_multiverse:dawnward", have(*["anime_multiverse:" + c[0] for c in CLASS_ARMOUR], mode="any"), xp=15)
