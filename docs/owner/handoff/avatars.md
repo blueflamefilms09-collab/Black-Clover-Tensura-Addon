@@ -178,3 +178,10 @@ Per focused player: one input packet up to the server each tick (about 10 bytes)
 **REPLACED:** the look of wight avatars: half skull, bare ribs with a soul light, a skeleton arm, torn hood. **KEPT:** the old look with `avatarUndeadWight=false` (client).
 **FIXED:** ears, horns and hoods of avatars stayed up in the air when the avatar crouched.
 **COST:** at most 11 small boxes on a wight in view. **CAVEAT:** built by script, not in Blockbench.
+
+### Looks, second round (previews only, 2026-12-24; the owner has not approved them yet)
+Owner's notes: many more outfit types in the D&D manner, hairstyles players really wear, the daemon wings look and move badly. All in `docs/previews/avatar_looks/styles/`, drawn by script (not in Blockbench).
+- **Daemon wings:** `make_wings.py`, `sheet_wings2.png`, `daemon_wings2.gif`. Arm, forearm, thumb claw, four fingers; the skin is stretched by scaling bones (`GeoAnim` has scale tracks). Folded, flap, glide.
+- **Outfits group 1:** `make_classes.py`: paladin, assassin, berserker, mage, samurai, druid (19 to 32 boxes each). Group 2: archer, ranger, warrior, sorcerer, ninja, rogue with more shape. Group 3: cleric, monk, bard, warlock, necromancer, artificer. The earlier six stay.
+- **Hair group 1:** `make_hair2.py`: fluffy, middle part, undercut, wolf cut, twin braids, hime cut. Group 2: curly, locs, mohawk, side braid, high ponytail, messy bun. The earlier ten stay.
+- **To settle when wiring:** capes and long hair must sway with the walk; which hairstyles show under a hat or hood; slim arms.
