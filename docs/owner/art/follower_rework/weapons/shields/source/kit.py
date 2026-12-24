@@ -11,6 +11,7 @@ from PIL import Image
 
 D = 2.0                      # texels per mesh unit
 OBJ = []                     # (blender object, layer)
+UP = 1.0                     # set by bake for the painter: does the nearest edge lie on the lit (upper left, > 0) or the dark side of this texel?
 
 
 def reset():
@@ -73,6 +74,7 @@ def box(name, a, b, mat, bevel=0.0, layer=0, open_faces=(), bevel_if=None):
 def prism(name, poly, z0, z1, mat, bevel=0.0, layer=0, back=True, front_only=True):
     """poly: counter-clockwise (x, y) outline, extruded z0..z1; bevel chamfers the front rim (or both)."""
     n = len(poly)
+    assert sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(poly, poly[1:] + poly[:1])) > 0, name + ": clockwise, its front would be invisible"
     V = [(x, y, z0) for x, y in poly] + [(x, y, z1) for x, y in poly]
     F = [tuple(range(n, 2 * n))] + [(i, (i + 1) % n, n + (i + 1) % n, n + i) for i in range(n)]
     if back:
@@ -139,7 +141,11 @@ def _basis(n):
     return v.cross(n), v
 
 
-def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
+THIN = False                 # set by bake: is this face a narrow band (a bevel)?
+
+
+def bake(painter, spill_mats, cards=(), size=256, rays=72, reach=7.0):
+    global UP, THIN
     """painter(mat, p, n, edge, inner, occ) -> (rgb, glow_rgb or None). cards: [(layer, quads, glow rgba[, body rgba])]. Returns quads [(layer, pts5, normal, glows)], skin, glow."""
     groups, tris, trimat = [], [], []
     for ob, layer in OBJ:
@@ -226,7 +232,10 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
         d0 = g["faces"][0][0].dot(n)
         used += w * hh
         E = [((a.dot(u) * D, a.dot(v) * D), (b.dot(u) * D, b.dot(v) * D), k) for a, b, k in g["edges"]]
-        hot = False
+        hot = 0
+        P = [p for f in g["faces"] for p in f]
+        area = sum((f[k] - f[0]).cross(f[k + 1] - f[0]).length / 2 for f in g["faces"] for k in range(1, len(f) - 1))
+        THIN = area / max((a - b).length for a in P for b in P) < 1.1
         for j in range(hh):
             for i in range(w):
                 tu, tv = g["u0"] + i + 0.5, g["v1"] - j - 0.5
@@ -236,8 +245,8 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
                     L = (bx - ax) ** 2 + (by - ay) ** 2
                     t = max(0, min(1, ((tu - ax) * (bx - ax) + (tv - ay) * (by - ay)) / L)) if L > 0 else 0
                     q = math.hypot(tu - ax - t * (bx - ax), tv - ay - t * (by - ay))
-                    if k > 0: de = min(de, q)
-                    else: di = min(di, q)
+                    if k > 0 and q < de: de, UP = q, (ay + t * (by - ay) - tv) - .45 * (ax + t * (bx - ax) - tu)
+                    elif k < 0: di = min(di, q)
                 p = u * (tu / D) + v * (tv / D) + n * d0
                 occ, spill = 0.0, np.zeros(3)
                 if g["layer"] == 0:
@@ -264,14 +273,14 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
                 if gl is not None:
                     gl = np.array(gl, float)
                     al = gl.max()
-                    if al > 8:
+                    if al > 17:                                   # the faintest step of thrown light is not worth a second quad
                         glow[g["y"] + j, g["x"] + i] = [*(gl / al * 255), min(255, al)]
-                        hot = True
+                        hot += 1 if s.max() == 0 else .25
         for f in g["faces"]:
             pts = [(*p, (g["x"] + p.dot(u) * D - g["u0"]) / size * 128, (g["y"] + g["v1"] - p.dot(v) * D) / size * 128) for p in f]
             if len(pts) == 3: pts.append(pts[2])
             assert len(pts) == 4
-            quads.append((g["layer"], pts, tuple(n), hot))
+            quads.append((g["layer"], pts, tuple(n), hot >= 1))
     for g in cardcharts:
         layer, qs, img = g["card"][:3]
         x, y, w, hh = g["x"], g["y"], g["w"], g["h"]
@@ -282,8 +291,9 @@ def bake(painter, spill_mats, cards=(), size=256, rays=28, reach=7.0):
             q = [Vector(p) for p in q]
             nn = (q[1] - q[0]).cross(q[3] - q[0]).normalized()
             A = [(*p, a / size * 128, b / size * 128) for p, (a, b) in zip(q, uv)]
-            quads.append((layer, A, tuple(nn), True))
-            quads.append((layer, [A[0], A[3], A[2], A[1]], tuple(-nn), True))
+            off = lambda P, m: [(p[0] + m.x * .01, p[1] + m.y * .01, p[2] + m.z * .01, p[3], p[4]) for p in P]      # a hair apart: the two sides never share a plane
+            quads.append((layer, off(A, nn), tuple(nn), True))
+            quads.append((layer, off([A[0], A[3], A[2], A[1]], -nn), tuple(-nn), True))
     print("atlas", size, "texels used", used, "charts", len(groups))
     return quads, np.clip(skin, 0, 255).astype(np.uint8), np.clip(glow, 0, 255).astype(np.uint8)
 
@@ -301,28 +311,30 @@ def silhouette(axis="z"):
     return lambda a, b: tree.ray_cast(Vector((99, b, a)), Vector((-1, 0, 0)))[0] is not None
 
 
-def halo(mask_fn, x0, y0, x1, y1, reach, ramp, d=1.0, flame=0.0, peak=150):
-    """A soft glow card as an rgba pixel array: distance to the silhouette mask_fn(x, y), in stepped levels, with licking upward tongues (flame)."""
+def halo(mask_fn, x0, y0, x1, y1, reach, ramp, core, d=1.0, flame=0.0, peak=150, ring=1.2, under=1.8, spots=()):
+    """The aura card as (light, body) pixel arrays. Next to the outline a narrow solid band of `core` colour, drawn cut-out and not added, so it stays its own colour on gold armour or a day sky;
+    outside it a faint added light in stepped levels with small upward tongues (flame). The card also runs `under` units beneath the body: it stands at the rim's mid depth, so no gap opens at an angle.
+    spots: (x, y, radius) soft lights of their own."""
     w, hh = int(round((x1 - x0) * d)), int(round((y1 - y0) * d))
     M = np.array([[mask_fn(x0 + (i + .5) / d, y1 - (j + .5) / d) for i in range(w)] for j in range(hh)], bool)
-    on = np.argwhere(M)
-    dist = np.array([[0 if M[j, i] else math.sqrt(((on - (j, i)) ** 2).sum(1).min()) / d for i in range(w)] for j in range(hh)])
-    pad = np.pad(M, 1)
-    deep = pad[1:-1, 1:-1] & pad[:-2, 1:-1] & pad[2:, 1:-1] & pad[1:-1, :-2] & pad[1:-1, 2:]      # nothing under the body: no wasted light, no tint from behind
-    out = np.zeros((hh, w, 4), np.float32)
+    on, off = np.argwhere(M), np.argwhere(~M)
+    out, body = np.zeros((hh, w, 4), np.float32), np.zeros((hh, w, 4), np.float32)
     for j in range(hh):
         for i in range(w):
-            if deep[j, i]: continue
+            r = math.sqrt(((((off if M[j, i] else on) - (j, i)) ** 2).sum(1)).min()) / d
             x, y = x0 + (i + .5) / d, y1 - (j + .5) / d
-            k = 1 - dist[j, i] / reach
-            if flame:
-                k += flame * (math.sin(y * 0.55 + 2.1 * math.sin(x * 0.7)) * math.sin(y * 0.23 + x * 0.9 + 1.7)) * (0.35 + 0.65 * min(1, dist[j, i] / reach))
-            edge = min(i, w - 1 - i, j, hh - 1 - j) / d           # never a hard card border
-            k = min(k, edge / 1.5)
+            wave = math.sin(y * 0.55 + 2.1 * math.sin(x * 0.7)) * math.sin(y * 0.23 + x * 0.9 + 1.7)
+            if M[j, i]:
+                if r > under: continue
+                k = .8
+            else: k = (1 - r / reach + flame * wave * (0.35 + 0.65 * min(1, r / reach))) * .8
+            if M[j, i] or r <= ring * (1 + 2.2 * flame * wave): body[j, i] = [*(np.array(core) * (1 if M[j, i] or r < .8 else .8)), 255]
+            for a, b, c in spots: k = max(k, .9 * (1 - math.hypot(x - a, (y - b) * .7) / c))
+            k = min(k, min(i, w - 1 - i, j, hh - 1 - j) / d / 1.5)      # never a hard card border
             if k <= 0: continue
             k = math.ceil(min(1, k) ** 1.6 * 9) / 9
             out[j, i] = [*ramp(k), peak * k]
-    return out
+    return out, body
 
 
 def write(folder, item, quads, skin, glow, place, header):

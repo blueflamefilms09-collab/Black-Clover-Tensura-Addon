@@ -25,7 +25,7 @@ def effect(m, t):
     for k in range(6):
         way, row = (1, -1)[k & 1], k & 1; a = tau * k / 6 + t * .035 * way; o = V(cos(a), 0, sin(a)); y = ROWS[row] * rise + .05 * sin(t * .2 + k); c = o * R * rise + o * .6 * (1 - rise) + V(0, y, 0)
         if t < 10.5: m.gem(V(c[0], y * .5, c[2]), (0, 1, 0), .13 * (1 - rise * .7), y + .15, (LIGHT, PALE)[row], a)     # a stalk of water lifts each pearl
-        if end < .3: pearl(m, c + o * .17 + V(0, .1, 0), .15 * ease((t - 1) / 6) * (1 + .5 * end))
+        if end < .3: pearl(m, c + o * .17 + V(0, .1, 0), .15 * ease((t - 1) / 6) * (1 + .5 * end), 4)
         if grow > .02 and end < 1: shell(m, a, r, y + .1 - .9 * end * end, 1.12 * grow * (1 - .7 * end), .25 + .75 * grow, (CORAL, ROSE)[row])
         if grow > .5 and end < .25:                                                                             # a thin film of water with a foam edge joins each shell to the next one of its row
             for i in range(2):

@@ -1,7 +1,7 @@
 """Wave Lash: a braided whip of water cracks out of the staff's orb and breaks over the foe as one great wave between two small ones"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from water import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 22, (3, 8, 13), 9.8, (0, 1.35, 3.15), -52
+DURATION, MOMENTS, SIZE, CENTER, YAW = 22, (3, 8, 13), 8.9, (0, 1.45, 3.1), -52
 TARGET = V(0, 0, 5.2)                                                                                        # the preview's grey dummy; in the game: the point the server sends
 def pose(t): k = ease((t - 2) / 4); return {"arm_r": [118 - 62 * k + 14 * ease((t - 12) / 9), 14 - 20 * k, 0], "arm_l": [-20 + 40 * k, 14, 0]}
 
@@ -31,7 +31,7 @@ def effect(m, t):
             p = clamp((s - 1.5 * k) / 11)
             if 0 < p < 1: m.ring(g, (0, 1, 0), (.45 + 2.1 * ease(p)) * (1 - .25 * k), .1 * (1 - p) ** .7, (FOAM, LIGHT)[k], 9 if t < 12 else 13, lit=k)
         for k in range(5):                                                                                    # splash tongues: they shoot up from the impact, bend outwards and tear into foam
-            q = tau * k / 5 + .5; up = sin(pi * clamp((s + .5) / 9.5)); o = V(cos(q), 0, sin(q)); h = (1.45, 1.0, 1.25, .85, 1.1)[k] * up
-            if h > .08: crest(m, g + o * (.5 + .75 * ease(s / 9)), o, h, .5 * (.5 + .5 * up), .9 + 1.3 * ease(s / 8), [BODY, LIGHT] if t < 11.5 else [BODY, LIGHT, PALE], .16, 2, 0, .55, .24)
-        drops(m, hit - (0, .2, 0), 5 if t < 11.5 else 9, s, .16, .24, .075, 3)                                    # and drops thrown out with them, stretched along their flight
+            q = tau * k / 5 + .5; up = sin(pi * clamp((s + .5) / 9.5)); o = V(cos(q), 0, sin(q)); h = (1.75, 1.2, 1.5, 1.0, 1.35)[k] * up
+            if h > .08: crest(m, g + o * (.5 + .75 * ease(s / 9)), o, h, .62 * (.5 + .5 * up), .9 + 1.3 * ease(s / 8), [BODY, LIGHT] if t < 11.5 else [BODY, LIGHT, PALE], .16, 2, 0, .55, .24)
+        drops(m, hit - (0, .2, 0), 3 if t < 11.5 else 9, s, .16, .24, .1, 3)                                    # and drops thrown out with them, stretched along their flight
         m.glow(hit, .9 * (1 - ease(s / 6)), 0xFF9FE8FF, .8)
