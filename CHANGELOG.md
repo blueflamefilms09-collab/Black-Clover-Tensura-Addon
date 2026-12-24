@@ -4,11 +4,12 @@
 
 - **FIXED, monster squads:** when a squad's leader falls, the survivors now lose their nerve, as the rules of 1.99.0 say: the front line gets angry (25% faster, hits 30% harder), shooters and healers run. It never happened before, because the squad chose a new leader first. No number changed. Setting `moraleBreak` (`mixed`, `flee`, `enrage`).
 - **FIXED, Kotodama:** its Ultimate showed as open to everybody (it could never be cast without passing its gate). It now stays sealed until the gate is passed, like every other Ultimate.
-- **FIXED, tests:** the other 17 checks were out of date or looked for a monster before the ground under it had finished loading.
+- **FIXED, pocket rifts:** the summon crystals in a tomb's treasure and boss loot follow the same rule as the rest of it: only inside the opened tomb.
+- **FIXED, tests:** the other checks were out of date or looked for a monster before the ground under it had finished loading.
 - **KEPT:** every number, skill, page, item and look.
 - **COST:** nothing new per tick.
 - **ADMIN / TESTS:** no new commands; `/multiverse mega selftest`.
-- **NOT DONE / caveats:** not played in a real game. Two bosses, the Royal Knights Examiner and Megicula, still drop the general boss loot because their own item is not designed yet. The newer Anti-Magic pages still cost magicules while the older ones cost Aura: waits for the owner.
+- **NOT DONE / caveats:** not played in a real game. Some arc bosses (among them the Royal Knights Examiner, Megicula and Zarick) still drop the general boss loot because their own item is not designed yet; the self-test `bossdrops2.tables` lists them. The newer Anti-Magic pages still cost magicules while the older ones cost Aura: waits for the owner.
 
 ## 7.35.1: The server test tells the truth again, and the bugs it was hiding
 

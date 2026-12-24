@@ -75,7 +75,7 @@ public final class Pages15SelfTests {
             GrimoireBook b = book(path);
             if (b == null) return Result.fail(path + " is in the plan but is not a registered book");
             List<String> ids = Pages15.addedTo(path);
-            int n = ids.size(), first = 0;                              // later releases (and Ultimate Magic) append more pages after these
+            int n = ids.size(), first = n > 0 ? 0 : b.familyCount() - com.newuniverse.nusmp.ultimate.UltimatePages.extraCount(path);                              // later releases (and Ultimate Magic) append more pages after these
             while (n > 0 && first < b.familyCount() && !b.page(first).id().equals(ids.get(0))) first++;
             if (first < 1) return Result.fail(path + ": " + n + " added pages but only " + b.familyCount() + " family pages");
             for (int m = 0; m < first; m++) older.add(b.page(m).id());

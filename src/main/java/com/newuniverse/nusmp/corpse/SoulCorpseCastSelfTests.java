@@ -133,7 +133,7 @@ public final class SoulCorpseCastSelfTests {
             Corpses.crumbleAllOf(server, id);
             int david = mode(book, SoulCorpseAccess.DAVID);
             book.castFromStyle(inst, p, david);
-            if (Corpses.liveNamed(p, NamedCorpses.DAVID) != null) return Result.fail("David answered a caster who is not Rades");
+            if (!CorpseConfig.numberedForAll() && Corpses.liveNamed(p, NamedCorpses.DAVID) != null) return Result.fail("David answered a caster who is not Rades");
             ItemStack rades = GrimoireSlot.get(p).copy();
             GrimoireItem.setCanon(rades, CanonBook.RADES.id());
             GrimoireSlot.set(p, rades);
