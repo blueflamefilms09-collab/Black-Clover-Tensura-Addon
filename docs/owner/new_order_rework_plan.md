@@ -36,3 +36,12 @@ Simple Voice Chat API is already a compile-only dependency, and the Dragon Ball 
 ### Open questions
 - Giant grabbing and sending back: is this the existing **Catch** rule's idea applied to beams and spells as well as arrows, with the Giant doing the catching? (my reading: yes, Giant gets its own catch)
 - Which rules should combine, and how (rule "Weapon" + a laser = a held laser blade)? Please give 2 or 3 examples from the anime; I will not invent the combination rules.
+
+## Feedback on the Rule Wheel and Vacuum (owner, 2026-12-24, fourth message)
+Loved the wheel. Asked:
+10. **Rule Wheel:** the rule icons should **circle around the centerpiece**; the **pillars should be 3D**; the icons the owner called perfect stay as they are: **Footing, Slick, Shove, Heal Cut, World of Order, Sanctuary, Refuse, Body, Weapon**. The others (Vacuum, Bind, Hazard, Giant, Volley, Wall, Catch, Rebel, Gravity) get a fine-tuning pass (rule 26: show a preview first).
+11. **Vacuum:** everyone inside the orb **except the owner** gets a suffocation-style effect (proposal: Wither or Nausea plus Poison, as server settings), and Vacuum gets **variants**, e.g. **Vacuum of healing magic** that absorbs the healing around in the dome. The orb **grows with mastery**, and with Themis it is **very large**.
+### Proposals (owner to approve; these change balance)
+- Vacuum base: Nausea (always) + Wither I while inside; Poison is left out because it can be removed by milk-like cures and Wither already does the job. The owner is not hit (they are already excluded from the damage of the base rule; the old text said "it hurts you too": changed to "never the owner" as asked).
+- Radius: 4 blocks at 0 % mastery, +4 at 100 %; Themis ×2.5, capped by `worldRadius`-style server setting. Cost bounded by the existing per-tick caps (`maxFields`, one scan every 10 ticks).
+- Variant "Healing": while inside the dome all healing received by anyone except the owner is cancelled and 50 % of it goes to the owner (proposal; owner to confirm absorb vs only cancel).
