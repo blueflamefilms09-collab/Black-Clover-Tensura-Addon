@@ -205,11 +205,11 @@ class Weapon(Sword):
 
 
 # ---------------------------------------------------------------- fitting and export
-def export(w, idn, out, old, grip, grip_px, L, pulse="0.12 0.45 1.0"):
+def export(w, idn, out, old, grip, grip_px, L, pulse="0.12 0.45 1.0", length=None):
     """old = view.load(old mesh); grip = its grip point (mesh units). The new weapon takes the old length, `place` and grip point."""
     ly, P, _, _ = old["quads"]
     body = P[ly == 0].reshape(-1, 3)
-    f = (body[:, 1].max() - body[:, 1].min()) / L
+    f = (length or body[:, 1].max() - body[:, 1].min()) / L              # length: ignore an old tassel that made the old box longer
     shift = np.array((grip[0], grip[1] - grip_px * f, grip[2]))
     os.makedirs(out, exist_ok=True)
     w.glow[w.glow[..., 3] == 0] = 0
