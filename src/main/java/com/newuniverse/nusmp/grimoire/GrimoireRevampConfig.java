@@ -14,6 +14,7 @@ public final class GrimoireRevampConfig {
     private static final ModConfigSpec.BooleanValue SMOOTH_SNEAK;
     private static final ModConfigSpec.BooleanValue SKILL_COLOURS;
     private static final ModConfigSpec.BooleanValue CLOVER;
+    private static final ModConfigSpec.DoubleValue SIZE;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -29,6 +30,9 @@ public final class GrimoireRevampConfig {
         CLOVER = b.comment("The clover grimoires: every magic has its own book (shape, leather, cover, spine, handwriting, page picture and spell circle), it opens and closes smoothly and its pages really turn. "
                 + "Off = the grimoires as they were before (one book shape with a sigil, opening in three steps). classicGrimoires wins over this. Takes effect at once, no restart.")
                 .define("cloverGrimoires", true);
+        SIZE = b.comment("How big an open clover grimoire floats in front of its owner, in your own view and in everybody else's: 0.5 (the default) = as big as it hangs at the hip, 1.0 = twice that, as it was at first. "
+                + "The book at the hip keeps its size. Takes effect at once, no restart.")
+                .defineInRange("openGrimoireSize", 0.5, 0.25, 1.0);
         b.pop();
         SPEC = b.build();
     }
@@ -48,6 +52,11 @@ public final class GrimoireRevampConfig {
     /** {@code visual.cloverGrimoires}, unless {@code visual.classicGrimoires} asks for the oldest look; true while the file is not loaded. */
     public static boolean clover() {
         try { return CLOVER.get() && !CLASSIC.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.openGrimoireSize} for a clover grimoire, 1 for the looks of before. */
+    public static float openSize() {
+        try { return clover() ? SIZE.get().floatValue() : 1f; } catch (IllegalStateException notLoaded) { return .5f; }
     }
 
     /** {@code visual.classicGrimoires}; false while the file is not loaded (the safe default is the new look). */

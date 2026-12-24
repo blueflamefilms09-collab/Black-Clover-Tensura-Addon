@@ -58,7 +58,7 @@ def shot(dump, book, frame, out, size, view, t=0.0):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     sc = bpy.context.scene; sc.render.engine = "CYCLES"; sc.cycles.samples, sc.cycles.use_denoising, sc.cycles.max_bounces, sc.cycles.transparent_max_bounces = (6 if view == "film" else 16), False, 0, 40
     sc.render.resolution_x = sc.render.resolution_y = size; sc.view_settings.view_transform = "Standard"
-    sc.world = bpy.data.worlds.new("w"); sc.world.use_nodes = True; bg = sc.world.node_tree.nodes["Background"]; bg.inputs[0].default_value, bg.inputs[1].default_value = (.013, .011, .022, 1), 1
+    sc.world = bpy.data.worlds.new("w"); sc.world.use_nodes = True; bg = sc.world.node_tree.nodes["Background"]; bg.inputs[0].default_value, bg.inputs[1].default_value = tuple(float(c) for c in os.environ.get('SKY', '.013,.011,.022').split(',')) + (1,), 1
     layers, glow = load(os.path.join(dump, frame + ".txt"))
     tex = bpy.data.images.load(os.path.join(dump, book + ".png"))
     e = lambda x: max(0, min(1, x)) ** 2 * (3 - 2 * max(0, min(1, x)))
@@ -69,8 +69,11 @@ def shot(dump, book, frame, out, size, view, t=0.0):
     rot = Matrix.Rotation(math.radians(pitch), 4, "X") @ Matrix.Rotation(math.radians(yaw), 4, "Y")
     mats = {"BOOK": material("b", tex, "BOOK", glow), "LIGHT": material("l", tex, "LIGHT", glow), "HALO": None}
     if "HALO" in layers:
-        halo = bpy.data.images.load(os.path.abspath("src/main/resources/assets/anime_multiverse/textures/entity/grimoire_revamp_halo.png"))
+        halo = bpy.data.images.load(os.path.abspath("src/main/resources/assets/anime_multiverse/textures/entity/grimoire_aura.png"))
         mats["HALO"] = material("h", halo, "HALO", glow)
+    A = "src/main/resources/assets/anime_multiverse/textures/entity/"
+    for l, pic, c in (("STAR", "weapon/ex_singularity_star.png", tuple(.65 * g + .35 for g in glow)), ("SMOKE", "grimoire_aura.png", (.0024, .0012, .0037)), ("EMBER", "grimoire_aura.png", glow)):
+        if l in layers: mats[l] = material(l, bpy.data.images.load(os.path.abspath(A + pic)), "HALO", c)
     for l, rows in layers.items():
         ob = obj(l, rows, mats[l], rot.to_3x3(), l == "BOOK"); ob.matrix_world = rot @ Matrix.Translation((-8, -8, -8))
     cam = bpy.data.objects.new("cam", bpy.data.cameras.new("cam")); sc.collection.objects.link(cam); sc.camera = cam

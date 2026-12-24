@@ -113,7 +113,7 @@ public final class GrimoireBakedModel implements BakedModel {
             if (stack.getItem() instanceof com.newuniverse.nusmp.engraving.codex.EngravingCodexItem)           // 1.99.0: the Engravement Codex has a fixed look (engraving/codex/EngravingCodexLook)
                 return viewFor(com.newuniverse.nusmp.engraving.codex.EngravingCodexLook.LOOK.key(false), classic);
             if (!classic && GrimoireRevampConfig.clover()) {                                                    // every magic's own book; null while its picture is being painted
-                BakedModel own = CloverBooks.model(GrimoireItem.look(stack), GrimoireItem.openView(stack), transforms, particle);
+                BakedModel own = CloverBooks.model(GrimoireItem.look(stack), GrimoireItem.make(stack), GrimoireItem.openView(stack), transforms, particle);
                 if (own != null) return own;
             }
             return viewFor(GrimoireItem.look(stack).key(false, GrimoireItem.openView(stack)), classic);

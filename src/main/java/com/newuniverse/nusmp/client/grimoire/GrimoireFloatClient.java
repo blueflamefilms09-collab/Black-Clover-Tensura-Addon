@@ -221,6 +221,7 @@ public final class GrimoireFloatClient {
         long tick = mc.level.getGameTime();
         float now = GrimoireRevampFx.clock(tick) + partial;                // for things that only go round; ages are taken from the whole numbers
         boolean cloverOn = GrimoireRevampConfig.clover();
+        float openSize = GrimoireRevampConfig.openSize();
         Camera camera = event.getCamera();
         Vec3 cam = camera.getPosition();
         boolean firstPerson = mc.options.getCameraType().isFirstPerson();
@@ -306,6 +307,7 @@ public final class GrimoireFloatClient {
                 pose.mulPose(Axis.YP.rotationDegrees(-camera.getYRot() - 18f + sway));   // covers away from you: you read the pages
                 pose.mulPose(Axis.XP.rotationDegrees(camera.getXRot() * 0.6f + 22f - 40f * (1 - t)));   // 0.36: tilted, pages up at you
                 float s = Mth.lerp(t, 0.84f, 1.6f) * (1f - 0.16f * Math.min(1f, open));      // the open clover grimoire is wider: your view stays as clear as before
+                if (!julius(stack)) s *= Mth.lerp(t, 1f, openSize);
                 pose.scale(s, s, s);
             } else {
                 double yaw = Math.toRadians(Mth.rotLerp(partial, owner.yBodyRotO, owner.yBodyRot));
@@ -317,7 +319,7 @@ public final class GrimoireFloatClient {
                 pose.mulPose(Axis.YP.rotationDegrees(-(float) Math.toDegrees(yaw) + (julius(stack) ? 0f : p.yaw()) + sway));
                 pose.mulPose(Axis.XP.rotationDegrees(julius(stack) ? 0f : p.pitch()));
                 pose.mulPose(Axis.ZP.rotationDegrees(julius(stack) ? 0f : p.roll()));
-                float s = p.scale() * fade;
+                float s = (julius(stack) ? p.scale() : 0.84f + (p.scale() - 0.84f) * (1.6f * openSize - 0.84f) / 0.76f) * fade;      // 0.84 at the hip .. 1.6 times the setting in front of the owner
                 if (s <= 0.01f) { pose.popPose(); continue; }
                 pose.scale(s, s, s);
             }
@@ -335,7 +337,7 @@ public final class GrimoireFloatClient {
                 if (!self && !hipStack.isEmpty()) belt(buffers, owner, partial, cam, sn, null, lightAt(owner, partial));
                 continue;
             }
-            CloverBooks.Book clover = cloverOn && tier == GrimoireRevampMath.Tier.FULL ? CloverBooks.get(GrimoireItem.look(stack)) : null;
+            CloverBooks.Book clover = cloverOn && tier == GrimoireRevampMath.Tier.FULL ? CloverBooks.get(GrimoireItem.look(stack), GrimoireItem.make(stack)) : null;
             if (arrived >= 1f && clover != null) {
                 // the clover grimoire: every frame its own opening, its pages in the air, its magic round it
                 for (int k = 0; k < e.leafAge.length; k++) e.leafAge[k] = e.leafAt[k] < e.start ? -1 : tick - e.leafAt[k] + partial;
@@ -357,6 +359,7 @@ public final class GrimoireFloatClient {
                 if (clover != null) {                                      // drawn like the open book, so the shimmer of a rare one does not come and go (and does not hide the cover)
                     pose.scale(1f / 16f, 1f / 16f, 1f / 16f);
                     CloverBooks.closed(clover, pose.last(), buffers, light);
+                    CloverBooks.aura(clover, pose.last(), buffers, 0, now, id, .6f, (clover.rank == 5 ? .8f : .55f) * fade);
                 } else {
                     pose.translate(0.5f, 0.5f, 0.5f);
                     mc.getItemRenderer().renderStatic(stack, ItemDisplayContext.NONE, light, OverlayTexture.NO_OVERLAY, pose, buffers, mc.level, id);

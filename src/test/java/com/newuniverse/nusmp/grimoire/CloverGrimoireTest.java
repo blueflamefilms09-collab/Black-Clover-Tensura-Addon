@@ -84,9 +84,32 @@ class CloverGrimoireTest {
             for (int k = 0; k < CloverPose.MAX_LEAVES; k++) draw.leaf(sink, mesh.body(body), 1, .1f + k * .15f);
             draw.circle(sink, CloverDraw.Layer.HALO, mesh.body(body), 1, 18, .02f, 0, 1);
             draw.circle(sink, CloverDraw.Layer.LIGHT, mesh.body(body), 1, 13, .44f, 30, 1);
-            draw.motes(sink, 5, CloverDraw.MOTES, 100, 1);
+            draw.smoke(sink, mesh.body(body), 1, CloverDraw.PUFFS, 5, 100, 1, 1, false);
+            draw.smoke(sink, mesh.body(body), 1, CloverDraw.PUFFS, 5, 100, 1, 1, true);
+            for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.stars(sink, CloverDraw.STARS, tone, 5, 100, 1, 1);
             draw.flash(sink, 5, 0, 1);
             assertTrue(count[0] / 4 + emblem - mesh.part("emblem.BLACK_MAGIC").length / CloverMesh.STRIDE <= CloverDraw.MAX_QUADS, body + ": " + count[0] / 4 + " quads");
+        }
+    }
+
+    @Test
+    void theAirStaysRoundTheBook() {
+        CloverDraw draw = new CloverDraw();
+        for (float k : new float[]{1, .6f}) {
+            float[] mid = new float[2];
+            int[] n = {0};
+            CloverDraw.Sink sink = (l, x, y, z, u, v, nx, ny, nz, a) -> {
+                mid[0] += x / 4; mid[1] += y / 4;
+                if (++n[0] % 4 != 0) return;
+                assertTrue(Math.abs(mid[0] - 8) >= 10.8f * k - .01f || Math.abs(mid[1] - 8) >= 7.99f, "something floats over the book: " + mid[0] + ", " + mid[1]);
+                mid[0] = mid[1] = 0;
+            };
+            for (int t = 0; t < 2000; t += 13) {
+                draw.smoke(sink, CloverMesh.get().body("bound"), 1, CloverDraw.PUFFS, 5, t, k, 1, false);
+                draw.smoke(sink, CloverMesh.get().body("bound"), 1, CloverDraw.PUFFS, 5, t, k, 1, true);
+                for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.stars(sink, CloverDraw.STARS, tone, 5, t, k, 1);
+            }
+            assertTrue(n[0] > 1000);
         }
     }
 
@@ -158,9 +181,39 @@ class CloverGrimoireTest {
     }
 
     @Test
+    void ownersBooksDiffer() throws Exception {
+        CloverDesign flame = CloverDesign.ofMagic("FLAME");
+        int[][] worn = new int[4][4];
+        Set<String> shapes = new HashSet<>();
+        for (int s = 0; s < 4; s++) for (int i = 1; i <= 2000; i++) {
+            BookMake m = BookMake.of(s, -1, i * 7919, "FLAME", 3, false, false, false);
+            assertEquals(m, BookMake.of(s, -1, i * 7919, "FLAME", 3, false, false, false), "a book stays as it is");
+            worn[s][m.wear()]++;
+            shapes.add(m.body(flame));
+            assertNotNull(CloverMesh.get().body(m.body(flame)), m.body(flame));
+        }
+        assertTrue(shapes.size() >= 5, "shapes: " + shapes);
+        assertTrue(worn[0][0] > 1200 && worn[0][3] < 60 && worn[3][0] < 300 && worn[3][3] > 400, "a king's book is kept, a peasant's is used up: " + Arrays.deepToString(worn));
+        int[] devil = new int[4];
+        for (int i = 1; i <= 2000; i++) devil[BookMake.of(0, -1, i * 7919, "DARK", 5, true, false, false).wear()]++;
+        assertTrue(devil[0] > 400 && devil[3] > 400, "a devil's book is new or in tatters: " + Arrays.toString(devil));
+        assertEquals(BookMake.NONE, BookMake.of(3, -1, 0, "FLAME", 3, false, false, false), "nobody's book, or grimoireUniqueLooks off: as designed");
+        assertEquals(3, BookMake.of(0, 3, 0, "FLAME", 3, false, false, false).wear(), "an admin's word counts");
+        BookLook look = BookLook.resolve("THREE_LEAF", "FLAME", null, 0);
+        Set<Integer> seen = new HashSet<>();
+        for (int w = 0; w < 4; w++) {
+            int[] px = CloverPainter.paint(sheet("flame"), null, look, flame, null, new BookMake(w, 0, 2, 0));
+            assertTrue(seen.add(Arrays.hashCode(px)));
+            for (int y = 0; y < 160; y++) for (int x = 0; x < CloverPainter.W; x++) assertEquals(255, px[y * CloverPainter.W + x] >>> 24, "solid");
+        }
+        for (String c : names("blackclover/GrimoireCover.java")) assertTrue(BookMake.rank(c) >= 3 && BookMake.rank(c) <= 5);
+        assertTrue(CloverDesign.sigil(BookLook.resolve("THREE_LEAF", "SEALING", null, 0)) && !CloverDesign.sigil(look));
+    }
+
+    @Test
     void theOldLookIsOneSettingAway() throws Exception {
         String conf = Files.readString(SRC.resolve("grimoire/GrimoireRevampConfig.java")), model = Files.readString(SRC.resolve("client/grimoire/GrimoireBakedModel.java")), fl = Files.readString(SRC.resolve("client/grimoire/GrimoireFloatClient.java"));
-        assertTrue(conf.contains("define(\"cloverGrimoires\", true)"));
+        assertTrue(conf.contains("define(\"cloverGrimoires\", true)") && conf.contains("defineInRange(\"openGrimoireSize\", 0.5, 0.25, 1.0)"));
         assertTrue(model.contains("GrimoireRevampConfig.clover()") && model.contains("GrimoireRevampPlan") == false && model.contains("viewFor(GrimoireItem.look(stack).key("), "the model of before is still there");
         assertTrue(fl.contains("GrimoireRevampConfig.clover()") && fl.contains("juliusCylinder(pose"), "Julius keeps his drum");
         assertFalse(Files.readString(SRC.resolve("grimoire/CloverPainter.java")).toLowerCase(Locale.ROOT).contains("net.minecraft"));

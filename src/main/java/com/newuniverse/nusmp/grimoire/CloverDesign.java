@@ -17,6 +17,14 @@ public record CloverDesign(String name, String body, String leather) {
     static final String RESOURCE = "/assets/anime_multiverse/grimoire_clover/designs.txt";
     private static volatile Map<String, CloverDesign> all;
 
+    /** The magics that are written in sigils (owner): only their open books stand in a spell circle. */
+    private static final java.util.Set<String> SIGILS = java.util.Set.of("sealing", "time", "curse_warding");
+
+    public static boolean sigil(BookLook look) {
+        String[] parents = FusionDesign.parents(look.fusion());
+        return SIGILS.contains(look.magic().toLowerCase(Locale.ROOT)) || parents != null && (SIGILS.contains(parents[0].toLowerCase(Locale.ROOT)) || SIGILS.contains(parents[1].toLowerCase(Locale.ROOT)));
+    }
+
     /** Every design by name; empty if the file is missing (then the books keep the look of before). */
     public static Map<String, CloverDesign> all() {
         Map<String, CloverDesign> m = all;

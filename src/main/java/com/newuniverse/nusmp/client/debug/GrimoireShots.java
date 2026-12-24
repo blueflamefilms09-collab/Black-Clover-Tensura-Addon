@@ -49,7 +49,12 @@ final class GrimoireShots {
                 mc.player.connection.sendCommand("time set noon");
                 MagicType[] all = MagicType.values();
                 GrimoireCover[] covers = GrimoireCover.values();
-                for (int i = 0; i < 36; i++) p.getInventory().items.set(i, GrimoireItem.createUnbound(covers[i % covers.length], all[i * 3 % all.length], null));
+                for (int i = 0; i < 36; i++) {
+                    ItemStack b = GrimoireItem.createUnbound(covers[i % covers.length], all[i * 3 % all.length], null);
+                    int n = i;
+                    net.minecraft.world.item.component.CustomData.update(net.minecraft.core.component.DataComponents.CUSTOM_DATA, b, t -> { t.putInt(GrimoireItem.CONDITION, n / 9); t.putInt("Social", n / 9); t.putInt("LookSeed", n * 7919 + 1); });
+                    p.getInventory().items.set(i, b);
+                }
                 p.setItemInHand(InteractionHand.MAIN_HAND, GrimoireItem.createCanon(CanonBook.byId("fuegoleon")));
                 mc.setScreen(new InventoryScreen(p));
                 return 60;

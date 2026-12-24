@@ -43,3 +43,23 @@ Asked for by the owner on 2026-12-24: keep the page turning and the smooth openi
   `docs/previews/ingame/system_grim_*.jpg`. To repeat it: a commit with `[clientshot] [shot-grimoires]` (`client/debug/GrimoireShots.java`, CI only).
 - **The shimmer of rare books** (four-leaf, forbidden) stays in the inventory and in the hand; the book at the hip and the summoned one are drawn without it, because it tinted black and green covers purple.
 - **Not checked:** shader packs, a frame-rate measurement with many players, sitting / swimming / flying poses.
+
+## Slice 3: your own copy of a book, its size and its air
+
+Asked for by the owner on 2026-12-24.
+
+- **NEW:** two players with the same magic no longer hold the same book. Shape, gilding and wear come from social class, cover rarity, magic rarity and a fixed roll written on the book (`grimoire/BookMake.java`):
+  pristine, handled, worn or ruined. The damage fits the magic: fire is singed, water soaked, ice rimed, plants mossy, metal rusted, stone cracked, the rest scuffed. Chances pristine / handled / worn / ruined:
+  royalty 70/24/6/0, noble 45/34/16/5, commoner 25/38/27/10, peasant 8/24/40/28, devil books 30/18/22/30. A four-leaf-rank book is never worse than handled. Looks only, no power.
+- **NEW:** the air round a book goes by rank and never covers it (a test checks that). Three leaves: three faint stars, open book only. Four-leaf rank (four-leaf, two spades, two hearts, five-sided diamond, legend):
+  eight circling stars open, four at the hip. Five-leaf rank (five-leaf, three spades, black magic): a wreath of dark smoke. Stars wear three tones of the magic's own colour and use the star of the Shishou weapon.
+- **NEW:** client setting `visual.openGrimoireSize` (0.25 to 1.0, default 0.5): the open book is half as big. 1.0 = the size of slice 2. The book at the hip keeps its size.
+- **REPLACED:** the spell circle behind every open book: only sealing, time and curse-warding magic keep it. The magic signs that drifted out of the open pages: now the stars. The five-leaf emblem: five separate leaves
+  and a stem on pale ground.
+- **KEPT:** page turning, opening and closing, Julius's drum, the named characters' books as they were drawn, Time Magic effects.
+- **Back to before:** server setting `GRIMOIRE_UNIQUE_LOOKS` off = every book as drawn; `visual.cloverGrimoires` off = the older books.
+- **Admin:** `/anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>` (`own` = back to the rolled one).
+- **Cost:** still at most 700 quads per open book; the air is at most 18 quads for smoke and 16 for stars, half of that at the hip. No packets, no server ticks, no entities.
+- **Not checked:** shader packs, frame rate with many players, sitting / swimming / flying.
+- **Not done yet (asked for):** a picture and readable cursive per spell on the pages (devil books unreadable), heart / star / spade shaped, thick and thin books, page unlocks in dungeons. The research prompt for these is
+  `docs/owner/prompts/grimoire_master_prompt.md`.

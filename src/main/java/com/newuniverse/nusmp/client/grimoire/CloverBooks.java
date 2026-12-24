@@ -6,7 +6,10 @@ import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.client.SafeAdditive;
+import com.newuniverse.nusmp.client.ExSingularityFx;
 import com.newuniverse.nusmp.grimoire.BookLook;
+import com.newuniverse.nusmp.grimoire.BookMake;
+import com.newuniverse.nusmp.grimoire.BookPalette;
 import com.newuniverse.nusmp.grimoire.CloverDesign;
 import com.newuniverse.nusmp.grimoire.CloverDraw;
 import com.newuniverse.nusmp.grimoire.CloverMesh;
@@ -51,8 +54,10 @@ final class CloverBooks {
 
     static final int CAPACITY = 128;
     static final long KEEP_MS = 5000;
+    /** The soft cloud every glow and every puff of dark is drawn with (tools/blender/grimoire_designs.py). */
+    private static final ResourceLocation AURA = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/grimoire_aura.png");
     private static final Logger LOG = LogUtils.getLogger();
-    private static final LinkedHashMap<BookLook, Book> BOOKS = new LinkedHashMap<>(32, .75f, true);
+    private static final LinkedHashMap<Key, Book> BOOKS = new LinkedHashMap<>(32, .75f, true);
     private static final ArrayDeque<ResourceLocation> FREE = new ArrayDeque<>();      // names are used again, so the render types made from them stay few
     private static final CloverDraw DRAW = new CloverDraw();
     private static final Pen PEN = new Pen();
@@ -60,21 +65,26 @@ final class CloverBooks {
     @Nullable private static Job job;
 
     /** The one picture that is being painted. */
-    private record Job(BookLook look, CompletableFuture<NativeImage> image) {}
+    private record Job(Key key, CompletableFuture<NativeImage> image) {}
+
+    /** What a picture depends on: the look and how this owner's book was made and treated. */
+    private record Key(BookLook look, BookMake make) {}
 
     /** One look, ready to draw. */
     static final class Book {
-        final CloverDesign design;
+        final String shape;
         final CloverMesh.Body body;
         final String emblem;
-        final int glow;
+        final int glow, rank;
+        final int[] stars;
         @Nullable final ResourceLocation texture;                // null: this look has no design or its sheet is broken, never asked for again
         final RenderType solid, light;
         private final View[] views = new View[8];
+        final boolean sigil;
         private long seen;
 
-        Book(CloverDesign design, CloverMesh.Body body, BookLook look, @Nullable ResourceLocation texture) {
-            this.design = design; this.body = body; this.emblem = look.emblem(); this.glow = look.glowColor(); this.texture = texture;
+        Book(String shape, CloverMesh.Body body, BookLook look, @Nullable ResourceLocation texture) {
+            this.shape = shape; this.body = body; this.emblem = look.emblem(); this.glow = look.glowColor(); stars = new int[]{look.glowColor(), BookPalette.mix(look.glowColor(), 0xFFFFFF, .5f), BookPalette.mix(look.glowColor(), look.trimColor(), .5f)}; rank = BookMake.rank(look.emblem()); sigil = CloverDesign.sigil(look); this.texture = texture;
             solid = texture == null ? null : RenderType.entityCutoutNoCull(texture);
             light = texture == null ? null : SafeAdditive.emissive(texture);
         }
@@ -89,14 +99,14 @@ final class CloverBooks {
 
     /** The book of this look, or null if it is not ready (or there is none): draw the look of before. */
     @Nullable
-    static Book get(BookLook look) {
+    static Book get(BookLook look, BookMake make) {
         if (!RenderSystem.isOnRenderThread()) return null;
         if (epoch != PerfEpoch.get()) { clear(); epoch = PerfEpoch.get(); }
         int c = look.coverColor() & 0xF8F8F8 | 0x040404;           // the owners' shades in steps, so a full server shares pictures
-        BookLook key = new BookLook(look.emblem(), look.motif(), look.tattered(), c, look.trimColor(), look.emblemColor(), look.glowColor(), look.canon(), look.magic(), look.fusion());
+        Key key = new Key(new BookLook(look.emblem(), look.motif(), look.tattered(), c, look.trimColor(), look.emblemColor(), look.glowColor(), look.canon(), look.magic(), look.fusion()), make);
         long now = System.currentTimeMillis();
         if (job != null && job.image.isDone()) {
-            if (BOOKS.size() < CAPACITY || makeRoom(now)) BOOKS.put(job.look, finish(job.look, job.image.join(), now));
+            if (BOOKS.size() < CAPACITY || makeRoom(now)) BOOKS.put(job.key, finish(job.key, job.image.join(), now));
             else drop(job);
             job = null;
         }
@@ -134,28 +144,30 @@ final class CloverBooks {
     private static void drop(Job old) { old.image.thenAccept(img -> { if (img != null) img.close(); }); }
 
     /** Render thread: the painted picture becomes a texture. */
-    private static Book finish(BookLook look, @Nullable NativeImage img, long now) {
-        CloverDesign d = CloverDesign.of(look);
+    private static Book finish(Key key, @Nullable NativeImage img, long now) {
+        CloverDesign d = CloverDesign.of(key.look);
+        String shape = d == null ? null : key.make.body(d);
         ResourceLocation name = null;
         if (img != null) {
             name = FREE.poll();
             if (name == null) name = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "grimoire_clover/s" + names++);
             Minecraft.getInstance().getTextureManager().register(name, new DynamicTexture(img));
         }
-        Book b = new Book(d, d == null ? null : CloverMesh.get().body(d.body()), look, name);
+        Book b = new Book(shape, d == null ? null : CloverMesh.get().body(shape), key.look, name);
         b.seen = now;
         return b;
     }
 
     /** Background thread: the picture of a look, or null if it has no design or its sheet is broken. */
     @Nullable
-    private static NativeImage paint(BookLook look) {
+    private static NativeImage paint(Key key) {
+        BookLook look = key.look;
         try {
             CloverDesign d = CloverDesign.of(look), second = CloverDesign.second(look);
-            if (d == null || CloverMesh.get().body(d.body()) == null) return null;
+            if (d == null || CloverMesh.get().body(key.make.body(d)) == null) return null;
             byte[] a = sheet(d.name()), b = second == null ? null : sheet(second.name());
             if (a == null) return null;
-            int[] px = CloverPainter.paint(a, b, look, d, b == null ? null : second);
+            int[] px = CloverPainter.paint(a, b, look, d, b == null ? null : second, key.make);
             NativeImage img = new NativeImage(CloverPainter.W, CloverPainter.H, false);
             for (int i = 0; i < px.length; i++) {
                 int p = px[i];
@@ -184,8 +196,8 @@ final class CloverBooks {
     // ---------------------------------------------------------------- the item
     /** The baked model of a stack with this look, or null (not ready). {@code open} 0 closed .. 3 the full V. */
     @Nullable
-    static BakedModel model(BookLook look, int open, ItemTransforms transforms, TextureAtlasSprite particle) {
-        Book b = get(look);
+    static BakedModel model(BookLook look, BookMake make, int open, ItemTransforms transforms, TextureAtlasSprite particle) {
+        Book b = get(look, make);
         return b == null ? null : b.view(Math.max(0, Math.min(3, open)), false, transforms, particle);
     }
 
@@ -212,8 +224,8 @@ final class CloverBooks {
                 q[o + 7] = (int) (nx * 127) & 255 | ((int) (ny * 127) & 255) << 8 | ((int) (nz * 127) & 255) << 16;
                 if ((at[0] = o + 8) == 32) out.add(new BakedQuad(q, -1, Direction.getNearest(nx, ny, nz), particle, true, false));
             };
-            if (open == 0) CloverDraw.closed(sink, CloverMesh.get(), book.design.body(), book.emblem);
-            else DRAW.book(sink, CloverMesh.get(), book.design.body(), book.emblem, open / 3f);
+            if (open == 0) CloverDraw.closed(sink, CloverMesh.get(), book.shape, book.emblem);
+            else DRAW.book(sink, CloverMesh.get(), book.shape, book.emblem, open / 3f);
             quads = List.copyOf(out);
         }
 
@@ -254,13 +266,13 @@ final class CloverBooks {
 
     /** The closed book at the hip or on its way, {@code pose} in model units. */
     static void closed(Book b, PoseStack.Pose pose, MultiBufferSource buffers, int light) {
-        CloverDraw.closed(PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light), CloverMesh.get(), b.design.body(), b.emblem);
+        CloverDraw.closed(PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light), CloverMesh.get(), b.shape, b.emblem);
     }
 
     /** The open book and the pages in the air. {@code pose} is in model units; {@code leafAge} = ticks since each page began to turn, {@code leafBack} = it turns the other way. */
     static void book(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float[] leafAge, boolean[] leafBack, int light) {
         Pen pen = PEN.to(buffers.getBuffer(b.solid), pose, 0xFFFFFF, light);
-        DRAW.book(pen, CloverMesh.get(), b.design.body(), b.emblem, open);
+        DRAW.book(pen, CloverMesh.get(), b.shape, b.emblem, open);
         for (int k = 0; k < leafAge.length; k++) {
             float t = leafAge[k] / CloverPose.LEAF;
             DRAW.leaf(pen, b.body, open, leafBack[k] ? 1 - t : t);
@@ -268,17 +280,36 @@ final class CloverBooks {
     }
 
     /**
-     * The magic round the open book: halo, spell circle, the signs drifting up, the flash of a cast.
+     * The magic round the open book: halo, the signs drifting up, the air of its rank; for a sigil magic also its spell circle and the flash of it on a cast.
      * @param gather how far the magic has gathered (0..1), {@code flare} the flash of a cast (0..1), {@code self} your own book in first person: smaller and fainter, the view stays clear
      */
-    static void magic(Book b, PoseStack.Pose pose, MultiBufferSource buffers, ResourceLocation halo, float open, float gather, float flare, float now, int id, boolean self) {
+    static void magic(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float gather, float flare, float now, int id, boolean self) {
         if (gather <= .01f) return;
         int full = LightTexture.FULL_BRIGHT;
         float r = self ? CloverDraw.RADIUS_SELF : CloverDraw.RADIUS, dim = self ? .55f : 1;
-        DRAW.circle(PEN.to(buffers.getBuffer(SafeAdditive.emissive(halo)), pose, b.glow, full), CloverDraw.Layer.HALO, b.body, open, r * CloverDraw.HALO + 2 * flare, .02f, 0, dim * gather * (.34f + .05f * (float) Math.sin(now * .12f) + .3f * flare));
+        DRAW.circle(PEN.to(buffers.getBuffer(SafeAdditive.emissive(AURA)), pose, b.glow, full), CloverDraw.Layer.HALO, b.body, open, r * CloverDraw.HALO + 2 * flare, .02f, 0, dim * gather * (b.rank == 3 ? .6f : 1) * (.34f + .05f * (float) Math.sin(now * .12f) + .3f * flare));
         Pen pen = PEN.to(buffers.getBuffer(b.light), pose, 0xFFFFFF, full);
-        DRAW.circle(pen, CloverDraw.Layer.LIGHT, b.body, open, r * (gather + .12f * (float) Math.sin(Math.PI * gather)) + 1.6f * flare, .44f, now * 1.2f + 40 * flare, dim * gather * (.72f + .28f * flare));
-        DRAW.motes(pen, id, self ? CloverDraw.MOTES_SELF : CloverDraw.MOTES, now, gather);
-        DRAW.flash(pen, 4 + 5 * (1 - flare), -now * 2, dim * .85f * flare);
+        if (b.sigil) {
+            DRAW.circle(pen, CloverDraw.Layer.LIGHT, b.body, open, r * (gather + .12f * (float) Math.sin(Math.PI * gather)) + 1.6f * flare, .62f, now * 1.2f + 40 * flare, dim * gather * (.72f + .28f * flare));
+            DRAW.flash(pen, 4 + 5 * (1 - flare), -now * 2, dim * .85f * flare);
+        }
+        aura(b, pose, buffers, open, now, id, 1, gather * (self ? .7f : 1));
+    }
+
+    /**
+     * The air round a book by its rank: a few faint stars for three leaves (open only), circling stars for four, creeping dark for five. Stars wear the magic's own colour in three tones.
+     * {@code k} 1 = the open book, less = the closed one at the hip.
+     */
+    static void aura(Book b, PoseStack.Pose pose, MultiBufferSource buffers, float open, float now, int id, float k, float alpha) {
+        int full = LightTexture.FULL_BRIGHT, half = k < 1 ? 2 : 1;
+        if (b.rank == 5) {
+            VertexConsumer dark = buffers.getBuffer(SafeAdditive.emissive(AURA));
+            DRAW.smoke(PEN.to(dark, pose, 0x08040C, full), b.body, open, CloverDraw.PUFFS / half, id, now, k, alpha, false);
+            DRAW.smoke(PEN.to(dark, pose, b.glow, full), b.body, open, CloverDraw.PUFFS / half, id, now, k, alpha, true);
+        } else if (b.rank == 4 || half == 1) {
+            VertexConsumer light = buffers.getBuffer(SafeAdditive.emissive(ExSingularityFx.STAR));
+            int count = b.rank == 4 ? CloverDraw.STARS / half : CloverDraw.FAINT_STARS;
+            for (int tone = 0; tone < CloverDraw.TONES; tone++) DRAW.stars(PEN.to(light, pose, b.stars[tone], full), count, tone, id, now, k, alpha * (b.rank == 4 ? 1 : .45f));
+        }
     }
 }

@@ -227,7 +227,7 @@ def loops(shape):
     heart = [(x, y - 2.15) for x, y in leaf(0, 2.75, 4)]
     if shape == "THREE_LEAF": return [[(-.16, -.2), (.16, -.2), (.22, -1.35), (.62, -2.3), (.12, -2.3), (-.12, -1.35)]] + [[(x, y + .12) for x, y in leaf(a, 1.52)] for a in (0, 2 * pi / 3.15, -2 * pi / 3.15)]
     if shape == "FOUR_LEAF": return [leaf(pi / 4 + i * pi / 2, 1.62) for i in range(4)]
-    if shape == "FIVE_LEAF": return [leaf(i * 2 * pi / 5, 2.05, wide=.76) for i in range(5)]
+    if shape == "FIVE_LEAF": return [[(x + .42 * math.sin(a), y + .42 * math.cos(a)) for x, y in leaf(a, 1.95, 4, .74)] for a in (i * 2 * pi / 5 for i in range(5))] + [[(-.10, -.9), (.10, -.9), (.34, -3.1), (-.02, -3.1)]]
     if shape == "SPADE": return [spade()]
     if shape == "DOUBLE_SPADE": return [spade(.68, -1.35, .35), spade(.68, 1.35, -.35)]
     if shape == "TRIPLE_SPADE": return [spade(.60, 0, 1.15), spade(.60, -1.4, -1.0), spade(.60, 1.4, -1.0)]

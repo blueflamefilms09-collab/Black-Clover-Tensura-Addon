@@ -884,6 +884,18 @@ def main():
         for n, s, d in all_books():
             Image.fromarray((sheet(n, s, d) * 85).astype(np.uint8)).save(os.path.join(td, n + ".png"), optimize=True)
             fh.write("%s %s %s\n" % (n, d[0], d[1]))
+    Image.fromarray(aura(), "RGBA").save(os.path.join(root, "textures", "entity", "grimoire_aura.png"), optimize=True)
+
+
+def aura():
+    """The soft cloud of the air round a book (textures/entity/grimoire_aura.png): white, its shape in the alpha, fading to nothing before the rim."""
+    n = 64
+    y, x = (np.mgrid[0:n, 0:n] + .5) / n * 2 - 1
+    r, a = np.hypot(x, y), np.arctan2(y, x)
+    r = r * (1 + .10 * np.sin(3 * a + .7) + .07 * np.sin(5 * a + 2.1))
+    f = np.clip(1 - r / .86, 0, 1)
+    v = f * f * (3 - 2 * f)
+    return np.dstack([np.full((n, n, 3), 255, np.uint8), (np.round(v * 24) / 24 * 235).astype(np.uint8)])
 
 
 if __name__ == "__main__":

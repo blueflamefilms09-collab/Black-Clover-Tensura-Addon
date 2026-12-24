@@ -1,12 +1,14 @@
 package com.newuniverse.nusmp.grimoire;
 
+import com.newuniverse.nusmp.relics.ExSingularity;
+
 /**
  * What one clover grimoire is made of on one frame, as plain vertices: the boards, the pages that are turning, the spell circle that stands round the open book and the magic's own signs drifting up past it. The game
  * and the preview tool draw exactly this. Nothing is allocated per frame; one instance per thread. Worst case per open book: {@link #MAX_QUADS} quads. Pure: no game classes.
  */
 public final class CloverDraw {
-    /** What a vertex belongs to: the solid book, the lights cut from the same picture, the soft halo with its own picture. */
-    public enum Layer { BOOK, LIGHT, HALO }
+    /** What a vertex belongs to: the solid book, the lights cut from the same picture, the soft halo with its own picture, the circling stars, the dark (the halo's picture in black). */
+    public enum Layer { BOOK, LIGHT, HALO, STAR, SMOKE, EMBER }
 
     @FunctionalInterface
     public interface Sink {
@@ -14,11 +16,11 @@ public final class CloverDraw {
         void vertex(Layer layer, float x, float y, float z, float u, float v, float nx, float ny, float nz, float alpha);
     }
 
-    public static final int MAX_QUADS = 700, MOTES = 18, MOTES_SELF = 6, RING = 10;
+    public static final int MAX_QUADS = 700, RING = 10, STARS = 8, FAINT_STARS = 3, PUFFS = 14, TONES = 3;
     public static final float RADIUS = 13.4f, RADIUS_SELF = 11.2f, HALO = 1.2f;
 
     private final CloverPose.Turn turn = new CloverPose.Turn(), tmp = new CloverPose.Turn();
-    private final float[] leaf = new float[4 * (CloverPose.SEGMENTS + 1)], p = new float[2];
+    private final float[] leaf = new float[4 * (CloverPose.SEGMENTS + 1)], p = new float[2], star = new float[4];
 
     /** The closed book of an item. */
     public static void closed(Sink out, CloverMesh mesh, String body, String emblem) {
@@ -72,8 +74,8 @@ public final class CloverDraw {
     }
 
     /**
-     * The spell circle: a ring bent like the open book, standing between the pages and the boards, so it shows round the book from both sides and hides neither.
-     * @param spin degrees, {@code radius} model units; the halo is the same shape, softer and wider
+     * The spell circle of the sigil magics: a flat ring that stands behind the open book. The halo (every book) is a soft glow bent like the book, between its pages and its boards, so it hides neither.
+     * @param spin degrees, {@code radius} model units
      */
     public void circle(Sink out, Layer layer, CloverMesh.Body b, float open, float radius, float inner, float spin, float alpha) {
         if (alpha <= .01f || radius < .1f) return;
@@ -89,6 +91,7 @@ public final class CloverDraw {
         CloverPose.behind(p, tmp, b, open, front, r * radius);
         double s = Math.toRadians(spin), x = front ? -r : r, c = Math.cos(s), n = Math.sin(s);
         float u = (float) (x * c - y * n) * .49f + .5f, v = (float) (x * n + y * c) * .49f + .5f;
+        if (layer == Layer.LIGHT) { p[0] = 8 + (float) x * radius; p[1] = 12.6f; }
         out.vertex(layer, p[0], 8 + y * radius, p[1], layer == Layer.HALO ? u : u(CloverPainter.CIRCLE, u), layer == Layer.HALO ? 1 - v : v(CloverPainter.CIRCLE, v), 0, 1, 0, alpha);
     }
 
@@ -103,19 +106,48 @@ public final class CloverDraw {
         }
     }
 
-    /** The magic's own signs rising round the book, always behind its pages, so the reader's text stays clear. {@code time} in ticks; {@code gather} 0 .. 1 how much of them is there. */
-    public void motes(Sink out, int seed, int count, float time, float gather) {
-        if (gather <= .01f) return;
-        for (int i = 0; i < count; i++) {
-            float h = rnd(seed, i), speed = .012f + .008f * rnd(seed, i + 50), t = h + time * speed, u = t - (float) Math.floor(t);
-            float a = 6.283f * rnd(seed, i + 100) + time * .03f + u * 1.5f, r = (6 + 6.5f * rnd(seed, i + 150)) * (.62f + .5f * u);
-            float z = (.75f + .85f * rnd(seed, i + 200)) * (float) Math.sin(Math.PI * u) * gather, x = 8 + r * (float) Math.cos(a), y = -1 + 20 * u, w = 9 + r * .7f * Math.abs((float) Math.sin(a)), roll = (rnd(seed, i + 250) - .5f) * time * .09f + 6 * h;
-            float c = (float) Math.cos(roll) * z, n = (float) Math.sin(roll) * z, cx = i % 2 == 0 ? .92f : .38f, cz = i % 2 == 0 ? .38f : -.92f;      // two ways of facing, so some are always seen
-            for (int k = 0; k < 4; k++) {
-                float sx = k == 0 || k == 3 ? -1 : 1, sy = k < 2 ? -1 : 1, px = sx * c - sy * n, py = sx * n + sy * c;
-                out.vertex(Layer.LIGHT, x + px * cx, y + py, w + px * cz, u(CloverPainter.MOTE, sx < 0 ? 0 : 1), v(CloverPainter.MOTE, sy < 0 ? 0 : 1), 0, 1, 0, .85f * gather);
-            }
+    /**
+     * A place in the air round the book, never over it: on its outline (as wide as the open book for {@code k} 1, the closed one for .6), pushed {@code gap} outwards.
+     * Leaves x and y in {@link #p}.
+     */
+    private void around(float a, float k, float gap) {
+        float c = (float) Math.cos(a), n = (float) Math.sin(a), w = 10.8f * k, h = 8, to = 1 / Math.max(Math.abs(c) / w, Math.abs(n) / h);
+        p[0] = 8 + c * (to + gap); p[1] = 8 + n * (to + gap);
+    }
+
+    /**
+     * The stars that circle a book, twinkling like the shards round Shishou's blade ({@link ExSingularity#shard}). They come in {@link #TONES} tones of the magic's colour, one call each.
+     * @param k how wide they circle (1 = the open book)
+     */
+    public void stars(Sink out, int count, int tone, int seed, float time, float k, float alpha) {
+        if (alpha <= .01f) return;
+        for (int i = tone; i < count; i += TONES) {
+            ExSingularity.shard(i, count, (time + (seed & 1023)) * .6f, 1, star);
+            float h = (.7f + 1.2f * star[3]) * (.6f + .4f * k), w = h * .8f;
+            around((float) Math.atan2(star[2], star[0]), k, h + 3 * star[1]);
+            for (int plane = 0; plane < 2; plane++) card(out, Layer.STAR, p[0], p[1], 9, plane == 0 ? w : 0, plane == 0 ? 0 : w, h, alpha * (.35f + .65f * star[3]));
         }
+    }
+
+    /**
+     * The dark round a devil's book: a wreath of soft black puffs that stands in the plane of the book, so it only shows past its outline, and thins out upwards and outwards.
+     * {@code k} as for the stars; {@code embers} = only the few that glow.
+     */
+    public void smoke(Sink out, CloverMesh.Body b, float open, int count, int seed, float time, float k, float alpha, boolean embers) {
+        if (alpha <= .01f) return;
+        for (int i = embers ? 1 : 0; i < count; i += embers ? 4 : 1) {
+            float t = rnd(seed, i + 300) + time * (.004f + .002f * rnd(seed, i + 320)), u = t - (float) Math.floor(t), a = 6.283f * (i + .4f * rnd(seed, i + 340)) / count + time * .005f;
+            float h = (4.4f + 3.6f * u) * (.4f + .6f * k) * (embers ? .6f : 1), fade = alpha * (float) Math.sin(Math.PI * u) * (embers ? .5f : .85f);
+            around(a, k, .12f * h + 1.2f * u);
+            float x = p[0], y = p[1] + (p[1] > 8 ? 1.6f * u : 0), z = 8;
+            if (k >= 1) { CloverPose.behind(p, tmp, b, open, x < 8, Math.abs(x - 8)); z = p[1]; }
+            card(out, embers ? Layer.EMBER : Layer.SMOKE, x, y, z, h, 0, h, fade);
+        }
+    }
+
+    private static void card(Sink out, Layer layer, float x, float y, float z, float ax, float az, float h, float alpha) {
+        out.vertex(layer, x - ax, y - h, z - az, 0, 1, 0, 1, 0, alpha); out.vertex(layer, x + ax, y - h, z + az, 1, 1, 0, 1, 0, alpha);
+        out.vertex(layer, x + ax, y + h, z + az, 1, 0, 0, 1, 0, alpha); out.vertex(layer, x - ax, y + h, z - az, 0, 0, 0, 1, 0, alpha);
     }
 
     private static float rnd(int seed, int i) {
