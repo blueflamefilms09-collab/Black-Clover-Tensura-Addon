@@ -153,3 +153,12 @@ Each one has its own server setting (on or off). The server decides; state is pe
 7. Grimoire allowed: yes or no.
 8. Sword-first bonus: does "before anyone else" mean (a), (b) or (c) (section 4b)?
 9. Which bond buffs to keep, and their numbers.
+
+## Owner's answers (2026-12-24, spoken)
+1. Names: yes. 2. Choice A (three real Tensura races): yes. 3. Novel-only middle step and step 3: yes.
+4. Not understood: explained in plain words, answer pending (recommendation: one Unique skill at step 3).
+5. Research how TR Nightmares does its ears and tails first (section 1b already has what the jars show: data files, cube trees, sway, player-picked style and colours; we build our own, never copy: All Rights Reserved).
+6. Advancements: Skills tab: yes.
+7. Grimoire: "maybe". Working default: allowed, with a server setting to forbid it.
+8. Not understood: explained, answer pending (recommendation: (a), whoever holds the sword right now).
+9. Bond buffs: yes ("?"): keep Twin Cast, Shared Skills, Sword Armour; Black Thunder Blade and Faster Bond Growth waiting for a clearer yes. Numbers come after a first try.
