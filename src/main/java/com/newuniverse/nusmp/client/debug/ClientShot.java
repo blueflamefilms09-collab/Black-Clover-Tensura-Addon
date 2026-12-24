@@ -337,7 +337,7 @@ public final class ClientShot {
             case 400 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
-                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty easy", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
                     var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
                     if (ex != null) { ex.setMagicule(1.0e8); ex.markDirty(); }
                     var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
