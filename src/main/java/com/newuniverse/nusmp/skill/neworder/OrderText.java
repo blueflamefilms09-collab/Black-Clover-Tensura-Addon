@@ -8,6 +8,11 @@ import net.minecraft.network.chat.Component;
 public final class OrderText {
     private OrderText() {}
 
+    /** How long a rule stands for this owner, in seconds; 0 = until dropped. */
+    public static int seconds(Rule r, boolean themis, double mastery) {
+        return (r == Rule.WEAPON && OrderConfig.flagSwords() ? OrderRules.swordTicks(themis, mastery) : OrderRules.ticks(r, themis, mastery, false)) / 20;
+    }
+
     public static MutableComponent gives(Rule r, int shape, boolean themis, double mastery) {
         if (r == Rule.BIND && !OrderConfig.bindChains()) return Component.translatableWithFallback("anime_multiverse.neworder.gives.bind.waits", "if it moves, it is held for %s s", OrderRules.BIND_HOLD_TICKS / 20);
         if (r == Rule.FOOTING && OrderRules.flies(themis, mastery)) return Component.translatableWithFallback("anime_multiverse.neworder.gives.footing.flies", "walk on air, or press jump twice to fly; sneak to come down. No fall damage");

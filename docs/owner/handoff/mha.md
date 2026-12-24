@@ -35,3 +35,13 @@ Mock-up the owner approved ("Build the Giant copy"): `docs/owner/mha/giant_copy.
 **COST** One player model and one item more per standing Giant; one arm per blow, at most 16.
 **TESTS** NewOrderLayerTest with the setting both ways and 458 file-scan tests run locally; compile: CI. No server change, so no new self-test.
 **CAVEATS** Not seen in a game. No armour on the copy; its held item is solid, not see-through; it is not drawn while its owner is off screen.
+
+## New Order: The Orders screen (stars-and-stripes menu)
+
+- NEW: a screen with every rule and form on a waving American flag design. Open the rule wheel (`;`), click "The Orders" in the top left. Click a form to put it on the skill key. Mouse wheel changes rule.
+- NEW: client setting `flagWaves` (false = the flag hangs still) in `nusmp/nusmp-neworder-client.toml`.
+- CHANGED: the pick packet now carries the chosen form; the server checks it is open before using it (network version 3).
+- FIXED: the wheel and rule card said the Weapon rule lasts until dropped; with flag swords it lasts 45 to 90 s.
+- KEPT: the rule wheel, hold/tap on the skill key.
+- Cost: client only while open, about 1000 flat quads for the flag; no server tick work. Admin: nothing new to test with (use `/skilltest`).
+- Not seen in a game yet.
