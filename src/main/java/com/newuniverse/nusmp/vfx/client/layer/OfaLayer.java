@@ -58,7 +58,6 @@ public final class OfaLayer extends AbstractVfxLayer {
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
                 int id = (int) inst.payload.power();
                 var foe = id > 0 ? ctx.level.getEntity(id) : null;
-                if (id > 0 && foe == null) return;
                 Vector3f end = ctx.rel(foe != null ? foe.getPosition(ctx.partialTick).add(0, foe.getBbHeight() * 0.55, 0) : inst.payload.to());
                 Vector3f start = new Vector3f(at).add(0, 1.15f, 0);
                 if (end.distanceSquared(start) > 40 * 40) return;

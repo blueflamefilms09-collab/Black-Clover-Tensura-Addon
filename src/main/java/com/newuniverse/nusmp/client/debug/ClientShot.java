@@ -358,10 +358,12 @@ public final class ClientShot {
             case 408 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 409; wait = 80; }
             case 409 -> { smash(mc, p, 0); stage = 410; wait = 5; }
             case 410 -> { shot(mc, "ofa_5_first_person"); stage = 411; wait = 90; }                      // the whips too: from behind, the body hides them
-            case 411 -> { whip(mc, p, false); stage = 412; wait = 6; }
-            case 412 -> { shot(mc, "ofa_6_whip_pull"); stage = 413; wait = 260; }
-            case 413 -> { whip(mc, p, true); stage = 414; wait = 10; }
-            case 414 -> { shot(mc, "ofa_7_whip_hold"); stage = 99; wait = 10; }
+            case 411 -> { whipFoe(mc, p); stage = 412; wait = 40; }                                 // the foe first, so the client has it before the press
+            case 412 -> { whip(mc, p, false); stage = 413; wait = 8; }
+            case 413 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_6_whip_pull"); stage = 414; wait = 260; }
+            case 414 -> { whipFoe(mc, p); stage = 415; wait = 40; }
+            case 415 -> { whip(mc, p, true); stage = 416; wait = 20; }
+            case 416 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_7_whip_hold"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -894,18 +896,22 @@ public final class ClientShot {
         });
     }
 
-    /** Blackwhip on a foe 8 blocks ahead: a tap (pull), or sneak and press (hold). */
-    private static void whip(Minecraft mc, net.minecraft.world.entity.player.Player p, boolean hold) {
-        mc.gui.clear();
-        mc.gui.getChat().clearMessages(false);
-        mc.getToasts().clear();
+    /** A still zombie 8 blocks ahead. */
+    private static void whipFoe(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        p.setXRot(5);
         onServer(mc, p, sp -> {
             var cmd = sp.createCommandSourceStack().withPermission(2);
             sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[type=zombie]");
             sp.setXRot(5);
             sp.server.getCommands().performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^8 {NoAI:1b,PersistenceRequired:1b}");
         });
-        p.setXRot(5);
+    }
+
+    /** Blackwhip: a tap (pull), or sneak and press (hold). */
+    private static void whip(Minecraft mc, net.minecraft.world.entity.player.Player p, boolean hold) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
         onServer(mc, p, sp -> {
             var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
             if (i == null) return;
