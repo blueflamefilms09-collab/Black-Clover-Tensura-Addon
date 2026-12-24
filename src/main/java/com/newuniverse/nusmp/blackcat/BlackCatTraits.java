@@ -148,6 +148,7 @@ final class BlackCatTraits {
             if (now - s.pounceAt <= 60) e.setAmount(e.getAmount() * (float) (1 + c.pounceDamage));
             s.pounceAt = 0;
         }
+        if (BlackCatAwakening.active(p)) { e.setAmount(BlackCatAwakening.melee(p, e.getEntity(), e.getAmount())); return; }   // replaces the chance proc while on
         int oneIn = step == 1 ? c.sparkOneIn : c.boltOneIn;
         double extra = oneIn > 0 ? BlackCatRules.lightning(step, p.getRandom().nextInt(oneIn), c.sparkDamage, c.boltDamage) : 0;
         if (extra > 0) {

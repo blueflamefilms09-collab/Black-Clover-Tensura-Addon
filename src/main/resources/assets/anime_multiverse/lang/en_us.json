@@ -1,4 +1,13 @@
 {
+  "anime_multiverse.skill.black_thunder_awakening": "Black Thunder Awakening",
+  "anime_multiverse.skill.black_thunder_awakening.description": "Intrinsic. Awaken the black lightning: speed, power and arcs on every hit. While awakened: Blackbolt Step and Thunder Fang.",
+  "anime_multiverse.skill.mode.black_thunder.awaken": "Awaken",
+  "anime_multiverse.skill.mode.black_thunder.step": "Blackbolt Step",
+  "anime_multiverse.skill.mode.black_thunder.fang": "Thunder Fang",
+  "anime_multiverse.black_cat.awakening.learned": "The black thunder answers you.",
+  "anime_multiverse.black_cat.awakening.cooldown": "Not ready yet.",
+  "anime_multiverse.black_cat.awakening.need": "Awaken the black thunder first.",
+  "anime_multiverse.black_cat.awakening.no_target": "Nothing in reach.",
   "anime_multiverse.black_cat.deaths_edge": "Death's Edge: not yet.",
   "subtitles.entity.anime_multiverse.zagred_word": "Zagred speaks",
   "subtitles.entity.anime_multiverse.zagred_seal": "Zagred commands stillness",

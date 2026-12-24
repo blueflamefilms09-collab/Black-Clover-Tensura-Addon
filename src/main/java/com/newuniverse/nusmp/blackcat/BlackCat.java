@@ -43,6 +43,8 @@ public final class BlackCat {
         NeoForge.EVENT_BUS.addListener(BlackCatDeeds::onDamaged);
         NeoForge.EVENT_BUS.addListener(BlackCatDeeds::onDeath);
         BlackCatTraits.register(NeoForge.EVENT_BUS);
+        com.newuniverse.nusmp.skill.BlackCatSkills.init();          // before the skill registry opens
+        BlackCatAwakening.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(BlackCat::onCommands);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> syncMenu());
         BlackCatSelfTests.register();
@@ -95,7 +97,8 @@ public final class BlackCat {
                                 .then(Commands.argument("n", IntegerArgumentType.integer(-1000, 1000)).executes(BlackCat::deed)))))
                 .then(Commands.literal("ready").then(Commands.argument("player", EntityArgument.player()).executes(c -> {
                     BlackCatTraits.ready(EntityArgument.getPlayer(c, "player"));
-                    return say(c, "Hunter's Nose and Death's Edge are ready again");
+                    BlackCatAwakening.ready(EntityArgument.getPlayer(c, "player"));
+                    return say(c, "Hunter's Nose, Death's Edge and Black Thunder are ready again");
                 })))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }

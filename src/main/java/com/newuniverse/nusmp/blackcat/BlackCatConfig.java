@@ -59,6 +59,31 @@ public class BlackCatConfig extends ManasConfig {
     @Comment("Step 3: a killing blow leaves 1 HP, once per this many seconds. 0 = off.")
     public int deathsEdgeWaitSeconds = 600;
 
+    @Comment("Step 3: the Black Thunder Awakening skill. false = nobody has it.")
+    public boolean awakening = true;
+    public int awakeningSeconds = 30;
+    public int awakeningWaitSeconds = 120;
+    @Comment("While awakened: movement speed and melee damage bonus (0.3 = +30%).")
+    public double awakeningSpeed = 0.3;
+    public double awakeningMelee = 0.2;
+    @Comment("While awakened: black lightning damage on every melee hit, also dealt to one more foe within awakeningJump blocks.")
+    public double awakeningHit = 6;
+    public double awakeningJump = 3;
+    @Comment("Cost: share of max aura each second (0.01 = 1%), and health points every few seconds (never below 2 points).")
+    public double awakeningAuraPerSecond = 0.01;
+    public int awakeningHpEverySeconds = 5;
+    public double awakeningHpCost = 2;
+    public double awakeningEndHeal = 6;
+    @Comment("Blackbolt Step: dash length, damage, how many foes, wait.")
+    public double stepBlocks = 8;
+    public double stepDamage = 10;
+    public int stepTargets = 4;
+    public int stepWaitSeconds = 3;
+    @Comment("Thunder Fang: damage to one foe up close, how long it cannot heal, wait.")
+    public double fangDamage = 30;
+    public int fangHealStopSeconds = 5;
+    public int fangWaitSeconds = 12;
+
     public BlackCat BlackCat = new BlackCat();
     public BlackTiger BlackTiger = new BlackTiger();
     public CelestialTiger CelestialTiger = new CelestialTiger();

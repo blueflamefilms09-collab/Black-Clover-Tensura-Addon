@@ -19,6 +19,7 @@ final class BlackCatSelfTests {
     static void register() {
         SelfTests.register("blackcat.races", BlackCatSelfTests::races);
         SelfTests.register("blackcat.player", BlackCatSelfTests::player);
+        SelfTests.register("blackcat.awakening", BlackCatSelfTests::awakening);
     }
 
     private static Result races(MinecraftServer server) {
@@ -33,6 +34,26 @@ final class BlackCatSelfTests {
             if (BlackCatDeeds.requirements(step, null).isEmpty()) return Result.fail("step " + step + " has no requirements");
         }
         return Result.ok("three races registered, save and load, beastfolk family, requirements listed");
+    }
+
+    private static Result awakening(MinecraftServer server) {
+        var skill = com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER;
+        if (!BlackCatConfig.get().enabled || !BlackCatConfig.get().awakening) return Result.ok("turned off on this server");
+        ServerLevel level = server.overworld();
+        Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 2, 0);
+        ServerPlayer p = SelfTests.standIn(level, "black_thunder", at.x, at.y, at.z);
+        var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p);
+        if (skills == null || !RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(3), false)) return Result.ok("NOT exercised (the stand-in has no ManasCore storage)");
+        try {
+            BlackCatAwakening.reconcile(p);
+            if (skills.getSkill(skill.getId()).isEmpty()) return Result.fail("step 3 did not get the skill");
+            RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(1), false);
+            BlackCatAwakening.reconcile(p);
+            if (skills.getSkill(skill.getId()).isPresent()) return Result.fail("the skill stayed after leaving step 3");
+            return Result.ok("the skill comes with step 3 and leaves with it");
+        } finally {
+            RaceAPI.getRaceFrom(p).setRace(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", "human"), false);
+        }
     }
 
     private static Result player(MinecraftServer server) {

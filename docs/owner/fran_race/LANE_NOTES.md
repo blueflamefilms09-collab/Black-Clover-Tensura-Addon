@@ -28,3 +28,10 @@ a small packet only when the step changes or a player comes into view. **Not see
 (1 in 8 for +2 at step 1; 1 in 5 for +4 from step 2), Storm Hide, Pounce, lightning immunity and Death's Edge at step 3. **REPLACED:** nothing. All numbers in `nusmp/black_cat_race` (`traits=false` turns all off).
 **Admin:** `/blackcat ready <player>` clears the two waits. **Cost:** per Black Cat one check every 2 s; Hunter's Nose at most 16 mobs, one packet each, at most once per 20 s; lightning a few vanilla particles per proc.
 **Own reading:** lightning and pounce bonus work on plain melee attacks only; pounce distance is set by a take-off boost worked out from vanilla drag, **not measured in a game**.
+
+## Slice 4: Black Thunder Awakening (look and numbers approved by the owner)
+
+**NEW:** skill `anime_multiverse:black_thunder_awakening` (intrinsic; modes Awaken, Blackbolt Step, Thunder Fang), `blackcat/BlackCatAwakening`, icon `textures/skill/black_thunder_awakening.png` (script pixel art).
+It comes with step 3 and leaves with it. **REPLACED:** while awakened, the every-hit lightning replaces the 1-in-5 proc. **KEPT:** everything else. All numbers in `nusmp/black_cat_race` (`awakening=false` removes the skill).
+**Effects** are the mod's own shapes (following black arcs, violet lightning, dark slash), so they differ from the preview drawing. **Admin:** `/skilltest` (from the registry), `/blackcat ready <player>`.
+**Cost:** per awakened player one aura write and one effect packet a second; one mob search per melee hit (3 blocks) and per dash. **Not seen in a game.**
