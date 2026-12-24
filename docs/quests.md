@@ -125,6 +125,8 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `party.krena.move` | move id (e.g. `overlord_sword`) | Krena uses one of her own moves: skill/KrenaSkill |
 | `mode.entered` | step name (`trial`, `purgatory`, `abyss`, `hell`) | A player reaches a step of the mode ladder: modeladder/ModeLadder |
 | `mode.hell_level` | `100` | A player reaches Hell level 100: modeladder/ModeLadder |
+| `mega.stairs_earned` | (none) | A player opens a dungeon floor's sealed stairs by its goal (not by waiting): labyrinth/mega/goal/DungeonGoals |
+| `mega.elite` | (none) | A player defeats a dungeon elite: labyrinth/mega/enc/FloorElite |
 
 Keys marked *extra* are not in the original list: `spell.distinct` (counter of distinct magics cast), `grimoire.kingdom`, `arena.victory` with arg `norelic`, and the `boss.phase` argument form `<boss>:<stage>`. Until the Java side fires them the advancements that need them (the `magic/distinct_*` ladder and `challenges/all_magic`, the four kingdom advancements, `challenges/norelic`) cannot be earned; every other advancement and quest works without them.
 

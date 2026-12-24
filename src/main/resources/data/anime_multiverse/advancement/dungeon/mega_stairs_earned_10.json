@@ -1,0 +1,35 @@
+{
+  "parent": "anime_multiverse:dungeon/mega_stairs_earned",
+  "display": {
+    "icon": {
+      "id": "minecraft:ominous_trial_key"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_stairs_earned_10.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.dungeon.mega_stairs_earned_10.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_mega_stairs_earned": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "mega.stairs_earned",
+        "count": 10
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_mega_stairs_earned"
+    ]
+  ],
+  "rewards": {
+    "experience": 100
+  }
+}

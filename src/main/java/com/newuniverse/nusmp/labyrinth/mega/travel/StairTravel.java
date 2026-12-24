@@ -100,6 +100,10 @@ public final class StairTravel {
             cool(level, p, REFUSED_COOLDOWN);
             return;
         }
+        if (forward && !com.newuniverse.nusmp.labyrinth.mega.goal.DungeonGoals.mayPass(level, p, s)) {   // 7.34.0: the stairs are earned (it says what is missing)
+            cool(level, p, REFUSED_COOLDOWN);
+            return;
+        }
         if (forward) goOn(level, data, p, s);
         else goBack(level, data, p, s);
     }
