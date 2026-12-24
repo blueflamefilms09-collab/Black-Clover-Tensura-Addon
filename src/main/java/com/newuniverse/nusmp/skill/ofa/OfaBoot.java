@@ -41,6 +41,9 @@ public final class OfaBoot {
         done = true;
         EFFECTS.register(modBus);
         modBus.addListener(OfaNet::registerPayloads);
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) -> {
+            if (e.getEntity() instanceof ServerPlayer p && p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
+        });
         NeoForge.EVENT_BUS.addListener((LivingFallEvent e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             var i = OneForAllSkill.of(p);

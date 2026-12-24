@@ -186,7 +186,7 @@ public class OneForAllSkill extends NUSkill {
 
     // ------------------------------------------------------------------ Full Cowl
     @Override public boolean canBeToggled(ManasSkillInstance inst, LivingEntity e) { return true; }
-    @Override public boolean canTick(ManasSkillInstance inst, LivingEntity e) { return true; }
+   
 
     @Override
     public void onToggleOn(ManasSkillInstance inst, LivingEntity e) {
@@ -198,11 +198,12 @@ public class OneForAllSkill extends NUSkill {
 
     @Override public void onToggleOff(ManasSkillInstance inst, LivingEntity e) { uncowl(e); }
 
-    @Override
-    public void onTick(ManasSkillInstance inst, LivingEntity e) {
-        if (!(e instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
-        if (!inst.isToggled() || !on(p) || !p.isAlive()) { uncowl(p); return; }
-        cowl(inst, p);
+    /** Every half second, from the player's own tick (ManasCore's skill tick is too slow to keep the lightning lit). One map look-up for a player without the skill. */
+    public static void cowlTick(ServerPlayer p) {
+        var inst = of(p);
+        if (inst == null) return;
+        if (inst.isToggled() && p.isAlive() && NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) cowl(inst, p);
+        else uncowl(p);
     }
 
     /** Full Cowl never runs over the safe power, so walking round never hurts. The attributes are transient; the lightning is one packet every half second. */

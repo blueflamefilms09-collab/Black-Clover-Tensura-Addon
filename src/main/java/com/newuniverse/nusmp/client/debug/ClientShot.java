@@ -337,7 +337,7 @@ public final class ClientShot {
             case 400 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
-                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
                     var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
                     if (ex != null) { ex.setMagicule(1.0e8); ex.markDirty(); }
                     var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
@@ -348,7 +348,7 @@ public final class ClientShot {
                 });
                 stage = 401; wait = 60;
             }
-            case 401 -> { mc.setScreen(null); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 402; wait = 30; }
+            case 401 -> { mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 402; wait = 30; }
             case 402 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 403; wait = 10; }
             case 403 -> { smash(mc, p, 0); stage = 404; wait = 5; }
             case 404 -> { shot(mc, "ofa_2_punch"); stage = 405; wait = 80; }
@@ -857,6 +857,9 @@ public final class ClientShot {
 
     /** A zombie that stands still 3 blocks ahead, then the skill key held for {@code held} ticks. */
     private static void smash(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
         onServer(mc, p, sp -> {
             var cmd = sp.createCommandSourceStack().withPermission(2);
             sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[type=zombie]");
