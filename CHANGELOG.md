@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.35.3: Robes, hip plates and horns lean the right way
+
+- **FIXED, looks:** parts of 13 follower armours (Aurora Maid, Cinder Sage, Clockwork, Crimson Sovereign, Dawnbreaker, Ember Archmage, Gale Lancer, Hollow Star, Last Bulwark, Stonehide, Veil Empress, War Doll, Winterfang) and four dungeon characters (Jean du Vix, Legendary Skeleton, Elder Zombie Spearer, Ogre Zombie) were tilted the wrong way: robes and hip plates cut into the legs, horns bent inward. They flare out now, as they were designed.
+- **KEPT:** every colour, face, texture, part and number; only the angle of the wrong parts changed. Cloaks, hoods and hats that were already right are untouched.
+- **COST:** none (same models, same number of cubes).
+- **ADMIN / TESTS:** no new commands; `TiltedPartsTest` keeps robes and hip plates from leaning into the legs again.
+- **NOT DONE / caveats:** checked with the preview tool set to draw like the game, not seen in a real game yet.
+
 ## 7.35.2: The last failing server checks
 
 - **FIXED, monster squads:** when a squad's leader falls, the survivors now lose their nerve, as the rules of 1.99.0 say: the front line gets angry (25% faster, hits 30% harder), shooters and healers run. It never happened before, because the squad chose a new leader first. No number changed. Setting `moraleBreak` (`mixed`, `flee`, `enrage`).
