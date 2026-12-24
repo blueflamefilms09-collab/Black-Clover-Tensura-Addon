@@ -27,9 +27,21 @@ def sheet(m, low, high, thick, colour, lit=True, caps=(True, True), torn=None):
         if caps[0]: m.face((F[0], F[1], B[1], B[0]), colour(i), -up, lit)
         if caps[1]: m.face((F[3], F[2], B[2], B[3]), colour(i), up, lit)
 
-def lily(m, c, up, size, open_, colour=LACE, n=6, turn=0.):
-    """her flower: n thick petals round an axis (open_ 0 = bud, 1 = flat) and a gold heart."""
+def tint(c, d, k): return sum(int((c >> s & 255) * (1 - k) + (d >> s & 255) * k) << s for s in (0, 8, 16, 24))
+def blend(m, p, colours, n):
+    """one face whose four corners have their own colour (OrderMesh does this inside `ball`; `face` needs the same four colours): soft steps between two bands without more quads."""
+    p = np.stack(p); mid = p.mean(0); n = unit(n)
+    if n @ (m.eye - mid) > 0: k = .62 + .38 * max(0, n @ unit(V(.35, .85, .40))); m.quads.append((((mid - m.eye) ** 2).sum(), p, np.stack([m.rgba(c, k) for c in colours])))
+
+def lily(m, c, up, size, open_, n=6, turn=0., thick=.018, caps=True, heart=True):
+    """her flower: n petals in two parts that curl outwards (open_ 0 = bud, 1 = wide open), gold at the root, white at the tip, and a gold heart."""
     up = unit(up); x, y = m.across(up)
     for k in range(n):
-        a = turn + tau * k / n; out = x * cos(a) + y * sin(a); lean = .25 + 1.15 * open_; d = up * cos(lean) + out * sin(lean); m.gem(c + d * size * .55, d, size * .2, size, colour, pi / 4)
-    m.cube(c + up * size * .12, size * .1, GOLD, lit=False)
+        a = turn + tau * k / n; out = x * cos(a) + y * sin(a); side = -x * sin(a) + y * cos(a); l1, l2 = .15 + .75 * open_, .15 + 1.75 * open_
+        root = c + out * size * .07; mid = root + (up * cos(l1) + out * sin(l1)) * size * .55; tip = mid + (up * cos(l2) + out * sin(l2)) * size * .5; w = (.06, .21, .05)
+        if caps: sheet(m, [q - side * size * e for q, e in zip((root, mid, tip), w)], [q + side * size * e for q, e in zip((root, mid, tip), w)], thick, lambda i: (LACE, 0xFFFFFFFF)[i])
+        else:
+            for (p, e, c0), (q, f, c1) in (((root, w[0], GOLD), (mid, w[1], LACE)), ((mid, w[1], LACE), (tip, w[2], 0xFFFFFFFF))):
+                nn = np.cross(side, q - p)
+                for g in (1, -1): blend(m, [p - side * size * e, p + side * size * e, q + side * size * f, q - side * size * f], (c0, c0, c1, c1), nn * g)
+    if heart: m.cube(c + up * size * .24, size * .1, GOLD, lit=False)

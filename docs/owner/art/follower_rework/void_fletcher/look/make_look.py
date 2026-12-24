@@ -2,31 +2,38 @@
   python3 -B make_look.py     -> void_fletcher.png (skin), _parts / _armour .geo.json + .png + _glow.png, and *_flat.geo.json (the same cubes on the bones today's loader reads)
 The model faces -z, her right hand is -x, 1 texel = 1 unit. Bones sway_* and float_* are the moving groups (DESIGN.md)."""
 import json, math, os, sys
+import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(HERE, *[".."] * 6, "npc_skin_guide", "tools"))
 from PIL import Image
 from skin_kit import Skin, Armour, ramp
+from skin_render import rot as turn
 from heads import paint_head
 
 GLOWS = ["#7a2fd0", "#a14df0", "#cc84ff", "#e8c2ff", "#fff4ff"]
-MATS = {"s": ramp("#f7e0d6", .7), "h": ramp("#d2ccec", 1.35), "k": ramp("#3b2b66", 1.25), "v": ramp("#7438bd", 1.1), "g": ramp("#d8a850", .8), "d": ramp("#221b33", 1.3), "p": ramp("#8f86ad", 1.1), "x": GLOWS}
+# s = the skin tone of today's skin, its own five colours; j = the darker lilac of the hair's lower ends and gaps
+MATS = {"s": ["#b9806f", "#d9a78c", "#f1cbab", "#fbe0c6", "#fff0dc"], "h": ramp("#d8d2f0", 1.2), "j": ramp("#a596cf", 1.1), "k": ramp("#3b2b66", 1.25), "v": ramp("#7438bd", 1.1), "g": ramp("#d8a850", .8), "d": ramp("#221b33", 1.3), "p": ramp("#8f86ad", 1.1), "x": GLOWS}
 solid = lambda w, h, m: [m * w] * h
 
 # ------------------------------------------------------------------ skin
 def skin():
     s = Skin(MATS, slim=True); paint_head(s, "charlotte", "#7a2fd0", "#cc84ff", "#4b3f6b", "#b5afc9")
+    for o in (False, True): s.px("head", "front", 5, 2, ("h", 2), over=o)          # the template's one bare pixel above the brow
+    for x in (4, 5, 6): s.px("head", "front", x, 3, ("j", 0) if x > 4 else ("s", 1)); s.px("head", "front", x, 3, None, over=True)
     s.strip("body", ["ssss|ssssssss|ssss|kkkkkkkk", "kkss|kssssssk|sskk|kkkkkkkk", "kkkk|kkssssk" + "k|kkkk|kkkkkkkk"] + ["dddd|ddkggkdd|dddd|dddddddd", "dddd|ddkddkdd|dddd|dddddddd"] * 3 + ["dddd|dddddddd|dddd|dddddddd", "gggg|gggggggg|gggg|gggggggg", "kkkk|kkkkkkkk|kkkk|kkkkkkkk"], seed=4)
     s.cap("body", "top", ["kkkkkkkk"] * 2 + ["ssssssss"] * 2); s.cap("body", "bottom", ["kkkkkkkk"] * 4)
     s.strip("body", ["....|........|....|........", "....|g......g|....|........", "....|.g....g.|....|........", "....|..g..g..|....|........"] + ["....|........|....|........"] * 8, over=True, seed=9)
-    N = "....|...|....|..."
-    # her bow arm (right) is bare with two straps; the other wears a black sleeve
-    s.strip("arm_r", ["ssss|sss|ssss|sss", "ssss|sss|ssss|sss", "dddd|ddd|dddd|ddd", "ssss|sss|ssss|sss", "dddd|ddd|dddd|ddd", "ssss|sss|ssss|sss"] + ["dddd|ddd|dddd|ddd"] * 5 + ["ssss|sss|ssss|sss"], seed=5, mirror=False)
-    s.strip("arm_l", ["kkkk|kkk|kkkk|kkk"] * 5 + ["dddd|ddd|dddd|ddd"] * 6 + ["ssss|sss|ssss|sss"], seed=6)
+    N = "....|...|....|..."; S = "ssss|sss|ssss|sss"; D = "dddd|ddd|dddd|ddd"
+    # her bow arm (right) is bare with two straps; the other wears a black sleeve. The last three rows of both are the bare hand
+    s.strip("arm_r", [S, S, D, S, D, S, D, D, D, S, S, S], seed=5, mirror=False); s.strip("arm_l", ["kkkk|kkk|kkkk|kkk"] * 5 + [D] * 4 + [S] * 3, seed=6)
+    for a in ("arm_r", "arm_l"):                                                    # finger lines, and the shadow of the cuff
+        for f, w in (("front", 3), ("right", 4), ("left", 4), ("back", 3)):
+            for x in range(w): s.px(a, f, x, 9, ("s", 1)); s.px(a, f, x, 11, ("s", 1 if x % 2 else 2)); s.px(a, f, x, 10, ("s", 2 if x % 2 else 3))
     for a, t in (("arm_r", "s"), ("arm_l", "k")): s.cap(a, "top", [t * 3] * 4, mirror=False); s.cap(a, "bottom", ["sss"] * 4, mirror=False)
     s.strip("arm_l", ["vvvv|vvv|vvvv|vvv", "....|v.v|....|v.v"] + [N] * 10, over=True, seed=3)
     F = "ssss|ssss|ssss|ssss"; B = "dddd|dddd|dddd|dddd"
-    s.strip("leg_r", ["kkkk|kkkk|kkkk|kkkk", F, F, "dddd|dgdd|dddd|dddd"] + [B] * 8, seed=6, folds=.2); s.cap("leg_r", "top", ["kkkk"] * 4); s.cap("leg_r", "bottom", ["dddd"] * 4)
-    M = "....|....|....|...."; s.strip("leg_r", [M, M, "d..d|...d|d..d|d..."] + [M] + ["kkkk|kkkk|kkkk|kkkk", "k..k|k..k|k..k|k..k"] + [M] * 6, over=True, seed=12)
+    s.strip("leg_r", ["kkkk|kkkk|kkkk|kkkk", F, F] + [B] * 9, seed=6, folds=.2); s.cap("leg_r", "top", ["kkkk"] * 4); s.cap("leg_r", "bottom", ["dddd"] * 4)
+    M = "....|....|....|...."; s.strip("leg_r", [M] * 3 + ["kkkk|kkkk|kkkk|kkkk"] + [M] * 8, over=True, seed=12)      # one quiet cuff where the boot ends
     s.save(os.path.join(HERE, "void_fletcher.png"))
     g = Image.new("RGBA", (64, 64))                                          # eyes only: the game would need a skin glow pass, the sheet does not show it
     for x, y in ((13, 12), (13, 13), (10, 12), (10, 13)): g.putpixel((x, y), s.img.getpixel((x, y)))
@@ -67,78 +74,88 @@ def stars(rows, at):
         if rows[y][x] != ".": rows[y][x] = "x"
     return ["".join(r) for r in rows]
 
+def chain(a, bone, at, segs, seed, tip="h", root="h"):
+    """a hanging strand of 2 or 3 boxes, each turned a little more: segs = (width, length, depth, degrees back, degrees to her right). A box starts one unit inside the one above it."""
+    p = np.array(at, float); n = len(segs)
+    for i, (w, l, d, back, out) in enumerate(segs):
+        r = [back, 0, out]; m = ["hhj", "hjj", "jjj"][i + 3 - n] if tip == "j" else tip * 3
+        def rows(q, side):
+            out = [m[min(2, y * 3 // l)] * q for y in range(l)]; out = out if side or q < 3 or tip == "k" else [r[0] + "j" + r[2:] for r in out]
+            return out[:-1] + ["g" * q] if tip == "k" and i == n - 1 else out
+        a.box(bone, [p[0] - w / 2, p[1] - l, p[2] - d / 2], [w, l, d], {f: rows(w, 0) for f in ("front", "back")} | {f: rows(d, 1) for f in ("left", "right")} | {"top": [m[0] * w] * d, "bottom": [("g" if tip == "k" and i == n - 1 else m[2]) * w] * d}, 0, r, list(map(float, p)), seed=seed + i, lift=-1 if tip == "k" else 0)
+        p = p + turn(r) @ np.array([0, -(l - 1.), 0])
+    return p
+
 def parts():
     HP, BP = (0, 24, 0), (0, 24, 0)
-    a = Kit({"x_head": (None, HP, "x_head"), "sway_peak": ("x_head", (0, 33, 4), "x_head"), "sway_hair_r": ("x_head", (-4.5, 27, 2), "x_head"), "sway_lock_l": ("x_head", (4.6, 28, -4), "x_head"), "sway_lock_r": ("x_head", (-4.6, 28, -4), "x_head"),
+    a = Kit({"x_head": (None, HP, "x_head"), "sway_peak": ("x_head", (-1, 33, 4), "x_head"), "sway_hair_r": ("x_head", (-4.4, 25, 3), "x_head"), "sway_lock_l": ("x_head", (3.6, 27, -4.6), "x_head"), "sway_lock_r": ("x_head", (-3.6, 27, -4.6), "x_head"),
              "x_body": (None, BP, "x_body"), **{f"float_arrow_{i}": ("x_body", (2, 19, 8), "x_body") for i in range(4)}})
     H = "x_head"
-    # hood: black outside, a violet star lining one shell inside it, a gold-edged cowl that stands forward, a long point that falls back
-    side = lambda e: [e + "kkkkkkk" if e else "k" * 8] * 8
-    a.box(H, [-4, 24, -4], [8, 8, 8], {"right": ["kkkkkkkk"] * 7 + ["kkkkkkkk"], "left": ["kkkkkkkk"] * 8, "back": ["kkkkkkkk"] * 8, "top": ["kkkkkkkk"] * 8}, 1.35, seed=3)
+    # hood: black outside, a violet star lining one shell inside it. Two side cloths run on from its walls and lean back to the jaw, two roof cloths lie over the whole hood and slope down into the brim;
+    # the gold is only their one pixel front edge
+    a.box(H, [-4, 24, -4], [8, 8, 8], {f: ["kkkkkkkk"] * 8 for f in ("right", "left", "back", "top")}, 1.35, seed=3)
     a.box(H, [-4, 24, -4], [8, 8, 8], {"right": stars(["vvvvvvvv"] * 8, [(6, 2), (5, 5)]), "left": stars(["vvvvvvvv"] * 8, [(1, 3), (2, 6)]), "top": ["vvvvvvvv"] * 8}, 1.05, seed=5)
-    for sx in (-1, 1):                                                       # the cowl: a pointed arch of two posts and two roof plates, gold only on the front edge
-        o, n = ("right", "left") if sx < 0 else ("left", "right"); px = 5.6 * sx
-        a.box(H, [px - .5, 24, -6.6], [1, 8, 3], {o: ["kkg" if o == "right" else "gkk"] * 8, n: ["gvv" if n == "left" else "vvg"] * 8, "front": ["g"] * 8, "back": ["k"] * 8, "bottom": ["g"] + ["k"] * 2}, 0, [0, 0, -4 * sx], [px, 32, -5], seed=4)
-        a.box(H, [px - .5 if sx < 0 else px - 6.5, 31.6, -6.8], [7, 1, 4], {"front": ["g" * 7], "back": ["k" * 7], "top": ["k" * 7] * 3 + ["g" * 7], "bottom": ["v" * 7] * 4, "left": ["gkkk"], "right": ["kkkg"]}, 0, [0, 0, 22 * sx], [px, 32, -5], seed=6)
-    a.box(H, [-1.5, 32.4, -7.9], [3, 3, 1], {f: [".g.", "gxg", ".g."] for f in ("front", "back")} | {f: [".", "g", "."] for f in ("left", "right")} | {"top": [".g."], "bottom": [".g."]}, .1)
-    # the point: four cubes that rise, turn over and hang, each starting where the last one ends
-    y, z = 32.4, .5
-    for (w, h, l, deg), sd in zip(((8, 5, 5, 24), (6, 4, 5, -12), (4, 3, 5, -58), (2, 2, 4, -80)), (7, 8, 9, 10)):
-        f = lambda m, q: ["k" * m] * q; art = {"front": f(w, h), "back": f(w, h), "left": f(l, h), "right": f(l, h), "top": f(w, l), "bottom": f(w, l)}
-        if w == 2: art |= {"back": ["gg"] * 2, "left": ["kkkg"] * 2, "right": ["gkkk"] * 2, "top": ["gg"] + ["kk"] * 3, "bottom": ["kk"] * 3 + ["gg"]}
-        a.box("sway_peak", [-w / 2, y - h / 2, z], [w, h, l], art, .1, [deg, 0, 0], [0, y, z], seed=sd)
-        t = math.radians(deg); y += (l - 1) * math.sin(t); z += (l - 1) * math.cos(t)
-    # hair: a fringe swept over her right eye, two long locks, a stream that leaves the hood on her right
-    hair = lambda w, h, t=2: {f: [("h" * w)] * (h - t) + [("h" * max(1, w - 1 - i // 2)).ljust(w, ".") for i in range(t)] for f in ("front", "back")}
-    def lock(b, o, w, h, d, rot, pv, sd, t=2): a.box(b, o, [w, h, d], hair(w, h, t) | {f: ["h" * d] * h for f in ("left", "right")} | {"top": ["h" * w] * d}, 0, rot, pv, seed=sd)
-    lock(H, [-4.4, 26, -5.2], 2, 6, 1, [0, 0, -8], [-3.4, 32, -5], 11, 3); lock(H, [-2.6, 26.4, -5.5], 2, 6, 1, [0, 0, 10], [-1.2, 32, -5], 12, 3); lock(H, [-.6, 28.4, -5.2], 2, 4, 1, [0, 0, 30], [.6, 32, -5], 13); lock(H, [2, 29.6, -5.4], 3, 3, 1, [0, 0, 20], [3.4, 32, -5], 19)
-    lock("sway_lock_r", [-5.3, 15.5, -5], 2, 12, 2, [4, 0, 5], [-4.4, 28, -4], 14, 3); lock("sway_lock_l", [3.4, 17.5, -5], 2, 10, 2, [4, 0, -6], [4.4, 28, -4], 15, 3)
-    S = "sway_hair_r"
-    lock(S, [-7, 16, 0], 3, 13, 2, [12, 0, 27], [-4.6, 28, 1], 16, 3); lock(S, [-6.6, 14, 2.4], 3, 14, 2, [20, 0, 15], [-4.6, 28, 3], 17, 3); lock(S, [-6, 12, 4.6], 2, 13, 2, [26, 0, 40], [-4.6, 27, 4], 18, 3)
-    # the starlit quiver: four dark-star arrows that float in a fan over her left shoulder, points up
-    # the quiver of today's look, kept: lilac and black, slung across the back, with its three gold arrows; the star arrows rise out of it
+    for sx in (-1, 1):
+        o, n = ("right", "left") if sx < 0 else ("left", "right"); px = 5.3 * sx
+        a.box(H, [px - .5, 23, -7.4], [1, 11, 4], {o: ["kkkg" if o == "right" else "gkkk"] * 11, n: ["gvvv" if n == "left" else "vvvg"] * 11, "front": ["g"] * 11, "back": ["k"] * 11, "top": ["g"] + ["k"] * 3, "bottom": ["g"] + ["k"] * 3}, -.2, [13, 0, -4.5 * sx], [px, 33.4, -5], seed=4)
+        a.box(H, [-.15 if sx > 0 else -5.85, 35, -7.7], [6, 1, 13], {"front": ["g" * 6], "back": ["k" * 6], "top": ["k" * 6] * 12 + ["g" * 6], "bottom": ["v" * 6] * 13, "left": ["g" + "k" * 12], "right": ["k" * 12 + "g"]}, -.15, [3, 0, 24 * sx], [0, 35.6, -7], seed=6)
+    a.box(H, [-1.5, 33.1, -8.6], [3, 3, 2], {f: ["ggg", "gxg", "ggg"] for f in ("front", "back")} | {f: ["gg"] * 3 for f in ("left", "right")} | {"top": ["ggg"] * 2, "bottom": ["ggg"] * 2}, -.35, [0, 0, 45], [0, 34.6, -7], seed=8)
+    # the hood's point: a narrowing tail in the hood's own cloth, off centre to her right, one gold pixel at its end
+    e = chain(a, "sway_peak", (-.4, 34.2, 3.2), ((6, 5, 3, 66, 3), (3, 5, 2, 28, 14), (2, 4, 1, 8, 24)), 7, "k")
+    # hair. Fringe: one plate that covers her right eye completely, one strand over it, a short sweep the other way. Gaps are painted in the darker lilac
+    a.box(H, [-4.6, 25.2, -5.15], [5, 8, 1], {f: r if f == "front" else [q[::-1] for q in r] for f in ("front", "back") for r in [["hhhhh", "hhjhh", "hhjhh", "hhjhh", "hhjhh", "hhjhh", "jhjhj", "jjjjj"]]} | {f: ["h"] * 6 + ["j"] * 2 for f in ("left", "right")}, 0, seed=11)
+    a.box(H, [-1.9, 27.2, -5.85], [2, 6, 1], {f: ["hh", "hh", "hh", "hh", "hj", "jj"] for f in ("front", "back")} | {f: ["h"] * 4 + ["j"] * 2 for f in ("left", "right")} | {"bottom": ["jj"]}, 0, [0, 0, -14], [-.4, 33, -5.4], seed=12)
+    a.box(H, [.2, 30, -5.5], [5, 3, 1], {f: r if f == "front" else [q[::-1] for q in r] for f in ("front", "back") for r in [["hhhhh", "hhhjh", "jjjjj"]]} | {f: ["h", "h", "j"] for f in ("left", "right")} | {"bottom": ["jjjjj"]}, 0, [0, 0, 7], [.4, 32.8, -5], seed=13)
+    # two locks down the chest, inside the shoulders, and the stream: it starts inside the hood and comes out under its rim on her right
+    chain(a, "sway_lock_l", (4, 28, -5.1), ((2, 7, 2, 3, 3), (1, 6, 1, 0, 9)), 14, "j"); chain(a, "sway_lock_r", (-4, 27, -5.1), ((2, 7, 2, 3, -2), (1, 7, 1, 0, -7)), 16, "j")
+    chain(a, "sway_hair_r", (-3.9, 25, 2.7), ((3, 7, 2, 25, 17), (2, 7, 2, 22, 29), (1, 5, 1, 4, 10)), 18, "j"); chain(a, "sway_hair_r", (-3.6, 24.6, 3.6), ((2, 8, 2, 30, 24), (1, 7, 1, 14, 38)), 22, "j")
+    # the quiver of today's look, kept: lilac and black, slung across the back, with its three gold arrows; four dark-star arrows float up out of it in a fan over her left shoulder
     q = dict(rot=[0, 0, 47], pivot=[2, 19, 8])
     a.box("x_body", [.5, 8.6, 6.9], [3, 12, 2], {f: ["ggg"] + ["pdp"] * 9 + ["ppp", "ggg"] for f in ("front", "back")} | {f: ["gg"] + ["pp"] * 10 + ["gg"] for f in ("left", "right")} | {"top": ["ddd"] * 2, "bottom": ["ggg"] * 2}, 0, seed=41, **q)
     a.box("x_body", [.5, 20.6, 7.4], [3, 3, 1], {"front": ["..g", ".gg", "ggg"], "back": ["g..", "gg.", "ggg"], "left": ["g"] * 3, "right": [".", ".", "g"], "top": ["g.g"]}, 0, seed=42, **q)
-    for i, (deg, r, up) in enumerate(((14, 4, 0), (36, 4.6, 0), (58, 4.6, 0), (80, 4, 0))):
-        b, o = f"float_arrow_{i}", (2, 19, 8 + .9 * (i % 2)); x, y, z = o; k = dict(rot=[0, 0, deg], pivot=list(o))
+    for i, (deg, r) in enumerate(FAN):
+        b, o = f"float_arrow_{i}", (2, 19, 8 + 1.2 * (i % 2)); x, y, z = o; k = dict(rot=[0, 0, deg], pivot=list(o))
         a.box(b, [x - .5, y + r + 2, z - .5], [1, 9, 1], {f: ["d", "v", "d", "d", "d", "d", "d", "v", "g"] for f in ("front", "back", "left", "right")}, 0, seed=20 + i, **k)
         a.box(b, [x - 2.5, y + r + 9.6, z - .5], [5, 6, 1], {f: ["..x..", "..x..", ".xdx.", "xdddx", ".gdg.", "..g.."] for f in ("front", "back")} | {"left": [".", ".", ".", "x", ".", "."], "right": [".", ".", ".", "x", ".", "."], "top": ["..x.."]}, 0, **k)
         a.box(b, [x - 1.5, y + r, z - .5], [3, 4, 1], {f: ["v.v", "vvv", "vdv", "g.g"] for f in ("front", "back")} | {f: ["v", "v", "v", "g"] for f in ("left", "right")}, .05, seed=30 + i, **k)
     return a.write("void_fletcher_parts")
+FAN = ((14, 4), (36, 4), (58, 2), (84, .4))
 
 def armour():
-    a = Kit({"armorBody": (None, (0, 24, 0), "armorBody"), **{f"sway_cloak_{i}": ("armorBody", (0, 23, 3), "armorBody") for i in range(4)}, "sway_skirt": ("armorBody", (0, 13, 0), "armorBody"), "sway_chain": ("armorBody", (-3.6, 13, -3), "armorBody"),
-             "armorRightArm": (None, (-5, 22, 0), "armorRightArm"), "armorLeftArm": (None, (5, 22, 0), "armorLeftArm"), "sway_drape": ("armorLeftArm", (5, 24, 0), "armorLeftArm"),
-             "armorRightLeg": (None, (-2, 12, 0), "armorRightLeg"), "armorLeftLeg": (None, (2, 12, 0), "armorLeftLeg"), "armorRightBoot": (None, (-2, 12, 0), "armorRightBoot"), "armorLeftBoot": (None, (2, 12, 0), "armorLeftBoot")})
+    a = Kit({"armorBody": (None, (0, 24, 0), "armorBody"), **{f"sway_cloak_{i}": ("armorBody", (0, 23, 3), "armorBody") for i in range(4)}, "sway_skirt": ("armorBody", (0, 13, 0), "armorBody"),
+             "armorRightArm": (None, (-5, 22, 0), "armorRightArm"), "armorLeftArm": (None, (5, 22, 0), "armorLeftArm"), "sway_drape": ("armorLeftArm", (7, 20, 0), "armorLeftArm"),
+             "armorRightLeg": (None, (-2, 12, 0), "armorRightLeg"), "armorLeftLeg": (None, (2, 12, 0), "armorLeftLeg"), "sway_chain": ("armorRightLeg", (-3.4, 12, -4), "armorRightLeg"), "armorRightBoot": (None, (-2, 12, 0), "armorRightBoot"), "armorLeftBoot": (None, (2, 12, 0), "armorLeftBoot")})
     B = "armorBody"; four = lambda r, f, l, b, **k: {"right": r, "front": f, "left": l, "back": b, **k}
     # mantle, gold collar with the star clasp, corset as a second shell, belt
     a.box(B, [-4, 21, -2], [8, 3, 4], four(["kkkk", "kkkk", "gggg"], ["kk....kk", "kkk..kkk", "gk....kg"], ["kkkk", "kkkk", "gggg"], ["kkkkkkkk"] * 2 + ["gggggggg"], top=["kkkkkkkk"] * 3 + ["kk....kk"]), .8, seed=2)
     a.box(B, [-4, 14, -2], [8, 6, 4], four(["dkkd", "dkkd", "dkkd", "dkkd", "dkkd", "gggg"], ["d.dggd.d", "dd.dd.dd", "kddggddk", "kddddddk", "kkdggdkk", "gggggggg"], ["dkkd"] * 5 + ["gggg"], ["dddddddd"] * 5 + ["gggggggg"]), .4, seed=3)
     a.box(B, [-4, 12, -2], [8, 2, 4], four(["vvvv"] * 2, ["vvgppgvv"] * 2, ["vvvv"] * 2, ["vvvvvvvv"] * 2), .75, seed=4)
-    a.box(B, [-1.5, 20.4, -3.6], [3, 3, 1], {f: [".g.", "gxg", ".g."] for f in ("front", "back")} | {f: [".", "g", "."] for f in ("left", "right")} | {"top": [".g."], "bottom": [".g."]}, .1, seed=5)
-    # cloak: four torn panels, black outside with a gold hem, night sky inside, each at its own angle and length
-    for i, (x, w, h, cut, rot, st) in enumerate(((-6.4, 5, 17, (3, 1, 0, 2, 4), (13, 0, 12), ((1, 4), (3, 9), (2, 13))), (-3.6, 4, 20, (2, 0, 1, 3), (8, 0, 3), ((2, 6), (1, 12))), (0, 4, 21, (1, 3, 0, 2), (10, 0, -4), ((1, 5), (2, 14))), (2.2, 5, 18, (4, 2, 0, 1, 3), (15, 0, -13), ((3, 5), (1, 10), (2, 14))))):
+    a.box(B, [-1.5, 20.2, -3.9], [3, 3, 1], {f: ["ggg", "gxg", "ggg"] for f in ("front", "back")} | {f: ["g"] * 3 for f in ("left", "right")} | {"top": ["ggg"], "bottom": ["ggg"]}, -.2, [0, 0, 45], [0, 21.7, -3.4], seed=5)
+    # cloak: four torn panels, black outside with a gold hem, night sky inside, each at its own angle and length; its left edge stays behind the shoulder
+    for i, (x, w, h, cut, rot, st) in enumerate(((-6.4, 5, 17, (3, 1, 0, 2, 4), (13, 0, 12), ((1, 4), (3, 9), (2, 13))), (-3.6, 4, 20, (2, 0, 1, 3), (8, 0, 3), ((2, 6), (1, 12))), (-.2, 4, 21, (1, 3, 0, 2), (10, 0, -3), ((1, 5), (2, 14))), (1.2, 5, 18, (4, 2, 0, 1, 3), (16, 0, -9), ((3, 5), (1, 10), (2, 14))))):
         out = stars(hem(rag(solid(w, h, "k"), cut)), [(w - 1 - x, y - 1) for x, y in st]); inn = stars(hem(rag(solid(w, h, "v"), cut)), st)
         a.cloth(f"sway_cloak_{i}", [x, 23.4 - h, 2.6 + .5 * (i % 2)], w, h, out, inn, rot=list(rot), pivot=[0, 23.4, 3], seed=10 + i)
-    # skirt: short, slanted, longer on her left
-    for x, y, w, h, z, rot, cut in ((-4.6, 7.4, 4, 5, -3.2, (-9, 0, 6), (2, 0, 1, 1)), (-.4, 4.6, 5, 8, -3.4, (-7, 0, -5), (3, 1, 0, 2, 1)), (-4.2, 6, 8, 6, 2.3, (8, 0, 0), (1, 2, 0, 1, 3, 0, 1, 2))):
-        rows = hem(rag(solid(w, h, "v" if z < 0 else "k"), cut), "g" if z < 0 else "v"); a.cloth("sway_skirt", [x, y, z], w, h, rows, rows, rot=list(rot), pivot=[x + w / 2, 12.6, z + .5], seed=20 + w)
-    a.box("sway_skirt", [4.1, 5.4, -2.4], [1, 7, 5], {f: hem(rag(solid(5, 7, "k"), (1, 0, 2, 1, 3))) for f in ("left", "right")} | {"front": ["k"] * 6 + ["g"], "back": ["k"] * 5 + ["g", "."], "top": ["k"] * 5}, 0, [0, 0, -9], [4.6, 12.4, 0], seed=25)
-    a.box("sway_chain", [-4.4, 6.4, -4], [1, 6, 1], {f: ["g", "g", ".", "g", "g", "."] for f in ("front", "back", "left", "right")}, 0, [0, 0, 4], [-4, 12.4, -3.5])
-    a.box("sway_chain", [-5.4, 3.6, -4], [3, 3, 1], {f: [".g.", "gxg", ".g."] for f in ("front", "back")} | {f: [".", "g", "."] for f in ("left", "right")} | {"top": [".g."], "bottom": [".g."]}, 0, [0, 0, 4], [-4, 12.4, -3.5])
-    # bow arm: strap ring and a tall bracer with a gold fin; other arm: cloak drape over a gold-edged shoulder, plain bracer
-    R, L = "armorRightArm", "armorLeftArm"; br = lambda c: ["gggg", "gppg", c, "gppg", "gggg"]; bf = ["ggg", "gpg", "gvg", "gpg", "ggg"]
-    a.box(R, [-7, 12.6, -2], [3, 5, 4], four(br("gvvg"), bf, br("gvvg"), bf), .55, mirror=False, seed=30)
-    a.box(R, [-8.6, 14, -1.5], [1, 6, 3], {f: ["..g", ".gg", "ggg", "gdg", "gdg", ".g."] for f in ("left", "right")} | {"front": [".", ".", "g", "g", "g", "."], "back": ["g", "g", "g", "g", "g", "."]}, 0, [-10, 0, 8], [-8, 14, 0], mirror=False)
-    a.box(L, [4, 12.6, -2], [3, 5, 4], four(br("gvvg"), bf, br("gvvg"), bf), .55, seed=31)
-    a.box(L, [3.4, 21.6, -2.5], [5, 3, 5], four(*[["vvvvv", "vdddv", "ggggg"]] * 4, top=["vvvvv", "vdddv", "vdddv", "vdddv", "vvvvv"]), .3, [0, 0, 8], [5, 24, 0], seed=32)
-    a.box(L, [5.8, 24.6, -1.2], [1, 3, 3], {f: [".g.", "ggg", "ggg"] for f in ("left", "right")} | {f: [".", "g", "g"] for f in ("front", "back")} | {"top": ["g"] * 3}, 0, [0, 0, -14], [5.6, 24.6, 0], seed=34)
-    dr = hem(rag(solid(5, 9, "k"), (3, 1, 0, 2, 1))); a.box("sway_drape", [8, 13.4, -2.5], [1, 9, 5], {"left": dr, "right": stars(hem(rag(solid(5, 9, "v"), (1, 2, 0, 1, 3))), ((2, 4), (3, 2))), "front": ["k"] * 7 + ["g", "."], "back": ["k"] * 7 + [".", "."]}, 0, [0, 0, -13], [8, 23, 0], seed=33)
-    # thigh-high boots: gold knee point, pointed toe
-    a.box("armorRightBoot", [-3.9, 0, -2], [4, 7, 4], four(["gggg", "pddp", "pddp", "vvvv", "gkkg", "gkkg", "dddd"], ["g..g", "pddp", "pddp", "vvvv", "gkkg", "gkkg", "dddd"], ["gggg", "pddp", "pddp", "vvvv", "gkkg", "gkkg", "dddd"], ["gggg", "pddp", "pddp", "vvvv", "gkkg", "gkkg", "dddd"], bottom=["dddd"] * 4), .45, seed=40)
-    a.box("armorRightBoot", [-2.9, .1, -3.9], [2, 1, 2], {f: ["gg"] * (2 if f in ("top", "bottom") else 1) for f in ("front", "left", "right", "top", "bottom")}, .1)
-    a.box("armorRightBoot", [-3.4, 5.4, -3.2], [3, 4, 1], {f: [".g.", "ggg", "gdg", ".g."] for f in ("front", "back")} | {f: [".", "g", "g", "."] for f in ("left", "right")}, 0, [-6, 0, 0], [-2, 6, -2.6])
+    # skirt: two violet front panels that ride on the legs, so no thigh comes through; one gold line along the lower edge; a black tail behind
+    for b, x, y, w, h, rot in (("armorRightLeg", -4.7, 7.6, 5, 5, (-7, 0, 5)), ("armorLeftLeg", -.2, 6, 5, 7, (-7, 0, -4))):
+        rows = solid(w, h - 1, "v") + ["g" * w]; a.box(b, [x, y, -3.6], [w, h, 1], {"front": rows, "back": rows, "left": ["v"] * (h - 1) + ["g"], "right": ["v"] * (h - 1) + ["g"], "bottom": ["g" * w]}, 0, list(rot), [x + w / 2, 12.6, -3.1], seed=20 + h)
+    rows = rag(solid(8, 6, "k"), (1, 2, 0, 1, 3, 0, 1, 2)); a.cloth("sway_skirt", [-4.2, 6, 2.3], 8, 6, rows, rows, rot=[8, 0, 0], pivot=[-.2, 12.6, 2.8], seed=28)
+    # the star chain: a solid strip that lies on the right skirt panel and moves with it
+    r, p = [-7, 0, 5], [-2.2, 12.6, -3.1]
+    a.box("sway_chain", [-4.1, 9.4, -4.1], [1, 3, 1], {f: ["g", "d", "g"] for f in ("front", "back", "left", "right")}, -.1, r, p, seed=26)
+    a.box("sway_chain", [-5.1, 7.1, -5.05], [3, 3, 1], {f: ["ggg", "gxg", "ggg"] for f in ("front", "back")} | {f: ["g"] * 3 for f in ("left", "right")} | {"top": ["ggg"], "bottom": ["ggg"]}, -.35, [-7, 0, 50], [-3.6, 8.6, -4.5], seed=27)
+    # both bracers end above the hand (3 pixels of it stay free); the fin of the right one points back to the elbow, away from the bow; shoulder pad as large as today's, the drape starts under it
+    R, L = "armorRightArm", "armorLeftArm"; br = ["gggg", "gppg", "gvvg", "gppg", "gggg"]; bf = ["ggg", "gpg", "gvg", "gpg", "ggg"]
+    a.box(R, [-7, 15.6, -2], [3, 5, 4], four(br, bf, br, bf, top=["ggg"] * 4, bottom=["ddd"] * 4), .4, mirror=False, seed=30)
+    a.box(R, [-6, 17.6, 2.2], [1, 6, 3], {"left": ["..g", ".gg", ".gg", "ggg", "gg.", "g.."], "right": ["g..", "gg.", "gg.", "ggg", ".gg", "..g"], "front": ["g"] * 6, "back": ["g"] * 6}, 0, [-6, 0, 0], [-5.5, 17.6, 2.2], mirror=False, seed=33)
+    a.box(L, [4, 15.6, -2], [3, 5, 4], four(br, bf, br, bf, top=["ggg"] * 4, bottom=["ddd"] * 4), .4, seed=31)
+    pad = lambda w: ["v" * w, "v" + "d" * (w - 2) + "v", "v" + "d" * (w - 2) + "v", "v" * w]
+    a.box(L, [3.7, 20.4, -3.5], [6, 4, 7], four(pad(7), ["vvvvvv", "vvdddv", "vvdvdv", "vvvvvv"], pad(7), pad(6), top=["vvvvvv"] + ["vvdddv"] * 5 + ["vvvvvv"], bottom=["gggggg"] * 7), .1, [0, 0, -8], [5, 24, 0], seed=32)
+    a.box(L, [7.6, 23.6, -1.5], [1, 4, 3], {f: ["gg.", "ggg", "ggg", "ggg"] if f == "left" else [".gg", "ggg", "ggg", "ggg"] for f in ("left", "right")} | {f: ["g"] * 4 for f in ("front", "back")} | {"top": ["g"] * 3}, 0, [0, 0, -20], [7.6, 23.6, 0], seed=34)
+    dr = hem(rag(solid(5, 8, "k"), (3, 1, 0, 2, 1))); a.box("sway_drape", [7.6, 12, -2.5], [1, 8, 5], {"left": dr, "right": stars(hem(rag(solid(5, 8, "v"), (1, 2, 0, 1, 3))), ((2, 4), (3, 2))), "front": ["k"] * 6 + ["g", "."], "back": ["k"] * 6 + [".", "."]}, 0, [0, 0, -9], [8, 20, 0], seed=33)
+    # thigh-high boots, top to bottom: one lilac plate with its black window, one violet band, one gold frame, black sole; the toe cap is part of the boot
+    bt = lambda m: ["pppp", m, m, "pppp", "vvvv", "gggg", "gddg", "dddd"]
+    a.box("armorRightBoot", [-3.9, 0, -2], [4, 8, 4], four(bt("pddp"), bt("pddp"), bt("dddd"), bt("pddp"), bottom=["dddd"] * 4, top=["dddd"] * 4), .4, seed=40)
+    a.box("armorRightBoot", [-3.4, 0, -3.4], [3, 2, 2], {"front": ["ddd", "ggg"], "left": ["dd", "gg"], "right": ["dd", "gg"], "top": ["ddd"] * 2, "bottom": ["ddd"] * 2}, .1, seed=44)
     return a.write("void_fletcher_armour")
 
 if __name__ == "__main__":

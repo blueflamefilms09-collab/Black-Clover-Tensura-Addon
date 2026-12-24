@@ -1,5 +1,5 @@
-"""Crimson Sovereign rework, PREVIEW ONLY. Starts from the SHIPPED look (source/shipped, a copy), keeps every part of it, and adds hair, crown blades, the throne of swords, a wind-blown cape,
-fur, medallion, chains, ribbon and coat skirts, plus glow masks. Script-made with npc_skin_guide/tools/skin_kit.py (the rule 15 fallback: not Blockbench, not Blender).
+"""Crimson Sovereign rework, PREVIEW ONLY. Starts from the SHIPPED look (source/shipped, a copy), keeps every part and every gold bar of it, and adds hair, four short crown blades, the throne of swords (three),
+a wind-blown cape, a fur mantle, a star brooch and the ribbon, plus a glow mask. Script-made with npc_skin_guide/tools/skin_kit.py (the rule 15 fallback: not Blockbench, not Blender).
 Run: python3 -B build_look.py      writes ../model/"""
 import json, os, sys
 sys.dont_write_bytecode = True
@@ -12,7 +12,10 @@ from skin_render import rot
 
 K, G = ["#0b080e", "#130e17", "#1c1620", "#241c28", "#2c232f"], ["#965d20", "#bb8333", "#e0b050", "#fccd68", "#ffd578"]
 MATS = {"k": K, "g": G, "c": ["#7a0027", "#99092c", "#b81e38", "#d03140", "#e8484b"], "w": ["#b5afb9", "#d3ccd8", "#f4f0f6", "#fdf9ff", "#fefaff"], "r": ["#d03140", "#e8484b", "#ff5a5d", "#ff716a", "#ffa89a"],     # the shipped armour ramps
-        "h": ["#1c1118", "#21121b", "#2a1a22", "#322028", "#46303a"], "s": ["#6d7086", "#8b8fa4", "#adb2c4", "#cfd3de", "#eceff5"], "v": ["#a60b2f", "#c4203a", "#d61e34", "#e8303c", "#ff4a4a"], "d": ["#4c0a1c", "#5f0c22", "#7a1030", "#99092c", "#b81e38"]}
+        "h": ["#1c1118", "#21121b", "#2a1a22", "#322028", "#46303a"], "s": ["#6d7086", "#8b8fa4", "#adb2c4", "#cfd3de", "#eceff5"], "v": ["#a60b2f", "#c4203a", "#d61e34", "#e8303c", "#ff4a4a"], "d": ["#4c0a1c", "#5f0c22", "#7a1030", "#99092c", "#b81e38"],
+        "1": ["#d3ccd8"] * 5, "2": ["#e4dee8"] * 5, "3": ["#f4f0f6"] * 5,
+        "4": ["#99092c"] * 5, "5": ["#a81330"] * 5, "6": ["#b81e38"] * 5}     # cape: folds that run unbroken through all lengths of a panel
+         # fur: three close steps between the collar's own whites
 H, B, RA, LA = "armorHead", "armorBody", "armorRightArm", "armorLeftArm"; GROUPS = {}
 
 def shipped(name):
@@ -40,14 +43,13 @@ def strand(w, h, d, tip=0, streak=False):
 
 def parts():
     a = shipped("parts")
-    # long hair to the waist, four strands, blown to his left as on the card; no two at one angle
-    S = ((-3.1, 3, 8, 7, 7, -5), (-.9, 3, 9, 8, 11, 2), (1.4, 3, 9, 7, 6, 8), (3.6, 3, 8, 8, 13, 15))
-    group(a, "hair_back", H, lambda: [chain(a, H, (x, 27.4, 4.9 + .12 * i), [(w, h1, 1, [r, 0, z], strand(w, h1, 1), .1), (w, h2, 1, [r + 12, 0, z + 9], strand(w, h2, 1, 2, i == 2), 0)], 5 + 3 * i) for i, (x, w, h1, h2, r, z) in enumerate(S)])
-    group(a, "side_locks", H, lambda: [chain(a, H, (4.5 * s, 29.2, -3.2), [(1, 5, 2, [2, 0, 5 * s], strand(1, 5, 2), .12), (1, 6 - (s > 0), 2, [-5, 0, -2 * s], strand(1, 6 - (s > 0), 2, 1), 0)], 20 + s) for s in (-1, 1)])
-    # fringe: a lock between the eyes with the crimson streak, short ones at the temples. Both eyes stay free
-    def fringe():
-        chain(a, H, (.2, 29.4, -4.75), [(2, 2, 1, [-6, 0, 14], strand(2, 2, 1, 1), 0)], 31)
-        chain(a, H, (-3.1, 29.4, -4.7), [(2, 2, 1, [-6, 0, 24], strand(2, 2, 1, 1), 0)], 33); chain(a, H, (3.3, 29.4, -4.7), [(2, 2, 1, [-8, 0, -20], strand(2, 2, 1, 1), 0)], 35)
+    # long hair to the waist, three strands blown to his RIGHT like the cape; no two at one angle. They lean back 8 to 11 degrees at most, so the throne swords stay free of them
+    S = ((-3.0, 3, 8, 7, 3, -7), (0, 4, 9, 7, 4, -2), (3.0, 3, 8, 6, 2, -4))
+    group(a, "hair_back", H, lambda: [chain(a, H, (x, 27.4, 5.0 + .12 * i), [(w, h1, 1, [r, 0, z], strand(w, h1, 1), .1), (w, h2, 1, [r + 6 + i, 0, z - 6], strand(w, h2, 1, 2, i == 0), 0)], 5 + 3 * i) for i, (x, w, h1, h2, r, z) in enumerate(S)])
+    # one lock in front of each ear, behind the plane of the face. The shipped crimson streak runs down the right one
+    group(a, "side_locks", H, lambda: [a.box(H, [4.5 * s - .5, 29.4 - h, -3.4], [1, h, 2], {**strand(1, h, 2, 1, s < 0), "front": ["h"] * (h - 1) + ["."]}, .1, [2, 0, 4 * s], [4.5 * s, 29.4, -2.4], seed=20 + s, mirror=False) for s, h in ((-1, 7), (1, 6))])
+    # fringe: one lock between the brows, one pixel below the band, never on an eye
+    fringe = lambda: a.box(H, [-1, 28, -4.6], [2, 1, 1], sides(2, 1, lambda n: ["h" * n]), 0, seed=31, mirror=False)
     group(a, "fringe", H, fringe); a.save(os.path.join(OUT, ID + "_parts"), kit=True)
     for g in GROUPS.values(): g.update(file=ID + "_parts", bone=Armour.KIT[g["bone"]])
     return a
@@ -63,49 +65,39 @@ def repaint(a, bone, i, pick, mat):
 
 def armour():
     a = shipped("armour"); one = lambda *k, **q: a.box(*k, mirror=False, **q)
-    # black plate again, gold only as trim: the upright gold bars of the limbs become plate; rims, crest, belt and tabard frame stay gold
-    side = lambda f, x, y, w, h: f in ("front", "back", "left", "right") and x in (0, w - 1) and 0 < y < h - 1
-    repaint(a, RA, 3, side, "k"); repaint(a, "armorRightLeg", 0, lambda *q: side(*q) and q[2] != 4, "k"); repaint(a, B, 0, lambda f, x, y, w, h: side(f, x, y, w, h) and f != "front", "k")
-    for y, xs in ((3, (0, 3)), (4, (1, 2)), (5, ())): repaint(a, "armorRightLeg", 0, lambda f, x, yy, w, h: f == "front" and yy == y and x in xs, "g")      # knee chevron
-    # the cape gets the gold scroll of the card
-    scroll = ["....g..g....", "...g.gg.g...", "....g..g....", ".g...gg...g.", ".gg..gg..gg.", "..gg....gg..", "g..gg..gg..g", "gg..gggg..gg"]
-    repaint(a, B, 5, lambda f, x, y, w, h: f == "back" and 14 <= y < 22 and scroll[y - 14][x] == "g", "g")
     # his crown: same band, ruby and five prongs. The prongs now fan out and lean back like blades
     for i, r in zip(range(1, 6), (20, 10, 0, -10, -20)):
         c = a.cubes[H][i]; x = c["origin"][0] + .5; c["rotation"], c["pivot"] = [9, 0, -r], [x, 31.6, -4.2]
-    def blades():                                               # the four thin blades of Blade Crown: two on each side, clear of the band
+    def blades():                                               # the four blades of Blade Crown: short steel points lying flat along the band, two on each side, under the hair
         for s in (-1, 1):
-            for z, h, lean in ((-1.6, 5, 14), (2.0, 4, 24)): one(H, [6.1 * s - .5, 30.6, z - 1], [1, h, 2], sides(1, 2, lambda n, h=h: (["v"] if n == 1 else [".s"]) + ["v" if n == 1 else "vs"] * (h - 2) + ["g" * n]), .02, [8 if z < 0 else -10, 0, -lean * s], [6.1 * s, 30.6, z], seed=41)
+            for z in (-3.6, .4): one(H, [4.95 * s - .5, 29.9, z], [1, 1, 4], {"left": ["gsss"], "right": ["sssg"], "top": ["s"] * 3 + ["g"], "bottom": ["s"] * 3 + ["g"], "front": ["g"], "back": ["s"]}, -.14, [-9, 0, 0], [4.95 * s, 30.4, z], seed=41)
     group(a, "crown_blades", H, blades)
-    # the throne behind him: five swords hang point down, a gap of air to the cape. The middle one is highest
-    def sword(x, top, lean, n):
-        pv = [x, top - 7, 8.4]
-        b = lambda w: ["g" * w] + [("sv" if w == 2 else "s")] * (n - 6) + [("ss" if w == 2 else "s")] * 3 + [("s." if w == 2 else "s")] * 2
-        f = sides(2, 1, b); f["left"] = f["left"][:-2] + ["."] * 2; one(B, [x - 1, top - 6 - n, 7.9], [2, n, 1], f, 0, [0, 0, lean], pv, seed=51)
-        one(B, [x - 2.5, top - 6, 7.4], [5, 1, 2], {**sides(5, 2, lambda w: ["ggrgg"] if w == 5 else ["gg"]), "top": ["ggggg"] * 2, "bottom": ["ggggg"] * 2}, 0, [0, 0, lean], pv, seed=52)
-        one(B, [x - .5, top - 5, 7.9], [1, 5, 1], {**sides(1, 1, lambda w: ["g", "k", "c", "k", "k"]), "top": ["g"]}, .05, [0, 0, lean], pv, seed=53)
-    for i, (x, t, l, n) in enumerate(((0, 42.5, 0, 17), (-6.6, 39.5, 7, 16), (6.6, 39.5, -7, 16), (-12.4, 35.0, 15, 14), (12.4, 35.0, -15, 14))): group(a, f"throne_sword_{i + 1}", B, lambda: sword(x, t, l, n))
-    # the cape blows to his right: two long panels one behind the other, one short panel on the left
-    def cloth(w, h, last, m="c"):
-        R = [m * (w - 1) + m for _ in range(h)]
-        if last: R[h - 4] = R[h - 4][:1] + "g" * (w - 2) + m; R[h - 3] = "g" + m * (w - 2) + "g"; R[h - 1] = "g" * w; R[h - 2] = m * w
-        return {"back": R, "front": [r.replace("c", "d") for r in R], "left": ["g"] * h, "right": ["g"] * h, "bottom": ["g" * w]}
-    for n, x, z, st in (("cape_right", -3.0, 4.3, ((8, 11, [10, 0, 11]), (9, 11, [22, 0, 25]))), ("cape_left", 3.8, 4.1, ((5, 10, [9, 0, -8]), (6, 9, [18, 0, -17])))): group(a, n, B, lambda: chain(a, B, (x, 22.8, z), [(w, h, 1, r, cloth(w, h, i, "d" if i and x > 0 else "c"), .03) for i, (w, h, r) in enumerate(st)], 61))
-    # one-sided dress, as on the card: fur on the right shoulder, the gold star with its ruby and three thorns on the left
-    fur = lambda w: [("wwwkwwwww" * 2)[i:i + w] if i < 2 else ("w.ww.www.w")[:w] for i in range(3)]
-    f = {**sides(6, 7, fur), "top": ["wwwwww", "wwwwkw", "wwwwww", "wkwwww", "wwwwww", "wwwwkw", "wwwwww"]}; one(RA, [-10.0, 23.1, -3.7], [6, 3, 7], f, .15, [0, 0, 8], [-5, 24, 0], seed=71)
-    one(LA, [4.7, 20.2, -4.6], [5, 5, 1], {k: ["..g..", ".ggg.", "ggrgg", ".ggg.", "..g.."] for k in ("front", "back")}, .12, [0, 0, 8], [7.2, 22.7, -4], seed=72)
-    for x, h, r in ((6.2, 4, -10), (8.4, 5, -26), (10.0, 4, -46)): one(LA, [x - .5, 24.2, -1], [1, h, 2], sides(1, 2, lambda n, h=h: ([".g"] if n == 2 else ["g"]) + ["g" * n] * (h - 2) + ["k" * n]), 0, [0, 0, r], [x, 24.2, 0], seed=73)
-    # two swags of gold chain, the red ribbon of the card, and the split coat
-    one(B, [-4, 17.4, -3.75], [8, 5, 1], {"front": ["g......g", "gg....gg", ".g....g.", ".gg..gg.", "..gggg.."]}, .02, seed=81)
+    # the throne behind him: three swords in a fan, tips together, hilts apart, so there is open air beside the crown. The middle one stands lower than the crown and never shows over it
+    def sword(x, y, lean, n):
+        pv = [x, y, 11.5]
+        b = lambda w: ["g" * w] + [("sc" if w == 2 else "s")] * (n - 6) + ["s" * w] * 3 + [("s." if w == 2 else "s")] * 2
+        f = sides(2, 1, b); f["left"] = f["left"][:-2] + ["."] * 2; one(B, [x - 1, y - n, 11], [2, n, 1], f, 0, [0, 0, lean], pv, seed=51)
+        one(B, [x - 2.5, y, 10.5], [5, 1, 2], {**sides(5, 2, lambda w: ["ggrgg"] if w == 5 else ["gg"]), "top": ["ggggg"] * 2, "bottom": ["ggggg"] * 2}, 0, [0, 0, lean], pv, seed=52)
+        one(B, [x - .5, y + 1, 11], [1, 5, 1], {**sides(1, 1, lambda w: ["g", "k", "k", "k", "k"]), "top": ["g"]}, .05, [0, 0, lean], pv, seed=53)
+    for i, (x, y, l, n) in enumerate(((0, 30.0, 0, 17), (-10.6, 29.0, -15, 16), (10.6, 29.0, 15, 16))): group(a, f"throne_sword_{i + 1}", B, lambda: sword(x, y, l, n))
+    # the cape blows to his right: three short lengths a side, each turned a little more than the last. Red to the edge like the shipped board it lies on, gold on the hem only
+    def cloth(w, h, last): o = (8 - w) // 2; R = ["45665455"[o:o + w]] * (h - last) + ["g" * w] * last; return {"back": R, "front": [(q if q[0] == "g" else "d" * w) for q in R], "left": ["4"] * (h - last) + ["g"] * last, "right": ["4"] * (h - last) + ["g"] * last, "bottom": [("g" if last else "d") * w]}
+    for n, x, z, st in (("cape_right", -3.4, 4.2, ((6, 7, [6, 0, 3]), (7, 8, [12, 0, 6]), (8, 7, [18, 0, 9]))), ("cape_left", 3.6, 4.0, ((4, 7, [6, 0, -2]), (5, 7, [11, 0, -4]), (6, 6, [16, 0, -7])))):
+        group(a, n, B, lambda: chain(a, B, (x, 23.4, z), [(w, h, 1, r, cloth(w, h, int(i == 2)), .03 + .04 * (i == 1)) for i, (w, h, r) in enumerate(st)], 61))
+    # one-sided dress, as on the card: fur on the right shoulder, the gold star with its ruby on the left
+    tuft = lambda w: [("332" * 4)[:w], ("321" * 4)[:w], ("23" + "332" * 4)[:w], (".3" + "2.3" * 4)[:w]]
+    f = {**sides(6, 7, tuft), "top": [("332332" if y % 4 < 2 else "233233") if y % 2 else ("323323" if y % 4 < 2 else "232232") for y in range(7)]}; one(RA, [-10.1, 21.9, -3.7], [6, 4, 7], f, .1, [0, 0, 6], [-5, 24, 0], seed=71)
+    at = [7.8, 22.3, -3.6]                                       # a brooch: two crossed plates seated on the pauldron's front, tilted like it, and a ruby that stands out
+    for h, z, t, w in ((3, -4.0, -6, "g"), (3, -4.35, 39, "g"), (1, -4.9, -6, "r")): one(LA, [at[0] - h / 2, at[1] - h / 2, z], [h, h, 1], w, 0, [0, 0, t], at, seed=72, lift=-1 if z == -4.0 else 0)
     group(a, "ribbon", B, lambda: one(B, [2.4, 7.6, -4.3], [2, 14, 1], {**sides(2, 1, lambda w: ["g" * w] + ["c" * w] * 8 + ["g" * w, "c" * w, "g" * w, "c" * w] + ["g" + "." * (w - 1)]), "bottom": ["gg"]}, 0, [-3, 0, -5], [3.4, 21.6, -3.8], seed=82))
-    for s in (1, -1): group(a, "coat_" + ("left" if s > 0 else "right"), B, lambda: one(B, [4.5 * s - .5, 3.4, -2.4], [1, 11, 4], {("left" if s > 0 else "right"): ["gggg"] + [("gkkk" if s > 0 else "kkkg")] * 8 + [("ggkk" if s > 0 else "kkgg"), ".ggg" if s > 0 else "ggg."], ("right" if s > 0 else "left"): ["cccc"] * 11, "front": ["g"] * 11, "back": ["k"] * 11}, .02, [0, 0, 11 * s], [4.5 * s, 14.4, 0], seed=83))
     a.save(os.path.join(OUT, ID + "_armour")); [g.setdefault("file", ID + "_armour") for g in GROUPS.values()]; return a
 
 def skin():
-    """every shipped pixel stays, but: the three scar pixels painted over his left eye move to brow and cheek (the eye is whole again), and the overlay gets black gauntlet hands."""
+    """the shipped skin, but: both eyes get the fixed head's full eye (dark lash, white, iris, same rows); the scar runs on under the eye instead of through it, darker than the iris; black gauntlet hands on the overlay."""
     im = Image.open(os.path.join(OLD, "skin.png")).convert("RGBA"); P = lambda x, y, c: im.putpixel((8 + x, 8 + y), (*hexrgb(c), 255))
-    P(6, 3, "#1a1018"); P(6, 4, "#b4b6c6"); P(5, 5, "#ff4a5a"); P(6, 5, "#ffffff"); P(5, 4, "#7a1020"); P(6, 2, "#a60b2f"); P(6, 6, "#a60b2f"); P(6, 7, "#87002a")
+    for out, inn in ((1, 2), (6, 5)):
+        P(out, 3, "#1a1018"); P(inn, 3, "#1a1018"); P(out, 4, "#ffffff"); P(inn, 4, "#7a1020"); P(out, 5, "#ffffff"); P(inn, 5, "#ff4a5a")
+    P(6, 6, "#87002a"); P(6, 7, "#b5585c"); im.putpixel((40 + 2, 8 + 3), (0, 0, 0, 0))      # the streak's last pixel lay on the right lash; the streak now runs down the right side lock
     for part in ("arm_r", "arm_l"):
         for f, (u, v, w, h) in face_rects(*OVER[part], SIZE[part]).items():
             for y in range(h):
@@ -114,7 +106,7 @@ def skin():
     im.save(os.path.join(OUT, ID + ".png"))
 
 def glow(a, name, hot):
-    """light: the ruby, the crown blades, the crimson vein of the throne swords. Everything else stays lit by the world."""
+    """light: the rubies on crown, brooch and throne swords. Everything else stays lit by the world."""
     g = Image.new("RGBA", a.img.size); n = t = 0
     for y in range(a.img.height):
         for x in range(a.img.width):
@@ -124,7 +116,14 @@ def glow(a, name, hot):
 
 if __name__ == "__main__":
     skin(); p, q = parts(), armour(); n = [sum(len(c) for c in x.cubes.values()) for x in (p, q)]; g = glow(q, ID + "_armour", {hexrgb(c) for c in MATS["r"][2:] + MATS["v"][2:]})
-    json.dump(GROUPS, open(os.path.join(OUT, "moving_groups.json"), "w"), indent=1); print("cubes", n, sum(n), "glow", g); assert sum(n) <= 80, "SUR limit is 80 cubes"
+    json.dump(GROUPS, open(os.path.join(OUT, "moving_groups.json"), "w"), indent=1); print("cubes", n, sum(n), "glow", g); assert sum(n) <= 65, "more than 65 cubes is too heavy for him"
     for name, a in (("parts", p), ("armour", q)):                 # every shipped cube is still there, same place and size
         for b in json.load(open(os.path.join(OLD, name + ".geo.json")))["minecraft:geometry"][0]["bones"]:
             for c in b.get("cubes", []): assert any(c["origin"] == d["origin"] and c["size"] == d["size"] and c["uv"] == d["uv"] for d in a.cubes[{"x_head": H, "x_body": B}.get(b["name"], b["name"])])
+    root = np.array([0, 27.4, 5.])                               # where the hair hangs and sways from
+    def depth(a, bone, g, sway=0):
+        out = []
+        for c in a.cubes[bone][GROUPS[g]["cubes"][0]:GROUPS[g]["cubes"][1] + 1]:
+            for k in np.ndindex(2, 2, 2): v = rot(c["rotation"]) @ (np.array(c["origin"]) + np.array(k) * c["size"] - c["pivot"]) + c["pivot"]; out.append((rot([sway, 0, 0]) @ (v - root) + root)[2])
+        return out
+    gap = min(min(depth(q, B, f"throne_sword_{i}")) for i in (1, 2, 3)) - max(depth(p, H, "hair_back", 4)); print("free space, hair at full sway to swords:", round(gap, 2)); assert gap >= 1

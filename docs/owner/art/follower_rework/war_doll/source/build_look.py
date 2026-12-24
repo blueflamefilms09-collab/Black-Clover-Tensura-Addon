@@ -4,35 +4,44 @@ import json, os, sys
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); OUT = os.path.join(H, "..", "model"); sys.path.insert(0, os.path.join(H, *[".."] * 6, "npc_skin_guide", "tools"))
 import skin_kit; from skin_kit import *
-_shade = skin_kit.shade; skin_kit.shade = lambda rows, widths, seed=1, folds=.3, hair=False: _shade(rows, widths, seed, folds * .4, hair)      # glazed plates: few streaks
+_shade = skin_kit.shade
+def shade(rows, widths, seed=1, folds=.3, hair=False):
+    """glazed plates have no streaks at all; only hair keeps its strands"""
+    strands = sum(r.count("h") for r in rows) * 2 > sum(len(r) for r in rows); return _shade(rows, widths, seed, .45 if strands else 0, hair)
+skin_kit.shade = shade
 from heads import paint_head
 
-M = {"s": ["#b49a9c", "#dcc2bc", "#f3e0d6", "#fceee4", "#fffaf4"], "h": ["#7f8bb0", "#a3aecd", "#c4cde3", "#dfe6f4", "#f6f9ff"], "p": ["#a3a8c6", "#c6cadd", "#e2e5ef", "#f3f5fb", "#ffffff"],
-     "g": ["#94602a", "#bd8433", "#dfab43", "#f4cd68", "#ffeeaa"], "n": ["#161a45", "#212a68", "#303f92", "#4559b6", "#6b82d6"], "k": ["#1d1a2b", "#2a2639", "#3b364e", "#514b66", "#6a6480"],
-     "c": ["#2b7de0", "#45a5f5", "#74cbff", "#aee6ff", "#eafaff"], "l": ["#ffc84a", "#ffd766", "#ffe58c", "#fff0b4", "#fffbe0"]}
+M = {"s": ["#d2a7a2", "#e8c8be", "#f7e4da", "#fdf0e8", "#fffaf4"], "h": ["#56679c", "#7a8dbd", "#a3b5da", "#c3d3ee", "#e2edfd"], "p": ["#c9beb8", "#e3dbd3", "#f5f0e8", "#fdfaf4", "#ffffff"],
+     "g": ["#d3a03c", "#e3b148", "#f0c557", "#f9da7c", "#fff1b4"], "n": ["#1c1a52", "#26307a", "#3243a0", "#4559b6", "#6b82d6"], "v": ["#2b1a5c", "#3c2878", "#4d3796", "#3243a0", "#4559b6"],
+     "k": ["#1d1a2b", "#2a2639", "#3b364e", "#514b66", "#6a6480"], "b": ["#7f9fdc", "#9ab6ea", "#b4ccf6", "#cfe0fc", "#e8f2ff"],
+     "c": ["#2b7de0", "#45a5f5", "#74cbff", "#aee6ff", "#eafaff"], "e": ["#eafaff"] * 5, "l": ["#ffd257", "#ffdc72", "#ffe794", "#fff0b4", "#fffbe0"]}
 GLOW = {hexrgb(x) for m in "cl" for x in M[m]}
 
-# ------------------------------------------------------------- skin: a porcelain body whose joints are really open
+# ------------------------------------------------------------- skin: a porcelain body with dark open joints
 def skin():
     s = Skin(M, slim=True); paint_head(s, "hinata", "#1f4fa8", "#7cc4ff", "#4a5272", "#b9c2dc")
-    s.strip("body", ["kggk|gkssssk" "g|kggk|gkkkkkkg"] + ["pppp|pppppppp|pppp|pppppppp"] * 5 + ["kkkk|kkkggkkk|kkkk|kkkggkkk", "kkgk|kgkggkgk|kgkk|kgkggkgk", "gggg|gggggggg|gggg|gggggggg"] + ["nnnn|nnnnnnnn|nnnn|nnnnnnnn"] * 3, seed=4, folds=.12)
+    s.strip("body", ["kggk|gkssssk" "g|kggk|gkkkkkkg"] + ["pppp|pppppppp|pppp|pppppppp"] * 5 + ["pppp|pppggppp|pppp|pppggppp"] * 2 + ["kkkk|kkkggkkk|kkkk|kkkggkkk", "gggg|gggggggg|gggg|gggggggg", "nnnn|nnnnnnnn|nnnn|nvvvvvvn", "nnnn|nnnnnnnn|nnnn|nvnvvnvn"], seed=4)
     s.cap("body", "top", ["pppppppp"] * 4); s.cap("body", "bottom", ["nnnnnnnn"] * 4)
     e = "....|........|....|........"
-    s.strip("body", [e] * 6 + ["p..p|pp....pp|p..p|pp....pp", "p..p|p......p|p..p|p......p", "gggg|gggggggg|gggg|gggggggg", "gggg|gggggggg|gggg|gggggggg", e, e], over=True, seed=5, folds=.12)
+    s.strip("body", [e] * 9 + ["gggg|gggggggg|gggg|gggggggg", e, e], over=True, seed=5)
     a = lambda c: "|".join(c * n for n in (4, 3, 4, 3))
-    s.strip("arm_r", [a("p")] * 3 + [a("k"), "kggk|kgk|kggk|kgk", "kggk|kgk|kggk|kgk", a("k")] + [a("p")] * 5, seed=5, folds=.1)
+    s.strip("arm_r", [a("p")] * 5 + ["kggk|kgk|kggk|kgk"] + [a("p")] * 6, seed=5)      # white upper arm as shipped; the open joint is one row
     s.cap("arm_r", "top", ["ggg"] * 4); s.cap("arm_r", "bottom", ["ppp"] * 4)
-    s.strip("arm_r", ["....|...|....|..."] * 3 + ["....|...|....|...", ".gg.|.g.|.gg.|.g.", ".gg.|.g.|.gg.|.g.", "....|...|....|...", "gggg|ggg|gggg|ggg", "gppg|gpg|gppg|gpg", "gppg|gpg|gppg|gpg", "gggg|ggg|gggg|ggg", "....|...|....|..."], over=True, seed=7, folds=.1)
+    s.strip("arm_r", [a(".")] * 6 + [a("g")] + [a("p")] * 3 + [a("g"), a(".")], over=True, seed=7)      # gold elbow ring, white bracer, one gold trim at the wrist
     b = lambda c: "|".join([c * 4] * 4)
-    s.strip("leg_r", [b("n"), b("p"), b("p"), "gggg|gppg|gggg|gggg", b("p"), b("k"), b("g"), b("k"), b("p"), "pppp|pggp|pppp|pppp", b("p"), b("g")], seed=6, folds=.1); s.cap("leg_r", "top", ["nnnn"] * 4); s.cap("leg_r", "bottom", ["gggg"] * 4)
-    s.strip("leg_r", [b(".")] * 3 + ["p..p|p..p|p..p|p..p", b("p")] + [b(".")] * 3 + [b("p"), "p..p|p..p|p..p|p..p"] + [b(".")] * 2, over=True, seed=9, folds=.1)
-    # the crack in the glaze: light leaks out under her LEFT eye only
-    a, b, w, h = s.rect("head", "front")                          # glazed porcelain is smooth: no folds in the face, only the shadow under the hair
-    for y in range(3, h):
+    s.strip("leg_r", [b("n")] + [b("p")] * 4 + [b("k")] + [b("p")] * 5 + [b("g")], seed=6); s.cap("leg_r", "top", ["nnnn"] * 4); s.cap("leg_r", "bottom", ["gggg"] * 4)
+    s.strip("leg_r", [b(".")] * 5 + ["....|gggg|....|....", b("g"), "pppp|pggp|pppp|pppp", "pppp|pggp|pppp|pppp", b("p"), b("p"), b("g")], over=True, seed=9)     # gold knee, white shin with a gold line, gold sole
+    # the face: smooth glaze, one thin lash row, clear white beside the iris, a pale mouth, pink cheeks, and the crack under her LEFT eye
+    a, b, w, h = s.rect("head", "front"); hair = {(x, y): s.img.getpixel((a + x, b + y))[:3] in s.mats["h"] for x in range(w) for y in range(h)}
+    for y in range(2, h):
         for x in range(w):
-            if s.img.getpixel((a + x, b + y))[:3] in s.mats["s"]: s.px("head", "front", x, y, ("s", 1 if y == 3 else 2 if x in (0, 7) or y == 7 else 3))
-    for x, y, c in ((7, 5, M["l"][1]), (6, 6, M["l"][2]), (5, 7, M["l"][0])): s.px("head", "front", x, y, c); s.px("head", "front", x, y, None, over=True)
+            if y > 2 or not hair[x, y]: s.px("head", "front", x, y, ("s", 1 if y == 2 else 2 if x in (0, 7) or y == 7 else 3)); s.px("head", "front", x, y, None, over=True)
+    s.eyes("#1f4fa8", "#6fbcff", "#4a4f78", row=EYE, white="#ffffff", shadow="#e6ecfa")
+    pink = "#f8c6bf"
+    for x, y, c in ((0, 5, pink), (1, 5, pink), (6, 5, pink), (7, 5, pink), (3, 6, "#f0c4ba"), (4, 6, "#f0c4ba"),
+                    (5, 5, M["l"][0]), (5, 6, M["l"][2]), (6, 6, M["l"][1]), (6, 7, M["l"][0]), (5, 7, "#b48c8c"), (7, 6, "#b48c8c")): s.px("head", "front", x, y, c)
     s.save(os.path.join(OUT, "war_doll.png")); return s
+EYE = 3                                                        # one row higher than the template, so a mouth, the cheeks and the crack fit under the eyes
 
 # ------------------------------------------------------------- cubes
 def euler(R):
@@ -41,9 +50,9 @@ def euler(R):
 
 class Kit(Armour):
     KIT = dict(Armour.KIT)
-    def two(self, bone, origin, size, art, inflate=0, rot=None, pivot=None, seed=1):
+    def two(self, bone, origin, size, art, inflate=0, rot=None, pivot=None, seed=1, lift=0):
         """a box on the head or body and its mirror image on the other side; both share one piece of the sheet"""
-        self.box(bone, origin, size, art, inflate, rot, pivot, seed, mirror=False); c = self.cubes[bone][-1]; m = dict(c, origin=[-origin[0] - size[0], origin[1], origin[2]], mirror=True)
+        self.box(bone, origin, size, art, inflate, rot, pivot, seed, mirror=False, lift=lift); c = self.cubes[bone][-1]; m = dict(c, origin=[-origin[0] - size[0], origin[1], origin[2]], mirror=True)
         if rot: m["rotation"], m["pivot"] = [rot[0], -rot[1], -rot[2]], [-pivot[0], pivot[1], pivot[2]]
         self.cubes[bone].append(m)
     def done(self, name, kit):
@@ -55,62 +64,77 @@ def slab(rows, sides=None):
     w = len(rows[0]); L = [r[0] for r in rows]; R = [r[-1] for r in rows]
     return {"front": rows, "back": [r[::-1] for r in rows], "right": L, "left": R, "top": [rows[0]], "bottom": [rows[-1]]}
 
-def feather(n):
-    r = ["ppg"] * (n - 4) + ["pph"] * 4; r[0] = "ggg"      # gold leading edge, bare porcelain tip
-    r[-2], r[-1] = ".ph", "..p"; return r
+def feather(n, lead):
+    """a blade feather: gold only on the leading one's edge, a blue band before a long bare point"""
+    tip = ["bbb", "bbb", "nnn", "ppp", ".pp", ".pp", ".pp", "..p", "..p"] if lead else ["bbb", "ppp", ".pp", ".pp", "..p", "..p"]; r = ["ppg" if lead else "ppp"] * (n - len(tip)) + tip; r[0] = "kkk"; return r
 
-def wing(a, root, sweep, up, reach, fan, seed):
-    """one jointed wing on her right (mirrored to the left): gold strut, ball joint, three porcelain feathers fanned from the ball"""
+def wing(a, root, sweep, up, fore, fan, seed):
+    """one mechanical wing on her right (mirrored to the left): upper arm, dark open joint with a gold pin, forearm, blade feathers in stepped lengths, longest at the leading edge.
+    up, fore = (degrees, length) of the two arm parts; fan = (place on the forearm 0..1, degrees, length), leading feather first"""
     out = V3(-np.cos(sweep), 0, np.sin(sweep)); n = V3(-np.sin(sweep), 0, -np.cos(sweep)); d = lambda deg: out * np.cos(np.radians(deg)) + V3(0, 1, 0) * np.sin(np.radians(deg))
     def turn(deg): y = -d(deg); return euler(np.stack([np.cross(y, -n), y, -n], 1))
-    root = V3(*root); hub = root + d(up) * reach; r3 = lambda v: [round(float(q), 2) for q in v]
-    a.two("armorBody", r3(root - (.5, reach, .5)), (1, reach, 1), {f: ["g"] * reach for f in ("front", "back", "left", "right")}, .1, turn(up), r3(root), seed)
-    a.two("armorBody", r3(hub - (1, 1, 1)), (2, 2, 2), "g", .15, turn(up), r3(hub), seed + 1)
-    for k, (deg, L) in enumerate(fan):
-        p = hub + n * (.55 - .55 * k)                          # each feather lies on the one before it
-        a.two("armorBody", r3(p - (1.5, L + .5, .5)), (3, L, 1), slab(feather(L)), 0, turn(deg), r3(p), seed + k)
+    root = V3(*root); r3 = lambda v: [round(float(q), 2) for q in v]; elbow = root + d(up[0]) * up[1]
+    rows = ["pp"] * (up[1] - 2) + ["gg", "kk"]; a.two("armorBody", r3(root - (1, up[1], 1)), (2, up[1], 2), {**{f: rows for f in ("front", "back", "left", "right")}, "bottom": ["kk"] * 2}, 0, turn(up[0]), r3(root), seed)
+    rows = ["kk", "gg"] + ["pp"] * (fore[1] - 2); q = elbow - d(fore[0]) * .6; a.two("armorBody", r3(q - (1, fore[1], 1)), (2, fore[1], 2), {**{f: rows for f in ("front", "back", "left", "right")}, "top": ["kk"] * 2, "bottom": ["gg"] * 2}, .15, turn(fore[0]), r3(q), seed + 1)
+    for k, (t, deg, L) in enumerate(fan):
+        p = elbow + d(fore[0]) * fore[1] * t + n * (.6 - .6 * k)                       # each feather lies on the one before it
+        a.two("armorBody", r3(p - (1.5, L, .5)), (3, L, 1), slab(feather(L, k == 0)), 0, turn(deg), r3(p), seed + k)
 V3 = lambda *v: np.array(v, float)
 
-def parts(run=0.):
-    """run 0 = standing, 1 = full stride: the middle and lower wings then fold back so the arms can swing (in the game: a moving group, like the vanilla cape)"""
-    a = Kit(M); hd = "armorHead"; r = np.radians
-    # hair: a short bob, 8 cubes at 6 angles
-    a.box(hd, [-4, 32.3, -3.5], [8, 1, 7], {"top": ["hhhhhhhh"] * 7, "front": ["hhhhhhhh"], "back": ["hhhhhhhh"], "left": ["h" * 7], "right": ["h" * 7]}, .1, seed=2, lift=1)
-    a.box(hd, [-4.5, 29, -5.2], [5, 4, 1], slab(["hhhhh", "hhhhh", "hhhh.", "h.h.."]), 0, [-3, 0, 6], [-2, 33, -4.7], seed=3, lift=1)
-    a.box(hd, [.2, 28.8, -5.3], [4, 4, 1], slab(["hhhh", "hhhh", ".hhh", "..hh"]), 0, [-5, 0, -8], [2, 33, -4.7], seed=5, lift=1)
-    a.two(hd, [-5.5, 23.4, -4.6], [1, 8, 3], {"front": ["h"] * 8, "back": ["h"] * 8, "right": ["hhh"] * 6 + ["hh.", "h.."], "left": ["hhh"] * 6 + [".hh", "..h"], "top": ["h"] * 3}, 0, [0, 0, 7], [-4.6, 31, -3], seed=6)
-    bob = lambda w: {"front": ["h" * w] * 7, "back": ["h" * w] * 5 + ["h.hh"[:w], "h..h"[:w]], "left": ["hh"] * 7, "right": ["hh"] * 7, "bottom": ["h" * w] * 2}
-    a.two(hd, [-5, 22.8, 3.2], [4, 7, 2], bob(4), .1, [15, -14, 9], [-2, 30, 4], seed=8)
-    a.box(hd, [-2, 22.2, 3.8], [4, 7, 2], bob(4), .1, [22, 0, 0], [0, 30, 4], seed=11)
-    # the wing-shaped gold receiver over her LEFT ear only
-    a.box(hd, [4.7, 28.6, -2.5], [1, 5, 5], {"left": ["....g", "..ggg", ".gggp", "gclgg", "ggg.."], "right": ["g....", "ggg..", "pggg.", "gglcg", "..ggg"], "front": [".", ".", ".", "g", "g"], "back": ["g", "g", "p", "g", "."], "bottom": ["g"] * 5}, .1, [-14, 0, -8], [5, 30, 0], seed=4)
-    # the halo: eight curved blades in a whole ring behind the head, all facing one way round
-    blade = ["......p", "....ppp", ".gppppg", "lllllll"]; C = V3(0, 32.5, 8.6); tilt = r(10); T = np.array([[1, 0, 0], [0, np.cos(tilt), np.sin(tilt)], [0, -np.sin(tilt), np.cos(tilt)]])
-    for k in range(8):
-        q = r(45 * k + 22.5); Z = np.array([[np.cos(q), -np.sin(q), 0], [np.sin(q), np.cos(q), 0], [0, 0, 1.]]); c = [float(v) for v in C]
-        if k == 0: a.box(hd, [c[0] - 3.5, c[1] + 7.6, c[2] - .5], [7, 4, 1], slab(blade), 0, euler(T @ Z), c, seed=7, lift=1, mirror=False)
-        else: a.cubes[hd].append(dict(a.cubes[hd][-1], rotation=euler(T @ Z)))
+def parts(run=0., skip=()):
+    """run = the stride in degrees (0 = standing): wings, tails and tabard give way to the limbs (in the game: moving groups, like the vanilla cape). skip: "wings", "halo" = left out, for the moments an ability has taken them off her"""
+    a = Kit(M); hd = "armorHead"; r = np.radians; f = min(1., run / 30)
+    # hair, 12 cubes: a crown of two plates that fall away from a parting left of the middle, three fringe locks of different length, side locks, a bob in three parts, two flicked ends
+    a.box(hd, [-4.7, 31.6, -4.3], [6, 2, 9], {"top": ["h" * 6] * 9, "front": ["h" * 6, "hhh.hh"], "back": ["h" * 6, "hh.hhh"], "right": ["h" * 9, "hh.hhhh.h"], "left": ["h" * 9] * 2}, 0, [7, 0, -11], [1.2, 33.6, 0], seed=2, lift=1); a.box(hd, [1.2, 31.6, -4.2], [4, 2, 8], {"top": ["hhhh"] * 8, "front": ["hhhh", "hh.h"], "back": ["hhhh", "h.hh"], "left": ["h" * 8, "h.hhh.hh"], "right": ["h" * 8] * 2}, 0, [-3, 0, 19], [1.2, 33.6, 0], seed=9, lift=1)
+    a.box(hd, [-4.4, 28.6, -5.1], [3, 4, 1], slab(["hhh", "hhh", "hh.", "h.."]), 0, [-4, 0, 9], [-2.6, 32.6, -4.6], seed=3, lift=1)
+    a.box(hd, [-1.8, 29.2, -5.4], [3, 4, 1], slab(["hhh", "hhh", ".hh", "..h"]), 0, [-7, 0, 14], [1, 33, -4.7], seed=5, lift=1)
+    a.box(hd, [1.2, 29.6, -5.2], [4, 3, 1], slab(["hhhh", "hhhh", "..hh"]), 0, [-5, 0, -13], [1.4, 32.6, -4.7], seed=12, lift=1)
+    a.two(hd, [-5.4, 23.2, -4.6], [1, 9, 3], {"front": ["h"] * 9, "back": ["h"] * 9, "right": ["hhh"] * 7 + [".hh", "..h"], "left": ["hhh"] * 7 + ["hh.", "h.."], "top": ["h"] * 3}, 0, [0, 0, 7], [-4.6, 32, -3], seed=6)
+    bob = lambda n, w: {"front": ["h" * w] * n, "back": ["h" * w] * (n - 1) + ["h.hh"[:w]], "left": ["hh"] * n, "right": ["hh"] * n, "bottom": ["h" * w] * 2, "top": ["h" * w] * 2}
+    a.two(hd, [-5, 24.2, 2.7], [4, 8, 2], bob(8, 4), .05, [11, -12, 6], [-2, 32, 4], seed=8)
+    a.box(hd, [-2, 22.6, 3.1], [4, 9, 2], bob(9, 4), .1, [15, 0, 0], [0, 32, 4], seed=11)
+    a.two(hd, [-5.8, 23.2, .4], [1, 4, 2], {"front": ["h"] * 4, "back": ["h"] * 4, "left": ["hh", "hh", "hh", "h."], "right": ["hh", "hh", "hh", ".h"], "top": ["h"] * 2, "bottom": ["h"] * 2}, .05, [0, 0, 26], [-4.9, 27.2, 1], seed=13, lift=-2)
+    # the gold wing receiver on her LEFT ear: outside the hair, and it rises over the crown
+    ear = ["......g", "....ggg", "...gggg", ".kgggg.", "kccggg.", "kccgg..", ".kk...."]
+    a.box(hd, [5.8, 26.2, -3.2], [1, 7, 7], {"left": ear, "right": [q[::-1] for q in ear], "front": [".", ".", ".", ".", "k", "k", "."], "back": ["g", "g", "g", ".", ".", ".", "."], "top": ["g", ".", ".", ".", ".", ".", "."], "bottom": ["."] * 7}, .1, [-10, 0, -7], [5.8, 28, 0], seed=4)
+    # the halo: eight loose curved blades, all swept the same way, a thin line of gold light on the inner edge
+    if "halo" not in skip:
+        blade = ["p..", "pp.", ".pp", ".pp", ".pl", ".pl", ".pl", "..l"]; C = V3(0, HALO[1], HALO[2]); tilt = r(8); T = np.array([[1, 0, 0], [0, np.cos(tilt), np.sin(tilt)], [0, -np.sin(tilt), np.cos(tilt)]])
+        rz = lambda q: np.array([[np.cos(q), -np.sin(q), 0], [np.sin(q), np.cos(q), 0], [0, 0, 1.]])
+        for k in range(8):
+            q = r(45 * k + 22.5); p = C + T @ rz(q) @ V3(0, HALO[0], 0); rot = euler(T @ rz(q) @ rz(r(HALO[3]))); o = [round(float(v), 2) for v in p - (1.5, 4, .5)]; p = [round(float(v), 2) for v in p]
+            if k == 0: a.box(hd, o, [3, 8, 1], slab(blade), 0, rot, p, seed=7, lift=1, mirror=False)
+            else: a.cubes[hd].append(dict(a.cubes[hd][-1], origin=o, pivot=p, rotation=rot))
     # six wings, three to a side
-    s = r(28); wing(a, (-1.5, 21.5, 2.9), s, 40, 7, ((78, 12), (57, 14), (36, 12)), 20); wing(a, (-1.8, 19.2, 3.6), r(38 + 24 * run), 6, 8, ((22, 11), (3, 13), (-16, 11)), 30); wing(a, (-1.5, 17, 3.4), r(34 + 42 * run), -32, 6, ((-32, 9), (-52, 11), (-72, 9)), 40)
+    if "wings" not in skip:
+        wing(a, (-1.5, 20.5, 3.2), r(24), (70, 5), (36, 5), ((.95, 64, 15), (.55, 44, 12), (.1, 24, 9)), 20)
+        m = lambda idle, stride: idle + (stride - idle) * f
+        wing(a, (-1.8, 18.8, 3.6), r(m(32, 38)), (m(28, 62), 5), (m(-8, 32), 5), ((.95, m(14, 36), 14), (.55, m(-5, 18), 11), (.1, m(-24, 0), 8)), 30)
+        wing(a, (-1.5, 15.6, 3.6), r(m(32, LOW[1])), (m(30, LOW[0]), 6), (m(-46, LOW[2]), 5), ((.95, m(-34, -26), 12), (.45, m(-58, -48), 9)), 40)      # arched over the halberd's foot; in a stride it reaches out below the arm
     return a.done("war_doll_parts", True)
+LOW = (-36, 64, -26)                                          # the lower wing in a stride: upper arm, sweep, forearm (walk_check.py: no cut at 20, 30 or 45 degrees)
+HALO = (6.0, 34.8, 6.9, 46)                                    # radius, height, depth, sweep of the blades
 
 def armour(run=0.):
-    a = Kit(M); b, ra, rl, rb = "armorBody", "armorRightArm", "armorRightLeg", "armorRightBoot"
-    side = ["gggg"] + ["gppg"] * 5 + ["gggg"]
-    a.box(b, [-4, 17, -2], [8, 7, 4], {"front": ["ggg..ggg", "gppggppg", "gppggppg", "gppggppg", "gppggppg", ".gpggpg.", "..gggg.."], "back": ["gggggggg", "gppggppg", "gppggppg", "gppggppg", "gppggppg", ".gpggpg.", "..gggg.."], "left": side, "right": side}, .5, seed=3)
-    a.box(b, [-1.5, 19, -3.5], [3, 3, 1], {"front": ["gcg", "clc", "gcg"], "left": ["g"] * 3, "right": ["g"] * 3, "top": ["ggg"], "bottom": ["ggg"]}, -.1, [0, 0, 45], [0, 20.5, -3], seed=1)
-    # the shipped tabard: navy cloth in a gold frame with a gold star
-    a.box(b, [-3, 3.6, -4], [6, 8, 1], slab(["gggggg", "gnnnng", "gnggng", "gnggng", "gnnnng", "gnnnng", "ggnngg", ".gggg."]), 0, [-3, 0, 0], [0, 11.6, -3.5], seed=2, lift=1)
-    # two long tails behind: porcelain cloth over a navy lining, gold hem and a star
-    tail = ["pppp"] * 3 + ["pppn", "ppnn", "ppgn", "pggg", "ppgn", "ppnn", "nnnn", "nnnn", "gggg", ".gg."]
-    a.two(b, [-4.6, 1.5, 2.2], [4, 13, 1], {**slab(["nnnn"] * 11 + ["gggg", ".gg."]), "back": tail}, 0, [18 + 46 * run, -8 + 8 * run, 13 - 16 * run], [-2.4, 14.5, 2.4], seed=6)
-    a.box(ra, [-8.2, 20.4, -2.5], [4, 4, 5], {**{f: ["gggg", "pppp", "gggg", ".gg."] for f in ("front", "back")}, "right": ["ggggg", "gpppg", "ggggg", ".ggg."], "top": ["gppp", "gppp", "gppp", "gppp", "gppp"]}, .2, [0, 0, 10], [-5, 24, 0], seed=2, lift=1)
+    a = Kit(M); b, ra, rl = "armorBody", "armorRightArm", "armorRightLeg"; f = min(1., run / 30)
+    side = ["pppp"] * 6
+    a.box(b, [-4, 18, -2], [8, 6, 4], {"front": ["gppppppg", "pppppppp", "pppecppp", "pppccppp", "pppppppp", "pppggppp"], "back": ["gggggggg"] + ["pppggppp"] * 4 + ["pppggppp"], "left": side, "right": side}, .5, seed=3)
+    # the reactor: a raised gold frame, the blue core lies sunk behind it
+    a.box(b, [-2, 19, -3.4], [4, 4, 1], {"front": ["gggg", "g..g", "g..g", "gggg"], "left": ["g"] * 4, "right": ["g"] * 4, "top": ["gggg"], "bottom": ["gggg"]}, 0, seed=1)
+    # the shipped tabard, to mid-thigh: navy cloth, gold hems, a gold star round a white core; it swings with the leading leg
+    a.box(b, [-3, 4.6, -4 - .035 * run], [6, 7, 1], slab(["gggggg", "nnnnnn", "nnggnn", "ggeegg", "nnggnn", "nnnnnn", ".gggg."]), 0, [-3 - 1.3 * run, 0, 0], [0, 11.6, -3.5 - .035 * run], seed=2, lift=1)
+    # two long tails behind, each bent in the middle: porcelain cloth, navy lining with the shipped purple step, gold hem
+    t = 14 + 1.1 * run; g = min(1., run / 15); P = V3(-2.2 + .25 * g, 14.5, 3.2); R = p_rot((t, -8 + 8 * g, 9 - 8 * g)); knee = P + R @ V3(0, -7.6, 0); r3 = lambda v: [round(float(q), 2) for q in v]
+    a.two(b, r3(P - (2, 8, .5)), (4, 8, 1), {**slab(["vvvv"] * 3 + ["nnnn"] * 5), "back": ["pppp"] * 6 + ["pppn", "ppnn"]}, 0, [t, -8 + 8 * g, 9 - 8 * g], r3(P), seed=6)
+    a.two(b, r3(knee - (2, 6, .5)), (4, 6, 1), {**slab(["nnnn"] * 2 + ["vvvv"] * 2 + ["gggg", ".gg."]), "back": ["ppnn", "pnnn", "nngn", "nggg", "gggg", ".gg."]}, .02, [t - 16, -8 + 8 * g, 12 - 12 * g], r3(knee), seed=7)
+    a.box(ra, [-8.0, 20.4, -2.5], [4, 4, 5], {**{q: ["pppp", "pppp", "pppp", "gggg"] for q in ("front", "back")}, "right": ["ppppp"] * 3 + ["ggggg"], "top": ["gppp"] * 5}, .2, [0, 0, 10], [-5, 24, 0], seed=2, lift=1)
     # skirt halves ride on the legs, so a step never cuts through them
-    a.box(rl, [-4.4, 6.4, -2.5], [4, 6, 5], {"front": ["gggg", "gppp", "gppp", "gppn", "gnnn", "gggg"], "right": ["ggggg", "gpppg", "gpppg", "gpppg", "gnnng", "ggggg"], "back": ["gggg", "pppg", "pppg", "nppg", "nnng", "gggg"]}, .35, [0, 0, 9], [-2.5, 12.5, 0], seed=3)
-    a.box(rl, [-3, 4.6, -2.95], [2, 2, 1], "g", .25, seed=2, lift=1)
-    boot = {"front": ["gggg", "pppp", "pppp", "gppg", "gggg"], "right": ["gggg", "pppp", "pppp", "pppg", "gggg"], "left": ["gggg", "pppp", "pppp", "gppp", "gggg"], "back": ["gggg"] + ["pppp"] * 3 + ["gggg"], "bottom": ["gggg"] * 4}
-    a.box(rb, [-4, 0, -2], [4, 5, 4], boot, .4, seed=8, lift=1)
+    a.box(rl, [-4.2, 7.2, -2.5], [4, 5, 5], {"front": ["pppp"] * 3 + ["nnnn", "gggg"], "right": ["ppppp"] * 3 + ["nnnnn", "ggggg"], "back": ["pppp"] * 3 + ["vvvv", "gggg"]}, .3, [0, 0, 4], [-2.5, 12.5, 0], seed=3)
     return a.done("war_doll_armour", False)
+
+def p_rot(d):
+    """the geo json's degrees -> matrix, as skin_render.rot"""
+    import skin_render; return skin_render.rot(d)
 
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True); skin(); n = parts() + armour(); print("total", n); assert n <= 60, "over the SSSR cube budget"

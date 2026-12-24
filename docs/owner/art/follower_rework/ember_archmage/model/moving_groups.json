@@ -3,31 +3,31 @@
   "bone": "x_head",
   "cubes": [
    4,
-   7
+   5
   ],
   "file": "ember_archmage_parts"
  },
  "hair_top": {
   "bone": "x_head",
   "cubes": [
-   8,
-   9
+   6,
+   8
   ],
   "file": "ember_archmage_parts"
  },
  "hair_licks": {
   "bone": "x_head",
   "cubes": [
-   10,
-   13
+   9,
+   14
   ],
   "file": "ember_archmage_parts"
  },
  "hair_back": {
   "bone": "x_head",
   "cubes": [
-   14,
-   19
+   15,
+   20
   ],
   "file": "ember_archmage_parts"
  },
@@ -43,7 +43,7 @@
   "bone": "armorHead",
   "cubes": [
    5,
-   9
+   12
   ],
   "file": "ember_archmage_armour"
  },
@@ -51,30 +51,30 @@
   "bone": "armorBody",
   "cubes": [
    6,
-   6
+   7
   ],
   "file": "ember_archmage_armour"
  },
  "plume_1": {
   "bone": "armorBody",
   "cubes": [
-   7,
-   8
+   8,
+   9
   ],
   "file": "ember_archmage_armour"
  },
  "plume_2": {
   "bone": "armorBody",
   "cubes": [
-   9,
-   10
+   10,
+   11
   ],
   "file": "ember_archmage_armour"
  },
  "plume_3": {
   "bone": "armorBody",
   "cubes": [
-   11,
+   12,
    12
   ],
   "file": "ember_archmage_armour"
@@ -83,7 +83,7 @@
   "bone": "armorBody",
   "cubes": [
    13,
-   14
+   13
   ],
   "file": "ember_archmage_armour"
  },

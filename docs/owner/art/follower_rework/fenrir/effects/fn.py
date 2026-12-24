@@ -47,21 +47,47 @@ class Rig:
         if hinge is not None: c = V(hinge) + R(c - V(hinge)); up, bend = R(up), R(bend)
         s = self.k * (1 - .6 * self.b - .4 * self.b ** 4); fang(self.m, self.p(c) + self.off(c), self.dir(up), self.dir(bend), length * s, half * s, cols, segs)
 
-def link(m, c, along, roll, L=1., cols=(GOLDL, GOLD), snapped=False):
-    """one chain link: two long bars and two short ones (at most 12 quads). L = its length; snapped leaves one long bar half open with a hot end"""
+K, STEP = .075, .7                              # half thickness of a link and distance to the next one, as shares of its length (1 - 4 K): at this step the end of each lies in the hole of its neighbour
+def link(m, c, along, roll, L=1., cols=(GOLDL, GOLD), snapped=False, corners=6, thick=K, wide=.27):
+    """one oval chain link as one closed band with mitred corners. corners 6 = pointed ends, at most 12 to 14 quads; 8 = chamfered ends, at most 16 to 18. snapped: one long side is torn off half way, its end glows"""
     if L < .06: return
-    c, y = V(c), unit(along); x, z = across(y); a = math.radians(roll); x = x * cos(a) + z * sin(a); h, w, k = L / 2, L * .27, L * .085
-    m.bar(c - x * w - y * h, c - x * w + y * h, k, cols[0])
-    m.bar(c + x * w - y * h, c + x * w + (-y * h * .1 if snapped else y * h), k, cols[1])
-    for s in (-1, 1): m.bar(c + y * s * (h - k) - x * w, c + y * s * (h - k) + x * w, k, cols[(s + 1) // 2])
-    if snapped: m.cube(c + x * w - y * h * .05, k * 1.25, CYAN, lit=False)
+    c, y = V(c), unit(along); x, _ = across(y); q = math.radians(roll); x = x * cos(q) + np.cross(y, x) * sin(q); z = np.cross(x, y); h, w, k = L / 2, L * wide, L * thick; ch = w if corners == 6 else w * .62
+    def outline(d): H, W, e = h + d, w + d, ch + d * (1 if corners == 6 else .6); p = [(W, -(H - e)), (W, H - e), (W - e, H), (-(W - e), H), (-W, H - e), (-W, -(H - e)), (-(W - e), -H), (W - e, -H)]; return [c + x * u + y * v for u, v in p]
+    O, I = outline(0), outline(-2 * k)
+    for i in range(8):
+        j = (i + 1) % 8; o, p, r, s = O[i], O[j], I[j], I[i]
+        if np.linalg.norm(p - o) < 1e-6: continue
+        if snapped and i == 0: p, r = o + (p - o) * .42, s + (r - s) * .42; e = (p + r) / 2; m.face([p - z * k, r - z * k, r + z * k, p + z * k], WHITE, y, lit=False); m.box(e - y * k * .5, x * k * 1.12, y * k * .5, z * k * 1.12, CYAN, lit=False)
+        out = np.cross(p - o, z); col = cols[i in (0, 1, 2, 7)]; dark = cols[1] if cols[1] != GOLD else GOLDD
+        m.face([o - z * k, p - z * k, p + z * k, o + z * k], col, out); m.face([s - z * k, r - z * k, r + z * k, s + z * k], dark, -out)
+        for g in (1, -1): m.face([o + z * k * g, p + z * k * g, r + z * k * g, s + z * k * g], col, z * g)
+def chain(m, nodes, roll=0., cols=(GOLDL, GOLD), snapped=True, size=1., corners=6):
+    """links from node to node, each turned 90 degrees against the one before and lying in its hole; the last one is the broken one"""
+    for k in range(len(nodes) - 1):
+        d = V(nodes[k + 1]) - nodes[k]; link(m, (V(nodes[k]) + nodes[k + 1]) / 2, d, roll + 90 * (k % 2), np.linalg.norm(d) / STEP * size, cols if k % 2 else cols[::-1], snapped and k == len(nodes) - 2, corners)
 def bolt(m, a, b, half, seed, segs=4, amp=.7, col=WHITE):
     """a jagged bar of lightning from a to b, thin at the end; it changes its shape every 3 ticks at most (pass a new seed)"""
     a, b = V(a), V(b); x, y = across(b - a); p = a
     for k in range(1, segs + 1): q = a + (b - a) * k / segs + (x * sin(seed * 7.1 + k * 2.3) + y * cos(seed * 3.7 + k * 4.1)) * amp * (k < segs); m.bar(p, q, half * (1 - .6 * (k - 1) / segs), (col, CYAN)[k % 2], lit=False); p = q
 
+def ear(r, q):
+    """a broad ear on side q: a wedge that stands on the skull, pink inside"""
+    A, B, C, D, T = (r.p(v) for v in ((q * .02, 3.3, 1.72), (q * .54, 3.24, 1.62), (q * .54, 3.2, 1.28), (q * .02, 3.3, 1.38), (q * .46, 4.12, 1.36))); mid = (A + B + C + D + T) / 5; o = r.off((q * .3, 3.4, 1.4)); g = 1 - r.b
+    if g < .05: return
+    for f, col in (((A, B, T, T), FURL), ((B, C, T, T), FURD), ((C, D, T, T), FURD), ((D, A, T, T), FURM)): f = [mid + (p - mid) * g + o for p in f]; n = np.cross(f[1] - f[0], f[2] - f[0]); n = n if n @ (sum(f) / 4 - mid - o) > 0 else -n; r.m.face(f, col, n)
+    f = [mid + (p - mid) * g + o + r.f * .02 * r.k for p in ((A * .68 + B * .2 + T * .12), (A * .2 + B * .68 + T * .12), T * .72 + (A + B) * .14, T * .72 + (A + B) * .14)]; r.m.face(f, 0xFFB45468, np.cross(B - A, T - A) * (1 if np.cross(B - A, T - A) @ r.f > 0 else -1))
+def head(r, jaw):
+    """the wolf's head: skull, broad ears, brows, eyes, cheek fur, muzzle, nose, open jaw with tongue and fangs. About 65 quads"""
+    H = (0, 2.6, 1.9)
+    for q in (-1, 1):
+        r.box((q * .37, 3.02, 2.14), (.17, .1, .08), CYAN, lit=False); r.box((q * .36, 3.2, 2.15), (.23, .06, .09), NAVY)                               # burning eye, brow
+        ear(r, q)
+        for k, (y, z, ll) in enumerate(((3.05, 1.25, 1.2), (2.6, 1.3, 1.15))): r.fang((q * .42, y, z), (q * .6, -.05 - .4 * k, -.75), (0, -.1, -.1), ll, .34, FUR, 1)      # cheek fur
+        r.fang((q * .24, 2.62, 2.85), (0, -1, .1), (0, 0, -.15), .5, .1, FANG, 1); r.fang((q * .2, 2.48, 2.75), (0, 1, .1), (0, 0, -.15), .36, .08, FANG, 1, jaw, H)       # fangs
+    r.box((0, 2.95, 1.6), (.5, .45, .52), FURL); r.box((0, 2.76, 2.52), (.28, .18, .52), FURL); r.box((0, 2.86, 3.06), (.13, .1, .08), NAVY)            # skull, muzzle, nose
+    r.box((0, 2.46, 2.36), (.25, .09, .56), FURM, jaw, hinge=H); r.box((0, 2.56, 2.3), (.15, .04, .42), 0xFFB45468, jaw, hinge=H)                      # lower jaw, tongue
 def wolf(m, at, yaw, pitch, s, gait, jaw, crouch=0., burst=0.):
-    """the storm wolf: whole body, legs that reach and gather (gait -1..1), an open jaw, a broken gold collar. About 150 quads"""
+    """the storm wolf: whole body, legs that reach and gather (gait -1..1), an open jaw, a broken gold collar, a plume. About 170 quads"""
     r = Rig(m, V(at) + V(0, -.45 * s * crouch, 0), yaw, pitch, s, burst)
     r.box((0, 2.05, .75), (.62, .66, .8), FURM); r.box((0, 2.0, -.55), (.46, .5, .75), FURM); r.box((0, 1.95, -1.6), (.52, .52, .5), FURD)            # chest, belly, haunch
     for q in (-1, 1):
@@ -69,13 +95,10 @@ def wolf(m, at, yaw, pitch, s, gait, jaw, crouch=0., burst=0.):
         for x, z, ang, y, w in ((.46, .95, f, 1.75, .2), (.4, -1.65, b, 1.8, .23)):
             H = (q * x, y, z); r.box((q * x, y - .55, z), (w, .62, w * 1.2), FURL, ang, hinge=H); r.box((q * x, y - 1.32, z + .1), (w * .8, .34, w * .9), FURM, ang, hinge=H); r.box((q * x, y - 1.7, z + .26), (w * 1.35, .13, .36), FURL, ang, hinge=H)     # upper leg, shin, paw
             r.box((q * x, y - 1.78, z + .7), (w * 1.1, .06, .13), NAVY, ang, hinge=H)                                                                 # claws
-        r.box((q * .3, 3.02, 2.0), (.15, .08, .1), CYAN, lit=False); r.box((q * .32, 3.16, 1.98), (.22, .06, .13), FURD)                               # burning eye, brow
-        r.fang((q * .32, 3.35, 1.45), (q * .25, 1, -.45), (0, 0, -.15), .75, .2, FUR, 1)                                                              # ear
-        for k, (y, z, ll) in enumerate(((3.1, 1.2, 1.25), (2.55, 1.0, 1.35))): r.fang((q * .45, y, z), (q * .55, .1 - .35 * k, -.85), (0, -.1, -.1), ll, .34, FUR, 1)      # cheek mane
-        r.fang((q * .24, 2.62, 2.85), (0, -1, .1), (0, 0, -.15), .46, .09, FANG, 1); r.fang((q * .2, 2.48, 2.75), (0, 1, .1), (0, 0, -.15), .34, .07, FANG, 1, jaw, (0, 2.6, 1.9))       # fangs
         r.box((q * .5, 2.35 - .18 * (q > 0), 1.62), (.12, .3, .16), GOLD, 20)                                                                         # collar sides
-    r.box((0, 2.95, 1.6), (.5, .45, .52), FURL); r.box((0, 2.82, 2.5), (.29, .22, .52), FURL); r.box((0, 2.94, 3.04), (.13, .1, .08), NAVY)            # skull, muzzle, nose
-    r.box((0, 2.46, 2.36), (.25, .09, .56), FURM, jaw, hinge=(0, 2.6, 1.9)); r.box((0, 2.56, 2.3), (.15, .04, .42), 0xFFE48C9C, jaw, hinge=(0, 2.6, 1.9))      # jaw, tongue
+    head(r, jaw)
     r.box((0, 2.05, 1.72), (.42, .2, .1), GOLDL, 20)                                                                                                  # collar front
-    r.fang((0, 3.2, 1.2), (0, .75, -1), (0, -.2, -.2), 1.5, .42, FUR, 2); r.fang((0, 2.6, .3), (0, .7, -1), (0, -.2, -.2), 1.3, .4, FUR, 1); r.fang((0, 2.15, -1.8), (0, .55, -1), (0, .45, 0), 2.1, .36, FUR, 2)       # hackles, tail
+    r.fang((0, 3.2, 1.2), (0, .75, -1), (0, -.2, -.2), 1.5, .42, FUR, 2); r.fang((0, 2.6, .3), (0, .7, -1), (0, -.2, -.2), 1.3, .4, FUR, 1)            # hackles
+    for c, h, col, ang in (((0, 2.14, -2.4), (.19, .2, .5), FURD, 6), ((0, 2.4, -3.2), (.3, .31, .6), FURM, 24), ((0, 2.86, -3.9), (.21, .23, .46), FURL, 46)): r.box(c, h, col, ang)      # the plume: thin root, thick middle, pale end
+    r.fang((0, 3.08, -4.1), (0, 1, -.85), (0, .1, .1), .75, .25, (FURL,), 1)
     return r

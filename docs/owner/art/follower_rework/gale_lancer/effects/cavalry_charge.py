@@ -1,49 +1,52 @@
-"""CAVALRY CHARGE: the wind becomes a steed under him, lance couched (gather, gallop, the steed breaks into leaves). Drawn in his moving frame"""
+"""CAVALRY CHARGE: the wind becomes a horse under him, Zephyr's Sigh couched (gather, gallop, the horse unravels). Drawn in his moving frame"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wind import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 34, (7, 16, 28), 6.0, (0, 1.15, .45), 58
-GO, END = 9, 23
+DURATION, MOMENTS = 34, (7, 16, 28)
+SIZE, CENTER, YAW, PITCH = 5.6, (0, 1.35, .5), 64, 9
+GO, END, SEAT = 9, 23, .66                                                   # SEAT = how far his drawn body is lifted onto the back
 
 def pose(t):
-    k, out = ease(t / 8), ease((t - END) / 7); s = k * (1 - out); return {"arm_r": [30 - 58 * s, 10 * s, 0], "arm_l": [52 * s, 0, 0], "leg_r": [48 * s, 24 * s, 0], "leg_l": [48 * s, 24 * s, 0]}
+    k, out = ease((t - 1) / 7), ease((t - END) / 6); s = k * (1 - out); g = t * .8; bob = .05 * sin(g * 2) * span(t, GO, GO + 3); lean = 14 * s * span(t, 5, GO + 3)
+    return {"arm_r": [22 - 6 * s, 8, 0], "arm_l": [22 + 30 * s, -4 * s, 0], "leg_r": [48 * s, 34 * s, 0], "leg_l": [48 * s, 34 * s, 0], "wrist": 100 - 6 * s, "root": (SEAT * s + bob * s, 0, lean, 0)}
 
 def effect(m, t):
-    k, run, out = ease(t / 9), span(t, GO, GO + 3), ease((t - END) / 11); live = 1 - out; g = t * .85 * (.35 + .65 * run); bob = .05 * sin(g * 2) * run
-    # every block of the steed flies in from behind on its own path and, at the end, off to its own side
-    def part(i, c, ax, ay, az, col, lit=True):
-        far = 1 - ease((t - i * .35) / 7); d = V(sin(i * 2.1) * 1.3, .5 + .5 * sin(i * 3.7), -1.6); h = V(sin(i * 2.7) * 1.5, .5 + .7 * ((i * 5) % 4) / 3, cos(i * 1.9) * .9)
-        s = (1 - far) * (1 - rush((t - END) / 11))
-        if s > .04: m.box(V(c) + V(0, bob, 0) + d * far + h * out, V(ax) * s, V(ay) * s, V(az) * s, col, lit)
-    lean = V(0, .8, .6); up = V(0, .6, -.8)
-    part(0, (0, .53, .1), (.22, 0, 0), (0, .18, 0), (0, 0, .55), MINT); part(1, (0, .6, .72), (.2, 0, 0), (0, .22, 0), (0, 0, .15), PALE)                      # barrel, chest
-    part(2, (0, 1.0, .98), (.12, 0, 0), lean * .36, up * .16, MINT); part(3, (0, 1.36, 1.34), (.125, 0, 0), (0, .14, .05), (0, -.09, .24), PALE)                  # neck, head
-    part(4, (0, 1.25, 1.62), (.095, 0, 0), (0, .09, .03), (0, -.04, .1), JADE); part(5, (0, 1.38, 1.36), (.14, 0, 0), (0, .15, .05), (0, -.015, .04), GOLD)       # muzzle, gold brow band
-    for s in (1, -1):
-        part(6, (s * .13, 1.41, 1.44), (.012, 0, 0), (0, .035, 0), (0, 0, .045), HOT, False)                                                                 # eye
-        for j, (z, ph) in enumerate(((.66, 0), (-.36, pi))):                                                                                                  # four galloping legs in two pieces
-            q = ph + (s > 0) * .7; a = .75 * sin(g + q) * run + .1; b = a - .55 * (1 + cos(g + q)) * run; hip = V(s * .13, .42, z); A = V(0, -cos(a), sin(a)); B = V(0, -cos(b), sin(b)); kn = hip + A * .24; F = lambda D: V(0, D[2], -D[1])
-            part(7 + j, hip + A * .12, (.06, 0, 0), A * .14, F(A) * .065, MINT); part(9 + j, kn + B * .1, (.045, 0, 0), B * .12, F(B) * .05, JADE); part(11 + j, kn + B * .22, (.055, 0, 0), B * .03, F(B) * .06, GOLD)
-    # mane and tail: leaf blades that whip, each a beat behind the one before
-    for i in range(6):
-        w = sin(t * .8 - i * .8); p = V(0, 1.5 - i * .11, 1.2 - i * .075); L = .68 * k * live
-        if L > .05: leaf(m, p + V(0, bob, 0) + V(w * .5, .6, -.6) * out, V(.28 * w + (.12, -.12)[i & 1], .35, -1), L, V(1, 0, .2), (PALE, HOT)[i & 1], .17, lit=not i & 1)
-    for i in range(4):
-        w = sin(t * .7 - i * 1.1); L = (1.15 - .15 * i) * k * live
-        if L > .05: leaf(m, V((i - 1.5) * .07, .68 + bob, -.4) - V(0, 0, .8) * out, V((i - 1.5) * .22 + .15 * w, .25 - .12 * i + .1 * w, -1), L, V(1, .3, 0), (MINT, PALE)[i & 1], .14)
-    # the wedge of air the lance pushes: four long blades folded back round a point 2.4 blocks ahead, turning slowly. They mark the width of the trample (1.6)
-    nose = V(-.3, 1.05, 2.7); f = run * live
-    if f > .03:
+    k, run, out = ease(t / 9), span(t, GO, GO + 3), ease((t - END) / 11); live = 1 - out; g = t * .8 * (.4 + .6 * run); up = V(0, .05 * sin(g * 2) * run, 0)
+    def part(i, a, b, w, h, col, lit=True):
+        """a block of the horse from a to b (half width w, half height h). It flies in from behind, and in the break it thins away while a ribbon is drawn out of it (below)"""
+        far = 1 - ease((t - i * .3) / 7); s = 1 - rush((t - END) / 6)
+        if far < .97 and s > .04: a, b = V(a), V(b); c = (a + b) / 2 + up + V(sin(i * 2.1) * .9, .4 + .4 * sin(i * 3.7), -1.5) * far; d = (b - a) / 2; n = unit(np.cross(V(1, 0, 0), d)); m.box(c, V(w * s, 0, 0), n * h * s, d * (1 - far) * (.4 + .6 * s), col, lit)
+    # body, arched neck, long head, ears
+    part(0, (0, 1.12, -.72), (0, 1.14, .5), .25, .25, PALE); part(1, (0, 1.16, .42), (0, 1.2, .84), .23, .3, MINT); part(2, (0, 1.14, -.95), (0, 1.12, -.6), .22, .28, MINT)
+    part(3, (0, 1.24, .74), (0, 1.72, 1.02), .13, .21, PALE); part(4, (0, 1.64, 1.0), (0, 2.02, 1.12), .115, .17, PALE)
+    part(5, (0, 2.06, 1.0), (0, 1.9, 1.42), .125, .15, PALE); part(6, (0, 1.92, 1.38), (0, 1.74, 1.68), .09, .1, MINT); part(7, (0, 2.0, 1.24), (0, 1.97, 1.31), .14, .165, GOLD); part(8, (0, 1.42, .78), (0, 1.36, .86), .245, .06, GOLD)
+    for sg in (1, -1):
+        if .3 < k and out < .3: m.gem(V(sg * .085, 2.3, 1.05) + up, (sg * .15, 1, .1), .05, .28, PALE)
+        part(9, (sg * .132, 1.99, 1.36), (sg * .132, 1.99, 1.42), .012, .035, HOT, False)
+        for j, (z, ph) in enumerate(((.62, 0), (-.74, pi))):                 # four long legs in two pieces with gold hoofs
+            q = ph + (sg > 0) * .7; a = .85 * sin(g + q) * run + .08; b = a - (.35 + .65 * (1 + cos(g + q))) * run * (1 if j == 0 else .8); hip = V(sg * .16, 1.0, z); A = V(0, -cos(a), sin(a)); B = V(0, -cos(b), sin(b)); kn = hip + A * .5; ft = kn + B * .42; i = 10 + j
+            part(i, hip, kn + A * .03, .085, .105, MINT); part(i + 1, kn, ft, .06, .065, JADE)
+            if out <= 0: part(i + 2, ft, ft + B * .11, .08, .09, GOLD)
+            else:                                                            # the four gold hoofs drop, bounce once and lie on the grass
+                u = (t - END) / 9; y = max(.06, ft[1] + .5 * u - 2.6 * u * u) + .16 * abs(sin(4 * u)) * (u > .55) * max(0, 1 - u); r = u * 5 + sg + j; hs = .095 * (1 - rush((t - END - 7) / 4))
+                if hs > .01: m.box(V(ft[0] * (1 + .9 * u), y, ft[2] - .5 * u), (hs, 0, 0), V(0, cos(r), sin(r)) * hs * .7, V(0, -sin(r), cos(r)) * hs, GOLD)
+    # mane and tail: ribbons that whip, each a beat behind the one before
+    ml = k * live
+    if ml > .1:
         for i in range(4):
-            a = tau * i / 4 + t * .16; o = V(cos(a), sin(a) * .75, 0); sweep(m, [nose, nose + o * .45 * f - V(0, 0, .5 * f), nose + o * .85 * f - V(0, 0, 1.2 * f), nose + o * 1.1 * f - V(0, 0, 2.0 * f)], o, [0, .1 * f, .09 * f, 0], [0, .05 * f, .05 * f, 0], (HOT, JADE)[i & 1], lit=bool(i & 1))
-    # slipstream: long streams at both sides run backwards, and the puffs his hooves kick up fall behind
-    for i in range(4):
-        s = (-1, 1)[i & 1]; q = ((t * .16 + i * .27) % 1); L = 1.7 * f
-        if L > .1: stream(m, lambda u: V(s * (.72 + .12 * i + .1 * sin(u * 5 + t * .5)), .35 + .42 * i + .1 * sin(u * 4 - t * .4), 1.0 - 3.2 * q - L * u), 0, 1, 4, .09, .045, (PALE, MINT)[i // 2], lambda u: V(1, 0, 0))
-    for i in range(6):
-        q = (t * .11 + i / 6) % 1; h = .11 * (1 - q) * f
-        if h > .01: m.box(V((-.3, .3)[i & 1] * (1 + q), .08 + .35 * q, -.5 - 2.4 * q), (h, h * .3, 0), (-h * .3, h, 0), (0, 0, h), (PALE, JADE)[i % 2])
-    # break: the leaves it was made of
+            a0 = V(0, 2.12 - .2 * i, .98 - .07 * i) + up; ph = t * .75 - i * .8; stream(m, lambda s: a0 + V((.06, -.06)[i & 1] + .12 * sin(ph - 3 * s) * s, .16 * sin(pi * s) - .22 * s, -.62 * s * k), 0, 1, 3, .11, .045, (PALE, HOT, JADE, PALE)[i], lambda s: V(1, 0, 0), lit=i != 1)
+        for i in range(3):
+            a0 = V((i - 1) * .07, 1.3 - .05 * i, -.92) + up; ph = t * .6 - i; stream(m, lambda s: a0 + V((i - 1) * .16 * s + .16 * sin(ph - 4 * s) * s, .28 * sin(pi * s * .8) - (.5 + .12 * i) * s * s, -1.25 * s * k), 0, 1, 5, .13, .06, (MINT, PALE, JADE)[i], lambda s: V(1, 0, 0))
+    # air cut by the lance: two thin edges on each side of the point, no wedge. They mark the width of the trample (1.6) at their ends
+    f = run * live; nose = V(-.36, 1.38, 2.42); f *= 1 - ease((t - END) / 3)
+    if f > .05:
+        for sx, sy, c in ((-1, .35, JADE), (1, .35, JADE), (-1, -.45, MINT), (1, -.45, MINT)):
+            o = V(sx, sy, 0); w = .1 * sin(t * .6 + sx); sweep(m, [nose, nose + o * .4 * f - V(0, 0, .5), nose + o * (.85 + w) * f - V(0, 0, 1.05), nose + o * (1.25 + w) * f - V(0, 0, 1.6)], o, [0, .045, .04, 0], [0, .03, .03, 0], c)
+    for i in range(4):                                                       # turf his hoofs throw up
+        q = (t * .11 + i / 4) % 1; h = .08 * (1 - q) * f
+        if h > .01: m.box(V((-.3, .3)[i & 1] * (1 + q), .08 + .4 * q, -.8 - 1.8 * q), (h, h * .3, 0), (-h * .3, h, 0), (0, 0, h), (JADE, EARTH)[i % 2])
+    # break: every block of the horse is pulled out into a ribbon of its own mane and streams on ahead of him, longer and thinner
     if out > 0:
-        for i in range(16):
-            a = i * 2.4; sp = t * .35 + i; L = .72 * (1 - rush((t - END) / 12)); leaf(m, V(cos(a) * (.35 + 1.5 * out), .5 + .9 * out * ((i * 3) % 5) / 3, .3 + sin(a) * (.5 + 1.3 * out) + .5 * out), V(cos(sp), .5, sin(sp)), L, V(-sin(sp), .4, cos(sp)), (HOT, MINT, JADE)[i % 3], .22, lit=i % 3 > 0)
-    m.glow(nose, .3 * f, 0xFF8CF5B4, f); m.glow_line(nose - V(0, 0, 1.6), nose, .34 * f, 0xFF7CF0AA, .8 * f)
+        for i, (x, y, z) in enumerate(((0, 1.2, -.6), (.18, 1.05, -.2), (-.18, 1.22, .3), (0, 1.3, .8), (.1, 1.7, 1.0), (-.08, 2.0, 1.2), (.2, .8, .6), (-.2, .8, -.7))):
+            u = (t - END) / 11; w = .12 * (1 - u) ** .6; ph = i * 1.7 + t * .35
+            if w > .01: stream(m, lambda s: V(x * (1 + 2.2 * u) + (.35 + 1.1 * u) * (-1) ** i * min(1, 3 * u) + .16 * sin(ph + 4 * s), y + .5 * u + .22 * sin(ph * .7 + 5 * s) * (.4 + u), z + 1.1 * u - (.5 + 2.4 * min(1, 2 * u)) * s), 0, 1, 6, w, w * .4, (HOT, MINT, JADE, PALE)[i % 4], lambda s: V(1, .3 * sin(5 * s), 0), lit=i % 4 > 0)
+    if f > .05: m.glow_line(V(-.36, 1.42, .6), nose, .3, 0xFF7CF0AA, f); m.glow(nose - V(0, 0, .5), .22 * f, 0xFF8CF5B4, f)

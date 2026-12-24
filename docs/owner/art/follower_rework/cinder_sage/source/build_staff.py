@@ -74,7 +74,7 @@ C = Vector((2.0, 56.6, 0)); R = 7.3
 hook = [(C.x + R * (1 - .012 * i) * math.cos(math.radians(a)), C.y + R * 1.06 * math.sin(math.radians(a)), .9 * math.sin(i * 1.7)) for i, a in enumerate((-112, -146, 180, 144, 108, 72, 38, 12))]
 limb("hook", [(0, 46.5, 0)] + hook, 1.9, .9, seed=3, twist=.2, last=tip)
 limb("prong", [(0, 47, 0), (4.4, 48.4, .4), (8.4, 50.8, .2), (10.0, 53.8, -.3)], 1.5, .8, seed=5)
-for s in (1, -1): limb(f"claw{s}", [(.3, 47.5, .8 * s), (1.7, 50.2, 4.6 * s), (2.1, 54, 6.0 * s), (2.1, 57, 5.4 * s)], 1.2, .7, seed=7 + s)
+for s in (1, -1): limb(f"claw{s}", [(.3, 47.5, .8 * s), (1.7, 50.2, 3.9 * s), (2.1, 54, 4.7 * s), (2.1, 57, 3.6 * s)], 1.2, .7, seed=7 + s)
 for i, a in enumerate((132,)): q = math.radians(a); bar(f"thorn{i}", C + Vector((math.cos(q), math.sin(q), 0)) * 7.4, C + Vector((math.cos(q + .35), math.sin(q + .35), .1 * (i - 1))) * 11.2, .75, tip, 3 + i)
 # the ember: a coal that broke open. Bright heart, crust plates standing off it, sparks that circle (orbit groups 3 and 4 of the mesh file)
 turned = lambda a, b, c: Matrix.Rotation(a, 4, "Y") @ Matrix.Rotation(b, 4, "X") @ Matrix.Rotation(c, 4, "Z"); at = Matrix.Translation(C)

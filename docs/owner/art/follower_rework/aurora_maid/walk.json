@@ -1,5 +1,5 @@
 {
- "name": "Walk check: arms 45, legs 22 degrees",
+ "name": "Walk",
  "skin": "aurora_maid.png",
  "slim": true,
  "pose": {
@@ -36,5 +36,5 @@
    "glow": "aurora_maid_armour_glow.png"
   }
  ],
- "weapons": []
+ "held": []
 }

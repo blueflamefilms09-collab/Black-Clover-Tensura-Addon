@@ -1,50 +1,50 @@
-"""TEMPEST IMPALE: Zephyr's Sigh, grown to a storm lance, falls out of the eye and pins the spot (gather, impale, burst into feathers)"""
+"""TEMPEST IMPALE: he hurls Zephyr's Sigh into the eye of a storm; it comes back seven blocks tall and nails the spot (throw, impale, feathers)"""
 import os, sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from wind import *
-DURATION, MOMENTS, SIZE, CENTER, YAW = 46, (10, 21, 37), 17.5, (0, 5.4, 3.4), -62
+DURATION, MOMENTS = 46, (9, 21, 37)
+SIZE, CENTER, YAW, PITCH = [13, 13, 11.5], [(0, 4.5, 4.1), (0, 4.2, 4.1), (0, 3.4, 4.0)], 60, [6, 12, 10]
 C = V(0, 0, 5.2); R = 4.5                                                   # the spot; R = the real hit radius of the kit row
-LAND, SPLIT = 17, 31
+FREE, LAND, SPLIT, K = 5, 17, 31, .058
 
 def pose(t):
-    k = ease(t / 7); down = ease((t - 12) / 4); return {"arm_r": [170 * k - 95 * down, 8, 0], "arm_l": [25 * k + 30 * down, 14, 0], "leg_l": [18 * down, 0, 0], "leg_r": [-14 * down, 0, 0]}
-
-def lance(m, foot, k, turn, apart):
-    """the big spear, point down: blade, ridge, two gold wings a side, socket, shaft. foot = where the point is. apart 0..1 pulls the pieces off each other"""
-    X, Z = V(cos(turn), 0, sin(turn)), V(-sin(turn), 0, cos(turn)); U = V(0, 1, 0); at = lambda y: V(foot) + U * (y * k + apart * y * .35)
-    sweep(m, [at(0), at(1.15), at(2.0), at(2.7)], Z, [0, .62 * k, .46 * k, .12 * k], [0, .17 * k, .17 * k, .12 * k], [PALE, MINT, JADE])
-    for s in (1, -1): m.bar(at(.55) + Z * s * .13 * k, at(2.35) + Z * s * .17 * k, .045 * k, HOT, lit=False)            # the wind-lit vein
-    for s in (1, -1):
-        for j, (L, a) in enumerate(((1.35, .75), (.95, 1.2))): leaf(m, at(2.75) + X * s * (.1 + apart * .8), X * s * sin(a) - U * cos(a), L * k, Z, (GOLD, PALE)[j], .2)
-    m.box(at(2.85), X * .24 * k, U * .16 * k, Z * .24 * k, GOLD); [m.bar(at(3.0 + j * 1.07) + X * apart * p, at(4.07 + j * 1.07) + X * apart * q, .13 * k, DEEP) for j, (p, q) in enumerate(((.5, .2), (-.6, -.2), (.4, 1.0)))]; m.box(at(4.6), X * .16 * k, U * .07 * k, Z * .16 * k, GOLD); m.gem(at(6.45), U, .17 * k, .7 * k, GOLD, turn)
+    draw, thr, down, up = ease(t / 3), ease((t - 3) / 3), ease((t - LAND + 2) / 3), ease((t - 38) / 6)     # draw back, throw upwards, brace when it lands, take the spear back
+    return {"arm_r": [(22 - 45 * draw + 183 * thr - 95 * down) * (1 - up) + 22 * up, 10 * thr * (1 - up), 0], "arm_l": [(50 * draw - 85 * thr + 75 * down) * (1 - up), 16, 0], "leg_l": [30 * thr * (1 - up), 0, 0], "leg_r": [-24 * thr * (1 - up), 0, 0],
+            "wrist": 100, "empty": FREE <= t < 42, "root": (-.07 * (thr + down) * (1 - up) / 2, 0, (-14 * draw + 6 * thr + 22 * down) * (1 - up), 0)}
 
 def effect(m, t):
-    grow, fall, hit, gone = ease(t / 9), rush((t - 11) / (LAND - 11)), ease((t - LAND) / 6), ease((t - SPLIT) / 13); live = 1 - gone
-    # 1 the hit area: twelve leaf blades stand up out of the ground on the real radius and circle it; on the hit they are blown flat outwards
+    grow, hit, gone = ease((t - 1) / 7), ease((t - LAND) / 5), ease((t - SPLIT) / 13); live = 1 - gone; eye = C + V(0, 7.4 + .8 * gone, 0); lean = V(-.10, 1, -.26)
+    # 1 the hit area: twelve bent leaves stand on the real radius; the blow presses them flat, points outwards
     for i in range(12):
-        a = tau * i / 12 + t * .045; o = V(cos(a), 0, sin(a)); L = (.95 + .25 * (i & 1)) * grow * (1 + .35 * hit) * live
-        if L > .06: leaf(m, C + o * R + V(0, .05, 0), V(0, 1, 0) * (1 - .55 * hit) + o * (.25 + .8 * hit) + V(-sin(a), 0, cos(a)) * .45, L, o, (JADE, MINT)[i & 1])
-    # 2 the eye: two broken rings of wind overhead, against each other; they are pulled down after the lance
-    y = 6.6 - .4 * hit + 1.0 * gone
-    for j, (r, sp, n, c) in enumerate(((3.3, .13, 4, PALE), (2.0, -.19, 3, JADE))):
-        rr = r * grow * (1 + .1 * hit) + gone * 1.2
-        for i in range(n):
-            b = tau * i / n + t * sp; stream(m, lambda s: C + V(cos(b + s) * rr, y + .35 * j + .22 * sin(3 * s + b), sin(b + s) * rr), 0, tau / n * .9 * live + .01, 5, .42 * grow * live ** .5 + .001, .26 * grow * live ** .5 + .001, c, lambda s: V(0, 1, 0))
-    # 3 the lance: small and far up while he calls it, then down
-    if t < SPLIT + 13:
-        k = (.35 + .65 * grow) * (1 - rush((t - SPLIT) / 13) + .001); foot = C + V(0, 5.0 - 5.3 * fall + .8 * gone, 0); lance(m, foot, k, t * (.22 if t < LAND else .03) if t < LAND else LAND * .22 + (t - LAND) * .03, gone)
-    # 4 the storm that comes down with it: three streams wind round the shaft, faster than anything else, wider at the foot
-    if t > LAND - 4 and live > .03:
-        up = ease((t - LAND + 4) / 6)
-        for i in range(3):
-            q = tau * i / 3 - t * .33; stream(m, lambda s: C + V(cos(q + s * 4.6) * (1.9 - 1.15 * s + gone * 1.2), .25 + 5.0 * (s * live + gone * i * .2) * up + gone, sin(q + s * 4.6) * (1.9 - 1.15 * s + gone * 1.2)), 0, .02 + .98 * live, 9, .24 * live ** .4, .11 * live ** .4, (HOT, MINT, PALE)[i], lambda s: V(cos(q + s * 4.6), 0, sin(q + s * 4.6)), lit=i > 0)
-    # 5 the blow: a low wall of eight wide blades runs from the middle to the edge
-    if LAND <= t < SPLIT:
-        w = (t - LAND) / (SPLIT - LAND)
-        for i in range(8):
-            a = tau * i / 8 + .2; o = V(cos(a), 0, sin(a)); leaf(m, C + o * (.5 + 2.4 * ease(w * 1.4)), o + V(0, .5 - .4 * w, 0), 1.5 * (1 - rush(w)) + .02, V(0, 1, 0), (PALE, JADE)[i & 1], .2)
-    # 6 it does not fade, it becomes feathers: they rise (the kit lifts the foes) and tumble
+        a = tau * i / 12 + min(t, LAND) * .045; o = V(cos(a), 0, sin(a)); tang = V(-sin(a), 0, cos(a)); L = (.95 + .2 * (i & 1)) * grow * (1 - rush((t - SPLIT + 3) / 5))
+        if L > .1: frond(m, C + o * (R - .1) + V(0, .06, 0), V(0, 1, 0) * (1 - .93 * hit) + o * (.15 + .9 * hit) + tang * .2, L, o * (1 - hit) + V(0, 1, 0) * hit - o * .01, (LEAF, LEAF2)[i & 1], HOT, .24, .3 * (1 - hit))
+    # 2 his own spear on its way up, real size
+    if FREE <= t < 12: h = (t - FREE) / 6; p = V(-.35, 2.2, .4) * (1 - h) + (eye - V(0, .4, 0)) * h + V(0, 1.6 * sin(pi * h), 0); d = V(0, 1.3 - .5 * h, .75); sigh(m, p + unit(d) * 1.6, d, (1, 0, 0), .025, 1.)
+    # 3 the eye: a tilted funnel of cloud, three walls of wind that stand upright and narrow downwards, each at its own speed
+    if t < SPLIT:
+        e = grow * (1 - rush((t - SPLIT + 7) / 7)); X = unit(np.cross(lean, V(0, 0, 1))); U = unit(lean); Z = np.cross(X, U)
+        for j, (r, y, h, sp, c) in enumerate(((2.9, .75, .46, .10, PALE), (2.05, .0, .40, -.15, MINT), (1.25, -.7, .34, .22, JADE))):
+            n = 2
+            for i in range(n):
+                b = t * sp + tau * i / n; rr = r * (.4 + .6 * e); O = lambda s: X * cos(b + s) + Z * sin(b + s)
+                stream(m, lambda s: eye + O(s) * rr * (1 + .10 * s) + U * (y + .28 * s * .5), 0, tau * .74, (7, 6, 5)[j], h * e + .001, .16 * e + .001, c, lambda s: O(s) - U * .55)
+    # 4 Zephyr's Sigh again, out of the eye, grown to a storm lance. It ends with its blade a block deep in the ground
+    fall = rush((t - 11) / (LAND - 11)); s = ease((t - 6) / 6) * (1 - rush((t - SPLIT) / 6))
+    if t >= 7 and s > .04: turn = .5; foot = C + V(0, (5.2 - 5.9 * fall) + 1.0 * (1 - s) * (t > SPLIT), 0); sigh(m, foot, (0, -1, 0), (cos(turn), 0, sin(turn)), K * (.45 + .55 * s if t < SPLIT else s), 1.9, apart=.8 * gone, shaft=t > 12)
+    # 5 the ground gives: slabs of turf tilt up round the blade, cracks run outwards
+    if t >= LAND:
+        e = hit * (1 - rush((t - SPLIT) / 13))
+        for i in range(6):
+            a = tau * i / 6 + .3 + .22 * sin(i * 5); o = V(cos(a), 0, sin(a)); g = V(-sin(a), 0, cos(a)); r = .95 + .22 * ((i * 2) % 3); z = (.2, .33, .25)[i % 3] * e; n = unit(V(0, 1, 0) - o * (.95 - .3 * (i % 2)) + g * .25 * sin(i * 3)); q = np.cross(g, n)
+            if z > .03: c = C + o * r + V(0, .14 * e, 0); m.box(c, g * z, n * z * .62, q * z, EARTH); m.box(c + n * z * .72, g * z * 1.02, n * z * .13, q * z * 1.02, GRASS)
+            L = (1.5 + .7 * (i % 3)) * e; b = a + .5; w = V(cos(b), 0, sin(b)); g = V(-sin(b), 0, cos(b))
+            if L > .1: plate(m, [C + w * .5 + g * .13 + V(0, .03, 0), C + w * .5 - g * .13 + V(0, .03, 0), C + w * L + g * .16 + V(0, .03, 0), C + w * L + g * .16 + V(0, .03, 0)], EARTH_D)
+    # 6 the wind that came down with it: two streams wind down the shaft and out over the ground
+    if LAND - 3 < t < SPLIT:
+        for i in range(2):
+            q = pi * i - t * .3; th = (1 - rush((t - SPLIT + 5) / 5)); stream(m, lambda s: C + V(cos(q + s * 5) * (2.6 * (1 - s) ** 2 + .55), .35 + 4.8 * s, sin(q + s * 5) * (2.6 * (1 - s) ** 2 + .55)), 0, 1, 9, .17 * th + .001, .08 * th + .001, (HOT, PALE)[i], lambda s: V(cos(q + s * 5), .4, sin(q + s * 5)), lit=i > 0)
+    # 7 the end is his alone: the lance becomes white quilled feathers that rise and rock (the kit lifts the foes)
     if gone > 0:
-        for i in range(18):
-            a = i * 2.4 + t * .05; h = (i % 6) / 6; r = .7 + 3.0 * gone * (.4 + .6 * ((i * 7) % 5) / 4); L = 1.25 * (1 - rush((t - SPLIT) / 15)); spin = t * .25 + i
-            leaf(m, C + V(cos(a) * r, .5 + 4.6 * h + 1.8 * gone, sin(a) * r), V(cos(spin), .8, sin(spin)), L, V(-sin(spin), .3, cos(spin)), (HOT, PALE, MINT)[i % 3], .17, lit=i % 3 > 0)
-    m.glow(C + V(0, 1.6 if t >= LAND else 6.6 - 5 * fall, 0), (.8 + .2 * hit) * grow, 0xFF6CF0A4, live)
+        for i in range(15):
+            a = i * 2.4 + t * .04; u = (t - SPLIT) / 15; h = (i % 5) / 5; r = .3 + (1.0 + 1.5 * ((i * 7) % 5) / 4) * ease(u * 1.3); rock = .55 * sin(t * .35 + i); L = (.95 + .25 * (i % 3)) * (1 - rush(u)) * ease(u * 4 - .15 * (i % 4))
+            if L > .05: frond(m, C + V(cos(a) * r, .5 + 4.2 * h + 2.2 * u, sin(a) * r), V(cos(a + 1.2) * .8, .75 + rock, sin(a + 1.2) * .8), L, V(cos(a), .5, sin(a)), FEATHER, DEEP, .17, .3, segs=3 if i % 3 == 0 else 2, bright=True)
+    if t < SPLIT + 10: m.glow(C + V(0, 5.6 - 4.9 * fall, 0), .8 * grow, 0xFF6CF0A4, live)

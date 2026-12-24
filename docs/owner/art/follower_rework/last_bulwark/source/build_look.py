@@ -1,4 +1,4 @@
-"""The Last Bulwark: skin 64x64 + body parts (hair, plume, torn cape, gate key) + armour (battlement helm, gate tower, plate). PREVIEW ONLY; writes ../model/. Needs pillow, numpy.
+"""The Last Bulwark: skin 64x64 + body parts (hair, crest, upper cape) + armour (battlement helm, gate tower, plate, lower cape, gate key). PREVIEW ONLY; writes ../model/. Needs pillow, numpy.
 Script-made (npc_skin_guide/tools/skin_kit.py), NOT made in Blockbench or Blender. One texel = one model unit. No random noise: walls are drawn as courses of blocks, plates with a lit edge, dents by hand."""
 import os, sys
 sys.dont_write_bytecode = True
@@ -34,13 +34,11 @@ def trim(base, top=0, bottom=0, sides=0, m="g"):
     return f
 def over(base, spots): return lambda i, j, w, h: spots.get((i, j)) or base(i, j, w, h)
 def art(rows, base, key): return lambda i, j, w, h: key[rows[j][i]] if rows[j][i] in key else None if rows[j][i] == "." else base(i, j, w, h)
-def torn(seed, teeth=(0, 3, 1, 4, 2), hole=()):
-    """war cloth: folds run down, a scorched pale hem, teeth of different length"""
+def cloth(seed=0, hem=0, off=0):
+    """war cloth, every cube of it solid: broad folds, a scorched pale hem. off = where this cube sits in a wider cloth, so the folds run on over the joint"""
     def f(i, j, w, h):
-        cut = teeth[(i + seed) % len(teeth)]
-        if j >= h - cut or (i, j) in hole: return None
-        if j == h - cut - 1: return "w", 1 + (i + seed) % 2
-        return "r", lim((2, 3, 2, 1)[(i + seed) % 4] - (j < 1) - (h3(i, j // 5, seed) > .8))
+        if j >= h - hem: return "w", 1 + (i + off) % 2
+        return "r", lim((3, 3, 2, 1, 1, 2)[(i + off + seed) % 6] - (h3(i + off, j // 4, seed) > .85))
     return f
 def lock(seed, tip=1, m="h"):
     def f(i, j, w, h):
@@ -90,56 +88,68 @@ def skin():
     for x, y in ((1, 1), (2, 2), (1, 3)): s.px("arm_l", "front", x, y, ("c", 2))                                   # one rune vein, left arm only
     s.save(os.path.join(OUT, "last_bulwark.png"))
 
+RUNE = lambda x, y, *rest: {(x, y): ("c", 2), **{q: ("c", 0) for q in rest}}                       # one bright pixel, the strokes two steps darker: only the chest core is fully lit
 def parts():
     a = Pieces(); H, B = "armorHead", "armorBody"
-    # slate hair under the helm: fringe, side locks, a rough tail at the neck
-    a.add(H, (-2.4, 28.2, -5.1), (2, 2, 1), lock(0), 0, (-6, 0, 9)); a.add(H, (-4.6, 25.8, -5.0), (1, 5, 2), lock(1, 2), 0, (-4, 0, -5)); a.add(H, (3.8, 26.2, -5.0), (1, 4, 2), lock(2, 1), 0, (-4, 0, 5))
-    a.add(H, (-5.0, 22.8, .2), (1, 7, 3), lock(3, 2), 0, (10, 0, -5)); a.add(H, (4.0, 22.2, .2), (1, 8, 3), lock(5, 2), 0, (14, 0, 6))
-    a.add(H, (-4.4, 21.2, 3.3), (4, 9, 2), lock(6, 2), 0, (12, 0, -4), (-2, 30, 4)); a.add(H, (.4, 20.0, 3.5), (4, 10, 2), lock(8, 3), 0, (18, 0, 5), (2, 30, 4))
-    # the crimson plume: root on the crest ridge, breaks over the back of the helm and streams away in tails
-    a.add(H, (-1, 33.2, -1.2), (2, 4, 3), lock(1, 0, "r"), 0, (-14, 0, 0), (0, 33, 0)); a.add(H, (-1.5, 33.6, 1.4), (3, 3, 6), lock(2, 0, "r"), .05, (-8, 4, 0), (0, 35, 2))
-    a.add(H, (-1.6, 26.6, 6.2), (3, 9, 2), lock(4, 3, "r"), 0, (32, 0, -5), (0, 35, 7)); a.add(H, (-.2, 28.4, 6.0), (2, 8, 1), lock(3, 2, "r"), 0, (48, 0, 12), (0, 35, 7)); a.add(H, (-2.6, 30.4, 3.2), (1, 5, 2), lock(7, 2, "r"), 0, (30, 0, -14), (-2, 35, 4))
-    # the torn banner he wears as a cape: it leaves the rune slab on his back free
-    a.add(B, (-8.6, 4, 3.2), (5, 18, 1), torn(1, hole=((1, 11), (2, 11), (2, 12), (3, 6))), 0, (9, 4, 5), (-5, 22, 3)); a.add(B, (3.6, 2, 3.2), (5, 20, 1), torn(3, hole=((3, 9), (2, 14), (3, 14), (3, 15))), 0, (9, -4, -5), (5, 22, 3))
-    a.add(B, (-9.8, 8, 3.4), (4, 14, 1), torn(4), 0, (16, 10, 15), (-7, 22, 3)); a.add(B, (6.4, 10, 3.4), (3, 12, 1), torn(2), 0, (16, -10, -16), (7, 22, 3))
-    # the key of the gate he could not save, on a short chain at his left hip
-    a.add(B, (4.9, 9.6, -2.4), (1, 3, 1), lambda i, j, w, h: ("k", 3 - j % 2 * 2), 0, (0, 0, 6)); ring = art(["ggg", "g.g", "ggg"], None, {"g": ("g", 3)})
-    a.add(B, (4.9, 6.8, -3.4), (1, 3, 3), {"right": ring, "left": ring, "*": plate(1, "g")}, 0, (0, 0, 6)); a.add(B, (5.2, 2.0, -2.4), (1, 5, 1), plate(2, "g"), 0, (0, 0, 6)); a.add(B, (5.3, 2.4, -4.0), (1, 2, 2), art(["gg", "g."], None, {"g": ("g", 2)}), 0, (0, 0, 6))
+    # slate hair. Front: five strands that start under the gold sill, root behind the rim, eyes free
+    for x, w, h, r, k in ((-4.05, 1, 4, 3, 3), (-2.9, 2, 1, 0, 0), (-1.0, 1, 3, -9, 1), (.5, 2, 1, -5, 2), (3.0, 1, 3, -4, 5)): a.add(H, (x, 29.2 - h, -4.72), (w, h, 1), lock(k, 0), 0, (0, 0, r), (x + w / 2, 29.2, -4.2))
+    a.add(H, (-5.0, 24.6, .2), (1, 5, 3), lock(3, 0), 0, (8, 0, -3), (-4.5, 29.6, 1.7)); a.add(H, (4.0, 24.6, .2), (1, 5, 3), lock(5, 0), 0, (12, 0, 4), (4.5, 29.4, 1.7))
+    a.add(H, (-3.7, 24.3, 3.3), (4, 6, 2), lock(6, 0), 0, (10, 0, -3), (-2, 30, 4)); a.add(H, (-.4, 24.3, 3.3), (4, 6, 2), lock(8, 0), 0, (13, 0, 4), (2, 30, 4))
+    # the crimson crest: one thick brush on the whole ridge, then it falls in three overlapping, tapering steps
+    a.add(H, (-1.5, 34.2, -4.9), (3, 3, 8), cloth(1), 0, (-4, 0, 0), (0, 34, 0)); a.add(H, (-1.5, 31.4, 1.6), (3, 5, 4), cloth(2), .04, (16, 0, 0), (0, 36, 3))
+    a.add(H, (-1.5, 27.6, 4.4), (3, 6, 2), cloth(3), -.12, (17, 0, 0), (0, 33, 5)); a.add(H, (-1, 23.4, 5.4), (2, 6, 1), cloth(4, 1), 0, (15, 0, 0), (0, 29, 6))
+    # the banner he wears as a cape, upper half: a gold bar with two bosses across the shoulders, a swag under each boss, then the cloth is gathered at the edge of the rune slab, where no arm can reach
+    a.add(B, (-4, 22, 3.4), (8, 1, 2), plate(3, "g"), .1)
+    for s in (0, 1):
+        x = lambda v, w: v if s else -v - w
+        a.add(B, (x(2.0, 2), 22, 3.7), (2, 2, 2), over(plate(4, "g"), {(0, 0): ("g", 4)}), .15); a.add(B, (x(2.2, 3), 20.8, 5.0), (3, 2, 1), cloth(1 + s), 0)
+        a.add(B, (x(2.95, 1), 10.6, 4.0), (1, 11, 3), over(cloth(3 * s), {(i, j): ("g", 3 - i % 2) for i in range(3) for j in (9, 10)}), 0, (5, -s * 28 + 14, 0), (x(2.95, 1) + s, 22, 4))
     a.save(os.path.join(OUT, "last_bulwark_parts"), kit=True); return a.n
 
-FLEUR = ["rrrrrr", "rrggrr", "grggrg", "gggggg", "rrggrr", "rggggr", "rrrrrr", "rrrrrr"]
+FLEUR = [".......", "...g...", ".g.g.g.", ".g.g.g.", ".bbbbb.", "...g...", "..g.g..", "......."]                 # three petals, a band, a split foot, crimson all round
 def armour():
-    a = Pieces(); H, B, R, L, G, T = "armorHead", "armorBody", "armorRightArm", "armorLeftArm", "armorRightLeg", "armorRightBoot"
+    a = Pieces(); H, B, R, L, G, T, G2 = "armorHead", "armorBody", "armorRightArm", "armorLeftArm", "armorRightLeg", "armorRightBoot", "armorLeftLeg"
     # helm = the top of a wall: one course of stone round the head, gold sill, merlons, the shipped crest ridge with its cyan back
-    a.add(H, (-4.5, 29.4, -4.5), (9, 3, 9), {"*": trim(wall(3), bottom=1), "front": over(trim(wall(3), bottom=1), {(4, 0): ("c", 3), (4, 1): ("c", 2), (3, 1): ("c", 1), (5, 1): ("c", 1)}), "top": plate(4, "k"), "bottom": None}, .25)
+    a.add(H, (-4.5, 29.4, -4.5), (9, 3, 9), {"*": trim(wall(3), bottom=1), "front": over(trim(wall(3), bottom=1), RUNE(4, 0, (4, 1), (3, 1), (5, 1))), "top": plate(4, "k"), "bottom": None}, .25)
     for k, (x, z) in enumerate(((-4.9, -4.9), (2.9, -4.9), (-5, -1), (3, -1), (-4.9, 2.9), (2.9, 2.9))): a.add(H, (x, 32.2, z), (2, 2, 2), wall(5 + k, 3, 3))
-    a.add(H, (-1, 32.4, -5.4), (2, 2, 8), {"*": trim(plate(16), top=1), "back": lambda i, j, w, h: ("c", 2), "front": over(plate(1, "g"), C((0, 1), (1, 1)))}, .1)
-    a.add(H, (-5.1, 24.6, -4.7), (1, 5, 4), {"*": trim(plate(8), bottom=1)}, .05, (0, 0, -3)); a.add(H, (4.1, 24.6, -4.7), (1, 5, 4), {"*": trim(plate(9), bottom=1)}, .05, (0, 0, 3))
-    # right shoulder: the gate tower. A real one: battered base, a lit arrow slit, a gold string course, four merlons, moss
-    slit = {(3, 1): ("k", 0), (3, 2): ("c", 3), (3, 3): ("c", 2), (3, 4): ("k", 0)}; t = wall(21); piv = (-6, 22, 0); q = (0, 0, 5)
-    a.add(R, (-11.4, 19.4, -3.5), (7, 5, 7), {"*": t, "front": over(t, slit), "right": over(t, slit), "back": over(t, slit)}, .1, q, piv); a.add(R, (-11.9, 24.5, -4), (8, 1, 8), {"*": plate(3, "g"), "top": wall(22)}, .1, q, piv)
-    for x, z in ((-11.9, -4), (-5.9, -4), (-11.9, 2), (-5.9, 2)): a.add(R, (x, 25.6, z), (2, 2, 2), wall(24 + int(z), 3, 3), 0, q, piv)
-    a.add(R, (-9.4, 25.6, -1.6), (3, 1, 3), plate(9, "m"), 0, q, piv)
+    a.add(H, (-1, 32.4, -5.4), (2, 2, 8), {"*": trim(plate(16), top=1), "back": lambda i, j, w, h: ("c", j), "front": over(plate(1, "g"), {(0, 1): ("c", 1), (1, 1): ("c", 0)})}, .1)
+    for x, r, k in ((-5.1, -3, 8), (4.1, 3, 9)): a.add(H, (x, 25.9, -4.7), (1, 4, 4), {"*": trim(plate(k), bottom=1)}, .05, (0, 0, r))
+    # right shoulder: the gate tower, 6 wide, clear of the head at every turn. Flared foot, gold corners, a recessed arrow slit, a gold string course, four free merlons, moss
+    slit = lambda x: {(x, 1): ("k", 0), (x, 2): ("c", 1), (x, 3): ("c", 0), (x, 4): ("k", 0)}; t = trim(wall(21, 3), sides=1); piv = (-6, 22, 0); q = (0, 0, -3)
+    a.add(R, (-12.3, 17.9, -3.5), (6, 5, 7), {"*": t, "front": over(t, slit(2)), "right": over(t, {**slit(3), (3, 2): ("c", 2)}), "back": over(t, slit(3))}, .1, q, piv); a.add(R, (-12.3, 22.9, -3.5), (6, 1, 7), {"*": plate(3, "g"), "top": wall(22, 3, 7)}, .4, q, piv)
+    for k, (x, z) in enumerate(((-12.8, -4), (-8.4, -4), (-12.8, 2), (-8.4, 2))): a.add(R, (x, 24.2, z), (2, 2, 2), wall(24 + k, 3, 3), 0, q, piv)
+    a.add(R, (-10.3, 24.2, -1.6), (3, 1, 3), plate(9, "m"), 0, q, piv); a.add(R, (-6.7, 20, -2.5), (3, 3, 5), trim(plate(13), top=1), .1)
     # left shoulder: what is left of the other tower, two shipped slabs, moss, no crown
-    a.add(L, (4, 20.2, -4), (7, 2, 8), {"*": trim(wall(31, 4, 2), bottom=1), "front": over(trim(wall(31, 4, 2), bottom=1), C((3, 0)))}, .2, (0, 0, -7), (6, 22, 0)); a.add(L, (4, 22.4, -3.5), (6, 2, 7), {"*": trim(wall(32, 4, 2), bottom=1), "front": over(trim(wall(32, 4, 2), bottom=1), C((3, 0)))}, .2, (0, 0, -7), (6, 22, 0))
-    a.add(L, (5.6, 24.5, -1.4), (3, 1, 3), plate(9, "m"), 0, (0, 0, -7), (6, 22, 0))
-    # gauntlets
-    a.add(R, (-8.5, 13, -2.5), (5, 5, 5), {"*": trim(plate(10), top=1), "front": over(trim(plate(10), top=1), C((2, 2), (2, 3)))}, .25, both=True); a.add(R, (-8.5, 11.2, -2.5), (5, 2, 5), trim(plate(12, "k"), top=0), .1, both=True)
-    # chest: the wall slab, the core in its gold frame, now a real stone that stands out
-    a.add(B, (-4, 16, -2), (8, 8, 4), {"*": trim(wall(41), top=1), "bottom": plate(1, "k")}, .8); frame = art(["..gg..", ".gkkg.", "gkcckg", "gkcckg", ".gkkg.", "..gg.."], None, {"g": ("g", 3), "k": ("k", 0), "c": ("c", 1)})
-    a.add(B, (-3, 16.8, -4), (6, 6, 1), {"front": frame, "back": frame}, 0); a.add(B, (-1, 18.8, -4.6), (2, 2, 2), lambda i, j, w, h: ("c", 3 if (i + j) % 2 else 2), .2, (0, 0, 45)); a.add(B, (-3.5, 23.2, -3), (7, 1, 6), trim(plate(5), bottom=0), .15)
+    for x, y, w, d, k in ((4.3, 19.6, 7, 8, 31), (4.6, 21.8, 6, 7, 32)):
+        b = trim(wall(k, 4, 2), bottom=1); a.add(L, (x, y, -d / 2), (w, 2, d), {"*": b, "front": over(b, {(3, 0): ("c", 1), (2, 0): ("c", 0)}), "top": wall(k + 2, 4, 4)}, .2, (0, 0, -7), (6, 22, 0))
+    a.add(L, (6.4, 23.9, -1.4), (3, 1, 3), plate(9, "m"), 0, (0, 0, -7), (6, 22, 0))
+    # gauntlets: the thick gold frame of today on all sides
+    f = trim(plate(10), 1, 1, 1); a.add(R, (-8.9, 12.6, -2.5), (5, 6, 5), {"*": f, "front": over(f, RUNE(2, 2, (2, 3), (1, 3)))}, .25, both=True); a.add(R, (-8.7, 10.9, -2.5), (5, 2, 5), plate(12, "k"), .1, both=True)
+    # chest: the wall slab in its gold frame, the core in its own, a real stone that stands out
+    a.add(B, (-4, 16, -2), (8, 8, 4), {"*": trim(wall(41), 1, 1, 1), "bottom": plate(1, "k")}, .8); frame = art(["..gg..", ".gkkg.", "gkcckg", "gkcckg", ".gkkg.", "..gg.."], None, {"g": ("g", 3), "k": ("k", 0), "c": ("c", 1)})
+    a.add(B, (-3, 16.8, -4), (6, 6, 1), {"front": frame, "back": frame}, 0); a.add(B, (-1, 18.8, -4.6), (2, 2, 2), lambda i, j, w, h: ("c", 4 if (i + j) % 2 else 3), .2, (0, 0, 45)); a.add(B, (-3.5, 23.2, -3), (7, 1, 6), trim(plate(5), top=1), .15)
     a.add(B, (-4, 12.2, -2), (8, 4, 4), {"*": trim(plate(6, "k"), bottom=1), "front": over(trim(plate(6, "k"), bottom=1), {(3, 1): ("g", 3), (4, 1): ("g", 4), (3, 2): ("g", 2), (4, 2): ("g", 3)})}, .6)
-    a.add(B, (-4, 8, 2.8), (8, 14, 2), {"*": trim(wall(51), top=1, bottom=1), "back": over(trim(wall(51), top=1, bottom=1, sides=1), C(*[(x, y) for x in (3, 4) for y in (2, 3, 4, 8, 9)]))})
-    # tabard: the crimson war cloth of the card, and over its top the shipped rune slab
-    teeth = (0, 2, 1, 1, 2, 0)                                                                                     # hung on the legs in two halves, so a step never cuts through it
-    def flag(x0): return lambda i, j, w, h: ("g", 4 - (i + x0 in (2, 5)) - (j > 6)) if 3 <= j < 11 and FLEUR[j - 3][i + x0] == "g" else torn(2, teeth)(i + x0, j, w, h)
-    for g, x, k in ((G, -3, 0), ("armorLeftLeg", 0, 3)):
-        a.add(g, (x, 1.2, -3.2), (3, 11, 1), {"front": flag(k), "*": torn(2, teeth)}, .02, (-3, 0, 0), (0, 12, -3))
-        a.add(g, (-4 if k == 0 else 0, -.2, 3.2), (4, 10, 1), torn(k, hole=((2, 5),)), .02, (8, 0, 0), (0, 9.8, 3.4))
-    a.add(B, (-2, 9.2, -4.1), (4, 3, 1), {"*": trim(plate(7), bottom=1), "front": over(trim(plate(7), bottom=1), C((1, 0), (2, 1)))}, .1, (-3, 0, 0), (0, 12, -3))
+    # the rune slab on his back: 8 wide as today, its gold frame one pixel further in, because the gathered cloth lies on its outer edge
+    back = lambda i, j, w, h: trim(wall(51, 3), 1, 1, 1)(i - 1, j, w - 2, h) if 0 < i < w - 1 else ("p", 0)
+    a.add(B, (-4, 8, 2.8), (8, 14, 2), {"*": trim(wall(51), top=1, bottom=1), "back": over(back, {**RUNE(3, 3, (4, 2), (3, 4), (4, 4)), **RUNE(4, 9, (3, 8), (4, 8), (3, 10))})})
+    # front: the long stone slab of today, 6 x 10 with its gold frame and three rune lights, now two leaves like a gate, one on each leg, so a step opens it instead of going through it. Crimson on both sides and below
+    SIGNS = {2: (0, 1), 3: (0, 2), 5: (1, 0), 6: (0, 1), 8: (1, 0)}                                                  # row: brightness on the right and on the left leaf
+    def leaf(k): return lambda i, j, w, h: ("c", SIGNS[j][k]) if i == (0 if k else w - 1) and j in SIGNS else ("g", 2 + (j in (0, 4)) - (j > 6)) if j in (0, h - 1) or i == (w - 1 if k else 0) else plate(7)(i + 3 * k, j, 6, h)
+    for g, k in ((G, 0), (G2, 1)):
+        a.add(g, (0 if k else -5, 2.3, -4.6), (5, 8, 1), cloth(2, 0, off=5 * k), .02, (-3, 0, 0), (0, 12, -3)); a.add(g, (1 if k else -4, 1.3, -4.6), (3 if k else 2, 1, 1), cloth(2, 1, off=6 if k else 1), 0, (-3, 0, 0), (0, 12, -3))
+        a.add(g, (0 if k else -3, 4, -5.6), (3, 10, 1), {"*": plate(7, "g"), "front": leaf(k)}, .05, (-3, 0, 0), (0, 12, -3))
+        # the banner, lower half: broad again under the reach of the hands, one gold fleur on each side, two real teeth of cloth with a big tear between. It hangs on the leg, so no step goes through it
+        fl = lambda i, j, w, h: ("g", 4 if FLEUR[j][i] == "b" else 3) if FLEUR[j][i] != "." else cloth(1, off=7 * k)(i, j, w, h)
+        a.add(g, (0 if k else -7, 2.4, 5), (7, 8, 1), {"*": cloth(1, off=7 * k), "back": fl}, 0, (8, 0, 0), (0, 10, 5))
+        for x, w, h in (((0, 2, 1), (4, 3, 2)) if k else ((-3, 3, 2), (-7, 2, 2))): a.add(g, (x, 2.4 - h, 5), (w, h, 1), cloth(1, 1, off=x + 7), 0, (8, 0, 0), (0, 10, 5))
+    # the key of the gate he could not save, on a dark chain in front of his left hip, clear of the tassets, turned so front and side both show it. It hangs on the leg
+    kr, kp = (0, 32, 5), (7.4, 11.5, -4.6); g3 = lambda i, j, w, h: ("g", 4 - (j == h - 1) - (i == w - 1))
+    a.add(G2, (6.9, 9.2, -5.1), (1, 3, 1), lambda i, j, w, h: ("k", 1 + j % 2 * 2), 0, kr, kp); ring = art([".gg.", "g..g", "g..g", ".gg."], None, {"g": ("g", 3)})
+    a.add(G2, (5.4, 5.8, -5.1), (4, 4, 1), {"front": ring, "back": ring}, 0, kr, kp); a.add(G2, (6.9, .6, -5.1), (1, 6, 1), g3, .1, kr, kp)
+    for y in (.6, 2.6): a.add(G2, (8, y, -5.1), (2, 1, 1), g3, .1, kr, kp)
     # three tasset slabs a side, knee block, greave
-    for k, y in enumerate((10, 7, 4)): a.add(G, (-6.4 - .1 * k, y, -2.6), (2, 3, 5), {"*": trim(plate(11 + k), bottom=1)}, .1, (0, 0, -(8 + 3 * k)), (-4.2, 13, 0), both=True)
-    a.add(G, (-4.4, 4.4, -2.5), (5, 3, 5), {"*": trim(plate(14), top=1), "front": over(trim(plate(14), top=1), {(2, 1): ("g", 4), (1, 1): ("g", 2), (3, 1): ("g", 2), (2, 2): ("g", 2)})}, .25, both=True)
+    for k, y in enumerate((6.9, 4.6, 2.3)): a.add(G, (-6.4 - .1 * k, y, -2.6), (2, 3, 5), {"*": trim(plate(11 + k), bottom=1), "top": plate(12, "k")}, .1, (0, 0, -(8 + 3 * k)), (-4.2, 13, 0), both=True)
+    a.add(G, (-4.4, 4.4, -2.5), (5, 3, 5), {"*": trim(plate(14), 1, 1, 1)}, .25, both=True)
     a.add(T, (-4.2, 0, -2.2), (4, 4, 4), {"*": trim(plate(15), bottom=1)}, .45, both=True); a.add(T, (-4.3, 0, -4), (4, 2, 2), trim(plate(17), bottom=1), .2, both=True)
     a.save(os.path.join(OUT, "last_bulwark_armour")); return a.n
 

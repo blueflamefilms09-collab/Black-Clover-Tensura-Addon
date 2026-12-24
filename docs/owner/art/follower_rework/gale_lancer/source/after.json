@@ -1,5 +1,48 @@
-{"name": "AFTER (proposal, not in the mod): Gale Lancer, new skin, hair, scarf, feathers, coat; spear = the weapon lane preview of Zephyr's Sigh",
- "skin": "../model/gale_lancer.png", "slim": true, "pose": {"arm_r": [52, -4, -14], "arm_l": [-8, 10, 0], "leg_l": [8, 0, 0], "leg_r": [-6, 0, 0]},
- "pieces": [{"geo": "../model/gale_lancer_parts.geo.json", "tex": "../model/gale_lancer_parts.png", "glow": "../model/gale_lancer_parts_glow.png"},
-            {"geo": "../model/gale_lancer_armour.geo.json", "tex": "../model/gale_lancer_armour.png"}],
- "weapons": [{"hand": "r", "mesh": "../model/zephyrs_sigh.txt", "tex": "../model/zephyrs_sigh.png", "glow": "../model/zephyrs_sigh_glow.png", "length": 2.5, "grip": 0.4, "tilt": 48}]}
+{
+ "name": "AFTER (proposal, not in the mod): Gale Lancer, new skin, hair, scarf, feathers, coat; spear = the remade Zephyr's Sigh (weapon preview)",
+ "skin": "../model/gale_lancer.png",
+ "slim": true,
+ "pose": {
+  "arm_r": [
+   22,
+   6,
+   0
+  ],
+  "arm_l": [
+   -8,
+   10,
+   0
+  ],
+  "leg_l": [
+   8,
+   0,
+   0
+  ],
+  "leg_r": [
+   -6,
+   0,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "../model/gale_lancer_parts.geo.json",
+   "tex": "../model/gale_lancer_parts.png",
+   "glow": "../model/gale_lancer_parts_glow.png"
+  },
+  {
+   "geo": "../model/gale_lancer_armour.geo.json",
+   "tex": "../model/gale_lancer_armour.png",
+   "glow": "../model/gale_lancer_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "../model/zephyrs_sigh.txt",
+   "tex": "../model/zephyrs_sigh.png",
+   "glow": "../model/zephyrs_sigh_glow.png",
+   "length": 3.1
+  }
+ ]
+}
