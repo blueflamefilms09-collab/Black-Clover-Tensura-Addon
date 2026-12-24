@@ -85,3 +85,7 @@ Worst case: a press is one search and at most 3 foes; a hold is one entity look-
 ### Float (NEW, on #21, not released)
 Third part from 25% mastery. Tap: hover on/off (jump up, sneak down; 20 s and half speed until mastered, then no limit; 0.08% max magicule a second). Hold: dash where you look. No fall damage for 10 s after it ends. Advancement "Off the Ground".
 Not built: Fa Jin jet, combos, evolved speed. Worst case: 1 small packet every half second per floating holder, 16 cubes.
+
+### Danger Sense (NEW, on #21, not released)
+Opens at 40% mastery. On with the skill's toggle, or sneak + press on its part. Yellow bolt (red: boss) when a foe is about to strike; at the screen edge on the side it comes from in first person. Dodges one hit every 12 s (8 mastered). Four foes hitting inside 3 s: silent 10 s, dizzy 2 s. Traps, falls and lava are not felt. Advancement "Bad Feeling".
+Not built: Feint, evolved 6 s dodge, theft sleeping a quirk. Worst case: one 16-block search every half second per holder with it on; 1 small packet a second.

@@ -73,7 +73,25 @@ public final class OfaLayer extends AbstractVfxLayer {
                 Vector3f back = ctx.rel(inst.to(ctx)).sub(at);
                 for (int n = 0; n < 4; n++) {
                     Vector3f from = new Vector3f(at).add(n % 2 == 0 ? -0.35f : 0.35f, 0.5f + n * 0.3f, 0);
-                    mesh.bar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, n % 2 == 0 ? PINK : PINK_LIT);
+                    mesh.bar(from, new Vector3f(back).mul(0.6f + 0.13f * n).add(from), 0.045f, inst.payload.color() == PINK ? (n % 2 == 0 ? PINK : PINK_LIT) : inst.payload.color());
+                }
+            }
+            case OfaRules.FX_SENSE -> {                                       // a blocky bolt: beside the head for others; in your own first person at the side of the screen the danger is on
+                var mc = net.minecraft.client.Minecraft.getInstance();
+                var cam = mc.getCameraEntity();
+                Vector3f toFoe = ctx.rel(inst.to(ctx)).sub(at);
+                double foeYaw = Math.atan2(-toFoe.x, toFoe.z);
+                int colour = inst.payload.color();
+                if (cam != null && mc.options.getCameraType().isFirstPerson() && inst.payload.followEntity() == cam.getId()) {
+                    float turn = (float) foeYaw - cam.getViewYRot(ctx.partialTick) * Mth.DEG_TO_RAD;
+                    var v = cam.getViewVector(ctx.partialTick);
+                    Vector3f look = new Vector3f((float) v.x, (float) v.y, (float) v.z), right = new Vector3f(look).cross(0, 1, 0).normalize(), up = new Vector3f(right).cross(look);
+                    Vector3f mid = ctx.rel(cam.getEyePosition(ctx.partialTick)).add(new Vector3f(look).mul(1.2f))
+                            .add(new Vector3f(right).mul(Mth.sin(turn) * 0.65f)).add(new Vector3f(up).mul(Mth.cos(turn) * 0.34f));
+                    bolt(mid, right, up, 0.11f, colour);
+                } else {
+                    Vector3f side = new Vector3f(-Mth.sin((float) foeYaw), 0, Mth.cos((float) foeYaw));
+                    bolt(new Vector3f(at).add(0, 2.15f, 0).add(new Vector3f(side).mul(0.45f)), new Vector3f(-side.z, 0, side.x), new Vector3f(0, 1, 0), 0.3f, colour);
                 }
             }
             case OfaRules.FX_WHIP, OfaRules.FX_WHIP3 -> {
@@ -128,6 +146,17 @@ public final class OfaLayer extends AbstractVfxLayer {
                 }
                 last = next;
             }
+        }
+    }
+
+    /** Three thick bars in a zig-zag. */
+    private void bolt(Vector3f mid, Vector3f right, Vector3f up, float s, int colour) {
+        float[][] k = {{0.35f, 1f}, {-0.3f, 0.05f}, {0.3f, -0.05f}, {-0.35f, -1f}};
+        Vector3f last = null;
+        for (float[] c : k) {
+            Vector3f next = new Vector3f(mid).add(new Vector3f(right).mul(c[0] * s)).add(new Vector3f(up).mul(c[1] * s));
+            if (last != null) mesh.bar(last, next, s * 0.14f, colour);
+            last = next;
         }
     }
 

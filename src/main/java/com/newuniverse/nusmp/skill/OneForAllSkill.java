@@ -27,12 +27,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}, Float in {@link OfaFloat}; the other four quirks, the evolved form, the screen and passing it on are not built yet.
+ * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}, Float in {@link OfaFloat}, Danger Sense in {@link OfaSense}; the other three quirks, the evolved form, the screen and passing it on are not built yet.
  * All decided on the server; a press is at most one search and {@value #MOST} hits.
  */
 public class OneForAllSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("one_for_all", "One For All",
-            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. At 25% switch to Float: tap to hover, hold to dash. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
+            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. At 25% switch to Float: tap to hover, hold to dash. At 40%: Danger Sense warns and dodges while the skill is toggled on (or sneak and press its part). Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
 
     private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken", PART = "OfaPart";
     private static final ResourceLocation COWL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_cowl");
@@ -59,10 +59,10 @@ public class OneForAllSkill extends NUSkill {
     private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
 
     // ------------------------------------------------------------------ the parts
-    public static final int SMASH = 0, WHIP = 1, FLOAT = 2;
+    public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3;
 
     @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(masteryFrac(instance)); }
-    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
+    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == DANGER ? "ofa.danger" : mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
 
     /** The part switched to is remembered, so the whips can float round a holder who has Blackwhip selected. */
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) {
@@ -81,6 +81,8 @@ public class OneForAllSkill extends NUSkill {
 
     private static boolean floatMode(ManasSkillInstance inst, int mode) { return mode == FLOAT && OfaRules.parts(masteryFrac(inst)) > FLOAT; }
 
+    private static boolean senseMode(ManasSkillInstance inst, int mode) { return mode == DANGER && OfaRules.parts(masteryFrac(inst)) > DANGER; }
+
     // ------------------------------------------------------------------ Smash
     @Override
     public void onPressed(ManasSkillInstance inst, LivingEntity e, int key, int mode) {
@@ -88,6 +90,7 @@ public class OneForAllSkill extends NUSkill {
         inst.getOrCreateTag().putBoolean(SPOKEN, false);
         remember(inst, mode);
         if (floatMode(inst, mode)) return;
+        if (senseMode(inst, mode)) { if (p.isShiftKeyDown()) OfaSense.flip(inst, p); return; }
         if (whipMode(inst, mode)) {
             if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaWhip.hold(inst, p); }
             return;
@@ -108,6 +111,7 @@ public class OneForAllSkill extends NUSkill {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return false;
         if (heldTicks < OfaRules.AIR_FORCE_HOLD || inst.getOrCreateTag().getBoolean(SPOKEN)) return true;
         inst.getOrCreateTag().putBoolean(SPOKEN, true);
+        if (senseMode(inst, mode)) return true;
         if (floatMode(inst, mode)) { OfaFloat.dash(inst, p); return true; }
         if (whipMode(inst, mode)) { OfaWhip.strike(inst, p); return true; }
         if (sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); return true; }
@@ -131,6 +135,7 @@ public class OneForAllSkill extends NUSkill {
     @Override
     public void onRelease(ManasSkillInstance inst, LivingEntity e, int heldTicks, int keyNumber, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p) || inst.getOrCreateTag().getBoolean(SPOKEN) || heldTicks >= OfaRules.AIR_FORCE_HOLD) return;
+        if (senseMode(inst, mode)) return;
         if (floatMode(inst, mode)) { OfaFloat.toggle(inst, p); return; }
         if (whipMode(inst, mode)) { OfaWhip.tap(inst, p); return; }
         CompoundTag tag = inst.getOrCreateTag();
@@ -226,10 +231,15 @@ public class OneForAllSkill extends NUSkill {
         if (!(e instanceof ServerPlayer p)) return;
         if (!on(p)) { inst.setToggled(false); inst.markDirty(); return; }
         cowl(inst, p);
+        OfaSense.set(inst, p, true);
         NusmpEvents.fire(p, "ofa.deed", "cowl");
     }
 
-    @Override public void onToggleOff(ManasSkillInstance inst, LivingEntity e) { uncowl(e); }
+    @Override
+    public void onToggleOff(ManasSkillInstance inst, LivingEntity e) {
+        uncowl(e);
+        if (e instanceof ServerPlayer p) OfaSense.set(inst, p, false);
+    }
 
     /** Every half second, from the player's own tick (ManasCore's skill tick is too slow to keep the lightning lit). One map look-up for a player without the skill. */
     public static void cowlTick(ServerPlayer p) {

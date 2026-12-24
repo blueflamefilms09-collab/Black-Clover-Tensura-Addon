@@ -368,7 +368,10 @@ public final class ClientShot {
             case 418 -> { shot(mc, "ofa_9_float_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); stage = 419; wait = 20; }
             case 419 -> { floatPart(mc, p, 0); stage = 420; wait = 40; }
             case 420 -> { shot(mc, "ofa_10_hover"); floatPart(mc, p, 12); stage = 421; wait = 4; }
-            case 421 -> { shot(mc, "ofa_11_dash"); stage = 99; wait = 10; }
+            case 421 -> { shot(mc, "ofa_11_dash"); mc.options.setCameraType(CameraType.FIRST_PERSON); sense(mc, p); stage = 422; wait = 16; }
+            case 422 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 423; wait = 14; }
+            case 423 -> { shot(mc, "ofa_13_sense_dodge"); stage = 424; wait = 20; }
+            case 424 -> { onServer(mc, p, sp -> say("ofa: sense dodge rest until " + sp.getPersistentData().getLong("nusmp_ofa_dodge") + " health " + sp.getHealth())); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -916,6 +919,27 @@ public final class ClientShot {
             skill.onRelease(i, sp, held, 0, 2);
             i.markDirty();
             say("ofa: float held " + held + " flying " + sp.getAbilities().flying);
+        });
+    }
+
+    /** Danger Sense on, then a live zombie 4 blocks ahead. */
+    private static void sense(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.getOrCreateTag().putBoolean("OfaSense", true);
+            i.markDirty();
+            sp.getAbilities().flying = false;
+            sp.onUpdateAbilities();
+            var cmd = sp.server.getCommands();
+            var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            cmd.performPrefixedCommand(src, "kill @e[type=zombie]");
+            sp.setXRot(10);
+            cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^4");
         });
     }
 

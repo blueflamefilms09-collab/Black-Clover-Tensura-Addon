@@ -6,8 +6,8 @@ public final class OfaRules {
 
     public enum Move { PUNCH, KICK, UPPERCUT, HEADBUTT }
 
-    public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20, WHIP_MOST = 3, FLOAT_TICKS = 400, FLOAT_REST = 40;
-    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7, FX_FLOAT = 8, FX_HOVER = 9, FX_DASH = 10;
+    public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20, WHIP_MOST = 3, FLOAT_TICKS = 400, FLOAT_REST = 40, OVERLOAD_FOES = 4;
+    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7, FX_FLOAT = 8, FX_HOVER = 9, FX_DASH = 10, FX_SENSE = 11;
 
     /** The highest power that costs no health, by mastery 0..1. */
     public static int safe(double mastery) {
@@ -29,8 +29,10 @@ public final class OfaRules {
     /** Health paid for a Smash over the safe power: 0.2% of max health a point. */
     public static float healthCost(int power, int safe, float maxHealth) { return Math.max(0, power - safe) * 0.002f * maxHealth; }
 
-    /** How many parts the toggle of modes offers: Smash, then Blackwhip from 10% mastery, Float from 25%. */
-    public static int parts(double mastery) { double m = mastery * 100 + 1e-6; return m >= 25 ? 3 : m >= 10 ? 2 : 1; }
+    /** How many parts the toggle of modes offers: Smash, then Blackwhip from 10% mastery, Float from 25%, Danger Sense from 40%. */
+    public static int dodgeRest(boolean mastered) { return mastered ? 160 : 240; }
+
+    public static int parts(double mastery) { double m = mastery * 100 + 1e-6; return m >= 40 ? 4 : m >= 25 ? 3 : m >= 10 ? 2 : 1; }
     public static int whips(boolean mastered) { return mastered ? WHIP_MOST : 1; }
 
     public static Move move(int step) { return Move.values()[Math.floorMod(step, Move.values().length)]; }

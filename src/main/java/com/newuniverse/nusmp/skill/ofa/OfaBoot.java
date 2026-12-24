@@ -45,8 +45,10 @@ public final class OfaBoot {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             com.newuniverse.nusmp.skill.OfaWhip.tick(p);
             com.newuniverse.nusmp.skill.OfaFloat.tick(p);
+            com.newuniverse.nusmp.skill.OfaSense.tick(p);
             if (p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
         });
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaSense::onIncoming);
         NeoForge.EVENT_BUS.addListener((LivingFallEvent e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             if (p.getPersistentData().getLong(com.newuniverse.nusmp.skill.OfaWhip.GRACE) > p.level().getGameTime()) { e.setCanceled(true); return; }

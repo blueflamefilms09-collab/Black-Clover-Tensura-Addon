@@ -861,6 +861,7 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
     ("ofa_whip", "ofa", "Loose Threads", "\"It just burst out of me!\" Use Blackwhip.", "minecraft:lead", ev("ofa.deed", 1, "whip"), "task"),
     ("ofa_save", "ofa_whip", "Got You", "\"I have got you. You are safe now.\" Catch a falling friend with Blackwhip.", "minecraft:feather", ev("ofa.deed", 1, "save"), "goal"),
     ("ofa_float", "ofa", "Off the Ground", "\"Her power. It is holding me up.\" Use Float.", "minecraft:phantom_membrane", ev("ofa.deed", 1, "float"), "task"),
+    ("ofa_sense", "ofa", "Bad Feeling", "\"Something is coming. I can feel it.\" Dodge with Danger Sense.", "minecraft:bell", ev("ofa.deed", 1, "sense"), "goal"),
 ]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
 
