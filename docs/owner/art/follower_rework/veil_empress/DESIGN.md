@@ -8,7 +8,7 @@ Waiting for the owner's yes. Nothing under `src/` was changed. Every picture is 
 | `renders/look_close.png` | face, crown and fan, skirt, bow in the hand, back, from above |
 | `renders/look_drawn.png` | the bow at full draw |
 | `renders/look_swing_test.png` | arms and legs swung 45 degrees |
-| `renders/effect_*.png` | four moves, 3 moments each, at dusk and in daylight |
+| `renders/effect_*.png` | four moves, 3 moments each, at dusk and in daylight; the Garden and the Arrow Rain also have a close inset of her |
 
 ## 1. Judgement of the current look
 
@@ -18,49 +18,54 @@ eyes and the gold turns olive in shadow. Nothing moves, nothing glows, and the s
 
 ## 2. The new look
 
-- **Outline:** open fan, tall crown, two long lace veils falling wide of the hair, flared skirt.
-- **Head:** parted fringe, two long locks, a four-strand black fall to the waist with pearls. The crown keeps its five spikes, now slim with pearl tips, on a thin band. The fan is seven gold and rose petals round the jewel. The
-  buns, rose bands and pearl strands stay. New from the card: a rose on her right bun (the one thing on one side) and the crown veil.
-- **Body:** the crossed rose robe now opens on the pearl bodice that was hidden in the skin. Collar, obi with pearl clasp and obi bow are kept. New from the card: hip rose and hanging jewel strings.
-- **Skirt:** rose silk with a gold hem, a shorter layer of white lace over it, open over the right leg. The panels ride on the legs. The train keeps its pale rose, gold edge and framed jewel, now in three falls.
-- **Arms:** sleeves with gold border and silver band, two-tier shoulders, a lace fall. The cuff sits at the wrist, so the hand is free and really holds the bow.
-- **Skin:** the shipped one, copied. Changed: lips one row lower and smaller, eyes with more contrast, no shadow line down the face, a lighter blush, trousers in the set's own silver instead of denim blue.
-- **Bow:** the proposed Veilbow from `../weapons/veilbow_brokenbond/`, not redesigned here. It is placed through the mod's own item display values and grip rule, so it sits in the same hand and spot as the shipped one.
-  It has its own approval; if it is refused, the shipped bow fits this look too.
+- **Outline:** tall gold crown before a dark rose fan, two bent lace veils, a closed skirt in layers.
+- **Crown:** the shipped two-pixel gold ring is back, with its five spikes and the jewel. It is the only solid gold in front.
+- **Fan:** seven dark rose petals with gold only at the tips. Every second one leans 17 degrees back, the others 9 forward, so it has real depth from the side.
+- **Hair and face:** a short parted fringe that leaves the lashes free, two locks that turn in over the chest, a black fall down the back with pearls. Buns, rose bands and beads stay. The pearl strands are solid again, pearl touching pearl, with a rose drop.
+- **Veils:** each fall is three lengths at three angles (out over the bun, down, curling in at the hem), 4, 5 and 5 wide, with open work, a rose edge and a gold hem. They now end at the waist, not at the knee, so they stay clear of the train and mostly clear of the arms.
+- **Robe:** one calm rose field and one gold lapel from shoulder to hip over the pearl bodice. Gold collar, obi with pearl clasp and a wine-purple cord that echoes the bow. The skirt is lined in the same purple.
+- **Sleeves:** plain rose, one silver band, one gold border. One flared shoulder plate, as shipped. The lace fall lies close behind the arm.
+- **Skirt:** the shipped three front layers are back (rose, pink, white), open over the right leg. The lace holes sit only in a repeating border at the hem. The hip rose with its pearl strings rides on the left leg's cloth.
+- **Train:** pale rose with gold edge, now two halves that ride on the legs. The framed jewel hangs from the obi bow on its own short fall, above the lifted leg.
+- **Skin:** the shipped one, copied. Changed: lips smaller, kept on the shipped row with a row of chin under them; iris dark wine over light wine-purple, near-black lash; a parting of skin between the eyes (four hair pixels of the fringe and two of the hat layer); lighter blush; trousers in the set's own silver.
+- **Bow:** the proposed Veilbow from `../weapons/veilbow_brokenbond/`, not redesigned here. It is placed through the mod's own item display values and grip rule, so it sits in the same hand and spot as the shipped one. It has its own approval; if it is refused, the shipped bow fits this look too.
 
 | | Today | Proposal | Limit |
 |---|---|---|---|
-| Cubes on top of the skin | 33 | 78 (24 parts, 54 armour) | 80 |
-| Skin colours | 33 | 39 | 25 to 60 |
+| Cubes on top of the skin | 33 | 77 (24 parts, 53 armour) | 80 |
+| Skin colours | 33 | 38 | 25 to 60 |
 | Textures | skin, 2 x 128 | skin, 2 x 128, 1 glow mask | same |
-| Glow | none | 23 of 5367 painted pixels: crown jewel, fan jewel, train jewel, strand and belt drops | 5 % |
+| Glow | none | 26 of about 5500 painted pixels: crown, fan and train jewel, strand and string drops | 5 % |
 | Bow | 294 quads | 2354 as drawn at rest (mesh file 2282) | 2000: **over**, see section 7 |
 
-**Moving groups** (`model/moving_groups.json` has cubes, angle and speed): front locks, hair fall, pearl strands, fan, crown veil, obi bow, belt pearls, both skirt sides, train, both arm veils. The previews are still pictures; none of this motion was animated.
+**Moving groups** (`model/moving_groups.json` has cubes, angle and speed): front locks, hair fall, pearl strands, fan, crown veil, obi bow, jewel fall, pearl strings, both skirt sides, both train halves, both arm veils. The previews are still pictures; none of this motion was animated.
 
-### Left out or changed (please say if you want any of it back)
-- The square board behind the head is now an open fan. Colours and jewel are the same.
-- The full gold helmet ring under the spikes is now a thin band.
+### Left out or changed against the shipped version (please say if you want any of it back)
+- **Left out:** the gold borders down the long sides of the sleeves. They made the arms a checker; one gold border at the wrist stays.
+- **Left out:** the pink and dark steps beside the gold lapel, for the same reason. The colours are still in the skirt and the fan.
+- The square board behind the head is now the fan. Colours and jewel are the same.
+- The framed jewel is a little smaller and hangs higher than in the shipped train, because a foot must pass under it.
 - Olive gold is now warm gold. Blue-grey trousers are now silver.
-- The three stacked front panels were rose, pink and white. The front is now rose and white, with pink only in the hems and blossoms; the pink cloth is in the train and the bow tails.
-- The pearl strands are single beads with a rose drop instead of a solid white bar.
 - Bow: see "Left out or changed" in the Veilbow's own `DESIGN.md`.
 
 ## 3. The four designed effects
 
-Her material is **sheer silk with a bright hem**, plus petals, pearls and light. Silk bands have a front, a back and two edges, so they hold from every side; only petals and small flower leaves are thin plates.
+Her material is **sheer silk with a thin lace or gold thread**, plus thick folded petals, pearls and light. Only the small loose petals are thin plates.
 
 | Move | Gather, act, break | Shows | Peak quads |
 |---|---|---|---|
-| **Palace Garden of Veils** (strongest active of her uniques, domain) `palace_garden.py` | columns rise one after another; veils swing between them, the moon stands over the court, roses open; columns crack in two, veils let go on one side and fly up | the columns stand 11.6 blocks out, just inside the reach of 12 | 300 of 300 |
-| **Veil Step** (movement) `veil_step.py` | veils wind up round her; she is gone and the empty veil keeps standing, two ribbons draw her way; the veil folds to the ground, ribbon loops close round the foes' feet | way, exit, who is slowed | 137 of 160 |
-| **Petal Arrow Rain** (ultimate: Ten Thousand Petal Arrows) `petal_arrow_rain.py` | petals of light run to the nock while buds mark the circle; one arrow opens the moon like a flower and petal arrows rain, a blossom opens where each lands; the moon's petals come off and drift down | the ring of buds stands before the first arrow falls | 276 of 300 |
-| **Veil of Light** (ultimate defence: Veil of the Moonlit Empress) `veil_of_light.py` | veils rise and close like a bud; they open and stand round her as a flower, a ribbon carries the same to an ally; they tear off length by length | who is protected: each ally has a small flower | 242 of 300 with **one** ally |
+| **Palace Garden of Veils** (strongest active of her uniques, domain) `palace_garden.py` | six silk-wrapped columns with a pearl collar and her crown as capital rise; curtains swing between them under a thick crescent moon with grey seas, three great roses open; the columns break and tip outwards faster and faster, then go up in petals; only the cloth flies | the columns stand 11.6 blocks out, just inside the reach of 12 | 298 of 300 |
+| **Veil Step** (movement) `veil_step.py` | her veil rises round her; she is gone and it keeps standing with crown, rose hem and two tails, two ribbons draw her way; it sinks to a heap of silk with the crown on top, ribbon loops close round the foes' feet | way, exit, who is slowed | 160 of 160 |
+| **Petal Arrow Rain** (ultimate: Ten Thousand Petal Arrows) `petal_arrow_rain.py` | petals of light run to the nock while six large buds mark the circle; one arrow opens the full moon like a flower; three dense volleys of thick petal arrows with gold heads fall, cupped blossoms with a pearl heart open where they land; the moon's folded petals peel off one after another | the ring of buds stands before the first arrow falls; each volley covers one part of the field | 295 of 300 |
+| **Veil of Light** (ultimate defence: Veil of the Moonlit Empress) `veil_of_light.py` | folded veils rise out of a rose calyx and close to a bud; they open round her as a flower; a ribbon runs to the ally and closes round the rim of the ally's own six-petal flower; every veil parts into two long curling ribbons | who is protected | 298 of 300 with **one** ally |
 
 - Peaks come from `effects/check_budget.py`: 24 viewpoints, every half tick. No effect uses more than 3 halos.
 - Shown lengths are 100, 40, 84 and 70 ticks. In the game the middle part of the Garden is held 300 ticks and of the Veil of Light 120.
+- The full moon belongs to the Arrow Rain only; the Garden has the crescent.
+- Against the first draft the Garden has six columns instead of eight and fewer loose petals. That paid for the crowns, wraps and larger roses.
+- The three volleys fall on three parts of the circle, not on all of it at once. If the server hits the whole circle at every beat, say so and the volleys are spread wider.
 - The bud covers her for about 10 ticks, but it is see-through.
-- Every extra ally of the Veil of Light costs about 50 quads. Draw at most 2 ally flowers in full, further allies get one thin ring.
+- The Veil of Light is full with one ally. Every further ally gets one thin ring (about 12 quads), and then the end needs fewer ribbon lengths.
 - Grey figures are stand-ins: foes, and in the Veil of Light an ally.
 
 ## 4. Every other move and its family
@@ -96,28 +101,30 @@ Passives keep no large effect. Petal Trail: at most 6 petals while she walks. Hu
 - **Veilbow:** the preview mesh of the weapon lane, scripted in headless Blender there. Nothing was modelled in Blender for this folder.
 - **Effects:** Python drafts of future Java shapes (`OrderMesh` names).
 - **Bow in hand:** `source/sheet.py` runs the shared tool unchanged and adds the bow placement, close-ups and stand-ins. It also thins the ground haze in memory.
-- Rebuild: `sh source/run.sh` (add `look` to leave the effects out), then `python3 -B effects/check_budget.py`.
+- Rebuild: `sh source/run.sh` (add `look` to leave the effects out), then `python3 -B effects/check_budget.py` and `python3 -B source/clip_check.py` (which cube of one limb goes through a cube of another, at rest and at both 45 degree swings).
 
 ## 6. Port steps (only after the owner's yes)
 
 1. **Keep the old look:** store today's five files under classic names and add a client setting that brings them back. The same for the old effect shapes (rules 2, 25).
 2. Copy `model/veil_empress.png`, `_parts` and `_armour` files to the paths in `STANDARD.md` section 8. `model/*_parts.geo.json` only uses the bone `x_head` and the armour file only `armor*` bones, all read by `GachaBodyParts`.
-3. **Armour item check:** the robe set is also worn piece by piece (`GachaBodyParts.armourPiece`). The skirt was part of the chest piece and moves to the leggings; train and obi stay on the chest. Redo the item icons.
+3. **Armour item check:** the robe set is also worn piece by piece (`GachaBodyParts.armourPiece`). The skirt was part of the chest piece and moves to the leggings; the train halves go with it, obi, bow and framed jewel stay on the chest. Redo the item icons.
 4. Java additions: a glow pass for the armour texture, sway for the groups in `moving_groups.json` and levels of detail (`PlayerLod`: beyond 24 blocks no lace or hair cubes, beyond 64 no glow). Lace is cut-out pixels, so the render type stays.
-5. `GachaBodyPartsFilesTest` allows 24 part cubes and 40 armour cubes. The parts fit (24); the armour has 54, so that limit and the comment in `GachaBodyParts` must be raised. Read, not run.
+5. `GachaBodyPartsFilesTest` allows 24 part cubes and 40 armour cubes. The parts fit (24); the armour has 53, so that limit and the comment in `GachaBodyParts` must be raised. Read, not run.
 6. Veilbow: follow its own port list, after its own yes.
-7. Effects: append `face`, `gem` and the unlit switch to `OrderMesh`, add `silk` from `effects/silk_shapes.py`, one new `VfxShape` at the end with the move in the seed, one layer class with the true peaks as its budget. Then the rows of
+7. Effects: append `face`, `gem` and the unlit switch to `OrderMesh`, add `leaf`, `bloom`, `panel` and `rim` from `effects/silk_shapes.py`, one new `VfxShape` at the end with the move in the seed, one layer class with the true peaks as its budget. Then the rows of
    `KitRowsSur.veilEmpress()` name the new shape: `veil_palace_garden`, `veil_veil_step`, `veil_petal_arrow_rain`, `veil_veil_of_light`.
 8. Hold the middle part for as long as the server effect lasts. One packet at the start is enough, two for the Garden and the ultimates.
 9. Tests: `GachaNpcSkinFilesTest`, `GachaBodyPartsFilesTest`, a quad-count test, `skill.admin` self-test; an admin way to fire each effect; version, changelog and a client picture from CI.
 
-**Worst case:** 72 skin + 468 cube + about 2350 bow quads = about 2,900 quads for one Empress close up, 300 for her effect. No particles, entities, sounds or ticks were added; her loose petals are part of these numbers (at most 14 at once).
+**Worst case:** 72 skin + 462 cube + about 2350 bow quads = about 2,900 quads for one Empress close up, 300 for her effect. No particles, entities, sounds or ticks were added; her loose petals are part of these numbers (at most 8 at once).
 
 ## 7. Honest limits
 
 - Never seen in the game. Fan, veils and train were not tested with a cape, another helmet, sitting or sleeping.
-- At the far end of a 45 degree stride the back foot comes through the train, as `look_swing_test.png` shows. Port step 4 should let the train swing with the legs.
-- The new bow is over the 2000 quad limit for weapons and has no low-detail mesh. Either cut it at the port or allow this one.
+- At both 45 degree strides no foot or trouser goes through train, jewel or skirt any more. `clip_check.py` still finds small overlaps: the lower edge of the bow loops touches the top of the train (6 % of a loop); an arm swung back brushes a bow loop (12 %), the hem of a crown veil (7 %) and one hair strand (13 %); at rest the arm lace touches the side of the skirt with one corner (12 %).
+- The gold sliver in the right front lock was the far wall of the lock seen through its cut-out tip; it is fixed on all sides. The dark lines at the left strand came from the strand and the lock standing in each other; they are now apart.
+- **For the weapon lane:** on her the Veilbow's hot pink glow is the loudest thing on the sheet. Please make the glow calmer and bring the mesh under 2000 quads (2354 as drawn). Grip, hand and shape are right and should stay.
+- The new bow has no low-detail mesh.
 - In first person and while drawing, both sleeves meet in front of her face; that is the game's own bow pose.
-- The large areas (24 blocks) make her small on two sheets. They show the true size.
+- The large areas (24 blocks) make her small on two sheets, so each has a close inset of the same moment.
 - Veils and moon in the Garden are solid shapes in painter's order: where a veil passes a column, the wrong one can be on top for a moment.

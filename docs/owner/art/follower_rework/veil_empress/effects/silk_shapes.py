@@ -15,17 +15,6 @@ def cross(a, b): return a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[
 def norm(a): n = sqrt(sum(p * p for p in a)) or 1; return tuple(p / n for p in a)
 sheer = lambda c, k: c & 0xFFFFFF | int(255 * clamp(k)) << 24
 
-def silk(m, pts, wide, cols, half=.018, hem=WHITE):
-    """a band of cloth along pts (n+1 points). wide = half-width vector per point, cols = colour per length. Two broad sides and two bright edges per length, real thickness, no gaps: 1 broad side and at most 2 thin edges are drawn."""
-    N = []
-    for i in range(len(pts)): N.append(norm(cross(sub(pts[min(i + 1, len(pts) - 1)], pts[max(i - 1, 0)]), wide[i])))
-    for i in range(len(pts) - 1):
-        a, b, u, v, p, q = pts[i], pts[i + 1], wide[i], wide[i + 1], mul(N[i], half), mul(N[i + 1], half); c = cols[i % len(cols)]
-        if max(map(abs, u + v)) < .01: continue
-        for s in (1, -1): m.face([add(add(a, u, -1), p, s), add(add(b, v, -1), q, s), add(add(b, v), q, s), add(add(a, u), p, s)], c, mul(add(N[i], N[i + 1]), s))
-        if hem is not None:
-            for s in (1, -1): m.face([add(add(a, u, s), p, 1.4), add(add(b, v, s), q, 1.4), add(add(b, v, s), q, -1.4), add(add(a, u, s), p, -1.4)], hem, mul(add(u, v), s), False)
-
 def petal(m, c, size, spin, lean, col, lit=True):
     """one falling petal: a thin little plate, longer than wide."""
     if size < .02: return
