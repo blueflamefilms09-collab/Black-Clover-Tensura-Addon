@@ -811,13 +811,13 @@ public final class ClientShot {
         if (mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen h) h.showTab(t);
     }
 
-    private static void onServer(Minecraft mc, net.minecraft.client.player.LocalPlayer p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
+    private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();
         if (server != null) server.execute(() -> { var sp = server.getPlayerList().getPlayer(p.getUUID()); if (sp != null) what.accept(sp); });
     }
 
     /** A rule of New Order pressed and held for its full second. */
-    private static void speak(Minecraft mc, net.minecraft.client.player.LocalPlayer p, String rule) {
+    private static void speak(Minecraft mc, net.minecraft.world.entity.player.Player p, String rule) {
         onServer(mc, p, sp -> {
             int mode = com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(rule).ordinal();
             for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
