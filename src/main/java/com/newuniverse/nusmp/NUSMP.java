@@ -179,6 +179,7 @@ public class NUSMP {
         com.newuniverse.nusmp.gachaarmour.GachaArmourItems.init(modEventBus);                                         // ART-2 phase 5: the seven follower armour sets as wearable items
         com.newuniverse.nusmp.classarmour.ClassArmourBoot.init(modEventBus, modContainer);                              // the twelve class armours with set bonuses, nusmp/nusmp-class-armour-server.toml
         com.newuniverse.nusmp.saiyan.SaiyanBoot.init(modEventBus, modContainer);                                        // 3.63.0: Saiyan race (Stage 1): Ki = magicule, stamina, Battle Power, Ki Blast / Barrage, nusmp/nusmp-saiyan-server.toml, the packets, the events, /saiyan, self-tests saiyan.*
+        com.newuniverse.nusmp.blackcat.BlackCat.init(modEventBus, modContainer);                                                  // Black Cat beastkin race line (docs/owner/fran_race): config nusmp/black_cat_race, /blackcat, self-tests blackcat.*
         com.newuniverse.nusmp.adaptability.AdaptabilityBoot.init(modEventBus, modContainer);                           // 3.70.0: Adaptability (Unique toggle skill): nusmp/nusmp-adaptability-server.toml, the damage and resistance-learning hooks, self-test adaptability.rules
         com.newuniverse.nusmp.power.PowerBoot.init(modEventBus, modContainer);                                         // 3.74.0: Djinns, Beast Wills and Vassal Weapons x25 (nusmp/nusmp-power-server.toml), on the damage event only
         com.newuniverse.nusmp.mobfix.SpellcasterGuard.register(net.neoforged.neoforge.common.NeoForge.EVENT_BUS);        // 3.65.1: an Illusioner / Evoker spell goal that loses its target while casting stops instead of crashing the server, self-test mobfix.spellcaster
@@ -518,6 +519,8 @@ public class NUSMP {
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onPartyDeath);   // Last Prayer: a real revive
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onPartyRespawn);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.PartyHeroSkill::onHurt);   // Riposte, Last Prayer
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.DogoraSkill::onKnockBack);  // Fighting Spirit
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.DogoraSkill::onFire);       // Kagutsuchi
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.SummonerEcho::onFollowerHurt);   // followers shrug off the "crazed" damage seen in a test log
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.newuniverse.nusmp.skill.SummonerEcho::onFollowerDeath);
         io.github.manasmods.tensura.event.TensuraEntityEvents.SPIRITUAL_HURT_EVENT.register((victim, attacker, amount, soul, body, source) ->   // the "tick, tick" on followers
@@ -569,6 +572,7 @@ public class NUSMP {
         io.github.manasmods.manascore.skill.api.SkillEvents.ACTIVATE_SKILL.register((sealSkill, sealUser, sealKey, sealMode) -> com.newuniverse.nusmp.entity.zogratis.SpellSeal.vetoesSkill(sealSkill.get(), sealUser) ? dev.architectury.event.EventResult.interruptFalse() : dev.architectury.event.EventResult.pass());
         io.github.manasmods.manascore.skill.api.SkillEvents.RELEASE_SKILL.register((sealSkill, sealUser, sealKey, sealMode, sealHeld) -> com.newuniverse.nusmp.entity.zogratis.SpellSeal.vetoesSkill(sealSkill.get(), sealUser) ? dev.architectury.event.EventResult.interruptFalse() : dev.architectury.event.EventResult.pass());
         io.github.manasmods.manascore.skill.api.SkillEvents.TOGGLE_SKILL.register((sealSkill, sealUser) -> com.newuniverse.nusmp.entity.zogratis.SpellSeal.vetoesSkill(sealSkill.get(), sealUser) ? dev.architectury.event.EventResult.interruptFalse() : dev.architectury.event.EventResult.pass());
+        com.newuniverse.nusmp.skill.SkillSwitches.register();                                    // one game rule a skill
         io.github.manasmods.manascore.skill.api.SkillEvents.ACTIVATE_SKILL.register((jSkill, jUser, jKey, jMode) -> com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEvents.vetoesSkill(jSkill.get(), jUser) ? dev.architectury.event.EventResult.interruptFalse() : dev.architectury.event.EventResult.pass());      // 3.13.0: Event Silence and Action Lock
         io.github.manasmods.manascore.skill.api.SkillEvents.TOGGLE_SKILL.register((jSkill, jUser) -> com.newuniverse.nusmp.entity.veldanava.skills.JudgmentEvents.vetoesSkill(jSkill.get(), jUser) ? dev.architectury.event.EventResult.interruptFalse() : dev.architectury.event.EventResult.pass());
         NeoForge.EVENT_BUS.addListener(net.neoforged.bus.api.EventPriority.HIGHEST, com.newuniverse.nusmp.dungeon.DungeonGuard::onBreak);                // 1.19.0: the unbreakable Dungeon
@@ -599,6 +603,7 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.RemovedSkillsSelfTests.register();
         com.newuniverse.nusmp.skill.DbSkillSelfTests.register();                                  // 3.56.0
         com.newuniverse.nusmp.skill.BeastSkillSelfTests.register();                               // 3.58.0
+        com.newuniverse.nusmp.skill.DogoraSelfTests.register();
         com.newuniverse.nusmp.skill.KrenaSelfTests.register();                                    // Krena's own kit
         com.newuniverse.nusmp.skill.WeaponSkills.init();                                          // weapon skills (docs/weapon_skills.md): the grant hooks and the self-test weapon.skills
         com.newuniverse.nusmp.skill.ShinraSelfTests.register();                                   // Shinra rework: self-tests shinra.rules, shinra.skills (docs/shinra_rework.md)

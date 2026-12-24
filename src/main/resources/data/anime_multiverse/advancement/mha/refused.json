@@ -1,0 +1,36 @@
+{
+  "parent": "anime_multiverse:mha/themis",
+  "display": {
+    "icon": {
+      "id": "minecraft:milk_bucket"
+    },
+    "title": {
+      "translate": "advancement.anime_multiverse.mha.refused.title"
+    },
+    "description": {
+      "translate": "advancement.anime_multiverse.mha.refused.desc"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "e_neworder_deed_refused_10": {
+      "trigger": "anime_multiverse:event",
+      "conditions": {
+        "key": "neworder.deed",
+        "count": 10,
+        "arg": "refused"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "e_neworder_deed_refused_10"
+    ]
+  ],
+  "rewards": {
+    "experience": 60
+  }
+}

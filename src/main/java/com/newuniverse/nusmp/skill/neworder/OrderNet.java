@@ -54,10 +54,18 @@ public final class OrderNet {
         @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
     }
 
+    /** DOWN: what the game rules say the client should draw. */
+    public record Looks(boolean ownRings) implements CustomPacketPayload {
+        public static final Type<Looks> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_looks"));
+        public static final StreamCodec<FriendlyByteBuf, Looks> STREAM_CODEC = StreamCodec.of((b, p) -> b.writeBoolean(p.ownRings), b -> new Looks(b.readBoolean()));
+        @Override public Type<? extends CustomPacketPayload> type() { return TYPE; }
+    }
+
     public static void registerPayloads(RegisterPayloadHandlersEvent event) {
         var r = event.registrar("3").optional();
         r.playToServer(Pick.TYPE, Pick.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { if (ctx.player() instanceof ServerPlayer sp) NewOrderRuntime.pick(sp, p.rule(), p.drop(), p.shape()); }));
         r.playToClient(Seals.TYPE, Seals.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { Consumer<Seals> c = clientSeals; if (c != null) c.accept(p); }));
+        r.playToClient(Looks.TYPE, Looks.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> OrderRules.ownRingsSeen = p.ownRings()));
         r.playToClient(Full.TYPE, Full.STREAM_CODEC, (p, ctx) -> ctx.enqueueWork(() -> { Consumer<Full> c = clientFull; if (c != null) c.accept(p); }));
     }
 
