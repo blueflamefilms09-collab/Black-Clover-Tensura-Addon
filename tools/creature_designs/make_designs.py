@@ -202,6 +202,7 @@ if __name__ == "__main__":
     ids = a.ids or sorted(D)
     for i in ids:
         base, q = build(i, tmp)
+        if a.install and i in ("mousey", "denka", "hopper", "amaebi", "chappy", "jack"): continue     # redone since: tools/blockbench/followers_v2
         if a.install:
             for kind, suf in (("geo", ".geo.json"), ("animations", ".animation.json"), ("textures", ".png"), ("textures", "_glowmask.png")):
                 src = os.path.join(base, kind, "entity", "summon_" + i + suf); dst = os.path.join(RES, kind, "entity", "summon_" + i + "_new" + suf)
