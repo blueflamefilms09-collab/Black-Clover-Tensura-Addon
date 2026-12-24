@@ -63,8 +63,17 @@ final class BlackCatSelfTests {
             BlackCatArts.ready(p);
             float bolt = BlackCatArts.discharge(p, foe);
             if (Math.abs(bolt - Math.min(9, c.stormChargeMax) * c.stormChargeDamage) > 0.01 || BlackCatArts.discharge(p, foe) != 0) return Result.fail("the charges did " + bolt + " or were not spent");
+            String dodges = "dodge off";
+            if (c.reflexChance >= 0.05) {                                        // 1000 tries at 5% or more: a miss of all of them does not happen
+                var blow = level.damageSources().mobAttack(foe);
+                int tries = 1;
+                while (tries < 1000 && !BlackCatArts.dodge(p, blow, 5)) tries++;
+                if (tries == 1000) return Result.fail("Cat Reflex never dodged");
+                if (c.reflexWaitSeconds > 0) for (int i = 0; i < 1000; i++) if (BlackCatArts.dodge(p, blow, 5)) return Result.fail("Cat Reflex dodged again inside its wait");
+                dodges = "dodged at try " + tries + ", then waits";
+            }
             BlackCatArts.roar(p, com.newuniverse.nusmp.skill.BlackCatSkills.CELESTIAL_ROAR.get().createDefaultInstance());
-            return Result.ok("two to nine skills by rank; prowl " + first + ", second hit " + second + ", full mark " + last + ", charges " + bolt);
+            return Result.ok("two to nine skills by rank; prowl " + first + ", second hit " + second + ", full mark " + last + ", charges " + bolt + ", " + dodges);
         } finally {
             p.removeAllEffects();
             BlackCatArts.forget(p);
