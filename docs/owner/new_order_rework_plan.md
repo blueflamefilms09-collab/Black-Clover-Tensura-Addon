@@ -26,3 +26,13 @@ Status: **plan only, nothing built.** Source: owner's play test of 7.22.0 (the o
 ### Plan for these (needs owner yes; numbers are proposals)
 - Weapon: up to 3 spectral copies (server cap, setting), each a real 3D model of the held item orbiting you, lasting 60 s, striking a foe within 4 blocks at most once a second each; damage through `BalanceLaw` (owner to approve the numbers; proposal: each copy hits for 25 % of the held weapon's damage). Cost bounded: at most 3 entities-as-visuals per player (client-drawn, not real entities), one scan of foes every 10 ticks per owner, only while the rule stands. A client setting scales the size of the swords (0.3 to 1.5).
 - Drop prompt: a small screen with the two standing rules as buttons (click = drop it and set the new one); one packet each way, validated on the server.
+
+## More requests (owner, 2026-12-24, third message)
+8. **Giant** lasts **until the player drops it** (no timer). Its attacks get fine-tuned: **different attacks**, and it **combines with other rules** as in the anime (example: a rule that makes a laser tangible so it can be held and used as a weapon). The Giant can **grab lasers or abilities and use them or send them back to the sender**.
+9. **Voice chat compatibility** (Simple Voice Chat is the only one known): when it is installed, a **server config or game rule** lets a player **speak a rule aloud** to set it, like the anime.
+
+### What the repo already has for item 9
+Simple Voice Chat API is already a compile-only dependency, and the Dragon Ball wishes already listen through it: `dragonballs/voice/` (`DbVoice`, `DbVoicePlugin`, `SpeechEngine`, `VoiceGate`), recognising words with an **offline Vosk model** on the server (no cloud, nothing leaves the server), with caps (`voice.maxListeners`), nothing running when voice is off or the mod is absent. The plan reuses that: a New Order grammar (rule names and "give it the name"), the same gate and caps, per-player UUID state, a server setting `neworder.voice` (default false) plus a game rule. Players who talk must be told the server listens to the microphone (a one-time notice, as the Dragon Ball wish does). Worst case: the same as Dragon Ball: at most `voice.maxListeners` players are listened to at once.
+### Open questions
+- Giant grabbing and sending back: is this the existing **Catch** rule's idea applied to beams and spells as well as arrows, with the Giant doing the catching? (my reading: yes, Giant gets its own catch)
+- Which rules should combine, and how (rule "Weapon" + a laser = a held laser blade)? Please give 2 or 3 examples from the anime; I will not invent the combination rules.
