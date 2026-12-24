@@ -585,7 +585,9 @@ public enum VfxShape {
     WAVE_AURA,
     // ---- New Order / Themis (docs/new_order.md), appended after WAVE_AURA, drawn by vfx.client.layer.NewOrderLayer: ONE shape for every rule. The rule, the phase (start / end / hit / speak) and a key that lets an
     // end packet find its effect ride in the seed (skill.neworder.OrderRules.fxSeed); power = the radius in blocks. Looks only.
-    NEW_ORDER;
+    NEW_ORDER,
+    // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
+    ONE_FOR_ALL;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

@@ -23720,5 +23720,18 @@
   "gamerule.devilSeverOnKill": "Devil contracts end when the devil host dies",
   "gamerule.nusmpAdminSkillTest": "Admin skill testing (no cooldowns, free magicule)",
   "gamerule.nusmpDensityOverride": "Mana density override (0 = none)",
-  "gamerule.nusmpNewOrder": "New Order and Themis"
+  "gamerule.nusmpNewOrder": "New Order and Themis",
+  "gamerule.nusmpUseOneForAll": "Skill: One For All",
+  "effect.anime_multiverse.sore_arm": "Sore Arm",
+  "key.anime_multiverse.ofa_power": "One For All: power (hold, then scroll)",
+  "advancement.anime_multiverse.mha.ofa.title": "Handed the Torch",
+  "advancement.anime_multiverse.mha.ofa.desc": "\"This power is for saving people.\" Get One For All.",
+  "advancement.anime_multiverse.mha.ofa_cowl.title": "Lines of Light",
+  "advancement.anime_multiverse.mha.ofa_cowl.desc": "\"All over the body, all the time.\" Turn on Full Cowl.",
+  "advancement.anime_multiverse.mha.ofa_sore.title": "That Hurt",
+  "advancement.anime_multiverse.mha.ofa_sore.desc": "\"Too much. Far too much.\" Get your first Sore Arm.",
+  "advancement.anime_multiverse.mha.ofa_head.title": "Head First",
+  "advancement.anime_multiverse.mha.ofa_head.desc": "\"No arms? Use your head.\" Beat a foe with the headbutt.",
+  "advancement.anime_multiverse.mha.ofa_wall.title": "Through the Wall",
+  "advancement.anime_multiverse.mha.ofa_wall.desc": "\"SMASH!\" Punch a foe into a wall."
 }

@@ -1,0 +1,234 @@
+package com.newuniverse.nusmp.skill;
+
+import com.newuniverse.nusmp.NUGameRules;
+import com.newuniverse.nusmp.balance.BalanceLaw;
+import com.newuniverse.nusmp.quests.NusmpEvents;
+import com.newuniverse.nusmp.skill.ofa.OfaBoot;
+import com.newuniverse.nusmp.skill.ofa.OfaRules;
+import com.newuniverse.nusmp.vfx.VfxPayload;
+import com.newuniverse.nusmp.vfx.VfxShape;
+import com.newuniverse.nusmp.vfx.VfxSpawn;
+import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import io.github.manasmods.manascore.skill.api.SkillAPI;
+import net.minecraft.ChatFormatting;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.level.ClipContext;
+import net.minecraft.world.phys.HitResult;
+import net.minecraft.world.phys.Vec3;
+
+import java.util.List;
+
+/**
+ * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. The six quirks, the evolved form, the screen and passing it on are not built yet.
+ * All decided on the server; a press is at most one search and {@value #MOST} hits.
+ */
+public class OneForAllSkill extends NUSkill {
+    static final SkillText TEXT = SkillText.of("one_for_all", "One For All",
+            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
+
+    private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken";
+    private static final ResourceLocation COWL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_cowl");
+    private static final int MOST = 8;
+
+    public OneForAllSkill() { super(SkillType.UNIQUE, TEXT, false); }
+
+    public static int power(ManasSkillInstance inst) {
+        var tag = inst.getTag();
+        return tag == null || !tag.contains(POWER) ? OfaRules.MIN : OfaRules.clamp(tag.getInt(POWER));
+    }
+
+    public static void setPower(ManasSkillInstance inst, ServerPlayer p, int power) {
+        int v = OfaRules.clamp(power), safe = OfaRules.safe(masteryFrac(inst));
+        inst.getOrCreateTag().putInt(POWER, v);
+        inst.markDirty();
+        SkillUtil.actionbar(p, (v > safe ? SkillMsg.t("ofa.power_over", "Power %s%%. Over your safe %s%%: a Smash will cost health.", v, safe).withStyle(ChatFormatting.RED)
+                : SkillMsg.t("ofa.power", "Power %s%% (safe up to %s%%).", v, safe).withStyle(ChatFormatting.GREEN)));
+    }
+
+    /** The One For All of this player, or null. */
+    public static ManasSkillInstance of(ServerPlayer p) { return SkillAPI.getSkillsFrom(p).getSkill(NUSkills.ONE_FOR_ALL.getId()).orElse(null); }
+
+    private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
+
+    // ------------------------------------------------------------------ Smash
+    @Override
+    public void onPressed(ManasSkillInstance inst, LivingEntity e, int key, int mode) {
+        if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return;
+        inst.getOrCreateTag().putBoolean(SPOKEN, false);
+        if (p.isShiftKeyDown()) {                                             // Shoot Style: spin round, a leg, so a Sore Arm does not matter
+            inst.getOrCreateTag().putBoolean(SPOKEN, true);
+            int used = ready(inst, p);
+            if (used == 0) return;
+            strike(inst, p, SkillTargets.foes(p, p.position(), 3), 6, used, 0.8, null);
+            fx(p, OfaRules.FX_SPIN, p.position(), p.position(), 12, 3f);
+            after(inst, p, used, false);
+        }
+    }
+
+    /** Held 0.6 s: Air Force. */
+    @Override
+    public boolean onHeld(ManasSkillInstance inst, LivingEntity e, int heldTicks, int mode) {
+        if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return false;
+        if (heldTicks < OfaRules.AIR_FORCE_HOLD || inst.getOrCreateTag().getBoolean(SPOKEN)) return true;
+        inst.getOrCreateTag().putBoolean(SPOKEN, true);
+        if (sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); return true; }
+        int used = ready(inst, p);
+        if (used == 0) return true;
+        List<LivingEntity> seen = SkillTargets.foesInCone(p, 16, 0.96);
+        int n = OfaRules.bullets(masteryFrac(inst));
+        for (int b = 0; b < n; b++) {
+            LivingEntity t = seen.isEmpty() ? null : seen.get(b % seen.size());
+            if (t != null && !p.hasLineOfSight(t)) t = null;
+            float yaw = (b - (n - 1) / 2f) * 4f * (float) (Math.PI / 180);
+            Vec3 end = t != null ? t.getBoundingBox().getCenter() : p.getEyePosition().add(p.getViewVector(1f).yRot(yaw).scale(16));
+            if (t != null) SkillDamage.hit(p, t, OfaRules.smash(used) * 0.4, masteryFrac(inst), SkillDamage.Kind.ATTACK, inst);
+            fx(p, OfaRules.FX_AIR, p.getEyePosition().add(0, -0.3, 0), end, 8, 0.25f);
+        }
+        after(inst, p, used, true);
+        return true;
+    }
+
+    /** A tap: the next move of the chain, or the axe kick while falling. */
+    @Override
+    public void onRelease(ManasSkillInstance inst, LivingEntity e, int heldTicks, int keyNumber, int mode) {
+        if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p) || inst.getOrCreateTag().getBoolean(SPOKEN) || heldTicks >= OfaRules.AIR_FORCE_HOLD) return;
+        CompoundTag tag = inst.getOrCreateTag();
+        boolean falling = !p.onGround() && !p.isInWater() && p.fallDistance > 0.5f;
+        long now = p.level().getGameTime();
+        int step = now - tag.getLong(LAST) > OfaRules.CHAIN_TICKS || now < tag.getLong(LAST) ? 0 : tag.getInt(STEP);
+        OfaRules.Move move = OfaRules.move(step);
+        boolean arm = !falling && OfaRules.usesArm(move);
+        if (arm && sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); tag.putInt(STEP, step + 1); tag.putLong(LAST, now); return; }
+        int used = ready(inst, p);
+        if (used == 0) return;
+        if (falling) {                                                        // Manchester
+            p.setDeltaMovement(p.getDeltaMovement().x, -1.2, p.getDeltaMovement().z);
+            p.hurtMarked = true;
+            strike(inst, p, SkillTargets.foes(p, p.position(), 4), MOST, used, 1.0, null);
+            fx(p, OfaRules.FX_DROP, p.position(), p.position(), 12, 4f);
+        } else {
+            tag.putInt(STEP, step + 1);
+            tag.putLong(LAST, now);
+            double range = move == OfaRules.Move.PUNCH ? 5 : move == OfaRules.Move.HEADBUTT ? 3.5 : 4;
+            strike(inst, p, SkillTargets.foesInCone(p, range, move == OfaRules.Move.KICK ? 0.0 : 0.75), 6, used, 1.0, move);
+            fx(p, OfaRules.FX_BLAST, p.getEyePosition().add(0, -0.4, 0), p.getEyePosition().add(p.getViewVector(1f).scale(range)), 10, move == OfaRules.Move.KICK ? 1.6f : 1f);
+            p.swing(net.minecraft.world.InteractionHand.MAIN_HAND, true);
+            SkillUtil.actionbar(p, SkillMsg.t("ofa." + move.name().toLowerCase(java.util.Locale.ROOT), move.name().charAt(0) + move.name().substring(1).toLowerCase(java.util.Locale.ROOT) + " Smash, %s%%", used).withStyle(ChatFormatting.GREEN));
+        }
+        after(inst, p, used, arm);
+    }
+
+    /** The power this Smash runs at, paid for; 0 = it does not happen. Too little health for the price drops it to the safe power. */
+    private int ready(ManasSkillInstance inst, ServerPlayer p) {
+        if (inst.onCoolDown(0)) return 0;
+        int safe = OfaRules.safe(masteryFrac(inst)), used = power(inst);
+        if (p.getHealth() - OfaRules.healthCost(used, safe, p.getMaxHealth()) < 2f) used = Math.min(used, safe);
+        return pay(inst, p, 0, OfaRules.cost(used)) ? used : 0;
+    }
+
+    private void after(ManasSkillInstance inst, ServerPlayer p, int used, boolean arm) {
+        cooldown(inst, 0, OfaRules.REST_TICKS);
+        int safe = OfaRules.safe(masteryFrac(inst));
+        if (used > safe && !p.isCreative()) {
+            p.setHealth(Math.max(2f, p.getHealth() - OfaRules.healthCost(used, safe, p.getMaxHealth())));
+            if (arm) { p.addEffect(new MobEffectInstance(OfaBoot.SORE_ARM, OfaRules.soreTicks(used - safe))); NusmpEvents.fire(p, "ofa.deed", "sore"); }
+        }
+        grow(inst, p, 1);
+    }
+
+    private static boolean sore(ServerPlayer p) { return p.hasEffect(OfaBoot.SORE_ARM); }
+
+    private void strike(ManasSkillInstance inst, ServerPlayer p, List<LivingEntity> foes, int most, int used, double share, OfaRules.Move move) {
+        int hits = 0;
+        for (LivingEntity foe : foes) {
+            if (hits >= most) break;
+            if (!p.hasLineOfSight(foe)) continue;
+            hits++;
+            Vec3 away = foe.position().subtract(p.position()).multiply(1, 0, 1);
+            away = away.lengthSqr() < 1e-4 ? p.getViewVector(1f).multiply(1, 0, 1).normalize() : away.normalize();
+            boolean boss = BalanceLaw.isBoss(foe);
+            boolean wall = move == OfaRules.Move.PUNCH && !boss && wall(p, foe, away);       // the Shatter: looks only, no block is broken
+            if (SkillDamage.hit(p, foe, OfaRules.smash(used) * share * (wall ? 1.2 : 1), masteryFrac(inst), SkillDamage.Kind.ATTACK, inst) <= 0) continue;
+            if (move == OfaRules.Move.HEADBUTT) {
+                int ticks = boss ? 6 : 20;
+                foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 6), p);
+                foe.addEffect(new MobEffectInstance(MobEffects.CONFUSION, ticks * 3, 0), p);
+                if (!foe.isAlive()) NusmpEvents.fire(p, "ofa.deed", "head");
+            }
+            if (boss) continue;
+            double force = (move == OfaRules.Move.PUNCH ? 0.6 : 0.3) + used / 100.0;
+            foe.setDeltaMovement(away.x * force, move == OfaRules.Move.UPPERCUT ? 0.95 : 0.3, away.z * force);
+            foe.hurtMarked = true;
+        }
+    }
+
+    private static boolean wall(ServerPlayer p, LivingEntity foe, Vec3 away) {
+        Vec3 from = foe.getBoundingBox().getCenter();
+        var hit = p.level().clip(new ClipContext(from, from.add(away.scale(4)), ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, foe));
+        if (hit.getType() != HitResult.Type.BLOCK) return false;
+        Vec3 at = hit.getLocation();
+        fx(p, OfaRules.FX_BREAK, at, at.add(away), 10, 1.2f);
+        NusmpEvents.fire(p, "ofa.deed", "wall");
+        return true;
+    }
+
+    private static void fx(ServerPlayer p, int phase, Vec3 from, Vec3 to, int ticks, float size) {
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), from, to, 0xFF5CF08A, ticks, size, -1, phase));
+    }
+
+    // ------------------------------------------------------------------ Full Cowl
+    @Override public boolean canBeToggled(ManasSkillInstance inst, LivingEntity e) { return true; }
+    @Override public boolean canTick(ManasSkillInstance inst, LivingEntity e) { return true; }
+
+    @Override
+    public void onToggleOn(ManasSkillInstance inst, LivingEntity e) {
+        if (!(e instanceof ServerPlayer p)) return;
+        if (!on(p)) { inst.setToggled(false); inst.markDirty(); return; }
+        cowl(inst, p);
+        NusmpEvents.fire(p, "ofa.deed", "cowl");
+    }
+
+    @Override public void onToggleOff(ManasSkillInstance inst, LivingEntity e) { uncowl(e); }
+
+    @Override
+    public void onTick(ManasSkillInstance inst, LivingEntity e) {
+        if (!(e instanceof ServerPlayer p) || p.tickCount % 10 != 0) return;
+        if (!inst.isToggled() || !on(p) || !p.isAlive()) { uncowl(p); return; }
+        cowl(inst, p);
+    }
+
+    /** Full Cowl never runs over the safe power, so walking round never hurts. The attributes are transient; the lightning is one packet every half second. */
+    private static void cowl(ManasSkillInstance inst, ServerPlayer p) {
+        int used = Math.min(power(inst), OfaRules.safe(masteryFrac(inst)));
+        set(p, Attributes.ATTACK_DAMAGE, OfaRules.cowlMelee(used));
+        set(p, Attributes.MOVEMENT_SPEED, OfaRules.cowlSpeed(used));
+        set(p, Attributes.JUMP_STRENGTH, OfaRules.cowlSpeed(used));
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFF5CF08A, 12, used / 100f, p.getId(), OfaRules.FX_COWL));
+    }
+
+    private static void set(LivingEntity e, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double v) {
+        var at = e.getAttribute(a);
+        if (at != null) at.addOrUpdateTransientModifier(new AttributeModifier(COWL, v, Operation.ADD_MULTIPLIED_TOTAL));
+    }
+
+    private static void uncowl(LivingEntity e) {
+        for (var a : List.of(Attributes.ATTACK_DAMAGE, Attributes.MOVEMENT_SPEED, Attributes.JUMP_STRENGTH)) {
+            var at = e.getAttribute(a);
+            if (at != null) at.removeModifier(COWL);
+        }
+    }
+
+    @Override
+    public void onForgetSkill(ManasSkillInstance inst, LivingEntity e) {
+        super.onForgetSkill(inst, e);
+        uncowl(e);
+    }
+}

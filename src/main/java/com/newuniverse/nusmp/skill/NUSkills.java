@@ -363,4 +363,7 @@ public final class NUSkills {
     // ---- New Order (docs/new_order.md, skill/neworder). Registered last ----
     public static final DeferredHolder<ManasSkill, NewOrderSkill> NEW_ORDER = SKILLS.register("new_order", NewOrderSkill::new);
     public static final DeferredHolder<ManasSkill, ThemisSkill> THEMIS = SKILLS.register("themis", ThemisSkill::new);
+
+    // One For All (lane MHA, docs/owner/mha/one_for_all), appended last.
+    public static final DeferredHolder<ManasSkill, OneForAllSkill> ONE_FOR_ALL = SKILLS.register("one_for_all", OneForAllSkill::new);
 }

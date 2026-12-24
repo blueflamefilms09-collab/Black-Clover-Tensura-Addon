@@ -1,0 +1,37 @@
+package com.newuniverse.nusmp.skill.ofa;
+
+/** The numbers of One For All (docs/owner/mha/one_for_all/design), free of game classes so a plain test can check them. */
+public final class OfaRules {
+    private OfaRules() {}
+
+    public enum Move { PUNCH, KICK, UPPERCUT, HEADBUTT }
+
+    public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20;
+    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5;
+
+    /** The highest power that costs no health, by mastery 0..1. */
+    public static int safe(double mastery) {
+        double m = mastery * 100 + 1e-6;
+        return m >= 90 ? 45 : m >= 70 ? 38 : m >= 55 ? 30 : m >= 40 ? 20 : m >= 25 ? 15 : m >= 10 ? 8 : 5;
+    }
+
+    public static int clamp(int power) { return Math.max(MIN, Math.min(MAX, power)); }
+
+    /** One press of the power key and wheel: 5 at a time, so from the odd safe steps (8, 38) it lands on the fives again. */
+    public static int step(int power, int up) { return clamp(up > 0 ? (power / STEP + 1) * STEP : ((power + STEP - 1) / STEP - 1) * STEP); }
+
+    public static double smash(int power) { return 3 + 0.15 * power; }
+    public static double cost(int power) { return 100 + 500.0 * (power - MIN) / (MAX - MIN); }
+    public static double cowlMelee(int power) { return (5 + 0.55 * power) / 100; }
+    public static double cowlSpeed(int power) { return 0.6 * power / 100; }
+    public static int bullets(double mastery) { return mastery >= 0.70 ? 4 : mastery >= 0.25 ? 2 : 1; }
+
+    /** Health paid for a Smash over the safe power: 0.2% of max health a point. */
+    public static float healthCost(int power, int safe, float maxHealth) { return Math.max(0, power - safe) * 0.002f * maxHealth; }
+
+    public static Move move(int step) { return Move.values()[Math.floorMod(step, Move.values().length)]; }
+    /** Kick and headbutt use no arm: they still work with a Sore Arm and give none. */
+    public static boolean usesArm(Move m) { return m == Move.PUNCH || m == Move.UPPERCUT; }
+    /** 3 to 6 s, longer the further over the limit. */
+    public static int soreTicks(int over) { return 60 + Math.min(60, over * 60 / 55); }
+}

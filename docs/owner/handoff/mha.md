@@ -71,3 +71,8 @@ The owner's design pack is in `docs/owner/mha/one_for_all/` (read `READ_ME_FIRST
 - KEPT: the 3D balls. Matching them to the new rule icons is to be shown as a mock-up first.
 - Cost: names are client only (one sight line per named foe per frame, in range only); passives are one skill lookup per fall or knockback of a player.
 - Not seen in a game: passives, toggle, advancements.
+
+## One For All, first piece (in progress, NOT for the release the owner asked for first)
+NEW: skill `one_for_all` (power 5 to 100%, Full Cowl, Smash chain, Air Force, spinning kick, axe kick), Sore Arm effect, power key (Caps Lock + scroll), rule `nusmpUseOneForAll`, `/oneforall info|power`, 5 advancements, screenshot scene `[shot-ofa]`.
+Not built: the six quirks, evolved form, own screen and small display, passing on, Last Embers, Strand of Hair (only admins can grant it: `/skilltest grant <player> one_for_all`).
+Worst case: one press = one search, at most 8 hits and 4 effect packets; Full Cowl = 1 packet per half second per holder.

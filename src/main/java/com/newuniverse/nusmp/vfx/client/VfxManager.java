@@ -317,6 +317,7 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.MagoiLayer());
         // New Order / Themis: NEW_ORDER, appended after WAVE_AURA; the server setting newOrder = false sends none.
         register(new com.newuniverse.nusmp.vfx.client.layer.NewOrderLayer());
+        register(new com.newuniverse.nusmp.vfx.client.layer.OfaLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }

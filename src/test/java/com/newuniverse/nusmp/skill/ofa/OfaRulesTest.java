@@ -1,0 +1,30 @@
+package com.newuniverse.nusmp.skill.ofa;
+
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
+class OfaRulesTest {
+    @Test void theSafeLimitGrowsWithMastery() {
+        assertEquals(5, OfaRules.safe(0));
+        assertEquals(20, OfaRules.safe(0.40));
+        assertEquals(45, OfaRules.safe(1));
+    }
+
+    @Test void theWheelStepsInFivesAndStaysInside() {
+        assertEquals(10, OfaRules.step(5, 1));
+        assertEquals(5, OfaRules.step(5, -1));
+        assertEquals(10, OfaRules.step(8, 1));
+        assertEquals(5, OfaRules.step(8, -1));
+        assertEquals(100, OfaRules.step(100, 1));
+    }
+
+    @Test void theNumbersMatchTheDesignTable() {
+        assertEquals(3.75, OfaRules.smash(5), 1e-9);
+        assertEquals(18, OfaRules.smash(100), 1e-9);
+        assertEquals(0.16, OfaRules.cowlMelee(20), 1e-9);
+        assertEquals(3.8f, OfaRules.healthCost(100, 5, 20), 1e-5f);        // 19% of 20
+        assertEquals(0f, OfaRules.healthCost(20, 45, 20));
+        assertEquals(OfaRules.Move.PUNCH, OfaRules.move(4));
+    }
+}

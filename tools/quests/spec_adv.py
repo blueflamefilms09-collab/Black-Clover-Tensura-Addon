@@ -835,5 +835,15 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
 ]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
 
+# One For All (first piece). Events: "ofa.deed|<what>" (skill.OneForAllSkill).
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("ofa", "say_the_word", "Handed the Torch", "\"This power is for saving people.\" Get One For All.", "minecraft:blaze_powder", ev("skill.acquired", 1, "one_for_all"), "goal"),
+    ("ofa_cowl", "ofa", "Lines of Light", "\"All over the body, all the time.\" Turn on Full Cowl.", "minecraft:glowstone_dust", ev("ofa.deed", 1, "cowl"), "task"),
+    ("ofa_sore", "ofa", "That Hurt", "\"Too much. Far too much.\" Get your first Sore Arm.", "minecraft:bone", ev("ofa.deed", 1, "sore"), "task"),
+    ("ofa_head", "ofa", "Head First", "\"No arms? Use your head.\" Beat a foe with the headbutt.", "minecraft:iron_helmet", ev("ofa.deed", 1, "head"), "task"),
+    ("ofa_wall", "ofa", "Through the Wall", "\"SMASH!\" Punch a foe into a wall.", "minecraft:cobblestone", ev("ofa.deed", 1, "wall"), "task"),
+]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
+
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
 adv_layout.apply(S)

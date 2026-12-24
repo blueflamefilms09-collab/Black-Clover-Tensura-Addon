@@ -182,7 +182,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -334,6 +334,30 @@ public final class ClientShot {
             }
             case 308 -> { speak(mc, p, "GIANT"); stage = 309; wait = 50; }
             case 309 -> { shot(mc, "neworder_7_giant"); stage = 99; wait = 10; }
+            case 400 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
+                    var ex = io.github.manasmods.tensura.storage.TensuraStorages.getExistenceFrom(sp);
+                    if (ex != null) { ex.setMagicule(1.0e8); ex.markDirty(); }
+                    var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+                    if (i == null) { say("ofa: the skill was not granted"); return; }
+                    i.setMastery(i.getMaxMastery());
+                    com.newuniverse.nusmp.skill.OneForAllSkill.setPower(i, sp, 45);
+                    i.setToggled(true); ((com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill()).onToggleOn(i, sp); i.markDirty();
+                });
+                stage = 401; wait = 60;
+            }
+            case 401 -> { mc.setScreen(null); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 402; wait = 30; }
+            case 402 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 403; wait = 10; }
+            case 403 -> { smash(mc, p, 0); stage = 404; wait = 5; }
+            case 404 -> { shot(mc, "ofa_2_punch"); stage = 405; wait = 80; }
+            case 405 -> { smash(mc, p, 0); stage = 406; wait = 5; }
+            case 406 -> { shot(mc, "ofa_3_kick"); stage = 407; wait = 80; }
+            case 407 -> { smash(mc, p, 12); stage = 408; wait = 5; }
+            case 408 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 409; wait = 80; }
+            case 409 -> { smash(mc, p, 0); stage = 410; wait = 5; }
+            case 410 -> { shot(mc, "ofa_5_first_person"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -828,6 +852,24 @@ public final class ClientShot {
             int mode = com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(rule).ordinal() + 1;
             for (var i : io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp).getLearnedSkills())
                 if (i.getSkill() instanceof com.newuniverse.nusmp.skill.NewOrderSkill skill) { skill.onPressed(i, sp, 0, mode); skill.onHeld(i, sp, 20, mode); i.markDirty(); say("neworder: spoke " + rule); }
+        });
+    }
+
+    /** A zombie that stands still 3 blocks ahead, then the skill key held for {@code held} ticks. */
+    private static void smash(Minecraft mc, net.minecraft.world.entity.player.Player p, int held) {
+        onServer(mc, p, sp -> {
+            var cmd = sp.createCommandSourceStack().withPermission(2);
+            sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[type=zombie]");
+            sp.server.getCommands().performPrefixedCommand(cmd, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^3 {NoAI:1b,PersistenceRequired:1b}");
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 0);
+            skill.onPressed(i, sp, 0, 0);
+            if (held > 0) skill.onHeld(i, sp, held, 0);
+            skill.onRelease(i, sp, held, 0, 0);
+            i.markDirty();
+            say("ofa: smash held " + held);
         });
     }
 
