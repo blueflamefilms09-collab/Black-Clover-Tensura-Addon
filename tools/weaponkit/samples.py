@@ -70,8 +70,8 @@ def leviathan_axe():
     w = Weapon(6)
     w.pole(5, 128, 7, "1F3346", "3E6385", "101C28")
     w.grip(8, 52, 8.6, ("9FB8CC", "7590A8"), ("0B1622", "1B3550", "4E7FA8"))
-    w.blade([(-27, 89), (-37, 119), (-28, 149)], pts((0, 0), (.15, 5), (.5, 8), (.85, 5), (1, 0)), pts((0, .5), (.2, 8), (.3, 30), (.45, 35), (.55, 35), (.7, 30), (.85, 9), (1, .5)),
-            pal=pal("17374C", "4F7F9C", "BFE9F5", "FFFFFF"), hamon=3.2, glow="8FF4FF", aura="2A8FE0", motes=7, th=2.2, seg=16, part="head", lore=stars("8FF4FF", "FFFFFF", 14))
+    w.blade([(-22, 88), (-22, 119), (-22, 150)], pts((0, 0), (.1, 10), (.3, 16), (.5, 18), (.7, 16), (.9, 10), (1, 0)), pts((0, 0), (.1, 2), (.26, 7), (.38, 20), (.62, 20), (.74, 7), (.9, 2), (1, 0)),
+            pal=pal("17374C", "4F7F9C", "BFE9F5", "FFFFFF"), hamon=3.2, glow="8FF4FF", aura="2A8FE0", motes=7, th=2.2, seg=20, part="head", lore=stars("8FF4FF", "FFFFFF", 14))
     w.blade([(4, 120), (16, 122), (27, 118)], pts((0, 7), (1, 1.5)), edge="", th=3, seg=4, pal=pal("17374C", "4F7F9C", "BFE9F5", "FFFFFF"), part="poll")
     w.band(107, 26, 11, ("35566E", "8FB8D0", "1B3346"), d=10); w.gem(120, 7, "8FF4FF", "FFFFFF", x=0)
     for y in (58, 102): w.band(y, 3, 9, SILVER)
@@ -91,7 +91,7 @@ def calamity_scythe():
     return w, 210, None
 
 
-def silver_eagles_galewing_bow(string_side):
+def silver_eagles_galewing_bow(string_side, wing=False):
     w = Weapon(9)
     s = string_side                                                      # +1 / -1: the x side the old string is on
     X = lambda x: -s * x
@@ -100,10 +100,9 @@ def silver_eagles_galewing_bow(string_side):
         Y = lambda y: 75 + up * y
         limb = [(X(x), Y(y)) for x, y in ((4, 8), (7, 28), (2, 50), (-9, 66), (-13, 75))]
         w.blade(limb, pts((0, 4.2), (.7, 2.8), (1, .6)), edge="", th=2.4, seg=10, pal=wood, glow="BFF4FF", hamon=0, part="limb")
-        for i, (bx, by, ln) in enumerate(((5.5, 20, 34), (7, 33, 29), (4.5, 45, 23), (-1, 56, 17))):   # eagle feathers off the back of the limb
-            path = [(X(x), Y(y)) for x, y in ((bx + 1, by), (bx + ln * .45, by + ln * .22), (bx + ln * .72, by + ln * .62))]
-            w.blade(path, pts((0, 1.2), (.45, 4), (1, 0)), pts((0, 1.2), (.45, 2), (1, 0)), edge="a" if up * s < 0 else "b", th=.7, seg=5,
-                    pal=pal("6A7890", "B8C6DC", "F4FAFF", "FFFFFF"), hamon=1.4, glow="9FE8FF", part="feather", z=(i % 2) * 1.0 - .5)
+        if wing:                                                         # one smooth eagle wing along the back of the limb
+            w.blade([(X(x), Y(y)) for x, y in ((6, 12), (12, 30), (11, 50), (3, 68))], pts((0, 1), (.3, 4.5), (1, 0)), edge="a" if up * s < 0 else "b", th=1.0, seg=10,
+                    pal=pal("6A7890", "B8C6DC", "F4FAFF", "FFFFFF"), hamon=1.6, glow="9FE8FF", part="wing")
         w.blade([(X(-13), Y(75)), (X(-13), Y(-1))], con(.45), edge="", th=.45, seg=2, pal=pal("9FE8FF", "E8FBFF", "FFFFFF", "FFFFFF"), glow="9FE8FF", hamon=0, part="string")
     w.grip(64, 86, 9, ("2E6B58", "1F4A3D"), ("0E2A22", "1F5A48", "59A88A"))
     w.band(60, 5, 11, SILVER); w.band(85, 5, 11, SILVER); w.gem(94, 6, "7FF0C8", "FFFFFF", x=X(5))

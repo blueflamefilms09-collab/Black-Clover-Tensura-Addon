@@ -5,3 +5,4 @@
 - 2026-12-24: owner asked for one generator at the Void Origin katana's quality. `tools/weaponkit/` + `.claude/skills/weapon-look/`; 8 previews in `docs/owner/art/relics_samples/`. Not in the mod. Waiting for the owner's yes.
 - Owner also wants armours at the avatar creator outfits' quality (recent weak ones upgraded). Not started.
 - Owner's "why is the jar almost 500 MB?" passed to the main chat.
+- 2026-12-24: owner likes katana, greatsword, spear, scythe samples. Axe blade fixed; bow redone without spikes (A clean, B one wing), waiting. Staff and dagger not judged yet.
