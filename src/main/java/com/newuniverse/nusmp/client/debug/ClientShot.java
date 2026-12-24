@@ -428,6 +428,7 @@ public final class ClientShot {
                 mc.setScreen(null);
                 var feed = com.newuniverse.nusmp.shishou.system.SystemNet.clientHud;               // the on-screen System bar with made-up numbers
                 if (feed != null) feed.accept(new com.newuniverse.nusmp.shishou.system.SystemNet.Hud(2, 12, 62000, false, 80, 0, 0));
+                com.newuniverse.nusmp.client.shishou.ShishouClientState.onSync(new com.newuniverse.nusmp.shishou.ShishouNet.Sync(5, 204, 320, com.newuniverse.nusmp.shishou.ShishouSkill.TELEKINETIC_GRASP.ordinal(), 40, 0, 60));      // the sword block of the same panel
                 stage = 30;
                 wait = 20;
             }

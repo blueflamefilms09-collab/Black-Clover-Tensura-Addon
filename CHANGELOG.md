@@ -1,5 +1,15 @@
 # Changelog
 
+## 7.28.0: Shinso corner display fix, Summoner pop-ups (Shinso and Summoner lanes)
+
+- **FIXED:** the System Lady / Shishou display in the corner. The sword block no longer overlaps the Authority line, the bars fill inside their frames, and long ability names shrink instead of being cut off.
+- **REPLACED:** the bar drawing (new `bar_frame_s.png`; the original pictures stay in the mod). XP is violet, mana is blue, the mana number sits under its own bar, and the picked skill reads "Ability: ...".
+- **NEW:** two advancements with a pop-up and a chat message, in the followers tab: "Summoner" and "Summoner of Beginnings", earned when the skill is acquired.
+- **KEPT:** the quiet `learn_summoner` advancement, all settings, commands and saves.
+- **COST:** drawing only: at most three small bars and a few text rows for the sword's wielder; nothing on the server.
+- **ADMIN / TESTS:** `/skilltest grant <player> <skill>` for the two skills, `/advancement grant` for the pop-ups. The corner display was checked in a client screenshot before its last small change (mana number, ability label).
+- **NOT DONE / caveats:** the pop-ups were not seen in a game.
+
 ## 7.27.0: Threat Match (the dungeon answers strong players)
 
 - **NEW:** Threat Match, step 2 of the dungeon difficulty plan. A party stronger than the floor meets monsters that last longer; a player stronger than the floor is hit harder; those monsters drop more and think better (up to 2 mind levels higher). It only goes up: **a player with 20,000 EP or less is never matched, on any floor.** The numbers are the approved table: 100k EP on floor 10 = monsters last x1.91 and hit x1.20; 1M = x3.86 and x1.61; 10M = x6.55 and x2.00 (caps x8 and x2). Extra loot: half a roll per +100 % toughness.
