@@ -17,6 +17,7 @@ GUARDS = {  # hole(i, j) on a 17 px disc, lobes
     "petals": (lambda i, j: (abs(abs(i) - 4) + abs(abs(j) - 4)) <= 1, 1.1),
     "bars": (lambda i, j: abs(i) in (3, 4) and abs(j) <= 4, 0),
     "plain": (lambda i, j: False, 0),
+    "yami": (lambda i, j: any(abs(u - 5) + abs(v) <= 1 or (u == 4 and abs(v) == 2) for u, v in ((i, j), (-i, j), (j, i), (-j, i))), 0),
 }
 
 
@@ -30,7 +31,9 @@ def metal(c):
 
 
 SPEC = {
-    "demon_slasher_katana": K(("0B0508", "1E0A10", "8A1C28", "FF8A78"), "C01822", "800010", ("14070A", "4A0F18", "9A2A30"), guard="bars", hamon=1.7, mote=("C8102E", "FF8A78")),
+    # Demon Slasher = Yami's katana, one for one from the owner's picture: black wrap over white, gold cap and collar, black openwork guard, dark blade, pale temper line, nothing added
+    "demon_slasher_katana": K(("08080A", "1D1D22", "8C8C96", "F0F0F6"), None, None, ("08080A", "17171C", "36363E"), same=("F2F0EA", "C9C5BA"), fit="C9A23A", dark="141416",
+                              guard="yami", hamon=2.2, motes=0, tsuba=("3A3A42", "17171B", "101013", "26262C"), long=True),
     "miasma_infused_katana": K(("4A4458", "A9A6B8", "EDEAF6", "FFFFFF"), "9A4CFF", "3A0C70", ("3A3D46", "6A6E7A", "C9CCD6"), dark="1E1A2A", fit="8A8F9C", guard="mokko", marks="7A2AD0"),
     "bloodbound_katana": K(("12040A", "3A0712", "C0182C", "FF6A6A"), "FF2038", "70000C", ("1A0508", "5A0A14", "B01A2A"), fit="7A1C24", guard="claws", wave=1.6, cord=("8A0F1C", "FF4A5A")),
     "hakurou_school_practice_katana": K(("566070", "B4BCC8", "E8EDF4", "FFFFFF"), "B8D8FF", "4A6890", ("14161E", "2A2E3C", "5A6076"), fit="3A3E4A", guard="plain", hamon=1.6, motes=0),
@@ -98,13 +101,14 @@ def shape(key):
         kw = dict(seg=46)
     elif key == "bloodbound_katana":                                      # a few bites out of the edge
         wa, kw = chips(pts((0, 4.6), (.86, 4.2), (1, 0)), (.3, .5, .68, .8), 3.4), dict(seg=60)
-    elif key == "hakurou_school_practice_katana":                         # a used school blade: short, straight, blunt, two nicks
-        path, wa, wb, kw = [(0, 56), (.3, 100), (1.6, 150), (3, 182)], chips(pts((0, 3.6), (.96, 3.4), (1, 2.6)), (.45, .71), 2), pts((0, 3), (.96, 3), (1, 2)), dict(seg=50)
+    elif key == "hakurou_school_practice_katana":                         # a clean training blade: blunt rounded tip, no temper line
+        path, wa, wb, kw = [(0, 56), (.2, 90), (1.8, 135), (4.6, 172), (7, 192)], pts((0, 3.6), (.9, 3.4), (1, 1.4)), pts((0, 3.2), (.9, 3), (1, 1)), dict(seg=30, hamon=0, edge="", aura=None)
     elif key == "selection_hopefuls_bokken":                              # thick round wood, rounded end
         wa = wb = pts((0, 4.4), (.93, 4.2), (1, 1.6))
         kw = dict(th=3.6)
-    elif key == "katana_of_carnage":                                      # heavier toward the point, notched
-        wa, kw = chips(pts((0, 3.6), (.45, 4.4), (.82, 9.5), (.93, 8.5), (1, 0)), (.42, .6, .74), 3.6), dict(seg=60)
+    elif key == "katana_of_carnage":                                      # smooth heavy war blade
+        path = [(0, 56), (.2, 95), (2.4, 145), (6, 185), (11, 208)]
+        wa, wb, kw = pts((0, 4.6), (.75, 6.4), (1, 0)), pts((0, 4), (.8, 3.6), (1, .4)), dict(seg=30)
     elif key == "katana_of_the_crimson_shogun":                           # great sword: long broad point
         path = [(0, 56), (.4, 95), (3.5, 142), (9, 180), (17, 214)]
         wa, wb = pts((0, 5), (.72, 4.6), (.8, 7.4), (1, 0)), pts((0, 3.6), (.75, 3.4), (.82, 1.8), (1, .4))
@@ -164,6 +168,12 @@ def extras(w, key, S, path):
     elif key == "bloodbound_katana":                                      # drops falling from the chips
         for y in (96, 134):
             w.gem(y - 6, 3.2, "C0101C", "FF8A8A", x=X(y) - 9, part="drop")
+    elif key == "katana_of_carnage":                                      # the barb that tears on the way out
+        spur([(X(178) + 1, 172), (X(178) + 9, 172), (X(178) + 12, 160), (X(178) + 11, 148)], 4.2, seg=9)
+    elif key == "hakurou_school_practice_katana":                         # the school's red sash: a wrap at the root, two tails from the pommel
+        for y in (58, 63): w.band(y, 3.4, 9.6, metal("B8202A"), part="sash", d=6.5, x=X(y))
+        for dx in (-6, -12):
+            w.blade([(0, 1), (dx * .6, -10), (dx, -26)], pts((0, 1.6), (.8, 2.4), (1, .6)), edge="", th=.5, seg=6, pal=pal("7A1018", "B8202A", "E05058", "E05058"), hamon=0, part="sash")
     elif key == "wavebreaker":                                            # one curling wave at the root
         spur([(2, 64), (9, 73), (11, 83), (7, 89), (4, 84)], 3, seg=9)
     elif key == "hellblaze_the_demon_sin":                                # two flames licking off the spine
@@ -191,12 +201,13 @@ def katana(key, S):
     path, wa, wb, kw = shape(key)
     lore = grain_lore if S.get("wood") else marks(S["marks"], S["glow"], 17) if S.get("marks") else stars(S["stars"], "FFFFFF", 11) if S.get("stars") else None
     kw = {"edge": "" if S.get("wood") else "a", "hamon": S["hamon"] * (.8 + .2 * S["wave"]), **kw}
-    w.blade(path, wa, wb, pal=pal(*S["steel"]), glow=S["glow"], aura=S["aura"], motes=S["motes"], mote=sprite(["cW", "Wc"], {"c": S["mote"][0], "W": S["mote"][1]}), lore=lore, **kw)
+    kw = {"aura": S["aura"], **kw}
+    w.blade(path, wa, wb, pal=pal(*S["steel"]), glow=S["glow"], motes=S["motes"], mote=sprite(["cW", "Wc"], {"c": S["mote"][0], "W": S["mote"][1]}), lore=lore, **kw)
     extras(w, key, S, path)
     fit = metal(S["fit"]); dk = metal(S["dark"])
     w.band(52, 6, 9.5, fit, d=4.5, x=0); w.band(46, 3, 10, dk, d=7)
     hole, lobes = GUARDS[S["guard"]]
-    img = tsuba_of(hole, fit[1], S["dark"], fit[2], S["fit"], lobes)
+    img = tsuba_of(hole, *S.get("tsuba", (fit[1], S["dark"], fit[2], S["fit"])), lobes)
     w.plate("tsuba", img, 1.8, lambda p: np.array([p[0], 50.5 + p[2], p[1]]), glow_of(img, is_(S["fit"]), S["glow"], 90) if S["glow"] else None)
     w.band(42, 4, 10, dk, d=7.5); w.band(1, 5, 10.5, dk, d=8); w.band(0, 1.4, 7.5, fit, d=5.5)
     w.grip(6, 42, 8.8, S["same"], S["ito"])
@@ -205,6 +216,7 @@ def katana(key, S):
     if S.get("knobs"):
         for x in (-11, 11): w.gem(50.5, 5, "E8D060", "FFF4B0", x=x, part="knob", glow=False)
         w.gem(-1, 6, "F4FFF8", "FFFFFF", part="stone")
+    if S["guard"] == "yami": w.band(-1.5, 3.4, 10.8, fit, d=8.2)                  # the gold pommel cap
     if S.get("eye"): w.gem(72, 5.5, "FFB060", "FFFFFF", part="eye")
     if S.get("cord"):
         c, hi = S["cord"]
@@ -235,11 +247,8 @@ def main(out):
         old = V.load(mesh); grip = V.grip_of(old, "katana")
         sc = V.gl.read_display(A.display(js), "thirdperson_righthand")[2]
         blocks = 1.75 if S.get("long") else 1.57                          # blade + hilt in the hand, as the plain katanas are today
-        if key == "demon_slasher_katana":
-            n = os.path.join(out, "..", "relics_samples", "models", i)
-        else:
-            export(katana(key, S), i, models, old, grip, 24, 200, length=blocks / (old["place"][3] * sc))
-            n = os.path.join(models, i)
+        export(katana(key, S), i, models, old, grip, 24, 200, length=blocks / (old["place"][3] * sc))
+        n = os.path.join(models, i)
         new = V.load(n + ".txt")
         sp = 2.25
         wide.append([V.label(A.side(old, skin, sc, 620, 170, sp, bg=V.DARK), "NOW  " + key), V.label(A.side(new, n, sc, 620, 170, sp, bg=V.DARK), "NEW  " + key, "%d quads" % len(new["quads"][0]))])
