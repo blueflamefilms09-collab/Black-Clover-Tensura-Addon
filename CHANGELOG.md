@@ -1,5 +1,13 @@
 # Changelog
 
+## 7.23.0: Avatar workshop screen and the avatar fine-tuning pass (Avatars lane, PR #13)
+
+- **NEW:** an avatar workshop screen (live preview; race, name, hair, eyes, height, build, skills, the resulting ability list; also edits existing avatars); answers shown on the screens, the medium item shown, ladder hover text, Cloud item icons.
+- **FIXED:** blank-name creation, long skill ids in the button packet, avatar EP growth and evolution requirements, possession stats, retreat and fierce orders, dropped clicks.
+- **REPLACED:** one-press avatar creation and the arrow-only race / Look controls (now the workshop screen), and the Avatar tab button layout. **KEPT:** all ids, settings, commands, prices and saves (per the lane).
+- **COST:** screen only; no new per-tick work (see `docs/owner/handoff/avatars.md`).
+- **NOT DONE / caveats:** seen in screenshots and server tests only, not played by hand. No mock-up was shown to the owner before it was built (rule 26). The lane says the owner asked it to use Opus 5.6: unverified by MAIN (rule 22).
+
 ## 7.22.0: New Order and Themis (imported from the owner's pack, off by default)
 
 - **NEW:** the Unique skill **New Order** (touch a thing, name it, give it a rule: 14 rules, 2 great slots) and the Ultimate **Themis, Lord of Divine Law** (4 more rules, 2 great slots, up to 2 small slots; the second small slot opens at 50 % mastery), with animated icons, one 3D effect layer, a rule wheel screen, advancements `learn_new_order` / `learn_themis`, docs `docs/new_order.md`, tools `tools/neworder/`, self-test prefix `neworder`.
