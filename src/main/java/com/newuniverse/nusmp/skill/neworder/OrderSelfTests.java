@@ -20,5 +20,10 @@ final class OrderSelfTests {
             if (OrderConfig.themis() && !SkillEvolution.hasPath("new_order", "themis")) return Result.fail("New Order does not evolve into Themis");
             return Result.ok("newOrder=" + OrderConfig.enabled(s.overworld()) + ", evolveMinEp=" + (long) OrderConfig.evolveMinEp() + ", maxFields=" + OrderConfig.maxFields());
         });
+        SelfTests.register("neworder.effects", s -> {                                // the Tensura effects are asked for by name: a missing one would silently do nothing
+            for (String id : new String[]{"anti_skill", "silence", "paralysis", "burden", "magicule_poison"})
+                if (!net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.containsKey(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", id))) return Result.fail("Tensura has no effect " + id);
+            return Result.ok("5 effects");
+        });
     }
 }

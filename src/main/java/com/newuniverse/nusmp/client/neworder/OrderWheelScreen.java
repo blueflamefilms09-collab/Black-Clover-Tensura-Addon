@@ -6,6 +6,7 @@ import com.newuniverse.nusmp.skill.neworder.OrderNet;
 import com.newuniverse.nusmp.skill.neworder.OrderRules;
 import com.newuniverse.nusmp.skill.neworder.OrderRules.Rule;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
@@ -15,13 +16,13 @@ import net.neoforged.neoforge.network.PacketDistributor;
 
 /** The rule wheel (the owner's approved picture): the rules stand in a ring, your seals in the golden dial in the middle. Scroll or point to turn, click to put the rule on your skill key, right click or sneak to drop it. */
 final class OrderWheelScreen extends Screen {
-    private static final ResourceLocation DIAL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/neworder/dial.png");
+    static final ResourceLocation DIAL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/neworder/dial.png");
     private static final ResourceLocation PILLAR = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/gui/neworder/pillar.png");
-    private static final int DIAL_SIZE = 192, DIAL_FRAMES = 12;
+    static final int DIAL_SIZE = 192, DIAL_FRAMES = 12;
 
-    private final ManasSkillInstance skill = OrderClient.skill();
-    private final boolean themis = skill != null && skill.getSkill() instanceof NewOrderSkill n && n.isThemis();
-    private final double mastery = skill == null ? 0 : Mth.clamp(skill.getMastery() / (double) Math.max(1, skill.getMaxMastery()), 0, 1);
+    final ManasSkillInstance skill = OrderClient.skill();
+    final boolean themis = skill != null && skill.getSkill() instanceof NewOrderSkill n && n.isThemis();
+    final double mastery = skill == null ? 0 : Mth.clamp(skill.getMastery() / (double) Math.max(1, skill.getMaxMastery()), 0, 1);
     private final int count = themis ? Rule.values().length : OrderRules.NEW_ORDER_MODES;
     private int chosen;
     private float time;
@@ -60,27 +61,27 @@ final class OrderWheelScreen extends Screen {
             g.pose().popPose();
         }
 
-        text(g, skill.getSkill().getName(), cx, cy - dial * 0.37f, dial * 0.58f, themis ? 0xFFCDB0FF : 0xFFFFC74A);
+        text(font, g, skill.getSkill().getName(), cx, cy - dial * 0.37f, dial * 0.58f, themis ? 0xFFCDB0FF : 0xFFFFC74A);
         int small = OrderRules.smallSlots(themis, mastery);
         for (int i = 0; i < OrderRules.GREAT_SLOTS + small; i++) {
             boolean s = i >= OrderRules.GREAT_SLOTS;
             float x = s ? cx + (small == 1 ? 0 : (i == OrderRules.GREAT_SLOTS ? -1 : 1) * dial * 0.105f) : cx + (i == 0 ? -1 : 1) * dial * 0.2f, y = s ? cy + dial * 0.2f : cy - dial * 0.13f, size = dial * (s ? 0.13f : 0.24f);
             OrderClient.slot(g, i, x, y, size, time);
             Component label = OrderClient.label(i);
-            if (label != null && !s) text(g, label, x, y + size * 0.74f, dial * 0.38f, 0xFFFFFFFF);
+            if (label != null && !s) text(font, g, label, x, y + size * 0.74f, dial * 0.38f, 0xFFFFFFFF);
         }
 
         Rule r = OrderRules.rule(chosen);
-        boolean open = OrderRules.open(r, themis, mastery);
+        boolean always = OrderRules.passive(r), open = always || OrderRules.open(r, themis, mastery);
         float y = cy + dial * (themis ? 0.285f : 0.16f);
-        text(g, open ? name(r) : Component.translatableWithFallback("anime_multiverse.neworder.locked", "Locked"), cx, y, dial * 0.66f, OrderClient.colour(r));
-        Component[] lines = open ? themis ? new Component[]{about(r), price(r)} : new Component[]{about(r), price(r), rest(r)}
+        text(font, g, open ? name(r) : Component.translatableWithFallback("anime_multiverse.neworder.locked", "Locked"), cx, y, dial * 0.66f, OrderClient.colour(r));
+        Component[] lines = always ? new Component[]{about(r)} : open ? themis ? new Component[]{about(r), price(r)} : new Component[]{about(r), price(r), rest(r)}
                 : new Component[]{Component.translatableWithFallback("anime_multiverse.neworder.opens", "opens at %s%% mastery", r.opens)};
-        for (Component line : lines) text(g, line, cx, y += line == lines[0] ? 10 : 8, dial * (themis ? 0.54f : 0.72f), 0.75f, 0xFFDDE2F2);
+        for (Component line : lines) text(font, g, line, cx, y += line == lines[0] ? 10 : 8, dial * (themis ? 0.54f : 0.72f), 0.75f, 0xFFDDE2F2);
 
         for (int i = 0; i < count; i++) {
             Rule q = OrderRules.rule(i);
-            boolean can = OrderRules.open(q, themis, mastery);
+            boolean can = OrderRules.passive(q) || OrderRules.open(q, themis, mastery);
             float size = seat() * (i == chosen ? 1.32f + 0.05f * Mth.sin(time * 0.2f) : 1f);
             if (i == chosen) OrderClient.chosen(g, q, seatX(i), seatY(i), size, time, can ? 1f : 0.28f);
             else OrderClient.seal(g, q, seatX(i), seatY(i), size, time, can ? 1f : 0.28f);
@@ -89,25 +90,27 @@ final class OrderWheelScreen extends Screen {
             double turn = Math.sin(Mth.TWO_PI * i / count);
             if (themis && Math.abs(turn) > 0.7) {                               // eighteen seats: the sides carry their names towards the dial
                 float room = width * 0.12f, k = Math.min(1f, room / Math.max(1, font.width(label)));
-                text(g, label, seatX(i) - (float) Math.signum(turn) * (size * 0.62f + font.width(label) * k / 2f), seatY(i) - 4, room, colour);
-            } else text(g, label, seatX(i), themis && Math.abs(turn) > 0.5 && seatY(i) < cy ? seatY(i) - size * 0.56f - 9 : seatY(i) + size * 0.56f, width * 0.12f, colour);
+                text(font, g, label, seatX(i) - (float) Math.signum(turn) * (size * 0.62f + font.width(label) * k / 2f), seatY(i) - 4, room, colour);
+            } else text(font, g, label, seatX(i), themis && Math.abs(turn) > 0.5 && seatY(i) < cy ? seatY(i) - size * 0.56f - 9 : seatY(i) + size * 0.56f, width * 0.12f, colour);
         }
-        text(g, Component.translatableWithFallback("anime_multiverse.neworder.help", "Turn: scroll    Choose: click, then hold your skill key    Drop: right click"), cx, height - 14, width * 0.96f, 0xFFDDE2F2);
+        text(font, g, Component.translatableWithFallback("anime_multiverse.neworder.help", "Point at a rule to read it    Click: put it on your skill key, then HOLD that key 1 second    Right click: drop it"), cx, height - 14, width * 0.96f, 0xFFDDE2F2);
+        int over = under(mouseX, mouseY);
+        if (over >= 0) OrderCard.rule(font, g, OrderRules.rule(over), seatX(over), seatY(over), seat(), width, height, time, this);
     }
 
-    private static Component about(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.about." + r.id(), OrderRules.about(r)); }
+    static Component about(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.about." + r.id(), OrderRules.about(r)); }
 
     private static Component price(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.price", "%s magicule or more", OrderRules.flat(r)); }
 
     private Component rest(Rule r) {
-        int s = OrderRules.ticks(r, mastery, false) / 20;
+        int s = OrderRules.ticks(r, themis, mastery, false) / 20;
         return s > 0 ? Component.translatableWithFallback("anime_multiverse.neworder.lasts", "lasts %s s, rests %s s", s, r.wait) : Component.translatableWithFallback("anime_multiverse.neworder.stays", "rests %s s", r.wait);
     }
 
     /** Centred text that shrinks to fit its room, so a long name never runs over its neighbour. */
-    private void text(GuiGraphics g, Component t, float x, float y, float room, int colour) { text(g, t, x, y, room, 1f, colour); }
+    static void text(Font font, GuiGraphics g, Component t, float x, float y, float room, int colour) { text(font, g, t, x, y, room, 1f, colour); }
 
-    private void text(GuiGraphics g, Component t, float x, float y, float room, float most, int colour) {
+    static void text(Font font, GuiGraphics g, Component t, float x, float y, float room, float most, int colour) {
         float k = Math.min(most, room / Math.max(1, font.width(t)));
         g.pose().pushPose();
         g.pose().translate(x, y, 0);

@@ -27,12 +27,14 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.AbstractArrow;
 import net.minecraft.world.entity.projectile.Projectile;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.event.entity.EntityTeleportEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
@@ -51,9 +53,9 @@ import java.util.Set;
 public final class NewOrderEffects {
     private NewOrderEffects() {}
 
-    private static final ResourceLocation HEAVY = id("heavy"), GROUNDED = id("grounded"), FOOTING = id("footing");
-    private static final String HEAL_CUT = "nusmp_order_heal_cut", SAFE = "nusmp_order_safe", PUNISHED = "nusmp_order_punished", FREE_WARP = "nusmp_order_free_warp";
-    private static final int SHOTS = 32;
+    private static final ResourceLocation HEAVY = id("heavy"), GROUNDED = id("grounded"), FOOTING = id("footing"), CUT = id("cut");
+    private static final String HEAL_CUT = "nusmp_order_heal_cut", SAFE = "nusmp_order_safe", PUNISHED = "nusmp_order_punished", FREE_WARP = "nusmp_order_free_warp", THIEF = "nusmp_order_thief", NO_HEAL = "nusmp_order_no_heal", HEAL_THIEF = "nusmp_order_heal_thief";
+    private static final int SHOTS = 32, GIANT_BLOWS = 8;
     private static boolean echoing;
 
     private static ResourceLocation id(String s) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "new_order/" + s); }
@@ -74,7 +76,7 @@ public final class NewOrderEffects {
                 if (p.getMainHandItem().isEmpty()) return SkillMsg.t("neworder.no_weapon", "Hold the weapon you want to name.");
                 s.weapon = p.getMainHandItem();
             }
-            case VACUUM -> { s.radius = OrderRules.vacuumRadius(s.mastery); s.at = DMUtil.lookPoint(p, OrderRules.VACUUM_RANGE); }
+            case VACUUM -> { s.radius = OrderRules.vacuumRadius(s.themis, s.mastery); s.at = DMUtil.lookPoint(p, OrderRules.VACUUM_RANGE); }
             case SLICK -> { s.radius = OrderRules.SLICK_RADIUS; s.at = DMUtil.lookPoint(p, OrderRules.VACUUM_RANGE); }
             case GRAVITY -> s.radius = OrderRules.GRAVITY_RADIUS;
             case WORLD -> {
@@ -88,16 +90,11 @@ public final class NewOrderEffects {
                 s.amount = p.getMaxHealth() * 0.20;
             }
             case VOLLEY -> {
-                List<Projectile> near = shots(p, p.position(), OrderRules.SHOT_REACH, true);
-                if (near.isEmpty()) return SkillMsg.t("neworder.no_shot", "There is no shot to name.");
-                Projectile first = near.get(0);
-                s.shots = near.stream().filter(q -> q.getType() == first.getType() && q.getOwner() == first.getOwner()).limit(OrderRules.VOLLEY_SHOTS).toList();
+                s.shots = new ArrayList<>();                                       // filled in tick(): every shot fired while the rule stands
             }
             case CATCH -> {
-                List<Projectile> near = shots(p, p.position(), OrderRules.SHOT_REACH, false);
-                if (near.isEmpty()) return SkillMsg.t("neworder.no_shot", "There is no shot to name.");
-                if (near.get(0).getBbWidth() > OrderRules.SHOT_MAX_SIZE) return SkillMsg.t("neworder.too_big", "This is too big to catch.");
-                s.shots = new ArrayList<>(List.of(near.get(0)));
+                Projectile near = catchable(p);                                    // none yet: the rule waits for the next one
+                s.shots = near == null ? List.of() : List.of(near);
             }
             default -> { }
         }
@@ -106,9 +103,17 @@ public final class NewOrderEffects {
 
     /** The shots in flight round a point, nearest first: ours (the owner's and the allies') or theirs. */
     private static List<Projectile> shots(ServerPlayer p, Vec3 at, double radius, boolean ours) {
-        List<Projectile> found = p.serverLevel().getEntitiesOfClass(Projectile.class, new AABB(at, at).inflate(radius), q -> q.isAlive() && q.getDeltaMovement().lengthSqr() > 0.01 && mine(p, q) == ours);
+        List<Projectile> found = p.serverLevel().getEntitiesOfClass(Projectile.class, new AABB(at, at).inflate(radius), q -> q.isAlive() && flying(q) && mine(p, q) == ours);
         found.sort(Comparator.comparingDouble(q -> q.distanceToSqr(at)));
         return found.size() > SHOTS ? found.subList(0, SHOTS) : found;
+    }
+
+    /** An arrow that sticks in a block keeps a speed, but it no longer moves. */
+    private static boolean flying(Projectile q) { return q.getDeltaMovement().lengthSqr() > 0.01 && (q.tickCount < 2 || q.distanceToSqr(q.xo, q.yo, q.zo) > 1.0e-4); }
+
+    private static Projectile catchable(ServerPlayer p) {
+        for (Projectile q : shots(p, p.position(), OrderRules.SHOT_REACH, false)) if (q.getBbWidth() <= OrderRules.SHOT_MAX_SIZE) return q;
+        return null;
     }
 
     private static boolean mine(ServerPlayer p, Projectile q) { return q.getOwner() instanceof LivingEntity o && friend(p, o); }
@@ -119,25 +124,15 @@ public final class NewOrderEffects {
     static void start(ServerPlayer p, Standing s) {
         ServerLevel level = p.serverLevel();
         switch (s.rule) {
-            case BIND -> BalanceLaw.beginControl(p);
-            case HEAL_CUT -> s.target.getPersistentData().putLong(HEAL_CUT, s.end);
-            case VOLLEY -> {
-                LivingEntity foe = SkillTargets.lookFoe(p, 40);
-                Vec3 to = foe != null ? foe.getBoundingBox().getCenter() : DMUtil.lookPoint(p, 40);
-                for (Projectile q : s.shots) turn(q, to, 1.0);
+            case BIND -> { BalanceLaw.beginControl(p); if (OrderConfig.bindChains()) chain(p, s); }
+            case HEAL_CUT -> {                                                       // the wound stays open: the top of its health is gone while the rule stands
+                s.target.getPersistentData().putLong(HEAL_CUT, s.end);
+                NewOrderRuntime.buff(s.target, Attributes.MAX_HEALTH, CUT, -OrderRules.healthCut(s.themis, s.mastery, BalanceLaw.isBoss(s.target)));
+                if (s.target.getHealth() > s.target.getMaxHealth()) s.target.setHealth(s.target.getMaxHealth());
+                if (s.target instanceof ServerPlayer foe) SkillUtil.actionbar(foe, SkillMsg.t("neworder.wound", "Your wounds stay open: less health, less healing.").withStyle(ChatFormatting.RED));
             }
-            case CATCH -> {
-                Projectile first = s.shots.get(0);
-                if (first instanceof AbstractArrow lead) for (Projectile q : shots(p, p.position(), OrderRules.SHOT_REACH, true)) {
-                    if (s.shots.size() > OrderRules.JOINED_SHOTS) break;
-                    if (!(q instanceof AbstractArrow a)) continue;
-                    s.shots.add(a);
-                    lead.setBaseDamage(lead.getBaseDamage() + a.getBaseDamage());
-                    a.discard();
-                }
-                s.shots = List.of(first);
-                s.radius = Math.max(0.6, first.getBbWidth());
-            }
+            case FOOTING -> { if (OrderRules.flies(s.themis, s.mastery)) NewOrderRuntime.buff(p, NeoForgeMod.CREATIVE_FLIGHT, FOOTING, 1.0, AttributeModifier.Operation.ADD_VALUE); }
+            case CATCH -> { if (!s.shots.isEmpty()) hold(p, s); }
             case SHOVE -> {
                 int n = 0;
                 for (LivingEntity foe : SkillTargets.foesInCone(p, OrderRules.SHOVE_REACH, 0.5)) {
@@ -162,10 +157,18 @@ public final class NewOrderEffects {
     /** False = the rule is over. */
     static boolean tick(ServerPlayer p, Standing s, long now) {
         switch (s.rule) {
-            case BIND -> { return watch(p, s); }
+            case BIND -> { return OrderConfig.bindChains() ? chained(p, s, now) : watch(p, s); }
+            case VOLLEY -> { if ((now & 1) == 0) volley(p, s); }
             case HEAL_CUT -> { return s.target.isAlive(); }
             case GIANT -> { if (p.swinging && p.swingTime <= 1 && now >= s.next) fist(p, s, now); }
             case CATCH -> {
+                if (s.shots.isEmpty()) {
+                    Projectile near = catchable(p);
+                    if (near == null) return true;
+                    s.shots = List.of(near);
+                    hold(p, s);
+                    NewOrderRuntime.caught(p, s);
+                }
                 Projectile q = s.shots.get(0);
                 if (!q.isAlive()) return false;
                 q.setDeltaMovement(Vec3.ZERO);
@@ -174,8 +177,63 @@ public final class NewOrderEffects {
             }
             case WALL -> { if ((now & 1) == 0) return wall(p, s); }
             case FOOTING -> footing(p, s, now);
+            case GRAVITY -> { if (OrderConfig.gravityJump()) for (LivingEntity foe : s.touched) ground(foe); }
             default -> { }
         }
+        return true;
+    }
+
+    /** The caught shot takes up to three of your own arrows into itself. */
+    private static void hold(ServerPlayer p, Standing s) {
+        Projectile first = s.shots.get(0);
+        int joined = 0;
+        if (first instanceof AbstractArrow lead) for (Projectile q : shots(p, p.position(), OrderRules.SHOT_REACH, true)) {
+            if (joined >= OrderRules.JOINED_SHOTS) break;
+            if (!(q instanceof AbstractArrow a)) continue;
+            joined++;
+            lead.setBaseDamage(lead.getBaseDamage() + a.getBaseDamage());
+            a.discard();
+        }
+        s.radius = Math.max(0.6, first.getBbWidth());
+    }
+
+    /** Every shot you fire while the rule stands chases the foe you look at (the last one, when you look away): at most eight at once, one small search every second tick. */
+    private static void volley(ServerPlayer p, Standing s) {
+        s.shots.removeIf(q -> !q.isAlive() || q.level() != p.level() || !flying(q));
+        if (s.shots.size() < OrderRules.VOLLEY_SHOTS) for (Projectile q : shots(p, p.position(), OrderRules.SHOT_REACH + 2, true))
+            if (s.shots.size() < OrderRules.VOLLEY_SHOTS && q.getOwner() == p && !s.shots.contains(q)) s.shots.add(q);
+        if (s.shots.isEmpty()) return;
+        LivingEntity foe = SkillTargets.lookFoe(p, 40);
+        if (foe != null) s.prey = foe;
+        if (s.prey == null || !s.prey.isAlive() || s.prey.level() != p.level()) { s.prey = null; return; }
+        for (Projectile q : s.shots) turn(q, s.prey.getBoundingBox().getCenter(), 1.0);
+    }
+
+    /** Bind: chains hold the target to the ground at once. How long is the law's decision (at most 5 s, a player 3 s, a boss 1 s, less when it is chained again soon). */
+    private static void chain(ServerPlayer p, Standing s) {
+        LivingEntity t = s.target;
+        int ticks = BalanceLaw.controlTicks(t, (int) (s.end - s.start));
+        s.end = s.start + ticks;
+        s.radius = Math.max(0.6, Math.max(t.getBbWidth(), t.getBbHeight() * 0.5));
+        t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, ticks, 9, false, false, true), p);      // level 10 = no walking speed left
+        com.newuniverse.nusmp.book.EnergyBridge.effect(t, "paralysis", ticks, 4);                          // Tensura: level 5 = no speed, no jump, half the attack speed
+        com.newuniverse.nusmp.book.EnergyBridge.effect(t, "silence", ticks, 1);                            // Tensura: its magic is jammed
+        NewOrderRuntime.buff(t, Attributes.JUMP_STRENGTH, GROUNDED, -1.0);
+        s.touched = Set.of(t);
+        if (t instanceof net.minecraft.world.entity.Mob m) m.getNavigation().stop();
+        SkillFx.sound(p.serverLevel(), t.position(), SoundEvents.CHAIN_PLACE, 1.0F, 0.7F);
+    }
+
+    /** The chains stay tight: no push moves it, a flyer is pulled down, and one that got more than a block away is pulled back. */
+    private static boolean chained(ServerPlayer p, Standing s, long now) {
+        LivingEntity t = s.target;
+        if (!t.isAlive() || t.isRemoved() || t.level() != p.level()) return false;
+        double dx = t.getX() - s.at.x, dz = t.getZ() - s.at.z, far = dx * dx + dz * dz;
+        if (far > 64) return false;                                                 // a real warp breaks them
+        if (far > 1) t.teleportTo(s.at.x, t.getY(), s.at.z);
+        t.setDeltaMovement(0, t.onGround() ? Math.min(0, t.getDeltaMovement().y) : -0.6, 0);
+        t.hurtMarked = true;
+        if ((now - s.start) % 20 == 10) SkillFx.sound(p.serverLevel(), t.position(), SoundEvents.CHAIN_STEP, 0.8F, 0.6F);
         return true;
     }
 
@@ -201,7 +259,12 @@ public final class NewOrderEffects {
         NewOrderRuntime.fx(p, null, at, p.position(), s.rule, OrderRules.FX_HIT, OrderRules.GIANT_WARN_TICKS + 16, OrderRules.GIANT_HIT, p.getRandom().nextLong());
         SpellRuntime.later(p.serverLevel(), OrderRules.GIANT_WARN_TICKS, () -> {
             if (NewOrderRuntime.get(p, Rule.GIANT) != s) return;                 // dropped, dead or gone in that second: no blow
-            for (LivingEntity foe : SkillTargets.foes(p, at, OrderRules.GIANT_HIT)) hit(p, foe, s, SkillDamage.Kind.ATTACK);
+            int ready = p.attackStrengthTicker, n = 0;
+            for (LivingEntity foe : SkillTargets.foes(p, at, OrderRules.GIANT_HIT)) {
+                if (n++ < GIANT_BLOWS) { p.attackStrengthTicker = 200; p.attack(foe); }                  // your own full blow: weapon, enchantments and every effect you have switched on
+                if (foe.isAlive()) hit(p, foe, s, SkillDamage.Kind.ATTACK);                                // the fist itself: only what is more than that blow counts
+            }
+            p.attackStrengthTicker = ready;
             SkillFx.sound(p.serverLevel(), at, SoundEvents.MACE_SMASH_GROUND, 1.0F, 0.7F);
         });
     }
@@ -233,28 +296,17 @@ public final class NewOrderEffects {
         return false;
     }
 
-    /** The air is a floor: no weight while you step off an edge or onto water, six seconds at a time; sneak to come down. Gravity is a synced attribute, so the player's own game moves them smoothly. */
+    /**
+     * The air is a floor. The player's own game does the walking (client/neworder/OrderFooting: movement is the client's in Minecraft, so it stays smooth on a slow connection); here the server keeps the
+     * vanilla "flying is not enabled" kick away, takes the fall damage and shows a step under every block of air that carries the player: at most one small packet every third tick.
+     */
     private static void footing(ServerPlayer p, Standing s, long now) {
-        double dy = p.getY() - s.lastY;
-        s.lastY = p.getY();
-        if (s.footingSince > 0) {
-            if (p.onGround() || p.isShiftKeyDown() || now - s.footingSince > OrderRules.FOOTING_TICKS || p.isFallFlying()) {
-                NewOrderRuntime.buff(p, Attributes.GRAVITY, FOOTING, 0);
-                s.footingSince = p.onGround() ? 0 : -1;                             // used up: it carries again once you have stood on something
-            }
-            return;
-        }
-        if (s.footingSince < 0) { if (p.onGround()) s.footingSince = 0; return; }
-        if (p.onGround() || p.isShiftKeyDown() || dy >= -0.01 || p.getAbilities().flying || p.isInWater()) return;
-        var level = p.level();
-        var below = p.blockPosition().below();
-        boolean overWater = !level.getFluidState(below).isEmpty() && p.getY() - below.getY() < 1.3;
-        if (!overWater) for (int k = 0; k < 3; k++) if (!level.getBlockState(below.below(k)).getCollisionShape(level, below.below(k)).isEmpty()) return;      // an ordinary jump or step
-        s.footingSince = now;
-        NewOrderRuntime.buff(p, Attributes.GRAVITY, FOOTING, -1);
-        p.setDeltaMovement(p.getDeltaMovement().multiply(1, 0, 1));
+        if (p.connection != null) p.connection.aboveGroundTickCount = 0;
         p.fallDistance = 0;
-        p.hurtMarked = true;
+        if (now % 3 != 0 || !p.onGround() || p.blockPosition().asLong() == s.step || !p.level().noCollision(p, p.getBoundingBox().move(0, -0.4, 0))) return;
+        s.step = p.blockPosition().asLong();
+        Vec3 at = new Vec3(p.getBlockX() + 0.5, p.getY(), p.getBlockZ() + 0.5);
+        NewOrderRuntime.fx(p, null, at, at, s.rule, OrderRules.FX_HIT, 30, 1.0, p.getRandom().nextLong());
     }
 
     // ------------------------------------------------------------------ once a second
@@ -262,7 +314,7 @@ public final class NewOrderEffects {
         switch (s.rule) {
             case BODY -> { if (s.is(BodyShape.MEND) && now > s.start && (now - s.start) % OrderRules.MEND_TICKS == 0) BalanceLaw.heal(p, (float) (p.getMaxHealth() * s.amount)); }
             case VACUUM -> vacuum(p, s, now);
-            case SLICK -> { for (LivingEntity foe : SkillTargets.foes(p, s.at, s.radius)) if (foe.onGround()) foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 1, false, false, true), p); }
+            case SLICK -> { for (LivingEntity foe : SkillTargets.foes(p, s.at, s.radius)) if (foe.onGround()) slip(p, foe, (now - s.start) % OrderRules.SLIP_TICKS == 0); }
             case GRAVITY -> gravity(p, s);
             case SANCTUARY -> {
                 int n = 0;
@@ -270,36 +322,86 @@ public final class NewOrderEffects {
                     if (!friend(p, ally)) continue;
                     if (n++ >= OrderRules.SANCTUARY_ALLIES) break;
                     ally.getPersistentData().putLong(SAFE, p.level().getGameTime() + 25);
+                    if (OrderConfig.sanctuaryBuffs()) { bless(p, ally, MobEffects.REGENERATION); bless(p, ally, MobEffects.DAMAGE_RESISTANCE); }
                 }
             }
             default -> { }
         }
     }
 
-    /** No air: fires on creatures go out; after two seconds everything that breathes is hurt once a second, the speaker too. */
+    /** No grip: slow, and every second second a foe that walks loses its feet: it slides on the way it went and lies there for a moment (never a boss). */
+    private static void slip(ServerPlayer p, LivingEntity foe, boolean fall) {
+        foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 1, false, false, true), p);
+        Vec3 go = foe.getKnownMovement().multiply(1, 0, 1);
+        if (!fall || go.lengthSqr() < 0.0009 || BalanceLaw.isBoss(foe)) return;
+        foe.setDeltaMovement(go.normalize().scale(0.8).add(0, 0.12, 0));
+        foe.hurtMarked = true;
+        com.newuniverse.nusmp.book.EnergyBridge.effect(foe, "paralysis", 15, 1);
+        SkillFx.sound(p.serverLevel(), foe.position(), SoundEvents.PLAYER_SPLASH, 0.6F, 1.5F);
+    }
+
+    /** The air does what its shape says to every foe inside: it is gone (damage, Wither), it is poison, or no healing works in it. Fires go out. Its speaker breathes. */
     private static void vacuum(ServerPlayer p, Standing s, long now) {
         boolean choke = now - s.start >= OrderRules.VACUUM_GRACE_TICKS;
         for (LivingEntity foe : SkillTargets.foes(p, s.at, s.radius)) {
             foe.clearFire();
-            if (choke && !foe.getType().is(EntityTypeTags.CAN_BREATHE_UNDER_WATER)) hit(p, foe, s, SkillDamage.Kind.MAGIC);
+            if (s.shape >= OrderRules.NO_HEALING) {
+                foe.getPersistentData().putLong(NO_HEAL, now + 25);
+                if (s.shape == OrderRules.STOLEN_HEALING) foe.getPersistentData().putUUID(HEAL_THIEF, p.getUUID()); else foe.getPersistentData().remove(HEAL_THIEF);
+                continue;
+            }
+            if (!choke || s.shape == OrderRules.AIRLESS && foe.getType().is(EntityTypeTags.CAN_BREATHE_UNDER_WATER)) continue;
+            hit(p, foe, s, SkillDamage.Kind.MAGIC);
+            if (s.shape == OrderRules.POISON) com.newuniverse.nusmp.book.EnergyBridge.effect(foe, "magicule_poison", 60, 0);
+            foe.addEffect(new MobEffectInstance(s.shape == OrderRules.POISON ? MobEffects.POISON : MobEffects.WITHER, 50, s.shape == OrderRules.POISON ? 1 : 0, false, false, true), p);
+            foe.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 120, 0, false, false, true), p);
         }
-        if (p.position().distanceToSqr(s.at) > s.radius * s.radius) return;
-        p.clearFire();
-        if (choke) p.hurt(p.damageSources().drown(), (float) OrderRules.VACUUM_RAW);
+        if (p.position().distanceToSqr(s.at) <= s.radius * s.radius) p.clearFire();
     }
 
     private static void gravity(ServerPlayer p, Standing s) {
         Set<LivingEntity> now = new HashSet<>(SkillTargets.foes(p, s.at, s.radius));
         for (LivingEntity old : s.touched) if (!now.contains(old)) light(old);
+        boolean jump = OrderConfig.gravityJump();
         for (LivingEntity foe : now) {
+            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 1, false, false, true), p);
+            if (jump && !aloft(foe)) { NewOrderRuntime.buff(foe, Attributes.GRAVITY, HEAVY, 0); continue; }       // on its feet or in a jump: only slow
             NewOrderRuntime.buff(foe, Attributes.GRAVITY, HEAVY, 1.0);
-            NewOrderRuntime.buff(foe, Attributes.JUMP_STRENGTH, GROUNDED, -1.0);
-            foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 25, 0, false, false, true), p);
+            if (!jump) NewOrderRuntime.buff(foe, Attributes.JUMP_STRENGTH, GROUNDED, -1.0);
+            com.newuniverse.nusmp.book.EnergyBridge.effect(foe, "burden", 25, 0);                       // Tensura: heavier still, and falls hurt more
             if (foe.onGround()) continue;
             foe.setDeltaMovement(foe.getDeltaMovement().x * 0.5, Math.min(foe.getDeltaMovement().y, -0.8), foe.getDeltaMovement().z * 0.5);
             foe.hurtMarked = true;
         }
         s.touched = now;
+    }
+
+    /** It flies, or is higher over the floor than a jump goes. */
+    private static boolean aloft(LivingEntity e) {
+        if (e.onGround() || e.isInWater() || e.isPassenger()) return false;
+        return flies(e) || e.level().noCollision(e, e.getBoundingBox().expandTowards(0, -OrderRules.JUMP_ROOM, 0));
+    }
+
+    private static boolean flies(LivingEntity e) {
+        return e.isFallFlying() || e instanceof Player p && p.getAbilities().flying || e.isNoGravity() || e instanceof net.minecraft.world.entity.FlyingMob || e instanceof net.minecraft.world.entity.animal.FlyingAnimal;
+    }
+
+    /** Every tick, no search: wings close and flight ends the moment it starts. A boss is only pulled once a second. */
+    private static void ground(LivingEntity e) {
+        if (!e.isAlive() || e.onGround() || !flies(e)) return;
+        if (e instanceof ServerPlayer f) {
+            if (f.isFallFlying()) f.stopFallFlying();
+            if (f.getAbilities().flying) { f.getAbilities().flying = false; f.onUpdateAbilities(); }
+        } else if (!BalanceLaw.isBoss(e)) {
+            Vec3 v = e.getDeltaMovement();
+            e.setDeltaMovement(v.x, Math.min(v.y, -0.4), v.z);
+        }
+    }
+
+    /** Level 1, and renewed only when it runs out: a renewal every second would make Regeneration heal faster than it should. */
+    private static void bless(ServerPlayer p, LivingEntity ally, net.minecraft.core.Holder<net.minecraft.world.effect.MobEffect> effect) {
+        MobEffectInstance has = ally.getEffect(effect);
+        if (has == null || !has.isInfiniteDuration() && has.getDuration() <= OrderRules.BLESS_RENEW_TICKS) ally.addEffect(new MobEffectInstance(effect, OrderRules.BLESS_TICKS, 0, true, false, true), p);
     }
 
     private static void light(LivingEntity e) { NewOrderRuntime.buff(e, Attributes.GRAVITY, HEAVY, 0); NewOrderRuntime.buff(e, Attributes.JUMP_STRENGTH, GROUNDED, 0); }
@@ -308,8 +410,11 @@ public final class NewOrderEffects {
     static void stop(ServerPlayer p, Standing s) {
         for (LivingEntity e : s.touched) light(e);
         s.touched = Set.of();
-        if (s.rule == Rule.FOOTING) NewOrderRuntime.buff(p, Attributes.GRAVITY, FOOTING, 0);
-        if (s.rule == Rule.HEAL_CUT) s.target.getPersistentData().remove(HEAL_CUT);
+        if (s.rule == Rule.FOOTING) {
+            NewOrderRuntime.buff(p, NeoForgeMod.CREATIVE_FLIGHT, FOOTING, 0);
+            if (p.getAbilities().flying && !p.getAbilities().mayfly && !p.isSpectator() && p.getAttributeValue(NeoForgeMod.CREATIVE_FLIGHT) <= 0) { p.getAbilities().flying = false; p.onUpdateAbilities(); }
+        }
+        if (s.rule == Rule.HEAL_CUT) { s.target.getPersistentData().remove(HEAL_CUT); NewOrderRuntime.buff(s.target, Attributes.MAX_HEALTH, CUT, 0); }
         if (s.rule == Rule.CATCH && !s.shots.isEmpty() && s.shots.get(0).isAlive()) {          // sent back once, from now on it is yours
             Projectile q = s.shots.get(0);
             Entity from = q.getOwner();
@@ -348,6 +453,8 @@ public final class NewOrderEffects {
     // ------------------------------------------------------------------ the World of Order
     private static List<LivingEntity> worldFoes(ServerPlayer p, Standing s) { return SkillTargets.foes(p, s.at, s.radius).stream().filter(e -> !(e instanceof Player) || OrderConfig.worldInPvp()).toList(); }
 
+    private static boolean stealing;
+
     /** The owner of a World that bans this for this creature right now, or null. Costs nothing while no World stands. */
     private static ServerPlayer lawmaker(LivingEntity who, int ban) {
         if (NewOrderRuntime.WORLDS.isEmpty()) return null;
@@ -361,14 +468,18 @@ public final class NewOrderEffects {
         return null;
     }
 
-    /** The price of breaking the ban, at most once every three seconds: the blow, and one short slow (a boss takes only the blow). */
+    /** The price of breaking the ban, at most once every three seconds: the blow, one short slow, and what fits the ban: a caster is silenced, a striker weakened (a boss takes only the blow). */
     private static void punish(ServerPlayer p, LivingEntity who) {
         Standing s = NewOrderRuntime.get(p, Rule.WORLD);
         long now = who.level().getGameTime(), ready = who.getPersistentData().getLong(PUNISHED);
         if (s == null || now < ready && ready - now <= OrderRules.PUNISH_GAP_TICKS) return;
         who.getPersistentData().putLong(PUNISHED, now + OrderRules.PUNISH_GAP_TICKS);
         hit(p, who, s, SkillDamage.Kind.MAGIC);
-        if (!BalanceLaw.isBoss(who)) who.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BalanceLaw.controlTicks(who, 30), 2, false, false, true), p);
+        if (!BalanceLaw.isBoss(who)) {
+            who.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BalanceLaw.controlTicks(who, 30), 2, false, false, true), p);
+            if (s.shape == OrderRules.CASTING) com.newuniverse.nusmp.book.EnergyBridge.effect(who, "silence", OrderRules.PUNISH_GAP_TICKS, 1);
+            if (s.shape == OrderRules.STRIKING) who.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, OrderRules.PUNISH_GAP_TICKS, 1, false, false, true), p);
+        }
         NewOrderRuntime.fx(p, who, who.position(), who.position(), Rule.WORLD, OrderRules.FX_HIT, 20, 1.2, p.getRandom().nextLong());
     }
 
@@ -393,21 +504,55 @@ public final class NewOrderEffects {
     }
 
     // ------------------------------------------------------------------ theft
-    /** Tensura asks this before a skill is taken: the victim, the thief, true for a theft (false = only a copy), the skill. */
+    /** Rebel, always on. Tensura asks this before a skill is taken or copied (predation, usurping, analysing): the victim, the thief, true for a theft, the skill. New Order stays with its owner. */
     public static EventResult onPlunder(Entity victim, Entity thief, boolean steal, Changeable<ManasSkill> skill) {
-        if (!steal || !(victim instanceof ServerPlayer p) || !(skill.get() instanceof NewOrderSkill)) return EventResult.pass();
-        Standing s = NewOrderRuntime.get(p, Rule.REBEL);
-        if (s == null || !OrderConfig.enabled(p.level()) || !OrderConfig.rebel()) return EventResult.pass();
-        s.skill.getOrCreateTag().putLong(NewOrderRuntime.QUIET, p.level().getGameTime() + OrderRules.REBEL_QUIET_TICKS);
-        s.skill.markDirty();
-        SkillUtil.actionbar(p, SkillMsg.t("neworder.rebelled", "New Order turns on the thief.").withStyle(ChatFormatting.GOLD));
-        SpellRuntime.later(p.serverLevel(), 1, () -> {
-            NewOrderRuntime.done(p, s);
-            if (!(thief instanceof LivingEntity t) || !t.isAlive() || t.level() != p.level()) return;
-            hit(p, t, s, SkillDamage.Kind.MAGIC);
-            NewOrderRuntime.fx(p, t, t.position(), t.position(), Rule.REBEL, OrderRules.FX_HIT, 24, 1.2, p.getRandom().nextLong());
-        });
+        if (!(victim instanceof ServerPlayer p) || !(skill.get() instanceof NewOrderSkill) || !OrderConfig.enabled(p.level()) || !OrderConfig.rebel()) return EventResult.pass();
+        SpellRuntime.later(p.serverLevel(), 1, () -> { if (thief instanceof LivingEntity t && t != p) rebel(p, t); });      // one tick later: the thief's skill list is being walked right now
         return EventResult.interruptFalse();
+    }
+
+    /** The skill turns on the thief: one blow, and Tensura's Anti-Skill: a player has no skills until they give New Order back, anything else for a minute (a boss ten seconds). */
+    public static void rebel(ServerPlayer p, LivingEntity t) {
+        ManasSkillInstance i = NewOrderRuntime.order(p);
+        if (i == null || !t.isAlive() || t.level() != p.level()) return;
+        Standing s = new Standing(Rule.REBEL, 0, p.level().getGameTime(), 0, 0);
+        s.skill = i;
+        s.themis = i.getSkill() instanceof NewOrderSkill n && n.isThemis();
+        s.mastery = NUSkill.masteryFrac(i);
+        hit(p, t, s, SkillDamage.Kind.MAGIC);
+        NewOrderRuntime.fx(p, t, t.position(), t.position(), Rule.REBEL, OrderRules.FX_HIT, 24, 1.2, p.getRandom().nextLong());
+        p.sendSystemMessage(SkillMsg.t("neworder.rebelled", "%s reached for %s. It turns on them.", t.getDisplayName(), i.getSkill().getName()).withStyle(ChatFormatting.GOLD));
+        if (!(t instanceof ServerPlayer foe)) { com.newuniverse.nusmp.book.EnergyBridge.effect(t, "anti_skill", BalanceLaw.isBoss(t) ? 200 : 1200, 0); return; }
+        var kept = foe.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);        // survives death and logging out
+        kept.putUUID(THIEF, p.getUUID());
+        foe.getPersistentData().put(Player.PERSISTED_NBT_TAG, kept);
+        hold(foe, true);
+    }
+
+    private static boolean thief(ServerPlayer p) { return p.getPersistentData().contains(Player.PERSISTED_NBT_TAG) && p.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG).hasUUID(THIEF); }
+
+    private static void hold(ServerPlayer foe, boolean ask) {
+        com.newuniverse.nusmp.book.EnergyBridge.effect(foe, "anti_skill", 100, 0);
+        if (ask) foe.sendSystemMessage(SkillMsg.t("neworder.give_back", "New Order is not yours. Every skill you have is gone until you give it back.").withStyle(ChatFormatting.RED).append(" ")
+                .append(SkillMsg.t("neworder.give_back_button", "[Give back New Order]").withStyle(st -> st.withColor(ChatFormatting.GOLD).withUnderlined(true).withClickEvent(new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.RUN_COMMAND, "/neworder giveback")))));
+    }
+
+    /** Every two seconds: a thief stays without skills; the button comes again every thirty. One tag lookup for everybody else. */
+    public static void onThief(net.neoforged.neoforge.event.tick.PlayerTickEvent.Post e) {
+        if (!(e.getEntity() instanceof ServerPlayer p) || p.tickCount % 40 != 0 || !thief(p)) return;
+        if (OrderConfig.enabled(p.level()) && OrderConfig.rebel()) hold(p, p.tickCount % 600 == 0); else giveBack(p);
+    }
+
+    /** The thief lets go (the chat button, {@code /neworder giveback}): their skills return. False = they hold nothing. */
+    public static boolean giveBack(ServerPlayer foe) {
+        if (!thief(foe)) return false;
+        var kept = foe.getPersistentData().getCompound(Player.PERSISTED_NBT_TAG);
+        ServerPlayer owner = foe.server.getPlayerList().getPlayer(kept.getUUID(THIEF));
+        kept.remove(THIEF);
+        net.minecraft.core.registries.BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.fromNamespaceAndPath("tensura", "anti_skill")).ifPresent(foe::removeEffect);
+        foe.sendSystemMessage(SkillMsg.t("neworder.gave_back", "You let go. Your skills are yours again.").withStyle(ChatFormatting.GREEN));
+        if (owner != null) owner.sendSystemMessage(SkillMsg.t("neworder.returned", "%s let go of your New Order.", foe.getDisplayName()).withStyle(ChatFormatting.GREEN));
+        return true;
     }
 
     // ------------------------------------------------------------------ the game's events
@@ -457,7 +602,14 @@ public final class NewOrderEffects {
     }
 
     public static void onHeal(LivingHealEvent e) {
-        if (!NewOrderRuntime.idle() && !e.getEntity().level().isClientSide && marked(e.getEntity(), HEAL_CUT, 400)) e.setAmount((float) (e.getAmount() * OrderRules.HEAL_LEFT));
+        LivingEntity who = e.getEntity();
+        if (NewOrderRuntime.idle() || who.level().isClientSide) return;
+        if (marked(who, HEAL_CUT, OrderRules.ticks(Rule.HEAL_CUT, true, 1.0, false))) e.setAmount((float) (e.getAmount() * OrderRules.HEAL_LEFT));
+        if (stealing || !marked(who, NO_HEAL, 25)) return;
+        e.setCanceled(true);
+        if (!who.getPersistentData().hasUUID(HEAL_THIEF) || !(who.level().getPlayerByUUID(who.getPersistentData().getUUID(HEAL_THIEF)) instanceof ServerPlayer p) || !p.isAlive()) return;
+        stealing = true;                                                                // stolen healing is never stolen back: two such domes would never end
+        try { p.heal((float) (e.getAmount() * OrderRules.STOLEN_SHARE)); } finally { stealing = false; }
     }
 
     /** Refuse: the next harmful effect is turned away, once every twenty seconds. */

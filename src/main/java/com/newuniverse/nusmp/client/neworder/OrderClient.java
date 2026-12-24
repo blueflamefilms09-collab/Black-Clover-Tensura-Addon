@@ -45,8 +45,11 @@ public final class OrderClient {
 
     public static void init(IEventBus modBus) {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(WHEEL));
+        modBus.addListener(SteelLayer::addLayers);
         modBus.addListener((RegisterGuiLayersEvent e) -> e.registerAboveAll(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "order_seals"), (g, d) -> SafeCast.client("neworder.hud", () -> hud(g, d.getGameTimeDeltaPartialTick(true)))));
         OrderNet.clientSeals = s -> { seals = s.seals(); since = now(); };
+        OrderNet.clientFull = f -> { Minecraft mc = Minecraft.getInstance(); if (mc.screen == null && mc.player != null) mc.setScreen(new OrderDropScreen(OrderRules.rule(f.rule()))); };
+        OrderFooting.init();
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> seals = empty());
         NeoForge.EVENT_BUS.addListener((ClientTickEvent.Post e) -> {
             Minecraft mc = Minecraft.getInstance();
@@ -107,11 +110,15 @@ public final class OrderClient {
         }
     }
 
+    /** A Body says which one it is. */
+    static Component standing(int i, Rule r) { return OrderRules.shapes(r).length == 0 ? OrderWheelScreen.name(r) : com.newuniverse.nusmp.skill.NewOrderSkill.shapeName(r, Math.floorMod(seals[i].shape(), OrderRules.shapes(r).length)); }
+
     /** What stands in seal i, with its seconds; null when there is nothing to say. */
     static Component label(int i) {
         OrderNet.Seal s = seals[i];
         if (s.rule() < 0) return rest(i) > 0 ? Component.translatableWithFallback("anime_multiverse.neworder.rests", "rests %s s", (rest(i) + 19) / 20) : null;
-        Component name = OrderWheelScreen.name(OrderRules.rule(s.rule()));
+        Rule r = OrderRules.rule(s.rule());
+        Component name = standing(i, r);
         return s.total() <= 0 ? name : name.copy().append(" " + (left(i) + 19) / 20 + " s");
     }
 

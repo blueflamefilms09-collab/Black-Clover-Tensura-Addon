@@ -58,3 +58,19 @@ Loved the wheel. Asked:
 Screenshot: Training Dummy, line "From now on: you shall not move.", the seal bar at the lower left shows **Body** and **Bind 6 s**. So **the rule DID set** (the holding works; Body and Bind were standing). The look of Bind: a flat gold ring lying on the ground round the target's feet with thin posts and four gold balls, and a gold halo above the head.
 Owner: "anything that looks like this needs fine tuning".
 Reading and proposal (needs owner yes, preview first, rule 26): the flat ring on the ground reads as a painted disc (the owner's look rules say nothing painted on the ground). Replace with **3D written chains/bands wrapping the body** at three heights (ankles, waist, neck) that tighten and glow while the target is held, small gold links, the halo kept smaller; no flat disc. The same pass applies to any rule whose look is a flat ring on the ground (check Hazard, Slick, Footing, Vacuum, Gravity and others) so they stand up in 3D.
+
+## Built in 7.24.0 (first slice)
+The chains of Bind, four airs for Vacuum, longer times, the wet Slick, the glass World of Order, runes that stay on the body, walking on air and flight, Heal Cut as an open wound, Rebel as a passive, the drop question, the info card, chat lines, the Giant's fist as your own blow.
+
+## Still wanted, not built (owner, 2026-12-24, later messages)
+16. **Names:** some orders fail when you do not know the target's current name (the Tensura name too); the holder cannot see Tensura names in chat or above heads; an option asks a player for their name and gives the current one.
+17. **Body:** a ladder up to All Might strength with mastery; body rules as switches after the evolution; higher nullifications; two complete forms, **Full Hero** and **Full Villain**.
+18. **Giant:** a true see-through copy of the player (own skin, armor, weapon, visible effects), different attacks, catches beams and gives them back.
+19. **Weapon:** spectral 3D copies that fight on their own for about a minute, can be made smaller.
+20. **A third, God-grade stage** after Themis: the owner remembers three stages, the design only had two. Needs a name, its rules and what it takes to reach it.
+21. Shapes for every other rule, the wheel pass (icons circling, 3D pillars), the stars-and-stripes menu with every combination (mock-up first), rules spoken through voice chat, at most two holders on a server.
+
+## My Hero Academia skills for later
+**Remind the owner of this list once all current Ultimate skills are fine-tuned and fixed (owner asked for this).**
+- **One For All** (Unique, one part per quirk, opened by mastery): full endgame Deku with Gear Shift / Top Gear, Danger Sense, Black Whip, Smoke Screen, Float, Fa Jin.
+- Half-Cold Half-Hot, Overhaul, Decay, Erasure.

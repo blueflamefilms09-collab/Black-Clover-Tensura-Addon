@@ -20,26 +20,30 @@ New Order has two great seals. Themis has two great seals and one small one (two
 
 ## The rules
 
-| Rule | Opens | What it does |
-|---|---|---|
-| Body | 0% | Strong (melee +20 to 40%, Themis 50%), Tough (15 to 30% less damage), Swift (+15 to 30% speed, no fall damage) or Mend (6 to 10% health every 20 s) |
-| Vacuum | 0% | a ball without air: 2 s of grace, then damage every second, fires go out. It hurts you too |
-| Bind | 0% | the touched foe is held once if it moves |
-| Hazard | 0% | fire, freezing or drowning cannot hurt you |
-| Footing | 0% | stand on air and water, 6 s at a time |
-| Slick | 0% | a patch of ground slows foes |
-| Giant | 25% | an air giant copies your swing after a 1 s warning |
-| Shove | 25% | throws up to 6 foes back |
-| Heal Cut | 25% | the touched creature heals 40% less |
-| Weapon | 50% | a second hit, at most twice a second |
-| Volley | 50% | up to 8 of your shots turn to your target |
-| Wall | 50% | hard air in front of you, 20% of your health |
-| Catch | 75% | stops one shot and sends it back |
-| Rebel | 75% | the next theft of this skill fails and hurts the thief; New Order is then quiet for 5 minutes |
-| World of Order (Themis) | 0% | one ban for everybody in 24 blocks, shown 2 s before it starts: No Warping, No Casting (25%), No Striking (50%) |
-| Gravity (Themis) | 50% | foes are heavy and flyers fall |
-| Sanctuary (Themis) | 0% | up to 8 allies take 10% less damage |
-| Refuse (Themis) | 0% | turns away one bad effect every 20 s |
+Times are "new skill to full mastery / Themis". A rule without a time stands until you drop it.
+
+| Rule | Opens | Stands | What it does |
+|---|---|---|---|
+| Body | 0% | until dropped | **Strong** (melee +5 to +76 and +20 to 40%, Themis 50%), **Tough** (+15 to +56 armor, up to +40 toughness, 15 to 30% less damage), **Swift** (+15 to 30% speed, no fall damage) or **Mend** (6 to 10% health every 20 s) |
+| Vacuum | 0% | 15 to 45 s / 60 s | a dome of 8 to 16 blocks (Themis 24), never against you or your friends. Four airs: **Airless** (damage, Wither, Nausea), **Poison** (Poison and Tensura magicule poison), **No Healing** (nobody in it heals), **Stolen Healing** (nobody in it heals, half goes to you) |
+| Bind | 0% | 5 s | chains to the ground: no walking, jumping, flying or casting. A player is held at most 3 s, a boss 1 s, less when chained again soon (`BalanceLaw`) |
+| Hazard | 0% | until dropped | fire, freezing or drowning cannot hurt you |
+| Footing | 0% | until dropped | walk off an edge and the air carries you, jump again in the air to climb, sneak to come down. Real flight at full mastery and in Themis |
+| Slick | 0% | 15 to 30 s / 40 s | wet ground: foes are slow, slide and fall over |
+| Giant | 25% | until dropped | swing at a spot up to 12 blocks away: 1 s later the fist strikes there with your own full blow (weapon, enchantments and the effects you have switched on), at most 8 foes |
+| Shove | 25% | at once | throws up to 6 foes back |
+| Heal Cut | 25% | 15 to 30 s / 40 s | cuts 15 to 30% of the target's full health away (a boss 5%) and it heals 40% less |
+| Weapon | 50% | until dropped | a second hit, at most twice a second |
+| Volley | 50% | 15 to 30 s / 40 s | up to 8 of the shots you fire chase the foe you look at |
+| Wall | 50% | 12 to 30 s / 40 s | hard air in front of you, 20% of your health |
+| Catch | 75% | waits 10 s | stops the next enemy shot and sends it back |
+| Rebel | 0% | always | needs no seal. Nobody can steal or copy this skill: the thief is hurt and loses every skill (Tensura `anti_skill`) until they press the chat button or type `/neworder giveback`. Mobs lose their skills for 60 s, bosses for 10 s |
+| World of Order (Themis) | 0% | 45 to 120 s | a glass dome of 24 to 48 blocks with one ban for foes, shown 2 s before it starts: No Warping, No Casting (25%), No Striking (50%) |
+| Gravity (Themis) | 50% | 10 to 20 s | foes are slow and cannot fly; they can still jump |
+| Sanctuary (Themis) | 0% | until dropped | you and your allies (8 at most) get Regeneration I, Resistance I and take 10% less damage |
+| Refuse (Themis) | 0% | until dropped | turns away one bad effect every 20 s |
+
+A third rule asks which standing rule to drop. The great rules of Themis are announced to every player on the server, other rules to players within 24 blocks (`chatLine`).
 
 All damage goes through `BalanceLaw`. A Themis hit is worked out by both laws and the larger one counts, so evolving never makes a hit weaker. This skill never cuts more than 40% of a hit.
 
@@ -52,13 +56,14 @@ All damage goes through `BalanceLaw`. A Themis hit is worked out by both laws an
 ## Admin
 
 - `/skilltest grant <player> new_order` or `themis`
-- `/neworder info <player>`, `/neworder clear <player>` (level 2)
-- Settings: `newOrder`, `power`, `bodyPower`, `themis`, `evolveMinEp`, `worldRadius`, `worldInPvp`, `rebel`, `bossDropPercent`, `maxFields`
+- `/neworder info <player>`, `/neworder clear <player>`, `/neworder rebel <owner> <thief>` (plays the punishment for theft; level 2), `/neworder giveback` (every player)
+- Settings: `newOrder`, `power`, `bodyPower`, `themis`, `evolveMinEp`, `worldRadius`, `worldInPvp`, `rebel`, `bossDropPercent`, `maxFields`, and since 7.24.0 `bodyGear` (flat melee and armor of Strong and Tough), `bindChains`, `chatLine`, `wornRunes`: off = as before Since 7.25.0 `gravityJump` (false = foes cannot jump in Gravity) and `sanctuaryBuffs` (false = only less damage).
 
 ## Worst-case cost
 
 - A player with no rule: one map lookup a tick.
-- A standing field: one search a second for at most 24 creatures. The Wall: a small search every second tick for 6 s. At most 40 fields on the whole server (`maxFields`).
+- A standing field: one search a second for at most 24 creatures. The Wall: a small search every second tick while it stands (at most 40 s). At most 40 fields on the whole server (`maxFields`).
+- Giant: one search a swing, at most 8 full blows. Footing: one step effect every 3 ticks at most. Worn runes and domes are sent again every 5 s.
 - Packets: one per effect to players near it, one small one to the owner when a seal changes. A wheel pick is accepted at most once in 4 ticks.
 - Drawing: at most 400 quads for one effect, at most 12 full effects a frame.
 
