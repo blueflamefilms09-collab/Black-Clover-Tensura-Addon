@@ -163,6 +163,7 @@ public final class BlackCatAwakening {
         long ran = seconds(p, c) * 20L - left;
         if (c.awakeningHpEverySeconds > 0 && !p.isCreative() && ran > 0 && ran % (c.awakeningHpEverySeconds * 20L) == 0)
             p.setHealth((float) Math.max(Math.min(2, p.getHealth()), p.getHealth() - c.awakeningHpCost));
+        if (BlackCatArts.prowling(p)) return;
         arcs(p);
         BlackCatArts.domain(p);
     }

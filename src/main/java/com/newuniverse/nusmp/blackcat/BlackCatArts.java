@@ -123,7 +123,7 @@ public final class BlackCatArts {
         }
         if (s.charges == 0) return;
         if (now >= s.chargeUntil) s.charges = 0;
-        else if (p.tickCount % 20 == 0) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_STORM_CHARGE, p, p.position(), VIOLET, 24, s.charges);
+        else if (p.tickCount % 20 == 0 && !prowling(p)) VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.CAT_STORM_CHARGE, p, p.position(), VIOLET, 24, s.charges);
     }
 
     /** Cat Reflex: true when the hit misses. Only blows of somebody, never the void or a command. */
@@ -197,6 +197,12 @@ public final class BlackCatArts {
         VfxSpawn.send(p.serverLevel(), VfxShape.CAT_SHADOW_PROWL, p.position(), p.position().add(Vec3.directionFromRotation(0, p.getYRot())), VIOLET, 24, 1.0F);
         sound(p, SoundEvents.ILLUSIONER_MIRROR_MOVE, 0.7F, 0.6F);
         BlackCatArtSkill.rest(i, c.prowlWaitSeconds);
+    }
+
+    /** True during Shadow Prowl: no effect or automatic strike may give the player away. */
+    static boolean prowling(ServerPlayer p) {
+        State s = STATES.get(p.getUUID());
+        return s != null && s.prowlUntil > p.level().getGameTime();
     }
 
     private static void reveal(ServerPlayer p, State s, long now) {

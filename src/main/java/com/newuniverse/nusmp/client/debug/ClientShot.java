@@ -345,7 +345,8 @@ public final class ClientShot {
                 mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);
                 stage = 401; wait = 80;
             }
-            case 401 -> { shot(mc, "blackcat_01_black_cat_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 402; wait = 10; }
+            case 401 -> { onServer(mc, p, sp -> sp.getInventory().clearContent()); serverResync(mc, p); stage = 442; wait = 20; }      // the kit of the first stage: without the resync the client keeps showing it
+            case 442 -> { shot(mc, "blackcat_01_black_cat_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 402; wait = 10; }
             case 402 -> { shot(mc, "blackcat_02_black_cat_back"); say("blackcat: look " + com.newuniverse.nusmp.blackcat.BlackCatLook.SHOW.get()); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "blackcat race @s 6")); stage = 403; wait = 120; }
             case 403 -> { shot(mc, "blackcat_03_sovereign_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 404; wait = 10; }
             case 404 -> { shot(mc, "blackcat_04_sovereign_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); thunder(mc, p, 0); stage = 405; wait = 8; }
@@ -395,19 +396,19 @@ public final class ClientShot {
             case 431 -> { shot(mc, "blackcat_23_roar_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 432; wait = 40; }
             case 432 -> { catShot(mc, p, "roar"); stage = 433; wait = 14; }
             case 433 -> { shot(mc, "blackcat_24_roar_front"); stage = 434; wait = 40; }
-            case 434 -> { catShot(mc, p, "prowl"); stage = 435; wait = 8; }
-            case 435 -> { shot(mc, "blackcat_25_prowl_closes"); stage = 436; wait = 9; }
-            case 436 -> { shot(mc, "blackcat_26_prowl_gone"); catShot(mc, p, "foe"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); thunder(mc, p, 0); stage = 437; wait = 100; }
-            case 437 -> { shot(mc, "blackcat_27_domain_a"); stage = 438; wait = 6; }
-            case 438 -> { shot(mc, "blackcat_28_domain_b"); stage = 439; wait = 6; }
+            case 434 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 435; wait = 20; }
+            case 435 -> { shot(mc, "blackcat_27_domain_a"); stage = 436; wait = 6; }
+            case 436 -> { shot(mc, "blackcat_28_domain_b"); stage = 437; wait = 6; }
+            case 437 -> { shot(mc, "blackcat_29_domain_c"); catShot(mc, p, "prowl"); stage = 438; wait = 8; }
+            case 438 -> { shot(mc, "blackcat_25_prowl_closes"); stage = 439; wait = 50; }
             case 439 -> {
-                shot(mc, "blackcat_29_domain_c");
+                shot(mc, "blackcat_26_prowl_gone");
                 onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "kill @e[tag=shot]"));
                 mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear();
                 skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.INTRINSIC, "sovereigns_domain");
-                stage = 440; wait = 10;
+                stage = 440; wait = 60;                                                      // Tensura fades its page in over a number of frames
             }
-            case 440 -> { shot(mc, "blackcat_30_menu_intrinsic"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA, "shadow_prowl"); stage = 441; wait = 10; }
+            case 440 -> { shot(mc, "blackcat_30_menu_intrinsic"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA, "shadow_prowl"); stage = 441; wait = 60; }
             case 441 -> { shot(mc, "blackcat_31_menu_extra"); mc.setScreen(null); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
@@ -883,7 +884,8 @@ public final class ClientShot {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
-                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")) mc.setScreen(null);
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")
+                && !(mc.screen instanceof io.github.manasmods.tensura.client.screen.AbilitySelectionScreen)) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
@@ -956,7 +958,8 @@ public final class ClientShot {
     private static void skillPage(Minecraft mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType type, String id) {
         var s = new io.github.manasmods.tensura.client.screen.AbilitySelectionScreen(io.github.manasmods.tensura.client.screen.AbilityCategoriesScreen.AbilityType.SKILL, type, null);
         mc.setScreen(s);
-        s.abilities.stream().filter(a -> a.getSkillId().getPath().equals(id)).findFirst().ifPresentOrElse(a -> s.selectedAbility = a, () -> say("blackcat: " + id + " is NOT on the page"));
+        io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(mc.player).getLearnedSkills().stream().filter(a -> a.getSkillId().getPath().equals(id)).findFirst()   // the page fills its own list only when it draws
+                .ifPresentOrElse(a -> s.selectedAbility = a, () -> say("blackcat: the client does not know " + id));
     }
 
     /** The numbers the owner had on screen, in the new small or the old large Shinso display. */

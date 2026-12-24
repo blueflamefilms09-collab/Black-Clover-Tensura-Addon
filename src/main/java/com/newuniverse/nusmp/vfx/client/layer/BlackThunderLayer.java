@@ -340,10 +340,10 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         for (int i = 0; i < 3; i++) {
             float t = seg(age, 7 + i * 4, 18 + i * 4);
             if (t <= 0 || t >= 1) continue;
-            float r = (0.8f + 7.2f * (1 - (1 - t) * (1 - t))) * p, thick = 0.13f * (1 - t * t);
-            for (int j = 0; j < 9; j++) {                                    // a ring in pieces that tilt as they run
-                float a0 = Mth.TWO_PI * (j + 0.3f * i) / 9f, a1 = a0 + Mth.TWO_PI / 13f, y = 0.25f + 0.3f * i + 0.35f * Mth.sin(t * 3.1f);
-                piece(new Vector3f(feet).add(Mth.cos(a0) * r, y, Mth.sin(a0) * r), new Vector3f(feet).add(Mth.cos(a1) * r, y + 0.12f, Mth.sin(a1) * r), thick, i == 1 ? HOT : CORE);
+            float r = (0.8f + 7.2f * (1 - (1 - t) * (1 - t))) * p, thick = (0.12f + 0.3f * t) * (1 - t * t);
+            for (int j = 0; j < 5; j++) {                                    // the shout: sharp crescents running outward
+                float mid = Mth.TWO_PI * (j + 0.37f * i) / 5f, a0 = mid - 0.42f, a1 = mid + 0.42f, y = 0.25f + 0.3f * i + 0.35f * Mth.sin(t * 3.1f);
+                claw(new Vector3f(feet).add(Mth.cos(a0) * r, y, Mth.sin(a0) * r), new Vector3f(feet).add(Mth.cos(a1) * r, y, Mth.sin(a1) * r), new Vector3f(Mth.cos(mid), 0, Mth.sin(mid)), UP, thick, 1, i == 1 ? HOT : RIM);
             }
         }
         float crack = ease(seg(age, 7, 13)), heal = 1 - ease(seg(age, duration - 7, duration - 1));
