@@ -324,13 +324,13 @@ public final class ClientShot {
             case 301 -> { mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(false); stage = 302; wait = 25; }
             case 302 -> { shot(mc, "neworder_1_wheel"); com.newuniverse.nusmp.client.neworder.OrderClient.openForShot(true); stage = 303; wait = 25; }
             case 303 -> { shot(mc, "neworder_2_orders"); mc.setScreen(new net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen(new net.minecraft.world.level.GameRules(), r -> mc.setScreen(null))); stage = 304; wait = 25; }
-            case 304 -> { shot(mc, "neworder_3_gamerules"); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); speak(mc, p, "WEAPON"); stage = 305; wait = 60; }
+            case 304 -> { shot(mc, "neworder_3_gamerules"); mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); speak(mc, p, "WEAPON"); stage = 305; wait = 60; }
             case 305 -> { shot(mc, "neworder_4_swords"); speak(mc, p, "BODY"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 306; wait = 80; }
             case 306 -> { shot(mc, "neworder_5_body_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 307; wait = 20; }
             case 307 -> {
                 shot(mc, "neworder_6_body_third_person");
                 for (String drop : new String[]{"BODY", "WEAPON"}) net.neoforged.neoforge.network.PacketDistributor.sendToServer(new com.newuniverse.nusmp.skill.neworder.OrderNet.Pick(com.newuniverse.nusmp.skill.neworder.OrderRules.Rule.valueOf(drop).ordinal(), true));
-                stage = 308; wait = 20;
+                stage = 308; wait = 160;                                                  // a dropped seal rests before it can be spoken again
             }
             case 308 -> { speak(mc, p, "GIANT"); stage = 309; wait = 50; }
             case 309 -> { shot(mc, "neworder_7_giant"); stage = 99; wait = 10; }
@@ -788,7 +788,8 @@ public final class ClientShot {
     private static void keepClear(Minecraft mc) {
         if (mc.screen != null && !(mc.screen instanceof InventoryScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.shishou.system.SystemScreen)
                 && !(mc.screen instanceof com.newuniverse.nusmp.client.hub.MultiverseHubScreen)
-                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)) mc.setScreen(null);
+                && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.MindWebScreen) && !(mc.screen instanceof com.newuniverse.nusmp.client.avatarpath.AvatarCreatorScreen)
+                && !(mc.screen instanceof net.minecraft.client.gui.screens.worldselection.EditGameRulesScreen) && !mc.screen.getClass().getPackageName().endsWith(".client.neworder")) mc.setScreen(null);
     }
 
     private static void report(Player p, EquipmentSlot slot) {
