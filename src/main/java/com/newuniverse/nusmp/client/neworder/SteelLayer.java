@@ -1,6 +1,7 @@
 package com.newuniverse.nusmp.client.neworder;
 
 import com.mojang.blaze3d.vertex.PoseStack;
+import com.newuniverse.nusmp.client.NURenderTypes;
 import com.newuniverse.nusmp.vfx.client.layer.NewOrderLayer;
 import net.minecraft.client.model.PlayerModel;
 import net.minecraft.client.player.AbstractClientPlayer;
@@ -20,6 +21,9 @@ final class SteelLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
     private static final RenderType STEEL = RenderType.entityTranslucent(ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/neworder/steel.png"));
     private static final ResourceLocation GLINT = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/entity/neworder/steel_glint.png");
 
+    /** The steps of the running light, each made once. */
+    private static final RenderType[] RUN = new RenderType[128];
+
     private SteelLayer(RenderLayerParent<AbstractClientPlayer, PlayerModel<AbstractClientPlayer>> parent) { super(parent); }
 
     static void addLayers(EntityRenderersEvent.AddLayers e) { for (var skin : e.getSkins()) if (e.getSkin(skin) instanceof PlayerRenderer r) r.addLayer(new SteelLayer(r)); }
@@ -30,8 +34,9 @@ final class SteelLayer extends RenderLayer<AbstractClientPlayer, PlayerModel<Abs
         float show = NewOrderLayer.steel(p.getId(), p.level().getGameTime() + partial);
         if (show <= 0f) return;
         getParentModel().renderToBuffer(pose, buffers.getBuffer(STEEL), light, LivingEntityRenderer.getOverlayCoords(p, 0f), (int) (150 * show) << 24 | 0xFFFFFF);
-        float run = age * 0.012f % 1f;
+        int run = (int) (age * 0.012f * RUN.length) & RUN.length - 1;
+        if (RUN[run] == null) RUN[run] = NURenderTypes.spiritSwirl(GLINT, run / (float) RUN.length, run / (float) RUN.length);
         int glow = (int) (150 * show);                                       // this pass is additive: its strength is in the colour
-        getParentModel().renderToBuffer(pose, buffers.getBuffer(RenderType.energySwirl(GLINT, run, run)), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFF000000 | glow << 16 | glow << 8 | glow);
+        getParentModel().renderToBuffer(pose, buffers.getBuffer(RUN[run]), LightTexture.FULL_BRIGHT, OverlayTexture.NO_OVERLAY, 0xFF000000 | glow << 16 | glow << 8 | glow);
     }
 }
