@@ -11,7 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 class PartyWeaponsTest {
     @Test
     void everyListedMoveExists() throws Exception {
-        String src = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/PartyTable.java")) + Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/KrenaKit.java"));
+        String src = Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/PartyTable.java")) + Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/KrenaKit.java"))
+            + Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/DogoraKit.java"));
         for (String hero : new String[]{"krena", "dogora", "cecile", "keel", "sophie", "formar", "igunomas"})
             for (String move : PartyWeapons.listed(hero)) assertTrue(src.contains("new Move(\"" + move + "\""), hero + ": no move " + move);
     }
