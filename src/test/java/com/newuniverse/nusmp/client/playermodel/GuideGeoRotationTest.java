@@ -48,6 +48,7 @@ class GuideGeoRotationTest {
         assertTrue(reach("pmx_avatar_hat_bard", 1)[1] > 37, "the bard's plume rises over the cap: y " + reach("pmx_avatar_hat_bard", 1)[1]);
         assertTrue(reach("pmx_avatar_harpy", 2)[0] > -3.5, "the harpy's crest leans back: z " + reach("pmx_avatar_harpy", 2)[0]);
         assertTrue(reach("pmx_avatar_cut_high_ponytail", 1)[1] < 36, "the high ponytail falls from its tie: y " + reach("pmx_avatar_cut_high_ponytail", 1)[1]);
+        assertTrue(reach("../../gacha_armour/class_skyfletch", 2)[1] > 4.5, "the Skyfletch helmet's wings sweep back: z " + reach("../../gacha_armour/class_skyfletch", 2)[1]);      // GachaBodyParts turns the same way as GeoDraw
     }
 
     /** Smallest and largest coordinate of a model's turned cubes on one axis (0 x, 1 y, 2 z; the front is -z). */

@@ -1,4 +1,4 @@
-"""Class outfits, the last two of group 3: warlock and artificer. Own designs; each has its own outline. For the owner's yes, not in the mod yet."""
+"""Class outfits, the last two of group 3: warlock and artificer. Own designs; each has its own outline. In the mod: bake_styles.py."""
 import os, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 from make_classes3 import *
@@ -40,7 +40,7 @@ def artificer(s):
     legs(s, [FULL("n")] * 7 + [FULL("b")] * 5, [NL] * 3 + [R4("....", ".ll.", "....", "...."), R4("....", ".ll.", "....", "....")] + [NL] * 2 + [FULL("l"), R4("bbbb", "boob", "bbbb", "bbbb")] + [NL] * 3); a = Armour(s.mats, 128)
     # goggles pushed up on the brow
     a.box(H, [-4, 29.2, -4], [8, 1, 8], {f: ["l" * 8] for f in ("front", "back", "left", "right")}, .65, **J)
-    for x in (-3.6, .6): a.box(H, [x, 28.7, -5.8], [3, 3, 2], {"front": ["ooo", "ogo", "ooo"], "back": ["ooo"] * 3, "left": ["oo"] * 3, "right": ["oo"] * 3, "top": ["ooo"] * 2, "bottom": ["ooo"] * 2}, 0, **J); a.box(H, [x + .5, 29.2, -6], [2, 2, 1], "g", 0, **J)
+    for x in (-3.6, .6): a.box(H, [x, 28.7, -5.8], [3, 3, 2], {"front": ["aaa", "aga", "aaa"], "back": ["aaa"] * 3, "left": ["aa"] * 3, "right": ["aa"] * 3, "top": ["aaa"] * 2, "bottom": ["aaa"] * 2}, 0, **J); a.box(H, [x + .5, 29.2, -6], [2, 2, 1], "g", 0, **J)
     a.box(H, [-.6, 29.6, -5.2], [1, 1, 1], "o", 0, **J)
     # apron: the bib is painted, one half of the skirt on each leg
     for A, x in ((RL, -4.4), (LL, .1)): a.box(A, [x, 3.6, -3.2], [4 if x < 0 else 4, 9, 1], {"front": ["llll"] * 3 + (["llll", "laal", "laal", "laal"] if x < 0 else ["llll"] * 4) + ["llll", "bbbb"], "back": ["llll"] * 9, "left": ["l"] * 9, "right": ["l"] * 9}, 0, [-6, 0, 0], [x + 2, 12.2, -2.4], **J)
