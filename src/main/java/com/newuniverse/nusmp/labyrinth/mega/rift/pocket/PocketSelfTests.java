@@ -202,7 +202,9 @@ public final class PocketSelfTests {
             LootParams inside = new LootParams.Builder(mega).withParameter(LootContextParams.ORIGIN, at).withOptionalParameter(LootContextParams.THIS_ENTITY, p).create(LootContextParamSets.CHEST);
             LootParams outside = new LootParams.Builder(mega).withParameter(LootContextParams.ORIGIN, new Vec3(0, 70, 0)).withOptionalParameter(LootContextParams.THIS_ENTITY, p).create(LootContextParamSets.CHEST);
             if (table.getRandomItems(inside, 11L).stream().allMatch(ItemStack::isEmpty)) return fail(k + "the treasury table gave nothing inside the open tomb");
-            if (!table.getRandomItems(outside, 11L).stream().allMatch(ItemStack::isEmpty)) return fail(k + "the treasury table gave loot outside the tomb");
+            List<ItemStack> leak = new ArrayList<>();
+            table.getRandomItemsRaw(outside, leak::add);                        // the table itself: the coins of the dungeon chests are added to every table afterwards
+            if (!leak.stream().allMatch(ItemStack::isEmpty)) return fail(k + "the treasury table gave loot outside the tomb");
             // the collapse: rooms fall one by one, a delver in a falling room is carried out
             int treasury = rt.layout.treasuryId();
             PocketLayout.Room tr = rt.layout.treasury();

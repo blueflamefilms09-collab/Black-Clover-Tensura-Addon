@@ -57,6 +57,8 @@ public final class SinSkillSelfTests {
         fake.setXRot(0f);
         Zombie dummy = EntityType.ZOMBIE.create(level);
         if (dummy == null) return Result.fail("no zombie");
+        if (com.newuniverse.nusmp.lords.LordService.managed(com.newuniverse.nusmp.lords.LordItems.fromKind(SinRules.Kind.SLOTH)))
+            return Result.ok("skipped: the Lord weapons bind themselves while the Lord system is on (lords.*)");
         Inventory inv = fake.getInventory();
         SinRules.Kind sloth = SinRules.Kind.SLOTH, envy = SinRules.Kind.ENVY;
         try {

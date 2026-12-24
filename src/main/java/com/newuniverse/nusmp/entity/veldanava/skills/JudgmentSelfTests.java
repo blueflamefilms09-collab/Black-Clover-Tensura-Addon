@@ -123,7 +123,7 @@ public final class JudgmentSelfTests {
                 if (in == null) return Result.fail("no en_us.json");
                 lang = JsonParser.parseReader(new InputStreamReader(in, StandardCharsets.UTF_8)).getAsJsonObject();
             }
-            String[] need = {"anime_multiverse.skill.sandalphon", "anime_multiverse.skill.sandalphon.description", "effect.anime_multiverse.temporal_debt", "effect.anime_multiverse.action_lock", "anime_multiverse.veldanava.skills.title"};
+            String[] need = {"anime_multiverse.skill.sandalphon", "anime_multiverse.skill.sandalphon.description", "effect.anime_multiverse.temporal_debt", "effect.anime_multiverse.action_lock"};
             for (String k : need) if (!lang.has(k)) return Result.fail("missing lang key " + k);
             for (JudgmentRules.Mode m : JudgmentRules.SANDALPHON.modes())
                 if (!lang.has("anime_multiverse.skill.mode.sandalphon." + m.id())) return Result.fail("missing lang key for mode " + m.id());

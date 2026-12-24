@@ -41,6 +41,7 @@ public final class Pages15SelfTests {
     }
 
     private static GrimoireBook book(String path) {
+        if (path.equals(NUSkills.BOOK_FORBIDDEN.getId().getPath())) return NUSkills.BOOK_FORBIDDEN.get();      // nobody rolls it, so it is not in the list
         for (var h : NUSkills.BOOKS) if (h.getId().getPath().equals(path)) return h.get();
         return null;
     }

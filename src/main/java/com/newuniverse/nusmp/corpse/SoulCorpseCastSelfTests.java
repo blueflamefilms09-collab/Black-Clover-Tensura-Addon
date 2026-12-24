@@ -80,7 +80,7 @@ public final class SoulCorpseCastSelfTests {
             fresh.getOrCreateTag().putInt("Leaves", cover.tier);
             fresh.getOrCreateTag().putString("Cover", cover.name());
             fresh.getOrCreateTag().putString("Magic", MagicType.SOUL_CORPSE.name());
-            SkillAPI.getSkillsFrom(p).learnSkill(fresh, Component.literal("self-test"));
+            SkillAPI.getSkillsFrom(p).learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(fresh), Component.literal("self-test"));
             ManasSkillInstance inst = SkillAPI.getSkillsFrom(p).getSkill(holder.getId()).orElse(null);
             if (inst == null) return Result.fail("the stand-in could not learn the Soul Corpse grimoire");
             ItemStack stack = GrimoireItem.create(p, cover, MagicType.SOUL_CORPSE, null);

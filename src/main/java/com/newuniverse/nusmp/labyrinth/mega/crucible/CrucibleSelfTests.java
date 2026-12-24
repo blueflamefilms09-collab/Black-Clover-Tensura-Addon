@@ -343,7 +343,7 @@ public final class CrucibleSelfTests {
         MinecraftServer server = r.server;
         ServerLevel mega = r.level;
         Sector s = r.sector;
-        Set<String> live0 = UniqueLedger.liveIds(server);
+        Set<String> live0 = new HashSet<>(UniqueLedger.liveIds(server)), small = new HashSet<>();
         RandomSource rng = mega.getRandom();
 
         // ---- A. in the Mega-Dungeon nothing but a Crucible hands out a relic
@@ -359,10 +359,14 @@ public final class CrucibleSelfTests {
             LootTable table = server.reloadableRegistries().getLootTable(key);
             for (int i = 0; i < 4; i++) {
                 LootParams params = new LootParams.Builder(mega).withParameter(LootContextParams.ORIGIN, Vec3.atCenterOf(r.center)).create(LootContextParamSets.CHEST);
-                for (ItemStack st : table.getRandomItems(params, 7000L + i)) check(Relics.defOf(st) == null || Relics.defOf(st).grade().ordinal() <= RelicExclusivity.HIDDEN_CACHE_MAX.ordinal(), "the table anime_multiverse:" + path + " rolled the relic " + st.getHoverName().getString() + " in the Mega-Dungeon");
+                for (ItemStack st : table.getRandomItems(params, 7000L + i)) {
+                    if (Relics.defOf(st) != null) small.add(Relics.defOf(st).id());
+                    check(Relics.defOf(st) == null || Relics.defOf(st).grade().ordinal() <= RelicExclusivity.HIDDEN_CACHE_MAX.ordinal(), "the table anime_multiverse:" + path + " rolled the relic " + st.getHoverName().getString() + " in the Mega-Dungeon");
+                }
             }
         }
-        check(UniqueLedger.liveIds(server).equals(live0), "rolling the vault loot tables in the Mega-Dungeon changed the ledger");
+        live0.addAll(small);                                                          // the small relics a cache may hold are issued as they are rolled
+        check(live0.containsAll(UniqueLedger.liveIds(server)), "rolling the vault loot tables in the Mega-Dungeon changed the ledger");
 
         // ---- B. region A: the real vault; region B: another region of the same theme and seed, which must never offer what A offers
         check(CrucibleVault.visit(mega, r.data, r.fake, r.fakeAt, 0) == s, "the fake player was not seen in the vault");

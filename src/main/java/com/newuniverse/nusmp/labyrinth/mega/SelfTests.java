@@ -73,11 +73,25 @@ public final class SelfTests {
         for (int i = 0; i < 4000 && level.getChunkSource().pollTask(); i++) { }
     }
 
-    /** Loads the ground within 8 blocks of a stand-in (at most four chunks), so what a test puts beside it can be found. */
-    private static void ready(ServerLevel level, double x, double z) {
+    /**
+     * Loads the ground within 8 blocks of a place (at most four chunks) and waits until an entity put there can be found: the last step of loading runs on another thread, so a
+     * marker is put in each chunk and the waiting ends when the level shows it (two seconds at most, normally none).
+     */
+    public static void ready(ServerLevel level, double x, double z) {
         for (int cx = ((int) Math.floor(x) - 8) >> 4; cx <= ((int) Math.floor(x) + 8) >> 4; cx++)
-            for (int cz = ((int) Math.floor(z) - 8) >> 4; cz <= ((int) Math.floor(z) + 8) >> 4; cz++) level.getChunk(cx, cz);
-        settle(level);
+            for (int cz = ((int) Math.floor(z) - 8) >> 4; cz <= ((int) Math.floor(z) + 8) >> 4; cz++) {
+                level.getChunk(cx, cz);
+                net.minecraft.world.entity.Marker probe = new net.minecraft.world.entity.Marker(net.minecraft.world.entity.EntityType.MARKER, level);
+                probe.setPos((cx << 4) + 8.5, level.getMaxBuildHeight() - 8.5, (cz << 4) + 8.5);
+                level.addFreshEntity(probe);
+                long until = System.nanoTime() + 2_000_000_000L;
+                settle(level);
+                while (level.getEntity(probe.getUUID()) == null && System.nanoTime() < until) {
+                    java.util.concurrent.locks.LockSupport.parkNanos(200_000L);
+                    settle(level);
+                }
+                probe.discard();
+            }
     }
 
     /**
