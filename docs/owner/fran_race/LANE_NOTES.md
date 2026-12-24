@@ -63,7 +63,7 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Fixed:** Blackbolt Step moved zero blocks when looking down (the dash hit the floor); it now runs level on the ground, climbs one block, and uses no wait if it cannot move. The skill is now learned without a magicule price.
 - **REPLACED (looks only):** Black Thunder aura, awaken strike, step trail, jump arc and Thunder Fang are drawn by `vfx/client/layer/BlackThunderLayer` (5 new `VfxShape`s, appended). Old effects back with `awakeningCustomLook = false`. **Cost:** at most 2,000 vertices per effect; aura one packet a second per awakened player. Not seen in a game.
 
-## Owner round 2: six evolutions, new looks, small display (evolutions and numbers approved; looks waiting for the owner's yes)
+## Owner round 2: six evolutions, new looks, small display (evolutions and numbers approved; looks approved)
 
 - **NEW:** three races `shadow_cat_beastkin`, `storm_tiger_beastkin`, `thunder_sovereign_beastkin` between and after the old three (old ids unchanged, so saved players keep their race). A rank is 1 to 6; traits still go by step
   (1 = ranks 1-2, 2 = ranks 3-4, 3 = ranks 5-6). The last rank needs a True Demon Lord or True Hero; the Celestial Tiger no longer does. Awakening lasts 45 s for a Thunder Sovereign. **Names and numbers of the new ranks are our own, not canon.**
@@ -76,6 +76,18 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
 - **Admin:** `/blackcat race <player> 1..6`, `evolve`, `status` (rank and id), `deed`, `ready`. Picture run: commit tokens `[clientshot] [shot-blackcat]`.
 - **Seen in a game (screenshot run):** the first run showed the awakening tiger and the step trail covering the caster's own third-person camera; the tiger now forms over her head, turned to the viewer, and every piece thins out near a camera. The preview has the caster's own cameras now (`*_own_*` scenes).
 - **Models:** ears, tail and dagger are script-made (fallback: no Blender or Blockbench in the session).
-- **Open:** TR Nightmares draws its own ears and tail on every race in the `tensura:beastfolk` tag, ours included, so ours stay hidden there (`showCatParts = AUTO`) until the owner decides. Leaving the tag would stop theirs,
-  but Tensura's Godwolf Sense asks for that tag, so it would need a small mixin; what else TR Nightmares ties to the tag is unknown (its jar is not here).
-- **Not done:** race passives and extra skills (numbers go to the owner first).
+
+## Owner round 3: six race skills, our ears and tail with TR Nightmares (numbers approved)
+
+- **NEW:** one skill a rank, kept on evolving (`blackcat/BlackCatArts`, `skill/BlackCatArtSkill`, `skill/BlackCatSkills.ARTS`): Cat Reflex (10% dodge, at most every 2 s), Shadow Prowl (press: unseen 8 s, first hit +50%, 30 s wait),
+  Predator's Mark (+5% a hit in a row on one foe, up to +25%, lost after 10 s), Storm Charge (a charge per 10 blocks sprinted, up to 3, 6 lightning damage each, 15 s), Celestial Roar (press: Slowness II and Weakness I on foes in 8 blocks, 5 s,
+  45 s wait), Sovereign's Domain (while awakened the nearest foe in 10 blocks and in sight takes 8 a second). Our own choices, not in the approved table: 10 blocks a charge, 15 s and 10 s until lost, bosses still see a prowling cat.
+- **NEW:** Cat Instinct, Tiger Instinct and Celestial Instinct: three entries in the skill menu that only name the traits the line already had. All nine have an icon (`tools/fran_race/gen_skill_icons.py`) and a description.
+- **NEW:** seven effects in `BlackThunderLayer` (`CAT_*` shapes, appended), six advancements in the "Reincarnated as a Sword" tab, slit pupils on the gold eyes of ranks 5 and 6.
+- **NEW:** with TR Nightmares installed the line wears our ears and tail (`mixin/NightmareCosmeticsMixin`: its two default beast cosmetics are not offered to our six races, everything else of theirs stays; the races keep the beastfolk tag).
+- **KEPT, settings** (`config/nusmp/black_cat_race.toml`): `raceSkills = false` = no race skills; `replaceNightmaresEars = false` = TR Nightmares' ears and tail (ours hide by themselves); every number above has its own line.
+- **Cost:** server: a few numbers per player of the line, one distance a tick from rank 4; one effect packet a second while charges are held, one or two a second in the domain, one a marked hit; a roar or prowl searches once and touches at most
+  24 foes, the domain at most 8 sight checks a second. Client: at most 400 quads an effect, 8 full ones a frame, one bolt past 48 blocks.
+- **Admin:** `/blackcat race <player> 1..6` gives the skills of a rank, `/blackcat ready <player>` ends every wait and fills Storm Charge, `/skilltest` covers all nine. Self-test `blackcat.skills`. Picture run: `[clientshot] [shot-blackcat]`, with
+  TR Nightmares in the client: add `[with-nightmares]`.
+- **Made by script:** icons and effects (no Blender or Blockbench in the session).

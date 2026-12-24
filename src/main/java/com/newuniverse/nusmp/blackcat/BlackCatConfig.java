@@ -94,6 +94,35 @@ public class BlackCatConfig extends ManasConfig {
     public int fangHealStopSeconds = 5;
     public int fangWaitSeconds = 12;
 
+    @Comment("The race skills (one new skill a rank, and the instincts that name the traits). false = none of them, only the traits and Black Thunder Awakening.")
+    public boolean raceSkills = true;
+    @Comment("Rank 1, Cat Reflex: chance to dodge a hit (0.1 = 10%), at most once per wait.")
+    public double reflexChance = 0.1;
+    public int reflexWaitSeconds = 2;
+    @Comment("Rank 2, Shadow Prowl: seconds unseen, extra damage of the first hit, wait.")
+    public int prowlSeconds = 8;
+    public double prowlHit = 0.5;
+    public int prowlWaitSeconds = 30;
+    @Comment("Rank 3, Predator's Mark: extra damage per hit in a row on the same foe, how many count, seconds until it is lost.")
+    public double markPerHit = 0.05;
+    public int markMax = 5;
+    public int markSeconds = 10;
+    @Comment("Rank 4, Storm Charge: blocks sprinted for a charge, most charges, lightning damage of each, seconds they last.")
+    public double stormChargeBlocks = 10;
+    public int stormChargeMax = 3;
+    public double stormChargeDamage = 6;
+    public int stormChargeSeconds = 15;
+    @Comment("Rank 5, Celestial Roar: range, seconds of Slowness II and Weakness I, wait.")
+    public double roarRange = 8;
+    public int roarSeconds = 5;
+    public int roarWaitSeconds = 45;
+    @Comment("Rank 6, Sovereign's Domain: while awakened, one foe in range is struck every second.")
+    public double domainRange = 10;
+    public double domainDamage = 8;
+
+    @Comment("With TR Nightmares installed: the line wears our ears and tail and TR Nightmares does not offer its own to it. false = TR Nightmares' own.")
+    public boolean replaceNightmaresEars = true;
+
     @Comment("Sword bond: a player of the line holding the Shinso sword as its wielder. false = no bond at all.")
     public boolean swordBond = true;
     @Comment("Twin Cast: after the sword casts a spell, the next melee hit within twinCastSeconds does more.")

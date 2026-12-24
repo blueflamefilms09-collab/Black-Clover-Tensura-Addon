@@ -49,12 +49,13 @@ public class BlackCatRace extends DefaultRace {
         return rank == 1 ? List.of() : List.of(BlackCatRaces.get(rank - 1));
     }
 
-    /** Tensura's Beastfolk intrinsic skills (Beast Transformation, Self-Regeneration) on every rank, and Black Thunder Awakening from the Celestial Tiger on. */
+    /** Tensura's Beastfolk intrinsic skills (Beast Transformation, Self-Regeneration) on every rank, and Black Thunder Awakening from the Celestial Tiger on, with the race skills of the rank. */
     @Override
     public List<ManasSkill> getIntrinsicSkills(ManasRaceInstance instance, LivingEntity entity) {
         ManasRace beastfolk = RaceAPI.getRaceRegistry().get(ResourceLocation.fromNamespaceAndPath("tensura", "beastfolk"));
         List<ManasSkill> out = new java.util.ArrayList<>(beastfolk == null ? List.of() : beastfolk.getIntrinsicSkills(beastfolk.createDefaultInstance(), entity));
         if (BlackCatRules.step(rank) == 3 && BlackCatConfig.get().awakening) out.add(com.newuniverse.nusmp.skill.BlackCatSkills.BLACK_THUNDER.get());
+        out.addAll(BlackCatArts.skills(rank));
         return out;
     }
 

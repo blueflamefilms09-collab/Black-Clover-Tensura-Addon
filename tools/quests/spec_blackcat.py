@@ -30,3 +30,16 @@ def build(S):
         "minecraft:blaze_powder", ev("blackcat.twin_cast"), xp=40)
     add(SW + "sword_armour", SW + "bond", "I Will Not Let You Fall", "\"Stay behind me. Or rather, inside me.\" - Teacher. Let the sword wrap you in its armour.",
         "minecraft:iron_chestplate", ev("blackcat.armour"), xp=40)
+    # the six race skills, one a rank
+    add(SW + "cat_reflex", SW + "black_cat", "Too Slow", "\"You missed.\" - Fran. Slip out of a hit with Cat Reflex.",
+        "minecraft:feather", ev("blackcat.reflex"), xp=20)
+    add(SW + "shadow_prowl", SW + "shadow_cat", "Behind You", "\"Nn. Over here.\" - Fran. Strike a foe out of Shadow Prowl.",
+        "minecraft:black_dye", ev("blackcat.prowl_hit"), xp=40)
+    add(SW + "predators_mark", SW + "black_tiger", "Prey", "\"I will not lose sight of you.\" - Fran. Hit one foe until Predator's Mark is full.",
+        "minecraft:spider_eye", ev("blackcat.mark"), xp=60)
+    add(SW + "storm_charge", SW + "storm_tiger", "Running With the Storm", "\"Save it up, Fran. Then let it all go at once!\" - Teacher. Let go of a full Storm Charge.",
+        "minecraft:lightning_rod", ev("blackcat.charge"), xp=80)
+    add(SW + "celestial_roar", SW + "celestial", "Hear Me", "\"They stopped laughing.\" - Fran. Use Celestial Roar.",
+        "minecraft:goat_horn", ev("blackcat.roar"), frame="goal", xp=100)
+    add(SW + "sovereigns_domain", SW + "thunder_sovereign", "Nobody Moves", "\"Inside this ring, the sky listens to you.\" - Teacher. Strike a foe with Sovereign's Domain.",
+        "minecraft:conduit", ev("blackcat.domain"), frame="goal", xp=120)

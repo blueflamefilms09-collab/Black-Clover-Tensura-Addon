@@ -52,4 +52,11 @@ class BlackCatRulesTest {
         org.junit.jupiter.api.Assertions.assertFalse(BlackCatRules.ready(150, 100, 100));
         org.junit.jupiter.api.Assertions.assertTrue(BlackCatRules.ready(200, 100, 100));
     }
+
+    @Test
+    void marksGrowOnTheSameFoeOnly() {
+        assertEquals(0, BlackCatRules.marks(4, false, 5, 200));
+        assertEquals(5, BlackCatRules.marks(4, true, 200, 200));
+        assertEquals(0, BlackCatRules.marks(4, true, 201, 200));
+    }
 }

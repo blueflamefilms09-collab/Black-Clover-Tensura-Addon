@@ -17,6 +17,7 @@ def texture():
         for i in range(16):
             for j in range(16):
                 d = r.choice((-6, -3, 0, 0, 3, 7)); im.putpixel((x + i, j), tuple(max(0, min(255, c + d)) for c in col) + (255,))
+    for x, y in ((80, 0), (81, 0), (84, 0), (85, 0), (80, 1), (81, 1), (84, 1), (85, 1)): im.putpixel((x, y), ((44, 20, 30) if x in (81, 84) else (255, 232, 120) if y == 0 else GOLD) + (255,))   # the gold eyes of ranks 5 and 6 (BlackCatClient): a slit pupil on the inner side
     return im
 
 def cube(o, s, c="fur"):

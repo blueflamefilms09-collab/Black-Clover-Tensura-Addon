@@ -16,13 +16,13 @@ import java.util.Set;
 
 /**
  * Why: Fran's black lightning, built like New Order: solid lit blocks (black, with a violet edge and real glow round them) through {@link OrderMesh}, and one beast, {@link BlackThunderTiger}. The awakening calls it up
- * behind her, the Fang is its bite. Cost: at most {@link OrderMesh#MAX_QUADS} solid faces and {@link #GLOWS} glow faces for one effect ({@link #CAP} vertices); at most {@link #FULL} effects a frame are drawn whole,
+ * behind her, the Fang is its bite; the CAT_ shapes are the race skills ({@code blackcat.BlackCatArts}). Cost: at most {@link OrderMesh#MAX_QUADS} solid faces and {@link #GLOWS} glow faces for one effect ({@link #CAP} vertices); at most {@link #FULL} effects a frame are drawn whole,
  * the rest and those beyond 48 blocks draw one bolt.
  */
 public final class BlackThunderLayer extends AbstractVfxLayer {
     public static final int GLOWS = 100, CAP = (OrderMesh.MAX_QUADS + GLOWS) * 4, FULL = 8;
     private static final ResourceLocation SOLID = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/particle/black_thunder_solid.png");
-    private static final int CORE = 0xFF1B1030, RIM = BlackThunderTiger.RIM, HOT = 0xFFE9D4FF;
+    private static final int CORE = 0xFF1B1030, RIM = BlackThunderTiger.RIM, HOT = 0xFFE9D4FF, GOLD = 0xFFFFC02E;
     private static final double SIMPLE_BEYOND_SQR = 48 * 48;
     private static final Vector3f UP = new Vector3f(0, 1, 0);
     /** Points of a standing body: right, up, forward (blocks). The lightning jumps between them. */
@@ -35,7 +35,8 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
     private int glows, full, frame;
 
     @Override public Set<VfxShape> shapes() {
-        return EnumSet.of(VfxShape.BLACK_THUNDER_AURA, VfxShape.BLACK_THUNDER_BURST, VfxShape.BLACK_THUNDER_STEP, VfxShape.BLACK_THUNDER_FANG, VfxShape.BLACK_THUNDER_ARC);
+        return EnumSet.of(VfxShape.BLACK_THUNDER_AURA, VfxShape.BLACK_THUNDER_BURST, VfxShape.BLACK_THUNDER_STEP, VfxShape.BLACK_THUNDER_FANG, VfxShape.BLACK_THUNDER_ARC,
+                VfxShape.CAT_REFLEX, VfxShape.CAT_SHADOW_PROWL, VfxShape.CAT_PREDATOR_MARK, VfxShape.CAT_STORM_CHARGE, VfxShape.CAT_CELESTIAL_ROAR, VfxShape.CAT_SOVEREIGN_DOMAIN, VfxShape.CAT_SOVEREIGN_STRIKE);
     }
 
     @Override public int hardVertexCap(VfxShape shape) { return CAP; }
@@ -60,6 +61,13 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
             case BLACK_THUNDER_STEP -> step(a, b, age, inst.duration, p, beat, inst.seed);
             case BLACK_THUNDER_FANG -> fang(a, b, age, inst.duration, p, beat, inst.seed);
             case BLACK_THUNDER_ARC -> arc(a, b, age, inst.duration, p, beat, inst.seed);
+            case CAT_REFLEX -> reflex(a, b, age, inst.duration, p, inst.seed);
+            case CAT_SHADOW_PROWL -> prowl(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);
+            case CAT_PREDATOR_MARK -> mark(a, age, inst.duration, p);
+            case CAT_STORM_CHARGE -> charge(a, facing(inst, ctx, a, b), age, inst.duration, p, beat);
+            case CAT_CELESTIAL_ROAR -> roar(a, facing(inst, ctx, a, b), age, inst.duration, p, inst.seed);
+            case CAT_SOVEREIGN_DOMAIN -> domain(a, age, inst.duration, p, beat);
+            case CAT_SOVEREIGN_STRIKE -> strike(a, age, inst.duration, p, beat, inst.seed);
             default -> { }
         }
         mesh.draw(buf);
@@ -219,7 +227,246 @@ public final class BlackThunderLayer extends AbstractVfxLayer {
         if (hit > 0 && hit < 1) mesh.ring(b, new Vector3f(b).sub(a).add(0, 0.01f, 0), 0.3f + 0.8f * ease(hit), 0.07f * (1 - hit), HOT, 12);
     }
 
+    // ------------------------------------------------------------------ the race skills
+
+    /** Cat Reflex: the blow goes through a shadow of her, which is thrown back, cut in two and breaks apart. */
+    private void reflex(Vector3f feet, Vector3f foe, float age, float duration, float p, long seed) {
+        Vector3f away = new Vector3f(feet).sub(foe);
+        away.y = 0;
+        if (away.lengthSquared() < 1e-4f) away.set(0, 0, 1);
+        away.normalize();
+        Vector3f side = new Vector3f(-away.z, 0, away.x).mul((seed & 1) == 0 ? 1 : -1), at = new Vector3f(feet).add(new Vector3f(side).mul(1.05f * ease(age / 4f) * p)).add(new Vector3f(away).mul(inHead(feet) ? -1.5f : -0.35f));   // in your own eyes it stands between you and the foe
+        float k = ease(age / 2f) * (1 - ease(seg(age, 6, duration - 2))) * clear(new Vector3f(at).add(0, 1.1f, 0), 0.7f, 0.8f), cut = 0.3f * ease(seg(age, 3, 8));
+        if (k > 0.03f) {
+            Vector3f top = new Vector3f(side).mul(cut), low = new Vector3f(side).mul(-cut);
+            part(new Vector3f(at).add(top).add(0, 1.62f, 0), side, away, 0.23f * k, 0.23f * k, 0.23f * k);
+            for (int w = -1; w <= 1; w += 2) {
+                part(new Vector3f(at).add(top).add(new Vector3f(side).mul(0.14f * w)).add(0, 1.93f, 0), side, away, 0.07f * k, 0.1f * k, 0.04f * k);
+                part(new Vector3f(at).add(top).add(new Vector3f(side).mul(0.36f * w)).add(0, 1.1f, 0), side, away, 0.09f * k, 0.32f * k, 0.1f * k);
+                part(new Vector3f(at).add(low).add(new Vector3f(side).mul(0.12f * w)).add(0, 0.35f, 0), side, away, 0.1f * k, 0.33f * k, 0.1f * k);
+            }
+            part(new Vector3f(at).add(top).add(0, 1.08f, 0), side, away, 0.23f * k, 0.3f * k, 0.12f * k);
+        }
+        float line = seg(age, 1.5f, 4), fade = 1 - ease(seg(age, 5, 9));
+        if (line > 0 && fade > 0) {                                           // the cut that missed
+            Vector3f l = new Vector3f(at).add(new Vector3f(side).mul(-1f)).add(0, 0.55f, 0), q = new Vector3f(at).add(side.mul(1f, new Vector3f())).add(0, 1.15f, 0);
+            taper(l, new Vector3f(l).lerp(q, line), 0.045f * p * fade, HOT);
+        }
+        blocks(new Vector3f(at).add(0, 0.9f, 0), seg(age, 5, duration), 9, 1.1f * p, 0.09f * p, seed);
+    }
+
+    /** Shadow Prowl: claws of shadow rise round her, close over her head and sink; two gold eyes stay a moment longer and shut. */
+    private void prowl(Vector3f feet, Vector3f dir, float age, float duration, float p, long seed) {
+        float up = ease(seg(age, 0, 7)), down = ease(seg(age, 10, 17)), h = up * (1 - down);
+        if (h > 0.02f) for (int i = 0; i < 9; i++) {
+            float ang = Mth.TWO_PI * i / 9f + 0.4f * ElementFx.hash(seed, i, 1), tall = (1.9f + 0.6f * ElementFx.hash(seed, i, 2)) * h * p;
+            Vector3f last = null;
+            for (int j = 0; j <= 4; j++) {
+                float t = j / 4f, r = (0.95f - 0.15f * up) * (1 - 0.85f * t * t * up) * p, turn = ang + 0.5f * t * up;
+                Vector3f q = new Vector3f(feet).add(Mth.cos(turn) * r, tall * t + 0.03f, Mth.sin(turn) * r);
+                if (last != null) rod(last, q, 0.15f * p * (1.08f - t) * Math.min(1, h * 1.6f), 0.25f);
+                last = q;
+            }
+        }
+        float pool = ease(seg(age, 0, 4)) * (1 - ease(seg(age, 15, duration - 1)));
+        for (int i = 0; i < 2; i++) if (pool > 0.02f && !inHead(feet)) mesh.ring(new Vector3f(feet).add(0, 0.05f, 0), UP, (1.3f - 0.45f * i) * pool * p, 0.07f * pool, i == 0 ? RIM : CORE, 18);
+        float open = ease(seg(age, 8, 11)) * (1 - ease(seg(age, duration - 5, duration - 1)));
+        if (open > 0.02f && !inHead(feet)) {
+            Vector3f side = new Vector3f(-dir.z, 0, dir.x);
+            int back = dir.dot(feet) > 0 ? -1 : 1;                              // on the side you look from, or you would never see your own
+            for (int w = -1; w <= 1; w += 2) {
+                Vector3f c = new Vector3f(feet).add(new Vector3f(side).mul(0.17f * w)).add(new Vector3f(dir).mul(0.4f * back)).add(0, 1.6f, 0);
+                Vector3f x = new Vector3f(side).mul(0.1f).add(0, 0.045f * w, 0), y = new Vector3f(0, 0.065f * open, 0), z = new Vector3f(dir).mul(0.02f);
+                mesh.box(c, x, y, z, GOLD);
+                mesh.box(new Vector3f(c).add(new Vector3f(dir).mul(0.012f * back)), new Vector3f(side).mul(0.018f), new Vector3f(y).mul(1.02f), z, CORE);
+            }
+        }
+        blocks(new Vector3f(feet).add(0, 0.2f, 0), seg(age, 9, duration), 8, 1.4f * p, 0.09f * p, seed);
+    }
+
+    /** Predator's Mark: one more claw slash across the foe for every hit in a row; the newest is torn open, the fifth closes a ring round them. */
+    private void mark(Vector3f feet, float age, float duration, float p) {
+        int n = Mth.clamp((int) p, 1, 5);
+        float tall = Math.max(0.6f, (p - (int) p) * 10), size = Mth.clamp(tall / 1.9f, 0.6f, 2.6f), k = 1 - ease(seg(age, duration - 6, duration));
+        Vector3f mid = new Vector3f(feet).add(0, tall * 0.58f, 0), to = new Vector3f(mid).negate();
+        to.y *= 0.4f;
+        if (to.lengthSquared() < 1e-4f) return;
+        to.normalize();
+        mid.add(new Vector3f(to).mul(0.5f * size));
+        Vector3f side = sideways(to, UP), up = new Vector3f(side).cross(to).normalize();
+        if (up.y < 0) up.negate();
+        for (int i = 0; i < n; i++) {
+            float x = (i - (n - 1) / 2f) * 0.24f * size, cut = i == n - 1 ? ease(age / 3f) : 1, pop = i == n - 1 ? 1 + 0.9f * (1 - ease(age / 6f)) : 1, len = (0.62f - 0.06f * Math.abs(i - (n - 1) / 2f)) * size;
+            claw(new Vector3f(mid).add(new Vector3f(side).mul(x + 0.26f * size)).add(new Vector3f(up).mul(len)), new Vector3f(mid).add(new Vector3f(side).mul(x - 0.26f * size)).add(new Vector3f(up).mul(-len)),
+                    side, to, 0.1f * size * k * pop, cut, i == n - 1 ? HOT : RIM);
+        }
+        float shut = (0.95f + 0.7f * (1 - ease(age / 5f))) * size;
+        if (n == 5) for (int i = 0; i < 4; i++) {                             // full: four gold fangs close on the prey
+            float ang = Mth.HALF_PI * i + Mth.PI / 4;
+            Vector3f d = new Vector3f(side).mul(Mth.cos(ang)).add(new Vector3f(up).mul(Mth.sin(ang)));
+            spike(new Vector3f(mid).add(new Vector3f(d).mul(shut)), new Vector3f(mid).add(new Vector3f(d).mul(shut - 0.42f * size)), 0.09f * size * k, GOLD, HOT);
+        }
+    }
+
+    /** Storm Charge: each held charge is a turning block of thunder that circles her hips; bolts jump between them. In your own eyes they float at the bottom of the view, so you can count them. */
+    private void charge(Vector3f feet, Vector3f dir, float age, float duration, float p, long beat) {
+        int n = Mth.clamp(Math.round(p), 1, 9);
+        float k = Math.min(ease(age / 4f), ease((duration - age) / 4f)), clock = age * Mth.TWO_PI / 20f;
+        boolean own = inHead(feet);
+        Vector3f first = null, last = null;
+        for (int i = 0; i < n; i++) {
+            float ang = Mth.TWO_PI * i / n + 0.55f * Mth.sin(clock), bob = 0.07f * Mth.sin(clock + i * 2);   // it swings and comes back in 20 ticks, so the next packet goes on without a jump
+            Vector3f c = own ? on(feet, dir, new float[]{(i - (n - 1) / 2f) * 0.3f, 1.0f + bob * 0.5f, 1.05f}, 1f) : new Vector3f(feet).add(Mth.cos(ang) * 0.85f, 0.95f + bob, Mth.sin(ang) * 0.85f);
+            float h = (own ? 0.045f : 0.11f) * k, turn = clock + i;
+            Vector3f x = new Vector3f(Mth.cos(turn), 0.5f, Mth.sin(turn)).normalize(), y = new Vector3f(x).cross(0.3f, 0, 1).normalize(), z = new Vector3f(x).cross(y);
+            x.mul(h); y.mul(h); z.mul(h);
+            if (h > 0.004f) { mesh.rim(c, x, y, z, h * 0.3f, RIM); mesh.box(c, x, y, z, CORE); mesh.box(c, new Vector3f(x).mul(1.12f), new Vector3f(y).mul(0.35f), new Vector3f(z).mul(0.35f), HOT); }
+            glowAt(c, h * 4, 0.6f);
+            if (!own && last != null) bolt(last, c, 0.02f * k, 0.5f, 2, beat + i, 0.5f);
+            if (first == null) first = c;
+            last = c;
+        }
+        if (!own && n > 2) bolt(last, first, 0.02f * k, 0.5f, 2, beat + 9, 0.5f);
+    }
+
+    /** Celestial Roar: the tiger stands over her and roars; the sound runs out as broken rings to the edge of its reach and cracks the ground. */
+    private void roar(Vector3f feet, Vector3f dir, float age, float duration, float p, long seed) {
+        boolean own = inHead(feet);
+        float grow = back(seg(age, 0, 5)), gone = ease(seg(age, duration - 6, duration)), open = ease(seg(age, 5, 8)) * (1 - ease(seg(age, duration - 9, duration - 5)));
+        Vector3f at = new Vector3f(feet).add(0, own ? 2.7f : 3.3f, 0).add(new Vector3f(dir).mul(own ? 4.2f : 0.6f));
+        Vector3f cam = new Vector3f(-at.x, 0, -at.z).div(Math.max(0.1f, (float) Math.hypot(at.x, at.z))), look = new Vector3f(-dir.z, 0, dir.x).mul(own ? 0.35f : 1).add(cam.mul(own ? 1 : 0.7f)).normalize();
+        tiger.draw(at, look, 0.13f * grow * (1 - gone) * clear(at, 1.2f, 2.4f), 8 + 52 * open + 4 * open * Mth.sin(age * 5f), 18 * open, age, seed, false);
+        glowAt(at, 2.6f * grow * (1 - gone), 0.4f);
+        for (int i = 0; i < 3; i++) {
+            float t = seg(age, 7 + i * 4, 18 + i * 4);
+            if (t <= 0 || t >= 1) continue;
+            float r = (0.8f + 7.2f * (1 - (1 - t) * (1 - t))) * p, thick = 0.13f * (1 - t * t);
+            for (int j = 0; j < 9; j++) {                                    // a ring in pieces that tilt as they run
+                float a0 = Mth.TWO_PI * (j + 0.3f * i) / 9f, a1 = a0 + Mth.TWO_PI / 13f, y = 0.25f + 0.3f * i + 0.35f * Mth.sin(t * 3.1f);
+                piece(new Vector3f(feet).add(Mth.cos(a0) * r, y, Mth.sin(a0) * r), new Vector3f(feet).add(Mth.cos(a1) * r, y + 0.12f, Mth.sin(a1) * r), thick, i == 1 ? HOT : CORE);
+            }
+        }
+        float crack = ease(seg(age, 7, 13)), heal = 1 - ease(seg(age, duration - 7, duration - 1));
+        if (crack > 0 && heal > 0) for (int i = 0; i < 7; i++) {
+            float ang = Mth.TWO_PI * (i + 0.5f * ElementFx.hash(seed, i, 3)) / 7f, far = (3.5f + 3f * ElementFx.hash(seed, i, 4)) * p * crack;
+            Vector3f last = new Vector3f(feet).add(Mth.cos(ang) * 0.7f, 0.04f, Mth.sin(ang) * 0.7f);
+            for (int j = 1; j <= 3; j++) {
+                float bend = ang + 0.16f * off(seed + i, j, 6), d = 0.7f + (far - 0.7f) * j / 3f;
+                Vector3f next = new Vector3f(feet).add(Mth.cos(bend) * d, 0.04f, Mth.sin(bend) * d);
+                piece(last, next, 0.06f * heal * (1.25f - j / 3f), RIM);
+                last = next;
+            }
+        }
+        blocks(new Vector3f(feet).add(0, 0.1f, 0), seg(age, 7, 22), 12, 4f * p, 0.13f, seed);
+    }
+
+    /** Sovereign's Domain: a broken ring of black thunder on the ground at the edge of her reach, crowned with eight spikes that breathe. */
+    private void domain(Vector3f feet, float age, float duration, float p, long beat) {
+        float k = Math.min(ease(age / 4f), ease((duration - age) / 4f)), clock = age * Mth.TWO_PI / 20f, r = 10 * p;
+        for (int i = 0; i < 8; i++) {
+            float ang = Mth.TWO_PI * i / 8f, tall = (1.7f + 0.3f * Mth.sin(clock + i * Mth.PI / 2)) * k;
+            Vector3f foot = new Vector3f(feet).add(Mth.cos(ang) * r, 0.02f, Mth.sin(ang) * r), tip = new Vector3f(feet).add(Mth.cos(ang) * (r - 0.35f), tall, Mth.sin(ang) * (r - 0.35f));
+            spike(foot, tip, 0.24f * k, CORE, RIM);
+            for (int w = -1; w <= 1; w += 2) {                               // two small ones lean out at its foot
+                Vector3f o = new Vector3f(-Mth.sin(ang), 0, Mth.cos(ang)).mul(0.3f * w);
+                spike(new Vector3f(foot).add(o), new Vector3f(foot).add(new Vector3f(o).mul(2.1f)).add(0, tall * 0.42f, 0), 0.12f * k, CORE, RIM);
+            }
+            light(foot, tip, 0.7f * k, 0.35f);
+            Vector3f last = null;
+            for (int j = 0; j <= 3; j++) {                                   // a jagged line to the next spike, open in the middle
+                float a = ang + Mth.TWO_PI / 8f * (0.08f + 0.84f * j / 3f), q = r + 0.22f * ((j & 1) == 0 ? 1 : -1);
+                Vector3f next = new Vector3f(feet).add(Mth.cos(a) * q, 0.05f, Mth.sin(a) * q);
+                if (last != null && j != 2) piece(last, next, 0.055f * k, RIM);
+                last = next;
+            }
+        }
+        int hot = (int) Math.floorMod(beat, 8L);
+        float a0 = Mth.TWO_PI * hot / 8f, a1 = a0 + Mth.TWO_PI / 8f;
+        bolt(new Vector3f(feet).add(Mth.cos(a0) * r, 0.7f, Mth.sin(a0) * r), new Vector3f(feet).add(Mth.cos(a1) * r, 0.7f, Mth.sin(a1) * r), 0.04f * k, 0.4f, 3, beat, 0.8f);
+    }
+
+    /** One strike of the domain: a thick bolt out of the sky, split on the ground. */
+    private void strike(Vector3f feet, float age, float duration, float p, long beat, long seed) {
+        float down = seg(age, 0, 1.5f), k = 1 - ease(seg(age, 5, 9));
+        Vector3f sky = new Vector3f(feet).add(1.2f * off(seed, 1, 1), 9, 1.2f * off(seed, 1, 2)), end = new Vector3f(sky).lerp(feet, down);
+        if (k > 0) {
+            bolt(sky, end, 0.16f * p * k, 0.5f, 3, beat, 1f);
+            bolt(new Vector3f(sky).add(0.6f, 0, 0.3f), end, 0.045f * p * k, 0.8f, 3, beat + 3, 0.4f);
+        }
+        float out = ease(seg(age, 1.5f, 3.5f)) * k;
+        if (out > 0.02f) for (int i = 0; i < 5; i++) {
+            float ang = Mth.TWO_PI * (i + 0.6f * ElementFx.hash(seed, i, 4)) / 5f, far = (0.9f + 0.6f * ElementFx.hash(seed, i, 5)) * p * out;
+            bolt(new Vector3f(feet).add(0, 0.1f, 0), new Vector3f(feet).add(Mth.cos(ang) * far, 0.3f + 0.5f * out, Mth.sin(ang) * far), 0.05f * p * out, 0.45f, 1, beat + 20 + i, 0.5f);
+        }
+        float t = seg(age, 1.5f, duration - 2);
+        if (t > 0 && t < 1) mesh.ring(new Vector3f(feet).add(0, 0.12f, 0), UP, (0.3f + 1.3f * ease(t)) * p, 0.1f * (1 - t), HOT, 14);
+        blocks(new Vector3f(feet).add(0, 0.15f, 0), seg(age, 1.5f, duration), 8, 1.4f * p, 0.09f * p, seed);
+        glowAt(new Vector3f(feet).add(0, 0.8f, 0), 1.6f * p, 0.8f * k);
+    }
+
     // ------------------------------------------------------------------ pieces
+
+    /** A body part of the shadow: a dark block with a violet edge, turned along {@code side}. */
+    private void part(Vector3f c, Vector3f side, Vector3f away, float x, float y, float z) {
+        Vector3f ax = new Vector3f(side).normalize().mul(x), ay = new Vector3f(0, y, 0), az = new Vector3f(away).normalize().mul(z);
+        mesh.rim(c, ax, ay, az, 0.022f, RIM);
+        mesh.box(c, ax, ay, az, CORE);
+    }
+
+    /** A plain bar without the glow, thinner near the camera like {@link #rod}. */
+    private void piece(Vector3f a, Vector3f b, float half, int argb) {
+        half *= clear(new Vector3f(a).add(b).mul(0.5f), 0.4f, 1.6f);
+        if (half <= 0.004f) return;
+        if (argb == CORE) mesh.rimmedBar(a, b, half, Math.max(0.012f, half * 0.3f), CORE, RIM); else mesh.bar(a, b, half, argb);
+    }
+
+    /** A claw mark: a bent blade of light, wide in the middle and sharp at both ends, black inside; drawn up to {@code cut} of its length. */
+    private void claw(Vector3f a, Vector3f b, Vector3f side, Vector3f to, float half, float cut, int edge) {
+        if (half <= 0.004f) return;
+        Vector3f deep = new Vector3f(to).mul(-1f).add(a);
+        int n = 7;
+        for (int pass = 0; pass < 2; pass++) {
+            Vector3f l0 = null, l1 = null;
+            mesh.bright(pass == 0);
+            for (int i = 0; i <= n; i++) {
+                float t = cut * i / n, w = half * (pass == 0 ? 1.35f : 0.75f) * (float) Math.pow(Math.max(0, Mth.sin(Mth.PI * i / n)), 0.7);
+                Vector3f c = new Vector3f(a).lerp(b, t).add(new Vector3f(side).mul(1.6f * half * Mth.sin(Mth.PI * t))).add(new Vector3f(to).mul(pass * 0.04f));
+                Vector3f q0 = new Vector3f(c).add(new Vector3f(side).mul(-w)), q1 = new Vector3f(c).add(new Vector3f(side).mul(w));
+                if (l0 != null) mesh.face(l0, l1, q1, q0, deep, pass == 0 ? edge : CORE, false);
+                l0 = q0;
+                l1 = q1;
+            }
+        }
+        mesh.bright(false);
+        light(a, new Vector3f(a).lerp(b, cut), half * 2.2f, 0.22f);
+    }
+
+    /** A four-sided thorn with a glowing edge. */
+    private void spike(Vector3f foot, Vector3f tip, float half, int argb, int edge) {
+        half *= clear(foot, 0.4f, 1.6f);
+        Vector3f way = new Vector3f(tip).sub(foot);
+        if (half <= 0.004f || way.lengthSquared() < 1e-4f) return;
+        way.normalize();
+        Vector3f x = sideways(way, Math.abs(way.y) > 0.9f ? new Vector3f(1, 0, 0) : UP), y = new Vector3f(way).cross(x), mid = new Vector3f(foot).lerp(tip, 0.3f);
+        for (int pass = 0; pass < 2; pass++) {
+            float h = half + (pass == 0 ? 0.035f : 0);
+            Vector3f t = new Vector3f(tip).add(new Vector3f(way).mul(pass == 0 ? 0.1f : 0));
+            Vector3f[] q = new Vector3f[4];
+            for (int i = 0; i < 4; i++) q[i] = new Vector3f(foot).add(new Vector3f(x).mul(i == 0 || i == 3 ? h : -h)).add(new Vector3f(y).mul(i < 2 ? h : -h));
+            for (int i = 0; i < 4; i++) mesh.face(q[i], q[(i + 1) & 3], t, t, mid, pass == 0 ? edge : argb, pass == 0);
+        }
+    }
+
+    /** A cut: thick in the middle, a point at both ends. */
+    private void taper(Vector3f a, Vector3f b, float half, int edge) {
+        for (int i = 0; i < 4; i++) {
+            float w = half * (i == 0 || i == 3 ? 0.55f : 1f) * clear(a, 0.4f, 1.2f);
+            Vector3f q = new Vector3f(a).lerp(b, i / 4f), e = new Vector3f(a).lerp(b, (i + 1) / 4f);
+            if (w <= 0.004f || q.distanceSquared(e) < 1e-5f) continue;
+            mesh.rimmedBar(q, e, w, Math.max(0.014f, w * 0.45f), CORE, edge);
+            light(q, e, w * 4 + 0.06f, 0.5f);
+        }
+    }
 
     /** A hard-cornered bolt: the line is halved {@code splits} times and every corner pushed out, less each time; it gets thinner towards its end. */
     private void bolt(Vector3f from, Vector3f to, float half, float jag, int splits, long seed, float glow) {

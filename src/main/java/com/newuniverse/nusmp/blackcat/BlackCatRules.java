@@ -31,6 +31,9 @@ public final class BlackCatRules {
         return step < 1 || roll != 0 ? 0 : step == 1 ? weak : strong;
     }
 
+    /** Hits in a row on the same foe before this one: one more on the same foe in time, else none. */
+    static int marks(int marks, boolean sameFoe, long since, long keep) { return sameFoe && since <= keep ? marks + 1 : 0; }
+
     /** True when a once-per-{@code wait} trait may fire again; {@code last} 0 = never used. */
     static boolean ready(long now, long last, long wait) { return last == 0 || now - last >= wait || now < last; }
 

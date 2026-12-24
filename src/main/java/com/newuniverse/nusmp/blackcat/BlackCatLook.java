@@ -33,13 +33,13 @@ public final class BlackCatLook {
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
-        SHOW = b.comment("Black Cat ears, tail and gold eyes. AUTO = shown, except when TR Nightmares is installed (its own beast ears would overlap).").defineEnum("showCatParts", Show.AUTO);
+        SHOW = b.comment("Black Cat ears, tail and gold eyes. AUTO = shown, except while TR Nightmares draws its own on this race (server setting replaceNightmaresEars = false).").defineEnum("showCatParts", Show.AUTO);
         SPEC = b.build();
     }
 
-    public record Step(UUID player, int step, float pounce) implements CustomPacketPayload {
+    public record Step(UUID player, int step, float pounce, boolean theirs) implements CustomPacketPayload {
         public static final Type<Step> TYPE = new Type<>(ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "black_cat_step"));
-        public static final StreamCodec<ByteBuf, Step> CODEC = StreamCodec.composite(net.minecraft.core.UUIDUtil.STREAM_CODEC, Step::player, ByteBufCodecs.VAR_INT, Step::step, ByteBufCodecs.FLOAT, Step::pounce, Step::new);
+        public static final StreamCodec<ByteBuf, Step> CODEC = StreamCodec.composite(net.minecraft.core.UUIDUtil.STREAM_CODEC, Step::player, ByteBufCodecs.VAR_INT, Step::step, ByteBufCodecs.FLOAT, Step::pounce, ByteBufCodecs.BOOL, Step::theirs, Step::new);
         @Override public Type<Step> type() { return TYPE; }
     }
 
@@ -59,7 +59,37 @@ public final class BlackCatLook {
     /** The step, with the pounce distance the player's own client applies (0 below step 2 or with traits off). */
     private static Step message(UUID id, int step) {
         BlackCatConfig c = BlackCatConfig.get();
-        return new Step(id, step, BlackCatRules.step(step) >= 2 && c.traits ? (float) Math.max(0, Math.min(1, c.pounceDistance)) : 0);
+        return new Step(id, step, BlackCatRules.step(step) >= 2 && c.traits ? (float) Math.max(0, Math.min(1, c.pounceDistance)) : 0, nightmaresEars());
+    }
+
+    private static final String NIGHTMARES = "com.github.hvnbael.trnightmare.feature.cosmetic.race.RaceCosmetics";
+    private static Boolean patched;
+    private static java.lang.reflect.Method cosmeticId;
+
+    /** True while TR Nightmares still draws its own ears and tail on the line: switched back on, or its version does not take our patch ({@code NightmareCosmeticsMixin}). */
+    private static boolean nightmaresEars() {
+        if (!net.neoforged.fml.ModList.get().isLoaded("trnightmare")) return false;
+        if (patched == null) {
+            try {
+                patched = java.util.Arrays.stream(Class.forName(NIGHTMARES).getDeclaredMethods()).anyMatch(m -> m.getName().contains("blackCatEars"));
+            } catch (ReflectiveOperationException | LinkageError e) {
+                patched = true;                                          // a version without these cosmetics: nothing of theirs to hide
+            }
+            com.mojang.logging.LogUtils.getLogger().info("Black Cat: TR Nightmares ears and tail {}", patched ? "give way to ours" : "could not be replaced, ours stay hidden");
+        }
+        return !patched || !BlackCatConfig.get().replaceNightmaresEars;
+    }
+
+    /** Asked by the mixin: is this TR Nightmares cosmetic its default beast ears or tail, on a player of the line? */
+    public static boolean replaces(net.minecraft.world.entity.LivingEntity e, Object cosmetic) {
+        if (!(e instanceof net.minecraft.world.entity.player.Player) || !BlackCatConfig.get().replaceNightmaresEars || BlackCat.rankOf(e) == 0) return false;
+        try {
+            if (cosmeticId == null) cosmeticId = cosmetic.getClass().getMethod("id");
+            String id = String.valueOf(cosmeticId.invoke(cosmetic));
+            return id.equals("trnightmare:beastfolk/ears") || id.equals("trnightmare:beastfolk/tail");
+        } catch (ReflectiveOperationException ex) {
+            return false;
+        }
     }
 
     static void register(IEventBus bus) {

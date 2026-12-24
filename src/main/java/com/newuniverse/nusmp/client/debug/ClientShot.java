@@ -375,7 +375,40 @@ public final class ClientShot {
             case 417 -> { shot(mc, "blackcat_14_dagger_first_person"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 418; wait = 15; }
             case 418 -> { shot(mc, "blackcat_15_dagger_third_person"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shinsoNumbers(true); stage = 419; wait = 10; }
             case 419 -> { shot(mc, "blackcat_16_display_new"); mc.getToasts().clear(); shinsoNumbers(false); stage = 420; wait = 10; }
-            case 420 -> { shot(mc, "blackcat_17_display_old"); shinsoNumbers(true); stage = 99; wait = 10; }
+            case 420 -> { shot(mc, "blackcat_17_display_old"); shinsoNumbers(true); stage = 421; wait = 10; }
+            case 421 -> {                                                                    // the race skills: charges, mark, dodge, roar, prowl, domain, and their page in Tensura's skill menu
+                onServer(mc, p, sp -> {
+                    sp.setItemInHand(net.minecraft.world.InteractionHand.MAIN_HAND, net.minecraft.world.item.ItemStack.EMPTY);
+                    com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp);
+                });
+                stage = 422; wait = 45;
+            }
+            case 422 -> { shot(mc, "blackcat_18_charges_first_person"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 423; wait = 25; }
+            case 423 -> { shot(mc, "blackcat_19_charges_third_person"); catShot(mc, p, "foe"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 424; wait = 20; }
+            case 424 -> { catShot(mc, p, "mark"); stage = 425; wait = 6; }
+            case 425 -> { shot(mc, "blackcat_20_predators_mark"); stage = 426; wait = 25; }
+            case 426 -> { catShot(mc, p, "reflex"); stage = 427; wait = 5; }
+            case 427 -> { shot(mc, "blackcat_21_reflex_first_person"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 428; wait = 20; }
+            case 428 -> { catShot(mc, p, "reflex"); stage = 429; wait = 6; }
+            case 429 -> { shot(mc, "blackcat_22_reflex_third_person"); stage = 430; wait = 20; }
+            case 430 -> { catShot(mc, p, "roar"); stage = 431; wait = 12; }
+            case 431 -> { shot(mc, "blackcat_23_roar_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 432; wait = 40; }
+            case 432 -> { catShot(mc, p, "roar"); stage = 433; wait = 14; }
+            case 433 -> { shot(mc, "blackcat_24_roar_front"); stage = 434; wait = 40; }
+            case 434 -> { catShot(mc, p, "prowl"); stage = 435; wait = 8; }
+            case 435 -> { shot(mc, "blackcat_25_prowl_closes"); stage = 436; wait = 9; }
+            case 436 -> { shot(mc, "blackcat_26_prowl_gone"); catShot(mc, p, "foe"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); thunder(mc, p, 0); stage = 437; wait = 100; }
+            case 437 -> { shot(mc, "blackcat_27_domain_a"); stage = 438; wait = 6; }
+            case 438 -> { shot(mc, "blackcat_28_domain_b"); stage = 439; wait = 6; }
+            case 439 -> {
+                shot(mc, "blackcat_29_domain_c");
+                onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "kill @e[tag=shot]"));
+                mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.getToasts().clear();
+                skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.INTRINSIC, "sovereigns_domain");
+                stage = 440; wait = 10;
+            }
+            case 440 -> { shot(mc, "blackcat_30_menu_intrinsic"); skillPage(mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType.EXTRA, "shadow_prowl"); stage = 441; wait = 10; }
+            case 441 -> { shot(mc, "blackcat_31_menu_extra"); mc.setScreen(null); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -894,6 +927,36 @@ public final class ClientShot {
             say("blackcat: mode " + mode + (i == null ? ": the player does NOT have the skill" : " pressed"));
             if (i != null) com.newuniverse.nusmp.blackcat.BlackCatAwakening.press(sp, i, mode);
         });
+    }
+
+    /** One moment of the race skills, on the server, by the real skill; only the dodge is shown without its one-in-ten luck. */
+    private static void catShot(Minecraft mc, net.minecraft.world.entity.player.Player p, String what) {
+        onServer(mc, p, sp -> {
+            var cmd = sp.createCommandSourceStack().withPermission(2);
+            var foe = sp.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.monster.Husk.class, sp.getBoundingBox().inflate(8)).stream().findFirst().orElse(null);
+            var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
+            var i = skills.getSkill((what.equals("roar") ? com.newuniverse.nusmp.skill.BlackCatSkills.CELESTIAL_ROAR : com.newuniverse.nusmp.skill.BlackCatSkills.SHADOW_PROWL).getId()).orElse(null);
+            com.newuniverse.nusmp.blackcat.BlackCat.readyForShot(sp);
+            switch (what) {
+                case "foe" -> {
+                    sp.server.getCommands().performPrefixedCommand(cmd, "kill @e[tag=shot]");
+                    sp.server.getCommands().performPrefixedCommand(cmd, "summon minecraft:husk ~ ~ ~2.6 {NoAI:1b,Silent:1b,Rotation:[180f,0f],Tags:[\"shot\"],attributes:[{id:\"minecraft:generic.max_health\",base:1000}],Health:1000f}");
+                }
+                case "mark" -> {
+                    if (foe == null) { say("blackcat: no foe"); return; }
+                    for (int n = 0; n < 6; n++) { float hp = foe.getHealth(); foe.invulnerableTime = 0; foe.hurt(sp.damageSources().playerAttack(sp), 10); say("blackcat: hit " + (n + 1) + " of 10 did " + (hp - foe.getHealth())); }
+                }
+                case "reflex" -> com.newuniverse.nusmp.vfx.VfxSpawn.send(sp.serverLevel(), com.newuniverse.nusmp.vfx.VfxShape.CAT_REFLEX, sp.position(), sp.position().add(0, 0, 2.6), 0xFF9650EB, 14, 1.0F);
+                default -> { say("blackcat: " + what + (i == null ? ": the player does NOT have the skill" : " pressed")); if (i != null) i.getSkill().onPressed(i, sp, 0, 0); }
+            }
+        });
+    }
+
+    /** Tensura's own page of one skill type with a race skill picked. */
+    private static void skillPage(Minecraft mc, io.github.manasmods.tensura.ability.skill.Skill.SkillType type, String id) {
+        var s = new io.github.manasmods.tensura.client.screen.AbilitySelectionScreen(io.github.manasmods.tensura.client.screen.AbilityCategoriesScreen.AbilityType.SKILL, type, null);
+        mc.setScreen(s);
+        s.abilities.stream().filter(a -> a.getSkillId().getPath().equals(id)).findFirst().ifPresentOrElse(a -> s.selectedAbility = a, () -> say("blackcat: " + id + " is NOT on the page"));
     }
 
     /** The numbers the owner had on screen, in the new small or the old large Shinso display. */

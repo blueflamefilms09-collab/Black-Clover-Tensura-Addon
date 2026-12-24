@@ -45,6 +45,7 @@ public final class BlackCat {
         BlackCatTraits.register(NeoForge.EVENT_BUS);
         com.newuniverse.nusmp.skill.BlackCatSkills.init();          // before the skill registry opens
         BlackCatAwakening.register(NeoForge.EVENT_BUS);
+        BlackCatArts.register(NeoForge.EVENT_BUS);
         NeoForge.EVENT_BUS.addListener(BlackCat::onCommands);
         NeoForge.EVENT_BUS.addListener((ServerStartedEvent e) -> syncMenu());
         BlackCatSelfTests.register();
@@ -54,7 +55,7 @@ public final class BlackCat {
     public static int stepOf(ServerPlayer p) { return BlackCatRules.step(rankOf(p)); }
 
     /** The player's race of the line, 1 to 6, 0 when not on it. */
-    public static int rankOf(ServerPlayer p) {
+    public static int rankOf(net.minecraft.world.entity.LivingEntity p) {
         try {
             return BlackCatRules.rank(RaceAPI.getRaceFrom(p).getRace().map(r -> r.getRaceId().toString()).orElse(null));
         } catch (RuntimeException | LinkageError e) {
@@ -63,7 +64,7 @@ public final class BlackCat {
     }
 
     /** The screenshot run ({@code client/debug/ClientShot}): what {@code /blackcat ready} does. */
-    public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); }
+    public static void readyForShot(ServerPlayer p) { BlackCatAwakening.ready(p); BlackCatArts.ready(p); }
 
     /** True when the server forbids this player a grimoire (asked by {@code GrimoireAcceptance}). */
     public static boolean grimoireForbidden(ServerPlayer p) { return !BlackCatConfig.get().allowGrimoire && stepOf(p) > 0; }
@@ -105,7 +106,8 @@ public final class BlackCat {
                     BlackCatTraits.ready(EntityArgument.getPlayer(c, "player"));
                     BlackCatAwakening.ready(EntityArgument.getPlayer(c, "player"));
                     BlackCatBond.ready(EntityArgument.getPlayer(c, "player"));
-                    return say(c, "Hunter's Nose, Death's Edge, Black Thunder and the sword bond are ready again");
+                    BlackCatArts.ready(EntityArgument.getPlayer(c, "player"));
+                    return say(c, "Hunter's Nose, Death's Edge, Black Thunder, the race skills and the sword bond are ready again; Storm Charge is full");
                 })))
                 .then(Commands.literal("evolve").then(Commands.argument("player", EntityArgument.player()).executes(BlackCat::evolve))));
     }

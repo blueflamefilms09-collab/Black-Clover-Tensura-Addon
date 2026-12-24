@@ -47,6 +47,19 @@ jobs:
           raise SystemExit("no TerraBlender jar found")
           PY2
 
+      - name: TR Nightmares with its library, only for the token [with-nightmares] (its ears and tail must give way to the Black Cat's own; nothing of it is kept)
+        if: contains(github.event.head_commit.message, '[with-nightmares]')
+        run: |
+          curl -fsSL -o run/client/mods/trnightmare.jar https://www.cursemaven.com/curse/maven/trnightmare-1253768/9836905/trnightmare-1253768-9836905.jar
+          python3 - <<'PY3'
+          import json, urllib.parse, urllib.request
+          q = urllib.parse.urlencode({"loaders": json.dumps(["neoforge"]), "game_versions": json.dumps(["1.21.1"])})
+          req = urllib.request.Request("https://api.modrinth.com/v2/project/text-animator/version?" + q, headers={"User-Agent": "nusmp-ci-clientshot/1.0"})
+          f = json.load(urllib.request.urlopen(req, timeout=60))[0]["files"][0]
+          urllib.request.urlretrieve(f["url"], "run/client/mods/" + f["filename"])
+          print("downloaded", f["filename"])
+          PY3
+
       - name: Run the client and take the screenshots
         env:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}

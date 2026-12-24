@@ -20,6 +20,7 @@ final class BlackCatSelfTests {
         SelfTests.register("blackcat.races", BlackCatSelfTests::races);
         SelfTests.register("blackcat.player", BlackCatSelfTests::player);
         SelfTests.register("blackcat.awakening", BlackCatSelfTests::awakening);
+        SelfTests.register("blackcat.skills", BlackCatSelfTests::skills);
     }
 
     private static Result races(MinecraftServer server) {
@@ -34,6 +35,41 @@ final class BlackCatSelfTests {
             if (BlackCatDeeds.requirements(step, null).isEmpty()) return Result.fail("step " + step + " has no requirements");
         }
         return Result.ok("six races registered, save and load, beastfolk family, requirements listed");
+    }
+
+    /** The six race skills: which rank has which, and their numbers on a hit. */
+    private static Result skills(MinecraftServer server) {
+        BlackCatConfig c = BlackCatConfig.get();
+        if (!c.enabled || !c.raceSkills) return Result.ok("turned off on this server");
+        if (c.traits) for (int rank = 1; rank <= BlackCatRules.RANKS; rank++) {
+            int want = new int[]{2, 3, 5, 6, 8, 9}[rank - 1], got = BlackCatArts.skills(rank).size();
+            if (got != want) return Result.fail("rank " + rank + " has " + got + " race skills, not " + want);
+        }
+        ServerLevel level = server.overworld();
+        Vec3 at = Vec3.atCenterOf(level.getSharedSpawnPos()).add(0, 2, 0);
+        ServerPlayer p = SelfTests.standIn(level, "black_cat_arts", at.x, at.y, at.z);
+        if (!RaceAPI.getRaceFrom(p).setRace(BlackCatRaces.get(6), false)) return Result.ok("ranks checked; hits NOT exercised (the stand-in has no ManasCore race storage)");
+        try {
+            var foe = net.minecraft.world.entity.EntityType.HUSK.create(level);
+            foe.setPos(at.x + 1, at.y, at.z);
+            BlackCatArts.prowl(p, com.newuniverse.nusmp.skill.BlackCatSkills.SHADOW_PROWL.get().createDefaultInstance());
+            if (!p.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)) return Result.fail("Shadow Prowl does not hide");
+            float first = BlackCatArts.strike(p, foe, 10), second = BlackCatArts.strike(p, foe, 10);
+            if (Math.abs(first - 10 * (1 + c.prowlHit)) > 0.01 || p.hasEffect(net.minecraft.world.effect.MobEffects.INVISIBILITY)) return Result.fail("the hit out of the shadow did " + first + " or did not end it");
+            if (Math.abs(second - 10 * (1 + c.markPerHit)) > 0.01) return Result.fail("the second hit did " + second);
+            float last = 0;
+            for (int i = 0; i < 9; i++) last = BlackCatArts.strike(p, foe, 10);
+            if (Math.abs(last - 10 * (1 + c.markMax * c.markPerHit)) > 0.01) return Result.fail("the full mark did " + last);
+            BlackCatArts.ready(p);
+            float bolt = BlackCatArts.discharge(p, foe);
+            if (Math.abs(bolt - Math.min(9, c.stormChargeMax) * c.stormChargeDamage) > 0.01 || BlackCatArts.discharge(p, foe) != 0) return Result.fail("the charges did " + bolt + " or were not spent");
+            BlackCatArts.roar(p, com.newuniverse.nusmp.skill.BlackCatSkills.CELESTIAL_ROAR.get().createDefaultInstance());
+            return Result.ok("two to nine skills by rank; prowl " + first + ", second hit " + second + ", full mark " + last + ", charges " + bolt);
+        } finally {
+            p.removeAllEffects();
+            BlackCatArts.forget(p);
+            RaceAPI.getRaceFrom(p).setRace(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("tensura", "human"), false);
+        }
     }
 
     private static Result awakening(MinecraftServer server) {

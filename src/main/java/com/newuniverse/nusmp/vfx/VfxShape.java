@@ -591,7 +591,16 @@ public enum VfxShape {
     BLACK_THUNDER_BURST,
     BLACK_THUNDER_STEP,
     BLACK_THUNDER_FANG,
-    BLACK_THUNDER_ARC;
+    BLACK_THUNDER_ARC,
+    // ---- Black Cat race skills, same layer: CAT_REFLEX the after-image of a dodge (to = the attacker), CAT_SHADOW_PROWL the shadow closing over her, CAT_PREDATOR_MARK (follows the foe; power = claw marks + its height / 10),
+    // CAT_STORM_CHARGE (follows, power = charges), CAT_CELESTIAL_ROAR (power = range / 8), CAT_SOVEREIGN_DOMAIN (follows, power = range / 10), CAT_SOVEREIGN_STRIKE (from = the foe's feet, to = the caster).
+    CAT_REFLEX,
+    CAT_SHADOW_PROWL,
+    CAT_PREDATOR_MARK,
+    CAT_STORM_CHARGE,
+    CAT_CELESTIAL_ROAR,
+    CAT_SOVEREIGN_DOMAIN,
+    CAT_SOVEREIGN_STRIKE;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

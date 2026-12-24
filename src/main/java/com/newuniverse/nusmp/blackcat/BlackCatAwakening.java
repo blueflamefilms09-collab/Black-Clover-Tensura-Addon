@@ -73,19 +73,28 @@ public final class BlackCatAwakening {
         return skills == null ? null : skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).orElse(null);
     }
 
-    /** The skill follows the race: step 3 has it, everyone else does not. */
+    /** The skills follow the race: each rank has its own and those before it, everyone else none. */
     static void reconcile(ServerPlayer p) {
         try {
             Skills skills = SkillAPI.getSkillsFrom(p);
             if (skills == null) return;
             BlackCatConfig c = BlackCatConfig.get();
-            boolean want = c.enabled && c.awakening && BlackCat.stepOf(p) == 3;
+            int rank = BlackCat.rankOf(p);
+            List<io.github.manasmods.manascore.skill.api.ManasSkill> arts = BlackCatArts.skills(rank);
+            for (BlackCatSkills.Art a : BlackCatSkills.ARTS) {
+                var art = a.skill();
+                boolean wanted = arts.contains(art.get());
+                if (wanted == skills.getSkill(art.getId()).isPresent()) continue;
+                if (wanted) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(art.get()), Component.translatableWithFallback("anime_multiverse.black_cat.skill.learned", "New race skill: %s. Read about it in the skill menu.", art.get().getName()));
+                else skills.forgetSkill(art.getId());
+            }
+            boolean want = c.enabled && c.awakening && BlackCatRules.step(rank) == 3;
             boolean has = skills.getSkill(BlackCatSkills.BLACK_THUNDER.getId()).isPresent();
             if (want == has) return;
             if (want) skills.learnSkill(com.newuniverse.nusmp.skill.FreeLearn.of(BlackCatSkills.BLACK_THUNDER.get()), Component.translatableWithFallback("anime_multiverse.black_cat.awakening.learned", "The black thunder answers you."));
             else { end(p, false); skills.forgetSkill(BlackCatSkills.BLACK_THUNDER.getId()); }
         } catch (RuntimeException | LinkageError e) {
-            com.mojang.logging.LogUtils.getLogger().warn("Black Thunder: skill not updated ({})", e.toString());
+            com.mojang.logging.LogUtils.getLogger().warn("Black Cat: skills not updated ({})", e.toString());
         }
     }
 
@@ -108,7 +117,7 @@ public final class BlackCatAwakening {
         else fang(p, instance, c);
     }
 
-    private static void fail(ServerPlayer p, String key, String text) {
+    static void fail(ServerPlayer p, String key, String text) {
         p.displayClientMessage(Component.translatableWithFallback("anime_multiverse.black_cat.awakening." + key, text), true);
     }
 
@@ -155,9 +164,10 @@ public final class BlackCatAwakening {
         if (c.awakeningHpEverySeconds > 0 && !p.isCreative() && ran > 0 && ran % (c.awakeningHpEverySeconds * 20L) == 0)
             p.setHealth((float) Math.max(Math.min(2, p.getHealth()), p.getHealth() - c.awakeningHpCost));
         arcs(p);
+        BlackCatArts.domain(p);
     }
 
-    private static boolean foe(ServerPlayer p, LivingEntity t) {
+    static boolean foe(ServerPlayer p, LivingEntity t) {
         if (t == p || !t.isAlive() || t.isAlliedTo(p)) return false;
         return t instanceof Player other ? p.canHarmPlayer(other) : t instanceof Enemy;
     }

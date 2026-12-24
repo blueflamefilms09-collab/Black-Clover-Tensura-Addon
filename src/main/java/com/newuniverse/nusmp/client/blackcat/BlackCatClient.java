@@ -52,6 +52,7 @@ public final class BlackCatClient {
     private static final Map<UUID, Integer> STEPS = new HashMap<>();
     private static final Map<UUID, Sway> SWAYS = new HashMap<>();
     private static float pounce;
+    private static boolean theirs;
     private static final Map<Integer, Parts> CACHE = new HashMap<>();
     private static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(NUSMP.MODID, "textures/entity/black_cat_parts.png");
 
@@ -61,6 +62,7 @@ public final class BlackCatClient {
     static void setup(FMLClientSetupEvent e) {
         BlackCatLook.clientSink = m -> {
             if (m.step() == 0) { STEPS.remove(m.player()); SWAYS.remove(m.player()); } else STEPS.put(m.player(), m.step());
+            theirs = m.theirs();
             var me = Minecraft.getInstance().player;
             if (me != null && me.getUUID().equals(m.player())) pounce = m.pounce();
         };
@@ -70,6 +72,11 @@ public final class BlackCatClient {
             var v = jump.getEntity().getDeltaMovement();
             double k = 1 + pounce * 2.2;
             jump.getEntity().setDeltaMovement(v.x * k, v.y, v.z * k);
+        });
+        // Shadow Prowl: vanilla invisibility leaves armour and held items in the air, so a Black Cat nobody may see is not drawn at all (you still see your own faint self)
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderPlayerEvent.Pre r) -> {
+            var me = Minecraft.getInstance().player;
+            if (STEPS.getOrDefault(r.getEntity().getUUID(), 0) >= 2 && me != null && r.getEntity() != me && r.getEntity().isInvisibleTo(me)) r.setCanceled(true);
         });
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut out) -> { STEPS.clear(); SWAYS.clear(); pounce = 0; });
     }
@@ -82,7 +89,7 @@ public final class BlackCatClient {
 
     private static boolean shown() {
         BlackCatLook.Show s = BlackCatLook.SHOW.get();
-        return s == BlackCatLook.Show.ON || s == BlackCatLook.Show.AUTO && !net.neoforged.fml.ModList.get().isLoaded("trnightmare");
+        return s == BlackCatLook.Show.ON || s == BlackCatLook.Show.AUTO && !theirs;
     }
 
     private static Parts parts(int step) {
@@ -123,7 +130,7 @@ public final class BlackCatClient {
             names.add(name);
         }
         if (step >= 5) {
-            CubeListBuilder eyes = CubeListBuilder.create().texOffs(48, 0).addBox(-3, -4, -4.02F, 2, 2, 0).texOffs(48, 0).addBox(1, -4, -4.02F, 2, 2, 0);
+            CubeListBuilder eyes = CubeListBuilder.create().texOffs(80, 0).addBox(-3, -4, -4.02F, 2, 2, 0).texOffs(84, 0).addBox(1, -4, -4.02F, 2, 2, 0);
             head.addOrReplaceChild("eyes", eyes, PartPose.ZERO);
         }
         ModelPart baked = LayerDefinition.create(mesh, 128, 16).bakeRoot();
