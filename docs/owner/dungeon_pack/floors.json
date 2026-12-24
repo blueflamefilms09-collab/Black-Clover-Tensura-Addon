@@ -1,0 +1,54 @@
+{
+  "_note": "Dungeon Rework Pack, 02. Every number is a PROPOSAL until the owner says yes. Floors are counted per road (Holy +n, Abyssal -n use the same band by |n|). Health/damage multipliers stack ON TOP of today's DepthRules/FoundryScaling/Threat Match (Threat Match planned, not built); they never lower anything.",
+  "curve": {
+    "monster_health_mult": "1 + 0.004*f + 0.25*log10(1+f)   (f = |floor|; f=1: 1.08, 10: 1.30, 100: 1.90, 1000: 5.75)",
+    "monster_damage_mult": "1 + 0.0015*f + 0.12*log10(1+f)  (f=1: 1.04, 10: 1.14, 100: 1.39, 1000: 2.86)",
+    "trap_damage_share_of_max_health": "min(0.30, 0.06 + 0.024*log2(1+f/10))  (f=1: 0.063, 100: 0.143, 1000: 0.22; the hit cap still applies)",
+    "boss_health_in_G": "listed per boss; G = GuardianScaling.rawHealth at the boss floor",
+    "monotone_rule": "Every multiplier is a non-decreasing function of f. A JUnit test must assert value(f+1) >= value(f) for f in 1..1000, the same as BalanceExpectTest does today.",
+    "weak_player_rule": "A player at 20,000 EP or less sees no more than today's numbers on floors 1-10 (training band): the multipliers there are capped at 1.0 for them."
+  },
+  "bands": [
+    {"band": "training", "floors": [1, 10], "theme_holy": "Aincrad's first floors (stone, torches, kobolds)", "theme_abyssal": "Goblin warrens (mud, bones, crude traps)",
+     "guaranteed_squads": 3, "squad_size": [3, 4], "elites_per_floor": 1, "elite_traits": 1, "trait_pool": "gentle",
+     "random_dm_roll": "on, today's rules", "traps_per_floor": 2, "floor_goal": "any one of the 6 basic goals", "overstay_minutes": 15, "overstay_boss": "juggernaut",
+     "entry_ep": 0, "safe_rooms": 2},
+    {"band": "low", "floors": [11, 50], "theme_holy": "Fairy Tail guild ruins, sky bridges", "theme_abyssal": "Tensura labyrinth upper floors (insects, A-rank beasts)",
+     "guaranteed_squads": 4, "squad_size": [4, 5], "elites_per_floor": 2, "elite_traits": 1, "trait_pool": "gentle+medium",
+     "random_dm_roll": "on", "traps_per_floor": 3, "floor_goal": "one of 6", "overstay_minutes": 15, "overstay_boss": "juggernaut",
+     "entry_ep": 50000, "safe_rooms": 2},
+    {"band": "mid", "floors": [51, 100], "theme_holy": "Made in Abyss edge (vertical shafts, Ozen's watch)", "theme_abyssal": "Great Tomb (Nazarick-style halls)",
+     "guaranteed_squads": 5, "squad_size": [4, 6], "elites_per_floor": 2, "elite_traits": 1, "trait_pool": "gentle+medium+anti_flight",
+     "random_dm_roll": "on", "traps_per_floor": 4, "floor_goal": "one of 6, two on every 5th floor", "overstay_minutes": 14, "overstay_boss": "juggernaut",
+     "entry_ep": 50000, "safe_rooms": 2},
+    {"band": "deep", "floors": [101, 200], "theme_holy": "Sky citadels", "theme_abyssal": "Demon foundries",
+     "guaranteed_squads": 5, "squad_size": [5, 6], "elites_per_floor": 3, "elite_traits": 2, "trait_pool": "all but rare",
+     "random_dm_roll": "on", "traps_per_floor": 4, "floor_goal": "two of 6", "overstay_minutes": 13, "overstay_boss": "beretta",
+     "entry_ep": 50000, "safe_rooms": 1},
+    {"band": "abyss", "floors": [201, 400], "theme_holy": "Crystal sanctums", "theme_abyssal": "Drowned temples",
+     "guaranteed_squads": 6, "squad_size": [5, 7], "elites_per_floor": 3, "elite_traits": 2, "trait_pool": "all but rare",
+     "random_dm_roll": "on", "traps_per_floor": 5, "floor_goal": "two of 6", "overstay_minutes": 12, "overstay_boss": "crimson_splitjaw",
+     "entry_ep": 50000, "safe_rooms": 1},
+    {"band": "legend", "floors": [401, 700], "theme_holy": "Celestial courts", "theme_abyssal": "Hell pits",
+     "guaranteed_squads": 6, "squad_size": [6, 8], "elites_per_floor": 4, "elite_traits": 3, "trait_pool": "all",
+     "random_dm_roll": "on", "traps_per_floor": 5, "floor_goal": "two of 6", "overstay_minutes": 11, "overstay_boss": "the_patient_eye",
+     "entry_ep": 50000, "safe_rooms": 1},
+    {"band": "genesis", "floors": [701, 1000], "theme_holy": "Throne of light", "theme_abyssal": "Qliphoth roots",
+     "guaranteed_squads": 7, "squad_size": [6, 8], "elites_per_floor": 4, "elite_traits": 3, "trait_pool": "all",
+     "random_dm_roll": "on", "traps_per_floor": 6, "floor_goal": "three of 6", "overstay_minutes": 10, "overstay_boss": "the_second_party",
+     "entry_ep": 50000, "safe_rooms": 1}
+  ],
+  "stairs_rule": {
+    "goals": ["marked_hunt", "key_run", "hold_the_point", "three_seals", "floor_puzzle", "monster_rex"],
+    "timeout_minutes": 10,
+    "timeout_effect": "stairs open anyway, the floor's first-clear prize is lost",
+    "cleared_floor_stays_open": true,
+    "unstuck_always_works": true,
+    "setting_old_way": "earnedStairs = false"
+  },
+  "roads": {
+    "recommendation": "keep_two_roads",
+    "existing_parties": "keep their road, floor and Directional Lock; nothing is rebuilt",
+    "setting": "roadMode = two_roads | one_road (one_road only for NEW worlds)"
+  }
+}
