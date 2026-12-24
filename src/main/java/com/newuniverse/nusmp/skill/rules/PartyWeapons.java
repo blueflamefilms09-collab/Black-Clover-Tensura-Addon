@@ -31,11 +31,12 @@ public final class PartyWeapons {
     /** Every move id the rules name for a hero (for the test). */
     public static Set<String> listed(String hero) { Rule r = RULES.get(hero); return r == null ? Set.of() : r.moves(); }
 
-    private static final Pattern SWORD = Pattern.compile("(sword|katana|blade|rapier)$"), AXE = Pattern.compile("(^|_|great|battle)axe$"), BOW = Pattern.compile("bow$"),
-        STAFF = Pattern.compile("(staff|wand|scepter|sceptre)$|^(staff|wand|scepter|sceptre)_of?_"), TRIDENT = Pattern.compile("trident$|(sword|katana|blade|rapier)$");
+    private static final Pattern P_SWORD = Pattern.compile("(sword|katana|blade|rapier)$"), P_AXE = Pattern.compile("(^|_|great|battle)axe$"), P_BOW = Pattern.compile("bow$"),
+        P_STAFF = Pattern.compile("(staff|wand|scepter|sceptre)$|^(staff|wand|scepter|sceptre)_of?_"), P_TRIDENT = Pattern.compile("trident$|(sword|katana|blade|rapier)$");
 
     /** True when an item's id reads as that weapon, so this mod's and other mods' weapons count without a list (a staff charm or a bowl does not). */
     public static boolean named(Weapon w, String path) {
-        return switch (w) { case SWORD -> SWORD; case AXE -> AXE; case STAFF -> STAFF; case BOW -> BOW; case TRIDENT -> TRIDENT; }.matcher(path).find();
+        Pattern x = switch (w) { case SWORD -> P_SWORD; case AXE -> P_AXE; case STAFF -> P_STAFF; case BOW -> P_BOW; case TRIDENT -> P_TRIDENT; };
+        return x.matcher(path).find();
     }
 }
