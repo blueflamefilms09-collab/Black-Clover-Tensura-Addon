@@ -440,11 +440,12 @@ public final class ClientShot {
             case 131 -> { shot(mc, "system_avatars_24_wings_folded"); wingBeat(mc, p); stage = 132; wait = 9; }
             case 132 -> { shot(mc, "system_avatars_25_wings_beat"); stage = 133; wait = 5; }
             case 133 -> { shot(mc, "system_avatars_26_wings_beat"); style(mc, p, 180, new int[]{9, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); stage = 159; wait = 20; }
-            case 159 -> { shot(mc, "system_avatars_52_harpy_folded"); push(mc, p, .7, .1, 0); wingBeat(mc, p); stage = 160; wait = 6; }
-            case 160 -> { shot(mc, "system_avatars_53_hair_moving"); push(mc, p, 0, .9, 0); stage = 161; wait = 7; }
-            case 161 -> { shot(mc, "system_avatars_54_in_the_air"); stage = 162; wait = 11; }
-            case 162 -> { shot(mc, "system_avatars_55_falling"); style(mc, p, 90, new int[]{9, 0, 0, 0, 0}, new int[]{7, 0, 0, 0, 0}, new int[]{21, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); push(mc, p, 0, 0, -45); stage = 163; wait = 20; }
-            case 163 -> { shot(mc, "system_avatars_56_looking_up"); style(mc, p, 30, new int[]{8, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{15, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); stage = 164; wait = 20; }
+            case 159 -> { shot(mc, "system_avatars_52_harpy_folded"); stage = 165; wait = 32; }      // it stretches its wings for 29 ticks now and then: one of the two pictures shows them folded
+            case 165 -> { shot(mc, "system_avatars_58_harpy_folded"); push(mc, p, .7, .1, 0); wingBeat(mc, p); stage = 160; wait = 6; }
+            case 160 -> { shot(mc, "system_avatars_53_hair_moving"); push(mc, p, 0, .45, 0); stage = 161; wait = 4; }
+            case 161 -> { shot(mc, "system_avatars_54_in_the_air"); stage = 162; wait = 5; }
+            case 162 -> { shot(mc, "system_avatars_55_falling"); style(mc, p, 90, new int[]{9, 0, 0, 0, 0}, new int[]{16, 0, 0, 0, 0}, new int[]{21, 0, 0, 0, 0}, "HUMAN", "HUMAN", "ELF"); push(mc, p, 0, 0, -45); stage = 163; wait = 20; }
+            case 163 -> { shot(mc, "system_avatars_56_looking_up"); style(mc, p, 30, new int[]{8, 0, 0, 0, 0}, new int[]{0, 0, 0, 0, 0}, new int[]{15, 0, 0, 0, 0}, "HUMAN", "HARPY", "ELF"); push(mc, p, 0, 0, 0); stage = 164; wait = 20; }
             case 164 -> { shot(mc, "system_avatars_57_fronts"); style(mc, p, 0, new int[5], new int[5], new int[5], "GIANT", "WIGHT", "VAMPIRE"); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); avatarScene(mc, p, AvatarShots::open); stage = 116; wait = 40; }
             case 116 -> { mc.getToasts().clear(); avatarScene(mc, p, AvatarShots::answer); stage = 103; wait = 15; }
             case 103 -> { shot(mc, "system_avatars_1_web"); avatarScene(mc, p, sp -> AvatarShots.maker(sp)); stage = 109; wait = 30; }
@@ -814,6 +815,7 @@ public final class ClientShot {
             for (var i : SHOWN) {
                 var body = com.newuniverse.nusmp.skill.avatarpath.AvatarPathService.body(sp.server, sp.getUUID(), i);
                 if (body == null) continue;
+                body.setNoAi(pitch != 0);                         // or it looks straight ahead again at once
                 body.setXRot(pitch);
                 body.setDeltaMovement(net.minecraft.world.phys.Vec3.directionFromRotation(0, body.getYRot()).scale(along).add(0, up, 0));
                 body.hurtMarked = true;

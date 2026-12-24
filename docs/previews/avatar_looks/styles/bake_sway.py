@@ -55,10 +55,10 @@ def harpy():
         x, y, wide, h = at[n]; L = min(wide, sz[0]); a = x + wide - L; f = lambda *t: {"uv": list(t[:2]), "uv_size": list(t[2:])}
         return {"origin": R(o + lo), "size": R(sz), "uv": {"north": f(a, y, L, h), "south": f(x + wide, y, -L, h), "up": f(a, y, L, 1), "down": f(a, y + 2, L, 1), "west": f(x + wide - 1, y, 1, h)}}
     B = lambda n, parent, pv, cubes: {"name": n, "pivot": R(pv), "cubes": cubes} | ({"parent": parent} if parent else {})
-    bones = [B("sweep", None, s0, []), B("arm", "sweep", s0, [down(s0, (-.5, -1.2, -1), (W.HUM + 1, 2.4, 2))]), B("fore", "arm", e, [down(e, (-.5, -1, -.9), (W.FORE + 1, 2, 1.8))]), B("hand", "fore", w, [down(w, (-.4, -.8, -.8), (W.HAND, 1.6, 1.6))])]
+    bones = [B("sweep", None, s0, []), B("arm", "sweep", s0, [down(s0, (-.5, -1.2, -.5), (W.HUM + 1, 2.4, 1))]), B("fore", "arm", e, [down(e, (-.5, -1, -.5), (W.FORE + 1, 2, 1))]), B("hand", "fore", w, [down(w, (-.4, -.8, -.5), (W.HAND, 1.6, 1))])]
     for part, o, row, n in (("hand", w, W.PRIM, "long"), ("fore", e, W.SECO, "mid"), ("arm", s0, W.TERT, "mid")):
         for k, (L, a, shut, open_) in enumerate(row):
-            p = o + [a, 0, .11 * k - .3]; c = [quill(p, (0, -1.5, -.2), (L, 3, .4), n)]
+            p = o + [a, 0, .055 * k - .2]; c = [quill(p, (0, -1.5, -.2), (L, 3, .4), n)]
             if k % 2 == 0 or n == "mid": c.append(quill(p, (-.4, -1.5, -.62), (6.5 if n == "long" else 5, 3, 1.24), "cover"))
             bones.append(B(f"feather_{part}{k}_{shut}_{open_}", part, p, c))          # its angle on a folded and on an open wing
     json.dump({"format_version": "1.12.0", "minecraft:geometry": [{"description": {"identifier": "geometry.avatar_harpy_feathers", "texture_width": img.width, "texture_height": img.height}, "bones": bones}]},

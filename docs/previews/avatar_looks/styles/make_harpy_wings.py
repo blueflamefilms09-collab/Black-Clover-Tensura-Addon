@@ -17,7 +17,7 @@ def sheet(col):
     """rows of 3 pixels: long feather, middle feather, covering feather (white), and the down on the bones"""
     P, img, at, y0 = ramp(col, 1.3), Image.new("RGBA", (64, 32)), {}, 0
     dark = [tuple(int(c * .52) for c in q) for q in P]
-    for n, L, m, tip in (("long", 18, P, dark), ("mid", 12, P, dark), ("cover", 7, WHITE, P)):
+    for n, L, m, tip in (("long", 18, P, dark), ("mid", 12, P, dark), ("cover", 7, WHITE, [WHITE[max(0, i - 1)] for i in range(5)])):
         for x in range(L):
             for y in range(WIDE):
                 if x == L - 1 and y != 1: continue                             # rounded end
@@ -39,10 +39,10 @@ def wing(raise_, sweep, elbow, wrist, spread, tex, at):
             if n != "down" and f in ("top", "bottom"): U = U * (L - 1) / L        # the end is rounded: no edge past it
             for S in (np.eye(3), F): out.append((S @ (M @ P + o), S @ M @ U, S @ M @ V, S @ M @ N, tex, lu))
     A = ry(sweep) @ rz(raise_); s0 = np.array([1.2, 20.5, 2.8]); B = A @ rz(elbow); e = s0 + A @ np.array([HUM, 0, 0.]); w = e + B @ np.array([FORE, 0, 0.]); C = B @ rz(wrist)
-    put(A, s0, (-.5, -1.2, -1), (HUM + 1, 2.4, 2), "down"); put(B, e, (-.5, -1, -.9), (FORE + 1, 2, 1.8), "down"); put(C, w, (-.4, -.8, -.8), (HAND, 1.6, 1.6), "down")
+    put(A, s0, (-.5, -1.2, -.5), (HUM + 1, 2.4, 1), "down"); put(B, e, (-.5, -1, -.5), (FORE + 1, 2, 1), "down"); put(C, w, (-.4, -.8, -.5), (HAND, 1.6, 1), "down")
     for M, o, row, n in ((C, w, PRIM, "long"), (B, e, SECO, "mid"), (A, s0, TERT, "mid")):
         for k, (L, a, shut, open_) in enumerate(row):
-            G = M @ rz(-(shut + (open_ - shut) * spread)); p = o + M @ np.array([a, 0, .11 * k - .3])
+            G = M @ rz(-(shut + (open_ - shut) * spread)); p = o + M @ np.array([a, 0, .055 * k - .2])
             put(G, p, (0, -WIDE / 2, -.2), (L, WIDE, .4), n, ("right",))
             if k % 2 == 0 or n == "mid": put(G, p, (-.4, -WIDE / 2, -.62), (6.5 if n == "long" else 5, WIDE, 1.24), "cover", ("right",))
     return out
