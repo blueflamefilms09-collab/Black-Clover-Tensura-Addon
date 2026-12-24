@@ -6,3 +6,4 @@
 - Owner also wants armours at the avatar creator outfits' quality (recent weak ones upgraded). Not started.
 - Owner's "why is the jar almost 500 MB?" passed to the main chat.
 - 2026-12-24: owner likes katana, greatsword, spear, scythe samples. Axe blade fixed; bow redone without spikes (A clean, B one wing), waiting. Staff and dagger not judged yet.
+- 2026-12-24: dagger approved. Staff: original head kept (sideways crescent, round moon, ring) on the new pole. Bow string side fixed (checked in the offline render, not in game). Bow A/B still open. Bows need pull1-3 meshes at port time.

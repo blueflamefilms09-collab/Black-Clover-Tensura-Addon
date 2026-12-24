@@ -155,6 +155,26 @@ class Weapon(Sword):
                 p = [np.array((x, y, 0)) + ax * R * sx + np.array((0, R * sy, 0)) for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]
                 for o in (1, -1): self.quad("halo", p, self.rect(at, 9, 9), np.cross(ax, (0, 1, 0)) * o, 2)
 
+    def orb(self, y, r, col, hi, lo, x=0.0, part="orb"):
+        """A round ball of octagonal slices, lit from the top with a soft mottled face."""
+        n = 10
+        for k in range(n):
+            a, b = -math.pi / 2 + math.pi * k / n, -math.pi / 2 + math.pi * (k + 1) / n
+            wa, wb = max(1.2, 2 * r * math.cos(a)), max(1.2, 2 * r * math.cos(b))
+            t = (k + .5) / n                                              # soft at the bottom, bright on top, a few craters
+            v = mix(rgb(lo), rgb(col), t * 2) if t < .5 else mix(rgb(col), rgb(hi), t * 2 - 1)
+            tex = np.zeros((3, 12, 4)); tex[..., :3] = v; tex[..., 3] = 255
+            if k % 3 == 1: tex[1, (k * 5) % 9:(k * 5) % 9 + 3, :3] = mix(v, rgb(lo), .45)
+            gl = tex.copy(); gl[..., 3] = 90                              # the moon gives its own light
+            start = len(self.q)
+            at = (self.x, self.y)
+            self.prism(part, y + r * math.sin(a), y + r * math.sin(b), wa, wa, wa * .29, tex, tex, w1=wb, d1=wb, cx=x)
+            ww = self.glow
+            for q in self.q[start:]:
+                u = np.array(q[4]); x0, y0 = int(u[:, 0].min()), int(u[:, 1].min()); x1, y1 = int(math.ceil(u[:, 0].max())), int(math.ceil(u[:, 1].max()))
+                ww[y0:y1, x0:x1] = [*v, 90]
+            self.q += [(part + "_glow", 2, None, q[3], q[4]) for q in self.q[start:]]
+
     def grip(self, y0, y1, w, same, ito):
         """Ray skin under two crossing cords (the katana's tsuka, any length)."""
         H = y1 - y0; d = w * .72

@@ -114,10 +114,14 @@ def staff_of_moonlight():
     w.pole(10, 168, 6, "26336E", "5A6FBF", "141B40", part="shaft")
     w.blade([(0, 12), (0, 6), (0, 0)], pts((0, 3), (1, 0)), edge="ab", seg=3, pal=pal("5A6884", "B8C6DC", "FFFFFF", "FFFFFF"), part="spike")
     silver = pal("4C5874", "AAB8D4", "FFFFFF", "FFFFFF")
-    for s in (1, -1):                                                    # the crescent, open to the top
-        w.blade([(0, 182), (s * 18, 188), (s * 26, 207), (s * 21, 227), (s * 10, 240)], pts((0, 6), (.45, 8), (1, 0)), pts((0, 4), (.45, 3), (1, 0)), edge="a" if s > 0 else "b",
-                th=2.0, seg=12, pal=silver, hamon=2.0, glow="CFE0FF", aura="4A6CFF" if s > 0 else None)
-    w.gem(209, 19, "CFE0FF", "FFFFFF"); w.band(168, 14, 8, SILVER); w.band(182, 3, 12, SILVER)
+    cy = 214
+    horn = [(20.5 * math.cos(t), cy + 20.5 * math.sin(t)) for t in np.radians(np.linspace(-132, 132, 13))]
+    w.blade(horn, lambda u: 6.2 * math.sin(math.pi * u) ** .7, edge="b", th=2.4, seg=24, pal=silver, hamon=2.0, glow="CFE0FF", aura="4A6CFF", lore=stars("9FB4FF", "FFFFFF", 15), part="crescent")
+    for tip in (horn[0], horn[-1]): w.gem(tip[1], 2.6, "C3CEE8", "FFFFFF", x=tip[0], glow=False)
+    w.orb(cy, 11.5, "E4ECFF", "FFFFFF", "9FB4E8")
+    w.blade([(12.8 * math.cos(t), cy + 12.8 * math.sin(t)) for t in np.radians(np.linspace(-90, 270, 25))], con(.7), edge="", th=.7, seg=28, pal=silver, hamon=0, glow="CFE0FF", part="ring")
+    w.pole(184, 203, 2.2, "AAB8D4", "FFFFFF", "5A6884", part="rod"); w.gem(182, 8, "C3CEE8", "FFFFFF", glow=False)
+    w.band(160, 9, 6.5, SILVER); w.band(169, 2, 9, SILVER); w.band(171, 8, 7, SILVER)
     for k in (0, 1):                                                     # the two night ribbons stay
         w.blade([(math.sin(y * .06 + k * 2.2) * 11, y) for y in range(24, 172, 12)], pts((0, 0), (.2, 1.8), (.8, 1.8), (1, 0)), edge="", th=.7, seg=20,
                 pal=pal("1B2458", "3A4AA0", "9FB4FF", "FFFFFF"), hamon=0, glow="7A8CFF", part="ribbon", z=(k * 2 - 1) * 4,
@@ -161,8 +165,8 @@ def main(out):
         ly, P, _, _ = old["quads"]; body = P[ly == 0].reshape(-1, 3); y0, y1 = body[:, 1].min(), body[:, 1].max()
         kw = {}
         if cls == "bow":                                                 # keep the string on the side the old one is on
-            thin = body[np.abs(body[:, 1] - (y0 + .3 * (y1 - y0))) < .2 * (y1 - y0)]
-            kw["string_side"] = 1 if thin[:, 0].mean() < grip[0] else -1
+            tips = body[np.abs(body[:, 1] - (y0 + y1) / 2) > .47 * (y1 - y0)]
+            kw["string_side"] = 1 if tips[:, 0].mean() > grip[0] else -1
         w, L, grip_px = globals()[i](**kw)
         if grip_px is None:                                              # long hafts: hold the same share of the length as before
             grip_px = (grip[1] - y0) / (y1 - y0) * L
