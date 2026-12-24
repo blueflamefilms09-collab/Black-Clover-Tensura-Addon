@@ -1,0 +1,4 @@
+{"name": "BEFORE: Stonehide Brute, the mod's current files (6 armour groups; vanilla iron sword not drawn)",
+ "skin": "assets:textures/entity/gacha/stonehide.png",
+ "pose": {"arm_r": [10, 6, 0], "arm_l": [0, 6, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/stonehide.geo.json", "tex": "assets:textures/entity/gacha/stonehide_armour.png"}]}

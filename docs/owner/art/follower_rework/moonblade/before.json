@@ -1,0 +1,48 @@
+{
+ "name": "BEFORE: the Moonblade Dancer as he is in the mod",
+ "skin": "assets:textures/entity/gacha/moonblade_dancer.png",
+ "pose": {
+  "arm_r": [
+   18,
+   30,
+   0
+  ],
+  "arm_l": [
+   -10,
+   22,
+   0
+  ],
+  "leg_r": [
+   -8,
+   3,
+   0
+  ],
+  "leg_l": [
+   10,
+   3,
+   0
+  ]
+ },
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "assets:weapon_meshes/waxing_moonblade.txt",
+   "tex": "assets:textures/entity/weapon/waxing_moonblade.png",
+   "glow": "assets:textures/entity/weapon/waxing_moonblade_glow.png",
+   "length": 1.2,
+   "grip": 0.12,
+   "tilt": 80,
+   "twist": 0
+  },
+  {
+   "hand": "l",
+   "mesh": "assets:weapon_meshes/waning_moonblade.txt",
+   "tex": "assets:textures/entity/weapon/waning_moonblade.png",
+   "glow": "assets:textures/entity/weapon/waning_moonblade_glow.png",
+   "length": 1.2,
+   "grip": 0.12,
+   "tilt": 120,
+   "twist": 0
+  }
+ ]
+}

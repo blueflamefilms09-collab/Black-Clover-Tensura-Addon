@@ -1,0 +1,12 @@
+{
+ "cantors_cinderstaff": {
+  "id": "cantors_cinderstaff",
+  "quads": 1147,
+  "layers": {
+   "0": 749,
+   "2": 220,
+   "3": 130,
+   "4": 48
+  },
+  "atlas": 256,
+  "length_blocks": 

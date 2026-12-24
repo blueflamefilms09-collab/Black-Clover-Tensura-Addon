@@ -1,0 +1,7 @@
+{"name": "BEFORE: Winterfang, the mod's current files",
+ "skin": "assets:textures/entity/gacha/winterfang.png",
+ "pose": {"arm_r": [30, 10, 0], "arm_l": [20, 14, 0], "leg_r": [-6, 3, 0], "leg_l": [8, 3, 0]},
+ "pieces": [{"geo": "assets:gacha_parts/winterfang.geo.json", "tex": "assets:textures/entity/gacha/winterfang_parts.png"},
+            {"geo": "assets:gacha_armour/winterfang.geo.json", "tex": "assets:textures/entity/gacha/winterfang_armour.png"}],
+ "weapons": [{"hand": "r", "mesh": "assets:weapon_meshes/rimefang_dagger.txt", "tex": "assets:textures/entity/weapon/rimefang_dagger.png", "glow": "assets:textures/entity/weapon/rimefang_dagger_glow.png", "length": 0.9, "grip": 0.18, "tilt": 70},
+             {"hand": "l", "mesh": "assets:weapon_meshes/rimefang_dagger.txt", "tex": "assets:textures/entity/weapon/rimefang_dagger.png", "glow": "assets:textures/entity/weapon/rimefang_dagger_glow.png", "length": 0.9, "grip": 0.18, "tilt": 70}]}

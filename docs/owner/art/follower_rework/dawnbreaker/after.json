@@ -1,0 +1,40 @@
+{
+ "name": "AFTER (proposal): Dawnbreaker Knight",
+ "skin": "dawnbreaker.png",
+ "slim": false,
+ "pose": {
+  "arm_r": [
+   28,
+   30,
+   0
+  ],
+  "arm_l": [
+   34,
+   16,
+   0
+  ]
+ },
+ "pieces": [
+  {
+   "geo": "dawnbreaker_parts.geo.json",
+   "tex": "dawnbreaker_parts.png",
+   "glow": "dawnbreaker_parts_glow.png"
+  },
+  {
+   "geo": "dawnbreaker_armour.geo.json",
+   "tex": "dawnbreaker_armour.png",
+   "glow": "dawnbreaker_armour_glow.png"
+  }
+ ],
+ "weapons": [
+  {
+   "hand": "r",
+   "mesh": "dawnlight.txt",
+   "tex": "dawnlight.png",
+   "glow": "dawnlight_glow.png",
+   "length": 2.3,
+   "grip": 0.16,
+   "tilt": 66
+  }
+ ]
+}

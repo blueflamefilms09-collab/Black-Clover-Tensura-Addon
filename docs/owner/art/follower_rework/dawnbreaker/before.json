@@ -1,0 +1,4 @@
+{"name": "BEFORE: Dawnbreaker Knight as he is in the mod today",
+ "skin": "assets:textures/entity/gacha/dawnbreaker.png", "slim": false, "pose": {"arm_r": [30, 14, 0], "arm_l": [22, 10, 0]},
+ "pieces": [{"geo": "assets:gacha_armour/dawnbreaker.geo.json", "tex": "assets:textures/entity/gacha/dawnbreaker_armour.png"}],
+ "weapons": [{"hand": "r", "mesh": "assets:weapon_meshes/sunbrand.txt", "tex": "assets:textures/entity/weapon/sunbrand.png", "glow": "assets:textures/entity/weapon/sunbrand_glow.png", "length": 1.9, "grip": 0.13, "tilt": 62}]}

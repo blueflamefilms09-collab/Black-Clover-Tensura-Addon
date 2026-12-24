@@ -1,0 +1,449 @@
+{
+ "format_version": "1.12.0",
+ "minecraft:geometry": [
+  {
+   "description": {
+    "identifier": "geometry.gale_lancer_armour",
+    "texture_width": 128,
+    "texture_height": 128,
+    "visible_bounds_width": 3,
+    "visible_bounds_height": 3.5,
+    "visible_bounds_offset": [
+     0,
+     1.25,
+     0
+    ]
+   },
+   "bones": [
+    {
+     "name": "bipedHead",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorHead",
+     "parent": "bipedHead",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "bipedBody",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "armorBody",
+     "parent": "bipedBody",
+     "pivot": [
+      0,
+      24,
+      0
+     ]
+    },
+    {
+     "name": "bipedRightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "armorRightArm",
+     "parent": "bipedRightArm",
+     "pivot": [
+      -5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -8.4,
+        20.9,
+        -2.5
+       ],
+       "size": [
+        5,
+        3,
+        5
+       ],
+       "uv": [
+        0,
+        0
+       ],
+       "inflate": 0.2,
+       "rotation": [
+        0,
+        0,
+        8
+       ],
+       "pivot": [
+        -5,
+        24,
+        0
+       ]
+      },
+      {
+       "origin": [
+        -7.4,
+        23.3,
+        -3.1
+       ],
+       "size": [
+        2,
+        8,
+        1
+       ],
+       "uv": [
+        20,
+        0
+       ],
+       "inflate": 0,
+       "rotation": [
+        15.8,
+        0,
+        -153.1
+       ],
+       "pivot": [
+        -6.4,
+        23.3,
+        -2.6
+       ]
+      },
+      {
+       "origin": [
+        -7.9,
+        23.450000000000003,
+        -1.9
+       ],
+       "size": [
+        3,
+        8,
+        1
+       ],
+       "uv": [
+        26,
+        0
+       ],
+       "inflate": 0,
+       "rotation": [
+        10.3,
+        0,
+        -128.9
+       ],
+       "pivot": [
+        -6.4,
+        23.450000000000003,
+        -1.4
+       ]
+      },
+      {
+       "origin": [
+        -7.9,
+        23.6,
+        -0.3
+       ],
+       "size": [
+        3,
+        9,
+        1
+       ],
+       "uv": [
+        34,
+        0
+       ],
+       "inflate": 0,
+       "rotation": [
+        -1.4,
+        0,
+        -113.4
+       ],
+       "pivot": [
+        -6.4,
+        23.6,
+        0.2
+       ]
+      },
+      {
+       "origin": [
+        -7.9,
+        23.450000000000003,
+        1.1
+       ],
+       "size": [
+        3,
+        7,
+        1
+       ],
+       "uv": [
+        42,
+        0
+       ],
+       "inflate": 0,
+       "rotation": [
+        -16.9,
+        0,
+        -109.9
+       ],
+       "pivot": [
+        -6.4,
+        23.450000000000003,
+        1.6
+       ]
+      },
+      {
+       "origin": [
+        -7.4,
+        23.3,
+        2.1
+       ],
+       "size": [
+        2,
+        6,
+        1
+       ],
+       "uv": [
+        50,
+        0
+       ],
+       "inflate": 0,
+       "rotation": [
+        -32.3,
+        0,
+        -134.1
+       ],
+       "pivot": [
+        -6.4,
+        23.3,
+        2.6
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bipedLeftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftArm",
+     "parent": "bipedLeftArm",
+     "pivot": [
+      5,
+      22,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        3.7,
+        21.4,
+        -2.5
+       ],
+       "size": [
+        4,
+        3,
+        5
+       ],
+       "uv": [
+        56,
+        0
+       ],
+       "inflate": 0.1,
+       "rotation": [
+        0,
+        0,
+        -8
+       ],
+       "pivot": [
+        5,
+        24,
+        0
+       ]
+      },
+      {
+       "origin": [
+        3.6,
+        14.4,
+        -2.5
+       ],
+       "size": [
+        4,
+        4,
+        5
+       ],
+       "uv": [
+        74,
+        0
+       ],
+       "inflate": 0
+      }
+     ]
+    },
+    {
+     "name": "bipedRightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorRightLeg",
+     "parent": "bipedRightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -5.1,
+        5.6,
+        -3
+       ],
+       "size": [
+        1,
+        7,
+        6
+       ],
+       "uv": [
+        92,
+        0
+       ],
+       "inflate": 0.05,
+       "rotation": [
+        0,
+        0,
+        20
+       ],
+       "pivot": [
+        -4.2,
+        12.6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "name": "bipedLeftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ]
+    },
+    {
+     "name": "armorLeftLeg",
+     "parent": "bipedLeftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        4.1,
+        5.6,
+        -3
+       ],
+       "size": [
+        1,
+        7,
+        6
+       ],
+       "uv": [
+        92,
+        0
+       ],
+       "inflate": 0.05,
+       "rotation": [
+        0,
+        0,
+        -20
+       ],
+       "pivot": [
+        4.2,
+        12.6,
+        0
+       ],
+       "mirror": true
+      }
+     ]
+    },
+    {
+     "name": "armorRightBoot",
+     "parent": "bipedRightLeg",
+     "pivot": [
+      -2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -4.5,
+        5.2,
+        -2.5
+       ],
+       "size": [
+        5,
+        3,
+        5
+       ],
+       "uv": [
+        106,
+        0
+       ],
+       "inflate": 0.1
+      }
+     ]
+    },
+    {
+     "name": "armorLeftBoot",
+     "parent": "bipedLeftLeg",
+     "pivot": [
+      2,
+      12,
+      0
+     ],
+     "cubes": [
+      {
+       "origin": [
+        -0.5,
+        5.2,
+        -2.5
+       ],
+       "size": [
+        5,
+        3,
+        5
+       ],
+       "uv": [
+        106,
+        0
+       ],
+       "inflate": 0.1,
+       "mirror": true
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

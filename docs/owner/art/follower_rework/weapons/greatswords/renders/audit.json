@@ -1,0 +1,342 @@
+{
+ "black_gunblade_of_envy_rifle": {
+  "quads": 822,
+  "glow": 66,
+  "blocks": 1.87,
+  "blade_w": 0.042,
+  "blade_t": 0.042,
+  "t_over_w": 1.0,
+  "skin": 512,
+  "glow_px": 878
+ },
+ "blackrazor": {
+  "quads": 5029,
+  "glow": 623,
+  "blocks": 2.65,
+  "blade_w": 0.243,
+  "blade_t": 0.023,
+  "t_over_w": 0.09,
+  "skin": 512,
+  "glow_px": 77247
+ },
+ "buster_sword": {
+  "quads": 1851,
+  "glow": 0,
+  "blocks": 2.6,
+  "blade_w": 0.277,
+  "blade_t": 0.027,
+  "t_over_w": 0.1,
+  "skin": 512,
+  "glow_px": 0
+ },
+ "death_gaze": {
+  "quads": 409,
+  "glow": 106,
+  "blocks": 1.26,
+  "blade_w": 0.075,
+  "blade_t": 0.023,
+  "t_over_w": 0.31,
+  "skin": 512,
+  "glow_px": 39716
+ },
+ "demon_destroyer_sword": {
+  "quads": 134,
+  "glow": 0,
+  "blocks": 2.98,
+  "blade_w": 0.466,
+  "blade_t": 0.072,
+  "t_over_w": 0.15,
+  "skin": 512,
+  "glow_px": 0
+ },
+ "demon_dweller_sword": {
+  "quads": 62,
+  "glow": 0,
+  "blocks": 2.47,
+  "blade_w": 0.278,
+  "blade_t": 0.05,
+  "t_over_w": 0.18,
+  "skin": 512,
+  "glow_px": 0
+ },
+ "demon_slayer_sword": {
+  "quads": 5604,
+  "glow": 1672,
+  "blocks": 2.1,
+  "blade_w": 0.297,
+  "blade_t": 0.06,
+  "t_over_w": 0.2,
+  "skin": 512,
+  "glow_px": 110294
+ },
+ "djinn_weapon_amon": {
+  "quads": 614,
+  "glow": 180,
+  "blocks": 2.74,
+  "blade_w": 0.367,
+  "blade_t": 0.06,
+  "t_over_w": 0.16,
+  "skin": 1024,
+  "glow_px": 18047
+ },
+ "djinn_weapon_amon_dark": {
+  "quads": 2593,
+  "glow": 1025,
+  "blocks": 3.21,
+  "blade_w": 0.267,
+  "blade_t": 0.063,
+  "t_over_w": 0.24,
+  "skin": 1024,
+  "glow_px": 197036
+ },
+ "djinn_weapon_bael": {
+  "quads": 906,
+  "glow": 316,
+  "blocks": 3.07,
+  "blade_w": 0.334,
+  "blade_t": 0.071,
+  "t_over_w": 0.21,
+  "skin": 1024,
+  "glow_px": 7694
+ },
+ "djinn_weapon_bael_dark": {
+  "quads": 2154,
+  "glow": 625,
+  "blocks": 3.47,
+  "blade_w": 0.338,
+  "blade_t": 0.075,
+  "t_over_w": 0.22,
+  "skin": 1024,
+  "glow_px": 32745
+ },
+ "djinn_weapon_belial": {
+  "quads": 594,
+  "glow": 152,
+  "blocks": 3.2,
+  "blade_w": 0.327,
+  "blade_t": 0.048,
+  "t_over_w": 0.15,
+  "skin": 1024,
+  "glow_px": 31960
+ },
+ "djinn_weapon_belial_dark": {
+  "quads": 2052,
+  "glow": 790,
+  "blocks": 3.63,
+  "blade_w": 0.573,
+  "blade_t": 0.563,
+  "t_over_w": 0.98,
+  "skin": 1024,
+  "glow_px": 296664
+ },
+ "dragon_slayer": {
+  "quads": 1013,
+  "glow": 145,
+  "blocks": 2.65,
+  "blade_w": 0.164,
+  "blade_t": 0.038,
+  "t_over_w": 0.23,
+  "skin": 512,
+  "glow_px": 16496
+ },
+ "drakefang_greatsword": {
+  "quads": 1110,
+  "glow": 130,
+  "blocks": 2.65,
+  "blade_w": 0.167,
+  "blade_t": 0.035,
+  "t_over_w": 0.21,
+  "skin": 512,
+  "glow_px": 14583
+ },
+ "dream_glass": {
+  "quads": 1028,
+  "glow": 152,
+  "blocks": 2.52,
+  "blade_w": 0.147,
+  "blade_t": 0.024,
+  "t_over_w": 0.16,
+  "skin": 512,
+  "glow_px": 50455
+ },
+ "elsdocia": {
+  "quads": 7040,
+  "glow": 2346,
+  "blocks": 2.65,
+  "blade_w": 0.36,
+  "blade_t": 0.046,
+  "t_over_w": 0.13,
+  "skin": 512,
+  "glow_px": 167709
+ },
+ "elsdocia_legacy": {
+  "quads": 118,
+  "glow": 38,
+  "blocks": 2.71,
+  "blade_w": 0.383,
+  "blade_t": 0.093,
+  "t_over_w": 0.24,
+  "skin": 512,
+  "glow_px": 36798
+ },
+ "giant_jawblade": {
+  "quads": 2105,
+  "glow": 160,
+  "blocks": 2.52,
+  "blade_w": 0.379,
+  "blade_t": 0.073,
+  "t_over_w": 0.19,
+  "skin": 512,
+  "glow_px": 1566
+ },
+ "heart_of_the_flame": {
+  "quads": 1230,
+  "glow": 352,
+  "blocks": 2.52,
+  "blade_w": 0.249,
+  "blade_t": 0.045,
+  "t_over_w": 0.18,
+  "skin": 512,
+  "glow_px": 48440
+ },
+ "krakeblade": {
+  "quads": 2396,
+  "glow": 493,
+  "blocks": 2.52,
+  "blade_w": 0.286,
+  "blade_t": 0.063,
+  "t_over_w": 0.22,
+  "skin": 512,
+  "glow_px": 38617
+ },
+ "licht_destroyer_sword": {
+  "quads": 164,
+  "glow": 30,
+  "blocks": 2.98,
+  "blade_w": 0.466,
+  "blade_t": 0.072,
+  "t_over_w": 0.15,
+  "skin": 512,
+  "glow_px": 6608
+ },
+ "licht_dweller_sword": {
+  "quads": 82,
+  "glow": 20,
+  "blocks": 2.47,
+  "blade_w": 0.278,
+  "blade_t": 0.05,
+  "t_over_w": 0.18,
+  "skin": 512,
+  "glow_px": 8064
+ },
+ "moonfang_zangetsu": {
+  "quads": 1066,
+  "glow": 124,
+  "blocks": 2.65,
+  "blade_w": 0.162,
+  "blade_t": 0.026,
+  "t_over_w": 0.16,
+  "skin": 512,
+  "glow_px": 19608
+ },
+ "null_blade": {
+  "quads": 2191,
+  "glow": 625,
+  "blocks": 2.52,
+  "blade_w": 0.148,
+  "blade_t": 0.028,
+  "t_over_w": 0.19,
+  "skin": 512,
+  "glow_px": 27959
+ },
+ "rimeheart_greatblade": {
+  "quads": 4108,
+  "glow": 1724,
+  "blocks": 2.65,
+  "blade_w": 0.223,
+  "blade_t": 0.037,
+  "t_over_w": 0.17,
+  "skin": 1024,
+  "glow_px": 431568
+ },
+ "rimeheart_runeblade": {
+  "quads": 92,
+  "glow": 28,
+  "blocks": 2.64,
+  "blade_w": 0.416,
+  "blade_t": 0.112,
+  "t_over_w": 0.27,
+  "skin": 512,
+  "glow_px": 15606
+ },
+ "seifort_holy_sword_sent": {
+  "quads": 743,
+  "glow": 56,
+  "blocks": 1.96,
+  "blade_w": 0.176,
+  "blade_t": 0.191,
+  "t_over_w": 1.09,
+  "skin": 512,
+  "glow_px": 4733
+ },
+ "severing_greatsword": {
+  "quads": 88,
+  "glow": 20,
+  "blocks": 3.33,
+  "blade_w": 0.61,
+  "blade_t": 0.117,
+  "t_over_w": 0.19,
+  "skin": 512,
+  "glow_px": 4432
+ },
+ "shadow_burn": {
+  "quads": 2066,
+  "glow": 470,
+  "blocks": 2.52,
+  "blade_w": 0.196,
+  "blade_t": 0.03,
+  "t_over_w": 0.15,
+  "skin": 512,
+  "glow_px": 35200
+ },
+ "shishou_form_greatsword": {
+  "quads": 3782,
+  "glow": 464,
+  "blocks": 2.25,
+  "blade_w": 0.266,
+  "blade_t": 0.044,
+  "t_over_w": 0.16,
+  "skin": 512,
+  "glow_px": 8898
+ },
+ "soul_shatter_blade": {
+  "quads": 1474,
+  "glow": 140,
+  "blocks": 2.52,
+  "blade_w": 0.101,
+  "blade_t": 0.019,
+  "t_over_w": 0.19,
+  "skin": 512,
+  "glow_px": 28227
+ },
+ "stegosaurus_greatsword": {
+  "quads": 2299,
+  "glow": 688,
+  "blocks": 2.52,
+  "blade_w": 0.127,
+  "blade_t": 0.107,
+  "t_over_w": 0.84,
+  "skin": 512,
+  "glow_px": 17341
+ },
+ "thundercleave": {
+  "quads": 92,
+  "glow": 24,
+  "blocks": 2.52,
+  "blade_w": 0.364,
+  "blade_t": 0.095,
+  "t_over_w": 0.26,
+  "skin": 512,
+  "glow_px": 7448
+ }
+}
