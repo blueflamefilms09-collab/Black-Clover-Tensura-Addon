@@ -18,7 +18,7 @@ Picture (drawn from the game's own shapes): `docs/owner/mha/flag_swords.png`.
 - Server: one small target search per turn (5 a second with 5 swords), at most 5 blows and 5 effect packets a second. No entities.
 - Client: at most 375 faces for the standing swords and 237 per strike (a strike lives 12 ticks), inside the layer's 12-effects-a-frame limit.
 
-**TESTS** OrderRulesTest run here (13 passed). NewOrderLayerTest, compile and smoke: CI.
+**TESTS** Run locally: OrderRulesTest 13, NewOrderLayerTest (with stand-in Minecraft classes) and 458 file-scan tests, all passed. Tests that need the game were not run; the full build is for release. Compile and server smoke: CI.
 
 **CAVEATS**
 - Not seen in a running game. The picture is an offline render of the same boxes, not an in-game screenshot.

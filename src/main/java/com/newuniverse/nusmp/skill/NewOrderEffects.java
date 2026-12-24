@@ -603,7 +603,8 @@ public final class NewOrderEffects {
             foe.invulnerableTime = 0;                                               // the swords take turns faster than a hit protects
             echoing = true;
             try {
-                if (!s.themis) SkillDamage.hit(p, foe, raw, s.mastery, SkillDamage.Kind.ATTACK, s.skill);
+                var instance = s.skill;
+                if (!s.themis) SkillDamage.hit(p, foe, raw, s.mastery, SkillDamage.Kind.ATTACK, instance);
                 else {
                     float dealt = BalanceLaw.damage(p, foe, (float) (raw * com.newuniverse.nusmp.NUConfig.DM_DAMAGE_MULT.get()), s.mastery, UltimateClass.LORD);
                     if (dealt > 0) foe.hurt(SkillDamage.source(p, SkillDamage.Kind.ATTACK, s.skill), dealt);
