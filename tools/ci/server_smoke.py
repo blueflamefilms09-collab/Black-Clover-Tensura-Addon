@@ -60,7 +60,7 @@ NOISE_RE = re.compile(r"(Tensura|tensura|manascore|ManasCore|geckolib|GeckoLib|t
 class Rcon:
     """The Source RCON protocol Minecraft speaks: int32 length, int32 id, int32 type, payload, two NULs. Type 3 logs in, type 2 runs a command."""
 
-    def __init__(self, host, port, password, timeout=60.0):
+    def __init__(self, host, port, password, timeout=300.0):  # all self-tests answer in one reply: 48 s on a good runner, 60.5 s on a slow one
         self.host, self.port, self.password, self.timeout = host, port, password, timeout
         self.sock = None
         self.next_id = 1
