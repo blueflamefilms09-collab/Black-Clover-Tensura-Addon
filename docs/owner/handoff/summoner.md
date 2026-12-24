@@ -230,3 +230,6 @@ Mousey, Denka, Hopper, Amaebi, Chappy, Jack: vanilla-mob style (tools/blockbench
 
 ## Party skills showed only one move (fixed)
 PartyHeroSkill had no `nextMode`, so the mode wheel never left the first move (all 27 skills, Krena's included). Fixed; no numbers changed. PartyWheelTest guards it. Not tried in game. The same omission exists in ClientUnderContract, SilverTongue, God/Creator of Avatars and Adolla Burst (other lanes, untouched).
+
+## Party weapon rules (owner: attacks don't fire without the weapon, but only the moves where common sense says so)
+`skill/rules/PartyWeapons.java` lists them per hero (Krena sword, Dogora axe, Cecile/Keel/Sophie staff, Formar bow, Igunomas trident or sword; Merle, Luke, Rosalina, Shia none). The pick of moves is mine; the owner may move any. Without the weapon: a message, no cost, no cooldown. Weapons count by class or by item name (main or off hand). Setting `partyWeapons` (default true). Damage numbers unchanged. Cost: one check per press. Not tried in game.

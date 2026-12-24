@@ -1,0 +1,41 @@
+package com.newuniverse.nusmp.skill.rules;
+
+import java.util.Map;
+import java.util.Set;
+import java.util.regex.Pattern;
+
+/**
+ * Which party moves need their hero's weapon in hand (owner: "certain ones should function without the weapons, but certain ones won't because of common sense"). A move that IS a weapon blow or shot needs it;
+ * roars, buffs, heals, shields, steps, kicks and small cantrips do not. Merle, Luke, Rosalina and Shia need none. Pure data, tested by PartyWeaponsTest; server setting partyWeapons turns the rule off.
+ */
+public final class PartyWeapons {
+    private PartyWeapons() {}
+
+    public enum Weapon { SWORD("a sword"), AXE("an axe"), STAFF("a staff or wand"), BOW("a bow or crossbow"), TRIDENT("a trident or sword");
+        public final String say; Weapon(String say) { this.say = say; } }
+
+    private record Rule(Weapon weapon, Set<String> moves) {}
+
+    private static final Map<String, Rule> RULES = Map.of(
+        "krena", new Rule(Weapon.SWORD, Set.of("slash", "guard_break", "flying_sword", "crescent_wave", "healing_sword", "mending_edge", "phoenix_dive", "phoenix_break", "riposte", "true_slash", "overlord_sword", "dimension_cut", "karma_flight", "rider_dive")),
+        "dogora", new Rule(Weapon.AXE, Set.of("heavy_blow", "ground_cleave", "reavers_frenzy", "bleeding_edge", "slaughter", "blast_break", "quake_break", "exploding_flame", "asura_double_hit", "formation_breaker")),
+        "cecile", new Rule(Weapon.STAFF, Set.of("star_drop", "meteor", "great_meteor", "abyss", "gravity_well", "arcane_chain", "prism_bolt")),
+        "keel", new Rule(Weapon.STAFF, Set.of("radiant_smite", "undead_break")),
+        "sophie", new Rule(Weapon.STAFF, Set.of("four_spirits")),
+        "formar", new Rule(Weapon.BOW, Set.of("piercing_light", "arrow", "fire_dragon_shot", "hard_shot", "gale_barrage", "barrage", "falling_star")),
+        "igunomas", new Rule(Weapon.TRIDENT, Set.of("fierce_slash", "slash", "thrust")));
+
+    /** The weapon this move of this hero needs, or null. */
+    public static Weapon needed(String hero, String move) { Rule r = RULES.get(hero); return r != null && r.moves().contains(move) ? r.weapon() : null; }
+
+    /** Every move id the rules name for a hero (for the test). */
+    public static Set<String> listed(String hero) { Rule r = RULES.get(hero); return r == null ? Set.of() : r.moves(); }
+
+    private static final Pattern SWORD = Pattern.compile("(sword|katana|blade|rapier)$"), AXE = Pattern.compile("(^|_|great|battle)axe$"), BOW = Pattern.compile("bow$"),
+        STAFF = Pattern.compile("(staff|wand|scepter|sceptre)$|^(staff|wand|scepter|sceptre)_of?_"), TRIDENT = Pattern.compile("trident$|(sword|katana|blade|rapier)$");
+
+    /** True when an item's id reads as that weapon, so this mod's and other mods' weapons count without a list (a staff charm or a bowl does not). */
+    public static boolean named(Weapon w, String path) {
+        return switch (w) { case SWORD -> SWORD; case AXE -> AXE; case STAFF -> STAFF; case BOW -> BOW; case TRIDENT -> TRIDENT; }.matcher(path).find();
+    }
+}
