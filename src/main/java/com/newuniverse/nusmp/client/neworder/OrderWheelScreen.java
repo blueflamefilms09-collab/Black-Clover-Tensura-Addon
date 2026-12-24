@@ -4,6 +4,7 @@ import com.mojang.blaze3d.systems.RenderSystem;
 import com.newuniverse.nusmp.skill.NewOrderSkill;
 import com.newuniverse.nusmp.skill.neworder.OrderNet;
 import com.newuniverse.nusmp.skill.neworder.OrderRules;
+import com.newuniverse.nusmp.skill.neworder.OrderText;
 import com.newuniverse.nusmp.skill.neworder.OrderRules.Rule;
 import io.github.manasmods.manascore.skill.api.ManasSkillInstance;
 import net.minecraft.client.gui.Font;
@@ -51,6 +52,9 @@ final class OrderWheelScreen extends Screen {
         RenderSystem.enableBlend();
         g.blit(DIAL, 0, 0, 0, (int) (time / 4f) % DIAL_FRAMES * DIAL_SIZE, DIAL_SIZE, DIAL_SIZE, DIAL_SIZE, DIAL_SIZE * DIAL_FRAMES);
         g.pose().popPose();
+
+        OrderCard.plate(g, onBook(mouseX, mouseY) ? OrderCard.CHOSEN : OrderCard.ROW, 4, 4, 70, 16);
+        text(font, g, Component.translatableWithFallback("anime_multiverse.neworder.book", "The Orders"), 39, 8, 62, 0xFFFFD058);
 
         if (themis) for (int side = -1; side <= 1; side += 2) {                 // the two pillars of the court
             float h = height * 0.84f, x = cx + side * width * 0.46f;
@@ -103,7 +107,7 @@ final class OrderWheelScreen extends Screen {
     private static Component price(Rule r) { return Component.translatableWithFallback("anime_multiverse.neworder.price", "%s magicule or more", OrderRules.flat(r)); }
 
     private Component rest(Rule r) {
-        int s = OrderRules.ticks(r, themis, mastery, false) / 20;
+        int s = OrderText.seconds(r, themis, mastery);
         return s > 0 ? Component.translatableWithFallback("anime_multiverse.neworder.lasts", "lasts %s s, rests %s s", s, r.wait) : Component.translatableWithFallback("anime_multiverse.neworder.stays", "rests %s s", r.wait);
     }
 
@@ -119,6 +123,9 @@ final class OrderWheelScreen extends Screen {
         g.pose().popPose();
     }
 
+    /** The corner button that opens the Orders. */
+    private boolean onBook(double mx, double my) { return mx >= 4 && mx < 74 && my >= 4 && my < 20; }
+
     private int under(double mx, double my) {
         float r = seat() * 0.7f;
         for (int i = 0; i < count; i++) if (Mth.square(mx - seatX(i)) + Mth.square(my - seatY(i)) < r * r) return i;
@@ -131,6 +138,7 @@ final class OrderWheelScreen extends Screen {
 
     @Override
     public boolean mouseClicked(double mx, double my, int button) {
+        if (onBook(mx, my) && minecraft != null && skill != null) { minecraft.setScreen(new OrderBookScreen(OrderRules.rule(chosen))); return true; }
         int i = under(mx, my);
         if (i >= 0) chosen = i;
         send(button == 1 || hasShiftDown());
