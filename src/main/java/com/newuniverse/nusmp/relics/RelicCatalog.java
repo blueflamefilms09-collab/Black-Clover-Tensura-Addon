@@ -149,7 +149,7 @@ public final class RelicCatalog {
     /** Every new relic item for the creative tab, lowest grade first, then by name. */
     public static List<Supplier<? extends Item>> creativeItems() {
         List<RelicDef> sorted = new ArrayList<>();
-        for (RelicDef d : defs) if (!d.isAdopted() && ITEMS.containsKey(d.id())) sorted.add(d);
+        for (RelicDef d : defs) if (!d.isAdopted() && ITEMS.containsKey(d.id()) && !Relics.isRetired(d.id())) sorted.add(d);
         sorted.sort(Comparator.comparing(RelicDef::grade).thenComparing(RelicDef::cardName));
         List<Supplier<? extends Item>> out = new ArrayList<>(sorted.size());
         for (RelicDef d : sorted) out.add(ITEMS.get(d.id()));
