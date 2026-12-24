@@ -290,6 +290,7 @@ public class NUSMP {
             com.newuniverse.nusmp.client.soul.PaladinClient.register(modEventBus);
             modEventBus.addListener(com.newuniverse.nusmp.client.corpse.CorpseClient::register);
             modEventBus.addListener(net.neoforged.bus.api.EventPriority.LOWEST, com.newuniverse.nusmp.client.corpse.CorpseClient::registerLooks);     // after the dungeon player-model kit: the new looks of Jimmy, Alfredo and Carl win
+            modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.vfx.client.OrderLookConfig.SPEC, "nusmp/nusmp-neworder-client.toml");   // newOrder.swordSize
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.corpse.CorpseClientConfig.SPEC, "nusmp/nusmp-corpse-client.toml");   // corpse.classicLooks
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.client.relics.djinn.DjinnLookConfig.SPEC, "nusmp/nusmp-djinn-look-client.toml");   // djinnLook.djinnLookClassic: the Djinn designs the design audit reworked (busts, tiny Vepar / Barbatos) as they were
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.tooltip.RankDisplayConfig.SPEC, "nusmp/nusmp-rank-display-client.toml");   // rankDisplay.rankDisplayClassic: the old text lines for ranks instead of the relic grade card

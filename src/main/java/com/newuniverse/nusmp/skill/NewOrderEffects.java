@@ -75,6 +75,10 @@ public final class NewOrderEffects {
             case WEAPON -> {
                 if (p.getMainHandItem().isEmpty()) return SkillMsg.t("neworder.no_weapon", "Hold the weapon you want to name.");
                 s.weapon = p.getMainHandItem();
+                if (OrderConfig.flagSwords()) {                                    // the blow is taken from the weapon as it is named; the radius carries the number of swords to the client
+                    s.radius = OrderRules.swordCount(s.themis, s.mastery);
+                    s.amount = blade(s.weapon);
+                }
             }
             case VACUUM -> { s.radius = OrderRules.vacuumRadius(s.themis, s.mastery); s.at = DMUtil.lookPoint(p, OrderRules.VACUUM_RANGE); }
             case SLICK -> { s.radius = OrderRules.SLICK_RADIUS; s.at = DMUtil.lookPoint(p, OrderRules.VACUUM_RANGE); }
@@ -158,6 +162,7 @@ public final class NewOrderEffects {
     static boolean tick(ServerPlayer p, Standing s, long now) {
         switch (s.rule) {
             case BIND -> { return OrderConfig.bindChains() ? chained(p, s, now) : watch(p, s); }
+            case WEAPON -> { if (OrderConfig.flagSwords()) swords(p, s, now); }
             case VOLLEY -> { if ((now & 1) == 0) volley(p, s); }
             case HEAL_CUT -> { return s.target.isAlive(); }
             case GIANT -> { if (p.swinging && p.swingTime <= 1 && now >= s.next) fist(p, s, now); }
@@ -578,9 +583,41 @@ public final class NewOrderEffects {
         }
     }
 
+    /** The hand's own damage (1) plus what the weapon adds to it. */
+    private static double blade(net.minecraft.world.item.ItemStack stack) {
+        double[] sum = {1.0};
+        stack.forEachModifier(net.minecraft.world.entity.EquipmentSlot.MAINHAND, (attribute, modifier) -> {
+            if (attribute.equals(Attributes.ATTACK_DAMAGE) && modifier.operation() == AttributeModifier.Operation.ADD_VALUE) sum[0] += modifier.amount();
+        });
+        return sum[0];
+    }
+
+    /** The flag swords take turns: one blow at the nearest foe in sight within reach, never more than {@code swords} a second. One small search a turn. */
+    private static void swords(ServerPlayer p, Standing s, long now) {
+        if (now < s.next) return;
+        s.next = now + OrderRules.swordGap((int) s.radius);
+        for (LivingEntity foe : SkillTargets.foes(p, p.position(), OrderRules.SWORD_REACH)) {
+            if (!p.hasLineOfSight(foe)) continue;
+            float raw = (float) (s.amount * OrderRules.swordShare(s.themis, s.mastery) * OrderConfig.power());
+            if (raw <= 0) return;
+            foe.invulnerableTime = 0;                                               // the swords take turns faster than a hit protects
+            echoing = true;
+            try {
+                var instance = s.skill;
+                if (!s.themis) SkillDamage.hit(p, foe, raw, s.mastery, SkillDamage.Kind.ATTACK, instance);
+                else {
+                    float dealt = BalanceLaw.damage(p, foe, (float) (raw * com.newuniverse.nusmp.NUConfig.DM_DAMAGE_MULT.get()), s.mastery, UltimateClass.LORD);
+                    if (dealt > 0) foe.hurt(SkillDamage.source(p, SkillDamage.Kind.ATTACK, s.skill), dealt);
+                }
+            } finally { echoing = false; }
+            NewOrderRuntime.fx(p, null, foe.position(), p.position(), s.rule, OrderRules.FX_HIT, 12, 1.0, p.getRandom().nextLong());
+            return;
+        }
+    }
+
     /** Weapon: a blow with the named weapon is followed by a second one, at most twice a second, half as strong with a Strong body. */
     public static void onDamaged(LivingDamageEvent.Post e) {
-        if (echoing || NewOrderRuntime.idle() || !(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p || !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return;
+        if (echoing || OrderConfig.flagSwords() || NewOrderRuntime.idle() || !(e.getSource().getEntity() instanceof ServerPlayer p) || e.getSource().getDirectEntity() != p || !e.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)) return;
         Standing s = NewOrderRuntime.get(p, Rule.WEAPON);
         long now = p.level().getGameTime();
         if (s == null || now < s.next || p.getMainHandItem().isEmpty() || p.getMainHandItem() != s.weapon) return;
@@ -592,7 +629,7 @@ public final class NewOrderEffects {
             foe.invulnerableTime = 0;
             echoing = true;
             try { hit(p, foe, s, SkillDamage.Kind.ATTACK, body != null && body.is(BodyShape.STRONG) ? 0.5 : 1.0); } finally { echoing = false; }
-            NewOrderRuntime.fx(p, null, foe.position(), p.position(), s.rule, OrderRules.FX_HIT, 12, 1.0, p.getRandom().nextLong());
+            NewOrderRuntime.fx(p, null, foe.position(), p.position(), s.rule, OrderRules.FX_HIT, 12, 1.1 /* not a whole number: the old blades of light */, p.getRandom().nextLong());
         });
     }
 

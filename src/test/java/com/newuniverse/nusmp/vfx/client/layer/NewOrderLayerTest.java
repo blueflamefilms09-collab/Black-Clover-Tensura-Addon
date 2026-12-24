@@ -13,7 +13,7 @@ class NewOrderLayerTest {
     static float size(Rule r, int phase) {
         if (phase == OrderRules.FX_SPEAK) return 0.8f;
         if (phase == OrderRules.FX_HIT) return r == Rule.GIANT ? 3f : 1.2f;
-        return switch (r) { case WORLD -> 48f; case SANCTUARY -> 16f; case GRAVITY -> 10f; case VACUUM -> 24f; case SLICK -> 5f; case WALL -> 2.5f; case CATCH -> 0.6f; default -> 1.1f; };
+        return switch (r) { case WORLD -> 48f; case SANCTUARY -> 16f; case GRAVITY -> 10f; case VACUUM -> 24f; case SLICK -> 5f; case WEAPON -> 5f; case WALL -> 2.5f; case CATCH -> 0.6f; default -> 1.1f; };
     }
 
     @Test
@@ -32,6 +32,11 @@ class NewOrderLayerTest {
             assertTrue(max > 0, r + "/" + shape + " draws nothing in phase " + phase);
             assertTrue(max < OrderMesh.MAX_QUADS, r + " fills the mesh in phase " + phase);
             most.append(r).append('/').append(phase).append('=').append(max).append(' ');
+        }
+        for (int phase : new int[]{OrderRules.FX_HIT, OrderRules.FX_HOLD}) {                                     // flagSwords=false keeps the old look
+            layer.mesh().begin(1f);
+            layer.scene(Rule.WEAPON, phase, new Vector3f(3, -1.6f, 7), new Vector3f(0, 0, 1), 1.1f, 5f, 1f, 1f, OrderRules.colour(Rule.WEAPON), 1f, OrderRules.fxSeed(99, Rule.WEAPON, phase));
+            assertTrue(layer.mesh().quads() > 0, "the old weapon look is gone in phase " + phase);
         }
         System.out.println(most);
     }
