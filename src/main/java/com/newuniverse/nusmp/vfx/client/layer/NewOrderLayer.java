@@ -4,6 +4,8 @@ import com.newuniverse.nusmp.skill.neworder.OrderRules;
 import com.newuniverse.nusmp.skill.neworder.OrderRules.Rule;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.AbstractVfxLayer;
+import com.newuniverse.nusmp.vfx.client.FlagSword;
+import com.newuniverse.nusmp.vfx.client.OrderLookConfig;
 import com.newuniverse.nusmp.vfx.client.OrderMesh;
 import com.newuniverse.nusmp.vfx.client.VfxInstance;
 import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
@@ -144,23 +146,46 @@ public final class NewOrderLayer extends AbstractVfxLayer {
                 field(-1, at, size * 1.1f * in, age, col, detail);
             }
             case WEAPON -> {
-                Vector3f side = new Vector3f(-dir.z, 0, dir.x);
-                if (phase == OrderRules.FX_HIT) {                        // the second blow: two blades of light sweep through, then sparks
-                    for (int i = 0; i < 2; i++) {
-                        float t = Mth.clamp((age - i * 1.5f) / 6f, 0f, 1f), a = 1.9f - 3.1f * smooth(t);
-                        if (t <= 0f || t >= 1f) continue;
-                        Vector3f d = new Vector3f(dir).mul(-0.45f).add(new Vector3f(side).mul(Mth.sin(a))).add(0, Mth.cos(a), 0).normalize();
-                        Vector3f grip = up(at, 1.1f).add(new Vector3f(dir).mul(0.7f)).add(new Vector3f(d).mul(0.25f));
-                        mesh.bar(grip, new Vector3f(d).mul(1.7f).add(grip), 0.07f, i == 0 ? WHITE : col);
+                if (size % 1f != 0f) {                                   // flagSwords=false: the server sends no whole count, so the old blades of light
+                    Vector3f side = new Vector3f(-dir.z, 0, dir.x);
+                    if (phase == OrderRules.FX_HIT) {                        // the second blow: two blades of light sweep through, then sparks
+                        for (int i = 0; i < 2; i++) {
+                            float t = Mth.clamp((age - i * 1.5f) / 6f, 0f, 1f), a = 1.9f - 3.1f * smooth(t);
+                            if (t <= 0f || t >= 1f) continue;
+                            Vector3f d = new Vector3f(dir).mul(-0.45f).add(new Vector3f(side).mul(Mth.sin(a))).add(0, Mth.cos(a), 0).normalize();
+                            Vector3f grip = up(at, 1.1f).add(new Vector3f(dir).mul(0.7f)).add(new Vector3f(d).mul(0.25f));
+                            mesh.bar(grip, new Vector3f(d).mul(1.7f).add(grip), 0.07f, i == 0 ? WHITE : col);
+                        }
+                        burst(up(at, 1.2f), (age - 3f) / 9f, 1.5f, col, seed, Math.round(20 * detail));
+                        mesh.ring(up(at, 1.2f), dir, 1.1f * smooth(age / 8f), 0.05f * out, WHITE, segs);
+                    } else {                                                    // two ghost blades wait at your sides
+                        gyro(row, up(at, 1.0f), 0.8f * in, 0.12f, age, col, segs, 1);
+                        for (int i = -1; i <= 1; i += 2) {
+                            Vector3f g = up(at, 0.8f + 0.06f * Mth.sin(age * 0.12f + i)).add(new Vector3f(side).mul(0.75f * i));
+                            mesh.bar(g, up(g, 1.15f * in), 0.045f, i < 0 ? col : WHITE);
+                            mesh.box(up(g, 0.05f), new Vector3f(dir).mul(0.17f * in), new Vector3f(0, 0.04f, 0), new Vector3f(side).mul(0.05f), PALE);
+                        }
                     }
-                    burst(up(at, 1.2f), (age - 3f) / 9f, 1.5f, col, seed, Math.round(20 * detail));
-                    mesh.ring(up(at, 1.2f), dir, 1.1f * smooth(age / 8f), 0.05f * out, WHITE, segs);
-                } else {                                                    // two ghost blades wait at your sides
-                    gyro(row, up(at, 1.0f), 0.8f * in, 0.12f, age, col, segs, 1);
-                    for (int i = -1; i <= 1; i += 2) {
-                        Vector3f g = up(at, 0.8f + 0.06f * Mth.sin(age * 0.12f + i)).add(new Vector3f(side).mul(0.75f * i));
-                        mesh.bar(g, up(g, 1.15f * in), 0.045f, i < 0 ? col : WHITE);
-                        mesh.box(up(g, 0.05f), new Vector3f(dir).mul(0.17f * in), new Vector3f(0, 0.04f, 0), new Vector3f(side).mul(0.05f), PALE);
+                    break;
+                }
+                int blade = Math.round(255 * 0.93f);
+                if (phase == OrderRules.FX_HIT) {                        // one sword flies in point first, two faint ones trail it, then sparks
+                    for (int i = 2; i >= 0; i--) {
+                        float t = smooth((age - i * 1.2f) / 5f);
+                        Vector3f u = new Vector3f(dir).negate().add(0, -0.15f, 0).normalize();
+                        Vector3f hilt = up(at, 1.15f).add(new Vector3f(dir).mul(1.0f + 2.2f * (1f - t)));
+                        FlagSword.draw(mesh, hilt, u, new Vector3f(0, 1, 0).cross(u).normalize(), 0.9f * OrderLookConfig.swordSize(), i == 0 ? blade : 110 - 40 * i, i == 0);
+                    }
+                    burst(up(at, 1.2f), (age - 4f) / 8f, 1.4f, PALE, seed, Math.round(16 * detail));
+                } else {                                                    // they circle you, flat side out, rising into place
+                    int n = Mth.clamp(Math.round(size), 1, 5);
+                    float scale = 1.1f * OrderLookConfig.swordSize() * in;
+                    for (int i = 0; i < n; i++) {
+                        float turn = age * 0.045f + Mth.TWO_PI * i / n;
+                        Vector3f out1 = new Vector3f(Mth.cos(turn), 0, Mth.sin(turn)), tangent = new Vector3f(-out1.z, 0, out1.x);
+                        Vector3f hilt = up(at, 0.45f + 0.35f * in + 0.09f * Mth.sin(age * 0.11f + i * 2.1f)).add(new Vector3f(out1).mul(1.3f));
+                        FlagSword.draw(mesh, hilt, new Vector3f(out1).mul(0.16f).add(0, 1, 0), tangent, scale, blade, n <= 3 && detail > 0.6f);
+                        if (n <= 3) mesh.ring(up(hilt, -0.42f * scale), UP, 0.11f * scale, 0.012f, PALE, 10);
                     }
                 }
             }

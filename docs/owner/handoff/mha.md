@@ -1,0 +1,26 @@
+# Lane MHA hand-off (branch claude/lane-mha)
+
+## New Order: the Weapon rule's flag swords
+Picture (drawn from the game's own shapes): `docs/owner/mha/flag_swords.png`.
+
+**NEW**
+- Weapon rule: 3D layered flag swords (`vfx/client/FlagSword`) circle the owner and fight: 1 at 50%, 2 from 75% (our own step, the owner did not name it), 3 mastered, 5 in Themis. Stands 45 s / 60 s / 90 s. Reach 4 blocks, line of sight, about one blow per sword per second, 20 / 25 / 30% of the named weapon's damage.
+- Server setting `newOrder.flagSwords` (nusmp-neworder-server.toml, default true). Client setting `newOrder.swordSize` 0.3-1.5 (nusmp-neworder-client.toml).
+- Self-test `neworder.swords` (already under the `neworder` smoke prefix). Admin testing: `/skilltest` as before. No new advancement (same rule).
+
+**REPLACED**
+- With `flagSwords=true`: the "second hit" of the Weapon rule, "until dropped", and its light-blade look.
+
+**KEPT**
+- The old second hit and its look, behind `flagSwords=false`. Cost and upkeep of the rule unchanged.
+
+**COST (worst case, per owner with the rule up)**
+- Server: one small target search per turn (5 a second with 5 swords), at most 5 blows and 5 effect packets a second. No entities.
+- Client: at most 375 faces for the standing swords and 237 per strike (a strike lives 12 ticks), inside the layer's 12-effects-a-frame limit.
+
+**TESTS** OrderRulesTest run here (13 passed). NewOrderLayerTest, compile and smoke: CI.
+
+**CAVEATS**
+- Not seen in a running game. The picture is an offline render of the same boxes, not an in-game screenshot.
+- Damage is read from the named weapon's own attack damage; enchantments and attributes added by other effects do not add to it.
+- Themis at 30% x 5 swords can reach 150% of weapon damage a second on one foe; one number in `OrderRules.swordShare` changes it.

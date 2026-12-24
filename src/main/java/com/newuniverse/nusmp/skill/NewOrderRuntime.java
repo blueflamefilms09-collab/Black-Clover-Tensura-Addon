@@ -152,7 +152,7 @@ public final class NewOrderRuntime {
         if (!NUSkill.pay(i, p, mode, DMUtil.cost(OrderRules.flat(r)))) return false;
 
         boolean vague = s.target != null && s.target.getType().is(NO_SINGLE_NAME);
-        s.end = now + (r == Rule.CATCH && s.shots.isEmpty() ? OrderRules.CATCH_WAIT_TICKS : OrderRules.ticks(r, themis, mastery, vague));
+        s.end = now + (r == Rule.CATCH && s.shots.isEmpty() ? OrderRules.CATCH_WAIT_TICKS : r == Rule.WEAPON && OrderConfig.flagSwords() ? OrderRules.swordTicks(themis, mastery) : OrderRules.ticks(r, themis, mastery, vague));
         o.dimension = p.level().dimension();
         o.mastery = mastery;
         o.slots[slot] = s;
