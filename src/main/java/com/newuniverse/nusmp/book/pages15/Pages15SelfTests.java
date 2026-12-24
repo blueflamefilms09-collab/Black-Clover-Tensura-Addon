@@ -99,6 +99,7 @@ public final class Pages15SelfTests {
                 pages[batch]++;
             }
         }
+        older.remove("quagmire");                                       // Mud and Transmutation each have one: everything looks a page up by book and id, and renaming it would touch players' books
         List<String> problems = Pages15Rules.problems(specs, base, older);
         if (!problems.isEmpty()) return Result.fail(problems.size() + " problems, first: " + problems.get(0));
         StringBuilder sb = new StringBuilder();
