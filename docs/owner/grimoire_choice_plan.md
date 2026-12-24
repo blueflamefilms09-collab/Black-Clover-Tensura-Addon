@@ -53,3 +53,25 @@ All NEW. Nothing replaced; the full trial stays the default road.
 3. and 4. not answered yet. Working assumptions until you say otherwise: **Fate gives no reward**, and **the full trial stays the default button**.
 
 Next step: a mock-up picture of the choice screen for your yes (rule 26), then the build.
+
+## Owner's answers, second message (2026-12-24)
+- Leaves: rolled (confirmed).
+- "Class" = the **social class**, and classes should have **real effects** ("commoner gives extra XP from anything in my mod"). Today `multiverse/SocialClass` (Royalty, Noble, Commoner, Peasant) is **flavour only** and gives nothing. So this is NEW gameplay and every number needs the owner's yes.
+- Earlier the owner also said the chosen path "should pick the magic". **Open: does the chosen path pick the magic AND the social class?** (my reading: yes, both.)
+- Fate: a **luck-based reward**, small to big. Numbers below are PROPOSALS only.
+- Full trial default: explained to the owner (it only decides which button is highlighted first); answer pending.
+
+### Proposal: what each social class does (numbers are guesses for the owner to change)
+| Class | Idea | Proposed effect |
+|---|---|---|
+| Commoner | works hard, learns fast | +10 % EP and mastery gain from every source |
+| Peasant | survives with nothing | +10 % max health, small hunger saving |
+| Noble | born to mana | +10 % magicule/mana pool and regen |
+| Royalty | rarest | +5 % to all three above, and a small price discount at the Hub merchant |
+Server setting per class multiplier (default as above, 0 = off), so a server can retune or switch the whole thing off; applied through the existing balance hooks, per player UUID, no per-tick scans.
+
+### Proposal: Fate luck reward
+One roll when Fate is taken: 70 % small (one-time +10 % mastery gain for 1 hour), 25 % medium (+25 % for 3 hours and one extra skill page), 5 % big (a permanent +5 % EP gain, only once per player). Bounded: one roll per player per grimoire.
+
+### Not yet known
+"Make certain aspects of the Black Clover system function for my mod entirely": which aspects? (to be asked)
