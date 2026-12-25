@@ -32,6 +32,7 @@ public final class HchhHeat {
         if (Math.abs(now - was) < 5 && !(now == 0 && was != 0)) return;
         i.getOrCreateTag().putInt("HchhHeat", now);
         i.markDirty();
+        io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(p).markDirty();   // without this the screen only learns the heat at the next cast
     }
 
     /** Once a second. */
