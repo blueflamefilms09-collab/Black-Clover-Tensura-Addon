@@ -24,7 +24,7 @@ public final class OfaScreen extends Screen {
     private static final String[] FROM = {"Your own strength", "From the 5th holder", "From the 7th holder", "From the 4th holder", "From the 6th holder", "From the 3rd holder", "From the 2nd holder"};
     private static final String[][] USES = {
             {"Tap: next move of the chain", "Hold: Air Force", "Sneak: spinning kick"}, {"Tap: pull, grapple or save", "Hold: whip the foes", "Sneak: hold one foe still"},
-            {"Tap: hover on or off", "Hold: dash"}, {"Sneak: on or off", "Warns, and dodges a hit"}, {"Tap: smoke cloud", "Hold: Full Blast", "Sneak: send it ahead"},
+            {"Tap: hover on or off", "Hold: dash"}, {"Sneak: on or off", "Warns, and dodges 3 hits"}, {"Tap: smoke cloud", "Hold: Full Blast", "Sneak: send it ahead"},
             {"Crouch again and again: fill", "Tap: spend 25%, burst", "Hold: all into next Smash"}, {"Tap: gear up. Sneak: down", "Hold: catch, slow or lend", "Hold near foes: feint"}};
 
     private static final int W = 424, H = 240;

@@ -22,7 +22,7 @@ import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 
 /**
  * Danger Sense, the third quirk (opens at 40% mastery). While on (the skill's toggle, or sneak + press on its own part): a yellow bolt (red for a boss) warns of a foe about to strike,
- * one hit is dodged every 12 s (8 mastered), and four foes hitting inside 3 s overload it for 10 s. Only a blow with an attacker is felt: traps, falling and lava are not.
+ * three dodge charges, one back every 8 s,, and four foes hitting inside 3 s overload it for 10 s. Only a blow with an attacker is felt: traps, falling and lava are not.
  * One search every half second for a player with it on; nothing for anyone else.
  */
 public final class OfaSense {
@@ -87,8 +87,11 @@ public final class OfaSense {
             SkillUtil.actionbar(p, SkillMsg.t("ofa.sense_over", "Too much danger: Danger Sense overloads."));
             return;
         }
-        if (now < p.getPersistentData().getLong(DODGE)) return;
-        p.getPersistentData().putLong(DODGE, now + OfaRules.dodgeRest(inst.isMastered(p)));
+        long full = p.getPersistentData().getLong(DODGE);
+        int left = OfaRules.dodges(full, now);
+        if (left == 0) return;
+        p.getPersistentData().putLong(DODGE, (left == OfaRules.DODGES ? now : full) + OfaRules.DODGE_REFILL);
+        SkillUtil.actionbar(p, SkillMsg.t("ofa.sense_dodge", "Dodged (%s left)", left - 1));
         e.setCanceled(true);
         p.invulnerableTime = 20;
         Vec3 away = p.position().subtract(foe.position()).multiply(1, 0, 1).normalize();

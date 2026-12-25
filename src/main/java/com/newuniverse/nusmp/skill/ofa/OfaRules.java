@@ -39,7 +39,13 @@ public final class OfaRules {
     /** The next Smash for {@code quarters} of Fa Jin spent: +19, 38, 56, 75%. */
     public static float faJinBonus(int quarters) { return new float[]{0f, 0.19f, 0.38f, 0.56f, 0.75f}[Math.max(0, Math.min(4, quarters))]; }
 
-    public static int dodgeRest(boolean mastered) { return mastered ? 160 : 240; }
+    public static final int DODGES = 3, DODGE_REFILL = 160;
+
+    /** Danger Sense's charges. {@code full} is the game time at which all are back; one returns every 8 s. A time too far ahead (the world clock was set back) counts as full. */
+    public static int dodges(long full, long now) {
+        long wait = full - now;
+        return wait <= 0 || wait > (long) DODGES * DODGE_REFILL ? DODGES : DODGES - (int) ((wait + DODGE_REFILL - 1) / DODGE_REFILL);
+    }
 
     public static int parts(double mastery) { double m = mastery * 100 + 1e-6; return m >= 90 ? 7 : m >= 70 ? 6 : m >= 55 ? 5 : m >= 40 ? 4 : m >= 25 ? 3 : m >= 10 ? 2 : 1; }
     public static int whips(boolean mastered) { return mastered ? WHIP_MOST : 1; }

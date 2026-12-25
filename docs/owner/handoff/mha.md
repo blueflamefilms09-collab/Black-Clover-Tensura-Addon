@@ -123,3 +123,5 @@ Gearshift and Overdrive looks rebuilt toward the approved pictures: blue outline
 Owner: effects trailed behind a moving player and were too thick. Body effects now sit on the player's live position (the smoke cloud no longer drifts with the holder); bars at half width, outline thinner.
 
 Merged main up to release 7.43.0. The One For All screenshot steps moved from 600 to 700 (main's scenes use the 600s).
+
+Danger Sense (owner's choice): 3 dodge charges, one back every 8 s, at every mastery (was one dodge every 12 s, 8 mastered). The 4-foe overload is unchanged.

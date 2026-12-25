@@ -44,7 +44,11 @@ class OfaRulesTest {
         assertEquals(0f, OfaRules.faJinBonus(0));
         assertEquals(OfaRules.safe(1.0), OfaRules.safeEvolved(0));
         assertEquals(100, OfaRules.safeEvolved(0.75));
-        assertEquals(240, OfaRules.dodgeRest(false));
+        assertEquals(3, OfaRules.dodges(0, 1000));
+        assertEquals(2, OfaRules.dodges(1160, 1000));
+        assertEquals(0, OfaRules.dodges(1480, 1000), "three spent");
+        assertEquals(1, OfaRules.dodges(1480, 1160), "one back after 8 s");
+        assertEquals(3, OfaRules.dodges(99999, 1000), "the clock was set back");
         assertEquals(1, OfaRules.whips(false));
         assertEquals(3, OfaRules.whips(true));
     }
