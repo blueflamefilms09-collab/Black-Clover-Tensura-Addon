@@ -115,3 +115,6 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   - **The server that never starts (`boot`, 4 runs):** it stops before the game prints its first line, so before any mod is loaded. Cause not found (61 starts here, none hung). The server check now keeps what Java was doing and starts once more (`docs/labyrinth/mega_ci.md`).
   - **Already fixed by the other lanes, none has come back since:** `avatarpath.load`, `tower.choice`, `magic.soul_corpse_cast` (a stand-in is born with a random amount of magicules, sometimes too few to learn the skill), `avatarpath.wear` "never arrived" /
     "landed only 1 block away" (slow land, open water), `enc.roll` (a squad may pass the encounter's budget), `lag-note`.
+- **Fixed, a check that always passed without testing (`skill.reset_guard`, the Reset Scroll protection):** the stand-in had too few magicules to learn the grimoire, so no scroll was ever tried; it also had no race, and Tensura's scroll leaves
+  somebody without a race alone. Now it learns for free, is a Human, and every reset that runs also has to remove an ordinary Tensura skill (Strength), or the test fails. Result on a server: the grimoire is kept and switched off by all three resets;
+  with the protection broken on purpose the test fails. Test code only: the protection itself was right and is unchanged.
