@@ -74,3 +74,6 @@ Pack Alpha has an icon, so their own moving icon shows only in the skill menu, n
 **Downloads (2026-12-25):** use `v7.35.2-b1991` (moving icons on the keys, build + smoke + client run green). `v7.35.2-b1989` has the still attack icons ON: it was built by accident from a merge commit without `[skip ci]`, before the owner had decided. After a picture commit, put
 `[skip ci]` in the merge message too (`git merge -m "Merge the screenshot commit [skip ci]" FETCH_HEAD`).
 **Jar size:** b1991 is 492,515,723 bytes (469.7 MiB): over the 450 line of rule 16, so the causes have to be looked at before more assets go in.
+
+**Moving attack icons (owner, 2026-12-25: "Animate the attack icons"), PREVIEW, waiting for a yes.** 21 strips (16 frames, frametime 3) in `docs/owner/art/follower_rework/icons/_moving_attacks/`, clips `<card>.gif` there. On a yes: strips to `textures/skill/anim/`, the "still" frame to the live icon,
+the ids to `animated` in `skill_icons_followers.json` (`port_icons.py` needs a source for them), `attackIcons` on by default, and the test that counts moving icons (38 -> 59).
