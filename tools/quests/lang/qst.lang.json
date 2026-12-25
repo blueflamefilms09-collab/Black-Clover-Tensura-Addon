@@ -1616,5 +1616,11 @@
   "advancement.anime_multiverse.mha.ofa_gear.title": "Shift Up",
   "advancement.anime_multiverse.mha.ofa_gear.desc": "\"Second gear. Keep up if you can.\" Use Gearshift.",
   "advancement.anime_multiverse.mha.ofa_return.title": "Return to Sender",
-  "advancement.anime_multiverse.mha.ofa_return.desc": "\"You dropped these.\" Send caught shots back with Gearshift."
+  "advancement.anime_multiverse.mha.ofa_return.desc": "\"You dropped these.\" Send caught shots back with Gearshift.",
+  "advancement.anime_multiverse.mha.ofa_overdrive.title": "Overdrive",
+  "advancement.anime_multiverse.mha.ofa_overdrive.desc": "\"One hundred and twenty percent.\" Use Overdrive.",
+  "advancement.anime_multiverse.mha.ofa_overlay.title": "Still Moving",
+  "advancement.anime_multiverse.mha.ofa_overlay.desc": "\"My body may stop. It won't.\" Use Deku Overlay.",
+  "advancement.anime_multiverse.mha.ofa_evolve.title": "Past the Limit",
+  "advancement.anime_multiverse.mha.ofa_evolve.desc": "\"Plus... ULTRA!\" Evolve One For All."
 }

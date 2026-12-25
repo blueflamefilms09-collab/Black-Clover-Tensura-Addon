@@ -23,8 +23,15 @@ public final class OfaFaJin {
 
     static int charge(ServerPlayer p) { return p.getPersistentData().getInt(CHARGE); }
 
+    private static int most(ServerPlayer p) {
+        var i = OneForAllSkill.of(p);
+        return i != null && OneForAllSkill.evolved(i) ? 16 : 8;
+    }
+
+    static void feed(ServerPlayer p) { set(p, charge(p) + 2); }
+
     private static void set(ServerPlayer p, int eighths) {
-        p.getPersistentData().putInt(CHARGE, Math.max(0, Math.min(8, eighths)));
+        p.getPersistentData().putInt(CHARGE, Math.max(0, Math.min(most(p), eighths)));
     }
 
     /** Every tick from the player. */
@@ -34,13 +41,13 @@ public final class OfaFaJin {
         if (crouched == was && (p.tickCount % 20 != 0 || d.getInt(CHARGE) == 0)) return;
         d.putBoolean(DOWN, crouched);
         var inst = OneForAllSkill.of(p);
-        if (inst == null || NUSkill.masteryFrac(inst) < 0.70 || !p.isAlive() || p.isSpectator() || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) return;
+        if (inst == null || OneForAllSkill.grown(inst) < 0.70 || !p.isAlive() || p.isSpectator() || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) return;
         long now = p.level().getGameTime();
         if (was && !crouched && !p.getAbilities().flying && !p.isPassenger()) {          // a full crouch: down and up again
             set(p, charge(p) + 1);
             d.putLong(LAST, now);
             show(p);
-            if (charge(p) == 8) SkillUtil.actionbar(p, SkillMsg.t("ofa.fajin_full", "Fa Jin 100%%"));
+            if (charge(p) % 8 == 0) SkillUtil.actionbar(p, SkillMsg.t("ofa.fajin_full", "Fa Jin %s%%", charge(p) * 25 / 2));
         } else if (charge(p) > 0) {
             if (now - d.getLong(LAST) > 400 || now < d.getLong(LAST)) set(p, 0);
             else show(p);
@@ -48,7 +55,7 @@ public final class OfaFaJin {
     }
 
     private static void show(ServerPlayer p) {
-        if (charge(p) > 0 && !p.isInvisible()) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFFFF3A2E, 21, charge(p) / 8f, p.getId(), OfaRules.FX_FAJIN));
+        if (charge(p) > 0 && !p.isInvisible()) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFFFF3A2E, 21, Math.min(2f, charge(p) / 8f), p.getId(), OfaRules.FX_FAJIN));
     }
 
     /** A tap in the Fa Jin part: a quarter of the charge as a jump (looking up) or a dash. */
@@ -69,7 +76,8 @@ public final class OfaFaJin {
         int quarters = charge(p) / 2;
         if (quarters == 0) { SkillUtil.fail(p, SkillMsg.t("ofa.fajin_empty", "No charge: crouch up and down.")); return; }
         set(p, 0);
-        float bonus = OfaRules.faJinBonus(quarters);
+        float bonus = quarters >= 8 ? 1.5f : OfaRules.faJinBonus(quarters);
+        if (quarters >= 8) p.addEffect(new net.minecraft.world.effect.MobEffectInstance(com.newuniverse.nusmp.skill.ofa.OfaBoot.SORE_ARM, 100));
         p.getPersistentData().putFloat(BONUS, bonus);
         p.getPersistentData().putLong(BONUS_UNTIL, p.level().getGameTime() + 200);
         SkillUtil.actionbar(p, SkillMsg.t("ofa.fajin_loaded", "Fa Jin %s%%: +%s%% on your next Smash", quarters * 25, Math.round(bonus * 100)));

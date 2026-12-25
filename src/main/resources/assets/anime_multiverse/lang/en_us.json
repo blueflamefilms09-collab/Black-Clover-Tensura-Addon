@@ -23998,5 +23998,13 @@
   "advancement.anime_multiverse.mha.ofa_return.title": "Return to Sender",
   "advancement.anime_multiverse.mha.ofa_return.desc": "\"You dropped these.\" Send caught shots back with Gearshift.",
   "anime_multiverse.skill.mode.ofa.fajin": "Fa Jin",
-  "anime_multiverse.skill.mode.ofa.gearshift": "Gearshift"
+  "anime_multiverse.skill.mode.ofa.gearshift": "Gearshift",
+  "advancement.anime_multiverse.mha.ofa_overdrive.title": "Overdrive",
+  "advancement.anime_multiverse.mha.ofa_overdrive.desc": "\"One hundred and twenty percent.\" Use Overdrive.",
+  "advancement.anime_multiverse.mha.ofa_overlay.title": "Still Moving",
+  "advancement.anime_multiverse.mha.ofa_overlay.desc": "\"My body may stop. It won't.\" Use Deku Overlay.",
+  "advancement.anime_multiverse.mha.ofa_evolve.title": "Past the Limit",
+  "advancement.anime_multiverse.mha.ofa_evolve.desc": "\"Plus... ULTRA!\" Evolve One For All.",
+  "anime_multiverse.skill.one_for_all_plus_ultra": "One For All: Plus Ultra",
+  "anime_multiverse.skill.one_for_all_plus_ultra.description": "Ultimate (God class). Every quirk of One For All from the start and safe power up to 100%. Gearshift gains a TOP gear and Fa Jin charges to 200%. Sneak and hold Gearshift with a full Fa Jin: Overdrive. Sneak and hold Blackwhip: Deku Overlay."
 }

@@ -36,13 +36,20 @@ public final class OfaGear {
     private static final String GEAR = "nusmp_ofa_gear", USED = "nusmp_ofa_gear_used", DOUBLE = "nusmp_ofa_recoil_until", STEP = "nusmp_ofa_recoil_step", LOCK = "nusmp_ofa_gear_lock",
             MARK = "nusmp_ofa_slowed_by", MARK_UNTIL = "nusmp_ofa_slowed_until", REST = "nusmp_ofa_gear_rest_", FEINT = "nusmp_ofa_feint";
     private static final net.minecraft.resources.ResourceLocation ID = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_gear");
-    private static final String[] NAMES = {"off", "LOW", "MID", "HIGH"};
-    private static final double[] SPEED = {0, 0.20, 0.45, 0.80}, SWING = {0, 0.10, 0.20, 0.35}, SHOT = {0, 0.25, 0.60, 1.00};
+    private static final String[] NAMES = {"off", "LOW", "MID", "HIGH", "TOP"};
+    private static final double[] SPEED = {0, 0.20, 0.45, 0.80, 1.20}, SWING = {0, 0.10, 0.20, 0.35, 0.50}, SHOT = {0, 0.25, 0.60, 1.00, 1.50};
     /** Shots hanging in the air, by holder: cleared when sent back, when they drop, or on logout. */
     private static final Map<UUID, Caught> CAUGHT = new HashMap<>();
     private record Caught(List<UUID> shots, long until) {}
 
     static int gear(ServerPlayer p) { return p.getPersistentData().getInt(GEAR); }
+
+    static void set(ServerPlayer p, int g) {
+        p.getPersistentData().putInt(GEAR, g);
+        apply(p, g);
+    }
+
+    private static int clock(ManasSkillInstance inst) { return OneForAllSkill.evolved(inst) ? 120 : 60; }
 
     private static boolean ready(ServerPlayer p, String what, int ticks) {
         long now = p.level().getGameTime(), at = p.getPersistentData().getLong(REST + what);
@@ -60,12 +67,12 @@ public final class OfaGear {
     static void shift(ManasSkillInstance inst, ServerPlayer p, boolean down) {
         if (!down && release(p)) return;
         if (locked(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.recoil", "Recoil: you cannot shift yet.")); return; }
-        int g = Math.max(0, Math.min(3, gear(p) + (down ? -1 : 1)));
+        int g = Math.max(0, Math.min(OneForAllSkill.evolved(inst) ? 4 : 3, gear(p) + (down ? -1 : 1)));
         if (g == gear(p)) return;
         p.getPersistentData().putInt(GEAR, g);
         if (g == 0) clear(p);
         else { apply(p, g); NusmpEvents.fire(p, "ofa.deed", "gear"); NUSkill.grow(inst, p, 1); }
-        SkillUtil.actionbar(p, SkillMsg.t("ofa.gear_now", "Gear: %s (%s s left)", NAMES[g], Math.max(0, 60 - p.getPersistentData().getInt(USED))));
+        SkillUtil.actionbar(p, SkillMsg.t("ofa.gear_now", "Gear: %s (%s s left)", NAMES[g], Math.max(0, clock(inst) - p.getPersistentData().getInt(USED))));
     }
 
     private static void apply(ServerPlayer p, int g) {
@@ -99,20 +106,21 @@ public final class OfaGear {
         int g = gear(p);
         if (g == 0) { if (p.tickCount % 100 == 0 && p.getPersistentData().getInt(USED) > 0) p.getPersistentData().putInt(USED, Math.max(0, p.getPersistentData().getInt(USED) - 1)); return; }
         var inst = OneForAllSkill.of(p);
-        if (inst == null || !p.isAlive() || NUSkill.masteryFrac(inst) < 0.90 || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) { clear(p); return; }
-        if (p.tickCount % 20 == 0) {
+        if (inst == null || !p.isAlive() || OneForAllSkill.grown(inst) < 0.90 || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) { clear(p); return; }
+        if (p.tickCount % 20 == 0 && !OfaOverdrive.driving(p)) {
             if (!p.isCreative() && !NUSkill.charge(inst, p, OneForAllSkill.GEAR, EnergyHelper.getMaxMagicule(p) * 0.002)) { clear(p); return; }
             int used = p.getPersistentData().getInt(USED) + 1;
             p.getPersistentData().putInt(USED, used);
-            if (used >= 60) { recoil(p); return; }
+            if (used >= clock(inst)) { recoil(inst, p, true); return; }
         }
         apply(p, g);
         if (!p.isInvisible()) VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFF4FA8FF, 11, g / 3f, p.getId(), OfaRules.FX_GEAR));
     }
 
     /** The clock ran out: 4 s you can hardly act, 10 s no sprint; again within 5 minutes it doubles (16 s at most). Never costs health. */
-    private static void recoil(ServerPlayer p) {
+    static void recoil(ManasSkillInstance inst, ServerPlayer p, boolean mayHelp) {
         clear(p);
+        if (mayHelp && OneForAllSkill.evolved(inst) && NUSkill.masteryFrac(inst) >= 0.5 && OfaOverdrive.overlay(inst, p, true)) { p.getPersistentData().remove(USED); return; }
         long now = p.level().getGameTime(), until = p.getPersistentData().getLong(DOUBLE);
         int step = until > now && until - now <= 6000 ? Math.min(2, p.getPersistentData().getInt(STEP) + 1) : 0, ticks = 80 << step;
         p.getPersistentData().putInt(STEP, step);

@@ -23,7 +23,7 @@ public final class OfaClient {
         modBus.addListener((RegisterKeyMappingsEvent e) -> e.register(POWER));
         NeoForge.EVENT_BUS.addListener((InputEvent.MouseScrollingEvent e) -> {
             var p = Minecraft.getInstance().player;
-            if (p == null || Minecraft.getInstance().screen != null || !POWER.isDown() || e.getScrollDeltaY() == 0 || SkillAPI.getSkillsFrom(p).getSkill(NUSkills.ONE_FOR_ALL.getId()).isEmpty()) return;
+            if (p == null || Minecraft.getInstance().screen != null || !POWER.isDown() || e.getScrollDeltaY() == 0 || SkillAPI.getSkillsFrom(p).getSkill(NUSkills.ONE_FOR_ALL.getId()).isEmpty() && SkillAPI.getSkillsFrom(p).getSkill(NUSkills.ONE_FOR_ALL_PLUS_ULTRA.getId()).isEmpty()) return;
             PacketDistributor.sendToServer(new OfaNet.Power(e.getScrollDeltaY() > 0));
             e.setCanceled(true);
         });

@@ -40,13 +40,22 @@ public class OneForAllSkill extends NUSkill {
 
     public OneForAllSkill() { super(SkillType.UNIQUE, TEXT, false); }
 
+    protected OneForAllSkill(SkillType type, SkillText text, boolean ultimate) { super(type, text, ultimate); }
+
+    static boolean evolved(ManasSkillInstance inst) { return inst.getSkill() instanceof OneForAllPlusSkill; }
+
+    /** What opens the parts: mastery, and everything once evolved. */
+    static double grown(ManasSkillInstance inst) { return evolved(inst) ? 1.0 : masteryFrac(inst); }
+
+    static int safe(ManasSkillInstance inst) { return evolved(inst) ? OfaRules.safeEvolved(masteryFrac(inst)) : safe(inst); }
+
     public static int power(ManasSkillInstance inst) {
         var tag = inst.getTag();
         return tag == null || !tag.contains(POWER) ? OfaRules.MIN : OfaRules.clamp(tag.getInt(POWER));
     }
 
     public static void setPower(ManasSkillInstance inst, ServerPlayer p, int power) {
-        int v = OfaRules.clamp(power), safe = OfaRules.safe(masteryFrac(inst));
+        int v = OfaRules.clamp(power), safe = safe(inst);
         inst.getOrCreateTag().putInt(POWER, v);
         inst.markDirty();
         SkillUtil.actionbar(p, (v > safe ? SkillMsg.t("ofa.power_over", "Power %s%%. Over your safe %s%%: a Smash will cost health.", v, safe).withStyle(ChatFormatting.RED)
@@ -54,14 +63,17 @@ public class OneForAllSkill extends NUSkill {
     }
 
     /** The One For All of this player, or null. */
-    public static ManasSkillInstance of(ServerPlayer p) { return SkillAPI.getSkillsFrom(p).getSkill(NUSkills.ONE_FOR_ALL.getId()).orElse(null); }
+    public static ManasSkillInstance of(ServerPlayer p) {
+        var skills = SkillAPI.getSkillsFrom(p);
+        return skills.getSkill(NUSkills.ONE_FOR_ALL_PLUS_ULTRA.getId()).or(() -> skills.getSkill(NUSkills.ONE_FOR_ALL.getId())).orElse(null);
+    }
 
     private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
 
     // ------------------------------------------------------------------ the parts
     public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3, SMOKE = 4, FAJIN = 5, GEAR = 6;
 
-    @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(masteryFrac(instance)); }
+    @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(grown(instance)); }
     @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == GEAR ? "ofa.gearshift" : mode == FAJIN ? "ofa.fajin" : mode == SMOKE ? "ofa.smokescreen" : mode == DANGER ? "ofa.danger" : mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
 
     /** The part switched to is remembered, so the whips can float round a holder who has Blackwhip selected. */
@@ -77,16 +89,16 @@ public class OneForAllSkill extends NUSkill {
         inst.markDirty();
     }
 
-    private static boolean whipMode(ManasSkillInstance inst, int mode) { return mode == WHIP && OfaRules.parts(masteryFrac(inst)) > WHIP; }
+    private static boolean whipMode(ManasSkillInstance inst, int mode) { return mode == WHIP && OfaRules.parts(grown(inst)) > WHIP; }
 
-    private static boolean floatMode(ManasSkillInstance inst, int mode) { return mode == FLOAT && OfaRules.parts(masteryFrac(inst)) > FLOAT; }
+    private static boolean floatMode(ManasSkillInstance inst, int mode) { return mode == FLOAT && OfaRules.parts(grown(inst)) > FLOAT; }
 
-    private static boolean senseMode(ManasSkillInstance inst, int mode) { return mode == DANGER && OfaRules.parts(masteryFrac(inst)) > DANGER; }
+    private static boolean senseMode(ManasSkillInstance inst, int mode) { return mode == DANGER && OfaRules.parts(grown(inst)) > DANGER; }
 
-    private static boolean smokeMode(ManasSkillInstance inst, int mode) { return mode == SMOKE && OfaRules.parts(masteryFrac(inst)) > SMOKE; }
+    private static boolean smokeMode(ManasSkillInstance inst, int mode) { return mode == SMOKE && OfaRules.parts(grown(inst)) > SMOKE; }
 
-    private static boolean faJinMode(ManasSkillInstance inst, int mode) { return mode == FAJIN && OfaRules.parts(masteryFrac(inst)) > FAJIN; }
-    private static boolean gearMode(ManasSkillInstance inst, int mode) { return mode == GEAR && OfaRules.parts(masteryFrac(inst)) > GEAR; }
+    private static boolean faJinMode(ManasSkillInstance inst, int mode) { return mode == FAJIN && OfaRules.parts(grown(inst)) > FAJIN; }
+    private static boolean gearMode(ManasSkillInstance inst, int mode) { return mode == GEAR && OfaRules.parts(grown(inst)) > GEAR; }
 
     // ------------------------------------------------------------------ Smash
     @Override
@@ -95,11 +107,11 @@ public class OneForAllSkill extends NUSkill {
         inst.getOrCreateTag().putBoolean(SPOKEN, false);
         remember(inst, mode);
         if (floatMode(inst, mode) || faJinMode(inst, mode)) return;
-        if (gearMode(inst, mode)) { if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaGear.shift(inst, p, true); } return; }
+        if (gearMode(inst, mode)) { if (p.isShiftKeyDown() && !evolved(inst)) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaGear.shift(inst, p, true); } return; }
         if (smokeMode(inst, mode)) { if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaSmoke.cast(inst, p, false, true); } return; }
         if (senseMode(inst, mode)) { if (p.isShiftKeyDown()) OfaSense.flip(inst, p); return; }
         if (whipMode(inst, mode)) {
-            if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaWhip.hold(inst, p); }
+            if (p.isShiftKeyDown() && !evolved(inst)) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaWhip.hold(inst, p); }
             return;
         }
         if (p.isShiftKeyDown()) {                                             // Shoot Style: spin round, a leg, so a Sore Arm does not matter
@@ -120,16 +132,16 @@ public class OneForAllSkill extends NUSkill {
         inst.getOrCreateTag().putBoolean(SPOKEN, true);
         if (senseMode(inst, mode)) return true;
         if (faJinMode(inst, mode)) { OfaFaJin.load(p); return true; }
-        if (gearMode(inst, mode)) { OfaGear.hold(inst, p); return true; }
+        if (gearMode(inst, mode)) { if (evolved(inst) && p.isShiftKeyDown()) OfaOverdrive.drive(inst, p); else OfaGear.hold(inst, p); return true; }
         if (smokeMode(inst, mode)) { OfaSmoke.cast(inst, p, true, false); return true; }
         if (floatMode(inst, mode)) { OfaFloat.dash(inst, p); return true; }
-        if (whipMode(inst, mode)) { OfaWhip.strike(inst, p); return true; }
+        if (whipMode(inst, mode)) { if (evolved(inst) && p.isShiftKeyDown()) OfaOverdrive.overlay(inst, p, false); else OfaWhip.strike(inst, p); return true; }
         if (sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); return true; }
         int used = ready(inst, p);
         if (used == 0) return true;
         OfaSmoke.blow(p.level(), p.position());
         List<LivingEntity> seen = SkillTargets.foesInCone(p, 16, 0.96);
-        int n = OfaRules.bullets(masteryFrac(inst));
+        int n = OfaRules.bullets(grown(inst));
         for (int b = 0; b < n; b++) {
             LivingEntity t = seen.isEmpty() ? null : seen.get(b % seen.size());
             if (t != null && !p.hasLineOfSight(t)) t = null;
@@ -148,17 +160,17 @@ public class OneForAllSkill extends NUSkill {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p) || inst.getOrCreateTag().getBoolean(SPOKEN) || heldTicks >= OfaRules.AIR_FORCE_HOLD) return;
         if (senseMode(inst, mode)) return;
         if (faJinMode(inst, mode)) { OfaFaJin.burst(inst, p); return; }
-        if (gearMode(inst, mode)) { OfaGear.shift(inst, p, false); return; }
+        if (gearMode(inst, mode)) { OfaGear.shift(inst, p, evolved(inst) && p.isShiftKeyDown()); return; }
         if (smokeMode(inst, mode)) { OfaSmoke.cast(inst, p, false, false); return; }
         if (floatMode(inst, mode)) { OfaFloat.toggle(inst, p); return; }
-        if (whipMode(inst, mode)) { OfaWhip.tap(inst, p); return; }
+        if (whipMode(inst, mode)) { if (evolved(inst) && p.isShiftKeyDown()) OfaWhip.hold(inst, p); else OfaWhip.tap(inst, p); return; }
         CompoundTag tag = inst.getOrCreateTag();
         boolean falling = !p.onGround() && !p.isInWater() && p.fallDistance > 0.5f;
         long now = p.level().getGameTime();
         int step = now - tag.getLong(LAST) > OfaRules.CHAIN_TICKS || now < tag.getLong(LAST) ? 0 : tag.getInt(STEP);
         OfaRules.Move move = OfaRules.move(step);
         boolean arm = !falling && OfaRules.usesArm(move);
-        if (arm && sore(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); tag.putInt(STEP, step + 1); tag.putLong(LAST, now); return; }
+        if (arm && sore(p) && !OfaOverdrive.driving(p)) { SkillUtil.fail(p, SkillMsg.t("ofa.sore", "Your arm is too sore. Kick or headbutt.")); tag.putInt(STEP, step + 1); tag.putLong(LAST, now); return; }
         int used = ready(inst, p);
         if (used == 0) return;
         OfaSmoke.blow(p.level(), p.position());
@@ -182,14 +194,16 @@ public class OneForAllSkill extends NUSkill {
     /** The power this Smash runs at, paid for; 0 = it does not happen. Too little health for the price drops it to the safe power. */
     private int ready(ManasSkillInstance inst, ServerPlayer p) {
         if (inst.onCoolDown(0)) return 0;
-        int safe = OfaRules.safe(masteryFrac(inst)), used = power(inst);
+        int safe = safe(inst), used = power(inst);
+        if (OfaOverdrive.driving(p)) return pay(inst, p, 0, OfaRules.cost(100)) ? 120 : 0;
         if (p.getHealth() - OfaRules.healthCost(used, safe, p.getMaxHealth()) < 2f) used = Math.min(used, safe);
         return pay(inst, p, 0, OfaRules.cost(used)) ? used : 0;
     }
 
     private void after(ManasSkillInstance inst, ServerPlayer p, int used, boolean arm) {
+        if (OfaOverdrive.driving(p)) { OfaFaJin.feed(p); grow(inst, p, 1); return; }   // no rest, no Sore Arm: the loop
         cooldown(inst, 0, OfaRules.REST_TICKS);
-        int safe = OfaRules.safe(masteryFrac(inst));
+        int safe = safe(inst);
         if (used > safe && !p.isCreative()) {
             p.setHealth(Math.max(2f, p.getHealth() - OfaRules.healthCost(used, safe, p.getMaxHealth())));
             if (arm) { p.addEffect(new MobEffectInstance(OfaBoot.SORE_ARM, OfaRules.soreTicks(used - safe))); NusmpEvents.fire(p, "ofa.deed", "sore"); }
@@ -263,13 +277,13 @@ public class OneForAllSkill extends NUSkill {
         if (inst == null) return;
         if (inst.isToggled() && p.isAlive() && NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())) cowl(inst, p);
         else uncowl(p);
-        if (p.isAlive() && !p.isSpectator() && !p.isInvisible() && inst.getOrCreateTag().getInt(PART) == WHIP && OfaRules.parts(masteryFrac(inst)) > WHIP && NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId()))
+        if (p.isAlive() && !p.isSpectator() && !p.isInvisible() && inst.getOrCreateTag().getInt(PART) == WHIP && OfaRules.parts(grown(inst)) > WHIP && NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId()))
             VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFF4FE0C8, 11, 1f, p.getId(), OfaRules.FX_FLOAT));
     }
 
     /** Full Cowl never runs over the safe power, so walking round never hurts. The attributes are transient; the lightning is one packet every half second. */
     private static void cowl(ManasSkillInstance inst, ServerPlayer p) {
-        int used = Math.min(power(inst), OfaRules.safe(masteryFrac(inst)));
+        int used = Math.min(power(inst), safe(inst));
         set(p, Attributes.ATTACK_DAMAGE, OfaRules.cowlMelee(used));
         set(p, Attributes.MOVEMENT_SPEED, OfaRules.cowlSpeed(used));
         set(p, Attributes.JUMP_STRENGTH, OfaRules.cowlSpeed(used));

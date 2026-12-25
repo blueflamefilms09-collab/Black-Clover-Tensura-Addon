@@ -49,6 +49,7 @@ public final class OfaBoot {
             com.newuniverse.nusmp.skill.OfaSmoke.tick(p);
             com.newuniverse.nusmp.skill.OfaFaJin.tick(p);
             com.newuniverse.nusmp.skill.OfaGear.tick(p);
+            com.newuniverse.nusmp.skill.OfaOverdrive.tick(p);
             if (p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
         });
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaSense::onIncoming);
@@ -83,6 +84,7 @@ public final class OfaBoot {
             var i = skill.createDefaultInstance();
             if (OneForAllSkill.power(i) != OfaRules.MIN) return Result.fail("wrong starting power");
             if (SORE_ARM.get().getCategory() != MobEffectCategory.HARMFUL) return Result.fail("no Sore Arm");
+            if (!com.newuniverse.nusmp.skill.SkillEvolution.hasPath("one_for_all", "one_for_all_plus_ultra")) return Result.fail("One For All does not evolve");
             return Result.ok("power " + OfaRules.MIN + ", Sore Arm registered");
         });
     }

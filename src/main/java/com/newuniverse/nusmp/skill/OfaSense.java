@@ -31,7 +31,7 @@ public final class OfaSense {
     private static final String ON = "OfaSense", DODGE = "nusmp_ofa_dodge", SILENT = "nusmp_ofa_silent", HITS = "nusmp_ofa_hits", WARNED = "nusmp_ofa_warned";
 
     static void set(ManasSkillInstance inst, ServerPlayer p, boolean on) {
-        if (on && NUSkill.masteryFrac(inst) < 0.40) return;
+        if (on && OneForAllSkill.grown(inst) < 0.40) return;
         if (inst.getOrCreateTag().getBoolean(ON) == on) return;
         inst.getOrCreateTag().putBoolean(ON, on);
         inst.markDirty();
@@ -42,7 +42,7 @@ public final class OfaSense {
 
     private static ManasSkillInstance active(ServerPlayer p) {
         var inst = OneForAllSkill.of(p);
-        if (inst == null || !inst.getOrCreateTag().getBoolean(ON) || !p.isAlive() || p.isSpectator() || NUSkill.masteryFrac(inst) < 0.40
+        if (inst == null || !inst.getOrCreateTag().getBoolean(ON) || !p.isAlive() || p.isSpectator() || OneForAllSkill.grown(inst) < 0.40
                 || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId()) || p.level().getGameTime() < p.getPersistentData().getLong(SILENT)) return null;
         return inst;
     }

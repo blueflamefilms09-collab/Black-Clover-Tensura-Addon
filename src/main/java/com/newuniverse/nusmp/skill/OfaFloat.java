@@ -60,7 +60,7 @@ public final class OfaFloat {
     public static void tick(ServerPlayer p) {
         if (p.tickCount % 10 != 0 || !floating(p)) return;
         var inst = OneForAllSkill.of(p);
-        if (inst == null || !p.isAlive() || NUSkill.masteryFrac(inst) < 0.25 || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())
+        if (inst == null || !p.isAlive() || OneForAllSkill.grown(inst) < 0.25 || !NUGameRules.skillOn(p.level(), NUSkills.ONE_FOR_ALL.getId())
                 || p.level().getGameTime() > p.getPersistentData().getLong(UNTIL)) { stop(p); return; }
         if (p.tickCount % 20 == 0 && !p.isCreative() && !p.isSpectator() && !NUSkill.charge(inst, p, 2, EnergyHelper.getMaxMagicule(p) * 0.0008)) { stop(p); return; }
         fly(p);                                                        // the modifier is transient: a relog drops it

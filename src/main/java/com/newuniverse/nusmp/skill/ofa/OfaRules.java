@@ -7,12 +7,18 @@ public final class OfaRules {
     public enum Move { PUNCH, KICK, UPPERCUT, HEADBUTT }
 
     public static final int MIN = 5, MAX = 100, STEP = 5, REST_TICKS = 60, CHAIN_TICKS = 120, AIR_FORCE_HOLD = 12, FALL_FREE_FROM = 20, WHIP_MOST = 3, FLOAT_TICKS = 400, FLOAT_REST = 40, OVERLOAD_FOES = 4;
-    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7, FX_FLOAT = 8, FX_HOVER = 9, FX_DASH = 10, FX_SENSE = 11, FX_SMOKE = 12, FX_FAJIN = 13, FX_GEAR = 14, FX_SHIFT = 15;
+    public static final int FX_BLAST = 0, FX_COWL = 1, FX_AIR = 2, FX_SPIN = 3, FX_DROP = 4, FX_BREAK = 5, FX_WHIP = 6, FX_WHIP3 = 7, FX_FLOAT = 8, FX_HOVER = 9, FX_DASH = 10, FX_SENSE = 11, FX_SMOKE = 12, FX_FAJIN = 13, FX_GEAR = 14, FX_SHIFT = 15, FX_DRIVE = 16, FX_OVERLAY = 17;
 
     /** The highest power that costs no health, by mastery 0..1. */
     public static int safe(double mastery) {
         double m = mastery * 100 + 1e-6;
         return m >= 90 ? 45 : m >= 70 ? 38 : m >= 55 ? 30 : m >= 40 ? 20 : m >= 25 ? 15 : m >= 10 ? 8 : 5;
+    }
+
+    /** Evolved: 45% at the start, then 60, 80 and 100% at 25, 50 and 75% mastery. */
+    public static int safeEvolved(double mastery) {
+        double m = mastery * 100 + 1e-6;
+        return m >= 75 ? 100 : m >= 50 ? 80 : m >= 25 ? 60 : 45;
     }
 
     public static int clamp(int power) { return Math.max(MIN, Math.min(MAX, power)); }

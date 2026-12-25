@@ -470,7 +470,9 @@ public final class ClientShot {
             case 628 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 629; wait = 10; }
             case 629 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); stage = 630; wait = 12; }
             case 630 -> { shot(mc, "ofa_18_gear"); gear(mc, p, 0, 12); stage = 631; wait = 6; }
-            case 631 -> { shot(mc, "ofa_19_shift"); stage = 99; wait = 10; }
+            case 631 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 632; wait = 14; }
+            case 632 -> { shot(mc, "ofa_20_overdrive"); evolve(mc, p, "overlay"); stage = 633; wait = 14; }
+            case 633 -> { shot(mc, "ofa_21_overlay"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -1212,6 +1214,48 @@ public final class ClientShot {
             i.markDirty();
             var z = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
             say("ofa: gear " + sp.getPersistentData().getInt("nusmp_ofa_gear") + " held " + held + " slowed " + z.stream().filter(o -> o.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)).count());
+        });
+    }
+
+    /** Evolve, then Overdrive or Deku Overlay. */
+    private static void evolve(Minecraft mc, net.minecraft.world.entity.player.Player p, String what) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var skills = io.github.manasmods.manascore.skill.api.SkillAPI.getSkillsFrom(sp);
+            var cmd = sp.getServer().getCommands();
+            var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            cmd.performPrefixedCommand(src, "kill @e[type=zombie]");
+            sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
+            if (skills.getSkill(com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL_PLUS_ULTRA.getId()).isEmpty()) {
+                skills.learnSkill(com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL_PLUS_ULTRA.get().createDefaultInstance(), net.minecraft.network.chat.Component.empty());
+                skills.forgetSkill(com.newuniverse.nusmp.skill.NUSkills.ONE_FOR_ALL.getId());
+            }
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            i.setCoolDown(0, 1);
+            i.setCoolDown(0, 6);
+            sp.setShiftKeyDown(true);
+            if (what.equals("drive")) {
+                for (int n = 0; n < 16; n++) {
+                    sp.setShiftKeyDown(true);
+                    com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+                    sp.setShiftKeyDown(false);
+                    com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+                }
+                sp.setShiftKeyDown(true);
+                skill.onPressed(i, sp, 0, 6);
+                skill.onHeld(i, sp, 12, 6);
+            } else {
+                skill.onPressed(i, sp, 0, 1);
+                skill.onHeld(i, sp, 12, 1);
+                cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^5 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+            }
+            sp.setShiftKeyDown(false);
+            i.markDirty();
+            say("ofa: evolved " + what + " gear " + sp.getPersistentData().getInt("nusmp_ofa_gear") + " overlay " + sp.getPersistentData().contains("nusmp_ofa_overlay") + " drive " + sp.getPersistentData().contains("nusmp_ofa_drive"));
         });
     }
 

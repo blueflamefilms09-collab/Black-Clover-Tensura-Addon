@@ -127,6 +127,32 @@ public final class OfaLayer extends AbstractVfxLayer {
                 mesh.bar(two, to, 0.04f, 0xFF4FA8FF);
                 for (int n = 0; n < 8; n++) mesh.cube(new Vector3f(to).add(Mth.cos(n * 0.785f) * (0.4f + k), Mth.sin(n * 0.785f) * (0.4f + k), 0), 0.06f, 0xFFBFE0FF);
             }
+            case OfaRules.FX_DRIVE -> {                                       // Overdrive: a thick straight blue beam behind, one arm red to white
+                float yaw = inst.followYaw(ctx);
+                if (Float.isNaN(yaw)) return;
+                Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
+                Vector3f from = new Vector3f(at).add(0, 1.1f, 0).add(new Vector3f(back).mul(0.45f));
+                mesh.bar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.09f, 0x884FA8FF);
+                mesh.bar(from, new Vector3f(from).add(new Vector3f(back).mul(2.6f)), 0.035f, 0xFFE8F4FF);
+                for (int n = 0; n < 6; n++) mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(0.38f)).add(0, 1.35f - n * 0.11f, 0), 0.085f, n < 3 ? 0x99FF3A2E : 0x99FFF0E0);
+            }
+            case OfaRules.FX_OVERLAY -> {                                     // Deku Overlay: thin black branches out of the back with teal edges, green-ringed white eyes
+                float yaw = inst.followYaw(ctx);
+                if (Float.isNaN(yaw)) return;
+                float t = (ctx.level.getGameTime() + ctx.partialTick) * 0.08f;
+                Vector3f back = new Vector3f(Mth.sin(yaw * Mth.DEG_TO_RAD), 0, -Mth.cos(yaw * Mth.DEG_TO_RAD)), right = new Vector3f(-Mth.cos(yaw * Mth.DEG_TO_RAD), 0, -Mth.sin(yaw * Mth.DEG_TO_RAD));
+                for (int arm = 0; arm < 8; arm++) {
+                    Vector3f a = new Vector3f(at).add(0, 1.25f, 0).add(new Vector3f(back).mul(0.25f));
+                    float side = arm % 2 == 0 ? 1 : -1, up = (arm / 2) * 0.55f - 0.55f;
+                    for (int seg = 1; seg <= 4; seg++) {
+                        Vector3f b = new Vector3f(a).add(new Vector3f(right).mul(side * 0.42f)).add(new Vector3f(back).mul(0.14f)).add(0, up * 0.5f + 0.22f * Mth.sin(t * 3 + arm + seg * 2), 0);
+                        mesh.bar(a, b, 0.05f - seg * 0.008f, 0xFF12161C);
+                        mesh.bar(new Vector3f(a).add(0, 0.05f, 0), new Vector3f(b).add(0, 0.05f, 0), 0.008f, 0xFF2FB7A8);
+                        a = b;
+                    }
+                }
+                for (int side = -1; side <= 1; side += 2) mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.13f)).add(new Vector3f(back).mul(-0.28f)).add(0, 1.68f, 0), 0.045f, 0xFFEFFFF4);
+            }
             case OfaRules.FX_SENSE -> {                                       // a blocky bolt: beside the head for others; in your own first person at the side of the screen the danger is on
                 var mc = net.minecraft.client.Minecraft.getInstance();
                 var cam = mc.getCameraEntity();

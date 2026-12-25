@@ -98,3 +98,7 @@ Not built: cone shape, faint outlines of foes, drag by moving bodies, hang/slow 
 Fa Jin (70%): every crouch stores 1/8; tap spends a quarter on a jump or dash; hold loads the next Smash. Gearshift (90%): tap up, sneak + tap down, hold to catch shots / slow a foe (strike it: Transmission) / lend a friend a gear / hang your smoke / feint; 60 s then recoil. Advancements "Wound Up", "Shift Up", "Return to Sender".
 Smoke is now many small puffs; Full Cowl lightning is thinner while a part other than Smash is selected.
 Not built: the gear and charge icons, stop-dead movement, Transmission's world colours, real knee pose. Worst case: Fa Jin 1 packet a second; Gearshift 2 packets a second + 1 per use, catch looks at shots within 5 blocks once per press.
+
+### One For All: Plus Ultra (NEW, on #21, not released)
+Evolves from a mastered One For All at the Themis EP gate (icon: the owner's evolved strip). All 7 parts at once, safe power 45/60/80/100%, TOP gear and 120 s clock, Fa Jin to 200% (+150%, then Sore Arm), Overdrive (sneak+hold Gearshift at full Fa Jin), Deku Overlay (sneak+hold Blackwhip; also by itself on recoil from 50%).
+While evolved, sneak+tap is the second use on Blackwhip (hold a foe) and Gearshift (gear down). Not built: the named Overdrive combos, the overlay's skin and jaw mask. Worst case: Overdrive 2 packets a second; Overlay 3 a second and one search a second.
