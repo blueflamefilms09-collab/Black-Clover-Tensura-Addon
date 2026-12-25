@@ -102,5 +102,5 @@ All `blackcat.*` checks that ran were OK. One run (51552520266) never started th
   Limits per third so the tail cannot curl through the body; seated it lies over the back of the mount instead of passing through it; the ears use the same clock. Test `CatSwayTest`.
   **Cost:** one spring step per Black Cat within 64 blocks per tick (was: per drawing). Picture run: `[clientshot] [shot-cattail]`, pictures `docs/previews/ingame/cattail_*`.
 - **Fixed, the tail while swimming, crawling or gliding:** it stood straight up and curled towards the head (into the open elytra); it now trails behind, just above the legs. With a folded elytra it comes out between the two wings.
-  Same cost as above. Pictures `cattail_12` to `cattail_19`.
+  Same cost as above. Crawling checked in a one block gap: the tip stays under the roof. Pictures `cattail_12` to `cattail_22`.
 - **TR Nightmares is optional:** not in `neoforge.mods.toml`, the mixin is `@Pseudo` with `require = 0`; the server smoke test and the client pictures of the tail ran without it.
