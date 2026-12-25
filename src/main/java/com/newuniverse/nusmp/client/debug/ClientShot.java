@@ -582,7 +582,7 @@ public final class ClientShot {
             case 727 -> { shot(mc, "cattail_20_crawl_still"); say("cattail: crawling " + p.isVisuallySwimming() + ", in water " + p.isInWater()); tailMove = "crawl"; stage = 728; wait = 25; }
             case 728 -> { shot(mc, "cattail_21_crawl"); tailMove = "crawlback"; stage = 729; wait = 10; }
             case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
-            case 820 -> { int w = DjinnShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }         // the Djinns (commit token [shot-djinn])
+            case 820 -> { int w = DjinnShots.next(mc, p); if (w > 0) wait = w - 1; else { stage = 99; wait = 10; } }         // the Djinns (commit token [shot-djinn])
             case 800 -> { int w = GrimoireShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the clover grimoires (commit token [shot-grimoires])
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();

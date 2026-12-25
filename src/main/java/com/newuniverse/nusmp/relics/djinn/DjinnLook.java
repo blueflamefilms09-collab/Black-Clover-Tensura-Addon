@@ -13,6 +13,9 @@ import java.util.Map;
 public final class DjinnLook {
     private DjinnLook() {}
 
+    /** The Djinns whose equip is acted out on the client (client DjinnAct): the shared flare, ring and forging that every other Djinn gets would lie over it. A Dark Djinn keeps them. */
+    public static boolean actsItself(Djinn d, boolean dark) { return !dark && (d == Djinn.BAAL || d == Djinn.VINEA); }
+
     public enum Moment { CAST, ZONE, IMPACT, STRIKE }
 
     private static final String[] THEME = new String[Affinity.values().length];

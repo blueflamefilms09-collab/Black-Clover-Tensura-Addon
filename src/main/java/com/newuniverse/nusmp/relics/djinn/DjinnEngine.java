@@ -408,7 +408,7 @@ public final class DjinnEngine {
             case DjinnPhaseRules.HALF -> {
                 s.setPhase(DjinnPhaseRules.HALF);
                 s.setSpan(now, s.lent() ? now + DjinnPhaseRules.HOUSEHOLD_HALF_TICKS : 0);
-                DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+                if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
                 l.playSound(null, p.blockPosition(), SoundEvents.BEACON_POWER_SELECT, SoundSource.PLAYERS, 1.2f, 1.4f);
                 p.displayClientMessage(Component.literal("Djinn Weapon: " + d.displayName() + "'s " + d.affinity().label.toLowerCase() + " is in your blows. " + d.trait().blurb()).withColor(d.color()), true);
                 if (!s.lent()) com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the real temporary weapon (relics.djinn.weapon): the displaced item is kept safe (a household member's Half has no weapon, only the element in the blows)
@@ -420,9 +420,11 @@ public final class DjinnEngine {
                 applyMaso(p, s, d);
                 ensureFlight(p, s);
                 com.newuniverse.nusmp.relics.djinn.weapon.DjinnWeaponService.apply(p);                                                       // the Half Equip's weapon stays: the Full Equip opens its second act
-                DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
-                DjinnFx.ring(l, p.position(), 3.5, d.glow(), 48, 0.2);
-                DjinnFx.magiEquip(p, d);
+                if (!DjinnLook.actsItself(d, DarkDjinn.active(s))) {
+                    DjinnMagic.flare(p, d, DjinnFx.particle(d.affinity()));
+                    DjinnFx.ring(l, p.position(), 3.5, d.glow(), 48, 0.2);
+                    DjinnFx.magiEquip(p, d);
+                }
                 l.playSound(null, p.blockPosition(), SoundEvents.BEACON_ACTIVATE, SoundSource.PLAYERS, 2.0f, 0.7f);
                 l.playSound(null, p.blockPosition(), SoundEvents.WARDEN_SONIC_CHARGE, SoundSource.PLAYERS, 1.6f, 1.2f);
                 DjinnFx.bar(p, 48, p.getName().getString() + " becomes " + d.formName() + ".", d.glow());

@@ -76,15 +76,23 @@ Second run (e9dce2384, 2026-12-25; server smoke test passed): the panel stands b
 the player holds the Djinn's own weapon from the Half Equip on. The God of Order stayed away. The window of that run is 960 x 540 at GUI scale 2, where the 3/4 size
 makes the letters a little uneven; at GUI scale 4 (a 1080p screen) every pixel is a whole number of pixels. Not seen: that scale, F9 dragging, movement, sound.
 
+## Slice 2, first two: Baal and Vinea (the owner: "Yes, both", 2026-12-25)
+
+- NEW armour: `djinn/n_baal`, `djinn/n_vinea` (1,494 and 1,416 quads) with their skins, the files of the approved videos byte for byte, written by
+  `tools/relics/djinn_blocky.py`. Made by script: the fallback of the Blender rule, not modelled by hand.
+- NEW summoning: `DjinnAct` with `DjinnActBaal` and `DjinnActVinea`, the numbers of `tools/blender/djinn/act_<id>.py`. Bolts, water, drops and rings are solid
+  blocks (`DjinnSolid`), no flat picture. The arms move (PlayerModelMixin), the weapon grows out of the hand and leaves last (new ItemInHandLayerMixin), and the
+  player's own eyes see the bolts and the water too (`DjinnActClient`).
+- REPLACED for these two only: the shared fly-in, flare, dust ring, forging picture and Rukh burst on Half and Full Equip. Sinbad's boss plays the same acts.
+- KEPT: the old armour (fallback, and `djinnLookClassic`), every Dark Djinn's armour and effects, the sounds, the weapons, all numbers and timings of the rules.
+- Differences from the videos: the lance is held straight ahead and points at the sky (the game's own grip); the wings beat with the game's flight.
+- Known limits: with two empty hands after the dismissal the weapon is not shown leaving; a Full Equip pressed within 1.5 s of the Half Equip skips the rest of
+  the arm's own dressing; with `djinnLookClassic` on, the old forging picture stays off for these two.
+- For the next Djinn: put the armour in `djinn/n_<id>`, write one `DjinnAct`, name it in `DjinnAct.ACTS` and `relics/djinn/DjinnLook.actsItself`.
+
 ## Waiting for the owner's yes
 
-**The new armours and summonings** (samples for slice 2; all Blender previews, nothing of it is in the resources or the game yet).
-- Baal, third version. The owner on the second: the summoning and the outfit are "amazing", but the wheel and wings clipped. Now the wheel is centred on
-  the body, the wings hang on its hub, behind it, and the lance is in hand: the bolt hits its tip and runs down the shaft. 1,494 quads.
-- Vinea, first version: water bending with the trident, a crescent moon behind her, fin wings. 1,416 quads.
-- Tools: `tools/relics/djinn_blocky*.py` (models made by script, the fallback of the Blender rule), `tools/blender/djinn/film.py` (the shared stage) and one
-  `act_<djinn>.py` per summoning. The old side of the films leaves out the game's burst and particles.
-- `docs/owner/djinn_summons.md`: one summoning idea for each of the 36, still to be agreed.
+- `docs/owner/djinn_summons.md`: one summoning idea for each of the 36, still to be agreed. Each one is shown as a video before it goes in.
 
 **XP of "Every Voice Answers"**: none until the owner picks a number (the twelve-seal one gives 400).
 
@@ -103,3 +111,16 @@ probably no longer runs. Seen in the copy, not tried on the tool itself.
    of the anime and no copy of an actor's voice.
 5. **Summoning (2026-12-25):** every Djinn's summoning acts out its own element or concept, weapon in hand (a music Djinn really plays; water is bent round
    the body). Sound effects come after all the reworks.
+
+### PAUSED 2026-12-25 (owner switched the PC off) - start here
+
+- Baal and Vinea are committed on `claude/lane-djinn`, on this PC only. Not pushed (owner's rule).
+- **Not seen in the real game yet.** The first test run on this PC compiled, but the game stopped on its error
+  screen before the menu: `Mod tensura requires terrablender 4.1.0.0 or above, currently not installed`.
+  Nothing in the log points at the Djinn code. No picture was recorded.
+- Next: get TerraBlender into the test run (it is a download, so ask the owner first), run
+  `djinn_render/djinn_full.sh` again, check the films for clipping, send the owner pictures AND videos.
+- The last test run had 1011 tests, 29 failed, all Djinn tests passed. Most failures are files missing from this
+  sparse checkout; the rest are not explained. Run them again in the full copy.
+- The `DjinnShots`/`ClientShot` video edits compiled in that run. `djinn_render/client_run1_crash.log` is the log.
+- The temporary full copy on C: (scratchpad `mc`) can be deleted when the films are done.

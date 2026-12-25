@@ -41,7 +41,9 @@ public final class DjinnMeshes {
         /** The mantle: a cape, scarves, a ruff. */
         MANTLE,
         /** The second pair of arms of the bone-dragon set (Belial): thin bone arm with its own gauntlet, one piece each, worn on the body (appended last, 4.57.1). */
-        ARM2_L, ARM2_R;
+        ARM2_L, ARM2_R,
+        /** One of the eight thunder drums on the wheel of the remade Baal, drawn by its own act. */
+        DRUM;
 
         public String file() { return name().toLowerCase(); }
     }
@@ -60,7 +62,7 @@ public final class DjinnMeshes {
     private static final Data[][][] CACHE = new Data[2][N][Piece.values().length];
     /** The set each [dark][djinn] is drawn from, -1 until decided. */
     private static final int[][] SET = new int[2][N];
-    private static final ResourceLocation[][] SKIN = new ResourceLocation[4][N], GLOW = new ResourceLocation[4][N];
+    private static final ResourceLocation[][] SKIN = new ResourceLocation[DjinnLook.KINDS][N], GLOW = new ResourceLocation[DjinnLook.KINDS][N];
     private static final ResourceLocation[][] RUNE = new ResourceLocation[2][N], BUST = new ResourceLocation[2][N];
     private static final ResourceLocation[] ART = new ResourceLocation[N];
     private static final Map<String, Boolean> WARNED = new HashMap<>(), EXISTS = new HashMap<>();
@@ -141,6 +143,7 @@ public final class DjinnMeshes {
     public static int setOf(Djinn d, boolean dark) {
         int i = dark ? 1 : 0, cached = SET[i][d.ordinal()];
         if (cached >= 0) return cached;
+        if (!dark && !DjinnLookConfig.classic() && exists("djinn/" + DjinnLook.dir(d.id(), DjinnLook.NEW) + "/" + DjinnLook.MARKER_PIECE + ".txt")) return SET[i][d.ordinal()] = DjinnLook.NEW;
         boolean bone = d == Djinn.BELIAL && com.newuniverse.nusmp.relics.djinn.BelialCanon.on();   // 4.24.1: the white bone dragon, only while the canon Belial is on
         int found = DjinnLook.pickSet(dark, bone, kind -> exists("djinn/" + DjinnLook.dir(d.id(), kind) + "/" + DjinnLook.MARKER_PIECE + ".txt"));
         return SET[i][d.ordinal()] = found;
@@ -153,6 +156,7 @@ public final class DjinnMeshes {
         Data cached = row[p.ordinal()];
         if (cached != null) return cached;
         int kind = setOf(d, dark);
+        if (kind == DjinnLook.NEW && p == Piece.WEAPON) kind = DjinnLook.UNIQUE;               // the remade armour keeps the Djinn's own weapon
         Data data = load(DjinnLook.dir(d.id(), kind) + "/" + p.file(), kind);
         row[p.ordinal()] = data;
         return data;

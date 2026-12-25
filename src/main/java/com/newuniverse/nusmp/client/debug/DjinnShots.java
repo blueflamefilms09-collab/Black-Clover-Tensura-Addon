@@ -18,7 +18,20 @@ import net.minecraft.world.item.ItemStack;
 final class DjinnShots {
     private DjinnShots() {}
 
-    private static final String[] DJINNS = {"baal", "amon", "vinea", "zepar", "agares"};
+    private static final String[] DJINNS = {"baal", "amon", "vinea"};
+    /** The equips that are acted out: what to do, then the ticks after it at which a picture is taken. */
+    private static final String[] ACTS = {"baal", "vinea"};
+    /** CLIENTSHOT_VIDEO=1: a picture of every tick instead, at a quarter of the speed so that none is missed; 20 of them make a second of film. */
+    private static final boolean VIDEO = "1".equals(System.getenv("CLIENTSHOT_VIDEO"));
+    private static final int[][] FILM = VIDEO ? new int[][] {everyTick(2, 50), everyTick(3, 90), everyTick(0, 60)} : new int[][] {{2, 3, 7, 16}, {3, 5, 9, 11, 16, 24, 34, 60}, {0, 4, 12, 20, 28, 36}};
+    private static final String[] VIEWS = {"_front_", "_back_", "_own_"};
+
+    private static int[] everyTick(int phase, int ticks) {
+        int[] a = new int[ticks + 1];
+        for (int k = 0; k <= ticks; k++) a[k] = k == 0 ? phase : k;
+        return a;
+    }
+
     private static final int STEPS = 14;
     private static int step = -1;
 
@@ -33,7 +46,7 @@ final class DjinnShots {
         if (s == 0) { mc.setScreen(new InventoryScreen(p)); return 40; }
         if (s == 1) { ClientShot.shot(mc, "system_djinn_0_seals"); mc.setScreen(null); return 10; }
         int i = (s - 2) / STEPS;
-        if (i >= DJINNS.length) return 0;
+        if (i >= DJINNS.length) return film(mc, p, s - 2 - DJINNS.length * STEPS);
         String id = DJINNS[i], n = "system_djinn_" + (i + 1) + "_" + id + "_";
         switch ((s - 2) % STEPS) {
             case 0 -> { mc.options.hideGui = false; ClientShot.onServer(mc, p, DjinnShots::vessel); return 20; }
@@ -51,6 +64,30 @@ final class DjinnShots {
             case 12 -> { run(mc, p, "multiverse djinn release"); return 20; }
             default -> { return 5; }
         }
+    }
+
+    /** The equip of each acted Djinn picture by picture, from the front, from behind and from the player's own eyes. */
+    private static int film(Minecraft mc, Player p, int s) {
+        for (int v = 0; v < ACTS.length * VIEWS.length; v++) {
+            int view = v % VIEWS.length;
+            String id = ACTS[v / VIEWS.length], n = "system_djinn_act_" + id + VIEWS[view];
+            if (s-- == 0) {
+                run(mc, p, "multiverse djinn reset " + id, "multiverse djinn grant @s " + id + " bind", "multiverse djinn phase 1");
+                if (VIDEO) ClientShot.onServer(mc, p, sp -> sp.server.tickRateManager().setTickRate(5f));
+                mc.options.hideGui = view != 2;                                                  // the own view needs its hands, which hide with the panel
+                mc.options.setCameraType(view == 0 ? CameraType.THIRD_PERSON_FRONT : view == 1 ? CameraType.THIRD_PERSON_BACK : CameraType.FIRST_PERSON);
+                return 60;
+            }
+            for (int[] step : FILM) {
+                if (s-- == 0) { run(mc, p, "multiverse djinn phase " + step[0]); return step[1]; }
+                for (int k = 1; k < step.length; k++) {
+                    if (s-- == 0) { ClientShot.shot(mc, n + (step[0] == 0 ? 4 : step[0]) + "_" + (k < 10 ? "0" : "") + k); return k + 1 < step.length ? step[k + 1] - step[k] : VIDEO ? 1 : 40; }
+                }
+            }
+            if (s-- == 0) { run(mc, p, "multiverse djinn release"); return 20; }
+        }
+        mc.options.hideGui = false;
+        return 0;
     }
 
     /** A free vessel, attuned, in the main hand. */

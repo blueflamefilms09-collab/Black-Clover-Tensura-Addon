@@ -53,6 +53,7 @@ public final class DjinnClient {
         NeoForge.EVENT_BUS.addListener(DjinnScreenFx::onFov);
         NeoForge.EVENT_BUS.addListener(DjinnScreenFx::onCameraAngles);
         NeoForge.EVENT_BUS.addListener(DjinnFirstPerson::onRenderArm);
+        NeoForge.EVENT_BUS.addListener(DjinnActClient::onLevel);
         NeoForge.EVENT_BUS.addListener(DjinnFirstPerson::onRenderHand);
         NeoForge.EVENT_BUS.addListener(DjinnClient::onTooltip);
         NeoForge.EVENT_BUS.addListener((ClientPlayerNetworkEvent.LoggingOut e) -> { DjinnClientState.clear(); DjinnAmbient.clear(); DjinnGui.clear(); });
@@ -95,7 +96,7 @@ public final class DjinnClient {
     /** The same ring for a Dark Djinn is black rukh: black-violet dust and ink instead of the Djinn's light. */
     static void burst(int entityId, Djinn d, boolean up, boolean dark) {
         Minecraft mc = Minecraft.getInstance();
-        if (mc.level == null) return;
+        if (mc.level == null || !dark && DjinnAct.of(d) != null && DjinnMeshes.setOf(d, false) == DjinnLook.NEW) return;      // its own act is the burst
         Entity en = mc.level.getEntity(entityId);
         if (en == null) return;
         Alignment al = Alignment.of(dark);
