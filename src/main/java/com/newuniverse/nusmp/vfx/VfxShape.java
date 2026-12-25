@@ -585,7 +585,10 @@ public enum VfxShape {
     WAVE_AURA,
     // ---- New Order / Themis (docs/new_order.md), appended after WAVE_AURA, drawn by vfx.client.layer.NewOrderLayer: ONE shape for every rule. The rule, the phase (start / end / hit / speak) and a key that lets an
     // end packet find its effect ride in the seed (skill.neworder.OrderRules.fxSeed); power = the radius in blocks. Looks only.
-    NEW_ORDER;
+    NEW_ORDER,
+    // ---- Gacha follower skills (docs/owner/handoff/gacha-skills.md), appended last, drawn by vfx.client.layer.FollowerFxLayer: ONE shape for the 52 approved kit effects. The move and the marked entities ride in
+    // the seed and the colour (skill.kit.FollowerFx); from = the caster's feet, to = the ground aimed at, followEntity = the caster. Looks only; the client setting followers.newEffects = false draws the old shapes.
+    FOLLOWER_FX;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

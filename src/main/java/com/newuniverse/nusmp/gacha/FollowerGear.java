@@ -70,6 +70,20 @@ public final class FollowerGear {
         }
     }
 
+    /**
+     * Whether a hand still holds what the card came with (or nothing): then its new look draws its own weapon there; anything else is the owner's gift and is shown as it is.
+     * shortcut: told apart by the item alone, so a gifted copy of the very same item stays hidden; mark the default stacks if that is ever missed.
+     */
+    public static boolean ownWeapon(GachaCards.Card c, ItemStack held) {
+        if (held.isEmpty() || held.is(GachaFollowerEntity.gachaWeapon(c.id()))) return true;
+        if (c.id().equals("moonblade")) return held.is(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()) || held.is(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get());
+        return switch (c.role()) {
+            case 0, 3 -> held.is(SWORD[FollowerStatRules.tier(c.rarity())]);
+            case 2 -> held.is(Items.BOW);
+            default -> false;
+        };
+    }
+
     /** Engraves one of the mod's own weapons / armour (a no-op for anything else). */
     public static ItemStack engraved(ItemStack st, HolderLookup.Provider reg) {
         WeaponEngravings.engrave(st, reg); ArmorEngravings.engrave(st, reg);

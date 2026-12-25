@@ -2,6 +2,7 @@ package com.newuniverse.nusmp.skill;
 
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests;
 import com.newuniverse.nusmp.labyrinth.mega.SelfTests.Result;
+import com.newuniverse.nusmp.skill.kit.FollowerFx;
 import com.newuniverse.nusmp.skill.kit.KitCatalog;
 import com.newuniverse.nusmp.skill.kit.KitRules;
 import com.newuniverse.nusmp.skill.kit.KitSpec.Kind;
@@ -30,6 +31,20 @@ public final class KitSelfTests {
         if (registered) return;
         registered = true;
         SelfTests.register("skill.kit", KitSelfTests::run);
+        SelfTests.register("skill.kit.fx", KitSelfTests::effects);
+    }
+
+    /** Every move with an effect of its own names a real move, fits its packet (move, length, caster, all four marks) and has its file in the jar. */
+    private static Result effects(MinecraftServer server) {
+        int[] ids = {5, 70001, 262143, 12};
+        for (FollowerFx.Move m : FollowerFx.moves()) {
+            if (m.active() == null) return Result.fail("move " + m.index() + " of the follower effects is in no kit");
+            var p = FollowerFx.pack(m.index(), net.minecraft.world.phys.Vec3.ZERO, new net.minecraft.world.phys.Vec3(0, 0, 4), m.ticks() + 1, 1f, 9, ids);
+            if (FollowerFx.move(p) != m) return Result.fail(m.active().id() + " comes back as another move");
+            for (int i = 0; i < ids.length; i++) if (FollowerFx.mark(p, i) != ids[i]) return Result.fail(m.active().id() + " loses mark " + i);
+            if (KitSelfTests.class.getResource("/assets/anime_multiverse/follower_fx/" + m.active().id() + ".fx.gz") == null) return Result.fail(m.active().id() + " has no effect file");
+        }
+        return Result.ok(FollowerFx.moves().size() + " follower effects packed and read back");
     }
 
     private static Result run(MinecraftServer server) {

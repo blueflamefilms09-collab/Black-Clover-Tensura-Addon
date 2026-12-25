@@ -6,9 +6,6 @@ FIXED: `GachaFollowerEntity` now stays on Peaceful (`shouldDespawnInPeaceful` = 
 COST: none. ADMIN: nothing new.
 NOT DONE / CAVEATS: not seen in a game; the old empty test-cast log is not proven to have been caused by this.
 
-## In progress (preview only, not in the mod)
-New looks and 3D ability effects for the 16 kit followers: `docs/owner/art/follower_rework/`. Nothing is wired until the owner approves each look.
-
 ## Moonblades remade (owner: "Moonblades approved", gold spikes included)
 NEW: client option `models.classicFollowerWeapons` (nusmp-heroweapon-client.toml, default off) draws the old look; test `ClassicFollowerWeaponsTest`.
 REPLACED: meshes and skins of `waxing_moonblade` and `waning_moonblade` (same ids, stats, engravings, hand placement, Better Combat files).
@@ -18,3 +15,18 @@ ADMIN: nothing new; `/give @s anime_multiverse:waxing_moonblade`.
 MADE WITH: Blender 5.3.1 driven by a script (`docs/owner/art/follower_rework/weapons/moonblades_v2/moonblades.py`), not modelled by hand.
 CAVEATS: seen only in offline renders, not in a game or in first person.
 Changelog line for the release: "The Waxing and Waning Moonblades have new models: matching crescent hilts, true curved blades and a softer glow. `models.classicFollowerWeapons` brings the old look back."
+
+## The 16 follower looks and their 52 move effects (owner: "Put them in")
+NEW:
+- `FollowerLook` + `vfx/client/follower/FollowerLookData`, `FollowerLookPose`: skin, hair, armour, own weapon, stance and moving parts of aurora_maid, cinder_sage, clockwork, crimson_sovereign, dawnbreaker, ember_archmage, fenrir, gale_lancer, hollow_star, last_bulwark, moonblade, stonehide, veil_empress, void_fletcher, war_doll, winterfang. Files: `follower_look/<card>.look.gz`, `textures/entity/gacha/look/<card>.png` and `<card>_look.png`, written by `tools/followers/bake_looks.py` from `docs/owner/art/follower_rework/`.
+- `FollowerFxLayer`, `FollowerFxData`, `FollowerFxMesh`, `skill/kit/FollowerFx`: the 52 moves with an effect of their own. Files: `follower_fx/<move>.fx.gz`, written by `tools/followers/bake_fx.py`. The caster also takes the pose of the move, and pieces the effect shows big (wings, halo, throne swords, lantern, crown flames) leave the body meanwhile.
+- Self-test `skill.kit.fx` (covered by the `skill.kit` smoke prefix); tests `FollowerFxTest`, `FollowerLookTest`.
+REPLACED (what is drawn by default; nothing deleted): the look of those 16 followers and the stock effect of those 52 moves.
+KEPT: all old skins, body parts, armour and stock effects. Client options `followers.newLooks` and `followers.newEffects` (the config of `FlatPropsConfig`) bring them back. Damage, cost, cooldown and hit moments are unchanged.
+ADMIN: `/multiverse gacha card <player> <card>` gives a card and calls its follower; `/multiverse gacha effect <move>` plays an effect on your nearest follower (or on you) without damage or cost. No new game rule.
+WORST CASE COST: server: one packet per cast (a volley sent one per target before). Client looks: 8 followers a frame drawn whole (at most 2,700 quads each), 16 more reduced (at most 1,200), all others and those beyond 48 blocks at most 430; 3 draw calls per follower. Client effects: 12 a frame drawn whole (at most 512 faces and 64 lights each), the rest and those beyond 48 blocks one ring. Files about 6.5 MB.
+MERGE: `VfxShape.FOLLOWER_FX` stands after `NEW_ORDER` here; the main line appended five `BLACK_THUNDER_*` shapes at the same place, so FOLLOWER_FX must go after them (nothing stores the number; server and client only need the same jar).
+MADE WITH: the look pieces and effects are script-made (Python and Blender scripts), not modelled by hand in Blockbench.
+CAVEATS: not seen in a running game. A follower holding an item the owner gave shows that item instead of the new weapon; a gifted copy of its very default item stays hidden. Dash effects follow the drawn path, not the server's push. A player casting one of these moves gets the effect but not the body pose. Mastered line moves still draw the unmastered length.
+NOT IN: new icons, new weapon models for the players' items, the hand position fix of the 45 upgraded weapons, the damage moments of the moves.
+Changelog line for the release: "Sixteen gacha followers have new looks with moving hair, capes, wings and weapons, and 52 of their moves have effects of their own. `followers.newLooks` and `followers.newEffects` bring the old ones back."

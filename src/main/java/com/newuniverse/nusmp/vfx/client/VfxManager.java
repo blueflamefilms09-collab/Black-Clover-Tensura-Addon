@@ -317,6 +317,8 @@ public final class VfxManager {
         register(new com.newuniverse.nusmp.vfx.client.layer.MagoiLayer());
         // New Order / Themis: NEW_ORDER, appended after WAVE_AURA; the server setting newOrder = false sends none.
         register(new com.newuniverse.nusmp.vfx.client.layer.NewOrderLayer());
+        // The 52 approved effects of the Gacha followers' kits, played from baked files (docs/owner/handoff/gacha-skills.md).
+        register(new com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer());
     }
 
     public void register(AbstractVfxLayer layer) { for (VfxShape s : layer.shapes()) layers.put(s, layer); }
@@ -338,6 +340,10 @@ public final class VfxManager {
     private void spawnUnguarded(VfxPayload p) {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null) return;
+        if (p.shapeType() == VfxShape.FOLLOWER_FX && com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.asClassic(p)) {      // setting off, or Minimal particles: the shapes these moves had before
+            for (VfxPayload old : com.newuniverse.nusmp.vfx.client.layer.FollowerFxLayer.classic(p)) spawnUnguarded(old);
+            return;
+        }
         VfxShape shape = com.newuniverse.nusmp.vfx.UltimateVfxFallback.resolve(p.shapeType());           // 3.29.0: visual.uniqueUltimates off = the generic shape the ten Ultimates used before
         if (shape != p.shapeType()) p = new VfxPayload(shape.ordinal(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), p.seed());
         if (FxRenderer.handles(shape)) {
