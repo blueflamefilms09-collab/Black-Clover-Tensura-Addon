@@ -309,6 +309,7 @@ final class AvatarPathSelfTests {
             skills.forgetSkill(net.minecraft.resources.ResourceLocation.parse(own));
             i.traits.remove(own);
             if (!AvatarGrowth.learn(c, own)) return Result.fail("the avatar could not learn " + own);
+            AvatarGrowth.learn(c, "tensura:seeker");                        // it hands out Law Manipulation when learned: that one has to go back as well
             var before = skills.getLearnedSkills().stream().map(k -> k.getSkillId().toString()).collect(java.util.stream.Collectors.toSet());
             AvatarExtras.project(p, i, 0);
             if (!has(p, own)) return Result.fail("Projection does not lend " + own);

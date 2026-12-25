@@ -41,6 +41,10 @@ A check that needs a feature that is not in the build yet is SKIPPED and reporte
 `--cmd "python3 tools/ci/mock_server.py"` runs the same script against a stand-in server that speaks the same protocol, which is how the script itself is
 tested without Minecraft (`python3 tools/ci/server_smoke.py --cmd "python3 tools/ci/mock_server.py" --no-deps`).
 
+**`boot-hang` (skipped, not failed):** about one run in forty stops for good before the game prints its first line, so before any mod is loaded; the cause is not known yet. On CI the script waits
+12 minutes for that first line (`--first-line`), writes what every Java process was doing to `run/smoke/hang_threads.txt` (in the `server-smoke` artifact), ends them and starts once more. When
+`boot-hang` shows up, read that file: it is the evidence that was missing. A server that stops after its first line still fails: that could be the mod.
+
 ## The self-tests (`labyrinth/mega/SelfTests.java`, `SelfTestCommand.java`)
 
 Why: a unit test needs pure logic with no Minecraft import; the interesting behaviour of the safe zones, the Dungeon Master, the turf wars, the Guardian and
