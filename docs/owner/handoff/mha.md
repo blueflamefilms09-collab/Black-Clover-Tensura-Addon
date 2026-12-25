@@ -141,3 +141,4 @@ Weak moves fixed (owner): Feint leaves three after-images; bigger Float air and 
 Body moves (owner asked): 19 ofa_* clips on the cast-animation system (tools/gen_cast_animations.py --append-ofa); head nod added to CastAnimClient; game rule nusmpOneForAllPoses (false = none). Not included: torso bends, first-person hands.
 
 Owner: effects must be attached to the body, not an aura round it. Cowl, Gearshift, Overlay (incl. its whips) and Fa Jin are now drawn on the player model parts; Blackwhip leaves the drawn hand.
+Edge colour and Feint after-images adjusted after the refilm.
