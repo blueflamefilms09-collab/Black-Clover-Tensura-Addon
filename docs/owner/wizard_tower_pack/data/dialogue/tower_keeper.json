@@ -1,0 +1,36 @@
+{
+  "character": "tower_keeper",
+  "lines": {
+    "greeting": [
+      {
+        "text": "Name? Ah. {player}. You are on the list. You have been on the list for some time.",
+        "key": "arc.dialogue.tower_keeper.1",
+        "first": true
+      },
+      {
+        "text": "Wipe your boots, {player}. The books complain.",
+        "key": "arc.dialogue.tower_keeper.2"
+      }
+    ],
+    "hint": [
+      {
+        "text": "Up the stairs, all the way. The one with the lamps is the Mystic. Do not touch the lamps.",
+        "key": "arc.dialogue.tower_keeper.3"
+      },
+      {
+        "text": "The door is never locked. We tried once. The books opened it.",
+        "key": "arc.dialogue.tower_keeper.4"
+      },
+      {
+        "text": "The thief outside? Every year. Different thief, same coat.",
+        "key": "arc.dialogue.tower_keeper.5"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Mind the third step.",
+        "key": "arc.dialogue.tower_keeper.6"
+      }
+    ]
+  }
+}

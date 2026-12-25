@@ -69,10 +69,10 @@ public class LiarisFreeseSkill extends NUSkill {
         tag.putLong(LAST, now);
         tag.putInt(GROWN, tag.getInt(GROWN) + 1);
         liaris.markDirty();
+        double points = amount * MasteryBoost.mult(player);
         for (ManasSkillInstance instance : new ArrayList<>(skills.getLearnedSkills())) {
             if (instance.isMastered(player) || isGrimoire(instance)) continue;
-            instance.addMasteryPoint(player, amount);
-            MasteryBoost.extra(instance, player, amount);
+            instance.addMasteryPoint(player, points);
             instance.markDirty();
         }
         SkillFx.spray(player.serverLevel(), false, player.position().add(0, 1.2, 0), 6, 0.3, 0.5, 0.3, 0.02);

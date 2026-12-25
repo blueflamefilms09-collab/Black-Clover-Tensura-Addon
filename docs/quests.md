@@ -80,6 +80,11 @@ The advancement trigger `anime_multiverse:event` takes `key`, optional `count` (
 | `page.unlocked` | page id (e.g. thread_trap, paladin_conversion) | multiverse/MasteryPages when a page opens |
 | `mastery.max` | - | mastery bar reaches 100% |
 | `wizard.questionnaire` | - | wizard/Questionnaire finished |
+| `tower.letter` | none | the Grimoire Summons told the way to the great tower (wizard/GrimoireSummonsItem) |
+| `tower.found` | none | the player walked into the great tower's hall (wizard/tower/TowerLife) |
+| `tower.secret` | none | the player opened the hidden chest at the top of the great tower (wizard/tower/TowerLife) |
+| `tower.choice` | full, chosen or fate | the grimoire of the Tower Wizard's choice has arrived (wizard/WizardSystem.settle) |
+| `tower.fate` | small, medium or big | Fate pays its gift (wizard/TowerGift.give) |
 | `relic.obtained` | relic id | first time a relic item is in the player's inventory |
 | `relic.equipped` | - | a relic is worn or wielded |
 | `relic.grade` | grade lower case: normal special rare unique legend god genesis | when a relic of that grade is obtained |

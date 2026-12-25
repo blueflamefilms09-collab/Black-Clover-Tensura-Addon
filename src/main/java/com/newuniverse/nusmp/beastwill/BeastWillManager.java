@@ -124,7 +124,7 @@ public final class BeastWillManager {
                     s.addStrain(BeastWillRules.secondStrain(ph.strainPerSecond(), compat, BeastWillRules.prematureMult(s.phase, prog.assimilation, prog.mastery), BeastWillConfig.strainRate()));
                     double idle = active ? 1.0 : 0.25;
                     s.gainAssimilation(prog, rate * BeastWillConfig.assimilationRate() * compat * idle, def.assimilationDayCap(), now);
-                    s.gainMastery(prog, 0.3 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate() * idle, def.masteryDayCap(), now);
+                    s.gainMastery(prog, 0.3 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate() * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p) * idle, def.masteryDayCap(), now);
                     tier = BeastWillConfig.penalties() ? BeastWillRules.tier(s.strain) : BeastWillRules.Tier.CALM;
                     if (tier == BeastWillRules.Tier.OVERLOAD) {
                         overload(p, s, r, now);
@@ -141,7 +141,7 @@ public final class BeastWillManager {
             s.addStrain(-BeastWillRules.restDecay(BeastWillConfig.restPerSecond(), r.meditating));
             if (r.meditating) {
                 s.gainAssimilation(prog, rate * BeastWillConfig.assimilationRate() * compat, def.assimilationDayCap(), now);
-                s.gainMastery(prog, 0.05 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate(), def.masteryDayCap(), now);
+                s.gainMastery(prog, 0.05 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate() * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p), def.masteryDayCap(), now);
             }
         }
         announceUnlocks(p, s, r);
@@ -351,7 +351,7 @@ public final class BeastWillManager {
         s.addStrain(add);
         if (!"shadow_veil".equals(a.kind())) BeastWillStealth.reveal(p);
         r.lastActive = now;
-        s.gainMastery(prog, 20.0 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate(), def.masteryDayCap(), now);
+        s.gainMastery(prog, 20.0 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate() * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p), def.masteryDayCap(), now);
         if (brink && s.strain >= BeastWillRules.STRAIN_MAX) reject(p, s, r, now);
         r.dirty = true;
     }
@@ -405,7 +405,7 @@ public final class BeastWillManager {
         BeastWillState.Progress prog = s.activeProgress();
         if (r == null || def == null || prog == null || now - r.lastCombatGain < 40 || target == p || !SongTargets.isFoe(p, target)) return;
         r.lastCombatGain = now;
-        s.gainMastery(prog, 4.0 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate(), def.masteryDayCap(), now);
+        s.gainMastery(prog, 4.0 / Math.max(1.0, def.masterySeconds()) * BeastWillConfig.masteryRate() * com.newuniverse.nusmp.skill.MasteryBoost.classMult(p), def.masteryDayCap(), now);
     }
 
     /** Death: the form is gone with the body; the strain is cut to 59 so a respawned player is not stuck in the red. */

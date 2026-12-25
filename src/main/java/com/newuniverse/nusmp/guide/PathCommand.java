@@ -23,7 +23,8 @@ public final class PathCommand {
             ServerPlayer p = ctx.getSource().getPlayerOrException();
             show(p);
             return 1;
-        }).then(Commands.literal("gateway").executes(ctx -> { gateway(ctx.getSource().getPlayerOrException()); return 1; }));
+        }).then(Commands.literal("gateway").executes(ctx -> { gateway(ctx.getSource().getPlayerOrException()); return 1; }))
+                .then(Commands.literal("tower").executes(ctx -> { tower(ctx.getSource().getPlayerOrException()); return 1; }));
     }
 
     /** Cost bound (rule 11): one structure search per player per 60 s, and at most one per server tick-second overall. The search is the engine's own /locate, radius 64 chunks. */
@@ -45,6 +46,15 @@ public final class PathCommand {
         net.minecraft.core.BlockPos gate = com.newuniverse.nusmp.labyrinth.gen.LabyrinthLocate.nearestGate(over, p.blockPosition());
         if (gate == null) { p.sendSystemMessage(Component.literal("No Gateway within about 1000 blocks. Explore further and ask again.").withStyle(net.minecraft.ChatFormatting.YELLOW)); return; }
         p.sendSystemMessage(Component.literal(PathGuide.gatewayHint(gate.getX() - p.getBlockX(), gate.getZ() - p.getBlockZ())).withStyle(net.minecraft.ChatFormatting.YELLOW));
+    }
+
+    /** 7.26.0: /multiverse path tower: which way and about how far the great Grimoire Tower is. Its place is looked up once per server start, so this needs no waiting time. */
+    public static void tower(ServerPlayer p) {
+        net.minecraft.core.BlockPos t = com.newuniverse.nusmp.wizard.tower.TowerSite.find(p.server, p.blockPosition());
+        String line = t == null ? "This world has no great Grimoire Tower. Right-click your Grimoire Summons: it leads you to the Tower Wizard."
+                : p.level() != p.server.overworld() ? "The Grimoire Tower stands in the Overworld. Go back there and ask again."
+                : PathGuide.towerHint(t.getX() - p.getBlockX(), t.getZ() - p.getBlockZ());
+        p.sendSystemMessage(Component.literal(line).withStyle(net.minecraft.ChatFormatting.YELLOW));
     }
 
     /** 7.19.0: on every login after the first, one line naming the next step (setting pathHint). Reads the player's own state only. */

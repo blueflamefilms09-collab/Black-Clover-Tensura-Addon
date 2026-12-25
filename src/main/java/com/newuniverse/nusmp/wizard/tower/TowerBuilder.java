@@ -1,0 +1,96 @@
+package com.newuniverse.nusmp.wizard.tower;
+
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
+import com.newuniverse.nusmp.dungeon.DungeonGuard;
+import com.newuniverse.nusmp.multiverse.MultiverseConfig;
+import net.minecraft.commands.arguments.blocks.BlockStateParser;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+
+/** 7.26.0: writes the plan into a world: a chunk at a time while the world is made, or over a few seconds for an admin ({@code /multiverse tower place}). */
+public final class TowerBuilder {
+    private TowerBuilder() {}
+
+    private static final int MAX_FILL = 64, FLAGS = Block.UPDATE_CLIENTS | Block.UPDATE_KNOWN_SHAPE | Block.UPDATE_SUPPRESS_DROPS, TICKS_PER_CHUNK = 2;
+    private static volatile BlockState[] states;
+
+    private static BlockState[] states() {
+        BlockState[] s = states;
+        if (s == null) {
+            var names = TowerPlan.get().names;
+            s = new BlockState[names.size()];
+            for (int i = 1; i < s.length; i++) {
+                try { s[i] = BlockStateParser.parseForBlock(BuiltInRegistries.BLOCK.asLookup(), names.get(i), false).blockState(); }
+                catch (CommandSyntaxException e) { throw new IllegalStateException("The Grimoire Tower's plan names an unknown block: " + names.get(i), e); }
+            }
+            states = s;
+        }
+        return s;
+    }
+
+    /** The columns x0..x1, z0..z1 (world) of the tower at this anchor. */
+    static void build(LevelAccessor level, BlockPos anchor, int x0, int z0, int x1, int z1, int flags) {
+        TowerPlan plan = TowerPlan.get();
+        BlockState[] states = states();
+        BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
+        for (int x = x0; x <= x1; x++) for (int z = z0; z <= z1; z++) {
+            int dx = x - anchor.getX(), dz = z - anchor.getZ();
+            boolean yard = dx * dx + dz * dz <= TowerPlan.HELD_RADIUS * TowerPlan.HELD_RADIUS;
+            int[] lowest = {Integer.MAX_VALUE};
+            plan.column(dx, dz, (y, id) -> {
+                at.set(anchor.getX() + dx, anchor.getY() + y, anchor.getZ() + dz);
+                if (id != 0) {
+                    lowest[0] = Math.min(lowest[0], y);
+                    level.setBlock(at, states[id], flags);
+                } else if ((yard && y >= 0 || y >= 0 && y < 12 && lowest[0] < 0) && !level.getBlockState(at).isAir()) level.setBlock(at, Blocks.AIR.defaultBlockState(), flags);        // a hill or a tree within the ring wall or on the road
+            });
+            if (!yard && lowest[0] > 0) continue;                                    // the open land beside the road
+            boolean bare = lowest[0] > 0;                                             // no floor here: grass
+            for (int n = 0, y = anchor.getY() + (bare ? 0 : lowest[0]) - 1; n < MAX_FILL && y > level.getMinBuildHeight(); n++, y--) {
+                if (!level.getBlockState(at.set(x, y, z)).canBeReplaced()) break;
+                level.setBlock(at, (bare && n == 0 ? Blocks.GRASS_BLOCK : n < 4 ? Blocks.DIRT : Blocks.STONE).defaultBlockState(), flags);
+            }
+        }
+        BlockPos secret = anchor.offset(TowerPlan.SECRET[0], TowerPlan.SECRET[1], TowerPlan.SECRET[2]);
+        if (secret.getX() >= x0 && secret.getX() <= x1 && secret.getZ() >= z0 && secret.getZ() <= z1) fillSecret(level, anchor);
+    }
+
+    /** The hidden chest: one real item, no loot table (so a mod that gives every player their own loot leaves it alone): one per world, first come, first served. */
+    static boolean fillSecret(LevelAccessor level, BlockPos anchor) {
+        if (!(level.getBlockEntity(anchor.offset(TowerPlan.SECRET[0], TowerPlan.SECRET[1], TowerPlan.SECRET[2])) instanceof ChestBlockEntity chest)) return false;
+        ResourceLocation id = ResourceLocation.tryParse(MultiverseConfig.get(MultiverseConfig.TOWER_SECRET_ITEM));
+        Item item = id == null ? Items.AIR : BuiltInRegistries.ITEM.get(id);
+        chest.clearContent();
+        if (item != Items.AIR) chest.setItem(13, new ItemStack(item));
+        chest.setChanged();
+        return item != Items.AIR;
+    }
+
+    /** Puts a tower into a world that has none, one chunk every second tick. {@code done} runs at the end. */
+    static void place(ServerLevel level, BlockPos anchor, Runnable done) {
+        TowerPlan t = TowerPlan.get();
+        step(level, anchor, (anchor.getX() + t.x0) >> 4, (anchor.getZ() + t.z0) >> 4, done);
+    }
+
+    private static void step(ServerLevel level, BlockPos anchor, int cx, int cz, Runnable done) {
+        TowerPlan t = TowerPlan.get();
+        int x0 = anchor.getX() + t.x0, z0 = anchor.getZ() + t.z0, x1 = anchor.getX() + t.x1, z1 = anchor.getZ() + t.z1;
+        level.getChunk(cx, cz);
+        DungeonGuard.internal(() -> build(level, anchor, Math.max(x0, cx << 4), Math.max(z0, cz << 4), Math.min(x1, (cx << 4) + 15), Math.min(z1, (cz << 4) + 15), FLAGS));
+        int nx = cx + 1, nz = cz;
+        if (nx << 4 > x1) { nx = x0 >> 4; nz++; }
+        if (nz << 4 > z1) { done.run(); return; }
+        int fx = nx, fz = nz;
+        com.newuniverse.nusmp.book.SpellRuntime.later(level, TICKS_PER_CHUNK, () -> step(level, anchor, fx, fz, done));
+    }
+}

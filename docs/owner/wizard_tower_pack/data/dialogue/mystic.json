@@ -1,0 +1,75 @@
+{
+  "character": "mystic",
+  "lines": {
+    "greeting": [
+      {
+        "text": "There you are, {player}. I have watched nine roads that end in this room. You took the one with mud on it. Good.",
+        "key": "arc.dialogue.mystic.1",
+        "first": true
+      },
+      {
+        "text": "Back again. The leaves remember you, even when I pretend not to.",
+        "key": "arc.dialogue.mystic.2"
+      },
+      {
+        "text": "Sit. Or stand. In one realm you are doing both.",
+        "key": "arc.dialogue.mystic.3"
+      }
+    ],
+    "hint": [
+      {
+        "text": "Faith is what you do when nobody checks. Hope is what you do when it goes badly. Love is what you do when it costs you.",
+        "key": "arc.dialogue.mystic.4"
+      },
+      {
+        "text": "I do not hand out beasts or Djinn. I only teach you to be someone they look at.",
+        "key": "arc.dialogue.mystic.5"
+      },
+      {
+        "text": "A task is a question. How you do it is the answer.",
+        "key": "arc.dialogue.mystic.6"
+      },
+      {
+        "text": "The fourth leaf is luck, they say. I have a coin that disagrees with everybody.",
+        "key": "arc.dialogue.mystic.7"
+      }
+    ],
+    "farewell": [
+      {
+        "text": "Go on. The tower stays. That is what towers are for.",
+        "key": "arc.dialogue.mystic.8"
+      },
+      {
+        "text": "If you get lost, good. You will see more.",
+        "key": "arc.dialogue.mystic.9"
+      }
+    ],
+    "luck": [
+      {
+        "text": "Heads or tails? Do not answer. The coin does not listen either.",
+        "key": "arc.dialogue.mystic.10"
+      },
+      {
+        "text": "Tails. Good. Now you know you would do it again.",
+        "key": "arc.dialogue.mystic.11"
+      }
+    ],
+    "devil": [
+      {
+        "text": "I wondered when you would bring your friend.",
+        "key": "arc.dialogue.mystic.12",
+        "needs": "devil_contract"
+      },
+      {
+        "text": "It is not evil to ask what it wants. It is only foolish to stop asking.",
+        "key": "arc.dialogue.mystic.13",
+        "needs": "devil_contract"
+      },
+      {
+        "text": "There is a fifth leaf. There always was. Most people are happier not counting.",
+        "key": "arc.dialogue.mystic.14",
+        "needs": "devil_contract"
+      }
+    ]
+  }
+}
