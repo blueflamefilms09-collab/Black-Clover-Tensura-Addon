@@ -101,10 +101,13 @@ final class WeaponUpgrade {
             WeaponGrip.clear();
             com.newuniverse.nusmp.client.relics.item.ItemStateVariants.clearCache();
         }
+        if (RemadeLooks.on(id)) return null;                                        // the big redesign: its plain mesh is the newest look (not cached: the switch can flip)
         WeaponRenderer.Mesh cached = UP.get(id);                                   // asked several times per frame for every weapon drawn: a map hit, nothing else
         if (cached != null) return cached == NONE ? null : cached;
         String base = UpgradeItems.baseId(id);
-        if ((base.equals("kusanagi_the_grass_cutter") || base.equals("hellblaze_the_demon_sin") || base.equals("hammer_of_thunderbolts")) && !com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas()) return null;   // the weaponkit katana (not cached: the setting can flip)
+        boolean oldLooks = com.newuniverse.nusmp.client.heroweapon.HeroClientConfig.classicKatanas();                                       // not cached: the setting can flip
+        if (!oldLooks && (base.equals("kusanagi_the_grass_cutter") || base.equals("hellblaze_the_demon_sin"))) return null;                   // the weaponkit katana is a plain mesh
+        if (oldLooks && base.equals("hammer_of_thunderbolts")) return null;                                                                 // its up mesh is the new look; the old one is the plain copy
         if (!UpgradeItems.has(base)) {
             UP.put(id, NONE);
             return null;

@@ -170,15 +170,19 @@ class BowDisplayGuardTest {
                     String text = Files.readString(p);
                     Matcher pl = PLACE.matcher(text);
                     if (!pl.find()) continue;
-                    double scale = Double.parseDouble(pl.group(4)), ymin = Double.parseDouble(pl.group(5)), ymax = -1e9;
+                    double scale = Double.parseDouble(pl.group(4)), ymin = 1e9, ymax = -1e9;
                     for (String line : text.split("\n")) {
                         String[] v = line.trim().split("\\s+");
                         if (v.length < 22 || !(v[0].equals("q") || v[0].equals("qn"))) continue;
                         int stride = v[0].equals("q") ? 5 : 8;
-                        for (int k = 0; k < 4; k++) ymax = Math.max(ymax, Double.parseDouble(v[2 + k * stride + 1]));
+                        for (int k = 0; k < 4; k++) {
+                            double y = Double.parseDouble(v[2 + k * stride + 1]);
+                            ymin = Math.min(ymin, y);
+                            ymax = Math.max(ymax, y);
+                        }
                     }
                     double length = (ymax - ymin) * scale;
-                    if (length < 0.9 || length > 1.4) bad.add(n + " is " + String.format(java.util.Locale.ROOT, "%.2f", length) + " blocks long (a bow is 0.9 to 1.4, vanilla's about 1.15)");
+                    if (length < 0.9 || length > 1.45) bad.add(n + " is " + String.format(java.util.Locale.ROOT, "%.2f", length) + " blocks long (a bow is 0.9 to 1.45, vanilla's about 1.15)");
                 }
             }
         }

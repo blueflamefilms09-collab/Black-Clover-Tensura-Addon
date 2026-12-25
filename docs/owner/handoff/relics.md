@@ -49,3 +49,13 @@
 - PREVIEW ONLY: nothing in the mod changed. Not seen in a game; motion, hold and bow draw states are not made yet.
 - Old parts left out on purpose, waiting for the owner's yes: the 23 trophies' crystal (now a block figure of each boss), the face on the Aegis of the Abyss, the Diamond emblem on the Bastion Aegis and the Monolith Shield, the smooth surface of the cores (now pixelled).
 - To port after the yes: keep the old looks behind the classic setting, bow and crossbow pull states, moving parts, the hold tables, tests, smoke.
+
+## 2026-12-25: all 359 redesigns are in the mod (owner: 'Put all 359 in')
+- Port: `python -B tools/weaponkit/port_all.py` (14 s, safe to run again; `--ids=a,b`). New meshes and skins replace the plain files; the look the game had goes to `weapon_meshes/classic_relic` and `textures/entity/weapon/classic_relic`. The list `assets/anime_multiverse/remade_weapons.txt` makes the items that also have an `up` or `vu` upgrade (29) draw the new mesh (`client/RemadeLooks`). `vassalForms.classicKatanas = true` shows every old look again.
+- Moving: 250 have turning pieces, 5 whips keep their swing rig, the drill lance its drill. Bows and crossbows: 60 draw states (string, limbs, arrow or bolt).
+- NEW: `RemadeLooks`, `RemadeWeaponsTest`, the client scene `[shot-relics]`. REPLACED: the 359 looks. KEPT: ids, stats, grips by the hand, Better Combat files, particles, icons, old looks.
+- Fixed on the way: Thunderbolts' moving pieces (24 December) were never drawn, the switch in `WeaponUpgrade` was the wrong way round. Twelve small blades are built thicker and wider than their preview, as a thin blade is a line in the hand. The Vassal Carriage you RIDE keeps its old model (its seats and wheels were made for it); only the hand item is new.
+- Cost: at most 1500 quads per item, no new packets, no server work, one hash lookup per draw. Jar: about 3 MB more.
+- Left out of the old looks, owner said yes: the trophies' crystal, the face on the Aegis of the Abyss, the diamond on the Bastion Aegis and the Monolith Shield, the smooth cores.
+- Tests changed because they measured the old meshes: quad format and count floors (cores, trophies, greed, bat, storm staff, zephyr, shishou, wave 71 and 78, Belial), bow length limit 1.40 -> 1.45, the 12 small blades are checked on their one mesh, Thunderbolts left out of the 1024 skin checks.
+- Changelog text: 'All 359 remaining weapons, relics and hand items have new hand-built looks with moving parts; the old looks are one setting away.'

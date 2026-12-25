@@ -46,7 +46,7 @@ public final class GodMeleeBRender {
     // ---------------------------------------------------------------- the five hooks of WeaponRenderer
     /** Hook 1 (WeaponRenderer.meshId): the mesh id of an item: the upgraded one while {@code visual.upgrade} is on and it loads, else {@code id}. */
     static String meshFor(String id) {
-        if (!UpgradeConfig.upgrade()) return id;
+        if (!UpgradeConfig.upgrade() || RemadeLooks.on(id)) return id;
         UpgradeSpecs.Entry e = UpgradeSpecs.get(id);
         if (e == null) return id;
         return UpgradeMath.meshFor(true, true, WeaponRenderer.mesh(e.spec.mesh()) != null, id, e.spec.mesh());

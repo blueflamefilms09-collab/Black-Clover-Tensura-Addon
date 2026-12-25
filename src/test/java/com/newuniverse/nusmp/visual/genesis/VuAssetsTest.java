@@ -97,7 +97,9 @@ class VuAssetsTest {
         List<String> bad = new ArrayList<>();
         for (String id : VuCatalog.IDS) {
             for (String m : VuCatalog.meshes(id)) {
-                float[] o = place(RES.resolve("weapon_meshes").resolve(m + ".txt")), n = place(RES.resolve("weapon_meshes_vu").resolve(m + ".txt"));
+                Path kept = RES.resolve("weapon_meshes/classic_relic").resolve(m + ".txt");           // the old mesh, when the item was redesigned
+                if (Files.exists(RES.resolve("weapon_meshes_vu_sz").resolve(m + ".txt"))) continue;                      // a small blade: its thickened copy is what is drawn (WeaponSizesTest)
+                float[] o = place(Files.exists(kept) ? kept : RES.resolve("weapon_meshes").resolve(m + ".txt")), n = place(RES.resolve("weapon_meshes_vu").resolve(m + ".txt"));
                 for (int i = 0; i < 4; i++) if (Math.abs(o[i] - n[i]) > 1e-4f * Math.max(1f, Math.abs(o[i]))) bad.add(m + ": place field " + i + " differs from the old mesh (" + o[i] + " vs " + n[i] + ")");
                 VuMesh full = mesh("weapon_meshes_vu", m);
                 float len = full.length();

@@ -13,8 +13,8 @@ import java.util.List;
 import java.util.Optional;
 
 /**
- * Why: the carriage you ride is drawn from the SAME mesh file as the small carriage in the hand ({@code weapon_meshes/vassal_carriage.txt}, built by the art builder
- * with the rest of the weapon models), so there is one model to look after and the two always match. This class is only the part that needs the game: it finds
+ * Why: the carriage you ride is drawn from the mesh file of the small carriage the hand held before the redesign ({@code weapon_meshes/classic_relic/vassal_carriage.txt}, built by the art builder
+ * with the rest of the weapon models), and a form from the same file as its hand item. This class is only the part that needs the game: it finds
  * the file in the resource packs, hands its lines to the pure {@link MeshBake} (which maps them into the entity's frame at {@link CarriageNumbers#MODEL_LENGTH}
  * blocks long), and keeps the result until the resources reload. If the mesh is missing or unreadable (the art is not in this build, or a line is broken) a plain
  * wooden wagon of boxes is used instead, so the carriage is never invisible.
@@ -22,7 +22,7 @@ import java.util.Optional;
 final class CarriageMesh {
     private CarriageMesh() {}
 
-    static final ResourceLocation SKIN = rl("textures/entity/weapon/vassal_carriage.png"), GLOW = rl("textures/entity/weapon/vassal_carriage_glow.png"),
+    static final ResourceLocation SKIN = rl("textures/entity/weapon/classic_relic/vassal_carriage.png"), GLOW = rl("textures/entity/weapon/classic_relic/vassal_carriage_glow.png"),
             FALLBACK_SKIN = ResourceLocation.withDefaultNamespace("textures/block/spruce_planks.png");
 
     static ResourceLocation rl(String path) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", path); }
@@ -62,6 +62,10 @@ final class CarriageMesh {
         if (classic) {
             Look old = tryLook("weapon_meshes/classic_vassal/" + id + ".txt", "textures/entity/weapon/classic_vassal/" + id);
             if (old != null) return old;
+        }
+        if ("base".equals(form)) {                                                   // the hand item was redesigned; the one you ride keeps the model its seats and wheels were built for
+            Look ride = tryLook("weapon_meshes/classic_relic/" + id + ".txt", "textures/entity/weapon/classic_relic/" + id);
+            if (ride != null) return ride;
         }
         Look own = tryLook("weapon_meshes/" + id + ".txt", "textures/entity/weapon/" + id);
         if (own != null) return own;

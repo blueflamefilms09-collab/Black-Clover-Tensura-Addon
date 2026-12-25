@@ -76,11 +76,27 @@ def lantern(w, c, glow, orbc, h=(16, 56), wd=30):
     a, b = h; w.prism("foot", 0, 8, wd + 8, wd + 8, 7, w.metal(8, 16, *M(c)), w.metal(16, 16, *M(c))); w.prism("foot", 8, a, wd + 2, wd + 2, 6, w.metal(8, 16, *M(c)), w.metal(16, 16, *M(c))); w.prism("roof", b, b + 14, wd + 8, wd + 8, 7, w.metal(14, 16, *M(c)), w.metal(16, 16, *M(c)), w1=10, d1=10); [w.pole(a, b, 4, c, lt(c, .5), dk(c, .5), x=x_) for x_ in (-wd / 2, wd / 2)]; orb(w, (a + b) / 2, wd * .32, orbc); ring(w, 0, b + 24, 10, c, 2, None, 3)
 @it(123)
 def aurora_lantern(w): lantern(w, "D9A93F", "BFFFE8", "8FF0E0"); [curve(w, [(q, 18), (q * 1.6, 34), (q * .7, 50), (q * 1.9, 72)], 3.6, c, "horn", c, .8, 10, z=z) for q, c, z in ((-9, "6FFFB8", 12), (3, "8AB8FF", 14), (10, "E09AFF", 12))]; about(w, 42, 32, 36, "star", "BFFFF0", 7, 1.1); return 92
+def cracks(w, y, r, c="FFFFFF", glow="E0C8FF"):
+    """White cracks all round a ball: the borders between scattered points, drawn as short glowing strips on its skin."""
+    rng = np.random.default_rng(5); n = 28; g = [np.array((math.cos(i * 2.4) * math.sqrt(1 - q * q), q, math.sin(i * 2.4) * math.sqrt(1 - q * q))) + rng.normal(0, .14, 3) for i, q in ((i, 1 - 2 * (i + .5) / n) for i in range(n))]; g = [v / np.linalg.norm(v) for v in g]
+    im = np.zeros((3, 6, 4)); im[..., :3] = rgb(c); im[..., 3] = 255; at = w.alloc(im, glow_of(im, lambda a: a[..., 3] > 0, glow, 250)); R = w.rect(at, 6, 3); cs = {}
+    for a in range(n):
+        for b in range(a + 1, n):
+            for d in range(b + 1, n):
+                v = np.cross(g[b] - g[a], g[d] - g[a]); v = v / np.linalg.norm(v); v = v if v @ g[a] > 0 else -v
+                if max(v @ q for q in g) <= v @ g[a] + 1e-6:
+                    for e in ((a, b), (a, d), (b, d)): cs.setdefault(e, []).append(v)
+    for p in cs.values():
+        if len(p) != 2: continue
+        path = [p[0] + (p[1] - p[0]) * t for t in (0, .33, .67, 1)]; path = [v / np.linalg.norm(v) for v in path]
+        for u, v in zip(path, path[1:]):
+            s = np.cross(u, v); s = s / max(1e-6, np.linalg.norm(s)) * .05
+            q = [np.array((0, y, 0)) + x * r for x in (u + s, v + s, v - s, u - s)]; w.quad("crack", q, R, u, 0); w.quad("crack_glow", [x + u * .1 for x in q], R, u, 2)
 @it(124)
-def beast_will_core(w): magma(w, 40, 22, ("141018", "221E28", "3A3444", "544C62"), 5); [curve(w, p, 2.1, "FFFFFF", "spindle", "E0C8FF", .8, 7, z=z) for p in ([(-20, 44), (-8, 50), (2, 40), (14, 46), (20, 36)], [(-8, 50), (-6, 60)], [(2, 40), (-4, 26), (4, 20)], [(14, 46), (10, 58)], [(-20, 32), (-10, 30), (-4, 26)], [(4, 20), (14, 30), (20, 36)], [(-8, 50), (-10, 30)]) for z in (22.8, -22.8)]; [curve(w, [(22 * math.cos(a), 40 + 22 * math.sin(a)), (31 * math.cos(a + .2), 40 + 31 * math.sin(a + .2)), (33 * math.cos(a + .55), 40 + 33 * math.sin(a + .55))], 5.4, "5A5068", "horn", "D8B8FF", 3.4, 7) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]; about(w, 40, 42, 40, "flame", "D0B0FF", 6, 1.2); return 82
+def beast_will_core(w): magma(w, 40, 22, ("141018", "221E28", "3A3444", "544C62"), 5); cracks(w, 40, 23.4); [curve(w, [(22 * math.cos(a), 40 + 22 * math.sin(a)), (31 * math.cos(a + .2), 40 + 31 * math.sin(a + .2)), (33 * math.cos(a + .55), 40 + 33 * math.sin(a + .55))], 5.4, "5A5068", "horn", "D8B8FF", 3.4, 7) for a in np.linspace(0, 2 * math.pi, 8)[:-1]]; about(w, 40, 42, 40, "flame", "D0B0FF", 6, 1.2); return 82
 def greedg(s):
     def f():
-        w = Weapon(126); c = "2A2430"; [w.prism("arm", y, y + 11, a, a * .86, a * .2, face(c, "6A5A78", "0E0A12", y, 11, 20), face(c, "6A5A78", "0E0A12", y + 1, 11, 18), w1=b, d1=b * .86) for y, a, b in ((0, 32, 26), (11, 29, 24), (22, 28, 25), (33, 28, 31))]; w.prism("palm", 44, 70, 33, 20, 4, face(c, "6A5A78", "0E0A12", 7, 26, 33), face(c, "6A5A78", "0E0A12", 8, 26, 20)); two(w, 0, 57, "eye", "FF5AA8", 2.4, 240, 10.6)
+        w = Weapon(126); c = "2A2430"; [w.prism("arm", y, y + 11, a, a * .86, a * .2, face(c, "6A5A78", "0E0A12", y, 11, 20), face(c, "6A5A78", "0E0A12", y + 1, 11, 18), w1=b, d1=b * .86) for y, a, b in ((0, 32, 26), (11, 29, 24), (22, 28, 25), (33, 28, 31))]; w.prism("palm", 44, 70, 33, 27, 4, face(c, "6A5A78", "0E0A12", 7, 26, 33), face(c, "6A5A78", "0E0A12", 8, 26, 27)); two(w, 0, 57, "eye", "FF5AA8", 2.4, 240, 14.1)
         [w.band(y, 3, 32, M("5A2A44"), d=27) for y in (10, 21, 32)]; [(w.pole(70, 80, 6.4, "3A3244", "7A6A8A", "17121C", x=q), curve(w, [(q, 79), (q * 1.1, 92), (q * 1.15 - 3 * s, 106 - abs(q) * .4)], 3.8, "3A3244", "horn", "FF5AA8", 3, 7)) for q in (-12, -4, 4, 12)]; curve(w, [(s * 16, 48), (s * 27, 58), (s * 24, 78)], 4.6, "3A3244", "horn", "FF5AA8", 3, 9); [curve(w, [(s * -15, y), (s * -27, y + 9)], 4, "3A3244", "horn", "FF5AA8", 2.6, 3) for y in (6, 20, 34)]; return w, 108
     return f
 R["black_sword_greed_gauntlets"], R["black_sword_greed_gauntlets_left"] = greedg(-1), greedg(1)

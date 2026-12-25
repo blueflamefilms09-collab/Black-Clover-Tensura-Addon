@@ -12,8 +12,8 @@ ORDER = "longsword shortsword greatsword rapier sabre cleaver dadao dagger battl
 
 
 def mesh_of(i):
-    """The model the game shows."""
-    for m, s in (("weapon_meshes/up", "weapon/up"), ("weapon_meshes_sz", "weapon"), ("weapon_meshes", "weapon"), ("weapon_meshes_vu", "weapon_vu")):
+    """The look before the redesign: the upgrade, else the copy port_all.py keeps, else (not ported yet) the plain mesh."""
+    for m, s in (("weapon_meshes/up", "weapon/up"), ("weapon_meshes/classic_relic", "weapon/classic_relic"), ("weapon_meshes_sz", "weapon"), ("weapon_meshes", "weapon"), ("weapon_meshes_vu", "weapon_vu")):
         p = os.path.join(V.A, m, i + ".txt"); k = os.path.join(V.A, "textures/entity", s, i)
         if os.path.exists(p) and os.path.exists(k + ".png"): return p, k
 

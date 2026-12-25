@@ -121,7 +121,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
         // docs/solid_cores.md: the flat icon of a Beast Will Core is neutral grey; this tints it with the colour of the core's will (the 3D orb is tinted in renderByItem)
         modBus.addListener((RegisterColorHandlersEvent.Item e) -> e.register((stack, tintIndex) -> tintIndex == 0 ? com.newuniverse.nusmp.beastwill.BeastCoreLook.iconArgb(coreWill(stack)) : 0xFFFFFFFF,
                 com.newuniverse.nusmp.beastwill.BeastWillItems.CORE.get()));
-        modBus.addListener((ModelEvent.BakingCompleted e) -> { MESHES.clear(); ShieldStrapRenderer.clear(); classes = null; WeaponGrip.clear(); ItemStateVariants.clearCache(); WeaponUpgrade.clear(); });     // a resource reload re-reads the meshes (1.102.0: and the upgraded ones)
+        modBus.addListener((ModelEvent.BakingCompleted e) -> { MESHES.clear(); RemadeLooks.clear(); ShieldStrapRenderer.clear(); classes = null; WeaponGrip.clear(); ItemStateVariants.clearCache(); WeaponUpgrade.clear(); });     // a resource reload re-reads the meshes (1.102.0: and the upgraded ones)
         // 1.15.0: the Magebane Shield is a real shield; this is vanilla's own "blocking" predicate, which swaps in the raised-shield model
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(ShieldClient::registerBlocking));      // 1.110.0: the same predicate on every shield-class item (below it stays for the Magebane Shield as before)
         modBus.addListener((FMLClientSetupEvent e) -> e.enqueueWork(() -> ItemProperties.register(NUItems.MAGEBANE_SHIELD.get(),
@@ -566,8 +566,8 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             String skin = "textures/entity/weapon/classic_katana/" + id;
             mesh = read(id, "weapon_meshes/classic_katana/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
         }
-        if (mesh == null && classicKatanas) {                                    // the same switch keeps the remade relics' old looks (daggers, hammers)
-            String skin = "textures/entity/weapon/classic_relic/" + id;
+        if (mesh == null && classicKatanas) {                                    // the same switch keeps the old looks of every remade relic (tools/weaponkit)
+            String skin = "textures/entity/weapon/classic_relic/" + id.replaceAll("_(pull[123]|charged|spent)$", "");
             mesh = read(id, "weapon_meshes/classic_relic/" + id + ".txt", DemonSlayerRenderer.rl(skin + ".png"), DemonSlayerRenderer.rl(skin + "_glow.png"));
         }
         if (mesh == null && classicStyle && isStyleWave2(id)) {                  // style wave 2: the old copies; a missing copy falls back to the new mesh

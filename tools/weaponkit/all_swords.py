@@ -30,7 +30,7 @@ add(black_gunblade_of_envy_rifle=rifle,
     extra=lambda w: [w.band(60, 22, 24, M("B0762A"), d=8), spr(w, 0, 71, "clover", "4A2A78", 1.8, 160, 4.6), spr(w, 0, 71, "clover", "4A2A78", 1.8, 160, -4.6)]),
  elsdocia_legacy=lambda: G("broad", "BFE4FF", k=13, g=("curl", 24, "D9A93F"), h=("26304A", "D9A93F"), gem="4FD8FF", pom="gem", glow="7FDCFF", aura="3A8CF0", lore=lambda a, g, R: [draw([(i / 14, 0), (i / 14 + .04, .5), (i / 14, 1)], "4A9CF0", "7FDCFF", 1)(a, g, R) for i in range(1, 13)], mote=("spark", "9FE8FF"),
     extra=lambda w: [w.band(60, 14, 26, M("D9A93F"), d=8), w.gem(67, 9, "1E3A7A", "6FB8FF")]),
- giant_jawblade=lambda: G("falchion", "D2BE8C", k=16, kb=8, y=62, g=("bone", 17, "A89058"), h=("4A3220", "8A7444", 9), pom="skull", edge="a", hamon=2.4, lore=spots("A88C54", .14), extra=lambda w: [teeth(w, 92, 222, 13, 8, 10, "F2EAD0", -1, .35), teeth(w, 100, 200, 8, 5, 6, "F2EAD0", 1, .5)]),
+ giant_jawblade=lambda: G("", "D2BE8C", g=("bone", 14, "A89058"), h=("4A3220", "8A7444", 9), pom="skull", y=62, extra=jaw),
  krakeblade=lambda: G("chip", "3E7A62", k=12, g=("vine", 19, "A0563A", None, "C87A50"), h=("7A4028", "A0563A"), pom="claw", gem="6FF0C8", glow="5FE8B0", aura="0E6A5A", lore=both(spots("9FD8A8", .13), spots("2A5548", .12, 3)), mote=("bubble", "9FF0E0"), n=8, extra=lambda w: coil(w, 58, 130, 13, "B0603E", 2, 1, 2.4)),
  licht_destroyer_sword=lambda: G("chip", "E4E0EC", k=15, g=("flower", 19, "D9A93F", None, "FFE9A0"), h=("E8E0C8", "D9A93F"), gem="FFFFFF", glow="FFE890", aura="E0A830", lore=both(spots("B8B0C8", .08, 5), veins("FFE890", n_=1)), mote=("clover", "FFE890"), n=5),
  licht_dweller_sword=lambda: G("straight", "F0ECD8", k=11, g=("bar", 20, "C8C4D8"), h=("E0C060", "B0ACC4"), gem="FFF4B0", pom="gem", glow="FFF0A0", aura="E8B840", lore=both(*[emblem("clover", "F0D040", "FFFFFF", .12 + .19 * i, .5, 2) for i in range(5)]), mote=("spark", "FFF0A0")),
@@ -64,6 +64,11 @@ def mirrorb():
     for q in (84, 118, 150): w.band(q - 1, 3, 14 - (q - 84) * .07, M("6A748A"), d=6)
     about(w, 120, 18, 66, "shard", "E8F6FF", 6); spr(w, 0, 46, "crown", "F4FAFF", 1.6, 160, 5); spr(w, 0, 46, "crown", "F4FAFF", 1.6, 160, -5); return w, 192
 L_ = lambda *a, **k: sword(*a, **{**dict(L=190, k=6.8, y=46), **k})
+def jaw(w):
+    w.blade([(0, 62), (0, 150), (0, 226)], lambda u: (9 + 27 * min(1, u * 1.5) ** 1.2) * (1 if u < .97 else .82), lambda u: 8 + 7 * min(1, u * 2), edge="a", th=6, seg=22, pal=C("D2BE8C"), hamon=2.4, lore=both(spots("A88C54", .14), draw([(.02, .74), (.96, .66)], "8A7040", None, 2), draw([(.2, .5), (.5, .42), (.9, .3)], "B49A60", None, 1)))
+    curve(w, [(-26, 220), (-34, 232), (-28, 240)], 8, "D2BE8C", "horn", None, 5, 6); [curve(w, [(q, 222), (q + 1, 232)], 4, "E8D8AC", "tooth", None, 4, 3) for q in (-14, -4, 7)]
+    teeth(w, 84, 122, 11, 3, 11, "F6F0DC", -1, .35, slope=11); teeth(w, 122, 164, 20, 3, 13, "F6F0DC", -1, .35, slope=13); teeth(w, 164, 222, 33, 5, 15, "F6F0DC", -1, .35); teeth(w, 96, 214, 13, 8, 9, "F6F0DC", 1, .5)
+    w.blade([(0, 58), (0, 84), (0, 112)], lambda u: 13 - 1 * u, lambda u: 12 - 2 * u, edge="", th=7.4, seg=6, pal=C("3A3440"), hamon=0, lore=bars("6A6070", 9, 2, False)); w.band(108, 6, 31, M("8A7444"), d=17, x=-3)
 add(
  apprentices_training_sword=lambda: L_("cut", "A07848", g=("cross", 15, "8A5A2E"), h=("6A4020", "8A5A2E"), pom="ball", hamon=0, lore=both(bars("7A5228", 30, 5, False), emblem("star", "E8D8A8", None, .12, .5, 1))),
  black_gunblade_of_envy=lambda: L_("falchion", "1E2E26", k=9, g=None, h=("2A5A40", "3F5648"), gem="6CFFB0", pom="gem", glow="6CFFB0", aura="1E8F58", lore=veins("6CFFB0"), mote=("eye", "6CFFB0"), n=4, edge="a", extra=lambda w: [gunblade(w), curve(w, [(-6, 56), (-15, 62), (-12, 74)], 2.4, "3F5648", "horn")]),
@@ -75,7 +80,7 @@ add(
  flamecutter=lambda: L_("flame", "D8501C", k=8.5, g=("wings", 23, "D9A93F", None, "FF9A30"), h=("6A1E14", GOLDC), pom="claw", gem="FFB040", glow="FFA030", aura="FF4A08", wave=3, waves=2, lore=mid("FFE080", a1=.9), mote=("flame", "FF8A20"), n=10),
  holy_avenger=lambda: L_("taper", "E4E2D4", g=("wings", 20, "D9A93F", None, "FFF8E0"), h=("E8E0CC", GOLDC), gem="FFF0A0", pom="wing", glow="FFF4B8", aura="F0C850", lore=both(mid("FFF0A8", a1=.5), emblem("cross", "E0B040", "FFFFFF", .62, .5, 1)), mote=("cross", "FFF0A0"), n=6),
  humbling_longsword=lambda: L_("straight", "8892A6", k=6.2, g=("cross", 18, "6A7488"), h=("1E4AA0", "7A8498"), pom="ball", lore=draw([(.03, .5), (.35, .5)], "5A6478", None, 1)),
- legendary_sword=lambda: L_("broad", "AEB8CC", k=8, g=("fan", 23, "D9A93F", None, "FFE9A0"), h=("20306A", GOLDC), gem="3FB0FF", pom="gem", glow="5FC0FF", aura="2A70E0", lore=both(bars("20306A", 400, 90, False), runes("8FD8FF", step=9)), mote=("star", "9FD8FF"), n=7),
+ legendary_sword=lambda: L_("broad", "B8C2D4", k=9, g=None, h=("20306A", GOLDC), gem="3FB0FF", pom="gem", glow="5FC0FF", aura="2A70E0", lore=both(draw([(.02, .5), (.62, .5)], "20306A", None, 5), runes("8FD8FF", step=13)), mote=("star", "9FD8FF"), n=7, extra=lsguard),
  liquid_sword=lambda: L_("leaf", "3FB8C8", k=7, g=("crescent", 15, "C8D8E0"), h=("8AB8C0", "C8D8E0"), pom="ball", wave=11, waves=1.4, glow="8FF4FF", aura="1A90C0", lore=lambda a, g, R: draw([(i / 16, .5 + .3 * math.sin(i)) for i in range(16)], "D8FCFF", "8FF4FF", 1)(a, g, R), mote=("drop", "8FF0FF"), n=10),
  magebane_longsword=lambda: L_("straight", "1F7F88", k=7, g=("bar", 19, "3A2E40"), h=("16121C", "4A3E54"), gem="FFD850", pom="gem", glow="FFE070", aura="107080", lore=both(*[emblem("x", "FFD850", "FFFFFF", .13 + .19 * i, .5, 2) for i in range(4)]), mote=("x", "6FE8F0"), n=6),
  magic_tool_sword=lambda: L_("broad", "B8C2D4", k=8, g=("bar", 17, "D9A93F"), h=("5A3A20", GOLDC), gem="4FE8FF", pom="gem", glow="4FE8FF", aura="1B9BD0", lore=fuller("2EA8D8", "C8F8FF"), mote=("spark", "6FF0FF")),
@@ -118,9 +123,14 @@ def hookp(two):
     w.blade([(-14, 44), (-22, 26), (-14, 6)], W("spindle", 5), edge="a", th=1.6, seg=12, pal=C("A8B2C4"), hamon=1.4, glow="9FFFD0", part="moon")
     for q in (10, 40): curve(w, [(0, q), (-15, q)], 1.6, "7A86A0", "even", th=2, seg=3)
     hilt(w, "1E6A48", "A8B4CC", 8, 40, None, "spike"); curve(w, [(2, 8), (11, -4), (8, -18)], 2, "C83040", "petal", th=1); return w, 150
+def lsguard(w):
+    for s in (1, -1):
+        for a, b, r in ((20, 34, 8), (30, 24, 8), (26, 10, 7)): curve(w, [(s * 6, 44 + (b - 24) * .4), (s * a * .7, 42 + b * .3), (s * (a + 4), 34 + b), (s * a * .9, 48 + b * 1.3)], r, "E0B040", "horn", None, 4, 11, part="guard")
+        curve(w, [(s * 4, 40), (s * 18, 34), (s * 27, 40)], 4, "E0B040", "horn", None, 4, 8, part="guard")
+    curve(w, [(0, 48), (0, 78)], 7, "E0B040", "horn", None, 5.2, 5, part="guard"); w.gem(44, 25, "D9A93F", "FFF0B0", glow=False); [(ring(w, 0, 44, 9.5, "FFE090", 1.6, None, 1.4, z=z), w.blade([(0, 35), (0, 44), (0, 53)], W("round", 9), edge="", th=3, seg=8, pal=pal("1A6AD0", "2FA8FF", "BFEFFF", "FFFFFF"), hamon=0, z=z, glow="3FB0FF", part="gem")) for z in (11.5, -11.5)]
 def claw():
-    w = Weapon(295); box(w, 0, 46, 26, 20, "4A3630", bars("8A6A50", 14, 3, False)); [w.band(q, 6, 29, M("8A92A4"), d=23) for q in (2, 14, 40)]; w.gem(29, 9, "FFD840", "FFFFFF", glow=True)
-    for i, xx in enumerate((-10, -3.5, 3.5, 10)): blade(w, 44, 142 - abs(xx) * 2.4, 3.4, "9AA4B8", "horn", x=xx, bend=xx * 1.5 - 6, glow="FFE060", edge="a", hamon=1.4, lore=mid("FFE060", a1=.7) if i in (1, 2) else None, th=2.4)
+    w = Weapon(295); box(w, 0, 56, 26, 20, "4A3630", bars("8A6A50", 14, 3, False)); [w.band(q, 6, 29, M("8A92A4"), d=23) for q in (2, 14, 50)]; w.gem(32, 9, "FFD840", "FFFFFF", glow=True)
+    for i, xx in enumerate((-10, -3.5, 3.5, 10)): blade(w, 54, 142 - abs(xx) * 2.4, 3.4, "9AA4B8", "horn", x=xx, bend=xx * 1.5 - 6, glow="FFE060", edge="a", hamon=1.4, lore=mid("FFE060", a1=.7) if i in (1, 2) else None, th=2.4)
     blade(w, 30, 72, 3.6, "9AA4B8", "horn", x=-14, bend=-14); return w, 146
 add(
  anneal_blade=lambda: S_("straight", "6E84A8", g=("bar", 14, "6A4A2A"), h=("5A3820", "8A6438"), pom="ball", glow="8FB8FF", lore=draw([(.04, .5), (.7, .5)], "4A5E84", None, 2)),

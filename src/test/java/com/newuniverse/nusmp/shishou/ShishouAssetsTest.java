@@ -24,7 +24,7 @@ class ShishouAssetsTest {
         Path mesh = ASSETS.resolve("weapon_meshes/shishou.txt");
         assertTrue(Files.isRegularFile(mesh), "the 3D mesh");
         List<String> lines = Files.readAllLines(mesh);
-        assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")) && lines.stream().anyMatch(l -> l.startsWith("qn ")), "the mesh has its placement and its quads");
+        assertTrue(lines.stream().anyMatch(l -> l.startsWith("place ")) && lines.stream().anyMatch(l -> l.startsWith("q ")), "the mesh has its placement and its quads");
         assertTrue(Files.size(mesh) < 2_500_000L, "the mesh stays small: " + Files.size(mesh));
         BufferedImage skin = ImageIO.read(ASSETS.resolve("textures/entity/weapon/shishou.png").toFile());
         BufferedImage glow = ImageIO.read(ASSETS.resolve("textures/entity/weapon/shishou_glow.png").toFile());

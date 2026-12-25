@@ -1,6 +1,6 @@
 """Parts for the big relic redesign (all_*.py): blades, guards, heads, wings, emblems, sparks. A recipe is a function returning (weapon, length).
 y runs from the butt to the tip, -x is the cutting side. PREVIEW ONLY until the owner says yes."""
-import math, os, sys
+import contextlib, math, os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.dont_write_bytecode = True
 from samples import *
 from hammers import face, line, head
@@ -194,9 +194,23 @@ def spr(w, x, y, name, c, k=1.0, glow=130, z=0, hi=None):
     for s in (1, -1): w.quad("sprite", [np.array((x + n / 2 * k * i, y + h / 2 * k * j, z + .3 * s)) for i, j in ((-1, 1), (1, 1), (1, -1), (-1, -1))], w.rect(at, n, h), np.array((0, 0, s)), 0)
 
 
+def cross(w, x, y, name, c, k=1.0):
+    """A sprite seen from every side: two crossed pictures."""
+    im = ico(name, c); at = w.alloc(im, glow_of(im, lambda a: a[..., 3] > 0, c, 130)); h, n = im.shape[:2]; R = w.rect(at, n, h)
+    for ax, nn in ((np.array((1, 0, 0)), np.array((0, 0, 1))), (np.array((0, 0, 1)), np.array((1, 0, 0)))):
+        for s in (1, -1): w.quad("sprite", [np.array((x, y + h / 2 * k * j, 0)) + ax * (n / 2 * k * i) + nn * .3 * s for i, j in ((-1, 1), (1, 1), (1, -1), (-1, -1))], R, nn * s, 0)
+
+
+@contextlib.contextmanager
+def turning(w, axis=(0, 1, 0), speed=1.4, at=(0, 0, 0)):
+    """Everything drawn inside turns about `axis` through `at` in the game (an `orbit` group, `speed` degrees a tick)."""
+    a = len(w.q); yield; w.__dict__.setdefault("spins", []).append((a, len(w.q), at, axis, speed))
+
+
 def about(w, y, rx, ry, name, c, n=5, k=1.0, turn=0):
-    for i in range(n):
-        a = 2 * math.pi * i / n + turn; spr(w, rx * math.cos(a), y + ry * math.sin(a), name, c, k)
+    with turning(w, at=(0, y, 0)):
+        for i in range(n):
+            a = 2 * math.pi * i / n + turn; cross(w, rx * math.cos(a), y + ry * math.sin(a), name, c, k)
 
 
 def shards(w, y, r, c, n=5, size=6, glow=None, a0=0, a1=360, out=1.5):
@@ -399,7 +413,7 @@ def bow(seed, limb, c, k=3.6, glow=None, string="E8F0FF", grip="5A3A22", fit=GOL
     for q in (T - 15, T + 11): w.band(q, 4, 10.5, M(fit))
     if gem: w.gem(T, 8, gem, lt(gem, .85), x=5)
     if extra: extra(w, T)
-    return w, 200
+    w.arrow = (string, glow or string); return w, 200
 
 
 def xbow(seed, c, limb, fit=IRONC, span=46, glow=None, bolt="E8F0FF", kind="taper", mote=None, lore=None, extra=None, L=120, sweep=14, bk=4):
@@ -407,8 +421,8 @@ def xbow(seed, c, limb, fit=IRONC, span=46, glow=None, bolt="E8F0FF", kind="tape
     curve(w, [(0, 30), (-3, 14), (-9, 2)], 7, c, "even", th=4, seg=7); w.band(92, 9, 13, M(fit)); w.band(50, 5, 12, M(fit)); w.band(74, 4, 11.5, M(fit))
     for s in (1, -1):
         w.blade([(s * 3, 98), (s * span * .55, 100), (s * span, 98 - sweep)], W(kind, bk), edge="a", th=2.4, seg=12, pal=C(limb), hamon=1.2, glow=glow, lore=lore, part="limb", motes=4 if mote else 0, mote=ico(*mote) if mote else None)
-        curve(w, [(s * span, 98 - sweep), (0, 62)], .5, "D8E0F0", "even", None, .5, 2)
-    curve(w, [(0, 62), (0, 108)], 1.1, WOOD, "even", None, 1.2, 3, z=5); blade(w, 106, 120, 3.4, bolt, "horn", glow=glow or bolt, z=5, seg=4, part="bolt")
+        curve(w, [(s * span, 98 - sweep), (0, 62)], .5, "D8E0F0", "even", None, .5, 2, part="string")
+    curve(w, [(0, 62), (0, 108)], 1.1, WOOD, "even", None, 1.2, 3, z=5, part="bolt"); blade(w, 106, 120, 3.4, bolt, "horn", glow=glow or bolt, z=5, seg=4, part="bolt")
     if extra: extra(w)
     return w, L
 

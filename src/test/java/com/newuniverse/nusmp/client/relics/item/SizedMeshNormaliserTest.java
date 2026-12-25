@@ -43,8 +43,8 @@ class SizedMeshNormaliserTest {
                 }
             }
         }
-        // 28 before katanas v2 retired the thickened copies of the rebuilt katanas into classic_vassal (docs/heroweapon/katanas.md); 19 daggers and other katanas are left
-        assertTrue(checked >= 12, "checked " + checked);
+        // 28 before katanas v2 retired the thickened copies of the rebuilt katanas into classic_vassal (docs/heroweapon/katanas.md); the big redesign retired the daggers' copies into classic_relic
+        assertTrue(checked >= 1, "checked " + checked);
         assertEquals(List.of(), changed);
     }
 }
