@@ -163,7 +163,7 @@ public final class BlackCatClient {
         for (UUID id : STEPS.keySet()) {
             var p = mc.level.getPlayerByUUID(id);
             if (p == null || !shown() || eye.distanceToSqr(p.position()) > 64 * 64) { SWAYS.remove(id); continue; }
-            SWAYS.computeIfAbsent(id, k -> new CatSway(p.yBodyRot)).tick(p.yBodyRot, (float) (p.getY() - p.yo), Math.min(1, p.walkAnimation.speed()), p.isPassenger());
+            SWAYS.computeIfAbsent(id, k -> new CatSway(p.yBodyRot)).tick(p.yBodyRot, (float) (p.getY() - p.yo), Math.min(1, p.walkAnimation.speed()), p.isPassenger(), p.isVisuallySwimming() || p.isFallFlying());
         }
     }
 
@@ -180,7 +180,7 @@ public final class BlackCatClient {
             float t = (age + (p.getUUID().hashCode() & 127)) % 110;
             float twitch = t < 8 ? (float) Math.sin(t / 8 * Math.PI) * 0.22F : 0;
             CatSway s = SWAYS.get(p.getUUID());
-            float lay = s == null ? 0 : s.ear(partial), seat = s == null ? 0 : s.seat(partial);
+            float lay = s == null ? 0 : s.ear(partial), seat = s == null ? 0 : s.seat(partial), prone = s == null ? 0 : s.prone(partial);
             for (int i = 0; i < parts.ears().size(); i++) {
                 ModelPart ear = parts.ears().get(i);
                 ear.zRot = (twitch + lay * 0.5F) * parts.earRest().get(i);
@@ -192,7 +192,9 @@ public final class BlackCatClient {
                 int third = Math.min(2, i * 3 / n);
                 ModelPart part = parts.tail().get(i);
                 part.yRot = (s == null ? 0 : s.side(third, partial)) * 3 / n + (float) Math.sin(age * 0.08F + swing * 0.5F - i * 0.6F) * amount;
-                part.xRot = part.getInitialPose().xRot + (s == null ? 0 : s.lift(third, partial)) * 3 / n + (float) Math.sin(age * 0.05F - i * 0.4F) * 0.02F
+                // lying flat: back along the legs, just above them, with the tip a little up
+                float rest = net.minecraft.util.Mth.lerp(prone, part.getInitialPose().xRot, i == 0 ? -0.96F : i == 1 ? -0.23F : i < 6 ? 0 : 0.07F);
+                part.xRot = rest + (s == null ? 0 : s.lift(third, partial)) * 3 / n + (float) Math.sin(age * 0.05F - i * 0.4F) * 0.02F
                         + seat * (i == 0 ? 0.85F : -0.08F);           // seated: out over the back of the mount, not through it
             }
             VertexConsumer buf = buffers.getBuffer(RenderType.entityCutoutNoCull(TEXTURE));

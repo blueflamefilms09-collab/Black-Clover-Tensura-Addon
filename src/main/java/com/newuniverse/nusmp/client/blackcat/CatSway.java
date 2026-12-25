@@ -14,18 +14,20 @@ final class CatSway {
 
     private final float[] yaw = new float[3], yawSpeed = new float[3], up = new float[3], upSpeed = new float[3];
     private final float[] side = new float[3], lift = new float[3], sideBefore = new float[3], liftBefore = new float[3];
-    private float ear, earSpeed, earBefore, seat, seatBefore;
+    private float ear, earSpeed, earBefore, seat, seatBefore, prone, proneBefore;
 
     CatSway(float bodyYaw) { java.util.Arrays.fill(yaw, bodyYaw); }
 
-    /** One game tick. {@code rise}: blocks moved up in it; {@code seated}: the tail lies over the back of the mount. */
-    void tick(float bodyYaw, float rise, float run, boolean seated) {
+    /** One game tick. {@code rise}: blocks moved up in it; {@code seated}: the tail lies over the back of the mount; {@code lying}: swimming, crawling or gliding, the tail trails behind. */
+    void tick(float bodyYaw, float rise, float run, boolean seated, boolean lying) {
         System.arraycopy(side, 0, sideBefore, 0, 3);
         System.arraycopy(lift, 0, liftBefore, 0, 3);
         earBefore = ear;
         seatBefore = seat;
         seat += ((seated ? 1 : 0) - seat) * 0.3F;
-        float liftTo = Mth.clamp(-rise * 1.1F, -0.7F, 0.9F) + run * 0.35F, earTo = Mth.clamp(run * 0.25F + Math.abs(rise) * 0.4F, 0, 0.6F), h = 0.5F;
+        proneBefore = prone;
+        prone += ((lying ? 1 : 0) - prone) * 0.25F;
+        float liftTo = (Mth.clamp(-rise * 1.1F, -0.7F, 0.9F) + run * 0.35F) * (lying ? 0.15F : 1), earTo = Mth.clamp(run * 0.25F + Math.abs(rise) * 0.4F, 0, 0.6F), h = 0.5F;
         for (int k = 0; k < 2; k++) {
             for (int i = 0; i < 3; i++) {
                 float before = i == 0 ? bodyYaw : yaw[i - 1], stiff = 0.16F - 0.035F * i;
@@ -49,5 +51,7 @@ final class CatSway {
     float lift(int third, float partial) { return Mth.lerp(partial, liftBefore[third], lift[third]); }
     /** 0 on foot, 1 seated. */
     float seat(float partial) { return Mth.lerp(partial, seatBefore, seat); }
+    /** 0 upright, 1 lying flat. */
+    float prone(float partial) { return Mth.lerp(partial, proneBefore, prone); }
     float ear(float partial) { return Mth.lerp(partial, earBefore, ear); }
 }

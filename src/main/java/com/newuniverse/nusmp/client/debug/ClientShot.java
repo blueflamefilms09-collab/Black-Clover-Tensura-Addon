@@ -434,7 +434,17 @@ public final class ClientShot {
             case 512 -> { p.setYRot(0); p.setYHeadRot(0); p.setYBodyRot(0); tailMove = "sneak"; stage = 513; wait = 15; }
             case 513 -> { shot(mc, "cattail_09_sneak"); tailMove = "back"; stage = 514; wait = 20; }
             case 514 -> { shot(mc, "cattail_10_back"); tailMove = "still"; mc.setCameraEntity(p); onServer(mc, p, sp -> { sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "summon minecraft:horse ~ ~ ~ {NoAI:1b,Tame:1b,Tags:[\"shot\"]}"); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "ride @s mount @e[tag=shot,limit=1]"); }); stage = 515; wait = 40; }
-            case 515 -> { shot(mc, "cattail_11_ride"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
+            case 515 -> { shot(mc, "cattail_11_ride"); tailCommands(mc, p, "ride @s dismount", "kill @e[tag=shot]", "item replace entity @s armor.chest with minecraft:elytra"); stage = 516; wait = 30; }
+            case 516 -> { shot(mc, "cattail_12_elytra_still"); tailMove = "back"; stage = 517; wait = 10; }
+            case 517 -> { shot(mc, "cattail_13_elytra_back"); tailCommands(mc, p, "tp @s ~ ~90 ~ 0 0"); tailMove = "still"; stage = 518; wait = 8; }
+            case 518 -> { tailMove = "glide"; stage = 519; wait = 30; }
+            case 519 -> { shot(mc, "cattail_14_glide"); tailMove = "glideback"; stage = 520; wait = 12; }
+            case 520 -> { shot(mc, "cattail_15_glide_back"); tailMove = "dive"; stage = 521; wait = 14; }
+            case 521 -> { shot(mc, "cattail_16_dive"); tailMove = "still"; stage = 522; wait = 80; }
+            case 522 -> { p.setXRot(0); tailCommands(mc, p, "item replace entity @s armor.chest with air", "effect give @s water_breathing 60 0 true", "fill ~-6 ~ ~-3 ~4 ~7 ~28 minecraft:water", "tp @s ~ ~3 ~ 0 0"); stage = 523; wait = 25; }
+            case 523 -> { shot(mc, "cattail_17_float"); tailMove = "swim"; stage = 524; wait = 25; }
+            case 524 -> { shot(mc, "cattail_18_swim"); tailMove = "swimback"; stage = 525; wait = 12; }
+            case 525 -> { shot(mc, "cattail_19_swim_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -941,13 +951,26 @@ public final class ClientShot {
     /** What the Black Cat does in the tail scene; null = the scene is off. */
     private static String tailMove;
 
+    private static void tailCommands(Minecraft mc, Player p, String... commands) {
+        onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
+    }
+
     /** A camera three blocks beside (or behind) the player, and the movement itself: with another camera the keys do not move the player. */
     private static void tailCamera(Minecraft mc, Player p) {
         if ("run".equals(tailMove)) { p.setSprinting(true); p.setYRot(0); p.setDeltaMovement(0, p.getDeltaMovement().y, 0.28); }
         if ("turn".equals(tailMove)) { p.setYRot(p.getYRot() + 25); p.setYHeadRot(p.getYRot()); p.setYBodyRot(p.getYRot()); }
+        if (tailMove.startsWith("swim")) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, 0.18); }
+        if (tailMove.startsWith("glide") || "dive".equals(tailMove)) {
+            boolean dive = "dive".equals(tailMove);
+            if (!p.isFallFlying()) { p.startFallFlying(); onServer(mc, p, sp -> sp.startFallFlying()); }
+            p.setXRot(dive ? 60 : 5);
+            p.setDeltaMovement(0, dive ? -0.9 : -0.1, dive ? 0.5 : 0.9);
+        }
         mc.options.keyShift.setDown("sneak".equals(tailMove));
-        boolean back = "back".equals(tailMove) || "turn".equals(tailMove);
-        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - (back ? 0 : 3), p.getY() - 0.6, p.getZ() - (back ? 3 : 0.4));
+        boolean back = tailMove.endsWith("back") || "turn".equals(tailMove), flat = p.isFallFlying() || p.isVisuallySwimming();
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - (back ? 0 : flat ? 3.6 : 3), p.getY() - (flat ? 1.3 : 0.6), p.getZ() - (back ? 3 : flat ? -0.4 : 0.4));
+        cam.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600));                 // to see under water
+        mc.gui.getChat().clearMessages(false);
         cam.setYRot(back ? 0 : -90);
         cam.yRotO = cam.getYRot();
         cam.setYHeadRot(cam.getYRot());
