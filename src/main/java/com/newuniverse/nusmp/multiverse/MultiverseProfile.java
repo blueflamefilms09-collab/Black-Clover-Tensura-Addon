@@ -130,6 +130,7 @@ public final class MultiverseProfile {
         CompoundTag t = read(p);
         t.putString("Social", c.name());
         write(p, t);
+        com.newuniverse.nusmp.blackclover.GrimoireItem.mark(p, "Social", c.ordinal());                   // the book shows the class
     }
 
     /**

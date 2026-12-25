@@ -15,10 +15,15 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /anime_multiverse grimoire info <player>
  * /anime_multiverse grimoire roll <player>          (rolls again, normal odds)
  * /anime_multiverse grimoire give <player> <3|4|5>  (guaranteed grimoire)
+ * /anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>  (looks only)
+ * /anime_multiverse grimoire book <player> <magic>  (an unbound book of any magic, to look at its cover)
  * /anime_multiverse grimoire reset <player>         (removes it; they roll again automatically)
  */
 public final class GrimoireCommand {
     private GrimoireCommand() {}
+
+    /** The conditions a grimoire can be set to; {@code own} gives it back the one its owner drew. */
+    private static final java.util.List<String> CONDITIONS = java.util.List.of("pristine", "handled", "worn", "ruined", "own");
 
     public static void register(RegisterCommandsEvent event) {
         // Players: accept a devil contract (only while holding a Devil Contract).
@@ -81,6 +86,26 @@ public final class GrimoireCommand {
                                             if (cover.isForbidden() && devil == null) devil = GrimoireAcceptance.randomDevil(p.getRandom());
                                             GrimoireAcceptance.grantExact(p, cover, GrimoirePages.magicOf(g.get()), cover.isForbidden() ? devil : null);
                                             return 1;
+                                        }))))
+                        .then(Commands.literal("book").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("magic", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .executes(ctx -> {
+                                            MagicType magic = MagicType.lookup(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "magic"));
+                                            if (magic == null) { ctx.getSource().sendFailure(Component.literal("Unknown magic.")); return 0; }
+                                            EntityArgument.getPlayer(ctx, "player").getInventory().placeItemBackInInventory(GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, magic, null));
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Gave a grimoire of " + magic.name().toLowerCase(java.util.Locale.ROOT)), true);
+                                            return 1;
+                                        }))))
+                        .then(Commands.literal("condition").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("condition", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> { for (String s : CONDITIONS) b.suggest(s); return b.buildFuture(); })
+                                        .executes(ctx -> {
+                                            int n = CONDITIONS.indexOf(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "condition"));
+                                            if (n < 0) { ctx.getSource().sendFailure(Component.literal("One of " + CONDITIONS)); return 0; }
+                                            int books = GrimoireItem.mark(EntityArgument.getPlayer(ctx, "player"), GrimoireItem.CONDITION, n == 4 ? -1 : n);
+                                            ctx.getSource().sendSuccess(() -> Component.literal(books + " grimoire(s) now " + CONDITIONS.get(n)), true);
+                                            return books;
                                         }))))
                         .then(Commands.literal("page").then(Commands.argument("player", EntityArgument.player())
                                 .then(Commands.argument("page", com.mojang.brigadier.arguments.StringArgumentType.greedyString())

@@ -38,19 +38,19 @@ public record BookLook(String emblem, BookMotif motif, boolean tattered, int cov
         String emblem = cover == null || cover.isEmpty() ? "THREE_LEAF" : cover;
         if (c != null) {
             return new BookLook(c.cover, c.motif, c.motif == BookMotif.TATTERED, c.coverColor, c.trimColor,
-                    c.emblemColor != 0 ? c.emblemColor : BookPalette.emblem(c.cover), BookPalette.glow(c.magic), c,
+                    c.emblemColor != 0 ? c.emblemColor : BookPalette.emblem(c.cover), BookPalette.bookGlow(c.magic), c,
                     magic == null ? "" : magic);
         }
         String m = magic == null ? "" : magic;
         String[] parents = FusionDesign.parents(fusion);
-        int coverColor = parents == null ? BookPalette.cover(m) : BookPalette.mix(BookPalette.cover(parents[0]), BookPalette.cover(parents[1]), 0.5f);
+        int coverColor = parents == null ? BookPalette.bookCover(m) : BookPalette.mix(BookPalette.bookCover(parents[0]), BookPalette.bookCover(parents[1]), 0.5f);
         if (seed != 0) coverColor = BookPalette.scale(coverColor, 0.88f + ((seed * 0x9E3779B9) >>> 24) / 255f * 0.24f);   // 88-112%
         boolean forbidden = emblem.equals("FIVE_LEAF") || emblem.equals("TRIPLE_SPADE");
         if (forbidden && !m.equals("ANTI_MAGIC")) coverColor = BookPalette.scale(coverColor, 0.55f);    // a devil darkens the book
         BookMotif motif = BookPalette.motif(emblem, m);
-        int trim0 = parents == null ? BookPalette.trim(m) : BookPalette.trim(parents[1]);                  // the second parent's metal on the first parent's leather
+        int trim0 = parents == null ? BookPalette.bookTrim(m) : BookPalette.bookTrim(parents[1]);                  // the second parent's metal on the first parent's leather
         int trim = forbidden ? BookPalette.scale(trim0, 0.8f) : trim0;   // tarnished, but the black clover still reads
-        int glow = parents == null ? BookPalette.glow(m) : BookPalette.mix(BookPalette.glow(parents[0]), BookPalette.glow(parents[1]), 0.5f);
+        int glow = parents == null ? BookPalette.bookGlow(m) : BookPalette.mix(BookPalette.bookGlow(parents[0]), BookPalette.bookGlow(parents[1]), 0.5f);
         if (emblem.equals("BLACK_MAGIC")) {                    // black magic: the book itself turns black, its metal blood-red
             coverColor = BookPalette.scale(coverColor, 0.28f);
             trim = BookPalette.BLACK_MAGIC_TRIM;
