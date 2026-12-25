@@ -7,6 +7,7 @@ import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
@@ -68,7 +69,8 @@ public final class FollowerFx {
         if (aimed(m.active())) {
             double level = Math.sqrt(way.x * way.x + way.z * way.z);
             if (m.active().arch() == Arch.BURST || m.active().arch() == Arch.PULL || m.active().arch() == Arch.CONTROL) to = level < 0.5 ? from.add(flat.scale(0.5)).add(0, way.y, 0) : spot;
-            else to = from.add(flat.scale(range)).add(0, range * (level < 1.0 ? 0.0 : Math.max(-1.0, Math.min(1.0, way.y / level))), 0);
+            else to = from.add(flat.scale(range)).add(0, range * (caster instanceof Player ? KitRules.aimSlope(look.y, Math.sqrt(look.x * look.x + look.z * look.z), way.y, level, m.active().arch() == Arch.DASH)
+                    : level < 1.0 ? 0.0 : Math.max(-1.0, Math.min(1.0, way.y / level))), 0);
         }
         int[] id = new int[MARKS];
         int n = 0;
@@ -82,24 +84,27 @@ public final class FollowerFx {
         return new VfxPayload(VfxShape.FOLLOWER_FX.ordinal(), from, to, id[0] & MASK, ticks, power, caster, seed);
     }
 
-    /** What the same cast looked like before: the stock shape of the move in the colour of its card. {@code marks} = where the marked entities stand (the volley drew a line to each). */
-    public static List<VfxPayload> classic(VfxPayload p, List<Vec3> marks) {
+    /** What the same cast looked like before: the stock shape of the move in the colour of its card. {@code marks} = where the marked entities stand (the volley drew a line to each),
+     * {@code look} = the look of a player who casts, null for a follower (a player aims at an exact point, a follower at the feet of its target). */
+    public static List<VfxPayload> classic(VfxPayload p, List<Vec3> marks, Vec3 look) {
         Move m = move(p);
         if (m == null || m.active() == null) return List.of();
         Arch arch = m.active().arch();
-        Vec3 way = p.to().subtract(p.from()), dir = way.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : way.normalize(), hand = p.from().add(0, 1.32, 0).add(dir.scale(0.6)), up = new Vec3(0, 1, 0);
+        Vec3 way = p.to().subtract(p.from());
+        if (look != null && (arch == Arch.LINE || arch == Arch.CONE)) way = look.scale(Math.sqrt(way.x * way.x + way.z * way.z));
+        Vec3 dir = way.lengthSqr() < 1e-6 ? new Vec3(0, 0, 1) : way.normalize(), hand = p.from().add(0, 1.32, 0).add(dir.scale(0.6)), up = new Vec3(0, 1, 0), at = look == null ? p.to().add(up) : p.to();
         int shape = KitEngine.shape(m.active()).ordinal(), rgb = m.rgb();
         List<VfxPayload> out = new ArrayList<>();
         switch (arch) {
             case LINE -> out.add(new VfxPayload(shape, hand, hand.add(way), rgb, 14, 1f, -1, p.seed()));
             case CONE -> out.add(new VfxPayload(shape, hand, hand.add(way), rgb, 12, 1f, -1, p.seed()));
             case DASH -> out.add(new VfxPayload(shape, p.from().add(up), p.to().add(up), rgb, 14, 1f, -1, p.seed()));
-            case BURST, PULL -> out.add(new VfxPayload(shape, p.to().add(up), p.to().add(up), rgb, 30, p.power(), -1, p.seed()));
-            case CONTROL -> { Vec3 at = aimed(m.active()) ? p.to().add(up) : p.from(); out.add(new VfxPayload(shape, at, at, rgb, 30, p.power(), -1, p.seed())); }
+            case BURST, PULL -> out.add(new VfxPayload(shape, at, at, rgb, 30, p.power(), -1, p.seed()));
+            case CONTROL -> { Vec3 on = aimed(m.active()) ? at : p.from(); out.add(new VfxPayload(shape, on, on, rgb, 30, p.power(), -1, p.seed())); }
             case NOVA -> out.add(new VfxPayload(shape, p.from(), p.from(), rgb, 24, p.power(), -1, p.seed()));
             case GUARD, BUFF -> out.add(new VfxPayload(shape, p.from(), p.from(), rgb, 40, p.power(), p.followEntity(), p.seed()));
             case HEAL -> out.add(new VfxPayload(shape, p.from(), p.from(), rgb, 30, p.power(), p.followEntity(), p.seed()));
-            case VOLLEY -> { for (Vec3 at : marks) out.add(new VfxPayload(shape, hand, at, rgb, 10, 1f, -1, p.seed())); }
+            case VOLLEY -> { for (Vec3 foe : marks) out.add(new VfxPayload(shape, hand, foe, rgb, 10, 1f, -1, p.seed())); }
         }
         return out;
     }

@@ -36,6 +36,8 @@ final class LookShot {
             cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).toList();
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingHealEvent e) -> told(e.getEntity(), "healed " + e.getAmount()));
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent e) -> told(e.getEntity(), "hurt " + e.getAmount() + " by " + e.getSource()));
             server(mc, sp -> {
                 var src = sp.createCommandSourceStack().withPermission(2).withSuppressedOutput();
                 for (String c : new String[]{"time set 3000", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamemode creative @s", "clear @s", "kill @e[type=!player]"}) sp.server.getCommands().performPrefixedCommand(src, c);
@@ -89,6 +91,16 @@ final class LookShot {
     private static String owner(FollowerFx.Move m) {
         for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
         return cards.get(0);
+    }
+
+    private static int told;
+    /** Who heals or hurts a follower that only stands there: the first cases with the code that did it. */
+    private static void told(LivingEntity who, String what) {
+        if (!(who instanceof GachaFollowerEntity f) || f.level().isClientSide || ++told > 40) return;
+        StringBuilder sb = new StringBuilder(f.cardInfo().id()).append(" tick ").append(f.tickCount).append(" health ").append(f.getHealth()).append('/').append(f.getMaxHealth()).append(' ').append(what);
+        StackTraceElement[] st = new Throwable().getStackTrace();
+        for (int i = 2, n = 0; i < st.length && n < 9; i++) if (!st[i].getClassName().contains("neoforged")) { sb.append(" < ").append(st[i].getClassName().replaceAll(".*\\.", "")).append('.').append(st[i].getMethodName()); n++; }
+        com.mojang.logging.LogUtils.getLogger().info("[clientshot] {}", sb);
     }
 
     private static void clear() {

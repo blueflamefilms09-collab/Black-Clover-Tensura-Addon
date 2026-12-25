@@ -8,6 +8,7 @@ import com.newuniverse.nusmp.vfx.client.OrderMesh;
 import com.newuniverse.nusmp.vfx.client.VfxBlend;
 import com.newuniverse.nusmp.vfx.client.VfxBloom;
 import com.newuniverse.nusmp.vfx.client.VfxInstance;
+import com.newuniverse.nusmp.vfx.client.VfxManager;
 import com.newuniverse.nusmp.vfx.client.VfxRenderContext;
 import com.newuniverse.nusmp.vfx.client.VfxTextures;
 import com.newuniverse.nusmp.vfx.client.VfxVertexBuffer;
@@ -47,12 +48,16 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         final CompletableFuture<FollowerFxData> file;
         final int[] marks = new int[FollowerFx.MARKS];
         final VfxInstance inst;
+        /** Where each marked entity was last seen: what is tied to it ends there when it dies. */
+        final Vec3[] last = new Vec3[FollowerFx.MARKS];
+        /** The vertices of its last drawn frame. */
+        int used = 1000;
         private final long start;
         private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.file = file(move.active().id()); }
         /** The file, or null while it is being read (or when it is missing: logged once). */
         public FollowerFxData data() { return file.getNow(null); }
-        /** Over, or left behind by a change of world (then its effect is no longer ticked). */
-        boolean over(long now) { return inst.done() || now < start || now > start + inst.duration + 40; }
+        /** Over, or left behind by a change of world (then its effect is no longer ticked). The clock may step back a little: the server corrects a client that ran ahead. */
+        boolean over(long now) { return inst.done() || Math.abs(now - start) > inst.duration + 40; }
         public float time(float partial) { return inst.ageTicks(partial); }
     }
     private static final Map<String, CompletableFuture<FollowerFxData>> FILES = new HashMap<>();
@@ -63,9 +68,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     private final Map<VfxInstance, Cast> running = new HashMap<>();
     private final Vector3f a = new Vector3f(), b = new Vector3f();
     private final float[] quad = new float[12];
-    private float frame = -1f;
-    private long frameTick;
-    private int full;
+    private int frame, full;
 
     public static void setOn(boolean v) { on = v; }
 
@@ -93,8 +96,12 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
 
     @Override public Set<VfxShape> shapes() { return Set.of(VfxShape.FOLLOWER_FX); }
     @Override public int hardVertexCap(VfxShape shape) { return CAP; }
-    /** What the approved pictures use at their peak, for the plan of the frame: an effect may go over it only up to the cap above. */
     @Override public int vertexBudget(VfxShape shape) { return CAP; }
+    /** What it really drew last (most effects use a third of the cap), or its far ring: 20 pieces of 4 faces. */
+    @Override public int planCost(VfxInstance inst, double distance) {
+        Cast c = running.get(inst);
+        return distance * distance > SIMPLE_BEYOND_SQR ? 320 : c == null ? 0 : c.used;
+    }
 
     // ------------------------------------------------------------------ the looks from before
     public static boolean asClassic(VfxPayload p) { return !on || Minecraft.getInstance().options.particles().get() == net.minecraft.client.ParticleStatus.MINIMAL || FollowerFx.move(p) == null; }
@@ -102,7 +109,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     public static List<VfxPayload> classic(VfxPayload p) {
         List<Vec3> at = new ArrayList<>();
         for (int id : marks(p)) { Entity e = entity(id); if (e != null) at.add(e.getBoundingBox().getCenter()); }
-        return FollowerFx.classic(p, at);
+        return FollowerFx.classic(p, at, entity(p.followEntity()) instanceof net.minecraft.world.entity.player.Player who ? who.getLookAngle() : null);
     }
 
     private static Entity entity(int id) {
@@ -129,6 +136,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         long now = level.getGameTime();
         Cast c = new Cast(m, inst, now);
         System.arraycopy(marks(inst.payload), 0, c.marks, 0, c.marks.length);
+        for (int i = 0; i < c.last.length; i++) { Entity e = entity(c.marks[i]); if (e != null) c.last[i] = e.position(); }
         running.values().removeIf(x -> x.over(now));
         CASTS.values().removeIf(x -> x.over(now));
         running.put(inst, c);
@@ -140,7 +148,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         Cast cast = running.get(inst);
         FollowerFxData d = cast == null ? null : cast.data();
         if (d == null) return;
-        if (frameTick != ctx.level.getGameTime() || frame != ctx.partialTick) { frameTick = ctx.level.getGameTime(); frame = ctx.partialTick; full = 0; }
+        if (frame != VfxManager.frame()) { frame = VfxManager.frame(); full = 0; }
         boolean moves = (d.flags & FollowerFxData.FOLLOW) != 0;
         Vec3 base = moves ? inst.from(ctx) : inst.payload.from(), way = inst.payload.to().subtract(inst.payload.from());
         float dist = (float) Math.sqrt(way.x * way.x + way.z * way.z), sin = dist < 1e-3f ? 0f : (float) way.x / dist, cos = dist < 1e-3f ? 1f : (float) way.z / dist;
@@ -159,6 +167,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             mesh.play(d, inst.ageTicks(ctx.partialTick), d.target > 0 ? dist : Math.max(1f, dist), (float) way.y);
         }
         draw(ctx, buf, (float) (base.x - ctx.camPos.x), (float) (base.y - ctx.camPos.y), (float) (base.z - ctx.camPos.z), sin, cos);
+        cast.used = Math.max(320, buf.activationUsed());
     }
 
     private static boolean ownEyes(VfxInstance inst) {
@@ -172,9 +181,10 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         for (int i = 0; i < FollowerFxMesh.MARKS; i++) {
             int k = there > 0 && (d.flags & FollowerFxData.SHARE) != 0 ? i % there : i;
             Entity e = entity(cast.marks[k]);
-            mesh.has[i] = e != null;
-            if (e == null) continue;
-            Vec3 p = e.getPosition(partial).subtract(base);
+            if (e != null) cast.last[k] = e.getPosition(partial);
+            mesh.has[i] = cast.last[k] != null;
+            if (!mesh.has[i]) continue;
+            Vec3 p = cast.last[k].subtract(base);
             mesh.foe[i * 3] = (float) (p.x * cos - p.z * sin);
             mesh.foe[i * 3 + 1] = (float) p.y;
             mesh.foe[i * 3 + 2] = (float) (p.x * sin + p.z * cos);

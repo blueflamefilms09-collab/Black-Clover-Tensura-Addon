@@ -169,5 +169,14 @@ public final class KitRules {
         return p;
     }
 
+    /**
+     * The slope (rise per level block) of a player's line, cone or dash effect: along the look, but never into the floor. {@code rise} and {@code level} lead from the feet to the point looked at.
+     */
+    public static double aimSlope(double lookY, double lookLevel, double rise, double level, boolean dash) {
+        double y = dash ? Math.max(-0.2, Math.min(0.3, lookY)) : lookY;
+        double s = Math.max(y / Math.max(1e-3, lookLevel), Math.min(0.0, rise / Math.max(1e-3, level)));
+        return Math.max(-1.0, Math.min(1.0, s));
+    }
+
     private static boolean ok(String id) { return id != null && id.matches("[a-z][a-z0-9_]{2,40}"); }
 }

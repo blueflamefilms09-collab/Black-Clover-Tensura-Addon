@@ -85,6 +85,7 @@ public final class GachaCommand {
         ServerPlayer p = EntityArgument.getPlayer(c, "player");
         int i = GachaCards.index(StringArgumentType.getString(c, "card"));
         if (i < 0) { c.getSource().sendFailure(Component.literal("There is no such card.")); return 0; }
+        if (!GachaService.has(p)) { c.getSource().sendFailure(Component.literal(p.getName().getString() + " needs an Unlimited Gacha skill first; without it the follower leaves at once.")); return 0; }
         GachaCards.Card card = GachaCards.ALL.get(i);
         GachaState s = GachaService.adminState(p);
         if (!s.owns(card.id())) s.add(card.id(), card.rarity());

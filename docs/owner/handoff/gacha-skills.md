@@ -30,3 +30,11 @@ MADE WITH: the look pieces and effects are script-made (Python and Blender scrip
 CAVEATS: not seen in a running game. A follower holding an item the owner gave shows that item instead of the new weapon; a gifted copy of its very default item stays hidden. Dash effects follow the drawn path, not the server's push. A player casting one of these moves gets the effect but not the body pose. Mastered line moves still draw the unmastered length.
 NOT IN: new icons, new weapon models for the players' items, the hand position fix of the 45 upgraded weapons, the damage moments of the moves.
 Changelog line for the release: "Sixteen gacha followers have new looks with moving hair, capes, wings and weapons, and 52 of their moves have effects of their own. `followers.newLooks` and `followers.newEffects` bring the old ones back."
+
+### After the first run in the real game and a code review (fixes)
+- Seen in a real game client (`[clientshot] [shot-looks]`): all 16 looks front and back and all 52 effects at two moments.
+- Fixed: detail no longer drops while the game is paused or the ticks are frozen; the nearest followers get the full detail (was: the first ones drawn); an effect pushed out by the cap ends its caster's pose at once; a small step back of the
+  server clock no longer ends an effect; the frame plan counts what an effect really draws, so low quality keeps more of them; shapes tied to a foe finish where it died; a player's line, cone and dash follow the look; with
+  `newEffects` off a player's old effects sit where they did before; a plain sword or bow given to a card with a weapon of its own is shown; `/multiverse gacha card` says so when the player has no Gacha skill.
+- `VfxManager.frame()` counts rendered frames, `AbstractVfxLayer.planCost` is the vertex cost the frame plan uses (same numbers as before for every other layer; `ManaMethodSourceScanTest` follows).
+- `EncSelfTests` is the main line's version (its `enc.roll` budget check failed by chance with squads on).

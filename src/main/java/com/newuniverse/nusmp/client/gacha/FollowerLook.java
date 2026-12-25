@@ -5,6 +5,7 @@ import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.newuniverse.nusmp.client.SafeAdditive;
 import com.newuniverse.nusmp.gacha.FollowerGear;
 import com.newuniverse.nusmp.gacha.GachaFollowerEntity;
+import com.newuniverse.nusmp.vfx.client.VfxManager;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerFxData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerLookData;
 import com.newuniverse.nusmp.vfx.client.follower.FollowerLookPose;
@@ -159,9 +160,10 @@ public final class FollowerLook {
 
     /** Hair, armour, weapon: everything of the look that is not the skin. */
     private static final class Worn extends RenderLayer<GachaFollowerEntity, PlayerModel<GachaFollowerEntity>> {
-        private static long frameTick;
-        private static float frame = -1f;
-        private static int drawn;
+        /** How far the followers of this frame are; the ranks of the last frame decide who is drawn whole. */
+        private static final float[] AWAY = new float[256];
+        private static int frame, drawn;
+        private static float wholeTo = Float.MAX_VALUE, simpleTo = Float.MAX_VALUE;
         private final Model model;
         private final FollowerLookPose moved = new FollowerLookPose();
         private final float[] limb = new float[FollowerLookData.LIMBS * 3];
@@ -177,19 +179,24 @@ public final class FollowerLook {
         }
 
         /** 0 whole, 1 without the smallest faces, 2 the largest faces only, still and without glow. */
-        private static int detail(GachaFollowerEntity e, float partial) {
-            long now = e.level().getGameTime();
-            if (now != frameTick || partial != frame) { frameTick = now; frame = partial; drawn = 0; }
-            double far = Minecraft.getInstance().getEntityRenderDispatcher().distanceToSqr(e);
-            int k = drawn++;
-            return far > SIMPLE_BEYOND_SQR || k >= WHOLE + SIMPLER ? 2 : far > WHOLE_WITHIN_SQR || k >= WHOLE ? 1 : 0;
+        private static int detail(GachaFollowerEntity e) {
+            if (frame != VfxManager.frame()) {
+                frame = VfxManager.frame();
+                java.util.Arrays.sort(AWAY, 0, drawn);
+                wholeTo = drawn > WHOLE ? AWAY[WHOLE - 1] : Float.MAX_VALUE;
+                simpleTo = drawn > WHOLE + SIMPLER ? AWAY[WHOLE + SIMPLER - 1] : Float.MAX_VALUE;
+                drawn = 0;
+            }
+            float far = (float) Minecraft.getInstance().getEntityRenderDispatcher().distanceToSqr(e);
+            if (drawn < AWAY.length) AWAY[drawn++] = far;
+            return far > SIMPLE_BEYOND_SQR || far > simpleTo ? 2 : far > WHOLE_WITHIN_SQR || far > wholeTo ? 1 : 0;
         }
 
         @Override
         public void render(PoseStack pose, MultiBufferSource buffers, int light, GachaFollowerEntity e, float walk, float speed, float partial, float age, float headYaw, float headPitch) {
             FollowerLookData d = model.look;
             if (e.isInvisible()) return;
-            int detail = detail(e, partial);
+            int detail = detail(e);
             for (int i = 0; i < limbs.length; i++) {
                 ModelPart p = model.limb(i);
                 limb[i * 3] = p.xRot;

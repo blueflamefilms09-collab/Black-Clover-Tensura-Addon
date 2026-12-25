@@ -198,8 +198,9 @@ class ManaMethodSourceScanTest {
         String vm = code(read(SRC.resolve("vfx/client/VfxManager.java")));
         assertTrue(vm.contains("register(new RuneWritingLayer())"), "registered with the manager");
         assertTrue(vm.contains("buffer.beginActivation(inst.layer.vertexBudget(inst.shape), inst.layer.hardVertexCap(inst.shape))"), "the buffer is told the layer's hard cap");
-        assertEquals(3, count(vm, "inst.layer.hardVertexCap(inst.shape)"), "the frame plan counts the same cap (estimate and cost)");
+        assertEquals(2, count(vm, "inst.layer.planCost(inst, "), "the frame plan counts one cost (estimate and cost)");
         String ab = code(read(SRC.resolve("vfx/client/AbstractVfxLayer.java")));
+        assertTrue(ab.contains("Math.max(VfxVertexBuffer.MAX_VERTICES_PER_ACTIVATION, hardVertexCap(inst.shape))"), "and that cost is the same cap");
         assertTrue(ab.contains("hardVertexCap(VfxShape shape) { return VfxVertexBuffer.MAX_VERTICES_PER_ACTIVATION; }"), "every other layer stays at 400 vertices");
         String vb = code(read(SRC.resolve("vfx/client/VfxVertexBuffer.java")));
         assertTrue(vb.contains("public static final int MAX_VERTICES_PER_ACTIVATION = 400;") && vb.contains("Math.min(limit, Math.max(MAX_VERTICES_PER_ACTIVATION, hardCap))"), "the shared cap is unchanged, a layer may ask for more only through its own hard cap");

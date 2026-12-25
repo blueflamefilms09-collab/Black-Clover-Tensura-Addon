@@ -77,6 +77,7 @@ public final class FollowerGear {
     public static boolean ownWeapon(GachaCards.Card c, ItemStack held) {
         if (held.isEmpty() || held.is(GachaFollowerEntity.gachaWeapon(c.id()))) return true;
         if (c.id().equals("moonblade")) return held.is(com.newuniverse.nusmp.item.NUItems.WAXING_MOONBLADE.get()) || held.is(com.newuniverse.nusmp.item.NUItems.WANING_MOONBLADE.get());
+        if (GachaFollowerEntity.gachaWeapon(c.id()) != null) return false;                       // it never got the plain sword or bow of its role: that is a gift
         return switch (c.role()) {
             case 0, 3 -> held.is(SWORD[FollowerStatRules.tier(c.rarity())]);
             case 2 -> held.is(Items.BOW);
