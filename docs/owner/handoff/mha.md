@@ -110,3 +110,6 @@ Not built: Last Embers' Old Teacher passive and coal-orange lines, theft/copy re
 ### One For All: its screen and small display (NEW, on #21, not released)
 Key O opens the screen (7 quirk plates, your player, keys, power bar with the safe mark, scroll to change, Pass On). A small movable display shows the part, power, Fa Jin blocks or gear and clock. From the approved mock-ups 10_screen / 10_small_display; left out: holder light-line animation, combo list, toggle tick boxes, live icon animation on the display.
 Worst case: client draws only; the server writes 3 small numbers into the holder's skill tag when they change (at most once a second while a gear runs).
+
+### One For All: still not built
+Blackwhip swing; the named Overdrive combos; the Deku Overlay skin, jaw mask and claws; Last Embers' Old Teacher passive and coal lines; refusal of theft and copy skills; toggle tick boxes and combo list on the screen; stop-dead movement and Transmission's world colours; sounds; the Strand of Hair as a Blender model.
