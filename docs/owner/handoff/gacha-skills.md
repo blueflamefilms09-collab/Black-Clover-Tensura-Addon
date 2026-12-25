@@ -66,4 +66,7 @@ MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTextu
 Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."
 
 SEEN IN THE GAME (2026-12-25, client run 51721028933): all 104 new icons, the moving ones at three moments, the old ones through the setting and back. Pictures: `docs/owner/art/follower_rework/in_mod/icons_*`. Release v7.35.2-b1967. Later the same day (client run 51724887264): 83 of them in Tensura's skill window and on the ability keys (`icons_places`, `icons_menu`, `icons_keys`).
-**21 of the 104 are drawn by no screen** (nor were the old ones): the wheel attacks `dawn_*` 7, `ember_*` 7, `winter_*` 7. Tensura draws `getSkillIcon()` of the skill, never of its mode. Showing them needs new code on the key slot; not asked for yet.
+**21 of the 104 are drawn by no screen** (nor were the old ones): the wheel attacks `dawn_*` 7, `ember_*` 7, `winter_*` 7. Tensura draws `getSkillIcon()` of the skill, never of its mode.
+**Attack icons on the ability keys (owner, 2026-12-25: "Show the attack icons"), WAITING for a yes on the pictures, so no release has it yet.** `AttackIconMixin` (client, optional) swaps the icon Tensura draws on a key for the chosen attack's; `SkillIconSwap.attackIcon`; client option
+`skillIcons.attackIcons` (default true; false = as before). Cost: two lookups per key a frame. Seen in the game (client run 51727063633): all 21 beside the right name (`in_mod/attack_icons.*`). Side effect: every attack of Oath of the First Light, Phoenix Covenant and
+Pack Alpha has an icon, so their own moving icon shows only in the skill menu, no longer on the key.
