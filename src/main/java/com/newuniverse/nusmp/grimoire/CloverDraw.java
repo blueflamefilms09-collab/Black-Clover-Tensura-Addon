@@ -119,14 +119,24 @@ public final class CloverDraw {
      * The stars that circle a book, twinkling like the shards round Shishou's blade ({@link ExSingularity#shard}). They come in {@link #TONES} tones of the magic's colour, one call each.
      * @param k how wide they circle (1 = the open book)
      */
-    public void stars(Sink out, int count, int tone, int seed, float time, float k, float alpha) {
+    public void stars(Sink out, int count, int tone, int seed, float time, float k, float alpha) { stars(out, count, tone, seed, time, k, alpha, 1, .35f, 1, 2); }
+
+    /** {@code big} = the size of a star, {@code low} = how much of it is left at its dimmest, {@code part} = the size of this card within the star, {@code planes} 1 or 2 cards. */
+    private void stars(Sink out, int count, int tone, int seed, float time, float k, float alpha, float big, float low, float part, int planes) {
         if (alpha <= .01f) return;
         for (int i = tone; i < count; i += TONES) {
             ExSingularity.shard(i, count, (time + (seed & 1023)) * .6f, 1, star);
-            float h = (.7f + 1.2f * star[3]) * (.6f + .4f * k), w = h * .8f;
+            float h = big * (.7f + 1.2f * star[3]) * (.6f + .4f * k);
             around((float) Math.atan2(star[2], star[0]), k, h + 3 * star[1]);
-            for (int plane = 0; plane < 2; plane++) card(out, Layer.STAR, p[0], p[1], 9, plane == 0 ? w : 0, plane == 0 ? 0 : w, h, alpha * (.35f + .65f * star[3]));
+            h *= part;
+            float w = h * .8f;
+            for (int plane = 0; plane < planes; plane++) card(out, Layer.STAR, p[0], p[1], 9, plane == 0 ? w : 0, plane == 0 ? 0 : w, h, alpha * (low + (1 - low) * star[3]));
         }
+    }
+
+    /** The same stars bright enough for daylight (the redrawn grimoires): bigger, never dim, one call per layer: 0 a soft glow (the cloud picture), 1 the star, 2 its white heart. */
+    public void brightStars(Sink out, int layer, int count, int tone, int seed, float time, float k, float alpha) {
+        stars(out, count, tone, seed, time, k, layer == 0 ? alpha * .5f : alpha, 1.5f, .6f, layer == 0 ? .8f : layer == 1 ? 1 : .6f, layer == 0 ? 1 : 2);
     }
 
     /**

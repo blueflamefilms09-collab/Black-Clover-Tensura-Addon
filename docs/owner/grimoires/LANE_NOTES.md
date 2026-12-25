@@ -64,15 +64,30 @@ Asked for by the owner on 2026-12-24.
 - **Not done yet (asked for):** a picture and readable cursive per spell on the pages (devil books unreadable), heart / star / spade shaped, thick and thin books, page unlocks in dungeons. The research prompt for these is
   `docs/owner/prompts/grimoire_master_prompt.md`.
 
-## Slice 4 (design previews only, NOT in the mod; waiting for the owner's feedback)
+## Slice 4: the redrawn covers, in the mod ("Put them in the mod", 2026-12-25)
 
-- Pictures: `previews/slice4_pages.jpg`, `slice4_covers.jpg`, `slice4_shapes.jpg`. No file under `src/` changed.
+- **NEW:** command `/anime_multiverse grimoire book <player> <magic>` (permission 2): an unbound three-leaf book of any magic, to look at its cover.
+- **NEW:** client setting `visual.greatCovers` in `nusmp/nusmp-grimoire-client.toml` (default true, takes effect at once). false = the covers, colours, metal, stars and sparkles of slice 3.
+  It only counts while the clover grimoires are on, so the older looks keep their older colours.
+- **REPLACED:** 72 of the 113 covers (71 magics and Gadjah's own book): one great picture round the emblem. The old sheets are in `textures/grimoire_clover/old/` (415 KB); `designs.txt` marks the redrawn ones with `great`.
+- **REPLACED:** the made-up book colours of 30 magics (green Snow, teal Mud, purple Tree) by leather, metal and glow after their spell colours (`BookPalette.FITTING`). Only books read them (`bookCover`, `bookTrim`, `bookGlow`):
+  born magics and profiles still use `BookPalette.glow` and did not change.
+- **REPLACED:** redrawn and newly coloured books get a paler metal on mid-tone leather. The other 41 covers are painted exactly as before (a test compares Fire).
+- **REPLACED:** the stars are 1.5 times as big, never dim, and have a soft glow and a white heart. As many as before (8 / 4 / 3), still round the book.
+- **REPLACED (by nothing):** the sparkles that drifted out of the pages of an open book, and the puff of them when it opened. A cast still sparks.
+- **KEPT:** page turning, opening and closing, sizes and shapes, the pages, Asta's smoke, Julius's drum, Time Magic effects and Time's cover.
+- **Cost:** stars of an open four-leaf book 40 quads (was 16), three-leaf 15 (was 6), at the hip 20 (was 8), two more draw calls; the whole book stays under 700 quads (tested). Fewer particles. No packets, no server work, no entities.
+- **Not in it, waiting for the owner:** thin / thick / huge / pocket sizes and the two pages per spell. Running `tools/blender/grimoire_clover.py` would write the sizes into the mod: only after a yes.
+- **Not checked:** shader packs, frame rate with many players.
+
+## Slice 4 design history
+
+- Pictures: `previews/slice4_pages.jpg`, `slice4_covers.jpg`, `slice4_shapes.jpg`.
 - Owner's decision: **normal book shapes only**. The heart, star, spade, clover, diamond and moon books were tried and dropped; do not bring them back.
 - Proposed NEW: four sizes of the normal book (thin, thick, huge, pocket), two sharp pages per spell (drawing left, readable cursive right, devil writing for the devil books), great covers for 11 magics: one picture fills the board and the emblem is part of it (`l_great_*` in `tools/blender/grimoire_designs.py`).
-- Running `tools/blender/grimoire_designs.py` or `grimoire_clover.py` now writes the proposed covers and sizes into the mod's resources: only do so after the owner's yes.
 - Pages are painted by `tools/grimoire_revamp/page_design.py` (needs the research pack); the painter for the game is still to be written. Magics without drawings show their sign instead.
 - The pack's Briar icon files show eyes, not roses; its Briar page drawings are right and are used instead.
-- Second round ("Improve the covers first"): the stamped signs of the pack were too small and are gone; the 11 covers were redrawn as great covers. For the pale books the preview uses a lighter metal: in `CloverPainter.metal` the limit `c < .55f` becomes `.74f` and the metal goes towards `0xFFFBEE` with `min(.85, .45 + ...)`. That line is NOT in the mod yet; it changes other pale books too, so put it behind the old-look setting and look at those first.
+- Second round ("Improve the covers first"): the stamped signs of the pack were too small and are gone; the 11 covers were redrawn as great covers. For the pale books the preview uses a lighter metal: in `CloverPainter.metal` the limit `c < .55f` becomes `.74f` and the metal goes towards `0xFFFBEE` with `min(.85, .45 + ...)`. In the mod it only applies to redrawn or newly coloured books.
 - The owner sent the research pack a second time. Against the first one only wording changed: it now says the owner approved the look of the Star + Briar mix ("Star Thorn"), as the model for how a mix shows both parents. That is the pack's word; confirm it with the owner before building the mixes. Covers, pages, emblems, spells and code are identical.
-- Third round ("Redraw the others too"): 60 more magics and Gadjah's own book redrawn as great covers (`l_great_*`), 72 books with the first 11. The other covers keep their drawing. Previews: `previews/slice4_covers_more_1..5.jpg`. Not in the mod yet.
-- Found: 30 magics have no entry in `BookPalette`, so their books get a made-up colour in the game (green Snow, teal Mud, purple Tree). `proposed_cover_colours.patch` gives them leather, metal and glow after the spell colours in `WikiBooks`, and holds the lighter metal for pale books. Not applied: it waits for the owner's yes. `BookPalette.glow` is also read by `BornMagic` and `MagicProfile`, so those colours change with it; put the old look behind the setting and check `GrimoireDesignGeneratorTest`.
+- Third round ("Redraw the others too"): 60 more magics and Gadjah's own book redrawn as great covers (`l_great_*`), 72 books with the first 11. The other covers keep their drawing. Previews: `previews/slice4_covers_more_1..5.jpg`.
+- Found: 30 magics have no entry in `BookPalette`, so their books get a made-up colour in the game (green Snow, teal Mud, purple Tree). The fix gives them leather, metal and glow after the spell colours in `WikiBooks`, and holds the lighter metal for pale books. In the mod since 2026-12-25 (`BookPalette.FITTING`).

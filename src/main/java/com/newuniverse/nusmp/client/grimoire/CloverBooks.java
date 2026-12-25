@@ -165,7 +165,7 @@ final class CloverBooks {
         try {
             CloverDesign d = CloverDesign.of(look), second = CloverDesign.second(look);
             if (d == null || CloverMesh.get().body(key.make.body(d)) == null) return null;
-            byte[] a = sheet(d.name()), b = second == null ? null : sheet(second.name());
+            byte[] a = sheet(d.sheet()), b = second == null ? null : sheet(second.sheet());
             if (a == null) return null;
             int[] px = CloverPainter.paint(a, b, look, d, b == null ? null : second, key.make);
             NativeImage img = new NativeImage(CloverPainter.W, CloverPainter.H, false);
@@ -293,7 +293,7 @@ final class CloverBooks {
             DRAW.circle(pen, CloverDraw.Layer.LIGHT, b.body, open, r * (gather + .12f * (float) Math.sin(Math.PI * gather)) + 1.6f * flare, .62f, now * 1.2f + 40 * flare, dim * gather * (.72f + .28f * flare));
             DRAW.flash(pen, 4 + 5 * (1 - flare), -now * 2, dim * .85f * flare);
         }
-        aura(b, pose, buffers, open, now, id, 1, gather * (self ? .7f : 1));
+        aura(b, pose, buffers, open, now, id, 1, gather * (self ? BookPalette.fitted && b.rank != 5 ? .9f : .7f : 1));
     }
 
     /**
@@ -307,8 +307,16 @@ final class CloverBooks {
             DRAW.smoke(PEN.to(dark, pose, 0x08040C, full), b.body, open, CloverDraw.PUFFS / half, id, now, k, alpha, false);
             DRAW.smoke(PEN.to(dark, pose, b.glow, full), b.body, open, CloverDraw.PUFFS / half, id, now, k, alpha, true);
         } else if (b.rank == 4 || half == 1) {
-            VertexConsumer light = buffers.getBuffer(SafeAdditive.emissive(ExSingularityFx.STAR));
             int count = b.rank == 4 ? CloverDraw.STARS / half : CloverDraw.FAINT_STARS;
+            if (BookPalette.fitted) {
+                for (int layer = 0; layer < 3; layer++) {
+                    VertexConsumer to = buffers.getBuffer(SafeAdditive.emissive(layer == 0 ? AURA : ExSingularityFx.STAR));
+                    for (int tone = 0; tone < CloverDraw.TONES; tone++)
+                        DRAW.brightStars(PEN.to(to, pose, layer == 2 ? 0xFFFFFF : b.stars[tone], full), layer, count, tone, id, now, k, alpha * (b.rank == 4 ? 1 : .7f));
+                }
+                return;
+            }
+            VertexConsumer light = buffers.getBuffer(SafeAdditive.emissive(ExSingularityFx.STAR));
             for (int tone = 0; tone < CloverDraw.TONES; tone++) DRAW.stars(PEN.to(light, pose, b.stars[tone], full), count, tone, id, now, k, alpha * (b.rank == 4 ? 1 : .45f));
         }
     }

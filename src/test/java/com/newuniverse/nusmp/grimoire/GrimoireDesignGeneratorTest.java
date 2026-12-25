@@ -57,7 +57,9 @@ class GrimoireDesignGeneratorTest {
 
     @Test
     void bookLookUsesTheGeneratedDesign() {
-        BookLook air = BookLook.resolve("THREE_LEAF", "AIR", null, 0), hair = BookLook.resolve("THREE_LEAF", "HAIR", null, 0);
+        BookPalette.fitted = false;                                          // the made-up colours are what visual.greatCovers off goes back to
+        BookLook air, hair;
+        try { air = BookLook.resolve("THREE_LEAF", "AIR", null, 0); hair = BookLook.resolve("THREE_LEAF", "HAIR", null, 0); } finally { BookPalette.fitted = true; }
         assertEquals(GrimoireDesignGenerator.forMagic("AIR").cover(), air.coverColor());
         assertEquals(GrimoireDesignGenerator.forMagic("AIR").glow(), air.glowColor());
         assertNotEquals(air.coverColor(), hair.coverColor());

@@ -1,107 +1,107 @@
-# written by tools/blender/grimoire_designs.py: book  body  leather
+# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]
 flame bound calf
-explosion bound scorched
-magma bark scorched
+explosion bound scorched great
+magma bark scorched great
 water silk silk
 ice crystal frost
-mercury silk metal
-mist silk cloud
-wind tall moss
+mercury silk metal great
+mist silk cloud great
+wind tall moss great
 star tall night
-storm cord cloud
-earth bark stone
-plant bark moss
-sand bound stone
+storm cord cloud great
+earth bark stone great
+plant bark moss great
+sand bound stone great
 light tall silk
 lightning bound silk
-sword plate metal
+sword plate metal great
 dark cord night
-shadow cord night
-poison silk blotch
-spatial tall calf
-mirror crystal metal
+shadow cord night great
+poison silk blotch great
+spatial tall calf great
+mirror crystal metal great
 gravity cord night
 time bound calf
-sealing plate calf
-reinforcement plate calf
-beast bark hide
+sealing plate calf great
+reinforcement plate calf great
+beast bark hide great
 bone bone shell
-blood silk blotch
-creation crystal silk
-copy tall calf
+blood silk blotch great
+creation crystal silk great
+copy tall calf great
 illusion cord night
-dream silk cloud
+dream silk cloud great
 anti_magic torn ruin
-steel plate metal
-thread cord silk
+steel plate metal great
+thread cord silk great
 transmutation crystal calf
-ash torn scorched
-cotton silk cloud
-recombination plate stone
-painting tall silk
+ash torn scorched great
+cotton silk cloud great
+recombination plate stone great
+painting tall silk great
 world_tree bark moss
-dice bound night
+dice bound night great
 slash tall hide
 compass bound calf
-kotodama cord ruin
-game plate night
+kotodama cord ruin great
+game plate night great
 demon_beast bone ruin
 body bound hide
 eye silk blotch
-eyeball bone blotch
-curse torn night
-curse_warding cord silk
+eyeball bone blotch great
+curse torn night great
+curse_warding cord silk great
 demon_fire bone scorched
 demon_ice bone shell
-demon_light bone night
-demon_water bone blotch
-barrier plate silk
+demon_light bone night great
+demon_water bone blotch great
+barrier plate silk great
 key plate calf
-chain plate metal
+chain plate metal great
 butoh cord silk
-briar tall moss
+briar tall moss great
 cherry_blossom silk silk
-fungus bark blotch
-food bound calf
+fungus bark blotch great
+food bound calf great
 crystal crystal frost
 corundum crystal calf
-bronze plate hide
+bronze plate hide great
 copper plate calf
-iron plate stone
-black_oil silk night
-gel silk blotch
-glass crystal metal
-bubble silk silk
-ice_wedge crystal frost
-legion plate hide
-air tall cloud
-hair cord hide
-memory tall night
-mineral crystal stone
+iron plate stone great
+black_oil silk night great
+gel silk blotch great
+glass crystal metal great
+bubble silk silk great
+ice_wedge crystal frost great
+legion plate hide great
+air tall cloud great
+hair cord hide great
+memory tall night great
+mineral crystal stone great
 modification plate metal
-mucus silk blotch
-mud bark blotch
+mucus silk blotch great
+mud bark blotch great
 nail bone hide
-permeation tall stone
-poison_plant bark blotch
-red_ochre bark scorched
-rock bound stone
+permeation tall stone great
+poison_plant bark blotch great
+red_ochre bark scorched great
+rock bound stone great
 sandstone bound stone
-scale bone shell
-shakudo plate night
-skin torn hide
-smoke cord cloud
-snow silk frost
-song tall silk
-soul_corpse bone ruin
+scale bone shell great
+shakudo plate night great
+skin torn hide great
+smoke cord cloud great
+snow silk frost great
+song tall silk great
+soul_corpse bone ruin great
 soul silk night
-sound tall calf
-spike bone shell
+sound tall calf great
+spike bone shell great
 switching plate silk
-tongue bone hide
-tree bark hide
-stone bound stone
-vine tall moss
+tongue bone hide great
+tree bark hide great
+stone bound stone great
+vine tall moss great
 vortex silk calf
 wing tall silk
 canon_mereoleona silk calf
@@ -110,5 +110,5 @@ canon_magna bound scorched
 canon_langris silk metal
 canon_karna tall night
 canon_floga silk silk
-canon_gadjah cord calf
+canon_gadjah cord calf great
 canon_lolopechka silk silk

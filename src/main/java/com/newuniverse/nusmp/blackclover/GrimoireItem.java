@@ -100,7 +100,7 @@ public class GrimoireItem extends Item {
         stack.set(DataComponents.CUSTOM_DATA, CustomData.of(tag));
     }
 
-    private static final ThreadLocal<Object[]> LAST_LOOK = ThreadLocal.withInitial(() -> new Object[4]);
+    private static final ThreadLocal<Object[]> LAST_LOOK = ThreadLocal.withInitial(() -> new Object[5]);
 
     /**
      * Client render copies only: which opening step of the summoned book to draw (0 closed, 1..3 opening into the V). Set by the
@@ -147,12 +147,14 @@ public class GrimoireItem extends Item {
         CustomData d = stack.get(DataComponents.CUSTOM_DATA);
         if (d == null) return BookLook.DEFAULT;
         Object[] memo = LAST_LOOK.get();
-        if (memo[0] == d) return (BookLook) memo[1];
+        Boolean fitted = com.newuniverse.nusmp.grimoire.BookPalette.fitted;
+        if (memo[0] == d && fitted.equals(memo[4])) return (BookLook) memo[1];
         CompoundTag t = d.copyTag();
         int seed = t.contains("LookSeed") ? t.getInt("LookSeed")
                 : t.hasUUID("Owner") ? (int) (t.getUUID("Owner").getMostSignificantBits() ^ t.getUUID("Owner").getLeastSignificantBits()) | 1 : 0;
         BookLook look = BookLook.resolve(cover(stack).name(), t.getString("Magic"), t.getString("Canon"), seed, t.getString("Fusion"));
         memo[0] = d;
+        memo[4] = fitted;
         memo[1] = look;
         memo[2] = t.getInt(OPEN_VIEW);
         GrimoireCover cover = cover(stack);

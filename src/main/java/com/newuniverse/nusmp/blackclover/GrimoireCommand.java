@@ -16,6 +16,7 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
  * /anime_multiverse grimoire roll <player>          (rolls again, normal odds)
  * /anime_multiverse grimoire give <player> <3|4|5>  (guaranteed grimoire)
  * /anime_multiverse grimoire condition <player> <pristine|handled|worn|ruined|own>  (looks only)
+ * /anime_multiverse grimoire book <player> <magic>  (an unbound book of any magic, to look at its cover)
  * /anime_multiverse grimoire reset <player>         (removes it; they roll again automatically)
  */
 public final class GrimoireCommand {
@@ -84,6 +85,16 @@ public final class GrimoireCommand {
                                             Devil devil = Devil.byName(g.get().getOrCreateTag().getString("Devil"));
                                             if (cover.isForbidden() && devil == null) devil = GrimoireAcceptance.randomDevil(p.getRandom());
                                             GrimoireAcceptance.grantExact(p, cover, GrimoirePages.magicOf(g.get()), cover.isForbidden() ? devil : null);
+                                            return 1;
+                                        }))))
+                        .then(Commands.literal("book").then(Commands.argument("player", EntityArgument.player())
+                                .then(Commands.argument("magic", com.mojang.brigadier.arguments.StringArgumentType.word())
+                                        .suggests((c, b) -> net.minecraft.commands.SharedSuggestionProvider.suggest(java.util.Arrays.stream(MagicType.values()).map(m -> m.name().toLowerCase(java.util.Locale.ROOT)), b))
+                                        .executes(ctx -> {
+                                            MagicType magic = MagicType.lookup(com.mojang.brigadier.arguments.StringArgumentType.getString(ctx, "magic"));
+                                            if (magic == null) { ctx.getSource().sendFailure(Component.literal("Unknown magic.")); return 0; }
+                                            EntityArgument.getPlayer(ctx, "player").getInventory().placeItemBackInInventory(GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, magic, null));
+                                            ctx.getSource().sendSuccess(() -> Component.literal("Gave a grimoire of " + magic.name().toLowerCase(java.util.Locale.ROOT)), true);
                                             return 1;
                                         }))))
                         .then(Commands.literal("condition").then(Commands.argument("player", EntityArgument.player())

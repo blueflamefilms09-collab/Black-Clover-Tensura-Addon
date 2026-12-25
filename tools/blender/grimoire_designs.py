@@ -1703,10 +1703,10 @@ def main():
         o.save(sys.argv[2]); return
     td = os.path.join(root, "textures", "grimoire_clover"); os.makedirs(td, exist_ok=True); os.makedirs(os.path.join(root, "grimoire_clover"), exist_ok=True)
     with open(os.path.join(root, "grimoire_clover", "designs.txt"), "w") as fh:
-        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather\n")
+        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]\n")
         for n, s, d in all_books():
             Image.fromarray((sheet(n, s, d) * 85).astype(np.uint8)).save(os.path.join(td, n + ".png"), optimize=True)
-            fh.write("%s %s %s\n" % (n, d[0], d[1]))
+            fh.write("%s %s %s%s\n" % (n, d[0], d[1], " great" if str(d[3]).startswith("great_") else ""))
     Image.fromarray(aura(), "RGBA").save(os.path.join(root, "textures", "entity", "grimoire_aura.png"), optimize=True)
 
 

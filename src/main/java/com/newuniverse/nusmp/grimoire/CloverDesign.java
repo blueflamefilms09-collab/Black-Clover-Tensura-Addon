@@ -13,9 +13,15 @@ import java.util.Map;
  * The clover grimoires (docs/owner/grimoires/LANE_NOTES.md, {@code visual.cloverGrimoires}): which design a book wears. Every magic has a sheet of its own (textures/grimoire_clover/&lt;name&gt;.png: cover, back, two pages,
  * spine, spell circle, painted by tools/blender/grimoire_designs.py), a kind of book (body) and a leather; a few named owners who share their magic with somebody have a sheet for themselves. Pure: no game classes.
  */
-public record CloverDesign(String name, String body, String leather) {
+public record CloverDesign(String name, String body, String leather, boolean great) {
     static final String RESOURCE = "/assets/anime_multiverse/grimoire_clover/designs.txt";
     private static volatile Map<String, CloverDesign> all;
+
+    /** True while this book wears its redrawn cover: one great picture round the emblem. */
+    boolean redrawn() { return great && BookPalette.fitted; }
+
+    /** The sheet this book is painted from (textures/grimoire_clover/&lt;sheet&gt;.png); a redrawn cover keeps the one of before in old/. */
+    public String sheet() { return great && !BookPalette.fitted ? "old/" + name : name; }
 
     /** The magics that are written in sigils (owner): only their open books stand in a spell circle. */
     private static final java.util.Set<String> SIGILS = java.util.Set.of("sealing", "time", "curse_warding");
@@ -35,7 +41,7 @@ public record CloverDesign(String name, String body, String leather) {
                 BufferedReader r = new BufferedReader(new InputStreamReader(in, StandardCharsets.UTF_8));
                 for (String line; (line = r.readLine()) != null; ) {
                     String[] t = line.strip().split("\\s+");
-                    if (t.length == 3 && !t[0].startsWith("#")) m.put(t[0], new CloverDesign(t[0], t[1], t[2]));
+                    if (t.length >= 3 && !t[0].startsWith("#")) m.put(t[0], new CloverDesign(t[0], t[1], t[2], t.length > 3 && t[3].equals("great")));
                 }
             }
         } catch (IOException broken) {

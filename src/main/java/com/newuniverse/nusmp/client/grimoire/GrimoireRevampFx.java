@@ -122,7 +122,7 @@ final class GrimoireRevampFx {
                 disc(buffers.getBuffer(type), last, RING_Z, rad, spin, ir, ig, ib, (int) (ring * 255), full);
                 disc(buffers.getBuffer(type), last, RING_Z - 0.05f, rad * 0.62f, -spin * 1.4f, ir, ig, ib, (int) (ring * 0.8f * 255), full);
             }
-            particles(mc, last.pose(), cam, st, step, now, clover == null ? 1f : GrimoireRevampConfig.openSize());
+            particles(mc, last.pose(), cam, st, step, now, clover == null ? 1f : GrimoireRevampConfig.openSize(), clover != null && com.newuniverse.nusmp.grimoire.BookPalette.fitted);
             pose.popPose();
             if (now - lastPurge > 100f) {
                 lastPurge = now;
@@ -133,9 +133,10 @@ final class GrimoireRevampFx {
         }
     }
 
-    private static void particles(Minecraft mc, Matrix4f m, Vec3 cam, State st, int step, float now, float k) {
+    /** {@code still} = a redrawn clover grimoire: nothing drifts out of its pages, its stars go round the book; only a cast still sparks. */
+    private static void particles(Minecraft mc, Matrix4f m, Vec3 cam, State st, int step, float now, float k, boolean still) {
         if (mc.level == null) return;
-        if (!st.arrivedBurst && step >= GrimoireBookPlan.OPEN_STEPS) {
+        if (!still && !st.arrivedBurst && step >= GrimoireBookPlan.OPEN_STEPS) {
             st.arrivedBurst = true;
             burst(mc, m, cam, st, GrimoireRevampMath.SUMMON_BURST, 0.5f, k);
         }
@@ -143,7 +144,7 @@ final class GrimoireRevampFx {
             burst(mc, m, cam, st, st.pending, 0.65f, k);
             st.pending = 0;
         }
-        if (GrimoireRevampMath.flutterDue(now, st.lastFlutter, step)) {                     // one page-flutter mote, rising from a random spot of the pages
+        if (!still && GrimoireRevampMath.flutterDue(now, st.lastFlutter, step)) {                     // one page-flutter mote, rising from a random spot of the pages
             st.lastFlutter = now;
             float x = 8f + (RNG.nextFloat() - 0.5f) * 9f, y = 3f + RNG.nextFloat() * 10f;
             Vector4f v = m.transform(new Vector4f(x, y, 8.2f, 1f));

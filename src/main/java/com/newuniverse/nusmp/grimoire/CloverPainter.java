@@ -44,7 +44,7 @@ public final class CloverPainter {
         int[] out = new int[W * H];
         int seed = design.name().hashCode() + Math.max(0, make.roll()) * 977;
         String[] parents = b == null ? null : FusionDesign.parents(look.fusion());
-        int coverA = parents == null ? look.coverColor() : shift(BookPalette.cover(parents[0]), look, parents), coverB = parents == null ? coverA : shift(BookPalette.cover(parents[1]), look, parents);
+        int coverA = parents == null ? look.coverColor() : shift(BookPalette.bookCover(parents[0]), look, parents), coverB = parents == null ? coverA : shift(BookPalette.bookCover(parents[1]), look, parents);
         boolean ruin = make.leather(design).equals("ruin"), devil = devil(look);
         BookMake.Harm harmA = BookMake.harm(design, devil), harmB = second == null || b == null ? harmA : BookMake.harm(second, devil);
         cover(out, a, b, FRONT, look, design, second, coverA, coverB, seed, make);
@@ -58,7 +58,7 @@ public final class CloverPainter {
             int c = make.gilt() && noise(seed + 11, x / 4f, y / 3f) > (make.wear() < 2 ? -1 : .30f + .12f * make.wear()) ? 0xE9BE58 : make.wear() >= 2 ? BookPalette.mix(paper, harmA == BookMake.Harm.SINGED ? 0x2A1A10 : 0x9A7848, make.wear() == 3 ? .55f : .28f) : paper;
             put(out, EDGE, x, y, mul(c, .60f + .13f * (y % 4 < 2 ? 1 : 0) + .16f * noise(seed + 5, x * .35f, y) + (y % 8 == 0 ? -.14f : 0)));
         }
-        int metal = finish(metal(look, coverA), coverA, make), emblem = lum(look.emblemColor()) < .16f ? BookPalette.mix(look.emblemColor(), 0x7A6C66, .24f) : look.emblemColor();      // pure black would swallow the shape of its leaves
+        int metal = finish(metal(look, coverA, design), coverA, make), emblem = lum(look.emblemColor()) < .16f ? BookPalette.mix(look.emblemColor(), 0x7A6C66, .24f) : look.emblemColor();      // pure black would swallow the shape of its leaves
         for (int y = 0; y < METAL[3]; y++) for (int x = 0; x < METAL[2]; x++) {
             put(out, METAL, x, y, mul(make.wear() >= 2 && noise(seed + 12, x / 4f, y / 4f) > .78f - .12f * make.wear() ? BookPalette.mix(metal, 0x5A3218, .6f) : metal, .86f + .22f * noise(seed + 6, x / 5f, y / 5f) + .06f * (hash(seed, x, y) - .5f)));
             put(out, EMBLEM, x, y, mul(emblem, 1.12f - .26f * y / EMBLEM[3] + .10f * (noise(seed + 7, x / 4f, y / 4f) - .5f)));
@@ -125,15 +125,16 @@ public final class CloverPainter {
 
     /** A parent's leather, made as dark or as pale as the whole book's is (forbidden, black and god-tier covers, the owner's shade). */
     private static int shift(int parent, BookLook look, String[] parents) {
-        float plain = lum(BookPalette.mix(BookPalette.cover(parents[0]), BookPalette.cover(parents[1]), .5f));
+        float plain = lum(BookPalette.mix(BookPalette.bookCover(parents[0]), BookPalette.bookCover(parents[1]), .5f));
         float k = Math.max(.25f, Math.min(1.6f, lum(look.coverColor()) / Math.max(.02f, plain)));
         return look.emblem().equals("GOD_TIER") ? BookPalette.mix(parent, look.coverColor(), .6f) : mul(parent, k) & 0xFFFFFF;
     }
 
-    /** The metal, moved away from the leather when the two would read as one. */
-    private static int metal(BookLook look, int cover) {
+    /** The metal, moved away from the leather when the two would read as one; a redrawn cover or a fitting colour gets a paler one, so its picture stands out on mid-tone leather too. */
+    private static int metal(BookLook look, int cover, CloverDesign design) {
         float m = lum(look.trimColor()), c = lum(cover);
         if (Math.abs(m - c) >= .20f) return look.trimColor();
+        if (c < .74f && (design.redrawn() || BookPalette.fits(design.name().toUpperCase(java.util.Locale.ROOT)))) return BookPalette.mix(look.trimColor(), 0xFFFBEE, Math.min(.85f, .45f + (c + .20f - m) * 1.2f));
         return c < .55f ? BookPalette.mix(look.trimColor(), 0xFFFFFF, Math.min(.75f, .28f + (c + .20f - m) * 1.2f)) : BookPalette.mix(mul(look.trimColor(), Math.max(.25f, (c - .34f) / Math.max(.05f, m))) & 0xFFFFFF, 0x9A6E22, .72f);     // pale on pale: old gold
     }
 
@@ -162,7 +163,7 @@ public final class CloverPainter {
         int w = r[2], h = r[3];
         String ka = make.leather(da), kb = db == null ? ka : make.leather(db);
         Leather la = leather(ka), lb = leather(kb);
-        int ma = finish(metal(look, ca), ca, make), mb = db == null ? ma : finish(metal(look, cb), cb, make);
+        int ma = finish(metal(look, ca, da), ca, make), mb = db == null ? ma : finish(metal(look, cb, db), cb, make);
         BookMake.Harm harmA = BookMake.harm(da, devil(look)), harmB = db == null ? harmA : BookMake.harm(db, devil(look));
         boolean ruin = ka.equals("ruin"), whole = make.whole(da), darkEmblem = lum(look.emblemColor()) < .16f, spine = r == SPINE;
         for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {

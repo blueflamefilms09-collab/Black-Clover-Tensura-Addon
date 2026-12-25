@@ -22,7 +22,7 @@ public final class DumpClover {
 
     static void aura(CloverDraw draw, CloverDraw.Sink sink, CloverMesh.Body b, float open, int rank, float t, float k, float alpha) {
         int half = k < 1 ? 2 : 1;
-        if (rank == 4 || rank == 3 && half == 1) for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.stars(sink, rank == 4 ? CloverDraw.STARS / half : CloverDraw.FAINT_STARS, tone, 7, t, k, rank == 4 ? alpha : alpha * .45f);
+        if (rank == 4 || rank == 3 && half == 1) for (int l = 0; l < 3; l++) for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.brightStars(sink, l, rank == 4 ? CloverDraw.STARS / half : CloverDraw.FAINT_STARS, tone, 7, t, k, rank == 4 ? alpha : alpha * .7f);
         if (rank == 5) { draw.smoke(sink, b, open, CloverDraw.PUFFS / half, 7, t, k, alpha, false); draw.smoke(sink, b, open, CloverDraw.PUFFS / half, 7, t, k, alpha, true); }
     }
 
@@ -32,7 +32,7 @@ public final class DumpClover {
             BookLook look = BookLook.resolve(s[1], s[2], s[3].equals("-") ? null : s[3], 0, s[4].equals("-") ? "" : s[4]);
             BookMake make = s.length < 10 ? BookMake.NONE : new BookMake(Integer.parseInt(s[6]), Integer.parseInt(s[7]), Integer.parseInt(s[8]), Integer.parseInt(s[9]));
             CloverDesign d = CloverDesign.of(look), e = CloverDesign.second(look);
-            int[] px = CloverPainter.paint(sheet(d.name()), e == null ? null : sheet(e.name()), look, d, e, make);
+            int[] px = CloverPainter.paint(sheet(d.sheet()), e == null ? null : sheet(e.sheet()), look, d, e, make);
             BufferedImage im = new BufferedImage(CloverPainter.W, CloverPainter.H, BufferedImage.TYPE_INT_ARGB);
             im.setRGB(0, 0, CloverPainter.W, CloverPainter.H, px, 0, CloverPainter.W);
             ImageIO.write(im, "png", new File(args[0], s[0] + ".png"));

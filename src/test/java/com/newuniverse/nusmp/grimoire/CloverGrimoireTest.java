@@ -86,7 +86,7 @@ class CloverGrimoireTest {
             draw.circle(sink, CloverDraw.Layer.LIGHT, mesh.body(body), 1, 13, .44f, 30, 1);
             draw.smoke(sink, mesh.body(body), 1, CloverDraw.PUFFS, 5, 100, 1, 1, false);
             draw.smoke(sink, mesh.body(body), 1, CloverDraw.PUFFS, 5, 100, 1, 1, true);
-            for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.stars(sink, CloverDraw.STARS, tone, 5, 100, 1, 1);
+            for (int l = 0; l < 3; l++) for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.brightStars(sink, l, CloverDraw.STARS, tone, 5, 100, 1, 1);
             draw.flash(sink, 5, 0, 1);
             assertTrue(count[0] / 4 + emblem - mesh.part("emblem.BLACK_MAGIC").length / CloverMesh.STRIDE <= CloverDraw.MAX_QUADS, body + ": " + count[0] / 4 + " quads");
         }
@@ -107,7 +107,10 @@ class CloverGrimoireTest {
             for (int t = 0; t < 2000; t += 13) {
                 draw.smoke(sink, CloverMesh.get().body("bound"), 1, CloverDraw.PUFFS, 5, t, k, 1, false);
                 draw.smoke(sink, CloverMesh.get().body("bound"), 1, CloverDraw.PUFFS, 5, t, k, 1, true);
-                for (int tone = 0; tone < CloverDraw.TONES; tone++) draw.stars(sink, CloverDraw.STARS, tone, 5, t, k, 1);
+                for (int tone = 0; tone < CloverDraw.TONES; tone++) {
+                    draw.stars(sink, CloverDraw.STARS, tone, 5, t, k, 1);
+                    for (int l = 0; l < 3; l++) draw.brightStars(sink, l, CloverDraw.STARS, tone, 5, t, k, 1);
+                }
             }
             assertTrue(n[0] > 1000);
         }
@@ -208,6 +211,28 @@ class CloverGrimoireTest {
         }
         for (String c : names("blackclover/GrimoireCover.java")) assertTrue(BookMake.rank(c) >= 3 && BookMake.rank(c) <= 5);
         assertTrue(CloverDesign.sigil(BookLook.resolve("THREE_LEAF", "SEALING", null, 0)) && !CloverDesign.sigil(look));
+    }
+
+    @Test
+    void theRedrawnCoversKeepTheOnesOfBefore() throws Exception {
+        List<CloverDesign> great = CloverDesign.all().values().stream().filter(CloverDesign::great).toList();
+        assertEquals(72, great.size());
+        try (var old = Files.list(SHEETS.resolve("old"))) { assertEquals(72, old.count()); }
+        for (CloverDesign d : great) assertFalse(Arrays.equals(sheet(d.name()), sheet("old/" + d.name())), d.name());
+        CloverDesign snow = CloverDesign.ofMagic("SNOW");
+        BookLook now = BookLook.resolve("THREE_LEAF", "SNOW", null, 0);
+        assertEquals("snow", snow.sheet());
+        assertEquals(0x94B4CC, now.coverColor(), "snow is pale blue");
+        int[] fire = CloverPainter.paint(sheet("flame"), null, BookLook.resolve("THREE_LEAF", "FLAME", null, 0), CloverDesign.ofMagic("FLAME"), null);
+        BookPalette.fitted = false;
+        try {
+            assertEquals("old/snow", snow.sheet());
+            assertEquals(GrimoireDesignGenerator.forMagic("SNOW").cover(), BookLook.resolve("THREE_LEAF", "SNOW", null, 0).coverColor(), "the colour of before");
+            assertArrayEquals(fire, CloverPainter.paint(sheet("flame"), null, BookLook.resolve("THREE_LEAF", "FLAME", null, 0), CloverDesign.ofMagic("FLAME"), null), "a cover that was not redrawn does not change");
+        } finally { BookPalette.fitted = true; }
+        for (String m : names("blackclover/MagicType.java")) assertTrue(BookPalette.handMade(m) || BookPalette.fits(m), m + " still wears a made-up colour");
+        String fl = Files.readString(SRC.resolve("client/grimoire/GrimoireFloatClient.java")), conf = Files.readString(SRC.resolve("grimoire/GrimoireRevampConfig.java"));
+        assertTrue(conf.contains("define(\"greatCovers\", true)") && fl.contains("BookPalette.fitted = great;"), "visual.greatCovers switches them");
     }
 
     @Test

@@ -16,8 +16,14 @@ import net.minecraft.world.item.ItemStack;
 final class GrimoireShots {
     private GrimoireShots() {}
 
-    private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "noelle", "yami", "zenon"};
+    private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "noelle", "yami", "zenon", "SNOW", "MIRROR"};
     private static int step = -1;
+
+    /** Fills the inventory with 36 of the redrawn books, from number {@code from} on. */
+    private static void great(Player p, int from) {
+        var books = java.util.Arrays.stream(MagicType.values()).filter(m -> { var d = com.newuniverse.nusmp.grimoire.CloverDesign.ofMagic(m.name()); return d != null && d.great(); }).toList();
+        for (int i = 0; i < 36; i++) p.getInventory().items.set(i, from + i < books.size() ? GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, books.get(from + i), null) : ItemStack.EMPTY);
+    }
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
     static int next(Minecraft mc, Player p) {
@@ -29,7 +35,8 @@ final class GrimoireShots {
             return 80;
         }
         if (book < BOOKS.length) {
-            ItemStack b = GrimoireItem.createCanon(CanonBook.byId(BOOKS[book]));
+            CanonBook canon = CanonBook.byId(BOOKS[book]);
+            ItemStack b = canon != null ? GrimoireItem.createCanon(canon) : GrimoireItem.createUnbound(book % 2 == 0 ? GrimoireCover.THREE_LEAF : GrimoireCover.FOUR_LEAF, MagicType.byName(BOOKS[book]), null);
             String n = "system_grim_" + book + "_" + BOOKS[book] + "_";
             switch (s % 10) {
                 case 0 -> { GrimoireFloatClient.receive(id, ItemStack.EMPTY); GrimoireFloatClient.receiveHip(id, b); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.fov().set(45); return 50; }
@@ -59,8 +66,11 @@ final class GrimoireShots {
                 mc.setScreen(new InventoryScreen(p));
                 return 60;
             }
-            case 1 -> { ClientShot.shot(mc, "system_grim_9_inventory"); mc.setScreen(null); return 10; }
-            case 2 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
+            case 1 -> { ClientShot.shot(mc, "system_grim_9_inventory"); great(p, 0); return 60; }                      // the redrawn covers, then the same books with visual.greatCovers off
+            case 2 -> { ClientShot.shot(mc, "system_grim_9_great_a"); great(p, 36); return 60; }
+            case 3 -> { ClientShot.shot(mc, "system_grim_9_great_b"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(false); return 60; }
+            case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); mc.setScreen(null); return 60; }
+            case 5 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
             default -> { ClientShot.shot(mc, "system_grim_9_hand_own"); return 0; }
         }
     }

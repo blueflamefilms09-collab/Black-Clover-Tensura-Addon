@@ -196,6 +196,12 @@ public final class GrimoireFloatClient {
 
     private static void tick() {
         Minecraft mc = Minecraft.getInstance();
+        boolean great = GrimoireRevampConfig.greatCovers();
+        if (great != com.newuniverse.nusmp.grimoire.BookPalette.fitted) {            // visual.greatCovers was switched: every picture is painted anew
+            com.newuniverse.nusmp.grimoire.BookPalette.fitted = great;
+            CloverBooks.clear();
+            GrimoireRevampFx.clear();
+        }
         if (mc.level == null) { FLOATING.clear(); HIP.clear(); FLIPS.clear(); SNEAK.clear(); LOD.clear(); GrimoireRevampFx.clear(); return; }
         long now = mc.level.getGameTime();
         Iterator<Map.Entry<Integer, Entry>> it = FLOATING.entrySet().iterator();
