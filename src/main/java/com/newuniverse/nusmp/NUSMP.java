@@ -163,6 +163,8 @@ public class NUSMP {
         com.newuniverse.nusmp.skill.avatarpath.AvatarPathBoot.init(modContainer);                                        // Creator of Avatars: nusmp/nusmp-avatars-server.toml (avatarsPath)
         com.newuniverse.nusmp.skill.pact.PactBoot.init(modEventBus, modContainer);                                       // Silver Tongue / Mephisto: nusmp/nusmp-pact-server.toml (silverTongue)
         com.newuniverse.nusmp.skill.neworder.OrderBoot.init(modEventBus, modContainer);                                               // New Order / Themis: nusmp/nusmp-neworder-server.toml (newOrder, off by default), /neworder
+        com.newuniverse.nusmp.skill.ofa.OfaBoot.init(modEventBus);
+        com.newuniverse.nusmp.skill.hchh.HchhBoot.init(modEventBus);
         com.newuniverse.nusmp.companion.CompanionBoot.init(modEventBus, modContainer);                                  // companions: the talk screen, gifts / high five / stances / pouch, followers through dimensions, speech bubbles, the sample companion (Charmy), nusmp/nusmp-companions-server.toml (companions.enabled), the packets, the events, self-tests magic.companions.*
         com.newuniverse.nusmp.sylph.SylphBoot.init(modEventBus, modContainer);                                            // the Sylph: Yuno's wind Spirit Lord, her sounds, nusmp/nusmp-sylph-server.toml (magic.sylph), the key packet, the events, self-test magic.sylph
         com.newuniverse.nusmp.spiritspace.SpiritSpaceBoot.init(modEventBus, modContainer);                                // Spirit of Space: nusmp/nusmp-spiritspace-server.toml (magic.spiritSpace), the key packet, the sounds, the events, self-test magic.spirit_space
@@ -315,6 +317,8 @@ public class NUSMP {
             com.newuniverse.nusmp.client.greed.GreedClient.init(modEventBus);      // 3.85.0 Black Sword Greed: the form key, the starvation vignette and the HUD
             com.newuniverse.nusmp.client.avatarpath.AvatarPathClient.init(modEventBus);   // Creator of Avatars: focus input and the Return key
             com.newuniverse.nusmp.client.neworder.OrderClient.init(modEventBus);      // New Order / Themis: the rule wheel, its key and the seals on the screen
+            com.newuniverse.nusmp.client.ofa.OfaClient.init(modEventBus);
+            com.newuniverse.nusmp.client.hchh.HchhClient.init(modEventBus);
             com.newuniverse.nusmp.client.weaponpage.WeaponPageClient.init();      // the Weapon page of the Codex: keeps the one page the server sends, sends the clicks
             com.newuniverse.nusmp.client.lords.LordClient.init(modEventBus);      // the Lord weapons: the mastery and Burden bars (the form key is Greed's R, forwarded)
             com.newuniverse.nusmp.vfx.client.LordVfxConfig.init(modEventBus, modContainer);      // lords.classicVfx (nusmp/nusmp-lords-vfx-client.toml): hides the drawn effects of the Lord weapons and Greed's hunger

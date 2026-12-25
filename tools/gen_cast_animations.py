@@ -479,7 +479,96 @@ def append_djinn():
     print("appended", len(DJINN_CLIPS), "djinn clips to", path)
 
 
+# ---- One For All body moves (python tools/gen_cast_animations.py --append-ofa). Rotations in degrees: arm x -90 = straight ahead, left arm z - / right arm z + = out to the side, leg x - = kick forward, head x + = nod. ----
+def _ofa(*keys):
+    """keys = (time, {bone: (x, y, z)}); a bone left out of a key is at rest there. Every clip starts and ends near rest by the engine's fades."""
+    used = sorted({b for _, p in keys for b in p})
+    return {"loop": False, "animation_length": keys[-1][0],
+            "bones": {b: {"rotation": {"%.2f" % t: list(p.get(b, (0, 0, 0))) for t, p in keys}} for b in used}}
+
+
+def _strike(back, hit, hold=0.35, length=0.55):
+    return _ofa((0.0, back), (0.10, back), (0.18, hit), (hold, hit), (length, {}))
+
+
+OFA_CLIPS = {
+    "ofa_punch": _strike({"right_arm": (25, 30, 15), "left_arm": (-70, -20, 0), "left_leg": (-20, 0, 0), "right_leg": (20, 0, 0)},
+                         {"right_arm": (-92, -8, 0), "left_arm": (35, 0, -20), "left_leg": (-30, 0, 0), "right_leg": (28, 0, 0)}),
+    "ofa_kick": _strike({"right_leg": (40, 0, 0), "left_arm": (-20, 0, -40), "right_arm": (-20, 0, 40)},
+                        {"right_leg": (-100, 0, 0), "left_arm": (-50, 0, -55), "right_arm": (35, 0, 45)}),
+    "ofa_uppercut": _strike({"right_arm": (30, 0, 10), "left_arm": (-60, -20, 0), "left_leg": (-35, 0, 0), "right_leg": (30, 0, 0)},
+                            {"right_arm": (-170, -10, 0), "left_arm": (20, 0, -20), "left_leg": (-10, 0, 0), "right_leg": (10, 0, 0)}),
+    "ofa_headbutt": _strike({"head": (-35, 0, 0), "left_arm": (-20, 0, -25), "right_arm": (-20, 0, 25)},
+                            {"head": (50, 0, 0), "left_arm": (45, 0, -30), "right_arm": (45, 0, 30), "right_leg": (30, 0, 0), "left_leg": (-20, 0, 0)}),
+    # the finger flick: the arm goes out level and cocks the finger, then snaps and recoils up
+    "ofa_flick": _ofa((0.0, {"right_arm": (-90, -10, 0), "left_arm": (-55, 45, 0)}), (0.20, {"right_arm": (-92, -10, 0), "left_arm": (-60, 45, 0)}),
+                      (0.25, {"right_arm": (-125, 5, 20), "left_arm": (-40, 30, 0)}), (0.45, {"right_arm": (-100, -5, 5), "left_arm": (-50, 40, 0)}), (0.65, {})),
+    "ofa_axe": _ofa((0.0, {"right_leg": (-145, 0, 0), "left_arm": (-150, 0, -25), "right_arm": (-150, 0, 25)}), (0.15, {"right_leg": (-150, 0, 0), "left_arm": (-160, 0, -25), "right_arm": (-160, 0, 25)}),
+                    (0.28, {"right_leg": (-20, 0, 0), "left_arm": (30, 0, -35), "right_arm": (30, 0, 35)}), (0.55, {"right_leg": (-10, 0, 0)}), (0.70, {})),
+    "ofa_spin": _ofa((0.0, {"left_arm": (-30, 0, -60), "right_arm": (-30, 0, 60)}), (0.12, {"right_leg": (-95, 40, 30), "left_arm": (0, 0, -95), "right_arm": (0, 0, 95)}),
+                     (0.28, {"right_leg": (-30, 0, 95), "left_arm": (0, 0, -95), "right_arm": (0, 0, 95)}), (0.42, {"right_leg": (60, -30, 40), "left_arm": (-20, 0, -70), "right_arm": (-20, 0, 70)}), (0.60, {})),
+    "ofa_whip": _strike({"right_arm": (-150, 0, 40), "left_arm": (-20, 0, -15)}, {"right_arm": (-85, -15, 0), "left_arm": (20, 0, -25), "left_leg": (-22, 0, 0), "right_leg": (20, 0, 0)}, 0.45, 0.65),
+    "ofa_lash": _strike({"left_arm": (-160, 0, -45), "right_arm": (-160, 0, 45)}, {"left_arm": (-70, 20, 0), "right_arm": (-70, -20, 0), "left_leg": (-28, 0, 0), "right_leg": (26, 0, 0)}, 0.45, 0.70),
+    "ofa_hold": _ofa((0.0, {}), (0.15, {"left_arm": (-85, 15, 0), "right_arm": (-95, -15, 0), "left_leg": (-25, 0, -8), "right_leg": (22, 0, 8)}),
+                     (0.90, {"left_arm": (-78, 15, 0), "right_arm": (-88, -15, 0), "left_leg": (-25, 0, -8), "right_leg": (22, 0, 8)}), (1.10, {})),
+    "ofa_smoke": _strike({"left_arm": (-90, 45, 0), "right_arm": (-90, -45, 0)}, {"left_arm": (-30, 0, -75), "right_arm": (-30, 0, 75)}, 0.45, 0.65),
+    "ofa_smoke_big": _ofa((0.0, {"left_arm": (-100, 55, 0), "right_arm": (-100, -55, 0)}), (0.30, {"left_arm": (-95, 60, 0), "right_arm": (-95, -60, 0), "head": (20, 0, 0)}),
+                          (0.42, {"left_arm": (0, 0, -125), "right_arm": (0, 0, 125), "head": (-20, 0, 0), "left_leg": (0, 0, -14), "right_leg": (0, 0, 14)}),
+                          (0.75, {"left_arm": (0, 0, -115), "right_arm": (0, 0, 115), "left_leg": (0, 0, -14), "right_leg": (0, 0, 14)}), (1.00, {})),
+    "ofa_load": _ofa((0.0, {}), (0.20, {"left_arm": (15, 0, -28), "right_arm": (15, 0, 28), "left_leg": (-15, 0, -12), "right_leg": (15, 0, 12), "head": (15, 0, 0)}),
+                     (0.60, {"left_arm": (10, 0, -32), "right_arm": (10, 0, 32), "left_leg": (-15, 0, -12), "right_leg": (15, 0, 12), "head": (15, 0, 0)}), (0.80, {})),
+    "ofa_burst": _strike({"left_leg": (-45, 0, 0), "right_leg": (40, 0, 0)}, {"left_arm": (55, 0, -18), "right_arm": (55, 0, 18), "left_leg": (35, 0, 0), "right_leg": (-35, 0, 0)}, 0.50, 0.70),
+    "ofa_gear": _strike({"left_arm": (-55, 30, 0), "right_arm": (-55, -30, 0)}, {"left_arm": (-55, 30, 0), "right_arm": (25, 0, 20), "head": (10, 0, 0)}),
+    "ofa_catch": _strike({"right_arm": (-30, 0, 30)}, {"right_arm": (-90, 10, 35), "left_arm": (-90, -10, -35)}, 0.55, 0.75),
+    "ofa_point": _strike({"right_arm": (-30, 0, 15)}, {"right_arm": (-95, -5, 0), "left_arm": (10, 0, -15)}, 0.40, 0.60),
+    "ofa_feint": _strike({"left_arm": (-40, 0, -30), "right_arm": (-40, 0, 30)}, {"left_arm": (40, 0, -35), "right_arm": (-70, -30, 0), "left_leg": (-40, 0, 0), "right_leg": (35, 0, 0)}, 0.45, 0.65),
+    "ofa_dash": _strike({"right_arm": (-40, 0, 0)}, {"right_arm": (-175, 0, 0), "left_arm": (25, 0, -10), "left_leg": (20, 0, 0), "right_leg": (12, 0, 0)}, 0.55, 0.75),
+}
+
+
+def append_ofa():
+    """Adds (or refreshes) only the ofa_* clips; every other clip stays exactly as it is on disk."""
+    path = os.path.normpath(OUT)
+    with open(path) as f:
+        data = json.load(f)
+    data["animations"].update(OFA_CLIPS)
+    with open(path, "w", newline="\n") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
+    print("appended", len(OFA_CLIPS), "One For All clips to", path)
+
+
+# ---- Half-Cold Half-Hot (python tools/gen_cast_animations.py --append-hchh). Right arm is ice, left arm is fire. ----
+HCHH_CLIPS = {
+    "hchh_path": _strike({"right_leg": (-55, 0, 0), "right_arm": (-30, 0, 20)}, {"right_leg": (-10, 0, 0), "right_arm": (15, 0, 40), "left_arm": (10, 0, -25), "head": (15, 0, 0)}, 0.45, 0.65),
+    "hchh_wall": _strike({"right_arm": (20, 0, 15), "left_leg": (-20, 0, 0)}, {"right_arm": (-145, 0, 10), "left_arm": (20, 0, -20), "left_leg": (-35, 0, 0), "right_leg": (30, 0, 0)}, 0.45, 0.70),
+    "hchh_grip": _strike({"right_arm": (-40, 0, 25)}, {"right_arm": (-90, -5, 0), "left_arm": (15, 0, -20), "left_leg": (-25, 0, 0), "right_leg": (22, 0, 0)}, 0.55, 0.75),
+    "hchh_stream": _ofa((0.0, {"left_arm": (-30, 0, -20)}), (0.15, {"left_arm": (-92, 8, 0), "right_arm": (15, 0, 25), "left_leg": (-22, 0, -6), "right_leg": (20, 0, 6)}),
+                        (1.40, {"left_arm": (-92, 8, 0), "right_arm": (15, 0, 25), "left_leg": (-22, 0, -6), "right_leg": (20, 0, 6)}), (1.60, {})),
+    "hchh_jet": _strike({"left_arm": (-45, 0, -15)}, {"left_arm": (55, 0, -20), "right_arm": (-60, 0, 10), "left_leg": (25, 0, 0), "right_leg": (-20, 0, 0)}, 0.50, 0.70),
+    "hchh_warm": _ofa((0.0, {}), (0.20, {"left_arm": (-55, 45, 0), "right_arm": (-55, -45, 0), "head": (20, 0, 0)}), (0.75, {"left_arm": (-55, 45, 0), "right_arm": (-55, -45, 0), "head": (20, 0, 0)}), (0.95, {})),
+}
+
+
+def append_hchh():
+    """Adds (or refreshes) only the hchh_* clips."""
+    path = os.path.normpath(OUT)
+    with open(path) as f:
+        data = json.load(f)
+    data["animations"].update(HCHH_CLIPS)
+    with open(path, "w", newline="\n") as f:
+        json.dump(data, f, indent=1)
+        f.write("\n")
+    print("appended", len(HCHH_CLIPS), "Half-Cold Half-Hot clips to", path)
+
+
 def main():
+    if "--append-hchh" in sys.argv:
+        append_hchh()
+        return
+    if "--append-ofa" in sys.argv:
+        append_ofa()
+        return
     if "--append-dance" in sys.argv:
         append_dance()
         return

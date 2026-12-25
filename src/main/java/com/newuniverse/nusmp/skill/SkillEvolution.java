@@ -59,6 +59,7 @@ public final class SkillEvolution {
         // <<< party evolution
         if (com.newuniverse.nusmp.skill.neworder.OrderConfig.themis()) m.put(NUSkills.NEW_ORDER, NUSkills.THEMIS);   // New Order (docs/new_order.md): needs its own, higher EP below
         if (NUConfig.shinraRework()) m.put(NUSkills.HELL_WALKER, NUSkills.ADOLLA_BURST);   // Shinra rework, appended: replaces the Hell Conqueror target above while the setting is on
+        m.put(NUSkills.ONE_FOR_ALL, NUSkills.ONE_FOR_ALL_PLUS_ULTRA);   // One For All, same high EP gate as Themis
         // Faith -> Goddess of Faith and the eight Faith gods were removed on the owner's word (docs/faith_removed.md)
         // 3.44.0: Six Eyes -> Limitless, Gold Experience -> Requiem and Vector Manipulation -> Black Wings were removed (Black Wings itself was removed later)
         return m;
@@ -69,7 +70,7 @@ public final class SkillEvolution {
 
     private static double needEp(ManasSkill base) {
         double need = NUConfig.EVOLUTION_MIN_EP.get();
-        return base == NUSkills.NEW_ORDER.get() ? Math.max(need, com.newuniverse.nusmp.skill.neworder.OrderConfig.evolveMinEp()) : need;
+        return base == NUSkills.NEW_ORDER.get() || base == NUSkills.ONE_FOR_ALL.get() ? Math.max(need, com.newuniverse.nusmp.skill.neworder.OrderConfig.evolveMinEp()) : need;
     }
 
     /** Every pair the Soul Forge can make now: this table, the Dragon Ball and Beast Will tables and Creator of Avatars. */

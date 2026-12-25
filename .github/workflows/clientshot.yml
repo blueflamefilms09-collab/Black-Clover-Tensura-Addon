@@ -45,7 +45,7 @@ jobs:
       - name: Packages for a virtual display and software GL
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libglu1-mesa mesa-utils libxxf86vm1 libxrandr2 libxinerama1 libxcursor1 libxi6 libopenal1 python3-pil
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libglu1-mesa mesa-utils ffmpeg fonts-dejavu-core libxxf86vm1 libxrandr2 libxinerama1 libxcursor1 libxi6 libopenal1 python3-pil
 
       - name: TerraBlender jar (Tensura needs it; the project does not declare it)
         run: |
@@ -96,10 +96,13 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-newui]"* ]]; then export CLIENTSHOT_SCENE=newui; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-avatars]"* ]]; then export CLIENTSHOT_SCENE=avatars; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-neworder]"* ]]; then export CLIENTSHOT_SCENE=neworder; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-ofa]"* ]]; then export CLIENTSHOT_SCENE=ofa; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-held]"* ]]; then export CLIENTSHOT_SCENE=held; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-tower]"* ]]; then export CLIENTSHOT_SCENE=tower; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-blackcat]"* ]]; then export CLIENTSHOT_SCENE=blackcat; fi
           LIMIT=20m
+          if [[ "$COMMIT_MESSAGE" == *"[shot-ofafilm]"* ]]; then export CLIENTSHOT_SCENE=ofafilm; LIMIT=45m; fi    # One For All move by move, recorded frame by frame
+          if [[ "$COMMIT_MESSAGE" == *"[shot-hchhfilm]"* ]]; then export CLIENTSHOT_SCENE=hchhfilm; LIMIT=45m; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
@@ -110,6 +113,17 @@ jobs:
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
+
+      - name: Join recorded frames into videos (artifact only, nothing is committed)
+        if: always()
+        run: |
+          cd run/client/clientshot/film 2>/dev/null || exit 0
+          for d in */; do
+            d=${d%/}
+            title=$(echo "${d#*_}" | tr '_' ' ')
+            ffmpeg -loglevel error -y -framerate 20 -pattern_type glob -i "$d/f*.png" -vf "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf:text='$title':fontsize=34:fontcolor=white:box=1:boxcolor=black@0.65:boxborderw=12:x=(w-tw)/2:y=24,format=yuv420p" -c:v libx264 -crf 23 "$d.mp4" && rm -rf "$d"
+          done
+          ls -l
 
       - name: Screenshots as text (base64 JPEG, decode with the SHOT lines)
         if: always()
@@ -171,7 +185,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame
             git commit -m "In-game screenshots of the hero weapons (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -194,7 +208,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/followers_*
             git commit -m "In-game screenshots of the follower kits (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -214,7 +228,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/pact_*
             git commit -m "In-game screenshots of the Silver Tongue scroll (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -229,7 +243,22 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/neworder_*
             git commit -m "In-game screenshots of New Order (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
+            git push origin HEAD:"${GITHUB_REF_NAME}"
+          fi
+
+      - name: One For All pictures, committed to this branch (docs/previews/ingame)
+        if: always()
+        run: |
+          mkdir -p docs/previews/ingame
+          if ls run/client/clientshot/ofa_*.png >/dev/null 2>&1; then
+            cp run/client/clientshot/ofa_*.png docs/previews/ingame/
+            grep -E "clientshot\] ofa" client.log | cut -c1-400 > docs/previews/ingame/ofa_log.txt || true
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add docs/previews/ingame/ofa_*
+            git commit -m "In-game screenshots of One For All (from the client screenshot run) [skip ci]" || exit 0
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 
@@ -244,7 +273,7 @@ jobs:
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
             git add docs/previews/ingame/blackcat_*
             git commit -m "In-game screenshots of the Black Cat race (from the client screenshot run) [skip ci]" || exit 0
-            git pull --rebase --autostash origin "${GITHUB_REF_NAME}"
+            git pull --rebase -X theirs --autostash origin "${GITHUB_REF_NAME}"
             git push origin HEAD:"${GITHUB_REF_NAME}"
           fi
 

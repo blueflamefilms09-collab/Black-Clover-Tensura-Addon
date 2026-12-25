@@ -71,3 +71,85 @@ The owner's design pack is in `docs/owner/mha/one_for_all/` (read `READ_ME_FIRST
 - KEPT: the 3D balls. Matching them to the new rule icons is to be shown as a mock-up first.
 - Cost: names are client only (one sight line per named foe per frame, in range only); passives are one skill lookup per fall or knockback of a player.
 - Not seen in a game: passives, toggle, advancements.
+
+## One For All, first piece (in progress, NOT for the release the owner asked for first)
+NEW: skill `one_for_all` (power 5 to 100%, Full Cowl, Smash chain, Air Force, spinning kick, axe kick), Sore Arm effect, power key (Caps Lock + scroll), rule `nusmpUseOneForAll`, `/oneforall info|power`, 5 advancements, screenshot scene `[shot-ofa]`.
+Not built: the six quirks, evolved form, own screen and small display, passing on, Last Embers, Strand of Hair (only admins can grant it: `/skilltest grant <player> one_for_all`).
+Worst case: one press = one search, at most 8 hits and 4 effect packets; Full Cowl = 1 packet per half second per holder.
+
+### Blackwhip (NEW, on #21, not released)
+Switch part from 10% mastery (`/skilltest` sets mastery). Tap: pull a foe, grapple a block, save a friend. Hold: strike in front. Sneak and press: hold one foe. Five thin whips float round a holder with Blackwhip selected (hidden in their own first person). Advancements "Loose Threads", "Got You".
+Not built: swing, Hold Together. Not seen in game: grapple, save, strike.
+Worst case: a press is one search and at most 3 foes; a hold is one entity look-up a tick; floating whips are 1 small packet every half second per holder and at most 360 quads each.
+
+### Float (NEW, on #21, not released)
+Third part from 25% mastery. Tap: hover on/off (jump up, sneak down; 20 s and half speed until mastered, then no limit; 0.08% max magicule a second). Hold: dash where you look. No fall damage for 10 s after it ends. Advancement "Off the Ground".
+Not built: Fa Jin jet, combos, evolved speed. Worst case: 1 small packet every half second per floating holder, 16 cubes.
+
+### Danger Sense (NEW, on #21, not released)
+Opens at 40% mastery. On with the skill's toggle, or sneak + press on its part. Yellow bolt (red: boss) when a foe is about to strike; at the screen edge on the side it comes from in first person. Dodges one hit every 12 s (8 mastered). Four foes hitting inside 3 s: silent 10 s, dizzy 2 s. Traps, falls and lava are not felt. Advancement "Bad Feeling".
+Not built: Feint, evolved 6 s dodge, theft sleeping a quirk. Worst case: one 16-block search every half second per holder with it on; 1 small packet a second.
+
+### Smokescreen (NEW, on #21, not released)
+Opens at 55% mastery. Tap: cloud 6 blocks round, 8 s. Hold: Full Blast, 14 blocks, 12 s. Sneak + press: a small round cloud 7 blocks ahead. Foes inside are blinded, mobs lose the holder. Rain halves it; explosion, Smash, Air Force or Vacuum blows it away. Advancement "Now You See Me".
+Not built: cone shape, faint outlines of foes, drag by moving bodies, hang/slow combos. Worst case: 20 clouds on the server, one search a second each (24 foes), 1 packet a second each, 60 cubes a cloud (at most 360 quads).
+
+### Fa Jin and Gearshift (NEW, on #21, not released); smoke and lightning look changed
+Fa Jin (70%): every crouch stores 1/8; tap spends a quarter on a jump or dash; hold loads the next Smash. Gearshift (90%): tap up, sneak + tap down, hold to catch shots / slow a foe (strike it: Transmission) / lend a friend a gear / hang your smoke / feint; 60 s then recoil. Advancements "Wound Up", "Shift Up", "Return to Sender".
+Smoke is now many small puffs; Full Cowl lightning is thinner while a part other than Smash is selected.
+Not built: the gear and charge icons, stop-dead movement, Transmission's world colours, real knee pose. Worst case: Fa Jin 1 packet a second; Gearshift 2 packets a second + 1 per use, catch looks at shots within 5 blocks once per press.
+
+### One For All: Plus Ultra (NEW, on #21, not released)
+Evolves from a mastered One For All at the Themis EP gate (icon: the owner's evolved strip). All 7 parts at once, safe power 45/60/80/100%, TOP gear and 120 s clock, Fa Jin to 200% (+150%, then Sore Arm), Overdrive (sneak+hold Gearshift at full Fa Jin), Deku Overlay (sneak+hold Blackwhip; also by itself on recoil from 50%).
+While evolved, sneak+tap is the second use on Blackwhip (hold a foe) and Gearshift (gear down). Not built: the named Overdrive combos, the overlay's skin and jaw mask. Worst case: Overdrive 2 packets a second; Overlay 3 a second and one search a second.
+
+### One For All: getting it and passing it on (NEW, on #21, not released)
+Strand of Hair (eat it; any boss drops it at 1% while nobody holds the skill; flat 16x16 sprite, not a Blender model). Game rule nusmpOneForAllOneHolder (default true; 14 days without a login frees it). `/ofa pass <friend>` + `/ofa accept` (100% mastery, once a day, within 8 blocks), +2% Smash damage per past holder (8 max), the giver keeps Last Embers (75% of safe power, -0.5 per Smash or minute of Cowl). Hold Together and the Blackwhip brace from 40%. Admin: `/oneforall give <player>`.
+Not built: Last Embers' Old Teacher passive and coal-orange lines, theft/copy refusal, the holder screen and small display, Blackwhip swing, sounds. Worst case: one record write every 30 s for the holder; one roll on a boss death.
+
+### One For All: its screen and small display (NEW, on #21, not released)
+Key O opens the screen (7 quirk plates, your player, keys, power bar with the safe mark, scroll to change, Pass On). A small movable display shows the part, power, Fa Jin blocks or gear and clock. From the approved mock-ups 10_screen / 10_small_display; left out: holder light-line animation, combo list, toggle tick boxes, live icon animation on the display.
+Worst case: client draws only; the server writes 3 small numbers into the holder's skill tag when they change (at most once a second while a gear runs).
+
+### One For All: still not built
+Blackwhip swing; the named Overdrive combos; the Deku Overlay skin, jaw mask and claws; Last Embers' Old Teacher passive and coal lines; refusal of theft and copy skills; toggle tick boxes and combo list on the screen; stop-dead movement and Transmission's world colours; sounds; the Strand of Hair as a Blender model.
+
+Danger Sense warning (REPLACED on the owner's word): no 3D bolt in the world; a bolt on the holder's own screen only, toward the side of the danger.
+
+Smokescreen cloud REPLACED to match the approved picture: up to 96 round lumpy puffs, one quad each (was 192 see-through cubes), texture textures/particle/ofa_puff.png.
+
+Gearshift and Overdrive looks rebuilt toward the approved pictures: blue outline on the player model (new client/ofa/OfaGlowLayer, 432 quads for a glowing player), cyan hair spikes, foot flames, three streaks; Overdrive adds a brighter outline, red arm, three turning rings, sparks.
+
+Owner: effects trailed behind a moving player and were too thick. Body effects now sit on the player's live position (the smoke cloud no longer drifts with the holder); bars at half width, outline thinner.
+
+Merged main up to release 7.43.0. The One For All screenshot steps moved from 600 to 700 (main's scenes use the 600s).
+
+Danger Sense (owner's choice): 3 dodge charges, one back every 8 s, at every mastery (was one dodge every 12 s, 8 mastered). The 4-foe overload is unchanged.
+
+To test Danger Sense in game: /skilltest grant @s one_for_all, raise mastery to 40% or more, switch it on, and let a mob hit you four times: three are dodged, the fourth lands.
+
+Looks rebuilt toward the pictures: Smash air now shatters into tumbling pieces; Fa Jin outlines the legs red (white when full) with sparks and arcs; Deku Overlay has 12 long jagged whips and a teal body outline; Blackwhip leaves the upper back. NOT built: Overlay's striped suit and jaw mask, the Blackwhip swing and catching several foes (those are moves, not looks).
+
+IMPORTANT: One For All is not for release until the owner says so. Every commit on this lane, merges included, needs [no-build], [smoke-only] or [skip ci] (git merge -m "... [no-build]" ...), or CI publishes a public pre-release.
+
+Polish (owner: keep polishing): Smash pieces bigger and longer (effect 18 ticks, was 10); Fa Jin legs stay red with white boots at full; Overlay whips curl round to the front, plus black stripes and a jaw mask; Blackwhip back whips start wider and arch high.
+
+Showcase videos: push a commit whose head message has [no-build] [clientshot] [shot-ofafilm]; the mp4s are in the run's client-shots artifact (client/debug/OfaFilm).
+
+Weak moves fixed (owner): Feint leaves three after-images; bigger Float air and dash streaks; Transmission's launch was being cancelled by vanilla knockback (now applied after the blow); caught shots glow; Overlay whips writhe.
+
+Body moves (owner asked): 19 ofa_* clips on the cast-animation system (tools/gen_cast_animations.py --append-ofa); head nod added to CastAnimClient; game rule nusmpOneForAllPoses (false = none). Not included: torso bends, first-person hands.
+
+Owner: effects must be attached to the body, not an aura round it. Cowl, Gearshift, Overlay (incl. its whips) and Fa Jin are now drawn on the player model parts; Blackwhip leaves the drawn hand.
+Edge colour and Feint after-images adjusted after the refilm.
+Server smoke run for the body moves and game rule nusmpOneForAllPoses.
+
+## Half-Cold Half-Hot, part 1 (design: docs/owner/mha/half_cold_half_hot)
+New: Unique `half_cold_half_hot` with body heat (-100..+100, Rebound, zone penalties), Ice Path (+ramp), Ice Wall (+dome, stairs), Frost Grip, Flame Stream (+Wall of Flames), Flame Jet (dash, launch), Warmth; real ice that melts and survives a crash (`HchhIce`); heat bar; 6 body moves; 4 advancements.
+Admin: `/skilltest grant <player> half_cold_half_hot`, `/shoto heat|info|melt`; game rules `nusmpUseHalfColdHalfHot`, `nusmpHchhIceBlocks`, `nusmpHchhHeatPenalty`, `nusmpHchhMaxIce`. Self-test `skill.hchh`.
+Not built: Split screen, passives, Heaven-Piercing Wall, Jet Kindling, Hell Spider, Heatwave, Phosphor and its moves, burn/frost on the body, obtain paths, theft setting.
+Also fixed: `tools/quests/spec_adv.py` crashed on an OFA "challenge" frame. Still broken: running `gen_advancements.py` would delete 12 committed arc advancements, so these four were written by hand.
+Changelog text: "Half-Cold Half-Hot, first part: ice on the right, fire on the left, and a body heat bar between them."
+
+### Look redo (owner: "basic", "weird particles", Frost Grip "not ice")
+Fire now draws Tensura's animated flame sprites, the mod's flame tongues, glow and smoke. Frost Grip and the frost run draw faceted crystals with the vanilla ice textures. New blocks `frost_path` (1..8 layers: flat path, smooth ramp) and `frost_spikes` (path edges, wall crest); models and 16 px textures written by script, not made in Blockbench/Blender.

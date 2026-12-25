@@ -603,7 +603,13 @@ public enum VfxShape {
     CAT_SOVEREIGN_STRIKE,
     // ---- Gacha follower skills (docs/owner/handoff/gacha-skills.md), appended last, drawn by vfx.client.layer.FollowerFxLayer: ONE shape for the 52 approved kit effects. The move and the marked entities ride in
     // the seed and the colour (skill.kit.FollowerFx); from = the caster's feet, to = the ground aimed at, followEntity = the caster. Looks only; the client setting followers.newEffects = false draws the old shapes.
-    FOLLOWER_FX;
+    FOLLOWER_FX,
+
+    // ---- One For All (docs/owner/mha/one_for_all), appended after NEW_ORDER, drawn by vfx.client.layer.OfaLayer: the seed is the phase (skill.ofa.OfaRules.FX_*). Looks only.
+    ONE_FOR_ALL,
+
+    // ---- Half-Cold Half-Hot (docs/owner/mha/half_cold_half_hot), drawn by vfx.client.layer.HchhLayer: the seed is the phase (skill.hchh.HeatRules.FX_*). Looks only.
+    HALF_COLD_HALF_HOT;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

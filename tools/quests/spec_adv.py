@@ -868,6 +868,40 @@ for _p, _from, _title, _desc, _icon, _crit_, _frame in [
 ]:
     add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
 
+# One For All (first piece). Events: "ofa.deed|<what>" (skill.OneForAllSkill).
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("ofa", "say_the_word", "Handed the Torch", "\"This power is for saving people.\" Get One For All.", "minecraft:blaze_powder", ev("skill.acquired", 1, "one_for_all"), "goal"),
+    ("ofa_cowl", "ofa", "Lines of Light", "\"All over the body, all the time.\" Turn on Full Cowl.", "minecraft:glowstone_dust", ev("ofa.deed", 1, "cowl"), "task"),
+    ("ofa_sore", "ofa", "That Hurt", "\"Too much. Far too much.\" Get your first Sore Arm.", "minecraft:bone", ev("ofa.deed", 1, "sore"), "task"),
+    ("ofa_head", "ofa", "Head First", "\"No arms? Use your head.\" Beat a foe with the headbutt.", "minecraft:iron_helmet", ev("ofa.deed", 1, "head"), "task"),
+    ("ofa_wall", "ofa", "Through the Wall", "\"SMASH!\" Punch a foe into a wall.", "minecraft:cobblestone", ev("ofa.deed", 1, "wall"), "task"),
+    ("ofa_whip", "ofa", "Loose Threads", "\"It just burst out of me!\" Use Blackwhip.", "minecraft:lead", ev("ofa.deed", 1, "whip"), "task"),
+    ("ofa_save", "ofa_whip", "Got You", "\"I have got you. You are safe now.\" Catch a falling friend with Blackwhip.", "minecraft:feather", ev("ofa.deed", 1, "save"), "goal"),
+    ("ofa_float", "ofa", "Off the Ground", "\"Her power. It is holding me up.\" Use Float.", "minecraft:phantom_membrane", ev("ofa.deed", 1, "float"), "task"),
+    ("ofa_sense", "ofa", "Bad Feeling", "\"Something is coming. I can feel it.\" Dodge with Danger Sense.", "minecraft:bell", ev("ofa.deed", 1, "sense"), "goal"),
+    ("ofa_smoke", "ofa", "Now You See Me", "\"You will not see me coming.\" Use Smokescreen.", "minecraft:purple_dye", ev("ofa.deed", 1, "smoke"), "task"),
+    ("ofa_fajin", "ofa", "Wound Up", "\"Store it, then let it all out.\" Use Fa Jin.", "minecraft:blaze_powder", ev("ofa.deed", 1, "fajin"), "task"),
+    ("ofa_gear", "ofa", "Shift Up", "\"Second gear. Keep up if you can.\" Use Gearshift.", "minecraft:clock", ev("ofa.deed", 1, "gear"), "task"),
+    ("ofa_return", "ofa", "Return to Sender", "\"You dropped these.\" Send caught shots back with Gearshift.", "minecraft:arrow", ev("ofa.deed", 1, "return"), "goal"),
+    ("ofa_evolve", "ofa_gear", "Past the Limit", "\"Plus... ULTRA!\" Evolve One For All.", "minecraft:nether_star", ev("skill.acquired", 1, "one_for_all_plus_ultra"), "challenge"),
+    ("ofa_hair", "ofa", "An Odd Snack", "\"Eat this.\" Eat the Strand of Hair.", "anime_multiverse:strand_of_hair", ev("ofa.deed", 1, "hair"), "task"),
+    ("ofa_passed", "ofa_gear", "Your Turn", "\"You're next.\" Pass One For All on.", "minecraft:totem_of_undying", ev("ofa.deed", 1, "passed"), "goal"),
+    ("ofa_handed", "ofa_passed", "Handed Down", "\"I'll carry it.\" Receive One For All from another player.", "minecraft:book", ev("ofa.deed", 1, "handed"), "goal"),
+    ("ofa_embers", "ofa_passed", "Last Spark", "\"Burn out bright.\" Use up Last Embers.", "minecraft:coal", ev("ofa.deed", 1, "embers"), "challenge"),
+    ("ofa_overdrive", "ofa", "Overdrive", "\"One hundred and twenty percent.\" Use Overdrive.", "minecraft:fire_charge", ev("ofa.deed", 1, "overdrive"), "goal"),
+    ("ofa_overlay", "ofa", "Still Moving", "\"My body may stop. It won't.\" Use Deku Overlay.", "minecraft:vine", ev("ofa.deed", 1, "overlay"), "goal"),
+]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60, "challenge": 150}[_frame])
+
+# Half-Cold Half-Hot (first part). Events: "hchh.deed|<move or rebound>" (skill.HalfColdHalfHotSkill).
+for _p, _from, _title, _desc, _icon, _crit_, _frame in [
+    ("hchh", "say_the_word", "Two Halves", "\"It's my power, not his.\" Get Half-Cold Half-Hot.", "minecraft:blue_ice", ev("skill.acquired", 1, "half_cold_half_hot"), "goal"),
+    ("hchh_path", "hchh", "Ice Rink", "\"Keep up.\" Skate out on an Ice Path.", "minecraft:ice", ev("hchh.deed", 1, "ice_path"), "task"),
+    ("hchh_grip", "hchh", "Cold Feet", "\"You're not going anywhere.\" Hold a foe with Frost Grip.", "minecraft:powder_snow_bucket", ev("hchh.deed", 1, "frost_grip"), "task"),
+    ("hchh_rebound", "hchh", "The Other Side Too", "\"It's your power, isn't it?\" Land a Rebound.", "minecraft:fire_charge", ev("hchh.deed", 1, "rebound"), "goal"),
+]:
+    add(mh + _p, mh + _from, _title, _desc, _icon, _crit_, frame=_frame, xp={"task": 20, "goal": 60}[_frame])
+
 import adv_layout  # noqa: E402  4.101.0: split the one tall tree over themed tabs (ADV_LAYOUT=classic keeps the old single tree)
 import spec_blackcat  # noqa: E402  Black Cat lane: the Reincarnated as a Sword tab
 spec_blackcat.build(S)
