@@ -1,51 +1,64 @@
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_boots
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_hood
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_leggings
-[03:59:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_boots
-[03:59:16] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: bianca loaded after holding the button: true
-[03:59:23] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: bolt_thrower loaded after holding the button: false
-[03:59:30] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: crossbow_of_swift_death loaded after holding the button: false
-[03:59:37] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: dawnpiercer_crossbow loaded after holding the button: true
-[03:59:44] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: hyperborean_crossbow loaded after holding the button: true
-[03:59:51] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: needler loaded after holding the button: true
-[03:59:58] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: warlute loaded after holding the button: true
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: black_sword_greed_gauntlets_left is not an item (a form mesh)
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: devil_contract_book is not an item (a form mesh)
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: elsdocia_legacy is not an item (a form mesh)
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: legendary_bow_curse is not an item (a form mesh)
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: 353 items
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_junior_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE magic_knight_robe_senior_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE golden_dawn_mantle_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE black_bull_robe_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE silver_eagle_cloak_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE crimson_lion_mantle_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE coral_peacock_robe_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE heart_kingdom_uniform_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE diamond_mage_coat_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE spade_war_coat_boots
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_hood
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_leggings
+[05:02:57] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: INVISIBLE devil_bound_coat_boots
+[05:03:01] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 1: ackerman_twin_blades adventurers_handaxe aegis_of_the_abyss amulet_of_the_juggernauts_blindness anheteps_sunscourge anneal_blade anti_bird_charm apprentice_birch_wand apprentices_training_sword arashs_stella_bow astralaria astralis_the_eye_of_the_universe aurliels_seraph_halberd aurora_lantern aurora_tonic_tray axe_of_the_crimson_saint axe_of_the_exile axel_frontier_club bastion_aegis beast_will_core bianca black_axe_of_sloth black_axe_of_sloth_chains black_axe_of_sloth_titan black_chakrams black_gunblade_of_envy black_gunblade_of_envy_coil black_gunblade_of_envy_rifle
+[05:03:04] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 2: black_spear_of_vanity black_spear_of_vanity_mirror black_spear_of_vanity_peacock black_sword_greed black_sword_greed_bow black_sword_greed_dual_blades black_sword_greed_gauntlets black_sword_greed_scythe black_sword_greed_shield black_sword_greed_spear black_sword_greed_staff blackrazor bolt_thrower bond_thread bone_lance book_of_mispells bottle_blade brokenbond brooch_pin broodqueens_stinger buster_sword butcher_cleaver caesars_gladius cairnbreaker_maul calamity_scythe calamity_wave_aegis cantors_cinderstaff cardinal_halo_chakram
+[05:03:06] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 3: catstaff celestial_support chronarchs_pendulum_sabre chronicle_sigil circlet_of_quickened_thought club_of_rot communication_magic_device contingency_plan core_a_ancient core_a_beast core_a_standard core_aa_ancient core_aa_beast core_aa_standard core_b_ancient core_b_beast core_b_standard core_c_ancient core_c_beast core_c_standard core_d_ancient core_d_beast core_d_standard core_e_ancient core_e_beast core_e_standard core_s_ancient core_s_beast
+[05:03:08] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 4: core_s_standard core_ss_ancient core_ss_beast core_ss_standard crimson_lions_flame_lance crossbow_of_swift_death cultist_sigil_ring cyclone_rapier dark_master_staff dawnpiercer_crossbow dead_blade death_gaze deepwatch_harpoon deliverance delvers_longsword delvers_pickaxe demon_destroyer_sword demon_dweller_sword demon_shovel devil_bound_sheath devil_contract direwolf_fang_spear divine_mercy djinn_weapon_belial_scythe dragon_force_twin_fangs dragon_slayer dragoons_halberd drakefang_greatsword
+[05:03:10] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 5: dream_glass dreamcore_woven_wand druidic_blade duality_blade dungeon_cooks_ladle ea_sword_of_rupture east_blue_cutlass efreetis_kusarigama elders_spear elsdocia emberwake_staff embrasure encircled_blade eschaton explosion_wizards_staff fairy_glitter_gauntlets fairy_heart_gauntlets familia_smiths_mace flamecutter fortune_die frostbrand frostfang gae_bolg_heartseeker gamblers_grimoire_page gate_scavengers_knife gauches_hand_mirror genin_academy_kunai giant_jawblade
+[05:03:12] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 6: glutton_chalice goblin_ear_ward golem_core_belt golem_maul grimoire_chain gungnir_the_unerring hand_of_providence heart_of_the_flame hedge_wizards_oak_staff heros_shield holy_avenger humbling_longsword hunger hunter_exam_machete hylian_hero_shield hyperborean_crossbow jade_xiphos junglethorn_whip krakeblade last_word legendary_bow legendary_shield legendary_spear legendary_sword leviathan_axe leviathans_crown_trident lich_dust_pendant lich_wand
+[05:03:15] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 7: licht_destroyer_sword licht_dweller_sword lightworkers_scepter liquid_sword lizardman_scouts_spear lokis_scepter luck_blade magebane_longsword magebane_shield magic_emperors_black_halberd magic_tool_spear magic_tool_sword magnas_soul_bat mana_core mana_method_rune_stone marids_valor millennium_rod minotaur_kings_labrys mjolnir monolith_shield moonfang_zangetsu mountainguards_greataxe nameless_sceptre needler nekrathuls_pact_scythe nightfalls_reach noon_cleaver null_blade
+[05:03:17] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 8: orc_cleaver orc_tusk_cleaver orc_tusk_ring orials_starfall_staff otherworld_trident overprotective_halberd palladion paradox permafrost_sabre phoenix_flame primal_chaos primordial_hearth_blade prism_blade quicklings_ivy rainbow_rapier random_axe_of_charity ravens_wing recovery_salve reflected_kings_mirrorblade rems_morning_star requiem_stand_arrow returning_hand_axe rift_breaker rimeheart_greatblade rimeheart_runeblade rune_splitter ruyi_power_pole sage_forge_hammer
+[05:03:19] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 9: sanguine_regalia sanguine_wardens_cleaver scepter_of_the_double_moon scimitar_of_the_seasons seifort_holy_sword seifort_holy_sword_radiant seifort_holy_sword_sent seraph_wing_halberd serpant_head_staff severing_greatsword shadow_burn shishou shishou_shield shroud_of_margins sidras_swearing_sword silver_eagles_galewing_bow silver_wind_mountain_glaive silvered_shortsword sorrows_edge soul_shatter_blade spell_forged_rapier spider_sword spirit_charm spirit_of_boreas spirit_of_zephyr spotlight staff_of_blood_magic staff_of_ember_visions
+[05:03:21] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 10: staff_of_moonlight staff_of_the_apprentice staff_of_the_magi starforged_aeon_bow starless_orrery starlight_whip stegosaurus_greatsword stick_of_youth stormcaller_staff sun_gift sunbrand sunsword superlunary_staff sword_crystal sword_of_the_first_dawn the_bifrost the_dragons_spirit the_dragons_truth the_last_horseman the_legacy the_librarians_maul the_lumberjack the_reaver the_stabshroom thorn_princess_stiletto thornblight thornmothers_briar_bow thunder_shield
+[05:03:23] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 11: thundercleave tide_pearl_amulet tidebreaker_chakram time_bender_dadao time_hammer timekeepers_bulwark tripolar_sword trophy_amphisbaena trophy_ban trophy_black_goliath trophy_diane trophy_escanor trophy_fana trophy_gowther trophy_heath_grice trophy_king trophy_lotus_whomalt trophy_lucifero trophy_mars trophy_meliodas trophy_merlin trophy_minotaur trophy_morris_libardirt trophy_patolli trophy_rades_spirito trophy_revchi_salik trophy_rhya trophy_udaeus
+[05:03:26] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 12: trophy_vanica trophy_vetto twin_hook_swords twin_swords_of_deflection valkarins_stormlance valkyrie_drill_lance vassal_axe vassal_book vassal_carriage vassal_chain vassal_claw vassal_fan vassal_gauntlet vassal_hammer vassal_harpoon vassal_instrument vassal_mirror vassal_projectile vassal_scythe vassal_sewing_set vassal_staff vassal_whip veilbow viola_of_moonlit_spirits viper_whip vorpal_sword wand_o_wisp wand_of_bubbles
+[05:03:28] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 13: wand_of_spider_summoning wand_of_the_wisdom_king warlute warmages_longsword weapon_of_resurgence whirling_blades white_whip_of_welting willbreaker windcutter windwheel_staff wisp_lantern wisp_staff wizard_kings_vow wraith_cloak written_consent zephyrs_sigh zogratis_hourglass
+[05:04:20] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics: on the hip demon_slasher_katana
+[05:04:24] [Render thread/INFO] [co.ne.nu.cl.de.ClientShot/]: [clientshot] relics page 1: ackerman_twin_blades adventurers_handaxe aegis_of_the_abyss amulet_of_the_juggernauts_blindness anheteps_sunscourge anneal_blade anti_bird_charm apprentice_birch_wand apprentices_training_sword arashs_stella_bow astralaria astralis_the_eye_of_the_universe aurliels_seraph_halberd aurora_lantern aurora_tonic_tray axe_of_the_crimson_saint axe_of_the_exile axel_frontier_club bastion_aegis beast_will_core bianca black_axe_of_sloth black_axe_of_sloth_chains black_axe_of_sloth_titan black_chakrams black_gunblade_of_envy black_gunblade_of_envy_coil black_gunblade_of_envy_rifle
