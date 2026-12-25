@@ -126,6 +126,7 @@ public final class ClientShot {
         }
         joinedTicks++;
         Player p = mc.player;
+        if (tailMove != null) tailCamera(mc, p);
         if (wait > 0) {
             wait--;
             keepClear(mc);
@@ -182,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "ofa".equals(System.getenv("CLIENTSHOT_SCENE")) ? 900 : "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -525,7 +526,7 @@ public final class ClientShot {
             case 512 -> { shot(mc, "tower_11_wizard_front"); towerCmd(mc, p, "tp @s ~3 ~ ~3 90 0"); stage = 513; wait = 20; }
             case 513 -> { shot(mc, "tower_12_wizard_side"); towerCmd(mc, p, "tp @s ~-3 ~ ~3 180 0"); stage = 514; wait = 20; }
             case 514 -> { shot(mc, "tower_13_wizard_back"); stage = 99; wait = 10; }
-            case 700 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
+            case 900 -> {                                                                    // One For All: Full Cowl and the Smash chain (commit token [shot-ofa])
                 onServer(mc, p, sp -> {
                     var cmd = sp.createCommandSourceStack().withPermission(2);
                     for (String c : new String[]{"gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "difficulty easy", "gamerule sendCommandFeedback false", "gamerule announceAdvancements false", "attribute @s tensura:max_magicule base set 100000000", "skilltest grant @s one_for_all"}) sp.server.getCommands().performPrefixedCommand(cmd, c);
@@ -537,43 +538,43 @@ public final class ClientShot {
                     com.newuniverse.nusmp.skill.OneForAllSkill.setPower(i, sp, 45);
                     i.setToggled(true); ((com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill()).onToggleOn(i, sp); i.markDirty();
                 });
-                stage = 701; wait = 60;
+                stage = 901; wait = 60;
             }
-            case 701 -> { mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 702; wait = 30; }
-            case 702 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 703; wait = 10; }
-            case 703 -> { smash(mc, p, 0); stage = 704; wait = 5; }
-            case 704 -> { shot(mc, "ofa_2_punch"); stage = 705; wait = 80; }
-            case 705 -> { smash(mc, p, 0); stage = 706; wait = 5; }
-            case 706 -> { shot(mc, "ofa_3_kick"); stage = 707; wait = 80; }
-            case 707 -> { smash(mc, p, 12); stage = 708; wait = 5; }
-            case 708 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 709; wait = 80; }
-            case 709 -> { smash(mc, p, 0); stage = 710; wait = 5; }
-            case 710 -> { shot(mc, "ofa_5_first_person"); stage = 711; wait = 90; }                      // the whips too: from behind, the body hides them
-            case 711 -> { whipFoe(mc, p); stage = 712; wait = 40; }                                 // the foe first, so the client has it before the press
-            case 712 -> { whip(mc, p, false); stage = 713; wait = 8; }
-            case 713 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_6_whip_pull"); stage = 714; wait = 260; }
-            case 714 -> { whipFoe(mc, p); stage = 715; wait = 40; }
-            case 715 -> { whip(mc, p, true); stage = 716; wait = 20; }
-            case 716 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_7_whip_hold"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 717; wait = 90; }
-            case 717 -> { mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_8_float_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 718; wait = 30; }
-            case 718 -> { shot(mc, "ofa_9_float_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); stage = 719; wait = 20; }
-            case 719 -> { onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); floatPart(mc, p, 0); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "kill @e[type=zombie]")); stage = 720; wait = 40; }
-            case 720 -> { shot(mc, "ofa_10_hover"); floatPart(mc, p, 12); stage = 721; wait = 4; }
-            case 721 -> { shot(mc, "ofa_11_dash"); mc.options.setCameraType(CameraType.FIRST_PERSON); sense(mc, p); stage = 722; wait = 22; }
-            case 722 -> { hit(mc, p); stage = 723; wait = 4; }
-            case 723 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 724; wait = 4; }
-            case 724 -> { shot(mc, "ofa_13_sense_dodge"); smoke(mc, p, 0); stage = 725; wait = 40; }
-            case 725 -> { shot(mc, "ofa_14_smoke"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 726; wait = 10; }
-            case 726 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 727; wait = 40; }
-            case 727 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 728; wait = 260; }
-            case 728 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 729; wait = 32; }
-            case 729 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); mc.options.keyUp.setDown(true); stage = 730; wait = 12; }       // running, so a trailing effect would show
-            case 730 -> { shot(mc, "ofa_18_gear"); mc.options.keyUp.setDown(false); gear(mc, p, 0, 12); stage = 731; wait = 6; }
-            case 731 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 732; wait = 45; }
-            case 732 -> { shot(mc, "ofa_20_overdrive"); evolve(mc, p, "overlay"); stage = 733; wait = 14; }
-            case 733 -> { shot(mc, "ofa_21_overlay"); com.newuniverse.nusmp.client.ofa.OfaShot.open(mc); stage = 734; wait = 20; }
-            case 734 -> { shot(mc, "ofa_22_screen"); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 735; wait = 10; }
-            case 735 -> { shot(mc, "ofa_23_display"); stage = 99; wait = 10; }
+            case 901 -> { mc.setScreen(null); mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 902; wait = 30; }
+            case 902 -> { shot(mc, "ofa_1_full_cowl"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 903; wait = 10; }
+            case 903 -> { smash(mc, p, 0); stage = 904; wait = 5; }
+            case 904 -> { shot(mc, "ofa_2_punch"); stage = 905; wait = 80; }
+            case 905 -> { smash(mc, p, 0); stage = 906; wait = 5; }
+            case 906 -> { shot(mc, "ofa_3_kick"); stage = 907; wait = 80; }
+            case 907 -> { smash(mc, p, 12); stage = 908; wait = 5; }
+            case 908 -> { shot(mc, "ofa_4_air_force"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 909; wait = 80; }
+            case 909 -> { smash(mc, p, 0); stage = 910; wait = 5; }
+            case 910 -> { shot(mc, "ofa_5_first_person"); stage = 911; wait = 90; }                      // the whips too: from behind, the body hides them
+            case 911 -> { whipFoe(mc, p); stage = 912; wait = 40; }                                 // the foe first, so the client has it before the press
+            case 912 -> { whip(mc, p, false); stage = 913; wait = 8; }
+            case 913 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_6_whip_pull"); stage = 914; wait = 260; }
+            case 914 -> { whipFoe(mc, p); stage = 915; wait = 40; }
+            case 915 -> { whip(mc, p, true); stage = 916; wait = 20; }
+            case 916 -> { say("ofa: client sees zombies " + mc.level.getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, p.getBoundingBox().inflate(48)).size()); shot(mc, "ofa_7_whip_hold"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); stage = 917; wait = 90; }
+            case 917 -> { mc.gui.clear(); mc.gui.getChat().clearMessages(false); mc.getToasts().clear(); shot(mc, "ofa_8_float_back"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); stage = 918; wait = 30; }
+            case 918 -> { shot(mc, "ofa_9_float_front"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(10); stage = 919; wait = 20; }
+            case 919 -> { onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.SURVIVAL)); floatPart(mc, p, 0); onServer(mc, p, sp -> sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(4).withSuppressedOutput(), "kill @e[type=zombie]")); stage = 920; wait = 40; }
+            case 920 -> { shot(mc, "ofa_10_hover"); floatPart(mc, p, 12); stage = 921; wait = 4; }
+            case 921 -> { shot(mc, "ofa_11_dash"); mc.options.setCameraType(CameraType.FIRST_PERSON); sense(mc, p); stage = 922; wait = 22; }
+            case 922 -> { hit(mc, p); stage = 923; wait = 4; }
+            case 923 -> { shot(mc, "ofa_12_sense_warn"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 924; wait = 4; }
+            case 924 -> { shot(mc, "ofa_13_sense_dodge"); smoke(mc, p, 0); stage = 925; wait = 40; }
+            case 925 -> { shot(mc, "ofa_14_smoke"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 926; wait = 10; }
+            case 926 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 927; wait = 40; }
+            case 927 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 928; wait = 260; }
+            case 928 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 929; wait = 32; }
+            case 929 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); mc.options.keyUp.setDown(true); stage = 930; wait = 12; }       // running, so a trailing effect would show
+            case 930 -> { shot(mc, "ofa_18_gear"); mc.options.keyUp.setDown(false); gear(mc, p, 0, 12); stage = 931; wait = 6; }
+            case 931 -> { shot(mc, "ofa_19_shift"); evolve(mc, p, "drive"); stage = 932; wait = 45; }
+            case 932 -> { shot(mc, "ofa_20_overdrive"); evolve(mc, p, "overlay"); stage = 933; wait = 14; }
+            case 933 -> { shot(mc, "ofa_21_overlay"); com.newuniverse.nusmp.client.ofa.OfaShot.open(mc); stage = 934; wait = 20; }
+            case 934 -> { shot(mc, "ofa_22_screen"); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); stage = 935; wait = 10; }
+            case 935 -> { shot(mc, "ofa_23_display"); stage = 99; wait = 10; }
             case 520 -> {      // items that were invisible in the hand (commit token [shot-held])
                 mc.setScreen(null); mc.options.hideGui = true; mc.options.setCameraType(CameraType.FIRST_PERSON); towerCmd(mc, p, "gamemode creative @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "fill ~-12 200 ~-12 ~12 200 ~12 minecraft:smooth_stone", "tp @s ~ 201 ~ 0 0"); stage = 521; wait = 60; }
             case 521 -> { towerCmd(mc, p, "summon minecraft:armor_stand ~4.5 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:dark_master_staff\",count:1},{}]}", "summon minecraft:armor_stand ~2.7 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:death_gaze\",count:1},{}]}", "summon minecraft:armor_stand ~0.9 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:elders_spear\",count:1},{}]}", "summon minecraft:armor_stand ~-0.9 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:nameless_sceptre\",count:1},{}]}", "summon minecraft:armor_stand ~-2.7 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:lokis_scepter\",count:1},{}]}", "summon minecraft:armor_stand ~-4.5 ~ ~4.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:black_bull_robe\",count:1},{}]}"); stage = 522; wait = 40; }
@@ -592,6 +593,40 @@ public final class ClientShot {
             case 534 -> { shot(mc, "held_07_black_bull_robe"); stage = 535; wait = 5; }
             case 535 -> { mc.setScreen(new InventoryScreen(p)); stage = 536; wait = 20; }
             case 536 -> { shot(mc, "held_08_inventory"); stage = 99; wait = 10; }
+            case 700 -> {                                                                    // the Black Cat tail in motion, seen from the side, with the display on: Tensura's portrait draws the player a second time (token [shot-cattail])
+                onServer(mc, p, sp -> {
+                    var cmd = sp.createCommandSourceStack().withPermission(2);
+                    for (String c : new String[]{"gamemode survival @s", "time set noon", "gamerule doDaylightCycle false", "gamerule doMobSpawning false", "gamerule fallDamage false", "weather clear", "clear @s", "kill @e[type=!minecraft:player]", "tp @s ~ ~ ~ 0 0", "blackcat race @s 6"})
+                        sp.server.getCommands().performPrefixedCommand(cmd, c);
+                });
+                serverResync(mc, p); mc.setScreen(null); mc.options.hideGui = false; mc.gui.getChat().clearMessages(false); mc.options.setCameraType(CameraType.FIRST_PERSON);
+                tailMove = "still"; stage = 701; wait = 70;
+            }
+            case 701 -> { shot(mc, "cattail_01_still"); tailMove = "run"; stage = 702; wait = 25; }
+            case 702 -> { shot(mc, "cattail_02_run"); stage = 703; wait = 5; }
+            case 703 -> { shot(mc, "cattail_03_run"); tailMove = "still"; stage = 704; wait = 3; }
+            case 704 -> { shot(mc, "cattail_04_stop"); tailMove = "still"; stage = 705; wait = 25; }
+            case 705 -> { tailMove = "turn"; stage = 706; wait = 8; }
+            case 706 -> { shot(mc, "cattail_05_turn"); stage = 707; wait = 10; }
+            case 707 -> { shot(mc, "cattail_06_turn"); tailMove = "still"; stage = 708; wait = 30; }
+            case 708 -> { p.setDeltaMovement(0, 0.42, 0); stage = 709; wait = 3; }
+            case 709 -> { shot(mc, "cattail_07_jump"); stage = 710; wait = 30; }
+            case 710 -> { p.setPos(p.getX(), p.getY() + 40, p.getZ()); stage = 711; wait = 22; }
+            case 711 -> { shot(mc, "cattail_08_fall"); stage = 712; wait = 50; }
+            case 712 -> { p.setYRot(0); p.setYHeadRot(0); p.setYBodyRot(0); tailMove = "sneak"; stage = 713; wait = 15; }
+            case 713 -> { shot(mc, "cattail_09_sneak"); tailMove = "back"; stage = 714; wait = 20; }
+            case 714 -> { shot(mc, "cattail_10_back"); tailMove = "still"; mc.setCameraEntity(p); onServer(mc, p, sp -> { sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "summon minecraft:horse ~ ~ ~ {NoAI:1b,Tame:1b,Tags:[\"shot\"]}"); sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), "ride @s mount @e[tag=shot,limit=1]"); }); stage = 715; wait = 40; }
+            case 715 -> { shot(mc, "cattail_11_ride"); tailCommands(mc, p, "ride @s dismount", "kill @e[tag=shot]", "item replace entity @s armor.chest with minecraft:elytra"); stage = 716; wait = 30; }
+            case 716 -> { shot(mc, "cattail_12_elytra_still"); tailMove = "back"; stage = 717; wait = 10; }
+            case 717 -> { shot(mc, "cattail_13_elytra_back"); tailCommands(mc, p, "tp @s ~ ~90 ~ 0 0"); tailMove = "still"; stage = 718; wait = 8; }
+            case 718 -> { tailMove = "glide"; stage = 719; wait = 30; }
+            case 719 -> { shot(mc, "cattail_14_glide"); tailMove = "glideback"; stage = 720; wait = 12; }
+            case 720 -> { shot(mc, "cattail_15_glide_back"); tailMove = "dive"; stage = 721; wait = 14; }
+            case 721 -> { shot(mc, "cattail_16_dive"); tailMove = "still"; stage = 722; wait = 80; }
+            case 722 -> { p.setXRot(0); tailCommands(mc, p, "item replace entity @s armor.chest with air", "effect give @s water_breathing 60 0 true", "fill ~-6 ~ ~-3 ~4 ~7 ~28 minecraft:water", "tp @s ~ ~3 ~ 0 0"); stage = 723; wait = 25; }
+            case 723 -> { shot(mc, "cattail_17_float"); tailMove = "swim"; stage = 724; wait = 25; }
+            case 724 -> { shot(mc, "cattail_18_swim"); tailMove = "swimback"; stage = 725; wait = 12; }
+            case 725 -> { shot(mc, "cattail_19_swim_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -1164,6 +1199,39 @@ public final class ClientShot {
     private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();
         if (server != null) server.execute(() -> { var sp = server.getPlayerList().getPlayer(p.getUUID()); if (sp != null) what.accept(sp); });
+    }
+
+    /** What the Black Cat does in the tail scene; null = the scene is off. */
+    private static String tailMove;
+
+    private static void tailCommands(Minecraft mc, Player p, String... commands) {
+        onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
+    }
+
+    /** A camera three blocks beside (or behind) the player, and the movement itself: with another camera the keys do not move the player. */
+    private static void tailCamera(Minecraft mc, Player p) {
+        if ("run".equals(tailMove)) { p.setSprinting(true); p.setYRot(0); p.setDeltaMovement(0, p.getDeltaMovement().y, 0.28); }
+        if ("turn".equals(tailMove)) { p.setYRot(p.getYRot() + 25); p.setYHeadRot(p.getYRot()); p.setYBodyRot(p.getYRot()); }
+        if (tailMove.startsWith("swim")) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, 0.18); }
+        if (tailMove.startsWith("glide") || "dive".equals(tailMove)) {
+            boolean dive = "dive".equals(tailMove);
+            if (!p.isFallFlying()) { p.startFallFlying(); onServer(mc, p, sp -> sp.startFallFlying()); }
+            p.setXRot(dive ? 60 : 5);
+            p.setDeltaMovement(0, dive ? -0.9 : -0.1, dive ? 0.5 : 0.9);
+        }
+        mc.options.keyShift.setDown("sneak".equals(tailMove));
+        boolean back = tailMove.endsWith("back") || "turn".equals(tailMove), flat = p.isFallFlying() || p.isVisuallySwimming();
+        var cam = new net.minecraft.world.entity.decoration.ArmorStand(mc.level, p.getX() - (back ? 0 : flat ? 3.6 : 3), p.getY() - (flat ? 1.3 : 0.6), p.getZ() - (back ? 3 : flat ? -0.4 : 0.4));
+        cam.addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.NIGHT_VISION, 600));                 // to see under water
+        mc.gui.getChat().clearMessages(false);
+        cam.setYRot(back ? 0 : -90);
+        cam.yRotO = cam.getYRot();
+        cam.setYHeadRot(cam.getYRot());
+        cam.yHeadRotO = cam.yBodyRot = cam.yBodyRotO = cam.getYRot();
+        var v = p.getDeltaMovement();
+        cam.setDeltaMovement(v);
+        cam.xo = cam.xOld = cam.getX() - (p.getX() - p.xo); cam.yo = cam.yOld = cam.getY() - (p.getY() - p.yo); cam.zo = cam.zOld = cam.getZ() - (p.getZ() - p.zo);
+        mc.setCameraEntity(cam);
     }
 
     /** A rule of New Order pressed and held for its full second. */

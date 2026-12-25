@@ -104,6 +104,7 @@ jobs:
           if [[ "$COMMIT_MESSAGE" == *"[shot-looks]"* ]]; then export CLIENTSHOT_SCENE=looks; LIMIT=45m; fi      # 16 looks and 52 move effects: more pictures, more time
           if [[ "$COMMIT_MESSAGE" == *"[shot-relics]"* ]]; then export CLIENTSHOT_SCENE=relics; fi
           if [[ "$COMMIT_MESSAGE" == *"[shot-crossbows]"* ]]; then export CLIENTSHOT_SCENE=crossbows; fi
+          if [[ "$COMMIT_MESSAGE" == *"[shot-cattail]"* ]]; then export CLIENTSHOT_SCENE=cattail; fi
           # a hard 20 minute limit: a game that failed to load must not hang the job for an hour
           timeout --signal=KILL $LIMIT xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClient -Pclientshot --no-daemon --console=plain 2>&1 | tee client.log || true
           pkill -9 java || true
