@@ -316,6 +316,12 @@ public final class ClientShot {
                 mc.options.hideGui = true;
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
                 relicIds = remadeItems(mc);
+                for (var it : net.minecraft.core.registries.BuiltInRegistries.ITEM) {                 // an item with a builtin/entity model and nobody to draw it is invisible in the hand
+                    var id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(it);
+                    if (id.getNamespace().equals("anime_multiverse") && mc.getItemRenderer().getItemModelShaper().getItemModel(it).isCustomRenderer()
+                            && net.neoforged.neoforge.client.extensions.common.IClientItemExtensions.of(it).getCustomRenderer().getClass() == net.minecraft.client.renderer.BlockEntityWithoutLevelRenderer.class) say("relics: INVISIBLE " + id.getPath());
+                }
+                mc.options.fov().set(60);
                 relicY = p.getBlockY() + 40;
                 relicRun(mc, p, "time set noon", "gamerule doDaylightCycle false", "gamemode spectator @s", "tp @s 0.5 " + relicY + " 0.5 0 0", "fill -16 " + (relicY - 9) + " 12 17 " + (relicY + 12) + " 12 minecraft:gray_concrete");
                 stage = 401;
@@ -324,6 +330,7 @@ public final class ClientShot {
             case 401 -> {
                 if (relicPage * 28 >= relicIds.size()) {
                     relicRun(mc, p, "kill @e[tag=relicshot]", "fill -8 " + (relicY - 1) + " -4 8 " + (relicY - 1) + " 8 minecraft:gray_concrete", "tp @s 0.5 " + relicY + " 0.5 0 0", "gamemode creative @s");
+                    mc.options.fov().set(50);
                     relicPage = 0;
                     stage = 403;
                     wait = 40;
@@ -343,7 +350,7 @@ public final class ClientShot {
                 if (relicPage * 5 >= RELIC_HELD.length) { relicRun(mc, p, "kill @e[tag=relicshot]", "clear @s", "give @s minecraft:arrow 64"); relicPage = 0; stage = 405; wait = 20; break; }
                 java.util.List<String> run = new java.util.ArrayList<>(List.of("kill @e[tag=relicshot]"));
                 for (int k = 0; k < 5 && relicPage * 5 + k < RELIC_HELD.length; k++)
-                    run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 5.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[215f,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
+                    run.add(String.format(java.util.Locale.ROOT, "summon minecraft:armor_stand %.2f %d 5.5 {ShowArms:1b,NoBasePlate:1b,NoGravity:1b,Rotation:[250f,0f],Tags:[\"relicshot\"],Pose:{RightArm:[-20f,0f,0f]},HandItems:[{id:\"anime_multiverse:%s\",count:1},{}]}",
                             0.5 + 2.1 * (2 - k), relicY, RELIC_HELD[relicPage * 5 + k]));
                 relicRun(mc, p, run.toArray(new String[0]));
                 stage = 404;
@@ -356,11 +363,14 @@ public final class ClientShot {
                 p.stopUsingItem();
                 relicRun(mc, p, "item replace entity @s weapon.mainhand with anime_multiverse:" + RELIC_USED[relicPage]);
                 mc.options.setCameraType(CameraType.FIRST_PERSON);
+                mc.options.hideGui = false;                                                      // the hand is not drawn with the screen hidden
+                mc.gui.getChat().clearMessages(false);
+                mc.options.fov().set(70);
                 stage = 406;
                 wait = 30;
             }
             case 406 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_1"); mc.options.keyUse.setDown(true); if (mc.gameMode != null) mc.gameMode.useItem(p, net.minecraft.world.InteractionHand.MAIN_HAND); stage = 407; wait = 30; }
-            case 407 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_2"); mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); stage = 408; wait = 6; }
+            case 407 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_2"); mc.options.hideGui = true; mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); mc.options.fov().set(35); stage = 408; wait = 6; }
             case 408 -> { shot(mc, "relics_used_" + RELIC_USED[relicPage] + "_3"); mc.options.keyUse.setDown(false); relicPage++; stage = 405; wait = 10; }
             case 300 -> {                                                                    // New Order: menus, the game rules page and the orders in the world (commit token [shot-neworder])
                 onServer(mc, p, sp -> {

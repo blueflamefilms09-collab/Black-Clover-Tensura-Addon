@@ -59,3 +59,5 @@
 - Left out of the old looks, owner said yes: the trophies' crystal, the face on the Aegis of the Abyss, the diamond on the Bastion Aegis and the Monolith Shield, the smooth cores.
 - Tests changed because they measured the old meshes: quad format and count floors (cores, trophies, greed, bat, storm staff, zephyr, shishou, wave 71 and 78, Belial), bow length limit 1.40 -> 1.45, the 12 small blades are checked on their one mesh, Thunderbolts left out of the 1024 skin checks.
 - Changelog text: 'All 359 remaining weapons, relics and hand items have new hand-built looks with moving parts; the old looks are one setting away.'
+- Fixed, older than this lane: Dark Master Staff, Death Gaze, Elder's Spear, Nameless Sceptre and Loki's Scepter were never on the renderer's list, so they were invisible in the hand (seen in the first client run). The scene `[shot-relics]` now also logs every item of the mod that has a 3D model and nobody to draw it.
+- `tools/relics/display_presets.py --apply` was NOT used for the 359: it would also rewrite hand-tuned shields; the new meshes keep the old lengths, so the old first-person presets stay.

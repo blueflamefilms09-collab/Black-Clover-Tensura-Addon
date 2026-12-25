@@ -97,6 +97,7 @@ public class WeaponRenderer extends BlockEntityWithoutLevelRenderer {
             com.newuniverse.nusmp.arena.ArenaSystem.HOURGLASS,      // 1.46.0: the Hourglass of the Final Hour
             com.newuniverse.nusmp.labyrinth.mega.guard.GuardRegistry.MANA_CORE,      // 1.54.0: the Mana Core of a Mega-Dungeon sector's Guardian
             com.newuniverse.nusmp.arc.world.ArcWorldItems.CHRONICLE_SIGIL,      // 1.61.0: the Chronicle Sigil
+            NUItems.DARK_MASTER_STAFF, NUItems.DEATH_GAZE, NUItems.ELDERS_SPEAR, NUItems.NAMELESS_SCEPTRE,      // the four Nameless dungeon weapons had a mesh but were never in this list: invisible
             NUItems.WAXING_MOONBLADE, NUItems.WANING_MOONBLADE);      // 6.77.0 (owner: the Waxing Moonblade was invisible): 6.21.0 gave them a mesh and a builtin/entity model but never this list
 
     /** 1.24.0: the old list plus every 3D relic of Relics of Many Worlds. */
