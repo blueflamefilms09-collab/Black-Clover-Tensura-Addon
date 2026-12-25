@@ -106,7 +106,7 @@ public final class OfaLayer extends AbstractVfxLayer {
                 int cubes = Math.round(inst.power * 8);
                 for (int side = -1; side <= 1; side += 2)
                     for (int n = 0; n < cubes; n++)
-                        mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.16f)).add(0, 0.06f + n * 0.1f, 0), 0.085f - n * 0.003f, inst.power >= 1f ? 0x99FFF0E0 : 0x88FF3A2E);
+                        mesh.cube(new Vector3f(at).add(new Vector3f(right).mul(side * 0.15f)).add(0, 0.08f + n * 0.095f, 0), 0.165f - n * 0.004f, inst.power >= 1f ? 0x66FFF0E0 : 0x55FF3A2E);   // wider than the leg, so it shows
             }
             case OfaRules.FX_GEAR -> {                                        // blue sparks at the hair, a thin blue line with a hard corner behind
                 float yaw = inst.followYaw(ctx);
