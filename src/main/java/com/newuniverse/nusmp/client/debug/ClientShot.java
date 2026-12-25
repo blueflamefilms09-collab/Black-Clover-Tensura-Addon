@@ -577,7 +577,11 @@ public final class ClientShot {
             case 722 -> { p.setXRot(0); tailCommands(mc, p, "item replace entity @s armor.chest with air", "effect give @s water_breathing 60 0 true", "fill ~-6 ~ ~-3 ~4 ~7 ~28 minecraft:water", "tp @s ~ ~3 ~ 0 0"); stage = 723; wait = 25; }
             case 723 -> { shot(mc, "cattail_17_float"); tailMove = "swim"; stage = 724; wait = 25; }
             case 724 -> { shot(mc, "cattail_18_swim"); tailMove = "swimback"; stage = 725; wait = 12; }
-            case 725 -> { shot(mc, "cattail_19_swim_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
+            case 725 -> { shot(mc, "cattail_19_swim_back"); tailMove = "still"; tailCommands(mc, p, "tp @s ~30 -60 ~ 0 0"); stage = 726; wait = 30; }
+            case 726 -> { tailCommands(mc, p, "fill ~-1 ~1 ~-2 ~1 ~1 ~14 minecraft:glass"); stage = 727; wait = 30; }     // a gap one block high: the game itself makes the player crawl
+            case 727 -> { shot(mc, "cattail_20_crawl_still"); say("cattail: crawling " + p.isVisuallySwimming() + ", in water " + p.isInWater()); tailMove = "crawl"; stage = 728; wait = 25; }
+            case 728 -> { shot(mc, "cattail_21_crawl"); tailMove = "crawlback"; stage = 729; wait = 10; }
+            case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -1164,6 +1168,7 @@ public final class ClientShot {
         if ("run".equals(tailMove)) { p.setSprinting(true); p.setYRot(0); p.setDeltaMovement(0, p.getDeltaMovement().y, 0.28); }
         if ("turn".equals(tailMove)) { p.setYRot(p.getYRot() + 25); p.setYHeadRot(p.getYRot()); p.setYBodyRot(p.getYRot()); }
         if (tailMove.startsWith("swim")) { p.setSprinting(true); p.setSwimming(true); p.setPose(net.minecraft.world.entity.Pose.SWIMMING); p.setDeltaMovement(0, 0, 0.18); }
+        if (tailMove.startsWith("crawl")) p.setDeltaMovement(0, p.getDeltaMovement().y, 0.1);
         if (tailMove.startsWith("glide") || "dive".equals(tailMove)) {
             boolean dive = "dive".equals(tailMove);
             if (!p.isFallFlying()) { p.startFallFlying(); onServer(mc, p, sp -> sp.startFallFlying()); }
