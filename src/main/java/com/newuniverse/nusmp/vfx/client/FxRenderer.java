@@ -79,6 +79,14 @@ public final class FxRenderer {
         }
     }
 
+    /** The FX shader standing still: vanilla's position-texture-colour without its cut at a tenth alpha (that one while ours did not load). */
+    static ShaderInstance softShader() {
+        if (shader == null) return GameRenderer.getPositionTexColorShader();
+        shader.safeGetUniform("FxShimmer").set(0f);
+        shader.safeGetUniform("FxPulse").set(0f);
+        return shader;
+    }
+
     public static boolean handles(com.newuniverse.nusmp.vfx.VfxShape shape) { return shape.name().startsWith("FX_"); }
 
     public static void spawn(VfxPayload p) {

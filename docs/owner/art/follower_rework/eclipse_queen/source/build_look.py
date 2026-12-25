@@ -131,7 +131,7 @@ def gown():
     P = lambda F, S: {"front": F, "back": F, "left": S, "right": S, "top": ["k" * len(F[0])] * len(S[0]), "bottom": ["r" * len(F[0])] * len(S[0])}
     a.box(R, [-7.5, 12.6, -.6], [4, 5, 4], P(["kkkk"] * 4 + ["yyyy"], ["kkkk"] * 4 + ["yyyy"]), .12, [14, 0, 0], [-5.5, 17, 1], seed=7)
     a.box(R, [-8.0, 9.2, 1.2], [5, 6, 2], P(["kkkkk"] * 5 + ["yyyyy"], ["kk"] * 5 + ["yy"]), .05, [48, 0, 0], [-5.5, 15.2, 2.2], seed=8)
-    a.box(R, [-7.5, 14.5, -2.5], [4, 1, 5], {f: ["y" * n] for f, n in (("front", 4), ("back", 4), ("left", 5), ("right", 5))} | {"top": ["gggg"] * 5, "bottom": ["gggg"] * 5}, .12, seed=9)
+    a.box(R, [-7.5, 14.5, -2.5], [4, 1, 5], {f: ["y" * n] for f, n in (("front", 4), ("back", 4), ("left", 5), ("right", 5))} | {"top": ["gggg"] * 5, "bottom": ["gggg"] * 5}, .16, seed=9)       # a hair wider than the sleeve, or both flicker
     # the gown: a front half on each leg that parts when they walk, side panels, the phases of the moon on the middle panel, a train
     mid = ["kGqqk", "kGqqk", "kGqqk", "kkkkk", "kGGGk", "kGGGk", "kGGGk", "kkkkk", "kqqGk", "kqqGk", "kqqGk", "yyyyy"]      # waxing, full, waning: the dark side stays bronze
     a.box(B, [-2.5, .4, -3.7], [5, 12, 1], art(mid, side="k"), 0, [-6, 0, 0], [0, 12.6, -3.2], seed=10, mirror=False)

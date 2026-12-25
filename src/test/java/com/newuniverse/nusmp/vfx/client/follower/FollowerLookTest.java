@@ -78,6 +78,26 @@ class FollowerLookTest {
         assertEquals(20f, FollowerLookPose.clicks(19.9f, 10), 1e-4f);
     }
 
+    /** A piece without thickness has two faces; in exactly one plane they flicker through each other. */
+    @Test
+    void noTwoSidesLieInOnePlane() throws IOException {
+        for (var e : all().entrySet()) for (FollowerLookData.Run r : e.getValue().runs) {
+            java.util.Map<String, float[]> seen = new java.util.HashMap<>();
+            if (!r.add) for (int q = 0; q < r.count; q++) {
+                double x = 0, y = 0, z = 0;
+                for (int k = q * 20; k < q * 20 + 20; k += 5) { x += r.vertex[k]; y += r.vertex[k + 1]; z += r.vertex[k + 2]; }
+                float[] n = {r.normal[q * 3], r.normal[q * 3 + 1], r.normal[q * 3 + 2]}, o = seen.put(r.group[q] + " " + Math.round(x * 5000) + " " + Math.round(y * 5000) + " " + Math.round(z * 5000) + " " + Math.round(area(r, q) * 1e5), n);
+                if (o != null) assertTrue(n[0] * o[0] + n[1] * o[1] + n[2] * o[2] > -0.9f, e.getKey() + " " + e.getValue().name(r.group[q]) + " " + x / 4 + " " + y / 4 + " " + z / 4);
+            }
+        }
+    }
+
+    private static double area(FollowerLookData.Run r, int q) {
+        int k = q * 20;
+        double ax = r.vertex[k + 10] - r.vertex[k], ay = r.vertex[k + 11] - r.vertex[k + 1], az = r.vertex[k + 12] - r.vertex[k + 2], bx = r.vertex[k + 15] - r.vertex[k + 5], by = r.vertex[k + 16] - r.vertex[k + 6], bz = r.vertex[k + 17] - r.vertex[k + 7];
+        return Math.sqrt(Math.pow(ay * bz - az * by, 2) + Math.pow(az * bx - ax * bz, 2) + Math.pow(ax * by - ay * bx, 2)) / 2;
+    }
+
     /** The breath of the dragon opens the jaw, and the jaw closes again once the move no longer turns it. */
     @Test
     void aMoveTurnsTheGroupItNames() throws IOException {

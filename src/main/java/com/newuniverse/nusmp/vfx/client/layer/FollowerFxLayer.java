@@ -208,12 +208,12 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
             int k = i * 8;
             turn(a, mesh.halo[k], mesh.halo[k + 1], mesh.halo[k + 2], bx, by, bz, sin, cos);
             float size = mesh.halo[k + 6], strength = mesh.halo[k + 7];
-            if (!mesh.haloLine[i]) { VfxBloom.glow(ctx, buf, a, size, mesh.haloCol[i], strength); continue; }
+            if (!mesh.haloLine[i]) { VfxBloom.glow(ctx, buf, VfxTextures.GLOW_SOFT, a, size, mesh.haloCol[i], strength); continue; }
             turn(b, mesh.halo[k + 3], mesh.halo[k + 4], mesh.halo[k + 5], bx, by, bz, sin, cos);
             float l = a.distance(b), more = l < 1e-3f ? 0f : size / 2 / l;             // the light runs a little past both ends
             float ex = (b.x - a.x) * more, ey = (b.y - a.y) * more, ez = (b.z - a.z) * more;
             int col = VfxVertexBuffer.withAlpha(mesh.haloCol[i], 0.6f * strength);
-            buf.beam(ctx, VfxTextures.GLOW, VfxBlend.ADD, a.sub(ex, ey, ez), b.add(ex, ey, ez), size, size, 1, 0, col, col);
+            buf.beam(ctx, VfxTextures.GLOW_SOFT, VfxBlend.ADD, a.sub(ex, ey, ez), b.add(ex, ey, ez), size, size, 1, 0, col, col);
         }
     }
 

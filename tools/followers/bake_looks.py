@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.abspath(os.path.join(HERE, "..", "..")); ART = os.path.join(ROOT, "docs", "owner", "art", "follower_rework"); ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "anime_multiverse")
 sys.path[:0] = [HERE, os.path.join(ART, "_tool")]
 LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body"); V = lambda *a: np.array(a, float)
-unit = lambda v: v / max(1e-12, np.linalg.norm(v)); FLIP = V(1, -1, -1)
+unit = lambda v: v / max(1e-12, np.linalg.norm(v)); FLIP = V(1, -1, -1); GRID = np.stack(np.meshgrid(*[np.linspace(.02, .98, 24)] * 2), -1).reshape(-1, 2)
 
 def g(name, sel, sway=(0, 0, 0), T=60, late=0, out=0, pivot=None, bob=(0, 0, 0), bobT=60, bobLate=0, up=0, spin=None, walk=None, hang=0, parent=None):
     """one moving group. sel: a bone name, or (file, bone, first cube, last cube[, "r" / "l" = only that side]). sway in degrees about the world's x (hanging cloth goes back), y, z (hanging cloth goes to its left);
@@ -104,7 +104,31 @@ class Look:
         import preview; self.P = getattr(self.m, "P", None) or getattr(self.m, "pv", None) or getattr(self.m, "p", None) or preview; self.sr = self.P.sr; self.slim = bool(self.spec.get("slim")) or card == "void_fletcher"
         self.pivot = {"head": V(0, 24, 0), "body": V(0, 24, 0), "arm_r": V(-5, 21.5 if self.slim else 22, 0), "arm_l": V(5, 21.5 if self.slim else 22, 0), "leg_r": V(-1.9, 12, 0), "leg_l": V(1.9, 12, 0)}
         for i, l in enumerate(LIMBS): self.group("", l)                    # groups 0..5: what sits still on each limb
-        self.pieces(); self.weapon(); self.check()
+        self.pieces(); self.weapon(); self.part(); self.check()
+    def part(self):
+        """the two sides of a piece without thickness lie in one plane and would flicker through each other: each moves out by a thirtieth of a pixel, and the light painted on it goes along"""
+        Q = self.quads; mid = np.array([q[3].mean(0) for q in Q]); nor = np.array([q[6] for q in Q]); area = np.array([q[7] for q in Q]); grp = np.array([q[2] for q in Q]); solid = np.array([q[0] == 0 for q in Q]); out = set()
+        for i in np.flatnonzero(solid):
+            if not (solid & (grp == grp[i]) & (nor @ nor[i] < -.999) & (np.abs(area - area[i]) < 1e-6) & (np.abs(mid - mid[i]).max(1) < 1e-5)).any(): continue
+            d = mid - mid[i]; h = d @ nor[i]; out |= set(np.flatnonzero((grp == grp[i]) & (nor @ nor[i] > .999) & (h > -1e-4) & (h < .003) & (np.linalg.norm(d - np.outer(h, nor[i]), axis=1) < 1e-3)))
+        for i in out: self.quads[i] = (*Q[i][:3], Q[i][3] + Q[i][6] * .002, *Q[i][4:])
+        # sides of two boxes in one plane, looking the same way: the later box is the detail and lies a sixtieth of a pixel higher
+        Q = self.quads; pts = np.array([q[3] for q in Q]); at = np.einsum("ij,ij->i", pts[:, 0], nor); size = np.sqrt(((pts - pts.mean(1)[:, None]) ** 2).sum(2).max(1)); mid = pts.mean(1); solid = np.array([q[0] < 2 for q in Q]); level = np.zeros(len(Q))
+        for j in np.flatnonzero(solid):
+            near = np.flatnonzero(solid[:j] & (grp[:j] == grp[j]) & (nor[:j] @ nor[j] > .9999) & (np.abs(pts[:j, 0] @ nor[j] - at[j]) < 4e-4) & (np.linalg.norm(mid[:j] - mid[j], axis=1) < size[:j] + size[j]))
+            level[j] = max([level[i] + 1 for i in near if self.overlap(Q[i], Q[j])], default=0)
+        for j in np.flatnonzero(level):
+            d = mid - mid[j]; h = d @ nor[j]
+            for i in np.flatnonzero((grp == grp[j]) & (nor @ nor[j] > .999) & (h > -1e-4) & (h < .003) & (np.linalg.norm(d - np.outer(h, nor[j]), axis=1) < 1e-3) & (~solid | (np.arange(len(Q)) == j))): self.quads[i] = (*self.quads[i][:3], self.quads[i][3] + nor[j] * .001 * level[j], *self.quads[i][4:])
+        if self.card == "grace_of_the_first_dawn":                                    # white feathers turned from the sun went dark grey in the game: they take a part of the light from above
+            self.quads = [(*q[:6], unit(2 * q[6] + V(0, -1, 0)), q[7]) if self.groups[q[2]]["name"] == "wing" else q for q in self.quads]
+    def overlap(self, a, b):
+        """do two faces in one plane show different colours in the same place (more than a third of a square pixel)?"""
+        P = b[3][0] + GRID[:, :1] * (b[3][1] - b[3][0]) + GRID[:, 1:] * (b[3][3] - b[3][0]); see = []
+        for q in (a, b):
+            e = np.stack([q[3][1] - q[3][0], q[3][3] - q[3][0]], 1); k = np.linalg.lstsq(e, (P - q[3][0]).T, rcond=None)[0].T; im = self.images[q[5]][1]
+            c = im[tuple(np.clip((q[4][0] + k[:, :1] * (q[4][1] - q[4][0]) + k[:, 1:] * (q[4][3] - q[4][0])).astype(int), 0, (im.shape[1] - 1, im.shape[0] - 1)).T[::-1])].astype(int); see.append((((k > .001) & (k < .999)).all(1) & (c[:, 3] > 25), c[:, :3]))
+        return (see[0][0] & see[1][0] & (np.abs(see[0][1] - see[1][1]).sum(1) > 30)).mean() * b[7] * 256 > .3
     def at(self, p): return os.path.join(ASSETS, p[7:]) if p.startswith("assets:") else os.path.join(self.base, p)
     def image(self, key, im):
         for i, (k, _) in enumerate(self.images):

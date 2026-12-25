@@ -293,7 +293,7 @@ public final class VfxVertexBuffer {
             // 1.105.0 (docs/vfx_square_bug.md): every batch sets the whole state it depends on itself (shader, colour modulator, depth, cull, texture, blend), so nothing a draw before it left behind
             // (a modulator, a disabled blend, a texture bound to unit 0) can reach it; the texture goes through the guard (a missing or opaque flat sprite becomes the generated soft circle).
             ResourceLocation tex = guard(b.texture, b.blend);
-            RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
+            RenderSystem.setShader(b.texture == VfxTextures.GLOW_SOFT ? FxRenderer::softShader : GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
             RenderSystem.depthMask(false);
             RenderSystem.disableCull();

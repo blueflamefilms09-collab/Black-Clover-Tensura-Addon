@@ -212,7 +212,7 @@ public final class FollowerLook {
             boolean turns = fx != null && !fx.turns.isEmpty();
             if (turns) for (int g = 0; g < d.groups(); g++) {
                 float[] r = fx.turns.get(d.name(g));
-                float t = cast.time(partial), w = Mth.clamp((fx.ticks - t) / 3f, 0f, 1f);
+                float t = cast.time(partial), w = Mth.clamp(Math.min(t, fx.ticks - t) / 3f, 0f, 1f);
                 if (r != null) for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = fx.slide(r, a, t) * w;
             }
             moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
