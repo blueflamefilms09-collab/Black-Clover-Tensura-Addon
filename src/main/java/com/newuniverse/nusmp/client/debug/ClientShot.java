@@ -183,7 +183,7 @@ public final class ClientShot {
                 }
                 WornTrace.Seen seen = WornTrace.of(p.getUUID());
                 say("trace: " + (seen == null ? "LAYER NEVER REACHED" : "frames " + seen.frames + ", found " + seen.found + ", planned " + seen.planned + ", drawn " + seen.drawn + ", ensembles " + seen.ensembles));
-                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : 7;          // the follower scene alone: commit message token [shot-followers]
+                stage = "looks".equals(System.getenv("CLIENTSHOT_SCENE")) ? 540 : "followers".equals(System.getenv("CLIENTSHOT_SCENE")) ? 12 : "pact".equals(System.getenv("CLIENTSHOT_SCENE")) ? 60 : "newui".equals(System.getenv("CLIENTSHOT_SCENE")) ? 200 : "avatars".equals(System.getenv("CLIENTSHOT_SCENE")) ? 100 : "neworder".equals(System.getenv("CLIENTSHOT_SCENE")) ? 300 : "blackcat".equals(System.getenv("CLIENTSHOT_SCENE")) ? 400 : "tower".equals(System.getenv("CLIENTSHOT_SCENE")) ? 500 : "held".equals(System.getenv("CLIENTSHOT_SCENE")) ? 520 : "relics".equals(System.getenv("CLIENTSHOT_SCENE")) || XBOWS ? 600 : "cattail".equals(System.getenv("CLIENTSHOT_SCENE")) ? 700 : "grimoires".equals(System.getenv("CLIENTSHOT_SCENE")) ? 800 : "djinn".equals(System.getenv("CLIENTSHOT_SCENE")) ? 820 : 7;          // the follower scene alone: commit message token [shot-followers]
                 wait = 20;
             }
             case 7 -> {                                                                      // the numbered undead: cast on the integrated server, asked about on the real client
@@ -582,6 +582,7 @@ public final class ClientShot {
             case 727 -> { shot(mc, "cattail_20_crawl_still"); say("cattail: crawling " + p.isVisuallySwimming() + ", in water " + p.isInWater()); tailMove = "crawl"; stage = 728; wait = 25; }
             case 728 -> { shot(mc, "cattail_21_crawl"); tailMove = "crawlback"; stage = 729; wait = 10; }
             case 729 -> { shot(mc, "cattail_22_crawl_back"); tailMove = null; mc.setCameraEntity(p); stage = 99; wait = 10; }
+            case 820 -> { int w = DjinnShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }         // the Djinns (commit token [shot-djinn])
             case 800 -> { int w = GrimoireShots.next(mc, p); if (w > 0) wait = w; else { stage = 99; wait = 10; } }      // the clover grimoires (commit token [shot-grimoires])
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
@@ -1152,7 +1153,7 @@ public final class ClientShot {
         onServer(mc, p, sp -> { for (String c : commands) sp.server.getCommands().performPrefixedCommand(sp.createCommandSourceStack().withPermission(2), c); });
     }
 
-    private static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
+    static void onServer(Minecraft mc, net.minecraft.world.entity.player.Player p, java.util.function.Consumer<net.minecraft.server.level.ServerPlayer> what) {
         var server = mc.getSingleplayerServer();
         if (server != null) server.execute(() -> { var sp = server.getPlayerList().getPlayer(p.getUUID()); if (sp != null) what.accept(sp); });
     }
