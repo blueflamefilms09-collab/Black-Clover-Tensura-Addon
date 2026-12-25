@@ -23990,5 +23990,13 @@
   "anime_multiverse.tower.sure": "Bind %s for good?",
   "anime_multiverse.tower.sure.what": "The tower rolls your class, kingdom, blood and leaves, and the book flies to you. There is no second choice.",
   "anime_multiverse.tower.sure.yes": "Bind it",
-  "anime_multiverse.tower.sure.no": "Not yet"
+  "anime_multiverse.tower.sure.no": "Not yet",
+  "advancement.anime_multiverse.mha.ofa_fajin.title": "Wound Up",
+  "advancement.anime_multiverse.mha.ofa_fajin.desc": "\"Store it, then let it all out.\" Use Fa Jin.",
+  "advancement.anime_multiverse.mha.ofa_gear.title": "Shift Up",
+  "advancement.anime_multiverse.mha.ofa_gear.desc": "\"Second gear. Keep up if you can.\" Use Gearshift.",
+  "advancement.anime_multiverse.mha.ofa_return.title": "Return to Sender",
+  "advancement.anime_multiverse.mha.ofa_return.desc": "\"You dropped these.\" Send caught shots back with Gearshift.",
+  "anime_multiverse.skill.mode.ofa.fajin": "Fa Jin",
+  "anime_multiverse.skill.mode.ofa.gearshift": "Gearshift"
 }

@@ -466,7 +466,11 @@ public final class ClientShot {
             case 624 -> { shot(mc, "ofa_13_sense_dodge"); smoke(mc, p, 0); stage = 625; wait = 40; }
             case 625 -> { shot(mc, "ofa_14_smoke"); mc.options.setCameraType(CameraType.FIRST_PERSON); stage = 626; wait = 10; }
             case 626 -> { shot(mc, "ofa_15_smoke_inside"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); smoke(mc, p, 12); stage = 627; wait = 40; }
-            case 627 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 99; wait = 10; }
+            case 627 -> { shot(mc, "ofa_16_full_blast"); onServer(mc, p, sp -> sp.setGameMode(net.minecraft.world.level.GameType.CREATIVE)); stage = 628; wait = 260; }
+            case 628 -> { mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT); p.setXRot(5); faJin(mc, p); stage = 629; wait = 10; }
+            case 629 -> { shot(mc, "ofa_17_fajin"); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); p.setXRot(15); gear(mc, p, 3, 0); stage = 630; wait = 12; }
+            case 630 -> { shot(mc, "ofa_18_gear"); gear(mc, p, 0, 12); stage = 631; wait = 6; }
+            case 631 -> { shot(mc, "ofa_19_shift"); stage = 99; wait = 10; }
             case 200 -> {                                                                    // the new F7 menu (commit token [shot-newui]): give a few skills, so the Skills page has groups
                 var srv = mc.getSingleplayerServer();
                 if (srv != null) srv.execute(() -> {                                              // learning costs magicule: fill up first
@@ -1159,6 +1163,55 @@ public final class ClientShot {
             i.markDirty();
             var zombies = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
             say("ofa: smoke held " + held + " zombies " + zombies.size() + " blind " + zombies.stream().filter(z -> z.hasEffect(net.minecraft.world.effect.MobEffects.BLINDNESS)).count());
+        });
+    }
+
+    /** Eight real crouches. */
+    private static void faJin(Minecraft mc, net.minecraft.world.entity.player.Player p) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            for (int n = 0; n < 8; n++) {
+                sp.setShiftKeyDown(true);
+                com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+                sp.setShiftKeyDown(false);
+                com.newuniverse.nusmp.skill.OfaFaJin.tick(sp);
+            }
+            say("ofa: fajin charge " + sp.getPersistentData().getInt("nusmp_ofa_fajin"));
+        });
+    }
+
+    /** Gearshift: {@code taps} gears up, then a hold of {@code held} ticks on a still zombie. */
+    private static void gear(Minecraft mc, net.minecraft.world.entity.player.Player p, int taps, int held) {
+        mc.gui.clear();
+        mc.gui.getChat().clearMessages(false);
+        mc.getToasts().clear();
+        onServer(mc, p, sp -> {
+            var i = com.newuniverse.nusmp.skill.OneForAllSkill.of(sp);
+            if (i == null) return;
+            var skill = (com.newuniverse.nusmp.skill.OneForAllSkill) i.getSkill();
+            var cmd = sp.getServer().getCommands();
+            var src = sp.createCommandSourceStack().withPermission(4).withSuppressedOutput();
+            if (held > 0) {
+                cmd.performPrefixedCommand(src, "kill @e[type=zombie]");
+                sp.setYRot(0); sp.setXRot(5);
+                cmd.performPrefixedCommand(src, "execute at @s rotated ~ 0 run summon zombie ^ ^ ^7 {NoAI:1b,ArmorItems:[{},{},{},{id:\"minecraft:iron_helmet\",count:1}]}");
+            }
+            for (int n = 0; n < Math.max(1, taps); n++) {
+                i.setCoolDown(0, 6);
+                if (held > 0) break;
+                skill.onPressed(i, sp, 0, 6);
+                skill.onRelease(i, sp, 0, 0, 6);
+            }
+            if (held > 0) {
+                skill.onPressed(i, sp, 0, 6);
+                skill.onHeld(i, sp, held, 6);
+                skill.onRelease(i, sp, held, 0, 6);
+            }
+            i.markDirty();
+            var z = sp.level().getEntitiesOfClass(net.minecraft.world.entity.monster.Zombie.class, sp.getBoundingBox().inflate(16));
+            say("ofa: gear " + sp.getPersistentData().getInt("nusmp_ofa_gear") + " held " + held + " slowed " + z.stream().filter(o -> o.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SLOWDOWN)).count());
         });
     }
 

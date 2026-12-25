@@ -93,3 +93,8 @@ Not built: Feint, evolved 6 s dodge, theft sleeping a quirk. Worst case: one 16-
 ### Smokescreen (NEW, on #21, not released)
 Opens at 55% mastery. Tap: cloud 6 blocks round, 8 s. Hold: Full Blast, 14 blocks, 12 s. Sneak + press: a small round cloud 7 blocks ahead. Foes inside are blinded, mobs lose the holder. Rain halves it; explosion, Smash, Air Force or Vacuum blows it away. Advancement "Now You See Me".
 Not built: cone shape, faint outlines of foes, drag by moving bodies, hang/slow combos. Worst case: 20 clouds on the server, one search a second each (24 foes), 1 packet a second each, 60 cubes a cloud (at most 360 quads).
+
+### Fa Jin and Gearshift (NEW, on #21, not released); smoke and lightning look changed
+Fa Jin (70%): every crouch stores 1/8; tap spends a quarter on a jump or dash; hold loads the next Smash. Gearshift (90%): tap up, sneak + tap down, hold to catch shots / slow a foe (strike it: Transmission) / lend a friend a gear / hang your smoke / feint; 60 s then recoil. Advancements "Wound Up", "Shift Up", "Return to Sender".
+Smoke is now many small puffs; Full Cowl lightning is thinner while a part other than Smash is selected.
+Not built: the gear and charge icons, stop-dead movement, Transmission's world colours, real knee pose. Worst case: Fa Jin 1 packet a second; Gearshift 2 packets a second + 1 per use, catch looks at shots within 5 blocks once per press.

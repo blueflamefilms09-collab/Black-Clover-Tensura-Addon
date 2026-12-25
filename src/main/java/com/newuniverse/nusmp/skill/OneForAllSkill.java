@@ -27,12 +27,12 @@ import net.minecraft.world.phys.Vec3;
 import java.util.List;
 
 /**
- * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}, Float in {@link OfaFloat}, Danger Sense in {@link OfaSense}, Smokescreen in {@link OfaSmoke}; the other two quirks, the evolved form, the screen and passing it on are not built yet.
+ * One For All (Unique, docs/owner/mha/one_for_all), first piece: the power percentage, Full Cowl and the Smash. Blackwhip is in {@link OfaWhip}, Float in {@link OfaFloat}, Danger Sense in {@link OfaSense}, Smokescreen in {@link OfaSmoke}, Fa Jin in {@link OfaFaJin}, Gearshift in {@link OfaGear}; the rest, the evolved form, the screen and passing it on are not built yet.
  * All decided on the server; a press is at most one search and {@value #MOST} hits.
  */
 public class OneForAllSkill extends NUSkill {
     static final SkillText TEXT = SkillText.of("one_for_all", "One For All",
-            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. At 25% switch to Float: tap to hover, hold to dash. At 40%: Danger Sense warns and dodges while the skill is toggled on (or sneak and press its part). At 55%: Smokescreen; tap for a cloud, hold for Full Blast, sneak and press to send it ahead. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
+            "Unique. Stockpiled strength. Tap: the next Smash (punch, kick, uppercut, headbutt; in the air an axe kick). Hold: Air Force. Sneak and press: spinning kick. Toggle: Full Cowl. At 10% mastery switch to Blackwhip: tap pulls, grapples or saves, hold strikes, sneak and press holds a foe. At 25% switch to Float: tap to hover, hold to dash. At 40%: Danger Sense warns and dodges while the skill is toggled on (or sneak and press its part). At 55%: Smokescreen; tap for a cloud, hold for Full Blast, sneak and press to send it ahead. At 70%: every crouch charges Fa Jin; tap to burst, hold to load your next Smash. At 90%: Gearshift; tap a gear up, sneak and tap down, hold to catch, slow, lend or feint. Hold the One For All power key and scroll to set your percentage. Over your safe limit a Smash costs health.");
 
     private static final String POWER = "OfaPower", STEP = "OfaStep", LAST = "OfaLast", SPOKEN = "OfaSpoken", PART = "OfaPart";
     private static final ResourceLocation COWL = ResourceLocation.fromNamespaceAndPath("anime_multiverse", "ofa_cowl");
@@ -59,10 +59,10 @@ public class OneForAllSkill extends NUSkill {
     private boolean on(LivingEntity e) { return NUGameRules.skillOn(e.level(), NUSkills.ONE_FOR_ALL.getId()); }
 
     // ------------------------------------------------------------------ the parts
-    public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3, SMOKE = 4;
+    public static final int SMASH = 0, WHIP = 1, FLOAT = 2, DANGER = 3, SMOKE = 4, FAJIN = 5, GEAR = 6;
 
     @Override public int getModes(ManasSkillInstance instance) { return OfaRules.parts(masteryFrac(instance)); }
-    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == SMOKE ? "ofa.smokescreen" : mode == DANGER ? "ofa.danger" : mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
+    @Override public String getModeId(ManasSkillInstance i, int mode) { return mode == GEAR ? "ofa.gearshift" : mode == FAJIN ? "ofa.fajin" : mode == SMOKE ? "ofa.smokescreen" : mode == DANGER ? "ofa.danger" : mode == FLOAT ? "ofa.float" : mode == WHIP ? "ofa.blackwhip" : "ofa.smash"; }
 
     /** The part switched to is remembered, so the whips can float round a holder who has Blackwhip selected. */
     @Override public int nextMode(LivingEntity e, ManasSkillInstance i, int mode, boolean reverse) {
@@ -85,13 +85,17 @@ public class OneForAllSkill extends NUSkill {
 
     private static boolean smokeMode(ManasSkillInstance inst, int mode) { return mode == SMOKE && OfaRules.parts(masteryFrac(inst)) > SMOKE; }
 
+    private static boolean faJinMode(ManasSkillInstance inst, int mode) { return mode == FAJIN && OfaRules.parts(masteryFrac(inst)) > FAJIN; }
+    private static boolean gearMode(ManasSkillInstance inst, int mode) { return mode == GEAR && OfaRules.parts(masteryFrac(inst)) > GEAR; }
+
     // ------------------------------------------------------------------ Smash
     @Override
     public void onPressed(ManasSkillInstance inst, LivingEntity e, int key, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p)) return;
         inst.getOrCreateTag().putBoolean(SPOKEN, false);
         remember(inst, mode);
-        if (floatMode(inst, mode)) return;
+        if (floatMode(inst, mode) || faJinMode(inst, mode)) return;
+        if (gearMode(inst, mode)) { if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaGear.shift(inst, p, true); } return; }
         if (smokeMode(inst, mode)) { if (p.isShiftKeyDown()) { inst.getOrCreateTag().putBoolean(SPOKEN, true); OfaSmoke.cast(inst, p, false, true); } return; }
         if (senseMode(inst, mode)) { if (p.isShiftKeyDown()) OfaSense.flip(inst, p); return; }
         if (whipMode(inst, mode)) {
@@ -115,6 +119,8 @@ public class OneForAllSkill extends NUSkill {
         if (heldTicks < OfaRules.AIR_FORCE_HOLD || inst.getOrCreateTag().getBoolean(SPOKEN)) return true;
         inst.getOrCreateTag().putBoolean(SPOKEN, true);
         if (senseMode(inst, mode)) return true;
+        if (faJinMode(inst, mode)) { OfaFaJin.load(p); return true; }
+        if (gearMode(inst, mode)) { OfaGear.hold(inst, p); return true; }
         if (smokeMode(inst, mode)) { OfaSmoke.cast(inst, p, true, false); return true; }
         if (floatMode(inst, mode)) { OfaFloat.dash(inst, p); return true; }
         if (whipMode(inst, mode)) { OfaWhip.strike(inst, p); return true; }
@@ -141,6 +147,8 @@ public class OneForAllSkill extends NUSkill {
     public void onRelease(ManasSkillInstance inst, LivingEntity e, int heldTicks, int keyNumber, int mode) {
         if (!(e instanceof ServerPlayer p) || !p.isAlive() || !on(p) || inst.getOrCreateTag().getBoolean(SPOKEN) || heldTicks >= OfaRules.AIR_FORCE_HOLD) return;
         if (senseMode(inst, mode)) return;
+        if (faJinMode(inst, mode)) { OfaFaJin.burst(inst, p); return; }
+        if (gearMode(inst, mode)) { OfaGear.shift(inst, p, false); return; }
         if (smokeMode(inst, mode)) { OfaSmoke.cast(inst, p, false, false); return; }
         if (floatMode(inst, mode)) { OfaFloat.toggle(inst, p); return; }
         if (whipMode(inst, mode)) { OfaWhip.tap(inst, p); return; }
@@ -193,6 +201,7 @@ public class OneForAllSkill extends NUSkill {
 
     private void strike(ManasSkillInstance inst, ServerPlayer p, List<LivingEntity> foes, int most, int used, double share, OfaRules.Move move) {
         int hits = 0;
+        if (!foes.isEmpty()) share *= 1 + OfaFaJin.take(p);
         for (LivingEntity foe : foes) {
             if (hits >= most) break;
             if (!p.hasLineOfSight(foe)) continue;
@@ -264,7 +273,7 @@ public class OneForAllSkill extends NUSkill {
         set(p, Attributes.ATTACK_DAMAGE, OfaRules.cowlMelee(used));
         set(p, Attributes.MOVEMENT_SPEED, OfaRules.cowlSpeed(used));
         set(p, Attributes.JUMP_STRENGTH, OfaRules.cowlSpeed(used));
-        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position(), 0xFF5CF08A, 12, used / 100f, p.getId(), OfaRules.FX_COWL));
+        VfxSpawn.send(p.serverLevel(), new VfxPayload(VfxShape.ONE_FOR_ALL.ordinal(), p.position(), p.position().add(0, inst.getOrCreateTag().getInt(PART) == SMASH ? 0 : 1, 0), 0xFF5CF08A, 12, used / 100f, p.getId(), OfaRules.FX_COWL));
     }
 
     private static void set(LivingEntity e, net.minecraft.core.Holder<net.minecraft.world.entity.ai.attributes.Attribute> a, double v) {
@@ -282,7 +291,7 @@ public class OneForAllSkill extends NUSkill {
     @Override
     public void onForgetSkill(ManasSkillInstance inst, LivingEntity e) {
         super.onForgetSkill(inst, e);
-        if (e instanceof ServerPlayer p) OfaFloat.stop(p);
+        if (e instanceof ServerPlayer p) { OfaFloat.stop(p); OfaGear.clear(p); }
         uncowl(e);
     }
 }

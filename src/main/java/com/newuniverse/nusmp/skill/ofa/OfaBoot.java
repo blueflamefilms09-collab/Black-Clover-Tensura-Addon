@@ -47,11 +47,16 @@ public final class OfaBoot {
             com.newuniverse.nusmp.skill.OfaFloat.tick(p);
             com.newuniverse.nusmp.skill.OfaSense.tick(p);
             com.newuniverse.nusmp.skill.OfaSmoke.tick(p);
+            com.newuniverse.nusmp.skill.OfaFaJin.tick(p);
+            com.newuniverse.nusmp.skill.OfaGear.tick(p);
             if (p.tickCount % 10 == 0) OneForAllSkill.cowlTick(p);
         });
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaSense::onIncoming);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaSmoke::onTarget);
         NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaSmoke::onExplosion);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaFaJin::onIncoming);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaGear::onIncoming);
+        NeoForge.EVENT_BUS.addListener(com.newuniverse.nusmp.skill.OfaGear::onShot);
         NeoForge.EVENT_BUS.addListener((LivingFallEvent e) -> {
             if (!(e.getEntity() instanceof ServerPlayer p)) return;
             if (p.getPersistentData().getLong(com.newuniverse.nusmp.skill.OfaWhip.GRACE) > p.level().getGameTime()) { e.setCanceled(true); return; }

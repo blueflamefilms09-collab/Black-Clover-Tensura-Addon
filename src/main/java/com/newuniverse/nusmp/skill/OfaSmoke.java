@@ -94,6 +94,16 @@ public final class OfaSmoke {
         if (c != null && c.holds(e.getEntity().level(), e.getEntity().position())) e.setNewAboutToBeSetTarget(null);
     }
 
+    /** Gearshift on your own smoke: it hangs three times longer and slows the foes in it. */
+    static boolean hang(ServerPlayer p) {
+        Cloud c = CLOUDS.get(p.getUUID());
+        if (c == null || !c.holds(p.level(), p.position().add(p.getViewVector(1f).scale(3))) && !c.holds(p.level(), p.position())) return false;
+        long now = p.level().getGameTime();
+        CLOUDS.put(p.getUUID(), new Cloud(c.dim, c.at, c.r, c.since, now + Math.min(720, (c.until - now) * 3)));
+        for (LivingEntity foe : SkillTargets.foes(p, c.at, c.r)) foe.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 100, 1), p);
+        return true;
+    }
+
     /** A Smash or an explosion at {@code at} blows away every cloud it is in. */
     static void blow(Level level, Vec3 at) {
         if (!CLOUDS.isEmpty()) CLOUDS.values().removeIf(c -> c.holds(level, at));

@@ -1610,5 +1610,11 @@
   "advancement.anime_multiverse.sword.celestial_roar.title": "Hear Me",
   "advancement.anime_multiverse.sword.celestial_roar.desc": "\"They stopped laughing.\" - Fran. Use Celestial Roar.",
   "advancement.anime_multiverse.sword.sovereigns_domain.title": "Nobody Moves",
-  "advancement.anime_multiverse.sword.sovereigns_domain.desc": "\"Inside this ring, the sky listens to you.\" - Teacher. Strike a foe with Sovereign's Domain."
+  "advancement.anime_multiverse.sword.sovereigns_domain.desc": "\"Inside this ring, the sky listens to you.\" - Teacher. Strike a foe with Sovereign's Domain.",
+  "advancement.anime_multiverse.mha.ofa_fajin.title": "Wound Up",
+  "advancement.anime_multiverse.mha.ofa_fajin.desc": "\"Store it, then let it all out.\" Use Fa Jin.",
+  "advancement.anime_multiverse.mha.ofa_gear.title": "Shift Up",
+  "advancement.anime_multiverse.mha.ofa_gear.desc": "\"Second gear. Keep up if you can.\" Use Gearshift.",
+  "advancement.anime_multiverse.mha.ofa_return.title": "Return to Sender",
+  "advancement.anime_multiverse.mha.ofa_return.desc": "\"You dropped these.\" Send caught shots back with Gearshift."
 }
