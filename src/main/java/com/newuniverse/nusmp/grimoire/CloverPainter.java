@@ -263,10 +263,11 @@ public final class CloverPainter {
     public static float pageV(float v) { return (v * TALL - PAGE_L[1]) / PAGE_L[3]; }
 
     private static void page(int[] out, int s, byte[] m, int[] r, boolean left, BookLook look, int cover, boolean dark, int seed, BookMake make, BookMake.Harm harm) {
-        int w = r[2], h = r[3], paper = make.wear() == 0 && !dark ? 0xF7EED6 : make.wear() >= 2 && !dark ? BookPalette.mix(paper(false), 0xC49A5C, .14f * make.wear()) : paper(dark), deep = mul(cover, .55f) & 0xFFFFFF;
+        int w = r[2], h = r[3], paper = make.wear() == 0 && !dark ? 0xF7EED6 : make.wear() >= 2 && !dark ? BookPalette.mix(paper(false), 0xC49A5C, .14f * make.wear()) : dark && s > 1 ? 0xA39281 : paper(dark), deep = mul(cover, .55f) & 0xFFFFFF;
         int ink = dark ? 0x1C0A0C : BookPalette.mix(0x2E1D14, deep, .35f), rule = dark ? BookPalette.mix(0x3A2422, look.glowColor(), .30f) : BookPalette.mix(0x8A6238, mul(cover, .8f) & 0xFFFFFF, .55f);
         String[] parents = FusionDesign.pair(look.fusion());
         int washA = parents == null ? look.glowColor() : BookPalette.bookGlow(parents[0]), washB = parents == null ? washA : BookPalette.bookGlow(parents[1]);
+        if (s > 1 && parents != null && look.magic().equals(parents[1])) { int a = washA; washA = washB; washB = a; }      // a spell has its own magic's colour first
         for (int py = 0; py < h * s; py++) for (int px = 0; px < w * s; px++) {
             float x = px / (float) s, y = py / (float) s;
             float n = noise(seed, x / 17f, y / 17f) * .6f + noise(seed + 3, x / 5f, y / 5f) * .4f;
@@ -275,7 +276,7 @@ public final class CloverPainter {
             if (edge < 7) g *= .84f + .16f * edge / 7f + .05f * (n - .5f);
             if (gutter < 10) g *= .70f + .03f * gutter;
             int c = mul(paper, g);
-            if (dark && n > .60f) c = mul(c, .66f);
+            if (dark && n > .60f) c = mul(c, s == 1 ? .66f : .84f - .18f * Math.max(0, 1 - edge / 16));        // the stains of a devil's book keep off the writing of a spell
             int k = level(m, s, r, px, py);
             if (k == 1) c = left && !dark ? BookPalette.mix(c, BookPalette.mix(ink, mul(look.glowColor(), .55f) & 0xFFFFFF, .45f), .90f) : BookPalette.mix(c, ink, .86f + .1f * (n - .5f));
             else if (k == 2) c = BookPalette.mix(c, rule, .85f);

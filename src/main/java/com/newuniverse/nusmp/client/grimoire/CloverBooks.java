@@ -21,6 +21,7 @@ import com.newuniverse.nusmp.grimoire.CloverPainter;
 import com.newuniverse.nusmp.grimoire.CloverPose;
 import com.newuniverse.nusmp.grimoire.GrimoireRevampConfig;
 import com.newuniverse.nusmp.grimoire.SpellPage;
+import com.newuniverse.nusmp.grimoire.SpellSign;
 import com.newuniverse.nusmp.perf.PerfEpoch;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
@@ -97,6 +98,7 @@ final class CloverBooks {
     @Nullable private static SpellJob spellJob;
     /** The handwriting, read by the first page that is painted (background thread). */
     @Nullable private static volatile SpellPage.Letters letters;
+    @Nullable private static SpellSign.Index signs;
 
     /** What a picture depends on: the look and how this owner's book was made and treated. */
     private record Key(BookLook look, BookMake make) {}
@@ -211,14 +213,16 @@ final class CloverBooks {
         Spell s = SPELL_PAGES.get(key);
         if (s == null) {
             String magic = b.key.look.magic().toLowerCase(java.util.Locale.ROOT);
-            boolean drawn = !magic.isEmpty() && ResourceLocation.isValidPath(id) && there(magic + "/" + id) && there("blank/" + magic);
+            boolean drawn = !magic.isEmpty() && ResourceLocation.isValidPath(id) && there("blank/" + magic);
+            SpellSign.Plan plan = drawn ? SpellSign.plan(signs(), b.key.look, id, CloverBooks::there) : null;
+            drawn = plan != null && there(plan.file());
             if (drawn && (spellJob != null || spellPictures >= SPELLS && !spellRoom(now))) return b.solid;
             if (SPELL_PAGES.size() > 512) clearSpells();                                 // spells without a picture cost one entry each
             SPELL_PAGES.put(key, s = new Spell());
             if (drawn) {
                 String title = title(b.key.look.magic(), id);
                 spellPictures++;
-                spellJob = new SpellJob(key, CompletableFuture.supplyAsync(() -> paint(key, magic, title), Util.backgroundExecutor()));
+                spellJob = new SpellJob(key, CompletableFuture.supplyAsync(() -> paint(key, magic, title, plan), Util.backgroundExecutor()));
             }
         }
         s.seen = now;
@@ -252,11 +256,22 @@ final class CloverBooks {
         spellJob = null;
         spellPictures = 0;
         letters = null;
+        signs = null;
     }
 
     private static ResourceLocation file(String name) { return ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/grimoire_pages/" + name); }
 
     private static boolean there(String name) { return Minecraft.getInstance().getResourceManager().getResource(file(name + ".png")).isPresent(); }
+
+    /** Which spell has which shape (pages.txt); read once until the pictures are thrown away. */
+    private static SpellSign.Index signs() {
+        if (signs != null) return signs;
+        try (var in = Minecraft.getInstance().getResourceManager().openAsReader(file("pages.txt"))) { return signs = new SpellSign.Index(in.lines().toList()); }
+        catch (java.io.IOException | RuntimeException ex) {
+            LOG.error("[anime_multiverse] grimoire_pages/pages.txt is broken: only the spells with a picture of their own have one", ex);
+            return signs = new SpellSign.Index(java.util.List.of());
+        }
+    }
 
     /** The name of a spell as its book calls it. */
     private static String title(String magic, String id) {
@@ -267,7 +282,7 @@ final class CloverBooks {
 
     /** Background thread: both pages of a spell in every size, big first, or null if a file is broken. */
     @Nullable
-    private static NativeImage[] paint(SpellKey key, String magic, String title) {
+    private static NativeImage[] paint(SpellKey key, String magic, String title, SpellSign.Plan plan) {
         BookLook look = key.book.look;
         try {
             SpellPage.Letters hand = letters;
@@ -278,7 +293,7 @@ final class CloverBooks {
                     letters = hand = new SpellPage.Letters(grey, img.getWidth(), new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8).lines().toList());
                 }
             }
-            byte[] sheet = SpellPage.compose(levels("blank/" + magic), levels(magic + "/" + key.page), hand, title, BookMake.rank(look.emblem()) == 5);
+            byte[] sheet = SpellPage.compose(levels("blank/" + magic), SpellSign.picture(plan, levels(plan.file()), key.page), hand, title, BookMake.rank(look.emblem()) == 5);
             return sizes(CloverPainter.pages(sheet, look, CloverDesign.of(look), key.book.make), SpellPage.W, 5);
         } catch (Exception | LinkageError ex) {
             LOG.error("[anime_multiverse] could not paint the page of {} {}", look.magic(), key.page, ex);

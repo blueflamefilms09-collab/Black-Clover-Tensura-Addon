@@ -1,11 +1,12 @@
-"""Everything visual.spellPages reads, into src/main/resources/assets/anime_multiverse/textures/grimoire_pages: the empty pages of each magic (blank/MAGIC.png), one picture per spell (MAGIC/page.png)
+"""Everything visual.spellPages reads, into src/main/resources/assets/anime_multiverse/textures/grimoire_pages: the empty pages of each magic (blank/MAGIC.png), one picture per spell of the main magics (MAGIC/page.png), the shapes the other
+spells are made of (sign/SHAPE.png, those that pages.txt of assign.py names)
 and the letters (letters.png + letters.txt). Grey stands for a level as in the design sheets; 200 = clean paper. FONT = DancingScript.ttf (SIL Open Font License, licence next to the letters).
-Run from the repo's root:  FONT=... python tools/grimoire_revamp/spell_pages/export.py [blank|pictures|letters] [MAGIC...]"""
+Run from the repo's root:  FONT=... python tools/grimoire_revamp/spell_pages/export.py [blank|pictures|letters|signs] [MAGIC...|SHAPE...]"""
 import os,sys; A=sys.argv[1:]; sys.argv=['x']; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from pages import *
 import main_magics
 from PIL import ImageFilter
-OUT='src/main/resources/assets/anime_multiverse/textures/grimoire_pages'
+WHAT=['blank','pictures','letters','signs']; MAGICS={l.split()[0].lower() for l in open(os.path.dirname(os.path.abspath(__file__))+'/spell_names.txt') if l.strip()}|{k.split('/')[0].lower() for k in SP if '/' in k}; OUT='src/main/resources/assets/anime_multiverse/textures/grimoire_pages'
 GREY8=np.array([0,85,170,255,30,60,115,200],np.uint8); HALO=6; N=255
 def save(a,path):
     """as few bits a dot as the levels need"""
@@ -24,10 +25,12 @@ def blank(sgn):
                 for y in (4.75,-3.95): P.lay(a,sm if sx>0 else sm[:,::-1],cx+sx*3.4*u,H/2-y*u,2)
         out[:,right*W:right*W+W]=a
     save(out,f'{OUT}/blank/{sgn}.png')
-def picture(key):
+def picture(key,to=None):
     pic=drawing(key,N); a=np.pad(pic,HALO); wipe=np.asarray(Image.fromarray((a>0).astype(np.uint8)*255).filter(ImageFilter.MaxFilter(2*HALO+1)))
     o=Image.fromarray(np.pad(wipe,1)).copy(); ImageDraw.floodfill(o,(0,0),128); wipe=np.asarray(o)[1:-1,1:-1]!=128
-    b=np.where(wipe,7,0); b[(a>0)&(a!=2)]=a[(a>0)&(a!=2)]; save(b,f'{OUT}/{key.lower()}.png')
+    b=np.where(wipe,7,0); b[(a>0)&(a!=2)]=a[(a>0)&(a!=2)]; save(b,f'{OUT}/{to or key.lower()}.png')
+def shape(name):
+    import motifs; SP['s:'+name]=motifs.get(name.replace('flame_','FLAME/').replace('-','*')); picture('s:'+name,'sign/'+name)
 def sign(k):
     """one of the 26 signs of a devil's hand: it hangs from a thorned line, a hooked stem and claws; drawn 4 times too big"""
     import random; r=random.Random(k*31+5); w,h=184,400; im=Image.new('L',(w+80,h),0); d=ImageDraw.Draw(im); pi=np.pi; B=lambda *q:[tuple(p) for p in bez(*q,90)]
@@ -42,7 +45,7 @@ def sign(k):
     if k%5==4: stroke(B((20,300),(60,340),(120,330),(168,280)),11,4)
     im=im.resize(((w+80)//4,h//4),Image.LANCZOS); b=im.getbbox(); return im.crop(b),(b[0]-10,b[1],b[2],b[3])
 def letters():
-    E=96; f=ImageFont.truetype(FONT,E); f.set_variation_by_axes([700]); chars=[chr(c) for c in range(32,127)]+list('àâäçèéêëíîïñóôöøùúûüāēīōū’–—×'); base=f.getbbox('x',anchor='ls'); mid=-(f.getbbox('H',anchor='ls')[3]+f.getbbox('H',anchor='ls')[1])/2*.8
+    E=96; f=ImageFont.truetype(FONT,E); f.set_variation_by_axes([700]); chars=[chr(c) for c in range(32,127)]+list('àâäçèéêëíîïñóôöøùúûüāēīōū’–—×ÉÈÀÂÇÊÔ'); base=f.getbbox('x',anchor='ls'); mid=-(f.getbbox('H',anchor='ls')[3]+f.getbbox('H',anchor='ls')[1])/2*.8
     W,x,y,h=1024,1,1,0; sheet=Image.new('L',(W,2048),0); T=[str(E)]
     def put(code,im,ox,oy,adv):
         nonlocal x,y,h
@@ -54,9 +57,10 @@ def letters():
     sheet.crop((0,0,W,y+h+1)).quantize(16).convert('L').save(OUT+'/letters.png',optimize=True); open(OUT+'/letters.txt','w').write('\n'.join(T)+'\n')
 if __name__=='__main__':
     from multiprocessing import Pool
-    what=[a for a in A if a in ('blank','pictures','letters')] or ['blank','pictures','letters']; only=[a for a in A if a.isupper()]
+    what=[a for a in A if a in WHAT] or WHAT; only=[a for a in A if a.isupper()]; NAMES=[a for a in A if a.islower() and a not in WHAT]
     os.makedirs(OUT,exist_ok=True); keys=[k for k in SP if '/' in k and (not only or k.split('/')[0] in only)]
     if 'letters' in what: letters()
     with Pool(4) as q:
-        if 'blank' in what: q.map(blank,sorted({k.split('/')[0].lower() for k in keys}),1)
+        if 'blank' in what: q.map(blank,[o.lower() for o in only] or sorted(MAGICS),1)
         if 'pictures' in what: q.map(picture,keys,1)
+        if 'signs' in what: q.map(shape,NAMES or sorted({l.split()[2] for l in open(OUT+'/pages.txt') if l[0] not in '#=\n'}),4)

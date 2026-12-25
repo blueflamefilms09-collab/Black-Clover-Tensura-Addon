@@ -33,7 +33,7 @@ class SpellPageTest {
     }
 
     private static List<Path> pictures() throws Exception {
-        try (var all = Files.walk(DIR)) { return all.filter(p -> p.getNameCount() == DIR.getNameCount() + 2 && p.toString().endsWith(".png") && !p.getParent().endsWith("blank")).sorted().toList(); }
+        try (var all = Files.walk(DIR)) { return all.filter(p -> p.getNameCount() == DIR.getNameCount() + 2 && p.toString().endsWith(".png") && !p.getParent().endsWith("blank") && !p.getParent().endsWith("sign")).sorted().toList(); }
     }
 
     @Test

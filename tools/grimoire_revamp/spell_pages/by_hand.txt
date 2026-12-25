@@ -1,0 +1,180 @@
+# MAGIC shape Name : spells whose words do not say enough (assign.py)
+AIR feather*held Featherfall Gift
+ANTI_MAGIC sword*winged Demon-Dweller Sword: Flight
+ANTI_MAGIC sword*slash Black Sweep
+ANTI_MAGIC blade*shot Dispelling Thrust
+ANTI_MAGIC singularity Ultimate Anti-Magic: Null Zone
+ASH trap*field Pitfall Trap
+ASH mask Revelation of the Cowardly
+BARRIER mask*crowned Voodoo Regalia
+BARRIER puppet*dome Voodoo Shangrila
+BARRIER tower*crowned Voodoo Kingdom
+BARRIER tower Barrier Stairs
+BARRIER net Barrier Lattice
+BEAST eagle Hawk Eye
+BEAST demon Bogeyman
+BEAST ghost*crowned Spirit Beast
+BEAST wolf*field Pack Hunt
+BEAST ape Beast Form
+BLOOD FLAME/leo_rugiens*field Herd of Red Beasts
+BLOOD puppet Puppet Bloodflow
+BLOOD tower Scaffold of Fresh Blood
+BONE tree*rays Branching Bone
+BRONZE star*shot Sekke Shooting Star
+BUBBLE cocoon*dome Rainbow Cocoon
+BUBBLE vial*dome Bubble Refresher
+CHAIN snake*bound Dance of the Pitless Viper
+CHERRY_BLOSSOM fan Cherry Blossom: Petal Fan
+CHERRY_BLOSSOM flower*slash Cherry Blossom: Razor Petal Stream
+CHERRY_BLOSSOM flower*swirl Petal Cyclone
+COMPASS compass*orbit Compass Rose
+COMPASS compass*dome Safe Bearing
+COMPASS arrow*volley Cardinal Volley
+COMPASS arrow*crossed Cardinal Burst
+COPPER pillar*rays Lightning Rod
+CORUNDUM fist*rays Ideal Closer
+CREATION fish Creation: Climbing Coelacanth
+CREATION hammer*field Creation: Field Repairs
+CREATION sword*fall Creation: Arsenal
+CURSE umbrella Curse-Worker's Neighbor
+DARK skull*framed Dark Cloaked Dusk
+DEMON_BEAST deer Horned Spirit Beast Rush
+DEMON_BEAST snake*volley Hydra's Many Heads
+DEMON_BEAST wolf*volley Cerberus Triple Bite
+DEMON_BEAST wolf*ablaze Hellhound Stampede
+DEMON_WATER runner Abyssal Ambush
+DICE dice*pair Snake Eyes
+DICE pot Dice Cup Shake
+DREAM hands*rays Imagination Manifestation
+DREAM runner Sleepwalker
+DREAM web Dreamcatcher Ward
+EARTH shield Gnome Plate
+EARTH mask*field March of Holy Fools
+EXPLOSION bomb*pair Delayed Charge
+FLAME ball*slash Grand Slam
+FLAME runner*rays Gambler's Base Run
+FLAME skull*bound Soul Chain Tag Deathmatch
+FOOD trident Giant Fork
+GAME golem Monster Toy
+GAME tower Temple Shuffle
+GAME dragon*framed Final Boss Raid
+GAME demon*framed Boss Arena
+GAME wolf Random Encounter
+GAME fist*fall Button Mash
+GLASS sword Verre Epee
+GLASS flower Verre Fleur
+GRAVITY knight Heavy Infighting: Gladiator
+GRAVITY fist*low Heavy Infighting
+GRAVITY press*dome Gravity Well
+ICE spikes Icicle Bridge
+ICE cocoon Absolute Zero Coffin
+ICE drop Dissolve
+ICE_WEDGE cross*orbit World End Martyr
+ILLUSION gate Endless Corridor
+IRON nail*volley Iron Filings
+IRON sword*field Rust Field
+KEY key*volley Skeleton Keys
+KEY key*rays Gate of Keys
+KEY mask*pair Janus Abigail
+KEY key*framed Janus Baptism
+KEY hook Lock Pick
+KEY gate*bound Bolted Door
+KOTODAMA palm Halt
+KOTODAMA golem Petrify
+LIGHTNING boot*rays Thunder God's Boots
+LIGHTNING eagle Pulsaranta
+LIGHTNING fist*pair Thunder God's Gloves
+LIGHTNING hammer Keraunos
+LIGHTNING spear*rays Tenjiolia
+LIGHTNING storm*giant Apocalypra Astrauza
+MAGMA splash*rays Magma Geyser
+MEMORY hourglass Memory: Flashback Domain
+MEMORY ripple*rays Memory: Echo
+MEMORY cage*framed Memory: Labyrinth of Recollection
+MERCURY spear*crowned Silver Shining Regal Spear
+MIST fog*rays Rolling Fog
+MODIFICATION bolt Modification: Structure Shock
+MODIFICATION book Modification: Spell Rewrite
+MODIFICATION vial*volley Modification: Test Subjects
+MODIFICATION heart Modification: Adrenal Edit
+MODIFICATION eye*framed Modification: Specimen Mark
+MODIFICATION threads Modification: Structural Unravel
+NAIL nail*giant Elongated Nails
+PAINTING brush*slash Brushstroke
+PAINTING dragon*volley Four-Headed Lindworm
+PAINTING dragon Phantom Dragon Vouivre's Shout
+PAINTING wave Vague d'Azur
+PAINTING bolt*rays Étincelle Rouge
+PAINTING vines Verdure Embrace
+PAINTING knight*winged Master of Valhalla
+PAINTING cards God's Game
+PAINTING fish*framed Sirene's Game
+PAINTING sword*low Twilight of Valhalla
+PERMEATION cloak Permeation: Vanish from Sight
+PLANT flower*framed Magic Flower Guidepost
+PLANT flower*orbit Dream World of a Hundred Flowers
+PLANT flower*dome Dream-Healing Flower Cradle
+PLANT flower*field Princess Healing Flower Garden
+PLANT flower*crowned Flower Princess Utopia
+PLANT butterfly Flower Sprite
+POISON umbrella Violett Schirm
+POISON seed Verbotenes Obst
+POISON snake Basilisk's Breath
+RECOMBINATION needle*swirl Mana Corkscrew
+RECOMBINATION tower*rays Recombination: Room Rebuild
+RECOMBINATION gate*pair Recombination: Hallway Maze
+RECOMBINATION gate*shot Recombination: Door Slam
+RECOMBINATION knight*giant House Armour
+RED_OCHRE mask War Paint
+SCALE scale Judgement Scale
+SEALING seal*volley Trinity Seal Magic
+SEALING heal Wound Sealing
+SHADOW eagle*winged Gallus: Walgner's Call
+SHADOW cross*framed Atonement Monument
+SHADOW moon*crowned Walpurgis Night
+SKIN snake Cast-Off Skin
+SKIN butterfly Soft Skin
+SONG bell*held Lullaby
+SONG hands Mother Lullaby
+SOUND shield Sound: Echo Plate
+SOUND trident Sound: Tuning Fork Strike
+SOUND palm Sound: Silence
+SOUND eye*rays Sound: Echolocation
+SPATIAL prison Unopening Red Room
+SPATIAL demon*pair Crevice Men
+SPATIAL world*slash World's Edge Collapse
+STAR tower*orbit Never Never Land
+STEEL spikes*dome Iron Maiden
+STEEL tower Steel Castle's Armored Wall
+STORM hammer Thunderhead Strike
+SWITCHING heal Ailment Swap
+SWITCHING press*framed Up-Down Switch
+SWORD sword*orbit Demon-Dweller Sword: Conquering Eon
+THREAD rose Red Thread of Fate: Rouge
+THREAD web*field Crimson Loom
+TIME hourglass*swirl Time Reversal
+TIME runner Time Acceleration
+TIME heal Chrono Anastasis
+TIME palm Stolen Time
+TIME bell Pendulum Ward
+TRANSMUTATION mask Transformation: Borrowed Form
+TREE wall Timber Wall
+WIND eagle Spirit of Euros
+WIND mage*winged Spirit of Notos
+WIND mage*orbit Saint Spirit of Zephyr
+WORLD_TREE sword*framed Great Tree Mistilteinn
+SOUL_CORPSE tower*field Soul Corpse: Necropolis
+SOUL_CORPSE grasp Soul Corpse: Reanimation
+SOUL_CORPSE puppet Marionette
+SOUL_CORPSE threads @attribute_cut
+SOUL_CORPSE puppet*slash @corpse_puppet_strings
+SOUL_CORPSE puppet*rays No.1 - Carl
+SOUL_CORPSE puppet*framed No.0 - Michael Caesal
+SOUL_CORPSE knight*rays No.2 - Alfredo
+SOUL_CORPSE cloak*framed No.3 - David
+SOUL_CORPSE skull*rays No.4 - Jimmy
+SOUL_CORPSE puppet*crowned True Soul Corpse Magic
+SOUL_CORPSE grasp*field Grasping Dead
+SAND tornado*rays Sandstorm
+BEAST tiger Tiger Pounce
+BEAST tiger*shot Cheetah Charge

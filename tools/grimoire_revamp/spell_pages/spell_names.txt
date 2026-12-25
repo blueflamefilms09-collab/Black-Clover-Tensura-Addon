@@ -1,0 +1,4752 @@
+AIR attribute_bolt Air Bullet
+AIR attribute_cut Air Blade
+AIR attribute_field Dead Air
+AIR attribute_domain Air Blade Storm
+AIR attribute_guard Air Cushion Armour
+AIR air_step Air Step
+AIR pressure_burst Pressure Burst
+AIR vacuum_seal Vacuum Seal
+AIR air_gust_jab Gust Jab
+AIR air_needles Air Needles
+AIR featherfall_gift Featherfall Gift
+AIR air_updraft Updraft
+AIR compression_lance Compression Lance
+AIR air_pressure_wall Pressure Wall
+AIR pressure_rampart Pressure Rampart
+AIR ultimate_air Ultimate Air Magic: Pressure Collapse
+AIR devil_union Devil Union
+AIR summon_grimoire Summon Grimoire
+AIR store_weapon Store Weapon
+AIR draw_weapon Draw Weapon
+AIR mana_strike Mana Strike
+AIR mana_zone Mana Zone
+AIR signature_spell Signature Spell
+AIR born_spell_2 Fusion Spell
+AIR born_spell_3 Born Spell
+AIR zone_omni_volley Omni Volley
+AIR zone_pressure_space Pressure Space
+AIR true_magic_rune_array True Magic
+AIR spirit_call Summon Spirit
+AIR spirit_combat Spirit Combat Mode
+AIR spirit_ability_1 Spirit Ability 1
+AIR spirit_ability_2 Spirit Ability 2
+AIR spirit_ability_3 Spirit Ability 3
+AIR spirit_ability_4 Spirit Ability 4
+AIR mana_method_fire Flame Rune
+AIR mana_method_water Water Rune
+AIR mana_method_wind Wind Rune
+AIR mana_method_earth Earth Rune
+AIR mana_method_true True Magic Rune
+AIR mana_method_air_step Air Step Rune
+AIR mana_method_dash Dash Rune
+AIR mana_method_body Body Rune
+AIR mana_method_brush Brush Rune
+AIR mana_method_state Rune State
+ANTI_MAGIC dispelling_thrust Dispelling Thrust
+ANTI_MAGIC black_sweep Black Sweep
+ANTI_MAGIC black_guard Black Guard
+ANTI_MAGIC causality_break Demon-Destroyer Sword: Causality Break
+ANTI_MAGIC black_slash_barrage Black Slash Barrage
+ANTI_MAGIC dweller_flight Demon-Dweller Sword: Flight
+ANTI_MAGIC magic_negating_barrier Magic-Negating Barrier
+ANTI_MAGIC ultimate_antimagic Ultimate Anti-Magic: Null Zone
+ANTI_MAGIC devil_union Devil Union
+ANTI_MAGIC summon_grimoire Summon Grimoire
+ANTI_MAGIC store_weapon Store Weapon
+ANTI_MAGIC draw_weapon Draw Weapon
+ANTI_MAGIC mana_strike Mana Strike
+ANTI_MAGIC mana_zone Mana Zone
+ANTI_MAGIC signature_spell Signature Spell
+ANTI_MAGIC born_spell_2 Fusion Spell
+ANTI_MAGIC born_spell_3 Born Spell
+ANTI_MAGIC zone_omni_volley Omni Volley
+ANTI_MAGIC zone_pressure_space Pressure Space
+ANTI_MAGIC true_magic_rune_array True Magic
+ANTI_MAGIC spirit_call Summon Spirit
+ANTI_MAGIC spirit_combat Spirit Combat Mode
+ANTI_MAGIC spirit_ability_1 Spirit Ability 1
+ANTI_MAGIC spirit_ability_2 Spirit Ability 2
+ANTI_MAGIC spirit_ability_3 Spirit Ability 3
+ANTI_MAGIC spirit_ability_4 Spirit Ability 4
+ANTI_MAGIC mana_method_fire Flame Rune
+ANTI_MAGIC mana_method_water Water Rune
+ANTI_MAGIC mana_method_wind Wind Rune
+ANTI_MAGIC mana_method_earth Earth Rune
+ANTI_MAGIC mana_method_true True Magic Rune
+ANTI_MAGIC mana_method_air_step Air Step Rune
+ANTI_MAGIC mana_method_dash Dash Rune
+ANTI_MAGIC mana_method_body Body Rune
+ANTI_MAGIC mana_method_brush Brush Rune
+ANTI_MAGIC mana_method_state Rune State
+ASH ash_bullets Ash Bullets
+ASH ash_cloud Ash Cloud
+ASH ash_absorbing_formation Ash Absorbing Formation
+ASH revelation_of_the_cowardly Revelation of the Cowardly
+ASH ash_shroud Ash Shroud
+ASH ash_soldiers Ash Soldiers
+ASH cursed_ash Cursed Ash
+ASH ash_snare_trap Ash Snare Trap
+ASH counter_trap_magic Counter Trap Magic
+ASH ash_lash Ash Lash
+ASH pitfall_trap Pitfall Trap
+ASH ash_step Ash Step
+ASH mine_trap Mine Trap
+ASH smothering_ash Smothering Ash
+ASH ash_barricade Ash Barricade
+ASH cinder_rain Cinder Rain
+ASH smoldering_ground Smoldering Ground
+ASH ash_sentinels Ash Sentinels
+ASH ash_storm Ash Storm
+ASH ultimate_ash Ultimate Ash Magic: Cinder Apocalypse
+ASH devil_union Devil Union
+ASH summon_grimoire Summon Grimoire
+ASH store_weapon Store Weapon
+ASH draw_weapon Draw Weapon
+ASH mana_strike Mana Strike
+ASH mana_zone Mana Zone
+ASH signature_spell Signature Spell
+ASH born_spell_2 Fusion Spell
+ASH born_spell_3 Born Spell
+ASH zone_omni_volley Omni Volley
+ASH zone_pressure_space Pressure Space
+ASH true_magic_rune_array True Magic
+ASH spirit_call Summon Spirit
+ASH spirit_combat Spirit Combat Mode
+ASH spirit_ability_1 Spirit Ability 1
+ASH spirit_ability_2 Spirit Ability 2
+ASH spirit_ability_3 Spirit Ability 3
+ASH spirit_ability_4 Spirit Ability 4
+ASH mana_method_fire Flame Rune
+ASH mana_method_water Water Rune
+ASH mana_method_wind Wind Rune
+ASH mana_method_earth Earth Rune
+ASH mana_method_true True Magic Rune
+ASH mana_method_air_step Air Step Rune
+ASH mana_method_dash Dash Rune
+ASH mana_method_body Body Rune
+ASH mana_method_brush Brush Rune
+ASH mana_method_state Rune State
+BARRIER barrier_strike Barrier Strike
+BARRIER hex_shards Hex Shards
+BARRIER barrier_step Barrier Step
+BARRIER voodoo_regalia Voodoo Regalia
+BARRIER barrier_cannon Barrier Cannon
+BARRIER hexagon_wall Hexagon Wall
+BARRIER deflecting_pane Deflecting Pane
+BARRIER barrier_armour Barrier Armour
+BARRIER spatial_lock Spatial Lock
+BARRIER voodoo_shangrila Voodoo Shangrila
+BARRIER voodoo_kingdom Voodoo Kingdom
+BARRIER barrier_reclaim Barrier Reclaim
+BARRIER barrier_shove Barrier Shove
+BARRIER barrier_stairs Barrier Stairs
+BARRIER barrier_lattice Barrier Lattice
+BARRIER ultimate_barrier Ultimate Barrier Magic: Absolute Cage
+BARRIER devil_union Devil Union
+BARRIER summon_grimoire Summon Grimoire
+BARRIER store_weapon Store Weapon
+BARRIER draw_weapon Draw Weapon
+BARRIER mana_strike Mana Strike
+BARRIER mana_zone Mana Zone
+BARRIER signature_spell Signature Spell
+BARRIER born_spell_2 Fusion Spell
+BARRIER born_spell_3 Born Spell
+BARRIER zone_omni_volley Omni Volley
+BARRIER zone_pressure_space Pressure Space
+BARRIER true_magic_rune_array True Magic
+BARRIER spirit_call Summon Spirit
+BARRIER spirit_combat Spirit Combat Mode
+BARRIER spirit_ability_1 Spirit Ability 1
+BARRIER spirit_ability_2 Spirit Ability 2
+BARRIER spirit_ability_3 Spirit Ability 3
+BARRIER spirit_ability_4 Spirit Ability 4
+BARRIER mana_method_fire Flame Rune
+BARRIER mana_method_water Water Rune
+BARRIER mana_method_wind Wind Rune
+BARRIER mana_method_earth Earth Rune
+BARRIER mana_method_true True Magic Rune
+BARRIER mana_method_air_step Air Step Rune
+BARRIER mana_method_dash Dash Rune
+BARRIER mana_method_body Body Rune
+BARRIER mana_method_brush Brush Rune
+BARRIER mana_method_state Rune State
+BEAST beast_charge Beast Charge
+BEAST lions_roar Lion's Roar
+BEAST beast_form Beast Form
+BEAST feral_claws Feral Claws
+BEAST pack_hunt Pack Hunt
+BEAST spirit_beast_summon Spirit Beast
+BEAST primal_beast_form Primal Beast Form
+BEAST bear_claw Bear Claw
+BEAST cheetah_charge Cheetah Charge
+BEAST rhinoceros_armor Rhinoceros Armor
+BEAST tiger_pounce Tiger Pounce
+BEAST hawk_eye Hawk Eye
+BEAST holy_hunting Holy Hunting
+BEAST bogeyman Bogeyman
+BEAST holy_howling Holy Howling
+BEAST ultimate_beast Ultimate Beast Magic: King of the Hunt
+BEAST devil_union Devil Union
+BEAST summon_grimoire Summon Grimoire
+BEAST store_weapon Store Weapon
+BEAST draw_weapon Draw Weapon
+BEAST mana_strike Mana Strike
+BEAST mana_zone Mana Zone
+BEAST signature_spell Signature Spell
+BEAST born_spell_2 Fusion Spell
+BEAST born_spell_3 Born Spell
+BEAST zone_omni_volley Omni Volley
+BEAST zone_pressure_space Pressure Space
+BEAST true_magic_rune_array True Magic
+BEAST spirit_call Summon Spirit
+BEAST spirit_combat Spirit Combat Mode
+BEAST spirit_ability_1 Spirit Ability 1
+BEAST spirit_ability_2 Spirit Ability 2
+BEAST spirit_ability_3 Spirit Ability 3
+BEAST spirit_ability_4 Spirit Ability 4
+BEAST mana_method_fire Flame Rune
+BEAST mana_method_water Water Rune
+BEAST mana_method_wind Wind Rune
+BEAST mana_method_earth Earth Rune
+BEAST mana_method_true True Magic Rune
+BEAST mana_method_air_step Air Step Rune
+BEAST mana_method_dash Dash Rune
+BEAST mana_method_body Body Rune
+BEAST mana_method_brush Brush Rune
+BEAST mana_method_state Rune State
+BLACK_OIL black_oil_strike Black Oil Strike
+BLACK_OIL sticky_tar Sticky Tar
+BLACK_OIL curse_filled_nails Black Oil Creation Magic: Curse-Filled Nails
+BLACK_OIL oil_slick Oil Slick
+BLACK_OIL ignite_oil Ignite Oil
+BLACK_OIL oil_slide Oil Slide
+BLACK_OIL oil_soaked_arms Oil-Soaked Arms
+BLACK_OIL viscous_coat Viscous Coat
+BLACK_OIL tar_pit Tar Pit
+BLACK_OIL curse_candle_ritual_disk Black Oil Magic: Curse Candle Ritual Disk
+BLACK_OIL black_oil_eruption Black Oil Eruption
+BLACK_OIL black_oil_sea Black Oil Sea
+BLACK_OIL oil_spray Oil Spray
+BLACK_OIL tar_chains Tar Chains
+BLACK_OIL oil_geyser Oil Geyser
+BLACK_OIL ultimate_blackoil Ultimate Black Oil Magic: Tar Ocean Ignition
+BLACK_OIL devil_union Devil Union
+BLACK_OIL summon_grimoire Summon Grimoire
+BLACK_OIL store_weapon Store Weapon
+BLACK_OIL draw_weapon Draw Weapon
+BLACK_OIL mana_strike Mana Strike
+BLACK_OIL mana_zone Mana Zone
+BLACK_OIL signature_spell Signature Spell
+BLACK_OIL born_spell_2 Fusion Spell
+BLACK_OIL born_spell_3 Born Spell
+BLACK_OIL zone_omni_volley Omni Volley
+BLACK_OIL zone_pressure_space Pressure Space
+BLACK_OIL true_magic_rune_array True Magic
+BLACK_OIL spirit_call Summon Spirit
+BLACK_OIL spirit_combat Spirit Combat Mode
+BLACK_OIL spirit_ability_1 Spirit Ability 1
+BLACK_OIL spirit_ability_2 Spirit Ability 2
+BLACK_OIL spirit_ability_3 Spirit Ability 3
+BLACK_OIL spirit_ability_4 Spirit Ability 4
+BLACK_OIL mana_method_fire Flame Rune
+BLACK_OIL mana_method_water Water Rune
+BLACK_OIL mana_method_wind Wind Rune
+BLACK_OIL mana_method_earth Earth Rune
+BLACK_OIL mana_method_true True Magic Rune
+BLACK_OIL mana_method_air_step Air Step Rune
+BLACK_OIL mana_method_dash Dash Rune
+BLACK_OIL mana_method_body Body Rune
+BLACK_OIL mana_method_brush Brush Rune
+BLACK_OIL mana_method_state Rune State
+BLOOD blood_bullet Blood Bullet
+BLOOD crimson_rain Crimson Rain
+BLOOD blood_pact Blood Pact
+BLOOD blood_whip Blood Whip
+BLOOD hemorrhage Hemorrhage
+BLOOD red_beast Blood Magic: Red Beast
+BLOOD herd_of_red_beasts Blood Magic: Herd of Red Beasts
+BLOOD jets_of_blood Jets of Blood
+BLOOD blood_spikes Blood Spikes
+BLOOD blood_surge Blood Surge
+BLOOD scaffold_of_fresh_blood Scaffold of Fresh Blood
+BLOOD puppet_bloodflow Puppet Bloodflow
+BLOOD curse_breaking_blood_cocoon Curse-Breaking Blood Cocoon
+BLOOD lifeblood_scythe Lifeblood Scythe
+BLOOD blood_frenzy Blood Frenzy
+BLOOD thorn_sigil Crimson Thorn Sigil
+BLOOD sanguine_eruption Sanguine Eruption
+BLOOD ultimate_blood Ultimate Blood Magic: Crimson Sea Reaping
+BLOOD devil_union Devil Union
+BLOOD summon_grimoire Summon Grimoire
+BLOOD store_weapon Store Weapon
+BLOOD draw_weapon Draw Weapon
+BLOOD mana_strike Mana Strike
+BLOOD mana_zone Mana Zone
+BLOOD signature_spell Signature Spell
+BLOOD born_spell_2 Fusion Spell
+BLOOD born_spell_3 Born Spell
+BLOOD zone_omni_volley Omni Volley
+BLOOD zone_pressure_space Pressure Space
+BLOOD true_magic_rune_array True Magic
+BLOOD spirit_call Summon Spirit
+BLOOD spirit_combat Spirit Combat Mode
+BLOOD spirit_ability_1 Spirit Ability 1
+BLOOD spirit_ability_2 Spirit Ability 2
+BLOOD spirit_ability_3 Spirit Ability 3
+BLOOD spirit_ability_4 Spirit Ability 4
+BLOOD mana_method_fire Flame Rune
+BLOOD mana_method_water Water Rune
+BLOOD mana_method_wind Wind Rune
+BLOOD mana_method_earth Earth Rune
+BLOOD mana_method_true True Magic Rune
+BLOOD mana_method_air_step Air Step Rune
+BLOOD mana_method_dash Dash Rune
+BLOOD mana_method_body Body Rune
+BLOOD mana_method_brush Brush Rune
+BLOOD mana_method_state Rune State
+BODY body_strike Titan Strike
+BODY bullet_fist Bullet Fist
+BODY rapid_barrage Rapid Barrage
+BODY body_compression Body Compression
+BODY tendon_sever Tendon Sever
+BODY hardened_frame Hardened Frame
+BODY tissue_mend Tissue Mend
+BODY leg_spring Leg Spring
+BODY quake_stomp Quake Stomp
+BODY titan_form Titan Form
+BODY flesh_regrowth Flesh Regrowth
+BODY shoulder_tackle Shoulder Tackle
+BODY pressure_point_jab Pressure Point Jab
+BODY adrenaline_surge Adrenaline Surge
+BODY second_wind Second Wind
+BODY titan_shockwave Titan Shockwave
+BODY ultimate_body Ultimate Body Magic: Overdrive Apex
+BODY devil_union Devil Union
+BODY summon_grimoire Summon Grimoire
+BODY store_weapon Store Weapon
+BODY draw_weapon Draw Weapon
+BODY mana_strike Mana Strike
+BODY mana_zone Mana Zone
+BODY signature_spell Signature Spell
+BODY born_spell_2 Fusion Spell
+BODY born_spell_3 Born Spell
+BODY zone_omni_volley Omni Volley
+BODY zone_pressure_space Pressure Space
+BODY true_magic_rune_array True Magic
+BODY spirit_call Summon Spirit
+BODY spirit_combat Spirit Combat Mode
+BODY spirit_ability_1 Spirit Ability 1
+BODY spirit_ability_2 Spirit Ability 2
+BODY spirit_ability_3 Spirit Ability 3
+BODY spirit_ability_4 Spirit Ability 4
+BODY mana_method_fire Flame Rune
+BODY mana_method_water Water Rune
+BODY mana_method_wind Wind Rune
+BODY mana_method_earth Earth Rune
+BODY mana_method_true True Magic Rune
+BODY mana_method_air_step Air Step Rune
+BODY mana_method_dash Dash Rune
+BODY mana_method_body Body Rune
+BODY mana_method_brush Brush Rune
+BODY mana_method_state Rune State
+BONE bone_spear Bone Bullets
+BONE bone_armor Bone Armor
+BONE ossuary Eternal Fangs
+BONE rib_cage Rib Cage
+BONE bone_rain Bone Rain
+BONE demon_sword_dainsleif Demon Sword Dainsleif
+BONE spatial_rupture Spatial Rupture
+BONE bone_sprout Bone Sprout
+BONE bone_blade Bone Blade
+BONE branching_bone Branching Bone
+BONE bone_thicket Bone Thicket
+BONE bone_extension Extending Bone
+BONE bone_wall Ossuary Wall
+BONE splinter_burst Splinter Burst
+BONE bone_regrowth Bone Regrowth
+BONE bone_forest Bone Forest
+BONE bone_cage Bone Cage
+BONE thousand_bone_grave Thousand Bone Grave
+BONE ultimate_bone Ultimate Bone Magic: Ossuary Cathedral
+BONE devil_union Devil Union
+BONE summon_grimoire Summon Grimoire
+BONE store_weapon Store Weapon
+BONE draw_weapon Draw Weapon
+BONE mana_strike Mana Strike
+BONE mana_zone Mana Zone
+BONE signature_spell Signature Spell
+BONE born_spell_2 Fusion Spell
+BONE born_spell_3 Born Spell
+BONE zone_omni_volley Omni Volley
+BONE zone_pressure_space Pressure Space
+BONE true_magic_rune_array True Magic
+BONE spirit_call Summon Spirit
+BONE spirit_combat Spirit Combat Mode
+BONE spirit_ability_1 Spirit Ability 1
+BONE spirit_ability_2 Spirit Ability 2
+BONE spirit_ability_3 Spirit Ability 3
+BONE spirit_ability_4 Spirit Ability 4
+BONE mana_method_fire Flame Rune
+BONE mana_method_water Water Rune
+BONE mana_method_wind Wind Rune
+BONE mana_method_earth Earth Rune
+BONE mana_method_true True Magic Rune
+BONE mana_method_air_step Air Step Rune
+BONE mana_method_dash Dash Rune
+BONE mana_method_body Body Rune
+BONE mana_method_brush Brush Rune
+BONE mana_method_state Rune State
+BRIAR briar_strike Briar Strike
+BRIAR thorn_lash Thorn Lash
+BRIAR creeping_vines Creeping Vines
+BRIAR bleeding_thorn_wall Bleeding Thorn Wall
+BRIAR rose_scent Rose Scent
+BRIAR thorn_reflect Thorn Reflect
+BRIAR briar_leap Briar Leap
+BRIAR briar_garden Briar Garden
+BRIAR corpse_hunting_briar_tree Briar Creation Magic: Corpse-Hunting Briar Tree
+BRIAR queen_of_briars True Briar Magic: Queen of Briars
+BRIAR rose_garden_bloom Rose Garden Bloom
+BRIAR blue_rose_paradise Briar Magic: Blue Rose Paradise
+BRIAR scarlet_braided_spear Briar Magic: Scarlet-Braided Beautiful Battle Spear
+BRIAR thorn_spike_row Thorn Spike Row
+BRIAR thorn_javelin Thorn Javelin
+BRIAR bramble_cage Bramble Cage
+BRIAR briar_whirl Briar Whirl
+BRIAR healing_rose Healing Rose
+BRIAR wild_rose_thicket Wild Rose Thicket
+BRIAR ultimate_briar Ultimate Briar Magic: Thorn Empress Garden
+BRIAR devil_union Devil Union
+BRIAR summon_grimoire Summon Grimoire
+BRIAR store_weapon Store Weapon
+BRIAR draw_weapon Draw Weapon
+BRIAR mana_strike Mana Strike
+BRIAR mana_zone Mana Zone
+BRIAR signature_spell Signature Spell
+BRIAR born_spell_2 Fusion Spell
+BRIAR born_spell_3 Born Spell
+BRIAR zone_omni_volley Omni Volley
+BRIAR zone_pressure_space Pressure Space
+BRIAR true_magic_rune_array True Magic
+BRIAR spirit_call Summon Spirit
+BRIAR spirit_combat Spirit Combat Mode
+BRIAR spirit_ability_1 Spirit Ability 1
+BRIAR spirit_ability_2 Spirit Ability 2
+BRIAR spirit_ability_3 Spirit Ability 3
+BRIAR spirit_ability_4 Spirit Ability 4
+BRIAR mana_method_fire Flame Rune
+BRIAR mana_method_water Water Rune
+BRIAR mana_method_wind Wind Rune
+BRIAR mana_method_earth Earth Rune
+BRIAR mana_method_true True Magic Rune
+BRIAR mana_method_air_step Air Step Rune
+BRIAR mana_method_dash Dash Rune
+BRIAR mana_method_body Body Rune
+BRIAR mana_method_brush Brush Rune
+BRIAR mana_method_state Rune State
+BRONZE bronze_strike Bronze Strike
+BRONZE verdigris_spit Verdigris Spit
+BRONZE bronze_shrapnel Bronze Shrapnel
+BRONZE sekke_poison_lizard Bronze Curse Magic: Sekke Poison Lizard
+BRONZE sekke_magnum_cannonball Bronze Creation Magic: Sekke Magnum Cannonball
+BRONZE bronze_bulwark Bronze Bulwark
+BRONZE bronze_statue Bronze Statue
+BRONZE sekke_shooting_star Bronze Creation Magic: Sekke Shooting Star
+BRONZE statue_garrison Statue Garrison
+BRONZE molten_bronze Molten Bronze
+BRONZE super_sekke_magnum_cannonball Super Sekke Magnum Cannonball
+BRONZE bronze_colossus Bronze Colossus
+BRONZE bronze_guardian Bronze Guardian
+BRONZE bronze_armour Bronze Armour
+BRONZE bronze_gong Bronze Gong
+BRONZE ultimate_bronze Ultimate Bronze Magic: Colossus of the Old Age
+BRONZE devil_union Devil Union
+BRONZE summon_grimoire Summon Grimoire
+BRONZE store_weapon Store Weapon
+BRONZE draw_weapon Draw Weapon
+BRONZE mana_strike Mana Strike
+BRONZE mana_zone Mana Zone
+BRONZE signature_spell Signature Spell
+BRONZE born_spell_2 Fusion Spell
+BRONZE born_spell_3 Born Spell
+BRONZE zone_omni_volley Omni Volley
+BRONZE zone_pressure_space Pressure Space
+BRONZE true_magic_rune_array True Magic
+BRONZE spirit_call Summon Spirit
+BRONZE spirit_combat Spirit Combat Mode
+BRONZE spirit_ability_1 Spirit Ability 1
+BRONZE spirit_ability_2 Spirit Ability 2
+BRONZE spirit_ability_3 Spirit Ability 3
+BRONZE spirit_ability_4 Spirit Ability 4
+BRONZE mana_method_fire Flame Rune
+BRONZE mana_method_water Water Rune
+BRONZE mana_method_wind Wind Rune
+BRONZE mana_method_earth Earth Rune
+BRONZE mana_method_true True Magic Rune
+BRONZE mana_method_air_step Air Step Rune
+BRONZE mana_method_dash Dash Rune
+BRONZE mana_method_body Body Rune
+BRONZE mana_method_brush Brush Rune
+BRONZE mana_method_state Rune State
+BUBBLE bubble_strike Bubble Strike
+BUBBLE bubble_barrage Bubble Barrage
+BUBBLE foam_blind Foam Blind
+BUBBLE bubble_trap Bubble Trap
+BUBBLE bubble_burst Bubble Burst
+BUBBLE bubble_ride Bubble Ride
+BUBBLE bubble_barrier Bubble Barrier
+BUBBLE bubble_skin Bubble Skin
+BUBBLE bubble_refresher Bubble Healing Magic: Bubble Refresher
+BUBBLE bubble_mines Bubble Mines
+BUBBLE great_bubble Great Bubble
+BUBBLE rainbow_cocoon Rainbow Cocoon
+BUBBLE soap_slide Soap Slide
+BUBBLE bubble_whirl Bubble Whirl
+BUBBLE bubble_bath Bubble Bath
+BUBBLE ultimate_bubble Ultimate Bubble Magic: Million Bubble Prison
+BUBBLE devil_union Devil Union
+BUBBLE summon_grimoire Summon Grimoire
+BUBBLE store_weapon Store Weapon
+BUBBLE draw_weapon Draw Weapon
+BUBBLE mana_strike Mana Strike
+BUBBLE mana_zone Mana Zone
+BUBBLE signature_spell Signature Spell
+BUBBLE born_spell_2 Fusion Spell
+BUBBLE born_spell_3 Born Spell
+BUBBLE zone_omni_volley Omni Volley
+BUBBLE zone_pressure_space Pressure Space
+BUBBLE true_magic_rune_array True Magic
+BUBBLE spirit_call Summon Spirit
+BUBBLE spirit_combat Spirit Combat Mode
+BUBBLE spirit_ability_1 Spirit Ability 1
+BUBBLE spirit_ability_2 Spirit Ability 2
+BUBBLE spirit_ability_3 Spirit Ability 3
+BUBBLE spirit_ability_4 Spirit Ability 4
+BUBBLE mana_method_fire Flame Rune
+BUBBLE mana_method_water Water Rune
+BUBBLE mana_method_wind Wind Rune
+BUBBLE mana_method_earth Earth Rune
+BUBBLE mana_method_true True Magic Rune
+BUBBLE mana_method_air_step Air Step Rune
+BUBBLE mana_method_dash Dash Rune
+BUBBLE mana_method_body Body Rune
+BUBBLE mana_method_brush Brush Rune
+BUBBLE mana_method_state Rune State
+BUTOH butoh_strike Dance Strike
+BUTOH butoh_flowing_blade Flowing Water Blade
+BUTOH butoh_rhythm_wave Rhythm Wave
+BUTOH butoh_sea_god_slash Union Magic: Sea God Slash
+BUTOH butoh_ebb_step Ebb Step
+BUTOH butoh_trance_dance Trance Dance
+BUTOH butoh_tidal_veil Tidal Veil
+BUTOH butoh_undertow Undertow
+BUTOH butoh_metronome_field Metronome Field
+BUTOH butoh_sea_god_descent Sea God's Descent
+BUTOH butoh_seabed_hymn Seabed Hymn
+BUTOH butoh_dance Butoh Dance
+BUTOH butoh_dash_deflect Deflect Dash
+BUTOH butoh_hand_sway Swaying Hand
+BUTOH butoh_heel_stamp Heel Stamp
+BUTOH butoh_mirror_step Mirror Step
+BUTOH butoh_serpent_arm Serpent Arm
+BUTOH butoh_echo_step Echo of the Dancer
+BUTOH butoh_crescendo Crescendo
+BUTOH ultimate_butoh Ultimate Butoh Magic: Dance of the Final Curtain
+BUTOH devil_union Devil Union
+BUTOH summon_grimoire Summon Grimoire
+BUTOH store_weapon Store Weapon
+BUTOH draw_weapon Draw Weapon
+BUTOH mana_strike Mana Strike
+BUTOH mana_zone Mana Zone
+BUTOH signature_spell Signature Spell
+BUTOH born_spell_2 Fusion Spell
+BUTOH born_spell_3 Born Spell
+BUTOH zone_omni_volley Omni Volley
+BUTOH zone_pressure_space Pressure Space
+BUTOH true_magic_rune_array True Magic
+BUTOH spirit_call Summon Spirit
+BUTOH spirit_combat Spirit Combat Mode
+BUTOH spirit_ability_1 Spirit Ability 1
+BUTOH spirit_ability_2 Spirit Ability 2
+BUTOH spirit_ability_3 Spirit Ability 3
+BUTOH spirit_ability_4 Spirit Ability 4
+BUTOH mana_method_fire Flame Rune
+BUTOH mana_method_water Water Rune
+BUTOH mana_method_wind Wind Rune
+BUTOH mana_method_earth Earth Rune
+BUTOH mana_method_true True Magic Rune
+BUTOH mana_method_air_step Air Step Rune
+BUTOH mana_method_dash Dash Rune
+BUTOH mana_method_body Body Rune
+BUTOH mana_method_brush Brush Rune
+BUTOH mana_method_state Rune State
+CHAIN chain_strike Chain Strike
+CHAIN chain_whip Chain Whip
+CHAIN scorpio_chain Scorpio Chain
+CHAIN pitless_viper Dance of the Pitless Viper
+CHAIN kunai_chains Kunai Chains
+CHAIN heavy_chain Heavy Chain
+CHAIN grapple_chain Grapple Chain
+CHAIN chain_aegis Chain Aegis
+CHAIN chain_armament Chain Armament
+CHAIN chain_cage Chain Cage
+CHAIN iron_chain_formation Magic Binding Iron Chain Formation
+CHAIN chain_reckoning Chain Reckoning
+CHAIN chain_hook_throw Hooked Chain
+CHAIN chain_whirl Chain Whirl
+CHAIN chain_downpour Chain Downpour
+CHAIN ultimate_chain Ultimate Chain Magic: Prison of a Thousand Links
+CHAIN devil_union Devil Union
+CHAIN summon_grimoire Summon Grimoire
+CHAIN store_weapon Store Weapon
+CHAIN draw_weapon Draw Weapon
+CHAIN mana_strike Mana Strike
+CHAIN mana_zone Mana Zone
+CHAIN signature_spell Signature Spell
+CHAIN born_spell_2 Fusion Spell
+CHAIN born_spell_3 Born Spell
+CHAIN zone_omni_volley Omni Volley
+CHAIN zone_pressure_space Pressure Space
+CHAIN true_magic_rune_array True Magic
+CHAIN spirit_call Summon Spirit
+CHAIN spirit_combat Spirit Combat Mode
+CHAIN spirit_ability_1 Spirit Ability 1
+CHAIN spirit_ability_2 Spirit Ability 2
+CHAIN spirit_ability_3 Spirit Ability 3
+CHAIN spirit_ability_4 Spirit Ability 4
+CHAIN mana_method_fire Flame Rune
+CHAIN mana_method_water Water Rune
+CHAIN mana_method_wind Wind Rune
+CHAIN mana_method_earth Earth Rune
+CHAIN mana_method_true True Magic Rune
+CHAIN mana_method_air_step Air Step Rune
+CHAIN mana_method_dash Dash Rune
+CHAIN mana_method_body Body Rune
+CHAIN mana_method_brush Brush Rune
+CHAIN mana_method_state Rune State
+CHERRY_BLOSSOM cherry_blossom_strike Sakura Strike
+CHERRY_BLOSSOM razor_petal_stream Cherry Blossom: Razor Petal Stream
+CHERRY_BLOSSOM petal_fan Cherry Blossom: Petal Fan
+CHERRY_BLOSSOM blossom_snare Cherry Blossom: Blossom Snare
+CHERRY_BLOSSOM petal_veil Cherry Blossom: Petal Veil
+CHERRY_BLOSSOM petal_step Cherry Blossom: Petal Step
+CHERRY_BLOSSOM beautifying_bloom Cherry Blossom: Beautifying Bloom
+CHERRY_BLOSSOM blossom_blessing Cherry Blossom: Blossom Blessing
+CHERRY_BLOSSOM clones_of_the_beautiful_me Cherry Blossom Magic: Clones of the Beautiful Me
+CHERRY_BLOSSOM magic_cherry_blossom_blizzard Cherry Blossom Magic: Magic Cherry Blossom Blizzard
+CHERRY_BLOSSOM dance_of_100_million_cherry_blossoms Cherry Blossom Magic: Dance of 100 Million Cherry Blossoms
+CHERRY_BLOSSOM everlasting_sakura_grove Cherry Blossom: Everlasting Sakura Grove
+CHERRY_BLOSSOM petal_burst Petal Burst
+CHERRY_BLOSSOM blossom_spring Blossom Spring
+CHERRY_BLOSSOM sakura_lance Sakura Lance
+CHERRY_BLOSSOM petal_cyclone Petal Cyclone
+CHERRY_BLOSSOM scent_of_spring Scent of Spring
+CHERRY_BLOSSOM falling_petal_rain Falling Petal Rain
+CHERRY_BLOSSOM ultimate_cherryblossom Ultimate Cherry Blossom Magic: Ten Thousand Petals
+CHERRY_BLOSSOM devil_union Devil Union
+CHERRY_BLOSSOM summon_grimoire Summon Grimoire
+CHERRY_BLOSSOM store_weapon Store Weapon
+CHERRY_BLOSSOM draw_weapon Draw Weapon
+CHERRY_BLOSSOM mana_strike Mana Strike
+CHERRY_BLOSSOM mana_zone Mana Zone
+CHERRY_BLOSSOM signature_spell Signature Spell
+CHERRY_BLOSSOM born_spell_2 Fusion Spell
+CHERRY_BLOSSOM born_spell_3 Born Spell
+CHERRY_BLOSSOM zone_omni_volley Omni Volley
+CHERRY_BLOSSOM zone_pressure_space Pressure Space
+CHERRY_BLOSSOM true_magic_rune_array True Magic
+CHERRY_BLOSSOM spirit_call Summon Spirit
+CHERRY_BLOSSOM spirit_combat Spirit Combat Mode
+CHERRY_BLOSSOM spirit_ability_1 Spirit Ability 1
+CHERRY_BLOSSOM spirit_ability_2 Spirit Ability 2
+CHERRY_BLOSSOM spirit_ability_3 Spirit Ability 3
+CHERRY_BLOSSOM spirit_ability_4 Spirit Ability 4
+CHERRY_BLOSSOM mana_method_fire Flame Rune
+CHERRY_BLOSSOM mana_method_water Water Rune
+CHERRY_BLOSSOM mana_method_wind Wind Rune
+CHERRY_BLOSSOM mana_method_earth Earth Rune
+CHERRY_BLOSSOM mana_method_true True Magic Rune
+CHERRY_BLOSSOM mana_method_air_step Air Step Rune
+CHERRY_BLOSSOM mana_method_dash Dash Rune
+CHERRY_BLOSSOM mana_method_body Body Rune
+CHERRY_BLOSSOM mana_method_brush Brush Rune
+CHERRY_BLOSSOM mana_method_state Rune State
+COMPASS useless_north Useless North
+COMPASS willful_compass Willful Compass
+COMPASS another_atlas Another Atlas
+COMPASS compass_rose Compass Rose
+COMPASS needle_flick Needle Flick
+COMPASS bearing_step Bearing Step
+COMPASS magnet_draw Magnet Draw
+COMPASS true_heading True Heading
+COMPASS lodestone_snare Lodestone Snare
+COMPASS cardinal_volley Cardinal Volley
+COMPASS declination_wave Declination Wave
+COMPASS dead_reckoning Dead Reckoning
+COMPASS safe_bearing Safe Bearing
+COMPASS magnetic_storm Magnetic Storm
+COMPASS meridian_lance Meridian Lance
+COMPASS cardinal_burst Cardinal Burst
+COMPASS ultimate_compass Ultimate Compass Magic: Lodestar Rift
+COMPASS devil_union Devil Union
+COMPASS summon_grimoire Summon Grimoire
+COMPASS store_weapon Store Weapon
+COMPASS draw_weapon Draw Weapon
+COMPASS mana_strike Mana Strike
+COMPASS mana_zone Mana Zone
+COMPASS signature_spell Signature Spell
+COMPASS born_spell_2 Fusion Spell
+COMPASS born_spell_3 Born Spell
+COMPASS zone_omni_volley Omni Volley
+COMPASS zone_pressure_space Pressure Space
+COMPASS true_magic_rune_array True Magic
+COMPASS spirit_call Summon Spirit
+COMPASS spirit_combat Spirit Combat Mode
+COMPASS spirit_ability_1 Spirit Ability 1
+COMPASS spirit_ability_2 Spirit Ability 2
+COMPASS spirit_ability_3 Spirit Ability 3
+COMPASS spirit_ability_4 Spirit Ability 4
+COMPASS mana_method_fire Flame Rune
+COMPASS mana_method_water Water Rune
+COMPASS mana_method_wind Wind Rune
+COMPASS mana_method_earth Earth Rune
+COMPASS mana_method_true True Magic Rune
+COMPASS mana_method_air_step Air Step Rune
+COMPASS mana_method_dash Dash Rune
+COMPASS mana_method_body Body Rune
+COMPASS mana_method_brush Brush Rune
+COMPASS mana_method_state Rune State
+COPPER copper_strike Copper Strike
+COPPER conduction_arc Conduction Arc
+COPPER red_shine_mace Red Shine Mace
+COPPER copper_wire_bind Copper Wire Bind
+COPPER verdigris_blight Verdigris Blight
+COPPER rail_dash Rail Dash
+COPPER galvanic_edge Galvanic Edge
+COPPER copper_plating Copper Plating
+COPPER copper_bulwark Copper Bulwark
+COPPER conduction_field Conduction Field
+COPPER copper_tempest Copper Tempest
+COPPER plating_restoration Plating Restoration
+COPPER spark_coil Spark Coil
+COPPER voltaic_pulse Voltaic Pulse
+COPPER lightning_rod Lightning Rod
+COPPER ultimate_copper Ultimate Copper Magic: Conduit Overload
+COPPER devil_union Devil Union
+COPPER summon_grimoire Summon Grimoire
+COPPER store_weapon Store Weapon
+COPPER draw_weapon Draw Weapon
+COPPER mana_strike Mana Strike
+COPPER mana_zone Mana Zone
+COPPER signature_spell Signature Spell
+COPPER born_spell_2 Fusion Spell
+COPPER born_spell_3 Born Spell
+COPPER zone_omni_volley Omni Volley
+COPPER zone_pressure_space Pressure Space
+COPPER true_magic_rune_array True Magic
+COPPER spirit_call Summon Spirit
+COPPER spirit_combat Spirit Combat Mode
+COPPER spirit_ability_1 Spirit Ability 1
+COPPER spirit_ability_2 Spirit Ability 2
+COPPER spirit_ability_3 Spirit Ability 3
+COPPER spirit_ability_4 Spirit Ability 4
+COPPER mana_method_fire Flame Rune
+COPPER mana_method_water Water Rune
+COPPER mana_method_wind Wind Rune
+COPPER mana_method_earth Earth Rune
+COPPER mana_method_true True Magic Rune
+COPPER mana_method_air_step Air Step Rune
+COPPER mana_method_dash Dash Rune
+COPPER mana_method_body Body Rune
+COPPER mana_method_brush Brush Rune
+COPPER mana_method_state Rune State
+COPY echo_bolt Echo Bolt
+COPY copy Copy
+COPY mimic_volley Mimic Volley
+COPY reflection_double Reflection Double
+COPY borrowed_strike Borrowed Strike
+COPY echo_step Echo Step
+COPY touch_and_learn Touch and Learn
+COPY returned_blow Returned Blow
+COPY delayed_echo Delayed Echo
+COPY mimic_fan Mimic Fan
+COPY imitated_fetters Imitated Fetters
+COPY copycat_pounce Copycat Pounce
+COPY hall_of_echoes Hall of Echoes
+COPY chorus_of_copies Chorus of Copies
+COPY perfect_reproduction Perfect Reproduction
+COPY ultimate_copy Ultimate Copy Magic: Mirror of Every Art
+COPY devil_union Devil Union
+COPY summon_grimoire Summon Grimoire
+COPY store_weapon Store Weapon
+COPY draw_weapon Draw Weapon
+COPY mana_strike Mana Strike
+COPY mana_zone Mana Zone
+COPY signature_spell Signature Spell
+COPY born_spell_2 Fusion Spell
+COPY born_spell_3 Born Spell
+COPY zone_omni_volley Omni Volley
+COPY zone_pressure_space Pressure Space
+COPY true_magic_rune_array True Magic
+COPY spirit_call Summon Spirit
+COPY spirit_combat Spirit Combat Mode
+COPY spirit_ability_1 Spirit Ability 1
+COPY spirit_ability_2 Spirit Ability 2
+COPY spirit_ability_3 Spirit Ability 3
+COPY spirit_ability_4 Spirit Ability 4
+COPY mana_method_fire Flame Rune
+COPY mana_method_water Water Rune
+COPY mana_method_wind Wind Rune
+COPY mana_method_earth Earth Rune
+COPY mana_method_true True Magic Rune
+COPY mana_method_air_step Air Step Rune
+COPY mana_method_dash Dash Rune
+COPY mana_method_body Body Rune
+COPY mana_method_brush Brush Rune
+COPY mana_method_state Rune State
+CORUNDUM corundum_strike Corundum Strike
+CORUNDUM ruby_shards Ruby Shards
+CORUNDUM sapphire_lance Sapphire Lance
+CORUNDUM corundum_fracture Corundum Fracture
+CORUNDUM hard_blast Hard Blast
+CORUNDUM corundum_rush Corundum Rush
+CORUNDUM gem_wall Gem Wall
+CORUNDUM gem_armour Gem Armour
+CORUNDUM corundum_bastion Corundum Bastion
+CORUNDUM ideal_closer Ideal Closer
+CORUNDUM star_corundum Star Corundum
+CORUNDUM ideal_closer_fist Ideal Closer Fist
+CORUNDUM gem_plate_armour Gem Plate Armour
+CORUNDUM ruby_flare Ruby Flare
+CORUNDUM sapphire_salve Sapphire Salve
+CORUNDUM ultimate_corundum Ultimate Corundum Magic: Ruby Sun Cutter
+CORUNDUM devil_union Devil Union
+CORUNDUM summon_grimoire Summon Grimoire
+CORUNDUM store_weapon Store Weapon
+CORUNDUM draw_weapon Draw Weapon
+CORUNDUM mana_strike Mana Strike
+CORUNDUM mana_zone Mana Zone
+CORUNDUM signature_spell Signature Spell
+CORUNDUM born_spell_2 Fusion Spell
+CORUNDUM born_spell_3 Born Spell
+CORUNDUM zone_omni_volley Omni Volley
+CORUNDUM zone_pressure_space Pressure Space
+CORUNDUM true_magic_rune_array True Magic
+CORUNDUM spirit_call Summon Spirit
+CORUNDUM spirit_combat Spirit Combat Mode
+CORUNDUM spirit_ability_1 Spirit Ability 1
+CORUNDUM spirit_ability_2 Spirit Ability 2
+CORUNDUM spirit_ability_3 Spirit Ability 3
+CORUNDUM spirit_ability_4 Spirit Ability 4
+CORUNDUM mana_method_fire Flame Rune
+CORUNDUM mana_method_water Water Rune
+CORUNDUM mana_method_wind Wind Rune
+CORUNDUM mana_method_earth Earth Rune
+CORUNDUM mana_method_true True Magic Rune
+CORUNDUM mana_method_air_step Air Step Rune
+CORUNDUM mana_method_dash Dash Rune
+CORUNDUM mana_method_body Body Rune
+CORUNDUM mana_method_brush Brush Rune
+CORUNDUM mana_method_state Rune State
+COTTON sleeping_sheep_strike Sleeping Sheep Strike
+COTTON sheep_cook Sheep Cook
+COTTON sheep_bondage Sheep Bondage
+COTTON cotton_cloud Cotton Cloud
+COTTON gourmets_bite Gourmet's Bite
+COTTON gluttons_banquet Glutton's Banquet
+COTTON fluffy_sheep_cushion Fluffy Sheep Cushion
+COTTON cotton_ball_toss Cotton Ball Toss
+COTTON lamb_charge Lamb Charge
+COTTON wool_volley Wool Volley
+COTTON cotton_spring Cotton Spring
+COTTON cotton_candy_snack Cotton Candy Snack
+COTTON wool_wall Wool Wall
+COTTON drowsy_wool_mist Drowsy Wool Mist
+COTTON warm_wool_blanket Warm Wool Blanket
+COTTON sheep_stampede Sheep Stampede
+COTTON cotton_meadow Cotton Meadow
+COTTON sleepy_sheep_parade Sleepy Sheep Parade
+COTTON ultimate_cotton Ultimate Cotton Magic: Cloud Sheep Dreamland
+COTTON devil_union Devil Union
+COTTON summon_grimoire Summon Grimoire
+COTTON store_weapon Store Weapon
+COTTON draw_weapon Draw Weapon
+COTTON mana_strike Mana Strike
+COTTON mana_zone Mana Zone
+COTTON signature_spell Signature Spell
+COTTON born_spell_2 Fusion Spell
+COTTON born_spell_3 Born Spell
+COTTON zone_omni_volley Omni Volley
+COTTON zone_pressure_space Pressure Space
+COTTON true_magic_rune_array True Magic
+COTTON spirit_call Summon Spirit
+COTTON spirit_combat Spirit Combat Mode
+COTTON spirit_ability_1 Spirit Ability 1
+COTTON spirit_ability_2 Spirit Ability 2
+COTTON spirit_ability_3 Spirit Ability 3
+COTTON spirit_ability_4 Spirit Ability 4
+COTTON mana_method_fire Flame Rune
+COTTON mana_method_water Water Rune
+COTTON mana_method_wind Wind Rune
+COTTON mana_method_earth Earth Rune
+COTTON mana_method_true True Magic Rune
+COTTON mana_method_air_step Air Step Rune
+COTTON mana_method_dash Dash Rune
+COTTON mana_method_body Body Rune
+COTTON mana_method_brush Brush Rune
+COTTON mana_method_state Rune State
+CREATION created_blade Creation: Blade
+CREATION created_wall Creation: Wall
+CREATION arsenal Creation: Arsenal
+CREATION painted_menagerie Painting Magic: Painted Menagerie
+CREATION created_crystal_armor Creation: Crystal Armor
+CREATION wind_hawk Creation: Wind Hawk
+CREATION climbing_coelacanth Creation: Climbing Coelacanth
+CREATION created_spear Creation: Spear
+CREATION created_shield Creation: Shield
+CREATION created_arrows Creation: Arrow Volley
+CREATION created_chains Creation: Chains
+CREATION created_hammer Creation: Hammer
+CREATION created_steed Creation: Steed
+CREATION created_cage Creation: Cage
+CREATION created_repairs Creation: Field Repairs
+CREATION created_colossus Creation: Colossus
+CREATION ultimate_creation Ultimate Creation Magic: Genesis Armoury
+CREATION devil_union Devil Union
+CREATION summon_grimoire Summon Grimoire
+CREATION store_weapon Store Weapon
+CREATION draw_weapon Draw Weapon
+CREATION mana_strike Mana Strike
+CREATION mana_zone Mana Zone
+CREATION signature_spell Signature Spell
+CREATION born_spell_2 Fusion Spell
+CREATION born_spell_3 Born Spell
+CREATION zone_omni_volley Omni Volley
+CREATION zone_pressure_space Pressure Space
+CREATION true_magic_rune_array True Magic
+CREATION spirit_call Summon Spirit
+CREATION spirit_combat Spirit Combat Mode
+CREATION spirit_ability_1 Spirit Ability 1
+CREATION spirit_ability_2 Spirit Ability 2
+CREATION spirit_ability_3 Spirit Ability 3
+CREATION spirit_ability_4 Spirit Ability 4
+CREATION mana_method_fire Flame Rune
+CREATION mana_method_water Water Rune
+CREATION mana_method_wind Wind Rune
+CREATION mana_method_earth Earth Rune
+CREATION mana_method_true True Magic Rune
+CREATION mana_method_air_step Air Step Rune
+CREATION mana_method_dash Dash Rune
+CREATION mana_method_body Body Rune
+CREATION mana_method_brush Brush Rune
+CREATION mana_method_state Rune State
+CRYSTAL crystal_strike Crystal Strike
+CRYSTAL crystal_shards Crystal Shards
+CRYSTAL prism_beam Prism Beam
+CRYSTAL shatter_burst Shatter Burst
+CRYSTAL crystal_cage Crystal Cage
+CRYSTAL prism_step Prism Step
+CRYSTAL crystal_scope Crystal Magic: Crystal Scope
+CRYSTAL crystal_armor Crystal Armor
+CRYSTAL crystal_garden Crystal Garden
+CRYSTAL prism_dome Prism Dome
+CRYSTAL grand_prism Grand Prism Cannon
+CRYSTAL crystal_resonance Crystal Resonance
+CRYSTAL refraction_veil Refraction Veil
+CRYSTAL geode_trap Geode Trap
+CRYSTAL crystal_tide Crystal Tide
+CRYSTAL ultimate_crystal Ultimate Crystal Magic: Prism Cathedral
+CRYSTAL devil_union Devil Union
+CRYSTAL summon_grimoire Summon Grimoire
+CRYSTAL store_weapon Store Weapon
+CRYSTAL draw_weapon Draw Weapon
+CRYSTAL mana_strike Mana Strike
+CRYSTAL mana_zone Mana Zone
+CRYSTAL signature_spell Signature Spell
+CRYSTAL born_spell_2 Fusion Spell
+CRYSTAL born_spell_3 Born Spell
+CRYSTAL zone_omni_volley Omni Volley
+CRYSTAL zone_pressure_space Pressure Space
+CRYSTAL true_magic_rune_array True Magic
+CRYSTAL spirit_call Summon Spirit
+CRYSTAL spirit_combat Spirit Combat Mode
+CRYSTAL spirit_ability_1 Spirit Ability 1
+CRYSTAL spirit_ability_2 Spirit Ability 2
+CRYSTAL spirit_ability_3 Spirit Ability 3
+CRYSTAL spirit_ability_4 Spirit Ability 4
+CRYSTAL mana_method_fire Flame Rune
+CRYSTAL mana_method_water Water Rune
+CRYSTAL mana_method_wind Wind Rune
+CRYSTAL mana_method_earth Earth Rune
+CRYSTAL mana_method_true True Magic Rune
+CRYSTAL mana_method_air_step Air Step Rune
+CRYSTAL mana_method_dash Dash Rune
+CRYSTAL mana_method_body Body Rune
+CRYSTAL mana_method_brush Brush Rune
+CRYSTAL mana_method_state Rune State
+CURSE curse_strike Curse Strike
+CURSE aufwachen_dachs Aufwachen Dachs
+CURSE withering_hex Withering Hex
+CURSE sekke_poison_lizard Sekke Poison Lizard
+CURSE ash_absorbing_formation Ash Absorbing Formation
+CURSE joyful_destructive_ash Joyful Destructive Ash
+CURSE curse_workers_neighbor Curse-Worker's Neighbor
+CURSE hex_aegis Hex Aegis
+CURSE cursed_step Cursed Step
+CURSE dwelling_poison_cloud Dwelling of the Poison Cloud
+CURSE ultra_giant_bull Ultra Giant Bull
+CURSE curse_epidemic Curse Epidemic
+CURSE hex_needle Hex Needle
+CURSE wasting_touch Wasting Touch
+CURSE jinx Jinx
+CURSE plague_wind Plague Wind
+CURSE effigy_curse Effigy Curse
+CURSE hex_swarm Hex Swarm
+CURSE rotting_ground Rotting Ground
+CURSE ultimate_curse Ultimate Curse Magic: Doom of the Seven Generations
+CURSE devil_union Devil Union
+CURSE summon_grimoire Summon Grimoire
+CURSE store_weapon Store Weapon
+CURSE draw_weapon Draw Weapon
+CURSE mana_strike Mana Strike
+CURSE mana_zone Mana Zone
+CURSE signature_spell Signature Spell
+CURSE born_spell_2 Fusion Spell
+CURSE born_spell_3 Born Spell
+CURSE zone_omni_volley Omni Volley
+CURSE zone_pressure_space Pressure Space
+CURSE true_magic_rune_array True Magic
+CURSE spirit_call Summon Spirit
+CURSE spirit_combat Spirit Combat Mode
+CURSE spirit_ability_1 Spirit Ability 1
+CURSE spirit_ability_2 Spirit Ability 2
+CURSE spirit_ability_3 Spirit Ability 3
+CURSE spirit_ability_4 Spirit Ability 4
+CURSE mana_method_fire Flame Rune
+CURSE mana_method_water Water Rune
+CURSE mana_method_wind Wind Rune
+CURSE mana_method_earth Earth Rune
+CURSE mana_method_true True Magic Rune
+CURSE mana_method_air_step Air Step Rune
+CURSE mana_method_dash Dash Rune
+CURSE mana_method_body Body Rune
+CURSE mana_method_brush Brush Rune
+CURSE mana_method_state Rune State
+CURSE_WARDING curse_warding_strike Ward Strike
+CURSE_WARDING hex_eater Hex Eater
+CURSE_WARDING curse_cleanse Curse Cleanse
+CURSE_WARDING rune_step Rune Step
+CURSE_WARDING malevolent_femcantation Malevolent Femcantation
+CURSE_WARDING curse_transfer Curse Transfer
+CURSE_WARDING mirror_ward Mirror Ward
+CURSE_WARDING unbound_slave Unbound Slave
+CURSE_WARDING ward_circle Ward Circle
+CURSE_WARDING decaying_world Decaying World
+CURSE_WARDING exploding_life Exploding Life
+CURSE_WARDING undying_curse Undying Curse
+CURSE_WARDING spell_severing_curse Spell-Severing Curse
+CURSE_WARDING quickening_curse Quickening Curse
+CURSE_WARDING detonation_hex Detonation Hex
+CURSE_WARDING rune_field Rune Field
+CURSE_WARDING ultimate_cursewarding Ultimate Curse Warding: Great Purification
+CURSE_WARDING devil_union Devil Union
+CURSE_WARDING summon_grimoire Summon Grimoire
+CURSE_WARDING store_weapon Store Weapon
+CURSE_WARDING draw_weapon Draw Weapon
+CURSE_WARDING mana_strike Mana Strike
+CURSE_WARDING mana_zone Mana Zone
+CURSE_WARDING signature_spell Signature Spell
+CURSE_WARDING born_spell_2 Fusion Spell
+CURSE_WARDING born_spell_3 Born Spell
+CURSE_WARDING zone_omni_volley Omni Volley
+CURSE_WARDING zone_pressure_space Pressure Space
+CURSE_WARDING true_magic_rune_array True Magic
+CURSE_WARDING spirit_call Summon Spirit
+CURSE_WARDING spirit_combat Spirit Combat Mode
+CURSE_WARDING spirit_ability_1 Spirit Ability 1
+CURSE_WARDING spirit_ability_2 Spirit Ability 2
+CURSE_WARDING spirit_ability_3 Spirit Ability 3
+CURSE_WARDING spirit_ability_4 Spirit Ability 4
+CURSE_WARDING mana_method_fire Flame Rune
+CURSE_WARDING mana_method_water Water Rune
+CURSE_WARDING mana_method_wind Wind Rune
+CURSE_WARDING mana_method_earth Earth Rune
+CURSE_WARDING mana_method_true True Magic Rune
+CURSE_WARDING mana_method_air_step Air Step Rune
+CURSE_WARDING mana_method_dash Dash Rune
+CURSE_WARDING mana_method_body Body Rune
+CURSE_WARDING mana_method_brush Brush Rune
+CURSE_WARDING mana_method_state Rune State
+DARK dark_cloaked_afterimage Dark Cloaked Afterimage
+DARK umbral_lance Umbral Lance
+DARK gloom_cloak Gloom Cloak
+DARK void_snare Void Snare
+DARK dark_cloaked_crossing_slash Dark Cloaked Crossing Slash
+DARK midnight_wave Midnight Wave
+DARK devouring_shade Devouring Shade
+DARK crescent_barrage Dark Cloaked Crescent Barrage
+DARK abyssal_pit Abyssal Pit
+DARK eclipse_fall Eclipse Fall
+DARK avidya_blunt_strike Dark Cloaked Avidya Blunt Strike
+DARK black_cocoon Dark Cloaked Black Cocoon
+DARK dusk Dark Cloaked Dusk
+DARK black_blade_shadow_strike Black Blade Shadow Strike
+DARK ultimate_dark Ultimate Dark Magic: Black Moon Eclipse
+DARK devil_union Devil Union
+DARK summon_grimoire Summon Grimoire
+DARK store_weapon Store Weapon
+DARK draw_weapon Draw Weapon
+DARK mana_strike Mana Strike
+DARK mana_zone Mana Zone
+DARK signature_spell Signature Spell
+DARK born_spell_2 Fusion Spell
+DARK born_spell_3 Born Spell
+DARK zone_omni_volley Omni Volley
+DARK zone_pressure_space Pressure Space
+DARK true_magic_rune_array True Magic
+DARK spirit_call Summon Spirit
+DARK spirit_combat Spirit Combat Mode
+DARK spirit_ability_1 Spirit Ability 1
+DARK spirit_ability_2 Spirit Ability 2
+DARK spirit_ability_3 Spirit Ability 3
+DARK spirit_ability_4 Spirit Ability 4
+DARK mana_method_fire Flame Rune
+DARK mana_method_water Water Rune
+DARK mana_method_wind Wind Rune
+DARK mana_method_earth Earth Rune
+DARK mana_method_true True Magic Rune
+DARK mana_method_air_step Air Step Rune
+DARK mana_method_dash Dash Rune
+DARK mana_method_body Body Rune
+DARK mana_method_brush Brush Rune
+DARK mana_method_state Rune State
+DEMON_BEAST demon_beast_strike Underworld Beast Strike
+DEMON_BEAST chimera_claw_rend Chimera Claw Rend
+DEMON_BEAST demon_porcupine_stingers Demon Porcupine's Stingers
+DEMON_BEAST chimeras_roar Chimera's Roar
+DEMON_BEAST chimera_fang_lunge Chimera Fang Lunge
+DEMON_BEAST terror_howl Terror Howl
+DEMON_BEAST horned_spirit_rush Horned Spirit Beast Rush
+DEMON_BEAST chimera_hunting_ground Chimera Hunting Ground
+DEMON_BEAST demon_beast_mantle Demon Beast Mantle
+DEMON_BEAST underworld_hide Underworld Hide
+DEMON_BEAST hydras_many_heads Hydra's Many Heads
+DEMON_BEAST hydras_regrowth Hydra's Regrowth
+DEMON_BEAST chimera_tail_lash Chimera Tail Lash
+DEMON_BEAST cerberus_triple_bite Cerberus Triple Bite
+DEMON_BEAST underworld_stampede Underworld Stampede
+DEMON_BEAST ultimate_demonbeast Ultimate Demon Beast Magic: Hellhound Stampede
+DEMON_BEAST devil_union Devil Union
+DEMON_BEAST summon_grimoire Summon Grimoire
+DEMON_BEAST store_weapon Store Weapon
+DEMON_BEAST draw_weapon Draw Weapon
+DEMON_BEAST mana_strike Mana Strike
+DEMON_BEAST mana_zone Mana Zone
+DEMON_BEAST signature_spell Signature Spell
+DEMON_BEAST born_spell_2 Fusion Spell
+DEMON_BEAST born_spell_3 Born Spell
+DEMON_BEAST zone_omni_volley Omni Volley
+DEMON_BEAST zone_pressure_space Pressure Space
+DEMON_BEAST true_magic_rune_array True Magic
+DEMON_BEAST spirit_call Summon Spirit
+DEMON_BEAST spirit_combat Spirit Combat Mode
+DEMON_BEAST spirit_ability_1 Spirit Ability 1
+DEMON_BEAST spirit_ability_2 Spirit Ability 2
+DEMON_BEAST spirit_ability_3 Spirit Ability 3
+DEMON_BEAST spirit_ability_4 Spirit Ability 4
+DEMON_BEAST mana_method_fire Flame Rune
+DEMON_BEAST mana_method_water Water Rune
+DEMON_BEAST mana_method_wind Wind Rune
+DEMON_BEAST mana_method_earth Earth Rune
+DEMON_BEAST mana_method_true True Magic Rune
+DEMON_BEAST mana_method_air_step Air Step Rune
+DEMON_BEAST mana_method_dash Dash Rune
+DEMON_BEAST mana_method_body Body Rune
+DEMON_BEAST mana_method_brush Brush Rune
+DEMON_BEAST mana_method_state Rune State
+DEMON_FIRE demon_fire_strike Demon Flame Strike
+DEMON_FIRE black_flame_bullets Black Flame Bullets
+DEMON_FIRE soul_scorch Soul Scorch
+DEMON_FIRE ignition_blast Ignition Blast
+DEMON_FIRE black_flame_pillar Pillar of Black Flame
+DEMON_FIRE hellfire_wave Hellfire Wave
+DEMON_FIRE flame_step Flame Step
+DEMON_FIRE flame_body Flame Body
+DEMON_FIRE black_flame_twister Black Flame Twister
+DEMON_FIRE black_flame_veil Veil of Black Flame
+DEMON_FIRE demon_fire_apocalypse Demon Fire Apocalypse
+DEMON_FIRE cinder_rebirth Cinder Rebirth
+DEMON_FIRE cinder_lash Cinder Lash
+DEMON_FIRE soul_brand Soul Brand
+DEMON_FIRE inferno_gate Inferno Gate
+DEMON_FIRE ultimate_demonfire Ultimate Demon Fire: Hellfire Throne
+DEMON_FIRE devil_union Devil Union
+DEMON_FIRE summon_grimoire Summon Grimoire
+DEMON_FIRE store_weapon Store Weapon
+DEMON_FIRE draw_weapon Draw Weapon
+DEMON_FIRE mana_strike Mana Strike
+DEMON_FIRE mana_zone Mana Zone
+DEMON_FIRE signature_spell Signature Spell
+DEMON_FIRE born_spell_2 Fusion Spell
+DEMON_FIRE born_spell_3 Born Spell
+DEMON_FIRE zone_omni_volley Omni Volley
+DEMON_FIRE zone_pressure_space Pressure Space
+DEMON_FIRE true_magic_rune_array True Magic
+DEMON_FIRE spirit_call Summon Spirit
+DEMON_FIRE spirit_combat Spirit Combat Mode
+DEMON_FIRE spirit_ability_1 Spirit Ability 1
+DEMON_FIRE spirit_ability_2 Spirit Ability 2
+DEMON_FIRE spirit_ability_3 Spirit Ability 3
+DEMON_FIRE spirit_ability_4 Spirit Ability 4
+DEMON_FIRE mana_method_fire Flame Rune
+DEMON_FIRE mana_method_water Water Rune
+DEMON_FIRE mana_method_wind Wind Rune
+DEMON_FIRE mana_method_earth Earth Rune
+DEMON_FIRE mana_method_true True Magic Rune
+DEMON_FIRE mana_method_air_step Air Step Rune
+DEMON_FIRE mana_method_dash Dash Rune
+DEMON_FIRE mana_method_body Body Rune
+DEMON_FIRE mana_method_brush Brush Rune
+DEMON_FIRE mana_method_state Rune State
+DEMON_ICE demon_ice_strike Demon Frost Strike
+DEMON_ICE demon_ice_shards Demon Ice: Frost Shards
+DEMON_ICE demon_ice_lance Demon Ice: Piercing Lance
+DEMON_ICE demon_ice_wave Demon Ice: Frostbite Wave
+DEMON_ICE demon_ice_soul Demon Ice: Frozen Soul
+DEMON_ICE demon_ice_shatter Demon Ice: Shatter
+DEMON_ICE demon_ice_wall Demon Ice: Glacier Wall
+DEMON_ICE demon_ice_slide Demon Ice: Glacier Slide
+DEMON_ICE demon_ice_body Demon Ice: Frost Body
+DEMON_ICE demon_ice_blizzard Demon Ice: Blizzard
+DEMON_ICE demon_ice_zero Demon Ice: Absolute Zero
+DEMON_ICE demon_ice_winter Demon Ice: Eternal Winter
+DEMON_ICE demon_ice_fangs Demon Ice: Frost Fangs
+DEMON_ICE demon_ice_chains Demon Ice: Frozen Chains
+DEMON_ICE demon_ice_comet Demon Ice: Black Comet
+DEMON_ICE ultimate_demonice Ultimate Demon Ice: Cocytus Descent
+DEMON_ICE devil_union Devil Union
+DEMON_ICE summon_grimoire Summon Grimoire
+DEMON_ICE store_weapon Store Weapon
+DEMON_ICE draw_weapon Draw Weapon
+DEMON_ICE mana_strike Mana Strike
+DEMON_ICE mana_zone Mana Zone
+DEMON_ICE signature_spell Signature Spell
+DEMON_ICE born_spell_2 Fusion Spell
+DEMON_ICE born_spell_3 Born Spell
+DEMON_ICE zone_omni_volley Omni Volley
+DEMON_ICE zone_pressure_space Pressure Space
+DEMON_ICE true_magic_rune_array True Magic
+DEMON_ICE spirit_call Summon Spirit
+DEMON_ICE spirit_combat Spirit Combat Mode
+DEMON_ICE spirit_ability_1 Spirit Ability 1
+DEMON_ICE spirit_ability_2 Spirit Ability 2
+DEMON_ICE spirit_ability_3 Spirit Ability 3
+DEMON_ICE spirit_ability_4 Spirit Ability 4
+DEMON_ICE mana_method_fire Flame Rune
+DEMON_ICE mana_method_water Water Rune
+DEMON_ICE mana_method_wind Wind Rune
+DEMON_ICE mana_method_earth Earth Rune
+DEMON_ICE mana_method_true True Magic Rune
+DEMON_ICE mana_method_air_step Air Step Rune
+DEMON_ICE mana_method_dash Dash Rune
+DEMON_ICE mana_method_body Body Rune
+DEMON_ICE mana_method_brush Brush Rune
+DEMON_ICE mana_method_state Rune State
+DEMON_LIGHT demon_light_strike Demon Light Strike
+DEMON_LIGHT light_sword_of_judgment Demon Light Magic: Light Sword of Judgment
+DEMON_LIGHT blinding_flash Demon Light Magic: Blinding Flash
+DEMON_LIGHT bright_judgment_whip Demon Light Magic: Bright Judgment Whip
+DEMON_LIGHT prism_breaker Demon Light Magic: Prism Breaker
+DEMON_LIGHT purging_light Demon Light Magic: Purging Light
+DEMON_LIGHT light_prison Demon Light Magic: Light Prison
+DEMON_LIGHT light_step Demon Light Magic: Light Step
+DEMON_LIGHT veil_of_black_light Demon Light Magic: Veil of Black Light
+DEMON_LIGHT eclipse_domain Demon Light Magic: Eclipse Domain
+DEMON_LIGHT light_shaft_of_divine_punishment Demon Light Magic: Light Shaft of Divine Punishment
+DEMON_LIGHT demon_dawn Demon Light Magic: Dawn of the Demon Light
+DEMON_LIGHT black_light_ray Black Light Ray
+DEMON_LIGHT demon_arrows_of_judgment Demon Light Magic: Arrows of Judgment
+DEMON_LIGHT demon_heaven_splitting_flash Demon Light Magic: Heaven-Splitting Flash
+DEMON_LIGHT ultimate_demonlight Ultimate Demon Light: Fallen Dawn
+DEMON_LIGHT devil_union Devil Union
+DEMON_LIGHT summon_grimoire Summon Grimoire
+DEMON_LIGHT store_weapon Store Weapon
+DEMON_LIGHT draw_weapon Draw Weapon
+DEMON_LIGHT mana_strike Mana Strike
+DEMON_LIGHT mana_zone Mana Zone
+DEMON_LIGHT signature_spell Signature Spell
+DEMON_LIGHT born_spell_2 Fusion Spell
+DEMON_LIGHT born_spell_3 Born Spell
+DEMON_LIGHT zone_omni_volley Omni Volley
+DEMON_LIGHT zone_pressure_space Pressure Space
+DEMON_LIGHT true_magic_rune_array True Magic
+DEMON_LIGHT spirit_call Summon Spirit
+DEMON_LIGHT spirit_combat Spirit Combat Mode
+DEMON_LIGHT spirit_ability_1 Spirit Ability 1
+DEMON_LIGHT spirit_ability_2 Spirit Ability 2
+DEMON_LIGHT spirit_ability_3 Spirit Ability 3
+DEMON_LIGHT spirit_ability_4 Spirit Ability 4
+DEMON_LIGHT mana_method_fire Flame Rune
+DEMON_LIGHT mana_method_water Water Rune
+DEMON_LIGHT mana_method_wind Wind Rune
+DEMON_LIGHT mana_method_earth Earth Rune
+DEMON_LIGHT mana_method_true True Magic Rune
+DEMON_LIGHT mana_method_air_step Air Step Rune
+DEMON_LIGHT mana_method_dash Dash Rune
+DEMON_LIGHT mana_method_body Body Rune
+DEMON_LIGHT mana_method_brush Brush Rune
+DEMON_LIGHT mana_method_state Rune State
+DEMON_WATER demon_water_strike Demon Tide Strike
+DEMON_WATER tidal_push Demon Water Magic: Tidal Push
+DEMON_WATER dark_tide_wave Demon Water Magic: Dark Tide Wave
+DEMON_WATER drowning_grasp Demon Water Magic: Drowning Grasp
+DEMON_WATER healing_mist Demon Water Magic: Healing Mist
+DEMON_WATER serpent_surge Demon Water Magic: Serpent Surge
+DEMON_WATER abyssal_ward Demon Water Magic: Abyssal Ward
+DEMON_WATER abyssal_whirlpool Demon Water Magic: Abyssal Whirlpool
+DEMON_WATER hydra_of_darkneros Demon Water Magic: Hydra of Darkneros
+DEMON_WATER tide_rebirth Demon Water Magic: Tide Rebirth
+DEMON_WATER brine_lash Demon Water Magic: Brine Lash
+DEMON_WATER drowned_chains Demon Water Magic: Drowned Chains
+DEMON_WATER abyssal_ambush Demon Water Magic: Abyssal Ambush
+DEMON_WATER black_deluge Demon Water Magic: Black Deluge
+DEMON_WATER depth_pressure Demon Water Magic: Depth Pressure
+DEMON_WATER ultimate_demonwater Ultimate Demon Water: Styx Flood
+DEMON_WATER devil_union Devil Union
+DEMON_WATER summon_grimoire Summon Grimoire
+DEMON_WATER store_weapon Store Weapon
+DEMON_WATER draw_weapon Draw Weapon
+DEMON_WATER mana_strike Mana Strike
+DEMON_WATER mana_zone Mana Zone
+DEMON_WATER signature_spell Signature Spell
+DEMON_WATER born_spell_2 Fusion Spell
+DEMON_WATER born_spell_3 Born Spell
+DEMON_WATER zone_omni_volley Omni Volley
+DEMON_WATER zone_pressure_space Pressure Space
+DEMON_WATER true_magic_rune_array True Magic
+DEMON_WATER spirit_call Summon Spirit
+DEMON_WATER spirit_combat Spirit Combat Mode
+DEMON_WATER spirit_ability_1 Spirit Ability 1
+DEMON_WATER spirit_ability_2 Spirit Ability 2
+DEMON_WATER spirit_ability_3 Spirit Ability 3
+DEMON_WATER spirit_ability_4 Spirit Ability 4
+DEMON_WATER mana_method_fire Flame Rune
+DEMON_WATER mana_method_water Water Rune
+DEMON_WATER mana_method_wind Wind Rune
+DEMON_WATER mana_method_earth Earth Rune
+DEMON_WATER mana_method_true True Magic Rune
+DEMON_WATER mana_method_air_step Air Step Rune
+DEMON_WATER mana_method_dash Dash Rune
+DEMON_WATER mana_method_body Body Rune
+DEMON_WATER mana_method_brush Brush Rune
+DEMON_WATER mana_method_state Rune State
+DICE elemental_dice Elemental Dice
+DICE fate_die Fate Die
+DICE gamblers_fallacy Gambler's Fallacy
+DICE loaded_dice Loaded Dice
+DICE snake_eyes Snake Eyes
+DICE pip_toss Pip Toss
+DICE lucky_seven Lucky Seven
+DICE dice_cup_shake Dice Cup Shake
+DICE critical_roll Critical Roll
+DICE double_or_nothing Double or Nothing
+DICE bowling_roll Bowling Roll
+DICE snare_roll Snare Roll
+DICE reroll Reroll
+DICE craps_table Craps Table
+DICE rain_of_dice Rain of Dice
+DICE ultimate_dice Ultimate Dice Magic: All-or-Nothing Jackpot
+DICE devil_union Devil Union
+DICE summon_grimoire Summon Grimoire
+DICE store_weapon Store Weapon
+DICE draw_weapon Draw Weapon
+DICE mana_strike Mana Strike
+DICE mana_zone Mana Zone
+DICE signature_spell Signature Spell
+DICE born_spell_2 Fusion Spell
+DICE born_spell_3 Born Spell
+DICE zone_omni_volley Omni Volley
+DICE zone_pressure_space Pressure Space
+DICE true_magic_rune_array True Magic
+DICE spirit_call Summon Spirit
+DICE spirit_combat Spirit Combat Mode
+DICE spirit_ability_1 Spirit Ability 1
+DICE spirit_ability_2 Spirit Ability 2
+DICE spirit_ability_3 Spirit Ability 3
+DICE spirit_ability_4 Spirit Ability 4
+DICE mana_method_fire Flame Rune
+DICE mana_method_water Water Rune
+DICE mana_method_wind Wind Rune
+DICE mana_method_earth Earth Rune
+DICE mana_method_true True Magic Rune
+DICE mana_method_air_step Air Step Rune
+DICE mana_method_dash Dash Rune
+DICE mana_method_body Body Rune
+DICE mana_method_brush Brush Rune
+DICE mana_method_state Rune State
+DREAM dream_haze Dream Haze
+DREAM sweet_dream Sweet Dream
+DREAM dream_world Dream World
+DREAM glamour_world Glamour World
+DREAM imagination_manifestation Imagination Manifestation
+DREAM drowsy_mist Drowsy Mist
+DREAM counting_sheep Counting Sheep
+DREAM pillow_burst Pillow Burst
+DREAM lucid_step Lucid Step
+DREAM dreamcatcher_ward Dreamcatcher Ward
+DREAM mind_read Mind Read
+DREAM dream_nightmare_seed Nightmare Seed
+DREAM slumber_field Slumber Field
+DREAM pastel_garden Pastel Garden
+DREAM sleepwalker Sleepwalker
+DREAM eternal_slumber Eternal Slumber
+DREAM ultimate_dream Ultimate Dream Magic: Eternal Nightmare
+DREAM devil_union Devil Union
+DREAM summon_grimoire Summon Grimoire
+DREAM store_weapon Store Weapon
+DREAM draw_weapon Draw Weapon
+DREAM mana_strike Mana Strike
+DREAM mana_zone Mana Zone
+DREAM signature_spell Signature Spell
+DREAM born_spell_2 Fusion Spell
+DREAM born_spell_3 Born Spell
+DREAM zone_omni_volley Omni Volley
+DREAM zone_pressure_space Pressure Space
+DREAM true_magic_rune_array True Magic
+DREAM spirit_call Summon Spirit
+DREAM spirit_combat Spirit Combat Mode
+DREAM spirit_ability_1 Spirit Ability 1
+DREAM spirit_ability_2 Spirit Ability 2
+DREAM spirit_ability_3 Spirit Ability 3
+DREAM spirit_ability_4 Spirit Ability 4
+DREAM mana_method_fire Flame Rune
+DREAM mana_method_water Water Rune
+DREAM mana_method_wind Wind Rune
+DREAM mana_method_earth Earth Rune
+DREAM mana_method_true True Magic Rune
+DREAM mana_method_air_step Air Step Rune
+DREAM mana_method_dash Dash Rune
+DREAM mana_method_body Body Rune
+DREAM mana_method_brush Brush Rune
+DREAM mana_method_state Rune State
+EARTH spike_line Earth Spikes
+EARTH wall Mud Wall Partition
+EARTH mother_earth_split Divided Mother Earth
+EARTH boulder_shot Boulder Shot
+EARTH witch_hunter_claws Witch Hunter Claws
+EARTH rampaging_mother_earth Rampaging Mother Earth
+EARTH earth_golem Clay Guardian
+EARTH earth_armor Gnome Plate
+EARTH sinkhole Swallowing Ground
+EARTH rising_ground Rising Ground
+EARTH ground_wall Ground Wall
+EARTH mud_wall_cliff Mud Wall Cliff
+EARTH dirt_clod_seal Dirt Clod Seal
+EARTH giant_king_of_wisdom Giant King of Wisdom
+EARTH march_of_holy_fools March of Holy Fools
+EARTH ultimate_earth Ultimate Earth Magic: World-Splitting Titan Quake
+EARTH spirit_dive Spirit Dive
+EARTH spirit_channeling Spirit Burst
+EARTH devil_union Devil Union
+EARTH summon_grimoire Summon Grimoire
+EARTH store_weapon Store Weapon
+EARTH draw_weapon Draw Weapon
+EARTH mana_strike Mana Strike
+EARTH mana_zone Mana Zone
+EARTH signature_spell Signature Spell
+EARTH born_spell_2 Fusion Spell
+EARTH born_spell_3 Born Spell
+EARTH zone_omni_volley Omni Volley
+EARTH zone_pressure_space Pressure Space
+EARTH true_magic_rune_array True Magic
+EARTH spirit_call Summon Spirit
+EARTH spirit_combat Spirit Combat Mode
+EARTH spirit_ability_1 Spirit Ability 1
+EARTH spirit_ability_2 Spirit Ability 2
+EARTH spirit_ability_3 Spirit Ability 3
+EARTH spirit_ability_4 Spirit Ability 4
+EARTH mana_method_fire Flame Rune
+EARTH mana_method_water Water Rune
+EARTH mana_method_wind Wind Rune
+EARTH mana_method_earth Earth Rune
+EARTH mana_method_true True Magic Rune
+EARTH mana_method_air_step Air Step Rune
+EARTH mana_method_dash Dash Rune
+EARTH mana_method_body Body Rune
+EARTH mana_method_brush Brush Rune
+EARTH mana_method_state Rune State
+EXPLOSION burst_shot Burst Shot
+EXPLOSION chain_detonation Chain Detonation
+EXPLOSION grand_explosion Grand Explosion
+EXPLOSION heat_sphere Heat Sphere
+EXPLOSION blast_step Blast Step
+EXPLOSION flash_bang Flash Bang
+EXPLOSION powder_burst Powder Burst
+EXPLOSION delayed_charge Delayed Charge
+EXPLOSION shockwave_ring Shockwave Ring
+EXPLOSION cluster_bomb Cluster Bomb
+EXPLOSION blast_ward Blast Ward
+EXPLOSION blast_leap Blast Leap
+EXPLOSION carpet_blast Carpet Blast
+EXPLOSION volatile_ground Volatile Ground
+EXPLOSION megaton_crater Megaton Crater
+EXPLOSION ultimate_explosion Ultimate Explosion Magic: Dawn Detonation
+EXPLOSION devil_union Devil Union
+EXPLOSION summon_grimoire Summon Grimoire
+EXPLOSION store_weapon Store Weapon
+EXPLOSION draw_weapon Draw Weapon
+EXPLOSION mana_strike Mana Strike
+EXPLOSION mana_zone Mana Zone
+EXPLOSION signature_spell Signature Spell
+EXPLOSION born_spell_2 Fusion Spell
+EXPLOSION born_spell_3 Born Spell
+EXPLOSION zone_omni_volley Omni Volley
+EXPLOSION zone_pressure_space Pressure Space
+EXPLOSION true_magic_rune_array True Magic
+EXPLOSION spirit_call Summon Spirit
+EXPLOSION spirit_combat Spirit Combat Mode
+EXPLOSION spirit_ability_1 Spirit Ability 1
+EXPLOSION spirit_ability_2 Spirit Ability 2
+EXPLOSION spirit_ability_3 Spirit Ability 3
+EXPLOSION spirit_ability_4 Spirit Ability 4
+EXPLOSION mana_method_fire Flame Rune
+EXPLOSION mana_method_water Water Rune
+EXPLOSION mana_method_wind Wind Rune
+EXPLOSION mana_method_earth Earth Rune
+EXPLOSION mana_method_true True Magic Rune
+EXPLOSION mana_method_air_step Air Step Rune
+EXPLOSION mana_method_dash Dash Rune
+EXPLOSION mana_method_body Body Rune
+EXPLOSION mana_method_brush Brush Rune
+EXPLOSION mana_method_state Rune State
+EYE eye_strike Eye Strike
+EYE piercing_glance Piercing Glance
+EYE seeker_eyes Seeker Eyes
+EYE mark_of_sight Mark of Sight
+EYE blinding_flash Blinding Flash
+EYE evil_eye Evil Eye
+EYE keen_sight Keen Sight
+EYE iris_ward Iris Ward
+EYE sight_step Sight Step
+EYE field_of_eyes Field of Eyes
+EYE reflect_iris Union Magic: Reflect Iris
+EYE all_seeing_eye All-Seeing Eye
+EYE hypnotic_gaze Hypnotic Gaze
+EYE dazzle_sweep Dazzle Sweep
+EYE silencing_gaze Silencing Gaze
+EYE watchful_circle Watchful Circle
+EYE ultimate_eye Ultimate Eye Magic: Gaze of the Thousand Eyes
+EYE devil_union Devil Union
+EYE summon_grimoire Summon Grimoire
+EYE store_weapon Store Weapon
+EYE draw_weapon Draw Weapon
+EYE mana_strike Mana Strike
+EYE mana_zone Mana Zone
+EYE signature_spell Signature Spell
+EYE born_spell_2 Fusion Spell
+EYE born_spell_3 Born Spell
+EYE zone_omni_volley Omni Volley
+EYE zone_pressure_space Pressure Space
+EYE true_magic_rune_array True Magic
+EYE spirit_call Summon Spirit
+EYE spirit_combat Spirit Combat Mode
+EYE spirit_ability_1 Spirit Ability 1
+EYE spirit_ability_2 Spirit Ability 2
+EYE spirit_ability_3 Spirit Ability 3
+EYE spirit_ability_4 Spirit Ability 4
+EYE mana_method_fire Flame Rune
+EYE mana_method_water Water Rune
+EYE mana_method_wind Wind Rune
+EYE mana_method_earth Earth Rune
+EYE mana_method_true True Magic Rune
+EYE mana_method_air_step Air Step Rune
+EYE mana_method_dash Dash Rune
+EYE mana_method_body Body Rune
+EYE mana_method_brush Brush Rune
+EYE mana_method_state Rune State
+EYEBALL eyeball_strike Eyeball Strike
+EYEBALL sniper_eye Sniper Eye
+EYEBALL roving_eyes Roving Eyes
+EYEBALL petrifying_gaze Petrifying Gaze
+EYEBALL magicule_scan Magicule Scan
+EYEBALL eye_swap Eye Swap
+EYEBALL sight_share Sight Share
+EYEBALL guardian_eyes Guardian Eyes
+EYEBALL scouting_eyes Scouting Eyes
+EYEBALL jamming_gaze_field Jamming Gaze Field
+EYEBALL catoblepas_s_evil_eye Catoblepas's Evil Eye
+EYEBALL swarm_of_eyes Swarm of Eyes
+EYEBALL eyeball_volley Eyeball Volley
+EYEBALL optic_beam Optic Beam
+EYEBALL eyeball_storm Eyeball Storm
+EYEBALL ultimate_eyeball Ultimate Eyeball Magic: Argus Vigil
+EYEBALL devil_union Devil Union
+EYEBALL summon_grimoire Summon Grimoire
+EYEBALL store_weapon Store Weapon
+EYEBALL draw_weapon Draw Weapon
+EYEBALL mana_strike Mana Strike
+EYEBALL mana_zone Mana Zone
+EYEBALL signature_spell Signature Spell
+EYEBALL born_spell_2 Fusion Spell
+EYEBALL born_spell_3 Born Spell
+EYEBALL zone_omni_volley Omni Volley
+EYEBALL zone_pressure_space Pressure Space
+EYEBALL true_magic_rune_array True Magic
+EYEBALL spirit_call Summon Spirit
+EYEBALL spirit_combat Spirit Combat Mode
+EYEBALL spirit_ability_1 Spirit Ability 1
+EYEBALL spirit_ability_2 Spirit Ability 2
+EYEBALL spirit_ability_3 Spirit Ability 3
+EYEBALL spirit_ability_4 Spirit Ability 4
+EYEBALL mana_method_fire Flame Rune
+EYEBALL mana_method_water Water Rune
+EYEBALL mana_method_wind Wind Rune
+EYEBALL mana_method_earth Earth Rune
+EYEBALL mana_method_true True Magic Rune
+EYEBALL mana_method_air_step Air Step Rune
+EYEBALL mana_method_dash Dash Rune
+EYEBALL mana_method_body Body Rune
+EYEBALL mana_method_brush Brush Rune
+EYEBALL mana_method_state Rune State
+FLAME exploding_buckshot Exploding Buckshot
+FLAME grand_slam Grand Slam
+FLAME soul_chain_deathmatch Soul Chain Tag Deathmatch
+FLAME flame_rope_binding_formation Flame Rope Binding Formation
+FLAME gamblers_base_run Gambler's Base Run
+FLAME cinder_jab Cinder Jab
+FLAME prison_kill_buckshot Prison Kill Buckshot
+FLAME smoulder_veil Smoulder Veil
+FLAME purgatory_cremation Calidus Brachium Purgatory: Cremation
+FLAME flame_lightning_explosive_cannon Flame-Lightning Explosive Cannon
+FLAME excelitius_leonum Excelitius Leonum
+FLAME purgatory_flame_burial Calidus Brachium Purgatory: Flame Burial
+FLAME ultimate_fire Ultimate Flame Magic: Crimson Sun Descent
+FLAME spirit_dive Spirit Dive
+FLAME spirit_channeling Spirit Burst
+FLAME devil_union Devil Union
+FLAME summon_grimoire Summon Grimoire
+FLAME store_weapon Store Weapon
+FLAME draw_weapon Draw Weapon
+FLAME mana_strike Mana Strike
+FLAME mana_zone Mana Zone
+FLAME signature_spell Signature Spell
+FLAME born_spell_2 Fusion Spell
+FLAME born_spell_3 Born Spell
+FLAME zone_omni_volley Omni Volley
+FLAME zone_pressure_space Pressure Space
+FLAME true_magic_rune_array True Magic
+FLAME spirit_call Summon Spirit
+FLAME spirit_combat Spirit Combat Mode
+FLAME spirit_ability_1 Spirit Ability 1
+FLAME spirit_ability_2 Spirit Ability 2
+FLAME spirit_ability_3 Spirit Ability 3
+FLAME spirit_ability_4 Spirit Ability 4
+FLAME mana_method_fire Flame Rune
+FLAME mana_method_water Water Rune
+FLAME mana_method_wind Wind Rune
+FLAME mana_method_earth Earth Rune
+FLAME mana_method_true True Magic Rune
+FLAME mana_method_air_step Air Step Rune
+FLAME mana_method_dash Dash Rune
+FLAME mana_method_body Body Rune
+FLAME mana_method_brush Brush Rune
+FLAME mana_method_state Rune State
+FOOD food_strike Feast Strike
+FOOD fork_skewer Giant Fork
+FOOD carving_cleave Carving Knife
+FOOD pie_barrage Pie Barrage
+FOOD rotten_feast Rotten Feast
+FOOD starving_rush Starving Rush
+FOOD hearty_meal Hearty Meal
+FOOD full_stomach Full Stomach
+FOOD silver_platter Silver Platter
+FOOD banquet_table Banquet Table
+FOOD glutton_s_banquet Glutton's Banquet
+FOOD midnight_feast Midnight Feast
+FOOD mana_munch Mana Munch
+FOOD restoring_plate Restoring Plate
+FOOD spice_burst Spice Burst
+FOOD syrup_flood Syrup Flood
+FOOD ultimate_food Ultimate Food Magic: Grand Banquet of Ruin
+FOOD devil_union Devil Union
+FOOD summon_grimoire Summon Grimoire
+FOOD store_weapon Store Weapon
+FOOD draw_weapon Draw Weapon
+FOOD mana_strike Mana Strike
+FOOD mana_zone Mana Zone
+FOOD signature_spell Signature Spell
+FOOD born_spell_2 Fusion Spell
+FOOD born_spell_3 Born Spell
+FOOD zone_omni_volley Omni Volley
+FOOD zone_pressure_space Pressure Space
+FOOD true_magic_rune_array True Magic
+FOOD spirit_call Summon Spirit
+FOOD spirit_combat Spirit Combat Mode
+FOOD spirit_ability_1 Spirit Ability 1
+FOOD spirit_ability_2 Spirit Ability 2
+FOOD spirit_ability_3 Spirit Ability 3
+FOOD spirit_ability_4 Spirit Ability 4
+FOOD mana_method_fire Flame Rune
+FOOD mana_method_water Water Rune
+FOOD mana_method_wind Wind Rune
+FOOD mana_method_earth Earth Rune
+FOOD mana_method_true True Magic Rune
+FOOD mana_method_air_step Air Step Rune
+FOOD mana_method_dash Dash Rune
+FOOD mana_method_body Body Rune
+FOOD mana_method_brush Brush Rune
+FOOD mana_method_state Rune State
+FUNGUS fungus_strike Spore Strike
+FUNGUS spore_burst Spore Burst
+FUNGUS mycelium_roots Mycelium Roots
+FUNGUS heavy_mr_mushroom Fungus Magic: Heavy Mr. Mushroom
+FUNGUS running_mr_mushroom Fungus Magic: Running Mr. Mushroom
+FUNGUS talking_mr_mushroom Fungus Magic: Talking Mr. Mushroom
+FUNGUS spore_armor Spore Armor
+FUNGUS mushroom_wall Mushroom Wall
+FUNGUS mycelium_mending Mycelium Mending
+FUNGUS spore_cloud Spore Cloud
+FUNGUS towering_mr_mushroom Fungus Magic: Towering Mr. Mushroom
+FUNGUS mycelium_bloom Mycelium Bloom
+FUNGUS mushroom_cap_bounce Mushroom Cap Bounce
+FUNGUS puffball_barrage Puffball Barrage
+FUNGUS deathcap_garden Deathcap Garden
+FUNGUS ultimate_fungus Ultimate Fungus Magic: Spore Apocalypse
+FUNGUS devil_union Devil Union
+FUNGUS summon_grimoire Summon Grimoire
+FUNGUS store_weapon Store Weapon
+FUNGUS draw_weapon Draw Weapon
+FUNGUS mana_strike Mana Strike
+FUNGUS mana_zone Mana Zone
+FUNGUS signature_spell Signature Spell
+FUNGUS born_spell_2 Fusion Spell
+FUNGUS born_spell_3 Born Spell
+FUNGUS zone_omni_volley Omni Volley
+FUNGUS zone_pressure_space Pressure Space
+FUNGUS true_magic_rune_array True Magic
+FUNGUS spirit_call Summon Spirit
+FUNGUS spirit_combat Spirit Combat Mode
+FUNGUS spirit_ability_1 Spirit Ability 1
+FUNGUS spirit_ability_2 Spirit Ability 2
+FUNGUS spirit_ability_3 Spirit Ability 3
+FUNGUS spirit_ability_4 Spirit Ability 4
+FUNGUS mana_method_fire Flame Rune
+FUNGUS mana_method_water Water Rune
+FUNGUS mana_method_wind Wind Rune
+FUNGUS mana_method_earth Earth Rune
+FUNGUS mana_method_true True Magic Rune
+FUNGUS mana_method_air_step Air Step Rune
+FUNGUS mana_method_dash Dash Rune
+FUNGUS mana_method_body Body Rune
+FUNGUS mana_method_brush Brush Rune
+FUNGUS mana_method_state Rune State
+GAME game_board Game Board
+GAME monster_toy Monster Toy
+GAME temple_shuffle Temple Shuffle
+GAME initiative Initiative
+GAME dm_verdict Dungeon Master's Verdict
+GAME trap_squares Trap Squares
+GAME health_potion Health Potion
+GAME warp_tile Warp Tile
+GAME button_mash Button Mash
+GAME skip_turn Skip Turn
+GAME fog_of_war Fog of War
+GAME combo_chain Combo Chain
+GAME loot_drop Loot Drop
+GAME boss_arena Boss Arena
+GAME random_encounter Random Encounter
+GAME ultimate_game Ultimate Game Magic: Final Boss Raid
+GAME devil_union Devil Union
+GAME summon_grimoire Summon Grimoire
+GAME store_weapon Store Weapon
+GAME draw_weapon Draw Weapon
+GAME mana_strike Mana Strike
+GAME mana_zone Mana Zone
+GAME signature_spell Signature Spell
+GAME born_spell_2 Fusion Spell
+GAME born_spell_3 Born Spell
+GAME zone_omni_volley Omni Volley
+GAME zone_pressure_space Pressure Space
+GAME true_magic_rune_array True Magic
+GAME spirit_call Summon Spirit
+GAME spirit_combat Spirit Combat Mode
+GAME spirit_ability_1 Spirit Ability 1
+GAME spirit_ability_2 Spirit Ability 2
+GAME spirit_ability_3 Spirit Ability 3
+GAME spirit_ability_4 Spirit Ability 4
+GAME mana_method_fire Flame Rune
+GAME mana_method_water Water Rune
+GAME mana_method_wind Wind Rune
+GAME mana_method_earth Earth Rune
+GAME mana_method_true True Magic Rune
+GAME mana_method_air_step Air Step Rune
+GAME mana_method_dash Dash Rune
+GAME mana_method_body Body Rune
+GAME mana_method_brush Brush Rune
+GAME mana_method_state Rune State
+GEL gel_strike Gel Strike
+GEL sticky_gel Sticky Gel
+GEL gel_burst Gel Burst
+GEL bouncy_gel_pad Bouncy Gel Pad
+GEL gel_smother Gel Smother
+GEL gel_antidote Gel Antidote
+GEL absorbing_gel Absorbing Gel
+GEL gel_skin Gel Skin
+GEL gel_mire Gel Mire
+GEL sticky_salamander Gel Magic: Sticky Salamander
+GEL huge_sticky_salamander Gel Magic: Huge Sticky Salamander
+GEL jelly_cocoon Jelly Cocoon
+GEL gel_whip Gel Whip
+GEL gel_mortar Gel Mortar
+GEL gel_flood Gel Flood
+GEL ultimate_gel Ultimate Gel Magic: Great Slime Engulf
+GEL devil_union Devil Union
+GEL summon_grimoire Summon Grimoire
+GEL store_weapon Store Weapon
+GEL draw_weapon Draw Weapon
+GEL mana_strike Mana Strike
+GEL mana_zone Mana Zone
+GEL signature_spell Signature Spell
+GEL born_spell_2 Fusion Spell
+GEL born_spell_3 Born Spell
+GEL zone_omni_volley Omni Volley
+GEL zone_pressure_space Pressure Space
+GEL true_magic_rune_array True Magic
+GEL spirit_call Summon Spirit
+GEL spirit_combat Spirit Combat Mode
+GEL spirit_ability_1 Spirit Ability 1
+GEL spirit_ability_2 Spirit Ability 2
+GEL spirit_ability_3 Spirit Ability 3
+GEL spirit_ability_4 Spirit Ability 4
+GEL mana_method_fire Flame Rune
+GEL mana_method_water Water Rune
+GEL mana_method_wind Wind Rune
+GEL mana_method_earth Earth Rune
+GEL mana_method_true True Magic Rune
+GEL mana_method_air_step Air Step Rune
+GEL mana_method_dash Dash Rune
+GEL mana_method_body Body Rune
+GEL mana_method_brush Brush Rune
+GEL mana_method_state Rune State
+GLASS glass_strike Glass Strike
+GLASS shard_volley Shard Volley
+GLASS glass_lance Glass Lance
+GLASS verre_epee Glass Magic: Verre Epee
+GLASS pane_step Pane Step
+GLASS verre_detection Glass Magic: Verre Detection
+GLASS prism_barrier Prism Barrier
+GLASS glass_shatter Glass Shatter
+GLASS shard_rain Shard Rain
+GLASS verre_fleur Glass Creation Magic: Verre Fleur
+GLASS le_chateau_de_verre Union Magic: Le Chateau de Verre
+GLASS crystal_carapace Crystal Carapace
+GLASS lens_flare Lens Flare
+GLASS glass_wall Glass Wall
+GLASS stained_glass_field Stained Glass Field
+GLASS ultimate_glass Ultimate Glass Magic: Shattered Sky
+GLASS devil_union Devil Union
+GLASS summon_grimoire Summon Grimoire
+GLASS store_weapon Store Weapon
+GLASS draw_weapon Draw Weapon
+GLASS mana_strike Mana Strike
+GLASS mana_zone Mana Zone
+GLASS signature_spell Signature Spell
+GLASS born_spell_2 Fusion Spell
+GLASS born_spell_3 Born Spell
+GLASS zone_omni_volley Omni Volley
+GLASS zone_pressure_space Pressure Space
+GLASS true_magic_rune_array True Magic
+GLASS spirit_call Summon Spirit
+GLASS spirit_combat Spirit Combat Mode
+GLASS spirit_ability_1 Spirit Ability 1
+GLASS spirit_ability_2 Spirit Ability 2
+GLASS spirit_ability_3 Spirit Ability 3
+GLASS spirit_ability_4 Spirit Ability 4
+GLASS mana_method_fire Flame Rune
+GLASS mana_method_water Water Rune
+GLASS mana_method_wind Wind Rune
+GLASS mana_method_earth Earth Rune
+GLASS mana_method_true True Magic Rune
+GLASS mana_method_air_step Air Step Rune
+GLASS mana_method_dash Dash Rune
+GLASS mana_method_body Body Rune
+GLASS mana_method_brush Brush Rune
+GLASS mana_method_state Rune State
+GRAVITY heavy_infighting Heavy Infighting
+GRAVITY demon_king Presence of the Demon King
+GRAVITY gravity_sphere Gravity Sphere
+GRAVITY gravity_well Gravity Well
+GRAVITY crushing_weight Crushing Weight
+GRAVITY heavy_infighting_gladiator Heavy Infighting: Gladiator
+GRAVITY evil_gods_pressure_craft Evil God's Pressure Craft
+GRAVITY lightened_step Lightened Step
+GRAVITY weighted_blows Weighted Blows
+GRAVITY gravity_jab Gravity Jab
+GRAVITY ground_slam Ground Slam
+GRAVITY featherfall Featherfall
+GRAVITY pressure_lane Pressure Lane
+GRAVITY inward_pull Inward Pull
+GRAVITY anchor_weight Anchor Weight
+GRAVITY weightless_burst Weightless Burst
+GRAVITY gravity_singularity Gravity Singularity
+GRAVITY falling_weight Falling Weight
+GRAVITY ultimate_gravity Ultimate Gravity Magic: Collapse of the Star
+GRAVITY devil_union Devil Union
+GRAVITY summon_grimoire Summon Grimoire
+GRAVITY store_weapon Store Weapon
+GRAVITY draw_weapon Draw Weapon
+GRAVITY mana_strike Mana Strike
+GRAVITY mana_zone Mana Zone
+GRAVITY signature_spell Signature Spell
+GRAVITY born_spell_2 Fusion Spell
+GRAVITY born_spell_3 Born Spell
+GRAVITY zone_omni_volley Omni Volley
+GRAVITY zone_pressure_space Pressure Space
+GRAVITY true_magic_rune_array True Magic
+GRAVITY spirit_call Summon Spirit
+GRAVITY spirit_combat Spirit Combat Mode
+GRAVITY spirit_ability_1 Spirit Ability 1
+GRAVITY spirit_ability_2 Spirit Ability 2
+GRAVITY spirit_ability_3 Spirit Ability 3
+GRAVITY spirit_ability_4 Spirit Ability 4
+GRAVITY mana_method_fire Flame Rune
+GRAVITY mana_method_water Water Rune
+GRAVITY mana_method_wind Wind Rune
+GRAVITY mana_method_earth Earth Rune
+GRAVITY mana_method_true True Magic Rune
+GRAVITY mana_method_air_step Air Step Rune
+GRAVITY mana_method_dash Dash Rune
+GRAVITY mana_method_body Body Rune
+GRAVITY mana_method_brush Brush Rune
+GRAVITY mana_method_state Rune State
+HAIR attribute_bolt Hair Bolt
+HAIR attribute_cut Hair Manifestation
+HAIR attribute_field Hair Field
+HAIR attribute_domain Hair Domain
+HAIR attribute_guard Hair Guard
+HAIR hair_lash Hair Lash
+HAIR hair_bind Hair Bind
+HAIR hair_cocoon Hair Cocoon
+HAIR hair_weave Hair Weave
+HAIR hair_mane Mane of a Hundred Strands
+HAIR hair_reach Hair Reach
+HAIR hair_needles Hair Needles
+HAIR hair_wall Hair Wall
+HAIR hair_spear Hair Spear
+HAIR hair_forest Hair Forest
+HAIR ultimate_hair Ultimate Hair Magic: Thousand Strand Binding
+HAIR devil_union Devil Union
+HAIR summon_grimoire Summon Grimoire
+HAIR store_weapon Store Weapon
+HAIR draw_weapon Draw Weapon
+HAIR mana_strike Mana Strike
+HAIR mana_zone Mana Zone
+HAIR signature_spell Signature Spell
+HAIR born_spell_2 Fusion Spell
+HAIR born_spell_3 Born Spell
+HAIR zone_omni_volley Omni Volley
+HAIR zone_pressure_space Pressure Space
+HAIR true_magic_rune_array True Magic
+HAIR spirit_call Summon Spirit
+HAIR spirit_combat Spirit Combat Mode
+HAIR spirit_ability_1 Spirit Ability 1
+HAIR spirit_ability_2 Spirit Ability 2
+HAIR spirit_ability_3 Spirit Ability 3
+HAIR spirit_ability_4 Spirit Ability 4
+HAIR mana_method_fire Flame Rune
+HAIR mana_method_water Water Rune
+HAIR mana_method_wind Wind Rune
+HAIR mana_method_earth Earth Rune
+HAIR mana_method_true True Magic Rune
+HAIR mana_method_air_step Air Step Rune
+HAIR mana_method_dash Dash Rune
+HAIR mana_method_body Body Rune
+HAIR mana_method_brush Brush Rune
+HAIR mana_method_state Rune State
+ICE frost_lance Frost Lance
+ICE ice_prison Ice Prison
+ICE frost_ball Frost Ball
+ICE frozen_ground Frozen Ground
+ICE blizzard_crown Blizzard Crown
+ICE heavenly_ice_fang Heavenly Ice Fang
+ICE icicle_bridge Icicle Bridge
+ICE dissolve Dissolve
+ICE crystal_ice_shield Crystal Ice Shield
+ICE ice_funeral Ice Funeral
+ICE ice_slicer Ice Slicer
+ICE ice_needle Ice Needle
+ICE jotunns_ice_floe Jötunn's Ice Floe
+ICE cage_of_infinite_hail Cage of Infinite Hail
+ICE endless_ice_fangs Endless Ice Fangs
+ICE ultimate_ice Ultimate Ice Magic: Absolute Zero Coffin
+ICE devil_union Devil Union
+ICE summon_grimoire Summon Grimoire
+ICE store_weapon Store Weapon
+ICE draw_weapon Draw Weapon
+ICE mana_strike Mana Strike
+ICE mana_zone Mana Zone
+ICE signature_spell Signature Spell
+ICE born_spell_2 Fusion Spell
+ICE born_spell_3 Born Spell
+ICE zone_omni_volley Omni Volley
+ICE zone_pressure_space Pressure Space
+ICE true_magic_rune_array True Magic
+ICE spirit_call Summon Spirit
+ICE spirit_combat Spirit Combat Mode
+ICE spirit_ability_1 Spirit Ability 1
+ICE spirit_ability_2 Spirit Ability 2
+ICE spirit_ability_3 Spirit Ability 3
+ICE spirit_ability_4 Spirit Ability 4
+ICE mana_method_fire Flame Rune
+ICE mana_method_water Water Rune
+ICE mana_method_wind Wind Rune
+ICE mana_method_earth Earth Rune
+ICE mana_method_true True Magic Rune
+ICE mana_method_air_step Air Step Rune
+ICE mana_method_dash Dash Rune
+ICE mana_method_body Body Rune
+ICE mana_method_brush Brush Rune
+ICE mana_method_state Rune State
+ICE_WEDGE ice_wedge_strike Wedge Strike
+ICE_WEDGE wedge_volley Ice Wedge: Wedge Volley
+ICE_WEDGE wedge_driver Ice Wedge: Wedge Driver
+ICE_WEDGE wedge_fan Ice Wedge: Wedge Fan
+ICE_WEDGE splitting_wedge Ice Wedge: Splitting Wedge
+ICE_WEDGE frost_brand Ice Wedge: Frost Brand
+ICE_WEDGE wedge_aegis Ice Wedge: Wedge Aegis
+ICE_WEDGE wedge_wall Ice Wedge: Wedge Wall
+ICE_WEDGE wedge_step Ice Wedge: Wedge Step
+ICE_WEDGE wedge_field Ice Wedge: Wedge Field
+ICE_WEDGE world_end_martyr Ice Wedge Magic: World End Martyr
+ICE_WEDGE world_end_church Ice Wedge Magic: World End Church
+ICE_WEDGE wedge_anchor Ice Wedge: Wedge Anchor
+ICE_WEDGE wedge_spiral Ice Wedge: Wedge Spiral
+ICE_WEDGE wedge_cataclysm Ice Wedge: Wedge Cataclysm
+ICE_WEDGE ultimate_icewedge Ultimate Ice Wedge Magic: Glacier Spear Barrage
+ICE_WEDGE devil_union Devil Union
+ICE_WEDGE summon_grimoire Summon Grimoire
+ICE_WEDGE store_weapon Store Weapon
+ICE_WEDGE draw_weapon Draw Weapon
+ICE_WEDGE mana_strike Mana Strike
+ICE_WEDGE mana_zone Mana Zone
+ICE_WEDGE signature_spell Signature Spell
+ICE_WEDGE born_spell_2 Fusion Spell
+ICE_WEDGE born_spell_3 Born Spell
+ICE_WEDGE zone_omni_volley Omni Volley
+ICE_WEDGE zone_pressure_space Pressure Space
+ICE_WEDGE true_magic_rune_array True Magic
+ICE_WEDGE spirit_call Summon Spirit
+ICE_WEDGE spirit_combat Spirit Combat Mode
+ICE_WEDGE spirit_ability_1 Spirit Ability 1
+ICE_WEDGE spirit_ability_2 Spirit Ability 2
+ICE_WEDGE spirit_ability_3 Spirit Ability 3
+ICE_WEDGE spirit_ability_4 Spirit Ability 4
+ICE_WEDGE mana_method_fire Flame Rune
+ICE_WEDGE mana_method_water Water Rune
+ICE_WEDGE mana_method_wind Wind Rune
+ICE_WEDGE mana_method_earth Earth Rune
+ICE_WEDGE mana_method_true True Magic Rune
+ICE_WEDGE mana_method_air_step Air Step Rune
+ICE_WEDGE mana_method_dash Dash Rune
+ICE_WEDGE mana_method_body Body Rune
+ICE_WEDGE mana_method_brush Brush Rune
+ICE_WEDGE mana_method_state Rune State
+ILLUSION phantom_strike Phantom Strike
+ILLUSION decoy Decoy
+ILLUSION mass_illusion Mass Illusion
+ILLUSION false_step False Step
+ILLUSION waking_nightmare Waking Nightmare
+ILLUSION mirage_prism_ray Prism Ray
+ILLUSION afterimage_bolt Afterimage Bolt
+ILLUSION vertigo_ring Vertigo Ring
+ILLUSION illusion_mirage_walk Mirage Walk
+ILLUSION illusory_visage Illusory Visage
+ILLUSION phantom_host Phantom Host
+ILLUSION paralyzing_illusion Paralyzing Illusion
+ILLUSION endless_corridor Endless Corridor
+ILLUSION curtain_of_lies Curtain of Lies
+ILLUSION illusion_reality_break Reality Break
+ILLUSION ultimate_illusion Ultimate Illusion Magic: World of False Dreams
+ILLUSION devil_union Devil Union
+ILLUSION summon_grimoire Summon Grimoire
+ILLUSION store_weapon Store Weapon
+ILLUSION draw_weapon Draw Weapon
+ILLUSION mana_strike Mana Strike
+ILLUSION mana_zone Mana Zone
+ILLUSION signature_spell Signature Spell
+ILLUSION born_spell_2 Fusion Spell
+ILLUSION born_spell_3 Born Spell
+ILLUSION zone_omni_volley Omni Volley
+ILLUSION zone_pressure_space Pressure Space
+ILLUSION true_magic_rune_array True Magic
+ILLUSION spirit_call Summon Spirit
+ILLUSION spirit_combat Spirit Combat Mode
+ILLUSION spirit_ability_1 Spirit Ability 1
+ILLUSION spirit_ability_2 Spirit Ability 2
+ILLUSION spirit_ability_3 Spirit Ability 3
+ILLUSION spirit_ability_4 Spirit Ability 4
+ILLUSION mana_method_fire Flame Rune
+ILLUSION mana_method_water Water Rune
+ILLUSION mana_method_wind Wind Rune
+ILLUSION mana_method_earth Earth Rune
+ILLUSION mana_method_true True Magic Rune
+ILLUSION mana_method_air_step Air Step Rune
+ILLUSION mana_method_dash Dash Rune
+ILLUSION mana_method_body Body Rune
+ILLUSION mana_method_brush Brush Rune
+ILLUSION mana_method_state Rune State
+IRON iron_strike Iron Strike
+IRON iron_bullet Iron Bullet
+IRON iron_shrapnel Iron Shrapnel
+IRON iron_sword_rain Iron Sword Rain
+IRON iron_shackles Iron Shackles
+IRON iron_charge Iron Charge
+IRON iron_fist Iron Fist
+IRON iron_wall Iron Wall
+IRON immovable_guardian_deity Immovable Guardian Deity
+IRON rust_field Rust Field
+IRON iron_god_of_war Iron God of War
+IRON iron_anvil Colossus Anvil
+IRON iron_filings Iron Filings
+IRON magnetic_pull Magnetic Pull
+IRON iron_curtain Iron Curtain
+IRON ultimate_iron Ultimate Iron Magic: Meteor Anvil
+IRON devil_union Devil Union
+IRON summon_grimoire Summon Grimoire
+IRON store_weapon Store Weapon
+IRON draw_weapon Draw Weapon
+IRON mana_strike Mana Strike
+IRON mana_zone Mana Zone
+IRON signature_spell Signature Spell
+IRON born_spell_2 Fusion Spell
+IRON born_spell_3 Born Spell
+IRON zone_omni_volley Omni Volley
+IRON zone_pressure_space Pressure Space
+IRON true_magic_rune_array True Magic
+IRON spirit_call Summon Spirit
+IRON spirit_combat Spirit Combat Mode
+IRON spirit_ability_1 Spirit Ability 1
+IRON spirit_ability_2 Spirit Ability 2
+IRON spirit_ability_3 Spirit Ability 3
+IRON spirit_ability_4 Spirit Ability 4
+IRON mana_method_fire Flame Rune
+IRON mana_method_water Water Rune
+IRON mana_method_wind Wind Rune
+IRON mana_method_earth Earth Rune
+IRON mana_method_true True Magic Rune
+IRON mana_method_air_step Air Step Rune
+IRON mana_method_dash Dash Rune
+IRON mana_method_body Body Rune
+IRON mana_method_brush Brush Rune
+IRON mana_method_state Rune State
+KEY key_strike Key Strike
+KEY skeleton_keys Skeleton Keys
+KEY janus_baptism Janus Baptism
+KEY keyhole_prison Keyhole Prison
+KEY door_step Door Step
+KEY master_key Master Key
+KEY bolted_door Bolted Door
+KEY unlock Unlock
+KEY locked_domain Locked Domain
+KEY key_armory Key Armory
+KEY janus_abigail Janus Abigail
+KEY doom_s_gate Doom's Gate
+KEY gate_of_keys Gate of Keys
+KEY key_guard Key Guard
+KEY lock_pick Lock Pick
+KEY ultimate_key Ultimate Key Magic: Gate of the Last Lock
+KEY devil_union Devil Union
+KEY summon_grimoire Summon Grimoire
+KEY store_weapon Store Weapon
+KEY draw_weapon Draw Weapon
+KEY mana_strike Mana Strike
+KEY mana_zone Mana Zone
+KEY signature_spell Signature Spell
+KEY born_spell_2 Fusion Spell
+KEY born_spell_3 Born Spell
+KEY zone_omni_volley Omni Volley
+KEY zone_pressure_space Pressure Space
+KEY true_magic_rune_array True Magic
+KEY spirit_call Summon Spirit
+KEY spirit_combat Spirit Combat Mode
+KEY spirit_ability_1 Spirit Ability 1
+KEY spirit_ability_2 Spirit Ability 2
+KEY spirit_ability_3 Spirit Ability 3
+KEY spirit_ability_4 Spirit Ability 4
+KEY mana_method_fire Flame Rune
+KEY mana_method_water Water Rune
+KEY mana_method_wind Wind Rune
+KEY mana_method_earth Earth Rune
+KEY mana_method_true True Magic Rune
+KEY mana_method_air_step Air Step Rune
+KEY mana_method_dash Dash Rune
+KEY mana_method_body Body Rune
+KEY mana_method_brush Brush Rune
+KEY mana_method_state Rune State
+KOTODAMA halt Halt
+KOTODAMA shatter Shatter
+KOTODAMA heal Heal
+KOTODAMA underworld Devour
+KOTODAMA trident Trident
+KOTODAMA demon_swords Swords
+KOTODAMA seal Seal
+KOTODAMA reject Reject
+KOTODAMA fall Fall
+KOTODAMA reveal Reveal
+KOTODAMA sleep Sleep
+KOTODAMA petrify Petrify
+KOTODAMA cower Cower
+KOTODAMA banish Banish
+KOTODAMA reverse Reverse
+KOTODAMA drain Drain
+KOTODAMA ultimate_kotodama Ultimate Kotodama: Word That Ends the World
+KOTODAMA devil_union Devil Union
+KOTODAMA summon_grimoire Summon Grimoire
+KOTODAMA store_weapon Store Weapon
+KOTODAMA draw_weapon Draw Weapon
+KOTODAMA mana_strike Mana Strike
+KOTODAMA mana_zone Mana Zone
+KOTODAMA signature_spell Signature Spell
+KOTODAMA born_spell_2 Fusion Spell
+KOTODAMA born_spell_3 Born Spell
+KOTODAMA zone_omni_volley Omni Volley
+KOTODAMA zone_pressure_space Pressure Space
+KOTODAMA true_magic_rune_array True Magic
+KOTODAMA spirit_call Summon Spirit
+KOTODAMA spirit_combat Spirit Combat Mode
+KOTODAMA spirit_ability_1 Spirit Ability 1
+KOTODAMA spirit_ability_2 Spirit Ability 2
+KOTODAMA spirit_ability_3 Spirit Ability 3
+KOTODAMA spirit_ability_4 Spirit Ability 4
+KOTODAMA mana_method_fire Flame Rune
+KOTODAMA mana_method_water Water Rune
+KOTODAMA mana_method_wind Wind Rune
+KOTODAMA mana_method_earth Earth Rune
+KOTODAMA mana_method_true True Magic Rune
+KOTODAMA mana_method_air_step Air Step Rune
+KOTODAMA mana_method_dash Dash Rune
+KOTODAMA mana_method_body Body Rune
+KOTODAMA mana_method_brush Brush Rune
+KOTODAMA mana_method_state Rune State
+LEGION legion_strike Legion Strike
+LEGION pawn_march Pawn March
+LEGION muster_soldiers Muster Soldiers
+LEGION knight_gambit Knight Gambit
+LEGION soldier_snare Soldier Snare
+LEGION commanders_banner Commander's Banner
+LEGION rook_barricade Rook Barricade
+LEGION blink_castling Blink Castling
+LEGION gehenna_game Gehenna Game
+LEGION endless_domination Endless Domination
+LEGION end_empress End Empress
+LEGION legion_chessboard Chessboard Toggle
+LEGION bishops_reach Bishop's Reach
+LEGION queens_charge Queen's Charge
+LEGION checkmate_field Checkmate Field
+LEGION ultimate_legion Ultimate Legion Magic: Army of the Chessboard
+LEGION devil_union Devil Union
+LEGION summon_grimoire Summon Grimoire
+LEGION store_weapon Store Weapon
+LEGION draw_weapon Draw Weapon
+LEGION mana_strike Mana Strike
+LEGION mana_zone Mana Zone
+LEGION signature_spell Signature Spell
+LEGION born_spell_2 Fusion Spell
+LEGION born_spell_3 Born Spell
+LEGION zone_omni_volley Omni Volley
+LEGION zone_pressure_space Pressure Space
+LEGION true_magic_rune_array True Magic
+LEGION spirit_call Summon Spirit
+LEGION spirit_combat Spirit Combat Mode
+LEGION spirit_ability_1 Spirit Ability 1
+LEGION spirit_ability_2 Spirit Ability 2
+LEGION spirit_ability_3 Spirit Ability 3
+LEGION spirit_ability_4 Spirit Ability 4
+LEGION mana_method_fire Flame Rune
+LEGION mana_method_water Water Rune
+LEGION mana_method_wind Wind Rune
+LEGION mana_method_earth Earth Rune
+LEGION mana_method_true True Magic Rune
+LEGION mana_method_air_step Air Step Rune
+LEGION mana_method_dash Dash Rune
+LEGION mana_method_body Body Rune
+LEGION mana_method_brush Brush Rune
+LEGION mana_method_state Rune State
+LIGHT judgment Light Sword of Judgment
+LIGHT divine_punishment Light Shaft of Divine Punishment
+LIGHT healing_ray Healing Ray of Light
+LIGHT lamp_of_avior Lamp of Avior Gloria
+LIGHT light_speed Light Speed
+LIGHT bright_judgment_whip Bright Judgment Whip
+LIGHT heaven_splitting_flash Heaven-Splitting Flash
+LIGHT arrows_of_judgment Arrows of Judgment
+LIGHT avior_lamp Lamp of Avior
+LIGHT absolute_monarch Absolute Monarch of Divine Brilliance
+LIGHT karna_crescent_cut Crescent Cut
+LIGHT karna_bewitching_moonlight Bewitching Moonlight
+LIGHT karna_full_moon_shell Full Moon Shell
+LIGHT karna_crescent_cut_full_moon Crescent Cut Full Moon
+LIGHT karna_lunatic_crisis Lunatic Crisis
+LIGHT photon_lance Photon Lance
+LIGHT radiant_flare Radiant Flare
+LIGHT radiant_ward Radiant Ward
+LIGHT dawn_beam Dawn Beam
+LIGHT protecting_light Demon-Dweller Sword: Protecting Light
+LIGHT storm_of_light_imperial_swords Storm of Light Imperial Swords of Conviction
+LIGHT quintet_sword_of_judgment Light Magic: Elemental Quintet
+LIGHT karna_gibbous_ray Moonlight Magic: Gibbous Ray
+LIGHT karna_moon_trap Moonlight Magic: Moon Trap
+LIGHT ultimate_light Ultimate Light Magic: Dawn of Judgment
+LIGHT devil_union Devil Union
+LIGHT summon_grimoire Summon Grimoire
+LIGHT store_weapon Store Weapon
+LIGHT draw_weapon Draw Weapon
+LIGHT mana_strike Mana Strike
+LIGHT mana_zone Mana Zone
+LIGHT signature_spell Signature Spell
+LIGHT born_spell_2 Fusion Spell
+LIGHT born_spell_3 Born Spell
+LIGHT zone_omni_volley Omni Volley
+LIGHT zone_pressure_space Pressure Space
+LIGHT true_magic_rune_array True Magic
+LIGHT spirit_call Summon Spirit
+LIGHT spirit_combat Spirit Combat Mode
+LIGHT spirit_ability_1 Spirit Ability 1
+LIGHT spirit_ability_2 Spirit Ability 2
+LIGHT spirit_ability_3 Spirit Ability 3
+LIGHT spirit_ability_4 Spirit Ability 4
+LIGHT mana_method_fire Flame Rune
+LIGHT mana_method_water Water Rune
+LIGHT mana_method_wind Wind Rune
+LIGHT mana_method_earth Earth Rune
+LIGHT mana_method_true True Magic Rune
+LIGHT mana_method_air_step Air Step Rune
+LIGHT mana_method_dash Dash Rune
+LIGHT mana_method_body Body Rune
+LIGHT mana_method_brush Brush Rune
+LIGHT mana_method_state Rune State
+LIGHTNING chain Chain Lightning
+LIGHTNING thunder_boots Thunder God's Boots
+LIGHTNING thunder_lance Thunder Lance
+LIGHTNING thunder_fiend Thunder Fiend
+LIGHTNING pulsaranta Pulsaranta
+LIGHTNING rising_salim God of Lightning Rising Salim
+LIGHTNING thunderbird_cavalry Thunderbird Cavalry: Sky-Splitting Magic Bow Armament
+LIGHTNING black_lightning_battle_fiend Black Lightning Battle Fiend
+LIGHTNING raging_lightning Raging Lightning
+LIGHTNING thunder_drum Raijin's Thunder Drums
+LIGHTNING lightning_surge Lightning Surge
+LIGHTNING thunderclap_crumbling_orb Thunderclap Crumbling Orb
+LIGHTNING thunder_gods_gloves Thunder God's Gloves
+LIGHTNING keraunos Keraunos
+LIGHTNING tenjiolia Lightning Magic: Tenjiolia
+LIGHTNING apocalypra_astrauza Lightning Ultimate Magic: Apocalypra Astrauza
+LIGHTNING spark_shot Spark Shot
+LIGHTNING volt_step Volt Step
+LIGHTNING thunder_arrow Thunder Arrow
+LIGHTNING lightning_stomp Lightning Stomp
+LIGHTNING static_aegis Static Aegis
+LIGHTNING volt_barrage Volt Barrage
+LIGHTNING thunderstorm_field Thunderstorm Field
+LIGHTNING judgment_bolt Judgment Bolt
+LIGHTNING ultimate_lightning Ultimate Lightning Magic: Thunder Sovereign's Verdict
+LIGHTNING devil_union Devil Union
+LIGHTNING summon_grimoire Summon Grimoire
+LIGHTNING store_weapon Store Weapon
+LIGHTNING draw_weapon Draw Weapon
+LIGHTNING mana_strike Mana Strike
+LIGHTNING mana_zone Mana Zone
+LIGHTNING signature_spell Signature Spell
+LIGHTNING born_spell_2 Fusion Spell
+LIGHTNING born_spell_3 Born Spell
+LIGHTNING zone_omni_volley Omni Volley
+LIGHTNING zone_pressure_space Pressure Space
+LIGHTNING true_magic_rune_array True Magic
+LIGHTNING spirit_call Summon Spirit
+LIGHTNING spirit_combat Spirit Combat Mode
+LIGHTNING spirit_ability_1 Spirit Ability 1
+LIGHTNING spirit_ability_2 Spirit Ability 2
+LIGHTNING spirit_ability_3 Spirit Ability 3
+LIGHTNING spirit_ability_4 Spirit Ability 4
+LIGHTNING mana_method_fire Flame Rune
+LIGHTNING mana_method_water Water Rune
+LIGHTNING mana_method_wind Wind Rune
+LIGHTNING mana_method_earth Earth Rune
+LIGHTNING mana_method_true True Magic Rune
+LIGHTNING mana_method_air_step Air Step Rune
+LIGHTNING mana_method_dash Dash Rune
+LIGHTNING mana_method_body Body Rune
+LIGHTNING mana_method_brush Brush Rune
+LIGHTNING mana_method_state Rune State
+MAGMA magma_bullet Magma Bullet
+MAGMA magma_pool Magma Pool
+MAGMA eruption Eruption
+MAGMA lava_lance Lava Lance
+MAGMA volcanic_bomb Volcanic Bomb
+MAGMA ember_splash Ember Splash
+MAGMA lava_whip Lava Whip
+MAGMA molten_stride Molten Stride
+MAGMA obsidian_crust Obsidian Crust
+MAGMA magma_geyser Magma Geyser
+MAGMA slag_shower Slag Shower
+MAGMA molten_fist Molten Fist
+MAGMA lava_flow Lava Flow
+MAGMA pyroclastic_surge Pyroclastic Surge
+MAGMA supervolcano Supervolcano
+MAGMA ultimate_magma Ultimate Magma Magic: Planet's Core Eruption
+MAGMA devil_union Devil Union
+MAGMA summon_grimoire Summon Grimoire
+MAGMA store_weapon Store Weapon
+MAGMA draw_weapon Draw Weapon
+MAGMA mana_strike Mana Strike
+MAGMA mana_zone Mana Zone
+MAGMA signature_spell Signature Spell
+MAGMA born_spell_2 Fusion Spell
+MAGMA born_spell_3 Born Spell
+MAGMA zone_omni_volley Omni Volley
+MAGMA zone_pressure_space Pressure Space
+MAGMA true_magic_rune_array True Magic
+MAGMA spirit_call Summon Spirit
+MAGMA spirit_combat Spirit Combat Mode
+MAGMA spirit_ability_1 Spirit Ability 1
+MAGMA spirit_ability_2 Spirit Ability 2
+MAGMA spirit_ability_3 Spirit Ability 3
+MAGMA spirit_ability_4 Spirit Ability 4
+MAGMA mana_method_fire Flame Rune
+MAGMA mana_method_water Water Rune
+MAGMA mana_method_wind Wind Rune
+MAGMA mana_method_earth Earth Rune
+MAGMA mana_method_true True Magic Rune
+MAGMA mana_method_air_step Air Step Rune
+MAGMA mana_method_dash Dash Rune
+MAGMA mana_method_body Body Rune
+MAGMA mana_method_brush Brush Rune
+MAGMA mana_method_state Rune State
+MEMORY attribute_bolt Memory: Recollection Bolt
+MEMORY attribute_cut Memory: Replay Line
+MEMORY attribute_field Memory: Forgetting Field
+MEMORY attribute_domain Memory: Flashback Domain
+MEMORY attribute_guard Memory: Memory Veil
+MEMORY memory_echo Memory: Echo
+MEMORY memory_forget Memory: Forget
+MEMORY memory_recall Memory: Recall
+MEMORY memory_archive Memory: Archive
+MEMORY memory_flashback Memory: Flashback
+MEMORY blank_stare Memory: Blank Stare
+MEMORY mind_probe Memory: Mind Probe
+MEMORY oblivion_azusa_arrow Memory: Oblivion's Azusa Arrow
+MEMORY shared_memory Memory: Shared Memory
+MEMORY memory_labyrinth Memory: Labyrinth of Recollection
+MEMORY ultimate_memory Ultimate Memory Magic: Total Recall Erasure
+MEMORY devil_union Devil Union
+MEMORY summon_grimoire Summon Grimoire
+MEMORY store_weapon Store Weapon
+MEMORY draw_weapon Draw Weapon
+MEMORY mana_strike Mana Strike
+MEMORY mana_zone Mana Zone
+MEMORY signature_spell Signature Spell
+MEMORY born_spell_2 Fusion Spell
+MEMORY born_spell_3 Born Spell
+MEMORY zone_omni_volley Omni Volley
+MEMORY zone_pressure_space Pressure Space
+MEMORY true_magic_rune_array True Magic
+MEMORY spirit_call Summon Spirit
+MEMORY spirit_combat Spirit Combat Mode
+MEMORY spirit_ability_1 Spirit Ability 1
+MEMORY spirit_ability_2 Spirit Ability 2
+MEMORY spirit_ability_3 Spirit Ability 3
+MEMORY spirit_ability_4 Spirit Ability 4
+MEMORY mana_method_fire Flame Rune
+MEMORY mana_method_water Water Rune
+MEMORY mana_method_wind Wind Rune
+MEMORY mana_method_earth Earth Rune
+MEMORY mana_method_true True Magic Rune
+MEMORY mana_method_air_step Air Step Rune
+MEMORY mana_method_dash Dash Rune
+MEMORY mana_method_body Body Rune
+MEMORY mana_method_brush Brush Rune
+MEMORY mana_method_state Rune State
+MERCURY silver_blade Silver Blade
+MERCURY mercury_shield Silver Guardian
+MERCURY mercury_rain Mercury Magic: Silver Rain
+MERCURY silver_eagle Silver Eagle
+MERCURY silver_bullet Mercury Magic: Silver Bullet
+MERCURY silver_spear Mercury Magic: Silver Spear
+MERCURY silver_shining_regal_spear Mercury Magic: Silver Shining Regal Spear
+MERCURY silver_star_of_execution Mercury Creation Magic: Silver Star of Execution
+MERCURY quicksilver_pool Quicksilver Pool
+MERCURY silver_needles Silver Needles
+MERCURY mercury_whip Mercury Whip
+MERCURY silver_skate Silver Skate
+MERCURY silver_dome Silver Dome
+MERCURY silver_shackles Silver Shackles
+MERCURY silver_wave Silver Wave
+MERCURY toxic_quicksilver Toxic Quicksilver
+MERCURY liquid_metal_tide Liquid Metal Tide
+MERCURY mercury_vortex Mercury Vortex
+MERCURY silver_wing_barrage Silver Wing Barrage
+MERCURY ultimate_mercury Ultimate Mercury Magic: Silver Tide Requiem
+MERCURY devil_union Devil Union
+MERCURY summon_grimoire Summon Grimoire
+MERCURY store_weapon Store Weapon
+MERCURY draw_weapon Draw Weapon
+MERCURY mana_strike Mana Strike
+MERCURY mana_zone Mana Zone
+MERCURY signature_spell Signature Spell
+MERCURY born_spell_2 Fusion Spell
+MERCURY born_spell_3 Born Spell
+MERCURY zone_omni_volley Omni Volley
+MERCURY zone_pressure_space Pressure Space
+MERCURY true_magic_rune_array True Magic
+MERCURY spirit_call Summon Spirit
+MERCURY spirit_combat Spirit Combat Mode
+MERCURY spirit_ability_1 Spirit Ability 1
+MERCURY spirit_ability_2 Spirit Ability 2
+MERCURY spirit_ability_3 Spirit Ability 3
+MERCURY spirit_ability_4 Spirit Ability 4
+MERCURY mana_method_fire Flame Rune
+MERCURY mana_method_water Water Rune
+MERCURY mana_method_wind Wind Rune
+MERCURY mana_method_earth Earth Rune
+MERCURY mana_method_true True Magic Rune
+MERCURY mana_method_air_step Air Step Rune
+MERCURY mana_method_dash Dash Rune
+MERCURY mana_method_body Body Rune
+MERCURY mana_method_brush Brush Rune
+MERCURY mana_method_state Rune State
+MINERAL attribute_bolt Mineral Bolt
+MINERAL attribute_cut Mineral Manifestation
+MINERAL attribute_field Mineral Field
+MINERAL attribute_domain Mineral Domain
+MINERAL attribute_guard Mineral Guard
+MINERAL mineral_spire Crystal Spire
+MINERAL lance_volley Lance Volley
+MINERAL laevateinn Mineral Creation Magic: Laevateinn
+MINERAL ore_shard_shot Ore Shard Shot
+MINERAL mineral_assault Mineral Assault
+MINERAL ore_sight Ore Sight
+MINERAL talos_doll Talos Doll
+MINERAL heavy_armored_titan Heavy Armored Titan
+MINERAL geode_burst Geode Burst
+MINERAL talos_doll_army Talos Doll Army
+MINERAL colossal_ore_fist Colossal Ore Fist
+MINERAL ultimate_mineral Ultimate Mineral Magic: Vein Eruption
+MINERAL devil_union Devil Union
+MINERAL summon_grimoire Summon Grimoire
+MINERAL store_weapon Store Weapon
+MINERAL draw_weapon Draw Weapon
+MINERAL mana_strike Mana Strike
+MINERAL mana_zone Mana Zone
+MINERAL signature_spell Signature Spell
+MINERAL born_spell_2 Fusion Spell
+MINERAL born_spell_3 Born Spell
+MINERAL zone_omni_volley Omni Volley
+MINERAL zone_pressure_space Pressure Space
+MINERAL true_magic_rune_array True Magic
+MINERAL spirit_call Summon Spirit
+MINERAL spirit_combat Spirit Combat Mode
+MINERAL spirit_ability_1 Spirit Ability 1
+MINERAL spirit_ability_2 Spirit Ability 2
+MINERAL spirit_ability_3 Spirit Ability 3
+MINERAL spirit_ability_4 Spirit Ability 4
+MINERAL mana_method_fire Flame Rune
+MINERAL mana_method_water Water Rune
+MINERAL mana_method_wind Wind Rune
+MINERAL mana_method_earth Earth Rune
+MINERAL mana_method_true True Magic Rune
+MINERAL mana_method_air_step Air Step Rune
+MINERAL mana_method_dash Dash Rune
+MINERAL mana_method_body Body Rune
+MINERAL mana_method_brush Brush Rune
+MINERAL mana_method_state Rune State
+MIRROR reflect_refrain Reflect Refrain
+MIRROR real_double Real Double
+MIRROR reflect_ray Reflect Ray
+MIRROR large_reflect_ray Large Reflect Ray
+MIRROR full_reflection Full Reflection
+MIRROR mirror_array Mirror Array
+MIRROR mirror_step Mirror Step
+MIRROR mirrors_slash Mirrors Slash
+MIRROR mirrors_meteorite Mirrors Meteorite
+MIRROR reflect_iris Reflect Iris
+MIRROR glass_garb Glass Garb
+MIRROR double_reflect_refrain Double Reflect Refrain
+MIRROR mirrors_brigade Mirrors Brigade
+MIRROR shard_shot Shard Shot
+MIRROR glint_flash Glint Flash
+MIRROR silver_backing Silver Backing
+MIRROR prism_split Prism Split
+MIRROR large_reflect_refrain Large Reflect Refrain
+MIRROR hall_of_mirrors Hall of Mirrors
+MIRROR mirrors_meteor_dragon Mirrors Meteor Dragon
+MIRROR ultimate_mirror Ultimate Mirror Magic: Infinite Reflection Hall
+MIRROR devil_union Devil Union
+MIRROR summon_grimoire Summon Grimoire
+MIRROR store_weapon Store Weapon
+MIRROR draw_weapon Draw Weapon
+MIRROR mana_strike Mana Strike
+MIRROR mana_zone Mana Zone
+MIRROR signature_spell Signature Spell
+MIRROR born_spell_2 Fusion Spell
+MIRROR born_spell_3 Born Spell
+MIRROR zone_omni_volley Omni Volley
+MIRROR zone_pressure_space Pressure Space
+MIRROR true_magic_rune_array True Magic
+MIRROR spirit_call Summon Spirit
+MIRROR spirit_combat Spirit Combat Mode
+MIRROR spirit_ability_1 Spirit Ability 1
+MIRROR spirit_ability_2 Spirit Ability 2
+MIRROR spirit_ability_3 Spirit Ability 3
+MIRROR spirit_ability_4 Spirit Ability 4
+MIRROR mana_method_fire Flame Rune
+MIRROR mana_method_water Water Rune
+MIRROR mana_method_wind Wind Rune
+MIRROR mana_method_earth Earth Rune
+MIRROR mana_method_true True Magic Rune
+MIRROR mana_method_air_step Air Step Rune
+MIRROR mana_method_dash Dash Rune
+MIRROR mana_method_body Body Rune
+MIRROR mana_method_brush Brush Rune
+MIRROR mana_method_state Rune State
+MIST mist_veil Mist Veil
+MIST mist_step Mist Step
+MIST mist_prison Mist Prison
+MIST steam_ball Steam Ball
+MIST mist_doubles Mist Doubles
+MIST mist_bullets Condensed Mist Bullets
+MIST concealing_fog Concealing Fog
+MIST dew_needles Dew Needles
+MIST rolling_fog Rolling Fog
+MIST chilling_haze Chilling Haze
+MIST vapor_lance Vapor Lance
+MIST morning_mist Morning Mist
+MIST mist_ambush Mist Ambush
+MIST mist_cloak Mist Cloak
+MIST sea_of_fog Sea of Fog
+MIST ultimate_mist Ultimate Mist Magic: Veil of the Thousand Fogs
+MIST devil_union Devil Union
+MIST summon_grimoire Summon Grimoire
+MIST store_weapon Store Weapon
+MIST draw_weapon Draw Weapon
+MIST mana_strike Mana Strike
+MIST mana_zone Mana Zone
+MIST signature_spell Signature Spell
+MIST born_spell_2 Fusion Spell
+MIST born_spell_3 Born Spell
+MIST zone_omni_volley Omni Volley
+MIST zone_pressure_space Pressure Space
+MIST true_magic_rune_array True Magic
+MIST spirit_call Summon Spirit
+MIST spirit_combat Spirit Combat Mode
+MIST spirit_ability_1 Spirit Ability 1
+MIST spirit_ability_2 Spirit Ability 2
+MIST spirit_ability_3 Spirit Ability 3
+MIST spirit_ability_4 Spirit Ability 4
+MIST mana_method_fire Flame Rune
+MIST mana_method_water Water Rune
+MIST mana_method_wind Wind Rune
+MIST mana_method_earth Earth Rune
+MIST mana_method_true True Magic Rune
+MIST mana_method_air_step Air Step Rune
+MIST mana_method_dash Dash Rune
+MIST mana_method_body Body Rune
+MIST mana_method_brush Brush Rune
+MIST mana_method_state Rune State
+MODIFICATION attribute_bolt Modification: Dissection Needles
+MODIFICATION attribute_cut Modification: Clawed Tendrils
+MODIFICATION attribute_field Modification: Structural Unravel
+MODIFICATION attribute_domain Modification: Structure Shock
+MODIFICATION attribute_guard Modification: Re-Structure
+MODIFICATION specimen_thread Modification: Specimen Mark
+MODIFICATION spell_rewrite Modification: Spell Rewrite
+MODIFICATION test_subjects Modification: Test Subjects
+MODIFICATION dissection_theatre Modification: Dissection Theatre
+MODIFICATION dissector_frame Dissector's Frame
+MODIFICATION modification_scalpel_cut Modification: Scalpel Cut
+MODIFICATION modification_adrenal_edit Modification: Adrenal Edit
+MODIFICATION modification_nerve_edit Modification: Nerve Edit
+MODIFICATION modification_regeneration Modification: Cell Regrowth
+MODIFICATION modification_mutagen_field Modification: Mutagen Field
+MODIFICATION ultimate_modification Ultimate Modification Magic: Absolute Adjustment
+MODIFICATION devil_union Devil Union
+MODIFICATION summon_grimoire Summon Grimoire
+MODIFICATION store_weapon Store Weapon
+MODIFICATION draw_weapon Draw Weapon
+MODIFICATION mana_strike Mana Strike
+MODIFICATION mana_zone Mana Zone
+MODIFICATION signature_spell Signature Spell
+MODIFICATION born_spell_2 Fusion Spell
+MODIFICATION born_spell_3 Born Spell
+MODIFICATION zone_omni_volley Omni Volley
+MODIFICATION zone_pressure_space Pressure Space
+MODIFICATION true_magic_rune_array True Magic
+MODIFICATION spirit_call Summon Spirit
+MODIFICATION spirit_combat Spirit Combat Mode
+MODIFICATION spirit_ability_1 Spirit Ability 1
+MODIFICATION spirit_ability_2 Spirit Ability 2
+MODIFICATION spirit_ability_3 Spirit Ability 3
+MODIFICATION spirit_ability_4 Spirit Ability 4
+MODIFICATION mana_method_fire Flame Rune
+MODIFICATION mana_method_water Water Rune
+MODIFICATION mana_method_wind Wind Rune
+MODIFICATION mana_method_earth Earth Rune
+MODIFICATION mana_method_true True Magic Rune
+MODIFICATION mana_method_air_step Air Step Rune
+MODIFICATION mana_method_dash Dash Rune
+MODIFICATION mana_method_body Body Rune
+MODIFICATION mana_method_brush Brush Rune
+MODIFICATION mana_method_state Rune State
+MUCUS attribute_bolt Mucus Magic: Mucus Shot
+MUCUS attribute_cut Mucus Magic: Mucus Tendril
+MUCUS attribute_field Mucus Magic: Sticky Field
+MUCUS attribute_domain Mucus Magic: Engulfing Tide
+MUCUS attribute_guard Mucus Magic: Mucus Armor
+MUCUS mucus_construct Mucus Magic: Mucus Construct
+MUCUS smother Mucus Magic: Smother
+MUCUS absorption_wall Mucus Magic: Absorption Wall
+MUCUS sticky_trail Mucus Magic: Sticky Trail
+MUCUS mucus_burst Mucus Magic: Bubble Burst
+MUCUS mucus_spit Mucus Magic: Mucus Spit
+MUCUS mucus_siphon Mucus Magic: Siphoning Mucus
+MUCUS mucus_cocoon Mucus Magic: Mucus Cocoon
+MUCUS glob_slam Mucus Magic: Glob Slam
+MUCUS mucus_whirl Mucus Magic: Mucus Whirlpool
+MUCUS ultimate_mucus Ultimate Mucus Magic: Slime Tide
+MUCUS devil_union Devil Union
+MUCUS summon_grimoire Summon Grimoire
+MUCUS store_weapon Store Weapon
+MUCUS draw_weapon Draw Weapon
+MUCUS mana_strike Mana Strike
+MUCUS mana_zone Mana Zone
+MUCUS signature_spell Signature Spell
+MUCUS born_spell_2 Fusion Spell
+MUCUS born_spell_3 Born Spell
+MUCUS zone_omni_volley Omni Volley
+MUCUS zone_pressure_space Pressure Space
+MUCUS true_magic_rune_array True Magic
+MUCUS spirit_call Summon Spirit
+MUCUS spirit_combat Spirit Combat Mode
+MUCUS spirit_ability_1 Spirit Ability 1
+MUCUS spirit_ability_2 Spirit Ability 2
+MUCUS spirit_ability_3 Spirit Ability 3
+MUCUS spirit_ability_4 Spirit Ability 4
+MUCUS mana_method_fire Flame Rune
+MUCUS mana_method_water Water Rune
+MUCUS mana_method_wind Wind Rune
+MUCUS mana_method_earth Earth Rune
+MUCUS mana_method_true True Magic Rune
+MUCUS mana_method_air_step Air Step Rune
+MUCUS mana_method_dash Dash Rune
+MUCUS mana_method_body Body Rune
+MUCUS mana_method_brush Brush Rune
+MUCUS mana_method_state Rune State
+MUD attribute_bolt Mud Magic: Mud Ball
+MUD attribute_cut Mud Magic: Mud Wave
+MUD attribute_field Mud Magic: Mud Pit
+MUD attribute_domain Mud Magic: Bog Domain
+MUD attribute_guard Mud Magic: Mud Armor
+MUD mud_golem Mud Magic: Mud Golem
+MUD mud_spout Mud Magic: Mud Spout
+MUD mud_wall Mud Magic: Mud Wall
+MUD mud_shackle Mud Magic: Mud Shackle
+MUD mud_barrage Mud Magic: Mud Barrage
+MUD mud_splash Mud Magic: Mud Splash
+MUD mud_slide Mud Magic: Mud Slide
+MUD grasping_mud Mud Magic: Grasping Mud
+MUD mud_armor Mud Magic: Mud Armor
+MUD quagmire Mud Magic: Quagmire
+MUD ultimate_mud Ultimate Mud Magic: Swamp of Despair
+MUD devil_union Devil Union
+MUD summon_grimoire Summon Grimoire
+MUD store_weapon Store Weapon
+MUD draw_weapon Draw Weapon
+MUD mana_strike Mana Strike
+MUD mana_zone Mana Zone
+MUD signature_spell Signature Spell
+MUD born_spell_2 Fusion Spell
+MUD born_spell_3 Born Spell
+MUD zone_omni_volley Omni Volley
+MUD zone_pressure_space Pressure Space
+MUD true_magic_rune_array True Magic
+MUD spirit_call Summon Spirit
+MUD spirit_combat Spirit Combat Mode
+MUD spirit_ability_1 Spirit Ability 1
+MUD spirit_ability_2 Spirit Ability 2
+MUD spirit_ability_3 Spirit Ability 3
+MUD spirit_ability_4 Spirit Ability 4
+MUD mana_method_fire Flame Rune
+MUD mana_method_water Water Rune
+MUD mana_method_wind Wind Rune
+MUD mana_method_earth Earth Rune
+MUD mana_method_true True Magic Rune
+MUD mana_method_air_step Air Step Rune
+MUD mana_method_dash Dash Rune
+MUD mana_method_body Body Rune
+MUD mana_method_brush Brush Rune
+MUD mana_method_state Rune State
+NAIL attribute_bolt Nail Bolt
+NAIL attribute_cut Nail Manifestation
+NAIL attribute_field Nail Field
+NAIL attribute_domain Nail Domain
+NAIL attribute_guard Nail Guard
+NAIL nail_barrage Nail Barrage
+NAIL nail_driver Nail Driver
+NAIL nail_mail Nail Mail
+NAIL nail_pin Pinning Nails
+NAIL nail_storm Nail Storm
+NAIL nail_claws Elongated Nails
+NAIL nail_hook Nail Hook
+NAIL nail_lance Nail Lance
+NAIL nail_hardening Hardened Nails
+NAIL nail_thicket Nail Thicket
+NAIL ultimate_nail Ultimate Nail Magic: Iron Maiden Rain
+NAIL devil_union Devil Union
+NAIL summon_grimoire Summon Grimoire
+NAIL store_weapon Store Weapon
+NAIL draw_weapon Draw Weapon
+NAIL mana_strike Mana Strike
+NAIL mana_zone Mana Zone
+NAIL signature_spell Signature Spell
+NAIL born_spell_2 Fusion Spell
+NAIL born_spell_3 Born Spell
+NAIL zone_omni_volley Omni Volley
+NAIL zone_pressure_space Pressure Space
+NAIL true_magic_rune_array True Magic
+NAIL spirit_call Summon Spirit
+NAIL spirit_combat Spirit Combat Mode
+NAIL spirit_ability_1 Spirit Ability 1
+NAIL spirit_ability_2 Spirit Ability 2
+NAIL spirit_ability_3 Spirit Ability 3
+NAIL spirit_ability_4 Spirit Ability 4
+NAIL mana_method_fire Flame Rune
+NAIL mana_method_water Water Rune
+NAIL mana_method_wind Wind Rune
+NAIL mana_method_earth Earth Rune
+NAIL mana_method_true True Magic Rune
+NAIL mana_method_air_step Air Step Rune
+NAIL mana_method_dash Dash Rune
+NAIL mana_method_body Body Rune
+NAIL mana_method_brush Brush Rune
+NAIL mana_method_state Rune State
+PAINTING brushstroke Brushstroke
+PAINTING spring_of_restriction Spring of Restriction
+PAINTING camouflage Camouflage
+PAINTING souterrain_giant_arm Souterrain Giant's Strong Arm
+PAINTING deux_tempetes Deux Tempêtes of Fire and Ice
+PAINTING gods_game God's Game
+PAINTING elemental_quintet Elemental Quintet
+PAINTING master_of_valhalla Master of Valhalla
+PAINTING painted_menagerie Painted Menagerie
+PAINTING living_illustration Living Illustration
+PAINTING counter_palette Counter Palette
+PAINTING souterrain_groundswell Painting Magic: Souterrain Groundswell
+PAINTING sirenes_game Painting Magic: Sirene's Game
+PAINTING four_headed_lindworm Painting Magic: Four-Headed Lindworm
+PAINTING vouivres_shout Painting Magic: Phantom Dragon Vouivre's Shout
+PAINTING souterrain_giant Painting Magic: Souterrain Giant
+PAINTING twilight_of_valhalla Painting Magic: Twilight of Valhalla
+PAINTING heat_infused_ice Painting Magic: Invasion of Heat-Infused Ice
+PAINTING color_splash Painting Magic: Colour Splash
+PAINTING ink_darts Painting Magic: Ink Darts
+PAINTING canvas_screen Painting Magic: Canvas Screen
+PAINTING gloss_slide Painting Magic: Gloss Slide
+PAINTING wet_paint Painting Magic: Wet Paint
+PAINTING vague_azur Painting Magic: Vague d'Azur
+PAINTING etincelle_rouge Painting Magic: Étincelle Rouge
+PAINTING verdure_embrace Painting Magic: Verdure Embrace
+PAINTING pigment_storm Painting Magic: Pigment Storm
+PAINTING gallery_of_giants Painting Magic: Gallery of Giants
+PAINTING ultimate_painting Ultimate Painting Magic: The Masterpiece Canvas
+PAINTING devil_union Devil Union
+PAINTING summon_grimoire Summon Grimoire
+PAINTING store_weapon Store Weapon
+PAINTING draw_weapon Draw Weapon
+PAINTING mana_strike Mana Strike
+PAINTING mana_zone Mana Zone
+PAINTING signature_spell Signature Spell
+PAINTING born_spell_2 Fusion Spell
+PAINTING born_spell_3 Born Spell
+PAINTING zone_omni_volley Omni Volley
+PAINTING zone_pressure_space Pressure Space
+PAINTING true_magic_rune_array True Magic
+PAINTING spirit_call Summon Spirit
+PAINTING spirit_combat Spirit Combat Mode
+PAINTING spirit_ability_1 Spirit Ability 1
+PAINTING spirit_ability_2 Spirit Ability 2
+PAINTING spirit_ability_3 Spirit Ability 3
+PAINTING spirit_ability_4 Spirit Ability 4
+PAINTING mana_method_fire Flame Rune
+PAINTING mana_method_water Water Rune
+PAINTING mana_method_wind Wind Rune
+PAINTING mana_method_earth Earth Rune
+PAINTING mana_method_true True Magic Rune
+PAINTING mana_method_air_step Air Step Rune
+PAINTING mana_method_dash Dash Rune
+PAINTING mana_method_body Body Rune
+PAINTING mana_method_brush Brush Rune
+PAINTING mana_method_state Rune State
+PERMEATION attribute_bolt Permeation Bolt
+PERMEATION attribute_cut Permeation Manifestation
+PERMEATION attribute_field Permeation Field
+PERMEATION attribute_domain Permeation Domain
+PERMEATION attribute_guard Permeation Guard
+PERMEATION phase_step Phase Step
+PERMEATION phase_through Phase Through
+PERMEATION permeating_strike Permeating Strike
+PERMEATION ghost_zone Ghost Zone
+PERMEATION magic_slip Permeation: Magic Slip
+PERMEATION seeping_touch Permeation: Seeping Touch
+PERMEATION vanish_from_sight Permeation: Vanish from Sight
+PERMEATION unseen_creation Permeation: Unseen Creation
+PERMEATION seepage_trap Permeation: Seepage Trap
+PERMEATION permeation_hollow_beam Permeation: Hollow Beam
+PERMEATION ultimate_permeation Ultimate Permeation Magic: Phase Through All
+PERMEATION devil_union Devil Union
+PERMEATION summon_grimoire Summon Grimoire
+PERMEATION store_weapon Store Weapon
+PERMEATION draw_weapon Draw Weapon
+PERMEATION mana_strike Mana Strike
+PERMEATION mana_zone Mana Zone
+PERMEATION signature_spell Signature Spell
+PERMEATION born_spell_2 Fusion Spell
+PERMEATION born_spell_3 Born Spell
+PERMEATION zone_omni_volley Omni Volley
+PERMEATION zone_pressure_space Pressure Space
+PERMEATION true_magic_rune_array True Magic
+PERMEATION spirit_call Summon Spirit
+PERMEATION spirit_combat Spirit Combat Mode
+PERMEATION spirit_ability_1 Spirit Ability 1
+PERMEATION spirit_ability_2 Spirit Ability 2
+PERMEATION spirit_ability_3 Spirit Ability 3
+PERMEATION spirit_ability_4 Spirit Ability 4
+PERMEATION mana_method_fire Flame Rune
+PERMEATION mana_method_water Water Rune
+PERMEATION mana_method_wind Wind Rune
+PERMEATION mana_method_earth Earth Rune
+PERMEATION mana_method_true True Magic Rune
+PERMEATION mana_method_air_step Air Step Rune
+PERMEATION mana_method_dash Dash Rune
+PERMEATION mana_method_body Body Rune
+PERMEATION mana_method_brush Brush Rune
+PERMEATION mana_method_state Rune State
+PLANT guidepost Magic Flower Guidepost
+PLANT hundred_flowers Dream World of a Hundred Flowers
+PLANT yggdrasil World Tree Magic: Yggdrasil
+PLANT briar_prison Briar Magic: Briar Prison
+PLANT seed_bloom Plant Magic: Seed Bloom
+PLANT healing_bloom Plant Magic: Healing Bloom
+PLANT flower_sprite Plant Magic: Flower Sprite
+PLANT ivy_barrier Plant Magic: Ivy Barrier
+PLANT blossom_dress Plant Magic: Blossom Dress
+PLANT petal_storm Plant Magic: Petal Storm
+PLANT mimosa_magic_flower_cannon Magic Flower Cannon
+PLANT mimosa_dream_healing_cradle Dream-Healing Flower Cradle
+PLANT mimosa_princess_healing_robe Princess-Healing Flower Robe
+PLANT mimosa_flower_princess_utopia Flower Princess Utopia
+PLANT magic_flower_bullet Magic Flower Bullet
+PLANT pollen_puff Pollen Puff
+PLANT bloom_leap Bloom Leap
+PLANT sunflower_beam Sunflower Beam
+PLANT wisteria_ward Wisteria Ward
+PLANT lullaby_blossom Lullaby Blossom
+PLANT princess_healing_flower_garden Princess Healing Flower Garden
+PLANT ultimate_plant Ultimate Plant Magic: Forest of the World
+PLANT devil_union Devil Union
+PLANT summon_grimoire Summon Grimoire
+PLANT store_weapon Store Weapon
+PLANT draw_weapon Draw Weapon
+PLANT mana_strike Mana Strike
+PLANT mana_zone Mana Zone
+PLANT signature_spell Signature Spell
+PLANT born_spell_2 Fusion Spell
+PLANT born_spell_3 Born Spell
+PLANT zone_omni_volley Omni Volley
+PLANT zone_pressure_space Pressure Space
+PLANT true_magic_rune_array True Magic
+PLANT spirit_call Summon Spirit
+PLANT spirit_combat Spirit Combat Mode
+PLANT spirit_ability_1 Spirit Ability 1
+PLANT spirit_ability_2 Spirit Ability 2
+PLANT spirit_ability_3 Spirit Ability 3
+PLANT spirit_ability_4 Spirit Ability 4
+PLANT mana_method_fire Flame Rune
+PLANT mana_method_water Water Rune
+PLANT mana_method_wind Wind Rune
+PLANT mana_method_earth Earth Rune
+PLANT mana_method_true True Magic Rune
+PLANT mana_method_air_step Air Step Rune
+PLANT mana_method_dash Dash Rune
+PLANT mana_method_body Body Rune
+PLANT mana_method_brush Brush Rune
+PLANT mana_method_state Rune State
+POISON venom_bolt Aufwachen Dachs
+POISON toxic_cloud Violett Schirm
+POISON plague_nova Basilisk's Breath
+POISON acid_ball Acid Ball
+POISON curse_workers_neighbor Curse-Worker's Neighbor
+POISON verbotenes_obst Verbotenes Obst
+POISON poison_clouds_abode Poison Cloud's Abode
+POISON venom_needle_volley Venom Needle Volley
+POISON blight_spit Blight Spit
+POISON badger_burrow Poison Badger Burrow
+POISON withering_touch Withering Touch
+POISON miasma_mantle Miasma Mantle
+POISON antidote_draught Antidote Draught
+POISON paralytic_sting Paralytic Sting
+POISON poison_fog_bomb Poison Fog Bomb
+POISON venom_rain Venom Rain
+POISON pestilence_stream Pestilence Stream
+POISON deluge_of_venom Deluge of Venom
+POISON ultimate_poison Ultimate Poison Magic: Ten Thousand Venoms
+POISON devil_union Devil Union
+POISON summon_grimoire Summon Grimoire
+POISON store_weapon Store Weapon
+POISON draw_weapon Draw Weapon
+POISON mana_strike Mana Strike
+POISON mana_zone Mana Zone
+POISON signature_spell Signature Spell
+POISON born_spell_2 Fusion Spell
+POISON born_spell_3 Born Spell
+POISON zone_omni_volley Omni Volley
+POISON zone_pressure_space Pressure Space
+POISON true_magic_rune_array True Magic
+POISON spirit_call Summon Spirit
+POISON spirit_combat Spirit Combat Mode
+POISON spirit_ability_1 Spirit Ability 1
+POISON spirit_ability_2 Spirit Ability 2
+POISON spirit_ability_3 Spirit Ability 3
+POISON spirit_ability_4 Spirit Ability 4
+POISON mana_method_fire Flame Rune
+POISON mana_method_water Water Rune
+POISON mana_method_wind Wind Rune
+POISON mana_method_earth Earth Rune
+POISON mana_method_true True Magic Rune
+POISON mana_method_air_step Air Step Rune
+POISON mana_method_dash Dash Rune
+POISON mana_method_body Body Rune
+POISON mana_method_brush Brush Rune
+POISON mana_method_state Rune State
+POISON_PLANT attribute_bolt Poison Plant Magic: Venom Thorn
+POISON_PLANT attribute_cut Poison Plant Magic: Burrowing Venom Vine
+POISON_PLANT attribute_field Poison Plant Magic: Miasma Bloom
+POISON_PLANT attribute_domain Poison Plant Magic: Toxic Garden
+POISON_PLANT attribute_guard Poison Plant Magic: Venomflora Armor
+POISON_PLANT trap_maw Poison Plant Magic: Trap Maw
+POISON_PLANT spore_burst Poison Plant Magic: Spore Burst
+POISON_PLANT antivenom_graft Poison Plant Magic: Antivenom Graft
+POISON_PLANT pitcher_swallow Poison Plant Magic: Pitcher Swallow
+POISON_PLANT thorn_volley Poison Plant Magic: Toxic Thorn Volley
+POISON_PLANT nightshade_dart Nightshade Dart
+POISON_PLANT stinging_nettle_whip Stinging Nettle Whip
+POISON_PLANT venom_pod_burst Venom Pod Burst
+POISON_PLANT foxglove_seize Foxglove Seize
+POISON_PLANT hemlock_haze Hemlock Haze
+POISON_PLANT ultimate_poisonplant Ultimate Poison Plant Magic: Venom Bloom
+POISON_PLANT devil_union Devil Union
+POISON_PLANT summon_grimoire Summon Grimoire
+POISON_PLANT store_weapon Store Weapon
+POISON_PLANT draw_weapon Draw Weapon
+POISON_PLANT mana_strike Mana Strike
+POISON_PLANT mana_zone Mana Zone
+POISON_PLANT signature_spell Signature Spell
+POISON_PLANT born_spell_2 Fusion Spell
+POISON_PLANT born_spell_3 Born Spell
+POISON_PLANT zone_omni_volley Omni Volley
+POISON_PLANT zone_pressure_space Pressure Space
+POISON_PLANT true_magic_rune_array True Magic
+POISON_PLANT spirit_call Summon Spirit
+POISON_PLANT spirit_combat Spirit Combat Mode
+POISON_PLANT spirit_ability_1 Spirit Ability 1
+POISON_PLANT spirit_ability_2 Spirit Ability 2
+POISON_PLANT spirit_ability_3 Spirit Ability 3
+POISON_PLANT spirit_ability_4 Spirit Ability 4
+POISON_PLANT mana_method_fire Flame Rune
+POISON_PLANT mana_method_water Water Rune
+POISON_PLANT mana_method_wind Wind Rune
+POISON_PLANT mana_method_earth Earth Rune
+POISON_PLANT mana_method_true True Magic Rune
+POISON_PLANT mana_method_air_step Air Step Rune
+POISON_PLANT mana_method_dash Dash Rune
+POISON_PLANT mana_method_body Body Rune
+POISON_PLANT mana_method_brush Brush Rune
+POISON_PLANT mana_method_state Rune State
+RECOMBINATION mana_corkscrew Mana Corkscrew
+RECOMBINATION bulwark Recombination: Bulwark
+RECOMBINATION room_swap Recombination: Room Swap
+RECOMBINATION raging_black_bull The Raging Black Bull
+RECOMBINATION house_armour House Armour
+RECOMBINATION room_rebuild Recombination: Room Rebuild
+RECOMBINATION ultra_giant_bull Ultra Giant Bull
+RECOMBINATION plank_snare Recombination: Plank Snare
+RECOMBINATION mana_rocket_punch Mana Rocket Punch
+RECOMBINATION mini_bull The Mini Bull
+RECOMBINATION house_door_slam Recombination: Door Slam
+RECOMBINATION house_plank_volley Recombination: Plank Volley
+RECOMBINATION house_stair_leap Recombination: Stair Leap
+RECOMBINATION house_chimney_cannon Recombination: Chimney Cannon
+RECOMBINATION house_trapdoor Recombination: Trapdoor
+RECOMBINATION house_scaffold_span Recombination: Scaffold Span
+RECOMBINATION house_roof_slam Recombination: Roof Slam
+RECOMBINATION house_hallway_maze Recombination: Hallway Maze
+RECOMBINATION house_collapse Recombination: House Collapse
+RECOMBINATION ultimate_recombination Ultimate Recombination Magic: Molecular Rewrite
+RECOMBINATION devil_union Devil Union
+RECOMBINATION summon_grimoire Summon Grimoire
+RECOMBINATION store_weapon Store Weapon
+RECOMBINATION draw_weapon Draw Weapon
+RECOMBINATION mana_strike Mana Strike
+RECOMBINATION mana_zone Mana Zone
+RECOMBINATION signature_spell Signature Spell
+RECOMBINATION born_spell_2 Fusion Spell
+RECOMBINATION born_spell_3 Born Spell
+RECOMBINATION zone_omni_volley Omni Volley
+RECOMBINATION zone_pressure_space Pressure Space
+RECOMBINATION true_magic_rune_array True Magic
+RECOMBINATION spirit_call Summon Spirit
+RECOMBINATION spirit_combat Spirit Combat Mode
+RECOMBINATION spirit_ability_1 Spirit Ability 1
+RECOMBINATION spirit_ability_2 Spirit Ability 2
+RECOMBINATION spirit_ability_3 Spirit Ability 3
+RECOMBINATION spirit_ability_4 Spirit Ability 4
+RECOMBINATION mana_method_fire Flame Rune
+RECOMBINATION mana_method_water Water Rune
+RECOMBINATION mana_method_wind Wind Rune
+RECOMBINATION mana_method_earth Earth Rune
+RECOMBINATION mana_method_true True Magic Rune
+RECOMBINATION mana_method_air_step Air Step Rune
+RECOMBINATION mana_method_dash Dash Rune
+RECOMBINATION mana_method_body Body Rune
+RECOMBINATION mana_method_brush Brush Rune
+RECOMBINATION mana_method_state Rune State
+RED_OCHRE attribute_bolt Red Ochre Bolt
+RED_OCHRE attribute_cut Red Ochre Manifestation
+RED_OCHRE attribute_field Red Ochre Field
+RED_OCHRE attribute_domain Red Ochre Domain
+RED_OCHRE attribute_guard Red Ochre Guard
+RED_OCHRE ochre_totem Ochre Totem
+RED_OCHRE war_paint War Paint
+RED_OCHRE ochre_dust Ochre Dust
+RED_OCHRE pigment_darts Pigment Darts
+RED_OCHRE red_handprint Red Handprint
+RED_OCHRE ancestral_dance Ancestral Dance
+RED_OCHRE ochre_spear Ochre Spear
+RED_OCHRE ochre_wall Ochre Wall
+RED_OCHRE ochre_mire Ochre Mire
+RED_OCHRE red_earth_rite Red Earth Rite
+RED_OCHRE ultimate_redochre Ultimate Red Ochre Magic: Crimson Earth Rite
+RED_OCHRE devil_union Devil Union
+RED_OCHRE summon_grimoire Summon Grimoire
+RED_OCHRE store_weapon Store Weapon
+RED_OCHRE draw_weapon Draw Weapon
+RED_OCHRE mana_strike Mana Strike
+RED_OCHRE mana_zone Mana Zone
+RED_OCHRE signature_spell Signature Spell
+RED_OCHRE born_spell_2 Fusion Spell
+RED_OCHRE born_spell_3 Born Spell
+RED_OCHRE zone_omni_volley Omni Volley
+RED_OCHRE zone_pressure_space Pressure Space
+RED_OCHRE true_magic_rune_array True Magic
+RED_OCHRE spirit_call Summon Spirit
+RED_OCHRE spirit_combat Spirit Combat Mode
+RED_OCHRE spirit_ability_1 Spirit Ability 1
+RED_OCHRE spirit_ability_2 Spirit Ability 2
+RED_OCHRE spirit_ability_3 Spirit Ability 3
+RED_OCHRE spirit_ability_4 Spirit Ability 4
+RED_OCHRE mana_method_fire Flame Rune
+RED_OCHRE mana_method_water Water Rune
+RED_OCHRE mana_method_wind Wind Rune
+RED_OCHRE mana_method_earth Earth Rune
+RED_OCHRE mana_method_true True Magic Rune
+RED_OCHRE mana_method_air_step Air Step Rune
+RED_OCHRE mana_method_dash Dash Rune
+RED_OCHRE mana_method_body Body Rune
+RED_OCHRE mana_method_brush Brush Rune
+RED_OCHRE mana_method_state Rune State
+REINFORCEMENT iron_fist Iron Fist
+REINFORCEMENT mana_reinforcement Mana Reinforcement
+REINFORCEMENT full_body Full Body Reinforcement
+REINFORCEMENT palm_strike Palm Strike
+REINFORCEMENT titan_stomp Titan Stomp
+REINFORCEMENT leg_strength_boost Leg Strength Boost
+REINFORCEMENT rushing_fist Rushing Fist
+REINFORCEMENT reinforced_guard Reinforced Guard
+REINFORCEMENT arm_strength_boost Arm Strength Boost
+REINFORCEMENT shoulder_charge Shoulder Charge
+REINFORCEMENT rising_kick Rising Kick
+REINFORCEMENT ironclad_body Ironclad Body
+REINFORCEMENT fist_barrage Hundred-Fist Barrage
+REINFORCEMENT skyfall_smash Skyfall Smash
+REINFORCEMENT titan_body Titan Body
+REINFORCEMENT ultimate_reinforcement Ultimate Reinforcement Magic: Titan's Final Fist
+REINFORCEMENT devil_union Devil Union
+REINFORCEMENT summon_grimoire Summon Grimoire
+REINFORCEMENT store_weapon Store Weapon
+REINFORCEMENT draw_weapon Draw Weapon
+REINFORCEMENT mana_strike Mana Strike
+REINFORCEMENT mana_zone Mana Zone
+REINFORCEMENT signature_spell Signature Spell
+REINFORCEMENT born_spell_2 Fusion Spell
+REINFORCEMENT born_spell_3 Born Spell
+REINFORCEMENT zone_omni_volley Omni Volley
+REINFORCEMENT zone_pressure_space Pressure Space
+REINFORCEMENT true_magic_rune_array True Magic
+REINFORCEMENT spirit_call Summon Spirit
+REINFORCEMENT spirit_combat Spirit Combat Mode
+REINFORCEMENT spirit_ability_1 Spirit Ability 1
+REINFORCEMENT spirit_ability_2 Spirit Ability 2
+REINFORCEMENT spirit_ability_3 Spirit Ability 3
+REINFORCEMENT spirit_ability_4 Spirit Ability 4
+REINFORCEMENT mana_method_fire Flame Rune
+REINFORCEMENT mana_method_water Water Rune
+REINFORCEMENT mana_method_wind Wind Rune
+REINFORCEMENT mana_method_earth Earth Rune
+REINFORCEMENT mana_method_true True Magic Rune
+REINFORCEMENT mana_method_air_step Air Step Rune
+REINFORCEMENT mana_method_dash Dash Rune
+REINFORCEMENT mana_method_body Body Rune
+REINFORCEMENT mana_method_brush Brush Rune
+REINFORCEMENT mana_method_state Rune State
+ROCK attribute_bolt Rock Bolt
+ROCK attribute_cut Rock Manifestation
+ROCK attribute_field Rock Field
+ROCK attribute_domain Rock Domain
+ROCK attribute_guard Rock Guard
+ROCK boulder_titan Boulder Titan
+ROCK boulder_barrage Boulder Barrage
+ROCK gravel_spray Gravel Spray
+ROCK flint_shards Flint Shards
+ROCK rockslide_skate Rockslide Skate
+ROCK rock_fortress Rock Fortress
+ROCK rolling_boulder Rolling Boulder
+ROCK rock_hide Rock Hide
+ROCK avalanche_crush Avalanche Crush
+ROCK mountain_fall Mountain Fall
+ROCK ultimate_rock Ultimate Rock Magic: Mountain Fall
+ROCK devil_union Devil Union
+ROCK summon_grimoire Summon Grimoire
+ROCK store_weapon Store Weapon
+ROCK draw_weapon Draw Weapon
+ROCK mana_strike Mana Strike
+ROCK mana_zone Mana Zone
+ROCK signature_spell Signature Spell
+ROCK born_spell_2 Fusion Spell
+ROCK born_spell_3 Born Spell
+ROCK zone_omni_volley Omni Volley
+ROCK zone_pressure_space Pressure Space
+ROCK true_magic_rune_array True Magic
+ROCK spirit_call Summon Spirit
+ROCK spirit_combat Spirit Combat Mode
+ROCK spirit_ability_1 Spirit Ability 1
+ROCK spirit_ability_2 Spirit Ability 2
+ROCK spirit_ability_3 Spirit Ability 3
+ROCK spirit_ability_4 Spirit Ability 4
+ROCK mana_method_fire Flame Rune
+ROCK mana_method_water Water Rune
+ROCK mana_method_wind Wind Rune
+ROCK mana_method_earth Earth Rune
+ROCK mana_method_true True Magic Rune
+ROCK mana_method_air_step Air Step Rune
+ROCK mana_method_dash Dash Rune
+ROCK mana_method_body Body Rune
+ROCK mana_method_brush Brush Rune
+ROCK mana_method_state Rune State
+SAND sand_spear Sand Spear
+SAND sandstorm Sandstorm
+SAND quicksand_tomb Quicksand Tomb
+SAND sand_blast Sand Blast
+SAND desert_coffin Desert Coffin
+SAND sand_bullets Sand Bullets
+SAND dust_veil Dust Veil
+SAND dune_step Dune Step
+SAND sand_whip Sand Whip
+SAND sand_wall Sand Wall
+SAND sand_mirage Sand Mirage
+SAND scouring_sand Scouring Sand
+SAND sinking_dune Sinking Dune
+SAND sand_cyclone Sand Cyclone
+SAND dune_collapse Dune Collapse
+SAND ultimate_sand Ultimate Sand Magic: Desert Sovereign's Grave
+SAND devil_union Devil Union
+SAND summon_grimoire Summon Grimoire
+SAND store_weapon Store Weapon
+SAND draw_weapon Draw Weapon
+SAND mana_strike Mana Strike
+SAND mana_zone Mana Zone
+SAND signature_spell Signature Spell
+SAND born_spell_2 Fusion Spell
+SAND born_spell_3 Born Spell
+SAND zone_omni_volley Omni Volley
+SAND zone_pressure_space Pressure Space
+SAND true_magic_rune_array True Magic
+SAND spirit_call Summon Spirit
+SAND spirit_combat Spirit Combat Mode
+SAND spirit_ability_1 Spirit Ability 1
+SAND spirit_ability_2 Spirit Ability 2
+SAND spirit_ability_3 Spirit Ability 3
+SAND spirit_ability_4 Spirit Ability 4
+SAND mana_method_fire Flame Rune
+SAND mana_method_water Water Rune
+SAND mana_method_wind Wind Rune
+SAND mana_method_earth Earth Rune
+SAND mana_method_true True Magic Rune
+SAND mana_method_air_step Air Step Rune
+SAND mana_method_dash Dash Rune
+SAND mana_method_body Body Rune
+SAND mana_method_brush Brush Rune
+SAND mana_method_state Rune State
+SANDSTONE attribute_bolt Sandstone Bolt
+SANDSTONE attribute_cut Sandstone Manifestation
+SANDSTONE attribute_field Sandstone Field
+SANDSTONE attribute_domain Sandstone Domain
+SANDSTONE attribute_guard Sandstone Guard
+SANDSTONE sandstone_prison Variable Hardness Prison
+SANDSTONE sandstone_slabs Sandstone Slabs
+SANDSTONE sandstone_sphinx Sandstone Sphinx
+SANDSTONE grit_slash Grit Slash
+SANDSTONE sandstone_hurl Sandstone Hurl
+SANDSTONE sandstone_leap Sandstone Leap
+SANDSTONE rock_fall Rock Fall
+SANDSTONE sandstone_shell Sandstone Shell
+SANDSTONE quarry_sweep Quarry Sweep
+SANDSTONE rock_storm Rock Storm
+SANDSTONE ultimate_sandstone Ultimate Sandstone Magic: Pharaoh's Tomb Collapse
+SANDSTONE devil_union Devil Union
+SANDSTONE summon_grimoire Summon Grimoire
+SANDSTONE store_weapon Store Weapon
+SANDSTONE draw_weapon Draw Weapon
+SANDSTONE mana_strike Mana Strike
+SANDSTONE mana_zone Mana Zone
+SANDSTONE signature_spell Signature Spell
+SANDSTONE born_spell_2 Fusion Spell
+SANDSTONE born_spell_3 Born Spell
+SANDSTONE zone_omni_volley Omni Volley
+SANDSTONE zone_pressure_space Pressure Space
+SANDSTONE true_magic_rune_array True Magic
+SANDSTONE spirit_call Summon Spirit
+SANDSTONE spirit_combat Spirit Combat Mode
+SANDSTONE spirit_ability_1 Spirit Ability 1
+SANDSTONE spirit_ability_2 Spirit Ability 2
+SANDSTONE spirit_ability_3 Spirit Ability 3
+SANDSTONE spirit_ability_4 Spirit Ability 4
+SANDSTONE mana_method_fire Flame Rune
+SANDSTONE mana_method_water Water Rune
+SANDSTONE mana_method_wind Wind Rune
+SANDSTONE mana_method_earth Earth Rune
+SANDSTONE mana_method_true True Magic Rune
+SANDSTONE mana_method_air_step Air Step Rune
+SANDSTONE mana_method_dash Dash Rune
+SANDSTONE mana_method_body Body Rune
+SANDSTONE mana_method_brush Brush Rune
+SANDSTONE mana_method_state Rune State
+SCALE attribute_bolt Scale Bolt
+SCALE attribute_cut Scale Manifestation
+SCALE attribute_field Scale Field
+SCALE attribute_domain Scale Domain
+SCALE attribute_guard Scale Guard
+SCALE scale_volley Scale Volley
+SCALE scale_serpent Scale Serpent
+SCALE scale_shield Scale Shield
+SCALE scale_mail Scale Mail
+SCALE scale_tide Shedding Tide
+SCALE scale_dart Scale Dart
+SCALE scale_slide Scale Slide
+SCALE scale_cyclone Scale Cyclone
+SCALE scale_dragon_tail Dragon Tail Sweep
+SCALE scale_reef Scale Reef
+SCALE ultimate_scale Ultimate Scale Magic: Judgement Scale
+SCALE devil_union Devil Union
+SCALE summon_grimoire Summon Grimoire
+SCALE store_weapon Store Weapon
+SCALE draw_weapon Draw Weapon
+SCALE mana_strike Mana Strike
+SCALE mana_zone Mana Zone
+SCALE signature_spell Signature Spell
+SCALE born_spell_2 Fusion Spell
+SCALE born_spell_3 Born Spell
+SCALE zone_omni_volley Omni Volley
+SCALE zone_pressure_space Pressure Space
+SCALE true_magic_rune_array True Magic
+SCALE spirit_call Summon Spirit
+SCALE spirit_combat Spirit Combat Mode
+SCALE spirit_ability_1 Spirit Ability 1
+SCALE spirit_ability_2 Spirit Ability 2
+SCALE spirit_ability_3 Spirit Ability 3
+SCALE spirit_ability_4 Spirit Ability 4
+SCALE mana_method_fire Flame Rune
+SCALE mana_method_water Water Rune
+SCALE mana_method_wind Wind Rune
+SCALE mana_method_earth Earth Rune
+SCALE mana_method_true True Magic Rune
+SCALE mana_method_air_step Air Step Rune
+SCALE mana_method_dash Dash Rune
+SCALE mana_method_body Body Rune
+SCALE mana_method_brush Brush Rune
+SCALE mana_method_state Rune State
+SEALING seal Seal
+SEALING grand_seal Grand Seal
+SEALING sealing_chains Seal Magic: Sealing Chains
+SEALING trinity_seal Trinity Seal Magic
+SEALING seal_barrier Seal Magic: Barrier
+SEALING random_seal Seal Magic: Sigil Combo
+SEALING branching_array Seal Magic: Branching Array
+SEALING eternal_prison Seal Magic: Eternal Prison
+SEALING wound_sealing Seal Magic: Wound Sealing
+SEALING orbital_bind Seal Magic: Orbital Bind
+SEALING inverse_release Seal Magic: Inverse Release
+SEALING seal_stamp Seal Magic: Sealing Stamp
+SEALING sealing_needles Seal Magic: Sealing Needles
+SEALING seal_ward_mark Seal Magic: Ward Mark
+SEALING seal_rune_lattice Seal Magic: Rune Lattice
+SEALING seal_gate_closing Seal Magic: Closing Gate
+SEALING protective_seal Seal Magic: Protective Seal
+SEALING seal_sigil_burst Seal Magic: Sigil Burst
+SEALING seal_sigil_field Seal Magic: Sigil Field
+SEALING seal_pillars Seal Magic: Pillars of Seal
+SEALING forbidden_seal_art Seal Magic: Forbidden Seal Art
+SEALING ultimate_sealing Ultimate Sealing Magic: Grand Seal of Ages
+SEALING devil_union Devil Union
+SEALING summon_grimoire Summon Grimoire
+SEALING store_weapon Store Weapon
+SEALING draw_weapon Draw Weapon
+SEALING mana_strike Mana Strike
+SEALING mana_zone Mana Zone
+SEALING signature_spell Signature Spell
+SEALING born_spell_2 Fusion Spell
+SEALING born_spell_3 Born Spell
+SEALING zone_omni_volley Omni Volley
+SEALING zone_pressure_space Pressure Space
+SEALING true_magic_rune_array True Magic
+SEALING spirit_call Summon Spirit
+SEALING spirit_combat Spirit Combat Mode
+SEALING spirit_ability_1 Spirit Ability 1
+SEALING spirit_ability_2 Spirit Ability 2
+SEALING spirit_ability_3 Spirit Ability 3
+SEALING spirit_ability_4 Spirit Ability 4
+SEALING mana_method_fire Flame Rune
+SEALING mana_method_water Water Rune
+SEALING mana_method_wind Wind Rune
+SEALING mana_method_earth Earth Rune
+SEALING mana_method_true True Magic Rune
+SEALING mana_method_air_step Air Step Rune
+SEALING mana_method_dash Dash Rune
+SEALING mana_method_body Body Rune
+SEALING mana_method_brush Brush Rune
+SEALING mana_method_state Rune State
+SHADOW shadow_step Dark Garden Invitation
+SHADOW shadow_bind Kids' Playground
+SHADOW shadow_realm Shadow Realm
+SHADOW heavens_shadow_second_sight Heaven's Shadow Second Sight
+SHADOW unite_canis Unite Mode: Canis
+SHADOW unite_gallus Unite Mode: Gallus
+SHADOW unite_canis_felis Unite Mode: Canis x Felis
+SHADOW shadow_travel Shadow Travel
+SHADOW unite_equus Unite Mode: Equus
+SHADOW unite_felis Unite Mode: Felis
+SHADOW unite_gallus_call Gallus: Walgner's Call
+SHADOW dark_hunting_ground Dark Hunting Ground
+SHADOW atonement_monument Atonement Monument
+SHADOW shadow_needles Shadow Needles
+SHADOW grasping_hands Grasping Hands
+SHADOW shadow_slip Shadow Slip
+SHADOW umbral_shroud Umbral Shroud
+SHADOW doppelganger Doppelganger
+SHADOW shadow_eruption Shadow Eruption
+SHADOW veil_of_night Veil of Night
+SHADOW shadow_double Shadow Double
+SHADOW unite_canis_equus Unite Mode: Canis x Equus
+SHADOW endless_night Endless Night
+SHADOW shadow_prison Shadow Prison
+SHADOW walpurgis_night Walpurgis Night
+SHADOW ultimate_shadow Ultimate Shadow Magic: Endless Night Banquet
+SHADOW devil_union Devil Union
+SHADOW summon_grimoire Summon Grimoire
+SHADOW store_weapon Store Weapon
+SHADOW draw_weapon Draw Weapon
+SHADOW mana_strike Mana Strike
+SHADOW mana_zone Mana Zone
+SHADOW signature_spell Signature Spell
+SHADOW born_spell_2 Fusion Spell
+SHADOW born_spell_3 Born Spell
+SHADOW zone_omni_volley Omni Volley
+SHADOW zone_pressure_space Pressure Space
+SHADOW true_magic_rune_array True Magic
+SHADOW spirit_call Summon Spirit
+SHADOW spirit_combat Spirit Combat Mode
+SHADOW spirit_ability_1 Spirit Ability 1
+SHADOW spirit_ability_2 Spirit Ability 2
+SHADOW spirit_ability_3 Spirit Ability 3
+SHADOW spirit_ability_4 Spirit Ability 4
+SHADOW mana_method_fire Flame Rune
+SHADOW mana_method_water Water Rune
+SHADOW mana_method_wind Wind Rune
+SHADOW mana_method_earth Earth Rune
+SHADOW mana_method_true True Magic Rune
+SHADOW mana_method_air_step Air Step Rune
+SHADOW mana_method_dash Dash Rune
+SHADOW mana_method_body Body Rune
+SHADOW mana_method_brush Brush Rune
+SHADOW mana_method_state Rune State
+SHAKUDO attribute_bolt Shakudo Bolt
+SHAKUDO attribute_cut Shakudo Manifestation
+SHAKUDO attribute_field Shakudo Field
+SHAKUDO attribute_domain Shakudo Domain
+SHAKUDO attribute_guard Shakudo Guard
+SHAKUDO shakudo_lance Gilded Inlay Lance
+SHAKUDO shakudo_golem Shakudo Golem
+SHAKUDO shakudo_bulwark Shakudo Bulwark
+SHAKUDO shakudo_plate_armor Shakudo Plate Armor
+SHAKUDO shakudo_colossus Shakudo Colossus
+SHAKUDO gilded_darts Gilded Darts
+SHAKUDO patina_step Patina Step
+SHAKUDO inlay_snare Inlay Snare
+SHAKUDO black_gold_wave Black Gold Wave
+SHAKUDO gilded_kiln Gilded Kiln
+SHAKUDO ultimate_shakudo Ultimate Shakudo Magic: Black Gold Flame
+SHAKUDO devil_union Devil Union
+SHAKUDO summon_grimoire Summon Grimoire
+SHAKUDO store_weapon Store Weapon
+SHAKUDO draw_weapon Draw Weapon
+SHAKUDO mana_strike Mana Strike
+SHAKUDO mana_zone Mana Zone
+SHAKUDO signature_spell Signature Spell
+SHAKUDO born_spell_2 Fusion Spell
+SHAKUDO born_spell_3 Born Spell
+SHAKUDO zone_omni_volley Omni Volley
+SHAKUDO zone_pressure_space Pressure Space
+SHAKUDO true_magic_rune_array True Magic
+SHAKUDO spirit_call Summon Spirit
+SHAKUDO spirit_combat Spirit Combat Mode
+SHAKUDO spirit_ability_1 Spirit Ability 1
+SHAKUDO spirit_ability_2 Spirit Ability 2
+SHAKUDO spirit_ability_3 Spirit Ability 3
+SHAKUDO spirit_ability_4 Spirit Ability 4
+SHAKUDO mana_method_fire Flame Rune
+SHAKUDO mana_method_water Water Rune
+SHAKUDO mana_method_wind Wind Rune
+SHAKUDO mana_method_earth Earth Rune
+SHAKUDO mana_method_true True Magic Rune
+SHAKUDO mana_method_air_step Air Step Rune
+SHAKUDO mana_method_dash Dash Rune
+SHAKUDO mana_method_body Body Rune
+SHAKUDO mana_method_brush Brush Rune
+SHAKUDO mana_method_state Rune State
+SKIN attribute_bolt Skin Bolt
+SKIN attribute_cut Skin Manifestation
+SKIN attribute_field Skin Field
+SKIN attribute_domain Skin Domain
+SKIN attribute_guard Skin Guard
+SKIN skin_leather_lash Skin Magic: Leather Lash
+SKIN skin_hardened_hide Skin Magic: Hardened Hide
+SKIN soft_skin Skin Magic: Soft Skin
+SKIN peeling_skin Skin Magic: Peeling Skin
+SKIN skin_bristling_hide Skin Magic: Bristling Hide
+SKIN skin_graft Skin Magic: Skin Graft
+SKIN skin_stretch Skin Magic: Stretching Skin
+SKIN skin_wrap Skin Magic: Skin Wrap
+SKIN skin_blistering_field Skin Magic: Blistering Field
+SKIN skin_cast_off Skin Magic: Cast-Off Skin
+SKIN ultimate_skin Ultimate Skin Magic: Second Skin Rend
+SKIN devil_union Devil Union
+SKIN summon_grimoire Summon Grimoire
+SKIN store_weapon Store Weapon
+SKIN draw_weapon Draw Weapon
+SKIN mana_strike Mana Strike
+SKIN mana_zone Mana Zone
+SKIN signature_spell Signature Spell
+SKIN born_spell_2 Fusion Spell
+SKIN born_spell_3 Born Spell
+SKIN zone_omni_volley Omni Volley
+SKIN zone_pressure_space Pressure Space
+SKIN true_magic_rune_array True Magic
+SKIN spirit_call Summon Spirit
+SKIN spirit_combat Spirit Combat Mode
+SKIN spirit_ability_1 Spirit Ability 1
+SKIN spirit_ability_2 Spirit Ability 2
+SKIN spirit_ability_3 Spirit Ability 3
+SKIN spirit_ability_4 Spirit Ability 4
+SKIN mana_method_fire Flame Rune
+SKIN mana_method_water Water Rune
+SKIN mana_method_wind Wind Rune
+SKIN mana_method_earth Earth Rune
+SKIN mana_method_true True Magic Rune
+SKIN mana_method_air_step Air Step Rune
+SKIN mana_method_dash Dash Rune
+SKIN mana_method_body Body Rune
+SKIN mana_method_brush Brush Rune
+SKIN mana_method_state Rune State
+SLASH slash_wave Slash Wave
+SLASH forearm_blades Forearm Blades
+SLASH ripper_dash Ripper Dash
+SLASH death_scythe Death Scythe
+SLASH lunatic_slash Death Scythe: Lunatic Slash
+SLASH adaptive_edge Adaptive Edge
+SLASH rending_cut Rending Cut
+SLASH cross_slash Cross Slash
+SLASH razor_flurry Razor Flurry
+SLASH edge_guard Edge Guard
+SLASH crescent_salvo Crescent Salvo
+SLASH severing_line Severing Line
+SLASH blade_cyclone Blade Cyclone
+SLASH hamstring_cut Hamstring Cut
+SLASH parrying_blades Parrying Blades
+SLASH final_slash Final Slash
+SLASH reaper_field Reaper Field
+SLASH ultimate_slash Ultimate Slash Magic: Dimension-Cleaving Heaven
+SLASH devil_union Devil Union
+SLASH summon_grimoire Summon Grimoire
+SLASH store_weapon Store Weapon
+SLASH draw_weapon Draw Weapon
+SLASH mana_strike Mana Strike
+SLASH mana_zone Mana Zone
+SLASH signature_spell Signature Spell
+SLASH born_spell_2 Fusion Spell
+SLASH born_spell_3 Born Spell
+SLASH zone_omni_volley Omni Volley
+SLASH zone_pressure_space Pressure Space
+SLASH true_magic_rune_array True Magic
+SLASH spirit_call Summon Spirit
+SLASH spirit_combat Spirit Combat Mode
+SLASH spirit_ability_1 Spirit Ability 1
+SLASH spirit_ability_2 Spirit Ability 2
+SLASH spirit_ability_3 Spirit Ability 3
+SLASH spirit_ability_4 Spirit Ability 4
+SLASH mana_method_fire Flame Rune
+SLASH mana_method_water Water Rune
+SLASH mana_method_wind Wind Rune
+SLASH mana_method_earth Earth Rune
+SLASH mana_method_true True Magic Rune
+SLASH mana_method_air_step Air Step Rune
+SLASH mana_method_dash Dash Rune
+SLASH mana_method_body Body Rune
+SLASH mana_method_brush Brush Rune
+SLASH mana_method_state Rune State
+SMOKE attribute_bolt Smoke Bullet
+SMOKE attribute_cut Smoke Serpent
+SMOKE attribute_field Smoke Screen
+SMOKE attribute_domain Smoke Clones
+SMOKE attribute_guard Smoke Armour
+SMOKE smoke_step Smoke Step
+SMOKE coiling_serpent Coiling Serpent
+SMOKE smoke_wave Smoke Wave
+SMOKE smoke_bomb Smoke Bomb
+SMOKE hermits_thick_smoke Hermit's Thick Smoke
+SMOKE smoke_double Smoke Double
+SMOKE smoke_choking_fumes Choking Fumes
+SMOKE degenerate_kings_smoke_prison Degenerate King's Smoke Prison
+SMOKE billowing_wall Billowing Wall
+SMOKE smoke_garden_of_usurpation Smoke Garden of Usurpation
+SMOKE ultimate_smoke Ultimate Smoke Magic: Great Burning Veil
+SMOKE devil_union Devil Union
+SMOKE summon_grimoire Summon Grimoire
+SMOKE store_weapon Store Weapon
+SMOKE draw_weapon Draw Weapon
+SMOKE mana_strike Mana Strike
+SMOKE mana_zone Mana Zone
+SMOKE signature_spell Signature Spell
+SMOKE born_spell_2 Fusion Spell
+SMOKE born_spell_3 Born Spell
+SMOKE zone_omni_volley Omni Volley
+SMOKE zone_pressure_space Pressure Space
+SMOKE true_magic_rune_array True Magic
+SMOKE spirit_call Summon Spirit
+SMOKE spirit_combat Spirit Combat Mode
+SMOKE spirit_ability_1 Spirit Ability 1
+SMOKE spirit_ability_2 Spirit Ability 2
+SMOKE spirit_ability_3 Spirit Ability 3
+SMOKE spirit_ability_4 Spirit Ability 4
+SMOKE mana_method_fire Flame Rune
+SMOKE mana_method_water Water Rune
+SMOKE mana_method_wind Wind Rune
+SMOKE mana_method_earth Earth Rune
+SMOKE mana_method_true True Magic Rune
+SMOKE mana_method_air_step Air Step Rune
+SMOKE mana_method_dash Dash Rune
+SMOKE mana_method_body Body Rune
+SMOKE mana_method_brush Brush Rune
+SMOKE mana_method_state Rune State
+SNOW attribute_bolt Snow Bullet
+SNOW attribute_cut Snow Crescent
+SNOW attribute_field Blizzard
+SNOW attribute_domain Snow Golem
+SNOW attribute_guard Snow Armour
+SNOW snow_drift Snow Drift
+SNOW frost_crystal Frost Crystal
+SNOW whiteout Whiteout
+SNOW miniature_snow_garden Miniature Garden of Illusory Snow
+SNOW snow_barrier Snow Barrier
+SNOW snow_binding Snow Binding
+SNOW snow_powder_burst Powder Burst
+SNOW snowball_barrage Snowball Barrage
+SNOW frostbite_wind Frostbite Wind
+SNOW snow_avalanche Snow Avalanche
+SNOW ultimate_snow Ultimate Snow Magic: Whiteout Blizzard
+SNOW devil_union Devil Union
+SNOW summon_grimoire Summon Grimoire
+SNOW store_weapon Store Weapon
+SNOW draw_weapon Draw Weapon
+SNOW mana_strike Mana Strike
+SNOW mana_zone Mana Zone
+SNOW signature_spell Signature Spell
+SNOW born_spell_2 Fusion Spell
+SNOW born_spell_3 Born Spell
+SNOW zone_omni_volley Omni Volley
+SNOW zone_pressure_space Pressure Space
+SNOW true_magic_rune_array True Magic
+SNOW spirit_call Summon Spirit
+SNOW spirit_combat Spirit Combat Mode
+SNOW spirit_ability_1 Spirit Ability 1
+SNOW spirit_ability_2 Spirit Ability 2
+SNOW spirit_ability_3 Spirit Ability 3
+SNOW spirit_ability_4 Spirit Ability 4
+SNOW mana_method_fire Flame Rune
+SNOW mana_method_water Water Rune
+SNOW mana_method_wind Wind Rune
+SNOW mana_method_earth Earth Rune
+SNOW mana_method_true True Magic Rune
+SNOW mana_method_air_step Air Step Rune
+SNOW mana_method_dash Dash Rune
+SNOW mana_method_body Body Rune
+SNOW mana_method_brush Brush Rune
+SNOW mana_method_state Rune State
+SONG attribute_bolt Song: Staccato Bolt
+SONG attribute_cut Song: Glissando
+SONG attribute_field Song: Choir Field
+SONG attribute_domain Song: Grand Concerto
+SONG attribute_guard Song: Aria Armour
+SONG song_mode_heal Healing Hymn
+SONG song_mode_lullaby Lullaby
+SONG song_mode_barrier Barrier Chorus
+SONG song_mode_requiem Requiem
+SONG song_crescendo Crescendo
+SONG song_choir Song: Choir of Spirits
+SONG song_metronome Song: Metronome
+SONG song_harmony Song: Harmony
+SONG song_finale Song: Grand Finale
+SONG heal_lullaby Song Magic: Heal Lullaby
+SONG mother_lullaby Song Magic: Mother Lullaby
+SONG song_forte_bubbles Song: Forte Bubbles
+SONG song_silver_spiral Song: Silver Spiral
+SONG ultimate_song Ultimate Song Magic: Requiem of the World
+SONG devil_union Devil Union
+SONG summon_grimoire Summon Grimoire
+SONG store_weapon Store Weapon
+SONG draw_weapon Draw Weapon
+SONG mana_strike Mana Strike
+SONG mana_zone Mana Zone
+SONG signature_spell Signature Spell
+SONG born_spell_2 Fusion Spell
+SONG born_spell_3 Born Spell
+SONG zone_omni_volley Omni Volley
+SONG zone_pressure_space Pressure Space
+SONG true_magic_rune_array True Magic
+SONG spirit_call Summon Spirit
+SONG spirit_combat Spirit Combat Mode
+SONG spirit_ability_1 Spirit Ability 1
+SONG spirit_ability_2 Spirit Ability 2
+SONG spirit_ability_3 Spirit Ability 3
+SONG spirit_ability_4 Spirit Ability 4
+SONG mana_method_fire Flame Rune
+SONG mana_method_water Water Rune
+SONG mana_method_wind Wind Rune
+SONG mana_method_earth Earth Rune
+SONG mana_method_true True Magic Rune
+SONG mana_method_air_step Air Step Rune
+SONG mana_method_dash Dash Rune
+SONG mana_method_body Body Rune
+SONG mana_method_brush Brush Rune
+SONG mana_method_state Rune State
+SOUL attribute_bolt Soul: Soul Flame Bolt
+SOUL attribute_cut Soul: Soul Sever
+SOUL attribute_field Soul: Soul Vortex
+SOUL attribute_domain Soul: Soul Release
+SOUL attribute_guard Soul: Spirit Mantle
+SOUL paladin_conversion Paladin Conversion
+SOUL paladin_recall Paladin Recall
+SOUL soul_wisps Soul: Soul Wisps
+SOUL soul_bind Soul: Soul Bind
+SOUL soul_harvest Soul: Soul Harvest
+SOUL soul_ascension Soul: Soul Ascension
+SOUL soul_chill Soul: Soul Chill
+SOUL soul_spirit_drain Soul: Spirit Drain
+SOUL soul_ward Soul: Soul Ward
+SOUL soul_mend Soul: Soul Mend
+SOUL imprint_of_ideals Soul: Imprint of Ideals
+SOUL grimoire_tower_link Soul: Grimoire Tower Link
+SOUL ultimate_soul Ultimate Soul Magic: Soul Harvest
+SOUL devil_union Devil Union
+SOUL summon_grimoire Summon Grimoire
+SOUL store_weapon Store Weapon
+SOUL draw_weapon Draw Weapon
+SOUL mana_strike Mana Strike
+SOUL mana_zone Mana Zone
+SOUL signature_spell Signature Spell
+SOUL born_spell_2 Fusion Spell
+SOUL born_spell_3 Born Spell
+SOUL zone_omni_volley Omni Volley
+SOUL zone_pressure_space Pressure Space
+SOUL true_magic_rune_array True Magic
+SOUL spirit_call Summon Spirit
+SOUL spirit_combat Spirit Combat Mode
+SOUL spirit_ability_1 Spirit Ability 1
+SOUL spirit_ability_2 Spirit Ability 2
+SOUL spirit_ability_3 Spirit Ability 3
+SOUL spirit_ability_4 Spirit Ability 4
+SOUL mana_method_fire Flame Rune
+SOUL mana_method_water Water Rune
+SOUL mana_method_wind Wind Rune
+SOUL mana_method_earth Earth Rune
+SOUL mana_method_true True Magic Rune
+SOUL mana_method_air_step Air Step Rune
+SOUL mana_method_dash Dash Rune
+SOUL mana_method_body Body Rune
+SOUL mana_method_brush Brush Rune
+SOUL mana_method_state Rune State
+SOUL_CORPSE attribute_bolt Soul Corpse: Marionette Thread
+SOUL_CORPSE attribute_cut Soul Corpse: Puppet Strings
+SOUL_CORPSE attribute_field Soul Corpse: Grave Field
+SOUL_CORPSE attribute_domain Soul Corpse: Necropolis
+SOUL_CORPSE attribute_guard Soul Corpse: Corpse Plate
+SOUL_CORPSE corpse_reanimate Soul Corpse: Reanimation
+SOUL_CORPSE corpse_jimmy No.4 - Jimmy
+SOUL_CORPSE corpse_alfredo No.2 - Alfredo
+SOUL_CORPSE corpse_carl No.1 - Carl
+SOUL_CORPSE true_soul_corpse True Soul Corpse Magic
+SOUL_CORPSE corpse_marionette Soul Corpse: Marionette
+SOUL_CORPSE corpse_swap Soul Corpse: Corpse Swap
+SOUL_CORPSE corpse_legion Soul Corpse: Corpse Legion
+SOUL_CORPSE corpse_david No.3 - David
+SOUL_CORPSE corpse_michael_caesal No.0 - Michael Caesal
+SOUL_CORPSE grasping_dead Soul Corpse: Grasping Dead
+SOUL_CORPSE corpse_bone_rattle Soul Corpse: Bone Rattle
+SOUL_CORPSE corpse_puppet_strings Soul Corpse: Puppet Strings
+SOUL_CORPSE corpse_death_rattle Soul Corpse: Death Rattle
+SOUL_CORPSE corpse_revenant_rush Soul Corpse: Revenant Rush
+SOUL_CORPSE soul_abductor Soul Corpse: Soul Abductor
+SOUL_CORPSE ultimate_soulcorpse Ultimate Soul Corpse Magic: Legion of the Dead
+SOUL_CORPSE devil_union Devil Union
+SOUL_CORPSE summon_grimoire Summon Grimoire
+SOUL_CORPSE store_weapon Store Weapon
+SOUL_CORPSE draw_weapon Draw Weapon
+SOUL_CORPSE mana_strike Mana Strike
+SOUL_CORPSE mana_zone Mana Zone
+SOUL_CORPSE signature_spell Signature Spell
+SOUL_CORPSE born_spell_2 Fusion Spell
+SOUL_CORPSE born_spell_3 Born Spell
+SOUL_CORPSE zone_omni_volley Omni Volley
+SOUL_CORPSE zone_pressure_space Pressure Space
+SOUL_CORPSE true_magic_rune_array True Magic
+SOUL_CORPSE spirit_call Summon Spirit
+SOUL_CORPSE spirit_combat Spirit Combat Mode
+SOUL_CORPSE spirit_ability_1 Spirit Ability 1
+SOUL_CORPSE spirit_ability_2 Spirit Ability 2
+SOUL_CORPSE spirit_ability_3 Spirit Ability 3
+SOUL_CORPSE spirit_ability_4 Spirit Ability 4
+SOUL_CORPSE mana_method_fire Flame Rune
+SOUL_CORPSE mana_method_water Water Rune
+SOUL_CORPSE mana_method_wind Wind Rune
+SOUL_CORPSE mana_method_earth Earth Rune
+SOUL_CORPSE mana_method_true True Magic Rune
+SOUL_CORPSE mana_method_air_step Air Step Rune
+SOUL_CORPSE mana_method_dash Dash Rune
+SOUL_CORPSE mana_method_body Body Rune
+SOUL_CORPSE mana_method_brush Brush Rune
+SOUL_CORPSE mana_method_state Rune State
+SOUND attribute_bolt Sound: Sonic Bolt
+SOUND attribute_cut Sound: Sound Wave
+SOUND attribute_field Sound: Resonance Field
+SOUND attribute_domain Sound: Sonic Boom
+SOUND attribute_guard Sound: Echo Plate
+SOUND sound_speaker Sound: Speaker Stack
+SOUND sound_silence Sound: Silence
+SOUND sound_resonance Sound: Resonant Shatter
+SOUND sound_boom Sound: Mach Step
+SOUND tuning_fork_strike Sound: Tuning Fork Strike
+SOUND piercing_shriek Sound: Piercing Shriek
+SOUND sonic_echolocation Sound: Echolocation
+SOUND bass_drop Sound: Bass Drop
+SOUND subsonic_lance Sound: Subsonic Lance
+SOUND sound_barrier Sound: Sound Barrier
+SOUND ultimate_sound Ultimate Sound Magic: Resonance Collapse
+SOUND devil_union Devil Union
+SOUND summon_grimoire Summon Grimoire
+SOUND store_weapon Store Weapon
+SOUND draw_weapon Draw Weapon
+SOUND mana_strike Mana Strike
+SOUND mana_zone Mana Zone
+SOUND signature_spell Signature Spell
+SOUND born_spell_2 Fusion Spell
+SOUND born_spell_3 Born Spell
+SOUND zone_omni_volley Omni Volley
+SOUND zone_pressure_space Pressure Space
+SOUND true_magic_rune_array True Magic
+SOUND spirit_call Summon Spirit
+SOUND spirit_combat Spirit Combat Mode
+SOUND spirit_ability_1 Spirit Ability 1
+SOUND spirit_ability_2 Spirit Ability 2
+SOUND spirit_ability_3 Spirit Ability 3
+SOUND spirit_ability_4 Spirit Ability 4
+SOUND mana_method_fire Flame Rune
+SOUND mana_method_water Water Rune
+SOUND mana_method_wind Wind Rune
+SOUND mana_method_earth Earth Rune
+SOUND mana_method_true True Magic Rune
+SOUND mana_method_air_step Air Step Rune
+SOUND mana_method_dash Dash Rune
+SOUND mana_method_body Body Rune
+SOUND mana_method_brush Brush Rune
+SOUND mana_method_state Rune State
+SPATIAL domination Sacred Mana Domination
+SPATIAL fallen_angel_gate Fallen Angel Gate
+SPATIAL space_cut Spatial Cut
+SPATIAL unopening_red_room Unopening Red Room
+SPATIAL myriad_black Myriad Black
+SPATIAL door_of_fate Door of Fate
+SPATIAL dimensional_armour Dimensional Armour
+SPATIAL gate_strike Gate Strike
+SPATIAL gate_swap Gate Swap
+SPATIAL dimension_collapse Dimension Collapse
+SPATIAL fallen_angel_wingbeat Fallen Angel Wingbeat
+SPATIAL langris_archangel_crash Archangel's Crash
+SPATIAL langris_archangel_annihilation Archangel's Annihilation
+SPATIAL langris_spatial_auto_guard Spatial Auto-Guard
+SPATIAL archangel_shootdown Archangel Shootdown
+SPATIAL rift_step Rift Step
+SPATIAL crevice_men Crevice Men
+SPATIAL blackout Blackout
+SPATIAL rift_burst Rift Burst
+SPATIAL archangel_destruction Archangel Destruction
+SPATIAL different_dimension_sphere Different Dimension Sphere
+SPATIAL ultimate_spatial Ultimate Spatial Magic: World's Edge Collapse
+SPATIAL devil_union Devil Union
+SPATIAL summon_grimoire Summon Grimoire
+SPATIAL store_weapon Store Weapon
+SPATIAL draw_weapon Draw Weapon
+SPATIAL mana_strike Mana Strike
+SPATIAL mana_zone Mana Zone
+SPATIAL signature_spell Signature Spell
+SPATIAL born_spell_2 Fusion Spell
+SPATIAL born_spell_3 Born Spell
+SPATIAL zone_omni_volley Omni Volley
+SPATIAL zone_pressure_space Pressure Space
+SPATIAL true_magic_rune_array True Magic
+SPATIAL spirit_call Summon Spirit
+SPATIAL spirit_combat Spirit Combat Mode
+SPATIAL spirit_ability_1 Spirit Ability 1
+SPATIAL spirit_ability_2 Spirit Ability 2
+SPATIAL spirit_ability_3 Spirit Ability 3
+SPATIAL spirit_ability_4 Spirit Ability 4
+SPATIAL mana_method_fire Flame Rune
+SPATIAL mana_method_water Water Rune
+SPATIAL mana_method_wind Wind Rune
+SPATIAL mana_method_earth Earth Rune
+SPATIAL mana_method_true True Magic Rune
+SPATIAL mana_method_air_step Air Step Rune
+SPATIAL mana_method_dash Dash Rune
+SPATIAL mana_method_body Body Rune
+SPATIAL mana_method_brush Brush Rune
+SPATIAL mana_method_state Rune State
+SPIKE attribute_bolt Spike Bolt
+SPIKE attribute_cut Spike Manifestation
+SPIKE attribute_field Spike Field
+SPIKE attribute_domain Spike Domain
+SPIKE attribute_guard Spike Guard
+SPIKE spike_eruption Spike Eruption
+SPIKE spike_wall Spike Wall
+SPIKE spike_urchin Spike Urchin
+SPIKE spike_armor Spike Armor
+SPIKE spike_impaling_field Impaling Field
+SPIKE spike_jab Spike Jab
+SPIKE spike_vault Spike Vault
+SPIKE spike_lance Spike Lance
+SPIKE spike_snare Spike Snare
+SPIKE spike_garden Spike Garden
+SPIKE ultimate_spike Ultimate Spike Magic: Forest of Spears
+SPIKE devil_union Devil Union
+SPIKE summon_grimoire Summon Grimoire
+SPIKE store_weapon Store Weapon
+SPIKE draw_weapon Draw Weapon
+SPIKE mana_strike Mana Strike
+SPIKE mana_zone Mana Zone
+SPIKE signature_spell Signature Spell
+SPIKE born_spell_2 Fusion Spell
+SPIKE born_spell_3 Born Spell
+SPIKE zone_omni_volley Omni Volley
+SPIKE zone_pressure_space Pressure Space
+SPIKE true_magic_rune_array True Magic
+SPIKE spirit_call Summon Spirit
+SPIKE spirit_combat Spirit Combat Mode
+SPIKE spirit_ability_1 Spirit Ability 1
+SPIKE spirit_ability_2 Spirit Ability 2
+SPIKE spirit_ability_3 Spirit Ability 3
+SPIKE spirit_ability_4 Spirit Ability 4
+SPIKE mana_method_fire Flame Rune
+SPIKE mana_method_water Water Rune
+SPIKE mana_method_wind Wind Rune
+SPIKE mana_method_earth Earth Rune
+SPIKE mana_method_true True Magic Rune
+SPIKE mana_method_air_step Air Step Rune
+SPIKE mana_method_dash Dash Rune
+SPIKE mana_method_body Body Rune
+SPIKE mana_method_brush Brush Rune
+SPIKE mana_method_state Rune State
+STAR star_shot Star Shot
+STAR starfall Starfall
+STAR constellation Constellation
+STAR comet Comet
+STAR star_shield Star Shield
+STAR supernova Supernova
+STAR quartile_flagellum Quartile Flagellum
+STAR twinkle_dart Twinkle Dart
+STAR star_conjunction Conjunction
+STAR never_never_land Never Never Land
+STAR star_beam Star Beam
+STAR star_chain Star Chain
+STAR orbit_barrage Orbit Barrage
+STAR stardust_field Stardust Field
+STAR meteor_swarm Meteor Swarm
+STAR star_seed Star Seed
+STAR quartile_scutum Quartile Scutum
+STAR quartile_hasta Quartile Hasta
+STAR black_neverland Black Neverland
+STAR quintile_atrum_scutum Quintile: Atrum Scutum
+STAR quintile_atrum_hasta Quintile: Atrum Hasta
+STAR quintile_atrum_flagellum Quintile: Atrum Flagellum
+STAR ultimate_star Ultimate Star Magic: Stellar Rain of Ruin
+STAR devil_union Devil Union
+STAR summon_grimoire Summon Grimoire
+STAR store_weapon Store Weapon
+STAR draw_weapon Draw Weapon
+STAR mana_strike Mana Strike
+STAR mana_zone Mana Zone
+STAR signature_spell Signature Spell
+STAR born_spell_2 Fusion Spell
+STAR born_spell_3 Born Spell
+STAR zone_omni_volley Omni Volley
+STAR zone_pressure_space Pressure Space
+STAR true_magic_rune_array True Magic
+STAR spirit_call Summon Spirit
+STAR spirit_combat Spirit Combat Mode
+STAR spirit_ability_1 Spirit Ability 1
+STAR spirit_ability_2 Spirit Ability 2
+STAR spirit_ability_3 Spirit Ability 3
+STAR spirit_ability_4 Spirit Ability 4
+STAR mana_method_fire Flame Rune
+STAR mana_method_water Water Rune
+STAR mana_method_wind Wind Rune
+STAR mana_method_earth Earth Rune
+STAR mana_method_true True Magic Rune
+STAR mana_method_air_step Air Step Rune
+STAR mana_method_dash Dash Rune
+STAR mana_method_body Body Rune
+STAR mana_method_brush Brush Rune
+STAR mana_method_state Rune State
+STEEL steel_shot Blazing Steel Shot
+STEEL returning_lance Returning Lance
+STEEL obsidian_shot Steel Cannon
+STEEL steel_spikes Steel Spikes
+STEEL iron_maiden Iron Maiden
+STEEL klaus_piercing_lance Blazing Piercing Lance
+STEEL klaus_castle_wall Steel Castle's Armored Wall
+STEEL klaus_spiral_lance Violent Spiral Lance
+STEEL klaus_thunder_arrow Thunder Arrow
+STEEL steel_needle Steel Needle
+STEEL steel_strike Steel Strike
+STEEL lance_vault Lance Vault
+STEEL steel_chariot Steel Chariot
+STEEL steel_coffin Steel Coffin
+STEEL restraining_steel Restraining Steel
+STEEL steel_plating Steel Plating
+STEEL lance_downpour Lance Downpour
+STEEL steel_blade_storm Steel Blade Storm
+STEEL thousand_lances Thousand Lances
+STEEL ultimate_steel Ultimate Steel Magic: Iron Fortress Fall
+STEEL devil_union Devil Union
+STEEL summon_grimoire Summon Grimoire
+STEEL store_weapon Store Weapon
+STEEL draw_weapon Draw Weapon
+STEEL mana_strike Mana Strike
+STEEL mana_zone Mana Zone
+STEEL signature_spell Signature Spell
+STEEL born_spell_2 Fusion Spell
+STEEL born_spell_3 Born Spell
+STEEL zone_omni_volley Omni Volley
+STEEL zone_pressure_space Pressure Space
+STEEL true_magic_rune_array True Magic
+STEEL spirit_call Summon Spirit
+STEEL spirit_combat Spirit Combat Mode
+STEEL spirit_ability_1 Spirit Ability 1
+STEEL spirit_ability_2 Spirit Ability 2
+STEEL spirit_ability_3 Spirit Ability 3
+STEEL spirit_ability_4 Spirit Ability 4
+STEEL mana_method_fire Flame Rune
+STEEL mana_method_water Water Rune
+STEEL mana_method_wind Wind Rune
+STEEL mana_method_earth Earth Rune
+STEEL mana_method_true True Magic Rune
+STEEL mana_method_air_step Air Step Rune
+STEEL mana_method_dash Dash Rune
+STEEL mana_method_body Body Rune
+STEEL mana_method_brush Brush Rune
+STEEL mana_method_state Rune State
+STONE attribute_bolt Stone Bolt
+STONE attribute_cut Stone Manifestation
+STONE attribute_field Stone Field
+STONE attribute_domain Stone Domain
+STONE attribute_guard Stone Guard
+STONE stone_sentinel Stone Sentinel
+STONE stone_wall Stone Wall
+STONE pebble_shot Pebble Shot
+STONE stone_fist Stone Fist
+STONE stone_skin Stone Skin
+STONE granite_lance Granite Lance
+STONE pillar_burst Pillar Burst
+STONE boulder_drop Boulder Drop
+STONE quarry_collapse Quarry Collapse
+STONE colossus_stampede Colossus Stampede
+STONE ultimate_stone Ultimate Stone Magic: Monolith Rain
+STONE devil_union Devil Union
+STONE summon_grimoire Summon Grimoire
+STONE store_weapon Store Weapon
+STONE draw_weapon Draw Weapon
+STONE mana_strike Mana Strike
+STONE mana_zone Mana Zone
+STONE signature_spell Signature Spell
+STONE born_spell_2 Fusion Spell
+STONE born_spell_3 Born Spell
+STONE zone_omni_volley Omni Volley
+STONE zone_pressure_space Pressure Space
+STONE true_magic_rune_array True Magic
+STONE spirit_call Summon Spirit
+STONE spirit_combat Spirit Combat Mode
+STONE spirit_ability_1 Spirit Ability 1
+STONE spirit_ability_2 Spirit Ability 2
+STONE spirit_ability_3 Spirit Ability 3
+STONE spirit_ability_4 Spirit Ability 4
+STONE mana_method_fire Flame Rune
+STONE mana_method_water Water Rune
+STONE mana_method_wind Wind Rune
+STONE mana_method_earth Earth Rune
+STONE mana_method_true True Magic Rune
+STONE mana_method_air_step Air Step Rune
+STONE mana_method_dash Dash Rune
+STONE mana_method_body Body Rune
+STONE mana_method_brush Brush Rune
+STONE mana_method_state Rune State
+STORM storm_lance Storm Lance
+STORM tempest_ring Tempest Ring
+STORM eye_of_the_storm Eye of the Storm
+STORM thunder_sphere Thunder Sphere
+STORM vortex_shield Vortex Magic: Vortex Shield
+STORM kaiser_area_helix Vortex Magic: Area Helix
+STORM gust_jab Gust Jab
+STORM static_snap Static Snap
+STORM squall_step Squall Step
+STORM rain_curtain Rain Curtain
+STORM thunderhead_strike Thunderhead Strike
+STORM hailstone_volley Hailstone Volley
+STORM squall_front Squall Front
+STORM downburst Downburst
+STORM thundercloud Thundercloud
+STORM tempest_barrage Tempest Barrage
+STORM storm_maelstrom Storm Maelstrom
+STORM ultimate_storm Ultimate Storm Magic: Heaven's Wrath Typhoon
+STORM devil_union Devil Union
+STORM summon_grimoire Summon Grimoire
+STORM store_weapon Store Weapon
+STORM draw_weapon Draw Weapon
+STORM mana_strike Mana Strike
+STORM mana_zone Mana Zone
+STORM signature_spell Signature Spell
+STORM born_spell_2 Fusion Spell
+STORM born_spell_3 Born Spell
+STORM zone_omni_volley Omni Volley
+STORM zone_pressure_space Pressure Space
+STORM true_magic_rune_array True Magic
+STORM spirit_call Summon Spirit
+STORM spirit_combat Spirit Combat Mode
+STORM spirit_ability_1 Spirit Ability 1
+STORM spirit_ability_2 Spirit Ability 2
+STORM spirit_ability_3 Spirit Ability 3
+STORM spirit_ability_4 Spirit Ability 4
+STORM mana_method_fire Flame Rune
+STORM mana_method_water Water Rune
+STORM mana_method_wind Wind Rune
+STORM mana_method_earth Earth Rune
+STORM mana_method_true True Magic Rune
+STORM mana_method_air_step Air Step Rune
+STORM mana_method_dash Dash Rune
+STORM mana_method_body Body Rune
+STORM mana_method_brush Brush Rune
+STORM mana_method_state Rune State
+SWITCHING attribute_bolt Switching Bolt
+SWITCHING attribute_cut Switching Manifestation
+SWITCHING attribute_field Switching Field
+SWITCHING attribute_domain Switching Domain
+SWITCHING attribute_guard Switching Guard
+SWITCHING switching_place_swap Switching Magic: Place Swap
+SWITCHING blink_switch Switching Magic: Blink Switch
+SWITCHING switching_inversion_pulse Switching Magic: Inversion Pulse
+SWITCHING ailment_swap Switching Magic: Ailment Swap
+SWITCHING aggro_switch Switching Magic: Aggro Switch
+SWITCHING foe_swap Switching Magic: Foe Swap
+SWITCHING up_down_switch Switching Magic: Up-Down Switch
+SWITCHING switching_tangle_field Switching Magic: Tangle Field
+SWITCHING shuffling_barrage Switching Magic: Shuffling Barrage
+SWITCHING grand_reversal Switching Magic: Grand Reversal
+SWITCHING ultimate_switching Ultimate Switching Magic: Total Swap
+SWITCHING devil_union Devil Union
+SWITCHING summon_grimoire Summon Grimoire
+SWITCHING store_weapon Store Weapon
+SWITCHING draw_weapon Draw Weapon
+SWITCHING mana_strike Mana Strike
+SWITCHING mana_zone Mana Zone
+SWITCHING signature_spell Signature Spell
+SWITCHING born_spell_2 Fusion Spell
+SWITCHING born_spell_3 Born Spell
+SWITCHING zone_omni_volley Omni Volley
+SWITCHING zone_pressure_space Pressure Space
+SWITCHING true_magic_rune_array True Magic
+SWITCHING spirit_call Summon Spirit
+SWITCHING spirit_combat Spirit Combat Mode
+SWITCHING spirit_ability_1 Spirit Ability 1
+SWITCHING spirit_ability_2 Spirit Ability 2
+SWITCHING spirit_ability_3 Spirit Ability 3
+SWITCHING spirit_ability_4 Spirit Ability 4
+SWITCHING mana_method_fire Flame Rune
+SWITCHING mana_method_water Water Rune
+SWITCHING mana_method_wind Wind Rune
+SWITCHING mana_method_earth Earth Rune
+SWITCHING mana_method_true True Magic Rune
+SWITCHING mana_method_air_step Air Step Rune
+SWITCHING mana_method_dash Dash Rune
+SWITCHING mana_method_body Body Rune
+SWITCHING mana_method_brush Brush Rune
+SWITCHING mana_method_state Rune State
+SWORD flying_blade Origin Flash
+SWORD thousand_swords Origin Flash Barrage
+SWORD blade_domain Demon-Dweller Sword: Conquering Eon
+SWORD summon_demon_dweller Sword Magic: Demon-Dweller Sword
+SWORD summon_demon_destroyer Sword Magic: Demon-Destroyer Sword
+SWORD ripper_cut Slash Magic: Ripper Cut
+SWORD blade_flurry Blade Flurry
+SWORD sword_step Sword Step
+SWORD light_edge Light Edge
+SWORD crescent_wave Crescent Wave
+SWORD light_thrust Light Thrust
+SWORD blade_ward Blade Ward
+SWORD rising_cleave Rising Cleave
+SWORD sword_storm Sword Storm
+SWORD skyfall_blades Skyfall Blades
+SWORD sovereign_blade Sovereign Blade
+SWORD ultimate_sword Ultimate Sword Magic: Thousand Blades Heaven
+SWORD devil_union Devil Union
+SWORD summon_grimoire Summon Grimoire
+SWORD store_weapon Store Weapon
+SWORD draw_weapon Draw Weapon
+SWORD mana_strike Mana Strike
+SWORD mana_zone Mana Zone
+SWORD signature_spell Signature Spell
+SWORD born_spell_2 Fusion Spell
+SWORD born_spell_3 Born Spell
+SWORD zone_omni_volley Omni Volley
+SWORD zone_pressure_space Pressure Space
+SWORD true_magic_rune_array True Magic
+SWORD spirit_call Summon Spirit
+SWORD spirit_combat Spirit Combat Mode
+SWORD spirit_ability_1 Spirit Ability 1
+SWORD spirit_ability_2 Spirit Ability 2
+SWORD spirit_ability_3 Spirit Ability 3
+SWORD spirit_ability_4 Spirit Ability 4
+SWORD mana_method_fire Flame Rune
+SWORD mana_method_water Water Rune
+SWORD mana_method_wind Wind Rune
+SWORD mana_method_earth Earth Rune
+SWORD mana_method_true True Magic Rune
+SWORD mana_method_air_step Air Step Rune
+SWORD mana_method_dash Dash Rune
+SWORD mana_method_body Body Rune
+SWORD mana_method_brush Brush Rune
+SWORD mana_method_state Rune State
+THREAD red_thread Red Thread
+THREAD rouge Red Thread of Fate: Rouge
+THREAD arachnes_web Arachne's Web
+THREAD dancing_doll Dancing Doll
+THREAD thread_mending Thread Magic: Mending
+THREAD arresting_dark_weave Arresting Dark Weave
+THREAD dancing_doll_recall Dancing Doll: Recall
+THREAD thread_trap Thread Trap Generation
+THREAD reinforcement Reinforcement Magic and Mana Skin
+THREAD thread_whip Thread Whip
+THREAD tripwire_snare Tripwire Snare
+THREAD thread_needle Thread Needle
+THREAD thread_cocoon Thread Cocoon
+THREAD puppet_strings Puppet Strings
+THREAD silk_swing Silk Swing
+THREAD razor_weave Razor Weave
+THREAD stitching_threads Stitching Threads
+THREAD thousand_threads Thousand Threads
+THREAD thread_cage Thread Cage
+THREAD crimson_loom Crimson Loom
+THREAD ultimate_thread Ultimate Thread Magic: Crimson Loom of Fate
+THREAD devil_union Devil Union
+THREAD summon_grimoire Summon Grimoire
+THREAD store_weapon Store Weapon
+THREAD draw_weapon Draw Weapon
+THREAD mana_strike Mana Strike
+THREAD mana_zone Mana Zone
+THREAD signature_spell Signature Spell
+THREAD born_spell_2 Fusion Spell
+THREAD born_spell_3 Born Spell
+THREAD zone_omni_volley Omni Volley
+THREAD zone_pressure_space Pressure Space
+THREAD true_magic_rune_array True Magic
+THREAD spirit_call Summon Spirit
+THREAD spirit_combat Spirit Combat Mode
+THREAD spirit_ability_1 Spirit Ability 1
+THREAD spirit_ability_2 Spirit Ability 2
+THREAD spirit_ability_3 Spirit Ability 3
+THREAD spirit_ability_4 Spirit Ability 4
+THREAD mana_method_fire Flame Rune
+THREAD mana_method_water Water Rune
+THREAD mana_method_wind Wind Rune
+THREAD mana_method_earth Earth Rune
+THREAD mana_method_true True Magic Rune
+THREAD mana_method_air_step Air Step Rune
+THREAD mana_method_dash Dash Rune
+THREAD mana_method_body Body Rune
+THREAD mana_method_brush Brush Rune
+THREAD mana_method_state Rune State
+TIME chrono_stasis Chrono Stasis
+TIME grigora Chrono Stasis Grigora
+TIME acceleration Time Acceleration
+TIME reversal Time Reversal
+TIME stolen_time Stolen Time
+TIME chrono_anastasis Chrono Anastasis
+TIME hourglass_step Hourglass Step
+TIME future_sight Borrowed Future
+TIME pendulum_ward Pendulum Ward
+TIME age_breaker Age Breaker
+TIME moment_reprise Moment Reprise
+TIME hourglass_storm Hourglass Storm
+TIME stopwatch_strike Stopwatch Strike
+TIME borrowed_second Borrowed Second
+TIME frozen_instant Frozen Instant
+TIME dial_back Dial Back
+TIME slow_hour Slow Hour
+TIME devil_union Devil Union
+TIME summon_grimoire Summon Grimoire
+TIME store_weapon Store Weapon
+TIME draw_weapon Draw Weapon
+TIME mana_strike Mana Strike
+TIME mana_zone Mana Zone
+TIME signature_spell Signature Spell
+TIME born_spell_2 Fusion Spell
+TIME born_spell_3 Born Spell
+TIME zone_omni_volley Omni Volley
+TIME zone_pressure_space Pressure Space
+TIME true_magic_rune_array True Magic
+TIME spirit_call Summon Spirit
+TIME spirit_combat Spirit Combat Mode
+TIME spirit_ability_1 Spirit Ability 1
+TIME spirit_ability_2 Spirit Ability 2
+TIME spirit_ability_3 Spirit Ability 3
+TIME spirit_ability_4 Spirit Ability 4
+TIME mana_method_fire Flame Rune
+TIME mana_method_water Water Rune
+TIME mana_method_wind Wind Rune
+TIME mana_method_earth Earth Rune
+TIME mana_method_true True Magic Rune
+TIME mana_method_air_step Air Step Rune
+TIME mana_method_dash Dash Rune
+TIME mana_method_body Body Rune
+TIME mana_method_brush Brush Rune
+TIME mana_method_state Rune State
+TONGUE attribute_bolt Tongue Bolt
+TONGUE attribute_cut Tongue Manifestation
+TONGUE attribute_field Tongue Field
+TONGUE attribute_domain Tongue Domain
+TONGUE attribute_guard Tongue Guard
+TONGUE tongue_lash Tongue Magic: Tongue Lash
+TONGUE tongue_snatch Tongue Magic: Tongue Snatch
+TONGUE tongue_acid_spit Tongue Magic: Acid Spit
+TONGUE tongue_whip_crack Tongue Magic: Whip Crack
+TONGUE tongue_swing Tongue Magic: Tongue Swing
+TONGUE tongue_savouring_lick Tongue Magic: Savouring Lick
+TONGUE tongue_numbing_saliva Tongue Magic: Numbing Saliva
+TONGUE wrapping_tongue Tongue Magic: Wrapping Tongue
+TONGUE tongue_lashing_barrage Tongue Magic: Lashing Barrage
+TONGUE tongue_great_swallow Tongue Magic: Great Swallow
+TONGUE ultimate_tongue Ultimate Tongue Magic: Great Toad Lash
+TONGUE devil_union Devil Union
+TONGUE summon_grimoire Summon Grimoire
+TONGUE store_weapon Store Weapon
+TONGUE draw_weapon Draw Weapon
+TONGUE mana_strike Mana Strike
+TONGUE mana_zone Mana Zone
+TONGUE signature_spell Signature Spell
+TONGUE born_spell_2 Fusion Spell
+TONGUE born_spell_3 Born Spell
+TONGUE zone_omni_volley Omni Volley
+TONGUE zone_pressure_space Pressure Space
+TONGUE true_magic_rune_array True Magic
+TONGUE spirit_call Summon Spirit
+TONGUE spirit_combat Spirit Combat Mode
+TONGUE spirit_ability_1 Spirit Ability 1
+TONGUE spirit_ability_2 Spirit Ability 2
+TONGUE spirit_ability_3 Spirit Ability 3
+TONGUE spirit_ability_4 Spirit Ability 4
+TONGUE mana_method_fire Flame Rune
+TONGUE mana_method_water Water Rune
+TONGUE mana_method_wind Wind Rune
+TONGUE mana_method_earth Earth Rune
+TONGUE mana_method_true True Magic Rune
+TONGUE mana_method_air_step Air Step Rune
+TONGUE mana_method_dash Dash Rune
+TONGUE mana_method_body Body Rune
+TONGUE mana_method_brush Brush Rune
+TONGUE mana_method_state Rune State
+TRANSMUTATION iron_spikes Transmutation: Iron Spikes
+TRANSMUTATION magic_convert Magic Convert
+TRANSMUTATION quagmire Transmutation: Quagmire
+TRANSMUTATION grand_transmutation Grand Transmutation
+TRANSMUTATION alchemic_blades Transmutation: Alchemic Blades
+TRANSMUTATION flowering Transmutation: Flowering
+TRANSMUTATION transmuted_sentinel Transmutation: Transmuted Sentinel
+TRANSMUTATION alchemist_armour Alchemist's Armour
+TRANSMUTATION transformation_guise Transformation: Borrowed Form
+TRANSMUTATION alchemic_copper_bolts Transmutation: Copper Bolts
+TRANSMUTATION alchemic_sand_shower Transmutation: Sand Shower
+TRANSMUTATION alchemic_rubber_spring Transmutation: Rubber Spring
+TRANSMUTATION alchemic_lead_weights Transmutation: Lead Weights
+TRANSMUTATION alchemic_brass_whips Transmutation: Brass Whips
+TRANSMUTATION alchemic_salt_flats Transmutation: Salt Flats
+TRANSMUTATION alchemic_iron_rain Transmutation: Iron Rain
+TRANSMUTATION living_statue Transformation: Living Statue
+TRANSMUTATION ultimate_transmutation Ultimate Transmutation Magic: Alchemical Reversal
+TRANSMUTATION devil_union Devil Union
+TRANSMUTATION summon_grimoire Summon Grimoire
+TRANSMUTATION store_weapon Store Weapon
+TRANSMUTATION draw_weapon Draw Weapon
+TRANSMUTATION mana_strike Mana Strike
+TRANSMUTATION mana_zone Mana Zone
+TRANSMUTATION signature_spell Signature Spell
+TRANSMUTATION born_spell_2 Fusion Spell
+TRANSMUTATION born_spell_3 Born Spell
+TRANSMUTATION zone_omni_volley Omni Volley
+TRANSMUTATION zone_pressure_space Pressure Space
+TRANSMUTATION true_magic_rune_array True Magic
+TRANSMUTATION spirit_call Summon Spirit
+TRANSMUTATION spirit_combat Spirit Combat Mode
+TRANSMUTATION spirit_ability_1 Spirit Ability 1
+TRANSMUTATION spirit_ability_2 Spirit Ability 2
+TRANSMUTATION spirit_ability_3 Spirit Ability 3
+TRANSMUTATION spirit_ability_4 Spirit Ability 4
+TRANSMUTATION mana_method_fire Flame Rune
+TRANSMUTATION mana_method_water Water Rune
+TRANSMUTATION mana_method_wind Wind Rune
+TRANSMUTATION mana_method_earth Earth Rune
+TRANSMUTATION mana_method_true True Magic Rune
+TRANSMUTATION mana_method_air_step Air Step Rune
+TRANSMUTATION mana_method_dash Dash Rune
+TRANSMUTATION mana_method_body Body Rune
+TRANSMUTATION mana_method_brush Brush Rune
+TRANSMUTATION mana_method_state Rune State
+TREE attribute_bolt Tree Magic: Splinter Shot
+TREE attribute_cut Tree Magic: Root Lance
+TREE attribute_field Tree Magic: Grove
+TREE attribute_domain Tree Magic: Great Tree Rising
+TREE attribute_guard Tree Magic: Bark Armor
+TREE heartwood_guardian Tree Magic: Heartwood Guardian
+TREE seedling_volley Tree Magic: Seedling Volley
+TREE timber_wall Tree Magic: Timber Wall
+TREE verdant_canopy Tree Magic: Verdant Canopy
+TREE heartwood_fist Tree Magic: Heartwood Charge
+TREE acorn_barrage Acorn Barrage
+TREE branch_snap Branch Snap
+TREE sap_trap Sap Trap
+TREE rooted_stance Rooted Stance
+TREE whirling_leaf_storm Whirling Leaf Storm
+TREE ultimate_tree Ultimate Tree Magic: Ancient Grove Wrath
+TREE devil_union Devil Union
+TREE summon_grimoire Summon Grimoire
+TREE store_weapon Store Weapon
+TREE draw_weapon Draw Weapon
+TREE mana_strike Mana Strike
+TREE mana_zone Mana Zone
+TREE signature_spell Signature Spell
+TREE born_spell_2 Fusion Spell
+TREE born_spell_3 Born Spell
+TREE zone_omni_volley Omni Volley
+TREE zone_pressure_space Pressure Space
+TREE true_magic_rune_array True Magic
+TREE spirit_call Summon Spirit
+TREE spirit_combat Spirit Combat Mode
+TREE spirit_ability_1 Spirit Ability 1
+TREE spirit_ability_2 Spirit Ability 2
+TREE spirit_ability_3 Spirit Ability 3
+TREE spirit_ability_4 Spirit Ability 4
+TREE mana_method_fire Flame Rune
+TREE mana_method_water Water Rune
+TREE mana_method_wind Wind Rune
+TREE mana_method_earth Earth Rune
+TREE mana_method_true True Magic Rune
+TREE mana_method_air_step Air Step Rune
+TREE mana_method_dash Dash Rune
+TREE mana_method_body Body Rune
+TREE mana_method_brush Brush Rune
+TREE mana_method_state Rune State
+VINE attribute_bolt Vine Magic: Thorn Dart
+VINE attribute_cut Vine Magic: Vine Whip
+VINE attribute_field Vine Magic: Thicket
+VINE attribute_domain Vine Magic: Verdant Maelstrom
+VINE attribute_guard Vine Magic: Thorn Mantle
+VINE vine_serpent Vine Magic: Vine Serpent
+VINE vine_wall Vine Magic: Thicket Wall
+VINE vine_swing Vine Magic: Vine Swing
+VINE strangling_bloom Vine Magic: Strangling Bloom
+VINE lash_barrage Vine Magic: Lash Barrage
+VINE hooking_vine Hooking Vine
+VINE thrashing_vines Thrashing Vines
+VINE vine_whirl Vine Whirl
+VINE sapping_vine Sapping Vine
+VINE creeping_overgrowth Creeping Overgrowth
+VINE ultimate_vine Ultimate Vine Magic: Jungle Strangle
+VINE devil_union Devil Union
+VINE summon_grimoire Summon Grimoire
+VINE store_weapon Store Weapon
+VINE draw_weapon Draw Weapon
+VINE mana_strike Mana Strike
+VINE mana_zone Mana Zone
+VINE signature_spell Signature Spell
+VINE born_spell_2 Fusion Spell
+VINE born_spell_3 Born Spell
+VINE zone_omni_volley Omni Volley
+VINE zone_pressure_space Pressure Space
+VINE true_magic_rune_array True Magic
+VINE spirit_call Summon Spirit
+VINE spirit_combat Spirit Combat Mode
+VINE spirit_ability_1 Spirit Ability 1
+VINE spirit_ability_2 Spirit Ability 2
+VINE spirit_ability_3 Spirit Ability 3
+VINE spirit_ability_4 Spirit Ability 4
+VINE mana_method_fire Flame Rune
+VINE mana_method_water Water Rune
+VINE mana_method_wind Wind Rune
+VINE mana_method_earth Earth Rune
+VINE mana_method_true True Magic Rune
+VINE mana_method_air_step Air Step Rune
+VINE mana_method_dash Dash Rune
+VINE mana_method_body Body Rune
+VINE mana_method_brush Brush Rune
+VINE mana_method_state Rune State
+VORTEX attribute_bolt Vortex Shot
+VORTEX attribute_cut Spiral Lance
+VORTEX attribute_field Whirlpool
+VORTEX attribute_domain Great Vortex
+VORTEX attribute_guard Vortex Mantle
+VORTEX vortex_step Vortex Step
+VORTEX maelstrom_core Maelstrom Core
+VORTEX spiral_gale Spiral Gale
+VORTEX eddy_bolt Eddy Bolt
+VORTEX swirl_kick Swirl Kick
+VORTEX vortex_centrifuge Centrifuge
+VORTEX vortex_undertow Undertow
+VORTEX vortex_whirlpool_snare Whirlpool Snare
+VORTEX vortex_cyclone_lance Cyclone Lance
+VORTEX vortex_maelstrom_ring Maelstrom Ring
+VORTEX ultimate_vortex Ultimate Vortex Magic: Maelstrom Abyss
+VORTEX devil_union Devil Union
+VORTEX summon_grimoire Summon Grimoire
+VORTEX store_weapon Store Weapon
+VORTEX draw_weapon Draw Weapon
+VORTEX mana_strike Mana Strike
+VORTEX mana_zone Mana Zone
+VORTEX signature_spell Signature Spell
+VORTEX born_spell_2 Fusion Spell
+VORTEX born_spell_3 Born Spell
+VORTEX zone_omni_volley Omni Volley
+VORTEX zone_pressure_space Pressure Space
+VORTEX true_magic_rune_array True Magic
+VORTEX spirit_call Summon Spirit
+VORTEX spirit_combat Spirit Combat Mode
+VORTEX spirit_ability_1 Spirit Ability 1
+VORTEX spirit_ability_2 Spirit Ability 2
+VORTEX spirit_ability_3 Spirit Ability 3
+VORTEX spirit_ability_4 Spirit Ability 4
+VORTEX mana_method_fire Flame Rune
+VORTEX mana_method_water Water Rune
+VORTEX mana_method_wind Wind Rune
+VORTEX mana_method_earth Earth Rune
+VORTEX mana_method_true True Magic Rune
+VORTEX mana_method_air_step Air Step Rune
+VORTEX mana_method_dash Dash Rune
+VORTEX mana_method_body Body Rune
+VORTEX mana_method_brush Brush Rune
+VORTEX mana_method_state Rune State
+WATER sea_dragon_god_vortex Sea Dragon God's Vortex
+WATER sea_dragon_god_tail Sea Dragon God's Tail
+WATER riptide_undertow Riptide Undertow
+WATER riptide_dash Riptide Dash
+WATER tidal_geyser Tidal Geyser
+WATER ultimate_water Ultimate Water Magic: Sea God's Deluge
+WATER spirit_dive Spirit Dive
+WATER spirit_channeling Spirit Burst
+WATER devil_union Devil Union
+WATER summon_grimoire Summon Grimoire
+WATER store_weapon Store Weapon
+WATER draw_weapon Draw Weapon
+WATER mana_strike Mana Strike
+WATER mana_zone Mana Zone
+WATER signature_spell Signature Spell
+WATER born_spell_2 Fusion Spell
+WATER born_spell_3 Born Spell
+WATER zone_omni_volley Omni Volley
+WATER zone_pressure_space Pressure Space
+WATER true_magic_rune_array True Magic
+WATER spirit_call Summon Spirit
+WATER spirit_combat Spirit Combat Mode
+WATER spirit_ability_1 Spirit Ability 1
+WATER spirit_ability_2 Spirit Ability 2
+WATER spirit_ability_3 Spirit Ability 3
+WATER spirit_ability_4 Spirit Ability 4
+WATER mana_method_fire Flame Rune
+WATER mana_method_water Water Rune
+WATER mana_method_wind Wind Rune
+WATER mana_method_earth Earth Rune
+WATER mana_method_true True Magic Rune
+WATER mana_method_air_step Air Step Rune
+WATER mana_method_dash Dash Rune
+WATER mana_method_body Body Rune
+WATER mana_method_brush Brush Rune
+WATER mana_method_state Rune State
+WIND cutting_breeze Cutting Breeze
+WIND thiefs_wind_cloud Thief's Wind Cloud
+WIND wind_veil Wind Veil
+WIND spirit_of_euros Spirit of Euros
+WIND spirit_of_notos Spirit of Notos
+WIND saint_spirit_of_zephyr Saint Spirit of Zephyr
+WIND ultimate_wind Ultimate Wind Magic: Heavenfall Tempest
+WIND spirit_dive Spirit Dive
+WIND spirit_channeling Spirit Burst
+WIND devil_union Devil Union
+WIND summon_grimoire Summon Grimoire
+WIND store_weapon Store Weapon
+WIND draw_weapon Draw Weapon
+WIND mana_strike Mana Strike
+WIND mana_zone Mana Zone
+WIND signature_spell Signature Spell
+WIND born_spell_2 Fusion Spell
+WIND born_spell_3 Born Spell
+WIND zone_omni_volley Omni Volley
+WIND zone_pressure_space Pressure Space
+WIND true_magic_rune_array True Magic
+WIND spirit_call Summon Spirit
+WIND spirit_combat Spirit Combat Mode
+WIND spirit_ability_1 Spirit Ability 1
+WIND spirit_ability_2 Spirit Ability 2
+WIND spirit_ability_3 Spirit Ability 3
+WIND spirit_ability_4 Spirit Ability 4
+WIND mana_method_fire Flame Rune
+WIND mana_method_water Water Rune
+WIND mana_method_wind Wind Rune
+WIND mana_method_earth Earth Rune
+WIND mana_method_true True Magic Rune
+WIND mana_method_air_step Air Step Rune
+WIND mana_method_dash Dash Rune
+WIND mana_method_body Body Rune
+WIND mana_method_brush Brush Rune
+WIND mana_method_state Rune State
+WING attribute_bolt Feather Shot
+WING attribute_cut Wing Slash
+WING attribute_field Updraft
+WING attribute_domain Skyward
+WING attribute_guard Wing Armour
+WING wing_dash Wing Dash
+WING feather_storm Feather Storm
+WING hawk_strike Hawk Strike
+WING feather_flick Feather Flick
+WING wing_downbeat Downbeat
+WING glide_grace Glide Grace
+WING wing_soaring_leap Soaring Leap
+WING wing_talon_rake Talon Rake
+WING feather_mantle Feather Mantle
+WING skyward_gale Skyward Gale
+WING ultimate_wing Ultimate Wing Magic: Skyfall Feathers
+WING devil_union Devil Union
+WING summon_grimoire Summon Grimoire
+WING store_weapon Store Weapon
+WING draw_weapon Draw Weapon
+WING mana_strike Mana Strike
+WING mana_zone Mana Zone
+WING signature_spell Signature Spell
+WING born_spell_2 Fusion Spell
+WING born_spell_3 Born Spell
+WING zone_omni_volley Omni Volley
+WING zone_pressure_space Pressure Space
+WING true_magic_rune_array True Magic
+WING spirit_call Summon Spirit
+WING spirit_combat Spirit Combat Mode
+WING spirit_ability_1 Spirit Ability 1
+WING spirit_ability_2 Spirit Ability 2
+WING spirit_ability_3 Spirit Ability 3
+WING spirit_ability_4 Spirit Ability 4
+WING mana_method_fire Flame Rune
+WING mana_method_water Water Rune
+WING mana_method_wind Wind Rune
+WING mana_method_earth Earth Rune
+WING mana_method_true True Magic Rune
+WING mana_method_air_step Air Step Rune
+WING mana_method_dash Dash Rune
+WING mana_method_body Body Rune
+WING mana_method_brush Brush Rune
+WING mana_method_state Rune State
+WORLD_TREE mistilteinn_seed Mistilteinn Seed
+WORLD_TREE root_bind Root Bind
+WORLD_TREE magic_tree_descent Magic Tree Descent
+WORLD_TREE budding_of_yggdrasil Budding of Yggdrasil
+WORLD_TREE william_magic_warding_ash Magic Warding Ash
+WORLD_TREE william_great_tree_mistilteinn Great Tree Mistilteinn
+WORLD_TREE william_mistilteinn_blade Mistilteinn Blade
+WORLD_TREE dracaena_formation Dracaena Formation
+WORLD_TREE sapling_lance Sapling Lance
+WORLD_TREE mana_root_sip Mana Root Sip
+WORLD_TREE mistilteinn_thorn_barrage Mistilteinn Thorn Barrage
+WORLD_TREE branch_sweep Branch Sweep
+WORLD_TREE root_spring Root Spring
+WORLD_TREE canopy_shelter Canopy Shelter
+WORLD_TREE heartroot_mending Heartroot Mending
+WORLD_TREE warding_root_net Warding Root Net
+WORLD_TREE living_root_wall Living Root Wall
+WORLD_TREE spirit_light_tree Spirit Light Tree
+WORLD_TREE root_eruption Great Root Eruption
+WORLD_TREE mana_drinking_field Mana-Drinking Field
+WORLD_TREE world_tree_awakening World Tree Awakening
+WORLD_TREE ultimate_worldtree Ultimate World Tree Magic: Yggdrasil Awakening
+WORLD_TREE devil_union Devil Union
+WORLD_TREE summon_grimoire Summon Grimoire
+WORLD_TREE store_weapon Store Weapon
+WORLD_TREE draw_weapon Draw Weapon
+WORLD_TREE mana_strike Mana Strike
+WORLD_TREE mana_zone Mana Zone
+WORLD_TREE signature_spell Signature Spell
+WORLD_TREE born_spell_2 Fusion Spell
+WORLD_TREE born_spell_3 Born Spell
+WORLD_TREE zone_omni_volley Omni Volley
+WORLD_TREE zone_pressure_space Pressure Space
+WORLD_TREE true_magic_rune_array True Magic
+WORLD_TREE spirit_call Summon Spirit
+WORLD_TREE spirit_combat Spirit Combat Mode
+WORLD_TREE spirit_ability_1 Spirit Ability 1
+WORLD_TREE spirit_ability_2 Spirit Ability 2
+WORLD_TREE spirit_ability_3 Spirit Ability 3
+WORLD_TREE spirit_ability_4 Spirit Ability 4
+WORLD_TREE mana_method_fire Flame Rune
+WORLD_TREE mana_method_water Water Rune
+WORLD_TREE mana_method_wind Wind Rune
+WORLD_TREE mana_method_earth Earth Rune
+WORLD_TREE mana_method_true True Magic Rune
+WORLD_TREE mana_method_air_step Air Step Rune
+WORLD_TREE mana_method_dash Dash Rune
+WORLD_TREE mana_method_body Body Rune
+WORLD_TREE mana_method_brush Brush Rune
+WORLD_TREE mana_method_state Rune State

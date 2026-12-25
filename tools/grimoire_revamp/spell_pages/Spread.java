@@ -11,7 +11,8 @@ public class Spread {
     static SpellPage.Letters letters() throws Exception { return new SpellPage.Letters(grey("letters.png", false), 1024, Files.readAllLines(Path.of(DIR + "letters.txt"))); }
     public static int[] paint(BookLook look, CloverDesign d, BookMake make, String page, String name) throws Exception {
         String m = look.magic().toLowerCase(Locale.ROOT);
-        return CloverPainter.pages(SpellPage.compose(grey("blank/" + m + ".png", true), grey(m + "/" + page + ".png", true), letters(), name, CloverPainter.devil(look)), look, d, make);
+        SpellSign.Plan plan = SpellSign.plan(new SpellSign.Index(Files.readAllLines(Path.of(DIR + "pages.txt"))), look, page, f -> new File(DIR + f + ".png").exists());
+        return CloverPainter.pages(SpellPage.compose(grey("blank/" + m + ".png", true), SpellSign.picture(plan, grey(plan.file() + ".png", true), page), letters(), name, CloverPainter.devil(look)), look, d, make);
     }
     public static void main(String[] a) throws Exception {
         for (int i = 2; i < a.length; i += 3) {

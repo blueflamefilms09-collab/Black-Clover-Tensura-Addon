@@ -156,3 +156,16 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
   Video memory: at most 16 spell pages at once, 2 MB each = 34 MB; further open books show the common pages. Painting a page takes 35 to 80 ms on a background thread, one at a time; until then the common page is there. Quads: the same as before (each page is drawn with its own picture, one more draw call per picture on the book, mostly one).
 - **Not checked:** shader packs, a real graphics card, several players at once. The mod's client and the network code compile only in CI.
 - **Next:** the other magics.
+
+## Slice 10: a page for every spell of all 105 magics, and pages that mixed books make themselves (2026-12-25)
+
+- **NEW:** every spell the mod had on 2026-12-25 (4,834) has a page in the style the owner approved. The 82 drawings of slice 9 stay; every other spell gets one from the page generator (`grimoire/SpellSign`): a shape chosen by what the spell is called
+  (about 170 things in 20 arrangements, 686 pictures), dressed in what its magic is made of: something grows from the outline (flames, thorns, drips, frost, bolts, ... 28 kinds) and a grain runs through the colour (waves, bricks, wood, cracks, ... 18 kinds).
+  No two spells of one book have the same picture. All 105 magics have empty pages of their own (frame, corner signs, circle, handwriting). Previews: `previews/slice10_other_magics.jpg`.
+- **NEW:** in a mixed book the other magic grows out of the spell, in its own colour: an ice lance with bolts, a smoke snake that drips blood, a wave on fire. The drawings of slice 9 do that too. Preview: `previews/slice10_mixed_books.jpg`.
+- **REPLACED:** the paper of a devil's book is a little lighter on spell pages and its stains keep off the writing, because the names could not be made out. Self-test `visual.spell_pages` now counts all magics (fails under 95 %) and logs the spells without a picture.
+- **KEPT:** the drawings of slice 9, the text page, the page turning, the common pages (a spell added later has them until it gets a line). No spell, damage or cost was touched, and no magic was reworked: this only changes what the pages show.
+- **Back to before:** `visual.spellPages = false` in `nusmp/nusmp-grimoire-client.toml`. Admin: `/anime_multiverse grimoire book <player> <magic> [second magic]`, then `/anime_multiverse grimoire turn <player> <page>`.
+- **For a new spell:** add `MAGIC page Name` to `tools/grimoire_revamp/spell_pages/spell_names.txt` (the self-test logs what is missing), run `assign.py`, then `export.py signs`; `by_hand.txt` overrules the words. `SpellSignTest` says what is wrong.
+- **Cost, worst case:** as slice 9: at most 16 spell pages in memory (34 MB), one painted at a time on a background thread, dressing adds a few milliseconds to it. The list (60 KB) is read once. No server work, packets, entities or quads more. Jar + 3.2 MB (packed with `pack.py` after `export.py`, not a dot changed). Jar of this branch about 493 MB, limit 500 MB.
+- **Not checked:** shader packs, a real graphics card, several players at once.
