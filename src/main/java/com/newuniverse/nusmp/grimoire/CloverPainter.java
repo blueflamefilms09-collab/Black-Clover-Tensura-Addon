@@ -47,6 +47,7 @@ public final class CloverPainter {
         int seed = design.name().hashCode() + Math.max(0, make.roll()) * 977;
         String[] parents = b == null ? null : FusionDesign.parents(look.fusion());
         int coverA = parents == null ? look.coverColor() : shift(BookPalette.bookCover(parents[0]), look, parents), coverB = parents == null ? coverA : shift(BookPalette.bookCover(parents[1]), look, parents);
+        if (parents != null && BookPalette.fitted) a = SymbolMaker.page(a, b, parents[0], parents[1]);                          // a mixed magic has a sign of its own
         boolean ruin = make.leather(design).equals("ruin"), devil = devil(look);
         BookMake.Harm harmA = BookMake.harm(design, devil), harmB = second == null || b == null ? harmA : BookMake.harm(second, devil);
         cover(out, s, a, b, FRONT, look, design, second, coverA, coverB, seed, make);
@@ -136,6 +137,7 @@ public final class CloverPainter {
 
     /** The metal, moved away from the leather when the two would read as one; a redrawn cover or a fitting colour gets a paler one, so its picture stands out on mid-tone leather too. */
     private static int metal(BookLook look, int cover, CloverDesign design) {
+        if (design.metal() >= 0 && BookPalette.fitted) return look.trimColor();                 // seen on the owner's own book
         float m = lum(look.trimColor()), c = lum(cover);
         if (Math.abs(m - c) >= .20f) return look.trimColor();
         if (c < .74f && (design.redrawn() || BookPalette.fits(design.name().toUpperCase(java.util.Locale.ROOT)))) return BookPalette.mix(look.trimColor(), 0xFFFBEE, Math.min(.85f, .45f + (c + .20f - m) * 1.2f));
@@ -189,14 +191,15 @@ public final class CloverPainter {
             if (ruin) {                                                                       // scratches show pale beside their cut; the leather is rubbed bare round the black clover
                 if (k == 3) c = mul(base, .30f);
                 else if (level(m, s, r, px - 1 * s, py - 1 * s) == 3) c = mul(base, 1.7f);
-                if (r == FRONT && rad < 2.6f + (noise(seed + 43, x / 9f, y / 9f) - .5f) * 1.1f) c = BookPalette.mix(c, 0xC4AE90, .80f);
+                if (r == FRONT && rad < 2.6f + (noise(seed + 43, x / 9f, y / 9f) - .5f) * 1.1f) c = da.cover() < 0 ? BookPalette.mix(c, 0xC4AE90, .80f) : BookPalette.mix(c, 0xA88860, .72f);
             } else if (k == 1) {
                 boolean lit = level(m, s, r, px - 1 * s, py - 1 * s) != 1, under = level(m, s, r, px + 1 * s, py + 1 * s) != 1;
                 c = mul(metal, .90f + .16f * noise(seed + 44, x / 6f, y / 6f) + (lit ? .16f : 0) - (under ? .20f : 0));
             } else {
-                if (!whole && k == 3) c = darkEmblem && r == FRONT ? BookPalette.mix(c, 0xB8A488, .55f) : mul(c, .56f);
+                if (k == 2) c = mul(da.second() >= 0 ? da.second() : base, g);                   // a named owner's cover has a second colour
+                if (!whole && k == 3) c = darkEmblem && r == FRONT && da.cover() < 0 ? BookPalette.mix(c, 0xB8A488, .55f) : mul(c, .56f);
                 else if (level(m, s, r, px + 2 * s, py) == 3 || level(m, s, r, px, py + 2 * s) == 3) c = mul(c, .8f);
-                if (k == 0 && darkEmblem && r == FRONT && rad < 1.8f) c = BookPalette.mix(c, 0xC4AE90, .75f);      // a black emblem needs pale ground
+                if (k == 0 && darkEmblem && r == FRONT && rad < 1.8f && da.cover() < 0) c = BookPalette.mix(c, 0xC4AE90, .75f);      // a black emblem needs pale ground
                 if (level(m, s, r, px - 1 * s, py - 1 * s) == 1) c = mul(c, .58f);                          // the stamp's own shadow
             }
             if (db != null && Math.abs(seam) < .016f) c = mul(ma, seam < 0 ? 1.12f : .80f);
@@ -211,6 +214,8 @@ public final class CloverPainter {
         int w = r[2], h = r[3], paper = make.wear() == 0 && !dark ? 0xF7EED6 : make.wear() >= 2 && !dark ? BookPalette.mix(paper(false), 0xC49A5C, .14f * make.wear()) : paper(dark), deep = mul(cover, .55f) & 0xFFFFFF;
         int ink = dark ? 0x1C0A0C : BookPalette.mix(0x2E1D14, deep, .35f), rule = dark ? BookPalette.mix(0x3A2422, look.glowColor(), .30f) : BookPalette.mix(0x8A6238, mul(cover, .8f) & 0xFFFFFF, .55f);
         boolean left = r == PAGE_L;
+        String[] parents = FusionDesign.parents(look.fusion());
+        int washA = parents == null ? look.glowColor() : BookPalette.bookGlow(parents[0]), washB = parents == null ? washA : BookPalette.bookGlow(parents[1]);
         for (int py = 0; py < h * s; py++) for (int px = 0; px < w * s; px++) {
             float x = px / (float) s, y = py / (float) s;
             float n = noise(seed, x / 17f, y / 17f) * .6f + noise(seed + 3, x / 5f, y / 5f) * .4f;
@@ -223,6 +228,7 @@ public final class CloverPainter {
             int k = level(m, s, r, px, py);
             if (k == 1) c = left && !dark ? BookPalette.mix(c, BookPalette.mix(ink, mul(look.glowColor(), .55f) & 0xFFFFFF, .45f), .90f) : BookPalette.mix(c, ink, .86f + .1f * (n - .5f));
             else if (k == 2) c = BookPalette.mix(c, rule, .85f);
+            else if (k >= 3) c = BookPalette.mix(c, k == 3 ? washA : washB, (dark ? .46f : .58f) + .34f * (noise(seed + 9, x / 9f, y / 7f) - .5f));      // watercolour, thicker in places
             float gone = gone(make, seed + 5, x, y, w, h) - (make.wear() == 1 ? .8f : .35f);      // the boards keep the worst from the pages
             if (gone > -1) c = harm(c, harm, gone, seed, x, y, look.glowColor(), true);
             put(out, s, r, px, py, c);
@@ -234,6 +240,8 @@ public final class CloverPainter {
         float x = u * W, y = v * H;
         return in(EMBLEM, x, y) || in(EDGE, x, y) || in(PAGE_L, x, y) || in(PAGE_R, x, y);
     }
+
+    public static boolean emblem(float u, float v) { return in(EMBLEM, u * W, v * H); }
 
     private static boolean in(int[] r, float x, float y) { return x >= r[0] && x < r[0] + r[2] && y >= r[1] && y < r[1] + r[3]; }
 

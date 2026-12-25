@@ -6,6 +6,7 @@ book's own leather, metal and glow, so one sheet serves every cover, every fusio
     python tools/blender/grimoire_designs.py --contact OUT.png
 """
 import math
+import multiprocessing
 import os
 import random
 import sys
@@ -44,8 +45,9 @@ def curl(x, y, r0, r1, a0, turns, n=34):
 class Sheet:
     """One region of a sheet, supersampled. Drawing units run from the middle, x right, y UP."""
 
-    def __init__(self, box, hw, hh):
-        self.w, self.h = box[2] * FINE, box[3] * FINE
+    def __init__(self, box, hw, hh, over=None):
+        SS = over or globals()["SS"]
+        self.w, self.h, self.ss = round(box[2] * FINE), round(box[3] * FINE), SS
         self.im = Image.new("L", (self.w * SS, self.h * SS), 0)
         self.d = ImageDraw.Draw(self.im)
         self.lo = Image.new("L", self.im.size, 0)          # the parts of a picture that lie deeper
@@ -54,7 +56,7 @@ class Sheet:
         self.k = (self.kx + self.ky) / 2
 
     def px(self, p):
-        return self.w * SS / 2 + p[0] * self.kx, self.h * SS / 2 - p[1] * self.ky
+        return self.w * self.ss / 2 + p[0] * self.kx, self.h * self.ss / 2 - p[1] * self.ky
 
     def done(self):
         return np.asarray(self.im.resize((self.w, self.h), Image.BOX)) > 112
@@ -74,7 +76,7 @@ class Layer:
     """One more ink on a region: a pen draws on it as on the sheet itself."""
 
     def __init__(self, sh):
-        self.kx, self.ky, self.k, self.px, self.w, self.h = sh.kx, sh.ky, sh.k, sh.px, sh.w, sh.h
+        self.kx, self.ky, self.k, self.px, self.w, self.h, self.ss = sh.kx, sh.ky, sh.k, sh.px, sh.w, sh.h, sh.ss
         self.im = Image.new("L", sh.im.size, 0); self.d = ImageDraw.Draw(self.im)
 
     done = Sheet.done
@@ -114,7 +116,7 @@ class Pen:
                 m = max(1, int(math.hypot(bx - ax, by - ay) / 2))
                 for j in range(m + 1):
                     t = (i + j / m) / n
-                    r = max(.40 * SS * FINE, (w + (w1 - w) * t) * self.z * self.sh.k * self.fat / 2)
+                    r = max(.40 * self.sh.ss * FINE, (w + (w1 - w) * t) * self.z * self.sh.k * self.fat / 2)
                     x, y = ax + (bx - ax) * j / m, ay + (by - ay) * j / m
                     self.sh.d.ellipse((x - r, y - r, x + r, y + r), fill=v)
 
@@ -1693,6 +1695,10 @@ def sheet(name, sgn, d):
         a = np.zeros((box[3] * FINE, box[2] * FINE), np.uint8)
         sh = Sheet(box, fw, fh); ruling(Pen(sh, mirror=((1, 1), (-1, 1), (1, -1), (-1, -1))), body, border); a[sh.done()] = 2
         sh = Sheet(box, fw, fh); script(Pen(sh), hand, name) if right else picture(Pen(sh), SIGN[sgn], name, n); a[sh.done()] = 1
+        if PROPOSED and not right:
+            import grimoire_plates as gp
+            a[a == 1] = 0; a = gp.left_page(name, sgn, a)
+            for b, pic in gp.stamps(sgn): region(b, pic)
         region(box, a)
     sh = Sheet(SPINE, 40 / 24, hh); spine(Pen(sh), SIGN[sgn], body, hh); region(SPINE, sh.done().astype(np.uint8))
     sh = Sheet(CIRCLE, 10, 10); circle(Pen(sh), SIGN[sgn], n); region(CIRCLE, sh.done().astype(np.uint8))
@@ -1700,13 +1706,36 @@ def sheet(name, sgn, d):
     return out
 
 
+PROPOSED = False                         # True: with everything the owner has not said yes to yet
+
+
 def all_books():
     for m, d in D.items(): yield m, m, d
-    for c, (s, d) in CANON.items(): yield "canon_" + c, s, d
+    import grimoire_canon as gc
+    own = gc.BOOK if PROPOSED else {}
+    LAYOUT.update(gc.CANON_LAYOUT)
+    for c, (s, d) in CANON.items():
+        if c not in own: yield "canon_" + c, s, d
+    for c, b in own.items(): yield "canon_" + c, b[0], b[1]
+
+
+def extra(name, d):
+    """What designs.txt says after body and leather."""
+    import grimoire_canon as gc
+    id = name[6:] if name.startswith("canon_") else None
+    if PROPOSED and id in gc.BOOK: return " %s %06x %06x%s" % (("great" if id in CANON else "own",) + gc.BOOK[id][2:4] + (" %06x" % gc.BOOK[id][4] if gc.BOOK[id][4] else "",))
+    return " great" if str(d[3]).startswith("great_") else ""
+
+
+def one(job):
+    n, s, d, td = job
+    Image.fromarray((sheet(n, s, d) * 85).astype(np.uint8)).save(os.path.join(td, n + ".png"), optimize=True)
 
 
 def main():
+    global PROPOSED
     root = os.path.join(os.path.dirname(__file__), "..", "..", "src", "main", "resources", "assets", "anime_multiverse")
+    if sys.argv[1:2] == ["--propose"]: PROPOSED, root = True, os.path.join(sys.argv[2], "assets", "anime_multiverse")
     if sys.argv[1:2] == ["--contact"]:
         only = sys.argv[3:]
         cols = 12; bs = [b for b in all_books() if not only or b[0] in only]
@@ -1716,10 +1745,10 @@ def main():
         o.save(sys.argv[2]); return
     td = os.path.join(root, "textures", "grimoire_clover"); os.makedirs(td, exist_ok=True); os.makedirs(os.path.join(root, "grimoire_clover"), exist_ok=True)
     with open(os.path.join(root, "grimoire_clover", "designs.txt"), "w") as fh:
-        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]\n")
-        for n, s, d in all_books():
-            Image.fromarray((sheet(n, s, d) * 85).astype(np.uint8)).save(os.path.join(td, n + ".png"), optimize=True)
-            fh.write("%s %s %s%s\n" % (n, d[0], d[1], " great" if str(d[3]).startswith("great_") else ""))
+        fh.write("# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png; own = drawn after the owner's book, no older one]  [leather  metal  second colour]\n")
+        for n, s, d in all_books(): fh.write("%s %s %s%s\n" % (n, d[0], d[1], extra(n, d)))
+    with multiprocessing.get_context("fork").Pool(4) as pool: pool.map(one, [(n, s, d, td) for n, s, d in all_books()], 4)
+    if PROPOSED: return
     Image.fromarray(aura(), "RGBA").save(os.path.join(root, "textures", "entity", "grimoire_aura.png"), optimize=True)
 
 
@@ -1735,4 +1764,5 @@ def aura():
 
 
 if __name__ == "__main__":
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.modules["grimoire_designs"] = sys.modules["__main__"]
     main()

@@ -103,3 +103,15 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 - NEW: nothing in the game's rules. REPLACED: the sheets of `textures/grimoire_clover/` by the same drawings, twice as fine. KEPT: `old/` and `visual.greatCovers = false` (those books keep the old, coarse size, but shrink cleanly too).
 - Cost: still one picture painted at a time on a background thread (about 40 ms instead of 10). Video memory: the first 32 looks 2.4 MB each, the other 96 0.6 MB each, 135 MB at the very most (was 56 MB). Jar + 0.9 MB. No server work, no packets.
 - Admin: `/anime_multiverse grimoire book <player> <magic>` as before.
+- Also in this slice: in a slot the closed book is 14 % bigger and turned 15 degrees more to you, and its emblem is half as big again, so the leaves can be counted.
+
+## Slice 6: books after the anime, page symbols, symbol generator (PROPOSED, not in the mod until the owner says yes)
+
+The code is in, but nothing uses it: the sheets in the jar have no new drawings, so every book paints dot for dot as before (compared for ten test books).
+
+- NEW: `tools/blender/grimoire_canon.py`: covers, colours and metal of 44 named owners' books after their own in the anime, see CANON_BOOKS.md.
+- NEW: `tools/blender/grimoire_plates.py`: the left page as an engraved plate; 105 signs as ink drawings with light, hatching and a wash of the magic's colour, about 30 of them drawn anew (the ones that looked like an app's icon). The text page stays.
+- NEW: `grimoire/SymbolMaker.java` + `grimoire_clover/signs.txt`: the sign of a mixed magic, made while the book is painted. Rules from the owner's research pack: the more solid magic leads and is the body, the other joins it (crown, behind,
+  heart, halves, circle, buds) and leaves its surface on the outline (thorns, frost, drips, sparks, ... 17 kinds). The order of the pair does not matter; all 5,460 pairs come out different.
+- Cost once it is in: about 1 ms more on the background thread for a mixed book, jar about + 1 MB, no server work, no packets.
+- To put it in: run `grimoire_designs.py` with `PROPOSED = True`, set `visual.greatCovers` as the switch back (already so in the code), give the admin command a pair (`grimoire book <player> FLAME:WATER`), add the advancement.

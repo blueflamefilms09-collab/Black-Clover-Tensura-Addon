@@ -1,4 +1,4 @@
-# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png]
+# written by tools/blender/grimoire_designs.py: book  body  leather  [great = a redrawn cover, the one of before is textures/grimoire_clover/old/<book>.png; own = drawn after the owner's book, no older one]  [leather  metal  second colour]
 flame bound calf
 explosion bound scorched great
 magma bark scorched great

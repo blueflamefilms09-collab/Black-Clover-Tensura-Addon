@@ -6,6 +6,7 @@ import com.mojang.blaze3d.platform.TextureUtil;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
+import com.mojang.math.Axis;
 import com.mojang.logging.LogUtils;
 import com.newuniverse.nusmp.client.SafeAdditive;
 import com.newuniverse.nusmp.client.ExSingularityFx;
@@ -85,7 +86,7 @@ final class CloverBooks {
         final int[] stars;
         @Nullable final ResourceLocation texture;                // null: this look has no design or its sheet is broken, never asked for again
         final RenderType solid, light;
-        private final View[] views = new View[8];
+        private final View[] views = new View[9];
         final boolean sigil;
         private long seen;
 
@@ -95,10 +96,10 @@ final class CloverBooks {
             light = texture == null ? null : SafeAdditive.emissive(texture);
         }
 
-        View view(int open, boolean held, ItemTransforms transforms, TextureAtlasSprite particle) {
-            int i = open * 2 + (held ? 1 : 0);
+        View view(int open, boolean held, boolean slot, ItemTransforms transforms, TextureAtlasSprite particle) {
+            int i = slot ? 8 : open * 2 + (held ? 1 : 0);
             View v = views[i];
-            if (v == null || v.transforms != transforms) views[i] = v = new View(this, open, held, transforms, particle);
+            if (v == null || v.transforms != transforms) views[i] = v = new View(this, open, held, slot, transforms, particle);
             return v;
         }
     }
@@ -247,8 +248,11 @@ final class CloverBooks {
     @Nullable
     static BakedModel model(BookLook look, BookMake make, int open, ItemTransforms transforms, TextureAtlasSprite particle) {
         Book b = get(look, make);
-        return b == null ? null : b.view(Math.max(0, Math.min(3, open)), false, transforms, particle);
+        return b == null ? null : b.view(Math.max(0, Math.min(3, open)), false, false, transforms, particle);
     }
+
+    /** A slot is some 48 dots wide: the leaves are bigger there, or nobody could count them. */
+    private static final float EMBLEM_IN_SLOT = 1.5f;
 
     private static final class View implements BakedModel {
         private final Book book;
@@ -258,7 +262,7 @@ final class CloverBooks {
         private final List<BakedQuad> quads;
         private final List<RenderType> types;
 
-        View(Book book, int open, boolean held, ItemTransforms transforms, TextureAtlasSprite particle) {
+        View(Book book, int open, boolean held, boolean slot, ItemTransforms transforms, TextureAtlasSprite particle) {
             this.book = book; this.open = open; this.transforms = transforms; this.particle = particle;
             types = List.of(book.solid);
             List<BakedQuad> out = new ArrayList<>(320);
@@ -268,6 +272,7 @@ final class CloverBooks {
                 if (at[0] % 32 == 0) { cur[0] = new int[32]; at[0] = 0; }
                 int o = at[0];
                 int[] q = cur[0];
+                if (slot && CloverPainter.emblem(u, v)) { x = 8 + (x - 8) * EMBLEM_IN_SLOT; y = 8 + (y - 8) * EMBLEM_IN_SLOT; }
                 q[o] = Float.floatToRawIntBits(x / 16f); q[o + 1] = Float.floatToRawIntBits(y / 16f); q[o + 2] = Float.floatToRawIntBits(z / 16f); q[o + 3] = -1;
                 q[o + 4] = Float.floatToRawIntBits(u); q[o + 5] = Float.floatToRawIntBits(v); q[o + 6] = held && CloverPainter.glows(u, v) ? LightTexture.FULL_BRIGHT : 0;
                 q[o + 7] = (int) (nx * 127) & 255 | ((int) (ny * 127) & 255) << 8 | ((int) (nz * 127) & 255) << 16;
@@ -281,8 +286,10 @@ final class CloverBooks {
         @Override
         public BakedModel applyTransform(ItemDisplayContext type, PoseStack pose, boolean leftHand) {
             transforms.getTransform(type).apply(leftHand, pose);
+            boolean slot = type == ItemDisplayContext.GUI && open == 0;
+            if (slot) { pose.mulPose(Axis.YP.rotationDegrees(-15)); pose.scale(1.14f, 1.14f, 1.14f); }                // fills its slot and looks at you
             boolean inHand = type.firstPerson() || type == ItemDisplayContext.THIRD_PERSON_LEFT_HAND || type == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND;
-            return book.view(open, inHand, transforms, particle);
+            return book.view(open, inHand, slot, transforms, particle);
         }
         @Override public List<BakedQuad> getQuads(@Nullable BlockState state, @Nullable Direction side, RandomSource rand) { return side == null ? quads : List.of(); }
         @Override public boolean useAmbientOcclusion() { return false; }

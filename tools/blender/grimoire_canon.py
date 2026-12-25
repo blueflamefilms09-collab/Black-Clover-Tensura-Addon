@@ -258,11 +258,11 @@ def _(c):
         both(lambda m: (q.s(m(curl(-.6, -.15, .42, .08, 1.0, 1.2)), .17, .09), q.t(m([(-.9, 0), (-1.5, .3), (-1.9, .05), (-2.4, .25)]), .32)))
     for y in (-1.6, 1.6):
         for sx in (1, -1): p.at(sx * (u - .25), y).t([(0, -.6), (sx * .28, 0), (-sx * .05, .8)], .34)
-    for a in (.72, PI - .72):                              # the bones behind the skull
-        q = t.at(0, -.2, a); q.s([(-4.0, 0), (4.0, 0)], .85); [q.d(sx * 4.05, sy * .45, .62) for sx in (1, -1) for sy in (1, -1)]
-    t.p([(x * 2.65, .6 + y * 2.35) for x, y in arc(0, 0, 1, -.35, PI + .35, 40)] + [(-1.75, -1.6), (-1.55, -2.9), (1.55, -2.9), (1.75, -1.6)])
-    for sx in (1, -1): t.p([(sx * .75, -.95), (sx * 2.05, -.55), (sx * 2.1, -1.55), (sx * 1.15, -1.9)], 0)
-    t.p([(0, -1.5), (.32, -2.1), (-.32, -2.1)], 0); [t.s([(x, -2.35), (x, -2.95)], .15, v=0) for x in (-.9, -.3, .3, .9)]
+    for a, L0, L1 in ((.62, -3.0, 3.3), (PI - .62, -3.3, 3.0)):                                                     # a skull grown together with its crossbones; the emblem looks out of its eye
+        q = t.at(-1.0, .1, a); q.s([(L0, 0), (L1, 0)], .95); [q.p([(L - f * .1, .45), (L + f * .9, 1.05), (L + f * .55, 0), (L + f * .9, -1.05), (L - f * .1, -.45)]) for L, f in ((L0, -1), (L1, 1))]
+    t.p([(-1.0 + x * 3.0, .35 + y * 2.1) for x, y in arc(0, 0, 1, -.45, PI + .45, 50)] + [(-2.35, -1.5), (-2.0, -2.9), (.05, -2.9), (.4, -1.5)])
+    t.d(0, 0, 1.78); t.d(0, 0, 1.52, 0); t.p([(-2.75 + x * .85, .1 + y * 1.0) for x, y in arc(0, 0, 1, 0, TAU, 30)], 0)
+    t.p([(-1.45, -.95), (-1.05, -1.75), (-1.75, -1.7)], 0); [t.s([(x, -2.2), (x, -2.95)], .16, v=0) for x in (-1.65, -1.05, -.45)]
 
 
 @book("zora", "ash", "bound", "stone", "none", "hand", 7, 0xBEC3C8, 0x4E5258)
@@ -290,7 +290,7 @@ def _(c):
             vine(p, bez((sx * (u - .5), sy * .3), (sx * (u - .1), sy * 2.2), (sx * (u - 1.2), sy * 3.2), (sx * (u - .8), sy * (v - .9)), 34), .13, 5, .36); vine(p, bez((sx * (u - .9), sy * (v - .8)), (sx * 2.8, sy * (v - .2)), (sx * 2.0, sy * (v - 1.3)), (sx * .5, sy * (v - .75)), 26), .12, 6, .3)
             p.s(curl(sx * (u - 1.45), sy * 1.4, .42, .06, 0 if sx < 0 else PI, 1.3 * sx * sy, 22), .11, .07)
     p.s(bez((-2.3, -2.55), (-.8, -2.95), (.8, -2.2), (2.3, -2.6), 20), .13); [p.leaf(x, -2.6 + .1 * math.sin(x * 2), 1.0 if i % 2 else -1.0, .55, .14, False) for i, x in enumerate(np.linspace(-1.9, 1.9, 9))]
-    for sx in (1, -1): p.s([(sx * .5, 3.9), (0, 2.3)], .13); p.o(sx * .75, 4.3, .34, .14) if sx > 0 else [p.s([(-.5 + d, 4.0), (-.75 + d * 1.5, 4.75)], .10) for d in (-.18, 0, .18)]      # a spoon and a fork
+    p.s(bez((0, 2.2), (.1, 3.0), (-.1, 3.6), (0, 4.4), 14), .12); [p.leaf(0, 2.6 + k * .42, PI / 2 + f * .75, .62, .16, False) for k in range(4) for f in (1, -1)]; p.leaf(0, 4.2, PI / 2, .7, .17, False)      # an ear of wheat
 
 
 @book("grey", "transmutation", "tall", "silk", "none", "hand", 6, 0x8CB4C6, 0xC4A850)
@@ -553,15 +553,21 @@ def _(c):
 
 @book("lucius", "soul", "tall", "night", "none", "hand", 8, 0x17171C, 0xE4E4EA)
 def _(c):
-    p = c.one; u, v = c.hw - .4, c.hh - .4
-    frame(p, u, v, .10)
-    p.o(0, 0, 3.0, .15); p.o(0, 0, 1.75, .13)
-    for i in range(22): a = i * TAU / 22; p.at(*pol(1.85, a), a - PI / 2).t([(0, 0), (.32, .45), (.18, 1.0)], .28)          # white flames turn round the emblem
-    def coin(x, y, r): p.d(x, y, r); p.o(x, y, r * .74, .07, 0); [p.s([(x + pol(r * .22, k * PI / 5)[0], y + pol(r * .22, k * PI / 5)[1]), (x + pol(r * .62, k * PI / 5)[0], y + pol(r * .62, k * PI / 5)[1])], .08, v=0) for k in range(10)]; p.d(x, y, r * .12, 0)
-    for i in range(14):                                    # the ring of coins
-        a = PI / 2 + i * TAU / 14; coin(*pol(3.68, a), .60 if i % 2 == 0 else .50)
-    for sx in (1, -1):
-        for sy in (1, -1): coin(sx * 3.75, sy * 4.35, .72); coin(sx * 2.35, sy * 5.25, .55); coin(sx * 1.0, sy * 5.3, .46); p.s([(sx * x, sy * y) for x, y in curl(4.25, 5.45, .42, .07, 0, 1.3, 20)], .13, .07); p.leaf(sx * 4.35, sy * 2.75, sy * 1.4, .9, .2, False); p.s([(sx * x, sy * y) for x, y in curl(4.45, 2.35, .28, .05, 0, 1.2, 16)], .1, .06)
+    p, r = c.one, random.Random(1); u, v = c.hw - .4, c.hh - .4
+    frame(p, u, v, .12)
+    p.d(0, 0, 3.0); p.d(0, 0, 2.6, 0); [p.d(*pol(2.8, k * TAU / 30), .10, 0) for k in range(30)]; p.d(0, 0, 1.75)
+    for i in range(22): a = i * TAU / 22; p.at(*pol(1.85, a), a - PI / 2).t([(0, 0), (.30, .35), (.16, .78)], .26)       # white flames turn round the emblem
+    done = []
+    def coin(x, y, R):
+        p.d(x, y, R); n = 10 if R > .45 else 6
+        if R > .24: p.d(x, y, R * .16, 0); [p.s([(x + pol(R * .34, k * TAU / n)[0], y + pol(R * .34, k * TAU / n)[1]), (x + pol(R * .74, k * TAU / n + .3)[0], y + pol(R * .74, k * TAU / n + .3)[1])], .09, v=0) for k in range(n)]
+    for R, n in ((.92, 300), (.66, 500), (.46, 900), (.30, 1500), (.18, 2500)):                                     # the wall of coins behind it, the same on both sides
+        for _ in range(n):
+            x, y = r.uniform(0, u - .25 - R), r.uniform(-v + .25 + R, v - .25 - R)
+            if x < R + .06: x = 0
+            if math.hypot(x, y) < 3.12 + R or any(math.hypot(x - a, y - b) < R + q + .10 for a, b, q in done): continue
+            done.append((x, y, R)); coin(x, y, R)
+            if x > 0: coin(-x, y, R)
 
 
 # ------------------------------------------------------------------ the Heart Kingdom
@@ -647,7 +653,7 @@ def _(c):
 @book("rades", "soul_corpse", "bound", "hide", "none", "jag", 6, 0x2C1C1E, 0x8E6E34)
 def _(c):
     p = c.one; u, v = c.hw - .5, c.hh - .5; frame(p, u, v, .13)
-    def moon(x, y, r, a, s=1): p.s(arc(x, y, r, a - 1.9, a + 1.9, 34), .16); q = arc(x + .30 * r * math.cos(a), y + .30 * r * math.sin(a), r * .74, a - 1.75, a + 1.75, 30); p.s(q, .11)
+    def moon(x, y, r, a, s=1): O = arc(x, y, r, a - 1.95, a + 1.95, 34); I = arc(x - .34 * r * math.cos(a), y - .34 * r * math.sin(a), r * .80, a - 2.15, a + 2.15, 34); p.p(O + I[::-1]); p.s(O, .10); I2 = arc(x - .12 * r * math.cos(a), y - .12 * r * math.sin(a), r * .90, a - 1.6, a + 1.6, 30); p.s(I2, .09, v=0)
     lo(c, [(-u + .1, v - .1), (u - .1, v - .1), (u - .1, -v + .1), (-u + .1, -v + .1)])
     for sx in (1, -1):                                     # crescents locked into each other, all round the middle
         for sy in (1, -1):
@@ -675,6 +681,32 @@ def _(c):
     p, t, s = c.one, c.two, S(c); u = c.hw - .05
     X = np.linspace(-u, u, 60); up, dn = [(x, 1.95 + .22 * math.sin(x * .7)) for x in X], [(x, -1.95 + .22 * math.sin(x * .7 + 1)) for x in X]
     t.p(up + dn[::-1]); p.s(up, .11); p.s(dn, .11)          # a white river through the middle, its ends curl back
-    for sx, y, f in ((-1, 1.95, 1), (1, -1.95, -1)):
-        x = s * sx * -2.6; t.s([(x - s * sx * 1.9, y + f * .62), (x, y + f * .62)], .62); t.d(x, y + f * .62, .31); p.s([(x - s * sx * 1.9, y + f * 1.0), (x, y + f * 1.0)] + arc(x, y + f * .62, .38, f * PI / 2, f * PI / 2 - (PI if s * sx * f < 0 else -PI), 12), .10)
+    for f in (1, -1):                                      # the wave leaves the river, runs along it and rolls back into itself
+        g = lambda pts: [(s * f * x, f * y) for x, y in pts]
+        tongue = g([(-u, 2.0), (-u, 3.05), (-.6, 3.05)] + arc(-.6, 2.68, .37, PI / 2, -PI / 2, 12) + [(-2.6, 2.31)] + arc(-2.6, 2.12, .19, PI / 2, 3 * PI / 2, 8) + [(-2.6, 1.93)])
+        t.p(tongue); p.s(tongue[1:-1], .11)
     for x, y, r in ((3.2, 5.0, .8), (2.2, 4.4, .45), (4.2, 4.0, .4), (1.6, 5.4, .3), (-3.6, 4.2, .55), (-2.8, 4.9, .32), (-4.2, 5.2, .28), (-3.2, -4.7, .85), (-2.1, -4.0, .42), (-4.2, -3.8, .36), (-1.6, -5.1, .3), (3.5, -4.2, .55), (2.7, -5.0, .34), (4.3, -5.3, .3), (.4, 4.4, .24), (.3, -4.2, .24)): t.d(x, y, r); p.s(arc(x, y, r + .12, .3, 2.6, 18), .08)
+
+
+BOOK["asta"] = ("anti_magic", ("torn", "ruin", "none", None, {}, "jag", 5), 0x1B1613, 0x4A3A30, 0)      # nothing on it but age and the black clover
+
+
+@book("yuno", "wind", "bound", "calf", "none", "hand", 7, 0x46502E, 0xC9A95A)
+def _(c):
+    p = c.one; u, v = c.hw - .55, c.hh - .55               # a garland of buds runs round it, a honeysuckle in every corner and on every side
+    def honey(q, z=1.0, n=7, w=PI):
+        q = q.at(0, 0, 0, z)
+        for i in range(n): a = PI / 2 + (i - (n - 1) / 2) * w / (n - 1); L = 1.35 - .25 * abs(i - (n - 1) / 2) / n * 2; q.t([(0, 0), pol(L * .5, a + .05), pol(L, a)], .30); q.d(*pol(L, a), .13)
+        q.d(0, 0, .30); q.d(0, 0, .12, 0)
+    for q in corners4(c, u - .55, v - .55):
+        honey(q.at(0, 0, .75 * PI), 1.0, 7, PI * .9); q.d(.1, .1, .42); q.star(.1, .1, .34, 5, .5, 0, v=0); q.d(.1, .1, .1)
+        both(lambda m: (q.s(m(curl(-.95, .28, .34, .06, 0, 1.2, 20)), .12, .07), q.t(m([(-.3, .2), (-1.0, .1), (-1.6, .3)]), .22)))
+    for sx in (1, -1):
+        honey(p.at(sx * (u - .05), 0, sx * PI / 2), 1.05, 5, PI * .7)
+        for sy in (1, -1):
+            pts = [(sx * (u - .15 - .26 * math.sin((y - .7) * 2.4)), sy * y) for y in np.linspace(.7, v - 1.5, 40)]; p.s(pts, .12)
+            for i in (6, 16, 26, 36): x, y = pts[i]; f = 1 if (i // 10) % 2 else -1; p.leaf(x, y, (PI / 2 + f * .8) * sy, .62, .17, False); q = p.at(x - sx * f * .42, y + sy * .1); q.d(0, 0, .17); q.o(0, 0, .28, .07)
+    for sy in (1, -1):
+        honey(p.at(0, sy * (v - .05), 0 if sy < 0 else PI), 1.0, 5, PI * .7)
+        for sx in (1, -1): pts = [(sx * x, sy * (v - .15 - .2 * math.sin((x - .6) * 3.1))) for x in np.linspace(.6, u - 1.5, 26)]; p.s(pts, .12); [p.leaf(*pts[i], (0 if sx > 0 else PI) + f * .8, .6, .16, False) for i, f in ((6, 1), (13, -1), (20, 1))]
+    bare(c, 1.55)

@@ -37,7 +37,8 @@ public record BookLook(String emblem, BookMotif motif, boolean tattered, int cov
         CanonBook c = CanonBook.byId(canon);
         String emblem = cover == null || cover.isEmpty() ? "THREE_LEAF" : cover;
         if (c != null) {
-            return new BookLook(c.cover, c.motif, c.motif == BookMotif.TATTERED, c.coverColor, c.trimColor,
+            CloverDesign own = BookPalette.fitted ? CloverDesign.ofOwner(c) : null;                  // the colours of the owner's own book in the anime
+            return new BookLook(c.cover, c.motif, c.motif == BookMotif.TATTERED, own != null && own.cover() >= 0 ? own.cover() : c.coverColor, own != null && own.metal() >= 0 ? own.metal() : c.trimColor,
                     c.emblemColor != 0 ? c.emblemColor : BookPalette.emblem(c.cover), BookPalette.bookGlow(c.magic), c,
                     magic == null ? "" : magic);
         }
