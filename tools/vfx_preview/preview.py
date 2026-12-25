@@ -88,6 +88,7 @@ def build(layers):
     shutil.copy(os.path.join(VFX, "VfxShape.java"), pkg)
     shutil.copy(os.path.join(VFX, "FlatProps.java"), pkg)                  # the pure switch of the flat object cut-outs (the vertex buffer asks it)
     shutil.copy(os.path.join(VFX, "EarthFxStyle.java"), pkg)               # 1.93.0: the pure palette table of the earth-family layer (colour -> magic identity)
+    shutil.copy(os.path.join(VFX, "SolidSpells.java"), pkg)               # the solid 3D spells: their own lengths and what they were before
     shutil.copy(os.path.join(VFX, "WindMc.java"), pkg)                     # Wind pixel look: the pure rules (style switch, caps, stepped timing, tint choice) the vertex buffer and WindMcLayer read
     if any(l.split(".")[-1] == "WindMcLayer" for l in layers):             # WindMcLayer hands V1 back to the two layers that drew the shapes before it
         layers = list(layers) + ["WindMagicLayer", "WindSpellLayer"]

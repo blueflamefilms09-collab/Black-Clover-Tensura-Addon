@@ -22,6 +22,43 @@ public final class GrimoireRevampSelfTests {
         registered = true;
         SelfTests.register("visual.grimoire_revamp", server -> run());
         SelfTests.register("visual.spell_pages", GrimoireRevampSelfTests::spellPages);
+        SelfTests.register("magic.briar_solid", GrimoireRevampSelfTests::briar);
+    }
+
+    /** Every Briar spell is really cast at a foe five blocks ahead: each has its own 3D picture now (LANE_NOTES.md, slice 11), and none may throw or do nothing. */
+    private static SelfTests.Result briar(net.minecraft.server.MinecraftServer server) {
+        net.minecraft.server.level.ServerLevel level = server.overworld();
+        net.minecraft.server.level.ServerPlayer p = SelfTests.standIn(level, "briar_solid", 72.5, 200, 72.5);
+        p.setYRot(0);
+        p.setXRot(0);
+        var book = com.newuniverse.nusmp.skill.NUSkills.BOOK_BRIAR.get();
+        var inst = book.createDefaultInstance();
+        var foe = net.minecraft.world.entity.EntityType.ZOMBIE.create(level);
+        foe.setNoAi(true);
+        foe.setNoGravity(true);
+        level.addFreshEntity(foe);
+        java.util.List<String> want = new java.util.ArrayList<>(List.of("briar_strike", "thorn_lash", "creeping_vines", "bleeding_thorn_wall", "rose_scent", "thorn_reflect", "briar_leap", "briar_garden", "queen_of_briars",
+                "rose_garden_bloom", "thorn_spike_row", "thorn_javelin", "bramble_cage", "briar_whirl", "healing_rose", "wild_rose_thicket", "blue_rose_paradise", "scarlet_braided_spear", "corpse_hunting_briar_tree"));
+        StringBuilder nothing = new StringBuilder();
+        int cast = 0;
+        try {
+            for (int m = 0; m < book.pages().size(); m++) {
+                String id = book.pages().get(m).id();
+                if (!want.remove(id)) continue;
+                foe.setPos(72.5, 200, 77.5);
+                foe.setHealth(foe.getMaxHealth());
+                try {
+                    if (book.pages().get(m).cast().cast(book, inst, p, m)) cast++;
+                    else nothing.append(' ').append(id);                                        // the shared control lock, or both fields busy: said, not failed
+                } catch (RuntimeException e) {
+                    return SelfTests.Result.fail(id + " threw " + e);
+                }
+            }
+        } finally {
+            foe.discard();
+        }
+        if (!want.isEmpty()) return SelfTests.Result.fail("not in the book: " + want);
+        return cast >= 14 ? SelfTests.Result.ok(cast + " Briar spells cast" + (nothing.isEmpty() ? "" : ", refused:" + nothing)) : SelfTests.Result.fail("only " + cast + " cast, refused:" + nothing);
     }
 
     /** Every picture of a spell belongs to a page that exists, and both packets carry the page (docs/owner/grimoires/LANE_NOTES.md, slices 9 and 10). */

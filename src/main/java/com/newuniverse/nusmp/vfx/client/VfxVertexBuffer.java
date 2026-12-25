@@ -283,11 +283,11 @@ public final class VfxVertexBuffer {
             ResourceLocation tex = guard(b.texture, b.blend);
             RenderSystem.setShader(GameRenderer::getPositionTexColorShader);
             RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
-            RenderSystem.depthMask(false);
+            RenderSystem.depthMask(b.blend == VfxBlend.SOLID);
             RenderSystem.disableCull();
             RenderSystem.enableDepthTest();
             // not cached on purpose: the aura render types set the same texture to nearest between frames. The pixel textures of the wind style (wmc_*) are sampled hard, as vanilla's particle textures are.
-            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(!com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
+            Minecraft.getInstance().getTextureManager().getTexture(tex).setFilter(b.blend != VfxBlend.SOLID && !com.newuniverse.nusmp.vfx.WindMc.isPixelTexture(tex.getPath()), false);
             RenderSystem.setShaderTexture(0, tex);
             b.blend.apply();
             BufferBuilder bb = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX_COLOR);

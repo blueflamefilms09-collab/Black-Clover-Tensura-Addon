@@ -570,6 +570,11 @@ public abstract class GrimoireBook extends Skill {
 
     // ---------------------------------------------------------------- VFX helpers
     public void vfx(ServerPlayer p, VfxShape shape, Vec3 from, Vec3 to, int ticks, float power) {
+        if (shape != null) vfx(p, shape, color, from, to, ticks, power);              // null = the spell brings its own picture (BriarArts.with)
+    }
+
+    /** The same in another colour than the book's. */
+    public void vfx(ServerPlayer p, VfxShape shape, int color, Vec3 from, Vec3 to, int ticks, float power) {
         VfxSpawn.send(p.serverLevel(), shape, com.newuniverse.nusmp.mana.zone.ZoneCast.fromOverride(p, com.newuniverse.nusmp.sylph.SylphCasting.origin(p, com.newuniverse.nusmp.undine.UndineCasting.origin(p, com.newuniverse.nusmp.firecast.FireCasting.origin(p, from)))), to, color, ticks, power);      // fire casting: a spell's own start moves to the emitter (the ball, the fist, the Salamander's mouth)
     }
 

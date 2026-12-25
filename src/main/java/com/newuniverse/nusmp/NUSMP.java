@@ -375,6 +375,8 @@ public class NUSMP {
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.compat.maps.MapsClientConfig.SPEC, "nusmp/nusmp-compat-maps-client.toml");      // compat-maps: minimap size / avoidance
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.compass3d.CompassVisualConfig.SPEC, "nusmp/nusmp-compass3d-client.toml");      // 3D Compass Magic: visual.compass3d (the old flat effects when off)
             modContainer.registerConfig(ModConfig.Type.CLIENT, com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC, "nusmp/nusmp-grimoire-client.toml");      // grimoire revamp: visual.classicGrimoires (the old book model and look when on)
+            modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Loading e) -> { if (e.getConfig().getSpec() == com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC) com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.apply(); });
+            modEventBus.addListener((net.neoforged.fml.event.config.ModConfigEvent.Reloading e) -> { if (e.getConfig().getSpec() == com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.SPEC) com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.apply(); });      // visual.solidSpells
             com.newuniverse.nusmp.client.scalecast.ScaleHud.init(modEventBus, modContainer);                                  // Scale casting: the weight readout (nusmp/nusmp-scale-casting-client.toml: visual.scale3d, visual.scaleReadout)
             // 0.102: the Tensura-style Spirit Lords are small floating orbs (SpiritLordEntity); the exclusive Black Clover ones have bodies (below)
             modEventBus.addListener(com.newuniverse.nusmp.client.SpiritOrbRenderer::register);

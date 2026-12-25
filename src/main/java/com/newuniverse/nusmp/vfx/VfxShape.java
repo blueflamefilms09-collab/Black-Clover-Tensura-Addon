@@ -585,7 +585,12 @@ public enum VfxShape {
     WAVE_AURA,
     // ---- New Order / Themis (docs/new_order.md), appended after WAVE_AURA, drawn by vfx.client.layer.NewOrderLayer: ONE shape for every rule. The rule, the phase (start / end / hit / speak) and a key that lets an
     // end packet find its effect ride in the seed (skill.neworder.OrderRules.fxSeed); power = the radius in blocks. Looks only.
-    NEW_ORDER;
+    NEW_ORDER,
+    // ---- Briar as real 3D models (docs/owner/grimoires/LANE_NOTES.md), appended after NEW_ORDER, drawn by vfx.client.layer.BriarBloomLayer: one shape per spell. from = the hand or the middle on the ground, to = the target,
+    // power = blocks or scale. visual.solidSpells = false plays the flat pieces of before (SolidSpells.old). The layer owns the whole range BLUE_ROSE_PARADISE .. BLOOM_LAND: nothing may stand between them.
+    BLUE_ROSE_PARADISE,
+    BLOOM_STRIKE, BLOOM_LASH, BLOOM_SPIKES, BLOOM_JAVELIN, BLOOM_VINES, BLOOM_CAGE, BLOOM_WALL, BLOOM_COAT, BLOOM_LEAP, BLOOM_GARDEN,
+    BLOOM_THICKET, BLOOM_SCENT, BLOOM_WHIRL, BLOOM_HEAL, BLOOM_SPEAR, BLOOM_TREE, BLOOM_ROSES, BLOOM_QUEEN, BLOOM_SEED, BLOOM_GRAB, BLOOM_STAR_THORN, BLOOM_LAND;
 
     public static VfxShape byId(int id) {
         VfxShape[] v = values();

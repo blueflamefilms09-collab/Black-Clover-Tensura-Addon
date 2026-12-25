@@ -1,5 +1,6 @@
 package com.newuniverse.nusmp.vfx.client;
 
+import com.newuniverse.nusmp.vfx.SolidSpells;
 import com.newuniverse.nusmp.vfx.VfxPayload;
 import com.newuniverse.nusmp.vfx.VfxShape;
 import com.newuniverse.nusmp.vfx.client.layer.FlameMagicLayer;
@@ -56,6 +57,7 @@ import com.newuniverse.nusmp.vfx.client.layer.ImitationLayer;
 import com.newuniverse.nusmp.vfx.client.layer.KeyLayer;
 import com.newuniverse.nusmp.vfx.client.layer.ChainLayer;
 import com.newuniverse.nusmp.vfx.client.layer.ButohLayer;
+import com.newuniverse.nusmp.vfx.client.layer.BriarBloomLayer;
 import com.newuniverse.nusmp.vfx.client.layer.BriarLayer;
 import com.newuniverse.nusmp.vfx.client.layer.CherryBlossomLayer;
 import com.newuniverse.nusmp.vfx.client.layer.FungusLayer;
@@ -190,6 +192,7 @@ public final class VfxManager {
         register(new ChainLayer());
         register(new ButohLayer());
         register(new BriarLayer());
+        register(new BriarBloomLayer());
         register(new CherryBlossomLayer());
         register(new FungusLayer());
         register(new FoodLayer());
@@ -340,6 +343,14 @@ public final class VfxManager {
         if (mc.level == null) return;
         VfxShape shape = com.newuniverse.nusmp.vfx.UltimateVfxFallback.resolve(p.shapeType());           // 3.29.0: visual.uniqueUltimates off = the generic shape the ten Ultimates used before
         if (shape != p.shapeType()) p = new VfxPayload(shape.ordinal(), p.from(), p.to(), p.color(), p.duration(), p.power(), p.followEntity(), p.seed());
+        if (SolidSpells.has(shape) && !SolidSpells.on()) {                          // visual.solidSpells off = the flat pieces this spell was made of before
+            for (SolidSpells.Old o : SolidSpells.old(shape)) {
+                net.minecraft.world.phys.Vec3 at = o.at() == 2 ? p.to() : p.from();
+                spawnUnguarded(new VfxPayload(o.shape().ordinal(), at, o.at() == 0 ? p.to() : at.add(0, 1, 0), o.color() != 0 ? o.color() : p.color(), o.ticks() > 0 ? o.ticks() : p.duration(),
+                        o.power() < 0 ? -o.power() * p.power() : o.power(), shape == VfxShape.BLOOM_LEAP ? -1 : p.followEntity(), p.seed()));
+            }
+            return;
+        }
         if (FxRenderer.handles(shape)) {
             if (mc.options.particles().get() == ParticleStatus.MINIMAL) dustFallback(p, 0xFFFFFFFF);
             else FxRenderer.spawn(p);

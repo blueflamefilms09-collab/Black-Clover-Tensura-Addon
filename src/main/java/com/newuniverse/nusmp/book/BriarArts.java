@@ -75,6 +75,64 @@ public final class BriarArts {
         return new Vec3(-Math.sin(yaw), 0, Math.cos(yaw));
     }
 
+    // ------------------------------------------------------------------ the pictures (visual.solidSpells, vfx.client.layer.BriarBloomLayer): one shape a spell
+    /** Two looks: the cursed briars (pale gold canes, blue roses) and True Briar (green canes, red roses). */
+    private static final int CURSED = 0xFF46C8FF, TRUE = 0xFFE03050;
+
+    /** Where a cane leaves the right hand. */
+    private static Vec3 hand(ServerPlayer p) {
+        double yaw = Math.toRadians(p.getYRot());
+        return p.getEyePosition().add(-Math.cos(yaw) * 0.35, -0.35, -Math.sin(yaw) * 0.35).add(p.getViewVector(1f).scale(0.9));
+    }
+
+    /** What the player looks at: a foe in the way, else the block, else the end of the reach. */
+    private static Vec3 mark(ServerPlayer p, double range) {
+        LivingEntity t = GrimoireBook.target(p, range);
+        return t != null ? t.getBoundingBox().getCenter() : GrimoireBook.aim(p, range);
+    }
+
+    private static void follow(ServerPlayer p, VfxShape shape, Vec3 to, int color, int ticks) {
+        VfxSpawn.sendFollowing(p.serverLevel(), shape, p, to, color, ticks, 1f);
+    }
+
+    /** A spell of the shared kit with its own picture; the kit is given no shape. The picture is made first, because the blow may kill or move what it is drawn at. */
+    private static BookPage.Cast with(BookPage.Cast spell, java.util.function.BiFunction<GrimoireBook, ServerPlayer, Runnable> picture) {
+        return (b, i, p, mode) -> {
+            Runnable show = picture.apply(b, p);
+            if (!spell.cast(b, i, p, mode)) return false;
+            show.run();
+            return true;
+        };
+    }
+
+    static BookPage.Cast strike(BookPage.Cast spell) {
+        return with(spell, (b, p) -> { Vec3 a = hand(p), t = mark(p, 20); return () -> b.vfx(p, VfxShape.BLOOM_STRIKE, CURSED, a, t, com.newuniverse.nusmp.vfx.SolidSpells.strikeTicks(a.distanceTo(t) / 1.6), 1f); });
+    }
+
+    public static BookPage.Cast spikes(BookPage.Cast spell) {
+        return with(spell, (b, p) -> { Vec3 a = p.position(), d = forward(p); return () -> b.vfx(p, VfxShape.BLOOM_SPIKES, TRUE, a.add(d), a.add(d.scale(10)), 46, 1f); });
+    }
+
+    public static BookPage.Cast javelin(BookPage.Cast spell) {
+        return with(spell, (b, p) -> { Vec3 a = hand(p), t = mark(p, 24); return () -> b.vfx(p, VfxShape.BLOOM_JAVELIN, CURSED, a, t, 56, 1f); });
+    }
+
+    public static BookPage.Cast cage(BookPage.Cast spell) {
+        return with(spell, (b, p) -> { LivingEntity t = GrimoireBook.target(p, 16); Vec3 at = t == null ? p.position() : t.position(); return () -> b.vfx(p, VfxShape.BLOOM_CAGE, CURSED, at, at.add(0, 1, 0), 64, 1f); });
+    }
+
+    public static BookPage.Cast whirl(BookPage.Cast spell) {
+        return with(spell, (b, p) -> () -> VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BLOOM_WHIRL, p, p.position().add(0, 1, 0), CURSED, 26, 4.5f));
+    }
+
+    public static BookPage.Cast heal(BookPage.Cast spell) {
+        return with(spell, (b, p) -> { Vec3 at = p.position(); return () -> b.vfx(p, VfxShape.BLOOM_HEAL, TRUE, at, at.add(0, 1, 0), 120, 5f); });
+    }
+
+    public static BookPage.Cast thicket(BookPage.Cast spell) {
+        return with(spell, (b, p) -> { Vec3 at = GrimoireBook.aim(p, 24); return () -> b.vfx(p, VfxShape.BLOOM_THICKET, TRUE, at, at.add(0, 1, 0), 100, 6f); });
+    }
+
     // ------------------------------------------------------------------ Thorn Lash: a briar whip that cuts and drags
     static boolean lash(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         float s = k(i, p);
@@ -82,7 +140,7 @@ public final class BriarArts {
         List<LivingEntity> hit = GrimoireBook.along(p, a, end, 0.9);
         if (hit.size() > 8) hit = hit.subList(0, 8);
         b.castCircle(p, 0.6f);
-        b.vfx(p, VfxShape.BRIAR_FX1, a, end, 10, 1.0f);
+        b.vfx(p, VfxShape.BLOOM_LASH, CURSED, hand(p), hit.isEmpty() ? end : hit.get(0).getBoundingBox().getCenter(), 22, 1.0f);
         for (LivingEntity t : hit) {
             b.hurt(i, p, t, mode, 6f);
             wound(t, 60, 0);
@@ -91,7 +149,6 @@ public final class BriarArts {
                 t.setDeltaMovement(t.getDeltaMovement().add(pull.x, 0.1, pull.z));
                 t.hurtMarked = true;
             }
-            b.vfx(p, VfxShape.BRIAR_FX3, t.position(), t.position().add(0, 1, 0), 18, 0.7f);
         }
         return true;
     }
@@ -102,15 +159,15 @@ public final class BriarArts {
         double r = 3.2 * s;
         Vec3 c = GrimoireBook.aim(p, 18);
         b.castCircle(p, 0.7f);
-        b.vfx(p, VfxShape.BRIAR_FX1, p.getEyePosition(), c, 12, 0.9f);
-        b.vfx(p, VfxShape.BRIAR_FX2, c, c.add(0, 1, 0), 70, (float) r);
+        List<LivingEntity> caught = foes(p, c, r);
+        if (caught.isEmpty()) b.vfx(p, VfxShape.BLOOM_VINES, CURSED, p.position(), c, 70, 1f);
+        for (LivingEntity t : caught.subList(0, Math.min(5, caught.size()))) b.vfx(p, VfxShape.BLOOM_VINES, CURSED, p.position(), t.position(), 70, 1f);      // a vine for each foe, five at most
         SpellRuntime.zone(p.serverLevel(), 50, 20, age -> {
             for (LivingEntity t : foes(p, c, r)) {
                 b.hurt(i, p, t, mode, 3f);
                 root(t, 60, 4);
                 wound(t, 40, 0);
             }
-            b.vfx(p, VfxShape.BRIAR_FX3, c, c.add(0, 1, 0), 18, 0.8f);
         });
         return true;
     }
@@ -131,8 +188,7 @@ public final class BriarArts {
             wound(t, 60, 0);
         }
         b.castCircle(p, 0.8f);
-        b.vfx(p, VfxShape.BRIAR_FX2, base, base.add(0, 1, 0), 120, 3.5f);
-        b.vfx(p, VfxShape.BRIAR_FX3, base, base.add(0, 1, 0), 24, 1.0f);
+        b.vfx(p, VfxShape.BLOOM_WALL, TRUE, base, base.add(dir), 220, 1f);
         SpellRuntime.zone(level, 200, 10, age -> {
             for (LivingEntity t : GrimoireBook.along(p, left, right, 1.7)) {
                 b.hurt(i, p, t, mode, 1.5f);
@@ -148,8 +204,7 @@ public final class BriarArts {
     static boolean scent(GrimoireBook b, ManasSkillInstance i, ServerPlayer p, int mode) {
         double r = 7 * k(i, p);
         b.castCircle(p, 1f);
-        b.vfx(p, VfxShape.BRIAR_FX2, p.position(), p.position().add(0, 1, 0), 60, (float) r);
-        b.vfx(p, VfxShape.BRIAR_FX3, p.position(), p.position().add(0, 1, 0), 24, 1.0f);
+        b.vfx(p, VfxShape.BLOOM_SCENT, TRUE, p.position(), p.position().add(0, 1, 0), 70, (float) r);
         for (LivingEntity t : foes(p, p.position(), r)) {
             boolean boss = BalanceLaw.isBoss(t);
             t.addEffect(new MobEffectInstance(MobEffects.BLINDNESS, boss ? 30 : 80, 0));
@@ -165,8 +220,7 @@ public final class BriarArts {
         i.getOrCreateTag().putLong(REFLECT, p.level().getGameTime() + 400);
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 400, 0));
         b.castCircle(p, 1f);
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BRIAR_FX3, p, p.position().add(0, 1, 0), b.color, 40, 1.0f);
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BRIAR_FX2, p, p.position().add(0, 1, 0), b.color, 400, 1.6f);
+        follow(p, VfxShape.BLOOM_COAT, p.position().add(0, 1, 0), CURSED, 400);
         return true;
     }
 
@@ -183,14 +237,12 @@ public final class BriarArts {
         p.fallDistance = 0;
         p.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 50, 0));
         b.castCircle(p, 0.7f);
-        b.vfx(p, VfxShape.BRIAR_FX1, from.add(0, 1, 0), to, 12, 1.0f);
-        b.vfx(p, VfxShape.BRIAR_FX3, from, from.add(0, 1, 0), 20, 0.8f);
+        VfxSpawn.send(p.serverLevel(), new com.newuniverse.nusmp.vfx.VfxPayload(VfxShape.BLOOM_LEAP.ordinal(), hand(p), to.add(0, 0.5, 0), CURSED, 34, 1f, p.getId(), p.getRandom().nextLong()));      // the vine stays in the hand
         for (LivingEntity t : foes(p, from, 3)) { b.hurt(i, p, t, mode, 4f); root(t, 40, 2); }
         SpellRuntime.later(p.serverLevel(), 16, () -> {
             if (!p.isAlive()) return;
             Vec3 at = p.position();
-            b.vfx(p, VfxShape.BRIAR_FX3, at, at.add(0, 1, 0), 22, 1.0f);
-            b.vfx(p, VfxShape.BRIAR_FX2, at, at.add(0, 1, 0), 30, 3f);
+            b.vfx(p, VfxShape.BLOOM_LAND, CURSED, at, at.add(0, 1, 0), 18, 1f);
             for (LivingEntity t : foes(p, at, 3.2)) { b.hurt(i, p, t, mode, 5f); wound(t, 50, 0); root(t, 30, 2); }
         });
         return true;
@@ -201,9 +253,7 @@ public final class BriarArts {
         double r = 5.5 * k(i, p);
         Vec3 c = GrimoireBook.aim(p, 20);
         b.castCircle(p, 1f);
-        b.vfx(p, VfxShape.BRIAR_FX1, p.getEyePosition(), c, 14, 1.0f);
-        b.vfx(p, VfxShape.BRIAR_FX2, c, c.add(0, 1, 0), 200, (float) r);
-        b.vfx(p, VfxShape.BRIAR_FX3, c, c.add(0, 1, 0), 28, 1.0f);
+        b.vfx(p, VfxShape.BLOOM_GARDEN, CURSED, c, c.add(0, 1, 0), 200, (float) r);
         SpellRuntime.zone(p.serverLevel(), 200, 10, age -> {
             for (LivingEntity t : foes(p, c, r)) {
                 b.hurt(i, p, t, mode, 1.5f);
@@ -211,7 +261,6 @@ public final class BriarArts {
                 t.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 24, 2));
                 if (age % 20 == 0) Nullification.bleed(t, 0.006);
             }
-            if (age > 0 && age % 50 == 0) b.vfx(p, VfxShape.BRIAR_FX3, c, c.add(0, 1, 0), 20, 1.0f);
         });
         return true;
     }
@@ -230,7 +279,7 @@ public final class BriarArts {
             LivingEntity t = prey.get(k);
             AtomicBoolean caught = new AtomicBoolean(false);
             Vec3 dir = t.getBoundingBox().getCenter().subtract(start).normalize();
-            b.vfx(p, VfxShape.BRIAR_FX1, start, t.getBoundingBox().getCenter(), 16, 1.0f);
+            b.vfx(p, VfxShape.BLOOM_VINES, CURSED, p.position(), t.position(), 40, 1f);
             SpellRuntime.bolt(p, start, dir.scale(1.3), 0.7, 30, false, t, (bolt, hit) -> {
                 if (!caught.compareAndSet(false, true)) return;
                 trap(b, i, p, mode, hit, s);
@@ -244,7 +293,7 @@ public final class BriarArts {
         ServerLevel level = p.serverLevel();
         int hold = BalanceLaw.controlTicks(hit, 60);
         root(hit, hold, 9);
-        b.vfx(p, VfxShape.BRIAR_FX2, hit.position(), hit.position().add(0, 1, 0), 60, 1.8f);
+        b.vfx(p, VfxShape.BLOOM_TREE, CURSED, hit.position(), hit.position().add(0, 1, 0), 110, 1f);
         SpellRuntime.zone(level, 20, 4, age -> { if (hit.isAlive()) root(hit, 10, 9); });
         SpellRuntime.later(level, 22, () -> {
             if (!hit.isAlive()) return;
@@ -253,7 +302,6 @@ public final class BriarArts {
                 if (dx == 0 && dz == 0) continue;
                 for (int y = 0; y < 4; y++) put(level, g.offset(dx, y, dz), 100);
             }
-            b.vfx(p, VfxShape.BRIAR_FX3, hit.position(), hit.position().add(0, 2, 0), 34, 1.3f);
             b.hurt(i, p, hit, mode, 14f * Math.min(1.4f, s));
             wound(hit, 100, 1);
             if (!BalanceLaw.isBoss(hit)) { hit.setDeltaMovement(hit.getDeltaMovement().add(0, 0.7, 0)); hit.hurtMarked = true; }
@@ -277,13 +325,12 @@ public final class BriarArts {
         p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 1200, 0));
         p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 200, 0));
         b.castCircle(p, 1.6f);
-        b.vfx(p, VfxShape.BRIAR_FX3, p.position(), p.position().add(0, 2, 0), 40, 1.5f);
-        b.vfx(p, VfxShape.BRIAR_FX2, p.position(), p.position().add(0, 1, 0), 60, (float) r);
-        VfxSpawn.sendFollowing(p.serverLevel(), VfxShape.BRIAR_FX2, p, p.position().add(0, 1, 0), b.color, 1200, 2.0f);
+        follow(p, VfxShape.BLOOM_QUEEN, p.position().add(forward(p)), TRUE, 1200);
         LivingEntity strongest = null;
+        int whips = 0;
         for (LivingEntity t : foes) if (strongest == null || EnergyBridge.power(t) > EnergyBridge.power(strongest)) strongest = t;
         for (LivingEntity t : foes) {
-            b.vfx(p, VfxShape.BRIAR_FX1, p.getEyePosition(), t.getBoundingBox().getCenter(), 12, 1.0f);
+            if (whips++ < 6) b.vfx(p, VfxShape.BLOOM_LASH, TRUE, hand(p), t.getBoundingBox().getCenter(), 22, 1.0f);
             if (t == strongest) {
                 // blue roses: the stronger the victim, the tighter the vines
                 int amp = (int) Math.min(8, 2 + Math.round(EnergyBridge.power(t) * 2));
@@ -307,8 +354,7 @@ public final class BriarArts {
         double r = 9 * k(i, p);
         Vec3 c = p.position();
         b.castCircle(p, 1.5f);
-        b.vfx(p, VfxShape.BRIAR_FX2, c, c.add(0, 1, 0), 400, (float) r);
-        b.vfx(p, VfxShape.BRIAR_FX3, c, c.add(0, 2, 0), 36, 1.4f);
+        b.vfx(p, VfxShape.BLOOM_ROSES, TRUE, c, c.add(0, 1, 0), 400, (float) r);
         SpellRuntime.zone(p.serverLevel(), 400, 20, age -> {
             for (LivingEntity t : foes(p, c, r)) {
                 b.hurt(i, p, t, mode, 3f);
@@ -318,7 +364,6 @@ public final class BriarArts {
                 EnergyBridge.drain(t, p, 0.01);
             }
             for (LivingEntity f : friends(p, c, r)) BalanceLaw.heal(f, f.getMaxHealth() * 0.03f);
-            if (age % 80 == 0) b.vfx(p, VfxShape.BRIAR_FX3, c, c.add(0, 1, 0), 24, 1.0f);
         });
         return true;
     }

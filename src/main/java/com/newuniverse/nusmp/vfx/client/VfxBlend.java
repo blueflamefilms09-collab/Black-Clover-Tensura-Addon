@@ -6,10 +6,11 @@ import com.mojang.blaze3d.systems.RenderSystem;
 /**
  * Blend modes. GL only has blend FACTORS, so the elemental modes (FIRE/WATER/WIND) are a
  * GL blend plus a color grade applied to the vertex color in {@link #grade(int, float)}.
- * Draw order: ALPHA -> WATER -> NEGATIVE -> ADD/FIRE/WIND (glows always land on top).
+ * Draw order: SOLID -> ALPHA -> WATER -> NEGATIVE -> ADD/FIRE/WIND (glows always land on top).
  */
 public enum VfxBlend {
-    ALPHA(0), WATER(1), NEGATIVE(2), ADD(3), FIRE(3), WIND(3);
+    /** Opaque models: no blending, the depth is written, the texture is sampled hard (pixels). Drawn first. */
+    SOLID(-1), ALPHA(0), WATER(1), NEGATIVE(2), ADD(3), FIRE(3), WIND(3);
 
     /** Lower draws first. */
     public final int order;
@@ -17,6 +18,7 @@ public enum VfxBlend {
     VfxBlend(int order) { this.order = order; }
 
     public void apply() {
+        if (this == SOLID) { RenderSystem.disableBlend(); return; }
         RenderSystem.enableBlend();
         switch (this) {
             case ALPHA, WATER -> RenderSystem.defaultBlendFunc();

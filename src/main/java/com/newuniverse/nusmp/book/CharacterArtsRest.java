@@ -58,10 +58,7 @@ public final class CharacterArtsRest {
         float r = 5f * GrimoireBook.size(i, p);
         Vec3 c = GrimoireBook.aim(p, 22);
         b.castCircle(p, 1.1f);
-        fx(p, VfxShape.ELF_CIRCLE, c.add(0, 0.05, 0), c.add(0, 1, 0), BLUE_ROSE, 100, r);                // the outer circle
-        fx(p, VfxShape.ELF_CIRCLE, c.add(0, 0.08, 0), c.add(0, 1, 0), BLUE_DEEP, 100, r * 0.55f);       // the inner circle: two concentric circles
-        fx(p, VfxShape.BRIAR_FX2, c, c.add(0, 1, 0), BLUE_ROSE, 100, r);
-        fx(p, VfxShape.BRIAR_FX3, c, c.add(0, 1, 0), BLUE_ROSE, 24, 1.2f);
+        fx(p, VfxShape.BLUE_ROSE_PARADISE, c, c.add(0, 1, 0), BLUE_ROSE, 100, r * 1.5f);                // as wide as its briars were drawn before; the two circles are in it
         SpellRuntime.zone(p.serverLevel(), 100, 20, age -> {
             if (gone(p)) return;
             int n = 0;
@@ -72,7 +69,6 @@ public final class CharacterArtsRest {
                 t.addEffect(new MobEffectInstance(MobEffects.WEAKNESS, 60, 0));
                 t.removeEffect(MobEffects.WITHER);                                                       // the blue roses drink the curse
             }
-            if (age % 40 == 20) fx(p, VfxShape.BRIAR_FX3, c, c.add(0, 1, 0), BLUE_ROSE, 20, 1.0f);
         });
         return true;
     }
@@ -89,9 +85,7 @@ public final class CharacterArtsRest {
             t.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 0));
             push(t, dir, 0.5, 0.2);
         }
-        b.vfx(p, VfxShape.BRIAR_FX1, a, end, 18, 1.3f * s);
-        fx(p, VfxShape.THREAD_LINE, a, end, RED_ROSE, 16, 1.0f);
-        fx(p, VfxShape.BRIAR_FX3, end, end.add(0, 1, 0), RED_ROSE, 22, 1.1f);
+        b.vfx(p, VfxShape.BLOOM_SPEAR, RED_ROSE, a.add(0, -0.3, 0), end, 20, 1f);
         return true;
     }
 

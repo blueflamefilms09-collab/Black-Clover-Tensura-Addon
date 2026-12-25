@@ -17,6 +17,7 @@ public final class GrimoireRevampConfig {
     private static final ModConfigSpec.DoubleValue SIZE;
     private static final ModConfigSpec.BooleanValue GREAT;
     private static final ModConfigSpec.BooleanValue SPELL_PAGES;
+    private static final ModConfigSpec.BooleanValue SOLID;
 
     static {
         ModConfigSpec.Builder b = new ModConfigSpec.Builder();
@@ -41,6 +42,8 @@ public final class GrimoireRevampConfig {
         SPELL_PAGES = b.comment("An open clover grimoire shows the pages of the spell you have chosen: its picture on the left, its name over the notes on the right (in a devil's book nobody can read it). "
                 + "Off = the same two pages for every spell of a magic, as before. Takes effect at once, no restart.")
                 .define("spellPages", true);
+        SOLID = b.comment("The Briar spells are real 3D models: canes, thorns, leaves and roses with sides and depth. Off = the flat pictures they were made of before. Takes effect with the next spell, no restart.")
+                .define("solidSpells", true);
         b.pop();
         SPEC = b.build();
     }
@@ -70,6 +73,11 @@ public final class GrimoireRevampConfig {
     /** {@code visual.spellPages}, only together with the clover grimoires; true while the file is not loaded. */
     public static boolean spellPages() {
         try { return clover() && SPELL_PAGES.get(); } catch (IllegalStateException notLoaded) { return true; }
+    }
+
+    /** {@code visual.solidSpells} to where the effects read it; called when the file is loaded or changed. */
+    public static void apply() {
+        try { com.newuniverse.nusmp.vfx.SolidSpells.set(SOLID.get()); } catch (IllegalStateException notLoaded) { com.newuniverse.nusmp.vfx.SolidSpells.set(true); }
     }
 
     /** The CI screenshots show both looks; not saved to the file. */

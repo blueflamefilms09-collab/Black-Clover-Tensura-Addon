@@ -169,3 +169,17 @@ The owner: the new books look choppy and pixelated in the inventory and when hel
 - **For a new spell:** add `MAGIC page Name` to `tools/grimoire_revamp/spell_pages/spell_names.txt` (the self-test logs what is missing), run `assign.py`, then `export.py signs`; `by_hand.txt` overrules the words. `SpellSignTest` says what is wrong.
 - **Cost, worst case:** as slice 9: at most 16 spell pages in memory (34 MB), one painted at a time on a background thread, dressing adds a few milliseconds to it. The list (60 KB) is read once. No server work, packets, entities or quads more. Jar + 3.2 MB (packed with `pack.py` after `export.py`, not a dot changed). Jar of this branch about 493 MB, limit 500 MB.
 - **Not checked:** shader packs, a real graphics card, several players at once.
+
+## Slice 11: every Briar spell as a real 3D model (2026-12-25)
+The look is the owner's own pack (`effects/briar_3d`, its films are the quality the rest of the magic is built to). Preview, before next to after: `previews/slice11_briar_3d.jpg`.
+- **NEW:** 19 spells draw as solid models: canes with four sides, thorns, folded leaves, roses with 14 to 24 petals (`vfx/client/layer/BriarBloomLayer.java`, `BriarArt.java`, five textures, 148 KB). 22 shapes appended after `NEW_ORDER`: one per spell, the landing of Briar Leap (`BLOOM_LAND`), and three no spell uses yet (`BLOOM_SEED`, `BLOOM_GRAB`, `BLOOM_STAR_THORN`). `VfxBlend.SOLID`: opaque, writes depth, hard pixels; every other blend works as before.
+- **REPLACED:** the flat Briar pieces of these spells: Briar Strike, Thorn Lash, Creeping Vines, Bleeding Thorn Wall, Rose Scent, Thorn Reflect, Briar Leap, Briar Garden, Corpse-Hunting Briar Tree, Queen of Briars, Rose Garden Bloom, Thorn Spike Row, Thorn Javelin, Bramble Cage, Briar Whirl, Healing Rose, Wild Rose Thicket, Blue Rose Paradise, Scarlet-Braided Battle Spear. `visual.solidSpells = false` in `nusmp/nusmp-grimoire-client.toml` plays the old pieces again (`SolidSpells.old`), without a restart.
+- **KEPT:** damage, cost, cooldowns, reach and when a blow lands. `BRIAR_FX1/2/3` stay for everything else that uses them.
+- **Not the same as in the films:** the thorns of Briar Leap come up where the player lands, not where they aimed, because the blow is there. In the caster's own view the crown and collar of the Queen and the top ring of Thorn Reflect are left out, and the spear flies beside the eye: they stood in front of the lens.
+- **Thorn Javelin** bursts a second time in the picture 20 ticks after it hits. That burst does no damage: it would be a balance change, so the owner decides.
+- **Admin:** `/skilltest` gives the book; self-test `magic.briar_solid` casts all 19 at a foe.
+- **Cost, worst case:** one spell draws at most 1,315 faces (Blue Rose Paradise from inside), hard limit 1,400; most stay under 600. Packets per cast: 1 to 3 as before or fewer (Rose Garden Bloom 1 instead of 7, Wild Rose Thicket 1 instead of 6 pictures); Creeping Vines one for each foe, at most 5; Queen of Briars 1 + at most 6. No entities. All through the existing packet budget, range and distance culling.
+- **Not checked:** shader packs, a real graphics card, a fight with many players.
+
+## Holders for the book: proposal, not in the mod (2026-12-25)
+Six designs made in Blender by `tools/blender/grimoire_holders.py`: `previews/holders_proposal.jpg`. The owner chooses which go in.
