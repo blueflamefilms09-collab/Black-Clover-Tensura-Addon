@@ -30,11 +30,13 @@ public final class FollowerFx {
             + "tempest_impale:46 hollow_galaxy_rain:92 hollow_firmament:80 hollow_hollow_sun_pull:96 hollow_orbit_ring_ward:48 bulwark_gate_of_judgement:46 bulwark_sigil_shockwave:52 "
             + "bulwark_fortress_stands:64 bulwark_tide_breaker:42 eclipse_step:30 lunar_eclipse:52 moonlit_waltz:40 avalanche_fall:46 fault_line:34 monolith_stance:40 veil_palace_garden:100 "
             + "veil_petal_arrow_rain:84 veil_veil_of_light:70 veil_veil_step:40 cosmic_barrage:46 meteor_constellation:76 rift_step:27 annihilation_glaive:58 judgement_lance:44 wing_dive:34 "
-            + "winter_hoarfrost_leap:38 winter_maw_bite:46 winter_white_hunt:80";
+            + "winter_hoarfrost_leap:38 winter_maw_bite:46 winter_white_hunt:80 "
+            + "wtree_the_tree_still_stands:80 totality_path_of_totality:66 heavenpiercer_breach_of_heaven:46 primordial_first_fire_breath:84 firstdawn_lotus_of_first_light:66";
     public static final int MARKS = 4;
     private static final int BITS = 19, MASK = (1 << BITS) - 1;
 
-    public record Move(int index, Active active, int rgb, int ticks) {}
+    /** {@code active} is null while the move has its effect but its follower has no kit yet: then only /multiverse gacha effect plays it. */
+    public record Move(int index, String id, Active active, int rgb, int ticks) {}
     private static final Map<String, Move> BY_ID = new LinkedHashMap<>();
     private static final List<Move> MOVES = new ArrayList<>();
 
@@ -44,7 +46,7 @@ public final class FollowerFx {
         for (KitSpec.Kit k : KitCatalog.ALL) for (KitSpec.Row r : k.rows()) for (Active a : r.actives()) { actives.putIfAbsent(a.id(), a); rgb.putIfAbsent(a.id(), k.rgb()); }
         for (String e : TABLE.split(" ")) {
             String id = e.substring(0, e.indexOf(':'));
-            Move m = new Move(MOVES.size(), actives.get(id), rgb.getOrDefault(id, 0xFFFFFF) | 0xFF000000, Integer.parseInt(e.substring(id.length() + 1)));
+            Move m = new Move(MOVES.size(), id, actives.get(id), rgb.getOrDefault(id, 0xFFFFFF) | 0xFF000000, Integer.parseInt(e.substring(id.length() + 1)));
             MOVES.add(m);
             BY_ID.put(id, m);
         }
@@ -66,7 +68,7 @@ public final class FollowerFx {
         Vec3 from = caster.position(), flat = new Vec3(look.x, 0, look.z), way = spot.subtract(from);
         flat = flat.lengthSqr() < 1e-6 ? Vec3.directionFromRotation(0, caster.getYRot()) : flat.normalize();
         Vec3 to = from.add(flat.scale(0.5));
-        if (aimed(m.active())) {
+        if (m.active() != null && aimed(m.active())) {
             double level = Math.sqrt(way.x * way.x + way.z * way.z);
             if (m.active().arch() == Arch.BURST || m.active().arch() == Arch.PULL || m.active().arch() == Arch.CONTROL) to = level < 0.5 ? from.add(flat.scale(0.5)).add(0, way.y, 0) : spot;
             else to = from.add(flat.scale(range)).add(0, range * (caster instanceof Player ? KitRules.aimSlope(look.y, Math.sqrt(look.x * look.x + look.z * look.z), way.y, level, m.active().arch() == Arch.DASH)

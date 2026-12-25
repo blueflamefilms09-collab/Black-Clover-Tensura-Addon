@@ -53,7 +53,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
         /** The vertices of its last drawn frame. */
         int used = 1000;
         private final long start;
-        private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.file = file(move.active().id()); }
+        private Cast(FollowerFx.Move move, VfxInstance inst, long start) { this.start = start; this.move = move; this.inst = inst; this.file = file(move.id()); }
         /** The file, or null while it is being read (or when it is missing: logged once). */
         public FollowerFxData data() { return file.getNow(null); }
         /** Over, or left behind by a change of world (then its effect is no longer ticked). The clock may step back a little: the server corrects a client that ran ahead. */
@@ -132,7 +132,7 @@ public final class FollowerFxLayer extends AbstractVfxLayer {
     public void onSpawn(VfxInstance inst) {
         FollowerFx.Move m = FollowerFx.move(inst.payload);
         var level = Minecraft.getInstance().level;
-        if (m == null || m.active() == null || level == null) return;
+        if (m == null || level == null) return;
         long now = level.getGameTime();
         Cast c = new Cast(m, inst, now);
         System.arraycopy(marks(inst.payload), 0, c.marks, 0, c.marks.length);

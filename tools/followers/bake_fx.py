@@ -11,6 +11,7 @@ sys.path.insert(0, os.path.join(ART, "_tool"))
 import preview as P
 
 DASH, NEAR, SHARE = 1, 2, 4                              # flags: the effect moves with its caster; its marks sit on allies, not on foes; its marks share the foes there are (a volley)
+TURNS = 16                                               # the file also turns named groups of its follower's look
 FOLLOW = DASH | 8                                        # moves with its caster and turns with the body
 FACE, FACE2, PLATE, BOX, GEM, RING, EYE_RING, BALL, RIM, GLOW, LINE = range(11)
 # active id: (file, target z the preview was drawn for, radius round the target that must not be stretched, flags). Target 0 = round the caster, nothing is moved
@@ -34,14 +35,18 @@ E = {
     "veil_veil_step": ("veil_empress/effects/veil_step.py", 0, 0, 0),
     "cosmic_barrage": ("void_fletcher/effects/cosmic_barrage.py", 0, 0, SHARE), "meteor_constellation": ("void_fletcher/effects/meteor_constellation.py", 12, 9, 0), "rift_step": ("void_fletcher/effects/rift_step.py", 0, 0, 0),
     "annihilation_glaive": ("war_doll/effects/annihilation_glaive.py", 0, 0, 0), "judgement_lance": ("war_doll/effects/judgement_lance.py", 0, 0, 0), "wing_dive": ("war_doll/effects/wing_dive.py", 0, 0, DASH),
+    "wtree_the_tree_still_stands": ("world_tree_guardian/effects/the_tree_still_stands.py", 0, 0, 0), "totality_path_of_totality": ("eclipse_queen/effects/path_of_totality.py", 0, 0, 0), "heavenpiercer_breach_of_heaven": ("heavenpiercer/effects/breach_of_heaven.py", 0, 0, 0),
+    "primordial_first_fire_breath": ("primordial_dragon/effects/the_first_fire.py", 0, 0, 0), "firstdawn_lotus_of_first_light": ("grace_of_the_first_dawn/effects/lotus_of_first_light.py", 0, 0, NEAR),
     "winter_hoarfrost_leap": ("winterfang/effects/hoarfrost_leap.py", 8, 4.5, 0), "winter_maw_bite": ("winterfang/effects/maw_bite.py", 10, 99, 0), "winter_white_hunt": ("winterfang/effects/white_hunt.py", 0, 0, 0),
 }
 # shapes that stand on one foe or ally: (function in the effect file, name of its loop variable, how many places) and the places themselves
 MARKS = {
-    "aurora_borealis_blessing": "ALLIES", "burning_pages": "FOES", "gleipnir_ragnarok_hunt": "FOES", "winter_white_hunt": "FOES", "veil_palace_garden": "FOES", "cosmic_barrage": "FOES", "veil_veil_step": "FOES", "veil_veil_of_light": "ALLY",
+    "firstdawn_lotus_of_first_light": "ALLIES", "aurora_borealis_blessing": "ALLIES", "burning_pages": "FOES", "gleipnir_ragnarok_hunt": "FOES", "winter_white_hunt": "FOES", "veil_palace_garden": "FOES", "cosmic_barrage": "FOES", "veil_veil_step": "FOES", "veil_veil_of_light": "ALLY",
 }
 # The few places that ask where the camera is: baked as shapes that are right from every side
 PATCH = {
+    "breach_of_heaven.py": [("        s = 1 if (m.eye - M) @ (T(am, 1, 1) - T(am, 1, 0)) > 0 else -1; L = lambda a, r: T(a, r, TH * 1.1 * s)\n        e = .05; m.face(", "        L = lambda a, r, s=1: T(a, r, TH * 1.1 * s)\n        e = .05; m.face([L(a0 + e * 2, .5, -1), L(a0 + e, r0 * .97, -1), L(a0, r0, -1), L(a0, .06, -1)], SUN, None); m.face(")],
+    "lotus_of_first_light.py": [("        A = V(*A); x = ", "        ally = A; A = V(*A); x = "), ("    # 4 seeds of light", "    ally = None\n    # 4 seeds of light")],      # which ally a shape belongs to
     "wind.py": [("    side = f if f @ (m.eye - at(95)) > 0 else -f\n    for sg in (1, -1): plate(", "    for side, sg in ((f, 1), (f, -1), (-f, 1), (-f, -1)): plate("), ("m.gem(at(83.2) + side * 1.9 * w", "m.gem(at(83.2) + f * 1.9 * w")],
     "hollow_firmament.py": [("            near = .36 if sum((m.eye[i] - mid[i]) * o[i] for i in range(3)) > 0 else -.36 ", "            near = -.36 ")],
     "hollow_sun_pull.py": [("away = norm(add(C, tuple(m.eye), -1)); far = sqrt(sum((C[i] - m.eye[i]) ** 2 for i in range(3))); m.ball(add(C, away, r), r * (1.05 + r / far), LILAC, 1, 1, 1, 16)", "m.rim(C, r, LILAC, 16)")],
@@ -154,6 +159,16 @@ def euler(r):
     return math.atan2(R[2, 1], R[2, 2]), y, math.atan2(R[1, 0], R[0, 0])
 
 LIMBS = ("arm_r", "arm_l", "leg_r", "leg_l", "head", "body")
+smooth = lambda x: (lambda x: x * x * (3 - 2 * x))(max(0., min(1., x)))
+def bow_shot(t):
+    """the approved shot stands sideways, which a follower cannot: the bow arm points forward, the other hand draws and lets go at tick 14"""
+    k = smooth(t / 5) * (1 - smooth((t - 30) / 12)); d = smooth((t - 4) / 8) if t < 14 else 1 - smooth((t - 14) / 3); r = smooth((t - 14) / 3) * (1 - smooth((t - 24) / 10))
+    return {"arm_r": [34 + 56 * k, 8 - 8 * k, 0], "arm_l": [-6 + 98 * k - 34 * r, 8 - 8 * k + 34 * r, (52 + 14 * d) * k * (1 - r)]}, {"weapon": (0, 0, BOW_ROLL * k)}
+BOW_ROLL = 88
+# what the preview sheet did with the follower itself: (the limbs, turns of its named groups in degrees)
+FOLLOWER = {"heavenpiercer_breach_of_heaven": lambda e, t: bow_shot(t), "primordial_first_fire_breath": lambda e, t: (None, e.turns(t)),
+            "firstdawn_lotus_of_first_light": lambda e, t: (lambda p: ({**p, **{a: [p[a][0], 0, 16 - 3.5 * (p[a][0] - 50) / 27] for a in ("arm_r", "arm_l")}}, {}))(e.pose0(t))}      # both hands stay at the lotus while they lift it
+
 def poses(e, n):
     """per limb the angles at every tick (unwrapped so the game can slide between them), the lift of the whole body, and which worn pieces are away while the effect shows them big"""
     if not hasattr(e, "pose"): return [], [0.] * (n + 1), []
@@ -166,7 +181,7 @@ def poses(e, n):
             if l.endswith("_l"): r[1], r[2] = -r[1], -r[2]
             rows.append(euler(r))
         out.append((i, np.unwrap(np.array(rows), axis=0)))
-    lift = [float(p["root"][0]) if "root" in p else 0. for p in all_]; H = getattr(e, "HIDE", None); away = {}
+    lift = [float(p["root"][0]) if "root" in p else 0. for p in all_]; H = getattr(e, "HIDE", None); H = None if isinstance(H, int) else H; away = {}      # one effect has a colour of that name
     for t in range(n + 1):
         for g in (H(t) if callable(H) else H[2] if H and H[0] <= t <= H[1] else ()): away.setdefault(g, []).append(t)
     if hasattr(e, "SENT"): away["lantern"] = [t for t in range(n + 1) if e.SENT(t)]
@@ -204,12 +219,18 @@ def bake(name):
             if tr and tr[-1][-1][0] != t - 1: tr.append([])
             if not tr: tr.append([])
             tr[-1].append((t, kind, a, b, mark, nums, cols))
+    turns = {}
+    if name in FOLLOWER:
+        e.pose0 = getattr(e, "pose", None); all_ = [FOLLOWER[name](e, float(t)) for t in range(n + 1)]
+        if all_[0][0]: e.pose = lambda t: all_[t][0]
+        for q in all_[0][1]: turns[q] = np.radians([a[1][q] for a in all_])                     # a turn in the model's own space is a ModelPart turn as it stands
     w = io.BytesIO(); W = lambda f, *v: w.write(struct.pack(">" + f, *v)); limbs, lift, away = poses(e, n)
-    W("Bhffb", 1, n, z, rigid if z else 0, flags); places = [] if marks is None else [(float(p[0]), float(p[-1] if len(p) != 3 else p[2])) for p in marks]; W("b", len(places)); [W("ff", *p) for p in places]
+    W("Bhffb", 1, n, z, rigid if z else 0, flags | (TURNS if turns else 0)); places = [] if marks is None else [(float(p[0]), float(p[-1] if len(p) != 3 else p[2])) for p in marks]; W("b", len(places)); [W("ff", *p) for p in places]
     W("b", len(limbs))
     for i, rows in limbs: W("b", i); [W("hhh", *(int(round(max(-32, min(32, x)) * 1000)) for x in r)) for r in rows]
     W("b", int(any(lift))); any(lift) and [W("h", int(round(x * 1000))) for x in lift]
     W("b", len(away)); [(W("b", len(g)), w.write(g.encode()), W("hh", a, b)) for g, a, b in away]
+    if turns: W("b", len(turns)); [(W("b", len(g)), w.write(g.encode()), [W("hhh", *(int(round(x * 1000)) for x in r)) for r in rows]) for g, rows in turns.items()]
     runs = [r for v in tracks.values() for r in v]; runs.sort(key=lambda r: r[0][0]); W("H", len(runs)); total = 0
     for r in runs:
         t0, kind, a, b, mark, nums, cols = r[0]; X = np.stack([q[5] for q in r]); C = np.array([[c >> s & 255 for c in q[6] for s in (24, 16, 8, 0)] for q in r], float)

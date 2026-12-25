@@ -36,7 +36,7 @@ public final class GachaCommand {
                 .then(Commands.literal("card").then(Commands.argument("player", EntityArgument.player()).then(Commands.argument("card", StringArgumentType.word())
                         .suggests((c, b) -> SharedSuggestionProvider.suggest(GachaCards.ALL.stream().map(GachaCards.Card::id), b)).executes(GachaCommand::card))))
                 .then(Commands.literal("effect").then(Commands.argument("move", StringArgumentType.word())
-                        .suggests((c, b) -> SharedSuggestionProvider.suggest(FollowerFx.moves().stream().map(m -> m.active().id()), b)).executes(GachaCommand::effect)))
+                        .suggests((c, b) -> SharedSuggestionProvider.suggest(FollowerFx.moves().stream().map(FollowerFx.Move::id), b)).executes(GachaCommand::effect)))
                 .then(Commands.literal("reset").then(Commands.argument("player", EntityArgument.player()).executes(c -> rolls(c, 100000))));
     }
 
@@ -98,12 +98,12 @@ public final class GachaCommand {
     private static int effect(CommandContext<CommandSourceStack> c) throws com.mojang.brigadier.exceptions.CommandSyntaxException {
         ServerPlayer p = c.getSource().getPlayerOrException();
         FollowerFx.Move m = FollowerFx.of(StringArgumentType.getString(c, "move"));
-        if (m == null || m.active() == null) { c.getSource().sendFailure(Component.literal("There is no such move.")); return 0; }
+        if (m == null) { c.getSource().sendFailure(Component.literal("There is no such move.")); return 0; }
         LivingEntity caster = GachaService.followers(p).stream().filter(f -> f.level() == p.level() && f.distanceToSqr(p) < 48 * 48).min(Comparator.comparingDouble(f -> f.distanceToSqr(p))).map(f -> (LivingEntity) f).orElse(p);
         Vec3 look = caster.getLookAngle(), flat = new Vec3(look.x, 0, look.z).normalize();
         List<LivingEntity> marks = p.serverLevel().getEntitiesOfClass(LivingEntity.class, caster.getBoundingBox().inflate(12), e -> e != caster && e != p);
-        VfxSpawn.send(p.serverLevel(), FollowerFx.payload(m, caster, look, caster.position().add(flat.scale(8)), Math.max(4, m.active().range()), marks, (float) Math.max(2, m.active().radius())));
-        c.getSource().sendSuccess(() -> Component.literal("Played " + m.active().id() + " on " + caster.getName().getString() + "."), false);
+        VfxSpawn.send(p.serverLevel(), FollowerFx.payload(m, caster, look, caster.position().add(flat.scale(8)), m.active() == null ? 8 : Math.max(4, m.active().range()), marks, m.active() == null ? 4f : (float) Math.max(2, m.active().radius())));
+        c.getSource().sendSuccess(() -> Component.literal("Played " + m.id() + " on " + caster.getName().getString() + "."), false);
         return 1;
     }
 }

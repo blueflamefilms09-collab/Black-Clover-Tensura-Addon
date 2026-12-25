@@ -31,7 +31,7 @@ class FollowerLookTest {
         src = src.substring(src.indexOf("IDS = Set.of("), src.indexOf("WHOLE ="));
         Set<String> named = new HashSet<>();
         for (var m = java.util.regex.Pattern.compile("\"([a-z_]+)\"").matcher(src); m.find(); ) named.add(m.group(1));
-        assertEquals(16, named.size());
+        assertEquals(21, named.size());
         assertEquals(named, all().keySet());
         for (String id : named) assertTrue(Files.exists(PICTURES.resolve(id + ".png")) && Files.exists(PICTURES.resolve(id + "_look.png")), id);
     }
@@ -78,13 +78,32 @@ class FollowerLookTest {
         assertEquals(20f, FollowerLookPose.clicks(19.9f, 10), 1e-4f);
     }
 
+    /** The breath of the dragon opens the jaw, and the jaw closes again once the move no longer turns it. */
+    @Test
+    void aMoveTurnsTheGroupItNames() throws IOException {
+        FollowerLookData d = all().get("primordial_dragon");
+        FollowerFxData fx;
+        try (var in = Files.newInputStream(ASSETS.resolve("follower_fx/primordial_first_fire_breath.fx.gz"))) { fx = FollowerFxData.read(in); }
+        int jaw = 0;
+        while (!d.name(jaw).equals("jaw")) jaw++;
+        FollowerLookPose p = new FollowerLookPose();
+        p.cast[jaw * 3] = fx.slide(fx.turns.get("jaw"), 0, 45f);
+        p.set(d, new float[18], 0f, 0f, false);
+        assertEquals(26 - 14, Math.toDegrees(Math.atan2(p.m[jaw * 12 + 9], p.m[jaw * 12 + 10])), 1.5);
+        java.util.Arrays.fill(p.cast, 0f);
+        p.set(d, new float[18], 0f, 0f, false);
+        assertEquals(1f, p.m[jaw * 12 + 10], 1e-5f);
+    }
+
     @Test
     void movesTakeAwayPiecesThatExist() throws IOException {
         Set<String> pieces = new HashSet<>();
         for (FollowerLookData d : all().values()) for (int g = 0; g < d.groups(); g++) pieces.add(d.name(g));
         try (var files = Files.list(ASSETS.resolve("follower_fx"))) {
             for (Path f : files.toList()) try (var in = Files.newInputStream(f)) {
-                for (FollowerFxData.Away a : FollowerFxData.read(in).away) assertTrue(pieces.contains(a.group()), f.getFileName() + " " + a.group());
+                FollowerFxData d = FollowerFxData.read(in);
+                for (FollowerFxData.Away a : d.away) assertTrue(pieces.contains(a.group()), f.getFileName() + " " + a.group());
+                assertTrue(pieces.containsAll(d.turns.keySet()), f.getFileName() + " " + d.turns.keySet());
             }
         }
     }

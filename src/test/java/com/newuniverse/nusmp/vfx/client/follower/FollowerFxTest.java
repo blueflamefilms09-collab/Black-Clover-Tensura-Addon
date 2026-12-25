@@ -20,6 +20,8 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** The baked follower effects: every move has its file, the game's player draws what the approved pictures drew, and no effect passes the limit of faces. */
 class FollowerFxTest {
     private static final Path DIR = Path.of("src/main/resources/assets/anime_multiverse/follower_fx");
+    /** Their followers have a look and this one move, and no kit yet: take the name out when its kit goes in. */
+    private static final Set<String> NO_KIT = Set.of("wtree_the_tree_still_stands", "totality_path_of_totality", "heavenpiercer_breach_of_heaven", "primordial_first_fire_breath", "firstdawn_lotus_of_first_light");
     private static final Map<String, FollowerFxData> READ = new HashMap<>();
 
     private static FollowerFxData data(String id) {
@@ -46,7 +48,7 @@ class FollowerFxTest {
     @Test
     void everyMoveHasItsFileItsLengthAndItsRow() throws IOException {
         Map<String, Integer> table = table();
-        assertEquals(52, table.size());
+        assertEquals(57, table.size());
         assertTrue(table.size() <= 64, "the number of the move has 6 bits");
         Set<String> files = new HashSet<>();
         try (var s = Files.list(DIR)) { s.forEach(p -> files.add(p.getFileName().toString().replace(".fx.gz", ""))); }
@@ -54,7 +56,7 @@ class FollowerFxTest {
         StringBuilder rows = new StringBuilder();
         for (String r : List.of("Sr", "Ssr", "Sssr", "Ur", "Sur")) rows.append(Files.readString(Path.of("src/main/java/com/newuniverse/nusmp/skill/kit/KitRows" + r + ".java")));
         for (var e : table.entrySet()) {
-            assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0, "no active " + e.getKey());
+            assertTrue(rows.indexOf("a(\"" + e.getKey() + "\"") >= 0 || NO_KIT.contains(e.getKey()), "no active " + e.getKey());
             assertEquals(e.getValue(), data(e.getKey()).ticks, e.getKey());
         }
     }

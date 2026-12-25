@@ -29,12 +29,16 @@ final class LookShot {
 
     private static final List<Entity> OUT = new ArrayList<>();      // server thread only
     private static List<String> cards;
+    /** The moves of the followers that have a look but no kit yet. */
+    private static final java.util.Map<String, String> NO_KIT = new java.util.TreeMap<>(java.util.Map.of("wtree_the_tree_still_stands", "world_tree_guardian", "totality_path_of_totality", "eclipse_queen",
+            "heavenpiercer_breach_of_heaven", "heavenpiercer", "primordial_first_fire_breath", "primordial_dragon", "firstdawn_lotus_of_first_light", "grace_of_the_first_dawn"));
     private static int step = -1, part;
 
     /** One step; returns the ticks to wait before the next, or -1 when the scene is over. */
     static int next(Minecraft mc) {
         if (cards == null) {
-            cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).toList();
+            cards = KitCatalog.ALL.stream().map(k -> k.card()).filter(c -> GachaCards.index(c) >= 0).collect(java.util.stream.Collectors.toCollection(ArrayList::new));
+            cards.addAll(NO_KIT.values());
             mc.options.setCameraType(CameraType.FIRST_PERSON);
             mc.options.hideGui = true;
             net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingHealEvent e) -> told(e.getEntity(), "healed " + e.getAmount()));
@@ -83,12 +87,12 @@ final class LookShot {
             server(mc, sp -> {
                 if (OUT.size() < 2 || !(OUT.get(0) instanceof GachaFollowerEntity f) || !(OUT.get(1) instanceof LivingEntity foe)) return;
                 Vec3 look = foe.position().subtract(f.position()).normalize();
-                VfxSpawn.send(sp.serverLevel(), FollowerFx.payload(m, f, look, foe.position(), 7, List.of(foe), (float) Math.max(2, m.active().radius())));
+                VfxSpawn.send(sp.serverLevel(), FollowerFx.payload(m, f, look, foe.position(), 7, List.of(foe), m.active() == null ? 4f : (float) Math.max(2, m.active().radius())));
             });
             part = 3;
             return Math.round(m.ticks() * 0.4f);
         }
-        ClientShot.shot(mc, "fx_" + m.active().id() + (part == 3 ? "_1" : "_2"));
+        ClientShot.shot(mc, "fx_" + m.id() + (part == 3 ? "_1" : "_2"));
         part = part == 3 ? 4 : 0;
         return part == 4 ? Math.round(m.ticks() * 0.3f) : 1;
     }
@@ -204,8 +208,8 @@ final class LookShot {
     }
 
     private static String owner(FollowerFx.Move m) {
-        for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
-        return cards.get(0);
+        if (m.active() != null) for (var k : KitCatalog.ALL) for (var r : k.rows()) if (r.actives().contains(m.active())) return k.card();
+        return NO_KIT.getOrDefault(m.id(), cards.get(0));
     }
 
     private static int seen;

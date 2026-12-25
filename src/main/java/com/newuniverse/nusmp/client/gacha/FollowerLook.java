@@ -50,7 +50,7 @@ public final class FollowerLook {
 
     private static final Logger LOG = com.mojang.logging.LogUtils.getLogger();
     private static final Set<String> IDS = Set.of("aurora_maid", "cinder_sage", "clockwork", "crimson_sovereign", "dawnbreaker", "ember_archmage", "fenrir", "gale_lancer", "hollow_star", "last_bulwark", "moonblade", "stonehide",
-            "veil_empress", "void_fletcher", "war_doll", "winterfang");
+            "veil_empress", "void_fletcher", "war_doll", "winterfang", "world_tree_guardian", "eclipse_queen", "heavenpiercer", "primordial_dragon", "grace_of_the_first_dawn");
     private static final int WHOLE = 8, SIMPLER = 16;
     private static final float WHOLE_WITHIN_SQR = 24 * 24, SIMPLE_BEYOND_SQR = 48 * 48;
     private static final Map<String, CompletableFuture<FollowerLookData>> FILES = new HashMap<>();
@@ -207,10 +207,17 @@ public final class FollowerLook {
                 limbs[i].set(pose.last().pose());
                 pose.popPose();
             }
-            moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
-            boolean mine = FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
             FollowerFxLayer.Cast cast = FollowerFxLayer.cast(e.getId());
             FollowerFxData fx = cast == null ? null : cast.data();
+            boolean turns = fx != null && !fx.turns.isEmpty();
+            if (turns) for (int g = 0; g < d.groups(); g++) {
+                float[] r = fx.turns.get(d.name(g));
+                float t = cast.time(partial), w = Mth.clamp((fx.ticks - t) / 3f, 0f, 1f);
+                if (r != null) for (int a = 0; a < 3; a++) moved.cast[g * 3 + a] = fx.slide(r, a, t) * w;
+            }
+            moved.set(d, limb, age, Math.min(1f, speed), detail < 2);
+            if (turns) java.util.Arrays.fill(moved.cast, 0f);
+            boolean mine = FollowerGear.ownWeapon(e.cardInfo(), e.getMainHandItem()), other = FollowerGear.ownWeapon(e.cardInfo(), e.getOffhandItem());
             for (int g = 0; g < d.groups(); g++) {
                 float[] m = moved.m;
                 int o = g * 12;

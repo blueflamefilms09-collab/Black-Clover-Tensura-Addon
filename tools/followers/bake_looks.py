@@ -53,6 +53,22 @@ GROUPS = {
                  g("tail", (*AB, 3, 4), (4, 0, 0), 48, out=1, pivot=(0, 14.5, 3.2), walk=(3, (1.1, 0, 0), 70)), g("tail", (*AB, 5, 6), (4, 0, 0), 48, 8, out=1, parent=8)],
     "winterfang": [g("tail", (*B, 0, 99), (0, 7, 0), 45, pivot=(0, 12, 3.5), walk=(5, (0, .4, 0), 45)), g("mane", (*H, 19, 22), (4, 0, 0), 52, out=1, pivot=(0, 30, 4.5)), g("mane", (*H, 23, 27), (4, 0, 0), 52, 8, out=1, pivot=(0, 30, 4.5)),
                    g("braid", (*H, 28, 31), (4, 0, 6), 38, pivot=(-4.9, 28, -4.3)), g("streamer", (*AB, 8, 8), (7, 0, 0), 32, out=1, pivot=(-3, 22, 3), walk=(4, (18, 0, 0), 1))],
+    # group 1 of the 30 newer cards (their DESIGN.md gives the turns in the model's own space: y and z change sign here)
+    "world_tree_guardian": [g("leaves", (*H, 12, 13), (0, 0, -3), 120, pivot="middle"), g("leaves", (*H, 14, 15), (0, 0, -3), 120, 60, pivot="middle"), g("tree", (*B, 3, 5), (0, 0, -2), 60, -10, pivot=(-11.9, 27.8, .9)), g("tree", (*B, 6, 7), (0, 0, -3), 60, -19, pivot=(-6.9, 27.4, -2.9)),
+                            g("beard", (*H, 28, 32), (2, 0, 0), 120, -11, pivot=(0, 25.6, -4.6)), g("moustache", (*H, 25, 26), (0, 0, -1.5), 120, -23, pivot=(0, 25.9, -5)), g("hair", (*H, 20, 24), (1.5, 0, 0), 120, -6, out=1), g("water", (*B, 8, 9), bob=(0, -.5, 0), bobT=60),
+                            g("chain", (*AB, 9, 9), (0, 0, -5), 60, -4, walk=(3, (-.5, 0, 0), 60)), *(g("skirt", (*b, i, i), sw, 120, -34, out=1) for b, s in ((RL, -1), (LL, 1)) for i, sw in enumerate(((-3, 0, 0), (0, 0, 3 * s), (3, 0, 0))))],
+    "eclipse_queen": [g("crystals", (*H, 29, 30), (0, 0, 6), 34, pivot=(0, 26.4, -4.9)), g("locks", (*H, 35, 38), (0, 0, 3), 66, pivot=(0, 30.4, -3)), g("mane", (*H, 39, 57), (4, 0, 2.5), 70, pivot=(0, 31.2, 4.4), walk=(4, (8, 0, 0), 1)), g("rim", (*B, 1, 8), pivot=(0, 33, 7.9), spin=((0, 0, 1), .225, 0)),
+                      g("shards", (*AB, 5, 6), (-5, 0, 0), 40, out=1, pivot=(5.4, 12.8, -2.4)), g("shards", (*AB, 7, 7), (-5, 0, 0), 40, 14, out=1, pivot=(-5.4, 12.8, -2.4)), g("train", (*AB, 8, 11), (4, 0, 0), 64, out=1, pivot=(0, 12.6, 3), walk=(4, (18, 0, 0), 1)), g("moon", (*LA, 4, 6), pivot=(5.6, 11.8, -4.9), spin=((0, 1, 0), 2.25, 0), bob=(0, .5, 0), bobT=80)],
+    "heavenpiercer": [g("hair", "sway_tail_root", (0, 0, 4), 64, walk=(4, (10, 0, 0), 1)), g("hair", "sway_tail_mid", (0, 0, 7), 64, 8, parent=0), g("hair", "sway_curls", (0, 0, 6), 46), g("braid", "sway_braid", (0, 0, 5), 52), g("earrings", "sway_earrings", (0, 0, 8), 30),
+                      g("mantle", "sway_mantle_low", (5, 0, 0), 90, out=1, walk=(4, (6, 0, 0), 1)), g("mantle", "sway_mantle_top", (3, 0, 0), 90, -10, out=1), g("wing", "sway_wing_r", (0, 0, -6), 90, out=1), g("wing", "sway_wing_l", (0, 0, 6), 90, 12, out=1),
+                      *(g("shard", f"float_shard_{i}", pivot="middle", spin=((0, 1, 0), 2, 0), bob=(0, 1, 0), bobT=T, bobLate=20 * i) for i, T in enumerate((60, 69, 78))), g("lapel", "sway_lapel", (-3, 0, 0), 70, out=1),
+                      # the front cloths lie on the thighs: each side goes with its own leg, the middle one with whichever is in front
+                      *(g("front", ("armour", "sway_front", i, i), (-4, 0, 0), T, out=1, pivot=(x, 12, -3), walk=(w, (-1.15, 0, 0), 75)) for i, T, x, w in ((0, 58, 0, 3), (1, 62, -2.6, 1), (2, 66, 2.6, 2))),
+                      g("coat", "sway_coat", (4, 0, 0), 76, out=1, walk=(3, (.7, 0, 0), 70)), g("coat", "sway_coat_end", (8, 0, 0), 76, 8, out=1, parent=16), g("chain", "sway_chain", (0, 0, 9), 40, walk=(1, (-1.15, 0, 0), 75))],
+    "primordial_dragon": [g("jaw", "jaw", (4, 0, 0), 40), g("wing_r", "wing_r", (0, -7, -4), 80), g("wing_l", "wing_l", (0, 7, 4), 80), g("hand_r", "hand_r", (0, -9, -3), 80, 10, parent=1), g("hand_l", "hand_l", (0, 9, 3), 80, 10, parent=2),
+                          *(g(f"tail_{k + 1}", f"tail_{k + 1}", (1.5, -3 - k, 0), 80, 8 * k, parent=4 + k if k else None, walk=(5, (0, .12, 0), 45)) for k in range(6))],
+    "grace_of_the_first_dawn": [g("wing", (*B, 0, 11), (2, -7, -3), 80, pivot=(-2.2, 18.5, 3.8)), g("wing", (*B, 12, 23), (2, 7, 3), 80, pivot=(2.2, 18.5, 3.8)), g("hair", (*H, 27, 36), (4, 0, -1.5), 70, -11, pivot=(0, 32, 4), walk=(4, (8, 0, 0), 1)), g("locks", (*H, 15, 26), (3, 0, -2), 64, -20, pivot=(0, 31, 2)),
+                                g("ribbon", (*AB, 3, 4), (9, -5, -9), 56, -4, pivot=(-4.6, 12.4, 1), walk=(4, (14, 0, 0), 1)), g("ribbon", (*AB, 5, 6), (9, 5, 9), 62, -14, pivot=(4.6, 12.4, 1), walk=(4, (14, 0, 0), 1)), g("crown", (*H, 37, 48), (0, 0, -2.5), 120, pivot=(0, 29.5, 5))],
 }
 # where: spec file, and the module with the follower's own drawing class; swing = share of the vanilla walk swing of the right / left arm; out = degrees the arm goes out per degree it swings back
 L = {
@@ -60,6 +76,8 @@ L = {
     "dawnbreaker": ("after.json", "render.py", (.5, .8), (0, 0)), "ember_archmage": ("source/after.json", None, (.5, 1), (0, 0)), "fenrir": ("source/after.json", "source/sheet.py", (.5, 1), (0, 0)), "gale_lancer": ("source/after.json", "source/sheets.py", (.5, 1), (0, 0)),
     "hollow_star": ("source/after.json", None, (.4, 1), (0, 0)), "last_bulwark": ("source/after.json", "source/sheet.py", (.5, 1), (0, 0)), "moonblade": ("after.json", "render.py", (.5, .5), (0, 0)), "stonehide": ("source/after.json", "source/sheet.py", (.5, .5), (0, 0)),
     "veil_empress": ("source/after.json", "source/sheet.py", (.5, 1), (0, 0)), "void_fletcher": ("after.json", "figure.py", (.5, 1), (0, 0)), "war_doll": ("source/look_after.json", "source/doll.py", (.5, 1), (0, 0)), "winterfang": ("source/after.json", "source/sheet.py", (.5, .5), (0, 0)),
+    "world_tree_guardian": ("source/after.json", "source/sheet.py", (.5, .3), (0, 0)), "eclipse_queen": ("source/after.json", None, (.4, .2), (0, 0)), "heavenpiercer": ("source/after.json", "source/figure.py", (.5, 1), (0, 0)), "primordial_dragon": ("source/a.json", "source/sheet.py", (.5, 1), (0, 0)),
+    "grace_of_the_first_dawn": ("source/after.json", "source/render.py", (0, 0), (0, 0)),                  # both hands hold the lotus: the arms do not swing
 }
 
 def module(card, path):
@@ -140,16 +158,22 @@ class Look:
     # ------------------------------------------------ what is in the hands
     def weapon(self):
         c, s = self.card, self.spec; W = lambda *p: os.path.join(ART, "weapons", *p)
-        f = self.m.Fletcher(self.spec_path) if c == "void_fletcher" else self.m.Maid(self.spec_path) if c == "aurora_maid" else self.m.F(self.spec_path) if c == "stonehide" else self.m.Lancer(self.spec_path) if c == "gale_lancer" else self.P.Follower(self.spec_path)
+        f = self.m.Fletcher(self.spec_path) if c == "void_fletcher" else self.m.Maid(self.spec_path) if c == "aurora_maid" else self.m.F(self.spec_path) if c in ("stonehide", "world_tree_guardian") else self.m.rest() if c == "heavenpiercer" else self.m.Grace(self.spec_path) if c == "grace_of_the_first_dawn" else self.m.Lancer(self.spec_path) if c == "gale_lancer" else self.P.Follower(self.spec_path)
         if c == "aurora_maid":
             for (hand, point, spin, quads), what in zip(f.items, s["held"]):
                 grp = self.group(what, hand, pivot=point, sway=(6, 0, 3) if what == "lantern" else (0, 0, 0), T=44, hang=2, held=1 if hand == "arm_r" else 2); self.pulses.append(("FFFFFF", .12, .5, 1.)); P0 = np.concatenate([q[1] for q in quads]).mean(0)
                 for _, p, uv, tex, mode in quads:
                     p = p @ spin.T + point; n = np.cross(p[2] - p[0], p[3] - p[1]); self.solid(grp, p, np.asarray(uv, float), self.image((what, tex.shape, int(tex.sum())), tex), n, 2 if mode == "add" else 0, len(self.pulses) - 1)
             return
+        if c == "grace_of_the_first_dawn":                                          # level between both palms: it goes with the right arm, which the left one mirrors
+            w = s["weapons"][0]; at = V(*w["at"]) / 16; pv = self.pivot["arm_r"] * (1, 1, -1) / 16; mid = (at - pv) @ self.P.turn(s["pose"]["arm_r"]) + pv; o, light = mesh_file(self.at(w["mesh"]))[1:]; self.pulses.append(light)
+            base = self.group("weapon", "arm_r", pivot=mid, hang=2, held=1); sun = self.group("weapon", "arm_r", parent=base, pivot=mid + V(*o[3][:3]) / 40, axis=(0, 1, 0), speed=o[3][6], held=1); T, G = (self.image(k, Image.open(self.at(w[k]))) for k in ("tex", "glow"))
+            for n, p, uv, _, mode in f.lotus: p = p - at + mid; self.solid(sun if n == "sun" else base, p, uv, G if mode == "add" else T, np.cross(p[2] - p[0], p[3] - p[1]), 2 if mode == "add" else 0, len(self.pulses) - 1)
+            return
         items = [(w.get("hand", "r"), self.at(w["mesh"]), self.at(w["tex"]), self.at(w["glow"])) for w in s.get("weapons", [])] + [(w["hand"], *(self.at(w["mesh"] + e) for e in (".txt", ".png", "_glow.png"))) for w in s.get("held", [])]
         if c in ("fenrir", "veil_empress"): items = [("r", *(W("veilbow_brokenbond", "mesh", ("brokenbond" if c == "fenrir" else "veilbow") + e) for e in (".txt", ".png", "_glow.png")))]
-        placed = f.parts
+        placed = f.bow if c == "heavenpiercer" else f.parts
+        if c == "heavenpiercer": b = self.at("../weapon/heavenpiercer_bow"); items = [("r", b + ".txt", b + ".png", b + "_glow.png")]
         if c == "gale_lancer": a = math.radians(self.m.HOLD); tip, edge = V(0, math.cos(a), math.sin(a)), V(0, -math.sin(a), math.cos(a)); M = np.stack([-edge, tip, np.cross(-edge, tip)], 1); placed = [("arm_r", p @ M.T + self.m.FIST, *r) for p, *r in f.weapon]
         for hand, mesh, tex, glow in items:
             limb = "arm_" + hand; Q, orbit, light = mesh_file(mesh); k = next((i for i, q in enumerate(Q) if q[0] != 0), len(Q)); want = [q[:, 3:5] for _, q in Q[:k]]; im = Image.open(tex); scale = im.width / 128
@@ -157,7 +181,7 @@ class Look:
             mine = [q for q in placed if q[0] == limb and q[3].shape[1] == im.width]; i0 = next(i for i in range(len(mine)) if len(mine) - i >= k and all(np.abs(mine[i + j][2] - want[j] * scale).max() < .02 for j in range(min(k, 12)))); same = lambda j: i0 + j < len(mine) and np.abs(mine[i0 + j][2] - Q[j][1][:, 3:5] * scale).max() < .02; thin = lambda n: (lambda v: v[2] < .01 * v[0])(np.linalg.svd((lambda a: a - a.mean(0))(np.concatenate([q[:, :3] for _, q in Q[:n]])))[1])
             if thin(k): k = next((j for j in range(len(Q)) if not same(j)), len(Q))      # a shield whose first quads lie in one plane does not say which way is out
             a = np.concatenate([q[:, :3] for _, q in Q[:k]]); assert not thin(k), (c, 'flat'); b = np.concatenate([mine[i0 + j][1] for j in range(k)]); A = np.linalg.lstsq(np.c_[a, np.ones(len(a))], b, rcond=None)[0]; err = np.abs(np.c_[a, np.ones(len(a))] @ A - b).max(); assert err < 2e-3, (c, mesh, err)
-            put = lambda p: np.c_[p, np.ones(len(p))] @ A; T, G = self.image(tex, im), self.image(glow, Image.open(glow)); cap = .3 if c == "winterfang" else 1.; self.pulses.append((light[0], light[1], light[2] * cap, light[3] * cap)); pulse = len(self.pulses) - 1; held = 1 if hand == "r" else 2; base = self.group("weapon", limb, held=held); turning = {}
+            put = lambda p: np.c_[p, np.ones(len(p))] @ A; T, G = self.image(tex, im), self.image(glow, Image.open(glow)); cap = .3 if c == "winterfang" else 1.; self.pulses.append((light[0], light[1], light[2] * cap, light[3] * cap)); pulse = len(self.pulses) - 1; held = 1 if hand == "r" else 2; base = self.group("weapon", limb, pivot=self.m.GRIP if c == "heavenpiercer" else V(0, 0, 0), held=held); turning = {}
             handed = np.sign(np.linalg.det(A[:3]))
             for l, q in Q:
                 if c == "last_bulwark" and l > 2: continue                         # the rune ring stays off, as in the approved picture
@@ -209,7 +233,7 @@ class Look:
         for q in self.quads: runs.setdefault((2 if q[0] == 2 else 0, q[1]), []).append(q)
         w("b", len(runs)); size = V(*self.size)
         for (mode, pulse), qs in sorted(runs.items()):
-            qs.sort(key=lambda q: -q[7]); area = np.cumsum([q[7] for q in qs]); cut = lambda s: int(np.searchsorted(area, area[-1] * s) + 1); w("bbHHH", mode, pulse, len(qs), min(len(qs), cut(.97)), min(len(qs), cut(.85)))
+            qs.sort(key=lambda q: -q[7]); area = np.cumsum([q[7] for q in qs]); cut = lambda s: int(np.searchsorted(area, area[-1] * s) + 1); w("bbHHH", mode, pulse, len(qs), min(len(qs), cut(.97)), min(len(qs), cut(.85), 420))
             for q in qs: w("bb", q[2], q[0] == 1); w("3b", *(np.round(q[6] * 127).astype(int))); [w("3f2f", *p, *((uv + self.offset[q[5]]) / size)) for p, uv in zip(q[3], q[4])]
         d = os.path.join(ASSETS, "follower_look"); os.makedirs(d, exist_ok=True); data = gzip.compress(o.getvalue(), 9, mtime=0); open(os.path.join(d, self.card + ".look.gz"), "wb").write(data)
         n = lambda m: sum(q[0] == m for q in self.quads); print(f"{self.card}: {self.cubes} cubes, {n(0)} solid, {n(1)} lit, {n(2)} glow quads, {len(self.groups)} groups, picture {self.size}, {len(data) // 1024} KB")
