@@ -53,6 +53,8 @@ add(st + "first_grimoire", "root", "A Grimoire of Your Own", "\"A grimoire choos
     "anime_multiverse:grimoire", ev("grimoire.received"), xp=10)
 add(st + "open_book", st + "first_grimoire", "Open the Cover", "\"Come on, open it! I want to see what is written in there!\" - Asta. Open your grimoire and read its first pages.",
     "anime_multiverse:grimoire_summons", ev("grimoire.opened"), xp=5)
+add(st + "own_sign", st + "open_book", "A Sign of Its Own", "\"Two magics in one book? Then its page must draw a sign nobody has ever seen.\" - the Tower Wizard. Receive a grimoire in which two magics have fused, and look at its page.",
+    "anime_multiverse:grimoire", ev("grimoire.fused"), xp=20)
 add(st + "ceremony", st + "first_grimoire", "The Acceptance Ceremony",
     "\"At fifteen, the grimoire chooses you.\" - the Tower priest. Take part in the Grimoire Acceptance Ceremony and let a grimoire choose you.",
     "anime_multiverse:grimoire_altar", ev("ceremony.completed"), frame="goal", xp=30)

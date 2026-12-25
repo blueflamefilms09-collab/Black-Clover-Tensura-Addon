@@ -16,13 +16,18 @@ import net.minecraft.world.item.ItemStack;
 final class GrimoireShots {
     private GrimoireShots() {}
 
-    private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "noelle", "yami", "zenon", "SNOW", "MIRROR"};
+    private static final String[] BOOKS = {"fuegoleon", "yuno", "asta", "lemiel", "mars", "julius", "SWORD", "FLAME:WATER"};
     private static int step = -1;
 
-    /** Fills the inventory with 36 of the redrawn books, from number {@code from} on. */
+    /** Fills the inventory with 36 of the redrawn books, from number {@code from} on: the named owners' first, then the magics'. */
     private static void great(Player p, int from) {
-        var books = java.util.Arrays.stream(MagicType.values()).filter(m -> { var d = com.newuniverse.nusmp.grimoire.CloverDesign.ofMagic(m.name()); return d != null && d.great(); }).toList();
-        for (int i = 0; i < 36; i++) p.getInventory().items.set(i, from + i < books.size() ? GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, books.get(from + i), null) : ItemStack.EMPTY);
+        var books = new java.util.ArrayList<ItemStack>();
+        for (CanonBook c : CanonBook.values()) books.add(GrimoireItem.createCanon(c));
+        for (MagicType m : MagicType.values()) {
+            var d = com.newuniverse.nusmp.grimoire.CloverDesign.ofMagic(m.name());
+            if (d != null && d.great()) books.add(GrimoireItem.createUnbound(GrimoireCover.THREE_LEAF, m, null));
+        }
+        for (int i = 0; i < 36; i++) p.getInventory().items.set(i, from + i < books.size() ? books.get(from + i) : ItemStack.EMPTY);
     }
 
     /** One step; returns the ticks to wait before the next one, 0 when the scene is done. */
@@ -36,8 +41,9 @@ final class GrimoireShots {
         }
         if (book < BOOKS.length) {
             CanonBook canon = CanonBook.byId(BOOKS[book]);
-            ItemStack b = canon != null ? GrimoireItem.createCanon(canon) : GrimoireItem.createUnbound(book % 2 == 0 ? GrimoireCover.THREE_LEAF : GrimoireCover.FOUR_LEAF, MagicType.byName(BOOKS[book]), null);
-            String n = "system_grim_" + book + "_" + BOOKS[book] + "_";
+            ItemStack b = canon != null ? GrimoireItem.createCanon(canon) : GrimoireItem.createUnbound(book % 2 == 0 ? GrimoireCover.THREE_LEAF : GrimoireCover.FOUR_LEAF, MagicType.byName(BOOKS[book].split(":")[0]), null);
+            if (BOOKS[book].contains(":")) GrimoireItem.setFusion(b, BOOKS[book], "");
+            String n = "system_grim_" + book + "_" + BOOKS[book].replace(':', '_') + "_";
             switch (s % 10) {
                 case 0 -> { GrimoireFloatClient.receive(id, ItemStack.EMPTY); GrimoireFloatClient.receiveHip(id, b); mc.setScreen(null); mc.options.setCameraType(CameraType.THIRD_PERSON_BACK); mc.options.fov().set(45); return 50; }
                 case 1 -> { ClientShot.shot(mc, n + "0_hip"); GrimoireFloatClient.receive(id, b); return 18; }
@@ -63,14 +69,18 @@ final class GrimoireShots {
                     p.getInventory().items.set(i, b);
                 }
                 p.setItemInHand(InteractionHand.MAIN_HAND, GrimoireItem.createCanon(CanonBook.byId("fuegoleon")));
+                mc.getWindow().setWindowed(1280, 720);                       // a real screen's size: a slot is 48 dots, as most players see it
+                mc.options.guiScale().set(3);
+                mc.resizeDisplay();
                 mc.setScreen(new InventoryScreen(p));
                 return 60;
             }
             case 1 -> { ClientShot.shot(mc, "system_grim_9_inventory"); great(p, 0); return 60; }                      // the redrawn covers, then the same books with visual.greatCovers off
             case 2 -> { ClientShot.shot(mc, "system_grim_9_great_a"); great(p, 36); return 60; }
             case 3 -> { ClientShot.shot(mc, "system_grim_9_great_b"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(false); return 60; }
-            case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); mc.setScreen(null); return 60; }
-            case 5 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
+            case 4 -> { ClientShot.shot(mc, "system_grim_9_great_b_off"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showGreatCovers(true); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(false); return 60; }
+            case 5 -> { ClientShot.shot(mc, "system_grim_9_great_b_classic"); com.newuniverse.nusmp.grimoire.GrimoireRevampConfig.showClover(true); mc.setScreen(null); return 60; }      // the first books of the mod, to compare
+            case 6 -> { ClientShot.shot(mc, "system_grim_9_hand_front"); mc.options.setCameraType(CameraType.FIRST_PERSON); mc.options.hideGui = false; mc.options.fov().set(70); return 15; }
             default -> { ClientShot.shot(mc, "system_grim_9_hand_own"); return 0; }
         }
     }

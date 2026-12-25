@@ -16,31 +16,93 @@ public final class CloverDraw {
         void vertex(Layer layer, float x, float y, float z, float u, float v, float nx, float ny, float nz, float alpha);
     }
 
-    public static final int MAX_QUADS = 700, RING = 10, STARS = 8, FAINT_STARS = 3, PUFFS = 14, TONES = 3;
+    public static final int MAX_QUADS = 730, RING = 10, STARS = 8, FAINT_STARS = 3, PUFFS = 14, TONES = 3, GLOW = 20;
     public static final float RADIUS = 13.4f, RADIUS_SELF = 11.2f, HALO = 1.2f;
 
     private final CloverPose.Turn turn = new CloverPose.Turn(), tmp = new CloverPose.Turn();
     private final float[] leaf = new float[4 * (CloverPose.SEGMENTS + 1)], p = new float[2], star = new float[4];
 
+    /** How far the metal of a redrawn cover stands up from its leather, and in how many layers that is drawn. */
+    static final float RAISED = .26f;
+    static final int LAYERS = 4;
+
+    /** Which book: its shape, its leaves with their place on the cover and their size, and whether the metal is raised. */
+    public record Front(String body, String emblem, float dx, float dy, float size, boolean raised) {
+        public Front(String body, String emblem) { this(body, emblem, 0, 0, 1, false); }
+
+        /** For a slot, some 48 dots wide: a raised line would be thinner than a dot, and nobody could count the leaves if they were not bigger. */
+        public Front slot() { return new Front(body, emblem, dx, dy, size * 1.5f, false); }
+    }
+
     /** The closed book of an item. */
-    public static void closed(Sink out, CloverMesh mesh, String body, String emblem) {
+    public static void closed(Sink out, CloverMesh mesh, Front f) {
         CloverPose.Turn still = new CloverPose.Turn();
-        part(out, mesh.part(body + ".closed"), still, 1, 0);
-        emblem(out, mesh, body, emblem, still);
+        part(out, mesh.part(f.body + ".closed"), still, 1, 0);
+        emblem(out, mesh, f, still);
+        raised(out, mesh, f, still, true); raised(out, mesh, f, still, false);
     }
 
     /** The book at any opening (0 closed as the item, 1 open, a little more on the way). */
-    public void book(Sink out, CloverMesh mesh, String body, String emblem, float open) {
-        CloverMesh.Body b = mesh.body(body);
-        part(out, mesh.part(body + ".left"), CloverPose.half(turn, tmp, b, true, open), 1, 0);
-        emblem(out, mesh, body, emblem, turn);
-        part(out, mesh.part(body + ".right"), CloverPose.half(turn, tmp, b, false, open), 1, 0);
-        part(out, mesh.part(body + ".spine"), CloverPose.spine(turn, tmp, b, open), CloverPose.press(b, open), 0);
+    public void book(Sink out, CloverMesh mesh, Front f, float open) {
+        CloverMesh.Body b = mesh.body(f.body);
+        part(out, mesh.part(f.body + ".left"), CloverPose.half(turn, tmp, b, true, open), 1, 0);
+        emblem(out, mesh, f, turn);
+        raised(out, mesh, f, turn, true);
+        part(out, mesh.part(f.body + ".right"), CloverPose.half(turn, tmp, b, false, open), 1, 0);
+        raised(out, mesh, f, turn, false);
+        part(out, mesh.part(f.body + ".spine"), CloverPose.spine(turn, tmp, b, open), CloverPose.press(b, open), 0);
     }
 
-    private static void emblem(Sink out, CloverMesh mesh, String body, String emblem, CloverPose.Turn t) {
-        CloverMesh.Body b = mesh.body(body);
-        part(out, mesh.part("emblem." + emblem), t, 1, 8 + b.gap() + b.board() - .02f);
+    private static void emblem(Sink out, CloverMesh mesh, Front f, CloverPose.Turn t) {
+        if (f.size <= 0) return;
+        CloverMesh.Body b = mesh.body(f.body);
+        float[] q = mesh.part("emblem." + f.emblem);
+        float lift = 8 + b.gap() + b.board() - .02f;
+        for (int i = 0; i < q.length; i += CloverMesh.STRIDE) {
+            float nx = t.c * q[i + 20] + t.s * q[i + 22], nz = t.c * q[i + 22] - t.s * q[i + 20];
+            for (int k = i; k < i + 20; k += 5) {
+                float x = 8 + f.dx + (q[k] - 8) * f.size, z = lift + q[k + 2] + (f.raised && q[k + 2] > .03f ? RAISED : 0);      // over the metal it may lie on
+                out.vertex(Layer.BOOK, t.x(x, z), 8 + f.dy + (q[k + 1] - 8) * f.size, t.z(x, z), q[k + 3], q[k + 4], nx, q[i + 21], nz, 1);
+            }
+        }
+    }
+
+    /** The metal of one cover, cut out of the picture and laid over the leather a few times, the lower ones in shade: chains, bands and vines stand up from the book. */
+    private static void raised(Sink out, CloverMesh mesh, Front f, CloverPose.Turn t, boolean front) {
+        if (!f.raised) return;
+        CloverMesh.Body b = mesh.body(f.body);
+        int[] r = front ? CloverPainter.RAISED_FRONT : CloverPainter.RAISED_BACK;
+        float side = front ? 1 : -1, face = b.gap() + b.board();
+        for (int l = 1; l <= LAYERS; l++) {
+            float z = 8 + side * (face + RAISED * l / LAYERS);
+            boolean top = l == LAYERS;
+            float nx = top ? t.s * side : 0, ny = top ? 0 : -1, nz = top ? t.c * side : 0;
+            for (int k = 0; k < 4; k++) {
+                boolean right = (k == 1 || k == 2) == front, up = k > 1;
+                float x = 8 + (right ? b.hw() : -b.hw());
+                out.vertex(Layer.BOOK, t.x(x, z), 8 + (up ? b.hh() : -b.hh()), t.z(x, z), u(r, right == front ? 1 : 0), v(r, up ? 1 : 0), nx, ny, nz, 1);
+            }
+        }
+    }
+
+    /**
+     * The light of the magic on a book's outline: a band that is brightest at the rim and gone {@code wide} further out, behind the book: {@code away} is the side of the closed book the viewer does not see (1 front, -1 back). {@link #GLOW} quads; {@code open} 0 = the closed book.
+     */
+    public void glow(Sink out, CloverMesh.Body b, float open, int away, float wide, float alpha) {
+        if (alpha <= .01f) return;
+        boolean flat = open <= .02f;
+        float w = (flat ? b.hw() : 2 * b.hw() * .97f) - .3f, h = b.hh() - .3f, mid = flat ? 8 - .2f : 8;
+        int n = GLOW, side = n / 4;
+        for (int i = 0; i < n; i++) for (int k = 0; k < 4; k++) {
+            int j = i + (k == 1 || k == 2 ? 1 : 0);
+            boolean far = k > 1;
+            int q = j / side % 4, c = j % side;                                     // each corner is a fan, the last step runs along the side to the next one
+            double a = Math.PI / 2 * (q + c / (double) (side - 1));
+            float sx = q == 0 || q == 3 ? 1 : -1, sy = q < 2 ? 1 : -1, d = far ? wide : 0;
+            float x = mid + sx * w + (float) Math.cos(a) * d, y = 8 + sy * h + (float) Math.sin(a) * d, z = 8 + away * (b.gap() + b.board());
+            if (!flat) { CloverPose.behind(p, tmp, b, open, x < 8, Math.abs(x - 8)); z = p[1]; }
+            out.vertex(Layer.EMBER, x, y, z, .5f, .5f, 0, 1, 0, far ? 0 : alpha);
+        }
     }
 
     private static void part(Sink out, float[] q, CloverPose.Turn t, float press, float lift) {
@@ -169,5 +231,5 @@ public final class CloverDraw {
     private static float u(int[] r, float u) { return (r[0] + .5f + u * (r[2] - 1)) / CloverPainter.W; }
 
     /** {@code v} counts upwards. */
-    private static float v(int[] r, float v) { return (r[1] + .5f + (1 - v) * (r[3] - 1)) / CloverPainter.H; }
+    private static float v(int[] r, float v) { return (r[1] + .5f + (1 - v) * (r[3] - 1)) / CloverPainter.TALL; }
 }

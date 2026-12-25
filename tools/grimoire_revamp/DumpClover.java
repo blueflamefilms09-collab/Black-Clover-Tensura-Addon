@@ -13,9 +13,10 @@ import java.util.Locale;
 public final class DumpClover {
     static byte[] sheet(String name) throws Exception {
         BufferedImage im = ImageIO.read(new File(System.getProperty("sheets", "src/main/resources") + "/assets/anime_multiverse/textures/grimoire_clover/" + name + ".png"));
-        byte[] out = new byte[CloverPainter.W * CloverPainter.H];
-        for (int i = 0; i < out.length; i++) out[i] = (byte) (im.getRaster().getSample(i % CloverPainter.W, i / CloverPainter.W, 0) / 85);
-        return out;
+        int w = im.getWidth();
+        byte[] out = new byte[w * im.getHeight()];
+        for (int i = 0; i < out.length; i++) out[i] = CloverPainter.level(im.getRaster().getSample(i % w, i / w, 0));
+        return Boolean.getBoolean("half") && CloverPainter.scale(out) == 2 ? CloverPainter.half(out) : out;
     }
 
     static final boolean AURA = Boolean.getBoolean("aura");
@@ -33,10 +34,12 @@ public final class DumpClover {
             BookMake make = s.length < 10 ? BookMake.NONE : new BookMake(Integer.parseInt(s[6]), Integer.parseInt(s[7]), Integer.parseInt(s[8]), Integer.parseInt(s[9]));
             CloverDesign d = CloverDesign.of(look), e = CloverDesign.second(look);
             int[] px = CloverPainter.paint(sheet(d.sheet()), e == null ? null : sheet(e.sheet()), look, d, e, make);
-            BufferedImage im = new BufferedImage(CloverPainter.W, CloverPainter.H, BufferedImage.TYPE_INT_ARGB);
-            im.setRGB(0, 0, CloverPainter.W, CloverPainter.H, px, 0, CloverPainter.W);
+            int pw = px.length == CloverPainter.W * CloverPainter.TALL ? CloverPainter.W : CloverPainter.W * 2;
+            BufferedImage im = new BufferedImage(pw, px.length / pw, BufferedImage.TYPE_INT_ARGB);
+            im.setRGB(0, 0, pw, px.length / pw, px, 0, pw);
             ImageIO.write(im, "png", new File(args[0], s[0] + ".png"));
             String body = System.getProperty("body." + s[0], make.body(d));
+            CloverDraw.Front front = d.front(body, look.emblem());
             CloverMesh mesh = CloverMesh.get();
             CloverDraw draw = new CloverDraw();
             boolean film = s[5].equals("film");
@@ -44,10 +47,11 @@ public final class DumpClover {
                 try (PrintWriter w = new PrintWriter(new File(args[0], film ? String.format(Locale.ROOT, "%s_%03d.txt", s[0], f) : s[0] + ".txt"))) {
                     w.printf(Locale.ROOT, "glow %06x%n", look.glowColor());
                     CloverDraw.Sink sink = (l, x, y, z, u, v, nx, ny, nz, a) -> w.printf(Locale.ROOT, "%s %.4f %.4f %.4f %.5f %.5f %.3f %.3f %.3f %.3f%n", l, x, y, z, u, v, a, nx, ny, nz);
-                    if (!film && s[5].equals("0")) { CloverDraw.closed(sink, mesh, body, look.emblem()); if (AURA) aura(draw, sink, mesh.body(body), 0, BookMake.rank(look.emblem()), 90, .6f, BookMake.rank(look.emblem()) == 5 ? .8f : .55f); continue; }
+                    if (!film && s[5].equals("0")) { CloverDraw.closed(sink, mesh, front); if (AURA) draw.glow(sink, mesh.body(body), 0, -1, 1.8f, .5f); if (AURA) aura(draw, sink, mesh.body(body), 0, BookMake.rank(look.emblem()), 90, .6f, BookMake.rank(look.emblem()) == 5 ? .8f : .55f); continue; }
                     float t = f, open = film ? t < 40 ? 0 : t < 118 ? CloverPose.opening(t - 40) : CloverPose.closing(1, t - 118) : Float.parseFloat(s[5]);
                     CloverMesh.Body b = mesh.body(body);
-                    draw.book(sink, mesh, body, look.emblem(), open);
+                    draw.book(sink, mesh, front, open);
+                    if (AURA && open > 0) draw.glow(sink, b, open, -1, 2.2f, .5f * Math.min(1, open));
                     if (film) for (int k = 0; k < CloverPose.FIRST_LEAVES; k++) draw.leaf(sink, b, open, (t - 55 - k * CloverPose.NEXT) / CloverPose.LEAF);
                     else for (int k = 1; k < Integer.getInteger("leaves", 4); k++) draw.leaf(sink, b, open, k * .24f);
                     float magic = film ? CloverPose.ease((t - 62) / 16) * (1 - CloverPose.ease((t - 108) / 10)) : 1;

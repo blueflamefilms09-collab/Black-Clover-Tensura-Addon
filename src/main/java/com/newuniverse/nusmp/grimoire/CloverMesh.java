@@ -56,7 +56,7 @@ public final class CloverMesh {
                 case "part" -> { store(name, cur); name = t[1]; cur.clear(); }
                 case "q" -> {
                     float[] q = new float[STRIDE];
-                    for (int i = 0; i < 20; i++) q[i] = Float.parseFloat(t[i + 1]);
+                    for (int i = 0; i < 20; i++) q[i] = Float.parseFloat(t[i + 1]) * (i % 5 == 4 ? (float) CloverPainter.H / CloverPainter.TALL : 1);      // the file counts v on the sheet
                     normal(q);
                     cur.add(q);
                 }
@@ -80,7 +80,7 @@ public final class CloverMesh {
         if (l < 1e-9f) { q[22] = 1; return; }
         q[20] = x / l; q[21] = y / l; q[22] = z / l;
         int[] page = CloverPainter.PAGE_L;                       // paper looks up into the light: the reader's side of the open book would lie in the shade
-        if (q[3] < 2f * page[2] / CloverPainter.W && q[4] > (float) page[1] / CloverPainter.H && q[4] < (float) (page[1] + page[3]) / CloverPainter.H) {
+        if (q[3] < 2f * page[2] / CloverPainter.W && q[4] > (float) page[1] / CloverPainter.TALL && q[4] < (float) (page[1] + page[3]) / CloverPainter.TALL) {
             q[20] *= .6f; q[21] = .8f; q[22] *= .6f;
         }
     }

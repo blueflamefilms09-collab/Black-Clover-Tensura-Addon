@@ -13,3 +13,7 @@ Order: 1 Gacha (built, 7.46.0) - 2 Avatar creation older screens - 4 Avatar inve
 Leave alone: the other numbers of the list (3, 5-8, 17, 22, 25, 28, 29, 31, 32, 34, 40).
 Gacha film and pictures: `python3 tools/gacha_ui/film.py film out.mp4` / `still <outdir>`; the film is `docs/previews/gacha_menu/gacha_menu.mp4`. Owner notes (2026-12-25): gems centred,
 cooler boxes and lettering, and a wish animation inspired by Genshin Impact when a player wins a character.
+
+**2, found 2026-12-25:** the old creation screens (Genesis Core `AvatarBuilderScreen`, Soul Forge `SoulForgeScreen`) are off for players since 7.29.0 (`forgeMakesAvatars=false`, `soulCoresEnabled=false`).
+What players use today is the Soul Forge turning a Unique Skill into its Ultimate, and that has only chat lines. Proposed instead: a Soul Forge screen for it, pictures in `docs/previews/soul_forge/`
+(`python3 tools/soulforge_ui/mock.py OUT ITEMS`). **Waits for the owner's yes.** 4 (Avatar inventory, right-click menu) also opens only for old companions that already exist.
