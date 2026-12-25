@@ -47,6 +47,7 @@ final class LookShot {
             return 60;
         }
         mc.getToasts().clear();
+        if (icons <= 5) return icons(mc);
         int moves = FollowerFx.moves().size();
         if (part == 0) {
             if (++step >= cards.size() + moves) return -1;
@@ -87,6 +88,41 @@ final class LookShot {
         ClientShot.shot(mc, "fx_" + m.active().id() + (part == 3 ? "_1" : "_2"));
         part = part == 3 ? 4 : 0;
         return part == 4 ? Math.round(m.ticks() * 0.3f) : 1;
+    }
+
+    private static int icons;
+    /** Every follower skill icon, drawn by its path like the skill lists do: two moments of the new ones, then the old ones behind the setting. */
+    private static int icons(Minecraft mc) {
+        var setting = com.newuniverse.nusmp.client.skillicons.SkillIconOptions.NEW_FOLLOWER_ICONS;
+        switch (icons++) {
+            case 0 -> { mc.setScreen(new IconSheet()); return 40; }
+            case 1 -> { ClientShot.shot(mc, "icons_new_1"); return 20; }
+            case 2 -> { ClientShot.shot(mc, "icons_new_2"); setting.set(false); return 40; }
+            case 3 -> { ClientShot.shot(mc, "icons_old"); setting.set(true); return 40; }
+            case 4 -> { ClientShot.shot(mc, "icons_new_again"); return 1; }
+            default -> { mc.setScreen(null); return 10; }
+        }
+    }
+
+    private static final class IconSheet extends net.minecraft.client.gui.screens.Screen {
+        private final List<net.minecraft.resources.ResourceLocation> at = new ArrayList<>();
+        IconSheet() {
+            super(net.minecraft.network.chat.Component.empty());
+            for (String n : new String[]{"wave_lash", "pearl_ward", "tidecallers_dominion"}) add(n);
+            for (var k : KitCatalog.ALL) for (var r : k.rows()) { add(r.id()); for (var a : r.actives()) add(a.id()); }
+        }
+        private void add(String id) {
+            var p = net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("anime_multiverse", "textures/skill/" + id + ".png");
+            if (!at.contains(p) && Minecraft.getInstance().getResourceManager().getResource(p).isPresent()) at.add(p);
+        }
+        @Override public boolean isPauseScreen() { return false; }
+        @Override public void render(net.minecraft.client.gui.GuiGraphics g, int mx, int my, float pt) {
+            g.fill(0, 0, width, height, 0xFF14161E);
+            int s = 32;
+            while (s > 8 && (width / (s + 2)) * (height / (s + 2)) < at.size()) s--;
+            int cols = Math.max(1, width / (s + 2));
+            for (int i = 0; i < at.size(); i++) g.blit(at.get(i), 1 + i % cols * (s + 2), 1 + i / cols * (s + 2), s, s, 0f, 0f, 32, 32, 32, 32);
+        }
     }
 
     private static String owner(FollowerFx.Move m) {

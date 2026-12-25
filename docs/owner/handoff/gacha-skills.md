@@ -51,3 +51,16 @@ Seen in the real game run and followed up with a log (`LookShot.watch`). Neither
 - Changelog line: "Called followers no longer hurt themselves with Insanity right after they appear."
 
 **Owner decision (2026-12-25): "Keep the extra health".** Followers keep the health Tensura adds on top for their EP (SUR 10,000, Winterfang 8,213, Archmage of Embers 5,813, Dawnbreaker 5,013, ...). `FollowerStatRules.HP_CAP` (1,024) is only the start value; do not "fix" the higher number.
+
+## The 104 new follower skill icons (owner, 2026-12-25: "Put the icons in")
+
+REPLACED (what is drawn by default; nothing deleted): the icons of 104 follower skills (17 cards). 66 are still; the 38 Unique and Ultimate skills move (16 frames).
+KEPT: every old icon, in `textures/skill/classic/follower/`. Client option `skillIcons.newFollowerIcons = false` (nusmp-skillicons-client.toml) shows them; `skillIcons.animate = false` keeps the new ones still. The 64 px copies in
+`textures/skill/hd/` are read by nothing in the code and are the old art, left as they are.
+FILES: list `skill_icons_followers.json`, strips `textures/skill/anim/<id>_anim.png`, put in by `docs/owner/art/follower_rework/icons/_kit/port_icons.py`. Do not run `tools/kit_icons/forge.py` for these ids: it paints the old pictures again.
+WORST CASE COST: client only. 104 map lookups a second; a moving icon that is on the screen uploads 4 KiB every 3 ticks; an icon nobody looks at uploads nothing (this now holds for the older moving icons too). No packets, no server work.
+TEST: `FollowerIconsTest`; the game pictures are the first ones of `[shot-looks]` (icons_new_1, icons_new_2, icons_old, icons_new_again).
+WAITING FOR THE OWNER: 12 icons redrawn to match the finished looks (Stonehide 2, Last Bulwark 4, Veil Empress 4, Moonblade 2) in `docs/owner/art/follower_rework/icons/_redraw/`; until a yes the versions the owner approved are in the mod.
+MADE WITH: script-painted pixel art (Python), no image model.
+MERGE: `SkillIconSwap`, `SkillIconOptions`, `SkillIconIndex`, `AnimatedIconTexture` changed.
+Changelog line: "104 follower skills have new icons; the Unique and Ultimate ones move. `skillIcons.newFollowerIcons` brings the old ones back."
